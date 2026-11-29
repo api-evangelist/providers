@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The Genius API exposes the music knowledge community behind genius.com: annotations (crowd-sourced explanations attached to a fragment of a document), referents (the fragments annotations attach to), '
@@ -235,13 +239,38 @@ common:
   title: ''
   type: Postman
   url: postman/medialab-ai-imgur-api.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/medialab-ai/terms/medialab-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medialab-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medialab-ai/privacy/medialab-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medialab-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medialab-ai/eligibility/medialab-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medialab-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/medialab-ai/ai-preferences/medialab-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/medialab-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/medialab-ai/data-license/medialab-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medialab-ai-data-license.yml
 created: '2026-08-01'
 description: MediaLab.AI Inc. is a Santa Monica, California holding company for consumer internet brands. Rather than building products from scratch, MediaLab acquires and operates established community and media properties, and monetizes them through advertising across an owned-and-operated portfolio that reaches roughly one in three US internet users each month. The portfolio includes Genius (music knowledge, lyrics and annotations), Imgur (image sharing and community), Kik (messaging), WorldStarHipHop (hip hop media), Whisper (anonymous sharing), Amino (interest communities) and DatPiff (mixtapes). MediaLab also operates Assembly Exchange, its owned-and-operated programmatic ad exchange. The company itself publishes no corporate developer portal; its public API surface is carried by two portfolio brands - the Genius API (docs.genius.com, OAuth 2.0, annotations/songs/artists/search) and the Imgur API v3 (apidocs.imgur.com, OAuth 2.0, images/albums/galleries/comments/accounts), the latter
   documented as a public Postman collection.
 finops:
 - has_sources: true
   method: derived
-  name: Medialab Ai Finops
+  name: MediaLab.AI Finops
   primary_unit: subscription
   service_category: ''
   slug: medialab-ai-finops
@@ -255,29 +284,40 @@ network: true
 overview: 'MediaLab.AI is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Imgur API, and 1 more. Tagged areas include Company, Media, Social, Advertising, and Content.
 
 
-  MediaLab.AI''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 32 more developer resources.'
+  MediaLab.AI''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 37 more developer resources.'
 plans:
-- name: Medialab Ai Plans Pricing
+- name: MediaLab.AI Plans Pricing
   plan_count: 2
   slug: medialab-ai-plans-pricing
-- name: Medialab Ai Price Estimates
+- name: MediaLab.AI Price Estimates
   plan_count: 0
   slug: medialab-ai-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Medialab Ai Rate Limits
+  name: MediaLab.AI Rate Limits
   slug: medialab-ai-rate-limits
 scopes:
-- name: Medialab Ai Scopes
+- name: MediaLab.AI Scopes
   scope_count: 4
   slug: medialab-ai-scopes
   summary_line: 4 scopes · authorizationCode/implicit
 score:
   band: developing
   composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 44.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.05
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -285,12 +325,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 4.5
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 56.1
     discoverability: 73.2
-    operational_transparency: 68.4
+    operational_transparency: 64.3
   previous_composite: 48.1
   provenance:
     conformance: derived
@@ -302,8 +342,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -312,15 +352,15 @@ score:
 screenshot: https://apis.io/screenshots/medialab-ai/medialab-ai-2026-08-07T172332.png
 security:
 - kind: authentication
-  name: Medialab Ai Authentication
+  name: MediaLab.AI Authentication
   slug: medialab-ai-authentication
   summary_line: oauth2/http · 4 schemes
 - kind: domain-security
-  name: Medialab Ai Domain Security
+  name: MediaLab.AI Domain Security
   slug: medialab-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Medialab Ai Vulnerability Disclosure
+  name: MediaLab.AI Vulnerability Disclosure
   slug: medialab-ai-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 skill_count: 4

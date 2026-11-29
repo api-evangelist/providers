@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Chatwik''s publicly consumable surfaces: an llms.txt / llms-full.txt agent-native discovery file and product help documentation. An embeddable JavaScript Widget SDK is loadable from app.chatwik.com (au'
@@ -101,6 +105,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://chatwik.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/chatwik/terms/chatwik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chatwik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chatwik/privacy/chatwik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chatwik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chatwik/eligibility/chatwik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chatwik-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chatwik/ai-preferences/chatwik-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chatwik-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chatwik/data-license/chatwik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chatwik-data-license.yml
 created: '2026-09-15'
 description: Modern omnichannel customer communication platform (operated by ZeroFlux Technologies) combining live chat, social media messaging, a multi-agent shared inbox, CRM workspace, and the WikAI autonomous AI support assistant. Built on a Chatwoot-derived application stack, it consolidates Website chat, WhatsApp, Facebook, Instagram, Telegram, SMS, Voice, Email, LINE, TikTok and X into a single shared inbox. Currently exposes an llms.txt / llms-full.txt agent-native discovery file, a served security.txt, and an embeddable JavaScript Widget SDK; a REST/webhook developer API is advertised on the integrations page but is not yet documented (the /docs API Reference link 404s).
 layout: provider
@@ -111,21 +140,32 @@ network: true
 overview: 'Chatwik is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, AI Agents, Chatbots, Live Chat, and Help Desk.
 
 
-  Chatwik''s developer surface includes pricing and 11 more developer resources.'
+  Chatwik''s developer surface includes pricing and 16 more developer resources.'
 plans:
 - name: Chatwik Plans Pricing
   plan_count: 3
   slug: chatwik-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Chatwik Rate Limits
   slug: chatwik-rate-limits
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 17.9
+      score: 18.2
+      weight: 0.15
+    base: 24.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.3
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -133,21 +173,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 23.9
+    operational_transparency: 9.5
+  previous_composite: 24.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,126 +37,452 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Ad API from Pinterest — 63 operation(s) for ad.
   name: Pinterest Ad API
+  phrasing_intents:
+  - id: ad_accounts/list
+    intent: List ad accounts
+    question: Which ad accounts can my user account access?
+  - id: ad_accounts/create
+    intent: Create an ad account
+    question: How do I create a new ad account?
+  - id: ad_accounts/get
+    intent: Get an ad account
+    question: What are the details of one ad account?
+  - id: ad_groups/list
+    intent: List ad groups
+    question: Which ad groups are in an ad account?
+  - id: ad_groups/create
+    intent: Create ad groups
+    question: How do I create new ad groups?
+  - id: ad_groups/update
+    intent: Update ad groups
+    question: Can I edit several ad groups at once?
+  - id: ad_groups/analytics
+    intent: Get ad group analytics
+    question: How are my ad groups performing?
+  - id: ad_groups_targeting_analytics/get
+    intent: Get ad group targeting analytics
+    question: Which audiences are my ad groups reaching?
+  phrasing_ops: 85
   slug: pinterest-ad-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Board API from Pinterest — 5 operation(s) for board.
   name: Pinterest Board API
+  phrasing_intents:
+  - id: boards/get
+    intent: Get a board
+    question: How do I see the details of one of my boards?
+  - id: boards/update
+    intent: Rename or change a board's privacy
+    question: How do I rename a board?
+  - id: boards/delete
+    intent: Delete a board
+    question: How do I delete a board I own?
+  - id: boards/list_pins
+    intent: List the pins on a board
+    question: Which pins are on a particular board?
+  - id: board_sections/list
+    intent: List the sections of a board
+    question: What sections does a board have?
+  - id: board_sections/create
+    intent: Create a board section
+    question: How do I add a new section to a board?
+  - id: board_sections/update
+    intent: Rename a board section
+    question: How do I rename an existing board section?
+  - id: board_sections/delete
+    intent: Delete a board section
+    question: How do I remove a section from a board?
+  phrasing_ops: 9
   slug: pinterest-board-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Boards API from Pinterest — 1 operation(s) for boards.
   name: Pinterest Boards API
+  phrasing_intents:
+  - id: boards/list
+    intent: List my boards
+    question: Which boards do I own on Pinterest?
+  - id: boards/create
+    intent: Create a board
+    question: How do I create a new board?
+  phrasing_ops: 2
   slug: pinterest-boards-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Business API from Pinterest — 13 operation(s) for business.
   name: Pinterest Business API
+  phrasing_intents:
+  - id: business_asset_members/get
+    intent: List members with access to a business asset
+    question: Who has been granted access to a particular ad account or profile?
+  - id: business_asset_partners/get
+    intent: List partners with access to a business asset
+    question: Which partners have been given access to a business asset?
+  - id: create_asset_invites
+    intent: Request or invite access to a business asset
+    question: How do I request access to a partner's ad account?
+  - id: asset_access_requests/create
+    intent: Request access to a partner's assets
+    question: How do I request access to a partner's ad accounts or profiles?
+  - id: get/business_members
+    intent: List members of a business
+    question: Who are the members of my Pinterest business?
+  - id: update/business_memberships
+    intent: Change a member's business role
+    question: How do I promote an employee to a business admin?
+  - id: delete_business_membership
+    intent: Remove members from a business
+    question: How do I remove someone from my business?
+  - id: business_assets/get
+    intent: List assets a business has access to
+    question: Which ad accounts and profiles does my business have access to?
+  phrasing_ops: 19
   slug: pinterest-business-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Catalogs API from Pinterest — 1 operation(s) for catalogs.
   name: Pinterest Catalogs API
+  phrasing_intents:
+  - id: catalogs/list
+    intent: List product catalogs
+    question: Which product catalogs do I own?
+  phrasing_ops: 1
   slug: pinterest-catalogs-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Employers API from Pinterest — 1 operation(s) for employers.
   name: Pinterest Employers API
+  phrasing_intents:
+  - id: get/business_employers
+    intent: List my business employers
+    question: Which companies am I an employer of on Pinterest?
+  phrasing_ops: 1
   slug: pinterest-employers-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Feeds API from Pinterest — 4 operation(s) for feeds.
   name: Pinterest Feeds API
+  phrasing_intents:
+  - id: feeds/list
+    intent: List data feeds
+    question: Which data feeds have I created?
+  - id: feeds/create
+    intent: Create a data feed
+    question: How do I create a feed to upload product data?
+  - id: feeds/get
+    intent: Get a data feed
+    question: What are the settings of one data feed?
+  - id: feeds/update
+    intent: Update a data feed
+    question: Can I change the settings of an existing feed?
+  - id: feeds/delete
+    intent: Delete a data feed
+    question: How do I delete a feed I no longer use?
+  - id: feeds/ingest
+    intent: Ingest items into a feed
+    question: How do I upload product items to a feed?
+  - id: feed_processing_results/list
+    intent: List a feed's processing results
+    question: Which items in my feed failed to process?
+  phrasing_ops: 7
   slug: pinterest-feeds-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Integrations API from Pinterest — 5 operation(s) for integrations.
   name: Pinterest Integrations API
+  phrasing_intents:
+  - id: integrations_commerce/post
+    intent: Link a partner business to a merchant
+    question: How do I connect my external business ID to a Pinterest merchant account?
+  - id: integrations_commerce/get
+    intent: Get a commerce integration
+    question: Which merchant and ad account is a given commerce integration linked to?
+  - id: integrations_commerce/patch
+    intent: Update a commerce integration
+    question: Can I rotate the partner access token on an existing commerce integration?
+  - id: integrations_commerce/del
+    intent: Delete a commerce integration
+    question: How do I unlink a partner business from its merchant account?
+  - id: integrations_logs/post
+    intent: Send batched logs from a partner platform
+    question: How do I send partner platform logs to Pinterest in a batch?
+  - id: integrations/get_list
+    intent: List commerce integrations
+    question: Which commerce integrations have I set up?
+  - id: integrations/get_by_id
+    intent: Get an integration by ID
+    question: What metadata is stored for a specific integration?
+  phrasing_ops: 7
   slug: pinterest-integrations-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Invites API from Pinterest — 3 operation(s) for invites.
   name: Pinterest Invites API
+  phrasing_intents:
+  - id: respond_business_access_invites
+    intent: Accept or decline business access invites
+    question: How do I accept a request to access a business account?
+  phrasing_ops: 1
   slug: pinterest-invites-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Items API from Pinterest — 3 operation(s) for items.
   name: Pinterest Items API
+  phrasing_intents:
+  - id: items/get
+    intent: List catalog items
+    question: How do I pull the items in my catalog for a country and language?
+  - id: items/post
+    intent: Search catalog items with a POST body
+    question: Can I send a catalog item search in a POST body instead of query parameters?
+  - id: items_batch/post
+    intent: Operate on a batch of catalog items
+    question: How do I add, update or delete many catalog items in one request?
+  - id: items_batch/get
+    intent: Check a catalog items batch
+    question: Has my batch of catalog items finished processing?
+  phrasing_ops: 4
   slug: pinterest-items-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Keywords API from Pinterest — 3 operation(s) for keywords.
   name: Pinterest Keywords API
+  phrasing_intents:
+  - id: trending_keywords/list
+    intent: Get trending search keywords
+    question: What are the most searched keywords on Pinterest right now?
+  phrasing_ops: 1
   slug: pinterest-keywords-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Media API from Pinterest — 2 operation(s) for media.
   name: Pinterest Media API
+  phrasing_intents:
+  - id: media/list
+    intent: List media uploads
+    question: Which media uploads have I registered for video Pins?
+  - id: media/create
+    intent: Register a media upload
+    question: How do I register a video to upload for a video Pin?
+  - id: media/get
+    intent: Get a media upload's status
+    question: Has my uploaded video media finished processing?
+  phrasing_ops: 3
   slug: pinterest-media-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Pins API from Pinterest — 11 operation(s) for pins.
   name: Pinterest Pins API
+  phrasing_intents:
+  - id: pins/list
+    intent: List my Pins
+    question: Which Pins have I saved to my boards?
+  - id: pins/create
+    intent: Create a Pin
+    question: How do I create a new Pin from a photo URL?
+  - id: pins/get
+    intent: Get a Pin
+    question: How do I look up one Pin by ID?
+  - id: pins/delete
+    intent: Delete a Pin
+    question: How do I delete a Pin I no longer want?
+  - id: pins/update
+    intent: Update a Pin
+    question: How do I change the description or link on an existing Pin?
+  - id: pins/analytics
+    intent: Get analytics for a Pin
+    question: How many saves and clicks did one Pin get?
+  - id: multi_pins/analytics
+    intent: Get analytics for several Pins
+    question: Can I pull analytics for up to 100 Pins in one request?
+  - id: pins/save
+    intent: Save a Pin to a board
+    question: How do I save a Pin I found to one of my boards?
+  phrasing_ops: 8
   slug: pinterest-pins-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Processing API from Pinterest — 2 operation(s) for processing.
   name: Pinterest Processing API
+  phrasing_intents:
+  - id: items_issues/list
+    intent: List item validation issues for a feed
+    question: Which items in my catalog feed failed validation?
+  phrasing_ops: 1
   slug: pinterest-processing-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Product API from Pinterest — 10 operation(s) for product.
   name: Pinterest Product API
+  phrasing_intents:
+  - id: catalogs_product_groups/delete_many
+    intent: Delete several product groups at once
+    question: Can I remove many product groups from a catalog in one request?
+  - id: catalogs_product_groups/create_many
+    intent: Create several product groups at once
+    question: How do I create multiple product groups in one request?
+  - id: catalogs_product_groups/list
+    intent: List product groups
+    question: Which product groups exist in my catalog?
+  - id: catalogs_product_groups/create
+    intent: Create a product group
+    question: How do I create one product group?
+  - id: catalogs_product_groups/get
+    intent: Get one product group
+    question: What are the settings of a single product group?
+  - id: catalogs_product_groups/delete
+    intent: Delete one product group
+    question: How do I remove a single product group from a catalog?
+  - id: catalogs_product_groups/update
+    intent: Update one product group
+    question: Can I change the settings of an existing product group?
+  - id: catalogs_product_groups/product_counts_get
+    intent: Count products in a product group
+    question: How many products are in a given product group?
+  phrasing_ops: 9
   slug: pinterest-product-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Products API from Pinterest — 2 operation(s) for products.
   name: Pinterest Products API
+  phrasing_intents:
+  - id: products_by_product_group_filter/list
+    intent: List catalog products matching filters
+    question: How do I list catalog products that match a product group filter?
+  phrasing_ops: 1
   slug: pinterest-products-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Reports API from Pinterest — 5 operation(s) for reports.
   name: Pinterest Reports API
+  phrasing_intents:
+  - id: reports/create
+    intent: Build a catalog report
+    question: How do I generate a report of my catalog's performance?
+  - id: reports/get
+    intent: Download a catalog report
+    question: How do I download the CSV of a catalog report I built?
+  - id: reports/stats
+    intent: Get catalog report issue stats
+    question: How many issues are in my catalog report?
+  phrasing_ops: 3
   slug: pinterest-reports-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Resources API from Pinterest — 6 operation(s) for resources.
   name: Pinterest Resources API
+  phrasing_intents:
+  - id: ad_account_countries/get
+    intent: List countries available for ad accounts
+    question: In which countries can I create ad accounts?
+  - id: delivery_metrics/get
+    intent: List metrics definitions for reports
+    question: What metrics can I include in a report?
+  - id: lead_form_questions/get
+    intent: List lead form question types
+    question: What lead form questions can I use?
+  - id: metrics_ready_state/get
+    intent: Check whether metrics are finalized for a date
+    question: Are conversion metrics finalized for a given day?
+  - id: interest_targeting_options/get
+    intent: Get details of an interest
+    question: What does a given interest ID target?
+  - id: targeting_options/get
+    intent: List targeting options for a type
+    question: What targeting values exist for a targeting type?
+  phrasing_ops: 6
   slug: pinterest-resources-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Search API from Pinterest — 3 operation(s) for search.
   name: Pinterest Search API
+  phrasing_intents:
+  - id: search_user_boards/get
+    intent: Search boards owned by an account
+    question: How do I find the boards a user owns?
+  - id: search_user_pins/list
+    intent: Search Pins a user owns
+    question: How do I find the Pins a user has saved?
+  - id: search_partner_pins
+    intent: Search the top Pins for a term
+    question: What are the top Pins for a given search term?
+  phrasing_ops: 3
   slug: pinterest-search-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Terms API from Pinterest — 3 operation(s) for terms.
   name: Pinterest Terms API
+  phrasing_intents:
+  - id: terms_related/list
+    intent: List terms related to a word
+    question: What are related terms for a word like workout?
+  - id: terms_suggested/list
+    intent: List popular terms starting with a word
+    question: What popular search terms start with a given word?
+  phrasing_ops: 2
   slug: pinterest-terms-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Token API from Pinterest — 1 operation(s) for token.
   name: Pinterest Token API
+  phrasing_intents:
+  - id: oauth/token
+    intent: Exchange an authorization code for an access token
+    question: How do I get an access token after completing the Pinterest OAuth flow?
+  phrasing_ops: 1
   slug: pinterest-token-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The User API from Pinterest — 11 operation(s) for user.
   name: Pinterest User API
+  phrasing_intents:
+  - id: user_account/get
+    intent: Get my account details
+    question: What account details does the signed-in user have?
+  - id: user_account/analytics
+    intent: Get account analytics
+    question: How are my Pins performing overall?
+  - id: user_account/analytics/top_pins
+    intent: Get my top Pins
+    question: Which of my Pins are performing best?
+  - id: user_account/analytics/top_video_pins
+    intent: Get a user's top video pins analytics
+    question: What video metrics are trending for my top Pins?
+  - id: linked_business_accounts/get
+    intent: List my linked business accounts
+    question: Which business accounts am I linked to?
+  - id: followers/list
+    intent: List my followers
+    question: Who is following me?
+  - id: user_following/get
+    intent: List who I follow
+    question: Who am I following?
+  - id: boards_user_follows/list
+    intent: List the boards I follow
+    question: Which boards am I following?
+  phrasing_ops: 13
   slug: pinterest-user-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Users API from Pinterest — 1 operation(s) for users.
   name: Pinterest Users API
+  phrasing_intents:
+  - id: user_account/followed_interests
+    intent: List a user's followed interests
+    question: Which interests is a Pinterest user following?
+  phrasing_ops: 1
   slug: pinterest-users-api
 artifact_total: 152
 collections:
@@ -640,6 +969,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.pinterest.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/pinterest/privacy/pinterest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pinterest-privacy-policy.yml
 created: '2023-11-23'
 description: Pinterest is an American image sharing and social media service designed to enable saving and discovery of information like recipes, home, style, motivation, and inspiration on the internet using images and, on a smaller scale, animated GIFs and videos, in the form of pinboards.
 features:
@@ -664,18 +998,18 @@ modified: '2026-05-30'
 name: Pinterest
 nav: Providers
 network: true
-overview: 'Pinterest publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad API, Board API, Boards API, and 20 more. Tagged areas include Image, Social Media, Video, and Social.
+overview: 'Pinterest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Ad API, Board API, Boards API, and 20 more. Tagged areas include Image, Social Media, Video, and Social.
 
 
   The Pinterest catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pinterest''s developer surface includes product news, engineering blog, support, developer portal, documentation, changelog, getting-started guide, and 25 more developer resources.'
+  Pinterest''s developer surface includes product news, engineering blog, support, developer portal, documentation, changelog, getting-started guide, and 26 more developer resources.'
 plans:
 - name: Pinterest Plans Pricing
   plan_count: 3
   slug: pinterest-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Pinterest Rate Limits
@@ -695,9 +1029,26 @@ rules:
   slug: pinterest-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 42.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.82
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -705,18 +1056,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 50.9
+    contract_quality: 51.3
     developer_ergonomics: 52.4
     discoverability: 66.1
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 49.4
+  previous_composite: 47.8
   provenance:
     contracts:
       callable: 0.0
@@ -728,9 +1079,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

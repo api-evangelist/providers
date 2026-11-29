@@ -14,21 +14,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 132
   human_in_the_loop: 1
@@ -600,6 +605,11 @@ common:
   title: ''
   type: Blog
   url: https://increase.com/updates.xml
+- group: other
+  href: https://artifacts.apis.io/increase/privacy/increase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/increase-privacy-policy.yml
 created: '2026-05-08'
 description: Increase is a banking and payments API providing direct ACH, wire, RTP, FedNow, check, and card programs. Bank-direct connectivity (no aggregator middle layer).
 finops:
@@ -616,13 +626,13 @@ modified: '2026-09-16'
 name: Increase
 nav: Providers
 network: true
-overview: 'Increase publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Numbers API, Account Statements API, Account Transfers API, and 54 more. Tagged areas include Fintech, Banking, Payments, ACH, and Wires.
+overview: 'Increase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Account Numbers API, Account Statements API, Account Transfers API, and 54 more. Tagged areas include Fintech, Banking, Payments, ACH, and Wires.
 
 
   The Increase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Increase''s developer surface includes pricing, sandbox, API reference, authentication, engineering blog, and 16 more developer resources.'
+  Increase''s developer surface includes pricing, sandbox, API reference, authentication, engineering blog, and 17 more developer resources.'
 plans:
 - name: Increase Plans Pricing
   plan_count: 25
@@ -630,7 +640,7 @@ plans:
 - name: Increase Price Estimates
   plan_count: 0
   slug: increase-price-estimates
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Increase Rate Limits
@@ -650,23 +660,40 @@ rules:
   slug: increase-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 20.4
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.56
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 68.1
     contract_governance: 13.6
-    contract_quality: 53.0
+    contract_quality: 64.7
     developer_ergonomics: 38.1
     discoverability: 64.3
-    operational_transparency: 50.0
-  previous_composite: 49.8
+    operational_transparency: 47.6
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     contracts:
@@ -680,8 +707,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

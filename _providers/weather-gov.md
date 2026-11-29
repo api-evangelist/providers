@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Weather Gov Agentic Access
+  name: Weather.gov Agentic Access
   operation_count: 65
   slug: weather-gov-agentic-access
   summary_line: 65 operations
@@ -53,68 +57,293 @@ api_count: 1
 apis:
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 2
   description: The Alerts API from Weather.gov — 8 operation(s) for alerts.
   name: Weather.gov Alerts API
+  phrasing_intents:
+  - id: alerts_query
+    intent: List all weather alerts
+    question: What weather alerts are currently in effect across the country?
+  - id: alerts_active
+    intent: List currently active weather alerts
+    question: Which weather warnings are active right now?
+  - id: alerts_active_count
+    intent: Count active weather alerts
+    question: How many weather alerts are currently active?
+  - id: alerts_active_zone
+    intent: List active alerts for a public zone or county
+    question: What active weather alerts affect a particular NWS public zone?
+  - id: alerts_active_area
+    intent: List active alerts for a state or marine area
+    question: What weather alerts are active in a given state?
+  - id: alerts_active_region
+    intent: List active alerts for a marine region
+    question: What active alerts affect a specific marine region?
+  - id: alerts_types
+    intent: List alert types
+    question: What alert types does weather.gov support?
+  - id: alerts_single
+    intent: Get a specific weather alert
+    question: What does a particular weather alert say?
+  phrasing_ops: 8
   slug: weather-gov-alerts-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Aviation API from Weather.gov — 7 operation(s) for aviation.
   name: Weather.gov Aviation API
+  phrasing_intents:
+  - id: cwsu
+    intent: Get a Center Weather Service Unit
+    question: What does a given Center Weather Service Unit do?
+  - id: cwas
+    intent: List Center Weather Advisories for a CWSU
+    question: What weather advisories has a Center Weather Service Unit issued?
+  - id: cwa
+    intent: Get one Center Weather Advisory
+    question: What does a specific Center Weather Advisory say?
+  - id: sigmetQuery
+    intent: List SIGMET and AIRMET advisories
+    question: What SIGMET and AIRMET advisories are in effect right now?
+  - id: sigmetsByATSU
+    intent: List SIGMET and AIRMETs for an ATSU
+    question: What severe weather SIGMET and AIRMET messages are issued for an airspace control facility?
+  - id: sigmetsByATSUByDate
+    intent: List a day's SIGMETs and AIRMETs for an ATSU
+    question: What SIGMETs and AIRMETs did a given ATS unit put out on one particular date?
+  - id: sigmet
+    intent: Get one SIGMET or AIRMET advisory
+    question: What does a specific SIGMET or AIRMET advisory say?
+  phrasing_ops: 7
   slug: weather-gov-aviation-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Glossary API from Weather.gov — 1 operation(s) for glossary.
   name: Weather.gov Glossary API
+  phrasing_intents:
+  - id: glossary
+    intent: Look up weather glossary terms
+    question: What does a meteorological term like dew point or wind chill mean?
+  phrasing_ops: 1
   slug: weather-gov-glossary-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
   description: The Gridpoints API from Weather.gov — 4 operation(s) for gridpoints.
   name: Weather.gov Gridpoints API
+  phrasing_intents:
+  - id: gridpoint
+    intent: Get numerical forecast data for a grid point
+    question: What numerical forecast values does a 2.5km grid area report?
+  - id: gridpoint_forecast
+    intent: Get a textual forecast for a grid point
+    question: What does the textual forecast say for a 2.5km grid area?
+  - id: gridpoint_forecast_hourly
+    intent: Get an hourly forecast for a grid point
+    question: What will the weather be like, hour by hour, at a forecast grid point?
+  - id: gridpoint_stations
+    intent: List observation stations for a grid point
+    question: Which weather stations can I use to verify a 2.5km grid area's forecast?
+  phrasing_ops: 4
   slug: weather-gov-gridpoints-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Icons API from Weather.gov — 3 operation(s) for icons.
   name: Weather.gov Icons API
+  phrasing_intents:
+  - id: icons
+    intent: Get a weather forecast icon
+    question: Can I get a weather icon for a forecast?
+  - id: iconsDualCondition
+    intent: Get a forecast icon
+    question: Can I get a weather forecast icon for two conditions, like partly cloudy and high wind?
+  - id: icons_summary
+    intent: List weather icon codes and descriptions
+    question: What icon codes and descriptions does the weather icon service use?
+  phrasing_ops: 3
   slug: weather-gov-icons-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
   description: The Offices API from Weather.gov — 8 operation(s) for offices.
   name: Weather.gov Offices API
+  phrasing_intents:
+  - id: office
+    intent: Get a forecast office's metadata
+    question: What are the details of a National Weather Service forecast office?
+  - id: office_briefing
+    intent: Get an office's active briefing
+    question: What briefing is currently active for a forecast office?
+  - id: office_briefing_download_latest
+    intent: Get the latest briefing for an office
+    question: What was the most recent briefing issued by a forecast office?
+  - id: office_briefing_download
+    intent: Get a specific briefing for an office
+    question: Can I retrieve an archived briefing by its ID for a forecast office?
+  - id: office_headline
+    intent: Get one news headline for an office
+    question: What does a specific news headline from a forecast office say?
+  - id: office_headlines
+    intent: List an office's news headlines
+    question: What news headlines has a forecast office posted?
+  - id: office_weatherstory
+    intent: Get an office's active weather stories
+    question: What weather stories are currently active for a forecast office?
+  - id: office_weatherstory_image
+    intent: Get the image for a weather story
+    question: Can I download the image that accompanies a weather story?
+  phrasing_ops: 8
   slug: weather-gov-offices-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
   description: The Points API from Weather.gov — 3 operation(s) for points.
   name: Weather.gov Points API
+  phrasing_intents:
+  - id: point
+    intent: Get forecast metadata for a point
+    question: What forecast and observation metadata does weather.gov return for a latitude and longitude?
+  - id: point_radio
+    intent: Get the NOAA Weather Radio script for a point
+    question: Where can I get the NOAA Weather Radio broadcast script for a location?
+  - id: point_stations
+    intent: List observation stations near a point
+    question: Which observation stations are near a given latitude and longitude?
+  phrasing_ops: 3
   slug: weather-gov-points-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 3
   description: The Products API from Weather.gov — 9 operation(s) for products.
   name: Weather.gov Products API
+  phrasing_intents:
+  - id: products_query
+    intent: List text weather products
+    question: What text products has a weather office issued in a location?
+  - id: product_locations
+    intent: List issuance locations for text products
+    question: Which offices issue text weather products?
+  - id: product_types
+    intent: List text product types and codes
+    question: What product codes are used for text weather products?
+  - id: product
+    intent: Get a text weather product
+    question: How do I read the text of a specific weather product?
+  - id: products_type
+    intent: List text products of a type
+    question: What text products are issued under a given type?
+  - id: products_type_locations
+    intent: List issuance locations for a product type
+    question: Which issuing locations can issue text products of a given type?
+  - id: location_products
+    intent: List product types for an issuance location
+    question: What product types does a given issuance location produce?
+  - id: products_type_location
+    intent: List text products from one location of a type
+    question: What text products has a specific location issued for a product type?
+  phrasing_ops: 9
   slug: weather-gov-products-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Radar API from Weather.gov — 7 operation(s) for radar.
   name: Weather.gov Radar API
+  phrasing_intents:
+  - id: radar_servers
+    intent: List radar servers
+    question: Which radar servers are available for weather data?
+  - id: radar_server
+    intent: Get a radar server's metadata
+    question: What metadata is available for one radar server?
+  - id: radar_stations
+    intent: List radar stations
+    question: Which radar stations are operational?
+  - id: radar_station
+    intent: Get a radar station's metadata
+    question: What metadata is available for one radar station?
+  - id: radar_station_alarms
+    intent: Get a radar station's alarms
+    question: Are there any alarms on a radar station?
+  - id: radar_queue
+    intent: Get a radar queue's metadata
+    question: What is in the radar data queue for a given LDM host?
+  - id: radar_profiler
+    intent: Get a radar wind profiler's metadata
+    question: What wind profiler data is available for a radar station?
+  phrasing_ops: 7
   slug: weather-gov-radar-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
   description: The Radio API from Weather.gov — 1 operation(s) for radio.
   name: Weather.gov Radio API
+  phrasing_intents:
+  - id: area_radio
+    intent: Get a NOAA Weather Radio broadcast script
+    question: What script does a NOAA Weather Radio transmitter broadcast?
+  phrasing_ops: 1
   slug: weather-gov-radio-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stations API from Weather.gov — 7 operation(s) for stations.
   name: Weather.gov Stations API
+  phrasing_intents:
+  - id: station_observation_list
+    intent: List a weather station's observations
+    question: What observations have been recorded at a weather station?
+  - id: station_observation_latest
+    intent: Get the latest observation from a station
+    question: What is the most recent observation from a weather station?
+  - id: station_observation_time
+    intent: Get one observation at a specific time
+    question: What did a weather station record at a given timestamp?
+  - id: tafs
+    intent: List a station's terminal forecasts
+    question: What terminal aerodrome forecasts exist for an airport?
+  - id: taf
+    intent: Get one terminal forecast
+    question: What does a specific terminal forecast say for an airport?
+  - id: obs_stations
+    intent: List weather observation stations
+    question: Which weather observation stations are available?
+  - id: obs_station
+    intent: Get a weather station's metadata
+    question: What is the name and location of a weather station?
+  phrasing_ops: 7
   slug: weather-gov-stations-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
   description: The Thumbnails API from Weather.gov — 1 operation(s) for thumbnails.
   name: Weather.gov Thumbnails API
+  phrasing_intents:
+  - id: satellite_thumbnails
+    intent: Get a satellite region thumbnail
+    question: Can I get a thumbnail image for a satellite region?
+  phrasing_ops: 1
   slug: weather-gov-thumbnails-api
 - baseURL: https://api.weather.gov
   baseurl_source: declared
   description: The Zones API from Weather.gov — 6 operation(s) for zones.
   name: Weather.gov Zones API
+  phrasing_intents:
+  - id: zone_list
+    intent: List weather zones
+    question: Which NWS forecast zones cover a given point?
+  - id: zone_list_type
+    intent: List zones of a given type
+    question: What forecast zones exist for a particular area?
+  - id: zone
+    intent: Get metadata for a zone
+    question: What is the name and description of a forecast zone?
+  - id: zone_forecast
+    intent: Get the current forecast for a zone
+    question: What is the current forecast for a forecast zone?
+  - id: zone_obs
+    intent: Get weather observations for a zone
+    question: What weather observations are available in my forecast zone?
+  - id: zone_stations
+    intent: List weather stations in a zone
+    question: Which observation stations cover a given forecast zone?
+  phrasing_ops: 6
   slug: weather-gov-zones-api
 artifact_total: 370
 collections:
@@ -161,6 +390,11 @@ collections:
   name: weather.gov Alerts Zones API
   slug: open-weather-gov-zones-api
 common:
+- group: other
+  href: https://artifacts.apis.io/weather-gov/capabilities/weather-gov-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/weather-gov-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/weather-gov/plans/weather-gov-plans-pricing.yml
   title: ''
@@ -245,325 +479,325 @@ created: '2024-07-02T00:00:00.000Z'
 description: Weather.gov is the official website of the National Weather Service (NWS), operated by NOAA within the US Department of Commerce. The NWS provides weather, hydrologic, and climate forecasts and warnings for the United States, its territories, adjacent waters, and ocean areas. The Weather.gov API provides free, open access to forecasts, alerts, observations, radar data, aviation weather, and geographic zone information across all 50 states and territories.
 examples:
 - key_count: 19
-  name: Weather Gov Alert Atom Entry Example
+  name: Weather.gov Alert Atom Entry Example
   slug: weather-gov-alert-atom-entry-example
 - key_count: 6
-  name: Weather Gov Alert Atom Feed Example
+  name: Weather.gov Alert Atom Feed Example
   slug: weather-gov-alert-atom-feed-example
 - key_count: 0
-  name: Weather Gov Alert Cap Example
+  name: Weather.gov Alert Cap Example
   slug: weather-gov-alert-cap-example
 - key_count: 0
-  name: Weather Gov Alert Certainty Example
+  name: Weather.gov Alert Certainty Example
   slug: weather-gov-alert-certainty-example
 - key_count: 2
-  name: Weather Gov Alert Collection Example
+  name: Weather.gov Alert Collection Example
   slug: weather-gov-alert-collection-example
 - key_count: 0
-  name: Weather Gov Alert Collection Geo Json Example
+  name: Weather.gov Alert Collection Geo Json Example
   slug: weather-gov-alert-collection-geo-json-example
 - key_count: 0
-  name: Weather Gov Alert Collection Json Ld Example
+  name: Weather.gov Alert Collection Json Ld Example
   slug: weather-gov-alert-collection-json-ld-example
 - key_count: 19
-  name: Weather Gov Alert Example
+  name: Weather.gov Alert Example
   slug: weather-gov-alert-example
 - key_count: 0
-  name: Weather Gov Alert Geo Json Example
+  name: Weather.gov Alert Geo Json Example
   slug: weather-gov-alert-geo-json-example
 - key_count: 0
-  name: Weather Gov Alert Id Example
+  name: Weather.gov Alert Id Example
   slug: weather-gov-alert-id-example
 - key_count: 1
-  name: Weather Gov Alert Json Ld Example
+  name: Weather.gov Alert Json Ld Example
   slug: weather-gov-alert-json-ld-example
 - key_count: 0
-  name: Weather Gov Alert Message Type Example
+  name: Weather.gov Alert Message Type Example
   slug: weather-gov-alert-message-type-example
 - key_count: 0
-  name: Weather Gov Alert Severity Example
+  name: Weather.gov Alert Severity Example
   slug: weather-gov-alert-severity-example
 - key_count: 0
-  name: Weather Gov Alert Status Example
+  name: Weather.gov Alert Status Example
   slug: weather-gov-alert-status-example
 - key_count: 0
-  name: Weather Gov Alert Urgency Example
+  name: Weather.gov Alert Urgency Example
   slug: weather-gov-alert-urgency-example
 - key_count: 2
-  name: Weather Gov Alert Xml Parameter Example
+  name: Weather.gov Alert Xml Parameter Example
   slug: weather-gov-alert-xml-parameter-example
 - key_count: 0
-  name: Weather Gov Area Code Example
+  name: Weather.gov Area Code Example
   slug: weather-gov-area-code-example
 - key_count: 9
-  name: Weather Gov Astronomical Data Example
+  name: Weather.gov Astronomical Data Example
   slug: weather-gov-astronomical-data-example
 - key_count: 0
-  name: Weather Gov Atsu Identifier Example
+  name: Weather.gov Atsu Identifier Example
   slug: weather-gov-atsu-identifier-example
 - key_count: 0
-  name: Weather Gov Binary File Example
+  name: Weather.gov Binary File Example
   slug: weather-gov-binary-file-example
 - key_count: 0
-  name: Weather Gov Center Weather Advisory Collection Geo Json Example
+  name: Weather.gov Center Weather Advisory Collection Geo Json Example
   slug: weather-gov-center-weather-advisory-collection-geo-json-example
 - key_count: 7
-  name: Weather Gov Center Weather Advisory Example
+  name: Weather.gov Center Weather Advisory Example
   slug: weather-gov-center-weather-advisory-example
 - key_count: 0
-  name: Weather Gov Center Weather Advisory Geo Json Example
+  name: Weather.gov Center Weather Advisory Geo Json Example
   slug: weather-gov-center-weather-advisory-geo-json-example
 - key_count: 0
-  name: Weather Gov Center Weather Service Unit Json Ld Example
+  name: Weather.gov Center Weather Service Unit Json Ld Example
   slug: weather-gov-center-weather-service-unit-json-ld-example
 - key_count: 0
-  name: Weather Gov Date Example
+  name: Weather.gov Date Example
   slug: weather-gov-date-example
 - key_count: 0
-  name: Weather Gov Geo Json Bounding Box Example
+  name: Weather.gov Geo Json Bounding Box Example
   slug: weather-gov-geo-json-bounding-box-example
 - key_count: 0
-  name: Weather Gov Geo Json Coordinate Example
+  name: Weather.gov Geo Json Coordinate Example
   slug: weather-gov-geo-json-coordinate-example
 - key_count: 2
-  name: Weather Gov Geo Json Feature Collection Example
+  name: Weather.gov Geo Json Feature Collection Example
   slug: weather-gov-geo-json-feature-collection-example
 - key_count: 3
-  name: Weather Gov Geo Json Feature Example
+  name: Weather.gov Geo Json Feature Example
   slug: weather-gov-geo-json-feature-example
 - key_count: 0
-  name: Weather Gov Geo Json Geometry Example
+  name: Weather.gov Geo Json Geometry Example
   slug: weather-gov-geo-json-geometry-example
 - key_count: 0
-  name: Weather Gov Geo Json Line String Example
+  name: Weather.gov Geo Json Line String Example
   slug: weather-gov-geo-json-line-string-example
 - key_count: 0
-  name: Weather Gov Geo Json Polygon Example
+  name: Weather.gov Geo Json Polygon Example
   slug: weather-gov-geo-json-polygon-example
 - key_count: 0
-  name: Weather Gov Geometry String Example
+  name: Weather.gov Geometry String Example
   slug: weather-gov-geometry-string-example
 - key_count: 9
-  name: Weather Gov Gridpoint Example
+  name: Weather.gov Gridpoint Example
   slug: weather-gov-gridpoint-example
 - key_count: 0
-  name: Weather Gov Gridpoint Forecast Units Example
+  name: Weather.gov Gridpoint Forecast Units Example
   slug: weather-gov-gridpoint-forecast-units-example
 - key_count: 0
-  name: Weather Gov Gridpoint Geo Json Example
+  name: Weather.gov Gridpoint Geo Json Example
   slug: weather-gov-gridpoint-geo-json-example
 - key_count: 4
-  name: Weather Gov Gridpoint Hourly Forecast Example
+  name: Weather.gov Gridpoint Hourly Forecast Example
   slug: weather-gov-gridpoint-hourly-forecast-example
 - key_count: 0
-  name: Weather Gov Gridpoint Hourly Forecast Geo Json Example
+  name: Weather.gov Gridpoint Hourly Forecast Geo Json Example
   slug: weather-gov-gridpoint-hourly-forecast-geo-json-example
 - key_count: 0
-  name: Weather Gov Gridpoint Hourly Forecast Json Ld Example
+  name: Weather.gov Gridpoint Hourly Forecast Json Ld Example
   slug: weather-gov-gridpoint-hourly-forecast-json-ld-example
 - key_count: 11
-  name: Weather Gov Gridpoint Hourly Forecast Period Example
+  name: Weather.gov Gridpoint Hourly Forecast Period Example
   slug: weather-gov-gridpoint-hourly-forecast-period-example
 - key_count: 0
-  name: Weather Gov Gridpoint Json Ld Example
+  name: Weather.gov Gridpoint Json Ld Example
   slug: weather-gov-gridpoint-json-ld-example
 - key_count: 1
-  name: Weather Gov Gridpoint Quantitative Value Layer Example
+  name: Weather.gov Gridpoint Quantitative Value Layer Example
   slug: weather-gov-gridpoint-quantitative-value-layer-example
 - key_count: 4
-  name: Weather Gov Gridpoint12H Forecast Example
+  name: Weather.gov Gridpoint12H Forecast Example
   slug: weather-gov-gridpoint12h-forecast-example
 - key_count: 0
-  name: Weather Gov Gridpoint12H Forecast Geo Json Example
+  name: Weather.gov Gridpoint12H Forecast Geo Json Example
   slug: weather-gov-gridpoint12h-forecast-geo-json-example
 - key_count: 0
-  name: Weather Gov Gridpoint12H Forecast Json Ld Example
+  name: Weather.gov Gridpoint12H Forecast Json Ld Example
   slug: weather-gov-gridpoint12h-forecast-json-ld-example
 - key_count: 11
-  name: Weather Gov Gridpoint12H Forecast Period Example
+  name: Weather.gov Gridpoint12H Forecast Period Example
   slug: weather-gov-gridpoint12h-forecast-period-example
 - key_count: 0
-  name: Weather Gov Iso8601 Duration Example
+  name: Weather.gov Iso8601 Duration Example
   slug: weather-gov-iso8601-duration-example
 - key_count: 0
-  name: Weather Gov Iso8601 Interval Example
+  name: Weather.gov Iso8601 Interval Example
   slug: weather-gov-iso8601-interval-example
 - key_count: 0
-  name: Weather Gov Json Ld Context Example
+  name: Weather.gov Json Ld Context Example
   slug: weather-gov-json-ld-context-example
 - key_count: 0
-  name: Weather Gov Land Region Code Example
+  name: Weather.gov Land Region Code Example
   slug: weather-gov-land-region-code-example
 - key_count: 0
-  name: Weather Gov Marine Area Code Example
+  name: Weather.gov Marine Area Code Example
   slug: weather-gov-marine-area-code-example
 - key_count: 0
-  name: Weather Gov Marine Region Code Example
+  name: Weather.gov Marine Region Code Example
   slug: weather-gov-marine-region-code-example
 - key_count: 5
-  name: Weather Gov Metar Phenomenon Example
+  name: Weather.gov Metar Phenomenon Example
   slug: weather-gov-metar-phenomenon-example
 - key_count: 0
-  name: Weather Gov Metar Sky Coverage Example
+  name: Weather.gov Metar Sky Coverage Example
   slug: weather-gov-metar-sky-coverage-example
 - key_count: 0
-  name: Weather Gov Nws Center Weather Service Unit Id Example
+  name: Weather.gov Nws Center Weather Service Unit Id Example
   slug: weather-gov-nws-center-weather-service-unit-id-example
 - key_count: 8
-  name: Weather Gov Nws Connect Document Metadata Example
+  name: Weather.gov Nws Connect Document Metadata Example
   slug: weather-gov-nws-connect-document-metadata-example
 - key_count: 0
-  name: Weather Gov Nws Forecast Office Id Example
+  name: Weather.gov Nws Forecast Office Id Example
   slug: weather-gov-nws-forecast-office-id-example
 - key_count: 0
-  name: Weather Gov Nws National Hq Id Example
+  name: Weather.gov Nws National Hq Id Example
   slug: weather-gov-nws-national-hq-id-example
 - key_count: 0
-  name: Weather Gov Nws Office Id Example
+  name: Weather.gov Nws Office Id Example
   slug: weather-gov-nws-office-id-example
 - key_count: 0
-  name: Weather Gov Nws Regional Hq Id Example
+  name: Weather.gov Nws Regional Hq Id Example
   slug: weather-gov-nws-regional-hq-id-example
 - key_count: 0
-  name: Weather Gov Nws Zone Id Example
+  name: Weather.gov Nws Zone Id Example
   slug: weather-gov-nws-zone-id-example
 - key_count: 0
-  name: Weather Gov Nws Zone Type Example
+  name: Weather.gov Nws Zone Type Example
   slug: weather-gov-nws-zone-type-example
 - key_count: 0
-  name: Weather Gov Observation Collection Geo Json Example
+  name: Weather.gov Observation Collection Geo Json Example
   slug: weather-gov-observation-collection-geo-json-example
 - key_count: 1
-  name: Weather Gov Observation Collection Json Ld Example
+  name: Weather.gov Observation Collection Json Ld Example
   slug: weather-gov-observation-collection-json-ld-example
 - key_count: 9
-  name: Weather Gov Observation Example
+  name: Weather.gov Observation Example
   slug: weather-gov-observation-example
 - key_count: 0
-  name: Weather Gov Observation Geo Json Example
+  name: Weather.gov Observation Geo Json Example
   slug: weather-gov-observation-geo-json-example
 - key_count: 0
-  name: Weather Gov Observation Json Ld Example
+  name: Weather.gov Observation Json Ld Example
   slug: weather-gov-observation-json-ld-example
 - key_count: 0
-  name: Weather Gov Observation Station Collection Geo Json Example
+  name: Weather.gov Observation Station Collection Geo Json Example
   slug: weather-gov-observation-station-collection-geo-json-example
 - key_count: 2
-  name: Weather Gov Observation Station Collection Json Ld Example
+  name: Weather.gov Observation Station Collection Json Ld Example
   slug: weather-gov-observation-station-collection-json-ld-example
 - key_count: 10
-  name: Weather Gov Observation Station Example
+  name: Weather.gov Observation Station Example
   slug: weather-gov-observation-station-example
 - key_count: 0
-  name: Weather Gov Observation Station Geo Json Example
+  name: Weather.gov Observation Station Geo Json Example
   slug: weather-gov-observation-station-geo-json-example
 - key_count: 0
-  name: Weather Gov Observation Station Json Ld Example
+  name: Weather.gov Observation Station Json Ld Example
   slug: weather-gov-observation-station-json-ld-example
 - key_count: 0
-  name: Weather Gov Office Briefing Example
+  name: Weather.gov Office Briefing Example
   slug: weather-gov-office-briefing-example
 - key_count: 15
-  name: Weather Gov Office Example
+  name: Weather.gov Office Example
   slug: weather-gov-office-example
 - key_count: 1
-  name: Weather Gov Office Headline Collection Example
+  name: Weather.gov Office Headline Collection Example
   slug: weather-gov-office-headline-collection-example
 - key_count: 9
-  name: Weather Gov Office Headline Example
+  name: Weather.gov Office Headline Example
   slug: weather-gov-office-headline-example
 - key_count: 0
-  name: Weather Gov Office Weather Story Collection Example
+  name: Weather.gov Office Weather Story Collection Example
   slug: weather-gov-office-weather-story-collection-example
 - key_count: 0
-  name: Weather Gov Office Weather Story Example
+  name: Weather.gov Office Weather Story Example
   slug: weather-gov-office-weather-story-example
 - key_count: 1
-  name: Weather Gov Pagination Info Example
+  name: Weather.gov Pagination Info Example
   slug: weather-gov-pagination-info-example
 - key_count: 16
-  name: Weather Gov Point Example
+  name: Weather.gov Point Example
   slug: weather-gov-point-example
 - key_count: 0
-  name: Weather Gov Point Geo Json Example
+  name: Weather.gov Point Geo Json Example
   slug: weather-gov-point-geo-json-example
 - key_count: 0
-  name: Weather Gov Point Json Ld Example
+  name: Weather.gov Point Json Ld Example
   slug: weather-gov-point-json-ld-example
 - key_count: 0
-  name: Weather Gov Point String Example
+  name: Weather.gov Point String Example
   slug: weather-gov-point-string-example
 - key_count: 3
-  name: Weather Gov Quantitative Value Example
+  name: Weather.gov Quantitative Value Example
   slug: weather-gov-quantitative-value-example
 - key_count: 0
-  name: Weather Gov Region Code Example
+  name: Weather.gov Region Code Example
   slug: weather-gov-region-code-example
 - key_count: 2
-  name: Weather Gov Relative Location Example
+  name: Weather.gov Relative Location Example
   slug: weather-gov-relative-location-example
 - key_count: 0
-  name: Weather Gov Relative Location Geo Json Example
+  name: Weather.gov Relative Location Geo Json Example
   slug: weather-gov-relative-location-geo-json-example
 - key_count: 0
-  name: Weather Gov Relative Location Json Ld Example
+  name: Weather.gov Relative Location Json Ld Example
   slug: weather-gov-relative-location-json-ld-example
 - key_count: 0
-  name: Weather Gov Sigmet Collection Geo Json Example
+  name: Weather.gov Sigmet Collection Geo Json Example
   slug: weather-gov-sigmet-collection-geo-json-example
 - key_count: 4
-  name: Weather Gov Sigmet Example
+  name: Weather.gov Sigmet Example
   slug: weather-gov-sigmet-example
 - key_count: 0
-  name: Weather Gov Sigmet Geo Json Example
+  name: Weather.gov Sigmet Geo Json Example
   slug: weather-gov-sigmet-geo-json-example
 - key_count: 0
-  name: Weather Gov Sigmet Sequence Number Example
+  name: Weather.gov Sigmet Sequence Number Example
   slug: weather-gov-sigmet-sequence-number-example
 - key_count: 0
-  name: Weather Gov State Territory Code Example
+  name: Weather.gov State Territory Code Example
   slug: weather-gov-state-territory-code-example
 - key_count: 1
-  name: Weather Gov Text Product Collection Example
+  name: Weather.gov Text Product Collection Example
   slug: weather-gov-text-product-collection-example
 - key_count: 8
-  name: Weather Gov Text Product Example
+  name: Weather.gov Text Product Example
   slug: weather-gov-text-product-example
 - key_count: 1
-  name: Weather Gov Text Product Location Collection Example
+  name: Weather.gov Text Product Location Collection Example
   slug: weather-gov-text-product-location-collection-example
 - key_count: 1
-  name: Weather Gov Text Product Type Collection Example
+  name: Weather.gov Text Product Type Collection Example
   slug: weather-gov-text-product-type-collection-example
 - key_count: 0
-  name: Weather Gov Time Example
+  name: Weather.gov Time Example
   slug: weather-gov-time-example
 - key_count: 0
-  name: Weather Gov Unit Of Measure Example
+  name: Weather.gov Unit Of Measure Example
   slug: weather-gov-unit-of-measure-example
 - key_count: 0
-  name: Weather Gov Zone Collection Geo Json Example
+  name: Weather.gov Zone Collection Geo Json Example
   slug: weather-gov-zone-collection-geo-json-example
 - key_count: 1
-  name: Weather Gov Zone Collection Json Ld Example
+  name: Weather.gov Zone Collection Json Ld Example
   slug: weather-gov-zone-collection-json-ld-example
 - key_count: 12
-  name: Weather Gov Zone Example
+  name: Weather.gov Zone Example
   slug: weather-gov-zone-example
 - key_count: 3
-  name: Weather Gov Zone Forecast Example
+  name: Weather.gov Zone Forecast Example
   slug: weather-gov-zone-forecast-example
 - key_count: 0
-  name: Weather Gov Zone Forecast Geo Json Example
+  name: Weather.gov Zone Forecast Geo Json Example
   slug: weather-gov-zone-forecast-geo-json-example
 - key_count: 0
-  name: Weather Gov Zone Forecast Json Ld Example
+  name: Weather.gov Zone Forecast Json Ld Example
   slug: weather-gov-zone-forecast-json-ld-example
 - key_count: 0
-  name: Weather Gov Zone Geo Json Example
+  name: Weather.gov Zone Geo Json Example
   slug: weather-gov-zone-geo-json-example
 - key_count: 0
-  name: Weather Gov Zone Json Ld Example
+  name: Weather.gov Zone Json Ld Example
   slug: weather-gov-zone-json-ld-example
 features:
 - description: No API key required (only a User-Agent header); completely free for any use.
@@ -585,7 +819,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Weather Gov Finops
+  name: Weather.gov Finops
   primary_unit: request
   service_category: API
   slug: weather-gov-finops
@@ -914,325 +1148,325 @@ json_schemas:
   property_count: 18
   slug: weather-gov-zone
 json_structures:
-- name: Weather Gov Alert Atom Entry Structure
+- name: Weather.gov Alert Atom Entry Structure
   property_count: 19
   slug: weather-gov-alert-atom-entry-structure
-- name: Weather Gov Alert Atom Feed Structure
+- name: Weather.gov Alert Atom Feed Structure
   property_count: 6
   slug: weather-gov-alert-atom-feed-structure
-- name: Weather Gov Alert Cap Structure
+- name: Weather.gov Alert Cap Structure
   property_count: 0
   slug: weather-gov-alert-cap-structure
-- name: Weather Gov Alert Certainty Structure
+- name: Weather.gov Alert Certainty Structure
   property_count: 0
   slug: weather-gov-alert-certainty-structure
-- name: Weather Gov Alert Collection Geo Json Structure
+- name: Weather.gov Alert Collection Geo Json Structure
   property_count: 0
   slug: weather-gov-alert-collection-geo-json-structure
-- name: Weather Gov Alert Collection Json Ld Structure
+- name: Weather.gov Alert Collection Json Ld Structure
   property_count: 0
   slug: weather-gov-alert-collection-json-ld-structure
-- name: Weather Gov Alert Collection Structure
+- name: Weather.gov Alert Collection Structure
   property_count: 3
   slug: weather-gov-alert-collection-structure
-- name: Weather Gov Alert Geo Json Structure
+- name: Weather.gov Alert Geo Json Structure
   property_count: 0
   slug: weather-gov-alert-geo-json-structure
-- name: Weather Gov Alert Id Structure
+- name: Weather.gov Alert Id Structure
   property_count: 0
   slug: weather-gov-alert-id-structure
-- name: Weather Gov Alert Json Ld Structure
+- name: Weather.gov Alert Json Ld Structure
   property_count: 1
   slug: weather-gov-alert-json-ld-structure
-- name: Weather Gov Alert Message Type Structure
+- name: Weather.gov Alert Message Type Structure
   property_count: 0
   slug: weather-gov-alert-message-type-structure
-- name: Weather Gov Alert Severity Structure
+- name: Weather.gov Alert Severity Structure
   property_count: 0
   slug: weather-gov-alert-severity-structure
-- name: Weather Gov Alert Status Structure
+- name: Weather.gov Alert Status Structure
   property_count: 0
   slug: weather-gov-alert-status-structure
-- name: Weather Gov Alert Structure
+- name: Weather.gov Alert Structure
   property_count: 30
   slug: weather-gov-alert-structure
-- name: Weather Gov Alert Urgency Structure
+- name: Weather.gov Alert Urgency Structure
   property_count: 0
   slug: weather-gov-alert-urgency-structure
-- name: Weather Gov Alert Xml Parameter Structure
+- name: Weather.gov Alert Xml Parameter Structure
   property_count: 2
   slug: weather-gov-alert-xml-parameter-structure
-- name: Weather Gov Area Code Structure
+- name: Weather.gov Area Code Structure
   property_count: 0
   slug: weather-gov-area-code-structure
-- name: Weather Gov Astronomical Data Structure
+- name: Weather.gov Astronomical Data Structure
   property_count: 9
   slug: weather-gov-astronomical-data-structure
-- name: Weather Gov Atsu Identifier Structure
+- name: Weather.gov Atsu Identifier Structure
   property_count: 0
   slug: weather-gov-atsu-identifier-structure
-- name: Weather Gov Binary File Structure
+- name: Weather.gov Binary File Structure
   property_count: 0
   slug: weather-gov-binary-file-structure
-- name: Weather Gov Center Weather Advisory Collection Geo Json Structure
+- name: Weather.gov Center Weather Advisory Collection Geo Json Structure
   property_count: 0
   slug: weather-gov-center-weather-advisory-collection-geo-json-structure
-- name: Weather Gov Center Weather Advisory Geo Json Structure
+- name: Weather.gov Center Weather Advisory Geo Json Structure
   property_count: 0
   slug: weather-gov-center-weather-advisory-geo-json-structure
-- name: Weather Gov Center Weather Advisory Structure
+- name: Weather.gov Center Weather Advisory Structure
   property_count: 8
   slug: weather-gov-center-weather-advisory-structure
-- name: Weather Gov Center Weather Service Unit Json Ld Structure
+- name: Weather.gov Center Weather Service Unit Json Ld Structure
   property_count: 0
   slug: weather-gov-center-weather-service-unit-json-ld-structure
-- name: Weather Gov Date Structure
+- name: Weather.gov Date Structure
   property_count: 0
   slug: weather-gov-date-structure
-- name: Weather Gov Geo Json Bounding Box Structure
+- name: Weather.gov Geo Json Bounding Box Structure
   property_count: 0
   slug: weather-gov-geo-json-bounding-box-structure
-- name: Weather Gov Geo Json Coordinate Structure
+- name: Weather.gov Geo Json Coordinate Structure
   property_count: 0
   slug: weather-gov-geo-json-coordinate-structure
-- name: Weather Gov Geo Json Feature Collection Structure
+- name: Weather.gov Geo Json Feature Collection Structure
   property_count: 3
   slug: weather-gov-geo-json-feature-collection-structure
-- name: Weather Gov Geo Json Feature Structure
+- name: Weather.gov Geo Json Feature Structure
   property_count: 5
   slug: weather-gov-geo-json-feature-structure
-- name: Weather Gov Geo Json Geometry Structure
+- name: Weather.gov Geo Json Geometry Structure
   property_count: 0
   slug: weather-gov-geo-json-geometry-structure
-- name: Weather Gov Geo Json Line String Structure
+- name: Weather.gov Geo Json Line String Structure
   property_count: 0
   slug: weather-gov-geo-json-line-string-structure
-- name: Weather Gov Geo Json Polygon Structure
+- name: Weather.gov Geo Json Polygon Structure
   property_count: 0
   slug: weather-gov-geo-json-polygon-structure
-- name: Weather Gov Geometry String Structure
+- name: Weather.gov Geometry String Structure
   property_count: 0
   slug: weather-gov-geometry-string-structure
-- name: Weather Gov Gridpoint Forecast Units Structure
+- name: Weather.gov Gridpoint Forecast Units Structure
   property_count: 0
   slug: weather-gov-gridpoint-forecast-units-structure
-- name: Weather Gov Gridpoint Geo Json Structure
+- name: Weather.gov Gridpoint Geo Json Structure
   property_count: 0
   slug: weather-gov-gridpoint-geo-json-structure
-- name: Weather Gov Gridpoint Hourly Forecast Geo Json Structure
+- name: Weather.gov Gridpoint Hourly Forecast Geo Json Structure
   property_count: 0
   slug: weather-gov-gridpoint-hourly-forecast-geo-json-structure
-- name: Weather Gov Gridpoint Hourly Forecast Json Ld Structure
+- name: Weather.gov Gridpoint Hourly Forecast Json Ld Structure
   property_count: 0
   slug: weather-gov-gridpoint-hourly-forecast-json-ld-structure
-- name: Weather Gov Gridpoint Hourly Forecast Period Structure
+- name: Weather.gov Gridpoint Hourly Forecast Period Structure
   property_count: 17
   slug: weather-gov-gridpoint-hourly-forecast-period-structure
-- name: Weather Gov Gridpoint Hourly Forecast Structure
+- name: Weather.gov Gridpoint Hourly Forecast Structure
   property_count: 9
   slug: weather-gov-gridpoint-hourly-forecast-structure
-- name: Weather Gov Gridpoint Json Ld Structure
+- name: Weather.gov Gridpoint Json Ld Structure
   property_count: 0
   slug: weather-gov-gridpoint-json-ld-structure
-- name: Weather Gov Gridpoint Quantitative Value Layer Structure
+- name: Weather.gov Gridpoint Quantitative Value Layer Structure
   property_count: 2
   slug: weather-gov-gridpoint-quantitative-value-layer-structure
-- name: Weather Gov Gridpoint Structure
+- name: Weather.gov Gridpoint Structure
   property_count: 13
   slug: weather-gov-gridpoint-structure
-- name: Weather Gov Gridpoint12H Forecast Geo Json Structure
+- name: Weather.gov Gridpoint12H Forecast Geo Json Structure
   property_count: 0
   slug: weather-gov-gridpoint12h-forecast-geo-json-structure
-- name: Weather Gov Gridpoint12H Forecast Json Ld Structure
+- name: Weather.gov Gridpoint12H Forecast Json Ld Structure
   property_count: 0
   slug: weather-gov-gridpoint12h-forecast-json-ld-structure
-- name: Weather Gov Gridpoint12H Forecast Period Structure
+- name: Weather.gov Gridpoint12H Forecast Period Structure
   property_count: 15
   slug: weather-gov-gridpoint12h-forecast-period-structure
-- name: Weather Gov Gridpoint12H Forecast Structure
+- name: Weather.gov Gridpoint12H Forecast Structure
   property_count: 9
   slug: weather-gov-gridpoint12h-forecast-structure
-- name: Weather Gov Iso8601 Duration Structure
+- name: Weather.gov Iso8601 Duration Structure
   property_count: 0
   slug: weather-gov-iso8601-duration-structure
-- name: Weather Gov Iso8601 Interval Structure
+- name: Weather.gov Iso8601 Interval Structure
   property_count: 0
   slug: weather-gov-iso8601-interval-structure
-- name: Weather Gov Json Ld Context Structure
+- name: Weather.gov Json Ld Context Structure
   property_count: 0
   slug: weather-gov-json-ld-context-structure
-- name: Weather Gov Land Region Code Structure
+- name: Weather.gov Land Region Code Structure
   property_count: 0
   slug: weather-gov-land-region-code-structure
-- name: Weather Gov Marine Area Code Structure
+- name: Weather.gov Marine Area Code Structure
   property_count: 0
   slug: weather-gov-marine-area-code-structure
-- name: Weather Gov Marine Region Code Structure
+- name: Weather.gov Marine Region Code Structure
   property_count: 0
   slug: weather-gov-marine-region-code-structure
-- name: Weather Gov Metar Phenomenon Structure
+- name: Weather.gov Metar Phenomenon Structure
   property_count: 5
   slug: weather-gov-metar-phenomenon-structure
-- name: Weather Gov Metar Sky Coverage Structure
+- name: Weather.gov Metar Sky Coverage Structure
   property_count: 0
   slug: weather-gov-metar-sky-coverage-structure
-- name: Weather Gov Nws Center Weather Service Unit Id Structure
+- name: Weather.gov Nws Center Weather Service Unit Id Structure
   property_count: 0
   slug: weather-gov-nws-center-weather-service-unit-id-structure
-- name: Weather Gov Nws Connect Document Metadata Structure
+- name: Weather.gov Nws Connect Document Metadata Structure
   property_count: 8
   slug: weather-gov-nws-connect-document-metadata-structure
-- name: Weather Gov Nws Forecast Office Id Structure
+- name: Weather.gov Nws Forecast Office Id Structure
   property_count: 0
   slug: weather-gov-nws-forecast-office-id-structure
-- name: Weather Gov Nws National Hq Id Structure
+- name: Weather.gov Nws National Hq Id Structure
   property_count: 0
   slug: weather-gov-nws-national-hq-id-structure
-- name: Weather Gov Nws Office Id Structure
+- name: Weather.gov Nws Office Id Structure
   property_count: 0
   slug: weather-gov-nws-office-id-structure
-- name: Weather Gov Nws Regional Hq Id Structure
+- name: Weather.gov Nws Regional Hq Id Structure
   property_count: 0
   slug: weather-gov-nws-regional-hq-id-structure
-- name: Weather Gov Nws Zone Id Structure
+- name: Weather.gov Nws Zone Id Structure
   property_count: 0
   slug: weather-gov-nws-zone-id-structure
-- name: Weather Gov Nws Zone Type Structure
+- name: Weather.gov Nws Zone Type Structure
   property_count: 0
   slug: weather-gov-nws-zone-type-structure
-- name: Weather Gov Observation Collection Geo Json Structure
+- name: Weather.gov Observation Collection Geo Json Structure
   property_count: 0
   slug: weather-gov-observation-collection-geo-json-structure
-- name: Weather Gov Observation Collection Json Ld Structure
+- name: Weather.gov Observation Collection Json Ld Structure
   property_count: 3
   slug: weather-gov-observation-collection-json-ld-structure
-- name: Weather Gov Observation Geo Json Structure
+- name: Weather.gov Observation Geo Json Structure
   property_count: 0
   slug: weather-gov-observation-geo-json-structure
-- name: Weather Gov Observation Json Ld Structure
+- name: Weather.gov Observation Json Ld Structure
   property_count: 0
   slug: weather-gov-observation-json-ld-structure
-- name: Weather Gov Observation Station Collection Geo Json Structure
+- name: Weather.gov Observation Station Collection Geo Json Structure
   property_count: 0
   slug: weather-gov-observation-station-collection-geo-json-structure
-- name: Weather Gov Observation Station Collection Json Ld Structure
+- name: Weather.gov Observation Station Collection Json Ld Structure
   property_count: 4
   slug: weather-gov-observation-station-collection-json-ld-structure
-- name: Weather Gov Observation Station Geo Json Structure
+- name: Weather.gov Observation Station Geo Json Structure
   property_count: 0
   slug: weather-gov-observation-station-geo-json-structure
-- name: Weather Gov Observation Station Json Ld Structure
+- name: Weather.gov Observation Station Json Ld Structure
   property_count: 0
   slug: weather-gov-observation-station-json-ld-structure
-- name: Weather Gov Observation Station Structure
+- name: Weather.gov Observation Station Structure
   property_count: 15
   slug: weather-gov-observation-station-structure
-- name: Weather Gov Observation Structure
+- name: Weather.gov Observation Structure
   property_count: 30
   slug: weather-gov-observation-structure
-- name: Weather Gov Office Briefing Structure
+- name: Weather.gov Office Briefing Structure
   property_count: 0
   slug: weather-gov-office-briefing-structure
-- name: Weather Gov Office Headline Collection Structure
+- name: Weather.gov Office Headline Collection Structure
   property_count: 2
   slug: weather-gov-office-headline-collection-structure
-- name: Weather Gov Office Headline Structure
+- name: Weather.gov Office Headline Structure
   property_count: 11
   slug: weather-gov-office-headline-structure
-- name: Weather Gov Office Structure
+- name: Weather.gov Office Structure
   property_count: 16
   slug: weather-gov-office-structure
-- name: Weather Gov Office Weather Story Collection Structure
+- name: Weather.gov Office Weather Story Collection Structure
   property_count: 0
   slug: weather-gov-office-weather-story-collection-structure
-- name: Weather Gov Office Weather Story Structure
+- name: Weather.gov Office Weather Story Structure
   property_count: 0
   slug: weather-gov-office-weather-story-structure
-- name: Weather Gov Pagination Info Structure
+- name: Weather.gov Pagination Info Structure
   property_count: 1
   slug: weather-gov-pagination-info-structure
-- name: Weather Gov Point Geo Json Structure
+- name: Weather.gov Point Geo Json Structure
   property_count: 0
   slug: weather-gov-point-geo-json-structure
-- name: Weather Gov Point Json Ld Structure
+- name: Weather.gov Point Json Ld Structure
   property_count: 0
   slug: weather-gov-point-json-ld-structure
-- name: Weather Gov Point String Structure
+- name: Weather.gov Point String Structure
   property_count: 0
   slug: weather-gov-point-string-structure
-- name: Weather Gov Point Structure
+- name: Weather.gov Point Structure
   property_count: 22
   slug: weather-gov-point-structure
-- name: Weather Gov Quantitative Value Structure
+- name: Weather.gov Quantitative Value Structure
   property_count: 5
   slug: weather-gov-quantitative-value-structure
-- name: Weather Gov Region Code Structure
+- name: Weather.gov Region Code Structure
   property_count: 0
   slug: weather-gov-region-code-structure
-- name: Weather Gov Relative Location Geo Json Structure
+- name: Weather.gov Relative Location Geo Json Structure
   property_count: 0
   slug: weather-gov-relative-location-geo-json-structure
-- name: Weather Gov Relative Location Json Ld Structure
+- name: Weather.gov Relative Location Json Ld Structure
   property_count: 0
   slug: weather-gov-relative-location-json-ld-structure
-- name: Weather Gov Relative Location Structure
+- name: Weather.gov Relative Location Structure
   property_count: 4
   slug: weather-gov-relative-location-structure
-- name: Weather Gov Sigmet Collection Geo Json Structure
+- name: Weather.gov Sigmet Collection Geo Json Structure
   property_count: 0
   slug: weather-gov-sigmet-collection-geo-json-structure
-- name: Weather Gov Sigmet Geo Json Structure
+- name: Weather.gov Sigmet Geo Json Structure
   property_count: 0
   slug: weather-gov-sigmet-geo-json-structure
-- name: Weather Gov Sigmet Sequence Number Structure
+- name: Weather.gov Sigmet Sequence Number Structure
   property_count: 0
   slug: weather-gov-sigmet-sequence-number-structure
-- name: Weather Gov Sigmet Structure
+- name: Weather.gov Sigmet Structure
   property_count: 8
   slug: weather-gov-sigmet-structure
-- name: Weather Gov State Territory Code Structure
+- name: Weather.gov State Territory Code Structure
   property_count: 0
   slug: weather-gov-state-territory-code-structure
-- name: Weather Gov Text Product Collection Structure
+- name: Weather.gov Text Product Collection Structure
   property_count: 2
   slug: weather-gov-text-product-collection-structure
-- name: Weather Gov Text Product Location Collection Structure
+- name: Weather.gov Text Product Location Collection Structure
   property_count: 2
   slug: weather-gov-text-product-location-collection-structure
-- name: Weather Gov Text Product Structure
+- name: Weather.gov Text Product Structure
   property_count: 9
   slug: weather-gov-text-product-structure
-- name: Weather Gov Text Product Type Collection Structure
+- name: Weather.gov Text Product Type Collection Structure
   property_count: 2
   slug: weather-gov-text-product-type-collection-structure
-- name: Weather Gov Time Structure
+- name: Weather.gov Time Structure
   property_count: 0
   slug: weather-gov-time-structure
-- name: Weather Gov Unit Of Measure Structure
+- name: Weather.gov Unit Of Measure Structure
   property_count: 0
   slug: weather-gov-unit-of-measure-structure
-- name: Weather Gov Zone Collection Geo Json Structure
+- name: Weather.gov Zone Collection Geo Json Structure
   property_count: 0
   slug: weather-gov-zone-collection-geo-json-structure
-- name: Weather Gov Zone Collection Json Ld Structure
+- name: Weather.gov Zone Collection Json Ld Structure
   property_count: 2
   slug: weather-gov-zone-collection-json-ld-structure
-- name: Weather Gov Zone Forecast Geo Json Structure
+- name: Weather.gov Zone Forecast Geo Json Structure
   property_count: 0
   slug: weather-gov-zone-forecast-geo-json-structure
-- name: Weather Gov Zone Forecast Json Ld Structure
+- name: Weather.gov Zone Forecast Json Ld Structure
   property_count: 0
   slug: weather-gov-zone-forecast-json-ld-structure
-- name: Weather Gov Zone Forecast Structure
+- name: Weather.gov Zone Forecast Structure
   property_count: 5
   slug: weather-gov-zone-forecast-structure
-- name: Weather Gov Zone Geo Json Structure
+- name: Weather.gov Zone Geo Json Structure
   property_count: 0
   slug: weather-gov-zone-geo-json-structure
-- name: Weather Gov Zone Json Ld Structure
+- name: Weather.gov Zone Json Ld Structure
   property_count: 0
   slug: weather-gov-zone-json-ld-structure
-- name: Weather Gov Zone Structure
+- name: Weather.gov Zone Structure
   property_count: 18
   slug: weather-gov-zone-structure
 jsonld:
@@ -1245,21 +1479,21 @@ modified: '2026-10-06'
 name: Weather.gov
 nav: Providers
 network: true
-overview: 'Weather.gov publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Aviation API, Glossary API, and 10 more. Tagged areas include Weather, Government, United States, Forecasting, and Alerts.
+overview: 'Weather.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Alerts API, Aviation API, Glossary API, and 10 more. Tagged areas include Weather, Government, United States, Forecasting, and Alerts.
 
 
   The Weather.gov catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Weather.gov''s developer surface includes engineering blog, authentication, documentation, API reference, developer portal, and 13 more developer resources.'
+  Weather.gov''s developer surface includes engineering blog, authentication, documentation, API reference, developer portal, and 14 more developer resources.'
 plans:
-- name: Weather Gov Plans Pricing
+- name: Weather.gov Plans Pricing
   plan_count: 3
   slug: weather-gov-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Weather Gov Rate Limits
+  name: Weather.gov Rate Limits
   slug: weather-gov-rate-limits
 rules:
 - authorship: generated
@@ -1287,22 +1521,33 @@ rules:
   slug: weather-gov-spectral-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 38.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 60.8
+    contract_quality: 70.4
     developer_ergonomics: 40.5
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1310,7 +1555,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.6
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1323,9 +1568,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -1334,11 +1579,11 @@ score:
 screenshot: https://apis.io/screenshots/weather-gov/weather-gov-2026-06-20T201308.png
 security:
 - kind: authentication
-  name: Weather Gov Authentication
+  name: Weather.gov Authentication
   slug: weather-gov-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Weather Gov Domain Security
+  name: Weather.gov Domain Security
   slug: weather-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: weather-gov

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-06'
+  score: 53.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Certscore Ai Agentic Access
+  name: certscore-ai Agentic Access
   operation_count: 15
   slug: certscore-ai-agentic-access
   summary_line: 15 operations · 2 acting
@@ -59,6 +63,7 @@ apis:
   slug: certscore-ai-auth-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Diagnostics API from certscore-ai — 1 operation(s) for diagnostics.
   name: certscore-ai Diagnostics API
   slug: certscore-ai-diagnostics-api
@@ -245,6 +250,16 @@ common:
   title: ''
   type: SDKs
   url: https://www.npmjs.com/package/@certscore/sdk
+- group: commercial
+  href: https://artifacts.apis.io/certscore-ai/terms/certscore-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/certscore-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/certscore-ai/privacy/certscore-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/certscore-ai-privacy-policy.yml
 created: '2026-10-29'
 description: CertScore.ai provides automated privacy and security scanning for public websites, detecting cookies, trackers, consent mechanisms, and privacy policy signals. Users can run free scans, review detailed evidence, and integrate findings into compliance workflows, helping organizations understand data collection practices and improve transparency for visitors.
 image: https://certscore.ai/images/social/website-privacy-scanner.png
@@ -262,17 +277,17 @@ modified: '2026-10-29'
 name: certscore-ai
 nav: Providers
 network: true
-overview: 'certscore-ai publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Diagnostics API, Domains API, and 5 more. Tagged areas include Company, Privacy, Security, Scanning, and Compliance.
+overview: 'certscore-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Auth API, Diagnostics API, Domains API, and 5 more. Tagged areas include Company, Privacy, Security, Scanning, and Compliance.
 
 
   The certscore-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  certscore-ai''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, changelog, and 28 more developer resources.'
-random_paper: 17
+  certscore-ai''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, changelog, and 30 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Certscore Ai Rate Limits
+  name: certscore-ai Rate Limits
   slug: certscore-ai-rate-limits
 rules:
 - authorship: generated
@@ -288,30 +303,47 @@ rules:
     warn: 2
   slug: certscore-ai-rules
 score:
-  band: developing
-  composite: 44.4
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.18
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 57.0
-    developer_ergonomics: 44.5
-    discoverability: 75.8
-    operational_transparency: 34.2
+    contract_quality: 64.1
+    developer_ergonomics: 63.6
+    discoverability: 86.7
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.3
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,25 +359,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/certscore-ai/certscore-ai-2026-11-03T123732.png
 security:
 - kind: authentication
-  name: Certscore Ai Authentication
+  name: certscore-ai Authentication
   slug: certscore-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Certscore Ai Domain Security
+  name: certscore-ai Domain Security
   slug: certscore-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Certscore Ai Vulnerability Disclosure
+  name: certscore-ai Vulnerability Disclosure
   slug: certscore-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

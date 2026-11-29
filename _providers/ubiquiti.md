@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,26 +68,63 @@ apis:
   baseurl_source: declared
   description: UniFi devices managed by the account's hosts
   name: Ubiquiti Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List UniFi devices
+    question: Which UniFi devices are managed by my hosts?
+  phrasing_ops: 1
   slug: ubiquiti-devices-api
 - baseURL: https://api.ui.com/v1
   baseurl_source: declared
   description: UniFi OS consoles linked to the UI account
   name: Ubiquiti Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List UniFi OS consoles
+    question: Which UniFi OS consoles are in my account?
+  - id: getHostById
+    intent: Get a UniFi OS console
+    question: What is the status of one UniFi OS console?
+  phrasing_ops: 2
   slug: ubiquiti-hosts-api
 - baseURL: https://api.ui.com/v1
   baseurl_source: declared
   description: WAN performance metrics (latency, packet loss, uptime, bandwidth)
   name: Ubiquiti ISP Metrics API
+  phrasing_intents:
+  - id: getIspMetrics
+    intent: Get ISP performance metrics
+    question: How has my ISP performed over the last 24 hours?
+  - id: queryIspMetrics
+    intent: Query ISP metrics for specific sites
+    question: Can I see ISP metrics for just a few sites instead of all of them?
+  phrasing_ops: 2
   slug: ubiquiti-isp-metrics-api
 - baseURL: https://api.ui.com/v1
   baseurl_source: declared
   description: SD-WAN configurations and deployment status
   name: Ubiquiti SD-WAN API
+  phrasing_intents:
+  - id: listSdwanConfigs
+    intent: List SD-WAN configurations
+    question: Which SD-WAN configurations exist in my account?
+  - id: getSdwanConfigById
+    intent: Get an SD-WAN configuration
+    question: How do I view the details of one SD-WAN configuration?
+  - id: getSdwanConfigStatus
+    intent: Check an SD-WAN configuration's status
+    question: Has my SD-WAN configuration been deployed yet?
+  phrasing_ops: 3
   slug: ubiquiti-sd-wan-api
 - baseURL: https://api.ui.com/v1
   baseurl_source: declared
   description: UniFi Network application sites
   name: Ubiquiti Sites API
+  phrasing_intents:
+  - id: listSites
+    intent: List UniFi Network sites
+    question: Which UniFi Network sites belong to my account?
+  phrasing_ops: 1
   slug: ubiquiti-sites-api
 artifact_total: 33
 collections:
@@ -253,6 +294,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/ubiquiti-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubiquiti/terms/ubiquiti-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ubiquiti-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ubiquiti/privacy/ubiquiti-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ubiquiti-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ubiquiti/eligibility/ubiquiti-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ubiquiti-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ubiquiti/ai-preferences/ubiquiti-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ubiquiti-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubiquiti/data-license/ubiquiti-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ubiquiti-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: 'Ubiquiti Inc. (NYSE: UI) is an American networking technology company that designs and sells wireless and wired network products for enterprises, service providers, and consumers under the UniFi, UISP, AmpliFi, airMAX, airFiber, and EdgeMax brands. UniFi is a full-stack platform spanning WiFi, switching, routing, identity, surveillance (Protect), access control (Access), and VoIP (Talk), managed locally by the UniFi Network Controller and globally via the UniFi Site Manager cloud at unifi.ui.com. UISP is Ubiquiti''s ISP platform combining a Network Management System (NMS) and a Customer Relationship Management (CRM) module for wireless and fiber service providers. The official UniFi Site Manager API exposes hosts, sites, devices, ISP metrics, and SD-WAN configurations at api.ui.com/v1 with X-API-KEY authentication; UISP NMS and CRM APIs are hosted on each customer instance under /nms/api/v2.1/ and /crm/api/v1.0/ respectively.'
 features:
@@ -274,18 +340,18 @@ modified: '2026-05-25'
 name: Ubiquiti
 nav: Providers
 network: true
-overview: 'Ubiquiti publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Hosts API, ISP Metrics API, and 5 more. Tagged areas include Networking, Wi-Fi, Switching, Routing, and Surveillance.
+overview: 'Ubiquiti publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Devices API, Hosts API, ISP Metrics API, and 5 more. Tagged areas include Networking, Wi-Fi, Switching, Routing, and Surveillance.
 
 
   The Ubiquiti catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ubiquiti''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, support, and 28 more developer resources.'
+  Ubiquiti''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, support, and 33 more developer resources.'
 plans:
 - name: Ubiquiti Plans Pricing
   plan_count: 3
   slug: ubiquiti-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Ubiquiti Rate Limits
@@ -305,9 +371,20 @@ rules:
   slug: ubiquiti-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 47.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.86
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 25
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -315,18 +392,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 52.8
     developer_ergonomics: 52.4
     discoverability: 57.1
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 46.3
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
@@ -340,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -373,6 +450,6 @@ tags:
 - WISP
 - UniFi
 - UISP
-- AmpliFi
+- Ampli FI
 website: https://www.ui.com/
 ---

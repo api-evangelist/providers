@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -125,6 +129,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/donna-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/donna/terms/donna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/donna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/donna/privacy/donna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/donna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/donna/compliance/donna-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/donna-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/donna/eligibility/donna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/donna-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/donna/ai-preferences/donna-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/donna-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/donna/data-license/donna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/donna-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: Donna ships only as an end-user SaaS product — full STEP 0b contract discovery across www/apex/app/docs hosts found no OpenAPI, no GraphQL, no MCP endpoint and no agent card, the marketing site has no /api, /docs or /developers route, and the company's own status page tracks four end-user surfaces (web app, mobile app, voice calling, notetaker) with no API component.
@@ -153,21 +187,32 @@ network: true
 overview: 'Donna is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Sales, Field Sales, and CRM.
 
 
-  Donna''s developer surface includes engineering blog, pricing, support, and 16 more developer resources.'
+  Donna''s developer surface includes engineering blog, pricing, support, and 22 more developer resources.'
 plans:
 - name: Donna Plans Pricing
   plan_count: 0
   slug: donna-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Donna Rate Limits
   slug: donna-rate-limits
 score:
   band: emerging
-  composite: 22.9
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    base: 25.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.01
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -175,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 22.9
+    operational_transparency: 19.0
+  previous_composite: 25.0
   provenance:
     conformance: first-party
   regulatory:
@@ -195,9 +240,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

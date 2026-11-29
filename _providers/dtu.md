@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: DTU operates its own security token service at sts.ait.dtu.dk (Microsoft AD FS) and publishes signed SAML 2.0 metadata and an OpenID Connect discovery document, both openly and without authentication.
@@ -150,13 +154,23 @@ common:
   title: ''
   type: Blog
   url: https://www.dtu.dk/english/news/all-news
+- group: other
+  href: https://artifacts.apis.io/dtu/privacy/dtu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dtu-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/dtu/ai-preferences/dtu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dtu-ai-preferences.yml
 created: '2026-06-03'
 description: 'The Technical University of Denmark (DTU) is a technical university in Kongens Lyngby, Denmark. DTU operates no central developer portal and publishes no OpenAPI-described public REST API of its own. Its two clearly institution-operated machine-readable surfaces are its identity federation — a DTU-run SAML 2.0 / WS-Federation / OpenID Connect token service at sts.ait.dtu.dk, registered in the Danish national federation WAYF and in eduGAIN — and the Global Wind Atlas OGC Web Processing Service, whose GetCapabilities document names DTU Wind Energy as the service provider with a dtu.dk contact. Everything that previously read as a DTU API was not: DTU Data (data.dtu.dk) is a Figshare tenant and DTU Orbit (orbit.dtu.dk) is an Elsevier Pure deployment, and both are recorded here as tenant relationships rather than DTU contracts. DTU Learn is a D2L Brightspace tenant. The course catalogue at kurser.dtu.dk is DTU-operated but sign-in gated. DTU maintains public GitHub organizations
   (dtudk, DTUWindEnergy) hosting affiliated open-source software.'
 finops:
 - has_sources: true
   method: generated
-  name: Dtu Finops
+  name: Technical University of Denmark Finops
   primary_unit: ''
   service_category: Education
   slug: dtu-finops
@@ -170,21 +184,32 @@ network: true
 overview: 'Technical University of Denmark is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Technical University, and Denmark.
 
 
-  Technical University of Denmark''s developer surface includes GitHub presence, authentication, engineering blog, and 17 more developer resources.'
+  Technical University of Denmark''s developer surface includes GitHub presence, authentication, engineering blog, and 19 more developer resources.'
 plans:
-- name: Dtu Plans Pricing
+- name: Technical University of Denmark Plans Pricing
   plan_count: 2
   slug: dtu-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Dtu Rate Limits
+  name: Technical University of Denmark Rate Limits
   slug: dtu-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 18.4
+      score: 9.8
+      weight: 0.15
+    base: 19.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.98
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -192,12 +217,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 33.3
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +231,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 17.8
+  previous_composite: 18.0
   provenance:
     conformance: first-party
   regulatory:
@@ -214,9 +239,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/dtu/dtu-2026-06-20T180302.png
 security:
 - kind: authentication
-  name: Dtu Authentication
+  name: Technical University of Denmark Authentication
   slug: dtu-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Dtu Domain Security
+  name: Technical University of Denmark Domain Security
   slug: dtu-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dtu

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Ring Partner API (Amazon Vision API / AVA) lets certified Ring Appstore partners access Ring device data and media on behalf of consenting users: list and inspect devices, read status/capabilities'
@@ -187,6 +191,31 @@ common:
   title: ''
   type: Store
   url: https://ring.com/appstore
+- group: commercial
+  href: https://artifacts.apis.io/ring/terms/ring-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ring-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ring/privacy/ring-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ring-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ring/eligibility/ring-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ring-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ring/ai-preferences/ring-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ring-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ring/data-license/ring-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ring-data-license.yml
 created: '2026-07-17'
 description: Ring is an Amazon home-security company (doorbells, cameras, alarm systems, and the Ring Protect subscription) that in 2026 launched the Ring Developer platform and Ring Appstore. Third-party developers can build video-powered apps against the Ring Partner API — a REST API served from api.amazonvision.com (Amazon Vision API / AVA) that follows the JSON:API format and is secured with OAuth 2.0 one-way account linking. The API exposes device discovery, device status/capabilities/location/configurations, event history, WebRTC/WHEP live video, media clip and image downloads, subscription queries, and a webhook event surface (motion, button press, device online/offline, subscription changes). Ring also publishes a remote Model Context Protocol (MCP) server backed by an Amazon Bedrock Knowledge Base so AI coding assistants can query the documentation while building integrations, and publishes a HackerOne bug-bounty via a /.well-known/security.txt.
 image: https://developer.ring.com/og-image.png
@@ -205,13 +234,24 @@ overview: 'Ring is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Ring catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ring''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 23 more developer resources.'
-random_paper: 0
+  Ring''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 28 more developer resources.'
+random_paper: 16
 score:
   band: developing
-  composite: 43.9
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 42.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -219,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 43.9
+    operational_transparency: 40.5
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -235,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

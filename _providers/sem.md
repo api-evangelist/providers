@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Xiaoe's Open API (开放API) for integrating store data and operations — users, products, orders, refunds, live broadcasts, learning/course data, marketing (coupons, group-buy, promoters) and points — int
@@ -137,11 +141,22 @@ overview: 'Xiaoe (小鹅通) is listed with 1 API on the [APIs.io](https://apis.
 random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Sem Rate Limits
+  name: Xiaoe (小鹅通) Rate Limits
   slug: sem-rate-limits
 score:
   band: thin
-  composite: 32.6
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.87
+      facet: regulatory
+      mean: 18.4
+      score: 5.9
+      weight: 0.15
+    base: 33.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.17
   coverage:
     artifact_dirs: 11
     catalog_earned: 45.0
@@ -156,7 +171,7 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 66.1
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -164,15 +179,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 32.6
+  previous_composite: 31.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,11 +197,11 @@ score:
 screenshot: https://apis.io/screenshots/sem/sem-2026-09-02T154825.png
 security:
 - kind: authentication
-  name: Sem Authentication
+  name: Xiaoe (小鹅通) Authentication
   slug: sem-authentication
   summary_line: access_token · 0 schemes
 - kind: domain-security
-  name: Sem Domain Security
+  name: Xiaoe (小鹅通) Domain Security
   slug: sem-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sem

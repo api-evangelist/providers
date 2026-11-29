@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,36 @@ common:
   title: ''
   type: Careers
   url: https://binti.com/careers/
+- group: commercial
+  href: https://artifacts.apis.io/binti/terms/binti-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/binti-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/binti/privacy/binti-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/binti-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/binti/compliance/binti-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/binti-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/binti/eligibility/binti-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/binti-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/binti/ai-preferences/binti-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/binti-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/binti/data-license/binti-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/binti-data-license.yml
 created: '2026-07-17'
 description: Binti builds cloud-based, mobile-friendly software for child welfare and foster care agencies, offered as a modular Comprehensive Child Welfare Information System (CCWIS) covering licensing, placements, case management, intake, investigations, eligibility, payments, and family finding & engagement. Since 2017 it has scaled to serve over 450 government agencies across 34 states and Washington, DC, including statewide implementations, and supports roughly half of the nation's child welfare system. Binti exposes a private, bi-directional integration API so agencies can connect its modules to their existing systems of record; the platform is HIPAA-compliant with a Vanta-hosted Trust Center. Binti is headquartered in Oakland, California and is a portfolio company of Cowboy Ventures. This profile was enriched by the API Evangelist pipeline.
 image: https://avatars.githubusercontent.com/u/6666946?v=4
@@ -113,13 +147,24 @@ network: true
 overview: 'Binti is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GovTech, Child Welfare, Foster Care, and Government.
 
 
-  Binti''s developer surface includes engineering blog, product news, support, changelog, signup flow, and 10 more developer resources.'
-random_paper: 6
+  Binti''s developer surface includes engineering blog, product news, support, changelog, signup flow, and 16 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 17.5
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 18.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.87
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,12 +172,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -140,15 +185,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.5
+  previous_composite: 18.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

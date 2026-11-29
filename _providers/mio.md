@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mio-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mio/terms/mio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mio/privacy/mio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mio/compliance/mio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mio/eligibility/mio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mio/data-license/mio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mio-data-license.yml
 created: '2026-07-17'
 description: Mio is a collaboration interoperability platform that connects the leading enterprise messaging tools so teams on different platforms can work together without switching apps. Positioned as Google's official interoperability partner, Mio provides API-based middleware that relays messages, files, and directory information between Google Chat, Microsoft Teams, Slack, and Zoom Team Chat. Its products include Chat Sync (cross-platform messaging), External Chat Sync (partner/federated collaboration), Directory Sync (bidirectional user directory synchronization), and File Sync (shared Google Drive and SharePoint links). Mio runs as native middleware built directly with the platform vendors, never persistently stores user messages or files, encrypts data in transit with TLS 1.2+ and at rest with AES-256, and holds SOC 2 Type II certification with GDPR and CCPA controls. Mio is sold as an enterprise offering rather than a self-serve public developer API; this profile captures its public
   web, security, and support surface.
@@ -114,13 +143,24 @@ network: true
 overview: 'Mio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Collaboration, Interoperability, Messaging, and Enterprise.
 
 
-  Mio''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
+  Mio''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
 random_paper: 13
 score:
   band: emerging
-  composite: 24.8
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 25.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.74
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 24.8
+    operational_transparency: 9.5
+  previous_composite: 25.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The ACM Digital Library search endpoint allows programmatic querying of computing literature across ACM's full publication corpus. Queries are issued against the doSearch action endpoint with paramete
@@ -136,12 +140,37 @@ common:
   title: ''
   type: Support
   url: https://dl.acm.org/contact
+- group: commercial
+  href: https://artifacts.apis.io/acm/terms/acm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acm/privacy/acm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acm/eligibility/acm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/acm/ai-preferences/acm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/acm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/acm/data-license/acm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acm-data-license.yml
 created: '2026-06-13'
 description: The ACM Digital Library is the world's most comprehensive collection of full-text articles and bibliographic literature covering computing and information technology. Published by the Association for Computing Machinery (ACM), it provides access to journals, conference proceedings, magazines, newsletters, and technical reports spanning the complete history of ACM publications. As of January 2026, the ACM Digital Library is fully open access, offering free basic access to its entire corpus of computing research. Programmatic access is available through web-based search endpoints, DOI-based content retrieval, citation export (BibTeX, EndNoteL, ACM Ref), and Premium tier bulk download and research analytics capabilities. The library also provides the ACM Guide to Computing Literature, a comprehensive bibliographic database extending beyond ACM publications to cover the broader computing literature.
 finops:
 - has_sources: false
   method: generated
-  name: Acm Finops
+  name: ACM Digital Library Finops
   primary_unit: ''
   service_category: API
   slug: acm-finops
@@ -155,21 +184,32 @@ network: true
 overview: 'ACM Digital Library is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Academic, Bibliographic Records, Citations, Computing, and Conference Proceedings.
 
 
-  ACM Digital Library''s developer surface includes documentation, authentication, pricing, engineering blog, support, and 15 more developer resources.'
+  ACM Digital Library''s developer surface includes documentation, authentication, pricing, engineering blog, support, and 20 more developer resources.'
 plans:
-- name: Acm Plans Pricing
+- name: ACM Digital Library Plans Pricing
   plan_count: 2
   slug: acm-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Acm Rate Limits
+  name: ACM Digital Library Rate Limits
   slug: acm-rate-limits
 score:
   band: emerging
-  composite: 22.8
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 18.4
+      score: 25.5
+      weight: 0.15
+    base: 23.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.15
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -177,21 +217,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 22.8
+    operational_transparency: 16.7
+  previous_composite: 24.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +241,11 @@ score:
 screenshot: https://apis.io/screenshots/acm/acm-2026-06-20T171406.png
 security:
 - kind: domain-security
-  name: Acm Domain Security
+  name: ACM Digital Library Domain Security
   slug: acm-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Acm Vulnerability Disclosure
+  name: ACM Digital Library Vulnerability Disclosure
   slug: acm-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: acm

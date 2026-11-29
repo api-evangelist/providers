@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -121,6 +125,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/believer-meats_stock/
+- group: commercial
+  href: https://artifacts.apis.io/believer-meats/terms/believer-meats-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/believer-meats-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/believer-meats/privacy/believer-meats-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/believer-meats-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/believer-meats/eligibility/believer-meats-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/believer-meats-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/believer-meats/ai-preferences/believer-meats-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/believer-meats-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/believer-meats/data-license/believer-meats-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/believer-meats-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: Believer Meats ceased operations in December 2025 after its largest investor withdrew; believermeats.com is a Webflow marketing site last republished 2025-10-12 whose 21-URL sitemap contains no developer, docs, API or status page, and no api/docs/developers/app/portal subdomain resolves.
@@ -147,13 +176,13 @@ network: true
 overview: 'Believer Meats is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cellular Agriculture, Cultivated Meat, Alternative Protein, and Food Technology.
 
 
-  Believer Meats'' developer surface includes support, YouTube channel, and 17 more developer resources.'
-random_paper: 13
+  Believer Meats'' developer surface includes support, YouTube channel, and 22 more developer resources.'
+random_paper: 25
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -186,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

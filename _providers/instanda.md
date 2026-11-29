@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -138,6 +142,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://uk.linkedin.com/company/instanda
+- group: commercial
+  href: https://artifacts.apis.io/instanda/terms/instanda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instanda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instanda/privacy/instanda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instanda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instanda/compliance/instanda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/instanda-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/instanda/eligibility/instanda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instanda-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/instanda/ai-preferences/instanda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/instanda-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/instanda/data-license/instanda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instanda-data-license.yml
 created: '2026-07-25'
 description: 'INSTANDA is a London-headquartered no-code insurance core-systems vendor, trading as F2X Group Limited (England and Wales no. 05236974) from 70 Gracechurch Street in the City of London, a few streets from Lloyd''s. Founded in 2015 by Tim Hardcastle (CEO) and Derek Hill (Group CRO), it sells a cloud-native policy administration and digital distribution platform to insurance carriers, MGAs and brokers, letting business users configure products, rating, rules, documents, agent/broker portals and direct-to-consumer journeys without writing code. Its footprint spans property and casualty, life and health, and specialty lines across the UK, EMEA, North America and APAC, and it is architected on Microsoft Azure. INSTANDA markets itself as "API-first" and its platform does generate per-product REST/SOAP interfaces described with Swagger or WSDL definitions, plus Event Webhooks that HTTP POST customer event notifications to a subscriber-supplied URL - but none of that contract is public.
   There is no first-party developer portal: developer, developers, docs and api-docs subdomains all return 404, api.instanda.com resolves but answers anonymous requests with a bare 403, and support.instanda.com is a Freshdesk login wall. The Swagger surface has been located and it is gated - design.instanda.com/swagger/index.html is a registered route that redirects to the platform log-on page, while unknown paths on the same host hard-404. What INSTANDA does publish openly is a component-level status page at status.instanda.com covering four hosting regions, and a certification set of ISO 27001:2022, SOC 2, Cyber Essentials and PCI DSS SAQ A. Quote, bind, issue and FNOL all exist as platform capabilities - the status page names Quote Engine, Referrals, Renewals, MTAs, Endorsements and Claims as monitored services - but every one of them is reachable only through a licensed tenant or a partner integration. The honest finding is a partner-gated insurance core system with no public self-serve
@@ -154,13 +188,24 @@ overview: 'INSTANDA is profiled on the [APIs.io](https://apis.io/) network. Tagg
   The INSTANDA catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  INSTANDA''s developer surface includes engineering blog, product news, support, and 19 more developer resources.'
-random_paper: 10
+  INSTANDA''s developer surface includes engineering blog, product news, support, and 25 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 31.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 33.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.56
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -168,12 +213,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
-    operational_transparency: 36.8
+    discoverability: 57.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -182,7 +227,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 31.1
+  previous_composite: 34.6
   provenance:
     conformance: first-party
   regulatory:
@@ -191,8 +236,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/instanda/instanda-2026-07-25T222607.png
 security:
 - kind: domain-security
-  name: Instanda Domain Security
+  name: INSTANDA Domain Security
   slug: instanda-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Instanda Trust Center
+  name: INSTANDA Trust Center
   slug: instanda-trust-center
   summary_line: ISO 27001:2022, SOC 2, Cyber Essentials, PCI DSS SAQ A
 slug: instanda

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Resilience4j is a lightweight fault tolerance library for Java 17+ using functional programming patterns. It provides six core resilience patterns: Circuit Breaker (prevents cascading failures), Rate '
@@ -117,12 +121,12 @@ created: '2026-03-26'
 description: Resilience4j is a lightweight fault tolerance library designed for Java 17+ and functional programming, providing higher-order functions to enhance functional interfaces with Circuit Breaker, Rate Limiter, Retry, Bulkhead, TimeLimiter, and Cache patterns. Designed as a replacement for Netflix Hystrix, it integrates with Spring Boot 2 and 3, Micronaut, RxJava, Spring Reactor, Micrometer, Prometheus, and Dropwizard Metrics. Used in production by Deutsche Telekom (400M+ requests/day), PlayStation Network, AOL, and Auto Trader Group.
 examples:
 - key_count: 5
-  name: Resilience4J Circuit Breaker Config Example
+  name: Resilience4j Circuit Breaker Config Example
   slug: resilience4j-circuit-breaker-config-example
 finops:
 - has_sources: false
   method: generated
-  name: Resilience4J Finops
+  name: Resilience4j Finops
   primary_unit: request
   service_category: API
   slug: resilience4j-finops
@@ -145,10 +149,10 @@ json_schemas:
   property_count: 1
   slug: time-limiter-configuration
 json_structures:
-- name: Resilience4J Circuit Breaker Structure
+- name: Resilience4j Circuit Breaker Structure
   property_count: 0
   slug: resilience4j-circuit-breaker-structure
-- name: Resilience4J Retry Structure
+- name: Resilience4j Retry Structure
   property_count: 0
   slug: resilience4j-retry-structure
 jsonld:
@@ -169,13 +173,13 @@ overview: 'Resilience4j is listed with 1 API on the [APIs.io](https://apis.io/) 
 
   Resilience4j''s developer surface includes documentation, getting-started guide, GitHub presence, release notes, and 12 more developer resources.'
 plans:
-- name: Resilience4J Plans Pricing
+- name: Resilience4j Plans Pricing
   plan_count: 3
   slug: resilience4j-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Resilience4J Rate Limits
+  name: Resilience4j Rate Limits
   slug: resilience4j-rate-limits
 rules:
 - authorship: generated
@@ -191,7 +195,18 @@ rules:
   slug: resilience4j-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 24.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.44
   coverage:
     artifact_dirs: 13
     catalog_earned: 62.8
@@ -199,23 +214,24 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 22.7
+    contract_quality: 27.0
     developer_ergonomics: 21.4
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 20.7
+    discoverability: 64.3
+    operational_transparency: 26.2
+  previous_composite: 23.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -224,7 +240,7 @@ score:
 screenshot: https://apis.io/screenshots/resilience4j/resilience4j-2026-06-20T192943.png
 security:
 - kind: domain-security
-  name: Resilience4J Domain Security
+  name: Resilience4j Domain Security
   slug: resilience4j-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: resilience4j

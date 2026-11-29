@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 143
+- acting_count: 145
   human_in_the_loop: 0
-  name: Mediamath Agentic Access
-  operation_count: 363
+  name: MediaMath Agentic Access
+  operation_count: 370
   slug: mediamath-agentic-access
-  summary_line: 363 operations · 143 acting
-api_count: 10
+  summary_line: 370 operations · 145 acting
+api_count: 8
 apis:
 - description: API for ingesting audience event data into the MediaMath Platform via real-time server-side pixel events and batch event uploads. Supports UUID, mobile advertising IDs, and CTV device IDs for cross-de
   name: MediaMath Audience Onboarding API
@@ -361,6 +365,7 @@ apis:
   slug: mediamath-enterprise-controls-api
 - baseURL: https://api.mediamath.com
   baseurl_source: declared
+  conformant_ops: 0
   description: General
   name: MediaMath General API
   phrasing_intents:
@@ -373,10 +378,7 @@ apis:
   - id: search-entities
     intent: Search organizations, agencies and advertisers by name
     question: How do I find an advertiser or agency when I only know part of its name?
-  - id: list-target-values
-    intent: List targeting values
-    question: What targeting values are available to use on strategies?
-  phrasing_ops: 4
+  phrasing_ops: 3
   slug: mediamath-general-api
 - baseURL: https://api.mediamath.com
   baseurl_source: declared
@@ -668,30 +670,30 @@ apis:
   description: Targeting
   name: MediaMath Targeting API
   phrasing_intents:
-  - id: list-targets-legacy
-    intent: List targets via the legacy endpoint
-    question: Is there an older singular /target endpoint for listing targets in MediaMath?
-  - id: create-target-legacy
-    intent: Create a target via the legacy endpoint
-    question: Can I create a new target through the old singular /target path?
-  - id: get-target-legacy
-    intent: Get a target via the legacy endpoint
-    question: How can I fetch one target by ID from the legacy /target path?
-  - id: update-target-legacy
-    intent: Update a target via the legacy POST endpoint
-    question: Is there a POST-based legacy call to update a target on the singular /target path?
-  - id: delete-target-legacy
-    intent: Delete a target via the legacy endpoint
-    question: Can I remove a target through the old singular /target delete call?
-  - id: put-update-target-legacy
-    intent: Replace a target via the legacy PUT endpoint
-    question: Can I update a target with an HTTP PUT on the legacy /target path?
   - id: list-targets
     intent: List targets
     question: Which targets are available in my MediaMath account?
   - id: create-target
     intent: Create a target
     question: How do I add a new target value to the current targets collection?
+  - id: get-target
+    intent: Get a target
+    question: What are the details of a single target on the current targets endpoint?
+  - id: update-target
+    intent: Update a target
+    question: Can I rename an existing target or change its visibility?
+  - id: delete-target
+    intent: Delete a target
+    question: How do I delete a target I no longer need?
+  - id: list-target-paths-legacy
+    intent: List target paths
+    question: Where can I see the full hierarchy paths of targets?
+  - id: add-view-targeting
+    intent: Add and view targeting for a strategy
+    question: How do I attach targeting to a strategy and see what it now targets?
+  - id: contextual-segments-cpm-estimate
+    intent: Estimate CPM for contextual segments
+    question: What CPM should I expect for a set of contextual segments?
   phrasing_ops: 20
   slug: mediamath-targeting-api
 - baseURL: https://api.mediamath.com
@@ -881,8 +883,8 @@ apis:
     question: Will updating a creative's assets in v1.0 replace its existing assets?
   phrasing_ops: 17
   slug: mediamath-component-creatives-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com
+  baseurl_source: contract
   description: v3.0 creative approval status endpoints.
   name: MediaMath Approvals API
   phrasing_intents:
@@ -891,8 +893,8 @@ apis:
     question: Have my creatives been approved to run?
   phrasing_ops: 1
   slug: mediamath-approvals-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.byoa.mediamath.com
+  baseurl_source: contract
   description: BYOA (Bring Your Own Algorithm) allows advertisers to apply their own bidding algorithms within MediaMath. The participating campaigns and strategies are configured with the BYOA Campaign Settings
   name: MediaMath Campaign Settings API
   phrasing_intents:
@@ -916,61 +918,8 @@ apis:
     question: What BYOA settings are configured for a whole campaign?
   phrasing_ops: 6
   slug: mediamath-campaign-settings-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
-  description: '{% admonition type="danger" name="This API is deprecated and will be removed in July 2026" %} Please migrate to the **Classification API v3.0** documented below. {% /admonition %} {% admonition type="'
-  name: MediaMath Classification (V1.0 - Deprecated) API
-  phrasing_intents:
-  - id: GET_classification-v1-0-creative_id-inflate
-    intent: Get a creative's classification with full labels
-    question: How do I see a creative's classification with names expanded instead of just IDs?
-  - id: GET_classification-v1-0-bulk-creative_ids-inflate
-    intent: Get inflated classifications for several creatives
-    question: Can I fetch expanded classifications for a batch of creatives at once?
-  - id: GET_classification-v1-0-bulk-creative_ids
-    intent: Get classifications for several creatives
-    question: How do I retrieve the classification records of a group of creatives together?
-  - id: POST_classification-v1-0-bulk
-    intent: Bulk update creative classifications
-    question: How do I update the classification of many creatives in one request?
-  - id: POST_classification-v1-0-creative_id
-    intent: Update a creative's classification
-    question: How do I change the classification of a single creative?
-  - id: GET_classification-v1-0-creative_id
-    intent: Get a creative's classification
-    question: What IAB classification is set on one of my creatives?
-  phrasing_ops: 6
-  slug: mediamath-classification-v1-0-deprecated-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
-  description: V3.0 creative classification endpoints. Uses Bearer (JWT) authentication.
-  name: MediaMath Classification (V3) API
-  phrasing_intents:
-  - id: GET_v3-0-classification-cid
-    intent: Get a creative's classification
-    question: How is a creative classified by language and vertical?
-  - id: POST_v3-0-classification-cid
-    intent: Save a creative's classification
-    question: Can I set the language and verticals for a creative?
-  - id: POST_v3-0-classification-cid-force-publish
-    intent: Force-publish a creative's classification
-    question: Can I push a creative's classification live immediately?
-  - id: GET_v3-0-classification-cid-inflate
-    intent: Get a creative's inflated classification
-    question: Can I get a creative's classification with names expanded instead of IDs?
-  - id: POST_v3-0-classification-bulk
-    intent: Save classifications for many creatives
-    question: Can I classify a batch of creatives in one request?
-  - id: GET_v3-0-classification-bulk-cids
-    intent: Get classifications for several creatives
-    question: Can I fetch classifications for a comma-separated list of creatives?
-  - id: GET_v3-0-classification-bulk-cids-inflate
-    intent: Get inflated classifications for several creatives
-    question: Can I get expanded classifications for many creatives in one call?
-  phrasing_ops: 7
-  slug: mediamath-classification-v3-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com
+  baseurl_source: contract
   description: v3.0 component definition endpoints.
   name: MediaMath Components API
   phrasing_intents:
@@ -988,8 +937,8 @@ apis:
     question: Can I change a component's character limit or disable it?
   phrasing_ops: 4
   slug: mediamath-components-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com/opportunity-firehose/v2.0
+  baseurl_source: contract
   description: _
   name: MediaMath Consumer Management API
   phrasing_intents:
@@ -1019,8 +968,8 @@ apis:
     question: How do I see the complete configuration of a firehose consumer?
   phrasing_ops: 13
   slug: mediamath-consumer-management-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com
+  baseurl_source: contract
   description: v3.0 component (native) creative endpoints.
   name: MediaMath Creatives - Native API
   phrasing_intents:
@@ -1041,8 +990,8 @@ apis:
     question: Which placements is my native creative eligible for?
   phrasing_ops: 5
   slug: mediamath-creatives-native-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.byoa.mediamath.com
+  baseurl_source: contract
   description: Custom Bid Router further extends the BYOA architecture allowing advertisers to apply their own bidding algorithms in their own ecosystem. The MediaMath system will invoke an external call to the clie
   name: MediaMath Custom Bid Router API
   phrasing_intents:
@@ -1057,8 +1006,8 @@ apis:
     question: How do I control what share of bid opportunities reach my endpoints?
   phrasing_ops: 3
   slug: mediamath-custom-bid-router-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.byoa.mediamath.com
+  baseurl_source: contract
   description: In Customized Brain, the client uses the BYOA API to upload a set of logistic coefficients corresponding to any of the variables currently in use by the MediaMath Brain. These coefficients will then b
   name: MediaMath Custom Brain API
   phrasing_intents:
@@ -1079,8 +1028,8 @@ apis:
     question: Which custom brain models live in a namespace?
   phrasing_ops: 5
   slug: mediamath-custom-brain-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com/reporting/v1/std
+  baseurl_source: contract
   description: _
   name: MediaMath Data Retrieval API
   phrasing_intents:
@@ -1092,8 +1041,8 @@ apis:
     question: Can I check that a report query is valid before actually fetching the data?
   phrasing_ops: 2
   slug: mediamath-data-retrieval-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com
+  baseurl_source: contract
   description: V3.0 IAB data endpoints. A single pair of endpoints serves all categories (`iab_verticals`, `iab_attributes`, `language`). Uses Bearer (JWT) authentication.
   name: MediaMath IAB Data (V3) API
   phrasing_intents:
@@ -1105,33 +1054,8 @@ apis:
     question: What does a specific IAB vertical ID refer to?
   phrasing_ops: 2
   slug: mediamath-iab-data-v3-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
-  description: '{% admonition type="danger" name="This API is deprecated and will be removed in July 2026" %} Please migrate to the **IAB Data API v3.0** (`GET /v3.0/static_data/{category}`) documented below. {% /adm'
-  name: MediaMath IAB (V1.0 - Deprecated) API
-  phrasing_intents:
-  - id: GET_static_data-v1-0-iab_attributes
-    intent: List IAB creative attributes
-    question: What IAB creative attributes can I tag a creative with?
-  - id: GET_static_data-v1-0-language-language_id
-    intent: Get an IAB language
-    question: How do I look up one language by its IAB language ID?
-  - id: GET_static_data-v1-0-iab_verticals
-    intent: List IAB verticals
-    question: What IAB content verticals are available for classification?
-  - id: GET_static_data-v1-0-iab_verticals-vertical_id
-    intent: Get an IAB vertical
-    question: How do I look up a single IAB vertical by ID?
-  - id: GET_static_data-v1-0-language
-    intent: List IAB languages
-    question: Which languages can I assign to a creative?
-  - id: Get-IAB-Attribute
-    intent: Get an IAB attribute
-    question: How do I look up a single IAB attribute by its ID?
-  phrasing_ops: 6
-  slug: mediamath-iab-v1-0-deprecated-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com/reporting/v1/std
+  baseurl_source: contract
   description: _
   name: MediaMath Metadata API
   phrasing_intents:
@@ -1143,8 +1067,8 @@ apis:
     question: What dimensions and metrics does a specific report support?
   phrasing_ops: 2
   slug: mediamath-metadata-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com/dmp/v2.0
+  baseurl_source: contract
   description: _
   name: MediaMath Permission Taxonomies API
   phrasing_intents:
@@ -1196,8 +1120,8 @@ apis:
     question: What deals are inside a specific deal group?
   phrasing_ops: 21
   slug: mediamath-private-marketplace-exchange-pmp-e-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
+- baseURL: https://api.mediamath.com/reporting/v1/std
+  baseurl_source: contract
   description: _
   name: MediaMath Reports API
   phrasing_intents:
@@ -1227,74 +1151,12 @@ apis:
     question: What metrics are available in the day part report?
   phrasing_ops: 26
   slug: mediamath-reports-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
-  description: V2.0 video creative endpoints (legacy)
-  name: MediaMath Video Creative Management (V2) API
-  phrasing_intents:
-  - id: GET_video-v2-0-creatives-video_id-companions
-    intent: List companion ads for a video creative
-    question: Which companion banners are attached to my video creative?
-  - id: POST_video-v2-0-creatives-video_id-companions
-    intent: Add a companion ad to a video creative
-    question: How do I attach a companion banner to a video creative?
-  - id: POST_video-v2-0-creatives-video_id-upload
-    intent: Upload the media file for a video creative
-    question: How do I upload the actual video file for a creative on v2?
-  - id: GET_video-v2-0-creatives-video_id-variants
-    intent: List encoded variants of a video creative
-    question: What encoded versions were produced for my video creative?
-  - id: GET_video-v2-0-creatives-video_id-variants-variant_id
-    intent: Get one encoded variant of a video
-    question: How do I look up a single encoded variant of a video creative?
-  - id: GET_video-v2-0-creatives-video_id-status
-    intent: Check a video creative's upload and encoding status
-    question: Has my video creative finished encoding yet?
-  - id: GET_video-v2-0-creatives-video_id-companions-companion_id-delete
-    intent: Delete a companion ad from a video creative
-    question: How do I remove a companion banner from a video creative?
-  - id: POST_video-v2-0-creatives-validateVAST
-    intent: Validate VAST XML
-    question: How can I check my VAST XML for errors before trafficking it?
-  phrasing_ops: 10
-  slug: mediamath-video-creative-management-v2-api
-- baseURL: https://api.mediamath.com/deals/v1.0
-  baseurl_source: declared
-  description: V3.0 video creative management endpoints
-  name: MediaMath Video Creative Management (V3) API
-  phrasing_intents:
-  - id: PUT_v3-0-creatives-bulk
-    intent: Bulk create video creatives
-    question: Can I upload a whole set of new video creatives in one request?
-  - id: PATCH_v3-0-creatives-bulk
-    intent: Bulk update video creatives
-    question: Is there a way to edit many existing video creatives at once?
-  - id: POST_v3-0-creatives
-    intent: Create a video creative
-    question: How do I create a new video creative and upload its video file?
-  - id: POST_v3-0-creatives-list
-    intent: Get several video creatives by ID
-    question: Can I fetch multiple video creatives at once if I have their IDs?
-  - id: GET_v3-0-creatives-creativeId
-    intent: Get a video creative's status and details
-    question: What is the status of a single video creative?
-  - id: POST_v3-0-creatives-creativeId
-    intent: Replace a video creative (full update)
-    question: If I resend a video creative without some fields, are they removed?
-  - id: PATCH_v3-0-creatives-creativeId
-    intent: Partially update a video creative
-    question: Can I change just the clickthrough URL on a video creative without resending everything?
-  - id: POST_v3-0-creatives-validateVAST
-    intent: Validate VAST XML
-    question: Is my VAST XML valid before I attach it to a creative?
-  phrasing_ops: 15
-  slug: mediamath-video-creative-management-v3-api
 - baseURL: https://api.mediamath.com/api/v3.0
   baseurl_source: declared
   description: Place Lists
   name: MediaMath Place Lists API
   slug: mediamath-place-lists-api
-artifact_total: 439
+artifact_total: 434
 asyncapis:
 - description: ''
   name: Mediamath Webhooks
@@ -1635,6 +1497,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/mediamath-video-creatives-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/mediamath/terms/mediamath-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mediamath-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mediamath/eligibility/mediamath-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mediamath-eligibility.yml
 created: '2026-06-13'
 description: MediaMath (by Infillion) is a programmatic advertising DSP with REST APIs for managing campaigns, targeting, bidding strategies, creative trafficking, audience segments, and performance analytics. The platform provides an API-first composable architecture supporting campaign management, reporting, audience onboarding, marketplaces access, and custom bidding algorithms.
 examples:
@@ -1701,7 +1573,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Mediamath Finops
+  name: MediaMath Finops
   primary_unit: ''
   service_category: ''
   slug: mediamath-finops
@@ -2641,21 +2513,21 @@ modified: '2026-09-16'
 name: MediaMath
 nav: Providers
 network: true
-overview: 'MediaMath publishes 59 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Servers API, Advertisers API, Agencies API, and 56 more. Tagged areas include Programmatic Advertising, DSP, Campaign Management, AdTech, and Bidding.
+overview: 'MediaMath publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Ad Servers API, Advertisers API, Agencies API, and 51 more. Tagged areas include Programmatic Advertising, DSP, Campaign Management, AdTech, and Bidding.
 
 
   The MediaMath catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MediaMath''s developer surface includes authentication, documentation, engineering blog, support, academy / training, code examples, API reference, and 41 more developer resources.'
+  MediaMath''s developer surface includes authentication, documentation, engineering blog, support, academy / training, code examples, API reference, and 43 more developer resources.'
 plans:
-- name: Mediamath Plans
+- name: MediaMath Plans
   plan_count: 2
   slug: mediamath-plans
 random_paper: 2
 rate_limits:
 - limit_count: 7
-  name: Mediamath Rate Limits
+  name: MediaMath Rate Limits
   slug: mediamath-rate-limits
 rules:
 - authorship: generated
@@ -2670,42 +2542,65 @@ rules:
     warn: 4
   slug: mediamath-jsonschema-spectral-rules
 scopes:
-- name: Mediamath Scopes
+- name: MediaMath Scopes
   scope_count: 2
   slug: mediamath-scopes
   summary_line: 2 scopes · authorizationCode/password/clientCredentials
 score:
   band: strong
-  composite: 65.7
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.84
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 40
     catalog_earned: 63.3
     catalog_earned_first_party: 20.0
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 51.1
     contract_governance: 14.4
-    contract_quality: 64.5
+    contract_quality: 65.0
     developer_ergonomics: 70.8
     discoverability: 80.0
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 97.1
+      callable: 96.9
       derived: 0
       marker_coverage: 0.0
-      total: 102
+      total: 97
     mcp: first-party
     skills: derived
   regulatory:
@@ -2714,8 +2609,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2723,15 +2618,15 @@ score:
 screenshot: https://apis.io/screenshots/mediamath/mediamath-2026-06-20T185115.png
 security:
 - kind: authentication
-  name: Mediamath Authentication
+  name: MediaMath Authentication
   slug: mediamath-authentication
   summary_line: apiKey/oauth2 · 6 schemes
 - kind: domain-security
-  name: Mediamath Domain Security
+  name: MediaMath Domain Security
   slug: mediamath-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mediamath Vulnerability Disclosure
+  name: MediaMath Vulnerability Disclosure
   slug: mediamath-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

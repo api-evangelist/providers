@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Worthune API as documented publicly: 22 operations. Contract generated from the documentation by API Evangelist (2026-10-19); not the provider''s own document.'
@@ -49,6 +53,11 @@ apis:
   slug: worthune-api
 artifact_total: 10
 common:
+- group: agent
+  href: https://artifacts.apis.io/worthune/mcp/worthune-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/worthune-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/worthune/plans/worthune-plans-pricing.yml
   title: ''
@@ -150,6 +159,31 @@ common:
   title: ''
   type: Website
   url: https://worthune.com/
+- group: commercial
+  href: https://artifacts.apis.io/worthune/terms/worthune-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worthune-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/worthune/privacy/worthune-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/worthune-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/worthune/eligibility/worthune-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/worthune-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/worthune/ai-preferences/worthune-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/worthune-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/worthune/data-license/worthune-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/worthune-data-license.yml
 created: '2026-10-19'
 description: Worthune provides a unified household management platform offering headless financial planning APIs. It delivers verified calculators, a full planning engine, and wealth‑tech infrastructure via a single REST API that can be white‑labeled. Models include tax calculations, retirement projections, and asset management, each with versioned specifications and evidence records.
 image: https://worthune.com/api/og/scenarios/fire
@@ -182,12 +216,12 @@ overview: 'Worthune is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Worthune catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Worthune''s developer surface includes authentication, support, sandbox, pricing, changelog, API reference, and 16 more developer resources.'
+  Worthune''s developer surface includes authentication, support, sandbox, pricing, changelog, API reference, and 22 more developer resources.'
 plans:
 - name: Worthune Plans Pricing
   plan_count: 4
   slug: worthune-plans-pricing
-random_paper: 4
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -203,23 +237,40 @@ rules:
   slug: worthune-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.9
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 58.0
     catalog_earned_first_party: 12.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 19.7
-    contract_quality: 20.1
-    developer_ergonomics: 28.6
-    discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 36.6
+    contract_quality: 22.4
+    developer_ergonomics: 38.1
+    discoverability: 58.3
+    operational_transparency: 19.0
+  previous_composite: 36.9
   provenance:
     conformance: derived
     contracts:
@@ -227,16 +278,16 @@ score:
       derived: 13
       marker_coverage: 100.0
       total: 13
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

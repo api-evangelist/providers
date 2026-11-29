@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aerska-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerska/terms/aerska-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aerska-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aerska/privacy/aerska-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aerska-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerska/data-license/aerska-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aerska-data-license.yml
 created: '2026-07-17'
 description: Aerska is a biotechnology company developing RNA interference (RNAi) medicines to treat, delay, and prevent diseases of the brain and central nervous system. The company pairs next-generation RNAi therapeutics with receptor-mediated "brain shuttle" delivery technology engineered to cross the blood-brain barrier and silence disease-causing genes in the CNS. Founded in 2025 by Jack O'Meara, Stuart Milstein, and Dave Hardwicke, Aerska is headquartered in Dublin, Ireland with research operations in London. It emerged from stealth in 2026 having raised a Series A round led by the EQT Dementia Fund and age1, with additional backing from Speedinvest and Backed. Aerska is a pre-clinical drug-discovery company and does not currently publish a public developer API or platform.
 image: https://cdn.prod.website-files.com/689223822062a164aff49efd/68a87c64ca12cfd483266888_Aerska%20Design.png
@@ -76,13 +95,24 @@ network: true
 overview: 'Aerska is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, RNA Interference, and Therapeutics.
 
 
-  Aerska''s developer surface includes engineering blog and 5 more developer resources.'
+  Aerska''s developer surface includes engineering blog and 8 more developer resources.'
 random_paper: 7
 score:
   band: minimal
-  composite: 9.3
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 10.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.97
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +120,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -104,15 +134,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 9.3
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

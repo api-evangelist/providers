@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Continue Dev Agentic Access
+  name: Continue Agentic Access
   operation_count: 8
   slug: continue-dev-agentic-access
   summary_line: 8 operations · 1 acting
@@ -264,14 +268,24 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.continue.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/continue-dev/terms/continue-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/continue-dev-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/continue-dev/data-license/continue-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/continue-dev-data-license.yml
 created: '2026-05-08'
 description: Continue is the open-source AI code assistant for VS Code and JetBrains, distributed under Apache 2.0. The Continue IDE extensions and the Continue CLI federate to any LLM provider — Anthropic, OpenAI, Mistral, OpenRouter, Ollama, and a Continue-managed proxy — and load their configuration from Continue Hub. Continue Hub (api.continue.dev) is the registry and IDE API that serves assistants, blocks, models, rules, prompts, docs, and MCP servers to the extensions, along with free-trial status, organization policy, secrets sync, and the Stripe checkout URL for the Models Add-On. Continue has also pivoted into "continuous AI" — source- controlled checks that live as markdown files under .continue/checks/ and run in CI as GitHub status checks.
 examples:
 - key_count: 5
-  name: Continue Dev Free Trial Status Example
+  name: Continue Free Trial Status Example
   slug: continue-dev-free-trial-status-example
 - key_count: 1
-  name: Continue Dev List Organizations Example
+  name: Continue List Organizations Example
   slug: continue-dev-list-organizations-example
 features:
 - Open-source VS Code extension with 33k+ GitHub stars on continuedev/continue
@@ -298,7 +312,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Continue Dev Finops
+  name: Continue Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: continue-dev-finops
@@ -340,7 +354,7 @@ json_schemas:
   property_count: 4
   slug: continue-dev-organization
 json_structures:
-- name: Continue Dev Assistant Structure
+- name: Continue Assistant Structure
   property_count: 7
   slug: continue-dev-assistant-structure
 jsonld:
@@ -353,21 +367,21 @@ modified: '2026-05-25'
 name: Continue
 nav: Providers
 network: true
-overview: 'Continue publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ide API, and 4 more. Tagged areas include Artificial Intelligence, Developer Tools, Code Assistant, Open Source, and VS Code.
+overview: 'Continue publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Ide API, and 4 more. Tagged areas include Artificial Intelligence, Developer Tools, Code Assistant, Open Source, and VS Code.
 
 
   The Continue catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Continue''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, getting-started guide, and 37 more developer resources.'
+  Continue''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, getting-started guide, and 39 more developer resources.'
 plans:
-- name: Continue Dev Plans Pricing
+- name: Continue Plans Pricing
   plan_count: 4
   slug: continue-dev-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Continue Dev Rate Limits
+  name: Continue Rate Limits
   slug: continue-dev-rate-limits
 rules:
 - authorship: generated
@@ -395,9 +409,26 @@ rules:
   slug: continue-dev-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.33
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -405,13 +436,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 60.0
+    contract_quality: 65.3
     developer_ergonomics: 63.1
     discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 45.7
+    operational_transparency: 35.7
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     contracts:
@@ -425,8 +456,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -434,11 +465,11 @@ score:
 screenshot: https://apis.io/screenshots/continue-dev/continue-dev-2026-06-20T174940.png
 security:
 - kind: authentication
-  name: Continue Dev Authentication
+  name: Continue Authentication
   slug: continue-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Continue Dev Domain Security
+  name: Continue Domain Security
   slug: continue-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: continue-dev

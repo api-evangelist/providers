@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 api_count: 14
 apis:
 - description: A remote Model Context Protocol server served from the elementalmachines.com WordPress host via the WordPress MCP Adapter, advertised by /.well-known/oauth-protected-resource and /.well-known/oauth-au
@@ -92,6 +96,7 @@ apis:
   slug: elemental-machines-release-notes-api
 - baseURL: https://api.elementalmachines.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from Elemental Machines — 1 operation(s) for status.
   name: Elemental Machines Status API
   slug: elemental-machines-status-api
@@ -243,6 +248,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/elemental-machines/privacy/elemental-machines-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elemental-machines-privacy-policy.yml
 created: '2026-08-12'
 description: Elemental Machines is a Cambridge, Massachusetts LabOps connectivity company that instruments laboratories and manufacturing floors with IoT sensors and a vendor-agnostic cloud platform for environmental monitoring, cold-storage and freezer health, equipment utilization, alerting, calibration and compliance reporting across life sciences R&D, biomanufacturing, academia and government facilities. The platform ingests sensor and third-party equipment data at 15-second resolution and exposes it through a public REST API at api.elementalmachines.io covering machines, machine samples and sample statistics, utilization (aggregated, hourly and status), alert logs, alert rules, users, user activities, customer groups, release notes and a server status check, authenticated with OAuth 2.0 access tokens. The same data is pushed into ELN/LIMS/SDMS, QMS, MES, BMS and CMMS systems and data warehouses through the company's data-integration services. The company is ISO 9001:2015 certified,
   operates calibration to ISO 17025, and positions the platform as a 21 CFR Part 11 / ALCOA+ compliant recording system for GxP-regulated laboratories.
@@ -264,18 +274,18 @@ modified: '2026-09-16'
 name: Elemental Machines
 nav: Providers
 network: true
-overview: 'Elemental Machines publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Logs API, Alert Rules API, Authentication API, and 10 more. Tagged areas include lab-operations, laboratory-monitoring, IoT, Sensors, and Life Sciences.
+overview: 'Elemental Machines publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Alert Logs API, Alert Rules API, Authentication API, and 10 more. Tagged areas include Lab Operations, Laboratory Monitoring, IoT, Sensors, and Life Sciences.
 
 
   The Elemental Machines catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elemental Machines'' developer surface includes documentation, API reference, support, engineering blog, signup flow, changelog, authentication, and 22 more developer resources.'
+  Elemental Machines'' developer surface includes documentation, API reference, support, engineering blog, signup flow, changelog, authentication, and 23 more developer resources.'
 plans:
 - name: Elemental Machines Plans Pricing
   plan_count: 0
   slug: elemental-machines-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Elemental Machines Rate Limits
@@ -300,9 +310,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.3
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 12.1
+      score: 35.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.77
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -310,13 +337,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 41.1
+    contract_quality: 46.8
     developer_ergonomics: 47.0
-    discoverability: 73.3
-    operational_transparency: 34.2
-  previous_composite: 47.3
+    discoverability: 80.0
+    operational_transparency: 33.3
+  previous_composite: 47.8
   provenance:
     conformance: first-party
     contracts:
@@ -331,9 +358,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 40.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -356,14 +383,14 @@ skills:
   slug: elemental-machines-equipment-utilization-report
 slug: elemental-machines
 tags:
-- lab-operations
-- laboratory-monitoring
+- Lab Operations
+- Laboratory Monitoring
 - IoT
 - Sensors
 - Life Sciences
 - Cold Chain
 - Environmental Monitoring
-- equipment-utilization
+- Equipment Utilization
 - Asset Management
 - Alerting
 - Compliance

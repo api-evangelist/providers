@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-11-28'
 api_count: 34
 apis:
 - baseURL: https://api.db.com/gw/dbapi
@@ -671,6 +675,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/deutsche-bank-oneid-fakerock-v1-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/deutsche-bank/terms/deutsche-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deutsche-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deutsche-bank/privacy/deutsche-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deutsche-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deutsche-bank/eligibility/deutsche-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deutsche-bank-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deutsche-bank/ai-preferences/deutsche-bank-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deutsche-bank-ai-preferences.yml
 created: '2025-02-08'
 description: 'Deutsche Bank is a global financial institution headquartered in Frankfurt, providing retail, corporate and investment banking, asset management and wealth management. Its developer programme - dbAPI, published at developer.db.com - goes well beyond the PSD2 regulatory minimum: 36 first-party OpenAPI 3.0.x contracts covering 195 operations across banking, cards, payments, investments, lending, onboarding, reference data and merchant acquiring, all retrievable from Deutsche Bank''s own public swagger catalogue. The same contracts serve three tenants - Deutsche Bank, norisbank and Postbank. Access is OAuth 2.0 / OpenID Connect with 42 published scopes, PSD2 strong customer authentication exposed as its own API, a free self-service simulation gateway with persona-based test users, and a reviewed go-live process for production data.'
 finops:
@@ -691,18 +715,18 @@ modified: '2026-09-06'
 name: Deutsche Bank
 nav: Providers
 network: true
-overview: 'Deutsche Bank publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alias API, Apple Pay API, Authorization API, and 47 more. Tagged areas include Banking, Finance, Wealth Management, Open Banking, and PSD2.
+overview: 'Deutsche Bank publishes 34 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Alias API, Apple Pay API, Authorization API, and 47 more. Tagged areas include Banking, Finance, Wealth Management, Open Banking, and PSD2.
 
 
   The Deutsche Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Deutsche Bank''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 71 more developer resources.'
+  Deutsche Bank''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 75 more developer resources.'
 plans:
 - name: Deutsche Bank Plans Pricing
   plan_count: 0
   slug: deutsche-bank-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Deutsche Bank Rate Limits
@@ -727,9 +751,26 @@ scopes:
   summary_line: 42 scopes
 score:
   band: developing
-  composite: 49.8
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.86
+      facet: regulatory
+      mean: 20.4
+      score: 52.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.72
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -737,12 +778,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 59.6
+    contract_quality: 60.1
     developer_ergonomics: 37.5
     discoverability: 78.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -751,7 +792,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 49.8
+  previous_composite: 50.7
   provenance:
     conformance: derived
     contracts:
@@ -767,8 +808,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 52.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

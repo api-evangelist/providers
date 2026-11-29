@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://energyapi.utwente.nl
@@ -178,23 +182,48 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-twente/terms/university-of-twente-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-twente-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-twente/privacy/university-of-twente-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-twente-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-twente/eligibility/university-of-twente-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-twente-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-twente/ai-preferences/university-of-twente-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-twente-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-twente/data-license/university-of-twente-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-twente-data-license.yml
 created: '2026-06-03'
 description: 'The University of Twente (Universiteit Twente, UT), founded in 1961 in Enschede, Netherlands, is a public technical research university. Its programmable footprint is small but, unusually for this cohort, not empty and not borrowed: the university operates one API of its own. The University of Twente Energy API at energyapi.utwente.nl publishes an OpenAPI 3.0.1 contract and a Swagger UI, requires no authentication, and serves historical electricity, gas, heat, water and solar metering for 103 named campus resources — with a CO2-equivalent mode computed against the Dutch national energy mix — from the university''s own network. It backs the public Energy Data Platform at energydata.utwente.nl. Around that single owned contract, everything else is a relationship rather than an engineering artifact, and is recorded as such. The university runs its own SAML 2.0 identity provider on a Microsoft Entra ID tenant, registered in the SURFconext national federation with the Shibboleth
   scope utwente.nl — the strongest institution-operated surface it has after the Energy API. Its library is a Crossref member in its own name (prefix 10.3990). It publishes a live Erasmus Without Paper node declaring fifteen student-mobility APIs scoped to HEI ID utwente.nl. Its research information system, learning management system, student information system and research-data repository are all tenancies on Elsevier Pure, Instructure Canvas, CACI OSIRIS and 4TU.ResearchData respectively — real institutional facts, none of them the university''s contract. There is no central developer portal, no API catalog and no published terms for the one API that exists. A previously catalogued OAI-PMH endpoint on the Pure host was re-probed on 2026-09-01 and does not respond; that claim has been corrected rather than carried forward.'
 examples:
 - key_count: 10
-  name: University Of Twente Energy Dashboard Example
+  name: University of Twente Energy Dashboard Example
   slug: university-of-twente-energy-dashboard-example
 - key_count: 10
-  name: University Of Twente Energy Resources Example
+  name: University of Twente Energy Resources Example
   slug: university-of-twente-energy-resources-example
 - key_count: 10
-  name: University Of Twente Energy Series Example
+  name: University of Twente Energy Series Example
   slug: university-of-twente-energy-series-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Twente Finops
+  name: University of Twente Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-twente-finops
@@ -235,21 +264,21 @@ modified: '2026-09-01'
 name: University of Twente
 nav: Providers
 network: true
-overview: 'University of Twente publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Energy API, Dashboard API, and 8 more. Tagged areas include University, Higher Education, Education, Technical University, and Netherlands.
+overview: 'University of Twente publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Energy API, Dashboard API, and 8 more. Tagged areas include University, Higher Education, Education, Technical University, and Netherlands.
 
 
   The University of Twente catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Twente''s developer surface includes API reference, documentation, support, engineering blog, and 20 more developer resources.'
+  University of Twente''s developer surface includes API reference, documentation, support, engineering blog, and 25 more developer resources.'
 plans:
-- name: University Of Twente Plans Pricing
+- name: University of Twente Plans Pricing
   plan_count: 2
   slug: university-of-twente-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: University Of Twente Rate Limits
+  name: University of Twente Rate Limits
   slug: university-of-twente-rate-limits
 rules:
 - authorship: generated
@@ -264,28 +293,39 @@ rules:
     warn: 6
   slug: university-of-twente-openapi-spectral-rules
 scopes:
-- name: University Of Twente Scopes
+- name: University of Twente Scopes
   scope_count: 0
   slug: university-of-twente-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.6
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.44
+      facet: regulatory
+      mean: 18.4
+      score: 48.0
+      weight: 0.15
+    base: 42.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.51
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 53.9
     catalog_earned_first_party: 0.0
     catalog_gap: 61.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 55.2
+    contract_quality: 59.9
     developer_ergonomics: 35.7
-    discoverability: 57.1
-    operational_transparency: 18.4
+    discoverability: 64.3
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -294,7 +334,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 41.5
+  previous_composite: 46.5
   provenance:
     conformance: first-party
     contracts:
@@ -308,8 +348,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -318,15 +358,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-twente/university-of-twente-2026-06-20T200328.png
 security:
 - kind: authentication
-  name: University Of Twente Authentication
+  name: University of Twente Authentication
   slug: university-of-twente-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Twente Domain Security
+  name: University of Twente Domain Security
   slug: university-of-twente-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Twente Vulnerability Disclosure
+  name: University of Twente Vulnerability Disclosure
   slug: university-of-twente-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-twente

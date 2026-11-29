@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Native GraphQL API served by the Mina daemon (default port 3085) to query blockchain data — accounts, blocks, transactions, pending pool, daemon status — and submit signed transactions including zkApp
@@ -139,10 +143,21 @@ overview: 'Mina Protocol is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Mina Protocol''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, CLI, sandbox, and 10 more developer resources.'
-random_paper: 4
+random_paper: 22
 score:
   band: emerging
-  composite: 26.0
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 25.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.2
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -157,8 +172,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 73.8
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 26.0
+    operational_transparency: 19.0
+  previous_composite: 25.2
   provenance:
     conformance: first-party
   regulatory:
@@ -166,9 +181,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

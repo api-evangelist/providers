@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Rockerbox''s server-side integration. A documented HTTP POST endpoint that accepts one conversion or marketing event per request as JSON, authenticated by a Rockerbox Advertiser ID passed in the query '
@@ -210,6 +214,36 @@ common:
   title: ''
   type: Packages
   url: packages/rockerbox-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/rockerbox/terms/rockerbox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rockerbox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rockerbox/privacy/rockerbox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rockerbox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rockerbox/compliance/rockerbox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rockerbox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rockerbox/eligibility/rockerbox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rockerbox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rockerbox/ai-preferences/rockerbox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rockerbox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rockerbox/data-license/rockerbox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rockerbox-data-license.yml
 created: 2026-06-13
 description: 'Rockerbox is a New York-based unified marketing measurement platform that combines multi-touch attribution (MTA), marketing mix modeling (MMM) and incrementality testing on a single first-party data foundation spanning 100+ advertising integrations. Its developer surface is deliberately narrow and unusual: there is no public REST API and no OpenAPI. Data goes IN through a documented server-side conversion webhook, onsite tracking pixels, and batch files; results come OUT as warehouse shares into Snowflake, BigQuery or Redshift against published schemas, plus scheduled and ad hoc exports. Rockerbox does, however, run a genuinely modern agent surface on its Data Foundation documentation host — an anonymous remote MCP server, an A2A agent card, a provider-published Agent Skill, an llms.txt, and an explicit robots.txt Content-Signal grant.'
 finops:
@@ -231,7 +265,7 @@ mcp_servers:
 - description: 'Rockerbox publishes a live, anonymous, remote MCP server on its Data Foundation documentation host. It was reached directly: an MCP `initialize` handshake and a `tools/list` call both returned HTTP 20'
   name: Rockerbox Data Foundation Docs
   slug: rockerbox-data-foundation-docs
-modified: 2026-08-13
+modified: '2026-08-13'
 name: Rockerbox
 nav: Providers
 network: true
@@ -241,21 +275,32 @@ overview: 'Rockerbox is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Rockerbox catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Rockerbox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 28 more developer resources.'
+  Rockerbox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 34 more developer resources.'
 plans:
 - name: Rockerbox Plans Pricing
   plan_count: 0
   slug: rockerbox-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Rockerbox Rate Limits
   slug: rockerbox-rate-limits
 score:
   band: developing
-  composite: 48.7
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 49.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.96
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
@@ -263,12 +308,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 49.4
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +321,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.7
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -292,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

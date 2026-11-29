@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -25,31 +26,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 7
   human_in_the_loop: 0
-  name: Revenuebase Agentic Access
-  operation_count: 10
+  name: RevenueBase Agentic Access
+  operation_count: 13
   slug: revenuebase-agentic-access
-  summary_line: 10 operations · 6 acting
+  summary_line: 13 operations · 7 acting
 api_count: 2
 apis:
 - baseURL: https://api.revenuebase.ai
@@ -97,6 +102,11 @@ collections:
   name: Revenuebase API v2 Account Organization API
   slug: open-revenuebase-organization-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/revenuebase/mcp/revenuebase-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/revenuebase-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/revenuebase/capabilities/revenuebase-capability-edges.yml
   title: ''
@@ -293,12 +303,32 @@ common:
   title: ''
   type: Contact
   url: mailto:sales@revenuebase.ai
+- group: commercial
+  href: https://artifacts.apis.io/revenuebase/terms/revenuebase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revenuebase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revenuebase/privacy/revenuebase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revenuebase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revenuebase/eligibility/revenuebase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revenuebase-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/revenuebase/data-license/revenuebase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/revenuebase-data-license.yml
 created: '2026-07-17'
 description: RevenueBase is a B2B data infrastructure platform — "the trust layer for B2B data" — providing 400M+ continuously verified contacts (399M as of the August 2026 release notes) and 65M+ companies delivered via Snowflake, S3, Gigasheet, or a REST API. Core capabilities include real-time and batch email verification, deterministic and semantic company matching/resolution, organization discovery, and record enrichment, with data filterable by headcount, revenue, funding stage, industry, job title, seniority, geography, and tech stack. The v2 REST API authenticates with an API key in the x-key header and meters usage in credits. Originally surfaced as a Bessemer Venture Partners portfolio company and enriched into the API Evangelist network.
 finops:
 - has_sources: true
   method: derived
-  name: Revenuebase Finops
+  name: RevenueBase Finops
   primary_unit: credit
   service_category: ''
   slug: revenuebase-finops
@@ -313,24 +343,24 @@ modified: '2026-08-13'
 name: RevenueBase
 nav: Providers
 network: true
-overview: 'RevenueBase publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Email API, Jobs API, and 3 more. Tagged areas include Company, B2B Data, Data Enrichment, Email Verification, and Contact Data.
+overview: 'RevenueBase publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Email API, Jobs API, and 3 more. Tagged areas include Company, B2B Data, Data Enrichment, Email Verification, and Contact Data.
 
 
   The RevenueBase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RevenueBase''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, changelog, engineering blog, and 36 more developer resources.'
+  RevenueBase''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, changelog, engineering blog, and 41 more developer resources.'
 plans:
-- name: Revenuebase Plans Pricing
+- name: RevenueBase Plans Pricing
   plan_count: 10
   slug: revenuebase-plans-pricing
-- name: Revenuebase Price Estimates
+- name: RevenueBase Price Estimates
   plan_count: 0
   slug: revenuebase-price-estimates
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Revenuebase Rate Limits
+  name: RevenueBase Rate Limits
   slug: revenuebase-rate-limits
 rules:
 - authorship: generated
@@ -347,9 +377,26 @@ rules:
   slug: revenuebase-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.53
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -357,13 +404,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 75.5
     contract_governance: 31.8
-    contract_quality: 46.2
+    contract_quality: 52.8
     developer_ergonomics: 71.4
-    discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 60.4
+    discoverability: 75.0
+    operational_transparency: 52.4
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -389,11 +436,11 @@ score:
 screenshot: https://apis.io/screenshots/revenuebase/revenuebase-2026-08-17T081544.png
 security:
 - kind: authentication
-  name: Revenuebase Authentication
+  name: RevenueBase Authentication
   slug: revenuebase-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Revenuebase Domain Security
+  name: RevenueBase Domain Security
   slug: revenuebase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

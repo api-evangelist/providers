@@ -12,32 +12,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api-india-1.fieldproxy.ai
@@ -47,6 +52,11 @@ apis:
   slug: fieldproxy-ai-api
 artifact_total: 11
 common:
+- group: agent
+  href: https://artifacts.apis.io/fieldproxy-ai/mcp/fieldproxy-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/fieldproxy-ai-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/fieldproxy-ai/rules/fieldproxy-ai-rules.yml
   title: ''
@@ -142,6 +152,11 @@ common:
   title: ''
   type: Website
   url: https://fieldproxy.ai
+- group: other
+  href: https://artifacts.apis.io/fieldproxy-ai/privacy/fieldproxy-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fieldproxy-ai-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: Developer pages are rendered via JavaScript and provide no machine‑readable OpenAPI spec.
@@ -188,8 +203,8 @@ overview: 'Fieldproxy is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Fieldproxy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fieldproxy''s developer surface includes authentication, support, pricing, documentation, engineering blog, API reference, and 15 more developer resources.'
-random_paper: 21
+  Fieldproxy''s developer surface includes authentication, support, pricing, documentation, engineering blog, API reference, and 17 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -204,24 +219,35 @@ rules:
     warn: 1
   slug: fieldproxy-ai-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 33.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.74
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 26.1
-    developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 33.6
+    contract_quality: 28.9
+    developer_ergonomics: 45.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 34.7
   provenance:
     conformance: derived
     contracts:
@@ -229,27 +255,28 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/fieldproxy-ai/fieldproxy-ai-2026-11-03T132002.png
 security:
 - kind: authentication
-  name: Fieldproxy Ai Authentication
+  name: Fieldproxy Authentication
   slug: fieldproxy-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fieldproxy Ai Domain Security
+  name: Fieldproxy Domain Security
   slug: fieldproxy-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fieldproxy-ai
@@ -260,6 +287,6 @@ tags:
 - Dispatch
 - Invoicing
 - Customer Portal
-- Multi-Language
+- Multi-language
 website: https://fieldproxy.ai
 ---

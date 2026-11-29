@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-06'
+  score: 55.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 3
@@ -328,6 +332,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/saperly-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/saperly/terms/saperly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/saperly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/saperly/privacy/saperly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/saperly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/saperly/eligibility/saperly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/saperly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/saperly/ai-preferences/saperly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/saperly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/saperly/data-license/saperly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/saperly-data-license.yml
 created: '2026-10-07'
 description: 'Saperly is the phone carrier for AI agents: one API call gives an agent a real phone number with inbound and outbound voice and SMS, routing to a hosted in-network voice agent or to your own runtime (manual mode), and TCPA compliance enforced in the carrier layer — AI disclosure, consent records, 10DLC brand/campaign registration and an append-only audit trail. The v2 REST API at api.saperly.com (48 operations, OpenAPI 3.2) covers numbers, connections, messaging, voice, voices, consent, pricing quotes, usage and ceiling-bounded scoped API keys; a remote MCP server at api.saperly.com/mcp (Streamable HTTP, OAuth 2.1 or sap_sk_ bearer) exposes the same surface as tools, with official Node and Python SDKs, signed webhooks and prepaid usage-based pricing.'
 finops:
@@ -353,18 +382,18 @@ modified: '2026-10-07'
 name: Saperly
 nav: Providers
 network: true
-overview: 'Saperly publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Token Registry API, Assistant API, Connections API, and 13 more. Tagged areas include Telephony, Voice, SMS, Phone Numbers, and AI Agents.
+overview: 'Saperly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including API Token Registry API, Assistant API, Connections API, and 13 more. Tagged areas include Telephony, Voice, SMS, Phone Numbers, and AI Agents.
 
 
   The Saperly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Saperly''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 34 more developer resources.'
+  Saperly''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 39 more developer resources.'
 plans:
 - name: Saperly Plans Pricing
   plan_count: 2
   slug: saperly-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Saperly Rate Limits
@@ -388,31 +417,48 @@ scopes:
   slug: saperly-scopes
   summary_line: 7 scopes
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.94
+      facet: regulatory
+      mean: 20.4
+      score: 40.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.76
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 62.6
-    developer_ergonomics: 41.1
+    contract_quality: 59.8
+    developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 57.0
+    operational_transparency: 21.4
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 16
     mcp: first-party
     skills: derived
@@ -421,10 +467,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

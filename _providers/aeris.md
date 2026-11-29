@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 api_count: 29
 apis:
 - description: The legacy SOAP/WSDL service portal API of the IoT Accelerator platform, covering subscription management, trigger and bundle package management, aggregated and subscription traffic, usage data downlo
@@ -528,6 +532,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/aeris/terms/aeris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aeris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aeris/privacy/aeris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aeris/compliance/aeris-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aeris-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aeris/eligibility/aeris-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aeris-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aeris/ai-preferences/aeris-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aeris-ai-preferences.yml
 created: '2026-09-10'
 description: Aeris is a cellular IoT connectivity company, founded in 1992 and headquartered in San Jose, California, that operates a global network and connectivity management platform purpose-built for machines rather than phones. Aeris provides SIM and eSIM/eUICC lifecycle management, device provisioning and activation, rate-plan and bundle management, usage and signalling analytics, SMS messaging, and IoT security monitoring to automotive, utilities, logistics, medical-device and industrial customers. In February 2023 Aeris acquired Ericsson's IoT Accelerator and Connected Vehicle Cloud businesses, and the IoT Accelerator platform now runs under the Aeris name and serves the bulk of its published API surface alongside the older Aeris-native AerAdmin, AerFrame and AerTraffic connectivity APIs and the Aeris IoT Watchtower security API.
 finops:
@@ -548,18 +577,18 @@ modified: '2026-09-16'
 name: Aeris
 nav: Providers
 network: true
-overview: 'Aeris publishes 72 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Activation codes API, Activities API, and 69 more. Tagged areas include IoT, Cellular Connectivity, M2M, eSIM, and SIM Management.
+overview: 'Aeris publishes 29 API contracts, indexed on the [APIs.io](https://apis.io/) network as 72 APIs, including Actions API, Activation codes API, Activities API, and 69 more. Tagged areas include IoT, Cellular Connectivity, M2M, eSIM, and SIM Management.
 
 
   The Aeris catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aeris'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 22 more developer resources.'
+  Aeris'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 27 more developer resources.'
 plans:
 - name: Aeris Plans Pricing
   plan_count: 0
   slug: aeris-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 44
   name: Aeris Rate Limits
@@ -584,9 +613,26 @@ scopes:
   summary_line: 71 scopes · password/clientCredentials
 score:
   band: strong
-  composite: 63.6
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 20.4
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.35
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -594,12 +640,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 56.3
+    contract_quality: 57.8
     developer_ergonomics: 70.8
     discoverability: 71.4
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -607,7 +653,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 63.6
+  previous_composite: 64.3
   provenance:
     conformance: first-party
     contracts:
@@ -622,9 +668,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

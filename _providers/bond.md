@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -113,16 +117,6 @@ apis:
   slug: bond-card-restrictions-api
 - baseURL: https://api.bond.tech/api/v0.1/
   baseurl_source: declared
-  description: The Cards API from Bond — 5 operation(s) for cards.
-  name: Bond Cards API
-  slug: bond-cards-api
-- baseURL: https://api.bond.tech/api/v0.1/
-  baseurl_source: declared
-  description: The Credit API from Bond — 4 operation(s) for credit.
-  name: Bond Credit API
-  slug: bond-credit-api
-- baseURL: https://api.bond.tech/api/v0.1/
-  baseurl_source: declared
   description: The Customers API from Bond — 3 operation(s) for customers.
   name: Bond Customers API
   slug: bond-customers-api
@@ -156,12 +150,7 @@ apis:
   description: The Transfer API from Bond — 1 operation(s) for transfer.
   name: Bond Transfer API
   slug: bond-transfer-api
-- baseURL: https://api.bond.tech/api/v0.1/
-  baseurl_source: declared
-  description: The Webhooks API from Bond — 2 operation(s) for webhooks.
-  name: Bond Webhooks API
-  slug: bond-webhooks-api
-artifact_total: 67
+artifact_total: 65
 asyncapis:
 - description: ''
   name: Bond Webhooks
@@ -411,6 +400,9 @@ json_schemas:
 - name: customer-write
   property_count: 11
   slug: bond-customer-write
+- name: KYBPostSerializer
+  property_count: 2
+  slug: bond-kybpost-serializer
 - name: kyc
   property_count: 2
   slug: bond-kyc
@@ -457,14 +449,14 @@ modified: '2026-07-23'
 name: Bond
 nav: Providers
 network: true
-overview: 'Bond publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cards API, Credit API, Webhooks API, and 22 more. Tagged areas include Company, United States, Banking as a Service, Embedded Finance, and Fintech.
+overview: 'Bond publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Cards API, Credit API, Webhooks API, and 19 more. Tagged areas include Company, United States, Banking as a Service, Embedded Finance, and Fintech.
 
 
   The Bond catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Bond''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, and 31 more developer resources.'
-random_paper: 11
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -480,22 +472,39 @@ rules:
   slug: bond-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.68
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 76.0
+    contract_quality: 76.5
     developer_ergonomics: 57.1
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -503,7 +512,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.2
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -518,9 +527,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

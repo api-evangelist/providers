@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,6 +80,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://rylo.com/legal/terms
+- group: commercial
+  href: https://artifacts.apis.io/nagish/terms/nagish-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nagish-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nagish/privacy/nagish-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nagish-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nagish/eligibility/nagish-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nagish-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nagish/ai-preferences/nagish-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nagish-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nagish/data-license/nagish-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nagish-data-license.yml
 created: '2026-07-17'
 description: Nagish (now operating as Rylo, following an $85M raise and rebrand) is a free phone-call captioning and live-transcription service for people who are Deaf, hard of hearing, or have a speech disability. Originally launched as the Nagish app (talknagish.com), the FCC-certified service delivers real-time captions on incoming and outgoing calls, in-person Live Transcribe, voicemail captioning, 50+ language support, and AI-powered quick replies, with transcripts kept private on-device. It is a consumer mobile/telecom product and publishes no public API, SDK, or developer portal. Backed by Canaan Partners and Techstars; profiled in the API Evangelist network as a company lead.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nagish.png
@@ -87,13 +116,24 @@ network: true
 overview: 'Nagish is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accessibility, Captioning, Transcription, and Telecommunications.
 
 
-  Nagish''s developer surface includes engineering blog, support, and 6 more developer resources.'
+  Nagish''s developer surface includes engineering blog, support, and 11 more developer resources.'
 random_paper: 10
 score:
-  band: minimal
-  composite: 9.2
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 13.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.29
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -101,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.2
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

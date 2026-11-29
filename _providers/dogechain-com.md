@@ -10,37 +10,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dogechain Com Agentic Access
+  name: Dogechain Agentic Access
   operation_count: 12
   slug: dogechain-com-agentic-access
   summary_line: 12 operations
@@ -106,7 +110,7 @@ apis:
   description: The Tx API from Dogechain — 1 operation(s) for tx.
   name: Dogechain Tx API
   slug: dogechain-com-tx-api
-artifact_total: 23
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/dogechain-com/agentic-access/dogechain-com-agentic-access.yml
@@ -236,9 +240,21 @@ json_schemas:
 - name: Block
   property_count: 20
   slug: dogechain-com-block
+- name: BlockSummary
+  property_count: 10
+  slug: dogechain-com-block-summary
+- name: ChartPoint
+  property_count: 3
+  slug: dogechain-com-chart-point
 - name: Fees
   property_count: 9
   slug: dogechain-com-fees
+- name: Label
+  property_count: 6
+  slug: dogechain-com-label
+- name: Network
+  property_count: 3
+  slug: dogechain-com-network
 - name: RichRow
   property_count: 13
   slug: dogechain-com-rich-row
@@ -258,14 +274,14 @@ modified: '2026-11-05'
 name: Dogechain
 nav: Providers
 network: true
-overview: 'Dogechain publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Block API, Blocks API, and 9 more. Tagged areas include Blockchain, Explorer, Dogecoin, and Cryptocurrency.
+overview: 'Dogechain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Address API, Block API, Blocks API, and 9 more. Tagged areas include Blockchain, Explorer, Dogecoin, and Cryptocurrency.
 
 
   The Dogechain catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Dogechain''s developer surface includes CLI, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 22
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -281,21 +297,34 @@ rules:
   slug: dogechain-com-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 45.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.67
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 57.8
+    artifact_dirs: 23
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
-    catalog_max: 115.0
+    catalog_gap: 45.9
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 34.8
     contract_governance: 22.0
-    contract_quality: 61.1
+    contract_quality: 69.6
     developer_ergonomics: 47.6
-    discoverability: 57.1
-    operational_transparency: 10.5
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,19 +340,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Dogechain Com Domain Security
+  name: Dogechain Domain Security
   slug: dogechain-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dogechain Com Vulnerability Disclosure
+  name: Dogechain Vulnerability Disclosure
   slug: dogechain-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dogechain-com

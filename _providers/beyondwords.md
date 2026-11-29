@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: RESTful API providing headless access to the BeyondWords platform for content items, voices, player settings, analytics and more.
@@ -178,6 +182,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://beyondwords.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/beyondwords/terms/beyondwords-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beyondwords-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beyondwords/privacy/beyondwords-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beyondwords-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beyondwords/eligibility/beyondwords-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beyondwords-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/beyondwords/data-license/beyondwords-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beyondwords-data-license.yml
 created: '2026-10-28'
 description: BeyondWords provides an AI-powered audio CMS that enables publishers to convert text articles into natural‑sounding speech. Their platform offers voice cloning, content‑to‑audio transformation, analytics, and integration capabilities, helping media companies boost engagement and accessibility through automated audio publishing.
 image: https://beyondwords.io/social.jpg
@@ -216,8 +240,8 @@ overview: 'BeyondWords is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The BeyondWords catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BeyondWords'' developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 0
+  BeyondWords'' developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -233,29 +257,40 @@ rules:
   slug: beyondwords-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    base: 38.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 40.4
-    developer_ergonomics: 22.6
+    contract_quality: 36.8
+    developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.1
+  previous_composite: 38.1
   provenance:
     conformance: derived
     contracts:
@@ -269,17 +304,18 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/beyondwords/beyondwords-2026-11-03T121706.png
 security:
 - kind: domain-security
-  name: Beyondwords Domain Security
+  name: BeyondWords Domain Security
   slug: beyondwords-domain-security
   summary_line: TLSv1.3
 slug: beyondwords

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 10
   human_in_the_loop: 0
-  name: Fabtally Com Agentic Access
+  name: fabtally-com Agentic Access
   operation_count: 14
   slug: fabtally-com-agentic-access
-  summary_line: 14 operations · 11 acting
+  summary_line: 14 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://fabtally.com
@@ -60,6 +64,7 @@ apis:
   slug: fabtally-com-dfm-api
 - baseURL: https://fabtally.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discovery API from fabtally-com — 3 operation(s) for discovery.
   name: fabtally-com Discovery API
   slug: fabtally-com-discovery-api
@@ -158,7 +163,7 @@ modified: '2026-10-29'
 name: fabtally-com
 nav: Providers
 network: true
-overview: 'fabtally-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attest API, DFM API, Discovery API, and 2 more. Tagged areas include Company, 3D Printing, Slicing, Quotes, and Manufacturing.
+overview: 'fabtally-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Attest API, DFM API, Discovery API, and 2 more. Tagged areas include Company, 3D Printing, Slicing, Quotes, and Manufacturing.
 
 
   The fabtally-com catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -166,13 +171,13 @@ overview: 'fabtally-com publishes 5 API contracts indexed on the [APIs.io](https
 
   fabtally-com''s developer surface includes authentication, documentation, API reference, and 12 more developer resources.'
 plans:
-- name: Fabtally Com Plans Pricing
+- name: fabtally-com Plans Pricing
   plan_count: 0
   slug: fabtally-com-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Fabtally Com Rate Limits
+  name: fabtally-com Rate Limits
   slug: fabtally-com-rate-limits
 rules:
 - authorship: generated
@@ -188,21 +193,38 @@ rules:
     warn: 1
   slug: fabtally-com-rules
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.94
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 46.2
-    developer_ergonomics: 22.0
+    contract_quality: 52.3
+    developer_ergonomics: 30.4
     discoverability: 65.0
     operational_transparency: 0.0
   needs_work:
@@ -211,7 +233,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.3
+  previous_composite: 26.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -227,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -237,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/fabtally-com/fabtally-com-2026-11-03T131758.png
 security:
 - kind: authentication
-  name: Fabtally Com Authentication
+  name: fabtally-com Authentication
   slug: fabtally-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fabtally Com Domain Security
+  name: fabtally-com Domain Security
   slug: fabtally-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

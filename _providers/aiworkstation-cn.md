@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 9
-  name: Aiworkstation Cn Agentic Access
+  name: AI Workstation Agentic Access
   operation_count: 211
   slug: aiworkstation-cn-agentic-access
   summary_line: 211 operations · 101 acting · 9 human-in-the-loop
@@ -74,7 +78,7 @@ apis:
 - description: The tts API from AI Workstation — 1 operation(s) for tts.
   name: AI Workstation Tts API
   slug: aiworkstation-cn-tts-api
-artifact_total: 25
+artifact_total: 41
 common:
 - group: agent
   href: https://artifacts.apis.io/aiworkstation-cn/agentic-access/aiworkstation-cn-agentic-access.yml
@@ -151,6 +155,16 @@ common:
   title: ''
   type: Support
   url: https://aiworkstation.cn/support/
+- group: commercial
+  href: https://artifacts.apis.io/aiworkstation-cn/terms/aiworkstation-cn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiworkstation-cn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiworkstation-cn/privacy/aiworkstation-cn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiworkstation-cn-privacy-policy.yml
 created: '2026-11-01'
 description: AI工作站提供多模型 AI 对话、文件分析、图片理解、导出、长期记忆和 AI 导师工作流。Topic Intelligence 和 AI 工作站公开功能的安装、故障和安全联系方式。正式安装包只从 GitHub Release 下载。报告问题时请提供版本、宿主产品、操作系统、已隐去敏感信息的错误和最小复现步骤。安装和功能问题可使用 GitHub Issues；安全漏洞、隐私或合作问题请发送邮件，不要在公开 Issue 中粘贴凭据或对话正文。
 image: https://aiworkstation.cn/favicon.ico
@@ -167,12 +181,60 @@ json_schemas:
 - name: AIImageWorkbenchTaskRequest
   property_count: 23
   slug: aiworkstation-cn-aiimage-workbench-task-request
+- name: AnalyticsCollectRequest
+  property_count: 5
+  slug: aiworkstation-cn-analytics-collect-request
+- name: AnalyticsCollectResponse
+  property_count: 4
+  slug: aiworkstation-cn-analytics-collect-response
+- name: AnalyticsHitRequest
+  property_count: 3
+  slug: aiworkstation-cn-analytics-hit-request
+- name: BatchProviderTestRequest
+  property_count: 1
+  slug: aiworkstation-cn-batch-provider-test-request
+- name: CreateActionEventRequest
+  property_count: 6
+  slug: aiworkstation-cn-create-action-event-request
+- name: CreateFollowupRequest
+  property_count: 2
+  slug: aiworkstation-cn-create-followup-request
+- name: CreateReportFeedbackRequest
+  property_count: 4
+  slug: aiworkstation-cn-create-report-feedback-request
+- name: GaokaoCandidateRequest
+  property_count: 15
+  slug: aiworkstation-cn-gaokao-candidate-request
+- name: GaokaoCandidateSummaryRequest
+  property_count: 16
+  slug: aiworkstation-cn-gaokao-candidate-summary-request
+- name: GaokaoMentorRequest
+  property_count: 14
+  slug: aiworkstation-cn-gaokao-mentor-request
+- name: GaokaoPublicSearchRequest
+  property_count: 8
+  slug: aiworkstation-cn-gaokao-public-search-request
+- name: GaokaoSemanticPlanRequest
+  property_count: 15
+  slug: aiworkstation-cn-gaokao-semantic-plan-request
+- name: GaokaoVolunteerHydrateRequest
+  property_count: 16
+  slug: aiworkstation-cn-gaokao-volunteer-hydrate-request
+- name: PublicAuditTaskRequest
+  property_count: 7
+  slug: aiworkstation-cn-public-audit-task-request
 - name: TopicFeedResponse
   property_count: 20
   slug: aiworkstation-cn-topic-feed-response
 - name: TopicInsightResponse
   property_count: 21
   slug: aiworkstation-cn-topic-insight-response
+- name: TTSRequest
+  property_count: 1
+  slug: aiworkstation-cn-ttsrequest
+- name: VideoDownloadRequest
+  property_count: 2
+  slug: aiworkstation-cn-video-download-request
 jsonld:
 - class_count: 88
   name: Aiworkstation Cn Context
@@ -183,21 +245,21 @@ modified: '2026-11-01'
 name: AI Workstation
 nav: Providers
 network: true
-overview: 'AI Workstation publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI工作站·会话入口 API, AI Douyin Account Audit API, Ai Growth Guide API, and 5 more. Tagged areas include Artificial Intelligence, Workstation, Multi-Model, Conversations, and File Analysis.
+overview: 'AI Workstation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI工作站·会话入口 API, AI Douyin Account Audit API, Ai Growth Guide API, and 5 more. Tagged areas include Artificial Intelligence, Workstation, Multi-Model, Conversations, and File Analysis.
 
 
   The AI Workstation catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Workstation''s developer surface includes pricing, support, and 14 more developer resources.'
+  AI Workstation''s developer surface includes pricing, support, and 16 more developer resources.'
 plans:
-- name: Aiworkstation Cn Plans Pricing
+- name: AI Workstation Plans Pricing
   plan_count: 0
   slug: aiworkstation-cn-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Aiworkstation Cn Rate Limits
+  name: AI Workstation Rate Limits
   slug: aiworkstation-cn-rate-limits
 rules:
 - authorship: generated
@@ -213,29 +275,52 @@ rules:
     warn: 1
   slug: aiworkstation-cn-rules
 scopes:
-- name: Aiworkstation Cn Scopes
+- name: AI Workstation Scopes
   scope_count: 0
   slug: aiworkstation-cn-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.6
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 51.0
-    developer_ergonomics: 13.6
-    discoverability: 57.1
+    contract_quality: 57.7
+    developer_ergonomics: 20.7
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -251,21 +336,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aiworkstation Cn Authentication
+  name: AI Workstation Authentication
   slug: aiworkstation-cn-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aiworkstation Cn Domain Security
+  name: AI Workstation Domain Security
   slug: aiworkstation-cn-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

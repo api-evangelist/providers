@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Parseaddr Com Agentic Access
+  name: parseaddr-com Agentic Access
   operation_count: 16
   slug: parseaddr-com-agentic-access
   summary_line: 16 operations · 10 acting
@@ -181,6 +185,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://parseaddr.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/parseaddr-com/terms/parseaddr-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parseaddr-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parseaddr-com/privacy/parseaddr-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parseaddr-com-privacy-policy.yml
 created: '2026-10-30'
 description: Parseaddr provides a hosted address parsing API built on libpostal, turning messy free‑text postal addresses into clean, structured components via a simple REST interface. It offers a generous free tier with 2,000 parses per month, transparent usage‑based pricing, and strong privacy guarantees – address data is processed in memory only and never stored. The service includes comprehensive OpenAPI documentation, a developer portal, pricing details, privacy policy, and support resources, enabling developers to integrate address normalization quickly and securely into applications.
 json_schemas:
@@ -209,18 +223,18 @@ modified: '2026-10-30'
 name: parseaddr-com
 nav: Providers
 network: true
-overview: 'parseaddr-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout API, Credits API, Expand API, and 4 more. Tagged areas include Company, Address, Parsing, and libpostal.
+overview: 'parseaddr-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Checkout API, Credits API, Expand API, and 4 more. Tagged areas include Company, Address, Parsing, and libpostal.
 
 
   The parseaddr-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  parseaddr-com''s developer surface includes changelog, authentication, documentation, API reference, pricing, and 15 more developer resources.'
+  parseaddr-com''s developer surface includes changelog, authentication, documentation, API reference, pricing, and 17 more developer resources.'
 plans:
-- name: Parseaddr Com Plans Pricing
+- name: parseaddr-com Plans Pricing
   plan_count: 4
   slug: parseaddr-com-plans-pricing
-random_paper: 18
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -235,24 +249,47 @@ rules:
     warn: 1
   slug: parseaddr-com-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.11
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 67.8
+    artifact_dirs: 25
+    catalog_earned: 64.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 55.8
-    developer_ergonomics: 20.2
-    discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 46.3
+    contract_quality: 61.8
+    developer_ergonomics: 28.6
+    discoverability: 60.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -271,22 +308,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/parseaddr-com/parseaddr-com-2026-11-03T140943.png
 security:
 - kind: authentication
-  name: Parseaddr Com Authentication
+  name: parseaddr-com Authentication
   slug: parseaddr-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Parseaddr Com Domain Security
+  name: parseaddr-com Domain Security
   slug: parseaddr-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: parseaddr-com

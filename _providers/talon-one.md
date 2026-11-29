@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 133
   human_in_the_loop: 3
-  name: Talon One Agentic Access
+  name: Talon.One Agentic Access
   operation_count: 271
   slug: talon-one-agentic-access
   summary_line: 271 operations · 133 acting · 3 human-in-the-loop
@@ -222,8 +226,8 @@ apis:
     question: How many members does each of my audiences have?
   phrasing_ops: 11
   slug: talon-one-audiences-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: '[Braze](https://www.braze.com/) is a customer engagement platform to manage customer-centric interactions between consumers and brands in real-time. Use these endpoints to automate the creation of cou'
   name: Talon.One Braze API
   phrasing_intents:
@@ -423,8 +427,8 @@ apis:
     question: What has one particular customer done in my Application during a date range?
   phrasing_ops: 14
   slug: talon-one-customer-data-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: You can integrate with any customer data platform, or CDP, using the following endpoints designed for third-party tools, rather than your own integration layer. Use these endpoints to automate the cre
   name: Talon.One Customer data platforms API
   phrasing_intents:
@@ -451,8 +455,8 @@ apis:
     question: How do I remove an audience that came from my CDP?
   phrasing_ops: 7
   slug: talon-one-customer-data-platforms-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: You can integrate with any customer engagement platform, or CEP, using the following endpoints designed for third-party tools, rather than your own integration layer. Use these endpoints to automate t
   name: Talon.One Customer engagement platforms API
   phrasing_intents:
@@ -514,8 +518,8 @@ apis:
     question: Can I edit an order after its session was closed?
   phrasing_ops: 4
   slug: talon-one-customer-sessions-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: Emarsys is a customer engagement platform that enables marketers to build, launch, and scale personalized cross-channel promotional campaigns that have measurable impact. Use these endpoints to integr
   name: Talon.One Emarsys API
   phrasing_intents:
@@ -575,8 +579,8 @@ apis:
     question: Can I download all the giveaway codes in a pool, including which were awarded?
   phrasing_ops: 2
   slug: talon-one-giveaways-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: '[Iterable](https://iterable.com/) is a cross-channel marketing platform that powers unified customer experiences and empowers you to create, optimize and measure every interaction across the entire cu'
   name: Talon.One Iterable API
   phrasing_intents:
@@ -682,8 +686,8 @@ apis:
   description: Represents the [notifications](/docs/product/loyalty-programs/loyalty-notifications/overview) about changes to loyalty points in profile-based loyalty programs.
   name: Talon.One Loyalty notifications API
   slug: talon-one-loyalty-notifications-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: '[mParticle](https://www.mparticle.com/) is the customer data platform that helps unify data and simplify partner integrations with enterprise-class security and reliability. For more information, see '
   name: Talon.One M Particle API
   phrasing_intents:
@@ -739,8 +743,8 @@ apis:
     question: How do I add a colleague to an existing role?
   phrasing_ops: 3
   slug: talon-one-roles-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://integration.talon.one
+  baseurl_source: contract
   description: '[Segment](https://segment.com/) is a customer data platform that collects events from your web & mobile apps. Use these endpoints to integrate with Talon.One.'
   name: Talon.One Segment API
   phrasing_intents:
@@ -770,8 +774,8 @@ apis:
     question: How do I trigger promotion rules from a Segment track call?
   phrasing_ops: 13
   slug: talon-one-segment-api
-- baseURL: https://yourbaseurl.talon.one
-  baseurl_source: declared
+- baseURL: https://shopify-integration.europe-west1.talon.one
+  baseurl_source: contract
   description: Use the following endpoints to manage customer sessions.
   name: Talon.One Session API
   phrasing_intents:
@@ -1111,12 +1115,42 @@ common:
   title: ''
   type: Support
   url: https://www.talon.one/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/talon-one/terms/talon-one-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/talon-one-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/talon-one/privacy/talon-one-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/talon-one-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/talon-one/compliance/talon-one-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/talon-one-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/talon-one/eligibility/talon-one-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/talon-one-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/talon-one/ai-preferences/talon-one-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/talon-one-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/talon-one/data-license/talon-one-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/talon-one-data-license.yml
 created: '2026-07-10'
 description: Talon.One is an enterprise promotion, loyalty, and incentives engine that lets teams build and run coupons, discounts, referrals, bundles, giveaways, and multi-tier loyalty programs from a single rules-based platform. It exposes two primary REST APIs. The Integration API pushes real-time customer sessions, profiles, and events into the rules engine and returns the effects (discounts, awarded loyalty points, accepted coupons) to apply in the calling application. The Management API programmatically administers applications, campaigns, rulesets, coupons, loyalty programs, audiences, custom attributes, collections, and analytics exports that back the Campaign Manager. Talon.One is delivered as a managed, per-customer deployment; each account calls its own base URL (https://yourbaseurl.talon.one) and authenticates with an API key whose prefix distinguishes the Integration key (ApiKey-v1) from the Management key (ManagementKey-v1).
 finops:
 - has_sources: true
   method: derived
-  name: Talon One Finops
+  name: Talon.One Finops
   primary_unit: ''
   service_category: ''
   slug: talon-one-finops
@@ -1131,21 +1165,21 @@ modified: '2026-08-13'
 name: Talon.One
 nav: Providers
 network: true
-overview: 'Talon.One publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts and users API, Achievements API, Additional costs API, and 39 more. Tagged areas include Promotions, Loyalty, Coupons, Incentives, and Campaigns.
+overview: 'Talon.One publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Accounts and users API, Achievements API, Additional costs API, and 39 more. Tagged areas include Promotions, Loyalty, Coupons, Incentives, and Campaigns.
 
 
   The Talon.One catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Talon.One''s developer surface includes authentication, documentation, signup flow, engineering blog, changelog, sandbox, API reference, and 38 more developer resources.'
+  Talon.One''s developer surface includes authentication, documentation, signup flow, engineering blog, changelog, sandbox, API reference, and 44 more developer resources.'
 plans:
-- name: Talon One Plans Pricing
+- name: Talon.One Plans Pricing
   plan_count: 3
   slug: talon-one-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 4
-  name: Talon One Rate Limits
+  name: Talon.One Rate Limits
   slug: talon-one-rate-limits
 rules:
 - authorship: generated
@@ -1162,9 +1196,26 @@ rules:
   slug: talon-one-rules
 score:
   band: exemplar
-  composite: 75.5
+  composite: 74.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 71.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.95
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -1172,13 +1223,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 64.0
+    contract_quality: 64.4
     developer_ergonomics: 81.0
     discoverability: 73.3
-    operational_transparency: 81.6
-  previous_composite: 75.5
+    operational_transparency: 81.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1198,9 +1255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1208,15 +1265,15 @@ score:
 screenshot: https://apis.io/screenshots/talon-one/talon-one-2026-08-17T080429.png
 security:
 - kind: authentication
-  name: Talon One Authentication
+  name: Talon.One Authentication
   slug: talon-one-authentication
   summary_line: apiKey/http · 8 schemes
 - kind: domain-security
-  name: Talon One Domain Security
+  name: Talon.One Domain Security
   slug: talon-one-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Talon One Trust Center
+  name: Talon.One Trust Center
   slug: talon-one-trust-center
   summary_line: ISO 27001, SOC 2, GDPR
 skill_count: 5

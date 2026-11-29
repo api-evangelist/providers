@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -168,6 +172,11 @@ common:
   title: ''
   type: About
   url: https://originmarkets.com/about
+- group: other
+  href: https://artifacts.apis.io/origin/privacy/origin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/origin-privacy-policy.yml
 created: '2026-07-17'
 description: Origin (Origin Markets) is a digital debt capital markets (DCM) platform that automates bond issuance from front to back, connecting issuers, dealers, lawyers, and market infrastructure on a single platform. Its products cover automated transaction Documentation (termsheets and final terms with collaborative review and e-signing), Structured Notes, and a Marketplace database of 1,000+ issuers. Origin publishes a read-only Trades API and the open Airbrush "universal data language" (an ISO 20022-aligned OpenAPI specification) for post-trade straight-through processing across the ecosystem.
 examples:
@@ -192,8 +201,8 @@ overview: 'Origin publishes 1 API contract indexed on the [APIs.io](https://apis
   The Origin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Origin''s developer surface includes authentication, changelog, documentation, API reference, engineering blog, support, and 18 more developer resources.'
-random_paper: 0
+  Origin''s developer surface includes authentication, changelog, documentation, API reference, engineering blog, support, and 19 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -209,9 +218,20 @@ rules:
   slug: origin-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 39.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.29
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -219,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 26.1
     contract_governance: 18.2
-    contract_quality: 38.2
+    contract_quality: 43.6
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 39.4
+    operational_transparency: 33.3
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -241,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

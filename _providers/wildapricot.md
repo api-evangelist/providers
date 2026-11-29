@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
-  name: Wildapricot Agentic Access
+  name: WildApricot Agentic Access
   operation_count: 105
   slug: wildapricot-agentic-access
   summary_line: 105 operations · 52 acting
@@ -470,47 +474,62 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/wildapricot/refs/heads/main/vocabulary/wildapricot-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/wildapricot/terms/wildapricot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wildapricot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wildapricot/privacy/wildapricot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wildapricot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wildapricot/eligibility/wildapricot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wildapricot-eligibility.yml
 created: '2025-02-17'
 description: WildApricot is a cloud-based membership management software platform designed for associations, nonprofits, and clubs. It provides tools for managing members, events, email communications, online payments, and websites. The WildApricot Admin API provides programmatic access to all platform features including contacts, events, event registrations, membership levels, invoices, payments, donations, email campaigns, and store orders via a REST API secured with OAuth2.
 examples:
 - key_count: 13
-  name: Wildapricot Account Example
+  name: WildApricot Account Example
   slug: wildapricot-account-example
 - key_count: 15
-  name: Wildapricot Audit  Log  Item Example
+  name: WildApricot Audit  Log  Item Example
   slug: wildapricot-audit--log--item-example
 - key_count: 8
-  name: Wildapricot Bundle Example
+  name: WildApricot Bundle Example
   slug: wildapricot-bundle-example
 - key_count: 14
-  name: Wildapricot Contact Example
+  name: WildApricot Contact Example
   slug: wildapricot-contact-example
 - key_count: 13
-  name: Wildapricot Donation Example
+  name: WildApricot Donation Example
   slug: wildapricot-donation-example
 - key_count: 16
-  name: Wildapricot Email  Draft Example
+  name: WildApricot Email  Draft Example
   slug: wildapricot-email--draft-example
 - key_count: 21
-  name: Wildapricot Event  Registration  Type Example
+  name: WildApricot Event  Registration  Type Example
   slug: wildapricot-event--registration--type-example
 - key_count: 22
-  name: Wildapricot Event  Registration Example
+  name: WildApricot Event  Registration Example
   slug: wildapricot-event--registration-example
 - key_count: 20
-  name: Wildapricot Event Example
+  name: WildApricot Event Example
   slug: wildapricot-event-example
 - key_count: 0
-  name: Wildapricot Invoice Example
+  name: WildApricot Invoice Example
   slug: wildapricot-invoice-example
 - key_count: 9
-  name: Wildapricot Membership  Level Example
+  name: WildApricot Membership  Level Example
   slug: wildapricot-membership--level-example
 - key_count: 20
-  name: Wildapricot Order Example
+  name: WildApricot Order Example
   slug: wildapricot-order-example
 - key_count: 0
-  name: Wildapricot Payment Example
+  name: WildApricot Payment Example
   slug: wildapricot-payment-example
 features:
 - description: Comprehensive member and contact database with custom fields, saved searches, and OData filtering.
@@ -532,7 +551,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Wildapricot Finops
+  name: WildApricot Finops
   primary_unit: request
   service_category: API
   slug: wildapricot-finops
@@ -579,43 +598,43 @@ json_schemas:
   property_count: 8
   slug: wildapricot-payment
 json_structures:
-- name: Wildapricot Account Structure
+- name: WildApricot Account Structure
   property_count: 13
   slug: wildapricot-account-structure
-- name: Wildapricot Audit  Log  Item Structure
+- name: WildApricot Audit  Log  Item Structure
   property_count: 15
   slug: wildapricot-audit--log--item-structure
-- name: Wildapricot Bundle Structure
+- name: WildApricot Bundle Structure
   property_count: 8
   slug: wildapricot-bundle-structure
-- name: Wildapricot Contact Structure
+- name: WildApricot Contact Structure
   property_count: 14
   slug: wildapricot-contact-structure
-- name: Wildapricot Donation Structure
+- name: WildApricot Donation Structure
   property_count: 13
   slug: wildapricot-donation-structure
-- name: Wildapricot Email  Draft Structure
+- name: WildApricot Email  Draft Structure
   property_count: 16
   slug: wildapricot-email--draft-structure
-- name: Wildapricot Event  Registration  Type Structure
+- name: WildApricot Event  Registration  Type Structure
   property_count: 21
   slug: wildapricot-event--registration--type-structure
-- name: Wildapricot Event  Registration Structure
+- name: WildApricot Event  Registration Structure
   property_count: 22
   slug: wildapricot-event--registration-structure
-- name: Wildapricot Event Structure
+- name: WildApricot Event Structure
   property_count: 20
   slug: wildapricot-event-structure
-- name: Wildapricot Invoice Structure
+- name: WildApricot Invoice Structure
   property_count: 0
   slug: wildapricot-invoice-structure
-- name: Wildapricot Membership  Level Structure
+- name: WildApricot Membership  Level Structure
   property_count: 9
   slug: wildapricot-membership--level-structure
-- name: Wildapricot Order Structure
+- name: WildApricot Order Structure
   property_count: 20
   slug: wildapricot-order-structure
-- name: Wildapricot Payment Structure
+- name: WildApricot Payment Structure
   property_count: 0
   slug: wildapricot-payment-structure
 jsonld:
@@ -634,15 +653,15 @@ overview: 'WildApricot is listed with 29 APIs on the [APIs.io](https://apis.io/)
   The WildApricot catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WildApricot''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, support, engineering blog, and 15 more developer resources.'
+  WildApricot''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Wildapricot Plans Pricing
+- name: WildApricot Plans Pricing
   plan_count: 3
   slug: wildapricot-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Wildapricot Rate Limits
+  name: WildApricot Rate Limits
   slug: wildapricot-rate-limits
 rules:
 - authorship: generated
@@ -669,15 +688,32 @@ rules:
     warn: 18
   slug: wildapricot-spectral-rules
 scopes:
-- name: Wildapricot Scopes
+- name: WildApricot Scopes
   scope_count: 1
   slug: wildapricot-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 31.8
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.35
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -685,13 +721,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 21.3
+    contract_quality: 24.7
     developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 31.8
+    discoverability: 78.6
+    operational_transparency: 11.9
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -704,9 +740,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -714,11 +750,11 @@ score:
 screenshot: https://apis.io/screenshots/wildapricot/wildapricot-2026-06-20T201504.png
 security:
 - kind: authentication
-  name: Wildapricot Authentication
+  name: WildApricot Authentication
   slug: wildapricot-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Wildapricot Domain Security
+  name: WildApricot Domain Security
   slug: wildapricot-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: wildapricot

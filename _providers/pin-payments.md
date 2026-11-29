@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -54,21 +58,92 @@ apis:
   baseurl_source: declared
   description: Tokenize and retrieve stored card details.
   name: Pin Payments Cards API
+  phrasing_intents:
+  - id: postCards
+    intent: Tokenize a card
+    question: How do I turn a card number into a token so I can charge it later?
+  - id: getCardsByCardToken
+    intent: Retrieve a stored card
+    question: How do I look up a card token I stored earlier?
+  phrasing_ops: 2
   slug: pin-payments-cards-api
 - baseURL: https://api.pinpayments.com/1
   baseurl_source: declared
   description: Create and manage charges against cards or customers.
   name: Pin Payments Charges API
+  phrasing_intents:
+  - id: postCharges
+    intent: Charge a card
+    question: How do I charge a customer's card?
+  - id: getCharges
+    intent: List charges
+    question: What charges have been processed through my account?
+  - id: getChargesSearch
+    intent: Search charges
+    question: Which charges match a particular query?
+  - id: getChargesByChargeToken
+    intent: Retrieve a charge
+    question: What are the details of a specific charge?
+  - id: putChargesByChargeTokenVoid
+    intent: Void an authorized charge
+    question: How do I cancel a charge that hasn't been captured yet?
+  - id: putChargesByChargeTokenCapture
+    intent: Capture a previously authorized charge
+    question: How do I finalize a payment that was only authorized so the money is actually collected?
+  - id: getChargesVerify
+    intent: Verify a 3D Secure result
+    question: How do I confirm a 3D Secure authentication worked?
+  phrasing_ops: 7
   slug: pin-payments-charges-api
 - baseURL: https://api.pinpayments.com/1
   baseurl_source: declared
   description: Store customer profiles with payment sources for repeat billing.
   name: Pin Payments Customers API
+  phrasing_intents:
+  - id: postCustomers
+    intent: Create a customer
+    question: How do I add a new customer with a card on file?
+  - id: getCustomers
+    intent: List customers
+    question: Which customers have I stored in Pin?
+  - id: getCustomersByCustomerToken
+    intent: Retrieve a customer
+    question: What details are stored for a particular customer?
+  - id: putCustomersByCustomerToken
+    intent: Update a customer
+    question: How do I change a customer's phone number or notes?
+  - id: deleteCustomersByCustomerToken
+    intent: Delete a customer
+    question: How do I remove a customer and all their cards?
+  - id: getCustomersByCustomerTokenCharges
+    intent: List a customer's charges
+    question: Which charges have been made against a customer?
+  - id: getCustomersByCustomerTokenCards
+    intent: List a customer's cards
+    question: Which cards are on file for a customer?
+  - id: postCustomersByCustomerTokenCards
+    intent: Add a card to a customer
+    question: How do I add a card to an existing customer?
+  phrasing_ops: 11
   slug: pin-payments-customers-api
 - baseURL: https://api.pinpayments.com/1
   baseurl_source: declared
   description: Issue and inspect refunds against charges.
   name: Pin Payments Refunds API
+  phrasing_intents:
+  - id: getChargesByChargeTokenRefunds
+    intent: List refunds for a charge
+    question: Which refunds have been issued against a particular charge?
+  - id: postChargesByChargeTokenRefunds
+    intent: Refund a charge
+    question: How do I refund a customer's charge?
+  - id: getRefunds
+    intent: List refunds
+    question: What refunds have been issued across my account?
+  - id: getRefundsByRefundToken
+    intent: Retrieve a refund
+    question: How do I look up one refund by its token?
+  phrasing_ops: 4
   slug: pin-payments-refunds-api
 artifact_total: 24
 collections:
@@ -317,11 +392,11 @@ common:
 created: '2025-02-17'
 description: Pin Payments (Southern Payment Systems Pty Ltd t/a Pin Payments, ABN 46 154 451 582, Melbourne, Australia; a Fat Zebra company) is an online payment gateway for small businesses and platforms, offering ecommerce, recurring payments, payments for platforms, hosted payment pages and foreign-currency billing. The Pin Payments API enables developers to charge cards, manage customers, store payment sources, issue refunds, and run subscriptions through a RESTful JSON interface secured with HTTP Basic authentication.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Pin Payments Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: pin-payments-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pin-payments.png
@@ -345,7 +420,7 @@ modified: '2026-10-21'
 name: Pin Payments
 nav: Providers
 network: true
-overview: 'Pin Payments publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cards API, Charges API, Customers API, and 1 more. Tagged areas include Payments, Cards, Subscription, Refunds, and Payment Gateway.
+overview: 'Pin Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Cards API, Charges API, Customers API, and 1 more. Tagged areas include Payments, Cards, Subscription, Refunds, and Payment Gateway.
 
 
   The Pin Payments catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -375,23 +450,40 @@ rules:
     warn: 1
   slug: pin-payments-rules
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.29
+      facet: regulatory
+      mean: 19.5
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.53
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 39
     catalog_earned: 72.2
     catalog_earned_first_party: 16.0
     catalog_gap: 42.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 56.6
-    developer_ergonomics: 60.1
-    discoverability: 67.0
-    operational_transparency: 44.7
+    contract_quality: 61.6
+    developer_ergonomics: 73.2
+    discoverability: 78.6
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -399,7 +491,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 55.5
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -415,9 +507,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

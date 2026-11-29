@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,27 +38,28 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 api_count: 47
 apis:
 - description: Provides music analytics and data via REST endpoints.
   name: Viberate Music Data API
   slug: viberate-music-data-api
-- baseURL: https://data.viberate.com/api/v1
-  baseurl_source: declared
+- baseURL: https://viberate.ams3.cdn.digitaloceanspaces.com
+  baseurl_source: contract
   description: The Artist API from Viberate — 4 operation(s) for artist.
   name: Viberate Artist API
   slug: viberate-artist-api
-- baseURL: https://data.viberate.com/api/v1
-  baseurl_source: declared
+- baseURL: https://viberate.ams3.cdn.digitaloceanspaces.com
+  baseurl_source: contract
   description: The Rate Limit API from Viberate — 1 operation(s) for rate limit.
   name: Viberate Rate Limit API
   slug: viberate-rate-limit-api
-- baseURL: https://data.viberate.com/api/v1
-  baseurl_source: declared
+- baseURL: https://viberate.ams3.cdn.digitaloceanspaces.com
+  baseurl_source: contract
   description: The Share API from Viberate — 1 operation(s) for share.
   name: Viberate Share API
   slug: viberate-share-api
@@ -384,6 +388,31 @@ common:
   title: ''
   type: Login
   url: https://app.viberate.com/login/
+- group: commercial
+  href: https://artifacts.apis.io/viberate/terms/viberate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viberate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viberate/privacy/viberate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viberate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viberate/eligibility/viberate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viberate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/viberate/ai-preferences/viberate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/viberate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/viberate/data-license/viberate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/viberate-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -441,7 +470,7 @@ overview: 'Viberate is listed with 47 APIs on the [APIs.io](https://apis.io/) ne
   The Viberate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Viberate''s developer surface includes support, engineering blog, authentication, documentation, API reference, pricing, signup flow, and 17 more developer resources.'
+  Viberate''s developer surface includes support, engineering blog, authentication, documentation, API reference, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: Viberate Plans Pricing
   plan_count: 3
@@ -449,7 +478,7 @@ plans:
 - name: Viberate Price Estimates
   plan_count: 0
   slug: viberate-price-estimates
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -464,24 +493,41 @@ rules:
     warn: 1
   slug: viberate-rules
 score:
-  band: developing
-  composite: 45.1
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 55.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 61.3
-    developer_ergonomics: 28.6
+    contract_quality: 71.7
+    developer_ergonomics: 45.2
     discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 54.5
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.8
   provenance:
     conformance: derived
     contracts:
@@ -495,10 +541,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

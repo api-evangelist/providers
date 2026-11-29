@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,17 +100,28 @@ nav: Providers
 network: true
 overview: Echo AI (fka Pathlight) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Conversation Intelligence, Customer Experience, Customer Service, and Artificial Intelligence.
 plans:
-- name: Echo Ai Fka Pathlight Plans Pricing
+- name: Echo AI (fka Pathlight) Plans Pricing
   plan_count: 0
   slug: echo-ai-fka-pathlight-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Echo Ai Fka Pathlight Rate Limits
+  name: Echo AI (fka Pathlight) Rate Limits
   slug: echo-ai-fka-pathlight-rate-limits
 score:
   band: minimal
-  composite: 4.1
+  composite: 3.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.18
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -121,16 +136,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 4.1
+    operational_transparency: 4.8
+  previous_composite: 3.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -139,7 +155,7 @@ score:
 screenshot: https://apis.io/screenshots/echo-ai-fka-pathlight/echo-ai-fka-pathlight-2026-10-11T184813.png
 security:
 - kind: domain-security
-  name: Echo Ai Fka Pathlight Domain Security
+  name: Echo AI (fka Pathlight) Domain Security
   slug: echo-ai-fka-pathlight-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: echo-ai-fka-pathlight

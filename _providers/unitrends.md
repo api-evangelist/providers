@@ -21,28 +21,33 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://public-api.backup.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agents API from Unitrends — 1 operation(s) for agents.
   name: Unitrends Agents API
   slug: unitrends-agents-api
@@ -267,7 +272,7 @@ modified: '2026-07-21'
 name: Unitrends
 nav: Providers
 network: true
-overview: 'Unitrends publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Appliances API, Assets API, and 8 more. Tagged areas include Company, Backup, Disaster Recovery, Data Protection, and BCDR.
+overview: 'Unitrends publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agents API, Appliances API, Assets API, and 8 more. Tagged areas include Company, Backup, Disaster Recovery, Data Protection, and BCDR.
 
 
   The Unitrends catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -278,7 +283,7 @@ plans:
 - name: Unitrends Plans Pricing
   plan_count: 0
   slug: unitrends-plans-pricing
-random_paper: 4
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -299,9 +304,20 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 43.1
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 40.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.95
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -309,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 46.0
+    contract_quality: 50.3
     developer_ergonomics: 49.4
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 43.1
+    operational_transparency: 19.0
+  previous_composite: 43.0
   provenance:
     conformance: derived
     contracts:
@@ -330,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

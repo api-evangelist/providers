@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Universal Commerce Protocol shopping service Athletic Brewing's Shopify storefront serves at https://athleticbrewing.com/api/ucp/mcp. An anonymous MCP (JSON-RPC 2.0) endpoint exposing thirteen too
@@ -149,6 +153,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/athletic-brewing-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/athletic-brewing/terms/athletic-brewing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/athletic-brewing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/athletic-brewing/privacy/athletic-brewing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/athletic-brewing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/athletic-brewing/eligibility/athletic-brewing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/athletic-brewing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/athletic-brewing/ai-preferences/athletic-brewing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/athletic-brewing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/athletic-brewing/data-license/athletic-brewing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/athletic-brewing-data-license.yml
 created: '2026-08-06'
 description: 'Athletic Brewing Company is a Milford, Connecticut brewer of craft non-alcoholic beer, founded in 2017 by Bill Shufelt and John Walker, selling direct-to-consumer across the United States alongside national retail distribution. Athletic Brewing is not a software company and publishes no developer program, but its Shopify-hosted storefront at athleticbrewing.com exposes a real, anonymous, machine-readable agent commerce surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live MCP endpoint at /api/ucp/mcp serving thirteen catalog, cart, checkout and order tools with full JSON Schema, an OpenID Connect discovery document for Shopify customer accounts, and a published /llms.txt and /agents.md that document the agent flow and its buyer-approval rules.'
 image: https://athleticbrewing.com/cdn/shop/files/Athletic-Brewing-Company-Non-Alcoholic-Beer.png?v=1667574176
@@ -164,8 +193,8 @@ network: true
 overview: 'Athletic Brewing is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Non-Alcoholic Beer, Beverages, Consumer Packaged Goods, and Direct to Consumer.
 
 
-  Athletic Brewing''s developer surface includes documentation, support, engineering blog, authentication, and 18 more developer resources.'
-random_paper: 9
+  Athletic Brewing''s developer surface includes documentation, support, engineering blog, authentication, and 23 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Athletic Brewing Rate Limits
@@ -177,9 +206,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 23.8
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.95
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -187,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 23.8
+  previous_composite: 25.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -203,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

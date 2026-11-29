@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -195,7 +199,7 @@ overview: 'Adopets is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Adopets'' developer surface includes engineering blog, documentation, API reference, authentication, sandbox, and 16 more developer resources.'
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -211,9 +215,26 @@ rules:
   slug: adopets-rules
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.88
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -223,11 +244,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 14.0
+    contract_quality: 17.0
     developer_ergonomics: 54.2
     discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 22.7
+    operational_transparency: 4.8
+  previous_composite: 22.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,9 +264,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

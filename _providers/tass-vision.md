@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tass-vision-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/tass-vision/privacy/tass-vision-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tass-vision-privacy-policy.yml
 created: '2026-07-17'
 description: Tass Vision is a venture-backed technology startup that operates a product website at tassvision.ai. It markets two named products, SITRAC and VITRAC, each with its own product page and pricing page, alongside About, How It Works, Blog, Calendar, and Contact sections. The public site is a Vue single-page web application with Zendesk-based customer support. The company is backed by 500 Global and Big Sky Capital among a cluster of Central Asian venture funds and accelerators (IT Park Uzbekistan, Astana Hub, National UzVC, and others). As of this profiling the company exposes no public API, developer portal, SDKs, or machine-readable API specifications; this profile was surfaced as a 500 Global portfolio company and enriched with a live domain-security probe.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tass-vision.png
@@ -80,13 +89,24 @@ network: true
 overview: 'Tass Vision is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 500 Global, SITRAC, and VITRAC.
 
 
-  Tass Vision''s developer surface includes engineering blog, pricing, support, getting-started guide, and 3 more developer resources.'
-random_paper: 0
+  Tass Vision''s developer surface includes engineering blog, pricing, support, getting-started guide, and 4 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 11.2
+  composite: 11.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 12.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.02
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 6
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -94,21 +114,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 39.3
+    discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 11.2
+  previous_composite: 11.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 228
   human_in_the_loop: 15
@@ -59,176 +63,816 @@ apis:
   baseurl_source: declared
   description: The Application API from Okta — 31 operation(s) for application.
   name: Okta Application API
+  phrasing_intents:
+  - id: listApplications
+    intent: List apps in the organization
+    question: Which applications are set up in our Okta org?
+  - id: createApplication
+    intent: Add a new application
+    question: How do I register a new app integration in Okta through the API?
+  - id: getApplication
+    intent: Get an application's details
+    question: What settings and sign-on mode does a particular app have?
+  - id: updateApplication
+    intent: Update an application's configuration
+    question: Can I rename an app or change its sign-on settings after it's created?
+  - id: deleteApplication
+    intent: Delete an inactive application
+    question: Can I permanently remove an app I no longer use?
+  - id: getDefaultProvisioningConnectionForApplication
+    intent: Get an app's default provisioning connection
+    question: How is provisioning connected for a given app?
+  - id: setDefaultProvisioningConnectionForApplication
+    intent: Set an app's default provisioning connection
+    question: Can I configure the provisioning connection for an app with a token?
+  - id: activateDefaultProvisioningConnectionForApplication
+    intent: Activate an app's provisioning connection
+    question: How do I turn on provisioning for an app whose connection is already set?
+  phrasing_ops: 49
   slug: okta-application-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Authenticator API from Okta — 4 operation(s) for authenticator.
   name: Okta Authenticator API
+  phrasing_intents:
+  - id: listAuthenticators
+    intent: List available authenticators
+    question: Which authenticators like password, email or Okta Verify are set up?
+  - id: createAuthenticator
+    intent: Create an authenticator
+    question: How do I add a new authenticator to our org?
+  - id: getAuthenticator
+    intent: Get an authenticator
+    question: What settings does a particular authenticator have?
+  - id: updateAuthenticator
+    intent: Update an authenticator
+    question: Can I change an authenticator's name or settings?
+  - id: activateAuthenticator
+    intent: Activate an authenticator
+    question: How do I make an authenticator available to users?
+  - id: deactivateAuthenticator
+    intent: Deactivate an authenticator
+    question: Can I stop users from using a specific authenticator?
+  phrasing_ops: 6
   slug: okta-authenticator-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The AuthorizationServer API from Okta — 21 operation(s) for authorizationserver.
   name: Okta AuthorizationServer API
+  phrasing_intents:
+  - id: listAuthorizationServers
+    intent: List custom authorization servers
+    question: Which custom authorization servers exist in my Okta org?
+  - id: createAuthorizationServer
+    intent: Create a custom authorization server
+    question: How do I set up a new custom OAuth authorization server?
+  - id: getAuthorizationServer
+    intent: Get an authorization server's details
+    question: What issuer and audience is a specific authorization server configured with?
+  - id: updateAuthorizationServer
+    intent: Update an authorization server
+    question: Can I change the name or audience of an existing authorization server?
+  - id: deleteAuthorizationServer
+    intent: Delete an authorization server
+    question: How do I permanently remove a custom authorization server?
+  - id: listOAuth2Claims
+    intent: List custom claims on an authorization server
+    question: Which custom token claims are defined on my authorization server?
+  - id: createOAuth2Claim
+    intent: Add a custom token claim
+    question: How do I add a custom claim to access or ID tokens?
+  - id: getOAuth2Claim
+    intent: Get a custom token claim
+    question: What value expression does a particular claim use?
+  phrasing_ops: 38
   slug: okta-authorizationserver-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Brand API from Okta — 15 operation(s) for brand.
   name: Okta Brand API
+  phrasing_intents:
+  - id: listBrands
+    intent: List the org's brands
+    question: Which brands are configured in my Okta org?
+  - id: getBrand
+    intent: Get a brand's settings
+    question: How can I see a brand's privacy policy URL and Powered by Okta setting?
+  - id: updateBrand
+    intent: Update a brand's settings
+    question: Can I remove the Powered by Okta label from my sign-in pages?
+  - id: listEmailTemplates
+    intent: List a brand's email templates
+    question: Which email templates can I customize for a brand?
+  - id: getEmailTemplate
+    intent: Get one email template
+    question: How can I look at a single email template like the activation email?
+  - id: listEmailTemplateCustomizations
+    intent: List customizations of an email template
+    question: Which language versions of an email template have I customized?
+  - id: createEmailTemplateCustomization
+    intent: Create an email template customization
+    question: How do I add a customized email in another language?
+  - id: deleteEmailTemplateCustomizations
+    intent: Delete all customizations of an email template
+    question: How do I revert an email template to Okta's default in every language?
+  phrasing_ops: 24
   slug: okta-brand-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Domain API from Okta — 4 operation(s) for domain.
   name: Okta Domain API
+  phrasing_intents:
+  - id: listDomains
+    intent: List custom domains
+    question: Which custom domains are set up on my Okta org?
+  - id: createDomain
+    intent: Add a custom domain
+    question: How do I use my own domain for the Okta sign-in page?
+  - id: getDomain
+    intent: Get a custom domain
+    question: What DNS records do I need to add for a custom domain?
+  - id: deleteDomain
+    intent: Delete a custom domain
+    question: How do I remove a custom domain from my org?
+  - id: createCertificate
+    intent: Upload a TLS certificate for a domain
+    question: How do I upload my own TLS certificate for a custom domain?
+  - id: verifyDomain
+    intent: Verify a custom domain's DNS
+    question: How do I get Okta to check my DNS records for a custom domain?
+  phrasing_ops: 6
   slug: okta-domain-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The EventHook API from Okta — 5 operation(s) for eventhook.
   name: Okta EventHook API
+  phrasing_intents:
+  - id: listEventHooks
+    intent: List event hooks
+    question: Which event hooks are registered in my Okta org?
+  - id: createEventHook
+    intent: Create an event hook
+    question: How do I send Okta events like user sign-ins to my own endpoint?
+  - id: getEventHook
+    intent: Get an event hook
+    question: Is a specific event hook verified and active?
+  - id: updateEventHook
+    intent: Update an event hook
+    question: Can I change the endpoint or events of an existing hook?
+  - id: deleteEventHook
+    intent: Delete an event hook
+    question: How do I permanently remove an event hook?
+  - id: activateEventHook
+    intent: Activate an event hook
+    question: How do I turn an event hook back on?
+  - id: deactivateEventHook
+    intent: Deactivate an event hook
+    question: How do I pause event deliveries to my endpoint?
+  - id: verifyEventHook
+    intent: Verify an event hook endpoint
+    question: How do I prove to Okta that I own my event hook endpoint?
+  phrasing_ops: 8
   slug: okta-eventhook-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Feature API from Okta — 5 operation(s) for feature.
   name: Okta Feature API
+  phrasing_intents:
+  - id: listFeatures
+    intent: List org features
+    question: Which self-service features are available in my Okta org?
+  - id: getFeature
+    intent: Get a feature
+    question: Is a particular feature turned on?
+  - id: listFeatureDependencies
+    intent: List features a feature depends on
+    question: What must be enabled before I can turn on a feature?
+  - id: listFeatureDependents
+    intent: List features that depend on a feature
+    question: What else breaks if I disable a feature?
+  - id: updateFeatureLifecycle
+    intent: Enable or disable a feature
+    question: How do I turn a feature on or off?
+  phrasing_ops: 5
   slug: okta-feature-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Group API from Okta — 16 operation(s) for group.
   name: Okta Group API
+  phrasing_intents:
+  - id: listGroups
+    intent: List or search groups
+    question: Which groups exist in my Okta org?
+  - id: createGroup
+    intent: Create a group
+    question: How do I add a new Okta group for a team?
+  - id: listGroupRules
+    intent: List group membership rules
+    question: What automatic group assignment rules do I have?
+  - id: createGroupRule
+    intent: Create a group membership rule
+    question: How do I automatically add users to a group based on their attributes?
+  - id: getGroupRule
+    intent: Get a group membership rule
+    question: What conditions does a particular group rule use?
+  - id: updateGroupRule
+    intent: Update a group membership rule
+    question: Can I change the conditions of an existing group rule?
+  - id: deleteGroupRule
+    intent: Delete a group membership rule
+    question: How do I delete a group rule, and can I also pull out the users it added?
+  - id: activateGroupRule
+    intent: Activate a group membership rule
+    question: How do I start a group rule assigning users?
+  phrasing_ops: 28
   slug: okta-group-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The GroupSchema API from Okta — 1 operation(s) for groupschema.
   name: Okta GroupSchema API
+  phrasing_intents:
+  - id: getGroupSchema
+    intent: Get the group profile schema
+    question: What attributes do group profiles have?
+  - id: updateGroupSchema
+    intent: Update custom group profile attributes
+    question: How do I add a custom attribute to groups?
+  phrasing_ops: 2
   slug: okta-groupschema-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The InlineHook API from Okta — 5 operation(s) for inlinehook.
   name: Okta InlineHook API
+  phrasing_intents:
+  - id: listInlineHooks
+    intent: List inline hooks
+    question: Which inline hooks are registered in my org?
+  - id: createInlineHook
+    intent: Register a new inline hook
+    question: How do I register an inline hook that calls my external service?
+  - id: getInlineHook
+    intent: Get an inline hook
+    question: What endpoint and status does one inline hook have?
+  - id: updateInlineHook
+    intent: Update an inline hook
+    question: How do I change the URL an existing inline hook calls?
+  - id: deleteInlineHook
+    intent: Delete an inline hook
+    question: How do I remove an inline hook I no longer use?
+  - id: executeInlineHook
+    intent: Test-run an inline hook
+    question: Can I trigger an inline hook manually to test my endpoint?
+  - id: activateInlineHook
+    intent: Activate an inline hook
+    question: How do I turn an inline hook back on?
+  - id: deactivateInlineHook
+    intent: Deactivate an inline hook
+    question: How do I pause an inline hook without deleting it?
+  phrasing_ops: 8
   slug: okta-inlinehook-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The LinkedObject API from Okta — 2 operation(s) for linkedobject.
   name: Okta LinkedObject API
+  phrasing_intents:
+  - id: listLinkedObjectDefinitions
+    intent: List linked object definitions
+    question: Which user relationships like manager and subordinate are defined?
+  - id: addLinkedObjectDefinition
+    intent: Define a new user relationship
+    question: How do I create a manager/report style relationship between users?
+  - id: getLinkedObjectDefinition
+    intent: Get a linked object definition
+    question: What does a specific relationship definition look like?
+  - id: deleteLinkedObjectDefinition
+    intent: Delete a linked object definition
+    question: Can I remove a user relationship type I defined?
+  phrasing_ops: 4
   slug: okta-linkedobject-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Log API from Okta — 1 operation(s) for log.
   name: Okta Log API
+  phrasing_intents:
+  - id: getLogs
+    intent: Search the system log
+    question: How do I pull audit events from my org's system log?
+  phrasing_ops: 1
   slug: okta-log-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The NetworkZone API from Okta — 4 operation(s) for networkzone.
   name: Okta NetworkZone API
+  phrasing_intents:
+  - id: listNetworkZones
+    intent: List network zones
+    question: Which IP and dynamic network zones are defined in my org?
+  - id: createNetworkZone
+    intent: Create a network zone
+    question: How do I define a trusted IP range for sign-on policies?
+  - id: getNetworkZone
+    intent: Get a network zone
+    question: What IP ranges does a particular network zone contain?
+  - id: updateNetworkZone
+    intent: Update a network zone
+    question: Can I add IP ranges to an existing network zone?
+  - id: deleteNetworkZone
+    intent: Delete a network zone
+    question: How do I remove a network zone I no longer use?
+  - id: activateNetworkZone
+    intent: Activate a network zone
+    question: How do I turn on a network zone that is inactive?
+  - id: deactivateNetworkZone
+    intent: Deactivate a network zone
+    question: How do I disable a network zone without deleting it?
+  phrasing_ops: 7
   slug: okta-networkzone-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Org API from Okta — 14 operation(s) for org.
   name: Okta Org API
+  phrasing_intents:
+  - id: getOrgSettings
+    intent: Get org settings
+    question: What company name and address does my Okta org have on file?
+  - id: updateOrgSetting
+    intent: Replace org settings
+    question: How do I replace all of my org's company settings at once?
+  - id: partialUpdateOrgSetting
+    intent: Partially update org settings
+    question: Can I change just one org setting without resending the rest?
+  - id: getOrgContactTypes
+    intent: List org contact types
+    question: What kinds of org contacts can I configure, like billing or technical?
+  - id: getOrgContactUser
+    intent: Get the user for an org contact type
+    question: Who is set as my org's billing contact?
+  - id: updateOrgContactUser
+    intent: Set the user for an org contact type
+    question: How do I change who my org's technical contact is?
+  - id: updateOrgLogo
+    intent: Upload a new org logo
+    question: How do I change the logo shown on my Okta sign-in page?
+  - id: getOrgPreferences
+    intent: Get org preferences
+    question: Is the Okta footer currently shown to end users?
+  phrasing_ops: 17
   slug: okta-org-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Policy API from Okta — 8 operation(s) for policy.
   name: Okta Policy API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List policies of a type
+    question: Which sign-on or password policies exist in our org?
+  - id: createPolicy
+    intent: Create a policy
+    question: How do I add a new password or sign-on policy?
+  - id: getPolicy
+    intent: Get a policy
+    question: What conditions and priority does a specific policy have?
+  - id: updatePolicy
+    intent: Update a policy
+    question: Can I change a policy's name, priority or conditions?
+  - id: deletePolicy
+    intent: Delete a policy
+    question: Can I permanently remove a policy I no longer need?
+  - id: activatePolicy
+    intent: Activate a policy
+    question: How do I make an inactive policy take effect?
+  - id: deactivatePolicy
+    intent: Deactivate a policy
+    question: Can I switch off a policy without deleting it?
+  - id: listPolicyRules
+    intent: List a policy's rules
+    question: What rules are defined inside a given policy?
+  phrasing_ops: 14
   slug: okta-policy-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The ProfileMapping API from Okta — 2 operation(s) for profilemapping.
   name: Okta ProfileMapping API
+  phrasing_intents:
+  - id: listProfileMappings
+    intent: List profile mappings
+    question: Which profile mappings exist between apps and Okta user profiles?
+  - id: getProfileMapping
+    intent: Get a profile mapping
+    question: How are attributes mapped in one specific profile mapping?
+  - id: updateProfileMapping
+    intent: Update a profile mapping's properties
+    question: Can I add or remove attribute mappings in an existing profile mapping?
+  phrasing_ops: 3
   slug: okta-profilemapping-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Session API from Okta — 3 operation(s) for session.
   name: Okta Session API
+  phrasing_intents:
+  - id: createSession
+    intent: Create a session from a session token
+    question: How do I turn a session token into an Okta session?
+  - id: getSession
+    intent: Get a session's details
+    question: Is a particular session still active, and when does it expire?
+  - id: endSession
+    intent: Close a session
+    question: Can I sign a user out by ending one specific session?
+  - id: refreshSession
+    intent: Refresh a session
+    question: Can I extend a session so it doesn't time out?
+  phrasing_ops: 4
   slug: okta-session-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Subscription API from Okta — 6 operation(s) for subscription.
   name: Okta Subscription API
+  phrasing_intents:
+  - id: listRoleSubscriptions
+    intent: List a role's notification subscriptions
+    question: Which admin notifications is a role subscribed to?
+  - id: getRoleSubscriptionByNotificationType
+    intent: Get a role's subscription to one notification
+    question: Is a role subscribed to a specific notification type?
+  - id: subscribeRoleSubscriptionByNotificationType
+    intent: Subscribe a role to a notification
+    question: How do I make every admin with a role receive a notification type?
+  - id: unsubscribeRoleSubscriptionByNotificationType
+    intent: Unsubscribe a role from a notification
+    question: Can I stop a whole role from receiving a notification type?
+  - id: subscribeUserSubscriptionByNotificationType
+    intent: Subscribe a user to a notification
+    question: Can an individual admin opt in to a notification type for themselves?
+  - id: unsubscribeUserSubscriptionByNotificationType
+    intent: Unsubscribe a user from a notification
+    question: Can an individual admin opt out of a notification type?
+  phrasing_ops: 6
   slug: okta-subscription-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The Template API from Okta — 2 operation(s) for template.
   name: Okta Template API
+  phrasing_intents:
+  - id: listSmsTemplates
+    intent: List SMS templates
+    question: Which custom SMS message templates do I have?
+  - id: createSmsTemplate
+    intent: Create an SMS template
+    question: How do I customize the text message users get with their code?
+  - id: getSmsTemplate
+    intent: Get an SMS template
+    question: What text does a specific SMS template send?
+  - id: updateSmsTemplate
+    intent: Replace an SMS template
+    question: How do I fully replace an SMS template, clearing old translations?
+  - id: partialUpdateSmsTemplate
+    intent: Partially update an SMS template
+    question: Can I change just one translation of an SMS template without losing the others?
+  - id: deleteSmsTemplate
+    intent: Delete an SMS template
+    question: How do I remove a custom SMS template?
+  phrasing_ops: 6
   slug: okta-template-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The ThreatInsight API from Okta — 1 operation(s) for threatinsight.
   name: Okta ThreatInsight API
+  phrasing_intents:
+  - id: getCurrentConfiguration
+    intent: Get ThreatInsight settings
+    question: Is ThreatInsight blocking or just logging suspicious IPs?
+  - id: updateConfiguration
+    intent: Update ThreatInsight settings
+    question: How do I make ThreatInsight block suspicious sign-in attempts?
+  phrasing_ops: 2
   slug: okta-threatinsight-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The TrustedOrigin API from Okta — 4 operation(s) for trustedorigin.
   name: Okta TrustedOrigin API
+  phrasing_intents:
+  - id: listOrigins
+    intent: List trusted origins
+    question: Which origins are trusted for CORS and redirects in my org?
+  - id: createOrigin
+    intent: Add a trusted origin
+    question: How do I allow my web app's domain to make CORS calls?
+  - id: getOrigin
+    intent: Get a trusted origin
+    question: What scopes does one trusted origin allow?
+  - id: updateOrigin
+    intent: Update a trusted origin
+    question: How do I change the URL of an existing trusted origin?
+  - id: deleteOrigin
+    intent: Delete a trusted origin
+    question: How do I stop trusting a domain permanently?
+  - id: activateOrigin
+    intent: Activate a trusted origin
+    question: How do I re-enable a deactivated trusted origin?
+  - id: deactivateOrigin
+    intent: Deactivate a trusted origin
+    question: Can I temporarily stop trusting an origin without deleting it?
+  phrasing_ops: 7
   slug: okta-trustedorigin-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The User API from Okta — 36 operation(s) for user.
   name: Okta User API
+  phrasing_intents:
+  - id: listUsers
+    intent: List or search users in the org
+    question: How do I list all the users in my Okta org?
+  - id: createUser
+    intent: Create a new user
+    question: How do I add a new person to my directory?
+  - id: setLinkedObjectForUser
+    intent: Link a user to a primary user
+    question: Can I record that one user is another user's manager through a linked-object relationship?
+  - id: getUser
+    intent: Get a user's details
+    question: How do I look up one user's profile and status?
+  - id: updateUser
+    intent: Replace a user's profile
+    question: How do I overwrite a user's whole profile in one call?
+  - id: partialUpdateUser
+    intent: Partially update a user's profile
+    question: Can I change just one field on a user without sending the whole profile?
+  - id: deactivateOrDeleteUser
+    intent: Delete or deactivate a user
+    question: How do I permanently delete a user from Okta?
+  - id: listAppLinks
+    intent: List a user's assigned app links
+    question: Which apps show up on a user's dashboard?
+  phrasing_ops: 52
   slug: okta-user-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The UserFactor API from Okta — 7 operation(s) for userfactor.
   name: Okta UserFactor API
+  phrasing_intents:
+  - id: listFactors
+    intent: List a user's enrolled MFA factors
+    question: Which MFA factors has a user enrolled?
+  - id: enrollFactor
+    intent: Enroll a user in an MFA factor
+    question: How do I enroll a user in SMS or another MFA factor?
+  - id: listSupportedFactors
+    intent: List factors a user can enroll
+    question: What MFA factors is a user allowed to enroll in?
+  - id: listSupportedSecurityQuestions
+    intent: List available security questions
+    question: Which security questions can a user pick for the question factor?
+  - id: getFactor
+    intent: Get one of a user's factors
+    question: What is the status of one specific factor on a user?
+  - id: deleteFactor
+    intent: Unenroll one MFA factor
+    question: How do I remove a single MFA factor from a user?
+  - id: activateFactor
+    intent: Activate a pending factor
+    question: How do I finish enrolling a factor that is pending activation?
+  - id: getFactorTransactionStatus
+    intent: Check a push verification's status
+    question: Has the user approved the push notification yet?
+  phrasing_ops: 9
   slug: okta-userfactor-api
 - baseURL: https://your-subdomain.okta.com
   baseurl_source: declared
   description: The UserSchema API from Okta — 2 operation(s) for userschema.
   name: Okta UserSchema API
+  phrasing_intents:
+  - id: getApplicationUserSchema
+    intent: Get an app's user profile schema
+    question: Which profile attributes does an app user have?
+  - id: updateApplicationUserProfile
+    intent: Update an app's user profile schema
+    question: How do I add a custom attribute to an app's user profile?
+  - id: getUserSchema
+    intent: Get the Okta user profile schema
+    question: What attributes are in the Okta user profile?
+  - id: updateUserProfile
+    intent: Update the Okta user profile schema
+    question: How do I add a custom attribute to every Okta user profile?
+  phrasing_ops: 4
   slug: okta-userschema-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: 'The MyAccount App Authenticators API provides operations to enroll, update, and delete an app authenticator. The API also allows users to view and verify pending notification challenges. The API only '
   name: Okta App Authenticator API
+  phrasing_intents:
+  - id: createAppAuthenticatorEnrollment
+    intent: Enroll a device in an app authenticator
+    question: How do I enroll my phone as an app authenticator with push?
+  - id: verifyAppAuthenticatorPushNotificationChallenge
+    intent: Answer a push notification challenge
+    question: How does my authenticator app respond to a push sign-in request?
+  - id: updateAppAuthenticatorEnrollment
+    intent: Update an app authenticator enrollment
+    question: Can I change the push settings or keys on an existing enrollment?
+  - id: deleteAppAuthenticatorEnrollment
+    intent: Delete an app authenticator enrollment
+    question: Can I remove an old phone from my app authenticator enrollments?
+  - id: listAppAuthenticatorPendingPushNotificationChallenges
+    intent: List pending push challenges
+    question: Are there any push sign-in requests waiting for my device?
+  phrasing_ops: 5
   slug: okta-appauthenticator-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: <div class="x-lifecycle-container"><x-lifecycle class="lea"></x-lifecycle> <x-lifecycle class="oie"></x-lifecycle></div>The MyAccount Authenticators API provides operations to list all available authe
   name: Okta Authenticators API
+  phrasing_intents:
+  - id: listAuthenticators
+    intent: List my available authenticators
+    question: Which authenticators can I use on my Okta account?
+  - id: getAuthenticator
+    intent: Get one of my authenticators
+    question: What are the details of a specific authenticator on my account?
+  - id: listEnrollments
+    intent: List my enrollments for an authenticator
+    question: Which devices or phones have I enrolled for a given authenticator?
+  - id: getEnrollment
+    intent: Get one of my authenticator enrollments
+    question: What are the details of a specific enrolled device?
+  - id: updateEnrollment
+    intent: Rename an authenticator enrollment
+    question: Can I give my enrolled phone or key a nickname?
+  phrasing_ops: 5
   slug: okta-authenticators-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: 'The MyAccount Email API provides operations to enroll, update, and delete emails. The API also provides utilities to create, view, and answer verification challenges. ### API versioning A valid API ve'
   name: Okta Email API
+  phrasing_intents:
+  - id: listEmails
+    intent: List my account's email addresses
+    question: Which email addresses are on my account?
+  - id: createEmail
+    intent: Add an email address to my account
+    question: How do I add a secondary email address to my own account?
+  - id: getEmail
+    intent: Get one of my email addresses
+    question: What's the status of a specific email on my account?
+  - id: deleteEmail
+    intent: Delete an email from my account
+    question: Can I remove an email address from my account?
+  - id: sendEmailChallenge
+    intent: Send a verification code to an email
+    question: How do I verify a new email address on my account?
+  - id: pollChallengeForEmailMagicLink
+    intent: Check an email verification challenge
+    question: Has the user clicked the magic link in the verification email yet?
+  - id: verifyEmailOtp
+    intent: Verify an email with its one-time code
+    question: How do I confirm an email change with the code I was sent?
+  phrasing_ops: 7
   slug: okta-email-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: <div class="x-lifecycle-container"><x-lifecycle class="lea"></x-lifecycle> <x-lifecycle class="oie"></x-lifecycle></div>The MyAccount Profile API provides operations to view the Okta apps list. Okta c
   name: Okta Okta Applications API
+  phrasing_intents:
+  - id: listOktaApplications
+    intent: List my Okta apps
+    question: Which Okta apps do I have in my account?
+  phrasing_ops: 1
   slug: okta-oktaapplications-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: '<div class="x-lifecycle-container"><x-lifecycle class="lea"></x-lifecycle> <x-lifecycle class="oie"></x-lifecycle></div>The MyAccount Profile API provides operations to view org details. ### API versi'
   name: Okta Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my org's details
+    question: What organization am I signed in to?
+  phrasing_ops: 1
   slug: okta-organization-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: The MyAccount Password API provides operations to enroll, update, and delete passwords. > **Note:** Super admins can enable the IDP MyAccount API password feature. See [Enable self-service features](h
   name: Okta Password API
+  phrasing_intents:
+  - id: getPassword
+    intent: Get my password enrollment
+    question: Do I have a password set up on my Okta account?
+  - id: createPassword
+    intent: Set up a password for my account
+    question: How do I add a password if my account doesn't have one yet?
+  - id: replacePassword
+    intent: Change my existing password
+    question: How do I change the password on my own account?
+  - id: deletePassword
+    intent: Remove my password
+    question: How do I remove the password from my account?
+  phrasing_ops: 4
   slug: okta-password-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: 'The MyAccount Phone API provides operations to enroll, update, and delete phone numbers. The API also provides utilities to create, view, and answer verification challenges. ### API versioning A valid'
   name: Okta Phone API
+  phrasing_intents:
+  - id: listPhones
+    intent: List my account's phone numbers
+    question: Which phone numbers are on my account?
+  - id: createPhone
+    intent: Add a phone number to my account
+    question: How do I add a new phone number to my profile?
+  - id: getPhone
+    intent: Get one of my phone numbers
+    question: What's the status of one phone on my account?
+  - id: deletePhone
+    intent: Remove a phone number from my account
+    question: How do I remove an old phone number from my account?
+  - id: sendPhoneChallenge
+    intent: Send a verification code to a phone
+    question: How do I get a verification code texted or called to my phone?
+  - id: verifyPhoneChallenge
+    intent: Verify a phone with its code
+    question: How do I confirm my phone with the code I received?
+  phrasing_ops: 6
   slug: okta-phone-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: 'The MyAccount Profile API provides operations to enroll and update profile fields. The API also allows viewing of all allowed profile fields. ### API versioning A valid API version in the `Accept` hea'
   name: Okta Profile API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get my user profile
+    question: What profile details does Okta have for me?
+  - id: replaceProfile
+    intent: Replace my user profile
+    question: How do I update my own name or phone number?
+  - id: getProfileSchema
+    intent: Get my profile schema
+    question: Which profile fields am I allowed to edit?
+  phrasing_ops: 3
   slug: okta-profile-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: 'The MyAccount Sessions API provides operations to manage sessions. See [sessions](/openapi/okta-management/management/tag/Session/) for more information. ### API versioning A valid API version in the '
   name: Okta Sessions API
+  phrasing_intents:
+  - id: deleteSessions
+    intent: Sign out of all my sessions
+    question: How do I sign myself out everywhere at once?
+  phrasing_ops: 1
   slug: okta-sessions-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: The Identity Provider API from Okta — 16 operation(s) for identity provider.
   name: Okta Identity Provider API
+  phrasing_intents:
+  - id: listIdentityProviders
+    intent: List identity providers
+    question: Which external identity providers are configured in our org?
+  - id: createIdentityProvider
+    intent: Add an identity provider
+    question: How do I connect an external SAML or social identity provider to Okta?
+  - id: listIdentityProviderKeys
+    intent: List IdP key store credentials
+    question: What X.509 certificates are stored in the shared IdP key store?
+  - id: createIdentityProviderKey
+    intent: Add an X.509 certificate to the IdP key store
+    question: How do I upload a partner IdP's signing certificate?
+  - id: getIdentityProviderKey
+    intent: Get an IdP key store credential
+    question: Can I look up one certificate in the IdP key store by its kid?
+  - id: deleteIdentityProviderKey
+    intent: Delete an IdP key store credential
+    question: Can I delete a certificate from the IdP key store?
+  - id: getIdentityProvider
+    intent: Get an identity provider
+    question: What's the configuration of a specific identity provider?
+  - id: updateIdentityProvider
+    intent: Update an identity provider
+    question: Can I change an IdP's name or account-link policy after creating it?
+  phrasing_ops: 25
   slug: okta-identity-provider-api
 - baseURL: https://xaa.dev
   baseurl_source: declared
   description: The User Type API from Okta — 2 operation(s) for user type.
   name: Okta User Type API
+  phrasing_intents:
+  - id: listUserTypes
+    intent: List user types
+    question: Which user types are defined in my org?
+  - id: createUserType
+    intent: Create a user type
+    question: How do I create a separate user type for contractors?
+  - id: getUserType
+    intent: Get a user type
+    question: What are the details of one user type?
+  - id: replaceUserType
+    intent: Replace a user type entirely
+    question: Can I overwrite a user type's whole definition with PUT?
+  - id: updateUserType
+    intent: Partially update a user type
+    question: How do I change just a user type's display name?
+  - id: deleteUserType
+    intent: Delete a user type
+    question: How do I remove a user type I created?
+  phrasing_ops: 6
   slug: okta-user-type-api
 arazzos:
 - description: Assign an administrator role to a group and verify the assignment.
@@ -829,6 +1473,26 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/okta-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/okta/terms/okta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/okta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/okta/privacy/okta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/okta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/okta/eligibility/okta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/okta-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/okta/data-license/okta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/okta-data-license.yml
 created: '2023-11-20'
 description: Okta is the workforce identity incumbent — its Identity Cloud platform (also called the Okta Workforce Identity Platform) covers Single Sign-On, Adaptive MFA, Universal Directory, Lifecycle Management, Identity Governance, Privileged Access, Device Access, Identity Threat Protection, Identity Security Posture Management, Access Gateway, and API Access Management. Customer identity is handled by Auth0, which Okta acquired in 2021 and now operates as its consumer-facing identity arm. The platform now extends to securing AI agents via Okta for AI Agents and the Cross-App Access (XAA) protocol — an emerging OAuth profile based on the IETF ID-JAG draft for agent-to-app authorization. The Okta Management API is the primary developer surface, with an official MCP server (okta-mcp-server) exposing administrative operations to LLM agents under human-in-the-loop confirmation.
 examples:
@@ -2284,13 +2948,13 @@ modified: '2026-05-30'
 name: Okta
 nav: Providers
 network: true
-overview: 'Okta publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Authenticator API, AuthorizationServer API, and 34 more. Tagged areas include SSO, Okta, Identity, Workforce Identity, and Customer Identity.
+overview: 'Okta publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Application API, Authenticator API, AuthorizationServer API, and 34 more. Tagged areas include SSO, Okta, Identity, Workforce Identity, and Customer Identity.
 
 
   The Okta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Okta''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, signup flow, and 93 more developer resources.'
+  Okta''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, signup flow, and 97 more developer resources.'
 plans:
 - name: Okta Plans Pricing
   plan_count: 8
@@ -2298,7 +2962,7 @@ plans:
 - name: Okta Price Estimates
   plan_count: 0
   slug: okta-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Okta Rate Limits
@@ -2346,28 +3010,45 @@ scopes:
   summary_line: 17 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 78.0
+  composite: 81.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 75.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.83
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 93.6
     contract_governance: 45.5
     contract_quality: 79.2
-    developer_ergonomics: 78.0
-    discoverability: 68.3
-    operational_transparency: 47.4
+    developer_ergonomics: 83.9
+    discoverability: 80.0
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.2
+  previous_composite: 81.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2387,9 +3068,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

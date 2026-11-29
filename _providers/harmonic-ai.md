@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 57.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
-  name: Harmonic Ai Agentic Access
+  name: Harmonic.ai Agentic Access
   operation_count: 118
   slug: harmonic-ai-agentic-access
   summary_line: 118 operations · 67 acting
@@ -248,12 +252,37 @@ common:
   title: ''
   type: Compliance
   url: conformance/harmonic-ai-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmonic-ai/terms/harmonic-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harmonic-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harmonic-ai/privacy/harmonic-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harmonic-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harmonic-ai/eligibility/harmonic-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harmonic-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/harmonic-ai/ai-preferences/harmonic-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harmonic-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmonic-ai/data-license/harmonic-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harmonic-ai-data-license.yml
 created: '2026-07-22'
 description: Startup discovery and intelligence platform built on a proprietary database of 30M+ companies and 200M+ people, offering real-time funding data, headcount/traction metrics, team composition, and investor relationships via REST, GraphQL, and a hosted MCP server. Used by venture capital, growth equity, corporate development, and go-to-market teams to find, research, and qualify startups programmatically or through the console web app, Chrome extension, bulk data exports (BigQuery/Snowflake/S3), and CRM integrations (Salesforce/HubSpot/Affinity).
 finops:
 - has_sources: true
   method: derived
-  name: Harmonic Ai Finops
+  name: Harmonic.ai Finops
   primary_unit: ''
   service_category: ''
   slug: harmonic-ai-finops
@@ -268,21 +297,21 @@ modified: '2026-08-14'
 name: Harmonic.ai
 nav: Providers
 network: true
-overview: 'Harmonic.ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Harmonic REST & GraphQL API, and 1 more. Tagged areas include Startup Intelligence, Venture Capital, Company Data, People Data, and investor-data.
+overview: 'Harmonic.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Harmonic REST & GraphQL API, and 1 more. Tagged areas include Startup Intelligence, Venture Capital, Company Data, People Data, and Investor Data.
 
 
   The Harmonic.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Harmonic.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Harmonic.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Harmonic Ai Plans Pricing
+- name: Harmonic.ai Plans Pricing
   plan_count: 3
   slug: harmonic-ai-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Harmonic Ai Rate Limits
+  name: Harmonic.ai Rate Limits
   slug: harmonic-ai-rate-limits
 rules:
 - authorship: generated
@@ -298,29 +327,46 @@ rules:
     warn: 8
   slug: harmonic-ai-rules
 scopes:
-- name: Harmonic Ai Scopes
+- name: Harmonic.ai Scopes
   scope_count: 2
   slug: harmonic-ai-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.7
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 48.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.57
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 52.7
+    contract_quality: 54.7
     developer_ergonomics: 32.7
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 56.7
+    operational_transparency: 21.4
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -337,8 +383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,15 +392,15 @@ score:
 screenshot: https://apis.io/screenshots/harmonic-ai/harmonic-ai-2026-07-25T220821.png
 security:
 - kind: authentication
-  name: Harmonic Ai Authentication
+  name: Harmonic.ai Authentication
   slug: harmonic-ai-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Harmonic Ai Domain Security
+  name: Harmonic.ai Domain Security
   slug: harmonic-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Harmonic Ai Vulnerability Disclosure
+  name: Harmonic.ai Vulnerability Disclosure
   slug: harmonic-ai-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4
@@ -373,7 +419,7 @@ tags:
 - Venture Capital
 - Company Data
 - People Data
-- investor-data
+- Investor Data
 - Funding Data
 - Data Enrichment
 - Sales Intelligence

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Lucra Sports — 1 operation(s) for health.
   name: Lucra Sports Health API
   slug: lucra-sports-health-api
@@ -260,6 +265,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lucra-sports-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucra-sports/terms/lucra-sports-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucra-sports-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucra-sports/privacy/lucra-sports-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucra-sports-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucra-sports/eligibility/lucra-sports-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucra-sports-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lucra-sports/ai-preferences/lucra-sports-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lucra-sports-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucra-sports/data-license/lucra-sports-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lucra-sports-data-license.yml
 created: '2026-08-25'
 description: 'Lucra (Lucra Sports, Inc.) is a competitive-loyalty and gamification platform that embeds real-money, free-to-play and peer-to-peer contests into third-party consumer apps and websites through a white-label SDK. Partners integrate Games You Play (head-to-head recreational matchups), Sports You Watch (prediction contests), Tournaments, Mini Games and Achievements without building the regulated infrastructure themselves: Lucra acts as merchant of record and operates the KYC, geolocation, age verification, payments, fraud monitoring, prize settlement and responsible-gaming controls behind the experience. The developer surface is a tenant-scoped server-to-server REST API (the Forge gateway) plus iOS, Android, React Native and JavaScript client SDKs, a signed webhook event stream, and a sandbox environment.'
 finops:
@@ -276,13 +306,13 @@ modified: '2026-08-25'
 name: Lucra Sports
 nav: Providers
 network: true
-overview: 'Lucra Sports publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Locations API, Recreational Games API, and 6 more. Tagged areas include Gaming, Sports, Gamification, Loyalty, and Tournaments.
+overview: 'Lucra Sports publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Health API, Locations API, Recreational Games API, and 6 more. Tagged areas include Gaming, Sports, Gamification, Loyalty, and Tournaments.
 
 
   The Lucra Sports catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lucra Sports'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 29 more developer resources.'
+  Lucra Sports'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
 plans:
 - name: Lucra Sports Plans Pricing
   plan_count: 0
@@ -307,9 +337,26 @@ rules:
   slug: lucra-sports-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.47
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -317,13 +364,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 56.6
+    contract_quality: 56.8
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 55.1
+    operational_transparency: 45.2
+  previous_composite: 55.5
   provenance:
     conformance: derived
     contracts:
@@ -338,9 +385,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://validator.nymtech.net/api
@@ -389,6 +393,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/nym-technologies/terms/nym-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nym-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nym-technologies/privacy/nym-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nym-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nym-technologies/compliance/nym-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nym-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nym-technologies/eligibility/nym-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nym-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nym-technologies/ai-preferences/nym-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nym-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nym-technologies/data-license/nym-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nym-technologies-data-license.yml
 created: '2026-07-17'
 description: Nym Technologies SA builds Nym, an open-source decentralized privacy infrastructure. Its flagship product NymVPN is a decentralized VPN built on the Nym mixnet, a multi-layer network of mix nodes that shuffles and delays packets to protect metadata (who talks to whom, when, and from where), not just IP addresses, using the Sphinx packet format, cover traffic, and zero-knowledge ecash (zk-nyms) for anonymous, unlinkable payments. The network is incentivized by the NYM token on the Nyx (Cosmos SDK) blockchain. Nym publishes a public Nym API (validator / nym-api) and a Node Status API for querying mixnodes, gateways, ecash signatures, epochs, rewards and network status, plus Rust and TypeScript SDKs (mix-fetch, mix-tunnel, mix-dns, mix-websocket) for routing arbitrary traffic through the mixnet.
 image: https://nym.com/docs/images/Nym_meta_Image.png
@@ -397,14 +431,14 @@ modified: '2026-07-20'
 name: Nym Technologies
 nav: Providers
 network: true
-overview: 'Nym Technologies publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Status API, Circulating Supply API, Contract Cache API, and 20 more. Tagged areas include Company, Privacy, VPN, Mixnet, and Cryptography.
+overview: 'Nym Technologies publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including API Status API, Circulating Supply API, Contract Cache API, and 20 more. Tagged areas include Company, Privacy, VPN, Mixnet, and Cryptography.
 
 
   The Nym Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nym Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 29 more developer resources.'
-random_paper: 13
+  Nym Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 35 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -419,24 +453,41 @@ rules:
     warn: 10
   slug: nym-technologies-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.67
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 40.1
+    contract_quality: 46.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 53.1
+    operational_transparency: 50.0
+  previous_composite: 56.7
   provenance:
     conformance: derived
     contracts:
@@ -456,8 +507,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

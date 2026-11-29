@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/deako-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/deako/terms/deako-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deako-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deako/privacy/deako-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deako-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deako/eligibility/deako-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deako-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deako/ai-preferences/deako-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deako-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deako/data-license/deako-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deako-data-license.yml
 created: '2026-07-17'
 description: Deako is a whole-home smart lighting company that designs modular smart switches, dimmers, plugs, and simple switches (motion, timer, nightlight, and fan controls) for residential new construction and retrofit. Its Deako Intelligence platform layers adaptive lighting, follow-me sound, intercom, and parent-care features on top of the hardware, and the devices integrate with Amazon Alexa, Google Home, Control4, Clare, and the Matter smart-home standard. Deako sells directly and through a network of homebuilders, electricians, and integrators. No public developer API, SDK, or developer portal is currently published; this profile tracks the company's public web, support, blog, legal, and smart-home integration surface, awaiting any future developer program.
 image: https://cdn.deako.com/wp-content/uploads/2025/03/Favicon-512x512-1.svg
@@ -80,13 +109,24 @@ network: true
 overview: 'Deako is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Industrial, Energy & Iot, Smart Home, Smart Lighting, and Home Automation.
 
 
-  Deako''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 12
+  Deako''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 22
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 12.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.98
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,13 +134,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 51.7
     operational_transparency: 0.0
-  previous_composite: 10.6
+  previous_composite: 12.0
   provenance:
     mcp: first-party
   regulatory:
@@ -108,9 +148,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

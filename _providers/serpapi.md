@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
-    mcp_server: verified
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Serpapi Agentic Access
+  name: SerpApi Agentic Access
   operation_count: 3
   slug: serpapi-agentic-access
   summary_line: 3 operations
@@ -72,11 +76,24 @@ apis:
   baseurl_source: declared
   description: 'SerpApi Account API: GET https://serpapi.com/account.json returns plan, searches left, extra credits, this/last hour usage and account_rate_limit_per_hour for the API key. Free; does not count as a se'
   name: SerpApi Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my SerpApi account details
+    question: How many search credits does my SerpApi account have left?
+  phrasing_ops: 1
   slug: serpapi-account-api
 - baseURL: https://serpapi.com
   baseurl_source: declared
   description: 'SerpApi Search API: GET https://serpapi.com/search with engine=<google|bing|baidu|yahoo|duckduckgo|youtube|amazon|ebay|...> returns parsed search engine results as JSON (or HTML / Markdown), and GET h'
   name: SerpApi Search API
+  phrasing_intents:
+  - id: runSearch
+    intent: Run a search on Google, Bing or YouTube
+    question: How do I search Google for a term and get the results back right away?
+  - id: getSearch
+    intent: Get the results of an async search
+    question: How do I fetch the results of a search I submitted asynchronously?
+  phrasing_ops: 2
   slug: serpapi-search-api
 - description: 'SerpApi Extract API (engine=extract): GET https://serpapi.com/search?engine=extract&url=<page> returns the page as Markdown plus page information, meta tags, Open Graph, JSON-LD, inline links, images,'
   name: SerpApi Extract API
@@ -87,7 +104,7 @@ apis:
 - description: 'SerpApi Image API: multipart/form-data POST https://serpapi.com/image uploads a JPG/PNG/WebP image (max 500 KB) and returns an image_id, valid for 10 minutes, for reverse-image engines such as the Goo'
   name: SerpApi Image API
   slug: serpapi-image-api
-artifact_total: 28
+artifact_total: 29
 collections:
 - collection_type: open
   name: SerpApi Search Account API
@@ -372,16 +389,36 @@ common:
   title: ''
   type: FAQ
   url: https://serpapi.com/faq
+- group: commercial
+  href: https://artifacts.apis.io/serpapi/terms/serpapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/serpapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/serpapi/privacy/serpapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/serpapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/serpapi/compliance/serpapi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/serpapi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/serpapi/eligibility/serpapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/serpapi-eligibility.yml
 created: '2024-11-07'
 description: SerpApi is a real-time API for scraping and parsing search engine results. One GET https://serpapi.com/search request, selected by the engine parameter, returns structured JSON (or raw HTML or Markdown for LLMs) from Google (search, maps, jobs, trends, shopping, scholar, flights, hotels, news, images, AI Mode and AI Overview), Bing, Baidu, Yahoo, DuckDuckGo, Yandex, Naver, YouTube, Amazon, eBay, Walmart, Apple, TikTok and more; SerpApi handles proxies, CAPTCHAs and parsing. Extras cover the Search Archive, Account, Locations, Image upload and the Extract API; a hosted MCP server at mcp.serpapi.com and 12 client libraries (Ruby, Python, JavaScript, Go, PHP, Java, Rust, .NET, Swift, C++, CLI, MCP) are maintained by SerpApi, LLC (Austin, Texas).
 finops:
-- has_sources: false
-  method: generated
-  name: Serpapi Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: SerpApi Finops
+  primary_unit: subscription
+  service_category: ''
   slug: serpapi-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/serpapi.png
 json_schemas:
 - name: GenericResponse
@@ -410,15 +447,15 @@ overview: 'SerpApi is listed with 10 APIs on the [APIs.io](https://apis.io/) net
   The SerpApi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SerpApi''s developer surface includes CLI, changelog, sandbox, authentication, engineering blog, documentation, API reference, and 53 more developer resources.'
+  SerpApi''s developer surface includes CLI, changelog, sandbox, authentication, engineering blog, documentation, API reference, and 57 more developer resources.'
 plans:
-- name: Serpapi Plans Pricing
+- name: SerpApi Plans Pricing
   plan_count: 63
   slug: serpapi-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 124
-  name: Serpapi Rate Limits
+  name: SerpApi Rate Limits
   slug: serpapi-rate-limits
 rules:
 - authorship: generated
@@ -435,23 +472,34 @@ rules:
   slug: serpapi-rules
 score:
   band: exemplar
-  composite: 75.0
+  composite: 78.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 75.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.07
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 80.2
+    artifact_dirs: 45
+    catalog_earned: 83.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 34.9
+    catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 41.5
+  delta: 1.3
   facets:
-    access_clarity: 92.1
+    access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 51.8
+    contract_quality: 61.7
     developer_ergonomics: 81.0
-    discoverability: 81.7
-    operational_transparency: 92.1
-  previous_composite: 33.5
+    discoverability: 91.7
+    operational_transparency: 83.3
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -468,9 +516,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -478,23 +526,25 @@ score:
 screenshot: https://apis.io/screenshots/serpapi/serpapi-2026-06-20T193722.png
 security:
 - kind: authentication
-  name: Serpapi Authentication
+  name: SerpApi Authentication
   slug: serpapi-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Serpapi Domain Security
+  name: SerpApi Domain Security
   slug: serpapi-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Serpapi Vulnerability Disclosure
+  name: SerpApi Vulnerability Disclosure
   slug: serpapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Serpapi Trust Center
+  name: SerpApi Trust Center
   slug: serpapi-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
-skill_count: 2
+skill_count: 3
 skills:
+- name: agent-usability-test
+  slug: agent-usability-test
 - name: serpapi-web-search
   slug: serpapi-web-search-2
 - name: serpapi-web-search

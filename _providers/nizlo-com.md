@@ -1,55 +1,143 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Nizlo Agentic Access
+  operation_count: 9
+  slug: nizlo-com-agentic-access
+  summary_line: 9 operations
 api_count: 2
 apis:
-- description: Public RMM API documentation for Nizlo, describing endpoints for remote monitoring and management.
-  name: Nizlo RMM API
-  slug: nizlo-rmm-api
-- baseURL: https://app.nizlo.com
+- baseURL: https://app.nizlo.com/api/v1
   baseurl_source: declared
-  description: 'Nizlo API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
-  name: Nizlo API
-  slug: nizlo-com-api
-artifact_total: 5
+  description: Tenant-scoped operational alerts.
+  name: Nizlo Alerts API
+  slug: nizlo-com-alerts-api
+- baseURL: https://app.nizlo.com/api/v1
+  baseurl_source: declared
+  description: Tenant-scoped managed customers.
+  name: Nizlo Customers API
+  slug: nizlo-com-customers-api
+- baseURL: https://app.nizlo.com/api/v1
+  baseurl_source: declared
+  description: Managed endpoint inventory and state.
+  name: Nizlo Devices API
+  slug: nizlo-com-devices-api
+- baseURL: https://app.nizlo.com/api/v1
+  baseurl_source: declared
+  description: The authenticated technician context.
+  name: Nizlo Identity API
+  slug: nizlo-com-identity-api
+- baseURL: https://app.nizlo.com/api/v1
+  baseurl_source: declared
+  description: Unauthenticated reference data.
+  name: Nizlo Public API
+  slug: nizlo-com-public-api
+- baseURL: https://app.nizlo.com/api/v1
+  baseurl_source: declared
+  description: Customer locations and logical sites.
+  name: Nizlo Sites API
+  slug: nizlo-com-sites-api
+- baseURL: https://app.nizlo.com/api/v1
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Unauthenticated reference data.
+  name: Nizlo Public API
+  slug: nizlo-com-nizlo-rmm-api
+artifact_total: 22
+asyncapis:
+- description: ''
+  name: Nizlo Com Webhooks
+  slug: nizlo-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/nizlo-com/agentic-access/nizlo-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/nizlo-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/nizlo-com/json-ld/nizlo-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nizlo-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nizlo-com/asyncapi/nizlo-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/nizlo-com-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/nizlo-com/data-model/nizlo-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nizlo-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/nizlo-com/conventions/nizlo-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/nizlo-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/nizlo-com/errors/nizlo-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/nizlo-com-problem-types.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/izikipizi
+- group: auth
+  href: https://artifacts.apis.io/nizlo-com/security/nizlo-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/nizlo-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/nizlo-com/authentication/nizlo-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/nizlo-com-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/nizlo-com/plans/nizlo-com-plans-pricing.yml
   title: ''
@@ -140,89 +228,153 @@ common:
   title: ''
   type: Documentation
   url: https://nizlo.com/rmm-api
-coverage:
-  checked: '2026-11-06'
-  detail: Documentation pages exist but no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract was found.
-  evidence:
-  - status: 200
-    url: https://nizlo.com/rmm-api
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/nizlo-com/terms/nizlo-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nizlo-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nizlo-com/privacy/nizlo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nizlo-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nizlo-com/eligibility/nizlo-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nizlo-com-eligibility.yml
 created: '2026-11-05'
 description: Nizlo is an earlier-stage, Windows-first remote monitoring and management (RMM) platform for MSPs and IT teams. It offers public flat monthly pricing, unlimited RMM endpoints, and a self‑serve 14‑day trial. The service enables monitoring, patching, automation, and remote support of Windows endpoints from a single console, targeting managed service providers and internal IT departments.
 image: https://nizlo.com/opengraph-image
+json_schemas:
+- name: Alert
+  property_count: 9
+  slug: nizlo-com-alert
+- name: AuthContext
+  property_count: 7
+  slug: nizlo-com-auth-context
+- name: Customer
+  property_count: 5
+  slug: nizlo-com-customer
+- name: Device
+  property_count: 9
+  slug: nizlo-com-device
+- name: PlanCatalog
+  property_count: 5
+  slug: nizlo-com-plan-catalog
+- name: Site
+  property_count: 6
+  slug: nizlo-com-site
+jsonld:
+- class_count: 6
+  name: Nizlo Com Context
+  property_count: 30
+  slug: nizlo-com-context
 layout: provider
-modified: '2026-11-05'
+modified: '2026-11-08'
 name: Nizlo
 nav: Providers
 network: true
-overview: 'Nizlo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, RMM, Remote Monitoring, MSP, and Windows.
+overview: 'Nizlo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Alerts API, Customers API, Devices API, and 4 more. Tagged areas include Company, RMM, Remote Monitoring, MSP, and Windows.
 
 
-  The Nizlo catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Nizlo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Nizlo''s developer surface includes getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Nizlo''s developer surface includes authentication, getting-started guide, documentation, pricing, support, and 27 more developer resources.'
 plans:
-- name: Nizlo Com Plans Pricing
+- name: Nizlo Plans Pricing
   plan_count: 3
   slug: nizlo-com-plans-pricing
-random_paper: 8
+random_paper: 10
+rate_limits:
+- limit_count: 0
+  name: Nizlo Rate Limits
+  slug: nizlo-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 77
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Nizlo API Rules
-  rule_count: 36
+  rule_count: 61
   severity_counts:
-    error: 34
+    error: 58
     hint: 0
-    info: 1
+    info: 2
     warn: 1
   slug: nizlo-com-rules
 score:
-  band: thin
-  composite: 33.7
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 52.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.28
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 49.8
+    artifact_dirs: 28
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.6
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 11.9
-    developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 10.5
+    contract_quality: 65.5
+    developer_ergonomics: 38.1
+    discoverability: 91.1
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.9
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 1
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 12.5
+      total: 8
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
+- kind: authentication
+  name: Nizlo Authentication
+  slug: nizlo-com-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nizlo Com Domain Security
+  name: Nizlo Domain Security
   slug: nizlo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Nizlo Vulnerability Disclosure
+  slug: nizlo-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: nizlo-com
 tags:
 - Company

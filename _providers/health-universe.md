@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -131,6 +135,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/health-universe-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/health-universe/terms/health-universe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/health-universe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/health-universe/privacy/health-universe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/health-universe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/health-universe/compliance/health-universe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/health-universe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/health-universe/eligibility/health-universe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/health-universe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/health-universe/ai-preferences/health-universe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/health-universe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/health-universe/data-license/health-universe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/health-universe-data-license.yml
 created: '2026-07-17'
 description: Health Universe is an enterprise healthcare AI platform and compliant app cloud that lets clinical, research, and life-sciences teams build, deploy, govern, and monitor AI agents inside regulated environments. Developers package Python models as Streamlit, FastAPI, React, or Agent2Agent (A2A) apps and ship them with one click to a HIPAA-aligned, SOC 2 Type II, ONC-certified, TEFCA-connected workspace. The platform unifies patient records via TEFCA and SMART on FHIR, and provides Navigator, Explorer/Roster, and Observer surfaces for deploying agents, building cohorts, and monitoring cost, hallucination, and high-risk scenarios with human-in-the-loop review. Health Universe ships a first-party CLI (@health-universe/cli), a Python SDK, and an A2A agent SDK. Backed by Kleiner Perkins.
 image: https://www.healthuniverse.com/favicon.ico
@@ -142,13 +176,24 @@ network: true
 overview: 'Health Universe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, AI Agents, and Clinical.
 
 
-  Health Universe''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, CLI, and 14 more developer resources.'
-random_paper: 20
+  Health Universe''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, CLI, and 20 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 21.1
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 12.1
+      score: 18.4
+      weight: 0.15
+    base: 23.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.87
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -156,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 21.1
+    operational_transparency: 4.8
+  previous_composite: 24.9
   provenance:
     conformance: first-party
   regulatory:
@@ -175,8 +220,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

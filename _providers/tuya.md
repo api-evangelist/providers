@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -67,26 +71,82 @@ apis:
   baseurl_source: declared
   description: Control and command IoT devices
   name: Tuya Device Control API
+  phrasing_intents:
+  - id: sendDeviceCommands
+    intent: Send control commands to a device
+    question: How do I turn on a light or lock a door with a command?
+  - id: getDeviceStatus
+    intent: Get a device's current status
+    question: What are all the data points on a device right now?
+  - id: resetDeviceFactory
+    intent: Reset a device to factory settings
+    question: How do I factory reset a device so it forgets my account?
+  phrasing_ops: 3
   slug: tuya-device-control-api
 - baseURL: https://openapi.tuyaus.com
   baseurl_source: declared
   description: Query device operation and event logs
   name: Tuya Device Logs API
+  phrasing_intents:
+  - id: getDeviceLogs
+    intent: Get a device's operation logs
+    question: How do I see what a smart device has done over a time range?
+  phrasing_ops: 1
   slug: tuya-device-logs-api
 - baseURL: https://openapi.tuyaus.com
   baseurl_source: declared
   description: Manage user associations with devices
   name: Tuya Device Users API
+  phrasing_intents:
+  - id: addDeviceUser
+    intent: Share a device with a user
+    question: How do I let a guest user control my smart device?
+  - id: getDeviceUser
+    intent: Get a user's role on a device
+    question: What role does a particular user have on my device?
+  - id: updateDeviceUser
+    intent: Change a user's role on a device
+    question: Can I change a shared user's role on a device?
+  - id: removeDeviceUser
+    intent: Remove a user's access to a device
+    question: How do I revoke someone's access to my device?
+  phrasing_ops: 4
   slug: tuya-device-users-api
 - baseURL: https://openapi.tuyaus.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Query and manage IoT device information
   name: Tuya Devices API
+  phrasing_intents:
+  - id: getDevice
+    intent: Get a device's details
+    question: What attributes and status does a specific device report?
+  - id: updateDevice
+    intent: Rename a device
+    question: How do I change a device's friendly name?
+  - id: removeDevice
+    intent: Remove a device from the account
+    question: How do I deregister a device from my cloud account?
+  - id: listDevices
+    intent: List devices in a project
+    question: Which devices are registered to my cloud project?
+  - id: listUserDevices
+    intent: List devices a user owns
+    question: What devices are associated with a particular user account?
+  - id: getDeviceFactoryInfos
+    intent: Get factory information for devices
+    question: What factory and manufacturing details are stored for my devices?
+  phrasing_ops: 6
   slug: tuya-devices-api
 - baseURL: https://openapi.tuyaus.com
   baseurl_source: declared
   description: Manage gateway sub-devices
   name: Tuya Sub Devices API
+  phrasing_intents:
+  - id: listSubDevices
+    intent: List sub-devices of a gateway
+    question: Which sub-devices are connected to my gateway?
+  phrasing_ops: 1
   slug: tuya-sub-devices-api
 artifact_total: 31
 collections:
@@ -109,6 +169,11 @@ collections:
   name: Tuya Device Management Device Control Sub Devices API
   slug: open-tuya-sub-devices-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tuya/capabilities/tuya-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tuya-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -268,18 +333,18 @@ modified: '2026-05-19'
 name: Tuya
 nav: Providers
 network: true
-overview: 'Tuya publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Device Control API, Device Logs API, Device Users API, and 6 more. Tagged areas include IoT, Smart Home, Devices, Cloud Platform, and Automation.
+overview: 'Tuya publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Device Control API, Device Logs API, Device Users API, and 6 more. Tagged areas include IoT, Smart Home, Devices, Cloud Platform, and Automation.
 
 
   The Tuya catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tuya''s developer surface includes authentication, documentation, signup flow, getting-started guide, developer portal, and 21 more developer resources.'
+  Tuya''s developer surface includes authentication, documentation, signup flow, getting-started guide, developer portal, and 22 more developer resources.'
 plans:
 - name: Tuya Plans Pricing
   plan_count: 1
   slug: tuya-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Tuya Rate Limits
@@ -310,9 +375,26 @@ rules:
   slug: tuya-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -320,13 +402,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 55.2
+    contract_quality: 62.1
     developer_ergonomics: 17.1
     discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 31.9
+    operational_transparency: 9.5
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -339,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -16,6 +16,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://qa.api.zinnia.io
@@ -89,8 +94,8 @@ apis:
   description: Dataset operations
   name: Zinnia Dataset API
   slug: zinnia-dataset-api
-- baseURL: https://qa.api.zinnia.io
-  baseurl_source: declared
+- baseURL: https://api.zinnia.io
+  baseurl_source: contract
   description: Get policy details
   name: Zinnia Details API
   slug: zinnia-details-api
@@ -111,6 +116,7 @@ apis:
   slug: zinnia-financial-transactions-api
 - baseURL: https://qa.api.zinnia.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Zinnia — 2 operation(s) for health.
   name: Zinnia Health API
   slug: zinnia-health-api
@@ -129,8 +135,8 @@ apis:
   description: Term Life product illustrations
   name: Zinnia Indexed Universal Life (IUL) Illustrations API
   slug: zinnia-indexed-universal-life-iul-illustrations-api
-- baseURL: https://qa.api.zinnia.io
-  baseurl_source: declared
+- baseURL: https://api.zinnia.io
+  baseurl_source: contract
   description: Get policy metrics
   name: Zinnia Metrics API
   slug: zinnia-metrics-api
@@ -159,8 +165,8 @@ apis:
   description: Non Financial Transactions
   name: Zinnia Non Financial Transactions API
   slug: zinnia-non-financial-transactions-api
-- baseURL: https://qa.api.zinnia.io
-  baseurl_source: declared
+- baseURL: https://api.zinnia.io
+  baseurl_source: contract
   description: Get policy overview
   name: Zinnia Overview API
   slug: zinnia-overview-api
@@ -199,8 +205,8 @@ apis:
   description: Reviewer workflow actions (Approved, Declined, Terminate) forwarded to the product order-entry service
   name: Zinnia Reviewer Action API
   slug: zinnia-revieweraction-api
-- baseURL: https://qa.api.zinnia.io
-  baseurl_source: declared
+- baseURL: https://api.zinnia.io
+  baseurl_source: contract
   description: Search for policies
   name: Zinnia Search API
   slug: zinnia-search-api
@@ -236,6 +242,7 @@ apis:
   slug: zinnia-transactions-eligibility-api
 - baseURL: https://qa.api.zinnia.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Utility operations
   name: Zinnia Utility API
   slug: zinnia-utility-api
@@ -256,6 +263,11 @@ apis:
   slug: zinnia-product-pricing-api
 artifact_total: 54
 common:
+- group: other
+  href: https://artifacts.apis.io/zinnia/capabilities/zinnia-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zinnia-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/zinnia/overlays/zinnia-policy-transactions-overlay.yaml
   title: ''
@@ -416,6 +428,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/zinnia-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/zinnia/terms/zinnia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zinnia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zinnia/privacy/zinnia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zinnia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zinnia/eligibility/zinnia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zinnia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zinnia/data-license/zinnia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zinnia-data-license.yml
 created: '2026-09-13'
 description: Zinnia is an Eldridge-backed insurance technology and third-party administration company that provides the policy administration, new business, order entry, illustration, document and in-force servicing infrastructure behind a large share of the US life insurance and annuity market. Formerly SE2, and now the parent of Policygenius, Ebix's life and annuity software assets, AnnuityNet, VitalQuote, WinFlex, SmartOffice and Zahara, Zinnia runs an enterprise API gateway at api.zinnia.io and publishes ten OpenAPI contracts on a Kong developer portal at developers.zinnia.com covering case management, enterprise documents, illustration generation, product configuration, new business for life and annuity, Market Connect headless order entry, policy detail, and 102 policy transaction operations. Zinnia contributed its Enterprise API framework to the Insured Retirement Institute, whose first four standardized in-force annuity transaction APIs are built on it.
 finops:
@@ -432,18 +464,18 @@ modified: '2026-09-13'
 name: Zinnia
 nav: Providers
 network: true
-overview: 'Zinnia publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annuity Health Check API, Annuity Version 1 API, Annuity Version 2 API, and 39 more. Tagged areas include Insurance, Life Insurance, Annuities, Policy Administration, and Insurtech.
+overview: 'Zinnia publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Annuity Health Check API, Annuity Version 1 API, Annuity Version 2 API, and 39 more. Tagged areas include Insurance, Life Insurance, Annuities, Policy Administration, and Insurtech.
 
 
   The Zinnia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zinnia''s developer surface includes authentication, documentation, API reference, engineering blog, support, changelog, and 28 more developer resources.'
+  Zinnia''s developer surface includes authentication, documentation, API reference, engineering blog, support, changelog, and 33 more developer resources.'
 plans:
 - name: Zinnia Plans Pricing
   plan_count: 0
   slug: zinnia-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Zinnia Rate Limits
@@ -468,9 +500,26 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 46.3
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 44.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.42
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -478,13 +527,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 55.4
+    contract_quality: 60.8
     developer_ergonomics: 47.0
     discoverability: 78.6
-    operational_transparency: 15.8
-  previous_composite: 46.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.4
   provenance:
     conformance: first-party
     contracts:
@@ -499,9 +554,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

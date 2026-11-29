@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 60.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -58,36 +62,122 @@ apis:
   baseurl_source: declared
   description: The Account API from Zillapi — 2 operation(s) for account.
   name: Zillapi Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my account, plan and credits
+    question: Which Zillow plan am I on and how many credits do I have left?
+  - id: getUsage
+    intent: List recent API usage
+    question: How much have I used my API credits recently?
+  phrasing_ops: 2
   slug: zillapi-account-api
 - baseURL: https://api.zillapi.com
   baseurl_source: declared
   description: The Buildings API from Zillapi — 1 operation(s) for buildings.
   name: Zillapi Buildings API
+  phrasing_intents:
+  - id: getBuildingByUrl
+    intent: Extract units from a building URL
+    question: How do I pull every unit listing out of a Zillow building or apartments page?
+  phrasing_ops: 1
   slug: zillapi-buildings-api
 - baseURL: https://api.zillapi.com
   baseurl_source: declared
   description: The Jobs API from Zillapi — 3 operation(s) for jobs.
   name: Zillapi Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List async data jobs
+    question: Which async jobs have I submitted?
+  - id: getJob
+    intent: Get an async job's status
+    question: Has my async job finished yet?
+  - id: getJobResults
+    intent: Download results of a finished job
+    question: Where do I download the results of a job that succeeded?
+  phrasing_ops: 3
   slug: zillapi-jobs-api
 - baseURL: https://api.zillapi.com
   baseurl_source: declared
   description: The Listings API from Zillapi — 4 operation(s) for listings.
   name: Zillapi Listings API
+  phrasing_intents:
+  - id: listingsForSale
+    intent: Search for-sale listings
+    question: How do I find homes for sale in a bounding box?
+  - id: listingsForRent
+    intent: Search for-rent listings
+    question: Which homes are for rent in a given area?
+  - id: listingsSold
+    intent: Search recently sold listings
+    question: What homes sold recently in a neighborhood?
+  - id: listingsBbox
+    intent: Search listings by bounding box
+    question: Can I search any listing type by bounding box with a simple GET?
+  phrasing_ops: 4
   slug: zillapi-listings-api
 - baseURL: https://api.zillapi.com
   baseurl_source: declared
   description: The Properties API from Zillapi — 13 operation(s) for properties.
   name: Zillapi Properties API
+  phrasing_intents:
+  - id: getPropertyByUrl
+    intent: Look up a property by Zillow URL
+    question: How do I get the full property record for a homedetails URL?
+  - id: getPropertyByAddress
+    intent: Look up a property by address
+    question: Can I turn a full address into a property record?
+  - id: getPropertyByZpid
+    intent: Get a property by Zillow zpid
+    question: How do I fetch a property's full record from its zpid?
+  - id: getPropertyPhotos
+    intent: Get a property's photos
+    question: Where do I get the photos of a home with its multi-width image sources?
+  - id: getPropertyPriceHistory
+    intent: Get a property's price history
+    question: What price changes has a home had over time?
+  - id: getPropertyTaxHistory
+    intent: Get a property's tax history
+    question: What taxes has a property paid each year?
+  - id: getPropertySchools
+    intent: Get schools near a property
+    question: Which schools are assigned to or near a home?
+  - id: getPropertyNearby
+    intent: Get comparable nearby listings
+    question: What homes nearby are comparable to a property?
+  phrasing_ops: 13
   slug: zillapi-properties-api
 - baseURL: https://api.zillapi.com
   baseurl_source: declared
   description: The Search API from Zillapi — 2 operation(s) for search.
   name: Zillapi Search API
+  phrasing_intents:
+  - id: search
+    intent: Search Zillow listings with filters
+    question: How do I find homes for sale in a city using normalized filters?
+  - id: searchWithDetails
+    intent: Search listings and enrich each with full details
+    question: Can I get full property details for every listing a search finds?
+  phrasing_ops: 2
   slug: zillapi-search-api
 - baseURL: https://api.zillapi.com
   baseurl_source: declared
   description: The Webhooks API from Zillapi — 3 operation(s) for webhooks.
   name: Zillapi Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List registered webhooks
+    question: Which webhook URLs have I registered for terminal job events?
+  - id: createWebhook
+    intent: Register a webhook URL for job events
+    question: How do I get terminal job events sent to my own URL?
+  - id: revokeWebhook
+    intent: Stop sending job events to a webhook
+    question: How do I stop job events being delivered to a webhook?
+  - id: listWebhookDeliveries
+    intent: List delivery attempts for a webhook
+    question: Did my webhook receive the job event?
+  phrasing_ops: 4
   slug: zillapi-webhooks-api
 artifact_total: 32
 asyncapis:
@@ -277,6 +367,31 @@ common:
   title: ''
   type: Support
   url: mailto:hello@zillapi.com
+- group: commercial
+  href: https://artifacts.apis.io/zillapi/terms/zillapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zillapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zillapi/privacy/zillapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zillapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zillapi/eligibility/zillapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zillapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zillapi/ai-preferences/zillapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zillapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zillapi/data-license/zillapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zillapi-data-license.yml
 created: '2026-07-13'
 description: Independent third-party provider of Zillow-sourced U.S. residential property data via a REST API, hosted MCP server, and agent skills. Returns ~300+ fields per property including price, Zestimate, rent Zestimate, photos, schools, taxes, and full price history, plus listing search, building extraction, async batch jobs, and signed webhooks.
 finops:
@@ -300,13 +415,13 @@ modified: '2026-09-11'
 name: Zillapi
 nav: Providers
 network: true
-overview: 'Zillapi publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Buildings API, Jobs API, and 4 more. Tagged areas include Real Estate, PropTech, Property Data, Zillow, and Zestimate.
+overview: 'Zillapi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Buildings API, Jobs API, and 4 more. Tagged areas include Real Estate, PropTech, Property Data, Zillow, and Zestimate.
 
 
   The Zillapi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zillapi''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  Zillapi''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Zillapi Plans
   plan_count: 9
@@ -314,7 +429,7 @@ plans:
 - name: Zillapi Price Estimates
   plan_count: 0
   slug: zillapi-price-estimates
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Zillapi Rate Limits
@@ -339,23 +454,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.5
+  composite: 68.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.44
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 66.3
+    contract_quality: 68.4
     developer_ergonomics: 64.3
     discoverability: 85.0
-    operational_transparency: 52.6
-  previous_composite: 67.1
+    operational_transparency: 50.0
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -372,8 +504,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

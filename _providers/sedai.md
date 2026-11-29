@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Sedai is an AI-driven autonomous cloud optimization platform using reinforcement learning to continuously adjust resources in real-time.
@@ -147,6 +151,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@sedaicloud
+- group: commercial
+  href: https://artifacts.apis.io/sedai/terms/sedai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sedai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sedai/privacy/sedai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sedai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sedai/eligibility/sedai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sedai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sedai/data-license/sedai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sedai-data-license.yml
 created: '2026-03-27'
 description: 'Sedai is an autonomous cloud and AI optimization platform. It continuously analyzes application behavior — traffic, resource utilization, latency and errors — and then adjusts cloud configuration in real time to cut cost, improve performance and protect availability, across Kubernetes, VMs, serverless, storage, databases, GPUs and AI agent workloads on AWS, Azure and GCP. It operates in three modes: Datapilot (observe only), Copilot (human approves each change) and Autopilot (fully autonomous). Sedai exposes a tenant-scoped platform API at https://{tenant}.sedai.app reached through first-party Python and TypeScript SDKs, a Terraform provider and a Helm chart for its in-cluster Smart Agent, but publishes no OpenAPI and no public API reference on its documentation site.'
 finops:
@@ -169,35 +193,46 @@ overview: 'Sedai is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Sedai catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sedai''s developer surface includes documentation, engineering blog, pricing, signup flow, support, YouTube channel, and 16 more developer resources.'
+  Sedai''s developer surface includes documentation, engineering blog, pricing, signup flow, support, YouTube channel, and 20 more developer resources.'
 plans:
 - name: Sedai Plans Pricing
   plan_count: 0
   slug: sedai-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Sedai Rate Limits
   slug: sedai-rate-limits
 score:
   band: developing
-  composite: 46.0
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 44.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.69
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 43.4
+    operational_transparency: 26.2
+  previous_composite: 45.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -206,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Twelvelabs Agentic Access
+  name: TwelveLabs Agentic Access
   operation_count: 22
   slug: twelvelabs-agentic-access
   summary_line: 22 operations · 13 acting
@@ -165,7 +169,7 @@ description: TwelveLabs builds video-understanding foundation models (Marengo fo
 finops:
 - has_sources: true
   method: generated
-  name: Twelvelabs Finops
+  name: TwelveLabs Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: twelvelabs-finops
@@ -176,7 +180,7 @@ modified: '2026-06-20'
 name: TwelveLabs
 nav: Providers
 network: true
-overview: 'TwelveLabs publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyze API, Embed API, Indexes API, and 3 more. Tagged areas include Artificial Intelligence, Video Understanding, Multi-Modal, Search, and Embeddings.
+overview: 'TwelveLabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analyze API, Embed API, Indexes API, and 3 more. Tagged areas include Artificial Intelligence, Video Understanding, Multi-Modal, Search, and Embeddings.
 
 
   The TwelveLabs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -184,13 +188,13 @@ overview: 'TwelveLabs publishes 6 API contracts indexed on the [APIs.io](https:/
 
   TwelveLabs'' developer surface includes pricing, authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Twelvelabs Plans Pricing
+- name: TwelveLabs Plans Pricing
   plan_count: 13
   slug: twelvelabs-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 9
-  name: Twelvelabs Rate Limits
+  name: TwelveLabs Rate Limits
   slug: twelvelabs-rate-limits
 rules:
 - authorship: generated
@@ -207,7 +211,24 @@ rules:
   slug: twelvelabs-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.96
   coverage:
     artifact_dirs: 16
     catalog_earned: 64.8
@@ -215,15 +236,15 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 11.4
     contract_quality: 51.0
     developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 37.8
+    discoverability: 73.2
+    operational_transparency: 33.3
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -236,9 +257,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -246,11 +267,11 @@ score:
 screenshot: https://apis.io/screenshots/twelvelabs/twelvelabs-2026-06-20T195846.png
 security:
 - kind: authentication
-  name: Twelvelabs Authentication
+  name: TwelveLabs Authentication
   slug: twelvelabs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Twelvelabs Domain Security
+  name: TwelveLabs Domain Security
   slug: twelvelabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: twelvelabs

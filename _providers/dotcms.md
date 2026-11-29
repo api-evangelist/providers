@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 404
+- acting_count: 403
   human_in_the_loop: 13
-  name: Dotcms Agentic Access
+  name: dotCMS Agentic Access
   operation_count: 768
   slug: dotcms-agentic-access
-  summary_line: 768 operations · 404 acting · 13 human-in-the-loop
+  summary_line: 768 operations · 403 acting · 13 human-in-the-loop
 api_count: 1
 apis:
 - description: The dotCMS GraphQL API provides a single endpoint for querying content across all content types using a self-documenting schema. It supports Lucene-style query strings, pagination, sorting, and conten
@@ -2018,12 +2022,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/dotcms/terms/dotcms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dotcms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dotcms/privacy/dotcms-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dotcms-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/dotcms/deprecation/dotcms-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/dotcms-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dotcms/compliance/dotcms-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dotcms-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dotcms/eligibility/dotcms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dotcms-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dotcms/data-license/dotcms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dotcms-data-license.yml
 created: '2025-01-08'
 description: 'dotCMS is a Java-based visual headless content management system aimed at compliance-led enterprises, deployable as SaaS (dotCMS Cloud), on premise, or as a managed service. It covers content modelling, authoring, workflow, multi-site management, personalization, experiments and content analytics, and pairs headless delivery with a Universal Visual Editor so authors can edit content in place inside a React, Angular or Next.js front end. Every dotCMS instance serves its own first-party OpenAPI 3.0.1 at /api/openapi.json — 592 paths and 754 operations across 71 tags, covering content, content types, workflow, publishing, sites, roles, permissions and dotAI — alongside a GraphQL endpoint at /api/v1/graphql. dotCMS also ships an early agent surface: a first-party MCP server, two published Agent Skills, an RFC 9727 API catalog and markdown content negotiation. It is certified to ISO/IEC 27001, ISO/IEC 42001 (AI management), SOC 2 Type II and TX-RAMP Level II.'
 finops:
 - has_sources: true
   method: derived
-  name: Dotcms Finops
+  name: dotCMS Finops
   primary_unit: ''
   service_category: ''
   slug: dotcms-finops
@@ -2042,21 +2076,21 @@ modified: '2026-09-06'
 name: dotCMS
 nav: Providers
 network: true
-overview: 'dotCMS publishes 73 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessibility Agent API, Accessibility Checker API, Administration API, and 70 more. Tagged areas include CMS, Content, Content Management, Headless CMS, and Digital Experience.
+overview: 'dotCMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Accessibility Agent API, Accessibility Checker API, Administration API, and 70 more. Tagged areas include CMS, Content, Content Management, Headless CMS, and Digital Experience.
 
 
   The dotCMS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  dotCMS''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 36 more developer resources.'
+  dotCMS''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 42 more developer resources.'
 plans:
-- name: Dotcms Plans Pricing
+- name: dotCMS Plans Pricing
   plan_count: 4
   slug: dotcms-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Dotcms Rate Limits
+  name: dotCMS Rate Limits
   slug: dotcms-rate-limits
 rules:
 - authorship: generated
@@ -2073,23 +2107,40 @@ rules:
   slug: dotcms-rules
 score:
   band: exemplar
-  composite: 73.4
+  composite: 74.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 64.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.16
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 49.9
+    contract_quality: 50.0
     developer_ergonomics: 85.7
     discoverability: 81.7
-    operational_transparency: 50.0
-  previous_composite: 72.5
+    operational_transparency: 52.4
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2106,8 +2157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2115,19 +2166,19 @@ score:
 screenshot: https://apis.io/screenshots/dotcms/dotcms-2026-06-20T180201.png
 security:
 - kind: authentication
-  name: Dotcms Authentication
+  name: dotCMS Authentication
   slug: dotcms-authentication
   summary_line: http/apiKey-as-bearer/session · 5 schemes
 - kind: domain-security
-  name: Dotcms Domain Security
+  name: dotCMS Domain Security
   slug: dotcms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dotcms Vulnerability Disclosure
+  name: dotCMS Vulnerability Disclosure
   slug: dotcms-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Dotcms Trust Center
+  name: dotCMS Trust Center
   slug: dotcms-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 42001:2023, SOC 2 Type II, TX-RAMP Level II, CSA CAIQ
 skill_count: 2

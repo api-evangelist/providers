@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -118,6 +122,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/because-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/because/privacy/because-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/because-privacy-policy.yml
 created: '2026-07-17'
 description: 'Because (Because Market) is a direct-to-consumer retail brand selling bladder protection, incontinence products, skincare, supplements and other everyday health essentials for older adults, trusted by over one million customers and also distributed through Walmart, CVS, Amazon and Target. The storefront runs on Shopify at becausemarket.com and exposes a modern agentic-commerce surface: a published llms.txt / agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a hosted MCP shopping endpoint, and Shopify Customer Account OIDC. Surfaced as an Index Ventures portfolio company and profiled by the API Evangelist enrichment pipeline. It has no separately published first-party developer API; agents transact via the UCP shopping service with human approval required at payment.'
 image: https://becausemarket.com/cdn/shop/files/logo_0dbfcfd7-0598-4066-b687-a768edfab4ca.webp?crop=center&height=1200&v=1669043821&width=1200
@@ -133,8 +142,8 @@ network: true
 overview: 'Because is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Health, and Incontinence.
 
 
-  Because''s developer surface includes engineering blog, support, signup flow, authentication, and 13 more developer resources.'
-random_paper: 8
+  Because''s developer surface includes engineering blog, support, signup flow, authentication, and 14 more developer resources.'
+random_paper: 0
 scopes:
 - name: Because Scopes
   scope_count: 4
@@ -142,9 +151,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.2
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 19.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.03
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -152,13 +172,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 23.2
+  previous_composite: 22.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -168,9 +188,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

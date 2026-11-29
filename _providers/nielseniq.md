@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 43
-  human_in_the_loop: 19
-  name: Nielseniq Agentic Access
-  operation_count: 69
+- acting_count: 36
+  human_in_the_loop: 2
+  name: NielsenIQ Agentic Access
+  operation_count: 63
   slug: nielseniq-agentic-access
-  summary_line: 69 operations · 43 acting · 19 human-in-the-loop
+  summary_line: 63 operations · 36 acting · 2 human-in-the-loop
 api_count: 20
 apis:
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
@@ -174,8 +178,13 @@ apis:
   description: The Uploads API from NielsenIQ — 4 operation(s) for uploads.
   name: NielsenIQ Uploads API
   slug: nielseniq-uploads-api
-artifact_total: 83
+artifact_total: 84
 common:
+- group: other
+  href: https://artifacts.apis.io/nielseniq/capabilities/nielseniq-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nielseniq-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nielseniq/agentic-access/nielseniq-agentic-access.yml
   title: ''
@@ -348,8 +357,36 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@NielsenIQGlobal/
+- group: commercial
+  href: https://artifacts.apis.io/nielseniq/terms/nielseniq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nielseniq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nielseniq/privacy/nielseniq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nielseniq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nielseniq/eligibility/nielseniq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nielseniq-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nielseniq/data-license/nielseniq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nielseniq-data-license.yml
 created: '2026-10-18'
 description: NielsenIQ (NIQ) is a global consumer intelligence company that measures consumer purchasing and retail sales across markets, providing retail measurement, consumer panel, e-commerce, pricing and promotion, brand health and analytics solutions to consumer packaged goods manufacturers and retailers. Its website describes it as delivering "The Full View" of consumer intelligence; it is publicly listed, with investor relations at investors.nielseniq.com.
+finops:
+- has_sources: true
+  method: derived
+  name: NielsenIQ Finops
+  primary_unit: ''
+  service_category: ''
+  slug: nielseniq-finops
+  template: true
 image: https://nielseniq.com/wp-content/uploads/sites/4/2023/03/meta-image-new-brand.png
 json_schemas:
 - name: AddCheckDigit
@@ -497,21 +534,21 @@ modified: '2026-10-18'
 name: NielsenIQ
 nav: Providers
 network: true
-overview: 'NielsenIQ publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Bdametadata Controller API, Cdarbarter Controller API, and 22 more. Tagged areas include Company, Consumer Intelligence, Market Research, Retail Measurement, and Data & Analytics.
+overview: 'NielsenIQ publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Batches API, Bdametadata Controller API, Cdarbarter Controller API, and 22 more. Tagged areas include Company, Consumer Intelligence, Market Research, Retail Measurement, and Data & Analytics.
 
 
   The NielsenIQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NielsenIQ''s developer surface includes pricing, authentication, documentation, engineering blog, support, YouTube channel, and 32 more developer resources.'
+  NielsenIQ''s developer surface includes pricing, authentication, documentation, engineering blog, support, YouTube channel, and 37 more developer resources.'
 plans:
-- name: Nielseniq Plans Pricing
+- name: NielsenIQ Plans Pricing
   plan_count: 21
   slug: nielseniq-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 21
-  name: Nielseniq Rate Limits
+  name: NielsenIQ Rate Limits
   slug: nielseniq-rate-limits
 rules:
 - authorship: generated
@@ -527,30 +564,47 @@ rules:
     warn: 2
   slug: nielseniq-rules
 score:
-  band: developing
-  composite: 46.8
+  band: strong
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.78
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 56.7
-    developer_ergonomics: 26.8
-    discoverability: 80.4
-    operational_transparency: 36.8
+    contract_quality: 61.7
+    developer_ergonomics: 39.9
+    discoverability: 92.9
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.3
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -566,25 +620,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nielseniq/nielseniq-2026-11-03T140221.png
 security:
 - kind: authentication
-  name: Nielseniq Authentication
+  name: NielsenIQ Authentication
   slug: nielseniq-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Nielseniq Domain Security
+  name: NielsenIQ Domain Security
   slug: nielseniq-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Nielseniq Vulnerability Disclosure
+  name: NielsenIQ Vulnerability Disclosure
   slug: nielseniq-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

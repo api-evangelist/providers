@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,16 +61,40 @@ apis:
   baseurl_source: declared
   description: The Hermes Partner API API from Semrush — 4 operation(s) for hermes partner api.
   name: Semrush Hermes Partner API
+  phrasing_intents:
+  - id: getApisV4HermesV0Subscriptions
+    intent: List Hermes subscriptions
+    question: Which Hermes subscriptions are available to my partner account?
+  - id: getApisV4HermesV0UserByUserIdSubscriptionById
+    intent: Check a user's subscription status
+    question: Is a specific user subscribed to a Hermes plan?
+  - id: postApisV4HermesV0Event
+    intent: Send a Hermes notification
+    question: How do I send a notification to a user through Hermes?
+  - id: getApisV4HermesV0EventById
+    intent: Check a Hermes notification's status
+    question: Has a Hermes notification been delivered?
+  phrasing_ops: 4
   slug: semrush-hermes-partner-api-api
 - baseURL: https://api.semrush.com
   baseurl_source: declared
   description: The JWT Issuer API from Semrush — 1 operation(s) for jwt issuer.
   name: Semrush JWT Issuer API
+  phrasing_intents:
+  - id: postAppCenterApiV2JwtToken
+    intent: Get an API access token
+    question: How do I get a JWT to call the Semrush API?
+  phrasing_ops: 1
   slug: semrush-jwt-issuer-api
 - baseURL: https://api.semrush.com
   baseurl_source: declared
   description: The Partner Service API from Semrush — 1 operation(s) for partner service.
   name: Semrush Partner Service API
+  phrasing_intents:
+  - id: postApisV4AppCenterV2PartnerViewerStatus
+    intent: Check a user's app viewer status
+    question: Is a given user a viewer of my app?
+  phrasing_ops: 1
   slug: semrush-partner-service-api
 - description: Semrush's first-party hosted Model Context Protocol server. Streamable HTTP transport only, OAuth-gated with the single scope mcp.access, and metered against the same API unit balance as the REST APIs
   name: Semrush MCP
@@ -263,6 +291,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/semrush
+- group: commercial
+  href: https://artifacts.apis.io/semrush/terms/semrush-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/semrush-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/semrush/privacy/semrush-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/semrush-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/semrush/compliance/semrush-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/semrush-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/semrush/eligibility/semrush-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/semrush-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/semrush/ai-preferences/semrush-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/semrush-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/semrush/data-license/semrush-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/semrush-data-license.yml
 created: '2024-11-14'
 description: SEMrush is an all-in-one digital marketing tool that helps businesses improve their online visibility and attract more customers. This powerful software provides a range of tools and features for keyword research, website analysis, competitive analysis, and more. With SEMrush, businesses can track their online rankings, discover new keywords to target, analyze their competitors' strategies, and optimize their website for better search engine performance.
 finops:
@@ -283,13 +341,13 @@ modified: '2026-09-16'
 name: Semrush
 nav: Providers
 network: true
-overview: 'Semrush publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Hermes Partner API, JWT Issuer API, Partner Service API, and 1 more. Tagged areas include Data, Search Engines, SEO, Marketing, and Marketing Intelligence.
+overview: 'Semrush publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Hermes Partner API, JWT Issuer API, Partner Service API, and 1 more. Tagged areas include Data, Search Engines, SEO, Marketing, and Marketing Intelligence.
 
 
   The Semrush catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Semrush''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 31 more developer resources.'
+  Semrush''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Semrush Plans Pricing
   plan_count: 13
@@ -297,7 +355,7 @@ plans:
 - name: Semrush Price Estimates
   plan_count: 0
   slug: semrush-price-estimates
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 13
   name: Semrush Rate Limits
@@ -322,28 +380,45 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 69.4
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.44
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 53.7
+    contract_quality: 59.8
     developer_ergonomics: 60.1
     discoverability: 75.0
-    operational_transparency: 68.4
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.1
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -360,8 +435,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

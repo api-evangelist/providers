@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -267,7 +271,7 @@ modified: '2026-06-13'
 name: Tango Card
 nav: Providers
 network: true
-overview: 'Tango Card publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Brand Categories API, Catalog API, and 10 more. Tagged areas include Gift Cards, Rewards, Incentives, Digital Rewards, and Prepaid Cards.
+overview: 'Tango Card publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Brand Categories API, Catalog API, and 10 more. Tagged areas include Gift Cards, Rewards, Incentives, Digital Rewards, and Prepaid Cards.
 
 
   The Tango Card catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -278,7 +282,7 @@ plans:
 - name: Tango Card Plans Pricing
   plan_count: 1
   slug: tango-card-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Tango Card Rate Limits
@@ -302,7 +306,24 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 34.2
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.97
   coverage:
     artifact_dirs: 19
     catalog_earned: 55.3
@@ -310,15 +331,15 @@ score:
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 57.5
+    contract_quality: 59.4
     developer_ergonomics: 27.4
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 31.6
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
@@ -331,9 +352,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Server-to-server ingest/tracking API for sending AI interactions, events, feedback signals, and user identity into Raindrop. Bearer write-key auth; authorized requests return 204. Project targeting vi
@@ -180,6 +184,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.raindrop.ai/docs/security/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/raindrop/terms/raindrop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raindrop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raindrop/privacy/raindrop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raindrop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raindrop/compliance/raindrop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/raindrop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/raindrop/eligibility/raindrop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raindrop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/raindrop/ai-preferences/raindrop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/raindrop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/raindrop/data-license/raindrop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/raindrop-data-license.yml
 created: '2026-07-17'
 description: Raindrop is the monitoring and observability platform for AI agents — a "Sentry for AI agents" that discovers silent agent failures in production. AI engineering teams use Raindrop to detect when agents fail, loop, hallucinate, or misbehave; run semantic and keyword Deep Search across millions of agent events; define custom behaviors to track in natural language; get Slack, email, and webhook alerts; inspect step-by-step traces to root-cause issues; and A/B test prompts, models, tool calls, and feature flags with Experiments. Raindrop ships first-party SDKs (TypeScript, Python, Go, Rust beta, Java beta, browser), an ingest HTTP API, a read-only Query API, a hosted MCP server, open-source Agent Skills, and the open-source Workshop local agent debugger. Founded in 2023 and headquartered in San Francisco, Raindrop raised a $15M seed led by Lightspeed Venture Partners in December 2025.
 image: https://www.raindrop.ai/social.png
@@ -195,8 +229,8 @@ network: true
 overview: 'Raindrop is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Agents, Observability, and Monitoring.
 
 
-  Raindrop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, support, and 22 more developer resources.'
-random_paper: 23
+  Raindrop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, support, and 28 more developer resources.'
+random_paper: 5
 scopes:
 - name: Raindrop Scopes
   scope_count: 3
@@ -204,9 +238,20 @@ scopes:
   summary_line: 3 scopes · authorization_code
 score:
   band: developing
-  composite: 39.6
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 38.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.91
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -214,18 +259,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.6
+  previous_composite: 40.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -235,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

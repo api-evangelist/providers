@@ -14,33 +14,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The REST API behind IQM Resonance, IQM's quantum cloud service. It lists the quantum computers available on a server, reports their health and calibration state, accepts circuit and sweep jobs for exe
@@ -176,12 +180,17 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/iqm-quantum-computers-llms.txt
+- group: other
+  href: https://artifacts.apis.io/iqm-quantum-computers/privacy/iqm-quantum-computers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iqm-quantum-computers-privacy-policy.yml
 created: '2026-08-23'
 description: IQM Quantum Computers (IQM Finland Oy) builds superconducting quantum computers and sells access to them, both as on-premises systems and as a cloud service. Its developer surface is IQM Resonance, a quantum cloud platform at resonance.iqm.tech whose REST API accepts circuits, queues them against a named QPU, and returns measurement results — billed in QPU seconds rather than API calls. Access is through a bearer API token generated from the Resonance dashboard, and the practical client contract is IQM's Apache-2.0 Python stack (iqm-client, with Qiskit, Cirq and Qrisp adapters) rather than a published OpenAPI, which IQM does not ship. IQM does publish 14 first-party Protobuf message contracts defining the Station Control wire format, a dated changelog with explicit breaking-change notices, and a free Starter tier with a monthly credit allowance.
 finops:
 - has_sources: true
   method: derived
-  name: Iqm Quantum Computers Finops
+  name: IQM Quantum Computers Finops
   primary_unit: qpu second
   service_category: ''
   slug: iqm-quantum-computers-finops
@@ -195,21 +204,32 @@ network: true
 overview: 'IQM Quantum Computers is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Quantum Computing, Quantum Cloud, High Performance Computing, Research, and Scientific Computing.
 
 
-  IQM Quantum Computers'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 21 more developer resources.'
+  IQM Quantum Computers'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 22 more developer resources.'
 plans:
-- name: Iqm Quantum Computers Plans Pricing
+- name: IQM Quantum Computers Plans Pricing
   plan_count: 3
   slug: iqm-quantum-computers-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Iqm Quantum Computers Rate Limits
+  name: IQM Quantum Computers Rate Limits
   slug: iqm-quantum-computers-rate-limits
 score:
   band: developing
-  composite: 46.1
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 44.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.37
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -217,12 +237,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 4.5
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 71.4
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,7 +251,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 46.1
+  previous_composite: 44.4
   provenance:
     conformance: derived
     mcp: derived
@@ -240,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/iqm-quantum-computers/iqm-quantum-computers-2026-09-02T145920.png
 security:
 - kind: authentication
-  name: Iqm Quantum Computers Authentication
+  name: IQM Quantum Computers Authentication
   slug: iqm-quantum-computers-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Iqm Quantum Computers Domain Security
+  name: IQM Quantum Computers Domain Security
   slug: iqm-quantum-computers-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: iqm-quantum-computers

@@ -13,34 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
-    dry_run_mode: true
-    dynamic_client_registration: true
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: API for Copyleaks plagiarism detection and content authenticity services.
@@ -81,7 +84,7 @@ apis:
   description: The Writer Detector API from Copyleaksplagiarismchecker — 2 operation(s) for writer detector.
   name: Copyleaksplagiarismchecker Writer Detector API
   slug: copyleaksplagiarismchecker-writer-detector-api
-artifact_total: 22
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Copyleaksplagiarismchecker Webhooks
@@ -210,6 +213,31 @@ common:
   title: ''
   type: Website
   url: https://copyleaks.com
+- group: commercial
+  href: https://artifacts.apis.io/copyleaksplagiarismchecker/terms/copyleaksplagiarismchecker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/copyleaksplagiarismchecker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/copyleaksplagiarismchecker/privacy/copyleaksplagiarismchecker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/copyleaksplagiarismchecker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/copyleaksplagiarismchecker/eligibility/copyleaksplagiarismchecker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/copyleaksplagiarismchecker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/copyleaksplagiarismchecker/ai-preferences/copyleaksplagiarismchecker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/copyleaksplagiarismchecker-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/copyleaksplagiarismchecker/data-license/copyleaksplagiarismchecker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/copyleaksplagiarismchecker-data-license.yml
 coverage:
   checked: '2026-10-11'
   detail: Documentation provides endpoint details but no OpenAPI or other machine‑readable contract.
@@ -233,6 +261,12 @@ json_schemas:
 - name: GetV3RepositoriesRepositoryMyRepo123InfoResponse
   property_count: 9
   slug: copyleaksplagiarismchecker-get-v3-repositories-repository-my-repo123-info-response
+- name: PostV1AiVideoDetectorMyVideoScan1SubmitRequest
+  property_count: 5
+  slug: copyleaksplagiarismchecker-post-v1-ai-video-detector-my-video-scan1-submit-request
+- name: PostV1AiVideoDetectorMyVideoScan1SubmitResponse
+  property_count: 1
+  slug: copyleaksplagiarismchecker-post-v1-ai-video-detector-my-video-scan1-submit-response
 - name: PostV1V1IdMyScan123CheckResponse
   property_count: 7
   slug: copyleaksplagiarismchecker-post-v1-v1-id-my-scan123-check-response
@@ -242,6 +276,12 @@ json_schemas:
 - name: PostV3DownloadsMyScan123ExportMyExport1Request
   property_count: 5
   slug: copyleaksplagiarismchecker-post-v3-downloads-my-scan123-export-my-export1-request
+- name: PutV1AiImageDetectorAsyncMyImageScan1SubmitRequest
+  property_count: 5
+  slug: copyleaksplagiarismchecker-put-v1-ai-image-detector-async-my-image-scan1-submit-request
+- name: PutV1AiImageDetectorAsyncMyImageScan1SubmitResponse
+  property_count: 1
+  slug: copyleaksplagiarismchecker-put-v1-ai-image-detector-async-my-image-scan1-submit-response
 - name: PutV3ScansSubmitSubmitidMyScan123Request
   property_count: 4
   slug: copyleaksplagiarismchecker-put-v3-scans-submit-submitid-my-scan123-request
@@ -264,12 +304,12 @@ overview: 'Copyleaksplagiarismchecker is listed with 8 APIs on the [APIs.io](htt
   The Copyleaksplagiarismchecker catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Copyleaksplagiarismchecker''s developer surface includes changelog, authentication, support, pricing, engineering blog, API reference, getting-started guide, and 20 more developer resources.'
+  Copyleaksplagiarismchecker''s developer surface includes changelog, authentication, support, pricing, engineering blog, API reference, getting-started guide, and 25 more developer resources.'
 plans:
 - name: Copyleaksplagiarismchecker Plans Pricing
   plan_count: 6
   slug: copyleaksplagiarismchecker-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Copyleaksplagiarismchecker Rate Limits
@@ -289,23 +329,40 @@ rules:
   slug: copyleaksplagiarismchecker-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.58
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 19.7
-    contract_quality: 33.8
-    developer_ergonomics: 29.8
-    discoverability: 70.5
-    operational_transparency: 50.0
-  previous_composite: 49.8
+    contract_quality: 34.6
+    developer_ergonomics: 47.6
+    discoverability: 71.4
+    operational_transparency: 54.8
+  previous_composite: 48.6
   provenance:
     conformance: derived
     contracts:
@@ -319,10 +376,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -20,27 +20,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -48,31 +52,45 @@ agentic_access:
   operation_count: 17
   slug: google-sheets-agentic-access
   summary_line: 17 operations · 11 acting
-api_count: 2
+api_count: 3
 apis:
+- description: Official Google-hosted remote Model Context Protocol server for Google Sheets (Developer Preview since 2026-07-13). Exposes six tools (get_values, get_spreadsheet, update_spreadsheet, update_values, u
+  name: Google Sheets MCP Server
+  slug: google-sheets-mcp-server
 - description: The built-in Google Apps Script Spreadsheet Service allows creation, access, and modification of Google Sheets files directly from Apps Script with performance bundling and numerous classes for format
   name: Google Apps Script Spreadsheet Service
   slug: google-apps-script-spreadsheet-service
 - baseURL: https://sheets.googleapis.com/v4
   baseurl_source: declared
-  description: Operations on individual sheets within a spreadsheet
-  name: Google Sheets API
-  slug: google-sheets-sheets-api
-- baseURL: https://sheets.googleapis.com/v4
-  baseurl_source: declared
   description: Operations on spreadsheet resources
   name: Google Sheets Spreadsheets API
+  phrasing_intents:
+  - id: sheets.spreadsheets.create
+    intent: Create a spreadsheet
+    question: How do I create a new spreadsheet with sheets and properties?
+  - id: sheets.spreadsheets.get
+    intent: Get a spreadsheet's properties
+    question: What are the properties of a spreadsheet?
+  - id: sheets.spreadsheets.getByDataFilter
+    intent: Get a spreadsheet's data matching filters
+    question: How do I read only the cells of a spreadsheet that match a filter?
+  - id: sheets.spreadsheets.batchUpdate
+    intent: Apply several updates to a spreadsheet
+    question: How do I rename a sheet and add a new one in one request?
+  - id: sheets.spreadsheets.developerMetadata.get
+    intent: Get a developer metadata entry
+    question: How do I read one developer metadata entry from a spreadsheet?
+  - id: sheets.spreadsheets.developerMetadata.search
+    intent: Search a spreadsheet's developer metadata
+    question: How do I find developer metadata entries that match a filter?
+  - id: sheets.spreadsheets.sheets.copyTo
+    intent: Copy a sheet to another spreadsheet
+    question: How do I copy a sheet from one spreadsheet to another?
+  - id: sheets.spreadsheets.values.batchClear
+    intent: Clear values in several ranges
+    question: How do I clear values from multiple ranges in a spreadsheet at once?
+  phrasing_ops: 17
   slug: google-sheets-spreadsheets-api
-- baseURL: https://sheets.googleapis.com/v4
-  baseurl_source: declared
-  description: Operations on spreadsheet cell values
-  name: Google Sheets Values API
-  slug: google-sheets-values-api
-- baseURL: https://sheets.googleapis.com/v4
-  baseurl_source: declared
-  description: Operations on developer metadata
-  name: Google Sheets Developer Metadata API
-  slug: google-sheets-developer-metadata-api
 arazzos:
 - description: Create a spreadsheet, append rows including a header, then bold the header row via batchUpdate.
   name: Google Sheets Append Rows and Format the Header
@@ -110,7 +128,7 @@ arazzos:
 - description: Resolve a spreadsheet via a data filter, update matching ranges by filter, then read them back by filter.
   name: Google Sheets Update and Read Values by Data Filter
   slug: google-sheets-update-and-read-by-data-filter-workflow
-artifact_total: 315
+artifact_total: 314
 collections:
 - collection_type: postman
   name: Google Sheets API
@@ -232,11 +250,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/google-sheets-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/google-sheets/mcp/google-sheets-mcp.yml
-  title: ''
-  type: X-MCPServerCandidate
-  url: mcp/google-sheets-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/google-sheets/llms/google-sheets-llms.txt
   title: ''
@@ -418,6 +431,21 @@ common:
   title: ''
   type: SpectralRules
   url: rules/google-sheets-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-sheets/terms/google-sheets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-sheets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-sheets/eligibility/google-sheets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-sheets-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-sheets/data-license/google-sheets-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-sheets-data-license.yml
 created: '2024-01-01'
 description: API for reading, writing, and formatting data in Google Sheets.
 examples:
@@ -1244,22 +1272,26 @@ jsonld:
   property_count: 0
   slug: google-sheets-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at sheetsmcp.googleapis.com requiring OAuth; 6 tools listed.
+  name: Google Sheets MCP server
+  slug: google-sheets-mcp-server
 modified: '2026-09-16'
 name: Google Sheets
 nav: Providers
 network: true
-overview: 'Google Sheets publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spreadsheets API, Values API, and 3 more. Tagged areas include Google Workspace, Productivity, and Spreadsheets.
+overview: 'Google Sheets is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Spreadsheets API, and 2 more. Tagged areas include Google Workspace, Productivity, and Spreadsheets.
 
 
   The Google Sheets catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Google Sheets'' developer surface includes sandbox, authentication, changelog, developer portal, documentation, engineering blog, support, and 55 more developer resources.'
+  Google Sheets'' developer surface includes sandbox, authentication, changelog, developer portal, documentation, engineering blog, support, and 57 more developer resources.'
 plans:
 - name: Google Sheets Plans Pricing
   plan_count: 1
   slug: google-sheets-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Google Sheets Rate Limits
@@ -1277,13 +1309,13 @@ rules:
     warn: 3
   slug: google-sheets-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 115
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Sheets API Rules
-  rule_count: 74
+  rule_count: 64
   severity_counts:
-    error: 70
+    error: 60
     hint: 0
     info: 1
     warn: 3
@@ -1307,32 +1339,49 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 64.5
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.19
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 61.4
+    artifact_dirs: 46
+    catalog_earned: 64.4
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.6
+    catalog_gap: 50.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.5
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 63.7
+    contract_quality: 74.0
     developer_ergonomics: 74.4
-    discoverability: 53.6
-    operational_transparency: 84.2
-  previous_composite: 57.0
+    discoverability: 55.0
+    operational_transparency: 78.6
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
-    mcp: derived
+      marker_coverage: 20.0
+      total: 5
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -1340,9 +1389,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 1
-  name: Customeros Agentic Access
+  name: CustomerOS Agentic Access
   operation_count: 57
   slug: customeros-agentic-access
   summary_line: 57 operations · 30 acting · 1 human-in-the-loop
@@ -341,12 +345,32 @@ common:
   title: ''
   type: Support
   url: mailto:help@customeros.ai
+- group: commercial
+  href: https://artifacts.apis.io/customeros/terms/customeros-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/customeros-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/customeros/privacy/customeros-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/customeros-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/customeros/compliance/customeros-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/customeros-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/customeros/eligibility/customeros-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/customeros-eligibility.yml
 created: '2026-06-20'
 description: CustomerOS (formerly Openline) is a London-based revenue-intelligence platform for B2B go-to-market teams. It identifies anonymous website visitors, scores them against an ideal customer profile, infers buying stage from page engagement, and attributes content and ad spend to real pipeline. The developer surface spans a first-party JavaScript website tracker installed behind a customer-owned reverse-proxy CNAME, a set of key-authenticated REST APIs published as OpenAPI in the company monorepo (CustomerBASE contacts and organizations, person and organization enrichment, email verification and IP intelligence, Mailstack sending domains and mailboxes, billing invoices, outreach tracking), a 34-operation Flow API for outbound sequencing, and the open-source customer-os-api GraphQL server that predates the pivot. CustomerOS also runs a live anonymous MCP server and serves an A2A agent card from its documentation host.
 finops:
 - has_sources: true
   method: derived
-  name: Customeros Finops
+  name: CustomerOS Finops
   primary_unit: subscription
   service_category: ''
   slug: customeros-finops
@@ -365,24 +389,24 @@ modified: '2026-08-13'
 name: CustomerOS
 nav: Providers
 network: true
-overview: 'CustomerOS publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, CustomerBASE API, Domains API, and 8 more. Tagged areas include CRM, Revenue, Go-To-Market, Lead Intelligence, and Visitor Identification.
+overview: 'CustomerOS publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Billing API, CustomerBASE API, Domains API, and 8 more. Tagged areas include CRM, Revenue, Go-To-Market, Lead Intelligence, and Visitor Identification.
 
 
   The CustomerOS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CustomerOS''s developer surface includes documentation, getting-started guide, engineering blog, pricing, changelog, authentication, support, and 38 more developer resources.'
+  CustomerOS''s developer surface includes documentation, getting-started guide, engineering blog, pricing, changelog, authentication, support, and 42 more developer resources.'
 plans:
-- name: Customeros Plans Pricing
+- name: CustomerOS Plans Pricing
   plan_count: 2
   slug: customeros-plans-pricing
-- name: Customeros Price Estimates
+- name: CustomerOS Price Estimates
   plan_count: 0
   slug: customeros-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Customeros Rate Limits
+  name: CustomerOS Rate Limits
   slug: customeros-rate-limits
 rules:
 - authorship: generated
@@ -399,9 +423,26 @@ rules:
   slug: customeros-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 54.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.48
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
@@ -409,12 +450,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 50.6
+    contract_quality: 55.7
     developer_ergonomics: 42.3
     discoverability: 80.0
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -423,7 +464,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 56.6
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -439,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -449,15 +490,15 @@ score:
 screenshot: https://apis.io/screenshots/customeros/customeros-2026-06-20T175351.png
 security:
 - kind: authentication
-  name: Customeros Authentication
+  name: CustomerOS Authentication
   slug: customeros-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Customeros Domain Security
+  name: CustomerOS Domain Security
   slug: customeros-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Customeros Trust Center
+  name: CustomerOS Trust Center
   slug: customeros-trust-center
   summary_line: CASA Type 2
 skill_count: 4

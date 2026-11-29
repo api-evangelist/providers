@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 56
-  human_in_the_loop: 3
-  name: Outsystems Agentic Access
-  operation_count: 150
+- acting_count: 99
+  human_in_the_loop: 5
+  name: OutSystems Agentic Access
+  operation_count: 234
   slug: outsystems-agentic-access
-  summary_line: 150 operations · 56 acting · 3 human-in-the-loop
+  summary_line: 234 operations · 99 acting · 5 human-in-the-loop
 api_count: 14
 apis:
 - description: Official OutSystems remote Model Context Protocol server (early alpha), exposed per tenant over streamable HTTP with OAuth Dynamic Client Registration. Tool domains cover Apps, the read-only Context S
@@ -668,31 +672,148 @@ apis:
   baseurl_source: declared
   description: The /applications API from OutSystems — 6 operation(s) for /applications.
   name: OutSystems /applications API
+  phrasing_intents:
+  - id: Applications_List
+    intent: List applications in the infrastructure
+    question: Which applications exist in my OutSystems infrastructure?
+  - id: Applications_Get
+    intent: Get an application's details
+    question: What are the details of a specific application?
+  - id: Applications_Configurations_Get
+    intent: Get an application's environment configurations
+    question: What configurations does an application have per environment?
+  - id: Applications_Configurations_Update
+    intent: Update an application's environment configurations
+    question: How do I change an application's configuration in each environment?
+  - id: Applications_Versions_List
+    intent: List an application's versions
+    question: Which versions of an application exist?
+  - id: Applications_Versions_Delete
+    intent: Discard an application version
+    question: Can I delete an application version I no longer need?
+  - id: Applications_Versions_Get
+    intent: Get an application version
+    question: How do I look up one version of an application?
+  - id: Applications_Versions_Download
+    intent: Download an application version's binary
+    question: How do I download the binary file of an application version?
+  phrasing_ops: 8
   slug: outsystems-applications-api
 - baseURL: https://{tenant}.outsystems.dev/mcp
   baseurl_source: declared
   description: The /auth API from OutSystems — 1 operation(s) for /auth.
   name: OutSystems /auth API
+  phrasing_intents:
+  - id: Auth_Token
+    intent: Renew my current authentication token
+    question: How do I keep my current token valid for longer?
+  phrasing_ops: 1
   slug: outsystems-auth-api
 - baseURL: https://{tenant}.outsystems.dev/mcp
   baseurl_source: declared
   description: The /deployments API from OutSystems — 6 operation(s) for /deployments.
   name: OutSystems /deployments API
+  phrasing_intents:
+  - id: Deployments_Create
+    intent: Create a deployment
+    question: How do I deploy an app to a target environment?
+  - id: Deployments_List
+    intent: List deployments
+    question: Which deployments were made to a target environment?
+  - id: Deployments_Delete
+    intent: Discard a saved deployment
+    question: Can I delete a deployment I no longer need?
+  - id: Deployments_Update
+    intent: Update a deployment
+    question: Can I change the apps in a deployment I already created?
+  - id: Deployments_Get
+    intent: Get a deployment's details
+    question: What applications are in a deployment and are there conflicts?
+  - id: Deployments_ExecuteCommand
+    intent: Start, continue or abort a deployment
+    question: How do I start a deployment that is still in staging?
+  - id: Deployments_GetStatus
+    intent: Check a deployment's execution status
+    question: Has my deployment finished, and did it succeed?
+  - id: Deployments_GetMissingDbMappings
+    intent: List extension databases needing mapping
+    question: Which extension databases are missing a mapping in a deployment?
+  phrasing_ops: 9
   slug: outsystems-deployments-api
 - baseURL: https://{tenant}.outsystems.dev/mcp
   baseurl_source: declared
   description: The /modules API from OutSystems — 4 operation(s) for /modules.
   name: OutSystems /modules API
+  phrasing_intents:
+  - id: Modules_List
+    intent: List modules in the infrastructure
+    question: Which modules exist in my OutSystems infrastructure?
+  - id: Modules_Get
+    intent: Get a module's details
+    question: What are the details of a specific module?
+  - id: ModuleVersions_List
+    intent: List a module's versions
+    question: What versions of a module have been published?
+  - id: ModuleVersion_Get
+    intent: Get details of one module version
+    question: What is inside a particular version of one of my OutSystems modules?
+  phrasing_ops: 4
   slug: outsystems-modules-api
 - baseURL: https://{tenant}.outsystems.dev/mcp
   baseurl_source: declared
   description: The /roles API from OutSystems — 3 operation(s) for /roles.
   name: OutSystems /roles API
+  phrasing_intents:
+  - id: Roles_List
+    intent: List all roles
+    question: Which roles are defined in my OutSystems environment?
+  - id: Roles_Create
+    intent: Create a role with permissions
+    question: How do I create a new role with specific environment permissions?
+  - id: Roles_Get
+    intent: Get a role's details
+    question: What permissions does a given role have?
+  - id: Roles_Update
+    intent: Update a role's permissions
+    question: How do I change the permissions on an existing role?
+  - id: Roles_Delete
+    intent: Delete a role
+    question: How do I delete a role?
+  - id: Roles_PermissionLevels
+    intent: List available permission levels
+    question: What permission levels can I assign to roles?
+  phrasing_ops: 6
   slug: outsystems-roles-api
 - baseURL: https://{tenant}.outsystems.dev/mcp
   baseurl_source: declared
   description: The /teams API from OutSystems — 6 operation(s) for /teams.
   name: OutSystems /teams API
+  phrasing_intents:
+  - id: Teams_List
+    intent: List teams
+    question: Which teams exist in our OutSystems tenant?
+  - id: Teams_Create
+    intent: Create a team
+    question: How do I create a new team?
+  - id: Teams_Get
+    intent: Get a team's details
+    question: What are the details of a specific team?
+  - id: Teams_Update
+    intent: Update a team
+    question: How do I rename or re-describe a team?
+  - id: Teams_Delete
+    intent: Delete a team
+    question: How do I delete a team?
+  - id: Teams_AddApplication
+    intent: Add an application to a team
+    question: How do I assign an application to a team?
+  - id: Teams_RemApplication
+    intent: Remove an application from a team
+    question: How do I take an application off a team?
+  - id: Teams_AddUser
+    intent: Add a user to a team
+    question: How do I add a user to a team with a role?
+  phrasing_ops: 9
   slug: outsystems-teams-api
 artifact_total: 202
 asyncapis:
@@ -1032,13 +1153,23 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/outsystems-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/outsystems/terms/outsystems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outsystems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outsystems/privacy/outsystems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outsystems-privacy-policy.yml
 created: '2026-08-02'
 description: OutSystems is an enterprise low-code and AI-assisted application development platform company, founded in 2001 and headquartered in Boston, Massachusetts with engineering in Lisbon, Portugal. Its two product lines are OutSystems 11 (O11), the self-managed/PaaS platform, and OutSystems Developer Cloud (ODC), the cloud-native successor. ODC publishes a documented set of public REST APIs covering user and access management, portfolio, asset repository, asset and environment configurations, build operations, deployments, dependency and impact analysis, code quality, native mobile builds, external library generation, and subscription/entitlement usage. All ODC REST APIs authenticate with OAuth 2.0 client-credentials via a per-tenant OIDC discovery document, use offset/limit pagination, and are rate limited per API domain. OutSystems also ships a remote MCP server (early alpha) that exposes app inspection, the Mentor OML editing session, publishing, deployments, external libraries
   and environments to AI coding agents.
 finops:
 - has_sources: true
   method: derived
-  name: Outsystems Finops
+  name: OutSystems Finops
   primary_unit: ''
   service_category: ''
   slug: outsystems-finops
@@ -1371,21 +1502,21 @@ modified: '2026-08-02'
 name: OutSystems
 nav: Providers
 network: true
-overview: 'OutSystems publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis Status API, Application Roles API, Assets API, and 40 more. Tagged areas include Company, Low-Code, Application Development, Platform-as-a-Service, and DevOps.
+overview: 'OutSystems publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Analysis Status API, Application Roles API, Assets API, and 40 more. Tagged areas include Company, Low-Code, Application Development, Platform-as-a-Service, and DevOps.
 
 
   The OutSystems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  OutSystems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
+  OutSystems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
-- name: Outsystems Plans Pricing
+- name: OutSystems Plans Pricing
   plan_count: 2
   slug: outsystems-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 12
-  name: Outsystems Rate Limits
+  name: OutSystems Rate Limits
   slug: outsystems-rate-limits
 rules:
 - authorship: generated
@@ -1401,28 +1532,45 @@ rules:
     warn: 1
   slug: outsystems-rules
 scopes:
-- name: Outsystems Scopes
+- name: OutSystems Scopes
   scope_count: 0
   slug: outsystems-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 75.7
+  composite: 73.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 69.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.57
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 44
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 69.3
     developer_ergonomics: 75.6
-    discoverability: 79.5
-    operational_transparency: 92.1
+    discoverability: 80.4
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1430,7 +1578,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 75.8
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1447,8 +1595,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1456,19 +1604,19 @@ score:
 screenshot: https://apis.io/screenshots/outsystems/outsystems-2026-08-17T124448.png
 security:
 - kind: authentication
-  name: Outsystems Authentication
+  name: OutSystems Authentication
   slug: outsystems-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Outsystems Domain Security
+  name: OutSystems Domain Security
   slug: outsystems-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Outsystems Vulnerability Disclosure
+  name: OutSystems Vulnerability Disclosure
   slug: outsystems-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Outsystems Trust Center
+  name: OutSystems Trust Center
   slug: outsystems-trust-center
   summary_line: ISO 27001, ISO 27017, ISO 27018, FedRAMP, GDPR
 skill_count: 6

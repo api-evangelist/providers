@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Paladinfi Com Agentic Access
+  name: paladinfi-com Agentic Access
   operation_count: 3
   slug: paladinfi-com-agentic-access
   summary_line: 3 operations · 2 acting
@@ -145,6 +149,26 @@ common:
   title: ''
   type: Support
   url: https://paladinfi.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/paladinfi-com/terms/paladinfi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paladinfi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paladinfi-com/privacy/paladinfi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paladinfi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paladinfi-com/eligibility/paladinfi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paladinfi-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/paladinfi-com/data-license/paladinfi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paladinfi-com-data-license.yml
 created: '2026-10-30'
 description: PaladinFi provides DeFi infrastructure for AI agents on Base, offering multi-aggregator swap routing with a flat 10 bps fee and a fail-closed risk gate that integrates OFAC, GoPlus, Etherscan and anomaly heuristics. The platform is MCP-native, supporting ElizaOS and Coinbase AgentKit plugins, and aims to guard users' positions with verifiable trust verdicts. It also offers a trust-check service, a swap demo, and open-source tools for developers, with documentation, blog, and community resources.
 image: https://paladinfi.com/favicon.svg
@@ -171,14 +195,14 @@ modified: '2026-10-30'
 name: paladinfi-com
 nav: Providers
 network: true
-overview: 'paladinfi-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API and Trust Check API. Tagged areas include Company, DeFi, Artificial Intelligence, Infrastructure, and Finance.
+overview: 'paladinfi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Health API and Trust Check API. Tagged areas include Company, DeFi, Artificial Intelligence, Infrastructure, and Finance.
 
 
   The paladinfi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  paladinfi-com''s developer surface includes engineering blog, documentation, getting-started guide, support, and 15 more developer resources.'
-random_paper: 4
+  paladinfi-com''s developer surface includes engineering blog, documentation, getting-started guide, support, and 19 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -194,29 +218,46 @@ rules:
   slug: paladinfi-com-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 21.4
+    contract_quality: 63.9
+    developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.6
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,17 +272,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/paladinfi-com/paladinfi-com-2026-11-03T140858.png
 security:
 - kind: domain-security
-  name: Paladinfi Com Domain Security
+  name: paladinfi-com Domain Security
   slug: paladinfi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: paladinfi-com

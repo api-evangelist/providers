@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for programmatically managing campaigns, affiliates, referrals, commissions, payouts, and webhooks within a Rewardful account.
@@ -228,6 +232,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/rewardful-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/rewardful/terms/rewardful-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rewardful-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rewardful/privacy/rewardful-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rewardful-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rewardful/compliance/rewardful-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rewardful-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rewardful/eligibility/rewardful-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rewardful-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rewardful/ai-preferences/rewardful-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rewardful-ai-preferences.yml
 created: '2026-06-13'
 description: Rewardful is affiliate and referral management software for SaaS, connecting to Stripe or Paddle to track referrals and commissions automatically — adjusting for upgrades, downgrades, cancellations and refunds — and paying affiliates in bulk through PayPal or Wise. Its v1 REST API exposes campaigns, affiliates, affiliate links, affiliate coupons, referrals, commissions and payouts over HTTP Basic auth, alongside 33 signed webhook event types and a browser tracking script with a client-side JavaScript conversion API. A Stripe Premier Partner used by 3,000+ SaaS, tech and AI teams.
 finops:
@@ -259,7 +288,7 @@ overview: 'Rewardful is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Rewardful catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Rewardful''s developer surface includes documentation, engineering blog, pricing, getting-started guide, support, signup flow, changelog, and 32 more developer resources.'
+  Rewardful''s developer surface includes documentation, engineering blog, pricing, getting-started guide, support, signup flow, changelog, and 37 more developer resources.'
 plans:
 - name: Rewardful Plans Pricing
   plan_count: 7
@@ -267,16 +296,27 @@ plans:
 - name: Rewardful Price Estimates
   plan_count: 0
   slug: rewardful-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Rewardful Rate Limits
   slug: rewardful-rate-limits
 score:
   band: exemplar
-  composite: 68.2
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 65.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.68
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 75.5
     catalog_earned_first_party: 20.0
     catalog_gap: 39.5
@@ -284,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 53.2
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 68.2
+    operational_transparency: 64.3
+  previous_composite: 66.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -306,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

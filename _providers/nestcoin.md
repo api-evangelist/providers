@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 38
+- acting_count: 41
   human_in_the_loop: 0
   name: Nestcoin Agentic Access
-  operation_count: 96
+  operation_count: 104
   slug: nestcoin-agentic-access
-  summary_line: 96 operations · 38 acting
+  summary_line: 104 operations · 41 acting
 api_count: 1
 apis:
 - baseURL: https://external.dev.onboardpay.co
@@ -240,6 +244,11 @@ collections:
   slug: open-nestcoin-users-users-api
 common:
 - group: other
+  href: https://artifacts.apis.io/nestcoin/capabilities/nestcoin-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nestcoin-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/nestcoin/overlays/nestcoin-external-gateway-overlay.yaml
   title: ''
   type: Overlay
@@ -348,6 +357,21 @@ common:
   title: ''
   type: Website
   url: https://nestcoin.com/
+- group: commercial
+  href: https://artifacts.apis.io/nestcoin/terms/nestcoin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nestcoin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nestcoin/privacy/nestcoin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nestcoin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nestcoin/eligibility/nestcoin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nestcoin-eligibility.yml
 created: '2026-07-17'
 description: Nestcoin is an African fintech company building Onboard, a digital-money platform and crypto exchange for on/off-ramping between fiat and crypto. Its developer product, Onboard Connect, is the SDK & API integration layer over Onboard Exchange, giving Web2 and Web3 builders access to a ready-made peer-to-peer marketplace, liquidity, offers/pricing, orders, beneficiaries, and payout accounts. The public Onboard External API Gateway (OpenAPI 3.0.3, v3.0.2) exposes 96 operations across users/auth, offers, orders, accounts, and webhooks, secured with API keys, session tokens, and HMAC-SHA256 request signing. Nestcoin is backed by Coinbase Ventures, Base Ecosystem, HashKey Capital, Hashed Emergent, Distributed Global, Electric Capital, and others.
 image: https://nestcoin.com/favicon.ico
@@ -356,14 +380,14 @@ modified: '2026-09-16'
 name: Nestcoin
 nav: Providers
 network: true
-overview: 'Nestcoin publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth OAUTH API, Auth Userauth API, Exchange External API, and 20 more. Tagged areas include Company, Fintech, Cryptocurrency, Exchange, and On-Off Ramp.
+overview: 'Nestcoin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Auth OAUTH API, Auth Userauth API, Exchange External API, and 20 more. Tagged areas include Company, Fintech, Cryptocurrency, Exchange, and On-Off Ramp.
 
 
   The Nestcoin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nestcoin''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, signup flow, authentication, and 17 more developer resources.'
-random_paper: 3
+  Nestcoin''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, signup flow, authentication, and 21 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -379,9 +403,26 @@ rules:
   slug: nestcoin-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.94
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -389,18 +430,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 57.0
+    contract_quality: 59.4
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 40.1
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,9 +457,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

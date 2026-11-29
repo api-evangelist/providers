@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,36 +65,91 @@ apis:
   baseurl_source: declared
   description: Half-hourly smart-meter consumption readings.
   name: Octopus Energy Consumption API
+  phrasing_intents:
+  - id: listElectricityConsumption
+    intent: List half-hourly electricity consumption
+    question: How much electricity did my smart meter use each half-hour?
+  - id: listGasConsumption
+    intent: List half-hourly gas consumption
+    question: How much gas did my smart meter use each half-hour?
+  phrasing_ops: 2
   slug: octopus-energy-consumption-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Electricity meter points (MPAN) and registered meters.
   name: Octopus Energy ElectricityMeterPoints API
+  phrasing_intents:
+  - id: getElectricityMeterPoint
+    intent: Get an electricity meter point
+    question: Which GSP region is a given electricity meter point in?
+  phrasing_ops: 1
   slug: octopus-energy-electricitymeterpoints-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Electricity tariff unit rates and standing charges.
   name: Octopus Energy ElectricityTariffs API
+  phrasing_intents:
+  - id: listElectricityStandardUnitRates
+    intent: List half-hourly electricity unit rates
+    question: What is the half-hourly unit rate for a tariff like Agile Octopus?
+  - id: listElectricityStandingCharges
+    intent: List electricity standing charges
+    question: What standing charge does a tariff have?
+  - id: listElectricityDayUnitRates
+    intent: List daytime electricity unit rates
+    question: What is the daytime unit rate for a tariff?
+  - id: listElectricityNightUnitRates
+    intent: List nighttime electricity unit rates
+    question: What is the nighttime unit rate for a tariff?
+  phrasing_ops: 4
   slug: octopus-energy-electricitytariffs-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Gas meter points (MPRN) and registered meters.
   name: Octopus Energy GasMeterPoints API
+  phrasing_intents:
+  - id: getGasMeterPoint
+    intent: Get a gas meter point
+    question: What is the gas meter point reference number for my gas meter?
+  phrasing_ops: 1
   slug: octopus-energy-gasmeterpoints-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Gas tariff unit rates and standing charges.
   name: Octopus Energy GasTariffs API
+  phrasing_intents:
+  - id: listGasStandardUnitRates
+    intent: List gas standard unit rates
+    question: What does a gas tariff charge per kWh?
+  - id: listGasStandingCharges
+    intent: List gas standing charges
+    question: What is the daily standing charge on a gas tariff?
+  phrasing_ops: 2
   slug: octopus-energy-gastariffs-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: UK industry references such as grid supply points.
   name: Octopus Energy Industry API
+  phrasing_intents:
+  - id: listGridSupplyPoints
+    intent: Find grid supply points for a postcode
+    question: Which grid supply point does a UK postcode resolve to?
+  phrasing_ops: 1
   slug: octopus-energy-industry-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: Octopus Energy product catalog and tariff lookups.
   name: Octopus Energy Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List energy products
+    question: Which Octopus Energy products are available right now?
+  - id: getProduct
+    intent: Get an energy product and its tariffs
+    question: What tariffs does a specific product include?
+  phrasing_ops: 2
   slug: octopus-energy-products-api
 artifact_total: 51
 collections:
@@ -331,6 +390,11 @@ common:
   title: ''
   type: FinOps
   url: finops/octopus-energy-finops.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/privacy/octopus-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octopus-energy-privacy-policy.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Octopus Energy is a UK-founded retail energy supplier and the parent of Kraken Technologies, the AI-powered energy operating system that runs both Octopus and many of the world's largest utilities. Octopus operates a free, open REST API at api.octopus.energy/v1/ that exposes the full UK product catalog, electricity and gas tariff pricing (including the half-hourly wholesale-linked Agile Octopus and Tracker tariffs), meter-point details, half-hourly smart-meter consumption, and industry grid supply points. The Kraken developer portal at developer.octopus.energy adds a second REST surface generated from an OpenAPI spec plus a GraphQL API at /v1/graphql/ with API Collections grouping partner-facing queries and mutations for accounts, ledgers, billing, smart meters, EV charging, heat pumps, batteries, and Intelligent Octopus dispatch. Through Kraken Technologies the same platform powers 90M+ customer accounts at EDF, E.ON, Origin Energy, Tokyo Gas, Plentitude, National Grid, Severn
   Trent, and other utilities in 30 countries — making Octopus one of the most consequential open and programmable surfaces in retail energy.
@@ -393,18 +457,18 @@ modified: '2026-09-16'
 name: Octopus Energy
 nav: Providers
 network: true
-overview: 'Octopus Energy publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consumption API, ElectricityMeterPoints API, ElectricityTariffs API, and 6 more. Tagged areas include Energy, Electricity, Gas, Renewable Energy, and Smart Meter.
+overview: 'Octopus Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Consumption API, ElectricityMeterPoints API, ElectricityTariffs API, and 6 more. Tagged areas include Energy, Electricity, Gas, Renewable Energy, and Smart Meter.
 
 
   The Octopus Energy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Octopus Energy''s developer surface includes authentication, developer portal, documentation, changelog, signup flow, support, engineering blog, and 44 more developer resources.'
+  Octopus Energy''s developer surface includes authentication, developer portal, documentation, changelog, signup flow, support, engineering blog, and 45 more developer resources.'
 plans:
 - name: Octopus Energy Plans Pricing
   plan_count: 2
   slug: octopus-energy-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Octopus Energy Rate Limits
@@ -435,9 +499,20 @@ rules:
   slug: octopus-energy-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 13.2
+      score: 22.1
+      weight: 0.15
+    base: 44.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.5
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
@@ -445,12 +520,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 61.3
+    contract_quality: 66.8
     developer_ergonomics: 48.8
     discoverability: 58.9
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -459,7 +534,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 44.9
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -473,8 +548,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

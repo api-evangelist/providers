@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public v2 REST API for brand systems, token exports, and related resources.
@@ -158,6 +162,31 @@ common:
   title: ''
   type: Support
   url: https://brandpilot.dev/contact
+- group: commercial
+  href: https://artifacts.apis.io/brandpilot-dev/terms/brandpilot-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brandpilot-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brandpilot-dev/privacy/brandpilot-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brandpilot-dev-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/brandpilot-dev/deprecation/brandpilot-dev-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/brandpilot-dev-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brandpilot-dev/eligibility/brandpilot-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brandpilot-dev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/brandpilot-dev/data-license/brandpilot-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brandpilot-dev-data-license.yml
 coverage:
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable spec discovery.
   evidence:
@@ -188,12 +217,12 @@ overview: 'BrandPilot is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The BrandPilot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BrandPilot''s developer surface includes changelog, authentication, documentation, pricing, getting-started guide, support, and 17 more developer resources.'
+  BrandPilot''s developer surface includes changelog, authentication, documentation, pricing, getting-started guide, support, and 22 more developer resources.'
 plans:
-- name: Brandpilot Dev Plans Pricing
+- name: BrandPilot Plans Pricing
   plan_count: 3
   slug: brandpilot-dev-plans-pricing
-random_paper: 19
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -208,22 +237,41 @@ rules:
     warn: 1
   slug: brandpilot-dev-rules
 score:
-  band: thin
-  composite: 33.0
+  band: developing
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 40.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.31
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 55.2
     catalog_earned_first_party: 12.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 25.4
-    developer_ergonomics: 25.0
+    contract_quality: 25.9
+    developer_ergonomics: 38.1
     discoverability: 48.2
-    operational_transparency: 19.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.3
   provenance:
     conformance: derived
     contracts:
@@ -237,20 +285,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Brandpilot Dev Authentication
+  name: BrandPilot Authentication
   slug: brandpilot-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Brandpilot Dev Domain Security
+  name: BrandPilot Domain Security
   slug: brandpilot-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brandpilot-dev

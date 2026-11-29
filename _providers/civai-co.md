@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 1
-  name: Civai Co Agentic Access
+  name: civai-co Agentic Access
   operation_count: 250
   slug: civai-co-agentic-access
   summary_line: 250 operations · 160 acting · 1 human-in-the-loop
@@ -180,8 +184,13 @@ apis:
   description: The user-settings API from civai-co — 2 operation(s) for user-settings.
   name: civai-co User Settings API
   slug: civai-co-user-settings-api
-artifact_total: 41
+artifact_total: 77
 common:
+- group: agent
+  href: https://artifacts.apis.io/civai-co/mcp/civai-co-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/civai-co-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/civai-co/agentic-access/civai-co-agentic-access.yml
   title: ''
@@ -257,28 +266,141 @@ common:
   title: ''
   type: Documentation
   url: https://civai.co/about-us
+- group: other
+  href: https://artifacts.apis.io/civai-co/privacy/civai-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/civai-co-privacy-policy.yml
 created: '2026-10-29'
 description: CIVAI is an AI-driven technology company delivering innovative solutions across multiple industries, including finance, healthcare, and productivity tools. Leveraging advanced artificial intelligence, CIVAI provides platforms such as Nova, BrowserGPT, Lagos Flood Map, and Cursor Agent Tools to help users make data-driven decisions, automate workflows, and mitigate risks. Their mission is to empower businesses and individuals worldwide to stay ahead in a rapidly evolving digital landscape.
 image: https://civai.co/civai-full-logo.png
 json_schemas:
+- name: AccountCreate
+  property_count: 4
+  slug: civai-co-account-create
+- name: AccountResponse
+  property_count: 7
+  slug: civai-co-account-response
+- name: AccountUpdate
+  property_count: 3
+  slug: civai-co-account-update
 - name: AdPlanCreate
   property_count: 15
   slug: civai-co-ad-plan-create
 - name: AdPlanUpdate
   property_count: 14
   slug: civai-co-ad-plan-update
+- name: AssetFromDriveRequest
+  property_count: 3
+  slug: civai-co-asset-from-drive-request
+- name: Body_publisher_document_upload_api_publisher_projects__project_id__assets_documents__asset_id__upload_put
+  property_count: 1
+  slug: civai-co-body-publisher-document-upload-api-publisher-projects-project-id-assets-documents-asset-id-upload-put
+- name: Body_publisher_upload_drive_api_publisher_projects__project_id__research_drive_upload_post
+  property_count: 1
+  slug: civai-co-body-publisher-upload-drive-api-publisher-projects-project-id-research-drive-upload-post
+- name: Body_publisher_upload_image_api_publisher_projects__project_id__assets_images_upload_post
+  property_count: 3
+  slug: civai-co-body-publisher-upload-image-api-publisher-projects-project-id-assets-images-upload-post
+- name: Body_publisher_upload_image_legacy_api_publisher_assets_images_upload_post
+  property_count: 3
+  slug: civai-co-body-publisher-upload-image-legacy-api-publisher-assets-images-upload-post
+- name: Body_publisher_upload_video_legacy_api_publisher_assets_videos_upload_post
+  property_count: 3
+  slug: civai-co-body-publisher-upload-video-legacy-api-publisher-assets-videos-upload-post
+- name: Body_upload_document_api_projects__project_id__assets_documents_upload_post
+  property_count: 3
+  slug: civai-co-body-upload-document-api-projects-project-id-assets-documents-upload-post
+- name: Body_upload_document_source_api_projects__project_id__assets_documents__asset_id__upload_put
+  property_count: 1
+  slug: civai-co-body-upload-document-source-api-projects-project-id-assets-documents-asset-id-upload-put
+- name: Body_upload_project_drive_file_api_projects__project_id__research_drive_upload_post
+  property_count: 1
+  slug: civai-co-body-upload-project-drive-file-api-projects-project-id-research-drive-upload-post
 - name: CreateRowRequest
   property_count: 16
   slug: civai-co-create-row-request
+- name: DeductRequest
+  property_count: 3
+  slug: civai-co-deduct-request
+- name: DriveTextPutBody
+  property_count: 1
+  slug: civai-co-drive-text-put-body
+- name: ExportDocumentBody
+  property_count: 1
+  slug: civai-co-export-document-body
 - name: GenerateImageRequest
   property_count: 20
   slug: civai-co-generate-image-request
+- name: GenerateResearchRequest
+  property_count: 3
+  slug: civai-co-generate-research-request
+- name: GenerateRowAssetRequest
+  property_count: 5
+  slug: civai-co-generate-row-asset-request
+- name: ImportWebpageRequest
+  property_count: 3
+  slug: civai-co-import-webpage-request
+- name: InviteRequest
+  property_count: 3
+  slug: civai-co-invite-request
+- name: LayerizeDocumentBody
+  property_count: 1
+  slug: civai-co-layerize-document-body
+- name: NovaApiKeyRequest
+  property_count: 1
+  slug: civai-co-nova-api-key-request
+- name: NovaGenerateRequest
+  property_count: 9
+  slug: civai-co-nova-generate-request
 - name: PatchRowRequest
   property_count: 18
   slug: civai-co-patch-row-request
 - name: ProjectCreate
   property_count: 11
   slug: civai-co-project-create
+- name: PublishRequest
+  property_count: 9
+  slug: civai-co-publish-request
+- name: PublisherUpdateAssetBody
+  property_count: 3
+  slug: civai-co-publisher-update-asset-body
+- name: RegenerateRowAssetRequest
+  property_count: 5
+  slug: civai-co-regenerate-row-asset-request
+- name: SendOTPRequest
+  property_count: 1
+  slug: civai-co-send-otprequest
+- name: StartDocumentImportBody
+  property_count: 2
+  slug: civai-co-start-document-import-body
+- name: TeamMateResponse
+  property_count: 9
+  slug: civai-co-team-mate-response
+- name: TopUpRequest
+  property_count: 3
+  slug: civai-co-top-up-request
+- name: UpdateActionTypeRequest
+  property_count: 1
+  slug: civai-co-update-action-type-request
+- name: UpdateMateAccountsRequest
+  property_count: 1
+  slug: civai-co-update-mate-accounts-request
+- name: UpdatePermissionsRequest
+  property_count: 1
+  slug: civai-co-update-permissions-request
+- name: UpdateProjectsRequest
+  property_count: 2
+  slug: civai-co-update-projects-request
+- name: UpdatePublishingStatusRequest
+  property_count: 2
+  slug: civai-co-update-publishing-status-request
+- name: UpdateTeamAccountsRequest
+  property_count: 1
+  slug: civai-co-update-team-accounts-request
+- name: VerifyOTPRequest
+  property_count: 2
+  slug: civai-co-verify-otprequest
 jsonld:
 - class_count: 83
   name: Civai Co Context
@@ -289,21 +411,21 @@ modified: '2026-10-29'
 name: civai-co
 nav: Providers
 network: true
-overview: 'civai-co publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activity API, Admin Growth API, and 23 more. Tagged areas include Company, Artificial Intelligence, Technology, Platform, and Africa.
+overview: 'civai-co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Accounts API, Activity API, Admin Growth API, and 23 more. Tagged areas include Company, Artificial Intelligence, Technology, Platform, and Africa.
 
 
   The civai-co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  civai-co''s developer surface includes engineering blog, support, documentation, and 13 more developer resources.'
+  civai-co''s developer surface includes engineering blog, support, documentation, and 15 more developer resources.'
 plans:
-- name: Civai Co Plans Pricing
+- name: civai-co Plans Pricing
   plan_count: 0
   slug: civai-co-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Civai Co Rate Limits
+  name: civai-co Rate Limits
   slug: civai-co-rate-limits
 rules:
 - authorship: generated
@@ -319,27 +441,44 @@ rules:
     warn: 2
   slug: civai-co-rules
 scopes:
-- name: Civai Co Scopes
+- name: civai-co Scopes
   scope_count: 0
   slug: civai-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.9
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 31.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.46
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 53.6
-    developer_ergonomics: 14.8
-    discoverability: 66.1
+    contract_quality: 60.3
+    developer_ergonomics: 23.1
+    discoverability: 68.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -352,7 +491,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.9
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,16 +500,16 @@ score:
       derived: 1
       marker_coverage: 3.8
       total: 26
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -378,11 +517,11 @@ score:
 screenshot: https://apis.io/screenshots/civai-co/civai-co-2026-11-03T124240.png
 security:
 - kind: authentication
-  name: Civai Co Authentication
+  name: civai-co Authentication
   slug: civai-co-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Civai Co Domain Security
+  name: civai-co Domain Security
   slug: civai-co-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

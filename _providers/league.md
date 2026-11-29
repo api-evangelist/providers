@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The League platform API, served from the Kong-fronted gateway at api.league.com. Unauthenticated requests return an RFC-shaped JSON:API error document (content-type application/vnd.api+json) and carry
@@ -134,6 +138,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/league-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/league/terms/league-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/league-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/league/privacy/league-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/league-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/league/eligibility/league-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/league-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/league/ai-preferences/league-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/league-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/league/data-license/league-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/league-data-license.yml
 created: '2026-08-25'
 description: 'League is a Toronto-founded (2014) healthcare platform company whose Health OS powers consumer healthcare experiences for payers, providers, consumer health brands and employers, and which now positions itself as a healthcare-grade agentic experience platform shipping pre-built AI Agent Teams for benefits navigation, care navigation and health coaching. Its data platform is built on the HL7 FHIR standard, using FHIR resources such as QuestionnaireResponse and CarePlan to model both integrated healthcare data and member-generated data across a longitudinal health record. League runs a Developer Program that gives contracted customers SDKs, a server-driven UI framework, back-end extensions and data integrations for embedding League into existing applications. The platform API is served from a live Kong-fronted gateway at api.league.com that answers with the JSON:API media type, but neither the API reference nor any machine-readable contract is published publicly: the documentation
   portal sits behind an Auth0 login and developer access is granted through a contact-sales form.'
@@ -146,7 +175,7 @@ network: true
 overview: 'League is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Digital Health, and Health Benefits.
 
 
-  League''s developer surface includes signup flow, support, engineering blog, changelog, and 15 more developer resources.'
+  League''s developer surface includes signup flow, support, engineering blog, changelog, and 20 more developer resources.'
 plans:
 - name: League Plans Pricing
   plan_count: 0
@@ -158,9 +187,20 @@ rate_limits:
   slug: league-rate-limits
 score:
   band: thin
-  composite: 32.9
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    base: 32.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.99
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -168,12 +208,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -181,7 +221,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.9
+  previous_composite: 33.0
   provenance:
     conformance: first-party
   regulatory:
@@ -189,9 +229,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

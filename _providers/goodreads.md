@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -111,6 +115,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/goodreads-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/goodreads/terms/goodreads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goodreads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goodreads/privacy/goodreads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goodreads-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goodreads/eligibility/goodreads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goodreads-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goodreads/ai-preferences/goodreads-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goodreads-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/goodreads/data-license/goodreads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goodreads-data-license.yml
 created: '2026-07-17'
 description: Goodreads is the world's largest site for readers and book recommendations, where members catalog and shelve books, rate and review them, track their reading progress, join reader groups, and receive personalized recommendations. Owned by Amazon since 2013, it originated as a portfolio company of True Ventures. Goodreads formerly operated a public developer API (XML over HTTP, authenticated with a developer key and OAuth 1.0a) that powered many third-party reading apps, but on 2020-12-08 it stopped issuing new developer keys and began retiring the program; there is no current public API. Goodreads still exposes a live OpenID Connect discovery document for account sign-in. This profile is enriched by the API Evangelist pipeline.
 image: https://s.gr-assets.com/assets/icons/goodreads_icon_100x100-4a7d81b31d932cfc0be621ee15a14e70.png
@@ -122,13 +151,24 @@ network: true
 overview: 'Goodreads is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Books, Reading, and Social Network.
 
 
-  Goodreads'' developer surface includes API reference, documentation, support, engineering blog, signup flow, authentication, and 10 more developer resources.'
+  Goodreads'' developer surface includes API reference, documentation, support, engineering blog, signup flow, authentication, and 15 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 24.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.83
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -136,13 +176,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 55.4
-    operational_transparency: 7.9
-  previous_composite: 24.1
+    operational_transparency: 7.1
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -150,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Flare Therapeutics website at www.flaretx.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -160,6 +164,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/flare-therapeutics/terms/flare-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flare-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flare-therapeutics/privacy/flare-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flare-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flare-therapeutics/eligibility/flare-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flare-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flare-therapeutics/ai-preferences/flare-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flare-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flare-therapeutics/data-license/flare-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flare-therapeutics-data-license.yml
 created: '2026-08-12'
 description: Flare Therapeutics is a clinical-stage biotechnology company headquartered at 400 Technology Square, Cambridge, Massachusetts, developing small-molecule precision medicines against transcription factors — a target class long considered undruggable. Its platform combines a "switch site" hypothesis with cell-based ligand discovery and chemoproteomics to find binding pockets on transcription factors that control cancer cell states. The company launched publicly in May 2021 with an $82 million Series A led by Third Rock Ventures, and closed an $85 million insider-led Series C on 30 June 2026 led by Third Rock Ventures and Nextech Invest with Pfizer Ventures, Boxer Capital, GordonMD Global Investments, Invus, Casdin Capital, Eli Lilly, Novartis, Agent Capital and Eventide Asset Management participating, appointing Anna Protopapas as Chief Executive Officer at the same time. Its clinical-stage lead FX-909 is a PPARG inverse agonist in advanced urothelial cancer; FX-111 is an androgen-receptor-directed
   program in prostate cancer that received FDA IND clearance ahead of a clinical start in the third quarter of 2026. Flare also runs a discovery collaboration with Roche on undrugged transcription factor targets in oncology. Flare Therapeutics operates no developer program and publishes no product API, developer portal or API documentation. The only machine-readable surface reachable without credentials is the WordPress REST content API behind www.flaretx.com, catalogued here.
@@ -172,35 +201,46 @@ network: true
 overview: 'Flare Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Oncology, and Precision Medicine.
 
 
-  Flare Therapeutics'' developer surface includes product news, authentication, and 23 more developer resources.'
+  Flare Therapeutics'' developer surface includes product news, authentication, and 28 more developer resources.'
 plans:
 - name: Flare Therapeutics Plans Pricing
   plan_count: 0
   slug: flare-therapeutics-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Flare Therapeutics Rate Limits
   slug: flare-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 18.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.2
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 65.2
-    operational_transparency: 2.6
-  previous_composite: 17.4
+    developer_ergonomics: 23.2
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 19.2
   provenance:
     conformance: derived
     skills: derived
@@ -209,9 +249,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,10 +282,10 @@ tags:
 - Pharmaceuticals
 - Oncology
 - Precision Medicine
-- transcription-factors
+- Transcription Factors
 - Drug Discovery
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://www.flaretx.com/
 ---

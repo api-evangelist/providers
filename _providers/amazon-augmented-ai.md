@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
-  name: Amazon Augmented Ai Agentic Access
+  name: Amazon Augmented AI Agentic Access
   operation_count: 5
   slug: amazon-augmented-ai-agentic-access
   summary_line: 5 operations · 3 acting · 1 human-in-the-loop
@@ -52,12 +57,124 @@ apis:
   description: Operations for creating and managing human review loops
   name: Amazon Augmented AI Human Loops API
   slug: amazon-augmented-ai-human-loops-api
-artifact_total: 72
+artifact_total: 75
 collections:
 - collection_type: open
   name: Amazon Augmented AI (A2I) Human Loops API
   slug: open-amazon-augmented-ai-human-loops-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon-augmented-ai/rate-limits/amazon-augmented-ai-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-augmented-ai-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/rules/amazon-augmented-ai-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-augmented-ai-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/rules/amazon-augmented-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-augmented-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/rules/amazon-augmented-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-augmented-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/json-ld/amazon-augmented-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-augmented-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/vocabulary/amazon-augmented-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-augmented-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/data-model/amazon-augmented-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-augmented-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-augmented-ai/conventions/amazon-augmented-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-augmented-ai-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: other
+  href: https://artifacts.apis.io/amazon-augmented-ai/hosts/amazon-augmented-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-augmented-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-augmented-ai/vendors/amazon-augmented-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-augmented-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-augmented-ai/packages/amazon-augmented-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-augmented-ai-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-augmented-ai/security/amazon-augmented-ai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-augmented-ai-trust-center.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -76,6 +193,18 @@ common:
   title: ''
   type: Website
   url: https://aws.amazon.com/augmented-ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://aws.amazon.com/augmented-ai/faqs/
 - group: agent
   href: https://artifacts.apis.io/amazon-augmented-ai/mcp/amazon-augmented-ai-mcp.yml
   title: ''
@@ -267,18 +396,22 @@ modified: '2026-09-16'
 name: Amazon Augmented AI
 nav: Providers
 network: true
-overview: 'Amazon Augmented AI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Human Loops API. Tagged areas include Amazon Augmented AI, Human-in-the-Loop, Machine Learning, AI Review, and Amazon Web Services.
+overview: 'Amazon Augmented AI is listed with 1 API on the [APIs.io](https://apis.io/) network: Human Loops API. Tagged areas include Amazon Augmented AI, Human-in-the-loop, Machine Learning, AI Review, and Amazon Web Services.
 
 
-  The Amazon Augmented AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Augmented AI catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Augmented AI''s developer surface includes pricing, authentication, and 11 more developer resources.'
+  Amazon Augmented AI''s developer surface includes support, signup flow, sandbox, getting-started guide, documentation, pricing, API reference, and 34 more developer resources.'
 plans:
-- name: Amazon Augmented Ai Plans Pricing
+- name: Amazon Augmented AI Plans Pricing
   plan_count: 0
   slug: amazon-augmented-ai-plans-pricing
 random_paper: 20
+rate_limits:
+- limit_count: 4
+  name: Amazon Augmented AI Rate Limits
+  slug: amazon-augmented-ai-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 4
@@ -292,6 +425,18 @@ rules:
     warn: 3
   slug: amazon-augmented-ai-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Amazon Augmented AI API Rules
+  rule_count: 57
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-augmented-ai-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -304,41 +449,58 @@ rules:
     warn: 11
   slug: amazon-augmented-ai-spectral-rules
 score:
-  band: thin
-  composite: 32.5
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.64
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 60.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    artifact_dirs: 33
+    catalog_earned: 72.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 65.5
-    developer_ergonomics: 11.9
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 32.6
+    contract_quality: 77.4
+    developer_ergonomics: 59.5
+    discoverability: 75.0
+    operational_transparency: 64.3
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,21 +508,25 @@ score:
 screenshot: https://apis.io/screenshots/amazon-augmented-ai/amazon-augmented-ai-2026-07-25T195931.png
 security:
 - kind: authentication
-  name: Amazon Augmented Ai Authentication
+  name: Amazon Augmented AI Authentication
   slug: amazon-augmented-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Augmented Ai Domain Security
+  name: Amazon Augmented AI Domain Security
   slug: amazon-augmented-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Augmented Ai Vulnerability Disclosure
+  name: Amazon Augmented AI Vulnerability Disclosure
   slug: amazon-augmented-ai-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Augmented AI Trust Center
+  slug: amazon-augmented-ai-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-augmented-ai
 tags:
 - Amazon Augmented AI
-- Human-in-the-Loop
+- Human-in-the-loop
 - Machine Learning
 - AI Review
 - Amazon Web Services

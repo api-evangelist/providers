@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.5
-  scored_at: '2026-11-06'
+  score: 10.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: BASIL — "The FuSa Spice" — is ELISA's own software quality management tool. It decomposes a software component specification into snippets, maps work items (software requirements, test specifications,
@@ -214,7 +218,7 @@ description: 'ELISA (Enabling Linux in Safety Applications) is a Linux Foundatio
 finops:
 - has_sources: true
   method: probed
-  name: Elisa Finops
+  name: ELISA Finops
   primary_unit: ''
   service_category: API
   slug: elisa-finops
@@ -225,38 +229,55 @@ modified: '2026-09-16'
 name: ELISA
 nav: Providers
 network: true
-overview: 'ELISA publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Embedded, Linux, Linux Foundation, Safety, and Functional Safety.
+overview: 'ELISA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Embedded, Linux, Linux Foundation, Safety, and Functional Safety.
 
 
   ELISA''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 29 more developer resources.'
 plans:
-- name: Elisa Plans Pricing
+- name: ELISA Plans Pricing
   plan_count: 3
   slug: elisa-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Elisa Rate Limits
+  name: ELISA Rate Limits
   slug: elisa-rate-limits
 score:
   band: thin
-  composite: 35.3
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 58.9
     discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 36.3
+    operational_transparency: 19.0
+  previous_composite: 32.4
   provenance:
     conformance: derived
     mcp: derived
@@ -266,9 +287,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -276,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/elisa/elisa-2026-06-20T180611.png
 security:
 - kind: authentication
-  name: Elisa Authentication
+  name: ELISA Authentication
   slug: elisa-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Elisa Domain Security
+  name: ELISA Domain Security
   slug: elisa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

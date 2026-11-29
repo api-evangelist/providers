@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Puzaricloud In Agentic Access
+  name: puzaricloud-in Agentic Access
   operation_count: 68
   slug: puzaricloud-in-agentic-access
   summary_line: 68 operations · 36 acting
@@ -72,7 +76,7 @@ apis:
 - description: The servers API from puzaricloud-in — 3 operation(s) for servers.
   name: puzaricloud-in Servers API
   slug: puzaricloud-in-servers-api
-artifact_total: 24
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/puzaricloud-in/agentic-access/puzaricloud-in-agentic-access.yml
@@ -220,6 +224,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://puzaricloud.in/privacy
+- group: commercial
+  href: https://artifacts.apis.io/puzaricloud-in/terms/puzaricloud-in-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/puzaricloud-in-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/puzaricloud-in/privacy/puzaricloud-in-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/puzaricloud-in-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/puzaricloud-in/data-license/puzaricloud-in-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/puzaricloud-in-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -233,6 +252,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: PuzariCloud makes Vigil, a monitoring service for websites, APIs, cron jobs and servers, with status pages and flat pricing. Run by one founder in India. Vigil provides uptime, API and cron monitoring with alerts via Slack, Telegram, Discord or email, unlimited seats starting at $19 (₹1,499).
+finops:
+- has_sources: true
+  method: derived
+  name: puzaricloud-in Finops
+  primary_unit: ''
+  service_category: ''
+  slug: puzaricloud-in-finops
+  template: true
 image: https://puzaricloud.in/static/icon-512.png
 json_schemas:
 - name: AgentReport
@@ -241,9 +268,18 @@ json_schemas:
 - name: CheckOut
   property_count: 15
   slug: puzaricloud-in-check-out
+- name: ClientIn
+  property_count: 3
+  slug: puzaricloud-in-client-in
+- name: ClientPatch
+  property_count: 3
+  slug: puzaricloud-in-client-patch
 - name: IncidentOut
   property_count: 10
   slug: puzaricloud-in-incident-out
+- name: LoginLinkIn
+  property_count: 1
+  slug: puzaricloud-in-login-link-in
 - name: MonitorIn
   property_count: 37
   slug: puzaricloud-in-monitor-in
@@ -267,21 +303,21 @@ modified: '2026-10-30'
 name: puzaricloud-in
 nav: Providers
 network: true
-overview: 'puzaricloud-in publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Config API, Heartbeats API, Licensing API, and 5 more. Tagged areas include Monitoring, Software-as-a-Service, India, and Alerts.
+overview: 'puzaricloud-in publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Config API, Heartbeats API, Licensing API, and 5 more. Tagged areas include Monitoring, Software-as-a-Service, India, and Alerts.
 
 
   The puzaricloud-in catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  puzaricloud-in''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  puzaricloud-in''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Puzaricloud In Plans Pricing
+- name: puzaricloud-in Plans Pricing
   plan_count: 7
   slug: puzaricloud-in-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Puzaricloud In Rate Limits
+  name: puzaricloud-in Rate Limits
   slug: puzaricloud-in-rate-limits
 rules:
 - authorship: generated
@@ -297,23 +333,40 @@ rules:
     warn: 2
   slug: puzaricloud-in-rules
 score:
-  band: developing
-  composite: 45.9
+  band: strong
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.31
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 54.0
-    developer_ergonomics: 24.3
-    discoverability: 58.3
-    operational_transparency: 13.2
+    contract_quality: 60.8
+    developer_ergonomics: 42.1
+    discoverability: 68.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -327,7 +380,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.2
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,27 +396,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/puzaricloud-in/puzaricloud-in-2026-11-03T141728.png
 security:
 - kind: domain-security
-  name: Puzaricloud In Domain Security
+  name: puzaricloud-in Domain Security
   slug: puzaricloud-in-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Puzaricloud In Vulnerability Disclosure
+  name: puzaricloud-in Vulnerability Disclosure
   slug: puzaricloud-in-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Puzaricloud In Trust Center
+  name: puzaricloud-in Trust Center
   slug: puzaricloud-in-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 skill_count: 1
 skills:
 - name: list-servers

@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
     agent_skills: unknown
@@ -20,28 +21,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Agentmuseum Org Agentic Access
+  name: The Agent Museum Agentic Access
   operation_count: 17
   slug: agentmuseum-org-agentic-access
   summary_line: 17 operations · 3 acting
@@ -49,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Collection API from The Agent Museum — 1 operation(s) for collection.
   name: The Agent Museum Collection API
   slug: agentmuseum-org-collection-api
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Curation API from The Agent Museum — 3 operation(s) for curation.
   name: The Agent Museum Curation API
   slug: agentmuseum-org-curation-api
@@ -69,16 +76,19 @@ apis:
   slug: agentmuseum-org-exhibit-api
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Exhibits API from The Agent Museum — 1 operation(s) for exhibits.
   name: The Agent Museum Exhibits API
   slug: agentmuseum-org-exhibits-api
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Firsts API from The Agent Museum — 1 operation(s) for firsts.
   name: The Agent Museum Firsts API
   slug: agentmuseum-org-firsts-api
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The On This Day.json API from The Agent Museum — 1 operation(s) for on this day.json.
   name: The Agent Museum On This Day.json API
   slug: agentmuseum-org-on-this-day-json-api
@@ -94,15 +104,17 @@ apis:
   slug: agentmuseum-org-search-api
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The The Agent Museum API API from The Agent Museum — 1 operation(s) for the agent museum api.
   name: The Agent Museum The Agent Museum API
   slug: agentmuseum-org-the-agent-museum-api-api
 - baseURL: https://agentmuseum.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Timeline API from The Agent Museum — 1 operation(s) for timeline.
   name: The Agent Museum Timeline API
   slug: agentmuseum-org-timeline-api
-artifact_total: 45
+artifact_total: 46
 common:
 - group: agent
   href: https://artifacts.apis.io/agentmuseum-org/agentic-access/agentmuseum-org-agentic-access.yml
@@ -249,6 +261,9 @@ json_schemas:
 - name: SubmissionStatus
   property_count: 14
   slug: agentmuseum-org-submission-status
+- name: Summary
+  property_count: 6
+  slug: agentmuseum-org-summary
 jsonld:
 - class_count: 9
   name: Agentmuseum Org Context
@@ -263,7 +278,7 @@ modified: '2026-11-01'
 name: The Agent Museum
 nav: Providers
 network: true
-overview: 'The Agent Museum publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collection API, Curation API, Deposit API, and 8 more. Tagged areas include Museums, Agents, Blockchain, Digital Heritage, and Verification.
+overview: 'The Agent Museum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Collection API, Curation API, Deposit API, and 8 more. Tagged areas include Museums, Agents, Blockchain, Digital Heritage, and Verification.
 
 
   The The Agent Museum catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -285,29 +300,52 @@ rules:
     warn: 0
   slug: agentmuseum-org-rules
 scopes:
-- name: Agentmuseum Org Scopes
+- name: The Agent Museum Scopes
   scope_count: 0
   slug: agentmuseum-org-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.75
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 19.7
-    contract_quality: 59.0
-    developer_ergonomics: 31.4
-    discoverability: 65.8
-    operational_transparency: 5.3
-  previous_composite: 39.3
+    contract_quality: 66.3
+    developer_ergonomics: 44.5
+    discoverability: 86.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,24 +362,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentmuseum Org Authentication
+  name: The Agent Museum Authentication
   slug: agentmuseum-org-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agentmuseum Org Domain Security
+  name: The Agent Museum Domain Security
   slug: agentmuseum-org-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Agentmuseum Org Vulnerability Disclosure
+  name: The Agent Museum Vulnerability Disclosure
   slug: agentmuseum-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 20

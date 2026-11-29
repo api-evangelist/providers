@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -299,14 +303,14 @@ modified: '2026-07-19'
 name: Kadena
 nav: Providers
 network: true
-overview: 'Kadena publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Block API, Blockhash API, Config API, and 13 more. Tagged areas include Company, Web3, Blockchain, Smart Contracts, and Proof of Work.
+overview: 'Kadena publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Block API, Blockhash API, Config API, and 13 more. Tagged areas include Company, Web3, Blockchain, Smart Contracts, and Proof of Work.
 
 
   The Kadena catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Kadena''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, CLI, sandbox, and 17 more developer resources.'
-random_paper: 12
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -324,7 +328,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -354,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

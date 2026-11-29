@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 180
+- acting_count: 179
   human_in_the_loop: 0
   name: Smart Pension Agentic Access
   operation_count: 383
   slug: smart-pension-agentic-access
-  summary_line: 383 operations · 180 acting
+  summary_line: 383 operations · 179 acting
 api_count: 1
 apis:
 - baseURL: https://api.autoenrolment.co.uk
@@ -1410,6 +1414,31 @@ common:
   title: ''
   type: Packages
   url: packages/smart-pension-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/smart-pension/terms/smart-pension-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smart-pension-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smart-pension/privacy/smart-pension-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smart-pension-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smart-pension/compliance/smart-pension-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smart-pension-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/smart-pension/eligibility/smart-pension-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smart-pension-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/smart-pension/data-license/smart-pension-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smart-pension-data-license.yml
 created: '2026-08-05'
 description: Smart Pension is a UK defined contribution workplace pension master trust operated by Smart Pension Limited (Smart Group), managing pensions for millions of UK savers on behalf of over 90,000 employers. Its API surface is the Keystone API — the same public REST API that powers Smart's own employer, employee and adviser portals — published by Keystone, Smart's proprietary savings administration platform, which also runs retirement solutions for financial institutions and governments outside the UK. The API lets payroll software, HR and employee-benefits platforms, advisers and banking apps create and manage companies (employers), employees (members), contributions, assessment and auto-enrolment data, postponements, opt-ins and opt-outs, valuations, funds and bank details, either as a full integration that provisions schemes end to end or as a light integration that posts PAPDIS contribution files. Authentication is OAuth 2.0 (authorization code for user-context apps, client credentials
   for machine-to-machine partners), with three sandboxed environments and self-serve partner registration.
@@ -1427,18 +1456,18 @@ modified: '2026-09-16'
 name: Smart Pension
 nav: Providers
 network: true
-overview: 'Smart Pension publishes 149 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Claiming API, Accounts API, Account Subaccounts Switch Plans API, and 146 more. Tagged areas include Pensions, Retirement, workplace-pension, auto-enrolment, and Payroll.
+overview: 'Smart Pension publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 149 APIs, including Account Claiming API, Accounts API, Account Subaccounts Switch Plans API, and 146 more. Tagged areas include Pensions, Retirement, Workplace Pension, Auto Enrolment, and Payroll.
 
 
   The Smart Pension catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Smart Pension''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Smart Pension''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Smart Pension Plans Pricing
   plan_count: 0
   slug: smart-pension-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Smart Pension Rate Limits
@@ -1463,9 +1492,26 @@ scopes:
   summary_line: 41 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.9
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.64
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -1473,12 +1519,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 49.1
+    contract_quality: 53.4
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1487,7 +1533,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 61.9
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1504,8 +1550,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1540,13 +1586,13 @@ slug: smart-pension
 tags:
 - Pensions
 - Retirement
-- workplace-pension
-- auto-enrolment
+- Workplace Pension
+- Auto Enrolment
 - Payroll
 - Fintech
 - Financial Services
 - United Kingdom
-- master-trust
+- Master Trust
 - Employee Benefits
 - Contributions
 - papdis

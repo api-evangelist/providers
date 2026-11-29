@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Provides worldwide elevation data via a simple GET endpoint. Free tier allows limited requests per IP; paid plans increase limits and throughput.
@@ -83,6 +87,26 @@ common:
   title: ''
   type: Website
   url: https://open-elevation.com/
+- group: commercial
+  href: https://artifacts.apis.io/open-elevation/terms/open-elevation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-elevation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-elevation/privacy/open-elevation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-elevation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/open-elevation/eligibility/open-elevation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/open-elevation-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-elevation/data-license/open-elevation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/open-elevation-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Open‑Elevation provides a public GET endpoint at https://api.open-elevation.com/api/v1/lookup but no machine‑readable OpenAPI or other spec is published.
@@ -102,40 +126,51 @@ network: true
 overview: 'Open-Elevation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Elevation, Geospatial, Open Source, and Free.
 
 
-  Open-Elevation''s developer surface includes documentation and 6 more developer resources.'
+  Open-Elevation''s developer surface includes documentation and 10 more developer resources.'
 plans:
-- name: Open Elevation Plans Pricing
+- name: Open-Elevation Plans Pricing
   plan_count: 4
   slug: open-elevation-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Open Elevation Rate Limits
+  name: Open-Elevation Rate Limits
   slug: open-elevation-rate-limits
 scopes:
-- name: Open Elevation Scopes
+- name: Open-Elevation Scopes
   scope_count: 0
   slug: open-elevation-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 29.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.5
+    developer_ergonomics: 26.7
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 33.1
+    operational_transparency: 23.8
+  previous_composite: 30.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -145,10 +180,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -156,11 +191,11 @@ score:
 screenshot: https://apis.io/screenshots/open-elevation/open-elevation-2026-11-03T140627.png
 security:
 - kind: authentication
-  name: Open Elevation Authentication
+  name: Open-Elevation Authentication
   slug: open-elevation-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Open Elevation Domain Security
+  name: Open-Elevation Domain Security
   slug: open-elevation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: open-elevation

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,23 +42,29 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 30
-  human_in_the_loop: 0
-  name: Circleci Agentic Access
-  operation_count: 74
+- acting_count: 118
+  human_in_the_loop: 3
+  name: CircleCI Agentic Access
+  operation_count: 247
   slug: circleci-agentic-access
-  summary_line: 74 operations · 30 acting
+  summary_line: 247 operations · 118 acting · 3 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://runner.circleci.com
   baseurl_source: declared
   description: The CircleCI Self-Hosted Runner API enables management and execution of jobs on self-hosted runner infrastructure. It provides endpoints for listing available runners, managing runner tasks, and query
   name: CircleCI Self-Hosted Runner API
+  phrasing_intents:
+  - id: listRunners
+    intent: List self-hosted runners
+    question: Which self-hosted runners are connected to my account?
+  phrasing_ops: 1
   slug: runner-api
 - baseURL: https://api.example.com
   baseurl_source: declared
@@ -65,80 +74,317 @@ apis:
 - description: CircleCI Orbs are shareable, reusable packages of CircleCI configuration that simplify build setup and integration with third-party tools. The Orbs Registry on the CircleCI Developer Hub provides a se
   name: CircleCI Orbs Registry
   slug: orbs
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for listing and downloading build artifacts.
   name: CircleCI Artifact API
+  phrasing_intents:
+  - id: listBuildArtifacts
+    intent: List artifacts from a build
+    question: What files were produced by a specific build?
+  - id: listLatestArtifacts
+    intent: List artifacts from the latest build
+    question: What did the most recent build of my project produce?
+  phrasing_ops: 2
   slug: circleci-artifact-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for retrieving build details, triggering builds, retrying builds, and canceling builds.
   name: CircleCI Build API
+  phrasing_intents:
+  - id: listProjectBuilds
+    intent: List builds for a project
+    question: What builds have run on my repository recently?
+  - id: triggerBuild
+    intent: Trigger a new build
+    question: How do I kick off a new build of my project?
+  - id: triggerBranchBuild
+    intent: Trigger a build on a specific branch
+    question: Can I trigger a build on a branch that isn't the default one?
+  - id: getBuild
+    intent: Get details of one build
+    question: What steps and timing did a specific build go through?
+  - id: retryBuild
+    intent: Retry a failed build
+    question: Can I retry a build that failed without changing its revision?
+  - id: cancelBuild
+    intent: Cancel a running build
+    question: Can I stop a build that is still running?
+  - id: listRecentBuilds
+    intent: List recent builds across projects
+    question: Which builds have run across all my followed projects recently?
+  phrasing_ops: 7
   slug: circleci-build-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for managing contexts, which are used to secure and share environment variables across projects.
   name: CircleCI Context API
+  phrasing_intents:
+  - id: listContexts
+    intent: List contexts
+    question: Which contexts exist for my organization?
+  - id: createContext
+    intent: Create a context
+    question: How do I create a context to share environment variables across projects?
+  - id: getContext
+    intent: Get a context
+    question: What are the details of a specific context?
+  - id: deleteContext
+    intent: Delete a context
+    question: How do I delete a context and all its environment variables?
+  - id: listContextEnvironmentVariables
+    intent: List a context's environment variables
+    question: Which environment variables are stored in a context?
+  - id: addOrUpdateContextEnvironmentVariable
+    intent: Add or update an environment variable in a context
+    question: How do I add a new environment variable to a context?
+  - id: deleteContextEnvironmentVariable
+    intent: Remove an environment variable from a context
+    question: How do I remove an environment variable from a context?
+  phrasing_ops: 7
   slug: circleci-context-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for retrieving workflow and job metrics, summary data, and test performance insights.
   name: CircleCI Insights API
+  phrasing_intents:
+  - id: getProjectWorkflowMetrics
+    intent: Get workflow success and duration metrics
+    question: What is the success rate of workflows in my project?
+  - id: getWorkflowRuns
+    intent: List recent runs of a workflow
+    question: What is the status of the latest runs of a workflow?
+  - id: getWorkflowJobMetrics
+    intent: Get job success and duration metrics
+    question: What are the success rates of jobs in a workflow?
+  - id: getWorkflowTestMetrics
+    intent: Get failing and slow tests in a workflow
+    question: Which tests fail most often in a workflow?
+  phrasing_ops: 4
   slug: circleci-insights-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for retrieving job details, artifacts, and test metadata associated with pipeline jobs.
   name: CircleCI Job API
+  phrasing_intents:
+  - id: getJob
+    intent: Get a job's status and duration
+    question: How long did a particular job run and what executor did it use?
+  - id: cancelJob
+    intent: Cancel a running job
+    question: How do I stop a job that is still running?
+  - id: listJobArtifacts
+    intent: List the artifacts a job produced
+    question: Where can I download the artifacts from one job?
+  - id: listJobTests
+    intent: List test results for a job
+    question: What test results were collected for a job?
+  phrasing_ops: 4
   slug: circleci-job-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for triggering, retrieving, and managing pipelines and their configurations.
   name: CircleCI Pipeline API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List pipelines for projects I follow
+    question: Which pipelines have been built on the projects I follow?
+  - id: continuePipeline
+    intent: Continue a pipeline from setup
+    question: How do I continue a pipeline after a setup workflow?
+  - id: getPipeline
+    intent: Get a pipeline by ID
+    question: What is the status of a specific pipeline?
+  - id: getPipelineConfig
+    intent: Get a pipeline's configuration
+    question: Where can I see the source configuration of a pipeline?
+  - id: listPipelineWorkflows
+    intent: List workflows in a pipeline
+    question: Which workflows are in a pipeline?
+  - id: listProjectPipelines
+    intent: List a project's pipelines
+    question: Which pipelines exist for a given branch of a project?
+  - id: triggerPipeline
+    intent: Trigger a new pipeline
+    question: How do I kick off a new build on a project?
+  - id: listMyProjectPipelines
+    intent: List pipelines I triggered on a project
+    question: Which pipelines on a project did I trigger?
+  phrasing_ops: 8
   slug: circleci-pipeline-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for listing followed projects and managing project settings.
   name: CircleCI Project API
+  phrasing_intents:
+  - id: listProjects
+    intent: List followed projects
+    question: Which projects am I following on CircleCI?
+  - id: followProject
+    intent: Follow a project
+    question: How do I start following a new repository?
+  - id: getProject
+    intent: Get a project by slug
+    question: What are the details of a project given its slug?
+  - id: listCheckoutKeys
+    intent: List a project's checkout keys
+    question: Which SSH keys are set up for a project?
+  - id: createCheckoutKey
+    intent: Create a checkout key
+    question: How do I add a new SSH key to a project?
+  - id: getCheckoutKey
+    intent: Get a checkout key
+    question: What does a specific checkout key look like?
+  - id: deleteCheckoutKey
+    intent: Delete a checkout key
+    question: How do I remove an old SSH key from a project?
+  - id: listProjectEnvironmentVariables
+    intent: List a project's environment variables
+    question: Which environment variables are set on a project?
+  phrasing_ops: 11
   slug: circleci-project-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for managing runner resource classes, which define the compute resources available for self-hosted runner jobs.
   name: CircleCI Resource Class API
+  phrasing_intents:
+  - id: listResourceClasses
+    intent: List self-hosted runner resource classes
+    question: Which runner resource classes are available for my self-hosted runners?
+  - id: createResourceClass
+    intent: Create a self-hosted runner resource class
+    question: How do I define a new compute resource class for my self-hosted runners?
+  - id: getResourceClass
+    intent: Get a self-hosted runner resource class
+    question: What are the details of one runner resource class?
+  - id: deleteResourceClass
+    intent: Delete a self-hosted runner resource class
+    question: How do I stop runners from using a resource class?
+  phrasing_ops: 4
   slug: circleci-resource-class-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for querying task counts and managing tasks assigned to self-hosted runners.
   name: CircleCI Runner Task API
+  phrasing_intents:
+  - id: getUnclaimedTaskCount
+    intent: Count unclaimed runner tasks
+    question: How many runner tasks are waiting to be claimed for a resource class?
+  - id: getRunningTaskCount
+    intent: Count running runner tasks
+    question: How many runner tasks are currently running for a resource class?
+  phrasing_ops: 2
   slug: circleci-runner-task-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for creating, updating, and managing scheduled pipeline triggers.
   name: CircleCI Schedule API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List a project's scheduled pipeline triggers
+    question: Which pipelines are scheduled to run on my project?
+  - id: createSchedule
+    intent: Schedule a pipeline to run on a timetable
+    question: How do I run a pipeline automatically every night?
+  - id: getSchedule
+    intent: Get a scheduled trigger
+    question: What timetable does a particular schedule use?
+  - id: updateSchedule
+    intent: Change a scheduled trigger's timetable or parameters
+    question: Can I change when a scheduled pipeline runs?
+  - id: deleteSchedule
+    intent: Delete a scheduled trigger
+    question: How do I stop a pipeline from running on a schedule?
+  phrasing_ops: 5
   slug: circleci-schedule-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for managing SSH keys and checkout keys for projects.
   name: CircleCI SSH Key API
+  phrasing_intents:
+  - id: addSSHKey
+    intent: Add an SSH key to a project
+    question: How do I let builds clone from a private repo over SSH?
+  - id: listCheckoutKeys
+    intent: List a project's checkout keys
+    question: Which SSH keys are checked out on my project?
+  - id: createCheckoutKey
+    intent: Create a checkout key
+    question: Can CircleCI generate a new checkout key for a project?
+  - id: getCheckoutKey
+    intent: Get a checkout key by fingerprint
+    question: How do I look up one checkout key by its fingerprint?
+  - id: deleteCheckoutKey
+    intent: Delete a checkout key
+    question: How do I remove an old checkout key?
+  phrasing_ops: 5
   slug: circleci-ssh-key-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for retrieving test metadata collected during builds.
   name: CircleCI Test Metadata API
+  phrasing_intents:
+  - id: listBuildTests
+    intent: List test metadata for a build
+    question: How do I get the test results collected from a build?
+  phrasing_ops: 1
   slug: circleci-test-metadata-api
-- baseURL: https://circleci.com/api/v2
-  baseurl_source: declared
+- baseURL: https://circleci.com/api/v1.1
+  baseurl_source: contract
   description: Endpoints for retrieving information about the authenticated user.
   name: CircleCI User API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the authenticated user
+    question: Who am I authenticated as in CircleCI?
+  - id: getCollaborations
+    intent: List organizations and accounts I collaborate with
+    question: Which organizations and accounts am I a collaborator on?
+  phrasing_ops: 2
   slug: circleci-user-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for creating, updating, listing, and deleting outbound webhook subscriptions.
   name: CircleCI Webhook API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List outbound webhooks
+    question: Which webhooks are sending CircleCI events to my URL?
+  - id: createWebhook
+    intent: Create an outbound webhook
+    question: How do I send CircleCI build events to my own server?
+  - id: getWebhook
+    intent: Get an outbound webhook
+    question: What URL and events does a specific webhook use?
+  - id: updateWebhook
+    intent: Update an outbound webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete an outbound webhook
+    question: How do I stop CircleCI from sending events to a URL?
+  phrasing_ops: 5
   slug: circleci-webhook-api
 - baseURL: https://circleci.com/api/v2
   baseurl_source: declared
   description: Endpoints for retrieving workflow details, managing workflow status, and rerunning workflows.
   name: CircleCI Workflow API
+  phrasing_intents:
+  - id: getWorkflow
+    intent: Get a workflow's status and timing
+    question: What is the status of a particular workflow?
+  - id: approveWorkflowJob
+    intent: Approve a pending job in a workflow
+    question: How do I approve a job that is waiting on approval?
+  - id: cancelWorkflow
+    intent: Cancel a running workflow
+    question: How do I stop a workflow that is still running?
+  - id: rerunWorkflow
+    intent: Rerun a workflow
+    question: How do I rerun a workflow that failed?
+  - id: listWorkflowJobs
+    intent: List the jobs in a workflow
+    question: Which jobs belong to a given workflow?
+  phrasing_ops: 5
   slug: circleci-workflow-api
 artifact_total: 171
 asyncapis:
@@ -493,6 +739,26 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/circleci-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/circleci/terms/circleci-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/circleci-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/circleci/privacy/circleci-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/circleci-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/circleci/eligibility/circleci-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/circleci-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/circleci/data-license/circleci-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/circleci-data-license.yml
 created: '2025-03-05'
 description: CircleCI is a continuous integration and continuous delivery (CI/CD) platform that automates software build, test, and deployment pipelines. Their developer surface includes the REST API v2 (the recommended modern interface), the legacy v1 REST API, a Self-Hosted Runner API, webhooks for real-time event notifications, and the Orbs Registry of reusable configuration packages. Authentication is via a personal or project Circle-Token sent in the Circle-Token header; responses are JSON.
 features:
@@ -515,7 +781,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Circleci Finops
+  name: CircleCI Finops
   primary_unit: subscription
   service_category: ''
   slug: circleci-finops
@@ -772,7 +1038,7 @@ json_schemas:
   property_count: 2
   slug: circleci-workflowlist
 json_structures:
-- name: Circleci Structure
+- name: CircleCI Structure
   property_count: 0
   slug: circleci-structure
 jsonld:
@@ -789,24 +1055,24 @@ modified: '2026-09-16'
 name: CircleCI
 nav: Providers
 network: true
-overview: 'CircleCI publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Self-Hosted Runner API, Webhooks, Artifact API, and 15 more. Tagged areas include CI/CD, Continuous Integration, Continuous Deployment, DevOps, and Pipelines.
+overview: 'CircleCI publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Self-Hosted Runner API, Webhooks, Artifact API, and 15 more. Tagged areas include CI/CD, Continuous Integration, Continuous Deployment, DevOps, and Pipelines.
 
 
   The CircleCI catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  CircleCI''s developer surface includes CLI, changelog, pricing, API reference, authentication, developer portal, documentation, and 45 more developer resources.'
+  CircleCI''s developer surface includes CLI, changelog, pricing, API reference, authentication, developer portal, documentation, and 49 more developer resources.'
 plans:
-- name: Circleci Plans Pricing
+- name: CircleCI Plans Pricing
   plan_count: 3
   slug: circleci-plans-pricing
-- name: Circleci Price Estimates
+- name: CircleCI Price Estimates
   plan_count: 0
   slug: circleci-price-estimates
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 4
-  name: Circleci Rate Limits
+  name: CircleCI Rate Limits
   slug: circleci-rate-limits
 rules:
 - authorship: generated
@@ -846,35 +1112,58 @@ rules:
   slug: circleci-rules
 score:
   band: exemplar
-  composite: 69.1
+  composite: 72.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.5
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 73.2
-    developer_ergonomics: 58.9
-    discoverability: 80.8
-    operational_transparency: 47.4
+    contract_quality: 69.3
+    developer_ergonomics: 62.5
+    discoverability: 81.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 74.6
+      marker_coverage: 0.0
       total: 63
     mcp: first-party
     skills: derived
@@ -883,9 +1172,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -893,19 +1182,19 @@ score:
 screenshot: https://apis.io/screenshots/circleci/circleci-2026-06-20T174349.png
 security:
 - kind: authentication
-  name: Circleci Authentication
+  name: CircleCI Authentication
   slug: circleci-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Circleci Domain Security
+  name: CircleCI Domain Security
   slug: circleci-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Circleci Vulnerability Disclosure
+  name: CircleCI Vulnerability Disclosure
   slug: circleci-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Circleci Trust Center
+  name: CircleCI Trust Center
   slug: circleci-trust-center
   summary_line: SOC 2, FedRAMP, GDPR, CSA STAR
 skill_count: 3

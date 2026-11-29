@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/boltzbit-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/boltzbit/terms/boltzbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boltzbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boltzbit/privacy/boltzbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boltzbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boltzbit/eligibility/boltzbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boltzbit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boltzbit/ai-preferences/boltzbit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boltzbit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boltzbit/data-license/boltzbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boltzbit-data-license.yml
 created: '2026-07-17'
 description: 'Boltzbit builds General Learning Intelligence (GLI) — AI systems that organizations can own, train, and control, learning continuously from proprietary data rather than depending on static, vendor-controlled models. Its product suite forms an operating system for AI-native software: BoltzHub, a marketplace where creators sell AI-powered apps and consumers subscribe to them; BoltzAgent, a self-learning assistant for research-backed chat, document editing, and production-ready code generation; BoltzLearn, an LLM fine-tuning platform for building custom models from your own data; and BoltzCloud, a multi-cloud deployment backbone across GCP, AWS, and Azure. Boltzbit is backed by Speedinvest. The company references an API product surface but does not yet publish public API documentation, an OpenAPI specification, SDKs, or a developer portal; this profile will be enriched as those surfaces are released.'
 image: https://cdn.prod.website-files.com/686e2818d5523d438bf5b558/69124c29397e1d135e37dc97_boltzbit-webclip.png
@@ -95,39 +124,51 @@ network: true
 overview: 'Boltzbit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Generative AI.
 
 
-  Boltzbit''s developer surface includes pricing, engineering blog, support, and 7 more developer resources.'
+  Boltzbit''s developer surface includes pricing, engineering blog, support, and 12 more developer resources.'
 plans:
 - name: Boltzbit Plans Pricing
   plan_count: 3
   slug: boltzbit-plans-pricing
-random_paper: 10
+random_paper: 16
 score:
   band: emerging
-  composite: 19.1
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 22.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.1
+  previous_composite: 20.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

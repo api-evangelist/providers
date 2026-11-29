@@ -1,0 +1,248 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 24.4
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: OpenAjan Agentic Access
+  operation_count: 3
+  slug: openajan-com-agentic-access
+  summary_line: 3 operations · 1 acting
+api_count: 1
+apis:
+- description: Place orders and bookings at local shops. Payment at the shop.
+  name: OpenAjan Order API
+  slug: openajan-order-api
+artifact_total: 6
+common:
+- group: agent
+  href: https://artifacts.apis.io/openajan-com/agentic-access/openajan-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/openajan-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/openajan-com/rules/openajan-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openajan-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openajan-com/json-ld/openajan-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openajan-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openajan-com/vocabulary/openajan-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openajan-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/openajan-com/data-model/openajan-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openajan-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openajan-com/conventions/openajan-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/openajan-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/openajan-com/conventions/openajan-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/openajan-com-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://openajan.com/privatliv.php
+- group: design
+  href: https://artifacts.apis.io/openajan-com/errors/openajan-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openajan-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openajan-com/conformance/openajan-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openajan-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/openajan-com/llms/openajan-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openajan-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/openajan-com/well-known/openajan-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openajan-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/openajan-com/well-known/openajan-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openajan-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openajan-com/hosts/openajan-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openajan-com-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/openajan-com/security/openajan-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/openajan-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/openajan-com/security/openajan-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/openajan-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://openajan.com/
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: null
+    url: https://openajan.com/openapi.json
+  - status: 401
+    url: https://openajan.com/mcp
+  - status: null
+    url: https://openajan.com/
+  reason: partner-login
+  state: gated
+created: '2026-11-19'
+description: OpenAjan provides a platform that makes local shops visible to AI assistants like ChatGPT and Claude. Customers can request the AI to find and order from the shop, with orders delivered via email or SMS. The service is free to set up and charges a small fee per order. It supports multiple languages and offers a simple web interface for shop owners to manage orders.
+jsonld:
+- class_count: 2
+  name: Openajan Com Context
+  property_count: 15
+  slug: openajan-com-context
+layout: provider
+modified: '2026-11-19'
+name: OpenAjan
+nav: Providers
+network: true
+overview: 'OpenAjan is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+
+
+  The OpenAjan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
+random_paper: 12
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: OpenAjan API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: openajan-com-rules
+score:
+  band: emerging
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 14.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.3
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 43.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 71.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 22.0
+    contract_quality: 12.7
+    developer_ergonomics: 0.0
+    discoverability: 71.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.3
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: OpenAjan Domain Security
+  slug: openajan-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: OpenAjan Vulnerability Disclosure
+  slug: openajan-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: openajan-com
+tags:
+- Company
+website: https://openajan.com/
+---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Traefik Agentic Access
+  name: Traefik Labs Agentic Access
   operation_count: 23
   slug: traefik-agentic-access
   summary_line: 23 operations
@@ -81,31 +85,112 @@ apis:
   baseurl_source: declared
   description: Health check and ping endpoints for liveness probes.
   name: Traefik Labs Health API
+  phrasing_intents:
+  - id: ping
+    intent: Check that Traefik is alive
+    question: Is the Traefik process alive and ready to serve traffic?
+  phrasing_ops: 1
   slug: traefik-health-api
 - baseURL: http://localhost:8080/api
   baseurl_source: declared
   description: Endpoints for inspecting HTTP routers, services, and middlewares.
   name: Traefik Labs HTTP API
+  phrasing_intents:
+  - id: listHTTPRouters
+    intent: List HTTP routers
+    question: Which HTTP routers are configured in my Traefik setup?
+  - id: getHTTPRouter
+    intent: Get an HTTP router
+    question: How do I see the rule and service of one HTTP router?
+  - id: listHTTPServices
+    intent: List HTTP services
+    question: Which HTTP services are configured and where are they load balanced?
+  - id: getHTTPService
+    intent: Get an HTTP service
+    question: How do I see the load balancer servers of an HTTP service?
+  - id: listHTTPMiddlewares
+    intent: List HTTP middlewares
+    question: Which HTTP middlewares are configured in Traefik?
+  - id: getHTTPMiddleware
+    intent: Get an HTTP middleware
+    question: How do I see the type and configuration of one HTTP middleware?
+  phrasing_ops: 6
   slug: traefik-http-api
 - baseURL: http://localhost:8080/api
   baseurl_source: declared
   description: Overview and version information for the running Traefik instance.
   name: Traefik Labs Overview API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the running Traefik version
+    question: Which version of Traefik is my proxy running?
+  - id: getOverview
+    intent: Get an overview of the running configuration
+    question: How many HTTP, TCP and UDP routers, services and middlewares are configured?
+  - id: getRawData
+    intent: Get the raw dynamic configuration
+    question: What routers, services and middlewares are currently loaded from my providers?
+  - id: getSupportDump
+    intent: Get an anonymized support dump
+    question: Can I send Traefik Labs support a configuration dump without exposing my data?
+  phrasing_ops: 4
   slug: traefik-overview-api
 - baseURL: http://localhost:8080/api
   baseurl_source: declared
   description: Endpoints for inspecting TCP routers, services, and middlewares.
   name: Traefik Labs TCP API
+  phrasing_intents:
+  - id: listTCPRouters
+    intent: List TCP routers
+    question: Which TCP routers are configured in my Traefik instance?
+  - id: getTCPRouter
+    intent: Get a TCP router
+    question: How do I see the configuration of one TCP router?
+  - id: listTCPServices
+    intent: List TCP services
+    question: What TCP services are defined in Traefik?
+  - id: getTCPService
+    intent: Get a TCP service
+    question: How do I inspect one TCP service's settings?
+  - id: listTCPMiddlewares
+    intent: List TCP middlewares
+    question: Which middlewares are applied to my TCP routers?
+  - id: getTCPMiddleware
+    intent: Get a TCP middleware
+    question: How do I view the settings of one TCP middleware?
+  phrasing_ops: 6
   slug: traefik-tcp-api
 - baseURL: http://localhost:8080/api
   baseurl_source: declared
   description: Endpoints for inspecting UDP routers and services.
   name: Traefik Labs UDP API
+  phrasing_intents:
+  - id: listUDPRouters
+    intent: List UDP routers
+    question: Which UDP routers are configured in my Traefik instance?
+  - id: getUDPRouter
+    intent: Get a UDP router
+    question: How do I see the configuration of one UDP router?
+  - id: listUDPServices
+    intent: List UDP services
+    question: What UDP services are configured in Traefik?
+  - id: getUDPService
+    intent: Get a UDP service
+    question: How do I view one UDP service's configuration?
+  phrasing_ops: 4
   slug: traefik-udp-api
 - baseURL: http://localhost:8080/api
   baseurl_source: declared
   description: Endpoints for listing configured entry points.
   name: Traefik Labs Entry Points API
+  phrasing_intents:
+  - id: listEntryPoints
+    intent: List all entry points
+    question: Which entry points are configured on my Traefik instance?
+  - id: getEntryPoint
+    intent: Get an entry point's configuration
+    question: How is a specific entry point configured?
+  phrasing_ops: 2
   slug: traefik-entry-points-api
 artifact_total: 52
 collections:
@@ -380,6 +465,31 @@ common:
   title: ''
   type: LlmsText
   url: https://traefik.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/traefik/terms/traefik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/traefik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/traefik/privacy/traefik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/traefik-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/traefik/deprecation/traefik-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/traefik-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/traefik/eligibility/traefik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/traefik-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/traefik/data-license/traefik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/traefik-data-license.yml
 coverage:
   checked: '2026-10-04'
   detail: Documentation pages are rendered client‑side JavaScript, preventing machine‑readable spec extraction.
@@ -429,15 +539,15 @@ created: '2026-03-18'
 description: Traefik Labs builds cloud-native traffic and API infrastructure - the open-source Traefik Proxy (an ingress controller, reverse proxy, and load balancer for Kubernetes, Docker, Nomad, ECS, Consul, and bare metal), plus the commercial Traefik Hub product line covering API Gateway, API Management, AI Gateway, and MCP Gateway. The data plane is the same Traefik binary across every tier; the Hub control plane adds GitOps-driven CRDs, a developer portal, multi-cluster dashboards, WAF, advanced auth, and AI safety / agent-governance capabilities.
 examples:
 - key_count: 5
-  name: Traefik Get Overview Example
+  name: Traefik Labs Get Overview Example
   slug: traefik-get-overview-example
 - key_count: 3
-  name: Traefik Get Version Example
+  name: Traefik Labs Get Version Example
   slug: traefik-get-version-example
 finops:
 - has_sources: true
   method: derived
-  name: Traefik Finops
+  name: Traefik Labs Finops
   primary_unit: ''
   service_category: ''
   slug: traefik-finops
@@ -490,10 +600,10 @@ json_schemas:
   property_count: 3
   slug: traefik-version
 json_structures:
-- name: Traefik Middleware Structure
+- name: Traefik Labs Middleware Structure
   property_count: 5
   slug: traefik-middleware-structure
-- name: Traefik Router Structure
+- name: Traefik Labs Router Structure
   property_count: 0
   slug: traefik-router-structure
 jsonld:
@@ -506,21 +616,21 @@ modified: '2026-05-19'
 name: Traefik Labs
 nav: Providers
 network: true
-overview: 'Traefik Labs publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, HTTP API, Overview API, and 13 more. Tagged areas include AI Gateway, API Gateway, API Management, Developer Portal, and GitOps.
+overview: 'Traefik Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Health API, HTTP API, Overview API, and 13 more. Tagged areas include AI Gateway, API Gateway, API Management, Developer Portal, and GitOps.
 
 
   The Traefik Labs catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Traefik Labs'' developer surface includes CLI, API reference, documentation, getting-started guide, pricing, engineering blog, changelog, and 48 more developer resources.'
+  Traefik Labs'' developer surface includes CLI, API reference, documentation, getting-started guide, pricing, engineering blog, changelog, and 53 more developer resources.'
 plans:
-- name: Traefik Plans Pricing
+- name: Traefik Labs Plans Pricing
   plan_count: 3
   slug: traefik-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Traefik Rate Limits
+  name: Traefik Labs Rate Limits
   slug: traefik-rate-limits
 rules:
 - authorship: generated
@@ -559,26 +669,42 @@ rules:
   slug: traefik-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 4.31
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 56.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.6
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 51.7
-    developer_ergonomics: 46.4
-    discoverability: 65.2
-    operational_transparency: 60.5
+    contract_quality: 58.3
+    developer_ergonomics: 50.0
+    discoverability: 76.8
+    operational_transparency: 61.9
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 59.9
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -593,9 +719,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -604,11 +730,11 @@ score:
 screenshot: https://apis.io/screenshots/traefik/traefik-2026-06-20T195532.png
 security:
 - kind: domain-security
-  name: Traefik Domain Security
+  name: Traefik Labs Domain Security
   slug: traefik-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Traefik Vulnerability Disclosure
+  name: Traefik Labs Vulnerability Disclosure
   slug: traefik-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: traefik

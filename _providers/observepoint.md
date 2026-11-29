@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.observepoint.com
@@ -540,13 +544,43 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://help.observepoint.com/en/collections/19738264-observepoint-mcp-server
+- group: commercial
+  href: https://artifacts.apis.io/observepoint/terms/observepoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/observepoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/observepoint/privacy/observepoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/observepoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/observepoint/compliance/observepoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/observepoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/observepoint/eligibility/observepoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/observepoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/observepoint/ai-preferences/observepoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/observepoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/observepoint/data-license/observepoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/observepoint-data-license.yml
 created: '2026-08-26'
 description: ObservePoint is a web governance and digital data-quality platform that automatically scans websites, mobile web properties and email links to validate analytics tags, marketing pixels, cookies, consent banners, link integrity and WCAG accessibility. Customers configure Audits (large-scale crawls of a site) and Web Journeys (scripted multi-step user paths), run them on a schedule or on demand, and get back structured reports on tags, variables, cookies, network requests, browser logs, privacy exposure and accessibility issues. Everything in the product is available through a public REST API at api.observepoint.com across two supported versions (v2 and v3) plus a Grid Reporting API that returns any report as rows and columns with filtering, sorting, grouping, pagination and export. API access is included with every ObservePoint subscription at no additional cost, and audits and journeys can push completion webhooks (HMAC-SHA256 signed) into CI/CD pipelines, BI tools and ticketing
   systems.
 finops:
 - has_sources: true
   method: derived
-  name: Observepoint Finops
+  name: ObservePoint Finops
   primary_unit: ''
   service_category: ''
   slug: observepoint-finops
@@ -565,21 +599,21 @@ modified: '2026-09-06'
 name: ObservePoint
 nav: Providers
 network: true
-overview: 'ObservePoint publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Triggered Alerts API, Account Usage Alerts API, and 62 more. Tagged areas include Company, web-governance, Tag Management, analytics-validation, and Privacy Compliance.
+overview: 'ObservePoint publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Account API, Account Triggered Alerts API, Account Usage Alerts API, and 62 more. Tagged areas include Company, Web Governance, Tag Management, Analytics Validation, and Privacy Compliance.
 
 
   The ObservePoint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ObservePoint''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+  ObservePoint''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Observepoint Plans Pricing
+- name: ObservePoint Plans Pricing
   plan_count: 0
   slug: observepoint-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Observepoint Rate Limits
+  name: ObservePoint Rate Limits
   slug: observepoint-rate-limits
 rules:
 - authorship: generated
@@ -597,22 +631,39 @@ rules:
 score:
   band: strong
   composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.88
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 67.8
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 57.9
-  previous_composite: 55.7
+    operational_transparency: 54.8
+  previous_composite: 56.9
   provenance:
     conformance: derived
     contracts:
@@ -627,9 +678,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -637,11 +688,11 @@ score:
 screenshot: https://apis.io/screenshots/observepoint/observepoint-2026-09-02T150820.png
 security:
 - kind: authentication
-  name: Observepoint Authentication
+  name: ObservePoint Authentication
   slug: observepoint-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Observepoint Domain Security
+  name: ObservePoint Domain Security
   slug: observepoint-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
@@ -659,9 +710,9 @@ skills:
 slug: observepoint
 tags:
 - Company
-- web-governance
+- Web Governance
 - Tag Management
-- analytics-validation
+- Analytics Validation
 - Privacy Compliance
 - Consent Management
 - Web Accessibility

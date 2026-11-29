@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 334
   human_in_the_loop: 18
-  name: Ovh Cloud Agentic Access
+  name: OVH Cloud Agentic Access
   operation_count: 716
   slug: ovh-cloud-agentic-access
   summary_line: 716 operations · 334 acting · 18 human-in-the-loop
@@ -187,12 +191,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://us.ovhcloud.com/legal/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/ovh-cloud/terms/ovh-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ovh-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ovh-cloud/privacy/ovh-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ovh-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ovh-cloud/eligibility/ovh-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ovh-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ovh-cloud/ai-preferences/ovh-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ovh-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ovh-cloud/data-license/ovh-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ovh-cloud-data-license.yml
 created: '2024-04-18'
 description: OVH Cloud is a leading provider of cloud computing services that offer a wide range of solutions for businesses of all sizes. From virtual private servers and dedicated servers to storage, networking, and security services, OVH Cloud provides a comprehensive platform for organizations to build and deploy their applications and services in the cloud. With data centers located around the world, OVH Cloud offers high availability, scalability, and flexibility to meet the needs of its customers.
 finops:
 - has_sources: false
   method: generated
-  name: Ovh Cloud Finops
+  name: OVH Cloud Finops
   primary_unit: request
   service_category: API
   slug: ovh-cloud-finops
@@ -209,15 +238,15 @@ overview: 'OVH Cloud publishes 1 API contract indexed on the [APIs.io](https://a
   The OVH Cloud catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OVH Cloud''s developer surface includes engineering blog, authentication, support, signup flow, and 25 more developer resources.'
+  OVH Cloud''s developer surface includes engineering blog, authentication, support, signup flow, and 30 more developer resources.'
 plans:
-- name: Ovh Cloud Plans Pricing
+- name: OVH Cloud Plans Pricing
   plan_count: 3
   slug: ovh-cloud-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Ovh Cloud Rate Limits
+  name: OVH Cloud Rate Limits
   slug: ovh-cloud-rate-limits
 rules:
 - authorship: generated
@@ -233,15 +262,32 @@ rules:
     warn: 10
   slug: ovh-cloud-rules
 scopes:
-- name: Ovh Cloud Scopes
+- name: OVH Cloud Scopes
   scope_count: 3
   slug: ovh-cloud-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.9
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.26
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -249,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 47.2
+    contract_quality: 51.4
     developer_ergonomics: 35.7
-    discoverability: 58.0
-    operational_transparency: 36.8
-  previous_composite: 41.9
+    discoverability: 58.9
+    operational_transparency: 35.7
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     contracts:
@@ -269,8 +315,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -278,15 +324,15 @@ score:
 screenshot: https://apis.io/screenshots/ovh-cloud/ovh-cloud-2026-06-20T191242.png
 security:
 - kind: authentication
-  name: Ovh Cloud Authentication
+  name: OVH Cloud Authentication
   slug: ovh-cloud-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Ovh Cloud Domain Security
+  name: OVH Cloud Domain Security
   slug: ovh-cloud-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ovh Cloud Vulnerability Disclosure
+  name: OVH Cloud Vulnerability Disclosure
   slug: ovh-cloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ovh-cloud

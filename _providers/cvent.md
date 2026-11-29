@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 0
@@ -1591,7 +1595,7 @@ modified: '2026-09-16'
 name: Cvent
 nav: Providers
 network: true
-overview: 'Cvent publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendees API, Contacts API, Events API, and 62 more. Tagged areas include Attendee Hub, Attendee Management, Conferences, Diagramming, and Event Management.
+overview: 'Cvent publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Attendees API, Contacts API, Events API, and 62 more. Tagged areas include Attendee Hub, Attendee Management, Conferences, Diagramming, and Event Management.
 
 
   The Cvent catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1602,7 +1606,7 @@ plans:
 - name: Cvent Plans Pricing
   plan_count: 2
   slug: cvent-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 7
   name: Cvent Rate Limits
@@ -1627,9 +1631,26 @@ scopes:
   summary_line: 238 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 76.6
+  composite: 73.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 65.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.19
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 20.0
     catalog_gap: 58.5
@@ -1637,18 +1658,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 62.9
+    contract_quality: 65.1
     developer_ergonomics: 73.2
     discoverability: 64.3
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.6
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1665,8 +1686,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

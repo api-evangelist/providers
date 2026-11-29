@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.6
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Atomik is CaboLabs' standardized Clinical Data Repository and Demographic Data Repository. Its REST API implements the official openEHR ITS REST specification Release 1.0.2 for EHR, EHR_STATUS, CONTRI
@@ -179,7 +183,7 @@ created: '2026-09-02'
 description: CaboLabs Health Informatics is a Montevideo, Uruguay based health informatics company founded in 2012 by Pablo Pazos Gutierrez, specializing in clinical data standards and interoperability. It builds and licenses Atomik, a standardized openEHR Clinical Data Repository and Demographic Data Repository that implements the openEHR ITS REST API Release 1.0.2 over a JWT-authenticated JSON API, and maintains a family of Apache-2.0 open source openEHR tooling including the EHRServer clinical data repository, the openEHR-SDK for JVM languages, the openEHR-CLI, an openEHR conformance verification framework, and the openEHR Toolkit. Alongside the software it delivers consultancy, audit and training services covering openEHR, HL7 FHIR, HL7 v2.x, CDA, DICOM and SNOMED CT for hospitals, health-tech startups and software vendors worldwide.
 examples:
 - key_count: 5
-  name: Cabolabs Ehrserver 2.0 Insomnia
+  name: CaboLabs Ehrserver 2.0 Insomnia
   slug: cabolabs-ehrserver-2.0-insomnia
 image: https://cabolabs.com/images/cabolabs_vertical_square_web_text.png
 layout: provider
@@ -196,17 +200,28 @@ overview: 'CaboLabs is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
   CaboLabs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 19 more developer resources.'
 plans:
-- name: Cabolabs Plans Pricing
+- name: CaboLabs Plans Pricing
   plan_count: 3
   slug: cabolabs-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Cabolabs Rate Limits
+  name: CaboLabs Rate Limits
   slug: cabolabs-rate-limits
 score:
   band: thin
-  composite: 37.7
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    base: 36.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.77
   coverage:
     artifact_dirs: 21
     catalog_earned: 49.0
@@ -216,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -229,7 +244,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 37.7
+  previous_composite: 35.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -238,9 +253,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -249,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/cabolabs/cabolabs-2026-10-11T102633.png
 security:
 - kind: authentication
-  name: Cabolabs Authentication
+  name: CaboLabs Authentication
   slug: cabolabs-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Cabolabs Domain Security
+  name: CaboLabs Domain Security
   slug: cabolabs-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cabolabs

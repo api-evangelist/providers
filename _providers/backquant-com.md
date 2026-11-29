@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST and WebSocket API for real-time and historical crypto gamma exposure, dealer positioning, options flow, and IV surfaces. BTC, ETH, SOL and HYPE across 10 venues.
@@ -178,6 +182,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://www.backquant.com/documentation
+- group: commercial
+  href: https://artifacts.apis.io/backquant-com/terms/backquant-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backquant-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backquant-com/privacy/backquant-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backquant-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backquant-com/eligibility/backquant-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backquant-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/backquant-com/ai-preferences/backquant-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/backquant-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/backquant-com/data-license/backquant-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backquant-com-data-license.yml
 created: '2026-11-02'
 description: BackQuant provides live gamma exposure, dealer positioning, and options flow analytics for equities and crypto, featuring a full charting engine with order flow and 24/7 TradFi charts across SPX, NDX, BTC, ETH, SOL, and HYPE.
 image: https://www.backquant.com/biglogowhite.png
@@ -214,21 +243,21 @@ modified: '2026-11-02'
 name: BackQuant
 nav: Providers
 network: true
-overview: 'BackQuant publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API v2 API, and 1 more. Tagged areas include Finance, Trading, Options, Cryptocurrency, and Analytics.
+overview: 'BackQuant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API v2 API, and 1 more. Tagged areas include Finance, Trading, Options, Cryptocurrency, and Analytics.
 
 
   The BackQuant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BackQuant''s developer surface includes authentication, signup flow, changelog, getting-started guide, documentation, API reference, engineering blog, and 21 more developer resources.'
+  BackQuant''s developer surface includes authentication, signup flow, changelog, getting-started guide, documentation, API reference, engineering blog, and 26 more developer resources.'
 plans:
-- name: Backquant Com Plans Pricing
+- name: BackQuant Plans Pricing
   plan_count: 0
   slug: backquant-com-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Backquant Com Rate Limits
+  name: BackQuant Rate Limits
   slug: backquant-com-rate-limits
 rules:
 - authorship: generated
@@ -244,29 +273,46 @@ rules:
     warn: 11
   slug: backquant-com-rules
 scopes:
-- name: Backquant Com Scopes
+- name: BackQuant Scopes
   scope_count: 0
   slug: backquant-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 50.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.35
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 31.6
-  previous_composite: 48.6
+    contract_quality: 60.3
+    developer_ergonomics: 63.6
+    discoverability: 66.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -276,21 +322,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Backquant Com Authentication
+  name: BackQuant Authentication
   slug: backquant-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Backquant Com Domain Security
+  name: BackQuant Domain Security
   slug: backquant-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

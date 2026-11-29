@@ -16,39 +16,44 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 32
   human_in_the_loop: 0
   name: Convex Agentic Access
-  operation_count: 24
+  operation_count: 55
   slug: convex-agentic-access
-  summary_line: 24 operations · 14 acting
+  summary_line: 55 operations · 32 acting
 api_count: 3
 apis:
 - baseURL: wss://{deployment-name}.convex.cloud/api/{clientVersion}/sync
@@ -321,6 +326,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.convex.dev/llms.txt
+- group: other
+  href: https://artifacts.apis.io/convex/compliance/convex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/convex-compliance.yml
 created: '2026-03-21'
 description: Convex is a serverless backend platform that provides a real-time database, cloud functions, and infrastructure for building modern web and mobile applications. It offers a TypeScript-first developer experience with reactive queries, transactional mutations, and integrated file storage, all accessible through a suite of HTTP, management, and deployment APIs alongside JavaScript and server SDKs for full-stack application development. The platform is SOC 2 Type II, HIPAA, and GDPR compliant.
 finops:
@@ -405,13 +415,13 @@ modified: '2026-05-29'
 name: Convex
 nav: Providers
 network: true
-overview: 'Convex publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Sync Protocol, Actions API, Deployments API, and 12 more. Tagged areas include Backend, Database, Functions, Real-Time, and Reactive.
+overview: 'Convex publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Sync Protocol, Actions API, Deployments API, and 12 more. Tagged areas include Backend, Database, Functions, Real-Time, and Reactive.
 
 
   The Convex catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
 
 
-  Convex''s developer surface includes authentication, developer portal, documentation, engineering blog, GitHub presence, and 21 more developer resources.'
+  Convex''s developer surface includes authentication, developer portal, documentation, engineering blog, GitHub presence, and 22 more developer resources.'
 plans:
 - name: Convex Plans Pricing
   plan_count: 3
@@ -419,7 +429,7 @@ plans:
 - name: Convex Price Estimates
   plan_count: 0
   slug: convex-price-estimates
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 28
   name: Convex Rate Limits
@@ -486,23 +496,40 @@ rules:
   slug: convex-management-api-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.27
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 62.0
+    contract_quality: 64.4
     developer_ergonomics: 39.3
     discoverability: 71.7
-    operational_transparency: 23.7
-  previous_composite: 51.1
+    operational_transparency: 21.4
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     contracts:
@@ -517,8 +544,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

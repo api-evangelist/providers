@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -243,6 +247,26 @@ common:
   title: ''
   type: Website
   url: https://www.getmatter.com
+- group: commercial
+  href: https://artifacts.apis.io/matter/terms/matter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matter/privacy/matter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matter/eligibility/matter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/matter-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/matter/data-license/matter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/matter-data-license.yml
 created: '2026-07-17'
 description: Matter is a modern read-later application for people who take reading seriously — save articles, newsletters, podcasts, PDFs, and tweets from anywhere and read them in a clean, focused interface on iOS and the web, with highlighting, notes, tags, offline search, text-to-speech, and audio transcription of podcasts and videos. For Matter Pro subscribers, Matter ships a public REST API (api.getmatter.com/public/v1) to save, organize, search, and incrementally sync a reading library, secured with a personal Bearer token. It is complemented by a first-party CLI/TUI and official Obsidian, Roam, and Logseq highlight-export integrations. Matter is backed by GV (Google Ventures).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/matter.png
@@ -251,14 +275,14 @@ modified: '2026-07-20'
 name: Matter
 nav: Providers
 network: true
-overview: 'Matter publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Annotations API, Items API, and 3 more. Tagged areas include Company, Consumer, Reading, Read Later, and Productivity.
+overview: 'Matter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Annotations API, Items API, and 3 more. Tagged areas include Company, Consumer, Reading, Read Later, and Productivity.
 
 
   The Matter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Matter''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, support, signup flow, and 24 more developer resources.'
-random_paper: 5
+  Matter''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, support, signup flow, and 28 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 6
   name: Matter Rate Limits
@@ -278,23 +302,40 @@ rules:
   slug: matter-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 54.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.5
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 62.9
+    contract_quality: 71.9
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 52.8
+    operational_transparency: 50.0
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,8 +352,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

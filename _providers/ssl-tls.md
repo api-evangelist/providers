@@ -14,7 +14,7 @@ access_model:
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Ssl Tls Agentic Access
+  name: SSL/TLS Agentic Access
   operation_count: 11
   slug: ssl-tls-agentic-access
   summary_line: 11 operations · 4 acting · 1 human-in-the-loop
@@ -156,15 +156,15 @@ created: '2025-01-01'
 description: SSL/TLS (Secure Sockets Layer / Transport Layer Security) is the cryptographic protocol that secures communications over the internet. TLS 1.3 is the current standard, providing authentication, confidentiality, and integrity for HTTPS, email, VoIP, and other protocols. This covers certificate management, public key infrastructure (PKI), certificate authorities, and TLS configuration APIs from major vendors and open source projects.
 examples:
 - key_count: 4
-  name: Ssl Tls List Certificates Example
+  name: SSL/TLS List Certificates Example
   slug: ssl-tls-list-certificates-example
 - key_count: 4
-  name: Ssl Tls Request Certificate Example
+  name: SSL/TLS Request Certificate Example
   slug: ssl-tls-request-certificate-example
 finops:
 - has_sources: true
   method: generated
-  name: Ssl Tls Finops
+  name: SSL/TLS Finops
   primary_unit: ''
   service_category: Identity
   slug: ssl-tls-finops
@@ -175,7 +175,7 @@ json_schemas:
   property_count: 17
   slug: ssl-tls-certificate
 json_structures:
-- name: Ssl Tls Certificate Structure
+- name: SSL/TLS Certificate Structure
   property_count: 0
   slug: ssl-tls-certificate-structure
 jsonld:
@@ -188,7 +188,7 @@ modified: '2026-05-19'
 name: SSL/TLS
 nav: Providers
 network: true
-overview: 'SSL/TLS publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Domains API, Monitoring API, and 4 more. Tagged areas include SSL/TLS, TLS, Certificates, PKI, and Cryptography.
+overview: 'SSL/TLS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Certificates API, Domains API, Monitoring API, and 4 more. Tagged areas include SSL/TLS, TLS, Certificates, PKI, and Cryptography.
 
 
   The SSL/TLS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -196,13 +196,13 @@ overview: 'SSL/TLS publishes 7 API contracts indexed on the [APIs.io](https://ap
 
   SSL/TLS''s developer surface includes authentication, documentation, engineering blog, and 15 more developer resources.'
 plans:
-- name: Ssl Tls Plans Pricing
+- name: SSL/TLS Plans Pricing
   plan_count: 1
   slug: ssl-tls-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 7
-  name: Ssl Tls Rate Limits
+  name: SSL/TLS Rate Limits
   slug: ssl-tls-rate-limits
 rules:
 - authorship: generated
@@ -231,15 +231,15 @@ rules:
 screenshot: https://apis.io/screenshots/ssl-tls/ssl-tls-2026-06-20T194435.png
 security:
 - kind: authentication
-  name: Ssl Tls Authentication
+  name: SSL/TLS Authentication
   slug: ssl-tls-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ssl Tls Domain Security
+  name: SSL/TLS Domain Security
   slug: ssl-tls-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ssl Tls Vulnerability Disclosure
+  name: SSL/TLS Vulnerability Disclosure
   slug: ssl-tls-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ssl-tls

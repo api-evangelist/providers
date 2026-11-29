@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
   name: Convelio Agentic Access
   operation_count: 9
   slug: convelio-agentic-access
-  summary_line: 9 operations · 6 acting
+  summary_line: 9 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://api.convelio.com/v2
@@ -193,6 +197,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/convelio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/convelio/privacy/convelio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/convelio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/convelio/eligibility/convelio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/convelio-eligibility.yml
 created: '2026-08-09'
 description: Convelio is a Paris- and London-based tech-enabled fine art logistics company that moves high-value, fragile and oversized objects — paintings, sculpture, antiques and design — for galleries, auction houses, art fairs, dealers, collectors and online marketplaces. Its differentiator is an instant-pricing engine that returns an all-inclusive door-to-door shipping price (packing, crating, customs, road/air/sea freight, insurance and white-glove delivery) in place of the multi-day manual quoting the art-handling trade traditionally runs on. Convelio exposes that engine to partners as the Convelio Public API — a REST Shipping API (v2.0) documented with OpenAPI 3.1 at developers.convelio.com — plus an embeddable checkout widget, a web dashboard and a tracking surface, so marketplaces and auction platforms can price, book and track fine art shipments inside their own product.
 image: https://www.convelio.com/favicon.ico
@@ -201,14 +215,14 @@ modified: '2026-08-09'
 name: Convelio
 nav: Providers
 network: true
-overview: 'Convelio publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Shipping API and Webhook API. Tagged areas include Company, Logistics, Shipping, Fine Art, and Freight.
+overview: 'Convelio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Shipping API and Webhook API. Tagged areas include Company, Logistics, Shipping, Fine Art, and Freight.
 
 
   The Convelio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Convelio''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 20 more developer resources.'
-random_paper: 23
+  Convelio''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 22 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -224,9 +238,26 @@ rules:
   slug: convelio-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.49
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -234,12 +265,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 63.8
+    contract_quality: 68.0
     developer_ergonomics: 56.5
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +279,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 45.1
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,9 +295,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

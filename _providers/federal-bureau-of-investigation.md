@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Federal Bureau Of Investigation Agentic Access
-  operation_count: 1
+  name: Federal Bureau of Investigation Agentic Access
+  operation_count: 4
   slug: federal-bureau-of-investigation-agentic-access
-  summary_line: 1 operation
+  summary_line: 4 operations
 api_count: 1
 apis:
 - description: The FBI Crime Data Explorer (CDE) provides public access to Uniform Crime Reporting (UCR) data through a JSON API. The API exposes summary statistics, agency-level participation, offense and arrest co
@@ -69,6 +73,11 @@ collections:
   name: FBI Most Wanted
   slug: open-most-wanted-api
 common:
+- group: other
+  href: https://artifacts.apis.io/federal-bureau-of-investigation/capabilities/federal-bureau-of-investigation-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/federal-bureau-of-investigation-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/federal-bureau-of-investigation/plans/federal-bureau-of-investigation-plans-pricing.yml
   title: ''
@@ -123,7 +132,7 @@ description: The Federal Bureau of Investigation (FBI) is the domestic intellige
 finops:
 - has_sources: false
   method: generated
-  name: Federal Bureau Of Investigation Finops
+  name: Federal Bureau of Investigation Finops
   primary_unit: request
   service_category: API
   slug: federal-bureau-of-investigation-finops
@@ -134,21 +143,21 @@ modified: '2026-10-06'
 name: Federal Bureau of Investigation
 nav: Providers
 network: true
-overview: 'Federal Bureau of Investigation publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artcrimes API, Wanted API, and 1 more. Tagged areas include FBI and Federal Government.
+overview: 'Federal Bureau of Investigation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Artcrimes API, Wanted API, and 1 more. Tagged areas include FBI and Federal Government.
 
 
   The Federal Bureau of Investigation catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Federal Bureau of Investigation''s developer surface includes engineering blog, documentation, and 9 more developer resources.'
+  Federal Bureau of Investigation''s developer surface includes engineering blog, documentation, and 10 more developer resources.'
 plans:
-- name: Federal Bureau Of Investigation Plans Pricing
+- name: Federal Bureau of Investigation Plans Pricing
   plan_count: 3
   slug: federal-bureau-of-investigation-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Federal Bureau Of Investigation Rate Limits
+  name: Federal Bureau of Investigation Rate Limits
   slug: federal-bureau-of-investigation-rate-limits
 rules:
 - authorship: generated
@@ -165,28 +174,39 @@ rules:
   slug: federal-bureau-of-investigation-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 27.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.38
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.6
+    contract_quality: 51.7
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.3
+  previous_composite: 25.4
   provenance:
     agentic_access: derived
     contracts:
@@ -199,9 +219,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +230,7 @@ score:
 screenshot: https://apis.io/screenshots/federal-bureau-of-investigation/federal-bureau-of-investigation-2026-06-20T181110.png
 security:
 - kind: domain-security
-  name: Federal Bureau Of Investigation Domain Security
+  name: Federal Bureau of Investigation Domain Security
   slug: federal-bureau-of-investigation-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: federal-bureau-of-investigation

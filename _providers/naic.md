@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Naic Agentic Access
+  name: NAIC Agentic Access
   operation_count: 569
   slug: naic-agentic-access
   summary_line: 569 operations
@@ -52,6 +56,7 @@ apis:
   slug: serff-web-services
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: action entity resources exposed by the NAIC JSON:API.
   name: NAIC Action API
   slug: naic-action-api
@@ -62,16 +67,19 @@ apis:
   slug: naic-base-field-override-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: block entity resources exposed by the NAIC JSON:API.
   name: NAIC Block API
   slug: naic-block-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 9
   description: Reusable content blocks used to compose NAIC pages.
   name: NAIC Block Content API
   slug: naic-block-content-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: block_content_type entity resources exposed by the NAIC JSON:API.
   name: NAIC Block Content Type API
   slug: naic-block-content-type-api
@@ -82,26 +90,31 @@ apis:
   slug: naic-classy-paragraphs-style-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: Comment entities.
   name: NAIC Comment API
   slug: naic-comment-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: comment_type entity resources exposed by the NAIC JSON:API.
   name: NAIC Comment Type API
   slug: naic-comment-type-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: Site-wide configuration content, including the sitewide alert.
   name: NAIC Config Pages API
   slug: naic-config-pages-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: config_pages_type entity resources exposed by the NAIC JSON:API.
   name: NAIC Config Pages Type API
   slug: naic-config-pages-type-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: configurable_language entity resources exposed by the NAIC JSON:API.
   name: NAIC Configurable Language API
   slug: naic-configurable-language-api
@@ -112,11 +125,13 @@ apis:
   slug: naic-crop-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: crop_type entity resources exposed by the NAIC JSON:API.
   name: NAIC Crop Type API
   slug: naic-crop-type-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: date_format entity resources exposed by the NAIC JSON:API.
   name: NAIC Date Format API
   slug: naic-date-format-api
@@ -137,6 +152,7 @@ apis:
   slug: naic-embed-button-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: entity_browser entity resources exposed by the NAIC JSON:API.
   name: NAIC Entity Browser API
   slug: naic-entity-browser-api
@@ -147,6 +163,7 @@ apis:
   slug: naic-entity-extra-field-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: entity_form_display entity resources exposed by the NAIC JSON:API.
   name: NAIC Entity Form Display API
   slug: naic-entity-form-display-api
@@ -157,6 +174,7 @@ apis:
   slug: naic-entity-form-mode-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: entity_view_display entity resources exposed by the NAIC JSON:API.
   name: NAIC Entity View Display API
   slug: naic-entity-view-display-api
@@ -172,6 +190,7 @@ apis:
   slug: naic-event-entity-api
 - baseURL: https://services.serff.com/
   baseurl_source: declared
+  conformant_ops: 3
   description: Feeds importer configuration for state contacts, departments and meeting calendars.
   name: NAIC Feeds Feed API
   slug: naic-feeds-feed-api
@@ -540,25 +559,40 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://content.naic.org/privacy_statement.htm
+- group: commercial
+  href: https://artifacts.apis.io/naic/terms/naic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/naic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/naic/privacy/naic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/naic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/naic/eligibility/naic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/naic-eligibility.yml
 created: '2026-07-25'
 description: 'The National Association of Insurance Commissioners (NAIC) is the U.S. standard-setting and regulatory support organization created and governed by the chief insurance regulators of the 50 states, the District of Columbia and five territories. It is not a carrier and not a federal regulator - under the McCarran-Ferguson settlement the United States has no national insurance supervisor, so the NAIC is the coordinating body through which state-based regulation is made uniform. It writes the model laws, accounting practices and Annual Statement Blanks that every admitted insurer files against, operates the Financial Data Repository behind those filings, and runs the market infrastructure the industry actually transacts on: SERFF for electronic rate and form filing, State Based Systems (SBS) for producer and company licensing in roughly thirty jurisdictions, iSite+ and myNAIC for regulator analytics, OPTins for premium tax, and consumer-facing lookups such as the Consumer Information
   Source and the Life Insurance Policy Locator. Its lines of business span property and casualty, life and annuity, health, title and fraternal across the United States. Its API posture is partner-gated and closed: there is no developer portal at developer/developers/docs.naic.org (all NXDOMAIN), no documented self-serve API, and no downloadable OpenAPI anywhere on naic.org or serff.com. SERFF does operate real integration services - Legacy SPI (two-way PUSH/PULL), Legacy SIS (one-way PULL) and a Modernized Data API (one-way PULL), in PROD and BETA - but they are named only on a support checklist, provisioned by emailing wsrequest@naic.org, and fronted by Okta login walls. Bulk regulatory data is licensed by contract through idp@naic.org rather than served over an API. There is, however, one real and entirely undocumented public machine surface: content.naic.org runs Drupal 11 and serves a live, anonymously readable JSON:API v1.1 at /jsonapi, whose resource index enumerates 284 resource
   types and exposes the model law corpus with its MDL numbers, the state insurance department regulator directory, committees, insurance topics, publications, CIPR research and the newsroom. The NAIC also publishes a first-party llms.txt declaring AI usage preferences, attribution requirements and crawl limits - so its stated contract with automated consumers is more explicit than its contract with API developers.'
 examples:
 - key_count: 3
-  name: Naic Jsonapi Resource Index
+  name: NAIC Jsonapi Resource Index
   slug: naic-jsonapi-resource-index
 - key_count: 5
-  name: Naic Node Article Example
+  name: NAIC Node Article Example
   slug: naic-node-article-example
 - key_count: 5
-  name: Naic Node State Department Contact Example
+  name: NAIC Node State Department Contact Example
   slug: naic-node-state-department-contact-example
 - key_count: 5
-  name: Naic Taxonomy Model Law Example
+  name: NAIC Taxonomy Model Law Example
   slug: naic-taxonomy-model-law-example
 - key_count: 3
-  name: Naic Taxonomy States Alabama Example
+  name: NAIC Taxonomy States Alabama Example
   slug: naic-taxonomy-states-alabama-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
 layout: provider
@@ -572,8 +606,8 @@ overview: 'NAIC is listed with 73 APIs on the [APIs.io](https://apis.io/) networ
   The NAIC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NAIC''s developer surface includes authentication, code examples, engineering blog, documentation, developer portal, support, and 22 more developer resources.'
-random_paper: 3
+  NAIC''s developer surface includes authentication, code examples, engineering blog, documentation, developer portal, support, and 25 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -589,9 +623,20 @@ rules:
   slug: naic-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 34.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -599,9 +644,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 56.5
     contract_governance: 18.2
-    contract_quality: 16.5
+    contract_quality: 20.0
     developer_ergonomics: 39.9
     discoverability: 78.6
     operational_transparency: 0.0
@@ -612,7 +657,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.4
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -628,9 +673,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -639,11 +684,11 @@ score:
 screenshot: https://apis.io/screenshots/naic/naic-2026-08-07T184609.png
 security:
 - kind: authentication
-  name: Naic Authentication
+  name: NAIC Authentication
   slug: naic-authentication
   summary_line: none/cookie/saml-oidc-sso · 0 schemes
 - kind: domain-security
-  name: Naic Domain Security
+  name: NAIC Domain Security
   slug: naic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

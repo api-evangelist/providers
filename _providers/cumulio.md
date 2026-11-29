@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Authorize API from Cumulio — 1 operation(s) for authorize.
@@ -164,6 +168,31 @@ common:
   title: ''
   type: Website
   url: https://www.luzmo.com
+- group: commercial
+  href: https://artifacts.apis.io/cumulio/terms/cumulio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cumulio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cumulio/compliance/cumulio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cumulio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cumulio/eligibility/cumulio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cumulio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cumulio/ai-preferences/cumulio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cumulio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cumulio/data-license/cumulio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cumulio-data-license.yml
 coverage:
   checked: '2026-10-12'
   detail: Developer documentation at https://developer.luzmo.com renders via JavaScript and provides no machine‑readable OpenAPI or other contract.
@@ -186,12 +215,12 @@ overview: 'Cumulio is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The Cumulio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cumulio''s developer surface includes signup flow, pricing, engineering blog, documentation, and 19 more developer resources.'
+  Cumulio''s developer surface includes signup flow, pricing, engineering blog, documentation, and 24 more developer resources.'
 plans:
 - name: Cumulio Plans Pricing
   plan_count: 1
   slug: cumulio-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Cumulio Rate Limits
@@ -211,23 +240,40 @@ rules:
   slug: cumulio-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.7
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 45.5
     catalog_earned_first_party: 16.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 17.3
-    developer_ergonomics: 13.1
+    contract_quality: 18.6
+    developer_ergonomics: 19.0
     discoverability: 51.8
-    operational_transparency: 36.8
-  previous_composite: 39.1
+    operational_transparency: 40.5
+  previous_composite: 38.7
   provenance:
     conformance: derived
     contracts:
@@ -241,10 +287,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

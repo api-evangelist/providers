@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,65 +40,94 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Frankfurter Agentic Access
-  operation_count: 10
+  operation_count: 13
   slug: frankfurter-agentic-access
-  summary_line: 10 operations
-api_count: 3
+  summary_line: 13 operations
+api_count: 1
 apis:
 - baseURL: https://api.frankfurter.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Supported currency reference data
   name: Frankfurter Currencies API
+  phrasing_intents:
+  - id: getCurrencies
+    intent: List available currencies
+    question: Which currencies are available for exchange rate queries?
+  phrasing_ops: 1
   slug: frankfurter-currencies-api
 - baseURL: https://api.frankfurter.dev/v2
   baseurl_source: declared
-  description: Latest foreign exchange rates
-  name: Frankfurter Current Rates API
-  slug: frankfurter-current-rates-api
-- baseURL: https://api.frankfurter.dev/v2
-  baseurl_source: declared
-  description: Historical exchange rates for specific dates and periods
-  name: Frankfurter Historical Rates API
-  slug: frankfurter-historical-rates-api
-- baseURL: https://api.frankfurter.dev/v2
-  baseurl_source: declared
-  description: API reference data like available currencies
-  name: Frankfurter Metadata API
-  slug: frankfurter-metadata-api
-- baseURL: https://api.frankfurter.dev/v2
-  baseurl_source: declared
+  conformant_ops: 1
   description: Central-bank and institutional data providers
   name: Frankfurter Providers API
+  phrasing_intents:
+  - id: getProvider
+    intent: Look up one exchange rate provider
+    question: Which provider publishes the exchange rate for a given currency pair?
+  - id: getProviderRates
+    intent: Get a provider's exchange rates
+    question: What exchange rates does a specific provider publish?
+  - id: getProviderRate
+    intent: Get one currency pair from a provider
+    question: What is the exchange rate between two currencies from a specific provider?
+  - id: getProviders
+    intent: List available exchange rate providers
+    question: Which data providers publish exchange rates?
+  phrasing_ops: 4
   slug: frankfurter-providers-api
 - baseURL: https://api.frankfurter.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Blended currency exchange rates
   name: Frankfurter Rates API
+  phrasing_intents:
+  - id: getRates
+    intent: Get blended exchange rates
+    question: What is the current exchange rate from EUR to USD?
+  phrasing_ops: 1
   slug: frankfurter-rates-api
 - baseURL: https://api.frankfurter.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Coverage API from Frankfurter — 1 operation(s) for coverage.
   name: Frankfurter Coverage API
+  phrasing_intents:
+  - id: getCoverage
+    intent: Check the date range of available rate history
+    question: What is the earliest and latest date I can query exchange rates for?
+  phrasing_ops: 1
   slug: frankfurter-coverage-api
 - baseURL: https://api.frankfurter.dev/v2
   baseurl_source: declared
   description: The Currency API from Frankfurter — 1 operation(s) for currency.
   name: Frankfurter Currency API
+  phrasing_intents:
+  - id: getCurrency
+    intent: Get a currency's details
+    question: What does a single currency code mean, including its provider and peg?
+  phrasing_ops: 1
   slug: frankfurter-currency-api
 - baseURL: https://api.frankfurter.dev/v2
   baseurl_source: declared
   description: The Rate API from Frankfurter — 1 operation(s) for rate.
   name: Frankfurter Rate API
+  phrasing_intents:
+  - id: getRate
+    intent: Get a single exchange rate
+    question: What is the exchange rate from USD to EUR today?
+  phrasing_ops: 1
   slug: frankfurter-rate-api
-artifact_total: 90
+artifact_total: 87
 collections:
 - collection_type: open
   name: Frankfurter Currencies API
@@ -384,7 +415,7 @@ modified: '2026-05-29'
 name: Frankfurter
 nav: Providers
 network: true
-overview: 'Frankfurter publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Currencies API, Current Rates API, Historical Rates API, and 6 more. Tagged areas include Foreign Exchange, Open Source, MIT, Self-Hosted, and Public APIs.
+overview: 'Frankfurter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Currencies API, Providers API, Rates API, and 3 more. Tagged areas include Foreign Exchange, Open Source, MIT, Self-Hosted, and Public APIs.
 
 
   The Frankfurter catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -395,7 +426,7 @@ plans:
 - name: Frankfurter Plans Pricing
   plan_count: 2
   slug: frankfurter-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Frankfurter Rate Limits
@@ -426,39 +457,56 @@ rules:
   slug: frankfurter-spectral-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 35.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.96
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 70.0
+    artifact_dirs: 21
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 63.4
+    contract_quality: 71.6
     developer_ergonomics: 14.3
-    discoverability: 80.0
-    operational_transparency: 23.7
-  previous_composite: 33.4
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 14
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

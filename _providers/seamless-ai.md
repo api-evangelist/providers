@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 54.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Seamless Ai Agentic Access
+  name: Seamless.AI Agentic Access
   operation_count: 10
   slug: seamless-ai-agentic-access
   summary_line: 10 operations · 4 acting
@@ -55,8 +59,8 @@ apis:
   description: The Seamless.AI Public API v1 — nine operations covering contact and company search, asynchronous enrichment (research), result polling, org-data retrieval and the OAuth token exchange. Search and org
   name: Seamless.AI Public API
   slug: seamless-ai-public-api
-- baseURL: https://api.seamless.ai/api/client/v1
-  baseurl_source: declared
+- baseURL: https://mcp.seamless.ai
+  baseurl_source: contract
   description: The Mcp API from Seamless.AI — 1 operation(s) for mcp.
   name: Seamless.AI MCP API
   phrasing_intents:
@@ -357,40 +361,70 @@ common:
   title: ''
   type: PostmanCollection
   url: collections/seamless-ai-company-search-api.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/seamless-ai/terms/seamless-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seamless-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seamless-ai/privacy/seamless-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seamless-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seamless-ai/compliance/seamless-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seamless-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/seamless-ai/eligibility/seamless-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seamless-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/seamless-ai/ai-preferences/seamless-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/seamless-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/seamless-ai/data-license/seamless-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seamless-ai-data-license.yml
 created: '2026-05-02'
 description: Seamless.AI is a B2B sales intelligence platform that provides real-time contact and company data to help sales teams find and connect with their ideal customers. The platform uses artificial intelligence to continuously verify and update contact information including emails, direct dials and mobile numbers. Its Public API v1 is a three-hop enrichment pipeline — search, research, then collect by polling or webhook — secured with an API key in a Token header or OAuth 2.0, and metered in research credits rather than API calls. Alongside the nine-operation REST API, Seamless.AI operates a hosted Model Context Protocol server exposing 54 tools across search, research, lists, saved searches, campaigns, templates, email, calls, tasks and activity, secured with OAuth 2.1, dynamic client registration and published per-tool risk tiers.
 examples:
 - key_count: 8
-  name: Seamless Ai Get Access Token Example
+  name: Seamless.AI Get Access Token Example
   slug: seamless-ai-get-access-token-example
 - key_count: 8
-  name: Seamless Ai Get Companies Example
+  name: Seamless.AI Get Companies Example
   slug: seamless-ai-get-companies-example
 - key_count: 8
-  name: Seamless Ai Get Contacts Example
+  name: Seamless.AI Get Contacts Example
   slug: seamless-ai-get-contacts-example
 - key_count: 8
-  name: Seamless Ai Poll Company Research Results Example
+  name: Seamless.AI Poll Company Research Results Example
   slug: seamless-ai-poll-company-research-results-example
 - key_count: 8
-  name: Seamless Ai Poll Contacts Research Results Example
+  name: Seamless.AI Poll Contacts Research Results Example
   slug: seamless-ai-poll-contacts-research-results-example
 - key_count: 8
-  name: Seamless Ai Research Companies Example
+  name: Seamless.AI Research Companies Example
   slug: seamless-ai-research-companies-example
 - key_count: 8
-  name: Seamless Ai Research Contacts Example
+  name: Seamless.AI Research Contacts Example
   slug: seamless-ai-research-contacts-example
 - key_count: 8
-  name: Seamless Ai Search Companies Example
+  name: Seamless.AI Search Companies Example
   slug: seamless-ai-search-companies-example
 - key_count: 8
-  name: Seamless Ai Search Contacts Example
+  name: Seamless.AI Search Contacts Example
   slug: seamless-ai-search-contacts-example
 finops:
 - has_sources: true
   method: derived
-  name: Seamless Ai Finops
+  name: Seamless.AI Finops
   primary_unit: ''
   service_category: ''
   slug: seamless-ai-finops
@@ -404,10 +438,10 @@ json_schemas:
   property_count: 101
   slug: seamless-ai-contact
 json_structures:
-- name: Seamless Ai Company Structure
+- name: Seamless.AI Company Structure
   property_count: 51
   slug: seamless-ai-company-structure
-- name: Seamless Ai Contact Structure
+- name: Seamless.AI Contact Structure
   property_count: 101
   slug: seamless-ai-contact-structure
 jsonld:
@@ -424,21 +458,21 @@ modified: '2026-08-14'
 name: Seamless.AI
 nav: Providers
 network: true
-overview: 'Seamless.AI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Public API, MCP API, and O Auth API. Tagged areas include B2B, Contact Data, Sales Intelligence, Prospecting, and Lead Generation.
+overview: 'Seamless.AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Public API, MCP API, and O Auth API. Tagged areas include B2B, Contact Data, Sales Intelligence, Prospecting, and Lead Generation.
 
 
   The Seamless.AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Seamless.AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 52 more developer resources.'
+  Seamless.AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 58 more developer resources.'
 plans:
-- name: Seamless Ai Plans Pricing
+- name: Seamless.AI Plans Pricing
   plan_count: 3
   slug: seamless-ai-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Seamless Ai Rate Limits
+  name: Seamless.AI Rate Limits
   slug: seamless-ai-rate-limits
 rules:
 - authorship: generated
@@ -465,29 +499,52 @@ rules:
     warn: 4
   slug: seamless-ai-rules
 scopes:
-- name: Seamless Ai Scopes
+- name: Seamless.AI Scopes
   scope_count: 2
   slug: seamless-ai-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 66.8
+  band: strong
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.79
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 74.0
     catalog_earned_first_party: 20.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 66.4
     developer_ergonomics: 65.5
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 65.5
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -503,9 +560,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -513,15 +570,15 @@ score:
 screenshot: https://apis.io/screenshots/seamless-ai/seamless-ai-2026-06-20T193614.png
 security:
 - kind: authentication
-  name: Seamless Ai Authentication
+  name: Seamless.AI Authentication
   slug: seamless-ai-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Seamless Ai Domain Security
+  name: Seamless.AI Domain Security
   slug: seamless-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Seamless Ai Trust Center
+  name: Seamless.AI Trust Center
   slug: seamless-ai-trust-center
   summary_line: trust center published
 skill_count: 3

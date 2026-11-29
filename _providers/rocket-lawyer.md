@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -279,6 +283,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/rocketlawyer
+- group: commercial
+  href: https://artifacts.apis.io/rocket-lawyer/terms/rocket-lawyer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rocket-lawyer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rocket-lawyer/privacy/rocket-lawyer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rocket-lawyer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rocket-lawyer/eligibility/rocket-lawyer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rocket-lawyer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rocket-lawyer/data-license/rocket-lawyer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rocket-lawyer-data-license.yml
 created: '2026-05-25'
 description: 'Rocket Lawyer is a San Francisco, California online legal technology company that has helped over 20 million businesses and individuals get online legal help. Founded in 2008, Rocket Lawyer offers self-service lawyer-vetted legal documents (contracts, NDAs, leases, wills, living trusts, power of attorney, business formation paperwork) plus DIY business services (LLC and corporation formation, registered agent service, DBA filings, annual reports, trademark registration), RocketTax tax preparation, and an "Ask a Legal Pro" attorney network for live consultations and document review. The platform is anchored by a membership model — Standard, Plus, and Pro tiers — that bundles unlimited documents, e-signatures, Rocket Copilot AI contract review, and varying numbers of Legal Pro questions and live consultations. Rocket Lawyer also operates a partner developer program with public REST APIs — exposed through an Apigee-backed developer portal at developer.rocketlawyer.com — that lets
   third parties embed lawyer-vetted document creation, electronic signature, and event-driven workflows into their own products. Four APIs are published with OpenAPI 3.0 specifications and live sandbox + production environments: the Authentication API (OAuth 2.0 access / service / scoped tokens), the RocketDocument v2 API (interview-driven document creation), the RocketSign and Binders API (electronic signature and document bundle management), and the Events API (subscription + pull-based event notifications). Both Embedded UX components and a "build your own UX" path are supported, and partner onboarding is managed through api@rocketlawyer.com and a self-service developer portal.'
@@ -288,14 +312,14 @@ modified: '2026-05-25'
 name: Rocket Lawyer
 nav: Providers
 network: true
-overview: 'Rocket Lawyer publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Binders API, Documents API, Event Consumption API, and 5 more. Tagged areas include Legal, Legal Tech, Legal Documents, E-Signature, and Document Creation.
+overview: 'Rocket Lawyer publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Binders API, Documents API, Event Consumption API, and 5 more. Tagged areas include Legal, Legal Tech, Legal Documents, E-Signature, and Document Creation.
 
 
   The Rocket Lawyer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rocket Lawyer''s developer surface includes authentication, developer portal, getting-started guide, documentation, release notes, signup flow, support, and 30 more developer resources.'
-random_paper: 9
+  Rocket Lawyer''s developer surface includes authentication, developer portal, getting-started guide, documentation, release notes, signup flow, support, and 34 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -310,10 +334,27 @@ rules:
     warn: 11
   slug: rocket-lawyer-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.5
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -321,13 +362,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 52.4
+    contract_quality: 58.5
     developer_ergonomics: 35.7
-    discoverability: 72.3
-    operational_transparency: 28.9
-  previous_composite: 38.6
+    discoverability: 80.4
+    operational_transparency: 28.6
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     contracts:
@@ -341,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

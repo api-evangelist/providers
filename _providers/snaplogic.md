@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
-  name: Snaplogic Agentic Access
+  name: SnapLogic Agentic Access
   operation_count: 16
   slug: snaplogic-agentic-access
   summary_line: 16 operations · 9 acting · 2 human-in-the-loop
@@ -182,11 +186,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/snaplogic-community-security.txt
-- group: auth
-  href: https://artifacts.apis.io/snaplogic/well-known/snaplogic-api-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/snaplogic-api-security.txt
 - group: agent
   href: https://artifacts.apis.io/snaplogic/well-known/snaplogic-well-known.yml
   title: ''
@@ -390,16 +389,41 @@ common:
   title: ''
   type: Documentation
   url: https://docs.snaplogic.com/monitor/observe-api-metrics.html
+- group: commercial
+  href: https://artifacts.apis.io/snaplogic/terms/snaplogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snaplogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snaplogic/privacy/snaplogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snaplogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snaplogic/eligibility/snaplogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snaplogic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snaplogic/ai-preferences/snaplogic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snaplogic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snaplogic/data-license/snaplogic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snaplogic-data-license.yml
 created: '2025-06-06T00:00:00.000Z'
 description: SnapLogic provides an Agentic Integration and Applied AI Platform that securely connects applications, data, APIs and AI agents across cloud, on‑premise and hybrid environments for enterprises. The platform offers visual ETL/ELT, no‑code iPaaS, API management, legacy modernization tools, and governed AI agent execution.
 examples:
 - key_count: 4
-  name: Snaplogic List Pipeline Executions Example
+  name: SnapLogic List Pipeline Executions Example
   slug: snaplogic-list-pipeline-executions-example
 finops:
 - has_sources: true
   method: derived
-  name: Snaplogic Finops
+  name: SnapLogic Finops
   primary_unit: ''
   service_category: ''
   slug: snaplogic-finops
@@ -449,7 +473,7 @@ json_schemas:
   property_count: 3
   slug: snaplogic-user-settings
 json_structures:
-- name: Snaplogic Platform Structure
+- name: SnapLogic Platform Structure
   property_count: 0
   slug: snaplogic-platform-structure
 jsonld:
@@ -462,21 +486,21 @@ modified: '2026-05-19'
 name: SnapLogic
 nav: Providers
 network: true
-overview: 'SnapLogic publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Management API, Runtime API, Tasks API, and 4 more. Tagged areas include Artificial Intelligence, API Management, Automation, Data Integration, and Integration.
+overview: 'SnapLogic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Asset Management API, Runtime API, Tasks API, and 4 more. Tagged areas include Artificial Intelligence, API Management, Automation, Data Integration, and Integration.
 
 
   The SnapLogic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SnapLogic''s developer surface includes authentication, documentation, engineering blog, training material, pricing, support, getting-started guide, and 58 more developer resources.'
+  SnapLogic''s developer surface includes authentication, documentation, engineering blog, training material, pricing, support, getting-started guide, and 62 more developer resources.'
 plans:
-- name: Snaplogic Plans Pricing
+- name: SnapLogic Plans Pricing
   plan_count: 3
   slug: snaplogic-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Snaplogic Rate Limits
+  name: SnapLogic Rate Limits
   slug: snaplogic-rate-limits
 rules:
 - authorship: generated
@@ -504,28 +528,45 @@ rules:
   slug: snaplogic-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.96
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 80.3
+    access_clarity: 74.5
     contract_governance: 45.5
-    contract_quality: 66.0
-    developer_ergonomics: 55.4
-    discoverability: 66.1
-    operational_transparency: 36.8
+    contract_quality: 73.8
+    developer_ergonomics: 60.1
+    discoverability: 76.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.3
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -545,9 +586,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -555,11 +596,11 @@ score:
 screenshot: https://apis.io/screenshots/snaplogic/snaplogic-2026-06-20T194106.png
 security:
 - kind: authentication
-  name: Snaplogic Authentication
+  name: SnapLogic Authentication
   slug: snaplogic-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Snaplogic Domain Security
+  name: SnapLogic Domain Security
   slug: snaplogic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

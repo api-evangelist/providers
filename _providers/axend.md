@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://axend.io/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/axend/terms/axend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axend/eligibility/axend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axend-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/axend/data-license/axend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/axend-data-license.yml
 created: '2026-07-17'
 description: Axend is an online investment marketplace that connects individual investors in Latin America with private company and project investment opportunities. Operating as an aggregator, it partners with allied investment platforms and earns commissions when users register or transact through them. The platform provides portfolio-building tools to analyze projects by industry, timeline, and expected return, personalized support for managing capital, and dynamic reconfiguration so investors can adjust their preferences to optimize financial performance. Axend is a portfolio company of 500 Global. It exposes no public API, developer documentation, or SDKs at this time.
 image: https://axend.io/favicon.ico
@@ -72,13 +91,24 @@ network: true
 overview: 'Axend is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Investing, Fintech, Investment Marketplace, and Portfolio Management.
 
 
-  Axend''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 0
+  Axend''s developer surface includes engineering blog and 7 more developer resources.'
+random_paper: 8
 score:
   band: minimal
   composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 10.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.07
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,7 +116,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 1.2
@@ -98,14 +128,15 @@ score:
     regions:
     - latin-america
   previous_composite: 9.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

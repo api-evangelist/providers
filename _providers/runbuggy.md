@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: An OAuth-protected Model Context Protocol server RunBuggy operates on its application host. Discovered by probe — it is not referenced from the public developer documentation. tools/list returns 401 i
   name: RunBuggy Data Science MCP Server
   slug: mcp-datascience
-- baseURL: https://ng-staging.runbuggy.com/staging/api
-  baseurl_source: declared
+- baseURL: https://apps.runbuggy.com/staging-v2/api
+  baseurl_source: contract
   description: Companies operations.
   name: RunBuggy Companies API
   slug: runbuggy-companies-api
@@ -243,6 +247,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/runbuggy-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/runbuggy/terms/runbuggy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/runbuggy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/runbuggy/privacy/runbuggy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runbuggy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/runbuggy/eligibility/runbuggy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/runbuggy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/runbuggy/data-license/runbuggy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/runbuggy-data-license.yml
 created: '2026-08-05'
 description: RunBuggy is a Phoenix, Arizona based technology company operating an open, automotive-focused vehicle transportation marketplace and TMS that connects car shippers — dealers, auctions, OEMs, rental and fleet operators — with car haulers and transporters. Its products are the RunBuggy Marketplace (transportation-as-a-service for finding, moving and tracking a vehicle), RunBuggy HITCH (a cloud transportation management system that connects to an existing dealer or auction management system and transporter network), RunBuggy One (personal vehicle shipping) and RunBot (a generative-AI assistant applied to order resolution and delivery-exception prediction). RunBuggy publishes a public Shippers API — Swagger 2.0 definitions for Orders, Vehicle Transfer Orders, Gate Passes, Webhooks, Companies and Authentication — at docs.runbuggy.com, and operates an OAuth-protected Model Context Protocol server for its data-science surface.
 image: https://runbuggy.com/wp-content/uploads/2019/05/logo.png
@@ -255,14 +279,14 @@ modified: '2026-08-05'
 name: RunBuggy
 nav: Providers
 network: true
-overview: 'RunBuggy publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Orders API, Token API, and 3 more. Tagged areas include Company, Automotive, Logistics, Transportation, and Vehicle Shipping.
+overview: 'RunBuggy publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Companies API, Orders API, Token API, and 3 more. Tagged areas include Company, Automotive, Logistics, Transportation, and Vehicle Shipping.
 
 
   The RunBuggy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  RunBuggy''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 26 more developer resources.'
-random_paper: 19
+  RunBuggy''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 30 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -277,15 +301,32 @@ rules:
     warn: 9
   slug: runbuggy-rules
 scopes:
-- name: Runbuggy Scopes
+- name: RunBuggy Scopes
   scope_count: 1
   slug: runbuggy-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 47.9
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.56
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -293,13 +334,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 53.8
+    contract_quality: 54.3
     developer_ergonomics: 63.7
     discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 47.9
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.6
   provenance:
     conformance: derived
     contracts:
@@ -315,8 +362,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -324,19 +371,19 @@ score:
 screenshot: https://apis.io/screenshots/runbuggy/runbuggy-2026-08-17T081656.png
 security:
 - kind: authentication
-  name: Runbuggy Authentication
+  name: RunBuggy Authentication
   slug: runbuggy-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Runbuggy Domain Security
+  name: RunBuggy Domain Security
   slug: runbuggy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Runbuggy Vulnerability Disclosure
+  name: RunBuggy Vulnerability Disclosure
   slug: runbuggy-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Runbuggy Trust Center
+  name: RunBuggy Trust Center
   slug: runbuggy-trust-center
   summary_line: trust center published
 skill_count: 4

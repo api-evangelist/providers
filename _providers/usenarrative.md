@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
-  name: Usenarrative Agentic Access
+  name: Narrative Sports Agentic Access
   operation_count: 24
   slug: usenarrative-agentic-access
   summary_line: 24 operations · 10 acting · 1 human-in-the-loop
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://api.narrative-sports.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Narrative Sports — 1 operation(s) for health.
   name: Narrative Sports Health API
   slug: usenarrative-health-api
@@ -99,6 +104,11 @@ collections:
   name: Narrative Sports Health Tasks API
   slug: open-usenarrative-tasks-api
 common:
+- group: other
+  href: https://artifacts.apis.io/usenarrative/capabilities/usenarrative-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/usenarrative-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/usenarrative/plans/usenarrative-plans-pricing.yml
   title: ''
@@ -216,12 +226,37 @@ common:
   title: ''
   type: Authentication
   url: authentication/usenarrative-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/usenarrative/terms/usenarrative-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usenarrative-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/usenarrative/privacy/usenarrative-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usenarrative-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usenarrative/eligibility/usenarrative-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/usenarrative-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/usenarrative/ai-preferences/usenarrative-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/usenarrative-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/usenarrative/data-license/usenarrative-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/usenarrative-data-license.yml
 created: '2026-07-17'
 description: Narrative Sports (Narrative AI Inc., YC Fall 2025, listed by Y Combinator as "usenarrative") is an AI-powered sports content platform that automates the creation and distribution of broadcast-ready highlight videos for broadcasters, teams, and leagues. Its API ingests live SRT streams for soccer and MMA, detects key moments in real time, and returns rendered clips in multiple aspect ratios, single-game recaps, multi-game highlight packages, and OTIO edit timelines.
 finops:
 - has_sources: true
   method: derived
-  name: Usenarrative Finops
+  name: Narrative Sports Finops
   primary_unit: ''
   service_category: ''
   slug: usenarrative-finops
@@ -232,18 +267,18 @@ modified: '2026-07-21'
 name: Narrative Sports
 nav: Providers
 network: true
-overview: 'Narrative Sports publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Highlight Packages API, Highlights API, and 3 more. Tagged areas include Sports, Video, Artificial Intelligence, Highlights, and Broadcasting.
+overview: 'Narrative Sports publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Health API, Highlight Packages API, Highlights API, and 3 more. Tagged areas include Sports, Video, Artificial Intelligence, Highlights, and Broadcasting.
 
 
   The Narrative Sports catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Narrative Sports'' developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, authentication, and 19 more developer resources.'
+  Narrative Sports'' developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, authentication, and 25 more developer resources.'
 plans:
-- name: Usenarrative Plans Pricing
+- name: Narrative Sports Plans Pricing
   plan_count: 1
   slug: usenarrative-plans-pricing
-random_paper: 9
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -259,23 +294,40 @@ rules:
   slug: usenarrative-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.52
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 51.2
+    contract_quality: 58.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 45.6
+    operational_transparency: 23.8
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,11 +353,11 @@ score:
 screenshot: https://apis.io/screenshots/usenarrative/usenarrative-2026-08-17T082657.png
 security:
 - kind: authentication
-  name: Usenarrative Authentication
+  name: Narrative Sports Authentication
   slug: usenarrative-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Usenarrative Domain Security
+  name: Narrative Sports Domain Security
   slug: usenarrative-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

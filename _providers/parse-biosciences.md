@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -114,6 +118,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/parse-biosciences-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/parse-biosciences/terms/parse-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parse-biosciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parse-biosciences/privacy/parse-biosciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parse-biosciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parse-biosciences/eligibility/parse-biosciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parse-biosciences-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parse-biosciences/ai-preferences/parse-biosciences-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parse-biosciences-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parse-biosciences/data-license/parse-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parse-biosciences-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: Trailmaker's backend at api.app.trailmaker.parsebiosciences.com is live and answers every anonymous route with 401 "The request does not contain an authentication token.", and the only documentation Parse publishes for it is a Zendesk Help Center of end-user guides that assume a signed-in Trailmaker tenant — there is no public API reference, no spec at any discovery path, and the FASTQ upload token is minted inside the signed-in app.
@@ -139,21 +168,32 @@ network: true
 overview: 'Parse Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Life Sciences, Genomics, and Single-Cell Sequencing.
 
 
-  Parse Biosciences'' developer surface includes engineering blog, support, and 13 more developer resources.'
+  Parse Biosciences'' developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Parse Biosciences Plans Pricing
   plan_count: 0
   slug: parse-biosciences-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Parse Biosciences Rate Limits
   slug: parse-biosciences-rate-limits
 score:
   band: emerging
-  composite: 15.4
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.97
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,12 +201,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -174,7 +214,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.4
+  previous_composite: 18.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -183,9 +223,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

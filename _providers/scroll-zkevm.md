@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Scroll Zkevm Agentic Access
+  name: Scroll Agentic Access
   operation_count: 1
   slug: scroll-zkevm-agentic-access
   summary_line: 1 operation · 1 acting
@@ -151,7 +155,7 @@ description: Scroll is a native zkEVM Layer 2 for Ethereum, built by Scroll Foun
 finops:
 - has_sources: false
   method: generated
-  name: Scroll Zkevm Finops
+  name: Scroll Finops
   primary_unit: ''
   service_category: API
   slug: scroll-zkevm-finops
@@ -162,7 +166,7 @@ modified: '2026-05-23'
 name: Scroll
 nav: Providers
 network: true
-overview: 'Scroll publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including JSON-RPC API, and 8 more. Tagged areas include zkEVM, Layer 2, Ethereum, Rollup, and Zero Knowledge.
+overview: 'Scroll publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including JSON-RPC API, and 8 more. Tagged areas include zkEVM, Layer 2, Ethereum, Rollup, and Zero Knowledge.
 
 
   The Scroll catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -170,13 +174,13 @@ overview: 'Scroll publishes 9 API contracts indexed on the [APIs.io](https://api
 
   Scroll''s developer surface includes documentation, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
-- name: Scroll Zkevm Plans Pricing
+- name: Scroll Plans Pricing
   plan_count: 1
   slug: scroll-zkevm-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Scroll Zkevm Rate Limits
+  name: Scroll Rate Limits
   slug: scroll-zkevm-rate-limits
 rules:
 - authorship: generated
@@ -193,7 +197,24 @@ rules:
   slug: scroll-zkevm-rules
 score:
   band: emerging
-  composite: 25.8
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.89
   coverage:
     artifact_dirs: 14
     catalog_earned: 45.5
@@ -203,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 25.8
+    operational_transparency: 23.8
+  previous_composite: 25.9
   provenance:
     agentic_access: derived
     contracts:
@@ -222,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -232,7 +253,7 @@ score:
 screenshot: https://apis.io/screenshots/scroll-zkevm/scroll-zkevm-2026-06-20T193608.png
 security:
 - kind: domain-security
-  name: Scroll Zkevm Domain Security
+  name: Scroll Domain Security
   slug: scroll-zkevm-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: scroll-zkevm

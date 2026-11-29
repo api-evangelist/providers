@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-11-28'
 api_count: 14
 apis:
 - description: 'PennyLane is the flagship open-source Python framework for quantum differentiable programming — train and optimize variational quantum circuits with the same automatic differentiation engines used in '
@@ -204,6 +208,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.xanadu.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/xanadu-ai/terms/xanadu-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xanadu-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xanadu-ai/privacy/xanadu-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xanadu-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xanadu-ai/eligibility/xanadu-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xanadu-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xanadu-ai/ai-preferences/xanadu-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xanadu-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xanadu-ai/data-license/xanadu-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xanadu-ai-data-license.yml
 created: '2026-05-25'
 description: Xanadu is a Canadian photonic quantum computing company building room-temperature, fault-tolerant, scalable quantum computers based on photonic continuous-variable (CV) and Gaussian boson sampling architectures. Xanadu maintains a large open-source software stack — most notably PennyLane (the cross-platform framework for quantum differentiable programming, quantum chemistry, and quantum machine learning), Catalyst (a JIT/MLIR compiler for hybrid quantum-classical programs), the PennyLane Lightning family of high-performance state-vector and tensor-network simulators, the PennyLane Plugin ecosystem (Qiskit/IBM, AWS Braket, Cirq, Rigetti, IonQ, AQT, Quantinuum, Qulacs, ProjectQ, and Xanadu's own Strawberry Fields), MrMustard, Jet, FlamingPy, The Walrus, Blackbird (the CV quantum assembly language), XIR, and the Xanadu Quantum Codebook. Xanadu hardware milestones include the X8 photonic chip, Borealis (quantum advantage demonstration on a 216-mode programmable Gaussian boson sampler),
   and Aurora (the first modular, networked photonic quantum computer combining server racks and kilometres of optical fibre). The Xanadu Cloud — the original photonic-hardware-as-a-service offering with REST/Python/CLI access to Borealis and X8 — has been retired (the `xanadu-cloud-client` and Strawberry Fields repos are archived), and Xanadu's developer-facing surface today centres on the PennyLane Python ecosystem and hardware execution via PennyLane plugins against partner cloud platforms.
@@ -264,13 +293,29 @@ network: true
 overview: 'Xanadu is listed with 14 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Quantum Computing, Photonic Quantum, Quantum Machine Learning, Quantum Chemistry, and Differentiable Programming.
 
 
-  Xanadu''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, YouTube channel, release notes, and 23 more developer resources.'
-random_paper: 0
+  Xanadu''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, YouTube channel, release notes, and 28 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 30.8
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: base
+      contribution: 3.56
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 29.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.89
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -278,12 +323,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 61.9
     discoverability: 62.5
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -292,15 +337,16 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 30.8
+  previous_composite: 31.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -309,7 +355,7 @@ score:
 screenshot: https://apis.io/screenshots/xanadu-ai/xanadu-ai-2026-09-02T171101.png
 security:
 - kind: domain-security
-  name: Xanadu Ai Domain Security
+  name: Xanadu Domain Security
   slug: xanadu-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: xanadu-ai

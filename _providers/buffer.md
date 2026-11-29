@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for scheduling and publishing posts, managing social media channels, handling content ideas and idea groups, post templates, and accessing normalized post metrics across 11 major social me
@@ -241,6 +245,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/buffer-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/buffer/terms/buffer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buffer-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/buffer/deprecation/buffer-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/buffer-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buffer/eligibility/buffer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buffer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buffer/ai-preferences/buffer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buffer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buffer/data-license/buffer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buffer-data-license.yml
 created: '2026-06-13'
 description: Buffer is a social media scheduling, publishing and analytics platform with a GraphQL API for scheduling posts, managing content queues and ideas, working with post templates, accessing normalized engagement metrics, and publishing across eleven social channels including Instagram, LinkedIn, X, TikTok, Facebook, Threads, Pinterest, Bluesky, YouTube, Mastodon and Google Business Profiles. Access is by personal API key or OAuth 2.0 with PKCE, and Buffer also operates a hosted Model Context Protocol server plus a first-party CLI that ships installable agent skills. The legacy REST API is being retired on February 1, 2027.
 finops:
@@ -267,7 +296,7 @@ network: true
 overview: 'Buffer is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, Scheduling, Analytics, Publishing, and Content Management.
 
 
-  Buffer''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 36 more developer resources.'
+  Buffer''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 41 more developer resources.'
 plans:
 - name: Buffer Plans Pricing
   plan_count: 3
@@ -287,9 +316,20 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.1
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 62.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.35
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -297,13 +337,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 39.4
+    contract_quality: 45.1
     developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 67.1
+    operational_transparency: 59.5
+  previous_composite: 67.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -320,8 +360,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Wakatime Agentic Access
+  name: WakaTime Agentic Access
   operation_count: 51
   slug: wakatime-agentic-access
   summary_line: 51 operations · 11 acting
@@ -73,6 +77,7 @@ apis:
   slug: wakatime-durations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Available editor plugins and versions.
   name: WakaTime Editors API
   slug: wakatime-editors-api
@@ -98,11 +103,13 @@ apis:
   slug: wakatime-insights-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Programming languages.
   name: WakaTime Languages API
   slug: wakatime-languages-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: Public and private leaderboard rankings.
   name: WakaTime Leaderboards API
   slug: wakatime-leaderboards-api
@@ -113,6 +120,7 @@ apis:
   slug: wakatime-machines-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: WakaTime infrastructure metadata.
   name: WakaTime Meta API
   slug: wakatime-meta-api
@@ -182,7 +190,7 @@ arazzos:
 - description: Assemble a snapshot of the authenticated user's profile, all-time totals, recent stats, and projects.
   name: WakaTime User Profile Overview
   slug: wakatime-user-profile-overview-workflow
-artifact_total: 73
+artifact_total: 84
 collections:
 - collection_type: postman
   name: WakaTime API
@@ -738,34 +746,97 @@ common:
   title: MCP Server (pipeworx-io, third-party)
   type: Tools
   url: https://github.com/pipeworx-io/mcp-wakatime
+- group: commercial
+  href: https://artifacts.apis.io/wakatime/terms/wakatime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wakatime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/privacy/wakatime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wakatime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/compliance/wakatime-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wakatime-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/eligibility/wakatime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wakatime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wakatime/ai-preferences/wakatime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wakatime-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wakatime/data-license/wakatime-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wakatime-data-license.yml
 created: '2026-05-28'
 description: WakaTime is an automated time-tracking and productivity analytics service for software developers. IDE plugins (VS Code, JetBrains, Vim, Emacs, Sublime, Xcode, Visual Studio, Eclipse, and many more) send heartbeats describing the file, project, language, branch, and editor a developer is working in, and the WakaTime API v1 aggregates that data into dashboards, summaries, stats, goals, leaderboards, and team/organization dashboards. WakaTime also offers private leaderboards, code-time-on-commit enrichment for GitHub/GitLab/Bitbucket, embeddable charts, and a full data export.
 examples:
 - key_count: 2
-  name: Wakatime Create Heartbeat Example
+  name: WakaTime Create Heartbeat Example
   slug: wakatime-create-heartbeat-example
 - key_count: 2
-  name: Wakatime Get Stats Last 7 Days Example
+  name: WakaTime Get Stats Last 7 Days Example
   slug: wakatime-get-stats-last-7-days-example
 - key_count: 2
-  name: Wakatime List Leaders Example
+  name: WakaTime List Leaders Example
   slug: wakatime-list-leaders-example
 - key_count: 2
-  name: Wakatime List Summaries Example
+  name: WakaTime List Summaries Example
   slug: wakatime-list-summaries-example
 finops:
 - has_sources: true
   method: derived
-  name: Wakatime Finops
+  name: WakaTime Finops
   primary_unit: developer
   service_category: ''
   slug: wakatime-finops
   template: false
 image: https://wakatime.com/static/img/wakatime.svg
 json_schemas:
+- name: AllTimeSinceToday
+  property_count: 7
+  slug: wakatime-all-time-since-today
+- name: Commit
+  property_count: 23
+  slug: wakatime-commit
+- name: CustomRuleInput
+  property_count: 4
+  slug: wakatime-custom-rule-input
+- name: CustomRule
+  property_count: 6
+  slug: wakatime-custom-rule
+- name: DataDump
+  property_count: 10
+  slug: wakatime-data-dump
+- name: Duration
+  property_count: 10
+  slug: wakatime-duration
+- name: ExternalDurationInput
+  property_count: 10
+  slug: wakatime-external-duration-input
+- name: ExternalDuration
+  property_count: 14
+  slug: wakatime-external-duration
+- name: Goal
+  property_count: 22
+  slug: wakatime-goal
 - name: Heartbeat
   property_count: 21
   slug: wakatime-heartbeat
+- name: Project
+  property_count: 12
+  slug: wakatime-project
+- name: Stats
+  property_count: 31
+  slug: wakatime-stats
 - name: SummaryDay
   property_count: 11
   slug: wakatime-summary
@@ -773,7 +844,7 @@ json_schemas:
   property_count: 27
   slug: wakatime-user
 json_structures:
-- name: Wakatime Heartbeat Structure
+- name: WakaTime Heartbeat Structure
   property_count: 21
   slug: wakatime-heartbeat-structure
 jsonld:
@@ -792,18 +863,18 @@ overview: 'WakaTime is listed with 20 APIs on the [APIs.io](https://apis.io/) ne
   The WakaTime catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WakaTime''s developer surface includes authentication, code examples, documentation, API reference, signup flow, pricing, engineering blog, and 109 more developer resources.'
+  WakaTime''s developer surface includes authentication, code examples, documentation, API reference, signup flow, pricing, engineering blog, and 115 more developer resources.'
 plans:
-- name: Wakatime Plans Pricing
+- name: WakaTime Plans Pricing
   plan_count: 9
   slug: wakatime-plans-pricing
-- name: Wakatime Price Estimates
+- name: WakaTime Price Estimates
   plan_count: 0
   slug: wakatime-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Wakatime Rate Limits
+  name: WakaTime Rate Limits
   slug: wakatime-rate-limits
 rules:
 - authorship: generated
@@ -830,15 +901,32 @@ rules:
     warn: 26
   slug: wakatime-rules
 scopes:
-- name: Wakatime Scopes
+- name: WakaTime Scopes
   scope_count: 8
   slug: wakatime-scopes
   summary_line: 8 scopes · authorizationCode/implicit
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.6
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 34
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -846,13 +934,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 27.3
-    contract_quality: 27.3
+    contract_quality: 28.6
     developer_ergonomics: 51.2
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 53.9
+    discoverability: 78.6
+    operational_transparency: 21.4
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     contracts:
@@ -866,8 +954,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -875,19 +963,19 @@ score:
 screenshot: https://apis.io/screenshots/wakatime/wakatime-2026-06-20T201207.png
 security:
 - kind: authentication
-  name: Wakatime Authentication
+  name: WakaTime Authentication
   slug: wakatime-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Wakatime Domain Security
+  name: WakaTime Domain Security
   slug: wakatime-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wakatime Vulnerability Disclosure
+  name: WakaTime Vulnerability Disclosure
   slug: wakatime-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Wakatime Trust Center
+  name: WakaTime Trust Center
   slug: wakatime-trust-center
   summary_line: SOC 2, ISO 27001
 slug: wakatime

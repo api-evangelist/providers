@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Live Shopify-hosted storefront MCP endpoint for the Yeeps store, exposing catalog search, cart management, product details, and shop policy/FAQ tools over JSON-RPC (streamable HTTP). Probed live 2026-
@@ -101,6 +105,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/trass-games-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/trass-games/terms/trass-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trass-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trass-games/privacy/trass-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trass-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trass-games/eligibility/trass-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trass-games-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trass-games/ai-preferences/trass-games-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trass-games-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trass-games/data-license/trass-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trass-games-data-license.yml
 created: '2026-07-17'
 description: Trass Games is an a16z-backed independent VR game studio best known for Yeeps - Hide and Seek, a free-to-play social hide-and-seek and building game on Meta Quest, and Gods of Gravity, an arcade space RTS. The studio ships a Yeeps companion app for iOS and Android, sells plush, maker-kit, and apparel merchandise through Shopify storefronts at yeeps.com and godsofgravityvr.com, and runs a community licensing program for creators. Trass Games publishes no first-party developer API, but its storefronts expose agent-ready commerce surfaces including llms.txt, agents.md, a Universal Commerce Protocol (UCP) merchant profile, and a live storefront MCP endpoint.
 image: https://yeeps.com/cdn/shop/files/yeeps-head-full-color.png
@@ -116,13 +145,24 @@ network: true
 overview: 'Trass Games is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Virtual Reality, VR Games, Meta Quest, and Social Games.
 
 
-  Trass Games'' developer surface includes support and 12 more developer resources.'
-random_paper: 23
+  Trass Games'' developer surface includes support and 17 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 17.0
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 17.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.17
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -130,13 +170,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 75.0
-    operational_transparency: 5.3
-  previous_composite: 17.0
+    operational_transparency: 4.8
+  previous_composite: 18.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -145,9 +185,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

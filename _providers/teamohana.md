@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Teamohana Agentic Access
+  name: TeamOhana Agentic Access
   operation_count: 14
   slug: teamohana-agentic-access
   summary_line: 14 operations · 4 acting
@@ -216,12 +220,42 @@ common:
   title: ''
   type: Website
   url: https://teamohana.com/
+- group: commercial
+  href: https://artifacts.apis.io/teamohana/terms/teamohana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teamohana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teamohana/privacy/teamohana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teamohana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teamohana/compliance/teamohana-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/teamohana-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/teamohana/eligibility/teamohana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teamohana-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/teamohana/ai-preferences/teamohana-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/teamohana-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/teamohana/data-license/teamohana-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/teamohana-data-license.yml
 created: '2026-07-17'
 description: TeamOhana is an HR-technology company that provides a headcount management and planning platform serving as a single source of truth for a company's people budget. It connects Finance, HR, and Talent Acquisition teams around real-time, approved headcount so organizations can plan, track, and control hiring against budget in one collaborative workflow rather than across disconnected spreadsheets. The platform integrates with HRIS, ATS, and financial planning systems (Workday, SAP SuccessFactors, Bamboo HR, HiBob, UKG, Personio, Namely, Greenhouse-class ATS, and Pigment). Its Public API exposes SCIM 2.0 user provisioning plus Headcount, Discovery, and Scenario endpoints for planning and reporting. TeamOhana is backed by Sierra Ventures and runs a security program that is SOC 2 and ISO 27001 certified (verified via its public trust center).
 finops:
 - has_sources: true
   method: derived
-  name: Teamohana Finops
+  name: TeamOhana Finops
   primary_unit: employee
   service_category: ''
   slug: teamohana-finops
@@ -232,24 +266,24 @@ modified: '2026-07-21'
 name: TeamOhana
 nav: Providers
 network: true
-overview: 'TeamOhana publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Headcount API, Scenario API, and 1 more. Tagged areas include Company, Human Resources, Headcount Management, Headcount Planning, and Workforce Planning.
+overview: 'TeamOhana publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Discovery API, Headcount API, Scenario API, and 1 more. Tagged areas include Company, Human Resources, Headcount Management, Headcount Planning, and Workforce Planning.
 
 
   The TeamOhana catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TeamOhana''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, signup flow, support, and 21 more developer resources.'
+  TeamOhana''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, signup flow, support, and 27 more developer resources.'
 plans:
-- name: Teamohana Plans Pricing
+- name: TeamOhana Plans Pricing
   plan_count: 7
   slug: teamohana-plans-pricing
-- name: Teamohana Price Estimates
+- name: TeamOhana Price Estimates
   plan_count: 0
   slug: teamohana-price-estimates
 random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Teamohana Rate Limits
+  name: TeamOhana Rate Limits
   slug: teamohana-rate-limits
 rules:
 - authorship: generated
@@ -266,23 +300,40 @@ rules:
   slug: teamohana-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 18.8
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.75
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 52.8
+    contract_quality: 59.3
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 58.6
+    operational_transparency: 38.1
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,9 +349,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -308,15 +359,15 @@ score:
 screenshot: https://apis.io/screenshots/teamohana/teamohana-2026-08-17T082257.png
 security:
 - kind: authentication
-  name: Teamohana Authentication
+  name: TeamOhana Authentication
   slug: teamohana-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Teamohana Domain Security
+  name: TeamOhana Domain Security
   slug: teamohana-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Teamohana Trust Center
+  name: TeamOhana Trust Center
   slug: teamohana-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 2

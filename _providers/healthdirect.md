@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 12.1
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://api.fhir.nhsd.healthdirect.org.au/v4
@@ -196,25 +200,66 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/healthdirect/terms/healthdirect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/healthdirect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/healthdirect/privacy/healthdirect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/healthdirect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/healthdirect/compliance/healthdirect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/healthdirect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/healthdirect/eligibility/healthdirect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/healthdirect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/healthdirect/ai-preferences/healthdirect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/healthdirect-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/healthdirect/data-license/healthdirect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/healthdirect-data-license.yml
 created: '2026-07-24'
 description: Healthdirect Australia is a national, government-owned, not-for-profit organisation that operates core Australian digital-health infrastructure and consumer health services on behalf of the Commonwealth, states, and territories. It runs the free healthdirect symptom checker and health advice service and, most relevant to developers, delivers the National Health Services Directory (NHSD) — the authoritative national directory of health services and practitioners, covering more than 400,000 service and practitioner records. Healthdirect exposes the NHSD to government, commercial, and clinical software developers through standards-based HL7 FHIR APIs (aligned to the HL7 AU Provider Directory / AU-PD implementation guide, using SNOMED CT-AU terminology and G-NAF geocoded addresses), a FHIR bulk data export, a FHIR ingestion/data-acquisition hub for contributing sources, an embeddable NHSD search widget, and a Provider Appointments API that surfaces real-time appointment availability
   from certified booking platforms. Integration is gated behind a formal onboarding and test-environment registration process, and APIs are secured with OAuth 2.0 client-credentials plus an API key. Home market is Australia.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
 layout: provider
-modified: '2026-07-24T18:00:00Z'
+modified: '2026-07-24'
 name: Healthdirect Australia
 nav: Providers
 network: true
 overview: 'Healthdirect Australia is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including NHSD FHIR API, and 4 more. Tagged areas include Healthcare, Australia, FHIR, HL7, and Interoperability.
 
 
-  Healthdirect Australia''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 23 more developer resources.'
+  Healthdirect Australia''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 29 more developer resources.'
 random_paper: 17
 score:
   band: thin
-  composite: 36.1
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    base: 35.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.2
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -222,12 +267,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 70.4
     discoverability: 69.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -235,7 +280,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 36.1
+  previous_composite: 38.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -246,8 +291,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,15 +301,15 @@ score:
 screenshot: https://apis.io/screenshots/healthdirect/healthdirect-2026-07-25T220837.png
 security:
 - kind: authentication
-  name: Healthdirect Authentication
+  name: Healthdirect Australia Authentication
   slug: healthdirect-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Healthdirect Domain Security
+  name: Healthdirect Australia Domain Security
   slug: healthdirect-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Healthdirect Vulnerability Disclosure
+  name: Healthdirect Australia Vulnerability Disclosure
   slug: healthdirect-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -74,6 +78,21 @@ common:
   title: ''
   type: x-Careers
   url: https://asapwork.teamtailor.com/
+- group: commercial
+  href: https://artifacts.apis.io/asap-work/terms/asap-work-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/asap-work-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/asap-work/privacy/asap-work-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asap-work-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asap-work/eligibility/asap-work-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/asap-work-eligibility.yml
 created: '2026-07-17'
 description: Asap.work is a next-generation temporary staffing, permanent placement, and freelance recruitment platform for the French construction and skilled-trades sector (BTP - Batiment et Travaux Publics). It connects tradespeople with short-term missions, permanent roles, and freelance projects through a mobile app and a network of consultants, and layers on worker benefits such as housing assistance, medical consultations, training via asap.academy, and wage advances. The company is backed by speedinvest and is expanding toward the United States. Asap.work publishes no public developer API, developer portal, or API documentation; this profile was added to the API Evangelist network as a portfolio-lead stub and, on enrichment, was confirmed to have no machine-readable API surface (searched 2026-07-18).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/asap-work.png
@@ -85,13 +104,24 @@ network: true
 overview: 'Asap Work is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Staffing, Recruiting, Construction, and Temporary Work.
 
 
-  Asap Work''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 5
+  Asap Work''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 7
 score:
   band: minimal
-  composite: 8.8
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 18.8
+      score: 7.8
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.13
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,7 +129,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -119,15 +149,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 8.8
+  previous_composite: 10.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

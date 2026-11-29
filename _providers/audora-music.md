@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation for Audora's music distribution platform, as described on the guides page. No machine‑readable contract was found.
@@ -108,6 +112,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://audora.music/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/audora-music/terms/audora-music-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/audora-music-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/audora-music/privacy/audora-music-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audora-music-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/audora-music/eligibility/audora-music-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/audora-music-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/audora-music/ai-preferences/audora-music-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/audora-music-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/audora-music/data-license/audora-music-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/audora-music-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: No OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract could be located despite documented API pages.
@@ -131,31 +160,48 @@ network: true
 overview: 'Audora is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Music, Distribution, Promotion, Independent Artists, and Metalmedia Group.
 
 
-  Audora''s developer surface includes changelog, documentation, pricing, and 11 more developer resources.'
+  Audora''s developer surface includes changelog, documentation, pricing, and 16 more developer resources.'
 plans:
-- name: Audora Music Plans Pricing
+- name: Audora Plans Pricing
   plan_count: 9
   slug: audora-music-plans-pricing
-random_paper: 2
+random_paper: 4
 score:
   band: emerging
-  composite: 17.3
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 23.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.72
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 57.5
-    operational_transparency: 7.9
-  previous_composite: 23.1
+    developer_ergonomics: 9.5
+    discoverability: 78.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.7
   provenance:
     mcp: first-party
   regulatory:
@@ -163,17 +209,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Audora Music Domain Security
+  name: Audora Domain Security
   slug: audora-music-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: audora-music

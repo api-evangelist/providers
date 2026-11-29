@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,13 +27,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -63,21 +68,80 @@ apis:
   baseurl_source: declared
   description: Business Central company entities
   name: Microsoft Dynamics 365 Business Central Companies API
+  phrasing_intents:
+  - id: companies_list
+    intent: List companies in Business Central
+    question: Which companies exist in my Business Central tenant?
+  - id: companies_get
+    intent: Get a company
+    question: How do I look up one company by its ID?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-business-central-companies-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Customer master data
   name: Microsoft Dynamics 365 Business Central Customers API
+  phrasing_intents:
+  - id: customers_list
+    intent: List customers in a company
+    question: Which customers are set up in my Dynamics 365 Business Central company?
+  - id: customers_create
+    intent: Create a customer
+    question: How do I add a new customer to my company?
+  - id: customers_get
+    intent: Get a customer
+    question: What are the details of one customer?
+  - id: customers_update
+    intent: Update a customer
+    question: How do I change a customer's address or email?
+  - id: customers_delete
+    intent: Delete a customer
+    question: How do I remove a customer from my company?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-business-central-customers-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Item master data
   name: Microsoft Dynamics 365 Business Central Items API
+  phrasing_intents:
+  - id: items_list
+    intent: List items in a company
+    question: What items are set up in my Business Central company?
+  - id: items_create
+    intent: Create an item
+    question: How do I add a new item to a company?
+  - id: items_get
+    intent: Get an item
+    question: How do I look up one item by ID?
+  - id: items_update
+    intent: Update an item
+    question: How do I change an item's details?
+  - id: items_delete
+    intent: Delete an item
+    question: How do I delete an item from a company?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-business-central-items-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Vendor master data
   name: Microsoft Dynamics 365 Business Central Vendors API
+  phrasing_intents:
+  - id: vendors_list
+    intent: List vendors in a company
+    question: Which vendors are set up in my company?
+  - id: vendors_create
+    intent: Create a vendor
+    question: How do I add a new vendor?
+  - id: vendors_get
+    intent: Get a vendor
+    question: What are the details of one vendor?
+  - id: vendors_update
+    intent: Update a vendor
+    question: How do I change a vendor's address?
+  - id: vendors_delete
+    intent: Delete a vendor
+    question: How do I remove a vendor?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-business-central-vendors-api
 - description: Remote Model Context Protocol server for Business Central, reached at https://mcp.businesscentral.dynamics.com with Microsoft Entra ID OAuth; exposes configured API tools plus dynamic tools (list_comp
   name: Business Central MCP Server
@@ -89,18 +153,55 @@ apis:
   baseurl_source: declared
   description: Purchase order documents
   name: Microsoft Dynamics 365 Business Central Purchase Orders API
+  phrasing_intents:
+  - id: purchaseOrders_list
+    intent: List purchase orders
+    question: Which purchase orders have been raised in my company?
+  - id: purchaseOrders_create
+    intent: Create a purchase order
+    question: How do I raise a new purchase order?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-business-central-purchase-orders-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{tenant}/{environment}/ODataV4
   baseurl_source: declared
   description: Sales invoice documents
   name: Microsoft Dynamics 365 Business Central Sales Invoices API
+  phrasing_intents:
+  - id: salesInvoices_list
+    intent: List a company's sales invoices
+    question: Which sales invoices have been issued in my company?
+  - id: salesInvoices_create
+    intent: Create a sales invoice
+    question: How do I post a new sales invoice for a customer?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-business-central-sales-invoices-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{tenant}/{environment}/ODataV4
   baseurl_source: declared
   description: Sales order documents
   name: Microsoft Dynamics 365 Business Central Sales Orders API
+  phrasing_intents:
+  - id: salesOrders_list
+    intent: List sales orders
+    question: Which sales orders have been created in my company?
+  - id: salesOrders_create
+    intent: Create a sales order
+    question: How do I create a new sales order for a customer?
+  - id: salesOrders_get
+    intent: Get a sales order
+    question: What are the details of one sales order?
+  - id: salesOrders_update
+    intent: Update a sales order
+    question: How do I change the lines or status of a sales order?
+  - id: salesOrders_delete
+    intent: Delete a sales order
+    question: How do I delete a sales order?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-business-central-sales-orders-api
-artifact_total: 35
+artifact_total: 37
+asyncapis:
+- description: ''
+  name: Microsoft Dynamics 365 Business Central Webhooks Docs
+  slug: microsoft-dynamics-365-business-central-webhooks-docs
 collections:
 - collection_type: open
   name: Microsoft Dynamics 365 Business Central API v2.0 Companies API
@@ -127,6 +228,26 @@ collections:
   name: Microsoft Dynamics 365 Business Central API v2.0
   slug: open-microsoft-dynamics-365-business-central
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/asyncapi/microsoft-dynamics-365-business-central-webhooks-docs.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/microsoft-dynamics-365-business-central-webhooks-docs.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/cli/microsoft-dynamics-365-business-central-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-dynamics-365-business-central-cli.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/packages/microsoft-dynamics-365-business-central-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/microsoft-dynamics-365-business-central-packages.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/packages/microsoft-dynamics-365-business-central-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-dynamics-365-business-central-packages.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/rules/microsoft-dynamics-365-business-central-rules.yml
   title: ''
@@ -324,8 +445,26 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/en-us
+- group: operate
+  href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/deprecation/microsoft-dynamics-365-business-central-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-dynamics-365-business-central-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-dynamics-365-business-central/compliance/microsoft-dynamics-365-business-central-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-dynamics-365-business-central-compliance.yml
 created: '2026-05-11'
 description: Microsoft Dynamics 365 Business Central is an all-in-one cloud ERP solution for small and mid-sized businesses that brings together finance, sales, service, project management, supply chain, manufacturing, and operations on the Microsoft Cloud. Business Central exposes a standard REST API (v2.0) plus custom and OData web services so partners can build Connect apps, automate processes, and integrate Business Central with Power Platform and third-party systems using OAuth 2.0 authentication via Microsoft Entra ID.
+finops:
+- has_sources: true
+  method: derived
+  name: Microsoft Dynamics 365 Business Central Finops
+  primary_unit: user
+  service_category: ''
+  slug: microsoft-dynamics-365-business-central-finops
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-dynamics-365-business-central.png
 json_schemas:
 - name: CompanyCollection
@@ -354,13 +493,13 @@ modified: '2026-11-04'
 name: Microsoft Dynamics 365 Business Central
 nav: Providers
 network: true
-overview: 'Microsoft Dynamics 365 Business Central publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Customers API, Items API, and 8 more. Tagged areas include ERP, Cloud ERP, Finance, Accounting, and Supply Chain.
+overview: 'Microsoft Dynamics 365 Business Central publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Companies API, Customers API, Items API, and 8 more. Tagged areas include ERP, Cloud ERP, Finance, Accounting, and Supply Chain.
 
 
-  The Microsoft Dynamics 365 Business Central catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Microsoft Dynamics 365 Business Central catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Microsoft Dynamics 365 Business Central''s developer surface includes sandbox, getting-started guide, authentication, documentation, pricing, signup flow, engineering blog, and 36 more developer resources.'
+  Microsoft Dynamics 365 Business Central''s developer surface includes CLI, sandbox, getting-started guide, authentication, documentation, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Microsoft Dynamics 365 Business Central Plans Pricing
   plan_count: 6
@@ -368,7 +507,7 @@ plans:
 - name: Microsoft Dynamics 365 Business Central Price Estimates
   plan_count: 0
   slug: microsoft-dynamics-365-business-central-price-estimates
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 9
   name: Microsoft Dynamics 365 Business Central Rate Limits
@@ -393,23 +532,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 70.2
+  composite: 75.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.17
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 83.8
+    artifact_dirs: 41
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 31.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 28.9
+  delta: 1.3
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 56.9
-    developer_ergonomics: 64.3
-    discoverability: 73.3
-    operational_transparency: 84.2
-  previous_composite: 41.3
+    contract_quality: 66.0
+    developer_ergonomics: 78.6
+    discoverability: 86.7
+    operational_transparency: 83.3
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,9 +581,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

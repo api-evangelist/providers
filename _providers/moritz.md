@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -89,6 +93,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/moritz-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/moritz/terms/moritz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moritz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moritz/privacy/moritz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moritz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moritz/compliance/moritz-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moritz-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/moritz/eligibility/moritz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moritz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moritz/ai-preferences/moritz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moritz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moritz/data-license/moritz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moritz-data-license.yml
 created: '2026-07-17'
 description: Moritz is an AI-native law firm delivering commercial, corporate, and employment legal work with same-day turnaround at transparent flat-rate pricing. Founded in 2025 by Pamir Ehsas (former outside counsel to OpenAI and Google) and Stefan Mandaric (ex-Fulbright scholar at MIT), the firm uses AI to complete roughly 80% of the work (intake and first draft) with 50+ contracted co-counsel lawyers finalizing every matter. Moritz operates across the EU, US, and Australia and reports having supported more than 100 companies in closing agreements representing over $2B in aggregate contract value. It is a Y Combinator (Winter 2026) company that raised a $9M seed round backed by 20VC, the Urban Innovation Fund, and 20 unicorn founders. Moritz is a legal-services company; it does not currently publish a public API or developer program.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/moritz.png
@@ -100,17 +134,28 @@ network: true
 overview: 'Moritz is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Tech, Law Firms, and Artificial Intelligence.
 
 
-  Moritz''s developer surface includes engineering blog, pricing, and 9 more developer resources.'
+  Moritz''s developer surface includes engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Moritz Plans Pricing
   plan_count: 5
   slug: moritz-plans-pricing
-random_paper: 5
+random_paper: 1
 score:
   band: emerging
-  composite: 22.7
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 24.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.53
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -118,21 +163,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 22.7
+  previous_composite: 23.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.digitalairstrike.com
@@ -102,6 +106,7 @@ apis:
   slug: das-technology-rlcustomer-api
 - baseURL: https://api.digitalairstrike.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Site API from DAS Technology — 2 operation(s) for site.
   name: DAS Technology Site API
   slug: das-technology-site-api
@@ -157,6 +162,7 @@ apis:
   slug: das-technology-user-api
 - baseURL: https://api.digitalairstrike.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Vehicle API from DAS Technology — 2 operation(s) for vehicle.
   name: DAS Technology Vehicle API
   slug: das-technology-vehicle-api
@@ -257,6 +263,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/das-technology-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/das-technology/terms/das-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/das-technology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/das-technology/privacy/das-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/das-technology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/das-technology/eligibility/das-technology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/das-technology-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/das-technology/data-license/das-technology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/das-technology-data-license.yml
 created: '2026-07-17'
 description: 'DAS Technology (formerly Digital Air Strike) is an automotive-retail marketing and customer-experience technology company serving more than 9,300 dealerships and OEMs. Its AI-native CDXP (Customer Data and Experience Platform) unifies sales, service, and retention data across three product lines: Attract (multi-channel digital advertising across Google, Facebook, Microsoft, Amazon, and TikTok), Convert (AI-powered lead response, instant quotes, and long-cycle nurturing), and Retain (reputation management, equity mining, and service-retention campaigns). DAS Technology ships a real REST API — the DAS Web API — served from its legacy Digital Air Strike domain and documented by two publicly readable Swagger 2.0 documents covering 136 operations across accounts and dealer-group hierarchy, reviews and reputation, surveys and NPS, enterprise statistics, transactional messaging, users, vehicles and transactions. The contract is discoverable but the program around it is not: there
   is no developer portal, no pricing, no SDK, no sandbox, no status page and no changelog, and access is arranged through the dealer, OEM or partner relationship.'
@@ -266,21 +292,21 @@ modified: '2026-08-12'
 name: DAS Technology
 nav: Providers
 network: true
-overview: 'DAS Technology publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Client API, Configuration API, and 24 more. Tagged areas include Company, MarTech, Automotive, Automotive Retail, and Marketing.
+overview: 'DAS Technology publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account API, Client API, Configuration API, and 24 more. Tagged areas include Company, MarTech, Automotive, Automotive Retail, and Marketing.
 
 
   The DAS Technology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DAS Technology''s developer surface includes engineering blog, support, and 14 more developer resources.'
+  DAS Technology''s developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Das Technology Plans Pricing
+- name: DAS Technology Plans Pricing
   plan_count: 0
   slug: das-technology-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Das Technology Rate Limits
+  name: DAS Technology Rate Limits
   slug: das-technology-rate-limits
 rules:
 - authorship: generated
@@ -297,9 +323,26 @@ rules:
   slug: das-technology-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 29.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.63
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -307,13 +350,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 36.0
+    contract_quality: 39.2
     developer_ergonomics: 30.4
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 30.1
+    operational_transparency: 4.8
+  previous_composite: 33.6
   provenance:
     conformance: derived
     contracts:
@@ -328,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +381,11 @@ score:
 screenshot: https://apis.io/screenshots/das-technology/das-technology-2026-07-25T211222.png
 security:
 - kind: authentication
-  name: Das Technology Authentication
+  name: DAS Technology Authentication
   slug: das-technology-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Das Technology Domain Security
+  name: DAS Technology Domain Security
   slug: das-technology-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

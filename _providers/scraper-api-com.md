@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Scraper Api Com Agentic Access
+  name: scraper-api-com Agentic Access
   operation_count: 149
   slug: scraper-api-com-agentic-access
   summary_line: 149 operations · 36 acting
@@ -193,7 +197,7 @@ apis:
   description: 'LinkedIn: read-only. 6 public endpoints, no account needed.'
   name: scraper-api-com Linked In API
   slug: scraper-api-com-linked-in-api
-artifact_total: 35
+artifact_total: 36
 common:
 - group: agent
   href: https://artifacts.apis.io/scraper-api-com/agentic-access/scraper-api-com-agentic-access.yml
@@ -306,6 +310,21 @@ common:
   title: ''
   type: StatusPage
   url: https://status.scraper-api.com
+- group: commercial
+  href: https://artifacts.apis.io/scraper-api-com/terms/scraper-api-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scraper-api-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scraper-api-com/privacy/scraper-api-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scraper-api-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scraper-api-com/eligibility/scraper-api-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scraper-api-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -321,27 +340,35 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Scraper API provides a single API key that gives access to data from many major platforms such as Instagram, TikTok, YouTube, Facebook, LinkedIn, Twitter, Spotify, and more. It returns clean, real‑time JSON without the need for individual logins, proxies, or rate limits. Users can retrieve profiles, posts, videos, comments, ads and listings across these platforms via a consistent endpoint, with pricing that scales from a free tier of 100 requests to enterprise plans.
+finops:
+- has_sources: true
+  method: derived
+  name: scraper-api-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: scraper-api-com-finops
+  template: true
 image: https://scraper-api.com/favicon.ico
 layout: provider
 modified: '2026-10-31'
 name: scraper-api-com
 nav: Providers
 network: true
-overview: 'scraper-api-com publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apple Music API, Arbeitsagentur API, Ausbildung.de API, and 25 more. Tagged areas include Web Scraping, Data API, Social Media, JSON, and Real-Time.
+overview: 'scraper-api-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Apple Music API, Arbeitsagentur API, Ausbildung.de API, and 25 more. Tagged areas include Web Scraping, Data API, Social Media, JSON, and Real-Time.
 
 
   The scraper-api-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  scraper-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 18 more developer resources.'
+  scraper-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 21 more developer resources.'
 plans:
-- name: Scraper Api Com Plans Pricing
+- name: scraper-api-com Plans Pricing
   plan_count: 5
   slug: scraper-api-com-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Scraper Api Com Rate Limits
+  name: scraper-api-com Rate Limits
   slug: scraper-api-com-rate-limits
 rules:
 - authorship: generated
@@ -358,23 +385,46 @@ rules:
   slug: scraper-api-com-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 53.9
-    developer_ergonomics: 42.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 50.6
+    contract_quality: 60.7
+    developer_ergonomics: 58.8
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,22 +440,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/scraper-api-com/scraper-api-com-2026-11-03T142832.png
 security:
 - kind: authentication
-  name: Scraper Api Com Authentication
+  name: scraper-api-com Authentication
   slug: scraper-api-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Scraper Api Com Domain Security
+  name: scraper-api-com Domain Security
   slug: scraper-api-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

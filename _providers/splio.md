@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Referral coupon API published as a public Postman collection. Checks and burns coupons for a referrer or a newly referred prospect, authenticated by a SHA-256 hash of the coupon code concatenated with
@@ -338,6 +342,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/splio/terms/splio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splio/privacy/splio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/splio-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/splio/data-license/splio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/splio-data-license.yml
 created: '2026-08-29'
 description: Splio is a Paris-headquartered customer marketing platform for retail, e-commerce, restaurant and travel brands, combining a Customer Data Platform, omnichannel marketing automation (email, SMS, WhatsApp, push), loyalty and rewards programs, mobile wallet cards and Tinyclues-derived predictive AI targeting into one "Splio Customer Platform". Brands integrate it through a JWT-authenticated REST API on api.splio.com covering contacts, custom fields, blacklists, orders, abandoned carts, products, stores, targeting groups and filters, loyalty members, points, tiers, programs and reward grant/burn, plus separate Messaging, Campaign, Content and Interactions APIs, a Datahub SFTP/CSV import path, and packaged connectors for Shopify, Magento, PrestaShop, Meta/Google/TikTok/Snapchat Ads, Criteo, Zendesk, OneSignal and Make.
 finops:
@@ -354,18 +373,18 @@ modified: '2026-10-06'
 name: Splio
 nav: Providers
 network: true
-overview: 'Splio publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Referral API, Blacklist API, Contact API, and 15 more. Tagged areas include Marketing Automation, Customer Data Platform, Loyalty, CRM, and Email Marketing.
+overview: 'Splio publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Referral API, Blacklist API, Contact API, and 15 more. Tagged areas include Marketing Automation, Customer Data Platform, Loyalty, CRM, and Email Marketing.
 
 
   The Splio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Splio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 38 more developer resources.'
+  Splio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 41 more developer resources.'
 plans:
 - name: Splio Plans Pricing
   plan_count: 0
   slug: splio-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Splio Rate Limits
@@ -385,22 +404,39 @@ rules:
   slug: splio-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 55.7
+    contract_quality: 60.6
     developer_ergonomics: 70.8
-    discoverability: 78.6
-    operational_transparency: 71.1
+    discoverability: 89.3
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -409,7 +445,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 53.2
+  previous_composite: 62.6
   provenance:
     conformance: first-party
     contracts:
@@ -428,10 +464,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/stockly-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/stockly/terms/stockly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stockly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stockly/privacy/stockly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stockly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stockly/eligibility/stockly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stockly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stockly/data-license/stockly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stockly-data-license.yml
 created: '2026-07-17'
 description: Stockly (Stockly SAS, headquartered in Vitry-sur-Seine, France) operates a global inventory network for e-commerce, positioning itself as "the first global inventory for Retail." It connects online retailers that are missing stock (Demanders) with brands and official retailers that hold surplus inventory (Suppliers), detecting out-of-stock variants and filling the gaps in real time so that e-shops never run out of stock. Stockly integrates directly with a retailer's e-commerce infrastructure via API, a CMS, or a marketplace, and is building toward a stock exchange for e-commerce inventory in compliance with brands' distribution policies. The company reports 300+ partnered retailers across Europe and 100M+ available items, and is backed by Techstars. Stockly is primarily a partner-onboarded platform rather than a broad self-serve public developer API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stockly.png
@@ -89,13 +113,24 @@ network: true
 overview: 'Stockly is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Inventory, and Stock Management.
 
 
-  Stockly''s developer surface includes support, engineering blog, and 7 more developer resources.'
-random_paper: 9
+  Stockly''s developer surface includes support, engineering blog, and 11 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 11.3
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.45
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,26 +138,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 11.3
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

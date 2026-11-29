@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Deepsource Agentic Access
+  name: DeepSource Agentic Access
   operation_count: 1
   slug: deepsource-agentic-access
   summary_line: 1 operation · 1 acting
@@ -120,7 +124,7 @@ description: DeepSource is a code-quality and security platform that performs st
 finops:
 - has_sources: true
   method: generated
-  name: Deepsource Finops
+  name: DeepSource Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: deepsource-finops
@@ -143,13 +147,13 @@ overview: 'DeepSource publishes 1 API contract indexed on the [APIs.io](https://
 
   DeepSource''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Deepsource Plans Pricing
+- name: DeepSource Plans Pricing
   plan_count: 3
   slug: deepsource-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Deepsource Rate Limits
+  name: DeepSource Rate Limits
   slug: deepsource-rate-limits
 rules:
 - authorship: generated
@@ -166,7 +170,24 @@ rules:
   slug: deepsource-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.58
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.5
@@ -176,13 +197,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 55.7
+    contract_quality: 60.0
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.8
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     contracts:
@@ -195,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -205,11 +226,11 @@ score:
 screenshot: https://apis.io/screenshots/deepsource/deepsource-2026-07-25T211607.png
 security:
 - kind: authentication
-  name: Deepsource Authentication
+  name: DeepSource Authentication
   slug: deepsource-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Deepsource Domain Security
+  name: DeepSource Domain Security
   slug: deepsource-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: deepsource

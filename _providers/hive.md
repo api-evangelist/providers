@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -216,14 +220,14 @@ modified: '2026-05-11'
 name: Hive
 nav: Providers
 network: true
-overview: 'Hive publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Agile Sprints API, Dashboard Widgets API, and 10 more. Tagged areas include Project Management, Task Management, Team Collaboration, Productivity, and Workflow Automation.
+overview: 'Hive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Actions API, Agile Sprints API, Dashboard Widgets API, and 10 more. Tagged areas include Project Management, Task Management, Team Collaboration, Productivity, and Workflow Automation.
 
 
   The Hive catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Hive''s developer surface includes authentication, engineering blog, documentation, API reference, signup flow, pricing, support, and 6 more developer resources.'
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -239,23 +243,40 @@ rules:
   slug: hive-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.1
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 33.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 29.7
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -268,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

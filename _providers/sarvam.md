@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -267,6 +271,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/sarvam-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/sarvam/terms/sarvam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sarvam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sarvam/privacy/sarvam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sarvam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sarvam/eligibility/sarvam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sarvam-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sarvam/ai-preferences/sarvam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sarvam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sarvam/data-license/sarvam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sarvam-data-license.yml
 created: '2026-07-17'
 description: Sarvam AI is an Indian-language AI platform offering a unified REST and WebSocket API across speech-to-text (Saaras / Saarika), text-to-speech (Bulbul, 30+ voices), translation and transliteration (Mayura / Sarvam-Translate) for 22 Indian languages, multilingual chat completion (Sarvam-30B and Sarvam-105B, OpenAI-compatible), and document digitization (Sarvam Vision). The API is authenticated with an api-subscription-key header, billed in Indian Rupees with ₹100 free credits on signup, and shipped with official Python and JavaScript SDKs, published OpenAPI and AsyncAPI specs, a documentation MCP server, a status page, and a dated changelog. Sarvam is backed by Bessemer Venture Partners.
 finops:
@@ -287,18 +316,18 @@ modified: '2026-10-06'
 name: Sarvam
 nav: Providers
 network: true
-overview: 'Sarvam publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pronunciation Dictionary API, Speech To Text Job API, Speech To Text Translate Job API, and 5 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Speech-to-Text, and Text-to-Speech.
+overview: 'Sarvam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Pronunciation Dictionary API, Speech To Text Job API, Speech To Text Translate Job API, and 5 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Speech-to-Text, and Text-to-Speech.
 
 
   The Sarvam catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sarvam''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 25 more developer resources.'
+  Sarvam''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 30 more developer resources.'
 plans:
 - name: Sarvam Plans Pricing
   plan_count: 19
   slug: sarvam-plans-pricing
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -314,9 +343,26 @@ rules:
   slug: sarvam-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.69
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -324,13 +370,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 56.5
+    contract_quality: 58.3
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 56.4
+    operational_transparency: 45.2
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +392,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

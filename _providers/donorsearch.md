@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,31 @@ common:
   title: ''
   type: Blog
   url: https://www.donorsearch.net/type/blog/
+- group: commercial
+  href: https://artifacts.apis.io/donorsearch/terms/donorsearch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/donorsearch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/donorsearch/privacy/donorsearch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/donorsearch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/donorsearch/eligibility/donorsearch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/donorsearch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/donorsearch/ai-preferences/donorsearch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/donorsearch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/donorsearch/data-license/donorsearch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/donorsearch-data-license.yml
 created: '2026-10-27'
 description: DonorSearch provides a cloud‑based platform for donor prospect research, wealth screening, and fundraising intelligence. Leveraging AI and extensive donor data, it helps nonprofit organizations identify high‑value prospects, personalize outreach, and optimize campaign performance. The service includes API access for programmatic integration, enabling partners to embed donor insights directly into their applications and workflows.
 image: https://www.donorsearch.net/wp-content/uploads/2021/06/cropped-DonorSearch-D-01-01-e1622565752180.png
@@ -94,25 +123,36 @@ network: true
 overview: 'DonorSearch is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Non-Profit, Fundraising, and Donor Research.
 
 
-  DonorSearch''s developer surface includes API reference, documentation, engineering blog, and 7 more developer resources.'
-random_paper: 0
+  DonorSearch''s developer surface includes API reference, documentation, engineering blog, and 12 more developer resources.'
+random_paper: 6
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 16.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.11
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 40.2
+    developer_ergonomics: 19.0
+    discoverability: 41.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -120,7 +160,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.7
+  previous_composite: 16.1
   provenance:
     conformance: first-party
     mcp: unknown
@@ -133,10 +173,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -144,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/donorsearch/donorsearch-2026-11-03T130938.png
 security:
 - kind: domain-security
-  name: Donorsearch Domain Security
+  name: DonorSearch Domain Security
   slug: donorsearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: donorsearch

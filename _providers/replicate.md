@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -53,56 +57,159 @@ apis:
   baseurl_source: spec
   description: The Accounts API from Replicate — 1 operation(s) for accounts.
   name: Replicate Accounts API
+  phrasing_intents:
+  - id: account.get
+    intent: Get the authenticated account
+    question: Which user or organization does my API token belong to?
+  phrasing_ops: 1
   slug: replicate-accounts-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Cancel API from Replicate — 2 operation(s) for cancel.
   name: Replicate Cancel API
+  phrasing_intents:
+  - id: predictions.cancel
+    intent: Cancel a running prediction
+    question: How do I stop a long-running image generation prediction?
+  - id: trainings.cancel
+    intent: Cancel a running training
+    question: Can I stop a training job that is still in progress?
+  phrasing_ops: 2
   slug: replicate-cancel-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Collections API from Replicate — 2 operation(s) for collections.
   name: Replicate Collections API
+  phrasing_intents:
+  - id: collections.list
+    intent: List AI model collections
+    question: Which collections of AI models are available to browse?
+  - id: collections.get
+    intent: Get the models in a collection
+    question: What models are in a particular collection?
+  phrasing_ops: 2
   slug: replicate-collections-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Deployments API from Replicate — 3 operation(s) for deployments.
   name: Replicate Deployments API
+  phrasing_intents:
+  - id: deployments.list
+    intent: List my deployed models
+    question: Which models have I deployed to production?
+  - id: deployments.create
+    intent: Deploy a model as a deployment
+    question: How do I deploy a model so I can call it over HTTP?
+  - id: deployments.delete
+    intent: Delete a deployment
+    question: Can I delete a deployment that's been offline for a while?
+  - id: deployments.get
+    intent: Get a deployment's details
+    question: What hardware and instance limits does a specific deployment use?
+  - id: deployments.update
+    intent: Update a deployment's hardware or instance limits
+    question: How do I scale the instance count up or down for an existing deployment?
+  - id: deployments.predictions.create
+    intent: Run a prediction on a deployment
+    question: How do I generate an image with a model deployed as a deployment?
+  phrasing_ops: 6
   slug: replicate-deployments-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Hardware API from Replicate — 1 operation(s) for hardware.
   name: Replicate Hardware API
+  phrasing_intents:
+  - id: hardware.list
+    intent: List hardware available for models
+    question: Which hardware SKUs can I run my models on?
+  phrasing_ops: 1
   slug: replicate-hardware-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Model API from Replicate — 5 operation(s) for model.
   name: Replicate Model API
+  phrasing_intents:
+  - id: models.delete
+    intent: Delete a model I own
+    question: Can I delete a model I no longer use?
+  - id: models.get
+    intent: Get a model's details
+    question: What does a particular model's description and license say?
+  - id: models.predictions.create
+    intent: Run a prediction on a model
+    question: How do I send a prompt to an official model and wait for the answer?
+  - id: models.versions.list
+    intent: List a model's versions
+    question: Which versions of a model exist, newest first?
+  - id: models.versions.delete
+    intent: Delete a model version
+    question: Can I delete a model version and its predictions?
+  - id: models.versions.get
+    intent: Get one model version
+    question: What inputs and outputs does a specific model version expect?
+  - id: trainings.create
+    intent: Start a training on a model version
+    question: How do I fine-tune a model version with my own data?
+  phrasing_ops: 7
   slug: replicate-model-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Models API from Replicate — 1 operation(s) for models.
   name: Replicate Models API
+  phrasing_intents:
+  - id: models.list
+    intent: List public models
+    question: Which public models are available to run?
+  - id: models.create
+    intent: Create a model
+    question: How do I create a model I can run?
+  phrasing_ops: 2
   slug: replicate-models-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Predictions API from Replicate — 5 operation(s) for predictions.
   name: Replicate Predictions API
+  phrasing_intents:
+  - id: predictions.list
+    intent: List my AI predictions
+    question: Which AI predictions have I run on Replicate?
+  - id: predictions.create
+    intent: Run a prediction on a model version
+    question: How do I run a text prompt through a model version?
+  - id: predictions.get
+    intent: Get a prediction's status and output
+    question: Has my prediction finished yet?
+  phrasing_ops: 3
   slug: replicate-predictions-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Secrets API from Replicate — 1 operation(s) for secrets.
   name: Replicate Secrets API
+  phrasing_intents:
+  - id: webhooks.default.secret.get
+    intent: Get the default webhook signing secret
+    question: Where do I find the signing secret for the default webhook?
+  phrasing_ops: 1
   slug: replicate-secrets-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Training API from Replicate — 2 operation(s) for training.
   name: Replicate Training API
+  phrasing_intents:
+  - id: trainings.get
+    intent: Get a training's status
+    question: Has my training finished yet?
+  phrasing_ops: 1
   slug: replicate-training-api
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
   description: The Trainings API from Replicate — 1 operation(s) for trainings.
   name: Replicate Trainings API
+  phrasing_intents:
+  - id: trainings.list
+    intent: List my trainings
+    question: Which training runs have I created?
+  phrasing_ops: 1
   slug: replicate-trainings-api
 arazzos:
 - description: Read a curated collection, confirm a chosen model, run its latest version, and poll the prediction.
@@ -373,6 +480,31 @@ common:
   title: ''
   type: LlmsText
   url: https://replicate.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/replicate/terms/replicate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replicate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replicate/privacy/replicate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replicate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/replicate/eligibility/replicate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/replicate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/replicate/ai-preferences/replicate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/replicate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/replicate/data-license/replicate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/replicate-data-license.yml
 created: '2024-11-13'
 description: Replicate lets you run machine learning models in the cloud with a simple API. Thousands of open-source models are available, and you can run your own custom models at scale. Run image generation, language models, audio synthesis, video generation, and more with a few lines of code. Replicate makes AI accessible to every software engineer.
 examples:
@@ -448,13 +580,13 @@ modified: '2026-05-29'
 name: Replicate
 nav: Providers
 network: true
-overview: 'Replicate publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Cancel API, Collections API, and 8 more. Tagged areas include Artificial Intelligence, Machine Learning, Image Generation, Language Models, and Model Deployment.
+overview: 'Replicate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Cancel API, Collections API, and 8 more. Tagged areas include Artificial Intelligence, Machine Learning, Image Generation, Language Models, and Model Deployment.
 
 
   The Replicate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Replicate''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, signup flow, and 34 more developer resources.'
+  Replicate''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, signup flow, and 39 more developer resources.'
 plans:
 - name: Replicate Plans Pricing
   plan_count: 23
@@ -502,9 +634,26 @@ rules:
   slug: replicate-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.48
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -512,13 +661,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 64.8
-    developer_ergonomics: 51.7
+    contract_quality: 69.7
+    developer_ergonomics: 55.2
     discoverability: 66.7
-    operational_transparency: 42.1
-  previous_composite: 57.5
+    operational_transparency: 40.5
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     contracts:
@@ -532,9 +681,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

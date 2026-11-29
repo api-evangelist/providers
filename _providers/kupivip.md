@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kupivip-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kupivip/terms/kupivip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kupivip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kupivip/privacy/kupivip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kupivip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kupivip/eligibility/kupivip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kupivip-eligibility.yml
 created: '2026-07-17'
 description: KupiVIP (kupivip.ru) is a Russian online outlet retailer for luxury and premium fashion, selling women's and men's apparel, footwear, bags, accessories and home goods from more than 250 international designer brands at discounts of up to 90% on previous-season collections. The 1C-Bitrix storefront ships across Russia, publishes a 100% authenticity guarantee backed by expert verification, offers free delivery on orders over 30,000 RUB, and runs telephone, email, WhatsApp and Telegram customer support. The company was originally surfaced in the API Evangelist network as an Accel portfolio company. As of the 2026-07-19 enrichment probe KupiVIP publishes no public API, developer portal, SDK, or machine-readable interface of any kind.
 image: https://kupivip.ru/local/assets/img/logokv.jpg
@@ -101,13 +120,24 @@ network: true
 overview: 'KupiVIP is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, E-Commerce, Retail, and Fashion.
 
 
-  KupiVIP''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 8
+  KupiVIP''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 12.3
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.53
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,7 +145,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -129,15 +159,16 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 12.3
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,7 +177,7 @@ score:
 screenshot: https://apis.io/screenshots/kupivip/kupivip-2026-10-11T191048.png
 security:
 - kind: domain-security
-  name: Kupivip Domain Security
+  name: KupiVIP Domain Security
   slug: kupivip-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: kupivip

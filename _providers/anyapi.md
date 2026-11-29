@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,11 +41,12 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.5
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 72.9
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - baseURL: https://api.getanyapi.com
   baseurl_source: declared
@@ -91,6 +95,7 @@ apis:
   slug: anyapi-capterra-api
 - baseURL: https://api.getanyapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from AnyAPI — 2 operation(s) for catalog.
   name: AnyAPI Catalog API
   slug: anyapi-catalog-api
@@ -737,13 +742,33 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getanyapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/anyapi/terms/anyapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anyapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anyapi/privacy/anyapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anyapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anyapi/eligibility/anyapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anyapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/anyapi/data-license/anyapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anyapi-data-license.yml
 created: '2026-09-04'
 description: 'AnyAPI is a unified gateway and marketplace for scraping and data APIs, operated by AnyAPI Labs, Inc. One key and one prepaid USD wallet reach 363 normalized third-party data sources - social profiles and posts, search and SEO, commerce listings and reviews, sales enrichment and email verification, and clean Markdown for any page with no API at all - through a single REST interface, billed pay-per-successful-request with no subscriptions and no seats. Each SKU is one discovered operation with a normalized JSON input and output schema, priced in real dollars and served by several independent sources ordered cheapest-first with automatic failover. It is unusually agent-native: a public OpenAPI 3.1.0 with 370 operations, a hosted MCP server whose tools/list answers anonymously, OAuth 2.1 with device flow, llms.txt, a published Agent Skill, an RFC 9727 api-catalog, agents that mint their own capped trial credential with no human, and inline per-call crypto payment over x402 and
   MPP.'
 finops:
 - has_sources: true
   method: derived
-  name: Anyapi Finops
+  name: AnyAPI Finops
   primary_unit: 1k requests
   service_category: ''
   slug: anyapi-finops
@@ -758,21 +783,21 @@ modified: '2026-09-04'
 name: AnyAPI
 nav: Providers
 network: true
-overview: 'AnyAPI publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ahrefs API, Airbnb API, Alibaba API, and 97 more. Tagged areas include Developer Tools, Data, Search, Web Scraping, and Social Media.
+overview: 'AnyAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including Ahrefs API, Airbnb API, Alibaba API, and 97 more. Tagged areas include Developer Tools, Data, Search, Web Scraping, and Social Media.
 
 
   The AnyAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AnyAPI''s developer surface includes developer portal, signup flow, authentication, CLI, changelog, sandbox, documentation, and 35 more developer resources.'
+  AnyAPI''s developer surface includes developer portal, signup flow, authentication, CLI, changelog, sandbox, documentation, and 39 more developer resources.'
 plans:
-- name: Anyapi Plans Pricing
+- name: AnyAPI Plans Pricing
   plan_count: 42
   slug: anyapi-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Anyapi Rate Limits
+  name: AnyAPI Rate Limits
   slug: anyapi-rate-limits
 rules:
 - authorship: generated
@@ -788,15 +813,32 @@ rules:
     warn: 17
   slug: anyapi-rules
 scopes:
-- name: Anyapi Scopes
+- name: AnyAPI Scopes
   scope_count: 2
   slug: anyapi-scopes
   summary_line: 2 scopes · authorizationCode/refreshToken/deviceCode
 score:
-  band: strong
-  composite: 64.8
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.72
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -804,13 +846,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 55.5
+    contract_quality: 65.8
     developer_ergonomics: 81.0
     discoverability: 85.0
-    operational_transparency: 28.9
-  previous_composite: 64.8
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.7
   provenance:
     conformance: first-party
     contracts:
@@ -826,8 +874,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -835,19 +883,19 @@ score:
 screenshot: https://apis.io/screenshots/anyapi/anyapi-2026-10-11T095810.png
 security:
 - kind: authentication
-  name: Anyapi Authentication
+  name: AnyAPI Authentication
   slug: anyapi-authentication
   summary_line: apiKey/http/oauth2/inline-payment · 6 schemes
 - kind: domain-security
-  name: Anyapi Domain Security
+  name: AnyAPI Domain Security
   slug: anyapi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Anyapi Vulnerability Disclosure
+  name: AnyAPI Vulnerability Disclosure
   slug: anyapi-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Anyapi Trust Center
+  name: AnyAPI Trust Center
   slug: anyapi-trust-center
   summary_line: trust center published
 skill_count: 4

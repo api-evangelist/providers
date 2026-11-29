@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 9.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Juvenescence website at juvlabs.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs'
@@ -199,6 +203,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/juvenescence/terms/juvenescence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/juvenescence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/juvenescence/privacy/juvenescence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/juvenescence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/juvenescence/eligibility/juvenescence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/juvenescence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/juvenescence/ai-preferences/juvenescence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/juvenescence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/juvenescence/data-license/juvenescence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/juvenescence-data-license.yml
 created: '2026-08-23'
 description: Juvenescence Limited is a clinical-stage, AI-enabled drug development company headquartered in Ramsey, Isle of Man, with operations in the United Kingdom, the United States and Abu Dhabi, founded by Jim Mellon, Dr Gregory Bailey and Dr Declan Doogan and led by CEO Dr Richard Marshall CBE. It develops medicines that target core mechanisms of aging in order to prevent rather than only treat age-related disease, working across small molecules, biologics and cell therapies. Its lead programme is the PAI-1 inhibitor MDI-2517, which completed a Phase 1 trial with a Phase 2 proof-of-concept study planned in metabolic and fibrotic disease, alongside a CD38 inhibitor programme run with the Buck Institute for Research on Aging. The company closed a $76m first tranche of Series B-1 financing led by Abu Dhabi's M42 in 2025 and acquired the AI drug-discovery company Ro5 Inc. in June 2025, bringing in the HydraScreen structure-based screening and ADMET modelling stack. Juvenescence has founded
   or capitalised a portfolio of longevity biotechs including LyGenesis, Napa Therapeutics, Souvien Therapeutics, Morphoceuticals, Relation Therapeutics, Chrysea Labs, Selah Therapeutics and BYOMass. Juvenescence runs no developer program and publishes no product API. The machine-readable surfaces it does expose are the anonymously readable WordPress REST content API behind juvlabs.com, a provider-published llms.txt, and the open-source HydraScreen and bio2d research code released under the Ro5-ai GitHub organisation.
@@ -211,21 +240,32 @@ network: true
 overview: 'Juvenescence is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Longevity, and Drug Discovery.
 
 
-  Juvenescence''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 29 more developer resources.'
+  Juvenescence''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 34 more developer resources.'
 plans:
 - name: Juvenescence Plans Pricing
   plan_count: 0
   slug: juvenescence-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Juvenescence Rate Limits
   slug: juvenescence-rate-limits
 score:
   band: emerging
-  composite: 23.5
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 12.1
+      score: 24.3
+      weight: 0.15
+    base: 23.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.58
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -233,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 1.7
+    contract_quality: 2.0
     developer_ergonomics: 44.6
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 23.5
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 25.6
   provenance:
     conformance: derived
     contracts:
@@ -254,9 +294,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -291,6 +331,6 @@ tags:
 - Clinical Trials
 - Artificial Intelligence
 - Aging
-- content-api
+- Content API
 website: https://juvlabs.com/
 ---

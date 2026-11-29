@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: HubRise API provides REST endpoints for orders, deliveries, catalogs, inventories, customers, and callbacks. Base URL is https://api.hubrise.com/v1 as documented.
@@ -161,6 +165,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.hubrise.com/legal/legal-notices
+- group: commercial
+  href: https://artifacts.apis.io/hubrise/terms/hubrise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hubrise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hubrise/privacy/hubrise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hubrise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hubrise/eligibility/hubrise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hubrise-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hubrise/data-license/hubrise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hubrise-data-license.yml
 created: '2026-10-20'
 description: HubRise provides an integration platform for retail and hospitality businesses, connecting point‑of‑sale (EPOS) systems, delivery platforms, marketing tools, and inventory management into a single ecosystem. Their solution enables merchants to centralise orders, synchronise product catalogs, manage inventory across multiple sales channels, and gain unified analytics. With over 2,500 customers across 20+ countries, HubRise supports more than 110 integrations, offering APIs and developer documentation for seamless integration and white‑label partnerships.
 json_schemas:
@@ -198,12 +222,12 @@ overview: 'HubRise is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The HubRise catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  HubRise''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
+  HubRise''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Hubrise Plans Pricing
+- name: HubRise Plans Pricing
   plan_count: 6
   slug: hubrise-plans-pricing
-random_paper: 10
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -218,30 +242,41 @@ rules:
     warn: 1
   slug: hubrise-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 46.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.83
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 36.1
-    developer_ergonomics: 34.5
+    contract_quality: 36.8
+    developer_ergonomics: 57.1
     discoverability: 53.6
-    operational_transparency: 15.8
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.6
+  previous_composite: 46.8
   provenance:
     conformance: derived
     contracts:
@@ -255,21 +290,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/hubrise/hubrise-2026-11-03T133518.png
 security:
 - kind: authentication
-  name: Hubrise Authentication
+  name: HubRise Authentication
   slug: hubrise-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hubrise Domain Security
+  name: HubRise Domain Security
   slug: hubrise-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: hubrise

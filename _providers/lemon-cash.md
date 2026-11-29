@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Lemon Mini App SDK is the public developer contract for building a Mini App that runs inside the Lemon Cash mobile app. It is a TypeScript library, not an HTTP API: calls are passed to the native '
@@ -224,6 +228,16 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/LemonCashApp
+- group: other
+  href: https://artifacts.apis.io/lemon-cash/privacy/lemon-cash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemon-cash-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemon-cash/eligibility/lemon-cash-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemon-cash-eligibility.yml
 created: '2026-08-04'
 description: 'Lemon Cash is a Latin American digital-money app operated in Argentina by Bay Treasure Caramel S.A., registered as a virtual asset service provider (PSAV N° 162) with the Comisión Nacional de Valores. Founded in 2019 by Marcelo Cavazzoli and Borja Martel Seward, Lemon combines a fiat wallet in pesos and dollars, crypto trading and custody, a Visa debit card with crypto cashback, stock investing and bill payment across Argentina, Peru, Brazil, Colombia, Chile, El Salvador and the wider region. Its public developer surface is the Lemon Mini App SDK: a TypeScript library that lets third-party web apps run inside the Lemon Cash mobile app, sign users in with Sign-In with Ethereum, request user claims, move crypto between the Lemon wallet and a Mini App wallet, transfer fiat to bank accounts, and call smart contracts on eleven mainnet and eleven testnet chains.'
 image: https://framerusercontent.com/images/oY7vruOorqAA7MnBcgpFi2BpIg.png
@@ -235,13 +249,24 @@ network: true
 overview: 'Lemon Cash is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Digital Wallet, Fintech, and Payments.
 
 
-  Lemon Cash''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 33 more developer resources.'
-random_paper: 15
+  Lemon Cash''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 35 more developer resources.'
+random_paper: 11
 score:
   band: developing
-  composite: 41.3
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    base: 38.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.61
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -249,12 +274,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -262,7 +287,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 41.3
+  previous_composite: 40.6
   provenance:
     conformance: first-party
     skills: derived
@@ -272,8 +297,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

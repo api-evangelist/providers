@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 47
   human_in_the_loop: 0
-  name: Arcadia Power Agentic Access
-  operation_count: 26
+  name: Arcadia Agentic Access
+  operation_count: 102
   slug: arcadia-power-agentic-access
-  summary_line: 26 operations · 6 acting
+  summary_line: 102 operations · 47 acting
 api_count: 1
 apis:
 - description: Arcadia Connect is a hosted credential-collection web experience that handles utility account onboarding — credential capture, MFA flows, one-time passcodes, and credential refresh — without requiring
@@ -350,6 +354,11 @@ common:
   title: ''
   type: FinOps
   url: finops/arcadia-power-finops.yml
+- group: other
+  href: https://artifacts.apis.io/arcadia-power/compliance/arcadia-power-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/arcadia-power-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Arcadia is a clean-energy access and energy-intelligence company that operates Arc, a utility data platform giving developers programmatic access to utility bills, statements, meters, interval (15-minute) usage data, tariff rates, and provider metadata across thousands of US and international utilities. Arc combines the Plug API for utility data, Arcadia Connect for hosted credential collection and MFA, Signal for tariff and rate calculations, and webhooks for asynchronous events. Arcadia powers solar and storage modeling, EV charging, energy management, property management, and carbon accounting for customers including Ford, EVgo, Enphase, Oracle, UPS, Conagra, Penske, and ~25% of the Fortune 500. In April 2026 Arcadia acquired ENGIE Impact, adding utility bill management, energy procurement advisory, and sustainability reporting capabilities.
 features:
@@ -373,7 +382,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Arcadia Power Finops
+  name: Arcadia Finops
   primary_unit: ''
   service_category: ''
   slug: arcadia-power-finops
@@ -399,21 +408,21 @@ modified: '2026-05-25'
 name: Arcadia
 nav: Providers
 network: true
-overview: 'Arcadia publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Credentials API, Files API, and 19 more. Tagged areas include Energy, Clean Energy, Utility Data, Climate, and Sustainability.
+overview: 'Arcadia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Accounts API, Credentials API, Files API, and 19 more. Tagged areas include Energy, Clean Energy, Utility Data, Climate, and Sustainability.
 
 
   The Arcadia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arcadia''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, changelog, and 22 more developer resources.'
+  Arcadia''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, changelog, and 23 more developer resources.'
 plans:
-- name: Arcadia Power Plans Pricing
+- name: Arcadia Plans Pricing
   plan_count: 4
   slug: arcadia-power-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Arcadia Power Rate Limits
+  name: Arcadia Rate Limits
   slug: arcadia-power-rate-limits
 rules:
 - authorship: generated
@@ -429,23 +438,40 @@ rules:
   slug: arcadia-power-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 13.2
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.57
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 9.8
-    contract_quality: 60.8
+    contract_quality: 69.1
     developer_ergonomics: 46.4
-    discoverability: 58.0
-    operational_transparency: 36.8
-  previous_composite: 40.9
+    discoverability: 58.9
+    operational_transparency: 35.7
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -459,8 +485,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -468,19 +494,19 @@ score:
 screenshot: https://apis.io/screenshots/arcadia-power/arcadia-power-2026-06-20T172402.png
 security:
 - kind: authentication
-  name: Arcadia Power Authentication
+  name: Arcadia Authentication
   slug: arcadia-power-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Arcadia Power Domain Security
+  name: Arcadia Domain Security
   slug: arcadia-power-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arcadia Power Vulnerability Disclosure
+  name: Arcadia Vulnerability Disclosure
   slug: arcadia-power-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Arcadia Power Trust Center
+  name: Arcadia Trust Center
   slug: arcadia-power-trust-center
   summary_line: SOC 2, ISO 27001
 slug: arcadia-power

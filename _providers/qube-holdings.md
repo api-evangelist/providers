@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,6 +112,11 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/qubeholdings/
+- group: other
+  href: https://artifacts.apis.io/qube-holdings/privacy/qube-holdings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qube-holdings-privacy-policy.yml
 created: '2026-10-22'
 description: Qube Holdings is Australia's largest integrated provider of import and export logistics services, operating across Australia, New Zealand and South-East Asia with a workforce of around 10,000 employees. Its Operating Division comprises Qube Logistics and Qube Ports and Bulk, and it holds a 50 per cent interest in Patrick Terminals, Australia's leading container terminal operator. Formerly ASX-listed (Qube Holdings LTD), Qube is now a private company majority-owned by a Macquarie Asset Management-led consortium including UniSuper and Pontegadea. Customers interact through login-gated web portals (Services Portal, Gateway, Global Track & Trace); no public developer API documentation was found on its sites.
 image: https://qube.com.au/wp-content/uploads/2024/02/logo-qube.svg
@@ -119,25 +128,36 @@ network: true
 overview: 'Qube Holdings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logistics, Ports, Stevedoring, and Supply Chain.
 
 
-  Qube Holdings'' developer surface includes support and 15 more developer resources.'
-random_paper: 10
+  Qube Holdings'' developer surface includes support and 16 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 8.9
+  band: emerging
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 12.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.13
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
+    developer_ergonomics: 4.8
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -152,7 +172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.5
+  previous_composite: 12.1
   provenance:
     mcp: derived
   regulatory:
@@ -160,9 +180,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -16,33 +16,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The agent-callable commerce surface of the Evolved By Nature direct-to-consumer skincare store. A UCP 2026-04-08 MCP endpoint exposes 13 catalog, cart, checkout and order tools; a second Shopify store
@@ -156,6 +160,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/evolved-by-nature-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/evolved-by-nature/terms/evolved-by-nature-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evolved-by-nature-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evolved-by-nature/privacy/evolved-by-nature-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evolved-by-nature-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evolved-by-nature/eligibility/evolved-by-nature-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evolved-by-nature-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/evolved-by-nature/ai-preferences/evolved-by-nature-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/evolved-by-nature-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/evolved-by-nature/data-license/evolved-by-nature-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evolved-by-nature-data-license.yml
 created: '2026-08-12'
 description: 'Evolved By Nature is a Needham, Massachusetts biotechnology company — formerly Silk Therapeutics — that develops Activated Silk, a platform of liquid silk-derived molecules used as renewable bioactive ingredients and performance chemistries across personal care, skincare, leather finishing and textiles. The company sells physical product rather than software: there is no developer program, no OpenAPI and no API key issuance. Its only live machine-readable API surface is the agentic-commerce layer on its two Shopify storefronts, where UCP (Universal Commerce Protocol) and Shopify storefront MCP endpoints, a storefront GraphQL API, llms.txt and agents.md are served anonymously from evolvedbynature.com hosts.'
 image: https://biotech.evolvedbynature.com/wp-content/themes/ebn/assets/images/cropped-favicon-192x192.png
@@ -171,12 +200,12 @@ network: true
 overview: 'Evolved By Nature is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Materials Science, Sustainability, and Personal Care.
 
 
-  Evolved By Nature''s developer surface includes engineering blog, support, authentication, and 19 more developer resources.'
+  Evolved By Nature''s developer surface includes engineering blog, support, authentication, and 24 more developer resources.'
 plans:
 - name: Evolved By Nature Plans Pricing
   plan_count: 0
   slug: evolved-by-nature-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Evolved By Nature Rate Limits
@@ -188,9 +217,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 24.3
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -198,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 24.3
+    operational_transparency: 4.8
+  previous_composite: 25.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -214,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

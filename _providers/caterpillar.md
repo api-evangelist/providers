@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Cat Digital Marketplace publishes a catalog of Caterpillar APIs spanning asset telematics, fleet management, fuel data, utilization, hours/odometer, and geofencing. Developers subscribe via the Ca
@@ -233,6 +237,31 @@ common:
   title: ''
   type: Sitemap
   url: https://www.caterpillar.com/en/sitemap.html
+- group: commercial
+  href: https://artifacts.apis.io/caterpillar/terms/caterpillar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caterpillar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caterpillar/privacy/caterpillar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caterpillar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caterpillar/eligibility/caterpillar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caterpillar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/caterpillar/ai-preferences/caterpillar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/caterpillar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/caterpillar/data-license/caterpillar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/caterpillar-data-license.yml
 created: '2026-03-21'
 description: 'Caterpillar Inc. (NYSE: CAT) is the world''s leading manufacturer of construction and mining equipment, off-highway diesel and natural gas engines, industrial gas turbines, and diesel-electric locomotives. Its digital arm, Cat Digital, publishes developer APIs through the Cat Digital Marketplace (digital.cat.com) covering fleet, asset, fuel, and worksite telematics built on top of the Cat Connect and VisionLink data platforms. The callable surface runs on an Apigee gateway at services.cat.com (mirrored at api.cat.com) and is authorized by a PingFederate OAuth 2.0 / OpenID Connect authorization server at fedlogin.cat.com. Caterpillar implements the ISO 15143-3 (AEMP 2.0) mixed-fleet telematics standard, so a consumer that already speaks AEMP can read Cat machine data with no bespoke connector.'
 finops:
@@ -252,7 +281,7 @@ network: true
 overview: 'Caterpillar is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including ISO 15143-3 (AEMP 2.0) API, VisionLink APIs, and 1 more. Tagged areas include Construction, Engines, Fortune 500, Heavy Equipment, and Locomotives.
 
 
-  Caterpillar''s developer surface includes pricing, authentication, changelog, developer portal, documentation, API reference, getting-started guide, and 34 more developer resources.'
+  Caterpillar''s developer surface includes pricing, authentication, changelog, developer portal, documentation, API reference, getting-started guide, and 39 more developer resources.'
 plans:
 - name: Caterpillar Plans Pricing
   plan_count: 1
@@ -273,7 +302,7 @@ press:
 - date: ''
   title: Corporate Press Releases
   url: https://www.caterpillar.com/en/news/corporate-press-releases.html
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Caterpillar Rate Limits
@@ -285,9 +314,20 @@ scopes:
   summary_line: 13 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 45.2
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 41.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.73
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -295,13 +335,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
-    discoverability: 79.5
-    operational_transparency: 68.4
-  previous_composite: 45.2
+    discoverability: 80.4
+    operational_transparency: 64.3
+  previous_composite: 45.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -311,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

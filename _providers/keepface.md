@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The public server-side affiliate tracking API for Keepface. Brands POST sale and refund events from their own backend (or from Shopify, or from the browser JS pixel) and Keepface attributes them to th
@@ -48,7 +52,7 @@ apis:
 - description: A hosted, remote Model Context Protocol server that exposes 94 actions across the Keepface brand workspace — discovery, lists, campaigns, outreach, reporting, affiliate, wallet (read-only), CRM, brand
   name: Keepface MCP Server
   slug: mcp
-artifact_total: 9
+artifact_total: 10
 asyncapis:
 - description: ''
   name: Keepface Affiliate Webhooks
@@ -202,8 +206,46 @@ common:
   title: ''
   type: Guides
   url: https://keepface.com/resources/guides
+- group: commercial
+  href: https://artifacts.apis.io/keepface/terms/keepface-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keepface-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keepface/privacy/keepface-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keepface-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/keepface/deprecation/keepface-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/keepface-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keepface/eligibility/keepface-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keepface-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/keepface/ai-preferences/keepface-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/keepface-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/keepface/data-license/keepface-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keepface-data-license.yml
 created: '2026-07-17'
 description: KeepFace is an all-in-one influencer marketing platform that helps brands, agencies, and enterprises discover, manage, and measure creator campaigns at scale. The platform spans creator discovery and CRM across 2M+ influencers in 43 countries, campaign management from brief through outreach, contract, and content approval, AI-driven brand-safety scoring and sentiment analysis of posts, real-time performance reporting (engagement rate, estimated media value, deletion-proof post archives), affiliate link tracking with pay-on-attributed-sales commissioning, and customer and employee advocacy programs. KeepFace is a portfolio company of 500 Global.
+finops:
+- has_sources: true
+  method: derived
+  name: KeepFace Finops
+  primary_unit: ''
+  service_category: ''
+  slug: keepface-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/keepface.png
 layout: provider
 mcp_servers:
@@ -220,40 +262,51 @@ overview: 'KeepFace is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The KeepFace catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  KeepFace''s developer surface includes documentation, support, pricing, signup flow, API reference, getting-started guide, authentication, and 26 more developer resources.'
+  KeepFace''s developer surface includes documentation, support, pricing, signup flow, API reference, getting-started guide, authentication, and 32 more developer resources.'
 plans:
-- name: Keepface Plans Pricing
+- name: KeepFace Plans Pricing
   plan_count: 0
   slug: keepface-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 6
-  name: Keepface Rate Limits
+  name: KeepFace Rate Limits
   slug: keepface-rate-limits
 scopes:
-- name: Keepface Scopes
+- name: KeepFace Scopes
   scope_count: 11
   slug: keepface-scopes
   summary_line: 11 scopes
 score:
   band: developing
-  composite: 46.9
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 45.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.09
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 29
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 38.1
+    operational_transparency: 61.9
+  previous_composite: 47.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -262,10 +315,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -273,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/keepface/keepface-2026-07-25T223555.png
 security:
 - kind: authentication
-  name: Keepface Authentication
+  name: KeepFace Authentication
   slug: keepface-authentication
   summary_line: hmac/bearer/origin-allowlist/none · 5 schemes
 - kind: domain-security
-  name: Keepface Domain Security
+  name: KeepFace Domain Security
   slug: keepface-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: keepface

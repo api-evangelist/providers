@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +78,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/emeritus-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/emeritus/terms/emeritus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emeritus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emeritus/eligibility/emeritus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emeritus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emeritus/ai-preferences/emeritus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emeritus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emeritus/data-license/emeritus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emeritus-data-license.yml
 created: '2026-07-17'
 description: Emeritus is a global online education company that partners with more than 80 premier universities — including Wharton, MIT, Columbia, Harvard, Kellogg, and UC Berkeley — to deliver outcome-based executive education, professional certificates, and skill-development programs to over 500,000 learners worldwide. It operates across individual learners, enterprise/corporate training, and university-branded partnership programs, spanning topics such as AI and machine learning, data science, finance, leadership, and digital transformation through instructor-led online and blended formats. Emeritus is backed by Accel and the SoftBank Vision Fund. This profile was surfaced as a VC portfolio lead and enriched by the API Evangelist pipeline; Emeritus publishes no public developer API surface.
 image: https://s44783.pcdn.co/wp-content/uploads/2020/12/emeritus-logo-1200-675.jpg.optimal.jpg
@@ -85,13 +109,24 @@ network: true
 overview: 'Emeritus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Education, EdTech, and Executive Education.
 
 
-  Emeritus'' developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 14
+  Emeritus'' developer surface includes engineering blog, support, and 10 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 11.8
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 14.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.03
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +134,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.8
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://api.nextbillion.io
@@ -48,39 +52,112 @@ apis:
   baseurl_source: declared
   description: The Directions API from NextBillion.ai — 1 operation(s) for directions.
   name: NextBillion.ai Directions API
+  phrasing_intents:
+  - id: get_directions_json
+    intent: Get flexible directions over HTTP GET
+    question: How do I get flexible directions with a GET request?
+  - id: post_directions_json
+    intent: Get flexible directions
+    question: Can I get flexible routing directions with turn-by-turn instructions?
+  phrasing_ops: 2
   slug: nextbillion-ai-directions-api
 - baseURL: https://api.nextbillion.io
   baseurl_source: declared
   description: The Distancematrix API from NextBillion.ai — 1 operation(s) for distancematrix.
   name: NextBillion.ai Distancematrix API
+  phrasing_intents:
+  - id: get_distancematrix_json
+    intent: Get a distance matrix synchronously
+    question: How do I get travel times and distances between a set of locations in one call?
+  - id: post_distancematrix_json
+    intent: Post a distance matrix request
+    question: Can I send a distance matrix request in a POST body instead of query parameters?
+  phrasing_ops: 2
   slug: nextbillion-ai-distancematrix-api
 - baseURL: https://api.nextbillion.io
   baseurl_source: declared
   description: The Hos API from NextBillion.ai — 1 operation(s) for hos.
   name: NextBillion.ai Hos API
+  phrasing_intents:
+  - id: post_hos_trip_plan
+    intent: Plan a heavy-vehicle trip
+    question: How do I plan a long-haul trucking trip?
+  phrasing_ops: 1
   slug: nextbillion-ai-hos-api
 - baseURL: https://api.nextbillion.io
   baseurl_source: declared
   description: The Isochrone API from NextBillion.ai — 1 operation(s) for isochrone.
   name: NextBillion.ai Isochrone API
+  phrasing_intents:
+  - id: get_isochrone_json
+    intent: Get an isochrone as JSON
+    question: Can I get an isochrone as JSON instead of GeoJSON?
+  phrasing_ops: 1
   slug: nextbillion-ai-isochrone-api
 - baseURL: https://api.nextbillion.io
   baseurl_source: declared
   description: The Mdm API from NextBillion.ai — 2 operation(s) for mdm.
   name: NextBillion.ai Mdm API
+  phrasing_intents:
+  - id: post_mdm_create
+    intent: Submit a distance matrix task
+    question: How do I request a distance matrix for a batch of locations?
+  - id: get_mdm_status
+    intent: Get a distance matrix result link
+    question: Where do I get the result of a distance matrix task I submitted?
+  phrasing_ops: 2
   slug: nextbillion-ai-mdm-api
 - baseURL: https://api.nextbillion.io
   baseurl_source: declared
   description: The Navigation API from NextBillion.ai — 2 operation(s) for navigation.
   name: NextBillion.ai Navigation API
+  phrasing_intents:
+  - id: get_navigation
+    intent: Get a route between two points
+    question: How do I get a driving route from a start to an end point?
+  - id: post_navigation
+    intent: Post a route request in flexible mode
+    question: Is there a flexible POST endpoint for route requests?
+  - id: get_navigation_json
+    intent: Get a route as JSON
+    question: Can I get a route back as JSON with waypoints?
+  - id: post_navigation_json
+    intent: Post a route request as JSON
+    question: Is there a JSON route endpoint that takes the request body?
+  phrasing_ops: 4
   slug: nextbillion-ai-navigation-api
 - baseURL: https://api.nextbillion.io
   baseurl_source: declared
   description: The Optimization API from NextBillion.ai — 5 operation(s) for optimization.
   name: NextBillion.ai Optimization API
+  phrasing_intents:
+  - id: post_optimization_driver_assignment_v1
+    intent: Assign drivers to deliveries synchronously
+    question: How do I assign drivers to deliveries in real time?
+  - id: get_optimization_driver_assignment_v1_async
+    intent: Get an asynchronous driver assignment solution
+    question: Where do I fetch the driver assignment solution after submitting an async request?
+  - id: post_optimization_driver_assignment_v1_async
+    intent: Submit an async request for driver assignment
+    question: How do I request driver assignment without waiting for the result?
+  - id: post_optimization_re_optimization
+    intent: Re-optimize an existing solution
+    question: Can I re-optimize a delivery solution after new constraints?
+  - id: post_optimization_v2
+    intent: Build an optimization request
+    question: How do I build a new optimization request?
+  - id: get_optimization_v2_result
+    intent: Retrieve an optimization solution
+    question: Where do I fetch the optimized solution once it's ready?
+  phrasing_ops: 6
   slug: nextbillion-ai-optimization-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/nextbillion-ai/capabilities/nextbillion-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nextbillion-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/nextbillion-ai/rules/nextbillion-ai-rules.yml
   title: ''
@@ -177,6 +254,36 @@ common:
   title: ''
   type: Website
   url: https://nextbillion.ai/
+- group: commercial
+  href: https://artifacts.apis.io/nextbillion-ai/terms/nextbillion-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nextbillion-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nextbillion-ai/privacy/nextbillion-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nextbillion-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nextbillion-ai/compliance/nextbillion-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextbillion-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nextbillion-ai/eligibility/nextbillion-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nextbillion-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nextbillion-ai/ai-preferences/nextbillion-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nextbillion-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nextbillion-ai/data-license/nextbillion-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nextbillion-ai-data-license.yml
 coverage:
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
   evidence:
@@ -219,8 +326,8 @@ overview: 'NextBillion.ai is listed with 8 APIs on the [APIs.io](https://apis.io
   The NextBillion.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NextBillion.ai''s developer surface includes changelog, pricing, getting-started guide, engineering blog, documentation, and 16 more developer resources.'
-random_paper: 23
+  NextBillion.ai''s developer surface includes changelog, pricing, getting-started guide, engineering blog, documentation, and 23 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -235,24 +342,41 @@ rules:
     warn: 1
   slug: nextbillion-ai-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.32
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 24.6
-    developer_ergonomics: 23.8
+    contract_quality: 28.2
+    developer_ergonomics: 40.5
     discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 34.1
+    operational_transparency: 14.3
+  previous_composite: 36.3
   provenance:
     conformance: derived
     contracts:
@@ -266,17 +390,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nextbillion-ai/nextbillion-ai-2026-11-03T140207.png
 security:
 - kind: domain-security
-  name: Nextbillion Ai Domain Security
+  name: NextBillion.ai Domain Security
   slug: nextbillion-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nextbillion-ai

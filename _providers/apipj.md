@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API de consulta de CNPJ a partir dos dados abertos da Receita Federal.
@@ -60,6 +64,7 @@ apis:
   slug: apipj-consulta-api
 - baseURL: https://apipj.com.br
   baseurl_source: spec
+  conformant_ops: 0
   description: Cadastro, login e perfil (sessão por cookie)
   name: apipj (MASTER BI TECNOLOGIA LTDA) Conta API
   slug: apipj-conta-api
@@ -70,6 +75,7 @@ apis:
   slug: apipj-interno-api
 - baseURL: https://apipj.com.br
   baseurl_source: spec
+  conformant_ops: 0
   description: Sem autenticação
   name: apipj (MASTER BI TECNOLOGIA LTDA) Público API
   slug: apipj-p-blico-api
@@ -157,6 +163,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://apipj.com.br/guias
+- group: commercial
+  href: https://artifacts.apis.io/apipj/terms/apipj-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apipj-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apipj/privacy/apipj-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apipj-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apipj/eligibility/apipj-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apipj-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apipj/ai-preferences/apipj-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apipj-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apipj/data-license/apipj-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apipj-data-license.yml
 created: '2026-10-14'
 description: apipj (MASTER BI TECNOLOGIA LTDA) provides a public API for Brazilian CNPJ company registry lookup. It offers free access up to 50,000 queries per month and paid plans for higher volume. The API returns detailed company information such as legal name, registration status, address with IBGE code, activity, partners, Simples and MEI status, all in JSON directly from the Receita Federal dataset as of September 2026.
 image: https://apipj.com.br/assets/og.png
@@ -165,14 +196,14 @@ modified: '2026-10-14'
 name: apipj (MASTER BI TECNOLOGIA LTDA)
 nav: Providers
 network: true
-overview: 'apipj (MASTER BI TECNOLOGIA LTDA) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Chaves API, Consulta API, and 4 more. Tagged areas include Company, Brazil, CNPJ, Registry, and Public APIs.
+overview: 'apipj (MASTER BI TECNOLOGIA LTDA) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Billing API, Chaves API, Consulta API, and 4 more. Tagged areas include Company, Brazil, CNPJ, Registry, and Public APIs.
 
 
   The apipj (MASTER BI TECNOLOGIA LTDA) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  apipj (MASTER BI TECNOLOGIA LTDA)''s developer surface includes sandbox, documentation, pricing, getting-started guide, and 14 more developer resources.'
-random_paper: 4
+  apipj (MASTER BI TECNOLOGIA LTDA)''s developer surface includes sandbox, documentation, pricing, getting-started guide, and 19 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -187,23 +218,40 @@ rules:
     warn: 1
   slug: apipj-rules
 score:
-  band: thin
-  composite: 29.6
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.25
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 21
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 47.8
-    developer_ergonomics: 21.4
-    discoverability: 64.3
-    operational_transparency: 7.9
+    contract_quality: 54.0
+    developer_ergonomics: 35.7
+    discoverability: 82.1
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -211,7 +259,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 37.2
+  previous_composite: 41.2
   provenance:
     conformance: derived
     contracts:
@@ -224,17 +272,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/apipj/apipj-2026-11-03T120959.png
 security:
 - kind: domain-security
-  name: Apipj Domain Security
+  name: apipj (MASTER BI TECNOLOGIA LTDA) Domain Security
   slug: apipj-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: apipj

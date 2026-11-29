@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.river.ai
@@ -161,6 +165,11 @@ common:
   title: ''
   type: Coverage
   url: https://river.ai/
+- group: other
+  href: https://artifacts.apis.io/river-ai/privacy/river-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/river-ai-privacy-policy.yml
 created: '2026-10-18'
 description: River AI, Inc. provides an AI-powered platform that helps businesses automate data extraction, analysis, and decision-making processes. Leveraging advanced machine learning models, the service offers real-time insights, predictive analytics, and customizable workflows for enterprises across various industries. The company focuses on delivering scalable, secure, and easy-to-integrate solutions that enhance operational efficiency and drive innovation.
 image: https://river.ai/assets/og-river-monogram.jpg
@@ -190,11 +199,11 @@ overview: 'River AI, Inc. is listed with 1 API on the [APIs.io](https://apis.io/
   The River AI, Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  River AI, Inc.''s developer surface includes changelog, authentication, support, getting-started guide, documentation, pricing, engineering blog, and 18 more developer resources.'
-random_paper: 7
+  River AI, Inc.''s developer surface includes changelog, authentication, support, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: River Ai Rate Limits
+  name: River AI, Inc. Rate Limits
   slug: river-ai-rate-limits
 rules:
 - authorship: generated
@@ -211,23 +220,34 @@ rules:
   slug: river-ai-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 35.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.4
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 35.6
-    contract_quality: 21.4
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 35.3
+    contract_quality: 23.9
+    developer_ergonomics: 50.0
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 37.4
   provenance:
     conformance: first-party
     contracts:
@@ -241,25 +261,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/river-ai/river-ai-2026-11-03T142526.png
 security:
 - kind: authentication
-  name: River Ai Authentication
+  name: River AI, Inc. Authentication
   slug: river-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: River Ai Domain Security
+  name: River AI, Inc. Domain Security
   slug: river-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: River Ai Vulnerability Disclosure
+  name: River AI, Inc. Vulnerability Disclosure
   slug: river-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: river-ai

@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,31 @@ common:
   title: ''
   type: Website
   url: https://weargales.com/
+- group: commercial
+  href: https://artifacts.apis.io/weargales-com/terms/weargales-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weargales-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weargales-com/privacy/weargales-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weargales-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weargales-com/eligibility/weargales-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weargales-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/weargales-com/ai-preferences/weargales-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/weargales-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/weargales-com/data-license/weargales-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weargales-com-data-license.yml
 coverage:
   checked: '2026-10-24'
   detail: No developer program or API documentation was found on the provider's website.
@@ -100,24 +129,35 @@ network: true
 overview: 'STAND+ is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Footwear, Recovery Shoes, HSA/FSA Eligible, Slip‑Resistant, and Healthcare Footwear.
 
 
-  STAND+''s developer surface includes support and 8 more developer resources.'
-random_paper: 23
+  STAND+''s developer surface includes support and 13 more developer resources.'
+random_paper: 19
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.01
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -126,15 +166,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 10.5
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/weargales-com/weargales-com-2026-11-03T150039.png
 security:
 - kind: domain-security
-  name: Weargales Com Domain Security
+  name: STAND+ Domain Security
   slug: weargales-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: weargales-com

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.spindl.xyz/v1
@@ -181,6 +185,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://spindl.xyz/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/spindl/privacy/spindl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spindl-privacy-policy.yml
 created: '2026-07-17'
 description: Spindl is a Web3 growth platform providing onchain attribution, web3-native analytics, audiences, short links, referrals, and ads in one place, helping developers understand where their users come from and how they behave across onchain apps. It offers a JavaScript/HTML SDK, Android and iOS SDKs, and a Server-to-Server REST API for campaign and attribution management, short (redirect) links, server-side custom event ingestion, and daily data exports. Positioned as Web3's answer to Mixpanel and Amplitude, Spindl is used by teams including Uniswap, Base, Safe, and Morpho. A separate publisher-facing Ads API on e.spindlembed.com serves targeted onchain ad recommendations and records impressions and clicks, with a React BannerEmbed component and a hosted iframe as no-code alternatives. Spindl announced in January 2025 that it was joining Coinbase and now operates as a product team inside Base. Originally added to the API Evangelist network as a portfolio-lead stub, now enriched
   from its published developer documentation and live host probes.
@@ -196,12 +205,12 @@ overview: 'Spindl is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Spindl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Spindl''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, support, and 19 more developer resources.'
+  Spindl''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, support, and 20 more developer resources.'
 plans:
 - name: Spindl Plans Pricing
   plan_count: 0
   slug: spindl-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Spindl Rate Limits
@@ -221,9 +230,26 @@ rules:
   slug: spindl-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.93
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -231,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 14.1
+    contract_quality: 17.0
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 29.3
+    operational_transparency: 4.8
+  previous_composite: 29.9
   provenance:
     conformance: derived
     contracts:
@@ -252,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

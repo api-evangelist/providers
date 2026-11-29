@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -81,6 +85,21 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/sherpa-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/sherpa/terms/sherpa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sherpa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sherpa/privacy/sherpa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sherpa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sherpa/eligibility/sherpa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sherpa-eligibility.yml
 created: '2026-07-17'
 description: 'sherpa is an AI operating system for External Workforce Management (EWM) that runs an enterprise''s contingent-labor program end to end with autonomous agents, replacing the work traditionally done by a VMS (Vendor Management System) and MSP (Managed Service Provider). Its agents cover every phase of an external engagement: autonomous intake and classification from Slack, email, Teams or voice; collaborative scope, role and budget drafting; autonomous sourcing with market-benchmarked rates and ranked candidates and suppliers; coordinated screening interviews scored against a weighted rubric; autonomous hiring and onboarding (documents, background and compliance checks, contracts, provisioning, hardware and badges); and active management and payment with a dedicated PM agent, live spend visibility and flexible payouts once outcomes are verified. One platform spans every worker type — contingent labor, freelancers / independent contractors (with a built-in Agent of Record), SOW
   / services engagements, and, coming soon, AI agents as a managed worker type — with rate intelligence, compliance management and analytics built in. sherpa launched out of stealth with a $2.2M pre-seed round and is backed by Seedcamp and Y Combinator.'
@@ -93,10 +112,21 @@ network: true
 overview: sherpa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, External Workforce Management, Vendor Management System, Managed Service Providers, and AI Agents.
 random_paper: 19
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 18.8
+      score: 19.6
+      weight: 0.15
+    base: 12.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.44
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,21 +134,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 10.5
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -127,11 +158,11 @@ score:
 screenshot: https://apis.io/screenshots/sherpa/sherpa-2026-09-02T155145.png
 security:
 - kind: domain-security
-  name: Sherpa Domain Security
+  name: sherpa Domain Security
   slug: sherpa-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Sherpa Vulnerability Disclosure
+  name: sherpa Vulnerability Disclosure
   slug: sherpa-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sherpa

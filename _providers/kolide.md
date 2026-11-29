@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.kolide.com
@@ -339,6 +343,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/kolide-k2-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/kolide/terms/kolide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kolide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kolide/privacy/kolide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kolide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kolide/eligibility/kolide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kolide-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kolide/data-license/kolide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kolide-data-license.yml
 created: '2026-07-17'
 description: 'Kolide is a device trust and endpoint security platform, now part of 1Password Extended Access Management. It enforces Zero Trust access by blocking non-compliant devices from authenticating into corporate applications through Okta, Google Workspace or Microsoft Entra, runs continuous security and compliance checks across Linux, macOS, Windows, iOS and Android endpoints, and maintains fleet-wide device inventory built on thousands of osquery-sourced data points. Its distinguishing philosophy is user-first remediation: rather than silently denying access, Kolide educates the end user about the specific problem on their device and guides them through fixing it themselves, cutting helpdesk load. The public developer surface is the K2 API at api.kolide.com — 65 REST operations across devices, people, groups, security checks, compliance issues, live osquery campaigns, approval queues, reporting tables and audit logs — published as OpenAPI 3.0 on dated version lines, with HMAC-signed
   webhooks, an OpenID Shared Signals Framework (CAEP) event stream, and a first-party MCP server.'
@@ -352,13 +376,13 @@ modified: '2026-07-19'
 name: Kolide
 nav: Providers
 network: true
-overview: 'Kolide publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Users API, Audit Logs API, Auth Logs API, and 14 more. Tagged areas include Company, B2B, Security, Device Trust, and Endpoint Security.
+overview: 'Kolide publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Admin Users API, Audit Logs API, Auth Logs API, and 14 more. Tagged areas include Company, B2B, Security, Device Trust, and Endpoint Security.
 
 
   The Kolide catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kolide''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Kolide''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -375,23 +399,40 @@ rules:
   slug: kolide-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.75
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 31.8
     contract_quality: 57.7
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 58.1
+    operational_transparency: 50.0
+  previous_composite: 58.7
   provenance:
     conformance: first-party
     contracts:
@@ -407,8 +448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Bridgenode Cc Agentic Access
+  name: BridgeNode Agentic Access
   operation_count: 3
   slug: bridgenode-cc-agentic-access
   summary_line: 3 operations · 1 acting
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://bridgenode.cc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Models API from BridgeNode — 1 operation(s) for models.
   name: BridgeNode Models API
   slug: bridgenode-cc-models-api
@@ -141,6 +146,21 @@ common:
   title: ''
   type: Website
   url: https://bridgenode.cc/
+- group: commercial
+  href: https://artifacts.apis.io/bridgenode-cc/terms/bridgenode-cc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bridgenode-cc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bridgenode-cc/eligibility/bridgenode-cc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bridgenode-cc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bridgenode-cc/ai-preferences/bridgenode-cc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bridgenode-cc-ai-preferences.yml
 created: '2026-11-03'
 description: BridgeNode provides AI inference bridge for AI agents, offering OpenAI‑compatible chat completions paid per request with Solana USDC via x402. No API keys, no registration, and free models are available. The service includes tool calling, model pricing, and detailed documentation at bridgenode.cc.
 image: https://bridgenode.cc/logos/bridgenode-v2.jpg
@@ -153,18 +173,18 @@ modified: '2026-11-03'
 name: BridgeNode
 nav: Providers
 network: true
-overview: 'BridgeNode publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Models API and Chat Completions API. Tagged areas include Artificial Intelligence, Inference, Payments, Solana, and OpenAI-Compatible.
+overview: 'BridgeNode publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Models API and Chat Completions API. Tagged areas include Artificial Intelligence, Inference, Payments, Solana, and OpenAI-Compatible.
 
 
   The BridgeNode catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BridgeNode''s developer surface includes authentication and 15 more developer resources.'
+  BridgeNode''s developer surface includes authentication and 18 more developer resources.'
 plans:
-- name: Bridgenode Cc Plans Pricing
+- name: BridgeNode Plans Pricing
   plan_count: 36
   slug: bridgenode-cc-plans-pricing
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -180,21 +200,46 @@ rules:
   slug: bridgenode-cc-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 50.5
+    contract_quality: 57.0
     developer_ergonomics: 13.7
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -210,20 +255,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bridgenode Cc Authentication
+  name: BridgeNode Authentication
   slug: bridgenode-cc-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bridgenode Cc Domain Security
+  name: BridgeNode Domain Security
   slug: bridgenode-cc-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

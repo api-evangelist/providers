@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Graze Social API for building custom feeds on Bluesky.
@@ -139,6 +143,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.graze.social/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/graze-social/terms/graze-social-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/graze-social-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/graze-social/privacy/graze-social-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/graze-social-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/graze-social/eligibility/graze-social-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/graze-social-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/graze-social/ai-preferences/graze-social-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/graze-social-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/graze-social/data-license/graze-social-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/graze-social-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: MCP tools/list endpoint requires authentication, preventing contract discovery.
@@ -159,11 +188,11 @@ modified: '2026-10-29'
 name: Graze Social
 nav: Providers
 network: true
-overview: 'Graze Social is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social, FeedBuilder, Bluesky, and Software-as-a-Service.
+overview: 'Graze Social is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social, Feed Builder, Bluesky, and Software-as-a-Service.
 
 
-  Graze Social''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
-random_paper: 17
+  Graze Social''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Graze Social Rate Limits
@@ -174,30 +203,41 @@ scopes:
   slug: graze-social-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 33.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.47
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 30.0
     catalog_earned_first_party: 8.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 41.7
+    developer_ergonomics: 64.3
     discoverability: 43.3
-    operational_transparency: 31.6
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.4
+  previous_composite: 35.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -206,10 +246,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -227,7 +267,7 @@ security:
 slug: graze-social
 tags:
 - Social
-- FeedBuilder
+- Feed Builder
 - Bluesky
 - Software-as-a-Service
 website: https://graze.social

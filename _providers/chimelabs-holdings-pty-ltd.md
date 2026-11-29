@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/chimelabs-holdings-pty-ltd-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/chimelabs-holdings-pty-ltd/terms/chimelabs-holdings-pty-ltd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chimelabs-holdings-pty-ltd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chimelabs-holdings-pty-ltd/privacy/chimelabs-holdings-pty-ltd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chimelabs-holdings-pty-ltd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chimelabs-holdings-pty-ltd/eligibility/chimelabs-holdings-pty-ltd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chimelabs-holdings-pty-ltd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chimelabs-holdings-pty-ltd/ai-preferences/chimelabs-holdings-pty-ltd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chimelabs-holdings-pty-ltd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chimelabs-holdings-pty-ltd/data-license/chimelabs-holdings-pty-ltd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chimelabs-holdings-pty-ltd-data-license.yml
 created: '2026-07-17'
 description: Chime Labs (Chimelabs Holdings PTY LTD) builds an AI voice receptionist and call-automation platform purpose-built for Australian trades and service businesses — plumbers, electricians, HVAC, locksmiths, pest control, cleaners and other on-the-tools operators. The AI answers missed inbound calls 24/7, qualifies and captures job details in natural Australian English, books work into scheduling and field-service systems (ServiceM8, Simpro, ServiceTitan, AroFlo, Fergus, Acuity Scheduling and Google Calendar), runs outbound calls, and turns quote calls into sent quotes automatically. Founded in 2025 in Sydney, Australia by Alexis Griveau (CEO) and Mathew Pretel and backed by 500 Global. The company operates a customer-facing SaaS product at platform.chimelabs.ai; it does not currently publish a public developer API, SDK, or OpenAPI surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chimelabs-holdings-pty-ltd.png
@@ -99,25 +128,36 @@ network: true
 overview: 'Chimelabs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Voice, Receptionist, and Telephony.
 
 
-  Chimelabs'' developer surface includes engineering blog, pricing, signup flow, support, and 7 more developer resources.'
+  Chimelabs'' developer surface includes engineering blog, pricing, signup flow, support, and 12 more developer resources.'
 plans:
-- name: Chimelabs Holdings Pty Ltd Plans Pricing
+- name: Chimelabs Plans Pricing
   plan_count: 12
   slug: chimelabs-holdings-pty-ltd-plans-pricing
-random_paper: 8
+random_paper: 0
 score:
   band: emerging
-  composite: 20.5
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 20.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.99
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.3
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -130,16 +170,17 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 13.2
+  previous_composite: 19.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -147,7 +188,7 @@ score:
 screenshot: https://apis.io/screenshots/chimelabs-holdings-pty-ltd/chimelabs-holdings-pty-ltd-2026-07-25T205219.png
 security:
 - kind: domain-security
-  name: Chimelabs Holdings Pty Ltd Domain Security
+  name: Chimelabs Domain Security
   slug: chimelabs-holdings-pty-ltd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: chimelabs-holdings-pty-ltd

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: The Bureau Of Economic Analysis Agentic Access
+  name: The Bureau of Economic Analysis Agentic Access
   operation_count: 10
   slug: the-bureau-of-economic-analysis-agentic-access
   summary_line: 10 operations
@@ -167,18 +171,18 @@ created: '2024-11-14'
 description: The Bureau of Economic Analysis (BEA) is an agency within the U.S. Department of Commerce that provides economic data to policymakers, businesses, and the general public. The BEA collects and analyzes a wide range of economic indicators, including gross domestic product (GDP), personal income, and trade data. Through its reports and analysis, the BEA helps inform decision-making at all levels of government and helps businesses and individuals understand the state of the economy. The BEA Data API provides programmatic access to all published economic statistics including NIPA, regional data, international accounts, and industry-level data.
 examples:
 - key_count: 2
-  name: The Bureau Of Economic Analysis Getdatasetlist Example
+  name: The Bureau of Economic Analysis Getdatasetlist Example
   slug: the-bureau-of-economic-analysis-getDatasetList-example
 - key_count: 2
-  name: The Bureau Of Economic Analysis Getnipadata Example
+  name: The Bureau of Economic Analysis Getnipadata Example
   slug: the-bureau-of-economic-analysis-getNIPAData-example
 - key_count: 2
-  name: The Bureau Of Economic Analysis Getregionaldata Example
+  name: The Bureau of Economic Analysis Getregionaldata Example
   slug: the-bureau-of-economic-analysis-getRegionalData-example
 finops:
 - has_sources: false
   method: generated
-  name: The Bureau Of Economic Analysis Finops
+  name: The Bureau of Economic Analysis Finops
   primary_unit: request
   service_category: API
   slug: the-bureau-of-economic-analysis-finops
@@ -192,7 +196,7 @@ json_schemas:
   property_count: 2
   slug: the-bureau-of-economic-analysis-dataset
 json_structures:
-- name: The Bureau Of Economic Analysis Data Response Structure
+- name: The Bureau of Economic Analysis Data Response Structure
   property_count: 0
   slug: the-bureau-of-economic-analysis-data-response-structure
 jsonld:
@@ -205,7 +209,7 @@ modified: '2026-05-19'
 name: The Bureau of Economic Analysis
 nav: Providers
 network: true
-overview: 'The Bureau of Economic Analysis publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Industry API, International API, Metadata API, and 2 more. Tagged areas include Economics, Federal Government, GDP, National Accounts, and Open Data.
+overview: 'The Bureau of Economic Analysis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Industry API, International API, Metadata API, and 2 more. Tagged areas include Economics, Federal Government, GDP, National Accounts, and Open Data.
 
 
   The The Bureau of Economic Analysis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -213,13 +217,13 @@ overview: 'The Bureau of Economic Analysis publishes 5 API contracts indexed on 
 
   The Bureau of Economic Analysis'' developer surface includes authentication, documentation, signup flow, getting-started guide, and 11 more developer resources.'
 plans:
-- name: The Bureau Of Economic Analysis Plans Pricing
+- name: The Bureau of Economic Analysis Plans Pricing
   plan_count: 3
   slug: the-bureau-of-economic-analysis-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: The Bureau Of Economic Analysis Rate Limits
+  name: The Bureau of Economic Analysis Rate Limits
   slug: the-bureau-of-economic-analysis-rate-limits
 rules:
 - authorship: generated
@@ -247,7 +251,18 @@ rules:
   slug: the-bureau-of-economic-analysis-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 35.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.77
   coverage:
     artifact_dirs: 19
     catalog_earned: 58.5
@@ -257,18 +272,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 56.2
+    contract_quality: 61.2
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.0
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -281,9 +296,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -292,11 +307,11 @@ score:
 screenshot: https://apis.io/screenshots/the-bureau-of-economic-analysis/the-bureau-of-economic-analysis-2026-06-20T195214.png
 security:
 - kind: authentication
-  name: The Bureau Of Economic Analysis Authentication
+  name: The Bureau of Economic Analysis Authentication
   slug: the-bureau-of-economic-analysis-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: The Bureau Of Economic Analysis Domain Security
+  name: The Bureau of Economic Analysis Domain Security
   slug: the-bureau-of-economic-analysis-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: the-bureau-of-economic-analysis

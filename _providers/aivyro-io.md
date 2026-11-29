@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.aivyro.io
@@ -48,7 +52,7 @@ apis:
   description: 'Aivyro API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Aivyro API
   slug: aivyro-io-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: auth
   href: https://artifacts.apis.io/aivyro-io/well-known/aivyro-io-www-security.txt
@@ -213,8 +217,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://legal.aivyro.io/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aivyro-io/terms/aivyro-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aivyro-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aivyro-io/privacy/aivyro-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aivyro-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aivyro-io/eligibility/aivyro-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aivyro-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aivyro-io/ai-preferences/aivyro-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aivyro-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aivyro-io/data-license/aivyro-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aivyro-io-data-license.yml
 created: '2026-11-01'
 description: Aivyro is an AI‑powered revenue engineering platform that connects sales channels, CRM systems, and communication tools into a unified workflow. It uses specialized agents to identify opportunities, coordinate decisions, and execute actions, providing forecasting, analytics, and automation to accelerate revenue growth. Founded by Giovanni Colognesi and Armando Rodrigues, Aivyro offers modules for CRM, conversations, outbound prospecting, intelligence, and analytics, all governed by evidence‑backed AI.
+finops:
+- has_sources: true
+  method: derived
+  name: Aivyro Finops
+  primary_unit: seat
+  service_category: ''
+  slug: aivyro-io-finops
+  template: false
 image: https://www.aivyro.io/en/opengraph-image
 json_schemas:
 - name: GetResponse
@@ -243,15 +280,15 @@ overview: 'Aivyro is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Aivyro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aivyro''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
+  Aivyro''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 34 more developer resources.'
 plans:
-- name: Aivyro Io Plans Pricing
+- name: Aivyro Plans Pricing
   plan_count: 5
   slug: aivyro-io-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Aivyro Io Rate Limits
+  name: Aivyro Rate Limits
   slug: aivyro-io-rate-limits
 rules:
 - authorship: generated
@@ -267,29 +304,46 @@ rules:
     warn: 1
   slug: aivyro-io-rules
 scopes:
-- name: Aivyro Io Scopes
+- name: Aivyro Scopes
   scope_count: 19
   slug: aivyro-io-scopes
   summary_line: 19 scopes
 score:
-  band: developing
-  composite: 42.2
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 53.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.11
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 76.8
+    artifact_dirs: 38
+    catalog_earned: 79.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 38.3
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 21.7
-    developer_ergonomics: 39.8
-    discoverability: 65.0
-    operational_transparency: 34.2
-  previous_composite: 53.2
+    contract_quality: 23.9
+    developer_ergonomics: 61.2
+    discoverability: 85.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.8
   provenance:
     conformance: first-party
     contracts:
@@ -304,25 +358,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aivyro Io Authentication
+  name: Aivyro Authentication
   slug: aivyro-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aivyro Io Domain Security
+  name: Aivyro Domain Security
   slug: aivyro-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Aivyro Io Vulnerability Disclosure
+  name: Aivyro Vulnerability Disclosure
   slug: aivyro-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6

@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Spacex Api Agentic Access
+  name: SpaceX API Agentic Access
   operation_count: 26
   slug: spacex-api-agentic-access
   summary_line: 26 operations
@@ -206,16 +210,26 @@ common:
   title: ''
   type: Documentation
   url: https://github.com/r-spacex/SpaceX-API/blob/master/docs/v5/README.md
+- group: commercial
+  href: https://artifacts.apis.io/spacex-api/terms/spacex-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spacex-api-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/spacex-api/data-license/spacex-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spacex-api-data-license.yml
 created: '2024-11-07'
 description: The SpaceX API is an open-source REST API providing comprehensive data about SpaceX missions, rockets, capsules, cores, crew, launchpads, landing pads, payloads, and the Starlink satellite constellation. It offers endpoints for all past and upcoming launches, real-time mission data, and vehicle telemetry. No authentication is required.
 examples:
 - key_count: 4
-  name: Spacex Api List Launches Example
+  name: SpaceX API List Launches Example
   slug: spacex-api-list-launches-example
 finops:
 - has_sources: false
   method: generated
-  name: Spacex Api Finops
+  name: SpaceX API Finops
   primary_unit: request
   service_category: API
   slug: spacex-api-finops
@@ -226,7 +240,7 @@ json_schemas:
   property_count: 23
   slug: spacex-api-launch
 json_structures:
-- name: Spacex Api Launch Structure
+- name: SpaceX API Launch Structure
   property_count: 0
   slug: spacex-api-launch-structure
 jsonld:
@@ -239,21 +253,21 @@ modified: '2026-10-06'
 name: SpaceX API
 nav: Providers
 network: true
-overview: 'SpaceX API publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capsules API, Cores API, Crew API, and 8 more. Tagged areas include Space, Aerospace, Launches, and SpaceX.
+overview: 'SpaceX API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Capsules API, Cores API, Crew API, and 8 more. Tagged areas include Space, Aerospace, Launches, and SpaceX.
 
 
   The SpaceX API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SpaceX API''s developer surface includes engineering blog, GitHub presence, documentation, and 11 more developer resources.'
+  SpaceX API''s developer surface includes engineering blog, GitHub presence, documentation, and 13 more developer resources.'
 plans:
-- name: Spacex Api Plans Pricing
+- name: SpaceX API Plans Pricing
   plan_count: 3
   slug: spacex-api-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Spacex Api Rate Limits
+  name: SpaceX API Rate Limits
   slug: spacex-api-rate-limits
 rules:
 - authorship: generated
@@ -280,9 +294,25 @@ rules:
   slug: spacex-api-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: -0.62
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 31.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.83
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 62.2
     catalog_earned_first_party: 0.0
     catalog_gap: 52.9
@@ -290,16 +320,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 23.5
-    contract_quality: 55.0
+    contract_quality: 60.0
     developer_ergonomics: 2.4
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 29.3
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     contracts:
@@ -313,8 +343,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -323,11 +353,11 @@ score:
 screenshot: https://apis.io/screenshots/spacex-api/spacex-api-2026-06-20T194252.png
 security:
 - kind: domain-security
-  name: Spacex Api Domain Security
+  name: SpaceX API Domain Security
   slug: spacex-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Spacex Api Vulnerability Disclosure
+  name: SpaceX API Vulnerability Disclosure
   slug: spacex-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: spacex-api

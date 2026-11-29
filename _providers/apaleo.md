@@ -24,63 +24,42 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-06'
+  score: 60.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 74
   human_in_the_loop: 0
-  name: Apaleo Agentic Access
-  operation_count: 41
+  name: apaleo Agentic Access
+  operation_count: 124
   slug: apaleo-agentic-access
-  summary_line: 41 operations · 17 acting
-api_count: 2
+  summary_line: 124 operations · 74 acting
+api_count: 1
 apis:
-- baseURL: https://api.apaleo.com/booking/v1
-  baseurl_source: declared
-  description: Real-time availability for units, unit groups, and services.
-  name: apaleo Availability API
-  slug: apaleo-availability-api
 - baseURL: https://api.apaleo.com/booking/v1
   baseurl_source: declared
   description: Bookings, reservations, blocks, groups, and offers.
   name: apaleo Booking API
   slug: apaleo-booking-api
-- baseURL: https://api.apaleo.com/booking/v1
-  baseurl_source: declared
-  description: Folios, payments, refunds, invoices, and accounts.
-  name: apaleo Finance API
-  slug: apaleo-finance-api
-- baseURL: https://api.apaleo.com/booking/v1
-  baseurl_source: declared
-  description: Properties, units, unit groups, and unit attributes.
-  name: apaleo Inventory API
-  slug: apaleo-inventory-api
-- baseURL: https://api.apaleo.com/booking/v1
-  baseurl_source: declared
-  description: Rate plans, rates, services, and policies.
-  name: apaleo Rate Plan API
-  slug: apaleo-rate-plan-api
-- baseURL: https://api.apaleo.com/booking/v1
-  baseurl_source: declared
-  description: Account- and property-level configuration.
-  name: apaleo Settings API
-  slug: apaleo-settings-api
 - baseURL: https://api.apaleo.com/booking/v1
   baseurl_source: declared
   description: The Authorization API from apaleo — 6 operation(s) for authorization.
@@ -141,7 +120,7 @@ apis:
   description: The Payment Account API from apaleo — 8 operation(s) for payment account.
   name: apaleo Payment Account API
   slug: apaleo-payment-account-api
-artifact_total: 34
+artifact_total: 29
 collections:
 - collection_type: open
   name: apaleo Platform Availability API
@@ -230,7 +209,7 @@ description: apaleo is an API-first cloud hotel property-management system (PMS)
 finops:
 - has_sources: true
   method: generated
-  name: Apaleo Finops
+  name: apaleo Finops
   primary_unit: ''
   service_category: Hospitality and Property Management
   slug: apaleo-finops
@@ -245,7 +224,7 @@ modified: '2026-06-25'
 name: apaleo
 nav: Providers
 network: true
-overview: 'apaleo publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Booking API, Finance API, and 15 more. Tagged areas include Hospitality, PMS, Property Management, Hotels, and API-First.
+overview: 'apaleo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Booking API, Authorization API, Authorization Actions API, and 10 more. Tagged areas include Hospitality, PMS, Property Management, Hotels, and API-First.
 
 
   The apaleo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -253,13 +232,13 @@ overview: 'apaleo publishes 18 API contracts indexed on the [APIs.io](https://ap
 
   apaleo''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Apaleo Plans Pricing
+- name: apaleo Plans Pricing
   plan_count: 3
   slug: apaleo-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Apaleo Rate Limits
+  name: apaleo Rate Limits
   slug: apaleo-rate-limits
 rules:
 - authorship: generated
@@ -275,13 +254,30 @@ rules:
     warn: 9
   slug: apaleo-rules
 scopes:
-- name: Apaleo Scopes
+- name: apaleo Scopes
   scope_count: 10
   slug: apaleo-scopes
   summary_line: 10 scopes · clientCredentials/authorizationCode
 score:
   band: thin
   composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.59
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.5
@@ -289,31 +285,37 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 44.2
+    contract_quality: 48.1
     developer_ergonomics: 31.0
     discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 28.8
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
-      callable: 52.0
+      callable: 35.0
       derived: 0
       marker_coverage: 0.0
-      total: 25
+      total: 20
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -321,11 +323,11 @@ score:
 screenshot: https://apis.io/screenshots/apaleo/apaleo-2026-07-25T200530.png
 security:
 - kind: authentication
-  name: Apaleo Authentication
+  name: apaleo Authentication
   slug: apaleo-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Apaleo Domain Security
+  name: apaleo Domain Security
   slug: apaleo-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: apaleo

@@ -10,34 +10,6 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
 api_count: 1
 apis:
 - description: DoorsetBook MCP API providing dataset tools
@@ -162,11 +134,11 @@ mcp_servers:
 - description: Remote MCP server at doorsetbook.com.
   name: DoorsetBook MCP Server
   slug: doorsetbook-com-mcp-yml
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: DoorsetBook
 nav: Providers
 network: true
-overview: 'DoorsetBook publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include FireDoors, Inspection, Tools, Property Management, and Compliance.
+overview: 'DoorsetBook publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Fire Doors, Inspection, Tools, Property Management, and Compliance.
 
 
   The DoorsetBook catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -174,10 +146,10 @@ overview: 'DoorsetBook publishes 2 API contracts indexed on the [APIs.io](https:
 
   DoorsetBook''s developer surface includes support, pricing, and 20 more developer resources.'
 plans:
-- name: Doorsetbook Com Plans Pricing
+- name: DoorsetBook Plans Pricing
   plan_count: 2
   slug: doorsetbook-com-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -191,51 +163,18 @@ rules:
     info: 5
     warn: 1
   slug: doorsetbook-com-rules
-score:
-  band: thin
-  composite: 36.8
-  coverage:
-    artifact_dirs: 16
-    catalog_earned: 50.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 64.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 52.6
-    contract_governance: 22.0
-    contract_quality: 48.4
-    developer_ergonomics: 11.2
-    discoverability: 65.0
-    operational_transparency: 10.5
-  provenance:
-    conformance: derived
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: domain-security
-  name: Doorsetbook Com Domain Security
+  name: DoorsetBook Domain Security
   slug: doorsetbook-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Doorsetbook Com Vulnerability Disclosure
+  name: DoorsetBook Vulnerability Disclosure
   slug: doorsetbook-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: doorsetbook-com
 tags:
-- FireDoors
+- Fire Doors
 - Inspection
 - Tools
 - Property Management

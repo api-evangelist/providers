@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Software Advice provides software review data, ratings, and recommendations through their platform. As a Gartner subsidiary, Software Advice aggregates user reviews and expert analysis across 300+ sof
@@ -130,6 +134,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/software-advice/refs/heads/main/vocabulary/software-advice-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/software-advice/terms/software-advice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/software-advice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/software-advice/privacy/software-advice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/software-advice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/software-advice/eligibility/software-advice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/software-advice-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/software-advice/ai-preferences/software-advice-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/software-advice-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/software-advice/data-license/software-advice-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/software-advice-data-license.yml
 created: '2026-03-24'
 description: Software Advice is a free online service that helps businesses navigate the software buying process by providing software reviews, comparisons, and personalized recommendations. As a Gartner subsidiary founded in 1999, Software Advice covers over 300 software market categories with user reviews, ratings, and expert advisory services to help buyers find the best software solutions for their needs.
 examples:
@@ -169,12 +198,12 @@ overview: 'Software Advice is listed with 1 API on the [APIs.io](https://apis.io
   The Software Advice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Software Advice''s developer surface includes FAQ, engineering blog, YouTube channel, and 17 more developer resources.'
+  Software Advice''s developer surface includes FAQ, engineering blog, YouTube channel, and 22 more developer resources.'
 plans:
 - name: Software Advice Plans Pricing
   plan_count: 3
   slug: software-advice-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Software Advice Rate Limits
@@ -192,10 +221,21 @@ rules:
     warn: 3
   slug: software-advice-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 26.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.27
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
@@ -203,21 +243,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 23.5
-    contract_quality: 17.9
+    contract_quality: 21.3
     developer_ergonomics: 11.9
-    discoverability: 51.8
-    operational_transparency: 23.7
-  previous_composite: 25.1
+    discoverability: 58.9
+    operational_transparency: 21.4
+  previous_composite: 28.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

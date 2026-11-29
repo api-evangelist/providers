@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 259
   human_in_the_loop: 2
@@ -874,14 +878,14 @@ modified: '2026-06-05'
 name: Cognite
 nav: Providers
 network: true
-overview: 'Cognite publishes 90 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Asset Mapping API, 3D Files API, 3D Jobs API, and 87 more. Tagged areas include Industrial IoT, Manufacturing, Industrial Data, Digital Twin, and Asset Management.
+overview: 'Cognite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including 3D Asset Mapping API, 3D Files API, 3D Jobs API, and 87 more. Tagged areas include Industrial IoT, Manufacturing, Industrial Data, Digital Twin, and Asset Management.
 
 
   The Cognite catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   Cognite''s developer surface includes authentication, documentation, developer portal, engineering blog, YouTube channel, pricing, and 11 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -913,9 +917,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 43.5
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 36.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.47
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -923,13 +944,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 60.4
+    contract_quality: 69.0
     developer_ergonomics: 40.5
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 43.5
+    operational_transparency: 14.3
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -943,8 +964,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

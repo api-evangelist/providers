@@ -12,37 +12,40 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Upriver Ai Agentic Access
+  name: upriver-ai Agentic Access
   operation_count: 43
   slug: upriver-ai-agentic-access
   summary_line: 43 operations · 9 acting
@@ -108,7 +111,7 @@ apis:
   description: The Trends Radar (Beta) API from upriver-ai — 7 operation(s) for trends radar (beta).
   name: upriver-ai Trends Radar (Beta) API
   slug: upriver-ai-trends-radar-beta-api
-artifact_total: 29
+artifact_total: 54
 common:
 - group: agent
   href: https://artifacts.apis.io/upriver-ai/agentic-access/upriver-ai-agentic-access.yml
@@ -231,10 +234,60 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/upriver-ai
+- group: commercial
+  href: https://artifacts.apis.io/upriver-ai/terms/upriver-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upriver-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upriver-ai/privacy/upriver-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upriver-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upriver-ai/eligibility/upriver-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upriver-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/upriver-ai/data-license/upriver-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upriver-ai-data-license.yml
 created: '2026-10-31'
 description: Upriver provides AI-powered structured data on creators, audiences, brands, trends, and sponsorships, enabling marketers and developers to enrich search, targeting, and campaign planning. Its API offers endpoints for brand research, product details, creator profiles, audience personas, sponsorship discovery, trend radar, and media samples, delivering real-time context for advertising and content strategy.
 image: https://upriver.ai/opengraph-image.png?opengraph-image.4f851217.png
 json_schemas:
+- name: AudienceInsightsResponseV3
+  property_count: 3
+  slug: upriver-ai-audience-insights-response-v3
+- name: BrandInput
+  property_count: 3
+  slug: upriver-ai-brand-input
+- name: BrandProductDetailInput
+  property_count: 5
+  slug: upriver-ai-brand-product-detail-input
+- name: BrandProductDetailResponse
+  property_count: 9
+  slug: upriver-ai-brand-product-detail-response
+- name: BrandProductInput
+  property_count: 7
+  slug: upriver-ai-brand-product-input
+- name: BrandProductResponse
+  property_count: 6
+  slug: upriver-ai-brand-product-response
+- name: BrandV2Response
+  property_count: 5
+  slug: upriver-ai-brand-v2-response
+- name: CategoriesResponse
+  property_count: 2
+  slug: upriver-ai-categories-response
+- name: CategorySearchInput
+  property_count: 2
+  slug: upriver-ai-category-search-input
+- name: CategorySearchResponse
+  property_count: 2
+  slug: upriver-ai-category-search-response
 - name: CreatorGetResponse
   property_count: 11
   slug: upriver-ai-creator-get-response
@@ -244,15 +297,60 @@ json_schemas:
 - name: CreatorSimilarInput
   property_count: 0
   slug: upriver-ai-creator-similar-input
+- name: GroundedInsightsInput
+  property_count: 4
+  slug: upriver-ai-grounded-insights-input
+- name: ImageDownloadInput
+  property_count: 1
+  slug: upriver-ai-image-download-input
+- name: MatchInput
+  property_count: 2
+  slug: upriver-ai-match-input
+- name: MatchOutput
+  property_count: 8
+  slug: upriver-ai-match-output
+- name: PrivateFeedCatalogResponse
+  property_count: 1
+  slug: upriver-ai-private-feed-catalog-response
+- name: PrivateFeedResponse
+  property_count: 4
+  slug: upriver-ai-private-feed-response
+- name: RadarFacetsResponse
+  property_count: 7
+  slug: upriver-ai-radar-facets-response
+- name: RadarItemResponse
+  property_count: 2
+  slug: upriver-ai-radar-item-response
+- name: RadarListResponse
+  property_count: 3
+  slug: upriver-ai-radar-list-response
+- name: RadarSearchInput
+  property_count: 6
+  slug: upriver-ai-radar-search-input
+- name: RadarSearchResponse
+  property_count: 2
+  slug: upriver-ai-radar-search-response
 - name: SearchTopicsRequest
   property_count: 12
   slug: upriver-ai-search-topics-request
+- name: SimplifiedPartnerSearchResponse
+  property_count: 6
+  slug: upriver-ai-simplified-partner-search-response
+- name: SponsorChannelsResponse
+  property_count: 6
+  slug: upriver-ai-sponsor-channels-response
+- name: SponsorshipsResponse
+  property_count: 6
+  slug: upriver-ai-sponsorships-response
 - name: TrendDetailResponse
   property_count: 44
   slug: upriver-ai-trend-detail-response
 - name: TrendsBroadInput
   property_count: 33
   slug: upriver-ai-trends-broad-input
+- name: UsageResponse
+  property_count: 6
+  slug: upriver-ai-usage-response
 jsonld:
 - class_count: 120
   name: Upriver Ai Context
@@ -267,14 +365,14 @@ modified: '2026-10-31'
 name: upriver-ai
 nav: Providers
 network: true
-overview: 'upriver-ai publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Audience API, Brands API, and 9 more. Tagged areas include Artificial Intelligence, Marketing, Data, Creators, and Brands.
+overview: 'upriver-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account API, Audience API, Brands API, and 9 more. Tagged areas include Artificial Intelligence, Marketing, Data, Creators, and Brands.
 
 
   The upriver-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  upriver-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 20
+  upriver-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -289,29 +387,52 @@ rules:
     warn: 4
   slug: upriver-ai-rules
 scopes:
-- name: Upriver Ai Scopes
+- name: upriver-ai Scopes
   scope_count: 0
   slug: upriver-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.1
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 64.1
-    developer_ergonomics: 37.4
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 45.0
+    contract_quality: 72.8
+    developer_ergonomics: 51.7
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,21 +448,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Upriver Ai Authentication
+  name: upriver-ai Authentication
   slug: upriver-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Upriver Ai Domain Security
+  name: upriver-ai Domain Security
   slug: upriver-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

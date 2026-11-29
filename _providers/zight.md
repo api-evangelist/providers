@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +111,31 @@ common:
   title: ''
   type: TrustCenter
   url: security/zight-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/zight/terms/zight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zight/privacy/zight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zight/compliance/zight-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zight-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zight/eligibility/zight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zight-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zight/data-license/zight-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zight-data-license.yml
 created: '2026-07-17'
 description: Zight (formerly CloudApp) is a visual communication and asynchronous collaboration platform for capturing and sharing screen recordings, screen captures, screenshots, GIFs, and webcam videos. Teams use Zight to record their screen, annotate images, generate instantly shareable links, and communicate asynchronously across support, sales, engineering, design, and customer-success workflows. The product spans desktop apps (macOS, Windows), browser extensions, mobile apps, and a web sharing surface at share.zight.com, with enterprise features including SSO/SAML, custom branding, analytics, and admin controls. Zight is backed by Bloomberg Beta. This API Evangelist profile tracks Zight's public developer, integration, security, and operational surface; the company currently exposes an integration/partner marketplace and a trust/security program rather than a documented public REST API.
 image: https://zight.com/wp-content/uploads/2023/01/zight-logo.png
@@ -118,13 +147,24 @@ network: true
 overview: 'Zight is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Screen Recording, Screenshots, Screen Capture, and Video Messaging.
 
 
-  Zight''s developer surface includes signup flow, pricing, engineering blog, support, and 12 more developer resources.'
-random_paper: 22
+  Zight''s developer surface includes signup flow, pricing, engineering blog, support, and 17 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.64
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -132,21 +172,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 21.0
+    discoverability: 55.4
+    operational_transparency: 23.8
+  previous_composite: 21.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

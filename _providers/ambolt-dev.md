@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ambolt Dev Agentic Access
+  name: Ambolt Agentic Access
   operation_count: 41
   slug: ambolt-dev-agentic-access
   summary_line: 41 operations
@@ -318,6 +322,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://ambolt.dev/terms
+- group: commercial
+  href: https://artifacts.apis.io/ambolt-dev/terms/ambolt-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ambolt-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ambolt-dev/privacy/ambolt-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ambolt-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ambolt-dev/eligibility/ambolt-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ambolt-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ambolt-dev/ai-preferences/ambolt-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ambolt-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ambolt-dev/data-license/ambolt-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ambolt-dev-data-license.yml
 created: '2026-11-01'
 description: Ambolt builds focused website health tools that each do one job well, such as a Link Checker that finds broken links and distinguishes dead pages from bot walls. The company emphasizes accuracy, light footprint, honest pricing with free plans, privacy‑first principles, and no dark‑patterns. Products are in development with public pricing and documentation available.
 image: https://ambolt.dev/og.png
@@ -326,18 +355,18 @@ modified: '2026-11-01'
 name: Ambolt
 nav: Providers
 network: true
-overview: 'Ambolt publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Base API, CNPJ API, CO2 API, and 29 more. Tagged areas include Company, Tools, WebsiteHealth, and Open Source.
+overview: 'Ambolt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Base API, CNPJ API, CO2 API, and 29 more. Tagged areas include Company, Tools, Website Health, and Open Source.
 
 
   The Ambolt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ambolt''s developer surface includes signup flow, documentation, pricing, changelog, legal docs, and 19 more developer resources.'
+  Ambolt''s developer surface includes signup flow, documentation, pricing, changelog, legal docs, and 24 more developer resources.'
 plans:
-- name: Ambolt Dev Plans Pricing
+- name: Ambolt Plans Pricing
   plan_count: 5
   slug: ambolt-dev-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -352,24 +381,41 @@ rules:
     warn: 1
   slug: ambolt-dev-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    base: 43.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.89
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: -0.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 47.1
-    developer_ergonomics: 4.8
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 43.0
+    contract_quality: 53.3
+    developer_ergonomics: 9.5
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -381,31 +427,31 @@ score:
     mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Ambolt Dev Domain Security
+  name: Ambolt Domain Security
   slug: ambolt-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ambolt Dev Vulnerability Disclosure
+  name: Ambolt Vulnerability Disclosure
   slug: ambolt-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ambolt-dev
 tags:
 - Company
 - Tools
-- WebsiteHealth
+- Website Health
 - Open Source
 website: https://ambolt.dev/
 ---

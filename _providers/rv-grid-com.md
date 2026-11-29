@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
-    mcp_server: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: RevoGrid provides a JavaScript data grid component library; it does not expose a public web API.
@@ -52,6 +56,11 @@ apis:
   slug: rv-grid-com-api
 artifact_total: 11
 common:
+- group: agent
+  href: https://artifacts.apis.io/rv-grid-com/mcp/rv-grid-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/rv-grid-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/rv-grid-com/rules/rv-grid-com-rules.yml
   title: ''
@@ -156,6 +165,21 @@ common:
   title: ''
   type: Roadmap
   url: https://github.com/users/revolist/projects/3
+- group: commercial
+  href: https://artifacts.apis.io/rv-grid-com/terms/rv-grid-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rv-grid-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rv-grid-com/privacy/rv-grid-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rv-grid-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rv-grid-com/eligibility/rv-grid-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rv-grid-com-eligibility.yml
 coverage:
   checked: '2026-10-30'
   detail: The provider offers a JavaScript data grid library with documentation but no public web API.
@@ -191,15 +215,15 @@ overview: 'rv-grid-com is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The rv-grid-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rv-grid-com''s developer surface includes engineering blog, documentation, getting-started guide, API reference, pricing, and 18 more developer resources.'
+  rv-grid-com''s developer surface includes engineering blog, documentation, getting-started guide, API reference, pricing, and 22 more developer resources.'
 plans:
-- name: Rv Grid Com Plans Pricing
+- name: rv-grid-com Plans Pricing
   plan_count: 1
   slug: rv-grid-com-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Rv Grid Com Rate Limits
+  name: rv-grid-com Rate Limits
   slug: rv-grid-com-rate-limits
 rules:
 - authorship: generated
@@ -215,29 +239,40 @@ rules:
     warn: 1
   slug: rv-grid-com-rules
 scopes:
-- name: Rv Grid Com Scopes
+- name: rv-grid-com Scopes
   scope_count: 0
   slug: rv-grid-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.4
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 36.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.98
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 62.6
     catalog_earned_first_party: 0.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 34.7
+    access_clarity: 51.5
     contract_governance: 22.0
-    contract_quality: 16.4
-    developer_ergonomics: 22.6
-    discoverability: 64.3
-    operational_transparency: 29.5
-  previous_composite: 38.1
+    contract_quality: 18.4
+    developer_ergonomics: 38.1
+    discoverability: 66.7
+    operational_transparency: 36.2
+  previous_composite: 39.0
   provenance:
     conformance: derived
     contracts:
@@ -251,22 +286,22 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/rv-grid-com/rv-grid-com-2026-11-03T142608.png
 security:
 - kind: authentication
-  name: Rv Grid Com Authentication
+  name: rv-grid-com Authentication
   slug: rv-grid-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Rv Grid Com Domain Security
+  name: rv-grid-com Domain Security
   slug: rv-grid-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: rv-grid-com
@@ -276,6 +311,6 @@ tags:
 - JavaScript
 - UI Component
 - Open Source
-- ProVersion
+- Pro Version
 website: https://rv-grid.com/
 ---

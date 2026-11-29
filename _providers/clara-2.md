@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,36 @@ common:
   title: ''
   type: X
   url: https://x.com/askclarahealth
+- group: commercial
+  href: https://artifacts.apis.io/clara-2/terms/clara-2-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clara-2-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clara-2/privacy/clara-2-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clara-2-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clara-2/compliance/clara-2-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clara-2-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clara-2/eligibility/clara-2-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clara-2-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clara-2/ai-preferences/clara-2-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clara-2-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clara-2/data-license/clara-2-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clara-2-data-license.yml
 created: '2026-07-17'
 description: 'Clara is an AI-powered primary care and longevity practice, founded by the team behind Circle Medical and backed by Y Combinator (Spring 2026) and A.Capital. Clara pairs deep clinical AI with board-certified clinician review: it securely imports and analyzes a patient''s medical records, surfaces health trends, assists with symptom assessment, medication refills, lab ordering, and longevity/biomarker goals, and routes every medical recommendation to a licensed clinician for review and approval before it reaches the patient. The company operates as a fully licensed primary care practice across all 50 U.S. states and is a HIPAA-covered entity. Clara is a consumer telehealth product (subscription plans on askclara.com) and currently publishes no public developer API, developer portal, or SDKs; this profile captures its public identity, trust, and compliance surface for the API Evangelist network.'
 image: https://askclara.com/og-image.png
@@ -113,13 +147,24 @@ network: true
 overview: 'Clara 2 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Primary Care, Telehealth, and Artificial Intelligence.
 
 
-  Clara 2''s developer surface includes engineering blog, support, pricing, signup flow, and 11 more developer resources.'
-random_paper: 10
+  Clara 2''s developer surface includes engineering blog, support, pricing, signup flow, and 17 more developer resources.'
+random_paper: 12
 score:
   band: emerging
   composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 17.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.35
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,21 +172,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,47 +1,53 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -49,19 +55,65 @@ agentic_access:
   operation_count: 13
   slug: google-tasks-agentic-access
   summary_line: 13 operations · 9 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://tasks.googleapis.com/tasks/v1
+- baseURL: https://tasks.googleapis.com
   baseurl_source: declared
-  description: The Lists API from Google Tasks — 4 operation(s) for lists.
-  name: Google Tasks Lists API
-  slug: google-tasks-lists-api
-- baseURL: https://tasks.googleapis.com/tasks/v1
+  description: The Tasks Tasklists API from Google Tasks — 2 operation(s) for tasks tasklists.
+  name: Google Tasks Tasks Tasklists API
+  phrasing_intents:
+  - id: tasks.tasklists.get
+    intent: Get a task list
+    question: How do I read one of my task lists by its ID?
+  - id: tasks.tasklists.patch
+    intent: Rename a task list
+    question: How do I change just the title of a task list?
+  - id: tasks.tasklists.update
+    intent: Replace a task list's title
+    question: How do I rename a task list by replacing its whole record?
+  - id: tasks.tasklists.delete
+    intent: Delete a task list
+    question: How do I delete a task list I no longer use?
+  - id: tasks.tasklists.list
+    intent: List my task lists
+    question: What task lists do I have?
+  - id: tasks.tasklists.insert
+    intent: Create a task list
+    question: How do I create a new task list?
+  phrasing_ops: 6
+  slug: google-tasks-tasklists-api
+- baseURL: https://tasks.googleapis.com
   baseurl_source: declared
-  description: The Users API from Google Tasks — 2 operation(s) for users.
-  name: Google Tasks Users API
-  slug: google-tasks-users-api
-artifact_total: 18
+  description: The Tasks Tasks API from Google Tasks — 4 operation(s) for tasks tasks.
+  name: Google Tasks Tasks Tasks API
+  phrasing_intents:
+  - id: tasks.tasks.patch
+    intent: Change part of a task
+    question: How do I mark a task as completed without replacing it?
+  - id: tasks.tasks.update
+    intent: Replace a task's details
+    question: How do I overwrite a task's title and notes in full?
+  - id: tasks.tasks.delete
+    intent: Delete a task
+    question: How do I delete a task from a task list?
+  - id: tasks.tasks.get
+    intent: Get a task
+    question: How do I read one task from a task list?
+  - id: tasks.tasks.move
+    intent: Move a task to another list or position
+    question: How do I move a task to a different task list?
+  - id: tasks.tasks.list
+    intent: List tasks in a task list
+    question: How do I list all tasks in a task list?
+  - id: tasks.tasks.insert
+    intent: Add a task to a task list
+    question: How do I add a new task to a task list?
+  - id: tasks.tasks.clear
+    intent: Clear completed tasks from a list
+    question: How do I clear all completed tasks from a task list?
+  phrasing_ops: 8
+  slug: google-tasks-tasks-api
+artifact_total: 26
 collections:
 - collection_type: postman
   name: Google Tasks Lists API
@@ -79,11 +131,108 @@ collections:
   name: Google Tasks API
   slug: open-tasks
 common:
-- group: commercial
-  href: https://artifacts.apis.io/google-tasks/plans/google-tasks-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/rules/google-tasks-rules.yml
   title: ''
-  type: Plans
-  url: plans/google-tasks-plans-pricing.yml
+  type: Spectral
+  url: rules/google-tasks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/rules/google-tasks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-tasks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/json-ld/google-tasks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-tasks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-tasks/vocabulary/google-tasks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-tasks-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-tasks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/data-model/google-tasks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-tasks-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-tasks/changelog/google-tasks-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-tasks-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/conventions/google-tasks-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-tasks-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/lifecycle/google-tasks-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-tasks-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/errors/google-tasks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-tasks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-tasks/conformance/google-tasks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-tasks-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-tasks/llms/google-tasks-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-tasks-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-tasks/well-known/google-tasks-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-tasks-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-tasks/well-known/google-tasks-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-tasks-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-tasks/hosts/google-tasks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-tasks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-tasks/integrations/google-tasks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-tasks-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-tasks/packages/google-tasks-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-tasks-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-tasks/packages/google-tasks-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-tasks-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1708942444:1794453674867793
 - group: operate
   href: https://artifacts.apis.io/google-tasks/rate-limits/google-tasks-rate-limits.yml
   title: ''
@@ -172,6 +321,16 @@ common:
   title: ''
   type: Blog
   url: https://workspaceupdates.googleblog.com/feeds/posts/default?alt=rss
+- group: other
+  href: https://artifacts.apis.io/google-tasks/privacy/google-tasks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-tasks-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-tasks/data-license/google-tasks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-tasks-data-license.yml
 created: '2026-03-13'
 description: The Google Tasks API lets you search, read, and update Google Tasks content and metadata. You can create, update, delete, and organize tasks across multiple task lists, move tasks between positions, and manage task completion status programmatically.
 finops:
@@ -184,33 +343,49 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-tasks.png
 json_schemas:
+- name: TaskList
+  property_count: 6
+  slug: google-tasks-task-list
+- name: TaskLists
+  property_count: 4
+  slug: google-tasks-task-lists
+- name: Task
+  property_count: 17
+  slug: google-tasks-task
+- name: Tasks
+  property_count: 4
+  slug: google-tasks-tasks
 - name: Google Task
   property_count: 15
   slug: tasks
 jsonld:
+- class_count: 8
+  name: Google Tasks Context
+  property_count: 27
+  slug: google-tasks-context
 - class_count: 9
   name: Tasks Context
   property_count: 4
   slug: tasks
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Google Tasks
 nav: Providers
 network: true
-overview: 'Google Tasks publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Lists API and Users API. Tagged areas include Google, Productivity, Task Management, Task, and To-Do.
+overview: 'Google Tasks is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Tasks Tasklists API and Tasks Tasks API. Tagged areas include Google, Productivity, Task Management, Task, and To-Do.
 
 
-  The Google Tasks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Tasks catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Tasks'' developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, and 15 more developer resources.'
+  Google Tasks'' developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, support, and 36 more developer resources.'
 plans:
 - name: Google Tasks Plans Pricing
-  plan_count: 3
+  plan_count: 0
   slug: google-tasks-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
-- limit_count: 5
+- limit_count: 1
   name: Google Tasks Rate Limits
   slug: google-tasks-rate-limits
 rules:
@@ -225,45 +400,77 @@ rules:
     info: 1
     warn: 4
   slug: google-tasks-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Google Tasks API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-tasks-rules
 scopes:
 - name: Google Tasks Scopes
   scope_count: 2
   slug: google-tasks-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 47.0
+  band: strong
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.77
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 59.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.4
+    artifact_dirs: 41
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 61.5
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 47.0
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 81.5
+    developer_ergonomics: 67.3
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 40.0
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -282,6 +489,12 @@ security:
   name: Google Tasks Vulnerability Disclosure
   slug: google-tasks-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: google-tasks-manage-tasklists
+  slug: google-tasks-manage-tasklists
+- name: google-tasks-manage-tasks
+  slug: google-tasks-manage-tasks
 slug: google-tasks
 tags:
 - Google

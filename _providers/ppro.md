@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - baseURL: https://api.eu.ppro.com
@@ -299,12 +303,32 @@ common:
   title: ''
   type: Plans
   url: plans/ppro-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/ppro/terms/ppro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ppro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ppro/privacy/ppro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ppro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ppro/compliance/ppro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ppro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ppro/eligibility/ppro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ppro-eligibility.yml
 created: '2026-08-26'
 description: PPRO is a local payments infrastructure company that lets payment service providers, acquirers, platforms and enterprise merchants accept the payment methods consumers actually use in their own market — bank redirects such as iDEAL, BLIK, Przelewy24 and Pay By Bank, wallets such as Alipay, WeChat Pay, Amazon Pay, Cash App Pay, TWINT and Swish, cash and voucher rails such as Boleto, OXXO, Multibanco and Indomaret, SEPA Direct Debit, Pix, UPI, BNPL and stablecoins — through a single REST integration. The PPRO Global API is an OpenAPI 3.1 platform built around four core objects (payment charges, payment instruments, payment agreements and payment sessions) plus captures, refunds, voids, fund statuses, disputes and chargebacks, with CloudEvents 1.0.2 webhooks, an idempotency-key contract, a documented token-bucket rate limit, a Drop-in Checkout component library and a hosted Model Context Protocol server so coding agents can call the platform directly.
 finops:
 - has_sources: true
   method: derived
-  name: Ppro Finops
+  name: PPRO Finops
   primary_unit: ''
   service_category: ''
   slug: ppro-finops
@@ -319,21 +343,21 @@ modified: '2026-08-26'
 name: PPRO
 nav: Providers
 network: true
-overview: 'PPRO publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization Endpoints API, Capture Endpoints API, Dispute Reports API, and 15 more. Tagged areas include Payments, Local Payment Methods, Financial Services, Fintech, and Acquiring.
+overview: 'PPRO publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Authorization Endpoints API, Capture Endpoints API, Dispute Reports API, and 15 more. Tagged areas include Payments, Local Payment Methods, Financial Services, Fintech, and Acquiring.
 
 
   The PPRO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PPRO''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 28 more developer resources.'
+  PPRO''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 32 more developer resources.'
 plans:
-- name: Ppro Plans Pricing
+- name: PPRO Plans Pricing
   plan_count: 0
   slug: ppro-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 4
-  name: Ppro Rate Limits
+  name: PPRO Rate Limits
   slug: ppro-rate-limits
 rules:
 - authorship: generated
@@ -350,23 +374,40 @@ rules:
   slug: ppro-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.41
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 59.3
+    contract_quality: 61.6
     developer_ergonomics: 64.9
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 53.7
+    operational_transparency: 69.0
+  previous_composite: 56.4
   provenance:
     conformance: first-party
     contracts:
@@ -381,9 +422,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -391,19 +432,19 @@ score:
 screenshot: https://apis.io/screenshots/ppro/ppro-2026-09-02T151851.png
 security:
 - kind: authentication
-  name: Ppro Authentication
+  name: PPRO Authentication
   slug: ppro-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ppro Domain Security
+  name: PPRO Domain Security
   slug: ppro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ppro Vulnerability Disclosure
+  name: PPRO Vulnerability Disclosure
   slug: ppro-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Ppro Trust Center
+  name: PPRO Trust Center
   slug: ppro-trust-center
   summary_line: trust center published
 skill_count: 3

@@ -17,35 +17,39 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.5
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 6
-  name: Logbrew Agentic Access
+  name: LogBrew Agentic Access
   operation_count: 141
   slug: logbrew-agentic-access
   summary_line: 141 operations · 65 acting · 6 human-in-the-loop
@@ -68,6 +72,7 @@ apis:
   slug: logbrew-alerts-api
 - baseURL: https://api.logbrew.co
   baseurl_source: declared
+  conformant_ops: 1
   description: Plans, checkout, and the billing portal.
   name: LogBrew Billing API
   slug: logbrew-billing-api
@@ -141,7 +146,7 @@ apis:
   description: Signal counts over time.
   name: LogBrew Volume API
   slug: logbrew-volume-api
-artifact_total: 34
+artifact_total: 95
 common:
 - group: agent
   href: https://artifacts.apis.io/logbrew/agentic-access/logbrew-agentic-access.yml
@@ -305,28 +310,241 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/LogBrewCo
+- group: commercial
+  href: https://artifacts.apis.io/logbrew/terms/logbrew-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/logbrew-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/logbrew/privacy/logbrew-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logbrew-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logbrew/eligibility/logbrew-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/logbrew-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/logbrew/ai-preferences/logbrew-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/logbrew-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/logbrew/data-license/logbrew-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/logbrew-data-license.yml
 created: '2026-11-02'
 description: LogBrew provides agent‑first observability, offering error tracking, performance monitoring, crash reporting, log aggregation, tracing, and product analytics in a single platform. Developers can integrate via native SDKs or direct API calls, with a generous free tier and paid plans for teams. The service includes real‑time dashboards, alerting, and deep insights to help diagnose production issues quickly and improve product reliability.
+finops:
+- has_sources: true
+  method: derived
+  name: LogBrew Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: logbrew-finops
+  template: false
 image: https://logbrew.co/favicon-512x512.png
 json_schemas:
+- name: AccountInvitationResponse
+  property_count: 9
+  slug: logbrew-account-invitation-response
 - name: AccountUsageResponse
   property_count: 19
   slug: logbrew-account-usage-response
+- name: ActionInvestigationResponse
+  property_count: 9
+  slug: logbrew-action-investigation-response
+- name: ActionPageResponse
+  property_count: 2
+  slug: logbrew-action-page-response
+- name: AlertRuleResponse
+  property_count: 17
+  slug: logbrew-alert-rule-response
+- name: BillingCatalogResponse
+  property_count: 5
+  slug: logbrew-billing-catalog-response
+- name: BillingCheckoutRequest
+  property_count: 3
+  slug: logbrew-billing-checkout-request
+- name: BillingOverviewResponse
+  property_count: 11
+  slug: logbrew-billing-overview-response
+- name: BillingSessionResponse
+  property_count: 1
+  slug: logbrew-billing-session-response
+- name: CreateAlertRuleRequest
+  property_count: 11
+  slug: logbrew-create-alert-rule-request
+- name: CreatedWebhookResponse
+  property_count: 15
+  slug: logbrew-created-webhook-response
+- name: DeploymentPageResponse
+  property_count: 3
+  slug: logbrew-deployment-page-response
+- name: DeploymentResponse
+  property_count: 12
+  slug: logbrew-deployment-response
+- name: FeedTicketResponse
+  property_count: 4
+  slug: logbrew-feed-ticket-response
+- name: GrantList
+  property_count: 1
+  slug: logbrew-grant-list
+- name: InboundFiltersResponse
+  property_count: 8
+  slug: logbrew-inbound-filters-response
 - name: IssueCorrectionVerificationResponse
   property_count: 19
   slug: logbrew-issue-correction-verification-response
 - name: IssueInvestigationResponse
   property_count: 16
   slug: logbrew-issue-investigation-response
+- name: LegacyLogUsageResponse
+  property_count: 3
+  slug: logbrew-legacy-log-usage-response
+- name: LogAttributeCatalogResponse
+  property_count: 3
+  slug: logbrew-log-attribute-catalog-response
+- name: LogInvestigationResponse
+  property_count: 9
+  slug: logbrew-log-investigation-response
 - name: MetricInvestigationResponse
   property_count: 15
   slug: logbrew-metric-investigation-response
+- name: NativeDebugArtifactChunkUploadResponse
+  property_count: 5
+  slug: logbrew-native-debug-artifact-chunk-upload-response
+- name: NativeDebugArtifactSessionManifest
+  property_count: 7
+  slug: logbrew-native-debug-artifact-session-manifest
+- name: NativeDebugArtifactSessionResponse
+  property_count: 6
+  slug: logbrew-native-debug-artifact-session-response
+- name: NativeDebugArtifactUploadResponse
+  property_count: 5
+  slug: logbrew-native-debug-artifact-upload-response
 - name: NativeIssueV5Response
   property_count: 25
   slug: logbrew-native-issue-v5-response
+- name: NativeLogPageResponse
+  property_count: 2
+  slug: logbrew-native-log-page-response
+- name: NativeLogResponse
+  property_count: 17
+  slug: logbrew-native-log-response
+- name: NativeTelemetryEnvelope
+  property_count: 8
+  slug: logbrew-native-telemetry-envelope
+- name: NativeTelemetryIngestResponse
+  property_count: 7
+  slug: logbrew-native-telemetry-ingest-response
+- name: OrganizationInvitationResponse
+  property_count: 9
+  slug: logbrew-organization-invitation-response
+- name: OrganizationListResponse
+  property_count: 4
+  slug: logbrew-organization-list-response
+- name: OrganizationProjectGrantResponse
+  property_count: 6
+  slug: logbrew-organization-project-grant-response
+- name: OrganizationProjectRoleResponse
+  property_count: 6
+  slug: logbrew-organization-project-role-response
+- name: OrganizationResponse
+  property_count: 8
+  slug: logbrew-organization-response
+- name: ProjectDoctorResponse
+  property_count: 10
+  slug: logbrew-project-doctor-response
+- name: ProjectResponse
+  property_count: 15
+  slug: logbrew-project-response
+- name: ProjectSetupState
+  property_count: 13
+  slug: logbrew-project-setup-state
+- name: RecordDeploymentRequest
+  property_count: 8
+  slug: logbrew-record-deployment-request
+- name: ReleaseArtifactPageResponse
+  property_count: 4
+  slug: logbrew-release-artifact-page-response
+- name: ReleaseArtifactSymbolicateRequest
+  property_count: 6
+  slug: logbrew-release-artifact-symbolicate-request
+- name: ReleaseInvestigationResponse
+  property_count: 10
+  slug: logbrew-release-investigation-response
+- name: ReleasePageResponse
+  property_count: 2
+  slug: logbrew-release-page-response
+- name: RepositoryComponentDiscoveryResponse
+  property_count: 10
+  slug: logbrew-repository-component-discovery-response
+- name: SdkCombinedSignalVolumeResponse
+  property_count: 5
+  slug: logbrew-sdk-combined-signal-volume-response
+- name: SdkEventBatch
+  property_count: 3
+  slug: logbrew-sdk-event-batch
+- name: SdkEventIngestResponse
+  property_count: 9
+  slug: logbrew-sdk-event-ingest-response
+- name: SdkProductAnalyticsFunnelRequest
+  property_count: 11
+  slug: logbrew-sdk-product-analytics-funnel-request
+- name: SdkProductAnalyticsOverviewResponse
+  property_count: 12
+  slug: logbrew-sdk-product-analytics-overview-response
+- name: SdkProductAnalyticsPathRequest
+  property_count: 13
+  slug: logbrew-sdk-product-analytics-path-request
+- name: SdkProductAnalyticsPropertyCatalogResponse
+  property_count: 9
+  slug: logbrew-sdk-product-analytics-property-catalog-response
+- name: SdkProductAnalyticsRetentionRequest
+  property_count: 13
+  slug: logbrew-sdk-product-analytics-retention-request
+- name: SdkProductAnalyticsRetentionResponse
+  property_count: 9
+  slug: logbrew-sdk-product-analytics-retention-response
+- name: SdkSignalVolumeResponse
+  property_count: 5
+  slug: logbrew-sdk-signal-volume-response
+- name: SpanInvestigationResponse
+  property_count: 11
+  slug: logbrew-span-investigation-response
+- name: SpikeProtectionResponse
+  property_count: 7
+  slug: logbrew-spike-protection-response
 - name: SupportTicketResponse
   property_count: 24
   slug: logbrew-support-ticket-response
+- name: TraceInvestigationResponse
+  property_count: 8
+  slug: logbrew-trace-investigation-response
+- name: TraceOverviewPageV2Response
+  property_count: 3
+  slug: logbrew-trace-overview-page-v2-response
+- name: TraceSpanResponse
+  property_count: 16
+  slug: logbrew-trace-span-response
+- name: TraceSummaryResponse
+  property_count: 14
+  slug: logbrew-trace-summary-response
+- name: UpdateAlertRuleRequest
+  property_count: 11
+  slug: logbrew-update-alert-rule-request
+- name: UpdateLogTriageRuleRequest
+  property_count: 2
+  slug: logbrew-update-log-triage-rule-request
+- name: WebhookDeliveryResponse
+  property_count: 12
+  slug: logbrew-webhook-delivery-response
+- name: WebhookResponse
+  property_count: 14
+  slug: logbrew-webhook-response
 jsonld:
 - class_count: 120
   name: Logbrew Context
@@ -337,18 +555,18 @@ modified: '2026-11-02'
 name: LogBrew
 nav: Providers
 network: true
-overview: 'LogBrew publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Actions API, Alerts API, and 15 more. Tagged areas include Observability, Logging, Monitoring, Analytics, and Error Tracking.
+overview: 'LogBrew publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Actions API, Alerts API, and 15 more. Tagged areas include Observability, Logging, Monitoring, Analytics, and Error Tracking.
 
 
   The LogBrew catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LogBrew''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, pricing, and 28 more developer resources.'
+  LogBrew''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, pricing, and 33 more developer resources.'
 plans:
-- name: Logbrew Plans Pricing
+- name: LogBrew Plans Pricing
   plan_count: 4
   slug: logbrew-plans-pricing
-random_paper: 10
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -363,22 +581,41 @@ rules:
     warn: 11
   slug: logbrew-rules
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.83
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 74.8
+    artifact_dirs: 40
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 68.8
-    developer_ergonomics: 42.1
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 80.7
+    developer_ergonomics: 63.6
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,24 +631,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Logbrew Authentication
+  name: LogBrew Authentication
   slug: logbrew-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Logbrew Domain Security
+  name: LogBrew Domain Security
   slug: logbrew-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Logbrew Vulnerability Disclosure
+  name: LogBrew Vulnerability Disclosure
   slug: logbrew-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

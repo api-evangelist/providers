@@ -18,7 +18,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -27,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: verified
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - baseURL: https://api.contactout.com
@@ -122,7 +125,7 @@ apis:
   description: The People Search API API from ContactOut — 1 operation(s) for people search api.
   name: ContactOut People Search API
   slug: contactout-people-search-api-api
-artifact_total: 36
+artifact_total: 57
 asyncapis:
 - description: ''
   name: Contactout Webhooks
@@ -300,30 +303,118 @@ common:
   title: ''
   type: LLMsTxt
   url: https://contactout.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/contactout/terms/contactout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/contactout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/contactout/privacy/contactout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contactout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contactout/eligibility/contactout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/contactout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/contactout/ai-preferences/contactout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/contactout-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/contactout/data-license/contactout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/contactout-data-license.yml
 created: '2026-10-07'
 description: ContactOut is a B2B email finder and professional contact data platform (ContactOut Pty Ltd, founded 2015, San Francisco) that provides verified personal and work emails, phone numbers and enriched people and company profiles for 350M professionals across 40M companies, delivered through a Chrome extension, search portal, bulk tools, a REST API at api.contactout.com and a hosted MCP server at contactout.com/mcp. Used by recruiters and sales teams; GDPR and CCPA compliant with a published opt-out, and intended for professional B2B use only.
 finops:
 - has_sources: true
   method: derived
-  name: Contactout Finops
+  name: ContactOut Finops
   primary_unit: subscription
   service_category: ''
   slug: contactout-finops
   template: false
 image: https://contactout.com/images/logo-square-200px.png
 json_schemas:
+- name: CampaignsAddRecipientsRequest
+  property_count: 1
+  slug: contactout-campaigns-add-recipients-request
+- name: CampaignsAddRecipientsResponse
+  property_count: 6
+  slug: contactout-campaigns-add-recipients-response
+- name: CampaignsListCampaignsResponse
+  property_count: 6
+  slug: contactout-campaigns-list-campaigns-response
+- name: CampaignsRemoveRecipientsRequest
+  property_count: 1
+  slug: contactout-campaigns-remove-recipients-request
+- name: CampaignsStartCampaignResponse
+  property_count: 5
+  slug: contactout-campaigns-start-campaign-response
 - name: CompanyInformationFromDomainsResponse
   property_count: 2
   slug: contactout-company-information-from-domains-response
 - name: CompanySearchRequest
   property_count: 12
   slug: contactout-company-search-request
+- name: ContactCheckerPersonalEmailCheckerResponse
+  property_count: 2
+  slug: contactout-contact-checker-personal-email-checker-response
+- name: ContactCheckerPhoneNumberCheckerResponse
+  property_count: 2
+  slug: contactout-contact-checker-phone-number-checker-response
+- name: ContactCheckerWorkEmailCheckerResponse
+  property_count: 2
+  slug: contactout-contact-checker-work-email-checker-response
+- name: ContactInfoBulkV1BulkContactinfoRequest
+  property_count: 3
+  slug: contactout-contact-info-bulk-v1-bulk-contactinfo-request
+- name: ContactInfoBulkV1BulkContactinfoResponse
+  property_count: 2
+  slug: contactout-contact-info-bulk-v1-bulk-contactinfo-response
+- name: ContactInfoBulkV2BulkContactinfoGetResponse
+  property_count: 3
+  slug: contactout-contact-info-bulk-v2-bulk-contactinfo-get-response
+- name: ContactInfoBulkV2BulkContactinfoRequest
+  property_count: 4
+  slug: contactout-contact-info-bulk-v2-bulk-contactinfo-request
+- name: ContactInfoBulkV2BulkContactinfoResponse
+  property_count: 2
+  slug: contactout-contact-info-bulk-v2-bulk-contactinfo-response
+- name: ContactInfoSingleFromLinkedinProfileResponse
+  property_count: 2
+  slug: contactout-contact-info-single-from-linkedin-profile-response
+- name: DecisionMakersResponse
+  property_count: 2
+  slug: contactout-decision-makers-response
+- name: EmailToLinkedinResponse
+  property_count: 2
+  slug: contactout-email-to-linkedin-response
+- name: EmailVerifierBulkRequest
+  property_count: 2
+  slug: contactout-email-verifier-bulk-request
+- name: EmailVerifierBulkResponse
+  property_count: 3
+  slug: contactout-email-verifier-bulk-response
+- name: HashedEmailRequest
+  property_count: 1
+  slug: contactout-hashed-email-request
+- name: HashedEmailResponse
+  property_count: 6
+  slug: contactout-hashed-email-response
 - name: LinkedinProfileFromEmailAddressResponse
   property_count: 2
   slug: contactout-linkedin-profile-from-email-address-response
 - name: LinkedinProfileFromLinkedinUrlResponse
   property_count: 2
   slug: contactout-linkedin-profile-from-linkedin-url-response
+- name: PeopleCountResponse
+  property_count: 5
+  slug: contactout-people-count-response
 - name: PeopleEnrichResponse
   property_count: 2
   slug: contactout-people-enrich-response
@@ -350,18 +441,18 @@ overview: 'ContactOut is listed with 15 APIs on the [APIs.io](https://apis.io/) 
   The ContactOut catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ContactOut''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  ContactOut''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
-- name: Contactout Plans Pricing
+- name: ContactOut Plans Pricing
   plan_count: 4
   slug: contactout-plans-pricing
-- name: Contactout Price Estimates
+- name: ContactOut Price Estimates
   plan_count: 0
   slug: contactout-price-estimates
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Contactout Rate Limits
+  name: ContactOut Rate Limits
   slug: contactout-rate-limits
 rules:
 - authorship: generated
@@ -377,29 +468,46 @@ rules:
     warn: 0
   slug: contactout-rules
 scopes:
-- name: Contactout Scopes
+- name: ContactOut Scopes
   scope_count: 1
   slug: contactout-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 46.3
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.57
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 92.0
     catalog_earned_first_party: 24.0
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 19.7
-    contract_quality: 35.7
-    developer_ergonomics: 32.7
+    contract_quality: 37.1
+    developer_ergonomics: 44.6
     discoverability: 80.0
-    operational_transparency: 50.0
-  previous_composite: 55.1
+    operational_transparency: 54.8
+  previous_composite: 53.6
   provenance:
     conformance: derived
     contracts:
@@ -414,21 +522,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/contactout/contactout-2026-10-11T103232.png
 security:
 - kind: authentication
-  name: Contactout Authentication
+  name: ContactOut Authentication
   slug: contactout-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Contactout Domain Security
+  name: ContactOut Domain Security
   slug: contactout-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

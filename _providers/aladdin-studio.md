@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -48,23 +52,23 @@ agentic_access:
   summary_line: 13 operations · 2 acting
 api_count: 10
 apis:
-- baseURL: https://api.blackrock.com/v1
-  baseurl_source: declared
+- baseURL: https://api.blackrock.com/research/v1
+  baseurl_source: contract
   description: Portfolio performance and attribution analytics
   name: Aladdin Studio Analytics API
   slug: aladdin-studio-analytics-api
-- baseURL: https://api.blackrock.com/v1
-  baseurl_source: declared
+- baseURL: https://api.blackrock.com/adc/v1
+  baseurl_source: contract
   description: Aladdin Data Cloud Snowflake connection management
   name: Aladdin Studio Connections API
   slug: aladdin-studio-connections-api
-- baseURL: https://api.blackrock.com/v1
-  baseurl_source: declared
+- baseURL: https://api.blackrock.com/adc/v1
+  baseurl_source: contract
   description: Available dataset and table discovery
   name: Aladdin Studio Datasets API
   slug: aladdin-studio-datasets-api
-- baseURL: https://api.blackrock.com/v1
-  baseurl_source: declared
+- baseURL: https://api.blackrock.com/trading/v1
+  baseurl_source: contract
   description: Trading order management and execution
   name: Aladdin Studio Orders API
   slug: aladdin-studio-orders-api
@@ -78,13 +82,13 @@ apis:
   description: Portfolio position and holdings data
   name: Aladdin Studio Positions API
   slug: aladdin-studio-positions-api
-- baseURL: https://api.blackrock.com/v1
-  baseurl_source: declared
+- baseURL: https://api.blackrock.com/adc/v1
+  baseurl_source: contract
   description: SQL query execution against Data Cloud datasets
   name: Aladdin Studio Queries API
   slug: aladdin-studio-queries-api
-- baseURL: https://api.blackrock.com/v1
-  baseurl_source: declared
+- baseURL: https://api.blackrock.com/research/v1
+  baseurl_source: contract
   description: Investment research data and analyst ratings
   name: Aladdin Studio Research API
   slug: aladdin-studio-research-api
@@ -448,7 +452,7 @@ plans:
 - name: Aladdin Studio Plans Pricing
   plan_count: 1
   slug: aladdin-studio-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Aladdin Studio Rate Limits
@@ -484,9 +488,26 @@ scopes:
   summary_line: 7 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 32.9
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.73
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 19
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
@@ -494,13 +515,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 31.3
+    contract_quality: 35.6
     developer_ergonomics: 56.0
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 32.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -513,9 +540,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

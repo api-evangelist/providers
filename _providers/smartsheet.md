@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -54,26 +58,66 @@ apis:
   baseurl_source: declared
   description: Manage columns within sheets.
   name: Smartsheet Columns API
+  phrasing_intents:
+  - id: listColumns
+    intent: List a sheet's columns
+    question: What columns are in a sheet?
+  phrasing_ops: 1
   slug: smartsheet-columns-api
 - baseURL: https://api.smartsheet.com/2.0
   baseurl_source: declared
   description: Retrieve report data.
   name: Smartsheet Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List my reports
+    question: Which reports do I have access to in Smartsheet?
+  phrasing_ops: 1
   slug: smartsheet-reports-api
 - baseURL: https://api.smartsheet.com/2.0
   baseurl_source: declared
   description: Manage rows within sheets.
   name: Smartsheet Rows API
+  phrasing_intents:
+  - id: addRows
+    intent: Insert rows into a sheet
+    question: How do I add new rows to a sheet?
+  - id: updateRows
+    intent: Update rows in a sheet
+    question: How do I change values in existing rows of a sheet?
+  phrasing_ops: 2
   slug: smartsheet-rows-api
 - baseURL: https://api.smartsheet.com/2.0
   baseurl_source: declared
   description: Manage Smartsheet sheets.
   name: Smartsheet Sheets API
+  phrasing_intents:
+  - id: listSheets
+    intent: List sheets
+    question: Which sheets do I have access to?
+  - id: createSheet
+    intent: Create a sheet
+    question: How do I create a new blank sheet?
+  - id: getSheet
+    intent: Get a sheet
+    question: How do I open a sheet with its rows and columns?
+  - id: deleteSheet
+    intent: Delete a sheet
+    question: How do I delete a sheet I no longer need?
+  phrasing_ops: 4
   slug: smartsheet-sheets-api
 - baseURL: https://api.smartsheet.com/2.0
   baseurl_source: declared
   description: Manage webhook subscriptions.
   name: Smartsheet Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my webhook subscriptions
+    question: Which webhooks have I subscribed to?
+  - id: createWebhook
+    intent: Subscribe to a webhook
+    question: How do I get notified when a row is updated?
+  phrasing_ops: 2
   slug: smartsheet-webhooks-api
 artifact_total: 19
 collections:
@@ -167,6 +211,11 @@ common:
   title: ''
   type: Blog
   url: https://www.smartsheet.com/blog
+- group: other
+  href: https://artifacts.apis.io/smartsheet/compliance/smartsheet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smartsheet-compliance.yml
 created: '2026-05-11'
 description: Smartsheet is a SaaS work management and collaboration platform that combines spreadsheet-style sheets, project plans, Gantt charts, dashboards, forms, and workflow automation for teams and enterprises. The Smartsheet REST API provides programmatic access to sheets, rows, columns, reports, workspaces, users, attachments, and webhooks using OAuth 2.0 or API access tokens.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/smartsheet.png
@@ -175,14 +224,14 @@ modified: '2026-05-11'
 name: Smartsheet
 nav: Providers
 network: true
-overview: 'Smartsheet publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Columns API, Reports API, Rows API, and 3 more. Tagged areas include Work Management, Project Management, Collaboration, Productivity, and Workflow Automation.
+overview: 'Smartsheet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Columns API, Reports API, Rows API, and 3 more. Tagged areas include Work Management, Project Management, Collaboration, Productivity, and Workflow Automation.
 
 
   The Smartsheet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Smartsheet''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 11 more developer resources.'
-random_paper: 8
+  Smartsheet''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 12 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -203,9 +252,26 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.6
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.97
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -213,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 41.6
+    operational_transparency: 14.3
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -233,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

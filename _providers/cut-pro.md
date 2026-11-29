@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,16 +42,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Cut.Pro API as documented publicly: 48 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Cut.Pro API
   slug: cut-pro-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/cut-pro/rate-limits/cut-pro-rate-limits.yml
@@ -170,6 +174,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: Brazil's leading AI-powered video clipping platform, a 100% Brazilian company that automatically turns long videos, live streams and podcasts into viral short clips with 99%+ accurate subtitles and auto-publishing to TikTok, Instagram Reels and more. It serves Brazil, Latin America, the United States and worldwide, offering free start and advanced AI features.
+finops:
+- has_sources: true
+  method: derived
+  name: Cut.Pro Finops
+  primary_unit: seat
+  service_category: ''
+  slug: cut-pro-finops
+  template: false
 image: https://cut.pro/og-image.png
 json_schemas:
 - name: GetWorkspaceResponse
@@ -208,13 +220,13 @@ overview: 'Cut.Pro is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   Cut.Pro''s developer surface includes authentication, changelog, engineering blog, getting-started guide, API reference, documentation, pricing, and 17 more developer resources.'
 plans:
-- name: Cut Pro Plans Pricing
+- name: Cut.Pro Plans Pricing
   plan_count: 4
   slug: cut-pro-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Cut Pro Rate Limits
+  name: Cut.Pro Rate Limits
   slug: cut-pro-rate-limits
 rules:
 - authorship: generated
@@ -231,21 +243,33 @@ rules:
   slug: cut-pro-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.66
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 77.8
+    artifact_dirs: 27
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 25.2
+    contract_quality: 28.9
     developer_ergonomics: 47.6
-    discoverability: 57.1
-    operational_transparency: 36.8
+    discoverability: 75.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -253,6 +277,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
+  previous_composite: 43.4
   provenance:
     conformance: first-party
     contracts:
@@ -266,20 +291,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Cut Pro Authentication
+  name: Cut.Pro Authentication
   slug: cut-pro-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Cut Pro Domain Security
+  name: Cut.Pro Domain Security
   slug: cut-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cut-pro

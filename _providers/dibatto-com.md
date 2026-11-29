@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Dibatto Com Agentic Access
+  name: Dibatto Agentic Access
   operation_count: 9
   slug: dibatto-com-agentic-access
   summary_line: 9 operations · 2 acting
@@ -63,7 +67,7 @@ apis:
   description: The Shows API from Dibatto — 3 operation(s) for shows.
   name: Dibatto Shows API
   slug: dibatto-com-shows-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/dibatto-com/agentic-access/dibatto-com-agentic-access.yml
@@ -210,8 +214,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dibatto.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/dibatto-com/terms/dibatto-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dibatto-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dibatto-com/privacy/dibatto-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dibatto-com-privacy-policy.yml
 created: '2026-11-05'
 description: Dibatto is a recording studio for argument podcasts, operated by Soxoa LLC. Hosts build an interruptible AI co-host with its own voice, stance and personality, Dibatto researches the host's beat into a daily or weekly news rundown, the host records the argument live using full-duplex voice, and the wrap produces a transcript, chapters, show notes, titles, quotes and a coaching card, then a public episode page and podcast RSS feed. It publishes a Studio API (OpenAPI) and a gated MCP server for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: Dibatto Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dibatto-com-finops
+  template: false
 image: https://dibatto.com/og.png
 json_schemas:
 - name: EpisodeDeskResponse
@@ -242,21 +264,21 @@ modified: '2026-11-05'
 name: Dibatto
 nav: Providers
 network: true
-overview: 'Dibatto publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Episodes API and Shows API. Tagged areas include Company, Podcasts, Artificial Intelligence, Voice, and Audio.
+overview: 'Dibatto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Episodes API and Shows API. Tagged areas include Company, Podcasts, Artificial Intelligence, Voice, and Audio.
 
 
   The Dibatto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dibatto''s developer surface includes authentication, documentation, pricing, and 28 more developer resources.'
+  Dibatto''s developer surface includes authentication, documentation, pricing, and 30 more developer resources.'
 plans:
-- name: Dibatto Com Plans Pricing
+- name: Dibatto Plans Pricing
   plan_count: 4
   slug: dibatto-com-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 6
-  name: Dibatto Com Rate Limits
+  name: Dibatto Rate Limits
   slug: dibatto-com-rate-limits
 rules:
 - authorship: generated
@@ -273,21 +295,46 @@ rules:
   slug: dibatto-com-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.59
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 86.8
+    artifact_dirs: 34
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 66.9
+    contract_quality: 74.8
     developer_ergonomics: 32.7
-    discoverability: 73.2
-    operational_transparency: 44.7
+    discoverability: 75.0
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -303,20 +350,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dibatto Com Authentication
+  name: Dibatto Authentication
   slug: dibatto-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dibatto Com Domain Security
+  name: Dibatto Domain Security
   slug: dibatto-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

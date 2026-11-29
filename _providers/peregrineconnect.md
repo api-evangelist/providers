@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SOAP service for customer operations as defined in the WSDL
@@ -92,6 +96,11 @@ common:
   title: ''
   type: Website
   url: https://peregrineconnect.com/
+- group: other
+  href: https://artifacts.apis.io/peregrineconnect/privacy/peregrineconnect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/peregrineconnect-privacy-policy.yml
 created: '2026-10-21'
 description: Peregrine Connect offers an industry‑leading API, application, and workflow integration platform that simplifies messaging, system integration, and web service enablement. It helps companies accelerate integration projects, reduce costs, and improve operational efficiency with a flexible, high‑performance solution. Free 30‑day trial available.
 image: https://www.peregrineconnect.com/wp-content/uploads/2021/06/Image-for-SEO-website.jpg
@@ -103,27 +112,38 @@ network: true
 overview: 'Peregrine is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Integration, API Platform, Workflows, Automation, and Enterprise.
 
 
-  Peregrine''s developer surface includes support, documentation, and 9 more developer resources.'
-random_paper: 3
+  Peregrine''s developer surface includes support, documentation, and 10 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 14.5
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 19.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.47
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 7.1
-    discoverability: 58.9
-    operational_transparency: 2.6
-  previous_composite: 17.8
+    contract_quality: 28.6
+    developer_ergonomics: 14.3
+    discoverability: 60.7
+    operational_transparency: 4.8
+  previous_composite: 18.5
   provenance:
     mcp: derived
   regulatory:
@@ -131,9 +151,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +162,7 @@ score:
 screenshot: https://apis.io/screenshots/peregrineconnect/peregrineconnect-2026-11-03T141129.png
 security:
 - kind: domain-security
-  name: Peregrineconnect Domain Security
+  name: Peregrine Domain Security
   slug: peregrineconnect-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: peregrineconnect

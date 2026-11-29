@@ -13,20 +13,23 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Remote Model Context Protocol server exposing 74 tools across six categories (plan and operate, build and ship, Company Brain, audience growth, sell and support, run the company) — the same tools Resu
@@ -198,6 +202,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/result-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/result/terms/result-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/result-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/result/privacy/result-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/result-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/result/eligibility/result-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/result-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/result/ai-preferences/result-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/result-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/result/data-license/result-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/result-data-license.yml
 created: '2026-07-17'
 description: 'Result is a Y Combinator (Spring 2026) all-in-one business operating system, operated by Foundative Inc. (a Delaware corporation), that lets internet entrepreneurs start and run companies end-to-end. The platform unifies app development with built-in payments, AI-powered marketing and content creation, automated customer support, financial analytics, branding and design tools, market research, SEO optimization, legal incorporation, and investor fundraising into a single surface, tied together by a "Company Brain" that retains business context from day one. Result ships a real developer surface on top of that product: Result Backend is a hosted app backend (Postgres with row-level security, Google/GitHub and email-password auth, file storage, WebSocket realtime channels with presence, serverless Deno functions, hosted AI chat/embeddings/ image models, transactional email, cookieless web analytics, embedded customer support and Paddle-backed payments) consumed through the first-party
   @resultdev/sdk client and the @resultdev/cli admin CLI. Result also operates a remote, OAuth-protected Model Context Protocol server at https://api.result.dev/mcp exposing 74 tools across six categories, so coding agents and MCP clients can plan, build, publish, sell and support a business through the same validated tool surface the product uses internally. Founded by Aaryan Kushwah (CEO) and Savio Martin (CTO).'
@@ -222,7 +251,7 @@ network: true
 overview: 'Result is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Operations, Software-as-a-Service, Entrepreneurship, and Payments.
 
 
-  Result''s developer surface includes support, documentation, API reference, getting-started guide, CLI, authentication, sandbox, and 24 more developer resources.'
+  Result''s developer surface includes support, documentation, API reference, getting-started guide, CLI, authentication, sandbox, and 29 more developer resources.'
 plans:
 - name: Result Plans Pricing
   plan_count: 3
@@ -230,7 +259,7 @@ plans:
 - name: Result Price Estimates
   plan_count: 0
   slug: result-price-estimates
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Result Rate Limits
@@ -242,23 +271,34 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 42.7
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 19.5
+      score: 24.2
+      weight: 0.15
+    base: 41.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 63.0
     catalog_earned_first_party: 20.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 76.2
     discoverability: 80.0
-    operational_transparency: 28.9
-  previous_composite: 45.5
+    operational_transparency: 26.2
+  previous_composite: 42.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -267,9 +307,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

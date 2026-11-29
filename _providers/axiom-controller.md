@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -162,6 +166,21 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/axiomhq/mcp-server-axiom
+- group: commercial
+  href: https://artifacts.apis.io/axiom-controller/terms/axiom-controller-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axiom-controller-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axiom-controller/privacy/axiom-controller-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axiom-controller-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axiom-controller/eligibility/axiom-controller-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axiom-controller-eligibility.yml
 created: '2024-01-01'
 description: Axiom is a cloud-native observability platform providing APIs for ingesting, querying, and managing telemetry data including logs, traces, and metrics with support for datasets, monitors, and organization management.
 features:
@@ -214,12 +233,12 @@ overview: 'Axiom Controller is listed with 4 APIs on the [APIs.io](https://apis.
   The Axiom Controller catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Axiom Controller''s developer surface includes developer portal, authentication, engineering blog, pricing, documentation, getting-started guide, and 13 more developer resources.'
+  Axiom Controller''s developer surface includes developer portal, authentication, engineering blog, pricing, documentation, getting-started guide, and 16 more developer resources.'
 plans:
 - name: Axiom Controller Plans Pricing
   plan_count: 3
   slug: axiom-controller-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Axiom Controller Rate Limits
@@ -238,10 +257,27 @@ rules:
     warn: 1
   slug: axiom-controller-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.07
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -249,13 +285,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 39.8
+    contract_quality: 48.7
     developer_ergonomics: 39.8
-    discoverability: 70.0
-    operational_transparency: 26.3
-  previous_composite: 37.8
+    discoverability: 76.7
+    operational_transparency: 31.0
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
@@ -268,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

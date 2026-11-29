@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -148,7 +152,7 @@ overview: 'Project Nessie publishes 1 API contract indexed on the [APIs.io](http
 
 
   Project Nessie''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, and 13 more developer resources.'
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -163,24 +167,35 @@ rules:
     warn: 1
   slug: project-nessie-rules
 score:
-  band: emerging
-  composite: 22.4
+  band: thin
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 28.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.93
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 29.4
-    developer_ergonomics: 24.3
+    contract_quality: 32.0
+    developer_ergonomics: 42.1
     discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 27.7
+    operational_transparency: 28.6
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -197,9 +212,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

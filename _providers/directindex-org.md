@@ -6,37 +6,50 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 4
+  human_in_the_loop: 0
+  name: The Direct Index Agentic Access
+  operation_count: 34
+  slug: directindex-org-agentic-access
+  summary_line: 34 operations · 4 acting
 api_count: 2
 apis:
 - baseURL: https://directindex.org
@@ -154,8 +167,28 @@ apis:
   description: The Vendors API from The Direct Index — 2 operation(s) for vendors.
   name: The Direct Index Vendors API
   slug: directindex-org-vendors-api
-artifact_total: 25
+artifact_total: 28
 common:
+- group: agent
+  href: https://artifacts.apis.io/directindex-org/agentic-access/directindex-org-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/directindex-org-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/directindex-org/rules/directindex-org-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/directindex-org-rules.yml
+- group: design
+  href: https://artifacts.apis.io/directindex-org/vocabulary/directindex-org-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/directindex-org-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/directindex-org/authentication/directindex-org-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/directindex-org-authentication.yml
 - group: design
   href: https://artifacts.apis.io/directindex-org/errors/directindex-org-problem-types.yml
   title: ''
@@ -229,29 +262,71 @@ modified: '2026-11-05'
 name: The Direct Index
 nav: Providers
 network: true
-overview: 'The Direct Index publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ask API, Assistants.json API, Badge API, and 20 more. Tagged areas include Artificial Intelligence, Open Data, WebScanning, and Indexing.
+overview: 'The Direct Index publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Ask API, Assistants.json API, Badge API, and 20 more. Tagged areas include Artificial Intelligence, Open Data, Web Scanning, and Indexing.
 
 
-  The Direct Index''s developer surface includes API reference and 12 more developer resources.'
-random_paper: 8
+  The The Direct Index catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  The Direct Index''s developer surface includes authentication, API reference, and 15 more developer resources.'
+random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: The Direct Index API Rules
+  rule_count: 50
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 1
+    warn: 8
+  slug: directindex-org-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 13.3
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.61
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 32.0
+    artifact_dirs: 17
+    catalog_earned: 37.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
-    contract_governance: 18.2
-    contract_quality: 46.8
-    developer_ergonomics: 7.1
-    discoverability: 56.7
+    access_clarity: 17.0
+    contract_governance: 35.6
+    contract_quality: 54.3
+    developer_ergonomics: 19.0
+    discoverability: 76.7
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.6
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -269,22 +344,26 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
+- kind: authentication
+  name: The Direct Index Authentication
+  slug: directindex-org-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: Directindex Org Domain Security
+  name: The Direct Index Domain Security
   slug: directindex-org-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: directindex-org
 tags:
 - Artificial Intelligence
 - Open Data
-- WebScanning
+- Web Scanning
 - Indexing
 website: https://directindex.org/
 ---

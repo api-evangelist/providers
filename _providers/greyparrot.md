@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/greyparrot-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/greyparrot/terms/greyparrot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/greyparrot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/greyparrot/privacy/greyparrot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greyparrot-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/greyparrot/data-license/greyparrot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/greyparrot-data-license.yml
 created: '2026-07-17'
 description: Greyparrot is a London-based AI waste analytics company that turns materials recovery facilities (MRFs) into data-driven operations. Its Greyparrot Analyzer uses computer-vision cameras mounted over waste conveyor belts to identify, count, and measure the composition of waste streams in real time, giving recyclers continuous visibility into what flows through their plant. The Greyparrot Sync product routes that analytics stream into existing operational control systems, ERP platforms, Power BI dashboards, and OEM sortation hardware (robotic arms, air-jet systems, balers, belt control), while Deepnest turns real-world recovery data into design feedback for packaging brands. Backed by Speedinvest, Greyparrot serves recyclers, equipment manufacturers, and consumer-goods companies working to raise recycling rates and automate compliance reporting. The company does not currently publish a public developer API, SDKs, or OpenAPI definition; this profile captures its public web, product,
   and content surface.
@@ -102,13 +121,24 @@ network: true
 overview: 'Greyparrot is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Computer Vision, Waste Management, and Recycling.
 
 
-  Greyparrot''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 23
+  Greyparrot''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 12.1
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,7 +146,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -130,15 +160,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 12.1
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A REST API over Verify's near real-time quality-control data. Beaconcure documents it as resource-oriented, accepting form-encoded request bodies and returning JSON (or CSV on request) with standard H
@@ -98,6 +102,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/beaconcure-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/beaconcure/terms/beaconcure-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beaconcure-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beaconcure/privacy/beaconcure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beaconcure-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beaconcure/eligibility/beaconcure-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beaconcure-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beaconcure/ai-preferences/beaconcure-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beaconcure-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beaconcure/data-license/beaconcure-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beaconcure-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: The public Verify API page describes the REST surface in prose but issues no reference — each customer gets a unique API version and endpoint URL from Beaconcure's customer success team, reachable only from an IP allowlist supplied at onboarding.
@@ -125,13 +154,24 @@ network: true
 overview: 'Beaconcure is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Clinical Trials, Clinical Data, Life Sciences, and Pharmaceuticals.
 
 
-  Beaconcure''s developer surface includes documentation, engineering blog, support, authentication, and 8 more developer resources.'
-random_paper: 15
+  Beaconcure''s developer surface includes documentation, engineering blog, support, authentication, and 13 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 16.3
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 12.1
+      score: 10.0
+      weight: 0.15
+    base: 18.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.12
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -139,21 +179,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 16.3
+    operational_transparency: 4.8
+  previous_composite: 18.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

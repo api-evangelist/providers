@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Insights (Insights Pro) Metrics API returns aggregated analytics for a Tapcart app from a single POST endpoint whose response shape varies by the requested metricType — push explorer, sessions, re
@@ -52,26 +56,78 @@ apis:
   baseurl_source: declared
   description: The Development API - Block Templates API from Tapcart — 4 operation(s) for development api - block templates.
   name: Tapcart Development API - Block Templates API
+  phrasing_intents:
+  - id: postClientBlockTemplates
+    intent: Create a block template
+    question: How do I create a reusable block template for my app?
+  - id: putClientBlockTemplatesByBlockTemplateId
+    intent: Update an existing block template
+    question: How do I change the code of a block template I already made?
+  - id: putClientByAppIdBlockTemplatesByBlockTemplateIdVersions
+    intent: Set a block template's version index
+    question: How do I point an app's block template at a specific version?
+  - id: getClientByAppIdBlockTemplatesByBlockTemplateId
+    intent: Get a block template version
+    question: How do I fetch a block template at a particular version?
+  phrasing_ops: 4
   slug: tapcart-development-api-block-templates-api
 - baseURL: https://api.tapcart.com
   baseurl_source: declared
   description: The Development API - Blocks API from Tapcart — 1 operation(s) for development api - blocks.
   name: Tapcart Development API - Blocks API
+  phrasing_intents:
+  - id: getClientByAppIdBlocks
+    intent: List custom block templates for an app
+    question: Which custom block templates does my Tapcart app own?
+  phrasing_ops: 1
   slug: tapcart-development-api-blocks-api
 - baseURL: https://api.tapcart.com
   baseurl_source: declared
   description: The Development API - Components API from Tapcart — 5 operation(s) for development api - components.
   name: Tapcart Development API - Components API
+  phrasing_intents:
+  - id: postClientComponents
+    intent: Create or force-update an App Studio component
+    question: How do I create a new App Studio component for my app?
+  - id: putClientComponentsByComponentId
+    intent: Update an existing App Studio component
+    question: How do I change the code of an App Studio component I already have?
+  - id: getClientByAppIdComponentsByComponentKey
+    intent: Get an App Studio component by its key
+    question: How do I fetch one App Studio component by its key?
+  - id: getClientByAppIdComponents
+    intent: List App Studio components for an app
+    question: Which App Studio components are available for my app?
+  - id: getClientByAppIdComponentsByComponentKeyVersions
+    intent: List versions of an App Studio component
+    question: What versions exist for an App Studio component?
+  - id: putClientByAppIdComponentsByComponentKeyVersions
+    intent: Set the active version of an App Studio component
+    question: How do I make a specific version of an App Studio component the active one?
+  phrasing_ops: 6
   slug: tapcart-development-api-components-api
 - baseURL: https://api.tapcart.com
   baseurl_source: declared
   description: The Development API - Dependencies API from Tapcart — 1 operation(s) for development api - dependencies.
   name: Tapcart Development API - Dependencies API
+  phrasing_intents:
+  - id: postClientByAppIdDependencies
+    intent: Update an app's dependencies
+    question: How do I change the dependencies of an app?
+  - id: getClientByAppIdDependencies
+    intent: Get an app's dependencies
+    question: What dependencies does a Tapcart app have?
+  phrasing_ops: 2
   slug: tapcart-development-api-dependencies-api
 - baseURL: https://api.tapcart.com
   baseurl_source: declared
   description: The Development API - Layouts API from Tapcart — 1 operation(s) for development api - layouts.
   name: Tapcart Development API - Layouts API
+  phrasing_intents:
+  - id: getClientByAppIdLayouts
+    intent: List an app's layouts
+    question: What layouts are defined for my app?
+  phrasing_ops: 1
   slug: tapcart-development-api-layouts-api
 artifact_total: 23
 asyncapis:
@@ -274,6 +330,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tapcart-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tapcart/terms/tapcart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tapcart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tapcart/privacy/tapcart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tapcart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tapcart/eligibility/tapcart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tapcart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tapcart/ai-preferences/tapcart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tapcart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tapcart/data-license/tapcart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tapcart-data-license.yml
 created: '2026-08-05'
 description: 'Tapcart is a mobile commerce platform for Shopify merchants, turning a Shopify storefront into a native iOS and Android shopping app. Beyond the no-code app builder, Tapcart ships a developer platform: App Studio, a React-based custom block and component framework; a public Development API at api.tapcart.com for creating, versioning and publishing App Studio components, block templates, dependencies and layouts; an Insights (metrics) API for app analytics; a clickstream webhook that streams shopper behavioral events to merchant endpoints; a first-party CLI (@tapcart/tapcart-cli) with a bundled MCP server; and published AI agent skills for driving that CLI from Claude Code, Cursor or Windsurf.'
 finops:
@@ -294,13 +375,13 @@ modified: '2026-10-06'
 name: Tapcart
 nav: Providers
 network: true
-overview: 'Tapcart publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Development API - Block Templates API, Development API - Blocks API, Development API - Components API, and 4 more. Tagged areas include Company, Mobile, Commerce, Shopify, and E-Commerce.
+overview: 'Tapcart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Development API - Block Templates API, Development API - Blocks API, Development API - Components API, and 4 more. Tagged areas include Company, Mobile, Commerce, Shopify, and E-Commerce.
 
 
   The Tapcart catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tapcart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Tapcart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Tapcart Plans Pricing
   plan_count: 4
@@ -308,7 +389,7 @@ plans:
 - name: Tapcart Price Estimates
   plan_count: 0
   slug: tapcart-price-estimates
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -324,23 +405,40 @@ rules:
   slug: tapcart-rules
 score:
   band: strong
-  composite: 64.3
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.86
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 54.4
     developer_ergonomics: 85.7
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 61.5
+    operational_transparency: 42.9
+  previous_composite: 63.9
   provenance:
     conformance: derived
     contracts:
@@ -356,8 +454,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

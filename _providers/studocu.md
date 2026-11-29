@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -108,10 +112,21 @@ overview: 'Studocu is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Studocu''s developer surface includes engineering blog, support, pricing, and 9 more developer resources.'
-random_paper: 7
+random_paper: 21
 score:
   band: minimal
-  composite: 6.8
+  composite: 6.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.12
+      facet: regulatory
+      mean: 18.4
+      score: 10.9
+      weight: 0.15
+    base: 7.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.7
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -126,8 +141,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 51.7
-    operational_transparency: 10.5
-  previous_composite: 6.8
+    operational_transparency: 9.5
+  previous_composite: 6.7
   provenance:
     mcp: first-party
   regulatory:
@@ -136,8 +151,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

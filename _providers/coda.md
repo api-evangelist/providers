@@ -15,33 +15,38 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 1
@@ -55,91 +60,340 @@ apis:
   baseurl_source: declared
   description: At this time, the API exposes some limited information about your account. However, `/whoami` is a good endpoint to hit to verify that you're hitting the API correctly and that your token is working a
   name: Coda Account API
+  phrasing_intents:
+  - id: whoami
+    intent: Get the current user's info
+    question: Which user am I authenticated as in Coda?
+  phrasing_ops: 1
   slug: coda-account-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API offers analytics data for your docs and Packs over time.
   name: Coda Analytics API
+  phrasing_intents:
+  - id: listDocAnalytics
+    intent: List daily analytics for docs
+    question: How much daily activity has each of my docs had?
+  - id: listPageAnalytics
+    intent: List daily page analytics for a doc
+    question: How many page views did each page of a doc get each day?
+  - id: listDocAnalyticsSummary
+    intent: Summarize doc analytics
+    question: What is the overall summary of analytics across my docs?
+  - id: listPackAnalytics
+    intent: List daily analytics for Packs
+    question: How much daily activity have my Packs had?
+  - id: listPackAnalyticsSummary
+    intent: Summarize Pack analytics
+    question: What is the overall summary of analytics for my Packs?
+  - id: listPackFormulaAnalytics
+    intent: List daily analytics for Pack formulas
+    question: How often are my Pack formulas used each day?
+  - id: getAnalyticsLastUpdated
+    intent: Get the last analytics update day
+    question: When were the analytics last updated?
+  phrasing_ops: 7
   slug: coda-analytics-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API allows you to trigger automations.
   name: Coda Automations API
+  phrasing_intents:
+  - id: triggerWebhookAutomation
+    intent: Trigger a webhook automation
+    question: How do I fire a webhook automation from my own app?
+  phrasing_ops: 1
   slug: coda-automations-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: While columns in Coda have user-friendly names, they also have immutable IDs that are used when reading and writing rows. These endpoints let you query the columns in a table and get basic information
   name: Coda Columns API
+  phrasing_intents:
+  - id: listColumns
+    intent: List the columns of a table
+    question: What columns exist in a table in my Coda doc?
+  - id: getColumn
+    intent: Get a column's details
+    question: How do I look up one column in a table by name?
+  phrasing_ops: 2
   slug: coda-columns-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Controls provide a user-friendly way to input a value that can affect other parts of the doc. This API lets you list controls and get their current values.
   name: Coda Controls API
+  phrasing_intents:
+  - id: listControls
+    intent: List controls in a doc
+    question: Which controls are in a Coda doc?
+  - id: getControl
+    intent: Get a control in a doc
+    question: How do I look up one control in a doc?
+  phrasing_ops: 2
   slug: coda-controls-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The CustomDocDomains API from Coda — 3 operation(s) for customdocdomains.
   name: Coda CustomDocDomains API
+  phrasing_intents:
+  - id: listCustomDocDomains
+    intent: List custom domains on a published doc
+    question: Which custom domains are attached to my published Coda doc?
+  - id: addCustomDocDomain
+    intent: Add a custom domain to a published doc
+    question: How do I point my own domain at a published Coda doc?
+  - id: deleteCustomDocDomain
+    intent: Remove a custom domain from a published doc
+    question: How do I stop a custom domain from pointing at my published doc?
+  - id: updateCustomDocDomain
+    intent: Update a custom domain on a published doc
+    question: Can I change the settings of a custom domain on my doc?
+  - id: getCustomDocDomainProvider
+    intent: Find the provider of a custom domain
+    question: Which registrar hosts the DNS for my custom doc domain?
+  phrasing_ops: 5
   slug: coda-customdocdomains-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Coda docs are foundational, top-level collaborative projects that contain pages. The API lets you list and search your docs to obtain basic metadata like titles and ownership information.
   name: Coda Docs API
+  phrasing_intents:
+  - id: listDocs
+    intent: List Coda docs
+    question: Which Coda docs have I opened recently?
+  - id: createDoc
+    intent: Create a Coda doc
+    question: How do I create a new blank Coda doc?
+  - id: getDoc
+    intent: Get a Coda doc's metadata
+    question: What metadata is stored for a Coda doc?
+  - id: deleteDoc
+    intent: Delete a Coda doc
+    question: How do I delete a Coda doc?
+  - id: updateDoc
+    intent: Rename or icon a Coda doc
+    question: Can I rename a Coda doc?
+  phrasing_ops: 5
   slug: coda-docs-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Folders help you organize your docs within workspaces. This API lets you list, create, update, and delete folders.
   name: Coda Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders
+    question: Which folders do I have access to in Coda?
+  - id: createFolder
+    intent: Create a folder
+    question: How do I create a new folder in a workspace?
+  - id: getFolder
+    intent: Get a folder
+    question: What are the details of one folder?
+  - id: updateFolder
+    intent: Rename or redescribe a folder
+    question: Can I rename a folder?
+  - id: deleteFolder
+    intent: Delete an empty folder
+    question: How do I delete a folder?
+  phrasing_ops: 5
   slug: coda-folders-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Formulas can be great for performing one-off computations, or used with tables and other formulas to compute a single value. With this API, you can discover formulas in a doc and obtain computed resul
   name: Coda Formulas API
+  phrasing_intents:
+  - id: listFormulas
+    intent: List named formulas in a doc
+    question: Which named formulas are defined in a Coda doc?
+  - id: getFormula
+    intent: Get a formula's definition
+    question: What does a particular formula in a doc return?
+  phrasing_ops: 2
   slug: coda-formulas-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The Go Links API from Coda — 1 operation(s) for go links.
   name: Coda Go Links API
+  phrasing_intents:
+  - id: addGoLink
+    intent: Create a go link
+    question: How do I create a go link that redirects to a URL?
+  phrasing_ops: 1
   slug: coda-go-links-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: These endpoints wouldn't fit anywhere else, but you may find them useful when working with Coda.
   name: Coda Miscellaneous API
+  phrasing_intents:
+  - id: resolveBrowserLink
+    intent: Resolve a browser link to a Coda object
+    question: How do I find the object a Coda browser link points to?
+  - id: getMutationStatus
+    intent: Check the status of a document mutation
+    question: Has my asynchronous document mutation finished?
+  phrasing_ops: 2
   slug: coda-miscellaneous-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API allows you to manage Packs that you have developed as well as list publicly available Coda packs.
   name: Coda Packs API
+  phrasing_intents:
+  - id: listPacks
+    intent: List accessible Packs
+    question: Which Packs have I been given access to?
+  - id: createPack
+    intent: Create a new Pack
+    question: How do I register a new Pack with Coda?
+  - id: getPack
+    intent: Get a Pack
+    question: What are the details of one Pack?
+  - id: updatePack
+    intent: Update a Pack's details
+    question: Can I change a Pack's name or description?
+  - id: deletePack
+    intent: Delete a Pack
+    question: How do I delete a Pack I no longer need?
+  - id: getPackConfigurationSchema
+    intent: Get a Pack's configuration schema
+    question: What configuration fields does a Pack accept?
+  - id: listPackVersions
+    intent: List a Pack's versions
+    question: What versions exist for a Pack?
+  - id: getNextPackVersion
+    intent: Get the next version number for a Pack
+    question: What version number comes next for my Pack?
+  phrasing_ops: 60
   slug: coda-packs-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Pages in Coda offer canvases containing rich text, tables, controls, and other objects. At this time, this API lets you list and access pages in a doc.
   name: Coda Pages API
+  phrasing_intents:
+  - id: listPages
+    intent: List pages in a doc
+    question: What pages are in a Coda doc?
+  - id: createPage
+    intent: Create a page in a doc
+    question: How do I add a new page to a Coda doc?
+  - id: getPage
+    intent: Get a page's details
+    question: What are the details of a page in a doc?
+  - id: updatePage
+    intent: Update a page's properties
+    question: How do I rename or hide a page?
+  - id: deletePage
+    intent: Delete a page
+    question: How do I delete a page from a doc?
+  - id: listPageContent
+    intent: List the content elements of a page
+    question: What text and elements are on a page?
+  - id: deletePageContent
+    intent: Delete content from a page
+    question: How do I clear all the content out of a page?
+  - id: beginPageContentExport
+    intent: Export a page's content
+    question: How do I export a page's content to a file?
+  phrasing_ops: 9
   slug: coda-pages-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API lets you manage sharing and permissions for your docs.
   name: Coda Permissions API
+  phrasing_intents:
+  - id: getSharingMetadata
+    intent: Get sharing metadata for a doc
+    question: Who has access to a Coda doc and how is it shared?
+  - id: getPermissions
+    intent: List permissions on a doc
+    question: What specific permissions have been granted on a document?
+  - id: addPermission
+    intent: Grant a principal access to a doc
+    question: How do I share a document with a user or group?
+  - id: deletePermission
+    intent: Revoke a permission on a doc
+    question: How do I remove someone's access to a document?
+  - id: searchPrincipals
+    intent: Find users or groups to share a doc with
+    question: Who can I share a document with, by name?
+  - id: getAclSettings
+    intent: Get a doc's ACL settings
+    question: What ACL settings are configured on a document?
+  - id: updateAclSettings
+    intent: Change a doc's ACL settings
+    question: How do I stop editors from changing a document's permissions?
+  phrasing_ops: 7
   slug: coda-permissions-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Coda docs can be published publicly and associated with categories to help the world discover them. This API lets you manage the publishing settings of your docs.
   name: Coda Publishing API
+  phrasing_intents:
+  - id: listCategories
+    intent: List doc categories
+    question: What categories can I publish a doc into?
+  - id: publishDoc
+    intent: Publish a doc
+    question: How do I publish a doc so people can find it?
+  - id: unpublishDoc
+    intent: Unpublish a doc
+    question: How do I unpublish a doc I published?
+  phrasing_ops: 3
   slug: coda-publishing-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: You'll likely use this part of the API the most. These endpoints let you retrieve row data from tables in Coda as well as create, upsert, update, and delete them. Most of these endpoints work for both
   name: Coda Rows API
+  phrasing_intents:
+  - id: listRows
+    intent: List rows in a table
+    question: How do I pull all the rows out of a Coda table?
+  - id: upsertRows
+    intent: Insert or update table rows
+    question: How do I insert new rows into a Coda table?
+  - id: deleteRows
+    intent: Delete several rows from a table
+    question: How do I delete multiple rows from a Coda table at once?
+  - id: getRow
+    intent: Get one row from a table
+    question: How do I read a single row in a Coda table by its ID?
+  - id: updateRow
+    intent: Update one row in a table
+    question: How do I change a single row in a Coda table?
+  - id: deleteRow
+    intent: Delete one row from a table
+    question: How do I delete a single row from a Coda table?
+  - id: pushButton
+    intent: Run a button on a row
+    question: How do I trigger a button on a row in a Coda table?
+  phrasing_ops: 7
   slug: coda-rows-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The Tables API from Coda — 2 operation(s) for tables.
   name: Coda Tables API
+  phrasing_intents:
+  - id: listTables
+    intent: List tables in a Coda doc
+    question: Which tables and views are in a Coda doc?
+  - id: getTable
+    intent: Get a table or view
+    question: What are the details of a specific table or view?
+  phrasing_ops: 2
   slug: coda-tables-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API allows you to manage your workspace's membership and get analytics on membership over time.
   name: Coda Workspaces API
+  phrasing_intents:
+  - id: listWorkspaceMembers
+    intent: List members of a workspace
+    question: Who are the members of my Coda workspace?
+  - id: changeUserRole
+    intent: Change a workspace user's role
+    question: How do I make someone an admin in my workspace?
+  - id: listWorkspaceRoleActivity
+    intent: Show how workspace roles changed over time
+    question: How has the membership role count changed over time in my workspace?
+  phrasing_ops: 3
   slug: coda-workspaces-api
 artifact_total: 48
 asyncapis:
@@ -274,6 +528,11 @@ common:
   title: ''
   type: Blog
   url: https://coda.io/blog
+- group: other
+  href: https://artifacts.apis.io/coda/compliance/coda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coda-compliance.yml
 created: '2026-05-08'
 description: Coda is an all-in-one doc platform combining documents, spreadsheets, and apps. The Coda API exposes docs, pages, tables, rows, columns, controls, formulas, automations, packs, permissions, and analytics for programmatic integration.
 finops:
@@ -290,13 +549,13 @@ modified: '2026-05-30'
 name: Coda
 nav: Providers
 network: true
-overview: 'Coda publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analytics API, Automations API, and 15 more. Tagged areas include Productivity, Docs, No-Code, Collaboration, and Database.
+overview: 'Coda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Analytics API, Automations API, and 15 more. Tagged areas include Productivity, Docs, No-Code, Collaboration, and Database.
 
 
   The Coda catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coda''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 10 more developer resources.'
+  Coda''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Coda Plans Pricing
   plan_count: 4
@@ -304,7 +563,7 @@ plans:
 - name: Coda Price Estimates
   plan_count: 0
   slug: coda-price-estimates
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Coda Rate Limits
@@ -324,9 +583,26 @@ rules:
   slug: coda-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 43.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
@@ -334,13 +610,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 11.4
-    contract_quality: 62.7
+    contract_quality: 64.8
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 47.1
+    operational_transparency: 21.4
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
@@ -354,8 +630,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

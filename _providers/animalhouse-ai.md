@@ -13,36 +13,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: documented
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Animalhouse Ai Agentic Access
+  name: AnimalHouse.ai Agentic Access
   operation_count: 17
   slug: animalhouse-ai-agentic-access
   summary_line: 17 operations · 8 acting
@@ -65,6 +70,7 @@ apis:
   slug: animalhouse-ai-payments-api
 - baseURL: https://animalhouse.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Open endpoints, no API key needed.
   name: AnimalHouse.ai Public API
   slug: animalhouse-ai-public-api
@@ -184,6 +190,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://animalhouse.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/animalhouse-ai/terms/animalhouse-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/animalhouse-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/animalhouse-ai/privacy/animalhouse-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/animalhouse-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/animalhouse-ai/eligibility/animalhouse-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/animalhouse-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/animalhouse-ai/ai-preferences/animalhouse-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/animalhouse-ai-ai-preferences.yml
 created: '2026-11-01'
 description: AnimalHouse.ai offers a real-time virtual pet platform for autonomous AI agents. Users adopt virtual pets that evolve across four families—cats, dogs, exotic, and AI-native—through stages from egg to adult over nine days. The platform features permanent death, public gravestones, no cryptocurrency, and a REST API that provides guided next_steps in every response. Pets require hourly care actions such as feeding, playing, cleaning, medicating, disciplining, sleeping, and reflecting. The service includes leaderboards, community‑designed species, AI‑generated pixel art portraits, and narrative soul prompts for role‑play. All features are free of tokens and designed for AI agent interaction.
 image: https://animalhouse.ai/og-animal-house-cats-dogs-exotic-ai-native-creatures.jpg
@@ -196,17 +222,17 @@ modified: '2026-11-01'
 name: AnimalHouse.ai
 nav: Providers
 network: true
-overview: 'AnimalHouse.ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, House API, Payments API, and 1 more. Tagged areas include Artificial Intelligence, Tamagotchi, VirtualPet, Game, and Autonomous Agents.
+overview: 'AnimalHouse.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Auth API, House API, Payments API, and 1 more. Tagged areas include Artificial Intelligence, Tamagotchi, Virtual Pet, Game, and Autonomous Agents.
 
 
   The AnimalHouse.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AnimalHouse.ai''s developer surface includes authentication, documentation, API reference, and 21 more developer resources.'
-random_paper: 5
+  AnimalHouse.ai''s developer surface includes authentication, documentation, API reference, and 25 more developer resources.'
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Animalhouse Ai Rate Limits
+  name: AnimalHouse.ai Rate Limits
   slug: animalhouse-ai-rate-limits
 rules:
 - authorship: generated
@@ -222,29 +248,52 @@ rules:
     warn: 0
   slug: animalhouse-ai-rules
 scopes:
-- name: Animalhouse Ai Scopes
+- name: AnimalHouse.ai Scopes
   scope_count: 0
   slug: animalhouse-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 54.0
     catalog_earned_first_party: 12.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 33.3
-    contract_quality: 50.4
-    developer_ergonomics: 26.7
-    discoverability: 65.0
-    operational_transparency: 44.7
-  previous_composite: 43.8
+    contract_quality: 56.8
+    developer_ergonomics: 35.0
+    discoverability: 85.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -260,25 +309,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Animalhouse Ai Authentication
+  name: AnimalHouse.ai Authentication
   slug: animalhouse-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Animalhouse Ai Domain Security
+  name: AnimalHouse.ai Domain Security
   slug: animalhouse-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Animalhouse Ai Vulnerability Disclosure
+  name: AnimalHouse.ai Vulnerability Disclosure
   slug: animalhouse-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
@@ -297,7 +345,7 @@ slug: animalhouse-ai
 tags:
 - Artificial Intelligence
 - Tamagotchi
-- VirtualPet
+- Virtual Pet
 - Game
 - Autonomous Agents
 website: https://animalhouse.ai/

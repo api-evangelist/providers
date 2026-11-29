@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-06'
+  score: 59.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
-  name: Statable Stats Api Agentic Access
+  name: Statable Stats API Agentic Access
   operation_count: 35
   slug: statable-stats-api-agentic-access
   summary_line: 35 operations · 20 acting · 1 human-in-the-loop
@@ -245,12 +249,46 @@ common:
   title: ''
   type: Overlay
   url: overlays/statable-stats-api-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/statable-stats-api/terms/statable-stats-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/statable-stats-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/statable-stats-api/privacy/statable-stats-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/statable-stats-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/statable-stats-api/compliance/statable-stats-api-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/statable-stats-api-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/statable-stats-api/eligibility/statable-stats-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/statable-stats-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/statable-stats-api/ai-preferences/statable-stats-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/statable-stats-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/statable-stats-api/data-license/statable-stats-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/statable-stats-api-data-license.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://statable.com/changelog
 created: '2026-09-18'
 description: Privacy-first, cookieless web analytics from Statable (Key Arg B.V.), EU-hosted in the Netherlands with GDPR compliance and a ~2 KB tracking script. Exposes a server-side REST HTTP API with a public OpenAPI 3.1 contract, a hosted MCP server, an llms.txt, and a CLI for querying visitors, pages, sources, goals, funnels, custom events and live visitors.
 finops:
 - has_sources: true
   method: derived
-  name: Statable Stats Api Finops
+  name: Statable Stats API Finops
   primary_unit: pageviews
   service_category: ''
   slug: statable-stats-api-finops
@@ -265,24 +303,24 @@ modified: '2026-10-06'
 name: Statable Stats API
 nav: Providers
 network: true
-overview: 'Statable Stats API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bootstrap API, Keys API, Sites API, and 1 more. Tagged areas include Analytics, Web Analytics, Cookieless, Privacy, and GDPR.
+overview: 'Statable Stats API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Bootstrap API, Keys API, Sites API, and 1 more. Tagged areas include Analytics, Web Analytics, Cookieless, Privacy, and GDPR.
 
 
   The Statable Stats API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Statable Stats API''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, signup flow, authentication, and 30 more developer resources.'
+  Statable Stats API''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, signup flow, authentication, and 37 more developer resources.'
 plans:
-- name: Statable Stats Api Plans Pricing
+- name: Statable Stats API Plans Pricing
   plan_count: 18
   slug: statable-stats-api-plans-pricing
-- name: Statable Stats Api Price Estimates
+- name: Statable Stats API Price Estimates
   plan_count: 0
   slug: statable-stats-api-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Statable Stats Api Rate Limits
+  name: Statable Stats API Rate Limits
   slug: statable-stats-api-rate-limits
 rules:
 - authorship: generated
@@ -298,29 +336,46 @@ rules:
     warn: 7
   slug: statable-stats-api-rules
 scopes:
-- name: Statable Stats Api Scopes
+- name: Statable Stats API Scopes
   scope_count: 2
   slug: statable-stats-api-scopes
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 69.6
+  composite: 73.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 65.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.58
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 53.0
+    contract_quality: 61.2
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 69.6
+    operational_transparency: 35.7
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -337,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,19 +401,19 @@ score:
 screenshot: https://apis.io/screenshots/statable-stats-api/statable-stats-api-2026-10-11T130348.png
 security:
 - kind: authentication
-  name: Statable Stats Api Authentication
+  name: Statable Stats API Authentication
   slug: statable-stats-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Statable Stats Api Domain Security
+  name: Statable Stats API Domain Security
   slug: statable-stats-api-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Statable Stats Api Vulnerability Disclosure
+  name: Statable Stats API Vulnerability Disclosure
   slug: statable-stats-api-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Statable Stats Api Trust Center
+  name: Statable Stats API Trust Center
   slug: statable-stats-api-trust-center
   summary_line: trust center published
 skill_count: 4
@@ -380,7 +435,7 @@ tags:
 - GDPR
 - OpenAPI
 - MCP
-- Llms.txt
+- llms.txt
 - EU-hosted
 website: https://statable.com
 ---

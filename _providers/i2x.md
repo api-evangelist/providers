@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -85,6 +89,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/i2x-ai/
+- group: commercial
+  href: https://artifacts.apis.io/i2x/terms/i2x-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/i2x-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/i2x/privacy/i2x-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/i2x-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/i2x/eligibility/i2x-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/i2x-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/i2x/data-license/i2x-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/i2x-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: i2x sells an end-user contact-center SaaS and publishes no developer program at all — docs.i2x.ai has served a 52-byte nginx placeholder reading "Please stand by while configuration is in progress" since August 2023 and presents a self-signed certificate over HTTPS, while the only live API host, api.eu.i2x.ai, is the login-gated backend of the app.i2x.ai customer application (POST /organizations/v1/login) and returns a hard 404 on every specification and .well-known path.
@@ -111,17 +135,28 @@ network: true
 overview: 'i2x is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Enterprise Software, Conversation Intelligence, Contact Center, and Speech Recognition.
 
 
-  i2x''s developer surface includes engineering blog, support, and 8 more developer resources.'
+  i2x''s developer surface includes engineering blog, support, and 12 more developer resources.'
 plans:
-- name: I2X Plans Pricing
+- name: i2x Plans Pricing
   plan_count: 0
   slug: i2x-plans-pricing
-random_paper: 11
+random_paper: 15
 score:
   band: minimal
-  composite: 10.0
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 11.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.9
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,7 +164,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -143,7 +178,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 10.0
+  previous_composite: 10.9
   provenance:
     conformance: first-party
   regulatory:
@@ -151,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/i2x/i2x-2026-07-25T221936.png
 security:
 - kind: domain-security
-  name: I2X Domain Security
+  name: i2x Domain Security
   slug: i2x-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: i2x

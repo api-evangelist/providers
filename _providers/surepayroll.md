@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -95,6 +99,31 @@ common:
   title: ''
   type: Contact
   url: https://www.surepayroll.com/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/surepayroll/terms/surepayroll-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/surepayroll-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/surepayroll/privacy/surepayroll-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/surepayroll-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/surepayroll/eligibility/surepayroll-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/surepayroll-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/surepayroll/ai-preferences/surepayroll-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/surepayroll-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/surepayroll/data-license/surepayroll-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/surepayroll-data-license.yml
 created: '2026-10-27'
 description: SurePayroll, a Paychex brand, provides online payroll and HR services for small businesses, households, and independent contractors. It offers payroll processing, tax filing, benefits administration, 401(k) plans, and compliance tools, aiming to simplify payroll management with affordable pricing and dedicated support.
 image: https://cdn.prod.website-files.com/65a823bc36fc91ffafdc2c3e/65c20061319baa5342bd0874_Graph%20Image.png
@@ -106,31 +135,42 @@ network: true
 overview: 'SurePayroll is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payroll, Human Resources, Small Business, Paychex, and Cloud Services.
 
 
-  SurePayroll''s developer surface includes documentation, pricing, and 10 more developer resources.'
+  SurePayroll''s developer surface includes documentation, pricing, and 15 more developer resources.'
 plans:
-- name: Surepayroll Plans Pricing
+- name: SurePayroll Plans Pricing
   plan_count: 8
   slug: surepayroll-plans-pricing
-random_paper: 18
+random_paper: 22
 score:
   band: emerging
-  composite: 15.5
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.77
+      facet: regulatory
+      mean: 18.8
+      score: 13.7
+      weight: 0.15
+    base: 20.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.88
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 9.5
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.2
+  previous_composite: 19.9
   provenance:
     mcp: unknown
   regulatory:
@@ -138,9 +178,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -148,7 +188,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Surepayroll Domain Security
+  name: SurePayroll Domain Security
   slug: surepayroll-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: surepayroll

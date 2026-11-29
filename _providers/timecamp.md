@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 1
-  name: Timecamp Agentic Access
+  name: TimeCamp Agentic Access
   operation_count: 151
   slug: timecamp-agentic-access
   summary_line: 151 operations · 91 acting · 1 human-in-the-loop
@@ -342,7 +346,7 @@ description: TimeCamp is a time tracking and timesheet platform used by teams to
 finops:
 - has_sources: true
   method: generated
-  name: Timecamp Finops
+  name: TimeCamp Finops
   primary_unit: ''
   service_category: Business Applications
   slug: timecamp-finops
@@ -357,7 +361,7 @@ modified: '2026-10-06'
 name: TimeCamp
 nav: Providers
 network: true
-overview: 'TimeCamp publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including [v1] Approvals API, [v1] Attendance API, [v1] Billing Rates API, and 24 more. Tagged areas include Time Tracking, Timesheets, Productivity, Attendance, and Project Management.
+overview: 'TimeCamp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including [v1] Approvals API, [v1] Attendance API, [v1] Billing Rates API, and 24 more. Tagged areas include Time Tracking, Timesheets, Productivity, Attendance, and Project Management.
 
 
   The TimeCamp catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -365,13 +369,13 @@ overview: 'TimeCamp publishes 27 API contracts indexed on the [APIs.io](https://
 
   TimeCamp''s developer surface includes authentication, documentation, support, pricing, engineering blog, and 9 more developer resources.'
 plans:
-- name: Timecamp Plans Pricing
+- name: TimeCamp Plans Pricing
   plan_count: 5
   slug: timecamp-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Timecamp Rate Limits
+  name: TimeCamp Rate Limits
   slug: timecamp-rate-limits
 rules:
 - authorship: generated
@@ -388,7 +392,24 @@ rules:
   slug: timecamp-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.18
   coverage:
     artifact_dirs: 19
     catalog_earned: 46.5
@@ -396,15 +417,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 56.0
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 29.4
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -418,9 +439,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -428,11 +449,11 @@ score:
 screenshot: https://apis.io/screenshots/timecamp/timecamp-2026-09-02T163753.png
 security:
 - kind: authentication
-  name: Timecamp Authentication
+  name: TimeCamp Authentication
   slug: timecamp-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Timecamp Domain Security
+  name: TimeCamp Domain Security
   slug: timecamp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: timecamp

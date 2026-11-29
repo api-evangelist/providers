@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -166,6 +170,31 @@ common:
   title: ''
   type: BlogRSS
   url: https://wahi.com/ca/en/feed/
+- group: commercial
+  href: https://artifacts.apis.io/wahi/terms/wahi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wahi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wahi/privacy/wahi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wahi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wahi/eligibility/wahi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wahi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wahi/ai-preferences/wahi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wahi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wahi/data-license/wahi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wahi-data-license.yml
 created: '2026-07-26'
 description: 'Wahi is a Toronto-headquartered Canadian digital real estate platform and licensed brokerage — Wahi Inc., trading as Wahi Realty Inc., Brokerage — founded in 2021 by Benjy Katchen. It runs a consumer home search, an instant home valuation estimate, market data products (Market Pulse, House Price Index), a Wahi Select REALTOR matching service and a cashback program across Ontario, British Columbia, Alberta, Nova Scotia, Saskatchewan and New Brunswick. Wahi sits in the challenger layer of the Canadian listings value chain and does not own the data it surfaces: Canadian residential listings run through CREA, the single national cooperative that operates REALTOR.ca and the Data Distribution Facility (DDF), and Wahi reaches that data as a member brokerage and through a commercial MLS connectivity vendor (Repliers) rather than by operating a feed of its own. Wahi runs no developer programme: there is no developer portal, no api./developer./developers./docs. subdomain (all fail DNS
   resolution), no API key or OAuth credential path, and no RESO Web API certification, RESO Data Dictionary certification, OData service or $metadata document anywhere on its hosts — Wahi appears in neither the RESO certificates directory nor RESO''s Canadian membership roster. The Terms of Use expressly forbid automated access, crawling and scraping, and forbid collecting, copying, storing or redistributing MLS data. It does, however, publish two agent-facing artifacts that a portal-shaped search misses: a 421KB llms.txt at https://wahi.com/llms.txt (Last-Updated 2025-07-20) and an OpenAI-style AI plugin manifest at /.well-known/ai-plugin.json that points to a genuine OpenAPI 3.0.1 "Listing Search API" at https://wahi.com/gpt/openapi.yaml — one anonymous searchListings operation with 30 typed filters over Canadian listings. The spec is still served; the server it names, api.prod.wahi.com/gpt, returns 404, so the contract is published but unserved. A live Apollo GraphQL endpoint exists at
@@ -180,14 +209,14 @@ modified: '2026-07-26'
 name: Wahi
 nav: Providers
 network: true
-overview: 'Wahi publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, and 1 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and Valuation.
+overview: 'Wahi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Search API, and 1 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and Valuation.
 
 
   The Wahi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wahi''s developer surface includes authentication, support, engineering blog, and 19 more developer resources.'
-random_paper: 17
+  Wahi''s developer surface includes authentication, support, engineering blog, and 24 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -202,23 +231,34 @@ rules:
     warn: 1
   slug: wahi-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 39.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.56
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 65.2
     contract_governance: 18.2
-    contract_quality: 39.8
-    developer_ergonomics: 25.6
+    contract_quality: 43.3
+    developer_ergonomics: 30.4
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,7 +266,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.8
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,8 +283,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

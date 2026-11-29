@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
-  name: Agenthaven Dev Agentic Access
+  name: Agent Bench Agentic Access
   operation_count: 2
   slug: agenthaven-dev-agentic-access
   summary_line: 2 operations · 1 acting · 1 human-in-the-loop
@@ -164,17 +168,28 @@ overview: 'Agent Bench is listed with 1 API on the [APIs.io](https://apis.io/) n
 
   Agent Bench''s developer surface includes documentation, authentication, sandbox, and 16 more developer resources.'
 plans:
-- name: Agenthaven Dev Plans Pricing
+- name: Agent Bench Plans Pricing
   plan_count: 0
   slug: agenthaven-dev-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Agenthaven Dev Rate Limits
+  name: Agent Bench Rate Limits
   slug: agenthaven-dev-rate-limits
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 18.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.03
   coverage:
     artifact_dirs: 21
     catalog_earned: 47.0
@@ -182,15 +197,15 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 18.2
+    operational_transparency: 28.6
+  previous_composite: 17.0
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -201,9 +216,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,11 +227,11 @@ score:
 screenshot: https://apis.io/screenshots/agenthaven-dev/agenthaven-dev-2026-10-11T093047.png
 security:
 - kind: authentication
-  name: Agenthaven Dev Authentication
+  name: Agent Bench Authentication
   slug: agenthaven-dev-authentication
   summary_line: none/http-bearer-jwt · 2 schemes
 - kind: domain-security
-  name: Agenthaven Dev Domain Security
+  name: Agent Bench Domain Security
   slug: agenthaven-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

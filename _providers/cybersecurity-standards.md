@@ -4,6 +4,6 @@ layout: provider
 name: cybersecurity-standards
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 12
 slug: cybersecurity-standards
 ---

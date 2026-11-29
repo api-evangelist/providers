@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Per-deployment REST API and Socket.IO event stream for Oosto OnWatch, the real-time watchlist alerting and person-of-interest monitoring product. Served from the customer's own OnWatch server under th
@@ -93,6 +97,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AnyVisionltd
+- group: commercial
+  href: https://artifacts.apis.io/oosto/terms/oosto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oosto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oosto/privacy/oosto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oosto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oosto/eligibility/oosto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oosto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oosto/ai-preferences/oosto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oosto-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oosto/data-license/oosto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oosto-data-license.yml
 created: '2026-07-17'
 description: Oosto (formerly AnyVision) is an enterprise vision-AI company providing real-time facial recognition, watchlist alerting, and video analytics for physical security, safety, and touchless access control. Its platform spans OnWatch real-time watchlist monitoring, OnAccess touchless facial-recognition access control, and Oosto Protect edge-to-cloud video analytics (person-of-interest detection, body/skeleton and pose/action recognition, and liveness detection), delivered via cloud, on-premises, and SDK deployments and integrating with existing VMS and camera systems. Backed by SoftBank Vision Fund. Oosto exposes no public self-serve developer API; its technical documentation lives in a login-gated partner knowledge base.
 image: https://oosto.com/wp-content/uploads/2024/04/oosto-home-social.png
@@ -107,13 +136,24 @@ overview: 'Oosto is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Oosto catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Oosto''s developer surface includes documentation, support, engineering blog, and 7 more developer resources.'
-random_paper: 12
+  Oosto''s developer surface includes documentation, support, engineering blog, and 12 more developer resources.'
+random_paper: 18
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 17.9
+      score: 12.3
+      weight: 0.15
+    base: 27.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.35
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -121,12 +161,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -135,15 +175,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 24.8
+  previous_composite: 26.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +214,7 @@ tags:
 - Acquired
 - Surveillance
 - Edge AI
-- watchlist-alerting
+- Watchlist Alerting
 - Visitor Management
 - Israel
 website: https://oosto.com

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for Greece National Data Portal, a consistent JSON-over-HTTP interface over a catalog of 21,931 datasets. Standard actions include package_search, package_show, package_list, organizat
@@ -45,6 +49,18 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://data.gov.gr/pages/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://data.gov.gr/pages/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://data.gov.gr/user/login
 - group: company
   title: ''
   type: Blog
@@ -87,7 +103,7 @@ description: Greece National Data Portal is a open data portal open-data portal 
 finops:
 - has_sources: true
   method: generated
-  name: Data Gov Gr Finops
+  name: Greece National Data Portal Finops
   primary_unit: ''
   service_category: Open Data
   slug: data-gov-gr-finops
@@ -101,19 +117,30 @@ network: true
 overview: 'Greece National Data Portal is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  Greece National Data Portal''s developer surface includes engineering blog, documentation, and 6 more developer resources.'
+  Greece National Data Portal''s developer surface includes engineering blog, documentation, and 9 more developer resources.'
 plans:
-- name: Data Gov Gr Plans Pricing
+- name: Greece National Data Portal Plans Pricing
   plan_count: 1
   slug: data-gov-gr-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Data Gov Gr Rate Limits
+  name: Greece National Data Portal Rate Limits
   slug: data-gov-gr-rate-limits
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 13.3
+      score: 7.8
+      weight: 0.15
+    base: 13.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.05
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -123,27 +150,28 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 9.6
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,7 +180,7 @@ score:
 screenshot: https://apis.io/screenshots/data-gov-gr/data-gov-gr-2026-06-20T175532.png
 security:
 - kind: domain-security
-  name: Data Gov Gr Domain Security
+  name: Greece National Data Portal Domain Security
   slug: data-gov-gr-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: data-gov-gr

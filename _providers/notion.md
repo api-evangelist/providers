@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -56,31 +60,100 @@ apis:
   baseurl_source: spec
   description: Blocks are the fundamental units of content in Notion. Every page is composed of blocks, which can be paragraphs, headings, images, tables, lists, and many other types. Blocks can have children, formi
   name: Notion Blocks API
+  phrasing_intents:
+  - id: retrieveBlock
+    intent: Get a block of content
+    question: How do I read the text of a single block in a page?
+  - id: updateBlock
+    intent: Update a block's content
+    question: How do I edit the text inside a paragraph block?
+  - id: deleteBlock
+    intent: Archive a block
+    question: How do I trash a block in Notion programmatically?
+  - id: retrieveBlockChildren
+    intent: List the children of a block
+    question: How do I read the content of a page by its ID?
+  - id: appendBlockChildren
+    intent: Add blocks to a page or container
+    question: How do I add new text or headings to a page?
+  phrasing_ops: 5
   slug: notion-blocks-api
 - baseURL: https://api.notion.com/v1
   baseurl_source: spec
   description: Comments allow integrations to read and create comments on pages and blocks within Notion. Comments support rich text content and are associated with discussion threads.
   name: Notion Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List unresolved comments on a block
+    question: What unresolved comments are left on a page?
+  - id: createComment
+    intent: Comment on a page or discussion thread
+    question: How do I reply to a discussion thread on a page?
+  phrasing_ops: 2
   slug: notion-comments-api
 - baseURL: https://api.notion.com/v1
   baseurl_source: spec
   description: Databases are collections of Notion pages organized with a shared schema of properties. Each database defines columns (properties) that all its pages share. Databases support filtering, sorting, and q
   name: Notion Databases API
+  phrasing_intents:
+  - id: createDatabase
+    intent: Create a database
+    question: How do I create a new database in a workspace?
+  - id: retrieveDatabase
+    intent: Get a database's schema and metadata
+    question: What properties and metadata does a database have?
+  - id: updateDatabase
+    intent: Update a database's title, properties or icon
+    question: How do I rename a database or change its icon?
+  - id: queryDatabase
+    intent: Query a database
+    question: How do I filter and sort the pages in a database?
+  phrasing_ops: 4
   slug: notion-databases-api
 - baseURL: https://api.notion.com/v1
   baseurl_source: spec
   description: Pages represent documents in Notion workspaces. They can exist as standalone pages or as entries within a database. Pages contain properties (metadata) and content composed of blocks. Use these endpoi
   name: Notion Pages API
+  phrasing_intents:
+  - id: createPage
+    intent: Create a page under a parent
+    question: How do I create a new page inside a database or folder?
+  - id: retrievePage
+    intent: Get a page's properties
+    question: How do I read the properties of a page without its content?
+  - id: updatePage
+    intent: Update a page's properties or archive it
+    question: How do I change the properties of an existing page?
+  - id: retrievePageProperty
+    intent: Get one property item from a page
+    question: How do I read a single item from a paginated page property?
+  phrasing_ops: 4
   slug: notion-pages-api
 - baseURL: https://api.notion.com/v1
   baseurl_source: spec
   description: Search allows querying across all pages and databases that the integration has access to. Results can be filtered by object type and sorted by relevance or last edited time.
   name: Notion Search API
+  phrasing_intents:
+  - id: search
+    intent: Search pages and databases by title
+    question: How do I find a page by its title?
+  phrasing_ops: 1
   slug: notion-search-api
 - baseURL: https://api.notion.com/v1
   baseurl_source: spec
   description: 'Users represent people or bots in a Notion workspace. Person users are human members of the workspace, while bot users represent API integrations. Use these endpoints to list users, retrieve specific '
   name: Notion Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List workspace users
+    question: Who are the people and bots in my Notion workspace?
+  - id: retrieveUser
+    intent: Get a user's details
+    question: How do I look up one person or bot's name and avatar?
+  - id: retrieveBotUser
+    intent: Get the bot user behind my API token
+    question: Which bot user owns the API token I'm using?
+  phrasing_ops: 3
   slug: notion-users-api
 arazzos:
 - description: List a page's blocks, update the first block's text, then optionally archive it based on a flag.
@@ -638,6 +711,16 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/ramnes/notion-sdk-py
+- group: other
+  href: https://artifacts.apis.io/notion/privacy/notion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/notion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/notion/compliance/notion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/notion-compliance.yml
 created: '2025-01-08'
 description: Notion is an all-in-one workspace that combines notes, tasks, wikis, and databases. The Notion API allows developers to integrate Notion with other tools and build custom applications on top of Notion's platform.
 features:
@@ -727,13 +810,13 @@ modified: '2026-06-20'
 name: Notion
 nav: Providers
 network: true
-overview: 'Notion publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Comments API, Databases API, and 3 more. Tagged areas include Collaboration, Database, Ideas, Notes, and Productivity.
+overview: 'Notion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Blocks API, Comments API, Databases API, and 3 more. Tagged areas include Collaboration, Database, Ideas, Notes, and Productivity.
 
 
   The Notion catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Notion''s developer surface includes changelog, CLI, authentication, documentation, engineering blog, code examples, FAQ, and 108 more developer resources.'
+  Notion''s developer surface includes changelog, CLI, authentication, documentation, engineering blog, code examples, FAQ, and 110 more developer resources.'
 plans:
 - name: Notion Plans Pricing
   plan_count: 6
@@ -741,7 +824,7 @@ plans:
 - name: Notion Price Estimates
   plan_count: 0
   slug: notion-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Notion Rate Limits
@@ -771,10 +854,32 @@ rules:
     warn: 5
   slug: notion-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 67.2
+  band: strong
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: -1.53
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.1
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 43
     catalog_earned: 71.5
     catalog_earned_first_party: 12.0
     catalog_gap: 43.5
@@ -782,12 +887,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 74.7
+    contract_quality: 78.3
     developer_ergonomics: 75.0
     discoverability: 66.7
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -796,7 +901,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 67.2
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -812,8 +917,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

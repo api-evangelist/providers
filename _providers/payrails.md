@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Payrails' REST API for payment orchestration — executions and payment actions (authorize, confirm, capture, cancel, refund, payout), instruments and tokens, the PCI vault, providers and workflow confi
@@ -213,6 +217,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/payrails-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/payrails/terms/payrails-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/payrails-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/payrails/privacy/payrails-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payrails-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/payrails/compliance/payrails-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/payrails-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/payrails/ai-preferences/payrails-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/payrails-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/payrails/data-license/payrails-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/payrails-data-license.yml
 created: '2026-07-17'
 description: Payrails is a modular payment and financial infrastructure platform — "the operating system for profitable growth" — that gives merchants unified control over payments, tokenization, and financial data. Its API and SDKs orchestrate payments across many payment service providers (Adyen, Stripe, Checkout.com, Braintree, Klarna, and 100+ local methods), with a PCI-certified token vault, network tokenization, 3D Secure, a no-code Workflow Studio for routing and decisioning, automated reconciliation, chargeback/dispute management, fraud screening, and unified analytics. Authentication is OAuth 2.0 client-credentials (plus optional mTLS); events are delivered as HMAC-signed webhooks. Used by Eneba, PUMA, Vinted, Preply, inDrive, Just Eat, and Careem.
 image: https://www.payrails.com/favicon.ico
@@ -227,27 +256,38 @@ overview: 'Payrails is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Payrails catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Payrails'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 28 more developer resources.'
-random_paper: 5
+  Payrails'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 33 more developer resources.'
+random_paper: 11
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 19.5
+      score: 44.6
+      weight: 0.15
+    base: 51.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.07
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 48.7
+    operational_transparency: 61.9
+  previous_composite: 55.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -262,8 +302,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

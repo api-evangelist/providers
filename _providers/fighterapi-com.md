@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fighterapi Com Agentic Access
+  name: fighterapi-com Agentic Access
   operation_count: 11
   slug: fighterapi-com-agentic-access
   summary_line: 11 operations
@@ -56,23 +60,64 @@ apis:
   baseurl_source: declared
   description: The Basic lookup API from fighterapi-com — 3 operation(s) for basic lookup.
   name: fighterapi-com Basic lookup API
+  phrasing_intents:
+  - id: get_event
+    intent: Get the results of one event
+    question: What were the results and judges' scores of a single fight event?
+  - id: get_schedule
+    intent: List scheduled fights for the next N days
+    question: Which fights are scheduled in the next 30 days?
+  - id: get_ratings
+    intent: Get fighter ratings for a weight class
+    question: Who are the top-ranked fighters in a weight class?
+  phrasing_ops: 3
   slug: fighterapi-com-basic-lookup-api
 - baseURL: https://mcp.fighterapi.com
   baseurl_source: declared
   description: The Static reference API from fighterapi-com — 2 operation(s) for static reference.
   name: fighterapi-com Static reference API
+  phrasing_intents:
+  - id: list_events
+    intent: List upcoming and past events
+    question: Which events are scheduled for a given season?
+  - id: search_fighters
+    intent: Find a fighter by name or nickname
+    question: How do I get a fighter's id from their nickname?
+  phrasing_ops: 2
   slug: fighterapi-com-static-reference-api
 - baseURL: https://mcp.fighterapi.com
   baseurl_source: declared
   description: The Stats + aggregation API from fighterapi-com — 5 operation(s) for stats + aggregation.
   name: fighterapi-com Stats + aggregation API
+  phrasing_intents:
+  - id: get_fight
+    intent: Get one fight's result and stats
+    question: How do I get the result and full stat sheets for one fight?
+  - id: get_fighter
+    intent: Get one fighter's profile and stats
+    question: What is a fighter's record, height and reach?
+  - id: get_fighter_fights
+    intent: Get a fighter's full fight history
+    question: What are a fighter's last five fights?
+  - id: get_leaders
+    intent: Get career leaderboards for fighters
+    question: Who has the highest significant strike accuracy per 15 minutes?
+  - id: get_odds
+    intent: Get betting lines for a fight or card
+    question: What are the opening and closing moneylines for a fight?
+  phrasing_ops: 5
   slug: fighterapi-com-stats-aggregation-api
 - baseURL: https://mcp.fighterapi.com
   baseurl_source: declared
   description: The Time-series API from fighterapi-com — 1 operation(s) for time-series.
   name: fighterapi-com Time Series API
+  phrasing_intents:
+  - id: get_line_movement
+    intent: See how a fight's line moved before the bell
+    question: How did the moneyline for a fight move before the bell?
+  phrasing_ops: 1
   slug: fighterapi-com-time-series-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/fighterapi-com/agentic-access/fighterapi-com-agentic-access.yml
@@ -225,8 +270,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/noahowsh
+- group: commercial
+  href: https://artifacts.apis.io/fighterapi-com/terms/fighterapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fighterapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fighterapi-com/privacy/fighterapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fighterapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fighterapi-com/eligibility/fighterapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fighterapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fighterapi-com/ai-preferences/fighterapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fighterapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fighterapi-com/data-license/fighterapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fighterapi-com-data-license.yml
 created: '2026-10-30'
 description: FighterAPI provides a comprehensive fight data API covering UFC, PFL, and Bellator events. It offers detailed fight statistics, round‑by‑round data, fighter profiles, and sportsbook odds dating back to 2000. Users can access the data via REST endpoints or the Model Context Protocol (MCP), with a free tier of 500 credits per month and paid plans for higher usage. The service is operated by OWSH Unlimited LLC and includes documentation, pricing, support, and open source tools.
+finops:
+- has_sources: true
+  method: derived
+  name: fighterapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: fighterapi-com-finops
+  template: true
 image: https://fighterapi.com/opengraph-image?8a6b7f7b7786f567
 layout: provider
 mcp_servers:
@@ -237,21 +315,21 @@ modified: '2026-10-30'
 name: fighterapi-com
 nav: Providers
 network: true
-overview: 'fighterapi-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Basic lookup API, Static reference API, Stats + aggregation API, and 1 more. Tagged areas include Sports, MMA, Data, and Odds.
+overview: 'fighterapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Basic lookup API, Static reference API, Stats + aggregation API, and 1 more. Tagged areas include Sports, MMA, Data, and Odds.
 
 
   The fighterapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fighterapi-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
+  fighterapi-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 31 more developer resources.'
 plans:
-- name: Fighterapi Com Plans Pricing
+- name: fighterapi-com Plans Pricing
   plan_count: 3
   slug: fighterapi-com-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Fighterapi Com Rate Limits
+  name: fighterapi-com Rate Limits
   slug: fighterapi-com-rate-limits
 rules:
 - authorship: generated
@@ -267,29 +345,52 @@ rules:
     warn: 1
   slug: fighterapi-com-rules
 scopes:
-- name: Fighterapi Com Scopes
+- name: fighterapi-com Scopes
   scope_count: 0
   slug: fighterapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 48.0
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 57.8
     catalog_earned_first_party: 20.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 43.3
-    discoverability: 56.7
-    operational_transparency: 39.5
-  previous_composite: 61.3
+    contract_quality: 58.0
+    developer_ergonomics: 68.3
+    discoverability: 66.7
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,22 +406,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/fighterapi-com/fighterapi-com-2026-11-03T131952.png
 security:
 - kind: authentication
-  name: Fighterapi Com Authentication
+  name: fighterapi-com Authentication
   slug: fighterapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Fighterapi Com Domain Security
+  name: fighterapi-com Domain Security
   slug: fighterapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 11

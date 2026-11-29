@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 3
@@ -55,86 +60,387 @@ apis:
   baseurl_source: declared
   description: Authentication configuration management
   name: Composio Auth Configs API
+  phrasing_intents:
+  - id: postAuthConfigs
+    intent: Create a custom auth config for a toolkit
+    question: How do I use my own OAuth client ID and secret instead of Composio's?
+  - id: getAuthConfigs
+    intent: List authentication configurations
+    question: Which OAuth and API key configs exist for my toolkits?
+  - id: getAuthConfigsByNanoid
+    intent: Get an authentication configuration
+    question: What credentials are stored in a specific auth config?
+  - id: patchAuthConfigsByNanoid
+    intent: Update an authentication configuration
+    question: How do I rotate the credentials in an existing auth config?
+  - id: deleteAuthConfigsByNanoid
+    intent: Delete an authentication configuration
+    question: Can I delete an auth config I no longer use?
+  - id: patchAuthConfigsByNanoidByStatus
+    intent: Enable or disable an auth config
+    question: How do I temporarily disable an auth config without deleting it?
+  - id: listAuthConfigs
+    intent: List auth configs (legacy endpoint)
+    question: What does the older authConfigs list endpoint return?
+  - id: createAuthConfig
+    intent: Create an auth config with credentials
+    question: How do I create an auth config with my own client ID and secret?
+  phrasing_ops: 8
   slug: composio-auth-configs-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Authentication related endpoints
   name: Composio Authentication API
+  phrasing_intents:
+  - id: getAuthSessionInfo
+    intent: Get my current session and access details
+    question: Which project and organization is my current session authenticated against?
+  - id: postAuthSessionLogout
+    intent: Sign myself out of the application
+    question: How do I log myself out of the application?
+  phrasing_ops: 2
   slug: composio-authentication-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: CLI integration endpoints
   name: Composio CLI API
+  phrasing_intents:
+  - id: postCliCodactFailures
+    intent: Report a CLI codact failure
+    question: How do I send a codact failure from my CLI to Composio?
+  phrasing_ops: 1
   slug: composio-cli-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: The CLI Authentication API from Composio — 2 operation(s) for cli authentication.
   name: Composio CLI Authentication API
+  phrasing_intents:
+  - id: postCliCreateSession
+    intent: Start a CLI authentication session
+    question: How do I get a 6-digit code to authenticate my CLI?
+  - id: getCliGetSession
+    intent: Check a CLI session's status
+    question: Has my CLI session been linked yet?
+  phrasing_ops: 2
   slug: composio-cli-authentication-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Connected account management
   name: Composio Connected Accounts API
+  phrasing_intents:
+  - id: getConnectedAccounts
+    intent: List connected accounts
+    question: Which users have connected their Gmail or Slack accounts to my project?
+  - id: postConnectedAccounts
+    intent: Connect an external account for a user
+    question: How do I connect a user's Gmail account to my app through OAuth?
+  - id: getConnectedAccountsByNanoid
+    intent: Get a connected account by nanoid
+    question: What auth config and status does a connected account have?
+  - id: deleteConnectedAccountsByNanoid
+    intent: Delete a connected account
+    question: How do I disconnect a user's account from my app?
+  - id: patchConnectedAccountsByNanoid
+    intent: Update a connected account
+    question: Can I rename a connected account's alias?
+  - id: patchConnectedAccountsByNanoIdStatus
+    intent: Enable or disable a connected account
+    question: How do I temporarily disable a connected account without deleting it?
+  - id: postConnectedAccountsByNanoidRefresh
+    intent: Refresh a connected account's credentials
+    question: My user's connected account credentials expired, how do I get new ones?
+  - id: postConnectedAccountsLink
+    intent: Create an account connection link
+    question: How do I give a user a link to connect their own account?
+  phrasing_ops: 12
   slug: composio-connected-accounts-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: File management
   name: Composio Files API
+  phrasing_intents:
+  - id: getFilesList
+    intent: List files in my project
+    question: Which files have been processed in my project?
+  - id: postFilesUploadRequest
+    intent: Get a presigned URL to upload a file
+    question: How do I upload a file to S3 through an app?
+  phrasing_ops: 2
   slug: composio-files-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Logging and monitoring
   name: Composio Logs API
+  phrasing_intents:
+  - id: postInternalTriggerLogs
+    intent: Search trigger event logs
+    question: How do I see the trigger events that ran in my workspace?
+  - id: getInternalTriggerLogById
+    intent: Get a trigger event log
+    question: What happened in a specific trigger event?
+  - id: postInternalActionExecutionLogs
+    intent: Search action execution logs
+    question: How do I see the actions my agents executed?
+  - id: getInternalActionExecutionFields
+    intent: List fields available for action logs
+    question: Which fields can I filter action execution logs by?
+  - id: getInternalActionExecutionLogById
+    intent: Get an action execution log
+    question: What did a specific action execution return?
+  phrasing_ops: 5
   slug: composio-logs-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: MCP server management
   name: Composio MCP API
+  phrasing_intents:
+  - id: getMcpServers
+    intent: List MCP servers
+    question: Which MCP servers exist in my project?
+  - id: postMcpServers
+    intent: Create an MCP server
+    question: How do I create an MCP server that connects to my apps?
+  - id: postMcpServersCustom
+    intent: Create an MCP server for several apps
+    question: Can one MCP server connect to multiple applications at once?
+  - id: postMcpServersGenerate
+    intent: Generate a connection URL for an MCP server
+    question: How do I get a connection URL for one of my existing MCP servers?
+  - id: getMcpById
+    intent: Get an MCP server's details
+    question: What apps and tools is a particular MCP server configured with?
+  - id: patchMcpById
+    intent: Update an MCP server's configuration
+    question: Can I rename an existing MCP server?
+  - id: deleteMcpById
+    intent: Delete an MCP server
+    question: How do I remove an MCP server I no longer use?
+  - id: getMcpAppByAppKey
+    intent: List MCP servers for an app
+    question: Which MCP servers have access to a particular app?
+  phrasing_ops: 11
   slug: composio-mcp-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Endpoints to help with migration from v1 to v3
   name: Composio Migration API
+  phrasing_intents:
+  - id: getMigrationGetNanoid
+    intent: Convert a legacy UUID to a NanoId
+    question: How do I turn an old UUID into a NanoId for v3?
+  phrasing_ops: 1
   slug: composio-migration-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: The Organization Management API from Composio — 5 operation(s) for organization management.
   name: Composio Organization Management API
+  phrasing_intents:
+  - id: getOrgConsumerConnectedToolkits
+    intent: List toolkits a consumer user has connected
+    question: Which toolkits has a particular user connected to their account?
+  phrasing_ops: 1
   slug: composio-organization-management-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: The Projects API from Composio — 6 operation(s) for projects.
   name: Composio Projects API
+  phrasing_intents:
+  - id: getOrgProjectConfig
+    intent: Get the organization's project settings
+    question: What 2FA and secret key masking settings does my organization have for projects?
+  - id: patchOrgProjectConfig
+    intent: Update the organization's project settings
+    question: How do I turn on 2FA for all projects in my organization?
+  - id: postOrgOwnerProjectNew
+    intent: Create a new project
+    question: How do I create a separate project for staging?
+  - id: getOrgOwnerProjectList
+    intent: List all projects in the organization
+    question: Which projects exist in my organization?
+  - id: getOrgOwnerProjectByNanoId
+    intent: Get a project's details
+    question: What are the webhook URLs and secrets for a specific project?
+  - id: deleteOrgOwnerProjectByNanoId
+    intent: Delete a project
+    question: How do I delete a project I no longer use?
+  - id: postOrgOwnerProjectByNanoIdRegenerateApiKey
+    intent: Regenerate a project's API key
+    question: How do I rotate the API key for a project?
+  - id: postOrgConsumerProjectResolve
+    intent: Get or create the consumer project
+    question: How do I find my organization's consumer project?
+  phrasing_ops: 8
   slug: composio-projects-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: (Labs) Tool router endpoints
   name: Composio Tool Router API
+  phrasing_intents:
+  - id: postLabsToolRouterSession
+    intent: Create a tool router session (legacy)
+    question: How do I create a tool router session for testing tool routing logic?
+  - id: postToolRouterSession
+    intent: Create a Tool Router session
+    question: How do I start a new session for testing agent tool routing?
+  - id: postToolRouterSessionBySessionIdExecute
+    intent: Execute a tool in a tool router session
+    question: How do I run a specific tool inside a tool router session?
+  - id: postToolRouterSessionBySessionIdExecuteMeta
+    intent: Execute a meta tool in a tool router session
+    question: How do I run a COMPOSIO_* meta tool in a session?
+  - id: getToolRouterSessionBySessionId
+    intent: Get a tool router session
+    question: What toolkit configuration does a tool router session have?
+  - id: patchToolRouterSessionBySessionId
+    intent: Update a Tool Router session
+    question: How do I change the toolkits a live Tool Router session allows?
+  - id: postToolRouterSessionBySessionIdLink
+    intent: Start an OAuth link for a toolkit
+    question: How do I connect an account to a toolkit in a session?
+  - id: postToolRouterSessionBySessionIdProxyExecute
+    intent: Proxy an API call through a session
+    question: How do I call a third-party API with credentials from a connected account?
+  phrasing_ops: 16
   slug: composio-tool-router-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Toolkit and tool management
   name: Composio Toolkits API
+  phrasing_intents:
+  - id: getToolkits
+    intent: List the latest toolkits available to my project
+    question: Which external service toolkits are available to my project right now?
+  - id: getToolkitsCategories
+    intent: List the toolkit categories
+    question: What categories are toolkits grouped into?
+  - id: getToolkitsBySlug
+    intent: Get a toolkit's details by slug
+    question: What tools and authentication does a particular toolkit provide?
+  - id: postToolkitsMulti
+    intent: Fetch several toolkits by slug
+    question: Can I fetch multiple toolkits in one request by their slugs?
+  - id: getToolkitsChangelog
+    intent: Get the last 10 toolkit version changelogs
+    question: What changed in the last 10 versions of every toolkit?
+  - id: listToolkits
+    intent: List available application toolkits
+    question: Which application toolkits can I integrate with?
+  - id: getToolkit
+    intent: Get a toolkit's details
+    question: What tools and auth does a specific application toolkit include?
+  phrasing_ops: 7
   slug: composio-toolkits-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Tool execution endpoints
   name: Composio Tools API
+  phrasing_intents:
+  - id: getTools
+    intent: List available tools
+    question: Which tools are available to connect to?
+  - id: getToolsEnum
+    intent: Get the list of tool slugs
+    question: What tool slugs can I use in the execute endpoint?
+  - id: getToolsByToolSlug
+    intent: Get a tool's details by slug
+    question: What input and output does a particular tool expect?
+  - id: postToolsExecuteByToolSlug
+    intent: Execute a tool with structured arguments
+    question: How do I call a tool with specific arguments?
+  - id: postToolsExecuteByToolSlugInput
+    intent: Generate tool arguments from natural language
+    question: Can an LLM turn a plain-language request into a tool's structured arguments?
+  - id: postToolsExecuteProxy
+    intent: Proxy an HTTP request to a third-party API
+    question: How do I call an external API using a connected account's credentials?
+  - id: listTools
+    intent: List tools (legacy endpoint)
+    question: Is there an older /tools list endpoint that filters by toolkit?
+  - id: executeTool
+    intent: Execute a tool action by ID
+    question: How do I run a tool action on behalf of a connected user?
+  phrasing_ops: 8
   slug: composio-tools-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Trigger management and execution
   name: Composio Triggers API
+  phrasing_intents:
+  - id: getCliRealtimeCredentials
+    intent: Get Pusher credentials for CLI realtime events
+    question: Where do I get the Pusher key and project ID the CLI needs for realtime trigger events?
+  - id: postCliRealtimeAuth
+    intent: Authenticate the CLI Pusher channel
+    question: How does the CLI authenticate access to its private Pusher channel?
+  - id: postTriggerInstancesBySlugUpsert
+    intent: Create or update a trigger instance
+    question: How do I create a trigger instance that listens for events from an external service?
+  - id: getTriggerInstancesActive
+    intent: List active trigger instances
+    question: Which triggers are currently active in my project?
+  - id: deleteTriggerInstancesManageByTriggerId
+    intent: Permanently delete a trigger
+    question: How do I permanently remove a trigger so it stops listening for events?
+  - id: patchTriggerInstancesManageByTriggerId
+    intent: Enable or disable a trigger
+    question: How do I temporarily pause a trigger without deleting it?
+  - id: getTriggersTypesListEnum
+    intent: List available trigger type enum values
+    question: What trigger type values can I use across the API?
+  - id: getTriggersTypesBySlug
+    intent: Get a trigger type by slug
+    question: How do I look up the details of a trigger type by its slug?
+  phrasing_ops: 11
   slug: composio-triggers-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Per-OAuth-app webhook ingress endpoints. Inbound URLs the provider posts to, plus signing secret storage and verification.
   name: Composio Webhook Endpoints API
+  phrasing_intents:
+  - id: postWebhookEndpoints
+    intent: Create a shared webhook endpoint
+    question: How do I get the webhook URL for my OAuth app?
+  - id: getWebhookEndpoints
+    intent: List webhook endpoints for a toolkit
+    question: Which webhook endpoints exist for my project?
+  - id: getWebhookEndpointsByNanoId
+    intent: Get a webhook endpoint
+    question: What URL and settings does a webhook endpoint have?
+  - id: postWebhookEndpointsByNanoId
+    intent: Replace a webhook endpoint's configuration
+    question: How do I fully replace a webhook endpoint's setup fields?
+  - id: patchWebhookEndpointsByNanoId
+    intent: Update a webhook endpoint's secrets
+    question: How do I rotate the signing secret on an existing endpoint?
+  phrasing_ops: 5
   slug: composio-webhook-endpoints-api
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Webhook delivery subscriptions. Outbound URLs Composio posts trigger events to, plus signing secret rotation and event-type filters.
   name: Composio Webhook Subscriptions API
+  phrasing_intents:
+  - id: postWebhookSubscriptions
+    intent: Subscribe a URL to webhook events
+    question: How do I start receiving webhook events for my project?
+  - id: getWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook URL is my project subscribed to?
+  - id: getWebhookSubscriptionsById
+    intent: Get a webhook subscription
+    question: What URL and events does a particular webhook subscription use?
+  - id: patchWebhookSubscriptionsById
+    intent: Update a webhook subscription
+    question: Can I change the URL a webhook subscription posts to?
+  - id: deleteWebhookSubscriptionsById
+    intent: Delete a webhook subscription
+    question: How do I stop receiving webhook events for good?
+  - id: postWebhookSubscriptionsByIdRotateSecret
+    intent: Rotate a webhook subscription's signing secret
+    question: How do I rotate the signing secret on a webhook subscription?
+  - id: getWebhookSubscriptionsEventTypes
+    intent: List webhook event types
+    question: Which event types can I subscribe to?
+  phrasing_ops: 7
   slug: composio-webhook-subscriptions-api
 arazzos:
 - description: Create an auth config for a toolkit, open a connection, and poll until it becomes active.
@@ -293,6 +599,11 @@ collections:
   name: Composio Platform Account Management x-internal API
   slug: open-composio-x-internal-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/composio/mcp/composio-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/composio-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/composio/plans/composio-plans-pricing.yml
   title: ''
@@ -594,6 +905,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.composio.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/composio/terms/composio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/composio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/composio/privacy/composio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/composio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/composio/eligibility/composio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/composio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/composio/ai-preferences/composio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/composio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/composio/data-license/composio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/composio-data-license.yml
 created: '2026-03-03'
 description: Composio is an agent execution platform that bridges AI decision-making and real-world action across 1000+ apps through just-in-time tool calls, secure delegated auth, sandboxed environments, an MCP gateway, parallel execution, and context-aware sessions. Developers get managed OAuth, a tool router for runtime tool discovery, webhook triggers, and a CLI so agents turn intent into action without custom integration work.
 examples:
@@ -736,13 +1072,13 @@ modified: '2026-06-20'
 name: Composio
 nav: Providers
 network: true
-overview: 'Composio publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth Configs API, Authentication API, CLI API, and 14 more. Tagged areas include AI Agents, Authentication, Integration, MCP, and OAuth.
+overview: 'Composio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Auth Configs API, Authentication API, CLI API, and 14 more. Tagged areas include AI Agents, Authentication, Integration, MCP, and OAuth.
 
 
   The Composio catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Composio''s developer surface includes changelog, CLI, authentication, developer portal, documentation, getting-started guide, API reference, and 59 more developer resources.'
+  Composio''s developer surface includes changelog, CLI, authentication, developer portal, documentation, getting-started guide, API reference, and 65 more developer resources.'
 plans:
 - name: Composio Plans Pricing
   plan_count: 3
@@ -750,7 +1086,7 @@ plans:
 - name: Composio Price Estimates
   plan_count: 0
   slug: composio-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Composio Rate Limits
@@ -781,26 +1117,48 @@ rules:
   slug: composio-rules
 score:
   band: strong
-  composite: 62.3
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 0.56
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.74
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 64.5
     catalog_earned_first_party: 12.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 57.6
+    contract_quality: 62.8
     developer_ergonomics: 56.0
-    discoverability: 73.2
-    operational_transparency: 44.7
+    discoverability: 75.0
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 61.5
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -816,8 +1174,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

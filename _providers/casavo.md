@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Versioned REST API behind Realisti.co, the virtual-tour and property-imaging platform Casavo operates as Casavo Virtual Tools. Casavo's own help centre documented it as the integration path for estate
@@ -105,6 +109,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/casavo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/casavo/terms/casavo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casavo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casavo/privacy/casavo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casavo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casavo/eligibility/casavo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casavo-eligibility.yml
 coverage:
   checked: '2026-08-09'
   detail: Casavo's Virtual Tools (Realisti.co) REST API is live and its v4 collection index is served anonymously, but the API reference Casavo published to integrators (editor.realisti.co/api/v4/docs/) now 404s, the whole HubSpot help centre that pointed at it 404s, every resource collection answers 401, and API use is a per-account plan entitlement (plan.can_api_use_api_key) reachable only through a login-gated Freshdesk support portal.
@@ -133,13 +152,24 @@ network: true
 overview: 'Casavo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, Marketplace, and Virtual Tours.
 
 
-  Casavo''s developer surface includes signup flow, support, engineering blog, and 11 more developer resources.'
+  Casavo''s developer surface includes signup flow, support, engineering blog, and 14 more developer resources.'
 random_paper: 13
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 23.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.96
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -147,12 +177,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -164,7 +194,7 @@ score:
     - europe
     - france-iberia
     - italy-southern-europe
-  previous_composite: 23.9
+  previous_composite: 24.0
   provenance:
     conformance: first-party
   regulatory:
@@ -172,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

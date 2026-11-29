@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The AngelList Investor Management API is a GraphQL API that enables programmatic access to the AngelList investor portal, supporting fund managers and investors in managing transactions, documents, an
@@ -240,12 +244,42 @@ common:
   title: ''
   type: Careers
   url: https://www.angellist.com/careers
+- group: commercial
+  href: https://artifacts.apis.io/angellist/terms/angellist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/angellist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/angellist/privacy/angellist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/angellist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/angellist/compliance/angellist-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/angellist-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/angellist/eligibility/angellist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/angellist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/angellist/ai-preferences/angellist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/angellist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/angellist/data-license/angellist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/angellist-data-license.yml
 created: '2026-03-24'
 description: AngelList provides an investor management GraphQL API that enables fund managers and investors to programmatically manage transactions, entities, organizations, documents, and capital flows via the AngelList investor portal. The platform supports venture capital workflows including transaction lifecycle management, document signing, data rooms, and investor onboarding.
 finops:
 - has_sources: true
   method: derived
-  name: Angellist Finops
+  name: AngelList Finops
   primary_unit: fund
   service_category: ''
   slug: angellist-finops
@@ -263,29 +297,40 @@ network: true
 overview: 'AngelList is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Documents, Fund, Investing, Job, and Startups.
 
 
-  AngelList''s developer surface includes documentation, engineering blog, support, developer portal, authentication, sandbox, pricing, and 36 more developer resources.'
+  AngelList''s developer surface includes documentation, engineering blog, support, developer portal, authentication, sandbox, pricing, and 42 more developer resources.'
 plans:
-- name: Angellist Plans Pricing
+- name: AngelList Plans Pricing
   plan_count: 2
   slug: angellist-plans-pricing
-- name: Angellist Price Estimates
+- name: AngelList Price Estimates
   plan_count: 0
   slug: angellist-price-estimates
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Angellist Rate Limits
+  name: AngelList Rate Limits
   slug: angellist-rate-limits
 scopes:
-- name: Angellist Scopes
+- name: AngelList Scopes
   scope_count: 4
   slug: angellist-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.5
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 44.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -293,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 47.5
+    operational_transparency: 14.3
+  previous_composite: 46.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -313,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -324,19 +369,19 @@ score:
 screenshot: https://apis.io/screenshots/angellist/angellist-2026-06-20T171953.png
 security:
 - kind: authentication
-  name: Angellist Authentication
+  name: AngelList Authentication
   slug: angellist-authentication
   summary_line: apiKey/openIdConnect/oauth2 · 3 schemes
 - kind: domain-security
-  name: Angellist Domain Security
+  name: AngelList Domain Security
   slug: angellist-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Angellist Vulnerability Disclosure
+  name: AngelList Vulnerability Disclosure
   slug: angellist-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Angellist Trust Center
+  name: AngelList Trust Center
   slug: angellist-trust-center
   summary_line: SOC 2 Type II
 skill_count: 1

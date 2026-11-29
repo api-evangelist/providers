@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Sutra Ai Agentic Access
+  name: SUTRA (Two AI) Agentic Access
   operation_count: 2
   slug: sutra-ai-agentic-access
   summary_line: 2 operations · 1 acting
@@ -129,7 +133,7 @@ description: SUTRA is a family of multilingual large language models from Two AI
 finops:
 - has_sources: true
   method: generated
-  name: Sutra Ai Finops
+  name: SUTRA (Two AI) Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: sutra-ai-finops
@@ -140,7 +144,7 @@ modified: '2026-10-06'
 name: SUTRA (Two AI)
 nav: Providers
 network: true
-overview: 'SUTRA (Two AI) publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Models API and Chat Completions API. Tagged areas include Artificial Intelligence, LLM, Multilingual, Inference, and Reasoning.
+overview: 'SUTRA (Two AI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Models API and Chat Completions API. Tagged areas include Artificial Intelligence, LLM, Multilingual, Inference, and Reasoning.
 
 
   The SUTRA (Two AI) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -148,13 +152,13 @@ overview: 'SUTRA (Two AI) publishes 2 API contracts indexed on the [APIs.io](htt
 
   SUTRA (Two AI)''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Sutra Ai Plans Pricing
+- name: SUTRA (Two AI) Plans Pricing
   plan_count: 3
   slug: sutra-ai-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Sutra Ai Rate Limits
+  name: SUTRA (Two AI) Rate Limits
   slug: sutra-ai-rate-limits
 rules:
 - authorship: generated
@@ -171,7 +175,24 @@ rules:
   slug: sutra-ai-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.13
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.8
@@ -181,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
-    contract_quality: 56.7
+    contract_quality: 57.9
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.8
+    operational_transparency: 11.9
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     contracts:
@@ -200,9 +221,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -210,11 +231,11 @@ score:
 screenshot: https://apis.io/screenshots/sutra-ai/sutra-ai-2026-08-17T082207.png
 security:
 - kind: authentication
-  name: Sutra Ai Authentication
+  name: SUTRA (Two AI) Authentication
   slug: sutra-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sutra Ai Domain Security
+  name: SUTRA (Two AI) Domain Security
   slug: sutra-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sutra-ai

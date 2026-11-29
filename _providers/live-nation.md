@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - baseURL: https://app.ticketmaster.eu
@@ -85,7 +89,7 @@ apis:
   description: The Health Check API from Live Nation — 1 operation(s) for health check.
   name: Live Nation Health Check API
   slug: live-nation-health-check-api
-artifact_total: 19
+artifact_total: 25
 common:
 - group: design
   href: https://artifacts.apis.io/live-nation/rules/live-nation-rules.yml
@@ -177,6 +181,24 @@ json_schemas:
 - name: GetHealthcheckResponse
   property_count: 3
   slug: live-nation-get-healthcheck-response
+- name: GetManifestsManifestidResponse
+  property_count: 1
+  slug: live-nation-get-manifests-manifestid-response
+- name: GetMfxapiV2EventsEventidIdResponse
+  property_count: 3
+  slug: live-nation-get-mfxapi-v2-events-eventid-id-response
+- name: GetMfxapiV2EventsEventidResponse
+  property_count: 3
+  slug: live-nation-get-mfxapi-v2-events-eventid-response
+- name: GetMfxapiV2V2IdResponse
+  property_count: 1
+  slug: live-nation-get-mfxapi-v2-v2-id-response
+- name: PostBookingsRequest
+  property_count: 1
+  slug: live-nation-post-bookings-request
+- name: PostBookingsResponse
+  property_count: 1
+  slug: live-nation-post-bookings-response
 - name: PostOrdersRequest
   property_count: 1
   slug: live-nation-post-orders-request
@@ -203,7 +225,7 @@ overview: 'Live Nation is listed with 9 APIs on the [APIs.io](https://apis.io/) 
 
 
   Live Nation''s developer surface includes authentication, support, getting-started guide, documentation, API reference, and 10 more developer resources.'
-random_paper: 22
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -219,20 +241,37 @@ rules:
   slug: live-nation-rules
 score:
   band: emerging
-  composite: 24.1
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.82
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 46.4
+    contract_quality: 29.3
+    developer_ergonomics: 54.8
     discoverability: 62.5
     operational_transparency: 0.0
   previous_composite: 25.8
@@ -249,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

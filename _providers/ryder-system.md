@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -58,60 +62,142 @@ apis:
 - description: The Ryder 3PA Load Tracking API provides third-party logistics load tracking functionality, enabling visibility into load status and location throughout the shipment lifecycle.
   name: Ryder 3PA Load Tracking API
   slug: 3pa-load-tracking-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/rcsc/events/v1
+  baseurl_source: contract
   description: Document upload to RyderShare
   name: Ryder System Documents API
+  phrasing_intents:
+  - id: uploadDocument
+    intent: Upload a load document to RyderShare
+    question: How do I upload a Bill of Lading to RyderShare for a load?
+  phrasing_ops: 1
   slug: ryder-system-documents-api
 - baseURL: https://developer.ryder.com/fms/apis
   baseurl_source: declared
   description: Fleet vehicle information and specifications
   name: Ryder System Fleet API
+  phrasing_intents:
+  - id: listFleetVehicles
+    intent: List fleet vehicles
+    question: Which vehicles are in my Ryder fleet?
+  - id: getVehicle
+    intent: Get a fleet vehicle's details
+    question: What are the specifications of a particular vehicle?
+  phrasing_ops: 2
   slug: ryder-system-fleet-api
 - baseURL: https://developer.ryder.com/fms/apis
   baseurl_source: declared
   description: Invoice details and payment status
   name: Ryder System Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List fleet invoices
+    question: What invoices have been issued for my fleet?
+  phrasing_ops: 1
   slug: ryder-system-invoices-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/rcsc/events/v1
+  baseurl_source: contract
   description: Load tender and event management
   name: Ryder System Load Events API
+  phrasing_intents:
+  - id: listLoads
+    intent: List load tenders assigned to me
+    question: Which load tenders has Ryder assigned to my carrier?
+  - id: getLoad
+    intent: Get details of one load tender
+    question: What are the details of a specific load tender?
+  - id: acceptLoad
+    intent: Accept a load tender
+    question: How do I accept a load tender Ryder sent me?
+  - id: declineLoad
+    intent: Decline a load tender
+    question: How do I turn down a load tender from Ryder?
+  - id: createLoadEvent
+    intent: Submit a load event update
+    question: How do I report a pickup or delivery for a load?
+  phrasing_ops: 5
   slug: ryder-system-load-events-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/tmshipment/v1
+  baseurl_source: contract
   description: Load management within shipments
   name: Ryder System Loads API
+  phrasing_intents:
+  - id: listLoads
+    intent: List loads on shipments
+    question: Which loads are on a particular shipment?
+  - id: getLoad
+    intent: Get a load
+    question: What details are on a specific load?
+  phrasing_ops: 2
   slug: ryder-system-loads-api
 - baseURL: https://developer.ryder.com/fms/apis
   baseurl_source: declared
   description: Location information and service details
   name: Ryder System Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List Ryder locations
+    question: What addresses and business hours do Ryder locations have?
+  phrasing_ops: 1
   slug: ryder-system-locations-api
 - baseURL: https://developer.ryder.com/fms/apis
   baseurl_source: declared
   description: Historical maintenance records
   name: Ryder System Service History API
+  phrasing_intents:
+  - id: getServiceHistory
+    intent: Get a vehicle's service history
+    question: What maintenance has been done on a specific vehicle?
+  phrasing_ops: 1
   slug: ryder-system-service-history-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/tmshipment/v1
+  baseurl_source: contract
   description: Shipment confirmation operations
   name: Ryder System Ship Confirmation API
+  phrasing_intents:
+  - id: confirmShipment
+    intent: Confirm a shipment was shipped
+    question: How do I tell Ryder the goods for a shipment were actually shipped?
+  phrasing_ops: 1
   slug: ryder-system-ship-confirmation-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/tmshipment/v1
+  baseurl_source: contract
   description: Shipment status and tracking
   name: Ryder System Ship Status API
+  phrasing_intents:
+  - id: getShipmentStatus
+    intent: Get a shipment's tracking status
+    question: Where is my shipment right now?
+  phrasing_ops: 1
   slug: ryder-system-ship-status-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/tmshipment/v1
+  baseurl_source: contract
   description: Shipment management operations
   name: Ryder System Shipments API
+  phrasing_intents:
+  - id: listShipments
+    intent: List shipments
+    question: What shipments are in progress right now?
+  - id: createShipment
+    intent: Create a shipment
+    question: How do I submit a new freight shipment with its origin and destination?
+  - id: getShipment
+    intent: Get a shipment
+    question: What are the details of one shipment?
+  - id: updateShipment
+    intent: Update a shipment
+    question: Can I change a shipment's requested delivery date?
+  phrasing_ops: 4
   slug: ryder-system-shipments-api
-- baseURL: https://developer.ryder.com/fms/apis
-  baseurl_source: declared
+- baseURL: https://api.ryder.com/rcsc/events/v1
+  baseurl_source: contract
   description: Vehicle and shipment location tracking
   name: Ryder System Tracking API
+  phrasing_intents:
+  - id: submitLocationUpdate
+    intent: Report a vehicle's location
+    question: How do I send a real-time location update for a load?
+  phrasing_ops: 1
   slug: ryder-system-tracking-api
 artifact_total: 48
 collections:
@@ -291,7 +377,7 @@ modified: '2026-05-19'
 name: Ryder System
 nav: Providers
 network: true
-overview: 'Ryder System publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Fleet API, Invoices API, and 10 more. Tagged areas include Fleet Management, Logistics, Supply Chain, Transportation, and Trucking.
+overview: 'Ryder System publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Documents API, Fleet API, Invoices API, and 10 more. Tagged areas include Fleet Management, Logistics, Supply Chain, Transportation, and Trucking.
 
 
   The Ryder System catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -318,7 +404,7 @@ press:
 - date: ''
   title: Ryder and Terminal Digitize Yard; Achieve 99% Accuracy ...
   url: https://www.businesswire.com/news/home/20240821139395/en/Ryder-and-Terminal-Digitize-Yard-Achieve-99-Accuracy-with-AI-Computer-Vision
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Ryder System Rate Limits
@@ -366,9 +452,26 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 35.1
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.96
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -376,13 +479,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 35.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -395,9 +504,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

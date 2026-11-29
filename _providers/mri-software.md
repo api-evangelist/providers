@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
-  name: Mri Software Agentic Access
+  name: MRI Software Agentic Access
   operation_count: 190
   slug: mri-software-agentic-access
   summary_line: 190 operations · 99 acting
@@ -286,7 +290,7 @@ apis:
   description: <p>Each visitor group is created by an employee and includes a set of their visitors who are pre-registered to attend the same events. Use the visitor group API to retrieve your visitor group list, ad
   name: MRI Software Visitor groups API
   slug: mri-software-visitor-groups-api
-artifact_total: 65
+artifact_total: 125
 common:
 - group: other
   href: https://artifacts.apis.io/mri-software/capabilities/mri-software-capability-edges.yml
@@ -469,21 +473,120 @@ common:
   title: ''
   type: FinOps
   url: finops/mri-software-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/mri-software/terms/mri-software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mri-software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mri-software/privacy/mri-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mri-software-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/mri-software/data-license/mri-software-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mri-software-data-license.yml
 created: '2026-06-13'
 description: MRI Software is a real estate technology platform serving over 45,000 clients across 170+ countries. It provides REST APIs and an open integration ecosystem for property management, investment management, lease accounting, facilities management, visitor and contractor management, and commercial real estate analytics. The MRI Information Exchange (MIX) hosts over 1,000 vetted APIs for data exchange between MRI's core platform and third-party or custom applications.
 finops:
 - has_sources: false
   method: generated
-  name: Mri Software Finops
+  name: MRI Software Finops
   primary_unit: ''
   service_category: ''
   slug: mri-software-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mri-software.png
 json_schemas:
+- name: AssetRequest
+  property_count: 12
+  slug: mri-software-asset-request
+- name: AssetResponse
+  property_count: 14
+  slug: mri-software-asset-response
+- name: AssetgroupRequest
+  property_count: 3
+  slug: mri-software-assetgroup-request
+- name: AssetgroupResponse
+  property_count: 4
+  slug: mri-software-assetgroup-response
+- name: AssetmovementRequest
+  property_count: 5
+  slug: mri-software-assetmovement-request
+- name: AssetmovementResponse
+  property_count: 11
+  slug: mri-software-assetmovement-response
+- name: AssettypeRequest
+  property_count: 3
+  slug: mri-software-assettype-request
+- name: AssettypeResponse
+  property_count: 4
+  slug: mri-software-assettype-response
+- name: AuditResponse
+  property_count: 10
+  slug: mri-software-audit-response
+- name: CertificationHolderRequest
+  property_count: 5
+  slug: mri-software-certification-holder-request
+- name: CertificationHolderResponse
+  property_count: 14
+  slug: mri-software-certification-holder-response
+- name: CertificationRequest
+  property_count: 4
+  slug: mri-software-certification-request
+- name: CertificationResponse
+  property_count: 18
+  slug: mri-software-certification-response
+- name: CertificationTypeRequest
+  property_count: 1
+  slug: mri-software-certification-type-request
+- name: CertificationTypeResponse
+  property_count: 4
+  slug: mri-software-certification-type-response
+- name: CommunityFieldResponse
+  property_count: 6
+  slug: mri-software-community-field-response
 - name: CommunityMemberMovementResponse
   property_count: 31
   slug: mri-software-community-member-movement-response
+- name: CommunityMemberRequest
+  property_count: 7
+  slug: mri-software-community-member-request
+- name: CommunityMemberResponse
+  property_count: 11
+  slug: mri-software-community-member-response
+- name: CommunityMemberUpdateRequest
+  property_count: 6
+  slug: mri-software-community-member-update-request
+- name: CommunityRequest
+  property_count: 4
+  slug: mri-software-community-request
+- name: CommunityResponse
+  property_count: 7
+  slug: mri-software-community-response
+- name: CommunityTabResponse
+  property_count: 3
+  slug: mri-software-community-tab-response
+- name: ContractorInsuranceRequest
+  property_count: 7
+  slug: mri-software-contractor-insurance-request
+- name: ContractorInsuranceResponse
+  property_count: 14
+  slug: mri-software-contractor-insurance-response
+- name: ContractorMemberRequest
+  property_count: 14
+  slug: mri-software-contractor-member-request
+- name: ContractorMemberResponse
+  property_count: 24
+  slug: mri-software-contractor-member-response
+- name: ContractorMembershipRequest
+  property_count: 4
+  slug: mri-software-contractor-membership-request
+- name: ContractorMembershipResponse
+  property_count: 9
+  slug: mri-software-contractor-membership-response
 - name: ContractorMovementRequest
   property_count: 23
   slug: mri-software-contractor-movement-request
@@ -493,12 +596,108 @@ json_schemas:
 - name: ContractorOrganisationRequest
   property_count: 13
   slug: mri-software-contractor-organisation-request
+- name: ContractorRoleResponse
+  property_count: 1
+  slug: mri-software-contractor-role-response
+- name: CustomQuestionnaireQuestionResponse
+  property_count: 23
+  slug: mri-software-custom-questionnaire-question-response
+- name: CustomQuestionnaireResponse
+  property_count: 10
+  slug: mri-software-custom-questionnaire-response
+- name: CustomQuestionnaireSubmissionAnswerResponse
+  property_count: 8
+  slug: mri-software-custom-questionnaire-submission-answer-response
+- name: CustomQuestionnaireSubmissionResponse
+  property_count: 10
+  slug: mri-software-custom-questionnaire-submission-response
+- name: CustomfieldElement
+  property_count: 12
+  slug: mri-software-customfield-element
+- name: CustomfieldTab
+  property_count: 7
+  slug: mri-software-customfield-tab
+- name: DepartmentRequest
+  property_count: 1
+  slug: mri-software-department-request
+- name: DepartmentResponse
+  property_count: 5
+  slug: mri-software-department-response
+- name: DocumentResponse
+  property_count: 6
+  slug: mri-software-document-response
+- name: InductionHolderPostRequest
+  property_count: 3
+  slug: mri-software-induction-holder-post-request
+- name: InductionHolderPutRequest
+  property_count: 3
+  slug: mri-software-induction-holder-put-request
+- name: InductionHolderResponse
+  property_count: 12
+  slug: mri-software-induction-holder-response
+- name: InductionRequest
+  property_count: 9
+  slug: mri-software-induction-request
+- name: InductionResponse
+  property_count: 15
+  slug: mri-software-induction-response
+- name: LocationRequest
+  property_count: 7
+  slug: mri-software-location-request
+- name: LocationResponse
+  property_count: 13
+  slug: mri-software-location-response
+- name: NotificationResponse
+  property_count: 14
+  slug: mri-software-notification-response
+- name: SpCategoryRequest
+  property_count: 1
+  slug: mri-software-sp-category-request
+- name: SpCategoryResponse
+  property_count: 3
+  slug: mri-software-sp-category-response
+- name: SpGroupPutRequest
+  property_count: 1
+  slug: mri-software-sp-group-put-request
+- name: SpGroupRequest
+  property_count: 2
+  slug: mri-software-sp-group-request
+- name: SpGroupResponse
+  property_count: 4
+  slug: mri-software-sp-group-response
+- name: SpInsuranceTypeResponse
+  property_count: 4
+  slug: mri-software-sp-insurance-type-response
 - name: StaffMovementResponse
   property_count: 34
   slug: mri-software-staff-movement-response
+- name: StaffRequest
+  property_count: 15
+  slug: mri-software-staff-request
+- name: StaffResponse
+  property_count: 25
+  slug: mri-software-staff-response
+- name: StaffRoleTypeResponse
+  property_count: 5
+  slug: mri-software-staff-role-type-response
 - name: VisitorEventResponse
   property_count: 41
   slug: mri-software-visitor-event-response
+- name: VisitorRegisterResponse
+  property_count: 13
+  slug: mri-software-visitor-register-response
+- name: ZoneGroupRequest
+  property_count: 2
+  slug: mri-software-zone-group-request
+- name: ZoneGroupResponse
+  property_count: 6
+  slug: mri-software-zone-group-response
+- name: ZoneRequest
+  property_count: 7
+  slug: mri-software-zone-request
+- name: ZoneResponse
+  property_count: 14
+  slug: mri-software-zone-response
 jsonld:
 - class_count: 89
   name: Mri Software Context
@@ -509,21 +708,21 @@ modified: '2026-10-20'
 name: MRI Software
 nav: Providers
 network: true
-overview: 'MRI Software publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset groups API, Asset movements API, Asset types API, and 45 more. Tagged areas include Real Estate, Property Management, Investment Management, Lease Accounting, and Facilities Management.
+overview: 'MRI Software publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Asset groups API, Asset movements API, Asset types API, and 45 more. Tagged areas include Real Estate, Property Management, Investment Management, Lease Accounting, and Facilities Management.
 
 
   The MRI Software catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MRI Software''s developer surface includes changelog, authentication, support, documentation, engineering blog, pricing, and 33 more developer resources.'
+  MRI Software''s developer surface includes changelog, authentication, support, documentation, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Mri Software Plans Pricing
+- name: MRI Software Plans Pricing
   plan_count: 5
   slug: mri-software-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Mri Software Rate Limits
+  name: MRI Software Rate Limits
   slug: mri-software-rate-limits
 rules:
 - authorship: generated
@@ -539,34 +738,51 @@ rules:
     warn: 2
   slug: mri-software-rules
 scopes:
-- name: Mri Software Scopes
+- name: MRI Software Scopes
   scope_count: 2
   slug: mri-software-scopes
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 57.4
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 56.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.33
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 63.9
-    developer_ergonomics: 37.5
-    discoverability: 58.9
-    operational_transparency: 60.5
+    contract_quality: 70.8
+    developer_ergonomics: 49.4
+    discoverability: 71.4
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.0
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -583,8 +799,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -592,11 +808,11 @@ score:
 screenshot: https://apis.io/screenshots/mri-software/mri-software-2026-06-20T185841.png
 security:
 - kind: authentication
-  name: Mri Software Authentication
+  name: MRI Software Authentication
   slug: mri-software-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Mri Software Domain Security
+  name: MRI Software Domain Security
   slug: mri-software-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

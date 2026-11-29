@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AgentSQL provides a database security gateway and autonomous query interface.
@@ -120,15 +124,26 @@ overview: 'AgentSQL is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   AgentSQL''s developer surface includes authentication, documentation, getting-started guide, and 9 more developer resources.'
-random_paper: 13
+random_paper: 25
 scopes:
-- name: Agentsql Cn Scopes
+- name: AgentSQL Scopes
   scope_count: 0
   slug: agentsql-cn-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.8
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 15.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.87
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -136,15 +151,21 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 16.0
+    developer_ergonomics: 33.3
+    discoverability: 67.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -154,8 +175,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,15 +184,15 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentsql Cn Authentication
+  name: AgentSQL Authentication
   slug: agentsql-cn-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentsql Cn Domain Security
+  name: AgentSQL Domain Security
   slug: agentsql-cn-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Agentsql Cn Vulnerability Disclosure
+  name: AgentSQL Vulnerability Disclosure
   slug: agentsql-cn-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agentsql-cn

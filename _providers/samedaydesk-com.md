@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,26 +41,29 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
-  human_in_the_loop: 2
-  name: Samedaydesk Com Agentic Access
+  human_in_the_loop: 1
+  name: samedaydesk-com Agentic Access
   operation_count: 63
   slug: samedaydesk-com-agentic-access
-  summary_line: 63 operations · 12 acting · 2 human-in-the-loop
+  summary_line: 63 operations · 12 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://agents.samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2A API from samedaydesk-com — 3 operation(s) for a2a.
   name: samedaydesk-com A2A API
   slug: samedaydesk-com-a2a-api
 - baseURL: https://agents.samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Operations API from samedaydesk-com — 13 operation(s) for agent operations.
   name: samedaydesk-com Agent Operations API
   slug: samedaydesk-com-agent-operations-api
@@ -78,6 +84,7 @@ apis:
   slug: samedaydesk-com-company-intelligence-api
 - baseURL: https://samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Correspondence API from samedaydesk-com — 1 operation(s) for correspondence.
   name: samedaydesk-com Correspondence API
   slug: samedaydesk-com-correspondence-api
@@ -88,6 +95,7 @@ apis:
   slug: samedaydesk-com-defi-api
 - baseURL: https://agents.samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Distribution API from samedaydesk-com — 4 operation(s) for distribution.
   name: samedaydesk-com Distribution API
   slug: samedaydesk-com-distribution-api
@@ -98,11 +106,13 @@ apis:
   slug: samedaydesk-com-funnel-evidence-api
 - baseURL: https://samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from samedaydesk-com — 1 operation(s) for health.
   name: samedaydesk-com Health API
   slug: samedaydesk-com-health-api
 - baseURL: https://samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Hosted Useful API from samedaydesk-com — 1 operation(s) for hosted useful.
   name: samedaydesk-com Hosted Useful API
   slug: samedaydesk-com-hosted-useful-api
@@ -113,21 +123,25 @@ apis:
   slug: samedaydesk-com-mcp-api
 - baseURL: https://samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from samedaydesk-com — 1 operation(s) for openapi.json.
   name: samedaydesk-com Openapi.json API
   slug: samedaydesk-com-openapi-json-api
 - baseURL: https://samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Public Readiness API from samedaydesk-com — 1 operation(s) for public readiness.
   name: samedaydesk-com Public Readiness API
   slug: samedaydesk-com-public-readiness-api
 - baseURL: https://agents.samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Security API from samedaydesk-com — 5 operation(s) for security.
   name: samedaydesk-com Security API
   slug: samedaydesk-com-security-api
 - baseURL: https://agents.samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Settlement Radar API from samedaydesk-com — 3 operation(s) for settlement radar.
   name: samedaydesk-com Settlement Radar API
   slug: samedaydesk-com-settlement-radar-api
@@ -143,11 +157,13 @@ apis:
   slug: samedaydesk-com-tools-api
 - baseURL: https://agents.samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Web Data API from samedaydesk-com — 6 operation(s) for web data.
   name: samedaydesk-com Web Data API
   slug: samedaydesk-com-web-data-api
 - baseURL: https://samedaydesk.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The .well Known API from samedaydesk-com — 3 operation(s) for .well known.
   name: samedaydesk-com .well Known API
   slug: samedaydesk-com-well-known-api
@@ -280,7 +296,7 @@ modified: '2026-10-30'
 name: samedaydesk-com
 nav: Providers
 network: true
-overview: 'samedaydesk-com publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Agent Operations API, Agent Readiness API, and 17 more. Tagged areas include Company, Agentic Commerce, Software-as-a-Service, Scheduling, and Analytics.
+overview: 'samedaydesk-com publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including A2A API, Agent Operations API, Agent Readiness API, and 17 more. Tagged areas include Company, Agentic Commerce, Software-as-a-Service, Scheduling, and Analytics.
 
 
   The samedaydesk-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -288,13 +304,13 @@ overview: 'samedaydesk-com publishes 20 API contracts indexed on the [APIs.io](h
 
   samedaydesk-com''s developer surface includes documentation, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Samedaydesk Com Plans Pricing
+- name: samedaydesk-com Plans Pricing
   plan_count: 0
   slug: samedaydesk-com-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Samedaydesk Com Rate Limits
+  name: samedaydesk-com Rate Limits
   slug: samedaydesk-com-rate-limits
 rules:
 - authorship: generated
@@ -310,29 +326,46 @@ rules:
     warn: 2
   slug: samedaydesk-com-rules
 scopes:
-- name: Samedaydesk Com Scopes
+- name: samedaydesk-com Scopes
   scope_count: 0
   slug: samedaydesk-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.6
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.32
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 10.7
-    discoverability: 80.0
-    operational_transparency: 10.5
-  previous_composite: 36.5
+    contract_quality: 65.9
+    developer_ergonomics: 21.4
+    discoverability: 90.0
+    operational_transparency: 9.5
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -358,11 +391,11 @@ score:
 screenshot: https://apis.io/screenshots/samedaydesk-com/samedaydesk-com-2026-11-03T142657.png
 security:
 - kind: authentication
-  name: Samedaydesk Com Authentication
+  name: samedaydesk-com Authentication
   slug: samedaydesk-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Samedaydesk Com Domain Security
+  name: samedaydesk-com Domain Security
   slug: samedaydesk-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1

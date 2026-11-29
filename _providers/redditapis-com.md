@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
-  name: Redditapis Com Agentic Access
+  name: redditapis-com Agentic Access
   operation_count: 148
   slug: redditapis-com-agentic-access
   summary_line: 148 operations · 44 acting
@@ -52,7 +56,7 @@ apis:
 - description: Redditapis provides a hosted REST API for Reddit data, supporting read, search, posting, voting, direct messages and monitoring.
   name: Redditapis API
   slug: redditapis-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: operate
   href: https://artifacts.apis.io/redditapis-com/rate-limits/redditapis-com-rate-limits.yml
@@ -171,6 +175,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.redditapis.com/terms-of-service
+- group: other
+  href: https://artifacts.apis.io/redditapis-com/privacy/redditapis-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redditapis-com-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -186,6 +195,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Redditapis.com provides a hosted, pay‑per‑call REST API for Reddit data, enabling reading, posting, voting, and direct messaging without the need for Reddit’s OAuth app review or subscription. The service offers transparent pricing starting at $0.0015 per call, free starter credits, and a simple bearer‑token authentication model. It is operated by an independent developer team, not affiliated with Reddit Inc., and aims to give developers immediate access to Reddit’s functionality for AI agents, bots, and applications.
+finops:
+- has_sources: true
+  method: derived
+  name: redditapis-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: redditapis-com-finops
+  template: true
 image: https://www.redditapis.com/og.png
 jsonld:
 - class_count: 1
@@ -203,15 +220,15 @@ overview: 'redditapis-com publishes 1 API contract indexed on the [APIs.io](http
   The redditapis-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  redditapis-com''s developer surface includes changelog, authentication, signup flow, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
+  redditapis-com''s developer surface includes changelog, authentication, signup flow, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Redditapis Com Plans Pricing
+- name: redditapis-com Plans Pricing
   plan_count: 16
   slug: redditapis-com-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 3
-  name: Redditapis Com Rate Limits
+  name: redditapis-com Rate Limits
   slug: redditapis-com-rate-limits
 rules:
 - authorship: generated
@@ -227,29 +244,52 @@ rules:
     warn: 3
   slug: redditapis-com-rules
 scopes:
-- name: Redditapis Com Scopes
+- name: redditapis-com Scopes
   scope_count: 0
   slug: redditapis-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.4
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.41
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 12.7
-    developer_ergonomics: 42.1
-    discoverability: 58.0
-    operational_transparency: 42.1
-  previous_composite: 50.1
+    contract_quality: 15.1
+    developer_ergonomics: 58.8
+    discoverability: 76.8
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -271,22 +311,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/redditapis-com/redditapis-com-2026-11-03T142101.png
 security:
 - kind: authentication
-  name: Redditapis Com Authentication
+  name: redditapis-com Authentication
   slug: redditapis-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Redditapis Com Domain Security
+  name: redditapis-com Domain Security
   slug: redditapis-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

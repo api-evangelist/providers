@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.smartex.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/smartex/terms/smartex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smartex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smartex/privacy/smartex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smartex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smartex/eligibility/smartex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smartex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/smartex/ai-preferences/smartex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/smartex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/smartex/data-license/smartex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smartex-data-license.yml
 created: '2026-07-17'
 description: Smartex is an AI and computer-vision company founded in 2018 and headquartered in Porto, Portugal that builds hardware-enabled software for the textile manufacturing industry. Its systems inspect fabric in real time on the knitting machine to detect defects at the source, cutting textile waste, CO2 emissions, water, energy and rework. The product suite spans CORE (a machine-vision inspection add-on for circular knitting machines), FACT (an all-in-one digital factory-management platform for production visibility and quality control) and LOOP (supply-chain communication and traceability). Smartex is backed by Lightspeed Venture Partners, DCVC, Tony Fadell's Build Collective, H&M Group, SOSV/HAX, Spider Capital, Momenta Ventures and Fashion for Good. It does not currently publish a public developer API, SDK, or developer portal; customer access is through the FACT platform login. This profile was surfaced from the VC-portfolio pipeline and enriched from Smartex's public web surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/smartex.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Smartex is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Textiles, Manufacturing, Computer Vision, and Artificial Intelligence.
 
 
-  Smartex''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 4
+  Smartex''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 11.5
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 15.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.48
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,11 +138,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -112,15 +152,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 11.5
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

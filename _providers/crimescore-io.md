@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Crimescore Io Agentic Access
+  name: crimescore-io Agentic Access
   operation_count: 4
   slug: crimescore-io-agentic-access
   summary_line: 4 operations
@@ -52,20 +56,39 @@ api_count: 1
 apis:
 - baseURL: https://api.crimescore.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Geocode API from crimescore-io — 1 operation(s) for geocode.
   name: crimescore-io Geocode API
+  phrasing_intents:
+  - id: geocodeAddress
+    intent: Geocode a US address for the public map
+    question: How do I center the public map on a US address?
+  phrasing_ops: 1
   slug: crimescore-io-geocode-api
 - baseURL: https://api.crimescore.io/v1
   baseurl_source: declared
   description: The Incidents API from crimescore-io — 1 operation(s) for incidents.
   name: crimescore-io Incidents API
+  phrasing_intents:
+  - id: getNearbyIncidents
+    intent: Get recent incidents near a location
+    question: What crimes happened near a given latitude and longitude in the last 24 hours?
+  phrasing_ops: 1
   slug: crimescore-io-incidents-api
 - baseURL: https://api.crimescore.io/v1
   baseurl_source: declared
   description: The Score API from crimescore-io — 2 operation(s) for score.
   name: crimescore-io Score API
+  phrasing_intents:
+  - id: getScore
+    intent: Get a safety score for a location
+    question: What is the CrimeScore for a ZIP code?
+  - id: getScoreDetails
+    intent: Get crime score component details
+    question: What drives the overall crime score for a ZIP code?
+  phrasing_ops: 2
   slug: crimescore-io-score-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: agent
   href: https://artifacts.apis.io/crimescore-io/agentic-access/crimescore-io-agentic-access.yml
@@ -201,8 +224,41 @@ common:
   title: ''
   type: SignUp
   url: https://crimescore.io/dashboard/register
+- group: commercial
+  href: https://artifacts.apis.io/crimescore-io/terms/crimescore-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crimescore-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crimescore-io/privacy/crimescore-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crimescore-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crimescore-io/eligibility/crimescore-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crimescore-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crimescore-io/ai-preferences/crimescore-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crimescore-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crimescore-io/data-license/crimescore-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crimescore-io-data-license.yml
 created: '2026-10-30'
 description: CrimeScore provides U.S. neighborhood safety data through modeled Safety Scores, component scores, recent activity context, and embeddable maps. Users can search by address, ZIP code, or city to view safety reports, download sample reports, and integrate the CrimeScore API into real‑estate, prop‑tech, and location‑aware applications. The platform offers a public map, free ZIP profile lookups, and paid API plans with higher request limits and custom contracts. Backed by OopsLab LLC, CrimeScore emphasizes transparent data sources and licensing options.
+finops:
+- has_sources: true
+  method: derived
+  name: crimescore-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: crimescore-io-finops
+  template: false
 image: https://crimescore.io/logo-512.png
 json_schemas:
 - name: NearbyIncidentsResponse
@@ -224,21 +280,21 @@ modified: '2026-10-30'
 name: crimescore-io
 nav: Providers
 network: true
-overview: 'crimescore-io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Geocode API, Incidents API, and Score API. Tagged areas include Company, Safety, Real Estate, Data, and Mapping.
+overview: 'crimescore-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Geocode API, Incidents API, and Score API. Tagged areas include Company, Safety, Real Estate, Data, and Mapping.
 
 
   The crimescore-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  crimescore-io''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  crimescore-io''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Crimescore Io Plans Pricing
+- name: crimescore-io Plans Pricing
   plan_count: 3
   slug: crimescore-io-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Crimescore Io Rate Limits
+  name: crimescore-io Rate Limits
   slug: crimescore-io-rate-limits
 rules:
 - authorship: generated
@@ -254,29 +310,46 @@ rules:
     warn: 1
   slug: crimescore-io-rules
 scopes:
-- name: Crimescore Io Scopes
+- name: crimescore-io Scopes
   scope_count: 0
   slug: crimescore-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.5
+  band: strong
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 61.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.71
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 82.8
+    artifact_dirs: 44
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 46.9
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 60.8
+    contract_quality: 76.1
+    developer_ergonomics: 68.3
+    discoverability: 73.2
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,22 +365,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/crimescore-io/crimescore-io-2026-11-03T125614.png
 security:
 - kind: authentication
-  name: Crimescore Io Authentication
+  name: crimescore-io Authentication
   slug: crimescore-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Crimescore Io Domain Security
+  name: crimescore-io Domain Security
   slug: crimescore-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

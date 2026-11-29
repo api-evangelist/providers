@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Autoza Co Uk Agentic Access
+  name: Autoza UK Agentic Access
   operation_count: 9
   slug: autoza-co-uk-agentic-access
   summary_line: 9 operations
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://autoza.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dealers API from Autoza UK — 2 operation(s) for dealers.
   name: Autoza UK Dealers API
   slug: autoza-co-uk-dealers-api
@@ -59,26 +64,31 @@ apis:
   slug: autoza-co-uk-listing-api
 - baseURL: https://autoza.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The Makes API from Autoza UK — 1 operation(s) for makes.
   name: Autoza UK Makes API
   slug: autoza-co-uk-makes-api
 - baseURL: https://autoza.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The Market API from Autoza UK — 1 operation(s) for market.
   name: Autoza UK Market API
   slug: autoza-co-uk-market-api
 - baseURL: https://autoza.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from Autoza UK — 1 operation(s) for search.
   name: Autoza UK Search API
   slug: autoza-co-uk-search-api
 - baseURL: https://autoza.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from Autoza UK — 1 operation(s) for stats.
   name: Autoza UK Stats API
   slug: autoza-co-uk-stats-api
 - baseURL: https://autoza.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The Vehicles API from Autoza UK — 2 operation(s) for vehicles.
   name: Autoza UK Vehicles API
   slug: autoza-co-uk-vehicles-api
@@ -220,6 +230,31 @@ common:
   title: ''
   type: Website
   url: https://autoza.co.uk/
+- group: commercial
+  href: https://artifacts.apis.io/autoza-co-uk/terms/autoza-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autoza-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autoza-co-uk/privacy/autoza-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autoza-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autoza-co-uk/eligibility/autoza-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autoza-co-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/autoza-co-uk/ai-preferences/autoza-co-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/autoza-co-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/autoza-co-uk/data-license/autoza-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/autoza-co-uk-data-license.yml
 created: '2026-11-02'
 description: Autoza UK is the United Kingdom’s AI‑first used‑vehicle marketplace, offering cars, vans and motorbikes from dealers across the country. The platform provides free car tools, operates without banner ads, and leverages artificial intelligence to match buyers and sellers efficiently. It serves both private buyers and professional dealers, delivering a seamless experience for browsing, pricing, and purchasing used vehicles nationwide.
 image: https://autoza.co.uk/_next/image?url=%2Flogo-header.png&w=256&q=75
@@ -244,21 +279,21 @@ modified: '2026-11-02'
 name: Autoza UK
 nav: Providers
 network: true
-overview: 'Autoza UK publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dealers API, Listing API, Makes API, and 4 more. Tagged areas include Automotive, Marketplace, Artificial Intelligence, Used Vehicles, and United Kingdom.
+overview: 'Autoza UK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Dealers API, Listing API, Makes API, and 4 more. Tagged areas include Automotive, Marketplace, Artificial Intelligence, Used Vehicles, and United Kingdom.
 
 
   The Autoza UK catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Autoza UK''s developer surface includes authentication, documentation, engineering blog, API reference, and 25 more developer resources.'
+  Autoza UK''s developer surface includes authentication, documentation, engineering blog, API reference, and 30 more developer resources.'
 plans:
-- name: Autoza Co Uk Plans Pricing
+- name: Autoza UK Plans Pricing
   plan_count: 0
   slug: autoza-co-uk-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Autoza Co Uk Rate Limits
+  name: Autoza UK Rate Limits
   slug: autoza-co-uk-rate-limits
 rules:
 - authorship: generated
@@ -274,28 +309,39 @@ rules:
     warn: 1
   slug: autoza-co-uk-rules
 scopes:
-- name: Autoza Co Uk Scopes
+- name: Autoza UK Scopes
   scope_count: 0
   slug: autoza-co-uk-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 45.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 27.9
-    discoverability: 66.7
-    operational_transparency: 10.5
+    contract_quality: 68.2
+    developer_ergonomics: 37.4
+    discoverability: 88.3
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +350,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 43.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,25 +372,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Autoza Co Uk Authentication
+  name: Autoza UK Authentication
   slug: autoza-co-uk-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Autoza Co Uk Domain Security
+  name: Autoza UK Domain Security
   slug: autoza-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Autoza Co Uk Vulnerability Disclosure
+  name: Autoza UK Vulnerability Disclosure
   slug: autoza-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

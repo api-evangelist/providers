@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.paymennt.com/mer/v2.0/
@@ -219,6 +223,26 @@ common:
   title: ''
   type: Website
   url: https://pointcheckout.com
+- group: commercial
+  href: https://artifacts.apis.io/pointcheckout/terms/pointcheckout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pointcheckout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pointcheckout/privacy/pointcheckout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pointcheckout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pointcheckout/compliance/pointcheckout-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pointcheckout-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pointcheckout/eligibility/pointcheckout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pointcheckout-eligibility.yml
 created: '2026-07-17'
 description: PointCheckout is a MENA-region payments and rewards platform, backed by 500 Global, that lets shoppers pay online with reward points and miles and lets merchants accept card and rewards payments. Its developer-facing Merchant API (powered by paymennt.com) exposes hosted web, payment-link, QR, and mobile checkouts, recurring subscriptions, merchant branches, and HMAC-signed webhooks. The API is RESTful JSON, versioned in the URI path (v2.0), secured with an API key and secret header pair, and ships with a separate test environment plus iOS/Android SDKs and e-commerce plugins for Magento 2, WooCommerce, OpenCart, and Shopify.
 image: https://docs.pointcheckout.com/img/logo.svg
@@ -227,14 +251,14 @@ modified: '2026-07-20'
 name: PointCheckout
 nav: Providers
 network: true
-overview: 'PointCheckout publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Branches API, Checkout API, Customer subscription API, and 1 more. Tagged areas include Company, Payments, Checkout, Subscription, and Rewards.
+overview: 'PointCheckout publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Branches API, Checkout API, Customer subscription API, and 1 more. Tagged areas include Company, Payments, Checkout, Subscription, and Rewards.
 
 
   The PointCheckout catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PointCheckout''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, quickstart, support, and 23 more developer resources.'
-random_paper: 16
+  PointCheckout''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, quickstart, support, and 27 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -250,9 +274,26 @@ rules:
   slug: pointcheckout-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.87
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -260,18 +301,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 55.8
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 49.9
+  previous_composite: 50.9
   provenance:
     conformance: first-party
     contracts:
@@ -286,9 +327,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -296,15 +337,15 @@ score:
 screenshot: https://apis.io/screenshots/pointcheckout/pointcheckout-2026-08-17T081313.png
 security:
 - kind: authentication
-  name: Pointcheckout Authentication
+  name: PointCheckout Authentication
   slug: pointcheckout-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Pointcheckout Domain Security
+  name: PointCheckout Domain Security
   slug: pointcheckout-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Pointcheckout Trust Center
+  name: PointCheckout Trust Center
   slug: pointcheckout-trust-center
   summary_line: PCI DSS
 skill_count: 2

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The ISNetworld API is a RESTful, bearer-token authenticated HTTP API that lets ISN subscribers download their own ISNetworld data — company profile scorecards, connected contractor lists and related c
@@ -149,6 +153,16 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.isnetworld.com/s/
+- group: other
+  href: https://artifacts.apis.io/isn/privacy/isn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/isn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/isn/compliance/isn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/isn-compliance.yml
 coverage:
   checked: '2026-10-20'
   detail: ISN runs a live production REST API at api.isnetworld.com — GET /token, /validate-token, /1.0/VendorConnections/ConnectedContractors and /1.0/CompanyProfile/Scorecard/{isnId} all answer HTTP 401 against a 404 control — but its only reference surface is the API's own /help endpoint, which is itself authentication-gated, plus a Developer Integration Guide PDF issued to subscribers; the word "API" does not appear anywhere on the public isnetworld.com site or in its 916-URL sitemap.
@@ -175,35 +189,46 @@ network: true
 overview: 'ISN is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Contractor Management, Supplier Management, Health Safety and Environment, and Risk Management.
 
 
-  ISN''s developer surface includes documentation, support, engineering blog, signup flow, and 19 more developer resources.'
+  ISN''s developer surface includes documentation, support, engineering blog, signup flow, and 21 more developer resources.'
 plans:
-- name: Isn Plans Pricing
+- name: ISN Plans Pricing
   plan_count: 0
   slug: isn-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Isn Rate Limits
+  name: ISN Rate Limits
   slug: isn-rate-limits
 score:
   band: thin
-  composite: 28.3
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 26.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 67.0
-    operational_transparency: 18.4
-  previous_composite: 29.3
+    developer_ergonomics: 28.6
+    discoverability: 67.9
+    operational_transparency: 16.7
+  previous_composite: 28.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -213,8 +238,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,19 +248,19 @@ score:
 screenshot: https://apis.io/screenshots/isn/isn-2026-09-02T145928.png
 security:
 - kind: authentication
-  name: Isn Authentication
+  name: ISN Authentication
   slug: isn-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Isn Domain Security
+  name: ISN Domain Security
   slug: isn-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Isn Vulnerability Disclosure
+  name: ISN Vulnerability Disclosure
   slug: isn-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Isn Trust Center
+  name: ISN Trust Center
   slug: isn-trust-center
   summary_line: ISO/IEC 27001:2022, ISO 9001:2015, SOC 2 (published as "SSAE-16 SOC2"), ICSS 2020:2025 Gold Certification
 slug: isn

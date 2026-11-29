@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: UCSF's Shibboleth SAML 2.0 identity provider, registered in the InCommon Federation and re-exported to eduGAIN. Signed, versioned, publicly retrievable federation metadata describing SingleSignOnServi
@@ -57,8 +61,8 @@ apis:
 - description: 'The 2026–27 UCSF course catalog, published through Leepfrog''s CourseLeaf. No public course, timetable or registrar API exists — the CourseLeaf JSON endpoints that some institutions leave open are not '
   name: UCSF Course Catalog (CourseLeaf)
   slug: course-catalog
-- baseURL: https://api.profiles.ucsf.edu/json/v2/
-  baseurl_source: declared
+- baseURL: https://solr.idl.ucsf.edu/solr/ltdl3
+  baseurl_source: contract
   description: Query the IDL document corpus by identifier or by Solr query syntax.
   name: University of California, San Francisco Documents API
   slug: ucsf-documents-api
@@ -235,23 +239,38 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucsf/terms/ucsf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ucsf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ucsf/privacy/ucsf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ucsf-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucsf/data-license/ucsf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ucsf-data-license.yml
 created: '2026-06-03'
 description: 'The University of California, San Francisco (UCSF) is a public health-sciences university and the only UC campus dedicated exclusively to graduate and health professions education, biomedical research, and patient care. Unlike most universities in this cohort, UCSF operates two genuinely institution-owned public APIs rather than renting them from a platform vendor: the UCSF Profiles JSON API, run by the UCSF Clinical and Translational Science Institute over 8,000+ researcher records, and the UCSF Industry Documents Library Solr API, run by the UCSF Library Center for Knowledge Management over 28.2 million internal industry documents produced in tobacco, drug, chemical, food, fossil fuel and opioid litigation. Both are anonymous, read-only, and documented by UCSF itself. UCSF also operates a Shibboleth identity provider registered in the InCommon Federation as urn:mace:incommon:ucsf.edu. Everything else in UCSF''s machine-readable footprint is a vendor platform running under
   a UCSF name — Dryad for research data, Ex Libris Primo for library discovery, CourseLeaf for the course catalog, and the California Digital Library''s eScholarship for OAI-PMH harvesting — and is recorded here as a tenant relationship, not as UCSF engineering. There is no central UCSF developer portal: the developer.ucsf.edu host recorded in the June 2026 profile does not resolve on any public DNS resolver and has never been archived, and UCSF''s API gateway at unified-api.ucsf.edu answers only with a Citrix challenge. UCSF publishes no OpenAPI, no changelog, and no status feed for either API it does run.'
 examples:
 - key_count: 3
-  name: Ucsf Industry Documents Search Response
+  name: University of California, San Francisco Industry Documents Search Response
   slug: ucsf-industry-documents-search-response
 - key_count: 3
-  name: Ucsf Industry Documents Single Document
+  name: University of California, San Francisco Industry Documents Single Document
   slug: ucsf-industry-documents-single-document
 - key_count: 3
-  name: Ucsf Profiles Json Api Response
+  name: University of California, San Francisco Profiles Json Api Response
   slug: ucsf-profiles-json-api-response
 finops:
 - has_sources: true
   method: generated
-  name: Ucsf Finops
+  name: University of California, San Francisco Finops
   primary_unit: ''
   service_category: Education
   slug: ucsf-finops
@@ -278,21 +297,21 @@ modified: '2026-10-06'
 name: University of California, San Francisco
 nav: Providers
 network: true
-overview: 'University of California, San Francisco publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Profiles API, and 6 more. Tagged areas include University, Higher Education, Education, United States, and California.
+overview: 'University of California, San Francisco publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Documents API, Profiles API, and 6 more. Tagged areas include University, Higher Education, Education, United States, and California.
 
 
   The University of California, San Francisco catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  University of California, San Francisco''s developer surface includes documentation, API reference, GitHub presence, support, engineering blog, code examples, authentication, and 30 more developer resources.'
+  University of California, San Francisco''s developer surface includes documentation, API reference, GitHub presence, support, engineering blog, code examples, authentication, and 33 more developer resources.'
 plans:
-- name: Ucsf Plans Pricing
+- name: University of California, San Francisco Plans Pricing
   plan_count: 2
   slug: ucsf-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Ucsf Rate Limits
+  name: University of California, San Francisco Rate Limits
   slug: ucsf-rate-limits
 rules:
 - authorship: generated
@@ -307,15 +326,26 @@ rules:
     warn: 0
   slug: ucsf-governance-rules
 scopes:
-- name: Ucsf Scopes
+- name: University of California, San Francisco Scopes
   scope_count: 0
   slug: ucsf-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.9
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 30.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
@@ -323,12 +353,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 3.8
-    contract_quality: 24.0
+    contract_quality: 26.4
     developer_ergonomics: 45.2
-    discoverability: 57.1
-    operational_transparency: 7.9
+    discoverability: 64.3
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -336,7 +366,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     contracts:
@@ -349,9 +385,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -359,11 +395,11 @@ score:
     reason: read_only
 security:
 - kind: authentication
-  name: Ucsf Authentication
+  name: University of California, San Francisco Authentication
   slug: ucsf-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ucsf Domain Security
+  name: University of California, San Francisco Domain Security
   slug: ucsf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ucsf

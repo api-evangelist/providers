@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -105,6 +109,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wonder-workshop-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/wonder-workshop/terms/wonder-workshop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wonder-workshop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wonder-workshop/privacy/wonder-workshop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wonder-workshop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wonder-workshop/eligibility/wonder-workshop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wonder-workshop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wonder-workshop/ai-preferences/wonder-workshop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wonder-workshop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wonder-workshop/data-license/wonder-workshop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wonder-workshop-data-license.yml
 created: '2026-07-17'
 description: 'Wonder Workshop (GitHub org "playi", originally Play-i) is an educational technology company that makes the Dash, Dot, and Cue programmable robots and the Make Wonder K-8 coding and robotics learning platform, used by more than 40,000 schools across 65 countries. Its developer surface is a set of official SDKs that give granular realtime control of the physical robots'' sensors and actuators over Bluetooth Low Energy: WonderPy (Python, on PyPI), @wonderworkshop/wwjs (JavaScript, on npm), and an iOS/Android robot framework shipped in the playground sample-app repository. There is no HTTP/cloud REST API, OAuth, or webhook surface; integration happens locally over BLE. Backed by GV.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wonder-workshop.png
@@ -116,13 +145,24 @@ network: true
 overview: 'Wonder Workshop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, Education, EdTech, and Robotics.
 
 
-  Wonder Workshop''s developer surface includes documentation, support, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 9
+  Wonder Workshop''s developer surface includes documentation, support, engineering blog, pricing, and 16 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 16.3
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 19.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.41
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -130,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 16.3
+    operational_transparency: 4.8
+  previous_composite: 17.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

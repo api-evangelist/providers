@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,21 +37,32 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://keepersecurity.com
   baseurl_source: spec
   description: The Bi Api API from Keeper Security — 1 operation(s) for bi api.
   name: Keeper Security Bi API
+  phrasing_intents:
+  - id: get_bi_api_v1_services_partner_create_license
+    intent: Provision a family plan license
+    question: How do I provision a family plan license for a user?
+  phrasing_ops: 1
   slug: keeper-security-bi-api-api
 - baseURL: https://keepersecurity.com
   baseurl_source: spec
   description: The Health API from Keeper Security — 1 operation(s) for health.
   name: Keeper Security Health API
+  phrasing_intents:
+  - id: get_health
+    intent: Check the service health
+    question: Is the Keeper Security service up and responding?
+  phrasing_ops: 1
   slug: keeper-security-health-api
 artifact_total: 10
 common:
@@ -206,6 +220,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/keeper-security-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/keeper-security/terms/keeper-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keeper-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keeper-security/privacy/keeper-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keeper-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keeper-security/compliance/keeper-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/keeper-security-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/keeper-security/eligibility/keeper-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keeper-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/keeper-security/ai-preferences/keeper-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/keeper-security-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/keeper-security/data-license/keeper-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keeper-security-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -244,7 +288,7 @@ overview: 'Keeper Security is listed with 2 APIs on the [APIs.io](https://apis.i
   The Keeper Security catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Keeper Security''s developer surface includes pricing, sandbox, getting-started guide, documentation, engineering blog, support, CLI, and 27 more developer resources.'
+  Keeper Security''s developer surface includes pricing, sandbox, getting-started guide, documentation, engineering blog, support, CLI, and 33 more developer resources.'
 plans:
 - name: Keeper Security Plans Pricing
   plan_count: 4
@@ -265,23 +309,34 @@ rules:
   slug: keeper-security-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 47.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.95
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 17.8
-    developer_ergonomics: 45.2
-    discoverability: 65.2
-    operational_transparency: 28.9
-  previous_composite: 44.5
+    contract_quality: 20.9
+    developer_ergonomics: 54.8
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 50.0
   provenance:
     conformance: first-party
     contracts:
@@ -301,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

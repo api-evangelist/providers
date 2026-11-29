@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to the Tanaza Cloud dashboard data set across three documented API families — Network Management, Network Monitoring, and Application — plus Push Contact Notifications webhooks. Re
@@ -107,6 +111,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tanaza-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tanaza/privacy/tanaza-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tanaza-privacy-policy.yml
 created: '2026-07-17'
 description: Tanaza is a hardware-agnostic, cloud-based Wi-Fi management platform, headquartered in Milan, Italy, that lets managed service providers, system integrators, and businesses configure, monitor, and operate Wi-Fi access points, SSIDs, and networks from a single dashboard. Alongside its cloud management platform, Tanaza operates Classic Hotspot, a guest-Wi-Fi / captive-portal product with social login, paid Wi-Fi vouchers, splash-page editing, and analytics. Tanaza exposes three API families — a Network Management API, a Network Monitoring API, and an Application API — that give developers programmatic access to the Tanaza Cloud dashboard data set (networks, access points, MAC addresses, active SSIDs, connected clients, and signal strength in dBm), plus a Push Contact Notifications webhook feature that delivers event notifications to a customer-hosted endpoint over HTTP POST.
 image: https://www.tanaza.com/wp-content/uploads/2020/03/hito-tanaza-logo.png
@@ -121,13 +130,24 @@ overview: 'Tanaza is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Tanaza catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tanaza''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 8 more developer resources.'
+  Tanaza''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 9 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 17.4
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 20.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.67
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -135,12 +155,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 10.7
     discoverability: 64.3
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -149,15 +169,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 17.4
+  previous_composite: 17.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

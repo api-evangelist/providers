@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Form-encoded REST API for phone verification and OTP: issue a session token, normalize a phone number, send a pincode over SMS or voice, and verify the user-entered code. Responses carry status plus p'
@@ -148,6 +152,26 @@ common:
   title: ''
   type: Compliance
   url: https://ringcaptcha.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/thrivecom/terms/thrivecom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thrivecom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thrivecom/eligibility/thrivecom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thrivecom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thrivecom/ai-preferences/thrivecom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thrivecom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thrivecom/data-license/thrivecom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thrivecom-data-license.yml
 created: '2026-07-17'
 description: RingCaptcha, operated by ThriveCom, is a phone-verification and two-factor authentication (2FA) platform that helps businesses confirm real users and block fraud. It delivers one-time passcodes over SMS, voice, WhatsApp and missed-call (Blink) verification, normalizes and validates phone numbers to E.164, and returns fraud, carrier and device metadata to filter fake signups, bots and spam leads. Developers integrate through a simple form-encoded REST API at api.ringcaptcha.com, authenticated with per-application api_key, secret_key and app_key credentials, plus official client SDKs for Node.js, Python, PHP, Ruby, C#, Android, iOS and WordPress. RingCaptcha was surfaced as a 500 Global portfolio company and profiled through the API Evangelist enrichment pipeline.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/thrivecom.png
@@ -159,13 +183,24 @@ network: true
 overview: 'RingCaptcha (ThriveCom) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Two-Factor Authentication, Phone Verification, One-Time Passcode, and SMS.
 
 
-  RingCaptcha (ThriveCom)''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, authentication, and 16 more developer resources.'
-random_paper: 17
+  RingCaptcha (ThriveCom)''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, authentication, and 20 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 29.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.0
+      weight: 0.15
+    base: 29.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.3
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -173,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 51.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 29.6
+    operational_transparency: 4.8
+  previous_composite: 29.3
   provenance:
     conformance: derived
     mcp: derived
@@ -192,9 +227,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,11 +238,11 @@ score:
 screenshot: https://apis.io/screenshots/thrivecom/thrivecom-2026-09-02T163635.png
 security:
 - kind: authentication
-  name: Thrivecom Authentication
+  name: RingCaptcha (ThriveCom) Authentication
   slug: thrivecom-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Thrivecom Domain Security
+  name: RingCaptcha (ThriveCom) Domain Security
   slug: thrivecom-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: thrivecom

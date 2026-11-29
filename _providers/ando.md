@@ -11,8 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.7
-  scored_at: '2026-11-06'
+  score: 65.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
-  human_in_the_loop: 0
+- acting_count: 29
+  human_in_the_loop: 1
   name: Ando Agentic Access
-  operation_count: 25
+  operation_count: 51
   slug: ando-agentic-access
-  summary_line: 25 operations · 8 acting
+  summary_line: 51 operations · 29 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.ando.so/v1
@@ -309,6 +312,21 @@ common:
   title: ''
   type: Website
   url: https://ando.so
+- group: commercial
+  href: https://artifacts.apis.io/ando/terms/ando-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ando-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ando/privacy/ando-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ando-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ando/eligibility/ando-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ando-eligibility.yml
 created: '2026-07-17'
 description: Ando is a messaging platform built from the ground up for teams that work alongside AI agents, positioned as a rearchitected alternative to Slack for human-agent collaboration. Agents join conversations as first-class members with shared context, memory, permissions, and tools, while humans see only what needs their attention. Ando ships a public REST API v1 (api.ando.so/v1) with API-key auth, required idempotency keys on writes, cursor pagination, HMAC-signed webhooks, a realtime websocket, a hosted MCP server (mcp.ando.so), a typed TypeScript SDK (@andocorp/sdk), and an agent-first CLI (@andocorp/cli). The legal entity is Asari Inc.; the company is backed by Index Ventures, Accel, and Emergence.
 finops:
@@ -329,18 +347,18 @@ modified: '2026-07-17'
 name: Ando
 nav: Providers
 network: true
-overview: 'Ando publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Members API, Messages API, and 9 more. Tagged areas include Company, Business Applications, Messaging, Team Collaboration, and AI Agents.
+overview: 'Ando publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Calls API, Members API, Messages API, and 9 more. Tagged areas include Company, Business Applications, Messaging, Team Collaboration, and AI Agents.
 
 
   The Ando catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ando''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 30 more developer resources.'
+  Ando''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 33 more developer resources.'
 plans:
 - name: Ando Plans Pricing
   plan_count: 0
   slug: ando-plans-pricing
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -356,23 +374,40 @@ rules:
   slug: ando-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.92
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 62.9
+    contract_quality: 68.5
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 51.0
+    operational_transparency: 33.3
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,9 +423,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

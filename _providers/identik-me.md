@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 139
-  human_in_the_loop: 2
-  name: Identik Me Agentic Access
-  operation_count: 208
+- acting_count: 93
+  human_in_the_loop: 1
+  name: identik-me Agentic Access
+  operation_count: 136
   slug: identik-me-agentic-access
-  summary_line: 208 operations · 139 acting · 2 human-in-the-loop
+  summary_line: 136 operations · 93 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://electronica.identik.me
@@ -134,7 +138,7 @@ apis:
   description: The Templates API from identik-me — 4 operation(s) for templates.
   name: identik-me Templates API
   slug: identik-me-templates-api
-artifact_total: 26
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/identik-me/agentic-access/identik-me-agentic-access.yml
@@ -278,8 +282,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://identik.me/privacidad/
+- group: other
+  href: https://artifacts.apis.io/identik-me/privacy/identik-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/identik-me-privacy-policy.yml
 created: '2026-10-30'
 description: identik-me provides digital signature and electronic document services, enabling individuals and businesses in Argentina to sign contracts, invoices, and official forms online. The platform offers online, electronic, remote, and electronic signature solutions, integrating with government and private systems. It aims to simplify legal compliance and streamline document workflows through a secure, cloud‑based interface.
+finops:
+- has_sources: true
+  method: derived
+  name: identik-me Finops
+  primary_unit: ''
+  service_category: ''
+  slug: identik-me-finops
+  template: true
 image: https://identik.me/favicon.ico
 layout: provider
 mcp_servers:
@@ -290,21 +307,21 @@ modified: '2026-10-30'
 name: identik-me
 nav: Providers
 network: true
-overview: 'identik-me publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Document API, Document Fields API, Document Recipients API, and 14 more. Tagged areas include Company, Digital Signature, Document Automation, and Argentina.
+overview: 'identik-me publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Document API, Document Fields API, Document Recipients API, and 14 more. Tagged areas include Company, Digital Signature, Document Automation, and Argentina.
 
 
   The identik-me catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  identik-me''s developer surface includes authentication, API reference, engineering blog, pricing, and 26 more developer resources.'
+  identik-me''s developer surface includes authentication, API reference, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Identik Me Plans Pricing
+- name: identik-me Plans Pricing
   plan_count: 2
   slug: identik-me-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Identik Me Rate Limits
+  name: identik-me Rate Limits
   slug: identik-me-rate-limits
 rules:
 - authorship: generated
@@ -320,28 +337,45 @@ rules:
     warn: 2
   slug: identik-me-rules
 scopes:
-- name: Identik Me Scopes
+- name: identik-me Scopes
   scope_count: 0
   slug: identik-me-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 48.4
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 46.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.69
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 56.8
     catalog_earned_first_party: 16.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 47.3
-    developer_ergonomics: 35.0
-    discoverability: 71.7
-    operational_transparency: 42.1
+    contract_quality: 51.5
+    developer_ergonomics: 44.5
+    discoverability: 81.7
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +389,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.9
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -371,21 +405,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 66.7
 screenshot: https://apis.io/screenshots/identik-me/identik-me-2026-11-03T133622.png
 security:
 - kind: authentication
-  name: Identik Me Authentication
+  name: identik-me Authentication
   slug: identik-me-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Identik Me Domain Security
+  name: identik-me Domain Security
   slug: identik-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

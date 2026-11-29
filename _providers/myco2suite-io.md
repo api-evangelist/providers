@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Carbon intelligence API converting transactions, activities, flights, shipments, and EU CBAM imports into verified CO₂e numbers.
@@ -135,6 +139,26 @@ common:
   title: ''
   type: Login
   url: https://app.myco2suite.io/login
+- group: commercial
+  href: https://artifacts.apis.io/myco2suite-io/terms/myco2suite-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/myco2suite-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/myco2suite-io/privacy/myco2suite-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/myco2suite-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/myco2suite-io/eligibility/myco2suite-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/myco2suite-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/myco2suite-io/data-license/myco2suite-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/myco2suite-io-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation exists but no OpenAPI, AsyncAPI, GraphQL, or other contract was found.
@@ -182,12 +206,12 @@ overview: 'myco2suite-io is listed with 2 APIs on the [APIs.io](https://apis.io/
   The myco2suite-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  myco2suite-io''s developer surface includes documentation, getting-started guide, pricing, signup flow, and 15 more developer resources.'
+  myco2suite-io''s developer surface includes documentation, getting-started guide, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Myco2Suite Io Plans Pricing
+- name: myco2suite-io Plans Pricing
   plan_count: 6
   slug: myco2suite-io-plans-pricing
-random_paper: 9
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -202,24 +226,41 @@ rules:
     warn: 1
   slug: myco2suite-io-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 33.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.49
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 12.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 10.7
-    discoverability: 44.6
+    contract_quality: 27.4
+    developer_ergonomics: 21.4
+    discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 34.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.5
   provenance:
     conformance: derived
     contracts:
@@ -233,10 +274,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -244,7 +285,7 @@ score:
 screenshot: https://apis.io/screenshots/myco2suite-io/myco2suite-io-2026-11-03T135931.png
 security:
 - kind: domain-security
-  name: Myco2Suite Io Domain Security
+  name: myco2suite-io Domain Security
   slug: myco2suite-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: myco2suite-io

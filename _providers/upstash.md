@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -62,26 +66,66 @@ apis:
   baseurl_source: declared
   description: Kafka cluster and topic management
   name: Upstash Kafka API
+  phrasing_intents:
+  - id: listKafkaClusters
+    intent: List Kafka clusters
+    question: Which Kafka clusters exist in my account?
+  phrasing_ops: 1
   slug: upstash-kafka-api
 - baseURL: https://api.upstash.com/v2
   baseurl_source: declared
   description: Redis database management
   name: Upstash Redis API
+  phrasing_intents:
+  - id: listRedisDatabases
+    intent: List Redis databases
+    question: Which Redis databases exist in my account?
+  - id: createRedisDatabase
+    intent: Create a Redis database
+    question: How do I create a new Redis database?
+  - id: getRedisDatabase
+    intent: Get a Redis database
+    question: What region and TLS settings does one Redis database have?
+  - id: deleteRedisDatabase
+    intent: Delete a Redis database
+    question: How do I delete a Redis database?
+  phrasing_ops: 4
   slug: upstash-redis-api
 - baseURL: https://api.upstash.com/v2
   baseurl_source: declared
   description: Per-database Redis command execution
   name: Upstash RedisCommand API
+  phrasing_intents:
+  - id: redisPipeline
+    intent: Run a Redis pipeline of commands
+    question: How do I send several Redis commands in one round trip?
+  - id: redisMultiExec
+    intent: Run Redis commands in an atomic transaction
+    question: How do I run Redis commands as an atomic transaction?
+  - id: redisPublish
+    intent: Publish a message to a Redis channel
+    question: How do I publish a message to a Redis pub/sub channel?
+  phrasing_ops: 3
   slug: upstash-rediscommand-api
 - baseURL: https://api.upstash.com/v2
   baseurl_source: declared
   description: Team and member management
   name: Upstash Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List my teams
+    question: Which teams do I belong to?
+  phrasing_ops: 1
   slug: upstash-teams-api
 - baseURL: https://api.upstash.com/v2
   baseurl_source: declared
   description: Vector index management
   name: Upstash Vector API
+  phrasing_intents:
+  - id: listVectorIndexes
+    intent: List vector indexes
+    question: Which vector indexes exist in my Upstash Vector database?
+  phrasing_ops: 1
   slug: upstash-vector-api
 artifact_total: 20
 collections:
@@ -173,7 +217,7 @@ modified: '2026-05-11'
 name: Upstash
 nav: Providers
 network: true
-overview: 'Upstash publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Kafka API, Redis API, RedisCommand API, and 4 more. Tagged areas include Serverless, Redis, Kafka, Messaging, and Vector Search.
+overview: 'Upstash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Kafka API, Redis API, RedisCommand API, and 4 more. Tagged areas include Serverless, Redis, Kafka, Messaging, and Vector Search.
 
 
   The Upstash catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -187,7 +231,7 @@ plans:
 - name: Upstash Price Estimates
   plan_count: 0
   slug: upstash-price-estimates
-random_paper: 8
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -203,9 +247,26 @@ rules:
   slug: upstash-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -213,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 45.8
+    contract_quality: 51.9
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 37.9
+    operational_transparency: 4.8
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -233,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

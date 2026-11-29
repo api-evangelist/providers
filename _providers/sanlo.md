@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,6 +84,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sanlo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sanlo/terms/sanlo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sanlo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sanlo/privacy/sanlo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sanlo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sanlo/eligibility/sanlo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sanlo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sanlo/ai-preferences/sanlo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sanlo-ai-preferences.yml
 created: '2026-07-17'
 description: 'Sanlo is a multi-platform payments and monetization platform built specifically for game developers and studios. Its products let studios run live ops and accept payments outside the walled gardens of the major app stores to reduce platform commission fees: Webshop Builder (a full-stack direct-to-consumer web shop), Web Checkout (accept payments on any website, web shop, or web game), and Unity Checkout (native iOS/Android in-game checkout for Unity titles via a first-party SDK and API, with one-click checkout, fully customizable UI, and creator-code support). Card and payment collection is powered by Adyen underneath. Sanlo also offers game funding to help studios finance user acquisition and growth. The company is backed by Index Ventures and other gaming-focused investors.'
 image: https://framerusercontent.com/assets/xZkZn8UGtHjCO3Xfj0sEn6hVyi0.png
@@ -91,13 +115,24 @@ network: true
 overview: 'Sanlo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Entertainment, Gaming, Payments, and Monetization.
 
 
-  Sanlo''s developer surface includes support, engineering blog, and 7 more developer resources.'
-random_paper: 13
+  Sanlo''s developer surface includes support, engineering blog, and 11 more developer resources.'
+random_paper: 21
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 13.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.78
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -105,21 +140,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.9
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

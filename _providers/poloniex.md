@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.0
-  scored_at: '2026-11-06'
+  score: 13.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: US based digital asset exchange
@@ -80,7 +84,7 @@ overview: 'Poloniex is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Poloniex''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 14
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 35
@@ -96,7 +100,18 @@ rules:
   slug: poloniex-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 16.3
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 16.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.73
   coverage:
     artifact_dirs: 8
     catalog_earned: 26.5
@@ -110,17 +125,18 @@ score:
     contract_governance: 13.6
     contract_quality: 43.8
     developer_ergonomics: 2.4
-    discoverability: 46.4
+    discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 16.3
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

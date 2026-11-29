@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API providing access to Alpen Labs data ingestion, analytics, and reporting services.
@@ -157,6 +161,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.alpen.org/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/alpen-org/terms/alpen-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alpen-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alpen-org/privacy/alpen-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alpen-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alpen-org/eligibility/alpen-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alpen-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alpen-org/ai-preferences/alpen-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alpen-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alpen-org/data-license/alpen-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alpen-org-data-license.yml
 created: '2026-10-29'
 description: Alpen Labs is a technology-driven company focused on providing advanced data analytics and AI-powered solutions for the financial services industry. Founded with the backing of Ribbit Capital, Alpen Labs leverages cutting‑edge machine learning models to help banks and fintech firms unlock insights from large datasets, improve risk assessment, and automate decision‑making processes. The company offers a suite of APIs that enable secure data ingestion, real‑time analytics, and customizable reporting, all hosted on a scalable cloud infrastructure. Alpen Labs is committed to innovation, security, and compliance, delivering enterprise‑grade solutions that empower clients to stay ahead in a rapidly evolving market.
 image: https://www.alpen.org/social-card.png
@@ -187,8 +216,8 @@ overview: 'Alpen Labs is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Alpen Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alpen Labs'' developer surface includes CLI, documentation, getting-started guide, engineering blog, and 19 more developer resources.'
-random_paper: 13
+  Alpen Labs'' developer surface includes CLI, documentation, getting-started guide, engineering blog, and 24 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -203,24 +232,35 @@ rules:
     warn: 1
   slug: alpen-org-rules
 score:
-  band: emerging
-  composite: 22.9
+  band: thin
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 31.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.6
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 20.2
-    developer_ergonomics: 19.0
-    discoverability: 58.3
-    operational_transparency: 13.2
-  previous_composite: 28.3
+    contract_quality: 22.6
+    developer_ergonomics: 31.0
+    discoverability: 68.3
+    operational_transparency: 14.3
+  previous_composite: 32.6
   provenance:
     conformance: first-party
     contracts:
@@ -234,21 +274,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/alpen-org/alpen-org-2026-11-03T120714.png
 security:
 - kind: domain-security
-  name: Alpen Org Domain Security
+  name: Alpen Labs Domain Security
   slug: alpen-org-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Alpen Org Vulnerability Disclosure
+  name: Alpen Labs Vulnerability Disclosure
   slug: alpen-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: alpen-org

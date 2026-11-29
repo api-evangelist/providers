@@ -21,48 +21,37 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 0
+- acting_count: 51
+  human_in_the_loop: 3
   name: Azure Log Analytics Agentic Access
-  operation_count: 17
+  operation_count: 91
   slug: azure-log-analytics-agentic-access
-  summary_line: 17 operations · 9 acting
-api_count: 5
+  summary_line: 91 operations · 51 acting · 3 human-in-the-loop
+api_count: 1
 apis:
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Send log data to Log Analytics workspaces
-  name: Azure Log Analytics Ingestion API
-  slug: azure-log-analytics-ingestion-api
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Execute KQL queries against Log Analytics workspaces
-  name: Azure Log Analytics Query API
-  slug: azure-log-analytics-query-api
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Manage saved KQL queries
-  name: Azure Log Analytics Saved Searches API
-  slug: azure-log-analytics-saved-searches-api
 - baseURL: https://api.loganalytics.azure.com/v1
   baseurl_source: declared
   description: Manage workspace tables
@@ -73,6 +62,81 @@ apis:
   description: Manage Log Analytics workspaces
   name: Azure Log Analytics Workspaces API
   slug: azure-log-analytics-workspaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The AvailableServiceTiers API from Azure Log Analytics — 1 operation(s) for availableservicetiers.
+  name: Azure Log Analytics Available Service Tiers API
+  slug: azure-log-analytics-availableservicetiers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Clusters API from Azure Log Analytics — 3 operation(s) for clusters.
+  name: Azure Log Analytics Clusters API
+  slug: azure-log-analytics-clusters-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DeletedWorkspaces API from Azure Log Analytics — 2 operation(s) for deletedworkspaces.
+  name: Azure Log Analytics Deleted Workspaces API
+  slug: azure-log-analytics-deletedworkspaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The IntelligencePacks API from Azure Log Analytics — 3 operation(s) for intelligencepacks.
+  name: Azure Log Analytics Intelligence Packs API
+  slug: azure-log-analytics-intelligencepacks-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LinkedServices API from Azure Log Analytics — 2 operation(s) for linkedservices.
+  name: Azure Log Analytics Linked Services API
+  slug: azure-log-analytics-linkedservices-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LinkedStorageAccounts API from Azure Log Analytics — 2 operation(s) for linkedstorageaccounts.
+  name: Azure Log Analytics Linked Storage Accounts API
+  slug: azure-log-analytics-linkedstorageaccounts-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The NetworkSecurityPerimeterConfigurations API from Azure Log Analytics — 3 operation(s) for networksecurityperimeterconfigurations.
+  name: Azure Log Analytics Network Security Perimeter Configurations API
+  slug: azure-log-analytics-networksecurityperimeterconfigurations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Log Analytics — 1 operation(s) for operations.
+  name: Azure Log Analytics Operations API
+  slug: azure-log-analytics-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The StorageInsights API from Azure Log Analytics — 2 operation(s) for storageinsights.
+  name: Azure Log Analytics Storage Insights API
+  slug: azure-log-analytics-storageinsights-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Azure Log Analytics — 6 operation(s) for subscriptions.
+  name: Azure Log Analytics Subscriptions API
+  slug: azure-log-analytics-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SummaryRules API from Azure Log Analytics — 5 operation(s) for summaryrules.
+  name: Azure Log Analytics Summary Rules API
+  slug: azure-log-analytics-summaryrules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Async Operations API from Azure Log Analytics — 1 operation(s) for async operations.
+  name: Azure Log Analytics Async Operations API
+  slug: azure-log-analytics-async-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Data Export API from Azure Log Analytics — 2 operation(s) for data export.
+  name: Azure Log Analytics Data Export API
+  slug: azure-log-analytics-data-export-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Data Sources API from Azure Log Analytics — 2 operation(s) for data sources.
+  name: Azure Log Analytics Data Sources API
+  slug: azure-log-analytics-data-sources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Saved Searches API from Azure Log Analytics — 2 operation(s) for saved searches.
+  name: Azure Log Analytics Saved Searches API
+  slug: azure-log-analytics-saved-searches-api
 arazzos:
 - description: List saved searches, inspect one, then delete it if it is uncategorized.
   name: Azure Log Analytics Audit and Clean Up a Saved Search
@@ -116,7 +180,7 @@ arazzos:
 - description: Resolve a workspace, then list its tables and its saved searches together.
   name: Azure Log Analytics Workspace Inventory Report
   slug: azure-log-analytics-workspace-inventory-report-workflow
-artifact_total: 85
+artifact_total: 127
 collections:
 - collection_type: postman
   name: Azure Log Analytics Ingestion API
@@ -143,6 +207,21 @@ collections:
   name: Azure Log Analytics Ingestion Workspaces API
   slug: open-azure-log-analytics-workspaces-api
 common:
+- group: build
+  href: https://artifacts.apis.io/azure-log-analytics/cli/azure-log-analytics-cli.yml
+  title: ''
+  type: CLI
+  url: cli/azure-log-analytics-cli.yml
+- group: design
+  href: https://artifacts.apis.io/azure-log-analytics/conventions/azure-log-analytics-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/azure-log-analytics-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/azure-log-analytics/lifecycle/azure-log-analytics-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/azure-log-analytics-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/azure-log-analytics/rate-limits/azure-log-analytics-rate-limits.yml
   title: ''
@@ -460,6 +539,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/azure-log-analytics-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/azure-log-analytics/privacy/azure-log-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azure-log-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/azure-log-analytics/compliance/azure-log-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/azure-log-analytics-compliance.yml
 created: '2024-01-01'
 description: Azure Log Analytics is a service that helps you collect and analyze data generated by resources in your cloud and on-premises environments, providing query, management, and data collection APIs for monitoring and analytics.
 examples:
@@ -530,6 +619,96 @@ integrations:
 - description: Manage Log Analytics resources programmatically through Azure Resource Manager REST APIs.
   name: Azure Resource Manager
 json_schemas:
+- name: AvailableServiceTier
+  property_count: 7
+  slug: azure-log-analytics-available-service-tier
+- name: ClusterListResult
+  property_count: 2
+  slug: azure-log-analytics-cluster-list-result
+- name: ClusterPatch
+  property_count: 4
+  slug: azure-log-analytics-cluster-patch
+- name: Cluster
+  property_count: 9
+  slug: azure-log-analytics-cluster
+- name: DataExportListResult
+  property_count: 2
+  slug: azure-log-analytics-data-export-list-result
+- name: DataExport
+  property_count: 5
+  slug: azure-log-analytics-data-export
+- name: DataSourceListResult
+  property_count: 2
+  slug: azure-log-analytics-data-source-list-result
+- name: DataSource
+  property_count: 8
+  slug: azure-log-analytics-data-source
+- name: IntelligencePack
+  property_count: 3
+  slug: azure-log-analytics-intelligence-pack
+- name: LinkedServiceListResult
+  property_count: 2
+  slug: azure-log-analytics-linked-service-list-result
+- name: LinkedService
+  property_count: 6
+  slug: azure-log-analytics-linked-service
+- name: LinkedStorageAccountsListResult
+  property_count: 2
+  slug: azure-log-analytics-linked-storage-accounts-list-result
+- name: LinkedStorageAccountsResource
+  property_count: 5
+  slug: azure-log-analytics-linked-storage-accounts-resource
+- name: LogAnalyticsQueryPackListResult
+  property_count: 2
+  slug: azure-log-analytics-log-analytics-query-pack-list-result
+- name: LogAnalyticsQueryPackQueryListResult
+  property_count: 2
+  slug: azure-log-analytics-log-analytics-query-pack-query-list-result
+- name: LogAnalyticsQueryPackQuery
+  property_count: 5
+  slug: azure-log-analytics-log-analytics-query-pack-query
+- name: LogAnalyticsQueryPackQuerySearchProperties
+  property_count: 2
+  slug: azure-log-analytics-log-analytics-query-pack-query-search-properties
+- name: LogAnalyticsQueryPack
+  property_count: 7
+  slug: azure-log-analytics-log-analytics-query-pack
+- name: NetworkSecurityPerimeterConfigurationListResult
+  property_count: 2
+  slug: azure-log-analytics-network-security-perimeter-configuration-list-result
+- name: NetworkSecurityPerimeterConfiguration
+  property_count: 5
+  slug: azure-log-analytics-network-security-perimeter-configuration
+- name: OperationListResult
+  property_count: 2
+  slug: azure-log-analytics-operation-list-result
+- name: OperationStatus
+  property_count: 6
+  slug: azure-log-analytics-operation-status
+- name: StorageInsightListResult
+  property_count: 2
+  slug: azure-log-analytics-storage-insight-list-result
+- name: StorageInsight
+  property_count: 7
+  slug: azure-log-analytics-storage-insight
+- name: SummaryLogsListResult
+  property_count: 2
+  slug: azure-log-analytics-summary-logs-list-result
+- name: SummaryLogsRetryBin
+  property_count: 1
+  slug: azure-log-analytics-summary-logs-retry-bin
+- name: SummaryLogs
+  property_count: 6
+  slug: azure-log-analytics-summary-logs
+- name: Table
+  property_count: 4
+  slug: azure-log-analytics-table
+- name: TablesListResult
+  property_count: 1
+  slug: azure-log-analytics-tables-list-result
+- name: TagsResource
+  property_count: 1
+  slug: azure-log-analytics-tags-resource
 - name: LogEntry
   property_count: 3
   slug: ingestion-api-log-entry
@@ -587,18 +766,18 @@ modified: '2026-05-19'
 name: Azure Log Analytics
 nav: Providers
 network: true
-overview: 'Azure Log Analytics is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Ingestion API, Query API, Saved Searches API, and 2 more. Tagged areas include Analytics, Microsoft Azure, Cloud, Logging, and Monitoring.
+overview: 'Azure Log Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Tables API, Workspaces API, Available Service Tiers API, and 14 more. Tagged areas include Analytics, Microsoft Azure, Cloud, Logging, and Monitoring.
 
 
   The Azure Log Analytics catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Azure Log Analytics'' developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, support, and 62 more developer resources.'
+  Azure Log Analytics'' developer surface includes CLI, engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, and 67 more developer resources.'
 plans:
 - name: Azure Log Analytics Plans Pricing
   plan_count: 2
   slug: azure-log-analytics-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 19
   name: Azure Log Analytics Rate Limits
@@ -616,16 +795,16 @@ rules:
     warn: 3
   slug: azure-log-analytics-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 117
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Azure Log Analytics API Rules
-  rule_count: 76
+  rule_count: 58
   severity_counts:
-    error: 69
+    error: 50
     hint: 0
-    info: 4
-    warn: 3
+    info: 1
+    warn: 7
   slug: azure-log-analytics-rules
 - authorship: generated
   effective_rule_count: 86
@@ -646,34 +825,62 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 67.6
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: 3.67
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.01
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 83.0
+    artifact_dirs: 40
+    catalog_earned: 80.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 32.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 30.5
-    developer_ergonomics: 79.8
-    discoverability: 78.3
-    operational_transparency: 52.6
+    contract_quality: 56.9
+    developer_ergonomics: 82.1
+    discoverability: 83.3
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 62.7
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 8
-      marker_coverage: 100.0
-      total: 8
+      derived: 10
+      marker_coverage: 22.7
+      total: 44
     mcp: first-party
   regulatory:
     applies: true
@@ -681,8 +888,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

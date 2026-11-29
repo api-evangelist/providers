@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -235,6 +239,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/allium-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/allium/terms/allium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allium/privacy/allium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allium/compliance/allium-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allium-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/allium/eligibility/allium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allium/ai-preferences/allium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allium/data-license/allium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allium-data-license.yml
 created: '2026-07-17'
 description: 'Allium is an enterprise blockchain data platform that transforms raw on-chain data from 150+ blockchains into verified, decision-grade intelligence for institutional finance. It indexes and decodes activity across 10,000+ protocols and exposes it through Realtime REST APIs (sub-second wallet balances, holdings, PnL, DeFi positions, NFTs, DEX trades and Hyperliquid data), Datastreams (Kafka/Pub-Sub/SNS/websocket event feeds), Beam custom pipelines, the Explorer/Datashares historical layer, and Allium Terminal for research. It also ships an AI layer: a hosted MCP server, packaged Agent Skills, and x402 machine-payment endpoints. Customers include Visa, Grayscale, Phantom, MetaMask, MoonPay and the Federal Reserve. Backed by Amplify Partners, Kleiner Perkins and Theory Ventures.'
 finops:
@@ -255,13 +289,13 @@ modified: '2026-10-06'
 name: Allium
 nav: Providers
 network: true
-overview: 'Allium publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Explorer API, Ping API, and Polygon API. Tagged areas include Company, Data Analytics, Blockchain, Cryptocurrency, and Web3.
+overview: 'Allium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Explorer API, Ping API, and Polygon API. Tagged areas include Company, Data Analytics, Blockchain, Cryptocurrency, and Web3.
 
 
   The Allium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Allium''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, pricing, and 27 more developer resources.'
+  Allium''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, pricing, and 33 more developer resources.'
 plans:
 - name: Allium Plans Pricing
   plan_count: 8
@@ -282,9 +316,26 @@ rules:
   slug: allium-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.27
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -297,8 +348,8 @@ score:
     contract_quality: 51.5
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 62.6
+    operational_transparency: 35.7
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -314,9 +365,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

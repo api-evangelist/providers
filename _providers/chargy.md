@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chargy Agentic Access
+  name: char.gy Agentic Access
   operation_count: 2
   slug: chargy-agentic-access
   summary_line: 2 operations
@@ -52,11 +56,13 @@ apis:
   slug: chargy-ocpi-cpo-api
 - baseURL: https://char.gy/open-ocpi
   baseurl_source: declared
+  conformant_ops: 0
   description: Reference and availability data for char.gy charge points.
   name: char.gy Locations API
   slug: chargy-locations-api
 - baseURL: https://char.gy/open-ocpi
   baseurl_source: declared
+  conformant_ops: 0
   description: Published price components for char.gy charging sessions.
   name: char.gy Tariffs API
   slug: chargy-tariffs-api
@@ -197,16 +203,31 @@ common:
   title: ''
   type: Application
   url: https://play.google.com/store/apps/details?id=com.chargy_limited.driverapp
+- group: commercial
+  href: https://artifacts.apis.io/chargy/terms/chargy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chargy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chargy/privacy/chargy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chargy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chargy/eligibility/chargy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chargy-eligibility.yml
 created: '2026-07-27'
 description: 'char.gy is a British public electric-vehicle charge point operator that specialises in on-street charging for the roughly forty percent of UK households with no off-street parking, and it is best known for putting the charger inside the lamp post. Founded by Richard Stobart out of the digital agency Unboxed, it installed its first public charger in Marlow, Buckinghamshire in 2018, is now led by CEO John Lewis from Floor 5, 55 King William St, London EC4R 9AD, and is backed with £100m by Zouk Capital through the UK Government-backed Charging Infrastructure Investment Fund. Its own about page claims over 5,000 charge points and 28.3 million kg of CO2 saved, and its live open data feed returned an x-total-count of 5,409 locations on 2026-07-27. In the UK energy value chain it sits at the very end of the wire: it is not a licensed supplier, not a network operator and not a metering agent, it operates charge points on street furniture owned by local authorities — Haringey, Southwark,
   Brent, Barnet, Harrow, Coventry, Brighton and Hove, Richmond and Wandsworth, Enfield and others — authorising drivers, metering the session and pricing it. Britain has no consumer data-portability mandate for energy equivalent to Australia''s Consumer Data Right, so nothing compels char.gy to expose an individual driver''s usage or billing data through an API, and it does not: there is no consumer API, no OAuth server, no OpenID Connect discovery document and no accredited-recipient scheme anywhere on the domain. What Britain DID mandate here is open infrastructure data. The Public Charge Point Regulations 2023 (SI 2023/1168), Part 4 regulation 10(5), require every charge point operator to make reference data and availability data available to the public free of charge, in a machine readable format, and — the crucial clause — "without any requirement to agree to terms and conditions regarding the use of that data". char.gy complies, and the compliance is real rather than claimed: it publishes
   an OCPI-shaped Locations feed and an OCPI-shaped Tariffs feed at https://char.gy/open-ocpi/locations and https://char.gy/open-ocpi/tariffs, both of which returned HTTP 200 with application/json to a completely anonymous GET on 2026-07-27, paginated with x-total-count, x-limit and RFC 5988 Link rel="next" headers, carrying real GB*CGY*E*NNNNN EVSE identifiers, IEC 62196 Type 2 connectors, per-connector tariff_ids and time-of-day restricted pence-per-kWh price components. The posture is therefore the clean split this sector keeps producing, but rotated: market and infrastructure data wide open and genuinely ungated because a regulation forbids gating it, consumer data entirely absent because no regulation asks for it, and the commercial OCPI CPO roaming interface at /ocpi/cpo/ closed behind OCPI Token authorization for partner e-mobility service providers. There is no developer portal — the entire public documentation for the open API is a single Freshdesk help-centre article.'
 examples:
 - key_count: 4
-  name: Chargy Locations Response
+  name: char.gy Locations Response
   slug: chargy-locations-response
 - key_count: 4
-  name: Chargy Tariffs Response
+  name: char.gy Tariffs Response
   slug: chargy-tariffs-response
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chargy.png
 layout: provider
@@ -214,13 +235,13 @@ modified: '2026-07-27'
 name: char.gy
 nav: Providers
 network: true
-overview: 'char.gy publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Tariffs API, and 1 more. Tagged areas include Energy, United Kingdom, EV Charging, Electricity, and Utilities.
+overview: 'char.gy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Locations API, Tariffs API, and 1 more. Tagged areas include Energy, United Kingdom, EV Charging, Electricity, and Utilities.
 
 
   The char.gy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  char.gy''s developer surface includes authentication, documentation, pricing, engineering blog, support, signup flow, and 24 more developer resources.'
+  char.gy''s developer surface includes authentication, documentation, pricing, engineering blog, support, signup flow, and 27 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -237,9 +258,20 @@ rules:
   slug: chargy-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 13.2
+      score: 30.3
+      weight: 0.15
+    base: 32.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -247,12 +279,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 16.3
+    contract_quality: 18.3
     developer_ergonomics: 30.4
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +293,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.7
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -277,9 +309,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -288,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/chargy/chargy-2026-08-07T163259.png
 security:
 - kind: authentication
-  name: Chargy Authentication
+  name: char.gy Authentication
   slug: chargy-authentication
   summary_line: none/http · 2 schemes
 - kind: domain-security
-  name: Chargy Domain Security
+  name: char.gy Domain Security
   slug: chargy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

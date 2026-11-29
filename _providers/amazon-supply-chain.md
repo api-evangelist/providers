@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 17
   human_in_the_loop: 0
   name: Amazon Supply Chain Agentic Access
-  operation_count: 24
+  operation_count: 32
   slug: amazon-supply-chain-agentic-access
-  summary_line: 24 operations · 14 acting
+  summary_line: 32 operations · 17 acting
 api_count: 8
 apis:
 - baseURL: https://scn.amazonaws.com
@@ -91,7 +95,7 @@ apis:
   description: The Supply Chain Operations API from Amazon Supply Chain — 2 operation(s) for supply chain operations.
   name: Amazon Supply Chain Supply Chain Operations API
   slug: amazon-supply-chain-operations-api
-artifact_total: 59
+artifact_total: 103
 collections:
 - collection_type: postman
   name: AWS Supply Chain Bill of Materials API
@@ -130,6 +134,105 @@ collections:
   name: AWS Supply Chain Bill of Materials Tags API
   slug: open-amazon-supply-chain-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/rules/amazon-supply-chain-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-supply-chain-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/rules/amazon-supply-chain-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-supply-chain-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/rules/amazon-supply-chain-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-supply-chain-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/json-ld/amazon-supply-chain-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-supply-chain-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/vocabulary/amazon-supply-chain-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-supply-chain-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/data-model/amazon-supply-chain-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-supply-chain-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/errors/amazon-supply-chain-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-supply-chain-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-supply-chain/conformance/amazon-supply-chain-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-supply-chain-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-supply-chain/llms/amazon-supply-chain-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-supply-chain-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-supply-chain/well-known/amazon-supply-chain-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-supply-chain-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-supply-chain/well-known/amazon-supply-chain-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-supply-chain-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-supply-chain/hosts/amazon-supply-chain-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-supply-chain-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-supply-chain/vendors/amazon-supply-chain-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-supply-chain-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-supply-chain/packages/amazon-supply-chain-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-supply-chain-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-supply-chain/packages/amazon-supply-chain-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-supply-chain-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/products/connect/decisions/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-supply-chain/plans/amazon-supply-chain-plans-pricing.yml
   title: ''
@@ -178,10 +281,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/amazon-supply-chain-authentication.yml
-- group: start
-  title: ''
-  type: Portal
-  url: https://aws.amazon.com/supply-chain/
 - group: docs
   title: ''
   type: Documentation
@@ -198,10 +297,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/industries/supply-chain/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -236,6 +331,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-supply-chain-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-supply-chain/terms/amazon-supply-chain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-supply-chain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-supply-chain/privacy/amazon-supply-chain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-supply-chain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-supply-chain/eligibility/amazon-supply-chain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-supply-chain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-supply-chain/ai-preferences/amazon-supply-chain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-supply-chain-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Supply Chain is a cloud-based application that works with your existing enterprise resource planning (ERP) and supply chain management systems to help you manage supply chain risks. It provides ML-powered insights and recommended actions to help mitigate supply chain disruptions.
 examples:
@@ -283,6 +398,27 @@ json_schemas:
 - name: BillOfMaterialsImportJob
   property_count: 5
   slug: amazon-supply-chain-bill-of-materials-import-job
+- name: CreateBillOfMaterialsImportJobRequest
+  property_count: 3
+  slug: amazon-supply-chain-create-bill-of-materials-import-job-request
+- name: CreateBillOfMaterialsImportJobResponse
+  property_count: 1
+  slug: amazon-supply-chain-create-bill-of-materials-import-job-response
+- name: CreateDataIntegrationFlowRequest
+  property_count: 6
+  slug: amazon-supply-chain-create-data-integration-flow-request
+- name: CreateDataIntegrationFlowResponse
+  property_count: 2
+  slug: amazon-supply-chain-create-data-integration-flow-response
+- name: CreateDataLakeDatasetRequest
+  property_count: 7
+  slug: amazon-supply-chain-create-data-lake-dataset-request
+- name: CreateDataLakeNamespaceRequest
+  property_count: 4
+  slug: amazon-supply-chain-create-data-lake-namespace-request
+- name: CreateInstanceRequest
+  property_count: 6
+  slug: amazon-supply-chain-create-instance-request
 - name: DataIntegrationEvent
   property_count: 6
   slug: amazon-supply-chain-data-integration-event
@@ -295,9 +431,117 @@ json_schemas:
 - name: DataLakeNamespace
   property_count: 5
   slug: amazon-supply-chain-data-lake-namespace
+- name: DeleteDataIntegrationFlowRequest
+  property_count: 2
+  slug: amazon-supply-chain-delete-data-integration-flow-request
+- name: DeleteDataLakeDatasetRequest
+  property_count: 3
+  slug: amazon-supply-chain-delete-data-lake-dataset-request
+- name: DeleteDataLakeNamespaceRequest
+  property_count: 2
+  slug: amazon-supply-chain-delete-data-lake-namespace-request
+- name: DeleteInstanceRequest
+  property_count: 1
+  slug: amazon-supply-chain-delete-instance-request
+- name: GetBillOfMaterialsImportJobRequest
+  property_count: 2
+  slug: amazon-supply-chain-get-bill-of-materials-import-job-request
+- name: GetBillOfMaterialsImportJobResponse
+  property_count: 1
+  slug: amazon-supply-chain-get-bill-of-materials-import-job-response
+- name: GetDataIntegrationEventRequest
+  property_count: 2
+  slug: amazon-supply-chain-get-data-integration-event-request
+- name: GetDataIntegrationEventResponse
+  property_count: 1
+  slug: amazon-supply-chain-get-data-integration-event-response
+- name: GetDataIntegrationFlowExecutionRequest
+  property_count: 3
+  slug: amazon-supply-chain-get-data-integration-flow-execution-request
+- name: GetDataIntegrationFlowExecutionResponse
+  property_count: 1
+  slug: amazon-supply-chain-get-data-integration-flow-execution-response
+- name: GetDataLakeDatasetRequest
+  property_count: 3
+  slug: amazon-supply-chain-get-data-lake-dataset-request
+- name: GetDataLakeNamespaceRequest
+  property_count: 2
+  slug: amazon-supply-chain-get-data-lake-namespace-request
+- name: GetInstanceRequest
+  property_count: 1
+  slug: amazon-supply-chain-get-instance-request
 - name: Instance
   property_count: 8
   slug: amazon-supply-chain-instance
+- name: ListDataIntegrationEventsRequest
+  property_count: 4
+  slug: amazon-supply-chain-list-data-integration-events-request
+- name: ListDataIntegrationEventsResponse
+  property_count: 2
+  slug: amazon-supply-chain-list-data-integration-events-response
+- name: ListDataIntegrationFlowExecutionsRequest
+  property_count: 4
+  slug: amazon-supply-chain-list-data-integration-flow-executions-request
+- name: ListDataIntegrationFlowExecutionsResponse
+  property_count: 2
+  slug: amazon-supply-chain-list-data-integration-flow-executions-response
+- name: ListDataIntegrationFlowsRequest
+  property_count: 3
+  slug: amazon-supply-chain-list-data-integration-flows-request
+- name: ListDataIntegrationFlowsResponse
+  property_count: 2
+  slug: amazon-supply-chain-list-data-integration-flows-response
+- name: ListDataLakeDatasetsRequest
+  property_count: 4
+  slug: amazon-supply-chain-list-data-lake-datasets-request
+- name: ListDataLakeNamespacesRequest
+  property_count: 3
+  slug: amazon-supply-chain-list-data-lake-namespaces-request
+- name: ListDataLakeNamespacesResponse
+  property_count: 2
+  slug: amazon-supply-chain-list-data-lake-namespaces-response
+- name: ListInstancesRequest
+  property_count: 4
+  slug: amazon-supply-chain-list-instances-request
+- name: ListInstancesResponse
+  property_count: 2
+  slug: amazon-supply-chain-list-instances-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-supply-chain-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-supply-chain-list-tags-for-resource-response
+- name: SendDataIntegrationEventRequest
+  property_count: 7
+  slug: amazon-supply-chain-send-data-integration-event-request
+- name: SendDataIntegrationEventResponse
+  property_count: 1
+  slug: amazon-supply-chain-send-data-integration-event-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-supply-chain-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-supply-chain-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-supply-chain-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-supply-chain-untag-resource-response
+- name: UpdateDataIntegrationFlowRequest
+  property_count: 5
+  slug: amazon-supply-chain-update-data-integration-flow-request
+- name: UpdateDataLakeDatasetRequest
+  property_count: 4
+  slug: amazon-supply-chain-update-data-lake-dataset-request
+- name: UpdateDataLakeNamespaceRequest
+  property_count: 3
+  slug: amazon-supply-chain-update-data-lake-namespace-request
+- name: UpdateInstanceRequest
+  property_count: 3
+  slug: amazon-supply-chain-update-instance-request
 json_structures:
 - name: Amazon Supply Chain Bill Of Materials Import Job Structure
   property_count: 5
@@ -330,15 +574,15 @@ network: true
 overview: 'Amazon Supply Chain is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Bill of Materials API, Data Integration Events API, Data Integration Flows API, and 5 more. Tagged areas include Amazon Web Services, ERP Integration, Logistics, Machine Learning, and Supply Chain.
 
 
-  The Amazon Supply Chain catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Supply Chain catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Supply Chain''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon Supply Chain''s developer surface includes pricing, getting-started guide, authentication, documentation, support, developer console, signup flow, and 40 more developer resources.'
 plans:
 - name: Amazon Supply Chain Plans Pricing
   plan_count: 3
   slug: amazon-supply-chain-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Amazon Supply Chain Rate Limits
@@ -356,6 +600,18 @@ rules:
     warn: 3
   slug: amazon-supply-chain-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Supply Chain API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-supply-chain-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -368,39 +624,58 @@ rules:
     warn: 10
   slug: amazon-supply-chain-spectral-rules
 score:
-  band: developing
-  composite: 51.5
+  band: strong
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.24
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 66.0
+    artifact_dirs: 39
+    catalog_earned: 75.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
-    contract_governance: 27.3
-    contract_quality: 67.6
-    developer_ergonomics: 44.0
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 49.2
+    access_clarity: 59.6
+    contract_governance: 31.8
+    contract_quality: 82.3
+    developer_ergonomics: 51.2
+    discoverability: 91.1
+    operational_transparency: 35.7
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

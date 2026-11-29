@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: JSON/REST API for hotels and PMS/channel-manager systems to push availability, rates and inventory (ARI), manage property, room, rate-plan and channel configuration, and exchange reservations across 5
@@ -144,6 +148,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/derbysoft-llms.txt
+- group: other
+  href: https://artifacts.apis.io/derbysoft/privacy/derbysoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/derbysoft-privacy-policy.yml
 created: '2026-07-17'
 description: 'DerbySoft is a global travel-technology company — "The Travel Commerce Accelerator" — that provides high-performance distribution connectivity, content management, and digital-marketing services to the travel industry. Founded in 2002 and operating worldwide, DerbySoft connects hotel suppliers, channel managers, OTAs, metasearch engines, and TMCs through standardized APIs: a JSON/REST Property Connector Integration API for pushing rates, availability, inventory and reservations across 500+ channels, and OTA 2016B-based Content Distributor and Content Supplier APIs for querying and writing hotel content (properties, guestrooms, rate plans, images). The platform also covers streamlined connectivity, business-travel and flight distribution, and AI-driven marketing. This profile was enriched from DerbySoft''s public developer knowledge bases.'
 image: https://www.derbysoft.com/wp-content/uploads/2026/03/DS-home-1.png
@@ -155,17 +164,28 @@ network: true
 overview: 'DerbySoft is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Travel, Hospitality, and Hotels.
 
 
-  DerbySoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 13 more developer resources.'
-random_paper: 18
+  DerbySoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 14 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Derbysoft Rate Limits
+  name: DerbySoft Rate Limits
   slug: derbysoft-rate-limits
 score:
   band: thin
-  composite: 34.7
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 31.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
@@ -173,13 +193,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 34.7
+    operational_transparency: 33.3
+  previous_composite: 33.1
   provenance:
     conformance: first-party
   regulatory:
@@ -191,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/derbysoft/derbysoft-2026-07-25T211736.png
 security:
 - kind: authentication
-  name: Derbysoft Authentication
+  name: DerbySoft Authentication
   slug: derbysoft-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Derbysoft Domain Security
+  name: DerbySoft Domain Security
   slug: derbysoft-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: derbysoft

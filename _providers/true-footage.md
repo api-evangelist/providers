@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Backend API for the TrueTracts appraiser console — the subscription platform that performs market definition, comparable selection, time and feature adjustments, heat mapping and 1004MC generation for
@@ -123,6 +127,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/true-footage-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/true-footage/terms/true-footage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/true-footage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/true-footage/privacy/true-footage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/true-footage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/true-footage/eligibility/true-footage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/true-footage-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/true-footage/data-license/true-footage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/true-footage-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: Both production API hosts answer 401 {"detail":"authorization header is expected"} on /openapi.json and /docs exactly as they do on every business path, so the FastAPI-shaped contract is served but only to a paid TrueTracts tenant token — there is no public reference, portal, or spec anywhere to read instead.
@@ -149,17 +173,28 @@ network: true
 overview: 'True Footage is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Appraisal, Valuation, and PropTech.
 
 
-  True Footage''s developer surface includes engineering blog, pricing, signup flow, YouTube channel, authentication, and 12 more developer resources.'
+  True Footage''s developer surface includes engineering blog, pricing, signup flow, YouTube channel, authentication, and 16 more developer resources.'
 plans:
 - name: True Footage Plans Pricing
   plan_count: 2
   slug: true-footage-plans-pricing
-random_paper: 10
+random_paper: 12
 score:
   band: emerging
-  composite: 23.0
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 22.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.5
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -167,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 60.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 23.0
+  previous_composite: 22.5
   provenance:
     conformance: derived
   regulatory:
@@ -181,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -54,11 +58,12 @@ api_count: 2
 apis:
 - baseURL: https://api.memories.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Serve API from Memories — 30 operation(s) for serve.
   name: Memories Serve API
   slug: memories-serve-api
-- baseURL: https://api.memories.ai
-  baseurl_source: declared
+- baseURL: https://stream.memories.ai
+  baseurl_source: contract
   description: The Stream Understanding API from Memories — 2 operation(s) for stream understanding.
   name: Memories Stream Understanding API
   slug: memories-stream-understanding-api
@@ -218,6 +223,11 @@ common:
   title: ''
   type: Website
   url: http://memories.ai
+- group: other
+  href: https://artifacts.apis.io/memories/compliance/memories-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/memories-compliance.yml
 created: '2026-07-17'
 description: 'Memories.ai (MAVI) is a video-intelligence platform that turns raw video into searchable, agent-ready understanding. It ships three products on a shared video-understanding stack: Visual Intelligence (stateless REST APIs for transcription, captioning, frame description, embeddings, social-media scraping, and real-time audio/video stream moderation via VLMs such as Gemini, Nova, and Qwen), Visual Search (an auto-indexed private and public video/image library searchable by text, image, or transcript), and Visual Agents (pre-built workflows for video search, AI video editing, and screenplay extraction). The platform authenticates with sk-mavi- API keys, bills on a unified per-endpoint credit model, and is HIPAA, SOC 2 Type 2, and GDPR compliant. It is a Seedcamp portfolio company.'
 finops:
@@ -234,13 +244,13 @@ modified: '2026-10-06'
 name: Memories
 nav: Providers
 network: true
-overview: 'Memories publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Serve API, Stream Understanding API, and Understand API. Tagged areas include Company, Video Intelligence, Video Understanding, Video Search, and Transcription.
+overview: 'Memories publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Serve API, Stream Understanding API, and Understand API. Tagged areas include Company, Video Intelligence, Video Understanding, Video Search, and Transcription.
 
 
   The Memories catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Memories'' developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 22 more developer resources.'
+  Memories'' developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 23 more developer resources.'
 plans:
 - name: Memories Plans Pricing
   plan_count: 15
@@ -248,7 +258,7 @@ plans:
 - name: Memories Price Estimates
   plan_count: 0
   slug: memories-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Memories Rate Limits
@@ -268,23 +278,46 @@ rules:
   slug: memories-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 17.9
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.55
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
-    access_clarity: 72.4
+    access_clarity: 62.8
     contract_governance: 31.8
-    contract_quality: 60.2
+    contract_quality: 61.7
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 54.5
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -306,9 +339,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

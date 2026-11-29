@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Abstractapi Phone Agentic Access
+  name: Abstract API Phone Validation Agentic Access
   operation_count: 1
   slug: abstractapi-phone-agentic-access
   summary_line: 1 operation
@@ -116,7 +120,7 @@ description: Abstract API's Phone Number Validation & Verification API validates
 finops:
 - has_sources: true
   method: generated
-  name: Abstractapi Phone Finops
+  name: Abstract API Phone Validation Finops
   primary_unit: ''
   service_category: Data Validation and Enrichment
   slug: abstractapi-phone-finops
@@ -135,13 +139,13 @@ overview: 'Abstract API Phone Validation publishes 1 API contract indexed on the
 
   Abstract API Phone Validation''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Abstractapi Phone Plans Pricing
+- name: Abstract API Phone Validation Plans Pricing
   plan_count: 3
   slug: abstractapi-phone-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Abstractapi Phone Rate Limits
+  name: Abstract API Phone Validation Rate Limits
   slug: abstractapi-phone-rate-limits
 rules:
 - authorship: generated
@@ -158,7 +162,18 @@ rules:
   slug: abstractapi-phone-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    base: 30.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.05
   coverage:
     artifact_dirs: 14
     catalog_earned: 46.5
@@ -168,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.8
+    contract_quality: 52.7
     developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.7
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 28.1
   provenance:
     agentic_access: derived
     contracts:
@@ -187,9 +202,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/abstractapi-phone/abstractapi-phone-2026-07-25T181408.png
 security:
 - kind: authentication
-  name: Abstractapi Phone Authentication
+  name: Abstract API Phone Validation Authentication
   slug: abstractapi-phone-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Abstractapi Phone Domain Security
+  name: Abstract API Phone Validation Domain Security
   slug: abstractapi-phone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: abstractapi-phone

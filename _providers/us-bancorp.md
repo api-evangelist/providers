@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Us Bancorp Agentic Access
+  name: US Bancorp Agentic Access
   operation_count: 15
   slug: us-bancorp-agentic-access
   summary_line: 15 operations · 4 acting
@@ -73,46 +77,109 @@ apis:
   baseurl_source: declared
   description: The Accounts API from US Bancorp — 1 operation(s) for accounts.
   name: US Bancorp Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List a customer's deposit accounts
+    question: Which deposit accounts does a customer have access to?
+  phrasing_ops: 1
   slug: us-bancorp-accounts-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Balances API from US Bancorp — 2 operation(s) for balances.
   name: US Bancorp Balances API
+  phrasing_intents:
+  - id: getCurrentDayBalances
+    intent: Get today's account balances
+    question: What is the available balance in my accounts today?
+  - id: getPreviousDayBalances
+    intent: Get yesterday's account balances
+    question: What were my account balances yesterday?
+  phrasing_ops: 2
   slug: us-bancorp-balances-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Credit Transfers API from US Bancorp — 2 operation(s) for credit transfers.
   name: US Bancorp Credit Transfers API
+  phrasing_intents:
+  - id: initiateRTPCreditTransfer
+    intent: Send a real-time RTP credit transfer
+    question: How do I send a real-time payment to a recipient's account?
+  - id: getRTPCreditTransferStatus
+    intent: Check a real-time credit transfer
+    question: Has my RTP credit transfer been settled?
+  phrasing_ops: 2
   slug: us-bancorp-credit-transfers-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Exception History API from US Bancorp — 1 operation(s) for exception history.
   name: US Bancorp Exception History API
+  phrasing_intents:
+  - id: getExceptionHistory
+    intent: Get Positive Pay exception history
+    question: What Positive Pay exceptions were processed for an account last month?
+  phrasing_ops: 1
   slug: us-bancorp-exception-history-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Exceptions API from US Bancorp — 2 operation(s) for exceptions.
   name: US Bancorp Exceptions API
+  phrasing_intents:
+  - id: getPositivePayExceptions
+    intent: List Positive Pay exceptions
+    question: Which checks are exceptions on my account today?
+  - id: submitExceptionDecision
+    intent: Pay or return a Positive Pay exception
+    question: How do I decide to pay a check that's an exception?
+  phrasing_ops: 2
   slug: us-bancorp-exceptions-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Push to Card Payments API from US Bancorp — 2 operation(s) for push to card payments.
   name: US Bancorp Push to Card Payments API
+  phrasing_intents:
+  - id: initiatePushToCardPayment
+    intent: Send a push-to-card payment
+    question: How do I send a customer a payout straight to their debit card?
+  - id: getPushToCardPaymentStatus
+    intent: Check a push-to-card payment
+    question: Has the push-to-card payment I sent been credited to the recipient's card?
+  phrasing_ops: 2
   slug: us-bancorp-push-to-card-payments-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Request for Payment API from US Bancorp — 2 operation(s) for request for payment.
   name: US Bancorp Request for Payment API
+  phrasing_intents:
+  - id: initiateRTPRequestForPayment
+    intent: Request a payment over RTP
+    question: How do I ask a customer to pay me over real-time payments?
+  - id: getRTPRequestForPaymentStatus
+    intent: Check an RTP request for payment status
+    question: Has the customer paid the real-time payment request?
+  phrasing_ops: 2
   slug: us-bancorp-request-for-payment-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The RTP Eligibility API from US Bancorp — 1 operation(s) for rtp eligibility.
   name: US Bancorp RTP Eligibility API
+  phrasing_intents:
+  - id: getRTPEligibility
+    intent: Check if a bank is RTP eligible
+    question: Is the bank I'm sending to part of the RTP Network?
+  phrasing_ops: 1
   slug: us-bancorp-rtp-eligibility-api
 - baseURL: https://api.usbank.com
   baseurl_source: declared
   description: The Transactions API from US Bancorp — 2 operation(s) for transactions.
   name: US Bancorp Transactions API
+  phrasing_intents:
+  - id: getCurrentDayTransactions
+    intent: Get today's transactions for an account
+    question: What transactions posted to an account today?
+  - id: getAccountTransactions
+    intent: Get an account's transactions for a date range
+    question: Can I pull an account's transaction history for a past date range?
+  phrasing_ops: 2
   slug: us-bancorp-transactions-api
 artifact_total: 46
 collections:
@@ -224,7 +291,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Us Bancorp Finops
+  name: US Bancorp Finops
   primary_unit: ''
   service_category: Banking
   slug: us-bancorp-finops
@@ -251,7 +318,7 @@ modified: '2026-05-19'
 name: US Bancorp
 nav: Providers
 network: true
-overview: 'US Bancorp publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Balances API, Credit Transfers API, and 12 more. Tagged areas include Banking, Finance, Fortune 500, Corporate Banking, and Payments.
+overview: 'US Bancorp publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Balances API, Credit Transfers API, and 12 more. Tagged areas include Banking, Finance, Fortune 500, Corporate Banking, and Payments.
 
 
   The US Bancorp catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -259,7 +326,7 @@ overview: 'US Bancorp publishes 15 API contracts indexed on the [APIs.io](https:
 
   US Bancorp''s developer surface includes authentication and 10 more developer resources.'
 plans:
-- name: Us Bancorp Plans Pricing
+- name: US Bancorp Plans Pricing
   plan_count: 1
   slug: us-bancorp-plans-pricing
 press:
@@ -278,10 +345,10 @@ press:
 - date: ''
   title: U.S. Bancorp Annual Report 2025
   url: https://s203.q4cdn.com/711684571/files/doc_financials/2025/ar/2025-Annual-Report_ADA_F.pdf
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Us Bancorp Rate Limits
+  name: US Bancorp Rate Limits
   slug: us-bancorp-rate-limits
 rules:
 - authorship: generated
@@ -308,15 +375,32 @@ rules:
     warn: 6
   slug: us-bank-rules
 scopes:
-- name: Us Bancorp Scopes
+- name: US Bancorp Scopes
   scope_count: 6
   slug: us-bancorp-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.0
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.4
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 60.5
     catalog_earned_first_party: 0.0
     catalog_gap: 54.5
@@ -324,13 +408,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 61.7
+    contract_quality: 67.2
     developer_ergonomics: 11.9
-    discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 28.0
+    discoverability: 69.6
+    operational_transparency: 9.5
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -343,9 +427,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -353,11 +437,11 @@ score:
 screenshot: https://apis.io/screenshots/us-bancorp/us-bancorp-2026-06-20T200603.png
 security:
 - kind: authentication
-  name: Us Bancorp Authentication
+  name: US Bancorp Authentication
   slug: us-bancorp-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Us Bancorp Domain Security
+  name: US Bancorp Domain Security
   slug: us-bancorp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: us-bancorp

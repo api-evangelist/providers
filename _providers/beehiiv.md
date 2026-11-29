@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -41,21 +44,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.5
-  scored_at: '2026-11-06'
+  score: 59.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
-  human_in_the_loop: 0
-  name: Beehiiv Agentic Access
-  operation_count: 77
+- acting_count: 40
+  human_in_the_loop: 1
+  name: beehiiv Agentic Access
+  operation_count: 100
   slug: beehiiv-agentic-access
-  summary_line: 77 operations · 32 acting
+  summary_line: 100 operations · 40 acting · 1 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://api.beehiiv.com/v2
-  baseurl_source: declared
+- baseURL: https://app.beehiiv.com
+  baseurl_source: contract
   description: The Authorizations API from beehiiv — 1 operation(s) for authorizations.
   name: beehiiv Authorizations API
   phrasing_intents:
@@ -64,8 +68,8 @@ apis:
     question: How do I send a beehiiv user to log in and grant my app access?
   phrasing_ops: 1
   slug: beehiiv-authorizations-api
-- baseURL: https://api.beehiiv.com/v2
-  baseurl_source: declared
+- baseURL: https://app.beehiiv.com
+  baseurl_source: contract
   description: The Tokens API from beehiiv — 4 operation(s) for tokens.
   name: beehiiv Tokens API
   phrasing_intents:
@@ -950,12 +954,42 @@ common:
   title: ''
   type: Login
   url: https://app.beehiiv.com/login
+- group: commercial
+  href: https://artifacts.apis.io/beehiiv/terms/beehiiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beehiiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beehiiv/privacy/beehiiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beehiiv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beehiiv/compliance/beehiiv-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/beehiiv-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/beehiiv/eligibility/beehiiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beehiiv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beehiiv/ai-preferences/beehiiv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beehiiv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beehiiv/data-license/beehiiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beehiiv-data-license.yml
 created: '2026-05-08'
 description: beehiiv is a newsletter publishing platform offering email publishing, subscriber management, paid subscriptions, an ad network, referrals, polls, automations, segments, webhooks, and analytics for creators and media companies. Founded in 2021 by former Morning Brew operators and headquartered in New York City.
 finops:
 - has_sources: true
   method: derived
-  name: Beehiiv Finops
+  name: beehiiv Finops
   primary_unit: publication
   service_category: ''
   slug: beehiiv-finops
@@ -985,24 +1019,24 @@ modified: '2026-08-13'
 name: beehiiv
 nav: Providers
 network: true
-overview: 'beehiiv publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations API, Tokens API, Webhooks API, and 27 more. Tagged areas include Newsletters, Creators, Email, Subscription, and Publishing.
+overview: 'beehiiv publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Authorizations API, Tokens API, Webhooks API, and 27 more. Tagged areas include Newsletters, Creators, Email, Subscription, and Publishing.
 
 
   The beehiiv catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  beehiiv''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, support, engineering blog, and 44 more developer resources.'
+  beehiiv''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, support, engineering blog, and 50 more developer resources.'
 plans:
-- name: Beehiiv Plans Pricing
+- name: beehiiv Plans Pricing
   plan_count: 4
   slug: beehiiv-plans-pricing
-- name: Beehiiv Price Estimates
+- name: beehiiv Price Estimates
   plan_count: 0
   slug: beehiiv-price-estimates
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Beehiiv Rate Limits
+  name: beehiiv Rate Limits
   slug: beehiiv-rate-limits
 rules:
 - authorship: generated
@@ -1029,15 +1063,32 @@ rules:
     warn: 4
   slug: beehiiv-jsonschema-spectral-rules
 scopes:
-- name: Beehiiv Scopes
+- name: beehiiv Scopes
   scope_count: 30
   slug: beehiiv-scopes
   summary_line: 30 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.7
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.83
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 81.5
     catalog_earned_first_party: 20.0
     catalog_gap: 33.5
@@ -1047,10 +1098,10 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 65.6
+    contract_quality: 67.4
     developer_ergonomics: 72.0
     discoverability: 80.0
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1058,7 +1109,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 73.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1074,9 +1131,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1084,15 +1141,15 @@ score:
 screenshot: https://apis.io/screenshots/beehiiv/beehiiv-2026-06-20T173135.png
 security:
 - kind: authentication
-  name: Beehiiv Authentication
+  name: beehiiv Authentication
   slug: beehiiv-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Beehiiv Domain Security
+  name: beehiiv Domain Security
   slug: beehiiv-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Beehiiv Trust Center
+  name: beehiiv Trust Center
   slug: beehiiv-trust-center
   summary_line: SOC 2 Type I
 skill_count: 1

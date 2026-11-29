@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.transload.io
@@ -293,6 +297,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/transload/privacy/transload-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/transload-privacy-policy.yml
 created: '2026-07-17'
 description: Transload (YC Spring 2026) measures freight with security cameras, turning the CCTV already installed in logistics warehouses into a 3D dimensioner for the loading dock. Its computer vision captures the true size of every pallet, couch, or tire as it moves through the warehouse — no new hardware or process changes — recovering rebilling revenue and trailer utilization for trucking companies (the company reports ~15% of shipments measure larger than declared). Founded 2026 in San Francisco by Nils Börner, Julius Scheel, and Jago Wahl-Schwentker (TU Munich). Its bearer-authenticated Pipeline Backend API is publicly described by an OpenAPI 3.0.3 served at api.transload.io/docs, covering customers, sites, cameras, scans, processing stages, AI measurement results, and customer handling-unit data.
 image: https://bookface-images.s3.amazonaws.com/small_logos/1bddf9622d95fa25a8b10500158d81f74f5df2f7.png
@@ -301,14 +310,14 @@ modified: '2026-07-21'
 name: Transload
 nav: Providers
 network: true
-overview: 'Transload publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Ai Results API, Artifacts API, and 19 more. Tagged areas include Company, Logistics, Freight, Computer Vision, and Warehouse.
+overview: 'Transload publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Admin API, Ai Results API, Artifacts API, and 19 more. Tagged areas include Company, Logistics, Freight, Computer Vision, and Warehouse.
 
 
   The Transload catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Transload''s developer surface includes authentication, support, documentation, API reference, and 12 more developer resources.'
-random_paper: 8
+  Transload''s developer surface includes authentication, support, documentation, API reference, and 13 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -324,9 +333,26 @@ rules:
   slug: transload-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 29.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.37
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -334,13 +360,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 37.5
+    contract_quality: 40.8
     developer_ergonomics: 35.1
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 32.2
+  previous_composite: 32.4
   provenance:
     conformance: derived
     contracts:
@@ -359,9 +385,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fdx Agentic Access
+  name: Financial Data Exchange (FDX) Agentic Access
   operation_count: 9
   slug: fdx-agentic-access
   summary_line: 9 operations
@@ -229,7 +233,7 @@ description: Financial Data Exchange (FDX) is a non-profit industry standards bo
 finops:
 - has_sources: false
   method: generated
-  name: Fdx Finops
+  name: Financial Data Exchange (FDX) Finops
   primary_unit: ''
   service_category: ''
   slug: fdx-finops
@@ -495,7 +499,7 @@ modified: '2026-06-13'
 name: Financial Data Exchange (FDX)
 nav: Providers
 network: true
-overview: 'Financial Data Exchange (FDX) publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information API, Account Statements API, Account Transactions API, and 9 more. Tagged areas include Financial Data, Open Banking, Open Finance, Financial Data Exchange, and Consumer-Permissioned.
+overview: 'Financial Data Exchange (FDX) publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account Information API, Account Statements API, Account Transactions API, and 9 more. Tagged areas include Financial Data, Open Banking, Open Finance, Financial Data Exchange, and Consumer-Permissioned.
 
 
   The Financial Data Exchange (FDX) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -503,13 +507,13 @@ overview: 'Financial Data Exchange (FDX) publishes 12 API contracts indexed on t
 
   Financial Data Exchange (FDX)''s developer surface includes authentication, documentation, engineering blog, YouTube channel, and 20 more developer resources.'
 plans:
-- name: Fdx Plans Pricing
+- name: Financial Data Exchange (FDX) Plans Pricing
   plan_count: 4
   slug: fdx-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 6
-  name: Fdx Rate Limits
+  name: Financial Data Exchange (FDX) Rate Limits
   slug: fdx-rate-limits
 rules:
 - authorship: generated
@@ -524,13 +528,24 @@ rules:
     warn: 3
   slug: fdx-jsonschema-spectral-rules
 scopes:
-- name: Fdx Scopes
+- name: Financial Data Exchange (FDX) Scopes
   scope_count: 3
   slug: fdx-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.9
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.4
+      score: 22.0
+      weight: 0.15
+    base: 30.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.03
   coverage:
     artifact_dirs: 21
     catalog_earned: 57.3
@@ -540,13 +555,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.2
+    contract_quality: 58.6
     developer_ergonomics: 25.0
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 30.9
+    operational_transparency: 11.9
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     contracts:
@@ -559,9 +574,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -570,11 +585,11 @@ score:
 screenshot: https://apis.io/screenshots/fdx/fdx-2026-06-20T181106.png
 security:
 - kind: authentication
-  name: Fdx Authentication
+  name: Financial Data Exchange (FDX) Authentication
   slug: fdx-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Fdx Domain Security
+  name: Financial Data Exchange (FDX) Domain Security
   slug: fdx-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fdx

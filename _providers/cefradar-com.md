@@ -10,8 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +19,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cefradar Com Agentic Access
+  name: CEF Radar Agentic Access
   operation_count: 14
   slug: cefradar-com-agentic-access
   summary_line: 14 operations
@@ -54,21 +57,25 @@ apis:
   slug: cefradar-com-account-api
 - baseURL: https://cefradar.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Dated announcements a holder may need to act on, with the date to act by.
   name: CEF Radar Events API
   slug: cefradar-com-events-api
 - baseURL: https://cefradar.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'U.S. closed-end funds: the list, one fund, its facts, holdings and announcements.'
   name: CEF Radar Funds API
   slug: cefradar-com-funds-api
 - baseURL: https://cefradar.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The large investors who file notices about owning 5% or more of a fund, and those notices.
   name: CEF Radar Investors API
   slug: cefradar-com-investors-api
 - baseURL: https://cefradar.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Search-box suggestions and 'which funds hold X'.
   name: CEF Radar Search API
   slug: cefradar-com-search-api
@@ -151,6 +158,31 @@ common:
   title: ''
   type: Website
   url: https://cefradar.com/
+- group: commercial
+  href: https://artifacts.apis.io/cefradar-com/terms/cefradar-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cefradar-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cefradar-com/privacy/cefradar-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cefradar-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cefradar-com/eligibility/cefradar-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cefradar-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cefradar-com/ai-preferences/cefradar-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cefradar-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cefradar-com/data-license/cefradar-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cefradar-com-data-license.yml
 created: '2026-11-04'
 description: CEF Radar provides plain‑words analysis of closed‑end fund activity. Users can enter a fund ticker or name to see if large investors are pushing for changes, whether the fund has announced buy‑backs, votes, or closures, and get explanations of filings. The service offers guides on tender offers, proxy votes, activist investors, return of capital, expense ratios, leverage, liquidations, mergers, and term funds, all illustrated with live SEC filing examples.
 image: https://cefradar.com/static/og/default.png?v=1789691814
@@ -168,11 +200,11 @@ modified: '2026-11-04'
 name: CEF Radar
 nav: Providers
 network: true
-overview: 'CEF Radar publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Events API, Funds API, and 2 more. Tagged areas include Closed‑end funds, SEC Filings, Investor alerts, Fund activity, and Buybacks.
+overview: 'CEF Radar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Events API, Funds API, and 2 more. Tagged areas include Closed‑end funds, SEC Filings, Investor alerts, Fund Activity, and Buybacks.
 
 
   The CEF Radar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -187,22 +219,35 @@ rules:
     warn: 2
   slug: cefradar-com-rules
 score:
-  band: emerging
-  composite: 23.0
+  band: thin
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 36.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.08
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.3
-    catalog_max: 115.0
+    catalog_gap: 52.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 65.2
     contract_governance: 22.0
-    contract_quality: 47.9
+    contract_quality: 54.1
     developer_ergonomics: 0.0
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -217,16 +262,17 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Cefradar Com Domain Security
+  name: CEF Radar Domain Security
   slug: cefradar-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cefradar-com
@@ -234,7 +280,7 @@ tags:
 - Closed‑end funds
 - SEC Filings
 - Investor alerts
-- Fund activity
+- Fund Activity
 - Buybacks
 website: https://cefradar.com/
 ---

@@ -15,40 +15,66 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
-- description: Provides market data endpoints as defined in the OpenAPI spec.
+- baseURL: https://api.finzdata.com
+  baseurl_source: declared
+  description: Point-in-time market data for US stocks, ETFs, futures, options gamma (GEX), macro series with every vintage, CFTC COT, crypto and FX.
   name: FinzData API
   slug: finzdata-api
-artifact_total: 5
+artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/finzdata-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://finzdata.com/terms
+- group: auth
+  href: https://artifacts.apis.io/finzdata-com/well-known/finzdata-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/finzdata-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/finzdata-com/security/finzdata-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/finzdata-com-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/finzdata-com/plans/finzdata-com-plans-pricing.yml
   title: ''
@@ -158,72 +184,133 @@ common:
   title: ''
   type: SignUp
   url: https://finzdata.com/signin
+- group: commercial
+  href: https://artifacts.apis.io/finzdata-com/terms/finzdata-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finzdata-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finzdata-com/privacy/finzdata-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finzdata-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finzdata-com/eligibility/finzdata-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finzdata-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/finzdata-com/ai-preferences/finzdata-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/finzdata-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/finzdata-com/data-license/finzdata-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finzdata-com-data-license.yml
 created: '2026-10-30'
-description: FinzData provides comprehensive historical market data APIs covering US stocks, options, futures, crypto, and macroeconomic series. Their platform offers point‑in‑time, survivorship‑bias‑free datasets spanning over 26 years, including delisted securities, with granular intraday bars and extensive fundamentals. Users can access data via REST endpoints or a Python client, with free tier access and paid bundles for deeper coverage.
+description: FinzData is a point‑in‑time market data API covering US equities, options and dealer gamma (GEX), futures, indices, currency futures, crypto and macro, with 26+ years of history. It offers over 16,000 US stocks since 2000, 139 futures markets, extensive fundamentals, 13F holdings, COT positioning, and macro series with every vintage. One API, a Python client (pip install finzdata) and an MCP server for AI agents provide free tier access and paid bundles for deeper coverage.
 image: https://finzdata.com/assets/brand/finzdata-og.png
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.finzdata.com.
-  name: finzdata-com MCP Server
+- description: Remote MCP server at api.finzdata.com requiring OAuth.
+  name: FinzData MCP Server
   slug: finzdata-com-mcp-yml
 modified: '2026-10-30'
-name: finzdata-com
+name: FinzData
 nav: Providers
 network: true
-overview: 'finzdata-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Historical Data, and Python.
+overview: 'FinzData publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Historical Data, and Python.
 
 
-  finzdata-com''s developer surface includes authentication, support, getting-started guide, documentation, API reference, pricing, signup flow, and 17 more developer resources.'
+  FinzData''s developer surface includes authentication, support, getting-started guide, documentation, API reference, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Finzdata Com Plans Pricing
-  plan_count: 9
+- name: FinzData Plans Pricing
+  plan_count: 3
   slug: finzdata-com-plans-pricing
-random_paper: 13
+random_paper: 17
 score:
-  band: emerging
-  composite: 25.9
+  band: developing
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.14
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 23
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 4.5
-    contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 57.5
-    operational_transparency: 7.9
-  previous_composite: 36.2
+    contract_quality: 38.0
+    developer_ergonomics: 54.2
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.1
   provenance:
     conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/finzdata-com/finzdata-com-2026-11-03T132044.png
 security:
 - kind: authentication
-  name: Finzdata Com Authentication
+  name: FinzData Authentication
   slug: finzdata-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Finzdata Com Domain Security
+  name: FinzData Domain Security
   slug: finzdata-com-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: FinzData Vulnerability Disclosure
+  slug: finzdata-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: search-datasets
+  slug: finzdata-com-search_datasets-skill
 slug: finzdata-com
 tags:
 - Finance

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Argus Research Company''s coverage and ratings surface: analyst BUY/HOLD/SELL recommendations and target prices on 500+ US equities across 60+ industries, A6 quantitative ratings on 1,100+ companies, a'
@@ -99,6 +103,26 @@ common:
   title: ''
   type: Blog
   url: https://www.argusresearch.com/
+- group: commercial
+  href: https://artifacts.apis.io/argus-investor/terms/argus-investor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/argus-investor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/argus-investor/privacy/argus-investor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/argus-investor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/argus-investor/eligibility/argus-investor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/argus-investor-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/argus-investor/data-license/argus-investor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/argus-investor-data-license.yml
 coverage:
   checked: '2026-09-14'
   detail: 'argusresearch.com is a DotNetNuke marketing site with a subscriber Login and no developer section anywhere in its navigation: /openapi.json, /llms.txt, /robots.txt and all nine named /.well-known/ paths return a branded 404, api./developer./data./docs. are DNS wildcards serving the same marketing home page, and the fourteen Our Services pages describe report, platform and licensed-distribution products (Bloomberg, Fidelity, Schwab, Interactive Brokers) without naming an API, SDK, data feed or contract of any kind.'
@@ -164,21 +188,32 @@ network: true
 overview: 'Argus Investor publishes no API. The 1 entry listed on the [APIs.io](https://apis.io/) network are product areas recorded for completeness, each marked as not an API. Tagged areas include Equity Analysis, Financial Data, Financial Services, Investment Ratings, and Stock Research.
 
 
-  Argus Investor''s developer surface includes support, engineering blog, and 9 more developer resources.'
+  Argus Investor''s developer surface includes support, engineering blog, and 13 more developer resources.'
 plans:
 - name: Argus Investor Plans Pricing
   plan_count: 0
   slug: argus-investor-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Argus Investor Rate Limits
   slug: argus-investor-rate-limits
 score:
   band: emerging
-  composite: 12.4
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.12
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -186,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 12.4
+  previous_composite: 14.1
   provenance:
     mcp: first-party
   regulatory:
@@ -200,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

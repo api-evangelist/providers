@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -92,6 +96,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/panorama-education-llms.txt
+- group: other
+  href: https://artifacts.apis.io/panorama-education/compliance/panorama-education-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/panorama-education-compliance.yml
 created: '2026-07-17'
 description: Panorama Education is a K-12 education technology company whose student success platform is used by thousands of school districts to turn student data into action across academics and behavior (MTSS/RTI), universal screening, social- emotional learning (SEL) and survey instruments, attendance, graduation planning, and family and staff engagement. The platform ingests data nightly from 24+ student information systems, learning management systems, and 100+ benchmark and state assessments using the OneRoster standard and secure file transfer. Panorama does not publish a public self-service developer API; integrations are delivered as managed B2B data synchronization. The company is SOC 2 Type 2 attested, 1EdTech Data Privacy certified, ESSA Level II/IV rated, and a Student Privacy Pledge signatory (FERPA/COPPA/PPRA/CCPA aligned).
 image: https://www.panoramaed.com/hubfs/panorama-education-district-view.png
@@ -107,13 +116,24 @@ network: true
 overview: 'Panorama Education is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, K-12, and Student Success.
 
 
-  Panorama Education''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 0
+  Panorama Education''s developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 21.4
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 18.4
+      score: 25.5
+      weight: 0.15
+    base: 18.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.44
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,13 +141,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 21.4
+  previous_composite: 19.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -144,9 +164,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

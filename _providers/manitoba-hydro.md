@@ -1,18 +1,15 @@
 ---
 access_model:
-  confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
+  confidence: high
+  label: Free · Anonymous, no registration, no documentation
+  onboarding: self-serve
+  pricing: free
   public: true
   source:
-  - authentication
-  - security
+  - documentation
+  - probes
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: human-only
   dimensions:
@@ -23,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: A hosted Esri feature service published by Manitoba Hydro's ArcGIS Online organization (org id QoeQkfdOG126FqSi, org name "Manitoba Hydro", item owner dcarpenter@hydro.mb.ca) carrying live unplanned p
@@ -161,6 +162,26 @@ common:
   title: ''
   type: Blog
   url: https://www.hydro.mb.ca/articles/
+- group: commercial
+  href: https://artifacts.apis.io/manitoba-hydro/terms/manitoba-hydro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/manitoba-hydro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/manitoba-hydro/privacy/manitoba-hydro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/manitoba-hydro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/manitoba-hydro/eligibility/manitoba-hydro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/manitoba-hydro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/manitoba-hydro/data-license/manitoba-hydro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/manitoba-hydro-data-license.yml
 created: '2026-07-27'
 description: 'Manitoba Hydro is the provincial Crown corporation that generates, transmits, and distributes electricity and distributes natural gas across Manitoba, Canada — "Manitoba''s publicly owned electricity and natural gas supplier" in its own words, serving 632,117 electric customers and 300,789 natural gas customers, and trading electricity into wholesale markets across the Midwestern U.S. and Canada. It is a vertically integrated monopoly in a province with no retail competition, no independent system operator of its own, and no consumer energy data mandate: Ontario''s Green Button regulation (O. Reg. 633/21) binds Ontario distributors only, Australia''s Consumer Data Right does not reach Canada, and the Green Button Alliance states plainly that it has "no information about Green Button deployments in Manitoba." Manitoba Hydro also has no advanced metering infrastructure — its 2006-2009 smart meter pilot was not continued — so there is no interval consumption data for a consumer
   API to serve in the first place. The API posture is therefore the inverse of a mandated utility: consumer data is entirely closed, reachable only by the customer through a login at account.hydro.mb.ca, while grid and system data is genuinely open and anonymous. Manitoba Hydro runs a public ArcGIS Online organization whose current and planned power outage layers are queryable without a key over both the Esri ArcGIS REST API and OGC WFS 2.0.0, refreshed every five minutes; an on-domain ArcGIS Server REST directory at maps.hydro.mb.ca; and a live KISTERS hydrological monitoring application whose station and time-series JSON at hydro.mb.ca is served anonymously and was observed carrying same-day readings. None of it is documented as an API. There is no developer portal, no API keys, no OpenAPI, and no terms of use for data reuse — the open surface exists as a by-product of public map publishing rather than as an API program.'
@@ -211,13 +232,24 @@ network: true
 overview: 'Manitoba Hydro is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Canada, Utilities, Electricity, and Gas.
 
 
-  Manitoba Hydro''s developer surface includes authentication, code examples, documentation, signup flow, support, engineering blog, and 17 more developer resources.'
-random_paper: 22
+  Manitoba Hydro''s developer surface includes authentication, code examples, documentation, signup flow, support, engineering blog, and 21 more developer resources.'
+random_paper: 8
 score:
   band: thin
-  composite: 31.9
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.2
+      score: 25.4
+      weight: 0.15
+    base: 32.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -225,12 +257,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 15.2
+    contract_quality: 18.1
     developer_ergonomics: 45.2
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -238,7 +270,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.9
+  previous_composite: 34.0
   provenance:
     conformance: first-party
   regulatory:
@@ -246,9 +278,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

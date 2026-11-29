@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,6 +110,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kwi-llms.txt
+- group: other
+  href: https://artifacts.apis.io/kwi/privacy/kwi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kwi-privacy-policy.yml
 created: '2026-07-17'
 description: KWI is a retail technology company founded in 1985 and headquartered in Melville, New York, that delivers a cloud-based, unified commerce platform for specialty and department retailers. The platform combines an iOS mobile point-of-sale, merchandising and inventory optimization, order management with buy-anywhere / fulfill-from-anywhere fulfillment, CRM, clienteling and loyalty, the Snapshot real-time sales analytics application, and AI product image search, all operated as a SaaS managed service with helpdesk, hardware, and payments support. KWI describes an API layer in its platform architecture used to export data to third-party systems and channels --- CRMs, ERPs, SRPs, and supply chains --- alongside packaged connectors such as Shopify Connect and a Klaviyo connector. As of this profile KWI publishes no public developer portal, API reference, machine-readable specification, or SDKs; integration is delivered through its professional-services organization under customer contract.
 image: https://www.kwi.com/wp-content/themes/retrograde/img/footer-logo2.svg
@@ -117,13 +126,24 @@ network: true
 overview: 'KWI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, Point-of-Sale, Unified Commerce, and Omnichannel.
 
 
-  KWI''s developer surface includes engineering blog, signup flow, and 14 more developer resources.'
+  KWI''s developer surface includes engineering blog, signup flow, and 15 more developer resources.'
 random_paper: 19
 score:
   band: minimal
-  composite: 8.7
+  composite: 7.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 8.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.07
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,11 +151,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -144,15 +164,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 8.7
+  previous_composite: 7.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +182,7 @@ score:
 screenshot: https://apis.io/screenshots/kwi/kwi-2026-07-25T224343.png
 security:
 - kind: domain-security
-  name: Kwi Domain Security
+  name: KWI Domain Security
   slug: kwi-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: kwi

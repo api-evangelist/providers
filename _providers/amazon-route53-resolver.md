@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 34
+- acting_count: 43
   human_in_the_loop: 0
-  name: Amazon Route53 Resolver Agentic Access
-  operation_count: 63
+  name: Amazon Route 53 Resolver Agentic Access
+  operation_count: 76
   slug: amazon-route53-resolver-agentic-access
-  summary_line: 63 operations · 34 acting
-api_count: 1
+  summary_line: 76 operations · 43 acting
+api_count: 4
 apis:
 - baseURL: https://route53resolver.amazonaws.com
   baseurl_source: declared
@@ -68,7 +72,7 @@ apis:
   description: The Route53 Resolver Outpost Resolver API from Amazon Route 53 Resolver — 5 operation(s) for route53 resolver outpost resolver.
   name: Amazon Route 53 Resolver Route53 Resolver Outpost Resolver API
   slug: amazon-route53-resolver-outpost-resolver-api
-artifact_total: 789
+artifact_total: 809
 collections:
 - collection_type: postman
   name: 'Amazon Route 53 Resolver #X Amz Target=Route53Resolver.AssociateFirewallRuleGroup #X Amz Target=Route53Resolver.AssociateFirewallRuleGroup #X Amz Target=Route53Resolver.AssociateFirewallRuleGroup API'
@@ -452,6 +456,106 @@ collections:
   name: Amazon Route 53 Resolver
   slug: open-amazon-route53-resolver
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/rules/amazon-route53-resolver-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-route53-resolver-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/rules/amazon-route53-resolver-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-route53-resolver-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/rules/amazon-route53-resolver-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-route53-resolver-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/json-ld/amazon-route53-resolver-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-route53-resolver-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/vocabulary/amazon-route53-resolver-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-route53-resolver-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/data-model/amazon-route53-resolver-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-route53-resolver-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-route53-resolver/cli/amazon-route53-resolver-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-route53-resolver-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/conventions/amazon-route53-resolver-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-route53-resolver-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/conventions/amazon-route53-resolver-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-route53-resolver-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/errors/amazon-route53-resolver-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-route53-resolver-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-route53-resolver/conformance/amazon-route53-resolver-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-route53-resolver-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-route53-resolver/llms/amazon-route53-resolver-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-route53-resolver-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-route53-resolver/well-known/amazon-route53-resolver-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-route53-resolver-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-route53-resolver/well-known/amazon-route53-resolver-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-route53-resolver-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-route53-resolver/hosts/amazon-route53-resolver-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-route53-resolver-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-route53-resolver/vendors/amazon-route53-resolver-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-route53-resolver-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-route53-resolver/rate-limits/amazon-route53-resolver-rate-limits.yml
   title: ''
@@ -3802,457 +3906,512 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-route53-resolver-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-route53-resolver/terms/amazon-route53-resolver-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-route53-resolver-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-route53-resolver/compliance/amazon-route53-resolver-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-route53-resolver-compliance.yml
 created: '2024-01-15'
 description: Amazon Route 53 Resolver provides DNS resolution for hybrid cloud environments, enabling DNS queries between your VPCs and on-premises networks. It allows you to configure DNS forwarding rules, manage resolver endpoints, and set up conditional forwarding to resolve domain names across your hybrid infrastructure seamlessly.
 examples:
 - key_count: 7
-  name: Amazon Route53 Resolver Openapi Associate Firewall Rule Group Request Example
+  name: Amazon Route 53 Resolver Openapi Associate Firewall Rule Group Request Example
   slug: amazon-route53-resolver-openapi-associate-firewall-rule-group-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Associate Firewall Rule Group Response Example
+  name: Amazon Route 53 Resolver Openapi Associate Firewall Rule Group Response Example
   slug: amazon-route53-resolver-openapi-associate-firewall-rule-group-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Associate Resolver Endpoint Ip Address Request Example
+  name: Amazon Route 53 Resolver Openapi Associate Resolver Endpoint Ip Address Request Example
   slug: amazon-route53-resolver-openapi-associate-resolver-endpoint-ip-address-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Associate Resolver Endpoint Ip Address Response Example
+  name: Amazon Route 53 Resolver Openapi Associate Resolver Endpoint Ip Address Response Example
   slug: amazon-route53-resolver-openapi-associate-resolver-endpoint-ip-address-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Associate Resolver Query Log Config Request Example
+  name: Amazon Route 53 Resolver Openapi Associate Resolver Query Log Config Request Example
   slug: amazon-route53-resolver-openapi-associate-resolver-query-log-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Associate Resolver Query Log Config Response Example
+  name: Amazon Route 53 Resolver Openapi Associate Resolver Query Log Config Response Example
   slug: amazon-route53-resolver-openapi-associate-resolver-query-log-config-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Associate Resolver Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Associate Resolver Rule Request Example
   slug: amazon-route53-resolver-openapi-associate-resolver-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Associate Resolver Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Associate Resolver Rule Response Example
   slug: amazon-route53-resolver-openapi-associate-resolver-rule-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Create Firewall Domain List Request Example
+  name: Amazon Route 53 Resolver Openapi Create Firewall Domain List Request Example
   slug: amazon-route53-resolver-openapi-create-firewall-domain-list-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Create Firewall Domain List Response Example
+  name: Amazon Route 53 Resolver Openapi Create Firewall Domain List Response Example
   slug: amazon-route53-resolver-openapi-create-firewall-domain-list-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Create Firewall Rule Group Request Example
+  name: Amazon Route 53 Resolver Openapi Create Firewall Rule Group Request Example
   slug: amazon-route53-resolver-openapi-create-firewall-rule-group-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Create Firewall Rule Group Response Example
+  name: Amazon Route 53 Resolver Openapi Create Firewall Rule Group Response Example
   slug: amazon-route53-resolver-openapi-create-firewall-rule-group-response-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Create Firewall Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Create Firewall Rule Request Example
   slug: amazon-route53-resolver-openapi-create-firewall-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Create Firewall Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Create Firewall Rule Response Example
   slug: amazon-route53-resolver-openapi-create-firewall-rule-response-example
 - key_count: 7
-  name: Amazon Route53 Resolver Openapi Create Resolver Endpoint Request Example
+  name: Amazon Route 53 Resolver Openapi Create Resolver Endpoint Request Example
   slug: amazon-route53-resolver-openapi-create-resolver-endpoint-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Create Resolver Endpoint Response Example
+  name: Amazon Route 53 Resolver Openapi Create Resolver Endpoint Response Example
   slug: amazon-route53-resolver-openapi-create-resolver-endpoint-response-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Create Resolver Query Log Config Request Example
+  name: Amazon Route 53 Resolver Openapi Create Resolver Query Log Config Request Example
   slug: amazon-route53-resolver-openapi-create-resolver-query-log-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Create Resolver Query Log Config Response Example
+  name: Amazon Route 53 Resolver Openapi Create Resolver Query Log Config Response Example
   slug: amazon-route53-resolver-openapi-create-resolver-query-log-config-response-example
 - key_count: 7
-  name: Amazon Route53 Resolver Openapi Create Resolver Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Create Resolver Rule Request Example
   slug: amazon-route53-resolver-openapi-create-resolver-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Create Resolver Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Create Resolver Rule Response Example
   slug: amazon-route53-resolver-openapi-create-resolver-rule-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Firewall Domain List Request Example
+  name: Amazon Route 53 Resolver Openapi Delete Firewall Domain List Request Example
   slug: amazon-route53-resolver-openapi-delete-firewall-domain-list-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Firewall Domain List Response Example
+  name: Amazon Route 53 Resolver Openapi Delete Firewall Domain List Response Example
   slug: amazon-route53-resolver-openapi-delete-firewall-domain-list-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Firewall Rule Group Request Example
+  name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Group Request Example
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-group-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Firewall Rule Group Response Example
+  name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Group Response Example
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-group-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Delete Firewall Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Request Example
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Firewall Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Response Example
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Resolver Endpoint Request Example
+  name: Amazon Route 53 Resolver Openapi Delete Resolver Endpoint Request Example
   slug: amazon-route53-resolver-openapi-delete-resolver-endpoint-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Resolver Endpoint Response Example
+  name: Amazon Route 53 Resolver Openapi Delete Resolver Endpoint Response Example
   slug: amazon-route53-resolver-openapi-delete-resolver-endpoint-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Resolver Query Log Config Request Example
+  name: Amazon Route 53 Resolver Openapi Delete Resolver Query Log Config Request Example
   slug: amazon-route53-resolver-openapi-delete-resolver-query-log-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Resolver Query Log Config Response Example
+  name: Amazon Route 53 Resolver Openapi Delete Resolver Query Log Config Response Example
   slug: amazon-route53-resolver-openapi-delete-resolver-query-log-config-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Resolver Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Delete Resolver Rule Request Example
   slug: amazon-route53-resolver-openapi-delete-resolver-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Delete Resolver Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Delete Resolver Rule Response Example
   slug: amazon-route53-resolver-openapi-delete-resolver-rule-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Disassociate Firewall Rule Group Request Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Firewall Rule Group Request Example
   slug: amazon-route53-resolver-openapi-disassociate-firewall-rule-group-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Disassociate Firewall Rule Group Response Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Firewall Rule Group Response Example
   slug: amazon-route53-resolver-openapi-disassociate-firewall-rule-group-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Request Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Request Example
   slug: amazon-route53-resolver-openapi-disassociate-resolver-endpoint-ip-address-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Response Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Response Example
   slug: amazon-route53-resolver-openapi-disassociate-resolver-endpoint-ip-address-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Disassociate Resolver Query Log Config Request Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Resolver Query Log Config Request Example
   slug: amazon-route53-resolver-openapi-disassociate-resolver-query-log-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Disassociate Resolver Query Log Config Response Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Resolver Query Log Config Response Example
   slug: amazon-route53-resolver-openapi-disassociate-resolver-query-log-config-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Disassociate Resolver Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Resolver Rule Request Example
   slug: amazon-route53-resolver-openapi-disassociate-resolver-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Disassociate Resolver Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Disassociate Resolver Rule Response Example
   slug: amazon-route53-resolver-openapi-disassociate-resolver-rule-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Filter Example
+  name: Amazon Route 53 Resolver Openapi Filter Example
   slug: amazon-route53-resolver-openapi-filter-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Firewall Config Example
+  name: Amazon Route 53 Resolver Openapi Firewall Config Example
   slug: amazon-route53-resolver-openapi-firewall-config-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Firewall Domain List Example
+  name: Amazon Route 53 Resolver Openapi Firewall Domain List Example
   slug: amazon-route53-resolver-openapi-firewall-domain-list-example
 - key_count: 5
-  name: Amazon Route53 Resolver Openapi Firewall Domain List Metadata Example
+  name: Amazon Route 53 Resolver Openapi Firewall Domain List Metadata Example
   slug: amazon-route53-resolver-openapi-firewall-domain-list-metadata-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Firewall Rule Example
+  name: Amazon Route 53 Resolver Openapi Firewall Rule Example
   slug: amazon-route53-resolver-openapi-firewall-rule-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Firewall Rule Group Association Example
+  name: Amazon Route 53 Resolver Openapi Firewall Rule Group Association Example
   slug: amazon-route53-resolver-openapi-firewall-rule-group-association-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Firewall Rule Group Example
+  name: Amazon Route 53 Resolver Openapi Firewall Rule Group Example
   slug: amazon-route53-resolver-openapi-firewall-rule-group-example
 - key_count: 6
-  name: Amazon Route53 Resolver Openapi Firewall Rule Group Metadata Example
+  name: Amazon Route 53 Resolver Openapi Firewall Rule Group Metadata Example
   slug: amazon-route53-resolver-openapi-firewall-rule-group-metadata-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Config Request Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Config Request Example
   slug: amazon-route53-resolver-openapi-get-firewall-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Config Response Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Config Response Example
   slug: amazon-route53-resolver-openapi-get-firewall-config-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Domain List Request Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Domain List Request Example
   slug: amazon-route53-resolver-openapi-get-firewall-domain-list-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Domain List Response Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Domain List Response Example
   slug: amazon-route53-resolver-openapi-get-firewall-domain-list-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Association Request Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Association Request Example
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-association-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Association Response Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Association Response Example
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-association-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Policy Request Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Policy Request Example
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-policy-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Policy Response Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Policy Response Example
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-policy-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Request Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Request Example
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Response Example
+  name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Response Example
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Config Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Config Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Config Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Config Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-config-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Dnssec Config Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Dnssec Config Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-dnssec-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Dnssec Config Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Dnssec Config Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-dnssec-config-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Endpoint Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Endpoint Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-endpoint-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Endpoint Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Endpoint Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-endpoint-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Association Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Association Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-association-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Association Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Association Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-association-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Policy Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Policy Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-policy-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Policy Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Policy Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-policy-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Rule Association Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Rule Association Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-rule-association-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Rule Association Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Rule Association Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-rule-association-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Rule Policy Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Rule Policy Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-rule-policy-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Rule Policy Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Rule Policy Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-rule-policy-response-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Rule Request Example
   slug: amazon-route53-resolver-openapi-get-resolver-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Get Resolver Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Get Resolver Rule Response Example
   slug: amazon-route53-resolver-openapi-get-resolver-rule-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Import Firewall Domains Request Example
+  name: Amazon Route 53 Resolver Openapi Import Firewall Domains Request Example
   slug: amazon-route53-resolver-openapi-import-firewall-domains-request-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Import Firewall Domains Response Example
+  name: Amazon Route 53 Resolver Openapi Import Firewall Domains Response Example
   slug: amazon-route53-resolver-openapi-import-firewall-domains-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Ip Address Request Example
+  name: Amazon Route 53 Resolver Openapi Ip Address Request Example
   slug: amazon-route53-resolver-openapi-ip-address-request-example
 - key_count: 8
-  name: Amazon Route53 Resolver Openapi Ip Address Response Example
+  name: Amazon Route 53 Resolver Openapi Ip Address Response Example
   slug: amazon-route53-resolver-openapi-ip-address-response-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Ip Address Update Example
+  name: Amazon Route 53 Resolver Openapi Ip Address Update Example
   slug: amazon-route53-resolver-openapi-ip-address-update-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Configs Request Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Configs Request Example
   slug: amazon-route53-resolver-openapi-list-firewall-configs-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Configs Response Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Configs Response Example
   slug: amazon-route53-resolver-openapi-list-firewall-configs-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Domain Lists Request Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Domain Lists Request Example
   slug: amazon-route53-resolver-openapi-list-firewall-domain-lists-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Domain Lists Response Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Domain Lists Response Example
   slug: amazon-route53-resolver-openapi-list-firewall-domain-lists-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Firewall Domains Request Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Domains Request Example
   slug: amazon-route53-resolver-openapi-list-firewall-domains-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Domains Response Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Domains Response Example
   slug: amazon-route53-resolver-openapi-list-firewall-domains-response-example
 - key_count: 6
-  name: Amazon Route53 Resolver Openapi List Firewall Rule Group Associations Request Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Rule Group Associations Request Example
   slug: amazon-route53-resolver-openapi-list-firewall-rule-group-associations-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Rule Group Associations Response Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Rule Group Associations Response Example
   slug: amazon-route53-resolver-openapi-list-firewall-rule-group-associations-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Rule Groups Request Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Rule Groups Request Example
   slug: amazon-route53-resolver-openapi-list-firewall-rule-groups-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Rule Groups Response Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Rule Groups Response Example
   slug: amazon-route53-resolver-openapi-list-firewall-rule-groups-response-example
 - key_count: 5
-  name: Amazon Route53 Resolver Openapi List Firewall Rules Request Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Rules Request Example
   slug: amazon-route53-resolver-openapi-list-firewall-rules-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Firewall Rules Response Example
+  name: Amazon Route 53 Resolver Openapi List Firewall Rules Response Example
   slug: amazon-route53-resolver-openapi-list-firewall-rules-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Resolver Configs Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Configs Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-configs-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Resolver Configs Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Configs Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-configs-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Dnssec Configs Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Dnssec Configs Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-dnssec-configs-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Resolver Dnssec Configs Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Dnssec Configs Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-dnssec-configs-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Endpoint Ip Addresses Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Endpoint Ip Addresses Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-endpoint-ip-addresses-request-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Endpoint Ip Addresses Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Endpoint Ip Addresses Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-endpoint-ip-addresses-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Endpoints Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Endpoints Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-endpoints-request-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Endpoints Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Endpoints Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-endpoints-response-example
 - key_count: 5
-  name: Amazon Route53 Resolver Openapi List Resolver Query Log Config Associations Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Query Log Config Associations Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-config-associations-request-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi List Resolver Query Log Config Associations Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Query Log Config Associations Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-config-associations-response-example
 - key_count: 5
-  name: Amazon Route53 Resolver Openapi List Resolver Query Log Configs Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Query Log Configs Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-configs-request-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi List Resolver Query Log Configs Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Query Log Configs Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-configs-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Rule Associations Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Rule Associations Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-rule-associations-request-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Rule Associations Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Rule Associations Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-rule-associations-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Rules Request Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Rules Request Example
   slug: amazon-route53-resolver-openapi-list-resolver-rules-request-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Resolver Rules Response Example
+  name: Amazon Route 53 Resolver Openapi List Resolver Rules Response Example
   slug: amazon-route53-resolver-openapi-list-resolver-rules-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi List Tags For Resource Request Example
+  name: Amazon Route 53 Resolver Openapi List Tags For Resource Request Example
   slug: amazon-route53-resolver-openapi-list-tags-for-resource-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi List Tags For Resource Response Example
+  name: Amazon Route 53 Resolver Openapi List Tags For Resource Response Example
   slug: amazon-route53-resolver-openapi-list-tags-for-resource-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Put Firewall Rule Group Policy Request Example
+  name: Amazon Route 53 Resolver Openapi Put Firewall Rule Group Policy Request Example
   slug: amazon-route53-resolver-openapi-put-firewall-rule-group-policy-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Put Firewall Rule Group Policy Response Example
+  name: Amazon Route 53 Resolver Openapi Put Firewall Rule Group Policy Response Example
   slug: amazon-route53-resolver-openapi-put-firewall-rule-group-policy-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Put Resolver Query Log Config Policy Request Example
+  name: Amazon Route 53 Resolver Openapi Put Resolver Query Log Config Policy Request Example
   slug: amazon-route53-resolver-openapi-put-resolver-query-log-config-policy-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Put Resolver Query Log Config Policy Response Example
+  name: Amazon Route 53 Resolver Openapi Put Resolver Query Log Config Policy Response Example
   slug: amazon-route53-resolver-openapi-put-resolver-query-log-config-policy-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Put Resolver Rule Policy Request Example
+  name: Amazon Route 53 Resolver Openapi Put Resolver Rule Policy Request Example
   slug: amazon-route53-resolver-openapi-put-resolver-rule-policy-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Put Resolver Rule Policy Response Example
+  name: Amazon Route 53 Resolver Openapi Put Resolver Rule Policy Response Example
   slug: amazon-route53-resolver-openapi-put-resolver-rule-policy-response-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Resolver Config Example
+  name: Amazon Route 53 Resolver Openapi Resolver Config Example
   slug: amazon-route53-resolver-openapi-resolver-config-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Resolver Dnssec Config Example
+  name: Amazon Route 53 Resolver Openapi Resolver Dnssec Config Example
   slug: amazon-route53-resolver-openapi-resolver-dnssec-config-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Resolver Endpoint Example
+  name: Amazon Route 53 Resolver Openapi Resolver Endpoint Example
   slug: amazon-route53-resolver-openapi-resolver-endpoint-example
 - key_count: 7
-  name: Amazon Route53 Resolver Openapi Resolver Query Log Config Association Example
+  name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Association Example
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-association-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Resolver Query Log Config Example
+  name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Example
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-example
 - key_count: 6
-  name: Amazon Route53 Resolver Openapi Resolver Rule Association Example
+  name: Amazon Route 53 Resolver Openapi Resolver Rule Association Example
   slug: amazon-route53-resolver-openapi-resolver-rule-association-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Resolver Rule Config Example
+  name: Amazon Route 53 Resolver Openapi Resolver Rule Config Example
   slug: amazon-route53-resolver-openapi-resolver-rule-config-example
 - key_count: 10
-  name: Amazon Route53 Resolver Openapi Resolver Rule Example
+  name: Amazon Route 53 Resolver Openapi Resolver Rule Example
   slug: amazon-route53-resolver-openapi-resolver-rule-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Tag Example
+  name: Amazon Route 53 Resolver Openapi Tag Example
   slug: amazon-route53-resolver-openapi-tag-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Tag Resource Request Example
+  name: Amazon Route 53 Resolver Openapi Tag Resource Request Example
   slug: amazon-route53-resolver-openapi-tag-resource-request-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Target Address Example
+  name: Amazon Route 53 Resolver Openapi Target Address Example
   slug: amazon-route53-resolver-openapi-target-address-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Untag Resource Request Example
+  name: Amazon Route 53 Resolver Openapi Untag Resource Request Example
   slug: amazon-route53-resolver-openapi-untag-resource-request-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Update Firewall Config Request Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Config Request Example
   slug: amazon-route53-resolver-openapi-update-firewall-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Firewall Config Response Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Config Response Example
   slug: amazon-route53-resolver-openapi-update-firewall-config-response-example
 - key_count: 3
-  name: Amazon Route53 Resolver Openapi Update Firewall Domains Request Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Domains Request Example
   slug: amazon-route53-resolver-openapi-update-firewall-domains-request-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Update Firewall Domains Response Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Domains Response Example
   slug: amazon-route53-resolver-openapi-update-firewall-domains-response-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Update Firewall Rule Group Association Request Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Rule Group Association Request Example
   slug: amazon-route53-resolver-openapi-update-firewall-rule-group-association-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Firewall Rule Group Association Response Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Rule Group Association Response Example
   slug: amazon-route53-resolver-openapi-update-firewall-rule-group-association-response-example
 - key_count: 9
-  name: Amazon Route53 Resolver Openapi Update Firewall Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Rule Request Example
   slug: amazon-route53-resolver-openapi-update-firewall-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Firewall Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Update Firewall Rule Response Example
   slug: amazon-route53-resolver-openapi-update-firewall-rule-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Update Ip Address Example
+  name: Amazon Route 53 Resolver Openapi Update Ip Address Example
   slug: amazon-route53-resolver-openapi-update-ip-address-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Update Resolver Config Request Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Config Request Example
   slug: amazon-route53-resolver-openapi-update-resolver-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Resolver Config Response Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Config Response Example
   slug: amazon-route53-resolver-openapi-update-resolver-config-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Update Resolver Dnssec Config Request Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Dnssec Config Request Example
   slug: amazon-route53-resolver-openapi-update-resolver-dnssec-config-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Resolver Dnssec Config Response Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Dnssec Config Response Example
   slug: amazon-route53-resolver-openapi-update-resolver-dnssec-config-response-example
 - key_count: 4
-  name: Amazon Route53 Resolver Openapi Update Resolver Endpoint Request Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Endpoint Request Example
   slug: amazon-route53-resolver-openapi-update-resolver-endpoint-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Resolver Endpoint Response Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Endpoint Response Example
   slug: amazon-route53-resolver-openapi-update-resolver-endpoint-response-example
 - key_count: 2
-  name: Amazon Route53 Resolver Openapi Update Resolver Rule Request Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Rule Request Example
   slug: amazon-route53-resolver-openapi-update-resolver-rule-request-example
 - key_count: 1
-  name: Amazon Route53 Resolver Openapi Update Resolver Rule Response Example
+  name: Amazon Route 53 Resolver Openapi Update Resolver Rule Response Example
   slug: amazon-route53-resolver-openapi-update-resolver-rule-response-example
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Route53 Resolver Finops
+  name: Amazon Route 53 Resolver Finops
   primary_unit: million queries
   service_category: ''
   slug: amazon-route53-resolver-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: BatchCreateFirewallRuleResponse
+  property_count: 2
+  slug: amazon-route53-resolver-batch-create-firewall-rule-response
+- name: CreateFirewallRuleRequest
+  property_count: 15
+  slug: amazon-route53-resolver-create-firewall-rule-request
+- name: CreateOutpostResolverRequest
+  property_count: 6
+  slug: amazon-route53-resolver-create-outpost-resolver-request
+- name: CreateResolverEndpointRequest
+  property_count: 14
+  slug: amazon-route53-resolver-create-resolver-endpoint-request
+- name: CreateResolverRuleRequest
+  property_count: 8
+  slug: amazon-route53-resolver-create-resolver-rule-request
+- name: DeleteFirewallRuleRequest
+  property_count: 4
+  slug: amazon-route53-resolver-delete-firewall-rule-request
+- name: DeleteOutpostResolverRequest
+  property_count: 1
+  slug: amazon-route53-resolver-delete-outpost-resolver-request
+- name: GetOutpostResolverRequest
+  property_count: 1
+  slug: amazon-route53-resolver-get-outpost-resolver-request
+- name: ListFirewallRuleTypesRequest
+  property_count: 3
+  slug: amazon-route53-resolver-list-firewall-rule-types-request
+- name: ListFirewallRuleTypesResponse
+  property_count: 2
+  slug: amazon-route53-resolver-list-firewall-rule-types-response
+- name: ListFirewallRulesRequest
+  property_count: 5
+  slug: amazon-route53-resolver-list-firewall-rules-request
+- name: ListFirewallRulesResponse
+  property_count: 2
+  slug: amazon-route53-resolver-list-firewall-rules-response
+- name: ListOutpostResolversRequest
+  property_count: 3
+  slug: amazon-route53-resolver-list-outpost-resolvers-request
+- name: ListOutpostResolversResponse
+  property_count: 2
+  slug: amazon-route53-resolver-list-outpost-resolvers-response
+- name: ListResolverQueryLogConfigAssociationsRequest
+  property_count: 5
+  slug: amazon-route53-resolver-list-resolver-query-log-config-associations-request
 - name: AccessDeniedException
   property_count: 0
   slug: amazon-route53-resolver-openapi-access-denied-exception
@@ -5003,755 +5162,764 @@ json_schemas:
 - name: Validation
   property_count: 0
   slug: amazon-route53-resolver-openapi-validation
+- name: UpdateFirewallRuleRequest
+  property_count: 15
+  slug: amazon-route53-resolver-update-firewall-rule-request
+- name: UpdateOutpostResolverRequest
+  property_count: 4
+  slug: amazon-route53-resolver-update-outpost-resolver-request
+- name: UpdateResolverEndpointRequest
+  property_count: 9
+  slug: amazon-route53-resolver-update-resolver-endpoint-request
 json_structures:
-- name: Amazon Route53 Resolver Openapi Access Denied Exception Structure
+- name: Amazon Route 53 Resolver Openapi Access Denied Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-access-denied-exception-structure
-- name: Amazon Route53 Resolver Openapi Account Id Structure
+- name: Amazon Route 53 Resolver Openapi Account Id Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-account-id-structure
-- name: Amazon Route53 Resolver Openapi Action Structure
+- name: Amazon Route 53 Resolver Openapi Action Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-action-structure
-- name: Amazon Route53 Resolver Openapi Arn Structure
+- name: Amazon Route 53 Resolver Openapi Arn Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-arn-structure
-- name: Amazon Route53 Resolver Openapi Associate Firewall Rule Group Request Structure
+- name: Amazon Route 53 Resolver Openapi Associate Firewall Rule Group Request Structure
   property_count: 7
   slug: amazon-route53-resolver-openapi-associate-firewall-rule-group-request-structure
-- name: Amazon Route53 Resolver Openapi Associate Firewall Rule Group Response Structure
+- name: Amazon Route 53 Resolver Openapi Associate Firewall Rule Group Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-associate-firewall-rule-group-response-structure
-- name: Amazon Route53 Resolver Openapi Associate Resolver Endpoint Ip Address Request Structure
+- name: Amazon Route 53 Resolver Openapi Associate Resolver Endpoint Ip Address Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-associate-resolver-endpoint-ip-address-request-structure
-- name: Amazon Route53 Resolver Openapi Associate Resolver Endpoint Ip Address Response Structure
+- name: Amazon Route 53 Resolver Openapi Associate Resolver Endpoint Ip Address Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-associate-resolver-endpoint-ip-address-response-structure
-- name: Amazon Route53 Resolver Openapi Associate Resolver Query Log Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Associate Resolver Query Log Config Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-associate-resolver-query-log-config-request-structure
-- name: Amazon Route53 Resolver Openapi Associate Resolver Query Log Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Associate Resolver Query Log Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-associate-resolver-query-log-config-response-structure
-- name: Amazon Route53 Resolver Openapi Associate Resolver Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Associate Resolver Rule Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-associate-resolver-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Associate Resolver Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Associate Resolver Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-associate-resolver-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Autodefined Reverse Flag Structure
+- name: Amazon Route 53 Resolver Openapi Autodefined Reverse Flag Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-autodefined-reverse-flag-structure
-- name: Amazon Route53 Resolver Openapi Block Override Dns Type Structure
+- name: Amazon Route 53 Resolver Openapi Block Override Dns Type Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-block-override-dns-type-structure
-- name: Amazon Route53 Resolver Openapi Block Override Domain Structure
+- name: Amazon Route 53 Resolver Openapi Block Override Domain Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-block-override-domain-structure
-- name: Amazon Route53 Resolver Openapi Block Override Ttl Structure
+- name: Amazon Route 53 Resolver Openapi Block Override Ttl Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-block-override-ttl-structure
-- name: Amazon Route53 Resolver Openapi Block Response Structure
+- name: Amazon Route 53 Resolver Openapi Block Response Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-block-response-structure
-- name: Amazon Route53 Resolver Openapi Boolean Structure
+- name: Amazon Route 53 Resolver Openapi Boolean Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-boolean-structure
-- name: Amazon Route53 Resolver Openapi Conflict Exception Structure
+- name: Amazon Route 53 Resolver Openapi Conflict Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-conflict-exception-structure
-- name: Amazon Route53 Resolver Openapi Count Structure
+- name: Amazon Route 53 Resolver Openapi Count Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-count-structure
-- name: Amazon Route53 Resolver Openapi Create Firewall Domain List Request Structure
+- name: Amazon Route 53 Resolver Openapi Create Firewall Domain List Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-create-firewall-domain-list-request-structure
-- name: Amazon Route53 Resolver Openapi Create Firewall Domain List Response Structure
+- name: Amazon Route 53 Resolver Openapi Create Firewall Domain List Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-create-firewall-domain-list-response-structure
-- name: Amazon Route53 Resolver Openapi Create Firewall Rule Group Request Structure
+- name: Amazon Route 53 Resolver Openapi Create Firewall Rule Group Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-create-firewall-rule-group-request-structure
-- name: Amazon Route53 Resolver Openapi Create Firewall Rule Group Response Structure
+- name: Amazon Route 53 Resolver Openapi Create Firewall Rule Group Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-create-firewall-rule-group-response-structure
-- name: Amazon Route53 Resolver Openapi Create Firewall Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Create Firewall Rule Request Structure
   property_count: 10
   slug: amazon-route53-resolver-openapi-create-firewall-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Create Firewall Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Create Firewall Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-create-firewall-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Create Resolver Endpoint Request Structure
+- name: Amazon Route 53 Resolver Openapi Create Resolver Endpoint Request Structure
   property_count: 7
   slug: amazon-route53-resolver-openapi-create-resolver-endpoint-request-structure
-- name: Amazon Route53 Resolver Openapi Create Resolver Endpoint Response Structure
+- name: Amazon Route 53 Resolver Openapi Create Resolver Endpoint Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-create-resolver-endpoint-response-structure
-- name: Amazon Route53 Resolver Openapi Create Resolver Query Log Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Create Resolver Query Log Config Request Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-create-resolver-query-log-config-request-structure
-- name: Amazon Route53 Resolver Openapi Create Resolver Query Log Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Create Resolver Query Log Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-create-resolver-query-log-config-response-structure
-- name: Amazon Route53 Resolver Openapi Create Resolver Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Create Resolver Rule Request Structure
   property_count: 7
   slug: amazon-route53-resolver-openapi-create-resolver-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Create Resolver Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Create Resolver Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-create-resolver-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Creator Request Id Structure
+- name: Amazon Route 53 Resolver Openapi Creator Request Id Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-creator-request-id-structure
-- name: Amazon Route53 Resolver Openapi Delete Firewall Domain List Request Structure
+- name: Amazon Route 53 Resolver Openapi Delete Firewall Domain List Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-firewall-domain-list-request-structure
-- name: Amazon Route53 Resolver Openapi Delete Firewall Domain List Response Structure
+- name: Amazon Route 53 Resolver Openapi Delete Firewall Domain List Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-firewall-domain-list-response-structure
-- name: Amazon Route53 Resolver Openapi Delete Firewall Rule Group Request Structure
+- name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Group Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-group-request-structure
-- name: Amazon Route53 Resolver Openapi Delete Firewall Rule Group Response Structure
+- name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Group Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-group-response-structure
-- name: Amazon Route53 Resolver Openapi Delete Firewall Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Delete Firewall Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Delete Firewall Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-firewall-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Delete Resolver Endpoint Request Structure
+- name: Amazon Route 53 Resolver Openapi Delete Resolver Endpoint Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-resolver-endpoint-request-structure
-- name: Amazon Route53 Resolver Openapi Delete Resolver Endpoint Response Structure
+- name: Amazon Route 53 Resolver Openapi Delete Resolver Endpoint Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-resolver-endpoint-response-structure
-- name: Amazon Route53 Resolver Openapi Delete Resolver Query Log Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Delete Resolver Query Log Config Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-resolver-query-log-config-request-structure
-- name: Amazon Route53 Resolver Openapi Delete Resolver Query Log Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Delete Resolver Query Log Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-resolver-query-log-config-response-structure
-- name: Amazon Route53 Resolver Openapi Delete Resolver Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Delete Resolver Rule Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-resolver-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Delete Resolver Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Delete Resolver Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-delete-resolver-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Destination Arn Structure
+- name: Amazon Route 53 Resolver Openapi Destination Arn Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-destination-arn-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Firewall Rule Group Request Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Firewall Rule Group Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-disassociate-firewall-rule-group-request-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Firewall Rule Group Response Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Firewall Rule Group Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-disassociate-firewall-rule-group-response-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Request Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-disassociate-resolver-endpoint-ip-address-request-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Response Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Resolver Endpoint Ip Address Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-disassociate-resolver-endpoint-ip-address-response-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Resolver Query Log Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Resolver Query Log Config Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-disassociate-resolver-query-log-config-request-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Resolver Query Log Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Resolver Query Log Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-disassociate-resolver-query-log-config-response-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Resolver Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Resolver Rule Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-disassociate-resolver-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Disassociate Resolver Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Disassociate Resolver Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-disassociate-resolver-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Domain List File Url Structure
+- name: Amazon Route 53 Resolver Openapi Domain List File Url Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-domain-list-file-url-structure
-- name: Amazon Route53 Resolver Openapi Domain Name Structure
+- name: Amazon Route 53 Resolver Openapi Domain Name Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-domain-name-structure
-- name: Amazon Route53 Resolver Openapi Filter Name Structure
+- name: Amazon Route 53 Resolver Openapi Filter Name Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-filter-name-structure
-- name: Amazon Route53 Resolver Openapi Filter Structure
+- name: Amazon Route 53 Resolver Openapi Filter Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-filter-structure
-- name: Amazon Route53 Resolver Openapi Filter Value Structure
+- name: Amazon Route 53 Resolver Openapi Filter Value Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-filter-value-structure
-- name: Amazon Route53 Resolver Openapi Filter Values Structure
+- name: Amazon Route 53 Resolver Openapi Filter Values Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-filter-values-structure
-- name: Amazon Route53 Resolver Openapi Filters Structure
+- name: Amazon Route 53 Resolver Openapi Filters Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-filters-structure
-- name: Amazon Route53 Resolver Openapi Firewall Config List Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Config List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-config-list-structure
-- name: Amazon Route53 Resolver Openapi Firewall Config Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Config Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-firewall-config-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain Import Operation Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain Import Operation Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-domain-import-operation-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain List Metadata List Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain List Metadata List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-domain-list-metadata-list-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain List Metadata Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain List Metadata Structure
   property_count: 5
   slug: amazon-route53-resolver-openapi-firewall-domain-list-metadata-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain List Status Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain List Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-domain-list-status-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain List Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain List Structure
   property_count: 10
   slug: amazon-route53-resolver-openapi-firewall-domain-list-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain Name Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain Name Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-domain-name-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domain Update Operation Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domain Update Operation Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-domain-update-operation-structure
-- name: Amazon Route53 Resolver Openapi Firewall Domains Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Domains Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-domains-structure
-- name: Amazon Route53 Resolver Openapi Firewall Fail Open Status Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Fail Open Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-fail-open-status-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Association Status Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Association Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-rule-group-association-status-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Association Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Association Structure
   property_count: 13
   slug: amazon-route53-resolver-openapi-firewall-rule-group-association-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Associations Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Associations Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-rule-group-associations-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Metadata List Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Metadata List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-rule-group-metadata-list-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Metadata Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Metadata Structure
   property_count: 6
   slug: amazon-route53-resolver-openapi-firewall-rule-group-metadata-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Policy Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Policy Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-rule-group-policy-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Status Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-rule-group-status-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Group Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Group Structure
   property_count: 11
   slug: amazon-route53-resolver-openapi-firewall-rule-group-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rule Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rule Structure
   property_count: 12
   slug: amazon-route53-resolver-openapi-firewall-rule-structure
-- name: Amazon Route53 Resolver Openapi Firewall Rules Structure
+- name: Amazon Route 53 Resolver Openapi Firewall Rules Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-firewall-rules-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Config Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-config-request-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-config-response-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Domain List Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Domain List Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-domain-list-request-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Domain List Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Domain List Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-domain-list-response-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Association Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Association Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-association-request-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Association Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Association Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-association-response-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Policy Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Policy Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-policy-request-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Policy Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Policy Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-policy-response-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-request-structure
-- name: Amazon Route53 Resolver Openapi Get Firewall Rule Group Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Firewall Rule Group Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-firewall-rule-group-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Config Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-config-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-config-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Dnssec Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Dnssec Config Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-dnssec-config-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Dnssec Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Dnssec Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-dnssec-config-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Endpoint Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Endpoint Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-endpoint-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Endpoint Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Endpoint Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-endpoint-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Association Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Association Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-association-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Association Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Association Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-association-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Policy Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Policy Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-policy-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Policy Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Policy Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-policy-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Query Log Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Query Log Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-query-log-config-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Rule Association Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Rule Association Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-rule-association-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Rule Association Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Rule Association Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-rule-association-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Rule Policy Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Rule Policy Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-rule-policy-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Rule Policy Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Rule Policy Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-rule-policy-response-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Rule Request Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Get Resolver Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Get Resolver Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-get-resolver-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Import Firewall Domains Request Structure
+- name: Amazon Route 53 Resolver Openapi Import Firewall Domains Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-import-firewall-domains-request-structure
-- name: Amazon Route53 Resolver Openapi Import Firewall Domains Response Structure
+- name: Amazon Route 53 Resolver Openapi Import Firewall Domains Response Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-import-firewall-domains-response-structure
-- name: Amazon Route53 Resolver Openapi Internal Service Error Exception Structure
+- name: Amazon Route 53 Resolver Openapi Internal Service Error Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-internal-service-error-exception-structure
-- name: Amazon Route53 Resolver Openapi Invalid Next Token Exception Structure
+- name: Amazon Route 53 Resolver Openapi Invalid Next Token Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-invalid-next-token-exception-structure
-- name: Amazon Route53 Resolver Openapi Invalid Parameter Exception Structure
+- name: Amazon Route 53 Resolver Openapi Invalid Parameter Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-invalid-parameter-exception-structure
-- name: Amazon Route53 Resolver Openapi Invalid Policy Document Structure
+- name: Amazon Route 53 Resolver Openapi Invalid Policy Document Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-invalid-policy-document-structure
-- name: Amazon Route53 Resolver Openapi Invalid Request Exception Structure
+- name: Amazon Route 53 Resolver Openapi Invalid Request Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-invalid-request-exception-structure
-- name: Amazon Route53 Resolver Openapi Invalid Tag Exception Structure
+- name: Amazon Route 53 Resolver Openapi Invalid Tag Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-invalid-tag-exception-structure
-- name: Amazon Route53 Resolver Openapi Ip Address Count Structure
+- name: Amazon Route 53 Resolver Openapi Ip Address Count Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-ip-address-count-structure
-- name: Amazon Route53 Resolver Openapi Ip Address Request Structure
+- name: Amazon Route 53 Resolver Openapi Ip Address Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-ip-address-request-structure
-- name: Amazon Route53 Resolver Openapi Ip Address Response Structure
+- name: Amazon Route 53 Resolver Openapi Ip Address Response Structure
   property_count: 8
   slug: amazon-route53-resolver-openapi-ip-address-response-structure
-- name: Amazon Route53 Resolver Openapi Ip Address Status Structure
+- name: Amazon Route 53 Resolver Openapi Ip Address Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-ip-address-status-structure
-- name: Amazon Route53 Resolver Openapi Ip Address Update Structure
+- name: Amazon Route 53 Resolver Openapi Ip Address Update Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-ip-address-update-structure
-- name: Amazon Route53 Resolver Openapi Ip Addresses Request Structure
+- name: Amazon Route 53 Resolver Openapi Ip Addresses Request Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-ip-addresses-request-structure
-- name: Amazon Route53 Resolver Openapi Ip Addresses Response Structure
+- name: Amazon Route 53 Resolver Openapi Ip Addresses Response Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-ip-addresses-response-structure
-- name: Amazon Route53 Resolver Openapi Ip Structure
+- name: Amazon Route 53 Resolver Openapi Ip Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-ip-structure
-- name: Amazon Route53 Resolver Openapi Ipv6 Structure
+- name: Amazon Route 53 Resolver Openapi Ipv6 Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-ipv6-structure
-- name: Amazon Route53 Resolver Openapi Limit Exceeded Exception Structure
+- name: Amazon Route 53 Resolver Openapi Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-limit-exceeded-exception-structure
-- name: Amazon Route53 Resolver Openapi List Domain Max Results Structure
+- name: Amazon Route 53 Resolver Openapi List Domain Max Results Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-list-domain-max-results-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Configs Max Result Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Configs Max Result Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-list-firewall-configs-max-result-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Configs Request Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Configs Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-configs-request-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Configs Response Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Configs Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-configs-response-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Domain Lists Request Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Domain Lists Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-domain-lists-request-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Domain Lists Response Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Domain Lists Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-domain-lists-response-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Domains Request Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Domains Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-firewall-domains-request-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Domains Response Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Domains Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-domains-response-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Rule Group Associations Request Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Rule Group Associations Request Structure
   property_count: 6
   slug: amazon-route53-resolver-openapi-list-firewall-rule-group-associations-request-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Rule Group Associations Response Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Rule Group Associations Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-rule-group-associations-response-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Rule Groups Request Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Rule Groups Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-rule-groups-request-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Rule Groups Response Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Rule Groups Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-rule-groups-response-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Rules Request Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Rules Request Structure
   property_count: 5
   slug: amazon-route53-resolver-openapi-list-firewall-rules-request-structure
-- name: Amazon Route53 Resolver Openapi List Firewall Rules Response Structure
+- name: Amazon Route 53 Resolver Openapi List Firewall Rules Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-firewall-rules-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Configs Max Result Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Configs Max Result Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-list-resolver-configs-max-result-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Configs Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Configs Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-resolver-configs-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Configs Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Configs Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-resolver-configs-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Dnssec Configs Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Dnssec Configs Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-dnssec-configs-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Dnssec Configs Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Dnssec Configs Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-resolver-dnssec-configs-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Endpoint Ip Addresses Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Endpoint Ip Addresses Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-endpoint-ip-addresses-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Endpoint Ip Addresses Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Endpoint Ip Addresses Response Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-endpoint-ip-addresses-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Endpoints Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Endpoints Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-endpoints-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Endpoints Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Endpoints Response Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-endpoints-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Query Log Config Associations Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Query Log Config Associations Request Structure
   property_count: 5
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-config-associations-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Query Log Config Associations Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Query Log Config Associations Response Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-config-associations-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Query Log Configs Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Query Log Configs Request Structure
   property_count: 5
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-configs-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Query Log Configs Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Query Log Configs Response Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-list-resolver-query-log-configs-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Rule Associations Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Rule Associations Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-rule-associations-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Rule Associations Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Rule Associations Response Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-rule-associations-response-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Rules Request Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Rules Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-rules-request-structure
-- name: Amazon Route53 Resolver Openapi List Resolver Rules Response Structure
+- name: Amazon Route 53 Resolver Openapi List Resolver Rules Response Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-resolver-rules-response-structure
-- name: Amazon Route53 Resolver Openapi List Tags For Resource Request Structure
+- name: Amazon Route 53 Resolver Openapi List Tags For Resource Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-list-tags-for-resource-request-structure
-- name: Amazon Route53 Resolver Openapi List Tags For Resource Response Structure
+- name: Amazon Route 53 Resolver Openapi List Tags For Resource Response Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-list-tags-for-resource-response-structure
-- name: Amazon Route53 Resolver Openapi Max Results Structure
+- name: Amazon Route 53 Resolver Openapi Max Results Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-max-results-structure
-- name: Amazon Route53 Resolver Openapi Mutation Protection Status Structure
+- name: Amazon Route 53 Resolver Openapi Mutation Protection Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-mutation-protection-status-structure
-- name: Amazon Route53 Resolver Openapi Name Structure
+- name: Amazon Route 53 Resolver Openapi Name Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-name-structure
-- name: Amazon Route53 Resolver Openapi Next Token Structure
+- name: Amazon Route 53 Resolver Openapi Next Token Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-next-token-structure
-- name: Amazon Route53 Resolver Openapi Port Structure
+- name: Amazon Route 53 Resolver Openapi Port Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-port-structure
-- name: Amazon Route53 Resolver Openapi Priority Structure
+- name: Amazon Route 53 Resolver Openapi Priority Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-priority-structure
-- name: Amazon Route53 Resolver Openapi Put Firewall Rule Group Policy Request Structure
+- name: Amazon Route 53 Resolver Openapi Put Firewall Rule Group Policy Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-put-firewall-rule-group-policy-request-structure
-- name: Amazon Route53 Resolver Openapi Put Firewall Rule Group Policy Response Structure
+- name: Amazon Route 53 Resolver Openapi Put Firewall Rule Group Policy Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-put-firewall-rule-group-policy-response-structure
-- name: Amazon Route53 Resolver Openapi Put Resolver Query Log Config Policy Request Structure
+- name: Amazon Route 53 Resolver Openapi Put Resolver Query Log Config Policy Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-put-resolver-query-log-config-policy-request-structure
-- name: Amazon Route53 Resolver Openapi Put Resolver Query Log Config Policy Response Structure
+- name: Amazon Route 53 Resolver Openapi Put Resolver Query Log Config Policy Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-put-resolver-query-log-config-policy-response-structure
-- name: Amazon Route53 Resolver Openapi Put Resolver Rule Policy Request Structure
+- name: Amazon Route 53 Resolver Openapi Put Resolver Rule Policy Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-put-resolver-rule-policy-request-structure
-- name: Amazon Route53 Resolver Openapi Put Resolver Rule Policy Response Structure
+- name: Amazon Route 53 Resolver Openapi Put Resolver Rule Policy Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-put-resolver-rule-policy-response-structure
-- name: Amazon Route53 Resolver Openapi Resolver Autodefined Reverse Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Autodefined Reverse Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-autodefined-reverse-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Config List Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Config List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-config-list-structure
-- name: Amazon Route53 Resolver Openapi Resolver Config Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Config Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-resolver-config-structure
-- name: Amazon Route53 Resolver Openapi Resolver Dnssec Config List Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Dnssec Config List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-dnssec-config-list-structure
-- name: Amazon Route53 Resolver Openapi Resolver Dnssec Config Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Dnssec Config Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-resolver-dnssec-config-structure
-- name: Amazon Route53 Resolver Openapi Resolver Dnssec Validation Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Dnssec Validation Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-dnssec-validation-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Endpoint Direction Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Endpoint Direction Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-endpoint-direction-structure
-- name: Amazon Route53 Resolver Openapi Resolver Endpoint Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Endpoint Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-endpoint-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Endpoint Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Endpoint Structure
   property_count: 13
   slug: amazon-route53-resolver-openapi-resolver-endpoint-structure
-- name: Amazon Route53 Resolver Openapi Resolver Endpoint Type Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Endpoint Type Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-endpoint-type-structure
-- name: Amazon Route53 Resolver Openapi Resolver Endpoints Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Endpoints Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-endpoints-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Association Error Message Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Association Error Message Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-association-error-message-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Association Error Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Association Error Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-association-error-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Association List Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Association List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-association-list-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Association Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Association Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-association-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Association Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Association Structure
   property_count: 7
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-association-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config List Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-list-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Name Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Name Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-name-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Policy Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Policy Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-policy-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Query Log Config Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Query Log Config Structure
   property_count: 10
   slug: amazon-route53-resolver-openapi-resolver-query-log-config-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Association Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Association Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-rule-association-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Association Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Association Structure
   property_count: 6
   slug: amazon-route53-resolver-openapi-resolver-rule-association-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Associations Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Associations Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-rule-associations-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Config Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Config Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-resolver-rule-config-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Policy Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Policy Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-rule-policy-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Status Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-rule-status-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rule Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rule Structure
   property_count: 14
   slug: amazon-route53-resolver-openapi-resolver-rule-structure
-- name: Amazon Route53 Resolver Openapi Resolver Rules Structure
+- name: Amazon Route 53 Resolver Openapi Resolver Rules Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resolver-rules-structure
-- name: Amazon Route53 Resolver Openapi Resource Exists Exception Structure
+- name: Amazon Route 53 Resolver Openapi Resource Exists Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resource-exists-exception-structure
-- name: Amazon Route53 Resolver Openapi Resource Id Structure
+- name: Amazon Route 53 Resolver Openapi Resource Id Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resource-id-structure
-- name: Amazon Route53 Resolver Openapi Resource In Use Exception Structure
+- name: Amazon Route 53 Resolver Openapi Resource In Use Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resource-in-use-exception-structure
-- name: Amazon Route53 Resolver Openapi Resource Not Found Exception Structure
+- name: Amazon Route 53 Resolver Openapi Resource Not Found Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resource-not-found-exception-structure
-- name: Amazon Route53 Resolver Openapi Resource Unavailable Exception Structure
+- name: Amazon Route 53 Resolver Openapi Resource Unavailable Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-resource-unavailable-exception-structure
-- name: Amazon Route53 Resolver Openapi Rfc3339 Time String Structure
+- name: Amazon Route 53 Resolver Openapi Rfc3339 Time String Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-rfc3339-time-string-structure
-- name: Amazon Route53 Resolver Openapi Rule Type Option Structure
+- name: Amazon Route 53 Resolver Openapi Rule Type Option Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-rule-type-option-structure
-- name: Amazon Route53 Resolver Openapi Security Group Ids Structure
+- name: Amazon Route 53 Resolver Openapi Security Group Ids Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-security-group-ids-structure
-- name: Amazon Route53 Resolver Openapi Service Principle Structure
+- name: Amazon Route 53 Resolver Openapi Service Principle Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-service-principle-structure
-- name: Amazon Route53 Resolver Openapi Share Status Structure
+- name: Amazon Route 53 Resolver Openapi Share Status Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-share-status-structure
-- name: Amazon Route53 Resolver Openapi Sort By Key Structure
+- name: Amazon Route 53 Resolver Openapi Sort By Key Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-sort-by-key-structure
-- name: Amazon Route53 Resolver Openapi Sort Order Structure
+- name: Amazon Route 53 Resolver Openapi Sort Order Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-sort-order-structure
-- name: Amazon Route53 Resolver Openapi Status Message Structure
+- name: Amazon Route 53 Resolver Openapi Status Message Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-status-message-structure
-- name: Amazon Route53 Resolver Openapi Subnet Id Structure
+- name: Amazon Route 53 Resolver Openapi Subnet Id Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-subnet-id-structure
-- name: Amazon Route53 Resolver Openapi Tag Key List Structure
+- name: Amazon Route 53 Resolver Openapi Tag Key List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-tag-key-list-structure
-- name: Amazon Route53 Resolver Openapi Tag Key Structure
+- name: Amazon Route 53 Resolver Openapi Tag Key Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-tag-key-structure
-- name: Amazon Route53 Resolver Openapi Tag List Structure
+- name: Amazon Route 53 Resolver Openapi Tag List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-tag-list-structure
-- name: Amazon Route53 Resolver Openapi Tag Resource Request Structure
+- name: Amazon Route 53 Resolver Openapi Tag Resource Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-tag-resource-request-structure
-- name: Amazon Route53 Resolver Openapi Tag Resource Response Structure
+- name: Amazon Route 53 Resolver Openapi Tag Resource Response Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-tag-resource-response-structure
-- name: Amazon Route53 Resolver Openapi Tag Structure
+- name: Amazon Route 53 Resolver Openapi Tag Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-tag-structure
-- name: Amazon Route53 Resolver Openapi Tag Value Structure
+- name: Amazon Route 53 Resolver Openapi Tag Value Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-tag-value-structure
-- name: Amazon Route53 Resolver Openapi Target Address Structure
+- name: Amazon Route 53 Resolver Openapi Target Address Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-target-address-structure
-- name: Amazon Route53 Resolver Openapi Target List Structure
+- name: Amazon Route 53 Resolver Openapi Target List Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-target-list-structure
-- name: Amazon Route53 Resolver Openapi Throttling Exception Structure
+- name: Amazon Route 53 Resolver Openapi Throttling Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-throttling-exception-structure
-- name: Amazon Route53 Resolver Openapi Unknown Resource Exception Structure
+- name: Amazon Route 53 Resolver Openapi Unknown Resource Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-unknown-resource-exception-structure
-- name: Amazon Route53 Resolver Openapi Unsigned Structure
+- name: Amazon Route 53 Resolver Openapi Unsigned Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-unsigned-structure
-- name: Amazon Route53 Resolver Openapi Untag Resource Request Structure
+- name: Amazon Route 53 Resolver Openapi Untag Resource Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-untag-resource-request-structure
-- name: Amazon Route53 Resolver Openapi Untag Resource Response Structure
+- name: Amazon Route 53 Resolver Openapi Untag Resource Response Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-untag-resource-response-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Config Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-update-firewall-config-request-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-firewall-config-response-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Domains Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Domains Request Structure
   property_count: 3
   slug: amazon-route53-resolver-openapi-update-firewall-domains-request-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Domains Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Domains Response Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-update-firewall-domains-response-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Rule Group Association Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Rule Group Association Request Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-update-firewall-rule-group-association-request-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Rule Group Association Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Rule Group Association Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-firewall-rule-group-association-response-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Rule Request Structure
   property_count: 9
   slug: amazon-route53-resolver-openapi-update-firewall-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Update Firewall Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Firewall Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-firewall-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Update Ip Address Structure
+- name: Amazon Route 53 Resolver Openapi Update Ip Address Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-update-ip-address-structure
-- name: Amazon Route53 Resolver Openapi Update Ip Addresses Structure
+- name: Amazon Route 53 Resolver Openapi Update Ip Addresses Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-update-ip-addresses-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Config Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-update-resolver-config-request-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-resolver-config-response-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Dnssec Config Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Dnssec Config Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-update-resolver-dnssec-config-request-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Dnssec Config Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Dnssec Config Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-resolver-dnssec-config-response-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Endpoint Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Endpoint Request Structure
   property_count: 4
   slug: amazon-route53-resolver-openapi-update-resolver-endpoint-request-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Endpoint Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Endpoint Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-resolver-endpoint-response-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Rule Request Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Rule Request Structure
   property_count: 2
   slug: amazon-route53-resolver-openapi-update-resolver-rule-request-structure
-- name: Amazon Route53 Resolver Openapi Update Resolver Rule Response Structure
+- name: Amazon Route 53 Resolver Openapi Update Resolver Rule Response Structure
   property_count: 1
   slug: amazon-route53-resolver-openapi-update-resolver-rule-response-structure
-- name: Amazon Route53 Resolver Openapi Validation Exception Structure
+- name: Amazon Route 53 Resolver Openapi Validation Exception Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-validation-exception-structure
-- name: Amazon Route53 Resolver Openapi Validation Structure
+- name: Amazon Route 53 Resolver Openapi Validation Structure
   property_count: 0
   slug: amazon-route53-resolver-openapi-validation-structure
 jsonld:
@@ -5759,29 +5927,33 @@ jsonld:
   name: Amazon Route53 Resolver Context
   property_count: 101
   slug: amazon-route53-resolver-context-context
+- class_count: 120
+  name: Amazon Route53 Resolver Context
+  property_count: 103
+  slug: amazon-route53-resolver-context
 layout: provider
 modified: '2026-09-16'
 name: Amazon Route 53 Resolver
 nav: Providers
 network: true
-overview: 'Amazon Route 53 Resolver publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Route 53 Resolver API, Route53 Resolver Firewall Rule API, Route53 Resolver Operations API, and 1 more. Tagged areas include Amazon Web Services, DNS, Hybrid Cloud, and Networking.
+overview: 'Amazon Route 53 Resolver is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Amazon Route 53 Resolver API, Route53 Resolver Firewall Rule API, Route53 Resolver Operations API, and 1 more. Tagged areas include Amazon Web Services, DNS, Hybrid Cloud, and Networking.
 
 
-  The Amazon Route 53 Resolver catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Route 53 Resolver catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Route 53 Resolver''s developer surface includes pricing, authentication, developer portal, documentation, support, signup flow, code examples, and 666 more developer resources.'
+  Amazon Route 53 Resolver''s developer surface includes CLI, sandbox, getting-started guide, pricing, authentication, developer portal, documentation, and 689 more developer resources.'
 plans:
-- name: Amazon Route53 Resolver Plans Pricing
+- name: Amazon Route 53 Resolver Plans Pricing
   plan_count: 19
   slug: amazon-route53-resolver-plans-pricing
-- name: Amazon Route53 Resolver Price Estimates
+- name: Amazon Route 53 Resolver Price Estimates
   plan_count: 0
   slug: amazon-route53-resolver-price-estimates
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Amazon Route53 Resolver Rate Limits
+  name: Amazon Route 53 Resolver Rate Limits
   slug: amazon-route53-resolver-rate-limits
 rules:
 - authorship: generated
@@ -5796,6 +5968,18 @@ rules:
     warn: 4
   slug: amazon-route53-resolver-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Route 53 Resolver API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-route53-resolver-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -5808,44 +5992,63 @@ rules:
     warn: 16
   slug: amazon-route53-resolver-spectral-rules
 score:
-  band: strong
-  composite: 59.6
+  band: exemplar
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.01
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.0
+    artifact_dirs: 41
+    catalog_earned: 63.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 66.6
-    developer_ergonomics: 48.8
-    discoverability: 57.1
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 77.2
+    developer_ergonomics: 63.1
+    discoverability: 64.3
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.7
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 80.0
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -5853,19 +6056,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-route53-resolver/amazon-route53-resolver-2026-06-20T171815.png
 security:
 - kind: authentication
-  name: Amazon Route53 Resolver Authentication
+  name: Amazon Route 53 Resolver Authentication
   slug: amazon-route53-resolver-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Route53 Resolver Domain Security
+  name: Amazon Route 53 Resolver Domain Security
   slug: amazon-route53-resolver-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Route53 Resolver Vulnerability Disclosure
+  name: Amazon Route 53 Resolver Vulnerability Disclosure
   slug: amazon-route53-resolver-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Route53 Resolver Trust Center
+  name: Amazon Route 53 Resolver Trust Center
   slug: amazon-route53-resolver-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-route53-resolver

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Dremio Intelligent Lakehouse Platform Agentic Access
+  name: Dremio | Intelligent Lakehouse Platform Agentic Access
   operation_count: 20
   slug: dremio-intelligent-lakehouse-platform-agentic-access
   summary_line: 20 operations · 9 acting
@@ -402,12 +406,42 @@ common:
   title: ''
   type: Blog
   url: https://www.dremio.com/blog/feed/
+- group: commercial
+  href: https://artifacts.apis.io/dremio-intelligent-lakehouse-platform/terms/dremio-intelligent-lakehouse-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dremio-intelligent-lakehouse-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dremio-intelligent-lakehouse-platform/privacy/dremio-intelligent-lakehouse-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dremio-intelligent-lakehouse-platform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dremio-intelligent-lakehouse-platform/compliance/dremio-intelligent-lakehouse-platform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dremio-intelligent-lakehouse-platform-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dremio-intelligent-lakehouse-platform/eligibility/dremio-intelligent-lakehouse-platform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dremio-intelligent-lakehouse-platform-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dremio-intelligent-lakehouse-platform/ai-preferences/dremio-intelligent-lakehouse-platform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dremio-intelligent-lakehouse-platform-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dremio-intelligent-lakehouse-platform/data-license/dremio-intelligent-lakehouse-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dremio-intelligent-lakehouse-platform-data-license.yml
 created: '2025-07-15'
 description: Dremio is an agentic lakehouse platform built natively on Apache Iceberg, Polaris, and Arrow, combining AI-powered analytics with unified data access and governance across multiple data sources without requiring ETL pipelines.
 finops:
 - has_sources: true
   method: derived
-  name: Dremio Intelligent Lakehouse Platform Finops
+  name: Dremio | Intelligent Lakehouse Platform Finops
   primary_unit: dcu (dremio compute unit)
   service_category: ''
   slug: dremio-intelligent-lakehouse-platform-finops
@@ -422,21 +456,21 @@ modified: '2026-09-06'
 name: Dremio | Intelligent Lakehouse Platform
 nav: Providers
 network: true
-overview: 'Dremio | Intelligent Lakehouse Platform publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Catalog API, Jobs API, and 6 more. Tagged areas include Data, Analytics, Lakehouse, Apache Iceberg, and SQL.
+overview: 'Dremio | Intelligent Lakehouse Platform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, Catalog API, Jobs API, and 6 more. Tagged areas include Data, Analytics, Lakehouse, Apache Iceberg, and SQL.
 
 
   The Dremio | Intelligent Lakehouse Platform catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dremio | Intelligent Lakehouse Platform''s developer surface includes CLI, changelog, sandbox, API reference, getting-started guide, pricing, signup flow, and 37 more developer resources.'
+  Dremio | Intelligent Lakehouse Platform''s developer surface includes CLI, changelog, sandbox, API reference, getting-started guide, pricing, signup flow, and 43 more developer resources.'
 plans:
-- name: Dremio Intelligent Lakehouse Platform Plans Pricing
+- name: Dremio | Intelligent Lakehouse Platform Plans Pricing
   plan_count: 2
   slug: dremio-intelligent-lakehouse-platform-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 9
-  name: Dremio Intelligent Lakehouse Platform Rate Limits
+  name: Dremio | Intelligent Lakehouse Platform Rate Limits
   slug: dremio-intelligent-lakehouse-platform-rate-limits
 rules:
 - authorship: generated
@@ -452,15 +486,32 @@ rules:
     warn: 1
   slug: dremio-intelligent-lakehouse-platform-rules
 scopes:
-- name: Dremio Intelligent Lakehouse Platform Scopes
+- name: Dremio | Intelligent Lakehouse Platform Scopes
   scope_count: 2
   slug: dremio-intelligent-lakehouse-platform-scopes
   summary_line: 2 scopes · clientCredentials/authorizationCode/tokenExchange
 score:
   band: exemplar
-  composite: 69.0
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.31
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -468,18 +519,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 44.8
+    contract_quality: 50.8
     developer_ergonomics: 80.4
     discoverability: 68.3
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.0
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -496,8 +547,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -505,19 +556,19 @@ score:
 screenshot: https://apis.io/screenshots/dremio-intelligent-lakehouse-platform/dremio-intelligent-lakehouse-platform-2026-06-20T180225.png
 security:
 - kind: authentication
-  name: Dremio Intelligent Lakehouse Platform Authentication
+  name: Dremio | Intelligent Lakehouse Platform Authentication
   slug: dremio-intelligent-lakehouse-platform-authentication
   summary_line: http/oauth2 · 6 schemes
 - kind: domain-security
-  name: Dremio Intelligent Lakehouse Platform Domain Security
+  name: Dremio | Intelligent Lakehouse Platform Domain Security
   slug: dremio-intelligent-lakehouse-platform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dremio Intelligent Lakehouse Platform Vulnerability Disclosure
+  name: Dremio | Intelligent Lakehouse Platform Vulnerability Disclosure
   slug: dremio-intelligent-lakehouse-platform-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Dremio Intelligent Lakehouse Platform Trust Center
+  name: Dremio | Intelligent Lakehouse Platform Trust Center
   slug: dremio-intelligent-lakehouse-platform-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001:2022, HIPAA
 skill_count: 4

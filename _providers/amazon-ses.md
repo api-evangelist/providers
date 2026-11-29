@@ -27,32 +27,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
-  human_in_the_loop: 0
-  name: Amazon Ses Agentic Access
-  operation_count: 86
+- acting_count: 154
+  human_in_the_loop: 3
+  name: Amazon SES Agentic Access
+  operation_count: 235
   slug: amazon-ses-agentic-access
-  summary_line: 86 operations · 54 acting
-api_count: 2
+  summary_line: 235 operations · 154 acting · 3 human-in-the-loop
+api_count: 31
 apis:
 - description: Official AWS documentation for Amazon Simple Email Service, providing comprehensive guides, API references, and tutorials for email sending and management.
   name: Amazon SES Documentation
@@ -62,7 +66,7 @@ apis:
   slug: amazon-ses-openapi
 - description: The APIs.guru maintained OpenAPI definition for the Amazon SES API.
   name: Amazon SES OpenAPI (APIs.guru)
-  slug: amazon-ses-openapi-apisguru
+  slug: amazon-ses-openapi-apis-guru
 - description: JSON Schema definitions for the Amazon SES API request and response objects.
   name: Amazon SES JSON Schema
   slug: amazon-ses-json-schema
@@ -101,27 +105,393 @@ apis:
   - id: CreateConfigurationSet
     intent: Create a configuration set
     question: How do I create a new group of sending rules to apply to the emails I send?
-  - id: ListConfigurationSets
-    intent: List configuration sets in the region
-    question: Which configuration sets exist on my Amazon SES account in this region?
-  - id: CreateConfigurationSetEventDestination
-    intent: Add an event destination to a configuration set
-    question: How do I start publishing delivery, bounce and complaint events from a configuration set somewhere new?
-  - id: GetConfigurationSetEventDestinations
-    intent: List a configuration set's event destinations
-    question: Where are the bounce, open and click events for a configuration set being sent?
-  - id: CreateContact
-    intent: Add a contact to a contact list
-    question: How do I add a new recipient's email address to one of my contact lists?
-  - id: ListContacts
-    intent: List the contacts on a contact list
-    question: Who is subscribed to one of my contact lists?
   - id: CreateContactList
     intent: Create a contact list
     question: How do I set up a new contact list with subscription topics?
-  phrasing_ops: 86
+  - id: ListContactLists
+    intent: List all contact lists
+    question: What contact lists do I have set up for subscription management?
+  - id: CreateCustomVerificationEmailTemplate
+    intent: Create a custom verification email template
+    question: Can I brand the email people get when I verify their address, with my own subject and redirect pages?
+  - id: ListCustomVerificationEmailTemplates
+    intent: List custom verification email templates
+    question: Which custom verification email templates have I created in this region?
+  - id: CreateDedicatedIpPool
+    intent: Create a dedicated IP pool
+    question: How do I create a new pool to group my dedicated sending IP addresses?
+  - id: ListDedicatedIpPools
+    intent: List dedicated IP pools
+    question: What dedicated IP pools do I have in this region?
+  phrasing_ops: 73
   slug: amazon-ses-email-api
-artifact_total: 43
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Addon Instance API from Amazon SES — 4 operation(s) for ses addon instance.
+  name: Amazon SES Ses Addon Instance API
+  phrasing_intents:
+  - id: CreateAddonInstance
+    intent: Create an Add-on instance for a subscription
+    question: How do I create an Add-on instance for an SES subscription?
+  - id: GetAddonInstance
+    intent: Get an Add-on instance
+    question: What subscription and state does an Add-on instance belong to?
+  - id: DeleteAddonInstance
+    intent: Delete an Add-on instance
+    question: How do I delete an Add-on instance?
+  - id: ListAddonInstances
+    intent: List Add-on instances in my account
+    question: Which Add-on instances exist in my account?
+  phrasing_ops: 4
+  slug: amazon-ses-addon-instance-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Addon Subscription API from Amazon SES — 4 operation(s) for ses addon subscription.
+  name: Amazon SES Ses Addon Subscription API
+  phrasing_intents:
+  - id: CreateAddonSubscription
+    intent: Subscribe to an Add On
+    question: How do I accept the terms of an Add On and start using it?
+  - id: GetAddonSubscription
+    intent: Get an Add On subscription
+    question: What are the details of one Add On subscription?
+  - id: DeleteAddonSubscription
+    intent: Delete an Add On subscription
+    question: How do I cancel my subscription to an Add On?
+  - id: ListAddonSubscriptions
+    intent: List Add On subscriptions
+    question: Which Add On subscriptions do I have?
+  phrasing_ops: 4
+  slug: amazon-ses-addon-subscription-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Address List API from Amazon SES — 4 operation(s) for ses address list.
+  name: Amazon SES Ses Address List API
+  phrasing_intents:
+  - id: CreateAddressList
+    intent: Create an address list
+    question: How do I create a list of email addresses I can send to?
+  - id: GetAddressList
+    intent: Get an address list
+    question: What addresses are in a given address list?
+  - id: DeleteAddressList
+    intent: Delete an address list
+    question: How do I remove an address list I no longer use?
+  - id: ListAddressLists
+    intent: List address lists
+    question: Which address lists exist in my account?
+  phrasing_ops: 4
+  slug: amazon-ses-address-list-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Address List Import Job API from Amazon SES — 5 operation(s) for ses address list import job.
+  name: Amazon SES Ses Address List Import Job API
+  phrasing_intents:
+  - id: CreateAddressListImportJob
+    intent: Import contacts into an address list
+    question: How do I load a CSV of contacts into an address list?
+  - id: GetAddressListImportJob
+    intent: Get an address list import job
+    question: Has my address list import job finished?
+  - id: ListAddressListImportJobs
+    intent: List import jobs for an address list
+    question: Which import jobs have run on an address list?
+  - id: StartAddressListImportJob
+    intent: Start an address list import job
+    question: How do I kick off an import of my email addresses into an address list?
+  - id: StopAddressListImportJob
+    intent: Stop an address list import job
+    question: How do I halt an address list import job that is still running?
+  phrasing_ops: 5
+  slug: amazon-ses-address-list-import-job-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Archive API from Amazon SES — 5 operation(s) for ses archive.
+  name: Amazon SES Ses Archive API
+  phrasing_intents:
+  - id: CreateArchive
+    intent: Create an email archive
+    question: How do I create a new archive to store and retain emails?
+  - id: GetArchive
+    intent: Get an email archive
+    question: What are the current details and state of an email archive?
+  - id: UpdateArchive
+    intent: Update an email archive
+    question: Can I rename an existing email archive?
+  - id: DeleteArchive
+    intent: Delete an email archive
+    question: What happens to emails in an archive once I delete it?
+  - id: ListArchives
+    intent: List email archives
+    question: Which email archives exist in my account?
+  phrasing_ops: 5
+  slug: amazon-ses-archive-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Archive Export API from Amazon SES — 4 operation(s) for ses archive export.
+  name: Amazon SES Ses Archive Export API
+  phrasing_intents:
+  - id: GetArchiveExport
+    intent: Get an email archive export job
+    question: Has my email archive export finished?
+  - id: ListArchiveExports
+    intent: List email archive export jobs
+    question: Which archive export jobs have run on an archive?
+  - id: StartArchiveExport
+    intent: Export emails from an archive
+    question: How do I export emails from an archive to S3?
+  - id: StopArchiveExport
+    intent: Stop an email archive export
+    question: How do I cancel an archive export that is still in progress?
+  phrasing_ops: 4
+  slug: amazon-ses-archive-export-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Archive Search API from Amazon SES — 3 operation(s) for ses archive search.
+  name: Amazon SES Ses Archive Search API
+  phrasing_intents:
+  - id: GetArchiveSearch
+    intent: Get an email archive search job
+    question: Has my archive search finished?
+  - id: StartArchiveSearch
+    intent: Search emails in an archive
+    question: How do I search emails in an archive for a date range?
+  - id: StopArchiveSearch
+    intent: Stop an email archive search
+    question: How do I cancel an archive search that is still running?
+  phrasing_ops: 3
+  slug: amazon-ses-archive-search-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Configuration Set Tracking Option API from Amazon SES — 3 operation(s) for ses configuration set tracking option.
+  name: Amazon SES Ses Configuration Set Tracking Option API
+  phrasing_intents:
+  - id: CreateConfigurationSetTrackingOptions
+    intent: Associate a custom domain with a configuration set
+    question: How do I start tracking opens and clicks on my own subdomain?
+  - id: DeleteConfigurationSetTrackingOptions
+    intent: Remove a custom domain from a configuration set
+    question: How do I stop tracking opens and clicks on my own domain?
+  - id: UpdateConfigurationSetTrackingOptions
+    intent: Change a configuration set's tracking domain
+    question: Can I switch an existing configuration set to a different tracking domain?
+  phrasing_ops: 3
+  slug: amazon-ses-configuration-set-tracking-option-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Identity Policy API from Amazon SES — 4 operation(s) for ses identity policy.
+  name: Amazon SES Ses Identity Policy API
+  phrasing_intents:
+  - id: DeleteIdentityPolicy
+    intent: Delete a sending authorization policy
+    question: How do I revoke a sender's authorization for my domain?
+  - id: GetIdentityPolicies
+    intent: Get sending authorization policies
+    question: What does each sending authorization policy on my domain contain?
+  - id: ListIdentityPolicies
+    intent: List sending authorization policies
+    question: Which sender policies are attached to my domain?
+  - id: PutIdentityPolicy
+    intent: Add or update a sending authorization policy
+    question: How do I let another sender use my domain?
+  phrasing_ops: 4
+  slug: amazon-ses-identity-policy-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Ingress Point API from Amazon SES — 5 operation(s) for ses ingress point.
+  name: Amazon SES Ses Ingress Point API
+  phrasing_intents:
+  - id: CreateIngressPoint
+    intent: Create an ingress endpoint for inbound email
+    question: How do I set up an inbound email endpoint for my SES mailbox?
+  - id: GetIngressPoint
+    intent: Get an ingress endpoint's configuration
+    question: What rule set and traffic policy is attached to my ingress endpoint?
+  - id: UpdateIngressPoint
+    intent: Update an ingress endpoint's configuration
+    question: How do I change the rule set on an existing ingress endpoint?
+  - id: DeleteIngressPoint
+    intent: Delete an ingress endpoint
+    question: How do I remove an inbound email endpoint I no longer need?
+  - id: ListIngressPoints
+    intent: List all ingress endpoints
+    question: Which inbound email endpoints do I have provisioned?
+  phrasing_ops: 5
+  slug: amazon-ses-ingress-point-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Operations API from Amazon SES — 47 operation(s) for ses operations.
+  name: Amazon SES Ses Operations API
+  phrasing_intents:
+  - id: CloneReceiptRuleSet
+    intent: Clone a receipt rule set
+    question: How do I duplicate an existing receipt rule set?
+  - id: ReorderReceiptRuleSet
+    intent: Reorder a receipt rule set
+    question: How do I change the order of rules in a receipt rule set?
+  - id: VerifyDomainDkim
+    intent: Get DKIM tokens for a domain
+    question: How do I get the DKIM tokens to verify a domain for Easy DKIM?
+  - id: VerifyDomainIdentity
+    intent: Verify a domain identity
+    question: How do I verify a domain so I can send email from it?
+  - id: VerifyEmailAddress
+    intent: Verify an email address (deprecated)
+    question: Is there a deprecated way to verify an email address?
+  - id: VerifyEmailIdentity
+    intent: Verify an email address
+    question: How do I verify a new email address so I can send from it?
+  - id: DescribeConfigurationSet
+    intent: Describe a configuration set
+    question: What are the details of a configuration set?
+  - id: DeleteIdentity
+    intent: Delete a verified identity
+    question: How do I stop sending email from a domain or address?
+  phrasing_ops: 47
+  slug: amazon-ses-operations-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Receipt Filter API from Amazon SES — 3 operation(s) for ses receipt filter.
+  name: Amazon SES Ses Receipt Filter API
+  phrasing_intents:
+  - id: CreateReceiptFilter
+    intent: Create an IP address filter
+    question: How do I block traffic from a specific IP address range?
+  - id: DeleteReceiptFilter
+    intent: Delete an IP address filter
+    question: How do I remove an IP filter I no longer need?
+  - id: ListReceiptFilters
+    intent: List IP address filters for receiving email
+    question: Which IP address filters are set up on our SES account in this region?
+  phrasing_ops: 3
+  slug: amazon-ses-receipt-filter-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Receipt Rule API from Amazon SES — 4 operation(s) for ses receipt rule.
+  name: Amazon SES Ses Receipt Rule API
+  phrasing_intents:
+  - id: CreateReceiptRule
+    intent: Add a receipt rule to a rule set
+    question: How do I add a new rule to an existing receipt rule set?
+  - id: DeleteReceiptRule
+    intent: Delete a receipt rule
+    question: How do I remove a rule from a receipt rule set?
+  - id: DescribeReceiptRule
+    intent: Get a receipt rule's details
+    question: What actions and targets does a specific receipt rule have?
+  - id: UpdateReceiptRule
+    intent: Update a receipt rule
+    question: How do I change the actions of an existing receipt rule?
+  phrasing_ops: 4
+  slug: amazon-ses-receipt-rule-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Receipt Rule Set API from Amazon SES — 4 operation(s) for ses receipt rule set.
+  name: Amazon SES Ses Receipt Rule Set API
+  phrasing_intents:
+  - id: CreateReceiptRuleSet
+    intent: Create a receipt rule set
+    question: How do I create a new rule set to filter incoming mail?
+  - id: DeleteReceiptRuleSet
+    intent: Delete a receipt rule set
+    question: How do I remove a rule set I no longer use?
+  - id: DescribeReceiptRuleSet
+    intent: Describe a receipt rule set
+    question: What rules are in a particular receipt rule set?
+  - id: ListReceiptRuleSets
+    intent: List receipt rule sets
+    question: Which receipt rule sets exist in my account?
+  phrasing_ops: 4
+  slug: amazon-ses-receipt-rule-set-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Relay API from Amazon SES — 5 operation(s) for ses relay.
+  name: Amazon SES Ses Relay API
+  phrasing_intents:
+  - id: CreateRelay
+    intent: Create an email relay
+    question: How do I relay incoming emails to my own SMTP server?
+  - id: GetRelay
+    intent: Get an email relay
+    question: What server and port does a relay use?
+  - id: UpdateRelay
+    intent: Update an email relay
+    question: How do I change the server a relay forwards to?
+  - id: DeleteRelay
+    intent: Delete an email relay
+    question: How do I stop relaying emails by removing a relay?
+  - id: ListRelays
+    intent: List email relays
+    question: Which relays have I set up for incoming email?
+  phrasing_ops: 5
+  slug: amazon-ses-relay-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Rule Set API from Amazon SES — 5 operation(s) for ses rule set.
+  name: Amazon SES Ses Rule Set API
+  phrasing_intents:
+  - id: CreateRuleSet
+    intent: Create a rule set for email filtering
+    question: How do I create a new rule set to filter incoming mail?
+  - id: GetRuleSet
+    intent: Get a rule set's rules
+    question: What rules are in a particular rule set?
+  - id: UpdateRuleSet
+    intent: Update a rule set's rules
+    question: Can I replace the rules in an existing rule set?
+  - id: DeleteRuleSet
+    intent: Delete a rule set
+    question: How do I delete a rule set I no longer use?
+  - id: ListRuleSets
+    intent: List my rule sets
+    question: Which rule sets exist in my account?
+  phrasing_ops: 5
+  slug: amazon-ses-rule-set-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Template API from Amazon SES — 5 operation(s) for ses template.
+  name: Amazon SES Ses Template API
+  phrasing_intents:
+  - id: CreateTemplate
+    intent: Create an email template
+    question: How do I save a reusable email template for sending personalized messages?
+  - id: DeleteTemplate
+    intent: Delete an email template
+    question: How do I remove an email template I no longer send?
+  - id: GetTemplate
+    intent: Get an email template
+    question: What subject, HTML and text does a saved template contain?
+  - id: ListTemplates
+    intent: List email templates
+    question: Which email templates do I have in my account?
+  - id: UpdateTemplate
+    intent: Update an email template
+    question: How do I change the subject or body of an existing template?
+  phrasing_ops: 5
+  slug: amazon-ses-template-api
+- baseURL: https://email.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Ses Traffic Policy API from Amazon SES — 5 operation(s) for ses traffic policy.
+  name: Amazon SES Ses Traffic Policy API
+  phrasing_intents:
+  - id: CreateTrafficPolicy
+    intent: Create a traffic policy
+    question: How do I block messages that exceed a certain size?
+  - id: GetTrafficPolicy
+    intent: Get a traffic policy
+    question: What conditions and default action does a traffic policy use?
+  - id: UpdateTrafficPolicy
+    intent: Update a traffic policy
+    question: Can I change the default action of an existing traffic policy?
+  - id: DeleteTrafficPolicy
+    intent: Delete a traffic policy
+    question: How do I remove a traffic policy?
+  - id: ListTrafficPolicies
+    intent: List traffic policies
+    question: Which traffic policies are configured?
+  phrasing_ops: 5
+  slug: amazon-ses-traffic-policy-api
+artifact_total: 176
 asyncapis:
 - description: ''
   name: Amazon Ses Events
@@ -143,6 +513,55 @@ collections:
   name: Amazon SES Amazon Simple Email Service (SES)
   slug: open-amazon-ses
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-ses/capabilities/amazon-ses-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-ses-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ses/rules/amazon-ses-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ses-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ses/rules/amazon-ses-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ses-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ses/rules/amazon-ses-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ses-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ses/vocabulary/amazon-ses-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ses-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-ses/lifecycle/amazon-ses-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-ses-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ses/hosts/amazon-ses-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ses-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ses/integrations/amazon-ses-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-ses-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ses/vendors/amazon-ses-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ses-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -320,15 +739,15 @@ common:
   type: Vocabulary
   url: vocabulary/amazon-ses-vocabulary.yaml
 - group: docs
-  href: https://artifacts.apis.io/amazon-ses/openapi/_original/amazon-ses-openapi.yml
+  href: https://artifacts.apis.io/amazon-ses/openapi/_superseded/amazon-ses-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/amazon-ses-openapi.yml
+  url: openapi/_superseded/amazon-ses-openapi.yml
 - group: docs
-  href: https://artifacts.apis.io/amazon-ses/openapi/_original/amazon-ses-sesv2-openapi.yml
+  href: https://artifacts.apis.io/amazon-ses/openapi/_superseded/amazon-ses-sesv2-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/amazon-ses-sesv2-openapi.yml
+  url: openapi/_superseded/amazon-ses-sesv2-openapi.yml
 - group: build
   href: https://artifacts.apis.io/amazon-ses/packages/amazon-ses-packages.yml
   title: ''
@@ -464,40 +883,397 @@ common:
   title: ''
   type: PostmanCollection
   url: collections/amazon-ses.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ses/terms/amazon-ses-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ses-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ses/compliance/amazon-ses-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ses-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-ses/ai-preferences/amazon-ses-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-ses-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Simple Email Service (SES) is AWS's cloud email platform for sending and receiving mail at scale — marketing, notification and transactional. The current contract is the SES v2 API (version 2019-09-27), an 86-operation REST-JSON service authenticated with AWS Signature Version 4 and reached at a regional endpoint, alongside an SMTP submission interface on ports 25/465/587/2465/2587. It covers email sending and templated bulk sends, domain and address identity verification with DKIM, SPF and DMARC alignment, configuration sets and event publishing to SNS, EventBridge, CloudWatch and Firehose, contact lists and subscription topics, account and configuration-set suppression lists, dedicated IP pools both managed and standard, tenants for per-workload reputation isolation, and Virtual Deliverability Manager for inbox placement and reputation reporting. Mail Manager adds inbound processing with ingress points, traffic policies, rule sets, relays and archives. Every new account
   starts in the SES sandbox, and a published mailbox simulator forces delivery, bounce, complaint and out-of-office outcomes on demand.
 examples:
 - key_count: 7
-  name: Amazon Ses Emailmessage Example
+  name: Amazon SES Emailmessage Example
   slug: amazon-ses-emailmessage-example
 - key_count: 3
-  name: Amazon Ses Openapi Email Message Example
+  name: Amazon SES Openapi Email Message Example
   slug: amazon-ses-openapi-email-message-example
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Ses Finops
+  name: Amazon SES Finops
   primary_unit: 1,000 emails
   service_category: ''
   slug: amazon-ses-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: CreateAddonInstanceRequest
+  property_count: 3
+  slug: amazon-ses-create-addon-instance-request
+- name: CreateAddonInstanceResponse
+  property_count: 1
+  slug: amazon-ses-create-addon-instance-response
+- name: CreateAddonSubscriptionRequest
+  property_count: 3
+  slug: amazon-ses-create-addon-subscription-request
+- name: CreateAddonSubscriptionResponse
+  property_count: 1
+  slug: amazon-ses-create-addon-subscription-response
+- name: CreateAddressListImportJobRequest
+  property_count: 4
+  slug: amazon-ses-create-address-list-import-job-request
+- name: CreateAddressListImportJobResponse
+  property_count: 2
+  slug: amazon-ses-create-address-list-import-job-response
+- name: CreateAddressListRequest
+  property_count: 3
+  slug: amazon-ses-create-address-list-request
+- name: CreateArchiveRequest
+  property_count: 5
+  slug: amazon-ses-create-archive-request
+- name: CreateArchiveResponse
+  property_count: 1
+  slug: amazon-ses-create-archive-response
+- name: CreateConfigurationSetTrackingOptionsRequest
+  property_count: 2
+  slug: amazon-ses-create-configuration-set-tracking-options-request
+- name: CreateConfigurationSetTrackingOptionsResponse
+  property_count: 0
+  slug: amazon-ses-create-configuration-set-tracking-options-response
+- name: CreateIngressPointRequest
+  property_count: 9
+  slug: amazon-ses-create-ingress-point-request
+- name: CreateReceiptFilterRequest
+  property_count: 1
+  slug: amazon-ses-create-receipt-filter-request
+- name: CreateReceiptFilterResponse
+  property_count: 0
+  slug: amazon-ses-create-receipt-filter-response
+- name: CreateReceiptRuleRequest
+  property_count: 3
+  slug: amazon-ses-create-receipt-rule-request
+- name: CreateReceiptRuleResponse
+  property_count: 0
+  slug: amazon-ses-create-receipt-rule-response
+- name: CreateReceiptRuleSetRequest
+  property_count: 1
+  slug: amazon-ses-create-receipt-rule-set-request
+- name: CreateRelayRequest
+  property_count: 6
+  slug: amazon-ses-create-relay-request
+- name: CreateRelayResponse
+  property_count: 1
+  slug: amazon-ses-create-relay-response
+- name: CreateRuleSetRequest
+  property_count: 4
+  slug: amazon-ses-create-rule-set-request
+- name: CreateTemplateRequest
+  property_count: 1
+  slug: amazon-ses-create-template-request
+- name: CreateTrafficPolicyRequest
+  property_count: 6
+  slug: amazon-ses-create-traffic-policy-request
+- name: DeleteAddressListRequest
+  property_count: 1
+  slug: amazon-ses-delete-address-list-request
+- name: DeleteConfigurationSetTrackingOptionsRequest
+  property_count: 1
+  slug: amazon-ses-delete-configuration-set-tracking-options-request
+- name: DeleteConfigurationSetTrackingOptionsResponse
+  property_count: 0
+  slug: amazon-ses-delete-configuration-set-tracking-options-response
+- name: DeleteIdentityPolicyRequest
+  property_count: 2
+  slug: amazon-ses-delete-identity-policy-request
+- name: DeleteReceiptFilterRequest
+  property_count: 1
+  slug: amazon-ses-delete-receipt-filter-request
+- name: DeleteReceiptFilterResponse
+  property_count: 0
+  slug: amazon-ses-delete-receipt-filter-response
+- name: DeleteReceiptRuleRequest
+  property_count: 2
+  slug: amazon-ses-delete-receipt-rule-request
+- name: DeleteReceiptRuleSetRequest
+  property_count: 1
+  slug: amazon-ses-delete-receipt-rule-set-request
+- name: DeleteRuleSetRequest
+  property_count: 1
+  slug: amazon-ses-delete-rule-set-request
+- name: DeleteTemplateRequest
+  property_count: 1
+  slug: amazon-ses-delete-template-request
+- name: DeleteTrafficPolicyRequest
+  property_count: 1
+  slug: amazon-ses-delete-traffic-policy-request
+- name: DescribeReceiptRuleRequest
+  property_count: 2
+  slug: amazon-ses-describe-receipt-rule-request
+- name: DescribeReceiptRuleResponse
+  property_count: 1
+  slug: amazon-ses-describe-receipt-rule-response
+- name: DescribeReceiptRuleSetRequest
+  property_count: 1
+  slug: amazon-ses-describe-receipt-rule-set-request
+- name: DescribeReceiptRuleSetResponse
+  property_count: 2
+  slug: amazon-ses-describe-receipt-rule-set-response
+- name: EmailSendEmailRequest
+  property_count: 13
+  slug: amazon-ses-email-send-email-request
 - name: EmailMessage
   property_count: 7
   slug: amazon-ses-emailmessage
+- name: GetAccountResponse
+  property_count: 9
+  slug: amazon-ses-get-account-response
+- name: GetAddonInstanceRequest
+  property_count: 1
+  slug: amazon-ses-get-addon-instance-request
+- name: GetAddonInstanceResponse
+  property_count: 4
+  slug: amazon-ses-get-addon-instance-response
+- name: GetAddonSubscriptionRequest
+  property_count: 1
+  slug: amazon-ses-get-addon-subscription-request
+- name: GetAddonSubscriptionResponse
+  property_count: 3
+  slug: amazon-ses-get-addon-subscription-response
+- name: GetAddressListImportJobRequest
+  property_count: 1
+  slug: amazon-ses-get-address-list-import-job-request
+- name: GetAddressListImportJobResponse
+  property_count: 12
+  slug: amazon-ses-get-address-list-import-job-response
+- name: GetAddressListRequest
+  property_count: 1
+  slug: amazon-ses-get-address-list-request
+- name: GetAddressListResponse
+  property_count: 5
+  slug: amazon-ses-get-address-list-response
+- name: GetArchiveExportRequest
+  property_count: 1
+  slug: amazon-ses-get-archive-export-request
+- name: GetArchiveExportResponse
+  property_count: 7
+  slug: amazon-ses-get-archive-export-response
+- name: GetArchiveResponse
+  property_count: 8
+  slug: amazon-ses-get-archive-response
+- name: GetArchiveSearchRequest
+  property_count: 1
+  slug: amazon-ses-get-archive-search-request
+- name: GetArchiveSearchResponse
+  property_count: 6
+  slug: amazon-ses-get-archive-search-response
+- name: GetEmailIdentityResponse
+  property_count: 10
+  slug: amazon-ses-get-email-identity-response
+- name: GetIdentityPoliciesRequest
+  property_count: 2
+  slug: amazon-ses-get-identity-policies-request
+- name: GetIdentityPoliciesResponse
+  property_count: 1
+  slug: amazon-ses-get-identity-policies-response
+- name: GetIngressPointRequest
+  property_count: 2
+  slug: amazon-ses-get-ingress-point-request
+- name: GetIngressPointResponse
+  property_count: 13
+  slug: amazon-ses-get-ingress-point-response
+- name: GetRelayResponse
+  property_count: 8
+  slug: amazon-ses-get-relay-response
+- name: GetRuleSetResponse
+  property_count: 6
+  slug: amazon-ses-get-rule-set-response
+- name: GetTemplateRequest
+  property_count: 1
+  slug: amazon-ses-get-template-request
+- name: GetTrafficPolicyResponse
+  property_count: 8
+  slug: amazon-ses-get-traffic-policy-response
+- name: ListAddonInstancesRequest
+  property_count: 2
+  slug: amazon-ses-list-addon-instances-request
+- name: ListAddonInstancesResponse
+  property_count: 2
+  slug: amazon-ses-list-addon-instances-response
+- name: ListAddonSubscriptionsRequest
+  property_count: 2
+  slug: amazon-ses-list-addon-subscriptions-request
+- name: ListAddonSubscriptionsResponse
+  property_count: 2
+  slug: amazon-ses-list-addon-subscriptions-response
+- name: ListAddressListImportJobsRequest
+  property_count: 3
+  slug: amazon-ses-list-address-list-import-jobs-request
+- name: ListAddressListImportJobsResponse
+  property_count: 2
+  slug: amazon-ses-list-address-list-import-jobs-response
+- name: ListAddressListsRequest
+  property_count: 2
+  slug: amazon-ses-list-address-lists-request
+- name: ListAddressListsResponse
+  property_count: 2
+  slug: amazon-ses-list-address-lists-response
+- name: ListArchiveExportsRequest
+  property_count: 3
+  slug: amazon-ses-list-archive-exports-request
+- name: ListArchiveExportsResponse
+  property_count: 2
+  slug: amazon-ses-list-archive-exports-response
+- name: ListArchivesRequest
+  property_count: 2
+  slug: amazon-ses-list-archives-request
+- name: ListArchivesResponse
+  property_count: 2
+  slug: amazon-ses-list-archives-response
+- name: ListIdentityPoliciesRequest
+  property_count: 1
+  slug: amazon-ses-list-identity-policies-request
+- name: ListIdentityPoliciesResponse
+  property_count: 1
+  slug: amazon-ses-list-identity-policies-response
+- name: ListIngressPointsRequest
+  property_count: 2
+  slug: amazon-ses-list-ingress-points-request
+- name: ListIngressPointsResponse
+  property_count: 2
+  slug: amazon-ses-list-ingress-points-response
+- name: ListReceiptFiltersRequest
+  property_count: 0
+  slug: amazon-ses-list-receipt-filters-request
+- name: ListReceiptFiltersResponse
+  property_count: 1
+  slug: amazon-ses-list-receipt-filters-response
+- name: ListReceiptRuleSetsRequest
+  property_count: 1
+  slug: amazon-ses-list-receipt-rule-sets-request
+- name: ListReceiptRuleSetsResponse
+  property_count: 2
+  slug: amazon-ses-list-receipt-rule-sets-response
+- name: ListRelaysRequest
+  property_count: 2
+  slug: amazon-ses-list-relays-request
+- name: ListRelaysResponse
+  property_count: 2
+  slug: amazon-ses-list-relays-response
+- name: ListRuleSetsRequest
+  property_count: 2
+  slug: amazon-ses-list-rule-sets-request
+- name: ListRuleSetsResponse
+  property_count: 2
+  slug: amazon-ses-list-rule-sets-response
+- name: ListTemplatesRequest
+  property_count: 2
+  slug: amazon-ses-list-templates-request
+- name: ListTemplatesResponse
+  property_count: 2
+  slug: amazon-ses-list-templates-response
+- name: ListTrafficPoliciesRequest
+  property_count: 2
+  slug: amazon-ses-list-traffic-policies-request
+- name: ListTrafficPoliciesResponse
+  property_count: 2
+  slug: amazon-ses-list-traffic-policies-response
 - name: EmailMessage
   property_count: 3
   slug: amazon-ses-openapi-email-message
+- name: PutEmailIdentityDkimSigningAttributesResponse
+  property_count: 3
+  slug: amazon-ses-put-email-identity-dkim-signing-attributes-response
+- name: PutIdentityPolicyRequest
+  property_count: 3
+  slug: amazon-ses-put-identity-policy-request
+- name: SendBounceRequest
+  property_count: 6
+  slug: amazon-ses-send-bounce-request
+- name: SendBulkEmailRequest
+  property_count: 12
+  slug: amazon-ses-send-bulk-email-request
+- name: SendBulkTemplatedEmailRequest
+  property_count: 11
+  slug: amazon-ses-send-bulk-templated-email-request
+- name: SendEmailRequest
+  property_count: 9
+  slug: amazon-ses-send-email-request
+- name: SendRawEmailRequest
+  property_count: 8
+  slug: amazon-ses-send-raw-email-request
+- name: SendTemplatedEmailRequest
+  property_count: 11
+  slug: amazon-ses-send-templated-email-request
+- name: SetIdentityMailFromDomainRequest
+  property_count: 3
+  slug: amazon-ses-set-identity-mail-from-domain-request
+- name: SetIdentityNotificationTopicRequest
+  property_count: 3
+  slug: amazon-ses-set-identity-notification-topic-request
+- name: StartArchiveExportRequest
+  property_count: 7
+  slug: amazon-ses-start-archive-export-request
+- name: StartArchiveSearchRequest
+  property_count: 5
+  slug: amazon-ses-start-archive-search-request
+- name: StartArchiveSearchResponse
+  property_count: 1
+  slug: amazon-ses-start-archive-search-response
+- name: StopArchiveExportRequest
+  property_count: 1
+  slug: amazon-ses-stop-archive-export-request
+- name: StopArchiveSearchRequest
+  property_count: 1
+  slug: amazon-ses-stop-archive-search-request
+- name: StopArchiveSearchResponse
+  property_count: 0
+  slug: amazon-ses-stop-archive-search-response
+- name: UpdateArchiveRequest
+  property_count: 3
+  slug: amazon-ses-update-archive-request
+- name: UpdateConfigurationSetTrackingOptionsRequest
+  property_count: 2
+  slug: amazon-ses-update-configuration-set-tracking-options-request
+- name: UpdateConfigurationSetTrackingOptionsResponse
+  property_count: 0
+  slug: amazon-ses-update-configuration-set-tracking-options-response
+- name: UpdateIngressPointRequest
+  property_count: 7
+  slug: amazon-ses-update-ingress-point-request
+- name: UpdateReceiptRuleRequest
+  property_count: 2
+  slug: amazon-ses-update-receipt-rule-request
+- name: UpdateRelayRequest
+  property_count: 5
+  slug: amazon-ses-update-relay-request
+- name: UpdateRuleSetRequest
+  property_count: 3
+  slug: amazon-ses-update-rule-set-request
+- name: UpdateTemplateRequest
+  property_count: 1
+  slug: amazon-ses-update-template-request
+- name: UpdateTrafficPolicyRequest
+  property_count: 5
+  slug: amazon-ses-update-traffic-policy-request
 json_structures:
-- name: Amazon Ses Emailmessage Structure
+- name: Amazon SES Emailmessage Structure
   property_count: 7
   slug: amazon-ses-emailmessage-structure
-- name: Amazon Ses Openapi Email Message Structure
+- name: Amazon SES Openapi Email Message Structure
   property_count: 3
   slug: amazon-ses-openapi-email-message-structure
-- name: Amazon Ses Structure
+- name: Amazon SES Structure
   property_count: 0
   slug: amazon-ses-structure
 jsonld:
@@ -522,24 +1298,24 @@ modified: '2026-08-13'
 name: Amazon SES
 nav: Providers
 network: true
-overview: 'Amazon SES publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Email API, and 12 more. Tagged areas include Amazon Web Services, Email, Email Deliverability, Email Service, and Marketing Email.
+overview: 'Amazon SES is listed with 31 APIs on the [APIs.io](https://apis.io/) network, including Email API, Ses Addon Instance API, Ses Addon Subscription API, and 28 more. Tagged areas include Amazon Web Services, Email, Email Deliverability, Email Service, and Marketing Email.
 
 
-  The Amazon SES catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
+  The Amazon SES catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Amazon SES''s developer surface includes developer portal, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 62 more developer resources.'
+  Amazon SES''s developer surface includes developer portal, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 75 more developer resources.'
 plans:
-- name: Amazon Ses Plans Pricing
+- name: Amazon SES Plans Pricing
   plan_count: 12
   slug: amazon-ses-plans-pricing
-- name: Amazon Ses Price Estimates
+- name: Amazon SES Price Estimates
   plan_count: 0
   slug: amazon-ses-price-estimates
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 24
-  name: Amazon Ses Rate Limits
+  name: Amazon SES Rate Limits
   slug: amazon-ses-rate-limits
 rules:
 - authorship: generated
@@ -554,6 +1330,18 @@ rules:
     warn: 3
   slug: amazon-ses-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon SES API Rules
+  rule_count: 62
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-ses-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -567,36 +1355,53 @@ rules:
   slug: amazon-ses-spectral-rules
 score:
   band: exemplar
-  composite: 80.6
+  composite: 83.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 80.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.89
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 71.0
+    artifact_dirs: 47
+    catalog_earned: 83.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 44.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 70.1
+    contract_quality: 82.7
     developer_ergonomics: 86.9
-    discoverability: 58.3
-    operational_transparency: 84.2
+    discoverability: 75.0
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.6
+  previous_composite: 83.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 90.5
+      total: 21
     mcp: first-party
     skills: first-party
   regulatory:
@@ -613,8 +1418,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -622,19 +1427,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-ses/amazon-ses-2026-06-20T171820.png
 security:
 - kind: authentication
-  name: Amazon Ses Authentication
+  name: Amazon SES Authentication
   slug: amazon-ses-authentication
   summary_line: apiKey/sigv4/smtp-credentials · 1 scheme
 - kind: domain-security
-  name: Amazon Ses Domain Security
+  name: Amazon SES Domain Security
   slug: amazon-ses-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Ses Vulnerability Disclosure
+  name: Amazon SES Vulnerability Disclosure
   slug: amazon-ses-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Ses Trust Center
+  name: Amazon SES Trust Center
   slug: amazon-ses-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 2

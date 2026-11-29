@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bfe Agentic Access
+  name: BFE Agentic Access
   operation_count: 7
   slug: bfe-agentic-access
   summary_line: 7 operations
@@ -151,23 +155,33 @@ common:
   title: ''
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/bfe/refs/heads/main/rules/bfe-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/bfe/terms/bfe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bfe-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bfe/data-license/bfe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bfe-data-license.yml
 created: '2025-01-01'
 description: BFE (Beyond Front End) is an open-source layer 7 load balancer developed by Baidu, providing advanced traffic routing, forwarding, and load balancing capabilities with support for HTTP, HTTPS, HTTP/2, WebSocket, TLS, and gRPC. BFE is a CNCF sandbox project licensed under Apache 2.0.
 examples:
 - key_count: 1
-  name: Bfe Monitor Categories Response Example
+  name: BFE Monitor Categories Response Example
   slug: bfe-monitor-categories-response-example
 - key_count: 2
-  name: Bfe Monitor Metrics Response Example
+  name: BFE Monitor Metrics Response Example
   slug: bfe-monitor-metrics-response-example
 - key_count: 1
-  name: Bfe Reload Entries Response Example
+  name: BFE Reload Entries Response Example
   slug: bfe-reload-entries-response-example
 - key_count: 2
-  name: Bfe Reload Entry Example
+  name: BFE Reload Entry Example
   slug: bfe-reload-entry-example
 - key_count: 3
-  name: Bfe Reload Response Example
+  name: BFE Reload Response Example
   slug: bfe-reload-response-example
 features:
 - description: Advanced HTTP/HTTPS/HTTP2 load balancing with pluggable algorithms.
@@ -189,7 +203,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bfe Finops
+  name: BFE Finops
   primary_unit: request
   service_category: API
   slug: bfe-finops
@@ -221,19 +235,19 @@ json_schemas:
   property_count: 3
   slug: bfe-reload-response
 json_structures:
-- name: Bfe Monitor Categories Response Structure
+- name: BFE Monitor Categories Response Structure
   property_count: 1
   slug: bfe-monitor-categories-response-structure
-- name: Bfe Monitor Metrics Response Structure
+- name: BFE Monitor Metrics Response Structure
   property_count: 2
   slug: bfe-monitor-metrics-response-structure
-- name: Bfe Reload Entries Response Structure
+- name: BFE Reload Entries Response Structure
   property_count: 1
   slug: bfe-reload-entries-response-structure
-- name: Bfe Reload Entry Structure
+- name: BFE Reload Entry Structure
   property_count: 2
   slug: bfe-reload-entry-structure
-- name: Bfe Reload Response Structure
+- name: BFE Reload Response Structure
   property_count: 3
   slug: bfe-reload-response-structure
 jsonld:
@@ -252,15 +266,15 @@ overview: 'BFE is listed with 3 APIs on the [APIs.io](https://apis.io/) network:
   The BFE catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  BFE''s developer surface includes developer portal, documentation, and 16 more developer resources.'
+  BFE''s developer surface includes developer portal, documentation, and 18 more developer resources.'
 plans:
-- name: Bfe Plans Pricing
+- name: BFE Plans Pricing
   plan_count: 3
   slug: bfe-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Bfe Rate Limits
+  name: BFE Rate Limits
   slug: bfe-rate-limits
 rules:
 - authorship: generated
@@ -288,9 +302,25 @@ rules:
   slug: bfe-spectral-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 7.43
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 25.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -298,16 +328,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 17.5
+    contract_quality: 20.5
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 31.0
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -321,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -331,7 +361,7 @@ score:
 screenshot: https://apis.io/screenshots/bfe/bfe-2026-06-20T173215.png
 security:
 - kind: domain-security
-  name: Bfe Domain Security
+  name: BFE Domain Security
   slug: bfe-domain-security
   summary_line: TLSv1.3
 slug: bfe

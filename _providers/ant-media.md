@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 40
-  human_in_the_loop: 6
+- acting_count: 59
+  human_in_the_loop: 7
   name: Ant Media Agentic Access
-  operation_count: 72
+  operation_count: 130
   slug: ant-media-agentic-access
-  summary_line: 72 operations · 40 acting · 6 human-in-the-loop
+  summary_line: 130 operations · 59 acting · 7 human-in-the-loop
 api_count: 2
 apis:
 - description: The Ant Media Server REST API provides programmatic access to all streaming server management functions including stream management, broadcast configuration, recording control, token authentication, c
@@ -475,6 +479,21 @@ common:
   title: ''
   type: HelpCenter
   url: https://antmedia.io/frequently-asked-questions/
+- group: commercial
+  href: https://artifacts.apis.io/ant-media/terms/ant-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ant-media-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ant-media/privacy/ant-media-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ant-media-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/ant-media/ai-preferences/ant-media-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ant-media-ai-preferences.yml
 created: '2025-03-01'
 description: Ant Media Server is a scalable, open-source media server for ultra-low latency live streaming and WebRTC-based video applications. It supports WebRTC, RTMP, RTSP, SRT, HLS, and CMAF protocols, enabling developers to build real-time video applications with sub-second latency. Available in Community (open-source) and Enterprise editions with adaptive bitrate streaming, cloud auto-scaling, video recording, and REST API management.
 examples:
@@ -521,18 +540,18 @@ modified: '2026-09-02'
 name: Ant Media
 nav: Providers
 network: true
-overview: 'Ant Media publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Broadcasts API, Filters API, Push Notification API, and 37 more. Tagged areas include Broadcasting, Live Streaming, Media, Streaming, and Video.
+overview: 'Ant Media publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Broadcasts API, Filters API, Push Notification API, and 37 more. Tagged areas include Broadcasting, Live Streaming, Media, Streaming, and Video.
 
 
   The Ant Media catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Ant Media''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, support, authentication, and 38 more developer resources.'
+  Ant Media''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, support, authentication, and 41 more developer resources.'
 plans:
 - name: Ant Media Plans Pricing
   plan_count: 7
   slug: ant-media-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Ant Media Rate Limits
@@ -551,23 +570,40 @@ rules:
   slug: ant-media-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 60.9
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.3
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 44
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 28.0
     contract_quality: 49.2
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 60.1
+    operational_transparency: 45.2
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -583,9 +619,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

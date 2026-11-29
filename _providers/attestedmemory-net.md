@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 137
-  human_in_the_loop: 6
-  name: Attestedmemory Net Agentic Access
-  operation_count: 317
+- acting_count: 125
+  human_in_the_loop: 4
+  name: Attested Memory Agentic Access
+  operation_count: 271
   slug: attestedmemory-net-agentic-access
-  summary_line: 317 operations · 137 acting · 6 human-in-the-loop
+  summary_line: 271 operations · 125 acting · 4 human-in-the-loop
 api_count: 7
 apis:
 - description: Memory store API.
@@ -329,7 +333,7 @@ apis:
   description: The X402 API from Attested Memory — 1 operation(s) for x402.
   name: Attested Memory X402 API
   slug: attestedmemory-net-x402-api
-artifact_total: 104
+artifact_total: 115
 common:
 - group: agent
   href: https://artifacts.apis.io/attestedmemory-net/agentic-access/attestedmemory-net-agentic-access.yml
@@ -416,9 +420,18 @@ created: '2026-11-02'
 description: Attested Memory provides verifiable context for people, teams, and autonomous agents through a SaaS platform that stores durable knowledge with cryptographic identity, truth state, and provenance. It offers personal, team, and expert memory products, USDC‑settled transactions, escrow, metering, and proof capabilities, all federated via the KOVA hub and integrated with the open AIMarket ecosystem.
 image: https://attestedmemory.net/attested-social.png
 json_schemas:
+- name: AccountRequest
+  property_count: 1
+  slug: attestedmemory-net-account-request
+- name: AdvanceRequest
+  property_count: 3
+  slug: attestedmemory-net-advance-request
 - name: AnnounceRequest
   property_count: 6
   slug: attestedmemory-net-announce-request
+- name: ArbiterRequest
+  property_count: 2
+  slug: attestedmemory-net-arbiter-request
 - name: AuthorizeRequest
   property_count: 3
   slug: attestedmemory-net-authorize-request
@@ -449,6 +462,9 @@ json_schemas:
 - name: EvidenceRequest
   property_count: 3
   slug: attestedmemory-net-evidence-request
+- name: ExecuteRequest
+  property_count: 3
+  slug: attestedmemory-net-execute-request
 - name: InvokeRequest
   property_count: 9
   slug: attestedmemory-net-invoke-request
@@ -473,12 +489,24 @@ json_schemas:
 - name: PermissionViolationRequest
   property_count: 6
   slug: attestedmemory-net-permission-violation-request
+- name: PreflightRequest
+  property_count: 2
+  slug: attestedmemory-net-preflight-request
+- name: PrepareGraph
+  property_count: 4
+  slug: attestedmemory-net-prepare-graph
+- name: PreparePipeline
+  property_count: 2
+  slug: attestedmemory-net-prepare-pipeline
 - name: PriceRequest
   property_count: 5
   slug: attestedmemory-net-price-request
 - name: PublisherRequest
   property_count: 3
   slug: attestedmemory-net-publisher-request
+- name: QuoteRequest
+  property_count: 4
+  slug: attestedmemory-net-quote-request
 - name: ReadRequest
   property_count: 1
   slug: attestedmemory-net-read-request
@@ -488,9 +516,15 @@ json_schemas:
 - name: ReceiptVerifyRequest
   property_count: 5
   slug: attestedmemory-net-receipt-verify-request
+- name: RefundApproval
+  property_count: 1
+  slug: attestedmemory-net-refund-approval
 - name: ScopeRequest
   property_count: 4
   slug: attestedmemory-net-scope-request
+- name: StudioRunRequest
+  property_count: 2
+  slug: attestedmemory-net-studio-run-request
 - name: TeamCreate
   property_count: 1
   slug: attestedmemory-net-team-create
@@ -503,6 +537,9 @@ json_schemas:
 - name: TeamRequest
   property_count: 1
   slug: attestedmemory-net-team-request
+- name: TopupRequest
+  property_count: 2
+  slug: attestedmemory-net-topup-request
 - name: TrialRequest
   property_count: 3
   slug: attestedmemory-net-trial-request
@@ -522,7 +559,7 @@ modified: '2026-11-02'
 name: Attested Memory
 nav: Providers
 network: true
-overview: 'Attested Memory publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Accounts API, Acex Capital API, and 53 more. Tagged areas include Company, Software-as-a-Service, Verifiable Memory, AI Agents, and USDC.
+overview: 'Attested Memory publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including A2a API, Accounts API, Acex Capital API, and 53 more. Tagged areas include Company, Software-as-a-Service, Verifiable Memory, AI Agents, and USDC.
 
 
   The Attested Memory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -530,13 +567,13 @@ overview: 'Attested Memory publishes 56 API contracts indexed on the [APIs.io](h
 
   Attested Memory''s developer surface includes documentation, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Attestedmemory Net Plans Pricing
+- name: Attested Memory Plans Pricing
   plan_count: 3
   slug: attestedmemory-net-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Attestedmemory Net Rate Limits
+  name: Attested Memory Rate Limits
   slug: attestedmemory-net-rate-limits
 rules:
 - authorship: generated
@@ -552,29 +589,52 @@ rules:
     warn: 6
   slug: attestedmemory-net-rules
 scopes:
-- name: Attestedmemory Net Scopes
+- name: Attested Memory Scopes
   scope_count: 0
   slug: attestedmemory-net-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.5
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.25
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 49.9
-    developer_ergonomics: 15.5
-    discoverability: 71.4
+    contract_quality: 56.3
+    developer_ergonomics: 31.0
+    discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 34.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -590,21 +650,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Attestedmemory Net Authentication
+  name: Attested Memory Authentication
   slug: attestedmemory-net-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Attestedmemory Net Domain Security
+  name: Attested Memory Domain Security
   slug: attestedmemory-net-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 8

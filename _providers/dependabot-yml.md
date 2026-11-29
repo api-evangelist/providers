@@ -44,7 +44,7 @@ description: GitHub Dependabot configuration file defining automated dependency 
 finops:
 - has_sources: false
   method: generated
-  name: Dependabot Yml Finops
+  name: Dependabot.yml Finops
   primary_unit: request
   service_category: API
   slug: dependabot-yml-finops
@@ -72,13 +72,13 @@ overview: 'Dependabot.yml is listed with 1 API on the [APIs.io](https://apis.io/
 
   Dependabot.yml''s developer surface includes documentation and 4 more developer resources.'
 plans:
-- name: Dependabot Yml Plans Pricing
+- name: Dependabot.yml Plans Pricing
   plan_count: 3
   slug: dependabot-yml-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Dependabot Yml Rate Limits
+  name: Dependabot.yml Rate Limits
   slug: dependabot-yml-rate-limits
 rules:
 - authorship: unmarked

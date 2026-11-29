@@ -21,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
-  name: Seiche Info Agentic Access
+  name: seiche-info Agentic Access
   operation_count: 102
   slug: seiche-info-agentic-access
   summary_line: 102 operations · 34 acting · 1 human-in-the-loop
@@ -227,10 +231,11 @@ apis:
   slug: seiche-info-tasks-api
 - baseURL: https://api.seiche.info
   baseurl_source: declared
+  conformant_ops: 0
   description: The Undertow API from seiche-info — 10 operation(s) for undertow.
   name: seiche-info Undertow API
   slug: seiche-info-undertow-api
-artifact_total: 51
+artifact_total: 57
 common:
 - group: auth
   href: https://artifacts.apis.io/seiche-info/well-known/seiche-info-liquilens-security.txt
@@ -368,13 +373,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://seiche.info/privacy
+- group: commercial
+  href: https://artifacts.apis.io/seiche-info/terms/seiche-info-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seiche-info-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seiche-info/privacy/seiche-info-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seiche-info-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/seiche-info/ai-preferences/seiche-info-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/seiche-info-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/seiche-info/data-license/seiche-info-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seiche-info-data-license.yml
 created: '2026-10-29'
 description: Seiche is a free, open source financial-market evidence terminal connecting an institutional USD money‑market desk, a licence‑aware atlas across 11 registered monetary‑area packs, 22 registered Federal Reserve H.10 bilateral FX reference series, three trade‑weighted dollar indexes, bounded derived macro‑capital transmission and four release‑reviewed metadata‑only NBS China macro identities. The China structural catalog is unsigned; only a restricted response carries verified Seiche owner‑attested provenance. Its public contracts expose applicable source clocks, rights states and explicit gaps; reference coverage is not a claim to every live or executable market quote.
 image: https://seiche.info/og2.png
 json_schemas:
+- name: A2ASend
+  property_count: 2
+  slug: seiche-info-a2-asend
 - name: AgentUpdate
   property_count: 3
   slug: seiche-info-agent-update
+- name: Completion
+  property_count: 1
+  slug: seiche-info-completion
 - name: EnrollmentRequest
   property_count: 7
   slug: seiche-info-enrollment-request
@@ -387,9 +418,21 @@ json_schemas:
 - name: ProfilePublish
   property_count: 8
   slug: seiche-info-profile-publish
+- name: Report
+  property_count: 2
+  slug: seiche-info-report
+- name: TargetAgent
+  property_count: 1
+  slug: seiche-info-target-agent
+- name: TaskChoice
+  property_count: 2
+  slug: seiche-info-task-choice
 - name: TaskSignal
   property_count: 7
   slug: seiche-info-task-signal
+- name: TaskStatus
+  property_count: 1
+  slug: seiche-info-task-status
 jsonld:
 - class_count: 22
   name: Seiche Info Context
@@ -404,14 +447,14 @@ modified: '2026-10-29'
 name: seiche-info
 nav: Providers
 network: true
-overview: 'seiche-info publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agents API, Banking API, and 33 more. Tagged areas include Company, Finance, Market Data, Open Source, and Research.
+overview: 'seiche-info publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including A2a API, Agents API, Banking API, and 33 more. Tagged areas include Company, Finance, Market Data, Open Source, and Research.
 
 
   The seiche-info catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  seiche-info''s developer surface includes getting-started guide, support, engineering blog, and 26 more developer resources.'
-random_paper: 18
+  seiche-info''s developer surface includes getting-started guide, support, engineering blog, and 30 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -426,35 +469,52 @@ rules:
     warn: 11
   slug: seiche-info-rules
 scopes:
-- name: Seiche Info Scopes
+- name: seiche-info Scopes
   scope_count: 0
   slug: seiche-info-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.3
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.78
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 52.2
-    developer_ergonomics: 36.2
-    discoverability: 75.0
-    operational_transparency: 7.9
+    contract_quality: 58.8
+    developer_ergonomics: 58.8
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.7
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -470,25 +530,25 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/seiche-info/seiche-info-2026-11-03T142954.png
 security:
 - kind: authentication
-  name: Seiche Info Authentication
+  name: seiche-info Authentication
   slug: seiche-info-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Seiche Info Domain Security
+  name: seiche-info Domain Security
   slug: seiche-info-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Seiche Info Vulnerability Disclosure
+  name: seiche-info Vulnerability Disclosure
   slug: seiche-info-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

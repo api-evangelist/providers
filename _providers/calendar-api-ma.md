@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: /
@@ -190,13 +194,18 @@ common:
   title: ''
   type: DomainSecurity
   url: security/calendar-api-ma-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/calendar-api-ma/privacy/calendar-api-ma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calendar-api-ma-privacy-policy.yml
 created: '2026-08-18'
 description: 'Calendar API is a REST service from Unravel Designs (Casablanca, Morocco) that turns the Moroccan economic calendar into a callable contract. It returns national, religious and exceptional public holidays with an explicit Estimated/Official status — religious feasts are dated astronomically and only become Official after moon sighting — and it calculates open business days: next and previous working day, counts and listings between two dates, and CalSpan, a chainable business-day [start_date, end_date] interval for a month, quarter, semester or year that drops straight into a SQL BETWEEN. Fourteen read-only GET operations are described by a published OpenAPI 3.1 document, authenticated with an X-API-KEY header, and wrapped by a typed first-party Python SDK (pycalendar-api). It is aimed at data engineers wiring Moroccan holiday logic into ETL pipelines and orchestrators such as Airflow and Dagster, and at regulated-market reporting where a hardcoded holiday table quietly goes
   stale every year.'
 finops:
 - has_sources: true
   method: derived
-  name: Calendar Api Ma Finops
+  name: API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python Finops
   primary_unit: ''
   service_category: ''
   slug: calendar-api-ma-finops
@@ -207,21 +216,21 @@ modified: '2026-08-18'
 name: API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python
 nav: Providers
 network: true
-overview: 'API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Business Days API, Holidays API, and Misc API. Tagged areas include Holidays, Morocco, Calendar, Business Days, and date-utilities.
+overview: 'API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Business Days API, Holidays API, and Misc API. Tagged areas include Holidays, Morocco, Calendar, Business Days, and Date Utilities.
 
 
   The API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, changelog, and 21 more developer resources.'
+  API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, changelog, and 22 more developer resources.'
 plans:
-- name: Calendar Api Ma Plans Pricing
+- name: API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python Plans Pricing
   plan_count: 1
   slug: calendar-api-ma-plans-pricing
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Calendar Api Ma Rate Limits
+  name: API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python Rate Limits
   slug: calendar-api-ma-rate-limits
 rules:
 - authorship: generated
@@ -238,22 +247,33 @@ rules:
   slug: calendar-api-ma-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 49.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.9
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 64.7
     developer_ergonomics: 68.5
-    discoverability: 57.1
-    operational_transparency: 21.1
+    discoverability: 64.3
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,7 +283,7 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 46.1
+  previous_composite: 48.9
   provenance:
     conformance: derived
     contracts:
@@ -278,9 +298,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,11 +309,11 @@ score:
 screenshot: https://apis.io/screenshots/calendar-api-ma/calendar-api-ma-2026-09-02T145004.png
 security:
 - kind: authentication
-  name: Calendar Api Ma Authentication
+  name: API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python Authentication
   slug: calendar-api-ma-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Calendar Api Ma Domain Security
+  name: API Calendrier Marocain | Jours Fériés & Ouvrables REST + SDK Python Domain Security
   slug: calendar-api-ma-domain-security
   summary_line: TLSv1.3
 skill_count: 3
@@ -310,7 +330,7 @@ tags:
 - Morocco
 - Calendar
 - Business Days
-- date-utilities
+- Date Utilities
 - Data Engineering
 - ETL
 - Python SDK

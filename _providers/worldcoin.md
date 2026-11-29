@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Anonymous proof-of-human credential. Users prove uniqueness via Orb (highest assurance), government document with NFC, or selfie liveness check (beta). Applications request a zero-knowledge proof tied
@@ -141,12 +145,22 @@ common:
   title: ''
   type: Support
   url: https://t.me/worlddevelopersupport
+- group: commercial
+  href: https://artifacts.apis.io/worldcoin/terms/worldcoin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worldcoin-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/worldcoin/data-license/worldcoin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/worldcoin-data-license.yml
 created: '2026-05-23'
 description: World (formerly Worldcoin, built by Tools for Humanity) is a proof-of-personhood network combining biometric Orb verification, the World App wallet, and World Chain - an OP Stack L2 prioritised for verified humans. World's developer platform at docs.world.org exposes World ID (anonymous proof of human), Mini Apps (apps distributed inside World App via MiniKit), AgentKit (distinguishing human-backed agents from bots), and World Chain (EVM RPC, contracts, indexers). World ID integrations use IDKit (web/React widget) and the Verify API on the developer portal at developer.worldcoin.org.
 finops:
 - has_sources: false
   method: generated
-  name: Worldcoin Finops
+  name: World (Worldcoin) Finops
   primary_unit: ''
   service_category: API
   slug: worldcoin-finops
@@ -160,21 +174,37 @@ network: true
 overview: 'World (Worldcoin) is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Proof of Personhood, Identity, World ID, Mini Apps, and Blockchain.
 
 
-  World (Worldcoin)''s developer surface includes engineering blog, documentation, GitHub presence, support, and 15 more developer resources.'
+  World (Worldcoin)''s developer surface includes engineering blog, documentation, GitHub presence, support, and 17 more developer resources.'
 plans:
-- name: Worldcoin Plans Pricing
+- name: World (Worldcoin) Plans Pricing
   plan_count: 1
   slug: worldcoin-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Worldcoin Rate Limits
+  name: World (Worldcoin) Rate Limits
   slug: worldcoin-rate-limits
 score:
   band: emerging
-  composite: 23.4
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 17.9
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: 6.67
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 18.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.98
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -182,24 +212,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 23.4
+  previous_composite: 24.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 11.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -208,11 +239,11 @@ score:
 screenshot: https://apis.io/screenshots/worldcoin/worldcoin-2026-06-20T201620.png
 security:
 - kind: domain-security
-  name: Worldcoin Domain Security
+  name: World (Worldcoin) Domain Security
   slug: worldcoin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Worldcoin Vulnerability Disclosure
+  name: World (Worldcoin) Vulnerability Disclosure
   slug: worldcoin-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: worldcoin

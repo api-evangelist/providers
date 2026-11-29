@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The university's own SAML 2.0 identity provider metadata document, served from its own domain. It declares entityID https://login.ualberta.ca/saml2/idp/metadata.php, an IDPSSODescriptor with SingleSig
@@ -149,6 +153,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-alberta/privacy/university-of-alberta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-alberta-privacy-policy.yml
 coverage:
   detail: 'Probed 2026-08-30. The University of Alberta publishes exactly one machine-readable contract it also operates: its SAML 2.0 identity provider metadata at login.ualberta.ca, which returns 200 application/samlmetadata+xml. There is no institution-operated REST API. api.ualberta.ca returns 200 but the body is a placeholder saying the university is still working out how data is cataloged, shared and governed, and offers only an email address; data.ualberta.ca serves the same byte-identical page. Every other apparent surface is a tenancy: ERA on Scholaris (OCUL DSpace), the research data collection on Borealis (Canadian Dataverse, a host five other institutions in this cohort also claim), the Alma Z39.50 server and Primo VE discovery layer from Ex Libris, and DOI registration through DataCite. The course catalogue is HTML only — apps.ualberta.ca returns 404 for /api and 410 for every .json path tried, so the third-party UAlberta course APIs in the wild are scrapers. The library''s
     Open Journal Systems installation is gone: journals.library.ualberta.ca now 302s to a library publishing page, so there is no Crossref depositing surface either. Twenty files were removed from this repository in this pass — two Borealis-derived OpenAPI documents, the pristine original and its refine report, and the sixteen collections, schemas, structures, examples, rulesets, vocabulary, JSON-LD context, authentication and agentic-access artifacts derived from them. They described the Dataverse software''s contract, not the university''s.'
@@ -193,7 +202,7 @@ description: 'The University of Alberta is a public research university in Edmon
 finops:
 - has_sources: true
   method: generated
-  name: University Of Alberta Finops
+  name: University of Alberta Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-alberta-finops
@@ -204,24 +213,35 @@ modified: '2026-08-30'
 name: University of Alberta
 nav: Providers
 network: true
-overview: 'University of Alberta is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Canada, and U15 Group of Canadian Research Universities.
+overview: 'University of Alberta is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Canada, and Research Data.
 
 
-  University of Alberta''s developer surface includes documentation, engineering blog, and 19 more developer resources.'
+  University of Alberta''s developer surface includes documentation, engineering blog, and 20 more developer resources.'
 plans:
-- name: University Of Alberta Plans Pricing
+- name: University of Alberta Plans Pricing
   plan_count: 2
   slug: university-of-alberta-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: University Of Alberta Rate Limits
+  name: University of Alberta Rate Limits
   slug: university-of-alberta-rate-limits
 score:
   band: emerging
-  composite: 24.6
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 22.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.94
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -229,12 +249,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 33.3
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -242,7 +262,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.6
+  previous_composite: 23.9
   provenance:
     conformance: first-party
   regulatory:
@@ -250,9 +270,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,7 +281,7 @@ score:
 screenshot: https://apis.io/screenshots/university-of-alberta/university-of-alberta-2026-10-11T131440.png
 security:
 - kind: domain-security
-  name: University Of Alberta Domain Security
+  name: University of Alberta Domain Security
   slug: university-of-alberta-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-alberta
@@ -270,7 +290,6 @@ tags:
 - Higher Education
 - University
 - Canada
-- U15 Group of Canadian Research Universities
 - Research Data
 - Research Repository
 - Library

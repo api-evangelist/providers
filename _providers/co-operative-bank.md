@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
-  human_in_the_loop: 0
-  name: Co Operative Bank Agentic Access
-  operation_count: 12
+- acting_count: 408
+  human_in_the_loop: 13
+  name: The Co-operative Bank Agentic Access
+  operation_count: 776
   slug: co-operative-bank-agentic-access
-  summary_line: 12 operations
+  summary_line: 776 operations · 408 acting · 13 human-in-the-loop
 api_count: 1
 apis:
 - description: 'OBIE Read/Write Account & Transaction Information (AISP) API for The Co-operative Bank and smile brands — account-access consents, accounts, balances, transactions, direct debits, standing orders and '
@@ -566,14 +570,14 @@ modified: '2026-07-23'
 name: The Co-operative Bank
 nav: Providers
 network: true
-overview: 'The Co-operative Bank publishes 76 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessibility Agent API, Accessibility Checker API, Administration API, and 73 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'The Co-operative Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 76 APIs, including Accessibility Agent API, Accessibility Checker API, Administration API, and 73 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The The Co-operative Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   The Co-operative Bank''s developer surface includes documentation, getting-started guide, authentication, sandbox, support, signup flow, and 22 more developer resources.'
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -588,28 +592,45 @@ rules:
     warn: 18
   slug: co-operative-bank-rules
 scopes:
-- name: Co Operative Bank Scopes
+- name: The Co-operative Bank Scopes
   scope_count: 6
   slug: co-operative-bank-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.6
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.8
+      facet: regulatory
+      mean: 20.4
+      score: 45.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 42.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.36
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 42.6
+    contract_quality: 46.5
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -618,7 +639,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 51.7
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -637,8 +658,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 45.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -646,15 +667,15 @@ score:
 screenshot: https://apis.io/screenshots/co-operative-bank/co-operative-bank-2026-07-25T205806.png
 security:
 - kind: authentication
-  name: Co Operative Bank Authentication
+  name: The Co-operative Bank Authentication
   slug: co-operative-bank-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Co Operative Bank Domain Security
+  name: The Co-operative Bank Domain Security
   slug: co-operative-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Co Operative Bank Vulnerability Disclosure
+  name: The Co-operative Bank Vulnerability Disclosure
   slug: co-operative-bank-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: co-operative-bank

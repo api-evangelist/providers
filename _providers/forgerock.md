@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 49
-  human_in_the_loop: 0
-  name: Forgerock Agentic Access
-  operation_count: 122
+- acting_count: 77
+  human_in_the_loop: 1
+  name: ForgeRock Agentic Access
+  operation_count: 176
   slug: forgerock-agentic-access
-  summary_line: 122 operations · 49 acting
+  summary_line: 176 operations · 77 acting · 1 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://{tenant}.forgeblocks.com
@@ -641,12 +645,17 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/forgerock-directory-entry-schema.json
+- group: other
+  href: https://artifacts.apis.io/forgerock/privacy/forgerock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forgerock-privacy-policy.yml
 created: '2024'
 description: ForgeRock, now part of Ping Identity, provides digital identity and access management solutions for secure authentication, authorization, and identity governance across cloud and hybrid environments.
 finops:
 - has_sources: true
   method: derived
-  name: Forgerock Finops
+  name: ForgeRock Finops
   primary_unit: user
   service_category: ''
   slug: forgerock-finops
@@ -903,7 +912,7 @@ json_schemas:
   property_count: 3
   slug: forgerock-violationlist
 json_structures:
-- name: Forgerock Structure
+- name: ForgeRock Structure
   property_count: 0
   slug: forgerock-structure
 jsonld:
@@ -916,24 +925,24 @@ modified: '2026-05-19'
 name: ForgeRock
 nav: Providers
 network: true
-overview: 'ForgeRock publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Requests API, Access Reviews API, Analytics API, and 35 more. Tagged areas include Identity and Access Management, Authentication, Authorization, Identity Governance, and OAuth.
+overview: 'ForgeRock publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Access Requests API, Access Reviews API, Analytics API, and 35 more. Tagged areas include Identity and Access Management, Authentication, Authorization, Identity Governance, and OAuth.
 
 
   The ForgeRock catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ForgeRock''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 28 more developer resources.'
+  ForgeRock''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 29 more developer resources.'
 plans:
-- name: Forgerock Plans Pricing
+- name: ForgeRock Plans Pricing
   plan_count: 5
   slug: forgerock-plans-pricing
-- name: Forgerock Price Estimates
+- name: ForgeRock Price Estimates
   plan_count: 0
   slug: forgerock-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Forgerock Rate Limits
+  name: ForgeRock Rate Limits
   slug: forgerock-rate-limits
 rules:
 - authorship: generated
@@ -949,34 +958,51 @@ rules:
   slug: forgerock-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 56.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 63.3
     catalog_earned_first_party: 12.0
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 9.8
-    contract_quality: 58.6
+    contract_quality: 64.3
     developer_ergonomics: 65.5
-    discoverability: 69.6
-    operational_transparency: 42.1
+    discoverability: 62.5
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.3
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 31.6
       derived: 0
-      marker_coverage: 25.5
+      marker_coverage: 0.0
       total: 51
   regulatory:
     applies: true
@@ -984,8 +1010,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -993,15 +1019,15 @@ score:
 screenshot: https://apis.io/screenshots/forgerock/forgerock-2026-06-20T181426.png
 security:
 - kind: authentication
-  name: Forgerock Authentication
+  name: ForgeRock Authentication
   slug: forgerock-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Forgerock Domain Security
+  name: ForgeRock Domain Security
   slug: forgerock-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Forgerock Vulnerability Disclosure
+  name: ForgeRock Vulnerability Disclosure
   slug: forgerock-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: forgerock

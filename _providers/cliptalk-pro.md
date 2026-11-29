@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ''
@@ -169,6 +173,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cliptalk.pro/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/cliptalk-pro/terms/cliptalk-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cliptalk-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cliptalk-pro/privacy/cliptalk-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cliptalk-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cliptalk-pro/eligibility/cliptalk-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cliptalk-pro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cliptalk-pro/ai-preferences/cliptalk-pro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cliptalk-pro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cliptalk-pro/data-license/cliptalk-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cliptalk-pro-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: API reference is provided as markdown at https://www.cliptalk.pro/api/v1 but no OpenAPI, AsyncAPI, GraphQL, or other machine-readable spec is published.
@@ -192,41 +221,52 @@ network: true
 overview: 'ClipTalk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video, Social Media, and Automation.
 
 
-  ClipTalk''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 20 more developer resources.'
+  ClipTalk''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Cliptalk Pro Plans Pricing
+- name: ClipTalk Plans Pricing
   plan_count: 0
   slug: cliptalk-pro-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Cliptalk Pro Rate Limits
+  name: ClipTalk Rate Limits
   slug: cliptalk-pro-rate-limits
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 33.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.52
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 34.5
-    discoverability: 75.0
-    operational_transparency: 5.3
+    developer_ergonomics: 57.1
+    discoverability: 85.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.4
+  previous_composite: 35.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -235,10 +275,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -246,15 +286,15 @@ score:
 screenshot: https://apis.io/screenshots/cliptalk-pro/cliptalk-pro-2026-11-03T124443.png
 security:
 - kind: authentication
-  name: Cliptalk Pro Authentication
+  name: ClipTalk Authentication
   slug: cliptalk-pro-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cliptalk Pro Domain Security
+  name: ClipTalk Domain Security
   slug: cliptalk-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cliptalk Pro Vulnerability Disclosure
+  name: ClipTalk Vulnerability Disclosure
   slug: cliptalk-pro-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cliptalk-pro

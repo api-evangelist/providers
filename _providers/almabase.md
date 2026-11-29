@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -272,6 +276,36 @@ common:
   title: ''
   type: Login
   url: https://developers.almabase.com/login
+- group: commercial
+  href: https://artifacts.apis.io/almabase/terms/almabase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/almabase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/almabase/privacy/almabase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/almabase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/almabase/compliance/almabase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/almabase-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/almabase/eligibility/almabase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/almabase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/almabase/ai-preferences/almabase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/almabase-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/almabase/data-license/almabase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/almabase-data-license.yml
 created: '2026-07-17'
 description: Almabase is an AI-powered alumni engagement and fundraising platform for higher education, K-12 schools, and nonprofit advancement teams. It sits on top of an institution's CRM to unify digital engagement programs (alumni directories, mentorship, affinity groups, job boards), event management, online giving and giving-day campaigns, and multichannel communications. Through its TrueSync bidirectional integrations with Blackbaud Raiser's Edge NXT, Blackbaud CRM, Salesforce, and Ellucian, Almabase keeps engagement, event, giving, and constituent data connected to the system of record so advancement teams can run campaigns and report on impact with less manual work. Its Developer Portal documents an authenticated, read-only Events REST API (32 GET operations).
 image: https://media.almabaseapp.com/1164/meta/65e89cf7ab1551a9df60196b_5b928bf31d82182393102e60_ab_favicon_1.png
@@ -280,18 +314,18 @@ modified: '2026-10-20'
 name: Almabase
 nav: Providers
 network: true
-overview: 'Almabase publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bought Ticket API, Event Agenda API, Event Announcement API, and 13 more. Tagged areas include Company, Alumni Engagement, Fundraising, Education, and Non-Profit.
+overview: 'Almabase publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Bought Ticket API, Event Agenda API, Event Announcement API, and 13 more. Tagged areas include Company, Alumni Engagement, Fundraising, Education, and Non-Profit.
 
 
   The Almabase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Almabase''s developer surface includes getting-started guide, documentation, support, engineering blog, and 28 more developer resources.'
+  Almabase''s developer surface includes getting-started guide, documentation, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: Almabase Plans Pricing
   plan_count: 0
   slug: almabase-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Almabase Rate Limits
@@ -310,24 +344,35 @@ rules:
     warn: 0
   slug: almabase-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 18.4
+      score: 17.6
+      weight: 0.15
+    base: 45.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.96
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 19.7
-    contract_quality: 47.1
-    developer_ergonomics: 33.9
+    contract_quality: 53.3
+    developer_ergonomics: 39.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 41.6
+    operational_transparency: 16.7
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,9 +388,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

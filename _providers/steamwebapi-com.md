@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Complete Steam API documentation with live examples. Access Steam Market prices, player inventories, game data and more.
@@ -153,6 +157,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/steamwebapi
+- group: commercial
+  href: https://artifacts.apis.io/steamwebapi-com/terms/steamwebapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/steamwebapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/steamwebapi-com/privacy/steamwebapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/steamwebapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/steamwebapi-com/eligibility/steamwebapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/steamwebapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/steamwebapi-com/ai-preferences/steamwebapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/steamwebapi-com-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation is publicly readable but provides no OpenAPI, AsyncAPI, GraphQL SDL, or other machine‑readable specification.
@@ -199,8 +223,8 @@ overview: 'steamwebapi-com is listed with 2 APIs on the [APIs.io](https://apis.i
   The steamwebapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  steamwebapi-com''s developer surface includes authentication, engineering blog, API reference, documentation, pricing, and 18 more developer resources.'
-random_paper: 22
+  steamwebapi-com''s developer surface includes authentication, engineering blog, API reference, documentation, pricing, and 22 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -215,29 +239,46 @@ rules:
     warn: 1
   slug: steamwebapi-com-rules
 scopes:
-- name: Steamwebapi Com Scopes
+- name: steamwebapi-com Scopes
   scope_count: 0
   slug: steamwebapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.4
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 36.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 28.6
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 36.5
+    contract_quality: 28.9
+    developer_ergonomics: 38.1
+    discoverability: 66.1
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.9
   provenance:
     conformance: derived
     contracts:
@@ -251,10 +292,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -262,11 +303,11 @@ score:
 screenshot: https://apis.io/screenshots/steamwebapi-com/steamwebapi-com-2026-11-03T143812.png
 security:
 - kind: authentication
-  name: Steamwebapi Com Authentication
+  name: steamwebapi-com Authentication
   slug: steamwebapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Steamwebapi Com Domain Security
+  name: steamwebapi-com Domain Security
   slug: steamwebapi-com-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 slug: steamwebapi-com

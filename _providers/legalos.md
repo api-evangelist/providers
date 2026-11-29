@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 14.1
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -112,6 +116,31 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/legalosai
+- group: commercial
+  href: https://artifacts.apis.io/legalos/terms/legalos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/legalos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/legalos/privacy/legalos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/legalos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/legalos/eligibility/legalos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/legalos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/legalos/ai-preferences/legalos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/legalos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/legalos/data-license/legalos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/legalos-data-license.yml
 created: '2026-07-17'
 description: LegalOS is an AI-native U.S. immigration law practice based in San Francisco and backed by Y Combinator (Winter 2026 batch). Founded by Matthew Asir (CEO), Rachel Asir (COO) and Claire Jutabha (CTO), the company pairs proprietary legal software with licensed immigration attorneys to prepare employment-based visa and green-card petitions — H-1B, L-1A, L-1B, O-1 and TN visas, plus EB-1A, EB-1C and EB-2 NIW green cards. AI agents draft petition narratives, assemble supporting evidence and anticipate USCIS objections, with every filing reviewed by a licensed attorney before submission. LegalOS is delivered as a service through a customer web application at app.legalos.ai; as of this profile it publishes no public developer API, SDKs, developer portal or machine-readable API artifacts.
 image: https://cdn.prod.website-files.com/667d1a68c2779a28ef89b338/697dc2de49d014db1c617fe9_OG%201.webp
@@ -127,13 +156,24 @@ network: true
 overview: 'LegalOS is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Tech, Immigration, and Artificial Intelligence.
 
 
-  LegalOS''s developer surface includes engineering blog, support, and 15 more developer resources.'
-random_paper: 23
+  LegalOS''s developer surface includes engineering blog, support, and 20 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 17.5
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 19.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.41
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,7 +181,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -154,7 +194,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.5
+  previous_composite: 19.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -163,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,7 +214,7 @@ score:
 screenshot: https://apis.io/screenshots/legalos/legalos-2026-07-25T224828.png
 security:
 - kind: domain-security
-  name: Legalos Domain Security
+  name: LegalOS Domain Security
   slug: legalos-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: legalos

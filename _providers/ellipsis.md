@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Ellipsis coding-agent platform. Start and manage agent sessions, read back typed results and transcripts, manage agent configs, defaults and templates, set sandbox variables, list int
@@ -141,6 +145,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ellipsis-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ellipsis/terms/ellipsis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ellipsis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ellipsis/privacy/ellipsis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ellipsis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ellipsis/eligibility/ellipsis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ellipsis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ellipsis/ai-preferences/ellipsis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ellipsis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ellipsis/data-license/ellipsis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ellipsis-data-license.yml
 created: '2026-07-17'
 description: Ellipsis is a managed cloud platform for running autonomous coding agents at scale. Engineering teams define agents as YAML config files that live in their repositories, and Ellipsis runs them in isolated, ephemeral sandboxes to review pull requests, fix bugs, build features, and investigate production issues. Agents trigger automatically on cron schedules, GitHub pull-request lifecycle events, or @ellipsis-dev mentions, and can also be launched on demand from the dashboard, the REST API, or the `agent` CLI. The platform runs Claude, Codex, and Gemini models, enforces hard budget caps and scoped per-session credentials, retains zero source code, and provides full observability with audit trails and replayable execution. Ellipsis (YC W24) serves 400+ engineering teams across 67,000+ connected repositories.
 image: https://www.ellipsis.dev/brand/lockup-dark-transparent.png
@@ -152,13 +181,24 @@ network: true
 overview: 'Ellipsis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Code Review, AI Agents, Coding Agents, and Developer Tools.
 
 
-  Ellipsis'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 15 more developer resources.'
-random_paper: 5
+  Ellipsis'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 20 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 37.4
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 36.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.2
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -166,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 37.4
+    operational_transparency: 23.8
+  previous_composite: 38.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -181,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

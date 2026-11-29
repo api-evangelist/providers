@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -281,6 +285,26 @@ common:
   title: ''
   type: Azure Marketplace
   url: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/xceptor.xceptor
+- group: commercial
+  href: https://artifacts.apis.io/xceptor/terms/xceptor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xceptor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xceptor/privacy/xceptor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xceptor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xceptor/eligibility/xceptor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xceptor-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/xceptor/data-license/xceptor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xceptor-data-license.yml
 created: '2024-01-01'
 description: Xceptor is a data automation platform that helps organizations extract, transform, and integrate data from various sources, particularly focused on document processing and financial data automation.
 finops:
@@ -395,18 +419,18 @@ modified: '2026-05-19'
 name: Xceptor
 nav: Providers
 network: true
-overview: 'Xceptor publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Workflow API, Authentication API, Data Sources API, and 11 more. Tagged areas include API Integration, Data Automation, Data Extraction, Document Processing, and ETL.
+overview: 'Xceptor publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Workflow API, Authentication API, Data Sources API, and 11 more. Tagged areas include API Integration, Data Automation, Data Extraction, Document Processing, and ETL.
 
 
   The Xceptor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Xceptor''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, training material, academy / training, and 24 more developer resources.'
+  Xceptor''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, training material, academy / training, and 28 more developer resources.'
 plans:
 - name: Xceptor Plans Pricing
   plan_count: 1
   slug: xceptor-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Xceptor Rate Limits
@@ -425,9 +449,26 @@ rules:
   slug: xceptor-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.55
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 42.3
     catalog_earned_first_party: 0.0
     catalog_gap: 72.8
@@ -435,13 +476,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 54.3
-    developer_ergonomics: 28.6
-    discoverability: 63.4
-    operational_transparency: 13.2
-  previous_composite: 33.8
+    contract_quality: 61.1
+    developer_ergonomics: 26.2
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     contracts:
@@ -454,9 +495,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

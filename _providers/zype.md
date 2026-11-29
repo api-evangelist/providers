@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - baseURL: https://api.zype.com/
@@ -45,8 +49,8 @@ apis:
   description: The Ad Tags API from Zype — 2 operation(s) for ad tags.
   name: Zype Ad Tags API
   slug: zype-ad-tags-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://tve.zype.com
+  baseurl_source: contract
   description: The Adobe API from Zype — 6 operation(s) for adobe.
   name: Zype Adobe API
   slug: zype-adobe-api
@@ -70,8 +74,8 @@ apis:
   description: The Channels API from Zype — 4 operation(s) for channels.
   name: Zype Channels API
   slug: zype-channels-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Consumers API from Zype — 6 operation(s) for consumers.
   name: Zype Consumers API
   slug: zype-consumers-api
@@ -120,8 +124,8 @@ apis:
   description: The Encoders API from Zype — 6 operation(s) for encoders.
   name: Zype Encoders API
   slug: zype-encoders-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Engagement API from Zype — 5 operation(s) for engagement.
   name: Zype Engagement API
   slug: zype-engagement-api
@@ -132,6 +136,7 @@ apis:
   slug: zype-epg-api
 - baseURL: https://api.zype.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The GeoIP API from Zype — 1 operation(s) for geoip.
   name: Zype Geo IP API
   slug: zype-geoip-api
@@ -160,13 +165,13 @@ apis:
   description: The Live Events API from Zype — 5 operation(s) for live events.
   name: Zype Live Events API
   slug: zype-live-events-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The New Subscriptions API from Zype — 1 operation(s) for new subscriptions.
   name: Zype New Subscriptions API
   slug: zype-new-subscriptions-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The New Transactions API from Zype — 1 operation(s) for new transactions.
   name: Zype New Transactions API
   slug: zype-new-transactions-api
@@ -175,23 +180,23 @@ apis:
   description: The Plans API from Zype — 4 operation(s) for plans.
   name: Zype Plans API
   slug: zype-plans-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Platform Dynamics API from Zype — 5 operation(s) for platform dynamics.
   name: Zype Platform Dynamics API
   slug: zype-platform-dynamics-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Player Requests API from Zype — 1 operation(s) for player requests.
   name: Zype Player Requests API
   slug: zype-player-requests-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://player.zype.com
+  baseurl_source: contract
   description: The Players API from Zype — 1 operation(s) for players.
   name: Zype Players API
   slug: zype-players-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://player.zype.com
+  baseurl_source: contract
   description: The Playlist Carousel Embed API from Zype — 1 operation(s) for playlist carousel embed.
   name: Zype Playlist Carousel Embed API
   slug: zype-playlist-carousel-embed-api
@@ -225,8 +230,8 @@ apis:
   description: The Redemption Codes API from Zype — 4 operation(s) for redemption codes.
   name: Zype Redemption Codes API
   slug: zype-redemption-codes-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Revenue API from Zype — 4 operation(s) for revenue.
   name: Zype Revenue API
   slug: zype-revenue-api
@@ -245,13 +250,13 @@ apis:
   description: The Segments API from Zype — 2 operation(s) for segments.
   name: Zype Segments API
   slug: zype-segments-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Site Counts API from Zype — 1 operation(s) for site counts.
   name: Zype Site Counts API
   slug: zype-site-counts-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Stream Hours API from Zype — 1 operation(s) for stream hours.
   name: Zype Stream Hours API
   slug: zype-stream-hours-api
@@ -260,13 +265,13 @@ apis:
   description: The Subscription Entitlements API from Zype — 1 operation(s) for subscription entitlements.
   name: Zype Subscription Entitlements API
   slug: zype-subscription-entitlements-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Subscription Events API from Zype — 1 operation(s) for subscription events.
   name: Zype Subscription Events API
   slug: zype-subscription-events-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://analytics.zype.com
+  baseurl_source: contract
   description: The Subscription Revenue API from Zype — 1 operation(s) for subscription revenue.
   name: Zype Subscription Revenue API
   slug: zype-subscription-revenue-api
@@ -350,8 +355,8 @@ apis:
   description: The Zobjects API from Zype — 8 operation(s) for zobjects.
   name: Zype Zobjects API
   slug: zype-zobjects-api
-- baseURL: https://api.zype.com/
-  baseurl_source: declared
+- baseURL: https://login.zype.com
+  baseurl_source: contract
   description: The Oauth API from Zype — 3 operation(s) for oauth.
   name: Zype OAUTH API
   slug: zype-oauth-api
@@ -623,6 +628,16 @@ common:
   title: ''
   type: PointerVerification
   url: well-known/zype-pointer-verification.yml
+- group: commercial
+  href: https://artifacts.apis.io/zype/terms/zype-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zype-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zype/compliance/zype-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zype-compliance.yml
 created: '2025-02-12'
 description: Zype is an API-first video content management and streaming platform used by enterprises and media companies to run OTT apps, FAST and linear channels, and global video distribution. The platform spans a video CMS and CRM, cloud encoding, multi-CDN delivery, AI-assisted metadata, transcription and translation, SSAI advertising and DRM, subscription and transactional monetization, consumer entitlements, TV Everywhere authentication, cloud playout scheduling with XMLTV and platform EPG export, and a no-code app builder for web, mobile and connected TV. Zype publishes fifteen OpenAPI 3.0.1 definitions covering 317 operations, an RFC 8414 OAuth authorization server advertising 148 scopes, and a first-party MCP server. Zype is a Backlight business.
 finops:
@@ -643,13 +658,13 @@ modified: '2026-08-28'
 name: Zype
 nav: Providers
 network: true
-overview: 'Zype publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Tags API, Adobe API, Apps API, and 60 more. Tagged areas include Video, Streaming, OTT, Video CMS, and FAST.
+overview: 'Zype publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Ad Tags API, Adobe API, Apps API, and 60 more. Tagged areas include Video, Streaming, OTT, Video CMS, and FAST.
 
 
   The Zype catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zype''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
+  Zype''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 52 more developer resources.'
 plans:
 - name: Zype Plans Pricing
   plan_count: 7
@@ -657,7 +672,7 @@ plans:
 - name: Zype Price Estimates
   plan_count: 0
   slug: zype-price-estimates
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Zype Rate Limits
@@ -682,23 +697,46 @@ scopes:
   summary_line: 148 scopes
 score:
   band: strong
-  composite: 64.2
+  composite: 63.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.97
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 47.7
+    contract_quality: 51.5
     developer_ergonomics: 66.1
     discoverability: 76.7
-    operational_transparency: 28.9
-  previous_composite: 62.5
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.0
   provenance:
     conformance: first-party
     contracts:
@@ -714,8 +752,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

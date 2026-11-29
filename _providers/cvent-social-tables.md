@@ -17,40 +17,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 55
-  human_in_the_loop: 3
+- acting_count: 58
+  human_in_the_loop: 0
   name: Cvent Social Tables Agentic Access
-  operation_count: 86
+  operation_count: 90
   slug: cvent-social-tables-agentic-access
-  summary_line: 86 operations · 55 acting · 3 human-in-the-loop
+  summary_line: 90 operations · 58 acting
 api_count: 1
 apis:
 - baseURL: https://api.socialtables.com
@@ -377,6 +382,11 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/cvent-social-tables-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/cvent-social-tables/compliance/cvent-social-tables-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cvent-social-tables-compliance.yml
 created: '2025-03-14'
 description: Social Tables, a Cvent product, is event diagramming, room-design, and seating software for hospitality venues, hotels, and meeting planners. Planners design 2D / 3D floor plans, manage seating arrangements, build attendee guest lists, and collaborate with venues. Social Tables has been integrated into the Cvent Hospitality Cloud and Diagramming product line. The legacy Social Tables developer portal exposed a REST API for events, floor plans, and diagrams; new programmatic integration is generally delivered through the Cvent Platform REST API and the Cvent Diagramming product.
 finops:
@@ -393,13 +403,13 @@ modified: '2026-09-07'
 name: Cvent Social Tables
 nav: Providers
 network: true
-overview: 'Cvent Social Tables publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Diagram Favorites API, Diagram Layouts API, and 14 more. Tagged areas include 3D Design, Catering, Diagramming, Event Design, and Event Management.
+overview: 'Cvent Social Tables publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Authentication API, Diagram Favorites API, Diagram Layouts API, and 14 more. Tagged areas include 3D Design, Catering, Diagramming, Event Design, and Event Management.
 
 
   The Cvent Social Tables catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cvent Social Tables'' developer surface includes authentication, support, engineering blog, documentation, API reference, getting-started guide, signup flow, and 33 more developer resources.'
+  Cvent Social Tables'' developer surface includes authentication, support, engineering blog, documentation, API reference, getting-started guide, signup flow, and 34 more developer resources.'
 plans:
 - name: Cvent Social Tables Plans Pricing
   plan_count: 5
@@ -407,7 +417,7 @@ plans:
 - name: Cvent Social Tables Price Estimates
   plan_count: 0
   slug: cvent-social-tables-price-estimates
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Cvent Social Tables Rate Limits
@@ -432,23 +442,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 66.3
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 56.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 48.7
+    contract_quality: 53.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 65.2
+    operational_transparency: 28.6
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -465,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -63,16 +67,40 @@ apis:
   baseurl_source: declared
   description: The Channels API from Pusher — 3 operation(s) for channels.
   name: Pusher Channels API
+  phrasing_intents:
+  - id: listChannels
+    intent: List occupied channels in an app
+    question: Which channels in my Pusher app are currently occupied?
+  - id: getChannel
+    intent: Get info about one channel
+    question: How many users are subscribed to a particular channel?
+  - id: listChannelUsers
+    intent: List users in a presence channel
+    question: Who is currently subscribed to a presence channel?
+  phrasing_ops: 3
   slug: pusher-channels-api
 - baseURL: https://api-{cluster}.pusher.com/apps/{app_id}
   baseurl_source: declared
   description: The Events API from Pusher — 2 operation(s) for events.
   name: Pusher Events API
+  phrasing_intents:
+  - id: triggerEvent
+    intent: Trigger an event on one or more channels
+    question: How do I broadcast a server event to several channels in Pusher?
+  - id: triggerBatchEvents
+    intent: Send many events in one request
+    question: Can I send a batch of events to my Pusher app in a single request?
+  phrasing_ops: 2
   slug: pusher-events-api
 - baseURL: https://api-{cluster}.pusher.com/apps/{app_id}
   baseurl_source: declared
   description: The Users API from Pusher — 1 operation(s) for users.
   name: Pusher Users API
+  phrasing_intents:
+  - id: terminateUserConnections
+    intent: Terminate a user's connections
+    question: How do I disconnect a user from all their channels at once?
+  phrasing_ops: 1
   slug: pusher-users-api
 artifact_total: 19
 asyncapis:
@@ -93,6 +121,11 @@ collections:
   name: Pusher Channels HTTP API
   slug: open-pusher
 common:
+- group: other
+  href: https://artifacts.apis.io/pusher/capabilities/pusher-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pusher-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -165,6 +198,11 @@ common:
   title: ''
   type: Blog
   url: https://pusher.com/blog
+- group: other
+  href: https://artifacts.apis.io/pusher/compliance/pusher-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pusher-compliance.yml
 created: '2026-05-08'
 description: Pusher is a realtime communication platform owned by MessageBird/Bird. Its primary product Channels provides pub/sub messaging over WebSocket and HTTP; Beams provides device push notifications. Authentication uses an app key + secret per Pusher app. Channels and Beams are still actively sold; the older Chatkit product was sunset.
 finops:
@@ -181,18 +219,18 @@ modified: '2026-05-29'
 name: Pusher
 nav: Providers
 network: true
-overview: 'Pusher publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Events API, and 3 more. Tagged areas include Real-Time, WebSocket, Pub/Sub, Push Notifications, and Messaging.
+overview: 'Pusher publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Channels API, Events API, and 3 more. Tagged areas include Real-Time, WebSocket, Pub/Sub, Push Notifications, and Messaging.
 
 
   The Pusher catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pusher''s developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 10 more developer resources.'
+  Pusher''s developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 12 more developer resources.'
 plans:
 - name: Pusher Plans Pricing
   plan_count: 9
   slug: pusher-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 9
   name: Pusher Rate Limits
@@ -212,9 +250,26 @@ rules:
   slug: pusher-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 38.6
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.36
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -222,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 11.4
-    contract_quality: 52.7
+    contract_quality: 54.3
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 38.6
+    operational_transparency: 35.7
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -242,8 +297,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

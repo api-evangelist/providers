@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
-  human_in_the_loop: 0
-  name: Amazon Memorydb Agentic Access
-  operation_count: 34
+- acting_count: 45
+  human_in_the_loop: 1
+  name: Amazon MemoryDB Agentic Access
+  operation_count: 46
   slug: amazon-memorydb-agentic-access
-  summary_line: 34 operations · 22 acting
-api_count: 1
+  summary_line: 46 operations · 45 acting · 1 human-in-the-loop
+api_count: 14
 apis:
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -118,7 +122,7 @@ apis:
   description: The Memorydb Operations API from Amazon MemoryDB — 10 operation(s) for memorydb operations.
   name: Amazon MemoryDB Memorydb Operations API
   slug: amazon-memorydb-operations-api
-artifact_total: 88
+artifact_total: 151
 collections:
 - collection_type: postman
   name: Amazon MemoryDB ACLs API
@@ -196,6 +200,111 @@ collections:
   name: Amazon MemoryDB API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/rules/amazon-memorydb-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-memorydb-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/rules/amazon-memorydb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-memorydb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/rules/amazon-memorydb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-memorydb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/json-ld/amazon-memorydb-memorydb-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-memorydb-memorydb-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/json-ld/amazon-memorydb-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-memorydb-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/vocabulary/amazon-memorydb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-memorydb-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/data-model/amazon-memorydb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-memorydb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/conventions/amazon-memorydb-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-memorydb-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/lifecycle/amazon-memorydb-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-memorydb-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/errors/amazon-memorydb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-memorydb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-memorydb/conformance/amazon-memorydb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-memorydb-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-memorydb/llms/amazon-memorydb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-memorydb-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-memorydb/mcp/amazon-memorydb-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-memorydb-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-memorydb/well-known/amazon-memorydb-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-memorydb-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-memorydb/well-known/amazon-memorydb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-memorydb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-memorydb/hosts/amazon-memorydb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-memorydb-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-memorydb/vendors/amazon-memorydb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-memorydb-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-memorydb/plans/amazon-memorydb-plans-pricing.yml
   title: ''
@@ -298,6 +407,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-memorydb-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-memorydb/terms/amazon-memorydb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-memorydb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-memorydb/privacy/amazon-memorydb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-memorydb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-memorydb/compliance/amazon-memorydb-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-memorydb-compliance.yml
 created: '2026-03-16'
 description: Amazon MemoryDB for Redis is a durable, in-memory database service that delivers ultra-fast performance. It is Redis-compatible and provides microsecond reads, low single-digit millisecond writes, and enterprise-grade security.
 examples:
@@ -346,13 +470,193 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Memorydb Finops
+  name: Amazon MemoryDB Finops
   primary_unit: node-hour
   service_category: ''
   slug: amazon-memorydb-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-memorydb.png
 json_schemas:
+- name: BatchUpdateClusterResponse
+  property_count: 2
+  slug: amazon-memorydb-batch-update-cluster-response
+- name: CopySnapshotRequest
+  property_count: 5
+  slug: amazon-memorydb-copy-snapshot-request
+- name: CreateACLRequest
+  property_count: 3
+  slug: amazon-memorydb-create-aclrequest
+- name: CreateACLResponse
+  property_count: 1
+  slug: amazon-memorydb-create-aclresponse
+- name: CreateClusterRequest
+  property_count: 26
+  slug: amazon-memorydb-create-cluster-request
+- name: CreateMultiRegionClusterRequest
+  property_count: 9
+  slug: amazon-memorydb-create-multi-region-cluster-request
+- name: CreateMultiRegionClusterResponse
+  property_count: 1
+  slug: amazon-memorydb-create-multi-region-cluster-response
+- name: CreateParameterGroupRequest
+  property_count: 4
+  slug: amazon-memorydb-create-parameter-group-request
+- name: CreateSnapshotRequest
+  property_count: 4
+  slug: amazon-memorydb-create-snapshot-request
+- name: CreateSnapshotResponse
+  property_count: 1
+  slug: amazon-memorydb-create-snapshot-response
+- name: CreateSubnetGroupRequest
+  property_count: 4
+  slug: amazon-memorydb-create-subnet-group-request
+- name: CreateSubnetGroupResponse
+  property_count: 1
+  slug: amazon-memorydb-create-subnet-group-response
+- name: CreateUserRequest
+  property_count: 4
+  slug: amazon-memorydb-create-user-request
+- name: CreateUserResponse
+  property_count: 1
+  slug: amazon-memorydb-create-user-response
+- name: DeleteACLRequest
+  property_count: 1
+  slug: amazon-memorydb-delete-aclrequest
+- name: DeleteClusterRequest
+  property_count: 3
+  slug: amazon-memorydb-delete-cluster-request
+- name: DeleteMultiRegionClusterRequest
+  property_count: 1
+  slug: amazon-memorydb-delete-multi-region-cluster-request
+- name: DeleteParameterGroupRequest
+  property_count: 1
+  slug: amazon-memorydb-delete-parameter-group-request
+- name: DeleteSnapshotRequest
+  property_count: 1
+  slug: amazon-memorydb-delete-snapshot-request
+- name: DeleteSnapshotResponse
+  property_count: 1
+  slug: amazon-memorydb-delete-snapshot-response
+- name: DeleteSubnetGroupRequest
+  property_count: 1
+  slug: amazon-memorydb-delete-subnet-group-request
+- name: DeleteUserRequest
+  property_count: 1
+  slug: amazon-memorydb-delete-user-request
+- name: DescribeACLsRequest
+  property_count: 3
+  slug: amazon-memorydb-describe-acls-request
+- name: DescribeACLsResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-acls-response
+- name: DescribeClustersRequest
+  property_count: 4
+  slug: amazon-memorydb-describe-clusters-request
+- name: DescribeClustersResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-clusters-response
+- name: DescribeEngineVersionsRequest
+  property_count: 6
+  slug: amazon-memorydb-describe-engine-versions-request
+- name: DescribeEngineVersionsResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-engine-versions-response
+- name: DescribeEventsRequest
+  property_count: 7
+  slug: amazon-memorydb-describe-events-request
+- name: DescribeEventsResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-events-response
+- name: DescribeMultiRegionClustersRequest
+  property_count: 4
+  slug: amazon-memorydb-describe-multi-region-clusters-request
+- name: DescribeMultiRegionClustersResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-multi-region-clusters-response
+- name: DescribeMultiRegionParameterGroupsRequest
+  property_count: 3
+  slug: amazon-memorydb-describe-multi-region-parameter-groups-request
+- name: DescribeMultiRegionParametersRequest
+  property_count: 4
+  slug: amazon-memorydb-describe-multi-region-parameters-request
+- name: DescribeParameterGroupsRequest
+  property_count: 3
+  slug: amazon-memorydb-describe-parameter-groups-request
+- name: DescribeParameterGroupsResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-parameter-groups-response
+- name: DescribeParametersRequest
+  property_count: 3
+  slug: amazon-memorydb-describe-parameters-request
+- name: DescribeReservedNodesOfferingsRequest
+  property_count: 6
+  slug: amazon-memorydb-describe-reserved-nodes-offerings-request
+- name: DescribeReservedNodesRequest
+  property_count: 7
+  slug: amazon-memorydb-describe-reserved-nodes-request
+- name: DescribeReservedNodesResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-reserved-nodes-response
+- name: DescribeServiceUpdatesRequest
+  property_count: 5
+  slug: amazon-memorydb-describe-service-updates-request
+- name: DescribeSnapshotsRequest
+  property_count: 6
+  slug: amazon-memorydb-describe-snapshots-request
+- name: DescribeSnapshotsResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-snapshots-response
+- name: DescribeSubnetGroupsRequest
+  property_count: 3
+  slug: amazon-memorydb-describe-subnet-groups-request
+- name: DescribeSubnetGroupsResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-subnet-groups-response
+- name: DescribeUsersRequest
+  property_count: 4
+  slug: amazon-memorydb-describe-users-request
+- name: DescribeUsersResponse
+  property_count: 2
+  slug: amazon-memorydb-describe-users-response
+- name: FailoverShardRequest
+  property_count: 2
+  slug: amazon-memorydb-failover-shard-request
+- name: FailoverShardResponse
+  property_count: 1
+  slug: amazon-memorydb-failover-shard-response
+- name: ListAllowedNodeTypeUpdatesRequest
+  property_count: 1
+  slug: amazon-memorydb-list-allowed-node-type-updates-request
+- name: ListAllowedNodeTypeUpdatesResponse
+  property_count: 2
+  slug: amazon-memorydb-list-allowed-node-type-updates-response
+- name: ListTagsRequest
+  property_count: 1
+  slug: amazon-memorydb-list-tags-request
+- name: ListTagsResponse
+  property_count: 1
+  slug: amazon-memorydb-list-tags-response
+- name: ResetParameterGroupRequest
+  property_count: 3
+  slug: amazon-memorydb-reset-parameter-group-request
+- name: UpdateACLRequest
+  property_count: 3
+  slug: amazon-memorydb-update-aclrequest
+- name: UpdateClusterRequest
+  property_count: 16
+  slug: amazon-memorydb-update-cluster-request
+- name: UpdateMultiRegionClusterRequest
+  property_count: 7
+  slug: amazon-memorydb-update-multi-region-cluster-request
+- name: UpdateParameterGroupRequest
+  property_count: 2
+  slug: amazon-memorydb-update-parameter-group-request
+- name: UpdateSubnetGroupRequest
+  property_count: 3
+  slug: amazon-memorydb-update-subnet-group-request
+- name: UpdateUserRequest
+  property_count: 3
+  slug: amazon-memorydb-update-user-request
 - name: ACL
   property_count: 4
   slug: memorydb-api-acl
@@ -409,30 +713,38 @@ json_structures:
   property_count: 4
   slug: memorydb-api-user-structure
 jsonld:
+- class_count: 120
+  name: Amazon Memorydb Context
+  property_count: 133
+  slug: amazon-memorydb-context
 - class_count: 11
   name: Amazon Memorydb Memorydb Api Context
   property_count: 21
   slug: amazon-memorydb-memorydb-api-context
 layout: provider
+mcp_servers:
+- description: AWS Labs publishes the Valkey MCP Server (awslabs.valkey-mcp-server), a local stdio server whose README documents connecting to Amazon MemoryDB / ElastiCache Valkey clusters. It operates on data insid
+  name: Amazon MemoryDB MCP
+  slug: amazon-memorydb-mcp
 modified: '2026-09-16'
 name: Amazon MemoryDB
 nav: Providers
 network: true
-overview: 'Amazon MemoryDB publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Events API, NodeTypes API, and 11 more. Tagged areas include Amazon Web Services, Database, Redis, and In-Memory.
+overview: 'Amazon MemoryDB is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Clusters API, Events API, NodeTypes API, and 11 more. Tagged areas include Amazon Web Services, Database, Redis, and In-Memory.
 
 
-  The Amazon MemoryDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MemoryDB catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MemoryDB''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 16 more developer resources.'
+  Amazon MemoryDB''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 41 more developer resources.'
 plans:
-- name: Amazon Memorydb Plans Pricing
+- name: Amazon MemoryDB Plans Pricing
   plan_count: 5
   slug: amazon-memorydb-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Amazon Memorydb Rate Limits
+  name: Amazon MemoryDB Rate Limits
   slug: amazon-memorydb-rate-limits
 rules:
 - authorship: generated
@@ -447,6 +759,18 @@ rules:
     warn: 3
   slug: amazon-memorydb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon MemoryDB API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-memorydb-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -460,38 +784,57 @@ rules:
   slug: amazon-memorydb-spectral-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.59
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 70.0
+    artifact_dirs: 41
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 45.1
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 57.7
     developer_ergonomics: 58.3
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 56.7
+    discoverability: 80.0
+    operational_transparency: 35.7
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 13
-      marker_coverage: 100.0
-      total: 27
+      marker_coverage: 96.4
+      total: 28
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -499,19 +842,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-memorydb/amazon-memorydb-2026-06-20T171744.png
 security:
 - kind: authentication
-  name: Amazon Memorydb Authentication
+  name: Amazon MemoryDB Authentication
   slug: amazon-memorydb-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Memorydb Domain Security
+  name: Amazon MemoryDB Domain Security
   slug: amazon-memorydb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Memorydb Vulnerability Disclosure
+  name: Amazon MemoryDB Vulnerability Disclosure
   slug: amazon-memorydb-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Memorydb Trust Center
+  name: Amazon MemoryDB Trust Center
   slug: amazon-memorydb-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-memorydb

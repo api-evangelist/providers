@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,41 +59,49 @@ apis:
   slug: smart-contracts
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The crvUSD API from Curve Finance — 6 operation(s) for crvusd.
   name: Curve Finance Crv USD API
   slug: curve-finance-crvusd-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Deprecated API from Curve Finance — 10 operation(s) for deprecated.
   name: Curve Finance Deprecated API
   slug: curve-finance-deprecated-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Gauges API from Curve Finance — 1 operation(s) for gauges.
   name: Curve Finance Gauges API
   slug: curve-finance-gauges-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Lending API from Curve Finance — 3 operation(s) for lending.
   name: Curve Finance Lending API
   slug: curve-finance-lending-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Misc API from Curve Finance — 5 operation(s) for misc.
   name: Curve Finance Misc API
   slug: curve-finance-misc-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pools API from Curve Finance — 11 operation(s) for pools.
   name: Curve Finance Pools API
   slug: curve-finance-pools-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tokens API from Curve Finance — 1 operation(s) for tokens.
   name: Curve Finance Tokens API
   slug: curve-finance-tokens-api
 - baseURL: https://api.curve.finance/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Volumes and APYs API from Curve Finance — 8 operation(s) for volumes and apys.
   name: Curve Finance Volumes and APYs API
   slug: curve-finance-volumes-and-apys-api
@@ -201,7 +213,7 @@ modified: '2026-05-08'
 name: Curve Finance
 nav: Providers
 network: true
-overview: 'Curve Finance publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Crv USD API, Deprecated API, Gauges API, and 7 more. Tagged areas include Web3, DeFi, Decentralized Exchange, AMM, and Stablecoins.
+overview: 'Curve Finance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Crv USD API, Deprecated API, Gauges API, and 7 more. Tagged areas include Web3, DeFi, Decentralized Exchange, AMM, and Stablecoins.
 
 
   The Curve Finance catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -212,7 +224,7 @@ plans:
 - name: Curve Finance Plans Pricing
   plan_count: 2
   slug: curve-finance-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Curve Finance Rate Limits
@@ -232,7 +244,18 @@ rules:
   slug: curve-finance-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.59
+      facet: regulatory
+      mean: 20.6
+      score: 16.7
+      weight: 0.15
+    base: 31.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.49
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.5
@@ -242,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 48.6
+    contract_quality: 54.2
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 29.6
+    operational_transparency: 19.0
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -262,8 +285,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

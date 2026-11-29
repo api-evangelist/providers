@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -210,6 +214,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cresilon-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cresilon/terms/cresilon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cresilon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cresilon/privacy/cresilon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cresilon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cresilon/eligibility/cresilon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cresilon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cresilon/ai-preferences/cresilon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cresilon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cresilon/data-license/cresilon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cresilon-data-license.yml
 created: '2026-08-04'
 description: 'Cresilon is a Brooklyn, New York biotechnology company founded in 2010 by Joe Landolina and Isaac Miller that develops, manufactures and markets hemostatic medical devices built on a proprietary plant-based hydrogel that stops moderate to severe bleeding in seconds without manual pressure. The company operates a GMP-certified, ISO 13485:2016 quality-managed biomanufacturing facility in Brooklyn''s Industry City and sells two commercial products: VETIGEL, launched to the veterinary market in 2020 and licensed for animal-health distribution, and TRAUMAGEL, cleared by the FDA under 510(k) in 2024 and launched nationwide in the United States in January 2025 for prehospital, military and hospital control of traumatic external hemorrhage. Cresilon was named the number one medical-device company on Fast Company''s World''s Most Innovative Companies list in 2024 and returned to that list in 2026. Cresilon is a medical-device manufacturer rather than a software vendor, and publishes
   no commercial or developer-facing product API. The only machine-readable interface it exposes is the WordPress REST content API behind its corporate website at cresilon.com, captured here for discovery purposes.'
@@ -222,27 +251,38 @@ network: true
 overview: 'Cresilon is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Medical Devices, Health, and Hemostasis.
 
 
-  Cresilon''s developer surface includes engineering blog, support, signup flow, YouTube channel, authentication, code examples, and 30 more developer resources.'
-random_paper: 23
+  Cresilon''s developer surface includes engineering blog, support, signup flow, YouTube channel, authentication, code examples, and 35 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 22.0
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 23.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.19
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 43.6
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    contract_quality: 7.8
+    developer_ergonomics: 30.4
     discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 22.9
+  previous_composite: 24.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -253,9 +293,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

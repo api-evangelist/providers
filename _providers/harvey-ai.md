@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Harvey does not currently publish a public, self-serve developer API. Integrations with document management systems, research tools, and firm workflows are delivered through Harvey's Ecosystem program
@@ -103,7 +107,7 @@ description: Harvey is a domain-specific AI platform built for elite law firms a
 finops:
 - has_sources: false
   method: generated
-  name: Harvey Ai Finops
+  name: Harvey Finops
   primary_unit: ''
   service_category: API
   slug: harvey-ai-finops
@@ -119,17 +123,28 @@ overview: 'Harvey is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
   Harvey''s developer surface includes engineering blog and 11 more developer resources.'
 plans:
-- name: Harvey Ai Plans Pricing
+- name: Harvey Plans Pricing
   plan_count: 0
   slug: harvey-ai-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Harvey Ai Rate Limits
+  name: Harvey Rate Limits
   slug: harvey-ai-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    base: 13.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.41
   coverage:
     artifact_dirs: 9
     catalog_earned: 34.0
@@ -139,21 +154,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 16.5
+    operational_transparency: 14.3
+  previous_composite: 13.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,15 +178,15 @@ score:
 screenshot: https://apis.io/screenshots/harvey-ai/harvey-ai-2026-06-20T182535.png
 security:
 - kind: domain-security
-  name: Harvey Ai Domain Security
+  name: Harvey Domain Security
   slug: harvey-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Harvey Ai Vulnerability Disclosure
+  name: Harvey Vulnerability Disclosure
   slug: harvey-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Harvey Ai Trust Center
+  name: Harvey Trust Center
   slug: harvey-ai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: harvey-ai

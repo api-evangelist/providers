@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.myome.com/0/
@@ -147,13 +151,38 @@ common:
   title: ''
   type: DomainSecurity
   url: security/myome-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/myome/terms/myome-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/myome-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/myome/privacy/myome-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/myome-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/myome/compliance/myome-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/myome-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/myome/eligibility/myome-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/myome-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/myome/data-license/myome-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/myome-data-license.yml
 created: '2026-08-26'
 description: 'MyOme is a CLIA-certified and CAP-accredited clinical laboratory in Menlo Park, California that builds a whole-genome analysis platform for inherited disease risk. A single patient sample is sequenced once and re-interpreted over time to produce clinically actionable reports: Single-Gene Risk, Medication Response (pharmacogenomics), and cross-ancestry Integrated Polygenic Risk Scores (iPRS) for breast cancer, coronary artery disease, prostate cancer and type 2 diabetes, alongside a rare-disease portfolio spanning genome, exome and copy-number analysis. MyOme publishes a partner-facing REST API (OpenAPI 3.0.2, version 2.51.0) at api.myome.com that lets institutional clients list orderable products, submit sequencing requisitions, track requisition and order status, and retrieve results including sequencing data, structured interpretation data and PDF reports. Authorization is bearer JWT issued by MyOme''s Keycloak at auth.myome.com using partner-specific credentials, and a separate
   external sandbox instance (api.sbx.myome.com) is published for partner testing and development.'
 finops:
 - has_sources: true
   method: derived
-  name: Myome Finops
+  name: MyOme Finops
   primary_unit: ''
   service_category: ''
   slug: myome-finops
@@ -164,21 +193,21 @@ modified: '2026-08-26'
 name: MyOme
 nav: Providers
 network: true
-overview: 'MyOme publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Institutional Interface API, Requisitions and Orders API, and Resources API. Tagged areas include Company, Genomics, Healthcare, Clinical Laboratory, and Whole Genome Sequencing.
+overview: 'MyOme publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Institutional Interface API, Requisitions and Orders API, and Resources API. Tagged areas include Company, Genomics, Healthcare, Clinical Laboratory, and Whole Genome Sequencing.
 
 
   The MyOme catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MyOme''s developer surface includes documentation, API reference, support, engineering blog, signup flow, and 15 more developer resources.'
+  MyOme''s developer surface includes documentation, API reference, support, engineering blog, signup flow, and 20 more developer resources.'
 plans:
-- name: Myome Plans Pricing
+- name: MyOme Plans Pricing
   plan_count: 0
   slug: myome-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Myome Rate Limits
+  name: MyOme Rate Limits
   slug: myome-rate-limits
 rules:
 - authorship: generated
@@ -195,9 +224,26 @@ rules:
   slug: myome-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.6
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -205,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 50.6
+    contract_quality: 57.3
     developer_ergonomics: 44.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 43.4
+    operational_transparency: 4.8
+  previous_composite: 45.6
   provenance:
     conformance: derived
     contracts:
@@ -226,9 +272,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 39.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -236,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/myome/myome-2026-09-02T150707.png
 security:
 - kind: authentication
-  name: Myome Authentication
+  name: MyOme Authentication
   slug: myome-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Myome Domain Security
+  name: MyOme Domain Security
   slug: myome-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

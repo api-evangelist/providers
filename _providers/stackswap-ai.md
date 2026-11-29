@@ -1,0 +1,188 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Machine Control Protocol (MCP) providing tool listings and audit capabilities.
+  name: StackSwap API
+  slug: stackswap-api
+artifact_total: 4
+common:
+- group: agent
+  href: https://artifacts.apis.io/stackswap-ai/llms/stackswap-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/stackswap-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/stackswap-ai/mcp/stackswap-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/stackswap-ai-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/stackswap-ai/hosts/stackswap-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/stackswap-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/stackswap-ai/vendors/stackswap-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/stackswap-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://stackswap.ai/gtm-library/pricing-page-audit
+- group: auth
+  href: https://artifacts.apis.io/stackswap-ai/security/stackswap-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/stackswap-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://stackswap.ai/
+- group: company
+  title: ''
+  type: About
+  url: https://stackswap.ai/about
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://stackswap.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://stackswap.ai/terms
+- group: operate
+  title: ''
+  type: Contact
+  url: https://stackswap.ai/contact
+- group: company
+  title: ''
+  type: Press
+  url: https://stackswap.ai/press
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://stackswap.ai/gtm-library
+created: '2026-11-25'
+description: StackSwap provides a free, operator‑built workbench for B2B GTM teams, offering a library of prompts, audits, and tools to help founders decide what to keep, swap, or build in their go‑to‑market stack. The platform delivers free GTM prompt libraries, AEO audits, and practical workflows without requiring an account, aiming to improve decision‑making and efficiency for sales and marketing operations.
+json_schemas:
+- name: Stackswap Ai Mcp
+  property_count: 0
+  slug: stackswap-ai-mcp
+layout: provider
+mcp_servers:
+- description: Remote MCP server at stackswap.ai.
+  name: StackSwap MCP Server
+  slug: stackswap-ai-mcp-yml
+modified: '2026-11-25'
+name: StackSwap
+nav: Providers
+network: true
+overview: 'StackSwap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Go-To-Market, Marketing, Software-as-a-Service, and Prompt Library.
+
+
+  StackSwap''s developer surface includes pricing, documentation, and 11 more developer resources.'
+random_paper: 2
+score:
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 13.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.91
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 65.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: StackSwap Domain Security
+  slug: stackswap-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: stackswap-ai
+tags:
+- Go-To-Market
+- Marketing
+- Software-as-a-Service
+- Prompt Library
+website: https://stackswap.ai/
+---

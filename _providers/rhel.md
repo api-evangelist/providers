@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,40 +25,44 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rhel Agentic Access
+  name: Red Hat Enterprise Linux Agentic Access
   operation_count: 8
   slug: rhel-agentic-access
   summary_line: 8 operations
 api_count: 2
 apis:
-- baseURL: https://api.access.redhat.com/management/v1
-  baseurl_source: declared
+- baseURL: https://access.redhat.com/hydra/rest/securitydata
+  baseurl_source: contract
   description: Red Hat Security Advisories (CSAF/CVRF)
   name: Red Hat Enterprise Linux Advisories API
   slug: rhel-advisories-api
-- baseURL: https://api.access.redhat.com/management/v1
-  baseurl_source: declared
+- baseURL: https://access.redhat.com/hydra/rest/securitydata
+  baseurl_source: contract
   description: Open Vulnerability and Assessment Language data
   name: Red Hat Enterprise Linux OVAL API
   slug: rhel-oval-api
@@ -72,8 +76,9 @@ apis:
   description: Registered system management
   name: Red Hat Enterprise Linux Systems API
   slug: rhel-systems-api
-- baseURL: https://api.access.redhat.com/management/v1
-  baseurl_source: declared
+- baseURL: https://access.redhat.com/hydra/rest/securitydata
+  baseurl_source: contract
+  conformant_ops: 0
   description: Common Vulnerabilities and Exposures data
   name: Red Hat Enterprise Linux CV Es API
   slug: rhel-cves-api
@@ -239,19 +244,49 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/rhel/refs/heads/main/vocabulary/rhel-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/rhel/terms/rhel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rhel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rhel/privacy/rhel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rhel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rhel/compliance/rhel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rhel-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rhel/eligibility/rhel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rhel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rhel/ai-preferences/rhel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rhel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rhel/data-license/rhel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rhel-data-license.yml
 created: '2024-01-01'
 description: Red Hat Enterprise Linux (RHEL) is the world's leading enterprise Linux platform, providing APIs and services for subscription management, security insights, compliance monitoring, vulnerability assessment, patch management, content delivery, and automation. The Red Hat Hybrid Cloud Console exposes a comprehensive suite of REST APIs for managing RHEL systems at scale.
 examples:
 - key_count: 2
-  name: Rhel Get Cve Example
+  name: Red Hat Enterprise Linux Get Cve Example
   slug: rhel-get-cve-example
 - key_count: 2
-  name: Rhel List Cves Example
+  name: Red Hat Enterprise Linux List Cves Example
   slug: rhel-list-cves-example
 finops:
 - has_sources: true
   method: generated
-  name: Rhel Finops
+  name: Red Hat Enterprise Linux Finops
   primary_unit: ''
   service_category: Operating System Subscription
   slug: rhel-finops
@@ -283,10 +318,10 @@ json_schemas:
   property_count: 10
   slug: rhel-system
 json_structures:
-- name: Rhel Cve Structure
+- name: Red Hat Enterprise Linux Cve Structure
   property_count: 0
   slug: rhel-cve-structure
-- name: Rhel Structure
+- name: Red Hat Enterprise Linux Structure
   property_count: 0
   slug: rhel-structure
 jsonld:
@@ -299,21 +334,21 @@ modified: '2026-05-19'
 name: Red Hat Enterprise Linux
 nav: Providers
 network: true
-overview: 'Red Hat Enterprise Linux publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advisories API, OVAL API, Subscriptions API, and 2 more. Tagged areas include Automation, Compliance, Enterprise, Linux, and Operating System.
+overview: 'Red Hat Enterprise Linux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Advisories API, OVAL API, Subscriptions API, and 2 more. Tagged areas include Automation, Compliance, Enterprise, Linux, and Operating System.
 
 
   The Red Hat Enterprise Linux catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Red Hat Enterprise Linux''s developer surface includes authentication, engineering blog, developer portal, documentation, support, and 27 more developer resources.'
+  Red Hat Enterprise Linux''s developer surface includes authentication, engineering blog, developer portal, documentation, support, and 33 more developer resources.'
 plans:
-- name: Rhel Plans Pricing
+- name: Red Hat Enterprise Linux Plans Pricing
   plan_count: 7
   slug: rhel-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Rhel Rate Limits
+  name: Red Hat Enterprise Linux Rate Limits
   slug: rhel-rate-limits
 rules:
 - authorship: generated
@@ -339,15 +374,31 @@ rules:
     warn: 5
   slug: rhel-rules
 scopes:
-- name: Rhel Scopes
+- name: Red Hat Enterprise Linux Scopes
   scope_count: 1
   slug: rhel-scopes
   summary_line: 1 scope · password
 score:
   band: developing
-  composite: 44.8
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -2.11
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 46.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.48
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -355,16 +406,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 23.5
-    contract_quality: 50.1
+    contract_quality: 55.9
     developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    discoverability: 73.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 44.8
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     contracts:
@@ -378,8 +435,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -388,19 +445,19 @@ score:
 screenshot: https://apis.io/screenshots/rhel/rhel-2026-06-20T193105.png
 security:
 - kind: authentication
-  name: Rhel Authentication
+  name: Red Hat Enterprise Linux Authentication
   slug: rhel-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Rhel Domain Security
+  name: Red Hat Enterprise Linux Domain Security
   slug: rhel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rhel Vulnerability Disclosure
+  name: Red Hat Enterprise Linux Vulnerability Disclosure
   slug: rhel-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Rhel Trust Center
+  name: Red Hat Enterprise Linux Trust Center
   slug: rhel-trust-center
   summary_line: ISO 27001, ISO 27018, HIPAA
 slug: rhel

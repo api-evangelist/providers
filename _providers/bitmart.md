@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The BitMart Spot Trading REST API provides programmatic access to spot trading on the BitMart global cryptocurrency exchange. Developers can place and manage limit, market, and algorithmic orders, que
@@ -142,7 +146,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Bitmart Finops
+  name: BitMart Finops
   primary_unit: ''
   service_category: Financial Services / Trading
   slug: bitmart-finops
@@ -179,17 +183,28 @@ overview: 'BitMart is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
 
   BitMart''s developer surface includes engineering blog, developer portal, documentation, getting-started guide, and 10 more developer resources.'
 plans:
-- name: Bitmart Plans Pricing
+- name: BitMart Plans Pricing
   plan_count: 5
   slug: bitmart-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 15
-  name: Bitmart Rate Limits
+  name: BitMart Rate Limits
   slug: bitmart-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 20.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.2
   coverage:
     artifact_dirs: 9
     catalog_earned: 51.0
@@ -199,21 +214,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 40.5
-    discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 19.1
+    discoverability: 78.6
+    operational_transparency: 11.9
+  previous_composite: 19.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -222,7 +238,7 @@ score:
 screenshot: https://apis.io/screenshots/bitmart/bitmart-2026-06-20T173312.png
 security:
 - kind: domain-security
-  name: Bitmart Domain Security
+  name: BitMart Domain Security
   slug: bitmart-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bitmart

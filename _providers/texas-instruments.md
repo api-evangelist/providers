@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,13 +65,13 @@ apis:
   description: Order creation and retrieval
   name: Texas Instruments Orders API
   slug: texas-instruments-orders-api
-- baseURL: https://transact.ti.com/v2/store
-  baseurl_source: declared
+- baseURL: https://transact.ti.com/v1
+  baseurl_source: contract
   description: Product details and parametric data
   name: Texas Instruments Product Information API
   slug: texas-instruments-product-information-api
-- baseURL: https://transact.ti.com/v2/store
-  baseurl_source: declared
+- baseURL: https://transact.ti.com/v1
+  baseurl_source: contract
   description: Single-call product details including quality and reliability
   name: Texas Instruments Product Information Orchestrated API
   slug: texas-instruments-product-information-orchestrated-api
@@ -245,7 +249,7 @@ modified: '2026-05-19'
 name: Texas Instruments
 nav: Providers
 network: true
-overview: 'Texas Instruments publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Financial API, Orders API, Product Information API, and 3 more. Tagged areas include Electronics, Ordering, Semiconductors, Supply Chain, and Fortune 500.
+overview: 'Texas Instruments publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Financial API, Orders API, Product Information API, and 3 more. Tagged areas include Electronics, Ordering, Semiconductors, Supply Chain, and Fortune 500.
 
 
   The Texas Instruments catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -272,7 +276,7 @@ press:
 - date: ''
   title: TI's new power-management solutions enable scalable AI ...
   url: https://www.ti.com/about-ti/newsroom/news-releases/2025/tis-new-power-management-solutions-enable-scalable-ai-infrastructures.html
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Texas Instruments Rate Limits
@@ -308,7 +312,24 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.4
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.67
   coverage:
     artifact_dirs: 24
     catalog_earned: 60.0
@@ -318,18 +339,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 55.3
+    contract_quality: 60.3
     developer_ergonomics: 48.8
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 37.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -342,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

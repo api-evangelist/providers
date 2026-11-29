@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 2
-  name: Rumoro Dev Agentic Access
+  name: rumoro-dev Agentic Access
   operation_count: 82
   slug: rumoro-dev-agentic-access
   summary_line: 82 operations · 40 acting · 2 human-in-the-loop
@@ -122,6 +126,7 @@ apis:
   slug: rumoro-dev-segments-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from rumoro-dev — 1 operation(s) for system.
   name: rumoro-dev System API
   slug: rumoro-dev-system-api
@@ -135,7 +140,7 @@ apis:
   description: The Views API from rumoro-dev — 2 operation(s) for views.
   name: rumoro-dev Views API
   slug: rumoro-dev-views-api
-artifact_total: 33
+artifact_total: 54
 common:
 - group: auth
   href: https://artifacts.apis.io/rumoro-dev/well-known/rumoro-dev-modelcontextprotocol-security.txt
@@ -299,6 +304,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://rumoro.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/rumoro-dev/terms/rumoro-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rumoro-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rumoro-dev/privacy/rumoro-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rumoro-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rumoro-dev/eligibility/rumoro-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rumoro-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rumoro-dev/ai-preferences/rumoro-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rumoro-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rumoro-dev/data-license/rumoro-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rumoro-dev-data-license.yml
 created: '2026-10-31'
 description: Rumoro provides an agent‑first social listening tool and API that monitors 16 major platforms—including Reddit, X, Hacker News, GitHub, Bluesky, LinkedIn, TikTok, Instagram, Stack Overflow, DEV, YouTube, News sites, App Store, Google Play, Trustpilot, and Google reviews—to deliver relevant mentions to Slack, webhooks, or AI agents. It offers a free starter credit, transparent pricing per keyword, and real‑time relevance scoring, enabling brands to stay informed and act on conversations that matter.
 image: https://rumoro.dev/rumoro-logo-black.png
@@ -306,21 +336,84 @@ json_schemas:
 - name: Alert
   property_count: 10
   slug: rumoro-dev-alert
+- name: AnalyticsBreakdown
+  property_count: 3
+  slug: rumoro-dev-analytics-breakdown
+- name: AnalyticsSeries
+  property_count: 3
+  slug: rumoro-dev-analytics-series
+- name: AnalyticsSummary
+  property_count: 11
+  slug: rumoro-dev-analytics-summary
+- name: AttentionItem
+  property_count: 9
+  slug: rumoro-dev-attention-item
+- name: Company
+  property_count: 8
+  slug: rumoro-dev-company
 - name: FilterGroup
   property_count: 36
   slug: rumoro-dev-filter-group
+- name: GroupRef
+  property_count: 4
+  slug: rumoro-dev-group-ref
+- name: Group
+  property_count: 8
+  slug: rumoro-dev-group
+- name: Invitation
+  property_count: 6
+  slug: rumoro-dev-invitation
+- name: InvoiceList
+  property_count: 1
+  slug: rumoro-dev-invoice-list
 - name: KeywordHealth
   property_count: 11
   slug: rumoro-dev-keyword-health
 - name: Keyword
   property_count: 18
   slug: rumoro-dev-keyword
+- name: LedgerList
+  property_count: 2
+  slug: rumoro-dev-ledger-list
+- name: Member
+  property_count: 6
+  slug: rumoro-dev-member
 - name: Mention
   property_count: 14
   slug: rumoro-dev-mention
+- name: PersonActivity
+  property_count: 7
+  slug: rumoro-dev-person-activity
+- name: Person
+  property_count: 12
+  slug: rumoro-dev-person
+- name: ReviewsReport
+  property_count: 5
+  slug: rumoro-dev-reviews-report
+- name: Segment
+  property_count: 7
+  slug: rumoro-dev-segment
+- name: ShareOfVoice
+  property_count: 2
+  slug: rumoro-dev-share-of-voice
+- name: UsageBreakdown
+  property_count: 6
+  slug: rumoro-dev-usage-breakdown
+- name: UsageSummary
+  property_count: 7
+  slug: rumoro-dev-usage-summary
 - name: View
   property_count: 6
   slug: rumoro-dev-view
+- name: Wallet
+  property_count: 19
+  slug: rumoro-dev-wallet
+- name: Whoami
+  property_count: 3
+  slug: rumoro-dev-whoami
+- name: WorkspaceFilters
+  property_count: 5
+  slug: rumoro-dev-workspace-filters
 jsonld:
 - class_count: 42
   name: Rumoro Dev Context
@@ -335,21 +428,21 @@ modified: '2026-10-31'
 name: rumoro-dev
 nav: Providers
 network: true
-overview: 'rumoro-dev publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Analytics API, API keys API, and 14 more. Tagged areas include Social Listening, Artificial Intelligence, Monitoring, and Analytics.
+overview: 'rumoro-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Alerts API, Analytics API, API keys API, and 14 more. Tagged areas include Social Listening, Artificial Intelligence, Monitoring, and Analytics.
 
 
   The rumoro-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rumoro-dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
+  rumoro-dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
 plans:
-- name: Rumoro Dev Plans Pricing
+- name: rumoro-dev Plans Pricing
   plan_count: 0
   slug: rumoro-dev-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 9
-  name: Rumoro Dev Rate Limits
+  name: rumoro-dev Rate Limits
   slug: rumoro-dev-rate-limits
 rules:
 - authorship: generated
@@ -365,29 +458,52 @@ rules:
     warn: 15
   slug: rumoro-dev-rules
 scopes:
-- name: Rumoro Dev Scopes
+- name: rumoro-dev Scopes
   scope_count: 2
   slug: rumoro-dev-scopes
   summary_line: 2 scopes
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.75
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 61.7
-    developer_ergonomics: 48.2
-    discoverability: 57.5
-    operational_transparency: 50.0
-  previous_composite: 56.4
+    contract_quality: 71.7
+    developer_ergonomics: 63.7
+    discoverability: 78.3
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,22 +519,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/rumoro-dev/rumoro-dev-2026-11-03T142526.png
 security:
 - kind: authentication
-  name: Rumoro Dev Authentication
+  name: rumoro-dev Authentication
   slug: rumoro-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Rumoro Dev Domain Security
+  name: rumoro-dev Domain Security
   slug: rumoro-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

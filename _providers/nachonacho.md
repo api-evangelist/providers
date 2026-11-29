@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: NachoNacho is a SaaS procurement and subscription management marketplace helping businesses discover, buy, and manage software subscriptions.
@@ -90,7 +94,7 @@ description: NachoNacho is a SaaS procurement and subscription management market
 finops:
 - has_sources: false
   method: generated
-  name: Nachonacho Finops
+  name: NachoNacho Finops
   primary_unit: request
   service_category: API
   slug: nachonacho-finops
@@ -110,17 +114,28 @@ overview: 'NachoNacho is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   NachoNacho''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: Nachonacho Plans Pricing
+- name: NachoNacho Plans Pricing
   plan_count: 3
   slug: nachonacho-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Nachonacho Rate Limits
+  name: NachoNacho Rate Limits
   slug: nachonacho-rate-limits
 score:
   band: minimal
-  composite: 5.9
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 7.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.56
   coverage:
     artifact_dirs: 10
     catalog_earned: 28.0
@@ -130,13 +145,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 43.3
-    operational_transparency: 10.5
-  previous_composite: 5.9
+    discoverability: 50.0
+    operational_transparency: 11.9
+  previous_composite: 5.6
   provenance:
     mcp: first-party
   regulatory:
@@ -144,9 +159,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +170,7 @@ score:
 screenshot: https://apis.io/screenshots/nachonacho/nachonacho-2026-06-20T185926.png
 security:
 - kind: domain-security
-  name: Nachonacho Domain Security
+  name: NachoNacho Domain Security
   slug: nachonacho-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: nachonacho

@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://public-api.mx.clara.com
@@ -47,7 +51,7 @@ apis:
   description: 'Clara API as documented publicly: 28 operations. Contract generated from the documentation by API Evangelist (2026-10-22); not the provider''s own document.'
   name: Clara API
   slug: clara-cc-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: commercial
   title: ''
@@ -181,6 +185,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.clara.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/clara-cc/terms/clara-cc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clara-cc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clara-cc/privacy/clara-cc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clara-cc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clara-cc/compliance/clara-cc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clara-cc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clara-cc/eligibility/clara-cc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clara-cc-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -196,6 +220,14 @@ coverage:
   state: gated
 created: '2026-10-22'
 description: Clara is a Latin American spend management fintech offering corporate cards, vendor payments, travel pay, and AI‑driven expense automation. Backed by Coatue, it serves Brazil, Colombia, Mexico and other markets, helping finance teams reduce manual work, increase tax savings, and gain real‑time spend insights.
+finops:
+- has_sources: true
+  method: derived
+  name: Clara Finops
+  primary_unit: ''
+  service_category: ''
+  slug: clara-cc-finops
+  template: true
 image: https://cdn.prod.website-files.com/68ffa900bd486e7d9f3183da/6a29c454934463f06d822c93_Share_Clara%20Global%201200.png
 json_schemas:
 - name: GetApiV3AccountsPayableResponse
@@ -236,12 +268,12 @@ overview: 'Clara is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Clara catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clara''s developer surface includes documentation, sandbox, authentication, API reference, support, engineering blog, pricing, and 22 more developer resources.'
+  Clara''s developer surface includes documentation, sandbox, authentication, API reference, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Clara Cc Plans Pricing
+- name: Clara Plans Pricing
   plan_count: 2
   slug: clara-cc-plans-pricing
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -257,34 +289,39 @@ rules:
   slug: clara-cc-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 19.5
+      score: 31.7
+      weight: 0.15
+    base: 47.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 26.3
-    developer_ergonomics: 35.7
-    discoverability: 75.8
-    operational_transparency: 13.2
+    contract_quality: 30.1
+    developer_ergonomics: 52.4
+    discoverability: 76.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 48.9
   provenance:
     conformance: first-party
     contracts:
@@ -298,25 +335,26 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 50.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/clara-cc/clara-cc-2026-11-03T124257.png
 security:
 - kind: authentication
-  name: Clara Cc Authentication
+  name: Clara Authentication
   slug: clara-cc-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Clara Cc Domain Security
+  name: Clara Domain Security
   slug: clara-cc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Clara Cc Trust Center
+  name: Clara Trust Center
   slug: clara-cc-trust-center
   summary_line: ISO 27001, PCI DSS
 slug: clara-cc

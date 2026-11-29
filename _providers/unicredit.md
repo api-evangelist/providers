@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public API catalog for UniCredit developers
@@ -114,6 +118,11 @@ common:
   title: ''
   type: Website
   url: https://www.unicredit.eu
+- group: other
+  href: https://artifacts.apis.io/unicredit/privacy/unicredit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unicredit-privacy-policy.yml
 coverage:
   checked: '2026-10-15'
   detail: Developer portal provides only HTML pages without OpenAPI or other machine-readable contracts.
@@ -147,8 +156,8 @@ overview: 'UniCredit is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The UniCredit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UniCredit''s developer surface includes authentication, getting-started guide, documentation, and 11 more developer resources.'
-random_paper: 7
+  UniCredit''s developer surface includes authentication, getting-started guide, documentation, and 12 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -164,20 +173,31 @@ rules:
   slug: unicredit-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 20.4
+      score: 11.8
+      weight: 0.15
+    base: 25.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 22.6
+    contract_quality: 21.6
+    developer_ergonomics: 33.3
     discoverability: 60.7
     operational_transparency: 0.0
   jurisdiction:
@@ -185,7 +205,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 25.2
+  previous_composite: 24.7
   provenance:
     conformance: derived
     contracts:
@@ -199,10 +219,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -210,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/unicredit/unicredit-2026-11-03T145424.png
 security:
 - kind: authentication
-  name: Unicredit Authentication
+  name: UniCredit Authentication
   slug: unicredit-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Unicredit Domain Security
+  name: UniCredit Domain Security
   slug: unicredit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: unicredit

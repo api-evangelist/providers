@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Stanley Black And Decker Agentic Access
+  name: Stanley Black & Decker Agentic Access
   operation_count: 12
   slug: stanley-black-and-decker-agentic-access
   summary_line: 12 operations · 2 acting
@@ -171,15 +175,15 @@ created: '2024-01-01'
 description: Stanley Black & Decker is a global manufacturer and marketer of hand tools, power tools, and related accessories. Through brands like DEWALT, Stanley, Craftsman, and Black+Decker, the company provides connected tool management platforms, IoT solutions, and partner integrations for jobsite productivity.
 examples:
 - key_count: 2
-  name: Stanley Black And Decker List Tools Example
+  name: Stanley Black & Decker List Tools Example
   slug: stanley-black-and-decker-list-tools-example
 - key_count: 2
-  name: Stanley Black And Decker Register Asset Example
+  name: Stanley Black & Decker Register Asset Example
   slug: stanley-black-and-decker-register-asset-example
 finops:
 - has_sources: true
   method: generated
-  name: Stanley Black And Decker Finops
+  name: Stanley Black & Decker Finops
   primary_unit: ''
   service_category: IoT / Connected Hardware
   slug: stanley-black-and-decker-finops
@@ -193,7 +197,7 @@ json_schemas:
   property_count: 15
   slug: stanley-black-and-decker-tool
 json_structures:
-- name: Stanley Black And Decker Tool Structure
+- name: Stanley Black & Decker Tool Structure
   property_count: 0
   slug: stanley-black-and-decker-tool-structure
 jsonld:
@@ -206,7 +210,7 @@ modified: '2026-05-19'
 name: Stanley Black & Decker
 nav: Providers
 network: true
-overview: 'Stanley Black & Decker publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Batteries API, Jobsites API, and 3 more. Tagged areas include Tools, Hardware, Manufacturing, IoT, and Connected Tools.
+overview: 'Stanley Black & Decker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Assets API, Batteries API, Jobsites API, and 3 more. Tagged areas include Tools, Hardware, Manufacturing, IoT, and Connected Tools.
 
 
   The Stanley Black & Decker catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -214,7 +218,7 @@ overview: 'Stanley Black & Decker publishes 6 API contracts indexed on the [APIs
 
   Stanley Black & Decker''s developer surface includes authentication, developer portal, engineering blog, and 13 more developer resources.'
 plans:
-- name: Stanley Black And Decker Plans Pricing
+- name: Stanley Black & Decker Plans Pricing
   plan_count: 1
   slug: stanley-black-and-decker-plans-pricing
 press:
@@ -233,10 +237,10 @@ press:
 - date: ''
   title: H2O.ai Empowers Stanley Black & Decker to Develop ...
   url: https://h2o.ai/company/press-media/2018/h2o-ai-empowers-stanley-black-decker-to-develop-innovative-manufacturing-processes/
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Stanley Black And Decker Rate Limits
+  name: Stanley Black & Decker Rate Limits
   slug: stanley-black-and-decker-rate-limits
 rules:
 - authorship: generated
@@ -264,7 +268,24 @@ rules:
   slug: stanley-black-and-decker-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.15
   coverage:
     artifact_dirs: 21
     catalog_earned: 40.5
@@ -274,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 54.2
+    contract_quality: 61.0
     developer_ergonomics: 33.3
     discoverability: 42.9
-    operational_transparency: 10.5
-  previous_composite: 33.5
+    operational_transparency: 9.5
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -293,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -303,11 +324,11 @@ score:
 screenshot: https://apis.io/screenshots/stanley-black-and-decker/stanley-black-and-decker-2026-06-20T194505.png
 security:
 - kind: authentication
-  name: Stanley Black And Decker Authentication
+  name: Stanley Black & Decker Authentication
   slug: stanley-black-and-decker-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stanley Black And Decker Domain Security
+  name: Stanley Black & Decker Domain Security
   slug: stanley-black-and-decker-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: stanley-black-and-decker

@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Cloudrf Agentic Access
+  name: CloudRF Agentic Access
   operation_count: 29
   slug: cloudrf-agentic-access
   summary_line: 29 operations · 18 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://api.cloudrf.com
   baseurl_source: spec
@@ -195,12 +199,17 @@ common:
   title: ''
   type: Blog
   url: https://cloudrf.com/feed/
+- group: other
+  href: https://artifacts.apis.io/cloudrf/privacy/cloudrf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudrf-privacy-policy.yml
 created: '2024-07-02'
 description: CloudRF is a radio frequency (RF) propagation, coverage modeling, and wireless network planning service. The HTTPS REST API at api.cloudrf.com offers point-to-multipoint coverage heatmaps, point-to-point path analysis, mesh networks, multisite, HF point-to-multipoint and point-to-point analysis, 3D coverage, satellite modeling, interference detection, geo-location of signals, archive and export of calculations, clutter and noise data management, account metrics, and reusable templates. Authentication is by API key passed as the `key` HTTP header.
 finops:
 - has_sources: false
   method: generated
-  name: Cloudrf Finops
+  name: CloudRF Finops
   primary_unit: request
   service_category: API
   slug: cloudrf-finops
@@ -216,21 +225,21 @@ modified: '2026-05-19'
 name: CloudRF
 nav: Providers
 network: true
-overview: 'CloudRF publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analyse API, Create API, and 4 more. Tagged areas include Coverage Modeling, HF Propagation, Mesh Network, Radio Frequency, and RF.
+overview: 'CloudRF publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Analyse API, Create API, and 4 more. Tagged areas include Coverage Modeling, HF Propagation, Mesh Network, Radio Frequency, and RF.
 
 
   The CloudRF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CloudRF''s developer surface includes authentication, documentation, API reference, code examples, engineering blog, and 13 more developer resources.'
+  CloudRF''s developer surface includes authentication, documentation, API reference, code examples, engineering blog, and 14 more developer resources.'
 plans:
-- name: Cloudrf Plans Pricing
+- name: CloudRF Plans Pricing
   plan_count: 3
   slug: cloudrf-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Cloudrf Rate Limits
+  name: CloudRF Rate Limits
   slug: cloudrf-rate-limits
 rules:
 - authorship: unmarked
@@ -247,23 +256,46 @@ rules:
   slug: cloudrf-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.2
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 11.4
-    contract_quality: 56.4
+    contract_quality: 61.1
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 27.3
+    discoverability: 71.4
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +308,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -286,11 +318,11 @@ score:
 screenshot: https://apis.io/screenshots/cloudrf/cloudrf-2026-06-20T174617.png
 security:
 - kind: authentication
-  name: Cloudrf Authentication
+  name: CloudRF Authentication
   slug: cloudrf-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cloudrf Domain Security
+  name: CloudRF Domain Security
   slug: cloudrf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cloudrf

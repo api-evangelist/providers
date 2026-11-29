@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Alkami's RESTful digital-banking APIs (D2C, B2B, and Open Banking) plus the Alkami SDK, built on OpenID Connect and documented in the gated Alkami DevPortal.
@@ -111,6 +115,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/alkami-llms.txt
+- group: other
+  href: https://artifacts.apis.io/alkami/privacy/alkami-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alkami-privacy-policy.yml
 created: '2026-07-17'
 description: 'Alkami Technology (NASDAQ: ALKT) is a Plano, Texas based cloud digital banking platform for U.S. banks and credit unions. Through its "Alkami Foundry" developer program it exposes RESTful APIs and an extensible SDK — spanning authentication, money movement, data access, and real-time and batch workflows — that financial institutions and fintech partners use to embed and extend digital-banking experiences. The APIs are grouped into D2C (embed fintech experiences), B2B (automate backend workflows), and Open Banking (third-party connections such as Plaid) surfaces, are built on OpenID Connect, and are delivered through a gated DevPortal rather than an open public API. Alkami was surfaced as a portfolio company of D1 Capital and enriched by the API Evangelist pipeline from its public developer, security, and legal surfaces.'
 image: https://www.alkami.com/wp-content/uploads/2023/01/alkami-logo.svg
@@ -122,13 +131,24 @@ network: true
 overview: 'Alkami is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Digital Banking, Banking, and Credit Union.
 
 
-  Alkami''s developer surface includes documentation, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 23
+  Alkami''s developer surface includes documentation, engineering blog, support, authentication, and 12 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 16.4
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.46
+      facet: regulatory
+      mean: 20.4
+      score: 17.3
+      weight: 0.15
+    base: 17.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.99
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -136,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 16.4
+    operational_transparency: 14.3
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

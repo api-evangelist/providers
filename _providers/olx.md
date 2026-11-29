@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAuth2 partner API for OLX Poland (olx.pl) that lets integrators manage classified adverts (list, create, update), read category attributes, and read delivery settings. Bearer-token authenticated; OLX
@@ -120,10 +124,21 @@ overview: 'OLX is listed with 1 API on the [APIs.io](https://apis.io/) network. 
 
 
   OLX''s developer surface includes documentation, API reference, authentication, and 10 more developer resources.'
-random_paper: 3
+random_paper: 1
 score:
   band: emerging
-  composite: 16.0
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 15.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.94
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -138,8 +153,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 16.0
+    operational_transparency: 4.8
+  previous_composite: 15.9
   provenance:
     mcp: derived
   regulatory:
@@ -148,8 +163,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,15 +173,15 @@ score:
 screenshot: https://apis.io/screenshots/olx/olx-2026-08-07T190129.png
 security:
 - kind: authentication
-  name: Olx Authentication
+  name: OLX Authentication
   slug: olx-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Olx Domain Security
+  name: OLX Domain Security
   slug: olx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Olx Vulnerability Disclosure
+  name: OLX Vulnerability Disclosure
   slug: olx-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: olx

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-06'
+  score: 14.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation is provided via the Help Center but no machine-readable contract was found.
@@ -104,6 +108,26 @@ common:
   title: ''
   type: Documentation
   url: https://bloomfire.com/resources/
+- group: commercial
+  href: https://artifacts.apis.io/bloomfire/terms/bloomfire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomfire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomfire/privacy/bloomfire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bloomfire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bloomfire/eligibility/bloomfire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomfire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomfire/ai-preferences/bloomfire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomfire-ai-preferences.yml
 coverage:
   checked: '2026-11-02'
   detail: Help Center pages are rendered via JavaScript, preventing extraction of a machine-readable spec.
@@ -122,25 +146,44 @@ network: true
 overview: 'Bloomfire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Knowledge Management, Enterprise, Platform, and API-First.
 
 
-  Bloomfire''s developer surface includes support, getting-started guide, pricing, engineering blog, documentation, and 9 more developer resources.'
+  Bloomfire''s developer surface includes support, getting-started guide, pricing, engineering blog, documentation, and 13 more developer resources.'
 random_paper: 23
 score:
   band: emerging
-  composite: 11.7
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.18
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 54.5
-    operational_transparency: 2.6
+    developer_ergonomics: 28.6
+    discoverability: 55.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.2
   provenance:
     mcp: unknown
   regulatory:
@@ -148,9 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

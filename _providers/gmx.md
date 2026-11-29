@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,18 +37,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 13
   human_in_the_loop: 0
-  name: Gmx Agentic Access
-  operation_count: 37
+  name: GMX Agentic Access
+  operation_count: 54
   slug: gmx-agentic-access
-  summary_line: 37 operations · 11 acting
-api_count: 2
+  summary_line: 54 operations · 13 acting
+api_count: 1
 apis:
 - description: Stable, read-only REST API providing oracle prices, market information, liquidity snapshots, APY data, and GM/GLV token info for Arbitrum, Avalanche, Botanix, and MegaETH. Primary endpoints live at {c
   name: GMX Oracle API
@@ -241,6 +245,11 @@ collections:
   name: '@gmx-io/gmx-public-api Allowances Trades API'
   slug: open-gmx-trades-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gmx/capabilities/gmx-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gmx-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/gmx/plans/gmx-plans-pricing.yml
   title: ''
@@ -411,7 +420,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Gmx Finops
+  name: GMX Finops
   primary_unit: ''
   service_category: API
   slug: gmx-finops
@@ -652,21 +661,21 @@ modified: '2026-09-16'
 name: GMX
 nav: Providers
 network: true
-overview: 'GMX publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allowances API, APY API, Balances API, and 26 more. Tagged areas include DeFi, Perpetual Exchange, Decentralized Exchange, Trading, and Leverage.
+overview: 'GMX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Allowances API, APY API, Balances API, and 26 more. Tagged areas include DeFi, Perpetual Exchange, Decentralized Exchange, Trading, and Leverage.
 
 
   The GMX catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  GMX''s developer surface includes documentation, GitHub presence, engineering blog, changelog, and 8 more developer resources.'
+  GMX''s developer surface includes documentation, GitHub presence, engineering blog, changelog, and 9 more developer resources.'
 plans:
-- name: Gmx Plans Pricing
+- name: GMX Plans Pricing
   plan_count: 1
   slug: gmx-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Gmx Rate Limits
+  name: GMX Rate Limits
   slug: gmx-rate-limits
 rules:
 - authorship: generated
@@ -681,24 +690,47 @@ rules:
     warn: 3
   slug: gmx-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 26.3
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.83
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 47.1
+    contract_quality: 50.8
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 26.1
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     contracts:
@@ -711,9 +743,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -721,7 +753,7 @@ score:
 screenshot: https://apis.io/screenshots/gmx/gmx-2026-06-20T181934.png
 security:
 - kind: domain-security
-  name: Gmx Domain Security
+  name: GMX Domain Security
   slug: gmx-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: gmx

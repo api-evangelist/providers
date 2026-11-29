@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Datocapital Com Agentic Access
+  name: Dato Capital Agentic Access
   operation_count: 12
   slug: datocapital-com-agentic-access
   summary_line: 12 operations
@@ -83,7 +87,7 @@ apis:
   description: Typeahead.
   name: Dato Capital Suggest API
   slug: datocapital-com-suggest-api
-artifact_total: 19
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/datocapital-com/agentic-access/datocapital-com-agentic-access.yml
@@ -182,6 +186,14 @@ common:
   url: https://en.datocapital.com/privacy-policy.html
 created: '2026-11-05'
 description: Dato Capital provides international company and director search services, offering access to global corporate records, director information, and related data. The platform enables users to search for companies worldwide, retrieve detailed corporate structures, and obtain director profiles, supporting compliance, due diligence, and market research needs.
+finops:
+- has_sources: true
+  method: derived
+  name: Dato Capital Finops
+  primary_unit: seat
+  service_category: ''
+  slug: datocapital-com-finops
+  template: false
 json_schemas:
 - name: CompanyList
   property_count: 4
@@ -189,6 +201,15 @@ json_schemas:
 - name: Company
   property_count: 25
   slug: datocapital-com-company
+- name: Country
+  property_count: 3
+  slug: datocapital-com-country
+- name: FilingList
+  property_count: 3
+  slug: datocapital-com-filing-list
+- name: Health
+  property_count: 1
+  slug: datocapital-com-health
 - name: IndividualList
   property_count: 4
   slug: datocapital-com-individual-list
@@ -211,7 +232,7 @@ modified: '2026-11-05'
 name: Dato Capital
 nav: Providers
 network: true
-overview: 'Dato Capital publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Companies API, Filings API, and 4 more. Tagged areas include Company, Data, Search, Compliance, and Due Diligence.
+overview: 'Dato Capital publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Companies API, Filings API, and 4 more. Tagged areas include Company, Data, Search, Compliance, and Due Diligence.
 
 
   The Dato Capital catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -219,10 +240,10 @@ overview: 'Dato Capital publishes 7 API contracts indexed on the [APIs.io](https
 
   Dato Capital''s developer surface includes authentication, engineering blog, documentation, API reference, pricing, and 16 more developer resources.'
 plans:
-- name: Datocapital Com Plans Pricing
+- name: Dato Capital Plans Pricing
   plan_count: 3
   slug: datocapital-com-plans-pricing
-random_paper: 10
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -238,21 +259,40 @@ rules:
   slug: datocapital-com-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 48.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.86
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 72.8
+    artifact_dirs: 25
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 60.7
+    contract_quality: 68.4
     developer_ergonomics: 40.5
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,20 +307,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Datocapital Com Authentication
+  name: Dato Capital Authentication
   slug: datocapital-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Datocapital Com Domain Security
+  name: Dato Capital Domain Security
   slug: datocapital-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: datocapital-com

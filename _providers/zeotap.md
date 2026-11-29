@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -221,6 +225,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://zeotap.com/product-privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/zeotap/terms/zeotap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zeotap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zeotap/compliance/zeotap-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zeotap-compliance.yml
 created: '2026-10-28'
 description: Zeotap provides an AI-powered Customer Data Platform that helps enterprise brands unify first-party data, resolve identities at scale, and activate audiences across clouds and stacks. The platform includes data ingestion, identity resolution, audience building, omnichannel activation, and an AI layer (ZeoAI) for automated data mapping and predictive modeling. It emphasizes privacy, compliance, and flexible deployment options (managed or composable).
 json_schemas:
@@ -244,14 +258,14 @@ modified: '2026-10-28'
 name: Zeotap
 nav: Providers
 network: true
-overview: 'Zeotap publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Profile API. Tagged areas include Company, Artificial Intelligence, Customer Data Platform, Data Integration, and Identity Resolution.
+overview: 'Zeotap publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Profile API. Tagged areas include Company, Artificial Intelligence, Customer Data Platform, Data Integration, and Identity Resolution.
 
 
   The Zeotap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zeotap''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
-random_paper: 11
+  Zeotap''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Zeotap Rate Limits
@@ -276,23 +290,40 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 42.9
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 49.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.3
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 56.8
     catalog_earned_first_party: 8.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 37.2
-    developer_ergonomics: 48.1
-    discoverability: 76.7
-    operational_transparency: 50.0
-  previous_composite: 47.4
+    contract_quality: 41.6
+    developer_ergonomics: 70.7
+    discoverability: 86.7
+    operational_transparency: 47.6
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

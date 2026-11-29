@@ -16,8 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -26,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Arkolith Com Agentic Access
+  name: Arkolith Agentic Access
   operation_count: 1
   slug: arkolith-com-agentic-access
   summary_line: 1 operation
@@ -58,7 +61,7 @@ apis:
   description: The Funds API from Arkolith — 1 operation(s) for funds.
   name: Arkolith Funds API
   slug: arkolith-com-funds-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/arkolith-com/agentic-access/arkolith-com-agentic-access.yml
@@ -200,6 +203,31 @@ common:
   title: ''
   type: Support
   url: https://arkolith.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/arkolith-com/terms/arkolith-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arkolith-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arkolith-com/privacy/arkolith-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arkolith-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arkolith-com/eligibility/arkolith-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arkolith-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arkolith-com/ai-preferences/arkolith-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arkolith-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arkolith-com/data-license/arkolith-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arkolith-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -213,6 +241,14 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Arkolith provides real-time institutional market-data APIs and an MCP server that surface SEC filings, 13F holdings, Form 4 insider trades, and derived signals. Users can start with a $1 trial for 300 research credits over 3 days, then subscribe for $29/mo. The platform offers searchable data, dashboards, and integration guides for AI agents, enabling agents to query market data with provenance.
+finops:
+- has_sources: true
+  method: derived
+  name: Arkolith Finops
+  primary_unit: ''
+  service_category: ''
+  slug: arkolith-com-finops
+  template: true
 image: https://arkolith.com/arkolith-mark-strata.svg
 json_schemas:
 - name: FundList
@@ -238,15 +274,15 @@ overview: 'Arkolith publishes 1 API contract indexed on the [APIs.io](https://ap
   The Arkolith catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arkolith''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, signup flow, support, and 23 more developer resources.'
+  Arkolith''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, signup flow, support, and 28 more developer resources.'
 plans:
-- name: Arkolith Com Plans Pricing
+- name: Arkolith Plans Pricing
   plan_count: 5
   slug: arkolith-com-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Arkolith Com Rate Limits
+  name: Arkolith Rate Limits
   slug: arkolith-com-rate-limits
 rules:
 - authorship: generated
@@ -262,29 +298,46 @@ rules:
     warn: 1
   slug: arkolith-com-rules
 scopes:
-- name: Arkolith Com Scopes
+- name: Arkolith Scopes
   scope_count: 0
   slug: arkolith-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    base: 55.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.88
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 75.2
     catalog_earned_first_party: 24.0
     catalog_gap: 39.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 32.6
-    discoverability: 57.5
-    operational_transparency: 42.1
-  previous_composite: 56.5
+    contract_quality: 61.3
+    developer_ergonomics: 46.9
+    discoverability: 78.3
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,25 +353,25 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 39.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Arkolith Com Authentication
+  name: Arkolith Authentication
   slug: arkolith-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Arkolith Com Domain Security
+  name: Arkolith Domain Security
   slug: arkolith-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arkolith Com Vulnerability Disclosure
+  name: Arkolith Vulnerability Disclosure
   slug: arkolith-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

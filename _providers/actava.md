@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Actava Agentic Access
+  name: Actava.ai Agentic Access
   operation_count: 2
   slug: actava-agentic-access
   summary_line: 2 operations · 1 acting
@@ -187,12 +191,37 @@ common:
   title: ''
   type: Pricing
   url: https://www.actava.ai/aws-marketplace
+- group: commercial
+  href: https://artifacts.apis.io/actava/terms/actava-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actava-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actava/privacy/actava-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actava-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/actava/eligibility/actava-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/actava-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/actava/ai-preferences/actava-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/actava-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/actava/data-license/actava-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/actava-data-license.yml
 created: '2026-10-15'
 description: Actava.ai provides a healthcare workflow-to-model learning platform offering AI-driven lifecycle development, compliance, and custom intelligence solutions. Their suite includes model building, simulation, benchmarking, and integration with AWS Marketplace, targeting providers, payers, and pharma to accelerate AI transformation and governance.
 finops:
 - has_sources: true
   method: derived
-  name: Actava Finops
+  name: Actava.ai Finops
   primary_unit: ''
   service_category: ''
   slug: actava-finops
@@ -213,15 +242,15 @@ modified: '2026-10-15'
 name: Actava.ai
 nav: Providers
 network: true
-overview: 'Actava.ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Models API and Chat Completions API. Tagged areas include Company, Artificial Intelligence, Healthcare, Machine Learning, and Platform.
+overview: 'Actava.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Models API and Chat Completions API. Tagged areas include Company, Artificial Intelligence, Healthcare, Machine Learning, and Platform.
 
 
   The Actava.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Actava.ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
+  Actava.ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Actava Plans Pricing
+- name: Actava.ai Plans Pricing
   plan_count: 0
   slug: actava-plans-pricing
 random_paper: 0
@@ -239,24 +268,41 @@ rules:
     warn: 1
   slug: actava-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 12.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.12
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 52.7
-    developer_ergonomics: 34.5
-    discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 47.2
+    contract_quality: 59.3
+    developer_ergonomics: 50.0
+    discoverability: 87.5
+    operational_transparency: 38.1
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -275,21 +321,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/actava/actava-2026-11-03T120233.png
 security:
 - kind: authentication
-  name: Actava Authentication
+  name: Actava.ai Authentication
   slug: actava-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Actava Domain Security
+  name: Actava.ai Domain Security
   slug: actava-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: actava

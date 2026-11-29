@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://tiles.aereo.io
@@ -183,6 +187,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/aaravunmannedsystems-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/aaravunmannedsystems/terms/aaravunmannedsystems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aaravunmannedsystems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aaravunmannedsystems/privacy/aaravunmannedsystems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aaravunmannedsystems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aaravunmannedsystems/eligibility/aaravunmannedsystems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aaravunmannedsystems-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aaravunmannedsystems/ai-preferences/aaravunmannedsystems-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aaravunmannedsystems-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aaravunmannedsystems/data-license/aaravunmannedsystems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aaravunmannedsystems-data-license.yml
 created: '2026-09-05'
 description: 'Aarav Unmanned Systems (AUS), which rebranded as Aereo in 2023, is an Indian end-to-end enterprise drone company founded in 2013 out of the research labs of IIT Kanpur and headquartered in Bengaluru. It designs and manufactures survey-grade UAVs and operates Aereo Cloud, a geospatial data platform that turns drone-captured imagery into orthomosaics, digital terrain models, 3D tilesets and AI-driven analytics for mining volumetrics, infrastructure and construction monitoring, urban and rural land records, agriculture and forest conservation. The company reports mapping over 45,000 villages and surveying more than 15 million acres. Its public machine-readable API surface is narrow: the Aereo Cloud web application is authenticated and JS-rendered, but its Tile Server microservice publishes a real OpenAPI 3.1.0 description at https://tiles.aereo.io/openapi.json covering vector, raster, Cesium terrain and 3D Tiles delivery.'
 image: https://aereo.io/wp-content/uploads/2023/06/logo.svg
@@ -191,21 +220,21 @@ modified: '2026-09-05'
 name: Aarav Unmanned Systems (Aereo)
 nav: Providers
 network: true
-overview: 'Aarav Unmanned Systems (Aereo) publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3dtiles API, Altitude API, Cesium Terrain API, and 7 more. Tagged areas include Drones, UAV, Geospatial, Mapping, and Remote Sensing.
+overview: 'Aarav Unmanned Systems (Aereo) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including 3dtiles API, Altitude API, Cesium Terrain API, and 7 more. Tagged areas include Drones, UAV, Geospatial, Mapping, and Remote Sensing.
 
 
   The Aarav Unmanned Systems (Aereo) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aarav Unmanned Systems (Aereo)''s developer surface includes developer portal, support, authentication, and 16 more developer resources.'
+  Aarav Unmanned Systems (Aereo)''s developer surface includes developer portal, support, authentication, and 21 more developer resources.'
 plans:
-- name: Aaravunmannedsystems Plans Pricing
+- name: Aarav Unmanned Systems (Aereo) Plans Pricing
   plan_count: 0
   slug: aaravunmannedsystems-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Aaravunmannedsystems Rate Limits
+  name: Aarav Unmanned Systems (Aereo) Rate Limits
   slug: aaravunmannedsystems-rate-limits
 rules:
 - authorship: generated
@@ -222,19 +251,30 @@ rules:
   slug: aaravunmannedsystems-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 32.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.82
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 40.3
+    contract_quality: 46.1
     developer_ergonomics: 28.0
     discoverability: 66.1
     operational_transparency: 0.0
@@ -245,7 +285,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 29.1
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -260,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -271,11 +311,11 @@ score:
 screenshot: https://apis.io/screenshots/aaravunmannedsystems/aaravunmannedsystems-2026-10-11T092354.png
 security:
 - kind: authentication
-  name: Aaravunmannedsystems Authentication
+  name: Aarav Unmanned Systems (Aereo) Authentication
   slug: aaravunmannedsystems-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Aaravunmannedsystems Domain Security
+  name: Aarav Unmanned Systems (Aereo) Domain Security
   slug: aaravunmannedsystems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

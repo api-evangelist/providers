@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://arpeggi.io/api/kits/v1
@@ -202,6 +206,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/arpeggi-labs/terms/arpeggi-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arpeggi-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arpeggi-labs/eligibility/arpeggi-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arpeggi-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arpeggi-labs/ai-preferences/arpeggi-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arpeggi-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arpeggi-labs/data-license/arpeggi-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arpeggi-labs-data-license.yml
 created: '2026-07-17'
 description: 'Arpeggi Labs is the company behind Kits AI, a studio-quality AI music and audio platform for musicians, producers, and developers. Kits AI provides voice cloning and conversion, an AI singing generator with 100+ royalty-free artist voice models, vocal isolation, stem separation, AI mastering, and a voice-model blender, alongside an ethically sourced "Earn" program that pays vocalists to license digital clones of their voice. The Kits AI API exposes these capabilities as asynchronous inference jobs over a REST interface at arpeggi.io/api/kits/v1, authenticated with a bearer API key: create a voice conversion, vocal separation, stem split, or voice-blend job, then poll for the signed output file URLs. Arpeggi Labs is an a16z portfolio company; its earlier product was Arpeggi Studio, a web3 in-browser music creation platform.'
 image: https://kits.ai/opengraph-image
@@ -210,14 +234,14 @@ modified: '2026-07-18'
 name: Arpeggi Labs
 nav: Providers
 network: true
-overview: 'Arpeggi Labs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Stem Splitter API, Vocal Separation API, Voice Blender API, and 2 more. Tagged areas include Company, Music, Audio, Artificial Intelligence, and Voice.
+overview: 'Arpeggi Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Stem Splitter API, Vocal Separation API, Voice Blender API, and 2 more. Tagged areas include Company, Music, Audio, Artificial Intelligence, and Voice.
 
 
   The Arpeggi Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arpeggi Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
-random_paper: 22
+  Arpeggi Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Arpeggi Labs Rate Limits
@@ -237,9 +261,26 @@ rules:
   slug: arpeggi-labs-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -247,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 50.6
+    contract_quality: 55.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 46.0
+    operational_transparency: 23.8
+  previous_composite: 46.7
   provenance:
     conformance: derived
     contracts:
@@ -268,9 +309,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

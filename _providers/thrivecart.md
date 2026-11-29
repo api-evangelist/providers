@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://thrivecart.com/api/external
@@ -260,6 +264,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/thrivecart/terms/thrivecart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thrivecart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thrivecart/privacy/thrivecart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thrivecart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thrivecart/compliance/thrivecart-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/thrivecart-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/thrivecart/eligibility/thrivecart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thrivecart-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/thrivecart/data-license/thrivecart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thrivecart-data-license.yml
 - group: auth
   href: https://artifacts.apis.io/thrivecart/scopes/thrivecart-scopes.yml
   title: ''
@@ -422,7 +451,7 @@ description: ThriveCart is a hosted shopping cart, checkout and course platform 
 finops:
 - has_sources: true
   method: derived
-  name: Thrivecart Finops
+  name: ThriveCart Finops
   primary_unit: account
   service_category: ''
   slug: thrivecart-finops
@@ -433,24 +462,24 @@ modified: '2026-08-12'
 name: ThriveCart
 nav: Providers
 network: true
-overview: 'ThriveCart publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Affiliates API, Bumps API, and 8 more. Tagged areas include Company, Checkout, Shopping Cart, Payments, and E-Commerce.
+overview: 'ThriveCart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Affiliates API, Bumps API, and 8 more. Tagged areas include Company, Checkout, Shopping Cart, Payments, and E-Commerce.
 
 
   The ThriveCart catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ThriveCart''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 35 more developer resources.'
+  ThriveCart''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 40 more developer resources.'
 plans:
-- name: Thrivecart Plans Pricing
+- name: ThriveCart Plans Pricing
   plan_count: 3
   slug: thrivecart-plans-pricing
-- name: Thrivecart Price Estimates
+- name: ThriveCart Price Estimates
   plan_count: 0
   slug: thrivecart-price-estimates
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Thrivecart Rate Limits
+  name: ThriveCart Rate Limits
   slug: thrivecart-rate-limits
 rules:
 - authorship: generated
@@ -466,15 +495,32 @@ rules:
     warn: 6
   slug: thrivecart-rules
 scopes:
-- name: Thrivecart Scopes
+- name: ThriveCart Scopes
   scope_count: 0
   slug: thrivecart-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 70.7
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.36
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -482,13 +528,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 55.8
+    contract_quality: 57.6
     developer_ergonomics: 72.0
     discoverability: 73.2
-    operational_transparency: 78.9
-  previous_composite: 70.7
+    operational_transparency: 73.8
+  previous_composite: 70.4
   provenance:
     conformance: first-party
     contracts:
@@ -504,8 +550,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -513,19 +559,19 @@ score:
 screenshot: https://apis.io/screenshots/thrivecart/thrivecart-2026-08-17T082349.png
 security:
 - kind: authentication
-  name: Thrivecart Authentication
+  name: ThriveCart Authentication
   slug: thrivecart-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Thrivecart Domain Security
+  name: ThriveCart Domain Security
   slug: thrivecart-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Thrivecart Vulnerability Disclosure
+  name: ThriveCart Vulnerability Disclosure
   slug: thrivecart-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Thrivecart Trust Center
+  name: ThriveCart Trust Center
   slug: thrivecart-trust-center
   summary_line: PCI DSS, GDPR, CCPA
 skill_count: 4

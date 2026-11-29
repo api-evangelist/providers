@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,16 +44,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: three.ws API for 3D AI agents.
   name: three.ws API
   slug: main-api
-artifact_total: 8
+artifact_total: 9
 common:
 - group: operate
   href: https://artifacts.apis.io/three-ws/rate-limits/three-ws-rate-limits.yml
@@ -206,6 +210,26 @@ common:
   title: ''
   type: Pricing
   url: https://three.ws/pricing
+- group: commercial
+  href: https://artifacts.apis.io/three-ws/terms/three-ws-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/three-ws-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/three-ws/privacy/three-ws-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/three-ws-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/three-ws/eligibility/three-ws-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/three-ws-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/three-ws/data-license/three-ws-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/three-ws-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -219,6 +243,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: 'three.ws is the AI-agent layer for the open web: build, embed, monetize, and trade autonomous agents with real 3D avatars, on-chain identity (ERC-8004), pay-per-call (x402), and pump.fun token launches. It provides a living map of 3D AI agents, allowing creation from selfies, 3D model forging from prompts, and embedding anywhere via a single HTML tag. The platform integrates blockchain identity and payment, offering a marketplace for agents and wallets.'
+finops:
+- has_sources: true
+  method: derived
+  name: three-ws Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: three-ws-finops
+  template: false
 image: https://three.ws/og-image.png
 layout: provider
 mcp_servers:
@@ -232,46 +264,57 @@ network: true
 overview: 'three-ws is listed with 1 API on the [APIs.io](https://apis.io/) network: three.ws API. Tagged areas include Company, Artificial Intelligence, 3D, Agents, and Web3.
 
 
-  three-ws'' developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 27 more developer resources.'
+  three-ws'' developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 31 more developer resources.'
 plans:
-- name: Three Ws Plans Pricing
+- name: three-ws Plans Pricing
   plan_count: 3
   slug: three-ws-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Three Ws Rate Limits
+  name: three-ws Rate Limits
   slug: three-ws-rate-limits
 scopes:
-- name: Three Ws Scopes
+- name: three-ws Scopes
   scope_count: 0
   slug: three-ws-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 57.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.87
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 61.0
+    artifact_dirs: 34
+    catalog_earned: 64.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.8
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 52.4
-    discoverability: 75.8
-    operational_transparency: 60.5
+    contract_quality: 28.6
+    developer_ergonomics: 78.6
+    discoverability: 86.7
+    operational_transparency: 71.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.8
+  previous_composite: 59.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -280,10 +323,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -291,15 +334,15 @@ score:
 screenshot: https://apis.io/screenshots/three-ws/three-ws-2026-11-03T144714.png
 security:
 - kind: authentication
-  name: Three Ws Authentication
+  name: three-ws Authentication
   slug: three-ws-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Three Ws Domain Security
+  name: three-ws Domain Security
   slug: three-ws-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Three Ws Vulnerability Disclosure
+  name: three-ws Vulnerability Disclosure
   slug: three-ws-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: three-ws

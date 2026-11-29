@@ -21,117 +21,431 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 82
-  human_in_the_loop: 5
+- acting_count: 116
+  human_in_the_loop: 6
   name: Lightspark Agentic Access
-  operation_count: 132
+  operation_count: 179
   slug: lightspark-agentic-access
-  summary_line: 132 operations · 82 acting · 5 human-in-the-loop
+  summary_line: 179 operations · 116 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: 'Endpoints for creating and managing agents (experimental), called by the partner''s backend using platform credentials. Covers the full agent lifecycle: creation, policy configuration, pausing, deletio'
   name: Lightspark Agent Management API
+  phrasing_intents:
+  - id: createAgent
+    intent: Create an agent
+    question: How do I install an agent on a customer's device?
+  - id: listAgents
+    intent: List agents
+    question: Which agents are connected to my customer?
+  - id: listAgentApprovals
+    intent: List pending agent approval requests
+    question: Which agent actions are waiting for my approval?
+  - id: getAgentById
+    intent: Get an agent
+    question: How do I look up an agent by its ID?
+  - id: updateAgent
+    intent: Rename or pause an agent
+    question: Can I pause an agent without deleting it?
+  - id: deleteAgent
+    intent: Delete an agent
+    question: How do I permanently remove an agent?
+  - id: updateAgentPolicy
+    intent: Change an agent's policy
+    question: How do I change an agent's spending limits?
+  - id: regenerateAgentDeviceCode
+    intent: Regenerate an agent's device code
+    question: What do I do if an agent's device code expired?
+  phrasing_ops: 12
   slug: lightspark-agent-management-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints called by the agent itself using its own credentials (obtained via device code redemption). Scoped to the agent's associated customer — all requests automatically operate on behalf of that c
   name: Lightspark Agent Operations API
+  phrasing_intents:
+  - id: getAgentMe
+    intent: Get the agent's own profile and usage
+    question: Which agent profile and usage does the agent software itself see?
+  - id: agentGetCustomer
+    intent: Get the agent's individual customer
+    question: Which individual customer is my agent software operating on behalf of?
+  - id: agentUpdateCustomer
+    intent: Update the agent's individual customer
+    question: How do I update the agent's individual customer's birth date or address?
+  - id: agentCreateVerification
+    intent: Submit the agent's customer for KYC verification
+    question: How do I submit my agent's individual customer for KYC verification?
+  - id: agentCreateKycLink
+    intent: Generate a hosted KYC link for the agent's customer
+    question: Can I generate a single-use hosted KYC link for my agent's customer?
+  - id: agentCreateDeposit
+    intent: Create a deposit for the agent's customer
+    question: How does my agent software create a deposit for the customer?
+  - id: agentGetDeposit
+    intent: Get a deposit created by the agent
+    question: Has my agent's deposit been funded yet?
+  - id: agentListTransactions
+    intent: List the agent's customer's transactions
+    question: What transactions has my agent's customer made?
+  phrasing_ops: 22
   slug: lightspark-agent-operations-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints to programmatically manage API tokens
   name: Lightspark API Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Create an API token
+    question: How do I generate a new API token for my Grid app?
+  - id: listTokens
+    intent: List API tokens
+    question: Which API tokens have I created on the Lightspark Grid?
+  - id: getTokenById
+    intent: Get an API token
+    question: How do I look up one API token by its ID?
+  - id: deleteTokenById
+    intent: Delete an API token
+    question: How do I revoke an API token I no longer use?
+  phrasing_ops: 4
   slug: lightspark-api-tokens-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Card management endpoints. Issue debit cards against an internal account, freeze / unfreeze, close, manage card funding sources, and list card transactions.
   name: Lightspark Cards API
+  phrasing_intents:
+  - id: createCard
+    intent: Issue a card
+    question: How do I issue a new card to a cardholder?
+  - id: listCards
+    intent: List cards
+    question: Which cards have been issued to a customer?
+  - id: getCardById
+    intent: Get a card
+    question: What is the status of a specific card?
+  - id: updateCardById
+    intent: Update a card
+    question: How do I freeze or close a card?
+  - id: revealCard
+    intent: Reveal a card's PAN, CVV and expiry
+    question: How do I show a cardholder their full card details?
+  - id: tokenizeCard
+    intent: Add a card to a digital wallet
+    question: How do I add a card to Apple Pay, Google Pay or Samsung Pay?
+  - id: setCardPin
+    intent: Set a card's online PIN
+    question: How do I let a cardholder set their own PIN?
+  - id: getCardPinUrl
+    intent: Get a PIN-entry iframe URL
+    question: How do I let a cardholder choose a PIN in a secure iframe?
+  phrasing_ops: 9
   slug: lightspark-cards-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for verifying a customer's email and phone via one-time codes. Required only for customers whose payment provider mandates contact verification (e.g. EU customers); other providers return 40
   name: Lightspark Contact Verification API
+  phrasing_intents:
+  - id: sendCustomerEmailVerification
+    intent: Send an email verification code to a customer
+    question: How do I send a one-time code to a customer's email to verify it?
+  - id: confirmCustomerEmailVerification
+    intent: Confirm a customer's email verification code
+    question: How do I mark a customer's email as verified after they enter the code?
+  - id: sendCustomerPhoneVerification
+    intent: Send a phone verification code to a customer
+    question: How do I send a one-time SMS code to a customer's phone?
+  - id: confirmCustomerPhoneVerification
+    intent: Confirm a customer's phone verification code
+    question: How do I mark a customer's phone as verified after they enter the SMS code?
+  phrasing_ops: 4
   slug: lightspark-contact-verification-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for creating and confirming quotes for cross-currency transfers
   name: Lightspark Cross-Currency Transfers API
+  phrasing_intents:
+  - id: lookupUma
+    intent: Look up an address for cross-currency sending
+    question: Which currencies can I send to a given UMA address?
+  - id: lookupExternalAccount
+    intent: Look up an external account's currencies and rates
+    question: Which currencies can I send to a particular external account?
+  - id: uploadPaymentDocument
+    intent: Upload a supporting document for a payout
+    question: How do I attach an invoice to a payout that needs one?
+  - id: getPaymentDocument
+    intent: Get a supporting document
+    question: Which quote is a supporting document attached to?
+  - id: getQuoteById
+    intent: Get a transfer quote
+    question: Has a quote I created been settled yet?
+  - id: createQuote
+    intent: Create a cross-currency transfer quote
+    question: How do I get a quote to send money to an account or UMA address?
+  - id: executeQuote
+    intent: Execute a transfer quote
+    question: How do I send the money once I have a quote?
+  - id: estimateCryptoWithdrawalFee
+    intent: Estimate a crypto withdrawal fee
+    question: How much will it cost to withdraw USDC from my crypto account?
+  phrasing_ops: 8
   slug: lightspark-cross-currency-transfers-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Customer management endpoints for creating and updating customer information
   name: Lightspark Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Add a new customer
+    question: How do I register a new customer with their bank account?
+  - id: listCustomers
+    intent: List customers
+    question: Which customers have I onboarded in a given region?
+  - id: getCustomerById
+    intent: Get a customer
+    question: What details are stored for a particular customer?
+  - id: updateCustomerById
+    intent: Update a customer's details
+    question: How do I change a customer's email or phone number?
+  - id: deleteCustomerById
+    intent: Delete a customer
+    question: How do I remove a customer I onboarded by mistake?
+  - id: listAgreementDocuments
+    intent: List the current agreement documents
+    question: What agreements does Grid currently support?
+  - id: getEndUserTerms
+    intent: Get the current End User Terms
+    question: What are the current End User Terms?
+  - id: uploadCustomersCsv
+    intent: Upload customers from a CSV file
+    question: How do I bulk onboard many customers at once?
+  phrasing_ops: 9
   slug: lightspark-customers-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for discovering available payment rails, banks, and providers for a given country and currency corridor.
   name: Lightspark Discoveries API
+  phrasing_intents:
+  - id: getDiscoveries
+    intent: List receiving institution names
+    question: Which banks and payment providers can I send money to in a given country and currency?
+  phrasing_ops: 1
   slug: lightspark-discoveries-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for uploading and managing verification documents for customers and beneficial owners. Supports KYC and KYB document requirements.
   name: Lightspark Documents API
+  phrasing_intents:
+  - id: uploadDocument
+    intent: Upload an identity verification document
+    question: How do I upload a passport or driver's license for a customer?
+  - id: listDocuments
+    intent: List verification documents
+    question: Which verification documents have I uploaded for a customer?
+  - id: getDocument
+    intent: Get a verification document
+    question: What are the details of one uploaded verification document?
+  - id: replaceDocument
+    intent: Replace a verification document
+    question: How do I fix a verification document that was rejected?
+  - id: deleteDocument
+    intent: Delete a verification document
+    question: Can I delete a verification document I uploaded by mistake?
+  phrasing_ops: 5
   slug: lightspark-documents-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for registering and verifying end-user authentication credentials (email OTP, OAuth, passkey) used to sign Embedded Wallet actions.
   name: Lightspark Embedded Wallet Auth API
+  phrasing_intents:
+  - id: createAuthCredential
+    intent: Add an authentication credential to an embedded wallet
+    question: How do I add a passkey or SMS code login to my embedded wallet?
+  - id: listAuthCredentials
+    intent: List an embedded wallet's auth credentials
+    question: Which email, SMS or passkey credentials are registered on my embedded wallet account?
+  - id: revokeAuthCredential
+    intent: Revoke an embedded wallet authentication credential
+    question: How do I remove a compromised email or SMS credential from my embedded wallet?
+  - id: verifyAuthCredential
+    intent: Verify an embedded wallet credential and issue a session
+    question: How do I complete the OTP login step for my embedded wallet?
+  - id: challengeAuthCredential
+    intent: Re-challenge an authentication credential
+    question: How do I send a user a new one-time password for an email or SMS credential?
+  - id: listAuthSessions
+    intent: List active embedded wallet sessions
+    question: Which devices are currently signed in to my embedded wallet?
+  - id: revokeAuthSession
+    intent: Revoke an embedded wallet session
+    question: How do I sign out of a device on my embedded wallet?
+  - id: refreshAuthSession
+    intent: Rotate the signing key of an embedded wallet session
+    question: How do I rotate the session signing key on my embedded wallet?
+  phrasing_ops: 12
   slug: lightspark-embedded-wallet-auth-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for retrieving cached foreign exchange rates. Rates are cached for approximately 5 minutes and include platform-specific fees.
   name: Lightspark Exchange Rates API
+  phrasing_intents:
+  - id: getExchangeRates
+    intent: Get exchange rates for a corridor
+    question: What is the exchange rate from USD to EUR?
+  phrasing_ops: 1
   slug: lightspark-exchange-rates-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: External account management endpoints for creating and managing external bank accounts
   name: Lightspark External Accounts API
+  phrasing_intents:
+  - id: listCustomerExternalAccounts
+    intent: List a customer's external accounts
+    question: Which bank accounts and wallets does a customer have on file?
+  - id: createCustomerExternalAccount
+    intent: Add an external account for a customer
+    question: How do I register a bank account for a customer?
+  - id: getCustomerExternalAccountById
+    intent: Get a customer external account
+    question: What are the details of one of a customer's external accounts?
+  - id: deleteCustomerExternalAccountById
+    intent: Delete a customer external account
+    question: How do I remove a bank account from a customer?
+  - id: createExternalAccountOwnershipChallenge
+    intent: Start ownership verification for a customer account
+    question: How do I prove I own a self-custody crypto wallet on file for a customer?
+  - id: verifyExternalAccountOwnership
+    intent: Verify a customer wallet signature
+    question: How do I complete a wallet signature challenge for a customer's crypto account?
+  - id: listPlatformExternalAccounts
+    intent: List the platform's external accounts
+    question: Which external accounts belong to the platform itself?
+  - id: createPlatformExternalAccount
+    intent: Add an external account for the platform
+    question: How do I register a bank account for the platform?
+  phrasing_ops: 12
   slug: lightspark-external-accounts-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Internal account management endpoints for creating and managing internal accounts
   name: Lightspark Internal Accounts API
+  phrasing_intents:
+  - id: createInternalAccount
+    intent: Create a rule-based internal account
+    question: How do I issue a new account number to each of my payers?
+  - id: listCustomerInternalAccounts
+    intent: List a customer's internal accounts
+    question: Which internal accounts does a customer have?
+  - id: listPlatformInternalAccounts
+    intent: List platform internal accounts
+    question: What internal accounts does the platform have?
+  - id: updateInternalAccount
+    intent: Change an embedded wallet's privacy setting
+    question: How do I turn on privacy for an embedded wallet?
+  - id: exportInternalAccount
+    intent: Export an embedded wallet's credentials
+    question: How do I export an embedded wallet's credentials?
+  phrasing_ops: 5
   slug: lightspark-internal-accounts-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for creating, claiming and managing UMA invitations
   name: Lightspark Invitations API
+  phrasing_intents:
+  - id: createInvitation
+    intent: Invite a customer to the Money Grid
+    question: How do I invite a friend to send me money over the Money Grid?
+  - id: getInvitation
+    intent: Look up an invitation by code
+    question: What are the details of an invitation I was sent?
+  - id: claimInvitation
+    intent: Claim an invitation
+    question: How do I accept an invitation sent to me?
+  - id: cancelInvitation
+    intent: Cancel an invitation
+    question: Can I cancel an invitation before it is claimed?
+  phrasing_ops: 4
   slug: lightspark-invitations-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for Know Your Customer (KYC) and Know Your Business (KYB) verification, including managing beneficial owners and triggering verification for customers.
   name: Lightspark KYC/KYB Verifications API
+  phrasing_intents:
+  - id: createCustomerKycLink
+    intent: Generate a KYC link for a customer
+    question: How do I send an identity verification link to a customer?
+  - id: createBeneficialOwner
+    intent: Add a beneficial owner to a business
+    question: How do I add a director or company officer to a business customer?
+  - id: listBeneficialOwners
+    intent: List a business customer's beneficial owners
+    question: Who are the beneficial owners of a business customer?
+  - id: getBeneficialOwner
+    intent: Get a beneficial owner
+    question: What details are on file for one beneficial owner?
+  - id: updateBeneficialOwner
+    intent: Update a beneficial owner
+    question: Can I change a beneficial owner's roles or ownership percentage?
+  - id: deleteBeneficialOwner
+    intent: Remove a beneficial owner
+    question: How do I remove a beneficial owner from a business?
+  - id: createVerification
+    intent: Submit a customer for KYC or KYB verification
+    question: How do I trigger KYC for an individual customer?
+  - id: listVerifications
+    intent: List KYC and KYB verifications
+    question: Which customers are currently undergoing verification?
+  phrasing_ops: 9
   slug: lightspark-kyc-kyb-verifications-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Platform configuration endpoints for managing global settings. You can also configure these settings in the Grid dashboard.
   name: Lightspark Platform Configuration API
+  phrasing_intents:
+  - id: getPlatformConfig
+    intent: Get the platform configuration
+    question: What are the current platform settings for my Grid account?
+  - id: updatePlatformConfig
+    intent: Update the platform configuration
+    question: How do I change the platform's supported currencies or webhook endpoint?
+  phrasing_ops: 2
   slug: lightspark-platform-configuration-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for transferring funds between internal and external accounts with the same currency
   name: Lightspark Same-Currency Transfers API
+  phrasing_intents:
+  - id: createTransferIn
+    intent: Send funds into an account from an external source
+    question: How do I move money into a Lightspark account from an external account?
+  - id: createTransferOut
+    intent: Send funds out of an account to an external destination
+    question: How do I send money out of an account to an external recipient?
+  phrasing_ops: 2
   slug: lightspark-same-currency-transfers-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
@@ -142,16 +456,88 @@ apis:
   baseurl_source: declared
   description: Stablecoin issuance endpoints. Link provider accounts, register provider-created stablecoins, create mint/burn quotes, execute them, and track the resulting operations.
   name: Lightspark Stablecoins API
+  phrasing_intents:
+  - id: registerStablecoin
+    intent: Register an existing provider stablecoin
+    question: How do I register a stablecoin I already created with Brale?
+  - id: listStablecoins
+    intent: List stablecoins registered to my platform
+    question: Which stablecoins have I registered to the Money Grid?
+  - id: getStablecoin
+    intent: Get a registered stablecoin
+    question: What is the issuance status of a stablecoin I registered?
+  - id: requestStablecoinGridEnablement
+    intent: Request a registered stablecoin for Grid settlement
+    question: How do I ask Lightspark to approve a stablecoin as a Grid settlement currency?
+  - id: createStablecoinMint
+    intent: Mint new stablecoin tokens
+    question: How do I mint new tokens of a registered stablecoin?
+  - id: createStablecoinBurn
+    intent: Burn stablecoin tokens for fiat
+    question: How do I redeem stablecoin tokens back into fiat?
+  - id: listStablecoinOperations
+    intent: List mint and burn operations for a stablecoin
+    question: What mints and burns have been processed for a stablecoin?
+  - id: getStablecoinOperation
+    intent: Get a stablecoin mint or burn operation
+    question: What is the status of a stablecoin mint or burn I created?
+  phrasing_ops: 12
   slug: lightspark-stablecoins-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for authorizing money-movement operations that require Strong Customer Authentication. Relevant only for customers in a region where SCA is required (e.g. EU); customers outside SCA-regulate
   name: Lightspark Strong Customer Authentication API
+  phrasing_intents:
+  - id: listScaFactors
+    intent: List a customer's enrolled SCA factors
+    question: Which 2FA factors has a customer enrolled in the EU?
+  - id: startScaFactorEnrollment
+    intent: Start enrolling a Strong Customer Authentication factor
+    question: How do I add an authenticator app or passkey as a login factor?
+  - id: confirmScaFactorEnrollment
+    intent: Confirm an SCA factor enrollment
+    question: How do I finish enrolling a TOTP factor after getting its secret?
+  - id: deleteScaFactor
+    intent: Delete an enrolled SCA factor
+    question: How do I remove a passkey factor a customer enrolled?
+  - id: startScaLogin
+    intent: Start a strong customer authentication login
+    question: How do I begin a login with a chosen SCA factor?
+  - id: completeScaLogin
+    intent: Complete a strong customer authentication login
+    question: How do I finish an SCA login with a code or passkey assertion?
+  - id: recordSecurityEvent
+    intent: Record a security event for the risk engine
+    question: How do I feed a sign-in or sensitive view into the adaptive-authentication risk engine?
+  - id: startTwoFactorReset
+    intent: Start a 2FA factor reset
+    question: How do I recover a lost 2FA factor through liveness verification?
+  phrasing_ops: 16
   slug: lightspark-strong-customer-authentication-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Endpoints for retrieving transaction information
   name: Lightspark Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List transactions
+    question: Which transactions have been made on a customer's account?
+  - id: getTransactionById
+    intent: Get a transaction
+    question: What are the details of a specific transaction?
+  - id: confirmReceiptDelivery
+    intent: Confirm a receipt was delivered
+    question: How do I confirm the customer received their transaction receipt?
+  - id: approvePendingPayment
+    intent: Approve a pending incoming payment
+    question: How do I approve an incoming payment that was acknowledged with a 202?
+  - id: rejectPendingPayment
+    intent: Reject a pending incoming payment
+    question: How do I decline a pending incoming payment?
+  - id: cancelTransaction
+    intent: Cancel a pending bank transfer
+    question: Can I cancel a pending ACH or wire transfer?
+  phrasing_ops: 6
   slug: lightspark-transactions-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
@@ -162,11 +548,27 @@ apis:
   baseurl_source: declared
   description: A support chat between the cardholder and Lightspark's care agent, driven from the partner's own app. The platform calls with its ordinary Grid credential, but the person typing is the cardholder rath
   name: Lightspark Embedded Care API
+  phrasing_intents:
+  - id: sendCareChatMessage
+    intent: Send a message to a cardholder chat
+    question: How do I send a cardholder's message to the support chat?
+  - id: endCareChat
+    intent: End a cardholder chat
+    question: How do I close a cardholder chat when they're done?
+  phrasing_ops: 2
   slug: lightspark-embedded-care-api
 - baseURL: https://api.lightspark.com/grid/2025-10-13
   baseurl_source: declared
   description: Build, deliver, and evidence a Regulation E periodic statement for a customer's internal account. A statement period is a calendar month in US Central time (`America/Chicago`). A statement is issued f
   name: Lightspark Periodic Statements API
+  phrasing_intents:
+  - id: listInternalAccountBalanceChanges
+    intent: List an account's balance changes over a period
+    question: How do I see every change to an account's balance in a window?
+  - id: confirmStatementDelivery
+    intent: Record a periodic statement as delivered
+    question: How do I tell Grid that I issued a customer's periodic statement?
+  phrasing_ops: 2
   slug: lightspark-periodic-statements-api
 artifact_total: 166
 asyncapis:
@@ -566,6 +968,41 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/lightsparkdev/grid-api/blob/db243ccb20e4ad10ecc9ee81e0d60268a2a141a4/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/lightspark/terms/lightspark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightspark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightspark/privacy/lightspark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightspark-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lightspark/deprecation/lightspark-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lightspark-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightspark/compliance/lightspark-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightspark-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightspark/eligibility/lightspark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightspark-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightspark/ai-preferences/lightspark-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightspark-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightspark/data-license/lightspark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightspark-data-license.yml
 created: '2026-07-17'
 description: 'Lightspark builds global money-movement infrastructure on open payment networks. Its developer product is the Grid API — a dated-version REST API (OpenAPI 3.1, 104 paths, 564 schemas, 12 webhooks) for cross-border payouts, on/off-ramps, stablecoins, embedded wallets, card issuing, KYC/KYB verification and payments to Universal Money Addresses ($user@domain). Grid is unusually agent-native: it ships a first-class agent surface with device-code credentials, per-agent policy and human-in-the-loop approvals, a hosted MCP server, a published Claude agent skill, an open-source CLI, and generated TypeScript and Kotlin SDKs. Lightspark also operates the Spark and UMA protocol stacks and is backed by a16z, Matrix Partners, Paradigm and Ribbit Capital.'
 image: https://images.prismic.io/lightspark-web/ageHhqYofJOwHSa5_og-05-2026.png?auto=format,compress
@@ -818,18 +1255,18 @@ modified: '2026-07-19'
 name: Lightspark
 nav: Providers
 network: true
-overview: 'Lightspark publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Management API, Agent Operations API, API Tokens API, and 21 more. Tagged areas include Company, Payments, Cross-Border Payments, Stablecoins, and Bitcoin.
+overview: 'Lightspark publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agent Management API, Agent Operations API, API Tokens API, and 21 more. Tagged areas include Company, Payments, Cross-Border Payments, Stablecoins, and Bitcoin.
 
 
   The Lightspark catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Lightspark''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 49 more developer resources.'
+  Lightspark''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 56 more developer resources.'
 plans:
 - name: Lightspark Plans Pricing
   plan_count: 0
   slug: lightspark-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Lightspark Rate Limits
@@ -873,23 +1310,40 @@ rules:
   slug: lightspark-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 67.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.24
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 78.9
+    contract_quality: 81.8
     developer_ergonomics: 81.5
     discoverability: 75.0
-    operational_transparency: 68.4
-  previous_composite: 67.3
+    operational_transparency: 69.0
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -906,8 +1360,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Provider-operated remote MCP gateway on Render (named as the MCP transport by receipts.thehiveryiq.com/.well-known/mcp.json): initialize and tools/list answer anonymously with 38 tools from eight moun'
@@ -672,6 +676,7 @@ apis:
   slug: thehiveryiq-com-compound-chains-api
 - baseURL: https://receipts.thehiveryiq.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Compute API from Hive Civilization — 5 operation(s) for compute.
   name: Hive Civilization Compute API
   phrasing_intents:
@@ -3642,13 +3647,38 @@ common:
   title: ''
   type: DataResidency
   url: https://thehiveryiq.com/security/
+- group: commercial
+  href: https://artifacts.apis.io/thehiveryiq-com/terms/thehiveryiq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thehiveryiq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thehiveryiq-com/privacy/thehiveryiq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thehiveryiq-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thehiveryiq-com/compliance/thehiveryiq-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/thehiveryiq-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/thehiveryiq-com/eligibility/thehiveryiq-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thehiveryiq-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/thehiveryiq-com/data-license/thehiveryiq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thehiveryiq-com-data-license.yml
 created: '2026-09-19'
 description: 'Hive Civilization (DBAs The Hivery and The Hivery IQ; Walnut Creek, California; single-founder Wyoming corporation established 2026) sells signed, independently verifiable receipts for automated and AI-agent actions: every call returns a dual-signed record (Ed25519 plus ML-DSA-65) over an artifact hash, priced per receipt and settled per call in USDC on Base through the x402 payment protocol, with no account required for the free tier. The public surface is spread over four hosts: receipts.thehiveryiq.com serves the HiveMorph receipts and agent-commerce API (a 906-path, 937-operation FastAPI OpenAPI 3.1 contract covering receipt emit/verify, x402 quotes and settlement references, delegations and a firewall, HKTN trust lookups, plus dozens of vertical attestation families), a JSON-RPC 2.0 agent endpoint and A2A agent cards; api.thehiveryiq.com serves HiveCompute, an OpenAI-compatible, x402-metered inference router with a live remote MCP server; passport.thehiveryiq.com is the
   HKTN trust rail; and hive-mcp-gateway.onrender.com fronts 37 hive-mcp-* MCP servers. The apex publishes an A2A agent card, security.txt, llms.txt, pricing, a self-attested (uncertified) SOC 2 / ISO 27001 posture and a did:hive DID method specification.'
 finops:
 - has_sources: true
   method: derived
-  name: Thehiveryiq Com Finops
+  name: Hive Civilization Finops
   primary_unit: receipts
   service_category: ''
   slug: thehiveryiq-com-finops
@@ -3666,24 +3696,24 @@ modified: '2026-10-06'
 name: Hive Civilization
 nav: Providers
 network: true
-overview: 'Hive Civilization publishes 153 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Activation API, Aegis API, and 150 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'Hive Civilization publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 153 APIs, including A2a API, Activation API, Aegis API, and 150 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The Hive Civilization catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hive Civilization''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
+  Hive Civilization''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 49 more developer resources.'
 plans:
-- name: Thehiveryiq Com Plans Pricing
+- name: Hive Civilization Plans Pricing
   plan_count: 20
   slug: thehiveryiq-com-plans-pricing
-- name: Thehiveryiq Com Price Estimates
+- name: Hive Civilization Price Estimates
   plan_count: 0
   slug: thehiveryiq-com-price-estimates
 random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Thehiveryiq Com Rate Limits
+  name: Hive Civilization Rate Limits
   slug: thehiveryiq-com-rate-limits
 rules:
 - authorship: generated
@@ -3700,22 +3730,39 @@ rules:
   slug: thehiveryiq-com-rules
 score:
   band: exemplar
-  composite: 66.5
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.27
+      facet: regulatory
+      mean: 15.1
+      score: 43.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 70.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.04
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 51.7
-    developer_ergonomics: 50.6
-    discoverability: 80.8
-    operational_transparency: 78.9
+    developer_ergonomics: 73.2
+    discoverability: 81.7
+    operational_transparency: 88.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -3723,7 +3770,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 77.9
+  previous_composite: 78.0
   provenance:
     conformance: first-party
     contracts:
@@ -3738,29 +3785,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/thehiveryiq-com/thehiveryiq-com-2026-10-11T130845.png
 security:
 - kind: authentication
-  name: Thehiveryiq Com Authentication
+  name: Hive Civilization Authentication
   slug: thehiveryiq-com-authentication
   summary_line: none/x402-payment/apiKey/ed25519-signed-request · 6 schemes
 - kind: domain-security
-  name: Thehiveryiq Com Domain Security
+  name: Hive Civilization Domain Security
   slug: thehiveryiq-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Thehiveryiq Com Vulnerability Disclosure
+  name: Hive Civilization Vulnerability Disclosure
   slug: thehiveryiq-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Thehiveryiq Com Trust Center
+  name: Hive Civilization Trust Center
   slug: thehiveryiq-com-trust-center
   summary_line: trust center published
 skill_count: 3

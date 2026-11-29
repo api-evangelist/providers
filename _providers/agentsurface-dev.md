@@ -11,38 +11,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
-    idempotency: false
+    event_surface_described: verified
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentsurface Dev Agentic Access
+  name: Agent Surface Agentic Access
   operation_count: 2
   slug: agentsurface-dev-agentic-access
   summary_line: 2 operations
@@ -50,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://agentsurface.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Docs API from Agent Surface — 1 operation(s) for docs.
   name: Agent Surface Docs API
   slug: agentsurface-dev-docs-api
@@ -177,6 +181,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/howells/agentsurface
+- group: other
+  href: https://artifacts.apis.io/agentsurface-dev/privacy/agentsurface-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentsurface-dev-privacy-policy.yml
 created: '2026-11-01'
 description: 'A practical guide to agent-ready websites and apps. Explore discovery, understanding, connections, permissions, usability, reliability, payments, and measurement, with clear recommendations and detailed implementation docs. Help agents find your product, understand what it offers, and use it on a customer’s behalf. Explain what your product does and what its data means. Provide prices, terms, and limits. Offer direct ways agents work with your product: APIs, MCP servers, command-line tools, and SDKs.'
 image: https://agentsurface.dev/og/Make%20software%20legible%20to%20agents
@@ -234,14 +243,14 @@ modified: '2026-11-01'
 name: Agent Surface
 nav: Providers
 network: true
-overview: 'Agent Surface publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Docs API and Md API. Tagged areas include Artificial Intelligence, Agents, Documentation, and Integration.
+overview: 'Agent Surface publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Docs API and Md API. Tagged areas include Artificial Intelligence, Agents, Documentation, and Integration.
 
 
   The Agent Surface catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Agent Surface''s developer surface includes authentication, getting-started guide, documentation, API reference, support, and 19 more developer resources.'
-random_paper: 4
+  Agent Surface''s developer surface includes authentication, getting-started guide, documentation, API reference, support, and 20 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -256,29 +265,40 @@ rules:
     warn: 1
   slug: agentsurface-dev-rules
 scopes:
-- name: Agentsurface Dev Scopes
+- name: Agent Surface Scopes
   scope_count: 0
   slug: agentsurface-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 33.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.31
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.3
-    catalog_max: 115.0
+    catalog_gap: 54.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 35.0
-    discoverability: 56.7
-    operational_transparency: 2.6
-  previous_composite: 30.8
+    contract_quality: 26.7
+    developer_ergonomics: 51.7
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,21 +314,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Agentsurface Dev Authentication
+  name: Agent Surface Authentication
   slug: agentsurface-dev-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Agentsurface Dev Domain Security
+  name: Agent Surface Domain Security
   slug: agentsurface-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

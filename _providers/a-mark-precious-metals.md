@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: A-Mark's wholesale precious metals trading platform enables dealers and financial institutions to buy and sell gold, silver, platinum, and palladium bullion products. Offers spot, forward, and deferre
@@ -148,6 +152,31 @@ common:
   title: ''
   type: Contact
   url: https://www.gold.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/a-mark-precious-metals/terms/a-mark-precious-metals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a-mark-precious-metals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a-mark-precious-metals/privacy/a-mark-precious-metals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a-mark-precious-metals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a-mark-precious-metals/eligibility/a-mark-precious-metals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a-mark-precious-metals-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a-mark-precious-metals/ai-preferences/a-mark-precious-metals-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a-mark-precious-metals-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/a-mark-precious-metals/data-license/a-mark-precious-metals-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/a-mark-precious-metals-data-license.yml
 created: '2026-04-19'
 description: 'A-Mark Precious Metals is a full-service precious metals trading company that wholesales gold, silver, platinum, and palladium bullion and coins to dealers, financial institutions, and investors. They operate trading desks 17 hours daily across global locations (US, Asia, Vienna) and offer wholesale sales, direct-to-consumer, logistics and storage, minting, and collateralized loans services. The company is renaming to Gold.com, Inc. and transferring to the NYSE under the ticker GOLD, alongside its $33M acquisition of Monex Deposit Company; A-Mark now sits as one brand inside the Gold.com brand family. A-Mark runs no public developer program: trading access is through the credentialed A-Mark Trading Portal at portal.amark.com, whose OAuth 2.0 discovery document is the only machine-readable contract the company serves.'
 features:
@@ -170,7 +199,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: A Mark Precious Metals Finops
+  name: A-Mark Precious Metals Finops
   primary_unit: ''
   service_category: Financial Services / Commodities
   slug: a-mark-precious-metals-finops
@@ -191,9 +220,9 @@ network: true
 overview: 'A-Mark Precious Metals is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Precious Metals, Trading, Wholesale, Gold, and Silver.
 
 
-  A-Mark Precious Metals'' developer surface includes authentication, documentation, and 17 more developer resources.'
+  A-Mark Precious Metals'' developer surface includes authentication, documentation, and 22 more developer resources.'
 plans:
-- name: A Mark Precious Metals Plans Pricing
+- name: A-Mark Precious Metals Plans Pricing
   plan_count: 0
   slug: a-mark-precious-metals-plans-pricing
 press:
@@ -212,21 +241,32 @@ press:
 - date: ''
   title: Global Privacy Policy
   url: https://www.amark.com/privacy-policy/
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: A Mark Precious Metals Rate Limits
+  name: A-Mark Precious Metals Rate Limits
   slug: a-mark-precious-metals-rate-limits
 scopes:
-- name: A Mark Precious Metals Scopes
+- name: A-Mark Precious Metals Scopes
   scope_count: 6
   slug: a-mark-precious-metals-scopes
   summary_line: 6 scopes
 score:
   band: emerging
-  composite: 21.6
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 21.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.71
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -234,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 21.6
+  previous_composite: 23.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -249,9 +289,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -260,11 +300,11 @@ score:
 screenshot: https://apis.io/screenshots/a-mark-precious-metals/a-mark-precious-metals-2026-06-20T162921.png
 security:
 - kind: authentication
-  name: A Mark Precious Metals Authentication
+  name: A-Mark Precious Metals Authentication
   slug: a-mark-precious-metals-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: A Mark Precious Metals Domain Security
+  name: A-Mark Precious Metals Domain Security
   slug: a-mark-precious-metals-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: a-mark-precious-metals

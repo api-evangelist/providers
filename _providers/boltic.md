@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
+- acting_count: 23
   human_in_the_loop: 0
   name: Boltic Agentic Access
-  operation_count: 64
+  operation_count: 42
   slug: boltic-agentic-access
-  summary_line: 64 operations · 36 acting
+  summary_line: 42 operations · 23 acting
 api_count: 3
 apis:
 - baseURL: https://gateway.boltic.io/v1
@@ -402,7 +406,7 @@ modified: '2026-05-19'
 name: Boltic
 nav: Providers
 network: true
-overview: 'Boltic publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Consumers API, Destinations API, and 8 more. Tagged areas include Automation, Data Sync, Gateways, No-Code, and Streaming.
+overview: 'Boltic publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Certificates API, Consumers API, Destinations API, and 8 more. Tagged areas include Automation, Data Sync, Gateways, No-Code, and Streaming.
 
 
   The Boltic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -432,7 +436,24 @@ rules:
   slug: boltic-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.84
   coverage:
     artifact_dirs: 19
     catalog_earned: 64.3
@@ -442,13 +463,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 61.1
+    contract_quality: 66.5
     developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 35.7
+    discoverability: 69.6
+    operational_transparency: 26.2
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     contracts:
@@ -461,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

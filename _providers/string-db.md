@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://string-db.org
@@ -147,6 +151,21 @@ common:
   title: ''
   type: Downloads
   url: https://string-db.org/cgi/download
+- group: commercial
+  href: https://artifacts.apis.io/string-db/terms/string-db-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/string-db-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/string-db/ai-preferences/string-db-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/string-db-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/string-db/data-license/string-db-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/string-db-data-license.yml
 description: STRING is a protein-protein interaction network database providing scored associations between proteins across thousands of organisms. The REST API enables programmatic access to interaction scores, network visualizations, functional enrichment analysis, homology data, and protein annotations. STRING integrates data from genomic context, co-expression, text mining, biochemical and genetic experiments, and curated databases.
 examples:
 - key_count: 3
@@ -194,18 +213,18 @@ modified: '2026-10-06'
 name: STRING
 nav: Providers
 network: true
-overview: 'STRING publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotation API, Enrichment API, Homology API, and 4 more. Tagged areas include Bioinformatics, Proteins, Genomics, Life Sciences, and Research.
+overview: 'STRING publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Annotation API, Enrichment API, Homology API, and 4 more. Tagged areas include Bioinformatics, Proteins, Genomics, Life Sciences, and Research.
 
 
   The STRING catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  STRING''s developer surface includes engineering blog and 10 more developer resources.'
+  STRING''s developer surface includes engineering blog and 13 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Rate Limits
@@ -224,9 +243,26 @@ rules:
   slug: string-db-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 12.1
+      score: 7.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.66
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 44.3
     catalog_earned_first_party: 0.0
     catalog_gap: 70.8
@@ -234,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 52.3
+    contract_quality: 59.1
     developer_ergonomics: 19.0
-    discoverability: 61.7
-    operational_transparency: 5.3
-  previous_composite: 27.3
+    discoverability: 55.0
+    operational_transparency: 4.8
+  previous_composite: 28.7
   provenance:
     contracts:
       callable: 100.0
@@ -253,9 +289,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -263,7 +299,7 @@ score:
 screenshot: https://apis.io/screenshots/string-db/string-db-2026-06-20T194621.png
 security:
 - kind: domain-security
-  name: String Db Domain Security
+  name: STRING Domain Security
   slug: string-db-domain-security
   summary_line: TLSv1.3
 slug: string-db

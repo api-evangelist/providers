@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-06'
+  score: 55.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 84
+- acting_count: 83
   human_in_the_loop: 18
-  name: Skavio Eu Agentic Access
+  name: skavio-eu Agentic Access
   operation_count: 165
   slug: skavio-eu-agentic-access
-  summary_line: 165 operations · 84 acting · 18 human-in-the-loop
+  summary_line: 165 operations · 83 acting · 18 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://getskavio.com
@@ -54,6 +58,7 @@ apis:
   slug: skavio-eu-batch-processing-api
 - baseURL: https://getskavio.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Billing API from skavio-eu — 11 operation(s) for billing.
   name: skavio-eu Billing API
   slug: skavio-eu-billing-api
@@ -109,6 +114,7 @@ apis:
   slug: skavio-eu-skavio-accounting-api
 - baseURL: https://getskavio.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Skavio processing API API from skavio-eu — 55 operation(s) for skavio processing api.
   name: skavio-eu Skavio processing API
   slug: skavio-eu-skavio-processing-api-api
@@ -132,7 +138,7 @@ apis:
   description: The X402 API from skavio-eu — 7 operation(s) for x402.
   name: skavio-eu X402 API
   slug: skavio-eu-x402-api
-artifact_total: 38
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Skavio Eu Webhooks
@@ -269,19 +275,68 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getskavio.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/skavio-eu/terms/skavio-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skavio-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skavio-eu/privacy/skavio-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skavio-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skavio-eu/eligibility/skavio-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skavio-eu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/skavio-eu/ai-preferences/skavio-eu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/skavio-eu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/skavio-eu/data-license/skavio-eu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skavio-eu-data-license.yml
 created: '2026-10-30'
 description: Skavio LLC offers a suite of simple business tools that automate document handling, invoice conversion, audio transcription, meeting note generation, and payment proof creation. Users can upload PDFs or audio files and receive structured CSVs, transcripts, or verified payment links, with transparent pricing displayed before processing. The platform provides developer integrations, live x402 payment APIs, MCP processing endpoints, and detailed documentation for each tool.
 image: https://via.placeholder.com/300?text=Skavio
 json_schemas:
+- name: BatchDelivery
+  property_count: 5
+  slug: skavio-eu-batch-delivery
 - name: Batch
   property_count: 15
   slug: skavio-eu-batch
 - name: BatchSpec
   property_count: 10
   slug: skavio-eu-batch-spec
+- name: Body_upload_document_v1_accounting_documents_post
+  property_count: 4
+  slug: skavio-eu-body-upload-document-v1-accounting-documents-post
 - name: BulkSpec
   property_count: 12
   slug: skavio-eu-bulk-spec
+- name: Checkout
+  property_count: 2
+  slug: skavio-eu-checkout
+- name: ContactCreate
+  property_count: 4
+  slug: skavio-eu-contact-create
+- name: Contact
+  property_count: 5
+  slug: skavio-eu-contact
+- name: DeliveryHistory
+  property_count: 3
+  slug: skavio-eu-delivery-history
+- name: DeliveryReplay
+  property_count: 3
+  slug: skavio-eu-delivery-replay
+- name: Delivery
+  property_count: 5
+  slug: skavio-eu-delivery
 - name: Event
   property_count: 5
   slug: skavio-eu-event
@@ -294,6 +349,15 @@ json_schemas:
 - name: Me
   property_count: 4
   slug: skavio-eu-me
+- name: NotificationSpec
+  property_count: 4
+  slug: skavio-eu-notification-spec
+- name: OK
+  property_count: 2
+  slug: skavio-eu-ok
+- name: Paid
+  property_count: 1
+  slug: skavio-eu-paid
 - name: PipelineRun
   property_count: 12
   slug: skavio-eu-pipeline-run
@@ -303,12 +367,24 @@ json_schemas:
 - name: Request
   property_count: 15
   slug: skavio-eu-request
+- name: ReviewRequest
+  property_count: 3
+  slug: skavio-eu-review-request
+- name: ReviewResult
+  property_count: 2
+  slug: skavio-eu-review-result
 - name: Spec
   property_count: 8
   slug: skavio-eu-spec
 - name: StorageObject
   property_count: 16
   slug: skavio-eu-storage-object
+- name: Subscription
+  property_count: 5
+  slug: skavio-eu-subscription
+- name: Webhook
+  property_count: 4
+  slug: skavio-eu-webhook
 jsonld:
 - class_count: 89
   name: Skavio Eu Context
@@ -319,18 +395,18 @@ modified: '2026-10-30'
 name: skavio-eu
 nav: Providers
 network: true
-overview: 'skavio-eu publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch processing API, Billing API, Bulk manifests API, and 14 more. Tagged areas include BusinessTools, Document Processing, Invoice Automation, Audio Transcription, and Payments.
+overview: 'skavio-eu publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Batch processing API, Billing API, Bulk manifests API, and 14 more. Tagged areas include Business Tools, Document Processing, Invoice Automation, Audio Transcription, and Payments.
 
 
   The skavio-eu catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  skavio-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 22 more developer resources.'
+  skavio-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
 plans:
-- name: Skavio Eu Plans Pricing
+- name: skavio-eu Plans Pricing
   plan_count: 0
   slug: skavio-eu-plans-pricing
-random_paper: 4
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -346,29 +422,40 @@ rules:
   slug: skavio-eu-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.76
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 67.3
-    developer_ergonomics: 39.8
+    contract_quality: 69.1
+    developer_ergonomics: 61.2
     discoverability: 78.6
-    operational_transparency: 18.4
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 50.8
+    operational_transparency: 16.7
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,21 +471,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/skavio-eu/skavio-eu-2026-11-03T143300.png
 security:
 - kind: authentication
-  name: Skavio Eu Authentication
+  name: skavio-eu Authentication
   slug: skavio-eu-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Skavio Eu Domain Security
+  name: skavio-eu Domain Security
   slug: skavio-eu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -409,7 +496,7 @@ skills:
   slug: skavio-eu-x402
 slug: skavio-eu
 tags:
-- BusinessTools
+- Business Tools
 - Document Processing
 - Invoice Automation
 - Audio Transcription

@@ -18,36 +18,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 0
-  name: Paypal Agentic Access
+  name: PayPal Agentic Access
   operation_count: 111
   slug: paypal-agentic-access
   summary_line: 111 operations · 75 acting
@@ -57,138 +62,475 @@ apis:
   baseurl_source: spec
   description: Use the `/authorizations` resource to show details for, capture payment for, reauthorize, and void authorized payments.
   name: PayPal Authorizations API
+  phrasing_intents:
+  - id: authorizations.get
+    intent: Show an authorized payment
+    question: What are the details of an authorization I took?
+  - id: authorizations.capture
+    intent: Capture an authorized payment
+    question: How do I capture the funds from an authorization?
+  - id: authorizations.reauthorize
+    intent: Reauthorize an authorization
+    question: Can I reauthorize an authorization after its honor period?
+  - id: authorizations.void
+    intent: Void an authorized payment
+    question: Can I cancel an authorization before it is captured?
+  phrasing_ops: 4
   slug: paypal-authorizations-api
 - baseURL: https://api-m.paypal.com/v1/reporting
   baseurl_source: spec
   description: Use the `/balances` resource to list balances.
   name: PayPal Balances API
+  phrasing_intents:
+  - id: balances.get
+    intent: List account balances
+    question: What were my account balances at a given time?
+  phrasing_ops: 1
   slug: paypal-balances-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: The Billing API from PayPal — 13 operation(s) for billing.
   name: PayPal Billing API
+  phrasing_intents:
+  - id: plans.create
+    intent: Create a billing plan
+    question: How do I define a recurring price and billing cycle for subscriptions?
+  - id: plans.list
+    intent: List billing plans
+    question: Which billing plans are available for a product?
+  - id: plans.get
+    intent: Get a billing plan
+    question: What are the billing cycles and payment preferences of one plan?
+  - id: plans.patch
+    intent: Update a billing plan
+    question: How do I change what an active plan charges or how often?
+  - id: plans.activate
+    intent: Activate a billing plan
+    question: How do I make a billing plan live so subscriptions can be created from it?
+  - id: plans.deactivate
+    intent: Deactivate a billing plan
+    question: Can I pause a billing plan so no new subscriptions can be created from it?
+  - id: plans.update-pricing-schemes
+    intent: Change a plan's pricing
+    question: How do I raise the price of a plan's regular billing cycle?
+  - id: subscriptions.create
+    intent: Create a subscription
+    question: How do I subscribe a customer to a billing plan?
+  phrasing_ops: 16
   slug: paypal-billing-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/captures` resource to show details for and refund a captured payment.
   name: PayPal Captures API
+  phrasing_intents:
+  - id: captures.get
+    intent: Get a captured payment
+    question: What are the details of a payment I already captured?
+  - id: captures.refund
+    intent: Refund a captured payment
+    question: How do I refund a payment I already captured?
+  phrasing_ops: 2
   slug: paypal-captures-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/disputes` resource with a dispute ID and an action to:<ul><li>Accept a claim.</li><li>Accept an offer to resolve a dispute.</li><li>Acknowledge the return of an item related to a dispute.</l
   name: PayPal Disputes-Actions API
+  phrasing_intents:
+  - id: disputes.provide-evidence
+    intent: Provide evidence for a dispute
+    question: How do I submit proof of delivery for a chargeback?
+  - id: disputes.appeal
+    intent: Appeal a dispute
+    question: Can I appeal a chargeback and submit new evidence?
+  - id: disputes.accept-claim
+    intent: Accept a claim and refund the customer
+    question: What happens to the money when I accept a claim?
+  - id: disputes.adjudicate
+    intent: Settle a dispute in sandbox
+    question: Can I settle a dispute in sandbox by choosing a winner?
+  - id: disputes.require-evidence
+    intent: Require evidence from the buyer or seller
+    question: Can I make the customer submit evidence for a dispute?
+  - id: disputes.escalate
+    intent: Escalate a dispute to a claim
+    question: Can I escalate a dispute to a claim?
+  - id: disputes.send-message
+    intent: Message the other party about a dispute
+    question: How do I message the other side of a dispute?
+  - id: disputes.make-offer
+    intent: Make an offer to settle a dispute
+    question: Can I offer a refund to settle a dispute?
+  phrasing_ops: 12
   slug: paypal-disputes-actions-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/disputes` resource to list disputes, create disputes, show dispute details, and partially a dispute. Normally, an agent at PayPal creates disputes but now you can run test cases in the sandb
   name: PayPal Disputes API
+  phrasing_intents:
+  - id: disputes.list
+    intent: List chargeback disputes
+    question: Which chargeback disputes does PayPal have open?
+  - id: disputes.get
+    intent: Get a chargeback dispute
+    question: What are the details of a specific chargeback dispute?
+  - id: disputes.patch
+    intent: Update a chargeback dispute
+    question: Can I add a communication note to a dispute?
+  phrasing_ops: 3
   slug: paypal-disputes-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/invoices` resource to create, update, and send invoices and invoice reminders. To manage invoices, you can also list invoices, show details for invoices, delete draft invoices, and cancel se
   name: PayPal Invoices API
+  phrasing_intents:
+  - id: invoices.create
+    intent: Create a draft invoice
+    question: How do I create an invoice before sending it?
+  - id: invoices.list
+    intent: List invoices
+    question: Which invoices have my customers paid and which are still outstanding?
+  - id: invoices.send
+    intent: Send an invoice to a customer
+    question: How do I email a customer's invoice to them right now?
+  - id: invoices.remind
+    intent: Send a reminder for an invoice
+    question: How do I remind a customer about an unpaid invoice?
+  - id: invoices.cancel
+    intent: Cancel a sent invoice
+    question: How do I cancel an invoice I already sent?
+  - id: invoices.payments
+    intent: Record a payment on an invoice
+    question: How do I record a payment a customer made on an invoice?
+  - id: invoices.payments-delete
+    intent: Delete an external payment from an invoice
+    question: How do I remove a cash or check payment I recorded on an invoice?
+  - id: invoices.refunds
+    intent: Record a refund against an invoice
+    question: How do I record a refund for a customer's invoice?
+  phrasing_ops: 14
   slug: paypal-invoices-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/orders` resource to create, update, retrieve, authorize, capture and track orders.
   name: PayPal Orders API
+  phrasing_intents:
+  - id: orders.create
+    intent: Create a checkout order
+    question: How do I create an order for a customer to pay for their purchase?
+  - id: orders.get
+    intent: Get an order's details
+    question: What are the details of a checkout order I created?
+  - id: orders.patch
+    intent: Update an order
+    question: How do I update an order that is still in created or approved status?
+  - id: orders.confirm
+    intent: Confirm the payment source for an order
+    question: How does the payer confirm their payment source for an order?
+  - id: orders.authorize
+    intent: Authorize payment for an order
+    question: How do I authorize a payment for an order after the buyer approves it?
+  - id: orders.capture
+    intent: Capture payment for an order
+    question: How do I capture the payment on an order after it is authorized?
+  - id: orders.track.create
+    intent: Add tracking to an order
+    question: How do I record a shipment's tracking number on an order?
+  phrasing_ops: 7
   slug: paypal-orders-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Enables you to create and get information about shared customer data.
   name: PayPal Partner-Referrals API
+  phrasing_intents:
+  - id: partner-referrals.create
+    intent: Referral a seller to PayPal
+    question: How do I onboard a new seller to PayPal through my partner account?
+  - id: partner-referrals.read
+    intent: Get a partner referral
+    question: What details were shared in a partner referral?
+  phrasing_ops: 2
   slug: paypal-partner-referrals-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/vault/payment-tokens` resource to create, retrieve, and delete a payment token that may optionally be associated with a customer.
   name: PayPal Payment-Tokens API
+  phrasing_intents:
+  - id: payment-tokens.create
+    intent: Save a payment method as a vault token
+    question: How do I save a card or bank account so a customer doesn't have to re-enter it?
+  - id: customer.payment-tokens.get
+    intent: List a customer's saved payment tokens
+    question: Which saved cards or bank accounts does a customer have on file?
+  - id: payment-tokens.get
+    intent: Retrieve one saved payment token
+    question: What card or bank account details are stored in a particular vault token?
+  - id: payment-tokens.delete
+    intent: Delete a saved payment token
+    question: How do I remove a card or bank account from a customer's vault?
+  phrasing_ops: 4
   slug: paypal-payment-tokens-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/payouts` resource to create a batch payout, update the status for a batch payout, show the status of a batch payout with the transaction status and other data for individual payout items, an
   name: PayPal Payouts API
+  phrasing_intents:
+  - id: payouts.post
+    intent: Send a batch payout to recipients
+    question: How do I pay out commissions to many recipients in one batch?
+  - id: payouts.get
+    intent: Check a batch payout's status
+    question: Has my batch payout been processed yet?
+  phrasing_ops: 2
   slug: paypal-payouts-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/payouts-item` resource to show payout item details and cancel an unclaimed payout item.
   name: PayPal Payouts-Item API
+  phrasing_intents:
+  - id: payouts-item.get
+    intent: Get a payout item's details
+    question: How do I see the details of one payout item?
+  - id: payouts-item.cancel
+    intent: Cancel an unclaimed payout item
+    question: How do I cancel a payout item someone hasn't claimed yet?
+  phrasing_ops: 2
   slug: paypal-payouts-item-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use `/products` resource to create and manage products.
   name: PayPal Products API
+  phrasing_intents:
+  - id: products.create
+    intent: Create a catalog product
+    question: How do I add a new product to my catalog?
+  - id: products.list
+    intent: List catalog products
+    question: What products are in my catalog?
+  - id: products.get
+    intent: Get a catalog product
+    question: What are the details of one product?
+  - id: products.patch
+    intent: Update a catalog product
+    question: How do I change a product's description or image?
+  phrasing_ops: 4
   slug: paypal-products-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/refunds` resource to show refund details.
   name: PayPal Refunds API
+  phrasing_intents:
+  - id: refunds.get
+    intent: Get a refund
+    question: How do I see the details of a refund?
+  phrasing_ops: 1
   slug: paypal-refunds-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/search-invoices` resource to search for and list invoices that match search criteria.
   name: PayPal Search-Invoices API
+  phrasing_intents:
+  - id: invoices.search-invoices
+    intent: Search invoices
+    question: How do I find an invoice by number?
+  phrasing_ops: 1
   slug: paypal-search-invoices-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/vault/setup-tokens` resource to create and retrieve temporary vault payment methods.
   name: PayPal Setup-Tokens API
+  phrasing_intents:
+  - id: setup-tokens.create
+    intent: Create a vault setup token
+    question: How do I vault a card so a customer doesn't have to re-enter it?
+  - id: setup-tokens.get
+    intent: Retrieve a vault setup token
+    question: What payment method is stored in a setup token?
+  phrasing_ops: 2
   slug: paypal-setup-tokens-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/simulate-event` resource to use a sample payload to simulate a webhook event. The events that this call generates only serve to validate the connection to the listener URL and to show how we
   name: PayPal Simulate-Event API
+  phrasing_intents:
+  - id: simulate-event.post
+    intent: Simulate a webhook event
+    question: How do I test my webhook endpoint by simulating a webhook event?
+  phrasing_ops: 1
   slug: paypal-simulate-event-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: 'Use the `/templates` resource to create, list, show details for, update, and delete invoice templates. Use the `/templates` resource when you create a third-party invoicing application. For instance, '
   name: PayPal Templates API
+  phrasing_intents:
+  - id: templates.list
+    intent: List invoice templates
+    question: Which invoice templates have I created?
+  - id: templates.create
+    intent: Create an invoice template
+    question: How do I create a reusable template for my invoices?
+  - id: templates.get
+    intent: Get an invoice template
+    question: What does a specific invoice template contain?
+  - id: templates.update
+    intent: Update an invoice template
+    question: Can I change the default and unit of measure on an existing invoice template?
+  - id: templates.delete
+    intent: Delete an invoice template
+    question: How do I delete an invoice template I no longer use?
+  phrasing_ops: 5
   slug: paypal-templates-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/trackers` resource to update and retrieve tracking information for PayPal orders.
   name: PayPal Trackers API
+  phrasing_intents:
+  - id: orders.trackers.patch
+    intent: Update or cancel an order's tracking
+    question: Can I change the tracking number on a completed order?
+  - id: trackers.post
+    intent: Add tracking info for a transaction
+    question: How do I add a tracking number to a PayPal transaction?
+  - id: trackers-batch.get
+    intent: List tracking info for a transaction
+    question: What tracking number and carrier are on a transaction?
+  - id: trackers.put
+    intent: Update or cancel a transaction's tracking info
+    question: How do I cancel tracking info for a transaction?
+  - id: trackers.get
+    intent: Show a transaction's tracking info
+    question: What tracking number did the buyer use for a transaction?
+  phrasing_ops: 5
   slug: paypal-trackers-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/trackers-batch` resource to add tracking information for multiple PayPal transactions.
   name: PayPal Trackers-Batch API
+  phrasing_intents:
+  - id: trackers-batch.post
+    intent: Add tracking information for several shipments
+    question: How do I add tracking numbers to multiple shipments at once?
+  phrasing_ops: 1
   slug: paypal-trackers-batch-api
 - baseURL: https://api-m.paypal.com/v1/reporting
   baseurl_source: spec
   description: The Transactions API from PayPal — 2 operation(s) for transactions.
   name: PayPal Transactions API
+  phrasing_intents:
+  - id: search.get
+    intent: List transactions in a date range
+    question: How do I pull all transactions from my PayPal account between two dates?
+  phrasing_ops: 1
   slug: paypal-transactions-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/verify-webhook-signature` resource to verify a webhook signature.
   name: PayPal Verify-Webhook-Signature API
+  phrasing_intents:
+  - id: verify-webhook-signature.post
+    intent: Verify a webhook signature
+    question: How do I check that a webhook notification really came from PayPal?
+  phrasing_ops: 1
   slug: paypal-verify-webhook-signature-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/payment-experience/web-profiles` resource to create, show details for, list, update, partially update, and delete web experience profiles.
   name: PayPal Web-Profiles API
+  phrasing_intents:
+  - id: web-profile.create
+    intent: Create a web experience profile
+    question: How do I create a web profile for a custom checkout experience?
+  - id: web-profile.get-list
+    intent: List web experience profiles
+    question: Which web experience profiles have I created for my merchant?
+  - id: web-profile.update
+    intent: Replace a web experience profile
+    question: How do I overwrite all settings of a web profile at once?
+  - id: web-profile.partial-update
+    intent: Partially update a web experience profile
+    question: How do I change just one setting on an existing web experience profile?
+  - id: web-profile.get
+    intent: Get a web experience profile
+    question: What flow and presentation settings does a web profile have?
+  - id: web-profile.delete
+    intent: Delete a web experience profile
+    question: How do I delete a web profile I no longer use?
+  phrasing_ops: 6
   slug: paypal-web-profiles-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/webhooks` resource to subscribe your webhook listener to events, list webhooks for an app, show details for, update, delete, and list event subscriptions for webhooks.
   name: PayPal Webhooks API
+  phrasing_intents:
+  - id: webhooks.post
+    intent: Subscribe a webhook listener to events
+    question: How do I get my server notified when payments are captured?
+  - id: webhooks.list
+    intent: List an app's webhooks
+    question: Which webhooks has my app subscribed to?
+  - id: webhooks.get
+    intent: Show a webhook's details
+    question: What URL and events does a webhook subscribe to?
+  - id: webhooks.update
+    intent: Update a webhook listener URL or events
+    question: How do I point an existing webhook at a new listener URL?
+  - id: webhooks.delete
+    intent: Delete a webhook
+    question: How do I stop a webhook from sending notifications?
+  - id: event-types.list
+    intent: List events a webhook subscribes to
+    question: Which events is a webhook subscribed to?
+  phrasing_ops: 6
   slug: paypal-webhooks-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/webhooks-event-types` resource to list available events to which any webhook can subscribe.
   name: PayPal Webhooks-Event-Types API
+  phrasing_intents:
+  - id: webhooks-event-types.list
+    intent: List webhook events a listener can subscribe to
+    question: Which events can I subscribe a webhook listener to?
+  phrasing_ops: 1
   slug: paypal-webhooks-event-types-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/webhooks-events` resource to list, show details for, and resend event notifications.
   name: PayPal Webhooks-Events API
+  phrasing_intents:
+  - id: webhooks-events.list
+    intent: List webhook event notifications
+    question: Which webhook events has PayPal sent to my listener?
+  - id: webhooks-events.get
+    intent: Get a webhook event notification
+    question: What happened in a specific webhook event notification?
+  - id: webhooks-events.resend
+    intent: Resend a webhook event notification
+    question: My webhook listener missed an event notification; can I resend it?
+  phrasing_ops: 3
   slug: paypal-webhooks-events-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
   description: Use the `/webhooks-lookup` resource to create, list, show details for, and delete webhook lookups.
   name: PayPal Webhooks-Lookup API
+  phrasing_intents:
+  - id: webhooks-lookup.post
+    intent: Create a webhook lookup
+    question: How do I register a new webhook lookup?
+  - id: webhooks-lookup.list
+    intent: List webhook lookups
+    question: Which webhook lookups exist in my account?
+  - id: webhooks-lookup.get
+    intent: Get a webhook lookup
+    question: What are the details of one webhook lookup?
+  - id: webhooks-lookup.delete
+    intent: Delete a webhook lookup
+    question: How do I remove a webhook lookup?
+  phrasing_ops: 4
   slug: paypal-webhooks-lookup-api
-artifact_total: 737
+artifact_total: 818
+asyncapis:
+- description: ''
+  name: Paypal Webhooks
+  slug: paypal-webhooks
 collections:
 - collection_type: postman
   name: Paypal Subscriptions Authorizations Activate API
@@ -569,97 +911,97 @@ created: '2024-04-14'
 description: PayPal is a global online payment system that lets individuals and businesses send and receive money electronically. PayPal exposes a broad surface of REST APIs covering payments, orders, subscriptions, invoicing, payouts, disputes, payment tokens, shipping tracking, transaction reporting, partner referrals, payment experience, and webhook notifications.
 examples:
 - key_count: 6
-  name: Paypal Authorizationscapture Example
+  name: PayPal Authorizationscapture Example
   slug: paypal-authorizationscapture-example
 - key_count: 6
-  name: Paypal Authorizationsreauthorize Example
+  name: PayPal Authorizationsreauthorize Example
   slug: paypal-authorizationsreauthorize-example
 - key_count: 6
-  name: Paypal Capturesrefund Example
+  name: PayPal Capturesrefund Example
   slug: paypal-capturesrefund-example
 - key_count: 6
-  name: Paypal Customerpayment Tokensget Example
+  name: PayPal Customerpayment Tokensget Example
   slug: paypal-customerpayment-tokensget-example
 - key_count: 6
-  name: Paypal Disputesaccept Offer Example
+  name: PayPal Disputesaccept Offer Example
   slug: paypal-disputesaccept-offer-example
 - key_count: 6
-  name: Paypal Disputesadjudicate Example
+  name: PayPal Disputesadjudicate Example
   slug: paypal-disputesadjudicate-example
 - key_count: 6
-  name: Paypal Disputesdeny Offer Example
+  name: PayPal Disputesdeny Offer Example
   slug: paypal-disputesdeny-offer-example
 - key_count: 6
-  name: Paypal Disputesescalate Example
+  name: PayPal Disputesescalate Example
   slug: paypal-disputesescalate-example
 - key_count: 6
-  name: Paypal Disputesmake Offer Example
+  name: PayPal Disputesmake Offer Example
   slug: paypal-disputesmake-offer-example
 - key_count: 6
-  name: Paypal Disputesrequire Evidence Example
+  name: PayPal Disputesrequire Evidence Example
   slug: paypal-disputesrequire-evidence-example
 - key_count: 6
-  name: Paypal Ordersconfirm Example
+  name: PayPal Ordersconfirm Example
   slug: paypal-ordersconfirm-example
 - key_count: 6
-  name: Paypal Orderscreate Example
+  name: PayPal Orderscreate Example
   slug: paypal-orderscreate-example
 - key_count: 6
-  name: Paypal Orderstrackerspatch Example
+  name: PayPal Orderstrackerspatch Example
   slug: paypal-orderstrackerspatch-example
 - key_count: 6
-  name: Paypal Partner Referralsread Example
+  name: PayPal Partner Referralsread Example
   slug: paypal-partner-referralsread-example
 - key_count: 6
-  name: Paypal Payment Tokenscreate Example
+  name: PayPal Payment Tokenscreate Example
   slug: paypal-payment-tokenscreate-example
 - key_count: 6
-  name: Paypal Payoutspost Example
+  name: PayPal Payoutspost Example
   slug: paypal-payoutspost-example
 - key_count: 6
-  name: Paypal Planscreate Example
+  name: PayPal Planscreate Example
   slug: paypal-planscreate-example
 - key_count: 6
-  name: Paypal Plansupdate Pricing Schemes Example
+  name: PayPal Plansupdate Pricing Schemes Example
   slug: paypal-plansupdate-pricing-schemes-example
 - key_count: 6
-  name: Paypal Productscreate Example
+  name: PayPal Productscreate Example
   slug: paypal-productscreate-example
 - key_count: 6
-  name: Paypal Productspatch Example
+  name: PayPal Productspatch Example
   slug: paypal-productspatch-example
 - key_count: 6
-  name: Paypal Setup Tokenscreate Example
+  name: PayPal Setup Tokenscreate Example
   slug: paypal-setup-tokenscreate-example
 - key_count: 6
-  name: Paypal Simulate Eventpost Example
+  name: PayPal Simulate Eventpost Example
   slug: paypal-simulate-eventpost-example
 - key_count: 6
-  name: Paypal Subscriptionsactivate Example
+  name: PayPal Subscriptionsactivate Example
   slug: paypal-subscriptionsactivate-example
 - key_count: 6
-  name: Paypal Subscriptionscancel Example
+  name: PayPal Subscriptionscancel Example
   slug: paypal-subscriptionscancel-example
 - key_count: 6
-  name: Paypal Subscriptionscapture Example
+  name: PayPal Subscriptionscapture Example
   slug: paypal-subscriptionscapture-example
 - key_count: 6
-  name: Paypal Subscriptionscreate Example
+  name: PayPal Subscriptionscreate Example
   slug: paypal-subscriptionscreate-example
 - key_count: 6
-  name: Paypal Subscriptionsrevise Example
+  name: PayPal Subscriptionsrevise Example
   slug: paypal-subscriptionsrevise-example
 - key_count: 6
-  name: Paypal Subscriptionssuspend Example
+  name: PayPal Subscriptionssuspend Example
   slug: paypal-subscriptionssuspend-example
 - key_count: 6
-  name: Paypal Verify Webhook Signaturepost Example
+  name: PayPal Verify Webhook Signaturepost Example
   slug: paypal-verify-webhook-signaturepost-example
 - key_count: 6
-  name: Paypal Web Profilepartial Update Example
+  name: PayPal Web Profilepartial Update Example
   slug: paypal-web-profilepartial-update-example
 - key_count: 6
-  name: Paypal Webhookspost Example
+  name: PayPal Webhookspost Example
   slug: paypal-webhookspost-example
 features:
 - 'PayPal Checkout: 3.49% + $0.49 per transaction'
@@ -681,7 +1023,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Paypal Finops
+  name: PayPal Finops
   primary_unit: transaction
   service_category: ''
   slug: paypal-finops
@@ -748,6 +1090,9 @@ json_schemas:
 - name: Evidence Extensions
   property_count: 3
   slug: paypal-action-info
+- name: ActivateMerchantResponse
+  property_count: 1
+  slug: paypal-activate-merchant-response
 - name: Transaction Date and Time Stamps
   property_count: 2
   slug: paypal-activity-timestamps
@@ -781,6 +1126,18 @@ json_schemas:
 - name: Agreed Refund Details
   property_count: 2
   slug: paypal-agreed-refund-details
+- name: AlertInput
+  property_count: 5
+  slug: paypal-alert-input
+- name: AlertList
+  property_count: 2
+  slug: paypal-alert-list
+- name: Alert
+  property_count: 10
+  slug: paypal-alert
+- name: AlertUpdateInput
+  property_count: 4
+  slug: paypal-alert-update-input
 - name: Allowed Response Options
   property_count: 3
   slug: paypal-allowed-response-options
@@ -862,6 +1219,9 @@ json_schemas:
 - name: Balance Information
   property_count: 5
   slug: paypal-balance-detail
+- name: Balance Net Activity Summary
+  property_count: 4
+  slug: paypal-balance-net-summary
 - name: Balances Response
   property_count: 4
   slug: paypal-balances-response
@@ -904,6 +1264,18 @@ json_schemas:
 - name: Billing Disputes Properties
   property_count: 5
   slug: paypal-billing-disputes-properties
+- name: BillingEntityCreateRequest
+  property_count: 9
+  slug: paypal-billing-entity-create-request
+- name: BillingEntityListResponse
+  property_count: 0
+  slug: paypal-billing-entity-list-response
+- name: BillingEntityResponse
+  property_count: 14
+  slug: paypal-billing-entity-response
+- name: BillingEntityUpdateRequest
+  property_count: 9
+  slug: paypal-billing-entity-update-request
 - name: Billing Experience Preference
   property_count: 2
   slug: paypal-billing-experience-preference
@@ -1087,6 +1459,12 @@ json_schemas:
 - name: Contact Details
   property_count: 3
   slug: paypal-communication-details
+- name: Conditional Rule
+  property_count: 10
+  slug: paypal-conditional-rule
+- name: Conditional Rules
+  property_count: 2
+  slug: paypal-conditional-rules
 - name: Configuration
   property_count: 1
   slug: paypal-configuration
@@ -1114,6 +1492,12 @@ json_schemas:
 - name: Credit Not Processed
   property_count: 6
   slug: paypal-credit-not-processed
+- name: CreditNoteCreateRequest
+  property_count: 6
+  slug: paypal-credit-note-create-request
+- name: CreditNoteWithId
+  property_count: 22
+  slug: paypal-credit-note-with-id
 - name: cryptocurrency_quantity
   property_count: 0
   slug: paypal-cryptocurrency-quantity
@@ -1138,15 +1522,30 @@ json_schemas:
 - name: Custom Amount
   property_count: 2
   slug: paypal-custom-amount
+- name: CustomerCreateRequest
+  property_count: 9
+  slug: paypal-customer-create-request
+- name: CustomerPastUsage
+  property_count: 2
+  slug: paypal-customer-past-usage
 - name: Customer information based on PayPal's system of record
   property_count: 3
   slug: paypal-customer
+- name: CustomerUpdateRequest
+  property_count: 8
+  slug: paypal-customer-update-request
+- name: CustomerUsage
+  property_count: 7
+  slug: paypal-customer-usage
 - name: Vault of a customer
   property_count: 5
   slug: paypal-customer-vault-payment-tokens-response
 - name: Billing Cycle Execution Details
   property_count: 6
   slug: paypal-cycle-execution
+- name: Daily Summary
+  property_count: 2
+  slug: paypal-daily-summary
 - name: date_no_time
   property_count: 0
   slug: paypal-date-no-time
@@ -1219,6 +1618,9 @@ json_schemas:
 - name: enrolled
   property_count: 0
   slug: paypal-enrolled
+- name: EntitlementRequest
+  property_count: 2
+  slug: paypal-entitlement-request
 - name: An eps payment object
   property_count: 3
   slug: paypal-eps-request
@@ -1273,12 +1675,24 @@ json_schemas:
 - name: Escalate Claim Request
   property_count: 2
   slug: paypal-escalate
+- name: Event List
+  property_count: 3
+  slug: paypal-event-list
+- name: EventRequest
+  property_count: 5
+  slug: paypal-event-request
 - name: Event Resend
   property_count: 1
   slug: paypal-event-resend
+- name: EventResponse
+  property_count: 7
+  slug: paypal-event-response
 - name: Event
   property_count: 9
   slug: paypal-event
+- name: Event Type List
+  property_count: 1
+  slug: paypal-event-type-list
 - name: Event Type
   property_count: 4
   slug: paypal-event-type
@@ -1288,6 +1702,9 @@ json_schemas:
 - name: Event List
   property_count: 3
   slug: paypal-eventlist
+- name: EventsAcceptedWithResults
+  property_count: 2
+  slug: paypal-events-accepted-with-results
 - name: Event Type List
   property_count: 1
   slug: paypal-eventtypelist
@@ -1315,6 +1732,15 @@ json_schemas:
 - name: Failed Payment Details
   property_count: 4
   slug: paypal-failed-payment-details
+- name: FeatureRequest
+  property_count: 4
+  slug: paypal-feature-request
+- name: FeatureResponse
+  property_count: 5
+  slug: paypal-feature-response
+- name: FeatureUpdateRequest
+  property_count: 3
+  slug: paypal-feature-update-request
 - name: Fee Policy
   property_count: 0
   slug: paypal-fee-policy
@@ -1324,6 +1750,12 @@ json_schemas:
 - name: Financial instrument.
   property_count: 1
   slug: paypal-financial-instruments
+- name: Find Eligible Payment Methods Request
+  property_count: 3
+  slug: paypal-find-eligible-methods-request
+- name: paypal_response
+  property_count: 2
+  slug: paypal-find-eligible-methods-response
 - name: Billing Cycle Frequency
   property_count: 2
   slug: paypal-frequency
@@ -1342,6 +1774,9 @@ json_schemas:
 - name: google_pay_request
   property_count: 0
   slug: paypal-google-pay-request
+- name: GrossRevenues
+  property_count: 1
+  slug: paypal-gross-revenues
 - name: iban_last_chars
   property_count: 0
   slug: paypal-iban-last-chars
@@ -1378,6 +1813,9 @@ json_schemas:
 - name: Integration Details
   property_count: 2
   slug: paypal-integration-details
+- name: invoice_auto_reminder_config_setup
+  property_count: 1
+  slug: paypal-invoice-auto-reminder-config-setup
 - name: Invoice Creation Flow
   property_count: 0
   slug: paypal-invoice-creation-flow
@@ -1390,6 +1828,12 @@ json_schemas:
 - name: Invoice Payment Term
   property_count: 1
   slug: paypal-invoice-payment-term
+- name: invoice_reminder_configuration
+  property_count: 8
+  slug: paypal-invoice-reminder-configuration
+- name: invoice_reminder_configurations
+  property_count: 2
+  slug: paypal-invoice-reminder-configurations
 - name: Invoice
   property_count: 15
   slug: paypal-invoice
@@ -1495,6 +1939,9 @@ json_schemas:
 - name: liability_shift
   property_count: 0
   slug: paypal-liability-shift
+- name: LifetimeUsage
+  property_count: 7
+  slug: paypal-lifetime-usage
 - name: Lineitem
   property_count: 4
   slug: paypal-line-item
@@ -1504,6 +1951,9 @@ json_schemas:
 - name: Link Description
   property_count: 3
   slug: paypal-link-description
+- name: List Payment Resource Resources.
+  property_count: 4
+  slug: paypal-list-payment-resource-response
 - name: Make Offer Response Options
   property_count: 1
   slug: paypal-make-offer-response-options
@@ -1531,6 +1981,15 @@ json_schemas:
 - name: Metadata
   property_count: 8
   slug: paypal-metadata
+- name: MetricRequest
+  property_count: 7
+  slug: paypal-metric-request
+- name: MetricResponse
+  property_count: 10
+  slug: paypal-metric-response
+- name: MetricUpdateRequest
+  property_count: 7
+  slug: paypal-metric-update-request
 - name: Money
   property_count: 2
   slug: paypal-money-2
@@ -1543,6 +2002,9 @@ json_schemas:
 - name: Money
   property_count: 2
   slug: paypal-money
+- name: Search recurring invoices series - response object.
+  property_count: 2
+  slug: paypal-multiple-recurring-series
 - name: MyBank payment object
   property_count: 3
   slug: paypal-mybank-request
@@ -1612,6 +2074,12 @@ json_schemas:
 - name: Order Tracker Request.
   property_count: 3
   slug: paypal-order-tracker-request
+- name: OrderUpdateCallbackRequest
+  property_count: 4
+  slug: paypal-order-update-callback-request
+- name: OrderUpdateCallbackResponse
+  property_count: 2
+  slug: paypal-order-update-callback-response
 - name: orders.authorize-400
   property_count: 1
   slug: paypal-ordersauthorize-400
@@ -1666,12 +2134,18 @@ json_schemas:
 - name: ordinal
   property_count: 0
   slug: paypal-ordinal
+- name: OverdueBalances
+  property_count: 1
+  slug: paypal-overdue-balances
 - name: P24 payment object
   property_count: 4
   slug: paypal-p24-request
 - name: P24 payment object
   property_count: 6
   slug: paypal-p24
+- name: PaginationMetadata
+  property_count: 3
+  slug: paypal-pagination-metadata
 - name: pares_status
   property_count: 0
   slug: paypal-pares-status
@@ -1738,6 +2212,12 @@ json_schemas:
 - name: Payment Reference
   property_count: 1
   slug: paypal-payment-reference
+- name: Payment Resource Detailed Response
+  property_count: 12
+  slug: paypal-payment-resource-detailed-response
+- name: Create Payment Resource Request.
+  property_count: 5
+  slug: paypal-payment-resource-request
 - name: Payment Source Response
   property_count: 1
   slug: paypal-payment-source-response
@@ -1873,6 +2353,12 @@ json_schemas:
 - name: Plan Collection
   property_count: 4
   slug: paypal-plan-collection
+- name: PlanEntitlementListResponse
+  property_count: 1
+  slug: paypal-plan-entitlement-list-response
+- name: PlanEntitlementResponse
+  property_count: 4
+  slug: paypal-plan-entitlement-response
 - name: Plan Override
   property_count: 3
   slug: paypal-plan-override
@@ -1882,6 +2368,12 @@ json_schemas:
 - name: Plan
   property_count: 12
   slug: paypal-plan
+- name: PlanUpdateRequest
+  property_count: 11
+  slug: paypal-plan-update-request
+- name: PlanUpdateResponse
+  property_count: 14
+  slug: paypal-plan-update-response
 - name: plans.activate-422
   property_count: 1
   slug: paypal-plansactivate-422
@@ -1960,6 +2452,12 @@ json_schemas:
 - name: QR Configuration
   property_count: 3
   slug: paypal-qr-config
+- name: Request Object for quoting exchange rates.
+  property_count: 2
+  slug: paypal-quote-exchange-rates-request
+- name: Response Object for quoting exchange rates.
+  property_count: 1
+  slug: paypal-quote-exchange-rates-response
 - name: Reauthorize Request
   property_count: 1
   slug: paypal-reauthorize-request
@@ -1972,6 +2470,15 @@ json_schemas:
 - name: Recipient wallet
   property_count: 0
   slug: paypal-recipient-wallet-enum
+- name: Recurring Conditional Rule
+  property_count: 10
+  slug: paypal-recurring-conditional-rule
+- name: recurring_series
+  property_count: 6
+  slug: paypal-recurring-series
+- name: Search criteria - to search recurring invoices series.
+  property_count: 3
+  slug: paypal-recurring-series-search-data
 - name: Referral Data Response
   property_count: 4
   slug: paypal-referral-data-response
@@ -2122,6 +2629,9 @@ json_schemas:
 - name: Charge Amount from Subscriber
   property_count: 3
   slug: paypal-subscription-capture-request
+- name: SubscriptionEntitlementListResponse
+  property_count: 1
+  slug: paypal-subscription-entitlement-list-response
 - name: Create Subscription Request
   property_count: 9
   slug: paypal-subscription-request-post
@@ -2200,15 +2710,27 @@ json_schemas:
 - name: Supporting Info
   property_count: 5
   slug: paypal-supporting-info
+- name: TaxCreateRequest
+  property_count: 4
+  slug: paypal-tax-create-request
 - name: Tax Information
   property_count: 2
   slug: paypal-tax-info
+- name: TaxResponse
+  property_count: 6
+  slug: paypal-tax-response
 - name: Tax
   property_count: 3
   slug: paypal-tax
+- name: TaxUpdateRequest
+  property_count: 3
+  slug: paypal-tax-update-request
 - name: Taxes Override
   property_count: 2
   slug: paypal-taxes-override
+- name: TaxesPaginated
+  property_count: 2
+  slug: paypal-taxes-paginated
 - name: Taxes
   property_count: 2
   slug: paypal-taxes
@@ -2344,6 +2866,9 @@ json_schemas:
 - name: url
   property_count: 0
   slug: paypal-url
+- name: User Information
+  property_count: 18
+  slug: paypal-userinfo
 - name: Base Vault Instruction Parameters
   property_count: 1
   slug: paypal-v3-vault-instruction-base
@@ -2398,12 +2923,36 @@ json_schemas:
 - name: Vaulted Digital Wallet Common Attributes
   property_count: 5
   slug: paypal-wallet-base
+- name: WalletCreate
+  property_count: 9
+  slug: paypal-wallet-create
+- name: WalletTransactionRequest
+  property_count: 5
+  slug: paypal-wallet-transaction-request
+- name: WalletTransaction
+  property_count: 12
+  slug: paypal-wallet-transaction
+- name: WalletTransactions
+  property_count: 2
+  slug: paypal-wallet-transactions
+- name: WalletUpdate
+  property_count: 4
+  slug: paypal-wallet-update
+- name: WalletWithId
+  property_count: 17
+  slug: paypal-wallet-with-id
 - name: Web Profile List
   property_count: 0
   slug: paypal-web-profile-list
 - name: Web Profile
   property_count: 6
   slug: paypal-web-profile
+- name: Webhook List
+  property_count: 1
+  slug: paypal-webhook-list
+- name: Webhook Lookup List
+  property_count: 1
+  slug: paypal-webhook-lookup-list
 - name: Webhook
   property_count: 4
   slug: paypal-webhook
@@ -2417,32 +2966,41 @@ json_schemas:
   property_count: 3
   slug: paypal-webhooks-lookup
 json_structures:
-- name: Paypal Structure
+- name: PayPal Structure
   property_count: 0
   slug: paypal-structure
+jsonld:
+- class_count: 120
+  name: Paypal Context
+  property_count: 197
+  slug: paypal-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.paypal.com requiring OAuth; 33 tools listed.
+  name: PayPal MCP server
+  slug: paypal-mcp-server
 modified: '2026-05-30'
 name: PayPal
 nav: Providers
 network: true
-overview: 'PayPal publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations API, Balances API, Billing API, and 24 more. Tagged areas include PayPal, Billing, Commerce, Disputes, and Invoices.
+overview: 'PayPal publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Authorizations API, Balances API, Billing API, and 24 more. Tagged areas include PayPal, Billing, Commerce, Disputes, and Invoices.
 
 
-  The PayPal catalog on APIs.io includes 2 Spectral governance rulesets.
+  The PayPal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
   PayPal''s developer surface includes sandbox, changelog, authentication, documentation, pricing, engineering blog, and 28 more developer resources.'
 plans:
-- name: Paypal Plans Pricing
+- name: PayPal Plans Pricing
   plan_count: 26
   slug: paypal-plans-pricing
-- name: Paypal Price Estimates
+- name: PayPal Price Estimates
   plan_count: 0
   slug: paypal-price-estimates
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Paypal Rate Limits
+  name: PayPal Rate Limits
   slug: paypal-rate-limits
 rules:
 - authorship: generated
@@ -2469,45 +3027,77 @@ rules:
     info: 0
     warn: 0
   slug: paypal-paypal-rest-api-specifications-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: PayPal API Rules
+  rule_count: 63
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 9
+    warn: 14
+  slug: paypal-rules
 scopes:
-- name: Paypal Scopes
+- name: PayPal Scopes
   scope_count: 39
   slug: paypal-scopes
   summary_line: 39 scopes · clientCredentials
 score:
   band: strong
-  composite: 54.7
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 19.5
+      score: 44.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.51
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 54.0
+    artifact_dirs: 47
+    catalog_earned: 65.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.0
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 4.5
   facets:
-    access_clarity: 78.9
-    contract_governance: 12.1
-    contract_quality: 56.6
-    developer_ergonomics: 51.2
-    discoverability: 69.6
-    operational_transparency: 28.9
-  previous_composite: 52.9
+    access_clarity: 63.8
+    contract_governance: 16.7
+    contract_quality: 72.3
+    developer_ergonomics: 53.6
+    discoverability: 71.7
+    operational_transparency: 28.6
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 78.6
       total: 28
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2515,21 +3105,39 @@ score:
 screenshot: https://apis.io/screenshots/paypal/paypal-2026-06-20T191505.png
 security:
 - kind: authentication
-  name: Paypal Authentication
+  name: PayPal Authentication
   slug: paypal-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Paypal Domain Security
+  name: PayPal Domain Security
   slug: paypal-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Paypal Vulnerability Disclosure
+  name: PayPal Vulnerability Disclosure
   slug: paypal-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Paypal Trust Center
+  name: PayPal Trust Center
   slug: paypal-trust-center
   summary_line: PCI DSS, PCI P2PE, ISO/IEC 27001, SOC 1, SOC 2 Type II
+skill_count: 8
+skills:
+- name: paypal-authorize-then-capture
+  slug: paypal-authorize-then-capture
+- name: paypal-checkout-order
+  slug: paypal-checkout-order
+- name: paypal-invoice-send
+  slug: paypal-invoice-send
+- name: paypal-payout-batch
+  slug: paypal-payout-batch
+- name: paypal-refund-capture
+  slug: paypal-refund-capture
+- name: paypal-save-payment-method
+  slug: paypal-save-payment-method
+- name: paypal-subscription-setup
+  slug: paypal-subscription-setup
+- name: paypal-webhook-subscription
+  slug: paypal-webhook-subscription
 slug: paypal
 tags:
 - PayPal

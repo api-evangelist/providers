@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -267,6 +271,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/figure-technology-solutions-prequalify-heloc.md
+- group: commercial
+  href: https://artifacts.apis.io/figure-technology-solutions/terms/figure-technology-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/figure-technology-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/figure-technology-solutions/privacy/figure-technology-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/figure-technology-solutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/figure-technology-solutions/eligibility/figure-technology-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/figure-technology-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/figure-technology-solutions/ai-preferences/figure-technology-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/figure-technology-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/figure-technology-solutions/data-license/figure-technology-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/figure-technology-solutions-data-license.yml
 created: '2026-07-17'
 description: 'Figure Technology Solutions is a Reno, Nevada financial-technology company (founded 2018) that builds and operates blockchain-based platforms for lending, capital markets, and asset management. Its public Partner APIs let integrators originate and manage Home Equity Line of Credit (HELOC) loans end to end: non-licensed pre-qualification and offer retrieval, full HELOC inquiry lifecycle management (start inquiry, select property, add income/SSN, verify liens, select offer, documents), loan-originator directory management, and Portfolio Manager reporting over owned and pledged loan pools. Figure also runs Figure Connect, a blockchain-based loan marketplace connecting loan sellers and buyers. The REST/JSON APIs authenticate with an apikey header and protect PII in transit with JWE encryption (RSA-OAEP-256 + A256GCM).'
 image: https://docs.figure.com/img/docusaurus-social-card.jpg
@@ -275,13 +304,13 @@ modified: '2026-07-19'
 name: Figure Technology Solutions
 nav: Providers
 network: true
-overview: 'Figure Technology Solutions publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Encryption API, HELOC application requests API, HELOC Offers API, and 5 more. Tagged areas include Company, Fintech, Lending, HELOC, and Home Equity.
+overview: 'Figure Technology Solutions publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Encryption API, HELOC application requests API, HELOC Offers API, and 5 more. Tagged areas include Company, Fintech, Lending, HELOC, and Home Equity.
 
 
   The Figure Technology Solutions catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Figure Technology Solutions'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 25 more developer resources.'
+  Figure Technology Solutions'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 30 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -298,23 +327,40 @@ rules:
   slug: figure-technology-solutions-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.91
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 52.6
+    contract_quality: 52.8
     developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 43.6
+    operational_transparency: 31.0
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

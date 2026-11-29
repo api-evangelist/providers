@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -400,6 +404,16 @@ common:
   title: ''
   type: ContentSignal
   url: well-known/true-fit-robots.txt
+- group: other
+  href: https://artifacts.apis.io/true-fit/privacy/true-fit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/true-fit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/true-fit/compliance/true-fit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/true-fit-compliance.yml
 created: '2026-08-05'
 description: True Fit Corporation is an AI-powered fit and sizing intelligence platform for apparel and footwear ecommerce. Its Fashion Genome dataset is built on roughly two decades of real purchase-and-return outcomes across 100M+ registered shoppers, 60M unique products and 91K+ brands, and powers size recommendations, fit confidence scores, cross-brand size calibration and shopper fit profiles. True Fit ships as a product-detail-page JavaScript widget, a Shopify app, native iOS/Android/React Native SDKs, a documented Partner REST API and Consumer REST API, a 360 Member View data API, and a Fit Intelligence Layer exposed to AI agents over the Model Context Protocol.
 finops:
@@ -416,18 +430,18 @@ modified: '2026-09-16'
 name: True Fit
 nav: Providers
 network: true
-overview: 'True Fit publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Auth API, Bra Sizes API, and 19 more. Tagged areas include Company, Fit and Sizing, Apparel, Footwear, and Retail.
+overview: 'True Fit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Analytics API, Auth API, Bra Sizes API, and 19 more. Tagged areas include Company, Fit and Sizing, Apparel, Footwear, and Retail.
 
 
   The True Fit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  True Fit''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
+  True Fit''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: True Fit Plans Pricing
   plan_count: 0
   slug: true-fit-plans-pricing
-random_paper: 0
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -443,23 +457,40 @@ rules:
   slug: true-fit-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.0
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 43.7
+    contract_quality: 48.4
     developer_ergonomics: 62.5
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 44.5
+    operational_transparency: 26.2
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,9 +506,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

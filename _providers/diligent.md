@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.godiligent.ai
@@ -236,6 +240,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/diligent/terms/diligent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diligent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diligent/privacy/diligent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diligent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diligent/compliance/diligent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/diligent-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/diligent/eligibility/diligent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diligent-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diligent/ai-preferences/diligent-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diligent-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diligent/data-license/diligent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diligent-data-license.yml
 created: '2026-07-17'
 description: Diligent (Diligent AI, godiligent.ai) builds autonomous AI agents for financial-crime compliance, automating the reasoning-heavy KYC/AML workflows that banks and fintechs run at scale. Its API exposes Customer Due Diligence (CDD) and business/merchant verification, name screening against sanctions and PEP providers with AI-powered alert remediation, ongoing monitoring with alerting, company identification and registry document retrieval, a blocked-company list, and an experimental instant website screening endpoint. The platform is API-first (X-API-KEY auth, production and sandbox environments, idempotency, and signed webhooks) and is used by fintechs and banks including Scalapay, Flywire, Allica Bank, Tamara, Teya, Vivid and Alma. Diligent is SOC 2 Type II certified, ISO 27001 certified, and GDPR compliant. It is backed by Speedinvest, Y Combinator and Shapers, and operates out of London and Berlin.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/diligent.png
@@ -244,14 +278,14 @@ modified: '2026-07-18'
 name: Diligent
 nav: Providers
 network: true
-overview: 'Diligent publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including CDD API, Company API, Instant Screening (experimental) API, and 3 more. Tagged areas include Company, Compliance, RegTech, KYC, and AML.
+overview: 'Diligent publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including CDD API, Company API, Instant Screening (experimental) API, and 3 more. Tagged areas include Company, Compliance, RegTech, KYC, and AML.
 
 
   The Diligent catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Diligent''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 24 more developer resources.'
-random_paper: 8
+  Diligent''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 30 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -267,9 +301,26 @@ rules:
   slug: diligent-rules
 score:
   band: developing
-  composite: 51.3
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.63
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -277,13 +328,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 55.8
+    contract_quality: 56.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 51.3
+    operational_transparency: 14.3
+  previous_composite: 53.6
   provenance:
     conformance: derived
     contracts:
@@ -302,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

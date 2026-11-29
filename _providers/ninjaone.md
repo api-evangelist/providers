@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 6
-  name: Ninjaone Agentic Access
+  name: NinjaOne Agentic Access
   operation_count: 244
   slug: ninjaone-agentic-access
   summary_line: 244 operations · 114 acting · 6 human-in-the-loop
@@ -363,12 +367,42 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/ninjaone-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/ninjaone/terms/ninjaone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ninjaone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ninjaone/privacy/ninjaone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ninjaone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ninjaone/compliance/ninjaone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ninjaone-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ninjaone/eligibility/ninjaone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ninjaone-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ninjaone/ai-preferences/ninjaone-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ninjaone-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ninjaone/data-license/ninjaone-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ninjaone-data-license.yml
 created: '2026-07-17'
 description: NinjaOne is a unified IT operations and endpoint management platform for enterprise IT teams and managed service providers (MSPs), combining remote monitoring and management (RMM), endpoint management, patch management, remote access, backup, mobile device management, IT asset management, vulnerability management, endpoint security, IT documentation, and ticketing in a single cloud-native platform. Founded in 2013 as NinjaRMM, the company manages over five million endpoints across 30,000+ customers. The NinjaOne Public API 2.0 is an OAuth 2.0-secured REST API (client-credentials, authorization-code and refresh-token grants) that exposes organizations, devices, groups, queries, management actions, ticketing, users, locations, backup, custom fields, knowledge base, documents, checklists, vulnerability management, and webhooks for building integrations on top of the platform.
 finops:
 - has_sources: true
   method: derived
-  name: Ninjaone Finops
+  name: NinjaOne Finops
   primary_unit: device/endpoint
   service_category: ''
   slug: ninjaone-finops
@@ -379,21 +413,21 @@ modified: '2026-07-20'
 name: NinjaOne
 nav: Providers
 network: true
-overview: 'NinjaOne publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Tags API, Backup API, Checklist Templates API, and 19 more. Tagged areas include Company, Developer Tools, IT Management, RMM, and Endpoint Management.
+overview: 'NinjaOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Asset Tags API, Backup API, Checklist Templates API, and 19 more. Tagged areas include Company, Developer Tools, IT Management, RMM, and Endpoint Management.
 
 
   The NinjaOne catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  NinjaOne''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, and 23 more developer resources.'
+  NinjaOne''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, and 29 more developer resources.'
 plans:
-- name: Ninjaone Plans Pricing
+- name: NinjaOne Plans Pricing
   plan_count: 1
   slug: ninjaone-plans-pricing
-- name: Ninjaone Price Estimates
+- name: NinjaOne Price Estimates
   plan_count: 0
   slug: ninjaone-price-estimates
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -408,15 +442,32 @@ rules:
     warn: 11
   slug: ninjaone-rules
 scopes:
-- name: Ninjaone Scopes
+- name: NinjaOne Scopes
   scope_count: 4
   slug: ninjaone-scopes
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 57.4
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.84
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -424,13 +475,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 49.7
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 57.4
+    operational_transparency: 35.7
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -447,8 +498,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -456,19 +507,19 @@ score:
 screenshot: https://apis.io/screenshots/ninjaone/ninjaone-2026-08-07T185326.png
 security:
 - kind: authentication
-  name: Ninjaone Authentication
+  name: NinjaOne Authentication
   slug: ninjaone-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Ninjaone Domain Security
+  name: NinjaOne Domain Security
   slug: ninjaone-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ninjaone Vulnerability Disclosure
+  name: NinjaOne Vulnerability Disclosure
   slug: ninjaone-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ninjaone Trust Center
+  name: NinjaOne Trust Center
   slug: ninjaone-trust-center
   summary_line: HIPAA, FedRAMP, GDPR
 skill_count: 3

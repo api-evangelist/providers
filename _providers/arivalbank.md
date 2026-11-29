@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Arivalbank provides digital banking services; API details are not publicly documented.
@@ -93,6 +97,26 @@ common:
   title: ''
   type: Website
   url: https://arival.com
+- group: commercial
+  href: https://artifacts.apis.io/arivalbank/terms/arivalbank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arivalbank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arivalbank/privacy/arivalbank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arivalbank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arivalbank/eligibility/arivalbank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arivalbank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arivalbank/data-license/arivalbank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arivalbank-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -121,27 +145,38 @@ network: true
 overview: 'Arivalbank is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Banking, Digital Banking, Global Payments, and Stablecoins.
 
 
-  Arivalbank''s developer surface includes pricing, documentation, and 9 more developer resources.'
-random_paper: 19
+  Arivalbank''s developer surface includes pricing, documentation, and 13 more developer resources.'
+random_paper: 11
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 20.4
+      score: 11.0
+      weight: 0.15
+    base: 17.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.06
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 9.5
     discoverability: 66.7
-    operational_transparency: 5.3
-  previous_composite: 14.8
+    operational_transparency: 9.5
+  previous_composite: 16.1
   provenance:
     mcp: first-party
   regulatory:
@@ -149,10 +184,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 7.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

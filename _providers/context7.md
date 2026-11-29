@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 21
   human_in_the_loop: 0
   name: Context7 Agentic Access
-  operation_count: 11
+  operation_count: 29
   slug: context7-agentic-access
-  summary_line: 11 operations · 8 acting
+  summary_line: 29 operations · 21 acting
 api_count: 1
 apis:
 - description: The Context7 MCP Server implements the Model Context Protocol so AI coding assistants such as Cursor, Claude, and Windsurf can call Context7 tools directly from a developer's editor. It exposes resolv
@@ -207,7 +212,7 @@ modified: '2026-10-06'
 name: Context7
 nav: Providers
 network: true
-overview: 'Context7 publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add API, Context API, Libs API, and 4 more. Tagged areas include Artificial Intelligence, Context, Documentation, LLM, and MCP.
+overview: 'Context7 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Add API, Context API, Libs API, and 4 more. Tagged areas include Artificial Intelligence, Context, Documentation, LLM, and MCP.
 
 
   The Context7 catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -218,7 +223,7 @@ plans:
 - name: Context7 Plans Pricing
   plan_count: 3
   slug: context7-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Context7 Rate Limits
@@ -238,7 +243,29 @@ rules:
   slug: context7-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: base
+      contribution: 2.97
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.77
   coverage:
     artifact_dirs: 18
     catalog_earned: 42.5
@@ -246,24 +273,24 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.4
+    contract_quality: 45.3
     developer_ergonomics: 23.8
     discoverability: 66.7
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 32.3
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 81.8
+      marker_coverage: 0.0
       total: 11
     mcp: first-party
   regulatory:
@@ -272,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

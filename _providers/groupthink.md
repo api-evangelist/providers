@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Groupthink's hosted, remote Model Context Protocol (MCP) server and API, served from api.groupthink.com. Authenticated with a Bearer API token minted in the app, it lets an AI assistant join live meet
@@ -130,6 +134,26 @@ common:
   title: ''
   type: Download
   url: https://groupthink.com/download/
+- group: commercial
+  href: https://artifacts.apis.io/groupthink/terms/groupthink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groupthink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/groupthink/privacy/groupthink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/groupthink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/groupthink/eligibility/groupthink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/groupthink-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/groupthink/ai-preferences/groupthink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/groupthink-ai-preferences.yml
 created: '2026-07-17'
 description: Groupthink is a note-taker and professional-relationship memory built by Firstparty Labs, Inc. It sends a notetaker bot into Zoom, Google Meet, and Microsoft Teams meetings, transcribes and summarizes them, then organizes what it captures around the people involved rather than around the meetings — building a living relationship record with pre-meeting briefs, structured decisions and action items, and a daily intelligence brief of who needs attention. Groupthink exposes a hosted, remote Model Context Protocol (MCP) server at api.groupthink.com so Claude, Cursor, and other MCP-compatible AI assistants can join live meetings, read transcripts, speak and chat in the call, and query relationship intelligence using Bearer-token API tokens.
 image: https://groupthink.com/apple-touch-icon.png
@@ -145,13 +169,24 @@ network: true
 overview: 'Groupthink is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Meetings, Transcription, and Note Taking.
 
 
-  Groupthink''s developer surface includes documentation, authentication, changelog, pricing, signup flow, engineering blog, support, and 12 more developer resources.'
-random_paper: 19
+  Groupthink''s developer surface includes documentation, authentication, changelog, pricing, signup flow, engineering blog, support, and 16 more developer resources.'
+random_paper: 7
 score:
   band: thin
-  composite: 29.0
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 29.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.41
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -159,13 +194,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 39.9
-    discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 29.0
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 29.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -175,9 +210,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

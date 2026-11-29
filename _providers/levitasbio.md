@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -80,6 +84,26 @@ common:
   title: ''
   type: Packages
   url: packages/levitasbio-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/levitasbio/terms/levitasbio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/levitasbio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/levitasbio/privacy/levitasbio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/levitasbio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/levitasbio/eligibility/levitasbio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/levitasbio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/levitasbio/data-license/levitasbio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/levitasbio-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: LevitasBio is a benchtop cell-separation instrument maker whose only software, LeviMetrics, ships on the LeviCell EOS itself; the whole levitasbio.com WordPress site has no developer, API, docs or portal page in its sitemap, api./developer./docs.levitasbio.com do not resolve, and every contract probe (openapi.json, llms.txt, graphql, MCP, agent card, /.well-known/*) returned 404 on the only host that exists.
@@ -110,17 +134,28 @@ network: true
 overview: 'LevitasBio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Laboratory Instruments, and Cell Separation.
 
 
-  LevitasBio''s developer surface includes engineering blog, support, and 7 more developer resources.'
+  LevitasBio''s developer surface includes engineering blog, support, and 11 more developer resources.'
 plans:
-- name: Levitasbio Plans Pricing
+- name: LevitasBio Plans Pricing
   plan_count: 0
   slug: levitasbio-plans-pricing
-random_paper: 18
+random_paper: 8
 score:
   band: emerging
-  composite: 11.0
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.05
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,21 +163,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.0
+  previous_composite: 12.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,7 +187,7 @@ score:
 screenshot: https://apis.io/screenshots/levitasbio/levitasbio-2026-09-02T150247.png
 security:
 - kind: domain-security
-  name: Levitasbio Domain Security
+  name: LevitasBio Domain Security
   slug: levitasbio-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: levitasbio

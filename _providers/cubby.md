@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-11-06'
+  score: 50.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Cubby Operator API is a JSON HTTP API — explicitly not RESTful — oriented around actions performed on system entities rather than transfer of state. Roughly 70 POST endpoints cover access codes, l
@@ -198,6 +202,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cubby-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/cubby/terms/cubby-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cubby-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cubby/privacy/cubby-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cubby-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cubby/eligibility/cubby-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cubby-eligibility.yml
 created: '2026-08-11'
 description: Cubby is a New York City based software company building an AI-native facility management platform for self-storage operators, replacing legacy FMS systems with facility operations, tenant management, revenue management, e-commerce storefronts, embedded payment processing and AI-driven tenant communications. Cubby publishes a public developer documentation site covering a JSON HTTP Operator API of roughly 70 action-oriented endpoints across facilities, units, leases, customers, leads, payments, coverage, auctions and reporting, a BigQuery analytics data warehouse, Make.com outbound webhooks, embeddable Lit storefront web components, and an OAuth-protected Model Context Protocol server. The company was founded in 2022 by Matt Engfer and Adam Fleming and raised a $63M Series A led by Growth Equity at Goldman Sachs Alternatives in January 2026.
 finops:
@@ -224,12 +243,12 @@ overview: 'Cubby is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Cubby catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cubby''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 23 more developer resources.'
+  Cubby''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 26 more developer resources.'
 plans:
 - name: Cubby Plans Pricing
   plan_count: 0
   slug: cubby-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Cubby Rate Limits
@@ -241,9 +260,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.7
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 19.5
+      score: 24.2
+      weight: 0.15
+    base: 40.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.12
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -251,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 45.3
     developer_ergonomics: 45.2
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 40.7
+    operational_transparency: 33.3
+  previous_composite: 41.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -266,9 +296,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live, first-party Model Context Protocol server exposing a Beacons creator's own data to an agent. Discovered through the RFC 9728 Protected Resource Metadata document Beacons serves at https://beac
@@ -146,6 +150,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/beaconsai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/beaconsai/terms/beaconsai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beaconsai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beaconsai/privacy/beaconsai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beaconsai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beaconsai/eligibility/beaconsai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beaconsai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beaconsai/ai-preferences/beaconsai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beaconsai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beaconsai/data-license/beaconsai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beaconsai-data-license.yml
 created: '2026-07-17'
 description: Beacons.ai is an all-in-one creator business platform for creators, talent managers, and brands. It combines link-in-bio pages, creator websites, media kits, digital storefronts, email marketing, affiliate monetization, analytics, and creator-brand collaboration tools into one integrated product. Beacons helps creators build an owned web presence, grow and own their audience, monetize through products, affiliate links, and sponsorships, and manage creator-business workflows from a single place, with dedicated tooling for talent managers and brands running creator partnerships. Beacons.ai was surfaced as a portfolio company of a16z and profiled in the API Evangelist network. Beacons publishes no developer portal, no API reference and no OpenAPI, but it does operate a live, OAuth-protected Model Context Protocol server for creator data at https://beacons.ai/api/v001/creator/mcp, discoverable only through the RFC 8414 and RFC 9728 documents it serves at /.well-known/ — an agent
   surface that exists without any human-facing documentation.
@@ -159,29 +188,40 @@ modified: '2026-08-13'
 name: Beacons.ai
 nav: Providers
 network: true
-overview: 'Beacons.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Creator Economy, Link in Bio, Creator Website Builder, and Creator Storefront.
+overview: 'Beacons.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Creator Economy, Link-in-bio, Creator Website Builder, and Creator Storefront.
 
 
-  Beacons.ai''s developer surface includes pricing, support, engineering blog, signup flow, changelog, and 18 more developer resources.'
+  Beacons.ai''s developer surface includes pricing, support, engineering blog, signup flow, changelog, and 23 more developer resources.'
 plans:
-- name: Beaconsai Plans Pricing
+- name: Beacons.ai Plans Pricing
   plan_count: 4
   slug: beaconsai-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Beaconsai Rate Limits
+  name: Beacons.ai Rate Limits
   slug: beaconsai-rate-limits
 scopes:
-- name: Beaconsai Scopes
+- name: Beacons.ai Scopes
   scope_count: 1
   slug: beaconsai-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 36.1
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 33.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.13
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -189,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 36.1
+    operational_transparency: 33.3
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -204,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -215,18 +255,18 @@ score:
 screenshot: https://apis.io/screenshots/beaconsai/beaconsai-2026-07-25T202526.png
 security:
 - kind: authentication
-  name: Beaconsai Authentication
+  name: Beacons.ai Authentication
   slug: beaconsai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Beaconsai Domain Security
+  name: Beacons.ai Domain Security
   slug: beaconsai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: beaconsai
 tags:
 - Company
 - Creator Economy
-- Link in Bio
+- Link-in-bio
 - Creator Website Builder
 - Creator Storefront
 - Media Kit

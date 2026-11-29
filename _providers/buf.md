@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The Buf Schema Registry (BSR) is a centralized repository for managing, distributing, and documenting Protobuf schemas. It provides dependency management, generated SDKs in multiple languages, remote '
@@ -291,6 +295,26 @@ common:
   title: ''
   type: Security
   url: security/buf-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/buf/terms/buf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buf/privacy/buf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buf/eligibility/buf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buf-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/buf/data-license/buf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buf-data-license.yml
 created: '2026-03-25'
 description: 'Buf Technologies builds the modern toolchain for Protocol Buffers and gRPC: the buf CLI, the Buf Schema Registry (BSR), Protovalidate, Protobuf-ES and Protobuf-Py, and the Connect protocol, which is now a CNCF project. It replaces protoc-based workflows with linting, breaking-change detection, code generation, remote plugins, policy checks and centralized schema distribution. Buf''s own public API is published as Protobuf rather than OpenAPI — 33 services and 85 RPCs served over Connect, gRPC and gRPC-Web at the root of buf.build, Apache-2.0 licensed at github.com/bufbuild/registry-proto — and the same surface is exposed to agents as a remote MCP server at https://buf.build/mcp. Used by enterprises including EA, Intel, IBM, OpenAI and Okta. Bufstream, Buf''s Kafka-compatible streaming platform, was acquired by CoreWeave in May 2026 and is no longer a Buf product.'
 features:
@@ -359,7 +383,7 @@ overview: 'Buf is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
   The Buf catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Buf''s developer surface includes documentation, engineering blog, pricing, signup flow, API reference, getting-started guide, support, and 44 more developer resources.'
+  Buf''s developer surface includes documentation, engineering blog, pricing, signup flow, API reference, getting-started guide, support, and 48 more developer resources.'
 plans:
 - name: Buf Plans Pricing
   plan_count: 4
@@ -376,9 +400,25 @@ scopes:
   summary_line: 1 scope · authorization_code
 score:
   band: strong
-  composite: 65.3
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -3.93
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 64.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.89
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 59.0
     catalog_earned_first_party: 24.0
     catalog_gap: 56.0
@@ -386,16 +426,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 85.7
     discoverability: 66.7
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 65.3
+  previous_composite: 64.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -406,8 +446,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

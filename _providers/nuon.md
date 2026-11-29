@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 350
-  human_in_the_loop: 16
+- acting_count: 180
+  human_in_the_loop: 8
   name: Nuon Agentic Access
-  operation_count: 826
+  operation_count: 426
   slug: nuon-agentic-access
-  summary_line: 826 operations · 350 acting · 16 human-in-the-loop
+  summary_line: 426 operations · 180 acting · 8 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.nuon.co
@@ -83,6 +87,7 @@ apis:
   slug: nuon-components-api
 - baseURL: https://api.nuon.co
   baseurl_source: declared
+  conformant_ops: 1
   description: general
   name: Nuon General API
   slug: nuon-general-api
@@ -383,6 +388,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/nuon/terms/nuon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nuon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nuon/privacy/nuon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nuon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nuon/eligibility/nuon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nuon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nuon/ai-preferences/nuon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nuon-ai-preferences.yml
 created: '2026-07-17'
 description: 'Nuon is a Bring Your Own Cloud (BYOC) continuous-delivery platform for software vendors. It lets vendors package existing applications — Terraform, Pulumi, Helm charts, Kubernetes manifests, and container images — and deploy them into their customers'' own AWS, Azure, or GCP accounts while keeping a SaaS-like experience. Nuon runs a Control Plane plus egress-only Runners installed in each customer account (no cross-account IAM), and adds day-2 operations: least-privilege operation roles, drift detection, approval workflows, OPA-based policies, runbooks, secrets, actions, and org-scoped CloudEvents webhooks. The platform exposes a REST control-plane API (OpenAPI v2 + v3), a first-party CLI and TUIs, Go/Python/Elixir SDKs, and Terraform providers. Nuon''s core is open source under github.com/nuonco.'
 finops:
@@ -399,18 +424,18 @@ modified: '2026-10-06'
 name: Nuon
 nav: Providers
 network: true
-overview: 'Nuon publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Actions API, Actions/runner API, and 15 more. Tagged areas include Company, BYOC, Deployment, Continuous Delivery, and DevOps.
+overview: 'Nuon publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Actions API, Actions/runner API, and 15 more. Tagged areas include Company, BYOC, Deployment, Continuous Delivery, and DevOps.
 
 
   The Nuon catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nuon''s developer surface includes authentication, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 33 more developer resources.'
+  Nuon''s developer surface includes authentication, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 37 more developer resources.'
 plans:
 - name: Nuon Plans Pricing
   plan_count: 2
   slug: nuon-plans-pricing
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -426,23 +451,40 @@ rules:
   slug: nuon-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 61.1
+    contract_quality: 66.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 61.8
+    operational_transparency: 38.1
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -458,13 +500,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/nuon/nuon-2026-08-07T185744.png
 security:
 - kind: authentication

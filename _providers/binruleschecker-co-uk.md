@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Binruleschecker Co Uk Agentic Access
+  name: Bin Rules Checker Agentic Access
   operation_count: 8
   slug: binruleschecker-co-uk-agentic-access
   summary_line: 8 operations · 7 acting
@@ -59,6 +31,7 @@ apis:
   slug: binruleschecker-co-uk-guide-api
 - baseURL: https://binruleschecker.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Bin Rules Checker — 1 operation(s) for mcp.
   name: Bin Rules Checker MCP API
   slug: binruleschecker-co-uk-mcp-api
@@ -163,6 +136,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://binruleschecker.co.uk/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/binruleschecker-co-uk/terms/binruleschecker-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/binruleschecker-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/binruleschecker-co-uk/privacy/binruleschecker-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/binruleschecker-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/binruleschecker-co-uk/eligibility/binruleschecker-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/binruleschecker-co-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/binruleschecker-co-uk/ai-preferences/binruleschecker-co-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/binruleschecker-co-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/binruleschecker-co-uk/data-license/binruleschecker-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/binruleschecker-co-uk-data-license.yml
 created: '2026-11-02'
 description: Bin Rules Checker provides a UK-focused service that tells users what materials can be placed in recycling bins across different regions. The site offers searchable guidance on wood, plastics, metals and other waste types, with up‑to‑date rules, dates and local variations to help households recycle correctly.
 image: https://binruleschecker.co.uk/og.png
@@ -171,18 +169,18 @@ mcp_servers:
 - description: Remote MCP server at binruleschecker.co.uk.
   name: Bin Rules Checker MCP Server
   slug: binruleschecker-co-uk-mcp-yml
-modified: '2026-11-02'
+modified: '2026-11-09'
 name: Bin Rules Checker
 nav: Providers
 network: true
-overview: 'Bin Rules Checker publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API, Guide API, and MCP API. Tagged areas include Company, Recycling, Waste, United Kingdom, and Environment.
+overview: 'Bin Rules Checker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Enquiry API, Guide API, and MCP API. Tagged areas include Company, Recycling, Waste, United Kingdom, and Environment.
 
 
   The Bin Rules Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bin Rules Checker''s developer surface includes authentication, API reference, support, and 18 more developer resources.'
-random_paper: 5
+  Bin Rules Checker''s developer surface includes authentication, API reference, support, and 23 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -196,64 +194,17 @@ rules:
     info: 5
     warn: 1
   slug: binruleschecker-co-uk-rules
-score:
-  band: thin
-  composite: 29.8
-  coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 19.6
-    discoverability: 65.0
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-kingdom
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - europe
-    - united-kingdom-ireland
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Binruleschecker Co Uk Authentication
+  name: Bin Rules Checker Authentication
   slug: binruleschecker-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Binruleschecker Co Uk Domain Security
+  name: Bin Rules Checker Domain Security
   slug: binruleschecker-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Binruleschecker Co Uk Vulnerability Disclosure
+  name: Bin Rules Checker Vulnerability Disclosure
   slug: binruleschecker-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

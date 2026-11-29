@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bureau Of Industry And Security Agentic Access
+  name: Bureau of Industry and Security Agentic Access
   operation_count: 2
   slug: bureau-of-industry-and-security-agentic-access
   summary_line: 2 operations
@@ -218,12 +222,17 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/bureau-of-industry-and-security-sandbox.yml
+- group: other
+  href: https://artifacts.apis.io/bureau-of-industry-and-security/privacy/bureau-of-industry-and-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bureau-of-industry-and-security-privacy-policy.yml
 created: '2024-11-25'
 description: The Bureau of Industry and Security (BIS), a division of the U.S. Department of Commerce, advances U.S. national security, foreign policy, and economic objectives by administering an effective export control and treaty compliance system. BIS maintains the Commerce Control List (CCL), administers the Consolidated Screening List (CSL), and operates the SNAP-R licensing system.
 finops:
 - has_sources: true
   method: derived
-  name: Bureau Of Industry And Security Finops
+  name: Bureau of Industry and Security Finops
   primary_unit: ''
   service_category: ''
   slug: bureau-of-industry-and-security-finops
@@ -234,21 +243,21 @@ modified: '2026-09-05'
 name: Bureau of Industry and Security
 nav: Providers
 network: true
-overview: 'Bureau of Industry and Security publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, and 2 more. Tagged areas include Compliance, Export Control, Federal Government, Industries, and National Security.
+overview: 'Bureau of Industry and Security publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Search API, and 2 more. Tagged areas include Compliance, Export Control, Federal Government, Industries, and National Security.
 
 
   The Bureau of Industry and Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bureau of Industry and Security''s developer surface includes authentication, signup flow, support, engineering blog, developer console, changelog, sandbox, and 25 more developer resources.'
+  Bureau of Industry and Security''s developer surface includes authentication, signup flow, support, engineering blog, developer console, changelog, sandbox, and 26 more developer resources.'
 plans:
-- name: Bureau Of Industry And Security Plans Pricing
+- name: Bureau of Industry and Security Plans Pricing
   plan_count: 1
   slug: bureau-of-industry-and-security-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Bureau Of Industry And Security Rate Limits
+  name: Bureau of Industry and Security Rate Limits
   slug: bureau-of-industry-and-security-rate-limits
 rules:
 - authorship: generated
@@ -265,9 +274,20 @@ rules:
   slug: bureau-of-industry-and-security-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 47.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.23
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
@@ -275,18 +295,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 51.4
+    contract_quality: 56.0
     developer_ergonomics: 54.2
     discoverability: 75.0
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.1
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -302,9 +322,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -313,11 +333,11 @@ score:
 screenshot: https://apis.io/screenshots/bureau-of-industry-and-security/bureau-of-industry-and-security-2026-06-20T173808.png
 security:
 - kind: authentication
-  name: Bureau Of Industry And Security Authentication
+  name: Bureau of Industry and Security Authentication
   slug: bureau-of-industry-and-security-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Bureau Of Industry And Security Domain Security
+  name: Bureau of Industry and Security Domain Security
   slug: bureau-of-industry-and-security-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

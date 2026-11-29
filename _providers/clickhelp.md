@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -126,6 +130,31 @@ common:
   title: ''
   type: Support
   url: https://clickhelp.com/support/
+- group: commercial
+  href: https://artifacts.apis.io/clickhelp/terms/clickhelp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickhelp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickhelp/privacy/clickhelp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickhelp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickhelp/eligibility/clickhelp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickhelp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clickhelp/ai-preferences/clickhelp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clickhelp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickhelp/data-license/clickhelp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickhelp-data-license.yml
 created: '2026-10-20'
 description: ClickHelp provides an AI‑powered documentation platform for technical writers and teams, offering cloud‑based authoring, single‑sourcing, white‑label branding, and a robust API for integrating documentation into applications. The service includes features such as full‑text search, translation management, analytics, and customizable workflows, targeting enterprises seeking to streamline their documentation processes.
 image: https://clickhelp.com/wp-content/uploads/2025/07/OG-MainPage-1.webp
@@ -137,37 +166,48 @@ network: true
 overview: 'ClickHelp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Documentation, Artificial Intelligence, Software-as-a-Service, and Technical Writing.
 
 
-  ClickHelp''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 12 more developer resources.'
+  ClickHelp''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Clickhelp Plans Pricing
+- name: ClickHelp Plans Pricing
   plan_count: 3
   slug: clickhelp-plans-pricing
 random_paper: 7
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 32.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.99
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
+    developer_ergonomics: 47.6
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.0
+  previous_composite: 33.0
   provenance:
     mcp: unknown
   regulatory:
@@ -175,10 +215,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -186,15 +226,15 @@ score:
 screenshot: https://apis.io/screenshots/clickhelp/clickhelp-2026-11-03T124414.png
 security:
 - kind: authentication
-  name: Clickhelp Authentication
+  name: ClickHelp Authentication
   slug: clickhelp-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Clickhelp Domain Security
+  name: ClickHelp Domain Security
   slug: clickhelp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Clickhelp Trust Center
+  name: ClickHelp Trust Center
   slug: clickhelp-trust-center
   summary_line: SOC 2, GDPR
 slug: clickhelp

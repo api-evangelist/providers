@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -32,129 +35,130 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 api_count: 29
 apis:
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/booking/v2
+  baseurl_source: contract
   description: Booking Api Service
   name: DSV Booking API
   slug: dsv-booking-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/bookings/v2
+  baseurl_source: contract
   description: The Bookings API from DSV — 8 operation(s) for bookings.
   name: DSV Bookings API
   slug: dsv-bookings-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/connect-demo/booking/v1
+  baseurl_source: contract
   description: The BookingWebService API from DSV — 1 operation(s) for bookingwebservice.
   name: DSV Booking Web Service API
   slug: dsv-bookingwebservice-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/neom/v2
+  baseurl_source: contract
   description: The BPO Inbound API from DSV — 3 operation(s) for bpo inbound.
   name: DSV BPO Inbound API
   slug: dsv-bpo-inbound-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/csai-demo/v2
+  baseurl_source: contract
   description: The Declarations API from DSV — 2 operation(s) for declarations.
   name: DSV Declarations API
   slug: dsv-declarations-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/cl-demo/delivery/v1
+  baseurl_source: contract
   description: The Delivery API from DSV — 1 operation(s) for delivery.
   name: DSV Delivery API
   slug: dsv-delivery-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/booking/v2
+  baseurl_source: contract
   description: The Draft API from DSV — 4 operation(s) for draft.
   name: DSV Draft API
   slug: dsv-draft-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/events/v2
+  baseurl_source: contract
   description: The Events API from DSV — 2 operation(s) for events.
   name: DSV Events API
   slug: dsv-events-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/cl-demo/inbound/v1
+  baseurl_source: contract
   description: The Inbound API from DSV — 1 operation(s) for inbound.
   name: DSV Inbound API
   slug: dsv-inbound-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/cl-demo/inventory/v1
+  baseurl_source: contract
   description: The Inventory API from DSV — 2 operation(s) for inventory.
   name: DSV Inventory API
   slug: dsv-inventory-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/invoice/v1
+  baseurl_source: contract
   description: The Invoices API from DSV — 5 operation(s) for invoices.
   name: DSV Invoices API
   slug: dsv-invoices-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/printing/v1
+  baseurl_source: contract
   description: Printing API
   name: DSV Label API
   slug: dsv-label-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/loadplans/v2
+  baseurl_source: contract
   description: The LoadPlans API from DSV — 7 operation(s) for loadplans.
   name: DSV Load Plans API
   slug: dsv-loadplans-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/v2
+  baseurl_source: contract
   description: The Orders API from DSV — 6 operation(s) for orders.
   name: DSV Orders API
   slug: dsv-orders-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/v2
+  baseurl_source: contract
   description: The OrdersAsync API from DSV — 1 operation(s) for ordersasync.
   name: DSV Orders Async API
   slug: dsv-ordersasync-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/qs-demo/quote/v1
+  baseurl_source: contract
   description: The Public API from DSV — 5 operation(s) for public.
   name: DSV Public API
   slug: dsv-public-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/xp/comparator/v2
+  baseurl_source: contract
   description: The Quote API from DSV — 1 operation(s) for quote.
   name: DSV Quote API
   slug: dsv-quote-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/xp/tracking/v2
+  baseurl_source: contract
   description: The Shipment API from DSV — 1 operation(s) for shipment.
   name: DSV Shipment API
   slug: dsv-shipment-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/tracking/v2
+  baseurl_source: contract
   description: The Shipment details API from DSV — 4 operation(s) for shipment details.
   name: DSV Shipment details API
   slug: dsv-shipment-details-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/download/v1
+  baseurl_source: contract
   description: The Shipment document API from DSV — 1 operation(s) for shipment document.
   name: DSV Shipment document API
   slug: dsv-shipment-document-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/download/v1
+  baseurl_source: contract
   description: The Shipment documents API from DSV — 3 operation(s) for shipment documents.
   name: DSV Shipment documents API
   slug: dsv-shipment-documents-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/tracking/v2
+  baseurl_source: contract
   description: The Shipment list API from DSV — 1 operation(s) for shipment list.
   name: DSV Shipment list API
   slug: dsv-shipment-list-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/shipments/v2
+  baseurl_source: contract
   description: The Shipments API from DSV — 1 operation(s) for shipments.
   name: DSV Shipments API
   slug: dsv-shipments-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/webhook/v1
+  baseurl_source: contract
   description: The Status API from DSV — 2 operation(s) for status.
   name: DSV Status API
   slug: dsv-status-api
@@ -163,38 +167,38 @@ apis:
   description: The Token API from DSV — 1 operation(s) for token.
   name: DSV Token API
   slug: dsv-token-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/xp/tracking/v2
+  baseurl_source: contract
   description: The Tracking API from DSV — 3 operation(s) for tracking.
   name: DSV Tracking API
   slug: dsv-tracking-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/connect-demo/tracking/v1
+  baseurl_source: contract
   description: The TrackingWebServiceV3 API from DSV — 1 operation(s) for trackingwebservicev3.
   name: DSV Tracking Web Service V3 API
   slug: dsv-trackingwebservicev3-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/upload/v1
+  baseurl_source: contract
   description: The Upload attachment using Booking ID API from DSV — 1 operation(s) for upload attachment using booking id.
   name: DSV Upload attachment using Booking ID API
   slug: dsv-upload-attachment-using-booking-id-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/upload/v1
+  baseurl_source: contract
   description: The Upload attachment using Shipment Id API from DSV — 1 operation(s) for upload attachment using shipment id.
   name: DSV Upload attachment using Shipment Id API
   slug: dsv-upload-attachment-using-shipment-id-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/my-demo/webhook/v1
+  baseurl_source: contract
   description: The Webhook API from DSV — 3 operation(s) for webhook.
   name: DSV Webhook API
   slug: dsv-webhook-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/om/edocs/v2
+  baseurl_source: contract
   description: The EDocs API from DSV — 5 operation(s) for edocs.
   name: DSV E Docs API
   slug: dsv-edocs-api
-- baseURL: https://api.dsv.com/my-demo/oauth/v1
-  baseurl_source: declared
+- baseURL: https://api.dsv.com/cl-demo/productdata/v1
+  baseurl_source: contract
   description: The Product Data API from DSV — 1 operation(s) for product data.
   name: DSV Product Data API
   slug: dsv-product-data-api
@@ -369,6 +373,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/dsv
+- group: commercial
+  href: https://artifacts.apis.io/dsv/terms/dsv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dsv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dsv/privacy/dsv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dsv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dsv/eligibility/dsv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dsv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dsv/ai-preferences/dsv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dsv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dsv/data-license/dsv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dsv-data-license.yml
 created: '2026-07-30'
 description: 'DSV A/S is a Danish transport and logistics group headquartered in Hedehusene, Denmark, and one of the world''s largest freight forwarders — roughly 150,000 employees across more than 90 countries after its 2025 acquisition of Schenker from Deutsche Bahn. It sells air, sea, road, rail and parcel forwarding plus contract logistics and customs brokerage, sitting in the intermediation layer between shippers and the carriers, terminals and customs authorities it books capacity with. Its API posture is a real, publicly browsable Azure API Management developer portal at developer.dsv.com carrying 29 downloadable OpenAPI 3.0.1 contracts for booking, tracking, quoting, labels, documents, invoicing, customs, warehousing and webhooks — but every published product is a DEMO/test environment, production access is gated behind myDSV customer credentials and an ''apply to go live'' step, and for a large part of DSV''s customer base the real integration path is still EDIFACT D10B, ANSI X12
   and DSV XML message packages moved over AS2, SFTP or HTTPS. The REST surface is entirely DSV-proprietary: no DCSA, IATA ONE Record, Cargo-XML or GS1 EPCIS conformance is claimed anywhere.'
@@ -377,13 +406,13 @@ modified: '2026-07-30'
 name: DSV
 nav: Providers
 network: true
-overview: 'DSV publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, Bookings API, Booking Web Service API, and 29 more. Tagged areas include Logistics, Supply Chain, Denmark, Freight Forwarding, and Air Cargo.
+overview: 'DSV publishes 29 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Booking API, Bookings API, Booking Web Service API, and 29 more. Tagged areas include Logistics, Supply Chain, Denmark, Freight Forwarding, and Air Cargo.
 
 
   The DSV catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DSV''s developer surface includes developer portal, documentation, API reference, signup flow, authentication, changelog, FAQ, and 13 more developer resources.'
+  DSV''s developer surface includes developer portal, documentation, API reference, signup flow, authentication, changelog, FAQ, and 18 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -400,9 +429,26 @@ rules:
   slug: dsv-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.2
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -410,12 +456,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 34.0
     contract_governance: 13.6
     contract_quality: 47.3
     developer_ergonomics: 47.6
     discoverability: 67.9
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -424,7 +470,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 40.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.2
   provenance:
     contracts:
       callable: 100.0
@@ -437,8 +489,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

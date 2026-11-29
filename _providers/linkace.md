@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Linkace Agentic Access
-  operation_count: 38
+  name: LinkAce Agentic Access
+  operation_count: 43
   slug: linkace-agentic-access
-  summary_line: 38 operations · 21 acting
+  summary_line: 43 operations · 21 acting
 api_count: 1
 apis:
 - description: LinkAce offers a REST API for all features, enabling programmatic access to bookmarks, tags, lists, and user management.
@@ -54,41 +58,183 @@ apis:
   baseurl_source: declared
   description: The Bulk API from LinkAce — 4 operation(s) for bulk.
   name: LinkAce Bulk API
+  phrasing_intents:
+  - id: post-api-v2-bulk-links
+    intent: Store links in bulk
+    question: Can I save many links at once in LinkAce?
+  - id: patch-api-v2-bulk-links
+    intent: Edit many links in one request
+    question: Can I change the tags on a batch of links at once?
+  - id: post-api-v2-bulk-lists
+    intent: Store many lists in one request
+    question: How do I create several new bookmark lists in one request?
+  - id: patch-api-v2-bulk-lists
+    intent: Edit many lists in one request
+    question: Can I change the visibility of several lists at once?
+  - id: post-api-v2-bulk-tags
+    intent: Store many tags in one request
+    question: How do I create a batch of new tags?
+  - id: patchApiV2BulkTags
+    intent: Edit many tags in one request
+    question: Can I change the visibility of several tags at once?
+  - id: post-api-v2-bulk-deletion
+    intent: Bulk delete links, lists or tags
+    question: How do I delete many bookmarks in one request?
+  phrasing_ops: 7
   slug: linkace-bulk-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The General API from LinkAce — 1 operation(s) for general.
   name: LinkAce General API
+  phrasing_intents:
+  - id: get-api-version
+    intent: Get the LinkAce API version
+    question: Which API version does LinkAce support?
+  phrasing_ops: 1
   slug: linkace-general-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The Links API from LinkAce — 4 operation(s) for links.
   name: LinkAce Links API
+  phrasing_intents:
+  - id: get-api-v2-links
+    intent: List all saved links
+    question: What links have I saved in LinkAce?
+  - id: post-api-v2-links
+    intent: Save a new link
+    question: How do I add a bookmarked URL to LinkAce?
+  - id: get-api-v2-links-link_id
+    intent: Get one link's details
+    question: Which lists and tags is a particular link in?
+  - id: patch-api-v2-links-link_id
+    intent: Update a saved link
+    question: How do I change the title or description of a saved link?
+  - id: delete-api-v2-links-link_id
+    intent: Delete a saved link
+    question: How do I remove a bookmarked link?
+  - id: get-api-v2-search-links
+    intent: Search saved links
+    question: How do I find a link by its title or description?
+  - id: get-api-v2-links-link_id-notes
+    intent: List notes on a link
+    question: What notes have I added to a specific link?
+  phrasing_ops: 7
   slug: linkace-links-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The Lists API from LinkAce — 4 operation(s) for lists.
   name: LinkAce Lists API
+  phrasing_intents:
+  - id: get-api-v2-lists
+    intent: List all link lists
+    question: What link lists do I have in LinkAce?
+  - id: post-api-v2-lists
+    intent: Create a link list
+    question: How do I create a new list to group my bookmarks?
+  - id: get-api-v2-lists-list_id
+    intent: Get one link list
+    question: What are the details of a specific link list?
+  - id: patch-api-v2-lists-list_id
+    intent: Update a link list
+    question: Can I rename an existing link list?
+  - id: delete-api-v2-lists-list_id
+    intent: Delete a link list
+    question: How do I delete a link list I no longer use?
+  - id: get-api-v2-lists-list_id-links
+    intent: List links in a list
+    question: Which bookmarks are in a particular link list?
+  - id: get-api-v2-search-lists
+    intent: Search lists for link editing
+    question: How do I find a link list while adding a bookmark?
+  phrasing_ops: 7
   slug: linkace-lists-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The Notes API from LinkAce — 3 operation(s) for notes.
   name: LinkAce Notes API
+  phrasing_intents:
+  - id: get-api-v2-links-link_id-notes
+    intent: List notes on a link
+    question: What notes have been added to a particular link?
+  - id: post-api-v2-notes
+    intent: Add a note to a link
+    question: How do I annotate a link with a note?
+  - id: patch-api-v2-notes-note_id
+    intent: Edit a note
+    question: Can I change the text of an existing note?
+  - id: delete-api-v2-notes-note_id
+    intent: Delete a note
+    question: Can I remove a note I added to a link?
+  phrasing_ops: 4
   slug: linkace-notes-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The Search API from LinkAce — 3 operation(s) for search.
   name: LinkAce Search API
+  phrasing_intents:
+  - id: get-api-v2-search-links
+    intent: Search saved links
+    question: How do I find the links saved in LinkAce?
+  - id: get-api-v2-search-lists
+    intent: Search lists for editing links
+    question: Which lists can I attach a link to?
+  - id: get-api-v2-search-tags
+    intent: Search tags for editing links
+    question: What tags exist for tagging links?
+  phrasing_ops: 3
   slug: linkace-search-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The Tags API from LinkAce — 4 operation(s) for tags.
   name: LinkAce Tags API
+  phrasing_intents:
+  - id: get-api-v2-tags
+    intent: List all tags
+    question: What tags have been created in LinkAce?
+  - id: post-api-v2-tags
+    intent: Create a tag
+    question: How do I create a new tag?
+  - id: get-api-v2-tags-tag_id
+    intent: Get one tag
+    question: What name and visibility does a specific tag have?
+  - id: patch-api-v2-tags-tag_id
+    intent: Update a tag
+    question: How do I rename an existing tag?
+  - id: delete-api-v2-tags-tag_id
+    intent: Delete a tag
+    question: How do I delete a tag?
+  - id: get-api-v2-tags-tag_id-links
+    intent: List links tagged with a tag
+    question: Which links are tagged with a particular tag?
+  - id: get-api-v2-search-tags
+    intent: Search tags for link editing
+    question: How do I find tags to attach to a link?
+  phrasing_ops: 7
   slug: linkace-tags-api
 - baseURL: https://www.linkace.org/api
   baseurl_source: declared
   description: The Trash API from LinkAce — 6 operation(s) for trash.
   name: LinkAce Trash API
+  phrasing_intents:
+  - id: get-api-v2-trash-links
+    intent: List trashed links
+    question: Which links were deleted but not permanently removed?
+  - id: get-api-v2-trash-lists
+    intent: List trashed lists
+    question: What lists are in the trash?
+  - id: get-api-v2-trash-tags
+    intent: List trashed tags
+    question: Which tags were deleted but still in the trash?
+  - id: get-api-v2-trash-notes
+    intent: List trashed notes
+    question: What notes are in the trash?
+  - id: delete-api-v2-trash-clear
+    intent: Empty the trash for a model
+    question: Can I permanently delete everything in the trash for one model?
+  - id: patch-api-v2-trash-restore
+    intent: Restore a trashed entry
+    question: Can I bring a deleted link back from the trash?
+  phrasing_ops: 6
   slug: linkace-trash-api
 artifact_total: 19
 common:
@@ -209,14 +355,14 @@ modified: '2026-10-28'
 name: LinkAce
 nav: Providers
 network: true
-overview: 'LinkAce publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk API, General API, Links API, and 6 more. Tagged areas include Company, Open Source, Bookmarking, and Self-Hosted.
+overview: 'LinkAce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Bulk API, General API, Links API, and 6 more. Tagged areas include Company, Open Source, Bookmarking, and Self-Hosted.
 
 
   The LinkAce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   LinkAce''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 7
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -232,23 +378,40 @@ rules:
   slug: linkace-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 54.0
-    developer_ergonomics: 31.5
+    contract_quality: 59.3
+    developer_ergonomics: 49.4
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 34.9
+    operational_transparency: 19.0
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,21 +427,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/linkace/linkace-2026-11-03T134907.png
 security:
 - kind: authentication
-  name: Linkace Authentication
+  name: LinkAce Authentication
   slug: linkace-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Linkace Domain Security
+  name: LinkAce Domain Security
   slug: linkace-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

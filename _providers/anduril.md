@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
-  human_in_the_loop: 2
-  name: Anduril Agentic Access
-  operation_count: 22
+- acting_count: 19
+  human_in_the_loop: 3
+  name: Anduril Industries Agentic Access
+  operation_count: 29
   slug: anduril-agentic-access
-  summary_line: 22 operations · 11 acting · 2 human-in-the-loop
+  summary_line: 29 operations · 19 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: The Lattice SDK provides programmatic access to Anduril's Lattice platform so partners can publish entities, issue tasks to connected agents, and exchange binary objects across a shared mission data f
@@ -97,6 +101,11 @@ collections:
   name: Anduril Lattice REST API
   slug: open-anduril
 common:
+- group: other
+  href: https://artifacts.apis.io/anduril/capabilities/anduril-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anduril-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/anduril/plans/anduril-plans-pricing.yml
   title: ''
@@ -186,7 +195,7 @@ description: 'Anduril Industries builds AI-defined defense products that pair pu
 finops:
 - has_sources: false
   method: generated
-  name: Anduril Finops
+  name: Anduril Industries Finops
   primary_unit: ''
   service_category: API
   slug: anduril-finops
@@ -197,21 +206,21 @@ modified: '2026-05-23'
 name: Anduril Industries
 nav: Providers
 network: true
-overview: 'Anduril Industries publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Entities API, Objects API, Tasks API, and 3 more. Tagged areas include Defense, Autonomy, Lattice, Command and Control, and C2.
+overview: 'Anduril Industries publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Entities API, Objects API, Tasks API, and 3 more. Tagged areas include Defense, Autonomy, Lattice, Command and Control, and C2.
 
 
   The Anduril Industries catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Anduril Industries'' developer surface includes authentication, GitHub presence, product news, engineering blog, and 15 more developer resources.'
+  Anduril Industries'' developer surface includes authentication, GitHub presence, product news, engineering blog, and 16 more developer resources.'
 plans:
-- name: Anduril Plans Pricing
+- name: Anduril Industries Plans Pricing
   plan_count: 1
   slug: anduril-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Anduril Rate Limits
+  name: Anduril Industries Rate Limits
   slug: anduril-rate-limits
 rules:
 - authorship: generated
@@ -227,29 +236,46 @@ rules:
     warn: 11
   slug: anduril-rules
 scopes:
-- name: Anduril Scopes
+- name: Anduril Industries Scopes
   scope_count: 0
   slug: anduril-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 52.8
     developer_ergonomics: 40.5
-    discoverability: 67.0
-    operational_transparency: 18.4
-  previous_composite: 32.0
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -263,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -272,15 +298,15 @@ score:
 screenshot: https://apis.io/screenshots/anduril/anduril-2026-06-20T171951.png
 security:
 - kind: authentication
-  name: Anduril Authentication
+  name: Anduril Industries Authentication
   slug: anduril-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Anduril Domain Security
+  name: Anduril Industries Domain Security
   slug: anduril-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Anduril Vulnerability Disclosure
+  name: Anduril Industries Vulnerability Disclosure
   slug: anduril-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: anduril

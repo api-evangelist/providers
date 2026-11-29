@@ -1,0 +1,343 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 26.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 14
+  human_in_the_loop: 0
+  name: UpsellGuru Agentic Access
+  operation_count: 24
+  slug: upsellguru-agentic-access
+  summary_line: 24 operations · 14 acting
+api_count: 1
+apis:
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Room Type availability
+  name: UpsellGuru Availability API
+  slug: upsellguru-availability-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Booked Extras purchased on UpsellGuru
+  name: UpsellGuru Booked Extras API
+  slug: upsellguru-bookedextras-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Extra Types configured in UpsellGuru
+  name: UpsellGuru Extra Types API
+  slug: upsellguru-extratypes-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Hotels configured in UpsellGuru
+  name: UpsellGuru Hotels API
+  slug: upsellguru-hotels-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Reservations stored in UpsellGuru
+  name: UpsellGuru Reservations API
+  slug: upsellguru-reservations-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Room Types configured in UpsellGuru
+  name: UpsellGuru Room Types API
+  slug: upsellguru-roomtypes-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Confirmed Room Upgrades sold on UpsellGuru
+  name: UpsellGuru Room Upgrades API
+  slug: upsellguru-roomupgrades-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: Upgrade Bids placed on UpsellGuru
+  name: UpsellGuru Upgrade Bids API
+  slug: upsellguru-upgradebids-api
+- baseURL: https://api.upsellguru.com
+  baseurl_source: declared
+  description: users with access to UpsellGuru Extranet
+  name: UpsellGuru Users API
+  slug: upsellguru-users-api
+artifact_total: 26
+common:
+- group: agent
+  href: https://artifacts.apis.io/upsellguru/agentic-access/upsellguru-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/upsellguru-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/upsellguru/plans/upsellguru-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/upsellguru-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/upsellguru/rules/upsellguru-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/upsellguru-rules.yml
+- group: design
+  href: https://artifacts.apis.io/upsellguru/json-ld/upsellguru-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/upsellguru-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/upsellguru/vocabulary/upsellguru-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/upsellguru-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/upsellguru/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/upsellguru/data-model/upsellguru-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/upsellguru-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/upsellguru/errors/upsellguru-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/upsellguru-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/upsellguru/conformance/upsellguru-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/upsellguru-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/upsellguru/hosts/upsellguru-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/upsellguru-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/upsellguru/vendors/upsellguru-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/upsellguru-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.upsellguru.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/upsellguru
+- group: auth
+  href: https://artifacts.apis.io/upsellguru/authentication/upsellguru-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/upsellguru-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/upsellguru/security/upsellguru-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/upsellguru-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://upsellguru.com/
+- group: operate
+  title: ''
+  type: Support
+  url: https://upsellguru.com/contact/
+- group: company
+  title: ''
+  type: Blog
+  url: https://upsellguru.com/blog/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://upsellguru.com/pricing/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://upsellguru.com/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://upsellguru.com/privacy-policy/
+created: '2026-11-16'
+description: UpsellGuru provides hotel upsell software and a hospitality dashboard that helps hotels increase revenue through pre-arrival, on-arrival, and in-stay upselling solutions. Their platform offers features such as personalized offers, integration with property management systems, and professional services to optimize guest spending while enhancing satisfaction. Over 1,000 hotels use UpsellGuru to boost profits and improve guest experiences.
+image: https://upsellguru.com/wp-content/uploads/2024/11/couple-in-a-hotel.webp
+json_schemas:
+- name: BasicExtraType
+  property_count: 35
+  slug: upsellguru-basic-extra-type
+- name: BasicReservation
+  property_count: 17
+  slug: upsellguru-basic-reservation
+- name: BasicRoomType
+  property_count: 9
+  slug: upsellguru-basic-room-type
+- name: SaveBookedExtraRequest
+  property_count: 9
+  slug: upsellguru-save-booked-extra-request
+- name: SaveUpgradeBidRequest
+  property_count: 7
+  slug: upsellguru-save-upgrade-bid-request
+- name: UpgradeBid
+  property_count: 11
+  slug: upsellguru-upgrade-bid
+jsonld:
+- class_count: 50
+  name: Upsellguru Context
+  property_count: 111
+  slug: upsellguru-context
+layout: provider
+modified: '2026-11-16'
+name: UpsellGuru
+nav: Providers
+network: true
+overview: 'UpsellGuru publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Availability API, Booked Extras API, Extra Types API, and 6 more. Tagged areas include Company, Hospitality, Software-as-a-Service, Revenue, and Upselling.
+
+
+  The UpsellGuru catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  UpsellGuru''s developer surface includes documentation, authentication, support, engineering blog, pricing, and 16 more developer resources.'
+plans:
+- name: UpsellGuru Plans Pricing
+  plan_count: 3
+  slug: upsellguru-plans-pricing
+random_paper: 20
+rules:
+- authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: UpsellGuru API Rules
+  rule_count: 51
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 1
+    warn: 1
+  slug: upsellguru-rules
+score:
+  band: developing
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.92
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 67.7
+    developer_ergonomics: 30.4
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 42.9
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 9
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: UpsellGuru Authentication
+  slug: upsellguru-authentication
+  summary_line: apiKey · 1 scheme
+- kind: domain-security
+  name: UpsellGuru Domain Security
+  slug: upsellguru-domain-security
+  summary_line: TLSv1.3 · DMARC
+skill_count: 5
+skills:
+- name: upsellguru-booked-extras-create
+  slug: upsellguru-booked-extras-create
+- name: upsellguru-create-user-and-generate-token
+  slug: upsellguru-create-user-and-generate-token
+- name: upsellguru-roomtype-create-and-list
+  slug: upsellguru-roomtype-create-and-list
+- name: upsellguru-save-and-upsell-reservation
+  slug: upsellguru-save-and-upsell-reservation
+- name: upsellguru-upgrade-bids-workflow
+  slug: upsellguru-upgrade-bids-workflow
+slug: upsellguru
+tags:
+- Company
+- Hospitality
+- Software-as-a-Service
+- Revenue
+- Upselling
+website: https://upsellguru.com/
+---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Pixapi provides image and video generation endpoints. Base URL https://api.pixapi.ai/v1.
@@ -156,6 +160,31 @@ common:
   title: ''
   type: Pricing
   url: https://pixapi.ai/pricing
+- group: commercial
+  href: https://artifacts.apis.io/pixapi-ai/terms/pixapi-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pixapi-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pixapi-ai/privacy/pixapi-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pixapi-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pixapi-ai/eligibility/pixapi-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pixapi-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pixapi-ai/ai-preferences/pixapi-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pixapi-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixapi-ai/data-license/pixapi-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pixapi-ai-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI/AsyncAPI/GraphQL spec found on the provider's documentation or API host.
@@ -206,8 +235,8 @@ overview: 'pixapi-ai is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The pixapi-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pixapi-ai''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 10
+  pixapi-ai''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -222,29 +251,46 @@ rules:
     warn: 1
   slug: pixapi-ai-rules
 scopes:
-- name: Pixapi Ai Scopes
+- name: pixapi-ai Scopes
   scope_count: 0
   slug: pixapi-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.1
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 36.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.31
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 38.1
-    discoverability: 56.7
+    contract_quality: 28.9
+    developer_ergonomics: 57.1
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 35.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.3
   provenance:
     conformance: derived
     contracts:
@@ -258,10 +304,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -269,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/pixapi-ai/pixapi-ai-2026-11-03T141244.png
 security:
 - kind: authentication
-  name: Pixapi Ai Authentication
+  name: pixapi-ai Authentication
   slug: pixapi-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pixapi Ai Domain Security
+  name: pixapi-ai Domain Security
   slug: pixapi-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: pixapi-ai

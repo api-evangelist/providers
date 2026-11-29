@@ -77,11 +77,11 @@ overview: 'SNMP is listed with 5 APIs on the [APIs.io](https://apis.io/) network
 
 
   SNMP''s developer surface includes documentation and 6 more developer resources.'
-random_paper: 14
+random_paper: 4
 screenshot: https://apis.io/screenshots/snmp/snmp-2026-06-20T194107.png
 security:
 - kind: domain-security
-  name: Snmp Domain Security
+  name: SNMP Domain Security
   slug: snmp-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: snmp

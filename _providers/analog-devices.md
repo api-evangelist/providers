@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The libiio library provides a cross-platform C API for interfacing with Linux Industrial I/O (IIO) devices including ADCs, DACs, and RF transceivers. It supports local and remote device access via a n
@@ -216,6 +220,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.analog.com/en/who-we-are/legal-and-risk-oversight/data-privacy/privacy-policy.html
+- group: other
+  href: https://artifacts.apis.io/analog-devices/privacy/analog-devices-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/analog-devices-privacy-policy.yml
 created: '2026-05-03'
 description: Analog Devices (ADI) is a global semiconductor company designing high-performance analog, mixed-signal, and digital signal processing integrated circuits for industrial, communications, automotive, and consumer markets. ADI provides developer tools through its CodeFusion Studio embedded development environment and the ADI Developer Portal. ADI's APIs are primarily embedded software APIs for microcontrollers and DSPs via the libiio library for Linux Industrial I/O devices, pyadi-iio Python interfaces, and security APIs within the ADI Assure Trusted Edge Security Architecture. The company also maintains the no-OS driver library for bare-metal embedded systems.
 features:
@@ -274,7 +283,7 @@ overview: 'Analog Devices is listed with 4 APIs on the [APIs.io](https://apis.io
   The Analog Devices catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Analog Devices'' developer surface includes developer portal, documentation, engineering blog, support, authentication, changelog, CLI, and 27 more developer resources.'
+  Analog Devices'' developer surface includes developer portal, documentation, engineering blog, support, authentication, changelog, CLI, and 28 more developer resources.'
 plans:
 - name: Analog Devices Plans Pricing
   plan_count: 1
@@ -295,7 +304,7 @@ press:
 - date: ''
   title: Q1 2026 Analog Devices Inc Earnings Call EVENT DATE/TIME
   url: https://investor.analog.com/static-files/6040f10c-669c-487e-bfa8-60eb1db6c369
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Analog Devices Rate Limits
@@ -325,9 +334,20 @@ rules:
   slug: analog-devices-spectral-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 41.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.58
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -335,13 +355,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 41.7
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 65.5
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 40.3
+    operational_transparency: 23.8
+  previous_composite: 41.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -351,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

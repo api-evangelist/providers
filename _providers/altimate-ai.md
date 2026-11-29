@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 395
-  human_in_the_loop: 4
-  name: Altimate Ai Agentic Access
-  operation_count: 1204
+- acting_count: 419
+  human_in_the_loop: 1
+  name: Altimate AI Agentic Access
+  operation_count: 1270
   slug: altimate-ai-agentic-access
-  summary_line: 1204 operations · 395 acting · 4 human-in-the-loop
-api_count: 2
+  summary_line: 1270 operations · 419 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
@@ -102,11 +106,6 @@ apis:
   description: The Auth Health API from Altimate AI — 1 operation(s) for auth health.
   name: Altimate AI Auth Health API
   slug: altimate-ai-auth-health-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
-  description: The AZURE_DATABRICKS_CONNECTIONS API from Altimate AI — 2 operation(s) for azure_databricks_connections.
-  name: Altimate AI AZURE_DATABRICKS_CONNECTIONS API
-  slug: altimate-ai-azure-databricks-connections-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
   description: The Business Intelligence API from Altimate AI — 15 operation(s) for business intelligence.
@@ -179,11 +178,6 @@ apis:
   slug: altimate-ai-databricks-access-rules-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
-  description: The Databricks AI/ML Services API from Altimate AI — 8 operation(s) for databricks ai/ml services.
-  name: Altimate AI Databricks AI/ML Services API
-  slug: altimate-ai-databricks-ai-ml-services-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
   description: The Databricks AI Studio API from Altimate AI — 1 operation(s) for databricks ai studio.
   name: Altimate AI Databricks AI Studio API
   slug: altimate-ai-databricks-ai-studio-api
@@ -232,11 +226,6 @@ apis:
   description: The Databricks Savings API from Altimate AI — 5 operation(s) for databricks savings.
   name: Altimate AI Databricks Savings API
   slug: altimate-ai-databricks-savings-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
-  description: The Databricks Spark API from Altimate AI — 6 operation(s) for databricks spark.
-  name: Altimate AI Databricks Spark API
-  slug: altimate-ai-databricks-spark-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
   description: The Databricks Users API from Altimate AI — 8 operation(s) for databricks users.
@@ -329,11 +318,6 @@ apis:
   slug: altimate-ai-entity-detection-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
-  description: The EVALS API from Altimate AI — 18 operation(s) for evals.
-  name: Altimate AI EVALS API
-  slug: altimate-ai-evals-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
   description: The EVENTS API from Altimate AI — 9 operation(s) for events.
   name: Altimate AI EVENTS API
   slug: altimate-ai-events-api
@@ -407,11 +391,6 @@ apis:
   description: The MEMORY API from Altimate AI — 6 operation(s) for memory.
   name: Altimate AI MEMORY API
   slug: altimate-ai-memory-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
-  description: The METABASE API from Altimate AI — 6 operation(s) for metabase.
-  name: Altimate AI METABASE API
-  slug: altimate-ai-metabase-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
   description: The METRICS API from Altimate AI — 1 operation(s) for metrics.
@@ -534,11 +513,6 @@ apis:
   slug: altimate-ai-scheduler-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
-  description: The SCHEDULES API from Altimate AI — 12 operation(s) for schedules.
-  name: Altimate AI SCHEDULES API
-  slug: altimate-ai-schedules-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
   description: The SDK API from Altimate AI — 3 operation(s) for sdk.
   name: Altimate AI SDK API
   slug: altimate-ai-sdk-api
@@ -562,11 +536,6 @@ apis:
   description: The SSO Group Mappings API from Altimate AI — 9 operation(s) for sso group mappings.
   name: Altimate AI SSO Group Mappings API
   slug: altimate-ai-sso-group-mappings-api
-- baseURL: https://api.myaltimate.com
-  baseurl_source: declared
-  description: The SUBSCRIPTIONS API from Altimate AI — 10 operation(s) for subscriptions.
-  name: Altimate AI SUBSCRIPTIONS API
-  slug: altimate-ai-subscriptions-api
 - baseURL: https://api.myaltimate.com
   baseurl_source: declared
   description: The SUMMARY API from Altimate AI — 6 operation(s) for summary.
@@ -722,7 +691,7 @@ apis:
   description: The Datastore API from Altimate AI — 9 operation(s) for datastore.
   name: Altimate AI Datastore API
   slug: altimate-ai-datastore-api
-artifact_total: 269
+artifact_total: 262
 collections:
 - collection_type: open
   name: Fast ACCOUNT_COSTS API
@@ -1264,12 +1233,37 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/altimate-ai-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/altimate-ai/terms/altimate-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altimate-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altimate-ai/privacy/altimate-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altimate-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altimate-ai/compliance/altimate-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/altimate-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/altimate-ai/eligibility/altimate-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altimate-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/altimate-ai/data-license/altimate-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/altimate-ai-data-license.yml
 created: '2026-07-17'
 description: Altimate AI is an agentic data engineering platform that gives data teams AI "Datamates" — trustworthy agents that build data pipelines, migrate workloads, manage infrastructure, optimize warehouse cost, and enforce data governance across dbt, Snowflake, Databricks, Airflow and more. It is delivered through an MCP engine and IDE/agent integrations (Cursor, Claude Code, VS Code, GitHub Copilot, Windsurf, Gemini CLI), an open-source terminal harness (altimate-code), the DataPilot CLI, and the Power User for dbt extension. The platform is tech-stack agnostic, token-efficient, and open source, and exposes a large REST API at api.myaltimate.com covering queries, lineage, data contracts, governance, cost, and AI studio surfaces. SOC 2 Type II audited.
 finops:
 - has_sources: true
   method: derived
-  name: Altimate Ai Finops
+  name: Altimate AI Finops
   primary_unit: seat
   service_category: ''
   slug: altimate-ai-finops
@@ -1284,24 +1278,24 @@ modified: '2026-10-06'
 name: Altimate AI
 nav: Providers
 network: true
-overview: 'Altimate AI publishes 134 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACCOUNT_COSTS API, Ade Bench API, AGENTS API, and 131 more. Tagged areas include Company, Data, Data Engineering, Artificial Intelligence, and Agents.
+overview: 'Altimate AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 127 APIs, including ACCOUNT_COSTS API, Ade Bench API, AGENTS API, and 124 more. Tagged areas include Company, Data, Data Engineering, Artificial Intelligence, and Agents.
 
 
   The Altimate AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Altimate AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Altimate AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Altimate Ai Plans Pricing
+- name: Altimate AI Plans Pricing
   plan_count: 3
   slug: altimate-ai-plans-pricing
-- name: Altimate Ai Price Estimates
+- name: Altimate AI Price Estimates
   plan_count: 0
   slug: altimate-ai-price-estimates
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Altimate Ai Rate Limits
+  name: Altimate AI Rate Limits
   slug: altimate-ai-rate-limits
 rules:
 - authorship: generated
@@ -1318,23 +1312,46 @@ rules:
   slug: altimate-ai-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.7
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 45.1
+    contract_quality: 51.1
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 59.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1342,7 +1359,7 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 257
+      total: 250
     mcp: first-party
     skills: derived
   regulatory:
@@ -1354,9 +1371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1364,15 +1381,15 @@ score:
 screenshot: https://apis.io/screenshots/altimate-ai/altimate-ai-2026-07-25T195830.png
 security:
 - kind: authentication
-  name: Altimate Ai Authentication
+  name: Altimate AI Authentication
   slug: altimate-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Altimate Ai Domain Security
+  name: Altimate AI Domain Security
   slug: altimate-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Altimate Ai Trust Center
+  name: Altimate AI Trust Center
   slug: altimate-ai-trust-center
   summary_line: SOC 2 Type II
 skill_count: 2

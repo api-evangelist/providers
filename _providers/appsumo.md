@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Appsumo Agentic Access
+  name: AppSumo Agentic Access
   operation_count: 4
   slug: appsumo-agentic-access
   summary_line: 4 operations · 2 acting
@@ -59,7 +63,7 @@ apis:
   description: Partner profile management
   name: AppSumo Profile API
   slug: appsumo-profile-api
-artifact_total: 19
+artifact_total: 20
 collections:
 - collection_type: postman
   name: AppSumo Licensing Licenses API
@@ -206,13 +210,16 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Appsumo Finops
+  name: AppSumo Finops
   primary_unit: lifetime deal
   service_category: ''
   slug: appsumo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/appsumo.png
 json_schemas:
+- name: PartnerProfile
+  property_count: 4
+  slug: appsumo-partner-profile
 - name: License
   property_count: 7
   slug: license
@@ -234,7 +241,7 @@ modified: '2026-10-06'
 name: AppSumo
 nav: Providers
 network: true
-overview: 'AppSumo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Licenses API and Profile API. Tagged areas include Marketplace, Software-as-a-Service, and Software Deals.
+overview: 'AppSumo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Licenses API and Profile API. Tagged areas include Marketplace, Software-as-a-Service, and Software Deals.
 
 
   The AppSumo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -242,13 +249,13 @@ overview: 'AppSumo publishes 2 API contracts indexed on the [APIs.io](https://ap
 
   AppSumo''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, getting-started guide, support, and 22 more developer resources.'
 plans:
-- name: Appsumo Plans Pricing
+- name: AppSumo Plans Pricing
   plan_count: 9
   slug: appsumo-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Appsumo Rate Limits
+  name: AppSumo Rate Limits
   slug: appsumo-rate-limits
 rules:
 - authorship: generated
@@ -276,9 +283,26 @@ rules:
   slug: appsumo-spectral-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.83
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 59.4
     catalog_earned_first_party: 12.0
     catalog_gap: 55.6
@@ -286,13 +310,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 27.3
     contract_quality: 63.2
     developer_ergonomics: 41.7
-    discoverability: 38.3
-    operational_transparency: 18.4
-  previous_composite: 51.2
+    discoverability: 45.0
+    operational_transparency: 19.0
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
@@ -306,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -316,11 +340,11 @@ score:
 screenshot: https://apis.io/screenshots/appsumo/appsumo-2026-06-20T172331.png
 security:
 - kind: authentication
-  name: Appsumo Authentication
+  name: AppSumo Authentication
   slug: appsumo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Appsumo Domain Security
+  name: AppSumo Domain Security
   slug: appsumo-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: appsumo

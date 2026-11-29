@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 0
-  name: Fieldpulse Agentic Access
+  name: FieldPulse Agentic Access
   operation_count: 109
   slug: fieldpulse-agentic-access
   summary_line: 109 operations · 57 acting
@@ -429,13 +433,38 @@ common:
   title: ''
   type: Contact
   url: mailto:support@fieldpulse.com
+- group: commercial
+  href: https://artifacts.apis.io/fieldpulse/terms/fieldpulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fieldpulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fieldpulse/privacy/fieldpulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fieldpulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fieldpulse/eligibility/fieldpulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fieldpulse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fieldpulse/ai-preferences/fieldpulse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fieldpulse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fieldpulse/data-license/fieldpulse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fieldpulse-data-license.yml
 created: '2026-08-04'
 description: FieldPulse is an all-in-one field service management (FSM) platform, founded in 2015 and headquartered in Dallas, Texas, serving residential and commercial service contractors across HVAC/R, electrical, plumbing, garage door, locksmith, appliance repair, fire and security, septic, glass, and property management trades. The platform combines scheduling and dispatch, customer and job management, estimates, invoices, payments, purchase orders, material lists, timesheets, projects, custom forms, reporting, and workflow automation, with add-on products for VoIP (Engage), Operator AI, Pricebook, FieldPulse Payments, and fleet tracking. FieldPulse publishes a public REST API — the "Open API", available on the Enterprise plan — documented on a Mintlify docs site with a machine-readable OpenAPI 3.0 definition covering 57 paths and 109 operations across 25 resource areas, authenticated with an x-api-key header issued by support, rate limited to 50 requests per second, plus an outbound
   webhook surface for job, estimate, and invoice events.
 finops:
 - has_sources: true
   method: derived
-  name: Fieldpulse Finops
+  name: FieldPulse Finops
   primary_unit: ''
   service_category: ''
   slug: fieldpulse-finops
@@ -450,21 +479,21 @@ modified: '2026-10-06'
 name: FieldPulse
 nav: Providers
 network: true
-overview: 'FieldPulse publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Assets Category API, Comments API, and 23 more. Tagged areas include Company, Field Service Management, Service Management, Scheduling, and Dispatch.
+overview: 'FieldPulse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Assets API, Assets Category API, Comments API, and 23 more. Tagged areas include Company, Field Service Management, Service Management, Scheduling, and Dispatch.
 
 
   The FieldPulse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FieldPulse''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, changelog, and 30 more developer resources.'
+  FieldPulse''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, changelog, and 35 more developer resources.'
 plans:
-- name: Fieldpulse Plans
+- name: FieldPulse Plans
   plan_count: 0
   slug: fieldpulse-plans
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Fieldpulse Rate Limits
+  name: FieldPulse Rate Limits
   slug: fieldpulse-rate-limits
 rules:
 - authorship: generated
@@ -481,9 +510,26 @@ rules:
   slug: fieldpulse-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.12
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -491,12 +537,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 61.6
     developer_ergonomics: 70.8
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -504,7 +550,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.2
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -520,9 +566,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -530,11 +576,11 @@ score:
 screenshot: https://apis.io/screenshots/fieldpulse/fieldpulse-2026-08-07T165250.png
 security:
 - kind: authentication
-  name: Fieldpulse Authentication
+  name: FieldPulse Authentication
   slug: fieldpulse-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fieldpulse Domain Security
+  name: FieldPulse Domain Security
   slug: fieldpulse-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

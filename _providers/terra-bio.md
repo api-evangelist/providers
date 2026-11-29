@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Terra Bio Agentic Access
+  name: Terra Agentic Access
   operation_count: 1
   slug: terra-bio-agentic-access
   summary_line: 1 operation
@@ -142,6 +146,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/terra-bio/workspace/terra-bio
+- group: commercial
+  href: https://artifacts.apis.io/terra-bio/terms/terra-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/terra-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/terra-bio/privacy/terra-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/terra-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/terra-bio/compliance/terra-bio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/terra-bio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/terra-bio/eligibility/terra-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/terra-bio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/terra-bio/data-license/terra-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/terra-bio-data-license.yml
 created: '2026-10-14'
 description: Terra is a leading platform for biomedical data analysis, secure sharing, and global collaboration. It provides researchers with tools to access, analyze, and share petabytes of biomedical data securely, supporting data sovereignty and collaborative science at scale. Terra enables secure data management, extensive computational tools, and a collaborative environment for clinicians and scientists worldwide.
 image: https://terra.bio/wp-content/uploads/2023/12/TerraonAzure.png
@@ -156,8 +185,8 @@ overview: 'Terra publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Terra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Terra''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 14 more developer resources.'
-random_paper: 13
+  Terra''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -173,23 +202,34 @@ rules:
   slug: terra-bio-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 38.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.74
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 31.5
     catalog_earned_first_party: 0.0
     catalog_gap: 83.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 32.4
-    developer_ergonomics: 20.2
+    contract_quality: 35.3
+    developer_ergonomics: 40.5
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 37.9
+    operational_transparency: 9.5
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -204,10 +244,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -215,11 +255,11 @@ score:
 screenshot: https://apis.io/screenshots/terra-bio/terra-bio-2026-11-03T144445.png
 security:
 - kind: domain-security
-  name: Terra Bio Domain Security
+  name: Terra Domain Security
   slug: terra-bio-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Terra Bio Trust Center
+  name: Terra Trust Center
   slug: terra-bio-trust-center
   summary_line: HIPAA, FedRAMP, GDPR, FIPS 140
 slug: terra-bio

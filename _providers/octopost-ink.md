@@ -13,36 +13,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Octopost Ink Agentic Access
+  name: octopost-ink Agentic Access
   operation_count: 11
   slug: octopost-ink-agentic-access
   summary_line: 11 operations · 7 acting
@@ -63,7 +68,7 @@ apis:
   description: The Queue Settings API from octopost-ink — 1 operation(s) for queue settings.
   name: octopost-ink Queue Settings API
   slug: octopost-ink-queue-settings-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Octopost Ink Webhooks
@@ -180,6 +185,11 @@ common:
   title: ''
   type: Support
   url: https://octopost.ink/contact
+- group: commercial
+  href: https://artifacts.apis.io/octopost-ink/terms/octopost-ink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/octopost-ink-terms-of-service.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -193,6 +203,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Octopost Ink is a technology company specializing in automated social media posting solutions for businesses. Their platform enables users to schedule, manage, and analyze multi‑channel content distribution, integrating with major networks such as Instagram, Twitter, and LinkedIn. Octopost Ink provides robust APIs for developers to embed posting capabilities into custom applications, offering features like media asset handling, analytics dashboards, and compliance tools. The company focuses on scalability, security, and ease of integration for marketing teams and SaaS providers.
+finops:
+- has_sources: true
+  method: derived
+  name: octopost-ink Finops
+  primary_unit: seat
+  service_category: ''
+  slug: octopost-ink-finops
+  template: false
 image: https://octopost.ink/opengraph-image?da33169deca2abd2
 json_schemas:
 - name: Account
@@ -220,15 +238,15 @@ modified: '2026-10-30'
 name: octopost-ink
 nav: Providers
 network: true
-overview: 'octopost-ink publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Accounts API, Posts API, and Queue Settings API. Tagged areas include Company, Social Media, Automation, and Marketing.
+overview: 'octopost-ink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Accounts API, Posts API, and Queue Settings API. Tagged areas include Company, Social Media, Automation, and Marketing.
 
 
   The octopost-ink catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  octopost-ink''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 17 more developer resources.'
+  octopost-ink''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 18 more developer resources.'
 plans:
-- name: Octopost Ink Plans Pricing
+- name: octopost-ink Plans Pricing
   plan_count: 3
   slug: octopost-ink-plans-pricing
 random_paper: 10
@@ -247,23 +265,46 @@ rules:
   slug: octopost-ink-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.19
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.0
+    artifact_dirs: 30
+    catalog_earned: 72.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 1.3
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 19.7
-    contract_quality: 69.3
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 50.9
+    contract_quality: 74.4
+    developer_ergonomics: 47.6
+    discoverability: 64.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -278,22 +319,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/octopost-ink/octopost-ink-2026-11-03T140427.png
 security:
 - kind: authentication
-  name: Octopost Ink Authentication
+  name: octopost-ink Authentication
   slug: octopost-ink-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Octopost Ink Domain Security
+  name: octopost-ink Domain Security
   slug: octopost-ink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: octopost-ink

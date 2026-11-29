@@ -11,40 +11,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 225
+- acting_count: 236
   human_in_the_loop: 9
   name: Laurel Agentic Access
-  operation_count: 364
+  operation_count: 385
   slug: laurel-agentic-access
-  summary_line: 364 operations · 225 acting · 9 human-in-the-loop
+  summary_line: 385 operations · 236 acting · 9 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://api.laurel.ai/time/
@@ -497,6 +501,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/laurel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/laurel/privacy/laurel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/laurel-privacy-policy.yml
 created: '2026-07-17'
 description: Laurel is an AI timekeeping and work-intelligence platform for professional services firms — law, accounting and advisory. Rather than asking timekeepers to record their own time, Laurel passively captures work activity across the applications people already work in, then uses machine learning to enrich each activity with the who, what, when, where and how needed to build a review-ready timesheet. Reviewed time is released into the firm's existing billing or practice-management system, and Laurel's Signal product layers operational and profitability analytics on top of the resulting time data. Laurel exposes three public APIs — Identity, Time and Ingestion — authenticated with OAuth 2.0 machine-to-machine client credentials, and documents them at developer.laurel.ai for firms and partners building connectors.
 image: https://cdn.prod.website-files.com/63643fff1bf707ba2678d088/63643fff1bf707cf9178d0f3_Touch%20Icon.jpg
@@ -505,13 +514,13 @@ modified: '2026-07-19'
 name: Laurel
 nav: Providers
 network: true
-overview: 'Laurel publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ably API, Activities API, Clients API, and 35 more. Tagged areas include Company, Artificial Intelligence, Timekeeping, Time Tracking, and Legal.
+overview: 'Laurel publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Ably API, Activities API, Clients API, and 35 more. Tagged areas include Company, Artificial Intelligence, Timekeeping, Time Tracking, and Legal.
 
 
   The Laurel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Laurel''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 23 more developer resources.'
+  Laurel''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 24 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -528,9 +537,26 @@ rules:
   slug: laurel-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 46.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -538,13 +564,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 40.3
+    contract_quality: 45.3
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 53.4
+    operational_transparency: 35.7
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -569,8 +595,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

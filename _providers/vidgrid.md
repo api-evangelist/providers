@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Vidgrid Agentic Access
+  name: VidGrid Agentic Access
   operation_count: 15
   slug: vidgrid-agentic-access
   summary_line: 15 operations · 10 acting
@@ -235,17 +239,17 @@ modified: '2026-07-21'
 name: VidGrid
 nav: Providers
 network: true
-overview: 'VidGrid publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Caption API, Folder API, Search API, and 4 more. Tagged areas include Video, Screen Recording, Captions, Video Hosting, and Webhook.
+overview: 'VidGrid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Caption API, Folder API, Search API, and 4 more. Tagged areas include Video, Screen Recording, Captions, Video Hosting, and Webhook.
 
 
   The VidGrid catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   VidGrid''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 20 more developer resources.'
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Vidgrid Rate Limits
+  name: VidGrid Rate Limits
   slug: vidgrid-rate-limits
 rules:
 - authorship: generated
@@ -262,9 +266,26 @@ rules:
   slug: vidgrid-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.2
+      facet: regulatory
+      mean: 18.8
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.53
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -272,13 +293,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 60.6
+    contract_quality: 61.0
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 41.7
+    operational_transparency: 40.5
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,9 +315,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -304,11 +325,11 @@ score:
 screenshot: https://apis.io/screenshots/vidgrid/vidgrid-2026-08-17T082745.png
 security:
 - kind: authentication
-  name: Vidgrid Authentication
+  name: VidGrid Authentication
   slug: vidgrid-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Vidgrid Domain Security
+  name: VidGrid Domain Security
   slug: vidgrid-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

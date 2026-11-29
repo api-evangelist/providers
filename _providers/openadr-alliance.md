@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Openadr Alliance Agentic Access
+  name: OpenADR Alliance Agentic Access
   operation_count: 51
   slug: openadr-alliance-agentic-access
   summary_line: 51 operations · 22 acting
@@ -340,13 +344,18 @@ common:
   title: ''
   type: Probe
   url: well-known/openadr-alliance-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openadr-alliance/privacy/openadr-alliance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openadr-alliance-privacy-policy.yml
 created: '2026-07-27'
 description: 'The OpenADR Alliance is a San Ramon, California mutual-benefit membership corporation that develops, certifies, and promotes OpenADR, the open information-exchange model utilities, ISOs/RTOs, aggregators, and device makers use to automate demand response and dispatch distributed energy resources. It is a standards body, not a service operator: it publishes the OpenADR 2.0a/2.0b profile specifications (approved by the IEC as IEC/PAS 62746-10-1) and OpenADR 3.0/3.1, which abandoned the SOAP-era design and is now defined entirely by an OpenAPI 3.0 contract covering programs, events, reports, subscriptions, VENs, and resources, secured with OAuth 2.0 client credentials. It also runs the OpenADR and EcoPort (CTA-2045-B) certification programmes and their public certified-product databases. Its API posture is honest but narrow: the OpenADR 3 OpenAPI is a genuine, parseable machine-readable contract, and the specifications are license-free, but the Alliance itself operates no developer
   portal, no api./developer./docs. subdomain, and no hosted API — its canonical specification repository (github.com/oadr3-org) has zero public repositories and requires membership, and the public route to the spec is a registration form that emails download links under terms and conditions. It publishes no consumer energy data and no open grid or market data; it defines the protocol that other parties implement. Home market is the United States, with adoption across Europe, Japan, Korea, and Australia.'
 finops:
 - has_sources: true
   method: derived
-  name: Openadr Alliance Finops
+  name: OpenADR Alliance Finops
   primary_unit: membership
   service_category: ''
   slug: openadr-alliance-finops
@@ -357,21 +366,21 @@ modified: '2026-07-27'
 name: OpenADR Alliance
 nav: Providers
 network: true
-overview: 'OpenADR Alliance publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Events API, MQTT Notifier API, and 6 more. Tagged areas include Energy, United States, Utilities, Electricity, and Demand Response.
+overview: 'OpenADR Alliance publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, Events API, MQTT Notifier API, and 6 more. Tagged areas include Energy, United States, Utilities, Electricity, and Demand Response.
 
 
   The OpenADR Alliance catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  OpenADR Alliance''s developer surface includes authentication, documentation, developer portal, tooling, support, engineering blog, changelog, and 45 more developer resources.'
+  OpenADR Alliance''s developer surface includes authentication, documentation, developer portal, tooling, support, engineering blog, changelog, and 46 more developer resources.'
 plans:
-- name: Openadr Alliance Plans
+- name: OpenADR Alliance Plans
   plan_count: 6
   slug: openadr-alliance-plans
-- name: Openadr Alliance Price Estimates
+- name: OpenADR Alliance Price Estimates
   plan_count: 0
   slug: openadr-alliance-price-estimates
-random_paper: 7
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -386,15 +395,37 @@ rules:
     warn: 10
   slug: openadr-alliance-rules
 scopes:
-- name: Openadr Alliance Scopes
+- name: OpenADR Alliance Scopes
   scope_count: 9
   slug: openadr-alliance-scopes
   summary_line: 9 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.2
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: base
+      contribution: -5.97
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.06
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 61.8
     catalog_earned_first_party: 18.0
     catalog_gap: 53.3
@@ -402,12 +433,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 66.3
+    contract_quality: 68.1
     developer_ergonomics: 70.4
-    discoverability: 63.4
-    operational_transparency: 26.3
+    discoverability: 64.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -418,7 +449,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 58.2
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,9 +465,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 36.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -444,11 +475,11 @@ score:
 screenshot: https://apis.io/screenshots/openadr-alliance/openadr-alliance-2026-08-07T190522.png
 security:
 - kind: authentication
-  name: Openadr Alliance Authentication
+  name: OpenADR Alliance Authentication
   slug: openadr-alliance-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Openadr Alliance Domain Security
+  name: OpenADR Alliance Domain Security
   slug: openadr-alliance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

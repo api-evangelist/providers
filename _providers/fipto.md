@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 23
   human_in_the_loop: 0
   name: Fipto Agentic Access
   operation_count: 52
   slug: fipto-agentic-access
-  summary_line: 52 operations · 24 acting
+  summary_line: 52 operations · 23 acting
 api_count: 1
 apis:
 - baseURL: https://api.fipto.app
@@ -272,6 +276,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/fipto-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/fipto/terms/fipto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fipto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fipto/privacy/fipto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fipto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fipto/compliance/fipto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fipto-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fipto/eligibility/fipto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fipto-eligibility.yml
 created: '2026-08-17'
 description: Fipto is a Paris-based enterprise stablecoin payments and multi-currency accounts platform that lets businesses send and receive both fiat and stablecoin payments, hold multi-asset wallets with EUR and USD named accounts, convert between fiat and digital currencies, and automate treasury and reconciliation. It is licensed as a Payment Institution by France's ACPR (code 17908) and as a Crypto-Asset Service Provider by the AMF under MiCA (authorization A2026-009), and is ISO/IEC 27001:2022 certified. Fipto publishes a REST API (OpenAPI 3.0.3) covering wallets, beneficiaries, payouts, transactions, conversions, payment links, automation rules and an AISP/PISP access surface, plus signed webhooks and an open-source Model Context Protocol server for AI agents.
 finops:
@@ -292,18 +316,18 @@ modified: '2026-08-17'
 name: Fipto
 nav: Providers
 network: true
-overview: 'Fipto publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including AISP/PISP API, Assets API, Automations API, and 9 more. Tagged areas include Company, Blockchain, Payments, Stablecoins, and Banking.
+overview: 'Fipto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including AISP/PISP API, Assets API, Automations API, and 9 more. Tagged areas include Company, Blockchain, Payments, Stablecoins, and Banking.
 
 
   The Fipto catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fipto''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 27 more developer resources.'
+  Fipto''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 31 more developer resources.'
 plans:
 - name: Fipto Plans Pricing
   plan_count: 0
   slug: fipto-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Fipto Rate Limits
@@ -323,9 +347,26 @@ rules:
   slug: fipto-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.4
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -333,12 +374,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 52.6
+    contract_quality: 54.6
     developer_ergonomics: 58.9
     discoverability: 71.7
-    operational_transparency: 15.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +388,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 50.2
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,9 +412,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

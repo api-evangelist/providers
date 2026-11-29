@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -90,6 +94,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hello-heart-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hello-heart/terms/hello-heart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hello-heart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hello-heart/privacy/hello-heart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hello-heart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hello-heart/compliance/hello-heart-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hello-heart-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hello-heart/eligibility/hello-heart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hello-heart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hello-heart/ai-preferences/hello-heart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hello-heart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hello-heart/data-license/hello-heart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hello-heart-data-license.yml
 created: '2026-07-17'
 description: Hello Heart is a digital health company that combines a mobile app, connected blood-pressure monitors, a smart pill box, and the Nia AI assistant (trained on ACC/AHA guidelines) to help people proactively manage cardiovascular health. Sold primarily to employers, health plans, unions, and public-sector benefits programs as a covered heart-health benefit, the platform pairs self-monitoring with clinically-grounded, "safe AI" coaching to lower blood pressure and reduce cardiac risk. Hello Heart is HITRUST CSF certified, SOC 2 Type 2 audited, NIST CSF aligned, and HIPAA compliant, with data encrypted in transit and at rest and stored within U.S. borders. It exposes no public developer API; this profile captures the company's public identity, security, and compliance posture.
 image: https://cdn.prod.website-files.com/64cad0eb87ec6044a0027bf1/65c518db03b5cb5358f0883d_HH-HeartSymbol-red-webclip.png
@@ -101,13 +135,24 @@ network: true
 overview: 'Hello Heart is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Digital Health, Cardiovascular, and Blood Pressure.
 
 
-  Hello Heart''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 5
+  Hello Heart''s developer surface includes engineering blog, support, signup flow, and 15 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 14.0
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.46
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,21 +160,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.0
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

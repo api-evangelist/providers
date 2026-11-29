@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.us.test.highnoteplatform.com
@@ -47,7 +51,7 @@ apis:
   description: 'Highnote API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-22); not the provider''s own document.'
   name: Highnote API
   slug: highnoteplatform-com-api
-artifact_total: 11
+artifact_total: 12
 asyncapis:
 - description: ''
   name: Highnoteplatform Com Webhooks
@@ -176,8 +180,36 @@ common:
   title: ''
   type: Website
   url: https://highnoteplatform.com
+- group: commercial
+  href: https://artifacts.apis.io/highnoteplatform-com/terms/highnoteplatform-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/highnoteplatform-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/highnoteplatform-com/privacy/highnoteplatform-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/highnoteplatform-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/highnoteplatform-com/eligibility/highnoteplatform-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/highnoteplatform-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/highnoteplatform-com/ai-preferences/highnoteplatform-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/highnoteplatform-com-ai-preferences.yml
 created: '2026-10-22'
 description: Highnote provides a unified payments platform that enables companies to issue and manage card programs, accept payments, offer credit products, and move money across various rails. It serves businesses that need embedded finance solutions, including issuers, merchants, platforms, and vertical SaaS providers.
+finops:
+- has_sources: true
+  method: derived
+  name: Highnote Finops
+  primary_unit: ''
+  service_category: ''
+  slug: highnoteplatform-com-finops
+  template: true
 image: https://highnote.com/img/og/home-og.jpg
 json_schemas:
 - name: PostGraphqlRequest
@@ -202,15 +234,15 @@ overview: 'Highnote is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Highnote catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Highnote''s developer surface includes authentication, support, pricing, changelog, engineering blog, API reference, getting-started guide, and 20 more developer resources.'
+  Highnote''s developer surface includes authentication, support, pricing, changelog, engineering blog, API reference, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Highnoteplatform Com Plans Pricing
+- name: Highnote Plans Pricing
   plan_count: 4
   slug: highnoteplatform-com-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Highnoteplatform Com Rate Limits
+  name: Highnote Rate Limits
   slug: highnoteplatform-com-rate-limits
 rules:
 - authorship: generated
@@ -227,29 +259,40 @@ rules:
   slug: highnoteplatform-com-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 48.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.19
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 80.8
     catalog_earned_first_party: 24.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 29.5
-    developer_ergonomics: 36.3
-    discoverability: 74.1
-    operational_transparency: 63.2
+    contract_quality: 29.7
+    developer_ergonomics: 49.4
+    discoverability: 75.0
+    operational_transparency: 64.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.0
+  previous_composite: 48.2
   provenance:
     conformance: derived
     contracts:
@@ -264,21 +307,22 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/highnoteplatform-com/highnoteplatform-com-2026-11-03T133407.png
 security:
 - kind: authentication
-  name: Highnoteplatform Com Authentication
+  name: Highnote Authentication
   slug: highnoteplatform-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Highnoteplatform Com Domain Security
+  name: Highnote Domain Security
   slug: highnoteplatform-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

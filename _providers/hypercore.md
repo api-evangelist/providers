@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hypercore's production GraphQL API for private-credit loan management — a single GraphQL endpoint covering loans, equities, clients, funding sources, documents, statements, data tables, deal onboardin
@@ -145,6 +149,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hypercore/terms/hypercore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hypercore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hypercore/privacy/hypercore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hypercore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hypercore/compliance/hypercore-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hypercore-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hypercore/eligibility/hypercore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hypercore-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hypercore/data-license/hypercore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hypercore-data-license.yml
 created: '2026-07-17'
 description: Hypercore is a loan management and servicing platform built for private credit lenders, venture debt funds, and commercial real estate financiers. It manages loans end to end — from pipeline and deal onboarding through origination, funding-source allocation, servicing, and maturity — with automation, portfolio business intelligence, and an AI admin agent for loan workflows. The platform exposes a production GraphQL API (single endpoint at api.hypercore.ai/graphql, Docusaurus-documented at docs.hypercore.ai) covering loans, equities, clients, funding sources, documents, statements, data tables, notifications, imports, and a maker/checker change-request approval workflow. Hypercore is a Y Combinator and Insight Partners backed company headquartered in Tel Aviv, Israel, and is SOC 2 Type II certified.
 image: https://cdn.prod.website-files.com/657c16376a943cd358275fbf/65b8e695eeb2a467898bbd02_Open%20graph.png
@@ -156,13 +185,24 @@ network: true
 overview: 'Hypercore is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Loan Management, Private Credit, Lending, and Venture Debt.
 
 
-  Hypercore''s developer surface includes documentation, API reference, authentication, changelog, engineering blog, support, and 16 more developer resources.'
-random_paper: 17
+  Hypercore''s developer surface includes documentation, API reference, authentication, changelog, engineering blog, support, and 21 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 31.8
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 31.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.96
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -170,12 +210,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 8.9
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -184,7 +224,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 31.8
+  previous_composite: 35.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -195,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

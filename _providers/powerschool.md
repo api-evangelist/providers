@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Powerschool Agentic Access
+  name: PowerSchool Agentic Access
   operation_count: 15
   slug: powerschool-agentic-access
   summary_line: 15 operations · 2 acting
@@ -212,25 +216,30 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/powerschool-section.json
+- group: other
+  href: https://artifacts.apis.io/powerschool/compliance/powerschool-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/powerschool-compliance.yml
 created: 2026-06-13
 description: PowerSchool is the leading provider of cloud-based K-12 student information system (SIS) software in North America, serving over 5,300 districts and 17 million students across 56 states and provinces. The PowerSchool REST API enables third-party developers and district integrators to access and manipulate student records, grades, attendance, enrollment, scheduling, and district-level reporting data programmatically. Authentication is handled via OAuth 2.0 client credentials, with client IDs and secrets provisioned through the PowerSchool Plugin Management Dashboard. PowerSchool supports 75+ certified third-party integrations and custom API partnerships aligned with Ed-Fi Alliance and 1EdTech interoperability standards.
 examples:
 - key_count: 1
-  name: Powerschool Get Schools Response
+  name: PowerSchool Get Schools Response
   slug: powerschool-get-schools-response
 - key_count: 1
-  name: Powerschool Get Students Response
+  name: PowerSchool Get Students Response
   slug: powerschool-get-students-response
 - key_count: 5
-  name: Powerschool Oauth Token Request
+  name: PowerSchool Oauth Token Request
   slug: powerschool-oauth-token-request
 - key_count: 5
-  name: Powerschool Powerquery Section Enrollments Request
+  name: PowerSchool Powerquery Section Enrollments Request
   slug: powerschool-powerquery-section-enrollments-request
 finops:
 - has_sources: false
   method: generated
-  name: Powerschool Finops
+  name: PowerSchool Finops
   primary_unit: ''
   service_category: ''
   slug: powerschool-finops
@@ -252,25 +261,25 @@ jsonld:
   property_count: 13
   slug: powerschool-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: PowerSchool
 nav: Providers
 network: true
-overview: 'PowerSchool publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Courses API, District API, and 5 more. Tagged areas include K-12, Education, Student Information System, SIS, and Students.
+overview: 'PowerSchool publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Courses API, District API, and 5 more. Tagged areas include K-12, Education, Student Information System, SIS, and Students.
 
 
   The PowerSchool catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PowerSchool''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
+  PowerSchool''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Powerschool Plans Pricing
+- name: PowerSchool Plans Pricing
   plan_count: 3
   slug: powerschool-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Powerschool Rate Limits
+  name: PowerSchool Rate Limits
   slug: powerschool-rate-limits
 rules:
 - authorship: generated
@@ -286,9 +295,26 @@ rules:
   slug: powerschool-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 18.4
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.17
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
@@ -296,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 56.7
+    contract_quality: 62.8
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 33.6
+    operational_transparency: 19.0
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -315,9 +341,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -325,15 +351,15 @@ score:
 screenshot: https://apis.io/screenshots/powerschool/powerschool-2026-06-20T192035.png
 security:
 - kind: authentication
-  name: Powerschool Authentication
+  name: PowerSchool Authentication
   slug: powerschool-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Powerschool Domain Security
+  name: PowerSchool Domain Security
   slug: powerschool-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Powerschool Trust Center
+  name: PowerSchool Trust Center
   slug: powerschool-trust-center
   summary_line: SOC 2, ISO 27001
 slug: powerschool

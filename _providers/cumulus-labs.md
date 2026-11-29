@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenAI-compatible HTTP inference gateway. One client works against every upstream provider; per-workflow routing rules pick the model, provider, and infrastructure, with a layered exact/prefix/semanti
@@ -127,6 +131,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cumulus-labs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cumulus-labs/terms/cumulus-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cumulus-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cumulus-labs/privacy/cumulus-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cumulus-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cumulus-labs/eligibility/cumulus-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cumulus-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cumulus-labs/ai-preferences/cumulus-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cumulus-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cumulus-labs/data-license/cumulus-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cumulus-labs-data-license.yml
 created: '2026-07-17'
 description: Cumulus Labs is a Y Combinator (W26) company building a unified inference platform for production AI. Cumulus consolidates the eight subsystems teams normally assemble from separate vendors — an OpenAI-compatible gateway, a per-workflow router, a layered prompt/KV cache, request-level observability, continuous shadow evaluation, one-click LoRA fine-tuning, custom open-weight hosting, and the proprietary Ion inference engine running on NVIDIA Grace and Blackwell GPUs — behind a single OpenAI-compatible API at api.cumuluslabs.io/v1. Ion's custom attention kernels deliver 30-50% more throughput than stock vLLM and SGLang, and the gateway is a drop-in replacement for the OpenAI, Anthropic, LangChain, LlamaIndex, and Vercel AI SDKs — change one line of configuration and keep your existing code.
 image: https://cumuluslabs.io/cumulus-logo/Cumulus-White.svg
@@ -142,13 +171,24 @@ network: true
 overview: 'Cumulus Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Inference, LLM, AI Infrastructure, and GPU.
 
 
-  Cumulus Labs'' developer surface includes engineering blog, documentation, getting-started guide, API reference, support, authentication, and 13 more developer resources.'
-random_paper: 21
+  Cumulus Labs'' developer surface includes engineering blog, documentation, getting-started guide, API reference, support, authentication, and 18 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 26.8
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 28.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.44
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -156,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 26.8
+    operational_transparency: 4.8
+  previous_composite: 28.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -171,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

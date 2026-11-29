@@ -1,15 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -20,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
-  human_in_the_loop: 1
+- acting_count: 69
+  human_in_the_loop: 2
   name: Amazon Application Migration Service Agentic Access
-  operation_count: 45
+  operation_count: 95
   slug: amazon-application-migration-service-agentic-access
-  summary_line: 45 operations · 36 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 95 operations · 69 acting · 2 human-in-the-loop
+api_count: 12
 apis:
 - baseURL: https://mgn.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -107,7 +116,7 @@ apis:
   description: The Application Migration Service Operations API from Amazon Application Migration Service — 26 operation(s) for application migration service operations.
   name: Amazon Application Migration Service Application Migration Service Operations API
   slug: amazon-application-migration-service-operations-api
-artifact_total: 355
+artifact_total: 371
 collections:
 - collection_type: open
   name: Amazon Application Migration Service Applications API
@@ -140,6 +149,131 @@ collections:
   name: Amazon Application Migration Service Applications Waves API
   slug: open-amazon-application-migration-service-waves-api
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: operate
+  href: https://artifacts.apis.io/amazon-application-migration-service/rate-limits/amazon-application-migration-service-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-application-migration-service-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-application-migration-service/plans/amazon-application-migration-service-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-application-migration-service-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-migration-service/rules/amazon-application-migration-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-application-migration-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-migration-service/rules/amazon-application-migration-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-application-migration-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-migration-service/rules/amazon-application-migration-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-application-migration-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-migration-service/json-ld/amazon-application-migration-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-application-migration-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-application-migration-service/vocabulary/amazon-application-migration-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-application-migration-service-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-migration-service/data-model/amazon-application-migration-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-application-migration-service-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-application-migration-service/cli/amazon-application-migration-service-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-application-migration-service-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/mgn/latest/APIReference/Welcome.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: other
+  href: https://artifacts.apis.io/amazon-application-migration-service/hosts/amazon-application-migration-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-application-migration-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-application-migration-service/vendors/amazon-application-migration-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-application-migration-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-application-migration-service/packages/amazon-application-migration-service-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-application-migration-service-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://aws.amazon.com/service-terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/application-migration-service/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.aws.amazon.com/mgn/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-application-migration-service/security/amazon-application-migration-service-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-application-migration-service-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-application-migration-service/capabilities/amazon-application-migration-service-capability-edges.yml
   title: ''
@@ -521,6 +655,42 @@ integrations:
 - Amazon S3
 - AWS KMS
 json_schemas:
+- name: CreateNetworkMigrationDefinitionRequest
+  property_count: 11
+  slug: amazon-application-migration-service-create-network-migration-definition-request
+- name: ListNetworkMigrationMapperSegmentConstructsRequest
+  property_count: 6
+  slug: amazon-application-migration-service-list-network-migration-mapper-segment-constructs-request
+- name: NetworkMigrationDefinition
+  property_count: 14
+  slug: amazon-application-migration-service-network-migration-definition
+- name: NetworkMigrationMapperSegment
+  property_count: 15
+  slug: amazon-application-migration-service-network-migration-mapper-segment
+- name: PutSourceServerActionRequest
+  property_count: 14
+  slug: amazon-application-migration-service-put-source-server-action-request
+- name: PutTemplateActionRequest
+  property_count: 14
+  slug: amazon-application-migration-service-put-template-action-request
+- name: SourceServerActionDocument
+  property_count: 12
+  slug: amazon-application-migration-service-source-server-action-document
+- name: SourceServer
+  property_count: 14
+  slug: amazon-application-migration-service-source-server
+- name: StartNetworkMigrationMappingUpdateRequest
+  property_count: 4
+  slug: amazon-application-migration-service-start-network-migration-mapping-update-request
+- name: TemplateActionDocument
+  property_count: 13
+  slug: amazon-application-migration-service-template-action-document
+- name: UpdateNetworkMigrationDefinitionRequest
+  property_count: 10
+  slug: amazon-application-migration-service-update-network-migration-definition-request
+- name: Wave
+  property_count: 9
+  slug: amazon-application-migration-service-wave
 - name: ApplicationAggregatedStatus
   property_count: 4
   slug: application-migration-service-application-aggregated-status
@@ -1132,14 +1302,22 @@ modified: '2026-09-16'
 name: Amazon Application Migration Service
 nav: Providers
 network: true
-overview: 'Amazon Application Migration Service publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Exports API, Jobs API, and 9 more. Tagged areas include Amazon Application Migration Service, Migration, Lift And Shift, Amazon Web Services, and Cloud Migration.
+overview: 'Amazon Application Migration Service is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Applications API, Exports API, Jobs API, and 9 more. Tagged areas include Amazon Application Migration Service, Migration, Lift And Shift, Amazon Web Services, and Cloud Migration.
 
 
-  The Amazon Application Migration Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Application Migration Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Application Migration Service''s developer surface includes authentication and 10 more developer resources.'
-random_paper: 4
+  Amazon Application Migration Service''s developer surface includes sandbox, CLI, support, signup flow, pricing, getting-started guide, documentation, and 32 more developer resources.'
+plans:
+- name: Amazon Application Migration Service Plans Pricing
+  plan_count: 2
+  slug: amazon-application-migration-service-plans-pricing
+random_paper: 10
+rate_limits:
+- limit_count: 24
+  name: Amazon Application Migration Service Rate Limits
+  slug: amazon-application-migration-service-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -1153,6 +1331,18 @@ rules:
     warn: 3
   slug: amazon-application-migration-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Application Migration Service API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-application-migration-service-rules
+- authorship: generated
   effective_rule_count: 69
   extends:
   - spectral:oas
@@ -1165,45 +1355,62 @@ rules:
     warn: 12
   slug: amazon-application-migration-service-spectral-rules
 score:
-  band: thin
-  composite: 31.7
+  band: exemplar
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 67.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.17
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 33
+    catalog_earned: 86.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 68.4
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 30.7
+    contract_quality: 82.1
+    developer_ergonomics: 69.0
+    discoverability: 80.4
+    operational_transparency: 64.3
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 16.7
-      total: 12
+      marker_coverage: 92.3
+      total: 13
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 11.1
 screenshot: https://apis.io/screenshots/amazon-application-migration-service/amazon-application-migration-service-2026-07-25T195925.png
 security:
 - kind: authentication
@@ -1218,6 +1425,10 @@ security:
   name: Amazon Application Migration Service Vulnerability Disclosure
   slug: amazon-application-migration-service-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Application Migration Service Trust Center
+  slug: amazon-application-migration-service-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-application-migration-service
 tags:
 - Amazon Application Migration Service

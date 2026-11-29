@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'GoReplay captures live HTTP traffic with libpcap and replays it against a test target, letting teams validate deploys, configuration changes and infrastructure changes against real production traffic '
@@ -132,12 +136,27 @@ common:
   title: ''
   type: DomainSecurity
   url: security/goreplay-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/goreplay/terms/goreplay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goreplay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goreplay/eligibility/goreplay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goreplay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/goreplay/data-license/goreplay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goreplay-data-license.yml
 created: '2026-03-26'
 description: GoReplay is an open source network traffic capture and replay tool, distributed as a single `gor` binary under LGPL-3.0, that records live HTTP traffic on a server and replays it against another environment for shadow testing, load testing with real production traffic, and debugging. It sits off the critical path rather than acting as a proxy, captures via libpcap without application changes, and can filter, rewrite or hand each message to external middleware before replay. A commercial GoReplay PRO edition ($2,950/year) adds Amazon S3 capture storage, binary protocol support, keep-alive TCP session recognition and dedicated support. GoReplay publishes no HTTP API of its own; its machine-readable contract is the CLI flag surface plus a documented middleware STDIN/STDOUT wire protocol.
 finops:
 - has_sources: false
   method: generated
-  name: Goreplay Finops
+  name: GoReplay Finops
   primary_unit: request
   service_category: API
   slug: goreplay-finops
@@ -151,21 +170,32 @@ network: true
 overview: 'GoReplay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Testing, HTTP Traffic, Load Testing, Network Capture, and Open Source.
 
 
-  GoReplay''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, CLI, changelog, and 12 more developer resources.'
+  GoReplay''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, CLI, changelog, and 15 more developer resources.'
 plans:
-- name: Goreplay Plans Pricing
+- name: GoReplay Plans Pricing
   plan_count: 2
   slug: goreplay-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Goreplay Rate Limits
+  name: GoReplay Rate Limits
   slug: goreplay-rate-limits
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 26.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -173,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 26.5
+    operational_transparency: 19.0
+  previous_composite: 25.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -188,9 +218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,7 +229,7 @@ score:
 screenshot: https://apis.io/screenshots/goreplay/goreplay-2026-06-20T182250.png
 security:
 - kind: domain-security
-  name: Goreplay Domain Security
+  name: GoReplay Domain Security
   slug: goreplay-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: goreplay

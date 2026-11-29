@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Managed Cloud REST surface covering OAuth auth, a Proxy API to a Core instance, Data API, Filters API, Alerts API, and the MCP endpoint. Auth via API keys or OAuth.
@@ -375,12 +379,37 @@ common:
   title: ''
   type: Contact
   url: mailto:sales@blnkfinance.com
+- group: commercial
+  href: https://artifacts.apis.io/blnkfinance/terms/blnkfinance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blnkfinance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blnkfinance/privacy/blnkfinance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blnkfinance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blnkfinance/compliance/blnkfinance-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blnkfinance-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/blnkfinance/eligibility/blnkfinance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blnkfinance-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blnkfinance/data-license/blnkfinance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blnkfinance-data-license.yml
 created: '2026-08-26'
 description: Open-source double-entry ledger for financial products (wallets, loans, payouts, escrow, cards). Available as self-hosted Blnk Core (OSS engine) and Blnk Cloud (managed), plus Blnk Watch for transaction monitoring. Exposes REST APIs with a public OpenAPI spec, hosted MCP servers, llms.txt, and installable agent skills.
 finops:
 - has_sources: true
   method: derived
-  name: Blnkfinance Finops
+  name: Blnk Finance Finops
   primary_unit: instance
   service_category: ''
   slug: blnkfinance-finops
@@ -395,24 +424,24 @@ modified: '2026-08-27'
 name: Blnk Finance
 nav: Providers
 network: true
-overview: 'Blnk Finance publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Backup API, Balance Monitors API, and 7 more. Tagged areas include Fintech, Financial Services, Ledger, Double-Entry, and Payments.
+overview: 'Blnk Finance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Backup API, Balance Monitors API, and 7 more. Tagged areas include Fintech, Financial Services, Ledger, Double-Entry, and Payments.
 
 
   The Blnk Finance catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Blnk Finance''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
+  Blnk Finance''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 42 more developer resources.'
 plans:
-- name: Blnkfinance Plans Pricing
+- name: Blnk Finance Plans Pricing
   plan_count: 8
   slug: blnkfinance-plans-pricing
-- name: Blnkfinance Price Estimates
+- name: Blnk Finance Price Estimates
   plan_count: 0
   slug: blnkfinance-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Blnkfinance Rate Limits
+  name: Blnk Finance Rate Limits
   slug: blnkfinance-rate-limits
 rules:
 - authorship: generated
@@ -428,29 +457,46 @@ rules:
     warn: 1
   slug: blnkfinance-rules
 scopes:
-- name: Blnkfinance Scopes
+- name: Blnk Finance Scopes
   scope_count: 24
   slug: blnkfinance-scopes
   summary_line: 24 scopes
 score:
   band: exemplar
-  composite: 71.7
+  composite: 71.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.29
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 50.5
     developer_ergonomics: 85.7
     discoverability: 60.0
-    operational_transparency: 73.7
-  previous_composite: 70.6
+    operational_transparency: 73.8
+  previous_composite: 71.3
   provenance:
     conformance: first-party
     contracts:
@@ -470,8 +516,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -479,19 +525,19 @@ score:
 screenshot: https://apis.io/screenshots/blnkfinance/blnkfinance-2026-09-02T144933.png
 security:
 - kind: authentication
-  name: Blnkfinance Authentication
+  name: Blnk Finance Authentication
   slug: blnkfinance-authentication
   summary_line: apiKey/http/oauth2 · 0 schemes
 - kind: domain-security
-  name: Blnkfinance Domain Security
+  name: Blnk Finance Domain Security
   slug: blnkfinance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Blnkfinance Vulnerability Disclosure
+  name: Blnk Finance Vulnerability Disclosure
   slug: blnkfinance-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Blnkfinance Trust Center
+  name: Blnk Finance Trust Center
   slug: blnkfinance-trust-center
   summary_line: ISO/IEC 27001, GDPR, SOC 2, PCI DSS, HIPAA
 skill_count: 14

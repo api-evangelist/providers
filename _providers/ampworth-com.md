@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Ampworth Com Agentic Access
+  name: ampworth-com Agentic Access
   operation_count: 31
   slug: ampworth-com-agentic-access
   summary_line: 31 operations · 11 acting
@@ -52,20 +56,23 @@ api_count: 1
 apis:
 - baseURL: https://ampworth.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The MCS and ENA methods, run over a request.
   name: ampworth-com Calculators API
   slug: ampworth-com-calculators-api
 - baseURL: https://ampworth.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Where everything else is.
   name: ampworth-com Discovery API
   slug: ampworth-com-discovery-api
 - baseURL: https://ampworth.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The guides, articles and question sets.
   name: ampworth-com Documents API
   slug: ampworth-com-documents-api
-artifact_total: 19
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/ampworth-com/agentic-access/ampworth-com-agentic-access.yml
@@ -183,10 +190,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ampworth.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ampworth-com/terms/ampworth-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ampworth-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ampworth-com/privacy/ampworth-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ampworth-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/ampworth-com/ai-preferences/ampworth-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ampworth-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ampworth-com/data-license/ampworth-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ampworth-com-data-license.yml
 created: '2026-10-29'
 description: Ampworth provides UK homeowners with clean energy solutions, offering heat pumps, solar panels, and battery storage systems. Their platform includes calculators, guides, and open data APIs that deliver real-time information on energy consumption, savings, and system performance. All data is accessible without authentication, supporting developers and researchers in building tools for sustainable home energy management.
 image: https://ampworth.com/favicon.ico
 json_schemas:
+- name: CalculatorDetail
+  property_count: 8
+  slug: ampworth-com-calculator-detail
+- name: CalculatorList
+  property_count: 3
+  slug: ampworth-com-calculator-list
 - name: CategoryList
   property_count: 3
   slug: ampworth-com-category-list
@@ -219,21 +252,21 @@ modified: '2026-10-29'
 name: ampworth-com
 nav: Providers
 network: true
-overview: 'ampworth-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Calculators API, Discovery API, and Documents API. Tagged areas include Company, Energy, Heat Pumps, Solar, and Batteries.
+overview: 'ampworth-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Calculators API, Discovery API, and Documents API. Tagged areas include Company, Energy, Heat Pumps, Solar, and Batteries.
 
 
   The ampworth-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ampworth-com''s developer surface includes CLI, changelog, support, documentation, API reference, getting-started guide, and 19 more developer resources.'
+  ampworth-com''s developer surface includes CLI, changelog, support, documentation, API reference, getting-started guide, and 23 more developer resources.'
 plans:
-- name: Ampworth Com Plans Pricing
+- name: ampworth-com Plans Pricing
   plan_count: 0
   slug: ampworth-com-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Ampworth Com Rate Limits
+  name: ampworth-com Rate Limits
   slug: ampworth-com-rate-limits
 rules:
 - authorship: generated
@@ -249,28 +282,45 @@ rules:
     warn: 1
   slug: ampworth-com-rules
 scopes:
-- name: Ampworth Com Scopes
+- name: ampworth-com Scopes
   scope_count: 0
   slug: ampworth-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 13.2
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.51
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 59.7
-    developer_ergonomics: 25.6
+    contract_quality: 69.9
+    developer_ergonomics: 42.3
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -285,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.2
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,21 +351,21 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ampworth-com/ampworth-com-2026-11-03T120825.png
 security:
 - kind: authentication
-  name: Ampworth Com Authentication
+  name: ampworth-com Authentication
   slug: ampworth-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ampworth Com Domain Security
+  name: ampworth-com Domain Security
   slug: ampworth-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

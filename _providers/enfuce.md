@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -85,6 +89,11 @@ apis:
   slug: enfuce-update-card-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/enfuce/capabilities/enfuce-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/enfuce-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/enfuce/plans/enfuce-plans-pricing.yml
   title: ''
@@ -216,6 +225,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/enfuce
+- group: commercial
+  href: https://artifacts.apis.io/enfuce/terms/enfuce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enfuce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enfuce/privacy/enfuce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enfuce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enfuce/eligibility/enfuce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enfuce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/enfuce/data-license/enfuce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enfuce-data-license.yml
 created: '2026-09-21'
 description: Enfuce provides a cloud‑native, tenant‑isolated, API‑first platform for card issuing, processing, licensing, ledger, fraud & dispute management, and data analytics. It serves banks, fintechs, fleet providers and enterprises, offering real‑time decisioning at scale, modular services, and compliance with PSD3, DORA and AMLA standards.
 finops:
@@ -232,13 +261,13 @@ modified: '2026-09-21'
 name: Enfuce
 nav: Providers
 network: true
-overview: 'Enfuce publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorisation Request API, Create Card API, Create PIN Control access token API, and 4 more. Tagged areas include Company, Payments, Card Issuing, Fintech, and API Platform.
+overview: 'Enfuce publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authorisation Request API, Create Card API, Create PIN Control access token API, and 4 more. Tagged areas include Company, Payments, Card Issuing, Fintech, and API Platform.
 
 
   The Enfuce catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Enfuce''s developer surface includes changelog, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 22 more developer resources.'
+  Enfuce''s developer surface includes changelog, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 27 more developer resources.'
 plans:
 - name: Enfuce Plans Pricing
   plan_count: 0
@@ -263,23 +292,40 @@ rules:
   slug: enfuce-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.95
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 49.9
-    developer_ergonomics: 31.5
-    discoverability: 74.1
-    operational_transparency: 39.5
-  previous_composite: 50.9
+    contract_quality: 56.7
+    developer_ergonomics: 49.4
+    discoverability: 75.0
+    operational_transparency: 52.4
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -295,10 +341,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

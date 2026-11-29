@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Singapore transport information
@@ -66,10 +70,21 @@ name: Land Transport Authority DataMall, Singapore
 nav: Providers
 network: true
 overview: Land Transport Authority DataMall, Singapore is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Transportation and Public APIs.
-random_paper: 9
+random_paper: 7
 score:
   band: minimal
-  composite: 5.2
+  composite: 3.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.57
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -83,22 +98,23 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 46.4
+    discoverability: 39.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 5.2
+  previous_composite: 3.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -107,7 +123,7 @@ score:
 screenshot: https://apis.io/screenshots/land-transport-authority-datamall-singapore/land-transport-authority-datamall-singapore-2026-06-20T184256.png
 security:
 - kind: domain-security
-  name: Land Transport Authority Datamall Singapore Domain Security
+  name: Land Transport Authority DataMall, Singapore Domain Security
   slug: land-transport-authority-datamall-singapore-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: land-transport-authority-datamall-singapore

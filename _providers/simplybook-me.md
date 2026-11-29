@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation for SimplyBook.me
@@ -147,6 +151,26 @@ common:
   title: ''
   type: SignUp
   url: https://simplybook.me/en/default/registration
+- group: commercial
+  href: https://artifacts.apis.io/simplybook-me/terms/simplybook-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simplybook-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simplybook-me/eligibility/simplybook-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simplybook-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simplybook-me/ai-preferences/simplybook-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simplybook-me-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simplybook-me/data-license/simplybook-me-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simplybook-me-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Help center API page provides HTML documentation but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -180,12 +204,12 @@ overview: 'SimplyBook.me is listed with 2 APIs on the [APIs.io](https://apis.io/
   The SimplyBook.me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SimplyBook.me''s developer surface includes engineering blog, getting-started guide, documentation, API reference, pricing, signup flow, and 16 more developer resources.'
+  SimplyBook.me''s developer surface includes engineering blog, getting-started guide, documentation, API reference, pricing, signup flow, and 20 more developer resources.'
 plans:
-- name: Simplybook Me Plans Pricing
+- name: SimplyBook.me Plans Pricing
   plan_count: 5
   slug: simplybook-me-plans-pricing
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -201,23 +225,40 @@ rules:
   slug: simplybook-me-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.54
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 19.9
-    developer_ergonomics: 22.6
+    contract_quality: 22.7
+    developer_ergonomics: 45.2
     discoverability: 60.7
-    operational_transparency: 5.3
-  previous_composite: 37.4
+    operational_transparency: 9.5
+  previous_composite: 37.5
   provenance:
     conformance: derived
     contracts:
@@ -231,17 +272,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/simplybook-me/simplybook-me-2026-11-03T143229.png
 security:
 - kind: domain-security
-  name: Simplybook Me Domain Security
+  name: SimplyBook.me Domain Security
   slug: simplybook-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: simplybook-me

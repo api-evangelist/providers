@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 42.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The WordPress REST API served by mailoptin.io, plus the Model Context Protocol server exposed through the WordPress MCP Adapter at the mcp namespace. The REST root is a public, self-describing route i
@@ -172,12 +176,27 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mailoptin-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailoptin/terms/mailoptin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailoptin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailoptin/privacy/mailoptin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailoptin-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailoptin/data-license/mailoptin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailoptin-data-license.yml
 created: '2026-08-12'
 description: 'MailOptin is a WordPress lead-generation and email-automation plugin that converts website visitors into subscribers with popups, slide-ins, notification bars and inline optin forms, then sends one-off newsletters and event-triggered automated emails. It connects WordPress to more than sixty email marketing platforms, CRMs, form plugins, e-commerce and membership systems — Mailchimp, ActiveCampaign, HubSpot, AWeber, Klaviyo, Brevo, Salesforce, WooCommerce and others — and can post optin submissions to an arbitrary endpoint through a generic webhook connection. MailOptin is self-hosted software rather than a hosted service: it publishes no product API, no OpenAPI and no client SDK, and all functionality runs inside the customer''s own WordPress installation. Its own website, mailoptin.io, runs WordPress and does serve a public self-describing REST API together with an OAuth-protected Model Context Protocol server.'
 finops:
 - has_sources: true
   method: derived
-  name: Mailoptin Finops
+  name: MailOptin Finops
   primary_unit: license
   service_category: ''
   slug: mailoptin-finops
@@ -198,29 +217,40 @@ overview: 'MailOptin is listed with 1 API on the [APIs.io](https://apis.io/) net
   The MailOptin catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MailOptin''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 19 more developer resources.'
+  MailOptin''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 22 more developer resources.'
 plans:
-- name: Mailoptin Plans Pricing
+- name: MailOptin Plans Pricing
   plan_count: 4
   slug: mailoptin-plans-pricing
-- name: Mailoptin Price Estimates
+- name: MailOptin Price Estimates
   plan_count: 0
   slug: mailoptin-price-estimates
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Mailoptin Rate Limits
+  name: MailOptin Rate Limits
   slug: mailoptin-rate-limits
 scopes:
-- name: Mailoptin Scopes
+- name: MailOptin Scopes
   scope_count: 1
   slug: mailoptin-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.7
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 46.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.68
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -228,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 50.7
+    operational_transparency: 26.2
+  previous_composite: 48.7
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -243,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/mailoptin/mailoptin-2026-08-17T124048.png
 security:
 - kind: authentication
-  name: Mailoptin Authentication
+  name: MailOptin Authentication
   slug: mailoptin-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Mailoptin Domain Security
+  name: MailOptin Domain Security
   slug: mailoptin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mailoptin

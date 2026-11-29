@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 339
-  human_in_the_loop: 15
+- acting_count: 367
+  human_in_the_loop: 16
   name: Dokploy Agentic Access
-  operation_count: 526
+  operation_count: 583
   slug: dokploy-agentic-access
-  summary_line: 526 operations · 339 acting · 15 human-in-the-loop
-api_count: 2
+  summary_line: 583 operations · 367 acting · 16 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://your-dokploy-instance.com/api
   baseurl_source: declared
@@ -590,6 +594,11 @@ common:
   title: ''
   type: Blog
   url: https://dokploy.com/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/dokploy/data-license/dokploy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dokploy-data-license.yml
 created: '2026-05-25'
 description: Dokploy is an open-source, self-hostable Platform-as-a-Service (PaaS) — an alternative to Heroku, Vercel, and Netlify — that deploys applications, Docker Compose stacks, and managed databases across one or many servers using Docker and Docker Swarm, with Traefik handling routing and TLS.
 finops:
@@ -610,13 +619,13 @@ modified: '2026-05-25'
 name: Dokploy
 nav: Providers
 network: true
-overview: 'Dokploy publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, AI API, Application API, and 54 more. Tagged areas include Platform-as-a-Service, Self-Hosted, Open Source, Docker, and Docker Swarm.
+overview: 'Dokploy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Admin API, AI API, Application API, and 54 more. Tagged areas include Platform-as-a-Service, Self-Hosted, Open Source, Docker, and Docker Swarm.
 
 
   The Dokploy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dokploy''s developer surface includes authentication, documentation, API reference, pricing, CLI, code examples, engineering blog, and 18 more developer resources.'
+  Dokploy''s developer surface includes authentication, documentation, API reference, pricing, CLI, code examples, engineering blog, and 19 more developer resources.'
 plans:
 - name: Dokploy Plans Pricing
   plan_count: 3
@@ -624,7 +633,7 @@ plans:
 - name: Dokploy Price Estimates
   plan_count: 0
   slug: dokploy-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Dokploy Rate Limits
@@ -644,9 +653,26 @@ rules:
   slug: dokploy-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.69
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -654,13 +680,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 49.8
+    contract_quality: 58.2
     developer_ergonomics: 61.9
-    discoverability: 65.0
-    operational_transparency: 39.5
-  previous_composite: 46.9
+    discoverability: 71.7
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -674,8 +706,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

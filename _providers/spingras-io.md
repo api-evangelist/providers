@@ -1,0 +1,154 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.1
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/spingras-io/llms/spingras-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spingras-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/spingras-io/hosts/spingras-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spingras-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spingras-io/vendors/spingras-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spingras-io-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://spingras.io/privacy
+- group: auth
+  href: https://artifacts.apis.io/spingras-io/security/spingras-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/spingras-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://spingras.io/
+coverage:
+  checked: '2026-11-25'
+  detail: SpinGras offers AI consulting services and does not provide a public API.
+  evidence:
+  - status: 200
+    url: https://spingras.io/
+  reason: not-a-software-company
+  state: none
+created: '2026-11-25'
+description: SpinGras provides AI literacy training and AI agent development services for teams. Based in Amsterdam, they help organisations comply with the EU AI Act by offering workshops, 90‑day rollouts, and ongoing retainer support. Their expertise spans retail, e‑commerce, hospitality and more, delivering custom AI models built on the client’s own data stack. SpinGras emphasizes data privacy, using Cloudflare, Umami, Cal.com and Proton for hosting, analytics and email, and does not sell personal data.
+image: https://spingras.io/images/og.png?v=2
+layout: provider
+modified: '2026-11-25'
+name: SpinGras
+nav: Providers
+network: true
+overview: SpinGras is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Training, Consulting, Amsterdam, and EU AI Act.
+random_paper: 14
+score:
+  band: minimal
+  composite: 5.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 7.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.52
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: SpinGras Domain Security
+  slug: spingras-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: spingras-io
+tags:
+- Artificial Intelligence
+- Training
+- Consulting
+- Amsterdam
+- EU AI Act
+website: https://spingras.io/
+---

@@ -1,0 +1,293 @@
+---
+access_model:
+  confidence: low
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 34.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: SmoothSign Agentic Access
+  operation_count: 1
+  slug: smoothsign-cc-agentic-access
+  summary_line: 1 operation · 1 acting
+api_count: 1
+apis:
+- baseURL: https://smoothsign.cc/api/public/ai/actions
+  baseurl_source: declared
+  description: The Documents API from SmoothSign — 1 operation(s) for documents.
+  name: SmoothSign Documents API
+  slug: smoothsign-cc-documents-api
+artifact_total: 8
+common:
+- group: agent
+  href: https://artifacts.apis.io/smoothsign-cc/agentic-access/smoothsign-cc-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/smoothsign-cc-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/smoothsign-cc/rules/smoothsign-cc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smoothsign-cc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smoothsign-cc/json-ld/smoothsign-cc-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/smoothsign-cc-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/smoothsign-cc/vocabulary/smoothsign-cc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/smoothsign-cc-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/smoothsign-cc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/smoothsign-cc/data-model/smoothsign-cc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/smoothsign-cc-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/smoothsign-cc/conformance/smoothsign-cc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smoothsign-cc-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/smoothsign-cc/llms/smoothsign-cc-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/smoothsign-cc-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/smoothsign-cc/well-known/smoothsign-cc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smoothsign-cc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smoothsign-cc/hosts/smoothsign-cc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smoothsign-cc-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/smoothsign-cc/vendors/smoothsign-cc-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/smoothsign-cc-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://smoothsign.cc/terms-and-conditions
+- group: auth
+  title: ''
+  type: Security
+  url: https://smoothsign.cc/security
+- group: company
+  title: ''
+  type: Blog
+  url: https://smoothsign.cc/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://smoothsign.cc/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/smoothsign-cc/scopes/smoothsign-cc-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/smoothsign-cc-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/smoothsign-cc/authentication/smoothsign-cc-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/smoothsign-cc-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/smoothsign-cc/security/smoothsign-cc-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/smoothsign-cc-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://smoothsign.cc/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://smoothsign.cc/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://smoothsign.cc/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://smoothsign.cc/register
+- group: operate
+  title: ''
+  type: Support
+  url: https://smoothsign.cc/contact
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://smoothsign.cc/register
+created: '2026-11-24'
+description: SmoothSign provides an easy digital document signing service via email and SMS. Users can register for free, upload documents, and have signers receive secure links and SMS codes to complete signatures. The platform stores signatures encrypted, offers tiered pricing, and emphasizes security and privacy, operating under Bullseye Labs AS in Norway.
+image: https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/44f6d89b-a22d-4948-83eb-e1dac9ef95df
+jsonld:
+- class_count: 2
+  name: Smoothsign Cc Context
+  property_count: 4
+  slug: smoothsign-cc-context
+layout: provider
+modified: '2026-11-24'
+name: SmoothSign
+nav: Providers
+network: true
+overview: 'SmoothSign publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Documents API. Tagged areas include Digital Signing, Email Signing, and SMS Verification.
+
+
+  The SmoothSign catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  SmoothSign''s developer surface includes engineering blog, API reference, authentication, pricing, signup flow, support, getting-started guide, and 17 more developer resources.'
+random_paper: 16
+rules:
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: SmoothSign API Rules
+  rule_count: 34
+  severity_counts:
+    error: 32
+    hint: 0
+    info: 1
+    warn: 1
+  slug: smoothsign-cc-rules
+scopes:
+- name: SmoothSign Scopes
+  scope_count: 1
+  slug: smoothsign-cc-scopes
+  summary_line: 1 scope · authorizationCode
+score:
+  band: developing
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.58
+  coverage:
+    artifact_dirs: 20
+    catalog_earned: 42.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 72.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 36.2
+    contract_governance: 35.6
+    contract_quality: 53.0
+    developer_ergonomics: 39.9
+    discoverability: 64.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: SmoothSign Authentication
+  slug: smoothsign-cc-authentication
+  summary_line: oauth2 · 1 scheme
+- kind: domain-security
+  name: SmoothSign Domain Security
+  slug: smoothsign-cc-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: smoothsign-cc-agent
+  slug: smoothsign-cc-agent
+slug: smoothsign-cc
+tags:
+- Digital Signing
+- Email Signing
+- SMS Verification
+website: https://smoothsign.cc/
+---

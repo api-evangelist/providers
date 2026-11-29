@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -187,6 +191,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/databricks
+- group: commercial
+  href: https://artifacts.apis.io/mosaicml/data-license/mosaicml-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mosaicml-data-license.yml
 created: '2026-05-25'
 description: MosaicML was a San Francisco-based foundation model training company founded in 2021 by Naveen Rao and Hanlin Tang to make large-scale model training faster and cheaper through algorithmic and systems efficiency. Databricks acquired MosaicML in July 2023 for approximately $1.3 billion and folded the team and platform into Databricks Mosaic AI Research. The MosaicML training platform is now delivered as Databricks Mosaic AI Training (pretraining and finetuning), and the original mosaicml.com domain redirects to the Databricks Mosaic Research microsite. MosaicML's surviving open-source artifacts include Composer (a PyTorch training library with built-in speedup recipes), Streaming (a cloud-native dataset format for efficient distributed training), LLM Foundry (the training code behind Databricks' DBRX foundation model), the Diffusion training stack, and the MCLI command line and Python SDK that orchestrate Pretraining and Finetuning jobs against the managed training service. The
   Mosaic AI Training service itself is accessed exclusively through the MCLI command line, the mosaicml-cli Python SDK, and Databricks workspace integrations — there is no publicly published REST OpenAPI surface for the training control plane. Commercial access requires a Databricks account; pricing is consumption-based via Databricks DBU billing rather than an independent MosaicML pricing page.
@@ -199,13 +208,24 @@ network: true
 overview: 'MosaicML is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Foundation Models, Model Training, Pretraining, and Fine-Tuning.
 
 
-  MosaicML''s developer surface includes getting-started guide, CLI, changelog, documentation, GitHub presence, code examples, engineering blog, and 28 more developer resources.'
-random_paper: 13
+  MosaicML''s developer surface includes getting-started guide, CLI, changelog, documentation, GitHub presence, code examples, engineering blog, and 29 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 17.9
+      score: 10.9
+      weight: 0.15
+    base: 22.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.32
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -213,12 +233,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 10.6
     contract_governance: 0.0
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 45.2
     discoverability: 55.4
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,15 +246,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.0
+  previous_composite: 21.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/mosaicml/mosaicml-2026-06-20T185818.png
 security:
 - kind: domain-security
-  name: Mosaicml Domain Security
+  name: MosaicML Domain Security
   slug: mosaicml-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Mosaicml Vulnerability Disclosure
+  name: MosaicML Vulnerability Disclosure
   slug: mosaicml-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mosaicml

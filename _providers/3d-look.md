@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API to create a person, upload front and side photos, and asynchronously retrieve 80+ calculated body measurements for made-to-measure apparel, uniforms, and size recommendation.
@@ -144,6 +148,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/3d-look-llms.txt
+- group: other
+  href: https://artifacts.apis.io/3d-look/privacy/3d-look-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3d-look-privacy-policy.yml
 created: '2026-07-17'
 description: '3DLOOK is an AI-powered body measurement and mobile body-scanning company whose computer-vision technology extracts 80+ accurate body measurements and 3D body models from just two smartphone photos. It offers two developer products: SAIA Perfect Fit / Mobile Tailor (a made-to-measure and size-recommendation API for apparel, uniforms, and on-demand manufacturing) and FitXpress (a body-composition and health/fitness insights API delivering weight prediction, BMI, body-fat, BMR, and 2D/3D body-progress visualization). Both expose REST APIs with API-key authentication, a JavaScript SDK, native iOS and Android capture SDKs, and embeddable photo-capture and measurement widgets.'
 image: https://3dlook.ai/wp-content/uploads/2024/12/fitxpress.jpg
@@ -155,7 +164,7 @@ network: true
 overview: '3D Look is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Body Measurement, Computer Vision, Artificial Intelligence, and Apparel.
 
 
-  3D Look''s developer surface includes documentation, API reference, pricing, support, authentication, and 16 more developer resources.'
+  3D Look''s developer surface includes documentation, API reference, pricing, support, authentication, and 17 more developer resources.'
 plans:
 - name: 3D Look Plans Pricing
   plan_count: 6
@@ -163,9 +172,20 @@ plans:
 random_paper: 9
 score:
   band: thin
-  composite: 30.2
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 12.1
+      score: 10.3
+      weight: 0.15
+    base: 28.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.25
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -173,13 +193,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.2
+    operational_transparency: 4.8
+  previous_composite: 28.3
   provenance:
     mcp: derived
   regulatory:
@@ -187,9 +207,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

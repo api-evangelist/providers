@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Arithym provides a precision math engine accessible via an MCP endpoint. The API requires an API key and OAuth authentication.
@@ -105,6 +109,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/arithym-io
+- group: commercial
+  href: https://artifacts.apis.io/arithym-xyz/terms/arithym-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arithym-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arithym-xyz/privacy/arithym-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arithym-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arithym-xyz/eligibility/arithym-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arithym-xyz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arithym-xyz/ai-preferences/arithym-xyz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arithym-xyz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arithym-xyz/data-license/arithym-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arithym-xyz-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: API requires authentication via OAuth to access the MCP endpoint, preventing contract discovery.
@@ -124,35 +153,52 @@ network: true
 overview: 'Arithym is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Math, Precision, Engineering, and Science.
 
 
-  Arithym''s developer surface includes authentication, documentation, and 10 more developer resources.'
+  Arithym''s developer surface includes authentication, documentation, and 15 more developer resources.'
 plans:
-- name: Arithym Xyz Plans Pricing
+- name: Arithym Plans Pricing
   plan_count: 4
   slug: arithym-xyz-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Arithym Xyz Rate Limits
+  name: Arithym Rate Limits
   slug: arithym-xyz-rate-limits
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 26.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.34
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 26.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.3
   provenance:
     mcp: derived
   regulatory:
@@ -160,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +216,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Arithym Xyz Authentication
+  name: Arithym Authentication
   slug: arithym-xyz-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Arithym Xyz Domain Security
+  name: Arithym Domain Security
   slug: arithym-xyz-domain-security
   summary_line: TLSv1.3
 slug: arithym-xyz

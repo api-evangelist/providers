@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: The Roblox Open Cloud API is the official external REST surface for Roblox creators, studios, and partners. It exposes universes, places, place publishing, ordered and standard data stores, memory sto
@@ -187,6 +191,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/Roblox/creator-docs/blob/4fc8478587ee7c1a412403d76baff4d0ede578d4/tools/checks/utils/openapi/spectral.yml
+- group: commercial
+  href: https://artifacts.apis.io/roblox/terms/roblox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roblox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roblox/privacy/roblox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roblox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roblox/eligibility/roblox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roblox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roblox/ai-preferences/roblox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roblox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roblox/data-license/roblox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roblox-data-license.yml
 created: '2024-01-01'
 description: 'Roblox is a user-generated content platform where creators build, publish, and monetize immersive 3D experiences using Roblox Studio and the Luau scripting language. Roblox exposes three distinct developer surfaces: the in-engine Luau scripting API (Roblox Engine API) running inside experiences and Studio plugins, the Roblox Studio plugin API for editor tooling, and the Open Cloud API (apis.roblox.com) for external programmatic access from servers, build pipelines, and back-office tools. The Open Cloud surface covers DataStores, Memory Stores, Messaging Service, Place Publishing, Universes, Assets, Inventory, Users, Groups, Notifications, Subscriptions, and Luau Execution, authenticated either with API keys scoped per-resource or with OAuth 2.0 for third-party apps. Roblox also publishes deep documentation for the Engine API at create.roblox.com/docs and the legacy ROBLOX Web APIs that power the website (subdomains such as users.roblox.com, groups.roblox.com, inventory.roblox.com),
   which remain undocumented for third parties.'
@@ -210,12 +239,12 @@ overview: 'Roblox is listed with 8 APIs on the [APIs.io](https://apis.io/) netwo
   The Roblox catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Roblox''s developer surface includes developer portal, documentation, API reference, authentication, status page, support, engineering blog, and 22 more developer resources.'
+  Roblox''s developer surface includes developer portal, documentation, API reference, authentication, status page, support, engineering blog, and 27 more developer resources.'
 plans:
 - name: Roblox Plans Pricing
   plan_count: 1
   slug: roblox-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Roblox Rate Limits
@@ -235,9 +264,20 @@ rules:
   slug: roblox-creator-docs-spectral-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 28.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.53
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 59.0
     catalog_earned_first_party: 15.0
     catalog_gap: 56.0
@@ -245,21 +285,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 45.5
     contract_quality: 0.0
     developer_ergonomics: 33.3
-    discoverability: 78.6
-    operational_transparency: 21.1
-  previous_composite: 29.5
+    discoverability: 71.4
+    operational_transparency: 19.0
+  previous_composite: 30.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

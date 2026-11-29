@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Toolaby App Agentic Access
+  name: toolaby-app Agentic Access
   operation_count: 9
   slug: toolaby-app-agentic-access
   summary_line: 9 operations · 2 acting · 1 human-in-the-loop
@@ -71,7 +75,7 @@ apis:
   description: The Uses API from toolaby-app — 1 operation(s) for uses.
   name: toolaby-app Uses API
   slug: toolaby-app-uses-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/toolaby-app/agentic-access/toolaby-app-agentic-access.yml
@@ -209,8 +213,36 @@ common:
   title: ''
   type: Documentation
   url: https://toolaby.app/docs
+- group: commercial
+  href: https://artifacts.apis.io/toolaby-app/terms/toolaby-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toolaby-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toolaby-app/privacy/toolaby-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toolaby-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toolaby-app/eligibility/toolaby-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toolaby-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/toolaby-app/data-license/toolaby-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/toolaby-app-data-license.yml
 created: '2026-10-30'
 description: Toolaby provides a Chrome extension payment platform that lets developers collect licences, subscriptions, free trials, and paywalls directly through their own Stripe accounts. It charges a 0.5% transaction fee or a flat $25 per month per workspace, offering flexible pricing for SaaS products integrated into browser extensions. The service includes account management, licensing controls, and subscription handling, aiming to simplify monetization for extension developers.
+finops:
+- has_sources: true
+  method: derived
+  name: toolaby-app Finops
+  primary_unit: seat
+  service_category: ''
+  slug: toolaby-app-finops
+  template: false
 image: https://toolaby.app/og.png
 json_schemas:
 - name: AnalyticsSummary
@@ -241,18 +273,18 @@ modified: '2026-10-30'
 name: toolaby-app
 nav: Providers
 network: true
-overview: 'toolaby-app publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Customers API, Grants API, and 1 more. Tagged areas include Company, Payments, Chrome Extension, Stripe, and Licensing.
+overview: 'toolaby-app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analytics API, Customers API, Grants API, and 1 more. Tagged areas include Company, Payments, Chrome Extension, Stripe, and Licensing.
 
 
   The toolaby-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  toolaby-app''s developer surface includes pricing, changelog, getting-started guide, API reference, authentication, documentation, and 23 more developer resources.'
+  toolaby-app''s developer surface includes pricing, changelog, getting-started guide, API reference, authentication, documentation, and 27 more developer resources.'
 plans:
-- name: Toolaby App Plans Pricing
+- name: toolaby-app Plans Pricing
   plan_count: 2
   slug: toolaby-app-plans-pricing
-random_paper: 0
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -267,30 +299,47 @@ rules:
     warn: 1
   slug: toolaby-app-rules
 score:
-  band: developing
-  composite: 42.2
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.61
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 70.8
+    artifact_dirs: 31
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 1.2
   facets:
-    access_clarity: 43.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 32.6
-    discoverability: 73.2
-    operational_transparency: 18.4
+    contract_quality: 68.5
+    developer_ergonomics: 46.9
+    discoverability: 83.9
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.1
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,25 +354,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/toolaby-app/toolaby-app-2026-11-03T145057.png
 security:
 - kind: authentication
-  name: Toolaby App Authentication
+  name: toolaby-app Authentication
   slug: toolaby-app-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Toolaby App Domain Security
+  name: toolaby-app Domain Security
   slug: toolaby-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Toolaby App Vulnerability Disclosure
+  name: toolaby-app Vulnerability Disclosure
   slug: toolaby-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: toolaby-app

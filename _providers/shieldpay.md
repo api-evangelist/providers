@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API to manage payment workflows end to end — create projects, manage payers and payees, run KYC verification, and authorise payments to disburse funds securely. Secured with mTLS + API key + RSA-
@@ -181,6 +185,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/shieldpay-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/shieldpay/terms/shieldpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shieldpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shieldpay/privacy/shieldpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shieldpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shieldpay/compliance/shieldpay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/shieldpay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/shieldpay/eligibility/shieldpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shieldpay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shieldpay/data-license/shieldpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shieldpay-data-license.yml
 created: '2026-07-17'
 description: Shieldpay is an FCA-authorised (firm reference 770210) payments platform built for the UK legal and professional-services sector, offering a regulated alternative to holding client money in traditional client accounts. It combines KYC/due-diligence verification of parties, safeguarding of funds with tier-1 banking partners (Citi and ClearBank), and audited disbursement of payments, supporting M&A holdbacks/earnouts and shareholder distributions, multi-claimant litigation settlements, escrow, conveyancing, and ongoing client-money management via its Third-Party Managed Account (TPMA) service. Shieldpay has processed over £18 billion and serves 40+ of the UK top-100 law firms. Its Partner API lets integrators programmatically create projects, manage payers and payees, run KYC, and authorise payments; the API secures every request with mutual TLS, an API key, an RSA-SHA256 request signature, a v4-UUID RequestID for idempotency, and IP whitelisting, and delivers real-time events
   over webhooks.
@@ -196,13 +225,24 @@ overview: 'Shieldpay is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Shieldpay catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Shieldpay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 3
+  Shieldpay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 27 more developer resources.'
+random_paper: 1
 score:
   band: developing
-  composite: 47.5
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 20.4
+      score: 33.1
+      weight: 0.15
+    base: 48.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.14
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -210,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 47.5
+    operational_transparency: 35.7
+  previous_composite: 50.1
   provenance:
     conformance: first-party
   regulatory:
@@ -225,8 +265,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

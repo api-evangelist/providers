@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -131,6 +135,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/supper-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/supper/terms/supper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supper/privacy/supper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supper/compliance/supper-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/supper-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/supper/eligibility/supper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supper-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/supper/data-license/supper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supper-data-license.yml
 created: '2026-07-17'
 description: Supper is an AI data agent for high-growth companies that connects a company's data, cleans it, and maps its business language so teams can answer critical questions in plain English within minutes. Supper reads from the customer's warehouse (Snowflake, BigQuery, Postgres, Redshift) and SaaS tools (CRM, ERP, marketing, product, payments) over a read-only connection, builds a verified semantic model, and exposes a hosted, OAuth-secured MCP server so any MCP-compatible AI assistant such as Claude can query that data via natural language and return dashboards and answers grounded in that model.
 image: https://cdn.prod.website-files.com/6878f348cb0839fd6dc7599d/6892361798f9bef9d3c1a4a1_supper-open-graph%20(1).jpg
@@ -146,17 +175,28 @@ network: true
 overview: 'Supper is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Analytics, Artificial Intelligence, and MCP.
 
 
-  Supper''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, authentication, and 14 more developer resources.'
+  Supper''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, authentication, and 19 more developer resources.'
 plans:
 - name: Supper Plans Pricing
   plan_count: 6
   slug: supper-plans-pricing
-random_paper: 23
+random_paper: 21
 score:
   band: thin
-  composite: 28.5
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 27.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.06
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -164,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 28.5
+  previous_composite: 28.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -185,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

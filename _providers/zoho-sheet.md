@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,24 +25,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -56,12 +61,110 @@ apis:
   description: Operations on Zoho Sheet workbooks (spreadsheet files)
   name: Zoho Sheet Workbook API
   slug: zoho-sheet-workbook-api
-artifact_total: 18
+artifact_total: 26
 collections:
 - collection_type: open
   name: Zoho Sheet Data Workbook API
   slug: open-zoho-sheet-workbook-api
 common:
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/conventions/zoho-sheet-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zoho-sheet-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/rules/zoho-sheet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-sheet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/rules/zoho-sheet-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-sheet-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/json-ld/zoho-sheet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-sheet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/vocabulary/zoho-sheet-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-sheet-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/data-model/zoho-sheet-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zoho-sheet-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugbounty.zohocorp.com/bb/info
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/errors/zoho-sheet-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-sheet-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sheet/conformance/zoho-sheet-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoho-sheet-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-sheet/llms/zoho-sheet-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoho-sheet-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zoho-sheet/well-known/zoho-sheet-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-sheet-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zoho-sheet/well-known/zoho-sheet-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoho-sheet-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-sheet/hosts/zoho-sheet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-sheet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-sheet/integrations/zoho-sheet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-sheet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-sheet/vendors/zoho-sheet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-sheet-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zoho.com/terms.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.zoho.com/portal/en/home
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.zoho.com/signup.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zoho.com/privacy.html
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zoho.com/zia/developers/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.zoho.com/portal/en/kb/mail/getting-started-with-zoho-mail/articles/zoho-mail-as-imap-in-iphone-ipad-apple-client
 - group: agent
   href: https://artifacts.apis.io/zoho-sheet/agentic-access/zoho-sheet-agentic-access.yml
   title: ''
@@ -99,10 +202,6 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/zoho
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/zoho-corporation/
 - group: company
   title: ''
   type: Blog
@@ -168,25 +267,48 @@ json_schemas:
 - name: Zoho Sheet Workbook
   property_count: 5
   slug: workbook
+- name: ApiResponse
+  property_count: 7
+  slug: zoho-sheet-api-response
+- name: ReadSpreadsheetRequest
+  property_count: 7
+  slug: zoho-sheet-read-spreadsheet-request
+- name: ReadTabularDataRequest
+  property_count: 7
+  slug: zoho-sheet-read-tabular-data-request
+- name: RenameWorksheetRequest
+  property_count: 3
+  slug: zoho-sheet-rename-worksheet-request
+- name: WriteSpreadsheetRequest
+  property_count: 4
+  slug: zoho-sheet-write-spreadsheet-request
+- name: WriteTabularDataRequest
+  property_count: 4
+  slug: zoho-sheet-write-tabular-data-request
+jsonld:
+- class_count: 10
+  name: Zoho Sheet Context
+  property_count: 22
+  slug: zoho-sheet-context
 layout: provider
-modified: '2026-06-13'
+modified: '2026-11-25'
 name: Zoho Sheet
 nav: Providers
 network: true
 overview: 'Zoho Sheet publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Workbook API. Tagged areas include Spreadsheets, Productivity, Collaboration, Data, and Office.
 
 
-  The Zoho Sheet catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Zoho Sheet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zoho Sheet''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Zoho Sheet''s developer surface includes support, signup flow, getting-started guide, authentication, documentation, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Zoho Sheet Plans Pricing
   plan_count: 4
   slug: zoho-sheet-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
-- limit_count: 6
+- limit_count: 127
   name: Zoho Sheet Rate Limits
   slug: zoho-sheet-rate-limits
 rules:
@@ -201,46 +323,77 @@ rules:
     info: 1
     warn: 4
   slug: zoho-sheet-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: Zoho Sheet API Rules
+  rule_count: 76
+  severity_counts:
+    error: 74
+    hint: 0
+    info: 1
+    warn: 1
+  slug: zoho-sheet-rules
 scopes:
 - name: Zoho Sheet Scopes
   scope_count: 2
   slug: zoho-sheet-scopes
   summary_line: 2 scopes · authorizationCode/implicit/clientCredentials
 score:
-  band: thin
-  composite: 34.9
+  band: strong
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.71
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 46.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 68.8
+    artifact_dirs: 30
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.5
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 49.6
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 34.9
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 71.5
+    developer_ergonomics: 50.0
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

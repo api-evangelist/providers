@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-06'
+  generated: '2026-11-28'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -21,7 +21,7 @@ modified: '2026-10-06'
 name: Menlo Ventures
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 20
 slug: menlo-ventures
 tags:
 - Venture Capital

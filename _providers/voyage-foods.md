@@ -13,32 +13,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: true
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -180,6 +185,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://voyagefoods.com/pages/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/voyage-foods/terms/voyage-foods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voyage-foods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voyage-foods/privacy/voyage-foods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voyage-foods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voyage-foods/eligibility/voyage-foods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voyage-foods-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/voyage-foods/ai-preferences/voyage-foods-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/voyage-foods-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/voyage-foods/data-license/voyage-foods-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voyage-foods-data-license.yml
 created: '2026-08-05'
 description: 'Voyage Foods is an Oakland, California food-technology company that reengineers supply-chain-constrained foods from widely available inputs — cocoa-free chocolate, bean-free coffee, and peanut-free and hazelnut-free spreads built from seeds, grape seed and grains — sold direct to consumers and to CPG manufacturers as bulk ingredient. Its public API surface is its commerce surface: the voyagefoods.com storefront publishes a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live agent-facing MCP endpoint at /api/ucp/mcp exposing thirteen catalog, cart, checkout and order tools, an anonymously introspectable Shopify Storefront GraphQL API, read-only product and collection JSON endpoints, and an agents.md / llms.txt pair stating the store''s agent access policy.'
 image: https://voyagefoods.com/cdn/shop/files/ComboTabletop_0035_1_5.jpg?v=1697240864
@@ -195,8 +225,8 @@ network: true
 overview: 'Voyage Foods is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Consumer Packaged Goods, E-Commerce, and Agentic Commerce.
 
 
-  Voyage Foods'' developer surface includes documentation, authentication, engineering blog, support, pricing, signup flow, and 20 more developer resources.'
-random_paper: 11
+  Voyage Foods'' developer surface includes documentation, authentication, engineering blog, support, pricing, signup flow, and 25 more developer resources.'
+random_paper: 13
 scopes:
 - name: Voyage Foods Scopes
   scope_count: 4
@@ -204,9 +234,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/refreshToken/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: thin
-  composite: 29.0
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 27.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -214,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
-    contract_quality: 10.4
+    contract_quality: 11.9
     developer_ergonomics: 30.4
     discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 29.0
+  previous_composite: 29.8
   provenance:
     agentic_access: first-party
     conformance: derived
@@ -231,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

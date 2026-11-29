@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Mirabelloconsultancy Com Agentic Access
+  name: mirabelloconsultancy-com Agentic Access
   operation_count: 20
   slug: mirabelloconsultancy-com-agentic-access
   summary_line: 20 operations · 2 acting
@@ -58,11 +62,13 @@ apis:
   slug: mirabelloconsultancy-com-briefing-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Compare API from mirabelloconsultancy-com — 1 operation(s) for compare.
   name: mirabelloconsultancy-com Compare API
   slug: mirabelloconsultancy-com-compare-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Countries API from mirabelloconsultancy-com — 1 operation(s) for countries.
   name: mirabelloconsultancy-com Countries API
   slug: mirabelloconsultancy-com-countries-api
@@ -73,6 +79,7 @@ apis:
   slug: mirabelloconsultancy-com-country-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Index API from mirabelloconsultancy-com — 1 operation(s) for index.
   name: mirabelloconsultancy-com Index API
   slug: mirabelloconsultancy-com-index-api
@@ -83,6 +90,7 @@ apis:
   slug: mirabelloconsultancy-com-malta-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Passport Renewal API from mirabelloconsultancy-com — 1 operation(s) for passport renewal.
   name: mirabelloconsultancy-com Passport Renewal API
   slug: mirabelloconsultancy-com-passport-renewal-api
@@ -98,26 +106,31 @@ apis:
   slug: mirabelloconsultancy-com-plan-path-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Processing Times API from mirabelloconsultancy-com — 1 operation(s) for processing times.
   name: mirabelloconsultancy-com Processing Times API
   slug: mirabelloconsultancy-com-processing-times-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Programmes API from mirabelloconsultancy-com — 4 operation(s) for programmes.
   name: mirabelloconsultancy-com Programmes API
   slug: mirabelloconsultancy-com-programmes-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Recommend API from mirabelloconsultancy-com — 1 operation(s) for recommend.
   name: mirabelloconsultancy-com Recommend API
   slug: mirabelloconsultancy-com-recommend-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Services API from mirabelloconsultancy-com — 2 operation(s) for services.
   name: mirabelloconsultancy-com Services API
   slug: mirabelloconsultancy-com-services-api
 - baseURL: https://mcp.mirabelloconsultancy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from mirabelloconsultancy-com — 1 operation(s) for status.
   name: mirabelloconsultancy-com Status API
   slug: mirabelloconsultancy-com-status-api
@@ -222,6 +235,31 @@ common:
   title: ''
   type: Blog
   url: https://www.mirabelloconsultancy.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/mirabelloconsultancy-com/terms/mirabelloconsultancy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mirabelloconsultancy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mirabelloconsultancy-com/privacy/mirabelloconsultancy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mirabelloconsultancy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mirabelloconsultancy-com/eligibility/mirabelloconsultancy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mirabelloconsultancy-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mirabelloconsultancy-com/ai-preferences/mirabelloconsultancy-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mirabelloconsultancy-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mirabelloconsultancy-com/data-license/mirabelloconsultancy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mirabelloconsultancy-com-data-license.yml
 created: '2026-10-30'
 description: Mirabello Consultancy is a Swiss‑based firm offering global investment migration services, including citizenship and residency by investment, citizenship by marriage and descent, passport renewal, and government advisory. Operating from Zurich, Dubai and Hong Kong, it serves high‑net‑worth clients seeking second citizenships, golden visas, and related advisory, with multilingual support and ACAMS‑certified leadership.
 image: https://www.mirabelloconsultancy.com/wf-assets/heroes/og-index-1515488764276-1200x630.jpg
@@ -239,13 +277,13 @@ modified: '2026-10-30'
 name: mirabelloconsultancy-com
 nav: Providers
 network: true
-overview: 'mirabelloconsultancy-com publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Book API, Briefing API, Compare API, and 12 more. Tagged areas include Company, Investment Migration, Citizenship by Investment, Residency, and Advisory.
+overview: 'mirabelloconsultancy-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Book API, Briefing API, Compare API, and 12 more. Tagged areas include Company, Investment Migration, Citizenship by Investment, Residency, and Advisory.
 
 
   The mirabelloconsultancy-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mirabelloconsultancy-com''s developer surface includes engineering blog, support, and 19 more developer resources.'
+  mirabelloconsultancy-com''s developer surface includes engineering blog, support, and 24 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
@@ -261,21 +299,38 @@ rules:
     warn: 1
   slug: mirabelloconsultancy-com-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.36
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 46.4
-    developer_ergonomics: 5.4
+    contract_quality: 52.5
+    developer_ergonomics: 8.9
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -289,7 +344,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.6
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,7 +370,7 @@ score:
 screenshot: https://apis.io/screenshots/mirabelloconsultancy-com/mirabelloconsultancy-com-2026-11-03T135644.png
 security:
 - kind: domain-security
-  name: Mirabelloconsultancy Com Domain Security
+  name: mirabelloconsultancy-com Domain Security
   slug: mirabelloconsultancy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

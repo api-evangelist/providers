@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kangarootime.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/kangarootime/terms/kangarootime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kangarootime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kangarootime/privacy/kangarootime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kangarootime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kangarootime/eligibility/kangarootime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kangarootime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kangarootime/ai-preferences/kangarootime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kangarootime-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kangarootime/data-license/kangarootime-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kangarootime-data-license.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -167,21 +196,32 @@ network: true
 overview: 'Kangarootime is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Childcare, Early Childhood Education, Education, and Child Care Management.
 
 
-  Kangarootime''s developer surface includes documentation, support, engineering blog, changelog, and 18 more developer resources.'
+  Kangarootime''s developer surface includes documentation, support, engineering blog, changelog, and 23 more developer resources.'
 plans:
 - name: Kangarootime Plans Pricing
   plan_count: 0
   slug: kangarootime-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Kangarootime Rate Limits
   slug: kangarootime-rate-limits
 score:
   band: emerging
-  composite: 20.7
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.19
+      facet: regulatory
+      mean: 19.5
+      score: 11.6
+      weight: 0.15
+    base: 23.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -189,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 20.7
+    operational_transparency: 33.3
+  previous_composite: 22.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -204,9 +244,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

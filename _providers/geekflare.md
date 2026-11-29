@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,16 +43,43 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.geekflare.com
   baseurl_source: declared
   description: The api-tool API from Geekflare — 18 operation(s) for api-tool.
   name: Geekflare API Tool API
+  phrasing_intents:
+  - id: metaScrape
+    intent: Extract meta tags from a page
+    question: Can I get a page's Open Graph and Twitter Card data without scraping the body?
+  - id: webScrape
+    intent: Scrape a page's content
+    question: Can I scrape a page's text and images as Markdown?
+  - id: dnsRecord
+    intent: Look up DNS records for a domain
+    question: What A, AAAA, CNAME and MX records does a domain have?
+  - id: screenshot
+    intent: Take a full-page screenshot of a site
+    question: Can I capture a full-page screenshot of a website?
+  - id: siteStatus
+    intent: Check if a site is up
+    question: Is a website reachable and returning a successful HTTP response?
+  - id: redirectCheck
+    intent: Trace a URL's redirect chain
+    question: Where does a URL redirect to, and what status codes does each hop return?
+  - id: brokenLink
+    intent: Scan a page for broken links
+    question: Which links on a page return errors?
+  - id: url2Pdf
+    intent: Convert a URL into a PDF
+    question: Can I turn any webpage into a downloadable PDF?
+  phrasing_ops: 18
   slug: geekflare-api-tool-api
 artifact_total: 15
 common:
@@ -201,6 +231,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/geekflare/terms/geekflare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geekflare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geekflare/privacy/geekflare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geekflare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/geekflare/compliance/geekflare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/geekflare-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/geekflare/eligibility/geekflare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/geekflare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/geekflare/ai-preferences/geekflare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/geekflare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/geekflare/data-license/geekflare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geekflare-data-license.yml
 created: '2026-05-28'
 description: 'Geekflare is an API platform for AI agents and web automation: one account and one x-api-key give access to AI-ready web scraping, web and news search with grounded answers, screenshots, PDF generation, brand data, and website/DNS/TLS/network testing — all returning structured JSON or clean Markdown, backed by an OpenAPI 3.1 contract, official Node.js and Python SDKs, and a hosted MCP server, with a permanent free tier of 500 credits per month.'
 finops:
@@ -227,7 +287,7 @@ overview: 'Geekflare publishes 1 API contract indexed on the [APIs.io](https://a
   The Geekflare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Geekflare''s developer surface includes authentication, engineering blog, pricing, support, signup flow, changelog, sandbox, and 25 more developer resources.'
+  Geekflare''s developer surface includes authentication, engineering blog, pricing, support, signup flow, changelog, sandbox, and 31 more developer resources.'
 plans:
 - name: Geekflare Plans Pricing
   plan_count: 9
@@ -235,7 +295,7 @@ plans:
 - name: Geekflare Price Estimates
   plan_count: 0
   slug: geekflare-price-estimates
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Geekflare Rate Limits
@@ -255,9 +315,26 @@ rules:
   slug: geekflare-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.8
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -265,13 +342,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 53.3
+    contract_quality: 60.0
     developer_ergonomics: 66.1
-    discoverability: 75.0
-    operational_transparency: 68.4
-  previous_composite: 64.8
+    discoverability: 68.3
+    operational_transparency: 64.3
+  previous_composite: 65.8
   provenance:
     conformance: derived
     contracts:
@@ -287,8 +364,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 200
+- acting_count: 195
   human_in_the_loop: 2
-  name: Cekura Ai Agentic Access
+  name: Cekura Agentic Access
   operation_count: 302
   slug: cekura-ai-agentic-access
-  summary_line: 302 operations · 200 acting · 2 human-in-the-loop
+  summary_line: 302 operations · 195 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.cekura.ai
@@ -66,6 +70,7 @@ apis:
   slug: cekura-ai-dashboards-api
 - baseURL: https://api.cekura.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Evaluators API from Cekura — 34 operation(s) for evaluators.
   name: Cekura Evaluators API
   slug: cekura-ai-evaluators-api
@@ -114,7 +119,7 @@ apis:
   description: The user API from Cekura — 8 operation(s) for user.
   name: Cekura User API
   slug: cekura-ai-user-api
-artifact_total: 32
+artifact_total: 69
 asyncapis:
 - description: ''
   name: Cekura Ai Webhooks
@@ -267,28 +272,169 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cekura.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/cekura-ai/terms/cekura-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cekura-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cekura-ai/privacy/cekura-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cekura-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cekura-ai/eligibility/cekura-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cekura-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cekura-ai/ai-preferences/cekura-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cekura-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cekura-ai/data-license/cekura-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cekura-ai-data-license.yml
 created: '2026-10-28'
 description: Cekura provides automated quality assurance for voice AI and chat AI agents. Their platform lets developers test, monitor, and continuously improve voice agents by simulating real production calls, identifying issues, and suggesting fixes. Features include benchmark comparisons across leading platforms, detailed metric labs, observability tracing, and integrations with partners like LiveKit, Cisco, and ElevenLabs. Cekura aims to accelerate agent deployment, ensuring reliability and performance before going live.
+finops:
+- has_sources: true
+  method: derived
+  name: Cekura Finops
+  primary_unit: ''
+  service_category: ''
+  slug: cekura-ai-finops
+  template: true
 image: https://www.cekura.ai/og_image.png
 json_schemas:
+- name: AgentImprovementSession
+  property_count: 52
+  slug: cekura-ai-agent-improvement-session
+- name: AIAgentV2
+  property_count: 21
+  slug: cekura-ai-aiagent-v2
+- name: AlertDetail
+  property_count: 18
+  slug: cekura-ai-alert-detail
+- name: ApiChatFinishResponse
+  property_count: 3
+  slug: cekura-ai-api-chat-finish-response
+- name: ApiChatFinish
+  property_count: 1
+  slug: cekura-ai-api-chat-finish
+- name: ApiChatTurnPollResponse
+  property_count: 7
+  slug: cekura-ai-api-chat-turn-poll-response
+- name: ApiChatTurn
+  property_count: 4
+  slug: cekura-ai-api-chat-turn
+- name: ApiChatTurnSubmitResponse
+  property_count: 4
+  slug: cekura-ai-api-chat-turn-submit-response
+- name: BulkWidgetDataRequest
+  property_count: 2
+  slug: cekura-ai-bulk-widget-data-request
+- name: CallLogDetail
+  property_count: 33
+  slug: cekura-ai-call-log-detail
+- name: CallLogList
+  property_count: 23
+  slug: cekura-ai-call-log-list
+- name: CreateCallLog
+  property_count: 20
+  slug: cekura-ai-create-call-log
+- name: CronJob
+  property_count: 22
+  slug: cekura-ai-cron-job
+- name: Dashboard
+  property_count: 10
+  slug: cekura-ai-dashboard
+- name: MarkMetricVoteCallLogResponse
+  property_count: 1
+  slug: cekura-ai-mark-metric-vote-call-log-response
+- name: MarkMetricVote
+  property_count: 4
+  slug: cekura-ai-mark-metric-vote
+- name: MetricDetailSerializerV2
+  property_count: 43
+  slug: cekura-ai-metric-detail-serializer-v2
+- name: MetricEditSerializerV2
+  property_count: 52
+  slug: cekura-ai-metric-edit-serializer-v2
+- name: MetricListSerializerV2
+  property_count: 45
+  slug: cekura-ai-metric-list-serializer-v2
 - name: Organization
   property_count: 61
   slug: cekura-ai-organization
+- name: PatchedDashboard
+  property_count: 10
+  slug: cekura-ai-patched-dashboard
+- name: PatchedMetricEditSerializerV2
+  property_count: 52
+  slug: cekura-ai-patched-metric-edit-serializer-v2
 - name: PatchedProject
   property_count: 69
   slug: cekura-ai-patched-project
+- name: PatchedSchemaPostAIAgentV2
+  property_count: 21
+  slug: cekura-ai-patched-schema-post-aiagent-v2
+- name: PatchedSchemaPostCronJob
+  property_count: 11
+  slug: cekura-ai-patched-schema-post-cron-job
+- name: PatchedUpdateCallLog
+  property_count: 12
+  slug: cekura-ai-patched-update-call-log
+- name: PatchedWidget
+  property_count: 16
+  slug: cekura-ai-patched-widget
 - name: Project
   property_count: 69
   slug: cekura-ai-project
 - name: ResultDetailV2
   property_count: 41
   slug: cekura-ai-result-detail-v2
+- name: ScenarioList
+  property_count: 26
+  slug: cekura-ai-scenario-list
+- name: Scenario
+  property_count: 33
+  slug: cekura-ai-scenario
+- name: ScenarioSerializerV2
+  property_count: 33
+  slug: cekura-ai-scenario-serializer-v2
 - name: SchemaCombinedResultsReport
   property_count: 16
   slug: cekura-ai-schema-combined-results-report
+- name: SchemaPostAIAgentV2
+  property_count: 21
+  slug: cekura-ai-schema-post-aiagent-v2
+- name: SchemaPostCronJob
+  property_count: 11
+  slug: cekura-ai-schema-post-cron-job
+- name: SchemaPostRunScenariosChirp
+  property_count: 20
+  slug: cekura-ai-schema-post-run-scenarios-chirp
+- name: SchemaPostRunScenariosElevenLabs
+  property_count: 21
+  slug: cekura-ai-schema-post-run-scenarios-eleven-labs
+- name: SchemaPostRunScenariosSip
+  property_count: 20
+  slug: cekura-ai-schema-post-run-scenarios-sip
 - name: SchemaScenario
   property_count: 33
   slug: cekura-ai-schema-scenario
+- name: SlackWorkspace
+  property_count: 8
+  slug: cekura-ai-slack-workspace
+- name: WidgetDataResponse
+  property_count: 10
+  slug: cekura-ai-widget-data-response
+- name: Widget
+  property_count: 16
+  slug: cekura-ai-widget
 jsonld:
 - class_count: 120
   name: Cekura Ai Context
@@ -303,18 +449,18 @@ modified: '2026-10-28'
 name: Cekura
 nav: Providers
 network: true
-overview: 'Cekura publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agents API, Call Logs API, Dashboards API, and 10 more. Tagged areas include Company, Voice AI, QA, Testing, and Benchmarking.
+overview: 'Cekura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including AI Agents API, Call Logs API, Dashboards API, and 10 more. Tagged areas include Company, Voice AI, QA, Testing, and Benchmarking.
 
 
   The Cekura catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cekura''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
+  Cekura''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
 plans:
-- name: Cekura Ai Plans Pricing
+- name: Cekura Plans Pricing
   plan_count: 3
   slug: cekura-ai-plans-pricing
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -329,24 +475,41 @@ rules:
     warn: 2
   slug: cekura-ai-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.15
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 70.4
-    developer_ergonomics: 36.3
+    contract_quality: 72.4
+    developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 59.2
+    operational_transparency: 26.2
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,21 +525,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cekura-ai/cekura-ai-2026-11-03T123554.png
 security:
 - kind: authentication
-  name: Cekura Ai Authentication
+  name: Cekura Authentication
   slug: cekura-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cekura Ai Domain Security
+  name: Cekura Domain Security
   slug: cekura-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

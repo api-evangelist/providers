@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Quarterly full-metadata TSV exports for the Kyushu University Library digital collections, distributed through the Handle system under the university's own 2324 prefix. Covers the institutional reposi
@@ -183,26 +187,36 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/kyushu/terms/kyushu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kyushu-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/kyushu/data-license/kyushu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kyushu-data-license.yml
 created: '2026-06-03'
 description: 'Kyushu University (九州大学) is a Japanese national research university in Fukuoka, one of the seven former Imperial Universities and a Designated National University, ranked #171 in the QS World University Rankings 2027. Its programmable footprint is small and concentrated in scholarly infrastructure rather than in a developer platform, and this profile says so rather than padding it. Exactly one unambiguously institution-operated API was found and exercised end to end: the OAI-PMH 2.0 metadata interface for the Kyushu University Institutional Repository and the library''s digital collections, at catalog.lib.kyushu-u.ac.jp. That endpoint is unusual for this cohort — most Japanese university repositories are tenants on NII''s JAIRO Cloud, while Kyushu runs the protocol implementation itself on its own registrable domain, with a kyushu-u.ac.jp administrative contact, four metadata formats and seven collection sets. Everything else is a relationship rather than a contract: the university
   operates its own SAML 2.0 Shibboleth Identity Provider registered in the GakuNin national federation since 2011 and exported to eduGAIN; it is a DataCite consortium organization under the Japan Link Center and a Crossref member through two units; its research portal is an Elsevier Pure tenant whose live OpenAPI is Elsevier''s contract, not Kyushu''s, and is deliberately not saved here. There is no central developer portal, no API key issuance, no open-data platform, no llms.txt, no MCP server and no OpenAPI published anywhere on kyushu-u.ac.jp. The public syllabus and the Genkai supercomputer portals are HTML and login walls, not APIs.'
 examples:
 - key_count: 7
-  name: Kyushu Qir Oai Pmh Getrecord Example
+  name: Kyushu University Qir Oai Pmh Getrecord Example
   slug: kyushu-qir-oai-pmh-getrecord-example
 - key_count: 7
-  name: Kyushu Qir Oai Pmh Identify Example
+  name: Kyushu University Qir Oai Pmh Identify Example
   slug: kyushu-qir-oai-pmh-identify-example
 - key_count: 7
-  name: Kyushu Qir Oai Pmh Listmetadataformats Example
+  name: Kyushu University Qir Oai Pmh Listmetadataformats Example
   slug: kyushu-qir-oai-pmh-listmetadataformats-example
 - key_count: 7
-  name: Kyushu Qir Oai Pmh Listsets Example
+  name: Kyushu University Qir Oai Pmh Listsets Example
   slug: kyushu-qir-oai-pmh-listsets-example
 finops:
 - has_sources: true
   method: generated
-  name: Kyushu Finops
+  name: Kyushu University Finops
   primary_unit: ''
   service_category: Education
   slug: kyushu-finops
@@ -224,15 +238,15 @@ overview: 'Kyushu University publishes 1 API contract indexed on the [APIs.io](h
   The Kyushu University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kyushu University''s developer surface includes documentation, support, engineering blog, authentication, and 22 more developer resources.'
+  Kyushu University''s developer surface includes documentation, support, engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Kyushu Plans Pricing
+- name: Kyushu University Plans Pricing
   plan_count: 2
   slug: kyushu-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Kyushu Rate Limits
+  name: Kyushu University Rate Limits
   slug: kyushu-rate-limits
 rules:
 - authorship: generated
@@ -249,9 +263,20 @@ rules:
   slug: kyushu-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 29.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.43
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 58.5
     catalog_earned_first_party: 5.0
     catalog_gap: 56.5
@@ -259,12 +284,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 33.3
-    contract_quality: 22.3
+    contract_quality: 25.2
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +297,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 29.1
+  previous_composite: 29.4
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +310,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -296,11 +321,11 @@ score:
 screenshot: https://apis.io/screenshots/kyushu/kyushu-2026-06-20T184233.png
 security:
 - kind: authentication
-  name: Kyushu Authentication
+  name: Kyushu University Authentication
   slug: kyushu-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Kyushu Domain Security
+  name: Kyushu University Domain Security
   slug: kyushu-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 slug: kyushu

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -127,6 +131,11 @@ common:
   title: ''
   type: Support
   url: https://stalkchain.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/stalkchain-com/terms/stalkchain-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stalkchain-com-terms-of-service.yml
 created: '2026-10-21'
 description: StalkChain provides a Crypto MCP Server and API that aggregates on‑chain and social data across multiple blockchains. It offers real‑time feeds of influencer trades, token trends, whale movements, and transaction analytics for AI agents like Claude, ChatGPT, and others. Users can connect their AI tools to retrieve live market data, track token holdings, and get actionable insights without needing separate data pipelines.
 image: https://stalkchain.com/og/home.jpg
@@ -142,37 +151,48 @@ network: true
 overview: 'stalkchain-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Data, Artificial Intelligence, and Blockchain.
 
 
-  stalkchain-com''s developer surface includes CLI, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 12 more developer resources.'
+  stalkchain-com''s developer surface includes CLI, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 13 more developer resources.'
 plans:
-- name: Stalkchain Com Plans Pricing
+- name: stalkchain-com Plans Pricing
   plan_count: 3
   slug: stalkchain-com-plans-pricing
-random_paper: 6
+random_paper: 18
 score:
   band: emerging
-  composite: 20.6
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 26.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.91
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 32.1
-    discoverability: 58.3
-    operational_transparency: 2.6
+    developer_ergonomics: 50.0
+    discoverability: 68.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.9
+  previous_composite: 25.9
   provenance:
     conformance: unknown
     mcp: first-party
@@ -181,10 +201,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -192,7 +212,7 @@ score:
 screenshot: https://apis.io/screenshots/stalkchain-com/stalkchain-com-2026-11-03T143722.png
 security:
 - kind: domain-security
-  name: Stalkchain Com Domain Security
+  name: stalkchain-com Domain Security
   slug: stalkchain-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: stalkchain-com

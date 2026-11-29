@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API reference for Myst (no machine-readable spec found)
@@ -89,7 +93,7 @@ plans:
 - name: Myst Plans Pricing
   plan_count: 0
   slug: myst-plans-pricing
-random_paper: 5
+random_paper: 19
 scopes:
 - name: Myst Scopes
   scope_count: 0
@@ -97,7 +101,18 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 5.8
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 5.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.92
   coverage:
     artifact_dirs: 19
     catalog_earned: 20.0
@@ -113,7 +128,7 @@ score:
     developer_ergonomics: 7.1
     discoverability: 42.9
     operational_transparency: 0.0
-  previous_composite: 5.8
+  previous_composite: 4.9
   provenance:
     conformance: unknown
     mcp: unknown
@@ -122,9 +137,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

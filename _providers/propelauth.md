@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 35
+- acting_count: 33
   human_in_the_loop: 3
-  name: Propelauth Agentic Access
+  name: PropelAuth Agentic Access
   operation_count: 54
   slug: propelauth-agentic-access
-  summary_line: 54 operations · 35 acting · 3 human-in-the-loop
+  summary_line: 54 operations · 33 acting · 3 human-in-the-loop
 api_count: 3
 apis:
 - baseURL_template: https://{authId}.propelauthtest.com
@@ -605,20 +609,25 @@ common:
   title: ''
   type: SpectralRuleset
   url: rules/propelauth-rules.yml
+- group: other
+  href: https://artifacts.apis.io/propelauth/compliance/propelauth-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/propelauth-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: PropelAuth is a B2B SaaS authentication and multi-tenant user management platform purpose-built for organizations that sell to other organizations. It provides hosted login UIs, first-class organizations / tenants with custom roles and permissions, enterprise SSO via SAML and OIDC, SCIM directory sync, end-user API keys with validation and usage reporting, OAuth 2.0 / OpenID Connect identity-provider endpoints, and OAuth 2.1 MCP server authentication with dynamic client registration for AI agents. Backend SDKs span Node, Express, FastAPI, Flask, Django REST Framework, Python, Go, Rust, .NET, Ruby, and Cloudflare Workers; frontend SDKs cover React, JavaScript, and Next.js (App + Pages Router). A Terraform provider and official CLI back infrastructure-as-code workflows. Pricing starts free with 10,000 MAU and scales through Growth ($150/mo) and Growth Plus ($500/mo) to custom Enterprise contracts.
 examples:
 - key_count: 2
-  name: Propelauth Create Magic Link Example
+  name: PropelAuth Create Magic Link Example
   slug: propelauth-create-magic-link-example
 - key_count: 2
-  name: Propelauth Create Org Example
+  name: PropelAuth Create Org Example
   slug: propelauth-create-org-example
 - key_count: 2
-  name: Propelauth Create User Example
+  name: PropelAuth Create User Example
   slug: propelauth-create-user-example
 - key_count: 2
-  name: Propelauth Validate Api Key Example
+  name: PropelAuth Validate Api Key Example
   slug: propelauth-validate-api-key-example
 features:
 - Hosted, customizable login UIs for B2B SaaS
@@ -645,7 +654,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Propelauth Finops
+  name: PropelAuth Finops
   primary_unit: mau
   service_category: ''
   slug: propelauth-finops
@@ -671,21 +680,21 @@ modified: '2026-09-16'
 name: PropelAuth
 nav: Providers
 network: true
-overview: 'PropelAuth publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including End-User API Keys API, Access Tokens API, Discovery API, and 15 more. Tagged areas include Authentication, Identity, B2B, Multi-Tenancy, and Authorization.
+overview: 'PropelAuth publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including End-User API Keys API, Access Tokens API, Discovery API, and 15 more. Tagged areas include Authentication, Identity, B2B, Multi-Tenancy, and Authorization.
 
 
   The PropelAuth catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  PropelAuth''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, signup flow, and 73 more developer resources.'
+  PropelAuth''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, signup flow, and 74 more developer resources.'
 plans:
-- name: Propelauth Plans Pricing
+- name: PropelAuth Plans Pricing
   plan_count: 4
   slug: propelauth-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Propelauth Rate Limits
+  name: PropelAuth Rate Limits
   slug: propelauth-rate-limits
 rules:
 - authorship: generated
@@ -713,9 +722,26 @@ rules:
   slug: propelauth-rules
 score:
   band: strong
-  composite: 61.2
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
@@ -723,13 +749,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 78.7
     contract_governance: 27.3
-    contract_quality: 61.9
+    contract_quality: 69.4
     developer_ergonomics: 63.1
-    discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 61.2
+    discoverability: 69.6
+    operational_transparency: 31.0
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     contracts:
@@ -742,9 +768,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -752,15 +778,15 @@ score:
 screenshot: https://apis.io/screenshots/propelauth/propelauth-2026-06-20T192214.png
 security:
 - kind: authentication
-  name: Propelauth Authentication
+  name: PropelAuth Authentication
   slug: propelauth-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Propelauth Domain Security
+  name: PropelAuth Domain Security
   slug: propelauth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Propelauth Trust Center
+  name: PropelAuth Trust Center
   slug: propelauth-trust-center
   summary_line: SOC 2, GDPR
 slug: propelauth

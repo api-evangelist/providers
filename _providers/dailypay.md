@@ -13,8 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 58.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Dailypay Agentic Access
+  name: DailyPay Agentic Access
   operation_count: 18
   slug: dailypay-agentic-access
   summary_line: 18 operations · 6 acting
@@ -284,6 +287,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/dailypay/terms/dailypay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dailypay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dailypay/privacy/dailypay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dailypay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dailypay/eligibility/dailypay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dailypay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dailypay/ai-preferences/dailypay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dailypay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dailypay/data-license/dailypay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dailypay-data-license.yml
 created: '2026-08-01'
 description: DailyPay is an on-demand pay (earned wage access) platform that lets employees access wages they have already earned before the scheduled payday. The company sells to employers across healthcare, retail, restaurants, manufacturing, hospitality and the public sector, and integrates with 180+ HCM, payroll and time-management systems. Its developer surface — the DailyPay REST API — is a json:api-shaped OAuth 2.0 / OpenID Connect API covering people, jobs, organizations, paychecks, accounts (including the EARNINGS_BALANCE account that carries available earnings), transfers and PCI-scoped debit-card tokenization, complemented by DailyPay Elements, a set of hosted drop-in iframe components for embedding on-demand pay into partner applications.
 image: https://developer.dailypay.com/static/svgs/dp_text.svg
@@ -296,14 +324,14 @@ modified: '2026-08-01'
 name: DailyPay
 nav: Providers
 network: true
-overview: 'DailyPay publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Card Tokenization API, Health API, and 5 more. Tagged areas include Company, Payments, Payroll, Human Resources, and Earned Wage Access.
+overview: 'DailyPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Card Tokenization API, Health API, and 5 more. Tagged areas include Company, Payments, Payroll, Human Resources, and Earned Wage Access.
 
 
   The DailyPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DailyPay''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 35 more developer resources.'
-random_paper: 21
+  DailyPay''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 40 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -318,15 +346,32 @@ rules:
     warn: 4
   slug: dailypay-rules
 scopes:
-- name: Dailypay Scopes
+- name: DailyPay Scopes
   scope_count: 5
   slug: dailypay-scopes
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 54.7
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.72
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -334,13 +379,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 50.0
+    contract_quality: 57.8
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 54.7
+    operational_transparency: 28.6
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,8 +402,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -366,19 +411,19 @@ score:
 screenshot: https://apis.io/screenshots/dailypay/dailypay-2026-08-07T164026.png
 security:
 - kind: authentication
-  name: Dailypay Authentication
+  name: DailyPay Authentication
   slug: dailypay-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Dailypay Domain Security
+  name: DailyPay Domain Security
   slug: dailypay-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dailypay Vulnerability Disclosure
+  name: DailyPay Vulnerability Disclosure
   slug: dailypay-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 - kind: trust-center
-  name: Dailypay Trust Center
+  name: DailyPay Trust Center
   slug: dailypay-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 skill_count: 4

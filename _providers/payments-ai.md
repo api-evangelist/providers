@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-06'
+  score: 59.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 35
+- acting_count: 30
   human_in_the_loop: 1
-  name: Payments Ai Agentic Access
+  name: payments-ai Agentic Access
   operation_count: 102
   slug: payments-ai-agentic-access
-  summary_line: 102 operations · 35 acting · 1 human-in-the-loop
+  summary_line: 102 operations · 30 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://sandbox.mor.payments.ai/api
@@ -76,6 +80,7 @@ apis:
   slug: payments-ai-invoices-api
 - baseURL: https://www.payments.ai
   baseurl_source: declared
+  conformant_ops: 4
   description: Read-only JSON endpoints under /api/v1
   name: payments-ai JSON API
   slug: payments-ai-json-api
@@ -119,8 +124,13 @@ apis:
   description: The Transactions API from payments-ai — 2 operation(s) for transactions.
   name: payments-ai Transactions API
   slug: payments-ai-transactions-api
-artifact_total: 33
+artifact_total: 58
 common:
+- group: agent
+  href: https://artifacts.apis.io/payments-ai/mcp/payments-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/payments-ai-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/payments-ai/well-known/payments-ai-status-security.txt
   title: ''
@@ -268,10 +278,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/paymentsai/workspace
+- group: other
+  href: https://artifacts.apis.io/payments-ai/privacy/payments-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payments-ai-privacy-policy.yml
 created: '2026-10-30'
 description: Payments AI is the AI-native Merchant of Record and payment orchestration platform. On the Merchant of Record product, the merchant of record is the seller of record and handles sales tax and VAT registration, filing, and remittance for you. On the orchestration product, you stay the merchant of record and we route payments across your gateways.
+finops:
+- has_sources: true
+  method: derived
+  name: payments-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: payments-ai-finops
+  template: true
 image: https://www.payments.ai/pai-og.png
 json_schemas:
+- name: CreatePlan
+  property_count: 10
+  slug: payments-ai-create-plan
 - name: MorPricing
   property_count: 7
   slug: payments-ai-mor-pricing
@@ -281,15 +307,84 @@ json_schemas:
 - name: PlatformsPricing
   property_count: 7
   slug: payments-ai-platforms-pricing
+- name: PublicApiApiKeySummary
+  property_count: 7
+  slug: payments-ai-public-api-api-key-summary
+- name: PublicApiApplyCheckoutPromoCodeResponse
+  property_count: 11
+  slug: payments-ai-public-api-apply-checkout-promo-code-response
+- name: PublicApiCheckoutByPlanResponse
+  property_count: 18
+  slug: payments-ai-public-api-checkout-by-plan-response
+- name: PublicApiCheckoutLogoUploadUrlResponse
+  property_count: 3
+  slug: payments-ai-public-api-checkout-logo-upload-url-response
+- name: PublicApiCheckoutPaymentConfirmationResponse
+  property_count: 4
+  slug: payments-ai-public-api-checkout-payment-confirmation-response
+- name: PublicApiCheckoutReceiptResponse
+  property_count: 5
+  slug: payments-ai-public-api-checkout-receipt-response
+- name: PublicApiCreateApiKeyRequest
+  property_count: 3
+  slug: payments-ai-public-api-create-api-key-request
+- name: PublicApiCreateApiKeyResponse
+  property_count: 4
+  slug: payments-ai-public-api-create-api-key-response
+- name: PublicApiCreateDiscountCodeRequest
+  property_count: 10
+  slug: payments-ai-public-api-create-discount-code-request
 - name: PublicApiCreateMerchantRequest
   property_count: 6
   slug: payments-ai-public-api-create-merchant-request
+- name: PublicApiCreateOwnMerchantRequest
+  property_count: 4
+  slug: payments-ai-public-api-create-own-merchant-request
+- name: PublicApiCreateProduct
+  property_count: 7
+  slug: payments-ai-public-api-create-product
+- name: PublicApiCreateTransactionRequest
+  property_count: 7
+  slug: payments-ai-public-api-create-transaction-request
+- name: PublicApiDiscountCode
+  property_count: 18
+  slug: payments-ai-public-api-discount-code
+- name: PublicApiMerchantJoinLinkResponse
+  property_count: 2
+  slug: payments-ai-public-api-merchant-join-link-response
 - name: PublicApiOrderResponse
   property_count: 14
   slug: payments-ai-public-api-order-response
+- name: PublicApiPlan
+  property_count: 14
+  slug: payments-ai-public-api-plan
+- name: PublicApiPreviewCheckoutPromoCodeResponse
+  property_count: 11
+  slug: payments-ai-public-api-preview-checkout-promo-code-response
+- name: PublicApiProductImageUploadUrlResponse
+  property_count: 4
+  slug: payments-ai-public-api-product-image-upload-url-response
+- name: PublicApiProduct
+  property_count: 16
+  slug: payments-ai-public-api-product
+- name: PublicApiRequestPayoutBody
+  property_count: 3
+  slug: payments-ai-public-api-request-payout-body
 - name: PublicApiSubscriptionResponse
   property_count: 12
   slug: payments-ai-public-api-subscription-response
+- name: PublicApiTransactionDetailResponse
+  property_count: 12
+  slug: payments-ai-public-api-transaction-detail-response
+- name: PublicApiTransactionListResponse
+  property_count: 2
+  slug: payments-ai-public-api-transaction-list-response
+- name: PublicApiUpdateDiscountCodeRequest
+  property_count: 10
+  slug: payments-ai-public-api-update-discount-code-request
+- name: PublicApiUpdatePlanRequest
+  property_count: 9
+  slug: payments-ai-public-api-update-plan-request
 - name: PublicCheckoutByInvoiceResponse
   property_count: 23
   slug: payments-ai-public-checkout-by-invoice-response
@@ -312,21 +407,21 @@ modified: '2026-10-30'
 name: payments-ai
 nav: Providers
 network: true
-overview: 'payments-ai publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Buyer checkout API, Checkout API, and 11 more. Tagged areas include Company, Payments, Artificial Intelligence, Fintech, and Merchant of Record.
+overview: 'payments-ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including API Keys API, Buyer checkout API, Checkout API, and 11 more. Tagged areas include Company, Payments, Artificial Intelligence, Fintech, and Merchant of Record.
 
 
   The payments-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  payments-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  payments-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Payments Ai Plans Pricing
+- name: payments-ai Plans Pricing
   plan_count: 1
   slug: payments-ai-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Payments Ai Rate Limits
+  name: payments-ai Rate Limits
   slug: payments-ai-rate-limits
 rules:
 - authorship: generated
@@ -342,30 +437,47 @@ rules:
     warn: 11
   slug: payments-ai-rules
 score:
-  band: developing
-  composite: 47.1
+  band: strong
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.2
+      facet: regulatory
+      mean: 19.5
+      score: 20.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 54.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 39.8
-    discoverability: 73.2
-    operational_transparency: 23.7
+    contract_quality: 65.3
+    developer_ergonomics: 56.4
+    discoverability: 85.0
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.1
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,28 +486,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 14
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/payments-ai/payments-ai-2026-11-03T141026.png
 security:
 - kind: authentication
-  name: Payments Ai Authentication
+  name: payments-ai Authentication
   slug: payments-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Payments Ai Domain Security
+  name: payments-ai Domain Security
   slug: payments-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

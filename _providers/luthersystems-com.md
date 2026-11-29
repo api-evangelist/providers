@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Model Context Protocol surface for AgentSearch in two deployments. Hosted: POST https://agentsearch.luthersystems.com/api/mcp, Streamable HTTP, protocol version 2025-06-18, serverInfo agentsearch 0.1.'
@@ -62,11 +66,13 @@ apis:
   slug: luther-platform-protobuf
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from Luther Systems — 1 operation(s) for agent.
   name: Luther Systems Agent API
   slug: luthersystems-com-agent-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Browse API from Luther Systems — 1 operation(s) for browse.
   name: Luther Systems Browse API
   slug: luthersystems-com-browse-api
@@ -82,11 +88,13 @@ apis:
   slug: luthersystems-com-search-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stats API from Luther Systems — 1 operation(s) for stats.
   name: Luther Systems Stats API
   slug: luthersystems-com-stats-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Luther Systems — 1 operation(s) for .well known.
   name: Luther Systems .well Known API
   slug: luthersystems-com-well-known-api
@@ -288,13 +296,18 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/luthersystems-com-regulatory-posture.yml
+- group: other
+  href: https://artifacts.apis.io/luthersystems-com/privacy/luthersystems-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luthersystems-com-privacy-policy.yml
 created: '2026-09-19'
 description: 'Luther Systems is a London- and Campbell, CA-based enterprise software company (Luther Systems Limited and Luther Systems US Incorporated) whose Luther Platform automates end-to-end enterprise processes — "Deep Process Automation" — for customers such as Allianz and DLA Piper''s TOKO, running business logic (ELPS "phyla") on the Substrate runtime over Hyperledger Fabric with ConnectorHub integrations, a shiroclient JSON-RPC gateway, LutherAuth identity and Buf-managed Protobuf contracts. Its public, agent-native surface is two products: AgentSearch (agentsearch.luthersystems.com) — a free, no-auth, daily-scored index of ~4,300 AI agents and MCP servers exposed as an OpenAPI 3.1 HTTP API, a hosted Streamable HTTP MCP server (5 tools) plus an npm stdio package, and an A2A 0.3.0 agent card with a live JSON-RPC endpoint — and InsideOut (Riley) — an agentic cloud architect that designs, prices, generates Terraform for, deploys and inspects AWS/GCP infrastructure through a hosted
   MCP server at app.luthersystems.com (24 tools, session-scoped, no keys for design), an A2A 0.3 card, provider-published Agent Skills, Claude Code / Kiro / Cursor plugins and a Docker image. The enterprise platform ships Go SDKs, the shirotester CLI (with a local MCP server), the mars infrastructure CLI and a public docs repository with dated release notes.'
 finops:
 - has_sources: true
   method: derived
-  name: Luthersystems Com Finops
+  name: Luther Systems Finops
   primary_unit: ''
   service_category: ''
   slug: luthersystems-com-finops
@@ -312,21 +325,21 @@ modified: '2026-09-19'
 name: Luther Systems
 nav: Providers
 network: true
-overview: 'Luther Systems publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Browse API, Found Agent API, and 8 more. Tagged areas include Agents, Agent Discovery, MCP, A2A, and Agent-Native.
+overview: 'Luther Systems publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agent API, Browse API, Found Agent API, and 8 more. Tagged areas include Agents, Agent Discovery, MCP, A2A, and Agent-Native.
 
 
   The Luther Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Luther Systems'' developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 36 more developer resources.'
+  Luther Systems'' developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 37 more developer resources.'
 plans:
-- name: Luthersystems Com Plans Pricing
+- name: Luther Systems Plans Pricing
   plan_count: 1
   slug: luthersystems-com-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Luthersystems Com Rate Limits
+  name: Luther Systems Rate Limits
   slug: luthersystems-com-rate-limits
 rules:
 - authorship: generated
@@ -343,23 +356,40 @@ rules:
   slug: luthersystems-com-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 16.6
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.67
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 52.5
     catalog_earned_first_party: 16.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 48.1
-    developer_ergonomics: 51.2
+    contract_quality: 54.6
+    developer_ergonomics: 69.0
     discoverability: 66.7
-    operational_transparency: 44.7
-  previous_composite: 51.3
+    operational_transparency: 47.6
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     contracts:
@@ -374,25 +404,25 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/luthersystems-com/luthersystems-com-2026-10-11T110618.png
 security:
 - kind: authentication
-  name: Luthersystems Com Authentication
+  name: Luther Systems Authentication
   slug: luthersystems-com-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Luthersystems Com Domain Security
+  name: Luther Systems Domain Security
   slug: luthersystems-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Luthersystems Com Vulnerability Disclosure
+  name: Luther Systems Vulnerability Disclosure
   slug: luthersystems-com-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

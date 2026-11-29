@@ -25,16 +25,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -42,17 +45,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.7
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 158
-  human_in_the_loop: 5
+- acting_count: 165
+  human_in_the_loop: 4
   name: Salesforce Agentic Access
-  operation_count: 367
+  operation_count: 392
   slug: salesforce-agentic-access
-  summary_line: 367 operations · 158 acting · 5 human-in-the-loop
+  summary_line: 392 operations · 165 acting · 4 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://{instance}.salesforce.com/services/data
@@ -387,12 +391,12 @@ apis:
   description: OAuth 2.0 token operations for obtaining access tokens using client credentials or authorization code flows.
   name: Salesforce Authentication API
   phrasing_intents:
-  - id: getAccessToken
-    intent: Get a Marketing Cloud access token
-    question: How do I get an access token for server-to-server Marketing Cloud calls?
   - id: AuthenticationConfigurationEndpoint
     intent: Read the org's auth configuration
     question: Which login options and auth providers does this org expose?
+  - id: getAccessToken
+    intent: Get a Marketing Cloud access token
+    question: How do I get an access token for server-to-server Marketing Cloud calls?
   phrasing_ops: 2
   slug: salesforce-authentication-api
 - baseURL: https://{instance}.salesforce.com/services/data
@@ -712,6 +716,7 @@ apis:
   slug: salesforce-configuration-api
 - baseURL: https://{instance}.salesforce.com/services/data/v{version}/chatter
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The Salesforce Connect REST API (formerly Chatter API) provides access to Salesforce Chatter feeds, groups, users, topics, and file sharing features. It also exposes Experience Cloud (community) data '
   name: Salesforce Connect API (Chatter)
   phrasing_intents:
@@ -3765,6 +3770,11 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/zoomin/
+- group: other
+  href: https://artifacts.apis.io/salesforce/privacy/salesforce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salesforce-privacy-policy.yml
 created: '2025-06-05'
 description: Salesforce is a cloud-based customer relationship management (CRM) platform that provides a comprehensive suite of enterprise applications for sales, service, marketing, commerce, analytics and AI. Its Lightning Platform exposes REST, SOAP, Bulk 2.0, Streaming, GraphQL, Metadata, Tooling and gRPC Pub/Sub APIs, alongside the Agentforce agent and models APIs, letting developers query, write and subscribe to org data programmatically.
 examples:
@@ -19492,13 +19502,13 @@ modified: '2026-09-16'
 name: Salesforce
 nav: Providers
 network: true
-overview: 'Salesforce publishes 185 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, Streaming API, Platform Events API, and 182 more. Tagged areas include Fortune 500, Artificial Intelligence, Analytics, Cloud, and Commerce.
+overview: 'Salesforce publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 185 APIs, including REST API, Streaming API, Platform Events API, and 182 more. Tagged areas include Fortune 500, Artificial Intelligence, Analytics, Cloud, and Commerce.
 
 
   The Salesforce catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 5 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Salesforce''s developer surface includes authentication, sandbox, changelog, CLI, developer portal, documentation, getting-started guide, and 136 more developer resources.'
+  Salesforce''s developer surface includes authentication, sandbox, changelog, CLI, developer portal, documentation, getting-started guide, and 137 more developer resources.'
 plans:
 - name: Salesforce Plans Pricing
   plan_count: 6
@@ -19531,7 +19541,7 @@ press:
 - date: ''
   title: 'Salesforce Investor Relations: Salesforce.com, Inc.'
   url: https://investor.salesforce.com/overview/default.aspx
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 9
   name: Salesforce Rate Limits
@@ -19561,16 +19571,16 @@ rules:
     warn: 3
   slug: salesforce-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 54
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Salesforce API Rules
-  rule_count: 13
+  rule_count: 69
   severity_counts:
-    error: 5
+    error: 41
     hint: 0
-    info: 2
-    warn: 6
+    info: 7
+    warn: 21
   slug: salesforce-rules
 - authorship: generated
   effective_rule_count: 69
@@ -19591,28 +19601,45 @@ scopes:
   summary_line: 36 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 90.6
+  composite: 86.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 76.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 86.76
   coverage:
-    artifact_dirs: 49
-    catalog_earned: 93.0
+    artifact_dirs: 55
+    catalog_earned: 83.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 22.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -1.6
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 45.5
-    contract_quality: 72.9
+    contract_quality: 74.5
     developer_ergonomics: 94.6
-    discoverability: 75.0
-    operational_transparency: 86.8
+    discoverability: 60.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 90.4
+  previous_composite: 88.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -19637,8 +19664,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

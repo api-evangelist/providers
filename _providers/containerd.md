@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -164,6 +168,16 @@ common:
   title: ''
   type: Spectral
   url: rules/containerd-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/containerd/terms/containerd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/containerd-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/containerd/data-license/containerd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/containerd-data-license.yml
 created: '2025-01-01'
 description: An industry-standard container runtime with an emphasis on simplicity, robustness and portability.
 finops:
@@ -192,18 +206,18 @@ modified: '2026-05-19'
 name: Containerd
 nav: Providers
 network: true
-overview: 'Containerd publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metrics API, and 3 more. Tagged areas include Cloud-Native, Container Runtime, CRI, Docker, and gRPC.
+overview: 'Containerd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Metrics API, and 3 more. Tagged areas include Cloud-Native, Container Runtime, CRI, Docker, and gRPC.
 
 
   The Containerd catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Containerd''s developer surface includes documentation, getting-started guide, changelog, and 18 more developer resources.'
+  Containerd''s developer surface includes documentation, getting-started guide, changelog, and 20 more developer resources.'
 plans:
 - name: Containerd Plans Pricing
   plan_count: 1
   slug: containerd-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Containerd Rate Limits
@@ -234,9 +248,25 @@ rules:
   slug: containerd-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: -0.88
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 33.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.38
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -244,16 +274,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 53.8
-    developer_ergonomics: 31.0
-    discoverability: 55.4
-    operational_transparency: 26.3
+    contract_quality: 60.6
+    developer_ergonomics: 33.3
+    discoverability: 48.2
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 30.0
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

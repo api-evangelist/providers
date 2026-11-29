@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Bond Pet Foods website at www.bondpets.com: the route index of the site''s content management system, catalogued as one site surface rather than as separa'
@@ -155,6 +159,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/bond-pet-foods/privacy/bond-pet-foods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bond-pet-foods-privacy-policy.yml
 created: '2026-08-08'
 description: Bond Pet Foods is a Boulder, Colorado food-biotechnology company that makes animal proteins for pet food by precision fermentation rather than by farming animals. Its process pairs a chicken DNA sequence with brewer's yeast and runs it through a roughly 48-hour controlled fermentation, after which the protein is harvested, dried and milled into a powder that pet food makers formulate into finished products. The company operates a 15,000 square-foot food lab in central Boulder, is led by founder and CEO Rich Kelleman, markets itself as an "Ally For All Animals", and has announced a $17.5M Series A, an investment from Symrise AG, and development partnerships with Hill's Pet Nutrition and Wilbur-Ellis Nutrition. Bond Pet Foods runs no developer program and publishes no API documentation, but its own site at www.bondpets.com runs on WordPress and WooCommerce and exposes a genuinely public, machine-readable API surface - a WordPress REST API discovery index advertising 970 routes
   across 57 namespaces, and an anonymously readable WooCommerce Store API covering the merchandise catalog, categories and cart.
@@ -164,14 +173,14 @@ modified: '2026-08-08'
 name: Bond Pet Foods
 nav: Providers
 network: true
-overview: 'Bond Pet Foods publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Website (WordPress REST). Tagged areas include Pet Food, Alternative Protein, Precision Fermentation, Food Technology, and Biotechnology.
+overview: 'Bond Pet Foods publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Website (WordPress REST). Tagged areas include Pet Food, Alternative Protein, Precision Fermentation, Food Technology, and Biotechnology.
 
 
   The Bond Pet Foods catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bond Pet Foods'' developer surface includes support, FAQ, engineering blog, authentication, and 19 more developer resources.'
-random_paper: 9
+  Bond Pet Foods'' developer surface includes support, FAQ, engineering blog, authentication, and 20 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -187,23 +196,40 @@ rules:
   slug: bond-pet-foods-rules
 score:
   band: emerging
-  composite: 25.1
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.7
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 25.6
-    discoverability: 58.0
+    developer_ergonomics: 30.4
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 26.0
+  previous_composite: 25.7
   provenance:
     conformance: derived
     skills: derived
@@ -212,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

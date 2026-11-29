@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Osisoft Pi Agentic Access
+  name: OSIsoft PI System Agentic Access
   operation_count: 12
   slug: osisoft-pi-agentic-access
   summary_line: 12 operations · 1 acting
@@ -124,6 +128,11 @@ collections:
   name: OSIsoft PI Web API
   slug: open-osisoft-pi-web-api
 common:
+- group: other
+  href: https://artifacts.apis.io/osisoft-pi/capabilities/osisoft-pi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/osisoft-pi-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/osisoft-pi/plans/osisoft-pi-plans-pricing.yml
   title: ''
@@ -232,7 +241,7 @@ description: OSIsoft PI System is a real-time data management platform used by i
 finops:
 - has_sources: true
   method: generated
-  name: Osisoft Pi Finops
+  name: OSIsoft PI System Finops
   primary_unit: ''
   service_category: Industrial Software
   slug: osisoft-pi-finops
@@ -255,21 +264,21 @@ modified: '2026-10-06'
 name: OSIsoft PI System
 nav: Providers
 network: true
-overview: 'OSIsoft PI System publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including osisoft-pi AssetServers API, osisoft-pi Attributes API, osisoft-pi DataServers API, and 7 more. Tagged areas include Manufacturing, Cloud, IoT, and Time Series.
+overview: 'OSIsoft PI System publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including osisoft-pi AssetServers API, osisoft-pi Attributes API, osisoft-pi DataServers API, and 7 more. Tagged areas include Manufacturing, Cloud, IoT, and Time Series.
 
 
   The OSIsoft PI System catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OSIsoft PI System''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, support, and 17 more developer resources.'
+  OSIsoft PI System''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, support, and 18 more developer resources.'
 plans:
-- name: Osisoft Pi Plans Pricing
+- name: OSIsoft PI System Plans Pricing
   plan_count: 1
   slug: osisoft-pi-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Osisoft Pi Rate Limits
+  name: OSIsoft PI System Rate Limits
   slug: osisoft-pi-rate-limits
 rules:
 - authorship: generated
@@ -285,9 +294,26 @@ rules:
   slug: osisoft-pi-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.97
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 42.3
     catalog_earned_first_party: 0.0
     catalog_gap: 72.8
@@ -295,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 52.3
+    contract_quality: 59.0
     developer_ergonomics: 73.8
-    discoverability: 48.2
-    operational_transparency: 21.1
-  previous_composite: 40.4
+    discoverability: 55.4
+    operational_transparency: 19.0
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     contracts:
@@ -315,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -324,19 +350,19 @@ score:
 screenshot: https://apis.io/screenshots/osisoft-pi/osisoft-pi-2026-06-20T191219.png
 security:
 - kind: authentication
-  name: Osisoft Pi Authentication
+  name: OSIsoft PI System Authentication
   slug: osisoft-pi-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Osisoft Pi Domain Security
+  name: OSIsoft PI System Domain Security
   slug: osisoft-pi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Osisoft Pi Vulnerability Disclosure
+  name: OSIsoft PI System Vulnerability Disclosure
   slug: osisoft-pi-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Osisoft Pi Trust Center
+  name: OSIsoft PI System Trust Center
   slug: osisoft-pi-trust-center
   summary_line: trust center published
 slug: osisoft-pi

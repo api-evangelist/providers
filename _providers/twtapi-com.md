@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 5
-  name: Twtapi Com Agentic Access
+  name: twtapi-com Agentic Access
   operation_count: 57
   slug: twtapi-com-agentic-access
   summary_line: 57 operations · 27 acting · 5 human-in-the-loop
@@ -92,7 +96,7 @@ apis:
   description: The TwtAPI Backend API from twtapi-com — 1 operation(s) for twtapi backend.
   name: twtapi-com TwtAPI Backend API
   slug: twtapi-com-twtapi-backend-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/twtapi-com/agentic-access/twtapi-com-agentic-access.yml
@@ -214,8 +218,36 @@ common:
   title: ''
   type: Skill
   url: https://www.twtapi.com/en/skill/
+- group: commercial
+  href: https://artifacts.apis.io/twtapi-com/terms/twtapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twtapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twtapi-com/privacy/twtapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twtapi-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/twtapi-com/ai-preferences/twtapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twtapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/twtapi-com/data-license/twtapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twtapi-com-data-license.yml
 created: '2026-10-31'
 description: Access public Twitter/X data through simple APIs for tweet search, user lookup, timelines, monitoring, and AI workflows. TwtAPI gives developers and AI teams a simple way to access public Twitter/X data for search, user lookup, timelines, monitoring, and research without maintaining fragile scrapers.
+finops:
+- has_sources: true
+  method: derived
+  name: twtapi-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: twtapi-com-finops
+  template: false
 image: https://www.twtapi.com/favicon.ico
 json_schemas:
 - name: AdminPlanUpsert
@@ -246,21 +278,21 @@ modified: '2026-10-31'
 name: twtapi-com
 nav: Providers
 network: true
-overview: 'twtapi-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, Auth API, and 5 more. Tagged areas include Twitter, X, Data, Search, and Monitoring.
+overview: 'twtapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Admin API, Agent API, Auth API, and 5 more. Tagged areas include Twitter, X, Data, Search, and Monitoring.
 
 
   The twtapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  twtapi-com''s developer surface includes authentication, getting-started guide, documentation, pricing, and 22 more developer resources.'
+  twtapi-com''s developer surface includes authentication, getting-started guide, documentation, pricing, and 26 more developer resources.'
 plans:
-- name: Twtapi Com Plans Pricing
+- name: twtapi-com Plans Pricing
   plan_count: 6
   slug: twtapi-com-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Twtapi Com Rate Limits
+  name: twtapi-com Rate Limits
   slug: twtapi-com-rate-limits
 rules:
 - authorship: generated
@@ -276,29 +308,52 @@ rules:
     warn: 1
   slug: twtapi-com-rules
 scopes:
-- name: Twtapi Com Scopes
+- name: twtapi-com Scopes
   scope_count: 0
   slug: twtapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.8
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.63
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 82.8
+    artifact_dirs: 40
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 53.2
-    developer_ergonomics: 33.8
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 52.9
+    contract_quality: 60.7
+    developer_ergonomics: 49.3
+    discoverability: 73.2
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,22 +369,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/twtapi-com/twtapi-com-2026-11-03T145327.png
 security:
 - kind: authentication
-  name: Twtapi Com Authentication
+  name: twtapi-com Authentication
   slug: twtapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Twtapi Com Domain Security
+  name: twtapi-com Domain Security
   slug: twtapi-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1

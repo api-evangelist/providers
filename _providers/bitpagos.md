@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Payment processing API for merchants, supporting credit cards and Bitcoin.
@@ -79,7 +83,7 @@ apis:
   description: The Trade API from Bitpagos — 1 operation(s) for trade.
   name: Bitpagos Trade API
   slug: bitpagos-trade-api
-artifact_total: 19
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Bitpagos Webhooks
@@ -209,6 +213,15 @@ created: '2026-09-28'
 description: Bitpagos is a payment gateway based in Buenos Aires, Argentina, focused on merchants in Latin America. It processes credit cards and Bitcoin, aiming to reduce international transaction fees for small and medium businesses. Founded as Ripio, the company rebranded to Bitpagos and offers APIs for payment processing, refunds, and transaction reporting, targeting fintech integrations across the region.
 image: https://cdn.prod.website-files.com/5f17344acf2c6d3c3a1d6238/680a5d403b378088d8ccb8a3_Contenido_banner-marca_fb_1200x628_0525.png
 json_schemas:
+- name: GetApiV1RatesResponse
+  property_count: 2
+  slug: bitpagos-get-api-v1-rates-response
+- name: GetApiV1V1IdResponse
+  property_count: 3
+  slug: bitpagos-get-api-v1-v1-id-response
+- name: GetTradePublicServerTimeResponse
+  property_count: 4
+  slug: bitpagos-get-trade-public-server-time-response
 - name: PostApiV1CustomersCustomeridKycOtpValidateResponse
   property_count: 4
   slug: bitpagos-post-api-v1-customers-customerid-kyc-otp-validate-response
@@ -227,6 +240,12 @@ json_schemas:
 - name: PostApiV1QuotesResponse
   property_count: 10
   slug: bitpagos-post-api-v1-quotes-response
+- name: PostResourcesAccesstokensSharetokenRequest
+  property_count: 2
+  slug: bitpagos-post-resources-accesstokens-sharetoken-request
+- name: PostResourcesAccesstokensSharetokenResponse
+  property_count: 1
+  slug: bitpagos-post-resources-accesstokens-sharetoken-response
 jsonld:
 - class_count: 19
   name: Bitpagos Context
@@ -244,7 +263,7 @@ overview: 'Bitpagos is listed with 8 APIs on the [APIs.io](https://apis.io/) net
 
 
   Bitpagos'' developer surface includes sandbox, authentication, support, engineering blog, documentation, API reference, and 18 more developer resources.'
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -260,22 +279,39 @@ rules:
   slug: bitpagos-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.83
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 33.7
-    developer_ergonomics: 38.1
-    discoverability: 78.6
-    operational_transparency: 36.8
+    contract_quality: 34.9
+    developer_ergonomics: 50.0
+    discoverability: 89.3
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -283,7 +319,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 35.3
+  previous_composite: 35.8
   provenance:
     conformance: derived
     contracts:
@@ -296,9 +332,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

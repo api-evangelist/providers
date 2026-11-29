@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Weatherapi Agentic Access
+  name: WeatherAPI Agentic Access
   operation_count: 12
   slug: weatherapi-agentic-access
   summary_line: 12 operations
@@ -55,36 +59,86 @@ apis:
   baseurl_source: declared
   description: Government weather alerts
   name: WeatherAPI Alerts API
+  phrasing_intents:
+  - id: getAlerts
+    intent: Get weather alerts for a location
+    question: Is there a severe weather warning for a city right now?
+  phrasing_ops: 1
   slug: weatherapi-alerts-api
 - baseURL: https://api.weatherapi.com/v1
   baseurl_source: declared
   description: Long-range future weather (14–300 days)
   name: WeatherAPI Future API
+  phrasing_intents:
+  - id: getFutureWeather
+    intent: Get a long-range weather forecast
+    question: Can I get a 3-hourly forecast for a date more than 14 days ahead?
+  phrasing_ops: 1
   slug: weatherapi-future-api
 - baseURL: https://api.weatherapi.com/v1
   baseurl_source: declared
   description: Location, IP lookup, timezone, astronomy
   name: WeatherAPI Geo API
+  phrasing_intents:
+  - id: searchLocations
+    intent: Autocomplete a city or town name
+    question: How do I suggest cities as a user types a location?
+  - id: ipLookup
+    intent: Geolocate an IP address
+    question: How do I find the country and timezone of an IP address?
+  - id: getTimezone
+    intent: Get local time and timezone for a location
+    question: What is the local time and timezone offset for a city?
+  - id: getAstronomy
+    intent: Get sunrise, sunset and moon data for a date
+    question: When does the sun rise and set for a location on a given date?
+  phrasing_ops: 4
   slug: weatherapi-geo-api
 - baseURL: https://api.weatherapi.com/v1
   baseurl_source: declared
   description: Historical weather data
   name: WeatherAPI History API
+  phrasing_intents:
+  - id: getHistory
+    intent: Get historical weather for a date
+    question: What were the hourly temperatures and conditions for a city on a past day?
+  phrasing_ops: 1
   slug: weatherapi-history-api
 - baseURL: https://api.weatherapi.com/v1
   baseurl_source: declared
   description: Marine and sailing weather
   name: WeatherAPI Marine API
+  phrasing_intents:
+  - id: getMarine
+    intent: Get marine and sailing weather
+    question: What wind, wave and tide forecast do I have for a sailing area?
+  phrasing_ops: 1
   slug: weatherapi-marine-api
 - baseURL: https://api.weatherapi.com/v1
   baseurl_source: declared
   description: Upcoming sports events
   name: WeatherAPI Sports API
+  phrasing_intents:
+  - id: getSports
+    intent: Get upcoming sports events
+    question: What football, cricket and golf events are coming up in a city?
+  phrasing_ops: 1
   slug: weatherapi-sports-api
 - baseURL: https://api.weatherapi.com/v1
   baseurl_source: declared
   description: Real-time and forecast weather endpoints
   name: WeatherAPI Weather API
+  phrasing_intents:
+  - id: getCurrentWeather
+    intent: Get current weather for a location
+    question: What is the current temperature and conditions in Paris right now?
+  - id: getForecast
+    intent: Get a weather forecast
+    question: What will the weather be like in London over the next week?
+  - id: getBulkCurrentWeather
+    intent: Get current weather for many locations at once
+    question: Can I fetch current weather for a whole list of cities in one request?
+  phrasing_ops: 3
   slug: weatherapi-weather-api
 arazzos:
 - description: Resolve a location, then fetch current and forecast weather with air quality and pollen enabled.
@@ -153,6 +207,11 @@ collections:
   name: WeatherAPI.com Alerts Weather API
   slug: open-weatherapi-weather-api
 common:
+- group: other
+  href: https://artifacts.apis.io/weatherapi/capabilities/weatherapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/weatherapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/weatherapi/agentic-access/weatherapi-agentic-access.yml
   title: ''
@@ -319,86 +378,111 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/weatherapi-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/weatherapi/terms/weatherapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weatherapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weatherapi/privacy/weatherapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weatherapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weatherapi/eligibility/weatherapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weatherapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/weatherapi/ai-preferences/weatherapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/weatherapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/weatherapi/data-license/weatherapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weatherapi-data-license.yml
 created: '2026-05-28'
 description: WeatherAPI.com provides real-time, forecast, historical, marine, future, astronomy, air quality, pollen, sports, IP lookup, time zone, and geolocation data via a JSON/XML REST API. Trusted by 850,000+ developers worldwide with an average ~200ms response time.
 examples:
 - key_count: 8
-  name: Weatherapi Air Quality Example
+  name: WeatherAPI Air Quality Example
   slug: weatherapi-air-quality-example
 - key_count: 13
-  name: Weatherapi Alert Example
+  name: WeatherAPI Alert Example
   slug: weatherapi-alert-example
 - key_count: 2
-  name: Weatherapi Alerts Response Example
+  name: WeatherAPI Alerts Response Example
   slug: weatherapi-alerts-response-example
 - key_count: 8
-  name: Weatherapi Astro Element Example
+  name: WeatherAPI Astro Element Example
   slug: weatherapi-astro-element-example
 - key_count: 2
-  name: Weatherapi Astronomy Response Example
+  name: WeatherAPI Astronomy Response Example
   slug: weatherapi-astronomy-response-example
 - key_count: 2
-  name: Weatherapi Bulk Location Example
+  name: WeatherAPI Bulk Location Example
   slug: weatherapi-bulk-location-example
 - key_count: 1
-  name: Weatherapi Bulk Request Example
+  name: WeatherAPI Bulk Request Example
   slug: weatherapi-bulk-request-example
 - key_count: 1
-  name: Weatherapi Bulk Response Example
+  name: WeatherAPI Bulk Response Example
   slug: weatherapi-bulk-response-example
 - key_count: 3
-  name: Weatherapi Condition Example
+  name: WeatherAPI Condition Example
   slug: weatherapi-condition-example
 - key_count: 33
-  name: Weatherapi Current Weather Example
+  name: WeatherAPI Current Weather Example
   slug: weatherapi-current-weather-example
 - key_count: 2
-  name: Weatherapi Current Weather Response Example
+  name: WeatherAPI Current Weather Response Example
   slug: weatherapi-current-weather-response-example
 - key_count: 5
-  name: Weatherapi Forecast Day Entry Example
+  name: WeatherAPI Forecast Day Entry Example
   slug: weatherapi-forecast-day-entry-example
 - key_count: 21
-  name: Weatherapi Forecast Day Example
+  name: WeatherAPI Forecast Day Example
   slug: weatherapi-forecast-day-example
 - key_count: 4
-  name: Weatherapi Forecast Weather Response Example
+  name: WeatherAPI Forecast Weather Response Example
   slug: weatherapi-forecast-weather-response-example
 - key_count: 39
-  name: Weatherapi Hour Forecast Example
+  name: WeatherAPI Hour Forecast Example
   slug: weatherapi-hour-forecast-example
 - key_count: 15
-  name: Weatherapi Ip Lookup Response Example
+  name: WeatherAPI Ip Lookup Response Example
   slug: weatherapi-ip-lookup-response-example
 - key_count: 8
-  name: Weatherapi Location Example
+  name: WeatherAPI Location Example
   slug: weatherapi-location-example
 - key_count: 6
-  name: Weatherapi Marine Forecast Day Example
+  name: WeatherAPI Marine Forecast Day Example
   slug: weatherapi-marine-forecast-day-example
 - key_count: 8
-  name: Weatherapi Marine Hour Example
+  name: WeatherAPI Marine Hour Example
   slug: weatherapi-marine-hour-example
 - key_count: 2
-  name: Weatherapi Marine Weather Response Example
+  name: WeatherAPI Marine Weather Response Example
   slug: weatherapi-marine-weather-response-example
 - key_count: 7
-  name: Weatherapi Pollen Example
+  name: WeatherAPI Pollen Example
   slug: weatherapi-pollen-example
 - key_count: 7
-  name: Weatherapi Search Location Example
+  name: WeatherAPI Search Location Example
   slug: weatherapi-search-location-example
 - key_count: 6
-  name: Weatherapi Sport Event Example
+  name: WeatherAPI Sport Event Example
   slug: weatherapi-sport-event-example
 - key_count: 3
-  name: Weatherapi Sports Response Example
+  name: WeatherAPI Sports Response Example
   slug: weatherapi-sports-response-example
 - key_count: 3
-  name: Weatherapi Tide Example
+  name: WeatherAPI Tide Example
   slug: weatherapi-tide-example
 - key_count: 1
-  name: Weatherapi Timezone Response Example
+  name: WeatherAPI Timezone Response Example
   slug: weatherapi-timezone-response-example
 features:
 - description: Current conditions refreshed every 10–15 minutes for any global location.
@@ -432,7 +516,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Weatherapi Finops
+  name: WeatherAPI Finops
   primary_unit: ''
   service_category: Weather Data & Geolocation
   slug: weatherapi-finops
@@ -533,82 +617,82 @@ json_schemas:
   property_count: 1
   slug: weatherapi-timezone-response
 json_structures:
-- name: Weatherapi Air Quality Structure
+- name: WeatherAPI Air Quality Structure
   property_count: 8
   slug: weatherapi-air-quality-structure
-- name: Weatherapi Alert Structure
+- name: WeatherAPI Alert Structure
   property_count: 13
   slug: weatherapi-alert-structure
-- name: Weatherapi Alerts Response Structure
+- name: WeatherAPI Alerts Response Structure
   property_count: 2
   slug: weatherapi-alerts-response-structure
-- name: Weatherapi Astro Element Structure
+- name: WeatherAPI Astro Element Structure
   property_count: 8
   slug: weatherapi-astro-element-structure
-- name: Weatherapi Astronomy Response Structure
+- name: WeatherAPI Astronomy Response Structure
   property_count: 2
   slug: weatherapi-astronomy-response-structure
-- name: Weatherapi Bulk Location Structure
+- name: WeatherAPI Bulk Location Structure
   property_count: 2
   slug: weatherapi-bulk-location-structure
-- name: Weatherapi Bulk Request Structure
+- name: WeatherAPI Bulk Request Structure
   property_count: 1
   slug: weatherapi-bulk-request-structure
-- name: Weatherapi Bulk Response Structure
+- name: WeatherAPI Bulk Response Structure
   property_count: 1
   slug: weatherapi-bulk-response-structure
-- name: Weatherapi Condition Structure
+- name: WeatherAPI Condition Structure
   property_count: 3
   slug: weatherapi-condition-structure
-- name: Weatherapi Current Weather Response Structure
+- name: WeatherAPI Current Weather Response Structure
   property_count: 2
   slug: weatherapi-current-weather-response-structure
-- name: Weatherapi Current Weather Structure
+- name: WeatherAPI Current Weather Structure
   property_count: 33
   slug: weatherapi-current-weather-structure
-- name: Weatherapi Forecast Day Entry Structure
+- name: WeatherAPI Forecast Day Entry Structure
   property_count: 5
   slug: weatherapi-forecast-day-entry-structure
-- name: Weatherapi Forecast Day Structure
+- name: WeatherAPI Forecast Day Structure
   property_count: 21
   slug: weatherapi-forecast-day-structure
-- name: Weatherapi Forecast Weather Response Structure
+- name: WeatherAPI Forecast Weather Response Structure
   property_count: 4
   slug: weatherapi-forecast-weather-response-structure
-- name: Weatherapi Hour Forecast Structure
+- name: WeatherAPI Hour Forecast Structure
   property_count: 39
   slug: weatherapi-hour-forecast-structure
-- name: Weatherapi Ip Lookup Response Structure
+- name: WeatherAPI Ip Lookup Response Structure
   property_count: 15
   slug: weatherapi-ip-lookup-response-structure
-- name: Weatherapi Location Structure
+- name: WeatherAPI Location Structure
   property_count: 8
   slug: weatherapi-location-structure
-- name: Weatherapi Marine Forecast Day Structure
+- name: WeatherAPI Marine Forecast Day Structure
   property_count: 6
   slug: weatherapi-marine-forecast-day-structure
-- name: Weatherapi Marine Hour Structure
+- name: WeatherAPI Marine Hour Structure
   property_count: 8
   slug: weatherapi-marine-hour-structure
-- name: Weatherapi Marine Weather Response Structure
+- name: WeatherAPI Marine Weather Response Structure
   property_count: 2
   slug: weatherapi-marine-weather-response-structure
-- name: Weatherapi Pollen Structure
+- name: WeatherAPI Pollen Structure
   property_count: 7
   slug: weatherapi-pollen-structure
-- name: Weatherapi Search Location Structure
+- name: WeatherAPI Search Location Structure
   property_count: 7
   slug: weatherapi-search-location-structure
-- name: Weatherapi Sport Event Structure
+- name: WeatherAPI Sport Event Structure
   property_count: 6
   slug: weatherapi-sport-event-structure
-- name: Weatherapi Sports Response Structure
+- name: WeatherAPI Sports Response Structure
   property_count: 3
   slug: weatherapi-sports-response-structure
-- name: Weatherapi Tide Structure
+- name: WeatherAPI Tide Structure
   property_count: 3
   slug: weatherapi-tide-structure
-- name: Weatherapi Timezone Response Structure
+- name: WeatherAPI Timezone Response Structure
   property_count: 1
   slug: weatherapi-timezone-response-structure
 jsonld:
@@ -621,21 +705,21 @@ modified: '2026-05-28'
 name: WeatherAPI
 nav: Providers
 network: true
-overview: 'WeatherAPI publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Future API, Geo API, and 4 more. Tagged areas include Weather, Forecast, History, Marine, and Astronomy.
+overview: 'WeatherAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Alerts API, Future API, Geo API, and 4 more. Tagged areas include Weather, Forecast, History, Marine, and Astronomy.
 
 
   The WeatherAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WeatherAPI''s developer surface includes authentication, getting-started guide, developer portal, signup flow, pricing, support, engineering blog, and 29 more developer resources.'
+  WeatherAPI''s developer surface includes authentication, getting-started guide, developer portal, signup flow, pricing, support, engineering blog, and 35 more developer resources.'
 plans:
-- name: Weatherapi Plans Pricing
+- name: WeatherAPI Plans Pricing
   plan_count: 5
   slug: weatherapi-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 7
-  name: Weatherapi Rate Limits
+  name: WeatherAPI Rate Limits
   slug: weatherapi-rate-limits
 rules:
 - authorship: generated
@@ -663,23 +747,40 @@ rules:
   slug: weatherapi-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.92
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.0
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 69.5
+    contract_quality: 77.9
     developer_ergonomics: 75.0
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 37.6
+    operational_transparency: 11.9
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     contracts:
@@ -692,21 +793,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/weatherapi/weatherapi-2026-06-20T201311.png
 security:
 - kind: authentication
-  name: Weatherapi Authentication
+  name: WeatherAPI Authentication
   slug: weatherapi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Weatherapi Domain Security
+  name: WeatherAPI Domain Security
   slug: weatherapi-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: weatherapi

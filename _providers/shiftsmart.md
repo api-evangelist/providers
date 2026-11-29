@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The private REST API backing the Shiftsmart worker and manager applications. Probing confirms a live FeathersJS service at api.shiftsmart.com: an unauthenticated GET /health returns 200, service colle'
@@ -109,6 +113,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/shiftsmart_stock/
+- group: commercial
+  href: https://artifacts.apis.io/shiftsmart/terms/shiftsmart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shiftsmart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shiftsmart/privacy/shiftsmart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shiftsmart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shiftsmart/eligibility/shiftsmart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shiftsmart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shiftsmart/ai-preferences/shiftsmart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shiftsmart-ai-preferences.yml
 created: '2026-08-02'
 description: Shiftsmart is a workforce management and flexible-labor platform that connects enterprises and government agencies with a community of independent workers across more than 50 countries. The platform covers the full labor lifecycle — sourcing workers from profiles carrying credentials and performance metrics, onboarding and training them into custom labor pools, building optimized schedules from rules and templates, dispatching shifts by in-app notification or SMS, tracking GPS-verified attendance and productivity, and paying workers within 24 hours via real-time debit transfers and payroll integrations. Shiftsmart also runs location-level audits, mystery shopping and compliance programs on top of the same labor network. The platform is delivered through worker and manager mobile applications backed by a private REST API at api.shiftsmart.com; Shiftsmart publishes no public developer portal, API reference, or machine-readable specification.
 image: https://cdn.prod.website-files.com/602a3f3e454f14956d14543a/6660192ccef2360b51721359_Shiftsmart%20Webclip.png
@@ -120,13 +144,24 @@ network: true
 overview: 'Shiftsmart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Workforce Management, Staffing, Scheduling, and Labor Marketplace.
 
 
-  Shiftsmart''s developer surface includes engineering blog, support, product news, and 12 more developer resources.'
-random_paper: 13
+  Shiftsmart''s developer surface includes engineering blog, support, product news, and 16 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 17.9
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 19.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.23
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -134,13 +169,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 74.1
-    operational_transparency: 2.6
-  previous_composite: 17.9
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 19.2
   provenance:
     conformance: first-party
   regulatory:
@@ -148,9 +183,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

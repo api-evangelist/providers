@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: 'The University of Sydney''s federation entity serves signed SAML 2.0 metadata from federation.sydney.edu.au: entityID https://federation.sydney.edu.au/idp/shibboleth, an IDPSSODescriptor advertising ur'
@@ -175,6 +179,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-sydney/terms/university-of-sydney-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-sydney-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-sydney/privacy/university-of-sydney-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-sydney-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-sydney/ai-preferences/university-of-sydney-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-sydney-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-sydney/data-license/university-of-sydney-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-sydney-data-license.yml
 coverage:
   detail: The University of Sydney operates real institutional surfaces but publishes none of them for third-party consumption. The one machine-readable artifact it serves openly is SAML 2.0 identity-provider metadata, which is consumable only by federation members. Its institutional repository documents an OAI-PMH interface on its own host but answers 403 to every automated client behind Cloudflare bot management. Its course catalog is HTML only. Its student portal APIs require a session. Its MuleSoft Anypoint production gateway resolves in DNS but filters TCP 443 from the public internet. Its library, LMS and sign-in run on Ex Libris, Instructure and Okta tenants whose contracts belong to those vendors. No OpenAPI, no developer portal, no credential self-service, no llms.txt and no security.txt were found — sydney.edu.au serves a soft-404 (HTTP 200 redirecting to /errors/404.html) for both well-known paths, so neither is credited. This is a correct thin profile, not a failed harvest.
   evidence:
@@ -234,7 +258,7 @@ description: The University of Sydney is Australia's first university, founded i
 finops:
 - has_sources: true
   method: generated
-  name: University Of Sydney Finops
+  name: University of Sydney Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-sydney-finops
@@ -260,21 +284,32 @@ overview: 'University of Sydney is listed with 7 APIs on the [APIs.io](https://a
   The University of Sydney catalog on APIs.io includes 2 JSON-LD contexts.
 
 
-  University of Sydney''s developer surface includes engineering blog, product news, support, authentication, and 22 more developer resources.'
+  University of Sydney''s developer surface includes engineering blog, product news, support, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Sydney Plans Pricing
+- name: University of Sydney Plans Pricing
   plan_count: 2
   slug: university-of-sydney-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: University Of Sydney Rate Limits
+  name: University of Sydney Rate Limits
   slug: university-of-sydney-rate-limits
 score:
   band: emerging
-  composite: 21.9
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 23.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.53
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
@@ -282,12 +317,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
-    discoverability: 54.5
-    operational_transparency: 7.9
+    discoverability: 55.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,7 +330,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 21.9
+  previous_composite: 23.5
   provenance:
     conformance: first-party
   regulatory:
@@ -303,9 +338,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -314,11 +349,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-sydney/university-of-sydney-2026-06-20T200254.png
 security:
 - kind: authentication
-  name: University Of Sydney Authentication
+  name: University of Sydney Authentication
   slug: university-of-sydney-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: University Of Sydney Domain Security
+  name: University of Sydney Domain Security
   slug: university-of-sydney-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-sydney

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -58,6 +62,7 @@ apis:
   slug: billie-authentication-api
 - baseURL: https://paella.billie.io/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Back-end Order Creation API from Billie — 2 operation(s) for back-end order creation.
   name: Billie Back-end Order Creation API
   slug: billie-back-end-order-creation-api
@@ -76,12 +81,17 @@ apis:
   description: The Order Management API from Billie — 2 operation(s) for order management.
   name: Billie Order Management API
   slug: billie-order-management-api
-artifact_total: 22
+artifact_total: 25
 asyncapis:
 - description: ''
   name: Billie Webhooks
   slug: billie-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/billie/capabilities/billie-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/billie-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/billie/agentic-access/billie-agentic-access.yml
   title: ''
@@ -272,6 +282,11 @@ common:
   title: ''
   type: Imprint
   url: https://www.billie.io/impressum
+- group: other
+  href: https://artifacts.apis.io/billie/privacy/billie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/billie-privacy-policy.yml
 created: '2026-07-17'
 description: Billie is a Berlin-based B2B "buy now, pay later" (BNPL) payment provider that lets merchants offer business buyers invoice purchase, pay-after-delivery, and installment terms at checkout while Billie assumes the credit and fraud risk and pays the merchant out. Its Payment API v2 (paella.billie.io) uses OAuth 2.0 client-credentials and covers checkout sessions, a hosted payment page, direct backend order creation, order management, captures (invoicing), payment confirmation, refunds/credit notes, and a webhook event surface. Billie also ships an embeddable checkout widget, a PHP SDK, e-commerce plugins (Shopware, Magento, WooCommerce, JTL), and partner routes via Klarna, Mollie, Adyen, Stripe, and Kustom. Backed by Creandum and Speedinvest.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/billie.png
@@ -291,9 +306,18 @@ json_schemas:
 - name: Hpp Checkout Session Create Request
   property_count: 11
   slug: billie-hpp-checkout-session-telesales
+- name: Request OAuth Token
+  property_count: 3
+  slug: billie-oauth-client-credentials-grant-request-body-params
+- name: Request Oauth Token Response
+  property_count: 3
+  slug: billie-oauth-token-response-body
 - name: Order Entity
   property_count: 13
   slug: billie-order
+- name: UUID
+  property_count: 0
+  slug: billie-uuid
 jsonld:
 - class_count: 34
   name: Billie Context
@@ -304,13 +328,13 @@ modified: '2026-07-18'
 name: Billie
 nav: Providers
 network: true
-overview: 'Billie publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Back-end Order Creation API, Captures API, and 2 more. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and B2B.
+overview: 'Billie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Back-end Order Creation API, Captures API, and 2 more. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and B2B.
 
 
   The Billie catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Billie''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 34 more developer resources.'
+  Billie''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 36 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -332,22 +356,39 @@ scopes:
   summary_line: 1 scope · password
 score:
   band: strong
-  composite: 55.2
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 19.5
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.55
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 73.0
+    contract_quality: 74.6
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -356,7 +397,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 49.4
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +414,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

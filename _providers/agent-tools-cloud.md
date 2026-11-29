@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.9
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Discovery and MCP directory API as described in the OpenAPI spec.
@@ -97,6 +101,26 @@ common:
   title: ''
   type: Website
   url: https://agent-tools.cloud/
+- group: commercial
+  href: https://artifacts.apis.io/agent-tools-cloud/terms/agent-tools-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agent-tools-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agent-tools-cloud/privacy/agent-tools-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agent-tools-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agent-tools-cloud/eligibility/agent-tools-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agent-tools-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agent-tools-cloud/ai-preferences/agent-tools-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agent-tools-cloud-ai-preferences.yml
 created: '2026-10-31'
 description: Agent Tools provides an open discovery layer for the agent economy, indexing x402 paid APIs, MCP servers, and A2A agents. It aggregates data from sources like Smithery, the official MCP registry, Apify, Agenstry, Prowl, and community lists, offering searchable, safety‑scanned entries. The service is free, requires no signup for read access, and aims to help developers and AI agents find and evaluate callable services safely.
 layout: provider
@@ -107,27 +131,38 @@ network: true
 overview: 'Agent Tools is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Discovery, Directory, x402, MCP, and A2A.
 
 
-  Agent Tools'' developer surface includes API reference and 10 more developer resources.'
-random_paper: 9
+  Agent Tools'' developer surface includes API reference and 14 more developer resources.'
+random_paper: 23
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.64
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 62.5
+    developer_ergonomics: 7.1
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 15.6
+  previous_composite: 16.6
   provenance:
     conformance: derived
     mcp: unknown
@@ -136,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,7 +181,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agent Tools Cloud Domain Security
+  name: Agent Tools Domain Security
   slug: agent-tools-cloud-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agent-tools-cloud

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -98,8 +102,8 @@ apis:
 - description: The Diffbot Crawl/Bulk Job API is a powerful tool that allows users to automatically extract and organize large amounts of web data. It enables users to create custom scraping jobs that can gather inf
   name: Diffbot Crawl/Bulk Job API
   slug: diffbot-crawlbulk-job-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://api.diffbot.com/v4
+  baseurl_source: contract
   description: The Account API from Diffbot — 1 operation(s) for account.
   name: Diffbot Account API
   phrasing_intents:
@@ -144,8 +148,8 @@ apis:
     question: How do I download the extracted output of a finished bulk job?
   phrasing_ops: 3
   slug: diffbot-bulk-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
   description: Enhance multiple records asynchronously
   name: Diffbot Bulk Enhance API
   phrasing_intents:
@@ -175,8 +179,8 @@ apis:
     question: Can I fetch just one enriched record out of a bulk enhance job by its position?
   phrasing_ops: 9
   slug: diffbot-bulk-enhance-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
   description: Enhance both a person and the employer data
   name: Diffbot Combine API
   phrasing_intents:
@@ -214,8 +218,8 @@ apis:
     question: How do I extract all the comments or reviews from a forum thread?
   phrasing_ops: 1
   slug: diffbot-discussion-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
   description: DQL Search
   name: Diffbot DQL Search API
   phrasing_intents:
@@ -233,8 +237,8 @@ apis:
     question: Can I re-download a Knowledge Graph coverage report I generated earlier?
   phrasing_ops: 4
   slug: diffbot-dql-search-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
   description: Enhance single records synchronously
   name: Diffbot Enhance API
   phrasing_intents:
@@ -309,8 +313,8 @@ apis:
     question: How do I get a video's metadata, thumbnail and embed code from its page?
   phrasing_ops: 1
   slug: diffbot-video-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://llm.diffbot.com/api/v1/web_search
+  baseurl_source: contract
   description: The Web Search API from Diffbot — 1 operation(s) for web search.
   name: Diffbot Web Search API
   phrasing_intents:
@@ -602,6 +606,36 @@ common:
   title: ''
   type: LLMsTxt
   url: https://www.diffbot.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/diffbot/terms/diffbot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diffbot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diffbot/privacy/diffbot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diffbot-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/diffbot/deprecation/diffbot-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/diffbot-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diffbot/eligibility/diffbot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diffbot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diffbot/ai-preferences/diffbot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diffbot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diffbot/data-license/diffbot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diffbot-data-license.yml
 created: '2024-11-13'
 description: Diffbot is a company that provides AI-powered web scraping and data extraction services. Their technology allows businesses to automatically extract and organize data from any website, turning unstructured web content into structured data that can be easily analyzed and used for various purposes. Diffbot's solution is used by companies across industries to gather competitive intelligence, monitor market trends, track online mentions, and more.
 finops:
@@ -622,13 +656,13 @@ modified: '2026-09-06'
 name: Diffbot
 nav: Providers
 network: true
-overview: 'Diffbot publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Extract API, Crawl API, Natural Language API, and 19 more. Tagged areas include Extraction, Harvesting, Web Scraping, Web, and Knowledge Graph.
+overview: 'Diffbot publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Extract API, Crawl API, Natural Language API, and 19 more. Tagged areas include Extraction, Harvesting, Web Scraping, Web, and Knowledge Graph.
 
 
   The Diffbot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 50 more developer resources.'
+  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 56 more developer resources.'
 plans:
 - name: Diffbot Plans Pricing
   plan_count: 4
@@ -636,7 +670,7 @@ plans:
 - name: Diffbot Price Estimates
   plan_count: 0
   slug: diffbot-price-estimates
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 12
   name: Diffbot Rate Limits
@@ -656,28 +690,51 @@ rules:
   slug: diffbot-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 76.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 73.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.39
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 61.3
+    contract_quality: 61.5
     developer_ergonomics: 90.5
     discoverability: 81.7
-    operational_transparency: 81.6
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -693,9 +750,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

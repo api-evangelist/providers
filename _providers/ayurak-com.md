@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 48.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: AriBot API provides threat modeling, compliance automation, and AI security analysis endpoints.
@@ -54,6 +58,11 @@ apis:
   slug: ayurak-com-api
 artifact_total: 12
 common:
+- group: agent
+  href: https://artifacts.apis.io/ayurak-com/mcp/ayurak-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ayurak-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/ayurak-com/rules/ayurak-com-rules.yml
   title: ''
@@ -171,6 +180,31 @@ common:
   title: ''
   type: Postman
   url: https://ayurak.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ayurak-com/terms/ayurak-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ayurak-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ayurak-com/privacy/ayurak-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ayurak-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ayurak-com/eligibility/ayurak-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ayurak-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ayurak-com/ai-preferences/ayurak-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ayurak-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ayurak-com/data-license/ayurak-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ayurak-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: API specification endpoints require authentication credentials, returning 403 errors.
@@ -208,15 +242,15 @@ overview: 'ayurak-com is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The ayurak-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ayurak-com''s developer surface includes CLI, documentation, API reference, engineering blog, pricing, getting-started guide, support, and 19 more developer resources.'
+  ayurak-com''s developer surface includes CLI, documentation, API reference, engineering blog, pricing, getting-started guide, support, and 25 more developer resources.'
 plans:
-- name: Ayurak Com Plans Pricing
+- name: ayurak-com Plans Pricing
   plan_count: 0
   slug: ayurak-com-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Ayurak Com Rate Limits
+  name: ayurak-com Rate Limits
   slug: ayurak-com-rate-limits
 rules:
 - authorship: generated
@@ -232,35 +266,46 @@ rules:
     warn: 1
   slug: ayurak-com-rules
 scopes:
-- name: Ayurak Com Scopes
+- name: ayurak-com Scopes
   scope_count: 0
   slug: ayurak-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 27.2
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 12.1
+      score: 30.9
+      weight: 0.15
+    base: 38.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.03
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 20.7
-    developer_ergonomics: 39.3
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 23.1
+    developer_ergonomics: 64.3
+    discoverability: 70.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.9
+  previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
@@ -268,27 +313,28 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ayurak-com/ayurak-com-2026-11-03T121454.png
 security:
 - kind: authentication
-  name: Ayurak Com Authentication
+  name: ayurak-com Authentication
   slug: ayurak-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ayurak Com Domain Security
+  name: ayurak-com Domain Security
   slug: ayurak-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: ayurak-com

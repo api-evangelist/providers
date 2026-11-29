@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Chainray Online Agentic Access
+  name: ChainRay Agentic Access
   operation_count: 94
   slug: chainray-online-agentic-access
   summary_line: 94 operations · 3 acting
@@ -542,6 +546,11 @@ common:
   title: ''
   type: APIReference
   url: https://chainray.online/openapi
+- group: other
+  href: https://artifacts.apis.io/chainray-online/privacy/chainray-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chainray-online-privacy-policy.yml
 created: '2026-11-03'
 description: ChainRay provides blockchain data and intelligence services for AI agents, offering 93 paid capabilities and 94 HTTP route templates across 57 supported networks. Features include real-time streams, intent routing, and verifiable proofs, with a pay-per-request model via x402. The platform aims to deliver on-chain intelligence to power advanced AI applications and analytics.
 image: https://chainray.online/og-image.png
@@ -554,14 +563,14 @@ modified: '2026-11-03'
 name: ChainRay
 nav: Providers
 network: true
-overview: 'ChainRay publishes 81 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Labels API, Address Report API, Agent Card API, and 78 more. Tagged areas include Blockchain, Artificial Intelligence, Data, Analytics, and Onchain.
+overview: 'ChainRay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 81 APIs, including Address Labels API, Address Report API, Agent Card API, and 78 more. Tagged areas include Blockchain, Artificial Intelligence, Data, Analytics, and Onchain.
 
 
   The ChainRay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ChainRay''s developer surface includes documentation, API reference, and 17 more developer resources.'
-random_paper: 1
+  ChainRay''s developer surface includes documentation, API reference, and 18 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -576,22 +585,47 @@ rules:
     warn: 3
   slug: chainray-online-rules
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.9
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 8.3
-    discoverability: 65.0
-    operational_transparency: 13.2
+    contract_quality: 49.3
+    developer_ergonomics: 16.7
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -606,20 +640,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Chainray Online Domain Security
+  name: ChainRay Domain Security
   slug: chainray-online-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Chainray Online Vulnerability Disclosure
+  name: ChainRay Vulnerability Disclosure
   slug: chainray-online-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: chainray-online

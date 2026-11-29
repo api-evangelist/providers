@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Whisper Online Agentic Access
+  name: Whisper Security Agentic Access
   operation_count: 13
   slug: whisper-online-agentic-access
   summary_line: 13 operations · 1 acting
@@ -71,6 +75,7 @@ apis:
   slug: whisper-online-a2a-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
+  conformant_ops: 0
   description: The Checkpoint API from Whisper Security — 4 operation(s) for checkpoint.
   name: Whisper Security Checkpoint API
   slug: whisper-online-checkpoint-api
@@ -81,6 +86,7 @@ apis:
   slug: whisper-online-consistency-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
+  conformant_ops: 0
   description: The Inclusion API from Whisper Security — 1 operation(s) for inclusion.
   name: Whisper Security Inclusion API
   slug: whisper-online-inclusion-api
@@ -101,11 +107,13 @@ apis:
   slug: whisper-online-tile-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
+  conformant_ops: 1
   description: The Verify Identity API from Whisper Security — 1 operation(s) for verify identity.
   name: Whisper Security Verify Identity API
   slug: whisper-online-verify-identity-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Whisper Security — 2 operation(s) for .well known.
   name: Whisper Security .well Known API
   slug: whisper-online-well-known-api
@@ -356,12 +364,37 @@ common:
   title: ''
   type: GlobalPrivacyControl
   url: https://www.whisper.security/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/whisper-online/terms/whisper-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/whisper-online-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/whisper-online/privacy/whisper-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whisper-online-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/whisper-online/deprecation/whisper-online-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/whisper-online-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whisper-online/eligibility/whisper-online-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/whisper-online-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/whisper-online/data-license/whisper-online-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whisper-online-data-license.yml
 created: '2026-09-19'
 description: Whisper Security (viaGraph B.V., Amsterdam; AS219419) gives AI agents a real, routable IPv6 /128 address as their identity — allocated from its own 2a04:2a01::/32, published in reverse DNS, RDAP/WHOIS and an RFC 6962 transparency log, and DANE-pinned in DNSSEC-signed DNS so anyone can verify an agent with dig, whois and curl and no Whisper account. One Cypher endpoint (POST /api/query) carries both the keyless WhisperGraph — an internet-infrastructure and threat-intelligence graph answering who runs a host and whether it is safe, with the evidence chain — and the keyed control plane CALL whisper.agents (register, connect, policy, logs, revoke). The same surface is published as an OpenAPI 3.1 contract, an A2A 1.0 agent card with 37 skills, a hosted OAuth MCP server, a stdio MCP server inside the MIT whisper CLI, npm/PyPI SDKs, and llms.txt.
 finops:
 - has_sources: true
   method: derived
-  name: Whisper Online Finops
+  name: Whisper Security Finops
   primary_unit: ''
   service_category: ''
   slug: whisper-online-finops
@@ -376,21 +409,21 @@ modified: '2026-09-19'
 name: Whisper Security
 nav: Providers
 network: true
-overview: 'Whisper Security publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Checkpoint API, Consistency API, and 10 more. Tagged areas include Agent Identity, Agents, IPv6, DNS, and DNSSEC.
+overview: 'Whisper Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including A2a API, Checkpoint API, Consistency API, and 10 more. Tagged areas include Agent Identity, Agents, IPv6, DNS, and DNSSEC.
 
 
   The Whisper Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Whisper Security''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, support, and 47 more developer resources.'
+  Whisper Security''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, support, and 52 more developer resources.'
 plans:
-- name: Whisper Online Plans Pricing
+- name: Whisper Security Plans Pricing
   plan_count: 0
   slug: whisper-online-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Whisper Online Rate Limits
+  name: Whisper Security Rate Limits
   slug: whisper-online-rate-limits
 rules:
 - authorship: generated
@@ -406,28 +439,45 @@ rules:
     warn: 2
   slug: whisper-online-rules
 scopes:
-- name: Whisper Online Scopes
+- name: Whisper Security Scopes
   scope_count: 4
   slug: whisper-online-scopes
   summary_line: 4 scopes
 score:
-  band: strong
-  composite: 62.4
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 7.29
+      facet: regulatory
+      mean: 15.1
+      score: 63.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.85
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 55.1
+    contract_quality: 62.2
     developer_ergonomics: 76.2
-    discoverability: 75.0
-    operational_transparency: 76.3
+    discoverability: 91.7
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -436,7 +486,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 61.0
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -457,8 +507,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 63.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -466,15 +516,15 @@ score:
 screenshot: https://apis.io/screenshots/whisper-online/whisper-online-2026-10-11T194341.png
 security:
 - kind: authentication
-  name: Whisper Online Authentication
+  name: Whisper Security Authentication
   slug: whisper-online-authentication
   summary_line: apiKey/http-bearer/oauth2/network-identity · 5 schemes
 - kind: domain-security
-  name: Whisper Online Domain Security
+  name: Whisper Security Domain Security
   slug: whisper-online-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Whisper Online Vulnerability Disclosure
+  name: Whisper Security Vulnerability Disclosure
   slug: whisper-online-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

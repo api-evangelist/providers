@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 0
   name: Cleanlab Agentic Access
   operation_count: 3
   slug: cleanlab-agentic-access
-  summary_line: 3 operations · 3 acting
+  summary_line: 3 operations · 2 acting
 api_count: 1
 apis:
 - description: The original open-source cleanlab Python library for data-centric AI - finds and fixes label errors, outliers, and other data issues using confident learning. Runs locally (pip install cleanlab); free
@@ -153,6 +157,11 @@ common:
   title: ''
   type: Blog
   url: https://cleanlab.ai/blog/
+- group: other
+  href: https://artifacts.apis.io/cleanlab/compliance/cleanlab-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cleanlab-compliance.yml
 created: '2026-06-21'
 description: Cleanlab is a data-and-AI trust platform. Its Trustworthy Language Model (TLM) wraps any LLM with a real-time trustworthiness score to catch hallucinations, Cleanlab Studio curates and labels training data and deploys reliable ML models, and Codex adds a safety, guardrail, and remediation layer for AI assistants and RAG. The open-source cleanlab library underpins it all with data-centric AI.
 finops:
@@ -169,18 +178,18 @@ modified: '2026-06-21'
 name: Cleanlab
 nav: Providers
 network: true
-overview: 'Cleanlab publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Codex API, Studio API, TLM API, and 1 more. Tagged areas include Artificial Intelligence, LLM, Trustworthiness, Data Quality, and Guardrails.
+overview: 'Cleanlab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Codex API, Studio API, TLM API, and 1 more. Tagged areas include Artificial Intelligence, LLM, Trustworthiness, Data Quality, and Guardrails.
 
 
   The Cleanlab catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cleanlab''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  Cleanlab''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
 - name: Cleanlab Plans Pricing
   plan_count: 5
   slug: cleanlab-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Cleanlab Rate Limits
@@ -200,9 +209,26 @@ rules:
   slug: cleanlab-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.45
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -210,13 +236,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 11.4
-    contract_quality: 55.2
+    contract_quality: 56.0
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 34.3
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     contracts:
@@ -230,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

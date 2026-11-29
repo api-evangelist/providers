@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: GraphQL API for shop.offlineprotocol.com providing product and order data.
@@ -45,6 +49,7 @@ apis:
   slug: offline-protocol-shop-api
 - baseURL: https://api.offlineprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'offlineprotocol-com API as documented publicly: 30 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: offlineprotocol-com API
   slug: offlineprotocol-com-api
@@ -54,6 +59,11 @@ asyncapis:
   name: Offlineprotocol Com Webhooks
   slug: offlineprotocol-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/offlineprotocol-com/mcp/offlineprotocol-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/offlineprotocol-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/offlineprotocol-com/plans/offlineprotocol-com-plans-pricing.yml
   title: ''
@@ -208,6 +218,26 @@ common:
   title: ''
   type: Website
   url: https://offlineprotocol.com/
+- group: commercial
+  href: https://artifacts.apis.io/offlineprotocol-com/terms/offlineprotocol-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/offlineprotocol-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/offlineprotocol-com/privacy/offlineprotocol-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/offlineprotocol-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/offlineprotocol-com/eligibility/offlineprotocol-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/offlineprotocol-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/offlineprotocol-com/data-license/offlineprotocol-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/offlineprotocol-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -259,12 +289,12 @@ overview: 'offlineprotocol-com is listed with 2 APIs on the [APIs.io](https://ap
   The offlineprotocol-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  offlineprotocol-com''s developer surface includes changelog, sandbox, pricing, engineering blog, getting-started guide, documentation, API reference, and 27 more developer resources.'
+  offlineprotocol-com''s developer surface includes changelog, sandbox, pricing, engineering blog, getting-started guide, documentation, API reference, and 32 more developer resources.'
 plans:
-- name: Offlineprotocol Com Plans Pricing
+- name: offlineprotocol-com Plans Pricing
   plan_count: 3
   slug: offlineprotocol-com-plans-pricing
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -279,30 +309,41 @@ rules:
     warn: 1
   slug: offlineprotocol-com-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 51.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.59
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 36.1
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 34.2
+    contract_quality: 36.8
+    developer_ergonomics: 54.8
+    discoverability: 85.0
+    operational_transparency: 54.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.9
+  previous_composite: 52.6
   provenance:
     conformance: derived
     contracts:
@@ -310,27 +351,28 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/offlineprotocol-com/offlineprotocol-com-2026-11-03T140452.png
 security:
 - kind: domain-security
-  name: Offlineprotocol Com Domain Security
+  name: offlineprotocol-com Domain Security
   slug: offlineprotocol-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Offlineprotocol Com Vulnerability Disclosure
+  name: offlineprotocol-com Vulnerability Disclosure
   slug: offlineprotocol-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: offlineprotocol-com

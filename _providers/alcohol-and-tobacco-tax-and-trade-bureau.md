@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: TTB's open data surface is a set of static, anonymously downloadable files rather than a request/response API. Production and operations reports for beer, wine, distilled spirits and tobacco are publi
@@ -155,6 +159,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/alcohol-and-tobacco-tax-and-trade-bureau-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/alcohol-and-tobacco-tax-and-trade-bureau/privacy/alcohol-and-tobacco-tax-and-trade-bureau-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alcohol-and-tobacco-tax-and-trade-bureau-privacy-policy.yml
 created: '2024-11-21T00:00:00.000Z'
 description: The Alcohol and Tobacco Tax and Trade Bureau (TTB), statutorily named the Tax and Trade Bureau, is a bureau of the United States Department of the Treasury. TTB regulates and collects federal excise taxes on alcohol, tobacco, firearms, and ammunition. The bureau enforces Federal laws and regulations related to alcohol and tobacco products, issues permits for producers, importers, and wholesalers, approves label applications for alcohol beverages, and provides open data on tax collections, permit holders, and approved product labels. TTB administers approximately $20 billion in annual federal excise tax collections from the alcohol and tobacco industries.
 features:
@@ -173,7 +182,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Alcohol And Tobacco Tax And Trade Bureau Finops
+  name: Alcohol and Tobacco Tax and Trade Bureau Finops
   primary_unit: request
   service_category: API
   slug: alcohol-and-tobacco-tax-and-trade-bureau-finops
@@ -208,21 +217,32 @@ overview: 'Alcohol and Tobacco Tax and Trade Bureau is listed with 3 APIs on the
   The Alcohol and Tobacco Tax and Trade Bureau catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Alcohol and Tobacco Tax and Trade Bureau''s developer surface includes developer portal, documentation, getting-started guide, support, authentication, and 18 more developer resources.'
+  Alcohol and Tobacco Tax and Trade Bureau''s developer surface includes developer portal, documentation, getting-started guide, support, authentication, and 19 more developer resources.'
 plans:
-- name: Alcohol And Tobacco Tax And Trade Bureau Plans Pricing
+- name: Alcohol and Tobacco Tax and Trade Bureau Plans Pricing
   plan_count: 0
   slug: alcohol-and-tobacco-tax-and-trade-bureau-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Alcohol And Tobacco Tax And Trade Bureau Rate Limits
+  name: Alcohol and Tobacco Tax and Trade Bureau Rate Limits
   slug: alcohol-and-tobacco-tax-and-trade-bureau-rate-limits
 score:
   band: emerging
-  composite: 23.5
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 23.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.41
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -230,9 +250,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 47.6
     discoverability: 69.6
     operational_transparency: 0.0
@@ -241,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.5
+  previous_composite: 23.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -250,9 +270,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,11 +281,11 @@ score:
 screenshot: https://apis.io/screenshots/alcohol-and-tobacco-tax-and-trade-bureau/alcohol-and-tobacco-tax-and-trade-bureau-2026-06-20T171512.png
 security:
 - kind: authentication
-  name: Alcohol And Tobacco Tax And Trade Bureau Authentication
+  name: Alcohol and Tobacco Tax and Trade Bureau Authentication
   slug: alcohol-and-tobacco-tax-and-trade-bureau-authentication
   summary_line: none/session-login · 2 schemes
 - kind: domain-security
-  name: Alcohol And Tobacco Tax And Trade Bureau Domain Security
+  name: Alcohol and Tobacco Tax and Trade Bureau Domain Security
   slug: alcohol-and-tobacco-tax-and-trade-bureau-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: alcohol-and-tobacco-tax-and-trade-bureau

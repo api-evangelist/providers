@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -169,6 +173,31 @@ common:
   title: ''
   type: Packages
   url: packages/jerry-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/jerry/terms/jerry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jerry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jerry/privacy/jerry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jerry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jerry/eligibility/jerry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jerry-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jerry/ai-preferences/jerry-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jerry-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jerry/data-license/jerry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jerry-data-license.yml
 created: '2026-08-04'
 description: Jerry (Jerry Services, Inc. / Jerry Insurance Agency, LLC) is a Palo Alto, California based AI-powered car ownership super app and the largest digital car insurance broker in the United States, licensed as an insurance producer in all 50 states and the District of Columbia. Through its iOS and Android apps and jerry.ai, Jerry compares real car, home, renters and motorcycle insurance quotes from 100+ carriers, surfaces applicable discounts, and handles buying, bundling, switching and cancelling policies end to end. Beyond insurance the app bundles auto refinancing, the GarageGuard repair-cost and maintenance toolset, PriceProtect rate monitoring, and the phone-sensor DriveShield telematics safe-driving program. Founded in 2017 by Art Agrawal, Lina Zhang and Musawir Shah, Jerry serves more than five million customers. Jerry publishes no public developer API, developer portal or machine-readable API contract; its public machine-readable surface is limited to an OpenID Connect discovery
   document, a published llms.txt, a Content Signals declaration in robots.txt, an Upptime-backed status page and a Vanta trust center.
@@ -181,13 +210,24 @@ network: true
 overview: 'Jerry is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Auto Insurance, and Insurance Broker.
 
 
-  Jerry''s developer surface includes support, engineering blog, product news, signup flow, authentication, and 25 more developer resources.'
-random_paper: 4
+  Jerry''s developer surface includes support, engineering blog, product news, signup flow, authentication, and 30 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 28.2
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 16.6
+      score: 35.2
+      weight: 0.15
+    base: 27.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.87
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -195,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 56.3
-    operational_transparency: 28.9
-  previous_composite: 28.2
+    discoverability: 57.1
+    operational_transparency: 33.3
+  previous_composite: 29.9
   provenance:
     conformance: first-party
   regulatory:
@@ -210,8 +250,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

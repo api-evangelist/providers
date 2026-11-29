@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aiwyn-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiwyn/terms/aiwyn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiwyn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiwyn/privacy/aiwyn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiwyn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aiwyn/eligibility/aiwyn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiwyn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiwyn/data-license/aiwyn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiwyn-data-license.yml
 created: '2026-07-17'
 description: Aiwyn is a practice-automation platform built for modern accounting and CPA firms, unifying payments, practice management, client experience, and tax into a single relationship-centered system. Aiwyn Payments automates invoicing, card and ACH collection, and reconciliation; Aiwyn Practice covers time, billing, project management and resource planning; Aiwyn Experience delivers a unified client portal for engagement letters and secure document exchange; and Aiwyn Tax adds AI-assisted tax preparation. The company serves 800+ firms and raised $113M from KKR and Bessemer Venture Partners. This profile was surfaced as a Bessemer portfolio company; Aiwyn publishes no public developer API, OpenAPI, or SDK surface at this time, so enrichment is limited to identity, its published llms.txt, and probed domain security.
 image: https://www.aiwyn.ai/wp-content/uploads/2025/04/cropped-Aiwyn-Favicon-2-192x192.png
@@ -93,13 +117,24 @@ network: true
 overview: 'Aiwyn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Accounting, Fintech, and Payments.
 
 
-  Aiwyn''s developer surface includes support, engineering blog, release notes, and 7 more developer resources.'
-random_paper: 0
+  Aiwyn''s developer surface includes support, engineering blog, release notes, and 11 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 13.4
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.92
+      facet: regulatory
+      mean: 19.5
+      score: 6.7
+      weight: 0.15
+    base: 16.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.98
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 13.4
+    operational_transparency: 14.3
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

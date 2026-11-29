@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -220,6 +224,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/minubo-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/minubo/terms/minubo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/minubo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/minubo/privacy/minubo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/minubo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/minubo/eligibility/minubo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/minubo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/minubo/ai-preferences/minubo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/minubo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/minubo/data-license/minubo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/minubo-data-license.yml
 created: '2026-07-17'
 description: Minubo is a German business-intelligence platform for e-commerce and retail that integrates, models, and contextualizes commerce data — orders, products, customers, and suppliers — into AI Insights, Profit Management, reporting, and a supplier portal. Minubo also exposes a public REST API (Auth, ETL, and Data services) so tenants can authenticate with a JWT, trigger and monitor data loads, discover their queryable schema, and run queries against their modeled commerce data, plus connectors to tools like Power BI, Superset, n8n, and LLMs.
 finops:
@@ -236,18 +265,18 @@ modified: '2026-10-06'
 name: Minubo
 nav: Providers
 network: true
-overview: 'Minubo publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Auth API, Data API, and ETL API. Tagged areas include Company, E-Commerce, Business Intelligence, Analytics, and Retail.
+overview: 'Minubo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Auth API, Data API, and ETL API. Tagged areas include Company, E-Commerce, Business Intelligence, Analytics, and Retail.
 
 
   The Minubo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Minubo''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, signup flow, and 23 more developer resources.'
+  Minubo''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, signup flow, and 28 more developer resources.'
 plans:
 - name: Minubo Plans Pricing
   plan_count: 2
   slug: minubo-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Minubo Rate Limits
@@ -266,29 +295,46 @@ rules:
     warn: 1
   slug: minubo-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.8
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 53.5
+    contract_quality: 60.5
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 52.0
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

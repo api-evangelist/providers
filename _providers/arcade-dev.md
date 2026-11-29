@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Arcade Dev Agentic Access
+  name: Arcade.dev Agentic Access
   operation_count: 56
   slug: arcade-dev-agentic-access
   summary_line: 56 operations · 30 acting
@@ -78,6 +82,7 @@ apis:
   slug: arcade-dev-llm-api
 - baseURL: https://api.arcade.dev
   baseurl_source: spec
+  conformant_ops: 2
   description: The Operations API from arcade-dev — 3 operation(s) for operations.
   name: arcade-dev Operations API
   slug: arcade-dev-operations-api
@@ -417,7 +422,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Arcade Dev Finops
+  name: Arcade.dev Finops
   primary_unit: platform fee
   service_category: ''
   slug: arcade-dev-finops
@@ -459,7 +464,7 @@ modified: '2026-09-16'
 name: Arcade.dev
 nav: Providers
 network: true
-overview: 'Arcade.dev publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including arcade-dev Admin API, arcade-dev Authorization API, arcade-dev Gateways API, and 5 more. Tagged areas include Authorization, LLM, Plugins, Agents, and MCP.
+overview: 'Arcade.dev publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including arcade-dev Admin API, arcade-dev Authorization API, arcade-dev Gateways API, and 5 more. Tagged areas include Authorization, LLM, Plugins, Agents, and MCP.
 
 
   The Arcade.dev catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -467,16 +472,16 @@ overview: 'Arcade.dev publishes 8 API contracts indexed on the [APIs.io](https:/
 
   Arcade.dev''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 38 more developer resources.'
 plans:
-- name: Arcade Dev Plans Pricing
+- name: Arcade.dev Plans Pricing
   plan_count: 3
   slug: arcade-dev-plans-pricing
-- name: Arcade Dev Price Estimates
+- name: Arcade.dev Price Estimates
   plan_count: 0
   slug: arcade-dev-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Arcade Dev Rate Limits
+  name: Arcade.dev Rate Limits
   slug: arcade-dev-rate-limits
 rules:
 - authorship: generated
@@ -504,9 +509,26 @@ rules:
   slug: arcade-dev-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 54.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.74
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
@@ -514,13 +536,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 71.8
+    contract_quality: 78.2
     developer_ergonomics: 67.9
-    discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 58.7
+    discoverability: 69.6
+    operational_transparency: 4.8
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     contracts:
@@ -533,9 +555,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -543,11 +565,11 @@ score:
 screenshot: https://apis.io/screenshots/arcade-dev/arcade-dev-2026-06-20T172356.png
 security:
 - kind: authentication
-  name: Arcade Dev Authentication
+  name: Arcade.dev Authentication
   slug: arcade-dev-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Arcade Dev Domain Security
+  name: Arcade.dev Domain Security
   slug: arcade-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: arcade-dev

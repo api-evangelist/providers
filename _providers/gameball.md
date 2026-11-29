@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Official remote Model Context Protocol server exposing 54 tools over the Gameball merchant/dashboard surface — customer lookup and points adjustment, tag management, earning configuration and custom e
@@ -549,6 +553,21 @@ common:
   title: ''
   type: Contact
   url: mailto:support@gameball.co
+- group: other
+  href: https://artifacts.apis.io/gameball/privacy/gameball-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gameball-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/gameball/terms/gameball-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gameball-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gameball/eligibility/gameball-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gameball-eligibility.yml
 created: '2026-07-17'
 description: Gameball is a customer loyalty and gamification platform that helps consumer brands turn one-time buyers into repeat customers through points, VIP tiers, referrals, cashback, coupons, reward campaigns and gamified experiences (spin the wheel, scratch & win, missions, stamps) plus email/SMS/push communication and automation campaigns. It exposes a RESTful API (base https://api.gameball.co/api/{version}) secured with APIKey and SecretKey headers — v4.1 "Secure Integration Mode" is the documented current release, though the only OpenAPI Gameball publishes is v4.0. Alongside it are server SDKs for Node.js, Python, PHP, Ruby and .NET, actively-maintained mobile client SDKs for iOS, Android, Flutter and React Native, an embeddable web widget, signed webhooks, asynchronous batch ingestion, a test/live dual-key sandbox, an official OAuth-gated remote MCP server at https://mcp.gameball.co exposing 54 dashboard tools, a published A2A agent card and a provider-authored Agent Skill. Gameball
   is trusted by 3,000+ brands across 70+ countries and is a 500 Global portfolio company.
@@ -570,13 +589,13 @@ modified: '2026-09-16'
 name: Gameball
 nav: Providers
 network: true
-overview: 'Gameball publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Integrations API, Actions API, and 56 more. Tagged areas include Company, Loyalty, Rewards, Gamification, and Customer Engagement.
+overview: 'Gameball publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Integrations API, Actions API, and 56 more. Tagged areas include Company, Loyalty, Rewards, Gamification, and Customer Engagement.
 
 
   The Gameball catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gameball''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Gameball''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Gameball Plans Pricing
   plan_count: 4
@@ -584,7 +603,7 @@ plans:
 - name: Gameball Price Estimates
   plan_count: 0
   slug: gameball-price-estimates
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 8
   name: Gameball Rate Limits
@@ -609,23 +628,40 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 65.7
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.58
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 47.4
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 73.7
-  previous_composite: 64.8
+    operational_transparency: 69.0
+  previous_composite: 63.6
   provenance:
     conformance: derived
     contracts:
@@ -640,9 +676,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

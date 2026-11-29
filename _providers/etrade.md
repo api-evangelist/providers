@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 1
   human_in_the_loop: 0
   name: Etrade Agentic Access
   operation_count: 8
   slug: etrade-agentic-access
-  summary_line: 8 operations · 2 acting
+  summary_line: 8 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.etrade.com/v1
@@ -81,6 +85,11 @@ collections:
   name: E*TRADE API
   slug: open-etrade
 common:
+- group: other
+  href: https://artifacts.apis.io/etrade/capabilities/etrade-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/etrade-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/etrade/plans/etrade-plans-pricing.yml
   title: ''
@@ -155,13 +164,13 @@ modified: '2026-09-16'
 name: Etrade
 nav: Providers
 network: true
-overview: 'Etrade publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Accounts API, Market API, and Order API. Tagged areas include Bonds, Brokerage, Finance, Futures, and Options.
+overview: 'Etrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Accounts API, Market API, and Order API. Tagged areas include Bonds, Brokerage, Finance, Futures, and Options.
 
 
   The Etrade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Etrade''s developer surface includes authentication, developer portal, documentation, signup flow, and 9 more developer resources.'
+  Etrade''s developer surface includes authentication, developer portal, documentation, signup flow, and 10 more developer resources.'
 plans:
 - name: Etrade Plans Pricing
   plan_count: 3
@@ -202,9 +211,26 @@ rules:
   slug: etrade-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 20.6
+      score: 18.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -212,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 44.1
+    contract_quality: 48.7
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.1
+    operational_transparency: 7.1
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +257,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

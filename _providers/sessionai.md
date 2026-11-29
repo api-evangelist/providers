@@ -12,21 +12,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public REST API for the Session AI (ZineOne) platform. Documented operations cover sending events into the platform from any channel, retrieving hosted content, calling customer-authored microservices
@@ -185,13 +190,23 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sessionai-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/sessionai/privacy/sessionai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sessionai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sessionai/compliance/sessionai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sessionai-compliance.yml
 created: '2026-07-17'
 description: Session AI (formerly ZineOne) is an ecommerce AI platform that uses agentic decisioning to optimize promotions and customer experiences in real time. Its Session Marketing Agent predicts in-session visitor intent and behavior, then delivers personalized offers, nudges, and messages to maximize revenue, conversions, and profit margins for retail, travel and hospitality, and telecom brands. The platform integrates via tag managers (Google Tag Manager, Tealium), a CDN-delivered HTML5/JavaScript SDK, Android and iOS SDKs, server-to-server REST calls, and prebuilt plugins/cartridges, advertising sub-50ms decision latency, no PII in scope, and SOC 2 aligned controls. Session AI publishes a public developer guide and REST API reference under its legacy ZineOne domain covering nine documented operations — send events, retrieve content, call microservices, stream and cube queries, CCPA profile opt-in/opt-out, and profile and activity retrieval — authenticated with an apikey header. It
   also operates an OAuth-protected remote MCP server at https://sessionai.com/mcp for agent access.
 finops:
 - has_sources: true
   method: derived
-  name: Sessionai Finops
+  name: Session AI Finops
   primary_unit: ''
   service_category: ''
   slug: sessionai-finops
@@ -212,40 +227,51 @@ overview: 'Session AI is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Session AI catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Session AI''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, authentication, sandbox, and 22 more developer resources.'
+  Session AI''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, authentication, sandbox, and 24 more developer resources.'
 plans:
-- name: Sessionai Plans Pricing
+- name: Session AI Plans Pricing
   plan_count: 0
   slug: sessionai-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Sessionai Rate Limits
+  name: Session AI Rate Limits
   slug: sessionai-rate-limits
 scopes:
-- name: Sessionai Scopes
+- name: Session AI Scopes
   scope_count: 5
   slug: sessionai-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.1
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 45.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.01
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 43.3
+    operational_transparency: 26.2
+  previous_composite: 48.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -260,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -271,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/sessionai/sessionai-2026-08-17T081818.png
 security:
 - kind: authentication
-  name: Sessionai Authentication
+  name: Session AI Authentication
   slug: sessionai-authentication
   summary_line: apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Sessionai Domain Security
+  name: Session AI Domain Security
   slug: sessionai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sessionai

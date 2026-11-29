@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Randnext Agentic Access
+  name: RandNext Agentic Access
   operation_count: 64
   slug: randnext-agentic-access
   summary_line: 64 operations · 3 acting
@@ -49,31 +53,37 @@ api_count: 1
 apis:
 - baseURL: https://randnext.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Draws API from RandNext — 6 operation(s) for draws.
   name: RandNext Draws API
   slug: randnext-draws-api
 - baseURL: https://randnext.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from RandNext — 1 operation(s) for health.
   name: RandNext Health API
   slug: randnext-health-api
 - baseURL: https://randnext.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Jokes API from RandNext — 3 operation(s) for jokes.
   name: RandNext Jokes API
   slug: randnext-jokes-api
 - baseURL: https://randnext.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Questions API from RandNext — 3 operation(s) for questions.
   name: RandNext Questions API
   slug: randnext-questions-api
 - baseURL: https://randnext.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Quotes API from RandNext — 3 operation(s) for quotes.
   name: RandNext Quotes API
   slug: randnext-quotes-api
 - baseURL: https://randnext.com
   baseurl_source: declared
+  conformant_ops: 31
   description: The Tools API from RandNext — 44 operation(s) for tools.
   name: RandNext Tools API
   slug: randnext-tools-api
@@ -181,14 +191,14 @@ modified: '2026-10-28'
 name: RandNext
 nav: Providers
 network: true
-overview: 'RandNext publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Draws API, Health API, Jokes API, and 4 more. Tagged areas include Company, Random, Generator, and Fun.
+overview: 'RandNext publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Draws API, Health API, Jokes API, and 4 more. Tagged areas include Company, Random, Generator, and Fun.
 
 
   The RandNext catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   RandNext''s developer surface includes authentication, documentation, API reference, getting-started guide, and 11 more developer resources.'
-random_paper: 4
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -204,20 +214,37 @@ rules:
   slug: randnext-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.7
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 58.0
-    developer_ergonomics: 26.2
+    contract_quality: 66.4
+    developer_ergonomics: 40.5
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -226,7 +253,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.4
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -241,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -251,11 +278,11 @@ score:
 screenshot: https://apis.io/screenshots/randnext/randnext-2026-11-03T141937.png
 security:
 - kind: authentication
-  name: Randnext Authentication
+  name: RandNext Authentication
   slug: randnext-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Randnext Domain Security
+  name: RandNext Domain Security
   slug: randnext-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: randnext

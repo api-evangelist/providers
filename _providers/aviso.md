@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -102,6 +106,36 @@ common:
   title: ''
   type: Support
   url: https://dochelp.aviso.com/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/aviso/terms/aviso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aviso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aviso/privacy/aviso-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aviso-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aviso/compliance/aviso-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aviso-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aviso/eligibility/aviso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aviso-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aviso/ai-preferences/aviso-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aviso-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aviso/data-license/aviso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aviso-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Aviso ships only an end-user SaaS product — its help center at dochelp.aviso.com documents how to connect Aviso to other vendors' APIs (Google Workspace, Microsoft 365, Gong, Outreach) and contains no article about an Aviso API, token, or webhook, while aviso.com/developers and aviso.com/api both 404 and no api./developer./docs. subdomain resolves.
@@ -129,17 +163,28 @@ network: true
 overview: 'Aviso is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Revenue Intelligence, Sales, Artificial Intelligence, and Forecasting.
 
 
-  Aviso''s developer surface includes pricing, engineering blog, support, and 11 more developer resources.'
+  Aviso''s developer surface includes pricing, engineering blog, support, and 17 more developer resources.'
 plans:
 - name: Aviso Plans Pricing
   plan_count: 0
   slug: aviso-plans-pricing
-random_paper: 18
+random_paper: 0
 score:
   band: emerging
-  composite: 20.9
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 22.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.96
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.9
+  previous_composite: 23.0
   provenance:
     conformance: first-party
   regulatory:
@@ -161,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

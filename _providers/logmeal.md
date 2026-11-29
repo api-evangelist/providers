@@ -15,40 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 90
   human_in_the_loop: 0
-  name: Logmeal Agentic Access
-  operation_count: 4
+  name: LogMeal Agentic Access
+  operation_count: 146
   slug: logmeal-agentic-access
-  summary_line: 4 operations · 1 acting
+  summary_line: 146 operations · 90 acting
 api_count: 1
 apis:
 - baseURL: https://api.logmeal.com
@@ -236,11 +241,11 @@ common:
   type: Blog
   url: https://blog.logmeal.com/feed/
 created: '2025-03-01'
-description: LogMeal provides a Food Recognition Image API that detects foods, drinks, vegetables, fruits and prepared dishes from images. The platform offers semantic tagging including food group, dish and ingredients recognition, as well as nutritional information analysis with 35+ nutritional indicators and user intake history tracking.
+description: LogMeal provides a Food Recognition Image API that detects foods, drinks, vegetables, fruits and prepared dishes from images. The platform offers semantic tagging including food group, dish and ingredients recognition, as well as nutritional information analysis with 39 nutritional indicators and user intake history tracking.
 finops:
 - has_sources: false
   method: generated
-  name: Logmeal Finops
+  name: LogMeal Finops
   primary_unit: request
   service_category: API
   slug: logmeal-finops
@@ -251,7 +256,7 @@ modified: '2026-05-19'
 name: LogMeal
 nav: Providers
 network: true
-overview: 'LogMeal publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including API and Models Versioning Functions API, APIUser Favorite Meals API, APIUsers Management API, and 20 more. Tagged areas include Computer Vision, Food, Image Recognition, Nutrition, and Semantic Tagging.
+overview: 'LogMeal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including API and Models Versioning Functions API, APIUser Favorite Meals API, APIUsers Management API, and 20 more. Tagged areas include Computer Vision, Food, Image Recognition, Nutrition, and Semantic Tagging.
 
 
   The LogMeal catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -259,13 +264,13 @@ overview: 'LogMeal publishes 23 API contracts indexed on the [APIs.io](https://a
 
   LogMeal''s developer surface includes authentication, documentation, developer portal, engineering blog, and 8 more developer resources.'
 plans:
-- name: Logmeal Plans Pricing
+- name: LogMeal Plans Pricing
   plan_count: 3
   slug: logmeal-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Logmeal Rate Limits
+  name: LogMeal Rate Limits
   slug: logmeal-rate-limits
 rules:
 - authorship: generated
@@ -282,7 +287,24 @@ rules:
   slug: logmeal-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.77
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -290,15 +312,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 58.5
+    contract_quality: 63.5
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 34.0
+    operational_transparency: 7.1
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -311,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -321,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/logmeal/logmeal-2026-06-20T184658.png
 security:
 - kind: authentication
-  name: Logmeal Authentication
+  name: LogMeal Authentication
   slug: logmeal-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Logmeal Domain Security
+  name: LogMeal Domain Security
   slug: logmeal-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: logmeal

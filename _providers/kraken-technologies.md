@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Open Kraken is the integration layer of the Kraken utility operating system. Kraken publicly describes it as "APIs, events and MCP" for building apps and experiences against data and capabilities insi
@@ -196,6 +200,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.kraken.tech/legal/privacy-notice
+- group: commercial
+  href: https://artifacts.apis.io/kraken-technologies/terms/kraken-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kraken-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kraken-technologies/privacy/kraken-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kraken-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kraken-technologies/compliance/kraken-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kraken-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kraken-technologies/eligibility/kraken-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kraken-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kraken-technologies/ai-preferences/kraken-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kraken-technologies-ai-preferences.yml
 created: '2026-07-27'
 description: 'Kraken Technologies is the United Kingdom energy technology company behind Kraken, the licensed cloud operating system for utilities. Founded in 2016 inside Octopus Energy and spun out as an independent business, Kraken says it supports more than 90 million customer accounts for licensees including E.ON Next, EDF, Origin, Tokyo Gas, National Grid, Good Energy, Plenitude, Energy Queensland, Essential Energy, Portsmouth Water and TalkTalk across electricity, gas, water and broadband. It sits one layer behind the utility rather than in front of the consumer: it does not hold a supply licence, does not settle in the wholesale market and does not publish grid or market data, so the retailers and networks it powers carry the regulatory obligations, not Kraken. Its API posture matches that position and is honestly closed. The Open Kraken programme publicly advertises APIs, events, embedded apps, Flow automation and an MCP-based AI access layer, but every reference surface is gated:
   docs.kraken.tech forces SSO login on every path, no base URL or endpoint is published anywhere, the Tako design-system package requires a private npm token issued by email, and the Marketplace runs under signed access-and-use terms. There is no self-serve developer signup, no consumer data-portability API of its own, and no open market data.'
@@ -212,13 +241,24 @@ network: true
 overview: 'Kraken Technologies is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
-  Kraken Technologies'' developer surface includes authentication, changelog, documentation, SDKs, engineering blog, support, legal docs, and 27 more developer resources.'
-random_paper: 21
+  Kraken Technologies'' developer surface includes authentication, changelog, documentation, SDKs, engineering blog, support, legal docs, and 32 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 28.2
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.94
+      facet: regulatory
+      mean: 13.2
+      score: 32.8
+      weight: 0.15
+    base: 27.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.29
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -226,12 +266,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 31.0
-    discoverability: 58.0
-    operational_transparency: 28.9
+    discoverability: 58.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +280,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 28.2
+  previous_composite: 30.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -254,8 +294,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

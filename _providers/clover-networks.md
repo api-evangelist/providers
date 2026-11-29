@@ -19,7 +19,7 @@ name: Clover Networks
 nav: Providers
 network: true
 overview: Clover Networks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Mobile Payments, Point-of-Sale, and Fintech.
-random_paper: 5
+random_paper: 3
 slug: clover-networks
 tags:
 - Company

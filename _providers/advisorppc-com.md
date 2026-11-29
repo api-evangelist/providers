@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-06'
+  score: 55.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 137
+- acting_count: 138
   human_in_the_loop: 6
-  name: Advisorppc Com Agentic Access
-  operation_count: 231
+  name: AdvisorPPC Agentic Access
+  operation_count: 233
   slug: advisorppc-com-agentic-access
-  summary_line: 231 operations · 137 acting · 6 human-in-the-loop
+  summary_line: 233 operations · 138 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.advisorppc.com
@@ -266,7 +270,7 @@ apis:
   description: The wallet API from AdvisorPPC — 1 operation(s) for wallet.
   name: AdvisorPPC Wallet API
   slug: advisorppc-com-wallet-api
-artifact_total: 59
+artifact_total: 120
 common:
 - group: agent
   href: https://artifacts.apis.io/advisorppc-com/agentic-access/advisorppc-com-agentic-access.yml
@@ -407,6 +411,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://advisorppc.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/advisorppc-com/terms/advisorppc-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advisorppc-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advisorppc-com/privacy/advisorppc-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advisorppc-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advisorppc-com/eligibility/advisorppc-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advisorppc-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/advisorppc-com/ai-preferences/advisorppc-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/advisorppc-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/advisorppc-com/data-license/advisorppc-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advisorppc-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -426,26 +455,214 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: AdvisorPPC provides AI-driven management of pay‑per‑click advertising across Google Ads, Meta Ads, and Microsoft Ads. The platform audits accounts, proposes optimizations, and executes changes within user‑defined guardrails, offering both manual approval and bounded automated controls. Plans include a free read‑only tier and paid options with full campaign management, and the service emphasizes data security with scoped OAuth and transparent logging.
+finops:
+- has_sources: true
+  method: derived
+  name: AdvisorPPC Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: advisorppc-com-finops
+  template: false
 image: https://advisorppc.com/brand/advisorppc-og.jpg
 json_schemas:
+- name: AccountCardOut
+  property_count: 6
+  slug: advisorppc-com-account-card-out
+- name: AccountChatOpenIn
+  property_count: 1
+  slug: advisorppc-com-account-chat-open-in
+- name: AccountChatOpenOut
+  property_count: 7
+  slug: advisorppc-com-account-chat-open-out
+- name: AckOut
+  property_count: 3
+  slug: advisorppc-com-ack-out
+- name: ActionOut
+  property_count: 5
+  slug: advisorppc-com-action-out
 - name: AgentCardOut
   property_count: 17
   slug: advisorppc-com-agent-card-out
+- name: AnomalyListOut
+  property_count: 1
+  slug: advisorppc-com-anomaly-list-out
+- name: WorkspacesOut
+  property_count: 1
+  slug: advisorppc-com-app-compat-projects-schemas-workspaces-out
+- name: ApproveOut
+  property_count: 3
+  slug: advisorppc-com-approve-out
+- name: AutoModelBiasIn
+  property_count: 1
+  slug: advisorppc-com-auto-model-bias-in
+- name: AutoTopupIn
+  property_count: 3
+  slug: advisorppc-com-auto-topup-in
+- name: AutoTopupOut
+  property_count: 10
+  slug: advisorppc-com-auto-topup-out
+- name: BalanceOut
+  property_count: 9
+  slug: advisorppc-com-balance-out
+- name: BrandProfileIn
+  property_count: 3
+  slug: advisorppc-com-brand-profile-in
+- name: CampaignStatusOut
+  property_count: 2
+  slug: advisorppc-com-campaign-status-out
+- name: CampaignsOut
+  property_count: 1
+  slug: advisorppc-com-campaigns-out
+- name: CancelIn
+  property_count: 1
+  slug: advisorppc-com-cancel-in
+- name: CaseStudyOut
+  property_count: 4
+  slug: advisorppc-com-case-study-out
 - name: ChatAgentRunOut
   property_count: 13
   slug: advisorppc-com-chat-agent-run-out
+- name: ChatGPTToolCall
+  property_count: 4
+  slug: advisorppc-com-chat-gpttool-call
 - name: ChatIn
   property_count: 13
   slug: advisorppc-com-chat-in
+- name: CheckoutOut
+  property_count: 1
+  slug: advisorppc-com-checkout-out
+- name: ConfirmSiteIn
+  property_count: 2
+  slug: advisorppc-com-confirm-site-in
+- name: ConnectedAccountOut
+  property_count: 4
+  slug: advisorppc-com-connected-account-out
+- name: ConnectedAccountsEnvelope
+  property_count: 1
+  slug: advisorppc-com-connected-accounts-envelope
 - name: ConnectorOut
   property_count: 23
   slug: advisorppc-com-connector-out
 - name: CustomMCPServerOut
   property_count: 12
   slug: advisorppc-com-custom-mcpserver-out
+- name: DailyBusinessImpactOut
+  property_count: 6
+  slug: advisorppc-com-daily-business-impact-out
 - name: EmailGrantOut
   property_count: 15
   slug: advisorppc-com-email-grant-out
+- name: ExecuteOut
+  property_count: 4
+  slug: advisorppc-com-execute-out
+- name: ExecutedActionListOut
+  property_count: 1
+  slug: advisorppc-com-executed-action-list-out
+- name: FaqOut
+  property_count: 3
+  slug: advisorppc-com-faq-out
+- name: GoalDeleteOut
+  property_count: 2
+  slug: advisorppc-com-goal-delete-out
+- name: GoalIn
+  property_count: 9
+  slug: advisorppc-com-goal-in
+- name: GoalListOut
+  property_count: 1
+  slug: advisorppc-com-goal-list-out
+- name: GoalOut
+  property_count: 11
+  slug: advisorppc-com-goal-out
+- name: GoalPatch
+  property_count: 5
+  slug: advisorppc-com-goal-patch
+- name: GoogleExchangeIn
+  property_count: 1
+  slug: advisorppc-com-google-exchange-in
+- name: InsightsLiveOut
+  property_count: 7
+  slug: advisorppc-com-insights-live-out
+- name: InsightsSummaryOut
+  property_count: 5
+  slug: advisorppc-com-insights-summary-out
+- name: KeywordIdeasIn
+  property_count: 4
+  slug: advisorppc-com-keyword-ideas-in
+- name: KnowledgeSearchOut
+  property_count: 1
+  slug: advisorppc-com-knowledge-search-out
+- name: LeadIn
+  property_count: 5
+  slug: advisorppc-com-lead-in
+- name: LeadOut
+  property_count: 7
+  slug: advisorppc-com-lead-out
+- name: LoginEmailOut
+  property_count: 4
+  slug: advisorppc-com-login-email-out
+- name: LoginEmailsOut
+  property_count: 3
+  slug: advisorppc-com-login-emails-out
+- name: LoginIn
+  property_count: 2
+  slug: advisorppc-com-login-in
+- name: ManagedChatIn
+  property_count: 3
+  slug: advisorppc-com-managed-chat-in
+- name: ManagedChatOut
+  property_count: 2
+  slug: advisorppc-com-managed-chat-out
+- name: MobileChatIn
+  property_count: 2
+  slug: advisorppc-com-mobile-chat-in
+- name: PauseIn
+  property_count: 2
+  slug: advisorppc-com-pause-in
+- name: PhoneNumberIn
+  property_count: 3
+  slug: advisorppc-com-phone-number-in
+- name: RecommendationListOut
+  property_count: 2
+  slug: advisorppc-com-recommendation-list-out
+- name: RefreshRequestIn
+  property_count: 1
+  slug: advisorppc-com-refresh-request-in
+- name: RegisterIn
+  property_count: 5
+  slug: advisorppc-com-register-in
+- name: RemovalCancelIn
+  property_count: 1
+  slug: advisorppc-com-removal-cancel-in
+- name: ReportIn
+  property_count: 5
+  slug: advisorppc-com-report-in
+- name: ReportingActivityRequestIn
+  property_count: 1
+  slug: advisorppc-com-reporting-activity-request-in
+- name: ReportingCampaignsOut
+  property_count: 1
+  slug: advisorppc-com-reporting-campaigns-out
+- name: ResumeIn
+  property_count: 1
+  slug: advisorppc-com-resume-in
+- name: RollbackOut
+  property_count: 3
+  slug: advisorppc-com-rollback-out
+- name: SitemapIn
+  property_count: 3
+  slug: advisorppc-com-sitemap-in
+- name: TestimonialOut
+  property_count: 4
+  slug: advisorppc-com-testimonial-out
+- name: UserOut
+  property_count: 12
+  slug: advisorppc-com-user-out
+- name: VerifyIn
+  property_count: 1
+  slug: advisorppc-com-verify-in
+- name: WorkspaceNameIn
+  property_count: 1
+  slug: advisorppc-com-workspace-name-in
 jsonld:
 - class_count: 120
   name: Advisorppc Com Context
@@ -460,21 +677,21 @@ modified: '2026-10-31'
 name: AdvisorPPC
 nav: Providers
 network: true
-overview: 'AdvisorPPC publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Chat API, Admin API, Ads API, and 40 more. Tagged areas include Advertising, Artificial Intelligence, PPC, Marketing, and Software-as-a-Service.
+overview: 'AdvisorPPC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account Chat API, Admin API, Ads API, and 40 more. Tagged areas include Advertising, Artificial Intelligence, PPC, Marketing, and Software-as-a-Service.
 
 
   The AdvisorPPC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AdvisorPPC''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, support, and 23 more developer resources.'
+  AdvisorPPC''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Advisorppc Com Plans Pricing
+- name: AdvisorPPC Plans Pricing
   plan_count: 5
   slug: advisorppc-com-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Advisorppc Com Rate Limits
+  name: AdvisorPPC Rate Limits
   slug: advisorppc-com-rate-limits
 rules:
 - authorship: generated
@@ -490,29 +707,52 @@ rules:
     warn: 5
   slug: advisorppc-com-rules
 scopes:
-- name: Advisorppc Com Scopes
+- name: AdvisorPPC Scopes
   scope_count: 0
   slug: advisorppc-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.0
+  band: strong
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 53.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.41
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.8
+    artifact_dirs: 42
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 55.6
-    developer_ergonomics: 25.6
-    discoverability: 65.8
-    operational_transparency: 13.2
-  previous_composite: 50.9
+    contract_quality: 62.9
+    developer_ergonomics: 37.5
+    discoverability: 86.7
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -528,21 +768,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Advisorppc Com Authentication
+  name: AdvisorPPC Authentication
   slug: advisorppc-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Advisorppc Com Domain Security
+  name: AdvisorPPC Domain Security
   slug: advisorppc-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

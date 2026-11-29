@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/easyweek-io/mcp/easyweek-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/easyweek-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/easyweek-io/skills/_index.yml
   title: ''
@@ -137,6 +146,26 @@ common:
   title: ''
   type: StatusPage
   url: https://status.easyweek.io/
+- group: commercial
+  href: https://artifacts.apis.io/easyweek-io/terms/easyweek-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/easyweek-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/easyweek-io/eligibility/easyweek-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/easyweek-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/easyweek-io/ai-preferences/easyweek-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/easyweek-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/easyweek-io/data-license/easyweek-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/easyweek-io-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Docs site returns JavaScript-rendered pages preventing machine reading.
@@ -156,26 +185,37 @@ network: true
 overview: 'easyweek-io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Marketplace, Booking, Services, US, and Consumer.
 
 
-  easyweek-io''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, pricing, support, and 15 more developer resources.'
-random_paper: 19
+  easyweek-io''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, pricing, support, and 20 more developer resources.'
+random_paper: 5
 score:
-  band: emerging
-  composite: 19.0
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 29.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.16
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 41.0
-    discoverability: 56.3
-    operational_transparency: 14.5
+    developer_ergonomics: 63.6
+    discoverability: 60.0
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -189,17 +229,17 @@ score:
       reason: not_a_repo
   previous_composite: 29.2
   provenance:
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -207,11 +247,11 @@ score:
 screenshot: https://apis.io/screenshots/easyweek-io/easyweek-io-2026-11-03T131240.png
 security:
 - kind: authentication
-  name: Easyweek Io Authentication
+  name: easyweek-io Authentication
   slug: easyweek-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Easyweek Io Domain Security
+  name: easyweek-io Domain Security
   slug: easyweek-io-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: easyweek-io

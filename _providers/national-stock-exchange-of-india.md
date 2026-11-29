@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'JSON over HTTPS Web API for the NSE Request-for-Quote (RFQ) platform for corporate bonds and debt securities. Documented in the "RFQ - Protocol for Web API" PDF published on the NSE trading protocols '
@@ -143,6 +147,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/national-stock-exchange-of-india-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/national-stock-exchange-of-india/terms/national-stock-exchange-of-india-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/national-stock-exchange-of-india-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/national-stock-exchange-of-india/privacy/national-stock-exchange-of-india-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/national-stock-exchange-of-india-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/national-stock-exchange-of-india/eligibility/national-stock-exchange-of-india-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/national-stock-exchange-of-india-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/national-stock-exchange-of-india/ai-preferences/national-stock-exchange-of-india-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/national-stock-exchange-of-india-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/national-stock-exchange-of-india/data-license/national-stock-exchange-of-india-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/national-stock-exchange-of-india-data-license.yml
 created: '2026-08-04'
 description: 'National Stock Exchange of India Ltd (NSE) is India''s largest stock exchange, operating the Capital Market, Futures & Options, Currency Derivatives, Commodity Derivatives, Debt and Electronic Gold Receipts segments, together with NSE Clearing, NSE Indices and NSE Data & Analytics Ltd (formerly DotEx International). NSE exposes its trading and post-trade systems to members and empanelled vendors through a published protocol surface rather than a public developer portal: binary Non-NEAT Front-End (NNF) and multicast tick-by-tick (MTBT) trading protocols, a Drop Copy facility, an Extranet API, a FIX 5.0 (SP2) interface for the RFQ platform, and JSON/HTTPS Web APIs for the RFQ, CBRICS bond, e-IPO/ASBA, Offer-For-Sale and MFSS platforms. Every one of those interfaces is documented only as a PDF or ZIP protocol document — NSE publishes no OpenAPI, AsyncAPI, SDK, Postman collection or machine-readable contract of any kind. Market data itself is vended commercially by NSE Data & Analytics
   under a subscription and data-vending agreement.'
@@ -158,13 +187,24 @@ overview: 'National Stock Exchange of India is listed with 3 APIs on the [APIs.i
   The National Stock Exchange of India catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  National Stock Exchange of India''s developer surface includes documentation, API reference, support, pricing, changelog, authentication, sandbox, and 12 more developer resources.'
-random_paper: 3
+  National Stock Exchange of India''s developer surface includes documentation, API reference, support, pricing, changelog, authentication, sandbox, and 17 more developer resources.'
+random_paper: 1
 score:
   band: thin
-  composite: 30.1
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.6
+      score: 19.4
+      weight: 0.15
+    base: 32.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -172,12 +212,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 29.8
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -185,7 +225,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 30.1
+  previous_composite: 32.3
   provenance:
     conformance: first-party
   regulatory:
@@ -194,8 +234,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,11 +244,11 @@ score:
 screenshot: https://apis.io/screenshots/national-stock-exchange-of-india/national-stock-exchange-of-india-2026-08-07T184648.png
 security:
 - kind: authentication
-  name: National Stock Exchange Of India Authentication
+  name: National Stock Exchange of India Authentication
   slug: national-stock-exchange-of-india-authentication
   summary_line: http/apiKey/mutualTLS · 5 schemes
 - kind: domain-security
-  name: National Stock Exchange Of India Domain Security
+  name: National Stock Exchange of India Domain Security
   slug: national-stock-exchange-of-india-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: national-stock-exchange-of-india

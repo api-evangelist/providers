@@ -15,38 +15,10 @@ access_model:
   - security
   trial: false
   try_now: true
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Difcvsadgm Com Agentic Access
+  name: DIFC vs ADGM Agentic Access
   operation_count: 8
   slug: difcvsadgm-com-agentic-access
   summary_line: 8 operations · 7 acting
@@ -64,10 +36,11 @@ apis:
   slug: difcvsadgm-com-guide-api
 - baseURL: https://difcvsadgm.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from DIFC vs ADGM — 1 operation(s) for mcp.
   name: DIFC vs ADGM MCP API
   slug: difcvsadgm-com-mcp-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/difcvsadgm-com/agentic-access/difcvsadgm-com-agentic-access.yml
@@ -189,33 +162,66 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://difcvsadgm.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/difcvsadgm-com/terms/difcvsadgm-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/difcvsadgm-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/difcvsadgm-com/privacy/difcvsadgm-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/difcvsadgm-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/difcvsadgm-com/eligibility/difcvsadgm-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/difcvsadgm-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/difcvsadgm-com/ai-preferences/difcvsadgm-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/difcvsadgm-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/difcvsadgm-com/data-license/difcvsadgm-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/difcvsadgm-com-data-license.yml
 created: '2026-11-05'
 description: DIFC vs ADGM (difcvsadgm.com) is an independent comparison site for company setup in the UAE's two financial free zones, the Dubai International Financial Centre (DIFC) and Abu Dhabi Global Market (ADGM). It routes a business by activity to the regulator that must licence it (DFSA or FSRA), its prudential category and the base capital each rulebook requires, with guides on licence fees, licence categories, fund and SPV setup and the two court systems, citable datasets, an enquiry service that passes requests to setup providers, and its own OpenAPI-described API and MCP server served from its domain.
+finops:
+- has_sources: true
+  method: derived
+  name: DIFC vs ADGM Finops
+  primary_unit: ''
+  service_category: ''
+  slug: difcvsadgm-com-finops
+  template: true
 image: https://difcvsadgm.com/og.png
 layout: provider
 mcp_servers:
 - description: The site's own remote MCP server (Streamable HTTP, JSON-RPC 2.0), served from difcvsadgm.com. Live initialize and tools/list returned the six tools below.
   name: DIFC vs ADGM MCP Server
   slug: difc-vs-adgm-mcp-server
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: DIFC vs ADGM
 nav: Providers
 network: true
-overview: 'DIFC vs ADGM publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API, Guide API, and MCP API. Tagged areas include Company, Company Formation, Free Zones, United Arab Emirates, and Financial Regulation.
+overview: 'DIFC vs ADGM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Enquiry API, Guide API, and MCP API. Tagged areas include Company, Company Formation, Free Zones, United Arab Emirates, and Financial Regulation.
 
 
   The DIFC vs ADGM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DIFC vs ADGM''s developer surface includes authentication, support, and 23 more developer resources.'
+  DIFC vs ADGM''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
-- name: Difcvsadgm Com Plans Pricing
+- name: DIFC vs ADGM Plans Pricing
   plan_count: 1
   slug: difcvsadgm-com-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Difcvsadgm Com Rate Limits
+  name: DIFC vs ADGM Rate Limits
   slug: difcvsadgm-com-rate-limits
 rules:
 - authorship: generated
@@ -230,56 +236,17 @@ rules:
     info: 5
     warn: 1
   slug: difcvsadgm-com-rules
-score:
-  band: developing
-  composite: 41.5
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 58.8
-    catalog_earned_first_party: 16.0
-    catalog_gap: 56.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 42.1
-    contract_governance: 35.6
-    contract_quality: 48.8
-    developer_ergonomics: 18.5
-    discoverability: 65.0
-    operational_transparency: 31.6
-  provenance:
-    agentic_access: derived
-    conformance: first-party
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Difcvsadgm Com Authentication
+  name: DIFC vs ADGM Authentication
   slug: difcvsadgm-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Difcvsadgm Com Domain Security
+  name: DIFC vs ADGM Domain Security
   slug: difcvsadgm-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Difcvsadgm Com Vulnerability Disclosure
+  name: DIFC vs ADGM Vulnerability Disclosure
   slug: difcvsadgm-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

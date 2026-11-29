@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Searlo Tech Agentic Access
+  name: searlo-tech Agentic Access
   operation_count: 59
   slug: searlo-tech-agentic-access
   summary_line: 59 operations · 17 acting
@@ -84,6 +88,7 @@ apis:
   slug: searlo-tech-serp-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Email verification and the MCP server descriptor.
   name: searlo-tech Tools API
   slug: searlo-tech-tools-api
@@ -92,7 +97,7 @@ apis:
   description: Retrieval. Search finds the pages; these read them — scrape one, map a site, crawl it, or extract structured records. A fetched page costs 1 credit; from 2026-11-01, a page that had to be rendered (re
   name: searlo-tech Web Data API
   slug: searlo-tech-web-data-api
-artifact_total: 25
+artifact_total: 27
 common:
 - group: docs
   title: ''
@@ -217,6 +222,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://searlo.tech/privacy
+- group: commercial
+  href: https://artifacts.apis.io/searlo-tech/terms/searlo-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/searlo-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/searlo-tech/privacy/searlo-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/searlo-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/searlo-tech/eligibility/searlo-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/searlo-tech-eligibility.yml
 created: '2026-10-31'
 description: Searlo provides a SERP API that delivers live search results in clean JSON format across web, news, images, maps, shopping, and AI-generated answers. The platform offers a single API key and credit pool, with a free tier of 3,000 credits and paid usage starting at $3.99 per 1,000 queries. It includes additional tools such as email verification, rank tracking, and AI assistance, targeting developers, marketers, and businesses needing up‑to‑date search data.
 image: https://searlo.tech/og
@@ -224,12 +244,18 @@ json_schemas:
 - name: AsyncTaskSpec
   property_count: 5
   slug: searlo-tech-async-task-spec
+- name: CreditsBalance
+  property_count: 2
+  slug: searlo-tech-credits-balance
 - name: ExtractResponse
   property_count: 8
   slug: searlo-tech-extract-response
 - name: PlacesResponse
   property_count: 7
   slug: searlo-tech-places-response
+- name: RankCheckResult
+  property_count: 16
+  slug: searlo-tech-rank-check-result
 - name: ReviewsResponse
   property_count: 9
   slug: searlo-tech-reviews-response
@@ -253,21 +279,21 @@ modified: '2026-10-31'
 name: searlo-tech
 nav: Providers
 network: true
-overview: 'searlo-tech publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI Answers API, Async API, and 6 more. Tagged areas include Search, SERP, Artificial Intelligence, and Data.
+overview: 'searlo-tech publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, AI Answers API, Async API, and 6 more. Tagged areas include Search, SERP, Artificial Intelligence, and Data.
 
 
   The searlo-tech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  searlo-tech''s developer surface includes API reference, authentication, changelog, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
+  searlo-tech''s developer surface includes API reference, authentication, changelog, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Searlo Tech Plans Pricing
+- name: searlo-tech Plans Pricing
   plan_count: 0
   slug: searlo-tech-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 16
-  name: Searlo Tech Rate Limits
+  name: searlo-tech Rate Limits
   slug: searlo-tech-rate-limits
 rules:
 - authorship: generated
@@ -283,29 +309,52 @@ rules:
     warn: 3
   slug: searlo-tech-rules
 scopes:
-- name: Searlo Tech Scopes
+- name: searlo-tech Scopes
   scope_count: 0
   slug: searlo-tech-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.3
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.58
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 27.4
-    discoverability: 56.7
-    operational_transparency: 31.6
-  previous_composite: 50.1
+    contract_quality: 69.3
+    developer_ergonomics: 42.9
+    discoverability: 66.7
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,26 +369,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/searlo-tech/searlo-tech-2026-11-03T142923.png
 security:
 - kind: authentication
-  name: Searlo Tech Authentication
+  name: searlo-tech Authentication
   slug: searlo-tech-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Searlo Tech Domain Security
+  name: searlo-tech Domain Security
   slug: searlo-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Searlo Tech Vulnerability Disclosure
+  name: searlo-tech Vulnerability Disclosure
   slug: searlo-tech-vulnerability-disclosure
   summary_line: no policy recorded
 slug: searlo-tech

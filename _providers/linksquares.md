@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Linksquares Agentic Access
+  name: LinkSquares Agentic Access
   operation_count: 18
   slug: linksquares-agentic-access
   summary_line: 18 operations · 6 acting
@@ -161,7 +165,7 @@ description: LinkSquares is an AI-powered contract lifecycle management (CLM) pl
 finops:
 - has_sources: true
   method: generated
-  name: Linksquares Finops
+  name: LinkSquares Finops
   primary_unit: ''
   service_category: Contract Lifecycle Management
   slug: linksquares-finops
@@ -172,7 +176,7 @@ modified: '2026-10-06'
 name: LinkSquares
 nav: Providers
 network: true
-overview: 'LinkSquares publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agreements API, Attachments API, and 3 more. Tagged areas include Contract Management, Contract Lifecycle Management, Contracts, Artificial Intelligence, and Legal.
+overview: 'LinkSquares publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Agreements API, Attachments API, and 3 more. Tagged areas include Contract Management, Contract Lifecycle Management, Contracts, Artificial Intelligence, and Legal.
 
 
   The LinkSquares catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,13 +184,13 @@ overview: 'LinkSquares publishes 6 API contracts indexed on the [APIs.io](https:
 
   LinkSquares'' developer surface includes authentication, documentation, signup flow, engineering blog, and 9 more developer resources.'
 plans:
-- name: Linksquares Plans Pricing
+- name: LinkSquares Plans Pricing
   plan_count: 1
   slug: linksquares-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Linksquares Rate Limits
+  name: LinkSquares Rate Limits
   slug: linksquares-rate-limits
 rules:
 - authorship: generated
@@ -203,7 +207,24 @@ rules:
   slug: linksquares-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.61
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.5
@@ -213,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 50.6
+    contract_quality: 55.1
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 30.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     contracts:
@@ -232,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -242,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/linksquares/linksquares-2026-07-25T225259.png
 security:
 - kind: authentication
-  name: Linksquares Authentication
+  name: LinkSquares Authentication
   slug: linksquares-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Linksquares Domain Security
+  name: LinkSquares Domain Security
   slug: linksquares-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: linksquares

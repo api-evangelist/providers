@@ -19,31 +19,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 18
   human_in_the_loop: 0
   name: Foundational Agentic Access
   operation_count: 34
   slug: foundational-agentic-access
-  summary_line: 34 operations · 19 acting
+  summary_line: 34 operations · 18 acting
 api_count: 1
 apis:
 - baseURL: /api/v1
@@ -76,7 +80,7 @@ apis:
   description: The Policies API from Foundational — 3 operation(s) for policies.
   name: Foundational Policies API
   slug: foundational-policies-api
-artifact_total: 20
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Foundational Webhooks
@@ -202,6 +206,21 @@ common:
   title: ''
   type: SignUp
   url: https://www.foundational.io/demo
+- group: commercial
+  href: https://artifacts.apis.io/foundational/terms/foundational-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foundational-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foundational/privacy/foundational-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/foundational-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/foundational/data-license/foundational-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/foundational-data-license.yml
 created: '2026-10-29'
 description: Foundational is a Data Management Platform that automates pre‑deploy impact analysis, lineage, and data contracts, enabling proactive data governance for AI‑driven enterprises. It helps teams find, fix, and prevent data incidents before code merges, reducing risk and protecting trust across the data lifecycle.
 image: https://cdn.prod.website-files.com/64889d1417f36c1e9731bb2c/66139de567673391dd1c4658_Foundational%20%20OG.png
@@ -209,6 +228,15 @@ json_schemas:
 - name: AppGraphNeighborsResponse
   property_count: 5
   slug: foundational-app-graph-neighbors-response
+- name: Body_create_manual_lineage_snapshot_manual_lineage_snapshot_post
+  property_count: 2
+  slug: foundational-body-create-manual-lineage-snapshot-manual-lineage-snapshot-post
+- name: Body_exchange_client_credentials_for_access_token_auth_api_token_post
+  property_count: 2
+  slug: foundational-body-exchange-client-credentials-for-access-token-auth-api-token-post
+- name: Body_ingest_manual_lineage_snapshot_manual_lineage_connectors__connector_id__snapshot_post
+  property_count: 1
+  slug: foundational-body-ingest-manual-lineage-snapshot-manual-lineage-connectors-connector-id-snapshot-post
 - name: DashboardUsageRankingResponse
   property_count: 11
   slug: foundational-dashboard-usage-ranking-response
@@ -221,9 +249,39 @@ json_schemas:
 - name: LineageEntityResponse
   property_count: 11
   slug: foundational-lineage-entity-response
+- name: ManualLineageConnectorResponse
+  property_count: 2
+  slug: foundational-manual-lineage-connector-response
+- name: ManualLineageRenameRequest
+  property_count: 1
+  slug: foundational-manual-lineage-rename-request
+- name: ManualLineageSnapshotResponse
+  property_count: 2
+  slug: foundational-manual-lineage-snapshot-response
+- name: MonitorPreviewRequest
+  property_count: 5
+  slug: foundational-monitor-preview-request
+- name: MonitorPreviewResult
+  property_count: 11
+  slug: foundational-monitor-preview-result
+- name: PowerBIWorkspaceAddRequest
+  property_count: 1
+  slug: foundational-power-biworkspace-add-request
+- name: PowerBIWorkspacesResponse
+  property_count: 1
+  slug: foundational-power-biworkspaces-response
+- name: PublicCustomQueryMonitorRequest
+  property_count: 9
+  slug: foundational-public-custom-query-monitor-request
+- name: PublicCustomQueryMonitorResponse
+  property_count: 7
+  slug: foundational-public-custom-query-monitor-response
 - name: PublicPolicyResponse
   property_count: 9
   slug: foundational-public-policy-response
+- name: RepoListResponse
+  property_count: 1
+  slug: foundational-repo-list-response
 jsonld:
 - class_count: 120
   name: Foundational Context
@@ -234,18 +292,18 @@ modified: '2026-10-29'
 name: Foundational
 nav: Providers
 network: true
-overview: 'Foundational publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Lineage API, Manual Lineage API, and 3 more. Tagged areas include Company, Data Governance, Artificial Intelligence, Data Management, and Data Lineage.
+overview: 'Foundational publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Lineage API, Manual Lineage API, and 3 more. Tagged areas include Company, Data Governance, Artificial Intelligence, Data Management, and Data Lineage.
 
 
   The Foundational catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Foundational''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  Foundational''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: Foundational Plans Pricing
   plan_count: 0
   slug: foundational-plans-pricing
-random_paper: 12
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -260,30 +318,47 @@ rules:
     warn: 3
   slug: foundational-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 45.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.1
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 63.7
-    developer_ergonomics: 21.9
-    discoverability: 65.2
-    operational_transparency: 18.4
+    developer_ergonomics: 37.4
+    discoverability: 76.8
+    operational_transparency: 16.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.8
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -299,10 +374,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

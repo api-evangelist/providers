@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 18
 apis:
 - description: CNCF-graduated specification (graduated January 25, 2024) for describing event data in a common way. Defines a payload envelope with required attributes id, source, specversion, and type, and optional
@@ -142,6 +146,16 @@ common:
   title: ''
   type: RelatedTopics
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/events/terms/events-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/events-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/events/data-license/events-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/events-data-license.yml
 created: '2026-05-22'
 description: Event-driven APIs catalog. Documents the landscape of brokers, streaming platforms, schema registries, and the specifications that standardize how events are described, transported, and stored. "Events" is the broader category that contains webhooks (HTTP callbacks) as one delivery surface, alongside message brokers, log-based streaming platforms, and managed pub/sub services. The catalog aligns around CloudEvents (CNCF graduated, v1.0.2) as the spec for the event payload envelope and AsyncAPI as the spec for the event API surface (channels, operations, messages, servers), and covers the major open-source brokers (Apache Kafka, Apache Pulsar, NATS, Redpanda, IBM MQ), cloud-native managed buses (AWS EventBridge, Azure Event Grid, Google Cloud Pub/Sub, Confluent Cloud), schema registries (Confluent Schema Registry, Apicurio Registry), and streaming-analytics SaaS (Tinybird, Materialize). Wire-level protocols included are MQTT (OASIS), AMQP (OASIS / ISO 19464), and STOMP.
 examples:
@@ -217,8 +231,8 @@ overview: 'Events is listed with 18 APIs on the [APIs.io](https://apis.io/) netw
   The Events catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Events'' developer surface includes engineering blog, developer portal, and 8 more developer resources.'
-random_paper: 13
+  Events'' developer surface includes engineering blog, developer portal, and 10 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -233,9 +247,25 @@ rules:
   slug: events-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 2.06
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 29.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.91
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
@@ -243,24 +273,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 52.4
     discoverability: 62.5
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 29.3
+  previous_composite: 29.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

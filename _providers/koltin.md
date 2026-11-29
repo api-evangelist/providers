@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/koltin-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/koltin/terms/koltin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/koltin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/koltin/privacy/koltin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/koltin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/koltin/eligibility/koltin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/koltin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/koltin/ai-preferences/koltin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/koltin-ai-preferences.yml
 created: '2026-07-17'
 description: 'Koltin is a Mexican health membership company serving older adults, aimed at people aged roughly 50 to 84 and at the adult children who want to protect their parents and grandparents. Koltin is explicit that it is not an insurer and does not sell traditional policies: it packages access to private medical care, preventive follow-up, and financial protection against costly illness or accident into a membership. The membership pairs a major-medical expense insurance product operated and issued by BBVA Seguros Salud with preventive medicine — longevity assessments, an integrated medical check-up, video consultations, and continuous follow-up — plus a social community program (painting, tai chi, film discussion, dance). It operates across CDMX, Estado de Mexico, Guadalajara, Monterrey, Queretaro, Puebla, Guanajuato, Cuernavaca, Merida, and Veracruz, and publishes a member portal, a hospital network directory, and an extensive Spanish-language blog on aging and preventive health.
   Koltin is a 500 Global portfolio company. It publishes no public developer portal, API documentation, or machine-readable API specification; it does publish a first-party llms.txt describing the site for language models.'
@@ -102,13 +126,24 @@ network: true
 overview: 'Koltin is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Insurance, and Preventive Medicine.
 
 
-  Koltin''s developer surface includes engineering blog, support, signup flow, pricing, and 8 more developer resources.'
-random_paper: 9
+  Koltin''s developer surface includes engineering blog, support, signup flow, pricing, and 12 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.87
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,7 +151,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -129,15 +164,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 15.7
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

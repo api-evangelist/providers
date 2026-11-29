@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -136,6 +140,11 @@ common:
   title: ''
   type: X
   url: https://twitter.com/cogentco
+- group: other
+  href: https://artifacts.apis.io/cogent-communications/privacy/cogent-communications-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cogent-communications-privacy-policy.yml
 coverage:
   checked: '2026-09-14'
   detail: Cogent sells network transport, not software, and runs no developer program at all — the cogentco.com sitemap has no developer, API or docs section, api.cogentco.com and developer.cogentco.com are NXDOMAIN, and the only two interactive surfaces (eCogent at ecogent.cogentco.com and the Global Peer Exchange portal) are catch-all login apps that answer HTTP 200 with the same HTML page for every path probed, including a random control path that cannot exist.
@@ -176,7 +185,7 @@ network: true
 overview: 'Cogent Communications is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Internet, Networks, Data Center, Telecommunications, and Colocation.
 
 
-  Cogent Communications'' developer surface includes support, FAQ, engineering blog, and 19 more developer resources.'
+  Cogent Communications'' developer surface includes support, FAQ, engineering blog, and 20 more developer resources.'
 plans:
 - name: Cogent Communications Plans Pricing
   plan_count: 1
@@ -188,9 +197,20 @@ rate_limits:
   slug: cogent-communications-rate-limits
 score:
   band: emerging
-  composite: 12.2
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.56
+      facet: regulatory
+      mean: 20.4
+      score: 3.3
+      weight: 0.15
+    base: 14.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -198,26 +218,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.2
+  previous_composite: 11.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

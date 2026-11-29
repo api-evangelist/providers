@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sparkles-dev
+- group: commercial
+  href: https://artifacts.apis.io/sparkles/terms/sparkles-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sparkles-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sparkles/privacy/sparkles-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sparkles-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/sparkles/ai-preferences/sparkles-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sparkles-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sparkles/data-license/sparkles-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sparkles-data-license.yml
 created: '2026-07-17'
 description: Sparkles (sparkles.dev) is a San Francisco developer-tools startup in Y Combinator's Winter 2026 batch building AI coding agents for a whole team, not just engineers. A technical owner connects the company's GitHub repositories and configures environment variables, after which any teammate on a company email address can describe a change and have an agent implement it inside an isolated sandbox and open a GitHub pull request for developer review. Positioned as "Lovable for existing projects," it lets marketers, designers, and operations staff ship safe code changes without needing to know Git or the command line. As of this profile Sparkles exposes only a marketing and product website plus legal pages; it publishes no public API, developer portal, SDKs, CLI, or OpenAPI, so this record captures verified company identity rather than an API surface.
 image: https://sparkles.dev/icon.svg
@@ -88,13 +112,24 @@ network: true
 overview: 'Sparkles is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, AI Agents, Coding Agents, and GitHub.
 
 
-  Sparkles'' developer surface includes pricing, support, and 7 more developer resources.'
-random_paper: 5
+  Sparkles'' developer surface includes pricing, support, and 11 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 11.2
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.11
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +137,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 11.2
+    operational_transparency: 4.8
+  previous_composite: 12.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

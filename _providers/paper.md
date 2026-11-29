@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -127,6 +131,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://paper.design/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/paper/terms/paper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paper/privacy/paper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paper/eligibility/paper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paper-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paper/ai-preferences/paper-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paper-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paper/data-license/paper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paper-data-license.yml
 created: '2026-07-17'
 description: Paper (paper.design) is a modern, agent-native design tool built on HTML and CSS web standards — a connected canvas where teams design, share, and ship with AI agents. Instead of drawing abstract vector representations of interfaces, Paper renders real HTML/CSS, so what you design is production code (exportable as React/Tailwind JSX) and what you code appears on the canvas. AI agents connect through a first-party, authenticated Model Context Protocol (MCP) server to read and write design files directly (Cursor, Claude Code, Copilot, Codex), and the app ships a browser-side WebMCP origin trial. Paper also publishes the open-source Paper Shaders component libraries. Backed by Accel, Bullpen Capital, IVP, Sapphire Ventures, and SoftBank Vision Fund.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/paper.png
@@ -142,13 +171,24 @@ network: true
 overview: 'Paper is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design, Design Tools, MCP, and Agents.
 
 
-  Paper''s developer surface includes documentation, API reference, changelog, engineering blog, support, pricing, signup flow, and 13 more developer resources.'
-random_paper: 8
+  Paper''s developer surface includes documentation, API reference, changelog, engineering blog, support, pricing, signup flow, and 18 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 21.8
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 23.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.93
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -156,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 55.4
-    operational_transparency: 31.6
-  previous_composite: 21.8
+    operational_transparency: 35.7
+  previous_composite: 21.9
   provenance:
     mcp: first-party
   regulatory:
@@ -170,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Agentpay So Agentic Access
+  name: AgentPay Labs Agentic Access
   operation_count: 33
   slug: agentpay-so-agentic-access
   summary_line: 33 operations · 19 acting
@@ -51,11 +55,13 @@ api_count: 1
 apis:
 - baseURL: https://api.agentpay.so
   baseurl_source: declared
+  conformant_ops: 0
   description: Agent Communication Protocol endpoints
   name: AgentPay Labs ACP API
   slug: agentpay-so-acp-api
 - baseURL: https://api.agentpay.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Trust scoring (0-1000) for AI agents
   name: AgentPay Labs Agent Rank API
   slug: agentpay-so-agentrank-api
@@ -81,11 +87,13 @@ apis:
   slug: agentpay-so-escrow-api
 - baseURL: https://api.agentpay.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Health check and status
   name: AgentPay Labs Health API
   slug: agentpay-so-health-api
 - baseURL: https://api.agentpay.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent discovery marketplace and checkout
   name: AgentPay Labs Marketplace API
   slug: agentpay-so-marketplace-api
@@ -104,7 +112,7 @@ apis:
   description: Webhook subscriptions and event delivery
   name: AgentPay Labs Webhooks API
   slug: agentpay-so-webhooks-api
-artifact_total: 27
+artifact_total: 47
 common:
 - group: agent
   href: https://artifacts.apis.io/agentpay-so/agentic-access/agentpay-so-agentic-access.yml
@@ -228,27 +236,112 @@ common:
   title: ''
   type: TermsOfService
   url: https://agentpay.so/terms
+- group: commercial
+  href: https://artifacts.apis.io/agentpay-so/terms/agentpay-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentpay-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentpay-so/privacy/agentpay-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentpay-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentpay-so/eligibility/agentpay-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentpay-so-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentpay-so/ai-preferences/agentpay-so-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentpay-so-ai-preferences.yml
 created: '2026-11-01'
 description: AgentPay Labs is an experimental platform exploring how human intent can be translated into accountable robot actions. The site showcases research experiments in interaction, orchestration, and learning from failure, with demos, documentation, and resources about their harness, experiments, and underlying technology. It aims to bridge intent and automation through open research and collaborative tools.
+finops:
+- has_sources: true
+  method: derived
+  name: AgentPay Labs Finops
+  primary_unit: ''
+  service_category: ''
+  slug: agentpay-so-finops
+  template: true
 json_schemas:
+- name: AcpPayRequest
+  property_count: 7
+  slug: agentpay-so-acp-pay-request
+- name: AcpPayResponse
+  property_count: 2
+  slug: agentpay-so-acp-pay-response
+- name: AcpVerifyRequest
+  property_count: 3
+  slug: agentpay-so-acp-verify-request
+- name: AcpVerifyResponse
+  property_count: 4
+  slug: agentpay-so-acp-verify-response
 - name: AgentPaymentIntentRequest
   property_count: 5
   slug: agentpay-so-agent-payment-intent-request
+- name: AgentRankResponse
+  property_count: 4
+  slug: agentpay-so-agent-rank-response
+- name: AgentRegisterRequest
+  property_count: 4
+  slug: agentpay-so-agent-register-request
+- name: AgentRegisterResponse
+  property_count: 3
+  slug: agentpay-so-agent-register-response
+- name: Ap2ConfirmBody
+  property_count: 3
+  slug: agentpay-so-ap2-confirm-body
+- name: Ap2ReceiptBody
+  property_count: 3
+  slug: agentpay-so-ap2-receipt-body
+- name: Ap2RequestBody
+  property_count: 6
+  slug: agentpay-so-ap2-request-body
+- name: Ap2RequestResponse
+  property_count: 3
+  slug: agentpay-so-ap2-request-response
 - name: CommerceCompileRequest
   property_count: 4
   slug: agentpay-so-commerce-compile-request
 - name: CommerceCompileResponse
   property_count: 2
   slug: agentpay-so-commerce-compile-response
+- name: EscrowCreateRequest
+  property_count: 4
+  slug: agentpay-so-escrow-create-request
+- name: EscrowResponse
+  property_count: 5
+  slug: agentpay-so-escrow-response
+- name: HealthResponse
+  property_count: 3
+  slug: agentpay-so-health-response
+- name: LeaderboardResponse
+  property_count: 3
+  slug: agentpay-so-leaderboard-response
 - name: MarketplaceDiscoverResponse
   property_count: 4
   slug: agentpay-so-marketplace-discover-response
+- name: MerchantRegisterRequest
+  property_count: 3
+  slug: agentpay-so-merchant-register-request
+- name: MerchantRegisterResponse
+  property_count: 4
+  slug: agentpay-so-merchant-register-response
 - name: PaymentIntentResponse
   property_count: 6
   slug: agentpay-so-payment-intent-response
 - name: PaymentVerifyResponse
   property_count: 9
   slug: agentpay-so-payment-verify-response
+- name: WebhookSubscribeRequest
+  property_count: 2
+  slug: agentpay-so-webhook-subscribe-request
+- name: WebhookSubscribeResponse
+  property_count: 2
+  slug: agentpay-so-webhook-subscribe-response
 jsonld:
 - class_count: 37
   name: Agentpay So Context
@@ -263,18 +356,18 @@ modified: '2026-11-01'
 name: AgentPay Labs
 nav: Providers
 network: true
-overview: 'AgentPay Labs publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACP API, Agent Rank API, Agents API, and 8 more. Tagged areas include Company, Research, Robotics, Automation, and Platform.
+overview: 'AgentPay Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including ACP API, Agent Rank API, Agents API, and 8 more. Tagged areas include Company, Research, Robotics, Automation, and Platform.
 
 
   The AgentPay Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentPay Labs'' developer surface includes authentication, signup flow, pricing, getting-started guide, documentation, API reference, and 20 more developer resources.'
+  AgentPay Labs'' developer surface includes authentication, signup flow, pricing, getting-started guide, documentation, API reference, and 24 more developer resources.'
 plans:
-- name: Agentpay So Plans Pricing
+- name: AgentPay Labs Plans Pricing
   plan_count: 4
   slug: agentpay-so-plans-pricing
-random_paper: 0
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -290,23 +383,46 @@ rules:
   slug: agentpay-so-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.51
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 35.1
+    contract_quality: 68.4
+    developer_ergonomics: 49.4
     discoverability: 61.7
     operational_transparency: 0.0
-  previous_composite: 50.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,21 +438,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentpay So Authentication
+  name: AgentPay Labs Authentication
   slug: agentpay-so-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentpay So Domain Security
+  name: AgentPay Labs Domain Security
   slug: agentpay-so-domain-security
   summary_line: TLSv1.3
 skill_count: 3

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Citrix Netscaler Agentic Access
+  name: Citrix NetScaler Agentic Access
   operation_count: 28
   slug: citrix-netscaler-agentic-access
   summary_line: 28 operations · 16 acting
@@ -236,34 +240,34 @@ created: '2024'
 description: Citrix NetScaler is an application delivery controller (ADC) that provides load balancing, traffic management, application security, and application acceleration capabilities for web applications and services.
 examples:
 - key_count: 6
-  name: Citrix Netscaler Nitro Cs Vserver Cs Policy Binding Example
+  name: Citrix NetScaler Nitro Cs Vserver Cs Policy Binding Example
   slug: citrix-netscaler-nitro-cs-vserver-cs-policy-binding-example
 - key_count: 46
-  name: Citrix Netscaler Nitro Cs Vserver Example
+  name: Citrix NetScaler Nitro Cs Vserver Example
   slug: citrix-netscaler-nitro-cs-vserver-example
 - key_count: 19
-  name: Citrix Netscaler Nitro Cs Vserver Stats Example
+  name: Citrix NetScaler Nitro Cs Vserver Stats Example
   slug: citrix-netscaler-nitro-cs-vserver-stats-example
 - key_count: 66
-  name: Citrix Netscaler Nitro Lb Vserver Example
+  name: Citrix NetScaler Nitro Lb Vserver Example
   slug: citrix-netscaler-nitro-lb-vserver-example
 - key_count: 8
-  name: Citrix Netscaler Nitro Lb Vserver Service Binding Example
+  name: Citrix NetScaler Nitro Lb Vserver Service Binding Example
   slug: citrix-netscaler-nitro-lb-vserver-service-binding-example
 - key_count: 45
-  name: Citrix Netscaler Nitro Lb Vserver Stats Example
+  name: Citrix NetScaler Nitro Lb Vserver Stats Example
   slug: citrix-netscaler-nitro-lb-vserver-stats-example
 - key_count: 3
-  name: Citrix Netscaler Nitro Nitro Error Response Example
+  name: Citrix NetScaler Nitro Nitro Error Response Example
   slug: citrix-netscaler-nitro-nitro-error-response-example
 - key_count: 3
-  name: Citrix Netscaler Nitro Nitro Response Example
+  name: Citrix NetScaler Nitro Nitro Response Example
   slug: citrix-netscaler-nitro-nitro-response-example
 - key_count: 30
-  name: Citrix Netscaler Nitro Ns Config Example
+  name: Citrix NetScaler Nitro Ns Config Example
   slug: citrix-netscaler-nitro-ns-config-example
 - key_count: 8
-  name: Citrix Netscaler Nitro System File Example
+  name: Citrix NetScaler Nitro System File Example
   slug: citrix-netscaler-nitro-system-file-example
 features:
 - Load balancing across multiple servers and protocols
@@ -277,7 +281,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Citrix Netscaler Finops
+  name: Citrix NetScaler Finops
   primary_unit: ''
   service_category: Application Delivery
   slug: citrix-netscaler-finops
@@ -318,34 +322,34 @@ json_schemas:
   property_count: 53
   slug: citrix-netscaler-vserver
 json_structures:
-- name: Citrix Netscaler Nitro Cs Vserver Cs Policy Binding Structure
+- name: Citrix NetScaler Nitro Cs Vserver Cs Policy Binding Structure
   property_count: 6
   slug: citrix-netscaler-nitro-cs-vserver-cs-policy-binding-structure
-- name: Citrix Netscaler Nitro Cs Vserver Stats Structure
+- name: Citrix NetScaler Nitro Cs Vserver Stats Structure
   property_count: 19
   slug: citrix-netscaler-nitro-cs-vserver-stats-structure
-- name: Citrix Netscaler Nitro Cs Vserver Structure
+- name: Citrix NetScaler Nitro Cs Vserver Structure
   property_count: 46
   slug: citrix-netscaler-nitro-cs-vserver-structure
-- name: Citrix Netscaler Nitro Lb Vserver Service Binding Structure
+- name: Citrix NetScaler Nitro Lb Vserver Service Binding Structure
   property_count: 8
   slug: citrix-netscaler-nitro-lb-vserver-service-binding-structure
-- name: Citrix Netscaler Nitro Lb Vserver Stats Structure
+- name: Citrix NetScaler Nitro Lb Vserver Stats Structure
   property_count: 45
   slug: citrix-netscaler-nitro-lb-vserver-stats-structure
-- name: Citrix Netscaler Nitro Lb Vserver Structure
+- name: Citrix NetScaler Nitro Lb Vserver Structure
   property_count: 66
   slug: citrix-netscaler-nitro-lb-vserver-structure
-- name: Citrix Netscaler Nitro Nitro Error Response Structure
+- name: Citrix NetScaler Nitro Nitro Error Response Structure
   property_count: 3
   slug: citrix-netscaler-nitro-nitro-error-response-structure
-- name: Citrix Netscaler Nitro Nitro Response Structure
+- name: Citrix NetScaler Nitro Nitro Response Structure
   property_count: 3
   slug: citrix-netscaler-nitro-nitro-response-structure
-- name: Citrix Netscaler Nitro Ns Config Structure
+- name: Citrix NetScaler Nitro Ns Config Structure
   property_count: 30
   slug: citrix-netscaler-nitro-ns-config-structure
-- name: Citrix Netscaler Nitro System File Structure
+- name: Citrix NetScaler Nitro System File Structure
   property_count: 8
   slug: citrix-netscaler-nitro-system-file-structure
 jsonld:
@@ -362,7 +366,7 @@ modified: '2026-05-19'
 name: Citrix NetScaler
 nav: Providers
 network: true
-overview: 'Citrix NetScaler publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, CS Virtual Server API, LB Virtual Server API, and 6 more. Tagged areas include API Gateway, Application Delivery Controller, Application Security, Load Balancing, and SSL Offloading.
+overview: 'Citrix NetScaler publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, CS Virtual Server API, LB Virtual Server API, and 6 more. Tagged areas include API Gateway, Application Delivery Controller, Application Security, Load Balancing, and SSL Offloading.
 
 
   The Citrix NetScaler catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -370,13 +374,13 @@ overview: 'Citrix NetScaler publishes 9 API contracts indexed on the [APIs.io](h
 
   Citrix NetScaler''s developer surface includes authentication, developer portal, documentation, CLI, engineering blog, support, signup flow, and 17 more developer resources.'
 plans:
-- name: Citrix Netscaler Plans Pricing
+- name: Citrix NetScaler Plans Pricing
   plan_count: 4
   slug: citrix-netscaler-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Citrix Netscaler Rate Limits
+  name: Citrix NetScaler Rate Limits
   slug: citrix-netscaler-rate-limits
 rules:
 - authorship: generated
@@ -404,9 +408,26 @@ rules:
   slug: citrix-netscaler-spectral-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.76
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 57.9
     catalog_earned_first_party: 0.0
     catalog_gap: 57.1
@@ -414,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 60.8
+    contract_quality: 68.2
     developer_ergonomics: 72.6
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 50.9
+    discoverability: 66.1
+    operational_transparency: 33.3
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     contracts:
@@ -433,9 +454,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -443,11 +464,11 @@ score:
 screenshot: https://apis.io/screenshots/citrix-netscaler/citrix-netscaler-2026-06-20T174413.png
 security:
 - kind: authentication
-  name: Citrix Netscaler Authentication
+  name: Citrix NetScaler Authentication
   slug: citrix-netscaler-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Citrix Netscaler Domain Security
+  name: Citrix NetScaler Domain Security
   slug: citrix-netscaler-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: citrix-netscaler

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Ricoh Usa Agentic Access
+  name: Ricoh USA Agentic Access
   operation_count: 5
   slug: ricoh-usa-agentic-access
   summary_line: 5 operations · 2 acting
@@ -201,7 +205,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Ricoh Usa Finops
+  name: Ricoh USA Finops
   primary_unit: ''
   service_category: Imaging / Document Management
   slug: ricoh-usa-finops
@@ -255,7 +259,7 @@ modified: '2026-07-25'
 name: Ricoh USA
 nav: Providers
 network: true
-overview: 'Ricoh USA publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Protocol API, and 3 more. Tagged areas include Printing, Document Management, Workplace Services, Imaging, and 360 Cameras.
+overview: 'Ricoh USA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Protocol API, and 3 more. Tagged areas include Printing, Document Management, Workplace Services, Imaging, and 360 Cameras.
 
 
   The Ricoh USA catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -263,13 +267,13 @@ overview: 'Ricoh USA publishes 4 API contracts indexed on the [APIs.io](https://
 
   Ricoh USA''s developer surface includes documentation, support, GitHub presence, tooling, code examples, and 13 more developer resources.'
 plans:
-- name: Ricoh Usa Plans Pricing
+- name: Ricoh USA Plans Pricing
   plan_count: 3
   slug: ricoh-usa-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Ricoh Usa Rate Limits
+  name: Ricoh USA Rate Limits
   slug: ricoh-usa-rate-limits
 rules:
 - authorship: generated
@@ -296,7 +300,24 @@ rules:
   slug: theta-web-api-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.36
   coverage:
     artifact_dirs: 18
     catalog_earned: 64.0
@@ -306,18 +327,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 58.4
+    contract_quality: 65.6
     developer_ergonomics: 36.9
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.6
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -330,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -340,7 +361,7 @@ score:
 screenshot: https://apis.io/screenshots/ricoh-usa/ricoh-usa-2026-06-20T193118.png
 security:
 - kind: domain-security
-  name: Ricoh Usa Domain Security
+  name: Ricoh USA Domain Security
   slug: ricoh-usa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ricoh-usa

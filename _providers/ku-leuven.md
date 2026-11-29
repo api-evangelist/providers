@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 255
   human_in_the_loop: 7
-  name: Ku Leuven Agentic Access
+  name: KU Leuven Agentic Access
   operation_count: 560
   slug: ku-leuven-agentic-access
   summary_line: 560 operations · 255 acting · 7 human-in-the-loop
@@ -69,6 +73,7 @@ apis:
   slug: timetable
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Access API from KU Leuven — 23 operation(s) for access.
   name: KU Leuven Access API
   slug: ku-leuven-access-api
@@ -104,11 +109,13 @@ apis:
   slug: ku-leuven-builtin-users-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Datasetfields API from KU Leuven — 1 operation(s) for datasetfields.
   name: KU Leuven Datasetfields API
   slug: ku-leuven-datasetfields-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Datasets API from KU Leuven — 92 operation(s) for datasets.
   name: KU Leuven Datasets API
   slug: ku-leuven-datasets-api
@@ -134,11 +141,13 @@ apis:
   slug: ku-leuven-edit-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Files API from KU Leuven — 20 operation(s) for files.
   name: KU Leuven Files API
   slug: ku-leuven-files-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Harvest API from KU Leuven — 7 operation(s) for harvest.
   name: KU Leuven Harvest API
   slug: ku-leuven-harvest-api
@@ -149,6 +158,7 @@ apis:
   slug: ku-leuven-inbox-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Info API from KU Leuven — 49 operation(s) for info.
   name: KU Leuven Info API
   slug: ku-leuven-info-api
@@ -159,6 +169,7 @@ apis:
   slug: ku-leuven-ingest-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Licenses API from KU Leuven — 6 operation(s) for licenses.
   name: KU Leuven Licenses API
   slug: ku-leuven-licenses-api
@@ -174,6 +185,7 @@ apis:
   slug: ku-leuven-logout-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mail API from KU Leuven — 1 operation(s) for mail.
   name: KU Leuven Mail API
   slug: ku-leuven-mail-api
@@ -184,11 +196,13 @@ apis:
   slug: ku-leuven-meta-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Metadatablocks API from KU Leuven — 2 operation(s) for metadatablocks.
   name: KU Leuven Metadatablocks API
   slug: ku-leuven-metadatablocks-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mydata API from KU Leuven — 1 operation(s) for mydata.
   name: KU Leuven Mydata API
   slug: ku-leuven-mydata-api
@@ -219,6 +233,7 @@ apis:
   slug: ku-leuven-saveauxiliaryfilewithversion-api
 - baseURL: https://rdr.kuleuven.be/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from KU Leuven — 2 operation(s) for search.
   name: KU Leuven Search API
   slug: ku-leuven-search-api
@@ -260,46 +275,55 @@ apis:
   slug: identity-federation
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 2
   description: Academic curriculum and CV information, including ORCID identifiers.
   name: KU Leuven Curriculum API
   slug: ku-leuven-curriculum-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 2
   description: Institutional organisational chart units.
   name: KU Leuven Organigram API
   slug: ku-leuven-organigram-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 3
   description: Public staff / who-is-who person information (wie-is-wie).
   name: KU Leuven Person API
   slug: ku-leuven-person-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 1
   description: Educational offering — degree programmes in the programme guide (onderwijsaanbod).
   name: KU Leuven Programs API
   slug: ku-leuven-programs-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 2
   description: Research infrastructure and core facilities from the research database.
   name: KU Leuven Research Infrastructure API
   slug: ku-leuven-researchinfrastructure-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 2
   description: Research projects from the KU Leuven research database (onderzoeksdatabank).
   name: KU Leuven Research Projects API
   slug: ku-leuven-researchprojects-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 2
   description: Research teams / groups from the research database.
   name: KU Leuven Research Teams API
   slug: ku-leuven-researchteams-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 2
   description: Public job vacancies published on the KU Leuven job site.
   name: KU Leuven Vacancies API
   slug: ku-leuven-vacancies-api
 - baseURL: https://dataservice.kuleuven.be/employee
   baseurl_source: declared
+  conformant_ops: 0
   description: The External Tools API from KU Leuven — 2 operation(s) for external tools.
   name: KU Leuven External Tools API
   slug: ku-leuven-external-tools-api
@@ -592,29 +616,54 @@ common:
   title: ''
   type: Rules
   url: rules/ku-leuven-rules.yml
+- group: docs
+  href: https://artifacts.apis.io/ku-leuven/ai-preferences/ku-leuven-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ku-leuven-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ku-leuven/data-license/ku-leuven-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ku-leuven-data-license.yml
+- group: commercial
+  href: https://artifacts.apis.io/ku-leuven/terms/ku-leuven-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ku-leuven-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ku-leuven/privacy/ku-leuven-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ku-leuven-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ku-leuven/eligibility/ku-leuven-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ku-leuven-eligibility.yml
 created: '2026-06-03'
 description: 'KU Leuven (Katholieke Universiteit Leuven) is a Flemish public research university in Leuven, Belgium, founded in 1425 and ranked in the QS world top 50. Re-profiled on 2026-08-19 with operator attribution settled before anything was saved, it is one of the few universities in this cohort whose machine-readable surface is genuinely its own: every host below resolves inside KU Leuven''s own 134.58.0.0/16 address space, and no Figshare, Elsevier Pure, Ex Libris or Symplectic contract is attributed here. Its central programmable surface is the ICTS Data Services gateway at dataservice.kuleuven.be — an unauthenticated OpenSearch query API over eight public index families covering the staff directory, academic CVs, the organisational chart, the programme guide, research projects, research teams, research infrastructure and job vacancies — documented in Dutch at admin.kuleuven.be and confirmed live returning real records. It also runs the Research Data Repository (RDR), a self-hosted
   Dataverse 6.7.1 installation at rdr.kuleuven.be that serves its own OpenAPI publicly, mints DOIs as DataCite repository client BRVZ.RDR, and exposes OAI-PMH; the Lirias institutional repository exposes a second OAI-PMH endpoint; and idp.kuleuven.be serves SAML 2.0 Shibboleth metadata registered in the Belnet federation with REFEDS SIRTFI and Research & Scholarship assurance. Honest caveats: the 36 RDR entries below are tag-splits of ONE Dataverse deployment, and that contract is upstream open-source Dataverse''s work — KU Leuven operates the deployment and owns the data, it does not author the API. There is no unified developer portal, no self-serve credential anywhere in the estate, no versioning on the data services gateway, and the personal timetable API''s production host does not resolve from the public internet.'
 examples:
 - key_count: 2
-  name: Ku Leuven Data Services Error Example
+  name: KU Leuven Data Services Error Example
   slug: ku-leuven-data-services-error-example
 - key_count: 2
-  name: Ku Leuven Data Services Search Example
+  name: KU Leuven Data Services Search Example
   slug: ku-leuven-data-services-search-example
 - key_count: 2
-  name: Ku Leuven Dataset Example
+  name: KU Leuven Dataset Example
   slug: ku-leuven-dataset-example
 - key_count: 2
-  name: Ku Leuven Info Version Example
+  name: KU Leuven Info Version Example
   slug: ku-leuven-info-version-example
 - key_count: 2
-  name: Ku Leuven Organigram Unit Example
+  name: KU Leuven Organigram Unit Example
   slug: ku-leuven-organigram-unit-example
 finops:
 - has_sources: true
   method: generated
-  name: Ku Leuven Finops
+  name: KU Leuven Finops
   primary_unit: ''
   service_category: Education
   slug: ku-leuven-finops
@@ -637,13 +686,13 @@ json_schemas:
   property_count: 2
   slug: ku-leuven-info-version
 json_structures:
-- name: Ku Leuven Datafile Structure
+- name: KU Leuven Datafile Structure
   property_count: 11
   slug: ku-leuven-datafile-structure
-- name: Ku Leuven Dataset Structure
+- name: KU Leuven Dataset Structure
   property_count: 14
   slug: ku-leuven-dataset-structure
-- name: Ku Leuven Datasetversion Structure
+- name: KU Leuven Datasetversion Structure
   property_count: 12
   slug: ku-leuven-datasetversion-structure
 jsonld:
@@ -656,21 +705,21 @@ modified: '2026-10-06'
 name: KU Leuven
 nav: Providers
 network: true
-overview: 'KU Leuven publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Add Files To Dataset API, Add File To Dataset API, and 53 more. Tagged areas include University, Higher Education, Education, Belgium, and Europe.
+overview: 'KU Leuven publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Access API, Add Files To Dataset API, Add File To Dataset API, and 53 more. Tagged areas include University, Higher Education, Education, Belgium, and Europe.
 
 
   The KU Leuven catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  KU Leuven''s developer surface includes engineering blog, API reference, documentation, support, authentication, and 34 more developer resources.'
+  KU Leuven''s developer surface includes engineering blog, API reference, documentation, support, authentication, and 39 more developer resources.'
 plans:
-- name: Ku Leuven Plans Pricing
+- name: KU Leuven Plans Pricing
   plan_count: 2
   slug: ku-leuven-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Ku Leuven Rate Limits
+  name: KU Leuven Rate Limits
   slug: ku-leuven-rate-limits
 rules:
 - authorship: generated
@@ -697,15 +746,32 @@ rules:
     warn: 2
   slug: ku-leuven-rules
 scopes:
-- name: Ku Leuven Scopes
+- name: KU Leuven Scopes
   scope_count: 0
   slug: ku-leuven-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.5
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
@@ -713,12 +779,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 17.4
-    contract_quality: 45.4
+    contract_quality: 49.2
     developer_ergonomics: 45.2
     discoverability: 67.9
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -727,7 +793,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 39.5
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -742,8 +808,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -751,15 +817,15 @@ score:
 screenshot: https://apis.io/screenshots/ku-leuven/ku-leuven-2026-06-20T184201.png
 security:
 - kind: authentication
-  name: Ku Leuven Authentication
+  name: KU Leuven Authentication
   slug: ku-leuven-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ku Leuven Domain Security
+  name: KU Leuven Domain Security
   slug: ku-leuven-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ku Leuven Vulnerability Disclosure
+  name: KU Leuven Vulnerability Disclosure
   slug: ku-leuven-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ku-leuven

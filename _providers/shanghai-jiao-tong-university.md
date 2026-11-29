@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: SJTU's own identity and single sign-on system, run by the Network and Information Center on the university's own domain. It is a real OAuth 2.0 authorization server — an unparameterised GET of the aut
@@ -49,13 +53,13 @@ apis:
 - description: SJTU's campus super-app and the low-code process platform behind it, on which the university and approved third parties build workflow applications for staff and students. The developer portal ships a
   name: Jiao Wo Ban (交我办) Process Platform
   slug: jiaowoban
-- baseURL: https://api.sjtu.edu.cn
-  baseurl_source: declared
+- baseURL: https://graphql.sjtu.edu.cn
+  baseurl_source: contract
   description: '账号类 — account records: jAccount name, staff/student number, display name, unit, ID document, identity type and account status.'
   name: Shanghai Jiao Tong University Account API
   slug: shanghai-jiao-tong-university-account-api
-- baseURL: https://api.sjtu.edu.cn
-  baseurl_source: declared
+- baseURL: https://graphql.sjtu.edu.cn
+  baseurl_source: contract
   description: 资产类 — institutional asset records, keyed by asset type, company code, applicant, keeper, business year and status.
   name: Shanghai Jiao Tong University Asset API
   slug: shanghai-jiao-tong-university-asset-api
@@ -71,6 +75,7 @@ apis:
   slug: shanghai-jiao-tong-university-calendar-api
 - baseURL: https://api.sjtu.edu.cn
   baseurl_source: declared
+  conformant_ops: 6
   description: Campus card (一卡通) — account opening, balance, transactions, photo, top-up, freeze and transfer.
   name: Shanghai Jiao Tong University Card API
   slug: shanghai-jiao-tong-university-card-api
@@ -81,11 +86,12 @@ apis:
   slug: shanghai-jiao-tong-university-education-api
 - baseURL: https://api.sjtu.edu.cn
   baseurl_source: declared
+  conformant_ops: 1
   description: Enterprise directory — posts, identities, rights, organizational units and the academic calendar.
   name: Shanghai Jiao Tong University Enterprise API
   slug: shanghai-jiao-tong-university-enterprise-api
-- baseURL: https://api.sjtu.edu.cn
-  baseurl_source: declared
+- baseURL: https://graphql.sjtu.edu.cn
+  baseurl_source: contract
   description: '教职工类 — faculty and staff records: basic profile, degrees, and Party/administrative posts.'
   name: Shanghai Jiao Tong University Faculty API
   slug: shanghai-jiao-tong-university-faculty-api
@@ -109,8 +115,8 @@ apis:
   description: Campus notification delivery and read-state tracking, including Jiao-Wo-Ban (交我办) app pushes.
   name: Shanghai Jiao Tong University Notification API
   slug: shanghai-jiao-tong-university-notification-api
-- baseURL: https://api.sjtu.edu.cn
-  baseurl_source: declared
+- baseURL: https://graphql.sjtu.edu.cn
+  baseurl_source: contract
   description: 论文类 — academic paper and publication metadata.
   name: Shanghai Jiao Tong University Paper API
   slug: shanghai-jiao-tong-university-paper-api
@@ -129,13 +135,14 @@ apis:
   description: InfoPlus task centre — push workflow task updates into the campus task centre.
   name: Shanghai Jiao Tong University Task API
   slug: shanghai-jiao-tong-university-task-api
-- baseURL: https://api.sjtu.edu.cn
-  baseurl_source: declared
+- baseURL: https://graphql.sjtu.edu.cn
+  baseurl_source: contract
   description: '本科教学类 — undergraduate teaching records: student profile, course catalog, scheduling, and course selection.'
   name: Shanghai Jiao Tong University Undergraduate Teaching API
   slug: shanghai-jiao-tong-university-undergraduate-teaching-api
 - baseURL: https://api.sjtu.edu.cn
   baseurl_source: declared
+  conformant_ops: 6
   description: Siyuan code (思源码) — the campus identity and payment QR code, its activation, payment codes and transactions.
   name: Shanghai Jiao Tong University Unicode API
   slug: shanghai-jiao-tong-university-unicode-api
@@ -294,7 +301,7 @@ modified: '2026-08-30'
 name: Shanghai Jiao Tong University
 nav: Providers
 network: true
-overview: 'Shanghai Jiao Tong University publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Asset API, Barcode API, and 18 more. Tagged areas include University, Higher Education, Education, Research, and China.
+overview: 'Shanghai Jiao Tong University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Asset API, Barcode API, and 18 more. Tagged areas include University, Higher Education, Education, Research, and China.
 
 
   The Shanghai Jiao Tong University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -305,7 +312,7 @@ plans:
 - name: Shanghai Jiao Tong University Plans Pricing
   plan_count: 2
   slug: shanghai-jiao-tong-university-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Shanghai Jiao Tong University Rate Limits
@@ -329,9 +336,26 @@ scopes:
   summary_line: 40 scopes · authorizationCode/clientCredentials/password
 score:
   band: thin
-  composite: 33.2
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.67
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 63.0
     catalog_earned_first_party: 5.0
     catalog_gap: 52.0
@@ -339,12 +363,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 19.7
-    contract_quality: 28.9
+    contract_quality: 32.4
     developer_ergonomics: 47.6
     discoverability: 76.8
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -352,7 +376,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 33.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.7
   provenance:
     conformance: derived
     contracts:
@@ -365,9 +395,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

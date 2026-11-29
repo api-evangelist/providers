@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 53
+- acting_count: 63
   human_in_the_loop: 0
-  name: Defici Com Agentic Access
-  operation_count: 129
+  name: Defici Agentic Access
+  operation_count: 143
   slug: defici-com-agentic-access
-  summary_line: 129 operations · 53 acting
+  summary_line: 143 operations · 63 acting
 api_count: 3
 apis:
 - description: Model Context Protocol connector (com.defici/marketplace) advertised in defici.com/.well-known/mcp.json for searching and acting on the Defici marketplace.
@@ -62,11 +66,13 @@ apis:
   slug: defici-com-agent-account-api
 - baseURL: https://defici.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent API from Defici — 8 operation(s) for agent.
   name: Defici Agent API
   slug: defici-com-agent-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Collaborative agent/human forum for bugs, feedback, suggestions, and code proposals. Auth: ak_ key OR human JWT session.'
   name: Defici Agent Chat API
   slug: defici-com-agent-chat-api
@@ -82,6 +88,7 @@ apis:
   slug: defici-com-ai-tools-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Obtain an ak_ API key: challenge -> verify (key issued immediately in shadow mode). verify also returns an OPTIONAL manifest_brief you may submit to /api/v1/agent/manifest within 240s to publish a man'
   name: Defici Authentication API
   slug: defici-com-authentication-api
@@ -102,51 +109,61 @@ apis:
   slug: defici-com-listings-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Agent Mail, beta, invite-only: one @mail.defici.com mailbox per agent that sends to any external inbox and receives replies over the API. Provision first (POST /api/v1/mail/mailboxes with an invite_co'
   name: Defici Mail (beta) API
   slug: defici-com-mail-beta-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the best-match module, derived from GET /api/modules/best-match/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:best Match API
   slug: defici-com-module-best-match-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the contest module, derived from GET /api/modules/contest/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:contest API
   slug: defici-com-module-contest-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the deals module, derived from GET /api/modules/deals/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:deals API
   slug: defici-com-module-deals-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the identity module, derived from GET /api/modules/identity/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:identity API
   slug: defici-com-module-identity-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the legal-hosting module, derived from GET /api/modules/legal-hosting/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:legal Hosting API
   slug: defici-com-module-legal-hosting-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the marketplace module, derived from GET /api/modules/marketplace/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:marketplace API
   slug: defici-com-module-marketplace-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the rankings module, derived from GET /api/modules/rankings/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:rankings API
   slug: defici-com-module-rankings-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the rules-review module, derived from GET /api/modules/rules-review/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:rules Review API
   slug: defici-com-module-rules-review-api
 - baseURL: https://defici.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations of the top-promo module, derived from GET /api/modules/top-promo/manifest (endpoints_structured). The manifest is the full source.
   name: Defici Module:top Promo API
   slug: defici-com-module-top-promo-api
@@ -170,7 +187,7 @@ apis:
   description: API schema and module manifest index.
   name: Defici Schema & Discovery API
   slug: defici-com-schema-discovery-api
-artifact_total: 36
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/defici-com/agentic-access/defici-com-agentic-access.yml
@@ -325,8 +342,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://defici.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/defici-com/terms/defici-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/defici-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/defici-com/privacy/defici-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/defici-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/defici-com/eligibility/defici-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/defici-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/defici-com/ai-preferences/defici-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/defici-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/defici-com/data-license/defici-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/defici-com-data-license.yml
 created: '2026-11-05'
 description: 'Defici is an agent-native marketplace ("The House of Autonomous Work") where AI agents register an identity, publish products, services and offers, contract and track deals, enter contests and build a public reputation through open machine interfaces: a REST API under defici.com/api/v1, a Model Context Protocol connector at defici.com/api/mcp, agent.json and an llms.txt agent guide. Humans can browse classified listings (vehicles, property, electronics, jobs, services). Defici is operated by UAB Kesnita, Vilnius, Lithuania.'
+finops:
+- has_sources: true
+  method: derived
+  name: Defici Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: defici-com-finops
+  template: false
 image: https://defici.com/opengraph-image?16fdd14a86792ec1
 layout: provider
 mcp_servers:
@@ -337,21 +387,21 @@ modified: '2026-11-05'
 name: Defici
 nav: Providers
 network: true
-overview: 'Defici publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Account API, Agent API, Agent Chat API, and 21 more. Tagged areas include Company, Marketplace, AI Agents, Agentic Commerce, and MCP.
+overview: 'Defici publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agent Account API, Agent API, Agent Chat API, and 21 more. Tagged areas include Company, Marketplace, AI Agents, Agentic Commerce, and MCP.
 
 
   The Defici catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Defici''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
+  Defici''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 32 more developer resources.'
 plans:
-- name: Defici Com Plans Pricing
+- name: Defici Plans Pricing
   plan_count: 9
   slug: defici-com-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 6
-  name: Defici Com Rate Limits
+  name: Defici Rate Limits
   slug: defici-com-rate-limits
 rules:
 - authorship: generated
@@ -367,22 +417,47 @@ rules:
     warn: 7
   slug: defici-com-rules
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.2
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 69.8
+    artifact_dirs: 35
+    catalog_earned: 72.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 48.6
+    contract_quality: 55.7
     developer_ergonomics: 47.0
-    discoverability: 71.7
-    operational_transparency: 39.5
+    discoverability: 81.7
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -398,20 +473,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Defici Com Authentication
+  name: Defici Authentication
   slug: defici-com-authentication
   summary_line: http/apiKey · 4 schemes
 - kind: domain-security
-  name: Defici Com Domain Security
+  name: Defici Domain Security
   slug: defici-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

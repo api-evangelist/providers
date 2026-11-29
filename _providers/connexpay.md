@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 3
-  name: Connexpay Agentic Access
+  name: ConnexPay Agentic Access
   operation_count: 89
   slug: connexpay-agentic-access
   summary_line: 89 operations · 64 acting · 3 human-in-the-loop
@@ -535,12 +539,32 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/connexpay-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/connexpay/terms/connexpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/connexpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/connexpay/privacy/connexpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/connexpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/connexpay/eligibility/connexpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/connexpay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/connexpay/data-license/connexpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/connexpay-data-license.yml
 created: '2026-08-09'
 description: ConnexPay is a Milwaukee-founded B2B payments platform that combines merchant acquiring and card issuing in one integration, so a company's incoming customer payments directly fund its outgoing supplier payments with no float in between. An inbound Sale (PayIn) returns an Incoming Transaction Code that funds the virtual cards, ACH credits, push-to-card payouts, checks and international bank-to-bank transfers issued against it (PayOuts). The platform is used heavily in leisure and business travel, advertising and media buying, insurance claims, and embedded-payments software, and is delivered through ten REST APIs — Sales, Purchases, Push to Card, Payment Valet payment instructions, Checkout Session, Merchant Payor, Stop Payment, Chargebacks (CMS), and two Reporting surfaces — plus a browser payments SDK, a Hosted Payment Page, the Bridge operator console, and a 51-event webhook surface called CXP Eventing. ConnexPay is a registered ISO/MSP of The Central Trust Bank and MVB Bank.
 finops:
 - has_sources: true
   method: derived
-  name: Connexpay Finops
+  name: ConnexPay Finops
   primary_unit: ''
   service_category: ''
   slug: connexpay-finops
@@ -551,18 +575,18 @@ modified: '2026-10-06'
 name: ConnexPay
 nav: Providers
 network: true
-overview: 'ConnexPay publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Addendum API, Authenticate API, and 36 more. Tagged areas include Payments, Virtual Cards, Card Issuing, Merchant Acquiring, and Payouts.
+overview: 'ConnexPay publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Accounting API, Addendum API, Authenticate API, and 36 more. Tagged areas include Payments, Virtual Cards, Card Issuing, Merchant Acquiring, and Payouts.
 
 
   The ConnexPay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ConnexPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 29 more developer resources.'
+  ConnexPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 33 more developer resources.'
 plans:
-- name: Connexpay Plans Pricing
+- name: ConnexPay Plans Pricing
   plan_count: 2
   slug: connexpay-plans-pricing
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -578,23 +602,40 @@ rules:
   slug: connexpay-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.83
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 58.5
+    contract_quality: 58.7
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 53.6
+    operational_transparency: 21.4
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -610,9 +651,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -620,11 +661,11 @@ score:
 screenshot: https://apis.io/screenshots/connexpay/connexpay-2026-08-17T080827.png
 security:
 - kind: authentication
-  name: Connexpay Authentication
+  name: ConnexPay Authentication
   slug: connexpay-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Connexpay Domain Security
+  name: ConnexPay Domain Security
   slug: connexpay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

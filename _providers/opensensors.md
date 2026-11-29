@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Opensensors Agentic Access
+  name: OpenSensors Agentic Access
   operation_count: 7
   slug: opensensors-agentic-access
   summary_line: 7 operations · 1 acting
@@ -127,6 +131,11 @@ common:
   title: ''
   type: Website
   url: https://opensensors.com/
+- group: other
+  href: https://artifacts.apis.io/opensensors/privacy/opensensors-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opensensors-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: OpenSensors publishes human‑readable documentation but no machine‑readable OpenAPI, GraphQL, or AsyncAPI spec is publicly available.
@@ -143,21 +152,21 @@ modified: '2026-10-29'
 name: OpenSensors
 nav: Providers
 network: true
-overview: 'OpenSensors publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Authentication API, and 1 more. Tagged areas include Company, Workplace Analytics, RealEstateTech, IoT, and Data Analytics.
+overview: 'OpenSensors publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Analytics API, Authentication API, and 1 more. Tagged areas include Company, Workplace Analytics, Real Estate Tech, IoT, and Data Analytics.
 
 
   The OpenSensors catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenSensors'' developer surface includes engineering blog, API reference, and 11 more developer resources.'
+  OpenSensors'' developer surface includes engineering blog, API reference, and 12 more developer resources.'
 plans:
-- name: Opensensors Plans Pricing
+- name: OpenSensors Plans Pricing
   plan_count: 0
   slug: opensensors-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Opensensors Rate Limits
+  name: OpenSensors Rate Limits
   slug: opensensors-rate-limits
 rules:
 - authorship: generated
@@ -173,26 +182,43 @@ rules:
     warn: 1
   slug: opensensors-rules
 scopes:
-- name: Opensensors Scopes
+- name: OpenSensors Scopes
   scope_count: 0
   slug: opensensors-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 22.5
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.11
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 40.4
-    developer_ergonomics: 4.8
+    contract_quality: 43.5
+    developer_ergonomics: 9.5
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -201,7 +227,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.8
+  previous_composite: 25.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -217,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -227,11 +253,11 @@ score:
 screenshot: https://apis.io/screenshots/opensensors/opensensors-2026-11-03T140651.png
 security:
 - kind: authentication
-  name: Opensensors Authentication
+  name: OpenSensors Authentication
   slug: opensensors-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Opensensors Domain Security
+  name: OpenSensors Domain Security
   slug: opensensors-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
@@ -242,7 +268,7 @@ slug: opensensors
 tags:
 - Company
 - Workplace Analytics
-- RealEstateTech
+- Real Estate Tech
 - IoT
 - Data Analytics
 website: https://opensensors.com/

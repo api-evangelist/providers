@@ -13,21 +13,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -51,65 +56,251 @@ apis:
 - description: The Ironclad Clickwrap (formerly PactSafe) API delivers programmatic clickwrap and browsewrap acceptance tracking for online agreements — terms of service, privacy policies, EULAs, and checkout-flow a
   name: Ironclad Clickwrap API
   slug: ironclad-clickwrap-api
-- baseURL: https://na1.ironcladapp.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://na1.ironcladapp.com/oauth
+  baseurl_source: contract
   description: OAuth 2.0 authorization endpoints for token management and user authentication.
   name: Ironclad Authorization API
+  phrasing_intents:
+  - id: oauth-authorize
+    intent: Start an OAuth authorization flow
+    question: How do I get a user's consent to access their Ironclad data?
+  - id: oauth-token
+    intent: Exchange an authorization code for a token
+    question: How do I get an access token after the user grants consent?
+  phrasing_ops: 2
   slug: ironclad-authorization-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Entities.
   name: Ironclad Entities API
+  phrasing_intents:
+  - id: get-all-entity-relationship-types
+    intent: List entity relationship types
+    question: What relationship types can I attach to entities?
+  - id: list-all-entities
+    intent: List all entities
+    question: How do I see every entity in the company?
+  - id: create-an-entity
+    intent: Create an entity
+    question: How do I add a new entity?
+  - id: retrieve-an-entity
+    intent: Get an entity
+    question: How do I view one entity and its data?
+  - id: update-an-entity
+    intent: Update an entity
+    question: How do I rename an existing entity?
+  - id: delete-an-entity
+    intent: Delete an entity
+    question: How do I delete an entity?
+  phrasing_ops: 6
   slug: ironclad-entities-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Data Exports.
   name: Ironclad Exports API
+  phrasing_intents:
+  - id: export
+    intent: Request a data export
+    question: How do I export workflow activities or other record types from Ironclad?
+  - id: export-job
+    intent: Check a data export job
+    question: Has my data export finished yet?
+  - id: export-job-download
+    intent: Download a data export file
+    question: How do I download the file from a finished data export?
+  phrasing_ops: 3
   slug: ironclad-exports-api
-- baseURL: https://na1.ironcladapp.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://na1.ironcladapp.com/scim/v2
+  baseurl_source: contract
   description: Documentation on SCIM Groups.
   name: Ironclad Groups API
+  phrasing_intents:
+  - id: retrieve-all-groups
+    intent: List SCIM groups
+    question: Which groups exist in Ironclad for SCIM provisioning?
+  - id: create-a-group
+    intent: Create a SCIM group
+    question: How do I create a group for SCIM provisioning?
+  - id: retrieve-a-group
+    intent: Get a SCIM group
+    question: What members are in a particular group?
+  - id: update-group-membership
+    intent: Add or remove members of a group
+    question: How do I add a user to a group?
+  - id: replace-a-group
+    intent: Replace a SCIM group
+    question: How do I overwrite a group's name and members?
+  - id: delete-a-group
+    intent: Delete a SCIM group
+    question: How do I delete a group?
+  phrasing_ops: 6
   slug: ironclad-groups-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Obligations.
   name: Ironclad Obligations API
+  phrasing_intents:
+  - id: list-all-obligations
+    intent: List obligations
+    question: What obligations exist in our company?
+  - id: create-an-obligation
+    intent: Create an obligation
+    question: How do I add a new obligation to a contract?
+  - id: retrieve-an-obligation
+    intent: Get an obligation
+    question: What is the name and type of a specific obligation?
+  - id: update-an-obligation
+    intent: Update an obligation
+    question: How do I rename an existing obligation?
+  phrasing_ops: 4
   slug: ironclad-obligations-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Records.
   name: Ironclad Records API
+  phrasing_intents:
+  - id: list-all-records
+    intent: List all contract records
+    question: Which contracts are in my Ironclad company?
+  - id: create-a-record
+    intent: Create a contract record
+    question: How do I create a new contract record with metadata?
+  - id: create-attachment-download-urls
+    intent: Request signed URLs for record attachments
+    question: How do I get download links for a batch of record attachments?
+  - id: get-attachment-download-urls-status
+    intent: Check a batch attachment download URL job
+    question: Has my request for signed attachment URLs finished?
+  - id: retrieve-import-predictions
+    intent: Check smart import predictions
+    question: What did the smart import predict for a record I uploaded?
+  - id: create-a-smart-import-record
+    intent: Upload a file for smart import
+    question: How do I upload a contract file and have it imported with predictions?
+  - id: create-a-smart-import-record-to-import
+    intent: Upload a file to an existing import
+    question: Can I add a file to an import that already exists?
+  - id: retrieve-a-record
+    intent: Get a contract record
+    question: What metadata is on a specific contract record?
+  phrasing_ops: 17
   slug: ironclad-records-api
-- baseURL: https://na1.ironcladapp.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://na1.ironcladapp.com/oauth
+  baseurl_source: contract
   description: Resource access endpoints for retrieving user information and token details.
   name: Ironclad Resources API
+  phrasing_intents:
+  - id: oauth-company-info
+    intent: Get the company and entitlements for a token
+    question: Which company does this access token belong to?
+  - id: oauth-userinfo
+    intent: Get the user behind a token
+    question: Who is the user behind this access token?
+  phrasing_ops: 2
   slug: ironclad-resources-api
-- baseURL: https://na1.ironcladapp.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://na1.ironcladapp.com/scim/v2
+  baseurl_source: contract
   description: Documentation on SCIM Schemas.
   name: Ironclad Schemas API
+  phrasing_intents:
+  - id: list-all-schemas
+    intent: List all SCIM schemas
+    question: Which SCIM schemas are available for provisioning users?
+  - id: retrieve-a-schema
+    intent: Get one SCIM schema
+    question: How do I fetch a single SCIM schema by its id?
+  phrasing_ops: 2
   slug: ironclad-schemas-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Search.
   name: Ironclad Search API
+  phrasing_intents:
+  - id: run-conversational-search
+    intent: Ask a natural-language question over contracts
+    question: Can I ask a plain-English question about my contracts and get an AI answer?
+  phrasing_ops: 1
   slug: ironclad-search-api
-- baseURL: https://na1.ironcladapp.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://na1.ironcladapp.com/scim/v2
+  baseurl_source: contract
   description: Documentation on SCIM Users.
   name: Ironclad Users API
+  phrasing_intents:
+  - id: retrieve-all-users
+    intent: List users via SCIM
+    question: How do I sync all users from my identity provider into Ironclad?
+  - id: create-a-user
+    intent: Create a user via SCIM
+    question: How do I provision a new user from my identity provider?
+  - id: retrieve-a-user
+    intent: Get a user via SCIM
+    question: How do I look up one user's details from SCIM?
+  - id: update-user-data
+    intent: Update a user via SCIM
+    question: How do I change a user's title or password with SCIM?
+  - id: replace-a-user
+    intent: Replace a user via SCIM
+    question: How do I fully replace a user's profile in SCIM?
+  - id: delete-a-user
+    intent: Delete a user via SCIM
+    question: How do I deprovision a user from Ironclad?
+  phrasing_ops: 6
   slug: ironclad-users-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Webhooks.
   name: Ironclad Webhooks API
+  phrasing_intents:
+  - id: create-a-webhook
+    intent: Create a webhook
+    question: How do I send contract events to a target URL?
+  - id: list-all-webhooks
+    intent: List company webhooks
+    question: Which webhooks are configured for my company?
+  - id: retrieve-a-webhook
+    intent: Get a webhook's details
+    question: What events and target URL does a specific webhook use?
+  - id: update-a-webhook
+    intent: Update a webhook
+    question: Can I change the target URL of an existing webhook?
+  - id: delete-a-webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  - id: retrieve-webhook-verification-key
+    intent: Get the webhook verification key
+    question: Where do I get the key to verify webhook signatures?
+  phrasing_ops: 6
   slug: ironclad-webhooks-api
 - baseURL: https://na1.ironcladapp.com/public/api/v1
   baseurl_source: declared
   description: Documentation on Ironclad Workflows.
   name: Ironclad Workflows API
+  phrasing_intents:
+  - id: launch-a-new-workflow
+    intent: Launch a workflow synchronously
+    question: How do I kick off a new workflow and wait for it to finish?
+  - id: list-all-workflows
+    intent: List workflows in the account
+    question: Which workflows exist in my Ironclad account?
+  - id: create-a-new-workflow-async
+    intent: Launch a workflow asynchronously
+    question: Can I start a workflow without waiting for it to finish?
+  - id: retrieve-asynchronous-workflow-status
+    intent: Check an async workflow launch job
+    question: Has my asynchronous workflow launch finished yet?
+  - id: retrieve-a-workflow
+    intent: View a workflow's data
+    question: What data is stored on a specific workflow?
+  - id: list-all-workflow-approvals
+    intent: List a workflow's approval groups
+    question: Which approval groups are on a workflow?
+  - id: approval-requests
+    intent: List a workflow's approval requests
+    question: Who requested each approval on a workflow?
+  - id: update-workflow-approval
+    intent: Approve or reject an approval on a workflow
+    question: How do I approve a workflow as a specific approver?
+  phrasing_ops: 43
   slug: ironclad-workflows-api
 arazzos:
 - description: Retrieve a workflow, then pull its turn history and comment thread for audit.
@@ -510,7 +701,7 @@ modified: '2026-05-25'
 name: Ironclad
 nav: Providers
 network: true
-overview: 'Ironclad publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Entities API, Exports API, and 10 more. Tagged areas include Contract Lifecycle Management, Contracts, Legal Tech, LegalOps, and Enterprise.
+overview: 'Ironclad publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authorization API, Entities API, Exports API, and 10 more. Tagged areas include Contract Lifecycle Management, Contracts, Legal Tech, Legal Ops, and Enterprise.
 
 
   The Ironclad catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -521,7 +712,7 @@ plans:
 - name: Ironclad Plans Pricing
   plan_count: 1
   slug: ironclad-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Ironclad Rate Limits
@@ -558,23 +749,46 @@ scopes:
   summary_line: 60 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 53.5
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 70.4
+    contract_quality: 79.7
     developer_ergonomics: 53.6
-    discoverability: 71.4
-    operational_transparency: 42.1
-  previous_composite: 50.2
+    discoverability: 78.6
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     contracts:
@@ -587,9 +801,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -624,7 +838,7 @@ tags:
 - Contract Lifecycle Management
 - Contracts
 - Legal Tech
-- LegalOps
+- Legal Ops
 - Enterprise
 - Workflows
 - E-Signature

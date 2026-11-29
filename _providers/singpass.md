@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Integration APIs for Singpass Login and MyInfo services as documented in the Singpass Developer Portal.
@@ -122,6 +126,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://portal.singpass.gov.sg/home/ui/privacy-statement
+- group: commercial
+  href: https://artifacts.apis.io/singpass/terms/singpass-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/singpass-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/singpass/privacy/singpass-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/singpass-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/singpass/eligibility/singpass-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/singpass-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/singpass/ai-preferences/singpass-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/singpass-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/singpass/data-license/singpass-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/singpass-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: The Singpass developer portal provides documentation only in markdown pages without any OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications.
@@ -141,26 +170,37 @@ network: true
 overview: 'Singpass is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Identity, Authentication, Government, and Singapore.
 
 
-  Singpass'' developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, and 11 more developer resources.'
-random_paper: 8
+  Singpass'' developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, and 16 more developer resources.'
+random_paper: 14
 score:
-  band: emerging
-  composite: 16.8
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 13.3
+      score: 19.6
+      weight: 0.15
+    base: 26.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.03
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 34.5
+    developer_ergonomics: 57.1
     discoverability: 64.3
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -174,7 +214,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.1
+  previous_composite: 27.0
   provenance:
     mcp: unknown
   regulatory:
@@ -182,10 +222,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

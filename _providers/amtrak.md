@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Amtrak''s complete national timetable published as a static General Transit Feed Specification archive, served from content.amtrak.com with no registration, no API key, no click-through licence and no '
@@ -120,6 +124,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/amtrak
+- group: commercial
+  href: https://artifacts.apis.io/amtrak/terms/amtrak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amtrak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amtrak/privacy/amtrak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amtrak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amtrak/eligibility/amtrak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amtrak-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amtrak/ai-preferences/amtrak-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amtrak-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amtrak/data-license/amtrak-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amtrak-data-license.yml
 created: '2026-07-28'
 description: 'Amtrak (the National Railroad Passenger Corporation) is the federally chartered operator of the United States national intercity passenger rail network, headquartered in Washington, D.C. It runs the Northeast Corridor including Acela, the state-supported corridors, the long-distance network, and the Amtrak Thruway Connecting Service bus network, and its published GTFS feed covers 61 routes, 646 stops, 2,948 trips and 20 operating agencies across the United States and into Canada. In the distribution chain Amtrak sits as a GDS-intermediated supplier of its own inventory: its content reaches third-party booking tools through Travelport Universal API, through Sabre, Apollo and Worldspan on the RailAgent channel, and through rail aggregators including SilverRail, Travelfusion and RailKey Technologies, alongside its own amtrak.com, mobile app and call centre. Its API posture is honestly stated as one open-standard data feed and nothing else. The only machine-readable contract Amtrak
   publishes is a static GTFS schedule archive at content.amtrak.com, which is completely ungated - no key, no registration, no click-through - but which Amtrak advertises nowhere: there is no developer portal, no documentation page, no OpenAPI, no AsyncAPI, no GraphQL, and no published terms of use for the feed. Everything transactional is closed. The developer., docs., data. and partners. subdomains of amtrak.com do not resolve, developers.amtrak.com resolves only to a Microsoft Entra application proxy, api.amtrak.com answers 401 on every path from Akamai NetStorage, and www.amtrak.com returns 403 to every non-browser client, so no first-party terms of service could be retrieved programmatically. A developer who wants shopping, booking, payment, ticketing or servicing does not sign up; they are accredited through Travelport or an aggregator, complete an Amtrak test-case worksheet, pass a three-week UAT, and commit to supporting Amtrak refund fees and eVoucher issuance before production
@@ -137,13 +166,24 @@ network: true
 overview: 'Amtrak is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United States, Rail, Passenger Rail, and Transit.
 
 
-  Amtrak''s developer surface includes authentication and 15 more developer resources.'
+  Amtrak''s developer surface includes authentication and 20 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 18.7
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 19.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -151,12 +191,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 13.7
-    discoverability: 74.1
-    operational_transparency: 2.6
+    discoverability: 75.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -164,7 +204,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.7
+  previous_composite: 20.7
   provenance:
     conformance: derived
     skills: derived
@@ -173,9 +213,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

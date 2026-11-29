@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Browse Siebly trading-system reference pages for glossary terms, execution modes, exchange state, runtime workflows, WebSocket behavior, and AI-agent guidance.
@@ -141,6 +145,31 @@ common:
   title: ''
   type: Blog
   url: https://siebly.io/blog
+- group: commercial
+  href: https://artifacts.apis.io/siebly/terms/siebly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/siebly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/siebly/privacy/siebly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/siebly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/siebly/eligibility/siebly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/siebly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/siebly/ai-preferences/siebly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/siebly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/siebly/data-license/siebly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/siebly-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Documentation is provided as markdown pages without a machine‑readable OpenAPI, GraphQL, or AsyncAPI spec.
@@ -163,8 +192,8 @@ overview: 'Siebly is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Siebly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Siebly''s developer surface includes changelog, API reference, documentation, support, engineering blog, and 16 more developer resources.'
-random_paper: 0
+  Siebly''s developer surface includes changelog, API reference, documentation, support, engineering blog, and 21 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 65
@@ -179,22 +208,41 @@ rules:
     warn: 4
   slug: siebly-rules
 score:
-  band: emerging
-  composite: 18.1
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.21
+      facet: regulatory
+      mean: 20.6
+      score: 28.7
+      weight: 0.15
+    base: 28.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.03
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 21
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 7.8
-    developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 15.8
+    contract_quality: 9.5
+    developer_ergonomics: 31.0
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.0
   provenance:
     conformance: derived
     contracts:
@@ -208,9 +256,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

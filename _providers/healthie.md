@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Healthie GraphQL API is the single contract behind the entire Healthie platform — the same API that powers the Healthie web, iOS, and Android applications is available to partners building branded
@@ -302,6 +306,36 @@ common:
   title: ''
   type: Plans
   url: https://www.gethealthie.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/healthie/terms/healthie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/healthie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/healthie/privacy/healthie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/healthie-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/healthie/deprecation/healthie-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/healthie-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/healthie/compliance/healthie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/healthie-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/healthie/eligibility/healthie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/healthie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/healthie/ai-preferences/healthie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/healthie-ai-preferences.yml
 created: '2026-05-25'
 description: Healthie is a cloud, API-first EHR and practice management platform purpose-built for digital health startups, virtual care companies, and modern clinical practices. Healthie packages an EHR, scheduling, charting, telehealth, intake forms, care plans, online programs, messaging, billing, claims (CMS-1500 / ClaimMD), and patient portal behind a single GraphQL API and modular SDKs that power both the Healthie product UI and partner applications. Healthie targets the digital health ecosystem with a "buy the EHR, build the experience" model — the same API that backs the Healthie web and mobile apps is fully exposed to customers building branded patient and provider experiences on top of the platform.
 features:
@@ -349,7 +383,7 @@ overview: 'Healthie is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Healthie catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Healthie''s developer surface includes getting-started guide, API reference, authentication, changelog, sandbox, support, signup flow, and 49 more developer resources.'
+  Healthie''s developer surface includes getting-started guide, API reference, authentication, changelog, sandbox, support, signup flow, and 55 more developer resources.'
 plans:
 - name: Healthie Plans Pricing
   plan_count: 5
@@ -357,7 +391,7 @@ plans:
 - name: Healthie Price Estimates
   plan_count: 0
   slug: healthie-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Healthie Rate Limits
@@ -377,23 +411,34 @@ rules:
   slug: healthie-asyncapi-spectral-rules
 score:
   band: exemplar
-  composite: 68.7
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 66.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 67.8
     catalog_earned_first_party: 24.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 87.2
     contract_governance: 29.5
     contract_quality: 51.2
-    developer_ergonomics: 67.3
-    discoverability: 65.8
-    operational_transparency: 86.8
-  previous_composite: 67.6
+    developer_ergonomics: 73.2
+    discoverability: 66.7
+    operational_transparency: 90.5
+  previous_composite: 68.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -403,9 +448,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://market-data.grvt.io
@@ -192,7 +196,18 @@ overview: 'Blue Square Group Limited is listed with 2 APIs on the [APIs.io](http
 random_paper: 21
 score:
   band: thin
-  composite: 30.2
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.1
+      facet: regulatory
+      mean: 20.6
+      score: 21.3
+      weight: 0.15
+    base: 30.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.37
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -207,13 +222,13 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 30.2
+  previous_composite: 30.4
   provenance:
     conformance: derived
     mcp: derived
@@ -224,8 +239,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

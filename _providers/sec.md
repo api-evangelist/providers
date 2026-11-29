@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Sec Agentic Access
-  operation_count: 23
+  name: SEC EDGAR Agentic Access
+  operation_count: 26
   slug: sec-agentic-access
-  summary_line: 23 operations · 12 acting
+  summary_line: 26 operations · 12 acting
 api_count: 3
 apis:
 - baseURL: https://data.sec.gov
@@ -61,13 +65,13 @@ apis:
   description: XBRL financial disclosures for a company
   name: SEC EDGAR Company Facts API
   slug: sec-company-facts-api
-- baseURL: https://data.sec.gov
-  baseurl_source: declared
+- baseURL: https://api.edgarfiling.sec.gov
+  baseurl_source: contract
   description: This API reports the status of the EDGAR system. This resource requires presentation of a Filer API Token only.
   name: SEC EDGAR Operational Status API
   slug: sec-edgar-operational-status-api-api
-- baseURL: https://data.sec.gov
-  baseurl_source: declared
+- baseURL: https://api.edgarfiling.sec.gov
+  baseurl_source: contract
   description: A set of API endpoints that allows you to verify permissions, get filer information, manage CCC, manage individuals, and manage delegations.
   name: SEC EDGAR Filer Management API
   slug: sec-filer-management-api-api
@@ -76,18 +80,18 @@ apis:
   description: Cross-company data for a concept in a specific period
   name: SEC EDGAR Frames API
   slug: sec-frames-api
-- baseURL: https://data.sec.gov
-  baseurl_source: declared
+- baseURL: https://efts.sec.gov
+  baseurl_source: contract
   description: Full-text search across EDGAR filing documents
   name: SEC EDGAR Search API
   slug: sec-search-api
-- baseURL: https://data.sec.gov
-  baseurl_source: declared
+- baseURL: https://api.edgarfiling.sec.gov
+  baseurl_source: contract
   description: Submission of filings to EDGAR by API can be made through the Submission API. The Submission API requires the presentation of a Filer API Token in combination with a User API Token. Optionally, filers
   name: SEC EDGAR Submission API
   slug: sec-submission-api-api
-- baseURL: https://data.sec.gov
-  baseurl_source: declared
+- baseURL: https://api.edgarfiling.sec.gov
+  baseurl_source: contract
   description: The Submission Status API provides information from the EDGAR system. It requires a Filer API Token and accession number(s). To obtain information about a submission through the Submission Status API,
   name: SEC EDGAR Submission Status API
   slug: sec-submission-status-api-api
@@ -220,18 +224,18 @@ created: '2026-06-12'
 description: The U.S. Securities and Exchange Commission (SEC) EDGAR (Electronic Data Gathering, Analysis, and Retrieval) system provides free public access to corporate financial filings submitted to the SEC. The EDGAR REST API at data.sec.gov delivers JSON-formatted data without requiring authentication or API keys, covering company submissions, XBRL financial facts, and company concept data. Endpoints support CIK lookups, full filing history, structured XBRL financial disclosures across reporting periods, and cross-company comparative frames for US-GAAP and IFRS taxonomies.
 examples:
 - key_count: 24
-  name: Sec Company Submissions Example
+  name: SEC EDGAR Company Submissions Example
   slug: sec-company-submissions-example
 - key_count: 7
-  name: Sec Xbrl Company Concept Example
+  name: SEC EDGAR Xbrl Company Concept Example
   slug: sec-xbrl-company-concept-example
 - key_count: 8
-  name: Sec Xbrl Frames Example
+  name: SEC EDGAR Xbrl Frames Example
   slug: sec-xbrl-frames-example
 finops:
 - has_sources: false
   method: generated
-  name: Sec Finops
+  name: SEC EDGAR Finops
   primary_unit: ''
   service_category: ''
   slug: sec-finops
@@ -254,7 +258,7 @@ modified: '2026-09-16'
 name: SEC EDGAR
 nav: Providers
 network: true
-overview: 'SEC EDGAR publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company Concept API, Company Facts API, Operational Status API, and 9 more. Tagged areas include Financial Data, SEC, EDGAR, Public Company Filings, and XBRL.
+overview: 'SEC EDGAR publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Company Concept API, Company Facts API, Operational Status API, and 9 more. Tagged areas include Financial Data, SEC, EDGAR, Public Company Filings, and XBRL.
 
 
   The SEC EDGAR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -262,13 +266,13 @@ overview: 'SEC EDGAR publishes 12 API contracts indexed on the [APIs.io](https:/
 
   SEC EDGAR''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Sec Plans Pricing
+- name: SEC EDGAR Plans Pricing
   plan_count: 1
   slug: sec-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Sec Rate Limits
+  name: SEC EDGAR Rate Limits
   slug: sec-rate-limits
 rules:
 - authorship: generated
@@ -284,23 +288,46 @@ rules:
   slug: sec-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.49
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 71.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 23.5
-    contract_quality: 64.9
+    contract_quality: 71.9
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 35.8
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     contracts:
@@ -313,9 +340,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -323,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/sec/sec-2026-06-20T193619.png
 security:
 - kind: authentication
-  name: Sec Authentication
+  name: SEC EDGAR Authentication
   slug: sec-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sec Domain Security
+  name: SEC EDGAR Domain Security
   slug: sec-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: sec

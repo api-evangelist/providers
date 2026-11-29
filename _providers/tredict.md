@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Get and set activities, health data and more
@@ -77,10 +81,21 @@ overview: 'Tredict is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Tredict''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 7
+random_paper: 23
 score:
   band: minimal
-  composite: 6.0
+  composite: 5.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 7.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.12
   coverage:
     artifact_dirs: 6
     catalog_earned: 22.0
@@ -96,7 +111,7 @@ score:
     developer_ergonomics: 11.9
     discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 6.0
+  previous_composite: 5.1
   provenance:
     mcp: first-party
   regulatory:
@@ -104,9 +119,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

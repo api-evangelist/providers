@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.automile.com
@@ -794,6 +798,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/automile-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/automile/terms/automile-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automile-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automile/privacy/automile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/automile-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/automile/eligibility/automile-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automile-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/automile/data-license/automile-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/automile-data-license.yml
 created: '2026-07-17'
 description: Automile is a fleet-telematics platform used by more than 15,000 businesses to track and manage their vehicles. Its plug-and-play "Automile Box" streams GPS position every fifteen seconds while web and mobile apps handle automatic mileage logging, trips, drivers, geofences, expense reports, vehicle inspections, work orders and OBD vehicle-health. The developer surface is a REST/JSON API at api.automile.com (Swagger 2.0, OAuth2) with 454 operations and a publish/subscribe webhook stream for trip, vehicle, contact and device events, plus first-party SDKs for PHP, .NET, Node and Java. Automile was added to the API Evangelist network as an insight-partners / point-nine portfolio lead and enriched from its live public developer surface.
 image: https://www.automile.com/favicon.ico
@@ -802,14 +826,14 @@ modified: '2026-10-06'
 name: Automile
 nav: Providers
 network: true
-overview: 'Automile publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including ClientApi API, ClientApiAuthorizations API, ClientContracts API, and 75 more. Tagged areas include Fleet Management, Telematics, GPS Tracking, Vehicles, and Transportation.
+overview: 'Automile publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including ClientApi API, ClientApiAuthorizations API, ClientContracts API, and 75 more. Tagged areas include Fleet Management, Telematics, GPS Tracking, Vehicles, and Transportation.
 
 
   The Automile catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Automile''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 20 more developer resources.'
-random_paper: 0
+  Automile''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 24 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -830,23 +854,40 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: developing
-  composite: 48.5
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 42.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.01
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 51.0
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 47.5
+    operational_transparency: 11.9
+  previous_composite: 49.0
   provenance:
     conformance: derived
     contracts:
@@ -861,9 +902,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

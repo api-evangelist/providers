@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read and write records in a Rowflare instance via the self‑hosted or cloud‑hosted service.
@@ -45,6 +49,11 @@ apis:
   slug: rowflare-rest-api
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/rowflare/mcp/rowflare-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/rowflare-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/rowflare/plans/rowflare-plans-pricing.yml
   title: ''
@@ -123,15 +132,26 @@ network: true
 overview: 'Rowflare is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Airtable, Open Source, Cloudflare, and Collaboration.
 
 
-  Rowflare''s developer surface includes pricing, documentation, API reference, and 9 more developer resources.'
+  Rowflare''s developer surface includes pricing, documentation, API reference, and 10 more developer resources.'
 plans:
 - name: Rowflare Plans Pricing
   plan_count: 2
   slug: rowflare-plans-pricing
-random_paper: 2
+random_paper: 8
 score:
   band: emerging
-  composite: 15.9
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 18.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.69
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.3
@@ -139,13 +159,13 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 14.8
-    discoverability: 73.2
+    developer_ergonomics: 23.1
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -153,19 +173,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.6
+  previous_composite: 16.7
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

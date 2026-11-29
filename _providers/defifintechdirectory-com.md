@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
+- acting_count: 17
   human_in_the_loop: 0
-  name: Defifintechdirectory Com Agentic Access
+  name: DeFi Fintech Directory Agentic Access
   operation_count: 22
   slug: defifintechdirectory-com-agentic-access
-  summary_line: 22 operations · 18 acting
+  summary_line: 22 operations · 17 acting
 api_count: 2
 apis:
 - baseURL: https://api.defifintechdirectory.com
@@ -67,6 +71,7 @@ apis:
   slug: defifintechdirectory-com-local-capability-api
 - baseURL: https://api.defifintechdirectory.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Discovery / health
   name: DeFi Fintech Directory Meta API
   slug: defifintechdirectory-com-meta-api
@@ -80,7 +85,7 @@ apis:
   description: AV-Hub MVP studio tools
   name: DeFi Fintech Directory Tools API
   slug: defifintechdirectory-com-tools-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/defifintechdirectory-com/agentic-access/defifintechdirectory-com-agentic-access.yml
@@ -237,8 +242,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://defifintechdirectory.com/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/defifintechdirectory-com/terms/defifintechdirectory-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/defifintechdirectory-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/defifintechdirectory-com/privacy/defifintechdirectory-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/defifintechdirectory-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/defifintechdirectory-com/data-license/defifintechdirectory-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/defifintechdirectory-com-data-license.yml
 created: '2026-11-05'
 description: DeFi Fintech Directory (defifintechdirectory.com) is an x402 storefront and discovery surface for agent-payable builder and studio tools, operated by Aeternus Vita / AV-Hub, an independent hub factory operator based in Europe/London. It lists original AV-Hub tools such as a Game Launch Kit, Store Art Prompt Pack, companion book outlines, stickman short scripts and a ship-gate QA audit, priced per call in USDC on Base (eip155:8453) via the x402 exact scheme with no buyer accounts. It publishes machine-first surfaces (llms.txt, OpenAPI 3.1, catalog.json, /.well-known/x402.json) and an announced MCP server; the site states it is in Phase 0 discovery, listed:false, and payments are not live yet. A companion gateway at api.defifintechdirectory.com runs the AV Hub local preview with a machine tool catalog.
+finops:
+- has_sources: true
+  method: derived
+  name: DeFi Fintech Directory Finops
+  primary_unit: ''
+  service_category: ''
+  slug: defifintechdirectory-com-finops
+  template: true
 json_schemas:
 - name: Health
   property_count: 5
@@ -257,21 +285,21 @@ modified: '2026-11-05'
 name: DeFi Fintech Directory
 nav: Providers
 network: true
-overview: 'DeFi Fintech Directory publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coming API, Local API, Local Capability API, and 3 more. Tagged areas include Company, DeFi, Fintech, x402, and Micropayments.
+overview: 'DeFi Fintech Directory publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Coming API, Local API, Local Capability API, and 3 more. Tagged areas include Company, DeFi, Fintech, x402, and Micropayments.
 
 
   The DeFi Fintech Directory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DeFi Fintech Directory''s developer surface includes sandbox, authentication, documentation, pricing, support, and 28 more developer resources.'
+  DeFi Fintech Directory''s developer surface includes sandbox, authentication, documentation, pricing, support, and 31 more developer resources.'
 plans:
-- name: Defifintechdirectory Com Plans Pricing
+- name: DeFi Fintech Directory Plans Pricing
   plan_count: 13
   slug: defifintechdirectory-com-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Defifintechdirectory Com Rate Limits
+  name: DeFi Fintech Directory Rate Limits
   slug: defifintechdirectory-com-rate-limits
 rules:
 - authorship: generated
@@ -288,21 +316,46 @@ rules:
   slug: defifintechdirectory-com-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.45
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 71.2
     catalog_earned_first_party: 20.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 51.8
+    contract_quality: 58.4
     developer_ergonomics: 44.6
-    discoverability: 68.3
-    operational_transparency: 36.8
+    discoverability: 71.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,20 +371,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Defifintechdirectory Com Authentication
+  name: DeFi Fintech Directory Authentication
   slug: defifintechdirectory-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Defifintechdirectory Com Domain Security
+  name: DeFi Fintech Directory Domain Security
   slug: defifintechdirectory-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 13
 common:
@@ -74,6 +78,26 @@ common:
   title: ''
   type: Website
   url: https://www.americannational.com
+- group: commercial
+  href: https://artifacts.apis.io/american-national-insurance/terms/american-national-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/american-national-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/american-national-insurance/privacy/american-national-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/american-national-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/american-national-insurance/eligibility/american-national-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/american-national-insurance-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-national-insurance/data-license/american-national-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/american-national-insurance-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: American National ships customer-facing web and mobile apps but no developer program at all — /developers, /developer, /api-docs, /openapi.json, /swagger.json and /llms.txt are all hard 404s on www.americannational.com, its 280-URL sitemap contains no API or integration page, and the two IBM API Connect gateways found in the client-portal JavaScript bundle (api.americannational.com and apigw.americannational.com/american-national/prod) are private back ends that answer every path with an HTTP 500 SOAP fault rather than a published contract.
@@ -121,7 +145,7 @@ network: true
 overview: 'American National Insurance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Life Insurance, Annuities, Health Insurance, and Property and Casualty.
 
 
-  American National Insurance''s developer surface includes support, engineering blog, and 6 more developer resources.'
+  American National Insurance''s developer surface includes support, engineering blog, and 10 more developer resources.'
 press:
 - date: ''
   title: American National Insurance Company (ANICO) Data ...
@@ -138,12 +162,23 @@ press:
 - date: ''
   title: American National Insurance Company Experiences Data ...
   url: https://www.jdsupra.com/legalnews/american-national-insurance-company-3470457/
-random_paper: 8
+random_paper: 14
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.48
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,7 +186,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -164,15 +199,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.5
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

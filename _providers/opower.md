@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: RESTful API for viewing and managing Opower customer, utility-account, usage, billing, disaggregation, neighbor-comparison, tips, threshold and notification data. HTTP/REST with JSON, OAuth 2.0 client
@@ -148,10 +152,21 @@ overview: 'OPOWER is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   OPOWER''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 11 more developer resources.'
-random_paper: 20
+random_paper: 18
 score:
   band: emerging
-  composite: 24.0
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    base: 23.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.11
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -166,8 +181,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 24.0
+    operational_transparency: 14.3
+  previous_composite: 23.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -176,9 +191,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +202,11 @@ score:
 screenshot: https://apis.io/screenshots/opower/opower-2026-08-07T190736.png
 security:
 - kind: authentication
-  name: Opower Authentication
+  name: OPOWER Authentication
   slug: opower-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Opower Domain Security
+  name: OPOWER Domain Security
   slug: opower-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: opower

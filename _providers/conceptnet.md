@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Conceptnet Agentic Access
+  name: ConceptNet Agentic Access
   operation_count: 9
   slug: conceptnet-agentic-access
   summary_line: 9 operations
@@ -195,7 +199,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Conceptnet Finops
+  name: ConceptNet Finops
   primary_unit: ''
   service_category: ''
   slug: conceptnet-finops
@@ -216,7 +220,7 @@ modified: '2026-06-13'
 name: ConceptNet
 nav: Providers
 network: true
-overview: 'ConceptNet publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Concepts API, Edges API, Query API, and 5 more. Tagged areas include Knowledge Graph, Natural Language Processing, Semantic Web, Common Sense, and Multilingual.
+overview: 'ConceptNet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Concepts API, Edges API, Query API, and 5 more. Tagged areas include Knowledge Graph, Natural Language Processing, Semantic Web, Common Sense, and Multilingual.
 
 
   The ConceptNet catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -224,13 +228,13 @@ overview: 'ConceptNet publishes 8 API contracts indexed on the [APIs.io](https:/
 
   ConceptNet''s developer surface includes documentation, getting-started guide, FAQ, support, and 11 more developer resources.'
 plans:
-- name: Conceptnet Plans Pricing
+- name: ConceptNet Plans Pricing
   plan_count: 2
   slug: conceptnet-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Conceptnet Rate Limits
+  name: ConceptNet Rate Limits
   slug: conceptnet-rate-limits
 rules:
 - authorship: generated
@@ -246,7 +250,18 @@ rules:
   slug: conceptnet-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 29.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.04
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.3
@@ -256,13 +271,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 48.4
+    contract_quality: 54.4
     developer_ergonomics: 26.2
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 27.2
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     contracts:
@@ -275,9 +290,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,7 +301,7 @@ score:
 screenshot: https://apis.io/screenshots/conceptnet/conceptnet-2026-06-20T174840.png
 security:
 - kind: domain-security
-  name: Conceptnet Domain Security
+  name: ConceptNet Domain Security
   slug: conceptnet-domain-security
   summary_line: TLSv1.2
 slug: conceptnet

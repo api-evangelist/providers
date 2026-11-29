@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Httpstat Agentic Access
+  name: Httpstat.us Agentic Access
   operation_count: 2
   slug: httpstat-agentic-access
   summary_line: 2 operations
@@ -115,7 +119,7 @@ description: httpstat.us is a super simple service for generating different HTTP
 finops:
 - has_sources: false
   method: generated
-  name: Httpstat Finops
+  name: Httpstat.us Finops
   primary_unit: request
   service_category: API
   slug: httpstat-finops
@@ -126,18 +130,18 @@ modified: '2026-05-19'
 name: Httpstat.us
 nav: Providers
 network: true
-overview: 'Httpstat.us publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Httpstat API and Random API. Tagged areas include HTTP, Status-Codes, Testing, and Developer Tools.
+overview: 'Httpstat.us publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Httpstat API and Random API. Tagged areas include HTTP, Status-Codes, Testing, and Developer Tools.
 
 
   The Httpstat.us catalog on APIs.io includes 1 Spectral governance ruleset.'
 plans:
-- name: Httpstat Plans Pricing
+- name: Httpstat.us Plans Pricing
   plan_count: 3
   slug: httpstat-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Httpstat Rate Limits
+  name: Httpstat.us Rate Limits
   slug: httpstat-rate-limits
 rules:
 - authorship: unmarked
@@ -153,7 +157,18 @@ rules:
   slug: httpstat-rules
 score:
   band: emerging
-  composite: 18.6
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 20.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.67
   coverage:
     artifact_dirs: 12
     catalog_earned: 33.0
@@ -163,13 +178,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 43.5
+    contract_quality: 49.3
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 18.6
+    operational_transparency: 11.9
+  previous_composite: 18.7
   provenance:
     agentic_access: derived
     contracts:
@@ -182,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +207,7 @@ score:
     reason: read_only
 security:
 - kind: domain-security
-  name: Httpstat Domain Security
+  name: Httpstat.us Domain Security
   slug: httpstat-domain-security
   summary_line: TLSv1.2
 slug: httpstat

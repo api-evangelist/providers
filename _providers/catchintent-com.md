@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid · Requires approval
   onboarding: approval
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Catchintent Com Agentic Access
+  name: CatchIntent Agentic Access
   operation_count: 11
   slug: catchintent-com-agentic-access
   summary_line: 11 operations · 2 acting
@@ -59,6 +64,7 @@ apis:
   slug: catchintent-com-discovery-api
 - baseURL: https://engine.catchintent.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health checks.
   name: CatchIntent Health API
   slug: catchintent-com-health-api
@@ -69,10 +75,11 @@ apis:
   slug: catchintent-com-mcp-api
 - baseURL: https://engine.catchintent.com
   baseurl_source: declared
+  conformant_ops: 4
   description: OAuth 2.1 discovery for MCP authentication.
   name: CatchIntent OAuth API
   slug: catchintent-com-oauth-api
-artifact_total: 12
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/catchintent-com/agentic-access/catchintent-com-agentic-access.yml
@@ -202,9 +209,107 @@ common:
   title: ''
   type: Demo
   url: https://catchintent.com/demo/
+- group: commercial
+  href: https://artifacts.apis.io/catchintent-com/terms/catchintent-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catchintent-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/catchintent-com/privacy/catchintent-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catchintent-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/catchintent-com/eligibility/catchintent-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/catchintent-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/catchintent-com/ai-preferences/catchintent-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/catchintent-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/catchintent-com/data-license/catchintent-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/catchintent-com-data-license.yml
 created: '2026-11-04'
 description: CatchIntent finds B2B buyers showing real intent, ranks them, and drafts the opener. You get a daily queue of warm leads, ready to send or push to your CRM. The platform offers AI scoring, multi‑product workspaces, and integrations with major CRMs and outreach tools, targeting outbound sales teams and agencies.
+examples:
+- key_count: 3
+  name: CatchIntent Mcp Tools List
+  slug: catchintent-com-mcp-tools-list
+finops:
+- has_sources: true
+  method: derived
+  name: CatchIntent Finops
+  primary_unit: seat
+  service_category: ''
+  slug: catchintent-com-finops
+  template: false
 image: https://catchintent.com/og/index.png
+json_schemas:
+- name: AgentSkillsIndex
+  property_count: 2
+  slug: catchintent-com-agent-skills-index
+- name: ApiCatalog
+  property_count: 1
+  slug: catchintent-com-api-catalog
+- name: JsonRpcResponse
+  property_count: 4
+  slug: catchintent-com-json-rpc-response
+- name: lead_enrich
+  property_count: 1
+  slug: catchintent-com-lead-enrich-input
+- name: lead_get
+  property_count: 1
+  slug: catchintent-com-lead-get-input
+- name: lead_push_to_crm
+  property_count: 2
+  slug: catchintent-com-lead-push-to-crm-input
+- name: lead_regenerate_sequence
+  property_count: 2
+  slug: catchintent-com-lead-regenerate-sequence-input
+- name: lead_search
+  property_count: 7
+  slug: catchintent-com-lead-search-input
+- name: lead_update_sequence
+  property_count: 2
+  slug: catchintent-com-lead-update-sequence-input
+- name: lead_update_status
+  property_count: 2
+  slug: catchintent-com-lead-update-status-input
+- name: McpServerCard
+  property_count: 6
+  slug: catchintent-com-mcp-server-card
+- name: OAuthAuthorizationServerMetadata
+  property_count: 11
+  slug: catchintent-com-oauth-authorization-server-metadata
+- name: OAuthProtectedResourceMetadata
+  property_count: 3
+  slug: catchintent-com-oauth-protected-resource-metadata
+- name: product_create
+  property_count: 8
+  slug: catchintent-com-product-create-input
+- name: product_delete
+  property_count: 1
+  slug: catchintent-com-product-delete-input
+- name: product_get
+  property_count: 1
+  slug: catchintent-com-product-get-input
+- name: product_list
+  property_count: 0
+  slug: catchintent-com-product-list-input
+- name: product_update
+  property_count: 9
+  slug: catchintent-com-product-update-input
+- name: workspace_icp_options
+  property_count: 1
+  slug: catchintent-com-workspace-icp-options-input
+- name: workspace_usage
+  property_count: 0
+  slug: catchintent-com-workspace-usage-input
 jsonld:
 - class_count: 9
   name: Catchintent Com Context
@@ -215,18 +320,22 @@ modified: '2026-11-04'
 name: CatchIntent
 nav: Providers
 network: true
-overview: 'CatchIntent publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Health API, MCP API, and 2 more. Tagged areas include B2B, Sales, Intent Data, Artificial Intelligence, and Outbound.
+overview: 'CatchIntent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Discovery API, Health API, MCP API, and 2 more. Tagged areas include B2B, Sales, Intent Data, Artificial Intelligence, and Outbound.
 
 
   The CatchIntent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CatchIntent''s developer surface includes signup flow, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 21 more developer resources.'
+  CatchIntent''s developer surface includes signup flow, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 26 more developer resources.'
 plans:
-- name: Catchintent Com Plans Pricing
+- name: CatchIntent Plans Pricing
   plan_count: 1
   slug: catchintent-com-plans-pricing
-random_paper: 1
+random_paper: 3
+rate_limits:
+- limit_count: 7
+  name: CatchIntent Rate Limits
+  slug: catchintent-com-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -241,27 +350,52 @@ rules:
     warn: 3
   slug: catchintent-com-rules
 scopes:
-- name: Catchintent Com Scopes
+- name: CatchIntent Scopes
   scope_count: 9
   slug: catchintent-com-scopes
   summary_line: 9 scopes · authorizationCode
 score:
-  band: developing
-  composite: 41.1
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.77
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 61.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 53.3
+    artifact_dirs: 42
+    catalog_earned: 76.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 52.5
-    developer_ergonomics: 33.8
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 59.2
+    developer_ergonomics: 49.3
+    discoverability: 83.9
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,22 +411,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Catchintent Com Authentication
+  name: CatchIntent Authentication
   slug: catchintent-com-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Catchintent Com Domain Security
+  name: CatchIntent Domain Security
   slug: catchintent-com-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: catchintent-check-health-and-catalog
+  slug: catchintent-com-check-health-and-catalog
+- name: catchintent-connect-mcp
+  slug: catchintent-com-connect-mcp
 slug: catchintent-com
 tags:
 - B2B

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Microsoft Azure Pipelines Agentic Access
+  name: Azure Pipelines Agentic Access
   operation_count: 20
   slug: microsoft-azure-pipelines-agentic-access
   summary_line: 20 operations · 6 acting
@@ -155,6 +159,11 @@ collections:
   name: Azure Pipelines Build REST Artifacts Runs API
   slug: open-microsoft-azure-pipelines-runs-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-pipelines/well-known/microsoft-azure-pipelines-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-pipelines-www-security.txt
 - group: auth
   title: ''
   type: Security
@@ -277,10 +286,6 @@ common:
   title: ''
   type: CodeOfConduct
   url: https://github.com/MicrosoftDocs/.github/blob/main/CODE_OF_CONDUCT.md
-- group: commercial
-  title: ''
-  type: License
-  url: https://github.com/MicrosoftDocs/azure-devops-docs/blob/main/LICENSE
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -380,12 +385,17 @@ common:
   title: ''
   type: Task Reference
   url: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-pipelines/deprecation/microsoft-azure-pipelines-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-pipelines-deprecation-policy.yml
 created: '2024'
 description: Azure Pipelines is a cloud service that you can use to automatically build and test your code project and make it available to other users. It works with just about any language or project type.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Pipelines Finops
+  name: Azure Pipelines Finops
   primary_unit: parallel job
   service_category: ''
   slug: microsoft-azure-pipelines-finops
@@ -433,24 +443,24 @@ modified: '2026-09-16'
 name: Azure Pipelines
 nav: Providers
 network: true
-overview: 'Azure Pipelines publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Build Artifacts API, Build Definitions API, and 8 more. Tagged areas include Automation, Builds, CI/CD, Deployment, and DevOps.
+overview: 'Azure Pipelines publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Artifacts API, Build Artifacts API, Build Definitions API, and 8 more. Tagged areas include Automation, Builds, CI/CD, Deployment, and DevOps.
 
 
   The Azure Pipelines catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Pipelines'' developer surface includes CLI, authentication, getting-started guide, developer portal, pricing, engineering blog, documentation, and 43 more developer resources.'
+  Azure Pipelines'' developer surface includes CLI, authentication, getting-started guide, developer portal, pricing, engineering blog, documentation, and 44 more developer resources.'
 plans:
-- name: Microsoft Azure Pipelines Plans Pricing
+- name: Azure Pipelines Plans Pricing
   plan_count: 7
   slug: microsoft-azure-pipelines-plans-pricing
-- name: Microsoft Azure Pipelines Price Estimates
+- name: Azure Pipelines Price Estimates
   plan_count: 0
   slug: microsoft-azure-pipelines-price-estimates
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Microsoft Azure Pipelines Rate Limits
+  name: Azure Pipelines Rate Limits
   slug: microsoft-azure-pipelines-rate-limits
 rules:
 - authorship: generated
@@ -467,23 +477,40 @@ rules:
   slug: microsoft-azure-pipelines-rules
 score:
   band: strong
-  composite: 65.6
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.98
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 65.5
+    contract_quality: 73.3
     developer_ergonomics: 65.5
-    discoverability: 63.3
-    operational_transparency: 73.7
-  previous_composite: 56.3
+    discoverability: 70.0
+    operational_transparency: 73.8
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -499,20 +526,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-azure-pipelines/microsoft-azure-pipelines-2026-06-20T185430.png
 security:
 - kind: authentication
-  name: Microsoft Azure Pipelines Authentication
+  name: Azure Pipelines Authentication
   slug: microsoft-azure-pipelines-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Microsoft Azure Pipelines Domain Security
+  name: Azure Pipelines Domain Security
   slug: microsoft-azure-pipelines-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: microsoft-azure-pipelines

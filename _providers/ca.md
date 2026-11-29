@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
-    agent_card: false
+    agent_card: flavored
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,16 +37,17 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Enterprise API management platform (formerly CA API Management / Layer 7) that provides API gateways, developer portals, policy enforcement, and identity integration for hybrid and multi-cloud deploym
   name: Broadcom Layer 7 API Management (CA API Gateway)
   slug: broadcom-layer7-api-management
-- description: Continuous testing platform for API, web, mobile, and performance testing. Exposes a REST API for orchestrating tests, reports, and service virtualization.
+- description: Continuous testing platform for API, web, mobile, and performance testing. Exposes a REST API for orchestrating tests, reports, and service virtualization. BlazeMeter was divested by Broadcom and is n
   name: Broadcom BlazeMeter
   slug: broadcom-blazemeter
 - description: Rally (formerly CA Agile Central) is an enterprise agile project and portfolio management platform. Its Web Services API allows programmatic access to workspaces, projects, stories, iterations, defect
@@ -60,6 +64,58 @@ apis:
   slug: broadcom-dx-apm
 artifact_total: 10
 common:
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.broadcom.com/products/cybersecurity/endpoint/management/it-management-suite
+- group: design
+  href: https://artifacts.apis.io/ca/lifecycle/ca-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/ca-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/ca/llms/ca-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ca-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ca/a2a/ca-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/ca-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/ca/well-known/ca-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ca-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ca/hosts/ca-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ca-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ca/vendors/ca-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ca-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ca/packages/ca-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ca-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ca/packages/ca-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ca-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.broadcom.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://community.broadcom.com/register
 - group: commercial
   href: https://artifacts.apis.io/ca/plans/ca-plans-pricing.yml
   title: ''
@@ -154,22 +210,32 @@ common:
   url: https://www.broadcom.com/company/legal/privacy/policy
 - group: other
   title: ''
-  type: Sitemap
-  url: https://www.broadcom.com/company/sitemap
-- group: other
-  title: ''
   type: Subsidiary
   url: https://apis.io/providers/arcot-systems/
 - group: other
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/flowdock/
+- group: other
+  href: https://artifacts.apis.io/ca/privacy/ca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ca-privacy-policy.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 403
+    url: https://techdocs.broadcom.com/mcp
+  - status: 200
+    url: https://www.broadcom.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-23'
 description: CA Technologies (originally Computer Associates) was a major enterprise software vendor focused on infrastructure management, DevOps, security, and mainframe software. It was acquired by Broadcom in November 2018 and its products are now part of Broadcom's Enterprise Software Division, including Layer 7 API Management, AppDynamics (later spun out to Cisco), DX Application Performance Management, Rally / Agile Central, Clarity PPM, BlazeMeter, AutoSys workload automation, and mainframe management suites. The primary developer portal is developer.broadcom.com.
 finops:
 - has_sources: false
   method: generated
-  name: Ca Finops
+  name: CA Technologies (Broadcom) Finops
   primary_unit: request
   service_category: API
   slug: ca-finops
@@ -183,9 +249,9 @@ network: true
 overview: 'CA Technologies (Broadcom) is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Management, Application Performance, DevOps, Enterprise Software, and Infrastructure.
 
 
-  CA Technologies (Broadcom)''s developer surface includes developer portal, documentation, support, and 22 more developer resources.'
+  CA Technologies (Broadcom)''s developer surface includes signup flow, developer portal, documentation, support, and 32 more developer resources.'
 plans:
-- name: Ca Plans Pricing
+- name: CA Technologies (Broadcom) Plans Pricing
   plan_count: 3
   slug: ca-plans-pricing
 press:
@@ -204,39 +270,51 @@ press:
 - date: ''
   title: Governor Newsom signs SB 53, advancing California's world ...
   url: https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Ca Rate Limits
+  name: CA Technologies (Broadcom) Rate Limits
   slug: ca-rate-limits
 score:
-  band: emerging
-  composite: 19.4
+  band: thin
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 25.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.5
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 19
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.6
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 63.4
-    operational_transparency: 21.1
-  previous_composite: 19.4
+    developer_ergonomics: 31.0
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 20.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -244,7 +322,7 @@ score:
 screenshot: https://apis.io/screenshots/ca/ca-2026-06-20T173828.png
 security:
 - kind: domain-security
-  name: Ca Domain Security
+  name: CA Technologies (Broadcom) Domain Security
   slug: ca-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ca

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 121
   human_in_the_loop: 0
-  name: Fhir Agentic Access
+  name: Fast Healthcare Interoperability Resources Agentic Access
   operation_count: 274
   slug: fhir-agentic-access
   summary_line: 274 operations · 121 acting
@@ -446,12 +450,32 @@ common:
   title: ''
   type: Versioning
   url: https://hl7.org/fhir/versions.html
+- group: commercial
+  href: https://artifacts.apis.io/fhir/terms/fhir-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fhir-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fhir/privacy/fhir-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fhir-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/fhir/deprecation/fhir-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fhir-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/fhir/data-license/fhir-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fhir-data-license.yml
 created: '2024-07-11'
 description: FHIR (Fast Healthcare Interoperability Resources) is a platform specification developed by HL7 that defines a set of capabilities for use across the healthcare process, in all jurisdictions, and in many different clinical and administrative contexts. It standardizes how electronic health information is exchanged between systems via REST APIs.
 finops:
 - has_sources: false
   method: generated
-  name: Fhir Finops
+  name: Fast Healthcare Interoperability Resources Finops
   primary_unit: request
   service_category: API
   slug: fhir-finops
@@ -471,21 +495,21 @@ modified: '2026-11-05'
 name: Fast Healthcare Interoperability Resources
 nav: Providers
 network: true
-overview: 'Fast Healthcare Interoperability Resources publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including CareTeam API, Condition API, Coverage API, and 30 more. Tagged areas include Healthcare, Standards, Interoperability, FHIR, and HL7.
+overview: 'Fast Healthcare Interoperability Resources publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including CareTeam API, Condition API, Coverage API, and 30 more. Tagged areas include Healthcare, Standards, Interoperability, FHIR, and HL7.
 
 
   The Fast Healthcare Interoperability Resources catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Fast Healthcare Interoperability Resources'' developer surface includes developer portal, CLI, changelog, authentication, documentation, API reference, getting-started guide, and 33 more developer resources.'
+  Fast Healthcare Interoperability Resources'' developer surface includes developer portal, CLI, changelog, authentication, documentation, API reference, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Fhir Plans Pricing
+- name: Fast Healthcare Interoperability Resources Plans Pricing
   plan_count: 0
   slug: fhir-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Fhir Rate Limits
+  name: Fast Healthcare Interoperability Resources Rate Limits
   slug: fhir-rate-limits
 rules:
 - authorship: generated
@@ -501,29 +525,46 @@ rules:
     warn: 2
   slug: fhir-rules
 scopes:
-- name: Fhir Scopes
+- name: Fast Healthcare Interoperability Resources Scopes
   scope_count: 9
   slug: fhir-scopes
   summary_line: 9 scopes
 score:
   band: developing
-  composite: 49.0
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 12.1
+      score: 35.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.52
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 44
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 29.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 35.6
     contract_quality: 53.2
     developer_ergonomics: 78.0
     discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 20.0
+    operational_transparency: 38.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -539,21 +580,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 40.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 35.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fhir/fhir-2026-06-20T181145.png
 security:
 - kind: authentication
-  name: Fhir Authentication
+  name: Fast Healthcare Interoperability Resources Authentication
   slug: fhir-authentication
   summary_line: oauth2 · 3 schemes
 - kind: domain-security
-  name: Fhir Domain Security
+  name: Fast Healthcare Interoperability Resources Domain Security
   slug: fhir-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

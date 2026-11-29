@@ -1,43 +1,47 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Enterprise
   onboarding: unknown
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
-  - plans
+  - finops
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Core Bloomberg API providing real-time and reference data access for financial applications across trading, risk, analytics, and compliance workflows.
@@ -49,18 +53,52 @@ apis:
 - description: Bloomberg's order and portfolio management system for asset managers supporting the full investment lifecycle from order creation through compliance and settlement.
   name: Bloomberg AIM (Asset and Investment Manager)
   slug: aim-api
-artifact_total: 16
+artifact_total: 17
 common:
-- group: commercial
-  href: https://artifacts.apis.io/bloomberg-financial-solutions/plans/bloomberg-financial-solutions-plans-pricing.yml
+- group: auth
   title: ''
-  type: Plans
-  url: plans/bloomberg-financial-solutions-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/bloomberg-financial-solutions/rate-limits/bloomberg-financial-solutions-rate-limits.yml
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/well-known/bloomberg-financial-solutions-security.txt
   title: ''
-  type: RateLimits
-  url: rate-limits/bloomberg-financial-solutions-rate-limits.yml
+  type: SecurityTxt
+  url: well-known/bloomberg-financial-solutions-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/well-known/bloomberg-financial-solutions-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-financial-solutions-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/well-known/bloomberg-financial-solutions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-financial-solutions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/hosts/bloomberg-financial-solutions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-financial-solutions-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/vendors/bloomberg-financial-solutions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-financial-solutions-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/packages/bloomberg-financial-solutions-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bloomberg-financial-solutions-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/packages/bloomberg-financial-solutions-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-financial-solutions-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/security/bloomberg-financial-solutions-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-financial-solutions-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-financial-solutions/finops/bloomberg-financial-solutions-finops.yml
   title: ''
@@ -91,6 +129,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/bloomberg
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/bloomberg
 - group: commercial
   title: ''
   type: TermsOfService
@@ -103,6 +145,36 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/terms/bloomberg-financial-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-financial-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/eligibility/bloomberg-financial-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-financial-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/ai-preferences/bloomberg-financial-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-financial-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-financial-solutions/data-license/bloomberg-financial-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-financial-solutions-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: BLPAPI is a terminal/B-PIPE session protocol documented publicly only at bloomberg.github.io/blpapi-docs, while developer.bloomberg.com shows only a Log In link and the www.bloomberg.com/professional product pages refuse anonymous fetches; no HTTP contract is published.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 403
+    url: https://www.bloomberg.com/professional/
+  reason: customer-only-docs
+  state: gated
 created: '2024-01-01'
 description: Bloomberg Financial Solutions encompasses the full suite of Bloomberg financial data, analytics, and technology products designed to support front, middle, and back office workflows across asset management, banking, insurance, and corporate treasury. Solutions include market data, risk analytics, portfolio management, trading, compliance, and regulatory reporting capabilities.
 features:
@@ -133,43 +205,55 @@ network: true
 overview: 'Bloomberg Financial Solutions is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Solutions, Market Data, Analytics, Trading, and Risk Management.
 
 
-  Bloomberg Financial Solutions'' developer surface includes developer portal, documentation, support, and 9 more developer resources.'
+  Bloomberg Financial Solutions'' developer surface includes developer portal, documentation, support, and 21 more developer resources.'
 plans:
 - name: Bloomberg Financial Solutions Plans Pricing
-  plan_count: 3
+  plan_count: 0
   slug: bloomberg-financial-solutions-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
-- limit_count: 5
+- limit_count: 0
   name: Bloomberg Financial Solutions Rate Limits
   slug: bloomberg-financial-solutions-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 20.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.27
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 41.0
+    artifact_dirs: 15
+    catalog_earned: 35.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.8
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 17.8
+    developer_ergonomics: 31.0
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 27.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,6 +265,10 @@ security:
   name: Bloomberg Financial Solutions Domain Security
   slug: bloomberg-financial-solutions-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Financial Solutions Vulnerability Disclosure
+  slug: bloomberg-financial-solutions-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-financial-solutions
 tags:
 - Financial Solutions

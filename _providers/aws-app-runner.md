@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: false
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 30
   human_in_the_loop: 0
-  name: Aws App Runner Agentic Access
-  operation_count: 20
+  name: AWS App Runner Agentic Access
+  operation_count: 39
   slug: aws-app-runner-agentic-access
-  summary_line: 20 operations · 15 acting
-api_count: 16
+  summary_line: 39 operations · 30 acting
+api_count: 23
 apis:
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
@@ -163,7 +167,7 @@ apis:
   description: Manage auto scaling configurations
   name: AWS App Runner Autoscaling API
   slug: aws-app-runner-autoscaling-api
-artifact_total: 133
+artifact_total: 170
 collections:
 - collection_type: postman
   name: AWS App Runner Auto Scaling API
@@ -247,6 +251,119 @@ collections:
   name: AWS App Runner API
   slug: open-aws-app-runner
 common:
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/rules/aws-app-runner-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-app-runner-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/rules/aws-app-runner-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-app-runner-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/rules/aws-app-runner-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-app-runner-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/json-ld/aws-app-runner-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-app-runner-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/vocabulary/aws-app-runner-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aws-app-runner-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/data-model/aws-app-runner-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aws-app-runner-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/aws-app-runner/cli/aws-app-runner-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aws-app-runner-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.md
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/lifecycle/aws-app-runner-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/aws-app-runner-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/errors/aws-app-runner-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aws-app-runner-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aws-app-runner/conformance/aws-app-runner-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aws-app-runner-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-app-runner/llms/aws-app-runner-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aws-app-runner-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/aws-app-runner/well-known/aws-app-runner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-app-runner-security.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-app-runner/well-known/aws-app-runner-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aws-app-runner-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aws-app-runner/hosts/aws-app-runner-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aws-app-runner-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aws-app-runner/vendors/aws-app-runner-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aws-app-runner-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aws-app-runner/packages/aws-app-runner-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aws-app-runner-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aws-app-runner/packages/aws-app-runner-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aws-app-runner-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/aws-app-runner/plans/aws-app-runner-plans-pricing.yml
   title: ''
@@ -336,10 +453,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/containers/category/compute/aws-app-runner/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -354,6 +467,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/aws-app-runner-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/aws-app-runner/terms/aws-app-runner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aws-app-runner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aws-app-runner/compliance/aws-app-runner-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aws-app-runner-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aws-app-runner/eligibility/aws-app-runner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aws-app-runner-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aws-app-runner/ai-preferences/aws-app-runner-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aws-app-runner-ai-preferences.yml
 created: '2026-03-26'
 description: AWS App Runner is a fully managed service that makes it easy to build, deploy, and run containerized web applications and APIs at scale. It automatically builds and deploys applications from container images or source code, load balances traffic with encryption, and scales to meet traffic needs without requiring infrastructure management. App Runner integrates with ECR, GitHub, Bitbucket, VPC, IAM, and CloudWatch for complete application delivery.
 examples:
@@ -428,7 +561,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Aws App Runner Finops
+  name: AWS App Runner Finops
   primary_unit: gb-hour
   service_category: ''
   slug: aws-app-runner-finops
@@ -501,6 +634,114 @@ json_schemas:
 - name: VpcDNSTarget
   property_count: 3
   slug: app-runner-vpc-dns-target
+- name: AssociateCustomDomainRequest
+  property_count: 3
+  slug: aws-app-runner-associate-custom-domain-request
+- name: AssociateCustomDomainResponse
+  property_count: 4
+  slug: aws-app-runner-associate-custom-domain-response
+- name: CreateAutoScalingConfigurationRequest
+  property_count: 5
+  slug: aws-app-runner-create-auto-scaling-configuration-request
+- name: CreateAutoScalingConfigurationResponse
+  property_count: 1
+  slug: aws-app-runner-create-auto-scaling-configuration-response
+- name: CreateConnectionRequest
+  property_count: 3
+  slug: aws-app-runner-create-connection-request
+- name: CreateConnectionResponse
+  property_count: 1
+  slug: aws-app-runner-create-connection-response
+- name: CreateObservabilityConfigurationRequest
+  property_count: 3
+  slug: aws-app-runner-create-observability-configuration-request
+- name: CreateObservabilityConfigurationResponse
+  property_count: 1
+  slug: aws-app-runner-create-observability-configuration-response
+- name: CreateServiceRequest
+  property_count: 9
+  slug: aws-app-runner-create-service-request
+- name: CreateServiceResponse
+  property_count: 2
+  slug: aws-app-runner-create-service-response
+- name: CreateVpcConnectorRequest
+  property_count: 4
+  slug: aws-app-runner-create-vpc-connector-request
+- name: CreateVpcConnectorResponse
+  property_count: 1
+  slug: aws-app-runner-create-vpc-connector-response
+- name: DeleteConnectionRequest
+  property_count: 1
+  slug: aws-app-runner-delete-connection-request
+- name: DeleteConnectionResponse
+  property_count: 1
+  slug: aws-app-runner-delete-connection-response
+- name: DeleteServiceResponse
+  property_count: 2
+  slug: aws-app-runner-delete-service-response
+- name: DescribeCustomDomainsRequest
+  property_count: 3
+  slug: aws-app-runner-describe-custom-domains-request
+- name: DescribeCustomDomainsResponse
+  property_count: 5
+  slug: aws-app-runner-describe-custom-domains-response
+- name: DisassociateCustomDomainRequest
+  property_count: 2
+  slug: aws-app-runner-disassociate-custom-domain-request
+- name: DisassociateCustomDomainResponse
+  property_count: 4
+  slug: aws-app-runner-disassociate-custom-domain-response
+- name: ListAutoScalingConfigurationsRequest
+  property_count: 4
+  slug: aws-app-runner-list-auto-scaling-configurations-request
+- name: ListAutoScalingConfigurationsResponse
+  property_count: 2
+  slug: aws-app-runner-list-auto-scaling-configurations-response
+- name: ListConnectionsRequest
+  property_count: 3
+  slug: aws-app-runner-list-connections-request
+- name: ListConnectionsResponse
+  property_count: 2
+  slug: aws-app-runner-list-connections-response
+- name: ListOperationsRequest
+  property_count: 3
+  slug: aws-app-runner-list-operations-request
+- name: ListOperationsResponse
+  property_count: 2
+  slug: aws-app-runner-list-operations-response
+- name: ListServicesForAutoScalingConfigurationRequest
+  property_count: 3
+  slug: aws-app-runner-list-services-for-auto-scaling-configuration-request
+- name: ListServicesForAutoScalingConfigurationResponse
+  property_count: 2
+  slug: aws-app-runner-list-services-for-auto-scaling-configuration-response
+- name: ListServicesRequest
+  property_count: 2
+  slug: aws-app-runner-list-services-request
+- name: ListServicesResponse
+  property_count: 2
+  slug: aws-app-runner-list-services-response
+- name: ListVpcConnectorsRequest
+  property_count: 2
+  slug: aws-app-runner-list-vpc-connectors-request
+- name: ListVpcConnectorsResponse
+  property_count: 2
+  slug: aws-app-runner-list-vpc-connectors-response
+- name: PauseServiceResponse
+  property_count: 2
+  slug: aws-app-runner-pause-service-response
+- name: StartDeploymentRequest
+  property_count: 1
+  slug: aws-app-runner-start-deployment-request
+- name: StartDeploymentResponse
+  property_count: 1
+  slug: aws-app-runner-start-deployment-response
+- name: UpdateDefaultAutoScalingConfigurationRequest
+  property_count: 1
+  slug: aws-app-runner-update-default-auto-scaling-configuration-request
+- name: UpdateServiceRequest
+  property_count: 7
+  slug: aws-app-runner-update-service-request
 json_structures:
 - name: Amazon App Runner Apprunnerresourcearn Structure
   property_count: 0
@@ -576,21 +817,21 @@ modified: '2026-09-16'
 name: AWS App Runner
 nav: Providers
 network: true
-overview: 'AWS App Runner publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS App Runner API, Connections API, Custom Domains API, and 20 more. Tagged areas include Amazon Web Services, CI/CD, Containers, Deployment, and Developer Tools.
+overview: 'AWS App Runner is listed with 23 APIs on the [APIs.io](https://apis.io/) network, including AWS App Runner API, Connections API, Custom Domains API, and 20 more. Tagged areas include Amazon Web Services, CI/CD, Containers, Deployment, and Developer Tools.
 
 
-  The AWS App Runner catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The AWS App Runner catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  AWS App Runner''s developer surface includes authentication, documentation, pricing, FAQ, developer console, support, engineering blog, and 17 more developer resources.'
+  AWS App Runner''s developer surface includes CLI, signup flow, getting-started guide, authentication, documentation, pricing, FAQ, and 44 more developer resources.'
 plans:
-- name: Aws App Runner Plans Pricing
+- name: AWS App Runner Plans Pricing
   plan_count: 4
   slug: aws-app-runner-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Aws App Runner Rate Limits
+  name: AWS App Runner Rate Limits
   slug: aws-app-runner-rate-limits
 rules:
 - authorship: generated
@@ -605,6 +846,18 @@ rules:
     warn: 4
   slug: aws-app-runner-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: AWS App Runner API Rules
+  rule_count: 64
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 2
+  slug: aws-app-runner-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -617,45 +870,63 @@ rules:
     warn: 8
   slug: aws-app-runner-spectral-rules
 score:
-  band: strong
-  composite: 61.6
+  band: exemplar
+  composite: 74.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.7
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 43
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 68.0
-    developer_ergonomics: 53.6
-    discoverability: 71.4
-    operational_transparency: 36.8
+    contract_quality: 78.7
+    developer_ergonomics: 77.4
+    discoverability: 91.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.0
+  previous_composite: 74.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 4.3
-      total: 23
+      marker_coverage: 59.0
+      total: 39
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -663,19 +934,19 @@ score:
 screenshot: https://apis.io/screenshots/aws-app-runner/aws-app-runner-2026-06-20T172739.png
 security:
 - kind: authentication
-  name: Aws App Runner Authentication
+  name: AWS App Runner Authentication
   slug: aws-app-runner-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aws App Runner Domain Security
+  name: AWS App Runner Domain Security
   slug: aws-app-runner-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aws App Runner Vulnerability Disclosure
+  name: AWS App Runner Vulnerability Disclosure
   slug: aws-app-runner-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aws App Runner Trust Center
+  name: AWS App Runner Trust Center
   slug: aws-app-runner-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: aws-app-runner

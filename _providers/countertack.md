@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A customer-only HTTP API host operated by GoSecure (formerly CounterTack) behind the GoSecure Titan platform. The host answers HTTP 401 on every path probed — including /robots.txt and every /.well-kn
@@ -164,22 +168,33 @@ overview: 'CounterTack is listed with 1 API on the [APIs.io](https://apis.io/) n
 
   CounterTack''s developer surface includes engineering blog, support, authentication, and 16 more developer resources.'
 plans:
-- name: Countertack Plans Pricing
+- name: CounterTack Plans Pricing
   plan_count: 0
   slug: countertack-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Countertack Rate Limits
+  name: CounterTack Rate Limits
   slug: countertack-rate-limits
 scopes:
-- name: Countertack Scopes
+- name: CounterTack Scopes
   scope_count: 13
   slug: countertack-scopes
   summary_line: 13 scopes · authorizationCode/clientCredentials/deviceCode/implicit/password
 score:
   band: emerging
-  composite: 16.6
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    base: 15.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.6
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -189,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 16.6
+    operational_transparency: 9.5
+  previous_composite: 17.6
   provenance:
     conformance: first-party
   regulatory:
@@ -204,8 +219,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,15 +229,15 @@ score:
 screenshot: https://apis.io/screenshots/countertack/countertack-2026-09-02T145151.png
 security:
 - kind: authentication
-  name: Countertack Authentication
+  name: CounterTack Authentication
   slug: countertack-authentication
   summary_line: openIdConnect/oauth2/mutualTLS · 2 schemes
 - kind: domain-security
-  name: Countertack Domain Security
+  name: CounterTack Domain Security
   slug: countertack-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Countertack Vulnerability Disclosure
+  name: CounterTack Vulnerability Disclosure
   slug: countertack-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: countertack

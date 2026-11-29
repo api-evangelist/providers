@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,61 +37,71 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chembl Agentic Access
-  operation_count: 30
+  name: ChEMBL Agentic Access
+  operation_count: 13
   slug: chembl-agentic-access
-  summary_line: 30 operations
+  summary_line: 13 operations
 api_count: 1
 apis:
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Activities Resource
   name: ChEMBL Activities API
   slug: chembl-activities-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Assays Resource
   name: ChEMBL Assays API
   slug: chembl-assays-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Drug Resource
   name: ChEMBL Drugs API
   slug: chembl-drugs-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: EFO Resource
   name: ChEMBL EFO disease terms API
   slug: chembl-efo-disease-terms-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 1
   description: HPO Resource
   name: ChEMBL HPO API
   slug: chembl-hpo-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 1
   description: Intact Resource
   name: ChEMBL Intact API
   slug: chembl-intact-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Molecules Resource
   name: ChEMBL Molecules API
   slug: chembl-molecules-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Protein Resource
   name: ChEMBL Proteins API
   slug: chembl-proteins-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Pubchem Bioassay Sids Resource
   name: ChEMBL PubChem Bioassay Sids API
   slug: chembl-pubchem-bioassay-sids-api
@@ -99,16 +112,19 @@ apis:
   slug: chembl-pubchem-biossays-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 1
   description: Pubchem Compound Resource
   name: ChEMBL PubChem Compounds API
   slug: chembl-pubchem-compounds-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Pubchem Substance Resource
   name: ChEMBL PubChem Substances API
   slug: chembl-pubchem-substances-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Targets Resource
   name: ChEMBL Targets API
   slug: chembl-targets-api
@@ -225,6 +241,21 @@ common:
   title: ''
   type: Status
   url: https://www.ebi.ac.uk/chembl/api/data/status/
+- group: commercial
+  href: https://artifacts.apis.io/chembl/terms/chembl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chembl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chembl/eligibility/chembl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chembl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chembl/data-license/chembl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chembl-data-license.yml
 created: '2026-06-13'
 description: ChEMBL is a manually curated database of bioactive molecules with drug-like properties, maintained by the EMBL-EBI. It provides a REST API for accessing bioactive molecules, drug targets, bioactivity data, approved drugs, clinical trial compounds, and cheminformatics utilities to support drug discovery research.
 examples:
@@ -261,18 +292,18 @@ modified: '2026-06-13'
 name: ChEMBL
 nav: Providers
 network: true
-overview: 'ChEMBL publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Assays API, Drugs API, and 10 more. Tagged areas include Drug Discovery, Bioactivity, Molecules, Cheminformatics, and Life Sciences.
+overview: 'ChEMBL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Activities API, Assays API, Drugs API, and 10 more. Tagged areas include Drug Discovery, Bioactivity, Molecules, Cheminformatics, and Life Sciences.
 
 
   The ChEMBL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ChEMBL''s developer surface includes authentication, status page, and 8 more developer resources.'
+  ChEMBL''s developer surface includes authentication, status page, and 11 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -291,23 +322,34 @@ rules:
   slug: chembl-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 12.1
+      score: 7.8
+      weight: 0.15
+    base: 28.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.38
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 42.3
     catalog_earned_first_party: 0.0
     catalog_gap: 72.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 42.9
+    contract_quality: 46.8
     developer_ergonomics: 21.4
-    discoverability: 73.2
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 26.2
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -320,9 +362,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -331,7 +373,7 @@ score:
 screenshot: https://apis.io/screenshots/chembl/chembl-2026-06-20T174255.png
 security:
 - kind: domain-security
-  name: Chembl Domain Security
+  name: ChEMBL Domain Security
   slug: chembl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: chembl

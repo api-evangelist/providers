@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: sennder offers partner-gated integration APIs that allow shippers, carriers, and TMS vendors to connect to the sennOS platform for shipment booking, dispatch, status updates, and real-time visibility.
@@ -146,7 +150,7 @@ description: sennder is Europe's leading digital road freight forwarder, connect
 finops:
 - has_sources: false
   method: generated
-  name: Sennder Finops
+  name: sennder Finops
   primary_unit: ''
   service_category: API
   slug: sennder-finops
@@ -162,17 +166,28 @@ overview: 'sennder is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   sennder''s developer surface includes engineering blog, developer portal, YouTube channel, and 20 more developer resources.'
 plans:
-- name: Sennder Plans Pricing
+- name: sennder Plans Pricing
   plan_count: 1
   slug: sennder-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Sennder Rate Limits
+  name: sennder Rate Limits
   slug: sennder-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 15.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.91
   coverage:
     artifact_dirs: 8
     catalog_earned: 36.0
@@ -182,12 +197,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 64.3
-    operational_transparency: 10.5
+    discoverability: 57.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -196,15 +211,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 16.5
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +229,7 @@ score:
 screenshot: https://apis.io/screenshots/sennder/sennder-2026-06-20T193659.png
 security:
 - kind: domain-security
-  name: Sennder Domain Security
+  name: sennder Domain Security
   slug: sennder-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sennder

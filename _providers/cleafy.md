@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Cleafy fraud detection platform
@@ -96,6 +100,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.iubenda.com/privacy-policy/31282315
+- group: commercial
+  href: https://artifacts.apis.io/cleafy/terms/cleafy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cleafy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cleafy/privacy/cleafy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cleafy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cleafy/compliance/cleafy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cleafy-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/cleafy/data-license/cleafy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cleafy-data-license.yml
 coverage:
   checked: '2026-10-08'
   detail: Documentation pages are client‑side rendered SPAs, providing no machine‑readable spec.
@@ -115,26 +139,37 @@ network: true
 overview: 'Cleafy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Fraud Prevention, Banking, and Artificial Intelligence.
 
 
-  Cleafy''s developer surface includes documentation, engineering blog, support, and 9 more developer resources.'
+  Cleafy''s developer surface includes documentation, engineering blog, support, and 13 more developer resources.'
 random_paper: 4
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 20.4
+      score: 14.1
+      weight: 0.15
+    base: 17.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.39
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -143,7 +178,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 15.2
+  previous_composite: 16.4
   provenance:
     mcp: unknown
   regulatory:
@@ -151,10 +186,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -239,6 +243,16 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/morning-consult-agentic-access.yml
+- group: other
+  href: https://artifacts.apis.io/morning-consult/privacy/morning-consult-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/morning-consult-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/morning-consult/compliance/morning-consult-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/morning-consult-compliance.yml
 created: '2026-08-01'
 description: Morning Consult is a decision intelligence company that fields more than 30,000 online surveys every day across 45+ countries, turning continuous consumer interviewing into brand, reputation, economic and category tracking data. Its flagship product, Morning Consult Intelligence (MCI), exposes that data programmatically through the Morning Consult API — a versioned REST API at api.morningconsult.com/v1 that serves metadata lookup (data sources, countries, categories, entities, questions, scores), on-demand aggregated survey responses and scores with custom audience filtering and calendar-interval aggregation, asynchronous bulk/Data Bridge requests that return Parquet files for Snowflake, BigQuery and Databricks, and an AI resolve endpoint that answers natural-language questions against the syndicated survey corpus.
 image: https://morningconsult.com/hubfs/MorningConsult_FeaturedImage.png
@@ -251,13 +265,13 @@ modified: '2026-10-06'
 name: Morning Consult
 nav: Providers
 network: true
-overview: 'Morning Consult publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Authentication API, Data API, and 1 more. Tagged areas include Company, Market Research, Survey Data, Consumer Intelligence, and Brand Tracking.
+overview: 'Morning Consult publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including AI API, Authentication API, Data API, and 1 more. Tagged areas include Company, Market Research, Survey Data, Consumer Intelligence, and Brand Tracking.
 
 
   The Morning Consult catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Morning Consult''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 28 more developer resources.'
+  Morning Consult''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 30 more developer resources.'
 random_paper: 23
 rate_limits:
 - limit_count: 5
@@ -278,28 +292,45 @@ rules:
   slug: morning-consult-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.16
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 58.9
     catalog_earned_first_party: 12.0
     catalog_gap: 56.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 61.4
+    contract_quality: 68.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.7
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -316,8 +347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

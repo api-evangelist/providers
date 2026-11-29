@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: whylogs is an open-source data logging library that creates approximate statistical profiles of datasets, enabling drift detection, data quality monitoring, and bias analysis for ML pipelines. Support
@@ -123,6 +127,11 @@ common:
   title: ''
   type: CompanyStatus
   url: https://whylabs.ai/
+- group: commercial
+  href: https://artifacts.apis.io/whylabs/data-license/whylabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whylabs-data-license.yml
 created: '2026-05-23'
 description: WhyLabs was an AI observability platform focused on data and model monitoring for both classical ML and LLM workloads. It built and maintained whylogs, an open-source data logging library that produces statistical profiles of tabular and unstructured data, and LangKit, an open-source toolkit for LLM telemetry covering relevance, toxicity, prompt injection signals, and quality metrics. WhyLabs, Inc. has announced it is discontinuing operations and has open-sourced its platform; the whylogs and LangKit projects remain available on GitHub for community use and research.
 features:
@@ -141,7 +150,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Whylabs Finops
+  name: WhyLabs Finops
   primary_unit: ''
   service_category: API
   slug: whylabs-finops
@@ -168,21 +177,21 @@ network: true
 overview: 'WhyLabs is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Observability, ML Monitoring, LLM Monitoring, Open Source, and whylogs.
 
 
-  WhyLabs'' developer surface includes engineering blog and 16 more developer resources.'
+  WhyLabs'' developer surface includes engineering blog and 17 more developer resources.'
 plans:
-- name: Whylabs Plans Pricing
+- name: WhyLabs Plans Pricing
   plan_count: 1
   slug: whylabs-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Whylabs Rate Limits
+  name: WhyLabs Rate Limits
   slug: whylabs-rate-limits
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -201,14 +210,15 @@ score:
     applies: true
     score: 0.0
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/whylabs/whylabs-2026-06-20T201448.png
 security:
 - kind: domain-security
-  name: Whylabs Domain Security
+  name: WhyLabs Domain Security
   slug: whylabs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: whylabs
@@ -227,7 +237,7 @@ tags:
 - LLM Monitoring
 - Open Source
 - whylogs
-- LangKit
+- Lang Kit
 - Discontinued
 use_cases:
 - description: Monitor training and inference datasets for schema drift and quality issues.

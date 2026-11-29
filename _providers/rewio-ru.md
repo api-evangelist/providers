@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Rewio Ru Agentic Access
+  name: rewio-ru Agentic Access
   operation_count: 53
   slug: rewio-ru-agentic-access
   summary_line: 53 operations · 28 acting
@@ -64,6 +68,7 @@ apis:
   slug: rewio-ru-folders-api
 - baseURL: https://api.rewio.ru
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Доступность API. Ключ не нужен: оба метода отвечают и без заголовка `X-API-Key`, поэтому им удобно отделять проблему с сетью от проблемы с ключом.'
   name: rewio-ru Health API
   slug: rewio-ru-health-api
@@ -107,7 +112,7 @@ apis:
   description: 'Вебхуки: уведомления о новых отзывах, новых ответах и завершении сбора. **Быстрый старт:** 1. `POST /v3/webhooks` с `{"target": "https://...", "event_types": ["reviews.new"]}` – создать вебхук. 2. `PO'
   name: rewio-ru Webhooks API
   slug: rewio-ru-webhooks-api
-artifact_total: 25
+artifact_total: 43
 common:
 - group: agent
   href: https://artifacts.apis.io/rewio-ru/agentic-access/rewio-ru-agentic-access.yml
@@ -209,16 +214,42 @@ common:
   title: ''
   type: Support
   url: mailto:info@rewio.ru
+- group: other
+  href: https://artifacts.apis.io/rewio-ru/privacy/rewio-ru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rewio-ru-privacy-policy.yml
 created: '2026-10-31'
 description: Rewio provides a review aggregation service and API for collecting reviews from Yandex Maps, 2GIS, Google and over 35 other platforms. It gathers reviews multiple times per day, offers response publishing, complaint handling, and analytics. Pricing starts from 48 RUB per object per month.
 image: https://rewio.ru/logo.png
 json_schemas:
+- name: AccountSecretResponse
+  property_count: 2
+  slug: rewio-ru-account-secret-response
+- name: AnalyticsResponseV3
+  property_count: 4
+  slug: rewio-ru-analytics-response-v3
+- name: BulkLinksResponseV3
+  property_count: 2
+  slug: rewio-ru-bulk-links-response-v3
 - name: ComplaintV3
   property_count: 11
   slug: rewio-ru-complaint-v3
 - name: FolderWriteV3
   property_count: 10
   slug: rewio-ru-folder-write-v3
+- name: LinkInputV3
+  property_count: 3
+  slug: rewio-ru-link-input-v3
+- name: LinkRemoveResponseV3
+  property_count: 3
+  slug: rewio-ru-link-remove-response-v3
+- name: LinkUpdateV3
+  property_count: 2
+  slug: rewio-ru-link-update-v3
+- name: LinkV3
+  property_count: 11
+  slug: rewio-ru-link-v3
 - name: ObjectRefreshV3
   property_count: 11
   slug: rewio-ru-object-refresh-v3
@@ -228,9 +259,42 @@ json_schemas:
 - name: ReplyStateV3
   property_count: 5
   slug: rewio-ru-reply-state-v3
+- name: ReturnAll[LinkV3]
+  property_count: 1
+  slug: rewio-ru-return-all-link-v3
+- name: ReturnAll[RatingHistoryV3]
+  property_count: 1
+  slug: rewio-ru-return-all-rating-history-v3
+- name: ReturnAll[SourceV3]
+  property_count: 1
+  slug: rewio-ru-return-all-source-v3
+- name: ReturnAll[WebhookV3]
+  property_count: 1
+  slug: rewio-ru-return-all-webhook-v3
 - name: ReviewV3
   property_count: 28
   slug: rewio-ru-review-v3
+- name: SupportAccepted
+  property_count: 1
+  slug: rewio-ru-support-accepted
+- name: SupportMessage
+  property_count: 3
+  slug: rewio-ru-support-message
+- name: TestSubscriptionResponse
+  property_count: 2
+  slug: rewio-ru-test-subscription-response
+- name: TimeseriesResponseV3
+  property_count: 3
+  slug: rewio-ru-timeseries-response-v3
+- name: WebhookCreateV3
+  property_count: 5
+  slug: rewio-ru-webhook-create-v3
+- name: WebhookUpdateV3
+  property_count: 6
+  slug: rewio-ru-webhook-update-v3
+- name: WebhookV3
+  property_count: 11
+  slug: rewio-ru-webhook-v3
 jsonld:
 - class_count: 80
   name: Rewio Ru Context
@@ -241,14 +305,14 @@ modified: '2026-10-31'
 name: rewio-ru
 nav: Providers
 network: true
-overview: 'rewio-ru publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Complaints API, Folders API, and 9 more. Tagged areas include Reviews, Aggregation, Russian, and Maps.
+overview: 'rewio-ru publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Analytics API, Complaints API, Folders API, and 9 more. Tagged areas include Reviews, Aggregation, Russian, and Maps.
 
 
   The rewio-ru catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rewio-ru''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 16 more developer resources.'
-random_paper: 10
+  rewio-ru''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 17 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -263,24 +327,47 @@ rules:
     warn: 1
   slug: rewio-ru-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.47
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 42.1
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 45.8
+    contract_quality: 70.1
+    developer_ergonomics: 61.2
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,22 +383,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/rewio-ru/rewio-ru-2026-11-03T142345.png
 security:
 - kind: authentication
-  name: Rewio Ru Authentication
+  name: rewio-ru Authentication
   slug: rewio-ru-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Rewio Ru Domain Security
+  name: rewio-ru Domain Security
   slug: rewio-ru-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

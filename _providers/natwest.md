@@ -13,8 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Natwest Agentic Access
+  name: NatWest Group Agentic Access
   operation_count: 74
   slug: natwest-agentic-access
   summary_line: 74 operations · 20 acting
@@ -399,6 +402,36 @@ common:
   title: ''
   type: SignUp
   url: https://www.bankofapis.com/register
+- group: commercial
+  href: https://artifacts.apis.io/natwest/terms/natwest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/natwest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/natwest/privacy/natwest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/natwest-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/natwest/deprecation/natwest-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/natwest-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/natwest/eligibility/natwest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/natwest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/natwest/ai-preferences/natwest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/natwest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/natwest/data-license/natwest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/natwest-data-license.yml
 created: '2026-07-20'
 description: NatWest Group is a major UK retail and commercial bank (formerly Royal Bank of Scotland Group) serving personal, business, and corporate customers across the NatWest, Royal Bank of Scotland, Ulster Bank, Coutts, and NatWest International brands. It operates a public developer platform branded the "Bank of APIs" that publishes UK Open Banking (CMA9 / PSD2) APIs - Account and Transaction Information, Payment Initiation, and Confirmation of Funds - conformant to the Open Banking Implementation Entity (OBIE) Read/Write API Standard, alongside premium and commercial APIs. Access is secured with FAPI-grade OAuth2/OIDC, PSD2 strong customer authentication, mutual-TLS client authentication, and dynamic client registration using OBIE/eIDAS certificates, with a full sandbox for onboarding and testing before production.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/natwest.png
@@ -407,14 +440,14 @@ modified: '2026-07-20'
 name: NatWest Group
 nav: Providers
 network: true
-overview: 'NatWest Group publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access API, Accounts API, Balances API, and 18 more. Tagged areas include Banking, Open Banking, Financial Services, Payments, and PSD2.
+overview: 'NatWest Group publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account Access API, Accounts API, Balances API, and 18 more. Tagged areas include Banking, Open Banking, Financial Services, Payments, and PSD2.
 
 
   The NatWest Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NatWest Group''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, engineering blog, support, and 32 more developer resources.'
-random_paper: 6
+  NatWest Group''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, engineering blog, support, and 38 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -429,15 +462,32 @@ rules:
     warn: 4
   slug: natwest-rules
 scopes:
-- name: Natwest Scopes
+- name: NatWest Group Scopes
   scope_count: 5
   slug: natwest-scopes
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 30.2
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.74
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -445,13 +495,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 31.8
-    contract_quality: 44.4
+    contract_quality: 48.3
     developer_ergonomics: 10.1
     discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 30.2
+    operational_transparency: 33.3
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -468,8 +518,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -477,15 +527,15 @@ score:
 screenshot: https://apis.io/screenshots/natwest/natwest-2026-08-07T184715.png
 security:
 - kind: authentication
-  name: Natwest Authentication
+  name: NatWest Group Authentication
   slug: natwest-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 2 schemes
 - kind: domain-security
-  name: Natwest Domain Security
+  name: NatWest Group Domain Security
   slug: natwest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Natwest Vulnerability Disclosure
+  name: NatWest Group Vulnerability Disclosure
   slug: natwest-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 skill_count: 3

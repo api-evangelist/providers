@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 48.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted, remote Model Context Protocol server (Streamable HTTP and legacy SSE) exposing the REST contract as dot-named tools - claix.schemas.*, claix.extract.*, claix.agent.*, claix.convert.json_to_exc
@@ -240,12 +244,37 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://www.claix.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/claix-dev/terms/claix-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/claix-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/claix-dev/privacy/claix-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claix-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/claix-dev/eligibility/claix-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/claix-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/claix-dev/ai-preferences/claix-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/claix-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/claix-dev/data-license/claix-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/claix-dev-data-license.yml
 created: '2026-09-19'
 description: 'Claix is a Madrid-based B2B document intelligence API that converts PDFs, Excel/CSV, Word and text documents and images into strictly typed JSON against customer-defined schemas, keeps extracted documents as queryable context for AI agents (single-document and knowledge-space Q&A with deterministic nulls), and exposes one 20-operation contract three ways: REST (OpenAPI 3.0.3), a hosted MCP server at /mcp, and a native A2A agent at /a2a with a published, conformant agent card. Pay-as-you-go in euros after 100 free calls, with a free BYOK mode; official Python SDK and n8n node.'
 finops:
 - has_sources: true
   method: derived
-  name: Claix Dev Finops
+  name: Claix Finops
   primary_unit: ''
   service_category: ''
   slug: claix-dev-finops
@@ -260,21 +289,21 @@ modified: '2026-09-19'
 name: Claix
 nav: Providers
 network: true
-overview: 'Claix publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documento a JSON API, Espacios de Conocimiento API, Excel a JSON API, and 11 more. Tagged areas include Document Processing, Data Extraction, Document Intelligence, PDF, and Excel.
+overview: 'Claix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Documento a JSON API, Espacios de Conocimiento API, Excel a JSON API, and 11 more. Tagged areas include Document Processing, Data Extraction, Document Intelligence, PDF, and Excel.
 
 
   The Claix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Claix''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, and 22 more developer resources.'
+  Claix''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, and 27 more developer resources.'
 plans:
-- name: Claix Dev Plans Pricing
+- name: Claix Plans Pricing
   plan_count: 2
   slug: claix-dev-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Claix Dev Rate Limits
+  name: Claix Rate Limits
   slug: claix-dev-rate-limits
 rules:
 - authorship: generated
@@ -290,23 +319,40 @@ rules:
     warn: 6
   slug: claix-dev-rules
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.82
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 59.2
-    developer_ergonomics: 41.1
+    contract_quality: 61.3
+    developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -315,7 +361,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 55.0
+  previous_composite: 55.8
   provenance:
     conformance: first-party
     contracts:
@@ -330,21 +376,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/claix-dev/claix-dev-2026-10-11T103026.png
 security:
 - kind: authentication
-  name: Claix Dev Authentication
+  name: Claix Authentication
   slug: claix-dev-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Claix Dev Domain Security
+  name: Claix Domain Security
   slug: claix-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 5

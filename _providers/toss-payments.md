@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -58,36 +62,101 @@ apis:
   baseurl_source: declared
   description: Recurring (automatic) payments via billing keys.
   name: Toss Payments Billing API
+  phrasing_intents:
+  - id: issueBillingKey
+    intent: Issue a billing key from an authKey
+    question: How do I get a billing key for a customer after they authorize recurring payments?
+  - id: issueBillingKeyFromCard
+    intent: Issue a billing key from card credentials
+    question: Can I issue a billing key directly from a card number without an authorization window?
+  - id: payWithBillingKey
+    intent: Charge a billing key
+    question: How do I charge a customer's billing key for a recurring payment?
+  phrasing_ops: 3
   slug: toss-payments-billing-api
 - baseURL: https://api.tosspayments.com
   baseurl_source: declared
   description: Korean cash receipt (현금영수증) issuance and cancellation.
   name: Toss Payments Cash Receipts API
+  phrasing_intents:
+  - id: issueCashReceipt
+    intent: Issue a Korean cash receipt
+    question: How do I issue a cash receipt for a customer's order?
+  - id: listCashReceipts
+    intent: List issued cash receipts
+    question: Which cash receipts were issued on a given date?
+  - id: cancelCashReceipt
+    intent: Cancel a cash receipt
+    question: How do I cancel a cash receipt I issued?
+  phrasing_ops: 3
   slug: toss-payments-cash-receipts-api
 - baseURL: https://api.tosspayments.com
   baseurl_source: declared
   description: Confirm, retrieve, and cancel payments.
   name: Toss Payments API
+  phrasing_intents:
+  - id: confirmPayment
+    intent: Confirm a payment from the checkout window
+    question: How do I finalize a payment the customer completed in the Toss Payments checkout?
+  - id: keyInPayment
+    intent: Charge a card manually without the checkout
+    question: Can I take a card payment directly from the card number instead of the checkout window?
+  - id: getPayment
+    intent: Get a payment by its paymentKey
+    question: How do I look up a payment when I only have its paymentKey?
+  - id: getPaymentByOrderId
+    intent: Get a payment by merchant order ID
+    question: Can I find a payment using the order ID I assigned?
+  - id: cancelPayment
+    intent: Cancel a payment
+    question: How do I cancel a payment that hasn't been captured yet?
+  phrasing_ops: 5
   slug: toss-payments-payments-api
 - baseURL: https://api.tosspayments.com
   baseurl_source: declared
   description: Marketplace balance and seller payouts (v2).
   name: Toss Payments Payouts API
+  phrasing_intents:
+  - id: getPayoutBalance
+    intent: Check funds available for payouts
+    question: How much money is available to pay out to sellers?
+  - id: requestPayouts
+    intent: Pay out funds to sellers
+    question: How do I pay out money to my sellers in a batch?
+  phrasing_ops: 2
   slug: toss-payments-payouts-api
 - baseURL: https://api.tosspayments.com
   baseurl_source: declared
   description: Settlement queries and manual settlement requests.
   name: Toss Payments Settlements API
+  phrasing_intents:
+  - id: listSettlements
+    intent: Query settlement records
+    question: Which payments were settled between two dates?
+  - id: requestSettlement
+    intent: Request a manual settlement
+    question: How do I force settle a payment early?
+  phrasing_ops: 2
   slug: toss-payments-settlements-api
 - baseURL: https://api.tosspayments.com
   baseurl_source: declared
   description: Transaction ledger queries.
   name: Toss Payments Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: Query transaction history over a date range
+    question: How do I pull all transactions from my store between two dates?
+  phrasing_ops: 1
   slug: toss-payments-transactions-api
 - baseURL: https://api.tosspayments.com
   baseurl_source: declared
   description: Per-order virtual bank account issuance.
   name: Toss Payments Virtual Accounts API
+  phrasing_intents:
+  - id: createVirtualAccount
+    intent: Issue a per-order virtual bank account
+    question: How do I issue a virtual bank account for a customer's order?
+  phrasing_ops: 1
   slug: toss-payments-virtual-accounts-api
 artifact_total: 23
 collections:
@@ -116,6 +185,11 @@ collections:
   name: Toss Payments Core API
   slug: open-toss-payments
 common:
+- group: other
+  href: https://artifacts.apis.io/toss-payments/capabilities/toss-payments-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/toss-payments-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/toss-payments/agentic-access/toss-payments-agentic-access.yml
   title: ''
@@ -178,18 +252,18 @@ modified: '2026-09-16'
 name: Toss Payments
 nav: Providers
 network: true
-overview: 'Toss Payments publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Cash Receipts API, and 6 more. Tagged areas include Payments, Payment Gateway, South Korea, Cards, and Easy Pay.
+overview: 'Toss Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Billing API, Cash Receipts API, and 6 more. Tagged areas include Payments, Payment Gateway, South Korea, Cards, and Easy Pay.
 
 
   The Toss Payments catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Toss Payments'' developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Toss Payments'' developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Toss Payments Plans Pricing
   plan_count: 3
   slug: toss-payments-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Toss Payments Rate Limits
@@ -209,9 +283,26 @@ rules:
   slug: toss-payments-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.63
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -219,12 +310,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.0
+    contract_quality: 55.5
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
+    discoverability: 73.2
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -232,7 +323,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 28.0
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +336,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

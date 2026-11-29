@@ -18,26 +18,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -131,6 +135,26 @@ common:
   title: ''
   type: FinOps
   url: finops/bandsintown-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/bandsintown/terms/bandsintown-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bandsintown-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bandsintown/privacy/bandsintown-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bandsintown-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bandsintown/eligibility/bandsintown-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bandsintown-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bandsintown/data-license/bandsintown-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bandsintown-data-license.yml
 created: '2026-05-28'
 description: Bandsintown is a concert discovery platform that connects fans with live music events through a REST API for accessing artist event listings, venue information, and fan notification management. The platform serves as the largest database of upcoming concert listings and concert tickets, enabling artists, developers, and partners to display tour dates, retrieve artist metadata, filter events by date range, and drive fan engagement through RSVP and notification tracking. API access requires an app_id parameter obtained through the Bandsintown for Artists account settings or via a partnership request for broader integration use cases.
 examples:
@@ -172,18 +196,18 @@ modified: '2026-06-13'
 name: Bandsintown
 nav: Providers
 network: true
-overview: 'Bandsintown publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: artist events API and artist information API. Tagged areas include Concerts, Live Music, Event, Artists, and Venues.
+overview: 'Bandsintown publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: artist events API and artist information API. Tagged areas include Concerts, Live Music, Event, Artists, and Venues.
 
 
   The Bandsintown catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bandsintown''s developer surface includes documentation, getting-started guide, engineering blog, and 12 more developer resources.'
+  Bandsintown''s developer surface includes documentation, getting-started guide, engineering blog, and 16 more developer resources.'
 plans:
 - name: Bandsintown Plans Pricing
   plan_count: 2
   slug: bandsintown-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Bandsintown Rate Limits
@@ -201,10 +225,21 @@ rules:
     warn: 4
   slug: bandsintown-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 39.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.77
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 55.3
     catalog_earned_first_party: 0.0
     catalog_gap: 59.8
@@ -212,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 44.8
+    contract_quality: 50.1
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 37.8
+    operational_transparency: 23.8
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

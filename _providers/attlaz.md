@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.attlaz.com
@@ -160,6 +164,21 @@ common:
   title: ''
   type: SignUp
   url: https://app.attlaz.com/signin
+- group: commercial
+  href: https://artifacts.apis.io/attlaz/terms/attlaz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/attlaz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/attlaz/eligibility/attlaz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/attlaz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/attlaz/data-license/attlaz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/attlaz-data-license.yml
 created: '2026-10-19'
 description: Attlaz provides a unified platform that streamlines data integration, automation, and visualization across various business workflows. Their solution connects ecommerce, finance, IT, marketing, and sales applications, offering real-time monitoring, error management, advanced workflow automation, and data quality tools. Attlaz aims to simplify complex integrations, enabling organizations to centralize and manage their data and processes efficiently.
 layout: provider
@@ -173,8 +192,8 @@ overview: 'Attlaz is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Attlaz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Attlaz''s developer surface includes CLI, authentication, support, documentation, getting-started guide, API reference, changelog, and 17 more developer resources.'
-random_paper: 8
+  Attlaz''s developer surface includes CLI, authentication, support, documentation, getting-started guide, API reference, changelog, and 20 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Attlaz Rate Limits
@@ -194,23 +213,34 @@ rules:
   slug: attlaz-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 36.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.35
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 48.8
     catalog_earned_first_party: 8.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 11.9
-    developer_ergonomics: 48.8
+    contract_quality: 13.5
+    developer_ergonomics: 71.4
     discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 35.8
+    operational_transparency: 33.3
+  previous_composite: 36.4
   provenance:
     conformance: derived
     contracts:
@@ -224,13 +254,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/attlaz/attlaz-2026-11-03T121301.png
 security:
 - kind: authentication

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API that enables Cube to deliver data over HTTP to GraphQL-enabled data applications. Exposes measures, dimensions, segments, and filters defined in the Cube semantic layer for use in front-en
@@ -93,6 +97,11 @@ common:
   title: ''
   type: Blog
   url: https://cube.dev/blog
+- group: other
+  href: https://artifacts.apis.io/cube/compliance/cube-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cube-compliance.yml
 created: 2026-06-14
 description: Semantic layer and headless BI platform with a GraphQL API for querying measures, dimensions, and segments across any SQL database or data warehouse.
 graphqls:
@@ -101,20 +110,31 @@ graphqls:
   slug: cube-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cube.png
 layout: provider
-modified: 2026-06-14
+modified: '2026-06-14'
 name: Cube
 nav: Providers
 network: true
 overview: 'Cube is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GraphQL, Semantic Layer, Business Intelligence, Embedded Analytics, and Data Warehouse.
 
 
-  Cube''s developer surface includes documentation, pricing, engineering blog, and 8 more developer resources.'
-random_paper: 7
+  Cube''s developer surface includes documentation, pricing, engineering blog, and 9 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 23.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.47
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -122,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 34.0
+    contract_quality: 39.0
     developer_ergonomics: 11.9
     discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 21.0
+    operational_transparency: 4.8
+  previous_composite: 21.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

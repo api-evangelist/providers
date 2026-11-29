@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Opsmill Agentic Access
+  name: OpsMill Agentic Access
   operation_count: 34
   slug: opsmill-agentic-access
   summary_line: 34 operations · 10 acting
@@ -318,12 +322,17 @@ common:
   title: ''
   type: Overlay
   url: overlays/opsmill-infrahub-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/opsmill/privacy/opsmill-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opsmill-privacy-policy.yml
 created: '2026-07-17'
 description: OpsMill is the company behind Infrahub, an open-source, graph-based infrastructure data management platform that unifies a source of truth for network, data center, and cloud automation. Infrahub combines a flexible, extensible schema, native version control with branching and merging, and unified Git + graph-database storage, then exposes that data through a GraphQL API, a REST API, a Python SDK, the infrahubctl CLI, a web UI, and a Model Context Protocol (MCP) server so both automation pipelines and AI agents can query, propose, and review infrastructure changes with peer review and CI workflows built in.
 finops:
 - has_sources: true
   method: derived
-  name: Opsmill Finops
+  name: OpsMill Finops
   primary_unit: licence based on compute cores
   service_category: ''
   slug: opsmill-finops
@@ -338,21 +347,21 @@ modified: '2026-10-06'
 name: OpsMill
 nav: Providers
 network: true
-overview: 'OpsMill publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifact API, Auth API, Config API, and 13 more. Tagged areas include Company, Infrastructure Saas, Network Automation, Source of Truth, and Data Management.
+overview: 'OpsMill publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Artifact API, Auth API, Config API, and 13 more. Tagged areas include Company, Infrastructure Saas, Network Automation, Source of Truth, and Data Management.
 
 
   The OpsMill catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpsMill''s developer surface includes authentication, documentation, API reference, getting-started guide, sandbox, engineering blog, support, and 24 more developer resources.'
+  OpsMill''s developer surface includes authentication, documentation, API reference, getting-started guide, sandbox, engineering blog, support, and 25 more developer resources.'
 plans:
-- name: Opsmill Plans Pricing
+- name: OpsMill Plans Pricing
   plan_count: 2
   slug: opsmill-plans-pricing
-- name: Opsmill Price Estimates
+- name: OpsMill Price Estimates
   plan_count: 0
   slug: opsmill-price-estimates
-random_paper: 0
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -367,24 +376,41 @@ rules:
     warn: 7
   slug: opsmill-rules
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.02
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 45.4
+    contract_quality: 51.6
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 53.1
+    operational_transparency: 19.0
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -410,11 +436,11 @@ score:
 screenshot: https://apis.io/screenshots/opsmill/opsmill-2026-08-07T190749.png
 security:
 - kind: authentication
-  name: Opsmill Authentication
+  name: OpsMill Authentication
   slug: opsmill-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Opsmill Domain Security
+  name: OpsMill Domain Security
   slug: opsmill-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: opsmill

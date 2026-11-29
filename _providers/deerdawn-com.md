@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Deerdawn Com Agentic Access
+  name: DeerDawn Agentic Access
   operation_count: 15
   slug: deerdawn-com-agentic-access
   summary_line: 15 operations · 7 acting
@@ -72,7 +76,7 @@ apis:
   description: The System API from DeerDawn — 2 operation(s) for system.
   name: DeerDawn System API
   slug: deerdawn-com-system-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/deerdawn-com/agentic-access/deerdawn-com-agentic-access.yml
@@ -211,6 +215,14 @@ common:
   url: https://deerdawn.com/
 created: '2026-11-05'
 description: DeerDawn provides AI session memory, allowing AI tools to retain context across sessions. It captures project tasks, decisions, and open questions so that models like Claude, ChatGPT, Cursor, and Codex start with full awareness, preventing cold starts. The platform integrates with MCP-compatible AI tools, offering briefings that keep AI aligned with ongoing work.
+finops:
+- has_sources: true
+  method: derived
+  name: DeerDawn Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: deerdawn-com-finops
+  template: false
 image: https://deerdawn.com/og-image.png
 json_schemas:
 - name: ActiveBriefResponse
@@ -236,7 +248,7 @@ modified: '2026-11-05'
 name: DeerDawn
 nav: Providers
 network: true
-overview: 'DeerDawn publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Keys API, Session Memory API, and 1 more. Tagged areas include Artificial Intelligence, Session Memory, MCP, Productivity, and Platform.
+overview: 'DeerDawn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Auth API, Keys API, Session Memory API, and 1 more. Tagged areas include Artificial Intelligence, Session Memory, MCP, Productivity, and Platform.
 
 
   The DeerDawn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -244,10 +256,10 @@ overview: 'DeerDawn publishes 4 API contracts indexed on the [APIs.io](https://a
 
   DeerDawn''s developer surface includes CLI, authentication, signup flow, pricing, documentation, engineering blog, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Deerdawn Com Plans Pricing
+- name: DeerDawn Plans Pricing
   plan_count: 3
   slug: deerdawn-com-plans-pricing
-random_paper: 6
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -263,21 +275,40 @@ rules:
   slug: deerdawn-com-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.1
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.8
+    artifact_dirs: 29
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 52.9
+    contract_quality: 57.6
     developer_ergonomics: 42.9
-    discoverability: 65.0
-    operational_transparency: 10.5
+    discoverability: 85.0
+    operational_transparency: 9.5
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -299,27 +330,27 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Deerdawn Com Authentication
+  name: DeerDawn Authentication
   slug: deerdawn-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Deerdawn Com Domain Security
+  name: DeerDawn Domain Security
   slug: deerdawn-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Deerdawn Com Vulnerability Disclosure
+  name: DeerDawn Vulnerability Disclosure
   slug: deerdawn-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Deerdawn Com Trust Center
+  name: DeerDawn Trust Center
   slug: deerdawn-com-trust-center
   summary_line: SOC 2, GDPR
 slug: deerdawn-com

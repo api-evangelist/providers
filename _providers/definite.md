@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Definite REST API for programmatic access to the Definite data platform: stream JSON ingestion into DuckLake, signed-URL file uploads to Definite Drive, webhook-triggered Python pipelines, push-ba'
@@ -204,6 +208,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/definite/terms/definite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/definite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/definite/privacy/definite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/definite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/definite/compliance/definite-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/definite-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/definite/eligibility/definite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/definite-eligibility.yml
 created: '2026-07-17'
 description: Definite is an all-in-one, AI-native data platform that consolidates data integration, warehouse storage, a semantic layer, BI dashboards, and AI agents into a single product. It ships 500+ managed data connectors, a DuckDB / DuckLake lakehouse, a Cube-based semantic layer, and Fi, a natural-language AI data analyst that builds complete data apps rather than just dashboards. Definite speaks the Model Context Protocol natively, exposing 40+ tools across six categories so Claude, Cursor, or any agent can query data, manage syncs, update semantic models, and build dashboards directly. The whole stack is self-hostable into a customer's own cloud account (BYOC) or on-prem, including the AI analyst, so data never leaves the environment. Its REST API supports stream ingestion into DuckLake, signed-URL file uploads, webhook-triggered Python pipelines, and embedding of Docs and data apps in external web apps.
 finops:
@@ -230,7 +254,7 @@ overview: 'Definite is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Definite catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Definite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
+  Definite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Definite Plans Pricing
   plan_count: 4
@@ -238,7 +262,7 @@ plans:
 - name: Definite Price Estimates
   plan_count: 0
   slug: definite-price-estimates
-random_paper: 0
+random_paper: 8
 scopes:
 - name: Definite Scopes
   scope_count: 1
@@ -246,9 +270,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 60.7
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 57.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -256,13 +291,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 60.7
+    operational_transparency: 23.8
+  previous_composite: 59.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -280,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

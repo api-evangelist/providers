@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -62,31 +66,121 @@ apis:
   baseurl_source: declared
   description: The Forms API from Tally — 3 operation(s) for forms.
   name: Tally Forms API
+  phrasing_intents:
+  - id: listForms
+    intent: List forms
+    question: Which forms exist in my workspace?
+  - id: createForm
+    intent: Create a form
+    question: How do I create a new form?
+  - id: getForm
+    intent: Fetch a form
+    question: How do I view the settings and blocks of one form?
+  - id: updateForm
+    intent: Update a form's settings or blocks
+    question: How do I change the settings of an existing form?
+  - id: deleteForm
+    intent: Delete a form
+    question: How do I delete a form?
+  - id: listFormQuestions
+    intent: List questions in a form
+    question: What questions are in a given form?
+  phrasing_ops: 6
   slug: tally-forms-api
 - baseURL: https://api.tally.so
   baseurl_source: declared
   description: The Organization API from Tally — 4 operation(s) for organization.
   name: Tally Organization API
+  phrasing_intents:
+  - id: listOrganizationUsers
+    intent: List organization users
+    question: Who are the members of my organization?
+  - id: removeOrganizationUser
+    intent: Remove an organization user
+    question: How do I remove someone from my organization?
+  - id: listInvites
+    intent: List organization invites
+    question: Which invites have been sent to our organization?
+  - id: createInvite
+    intent: Send an organization invite
+    question: How do I invite someone to join my organization?
+  - id: cancelInvite
+    intent: Cancel an organization invite
+    question: How do I withdraw an invite I sent?
+  phrasing_ops: 5
   slug: tally-organization-api
 - baseURL: https://api.tally.so
   baseurl_source: declared
   description: The Submissions API from Tally — 2 operation(s) for submissions.
   name: Tally Submissions API
+  phrasing_intents:
+  - id: listSubmissions
+    intent: List a form's submissions
+    question: What answers have been submitted to my form?
+  - id: getSubmission
+    intent: Fetch one form submission
+    question: Can I see a single submission to my form?
+  - id: deleteSubmission
+    intent: Delete a form submission
+    question: Can I delete a single submission from my form?
+  phrasing_ops: 3
   slug: tally-submissions-api
 - baseURL: https://api.tally.so
   baseurl_source: declared
   description: The Users API from Tally — 1 operation(s) for users.
   name: Tally Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Which user is my API key authenticated as?
+  phrasing_ops: 1
   slug: tally-users-api
 - baseURL: https://api.tally.so
   baseurl_source: declared
   description: The Webhooks API from Tally — 4 operation(s) for webhooks.
   name: Tally Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are set up on my workspace?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send form submission data to my own server?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: listWebhookEvents
+    intent: List events sent to a webhook
+    question: Which events has a webhook already sent?
+  - id: retryWebhookEvent
+    intent: Retry a webhook event
+    question: A webhook event failed to deliver, can I send it again?
+  phrasing_ops: 6
   slug: tally-webhooks-api
 - baseURL: https://api.tally.so
   baseurl_source: declared
   description: The Workspaces API from Tally — 2 operation(s) for workspaces.
   name: Tally Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces
+    question: Which workspaces do I have access to?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace?
+  - id: getWorkspace
+    intent: Fetch a workspace
+    question: What are the details of one workspace?
+  - id: updateWorkspace
+    intent: Update a workspace
+    question: How do I rename or change a workspace?
+  - id: deleteWorkspace
+    intent: Delete a workspace
+    question: How do I delete a workspace?
+  phrasing_ops: 5
   slug: tally-workspaces-api
 artifact_total: 23
 collections:
@@ -199,7 +293,7 @@ modified: '2026-10-06'
 name: Tally
 nav: Providers
 network: true
-overview: 'Tally publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Forms API, Organization API, Submissions API, and 5 more. Tagged areas include Forms, Surveys, No-Code, Free, and Notion-style.
+overview: 'Tally publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Forms API, Organization API, Submissions API, and 5 more. Tagged areas include Forms, Surveys, No-Code, Free, and Notion-style.
 
 
   The Tally catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -210,7 +304,7 @@ plans:
 - name: Tally Plans Pricing
   plan_count: 3
   slug: tally-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Tally Rate Limits
@@ -230,9 +324,26 @@ rules:
   slug: tally-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.23
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
@@ -240,13 +351,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 49.9
     developer_ergonomics: 21.4
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 31.6
+    operational_transparency: 16.7
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     contracts:
@@ -260,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

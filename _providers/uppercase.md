@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-driven shopping surface on the uppercase storefront implementing the Universal Commerce Protocol over MCP: discover via /.well-known/ucp, then search_catalog, create_cart, create_checkout, updat'
@@ -109,6 +113,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/uppercase-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/uppercase/terms/uppercase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uppercase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uppercase/privacy/uppercase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uppercase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uppercase/eligibility/uppercase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uppercase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uppercase/ai-preferences/uppercase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uppercase-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uppercase/data-license/uppercase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uppercase-data-license.yml
 created: '2026-07-17'
 description: 'Uppercase is an Accel-backed, design-first and environmentally sensitive Indian travel-gear brand selling backpacks, trolley bags, duffles, messenger and sling bags direct-to-consumer at uppercase.co.in. The Shopify-powered storefront is notably agent-ready: it publishes /llms.txt and /agents.md agent instructions, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live MCP shopping endpoint at /api/ucp/mcp (catalog search, cart, checkout with buyer-approved payment), OIDC/OAuth 2.0 customer authentication, and unauthenticated product/collection JSON for read-only agents.'
 image: https://uppercase.co.in/cdn/shop/files/uc_web_logo.svg
@@ -124,8 +153,8 @@ network: true
 overview: 'Uppercase is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Travel, Luggage, and Backpacks.
 
 
-  Uppercase''s developer surface includes engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 8
+  Uppercase''s developer surface includes engineering blog, support, authentication, and 16 more developer resources.'
+random_paper: 6
 scopes:
 - name: Uppercase Scopes
   scope_count: 4
@@ -133,9 +162,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.9
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.0
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -143,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 21.9
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -158,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

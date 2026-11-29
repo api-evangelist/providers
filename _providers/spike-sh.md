@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 3
-  name: Spike Sh Agentic Access
+  name: Spike.sh Agentic Access
   operation_count: 85
   slug: spike-sh-agentic-access
   summary_line: 85 operations · 36 acting · 3 human-in-the-loop
@@ -263,24 +267,24 @@ created: '2026-06-13'
 description: Spike.sh is an incident management and on-call platform that helps engineering teams detect, respond to, and resolve incidents faster. It provides a REST API for managing escalation policies, on-call schedules, incidents, services, integrations, and alerting rules. The platform offers phone, SMS, WhatsApp, Telegram, Slack, and Microsoft Teams notifications, along with status pages, war rooms, and 80+ integrations with tools like Prometheus, Datadog, AWS, and Sentry.
 examples:
 - key_count: 3
-  name: Spike Sh Create Escalation Policy Example
+  name: Spike.sh Create Escalation Policy Example
   slug: spike-sh-create-escalation-policy-example
 - key_count: 6
-  name: Spike Sh Create Incident Example
+  name: Spike.sh Create Incident Example
   slug: spike-sh-create-incident-example
 - key_count: 5
-  name: Spike Sh Create On Call Schedule Example
+  name: Spike.sh Create On Call Schedule Example
   slug: spike-sh-create-on-call-schedule-example
 - key_count: 7
-  name: Spike Sh Create Status Page Incident Example
+  name: Spike.sh Create Status Page Incident Example
   slug: spike-sh-create-status-page-incident-example
 - key_count: 12
-  name: Spike Sh Incident Response Example
+  name: Spike.sh Incident Response Example
   slug: spike-sh-incident-response-example
 finops:
 - has_sources: false
   method: generated
-  name: Spike Sh Finops
+  name: Spike.sh Finops
   primary_unit: ''
   service_category: ''
   slug: spike-sh-finops
@@ -310,7 +314,7 @@ modified: '2026-07-20'
 name: Spike.sh
 nav: Providers
 network: true
-overview: 'Spike.sh publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Rules API, Components API, Escalations API, and 14 more. Tagged areas include Incident Management, On-Call, Alerting, Escalation Policies, and Status Pages.
+overview: 'Spike.sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Alert Rules API, Components API, Escalations API, and 14 more. Tagged areas include Incident Management, On-Call, Alerting, Escalation Policies, and Status Pages.
 
 
   The Spike.sh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -318,13 +322,13 @@ overview: 'Spike.sh publishes 17 API contracts indexed on the [APIs.io](https://
 
   Spike.sh''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Spike Sh Plans Pricing
+- name: Spike.sh Plans Pricing
   plan_count: 3
   slug: spike-sh-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Spike Sh Rate Limits
+  name: Spike.sh Rate Limits
   slug: spike-sh-rate-limits
 rules:
 - authorship: generated
@@ -340,7 +344,24 @@ rules:
   slug: spike-sh-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.24
   coverage:
     artifact_dirs: 22
     catalog_earned: 54.3
@@ -350,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 57.7
+    contract_quality: 62.8
     developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 33.1
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
@@ -370,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -380,11 +401,11 @@ score:
 screenshot: https://apis.io/screenshots/spike-sh/spike-sh-2026-06-20T194313.png
 security:
 - kind: authentication
-  name: Spike Sh Authentication
+  name: Spike.sh Authentication
   slug: spike-sh-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spike Sh Domain Security
+  name: Spike.sh Domain Security
   slug: spike-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: spike-sh

@@ -1,0 +1,155 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/bikely/llms/bikely-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bikely-llms.txt
+- group: other
+  href: https://artifacts.apis.io/bikely/hosts/bikely-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bikely-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bikely/vendors/bikely-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bikely-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bikely/security/bikely-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/bikely-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://bikely.com/
+coverage:
+  checked: '2026-11-16'
+  detail: No public API documentation or machine‑readable spec was found; the /developers page returns 404.
+  evidence:
+  - status: 200
+    url: https://www.bikely.com/developers
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-16'
+description: Bikely develops, deploys and operates smart, battery‑powered bicycle parking infrastructure for municipalities, transit hubs and workplaces. Their lifted‑into‑place, secure bike parking solutions are used by over 40 municipalities across five countries, supporting more than 320,000 parking spots with zero thefts. Bikely offers a scalable, app‑enabled service that tracks rentals, unique users and provides real‑time data to city planners.
+image: https://www.bikely.com/__l5e/assets-v1/5ab00085-adf9-4f6c-a300-08a72a20f3e7/og-bikely-locations.jpg
+layout: provider
+modified: '2026-11-16'
+name: Bikely
+nav: Providers
+network: true
+overview: Bikely is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Bike Parking, Smart Infrastructure, Municipalities, Transit Hubs, and Workplaces.
+random_paper: 16
+score:
+  band: minimal
+  composite: 3.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.28
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 3.3
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Bikely Domain Security
+  slug: bikely-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: bikely
+tags:
+- Bike Parking
+- Smart Infrastructure
+- Municipalities
+- Transit Hubs
+- Workplaces
+- E‑Bike Charging
+- Urban Mobility
+website: https://bikely.com/
+---

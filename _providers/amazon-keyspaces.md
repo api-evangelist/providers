@@ -7,11 +7,12 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 11
   human_in_the_loop: 0
   name: Amazon Keyspaces Agentic Access
-  operation_count: 10
+  operation_count: 19
   slug: amazon-keyspaces-agentic-access
-  summary_line: 10 operations · 6 acting
-api_count: 1
+  summary_line: 19 operations · 11 acting
+api_count: 4
 apis:
 - baseURL: https://cassandra.amazonaws.com
   baseurl_source: declared
@@ -86,7 +91,7 @@ arazzos:
 - description: Add columns to an existing table and wait for it to return to ACTIVE.
   name: Amazon Keyspaces Update Table Schema
   slug: amazon-keyspaces-update-table-schema-workflow
-artifact_total: 41
+artifact_total: 55
 collections:
 - collection_type: postman
   name: Amazon Keyspaces API
@@ -101,6 +106,113 @@ collections:
   name: Amazon Keyspaces API
   slug: open-amazon-keyspaces
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/rules/amazon-keyspaces-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-keyspaces-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/rules/amazon-keyspaces-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-keyspaces-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/rules/amazon-keyspaces-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-keyspaces-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/vocabulary/amazon-keyspaces-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-keyspaces-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/data-model/amazon-keyspaces-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-keyspaces-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-keyspaces/changelog/amazon-keyspaces-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-keyspaces-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/conventions/amazon-keyspaces-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-keyspaces-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/lifecycle/amazon-keyspaces-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-keyspaces-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/errors/amazon-keyspaces-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-keyspaces-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/errors/amazon-keyspaces-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-keyspaces-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-keyspaces/conformance/amazon-keyspaces-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-keyspaces-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-keyspaces/llms/amazon-keyspaces-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-keyspaces-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-keyspaces/mcp/amazon-keyspaces-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-keyspaces-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-keyspaces/mcp/amazon-keyspaces-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-keyspaces-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-keyspaces/well-known/amazon-keyspaces-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-keyspaces-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-keyspaces/well-known/amazon-keyspaces-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-keyspaces-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-keyspaces/hosts/amazon-keyspaces-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-keyspaces-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-keyspaces/vendors/amazon-keyspaces-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-keyspaces-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-keyspaces/packages/amazon-keyspaces-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-keyspaces-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-keyspaces/capabilities/amazon-keyspaces-capability-edges.yml
   title: ''
@@ -184,10 +296,6 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/amazon-keyspaces-update-table-schema-workflow.yml
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/database/category/database/amazon-keyspaces/
 - group: operate
   title: ''
   type: Support
@@ -258,6 +366,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-keyspaces-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-keyspaces/terms/amazon-keyspaces-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-keyspaces-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-keyspaces/compliance/amazon-keyspaces-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-keyspaces-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-keyspaces/eligibility/amazon-keyspaces-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-keyspaces-eligibility.yml
 created: '2024-01-15'
 description: Amazon Keyspaces (for Apache Cassandra) is a scalable, highly available, and managed Apache Cassandra-compatible database service that lets you run Cassandra workloads on AWS without managing servers or software.
 examples:
@@ -290,9 +413,45 @@ finops:
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: CreateTypeRequest
+  property_count: 3
+  slug: amazon-keyspaces-create-type-request
+- name: CreateTypeResponse
+  property_count: 2
+  slug: amazon-keyspaces-create-type-response
+- name: GetRecordsInput
+  property_count: 2
+  slug: amazon-keyspaces-get-records-input
+- name: GetRecordsOutput
+  property_count: 3
+  slug: amazon-keyspaces-get-records-output
+- name: GetShardIteratorInput
+  property_count: 4
+  slug: amazon-keyspaces-get-shard-iterator-input
+- name: GetStreamInput
+  property_count: 4
+  slug: amazon-keyspaces-get-stream-input
+- name: GetStreamOutput
+  property_count: 9
+  slug: amazon-keyspaces-get-stream-output
+- name: GetTypeRequest
+  property_count: 2
+  slug: amazon-keyspaces-get-type-request
+- name: GetTypeResponse
+  property_count: 9
+  slug: amazon-keyspaces-get-type-response
 - name: Keyspace
   property_count: 3
   slug: amazon-keyspaces-keyspace
+- name: ListStreamsInput
+  property_count: 4
+  slug: amazon-keyspaces-list-streams-input
+- name: ListTypesRequest
+  property_count: 3
+  slug: amazon-keyspaces-list-types-request
+- name: ListTypesResponse
+  property_count: 2
+  slug: amazon-keyspaces-list-types-response
 - name: Table
   property_count: 5
   slug: amazon-keyspaces-table
@@ -309,24 +468,28 @@ jsonld:
   property_count: 7
   slug: amazon-keyspaces-context
 layout: provider
+mcp_servers:
+- description: MCP server; 6 tools listed.
+  name: Amazon Keyspaces MCP Server
+  slug: amazon-keyspaces-mcp-server
 modified: '2026-09-16'
 name: Amazon Keyspaces
 nav: Providers
 network: true
-overview: 'Amazon Keyspaces publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tables API, Keyspaces Operations API, and 2 more. Tagged areas include Amazon Web Services, Cassandra, Database, Managed Database, and NoSQL.
+overview: 'Amazon Keyspaces is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Tables API, Keyspaces Operations API, and 2 more. Tagged areas include Amazon Web Services, Cassandra, Database, Managed Database, and NoSQL.
 
 
-  The Amazon Keyspaces catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Keyspaces catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Keyspaces'' developer surface includes authentication, engineering blog, support, developer console, CLI, developer portal, documentation, and 28 more developer resources.'
+  Amazon Keyspaces'' developer surface includes changelog, signup flow, authentication, support, developer console, CLI, developer portal, and 52 more developer resources.'
 plans:
 - name: Amazon Keyspaces Plans Pricing
   plan_count: 0
   slug: amazon-keyspaces-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
-- limit_count: 5
+- limit_count: 6
   name: Amazon Keyspaces Rate Limits
   slug: amazon-keyspaces-rate-limits
 rules:
@@ -342,6 +505,18 @@ rules:
     warn: 3
   slug: amazon-keyspaces-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Keyspaces API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-keyspaces-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -354,44 +529,63 @@ rules:
     warn: 14
   slug: amazon-keyspaces-spectral-rules
 score:
-  band: strong
-  composite: 61.4
+  band: exemplar
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.58
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 44
+    catalog_earned: 75.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 27.3
-    contract_quality: 64.5
+    access_clarity: 59.6
+    contract_governance: 31.8
+    contract_quality: 75.7
     developer_ergonomics: 77.4
-    discoverability: 73.2
-    operational_transparency: 36.8
+    discoverability: 88.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.0
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 4
+      marker_coverage: 80.0
+      total: 5
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

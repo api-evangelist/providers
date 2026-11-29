@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Open API v2 for Black Flag Alert providing company credit risk data.
@@ -45,6 +49,7 @@ apis:
   slug: black-flag-alert-api
 - baseURL: https://blackflagalert.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'England & Wales company credit-risk intelligence for AI agents and integrations. R-Score (0-100) combines filed accounts, filing behaviour, charges, CCJs and winding-up activity into one number. Auth:'
   name: Black Flag Alert Open API v2 API
   slug: black-flag-alert-open-api-v2-api
@@ -133,6 +138,31 @@ common:
   title: ''
   type: Website
   url: https://blackflagalert.com/
+- group: commercial
+  href: https://artifacts.apis.io/blackflagalert-com/terms/blackflagalert-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blackflagalert-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blackflagalert-com/privacy/blackflagalert-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blackflagalert-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blackflagalert-com/eligibility/blackflagalert-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blackflagalert-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blackflagalert-com/ai-preferences/blackflagalert-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blackflagalert-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blackflagalert-com/data-license/blackflagalert-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blackflagalert-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -164,18 +194,18 @@ modified: '2026-11-02'
 name: Black Flag Alert
 nav: Providers
 network: true
-overview: 'Black Flag Alert publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open API v2 API, and 1 more. Tagged areas include Credit Intelligence, Company Data, Risk Scoring, UK Companies, and Financial Services.
+overview: 'Black Flag Alert publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Open API v2 API, and 1 more. Tagged areas include Credit Intelligence, Company Data, Risk Scoring, UK Companies, and Financial Services.
 
 
   The Black Flag Alert catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Black Flag Alert''s developer surface includes pricing, documentation, API reference, and 15 more developer resources.'
+  Black Flag Alert''s developer surface includes pricing, documentation, API reference, and 20 more developer resources.'
 plans:
-- name: Blackflagalert Com Plans Pricing
+- name: Black Flag Alert Plans Pricing
   plan_count: 1
   slug: blackflagalert-com-plans-pricing
-random_paper: 19
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -190,22 +220,41 @@ rules:
     warn: 1
   slug: blackflagalert-com-rules
 score:
-  band: thin
-  composite: 32.3
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.28
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 64.8
     catalog_earned_first_party: 8.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 51.2
-    developer_ergonomics: 8.3
-    discoverability: 66.1
+    contract_quality: 57.7
+    developer_ergonomics: 16.7
+    discoverability: 73.2
     operational_transparency: 0.0
+  previous_composite: 40.3
   provenance:
     conformance: derived
     mcp: derived
@@ -214,16 +263,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Blackflagalert Com Domain Security
+  name: Black Flag Alert Domain Security
   slug: blackflagalert-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: blackflagalert-com

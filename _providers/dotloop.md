@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Dotloop Agentic Access
+  name: dotloop Agentic Access
   operation_count: 43
   slug: dotloop-agentic-access
   summary_line: 43 operations · 18 acting
@@ -226,7 +230,7 @@ description: dotloop is a real estate transaction management platform (owned by 
 finops:
 - has_sources: true
   method: generated
-  name: Dotloop Finops
+  name: dotloop Finops
   primary_unit: ''
   service_category: Business Applications
   slug: dotloop-finops
@@ -237,7 +241,7 @@ modified: '2026-10-06'
 name: dotloop
 nav: Providers
 network: true
-overview: 'dotloop publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Activities API, Contacts API, and 10 more. Tagged areas include Real Estate, Transaction Management, Loops, Documents, and E-Signature.
+overview: 'dotloop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Activities API, Contacts API, and 10 more. Tagged areas include Real Estate, Transaction Management, Loops, Documents, and E-Signature.
 
 
   The dotloop catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -245,13 +249,13 @@ overview: 'dotloop publishes 13 API contracts indexed on the [APIs.io](https://a
 
   dotloop''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Dotloop Plans Pricing
+- name: dotloop Plans Pricing
   plan_count: 4
   slug: dotloop-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Dotloop Rate Limits
+  name: dotloop Rate Limits
   slug: dotloop-rate-limits
 rules:
 - authorship: generated
@@ -267,13 +271,30 @@ rules:
     warn: 2
   slug: dotloop-rules
 scopes:
-- name: Dotloop Scopes
+- name: dotloop Scopes
   scope_count: 8
   slug: dotloop-scopes
   summary_line: 8 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.1
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.27
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.5
@@ -283,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.2
+    contract_quality: 55.7
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.1
+    operational_transparency: 9.5
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,11 +333,11 @@ score:
 screenshot: https://apis.io/screenshots/dotloop/dotloop-2026-07-25T212314.png
 security:
 - kind: authentication
-  name: Dotloop Authentication
+  name: dotloop Authentication
   slug: dotloop-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Dotloop Domain Security
+  name: dotloop Domain Security
   slug: dotloop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dotloop

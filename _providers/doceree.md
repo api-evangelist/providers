@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The ad-request surface Doceree publisher partners call to fetch an HCP-targeted advertisement. It is the endpoint behind the Doceree Publisher Tag, the first-party Prebid.js header-bidding adapter (bi
@@ -201,6 +205,31 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/doceree-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/doceree/terms/doceree-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doceree-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doceree/privacy/doceree-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doceree-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doceree/compliance/doceree-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/doceree-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/doceree/eligibility/doceree-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doceree-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doceree/ai-preferences/doceree-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doceree-ai-preferences.yml
 created: '2026-08-04'
 description: 'Doceree Inc. is a US healthcare marketing technology company (Short Hills, New Jersey) operating a global network of physician-only platforms for programmatic messaging and point-of-care advertising to healthcare professionals. Its platform spans HCP programmatic, point-of-care, EHR, email, SMS, co-pay/affordability and account-based messaging channels, backed by a proprietary HCP identity-resolution graph. Doceree''s public, machine-readable surface is an advertising-technology one rather than a general-purpose developer API: a versioned ad-request/bidder endpoint (bidder.doceree.com/v1/adrequest), a tracking/beacon endpoint (tracking.doceree.com), a hosted publisher tag (the Doceree Publisher Tag, servedbydoceree.doceree.com/script/render-header.js), a first-party Prebid.js header-bidding adapter (bidder code "doceree", IAB Europe GVL ID 1063), and first-party mobile ad SDKs for iOS (CocoaPods) and Android (JitPack). A second, newer ad-serving generation runs concurrently
   on dai.doceree.com (POST /drs/* and /dop/*, unversioned) and is used by the iOS SDK 6.x; it carries clinical session, patient, prescription and action-event attributes onto the ad request itself. Doceree publishes no OpenAPI, AsyncAPI, GraphQL schema, MCP server or A2A agent card at any probed host as of August 2026, and no /.well-known/ document on any host.'
@@ -213,21 +242,37 @@ network: true
 overview: 'Doceree is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Healthcare, Marketing, AdTech, and Programmatic.
 
 
-  Doceree''s developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, sandbox, and 26 more developer resources.'
+  Doceree''s developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, sandbox, and 31 more developer resources.'
 plans:
 - name: Doceree Plans Pricing
   plan_count: 0
   slug: doceree-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Doceree Rate Limits
   slug: doceree-rate-limits
 score:
   band: thin
-  composite: 36.6
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: base
+      contribution: 1.48
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 35.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.47
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -235,16 +280,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 36.6
+  previous_composite: 38.5
   provenance:
     conformance: first-party
   regulatory:
@@ -258,9 +303,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

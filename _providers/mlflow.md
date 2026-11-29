@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Mlflow Agentic Access
+  name: MLflow Agentic Access
   operation_count: 23
   slug: mlflow-agentic-access
   summary_line: 23 operations · 14 acting
@@ -191,12 +195,22 @@ common:
   title: ''
   type: Blog
   url: https://mlflow.org/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/mlflow/terms/mlflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mlflow-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/mlflow/data-license/mlflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mlflow-data-license.yml
 created: '2026-05-08'
 description: 'MLflow is an Apache 2.0 open-source platform for the end-to-end ML and GenAI lifecycle: tracking, model registry, deployment, evaluation, traces, prompts, and GenAI gateway. The tracking server exposes a REST API under `/api/2.0/mlflow`.'
 finops:
 - has_sources: true
   method: generated
-  name: Mlflow Finops
+  name: MLflow Finops
   primary_unit: ''
   service_category: ML
   slug: mlflow-finops
@@ -207,21 +221,21 @@ modified: '2026-05-08'
 name: MLflow
 nav: Providers
 network: true
-overview: 'MLflow publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Experiments API, Metrics API, and 5 more. Tagged areas include Machine Learning, MLOps, Generative AI, Experiment Tracking, and Open Source.
+overview: 'MLflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Artifacts API, Experiments API, Metrics API, and 5 more. Tagged areas include Machine Learning, MLOps, Generative AI, Experiment Tracking, and Open Source.
 
 
   The MLflow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MLflow''s developer surface includes authentication, developer portal, engineering blog, and 16 more developer resources.'
+  MLflow''s developer surface includes authentication, developer portal, engineering blog, and 18 more developer resources.'
 plans:
-- name: Mlflow Plans Pricing
+- name: MLflow Plans Pricing
   plan_count: 1
   slug: mlflow-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Mlflow Rate Limits
+  name: MLflow Rate Limits
   slug: mlflow-rate-limits
 rules:
 - authorship: generated
@@ -237,10 +251,32 @@ rules:
     warn: 2
   slug: mlflow-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 17.9
+      score: 10.9
+      weight: 0.15
+    - against: base
+      contribution: 4.81
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.95
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -248,16 +284,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 40.4
+    contract_quality: 46.0
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 38.2
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -271,8 +307,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -280,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/mlflow/mlflow-2026-06-20T185626.png
 security:
 - kind: authentication
-  name: Mlflow Authentication
+  name: MLflow Authentication
   slug: mlflow-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Mlflow Domain Security
+  name: MLflow Domain Security
   slug: mlflow-domain-security
   summary_line: TLSv1.3
 slug: mlflow

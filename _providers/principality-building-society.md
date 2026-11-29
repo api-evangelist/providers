@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OBIE Read/Write Account and Transaction Information (AISP) standard for reading account, balance and transaction data. FAPI-secured with OAuth2/OIDC, mutual-TLS and PSD2 strong customer authentica
@@ -147,6 +151,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/principality-building-society/
+- group: other
+  href: https://artifacts.apis.io/principality-building-society/privacy/principality-building-society-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/principality-building-society-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/principality-building-society/eligibility/principality-building-society-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/principality-building-society-eligibility.yml
 created: '2026-07-23'
 description: Principality Building Society is the largest building society in Wales and the sixth largest in the United Kingdom, founded in 1860 and headquartered in Cardiff. It is a mutual, owned by and run for the benefit of its members rather than shareholders, holding total assets of more than £11 billion and operating around 71 branches and agencies alongside internet and telephone channels. Its product range is deliberately narrow - savings, residential mortgages and investments, plus a commercial lending division - and it does NOT offer current or payment accounts. Principality is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the PRA, and is a member of the Building Societies Association. It is NOT one of the nine CMA9 banks mandated to deliver UK Open Banking, and because it holds no payment accounts it falls outside the scope of the PSD2 / OBIE Read/Write (AIS, PIS, CBPII) standard. As of this profile Principality publishes
   no public developer portal and no confirmed OBIE Open Data API endpoint; the Open Banking API family below is represented as the shared Open Banking Implementation Entity (OBIE) standard for reference only, not as a Principality-operated contract.
@@ -156,14 +170,14 @@ modified: '2026-07-23'
 name: Principality Building Society
 nav: Providers
 network: true
-overview: 'Principality Building Society publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, BCA API, Branch API, and 6 more. Tagged areas include Financial Services, Banking, Building Society, Savings, and Mortgage.
+overview: 'Principality Building Society publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ATM API, BCA API, Branch API, and 6 more. Tagged areas include Financial Services, Banking, Building Society, Savings, and Mortgage.
 
 
   The Principality Building Society catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Principality Building Society''s developer surface includes authentication, product news, support, and 11 more developer resources.'
-random_paper: 8
+  Principality Building Society''s developer surface includes authentication, product news, support, and 13 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -179,9 +193,20 @@ rules:
   slug: principality-building-society-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    base: 35.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.5
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -189,12 +214,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 47.8
     contract_governance: 18.2
-    contract_quality: 35.5
+    contract_quality: 38.7
     developer_ergonomics: 33.3
-    discoverability: 65.2
-    operational_transparency: 5.3
+    discoverability: 66.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,7 +228,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.2
+  previous_composite: 34.5
   provenance:
     conformance: derived
     contracts:
@@ -216,9 +241,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

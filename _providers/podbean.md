@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -56,31 +60,91 @@ apis:
   baseurl_source: declared
   description: Download, engagement, and advertising reports.
   name: Podbean Analytics API
+  phrasing_intents:
+  - id: getPodcastDownloadReports
+    intent: Get a podcast's download counts
+    question: How many downloads did my podcast get over a date range?
+  - id: getPodcastEngagementReports
+    intent: Get a podcast's engagement data
+    question: How engaged are my listeners over a date range?
+  - id: getAdvertiseReports
+    intent: Get a podcast's ad revenue report
+    question: How much ad revenue did my podcast earn over a date range?
+  phrasing_ops: 3
   slug: podbean-analytics-api
 - baseURL: https://api.podbean.com/v1
   baseurl_source: declared
   description: OAuth 2.0 login dialog, token exchange, inspection, and multi-podcast tokens.
   name: Podbean Authentication API
+  phrasing_intents:
+  - id: loginDialog
+    intent: Start the OAuth login flow
+    question: How do I send a user to the Podbean login so my app can manage their podcast?
+  - id: getAccessToken
+    intent: Exchange an authorization code for an access token
+    question: How do I turn the authorization code from the login redirect into an access token?
+  - id: debugToken
+    intent: Inspect an access token
+    question: Which podcast and scopes does a given access token cover?
+  - id: getMultiplePodcastsToken
+    intent: Get per-podcast tokens for an agency
+    question: How do I get one access token for each podcast an agency manages?
+  phrasing_ops: 4
   slug: podbean-authentication-api
 - baseURL: https://api.podbean.com/v1
   baseurl_source: declared
   description: List, read, publish, update, and delete podcast episodes.
   name: Podbean Episode API
+  phrasing_intents:
+  - id: listEpisodes
+    intent: List a podcast's episodes
+    question: What episodes are in my podcast?
+  - id: publishEpisode
+    intent: Publish a new podcast episode
+    question: How do I publish a new episode with a media file?
+  - id: getEpisode
+    intent: Read a podcast episode
+    question: What are the details of one episode?
+  - id: updateEpisode
+    intent: Update a podcast episode
+    question: How do I change the title or content of an existing episode?
+  - id: deleteEpisode
+    intent: Delete a podcast episode
+    question: How do I delete an episode from my podcast?
+  phrasing_ops: 5
   slug: podbean-episode-api
 - baseURL: https://api.podbean.com/v1
   baseurl_source: declared
   description: Authorize a media/image upload and list uploaded media files.
   name: Podbean File Upload API
+  phrasing_intents:
+  - id: authorizeFileUpload
+    intent: Get a presigned URL to upload a file
+    question: How do I upload a new audio file to my podcast episode?
+  - id: listMedia
+    intent: List previously uploaded media files
+    question: Which media files have I uploaded to my podcast?
+  phrasing_ops: 2
   slug: podbean-file-upload-api
 - baseURL: https://api.podbean.com/v1
   baseurl_source: declared
   description: Read the authorized podcast profile and settings.
   name: Podbean Podcast API
+  phrasing_intents:
+  - id: getPodcast
+    intent: Get my podcast's profile and settings
+    question: What are the profile and settings of the podcast my access token belongs to?
+  phrasing_ops: 1
   slug: podbean-podcast-api
 - baseURL: https://api.podbean.com/v1
   baseurl_source: declared
   description: Embeddable player markup and metadata for a podcast or episode URL.
   name: Podbean o Embed API
+  phrasing_intents:
+  - id: oembed
+    intent: Get embeddable player markup for a podcast
+    question: How do I get an embeddable player for a Podbean episode or show?
+  phrasing_ops: 1
   slug: podbean-o-embed-api
 artifact_total: 22
 collections:
@@ -194,7 +258,7 @@ modified: '2026-10-06'
 name: Podbean
 nav: Providers
 network: true
-overview: 'Podbean publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Authentication API, Episode API, and 3 more. Tagged areas include Podcasts, Podcast Hosting, Media, Audio, and Episodes.
+overview: 'Podbean publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Authentication API, Episode API, and 3 more. Tagged areas include Podcasts, Podcast Hosting, Media, Audio, and Episodes.
 
 
   The Podbean catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -205,7 +269,7 @@ plans:
 - name: Podbean Plans Pricing
   plan_count: 5
   slug: podbean-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Podbean Rate Limits
@@ -230,9 +294,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 33.0
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.76
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -240,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 48.9
+    contract_quality: 54.2
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 33.0
+    operational_transparency: 11.9
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -260,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.frejun.ai
@@ -261,12 +265,17 @@ common:
   title: ''
   type: Plans
   url: plans/frejun-teler-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/frejun-teler/privacy/frejun-teler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/frejun-teler-privacy-policy.yml
 created: '2026-09-15'
 description: FreJun Teler is a developer-first programmable voice/telephony API (CPaaS) that handles carriers, phone numbers, and real-time audio streaming so developers can connect AI models (STT/LLM/TTS) to live phone calls. It offers real-time bidirectional audio over WebSocket (L16/8000 Hz, sub-250ms latency) and programmable SIP trunking, with webhook event delivery and official Python (teler) and Node (@frejun/teler) SDKs.
 finops:
 - has_sources: true
   method: derived
-  name: Frejun Teler Finops
+  name: FreJun Teler Finops
   primary_unit: ''
   service_category: ''
   slug: frejun-teler-finops
@@ -281,21 +290,21 @@ modified: '2026-09-15'
 name: FreJun Teler
 nav: Providers
 network: true
-overview: 'FreJun Teler publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Secrets API, SIP / Calls API, and 9 more. Tagged areas include programmable voice API, voice AI infrastructure, CPaaS, SIP Trunking, and telephony API.
+overview: 'FreJun Teler publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Events API, Secrets API, SIP / Calls API, and 9 more. Tagged areas include programmable voice API, voice AI infrastructure, CPaaS, SIP Trunking, and telephony API.
 
 
   The FreJun Teler catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FreJun Teler''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, sandbox, and 26 more developer resources.'
+  FreJun Teler''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, sandbox, and 27 more developer resources.'
 plans:
-- name: Frejun Teler Plans Pricing
+- name: FreJun Teler Plans Pricing
   plan_count: 0
   slug: frejun-teler-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Frejun Teler Rate Limits
+  name: FreJun Teler Rate Limits
   slug: frejun-teler-rate-limits
 rules:
 - authorship: generated
@@ -312,23 +321,40 @@ rules:
   slug: frejun-teler-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 20.4
+      score: 12.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 69.8
+    contract_quality: 72.7
     developer_ergonomics: 45.8
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 42.4
+    operational_transparency: 33.3
+  previous_composite: 42.7
   provenance:
     conformance: derived
     contracts:
@@ -343,9 +369,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -353,11 +379,11 @@ score:
 screenshot: https://apis.io/screenshots/frejun-teler/frejun-teler-2026-10-11T104700.png
 security:
 - kind: authentication
-  name: Frejun Teler Authentication
+  name: FreJun Teler Authentication
   slug: frejun-teler-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Frejun Teler Domain Security
+  name: FreJun Teler Domain Security
   slug: frejun-teler-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

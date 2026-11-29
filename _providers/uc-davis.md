@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 4
-  name: Uc Davis Agentic Access
+  name: University of California, Davis Agentic Access
   operation_count: 100
   slug: uc-davis-agentic-access
   summary_line: 100 operations · 31 acting · 4 human-in-the-loop
@@ -114,8 +118,8 @@ apis:
 - description: 'Library discovery at search.library.ucdavis.edu is an Ex Libris Primo instance. The subdomain is UC Davis''s and the collection is UC Davis''s, but the application is Ex Libris''s: the served document is'
   name: UC Davis Library discovery — Ex Libris Primo (tenant)
   slug: library-primo-tenant
-- baseURL: https://experts.ucdavis.edu/api
-  baseurl_source: declared
+- baseURL: https://digital.ucdavis.edu
+  baseurl_source: contract
   description: The collection API from University of California, Davis — 2 operation(s) for collection.
   name: University of California, Davis Collection API
   slug: uc-davis-collection-api
@@ -124,13 +128,13 @@ apis:
   description: Expert Information
   name: University of California, Davis Expert API
   slug: uc-davis-expert-api
-- baseURL: https://experts.ucdavis.edu/api
-  baseurl_source: declared
+- baseURL: https://digital.ucdavis.edu
+  baseurl_source: contract
   description: The item API from University of California, Davis — 1 operation(s) for item.
   name: University of California, Davis Item API
   slug: uc-davis-item-api
-- baseURL: https://experts.ucdavis.edu/api
-  baseurl_source: declared
+- baseURL: https://digital.ucdavis.edu
+  baseurl_source: contract
   description: The page search API from University of California, Davis — 1 operation(s) for page search.
   name: University of California, Davis page search API
   slug: uc-davis-page-search-api
@@ -301,104 +305,26 @@ common:
   title: ''
   type: Review
   url: review.yml
-coverage:
-  detail: 'Three genuinely institution-authored contracts were found, fetched and verified callable, so this is not a thin profile. It is a GATED one. Everything UC Davis operates is either open with no registration path at all (Aggie Experts, DAMS — no securitySchemes, no plans, no rate-limit headers) or closed behind institutional affiliation with no public onboarding (PEAKS API keys, IET middleware, UC Davis Health integration). Separately, a cluster of campus surfaces that certainly exist sits behind a Cloudflare bot challenge and returned 403 to every user agent tried, including a current desktop browser string: the AggieData open data portal, the registrar''s course search, research computing, and the campus IT AI pages. Those 403s are a limit on this measurement, not a finding about UC Davis — they are live hosts we could not read. eScholarship and ucdavis.figshare.com answer automated clients with an AWS WAF challenge (HTTP 202, zero bytes); the eScholarship tenant relationship was
-    confirmed instead through its OAI-PMH verbs, and no Figshare tenant was claimed because none could be verified. No campus-wide developer portal, changelog, deprecation policy, pricing or rate-limit documentation exists to find.'
-  evidence:
-  - note: Aggie Experts OpenAPI 3.0.0 v5.0 — institution-authored
-    status: 200
-    url: https://experts.ucdavis.edu/api/
-  - note: callable anonymously, 196 results
-    status: 200
-    url: https://experts.ucdavis.edu/api/expert/browse?p=A&size=3
-  - note: 1,625 hits
-    status: 200
-    url: https://experts.ucdavis.edu/api/search/?q=genomics&size=1
-  - note: DAMS OpenAPI 3.0.0 — institution-authored
-    status: 200
-    url: https://digital.ucdavis.edu/api/
-  - note: 'soft-200: body is an Elasticsearch error with a stack trace'
-    status: 200
-    url: https://digital.ucdavis.edu/api/collection
-  - note: PEAKS API v1, 214KB
-    status: 200
-    url: https://peaks.ucdavis.edu/swagger/v1/swagger.json
-  - note: SAML 2.0 IdP metadata
-    status: 200
-    url: https://shibboleth.ucdavis.edu/idp/shibboleth
-  - note: signed InCommon entity
-    status: 200
-    url: https://mdq.incommon.org/entities/urn%3Amace%3Aincommon%3Aucdavis.edu
-  - note: FHIR R4 CapabilityStatement — Epic-authored, not claimed
-    status: 200
-    url: https://emrrp.ucdmc.ucdavis.edu/FHIR/api/FHIR/R4/metadata
-  - status: 200
-    url: https://emrrp.ucdmc.ucdavis.edu/FHIR/api/FHIR/R4/.well-known/smart-configuration
-  - note: CDL-operated; tenant relationship only
-    status: 200
-    url: https://escholarship.org/oai?verb=Identify
-  - note: AWS WAF challenge, zero bytes — landing page unreadable
-    status: 202
-    url: https://escholarship.org/uc/ucd
-  - note: Ex Libris Primo — tenant
-    status: 200
-    url: https://search.library.ucdavis.edu/
-  - note: Cloudflare bot challenge — LIVE, unreadable by us
-    status: 403
-    url: https://aggiedata.ucdavis.edu/
-  - note: Cloudflare bot challenge
-    status: 403
-    url: https://registrar-apps.ucdavis.edu/courses/search/index.cfm
-  - note: Cloudflare bot challenge
-    status: 403
-    url: https://hpc.ucdavis.edu/
-  - note: Cloudflare bot challenge — no AIPolicy pointer emitted because none could be verified
-    status: 403
-    url: https://it.ucdavis.edu/artificial-intelligence/
-  - note: General Catalog, HTML only, no machine-readable course feed found
-    status: 200
-    url: https://catalog.ucdavis.edu/
-  - note: 1KB HTML welcome page, no contract
-    status: 200
-    url: https://iet-ws.ucdavis.edu/api/
-  - note: AWS WAF challenge; no Figshare tenant claimed without evidence
-    status: 202
-    url: https://ucdavis.figshare.com/
-  - status: 404
-    url: https://www.ucdavis.edu/llms.txt
-  - status: 404
-    url: https://www.ucdavis.edu/.well-known/security.txt
-  - note: the @context the PRODUCTION Aggie Experts API emits does not resolve
-    status: 0
-    url: https://stage.experts.library.ucdavis.edu/api/schema/context.jsonld
-  - note: no institution-operated OAI-PMH
-    status: 404
-    url: https://digital.ucdavis.edu/oai?verb=Identify
-  - note: host resolves (18.144.178.99) but serves nothing
-    status: 404
-    url: https://api.ucdavis.edu/
-  reason: partial_bot_block_and_no_self_service
-  state: gated
 created: '2026-06-03'
 description: 'The University of California, Davis is a public land-grant research university in Davis, California and a member of the ten-campus University of California system. Its programmable footprint is real but decentralized: there is no campus-wide developer portal, no API gateway, no published deprecation policy and no self-service signup for anything. What UC Davis genuinely operates and authored itself is three things — the Aggie Experts API (UC Davis Library, OpenAPI 3.0.0 v5.0, twelve operations over experts, works and grants, callable anonymously and returning JSON-LD with ORCID iDs and UC Davis ARK identifiers), the DAMS API behind digital.ucdavis.edu (built on the Library''s own open-source ''fin'' framework, though several documented operations return soft-200 errors), and the PEAKS asset- and access-tracking API run by the College of Agricultural and Environmental Sciences (MIT-licensed, source at github.com/ucdavis/Peaks, API-key gated). Alongside those it runs a SAML 2.0
   Shibboleth identity provider published to InCommon as urn:mace:incommon:ucdavis.edu, and UC Davis Health operates a live FHIR R4 endpoint on its own domain — although that endpoint''s CapabilityStatement is Epic''s work, not UC Davis''s, and is deliberately not claimed here. Two further surfaces are TENANT relationships and are labelled as such rather than credited as UC Davis engineering: scholarly output in eScholarship (operated by the California Digital Library for all of UC) and library discovery on Ex Libris Primo. Several campus surfaces that plainly exist — the open data portal aggiedata.ucdavis.edu, the registrar''s course search, research computing at hpc.ucdavis.edu — sit behind a Cloudflare bot challenge and could not be read; that is a limit on this profile, not evidence of absence.'
 examples:
 - key_count: 7
-  name: Uc Davis Aggie Experts Browse Example
+  name: University of California, Davis Aggie Experts Browse Example
   slug: uc-davis-aggie-experts-browse-example
 - key_count: 7
-  name: Uc Davis Aggie Experts Work Browse Example
+  name: University of California, Davis Aggie Experts Work Browse Example
   slug: uc-davis-aggie-experts-work-browse-example
 - key_count: 5
-  name: Uc Davis Equipment Create Example
+  name: University of California, Davis Equipment Create Example
   slug: uc-davis-equipment-create-example
 - key_count: 5
-  name: Uc Davis Keys List Example
+  name: University of California, Davis Keys List Example
   slug: uc-davis-keys-list-example
 finops:
 - has_sources: true
   method: none
-  name: Uc Davis Finops
+  name: University of California, Davis Finops
   primary_unit: ''
   service_category: Education
   slug: uc-davis-finops
@@ -427,10 +353,10 @@ json_schemas:
   property_count: 18
   slug: uc-davis-space
 json_structures:
-- name: Uc Davis Equipment Structure
+- name: University of California, Davis Equipment Structure
   property_count: 15
   slug: uc-davis-equipment-structure
-- name: Uc Davis Key Structure
+- name: University of California, Davis Key Structure
   property_count: 8
   slug: uc-davis-key-structure
 jsonld:
@@ -443,7 +369,7 @@ modified: '2026-10-06'
 name: University of California, Davis
 nav: Providers
 network: true
-overview: 'University of California, Davis publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including PEAKS (CAES) — Access API, PEAKS (CAES) — Documents API, PEAKS (CAES) — Equipment API, and 17 more. Tagged areas include University, Higher Education, Education, United States, and California.
+overview: 'University of California, Davis publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including PEAKS (CAES) — Access API, PEAKS (CAES) — Documents API, PEAKS (CAES) — Equipment API, and 17 more. Tagged areas include University, Higher Education, Education, United States, and California.
 
 
   The University of California, Davis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -451,13 +377,13 @@ overview: 'University of California, Davis publishes 20 API contracts indexed on
 
   University of California, Davis'' developer surface includes engineering blog, status page, support, documentation, API reference, authentication, and 25 more developer resources.'
 plans:
-- name: Uc Davis Plans Pricing
+- name: University of California, Davis Plans Pricing
   plan_count: 2
   slug: uc-davis-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Uc Davis Rate Limits
+  name: University of California, Davis Rate Limits
   slug: uc-davis-rate-limits
 rules:
 - authorship: generated
@@ -483,28 +409,45 @@ rules:
     warn: 4
   slug: uc-davis-rules
 scopes:
-- name: Uc Davis Scopes
+- name: University of California, Davis Scopes
   scope_count: 0
   slug: uc-davis-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.7
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 29
     catalog_earned: 60.7
     catalog_earned_first_party: 0.0
     catalog_gap: 54.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 53.2
+    access_clarity: 43.0
     contract_governance: 9.8
-    contract_quality: 54.4
+    contract_quality: 59.1
     developer_ergonomics: 42.9
     discoverability: 62.5
-    operational_transparency: 21.6
+    operational_transparency: 21.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -512,7 +455,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 43.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -526,9 +475,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -536,11 +485,11 @@ score:
 screenshot: https://apis.io/screenshots/uc-davis/uc-davis-2026-06-20T195938.png
 security:
 - kind: authentication
-  name: Uc Davis Authentication
+  name: University of California, Davis Authentication
   slug: uc-davis-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Uc Davis Domain Security
+  name: University of California, Davis Domain Security
   slug: uc-davis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: uc-davis

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://ontopx402.com
@@ -52,6 +56,7 @@ apis:
   slug: ontopx402-bidding-api
 - baseURL: https://ontopx402.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The leaderboard API from OnTopX402 — 2 operation(s) for leaderboard.
   name: OnTopX402 Leaderboard API
   slug: ontopx402-leaderboard-api
@@ -134,14 +139,14 @@ created: '2026-08-24'
 description: 'OnTopX402 is a single public leaderboard of links in which rank is decided solely by the amount paid, settled in USDC over x402. There is no account, no API key and no card: an agent reads the board, decides what a position is worth, pays, and is listed in one request with no human involved. Three operations — read the leaderboard, read an entry, and bid. The bid endpoint returns an HTTP 402 payment challenge at x402 version 2, priced at a $1 minimum and payable in USDC on Base or Solana. Operated by One Scales Inc.'
 examples:
 - key_count: 5
-  name: Ontopx402 Leaderboard Example
+  name: OnTopX402 Leaderboard Example
   slug: ontopx402-leaderboard-example
 layout: provider
 modified: '2026-09-03'
 name: OnTopX402
 nav: Providers
 network: true
-overview: 'OnTopX402 publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Bidding API and Leaderboard API. Tagged areas include x402, USDC, Agentic Payments, paid-placement, and Leaderboards.
+overview: 'OnTopX402 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Bidding API and Leaderboard API. Tagged areas include x402, USDC, Agentic Payments, Paid Placement, and Leaderboards.
 
 
   The OnTopX402 catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -149,13 +154,13 @@ overview: 'OnTopX402 publishes 2 API contracts indexed on the [APIs.io](https://
 
   OnTopX402''s developer surface includes authentication, pricing, and 13 more developer resources.'
 plans:
-- name: Ontopx402 Plans Pricing
+- name: OnTopX402 Plans Pricing
   plan_count: 1
   slug: ontopx402-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Ontopx402 Rate Limits
+  name: OnTopX402 Rate Limits
   slug: ontopx402-rate-limits
 rules:
 - authorship: generated
@@ -172,7 +177,24 @@ rules:
   slug: ontopx402-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.85
   coverage:
     artifact_dirs: 22
     catalog_earned: 42.5
@@ -180,15 +202,15 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 58.8
+    contract_quality: 66.3
     developer_ergonomics: 30.4
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 32.6
+  previous_composite: 33.8
   provenance:
     conformance: derived
     contracts:
@@ -203,9 +225,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -213,11 +235,11 @@ score:
 screenshot: https://apis.io/screenshots/ontopx402/ontopx402-2026-09-02T150847.png
 security:
 - kind: authentication
-  name: Ontopx402 Authentication
+  name: OnTopX402 Authentication
   slug: ontopx402-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ontopx402 Domain Security
+  name: OnTopX402 Domain Security
   slug: ontopx402-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
@@ -231,7 +253,7 @@ tags:
 - x402
 - USDC
 - Agentic Payments
-- paid-placement
+- Paid Placement
 - Leaderboards
 website: https://ontopx402.com/
 ---

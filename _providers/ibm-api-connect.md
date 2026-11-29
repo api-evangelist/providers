@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.7
-  scored_at: '2026-11-06'
+  score: 55.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1012
-  human_in_the_loop: 32
-  name: Ibm Api Connect Agentic Access
+- acting_count: 1002
+  human_in_the_loop: 29
+  name: IBM API Connect Agentic Access
   operation_count: 2174
   slug: ibm-api-connect-agentic-access
-  summary_line: 2174 operations · 1012 acting · 32 human-in-the-loop
+  summary_line: 2174 operations · 1002 acting · 29 human-in-the-loop
 api_count: 5
 apis:
 - baseURL: https://{platform-api-endpoint}/api
@@ -118,11 +122,6 @@ apis:
   slug: ibm-api-connect-compliance-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
-  description: The Consumer Management API from IBM API Connect — 65 operation(s) for consumer management.
-  name: IBM API Connect Consumer Management API
-  slug: ibm-api-connect-consumer-management-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
   description: The Data Sources and Collectors API from IBM API Connect — 3 operation(s) for data sources and collectors.
   name: IBM API Connect Data Sources and Collectors API
   slug: ibm-api-connect-data-sources-and-collectors-api
@@ -143,16 +142,6 @@ apis:
   slug: ibm-api-connect-logging-specification-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
-  description: The My Resources API from IBM API Connect — 12 operation(s) for my resources.
-  name: IBM API Connect My Resources API
-  slug: ibm-api-connect-my-resources-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
-  description: The Oauth2 Action API from IBM API Connect — 1 operation(s) for oauth2 action.
-  name: IBM API Connect Oauth2 Action API
-  slug: ibm-api-connect-oauth2-action-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
   description: The Org Settings API from IBM API Connect — 1 operation(s) for org settings.
   name: IBM API Connect Org Settings API
   slug: ibm-api-connect-org-settings-api
@@ -163,16 +152,6 @@ apis:
   slug: ibm-api-connect-organization-application-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
-  description: The Organization Management API from IBM API Connect — 40 operation(s) for organization management.
-  name: IBM API Connect Organization Management API
-  slug: ibm-api-connect-organization-management-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
-  description: The Organization Resources API from IBM API Connect — 85 operation(s) for organization resources.
-  name: IBM API Connect Organization Resources API
-  slug: ibm-api-connect-organization-resources-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
   description: The Organization Settings API from IBM API Connect — 22 operation(s) for organization settings.
   name: IBM API Connect Organization Settings API
   slug: ibm-api-connect-organization-settings-api
@@ -181,16 +160,6 @@ apis:
   description: The Plans and Quotas API from IBM API Connect — 16 operation(s) for plans and quotas.
   name: IBM API Connect Plans and Quotas API
   slug: ibm-api-connect-plans-and-quotas-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
-  description: The Portal API from IBM API Connect — 128 operation(s) for portal.
-  name: IBM API Connect Portal API
-  slug: ibm-api-connect-portal-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
-  description: The Products and APIs API from IBM API Connect — 81 operation(s) for products and apis.
-  name: IBM API Connect Products and APIs API
-  slug: ibm-api-connect-products-and-apis-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
   description: The Project API from IBM API Connect — 9 operation(s) for project.
@@ -248,11 +217,6 @@ apis:
   slug: ibm-api-connect-user-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
-  description: The User Management API from IBM API Connect — 27 operation(s) for user management.
-  name: IBM API Connect User Management API
-  slug: ibm-api-connect-user-management-api
-- baseURL: https://{platform-api-endpoint}/api
-  baseurl_source: declared
   description: The Validation API from IBM API Connect — 6 operation(s) for validation.
   name: IBM API Connect Validation API
   slug: ibm-api-connect-validation-api
@@ -266,8 +230,58 @@ apis:
   description: The Order API from IBM API Connect — 1 operation(s) for order.
   name: IBM API Connect Order API
   slug: ibm-api-connect-order-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The Consumer Management API from IBM API Connect — 65 operation(s) for consumer management.
+  name: IBM API Connect Consumer Management API
+  slug: ibm-api-connect-consumer-management-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The My Resources API from IBM API Connect — 12 operation(s) for my resources.
+  name: IBM API Connect My Resources API
+  slug: ibm-api-connect-my-resources-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The Oauth2 Action API from IBM API Connect — 1 operation(s) for oauth2 action.
+  name: IBM API Connect Oauth2 Action API
+  slug: ibm-api-connect-oauth2-action-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The Organization Management API from IBM API Connect — 40 operation(s) for organization management.
+  name: IBM API Connect Organization Management API
+  slug: ibm-api-connect-organization-management-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The Organization Resources API from IBM API Connect — 85 operation(s) for organization resources.
+  name: IBM API Connect Organization Resources API
+  slug: ibm-api-connect-organization-resources-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The Portal API from IBM API Connect — 128 operation(s) for portal.
+  name: IBM API Connect Portal API
+  slug: ibm-api-connect-portal-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The Products and APIs API from IBM API Connect — 81 operation(s) for products and apis.
+  name: IBM API Connect Products and APIs API
+  slug: ibm-api-connect-products-and-apis-api
+- baseURL: https://{platform-api-endpoint}/api
+  baseurl_source: declared
+  description: The User Management API from IBM API Connect — 27 operation(s) for user management.
+  name: IBM API Connect User Management API
+  slug: ibm-api-connect-user-management-api
 artifact_total: 213
 common:
+- group: build
+  href: https://artifacts.apis.io/ibm-api-connect/packages/ibm-api-connect-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ibm-api-connect-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-api-connect/packages/ibm-api-connect-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ibm-api-connect-packages.yml
 - group: auth
   href: https://artifacts.apis.io/ibm-api-connect/well-known/ibm-api-connect-apis-security.txt
   title: ''
@@ -507,7 +521,7 @@ description: IBM API Connect is a comprehensive API management platform that ena
 finops:
 - has_sources: true
   method: derived
-  name: Ibm Api Connect Finops
+  name: IBM API Connect Finops
   primary_unit: ''
   service_category: ''
   slug: ibm-api-connect-finops
@@ -987,21 +1001,21 @@ modified: '2026-10-15'
 name: IBM API Connect
 nav: Providers
 network: true
-overview: 'IBM API Connect publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Platform - Cloud Management API, Analytics API, Consumer Analytics API, and 41 more. Tagged areas include API Gateway, API Management, Developer Portal, Developer Tools, and IBM.
+overview: 'IBM API Connect publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Platform - Cloud Management API, Analytics API, Consumer Analytics API, and 41 more. Tagged areas include API Gateway, API Management, Developer Portal, Developer Tools, and IBM.
 
 
   The IBM API Connect catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IBM API Connect''s developer surface includes authentication, signup flow, documentation, getting-started guide, API reference, support, pricing, and 45 more developer resources.'
+  IBM API Connect''s developer surface includes authentication, signup flow, documentation, getting-started guide, API reference, support, pricing, and 47 more developer resources.'
 plans:
-- name: Ibm Api Connect Plans Pricing
+- name: IBM API Connect Plans Pricing
   plan_count: 6
   slug: ibm-api-connect-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Ibm Api Connect Rate Limits
+  name: IBM API Connect Rate Limits
   slug: ibm-api-connect-rate-limits
 rules:
 - authorship: unmarked
@@ -1016,29 +1030,46 @@ rules:
     warn: 0
   slug: ibm-api-connect-rules
 scopes:
-- name: Ibm Api Connect Scopes
+- name: IBM API Connect Scopes
   scope_count: 35
   slug: ibm-api-connect-scopes
   summary_line: 35 scopes · password/authorizationCode/implicit/clientCredentials
 score:
   band: strong
-  composite: 58.7
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.37
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 80.3
     catalog_earned_first_party: 24.0
     catalog_gap: 34.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 1.5
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 8.3
-    contract_quality: 59.8
-    developer_ergonomics: 38.7
-    discoverability: 78.3
-    operational_transparency: 68.4
-  previous_composite: 61.9
+    contract_quality: 59.9
+    developer_ergonomics: 66.1
+    discoverability: 85.0
+    operational_transparency: 71.4
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1055,8 +1086,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1064,20 +1095,20 @@ score:
 screenshot: https://apis.io/screenshots/ibm-api-connect/ibm-api-connect-2026-06-20T183145.png
 security:
 - kind: authentication
-  name: Ibm Api Connect Authentication
+  name: IBM API Connect Authentication
   slug: ibm-api-connect-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Ibm Api Connect Domain Security
+  name: IBM API Connect Domain Security
   slug: ibm-api-connect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibm Api Connect Vulnerability Disclosure
+  name: IBM API Connect Vulnerability Disclosure
   slug: ibm-api-connect-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 5
 skills:
-- name: ibm-api-connect-configured-xslt-transformation-alias-create-
+- name: ibm-api-connect-configured-xslt-transformation-alias-create
   slug: ibm-api-connect-configured-xslt-transformation-alias-create-
 - name: ibm-api-connect-configured-xslt-transformation-alias-create
   slug: ibm-api-connect-configured-xslt-transformation-alias-create

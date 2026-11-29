@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Later's social media scheduling and management platform providing visual content planning, scheduling, analytics, and influencer marketing capabilities across major social platforms.
@@ -1129,6 +1133,31 @@ common:
   title: ''
   type: Documentation
   url: https://help-influence.later.com/hc/en-us
+- group: commercial
+  href: https://artifacts.apis.io/later/terms/later-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/later-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/later/privacy/later-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/later-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/later/eligibility/later-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/later-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/later/ai-preferences/later-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/later-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/later/data-license/later-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/later-data-license.yml
 created: '2026-06-13'
 description: Later is a visual social media scheduling and influencer marketing platform that enables brands, agencies, and creators to plan, schedule, and publish content across Instagram, TikTok, Facebook, Pinterest, LinkedIn, Threads, and YouTube. The platform offers a media library, analytics, Link in Bio tools, social inbox, content approval workflows, and AI-powered scheduling optimization. Later also provides enterprise influencer marketing campaign management and creator network services.
 finops:
@@ -1145,13 +1174,13 @@ modified: '2026-09-16'
 name: Later
 nav: Providers
 network: true
-overview: 'Later publishes 181 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Groups API, Action Group Brief API, Action Group Bulk Scheduled Messages API, and 178 more. Tagged areas include Social Media, Scheduling, Instagram, TikTok, and Influencer Marketing.
+overview: 'Later publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 181 APIs, including Action Groups API, Action Group Brief API, Action Group Bulk Scheduled Messages API, and 178 more. Tagged areas include Social Media, Scheduling, Instagram, TikTok, and Influencer Marketing.
 
 
   The Later catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Later''s developer surface includes documentation, engineering blog, pricing, API reference, authentication, signup flow, support, and 31 more developer resources.'
+  Later''s developer surface includes documentation, engineering blog, pricing, API reference, authentication, signup flow, support, and 36 more developer resources.'
 plans:
 - name: Later Plans Pricing
   plan_count: 3
@@ -1159,7 +1188,7 @@ plans:
 - name: Later Price Estimates
   plan_count: 0
   slug: later-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Later Rate Limits
@@ -1179,9 +1208,26 @@ rules:
   slug: later-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 54.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -1189,13 +1235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 53.2
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 60.8
+    operational_transparency: 35.7
+  previous_composite: 59.5
   provenance:
     conformance: derived
     contracts:
@@ -1211,8 +1257,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

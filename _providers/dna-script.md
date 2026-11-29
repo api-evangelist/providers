@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The GraphQL API behind DNA Script's SYNTAX Console Software — the fleet-management layer customers use to design plate templates, upload oligo sequence files, schedule and start synthesis runs, monito
@@ -136,6 +140,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCxFbsx6YvSeqMM9oFzwaXQg
+- group: other
+  href: https://artifacts.apis.io/dna-script/privacy/dna-script-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dna-script-privacy-policy.yml
 created: '2026-08-04'
 description: DNA Script is a synthetic-biology company founded in 2014 in Paris, France, with US operations in South San Francisco, that pioneered Enzymatic DNA Synthesis (EDS) — a water-based, template-free, lower-carbon alternative to phosphoramidite chemistry. Its flagship product, the SYNTAX System, is a benchtop DNA printer that synthesizes, desalts, quantifies and normalizes up to 96 custom oligonucleotides in parallel (up to 120 nt on-instrument, up to 500 nt via ordered EDS oligos), giving laboratories same-day, on-premise production of custom DNA. The instrument is paired with SYNTAX System Software on the instrument touchscreen and a separate Console Software layer — offered cloud-hosted or on-premises — through which customers upload sequence files, design plate templates, schedule and monitor synthesis runs across a fleet of instruments, track reagent and consumable levels, and review run reports. The company also markets the ENCODEX DNA biomanufacturing platform for larger-scale
   enzymatic DNA production. DNA Script publishes no public developer portal, no OpenAPI and no documented API program; the Console Software is reached through a customer-authenticated GraphQL endpoint at syntax.dnascript.com.
@@ -148,13 +157,24 @@ network: true
 overview: 'DNA Script is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Synthetic Biology, Life Sciences, and DNA Synthesis.
 
 
-  DNA Script''s developer surface includes FAQ, support, engineering blog, product news, YouTube channel, and 16 more developer resources.'
-random_paper: 5
+  DNA Script''s developer surface includes FAQ, support, engineering blog, product news, YouTube channel, and 17 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 20.8
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 12.1
+      score: 7.0
+      weight: 0.15
+    base: 23.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.72
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -162,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 7.1
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 20.8
+  previous_composite: 22.7
   provenance:
     conformance: derived
   regulatory:
@@ -176,9 +196,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/dna-script/dna-script-2026-08-07T164437.png
 security:
 - kind: authentication
-  name: Dna Script Authentication
+  name: DNA Script Authentication
   slug: dna-script-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Dna Script Domain Security
+  name: DNA Script Domain Security
   slug: dna-script-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dna-script

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -115,6 +119,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/hirelogic-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/hirelogic/terms/hirelogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hirelogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hirelogic/privacy/hirelogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hirelogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hirelogic/eligibility/hirelogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hirelogic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hirelogic/data-license/hirelogic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hirelogic-data-license.yml
 coverage:
   checked: '2026-08-22'
   detail: 'HireLogic, Inc. sells AI interview intelligence purely as an end-user SaaS app: /developers, /api and /docs all 404 on hirelogic.com, its only API host api.hirelogic.com is a private AWS API Gateway that 403s every anonymous request, and its ATS connectivity is consumed from the Merge unified API rather than exposed as one.'
@@ -143,21 +167,32 @@ network: true
 overview: 'HireLogic is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, Recruiting, Talent Acquisition, and Interview Intelligence.
 
 
-  HireLogic''s developer surface includes engineering blog, signup flow, support, and 14 more developer resources.'
+  HireLogic''s developer surface includes engineering blog, signup flow, support, and 18 more developer resources.'
 plans:
-- name: Hirelogic Plans Pricing
+- name: HireLogic Plans Pricing
   plan_count: 0
   slug: hirelogic-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Hirelogic Rate Limits
+  name: HireLogic Rate Limits
   slug: hirelogic-rate-limits
 score:
   band: emerging
-  composite: 16.0
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 18.8
+      score: 16.4
+      weight: 0.15
+    base: 15.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.3
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -165,13 +200,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 16.0
+  previous_composite: 15.3
   provenance:
     conformance: first-party
   regulatory:
@@ -179,9 +214,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,7 +225,7 @@ score:
 screenshot: https://apis.io/screenshots/hirelogic/hirelogic-2026-09-02T145737.png
 security:
 - kind: domain-security
-  name: Hirelogic Domain Security
+  name: HireLogic Domain Security
   slug: hirelogic-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: hirelogic

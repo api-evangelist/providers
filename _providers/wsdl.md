@@ -4,6 +4,6 @@ layout: provider
 name: wsdl
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 0
 slug: wsdl
 ---

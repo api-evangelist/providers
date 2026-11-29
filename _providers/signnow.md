@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Signnow Agentic Access
+  name: SignNow Agentic Access
   operation_count: 22
   slug: signnow-agentic-access
   summary_line: 22 operations · 12 acting
@@ -218,19 +223,39 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/signnow/sn-api-helper-mcp
+- group: commercial
+  href: https://artifacts.apis.io/signnow/terms/signnow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signnow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signnow/eligibility/signnow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signnow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/signnow/ai-preferences/signnow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/signnow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/signnow/data-license/signnow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signnow-data-license.yml
 created: '2026-05-02'
 description: SignNow is an e-signature platform by airSlate that enables businesses to send, sign, and manage legally binding documents electronically. It provides a REST API for embedding e-signature workflows, document creation, template management, and bulk signing operations into any application.
 examples:
 - key_count: 4
-  name: Signnow Send Signature Invite Example
+  name: SignNow Send Signature Invite Example
   slug: signnow-send-signature-invite-example
 - key_count: 4
-  name: Signnow Upload Document Example
+  name: SignNow Upload Document Example
   slug: signnow-upload-document-example
 finops:
 - has_sources: true
   method: derived
-  name: Signnow Finops
+  name: SignNow Finops
   primary_unit: month / billed annually
   service_category: ''
   slug: signnow-finops
@@ -241,7 +266,7 @@ json_schemas:
   property_count: 13
   slug: signnow-document
 json_structures:
-- name: Signnow Document Structure
+- name: SignNow Document Structure
   property_count: 0
   slug: signnow-document-structure
 jsonld:
@@ -261,24 +286,24 @@ modified: '2026-05-19'
 name: SignNow
 nav: Providers
 network: true
-overview: 'SignNow publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documents API, Envelopes API, and 4 more. Tagged areas include E-Signature, Document Management, and Workflow Automation.
+overview: 'SignNow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Documents API, Envelopes API, and 4 more. Tagged areas include E-Signature, Document Management, and Workflow Automation.
 
 
   The SignNow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SignNow''s developer surface includes authentication, documentation, release notes, pricing, engineering blog, and 15 more developer resources.'
+  SignNow''s developer surface includes authentication, documentation, release notes, pricing, engineering blog, and 19 more developer resources.'
 plans:
-- name: Signnow Plans Pricing
+- name: SignNow Plans Pricing
   plan_count: 4
   slug: signnow-plans-pricing
-- name: Signnow Price Estimates
+- name: SignNow Price Estimates
   plan_count: 0
   slug: signnow-price-estimates
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Signnow Rate Limits
+  name: SignNow Rate Limits
   slug: signnow-rate-limits
 rules:
 - authorship: generated
@@ -306,9 +331,26 @@ rules:
   slug: signnow-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.97
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -316,13 +358,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 13.6
-    contract_quality: 54.6
+    contract_quality: 59.8
     developer_ergonomics: 45.2
-    discoverability: 60.0
-    operational_transparency: 36.8
-  previous_composite: 47.3
+    discoverability: 66.7
+    operational_transparency: 35.7
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -337,8 +379,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,11 +388,11 @@ score:
 screenshot: https://apis.io/screenshots/signnow/signnow-2026-06-20T193914.png
 security:
 - kind: authentication
-  name: Signnow Authentication
+  name: SignNow Authentication
   slug: signnow-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Signnow Domain Security
+  name: SignNow Domain Security
   slug: signnow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: signnow

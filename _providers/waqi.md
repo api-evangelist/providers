@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Waqi Agentic Access
+  name: World Air Quality Index (WAQI) Agentic Access
   operation_count: 5
   slug: waqi-agentic-access
   summary_line: 5 operations
@@ -53,16 +57,19 @@ api_count: 1
 apis:
 - baseURL: https://api.waqi.info
   baseurl_source: declared
+  conformant_ops: 1
   description: Air quality feed endpoints for city, geo, and IP-based queries
   name: World Air Quality Index (WAQI) Feed API
   slug: waqi-feed-api
 - baseURL: https://api.waqi.info
   baseurl_source: declared
+  conformant_ops: 0
   description: Map tile and station boundary queries
   name: World Air Quality Index (WAQI) Map API
   slug: waqi-map-api
 - baseURL: https://api.waqi.info
   baseurl_source: declared
+  conformant_ops: 1
   description: Search for monitoring stations by keyword
   name: World Air Quality Index (WAQI) Search API
   slug: waqi-search-api
@@ -143,7 +150,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Waqi Finops
+  name: World Air Quality Index (WAQI) Finops
   primary_unit: ''
   service_category: ''
   slug: waqi-finops
@@ -163,7 +170,7 @@ modified: '2026-06-13'
 name: World Air Quality Index (WAQI)
 nav: Providers
 network: true
-overview: 'World Air Quality Index (WAQI) publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Feed API, Map API, and Search API. Tagged areas include Air Quality, AQI, Environment, Pollution, and Real-Time Data.
+overview: 'World Air Quality Index (WAQI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Feed API, Map API, and Search API. Tagged areas include Air Quality, AQI, Environment, Pollution, and Real-Time Data.
 
 
   The World Air Quality Index (WAQI) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -171,13 +178,13 @@ overview: 'World Air Quality Index (WAQI) publishes 3 API contracts indexed on t
 
   World Air Quality Index (WAQI)''s developer surface includes authentication, documentation, pricing, and 8 more developer resources.'
 plans:
-- name: Waqi Plans Pricing
+- name: World Air Quality Index (WAQI) Plans Pricing
   plan_count: 2
   slug: waqi-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Waqi Rate Limits
+  name: World Air Quality Index (WAQI) Rate Limits
   slug: waqi-rate-limits
 rules:
 - authorship: generated
@@ -193,9 +200,20 @@ rules:
   slug: waqi-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 32.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -203,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 57.6
+    contract_quality: 65.3
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.5
+    operational_transparency: 9.5
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
     contracts:
@@ -222,9 +240,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,11 +251,11 @@ score:
 screenshot: https://apis.io/screenshots/waqi/waqi-2026-06-20T201226.png
 security:
 - kind: authentication
-  name: Waqi Authentication
+  name: World Air Quality Index (WAQI) Authentication
   slug: waqi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Waqi Domain Security
+  name: World Air Quality Index (WAQI) Domain Security
   slug: waqi-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: waqi

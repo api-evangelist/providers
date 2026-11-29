@@ -12,37 +12,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: verified
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Anilist Agentic Access
+  name: AniList Agentic Access
   operation_count: 4
   slug: anilist-agentic-access
   summary_line: 4 operations · 2 acting
@@ -202,92 +206,117 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: commercial
+  href: https://artifacts.apis.io/anilist/terms/anilist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anilist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anilist/privacy/anilist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anilist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anilist/eligibility/anilist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anilist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anilist/ai-preferences/anilist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anilist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anilist/data-license/anilist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anilist-data-license.yml
 created: '2026-05-28'
 description: AniList is an anime and manga database, tracking, and social platform serving over 500,000 anime and manga entries along with character, staff, studio, user, activity, review, recommendation, and forum thread data. The primary developer surface is a free public GraphQL API at https://graphql.anilist.co, with OAuth2 authentication (Authorization Code, Implicit, and Auth Pin flows) for read/write operations against user list and social data.
 examples:
 - key_count: 6
-  name: Anilist Airingschedule Example
+  name: AniList Airingschedule Example
   slug: anilist-airingschedule-example
 - key_count: 15
-  name: Anilist Character Example
+  name: AniList Character Example
   slug: anilist-character-example
 - key_count: 2
-  name: Anilist Characterimage Example
+  name: AniList Characterimage Example
   slug: anilist-characterimage-example
 - key_count: 8
-  name: Anilist Charactername Example
+  name: AniList Charactername Example
   slug: anilist-charactername-example
 - key_count: 3
-  name: Anilist Fuzzydate Example
+  name: AniList Fuzzydate Example
   slug: anilist-fuzzydate-example
 - key_count: 4
-  name: Anilist Graphqlerror Example
+  name: AniList Graphqlerror Example
   slug: anilist-graphqlerror-example
 - key_count: 3
-  name: Anilist Graphqlrequest Example
+  name: AniList Graphqlrequest Example
   slug: anilist-graphqlrequest-example
 - key_count: 3
-  name: Anilist Graphqlresponse Example
+  name: AniList Graphqlresponse Example
   slug: anilist-graphqlresponse-example
 - key_count: 55
-  name: Anilist Media Example
+  name: AniList Media Example
   slug: anilist-media-example
 - key_count: 4
-  name: Anilist Mediacoverimage Example
+  name: AniList Mediacoverimage Example
   slug: anilist-mediacoverimage-example
 - key_count: 20
-  name: Anilist Medialist Example
+  name: AniList Medialist Example
   slug: anilist-medialist-example
 - key_count: 5
-  name: Anilist Medialistcollection Example
+  name: AniList Medialistcollection Example
   slug: anilist-medialistcollection-example
 - key_count: 9
-  name: Anilist Mediatag Example
+  name: AniList Mediatag Example
   slug: anilist-mediatag-example
 - key_count: 4
-  name: Anilist Mediatitle Example
+  name: AniList Mediatitle Example
   slug: anilist-mediatitle-example
 - key_count: 5
-  name: Anilist Pageinfo Example
+  name: AniList Pageinfo Example
   slug: anilist-pageinfo-example
 - key_count: 6
-  name: Anilist Recommendation Example
+  name: AniList Recommendation Example
   slug: anilist-recommendation-example
 - key_count: 16
-  name: Anilist Review Example
+  name: AniList Review Example
   slug: anilist-review-example
 - key_count: 27
-  name: Anilist Staff Example
+  name: AniList Staff Example
   slug: anilist-staff-example
 - key_count: 2
-  name: Anilist Staffimage Example
+  name: AniList Staffimage Example
   slug: anilist-staffimage-example
 - key_count: 7
-  name: Anilist Staffname Example
+  name: AniList Staffname Example
   slug: anilist-staffname-example
 - key_count: 7
-  name: Anilist Studio Example
+  name: AniList Studio Example
   slug: anilist-studio-example
 - key_count: 22
-  name: Anilist Thread Example
+  name: AniList Thread Example
   slug: anilist-thread-example
 - key_count: 14
-  name: Anilist Threadcomment Example
+  name: AniList Threadcomment Example
   slug: anilist-threadcomment-example
 - key_count: 5
-  name: Anilist Tokenrequest Example
+  name: AniList Tokenrequest Example
   slug: anilist-tokenrequest-example
 - key_count: 4
-  name: Anilist Tokenresponse Example
+  name: AniList Tokenresponse Example
   slug: anilist-tokenresponse-example
 - key_count: 23
-  name: Anilist User Example
+  name: AniList User Example
   slug: anilist-user-example
 - key_count: 2
-  name: Anilist Useravatar Example
+  name: AniList Useravatar Example
   slug: anilist-useravatar-example
 - key_count: 10
-  name: Anilist Useroptions Example
+  name: AniList Useroptions Example
   slug: anilist-useroptions-example
 features:
 - description: 500,000+ anime and manga entries with rich metadata including titles, formats, statuses, episodes, chapters, durations, genres, tags, scores, popularity, trends, external links, and relations.
@@ -315,7 +344,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Anilist Finops
+  name: AniList Finops
   primary_unit: ''
   service_category: ''
   slug: anilist-finops
@@ -422,88 +451,88 @@ json_schemas:
   property_count: 10
   slug: anilist-useroptions
 json_structures:
-- name: Anilist Airingschedule Structure
+- name: AniList Airingschedule Structure
   property_count: 6
   slug: anilist-airingschedule-structure
-- name: Anilist Character Structure
+- name: AniList Character Structure
   property_count: 15
   slug: anilist-character-structure
-- name: Anilist Characterimage Structure
+- name: AniList Characterimage Structure
   property_count: 2
   slug: anilist-characterimage-structure
-- name: Anilist Charactername Structure
+- name: AniList Charactername Structure
   property_count: 8
   slug: anilist-charactername-structure
-- name: Anilist Fuzzydate Structure
+- name: AniList Fuzzydate Structure
   property_count: 3
   slug: anilist-fuzzydate-structure
-- name: Anilist Graphqlerror Structure
+- name: AniList Graphqlerror Structure
   property_count: 4
   slug: anilist-graphqlerror-structure
-- name: Anilist Graphqlrequest Structure
+- name: AniList Graphqlrequest Structure
   property_count: 3
   slug: anilist-graphqlrequest-structure
-- name: Anilist Graphqlresponse Structure
+- name: AniList Graphqlresponse Structure
   property_count: 3
   slug: anilist-graphqlresponse-structure
-- name: Anilist Media Structure
+- name: AniList Media Structure
   property_count: 55
   slug: anilist-media-structure
-- name: Anilist Mediacoverimage Structure
+- name: AniList Mediacoverimage Structure
   property_count: 4
   slug: anilist-mediacoverimage-structure
-- name: Anilist Medialist Structure
+- name: AniList Medialist Structure
   property_count: 20
   slug: anilist-medialist-structure
-- name: Anilist Medialistcollection Structure
+- name: AniList Medialistcollection Structure
   property_count: 5
   slug: anilist-medialistcollection-structure
-- name: Anilist Mediatag Structure
+- name: AniList Mediatag Structure
   property_count: 9
   slug: anilist-mediatag-structure
-- name: Anilist Mediatitle Structure
+- name: AniList Mediatitle Structure
   property_count: 4
   slug: anilist-mediatitle-structure
-- name: Anilist Pageinfo Structure
+- name: AniList Pageinfo Structure
   property_count: 5
   slug: anilist-pageinfo-structure
-- name: Anilist Recommendation Structure
+- name: AniList Recommendation Structure
   property_count: 6
   slug: anilist-recommendation-structure
-- name: Anilist Review Structure
+- name: AniList Review Structure
   property_count: 16
   slug: anilist-review-structure
-- name: Anilist Staff Structure
+- name: AniList Staff Structure
   property_count: 27
   slug: anilist-staff-structure
-- name: Anilist Staffimage Structure
+- name: AniList Staffimage Structure
   property_count: 2
   slug: anilist-staffimage-structure
-- name: Anilist Staffname Structure
+- name: AniList Staffname Structure
   property_count: 7
   slug: anilist-staffname-structure
-- name: Anilist Studio Structure
+- name: AniList Studio Structure
   property_count: 7
   slug: anilist-studio-structure
-- name: Anilist Thread Structure
+- name: AniList Thread Structure
   property_count: 22
   slug: anilist-thread-structure
-- name: Anilist Threadcomment Structure
+- name: AniList Threadcomment Structure
   property_count: 14
   slug: anilist-threadcomment-structure
-- name: Anilist Tokenrequest Structure
+- name: AniList Tokenrequest Structure
   property_count: 5
   slug: anilist-tokenrequest-structure
-- name: Anilist Tokenresponse Structure
+- name: AniList Tokenresponse Structure
   property_count: 4
   slug: anilist-tokenresponse-structure
-- name: Anilist User Structure
+- name: AniList User Structure
   property_count: 23
   slug: anilist-user-structure
-- name: Anilist Useravatar Structure
+- name: AniList Useravatar Structure
   property_count: 2
   slug: anilist-useravatar-structure
-- name: Anilist Useroptions Structure
+- name: AniList Useroptions Structure
   property_count: 10
   slug: anilist-useroptions-structure
 jsonld:
@@ -522,12 +551,12 @@ overview: 'AniList is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The AniList catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AniList''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, developer console, and 24 more developer resources.'
+  AniList''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, developer console, and 29 more developer resources.'
 plans:
-- name: Anilist Plans Pricing
+- name: AniList Plans Pricing
   plan_count: 2
   slug: anilist-plans-pricing
-random_paper: 12
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -553,15 +582,32 @@ rules:
     warn: 22
   slug: anilist-rules
 scopes:
-- name: Anilist Scopes
+- name: AniList Scopes
   scope_count: 0
   slug: anilist-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.3
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.48
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 63.5
     catalog_earned_first_party: 8.0
     catalog_gap: 51.5
@@ -569,13 +615,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 68.1
     contract_governance: 13.6
-    contract_quality: 28.5
+    contract_quality: 32.2
     developer_ergonomics: 71.4
-    discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 47.3
+    discoverability: 71.4
+    operational_transparency: 19.0
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     contracts:
@@ -588,9 +634,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -598,11 +644,11 @@ score:
 screenshot: https://apis.io/screenshots/anilist/anilist-2026-06-20T172003.png
 security:
 - kind: authentication
-  name: Anilist Authentication
+  name: AniList Authentication
   slug: anilist-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Anilist Domain Security
+  name: AniList Domain Security
   slug: anilist-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: anilist

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Unified social media API and MCP platform
@@ -57,7 +61,7 @@ apis:
   description: This is the public-facing OpenAPI contract for WoopSocial. It supports scheduling posts for various social media platforms such as Facebook, Instagram, LinkedIn, LinkedIn Pages, Pinterest, TikTok, X (
   name: woopsocial-com Out.Openapi API
   slug: woopsocial-com-out-openapi-api
-artifact_total: 17
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Woopsocial Com Webhooks
@@ -189,8 +193,36 @@ common:
   title: ''
   type: TermsOfService
   url: https://woopsocial.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/woopsocial-com/terms/woopsocial-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/woopsocial-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/woopsocial-com/privacy/woopsocial-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/woopsocial-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/woopsocial-com/eligibility/woopsocial-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/woopsocial-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/woopsocial-com/ai-preferences/woopsocial-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/woopsocial-com-ai-preferences.yml
 created: '2026-10-31'
 description: WoopSocial provides a unified social media API and a Multi‑Channel Publishing (MCP) platform for AI agents and developers. It offers tools for engagement calculation, image resizing, UTM generation, and content scheduling across major platforms like X/Twitter, LinkedIn, Pinterest, Instagram, Threads, BlueSky, Facebook, TikTok, and YouTube. The service includes a developer portal, pricing plans, and comprehensive documentation for integrating social media functionalities into applications.
+finops:
+- has_sources: true
+  method: derived
+  name: woopsocial-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: woopsocial-com-finops
+  template: false
 image: https://woopsocial.com/images/WoopSocial%20Featured%20Image.png
 json_schemas:
 - name: CreateOAuthAuthorizationRequest
@@ -224,18 +256,18 @@ modified: '2026-10-31'
 name: woopsocial-com
 nav: Providers
 network: true
-overview: 'woopsocial-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Openapi API, Out.Openapi API, and 1 more. Tagged areas include Company, Social Media, MCP, and AI Agents.
+overview: 'woopsocial-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Openapi API, Out.Openapi API, and 1 more. Tagged areas include Company, Social Media, MCP, and AI Agents.
 
 
   The woopsocial-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  woopsocial-com''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 22 more developer resources.'
+  woopsocial-com''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 26 more developer resources.'
 plans:
-- name: Woopsocial Com Plans Pricing
+- name: woopsocial-com Plans Pricing
   plan_count: 4
   slug: woopsocial-com-plans-pricing
-random_paper: 12
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -251,23 +283,46 @@ rules:
   slug: woopsocial-com-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.09
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 56.2
-    developer_ergonomics: 32.7
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 48.0
+    contract_quality: 58.5
+    developer_ergonomics: 44.6
+    discoverability: 75.0
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.8
   provenance:
     conformance: derived
     mcp: unknown
@@ -277,21 +332,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Woopsocial Com Authentication
+  name: woopsocial-com Authentication
   slug: woopsocial-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Woopsocial Com Domain Security
+  name: woopsocial-com Domain Security
   slug: woopsocial-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

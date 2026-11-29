@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -116,6 +120,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.heex.io/en-gb/privacy
+- group: commercial
+  href: https://artifacts.apis.io/heex-technologies/terms/heex-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heex-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heex-technologies/privacy/heex-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heex-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heex-technologies/eligibility/heex-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heex-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/heex-technologies/ai-preferences/heex-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/heex-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/heex-technologies/data-license/heex-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heex-technologies-data-license.yml
 created: '2026-07-17'
 description: Heex Technologies builds the Smart-Data Platform, an event-based data management solution for autonomous systems, robotics, and ADAS/AD vehicles. Instead of moving raw big data off fleets, Heex lets engineering teams define Smart Events with pre-set triggers so software agents capture only the most relevant, context-rich data ("Smart-Data") directly at the edge or in the cloud. The platform spans a Heex Agent/SDK deployed on robots and vehicles (Ubuntu x86_64/ARM, ROS/ROS2), a Heex CLI for operating the SDK and Heex Cloud, and a web platform for triggers, events, recordings, and fleet monitoring. It is used across AMRs, industrial robots, smart mobility, and off-road autonomy, with customers and partners including NVIDIA, Siemens, RATP, Vinci, Stanley Robotics, Apex.AI and Helm.AI. Backed by Techstars, Google for Startups, and AWS Activate.
 image: https://images.prismic.io/heex/Zy4gYa8jQArT0o-N_HomePAge.png?auto=format,compress
@@ -127,13 +156,24 @@ network: true
 overview: 'Heex Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Autonomous Systems, Robotics, Autonomous Vehicles, and ADAS.
 
 
-  Heex Technologies'' developer surface includes engineering blog, documentation, getting-started guide, CLI, authentication, changelog, support, and 10 more developer resources.'
-random_paper: 3
+  Heex Technologies'' developer surface includes engineering blog, documentation, getting-started guide, CLI, authentication, changelog, support, and 15 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 17.7
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 20.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.79
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,21 +181,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 17.7
+  previous_composite: 19.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

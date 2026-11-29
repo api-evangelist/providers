@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OpenID Connect / OAuth 2.0 authorization server that authenticates E.ON Next customers into the online account and mobile app. It is an Auth0-hosted E.ON group CIAM tenant (certificate CN eon-next
@@ -130,6 +134,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.eonnext.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/eon-next/terms/eon-next-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eon-next-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eon-next/eligibility/eon-next-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eon-next-eligibility.yml
 created: '2026-07-27'
 description: 'E.ON Next Energy Limited is the United Kingdom retail supply arm of the E.ON Group, formed after E.ON''s 2019 acquisition of npower and serving roughly five million British households and small businesses with electricity, gas, smart meters, solar, home batteries, heat pumps and EV charging tariffs. It sits at the retail end of the GB energy value chain — buying wholesale, settling through Elexon, reading SMETS2 smart meters over the licensed Smart DCC network, and billing the customer — and it runs its entire operation on Kraken, the API-first, GraphQL-based energy operating system licensed from Kraken Technologies (Octopus Energy Group), onto which 5.8 million customers were migrated between June 2020 and June 2022. Its API posture is the exact opposite of its platform''s reputation: the Kraken architecture underneath is API-first, but almost nothing is published outward. There is no developer portal, no API documentation, no OpenAPI, and no third-party route to a customer''s
   usage or billing data; developer.eonnext.com and docs.eonnext.com do not resolve, and both api.eonnext.com and data.eonnext.com answer every path with an unauthenticated AWS API Gateway 403 "Missing Authentication Token". The one machine-readable contract E.ON Next does publish is its customer identity layer — auth.eonnext.com, an Auth0 CIAM tenant, serves a complete anonymous OpenID Connect / RFC 8414 discovery document and JWKS — which describes how a customer signs in, not how a developer gets access. Britain mandated the metering infrastructure, not the data right: E.ON Next is bound by the Smart Energy Code and the DCC, which is live and implemented, but no consumer data-portability mandate equivalent to Australia''s CDR or Ontario''s Green Button applies to it, and none of the open GB market data (NESO Carbon Intensity, Elexon BSC, DNO open-data portals) originates here. Consumer data is closed, market data is published by other parties, and the only public contract is identity.'
@@ -142,18 +156,29 @@ network: true
 overview: 'E.ON Next is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
-  E.ON Next''s developer surface includes authentication, engineering blog, support, pricing, and 15 more developer resources.'
-random_paper: 22
+  E.ON Next''s developer surface includes authentication, engineering blog, support, pricing, and 17 more developer resources.'
+random_paper: 8
 scopes:
-- name: Eon Next Scopes
+- name: E.ON Next Scopes
   scope_count: 14
   slug: eon-next-scopes
   summary_line: 14 scopes · authorizationCode/implicit/clientCredentials/deviceCode
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.44
+      facet: regulatory
+      mean: 13.2
+      score: 36.1
+      weight: 0.15
+    base: 21.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.77
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -161,12 +186,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -175,7 +200,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.6
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -184,8 +209,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 36.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,15 +219,15 @@ score:
 screenshot: https://apis.io/screenshots/eon-next/eon-next-2026-08-07T164948.png
 security:
 - kind: authentication
-  name: Eon Next Authentication
+  name: E.ON Next Authentication
   slug: eon-next-authentication
   summary_line: openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Eon Next Domain Security
+  name: E.ON Next Domain Security
   slug: eon-next-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Eon Next Vulnerability Disclosure
+  name: E.ON Next Vulnerability Disclosure
   slug: eon-next-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: eon-next

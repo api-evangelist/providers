@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -112,6 +116,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://advisorfinder.com/app/assessment
+- group: commercial
+  href: https://artifacts.apis.io/advisorfinder-com/terms/advisorfinder-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advisorfinder-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advisorfinder-com/privacy/advisorfinder-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advisorfinder-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advisorfinder-com/eligibility/advisorfinder-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advisorfinder-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/advisorfinder-com/ai-preferences/advisorfinder-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/advisorfinder-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/advisorfinder-com/data-license/advisorfinder-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advisorfinder-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found after probing standard locations on advisorfinder.com and api.advisorfinder.com.
@@ -135,40 +164,57 @@ network: true
 overview: 'AdvisorFinder is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Advisor, Fintech, Marketplace, and Free.
 
 
-  AdvisorFinder''s developer surface includes changelog, engineering blog, pricing, support, getting-started guide, and 11 more developer resources.'
+  AdvisorFinder''s developer surface includes changelog, engineering blog, pricing, support, getting-started guide, and 16 more developer resources.'
 plans:
-- name: Advisorfinder Com Plans Pricing
+- name: AdvisorFinder Plans Pricing
   plan_count: 3
   slug: advisorfinder-com-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Advisorfinder Com Rate Limits
+  name: AdvisorFinder Rate Limits
   slug: advisorfinder-com-rate-limits
 scopes:
-- name: Advisorfinder Com Scopes
+- name: AdvisorFinder Scopes
   scope_count: 0
   slug: advisorfinder-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 19.3
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 26.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.06
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 49.1
-    operational_transparency: 7.9
-  previous_composite: 27.4
+    developer_ergonomics: 19.0
+    discoverability: 57.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.1
   provenance:
     conformance: unknown
     mcp: derived
@@ -177,21 +223,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Advisorfinder Com Authentication
+  name: AdvisorFinder Authentication
   slug: advisorfinder-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Advisorfinder Com Domain Security
+  name: AdvisorFinder Domain Security
   slug: advisorfinder-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: advisorfinder-com

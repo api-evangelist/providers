@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The first-party HTTP API behind the Vidjet embed and the Vidjet platform plugins, served from https://app-api.vidjet.io (Express). Vidjet publishes no developer documentation, reference, or machine-re
@@ -131,6 +135,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/vidjet-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/vidjet/terms/vidjet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vidjet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vidjet/privacy/vidjet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vidjet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vidjet/eligibility/vidjet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vidjet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vidjet/ai-preferences/vidjet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vidjet-ai-preferences.yml
 created: '2026-07-17'
 description: Vidjet is a shoppable video platform for e-commerce that lets merchants embed on-site video without impacting page speed. Merchants build video feeds, tag products inside videos, and display formats such as Stories, Carousel, Bubble, Embed, Popup, and a Sticky Play Button across thousands of product pages. It is a no-code product installed via a JavaScript embed, Google Tag Manager, or platform plugins for Shopify, WooCommerce/WordPress, Magento, Wix, Webflow, PrestaShop, and Salesforce Commerce Cloud, with analytics, multilingual support, and email collection integrations to Klaviyo and Google Sheets. The company behind it is VIDJET TECHNOLOGIES, S.L. of Barcelona, Spain, a Seedcamp portfolio company. Vidjet runs no developer program and publishes no API reference, OpenAPI, SDK, OAuth surface, or webhook catalog. It does operate a first-party HTTP API at app-api.vidjet.io, whose base URL and several endpoints are published by Vidjet itself in the GPL-licensed WordPress plugin
   source and in the public embed script — a real but undocumented API surface, not a product an integrator can build against from published documentation.
@@ -143,7 +167,7 @@ network: true
 overview: 'Vidjet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Video, Shoppable Video, and Shopify.
 
 
-  Vidjet''s developer surface includes documentation, pricing, engineering blog, signup flow, getting-started guide, support, and 13 more developer resources.'
+  Vidjet''s developer surface includes documentation, pricing, engineering blog, signup flow, getting-started guide, support, and 17 more developer resources.'
 plans:
 - name: Vidjet Plans Pricing
   plan_count: 4
@@ -155,9 +179,20 @@ rate_limits:
   slug: vidjet-rate-limits
 score:
   band: thin
-  composite: 33.4
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.1
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -165,13 +200,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 63.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 33.4
+    operational_transparency: 14.3
+  previous_composite: 31.1
   provenance:
     conformance: derived
   regulatory:
@@ -179,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

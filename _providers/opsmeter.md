@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 17.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Opsmeter provides AI cost tracking and control APIs as documented in the Quickstart guide.
@@ -166,6 +170,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/opsmeter-io
+- group: other
+  href: https://artifacts.apis.io/opsmeter/privacy/opsmeter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opsmeter-privacy-policy.yml
 coverage:
   checked: '2026-10-18'
   detail: The API documentation is served as HTML pages without a machine‑readable OpenAPI spec.
@@ -197,18 +206,18 @@ modified: '2026-10-18'
 name: Opsmeter.io
 nav: Providers
 network: true
-overview: 'Opsmeter.io publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Cost Management, Monitoring, and Observability.
+overview: 'Opsmeter.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Artificial Intelligence, Cost Management, Monitoring, and Observability.
 
 
   The Opsmeter.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Opsmeter.io''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 18 more developer resources.'
+  Opsmeter.io''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 19 more developer resources.'
 plans:
-- name: Opsmeter Plans Pricing
+- name: Opsmeter.io Plans Pricing
   plan_count: 5
   slug: opsmeter-plans-pricing
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -223,24 +232,35 @@ rules:
     warn: 0
   slug: opsmeter-rules
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 40.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.48
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 66.0
     catalog_earned_first_party: 12.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 19.7
-    contract_quality: 23.5
-    developer_ergonomics: 26.2
+    contract_quality: 26.1
+    developer_ergonomics: 40.5
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 42.6
+    operational_transparency: 28.6
+  previous_composite: 41.5
   provenance:
     conformance: derived
     contracts:
@@ -254,21 +274,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/opsmeter/opsmeter-2026-11-03T140714.png
 security:
 - kind: authentication
-  name: Opsmeter Authentication
+  name: Opsmeter.io Authentication
   slug: opsmeter-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Opsmeter Domain Security
+  name: Opsmeter.io Domain Security
   slug: opsmeter-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: opsmeter

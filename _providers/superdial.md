@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://robodialer-service-api-9nc4t1p9.uc.gateway.dev
@@ -204,12 +208,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/superdial/terms/superdial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superdial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superdial/privacy/superdial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superdial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superdial/compliance/superdial-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/superdial-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/superdial/eligibility/superdial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superdial-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/superdial/data-license/superdial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/superdial-data-license.yml
 created: '2026-08-29'
 description: 'SuperDial builds voice AI agents that automate high-friction administrative phone calls in healthcare revenue cycle management. Its agents place outbound calls from providers, billing teams and RCM companies to insurance payers — navigating IVR phone trees, holding, and conducting live conversations with payer representatives — and return structured, auditable results. Common workflows include benefits verification, prior authorization, claim status, provider data validation, and credentialing and enrollment outreach. The SuperDial API exposes this as an asynchronous job API: a client submits a "request" against an account-provisioned schema, SuperDial fulfills it across digital and phone modalities, and delivers the structured result by signed webhook or polling. Founded in 2021 in San Francisco as SuperBill by Stanford classmates Sam Schwager and Harrison Caruthers, the company raised a $15M Series A led by SignalFire in 2025.'
 finops:
 - has_sources: true
   method: derived
-  name: Superdial Finops
+  name: SuperDial Finops
   primary_unit: ''
   service_category: ''
   slug: superdial-finops
@@ -224,21 +253,21 @@ modified: '2026-08-29'
 name: SuperDial
 nav: Providers
 network: true
-overview: 'SuperDial publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API, Requests API, and Schemas API. Tagged areas include Company, Healthcare, Revenue Cycle Management, Voice AI, and Insurance.
+overview: 'SuperDial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Authentication API, Requests API, and Schemas API. Tagged areas include Company, Healthcare, Revenue Cycle Management, Voice AI, and Insurance.
 
 
   The SuperDial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SuperDial''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, sandbox, and 23 more developer resources.'
+  SuperDial''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, sandbox, and 28 more developer resources.'
 plans:
-- name: Superdial Plans Pricing
+- name: SuperDial Plans Pricing
   plan_count: 0
   slug: superdial-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Superdial Rate Limits
+  name: SuperDial Rate Limits
   slug: superdial-rate-limits
 rules:
 - authorship: generated
@@ -255,9 +284,26 @@ rules:
   slug: superdial-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 16.6
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -265,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 31.8
     contract_quality: 58.8
     developer_ergonomics: 66.7
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 46.0
+    operational_transparency: 7.1
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     contracts:
@@ -286,9 +332,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -296,15 +342,15 @@ score:
 screenshot: https://apis.io/screenshots/superdial/superdial-2026-09-02T161224.png
 security:
 - kind: authentication
-  name: Superdial Authentication
+  name: SuperDial Authentication
   slug: superdial-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Superdial Domain Security
+  name: SuperDial Domain Security
   slug: superdial-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Superdial Trust Center
+  name: SuperDial Trust Center
   slug: superdial-trust-center
   summary_line: trust center published
 skill_count: 1

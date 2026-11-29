@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Wbiztool Com Agentic Access
+  name: wbiztool-com Agentic Access
   operation_count: 26
   slug: wbiztool-com-agentic-access
   summary_line: 26 operations · 12 acting
@@ -62,6 +66,7 @@ apis:
   slug: wbiztool-com-account-api
 - baseURL: https://wbiztool.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Host files in the workspace Media directory and reuse their URLs.
   name: wbiztool-com Media API
   slug: wbiztool-com-media-api
@@ -85,7 +90,7 @@ apis:
   description: Connect numbers and check which are connected.
   name: wbiztool-com WhatsApp numbers API
   slug: wbiztool-com-whatsapp-numbers-api
-artifact_total: 17
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Wbiztool Com Webhooks
@@ -225,8 +230,36 @@ common:
   title: ''
   type: Contact
   url: https://wbiztool.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/wbiztool-com/terms/wbiztool-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wbiztool-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wbiztool-com/privacy/wbiztool-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wbiztool-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wbiztool-com/eligibility/wbiztool-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wbiztool-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wbiztool-com/ai-preferences/wbiztool-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wbiztool-com-ai-preferences.yml
 created: '2026-10-31'
 description: WbizTool provides a WhatsApp API that lets businesses send messages from their own phone numbers. It offers a simple REST interface, spreadsheet integration, and various tool integrations to automate order updates, payment reminders, and marketing campaigns. Users can start for free with 50 messages, no credit card required, and scale with flexible pricing plans. The platform supports text, images, files, audio, and video, catering to both personal and business numbers.
+finops:
+- has_sources: true
+  method: derived
+  name: wbiztool-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: wbiztool-com-finops
+  template: false
 image: https://wbiztool.com/og/home.png
 jsonld:
 - class_count: 27
@@ -238,15 +271,15 @@ modified: '2026-10-31'
 name: wbiztool-com
 nav: Providers
 network: true
-overview: 'wbiztool-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Media API, Messages API, and 4 more. Tagged areas include Company, WhatsApp, Messaging, Automation, and Business.
+overview: 'wbiztool-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Media API, Messages API, and 4 more. Tagged areas include Company, WhatsApp, Messaging, Automation, and Business.
 
 
   The wbiztool-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  wbiztool-com''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
+  wbiztool-com''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
 plans:
-- name: Wbiztool Com Plans Pricing
+- name: wbiztool-com Plans Pricing
   plan_count: 4
   slug: wbiztool-com-plans-pricing
 random_paper: 6
@@ -264,24 +297,47 @@ rules:
     warn: 1
   slug: wbiztool-com-rules
 score:
-  band: developing
-  composite: 46.3
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.09
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.8
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 67.1
-    developer_ergonomics: 36.3
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 54.8
+    contract_quality: 68.9
+    developer_ergonomics: 51.8
+    discoverability: 73.2
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,21 +353,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Wbiztool Com Authentication
+  name: wbiztool-com Authentication
   slug: wbiztool-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Wbiztool Com Domain Security
+  name: wbiztool-com Domain Security
   slug: wbiztool-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,12 +11,13 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 53.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 16
   human_in_the_loop: 0
   name: Amazon Agentic Access
-  operation_count: 42
+  operation_count: 27
   slug: amazon-agentic-access
-  summary_line: 42 operations · 20 acting
+  summary_line: 27 operations · 16 acting
 api_count: 2
 apis:
 - description: The Amazon Creators API provides programmatic access to Amazon product data for publishers, influencers, and affiliate partners. It is the recommended replacement for the Product Advertising API and r
@@ -65,51 +70,152 @@ apis:
   baseurl_source: declared
   description: Ad group management operations
   name: Amazon Ad Groups API
+  phrasing_intents:
+  - id: listAdGroups
+    intent: List ad groups
+    question: Which ad groups are running under a campaign?
+  - id: createAdGroups
+    intent: Create ad groups for a campaign
+    question: How do I create ad groups for a campaign?
+  phrasing_ops: 2
   slug: amazon-ad-groups-api
 - baseURL: https://advertising-api.amazon.com
   baseurl_source: declared
   description: Campaign management operations
   name: Amazon Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List Sponsored Products campaigns
+    question: Which Sponsored Products campaigns does my profile have?
+  - id: createCampaigns
+    intent: Create Sponsored Products campaigns
+    question: How do I create a new Sponsored Products campaign?
+  - id: updateCampaigns
+    intent: Update Sponsored Products campaigns
+    question: How do I pause or edit several Sponsored Products campaigns at once?
+  - id: getCampaign
+    intent: Get a Sponsored Products campaign
+    question: What are the settings of one Sponsored Products campaign?
+  - id: archiveCampaign
+    intent: Archive a Sponsored Products campaign
+    question: How do I archive a Sponsored Products campaign?
+  phrasing_ops: 5
   slug: amazon-campaigns-api
 - baseURL: https://pay-api.amazon.com/live/v2
   baseurl_source: declared
   description: Manage buyer charge authorizations
   name: Amazon Charge Permissions API
+  phrasing_intents:
+  - id: getChargePermission
+    intent: Get a charge permission
+    question: What is the status of a charge permission I saved for a customer?
+  - id: updateChargePermission
+    intent: Update a charge permission
+    question: Can I change the merchant metadata on a charge permission?
+  - id: closeChargePermission
+    intent: Close a charge permission
+    question: How do I stop a customer's charge permission from being charged again?
+  phrasing_ops: 3
   slug: amazon-charge-permissions-api
 - baseURL: https://pay-api.amazon.com/live/v2
   baseurl_source: declared
   description: Create and manage payment charges
   name: Amazon Charges API
+  phrasing_intents:
+  - id: createCharge
+    intent: Charge a customer's payment
+    question: How do I charge a customer's card through Amazon Pay?
+  - id: getCharge
+    intent: Get a charge's details
+    question: What amount and status does a charge have?
+  - id: captureCharge
+    intent: Capture an authorized charge
+    question: How do I capture a charge that was authorized but not yet captured?
+  - id: cancelCharge
+    intent: Cancel an authorized charge
+    question: How do I cancel a charge that hasn't been captured yet?
+  phrasing_ops: 4
   slug: amazon-charges-api
 - baseURL: https://pay-api.amazon.com/live/v2
   baseurl_source: declared
   description: Manage buyer checkout sessions
   name: Amazon Checkout Sessions API
+  phrasing_intents:
+  - id: createCheckoutSession
+    intent: Start a checkout session
+    question: How do I start a checkout session for a buyer to pay?
+  - id: getCheckoutSession
+    intent: Get a checkout session
+    question: What are the details of a checkout session I created?
+  - id: updateCheckoutSession
+    intent: Update a checkout session
+    question: Can I change the shipping address on a checkout session?
+  - id: completeCheckoutSession
+    intent: Complete a checkout session and charge
+    question: How do I charge a buyer once their checkout session is complete?
+  phrasing_ops: 4
   slug: amazon-checkout-sessions-api
 - baseURL: https://advertising-api.amazon.com
   baseurl_source: declared
   description: Keyword management operations
   name: Amazon Keywords API
+  phrasing_intents:
+  - id: listKeywords
+    intent: List keywords for a campaign
+    question: Which keywords are running in my Sponsored Products campaigns?
+  - id: createKeywords
+    intent: Add keywords to a campaign
+    question: How do I add keywords to a Sponsored Products campaign?
+  phrasing_ops: 2
   slug: amazon-keywords-api
 - baseURL: https://advertising-api.amazon.com
   baseurl_source: declared
   description: Account profile management
   name: Amazon Profiles API
+  phrasing_intents:
+  - id: listProfiles
+    intent: List advertising profiles
+    question: Which advertising profiles belong to my account?
+  phrasing_ops: 1
   slug: amazon-profiles-api
 - baseURL: https://pay-api.amazon.com/live/v2
   baseurl_source: declared
   description: Process refunds on captured charges
   name: Amazon Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a captured charge
+    question: How do I refund a customer's captured charge?
+  - id: getRefund
+    intent: Get a refund's details
+    question: What is the status of a refund I issued?
+  phrasing_ops: 2
   slug: amazon-refunds-api
 - baseURL: https://advertising-api.amazon.com
   baseurl_source: declared
   description: Request Amazon Ads (Sponsored Products) performance reports by record type and poll report status. The Selling Partner API Reports operations are profiled separately in the amazon-seller-central repo.
   name: Amazon Ads Reports API
+  phrasing_intents:
+  - id: requestReport
+    intent: Request a performance report
+    question: How do I get a performance report for a record type?
+  - id: getReport
+    intent: Get a report's status and download link
+    question: Has my report finished processing?
+  phrasing_ops: 2
   slug: amazon-reports-api
 - baseURL: https://advertising-api.amazon.com
   baseurl_source: declared
   description: Product targeting operations
   name: Amazon Targets API
+  phrasing_intents:
+  - id: listTargets
+    intent: List product targets
+    question: Which products am I currently targeting in my campaigns?
+  - id: createTargets
+    intent: Target products in campaigns
+    question: How do I target specific products in my Sponsored Products campaigns?
+  phrasing_ops: 2
   slug: amazon-targets-api
 artifact_total: 189
 collections:
@@ -177,6 +283,55 @@ collections:
   name: Amazon Advertising Ad Groups Targets API
   slug: open-amazon-targets-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon/changelog/amazon-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon/conventions/amazon-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon/conventions/amazon-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon/errors/amazon-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/amazon/hosts/amazon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon/integrations/amazon-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon/vendors/amazon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon/packages/amazon-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon/packages/amazon-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/docs/fire-tv/getting-started-developing-apps-and-games.html
 - group: commercial
   href: https://artifacts.apis.io/amazon/finops/amazon-finops.yml
   title: ''
@@ -318,20 +473,12 @@ common:
   url: https://developer.amazon.com/dashboard
 - group: start
   title: ''
-  type: Signup
-  url: https://www.amazon.com/ap/register?openid.assoc_handle=aws
-- group: start
-  title: ''
   type: Login
   url: https://developer.amazon.com/login
 - group: company
   title: ''
   type: Blog
   url: https://developer.amazon.com/blogs/
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/c/AmazonDeveloper
 - group: operate
   title: ''
   type: Contact
@@ -355,6 +502,26 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.amazon.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/amazon/terms/amazon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon/privacy/amazon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon/eligibility/amazon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon/data-license/amazon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-data-license.yml
 created: '2024-01-15'
 description: Amazon is a global technology and e-commerce company offering a wide range of consumer and developer APIs including the Selling Partner API for marketplace sellers, Advertising API for campaign management, Amazon Pay for payments, Alexa Skills Kit for voice experiences, Amazon Appstore for mobile applications, and the Creators API for affiliate publishers. These APIs power Amazon's ecosystem of sellers, developers, advertisers, and content creators.
 examples:
@@ -708,13 +875,13 @@ modified: '2026-05-19'
 name: Amazon
 nav: Providers
 network: true
-overview: 'Amazon publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Groups API, Campaigns API, Charge Permissions API, and 10 more. Tagged areas include Amazon, Advertising, Alexa, E-Commerce, and Marketplace.
+overview: 'Amazon publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Ad Groups API, Campaigns API, Charge Permissions API, and 10 more. Tagged areas include Amazon, Advertising, Alexa, E-Commerce, and Marketplace.
 
 
   The Amazon catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, engineering blog, and 32 more developer resources.'
+  Amazon''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, developer console, and 44 more developer resources.'
 plans:
 - name: Amazon Plans Pricing
   plan_count: 3
@@ -737,7 +904,7 @@ press:
   url: https://press.aboutamazon.com/press-release-archive
 random_paper: 22
 rate_limits:
-- limit_count: 2
+- limit_count: 33
   name: Amazon Rate Limits
   slug: amazon-rate-limits
 rules:
@@ -753,16 +920,16 @@ rules:
     warn: 3
   slug: amazon-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Amazon API Rules
-  rule_count: 17
+  rule_count: 61
   severity_counts:
-    error: 15
+    error: 58
     hint: 0
     info: 1
-    warn: 1
+    warn: 2
   slug: amazon-rules
 - authorship: generated
   effective_rule_count: 63
@@ -777,24 +944,41 @@ rules:
     warn: 11
   slug: amazon-spectral-rules
 score:
-  band: developing
-  composite: 46.7
+  band: strong
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.42
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 71.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 44.0
+    artifact_dirs: 44
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 66.9
-    developer_ergonomics: 46.4
+    contract_quality: 74.8
+    developer_ergonomics: 65.5
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 47.3
+    operational_transparency: 57.1
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -810,8 +994,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

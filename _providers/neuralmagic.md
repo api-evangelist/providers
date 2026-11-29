@@ -53,7 +53,7 @@ overview: 'NeuralMagic is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   NeuralMagic''s developer surface includes documentation and 6 more developer resources.'
-random_paper: 8
+random_paper: 16
 screenshot: https://apis.io/screenshots/neuralmagic/neuralmagic-2026-08-07T185032.png
 slug: neuralmagic
 tags:

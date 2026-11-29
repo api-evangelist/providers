@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Trainingpeaks Agentic Access
+  name: TrainingPeaks Agentic Access
   operation_count: 49
   slug: trainingpeaks-agentic-access
   summary_line: 49 operations · 15 acting
@@ -52,51 +56,183 @@ apis:
   baseurl_source: declared
   description: Authenticated athlete profile and (deprecated) training zones.
   name: TrainingPeaks Athlete API
+  phrasing_intents:
+  - id: getAthleteProfile
+    intent: Get the authenticated athlete's profile
+    question: What is the authenticated athlete's name, age and gender?
+  - id: getAthleteZones
+    intent: Get the athlete's training zones (deprecated)
+    question: How do I get the athlete's training zones?
+  - id: getAthleteZonesByType
+    intent: Get the athlete's zones for one type (deprecated)
+    question: Can I get the athlete's zones for just one zone type?
+  phrasing_ops: 3
   slug: trainingpeaks-athlete-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Coach profile, athletes, and assistant management.
   name: TrainingPeaks Coach API
+  phrasing_intents:
+  - id: getCoachProfile
+    intent: Get my coach profile
+    question: What are my own coach profile details in TrainingPeaks?
+  - id: getCoachAthletes
+    intent: List my athletes
+    question: Which athletes are attached to my coach account?
+  - id: getCoachAthleteZones
+    intent: Get athlete zones (deprecated)
+    question: Can I still read athlete zones through the deprecated athlete zones endpoint?
+  - id: getCoachAthleteZonesByType
+    intent: Get athlete zones by type (deprecated)
+    question: Can I read athlete zones filtered by type using the deprecated endpoint?
+  - id: getCoachAssistants
+    intent: List my assistant coaches
+    question: Who are the assistant coaches on my account?
+  - id: getCoachAssistant
+    intent: Get one assistant coach
+    question: What are the details of a specific assistant coach?
+  - id: getCoachAssistantAthletes
+    intent: List an assistant's athletes
+    question: Which athletes does a particular assistant coach manage?
+  phrasing_ops: 7
   slug: trainingpeaks-coach-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Athlete events.
   name: TrainingPeaks Events API
+  phrasing_intents:
+  - id: getNextEvent
+    intent: Get the athlete's next upcoming event
+    question: What is the athlete's next upcoming event?
+  - id: getEventsByDate
+    intent: Get the athlete's events for a date
+    question: What events are scheduled for a given date?
+  - id: createEvent
+    intent: Create an event for the athlete
+    question: How do I add a new event to the athlete's schedule?
+  phrasing_ops: 3
   slug: trainingpeaks-events-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Asynchronous activity file uploads.
   name: TrainingPeaks File API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a completed activity file
+    question: How do I upload a completed .FIT file from a cyclist's device?
+  phrasing_ops: 1
   slug: trainingpeaks-file-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service information and version.
   name: TrainingPeaks Info API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the API version
+    question: Which build and version of the TrainingPeaks API am I connected to?
+  phrasing_ops: 1
   slug: trainingpeaks-info-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Athlete wellness and body metrics.
   name: TrainingPeaks Metrics API
+  phrasing_intents:
+  - id: getMetric
+    intent: Get one wellness metric
+    question: How do I read a single wellness metric entry by its id?
+  - id: getMetricsByDateRange
+    intent: Get my wellness metrics for a date range
+    question: How do I pull my own wellness metrics for a week?
+  - id: getAthleteMetrics
+    intent: Get an athlete's wellness metrics
+    question: How do I pull wellness metrics for an athlete I coach?
+  - id: createMetric
+    intent: Record a wellness metric
+    question: How do I record a resting heart rate or sleep metric?
+  phrasing_ops: 4
   slug: trainingpeaks-metrics-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Athlete nutrition log entries.
   name: TrainingPeaks Nutrition API
+  phrasing_intents:
+  - id: getNutrition
+    intent: Get an athlete's nutrition log
+    question: How many calories did an athlete eat each day this week?
+  - id: createNutrition
+    intent: Log an athlete's nutrition
+    question: How do I record what an athlete ate in their nutrition log?
+  - id: updateNutrition
+    intent: Edit an athlete's nutrition log
+    question: Can I change an existing nutrition log entry?
+  - id: deleteNutrition
+    intent: Delete an athlete's nutrition log entry
+    question: How do I remove a nutrition entry from an athlete's log?
+  phrasing_ops: 4
   slug: trainingpeaks-nutrition-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Athlete GPS routes.
   name: TrainingPeaks Routes API
+  phrasing_intents:
+  - id: getRoutes
+    intent: List an athlete's GPS routes
+    question: Which GPS routes has an athlete saved?
+  - id: createRoute
+    intent: Create an athlete GPS route
+    question: How do I save a new GPS route for an athlete?
+  phrasing_ops: 2
   slug: trainingpeaks-routes-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Workout webhook subscriptions (Early Access).
   name: TrainingPeaks Webhooks API
+  phrasing_intents:
+  - id: getWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed for my athlete?
+  - id: createWebhookSubscription
+    intent: Subscribe a webhook to an athlete
+    question: How do I get a webhook posted to my URL when an athlete creates a workout?
+  - id: updateWebhookSubscription
+    intent: Update a webhook subscription
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from posting to my URL?
+  phrasing_ops: 4
   slug: trainingpeaks-webhooks-api
 - baseURL: https://api.trainingpeaks.com
   baseurl_source: declared
   description: Planned and completed workouts, changes, details, and analytics.
   name: TrainingPeaks Workouts API
+  phrasing_intents:
+  - id: getWorkouts
+    intent: List my planned and completed workouts for a date range
+    question: How do I pull all my planned and completed workouts for a week?
+  - id: getAthleteWorkouts
+    intent: List an athlete's workouts for a date range
+    question: How do I see a single athlete's workouts for a date range?
+  - id: getChangedWorkouts
+    intent: List workouts changed since a date
+    question: How do I sync only the workouts that changed since a date?
+  - id: getChangedWorkoutsForAthlete
+    intent: List an athlete's changed workouts since a date
+    question: How do I sync an athlete's workouts changed since a date?
+  - id: getWorkoutOfTheDay
+    intent: Get the planned workout of the day
+    question: What workout is planned for today?
+  - id: getWorkoutOfTheDayFile
+    intent: Download the Workout of the Day file
+    question: How do I download the planned workout file for a date?
+  - id: createWorkout
+    intent: Create a planned workout
+    question: How do I plan a new workout for an athlete?
+  - id: updateWorkout
+    intent: Update a planned workout
+    question: How do I edit a planned workout by id?
+  phrasing_ops: 20
   slug: trainingpeaks-workouts-api
 artifact_total: 29
 collections:
@@ -199,7 +335,7 @@ description: TrainingPeaks is an endurance-athlete training platform for cyclist
 finops:
 - has_sources: true
   method: generated
-  name: Trainingpeaks Finops
+  name: TrainingPeaks Finops
   primary_unit: ''
   service_category: Fitness and Endurance Training
   slug: trainingpeaks-finops
@@ -210,7 +346,7 @@ modified: '2026-07-03'
 name: TrainingPeaks
 nav: Providers
 network: true
-overview: 'TrainingPeaks publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Athlete API, Coach API, Events API, and 7 more. Tagged areas include Fitness, Endurance Training, Workouts, Coaching, and Sports.
+overview: 'TrainingPeaks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Athlete API, Coach API, Events API, and 7 more. Tagged areas include Fitness, Endurance Training, Workouts, Coaching, and Sports.
 
 
   The TrainingPeaks catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -218,13 +354,13 @@ overview: 'TrainingPeaks publishes 10 API contracts indexed on the [APIs.io](htt
 
   TrainingPeaks'' developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Trainingpeaks Plans Pricing
+- name: TrainingPeaks Plans Pricing
   plan_count: 6
   slug: trainingpeaks-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Trainingpeaks Rate Limits
+  name: TrainingPeaks Rate Limits
   slug: trainingpeaks-rate-limits
 rules:
 - authorship: generated
@@ -240,15 +376,32 @@ rules:
     warn: 3
   slug: trainingpeaks-rules
 scopes:
-- name: Trainingpeaks Scopes
+- name: TrainingPeaks Scopes
   scope_count: 17
   slug: trainingpeaks-scopes
   summary_line: 17 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.2
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.57
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -256,13 +409,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.0
+    contract_quality: 51.6
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 30.2
+    operational_transparency: 11.9
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     contracts:
@@ -275,9 +428,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -285,11 +438,11 @@ score:
 screenshot: https://apis.io/screenshots/trainingpeaks/trainingpeaks-2026-09-02T164108.png
 security:
 - kind: authentication
-  name: Trainingpeaks Authentication
+  name: TrainingPeaks Authentication
   slug: trainingpeaks-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Trainingpeaks Domain Security
+  name: TrainingPeaks Domain Security
   slug: trainingpeaks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: trainingpeaks

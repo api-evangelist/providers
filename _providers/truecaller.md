@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The backend half of the Truecaller OAuth SDK flow. After the mobile SDK returns an authorization code, partners exchange it at POST /v1/token (authorization_code grant with PKCE code_verifier; refresh
@@ -201,6 +205,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.truecaller.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/truecaller/terms/truecaller-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truecaller-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truecaller/privacy/truecaller-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truecaller-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truecaller/eligibility/truecaller-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truecaller-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truecaller/ai-preferences/truecaller-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truecaller-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/truecaller/data-license/truecaller-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/truecaller-data-license.yml
 created: '2026-07-17'
 description: 'Truecaller is the Stockholm-based caller identification and spam-blocking platform (atomico and balderton-capital portfolio) used by hundreds of millions of people to know who is calling. For developers it publishes the Truecaller SDK for Android, iOS, mobile web, Flutter, React Native and Shopify - one-tap phone-number verification built on OAuth 2.0 with PKCE (authorization code + refresh token, OIDC-style userinfo) plus a drop-call / IM-OTP flow for non-Truecaller users. Truecaller for Business adds REST APIs on enterprise-portal-noneu.truecaller.com for verified business caller ID: call personalisation (dynamic caller ID), number management, verified campaigns, and Call Me Back / User Feedback webhooks.'
 image: https://www.truecaller.com/open-graph.jpg
@@ -215,8 +244,8 @@ overview: 'Truecaller is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Truecaller catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Truecaller''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
-random_paper: 19
+  Truecaller''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
+random_paper: 9
 scopes:
 - name: Truecaller Scopes
   scope_count: 6
@@ -224,9 +253,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode/refreshToken
 score:
   band: developing
-  composite: 49.4
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 46.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.52
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -234,12 +274,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 78.6
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +288,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 49.4
+  previous_composite: 50.5
   provenance:
     conformance: first-party
   regulatory:
@@ -257,8 +297,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 1
@@ -57,6 +61,7 @@ apis:
   slug: auth
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Accounts API from Aptible — 4 operation(s) for accounts.
   name: Aptible Accounts API
   slug: aptible-accounts-api
@@ -67,6 +72,7 @@ apis:
   slug: aptible-actions-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Apps API from Aptible — 5 operation(s) for apps.
   name: Aptible Apps API
   slug: aptible-apps-api
@@ -82,6 +88,7 @@ apis:
   slug: aptible-backupretentionpolicies-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Backups API from Aptible — 5 operation(s) for backups.
   name: Aptible Backups API
   slug: aptible-backups-api
@@ -117,16 +124,19 @@ apis:
   slug: aptible-containers-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Databases API from Aptible — 5 operation(s) for databases.
   name: Aptible Databases API
   slug: aptible-databases-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Deployments API from Aptible — 3 operation(s) for deployments.
   name: Aptible Deployments API
   slug: aptible-deployments-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The DiskAttachments API from Aptible — 5 operation(s) for diskattachments.
   name: Aptible Disk Attachments API
   slug: aptible-diskattachments-api
@@ -152,6 +162,7 @@ apis:
   slug: aptible-ephemeralsessions-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Images API from Aptible — 4 operation(s) for images.
   name: Aptible Images API
   slug: aptible-images-api
@@ -162,6 +173,7 @@ apis:
   slug: aptible-intrusiondetectionreports-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The LlmGatewayConfigurations API from Aptible — 2 operation(s) for llmgatewayconfigurations.
   name: Aptible Llm Gateway Configurations API
   slug: aptible-llmgatewayconfigurations-api
@@ -182,6 +194,7 @@ apis:
   slug: aptible-logdrains-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Maintenances API from Aptible — 2 operation(s) for maintenances.
   name: Aptible Maintenances API
   slug: aptible-maintenances-api
@@ -202,6 +215,7 @@ apis:
   slug: aptible-organizations-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Permissions API from Aptible — 3 operation(s) for permissions.
   name: Aptible Permissions API
   slug: aptible-permissions-api
@@ -212,6 +226,7 @@ apis:
   slug: aptible-persistentdisks-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Plans API from Aptible — 2 operation(s) for plans.
   name: Aptible Plans API
   slug: aptible-plans-api
@@ -222,6 +237,7 @@ apis:
   slug: aptible-releases-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Root API from Aptible — 1 operation(s) for root.
   name: Aptible Root API
   slug: aptible-root-api
@@ -242,6 +258,7 @@ apis:
   slug: aptible-settings-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Sources API from Aptible — 4 operation(s) for sources.
   name: Aptible Sources API
   slug: aptible-sources-api
@@ -252,6 +269,7 @@ apis:
   slug: aptible-sshportalconnections-api
 - baseURL: https://api.aptible.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stacks API from Aptible — 2 operation(s) for stacks.
   name: Aptible Stacks API
   slug: aptible-stacks-api
@@ -656,6 +674,36 @@ common:
   title: ''
   type: DataModel
   url: data-model/aptible-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptible/terms/aptible-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptible-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptible/privacy/aptible-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptible-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptible/compliance/aptible-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aptible-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aptible/eligibility/aptible-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptible-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aptible/ai-preferences/aptible-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aptible-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptible/data-license/aptible-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptible-data-license.yml
 created: '2026-08-06'
 description: Aptible is a Platform as a Service (PaaS) built for teams that have to prove security and compliance, not just ship. It deploys web apps, managed databases (PostgreSQL, MySQL, Redis, Elasticsearch, InfluxDB, RabbitMQ, SFTP) and AI workloads onto isolated, dedicated AWS infrastructure with encryption, host hardening, DDoS protection, managed host intrusion detection and vulnerability scanning enforced by default. Aptible ships HIPAA Business Associate Agreements, HITRUST R2 inheritance, SOC 2, PCI DSS and PIPEDA support alongside a Security & Compliance Dashboard, and more recently an LLM Gateway (400+ models behind one compliant API, with audit logging, spend limits and model access policies) and an MCP Gateway that governs how teams and agents reach MCP servers. The platform is driven by a public HAL+JSON REST API at api.aptible.com, an auth service at auth.aptible.com, a Ruby CLI, a Terraform provider, and generated Go/Ruby/Python client libraries.
 finops:
@@ -676,13 +724,13 @@ modified: '2026-08-06'
 name: Aptible
 nav: Providers
 network: true
-overview: 'Aptible publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Actions API, Apps API, and 48 more. Tagged areas include Company, Platform-as-a-Service, Cloud Infrastructure, Deployment, and Managed Database.
+overview: 'Aptible publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Accounts API, Actions API, Apps API, and 48 more. Tagged areas include Company, Platform-as-a-Service, Cloud Infrastructure, Deployment, and Managed Database.
 
 
   The Aptible catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aptible''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
+  Aptible''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 43 more developer resources.'
 plans:
 - name: Aptible Plans Pricing
   plan_count: 10
@@ -690,7 +738,7 @@ plans:
 - name: Aptible Price Estimates
   plan_count: 0
   slug: aptible-price-estimates
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Aptible Rate Limits
@@ -710,9 +758,31 @@ rules:
   slug: aptible-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: -3.61
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.0
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -720,16 +790,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 46.1
+    contract_quality: 50.5
     developer_ergonomics: 68.5
     discoverability: 78.6
-    operational_transparency: 50.0
+    operational_transparency: 52.4
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 61.4
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -746,8 +816,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

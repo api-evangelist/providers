@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: SOAP web services (DataService, ReadDataService, FileService, FileStreamService, InstanceService) to automate workflows by managing courses, content, files and assessments on an itslearning site. Used
@@ -171,12 +175,32 @@ common:
   title: ''
   type: ChangeLog
   url: https://itslearning.com/product-updates
+- group: commercial
+  href: https://artifacts.apis.io/itslearning/terms/itslearning-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/itslearning-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/itslearning/privacy/itslearning-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/itslearning-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/itslearning/eligibility/itslearning-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/itslearning-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/itslearning/data-license/itslearning-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/itslearning-data-license.yml
 created: '2026-07-17'
 description: itslearning is a Norwegian learning management system (LMS) founded in 1999 and headquartered in Bergen, Norway, now part of the Sanoma Learning group. Its cloud platform serves primary, secondary, vocational, higher education, lifelong-learning and international schools across Europe and beyond, giving teachers lesson planning ("Plans"), assessment and quizzing, communication, an AI Toolkit, administration and reporting in one place. For integrators itslearning exposes an Organisation API (SOAP web services for courses, content, files and assessments), a Data Warehouse OData reporting API, IMS Enterprise Services and SFTP imports for user/course provisioning, and standards-based Learning Tools Interoperability (LTI 1.3 Core and LTI Advantage, with LTI 1.0/1.1 deprecated since June 2022) for third-party tool and content integration into the itslearning Library.
 finops:
 - has_sources: true
   method: derived
-  name: Itslearning Finops
+  name: itslearning Finops
   primary_unit: ''
   service_category: ''
   slug: itslearning-finops
@@ -190,17 +214,28 @@ network: true
 overview: 'itslearning is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Education, EdTech, and LMS.
 
 
-  itslearning''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  itslearning''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Itslearning Plans Pricing
+- name: itslearning Plans Pricing
   plan_count: 0
   slug: itslearning-plans-pricing
-random_paper: 8
+random_paper: 14
 score:
   band: developing
-  composite: 40.7
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 18.4
+      score: 35.3
+      weight: 0.15
+    base: 38.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.75
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -208,12 +243,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 45.2
     discoverability: 78.6
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -222,7 +257,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 40.7
+  previous_composite: 40.8
   provenance:
     conformance: first-party
   regulatory:
@@ -235,8 +270,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,15 +280,15 @@ score:
 screenshot: https://apis.io/screenshots/itslearning/itslearning-2026-07-25T223009.png
 security:
 - kind: authentication
-  name: Itslearning Authentication
+  name: itslearning Authentication
   slug: itslearning-authentication
   summary_line: oauth2/http/ims-enterprise · 3 schemes
 - kind: domain-security
-  name: Itslearning Domain Security
+  name: itslearning Domain Security
   slug: itslearning-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Itslearning Vulnerability Disclosure
+  name: itslearning Vulnerability Disclosure
   slug: itslearning-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: itslearning

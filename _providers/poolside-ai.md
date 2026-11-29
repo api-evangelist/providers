@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Poolside Ai Agentic Access
+  name: Poolside Agentic Access
   operation_count: 3
   slug: poolside-ai-agentic-access
   summary_line: 3 operations · 2 acting
@@ -138,7 +142,7 @@ description: Poolside is an AI foundation model lab (founded 2023 by former GitH
 finops:
 - has_sources: true
   method: generated
-  name: Poolside Ai Finops
+  name: Poolside Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: poolside-ai-finops
@@ -149,7 +153,7 @@ modified: '2026-07-02'
 name: Poolside
 nav: Providers
 network: true
-overview: 'Poolside publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Models API, and 2 more. Tagged areas include Artificial Intelligence, LLM, Foundation Models, Agentic Coding, and Software Engineering.
+overview: 'Poolside publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Chat API, Models API, and 2 more. Tagged areas include Artificial Intelligence, LLM, Foundation Models, Agentic Coding, and Software Engineering.
 
 
   The Poolside catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -157,13 +161,13 @@ overview: 'Poolside publishes 4 API contracts indexed on the [APIs.io](https://a
 
   Poolside''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Poolside Ai Plans Pricing
+- name: Poolside Plans Pricing
   plan_count: 3
   slug: poolside-ai-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 3
-  name: Poolside Ai Rate Limits
+  name: Poolside Rate Limits
   slug: poolside-ai-rate-limits
 rules:
 - authorship: generated
@@ -180,7 +184,24 @@ rules:
   slug: poolside-ai-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.51
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -190,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 41.9
+    contract_quality: 53.7
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 28.3
+    operational_transparency: 21.4
+  previous_composite: 31.5
   provenance:
     agentic_access: derived
     contracts:
@@ -209,9 +230,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -219,15 +240,15 @@ score:
 screenshot: https://apis.io/screenshots/poolside-ai/poolside-ai-2026-10-11T112908.png
 security:
 - kind: authentication
-  name: Poolside Ai Authentication
+  name: Poolside Authentication
   slug: poolside-ai-authentication
   summary_line: http · 1 scheme
 - kind: vulnerability-disclosure
-  name: Poolside Ai Vulnerability Disclosure
+  name: Poolside Vulnerability Disclosure
   slug: poolside-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Poolside Ai Trust Center
+  name: Poolside Trust Center
   slug: poolside-ai-trust-center
   summary_line: SOC 2, ISO 27001
 slug: poolside-ai

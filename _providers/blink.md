@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Blink Agentic Access
+  name: Blink Charging Agentic Access
   operation_count: 3
   slug: blink-agentic-access
   summary_line: 3 operations
@@ -74,6 +78,11 @@ collections:
   name: Blink Charging & API (BlinkMap API) Locations Status API
   slug: open-blink-status-api
 common:
+- group: other
+  href: https://artifacts.apis.io/blink/capabilities/blink-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/blink-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/blink/agentic-access/blink-agentic-access.yml
   title: ''
@@ -125,14 +134,14 @@ modified: '2026-07-25'
 name: Blink Charging
 nav: Providers
 network: true
-overview: 'Blink Charging publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Locations API, Search API, and Status API. Tagged areas include EV Charging, Electric Vehicles, Charging Stations, OCPI, and OCPP.
+overview: 'Blink Charging publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Locations API, Search API, and Status API. Tagged areas include EV Charging, Electric Vehicles, Charging Stations, OCPI, and OCPP.
 
 
   The Blink Charging catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Blink Charging''s developer surface includes authentication, documentation, product news, engineering blog, and 6 more developer resources.'
-random_paper: 0
+  Blink Charging''s developer surface includes authentication, documentation, product news, engineering blog, and 7 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -148,9 +157,20 @@ rules:
   slug: blink-rules
 score:
   band: minimal
-  composite: 10.9
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    base: 12.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.54
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -162,9 +182,9 @@ score:
     contract_governance: 13.6
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 67.0
-    operational_transparency: 2.6
-  previous_composite: 10.9
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 10.5
   provenance:
     agentic_access: derived
     contracts:
@@ -177,9 +197,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,11 +208,11 @@ score:
 screenshot: https://apis.io/screenshots/blink/blink-2026-07-25T203318.png
 security:
 - kind: authentication
-  name: Blink Authentication
+  name: Blink Charging Authentication
   slug: blink-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Blink Domain Security
+  name: Blink Charging Domain Security
   slug: blink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: blink

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -51,8 +55,8 @@ agentic_access:
   summary_line: 6 operations · 1 acting
 api_count: 2
 apis:
-- baseURL: https://openapi.ariba.com/api/catalog-shop/v1/prod
-  baseurl_source: declared
+- baseURL: https://openapi.ariba.com/api/asset-management/v1/prod
+  baseurl_source: contract
   description: Asset requisition retrieval and update operations
   name: Ariba Guided Buying Requisitions API
   slug: ariba-guided-buying-requisitions-api
@@ -83,7 +87,7 @@ arazzos:
 - description: Turn a partial search term into a suggestion, then list matching catalog items.
   name: Ariba Guided Buying Typeahead Catalog Search
   slug: ariba-guided-buying-typeahead-catalog-search-workflow
-artifact_total: 78
+artifact_total: 80
 collections:
 - collection_type: postman
   name: Ariba Guided Buying - Asset Management API
@@ -98,6 +102,81 @@ collections:
   name: Ariba Guided Buying - Asset Management Requisitions Shops API
   slug: open-ariba-guided-buying-shops-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/rules/ariba-guided-buying-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-guided-buying-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/rules/ariba-guided-buying-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-guided-buying-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/rules/ariba-guided-buying-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-guided-buying-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/json-ld/ariba-guided-buying-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ariba-guided-buying-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/vocabulary/ariba-guided-buying-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ariba-guided-buying-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/data-model/ariba-guided-buying-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ariba-guided-buying-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/conventions/ariba-guided-buying-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ariba-guided-buying-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/ariba-guided-buying/security/ariba-guided-buying-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ariba-guided-buying-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/errors/ariba-guided-buying-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ariba-guided-buying-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-guided-buying/conformance/ariba-guided-buying-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ariba-guided-buying-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/ariba-guided-buying/well-known/ariba-guided-buying-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ariba-guided-buying-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ariba-guided-buying/well-known/ariba-guided-buying-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ariba-guided-buying-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ariba-guided-buying/well-known/ariba-guided-buying-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ariba-guided-buying-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ariba-guided-buying/hosts/ariba-guided-buying-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ariba-guided-buying-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ariba-guided-buying/vendors/ariba-guided-buying-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ariba-guided-buying-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/ariba-guided-buying/plans/ariba-guided-buying-plans-pricing.yml
   title: ''
@@ -137,11 +216,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/ariba-guided-buying-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/ariba-guided-buying/scopes/ariba-guided-buying-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/ariba-guided-buying-scopes.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -231,10 +305,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/ariba-guided-buying-vocabulary.yaml
-- group: agent
+- group: other
+  href: https://artifacts.apis.io/ariba-guided-buying/privacy/ariba-guided-buying-privacy-policy.yml
   title: ''
-  type: LlmsText
-  url: https://developer.ariba.com/llms.txt
+  type: DataProcessing
+  url: privacy/ariba-guided-buying-privacy-policy.yml
+coverage:
+  checked: '2026-11-25'
+  detail: The Guided Buying APIs on openapi.ariba.com refuse anonymous requests (403) and the specs on developer.ariba.com / api.sap.com sit behind an SAP login, so the catalog contracts remain documentation-generated.
+  evidence:
+  - status: 403
+    url: https://openapi.ariba.com/openapi.json
+  - status: 200
+    url: https://developer.ariba.com/llms.txt
+  reason: auth-required
+  state: gated
 created: '2024-01-01'
 description: SAP Ariba Guided Buying provides a consumer-like shopping experience for enterprise procurement, enabling employees to find and purchase goods and services through an intuitive catalog-driven interface with built-in approval workflows and policy compliance.
 examples:
@@ -397,6 +482,10 @@ jsonld:
   name: Ariba Guided Buying Catalog Shop Api Context
   property_count: 15
   slug: ariba-guided-buying-catalog-shop-api-context
+- class_count: 14
+  name: Ariba Guided Buying Context
+  property_count: 35
+  slug: ariba-guided-buying-context
 layout: provider
 modified: '2026-08-21'
 name: Ariba Guided Buying
@@ -405,10 +494,10 @@ network: true
 overview: 'Ariba Guided Buying is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Requisitions API and Shops API. Tagged areas include B2B, Catalog, ERP, Procurement, and Requisitions.
 
 
-  The Ariba Guided Buying catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Ariba Guided Buying catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Ariba Guided Buying''s developer surface includes authentication, documentation, getting-started guide, developer portal, support, code examples, and 24 more developer resources.'
+  Ariba Guided Buying''s developer surface includes authentication, documentation, getting-started guide, developer portal, support, code examples, and 38 more developer resources.'
 plans:
 - name: Ariba Guided Buying Plans Pricing
   plan_count: 3
@@ -431,6 +520,18 @@ rules:
     warn: 3
   slug: ariba-guided-buying-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Ariba Guided Buying API Rules
+  rule_count: 68
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 1
+    warn: 1
+  slug: ariba-guided-buying-rules
+- authorship: generated
   effective_rule_count: 80
   extends:
   - spectral:oas
@@ -449,9 +550,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.0
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.48
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 32
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
@@ -459,28 +577,36 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 27.3
-    contract_quality: 31.1
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 35.4
     developer_ergonomics: 20.2
-    discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 34.0
+    discoverability: 83.9
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

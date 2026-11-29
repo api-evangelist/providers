@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.fabric.so
@@ -157,6 +161,31 @@ common:
   title: ''
   type: Website
   url: http://fabric.so
+- group: commercial
+  href: https://artifacts.apis.io/fabric-so/terms/fabric-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fabric-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fabric-so/privacy/fabric-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fabric-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fabric-so/eligibility/fabric-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fabric-so-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fabric-so/ai-preferences/fabric-so-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fabric-so-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fabric-so/data-license/fabric-so-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fabric-so-data-license.yml
 created: '2026-10-23'
 description: 'Fabric is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by seedcamp) and added to the network as a stub for full-pipeline profiling.'
 image: https://framerusercontent.com/images/rbQSgh9vydaUzSZx1UhveZJ2Ho.png
@@ -195,15 +224,15 @@ overview: 'Fabric is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Fabric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fabric''s developer surface includes authentication, pricing, changelog, engineering blog, API reference, getting-started guide, documentation, and 17 more developer resources.'
+  Fabric''s developer surface includes authentication, pricing, changelog, engineering blog, API reference, getting-started guide, documentation, and 22 more developer resources.'
 plans:
-- name: Fabric So Plans Pricing
+- name: Fabric Plans Pricing
   plan_count: 3
   slug: fabric-so-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Fabric So Rate Limits
+  name: Fabric Rate Limits
   slug: fabric-so-rate-limits
 rules:
 - authorship: generated
@@ -219,30 +248,41 @@ rules:
     warn: 0
   slug: fabric-so-rules
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 45.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 72.0
     catalog_earned_first_party: 20.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 19.7
-    contract_quality: 26.2
-    developer_ergonomics: 32.1
-    discoverability: 56.3
-    operational_transparency: 28.9
+    contract_quality: 28.9
+    developer_ergonomics: 52.4
+    discoverability: 57.1
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.9
+  previous_composite: 46.0
   provenance:
     conformance: derived
     contracts:
@@ -256,21 +296,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/fabric-so/fabric-so-2026-11-03T131752.png
 security:
 - kind: authentication
-  name: Fabric So Authentication
+  name: Fabric Authentication
   slug: fabric-so-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Fabric So Domain Security
+  name: Fabric Domain Security
   slug: fabric-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fabric-so

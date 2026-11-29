@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 64
-  human_in_the_loop: 0
-  name: Krea Ai Agentic Access
-  operation_count: 72
+- acting_count: 121
+  human_in_the_loop: 1
+  name: Krea Agentic Access
+  operation_count: 132
   slug: krea-ai-agentic-access
-  summary_line: 72 operations · 64 acting
+  summary_line: 132 operations · 121 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.krea.ai
@@ -333,6 +337,16 @@ common:
   title: ''
   type: Blog
   url: https://www.krea.ai/blog
+- group: operate
+  href: https://artifacts.apis.io/krea-ai/deprecation/krea-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/krea-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/krea-ai/compliance/krea-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/krea-ai-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Krea is a real-time AI creative suite that lets designers, filmmakers, brand teams, and everyday creators generate, edit, enhance, and animate images and videos with professional controls from a single workspace. The Krea API at https://api.krea.ai exposes 50+ third-party and proprietary image and video models — Flux, Imagen, Veo, Nano Banana, gpt-image, Runway, Kling, Seedream, Seedance, Hailuo, Wan, Ray, Grok Imagine, Ideogram, Qwen, Z Image, Topaz, and more — through one Bearer-token-authenticated REST surface with a unified async job lifecycle, compute-unit billing, asset management, LoRA style training, Nodes workflow execution, and webhook delivery. Krea also publishes open-source models including FLUX.1 Krea [dev] (in collaboration with Black Forest Labs) and Krea Realtime 14B, a Self-Forcing distillation of Wan 2.1 that produces 11 fps text-to-video on an NVIDIA B200.
 features:
@@ -363,14 +377,14 @@ modified: '2026-05-25'
 name: Krea
 nav: Providers
 network: true
-overview: 'Krea publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, General API, Image API, and 10 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Real-Time.
+overview: 'Krea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Assets API, General API, Image API, and 10 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Real-Time.
 
 
   The Krea catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 40 more developer resources.'
-random_paper: 18
+  Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 42 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -386,23 +400,40 @@ rules:
   slug: krea-ai-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.04
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 56.1
+    contract_quality: 58.0
     developer_ergonomics: 61.9
-    discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 39.3
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     contracts:
@@ -416,9 +447,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -426,15 +457,15 @@ score:
 screenshot: https://apis.io/screenshots/krea-ai/krea-ai-2026-06-20T184155.png
 security:
 - kind: authentication
-  name: Krea Ai Authentication
+  name: Krea Authentication
   slug: krea-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Krea Ai Domain Security
+  name: Krea Domain Security
   slug: krea-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Krea Ai Trust Center
+  name: Krea Trust Center
   slug: krea-ai-trust-center
   summary_line: SOC 2
 slug: krea-ai

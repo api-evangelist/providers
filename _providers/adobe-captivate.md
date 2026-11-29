@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -142,7 +146,7 @@ arazzos:
 - description: Find a learner's enrollment in a course, confirm it, and remove it if present.
   name: Adobe Learning Manager Unenroll a Learner from a Course
   slug: adobe-captivate-unenroll-learner-workflow
-artifact_total: 240
+artifact_total: 262
 asyncapis:
 - description: The Adobe Learning Manager Webhooks API enables real-time event notifications for learning management activities. When configured, Adobe Learning Manager sends HTTP POST requests to registered webhook
   name: Adobe Learning Manager Webhooks API
@@ -557,9 +561,75 @@ integrations:
 - description: Host and launch SCORM content packages through SCORM Cloud integration.
   name: SCORM Cloud
 json_schemas:
+- name: CatalogListResponse
+  property_count: 2
+  slug: adobe-captivate-catalog-list-response
+- name: CatalogResponse
+  property_count: 1
+  slug: adobe-captivate-catalog-response
+- name: CertificationListResponse
+  property_count: 2
+  slug: adobe-captivate-certification-list-response
+- name: EnrollmentCreateRequest
+  property_count: 1
+  slug: adobe-captivate-enrollment-create-request
+- name: EnrollmentListResponse
+  property_count: 2
+  slug: adobe-captivate-enrollment-list-response
+- name: EnrollmentResponse
+  property_count: 1
+  slug: adobe-captivate-enrollment-response
+- name: GamificationPointsResponse
+  property_count: 1
+  slug: adobe-captivate-gamification-points-response
+- name: JobCreateRequest
+  property_count: 1
+  slug: adobe-captivate-job-create-request
+- name: JobListResponse
+  property_count: 2
+  slug: adobe-captivate-job-list-response
+- name: JobResponse
+  property_count: 1
+  slug: adobe-captivate-job-response
+- name: LearningObjectInstanceListResponse
+  property_count: 2
+  slug: adobe-captivate-learning-object-instance-list-response
+- name: LearningObjectListResponse
+  property_count: 3
+  slug: adobe-captivate-learning-object-list-response
+- name: LearningObjectResponse
+  property_count: 2
+  slug: adobe-captivate-learning-object-response
 - name: Adobe Learning Manager Learning Object
   property_count: 2
   slug: adobe-captivate-learning-object
+- name: NotificationListResponse
+  property_count: 2
+  slug: adobe-captivate-notification-list-response
+- name: SkillListResponse
+  property_count: 2
+  slug: adobe-captivate-skill-list-response
+- name: SkillResponse
+  property_count: 1
+  slug: adobe-captivate-skill-response
+- name: UserGroupListResponse
+  property_count: 2
+  slug: adobe-captivate-user-group-list-response
+- name: UserGroupResponse
+  property_count: 1
+  slug: adobe-captivate-user-group-response
+- name: UserListResponse
+  property_count: 2
+  slug: adobe-captivate-user-list-response
+- name: UserResponse
+  property_count: 1
+  slug: adobe-captivate-user-response
+- name: UserSkillListResponse
+  property_count: 2
+  slug: adobe-captivate-user-skill-list-response
+- name: UserUpdateRequest
+  property_count: 1
+  slug: adobe-captivate-user-update-request
 - name: BadgeAwardedPayload
   property_count: 8
   slug: learning-manager-webhooks-badge-awarded-payload
@@ -930,7 +1000,7 @@ modified: '2026-04-19'
 name: Adobe Captivate
 nav: Providers
 network: true
-overview: 'Adobe Captivate publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adobe Learning Manager Webhooks API, Account API, Badges API, and 13 more. Tagged areas include Authoring, Education, E-Learning, LMS, and SCORM.
+overview: 'Adobe Captivate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Adobe Learning Manager Webhooks API, Account API, Badges API, and 13 more. Tagged areas include Authoring, Education, E-Learning, LMS, and SCORM.
 
 
   The Adobe Captivate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -941,7 +1011,7 @@ plans:
 - name: Adobe Captivate Plans Pricing
   plan_count: 2
   slug: adobe-captivate-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Adobe Captivate Rate Limits
@@ -988,23 +1058,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.8
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.99
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 74.5
+    contract_quality: 76.1
     developer_ergonomics: 47.6
     discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 48.3
+    operational_transparency: 26.2
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1018,8 +1105,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

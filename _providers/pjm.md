@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'PJM''s public wholesale market and system data catalogue, exposed as a REST API behind Azure API Management. Feeds include day-ahead and real-time hourly and five-minute LMPs, ancillary service prices '
@@ -258,12 +262,27 @@ common:
   title: ''
   type: Glossary
   url: https://www.pjm.com/glossary
+- group: commercial
+  href: https://artifacts.apis.io/pjm/terms/pjm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pjm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pjm/privacy/pjm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pjm-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/pjm/data-license/pjm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pjm-data-license.yml
 created: '2026-07-27'
 description: 'PJM Interconnection is the regional transmission organization (RTO) that operates the largest competitive wholesale electricity market in the United States, coordinating the movement of electricity across all or parts of Delaware, Illinois, Indiana, Kentucky, Maryland, Michigan, New Jersey, North Carolina, Ohio, Pennsylvania, Tennessee, Virginia, West Virginia and the District of Columbia for roughly 67 million people. PJM sits at the wholesale layer of the energy value chain — it has no retail customers, so no Green Button, ESPI or consumer data-sharing obligation applies to it. Its API posture is honestly "rich data, universally gated": PJM publishes a large machine-readable market data catalogue through the Data Miner 2 API at https://api.pjm.com/api/v1 and an Azure API Management developer portal at https://apiportal.pjm.com, but every feed returns HTTP 401 anonymously and a free subscription key is only issued after a PJM Tools account is registered and approved by a Customer
   Account Manager. Its one genuinely mandated interface is the FERC Order 889 / NAESB WEQ OASIS node, which is verifiably live and standards-conformant at https://pjmoasis.pjm.com, though template submission also requires an authenticated PJM SSO session. One genuinely anonymous PJM REST API does exist and is easy to miss: the Messages public web service at https://messages.pjm.com/messages/rest/public/messages, linked as "Web Service" from the Upcoming Changes page, returns the planned-outage and impact notices for the whole PJM tool estate with no credential, in XML or JSON.'
 examples:
 - key_count: 1
-  name: Pjm Messages Public Response
+  name: PJM Interconnection Messages Public Response
   slug: pjm-messages-public-response
 image: https://www.pjm.com/assets/MVC/responsive/img/pjm-logo.png
 json_schemas:
@@ -278,17 +297,28 @@ network: true
 overview: 'PJM Interconnection is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, United States, Energy Markets, Electricity, and Grid.
 
 
-  PJM Interconnection''s developer surface includes engineering blog, documentation, signup flow, authentication, support, legal docs, API reference, and 37 more developer resources.'
+  PJM Interconnection''s developer surface includes engineering blog, documentation, signup flow, authentication, support, legal docs, API reference, and 40 more developer resources.'
 random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Pjm Rate Limits
+  name: PJM Interconnection Rate Limits
   slug: pjm-rate-limits
 score:
   band: developing
-  composite: 47.8
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.2
+      score: 25.4
+      weight: 0.15
+    base: 46.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.01
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 54.5
     catalog_earned_first_party: 13.0
     catalog_gap: 60.5
@@ -296,12 +326,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 33.3
-    contract_quality: 8.5
+    contract_quality: 10.2
     developer_ergonomics: 70.8
     discoverability: 71.4
-    operational_transparency: 76.3
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -309,7 +339,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.8
+  previous_composite: 48.0
   provenance:
     conformance: first-party
     skills: derived
@@ -318,9 +348,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -329,15 +359,15 @@ score:
 screenshot: https://apis.io/screenshots/pjm/pjm-2026-08-17T081252.png
 security:
 - kind: authentication
-  name: Pjm Authentication
+  name: PJM Interconnection Authentication
   slug: pjm-authentication
   summary_line: apiKey/custom-session-token/mutualTLS/none · 5 schemes
 - kind: domain-security
-  name: Pjm Domain Security
+  name: PJM Interconnection Domain Security
   slug: pjm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pjm Vulnerability Disclosure
+  name: PJM Interconnection Vulnerability Disclosure
   slug: pjm-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

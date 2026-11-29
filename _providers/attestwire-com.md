@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -40,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
+- acting_count: 11
   human_in_the_loop: 0
-  name: Attestwire Com Agentic Access
+  name: Attestwire Agentic Access
   operation_count: 21
   slug: attestwire-com-agentic-access
-  summary_line: 21 operations · 12 acting
+  summary_line: 21 operations · 11 acting
 api_count: 1
 apis:
 - baseURL: https://api.attestwire.com
@@ -75,6 +78,7 @@ apis:
   slug: attestwire-com-keys-api
 - baseURL: https://api.attestwire.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Health and machine-readable descriptions.
   name: Attestwire Meta API
   slug: attestwire-com-meta-api
@@ -90,6 +94,7 @@ apis:
   slug: attestwire-com-recipient-api
 - baseURL: https://api.attestwire.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Shareable proof that a check ran. Public, unauthenticated, and free on every plan.
   name: Attestwire Records API
   slug: attestwire-com-records-api
@@ -98,7 +103,7 @@ apis:
   description: The Vat API from Attestwire — 1 operation(s) for vat.
   name: Attestwire Vat API
   slug: attestwire-com-vat-api
-artifact_total: 27
+artifact_total: 30
 common:
 - group: agent
   href: https://artifacts.apis.io/attestwire-com/agentic-access/attestwire-com-agentic-access.yml
@@ -281,8 +286,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/attestwire
+- group: commercial
+  href: https://artifacts.apis.io/attestwire-com/terms/attestwire-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/attestwire-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/attestwire-com/privacy/attestwire-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/attestwire-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/attestwire-com/eligibility/attestwire-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/attestwire-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/attestwire-com/ai-preferences/attestwire-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/attestwire-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/attestwire-com/data-license/attestwire-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/attestwire-com-data-license.yml
 created: '2026-11-02'
 description: Attestwire provides an online service to validate European e‑invoices such as XRechnung and Peppol. Users can paste invoice XML to see which rule failed, get plain‑language explanations, and understand required fixes. The platform also offers a Model Context Protocol (MCP) that lets AI assistants call fourteen compliance tools without an API key, with optional paid plans for higher limits. Documentation, guides, and a rule reference are available publicly.
+finops:
+- has_sources: true
+  method: derived
+  name: Attestwire Finops
+  primary_unit: ''
+  service_category: ''
+  slug: attestwire-com-finops
+  template: true
 image: https://attestwire.com/og.png
 json_schemas:
 - name: InvoiceInput
@@ -291,6 +329,9 @@ json_schemas:
 - name: ParseResult
   property_count: 9
   slug: attestwire-com-parse-result
+- name: PortalEndpoint
+  property_count: 0
+  slug: attestwire-com-portal-endpoint
 - name: SendAccepted
   property_count: 17
   slug: attestwire-com-send-accepted
@@ -303,6 +344,9 @@ json_schemas:
 - name: ValidationResult
   property_count: 17
   slug: attestwire-com-validation-result
+- name: Versions
+  property_count: 7
+  slug: attestwire-com-versions
 jsonld:
 - class_count: 51
   name: Attestwire Com Context
@@ -317,21 +361,21 @@ modified: '2026-11-02'
 name: Attestwire
 nav: Providers
 network: true
-overview: 'Attestwire publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Diagnose API, Invoices API, and 6 more. Tagged areas include Attestwire, E-invoice, Validation, XRechnung, and PEPPOL.
+overview: 'Attestwire publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Billing API, Diagnose API, Invoices API, and 6 more. Tagged areas include Attestwire, E-invoice, Validation, XRechnung, and Peppol.
 
 
   The Attestwire catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Attestwire''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 32 more developer resources.'
+  Attestwire''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 37 more developer resources.'
 plans:
-- name: Attestwire Com Plans Pricing
+- name: Attestwire Plans Pricing
   plan_count: 4
   slug: attestwire-com-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Attestwire Com Rate Limits
+  name: Attestwire Rate Limits
   slug: attestwire-com-rate-limits
 rules:
 - authorship: generated
@@ -347,24 +391,47 @@ rules:
     warn: 11
   slug: attestwire-com-rules
 score:
-  band: strong
-  composite: 55.3
+  band: exemplar
+  composite: 72.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 67.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.92
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 66.5
-    developer_ergonomics: 49.3
-    discoverability: 65.0
-    operational_transparency: 44.7
-  previous_composite: 67.1
+    contract_quality: 74.4
+    developer_ergonomics: 68.3
+    discoverability: 85.0
+    operational_transparency: 66.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,31 +447,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Attestwire Com Authentication
+  name: Attestwire Authentication
   slug: attestwire-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Attestwire Com Domain Security
+  name: Attestwire Domain Security
   slug: attestwire-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Attestwire Com Vulnerability Disclosure
+  name: Attestwire Vulnerability Disclosure
   slug: attestwire-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Attestwire Com Trust Center
+  name: Attestwire Trust Center
   slug: attestwire-com-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 skill_count: 2
 skills:
 - name: invoice-processing
@@ -417,7 +483,7 @@ tags:
 - E-invoice
 - Validation
 - XRechnung
-- PEPPOL
+- Peppol
 - MCP
 website: https://attestwire.com/
 ---

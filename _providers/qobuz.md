@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -211,6 +215,21 @@ common:
   title: ''
   type: FinOps
   url: finops/qobuz-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/qobuz/terms/qobuz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qobuz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qobuz/eligibility/qobuz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qobuz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/qobuz/data-license/qobuz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qobuz-data-license.yml
 created: '2026-06-13'
 description: Qobuz is a French hi-res audio streaming and download platform founded in 2007 and operated by Xandrie SA. It offers lossless FLAC streaming up to 24-bit/192 kHz and a hi-res download store covering over 100 million tracks across all genres. The Qobuz REST API (v0.2) is a partner-only interface that enables third-party applications — hi-fi hardware manufacturers, DAPs, music players, and streaming integrators — to search the catalog, retrieve album and artist metadata, generate authenticated streaming URLs, manage user playlists and favorites, and process purchases from the hi-res download store. API access requires contacting Qobuz directly at api@qobuz.com to obtain an app_id and app_secret. Consumer subscription plans (Studio Solo, Studio Duo, Studio Family, Sublime) provide the underlying access entitlement; partners and integrators are subject to the Qobuz API Terms of Use governed by French law. The service is deployed across France, Germany, and Canada infrastructure
   nodes monitored via a public status page.
@@ -259,18 +278,18 @@ modified: '2026-06-13'
 name: Qobuz
 nav: Providers
 network: true
-overview: 'Qobuz publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Albums API, Artists API, Authentication API, and 3 more. Tagged areas include Music Streaming, Hi-Res Audio, FLAC, Lossless Audio, and Music Downloads.
+overview: 'Qobuz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Albums API, Artists API, Authentication API, and 3 more. Tagged areas include Music Streaming, Hi-Res Audio, FLAC, Lossless Audio, and Music Downloads.
 
 
   The Qobuz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Qobuz''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 15 more developer resources.'
+  Qobuz''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 18 more developer resources.'
 plans:
 - name: Qobuz Plans Pricing
   plan_count: 6
   slug: qobuz-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Qobuz Rate Limits
@@ -289,9 +308,20 @@ rules:
   slug: qobuz-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 42.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
@@ -299,12 +329,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 9.8
-    contract_quality: 57.7
+    contract_quality: 65.5
     developer_ergonomics: 34.5
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +343,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 42.1
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     contracts:
@@ -326,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

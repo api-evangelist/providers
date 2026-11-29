@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -83,6 +87,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/glossgenius
+- group: commercial
+  href: https://artifacts.apis.io/glossgenius/terms/glossgenius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glossgenius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glossgenius/privacy/glossgenius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glossgenius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glossgenius/eligibility/glossgenius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glossgenius-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glossgenius/ai-preferences/glossgenius-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glossgenius-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glossgenius/data-license/glossgenius-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glossgenius-data-license.yml
 created: '2026-07-17'
 description: GlossGenius is a business management platform for the beauty, wellness, and health services industry, combining appointment scheduling, integrated payment processing (flat 2.6% rate), point of sale, marketing, client management, staff and payroll tools, and AI agents that answer booking inquiries and follow up with clients. It serves solo professionals and multi-location businesses such as salons, spas, barbershops, and medspas, powering more than 120,000 appointment-based businesses. GlossGenius was surfaced as a portfolio company of Bessemer Venture Partners and Techstars and added to the API Evangelist network. As of this enrichment pass GlossGenius publishes no public developer API, OpenAPI, SDKs, MCP server, or developer portal; this profile captures the company identity and public link surface only.
 image: https://cdn.prod.website-files.com/6292053974c40677f3ec8971/6931ab749d973d252352c9c0_Homepage-OG-1200x630.webp
@@ -94,13 +123,24 @@ network: true
 overview: 'GlossGenius is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Vertical Software, Beauty, Wellness, and Salon Software.
 
 
-  GlossGenius'' developer surface includes engineering blog, pricing, signup flow, support, and 7 more developer resources.'
-random_paper: 3
+  GlossGenius'' developer surface includes engineering blog, pricing, signup flow, support, and 12 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 13.2
+  composite: 15.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 17.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.48
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,27 +148,28 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
-    operational_transparency: 2.6
+    discoverability: 55.4
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 13.2
+  previous_composite: 15.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 7.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

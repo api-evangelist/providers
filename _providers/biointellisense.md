@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The BioCloud data-as-a-service platform API that ingests continuous vital-signs telemetry from BioButton / BioSticker wearables via BioHub gateways and the BioMobile app, and serves it to BioDashboard
@@ -142,6 +146,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/biointellisense-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/biointellisense/terms/biointellisense-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/biointellisense-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/biointellisense/privacy/biointellisense-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/biointellisense-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/biointellisense/compliance/biointellisense-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/biointellisense-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/biointellisense/eligibility/biointellisense-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/biointellisense-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/biointellisense/ai-preferences/biointellisense-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/biointellisense-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/biointellisense/data-license/biointellisense-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/biointellisense-data-license.yml
 created: '2026-08-02'
 description: BioIntelliSense is a Golden, Colorado continuous health monitoring company whose FDA-cleared BioButton multi-patient wearable, BioSticker, BioHub cellular/Wi-Fi gateways, BioMobile smartphone app and BioDashboard exception-management software stream medical-grade vital signs — heart rate, respiratory rate, skin temperature, body position, activity and sleep — from in-facility acute care through post-acute and at-home remote patient monitoring. Device telemetry flows over Bluetooth to a gateway and into the BioCloud data-as-a-service platform, where analytics and clinician alerting run and where third-party and EMR/EHR integrations (HL7 into Epic and peers) consume the data. The BioCloud API host is live but entirely authentication-gated, with no publicly published developer portal, OpenAPI definition, SDKs or self-service onboarding — integration is arranged commercially under a Master Services Agreement.
 image: https://www.biointellisense.com/wp-content/uploads/2025/10/512x512-300x300.png
@@ -153,13 +187,24 @@ network: true
 overview: 'BioIntelliSense is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Remote Patient Monitoring, and Wearables.
 
 
-  BioIntelliSense''s developer surface includes documentation, support, engineering blog, legal docs, authentication, and 17 more developer resources.'
-random_paper: 1
+  BioIntelliSense''s developer surface includes documentation, support, engineering blog, legal docs, authentication, and 23 more developer resources.'
+random_paper: 23
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.76
+      facet: regulatory
+      mean: 12.1
+      score: 30.5
+      weight: 0.15
+    base: 25.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.26
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 25.8
+    operational_transparency: 19.0
+  previous_composite: 28.3
   provenance:
     conformance: first-party
   regulatory:
@@ -189,9 +234,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +245,11 @@ score:
 screenshot: https://apis.io/screenshots/biointellisense/biointellisense-2026-08-07T162500.png
 security:
 - kind: authentication
-  name: Biointellisense Authentication
+  name: BioIntelliSense Authentication
   slug: biointellisense-authentication
   summary_line: unknown-bearer · 1 scheme
 - kind: domain-security
-  name: Biointellisense Domain Security
+  name: BioIntelliSense Domain Security
   slug: biointellisense-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: biointellisense

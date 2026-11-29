@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 33
+- acting_count: 44
   human_in_the_loop: 4
-  name: Daily Co Agentic Access
-  operation_count: 53
+  name: Daily Agentic Access
+  operation_count: 73
   slug: daily-co-agentic-access
-  summary_line: 53 operations · 33 acting · 4 human-in-the-loop
+  summary_line: 73 operations · 44 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - description: REST API for managing Daily domains, rooms, meeting tokens, recordings, transcripts, meetings, participants, presence, batch operations, dial-in/dial-out (PSTN/SIP), webhooks, live streaming and Daily
@@ -58,66 +62,245 @@ apis:
   baseurl_source: declared
   description: The Domain API from Daily — 1 operation(s) for domain.
   name: Daily Domain API
+  phrasing_intents:
+  - id: GetDomainConfig
+    intent: Get the domain's top-level configuration
+    question: What top-level configuration is set on my Daily domain?
+  - id: SetDomainConfig
+    intent: Set the domain's top-level configuration
+    question: How do I change the top-level settings of my domain?
+  phrasing_ops: 2
   slug: daily-co-domain-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Meetings API from Daily — 3 operation(s) for meetings.
   name: Daily Meetings API
+  phrasing_intents:
+  - id: GetMeetingInfo
+    intent: Get meeting analytics
+    question: How many meetings happened in a room last month?
+  - id: GetIndividualMeetingInfo
+    intent: Get a meeting's info
+    question: What are the details of one meeting session?
+  - id: GetMeetingParticipants
+    intent: List a meeting's participants
+    question: Who joined a meeting and when?
+  phrasing_ops: 3
   slug: daily-co-meetings-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Presence API from Daily — 1 operation(s) for presence.
   name: Daily Presence API
+  phrasing_intents:
+  - id: GetPresence
+    intent: Get presence for the current user
+    question: Is the current user online in Daily?
+  phrasing_ops: 1
   slug: daily-co-presence-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Recordings API from Daily — 6 operation(s) for recordings.
   name: Daily Recordings API
+  phrasing_intents:
+  - id: ListRecordings
+    intent: List recordings
+    question: Which recordings have been saved in my room?
+  - id: TestOciBucket
+    intent: Test an OCI object storage bucket
+    question: How do I confirm my OCI bucket actually works before saving recordings to it?
+  - id: GetRecordingInfo
+    intent: Get a recording's details
+    question: What are the details of a specific recording?
+  - id: DeleteRecording
+    intent: Delete a recording
+    question: How do I delete a recording I no longer need?
+  - id: GetRecordingLink
+    intent: Generate a download link for a recording
+    question: How do I share a saved recording with someone?
+  phrasing_ops: 5
   slug: daily-co-recordings-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Rooms API from Daily — 9 operation(s) for rooms.
   name: Daily Rooms API
+  phrasing_intents:
+  - id: ListRooms
+    intent: List rooms
+    question: Which rooms have I created?
+  - id: CreateRoom
+    intent: Create a room
+    question: How do I create a new video room?
+  - id: GetRoomConfig
+    intent: Get a room's config
+    question: What privacy and properties does a room have?
+  - id: SetRoomConfig
+    intent: Update a room's privacy and properties
+    question: How do I change a room's privacy?
+  - id: DeleteRoom
+    intent: Delete a room
+    question: How do I delete a room?
+  - id: GetRoomPresence
+    intent: Get a room's presence snapshot
+    question: Who is in a room right now?
+  - id: SendAppMessage
+    intent: Send an app message to a room
+    question: How do I send a message to everyone in a room?
+  - id: GetSessionData
+    intent: Get a room's session data
+    question: What session data is stored on a room?
+  phrasing_ops: 27
   slug: daily-co-rooms-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Webhooks API from Daily — 2 operation(s) for webhooks.
   name: Daily Webhooks API
+  phrasing_intents:
+  - id: GetWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my account?
+  - id: CreateWebhook
+    intent: Create a webhook
+    question: How do I get room events pushed to my server?
+  - id: GetWebhookConfig
+    intent: Get a webhook
+    question: What URL and events does a specific webhook deliver to?
+  - id: UpdateWebhookConfig
+    intent: Update a webhook
+    question: How do I change the URL of an existing webhook?
+  - id: DeleteWebhook
+    intent: Delete a webhook
+    question: How do I stop events being sent to a webhook?
+  phrasing_ops: 5
   slug: daily-co-webhooks-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Meeting Tokens API from Daily — 2 operation(s) for meeting tokens.
   name: Daily Meeting Tokens API
+  phrasing_intents:
+  - id: CreateMeetingToken
+    intent: Create a meeting token
+    question: How do I generate a token that lets someone join a meeting?
+  - id: ValidateMeetingToken
+    intent: Validate a meeting token
+    question: Is a meeting token still valid and not expired?
+  phrasing_ops: 2
   slug: daily-co-meeting-tokens-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Phone Numbers API from Daily — 4 operation(s) for phone numbers.
   name: Daily Phone Numbers API
+  phrasing_intents:
+  - id: ListAvailableNumbers
+    intent: Search available phone numbers to buy
+    question: Which phone numbers are still available to buy in a given area code?
+  - id: PurchasedPhoneNumbers
+    intent: List my domain's purchased phone numbers
+    question: Which phone numbers has my domain already bought?
+  - id: BuyPhoneNumber
+    intent: Buy a phone number
+    question: How do I buy a specific phone number for my domain?
+  - id: ReleasePhoneNumber
+    intent: Release a purchased phone number
+    question: Can I release a phone number I no longer need?
+  phrasing_ops: 4
   slug: daily-co-phone-numbers-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The batch/rooms API from Daily — 1 operation(s) for batch/rooms.
   name: Daily Batch/rooms API
+  phrasing_intents:
+  - id: BatchRoomCreate
+    intent: Create rooms in bulk
+    question: How do I create many rooms at once?
+  - id: BatchRoomDelete
+    intent: Delete rooms in bulk
+    question: How do I delete several rooms at once?
+  phrasing_ops: 2
   slug: daily-co-batch-rooms-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The domain-dialin-config API from Daily — 2 operation(s) for domain-dialin-config.
   name: Daily Domain Dialin Config API
+  phrasing_intents:
+  - id: ListDomainDialinConfigs
+    intent: List dial-in configurations for the domain
+    question: Which phone numbers are set up for pinless or pin dial-in on my domain?
+  - id: CreateDomainDialConfigInfo
+    intent: Create a pinless or pin dial-in config
+    question: How do I let callers dial in to my rooms without a pin?
+  - id: GetDomainDialinConfigInfo
+    intent: Get a domain dial-in config
+    question: What phone number and hold music does a specific dial-in config use?
+  - id: UpdateDomainDialConfigInfo
+    intent: Update a domain dial-in config
+    question: How do I change the hold music on an existing dial-in config?
+  - id: DeleteDomainDialinConfig
+    intent: Delete a domain dial-in config
+    question: How do I remove a dial-in config from my domain?
+  phrasing_ops: 5
   slug: daily-co-domain-dialin-config-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The logs API from Daily — 2 operation(s) for logs.
   name: Daily Logs API
+  phrasing_intents:
+  - id: ListLogs
+    intent: List session logs
+    question: How do I see the logs for a specific user session?
+  - id: ListAPILogs
+    intent: List API and webhook logs
+    question: Where can I see the API calls made to my Daily account?
+  phrasing_ops: 2
   slug: daily-co-logs-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The transcript API from Daily — 3 operation(s) for transcript.
   name: Daily Transcript API
+  phrasing_intents:
+  - id: ListTranscript
+    intent: List transcripts
+    question: Which transcripts have been generated for a room?
+  - id: GetTranscriptInfo
+    intent: Get a transcript
+    question: How do I check the status of a transcript?
+  - id: DeleteTranscript
+    intent: Delete a transcript
+    question: How do I delete a transcript?
+  - id: GetTranscriptLink
+    intent: Get a share link for a transcript
+    question: How do I share a transcript with someone?
+  phrasing_ops: 4
   slug: daily-co-transcript-api
 - baseURL: https://api.daily.co/v1
   baseurl_source: declared
   description: The Dial In API from Daily — 6 operation(s) for dial in.
   name: Daily Dial In API
+  phrasing_intents:
+  - id: CreateSipTrunk
+    intent: Create a SIP trunk for a domain
+    question: How do I register a SIP trunk so carriers can dial in?
+  - id: ListSipTrunks
+    intent: List SIP trunks for a domain
+    question: Which SIP trunks are registered on my domain?
+  - id: GetSipTrunk
+    intent: Get a SIP trunk
+    question: What are the settings of one SIP trunk?
+  - id: UpdateSipTrunk
+    intent: Update a SIP trunk
+    question: Can I change the room template on an existing SIP trunk?
+  - id: DeleteSipTrunk
+    intent: Delete a SIP trunk
+    question: How do I remove a SIP trunk and its Kamailio credential?
+  - id: CreateSipClient
+    intent: Register a plain SIP client
+    question: How do I register a SIP client that can dial in without a pin?
+  - id: ListSipClients
+    intent: List SIP clients registered on a domain
+    question: Which SIP clients are registered on my domain?
+  - id: GetSipClient
+    intent: Get a SIP client
+    question: What SIP URI does a registered SIP client have?
+  phrasing_ops: 11
   slug: daily-co-dial-in-api
 artifact_total: 38
 asyncapis:
@@ -256,12 +439,17 @@ common:
   title: ''
   type: FinOps
   url: finops/daily-co-finops.yml
+- group: other
+  href: https://artifacts.apis.io/daily-co/compliance/daily-co-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/daily-co-compliance.yml
 created: '2026-05-08'
 description: Daily provides WebRTC video and audio infrastructure for developers — REST APIs for rooms, recordings, transcripts, meetings, dial-out and Daily Bots / Pipecat Cloud (voice AI agents), plus client SDKs for Web, iOS, Android, React Native and Flutter.
 finops:
 - has_sources: true
   method: derived
-  name: Daily Co Finops
+  name: Daily Finops
   primary_unit: ''
   service_category: ''
   slug: daily-co-finops
@@ -272,21 +460,21 @@ modified: '2026-05-08'
 name: Daily
 nav: Providers
 network: true
-overview: 'Daily publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domain API, Meetings API, Presence API, and 12 more. Tagged areas include Daily, Real-Time, WebRTC, Video, and Audio.
+overview: 'Daily publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Domain API, Meetings API, Presence API, and 12 more. Tagged areas include Daily, Real-Time, WebRTC, Video, and Audio.
 
 
   The Daily catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Daily''s developer surface includes authentication, documentation, pricing, engineering blog, GitHub presence, and 15 more developer resources.'
+  Daily''s developer surface includes authentication, documentation, pricing, engineering blog, GitHub presence, and 16 more developer resources.'
 plans:
-- name: Daily Co Plans Pricing
+- name: Daily Plans Pricing
   plan_count: 2
   slug: daily-co-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Daily Co Rate Limits
+  name: Daily Rate Limits
   slug: daily-co-rate-limits
 rules:
 - authorship: generated
@@ -303,26 +491,48 @@ rules:
   slug: daily-co-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 3.94
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.61
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 65.2
+    contract_quality: 65.8
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 49.2
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     contracts:
@@ -336,8 +546,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +555,15 @@ score:
 screenshot: https://apis.io/screenshots/daily-co/daily-co-2026-06-20T175440.png
 security:
 - kind: authentication
-  name: Daily Co Authentication
+  name: Daily Authentication
   slug: daily-co-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Daily Co Domain Security
+  name: Daily Domain Security
   slug: daily-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Daily Co Trust Center
+  name: Daily Trust Center
   slug: daily-co-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: daily-co

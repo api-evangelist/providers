@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,42 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,10 +58,18 @@ api_count: 1
 apis:
 - baseURL: https://customsearch.googleapis.com
   baseurl_source: declared
-  description: The Custom Search API from Google Custom Search — 2 operation(s) for custom search.
-  name: Google Custom Search Custom Search API
-  slug: google-custom-search-custom-search-api
-artifact_total: 15
+  description: The Custom Search Cse API from Google Custom Search — 2 operation(s) for custom search cse.
+  name: Google Custom Search Custom Search Cse API
+  phrasing_intents:
+  - id: search.cse.list
+    intent: Search the web with a Programmable Search Engine
+    question: How do I search the web with my Programmable Search Engine?
+  - id: search.cse.siterestrict.list
+    intent: Search websites within a site restriction
+    question: Can I limit a Custom Search Engine query to a single website?
+  phrasing_ops: 2
+  slug: google-custom-search-cse-api
+artifact_total: 18
 collections:
 - collection_type: postman
   name: Google Custom Search JSON Customsearch API
@@ -68,6 +81,102 @@ collections:
   name: Google Custom Search JSON API
   slug: open-openapi
 common:
+- group: other
+  href: https://artifacts.apis.io/google-custom-search/capabilities/google-custom-search-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/google-custom-search-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/rules/google-custom-search-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-custom-search-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/rules/google-custom-search-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-custom-search-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/json-ld/google-custom-search-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-custom-search-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/vocabulary/google-custom-search-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-custom-search-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/data-model/google-custom-search-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-custom-search-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/conventions/google-custom-search-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-custom-search-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.google.com/custom-search/v1/overview
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/lifecycle/google-custom-search-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-custom-search-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/errors/google-custom-search-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-custom-search-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-custom-search/conformance/google-custom-search-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-custom-search-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-custom-search/llms/google-custom-search-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-custom-search-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-custom-search/well-known/google-custom-search-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-custom-search-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-custom-search/well-known/google-custom-search-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-custom-search-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-custom-search/hosts/google-custom-search-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-custom-search-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-custom-search/packages/google-custom-search-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-custom-search-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-custom-search/packages/google-custom-search-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-custom-search-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S524009570:1794451878180867
 - group: commercial
   href: https://artifacts.apis.io/google-custom-search/plans/google-custom-search-plans-pricing.yml
   title: ''
@@ -152,6 +261,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-custom-search/terms/google-custom-search-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-custom-search-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-custom-search/eligibility/google-custom-search-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-custom-search-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-custom-search/data-license/google-custom-search-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-custom-search-data-license.yml
 created: '2026-03-13'
 description: The Google Custom Search JSON API allows programmatic searches over a website or collection of websites. It returns metadata about the search performed, metadata about the search engine used, and the search results including web pages and images.
 finops:
@@ -167,23 +291,30 @@ json_schemas:
 - name: Google Custom Search Result
   property_count: 14
   slug: SearchResult
+- name: Search
+  property_count: 8
+  slug: google-custom-search-search
 jsonld:
 - class_count: 14
   name: context Context
   property_count: 0
   slug: context
+- class_count: 4
+  name: Google Custom Search Context
+  property_count: 24
+  slug: google-custom-search-context
 layout: provider
 modified: '2026-05-19'
 name: Google Custom Search
 nav: Providers
 network: true
-overview: 'Google Custom Search publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Custom Search API. Tagged areas include Custom Search, Google, Image Search, Search, and Web Search.
+overview: 'Google Custom Search is listed with 1 API on the [APIs.io](https://apis.io/) network: Custom Search Cse API. Tagged areas include Custom Search, Google, Image Search, Search, and Web Search.
 
 
-  The Google Custom Search catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Custom Search catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Custom Search''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 13 more developer resources.'
+  Google Custom Search''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, support, and 35 more developer resources.'
 plans:
 - name: Google Custom Search Plans Pricing
   plan_count: 2
@@ -191,9 +322,9 @@ plans:
 - name: Google Custom Search Price Estimates
   plan_count: 0
   slug: google-custom-search-price-estimates
-random_paper: 8
+random_paper: 22
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: Google Custom Search Rate Limits
   slug: google-custom-search-rate-limits
 rules:
@@ -208,40 +339,64 @@ rules:
     info: 2
     warn: 3
   slug: google-custom-search-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Google Custom Search API Rules
+  rule_count: 56
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-custom-search-rules
 score:
-  band: developing
-  composite: 51.1
+  band: strong
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 62.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.11
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 67.7
-    catalog_earned_first_party: 8.0
-    catalog_gap: 47.4
+    artifact_dirs: 40
+    catalog_earned: 78.2
+    catalog_earned_first_party: 16.0
+    catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 9.8
-    contract_quality: 56.3
-    developer_ergonomics: 51.9
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 51.1
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 73.7
+    developer_ergonomics: 66.2
+    discoverability: 83.9
+    operational_transparency: 50.0
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 33.3
+      total: 3
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

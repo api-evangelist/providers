@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -357,6 +361,16 @@ common:
   title: ''
   type: SpectralRules
   url: rules/heidi-health-rules.yml
+- group: other
+  href: https://artifacts.apis.io/heidi-health/privacy/heidi-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heidi-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heidi-health/compliance/heidi-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/heidi-health-compliance.yml
 created: '2026-05-24'
 description: 'Heidi Health is a Melbourne, Australia-founded AI care partner for clinicians, founded in 2019 by Dr. Tom Kelly (CEO), Waleed Mussa (CFO), and Yu Liu (CTO). The product began as an ambient AI medical scribe and now spans four capability surfaces: Scribe (real-time clinical documentation from audio), Evidence (clinical decision support and literature lookup with citations), Remote (a 21-gram wearable microphone with on-device encryption for offline ambient capture), and Comms (clinical communications). The platform is used by more than one million clinicians across 50+ countries spanning family medicine, specialists, nursing, mental health, allied health, dentistry, veterinary medicine, and trainees, and claims to have returned over 18 million hours of clinician time to date. Heidi exposes a public Heidi API and embeddable Heidi Widget that EHR vendors, telehealth platforms, and partners use to embed ambient documentation into their own workflows; documented integrations include
   Epic (Hyperspace/Hyperdrive/Haiku), Oracle Cerner (PowerChart/FirstNet), Athenahealth, eClinicalWorks (via Vim), Best Practice, Medical Director, Gentu, Cliniko, Halaxy, MediRecords, and many others. Heidi holds SOC 2, ISO 27001, ISO 42001, HIPAA, GDPR, APP, PIPEDA, NHS, Cyber Essentials+, UKCA, and Swiss FDPA attestations, has raised approximately $80M across Seed, Series A (Blackbird), and a $65M Series B led by Point72 Private Investments with Blackbird, Headline, and Latitude, and recently announced a strategic partnership with R1 RCM to embed Heidi into US revenue cycle management workflows.'
@@ -436,18 +450,18 @@ modified: '2026-05-24'
 name: Heidi Health
 nav: Providers
 network: true
-overview: 'Heidi Health publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ask Heidi API, Authentication API, Clinical Coding API, and 8 more. Tagged areas include Healthcare, Health Tech, AI Medical Scribe, Ambient AI, and Clinical Documentation.
+overview: 'Heidi Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Ask Heidi API, Authentication API, Clinical Coding API, and 8 more. Tagged areas include Healthcare, Health Tech, AI Medical Scribe, Ambient AI, and Clinical Documentation.
 
 
   The Heidi Health catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Heidi Health''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, changelog, and 37 more developer resources.'
+  Heidi Health''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, changelog, and 39 more developer resources.'
 plans:
 - name: Heidi Health Plans Pricing
   plan_count: 4
   slug: heidi-health-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Heidi Health Rate Limits
@@ -478,9 +492,26 @@ rules:
   slug: heidi-health-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 12.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.23
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -488,12 +519,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 61.7
+    contract_quality: 69.2
     developer_ergonomics: 36.9
-    discoverability: 58.0
-    operational_transparency: 26.3
+    discoverability: 66.1
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -501,7 +532,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 40.3
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     contracts:
@@ -515,8 +546,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

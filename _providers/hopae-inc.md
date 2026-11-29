@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
-  human_in_the_loop: 21
-  name: Hopae Inc Agentic Access
+  human_in_the_loop: 2
+  name: Hopae Agentic Access
   operation_count: 42
   slug: hopae-inc-agentic-access
-  summary_line: 42 operations · 24 acting · 21 human-in-the-loop
+  summary_line: 42 operations · 24 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://sandbox.api.hopae.com/connect
@@ -138,6 +142,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/hopae-inc-hconnect-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/hopae-inc/privacy/hopae-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hopae-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hopae-inc/compliance/hopae-inc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hopae-inc-compliance.yml
 - group: auth
   href: https://artifacts.apis.io/hopae-inc/security/hopae-inc-domain-security.yml
   title: ''
@@ -298,14 +312,14 @@ modified: '2026-07-19'
 name: Hopae
 nav: Providers
 network: true
-overview: 'Hopae publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Hopae, Inc. Console - API Keys API, Hopae, Inc. Providers API, Hopae, Inc. Token API, and 6 more. Tagged areas include Company, Identity, Identity Verification, Digital Identity, and eID.
+overview: 'Hopae publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Hopae, Inc. Console - API Keys API, Hopae, Inc. Providers API, Hopae, Inc. Token API, and 6 more. Tagged areas include Company, Identity, Identity Verification, Digital Identity, and eID.
 
 
   The Hopae catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hopae''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
-random_paper: 20
+  Hopae''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -320,29 +334,46 @@ rules:
     warn: 12
   slug: hopae-inc-rules
 scopes:
-- name: Hopae Inc Scopes
+- name: Hopae Scopes
   scope_count: 7
   slug: hopae-inc-scopes
   summary_line: 7 scopes
 score:
   band: developing
   composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.31
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 65.5
+    contract_quality: 66.5
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 49.9
+    operational_transparency: 26.2
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -362,9 +393,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -372,15 +403,15 @@ score:
 screenshot: https://apis.io/screenshots/hopae-inc/hopae-inc-2026-07-25T221528.png
 security:
 - kind: authentication
-  name: Hopae Inc Authentication
+  name: Hopae Authentication
   slug: hopae-inc-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Hopae Inc Domain Security
+  name: Hopae Domain Security
   slug: hopae-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Hopae Inc Trust Center
+  name: Hopae Trust Center
   slug: hopae-inc-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, eIDAS 2.0
 skill_count: 2

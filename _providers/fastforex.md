@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fastforex Agentic Access
+  name: FastForex Agentic Access
   operation_count: 20
   slug: fastforex-agentic-access
   summary_line: 20 operations
@@ -179,7 +183,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Fastforex Finops
+  name: FastForex Finops
   primary_unit: ''
   service_category: ''
   slug: fastforex-finops
@@ -218,7 +222,7 @@ modified: '2026-06-13'
 name: FastForex
 nav: Providers
 network: true
-overview: 'FastForex publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Crypto API, Currency API, and 1 more. Tagged areas include Foreign Exchange, Financial Data, Exchange Rates, Cryptocurrency, and FX Trading.
+overview: 'FastForex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Admin API, Crypto API, Currency API, and 1 more. Tagged areas include Foreign Exchange, Financial Data, Exchange Rates, Cryptocurrency, and FX Trading.
 
 
   The FastForex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -226,13 +230,13 @@ overview: 'FastForex publishes 4 API contracts indexed on the [APIs.io](https://
 
   FastForex''s developer surface includes authentication, documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Fastforex Plans Pricing
+- name: FastForex Plans Pricing
   plan_count: 4
   slug: fastforex-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 9
-  name: Fastforex Rate Limits
+  name: FastForex Rate Limits
   slug: fastforex-rate-limits
 rules:
 - authorship: generated
@@ -248,7 +252,18 @@ rules:
   slug: fastforex-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    base: 32.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.65
   coverage:
     artifact_dirs: 20
     catalog_earned: 54.3
@@ -258,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 54.7
+    contract_quality: 59.6
     developer_ergonomics: 21.4
-    discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 31.5
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     contracts:
@@ -278,9 +293,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,11 +304,11 @@ score:
 screenshot: https://apis.io/screenshots/fastforex/fastforex-2026-06-20T181050.png
 security:
 - kind: authentication
-  name: Fastforex Authentication
+  name: FastForex Authentication
   slug: fastforex-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Fastforex Domain Security
+  name: FastForex Domain Security
   slug: fastforex-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: fastforex

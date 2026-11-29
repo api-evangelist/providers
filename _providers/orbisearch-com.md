@@ -1,0 +1,297 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
+    protected_resource_metadata: false
+    rate_limit_signal: verified
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 40.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 6
+  human_in_the_loop: 0
+  name: OrbiSearch Agentic Access
+  operation_count: 19
+  slug: orbisearch-com-agentic-access
+  summary_line: 19 operations · 6 acting
+api_count: 1
+apis:
+- baseURL: https://api.orbisearch.com
+  baseurl_source: declared
+  description: The Public API v1 API from OrbiSearch — 14 operation(s) for public api v1.
+  name: OrbiSearch Public API v1 API
+  slug: orbisearch-com-public-api-v1-api
+- baseURL: https://api.orbisearch.com
+  baseurl_source: declared
+  description: The Unlimited Plans API from OrbiSearch — 5 operation(s) for unlimited plans.
+  name: OrbiSearch Unlimited Plans API
+  slug: orbisearch-com-unlimited-plans-api
+artifact_total: 13
+common:
+- group: agent
+  href: https://artifacts.apis.io/orbisearch-com/agentic-access/orbisearch-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/orbisearch-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/orbisearch-com/rules/orbisearch-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/orbisearch-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/orbisearch-com/json-ld/orbisearch-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/orbisearch-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/orbisearch-com/vocabulary/orbisearch-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/orbisearch-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/orbisearch-com/data-model/orbisearch-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/orbisearch-com-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/orbisearch-com/security/orbisearch-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/orbisearch-com-domain-security.yml
+- group: design
+  href: https://artifacts.apis.io/orbisearch-com/errors/orbisearch-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/orbisearch-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/orbisearch-com/conformance/orbisearch-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/orbisearch-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/orbisearch-com/llms/orbisearch-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/orbisearch-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/orbisearch-com/well-known/orbisearch-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/orbisearch-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/orbisearch-com/hosts/orbisearch-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/orbisearch-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/orbisearch-com/vendors/orbisearch-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/orbisearch-com-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://orbisearch.com/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://orbisearch.com/docs/api-reference
+- group: auth
+  href: https://artifacts.apis.io/orbisearch-com/authentication/orbisearch-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/orbisearch-com-authentication.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://orbisearch.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://orbisearch.com/docs/introduction
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://orbisearch.com/pricing
+- group: start
+  title: ''
+  type: SignUp
+  url: https://orbisearch.com/sign-up
+- group: other
+  title: ''
+  type: SignIn
+  url: https://orbisearch.com/sign-in
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://orbisearch.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://orbisearch.com/privacy
+created: '2026-11-22'
+description: OrbiSearch provides real‑time email verification and enrichment services, focusing on catch‑all domain resolution, LinkedIn email finding, and company enrichment. Their API enables single‑email checks, bulk validation, and detailed status reporting, with GDPR and CCPA compliance. Pricing is pay‑as‑you‑go with free credits on sign‑up, and the platform offers extensive documentation, SDKs, and integration guides for developers.
+image: https://orbisearch.com/og.png?title=Email%20Validation%20%26%20Finder&description=Catch-alls%2C%20resolved.%20Maximum%20yield%2C%20minimum%20bounces.
+json_schemas:
+- name: BulkJobResultsResponse
+  property_count: 7
+  slug: orbisearch-com-bulk-job-results-response
+- name: CompanyBulkStatusResponse
+  property_count: 8
+  slug: orbisearch-com-company-bulk-status-response
+- name: CompanyEnrichmentResponse
+  property_count: 21
+  slug: orbisearch-com-company-enrichment-response
+- name: EmailLookupResponse
+  property_count: 22
+  slug: orbisearch-com-email-lookup-response
+- name: EmailVerificationResponse
+  property_count: 12
+  slug: orbisearch-com-email-verification-response
+- name: UnlimitedUsageResponse
+  property_count: 9
+  slug: orbisearch-com-unlimited-usage-response
+jsonld:
+- class_count: 31
+  name: Orbisearch Com Context
+  property_count: 100
+  slug: orbisearch-com-context
+layout: provider
+modified: '2026-11-22'
+name: OrbiSearch
+nav: Providers
+network: true
+overview: 'OrbiSearch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Public API v1 API and Unlimited Plans API. Tagged areas include Email Verification, Email Enrichment, B2B Data, and Data Platforms.
+
+
+  The OrbiSearch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  OrbiSearch''s developer surface includes engineering blog, API reference, authentication, documentation, pricing, signup flow, and 16 more developer resources.'
+random_paper: 18
+rules:
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: OrbiSearch API Rules
+  rule_count: 69
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 3
+    warn: 1
+  slug: orbisearch-com-rules
+score:
+  band: developing
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.77
+  coverage:
+    artifact_dirs: 20
+    catalog_earned: 57.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 57.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 77.5
+    developer_ergonomics: 31.0
+    discoverability: 75.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: OrbiSearch Authentication
+  slug: orbisearch-com-authentication
+  summary_line: apiKey · 1 scheme
+- kind: domain-security
+  name: OrbiSearch Domain Security
+  slug: orbisearch-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: orbisearch-com
+tags:
+- Email Verification
+- Email Enrichment
+- B2B Data
+- Data Platforms
+website: https://orbisearch.com
+---

@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for managing tunnels, webhooks, tokens, and functions.
@@ -219,6 +222,31 @@ common:
   title: ''
   type: Website
   url: https://webhookrelay.com
+- group: commercial
+  href: https://artifacts.apis.io/webhook-relay/terms/webhook-relay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webhook-relay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webhook-relay/privacy/webhook-relay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webhook-relay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webhook-relay/eligibility/webhook-relay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webhook-relay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/webhook-relay/ai-preferences/webhook-relay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/webhook-relay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/webhook-relay/data-license/webhook-relay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webhook-relay-data-license.yml
 created: '2026-10-13'
 description: Webhook Relay provides a webhook gateway and forwarding service that enables developers to receive, transform, and reliably deliver webhooks to any destination, including private on‑prem servers, without exposing them to the internet. It offers persistent public URLs, durable retries, scheduling, email‑to‑webhook, custom domains, and a rich CLI, Docker image, and Kubernetes operator. Free tier with no credit card required and paid plans starting at $9.99/month, SOC 2 Type II compliance, and enterprise self‑hosted options.
 finops:
@@ -235,13 +263,13 @@ modified: '2026-10-13'
 name: Webhook Relay
 nav: Providers
 network: true
-overview: 'Webhook Relay publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buckets API, Domains API, Functions API, and 6 more. Tagged areas include Company, Webhook, API Gateway, Integration, and Developer Tools.
+overview: 'Webhook Relay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Buckets API, Domains API, Functions API, and 6 more. Tagged areas include Company, Webhook, API Gateway, Integration, and Developer Tools.
 
 
   The Webhook Relay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Webhook Relay''s developer surface includes CLI, authentication, pricing, changelog, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+  Webhook Relay''s developer surface includes CLI, authentication, pricing, changelog, engineering blog, getting-started guide, documentation, and 26 more developer resources.'
 plans:
 - name: Webhook Relay Plans Pricing
   plan_count: 5
@@ -249,7 +277,7 @@ plans:
 - name: Webhook Relay Price Estimates
   plan_count: 0
   slug: webhook-relay-price-estimates
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Webhook Relay Rate Limits
@@ -268,24 +296,41 @@ rules:
     warn: 1
   slug: webhook-relay-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.12
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 20.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 44.9
-    developer_ergonomics: 34.5
-    discoverability: 73.2
-    operational_transparency: 53.9
-  previous_composite: 57.7
+    contract_quality: 45.3
+    developer_ergonomics: 50.0
+    discoverability: 83.9
+    operational_transparency: 69.0
+  previous_composite: 58.1
   provenance:
     conformance: first-party
     contracts:
@@ -299,10 +344,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

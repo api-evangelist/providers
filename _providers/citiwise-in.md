@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Citiwise In Agentic Access
+  name: Citiwise Agentic Access
   operation_count: 13
   slug: citiwise-in-agentic-access
   summary_line: 13 operations · 4 acting
@@ -98,11 +102,17 @@ apis:
   slug: citiwise-in-search-api
 - baseURL: https://citiwise.in
   baseurl_source: declared
+  conformant_ops: 1
   description: The Towns API from Citiwise — 1 operation(s) for towns.
   name: Citiwise Towns API
   slug: citiwise-in-towns-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/citiwise-in/capabilities/citiwise-in-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/citiwise-in-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/citiwise-in/agentic-access/citiwise-in-agentic-access.yml
   title: ''
@@ -200,6 +210,16 @@ common:
   title: ''
   type: OpenAPI
   url: https://citiwise.in/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/citiwise-in/terms/citiwise-in-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citiwise-in-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citiwise-in/privacy/citiwise-in-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citiwise-in-privacy-policy.yml
 created: '2026-11-03'
 description: Citiwise provides an online tool to visualize what the UDCPR 2020 regulations allow on a plot of land in Maharashtra, India. Users can input plot dimensions and receive detailed information on permissible built‑up area, margins, height, parking requirements and relevant regulatory clauses. The service also offers printable feasibility studies and integrates contact support for customer inquiries.
 image: https://citiwise.in/logo-512.png
@@ -208,14 +228,14 @@ modified: '2026-11-03'
 name: Citiwise
 nav: Providers
 network: true
-overview: 'Citiwise publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check API, Clause API, Compare API, and 8 more. Tagged areas include Real Estate, India, Urban Planning, Land Use, and Mapping.
+overview: 'Citiwise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Check API, Clause API, Compare API, and 8 more. Tagged areas include Real Estate, India, Urban Planning, Land Use, and Mapping.
 
 
   The Citiwise catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Citiwise''s developer surface includes changelog, support, API reference, and 18 more developer resources.'
-random_paper: 21
+  Citiwise''s developer surface includes changelog, support, API reference, and 21 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -231,21 +251,53 @@ rules:
   slug: citiwise-in-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.45
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 45.3
-    developer_ergonomics: 6.0
-    discoverability: 66.1
-    operational_transparency: 18.4
+    contract_quality: 51.3
+    developer_ergonomics: 11.9
+    discoverability: 83.9
+    operational_transparency: 23.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - india
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - india-south-asia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -266,20 +318,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Citiwise In Domain Security
+  name: Citiwise Domain Security
   slug: citiwise-in-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Citiwise In Vulnerability Disclosure
+  name: Citiwise Vulnerability Disclosure
   slug: citiwise-in-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: citiwise-in

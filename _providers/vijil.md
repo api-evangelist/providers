@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 68
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Vijil Agentic Access
   operation_count: 149
   slug: vijil-agentic-access
-  summary_line: 149 operations · 68 acting · 2 human-in-the-loop
+  summary_line: 149 operations · 68 acting
 api_count: 1
 apis:
 - baseURL: https://console-api.vijil.ai
@@ -323,6 +327,36 @@ common:
   title: ''
   type: Website
   url: https://vijil.ai
+- group: other
+  href: https://artifacts.apis.io/vijil/compliance/vijil-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vijil-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/vijil/terms/vijil-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vijil-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vijil/privacy/vijil-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vijil-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vijil/eligibility/vijil-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vijil-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vijil/ai-preferences/vijil-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vijil-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vijil/data-license/vijil-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vijil-data-license.yml
 created: '2026-07-17'
 description: 'Vijil is an AI agent trust platform (Mayfield-backed, ~$23M raised) that helps enterprises make AI agents reliable, secure, and safe for production. Its Console API and CLI span four products across the agent lifecycle: Diamond (pre-deployment red-team evaluation that returns a Trust Score across reliability, security, and safety), Dome (runtime Guardrails, Guards, and Detectors that defend agent inputs/outputs), Darwin (reinforcement-learning evolution that continuously improves agents), and Depot (hardened models and a secure MCP proxy). The platform is programmable via a JWT-authenticated REST API, the `vijil` CLI, an official `vijil-mcp` MCP server, and Python SDKs.'
 finops:
@@ -343,18 +377,18 @@ modified: '2026-07-21'
 name: Vijil
 nav: Providers
 network: true
-overview: 'Vijil publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Environment API, Diamond API, Dome API, and 2 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Security, and AI Safety.
+overview: 'Vijil publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent Environment API, Diamond API, Dome API, and 2 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Security, and AI Safety.
 
 
   The Vijil catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vijil''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, engineering blog, signup flow, and 28 more developer resources.'
+  Vijil''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, engineering blog, signup flow, and 34 more developer resources.'
 plans:
 - name: Vijil Plans Pricing
   plan_count: 3
   slug: vijil-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -370,23 +404,40 @@ rules:
   slug: vijil-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.25
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 55.4
     developer_ergonomics: 68.5
     discoverability: 71.7
-    operational_transparency: 13.2
-  previous_composite: 58.1
+    operational_transparency: 11.9
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,9 +453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

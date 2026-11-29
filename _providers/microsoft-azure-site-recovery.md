@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 89
   human_in_the_loop: 1
-  name: Microsoft Azure Site Recovery Agentic Access
-  operation_count: 15
+  name: Azure Site Recovery Agentic Access
+  operation_count: 158
   slug: microsoft-azure-site-recovery-agentic-access
-  summary_line: 15 operations · 10 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 158 operations · 89 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -207,12 +211,7 @@ apis:
   description: The Replication Policies API from Azure Site Recovery — 2 operation(s) for replication policies.
   name: Azure Site Recovery Replication Policies API
   slug: microsoft-azure-site-recovery-replication-policies-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Manage recovery plans for orchestrated failover
-  name: Azure Site Recovery Recovery Plans API
-  slug: microsoft-azure-site-recovery-recoveryplans-api
-artifact_total: 51
+artifact_total: 134
 collections:
 - collection_type: open
   name: Azure Site Recovery REST RecoveryPlans API
@@ -432,27 +431,299 @@ common:
   title: ''
   type: LlmsText
   url: https://portal.azure.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-site-recovery/terms/microsoft-azure-site-recovery-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-site-recovery-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-site-recovery/eligibility/microsoft-azure-site-recovery-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-site-recovery-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-site-recovery/ai-preferences/microsoft-azure-site-recovery-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-site-recovery-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-site-recovery/data-license/microsoft-azure-site-recovery-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-site-recovery-data-license.yml
 created: '2026-03-13'
 description: Azure Site Recovery REST API provides management of disaster recovery for Azure VMs, on-premises VMs, and physical servers. It supports configuring replication, running test failovers, executing planned and unplanned failovers, and managing recovery plans.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Site Recovery Finops
+  name: Azure Site Recovery Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-site-recovery-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-azure-site-recovery.png
 json_schemas:
+- name: AddRecoveryServicesProviderInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-add-recovery-services-provider-input
+- name: AddVCenterRequest
+  property_count: 1
+  slug: microsoft-azure-site-recovery-add-vcenter-request
+- name: AlertCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-alert-collection
+- name: Alert
+  property_count: 6
+  slug: microsoft-azure-site-recovery-alert
+- name: ApplianceCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-appliance-collection
+- name: ApplyClusterRecoveryPointInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-apply-cluster-recovery-point-input
+- name: ClusterRecoveryPointCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-cluster-recovery-point-collection
+- name: ClusterRecoveryPoint
+  property_count: 4
+  slug: microsoft-azure-site-recovery-cluster-recovery-point
+- name: ClusterTestFailoverCleanupInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-cluster-test-failover-cleanup-input
+- name: ClusterTestFailoverInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-cluster-test-failover-input
+- name: ClusterUnplannedFailoverInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-cluster-unplanned-failover-input
+- name: ConfigureAlertRequest
+  property_count: 1
+  slug: microsoft-azure-site-recovery-configure-alert-request
+- name: CreateNetworkMappingInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-create-network-mapping-input
+- name: CreatePolicyInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-create-policy-input
+- name: CreateProtectionContainerInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-create-protection-container-input
+- name: CreateProtectionContainerMappingInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-create-protection-container-mapping-input
+- name: CreateProtectionIntentInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-create-protection-intent-input
+- name: DiscoverProtectableItemRequest
+  property_count: 1
+  slug: microsoft-azure-site-recovery-discover-protectable-item-request
+- name: EnableMigrationInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-enable-migration-input
 - name: EnableProtectionInput
   property_count: 1
   slug: microsoft-azure-site-recovery-enable-protection-input
+- name: EventCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-event-collection
+- name: Event
+  property_count: 6
+  slug: microsoft-azure-site-recovery-event
+- name: FabricCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-fabric-collection
+- name: FabricCreationInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-fabric-creation-input
+- name: Fabric
+  property_count: 6
+  slug: microsoft-azure-site-recovery-fabric
+- name: FailoverProcessServerRequest
+  property_count: 1
+  slug: microsoft-azure-site-recovery-failover-process-server-request
+- name: JobCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-job-collection
+- name: JobQueryParameter
+  property_count: 8
+  slug: microsoft-azure-site-recovery-job-query-parameter
+- name: Job
+  property_count: 6
+  slug: microsoft-azure-site-recovery-job
+- name: LogicalNetworkCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-logical-network-collection
+- name: LogicalNetwork
+  property_count: 6
+  slug: microsoft-azure-site-recovery-logical-network
+- name: MigrationItemCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-migration-item-collection
+- name: MigrationItem
+  property_count: 6
+  slug: microsoft-azure-site-recovery-migration-item
+- name: MigrationRecoveryPointCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-migration-recovery-point-collection
+- name: MigrationRecoveryPoint
+  property_count: 6
+  slug: microsoft-azure-site-recovery-migration-recovery-point
+- name: NetworkCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-network-collection
+- name: NetworkMappingCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-network-mapping-collection
+- name: NetworkMapping
+  property_count: 6
+  slug: microsoft-azure-site-recovery-network-mapping
+- name: Network
+  property_count: 6
+  slug: microsoft-azure-site-recovery-network
+- name: OperationsDiscoveryCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-operations-discovery-collection
+- name: PauseReplicationInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-pause-replication-input
+- name: PolicyCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-policy-collection
+- name: Policy
+  property_count: 6
+  slug: microsoft-azure-site-recovery-policy
+- name: ProtectableItemCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-protectable-item-collection
+- name: ProtectableItem
+  property_count: 6
+  slug: microsoft-azure-site-recovery-protectable-item
+- name: ProtectionContainerCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-protection-container-collection
+- name: ProtectionContainerMappingCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-protection-container-mapping-collection
+- name: ProtectionContainerMapping
+  property_count: 6
+  slug: microsoft-azure-site-recovery-protection-container-mapping
+- name: ProtectionContainer
+  property_count: 6
+  slug: microsoft-azure-site-recovery-protection-container
+- name: RecoveryPlanCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-recovery-plan-collection
+- name: RecoveryPlan
+  property_count: 6
+  slug: microsoft-azure-site-recovery-recovery-plan
+- name: RecoveryPointCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-recovery-point-collection
+- name: RecoveryPoint
+  property_count: 6
+  slug: microsoft-azure-site-recovery-recovery-point
+- name: RecoveryServicesProviderCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-recovery-services-provider-collection
+- name: RecoveryServicesProvider
+  property_count: 6
+  slug: microsoft-azure-site-recovery-recovery-services-provider
+- name: RemoveProtectionContainerMappingInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-remove-protection-container-mapping-input
+- name: RenewCertificateInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-renew-certificate-input
+- name: ReplicationEligibilityResultsCollection
+  property_count: 1
+  slug: microsoft-azure-site-recovery-replication-eligibility-results-collection
+- name: ReplicationEligibilityResults
+  property_count: 5
+  slug: microsoft-azure-site-recovery-replication-eligibility-results
 - name: ReplicationProtectedItemCollection
   property_count: 2
   slug: microsoft-azure-site-recovery-replication-protected-item-collection
 - name: ReplicationProtectedItem
   property_count: 5
   slug: microsoft-azure-site-recovery-replication-protected-item
+- name: ReplicationProtectionClusterCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-replication-protection-cluster-collection
+- name: ReplicationProtectionCluster
+  property_count: 5
+  slug: microsoft-azure-site-recovery-replication-protection-cluster
+- name: ReplicationProtectionIntentCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-replication-protection-intent-collection
+- name: ReplicationProtectionIntent
+  property_count: 6
+  slug: microsoft-azure-site-recovery-replication-protection-intent
+- name: ResumeJobParams
+  property_count: 1
+  slug: microsoft-azure-site-recovery-resume-job-params
+- name: ResumeReplicationInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-resume-replication-input
+- name: StorageClassificationCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-storage-classification-collection
+- name: StorageClassificationMappingCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-storage-classification-mapping-collection
+- name: StorageClassificationMappingInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-storage-classification-mapping-input
+- name: StorageClassificationMapping
+  property_count: 6
+  slug: microsoft-azure-site-recovery-storage-classification-mapping
+- name: StorageClassification
+  property_count: 6
+  slug: microsoft-azure-site-recovery-storage-classification
+- name: SupportedOperatingSystems
+  property_count: 6
+  slug: microsoft-azure-site-recovery-supported-operating-systems
+- name: SwitchClusterProtectionInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-switch-cluster-protection-input
+- name: SwitchProtectionInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-switch-protection-input
+- name: TargetComputeSizeCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-target-compute-size-collection
+- name: TestMigrateCleanupInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-test-migrate-cleanup-input
+- name: UpdateNetworkMappingInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-update-network-mapping-input
+- name: UpdatePolicyInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-update-policy-input
+- name: UpdateProtectionContainerMappingInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-update-protection-container-mapping-input
+- name: UpdateVCenterRequest
+  property_count: 1
+  slug: microsoft-azure-site-recovery-update-vcenter-request
+- name: VaultHealthDetails
+  property_count: 6
+  slug: microsoft-azure-site-recovery-vault-health-details
+- name: VaultSettingCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-vault-setting-collection
+- name: VaultSettingCreationInput
+  property_count: 1
+  slug: microsoft-azure-site-recovery-vault-setting-creation-input
+- name: VaultSetting
+  property_count: 6
+  slug: microsoft-azure-site-recovery-vault-setting
+- name: VCenterCollection
+  property_count: 2
+  slug: microsoft-azure-site-recovery-vcenter-collection
+- name: VCenter
+  property_count: 6
+  slug: microsoft-azure-site-recovery-vcenter
 jsonld:
 - class_count: 3
   name: Microsoft Azure Site Recovery Context
@@ -463,59 +734,76 @@ modified: '2026-09-16'
 name: Azure Site Recovery
 nav: Providers
 network: true
-overview: 'Azure Site Recovery publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including ReplicationProtectedItems API, Cluster Recovery Point API, Cluster Recovery Points API, and 29 more. Tagged areas include Disaster Recovery, Replication, Business Continuity, Failover, and Microsoft Azure.
+overview: 'Azure Site Recovery publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including ReplicationProtectedItems API, Cluster Recovery Point API, Cluster Recovery Points API, and 28 more. Tagged areas include Disaster Recovery, Replication, Business Continuity, Failover, and Microsoft Azure.
 
 
   The Azure Site Recovery catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Site Recovery''s developer surface includes CLI, changelog, engineering blog, authentication, developer portal, pricing, documentation, and 38 more developer resources.'
+  Azure Site Recovery''s developer surface includes CLI, changelog, engineering blog, authentication, developer portal, pricing, documentation, and 42 more developer resources.'
 plans:
-- name: Microsoft Azure Site Recovery Plans Pricing
+- name: Azure Site Recovery Plans Pricing
   plan_count: 2
   slug: microsoft-azure-site-recovery-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Microsoft Azure Site Recovery Rate Limits
+  name: Azure Site Recovery Rate Limits
   slug: microsoft-azure-site-recovery-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Azure Site Recovery API Rules
-  rule_count: 54
+  rule_count: 59
   severity_counts:
-    error: 45
+    error: 48
     hint: 0
     info: 1
-    warn: 8
+    warn: 10
   slug: microsoft-azure-site-recovery-rules
 scopes:
-- name: Microsoft Azure Site Recovery Scopes
+- name: Azure Site Recovery Scopes
   scope_count: 1
   slug: microsoft-azure-site-recovery-scopes
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 64.8
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.89
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 72.8
     catalog_earned_first_party: 16.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.2
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 51.7
-    developer_ergonomics: 63.7
-    discoverability: 82.1
-    operational_transparency: 65.8
-  previous_composite: 46.6
+    contract_quality: 56.8
+    developer_ergonomics: 66.1
+    discoverability: 85.7
+    operational_transparency: 61.9
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -523,7 +811,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 36
+      total: 69
     mcp: derived
     skills: derived
   regulatory:
@@ -532,28 +820,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-azure-site-recovery/microsoft-azure-site-recovery-2026-06-20T185437.png
 security:
 - kind: authentication
-  name: Microsoft Azure Site Recovery Authentication
+  name: Azure Site Recovery Authentication
   slug: microsoft-azure-site-recovery-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Site Recovery Domain Security
+  name: Azure Site Recovery Domain Security
   slug: microsoft-azure-site-recovery-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Site Recovery Vulnerability Disclosure
+  name: Azure Site Recovery Vulnerability Disclosure
   slug: microsoft-azure-site-recovery-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Site Recovery Trust Center
+  name: Azure Site Recovery Trust Center
   slug: microsoft-azure-site-recovery-trust-center
   summary_line: GDPR
 skill_count: 2

@@ -1,13 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid subscription · Book a demo, then request API access from Customer Success · Additional agreement may apply
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
-  - authentication
-  - security
+  - documentation
+  - knowledge-base
+  - openapi
   trial: false
   try_now: false
 agent_readiness:
@@ -20,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -299,6 +304,31 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/spriftproperty/
+- group: commercial
+  href: https://artifacts.apis.io/sprift/terms/sprift-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sprift-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sprift/privacy/sprift-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sprift-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sprift/eligibility/sprift-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sprift-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sprift/ai-preferences/sprift-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sprift-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sprift/data-license/sprift-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sprift-data-license.yml
 created: '2026-07-26'
 description: 'Sprift is a United Kingdom property data aggregator, operated by Sprift Technologies Ltd and founded in 2016 by Matt Gilpin, that assembles up to 300 data points on more than 30 million UK residential properties from public and private sources — Royal Mail, Ordnance Survey, the Environment Agency, HM Land Registry, Ofcom, Historic England, Ofsted, Google Maps, the Valuation Office Agency and the ONS — and links every one of them to a UPRN, the UK''s definitive property identifier. It sells that layer to estate and letting agents, surveyors, mortgage professionals, conveyancers and investors as shareable property dashboards, branded reports, Material Information packs, comparables, off-market prospecting and market intelligence. In a market with no MLS, Sprift occupies the aggregation seam: it does not own listings (Rightmove and Zoopla do) and it does not originate records (HM Land Registry and Ordnance Survey do), it enriches and resells the join between them. Its API posture
   is genuinely documented but commercially gated. A public, unauthenticated Swagger UI at sprift.com/dashboard/api-doc serves a real Swagger 2.0 contract (sprift.json, version 1.3.9, 27 paths, 76 definitions) for the v1 API at https://sprift.com/dashboard/api/v1, harvested verbatim here — that is the only machine-readable contract Sprift publishes. Every operation in it requires a SPRIFT-API-KEY header, and the API base returns HTTP 401 to anonymous callers. There is no self-serve signup anywhere: /dashboard/register and /dashboard/signup both return 404, pricing is not published, and Sprift''s own knowledge base instructs prospective API users to email Customer Success with their company, use case and target systems for review, noting that access "may require an additional agreement depending on your subscription". A larger v2 API family is advertised on the Data and API product page with named endpoint paths, webhook alerts and bulk queries, but no contract for it is published and no host
@@ -308,14 +338,14 @@ modified: '2026-10-06'
 name: Sprift
 nav: Providers
 network: true
-overview: 'Sprift publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Home API, Insider API, Property API, and 5 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Data, and Property Listings.
+overview: 'Sprift publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Home API, Insider API, Property API, and 5 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Data, and Property Listings.
 
 
   The Sprift catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sprift''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 35 more developer resources.'
-random_paper: 16
+  Sprift''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 40 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -331,22 +361,39 @@ rules:
   slug: sprift-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.5
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 54.5
+    contract_quality: 55.1
     developer_ergonomics: 49.4
     discoverability: 60.7
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +402,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.3
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -371,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

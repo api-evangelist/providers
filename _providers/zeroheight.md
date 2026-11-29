@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 56.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The zeroheight Model Context Protocol server. Gives AI tools read access to a team's design system documentation - list styleguides, walk the navigation tree, full-text search pages (Enterprise), fetc
@@ -258,6 +262,21 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.zeroheight.com/
+- group: commercial
+  href: https://artifacts.apis.io/zeroheight/terms/zeroheight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zeroheight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zeroheight/privacy/zeroheight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zeroheight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zeroheight/compliance/zeroheight-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zeroheight-compliance.yml
 created: '2025-01-07'
 description: 'zeroheight is a design system platform where teams document components, patterns, guidelines and design tokens in a styleguide, then deliver that documentation to designers, engineers and AI agents. It exposes two machine surfaces: a small key-authenticated REST API (https://zeroheight.com/open_api/v2) covering styleguides, pages, page content, page statuses, versions, categories and token sets, and a substantially richer Model Context Protocol server, hosted at https://mcp.zeroheight.com/mcp and also shipped as the npm package @zeroheight/mcp-server, which lets a coding or prototyping agent read a team''s design system directly. Design tokens export in W3C DTCG format and through stable per-set Style Dictionary URLs usable as build-pipeline endpoints.'
 finops:
@@ -278,13 +297,13 @@ modified: '2026-09-16'
 name: Zeroheight
 nav: Providers
 network: true
-overview: 'Zeroheight publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pages API, Styleguides API, Tokens API, and 1 more. Tagged areas include Design Systems, Design Tokens, Documentation, MCP, and Agent Readiness.
+overview: 'Zeroheight publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Pages API, Styleguides API, Tokens API, and 1 more. Tagged areas include Design Systems, Design Tokens, Documentation, MCP, and Agent Readiness.
 
 
   The Zeroheight catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zeroheight''s developer surface includes developer portal, support, engineering blog, CLI, authentication, changelog, documentation, and 34 more developer resources.'
+  Zeroheight''s developer surface includes developer portal, support, engineering blog, CLI, authentication, changelog, documentation, and 37 more developer resources.'
 plans:
 - name: Zeroheight Plans Pricing
   plan_count: 3
@@ -292,7 +311,7 @@ plans:
 - name: Zeroheight Price Estimates
   plan_count: 0
   slug: zeroheight-price-estimates
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Zeroheight Rate Limits
@@ -317,9 +336,26 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 58.1
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.98
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -327,13 +363,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 14.3
+    contract_quality: 16.9
     developer_ergonomics: 75.6
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 58.1
+    operational_transparency: 42.9
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     contracts:
@@ -348,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 57.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -252,6 +256,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/nooks-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/nooks/terms/nooks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nooks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nooks/privacy/nooks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nooks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nooks/eligibility/nooks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nooks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nooks/ai-preferences/nooks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nooks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nooks/data-license/nooks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nooks-data-license.yml
 created: '2026-07-17'
 description: Nooks is an AI-native revenue/sales engagement platform positioned as "The Agent Workspace for Intelligent Outbound," where sales representatives and AI agents collaborate on prospecting, sequencing, dialing, and coaching inside a single workspace. Its products include an AI Parallel Dialer, AI Sequencing, AI Coaching, Signals Intelligence, and a Virtual Salesfloor, aimed at helping revenue and SDR teams build more pipeline with less manual work. Nooks publishes a public Nooks Sequencing API (the "Nooks External API") documented with a Scalar-rendered OpenAPI 3.1.0 contract at developer.nooks.in, served from partner-api.nooks.in/v1, covering sequences, sequence steps, sequence states, prospects, accounts, notes, tasks, calls, call dispositions, emails, email templates, mailboxes, and users. Authentication accepts either a workspace-scoped `nooks-api-` API key or an OAuth 2.0 authorization-code + PKCE access token from oauth.nooks.in, with 24 published scopes, RFC 8414 authorization-server
   metadata, and a JWKS endpoint. Nooks also operates an OAuth-protected remote MCP server at mcp.nooks.in, a signed `call.logged` webhook, an Atlassian Statuspage at status.nooks.in, and a SafeBase trust center with SOC 2 Type 2, SOC 3, ISO/IEC 27001:2022, GDPR, CCPA, and EU-US DPF coverage plus a Bugcrowd responsible-disclosure program. Nooks is backed by Kleiner Perkins and runs its application at app.nooks.in.
@@ -273,18 +302,18 @@ modified: '2026-09-16'
 name: Nooks
 nav: Providers
 network: true
-overview: 'Nooks publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Calls API, Emails API, and 13 more. Tagged areas include Company, Artificial Intelligence, Sales Engagement, Sales Dialer, and AI SDR.
+overview: 'Nooks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Calls API, Emails API, and 13 more. Tagged areas include Company, Artificial Intelligence, Sales Engagement, Sales Dialer, and AI SDR.
 
 
   The Nooks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nooks'' developer surface includes documentation, API reference, support, pricing, engineering blog, and 22 more developer resources.'
+  Nooks'' developer surface includes documentation, API reference, support, pricing, engineering blog, and 27 more developer resources.'
 plans:
 - name: Nooks Plans Pricing
   plan_count: 0
   slug: nooks-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 8
   name: Nooks Rate Limits
@@ -309,9 +338,26 @@ scopes:
   summary_line: 24 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.0
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 57.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.5
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -319,13 +365,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 64.2
+    contract_quality: 66.0
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 68.4
-  previous_composite: 62.0
+    operational_transparency: 69.0
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

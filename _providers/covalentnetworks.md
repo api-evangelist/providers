@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for integrating Covalent's workforce, skills, capability and production data with enterprise systems. Authenticated via AWS Cognito; access is provisioned per tenant (request a demo). No p
@@ -104,6 +108,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/covalentnetworks-llms.txt
+- group: other
+  href: https://artifacts.apis.io/covalentnetworks/privacy/covalentnetworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/covalentnetworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/covalentnetworks/compliance/covalentnetworks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/covalentnetworks-compliance.yml
 created: '2026-07-17'
 description: Covalent (Covalent Networks) is a workforce operations software company for industrial manufacturing teams in the aerospace & defense and automotive sectors, with Fortune 500 manufacturing clients including Boeing. Its platform connects workforce skills, task execution and production data to digitize on-the-job training, capability and skills management, intelligent work allocation, workforce scheduling, and workflow automation with audit reporting, replacing paper-based shop-floor processes. Covalent exposes a GraphQL API and bidirectional integrations to move workforce, skills and production data across enterprise systems such as Workday, SAP, Oracle, UKG, Microsoft, and LMS/ERP/MES platforms. API access is authenticated with AWS Cognito (OAuth2/OIDC with MFA) and provisioned per tenant. The company is headquartered in Boston, MA and is backed by Felicis.
 image: https://cdn.prod.website-files.com/674d59956fb0202f9715cbca/6835958d664a950e82cbd7a2_Hero%20section.png
@@ -115,13 +129,24 @@ network: true
 overview: 'Covalent is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Workforce Operations, Manufacturing, Aerospace and Defense, and Skills Management.
 
 
-  Covalent''s developer surface includes engineering blog, support, authentication, and 10 more developer resources.'
-random_paper: 1
+  Covalent''s developer surface includes engineering blog, support, authentication, and 12 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 19.2
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 18.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.04
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -129,18 +154,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 64.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.2
+  previous_composite: 20.0
   provenance:
     conformance: first-party
   regulatory:
@@ -149,8 +174,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -159,19 +184,19 @@ score:
 screenshot: https://apis.io/screenshots/covalentnetworks/covalentnetworks-2026-07-25T210534.png
 security:
 - kind: authentication
-  name: Covalentnetworks Authentication
+  name: Covalent Authentication
   slug: covalentnetworks-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Covalentnetworks Domain Security
+  name: Covalent Domain Security
   slug: covalentnetworks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Covalentnetworks Vulnerability Disclosure
+  name: Covalent Vulnerability Disclosure
   slug: covalentnetworks-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Covalentnetworks Trust Center
+  name: Covalent Trust Center
   slug: covalentnetworks-trust-center
   summary_line: SOC 2, SOC 3, ISO 27001, ISO 9001
 slug: covalentnetworks

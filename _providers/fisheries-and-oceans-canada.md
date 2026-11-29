@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -58,6 +62,16 @@ common:
   title: ''
   type: Website
   url: http://www.charts.gc.ca/
+- group: commercial
+  href: https://artifacts.apis.io/fisheries-and-oceans-canada/terms/fisheries-and-oceans-canada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fisheries-and-oceans-canada-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/fisheries-and-oceans-canada/data-license/fisheries-and-oceans-canada-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fisheries-and-oceans-canada-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -73,20 +87,31 @@ name: Fisheries and Oceans Canada
 nav: Providers
 network: true
 overview: Fisheries and Oceans Canada is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, Fisheries, Marine, and Environment.
-random_paper: 21
+random_paper: 11
 score:
   band: minimal
-  composite: 4.7
+  composite: 6.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.3
+      score: 3.9
+      weight: 0.15
+    base: 7.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.03
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -111,9 +136,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -122,7 +147,7 @@ score:
 screenshot: https://apis.io/screenshots/fisheries-and-oceans-canada/fisheries-and-oceans-canada-2026-11-03T132058.png
 security:
 - kind: domain-security
-  name: Fisheries And Oceans Canada Domain Security
+  name: Fisheries and Oceans Canada Domain Security
   slug: fisheries-and-oceans-canada-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fisheries-and-oceans-canada

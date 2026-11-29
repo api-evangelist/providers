@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -143,15 +147,40 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tvbeat-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tvbeat/terms/tvbeat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tvbeat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tvbeat/privacy/tvbeat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tvbeat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tvbeat/eligibility/tvbeat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tvbeat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tvbeat/ai-preferences/tvbeat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tvbeat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tvbeat/data-license/tvbeat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tvbeat-data-license.yml
 created: '2026-07-17'
 description: TVbeat is a London-based, Techstars-backed advertising technology company whose platform unifies linear television and streaming (CTV) advertising operations into a single system. It lets media owners and buyers forecast, plan, transact, optimize, and measure campaigns across audiences, yield, and operations, supporting multi-currency transacting (ratings, spots, impressions, and outcomes) and modern buying models — Direct, Programmatic, Self-Serve, and AI-driven — across both traditional linear spots and streaming inventory. TVbeat publishes a complete first-party API reference for its analytics API — three query endpoints signed with a custom TVBEAT-HMAC-SHA256 scheme, with two draft-04 JSON Schemas and example responses — in its own GitHub organization at github.com/tvbeat/public, but the API root it names (api.tvbeat.com) no longer resolves in public DNS and the document has not been modified since 2017. TVbeat ships no OpenAPI, SDK, CLI, MCP server or agent card, and its
   current documentation portal at docs.tvbeat.com is credential-gated.
 examples:
 - key_count: 2
-  name: Tvbeat Breakdown Response Example
+  name: TVbeat Breakdown Response Example
   slug: tvbeat-breakdown-response-example
 - key_count: 3
-  name: Tvbeat Dimensions Response Example
+  name: TVbeat Dimensions Response Example
   slug: tvbeat-dimensions-response-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tvbeat.png
 json_schemas:
@@ -169,21 +198,32 @@ network: true
 overview: 'TVbeat is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, AdTech, Television, and Streaming.
 
 
-  TVbeat''s developer surface includes documentation, API reference, engineering blog, support, authentication, code examples, changelog, and 15 more developer resources.'
+  TVbeat''s developer surface includes documentation, API reference, engineering blog, support, authentication, code examples, changelog, and 20 more developer resources.'
 plans:
-- name: Tvbeat Plans Pricing
+- name: TVbeat Plans Pricing
   plan_count: 0
   slug: tvbeat-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Tvbeat Rate Limits
+  name: TVbeat Rate Limits
   slug: tvbeat-rate-limits
 score:
   band: emerging
-  composite: 17.6
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 20.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -191,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 4.5
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -205,7 +245,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 17.6
+  previous_composite: 19.8
   provenance:
     conformance: derived
   regulatory:
@@ -213,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/tvbeat/tvbeat-2026-09-02T164602.png
 security:
 - kind: authentication
-  name: Tvbeat Authentication
+  name: TVbeat Authentication
   slug: tvbeat-authentication
   summary_line: custom-hmac-signature · 1 scheme
 - kind: domain-security
-  name: Tvbeat Domain Security
+  name: TVbeat Domain Security
   slug: tvbeat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tvbeat

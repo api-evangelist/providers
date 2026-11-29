@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 54.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Vidmob Agentic Access
+  name: VidMob Agentic Access
   operation_count: 11
   slug: vidmob-agentic-access
   summary_line: 11 operations · 2 acting
@@ -228,6 +232,36 @@ common:
   title: ''
   type: MCPServer
   url: mcp/vidmob-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/vidmob/terms/vidmob-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vidmob-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vidmob/privacy/vidmob-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vidmob-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vidmob/compliance/vidmob-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vidmob-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vidmob/eligibility/vidmob-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vidmob-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vidmob/ai-preferences/vidmob-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vidmob-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vidmob/data-license/vidmob-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vidmob-data-license.yml
 created: '2026-08-05'
 description: Vidmob is a creative data platform that connects creative production to media performance for brands and agencies. Its AI analyzes the elements inside an ad creative — on-screen text, logos, objects, scenes, audio cues, storytelling approach, calls-to-action — and joins those detections to in-flight performance across Meta, TikTok, Google Ads, DV360, LinkedIn, Pinterest, Snapchat, Reddit, Amazon Advertising, The Trade Desk and Yahoo DSP. The Vidmob Public API exposes two programmatic capabilities on https://public-api.vidmob.com/v1 — Creative Scoring, which evaluates a media asset against configured brand and channel guidelines and returns a weighted score plus a per-guideline pass/fail breakdown, and Creative Aperture (Creative Tags), which returns structured AI-detected creative attributes for an asset. Both are asynchronous submit-then-poll surfaces bound to an Organization and its Workspaces. Vidmob also runs a hosted remote MCP server at https://mcp.vidmob.com/mcp with
   OAuth + PKCE, dynamic client registration and scope-gated tool visibility, so agents on Claude, ChatGPT, Gemini Enterprise or a customer's own framework can query creative inventory, scores, attributes and performance directly.
@@ -241,13 +275,13 @@ modified: '2026-08-05'
 name: VidMob
 nav: Providers
 network: true
-overview: 'VidMob publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Media API, Organization API, Scoring API, and 2 more. Tagged areas include Creative Intelligence, creative-data, Advertising, Marketing, and Media Measurement.
+overview: 'VidMob publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Media API, Organization API, Scoring API, and 2 more. Tagged areas include Creative Intelligence, Creative Data, Advertising, Marketing, and Media Measurement.
 
 
   The VidMob catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VidMob''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+  VidMob''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -263,29 +297,46 @@ rules:
     warn: 6
   slug: vidmob-rules
 scopes:
-- name: Vidmob Scopes
+- name: VidMob Scopes
   scope_count: 12
   slug: vidmob-scopes
   summary_line: 12 scopes · authorizationCode/refreshToken/jwtBearer
 score:
   band: developing
-  composite: 43.8
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.41
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 49.5
+    contract_quality: 55.9
     developer_ergonomics: 53.0
     discoverability: 80.0
-    operational_transparency: 18.4
-  previous_composite: 43.1
+    operational_transparency: 19.0
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,9 +352,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,15 +362,15 @@ score:
 screenshot: https://apis.io/screenshots/vidmob/vidmob-2026-08-17T082749.png
 security:
 - kind: authentication
-  name: Vidmob Authentication
+  name: VidMob Authentication
   slug: vidmob-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Vidmob Domain Security
+  name: VidMob Domain Security
   slug: vidmob-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Vidmob Trust Center
+  name: VidMob Trust Center
   slug: vidmob-trust-center
   summary_line: trust center published
 skill_count: 3
@@ -333,7 +384,7 @@ skills:
 slug: vidmob
 tags:
 - Creative Intelligence
-- creative-data
+- Creative Data
 - Advertising
 - Marketing
 - Media Measurement

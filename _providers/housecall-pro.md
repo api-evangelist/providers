@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.housecallpro.com
@@ -272,6 +276,26 @@ common:
   title: ''
   type: FinOps
   url: finops/housecall-pro-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/housecall-pro/terms/housecall-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/housecall-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/housecall-pro/eligibility/housecall-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/housecall-pro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/housecall-pro/ai-preferences/housecall-pro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/housecall-pro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/housecall-pro/data-license/housecall-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/housecall-pro-data-license.yml
 created: '2026-05-25'
 description: Housecall Pro is an all-in-one home services business management platform headquartered in Denver, Colorado (with offices in San Diego), founded in 2013 by Ian Heidt, Roland Ligtenberg, Reza Olfat, Adam Perry-Pelletier, and Chris Zwickilton under the parent entity Codefied Inc. The platform serves 200K+ residential and commercial service pros across 50+ trades — HVAC, plumbing, electrical, cleaning, landscaping, pest control, garage doors, locksmiths, appliance repair, and more — providing scheduling, dispatching, online booking, estimates, invoicing, payments, marketing, GPS fleet tracking, customer communications, recurring service plans, and an AI-powered call answering agent. Developer integrations are exposed via the Housecall Pro Public API, available on the MAX plan, with Stoplight-hosted documentation, bearer-token API keys, multi- location key scoping, and webhook subscriptions for customer, estimate, invoice, job, lead, and payment events.
 features:
@@ -323,13 +347,13 @@ modified: '2026-05-25'
 name: Housecall Pro
 nav: Providers
 network: true
-overview: 'Housecall Pro publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Customers API, Employees API, and 8 more. Tagged areas include Home Services, Field Service Management, Scheduling, Dispatching, and Invoicing.
+overview: 'Housecall Pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Companies API, Customers API, Employees API, and 8 more. Tagged areas include Home Services, Field Service Management, Scheduling, Dispatching, and Invoicing.
 
 
   The Housecall Pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Housecall Pro''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, pricing, signup flow, and 27 more developer resources.'
+  Housecall Pro''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Housecall Pro Plans Pricing
   plan_count: 4
@@ -337,7 +361,7 @@ plans:
 - name: Housecall Pro Price Estimates
   plan_count: 0
   slug: housecall-pro-price-estimates
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Housecall Pro Rate Limits
@@ -356,9 +380,26 @@ rules:
   slug: housecall-pro-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 19.5
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.62
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 72.3
     catalog_earned_first_party: 12.0
     catalog_gap: 42.8
@@ -366,12 +407,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 70.2
     contract_governance: 9.8
-    contract_quality: 59.5
+    contract_quality: 61.3
     developer_ergonomics: 51.2
-    discoverability: 67.9
-    operational_transparency: 23.7
+    discoverability: 76.8
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -379,7 +420,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.8
+  previous_composite: 49.6
   provenance:
     contracts:
       callable: 100.0
@@ -391,9 +432,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/yqn
+- group: commercial
+  href: https://artifacts.apis.io/yqn/terms/yqn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yqn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yqn/privacy/yqn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yqn-privacy-policy.yml
 created: '2026-07-17'
 description: YQN is a global digital logistics platform and NVOCC / digital freight forwarder founded in 2015 and headquartered in Shanghai, China. It lets shippers compare rates, book, and manage international sea freight, air freight, and rail freight, multimodal transport, trucking, customs clearance, cargo insurance, and overseas warehousing online. YQN operates 25+ global branches across North America, Latin America, Southeast Asia, and the Middle East with 1,500+ employees, 300+ shipping and airline partners, and 3,500+ supplier resources. It integrates directly with carriers such as Lufthansa Cargo via carrier APIs for rate-checking, allotment booking, and digital bill-of-lading generation. YQN holds FIATA, IATA, and NVOCC certifications, but publishes no public developer API portal or documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/yqn.png
@@ -88,13 +102,24 @@ network: true
 overview: 'YQN is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Logistics, Freight, and Shipping.
 
 
-  YQN''s developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 8
+  YQN''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 12.9
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.39
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,7 +127,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -115,15 +140,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 12.9
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -132,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/yqn/yqn-2026-09-02T171350.png
 security:
 - kind: domain-security
-  name: Yqn Domain Security
+  name: YQN Domain Security
   slug: yqn-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: yqn

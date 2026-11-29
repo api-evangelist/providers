@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 0
+- acting_count: 357
+  human_in_the_loop: 16
   name: Anomaly Detection Agentic Access
-  operation_count: 9
+  operation_count: 579
   slug: anomaly-detection-agentic-access
-  summary_line: 9 operations · 7 acting
-api_count: 2
+  summary_line: 579 operations · 357 acting · 16 human-in-the-loop
+api_count: 1
 apis:
 - description: Azure AI Anomaly Detector is a managed REST API service that enables monitoring and detection of anomalies in time series data without requiring machine learning expertise. Supports univariate batch a
   name: Azure AI Anomaly Detector
@@ -68,20 +72,225 @@ apis:
   slug: pyod-python-outlier-detection
 - baseURL: https://api.cognitive.microsoft.com
   baseurl_source: declared
-  description: Trend change-point detection.
-  name: Anomaly Detection ChangePoint API
-  slug: anomaly-detection-changepoint-api
+  description: 'The behavioral analytics APIs let you create and manage analytics collections and view their data. Use them to analyze users’ search and click behavior, improve result relevance, and identify content '
+  name: Anomaly Detection Analytics API
+  slug: anomaly-detection-analytics-api
 - baseURL: https://api.cognitive.microsoft.com
   baseurl_source: declared
-  description: Multivariate anomaly detection across correlated signals.
-  name: Anomaly Detection Multivariate API
-  slug: anomaly-detection-multivariate-api
+  description: The compact and aligned text (CAT) APIs aim are intended only for human consumption using the Kibana console or command line. They are not intended for use by applications. For application consumption
+  name: Anomaly Detection Cat API
+  slug: anomaly-detection-cat-api
 - baseURL: https://api.cognitive.microsoft.com
   baseurl_source: declared
-  description: Anomaly detection on a single time series.
-  name: Anomaly Detection Univariate API
-  slug: anomaly-detection-univariate-api
-artifact_total: 46
+  description: The cross-cluster replication (CCR) APIs let you run replication operations, such as creating and managing follower indices or auto-follow patterns. Use CCR to replicate indices across clusters to mai
+  name: Anomaly Detection Ccr API
+  slug: anomaly-detection-ccr-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The cluster APIs enable you to retrieve information about your infrastructure on cluster, node, or shard level. You can manage cluster settings and voting configuration exceptions, collect node statis
+  name: Anomaly Detection Cluster API
+  slug: anomaly-detection-cluster-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The connector and sync jobs APIs provide a convenient way to create and manage Elastic connectors and sync jobs in an internal index. Connectors are Elasticsearch integrations for syncing content from
+  name: Anomaly Detection Connector API
+  slug: anomaly-detection-connector-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The data stream APIs enable you to create and manage data streams and data stream lifecycles. A data stream lets you store append-only time series data across multiple indices while giving you a singl
+  name: Anomaly Detection data stream API
+  slug: anomaly-detection-data-stream-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The document APIs enable you to create and manage documents in an Elasticsearch index.
+  name: Anomaly Detection Document API
+  slug: anomaly-detection-document-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The enrich APIs enable you to manage enrich policies. An enrich policy is a set of configuration options used to add the right enrich data to the right incoming documents.
+  name: Anomaly Detection Enrich API
+  slug: anomaly-detection-enrich-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Event Query Language (EQL) is a query language for event-based time series data, such as logs, metrics, and traces.
+  name: Anomaly Detection Eql API
+  slug: anomaly-detection-eql-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The Elasticsearch Query Language (ES|QL) provides a powerful way to filter, transform, and analyze data stored in Elasticsearch, and in the future in other runtimes.
+  name: Anomaly Detection Esql API
+  slug: anomaly-detection-esql-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The feature APIs enable you to introspect and manage features provided by Elasticsearch and Elasticsearch plugins.
+  name: Anomaly Detection Features API
+  slug: anomaly-detection-features-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The Fleet APIs support Fleet’s use of Elasticsearch as a data store for internal agent and action data.
+  name: Anomaly Detection Fleet API
+  slug: anomaly-detection-fleet-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The graph explore API enables you to extract and summarize information about the documents and terms in an Elasticsearch data stream or index.
+  name: Anomaly Detection Graph API
+  slug: anomaly-detection-graph-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The cluster - health API provides you a report with the health status of an Elasticsearch cluster.
+  name: Anomaly Detection Health Report API
+  slug: anomaly-detection-health-report-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The index lifecycle management APIs enable you to set up policies to automatically manage the index lifecycle.
+  name: Anomaly Detection Ilm API
+  slug: anomaly-detection-ilm-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Index APIs enable you to manage individual indices, index settings, aliases, mappings, and index templates.
+  name: Anomaly Detection Indices API
+  slug: anomaly-detection-indices-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Inference APIs enable you to use certain services, such as built-in machine learning models (ELSER, E5), models uploaded through Eland, Cohere, OpenAI, Azure, Google AI Studio or Hugging Face. For bui
+  name: Anomaly Detection Inference API
+  slug: anomaly-detection-inference-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The info API provides basic build, version, and cluster information.
+  name: Anomaly Detection Info API
+  slug: anomaly-detection-info-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Ingest APIs enable you to manage tasks and resources related to ingest pipelines and processors.
+  name: Anomaly Detection Ingest API
+  slug: anomaly-detection-ingest-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Licensing APIs enable you to manage your licenses.
+  name: Anomaly Detection License API
+  slug: anomaly-detection-license-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Logstash APIs enable you to manage pipelines that are used by Logstash Central Management.
+  name: Anomaly Detection Logstash API
+  slug: anomaly-detection-logstash-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The migration APIs power Kibana's Upgrade Assistant feature.
+  name: Anomaly Detection Migration API
+  slug: anomaly-detection-migration-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The machine learning anomaly detection APIs enable you to perform anomaly detection activities.
+  name: Anomaly Detection ml anomaly API
+  slug: anomaly-detection-ml-anomaly-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The machine learning APIs enable you to retrieve information related to the Elastic Stack machine learning features.
+  name: Anomaly Detection Ml API
+  slug: anomaly-detection-ml-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The machine learning data frame analytics APIs enable you to perform data frame analytics activities.
+  name: Anomaly Detection ml data frame API
+  slug: anomaly-detection-ml-data-frame-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The machine learning trained models APIs enable you to perform model management operations.
+  name: Anomaly Detection ml trained model API
+  slug: anomaly-detection-ml-trained-model-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Query rules enable you to configure per-query rules that are applied at query time to queries that match the specific rule. Query rules are organized into rulesets, collections of query rules that are
+  name: Anomaly Detection Query Rules API
+  slug: anomaly-detection-query-rules-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The reindex APIs enable you to copy documents from a source to a destination and to manage reindex tasks.
+  name: Anomaly Detection Reindex API
+  slug: anomaly-detection-reindex-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The rollup APIs enable you to create, manage, and retrieve information about rollup jobs.
+  name: Anomaly Detection Rollup API
+  slug: anomaly-detection-rollup-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Use the script support APIs to get a list of supported script contexts and languages. Use the stored script APIs to manage stored scripts and search templates.
+  name: Anomaly Detection Script API
+  slug: anomaly-detection-script-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The search APIs enable you to search and aggregate data stored in Elasticsearch indices and data streams.
+  name: Anomaly Detection Search API
+  slug: anomaly-detection-search-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The search application APIs enable you to manage tasks and resources related to Search Applications.
+  name: Anomaly Detection Search Application API
+  slug: anomaly-detection-search-application-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The searchable snapshots APIs enable you to perform searchable snapshots operations.
+  name: Anomaly Detection Searchable Snapshots API
+  slug: anomaly-detection-searchable-snapshots-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: 'The security APIs enable you to perform security activities, and add, update, retrieve, and remove application privileges, role mappings, and roles. You can also create and update API keys and create '
+  name: Anomaly Detection Security API
+  slug: anomaly-detection-security-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Snapshot lifecycle management (SLM) APIs enable you to set up policies to automatically take snapshots and control how long they are retained.
+  name: Anomaly Detection Slm API
+  slug: anomaly-detection-slm-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Snapshot and restore APIs enable you to set up snapshot repositories, manage snapshot backups, and restore snapshots to a running cluster.
+  name: Anomaly Detection Snapshot API
+  slug: anomaly-detection-snapshot-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: Elasticsearch's SQL APIs enable you to run SQL queries on Elasticsearch indices and data streams.
+  name: Anomaly Detection Sql API
+  slug: anomaly-detection-sql-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The streams API from Anomaly Detection — 3 operation(s) for streams.
+  name: Anomaly Detection Streams API
+  slug: anomaly-detection-streams-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The synonyms management API provides a convenient way to define and manage synonyms in an internal system index. Related synonyms can be grouped in a "synonyms set". Create as many synonym sets as you
+  name: Anomaly Detection Synonyms API
+  slug: anomaly-detection-synonyms-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The task management APIs enable you to retrieve information about tasks or cancel tasks running in a cluster.
+  name: Anomaly Detection Tasks API
+  slug: anomaly-detection-tasks-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The text structure APIs enable you to find the structure of a text field in an Elasticsearch index.
+  name: Anomaly Detection Text Structure API
+  slug: anomaly-detection-text-structure-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The transform APIs enable you to create and manage transforms.
+  name: Anomaly Detection Transform API
+  slug: anomaly-detection-transform-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: You can use Watcher to watch for changes or anomalies in your data and perform the necessary actions in response.
+  name: Anomaly Detection Watcher API
+  slug: anomaly-detection-watcher-api
+- baseURL: https://api.cognitive.microsoft.com
+  baseurl_source: declared
+  description: The usage API provides usage information about the installed X-Pack features.
+  name: Anomaly Detection Xpack API
+  slug: anomaly-detection-xpack-api
+artifact_total: 87
 collections:
 - collection_type: open
   name: Azure AI Anomaly Detector ChangePoint API
@@ -255,11 +464,11 @@ jsonld:
   property_count: 23
   slug: anomaly-detection-context
 layout: provider
-modified: 2026-04-19 00:00:00+00:00
+modified: '2026-04-19'
 name: Anomaly Detection
 nav: Providers
 network: true
-overview: 'Anomaly Detection publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including ChangePoint API, Multivariate API, Univariate API, and 5 more. Tagged areas include Anomaly Detection, Artificial Intelligence, Data Science, Fraud Prevention, and Machine Learning.
+overview: 'Anomaly Detection publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Analytics API, Cat API, Ccr API, and 46 more. Tagged areas include Anomaly Detection, Artificial Intelligence, Data Science, Fraud Prevention, and Machine Learning.
 
 
   The Anomaly Detection catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -270,7 +479,7 @@ plans:
 - name: Anomaly Detection Plans Pricing
   plan_count: 3
   slug: anomaly-detection-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Anomaly Detection Rate Limits
@@ -288,42 +497,70 @@ rules:
     warn: 4
   slug: anomaly-detection-jsonschema-spectral-rules
 score:
-  band: developing
-  composite: 52.4
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: base
+      contribution: 3.38
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 41.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 42.8
+    contract_quality: 56.5
     developer_ergonomics: 50.0
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 51.9
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 13.7
+      callable: 8.3
       derived: 0
-      marker_coverage: 86.3
-      total: 51
+      marker_coverage: 0.0
+      total: 48
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

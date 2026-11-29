@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Domain Sentinel Com Agentic Access
+  name: Domain Sentinel Agentic Access
   operation_count: 1
   slug: domain-sentinel-com-agentic-access
   summary_line: 1 operation
@@ -56,7 +61,7 @@ apis:
   description: The Lookup API from Domain Sentinel — 1 operation(s) for lookup.
   name: Domain Sentinel Lookup API
   slug: domain-sentinel-com-lookup-api
-artifact_total: 8
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/domain-sentinel-com/agentic-access/domain-sentinel-com-agentic-access.yml
@@ -172,6 +177,14 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: Domain Sentinel provides domain verification and monitoring tools built on the RDAP protocol. It offers fast lookups, watchlists, email alerts for availability, expiry, and WHOIS changes, as well as DNS and TLS certificate monitoring. Users can manage domains via a remote MCP server integrated with AI assistants, and access pricing plans ranging from free to paid tiers.
+finops:
+- has_sources: true
+  method: derived
+  name: Domain Sentinel Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: domain-sentinel-com-finops
+  template: false
 image: https://www.domain-sentinel.com/en/opengraph-image?16020a51503cda55
 json_schemas:
 - name: DomainLookup
@@ -195,10 +208,10 @@ overview: 'Domain Sentinel publishes 1 API contract indexed on the [APIs.io](htt
 
   Domain Sentinel''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 15 more developer resources.'
 plans:
-- name: Domain Sentinel Com Plans Pricing
+- name: Domain Sentinel Plans Pricing
   plan_count: 2
   slug: domain-sentinel-com-plans-pricing
-random_paper: 11
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -215,20 +228,39 @@ rules:
 score:
   band: developing
   composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 47.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.19
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 67.2
+    artifact_dirs: 27
+    catalog_earned: 70.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 47.9
+    catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 63.2
+    contract_quality: 68.8
     developer_ergonomics: 42.9
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,20 +275,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Domain Sentinel Com Authentication
+  name: Domain Sentinel Authentication
   slug: domain-sentinel-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Domain Sentinel Com Domain Security
+  name: Domain Sentinel Domain Security
   slug: domain-sentinel-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: domain-sentinel-com

@@ -23,35 +23,40 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 138
+- acting_count: 134
   human_in_the_loop: 4
-  name: Logicnodes Io Agentic Access
+  name: logicnodes-io Agentic Access
   operation_count: 152
   slug: logicnodes-io-agentic-access
-  summary_line: 152 operations · 138 acting · 4 human-in-the-loop
+  summary_line: 152 operations · 134 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://logicnodes.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from logicnodes-io — 1 operation(s) for a2a.
   name: logicnodes-io A2a API
   slug: logicnodes-io-a2a-api
@@ -92,11 +97,13 @@ apis:
   slug: logicnodes-io-gas-api
 - baseURL: https://logicnodes.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Gasprices API from logicnodes-io — 1 operation(s) for gasprices.
   name: logicnodes-io Gasprices API
   slug: logicnodes-io-gasprices-api
 - baseURL: https://logicnodes.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Healthz API from logicnodes-io — 1 operation(s) for healthz.
   name: logicnodes-io Healthz API
   slug: logicnodes-io-healthz-api
@@ -127,16 +134,19 @@ apis:
   slug: logicnodes-io-safety-and-trust-api
 - baseURL: https://logicnodes.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status.json API from logicnodes-io — 1 operation(s) for status.json.
   name: logicnodes-io Status.json API
   slug: logicnodes-io-status-json-api
 - baseURL: https://logicnodes.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tools API from logicnodes-io — 82 operation(s) for tools.
   name: logicnodes-io Tools API
   slug: logicnodes-io-tools-api
 - baseURL: https://logicnodes.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from logicnodes-io — 2 operation(s) for .well known.
   name: logicnodes-io .well Known API
   slug: logicnodes-io-well-known-api
@@ -272,7 +282,7 @@ modified: '2026-10-30'
 name: logicnodes-io
 nav: Providers
 network: true
-overview: 'logicnodes-io publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Aptos API, Audit trail API, and 15 more. Tagged areas include Company, Blockchain, Artificial Intelligence, Gas Prices, and OpenAPI.
+overview: 'logicnodes-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including A2a API, Aptos API, Audit trail API, and 15 more. Tagged areas include Company, Blockchain, Artificial Intelligence, Gas Prices, and OpenAPI.
 
 
   The logicnodes-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -280,10 +290,10 @@ overview: 'logicnodes-io publishes 18 API contracts indexed on the [APIs.io](htt
 
   logicnodes-io''s developer surface includes getting-started guide, API reference, and 21 more developer resources.'
 plans:
-- name: Logicnodes Io Plans Pricing
+- name: logicnodes-io Plans Pricing
   plan_count: 1
   slug: logicnodes-io-plans-pricing
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -299,23 +309,40 @@ rules:
   slug: logicnodes-io-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.69
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 65.8
+    artifact_dirs: 22
+    catalog_earned: 62.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 59.0
-    developer_ergonomics: 16.7
-    discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 36.6
+    contract_quality: 63.7
+    developer_ergonomics: 26.2
+    discoverability: 80.4
+    operational_transparency: 23.8
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,21 +358,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/logicnodes-io/logicnodes-io-2026-11-03T135028.png
 security:
 - kind: domain-security
-  name: Logicnodes Io Domain Security
+  name: logicnodes-io Domain Security
   slug: logicnodes-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Logicnodes Io Vulnerability Disclosure
+  name: logicnodes-io Vulnerability Disclosure
   slug: logicnodes-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: logicnodes-io

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: HL7 Da Vinci Coverage Requirements Discovery (CRD) FHIR API that lets a provider system instantly verify whether prior authorization is required and confirm service coverage at the point of care. Docu
@@ -160,6 +164,31 @@ common:
   title: ''
   type: Press
   url: https://www.coherehealth.com/press
+- group: commercial
+  href: https://artifacts.apis.io/cohere-health/terms/cohere-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cohere-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cohere-health/privacy/cohere-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cohere-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cohere-health/compliance/cohere-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cohere-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cohere-health/eligibility/cohere-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cohere-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cohere-health/ai-preferences/cohere-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cohere-health-ai-preferences.yml
 coverage:
   checked: '2026-08-14'
   detail: The Cohere Connect™ platform API host discovered in the provider-portal bundle, core-platform.coherehealth.com, answers every anonymous request — including the CDS Hooks discovery endpoint /cds-services and /fhir/metadata, which their specs expect to be public — with a JSON 403 "Not Authorized", and the CRD/DTR/PAS FHIR reference is provisioned per health-plan tenant with no public developer portal anywhere in the 521-URL sitemap.
@@ -179,19 +208,19 @@ description: Cohere Health is a United States clinical-intelligence and utilizat
   and quality), with in-workflow submission via Epic's Payer Platform. The company reports more than 15 million authorizations processed through the APIs and over 4,000 digitized policies.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
 layout: provider
-modified: '2026-08-14T00:00:00Z'
+modified: '2026-08-14'
 name: Cohere Health
 nav: Providers
 network: true
 overview: 'Cohere Health is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United States, Prior Authorization, Utilization Management, and Payers.
 
 
-  Cohere Health''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 19 more developer resources.'
+  Cohere Health''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
 plans:
 - name: Cohere Health Plans Pricing
   plan_count: 0
   slug: cohere-health-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Cohere Health Rate Limits
@@ -203,9 +232,20 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.5
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    base: 25.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.2
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 40.0
     catalog_earned_first_party: 5.0
     catalog_gap: 75.0
@@ -213,12 +253,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 40.4
     contract_governance: 33.3
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 70.5
-    operational_transparency: 2.6
+    discoverability: 71.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,7 +266,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.5
+  previous_composite: 30.2
   provenance:
     conformance: first-party
   regulatory:
@@ -238,9 +278,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

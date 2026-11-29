@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Orcid Agentic Access
+  name: ORCID Agentic Access
   operation_count: 16
   slug: orcid-agentic-access
   summary_line: 16 operations
@@ -54,76 +58,154 @@ apis:
   baseurl_source: declared
   description: The Address API from ORCID — 1 operation(s) for address.
   name: ORCID Address API
+  phrasing_intents:
+  - id: getAddress
+    intent: List countries and regions on a record
+    question: Which countries and regions are on a researcher's ORCID record?
+  phrasing_ops: 1
   slug: orcid-address-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Educations API from ORCID — 1 operation(s) for educations.
   name: ORCID Educations API
+  phrasing_intents:
+  - id: getEducations
+    intent: Get a researcher's education affiliations
+    question: What degrees and education history does a researcher have?
+  phrasing_ops: 1
   slug: orcid-educations-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Email API from ORCID — 1 operation(s) for email.
   name: ORCID Email API
+  phrasing_intents:
+  - id: getEmail
+    intent: Get the public email addresses on an ORCID record
+    question: What email addresses are on a researcher's ORCID record?
+  phrasing_ops: 1
   slug: orcid-email-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Employments API from ORCID — 1 operation(s) for employments.
   name: ORCID Employments API
+  phrasing_intents:
+  - id: getEmployments
+    intent: List a researcher's employment affiliations
+    question: What jobs has a researcher held according to their ORCID record?
+  phrasing_ops: 1
   slug: orcid-employments-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The External Identifiers API from ORCID — 1 operation(s) for external identifiers.
   name: ORCID External Identifiers API
+  phrasing_intents:
+  - id: getExternalIdentifiers
+    intent: List a researcher's external identifiers
+    question: What ORCID iDs are linked to a researcher's ORCID record?
+  phrasing_ops: 1
   slug: orcid-external-identifiers-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Fundings API from ORCID — 1 operation(s) for fundings.
   name: ORCID Fundings API
+  phrasing_intents:
+  - id: getFundings
+    intent: Get a researcher's funding activities
+    question: Which grants and funding awards has a researcher received?
+  phrasing_ops: 1
   slug: orcid-fundings-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Keywords API from ORCID — 1 operation(s) for keywords.
   name: ORCID Keywords API
+  phrasing_intents:
+  - id: getKeywords
+    intent: Get keywords from an ORCID record
+    question: What keywords are associated with a researcher's ORCID record?
+  phrasing_ops: 1
   slug: orcid-keywords-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Other Names API from ORCID — 1 operation(s) for other names.
   name: ORCID Other Names API
+  phrasing_intents:
+  - id: getOtherNames
+    intent: List alternative names on an ORCID record
+    question: What other names are listed on a researcher's ORCID record?
+  phrasing_ops: 1
   slug: orcid-other-names-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Peer Reviews API from ORCID — 1 operation(s) for peer reviews.
   name: ORCID Peer Reviews API
+  phrasing_intents:
+  - id: getPeerReviews
+    intent: List a researcher's peer reviews
+    question: Which peer reviews has a researcher published?
+  phrasing_ops: 1
   slug: orcid-peer-reviews-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Person API from ORCID — 1 operation(s) for person.
   name: ORCID Person API
+  phrasing_intents:
+  - id: getPerson
+    intent: Get a researcher's biographical record
+    question: How do I get a researcher's name, affiliation and other biographical details from ORCID?
+  phrasing_ops: 1
   slug: orcid-person-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Personal Details API from ORCID — 1 operation(s) for personal details.
   name: ORCID Personal Details API
+  phrasing_intents:
+  - id: getPersonalDetails
+    intent: Get a researcher's name and biography
+    question: What name and biography are on a researcher's public ORCID record?
+  phrasing_ops: 1
   slug: orcid-personal-details-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Record API from ORCID — 1 operation(s) for record.
   name: ORCID Record API
+  phrasing_intents:
+  - id: getRecord
+    intent: Get a full ORCID record
+    question: How do I get a researcher's full ORCID record?
+  phrasing_ops: 1
   slug: orcid-record-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Researcher Urls API from ORCID — 1 operation(s) for researcher urls.
   name: ORCID Researcher Urls API
+  phrasing_intents:
+  - id: getResearcherUrls
+    intent: List a researcher's profile links
+    question: What links does a researcher have on their ORCID profile?
+  phrasing_ops: 1
   slug: orcid-researcher-urls-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Summary API from ORCID — 1 operation(s) for summary.
   name: ORCID Summary API
+  phrasing_intents:
+  - id: getSummary
+    intent: Get a summary of validated and self-asserted record items
+    question: What does a researcher have in their ORCID record?
+  phrasing_ops: 1
   slug: orcid-summary-api
 - baseURL: https://pub.orcid.org/v3.0
   baseurl_source: declared
   description: The Works API from ORCID — 2 operation(s) for works.
   name: ORCID Works API
+  phrasing_intents:
+  - id: getWorks
+    intent: Get a researcher's works
+    question: What publications does a researcher have in ORCID?
+  - id: getWorksBulk
+    intent: Fetch specific works by put-code
+    question: Can I fetch only certain works from a researcher's record using their put-codes?
+  phrasing_ops: 2
   slug: orcid-works-api
 artifact_total: 37
 collections:
@@ -251,12 +333,17 @@ common:
   title: ''
   type: Website
   url: https://orcid.org/
+- group: other
+  href: https://artifacts.apis.io/orcid/privacy/orcid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orcid-privacy-policy.yml
 created: '2025-02-06'
 description: ORCID provides a persistent digital identifier (an ORCID iD) that you own and control, and that distinguishes you from every other researcher. ORCID provides a public API for reading data from ORCID records and a member API for creating and updating records.
 finops:
 - has_sources: false
   method: generated
-  name: Orcid Finops
+  name: ORCID Finops
   primary_unit: request
   service_category: API
   slug: orcid-finops
@@ -273,15 +360,15 @@ overview: 'ORCID is listed with 16 APIs on the [APIs.io](https://apis.io/) netwo
   The ORCID catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ORCID''s developer surface includes developer portal, documentation, getting-started guide, authentication, signup flow, support, and 12 more developer resources.'
+  ORCID''s developer surface includes developer portal, documentation, getting-started guide, authentication, signup flow, support, and 13 more developer resources.'
 plans:
-- name: Orcid Plans Pricing
+- name: ORCID Plans Pricing
   plan_count: 3
   slug: orcid-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Orcid Rate Limits
+  name: ORCID Rate Limits
   slug: orcid-rate-limits
 rules:
 - authorship: generated
@@ -298,9 +385,20 @@ rules:
   slug: orcid-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 18.4
+      score: 9.8
+      weight: 0.15
+    base: 37.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.33
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -308,13 +406,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 38.6
+    contract_quality: 47.3
     developer_ergonomics: 47.6
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 33.9
+    operational_transparency: 11.9
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     contracts:
@@ -327,9 +425,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -338,7 +436,7 @@ score:
 screenshot: https://apis.io/screenshots/orcid/orcid-2026-06-20T191203.png
 security:
 - kind: domain-security
-  name: Orcid Domain Security
+  name: ORCID Domain Security
   slug: orcid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: orcid

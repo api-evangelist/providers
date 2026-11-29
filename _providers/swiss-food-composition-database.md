@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,34 +42,93 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.webapp.prod.blv.foodcase-services.com/BLV_WebApp_WS
   baseurl_source: declared
   description: The data API from Swiss Food Composition Database — 13 operation(s) for data.
   name: Swiss Food Composition Database Data API
+  phrasing_intents:
+  - id: getValues
+    intent: Get nutrient values for a food
+    question: What values does a given food contain?
+  - id: getLangualCodes
+    intent: Get Langual codes for a food
+    question: Which Langual codes apply to a food?
+  - id: getCategories
+    intent: List top-level food categories
+    question: What are the top-level food categories?
+  - id: getAllCategories
+    intent: List all food categories
+    question: Which categories are used in the food database?
+  - id: getSubCategories
+    intent: List subcategories of a top-level category
+    question: What subcategories belong to a top-level food category?
+  - id: getFoods
+    intent: Search old food entries by criteria
+    question: Can I find old food entries by name or component value?
+  - id: getFoodDbIdByFoodId
+    intent: Get a food's DBID from its foodId
+    question: How do I get the database ID of a food from its foodId?
+  - id: getFoodsTurbo
+    intent: Search foods by component value
+    question: How do I find foods with more than a set amount of a nutrient?
+  phrasing_ops: 13
   slug: swiss-food-composition-database-data-api
 - baseURL: https://api.webapp.prod.blv.foodcase-services.com/BLV_WebApp_WS
   baseurl_source: declared
   description: The stats API from Swiss Food Composition Database — 1 operation(s) for stats.
   name: Swiss Food Composition Database Stats API
+  phrasing_intents:
+  - id: genericCount
+    intent: Count generic foods in the database
+    question: How many generic food items are in the Swiss food composition database?
+  phrasing_ops: 1
   slug: swiss-food-composition-database-stats-api
 - baseURL: https://api.webapp.prod.blv.foodcase-services.com/BLV_WebApp_WS
   baseurl_source: declared
   description: The system API from Swiss Food Composition Database — 5 operation(s) for system.
   name: Swiss Food Composition Database System API
+  phrasing_intents:
+  - id: getComponents
+    intent: List components used in the food database
+    question: Which components are used in the Swiss food composition database?
+  - id: getComponentSets
+    intent: List component sets
+    question: What component sets exist in the food database?
+  - id: getUnits
+    intent: List units used in the food database
+    question: Which units are used for food composition values?
+  - id: getComponentGroups
+    intent: List component groups
+    question: What component groups are defined in the food database?
+  - id: getVersiondb
+    intent: Get the food database version
+    question: Which version of the Swiss food composition database is deployed?
+  phrasing_ops: 5
   slug: swiss-food-composition-database-system-api
 - baseURL: https://api.webapp.prod.blv.foodcase-services.com/BLV_WebApp_WS
   baseurl_source: declared
   description: The system configuration API from Swiss Food Composition Database — 1 operation(s) for system configuration.
   name: Swiss Food Composition Database system configuration API
+  phrasing_intents:
+  - id: reloadCache
+    intent: Reload the application cache
+    question: How do I force the application to reload its local database cache?
+  phrasing_ops: 1
   slug: swiss-food-composition-database-system-configuration-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/swiss-food-composition-database/capabilities/swiss-food-composition-database-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/swiss-food-composition-database-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/swiss-food-composition-database/security/swiss-food-composition-database-vulnerability-disclosure.yml
   title: ''
@@ -185,27 +247,50 @@ common:
   title: ''
   type: Overlay
   url: overlays/swiss-food-composition-database-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/swiss-food-composition-database/terms/swiss-food-composition-database-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swiss-food-composition-database-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/swiss-food-composition-database/privacy/swiss-food-composition-database-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/swiss-food-composition-database-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/swiss-food-composition-database/data-license/swiss-food-composition-database-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swiss-food-composition-database-data-license.yml
 created: '2026-08-27'
 description: The Swiss Food Composition Database is the official reference dataset on the nutrient composition of foods available in Switzerland, published by the Federal Food Safety and Veterinary Office (FSVO / BLV). Version 7.1 (1 July 2026) covers 1,246 mostly generic foods across 19 main categories and 106 subcategories, with macronutrients, water, alcohol and energy for nearly every food, plus vitamins, minerals, fatty acid groups and individual fatty acids for most. The data is published free of charge in German, French, Italian and English, for commercial as well as scientific use, subject to acknowledgement of the source. Alongside the Excel export and the public search application, the FSVO operates a documented, entirely unauthenticated JSON REST API on the FoodCASE platform, described by a served OpenAPI 3.0.1 document with 21 read-only operations covering food search, single-food retrieval, nutrient values and their sources, ingredients, LanguaL codes, the category tree, component/unit
   reference data and the current database version.
+finops:
+- has_sources: true
+  method: derived
+  name: Swiss Food Composition Database Finops
+  primary_unit: ''
+  service_category: ''
+  slug: swiss-food-composition-database-finops
+  template: true
 image: https://naehrwertdaten.ch/wp-content/uploads/2018/04/favicon.png
 layout: provider
 modified: '2026-08-27'
 name: Swiss Food Composition Database
 nav: Providers
 network: true
-overview: 'Swiss Food Composition Database publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Stats API, System API, and 1 more. Tagged areas include Food, Nutrition, food-composition, Health, and Open Data.
+overview: 'Swiss Food Composition Database publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data API, Stats API, System API, and 1 more. Tagged areas include Food, Nutrition, Food Composition, Health, and Open Data.
 
 
   The Swiss Food Composition Database catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Swiss Food Composition Database''s developer surface includes documentation, API reference, support, changelog, authentication, and 20 more developer resources.'
+  Swiss Food Composition Database''s developer surface includes documentation, API reference, support, changelog, authentication, and 24 more developer resources.'
 plans:
 - name: Swiss Food Composition Database Plans Pricing
   plan_count: 1
   slug: swiss-food-composition-database-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Swiss Food Composition Database Rate Limits
@@ -225,9 +310,20 @@ rules:
   slug: swiss-food-composition-database-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 37.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -235,12 +331,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 37.0
+    contract_quality: 40.3
     developer_ergonomics: 35.1
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -249,7 +345,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 39.5
+  previous_composite: 40.5
   provenance:
     conformance: derived
     contracts:
@@ -265,8 +361,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -298,7 +394,7 @@ slug: swiss-food-composition-database
 tags:
 - Food
 - Nutrition
-- food-composition
+- Food Composition
 - Health
 - Open Data
 - Government

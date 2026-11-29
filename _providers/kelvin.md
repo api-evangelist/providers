@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://app.go-kelvin.com
@@ -159,6 +163,26 @@ common:
   title: ''
   type: Plans
   url: plans/kelvin-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/kelvin/terms/kelvin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kelvin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kelvin/privacy/kelvin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kelvin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kelvin/eligibility/kelvin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kelvin-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kelvin/data-license/kelvin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kelvin-data-license.yml
 created: '2026-07-17'
 description: Kelvin (kelvin°) is a Paris-based startup, founded in 2023 and backed by Seedcamp, building an AI-powered commercial platform for the home energy-renovation industry in France. Its tools help RGE-certified artisans, renovation contractors, general contractors, CEE delegatees and trade platforms find and qualify renovation prospects, generate leads through embeddable address-based simulators, automatically compute energy-efficiency scenarios and government aids (MaPrimeRenov / CEE) with remaining customer cost, and assemble complete financing packages. The AI is trained by thermal engineers and architects and uses open data plus computer vision to assess buildings without a recent DPE. More than 4,000 artisans and sales reps use Kelvin to prospect, prepare appointments and quote work.
 finops:
@@ -175,18 +199,18 @@ modified: '2026-08-14'
 name: Kelvin
 nav: Providers
 network: true
-overview: 'Kelvin publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Qualification API, Simulateur API, and 1 more. Tagged areas include Company, Energy, Energy Efficiency, Home Renovation, and Construction.
+overview: 'Kelvin publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Documents API, Qualification API, Simulateur API, and 1 more. Tagged areas include Company, Energy, Energy Efficiency, Home Renovation, and Construction.
 
 
   The Kelvin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kelvin''s developer surface includes authentication, engineering blog, signup flow, documentation, API reference, support, and 14 more developer resources.'
+  Kelvin''s developer surface includes authentication, engineering blog, signup flow, documentation, API reference, support, and 18 more developer resources.'
 plans:
 - name: Kelvin Plans Pricing
   plan_count: 0
   slug: kelvin-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Kelvin Rate Limits
@@ -211,9 +235,26 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 42.1
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 13.2
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.99
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -221,12 +262,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 48.4
+    contract_quality: 54.7
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -235,7 +276,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 42.1
+  previous_composite: 44.0
   provenance:
     conformance: derived
     contracts:
@@ -250,9 +291,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

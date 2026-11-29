@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Duck.ai is DuckDuckGo's anonymizing proxy in front of third-party LLMs. Free tier currently includes Anthropic Claude 4.5 Haiku, Meta Llama 4 Scout, Mistral Small 3 24B, OpenAI GPT-4o mini / GPT-5 min
@@ -53,6 +57,11 @@ apis:
   baseurl_source: declared
   description: Zero-click answers, abstracts, definitions and disambiguations.
   name: DuckDuckGo Instant Answers API
+  phrasing_intents:
+  - id: getInstantAnswer
+    intent: Get a zero-click instant answer
+    question: What does DuckDuckGo show in the instant answer box for a query?
+  phrasing_ops: 1
   slug: duckduckgo-instant-answers-api
 artifact_total: 21
 collections:
@@ -63,6 +72,11 @@ collections:
   name: DuckDuckGo Instant Answer Instant Answers API
   slug: open-duckduckgo-instant-answers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/duckduckgo/capabilities/duckduckgo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/duckduckgo-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -154,6 +168,11 @@ common:
   title: ''
   type: LlmsText
   url: https://duck.ai/llms.txt
+- group: other
+  href: https://artifacts.apis.io/duckduckgo/privacy/duckduckgo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/duckduckgo-privacy-policy.yml
 created: '2026-05-23'
 description: DuckDuckGo is an independent online-privacy company best known for its tracker-free search engine and the DuckDuckGo Browser (iOS, Android, macOS, Windows). It operates the public Instant Answer API at api.duckduckgo.com (free, JSON/XML), the Duck.ai anonymous AI-chat proxy at duck.ai (routes to Anthropic Claude, OpenAI GPT, Meta Llama, Mistral models without storing or training on prompts), the Tracker Radar open dataset (CC BY-NC-SA), Email Protection (@duck.com forwarding addresses), and Privacy Pro (VPN + Personal Information Removal + Identity Theft Restoration).
 examples:
@@ -172,7 +191,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Duckduckgo Finops
+  name: DuckDuckGo Finops
   primary_unit: ''
   service_category: ''
   slug: duckduckgo-finops
@@ -199,21 +218,21 @@ modified: '2026-05-23'
 name: DuckDuckGo
 nav: Providers
 network: true
-overview: 'DuckDuckGo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instant Answers API, and 3 more. Tagged areas include Search, Privacy, Browser, AI Chat, and Email Protection.
+overview: 'DuckDuckGo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Instant Answers API, and 3 more. Tagged areas include Search, Privacy, Browser, AI Chat, and Email Protection.
 
 
   The DuckDuckGo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  DuckDuckGo''s developer surface includes developer portal, engineering blog, and 19 more developer resources.'
+  DuckDuckGo''s developer surface includes developer portal, engineering blog, and 21 more developer resources.'
 plans:
-- name: Duckduckgo Plans Pricing
+- name: DuckDuckGo Plans Pricing
   plan_count: 6
   slug: duckduckgo-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Duckduckgo Rate Limits
+  name: DuckDuckGo Rate Limits
   slug: duckduckgo-rate-limits
 rules:
 - authorship: generated
@@ -241,9 +260,20 @@ rules:
   slug: instant-answer-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 39.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
@@ -251,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 27.3
-    contract_quality: 57.8
+    contract_quality: 62.9
     developer_ergonomics: 21.4
     discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 39.8
+    operational_transparency: 35.7
+  previous_composite: 40.7
   provenance:
     contracts:
       callable: 100.0
@@ -270,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -280,11 +310,11 @@ score:
 screenshot: https://apis.io/screenshots/duckduckgo/duckduckgo-2026-06-20T180307.png
 security:
 - kind: domain-security
-  name: Duckduckgo Domain Security
+  name: DuckDuckGo Domain Security
   slug: duckduckgo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Duckduckgo Vulnerability Disclosure
+  name: DuckDuckGo Vulnerability Disclosure
   slug: duckduckgo-vulnerability-disclosure
   summary_line: no policy recorded
 slug: duckduckgo

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The University's own SAML 2.0 identity provider at shib.york.ac.uk, running Shibboleth. It is the authentication surface through which every bought platform — Pure, Primo, the VLE — is actually reache
@@ -72,11 +76,17 @@ apis:
   slug: university-of-york-oai-pmh-api
 - baseURL: https://discover.york.ac.uk
   baseurl_source: declared
+  conformant_ops: 1
   description: Full-text and faceted search over the digital collections index.
   name: University of York Search API
   slug: university-of-york-search-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-york/capabilities/university-of-york-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-york-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -222,23 +232,38 @@ common:
   title: ''
   type: x-json-ld
   url: json-ld/university-of-york-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/university-of-york/terms/university-of-york-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-york-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-york/privacy/university-of-york-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-york-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-york/data-license/university-of-york-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-york-data-license.yml
 created: '2026-06-03'
 description: 'The University of York is a public research university in York, United Kingdom, and a member of the Russell Group. It operates no central developer portal, no API gateway, no self-service key issuance and no documented course, timetable or student-information API — and this profile says so rather than padding it. What it does operate, found by probing rather than by reading claims, is a genuinely first-party machine-readable estate around its digitised collections: a keyless JSON search API over 415,165 archive, library and cultural-heritage records at discover.york.ac.uk, a IIIF Image API 3.0 deployment at compliance level 2, IIIF Presentation API 3.0 manifests and canvases, all under the University''s own ARK namespace (NAAN 36941); plus a live OAI-PMH 2.0 harvesting endpoint on its own research-portal host that emits ORCID iDs in its MODS records, and a Shibboleth SAML 2.0 identity provider. Everything else that looks like a York API is someone else''s contract running under
   York''s name: the Elsevier Pure REST Web Service, Ex Libris Primo/Alma discovery (YorSearch), and the White Rose Research Online and White Rose eTheses Online EPrints repositories shared with Leeds and Sheffield. Those are recorded here as tenant relationships, which they are, and not as York engineering, which they are not.'
 examples:
 - key_count: 7
-  name: University Of York Digital Collections Search Example
+  name: University of York Digital Collections Search Example
   slug: university-of-york-digital-collections-search-example
 - key_count: 7
-  name: University Of York Iiif Image Info Example
+  name: University of York Iiif Image Info Example
   slug: university-of-york-iiif-image-info-example
 - key_count: 7
-  name: University Of York Iiif Presentation Manifest Example
+  name: University of York Iiif Presentation Manifest Example
   slug: university-of-york-iiif-presentation-manifest-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of York Finops
+  name: University of York Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-york-finops
@@ -261,21 +286,21 @@ modified: '2026-08-30'
 name: University of York
 nav: Providers
 network: true
-overview: 'University of York publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including IIIF Image API, IIIF Presentation API, OAI PMH API, and 6 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
+overview: 'University of York publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including IIIF Image API, IIIF Presentation API, OAI PMH API, and 6 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
 
 
   The University of York catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of York''s developer surface includes documentation, status page, support, engineering blog, and 29 more developer resources.'
+  University of York''s developer surface includes documentation, status page, support, engineering blog, and 33 more developer resources.'
 plans:
-- name: University Of York Plans Pricing
+- name: University of York Plans Pricing
   plan_count: 2
   slug: university-of-york-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: University Of York Rate Limits
+  name: University of York Rate Limits
   slug: university-of-york-rate-limits
 rules:
 - authorship: generated
@@ -302,22 +327,33 @@ rules:
   slug: university-of-york-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 38.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 61.2
+    contract_quality: 69.6
     developer_ergonomics: 26.2
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +362,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.9
+  previous_composite: 37.7
   provenance:
     conformance: first-party
     contracts:
@@ -339,9 +375,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -350,11 +386,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-york/university-of-york-2026-06-20T200333.png
 security:
 - kind: authentication
-  name: University Of York Authentication
+  name: University of York Authentication
   slug: university-of-york-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of York Domain Security
+  name: University of York Domain Security
   slug: university-of-york-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-york

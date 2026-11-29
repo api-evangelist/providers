@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 151
   human_in_the_loop: 3
-  name: Devarmor Agentic Access
+  name: DevArmor Agentic Access
   operation_count: 326
   slug: devarmor-agentic-access
   summary_line: 326 operations · 151 acting · 3 human-in-the-loop
@@ -277,7 +281,7 @@ apis:
   description: The Version API from DevArmor — 1 operation(s) for version.
   name: DevArmor Version API
   slug: devarmor-version-api
-artifact_total: 58
+artifact_total: 118
 common:
 - group: agent
   href: https://artifacts.apis.io/devarmor/agentic-access/devarmor-agentic-access.yml
@@ -394,16 +398,208 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.devarmor.com/getting-started/api-access
+- group: commercial
+  href: https://artifacts.apis.io/devarmor/terms/devarmor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/devarmor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/devarmor/privacy/devarmor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/devarmor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/devarmor/eligibility/devarmor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/devarmor-eligibility.yml
 created: '2026-10-29'
 description: DevArmor provides AI‑powered continuous threat modeling and security design tools for development teams. Its platform automates security reviews, generates living threat models, and enforces guardrails across code, design and architecture. Targeted at engineering, security, fintech, healthtech and media teams, DevArmor offers real‑time design feedback, compliance assistance, and integration with SSO providers. The service includes a documentation portal, pricing calculator, blog, and support resources to help organizations embed security into their development workflows.
 image: https://cdn.prod.website-files.com/6967e0bfa0c1e97e1ebbd70c/696a6269b472b4e8b6e175a3_openGraph.png
 json_schemas:
+- name: AbuseCaseCreate
+  property_count: 9
+  slug: devarmor-abuse-case-create
+- name: AbuseCaseDelete
+  property_count: 7
+  slug: devarmor-abuse-case-delete
+- name: AbuseCase
+  property_count: 12
+  slug: devarmor-abuse-case
+- name: AbuseCaseUpdate
+  property_count: 9
+  slug: devarmor-abuse-case-update
+- name: ActorCreate
+  property_count: 6
+  slug: devarmor-actor-create
+- name: ActorDelete
+  property_count: 5
+  slug: devarmor-actor-delete
+- name: Actor
+  property_count: 11
+  slug: devarmor-actor
+- name: ActorUpdate
+  property_count: 6
+  slug: devarmor-actor-update
+- name: ApiTokenCreateResponse
+  property_count: 8
+  slug: devarmor-api-token-create-response
+- name: ApiTokenCreate
+  property_count: 2
+  slug: devarmor-api-token-create
+- name: ApiToken
+  property_count: 7
+  slug: devarmor-api-token
+- name: AssetCreate
+  property_count: 3
+  slug: devarmor-asset-create
+- name: AssetDelete
+  property_count: 3
+  slug: devarmor-asset-delete
+- name: Asset
+  property_count: 6
+  slug: devarmor-asset
+- name: AssetUpdate
+  property_count: 3
+  slug: devarmor-asset-update
+- name: BlobCreate
+  property_count: 4
+  slug: devarmor-blob-create
+- name: Blob
+  property_count: 8
+  slug: devarmor-blob
+- name: BlobUpdate
+  property_count: 4
+  slug: devarmor-blob-update
+- name: Build
+  property_count: 14
+  slug: devarmor-build
+- name: ComponentCreate
+  property_count: 6
+  slug: devarmor-component-create
+- name: ComponentDelete
+  property_count: 4
+  slug: devarmor-component-delete
+- name: Component
+  property_count: 11
+  slug: devarmor-component
+- name: ComponentUpdate
+  property_count: 6
+  slug: devarmor-component-update
+- name: ConfluencePageSummary
+  property_count: 3
+  slug: devarmor-confluence-page-summary
+- name: ConfluenceScopesStatus
+  property_count: 5
+  slug: devarmor-confluence-scopes-status
 - name: Control
   property_count: 16
   slug: devarmor-control
+- name: DataFlowCreate
+  property_count: 9
+  slug: devarmor-data-flow-create
+- name: DataFlowDelete
+  property_count: 5
+  slug: devarmor-data-flow-delete
+- name: DataFlow
+  property_count: 14
+  slug: devarmor-data-flow
+- name: DataFlowUpdate
+  property_count: 9
+  slug: devarmor-data-flow-update
+- name: DataSetCreate
+  property_count: 6
+  slug: devarmor-data-set-create
+- name: DataSetDelete
+  property_count: 6
+  slug: devarmor-data-set-delete
+- name: DataSetPlacementCreate
+  property_count: 3
+  slug: devarmor-data-set-placement-create
+- name: DataSetPlacementDelete
+  property_count: 1
+  slug: devarmor-data-set-placement-delete
+- name: DataSetPlacement
+  property_count: 8
+  slug: devarmor-data-set-placement
+- name: DataSetPlacementUpdate
+  property_count: 1
+  slug: devarmor-data-set-placement-update
+- name: DataSet
+  property_count: 11
+  slug: devarmor-data-set
+- name: DataSetUpdate
+  property_count: 6
+  slug: devarmor-data-set-update
+- name: DataStoreCreate
+  property_count: 7
+  slug: devarmor-data-store-create
+- name: DataStoreDelete
+  property_count: 6
+  slug: devarmor-data-store-delete
+- name: DataStore
+  property_count: 12
+  slug: devarmor-data-store
+- name: DataStoreUpdate
+  property_count: 7
+  slug: devarmor-data-store-update
+- name: DiagramCreate
+  property_count: 11
+  slug: devarmor-diagram-create
+- name: DiagramDelete
+  property_count: 7
+  slug: devarmor-diagram-delete
+- name: Diagram
+  property_count: 15
+  slug: devarmor-diagram
+- name: DiagramUpdate
+  property_count: 8
+  slug: devarmor-diagram-update
+- name: DocumentCreate
+  property_count: 12
+  slug: devarmor-document-create
+- name: DocumentDelete
+  property_count: 8
+  slug: devarmor-document-delete
+- name: Document
+  property_count: 15
+  slug: devarmor-document
+- name: DocumentUpdate
+  property_count: 8
+  slug: devarmor-document-update
+- name: FactCreate
+  property_count: 3
+  slug: devarmor-fact-create
+- name: FactDelete
+  property_count: 3
+  slug: devarmor-fact-delete
+- name: Fact
+  property_count: 8
+  slug: devarmor-fact
+- name: FactUpdate
+  property_count: 3
+  slug: devarmor-fact-update
+- name: GenerateDiagram
+  property_count: 2
+  slug: devarmor-generate-diagram
+- name: GenerateProjectDiagramRequest
+  property_count: 4
+  slug: devarmor-generate-project-diagram-request
+- name: GitHubWikiPageSummary
+  property_count: 6
+  slug: devarmor-git-hub-wiki-page-summary
+- name: JiraNamespace
+  property_count: 4
+  slug: devarmor-jira-namespace
 - name: Policy
   property_count: 20
   slug: devarmor-policy
+- name: RequiredFieldsResult
+  property_count: 2
+  slug: devarmor-required-fields-result
+- name: RuleGenerate
+  property_count: 2
+  slug: devarmor-rule-generate
 - name: Rule
   property_count: 17
   slug: devarmor-rule
@@ -416,6 +612,9 @@ json_schemas:
 - name: TrustBoundary
   property_count: 16
   slug: devarmor-trust-boundary
+- name: WebTriggerPayload
+  property_count: 1
+  slug: devarmor-web-trigger-payload
 jsonld:
 - class_count: 120
   name: Devarmor Context
@@ -430,14 +629,14 @@ modified: '2026-10-29'
 name: DevArmor
 nav: Providers
 network: true
-overview: 'DevArmor publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abuse Cases API, Actors API, API Tokens API, and 43 more. Tagged areas include Company, Security, Artificial Intelligence, Threat Modeling, and DevOps.
+overview: 'DevArmor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Abuse Cases API, Actors API, API Tokens API, and 43 more. Tagged areas include Company, Security, Artificial Intelligence, Threat Modeling, and DevOps.
 
 
   The DevArmor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DevArmor''s developer surface includes changelog, API reference, authentication, documentation, engineering blog, pricing, getting-started guide, and 18 more developer resources.'
-random_paper: 0
+  DevArmor''s developer surface includes changelog, API reference, authentication, documentation, engineering blog, pricing, getting-started guide, and 21 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -452,30 +651,47 @@ rules:
     warn: 4
   slug: devarmor-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 57.6
-    developer_ergonomics: 33.8
+    contract_quality: 64.8
+    developer_ergonomics: 49.3
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.9
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -491,21 +707,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/devarmor/devarmor-2026-11-03T130600.png
 security:
 - kind: authentication
-  name: Devarmor Authentication
+  name: DevArmor Authentication
   slug: devarmor-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Devarmor Domain Security
+  name: DevArmor Domain Security
   slug: devarmor-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: devarmor

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bestprintondemand Agentic Access
+  name: BestPrintOnDemand Agentic Access
   operation_count: 4
   slug: bestprintondemand-agentic-access
   summary_line: 4 operations
@@ -48,6 +52,7 @@ api_count: 1
 apis:
 - baseURL: https://bestprintondemand.co/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Find print-on-demand products, get every supplier's base price, US shipping and total for one product (with profit at a sell price after a sales channel's fees), compare two suppliers, and list attrib
   name: BestPrintOnDemand API
   slug: bestprintondemand-print-on-demand-costs-api
@@ -149,6 +154,31 @@ common:
   title: ''
   type: OpenAPI
   url: https://bestprintondemand.co/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/bestprintondemand/terms/bestprintondemand-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bestprintondemand-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bestprintondemand/privacy/bestprintondemand-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bestprintondemand-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bestprintondemand/eligibility/bestprintondemand-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bestprintondemand-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bestprintondemand/ai-preferences/bestprintondemand-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bestprintondemand-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bestprintondemand/data-license/bestprintondemand-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bestprintondemand-data-license.yml
 created: '2026-10-06'
 description: BestPrintOnDemand provides a live, keyless JSON API for on-demand printing services. Their API offers endpoints to list products, retrieve cost estimates, and compare pricing across major POD suppliers such as Printful, Printify, and Gelato. The service includes an OpenAPI 3.2 specification at /openapi.json and a simple API index at /api/v1. Data is sourced with timestamps and supplier references, enabling developers to integrate real-time pricing into e‑commerce platforms and custom applications.
 image: https://bestprintondemand.co/opengraph-image
@@ -176,8 +206,8 @@ overview: 'BestPrintOnDemand publishes 1 API contract indexed on the [APIs.io](h
   The BestPrintOnDemand catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BestPrintOnDemand''s developer surface includes pricing, engineering blog, API reference, documentation, and 17 more developer resources.'
-random_paper: 1
+  BestPrintOnDemand''s developer surface includes pricing, engineering blog, API reference, documentation, and 22 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -193,30 +223,41 @@ rules:
   slug: bestprintondemand-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 38.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.24
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 9.5
-    discoverability: 66.7
+    contract_quality: 67.0
+    developer_ergonomics: 19.0
+    discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 34.1
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 1
     mcp: first-party
   regulatory:
@@ -224,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,7 +276,7 @@ score:
 screenshot: https://apis.io/screenshots/bestprintondemand/bestprintondemand-2026-11-03T121654.png
 security:
 - kind: domain-security
-  name: Bestprintondemand Domain Security
+  name: BestPrintOnDemand Domain Security
   slug: bestprintondemand-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bestprintondemand

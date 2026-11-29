@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
-  name: Upapi Io Agentic Access
+  name: upapi-io Agentic Access
   operation_count: 103
   slug: upapi-io-agentic-access
   summary_line: 103 operations · 63 acting
@@ -107,7 +111,7 @@ apis:
   description: The Utility API from upapi-io — 4 operation(s) for utility.
   name: upapi-io Utility API
   slug: upapi-io-utility-api
-artifact_total: 20
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/upapi-io/skills/_index.yml
@@ -327,6 +331,26 @@ common:
   title: ''
   type: SDKs
   url: https://www.npmjs.com/package/@upapi/sdk
+- group: commercial
+  href: https://artifacts.apis.io/upapi-io/terms/upapi-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upapi-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upapi-io/privacy/upapi-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upapi-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upapi-io/eligibility/upapi-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upapi-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/upapi-io/data-license/upapi-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upapi-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -346,6 +370,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: upAPI is an API marketplace platform that provides a single API key and gateway to access over 60 production APIs across categories such as media, finance, social media, and more. It offers weighted‑unit billing, per‑operation pricing, and supports multiple programming languages. The service includes a developer portal, documentation, pricing, and support, and is hosted at upapi.io with its API endpoint at api.upapi.io.
+finops:
+- has_sources: true
+  method: derived
+  name: upapi-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: upapi-io-finops
+  template: false
 image: https://upapi.io/opengraph-image?83e8f20bd27f96b7
 jsonld:
 - class_count: 1
@@ -357,21 +389,21 @@ modified: '2026-10-31'
 name: upapi-io
 nav: Providers
 network: true
-overview: 'upapi-io publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Communication API, Data API, Developer Tools API, and 8 more. Tagged areas include API Marketplace, Developer Tools, Data, Automation, and Integration.
+overview: 'upapi-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Communication API, Data API, Developer Tools API, and 8 more. Tagged areas include API Marketplace, Developer Tools, Data, Automation, and Integration.
 
 
   The upapi-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  upapi-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 40 more developer resources.'
+  upapi-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 44 more developer resources.'
 plans:
-- name: Upapi Io Plans Pricing
+- name: upapi-io Plans Pricing
   plan_count: 4
   slug: upapi-io-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Upapi Io Rate Limits
+  name: upapi-io Rate Limits
   slug: upapi-io-rate-limits
 rules:
 - authorship: generated
@@ -387,29 +419,52 @@ rules:
     warn: 1
   slug: upapi-io-rules
 scopes:
-- name: Upapi Io Scopes
+- name: upapi-io Scopes
   scope_count: 0
   slug: upapi-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.08
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 67.8
+    artifact_dirs: 41
+    catalog_earned: 70.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.6
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 46.9
-    discoverability: 67.0
-    operational_transparency: 44.7
-  previous_composite: 63.9
+    contract_quality: 55.7
+    developer_ergonomics: 68.3
+    discoverability: 85.7
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,25 +480,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Upapi Io Authentication
+  name: upapi-io Authentication
   slug: upapi-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Upapi Io Domain Security
+  name: upapi-io Domain Security
   slug: upapi-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Upapi Io Vulnerability Disclosure
+  name: upapi-io Vulnerability Disclosure
   slug: upapi-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: upapi-io

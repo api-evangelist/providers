@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
-  name: Livekindly Agentic Access
+  name: LIVEKINDLY Agentic Access
   operation_count: 83
   slug: livekindly-agentic-access
   summary_line: 83 operations · 44 acting
@@ -185,6 +189,31 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/livekindly-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/livekindly/terms/livekindly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/livekindly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/livekindly/privacy/livekindly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/livekindly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/livekindly/eligibility/livekindly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/livekindly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/livekindly/ai-preferences/livekindly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/livekindly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/livekindly/data-license/livekindly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/livekindly-data-license.yml
 created: '2026-08-04'
 description: LIVEKINDLY Collective (thelivekindlyco.com) is a global plant-based food company founded in March 2020 by Roger Lienhard around a mission to make plant-based living the new norm. It is a house of alternative-protein brands — Fry's Family Food Co., Like Meat, Oumph! and The No Meat Company — sold across Europe, the UK, South Africa and North America, and it also runs a B2B Solutions arm supplying plant-based protein to other food businesses. The Collective raised over half a billion dollars across its early rounds, reported profitability in November 2025, announced it was joining forces with TiNDLE Foods in December 2025, and was certified as a B Corp in June 2026. LIVEKINDLY publishes no developer platform, no documentation portal and no OpenAPI. The machine-readable surface on thelivekindlyco.com is its WordPress REST API (wp/v2), which serves the corporate newsroom, the brand and partner directories, the careers listings, pages and media library as anonymously readable JSON,
   alongside a WordPress MCP Adapter endpoint that is live and fronted by a real RFC 8414 OAuth authorization server — but is authentication-gated to a single "mcp" scope. The company is tracked on the Forge Global secondary market.
@@ -201,32 +230,43 @@ network: true
 overview: 'LIVEKINDLY is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Plant-Based, Alternative Protein, and Consumer Packaged Goods.
 
 
-  LIVEKINDLY''s developer surface includes engineering blog, product news, support, authentication, and 25 more developer resources.'
-random_paper: 3
+  LIVEKINDLY''s developer surface includes engineering blog, product news, support, authentication, and 30 more developer resources.'
+random_paper: 17
 scopes:
-- name: Livekindly Scopes
+- name: LIVEKINDLY Scopes
   scope_count: 1
   slug: livekindly-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 19.4
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 19.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.83
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
-    discoverability: 62.5
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 20.4
+  previous_composite: 21.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -242,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -253,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/livekindly/livekindly-2026-08-07T171739.png
 security:
 - kind: authentication
-  name: Livekindly Authentication
+  name: LIVEKINDLY Authentication
   slug: livekindly-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Livekindly Domain Security
+  name: LIVEKINDLY Domain Security
   slug: livekindly-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

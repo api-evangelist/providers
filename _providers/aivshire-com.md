@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
-  name: Aivshire Com Agentic Access
+  name: AI vs Hire Agentic Access
   operation_count: 7
   slug: aivshire-com-agentic-access
-  summary_line: 7 operations · 6 acting
+  summary_line: 7 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://aivshire.com
@@ -59,6 +63,7 @@ apis:
   slug: aivshire-com-enquiry-api
 - baseURL: https://aivshire.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from AI vs Hire — 1 operation(s) for mcp.
   name: AI vs Hire MCP API
   slug: aivshire-com-mcp-api
@@ -168,6 +173,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://aivshire.com/about/
+- group: commercial
+  href: https://artifacts.apis.io/aivshire-com/terms/aivshire-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aivshire-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aivshire-com/privacy/aivshire-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aivshire-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/aivshire-com/ai-preferences/aivshire-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aivshire-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aivshire-com/data-license/aivshire-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aivshire-com-data-license.yml
 created: '2026-11-01'
 description: AI vs Hire compares the cost of AI tools versus human hiring, highlighting that salary comparisons alone are misleading. It explains that a hire incurs additional employer costs, equipment, recruitment, and management time, while AI tools add costs for data preparation, integration, and ongoing supervision. By evaluating both sides on the same basis, the site helps businesses decide when AI tools are truly cheaper and when human expertise is essential.
 image: https://aivshire.com/icon-512.png
@@ -180,21 +205,21 @@ modified: '2026-11-01'
 name: AI vs Hire
 nav: Providers
 network: true
-overview: 'AI vs Hire publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Calculator API, Enquiry API, and MCP API. Tagged areas include Artificial Intelligence, Hiring, Cost Comparison, Finance, and Automation.
+overview: 'AI vs Hire publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Calculator API, Enquiry API, and MCP API. Tagged areas include Artificial Intelligence, Hiring, Cost Comparison, Finance, and Automation.
 
 
   The AI vs Hire catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AI vs Hire''s developer surface includes authentication, support, getting-started guide, and 19 more developer resources.'
+  AI vs Hire''s developer surface includes authentication, support, getting-started guide, and 23 more developer resources.'
 plans:
-- name: Aivshire Com Plans Pricing
+- name: AI vs Hire Plans Pricing
   plan_count: 0
   slug: aivshire-com-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Aivshire Com Rate Limits
+  name: AI vs Hire Rate Limits
   slug: aivshire-com-rate-limits
 rules:
 - authorship: generated
@@ -210,24 +235,47 @@ rules:
     warn: 1
   slug: aivshire-com-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 26.7
-    discoverability: 65.0
-    operational_transparency: 5.3
-  previous_composite: 35.9
+    contract_quality: 55.1
+    developer_ergonomics: 35.0
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,25 +291,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aivshire Com Authentication
+  name: AI vs Hire Authentication
   slug: aivshire-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Aivshire Com Domain Security
+  name: AI vs Hire Domain Security
   slug: aivshire-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aivshire Com Vulnerability Disclosure
+  name: AI vs Hire Vulnerability Disclosure
   slug: aivshire-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

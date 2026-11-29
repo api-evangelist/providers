@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Litellm Agentic Access
+  name: LiteLLM Agentic Access
   operation_count: 20
   slug: litellm-agentic-access
   summary_line: 20 operations · 18 acting
@@ -353,7 +357,7 @@ description: LiteLLM is an open-source Python SDK and proxy server providing a u
 finops:
 - has_sources: false
   method: generated
-  name: Litellm Finops
+  name: LiteLLM Finops
   primary_unit: request
   service_category: API
   slug: litellm-finops
@@ -372,13 +376,13 @@ overview: 'LiteLLM is listed with 33 APIs on the [APIs.io](https://apis.io/) net
 
   LiteLLM''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, changelog, release notes, support, and 23 more developer resources.'
 plans:
-- name: Litellm Plans Pricing
+- name: LiteLLM Plans Pricing
   plan_count: 2
   slug: litellm-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Litellm Rate Limits
+  name: LiteLLM Rate Limits
   slug: litellm-rate-limits
 rules:
 - authorship: generated
@@ -395,7 +399,24 @@ rules:
   slug: litellm-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.73
   coverage:
     artifact_dirs: 17
     catalog_earned: 40.5
@@ -405,13 +426,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 33.7
+    contract_quality: 42.0
     developer_ergonomics: 50.0
     discoverability: 51.8
-    operational_transparency: 28.9
-  previous_composite: 34.1
+    operational_transparency: 26.2
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -424,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -434,7 +455,7 @@ score:
 screenshot: https://apis.io/screenshots/litellm/litellm-2026-06-20T184603.png
 security:
 - kind: domain-security
-  name: Litellm Domain Security
+  name: LiteLLM Domain Security
   slug: litellm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: litellm

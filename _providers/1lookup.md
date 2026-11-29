@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-11-06'
+  score: 57.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'RESTful API over HTTPS covering all 1Lookup products (phone/email/IP validation, fraud, enrichment, B2B data, SEO intelligence). API-key Bearer auth (sk_live_ keys, organization-scoped), JSON bodies, '
@@ -248,6 +252,36 @@ common:
   title: ''
   type: Examples
   url: examples/1lookup-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/1lookup/terms/1lookup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1lookup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1lookup/privacy/1lookup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1lookup-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1lookup/compliance/1lookup-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/1lookup-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/1lookup/eligibility/1lookup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1lookup-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/1lookup/ai-preferences/1lookup-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/1lookup-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/1lookup/data-license/1lookup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/1lookup-data-license.yml
 created: '2026-08-08'
 description: 1Lookup is a self-serve data verification and enrichment platform for SMBs, exposing more than forty products through a single REST API and one universal credit balance. It validates phone numbers (line type, carrier, HLR reachability, number portability, DNC status, spam/scam reputation, fraud score), email addresses (syntax, MX, deliverability, disposable and role-based detection) and IP addresses (geolocation, VPN/proxy/Tor and datacenter detection), then extends into B2B company and contact data (firmographics, prospect and account search, contact append, skip trace), SEO and web intelligence (domain authority, backlinks, keyword metrics, audience reports, SERP and website scraping), social and media lookups, property data and audio transcription. The same engine powers a web dashboard with batch CSV validation, roughly twenty-five free rate-limited browser tools, and a first-party hosted MCP connector authorized with OAuth 2.1 that gives AI agents five of the core tools
   without an API key.
@@ -275,7 +309,7 @@ overview: '1Lookup is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The 1Lookup catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  1Lookup''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
+  1Lookup''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: 1Lookup Plans Pricing
   plan_count: 5
@@ -283,7 +317,7 @@ plans:
 - name: 1Lookup Price Estimates
   plan_count: 0
   slug: 1lookup-price-estimates
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: 1Lookup Rate Limits
@@ -295,9 +329,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 65.9
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 60.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.28
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 62.0
     catalog_earned_first_party: 24.0
     catalog_gap: 53.0
@@ -310,8 +355,8 @@ score:
     contract_quality: 45.3
     developer_ergonomics: 66.1
     discoverability: 81.7
-    operational_transparency: 50.0
-  previous_composite: 65.9
+    operational_transparency: 45.2
+  previous_composite: 65.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -322,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

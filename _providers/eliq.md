@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -238,6 +242,7 @@ apis:
   slug: eliq-users-api
 - baseURL: https://auth-api.eliq.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Eliq — 2 operation(s) for .well known.
   name: Eliq .well Known API
   slug: eliq-well-known-api
@@ -486,6 +491,26 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/eliq-notifications-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/eliq/terms/eliq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eliq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eliq/privacy/eliq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eliq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eliq/eligibility/eliq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eliq-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eliq/data-license/eliq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eliq-data-license.yml
 created: '2025-05-02'
 description: 'Eliq is a Swedish energy-data company (Eliq AB, Gothenburg) that gives utilities and energy-app developers an API layer over household energy data. Its Data Management API ingests users, locations, meters, consumption readings and tariff price formulas — synchronously or as asynchronous NDJSON bulk jobs — and its Insights API returns presentation-ready analytics on top of that data: consumption and cost by day, week, month and year, CO2 footprint, appliance-level disaggregation (NILM), day-ahead market prices, peak power and dynamic capacity, tariff comparison, PV production, forecasting, anomaly detection, similar-homes benchmarking, budgets and personalised advice. An Intelligence API adds portfolio segmentation for utility service and growth teams, and an OAuth 2.0 Auth API issues app and delegated tokens for all of it. Eliq also ships 20 embeddable web components and pushes notification webhooks signed with HMAC-SHA256. Access is commercial — credentials are issued by an
   account manager — but all four OpenAPI contracts are published publicly.'
@@ -734,18 +759,18 @@ modified: '2026-09-06'
 name: Eliq
 nav: Providers
 network: true
-overview: 'Eliq publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advice API, Anomalies API, Authentication API, and 36 more. Tagged areas include Energy, Utilities, Analytics, Sustainability, and Energy Data.
+overview: 'Eliq publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Advice API, Anomalies API, Authentication API, and 36 more. Tagged areas include Energy, Utilities, Analytics, Sustainability, and Energy Data.
 
 
   The Eliq catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Eliq''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 42 more developer resources.'
+  Eliq''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 46 more developer resources.'
 plans:
 - name: Eliq Plans Pricing
   plan_count: 0
   slug: eliq-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Eliq Rate Limits
@@ -771,27 +796,44 @@ scopes:
 score:
   band: exemplar
   composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.05
+      facet: regulatory
+      mean: 13.2
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 59.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.63
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 71.0
+    contract_quality: 71.1
     developer_ergonomics: 73.2
     discoverability: 71.4
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - sweden
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.5
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -811,9 +853,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

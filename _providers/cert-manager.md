@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The cert-manager API extends the Kubernetes API with custom resources including Certificate, Issuer, ClusterIssuer, CertificateRequest, and Order. These resources allow declarative management of TLS c
@@ -147,12 +151,22 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/cert-manager-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/cert-manager/terms/cert-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cert-manager-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/cert-manager/data-license/cert-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cert-manager-data-license.yml
 created: '2026-03-16'
 description: cert-manager is a powerful and extensible X.509 certificate controller for Kubernetes and OpenShift workloads. It obtains certificates from a variety of issuers, including Let's Encrypt, HashiCorp Vault, and Venafi, and ensures certificates are valid and up-to-date, attempting to renew them before expiry. It supports certificate issuance for Ingress, Gateway API, and arbitrary workloads via Certificate resources.
 finops:
 - has_sources: false
   method: generated
-  name: Cert Manager Finops
+  name: Cert-Manager Finops
   primary_unit: request
   service_category: API
   slug: cert-manager-finops
@@ -181,15 +195,15 @@ overview: 'Cert-Manager is listed with 6 APIs on the [APIs.io](https://apis.io/)
   The Cert-Manager catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cert-Manager''s developer surface includes documentation, getting-started guide, changelog, and 17 more developer resources.'
+  Cert-Manager''s developer surface includes documentation, getting-started guide, changelog, and 19 more developer resources.'
 plans:
-- name: Cert Manager Plans Pricing
+- name: Cert-Manager Plans Pricing
   plan_count: 3
   slug: cert-manager-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Cert Manager Rate Limits
+  name: Cert-Manager Rate Limits
   slug: cert-manager-rate-limits
 rules:
 - authorship: generated
@@ -205,9 +219,25 @@ rules:
   slug: cert-manager-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 7.2
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 28.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.59
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 61.3
     catalog_earned_first_party: 0.0
     catalog_gap: 53.8
@@ -215,24 +245,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 22.7
-    developer_ergonomics: 31.0
-    discoverability: 69.6
-    operational_transparency: 36.8
+    contract_quality: 27.0
+    developer_ergonomics: 33.3
+    discoverability: 62.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 33.1
+  previous_composite: 34.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,7 +272,7 @@ score:
 screenshot: https://apis.io/screenshots/cert-manager/cert-manager-2026-06-20T174140.png
 security:
 - kind: domain-security
-  name: Cert Manager Domain Security
+  name: Cert-Manager Domain Security
   slug: cert-manager-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cert-manager

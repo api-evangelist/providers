@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: http://api.appsamurai.com
@@ -47,33 +51,33 @@ apis:
   description: The Campaign Spend API from Appsamurai — 1 operation(s) for campaign spend.
   name: Appsamurai Campaign Spend API
   slug: appsamurai-campaign-spend-api
-- baseURL: http://api.appsamurai.com
-  baseurl_source: declared
+- baseURL: https://api.storyly.io
+  baseurl_source: contract
   description: App management endpoints
   name: Appsamurai App API
   slug: appsamurai-app-api
-- baseURL: http://api.appsamurai.com
-  baseurl_source: declared
+- baseURL: https://api.storyly.io
+  baseurl_source: contract
   description: Audience management endpoints
   name: Appsamurai Audience API
   slug: appsamurai-audience-api
-- baseURL: http://api.appsamurai.com
-  baseurl_source: declared
+- baseURL: https://api.storyly.io
+  baseurl_source: contract
   description: Instance management endpoints
   name: Appsamurai Instance API
   slug: appsamurai-instance-api
-- baseURL: http://api.appsamurai.com
-  baseurl_source: declared
+- baseURL: https://api.storyly.io
+  baseurl_source: contract
   description: Segment management endpoints
   name: Appsamurai Segment API
   slug: appsamurai-segment-api
-- baseURL: http://api.appsamurai.com
-  baseurl_source: declared
+- baseURL: https://api.storyly.io
+  baseurl_source: contract
   description: Story management endpoints
   name: Appsamurai Story API
   slug: appsamurai-story-api
-- baseURL: http://api.appsamurai.com
-  baseurl_source: declared
+- baseURL: https://api.storyly.io
+  baseurl_source: contract
   description: Story group management endpoints
   name: Appsamurai Story Group API
   slug: appsamurai-story-group-api
@@ -255,6 +259,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/appsamurai/terms/appsamurai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appsamurai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appsamurai/privacy/appsamurai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appsamurai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appsamurai/eligibility/appsamurai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appsamurai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appsamurai/data-license/appsamurai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appsamurai-data-license.yml
 created: '2026-07-17'
 description: AppSamurai (legally Apps Medya Teknoloji A.S., engineering org Netvent) is a global, AI-powered mobile app growth platform founded in 2016. It offers user acquisition, retargeting, OEM / on-device app discovery, rewarded user acquisition and monetization across one platform, plus Storyly, its AI-powered in-app content experience product for mobile commerce, and the Interceptd ad fraud detection product. AppSamurai reaches over two billion users across more than 130 countries and works with mobile operators and device manufacturers such as Samsung, Xiaomi, Huawei, Oppo and Lenovo. It publishes two APIs. The Storyly External API covers 18 operations over apps, instances, story groups, stories, audiences and segments, authenticated with a bearer JWT, with a provider-published OpenAPI advertised through an RFC 9727 api-catalog on its docs host. The AppSamurai Campaign Spend API is a single keyed HTTP GET returning campaign spend reporting. AppSamurai also runs a live remote MCP
   server at mcp.storyly.io serving Storyly Placement SDK knowledge to agents, and ships embeddable Placement widget SDKs for Android, iOS, Web, React Native and Flutter. AppSamurai is ISO 27001 certified for information security. This profile was surfaced as a 500 Global portfolio company and enriched by the API Evangelist pipeline.
@@ -272,13 +296,13 @@ modified: '2026-08-13'
 name: Appsamurai
 nav: Providers
 network: true
-overview: 'Appsamurai publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaign Spend API, App API, Audience API, and 4 more. Tagged areas include Company, Mobile, Advertising, User Acquisition, and Marketing.
+overview: 'Appsamurai publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Campaign Spend API, App API, Audience API, and 4 more. Tagged areas include Company, Mobile, Advertising, User Acquisition, and Marketing.
 
 
   The Appsamurai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Appsamurai''s developer surface includes documentation, support, engineering blog, signup flow, authentication, API reference, changelog, and 30 more developer resources.'
+  Appsamurai''s developer surface includes documentation, support, engineering blog, signup flow, authentication, API reference, changelog, and 34 more developer resources.'
 plans:
 - name: Appsamurai Plans Pricing
   plan_count: 3
@@ -286,7 +310,7 @@ plans:
 - name: Appsamurai Price Estimates
   plan_count: 0
   slug: appsamurai-price-estimates
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Appsamurai Rate Limits
@@ -306,23 +330,46 @@ rules:
   slug: appsamurai-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 49.1
+    contract_quality: 53.4
     developer_ergonomics: 66.1
-    discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 58.1
+    discoverability: 89.3
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     conformance: first-party
     contracts:
@@ -337,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

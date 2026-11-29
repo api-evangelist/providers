@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Gotowebinar Agentic Access
+  name: GoToWebinar Agentic Access
   operation_count: 63
   slug: gotowebinar-agentic-access
   summary_line: 63 operations · 23 acting
@@ -353,6 +357,11 @@ collections:
   name: GoToWebinar REST Attendees Webinars API
   slug: open-gotowebinar-webinars-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gotowebinar/capabilities/gotowebinar-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gotowebinar-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -575,29 +584,44 @@ common:
   title: ''
   type: FinOps
   url: finops/gotowebinar-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/gotowebinar/terms/gotowebinar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gotowebinar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gotowebinar/compliance/gotowebinar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gotowebinar-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gotowebinar/eligibility/gotowebinar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gotowebinar-eligibility.yml
 created: '2026-05-23'
 description: GoToWebinar is GoTo's (formerly LogMeIn) webinar and virtual event platform. The GoToWebinar REST API lets developers create and manage webinars, organizers, registrants, attendees, sessions, panelists, co-organizers, polls, surveys, and recordings, and subscribe to real-time webhook events for registrant and webinar lifecycle activity.
 examples:
 - key_count: 8
-  name: Gotowebinar Create Registrant Request
+  name: GoToWebinar Create Registrant Request
   slug: gotowebinar-create-registrant-request
 - key_count: 3
-  name: Gotowebinar Create Registrant Response
+  name: GoToWebinar Create Registrant Response
   slug: gotowebinar-create-registrant-response
 - key_count: 5
-  name: Gotowebinar Create Webhook Request
+  name: GoToWebinar Create Webhook Request
   slug: gotowebinar-create-webhook-request
 - key_count: 7
-  name: Gotowebinar Create Webinar Request
+  name: GoToWebinar Create Webinar Request
   slug: gotowebinar-create-webinar-request
 - key_count: 1
-  name: Gotowebinar Create Webinar Response
+  name: GoToWebinar Create Webinar Response
   slug: gotowebinar-create-webinar-response
 - key_count: 13
-  name: Gotowebinar Webhook Registrant Joined
+  name: GoToWebinar Webhook Registrant Joined
   slug: gotowebinar-webhook-registrant-joined
 - key_count: 15
-  name: Gotowebinar Webhook Webinar Created
+  name: GoToWebinar Webhook Webinar Created
   slug: gotowebinar-webhook-webinar-created
 features:
 - REST API for webinars, registrants, attendees, sessions, polls, surveys, recordings
@@ -619,7 +643,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Gotowebinar Finops
+  name: GoToWebinar Finops
   primary_unit: organizer seat
   service_category: ''
   slug: gotowebinar-finops
@@ -659,10 +683,10 @@ json_schemas:
   property_count: 11
   slug: gotowebinar-webinar
 json_structures:
-- name: Gotowebinar Registrant Structure
+- name: GoToWebinar Registrant Structure
   property_count: 0
   slug: gotowebinar-registrant-structure
-- name: Gotowebinar Webinar Structure
+- name: GoToWebinar Webinar Structure
   property_count: 0
   slug: gotowebinar-webinar-structure
 jsonld:
@@ -675,24 +699,24 @@ modified: '2026-05-23'
 name: GoToWebinar
 nav: Providers
 network: true
-overview: 'GoToWebinar publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendees API, Co-Organizers API, Panelists API, and 10 more. Tagged areas include Attendees, Collaboration, Communications, Event, and Meetings.
+overview: 'GoToWebinar publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Attendees API, Co-Organizers API, Panelists API, and 10 more. Tagged areas include Attendees, Collaboration, Communications, Event, and Meetings.
 
 
   The GoToWebinar catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  GoToWebinar''s developer surface includes API reference, engineering blog, signup flow, authentication, developer portal, documentation, getting-started guide, and 42 more developer resources.'
+  GoToWebinar''s developer surface includes API reference, engineering blog, signup flow, authentication, developer portal, documentation, getting-started guide, and 46 more developer resources.'
 plans:
-- name: Gotowebinar Plans Pricing
+- name: GoToWebinar Plans Pricing
   plan_count: 3
   slug: gotowebinar-plans-pricing
-- name: Gotowebinar Price Estimates
+- name: GoToWebinar Price Estimates
   plan_count: 0
   slug: gotowebinar-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Gotowebinar Rate Limits
+  name: GoToWebinar Rate Limits
   slug: gotowebinar-rate-limits
 rules:
 - authorship: generated
@@ -731,15 +755,32 @@ rules:
     warn: 3
   slug: gotowebinar-rules
 scopes:
-- name: Gotowebinar Scopes
+- name: GoToWebinar Scopes
   scope_count: 2
   slug: gotowebinar-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 67.8
+  band: strong
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.73
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
@@ -747,18 +788,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 91.5
     contract_governance: 31.8
     contract_quality: 60.4
     developer_ergonomics: 55.4
     discoverability: 71.4
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.8
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -775,8 +816,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -784,19 +825,19 @@ score:
 screenshot: https://apis.io/screenshots/gotowebinar/gotowebinar-2026-06-20T182257.png
 security:
 - kind: authentication
-  name: Gotowebinar Authentication
+  name: GoToWebinar Authentication
   slug: gotowebinar-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Gotowebinar Domain Security
+  name: GoToWebinar Domain Security
   slug: gotowebinar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gotowebinar Vulnerability Disclosure
+  name: GoToWebinar Vulnerability Disclosure
   slug: gotowebinar-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Gotowebinar Trust Center
+  name: GoToWebinar Trust Center
   slug: gotowebinar-trust-center
   summary_line: SOC 2 (Type II), SOC 3, C5 (BSI Cloud Computing Compliance Criteria Catalogue)
 slug: gotowebinar

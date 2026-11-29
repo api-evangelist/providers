@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -276,6 +280,21 @@ common:
   title: ''
   type: Console
   url: https://bestbuyapis.github.io/bby-query-builder/
+- group: commercial
+  href: https://artifacts.apis.io/best-buy/terms/best-buy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/best-buy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/best-buy/eligibility/best-buy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/best-buy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/best-buy/data-license/best-buy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/best-buy-data-license.yml
 created: '2026-04-19'
 description: Best Buy is a multinational consumer electronics retailer offering technology products, services, and solutions through stores, online, and in-home consultations. Best Buy provides a developer API giving access to product data, store locations, categories, recommendations, open box offers, and commerce capabilities for partners and developers building retail integrations and applications.
 examples:
@@ -422,7 +441,7 @@ overview: 'Best Buy is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The Best Buy catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Best Buy''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, CLI, changelog, and 34 more developer resources.'
+  Best Buy''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, CLI, changelog, and 37 more developer resources.'
 plans:
 - name: Best Buy Plans Pricing
   plan_count: 2
@@ -443,7 +462,7 @@ press:
 - date: ''
   title: How Best Buy Uses AI To Transform Customer Experience
   url: https://www.forbes.com/sites/maribellopez/2025/06/17/how-best-buy-uses-ai-to-transform-customer-experience/
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Best Buy Rate Limits
@@ -474,9 +493,20 @@ rules:
   slug: best-buy-spectral-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 49.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.98
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 71.0
     catalog_earned_first_party: 16.0
     catalog_gap: 44.0
@@ -486,11 +516,11 @@ score:
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 21.9
+    contract_quality: 25.4
     developer_ergonomics: 80.4
     discoverability: 69.6
-    operational_transparency: 57.9
-  previous_composite: 50.5
+    operational_transparency: 54.8
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -507,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

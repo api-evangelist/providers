@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://store.iconaircraft.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Anonymous, read-only JSON access to the Shop ICON merchandise storefront at store.iconaircraft.com — products, variants, collections, predictive search, session cart and store metadata. The store's ow
   name: Shop ICON Storefront API
   slug: icon-aircraft-store-api
@@ -56,8 +61,8 @@ apis:
 - description: 'The public WordPress REST API (wp-json) of the ICON Aircraft website at www.iconaircraft.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
   name: ICON Aircraft Website (WordPress REST)
   slug: iconaircraft-com-website-wordpress-rest
-- baseURL: https://store.iconaircraft.com
-  baseurl_source: declared
+- baseURL: https://www.iconaircraft.com/wp-json
+  baseurl_source: contract
   description: Cross-type site search.
   name: ICON Aircraft Search API
   slug: icon-aircraft-search-api
@@ -205,7 +210,7 @@ modified: '2026-08-22'
 name: ICON Aircraft
 nav: Providers
 network: true
-overview: 'ICON Aircraft publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Shop ICON Storefront API, Search API, and 3 more. Tagged areas include Company, Aerospace, Aviation, Aircraft Manufacturing, and Light Sport Aircraft.
+overview: 'ICON Aircraft publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Shop ICON Storefront API, Search API, and 3 more. Tagged areas include Company, Aerospace, Aviation, Aircraft Manufacturing, and Light Sport Aircraft.
 
 
   The ICON Aircraft catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -213,13 +218,13 @@ overview: 'ICON Aircraft publishes 5 API contracts indexed on the [APIs.io](http
 
   ICON Aircraft''s developer surface includes documentation, support, engineering blog, pricing, authentication, and 22 more developer resources.'
 plans:
-- name: Icon Aircraft Plans Pricing
+- name: ICON Aircraft Plans Pricing
   plan_count: 0
   slug: icon-aircraft-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Icon Aircraft Rate Limits
+  name: ICON Aircraft Rate Limits
   slug: icon-aircraft-rate-limits
 rules:
 - authorship: generated
@@ -235,15 +240,26 @@ rules:
     warn: 1
   slug: icon-aircraft-rules
 scopes:
-- name: Icon Aircraft Scopes
+- name: ICON Aircraft Scopes
   scope_count: 4
   slug: icon-aircraft-scopes
   summary_line: 4 scopes · authorization_code/refresh_token/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: thin
-  composite: 34.9
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 32.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.04
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -251,9 +267,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 36.6
+    contract_quality: 41.5
     developer_ergonomics: 30.4
     discoverability: 66.7
     operational_transparency: 0.0
@@ -262,7 +278,13 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 34.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.0
   provenance:
     conformance: first-party
     contracts:
@@ -277,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -288,11 +310,11 @@ score:
 screenshot: https://apis.io/screenshots/icon-aircraft/icon-aircraft-2026-09-02T145820.png
 security:
 - kind: authentication
-  name: Icon Aircraft Authentication
+  name: ICON Aircraft Authentication
   slug: icon-aircraft-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Icon Aircraft Domain Security
+  name: ICON Aircraft Domain Security
   slug: icon-aircraft-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

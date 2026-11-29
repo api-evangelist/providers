@@ -15,33 +15,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -195,6 +199,11 @@ common:
   title: ''
   type: Examples
   url: examples/subex-get-subscriber-risk-score-example.json
+- group: other
+  href: https://artifacts.apis.io/subex/privacy/subex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/subex-privacy-policy.yml
 created: '2026-03-18'
 description: Subex is a telecom analytics company providing revenue assurance, fraud management, and network analytics solutions through its ROC (Revenue Operations Center) platform. Subex helps telecom operators detect and prevent revenue leakage, manage telecom fraud (SIM swap, IRSF, bypass fraud, roaming fraud), reconcile CDR data, and gain analytics insights across their business support systems.
 examples:
@@ -231,18 +240,18 @@ modified: '2026-05-19'
 name: Subex
 nav: Providers
 network: true
-overview: 'Subex publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Fraud Management API, Reconciliation API, and 1 more. Tagged areas include Telecommunications, Revenue Assurance, Fraud Prevention, Analytics, and BSS/OSS.
+overview: 'Subex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analytics API, Fraud Management API, Reconciliation API, and 1 more. Tagged areas include Telecommunications, Revenue Assurance, Fraud Prevention, Analytics, and BSS/OSS.
 
 
   The Subex catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Subex''s developer surface includes authentication, developer portal, engineering blog, support, changelog, code examples, and 17 more developer resources.'
+  Subex''s developer surface includes authentication, developer portal, engineering blog, support, changelog, code examples, and 18 more developer resources.'
 plans:
 - name: Subex Plans Pricing
   plan_count: 3
   slug: subex-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Subex Rate Limits
@@ -273,9 +282,26 @@ rules:
   slug: subex-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 20.4
+      score: 12.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.5
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -283,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 55.5
+    contract_quality: 62.4
     developer_ergonomics: 39.3
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 36.7
+    discoverability: 64.3
+    operational_transparency: 26.2
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +328,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

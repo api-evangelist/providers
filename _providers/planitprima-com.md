@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Datenschutz‑Software // PRIMA offers a privacy‑management platform; API details not publicly documented.
@@ -44,6 +48,11 @@ apis:
   slug: planitprima-api
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/planitprima-com/mcp/planitprima-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/planitprima-com-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/planitprima-com/vendors/planitprima-com-vendors.yml
   title: ''
@@ -113,11 +122,22 @@ network: true
 overview: 'planitprima-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Protection, GDPR, Software-as-a-Service, Privacy, and Compliance.
 
 
-  planitprima-com''s developer surface includes engineering blog, support, documentation, signup flow, and 7 more developer resources.'
-random_paper: 13
+  planitprima-com''s developer surface includes engineering blog, support, documentation, signup flow, and 8 more developer resources.'
+random_paper: 15
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 14.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.87
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -125,31 +145,31 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 64.3
-    operational_transparency: 10.5
+    developer_ergonomics: 16.7
+    discoverability: 76.7
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.3
+  previous_composite: 13.9
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +178,7 @@ score:
 screenshot: https://apis.io/screenshots/planitprima-com/planitprima-com-2026-11-03T141255.png
 security:
 - kind: domain-security
-  name: Planitprima Com Domain Security
+  name: planitprima-com Domain Security
   slug: planitprima-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: planitprima-com

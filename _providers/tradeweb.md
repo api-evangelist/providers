@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 11.2
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Electronic trading API for executing trades across fixed income, derivatives, and ETF markets. Supports RFQ (Request for Quote), click-to-trade, and automated execution via AiEX (Automated Intelligent
@@ -134,6 +138,31 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/tradeweb-rfq-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/tradeweb/terms/tradeweb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tradeweb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tradeweb/privacy/tradeweb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tradeweb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tradeweb/eligibility/tradeweb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tradeweb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tradeweb/ai-preferences/tradeweb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tradeweb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradeweb/data-license/tradeweb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tradeweb-data-license.yml
 created: '2026-03-16'
 description: Tradeweb Markets is a leading global operator of electronic marketplaces for rates, credit, equities, and money markets. The platform provides APIs for electronic trading execution, straight-through processing, market data, trade reporting, and integration with order management and risk systems across more than 40 fixed income and derivatives products.
 examples:
@@ -197,12 +226,12 @@ overview: 'Tradeweb is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The Tradeweb catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tradeweb''s developer surface includes developer portal, documentation, support, engineering blog, and 13 more developer resources.'
+  Tradeweb''s developer surface includes developer portal, documentation, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: Tradeweb Plans Pricing
   plan_count: 3
   slug: tradeweb-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Tradeweb Rate Limits
@@ -232,9 +261,20 @@ rules:
   slug: tradeweb-spectral-rules
 score:
   band: emerging
-  composite: 17.4
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 21.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.67
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
@@ -242,21 +282,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 21.3
     contract_governance: 23.5
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 17.4
+    operational_transparency: 7.1
+  previous_composite: 19.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

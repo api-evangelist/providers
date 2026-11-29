@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: OpenSearch 1.1 query interface returning an Atom feed of repository records, served from the institution's own host. Verified live 2026-08-19 (HTTP 200, 32KB Atom response for query=test).
@@ -67,8 +71,8 @@ apis:
   description: Top-level organisational units of the repository (schools, departments, patent and thesis collections).
   name: Peking University Communities API
   slug: peking-communities-api
-- baseURL: https://ir.pku.edu.cn/rest
-  baseurl_source: declared
+- baseURL: https://ir.pku.edu.cn/oai
+  baseurl_source: contract
   description: OAI-PMH 2.0 verbs for harvesting repository metadata.
   name: Peking University Harvesting API
   slug: peking-harvesting-api
@@ -223,13 +227,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/peking/terms/peking-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/peking-terms-of-service.yml
 created: '2026-06-03'
 description: Peking University (北京大学, PKU) is a public research university in Beijing and, with Tsinghua, one of the two apex institutions of the Chinese system. Like most universities it operates no central developer portal and publishes no OpenAPI, but unlike most it runs three genuinely institution-operated machine-readable surfaces. Its Institutional Repository at ir.pku.edu.cn — PKU Library, Handle prefix 20.500.11897, content back to 2015 — answers an unauthenticated JSON REST API, a conforming OAI-PMH 2.0 endpoint advertising twelve metadata formats, and an OpenSearch Atom feed. Its Shibboleth identity provider publishes live SAML 2.0 metadata and has been in eduGAIN production since June 2019. Most significantly, the Peking University Computer Center operates CARSI, China's national research-and-education identity federation and a full eduGAIN member, which is the registration authority for 1,042 federated entities and serves 500+ Chinese universities; PKU also runs the national
   eduroam service. The PKU HPC group additionally authors OpenSCOW and CraneSched, open-source HPC platform and scheduler whose APIs are defined in some forty Protocol Buffer files, though those describe self-hosted software rather than a hosted endpoint. The Dataverse-based Open Research Data Platform at opendata.pku.edu.cn was verified live in June 2026 but did not answer any HTTPS request during this pass. No API is documented for developers, none carries a versioning or deprecation policy, and campus systems — IAAA authentication, the 教学网 LMS, the registrar — are gated. The footprint is small, real, and almost entirely a by-product of scholarly infrastructure rather than a developer programme.
 finops:
 - has_sources: true
   method: generated
-  name: Peking Finops
+  name: Peking University Finops
   primary_unit: ''
   service_category: Education
   slug: peking-finops
@@ -255,21 +264,21 @@ modified: '2026-08-19'
 name: Peking University
 nav: Providers
 network: true
-overview: 'Peking University publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Communities API, Harvesting API, and 8 more. Tagged areas include University, Higher Education, Education, China, and Public Research University.
+overview: 'Peking University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Collections API, Communities API, Harvesting API, and 8 more. Tagged areas include University, Higher Education, Education, China, and Public Research University.
 
 
   The Peking University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Peking University''s developer surface includes engineering blog, authentication, code examples, and 28 more developer resources.'
+  Peking University''s developer surface includes engineering blog, authentication, code examples, and 29 more developer resources.'
 plans:
-- name: Peking Plans Pricing
+- name: Peking University Plans Pricing
   plan_count: 2
   slug: peking-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Peking Rate Limits
+  name: Peking University Rate Limits
   slug: peking-rate-limits
 rules:
 - authorship: generated
@@ -285,28 +294,39 @@ rules:
     warn: 2
   slug: peking-rules
 scopes:
-- name: Peking Scopes
+- name: Peking University Scopes
   scope_count: 0
   slug: peking-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.2
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 37.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 55.2
     catalog_earned_first_party: 0.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 35.6
-    contract_quality: 63.7
+    contract_quality: 71.2
     developer_ergonomics: 23.8
     discoverability: 57.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -314,7 +334,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 35.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.8
   provenance:
     conformance: first-party
     contracts:
@@ -327,9 +353,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -338,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/peking/peking-2026-06-20T191532.png
 security:
 - kind: authentication
-  name: Peking Authentication
+  name: Peking University Authentication
   slug: peking-authentication
   summary_line: saml2/shibboleth/cas/oauth2/none · 4 schemes
 - kind: domain-security
-  name: Peking Domain Security
+  name: Peking University Domain Security
   slug: peking-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: peking

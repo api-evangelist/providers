@@ -19,6 +19,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -27,24 +28,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://studio.edgeimpulse.com/v1
@@ -250,6 +255,7 @@ apis:
   slug: edge-impulse-export-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Health API from Edge Impulse — 2 operation(s) for health.
   name: Edge Impulse Health API
   phrasing_intents:
@@ -369,6 +375,7 @@ apis:
   slug: edge-impulse-login-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Metrics API from Edge Impulse — 3 operation(s) for metrics.
   name: Edge Impulse Metrics API
   phrasing_intents:
@@ -661,6 +668,7 @@ apis:
   slug: edge-impulse-performancecalibration-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Projects API from Edge Impulse — 46 operation(s) for projects.
   name: Edge Impulse Projects API
   phrasing_intents:
@@ -866,6 +874,7 @@ apis:
   slug: edge-impulse-email-verification-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Feature Flags API from Edge Impulse — 1 operation(s) for feature flags.
   name: Edge Impulse Feature Flags API
   phrasing_intents:
@@ -1329,6 +1338,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.edgeimpulse.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/edge-impulse/terms/edge-impulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edge-impulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edge-impulse/privacy/edge-impulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edge-impulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/edge-impulse/compliance/edge-impulse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/edge-impulse-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/edge-impulse/eligibility/edge-impulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edge-impulse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/edge-impulse/ai-preferences/edge-impulse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/edge-impulse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/edge-impulse/data-license/edge-impulse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edge-impulse-data-license.yml
 created: '2024-11-07'
 description: 'Edge Impulse is the end-to-end edge AI MLOps platform for building datasets, training and optimizing machine learning models, and deploying them directly on device — from the smallest microcontrollers to gateways with the latest neural accelerators. The platform covers the whole workflow: sensor data collection and labeling, DSP feature engineering, model training with the EON Tuner and EON Compiler, hardware-aware profiling for latency, RAM and flash, and deployment as a C++ library, Arduino library, WebAssembly package, Docker container or prebuilt firmware. It is driven programmatically through three APIs — a 559-operation Studio API, an Ingestion API and a device Remote Management WebSocket — plus CLIs, Python/Node/Rust/Go SDKs and a first-party MCP server. Founded in 2019 by Zach Shelby and Jan Jongboom; acquired by Qualcomm Technologies in March 2025 and still operating under its own brand.'
 finops:
@@ -1349,18 +1388,18 @@ modified: '2026-09-16'
 name: Edge Impulse
 nav: Providers
 network: true
-overview: 'Edge Impulse publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, Canary API, and 35 more. Tagged areas include Artificial Intelligence, Machine Learning, Embedded Machine Learning, Edge AI, and MLOps.
+overview: 'Edge Impulse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Admin API, Auth API, Canary API, and 35 more. Tagged areas include Artificial Intelligence, Machine Learning, Embedded Machine Learning, Edge AI, and MLOps.
 
 
   The Edge Impulse catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Edge Impulse''s developer surface includes authentication, documentation, engineering blog, FAQ, signup flow, CLI, API reference, and 49 more developer resources.'
+  Edge Impulse''s developer surface includes authentication, documentation, engineering blog, FAQ, signup flow, CLI, API reference, and 55 more developer resources.'
 plans:
 - name: Edge Impulse Plans Pricing
   plan_count: 2
   slug: edge-impulse-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Edge Impulse Rate Limits
@@ -1385,23 +1424,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode/implicit/password/clientCredentials
 score:
   band: exemplar
-  composite: 71.5
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.25
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 53.1
+    contract_quality: 56.3
     developer_ergonomics: 90.5
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 71.1
+    operational_transparency: 35.7
+  previous_composite: 72.3
   provenance:
     conformance: first-party
     contracts:
@@ -1417,8 +1473,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

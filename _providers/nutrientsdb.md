@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nutrientsdb Agentic Access
+  name: NutrientsDB Agentic Access
   operation_count: 1
   slug: nutrientsdb-agentic-access
   summary_line: 1 operation
@@ -160,23 +164,43 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.nutrientsdb.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/nutrientsdb/terms/nutrientsdb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nutrientsdb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nutrientsdb/privacy/nutrientsdb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nutrientsdb-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/nutrientsdb/ai-preferences/nutrientsdb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nutrientsdb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nutrientsdb/data-license/nutrientsdb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nutrientsdb-data-license.yml
 created: '2026-08-02'
 description: A curated global food-composition dataset of roughly 2.9 million food entries across 86 normalized nutrient fields, deduplicated across 180+ countries and sold under a one-time license as a downloadable file for local use rather than as a hosted, metered API. Every nutrient value is expressed per 100 g of food, with the unit encoded as a suffix on the field name, and a null value means the source did not report that nutrient rather than that the value is zero. NutrientsDB fronts the licensed dataset with a free, keyless, read-only Sample API that exposes a public 1,000-food slice carrying the identical 86-field schema, so developers, researchers, and AI builders can inspect the shape and density of the data before licensing it. The same sample is mirrored as plain JSON on GitHub and Hugging Face.
 examples:
 - key_count: 2
-  name: Nutrientsdb Error Missing Params
+  name: NutrientsDB Error Missing Params
   slug: nutrientsdb-error-missing-params
 - key_count: 2
-  name: Nutrientsdb Error Not Found
+  name: NutrientsDB Error Not Found
   slug: nutrientsdb-error-not-found
 - key_count: 2
-  name: Nutrientsdb Error Short Q
+  name: NutrientsDB Error Short Q
   slug: nutrientsdb-error-short-q
 - key_count: 2
-  name: Nutrientsdb Lookup
+  name: NutrientsDB Lookup
   slug: nutrientsdb-lookup
 - key_count: 6
-  name: Nutrientsdb Search
+  name: NutrientsDB Search
   slug: nutrientsdb-search
 image: https://nutrientsdb.com/og-image.png
 json_schemas:
@@ -188,14 +212,14 @@ modified: '2026-08-09'
 name: NutrientsDB
 nav: Providers
 network: true
-overview: 'NutrientsDB publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Foods API. Tagged areas include Nutrition, Food, Nutrients, food-composition, and Data.
+overview: 'NutrientsDB publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Foods API. Tagged areas include Nutrition, Food, Nutrients, Food Composition, and Data.
 
 
   The NutrientsDB catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NutrientsDB''s developer surface includes authentication, documentation, API reference, engineering blog, support, pricing, and 15 more developer resources.'
-random_paper: 2
+  NutrientsDB''s developer surface includes authentication, documentation, API reference, engineering blog, support, pricing, and 19 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -211,23 +235,34 @@ rules:
   slug: nutrientsdb-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 37.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.2
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 48.9
     catalog_earned_first_party: 5.0
     catalog_gap: 66.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 12.8
     contract_governance: 33.3
-    contract_quality: 61.5
+    contract_quality: 69.2
     developer_ergonomics: 35.1
     discoverability: 60.7
-    operational_transparency: 2.6
-  previous_composite: 31.9
+    operational_transparency: 4.8
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,9 +278,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +289,11 @@ score:
 screenshot: https://apis.io/screenshots/nutrientsdb/nutrientsdb-2026-09-02T150826.png
 security:
 - kind: authentication
-  name: Nutrientsdb Authentication
+  name: NutrientsDB Authentication
   slug: nutrientsdb-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Nutrientsdb Domain Security
+  name: NutrientsDB Domain Security
   slug: nutrientsdb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -272,14 +307,14 @@ tags:
 - Nutrition
 - Food
 - Nutrients
-- food-composition
+- Food Composition
 - Data
 - Search
 - Sample Data
 - Datasets
-- ai-builders
+- AI Builders
 - Reference Data
 - Open Data
-- keyless-api
+- Keyless API
 website: https://www.nutrientsdb.com/
 ---

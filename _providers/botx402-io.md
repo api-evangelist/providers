@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Botx402 Io Agentic Access
+  name: BotX402 Agentic Access
   operation_count: 3
   slug: botx402-io-agentic-access
   summary_line: 3 operations · 1 acting
@@ -52,6 +56,7 @@ apis:
   slug: botx402-api
 - baseURL: https://botx402.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from BotX402 — 1 operation(s) for agent.
   name: BotX402 Agent API
   slug: botx402-io-agent-api
@@ -62,6 +67,7 @@ apis:
   slug: botx402-io-base-address-balance-api
 - baseURL: https://botx402.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from BotX402 — 1 operation(s) for .well known.
   name: BotX402 .well Known API
   slug: botx402-io-well-known-api
@@ -150,6 +156,31 @@ common:
   title: ''
   type: StatusPage
   url: https://botx402.io/status
+- group: commercial
+  href: https://artifacts.apis.io/botx402-io/terms/botx402-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/botx402-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/botx402-io/privacy/botx402-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/botx402-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/botx402-io/eligibility/botx402-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/botx402-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/botx402-io/ai-preferences/botx402-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/botx402-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/botx402-io/data-license/botx402-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/botx402-io-data-license.yml
 created: '2026-11-02'
 description: BotX402 provides pay‑per‑use bots that perform one‑off business jobs such as audits, compliance reports, and analyses. Small businesses can submit data, pay per run, and receive a PDF report without creating an account or subscription. The service emphasizes simplicity, low cost, and defencible outputs, targeting occasional needs rather than ongoing SaaS solutions.
 layout: provider
@@ -157,18 +188,18 @@ modified: '2026-11-02'
 name: BotX402
 nav: Providers
 network: true
-overview: 'BotX402 publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Base Address Balance API, .well Known API, and 1 more. Tagged areas include Company, Pay-Per-Use, Bots, Business, and Automation.
+overview: 'BotX402 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent API, Base Address Balance API, .well Known API, and 1 more. Tagged areas include Company, Pay-per-use, Bots, Business, and Automation.
 
 
   The BotX402 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BotX402''s developer surface includes documentation, pricing, and 16 more developer resources.'
+  BotX402''s developer surface includes documentation, pricing, and 21 more developer resources.'
 plans:
-- name: Botx402 Io Plans Pricing
+- name: BotX402 Plans Pricing
   plan_count: 1
   slug: botx402-io-plans-pricing
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -183,22 +214,47 @@ rules:
     warn: 1
   slug: botx402-io-rules
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.61
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 48.8
     catalog_earned_first_party: 8.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 43.1
-    developer_ergonomics: 9.5
-    discoverability: 62.5
-    operational_transparency: 7.9
+    contract_quality: 48.9
+    developer_ergonomics: 19.0
+    discoverability: 80.4
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -213,22 +269,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Botx402 Io Domain Security
+  name: BotX402 Domain Security
   slug: botx402-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: botx402-io
 tags:
 - Company
-- Pay-Per-Use
+- Pay-per-use
 - Bots
 - Business
 - Automation

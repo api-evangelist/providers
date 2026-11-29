@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Coinrebate Vip Agentic Access
+  name: CoinRebate Agentic Access
   operation_count: 8
   slug: coinrebate-vip-agentic-access
   summary_line: 8 operations
@@ -86,7 +90,7 @@ apis:
   description: The Tradfi Perps API from CoinRebate — 1 operation(s) for tradfi perps.
   name: CoinRebate Tradfi Perps API
   slug: coinrebate-vip-tradfi-perps-api
-artifact_total: 19
+artifact_total: 21
 common:
 - group: start
   title: ''
@@ -205,6 +209,9 @@ json_schemas:
 - name: AiStatsResponse
   property_count: 6
   slug: coinrebate-vip-ai-stats-response
+- name: GuidesSearchResponse
+  property_count: 3
+  slug: coinrebate-vip-guides-search-response
 - name: HealthResponse
   property_count: 5
   slug: coinrebate-vip-health-response
@@ -217,6 +224,9 @@ json_schemas:
 - name: ReferralCheckResponse
   property_count: 12
   slug: coinrebate-vip-referral-check-response
+- name: TradfiCatalogResponse
+  property_count: 5
+  slug: coinrebate-vip-tradfi-catalog-response
 jsonld:
 - class_count: 20
   name: Coinrebate Vip Context
@@ -231,14 +241,14 @@ modified: '2026-11-04'
 name: CoinRebate
 nav: Providers
 network: true
-overview: 'CoinRebate publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Route API, Ai Stats API, Guides Search API, and 5 more. Tagged areas include Cryptocurrency, Finance, Rebate, Exchange, and Affiliates.
+overview: 'CoinRebate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent Route API, Ai Stats API, Guides Search API, and 5 more. Tagged areas include Cryptocurrency, Finance, Rebate, Exchange, and Affiliates.
 
 
   The CoinRebate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   CoinRebate''s developer surface includes getting-started guide, CLI, documentation, API reference, support, engineering blog, and 17 more developer resources.'
-random_paper: 16
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -253,22 +263,35 @@ rules:
     warn: 2
   slug: coinrebate-vip-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 20.6
+      score: 12.0
+      weight: 0.15
+    base: 42.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.72
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 62.8
+    artifact_dirs: 19
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
-    catalog_max: 115.0
+    catalog_gap: 40.9
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 34.8
     contract_governance: 22.0
-    contract_quality: 60.0
+    contract_quality: 65.3
     developer_ergonomics: 42.9
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,16 +306,17 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Coinrebate Vip Domain Security
+  name: CoinRebate Domain Security
   slug: coinrebate-vip-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: coinrebate-vip

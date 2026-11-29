@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 0
-  name: Eu Open Data Portal Agentic Access
+  name: EU Open Data Portal Agentic Access
   operation_count: 172
   slug: eu-open-data-portal-agentic-access
   summary_line: 172 operations · 72 acting
@@ -213,6 +217,10 @@ apis:
   slug: eu-open-data-portal-vocabularies-api
 artifact_total: 46
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://data.europa.eu/data/datasets/register-kulturne-dediscine?locale=en
 - group: other
   href: https://artifacts.apis.io/eu-open-data-portal/capabilities/eu-open-data-portal-capability-edges.yml
   title: ''
@@ -390,12 +398,27 @@ common:
   title: ''
   type: Rules
   url: rules/eu-open-data-portal-jsonschema-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/eu-open-data-portal/terms/eu-open-data-portal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eu-open-data-portal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eu-open-data-portal/privacy/eu-open-data-portal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eu-open-data-portal-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/eu-open-data-portal/data-license/eu-open-data-portal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eu-open-data-portal-data-license.yml
 created: '2026-04-28'
 description: 'data.europa.eu is the official portal for European open data, operated by the Publications Office of the European Union. It federates roughly 1.9 million dataset records from EU institutions, the national open data portals of the member states and international organisations, and republishes them as DCAT-AP metadata. Six machine-readable APIs sit on top of that corpus: a hub-search metadata search service, a hub-repo DCAT-AP registry for publishers, a Virtuoso SPARQL endpoint, and the Metadata Quality Assurance metrics cache, metrics reporter and SHACL validation services. Read access is public and unauthenticated; publishing into a catalogue requires an EU Login account or a service account issued by the portal team.'
 finops:
 - has_sources: true
   method: derived
-  name: Eu Open Data Portal Finops
+  name: EU Open Data Portal Finops
   primary_unit: ''
   service_category: ''
   slug: eu-open-data-portal-finops
@@ -415,21 +438,21 @@ modified: '2026-09-07'
 name: EU Open Data Portal
 nav: Providers
 network: true
-overview: 'EU Open Data Portal publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Statistics API, Action API, Actions API, and 30 more. Tagged areas include Government, Open Data, SPARQL, EU, and Regulatory.
+overview: 'EU Open Data Portal publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Statistics API, Action API, Actions API, and 30 more. Tagged areas include Government, Open Data, SPARQL, EU, and Regulatory.
 
 
   The EU Open Data Portal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EU Open Data Portal''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 31 more developer resources.'
+  EU Open Data Portal''s developer surface includes signup flow, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
-- name: Eu Open Data Portal Plans Pricing
+- name: EU Open Data Portal Plans Pricing
   plan_count: 0
   slug: eu-open-data-portal-plans-pricing
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Eu Open Data Portal Rate Limits
+  name: EU Open Data Portal Rate Limits
   slug: eu-open-data-portal-rate-limits
 rules:
 - authorship: generated
@@ -444,29 +467,46 @@ rules:
     warn: 4
   slug: eu-open-data-portal-jsonschema-spectral-rules
 score:
-  band: developing
-  composite: 50.8
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 50.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.4
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 59.3
     catalog_earned_first_party: 5.0
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 38.3
     contract_governance: 43.2
-    contract_quality: 58.8
+    contract_quality: 64.1
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 50.3
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -482,9 +522,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -492,11 +532,11 @@ score:
 screenshot: https://apis.io/screenshots/eu-open-data-portal/eu-open-data-portal-2026-06-20T180843.png
 security:
 - kind: authentication
-  name: Eu Open Data Portal Authentication
+  name: EU Open Data Portal Authentication
   slug: eu-open-data-portal-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Eu Open Data Portal Domain Security
+  name: EU Open Data Portal Domain Security
   slug: eu-open-data-portal-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 4

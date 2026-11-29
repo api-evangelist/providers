@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The CAOC publishes its charter, membership roster, meeting summaries, working group output, and federal acquisition guidance through Acquisition.gov. The Council does not expose a dedicated developer '
@@ -119,6 +123,11 @@ common:
   title: ''
   type: Blog
   url: https://www.acquisition.gov/rss.xml
+- group: other
+  href: https://artifacts.apis.io/chief-acquisition-officers-council/privacy/chief-acquisition-officers-council-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chief-acquisition-officers-council-privacy-policy.yml
 coverage:
   checked: '2026-09-05'
   detail: The Council is a statutory interagency forum, not a software publisher — it ships no product, operates no host of its own, and publishes through GSA's Acquisition.GOV, where its own CAOC pages now answer HTTP 403 to anonymous fetches and are absent from the site sitemap while every contract-discovery path on the host returns 404.
@@ -160,7 +169,7 @@ network: true
 overview: 'Chief Acquisition Officers Council is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Acquisition, CAOC, FAR, Federal Government, and GSA.
 
 
-  Chief Acquisition Officers Council''s developer surface includes engineering blog and 14 more developer resources.'
+  Chief Acquisition Officers Council''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
 - name: Chief Acquisition Officers Council Plans Pricing
   plan_count: 0
@@ -172,9 +181,20 @@ rate_limits:
   slug: chief-acquisition-officers-council-rate-limits
 score:
   band: minimal
-  composite: 10.4
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.3
+      score: 3.9
+      weight: 0.15
+    base: 11.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.96
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -182,7 +202,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
@@ -193,15 +213,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.4
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

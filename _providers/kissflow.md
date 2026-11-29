@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 1.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Kissflow low-code platform
@@ -164,6 +168,36 @@ common:
   title: ''
   type: Website
   url: https://kissflow.com
+- group: commercial
+  href: https://artifacts.apis.io/kissflow/terms/kissflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kissflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kissflow/privacy/kissflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kissflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kissflow/compliance/kissflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kissflow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kissflow/eligibility/kissflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kissflow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kissflow/ai-preferences/kissflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kissflow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kissflow/data-license/kissflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kissflow-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -185,30 +219,41 @@ modified: '2026-10-13'
 name: Kissflow
 nav: Providers
 network: true
-overview: 'Kissflow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Low-Code, Workflow Automation, enterprise-apps, Integration, and Digital Transformation.
+overview: 'Kissflow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Low-Code, Workflow Automation, Enterprise Apps, Integration, and Digital Transformation.
 
 
-  Kissflow''s developer surface includes changelog, support, pricing, getting-started guide, engineering blog, documentation, and 21 more developer resources.'
-random_paper: 18
+  Kissflow''s developer surface includes changelog, support, pricing, getting-started guide, engineering blog, documentation, and 27 more developer resources.'
+random_paper: 24
 score:
-  band: emerging
-  composite: 23.6
+  band: thin
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 35.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.41
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 65.2
-    operational_transparency: 19.7
-  previous_composite: 35.3
+    developer_ergonomics: 35.7
+    discoverability: 76.8
+    operational_transparency: 35.7
+  previous_composite: 37.4
   provenance:
     conformance: first-party
     mcp: unknown
@@ -225,10 +270,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -251,7 +296,7 @@ slug: kissflow
 tags:
 - Low-Code
 - Workflow Automation
-- enterprise-apps
+- Enterprise Apps
 - Integration
 - Digital Transformation
 - Company

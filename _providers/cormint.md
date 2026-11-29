@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -89,6 +93,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cormint-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cormint/terms/cormint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cormint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cormint/privacy/cormint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cormint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cormint/eligibility/cormint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cormint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cormint/ai-preferences/cormint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cormint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cormint/data-license/cormint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cormint-data-license.yml
 coverage:
   checked: '2026-08-11'
   detail: Cormint is a vertically integrated power and data-center infrastructure owner-operator — 130 MW energized at Fort Blocks in West Texas, a 58 MW second site under construction — whose entire public web presence is six static marketing pages listed in its own sitemap, with no developer section, no API, and no machine-readable artifact anywhere; the only non-marketing host, dashboard.cormint.com, redirects to a Google Workspace sign-in restricted to the cormint.com domain.
@@ -119,21 +148,32 @@ network: true
 overview: 'Cormint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Center, Power Infrastructure, Energy, and Bitcoin Mining.
 
 
-  Cormint''s developer surface includes engineering blog and 10 more developer resources.'
+  Cormint''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
 - name: Cormint Plans Pricing
   plan_count: 0
   slug: cormint-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Cormint Rate Limits
   slug: cormint-rate-limits
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 12.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.31
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,12 +181,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -154,15 +194,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.6
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

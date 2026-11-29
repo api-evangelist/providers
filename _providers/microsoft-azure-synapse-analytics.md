@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -24,64 +25,43 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 6
-  name: Microsoft Azure Synapse Analytics Agentic Access
+  name: Azure Synapse Analytics Agentic Access
   operation_count: 160
   slug: microsoft-azure-synapse-analytics-agentic-access
   summary_line: 160 operations · 93 acting · 6 human-in-the-loop
-api_count: 30
+api_count: 45
 apis:
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The AzureADOnlyAuthentications API from Azure Synapse Analytics — 2 operation(s) for azureadonlyauthentications.
-  name: Azure Synapse Analytics AzureADOnlyAuthentications API
-  slug: microsoft-azure-synapse-analytics-azureadonlyauthentications-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The BigDataPools API from Azure Synapse Analytics — 2 operation(s) for bigdatapools.
   name: Azure Synapse Analytics BigDataPools API
   slug: microsoft-azure-synapse-analytics-bigdatapools-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Credential API from Azure Synapse Analytics — 3 operation(s) for credential.
-  name: Azure Synapse Analytics Credential API
-  slug: microsoft-azure-synapse-analytics-credential-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The DataFlow API from Azure Synapse Analytics — 3 operation(s) for dataflow.
-  name: Azure Synapse Analytics DataFlow API
-  slug: microsoft-azure-synapse-analytics-dataflow-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The DataFlowDebugSession API from Azure Synapse Analytics — 5 operation(s) for dataflowdebugsession.
-  name: Azure Synapse Analytics DataFlowDebugSession API
-  slug: microsoft-azure-synapse-analytics-dataflowdebugsession-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Dataset API from Azure Synapse Analytics — 3 operation(s) for dataset.
-  name: Azure Synapse Analytics Dataset API
-  slug: microsoft-azure-synapse-analytics-dataset-api
-- baseURL: https://management.azure.com
+- baseURL: https://{workspaceName}.dev.azuresynapse.net
   baseurl_source: declared
   description: The IntegrationRuntimes API from Azure Synapse Analytics — 2 operation(s) for integrationruntimes.
   name: Azure Synapse Analytics IntegrationRuntimes API
@@ -98,109 +78,9 @@ apis:
   slug: microsoft-azure-synapse-analytics-keys-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The KqlScripts API from Azure Synapse Analytics — 3 operation(s) for kqlscripts.
-  name: Azure Synapse Analytics KqlScripts API
-  slug: microsoft-azure-synapse-analytics-kqlscripts-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The KustoPools API from Azure Synapse Analytics — 2 operation(s) for kustopools.
-  name: Azure Synapse Analytics KustoPools API
-  slug: microsoft-azure-synapse-analytics-kustopools-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Library API from Azure Synapse Analytics — 3 operation(s) for library.
-  name: Azure Synapse Analytics Library API
-  slug: microsoft-azure-synapse-analytics-library-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The LinkConnection API from Azure Synapse Analytics — 6 operation(s) for linkconnection.
-  name: Azure Synapse Analytics LinkConnection API
-  slug: microsoft-azure-synapse-analytics-linkconnection-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The LinkedService API from Azure Synapse Analytics — 3 operation(s) for linkedservice.
-  name: Azure Synapse Analytics LinkedService API
-  slug: microsoft-azure-synapse-analytics-linkedservice-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ManagedPrivateEndpoints API from Azure Synapse Analytics — 2 operation(s) for managedprivateendpoints.
-  name: Azure Synapse Analytics ManagedPrivateEndpoints API
-  slug: microsoft-azure-synapse-analytics-managedprivateendpoints-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Monitoring API from Azure Synapse Analytics — 2 operation(s) for monitoring.
-  name: Azure Synapse Analytics Monitoring API
-  slug: microsoft-azure-synapse-analytics-monitoring-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Notebook API from Azure Synapse Analytics — 4 operation(s) for notebook.
-  name: Azure Synapse Analytics Notebook API
-  slug: microsoft-azure-synapse-analytics-notebook-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Pipeline API from Azure Synapse Analytics — 4 operation(s) for pipeline.
-  name: Azure Synapse Analytics Pipeline API
-  slug: microsoft-azure-synapse-analytics-pipeline-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
   description: The PrivateLinkHubs API from Azure Synapse Analytics — 3 operation(s) for privatelinkhubs.
   name: Azure Synapse Analytics PrivateLinkHubs API
   slug: microsoft-azure-synapse-analytics-privatelinkhubs-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SparkBatch API from Azure Synapse Analytics — 2 operation(s) for sparkbatch.
-  name: Azure Synapse Analytics SparkBatch API
-  slug: microsoft-azure-synapse-analytics-sparkbatch-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SparkConfiguration API from Azure Synapse Analytics — 3 operation(s) for sparkconfiguration.
-  name: Azure Synapse Analytics SparkConfiguration API
-  slug: microsoft-azure-synapse-analytics-sparkconfiguration-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SparkJobDefinition API from Azure Synapse Analytics — 5 operation(s) for sparkjobdefinition.
-  name: Azure Synapse Analytics SparkJobDefinition API
-  slug: microsoft-azure-synapse-analytics-sparkjobdefinition-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SparkSession API from Azure Synapse Analytics — 4 operation(s) for sparksession.
-  name: Azure Synapse Analytics SparkSession API
-  slug: microsoft-azure-synapse-analytics-sparksession-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SqlPoolRestorePoints API from Azure Synapse Analytics — 1 operation(s) for sqlpoolrestorepoints.
-  name: Azure Synapse Analytics SqlPoolRestorePoints API
-  slug: microsoft-azure-synapse-analytics-sqlpoolrestorepoints-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SqlPoolTransparentDataEncryption API from Azure Synapse Analytics — 1 operation(s) for sqlpooltransparentdataencryption.
-  name: Azure Synapse Analytics SqlPoolTransparentDataEncryption API
-  slug: microsoft-azure-synapse-analytics-sqlpooltransparentdataencryption-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SqlScript API from Azure Synapse Analytics — 3 operation(s) for sqlscript.
-  name: Azure Synapse Analytics SqlScript API
-  slug: microsoft-azure-synapse-analytics-sqlscript-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SynapseLink API from Azure Synapse Analytics — 1 operation(s) for synapselink.
-  name: Azure Synapse Analytics SynapseLink API
-  slug: microsoft-azure-synapse-analytics-synapselink-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Trigger API from Azure Synapse Analytics — 7 operation(s) for trigger.
-  name: Azure Synapse Analytics Trigger API
-  slug: microsoft-azure-synapse-analytics-trigger-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The WorkspaceAadAdmins API from Azure Synapse Analytics — 1 operation(s) for workspaceaadadmins.
-  name: Azure Synapse Analytics WorkspaceAadAdmins API
-  slug: microsoft-azure-synapse-analytics-workspaceaadadmins-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The WorkspaceManagedIdentity API from Azure Synapse Analytics — 1 operation(s) for workspacemanagedidentity.
-  name: Azure Synapse Analytics WorkspaceManagedIdentity API
-  slug: microsoft-azure-synapse-analytics-workspacemanagedidentity-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Workspaces API from Azure Synapse Analytics — 3 operation(s) for workspaces.
@@ -208,24 +88,369 @@ apis:
   slug: microsoft-azure-synapse-analytics-workspaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Git Integration API from Azure Synapse Analytics — 1 operation(s) for git integration.
-  name: Azure Synapse Analytics Git Integration API
-  slug: microsoft-azure-synapse-analytics-git-integration-api
+  description: The Databases API from Azure Synapse Analytics — 13 operation(s) for databases.
+  name: Azure Synapse Analytics Databases API
+  slug: microsoft-azure-synapse-analytics-databases-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoint Connections API from Azure Synapse Analytics — 2 operation(s) for private endpoint connections.
+  description: The DatabaseVulnerabilityAssesmentRuleBaselines API from Azure Synapse Analytics — 1 operation(s) for databasevulnerabilityassesmentrulebaselines.
+  name: Azure Synapse Analytics Database Vulnerability Assesment Rule Baselines API
+  slug: microsoft-azure-synapse-analytics-databasevulnerabilityassesmentrulebaselines-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The IntegrationRuntime API from Azure Synapse Analytics — 17 operation(s) for integrationruntime.
+  name: Azure Synapse Analytics Integration Runtime API
+  slug: microsoft-azure-synapse-analytics-integrationruntime-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Libraries API from Azure Synapse Analytics — 2 operation(s) for libraries.
+  name: Azure Synapse Analytics Libraries API
+  slug: microsoft-azure-synapse-analytics-libraries-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Synapse Analytics — 5 operation(s) for operations.
+  name: Azure Synapse Analytics Operations API
+  slug: microsoft-azure-synapse-analytics-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PrivateLinkHubPrivateLinkResources API from Azure Synapse Analytics — 2 operation(s) for privatelinkhubprivatelinkresources.
+  name: Azure Synapse Analytics Private Link Hub Private Link Resources API
+  slug: microsoft-azure-synapse-analytics-privatelinkhubprivatelinkresources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PrivateLinkResources API from Azure Synapse Analytics — 2 operation(s) for privatelinkresources.
+  name: Azure Synapse Analytics Private Link Resources API
+  slug: microsoft-azure-synapse-analytics-privatelinkresources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The recoverableSqlPools API from Azure Synapse Analytics — 2 operation(s) for recoverablesqlpools.
+  name: Azure Synapse Analytics Recoverable Sql Pools API
+  slug: microsoft-azure-synapse-analytics-recoverablesqlpools-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The RestorableDroppedSqlPools API from Azure Synapse Analytics — 2 operation(s) for restorabledroppedsqlpools.
+  name: Azure Synapse Analytics Restorable Dropped Sql Pools API
+  slug: microsoft-azure-synapse-analytics-restorabledroppedsqlpools-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SensitivityLabels API from Azure Synapse Analytics — 2 operation(s) for sensitivitylabels.
+  name: Azure Synapse Analytics Sensitivity Labels API
+  slug: microsoft-azure-synapse-analytics-sensitivitylabels-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, Backup API from Azure Synapse Analytics — 1 operation(s) for sqlpools, backup.
+  name: Azure Synapse Analytics SqlPools, Backup API
+  slug: microsoft-azure-synapse-analytics-sqlpools-backup-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, BlobAuditing API from Azure Synapse Analytics — 4 operation(s) for sqlpools, blobauditing.
+  name: Azure Synapse Analytics SqlPools, BlobAuditing API
+  slug: microsoft-azure-synapse-analytics-sqlpools-blobauditing-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, ConnectionPolicies API from Azure Synapse Analytics — 1 operation(s) for sqlpools, connectionpolicies.
+  name: Azure Synapse Analytics SqlPools, ConnectionPolicies API
+  slug: microsoft-azure-synapse-analytics-sqlpools-connectionpolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, DatabaseVulnerabilityAssesmentRuleBaselines API from Azure Synapse Analytics — 1 operation(s) for sqlpools, databasevulnerabilityassesmentrulebaselines.
+  name: Azure Synapse Analytics SqlPools, DatabaseVulnerabilityAssesmentRuleBaselines API
+  slug: microsoft-azure-synapse-analytics-sqlpools-databasevulnerabilityassesmentrulebaselines-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, DataMaskingPolicies API from Azure Synapse Analytics — 1 operation(s) for sqlpools, datamaskingpolicies.
+  name: Azure Synapse Analytics SqlPools, DataMaskingPolicies API
+  slug: microsoft-azure-synapse-analytics-sqlpools-datamaskingpolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, DataMaskingRules API from Azure Synapse Analytics — 2 operation(s) for sqlpools, datamaskingrules.
+  name: Azure Synapse Analytics SqlPools, DataMaskingRules API
+  slug: microsoft-azure-synapse-analytics-sqlpools-datamaskingrules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, GeoBackupPolicies API from Azure Synapse Analytics — 2 operation(s) for sqlpools, geobackuppolicies.
+  name: Azure Synapse Analytics SqlPools, GeoBackupPolicies API
+  slug: microsoft-azure-synapse-analytics-sqlpools-geobackuppolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, MaintenanceWindowOptions API from Azure Synapse Analytics — 1 operation(s) for sqlpools, maintenancewindowoptions.
+  name: Azure Synapse Analytics SqlPools, MaintenanceWindowOptions API
+  slug: microsoft-azure-synapse-analytics-sqlpools-maintenancewindowoptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, MaintenanceWindows API from Azure Synapse Analytics — 1 operation(s) for sqlpools, maintenancewindows.
+  name: Azure Synapse Analytics SqlPools, MaintenanceWindows API
+  slug: microsoft-azure-synapse-analytics-sqlpools-maintenancewindows-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, Operations API from Azure Synapse Analytics — 1 operation(s) for sqlpools, operations.
+  name: Azure Synapse Analytics SqlPools, Operations API
+  slug: microsoft-azure-synapse-analytics-sqlpools-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, ReplicationLinks API from Azure Synapse Analytics — 2 operation(s) for sqlpools, replicationlinks.
+  name: Azure Synapse Analytics SqlPools, ReplicationLinks API
+  slug: microsoft-azure-synapse-analytics-sqlpools-replicationlinks-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, RestorePoints API from Azure Synapse Analytics — 2 operation(s) for sqlpools, restorepoints.
+  name: Azure Synapse Analytics SqlPools, RestorePoints API
+  slug: microsoft-azure-synapse-analytics-sqlpools-restorepoints-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, Schemas API from Azure Synapse Analytics — 3 operation(s) for sqlpools, schemas.
+  name: Azure Synapse Analytics SqlPools, Schemas API
+  slug: microsoft-azure-synapse-analytics-sqlpools-schemas-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SecurityAlertPolicies API from Azure Synapse Analytics — 2 operation(s) for sqlpools, securityalertpolicies.
+  name: Azure Synapse Analytics SqlPools, SecurityAlertPolicies API
+  slug: microsoft-azure-synapse-analytics-sqlpools-securityalertpolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SensitivityLabels API from Azure Synapse Analytics — 3 operation(s) for sqlpools, sensitivitylabels.
+  name: Azure Synapse Analytics SqlPools, SensitivityLabels API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sensitivitylabels-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SqlPoolColumns API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpoolcolumns.
+  name: Azure Synapse Analytics SqlPools, SqlPoolColumns API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolcolumns-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SqlPoolSchemas API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpoolschemas.
+  name: Azure Synapse Analytics SqlPools, SqlPoolSchemas API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolschemas-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SqlPoolTables API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpooltables.
+  name: Azure Synapse Analytics SqlPools, SqlPoolTables API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sqlpooltables-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SqlPoolUserActivities API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpooluseractivities.
+  name: Azure Synapse Analytics SqlPools, SqlPoolUserActivities API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sqlpooluseractivities-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, SqlPoolVulnerabilityAssesmentRuleBaselines API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpoolvulnerabilityassesmentrulebaselines.
+  name: Azure Synapse Analytics SqlPools, SqlPoolVulnerabilityAssesmentRuleBaselines API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolvulnerabilityassesmentrulebaselines-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools,SqlPoolVulnerabilityAssessmentScans API from Azure Synapse Analytics — 1 operation(s) for sqlpools,sqlpoolvulnerabilityassessmentscans.
+  name: Azure Synapse Analytics Sql Pools,Sql Pool Vulnerability Assessment Scans API
+  slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolvulnerabilityassessmentscans-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, Tables API from Azure Synapse Analytics — 2 operation(s) for sqlpools, tables.
+  name: Azure Synapse Analytics SqlPools, Tables API
+  slug: microsoft-azure-synapse-analytics-sqlpools-tables-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, TransparentDataEncryption API from Azure Synapse Analytics — 2 operation(s) for sqlpools, transparentdataencryption.
+  name: Azure Synapse Analytics SqlPools, TransparentDataEncryption API
+  slug: microsoft-azure-synapse-analytics-sqlpools-transparentdataencryption-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, Usages API from Azure Synapse Analytics — 1 operation(s) for sqlpools, usages.
+  name: Azure Synapse Analytics SqlPools, Usages API
+  slug: microsoft-azure-synapse-analytics-sqlpools-usages-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, VulnerabilityAssessments API from Azure Synapse Analytics — 1 operation(s) for sqlpools, vulnerabilityassessments.
+  name: Azure Synapse Analytics SqlPools, VulnerabilityAssessments API
+  slug: microsoft-azure-synapse-analytics-sqlpools-vulnerabilityassessments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, VulnerabilityAssessmentScansExecute API from Azure Synapse Analytics — 1 operation(s) for sqlpools, vulnerabilityassessmentscansexecute.
+  name: Azure Synapse Analytics SqlPools, VulnerabilityAssessmentScansExecute API
+  slug: microsoft-azure-synapse-analytics-sqlpools-vulnerabilityassessmentscansexecute-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, VulnerabilityAssessmentScansExport API from Azure Synapse Analytics — 1 operation(s) for sqlpools, vulnerabilityassessmentscansexport.
+  name: Azure Synapse Analytics SqlPools, VulnerabilityAssessmentScansExport API
+  slug: microsoft-azure-synapse-analytics-sqlpools-vulnerabilityassessmentscansexport-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, WorkloadClassifiers API from Azure Synapse Analytics — 2 operation(s) for sqlpools, workloadclassifiers.
+  name: Azure Synapse Analytics SqlPools, WorkloadClassifiers API
+  slug: microsoft-azure-synapse-analytics-sqlpools-workloadclassifiers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlPools, WorkloadGroups API from Azure Synapse Analytics — 2 operation(s) for sqlpools, workloadgroups.
+  name: Azure Synapse Analytics SqlPools, WorkloadGroups API
+  slug: microsoft-azure-synapse-analytics-sqlpools-workloadgroups-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Azure Synapse Analytics — 1 operation(s) for subscriptions.
+  name: Azure Synapse Analytics Subscriptions API
+  slug: microsoft-azure-synapse-analytics-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceAzureADOnlyAuthentications API from Azure Synapse Analytics — 2 operation(s) for workspaceazureadonlyauthentications.
+  name: Azure Synapse Analytics Workspace Azure AD Only Authentications API
+  slug: microsoft-azure-synapse-analytics-workspaceazureadonlyauthentications-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver.
+  name: Azure Synapse Analytics Workspace Managed Sql Server API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer, BlobAuditing API from Azure Synapse Analytics — 4 operation(s) for workspacemanagedsqlserver, blobauditing.
+  name: Azure Synapse Analytics WorkspaceManagedSqlServer, BlobAuditing API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-blobauditing-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer, DedicatedSQLminimalTlsSettings API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver, dedicatedsqlminimaltlssettings.
+  name: Azure Synapse Analytics WorkspaceManagedSqlServer, DedicatedSQLminimalTlsSettings API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-dedicatedsqlminimaltlssettings-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer, SecurityAlertPolicies API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver, securityalertpolicies.
+  name: Azure Synapse Analytics WorkspaceManagedSqlServer, SecurityAlertPolicies API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-securityalertpolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer, ServerEncryptionProtector API from Azure Synapse Analytics — 3 operation(s) for workspacemanagedsqlserver, serverencryptionprotector.
+  name: Azure Synapse Analytics WorkspaceManagedSqlServer, ServerEncryptionProtector API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-serverencryptionprotector-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer, ServerVulnerabilityAssessments API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver, servervulnerabilityassessments.
+  name: Azure Synapse Analytics WorkspaceManagedSqlServer, ServerVulnerabilityAssessments API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-servervulnerabilityassessments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The WorkspaceManagedSqlServer, sqlUsages API from Azure Synapse Analytics — 1 operation(s) for workspacemanagedsqlserver, sqlusages.
+  name: Azure Synapse Analytics WorkspaceManagedSqlServer, sqlUsages API
+  slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-sqlusages-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Azure Synapse Analytics — 4 operation(s) for private endpoint connections.
   name: Azure Synapse Analytics Private Endpoint Connections API
   slug: microsoft-azure-synapse-analytics-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Role Assignments API from Azure Synapse Analytics — 2 operation(s) for role assignments.
-  name: Azure Synapse Analytics Role Assignments API
-  slug: microsoft-azure-synapse-analytics-role-assignments-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SQL Pools API from Azure Synapse Analytics — 4 operation(s) for sql pools.
   name: Azure Synapse Analytics SQL Pools API
   slug: microsoft-azure-synapse-analytics-sql-pools-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The AzureADOnlyAuthentications API from Azure Synapse Analytics, for azureadonlyauthentications.
+  name: Azure Synapse Analytics Azure AD Only Authentications API
+  slug: microsoft-azure-synapse-analytics-azureadonlyauthentications-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Credential API from Azure Synapse Analytics, for credential.
+  name: Azure Synapse Analytics Credential API
+  slug: microsoft-azure-synapse-analytics-credential-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DataFlow API from Azure Synapse Analytics, for dataflow.
+  name: Azure Synapse Analytics Data Flow API
+  slug: microsoft-azure-synapse-analytics-dataflow-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DataFlowDebugSession API from Azure Synapse Analytics, for dataflowdebugsession.
+  name: Azure Synapse Analytics Data Flow Debug Session API
+  slug: microsoft-azure-synapse-analytics-dataflowdebugsession-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Dataset API from Azure Synapse Analytics, for dataset.
+  name: Azure Synapse Analytics Dataset API
+  slug: microsoft-azure-synapse-analytics-dataset-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Git Integration API from Azure Synapse Analytics, for git integration.
+  name: Azure Synapse Analytics Git Integration API
+  slug: microsoft-azure-synapse-analytics-git-integration-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The KqlScripts API from Azure Synapse Analytics, for kqlscripts.
+  name: Azure Synapse Analytics Kql Scripts API
+  slug: microsoft-azure-synapse-analytics-kqlscripts-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The KustoPools API from Azure Synapse Analytics, for kustopools.
+  name: Azure Synapse Analytics Kusto Pools API
+  slug: microsoft-azure-synapse-analytics-kustopools-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Library API from Azure Synapse Analytics, for library.
+  name: Azure Synapse Analytics Library API
+  slug: microsoft-azure-synapse-analytics-library-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LinkConnection API from Azure Synapse Analytics, for linkconnection.
+  name: Azure Synapse Analytics Link Connection API
+  slug: microsoft-azure-synapse-analytics-linkconnection-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LinkedService API from Azure Synapse Analytics, for linkedservice.
+  name: Azure Synapse Analytics Linked Service API
+  slug: microsoft-azure-synapse-analytics-linkedservice-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ManagedPrivateEndpoints API from Azure Synapse Analytics, for managedprivateendpoints.
+  name: Azure Synapse Analytics Managed Private Endpoints API
+  slug: microsoft-azure-synapse-analytics-managedprivateendpoints-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Monitoring API from Azure Synapse Analytics, for monitoring.
+  name: Azure Synapse Analytics Monitoring API
+  slug: microsoft-azure-synapse-analytics-monitoring-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Notebook API from Azure Synapse Analytics, for notebook.
+  name: Azure Synapse Analytics Notebook API
+  slug: microsoft-azure-synapse-analytics-notebook-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Pipeline API from Azure Synapse Analytics, for pipeline.
+  name: Azure Synapse Analytics Pipeline API
+  slug: microsoft-azure-synapse-analytics-pipeline-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Role Assignments API from Azure Synapse Analytics, for role assignments.
+  name: Azure Synapse Analytics Role Assignments API
+  slug: microsoft-azure-synapse-analytics-role-assignments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SparkBatch API from Azure Synapse Analytics, for sparkbatch.
+  name: Azure Synapse Analytics Spark Batch API
+  slug: microsoft-azure-synapse-analytics-sparkbatch-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SparkConfiguration API from Azure Synapse Analytics, for sparkconfiguration.
+  name: Azure Synapse Analytics Spark Configuration API
+  slug: microsoft-azure-synapse-analytics-sparkconfiguration-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SparkJobDefinition API from Azure Synapse Analytics, for sparkjobdefinition.
+  name: Azure Synapse Analytics Spark Job Definition API
+  slug: microsoft-azure-synapse-analytics-sparkjobdefinition-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SparkSession API from Azure Synapse Analytics, for sparksession.
+  name: Azure Synapse Analytics Spark Session API
+  slug: microsoft-azure-synapse-analytics-sparksession-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SqlScript API from Azure Synapse Analytics, for sqlscript.
+  name: Azure Synapse Analytics Sql Script API
+  slug: microsoft-azure-synapse-analytics-sqlscript-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SynapseLink API from Azure Synapse Analytics, for synapselink.
+  name: Azure Synapse Analytics Synapse Link API
+  slug: microsoft-azure-synapse-analytics-synapselink-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Trigger API from Azure Synapse Analytics, for trigger.
+  name: Azure Synapse Analytics Trigger API
+  slug: microsoft-azure-synapse-analytics-trigger-api
 arazzos:
 - description: Stand up a linked service, a dataset, a pipeline, and trigger a run.
   name: Azure Synapse Analytics Build Data Integration Pipeline
@@ -263,7 +488,7 @@ arazzos:
 - description: Subscribe an event trigger to its events and poll until the status settles.
   name: Azure Synapse Analytics Subscribe Trigger to Events
   slug: microsoft-azure-synapse-analytics-subscribe-trigger-to-events-workflow
-artifact_total: 287
+artifact_total: 424
 collections:
 - collection_type: postman
   name: Azure Synapse Analytics - Access Control API
@@ -551,6 +776,95 @@ collections:
   name: Azure Synapse Analytics - Access Control AzureADOnlyAuthentications Workspaces API
   slug: open-microsoft-azure-synapse-analytics-workspaces-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/well-known/microsoft-azure-synapse-analytics-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-synapse-analytics-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/well-known/microsoft-azure-synapse-analytics-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-azure-synapse-analytics-well-known.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/rules/microsoft-azure-synapse-analytics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-synapse-analytics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/rules/microsoft-azure-synapse-analytics-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-synapse-analytics-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/json-ld/microsoft-azure-synapse-analytics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-azure-synapse-analytics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/vocabulary/microsoft-azure-synapse-analytics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-azure-synapse-analytics-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/data-model/microsoft-azure-synapse-analytics-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-azure-synapse-analytics-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/cli/microsoft-azure-synapse-analytics-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-synapse-analytics-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/conventions/microsoft-azure-synapse-analytics-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-azure-synapse-analytics-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/lifecycle/microsoft-azure-synapse-analytics-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-synapse-analytics-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/errors/microsoft-azure-synapse-analytics-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-azure-synapse-analytics-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/conformance/microsoft-azure-synapse-analytics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-azure-synapse-analytics-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/llms/microsoft-azure-synapse-analytics-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-azure-synapse-analytics-llms.txt
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/hosts/microsoft-azure-synapse-analytics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-azure-synapse-analytics-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/integrations/microsoft-azure-synapse-analytics-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/microsoft-azure-synapse-analytics-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/vendors/microsoft-azure-synapse-analytics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-azure-synapse-analytics-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/packages/microsoft-azure-synapse-analytics-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-azure-synapse-analytics-packages.yml
 - group: operate
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/rate-limits/microsoft-azure-synapse-analytics-rate-limits.yml
   title: ''
@@ -667,10 +981,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/synapse-analytics/get-started
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-security-overview
 - group: operate
   title: ''
   type: ChangeLog
@@ -691,10 +1001,6 @@ common:
   title: ''
   type: Best Practices
   url: https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-best-practices
-- group: auth
-  title: ''
-  type: Security
-  url: https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-security-overview
 - group: operate
   title: ''
   type: Support
@@ -755,16 +1061,12 @@ common:
   title: ''
   type: Blog
   url: https://techcommunity.microsoft.com/t5/azure-synapse-analytics-blog/bg-p/AzureSynapseAnalyticsBlog
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/Azure/azure-synapse-analytics
 created: '2024-01-01'
 description: Azure Synapse Analytics is an enterprise analytics service that accelerates time to insight across data warehouses and big data systems. It brings together the best of SQL technologies used in enterprise data warehousing, Spark technologies for big data, and Pipelines for data integration and ETL/ELT.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Synapse Analytics Finops
+  name: Azure Synapse Analytics Finops
   primary_unit: 5,000 synapse commit units (scus) over 12 months
   service_category: ''
   slug: microsoft-azure-synapse-analytics-finops
@@ -819,6 +1121,15 @@ json_schemas:
 - name: AutoScaleProperties
   property_count: 3
   slug: microsoft-azure-synapse-analytics-autoscaleproperties
+- name: AvailableRpOperation
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-available-rp-operation
+- name: AzureADOnlyAuthenticationListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-azure-adonly-authentication-list-result
+- name: AzureADOnlyAuthentication
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-azure-adonly-authentication
 - name: AzureADOnlyAuthentication
   property_count: 4
   slug: microsoft-azure-synapse-analytics-azureadonlyauthentication
@@ -837,6 +1148,15 @@ json_schemas:
 - name: BigDataPoolResourceProperties
   property_count: 16
   slug: microsoft-azure-synapse-analytics-bigdatapoolresourceproperties
+- name: Check name availability request
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-check-name-availability-request
+- name: Check name availability response
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-check-name-availability-response
+- name: CreateSqlPoolRestorePointDefinition
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-create-sql-pool-restore-point-definition
 - name: CreateDataFlowDebugSessionRequest
   property_count: 4
   slug: microsoft-azure-synapse-analytics-createdataflowdebugsessionrequest
@@ -858,6 +1178,21 @@ json_schemas:
 - name: CredentialResource
   property_count: 5
   slug: microsoft-azure-synapse-analytics-credentialresource
+- name: DataMaskingPolicy
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-data-masking-policy
+- name: DataMaskingRuleListResult
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-data-masking-rule-list-result
+- name: DataMaskingRule
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-data-masking-rule
+- name: DataWarehouseUserActivities
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-data-warehouse-user-activities
+- name: DatabaseEntity
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-database-entity
 - name: DataFlow
   property_count: 5
   slug: microsoft-azure-synapse-analytics-dataflow
@@ -888,21 +1223,63 @@ json_schemas:
 - name: DatasetResource
   property_count: 5
   slug: microsoft-azure-synapse-analytics-datasetresource
+- name: DDLBatch
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-ddlbatch
+- name: DedicatedSQLminimalTlsSettingsListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-dedicated-sqlminimal-tls-settings-list-result
+- name: DedicatedSQLminimalTlsSettings
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-dedicated-sqlminimal-tls-settings
 - name: DeleteDataFlowDebugSessionRequest
   property_count: 1
   slug: microsoft-azure-synapse-analytics-deletedataflowdebugsessionrequest
 - name: DynamicExecutorAllocation
   property_count: 3
   slug: microsoft-azure-synapse-analytics-dynamicexecutorallocation
+- name: EncryptionProtectorListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-encryption-protector-list-result
+- name: EncryptionProtector
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-encryption-protector
 - name: ErrorResponse
   property_count: 1
   slug: microsoft-azure-synapse-analytics-errorresponse
+- name: ExtendedServerBlobAuditingPolicyListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-extended-server-blob-auditing-policy-list-result
+- name: ExtendedServerBlobAuditingPolicy
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-extended-server-blob-auditing-policy
+- name: ExtendedSqlPoolBlobAuditingPolicyListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-extended-sql-pool-blob-auditing-policy-list-result
+- name: ExtendedSqlPoolBlobAuditingPolicy
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-extended-sql-pool-blob-auditing-policy
+- name: GeoBackupPolicyListResult
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-geo-backup-policy-list-result
+- name: GeoBackupPolicy
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-geo-backup-policy
 - name: GitHubAccessTokenRequest
   property_count: 3
   slug: microsoft-azure-synapse-analytics-githubaccesstokenrequest
 - name: GitHubAccessTokenResponse
   property_count: 1
   slug: microsoft-azure-synapse-analytics-githubaccesstokenresponse
+- name: IntegrationRuntimeConnectionInfo
+  property_count: 6
+  slug: microsoft-azure-synapse-analytics-integration-runtime-connection-info
+- name: IntegrationRuntimeListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-integration-runtime-list-response
+- name: IntegrationRuntimeMonitoringData
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-integration-runtime-monitoring-data
 - name: IntegrationRuntime
   property_count: 2
   slug: microsoft-azure-synapse-analytics-integrationruntime
@@ -942,6 +1319,12 @@ json_schemas:
 - name: KustoPoolUpdate
   property_count: 3
   slug: microsoft-azure-synapse-analytics-kustopoolupdate
+- name: LibraryListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-library-list-response
+- name: LibraryResource
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-library-resource
 - name: LibraryInfo
   property_count: 4
   slug: microsoft-azure-synapse-analytics-libraryinfo
@@ -975,6 +1358,18 @@ json_schemas:
 - name: LinkTableListResponse
   property_count: 1
   slug: microsoft-azure-synapse-analytics-linktablelistresponse
+- name: ListSqlPoolSecurityAlertPolicies
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-list-sql-pool-security-alert-policies
+- name: MaintenanceWindowOptions
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-maintenance-window-options
+- name: MaintenanceWindows
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-maintenance-windows
+- name: Managed Identity Sql Control Settings
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-managed-identity-sql-control-settings-model
 - name: ManagedIdentity
   property_count: 3
   slug: microsoft-azure-synapse-analytics-managedidentity
@@ -987,6 +1382,9 @@ json_schemas:
 - name: ManagedPrivateEndpointListResponse
   property_count: 2
   slug: microsoft-azure-synapse-analytics-managedprivateendpointlistresponse
+- name: MDEntity
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-mdentity
 - name: Notebook
   property_count: 8
   slug: microsoft-azure-synapse-analytics-notebook
@@ -999,6 +1397,9 @@ json_schemas:
 - name: NotebookResource
   property_count: 5
   slug: microsoft-azure-synapse-analytics-notebookresource
+- name: OperationResource
+  property_count: 8
+  slug: microsoft-azure-synapse-analytics-operation-resource
 - name: ParameterSpecification
   property_count: 2
   slug: microsoft-azure-synapse-analytics-parameterspecification
@@ -1011,6 +1412,24 @@ json_schemas:
 - name: PipelineResource
   property_count: 5
   slug: microsoft-azure-synapse-analytics-pipelineresource
+- name: PrivateEndpointConnectionForPrivateLinkHub_ResourceCollectionResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-private-endpoint-connection-for-private-link-hub-resource-collection-response
+- name: PrivateEndpointConnectionForPrivateLinkHub
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-private-endpoint-connection-for-private-link-hub
+- name: PrivateEndpointConnectionList
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-private-endpoint-connection-list
+- name: PrivateEndpointConnection
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-private-endpoint-connection
+- name: PrivateLinkResourceListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-private-link-resource-list-result
+- name: PrivateLinkResource
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-private-link-resource
 - name: PrivateEndpointConnection
   property_count: 4
   slug: microsoft-azure-synapse-analytics-privateendpointconnection
@@ -1026,15 +1445,45 @@ json_schemas:
 - name: PrivateLinkHubPatchInfo
   property_count: 1
   slug: microsoft-azure-synapse-analytics-privatelinkhubpatchinfo
+- name: QueryArtifactsResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-query-artifacts-response
 - name: QueryDataFlowDebugSessionsResponse
   property_count: 2
   slug: microsoft-azure-synapse-analytics-querydataflowdebugsessionsresponse
+- name: RecommendedSensitivityLabelUpdateList
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-recommended-sensitivity-label-update-list
+- name: RecoverableSqlPoolListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-recoverable-sql-pool-list-result
+- name: RecoverableSqlPool
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-recoverable-sql-pool
 - name: ReplaceAllFirewallRulesOperationResponse
   property_count: 1
   slug: microsoft-azure-synapse-analytics-replaceallfirewallrulesoperationresponse
 - name: ReplaceAllIpFirewallRulesRequest
   property_count: 1
   slug: microsoft-azure-synapse-analytics-replaceallipfirewallrulesrequest
+- name: ReplicationLinkListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-replication-link-list-result
+- name: ReplicationLink
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-replication-link
+- name: RestorableDroppedSqlPoolListResult
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-restorable-dropped-sql-pool-list-result
+- name: RestorableDroppedSqlPool
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-restorable-dropped-sql-pool
+- name: RestorePointListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-restore-point-list-result
+- name: RestorePoint
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-restore-point
 - name: RestorePoint
   property_count: 5
   slug: microsoft-azure-synapse-analytics-restorepoint
@@ -1050,6 +1499,39 @@ json_schemas:
 - name: RoleAssignmentRequest
   property_count: 4
   slug: microsoft-azure-synapse-analytics-roleassignmentrequest
+- name: SelfHostedIntegrationRuntimeNode
+  property_count: 18
+  slug: microsoft-azure-synapse-analytics-self-hosted-integration-runtime-node
+- name: SensitivityLabelListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sensitivity-label-list-result
+- name: SensitivityLabel
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sensitivity-label
+- name: SensitivityLabelUpdateList
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sensitivity-label-update-list
+- name: ServerBlobAuditingPolicyListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-server-blob-auditing-policy-list-result
+- name: ServerBlobAuditingPolicy
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-server-blob-auditing-policy
+- name: ServerSecurityAlertPolicyListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-server-security-alert-policy-list-result
+- name: ServerSecurityAlertPolicy
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-server-security-alert-policy
+- name: ServerUsageListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-server-usage-list-result
+- name: ServerVulnerabilityAssessmentListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-server-vulnerability-assessment-list-result
+- name: ServerVulnerabilityAssessment
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-server-vulnerability-assessment
 - name: Sku
   property_count: 3
   slug: microsoft-azure-synapse-analytics-sku
@@ -1110,6 +1592,63 @@ json_schemas:
 - name: SparkStatementOptions
   property_count: 2
   slug: microsoft-azure-synapse-analytics-sparkstatementoptions
+- name: SqlPoolBlobAuditingPolicyListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-blob-auditing-policy-list-result
+- name: SqlPoolBlobAuditingPolicy
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-blob-auditing-policy
+- name: SqlPoolBlobAuditingPolicySqlPoolOperationListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-blob-auditing-policy-sql-pool-operation-list-result
+- name: SqlPoolColumnListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-column-list-result
+- name: SqlPoolColumn
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sql-pool-column
+- name: SqlPoolConnectionPolicy
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-sql-pool-connection-policy
+- name: SQL pool collection
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-info-list-result
+- name: SQL pool patch info
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-sql-pool-patch-info
+- name: SqlPoolSchemaListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-schema-list-result
+- name: SqlPoolSchema
+  property_count: 0
+  slug: microsoft-azure-synapse-analytics-sql-pool-schema
+- name: SQL pool
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-sql-pool
+- name: SqlPoolSecurityAlertPolicy
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sql-pool-security-alert-policy
+- name: SqlPoolTableListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-table-list-result
+- name: SqlPoolTable
+  property_count: 0
+  slug: microsoft-azure-synapse-analytics-sql-pool-table
+- name: SqlPoolUsageListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-usage-list-result
+- name: SqlPoolVulnerabilityAssessmentListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-pool-vulnerability-assessment-list-result
+- name: SqlPoolVulnerabilityAssessmentRuleBaseline
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sql-pool-vulnerability-assessment-rule-baseline
+- name: SqlPoolVulnerabilityAssessmentScansExport
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sql-pool-vulnerability-assessment-scans-export
+- name: SqlPoolVulnerabilityAssessment
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sql-pool-vulnerability-assessment
 - name: SqlPool
   property_count: 7
   slug: microsoft-azure-synapse-analytics-sqlpool
@@ -1137,12 +1676,27 @@ json_schemas:
 - name: SqlScriptResource
   property_count: 5
   slug: microsoft-azure-synapse-analytics-sqlscriptresource
+- name: SsisObjectMetadataStatusResponse
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-ssis-object-metadata-status-response
+- name: SyMSAPIDDLResponse
+  property_count: 7
+  slug: microsoft-azure-synapse-analytics-sy-msapiddlresponse
+- name: SyMSAPIDDLResponses
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sy-msapiddlresponses
 - name: SynapseLink
   property_count: 4
   slug: microsoft-azure-synapse-analytics-synapselink
 - name: SynapseLinkListResult
   property_count: 2
   slug: microsoft-azure-synapse-analytics-synapselinklistresult
+- name: TransparentDataEncryptionListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-transparent-data-encryption-list-result
+- name: TransparentDataEncryption
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-transparent-data-encryption
 - name: TransparentDataEncryption
   property_count: 5
   slug: microsoft-azure-synapse-analytics-transparentdataencryption
@@ -1158,9 +1712,30 @@ json_schemas:
 - name: TriggerSubscriptionOperationStatus
   property_count: 2
   slug: microsoft-azure-synapse-analytics-triggersubscriptionoperationstatus
+- name: UpdateIntegrationRuntimeRequest
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-update-integration-runtime-request
 - name: VariableSpecification
   property_count: 2
   slug: microsoft-azure-synapse-analytics-variablespecification
+- name: VulnerabilityAssessmentScanRecordListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-vulnerability-assessment-scan-record-list-result
+- name: VulnerabilityAssessmentScanRecord
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-vulnerability-assessment-scan-record
+- name: WorkloadClassifierListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-workload-classifier-list-result
+- name: WorkloadClassifier
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-workload-classifier
+- name: WorkloadGroupListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-workload-group-list-result
+- name: WorkloadGroup
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-workload-group
 - name: Workspace
   property_count: 7
   slug: microsoft-azure-synapse-analytics-workspace
@@ -1177,7 +1752,7 @@ json_schemas:
   property_count: 12
   slug: microsoft-azure-synapse-analytics-workspaceproperties
 json_structures:
-- name: Microsoft Azure Synapse Analytics Structure
+- name: Azure Synapse Analytics Structure
   property_count: 0
   slug: microsoft-azure-synapse-analytics-structure
 jsonld:
@@ -1185,26 +1760,30 @@ jsonld:
   name: Azure Synapse Analytics Context
   property_count: 25
   slug: azure-synapse-analytics-context
+- class_count: 120
+  name: Microsoft Azure Synapse Analytics Context
+  property_count: 179
+  slug: microsoft-azure-synapse-analytics-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-04'
 name: Azure Synapse Analytics
 nav: Providers
 network: true
-overview: 'Azure Synapse Analytics publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including AzureADOnlyAuthentications API, BigDataPools API, Credential API, and 32 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Integration, and Data Warehouse.
+overview: 'Azure Synapse Analytics publishes 45 API contracts, indexed on the [APIs.io](https://apis.io/) network as 79 APIs, including BigDataPools API, IntegrationRuntimes API, IpFirewallRules API, and 76 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Integration, and Data Warehouse.
 
 
-  The Azure Synapse Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Azure Synapse Analytics catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Azure Synapse Analytics'' developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, pricing, and 40 more developer resources.'
+  Azure Synapse Analytics'' developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, and 55 more developer resources.'
 plans:
-- name: Microsoft Azure Synapse Analytics Plans Pricing
+- name: Azure Synapse Analytics Plans Pricing
   plan_count: 6
   slug: microsoft-azure-synapse-analytics-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
-- limit_count: 7
-  name: Microsoft Azure Synapse Analytics Rate Limits
+- limit_count: 10
+  name: Azure Synapse Analytics Rate Limits
   slug: microsoft-azure-synapse-analytics-rate-limits
 rules:
 - authorship: generated
@@ -1218,45 +1797,76 @@ rules:
     info: 2
     warn: 4
   slug: microsoft-azure-synapse-analytics-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Azure Synapse Analytics API Rules
+  rule_count: 54
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 17
+  slug: microsoft-azure-synapse-analytics-rules
 scopes:
-- name: Microsoft Azure Synapse Analytics Scopes
+- name: Azure Synapse Analytics Scopes
   scope_count: 1
   slug: microsoft-azure-synapse-analytics-scopes
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 59.8
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.63
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 78.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 36.8
+    artifact_dirs: 39
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 9.8
-    contract_quality: 59.0
-    developer_ergonomics: 46.4
-    discoverability: 78.6
-    operational_transparency: 42.1
-  previous_composite: 59.8
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 65.1
+    developer_ergonomics: 53.6
+    discoverability: 89.3
+    operational_transparency: 61.9
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 99.0
       derived: 0
       marker_coverage: 0.0
-      total: 35
+      total: 192
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1264,11 +1874,11 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-azure-synapse-analytics/microsoft-azure-synapse-analytics-2026-06-20T185441.png
 security:
 - kind: authentication
-  name: Microsoft Azure Synapse Analytics Authentication
+  name: Azure Synapse Analytics Authentication
   slug: microsoft-azure-synapse-analytics-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Synapse Analytics Domain Security
+  name: Azure Synapse Analytics Domain Security
   slug: microsoft-azure-synapse-analytics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: microsoft-azure-synapse-analytics

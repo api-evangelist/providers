@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 6
-  name: Wiremock Agentic Access
+  name: WireMock Agentic Access
   operation_count: 33
   slug: wiremock-agentic-access
   summary_line: 33 operations · 21 acting · 6 human-in-the-loop
@@ -207,15 +211,15 @@ created: '2025-01-08'
 description: WireMock is an open source tool for mocking HTTP services and APIs. It enables developers to build stable, predictable development environments by creating mock APIs that simulate the behavior of real services. WireMock provides a comprehensive admin API for managing stub mappings, recording real traffic, verifying requests, and modeling stateful behavior through scenarios. The project is governed by the WireMock community on GitHub and supports Java, Python, JavaScript, .NET, Go, PHP, and Kotlin clients.
 examples:
 - key_count: 5
-  name: Wiremock Create Stub Mapping Example
+  name: WireMock Create Stub Mapping Example
   slug: wiremock-create-stub-mapping-example
 - key_count: 7
-  name: Wiremock Scenario Stub Example
+  name: WireMock Scenario Stub Example
   slug: wiremock-scenario-stub-example
 finops:
 - has_sources: false
   method: generated
-  name: Wiremock Finops
+  name: WireMock Finops
   primary_unit: request
   service_category: API
   slug: wiremock-finops
@@ -226,7 +230,7 @@ json_schemas:
   property_count: 11
   slug: wiremock-stub-mapping
 json_structures:
-- name: Wiremock Stub Mapping Structure
+- name: WireMock Stub Mapping Structure
   property_count: 0
   slug: wiremock-stub-mapping-structure
 jsonld:
@@ -239,7 +243,7 @@ modified: '2026-05-19'
 name: WireMock
 nav: Providers
 network: true
-overview: 'WireMock publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Near Misses API, Recordings API, Requests API, and 3 more. Tagged areas include API Mocking, Mock Servers, Mocking, Platform, and Stubs.
+overview: 'WireMock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Near Misses API, Recordings API, Requests API, and 3 more. Tagged areas include API Mocking, Mock Servers, Mocking, Platform, and Stubs.
 
 
   The WireMock catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -247,13 +251,13 @@ overview: 'WireMock publishes 6 API contracts indexed on the [APIs.io](https://a
 
   WireMock''s developer surface includes documentation and 23 more developer resources.'
 plans:
-- name: Wiremock Plans Pricing
+- name: WireMock Plans Pricing
   plan_count: 3
   slug: wiremock-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Wiremock Rate Limits
+  name: WireMock Rate Limits
   slug: wiremock-rate-limits
 rules:
 - authorship: generated
@@ -281,7 +285,24 @@ rules:
   slug: wiremock-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.36
   coverage:
     artifact_dirs: 21
     catalog_earned: 60.4
@@ -291,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.9
+    contract_quality: 53.6
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 30.5
+    operational_transparency: 11.9
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -310,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -320,7 +341,7 @@ score:
 screenshot: https://apis.io/screenshots/wiremock/wiremock-2026-06-20T201523.png
 security:
 - kind: domain-security
-  name: Wiremock Domain Security
+  name: WireMock Domain Security
   slug: wiremock-domain-security
   summary_line: TLSv1.3
 slug: wiremock

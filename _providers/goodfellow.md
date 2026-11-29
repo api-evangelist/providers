@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.goodfellow.com/usa/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/goodfellow/terms/goodfellow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goodfellow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goodfellow/privacy/goodfellow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goodfellow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goodfellow/eligibility/goodfellow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goodfellow-eligibility.yml
 created: '2026-07-17'
 description: Goodfellow (Goodfellow Advanced Materials) is a global specialty-materials supplier founded in 1946 and headquartered in Cambridgeshire, United Kingdom, serving research, prototyping and specialized manufacturing markets in more than 111 countries. Its catalog spans over 70,000 stocked products drawn from 700+ different materials in many forms, including metals, alloys, ceramics, polymers, composites, compounds and glass, alongside custom fabrication and laboratory testing services. Customers include universities, government research facilities, laboratories and advanced manufacturers, served through subsidiaries in the United States, China, France and Germany. Goodfellow was acquired by Battery Ventures in 2021 to help digitize its operations and fund materials acquisitions. Goodfellow is a business-to-business e-commerce and catalog operation; it does not currently publish a public developer API, developer portal, SDKs or webhooks.
 image: https://www.goodfellow.com/media/og_image/default/GF_Linear_logo_Advanced_650.jpg
@@ -88,13 +107,24 @@ network: true
 overview: 'Goodfellow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advanced Materials, Specialty Materials, Metals, and Ceramics.
 
 
-  Goodfellow''s developer surface includes support, engineering blog, pricing, and 6 more developer resources.'
-random_paper: 18
+  Goodfellow''s developer surface includes support, engineering blog, pricing, and 9 more developer resources.'
+random_paper: 8
 score:
   band: emerging
   composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.39
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,7 +132,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -114,14 +144,15 @@ score:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

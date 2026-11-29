@@ -66,16 +66,16 @@ created: '2025-01-01'
 description: The .aiignore file is a configuration specification that tells AI coding agents and LLM-powered developer tools which files, directories, and content should not be read, processed, or modified. Modeled after .gitignore syntax, .aiignore files protect sensitive data, proprietary code, and personal information from being exposed to AI models during development workflows. Supported by JetBrains AI Assistant, Cursor, GitHub Copilot, Claude Code, Gemini Code Assist, and other AI coding tools.
 examples:
 - key_count: 4
-  name: Aiignore Ai Ignore Config Example
+  name: .AIIgnore Ai Ignore Config Example
   slug: aiignore-ai-ignore-config-example
 - key_count: 4
-  name: Aiignore Ai Ignore Rule Example
+  name: .AIIgnore Ai Ignore Rule Example
   slug: aiignore-ai-ignore-rule-example
 - key_count: 5
-  name: Aiignore Ai Tool Compatibility Example
+  name: .AIIgnore Ai Tool Compatibility Example
   slug: aiignore-ai-tool-compatibility-example
 - key_count: 3
-  name: Aiignore Exclusion Pattern Example
+  name: .AIIgnore Exclusion Pattern Example
   slug: aiignore-exclusion-pattern-example
 features:
 - description: Uses familiar glob pattern syntax from .gitignore so developers can immediately define exclusion rules.
@@ -97,7 +97,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Aiignore Finops
+  name: .AIIgnore Finops
   primary_unit: request
   service_category: API
   slug: aiignore-finops
@@ -132,16 +132,16 @@ json_schemas:
   property_count: 3
   slug: aiignore-exclusion-pattern
 json_structures:
-- name: Aiignore Ai Ignore Config Structure
+- name: .AIIgnore Ai Ignore Config Structure
   property_count: 4
   slug: aiignore-ai-ignore-config-structure
-- name: Aiignore Ai Ignore Rule Structure
+- name: .AIIgnore Ai Ignore Rule Structure
   property_count: 4
   slug: aiignore-ai-ignore-rule-structure
-- name: Aiignore Ai Tool Compatibility Structure
+- name: .AIIgnore Ai Tool Compatibility Structure
   property_count: 5
   slug: aiignore-ai-tool-compatibility-structure
-- name: Aiignore Exclusion Pattern Structure
+- name: .AIIgnore Exclusion Pattern Structure
   property_count: 3
   slug: aiignore-exclusion-pattern-structure
 jsonld:
@@ -162,13 +162,13 @@ overview: '.AIIgnore is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   .AIIgnore''s developer surface includes developer portal, documentation, and 8 more developer resources.'
 plans:
-- name: Aiignore Plans Pricing
+- name: .AIIgnore Plans Pricing
   plan_count: 3
   slug: aiignore-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Aiignore Rate Limits
+  name: .AIIgnore Rate Limits
   slug: aiignore-rate-limits
 rules:
 - authorship: generated
@@ -185,11 +185,11 @@ rules:
 screenshot: https://apis.io/screenshots/aiignore/aiignore-2026-06-20T170859.png
 security:
 - kind: domain-security
-  name: Aiignore Domain Security
+  name: .AIIgnore Domain Security
   slug: aiignore-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aiignore Vulnerability Disclosure
+  name: .AIIgnore Vulnerability Disclosure
   slug: aiignore-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aiignore

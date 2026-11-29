@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tenderapi Eu Agentic Access
+  name: tenderapi-eu Agentic Access
   operation_count: 5
   slug: tenderapi-eu-agentic-access
   summary_line: 5 operations
@@ -62,7 +66,7 @@ apis:
   description: The Tenders API from tenderapi-eu — 2 operation(s) for tenders.
   name: tenderapi-eu Tenders API
   slug: tenderapi-eu-tenders-api
-artifact_total: 22
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/tenderapi-eu/agentic-access/tenderapi-eu-agentic-access.yml
@@ -198,8 +202,31 @@ common:
   title: ''
   type: Imprint
   url: https://tenderapi.eu/imprint/
+- group: commercial
+  href: https://artifacts.apis.io/tenderapi-eu/terms/tenderapi-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tenderapi-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tenderapi-eu/privacy/tenderapi-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenderapi-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tenderapi-eu/eligibility/tenderapi-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tenderapi-eu-eligibility.yml
 created: '2026-10-31'
 description: EU procurement data API for TED and national portals. Query public tender notices from all 27 EU member states with one REST endpoint. Updated daily. The service provides normalized tender data across Europe, accessible via a simple REST API, with free and paid plans, and includes MCP server support for AI assistants.
+finops:
+- has_sources: true
+  method: derived
+  name: tenderapi-eu Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: tenderapi-eu-finops
+  template: false
 image: https://tenderapi.eu/favicon.svg
 json_schemas:
 - name: OrganisationList
@@ -234,21 +261,21 @@ modified: '2026-10-31'
 name: tenderapi-eu
 nav: Providers
 network: true
-overview: 'tenderapi-eu publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Organisations API and Tenders API. Tagged areas include EU, Procurement, Tenders, and Data.
+overview: 'tenderapi-eu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Organisations API and Tenders API. Tagged areas include EU, Procurement, Tenders, and Data.
 
 
   The tenderapi-eu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tenderapi-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  tenderapi-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Tenderapi Eu Plans Pricing
+- name: tenderapi-eu Plans Pricing
   plan_count: 3
   slug: tenderapi-eu-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 6
-  name: Tenderapi Eu Rate Limits
+  name: tenderapi-eu Rate Limits
   slug: tenderapi-eu-rate-limits
 rules:
 - authorship: generated
@@ -264,33 +291,50 @@ rules:
     warn: 1
   slug: tenderapi-eu-rules
 scopes:
-- name: Tenderapi Eu Scopes
+- name: tenderapi-eu Scopes
   scope_count: 0
   slug: tenderapi-eu-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 59.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.05
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 81.8
+    artifact_dirs: 38
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 66.7
-    developer_ergonomics: 38.6
-    discoverability: 56.7
-    operational_transparency: 31.6
+    contract_quality: 74.1
+    developer_ergonomics: 58.8
+    discoverability: 66.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 59.8
   provenance:
     agentic_access: derived
@@ -307,22 +351,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/tenderapi-eu/tenderapi-eu-2026-11-03T144441.png
 security:
 - kind: authentication
-  name: Tenderapi Eu Authentication
+  name: tenderapi-eu Authentication
   slug: tenderapi-eu-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tenderapi Eu Domain Security
+  name: tenderapi-eu Domain Security
   slug: tenderapi-eu-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

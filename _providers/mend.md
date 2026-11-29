@@ -12,41 +12,46 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 150
-  human_in_the_loop: 3
+- acting_count: 404
+  human_in_the_loop: 7
   name: Mend Agentic Access
-  operation_count: 293
+  operation_count: 796
   slug: mend-agentic-access
-  summary_line: 293 operations · 150 acting · 3 human-in-the-loop
-api_count: 3
+  summary_line: 796 operations · 404 acting · 7 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
@@ -73,11 +78,6 @@ apis:
   description: The Administration - Users API from Mend — 5 operation(s) for administration - users.
   name: Mend Administration - Users API
   slug: mend-administration-users-api
-- baseURL: https://api-saas.mend.io
-  baseurl_source: declared
-  description: The AI API from Mend — 1 operation(s) for ai.
-  name: Mend AI API
-  slug: mend-ai-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
   description: The Alerts - Product API from Mend — 3 operation(s) for alerts - product.
@@ -115,11 +115,6 @@ apis:
   slug: mend-customattribute-project-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
-  description: The Dependencies Source Files API from Mend — 8 operation(s) for dependencies source files.
-  name: Mend Dependencies Source Files API
-  slug: mend-dependencies-source-files-api
-- baseURL: https://api-saas.mend.io
-  baseurl_source: declared
   description: The domain-controller API from Mend — 1 operation(s) for domain-controller.
   name: Mend Domain Controller API
   slug: mend-domain-controller-api
@@ -138,16 +133,6 @@ apis:
   description: The Entities - Project API from Mend — 3 operation(s) for entities - project.
   name: Mend Entities - Project API
   slug: mend-entities-project-api
-- baseURL: https://api-saas.mend.io
-  baseurl_source: declared
-  description: The Findings - Project API from Mend — 26 operation(s) for findings - project.
-  name: Mend Findings - Project API
-  slug: mend-findings-project-api
-- baseURL: https://api-saas.mend.io
-  baseurl_source: declared
-  description: The Findings - Scan API from Mend — 5 operation(s) for findings - scan.
-  name: Mend Findings - Scan API
-  slug: mend-findings-scan-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
   description: The General Info - Licenses API from Mend — 2 operation(s) for general info - licenses.
@@ -220,11 +205,6 @@ apis:
   slug: mend-projects-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
-  description: The Red Team API from Mend — 1 operation(s) for red team.
-  name: Mend Red Team API
-  slug: mend-red-team-api
-- baseURL: https://api-saas.mend.io
-  baseurl_source: declared
   description: The Reports API from Mend — 43 operation(s) for reports.
   name: Mend Reports API
   slug: mend-reports-api
@@ -278,11 +258,6 @@ apis:
   description: The Vulnerable Libraries API from Mend — 1 operation(s) for vulnerable libraries.
   name: Mend Vulnerable Libraries API
   slug: mend-vulnerable-libraries-api
-- baseURL: https://api-saas.mend.io
-  baseurl_source: declared
-  description: The Zero-Day Events API from Mend — 2 operation(s) for zero-day events.
-  name: Mend Zero-Day Events API
-  slug: mend-zero-day-events-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
   description: The Administration - Activity Log API from Mend — 2 operation(s) for administration - activity log.
@@ -440,6 +415,7 @@ apis:
   slug: mend-general-info-library-types-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The General Info - Versions API from Mend — 1 operation(s) for general info - versions.
   name: Mend General Info - Versions API
   slug: mend-general-info-versions-api
@@ -758,7 +734,7 @@ apis:
   description: The Workflows API from Mend — 13 operation(s) for workflows.
   name: Mend Workflows API
   slug: mend-workflows-api
-artifact_total: 343
+artifact_total: 337
 collections:
 - collection_type: open
   name: Mend Access Management API
@@ -1085,6 +1061,31 @@ common:
   title: ''
   type: Compliance
   url: https://trust.mend.io/
+- group: commercial
+  href: https://artifacts.apis.io/mend/terms/mend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mend/privacy/mend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mend/eligibility/mend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mend-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mend/ai-preferences/mend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mend-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mend/data-license/mend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mend-data-license.yml
 created: '2026-07-17'
 description: Mend.io (formerly WhiteSource) is a unified application security and AI security platform that helps engineering and security teams find and automatically remediate vulnerabilities across open-source dependencies, proprietary code, containers, and AI models/agents. Its products span Software Composition Analysis (SCA), Static Application Security Testing (SAST), container image scanning, SBOM generation, automated dependency updates (Renovate), and AI-native security for LLM-powered applications. Mend exposes a REST-compliant AppSec Platform API (v3.0) and an SCA API (v2.0) for automating scans, projects, applications, findings, reports, and administration, secured with a short-lived per-organization JWT obtained from a user key.
 finops:
@@ -1537,18 +1538,18 @@ modified: '2026-07-20'
 name: Mend
 nav: Providers
 network: true
-overview: 'Mend publishes 142 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Management API, Access Management - Organizations API, Administration - Groups API, and 139 more. Tagged areas include Application Security, Software Composition Analysis, SAST, Container Security, and AI Security.
+overview: 'Mend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 136 APIs, including Access Management API, Access Management - Organizations API, Administration - Groups API, and 133 more. Tagged areas include Application Security, Software Composition Analysis, SAST, Container Security, and AI Security.
 
 
   The Mend catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mend''s developer surface includes pricing, authentication, changelog, CLI, documentation, API reference, getting-started guide, and 33 more developer resources.'
+  Mend''s developer surface includes pricing, authentication, changelog, CLI, documentation, API reference, getting-started guide, and 38 more developer resources.'
 plans:
 - name: Mend Plans Pricing
   plan_count: 3
   slug: mend-plans-pricing
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -1563,32 +1564,55 @@ rules:
     warn: 4
   slug: mend-rules
 score:
-  band: strong
-  composite: 64.9
+  band: exemplar
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 64.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.06
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 80.8
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 61.2
+    contract_quality: 69.4
     developer_ergonomics: 66.1
-    discoverability: 79.5
-    operational_transparency: 36.8
-  previous_composite: 69.1
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 89.0
+      callable: 91.9
       derived: 0
       marker_coverage: 0.0
-      total: 191
+      total: 185
     mcp: first-party
     skills: derived
   regulatory:
@@ -1596,9 +1620,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

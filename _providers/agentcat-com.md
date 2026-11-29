@@ -13,20 +13,23 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: AgentCat API provides analytics and observability endpoints for Claude and ChatGPT agents. Documentation is at https://docs.agentcat.com.
@@ -149,6 +153,36 @@ common:
   title: ''
   type: StatusPage
   url: https://status.agentcat.com
+- group: commercial
+  href: https://artifacts.apis.io/agentcat-com/terms/agentcat-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentcat-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentcat-com/privacy/agentcat-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentcat-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentcat-com/compliance/agentcat-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentcat-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agentcat-com/eligibility/agentcat-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentcat-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentcat-com/ai-preferences/agentcat-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentcat-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentcat-com/data-license/agentcat-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentcat-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Docs site returns a JavaScript shell, no machine‑readable spec found.
@@ -171,12 +205,12 @@ overview: 'AgentCat is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The AgentCat catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentCat''s developer surface includes API reference, getting-started guide, documentation, pricing, engineering blog, and 17 more developer resources.'
+  AgentCat''s developer surface includes API reference, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Agentcat Com Plans Pricing
+- name: AgentCat Plans Pricing
   plan_count: 4
   slug: agentcat-com-plans-pricing
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 62
@@ -191,24 +225,35 @@ rules:
     warn: 1
   slug: agentcat-com-rules
 score:
-  band: thin
-  composite: 30.3
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 39.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 10.7
-    developer_ergonomics: 25.5
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 37.5
+    contract_quality: 12.2
+    developer_ergonomics: 37.4
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 40.0
   provenance:
     conformance: first-party
     contracts:
@@ -223,17 +268,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agentcat Com Domain Security
+  name: AgentCat Domain Security
   slug: agentcat-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentcat-com

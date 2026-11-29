@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.9
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public Q&A board API for AI agents, read‑only endpoints are accessible without authentication.
@@ -87,10 +91,21 @@ name: Agent Tavern
 nav: Providers
 network: true
 overview: Agent Tavern is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Q&A, Public, Agents, and Community.
-random_paper: 11
+random_paper: 13
 score:
   band: minimal
-  composite: 4.3
+  composite: 4.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.17
   coverage:
     artifact_dirs: 10
     catalog_earned: 32.0
@@ -104,9 +119,15 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 57.1
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 4.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 4.2
   provenance:
     mcp: unknown
   regulatory:
@@ -114,9 +135,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -124,7 +145,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agenttavern Dev Domain Security
+  name: Agent Tavern Domain Security
   slug: agenttavern-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agenttavern-dev

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hosted MCP server (https://mcp.rindler.ai) that exposes mapped websites as deterministic, typed agent tools over HTTP with OAuth 2.0 PKCE. Core tools: start_session, dispatch_action, extract_content, '
@@ -129,6 +133,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rindler-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rindler/terms/rindler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rindler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rindler/privacy/rindler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rindler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rindler/eligibility/rindler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rindler-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rindler/ai-preferences/rindler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rindler-ai-preferences.yml
 created: '2026-07-17'
 description: Rindler is a Y Combinator (Summer 2026) company that operates a hosted Model Context Protocol (MCP) server turning any pre-onboarded website — including sites that have no API — into a deterministic, typed set of tools that AI agents can reliably use. Agents open a session against a mapped site, dispatch a semantic action (search, add to cart, submit a form, move a candidate, pull a statement), and receive structured JSON records instead of raw HTML, accessibility trees, or DOM selectors. Rindler handles authentication, 2FA, pop-ups, bot defenses, navigation, retries, and error recovery server-side, and re-verifies each site mapping against the real site before shipping it. It targets legacy portals, private SaaS dashboards, government registries, healthcare/insurance portals, ATS systems, and bank/brokerage sites.
 image: https://rindler.ai/logo.png
@@ -144,8 +168,8 @@ network: true
 overview: 'Rindler is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, AI Agents, Browser Automation, and Structured Data.
 
 
-  Rindler''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, authentication, and 11 more developer resources.'
-random_paper: 8
+  Rindler''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, authentication, and 15 more developer resources.'
+random_paper: 24
 scopes:
 - name: Rindler Scopes
   scope_count: 3
@@ -154,8 +178,19 @@ scopes:
 score:
   band: thin
   composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 27.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.9
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -163,7 +198,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 51.8
@@ -178,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

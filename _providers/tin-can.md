@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -105,6 +109,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tin-can-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tin-can/terms/tin-can-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tin-can-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tin-can/privacy/tin-can-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tin-can-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tin-can/eligibility/tin-can-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tin-can-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tin-can/ai-preferences/tin-can-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tin-can-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tin-can/data-license/tin-can-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tin-can-data-license.yml
 created: '2026-07-17'
 description: Tin Can is a Seattle-based consumer hardware company behind a screen-free, landline-style Wi-Fi phone for kids — no apps, texting, or games, just voice calls with contacts that parents approve through a companion mobile app, with free unlimited calling between Tin Can devices. Backed by Greylock (which led a $12M round in 2025, bringing total funding to roughly $15.5M). Tin Can publishes no first-party developer API; its agent-facing surface is the Shopify-hosted storefront, which exposes a live MCP server, a UCP merchant profile, an llms.txt, and Shopify Customer Accounts OIDC on the tincan.kids domain.
 image: https://tincan.kids/cdn/shop/files/tinothy-icon.svg
@@ -120,8 +149,8 @@ network: true
 overview: 'Tin Can is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Hardware, Telecommunications, and Voice.
 
 
-  Tin Can''s developer surface includes support, engineering blog, pricing, authentication, and 10 more developer resources.'
-random_paper: 10
+  Tin Can''s developer surface includes support, engineering blog, pricing, authentication, and 15 more developer resources.'
+random_paper: 6
 scopes:
 - name: Tin Can Scopes
   scope_count: 4
@@ -129,9 +158,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.6
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    base: 22.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.47
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -139,7 +179,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -152,7 +192,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.6
+  previous_composite: 23.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -161,9 +201,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

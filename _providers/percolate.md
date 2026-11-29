@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://seismic.com/percolate-privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/percolate/privacy/percolate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/percolate-privacy-policy.yml
 created: '2026-07-17'
 description: Percolate was a New York-based content marketing and marketing-orchestration platform, backed by Lightspeed Venture Partners and Slow Ventures, that helped enterprise marketing teams plan, create, and distribute campaign content. The company was acquired by Seismic in 2019 and the product has been folded into the Seismic marketing-enablement platform. As of this enrichment pass percolate.com serves only a "Percolate is now a part of the Seismic platform" landing page with a product login; all former developer, documentation, and API endpoints (developer/docs/api subdomains) no longer resolve, so there is no independent, active API surface to catalog for this provider.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/percolate.png
@@ -75,7 +84,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,14 +107,15 @@ score:
     - north-america
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

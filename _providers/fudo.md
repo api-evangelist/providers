@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.fu.do/v1alpha1
@@ -294,6 +298,31 @@ common:
   title: ''
   type: Website
   url: https://fu.do
+- group: commercial
+  href: https://artifacts.apis.io/fudo/terms/fudo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fudo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fudo/privacy/fudo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fudo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fudo/eligibility/fudo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fudo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fudo/ai-preferences/fudo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fudo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fudo/data-license/fudo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fudo-data-license.yml
 created: '2026-07-17'
 description: Fudo is a cloud-based point-of-sale and restaurant management platform used by more than 25,000 restaurants, bars, and cafes across Latin America. The product covers on-premise and online sales, QR menus, kitchen display, inventory and purchasing, expenses, table and room management, staff roles, and delivery-app integrations (Uber Eats, Rappi, PedidosYa). Fudo publishes a general-purpose public REST API (OpenAPI 3.1, JSON:API style) that lets Pro-plan accounts read and write sales, payments, products, customers, expenses, ingredients, and system configuration for reporting, BI, ERP, and custom integrations. This profile was surfaced as an a16z portfolio company and enriched by the API Evangelist pipeline from Fudo's own developer surface.
 image: https://dev.fu.do/assets/images/fudo.svg
@@ -302,14 +331,14 @@ modified: '2026-07-19'
 name: Fudo
 nav: Providers
 network: true
-overview: 'Fudo publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Discounts API, Expense Categories API, and 16 more. Tagged areas include Company, Restaurant, Point-of-Sale, Hospitality, and Food and Beverage.
+overview: 'Fudo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Customers API, Discounts API, Expense Categories API, and 16 more. Tagged areas include Company, Restaurant, Point-of-Sale, Hospitality, and Food and Beverage.
 
 
   The Fudo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fudo''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 22
+  Fudo''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -325,19 +354,36 @@ rules:
   slug: fudo-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.13
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 55.3
+    contract_quality: 61.8
     developer_ergonomics: 45.2
     discoverability: 73.2
     operational_transparency: 0.0
@@ -346,7 +392,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 39.7
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -360,9 +406,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

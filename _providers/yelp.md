@@ -21,195 +21,579 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
-  human_in_the_loop: 0
+- acting_count: 54
+  human_in_the_loop: 3
   name: Yelp Agentic Access
-  operation_count: 11
+  operation_count: 112
   slug: yelp-agentic-access
-  summary_line: 11 operations · 1 acting
+  summary_line: 112 operations · 54 acting · 3 human-in-the-loop
 api_count: 25
 apis:
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: Conversational Yelp Fusion AI search and chat
   name: Yelp AI API
+  phrasing_intents:
+  - id: aiChat
+    intent: Ask Yelp AI a conversational question
+    question: Can I ask Yelp AI to find restaurants near a location?
+  phrasing_ops: 1
   slug: yelp-ai-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: Search, match, and retrieve local business data
   name: Yelp Businesses API
+  phrasing_intents:
+  - id: searchBusinesses
+    intent: Search businesses by location or term
+    question: How do I find restaurants near a location?
+  - id: searchBusinessesByPhone
+    intent: Find businesses by phone number
+    question: How do I look up a business from its phone number?
+  - id: matchBusinesses
+    intent: Match a business to a Yelp record
+    question: How do I resolve my own business record to a Yelp business id?
+  - id: getBusiness
+    intent: Get a business's details
+    question: How do I get full details for one business?
+  - id: autocomplete
+    intent: Get search autocomplete suggestions
+    question: What suggestions come up when I start typing a business name?
+  - id: v3_get_businesses_engagement
+    intent: Get engagement metrics for businesses
+    question: How engaged are my businesses on Yelp?
+  - id: v3_businesses_insights
+    intent: Get business insights for a date range
+    question: What insights are available for my businesses over a date range?
+  - id: v3_get_business_food_and_drinks_insights
+    intent: Get food and drinks insights for a business
+    question: What food and drinks does a restaurant offer?
+  phrasing_ops: 15
   slug: yelp-businesses-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: Yelp business category taxonomy
   name: Yelp Categories API
+  phrasing_intents:
+  - id: getAllCategories
+    intent: List all business categories
+    question: What categories can I use to search businesses?
+  - id: getCategory
+    intent: Get details for one business category
+    question: What does a specific category like restaurants include?
+  phrasing_ops: 2
   slug: yelp-categories-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: Local event search and details
   name: Yelp Events API
+  phrasing_intents:
+  - id: searchEvents
+    intent: Search events in a location
+    question: What concerts and festivals are happening in a city this weekend?
+  - id: getEvent
+    intent: Get details for one event
+    question: How do I get the details of a single event by its id?
+  - id: v3_featured_event
+    intent: Get the featured event for a location
+    question: Which event is featured by Yelp community managers in a city?
+  phrasing_ops: 3
   slug: yelp-events-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: Business review excerpts and ratings
   name: Yelp Reviews API
+  phrasing_intents:
+  - id: getBusinessReviews
+    intent: Get review excerpts for a business
+    question: Can I see the top three review excerpts for a business?
+  - id: v3_business_review_highlights
+    intent: Get a business's review highlights
+    question: What are the most common review highlights for a business?
+  phrasing_ops: 2
   slug: yelp-reviews-api
 - baseURL: https://partner-api.yelp.com
   baseurl_source: declared
   description: 'Advertising operations documented in the Yelp developer reference: Pause Program; Resume Program; Create Program; Modify Program; Terminate Program; Program Status.'
   name: Yelp Advertising API
+  phrasing_intents:
+  - id: pause_reseller_program_v1
+    intent: Pause a reseller CPC program
+    question: How do I pause a reseller program that is running?
+  - id: resume_reseller_program_v1
+    intent: Resume a paused reseller program
+    question: How do I restart a reseller program I paused?
+  - id: create_reseller_program_v1
+    intent: Create a reseller program
+    question: How do I create a new CPC program for a reseller?
+  - id: modify_reseller_program_v1
+    intent: Modify a reseller program
+    question: How do I change the budget or end date of a reseller program?
+  - id: end_reseller_program_v1
+    intent: Terminate a reseller program
+    question: How do I delete a reseller program?
+  - id: get_reseller_status_v1
+    intent: Check a reseller program job
+    question: Has my reseller program job finished?
+  phrasing_ops: 6
   slug: yelp-advertising-api
 - baseURL: https://api.yelp.com/v3/businesses
   baseurl_source: declared
   description: 'Business Subscriptions operations documented in the Yelp developer reference: Get Business Subscriptions; Subscribe to businesses; Unsubscribe from businesses; Get Quota.'
   name: Yelp Business Subscriptions API
+  phrasing_intents:
+  - id: get_business_subscriptions
+    intent: List business subscriptions of a type
+    question: Which businesses are subscribed to a given subscription type?
+  - id: create_business_subscriptions
+    intent: Subscribe businesses to a type
+    question: How do I subscribe my businesses to listing management or knowledge updates?
+  - id: remove_business_subscriptions
+    intent: Unsubscribe businesses from a type
+    question: How do I stop receiving updates for businesses I no longer manage?
+  - id: get_business_subscriptions_quota
+    intent: Check the quota for a subscription type
+    question: How many more businesses can I subscribe this month?
+  phrasing_ops: 4
   slug: yelp-business-subscriptions-api
 - baseURL: https://partner-api.yelp.com
   baseurl_source: declared
   description: 'Claim Business operations documented in the Yelp developer reference: Claim Business; Claim Status.'
   name: Yelp Claim Business API
+  phrasing_intents:
+  - id: claim_business_v1
+    intent: Claim a business on Yelp
+    question: How do I claim a business on Yelp?
+  - id: get_partner_biz_claim_status_v1
+    intent: Check a business claim status
+    question: Has my business claim been processed?
+  phrasing_ops: 2
   slug: yelp-claim-business-api
 - baseURL: https://partner-api.yelp.com/v1
   baseurl_source: declared
   description: 'Data Ingestion operations documented in the Yelp developer reference: Business Update; Job Status.'
   name: Yelp Data Ingestion API
+  phrasing_intents:
+  - id: create_business_update_v1
+    intent: Ingest business data updates
+    question: How do I update many businesses' hours or attributes in bulk?
+  - id: get_business_update_status_v1
+    intent: Check a bulk ingestion job
+    question: Did my batch of business updates go through?
+  phrasing_ops: 2
   slug: yelp-data-ingestion-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: 'Home Services operations documented in the Yelp developer reference: Get Jobs; Get Survey; Request a Quote.'
   name: Yelp Home Services API
+  phrasing_intents:
+  - id: v3_get_jobs
+    intent: Match a home service need to job types
+    question: What job types match my home repair needs?
+  - id: v3_job_survey
+    intent: Get the survey questions for a home services job
+    question: What questions does the customer need to answer before a home service match?
+  - id: v3_raq_submit_project
+    intent: Request a quote from home service pros
+    question: How do I request quotes from home service professionals?
+  phrasing_ops: 3
   slug: yelp-home-services-api
 - baseURL: https://api.yelp.com/v3
   baseurl_source: declared
   description: 'Leads operations documented in the Yelp developer reference: Get Lead IDs for a Business; Get Lead; Get Lead Events; Write Event; Mark Lead Event as read; Mark Lead as replied.'
   name: Yelp Leads API
+  phrasing_intents:
+  - id: get-lead-ids-for-business
+    intent: List lead IDs for a business
+    question: Which lead IDs have come in for my business?
+  - id: get-lead
+    intent: Get a lead
+    question: What details are stored for a lead?
+  - id: get-lead-events
+    intent: List events on a lead
+    question: What messages have been exchanged on a lead?
+  - id: write-lead-event
+    intent: Send a message to a lead
+    question: How do I reply to a lead with a text message?
+  - id: mark-lead-event-as-read
+    intent: Mark a lead event as read
+    question: How do I mark an event on a lead as read?
+  - id: mark-lead-as-replied
+    intent: Mark a lead as replied
+    question: How do I mark a lead as replied?
+  phrasing_ops: 6
   slug: yelp-leads-api
 - baseURL: https://partner-api.yelp.com/listing_management
   baseurl_source: declared
   description: 'Listing Management operations documented in the Yelp developer reference: Add subscriptions; Delete subscriptions; Retrieve subscriptions.'
   name: Yelp Listing Management API
+  phrasing_intents:
+  - id: add_listing_management_subscriptions_v1
+    intent: Subscribe businesses to Listing Management
+    question: How do I get my businesses subscribed to Listing Management?
+  - id: remove_listing_management_subscriptions_v1
+    intent: Unsubscribe businesses from Listing Management
+    question: How do I stop Listing Management for a business?
+  - id: get_listing_management_subscriptions_v1
+    intent: List Listing Management subscriptions
+    question: Which businesses are subscribed to Listing Management?
+  phrasing_ops: 3
   slug: yelp-listing-management-api
 - baseURL: https://api.yelp.com/oauth2
   baseurl_source: declared
   description: 'OAuth Authorization v2 operations documented in the Yelp developer reference: Revoke Access Token; Get Access Token v2; Get Access Token v3.'
   name: Yelp OAuth Authorization v2 API
+  phrasing_intents:
+  - id: oauth2_revoke
+    intent: Revoke an access token
+    question: How do I revoke an access token my app received from a user?
+  - id: oauth2_token
+    intent: Exchange an authorization code for an access token
+    question: How do I get an access token after a user approves my app?
+  phrasing_ops: 2
   slug: yelp-oauth-authorization-v2-api
 - baseURL: https://partner-api.yelp.com
   baseurl_source: declared
   description: 'Partner Support operations documented in the Yelp developer reference: Program List All; Business Info; Business Migration Info; Program Info; Program List.'
   name: Yelp Partner Support API
+  phrasing_intents:
+  - id: get_program_list_all
+    intent: List all advertising programs
+    question: Which advertising programs have I run in the past, are running now or are scheduled?
+  - id: get_business_info
+    intent: Get partner business information
+    question: What partner business id and call-to-action values does a business have?
+  - id: get_business_migration_info
+    intent: Get business migration paths
+    question: Which migration path did a business follow?
+  - id: get_program_info
+    intent: Get details of advertising programs
+    question: What are the details of specific advertising programs?
+  - id: get_program_list
+    intent: List a business's advertising programs
+    question: Which advertising programs does a business have?
+  phrasing_ops: 5
   slug: yelp-partner-support-api
 - baseURL: https://partner-api.yelp.com/program
   baseurl_source: declared
   description: 'Program Feature operations documented in the Yelp developer reference: Create a portfolio project draft; Retrieve Program Feature; Add Program Feature; Delete Program Feature; Get Portfolio Photos; Up'
   name: Yelp Program Feature API
+  phrasing_intents:
+  - id: retrieve_program_feature
+    intent: List a payment program's features
+    question: Which features are available and active on a payment program?
+  - id: add_program_feature
+    intent: Set program features
+    question: How do I turn on features for a payment program?
+  - id: delete_program_feature
+    intent: Remove features from a program
+    question: How do I turn off features on a payment program?
+  phrasing_ops: 3
   slug: yelp-program-feature-api
 - baseURL: https://partner-api.yelp.com
   baseurl_source: declared
   description: 'Respond to Reviews API operations documented in the Yelp developer reference: Respond to Review; Get Access Token; Get Businesses Associated with Access Token; Retrieve Business Owner Information.'
   name: Yelp Respond to Reviews API
+  phrasing_intents:
+  - id: create_review_response
+    intent: Respond to a review
+    question: How do I reply to a customer review on Yelp?
+  - id: retrieve_business_owner_information
+    intent: Get my business owner profile
+    question: Which business does my access token belong to?
+  phrasing_ops: 2
   slug: yelp-respond-to-reviews-api
 - baseURL: https://api.yelp.com/v3/webhooks
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Webhooks operations documented in the Yelp developer reference: Subscribe to Webhooks; Linkout Attribution; Get Webhook Signing Keys; Add Business IDs to Allow List; Remove Business IDs from Allow Lis'
   name: Yelp Webhooks API
+  phrasing_intents:
+  - id: subscribe_to_webhooks
+    intent: Subscribe a URL to receive leads and project update events
+    question: How do I get notified when a lead comes in through a business listing?
+  - id: v3_conversion_webhook
+    intent: Report a booking event from a linkout
+    question: How does a booking partner sync a booked event to Yelp using a linkout token?
+  - id: get_webhook_signing_keys
+    intent: Get the public keys to verify webhook signatures
+    question: Which public keys do I use to verify incoming webhook signatures?
+  - id: add_businesses_to_allow_list
+    intent: Add businesses to the webhook allow list
+    question: How do I allow webhooks only for specific businesses?
+  - id: remove_businesses_to_allow_list
+    intent: Remove businesses from the webhook allow list
+    question: How do I stop receiving webhooks for businesses I no longer care about?
+  - id: unsubscribe_to_webhook
+    intent: Unsubscribe from a webhook subscription
+    question: How do I stop receiving webhooks for a business listing?
+  phrasing_ops: 6
   slug: yelp-webhooks-api
 - baseURL: https://partner-api.yelp.com/
   baseurl_source: declared
   description: The Access Token API from Yelp — 1 operation(s) for access token.
   name: Yelp Access Token API
+  phrasing_intents:
+  - id: redeem_authorization_code_for_access_token
+    intent: Exchange an auth code for an access token
+    question: How does a business user get an access token from an authorization code?
+  phrasing_ops: 1
   slug: yelp-access-token-api
 - baseURL: https://partner-api.yelp.com/syndication/feed
   baseurl_source: declared
   description: The Add API from Yelp — 1 operation(s) for add.
   name: Yelp Add API
+  phrasing_intents:
+  - id: testinput
+    intent: Add encrypted business IDs to the feed
+    question: How do I add a batch of encrypted business IDs to the daily subscription feed?
+  phrasing_ops: 1
   slug: yelp-add-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: The Bookings API from Yelp — 6 operation(s) for bookings.
   name: Yelp Bookings API
+  phrasing_intents:
+  - id: v3_reservation_cancel
+    intent: Cancel a booking reservation
+    question: How do I cancel a reservation a guest made at my restaurant?
+  - id: v3_reservation_status
+    intent: Check a reservation's status
+    question: Is a particular reservation still active?
+  - id: v3_holds
+    intent: Place a temporary hold on a booking slot
+    question: How do I reserve a table for a guest before I have their details?
+  - id: v3_openings
+    intent: Get available booking times for a restaurant
+    question: What table times are still open at a restaurant for a given date and time?
+  - id: v3_reservations
+    intent: Place a booking reservation
+    question: How do I book a table for a guest at a restaurant?
+  - id: reservation_availability_update_v3
+    intent: Push a venue's reservation availability
+    question: How do I tell Yelp which table times are open at my restaurant?
+  phrasing_ops: 6
   slug: yelp-bookings-api
 - baseURL: https://partner-api.yelp.com/checkout
   baseurl_source: declared
   description: The Checkout API API from Yelp — 8 operation(s) for checkout api.
   name: Yelp Checkout API
+  phrasing_intents:
+  - id: get_opportunity
+    intent: Get the user's address for a service check
+    question: What address did the user give when checking if my business can service them?
+  - id: create_order
+    intent: Create a checkout order
+    question: How do I create a Yelp Checkout order after the user submits their order?
+  - id: cancel_order
+    intent: Cancel a checkout order
+    question: How do I cancel an order and refund the card?
+  - id: update_order_status
+    intent: Confirm or update an order's status
+    question: How do I confirm an order or update its ETA?
+  - id: get_status_change_notifications
+    intent: List an order's status change notifications
+    question: What status changes has an order gone through?
+  - id: get_order_status
+    intent: Get an order's current status
+    question: Is my order confirmed yet?
+  - id: update_order
+    intent: Update an existing order
+    question: How do I change the items or details on an order after it's created?
+  - id: get_user_fulfillment_info
+    intent: Get the user's delivery or fulfillment info
+    question: What address and phone did the user give for delivery?
+  phrasing_ops: 8
   slug: yelp-checkout-api-api
 - baseURL: https://partner-api.yelp.com/analytics
   baseurl_source: declared
   description: The Daily Reports API from Yelp — 4 operation(s) for daily reports.
   name: Yelp Daily Reports API
+  phrasing_intents:
+  - id: create_daily_reports_v2
+    intent: Request daily business and ad metrics
+    question: How do I get daily metrics for my businesses over a date range?
+  - id: get_daily_reports_v2
+    intent: Get a daily report
+    question: How do I download a daily report once it's ready?
+  - id: create_daily_reports_v3
+    intent: Request daily business and ad reports
+    question: Can I pull daily ad impressions and engagement for my business over a date range?
+  - id: get_daily_reports_v3
+    intent: Fetch a v3 daily report by its ID
+    question: Is my v3 daily report ready to view yet?
+  phrasing_ops: 4
   slug: yelp-daily-reports-api
 - baseURL: https://partner_base_url
   baseurl_source: declared
   description: The Fulfillment API API from Yelp — 1 operation(s) for fulfillment api.
   name: Yelp Fulfillment API
+  phrasing_intents:
+  - id: check_fulfillment_availability
+    intent: Check if a business can fulfill an order
+    question: Can I check whether a restaurant can deliver to a user's address before they build an order?
+  phrasing_ops: 1
   slug: yelp-fulfillment-api-api
 - baseURL: https://partner-api.yelp.com/syndication/feed
   baseurl_source: declared
   description: The List API from Yelp — 1 operation(s) for list.
   name: Yelp List API
+  phrasing_intents:
+  - id: get-subscribed-business-list
+    intent: List businesses subscribed to syndication
+    question: Which businesses are subscribed to my syndication feed?
+  phrasing_ops: 1
   slug: yelp-list-api
 - baseURL: https://partner-api.yelp.com/analytics
   baseurl_source: declared
   description: The Monthly Reports API from Yelp — 4 operation(s) for monthly reports.
   name: Yelp Monthly Reports API
+  phrasing_intents:
+  - id: create_monthly_reports_v2
+    intent: Request a monthly report (v2)
+    question: How do I get monthly metrics for my businesses over a date range?
+  - id: get_monthly_reports_v2
+    intent: Get a monthly report (v2)
+    question: How do I download a v2 monthly report once it's ready?
+  - id: create_monthly_reports_v3
+    intent: Request a monthly report (v3)
+    question: How far back can the v3 monthly report go?
+  - id: get_monthly_reports_v3
+    intent: Get a monthly report (v3)
+    question: How do I fetch a v3 monthly report by its report ID?
+  phrasing_ops: 4
   slug: yelp-monthly-reports-api
 - baseURL: https://api.yelp.com/oauth2
   baseurl_source: declared
   description: The OAuth Authorization v3 API from Yelp — 1 operation(s) for oauth authorization v3.
   name: Yelp OAuth Authorization v3 API
+  phrasing_intents:
+  - id: oauth2_token_v3
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an authorization code into an access token?
+  phrasing_ops: 1
   slug: yelp-oauth-authorization-v3-api
 - baseURL: https://partner-api.yelp.com/program
   baseurl_source: declared
   description: The Portfolio Photo API from Yelp — 2 operation(s) for portfolio photo.
   name: Yelp Portfolio Photo API
+  phrasing_intents:
+  - id: get_portfolio_photos
+    intent: List photos in a portfolio project
+    question: What photos are in a contractor's portfolio project?
+  - id: upload_portfolio_photos
+    intent: Upload a photo to a portfolio project
+    question: How do I add a before-and-after photo to a contractor's portfolio?
+  - id: delete_portfolio_photo
+    intent: Delete a photo from a portfolio project
+    question: Can I remove a single photo from a contractor's portfolio?
+  phrasing_ops: 3
   slug: yelp-portfolio-photo-api
 - baseURL: https://partner-api.yelp.com/program
   baseurl_source: declared
   description: The Portfolio Project API from Yelp — 2 operation(s) for portfolio project.
   name: Yelp Portfolio Project API
+  phrasing_intents:
+  - id: create_portfolio_project_draft
+    intent: Create a portfolio project draft
+    question: How do I start a new portfolio project draft for a program?
+  - id: retrieve_portfolio_project_info
+    intent: Get a portfolio project's details
+    question: What is the name, cost and duration of a portfolio project?
+  - id: update_portfolio_project
+    intent: Update a portfolio project
+    question: How do I change the cost or duration of a portfolio project?
+  - id: delete_portfolio_project
+    intent: Delete a portfolio project
+    question: How do I remove a project from a program's portfolio?
+  phrasing_ops: 4
   slug: yelp-portfolio-project-api
 - baseURL: https://partner-api.yelp.com/syndication/feed
   baseurl_source: declared
   description: The Quota API from Yelp — 2 operation(s) for quota.
   name: Yelp Quota API
+  phrasing_intents:
+  - id: get-quota
+    intent: Get the current API quota
+    question: How many API calls am I allowed before I hit my quota?
+  - id: get_quota_v2
+    intent: Get the current API quota (v2)
+    question: Can I get my API quota in the v2 format?
+  phrasing_ops: 2
   slug: yelp-quota-api
 - baseURL: https://partner-api.yelp.com/syndication/feed
   baseurl_source: declared
   description: The Remove API from Yelp — 1 operation(s) for remove.
   name: Yelp Remove API
+  phrasing_intents:
+  - id: remove-business-ids
+    intent: Remove business IDs from the daily feed
+    question: How do I stop businesses from appearing in the daily subscription feed?
+  phrasing_ops: 1
   slug: yelp-remove-api
 - baseURL: https://partner-api.yelp.com/
   baseurl_source: declared
   description: The Token API from Yelp — 1 operation(s) for token.
   name: Yelp Token API
+  phrasing_intents:
+  - id: get-businesses-associated-with-an-access-token
+    intent: List businesses tied to my access token
+    question: Which businesses does my access token have access to?
+  phrasing_ops: 1
   slug: yelp-token-api
 - baseURL: https://api.yelp.com
   baseurl_source: declared
   description: The Waitlist API from Yelp — 7 operation(s) for waitlist.
   name: Yelp Waitlist API
+  phrasing_intents:
+  - id: v3_business_waitlist_info
+    intent: Get a restaurant's waitlist settings
+    question: What is the maximum party size a restaurant's waitlist accepts?
+  - id: v3_business_waitlist_on-my-way
+    intent: Mark myself as on my way to a restaurant
+    question: How do I tell a restaurant I'm on my way to my table?
+  - id: v3_business_waitlist_status
+    intent: Check a restaurant's waitlist status
+    question: Is the restaurant's waitlist open right now?
+  - id: v3_business_waitlist_visits
+    intent: Join a restaurant's waitlist
+    question: How do I join the waitlist at a restaurant?
+  - id: v3_partner_restaurants
+    intent: List restaurants onboarded to my partner account
+    question: Which restaurants have I onboarded to the waitlist partner program?
+  - id: v3_visit_get
+    intent: Get details of a waitlist visit
+    question: What is my current wait time and expected seating time?
+  - id: v3_visit_cancel
+    intent: Cancel a waitlist visit
+    question: How do I cancel a waitlist visit?
+  phrasing_ops: 7
   slug: yelp-waitlist-api
 artifact_total: 136
 collections:
@@ -548,6 +932,26 @@ common:
   title: ''
   type: FinOps
   url: finops/yelp-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/yelp/terms/yelp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yelp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yelp/privacy/yelp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yelp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yelp/eligibility/yelp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yelp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yelp/ai-preferences/yelp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yelp-ai-preferences.yml
 created: '2025-02-08'
 description: Yelp connects people with great local businesses. The Yelp Fusion API gives developers programmatic access to Yelp's database of millions of local businesses, ratings, reviews, photos, events, and category taxonomy, plus the Yelp Fusion AI conversational search endpoint. Core public capabilities include business search and discovery, business details, review excerpts, autocomplete, phone and address matching, and local event search. Partner-tier APIs add reviews response, leads, advertising, reservations, waitlist, checkout, and reporting. Authentication uses a Yelp API key passed as a bearer token.
 examples:
@@ -782,18 +1186,18 @@ modified: '2026-11-05'
 name: Yelp
 nav: Providers
 network: true
-overview: 'Yelp publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Businesses API, Categories API, and 29 more. Tagged areas include Restaurant, Local Search, Reviews, Business Data, and Location.
+overview: 'Yelp publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including AI API, Businesses API, Categories API, and 29 more. Tagged areas include Restaurant, Local Search, Reviews, Business Data, and Location.
 
 
   The Yelp catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Yelp''s developer surface includes changelog, authentication, engineering blog, documentation, getting-started guide, API reference, signup flow, and 60 more developer resources.'
+  Yelp''s developer surface includes changelog, authentication, engineering blog, documentation, getting-started guide, API reference, signup flow, and 64 more developer resources.'
 plans:
 - name: Yelp Plans Pricing
   plan_count: 3
   slug: yelp-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Yelp Rate Limits
@@ -840,27 +1244,49 @@ scopes:
   slug: yelp-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 64.1
+  band: exemplar
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 17.9
+      score: 37.3
+      weight: 0.15
+    - against: base
+      contribution: -7.1
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 70.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.95
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 48
     catalog_earned: 89.0
     catalog_earned_first_party: 20.0
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.1
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 27.3
-    contract_quality: 73.0
+    contract_quality: 80.8
     developer_ergonomics: 83.9
-    discoverability: 76.7
-    operational_transparency: 57.9
+    discoverability: 86.7
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 52.0
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     contracts:
@@ -876,12 +1302,12 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 38.9
 screenshot: https://apis.io/screenshots/yelp/yelp-2026-06-20T201740.png
 security:
 - kind: authentication

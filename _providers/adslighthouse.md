@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-06'
+  score: 59.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
-  human_in_the_loop: 4
-  name: Adslighthouse Agentic Access
-  operation_count: 88
+  human_in_the_loop: 5
+  name: Ads Lighthouse Agentic Access
+  operation_count: 100
   slug: adslighthouse-agentic-access
-  summary_line: 88 operations · 32 acting · 4 human-in-the-loop
+  summary_line: 100 operations · 32 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://adslighthouse.com/api/v1
@@ -74,8 +77,8 @@ apis:
   description: The Keywords API from Ads Lighthouse — 4 operation(s) for keywords.
   name: Ads Lighthouse Keywords API
   slug: adslighthouse-keywords-api
-- baseURL: https://adslighthouse.com/api/v1
-  baseurl_source: declared
+- baseURL: https://fastgpu.co
+  baseurl_source: contract
   description: Match an AI workload to the cheapest live GPU that can run it. No key required.
   name: Ads Lighthouse Matching API
   slug: adslighthouse-matching-api
@@ -89,8 +92,9 @@ apis:
   description: The Policy API from Ads Lighthouse — 8 operation(s) for policy.
   name: Ads Lighthouse Policy API
   slug: adslighthouse-policy-api
-- baseURL: https://adslighthouse.com/api/v1
-  baseurl_source: declared
+- baseURL: https://fastgpu.co
+  baseurl_source: contract
+  conformant_ops: 2
   description: Live GPU rental prices, cheapest first. /api/v1/gpus needs no key.
   name: Ads Lighthouse Prices API
   slug: adslighthouse-prices-api
@@ -109,8 +113,8 @@ apis:
   description: The Reports API from Ads Lighthouse — 25 operation(s) for reports.
   name: Ads Lighthouse Reports API
   slug: adslighthouse-reports-api
-- baseURL: https://adslighthouse.com/api/v1
-  baseurl_source: declared
+- baseURL: https://fastgpu.co
+  baseurl_source: contract
   description: Launch and manage GPUs through FastGPU (API key required).
   name: Ads Lighthouse Router API
   slug: adslighthouse-router-api
@@ -121,6 +125,11 @@ apis:
   slug: adslighthouse-team-api
 artifact_total: 27
 common:
+- group: agent
+  href: https://artifacts.apis.io/adslighthouse/mcp/adslighthouse-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/adslighthouse-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/adslighthouse/capabilities/adslighthouse-capability-edges.yml
   title: ''
@@ -286,6 +295,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://adslighthouse.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/adslighthouse/terms/adslighthouse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adslighthouse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adslighthouse/privacy/adslighthouse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adslighthouse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adslighthouse/eligibility/adslighthouse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adslighthouse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/adslighthouse/data-license/adslighthouse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adslighthouse-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -298,7 +327,7 @@ description: Ads Lighthouse provides brand search ad monitoring for Google and B
 finops:
 - has_sources: true
   method: derived
-  name: Adslighthouse Finops
+  name: Ads Lighthouse Finops
   primary_unit: seat
   service_category: ''
   slug: adslighthouse-finops
@@ -314,21 +343,21 @@ modified: '2026-10-12'
 name: Ads Lighthouse
 nav: Providers
 network: true
-overview: 'Ads Lighthouse publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alerts API, Checks API, and 11 more. Tagged areas include Company, Advertising, Monitoring, and Brand Protection.
+overview: 'Ads Lighthouse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Alerts API, Checks API, and 11 more. Tagged areas include Company, Advertising, Monitoring, and Brand Protection.
 
 
   The Ads Lighthouse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ads Lighthouse''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
+  Ads Lighthouse''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
-- name: Adslighthouse Plans Pricing
+- name: Ads Lighthouse Plans Pricing
   plan_count: 5
   slug: adslighthouse-plans-pricing
-- name: Adslighthouse Price Estimates
+- name: Ads Lighthouse Price Estimates
   plan_count: 0
   slug: adslighthouse-price-estimates
-random_paper: 4
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -343,31 +372,54 @@ rules:
     warn: 0
   slug: adslighthouse-rules
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 56.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.65
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 57.0
     catalog_earned_first_party: 12.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.0
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 93.6
     contract_governance: 19.7
-    contract_quality: 49.5
-    developer_ergonomics: 31.5
-    discoverability: 64.3
-    operational_transparency: 17.1
-  previous_composite: 61.7
+    contract_quality: 59.1
+    developer_ergonomics: 49.4
+    discoverability: 66.7
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 3
-      marker_coverage: 21.4
+      derived: 0
+      marker_coverage: 0.0
       total: 14
     mcp: first-party
     skills: derived
@@ -376,31 +428,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/adslighthouse/adslighthouse-2026-11-03T120321.png
 security:
 - kind: authentication
-  name: Adslighthouse Authentication
+  name: Ads Lighthouse Authentication
   slug: adslighthouse-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Adslighthouse Domain Security
+  name: Ads Lighthouse Domain Security
   slug: adslighthouse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Adslighthouse Vulnerability Disclosure
+  name: Ads Lighthouse Vulnerability Disclosure
   slug: adslighthouse-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Adslighthouse Trust Center
+  name: Ads Lighthouse Trust Center
   slug: adslighthouse-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 skill_count: 3
 skills:
 - name: adslighthouse-create-and-view-project

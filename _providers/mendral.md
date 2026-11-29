@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -132,6 +136,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/mendral-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/mendral/terms/mendral-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mendral-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mendral/privacy/mendral-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mendral-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mendral/compliance/mendral-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mendral-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mendral/eligibility/mendral-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mendral-eligibility.yml
 created: '2026-07-17'
 description: Mendral, Inc. is the AI DevOps Engineer — three always-on agents for security, reliability, and performance, plus custom automations for any DevOps work specific to your stack. Built by the team behind Docker and Dagger (founders Sam Alba and Andrea Luzzardi), Mendral installs as a GitHub App and reads your CI/CD logs to review dependency PRs, pin safe package versions, surface exploitable CVEs, diagnose CI failures, fix flaky tests, and cut build times. It integrates with GitHub Actions, AWS, Google Cloud, Datadog, and Sentry, and ships a command-line client for browsing and triaging insights from the terminal or a coding agent. Y Combinator Winter 2026; based in San Francisco.
 image: https://mendral.com/og?title=Mendral
@@ -143,30 +167,41 @@ network: true
 overview: 'Mendral is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DevOps, CI/CD, Security, and Artificial Intelligence.
 
 
-  Mendral''s developer surface includes engineering blog, pricing, signup flow, support, CLI, and 16 more developer resources.'
+  Mendral''s developer surface includes engineering blog, pricing, signup flow, support, CLI, and 20 more developer resources.'
 plans:
 - name: Mendral Plans Pricing
   plan_count: 1
   slug: mendral-plans-pricing
-random_paper: 19
+random_paper: 11
 score:
   band: thin
-  composite: 29.5
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 26.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.57
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 67.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 48.2
-    operational_transparency: 28.9
+    discoverability: 55.4
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -174,7 +209,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.2
+  previous_composite: 28.6
   provenance:
     conformance: first-party
   regulatory:
@@ -183,8 +218,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

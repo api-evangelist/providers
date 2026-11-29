@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Live hosted Shopify Storefront MCP server on the Function of Beauty domain, exposing product catalog search, cart management, store policy/FAQ lookup, and product detail tools over JSON-RPC 2.0.
@@ -116,6 +120,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/function-of-beauty-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/function-of-beauty/terms/function-of-beauty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/function-of-beauty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/function-of-beauty/eligibility/function-of-beauty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/function-of-beauty-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/function-of-beauty/ai-preferences/function-of-beauty-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/function-of-beauty-ai-preferences.yml
 created: '2026-07-17'
 description: 'Function of Beauty is a direct-to-consumer beauty and personal-care brand built around personalization, best known for quiz-driven customizable hair care (shampoo and conditioner) and skin and body products formulated to an individual profile. The company sells online through a Shopify-hosted storefront. Its customer-facing programmatic surface is therefore the Shopify commerce platform: a live hosted Storefront MCP server at /api/mcp (product search, cart, policies, product details) and the Shopify Customer Account API exposed through OpenID Connect discovery on the company domain. Function of Beauty was added to the API Evangelist network as a GGV Capital portfolio company and enriched from its public discovery surface.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/function-of-beauty.png
@@ -131,18 +150,29 @@ network: true
 overview: 'Function of Beauty is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Beauty, Personal Care, and Personalization.
 
 
-  Function of Beauty''s developer surface includes engineering blog, support, signup flow, authentication, and 12 more developer resources.'
-random_paper: 23
+  Function of Beauty''s developer surface includes engineering blog, support, signup flow, authentication, and 15 more developer resources.'
+random_paper: 3
 scopes:
-- name: Function Of Beauty Scopes
+- name: Function of Beauty Scopes
   scope_count: 4
   slug: function-of-beauty-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 20.3
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 18.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.8
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -150,13 +180,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 20.3
+  previous_composite: 19.8
   provenance:
     mcp: platform-generated
   regulatory:
@@ -164,9 +194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,11 +205,11 @@ score:
 screenshot: https://apis.io/screenshots/function-of-beauty/function-of-beauty-2026-08-07T165515.png
 security:
 - kind: authentication
-  name: Function Of Beauty Authentication
+  name: Function of Beauty Authentication
   slug: function-of-beauty-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Function Of Beauty Domain Security
+  name: Function of Beauty Domain Security
   slug: function-of-beauty-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: function-of-beauty

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://rowguard-api.rowguard-api.workers.dev
@@ -53,11 +57,13 @@ apis:
   slug: rowguard-csv-validation-api
 - baseURL: https://rowguard-api.rowguard-api.workers.dev
   baseurl_source: spec
+  conformant_ops: 1
   description: The Example API from RowGuard API Catalog — 1 operation(s) for example.
   name: RowGuard API Catalog Example API
   slug: rowguard-example-api
 - baseURL: https://rowguard-api.rowguard-api.workers.dev
   baseurl_source: spec
+  conformant_ops: 0
   description: The Healthz API from RowGuard API Catalog — 1 operation(s) for healthz.
   name: RowGuard API Catalog Healthz API
   slug: rowguard-healthz-api
@@ -162,7 +168,7 @@ description: RowGuard validates UTF-8 CSV data against a caller-supplied column 
 finops:
 - has_sources: true
   method: derived
-  name: Rowguard Finops
+  name: RowGuard API Catalog Finops
   primary_unit: subscription
   service_category: ''
   slug: rowguard-finops
@@ -176,7 +182,7 @@ modified: '2026-09-13'
 name: RowGuard API Catalog
 nav: Providers
 network: true
-overview: 'RowGuard API Catalog publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: CSV validation API, Example API, and Healthz API. Tagged areas include CSV, Validation, Data Quality, Import, and Automation.
+overview: 'RowGuard API Catalog publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: CSV validation API, Example API, and Healthz API. Tagged areas include CSV, Validation, Data Quality, Import, and Automation.
 
 
   The RowGuard API Catalog catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -184,16 +190,16 @@ overview: 'RowGuard API Catalog publishes 3 API contracts indexed on the [APIs.i
 
   RowGuard API Catalog''s developer surface includes authentication, documentation, pricing, and 18 more developer resources.'
 plans:
-- name: Rowguard Plans Pricing
+- name: RowGuard API Catalog Plans Pricing
   plan_count: 4
   slug: rowguard-plans-pricing
-- name: Rowguard Price Estimates
+- name: RowGuard API Catalog Price Estimates
   plan_count: 0
   slug: rowguard-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 9
-  name: Rowguard Rate Limits
+  name: RowGuard API Catalog Rate Limits
   slug: rowguard-rate-limits
 rules:
 - authorship: generated
@@ -210,23 +216,34 @@ rules:
   slug: rowguard-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 47.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.5
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 61.5
     catalog_earned_first_party: 24.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 49.0
+    contract_quality: 55.6
     developer_ergonomics: 49.4
-    discoverability: 71.4
-    operational_transparency: 47.4
-  previous_composite: 48.6
+    discoverability: 78.6
+    operational_transparency: 42.9
+  previous_composite: 49.5
   provenance:
     conformance: derived
     contracts:
@@ -242,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -252,15 +269,15 @@ score:
 screenshot: https://apis.io/screenshots/rowguard/rowguard-2026-10-11T125426.png
 security:
 - kind: authentication
-  name: Rowguard Authentication
+  name: RowGuard API Catalog Authentication
   slug: rowguard-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rowguard Domain Security
+  name: RowGuard API Catalog Domain Security
   slug: rowguard-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Rowguard Vulnerability Disclosure
+  name: RowGuard API Catalog Vulnerability Disclosure
   slug: rowguard-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Sailpoint Agentic Access
+  name: SailPoint Agentic Access
   operation_count: 30
   slug: sailpoint-agentic-access
   summary_line: 30 operations · 14 acting
@@ -323,22 +328,47 @@ common:
   title: ''
   type: Identity Security Cloud Documentation
   url: https://developer.sailpoint.com/docs/
+- group: commercial
+  href: https://artifacts.apis.io/sailpoint/terms/sailpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sailpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sailpoint/privacy/sailpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sailpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sailpoint/eligibility/sailpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sailpoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sailpoint/ai-preferences/sailpoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sailpoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sailpoint/data-license/sailpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sailpoint-data-license.yml
 created: '2025-02-17'
 description: Enterprise identity security and governance platform providing identity management, access governance, and compliance solutions for workforce and non-employee identities. SailPoint delivers cloud-native IAM, certification automation, role mining, AI-driven recommendations, and developer-friendly APIs for integrating identity into any workflow.
 examples:
 - key_count: 6
-  name: Sailpoint Certification Decision Example
+  name: SailPoint Certification Decision Example
   slug: sailpoint-certification-decision-example
 - key_count: 6
-  name: Sailpoint Create Access Profile Example
+  name: SailPoint Create Access Profile Example
   slug: sailpoint-create-access-profile-example
 - key_count: 6
-  name: Sailpoint List Identities Example
+  name: SailPoint List Identities Example
   slug: sailpoint-list-identities-example
 finops:
 - has_sources: true
   method: generated
-  name: Sailpoint Finops
+  name: SailPoint Finops
   primary_unit: ''
   service_category: Identity Security / IGA
   slug: sailpoint-finops
@@ -478,10 +508,10 @@ json_schemas:
   property_count: 3
   slug: sailpoint-taskresultsimplified
 json_structures:
-- name: Sailpoint Identity Security Cloud Structure
+- name: SailPoint Identity Security Cloud Structure
   property_count: 0
   slug: sailpoint-identity-security-cloud-structure
-- name: Sailpoint Structure
+- name: SailPoint Structure
   property_count: 0
   slug: sailpoint-structure
 jsonld:
@@ -494,21 +524,21 @@ modified: '2026-05-19'
 name: SailPoint
 nav: Providers
 network: true
-overview: 'SailPoint publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Profiles API, Certifications API, Identities API, and 4 more. Tagged areas include Access Governance, Compliance, Identity and Access Management, Identity Security, and Security.
+overview: 'SailPoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Access Profiles API, Certifications API, Identities API, and 4 more. Tagged areas include Access Governance, Compliance, Identity and Access Management, Identity Security, and Security.
 
 
   The SailPoint catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SailPoint''s developer surface includes authentication, getting-started guide, engineering blog, support, CLI, tooling, and 46 more developer resources.'
+  SailPoint''s developer surface includes authentication, getting-started guide, engineering blog, support, CLI, tooling, and 51 more developer resources.'
 plans:
-- name: Sailpoint Plans Pricing
+- name: SailPoint Plans Pricing
   plan_count: 1
   slug: sailpoint-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Sailpoint Rate Limits
+  name: SailPoint Rate Limits
   slug: sailpoint-rate-limits
 rules:
 - authorship: generated
@@ -535,15 +565,32 @@ rules:
     warn: 6
   slug: sailpoint-rules
 scopes:
-- name: Sailpoint Scopes
+- name: SailPoint Scopes
   scope_count: 11
   slug: sailpoint-scopes
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 54.6
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.26
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 58.4
     catalog_earned_first_party: 0.0
     catalog_gap: 56.6
@@ -551,18 +598,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 67.8
+    contract_quality: 76.3
     developer_ergonomics: 78.6
     discoverability: 57.1
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.6
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     contracts:
@@ -575,9 +622,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -585,11 +632,11 @@ score:
 screenshot: https://apis.io/screenshots/sailpoint/sailpoint-2026-06-20T193336.png
 security:
 - kind: authentication
-  name: Sailpoint Authentication
+  name: SailPoint Authentication
   slug: sailpoint-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sailpoint Domain Security
+  name: SailPoint Domain Security
   slug: sailpoint-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sailpoint

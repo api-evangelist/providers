@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-driven commerce surface for the AMUSED Co store implemented with the Universal Commerce Protocol (UCP) over MCP: catalog search/lookup, cart, checkout, fulfillment, discount and order capabiliti'
@@ -108,6 +112,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/thamarah-al-jill-co-llc/terms/thamarah-al-jill-co-llc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thamarah-al-jill-co-llc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thamarah-al-jill-co-llc/eligibility/thamarah-al-jill-co-llc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thamarah-al-jill-co-llc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/thamarah-al-jill-co-llc/data-license/thamarah-al-jill-co-llc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thamarah-al-jill-co-llc-data-license.yml
 created: '2026-07-17'
 description: 'Thamarah Al-Jill Co LLC operates AMUSED Co (amusedco.com), a Saudi Arabia-based online marketplace for authenticated, curated pre-loved luxury — designer handbags and women''s clothing from houses such as Louis Vuitton, Hermes and Chanel at up to 70% off retail. Under a "Resell, Rebuy, Relove" model, buyers shop verified second-hand pieces (backed by a one-year authentication money-back guarantee) and sellers list their own unused items; payment options include credit card, Mada and Tamara. The store is a 500 Global portfolio company. It is built on Shopify and is fully agent-native: it publishes an /llms.txt agent guide and implements the Universal Commerce Protocol (UCP) over an MCP endpoint, with Shopify Customer Accounts OpenID Connect for buyer authentication.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/thamarah-al-jill-co-llc.png
@@ -123,18 +142,29 @@ network: true
 overview: 'Thamarah Al-Jill Co LLC is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Marketplace, Luxury, and Resale.
 
 
-  Thamarah Al-Jill Co LLC''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 15
+  Thamarah Al-Jill Co LLC''s developer surface includes authentication and 15 more developer resources.'
+random_paper: 17
 scopes:
-- name: Thamarah Al Jill Co Llc Scopes
+- name: Thamarah Al-Jill Co LLC Scopes
   scope_count: 4
   slug: thamarah-al-jill-co-llc-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
   composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 17.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.52
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -142,7 +172,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 13.7
@@ -166,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/thamarah-al-jill-co-llc/thamarah-al-jill-co-llc-2026-09-02T163322.png
 security:
 - kind: authentication
-  name: Thamarah Al Jill Co Llc Authentication
+  name: Thamarah Al-Jill Co LLC Authentication
   slug: thamarah-al-jill-co-llc-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Thamarah Al Jill Co Llc Domain Security
+  name: Thamarah Al-Jill Co LLC Domain Security
   slug: thamarah-al-jill-co-llc-domain-security
   summary_line: HSTS · DMARC
 skill_count: 1

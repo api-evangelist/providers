@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -239,6 +243,36 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/metrilo-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/metrilo/terms/metrilo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metrilo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metrilo/privacy/metrilo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metrilo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metrilo/compliance/metrilo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/metrilo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/metrilo/eligibility/metrilo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metrilo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metrilo/ai-preferences/metrilo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metrilo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metrilo/data-license/metrilo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metrilo-data-license.yml
 created: '2026-07-17'
 description: Metrilo is a plug-and-play ecommerce growth platform that combines real-time analytics, an ecommerce CRM, and email marketing for online brands. Founded in 2014 and acquired by Brevo (formerly Sendinblue) in 2021, Metrilo tracks visitor and customer behavior, builds rich customer profiles with 30+ segmentation filters, and powers retention-focused email campaigns. Developers integrate via official plugins for WooCommerce, Magento, and OpenCart, a client-side JavaScript tracking library (window.metrilo), and a server-side ingestion API at trk.mtrl.me/v2 that pushes customers, categories, products, and orders using an API Token plus an HMAC-SHA256 X-Digest request signature.
 finops:
@@ -255,13 +289,13 @@ modified: '2026-08-13'
 name: Metrilo
 nav: Providers
 network: true
-overview: 'Metrilo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Category API, Customer API, Order API, and 1 more. Tagged areas include Company, E-Commerce, Analytics, CRM, and Email Marketing.
+overview: 'Metrilo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Category API, Customer API, Order API, and 1 more. Tagged areas include Company, E-Commerce, Analytics, CRM, and Email Marketing.
 
 
   The Metrilo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Metrilo''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 27 more developer resources.'
+  Metrilo''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Metrilo Plans Pricing
   plan_count: 6
@@ -269,7 +303,7 @@ plans:
 - name: Metrilo Price Estimates
   plan_count: 0
   slug: metrilo-price-estimates
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Metrilo Rate Limits
@@ -289,9 +323,26 @@ rules:
   slug: metrilo-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.36
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -299,13 +350,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 47.4
+    contract_quality: 51.7
     developer_ergonomics: 60.1
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 60.8
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -325,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

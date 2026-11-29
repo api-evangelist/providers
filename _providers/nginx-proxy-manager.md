@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 4
@@ -57,51 +61,161 @@ apis:
   baseurl_source: spec
   description: The Audit Log API from Nginx Proxy Manager — 2 operation(s) for audit log.
   name: Nginx Proxy Manager Audit Log API
+  phrasing_intents:
+  - id: getAuditLog
+    intent: List the admin audit log
+    question: Who changed settings in Nginx Proxy Manager recently?
+  - id: getAuditLogById
+    intent: Get one audit log entry
+    question: What did a specific admin action record say?
+  phrasing_ops: 2
   slug: nginx-proxy-manager-audit-log-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Logs API from Nginx Proxy Manager — 2 operation(s) for logs.
   name: Nginx Proxy Manager Logs API
+  phrasing_intents:
+  - id: getLogsSources
+    intent: List sources of logs
+    question: Which log sources are available in Nginx Proxy Manager?
+  - id: getLogsTail
+    intent: Read the latest log lines
+    question: How do I see the most recent Nginx logs in real time?
+  phrasing_ops: 2
   slug: nginx-proxy-manager-logs-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Nginx API from Nginx Proxy Manager — 26 operation(s) for nginx.
   name: Nginx Proxy Manager Nginx API
+  phrasing_intents:
+  - id: getNginxAccessLists
+    intent: List Nginx access lists
+    question: Which IP access lists are configured for my Nginx hosts?
+  - id: postNginxAccessLists
+    intent: Create an Nginx access list
+    question: How do I restrict access to a host by IP range?
+  - id: getNginxAccessListsByListID
+    intent: Get an Nginx access list
+    question: What IPs are in one Nginx access list?
+  - id: putNginxAccessListsByListID
+    intent: Replace an Nginx access list
+    question: How do I overwrite all entries in an existing access list?
+  - id: deleteNginxAccessListsByListID
+    intent: Delete an Nginx access list
+    question: How do I remove an IP access list?
+  - id: getNginxCertificates
+    intent: List Nginx certificates
+    question: Which SSL certificates are installed on my Nginx hosts?
+  - id: postNginxCertificates
+    intent: Create an Nginx certificate
+    question: How do I add a new SSL certificate to an Nginx host?
+  - id: getNginxCertificatesDnsProviders
+    intent: List DNS providers for Nginx certificates
+    question: Which DNS providers can I use to issue Nginx certificates?
+  phrasing_ops: 43
   slug: nginx-proxy-manager-nginx-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Nginx Proxy Manager API API from Nginx Proxy Manager — 1 operation(s) for nginx proxy manager api.
   name: Nginx Proxy Manager Nginx Proxy Manager API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the root of the API
+    question: What does the root of the Nginx Proxy Manager API return?
+  phrasing_ops: 1
   slug: nginx-proxy-manager-nginx-proxy-manager-api-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Reports API from Nginx Proxy Manager — 1 operation(s) for reports.
   name: Nginx Proxy Manager Reports API
+  phrasing_intents:
+  - id: getReportsHosts
+    intent: Get the hosts report
+    question: What hosts are in my Nginx Proxy Manager setup?
+  phrasing_ops: 1
   slug: nginx-proxy-manager-reports-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Schema API from Nginx Proxy Manager — 1 operation(s) for schema.
   name: Nginx Proxy Manager Schema API
+  phrasing_intents:
+  - id: getSchema
+    intent: Get the API schema
+    question: What does the Nginx Proxy Manager API schema look like?
+  phrasing_ops: 1
   slug: nginx-proxy-manager-schema-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Settings API from Nginx Proxy Manager — 2 operation(s) for settings.
   name: Nginx Proxy Manager Settings API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get all settings
+    question: What are the current Nginx Proxy Manager settings?
+  - id: getSettingsBySettingID
+    intent: Get one setting
+    question: How do I read a single setting by its ID?
+  - id: putSettingsBySettingID
+    intent: Replace a setting
+    question: How do I overwrite one setting's value?
+  phrasing_ops: 3
   slug: nginx-proxy-manager-settings-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Tokens API from Nginx Proxy Manager — 2 operation(s) for tokens.
   name: Nginx Proxy Manager Tokens API
+  phrasing_intents:
+  - id: getTokens
+    intent: List my API tokens
+    question: Which API tokens have I created?
+  - id: postTokens
+    intent: Create an API token
+    question: How do I generate a new API token?
+  - id: postTokens2fa
+    intent: Create a 2FA token
+    question: Can I generate a token for two-factor authentication?
+  phrasing_ops: 3
   slug: nginx-proxy-manager-tokens-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Users API from Nginx Proxy Manager — 8 operation(s) for users.
   name: Nginx Proxy Manager Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: Who are the users in my Nginx Proxy Manager instance?
+  - id: postUsers
+    intent: Create a user
+    question: How do I add a new user to Nginx Proxy Manager?
+  - id: getUsersByUserID
+    intent: Get a user
+    question: What are the details of one user?
+  - id: putUsersByUserID
+    intent: Replace a user
+    question: How do I overwrite a user's profile?
+  - id: deleteUsersByUserID
+    intent: Delete a user
+    question: How do I remove a user account?
+  - id: postUsersByUserID2fa
+    intent: Set up 2FA for a user
+    question: How do I turn on two-factor authentication for a user?
+  - id: getUsersByUserID2fa
+    intent: Get a user's 2FA settings
+    question: Is two-factor authentication enabled for a user?
+  - id: deleteUsersByUserID2fa
+    intent: Disable a user's 2FA
+    question: How do I turn off two-factor authentication for a user?
+  phrasing_ops: 13
   slug: nginx-proxy-manager-users-api
 - baseURL: http://127.0.0.1:81/api
   baseurl_source: spec
   description: The Version API from Nginx Proxy Manager — 1 operation(s) for version.
   name: Nginx Proxy Manager Version API
+  phrasing_intents:
+  - id: getVersionCheck
+    intent: Check for a new Nginx Proxy Manager version
+    question: Is there a newer version of Nginx Proxy Manager available?
+  phrasing_ops: 1
   slug: nginx-proxy-manager-version-api
 artifact_total: 18
 common:
@@ -187,7 +301,7 @@ modified: '2026-10-28'
 name: Nginx Proxy Manager
 nav: Providers
 network: true
-overview: 'Nginx Proxy Manager publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Log API, Logs API, Nginx API, and 8 more. Tagged areas include Company, Open Source, Docker, NGINX, and Proxy.
+overview: 'Nginx Proxy Manager publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Audit Log API, Logs API, Nginx API, and 8 more. Tagged areas include Company, Open Source, Docker, NGINX, and Proxy.
 
 
   The Nginx Proxy Manager catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -198,7 +312,7 @@ plans:
 - name: Nginx Proxy Manager Plans Pricing
   plan_count: 0
   slug: nginx-proxy-manager-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Nginx Proxy Manager Rate Limits
@@ -223,23 +337,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 22.3
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.85
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 38.3
-    developer_ergonomics: 17.9
+    contract_quality: 43.7
+    developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 24.5
+    operational_transparency: 4.8
+  previous_composite: 24.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,9 +385,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

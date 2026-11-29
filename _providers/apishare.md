@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ApiShare provides a unified catalog of APIs, applications, assets, MCP servers, and AI agents with role-based visibility, configurable lifecycle workflows, subscription management, and built-in audita
@@ -131,6 +135,11 @@ common:
   title: ''
   type: Contact
   url: https://www.apishare.cloud/contacts
+- group: other
+  href: https://artifacts.apis.io/apishare/compliance/apishare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apishare-compliance.yml
 created: '2025-01-08'
 description: ApiShare is an API governance platform that provides a unified operational model for API lifecycle management, access control, catalog management, and asset reuse across organizations. It operates as a native component of an Internal Developer Platform, enabling self-service, standardized, and secure API governance without replacing existing systems.
 features:
@@ -157,7 +166,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apishare Finops
+  name: ApiShare Finops
   primary_unit: request
   service_category: API
   slug: apishare-finops
@@ -186,21 +195,32 @@ network: true
 overview: 'ApiShare is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Governance, API Lifecycle, API Management, Catalog, and Governance.
 
 
-  ApiShare''s developer surface includes changelog, support, documentation, pricing, engineering blog, release notes, and 13 more developer resources.'
+  ApiShare''s developer surface includes changelog, support, documentation, pricing, engineering blog, release notes, and 14 more developer resources.'
 plans:
-- name: Apishare Plans Pricing
+- name: ApiShare Plans Pricing
   plan_count: 2
   slug: apishare-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Apishare Rate Limits
+  name: ApiShare Rate Limits
   slug: apishare-rate-limits
 score:
-  band: thin
-  composite: 27.9
+  band: emerging
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 25.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.48
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -208,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 27.9
+    operational_transparency: 14.3
+  previous_composite: 25.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -223,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -234,11 +254,11 @@ score:
 screenshot: https://apis.io/screenshots/apishare/apishare-2026-06-20T172257.png
 security:
 - kind: domain-security
-  name: Apishare Domain Security
+  name: ApiShare Domain Security
   slug: apishare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Apishare Trust Center
+  name: ApiShare Trust Center
   slug: apishare-trust-center
   summary_line: ISO 9001, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, ISO 37001, ISO 45001, ISO 14001
 slug: apishare

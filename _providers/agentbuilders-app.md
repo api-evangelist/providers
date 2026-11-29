@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: AgentBuilders API provides endpoints for deploying AI agents, managing apps, storage, authentication, and usage metrics.
@@ -50,7 +54,7 @@ apis:
   description: 'AgentBuilders API as documented publicly: 57 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: AgentBuilders API
   slug: agentbuilders-app-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: operate
   href: https://artifacts.apis.io/agentbuilders-app/rate-limits/agentbuilders-app-rate-limits.yml
@@ -192,6 +196,31 @@ common:
   title: ''
   type: AcceptableUse
   url: https://agentbuilders.app/acceptable-use
+- group: commercial
+  href: https://artifacts.apis.io/agentbuilders-app/terms/agentbuilders-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentbuilders-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentbuilders-app/privacy/agentbuilders-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentbuilders-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentbuilders-app/eligibility/agentbuilders-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentbuilders-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentbuilders-app/ai-preferences/agentbuilders-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentbuilders-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentbuilders-app/data-license/agentbuilders-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentbuilders-app-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation site renders content via JavaScript, preventing automated retrieval of the OpenAPI spec.
@@ -202,6 +231,14 @@ coverage:
   state: unreadable
 created: '2026-10-31'
 description: AgentBuilders provides a deployment platform for AI agents, enabling developers to deploy full-stack applications with database, authentication, storage, and access to 25 AI models via a single API call. The service automates infrastructure provisioning, offering features such as vector search, scheduled jobs, custom domains, email, and monitoring, targeting AI coding agents like Claude, Cursor, and Copilot.
+finops:
+- has_sources: true
+  method: derived
+  name: AgentBuilders Finops
+  primary_unit: seat
+  service_category: ''
+  slug: agentbuilders-app-finops
+  template: false
 image: https://agentbuilders.app/og-image.png
 json_schemas:
 - name: GetV1AppsMyAppWebsiteImportResponse
@@ -242,15 +279,15 @@ overview: 'AgentBuilders is listed with 2 APIs on the [APIs.io](https://apis.io/
   The AgentBuilders catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentBuilders'' developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
+  AgentBuilders'' developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, pricing, and 28 more developer resources.'
 plans:
-- name: Agentbuilders App Plans Pricing
+- name: AgentBuilders Plans Pricing
   plan_count: 7
   slug: agentbuilders-app-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Agentbuilders App Rate Limits
+  name: AgentBuilders Rate Limits
   slug: agentbuilders-app-rate-limits
 rules:
 - authorship: generated
@@ -267,23 +304,34 @@ rules:
   slug: agentbuilders-app-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 50.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.08
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 81.8
+    artifact_dirs: 30
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 26.3
-    developer_ergonomics: 42.9
-    discoverability: 56.7
-    operational_transparency: 36.8
-  previous_composite: 48.5
+    contract_quality: 30.1
+    developer_ergonomics: 59.5
+    discoverability: 70.0
+    operational_transparency: 38.1
+  previous_composite: 50.8
   provenance:
     conformance: first-party
     contracts:
@@ -301,25 +349,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentbuilders App Authentication
+  name: AgentBuilders Authentication
   slug: agentbuilders-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentbuilders App Domain Security
+  name: AgentBuilders Domain Security
   slug: agentbuilders-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentbuilders App Vulnerability Disclosure
+  name: AgentBuilders Vulnerability Disclosure
   slug: agentbuilders-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agentbuilders-app

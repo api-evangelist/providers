@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -89,6 +93,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/magnusmetal/
+- group: commercial
+  href: https://artifacts.apis.io/magnusmetal/terms/magnusmetal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/magnusmetal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/magnusmetal/privacy/magnusmetal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/magnusmetal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/magnusmetal/eligibility/magnusmetal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/magnusmetal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/magnusmetal/ai-preferences/magnusmetal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/magnusmetal-ai-preferences.yml
 coverage:
   checked: '2026-08-25'
   detail: Magnus Metal manufactures metal castings and Digital Casting machines; its entire public web presence is six WordPress pages plus job listings, with no developer, docs or API section anywhere in its sitemap, and api./docs./developer.magnusmetal.com do not resolve in DNS.
@@ -116,21 +140,32 @@ network: true
 overview: 'MagnusMetal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Advanced Manufacturing, Metal Casting, and 3D Printing.
 
 
-  MagnusMetal''s developer surface includes support and 10 more developer resources.'
+  MagnusMetal''s developer surface includes support and 14 more developer resources.'
 plans:
-- name: Magnusmetal Plans Pricing
+- name: MagnusMetal Plans Pricing
   plan_count: 0
   slug: magnusmetal-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Magnusmetal Rate Limits
+  name: MagnusMetal Rate Limits
   slug: magnusmetal-rate-limits
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.37
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,7 +173,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -152,15 +187,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 10.5
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,7 +205,7 @@ score:
 screenshot: https://apis.io/screenshots/magnusmetal/magnusmetal-2026-09-02T150402.png
 security:
 - kind: domain-security
-  name: Magnusmetal Domain Security
+  name: MagnusMetal Domain Security
   slug: magnusmetal-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: magnusmetal

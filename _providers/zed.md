@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zed-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/zed/terms/zed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zed/privacy/zed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zed/eligibility/zed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zed-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zed/data-license/zed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zed-data-license.yml
 created: '2026-07-17'
 description: Zed is a BSP-supervised fintech building a premium consumer credit card for Southeast Asians, headquartered in Manila with an engineering team in San Francisco. Its flagship product is the Zed Card, a Titanium Mastercard with no foreign transaction fees, no annual fees, flexible installments, and an accompanying mobile app that offers real-time statements, spend notifications, and unlimited self-destructing virtual cards for online purchases. The company raised a $16.5M Series A led by Accel with participation from Valar Ventures and fintech operators from Nubank, Square, and Mercury. Zed is a consumer-facing financial product and does not currently publish a public developer API, SDKs, or developer documentation.
 image: https://www.zed.co/wp-content/uploads/2024/01/svgexport-1.svg
@@ -76,13 +100,24 @@ network: true
 overview: 'Zed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Credit Cards, Payments, and Mastercard.
 
 
-  Zed''s developer surface includes signup flow, support, and 4 more developer resources.'
+  Zed''s developer surface includes signup flow, support, and 8 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 13.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -103,15 +138,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 11.6
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

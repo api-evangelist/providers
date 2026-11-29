@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Bank Of New York Mellon Agentic Access
+  name: BNY Mellon Agentic Access
   operation_count: 9
   slug: bank-of-new-york-mellon-agentic-access
   summary_line: 9 operations · 2 acting
@@ -244,7 +248,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bank Of New York Mellon Finops
+  name: BNY Mellon Finops
   primary_unit: request
   service_category: API
   slug: bank-of-new-york-mellon-finops
@@ -342,7 +346,7 @@ modified: '2026-05-19'
 name: BNY Mellon
 nav: Providers
 network: true
-overview: 'BNY Mellon publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Balances API, Funds Transfers API, and 2 more. Tagged areas include Asset Servicing, Banking, Institutional Banking, Payments, and Treasury.
+overview: 'BNY Mellon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Balances API, Funds Transfers API, and 2 more. Tagged areas include Asset Servicing, Banking, Institutional Banking, Payments, and Treasury.
 
 
   The BNY Mellon catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -350,7 +354,7 @@ overview: 'BNY Mellon publishes 5 API contracts indexed on the [APIs.io](https:/
 
   BNY Mellon''s developer surface includes authentication, engineering blog, documentation, and 16 more developer resources.'
 plans:
-- name: Bank Of New York Mellon Plans Pricing
+- name: BNY Mellon Plans Pricing
   plan_count: 3
   slug: bank-of-new-york-mellon-plans-pricing
 press:
@@ -369,10 +373,10 @@ press:
 - date: ''
   title: BNY Shares Jump 65% As AI Hiring Push Accelerates
   url: https://finance.yahoo.com/sectors/technology/articles/bny-shares-jump-65-ai-115004909.html
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Bank Of New York Mellon Rate Limits
+  name: BNY Mellon Rate Limits
   slug: bank-of-new-york-mellon-rate-limits
 rules:
 - authorship: generated
@@ -410,13 +414,30 @@ rules:
     warn: 6
   slug: bny-mellon-spectral-rules
 scopes:
-- name: Bank Of New York Mellon Scopes
+- name: BNY Mellon Scopes
   scope_count: 5
   slug: bank-of-new-york-mellon-scopes
   summary_line: 5 scopes · clientCredentials
 score:
   band: thin
-  composite: 31.7
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.05
   coverage:
     artifact_dirs: 23
     catalog_earned: 60.0
@@ -426,13 +447,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 52.6
+    contract_quality: 57.3
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.7
+    operational_transparency: 11.9
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     contracts:
@@ -445,9 +466,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -455,11 +476,11 @@ score:
 screenshot: https://apis.io/screenshots/bank-of-new-york-mellon/bank-of-new-york-mellon-2026-06-20T172950.png
 security:
 - kind: authentication
-  name: Bank Of New York Mellon Authentication
+  name: BNY Mellon Authentication
   slug: bank-of-new-york-mellon-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Bank Of New York Mellon Domain Security
+  name: BNY Mellon Domain Security
   slug: bank-of-new-york-mellon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bank-of-new-york-mellon

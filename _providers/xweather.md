@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -129,6 +133,11 @@ collections:
   name: Xweather Weather API
   slug: open-xweather-weather-api
 common:
+- group: other
+  href: https://artifacts.apis.io/xweather/capabilities/xweather-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/xweather-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/xweather/plans/xweather-plans-pricing.yml
   title: ''
@@ -402,18 +411,18 @@ modified: '2026-10-06'
 name: Xweather
 nav: Providers
 network: true
-overview: 'Xweather publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Air Quality API, Alerts API, Conditions API, and 6 more. Tagged areas include Air Quality, Company, Data, Forecast, and Lightning.
+overview: 'Xweather publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Air Quality API, Alerts API, Conditions API, and 6 more. Tagged areas include Air Quality, Company, Data, Forecast, and Lightning.
 
 
   The Xweather catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Xweather''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, pricing, code examples, and 28 more developer resources.'
+  Xweather''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, pricing, code examples, and 29 more developer resources.'
 plans:
 - name: Xweather Plans Pricing
   plan_count: 1
   slug: xweather-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Xweather Rate Limits
@@ -444,23 +453,34 @@ rules:
   slug: xweather-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 45.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.19
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 67.0
     catalog_earned_first_party: 8.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 33.3
-    contract_quality: 61.2
+    contract_quality: 68.6
     developer_ergonomics: 42.9
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 44.3
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     contracts:
@@ -473,9 +493,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

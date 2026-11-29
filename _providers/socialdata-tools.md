@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 10
   human_in_the_loop: 0
-  name: Socialdata Tools Agentic Access
-  operation_count: 144
+  name: socialdata-tools Agentic Access
+  operation_count: 50
   slug: socialdata-tools-agentic-access
-  summary_line: 144 operations · 24 acting
+  summary_line: 50 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://api.socialdata.tools
@@ -70,7 +73,7 @@ apis:
   description: Endpoints for managing your SocialData account
   name: socialdata-tools SocialData Account Management API
   slug: socialdata-tools-socialdata-account-management-api
-artifact_total: 22
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Socialdata Tools Webhooks
@@ -213,8 +216,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://socialdata.tools/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/socialdata-tools/terms/socialdata-tools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/socialdata-tools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/socialdata-tools/privacy/socialdata-tools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/socialdata-tools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/socialdata-tools/eligibility/socialdata-tools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/socialdata-tools-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/socialdata-tools/data-license/socialdata-tools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/socialdata-tools-data-license.yml
 created: '2026-10-31'
 description: SocialData Tools provides a public API for accessing X (formerly Twitter) data on a per‑result pricing model. Users can retrieve profiles, tweets, followers, mentions, and related analytics via simple REST endpoints without needing OAuth or complex SDKs. The service emphasizes ease‑of‑use, transparent pricing ($0.20 per 1,000 results), and instant access for developers, data scientists, and AI assistants. It offers comprehensive documentation, quick‑start guides, and a sandbox for testing. The platform aims to democratize public social media data for research, monitoring, and application development.
+finops:
+- has_sources: true
+  method: derived
+  name: socialdata-tools Finops
+  primary_unit: ''
+  service_category: ''
+  slug: socialdata-tools-finops
+  template: true
 image: https://socialdata.tools/og/OGCard-Main.png
 json_schemas:
 - name: Community
@@ -232,6 +263,15 @@ json_schemas:
 - name: TweetWithMarkdown
   property_count: 30
   slug: socialdata-tools-tweet-with-markdown
+- name: UserCommentedResponse
+  property_count: 3
+  slug: socialdata-tools-user-commented-response
+- name: UserFollowingResponse
+  property_count: 5
+  slug: socialdata-tools-user-following-response
+- name: UserRetweetedResponse
+  property_count: 5
+  slug: socialdata-tools-user-retweeted-response
 - name: User
   property_count: 18
   slug: socialdata-tools-user
@@ -245,21 +285,21 @@ modified: '2026-10-31'
 name: socialdata-tools
 nav: Providers
 network: true
-overview: 'socialdata-tools publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Monitoring API, Social Actions API, and 1 more. Tagged areas include Company, Social Media, Data, and Public APIs.
+overview: 'socialdata-tools publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data API, Monitoring API, Social Actions API, and 1 more. Tagged areas include Company, Social Media, Data, and Public APIs.
 
 
   The socialdata-tools catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  socialdata-tools'' developer surface includes authentication, API reference, documentation, getting-started guide, pricing, support, and 24 more developer resources.'
+  socialdata-tools'' developer surface includes authentication, API reference, documentation, getting-started guide, pricing, support, and 28 more developer resources.'
 plans:
-- name: Socialdata Tools Plans Pricing
+- name: socialdata-tools Plans Pricing
   plan_count: 8
   slug: socialdata-tools-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Socialdata Tools Rate Limits
+  name: socialdata-tools Rate Limits
   slug: socialdata-tools-rate-limits
 rules:
 - authorship: generated
@@ -275,24 +315,47 @@ rules:
     warn: 1
   slug: socialdata-tools-rules
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.07
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 74.3
-    developer_ergonomics: 29.2
-    discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 59.6
+    developer_ergonomics: 56.5
+    discoverability: 64.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,22 +371,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/socialdata-tools/socialdata-tools-2026-11-03T143422.png
 security:
 - kind: authentication
-  name: Socialdata Tools Authentication
+  name: socialdata-tools Authentication
   slug: socialdata-tools-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Socialdata Tools Domain Security
+  name: socialdata-tools Domain Security
   slug: socialdata-tools-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

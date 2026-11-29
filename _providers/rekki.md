@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Rekki Agentic Access
+  name: REKKI Agentic Access
   operation_count: 32
   slug: rekki-agentic-access
   summary_line: 32 operations · 23 acting
@@ -205,14 +209,14 @@ modified: '2026-07-21'
 name: REKKI
 nav: Providers
 network: true
-overview: 'REKKI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Connect Customers API, General API, and 2 more. Tagged areas include Company, Food, Wholesale, Ordering, and Restaurant.
+overview: 'REKKI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Catalog API, Connect Customers API, General API, and 2 more. Tagged areas include Company, Food, Wholesale, Ordering, and Restaurant.
 
 
   The REKKI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   REKKI''s developer surface includes getting-started guide, support, documentation, API reference, authentication, and 18 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -228,9 +232,26 @@ rules:
   slug: rekki-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 35.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -238,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 40.9
+    contract_quality: 45.8
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 39.7
+    operational_transparency: 4.8
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -260,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -270,11 +291,11 @@ score:
 screenshot: https://apis.io/screenshots/rekki/rekki-2026-09-02T153301.png
 security:
 - kind: authentication
-  name: Rekki Authentication
+  name: REKKI Authentication
   slug: rekki-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rekki Domain Security
+  name: REKKI Domain Security
   slug: rekki-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 2

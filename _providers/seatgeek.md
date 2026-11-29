@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Seatgeek Agentic Access
+  name: SeatGeek Agentic Access
   operation_count: 9
   slug: seatgeek-agentic-access
   summary_line: 9 operations
@@ -216,12 +220,12 @@ created: '2026-05-02'
 description: SeatGeek is a live event ticketing and discovery platform that aggregates ticket inventory from multiple sources and provides a transparent, data-driven ticket buying experience. The SeatGeek Platform API gives developers access to a canonical dataset of live events including concerts, sports, and theater performances, along with performer and venue information, seating maps, ticket pricing, and personalized event recommendations. The API uses HTTP Basic Auth or query parameter authentication with a client ID and supports RESTful access to events, performers, venues, and taxonomies.
 examples:
 - key_count: 2
-  name: Seatgeek List Events Example
+  name: SeatGeek List Events Example
   slug: seatgeek-list-events-example
 finops:
 - has_sources: false
   method: generated
-  name: Seatgeek Finops
+  name: SeatGeek Finops
   primary_unit: request
   service_category: API
   slug: seatgeek-finops
@@ -232,7 +236,7 @@ json_schemas:
   property_count: 14
   slug: seatgeek-event
 json_structures:
-- name: Seatgeek Event Structure
+- name: SeatGeek Event Structure
   property_count: 13
   slug: seatgeek-event-structure
 jsonld:
@@ -252,7 +256,7 @@ modified: '2026-05-19'
 name: SeatGeek
 nav: Providers
 network: true
-overview: 'SeatGeek publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Performers API, Recommendations API, and 2 more. Tagged areas include Event, Ticketing, Live Events, Concerts, and Sports.
+overview: 'SeatGeek publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Events API, Performers API, Recommendations API, and 2 more. Tagged areas include Event, Ticketing, Live Events, Concerts, and Sports.
 
 
   The SeatGeek catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -260,13 +264,13 @@ overview: 'SeatGeek publishes 5 API contracts indexed on the [APIs.io](https://a
 
   SeatGeek''s developer surface includes authentication, developer portal, documentation, support, code examples, and 17 more developer resources.'
 plans:
-- name: Seatgeek Plans Pricing
+- name: SeatGeek Plans Pricing
   plan_count: 3
   slug: seatgeek-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Seatgeek Rate Limits
+  name: SeatGeek Rate Limits
   slug: seatgeek-rate-limits
 rules:
 - authorship: generated
@@ -293,10 +297,21 @@ rules:
     warn: 4
   slug: seatgeek-rules
 score:
-  band: developing
-  composite: 39.3
+  band: thin
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 38.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -304,13 +319,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 56.5
+    contract_quality: 61.6
     developer_ergonomics: 44.0
     discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 39.3
+    operational_transparency: 11.9
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -324,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -335,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/seatgeek/seatgeek-2026-06-20T193620.png
 security:
 - kind: authentication
-  name: Seatgeek Authentication
+  name: SeatGeek Authentication
   slug: seatgeek-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Seatgeek Domain Security
+  name: SeatGeek Domain Security
   slug: seatgeek-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: seatgeek

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Ausca Com Agentic Access
+  name: Ausca Agentic Access
   operation_count: 27
   slug: ausca-com-agentic-access
   summary_line: 27 operations · 14 acting
@@ -89,6 +93,7 @@ apis:
   slug: ausca-com-lease-browser-api
 - baseURL: https://ausca.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Offers API from Ausca — 2 operation(s) for offers.
   name: Ausca Offers API
   slug: ausca-com-offers-api
@@ -102,7 +107,7 @@ apis:
   description: The Transcribe Media API from Ausca — 1 operation(s) for transcribe media.
   name: Ausca Transcribe Media API
   slug: ausca-com-transcribe-media-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/ausca-com/agentic-access/ausca-com-agentic-access.yml
@@ -212,6 +217,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://ausca.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/ausca-com/terms/ausca-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ausca-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ausca-com/privacy/ausca-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ausca-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ausca-com/eligibility/ausca-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ausca-com-eligibility.yml
 created: '2026-11-02'
 description: Ausca provides pay‑per‑call APIs and MCP services enabling agents to purchase on‑demand infrastructure such as document OCR, media transcription, browser sessions, and inbox handling. The platform offers transparent pricing, receipt‑backed execution, and detailed retry rules, allowing developers to integrate AI‑driven capabilities without managing underlying resources. Services are described via SKILL.md files and an OpenAPI specification, with comprehensive documentation, privacy policy, terms of service, and support resources publicly available.
 json_schemas:
@@ -227,6 +247,9 @@ json_schemas:
 - name: GetInvocationResult
   property_count: 0
   slug: ausca-com-get-invocation-result
+- name: InvokeOfferResult
+  property_count: 0
+  slug: ausca-com-invoke-offer-result
 - name: ListAgentInboxMessagesResult
   property_count: 3
   slug: ausca-com-list-agent-inbox-messages-result
@@ -243,14 +266,14 @@ modified: '2026-11-02'
 name: Ausca
 nav: Providers
 network: true
-overview: 'Ausca publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Inboxes API, Analyze Document API, Artifacts API, and 8 more. Tagged areas include Pay-per-call APIs, Agent Infrastructure, Document OCR, Media transcription, and Inbox verification.
+overview: 'Ausca publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agent Inboxes API, Analyze Document API, Artifacts API, and 8 more. Tagged areas include Pay-per-call APIs, Agent Infrastructure, Document OCR, Media transcription, and Inbox verification.
 
 
   The Ausca catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ausca''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
-random_paper: 1
+  Ausca''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -265,24 +288,47 @@ rules:
     warn: 5
   slug: ausca-com-rules
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.73
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 62.6
-    developer_ergonomics: 30.4
-    discoverability: 62.5
+    contract_quality: 73.5
+    developer_ergonomics: 47.0
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 39.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,21 +344,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Ausca Com Authentication
+  name: Ausca Authentication
   slug: ausca-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ausca Com Domain Security
+  name: Ausca Domain Security
   slug: ausca-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

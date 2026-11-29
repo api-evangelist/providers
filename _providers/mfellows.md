@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mfellows-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mfellows/terms/mfellows-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mfellows-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mfellows/privacy/mfellows-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mfellows-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mfellows/eligibility/mfellows-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mfellows-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mfellows/ai-preferences/mfellows-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mfellows-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mfellows/data-license/mfellows-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mfellows-data-license.yml
 created: '2026-07-17'
 description: Money Fellows (moneyfellows.com) is an Egyptian fintech that digitizes the traditional rotating savings and credit association (ROSCA, or "gam'eya") into app-based "money circles." Over 8 million users save collectively and access payouts and credit through flexible 6, 10, or 12-month circles, with loan amounts up to 1,200,000 EGP, plus a cashback debit card and goal-based savings. The company is regulated by the Central Bank of Egypt and backed by 500 Global. Money Fellows is a consumer (B2C) mobile-first product and publishes no public developer API, SDKs, or developer portal; the only machine-discoverable surface on the domain is the Umbraco CMS OpenID Connect / OAuth 2.0 member-auth server that backs the marketing website. This profile was surfaced as a 500 Global portfolio lead and enriched by the API Evangelist pipeline.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mfellows.png
@@ -107,18 +136,29 @@ network: true
 overview: 'MFellows is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Financial Services, Savings, and Lending.
 
 
-  MFellows'' developer surface includes engineering blog, support, authentication, and 9 more developer resources.'
-random_paper: 9
+  MFellows'' developer surface includes engineering blog, support, authentication, and 14 more developer resources.'
+random_paper: 15
 scopes:
-- name: Mfellows Scopes
+- name: MFellows Scopes
   scope_count: 2
   slug: mfellows-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 16.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.22
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -126,7 +166,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -141,7 +181,7 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 15.9
+  previous_composite: 17.2
   provenance:
     conformance: derived
   regulatory:
@@ -149,9 +189,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,11 +200,11 @@ score:
 screenshot: https://apis.io/screenshots/mfellows/mfellows-2026-08-07T172807.png
 security:
 - kind: authentication
-  name: Mfellows Authentication
+  name: MFellows Authentication
   slug: mfellows-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Mfellows Domain Security
+  name: MFellows Domain Security
   slug: mfellows-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: mfellows

@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 0
+- acting_count: 80
+  human_in_the_loop: 1
   name: Amazon Resilience Hub Agentic Access
-  operation_count: 21
+  operation_count: 136
   slug: amazon-resilience-hub-agentic-access
-  summary_line: 21 operations · 12 acting
+  summary_line: 136 operations · 80 acting · 1 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://resiliencehub.amazonaws.com
@@ -86,7 +90,7 @@ apis:
   description: The Resilience Hub Operations API from Amazon Resilience Hub — 41 operation(s) for resilience hub operations.
   name: Amazon Resilience Hub Resilience Hub Operations API
   slug: amazon-resilience-hub-operations-api
-artifact_total: 23
+artifact_total: 66
 collections:
 - collection_type: open
   name: Amazon Resilience Hub Applications API
@@ -110,6 +114,107 @@ collections:
   name: Amazon Resilience Hub
   slug: open-amazon-resilience-hub
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/rules/amazon-resilience-hub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-resilience-hub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/json-ld/amazon-resilience-hub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-resilience-hub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/vocabulary/amazon-resilience-hub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-resilience-hub-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/data-model/amazon-resilience-hub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-resilience-hub-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-resilience-hub/cli/amazon-resilience-hub-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-resilience-hub-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/conventions/amazon-resilience-hub-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-resilience-hub-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/conventions/amazon-resilience-hub-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-resilience-hub-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/lifecycle/amazon-resilience-hub-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-resilience-hub-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/errors/amazon-resilience-hub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-resilience-hub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resilience-hub/conformance/amazon-resilience-hub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-resilience-hub-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-resilience-hub/llms/amazon-resilience-hub-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-resilience-hub-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-resilience-hub/well-known/amazon-resilience-hub-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-resilience-hub-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-resilience-hub/well-known/amazon-resilience-hub-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-resilience-hub-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resilience-hub/hosts/amazon-resilience-hub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-resilience-hub-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resilience-hub/vendors/amazon-resilience-hub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-resilience-hub-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-resilience-hub/packages/amazon-resilience-hub-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-resilience-hub-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-resilience-hub/packages/amazon-resilience-hub-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-resilience-hub-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-resilience-hub/plans/amazon-resilience-hub-plans-pricing.yml
   title: ''
@@ -174,10 +279,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/architecture/tag/aws-resilience-hub/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -202,17 +303,169 @@ common:
   title: ''
   type: Contact
   url: https://aws.amazon.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-resilience-hub/terms/amazon-resilience-hub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-resilience-hub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resilience-hub/privacy/amazon-resilience-hub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-resilience-hub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resilience-hub/compliance/amazon-resilience-hub-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-resilience-hub-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-resilience-hub/ai-preferences/amazon-resilience-hub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-resilience-hub-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Resilience Hub provides a central place to define, validate, and track the resilience of your AWS applications. It assesses your application against your Recovery Time Objective (RTO) and Recovery Point Objective (RPO) targets and provides actionable recommendations to improve resilience.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Amazon Resilience Hub Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: amazon-resilience-hub-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-resilience-hub.png
+json_schemas:
+- name: AddDraftAppVersionResourceMappingsRequest
+  property_count: 2
+  slug: amazon-resilience-hub-add-draft-app-version-resource-mappings-request
+- name: AddDraftAppVersionResourceMappingsResponse
+  property_count: 3
+  slug: amazon-resilience-hub-add-draft-app-version-resource-mappings-response
+- name: CreateAppRequest
+  property_count: 9
+  slug: amazon-resilience-hub-create-app-request
+- name: CreateAppVersionResourceRequest
+  property_count: 10
+  slug: amazon-resilience-hub-create-app-version-resource-request
+- name: CreateRecommendationTemplateRequest
+  property_count: 8
+  slug: amazon-resilience-hub-create-recommendation-template-request
+- name: CreateResiliencyPolicyRequest
+  property_count: 7
+  slug: amazon-resilience-hub-create-resiliency-policy-request
+- name: DeleteAppRequest
+  property_count: 3
+  slug: amazon-resilience-hub-delete-app-request
+- name: DescribeAppAssessmentRequest
+  property_count: 1
+  slug: amazon-resilience-hub-describe-app-assessment-request
+- name: DescribeAppAssessmentResponse
+  property_count: 1
+  slug: amazon-resilience-hub-describe-app-assessment-response
+- name: DescribeResiliencyPolicyRequest
+  property_count: 1
+  slug: amazon-resilience-hub-describe-resiliency-policy-request
+- name: GetDependencyInsightsResponse
+  property_count: 6
+  slug: amazon-resilience-hub-get-dependency-insights-response
+- name: ImportResourcesToDraftAppVersionRequest
+  property_count: 5
+  slug: amazon-resilience-hub-import-resources-to-draft-app-version-request
+- name: ImportResourcesToDraftAppVersionResponse
+  property_count: 6
+  slug: amazon-resilience-hub-import-resources-to-draft-app-version-response
+- name: ListAlarmRecommendationsRequest
+  property_count: 3
+  slug: amazon-resilience-hub-list-alarm-recommendations-request
+- name: ListAlarmRecommendationsResponse
+  property_count: 2
+  slug: amazon-resilience-hub-list-alarm-recommendations-response
+- name: ListAppAssessmentsRequest
+  property_count: 8
+  slug: amazon-resilience-hub-list-app-assessments-request
+- name: ListAppAssessmentsResponse
+  property_count: 2
+  slug: amazon-resilience-hub-list-app-assessments-response
+- name: ListAppVersionsRequest
+  property_count: 5
+  slug: amazon-resilience-hub-list-app-versions-request
+- name: ListAppsRequest
+  property_count: 8
+  slug: amazon-resilience-hub-list-apps-request
+- name: ListResiliencyPoliciesRequest
+  property_count: 3
+  slug: amazon-resilience-hub-list-resiliency-policies-request
+- name: ListResiliencyPoliciesResponse
+  property_count: 2
+  slug: amazon-resilience-hub-list-resiliency-policies-response
+- name: ListSopRecommendationsRequest
+  property_count: 3
+  slug: amazon-resilience-hub-list-sop-recommendations-request
+- name: ListSopRecommendationsResponse
+  property_count: 2
+  slug: amazon-resilience-hub-list-sop-recommendations-response
+- name: ListSuggestedResiliencyPoliciesRequest
+  property_count: 2
+  slug: amazon-resilience-hub-list-suggested-resiliency-policies-request
+- name: ListSuggestedResiliencyPoliciesResponse
+  property_count: 2
+  slug: amazon-resilience-hub-list-suggested-resiliency-policies-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-resilience-hub-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-resilience-hub-list-tags-for-resource-response
+- name: ListTestRecommendationsRequest
+  property_count: 3
+  slug: amazon-resilience-hub-list-test-recommendations-request
+- name: ListTestRecommendationsResponse
+  property_count: 2
+  slug: amazon-resilience-hub-list-test-recommendations-response
+- name: PublishAppVersionRequest
+  property_count: 2
+  slug: amazon-resilience-hub-publish-app-version-request
+- name: PublishAppVersionResponse
+  property_count: 4
+  slug: amazon-resilience-hub-publish-app-version-response
+- name: RemoveDraftAppVersionResourceMappingsRequest
+  property_count: 7
+  slug: amazon-resilience-hub-remove-draft-app-version-resource-mappings-request
+- name: ResiliencehubTagResourceRequest
+  property_count: 2
+  slug: amazon-resilience-hub-resiliencehub-tag-resource-request
+- name: ResiliencehubUntagResourceRequest
+  property_count: 2
+  slug: amazon-resilience-hub-resiliencehub-untag-resource-request
+- name: ResolveAppVersionResourcesRequest
+  property_count: 2
+  slug: amazon-resilience-hub-resolve-app-version-resources-request
+- name: ResolveAppVersionResourcesResponse
+  property_count: 4
+  slug: amazon-resilience-hub-resolve-app-version-resources-response
+- name: StartAppAssessmentRequest
+  property_count: 5
+  slug: amazon-resilience-hub-start-app-assessment-request
+- name: StartAppAssessmentResponse
+  property_count: 1
+  slug: amazon-resilience-hub-start-app-assessment-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-resilience-hub-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-resilience-hub-untag-resource-request
+- name: UpdateAppRequest
+  property_count: 7
+  slug: amazon-resilience-hub-update-app-request
+- name: UpdateAppVersionResourceRequest
+  property_count: 10
+  slug: amazon-resilience-hub-update-app-version-resource-request
+jsonld:
+- class_count: 120
+  name: Amazon Resilience Hub Context
+  property_count: 185
+  slug: amazon-resilience-hub-context
 layout: provider
 modified: '2026-05-19'
 name: Amazon Resilience Hub
@@ -221,15 +474,15 @@ network: true
 overview: 'Amazon Resilience Hub is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Applications API, Assessments API, Recommendations API, and 4 more. Tagged areas include Amazon Web Services, Disaster Recovery, High Availability, and Resilience.
 
 
-  The Amazon Resilience Hub catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Amazon Resilience Hub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amazon Resilience Hub''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 14 more developer resources.'
+  Amazon Resilience Hub''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, developer console, and 38 more developer resources.'
 plans:
 - name: Amazon Resilience Hub Plans Pricing
   plan_count: 3
   slug: amazon-resilience-hub-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon Resilience Hub Rate Limits
@@ -242,49 +495,68 @@ rules:
   name: Amazon Resilience Hub API Rules
   rule_count: 61
   severity_counts:
-    error: 57
+    error: 58
     hint: 0
     info: 1
-    warn: 3
+    warn: 2
   slug: amazon-resilience-hub-rules
 score:
-  band: developing
-  composite: 47.0
+  band: exemplar
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 63.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.62
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 45.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    artifact_dirs: 40
+    catalog_earned: 75.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
-    contract_governance: 13.6
-    contract_quality: 53.6
-    developer_ergonomics: 42.9
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 45.7
+    access_clarity: 89.4
+    contract_governance: 22.0
+    contract_quality: 74.9
+    developer_ergonomics: 57.1
+    discoverability: 82.1
+    operational_transparency: 35.7
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/amazon-resilience-hub/amazon-resilience-hub-2026-06-20T171808.png
 security:
 - kind: authentication

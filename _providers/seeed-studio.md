@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL endpoint providing data for Seeed Studio services.
@@ -87,6 +91,11 @@ common:
   title: ''
   type: Blog
   url: https://www.seeedstudio.com/blog/
+- group: other
+  href: https://artifacts.apis.io/seeed-studio/privacy/seeed-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seeed-studio-privacy-policy.yml
 created: '2026-10-13'
 description: Seeed Studio is a global IoT hardware enabler offering a wide range of open‑source hardware, development boards, sensors, and modules. Founded in 2010, it supports makers, startups, and enterprises with products like the Wio Terminal, Grove system, and reComputer series, plus a comprehensive wiki, community forums, and developer resources. The company emphasizes rapid prototyping, open‑source collaboration, and end‑to‑end solutions from hardware to cloud services.
 image: https://www.seeedstudio.com/_pub/images/seeedstudio.png
@@ -98,27 +107,38 @@ network: true
 overview: 'Seeed Studio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IoT, Hardware, Open Source, and Community.
 
 
-  Seeed Studio''s developer surface includes documentation, getting-started guide, support, engineering blog, and 6 more developer resources.'
-random_paper: 3
+  Seeed Studio''s developer surface includes documentation, getting-started guide, support, engineering blog, and 7 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 17.2
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 24.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.36
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 29.8
-    developer_ergonomics: 14.3
+    contract_quality: 34.1
+    developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 21.8
+    operational_transparency: 4.8
+  previous_composite: 22.4
   provenance:
     mcp: derived
   regulatory:
@@ -126,9 +146,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

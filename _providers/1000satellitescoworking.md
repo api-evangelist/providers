@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A remote Model Context Protocol server served from the 1000satellites.de WordPress estate under the "mcp" REST namespace. Two MCP routes are advertised in the route index — mcp-oauth-server and mcp-ad
@@ -178,6 +182,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/1000satellitescoworking/terms/1000satellitescoworking-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1000satellitescoworking-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1000satellitescoworking/privacy/1000satellitescoworking-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1000satellitescoworking-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1000satellitescoworking/eligibility/1000satellitescoworking-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1000satellitescoworking-eligibility.yml
 created: '2026-09-05'
 description: '1000 Satellites GmbH is a German flex-office and coworking operator founded in 2019 in Mannheim by Caro Windlin, Markus Hummelsberger and Gregory von Abendroth as a spin-off of BASF''s innovation unit Chemovator. It converts underused office space from corporate real-estate portfolios into professionally operated, decentralised "satellite" workspaces across the Rhein-Neckar region, Munich, Hamburg and Berlin, selling day passes, monthly memberships, team tickets, fixed desks, meeting rooms and event space rather than a software product. It is not a software vendor and publishes no product or developer API. Its machine-readable surface is what the company''s WordPress estate exposes on 1000satellites.de: an anonymously readable WordPress REST content API (wp/v2) serving news posts, location and marketing pages, media and site search; and — notably for a business of this kind — a live remote Model Context Protocol server published through the WordPress MCP Adapter, advertised
   by real RFC 8414 OAuth authorization-server metadata and RFC 9728 protected-resource metadata, with tools/list authentication-gated.'
@@ -191,40 +210,51 @@ modified: '2026-09-05'
 name: 1000 Satellites
 nav: Providers
 network: true
-overview: '1000 Satellites publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Co-Working, Flex Office, Real Estate, and Office Space.
+overview: '1000 Satellites publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Co-Working, Flex Office, Real Estate, and Office Space.
 
 
-  1000 Satellites'' developer surface includes engineering blog, support, FAQ, pricing, signup flow, authentication, and 21 more developer resources.'
+  1000 Satellites'' developer surface includes engineering blog, support, FAQ, pricing, signup flow, authentication, and 24 more developer resources.'
 plans:
-- name: 1000Satellitescoworking Plans Pricing
+- name: 1000 Satellites Plans Pricing
   plan_count: 10
   slug: 1000satellitescoworking-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: 1000Satellitescoworking Rate Limits
+  name: 1000 Satellites Rate Limits
   slug: 1000satellitescoworking-rate-limits
 scopes:
-- name: 1000Satellitescoworking Scopes
+- name: 1000 Satellites Scopes
   scope_count: 1
   slug: 1000satellitescoworking-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 31.4
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 28.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.72
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -235,7 +265,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 32.4
+  previous_composite: 30.7
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -245,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,11 +286,11 @@ score:
 screenshot: https://apis.io/screenshots/1000satellitescoworking/1000satellitescoworking-2026-10-11T092004.png
 security:
 - kind: authentication
-  name: 1000Satellitescoworking Authentication
+  name: 1000 Satellites Authentication
   slug: 1000satellitescoworking-authentication
   summary_line: none/oauth2 · 3 schemes
 - kind: domain-security
-  name: 1000Satellitescoworking Domain Security
+  name: 1000 Satellites Domain Security
   slug: 1000satellitescoworking-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

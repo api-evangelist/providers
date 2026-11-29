@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://rpc.cosmos.network
@@ -225,14 +229,14 @@ modified: '2026-07-21'
 name: Tendermint
 nav: Providers
 network: true
-overview: 'Tendermint publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including ABCI API, Info API, Tx API, and 2 more. Tagged areas include Company, Infrastructure, Blockchain, Consensus, and Cosmos.
+overview: 'Tendermint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including ABCI API, Info API, Tx API, and 2 more. Tagged areas include Company, Infrastructure, Blockchain, Consensus, and Cosmos.
 
 
   The Tendermint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Tendermint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 20 more developer resources.'
-random_paper: 2
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -248,9 +252,20 @@ rules:
   slug: tendermint-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 39.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.8
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -260,11 +275,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 49.2
+    contract_quality: 51.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 40.5
+    operational_transparency: 42.9
+  previous_composite: 40.8
   provenance:
     conformance: derived
     contracts:
@@ -280,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Przypominamy Com Agentic Access
+  name: przypominamy-com Agentic Access
   operation_count: 36
   slug: przypominamy-com-agentic-access
   summary_line: 36 operations · 17 acting
@@ -81,6 +85,7 @@ apis:
   slug: przypominamy-com-odpowiedzi-2-way-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpointy publiczne
   name: przypominamy-com Status API
   slug: przypominamy-com-status-api
@@ -94,7 +99,7 @@ apis:
   description: Wysyłka SMS i historia wiadomości
   name: przypominamy-com Wiadomości API
   slug: przypominamy-com-wiadomo-ci-api
-artifact_total: 27
+artifact_total: 32
 asyncapis:
 - description: ''
   name: Przypominamy Com Webhooks
@@ -241,13 +246,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://przypominamy.com/polityka-prywatnosci
+- group: commercial
+  href: https://artifacts.apis.io/przypominamy-com/terms/przypominamy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/przypominamy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/przypominamy-com/privacy/przypominamy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/przypominamy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/przypominamy-com/eligibility/przypominamy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/przypominamy-com-eligibility.yml
 created: '2026-10-31'
 description: Przypominamy.com is a Polish SMS gateway platform offering businesses a web panel and a RESTful API for sending SMS, MMS, voice messages, and managing contacts. Founded in 2010, it provides prepaid pricing starting at 0.15 PLN per message, with volume discounts, webhook delivery reports signed with HMAC, and SDKs for Node.js and Python. The service supports two‑way SMS on request, number lookup, templates, and integrates with AI assistants via its MCP server. Documentation, pricing, and support are available in Polish.
+finops:
+- has_sources: true
+  method: derived
+  name: przypominamy-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: przypominamy-com-finops
+  template: true
 image: https://przypominamy.com/przypominamy-logo.png
 json_schemas:
 - name: Account
   property_count: 21
   slug: przypominamy-com-account
+- name: BlacklistEntry
+  property_count: 4
+  slug: przypominamy-com-blacklist-entry
 - name: ContactInput
   property_count: 6
   slug: przypominamy-com-contact-input
@@ -263,6 +294,15 @@ json_schemas:
 - name: SendMessageRequest
   property_count: 10
   slug: przypominamy-com-send-message-request
+- name: TemplateInput
+  property_count: 4
+  slug: przypominamy-com-template-input
+- name: Template
+  property_count: 8
+  slug: przypominamy-com-template
+- name: TrackedLink
+  property_count: 9
+  slug: przypominamy-com-tracked-link
 jsonld:
 - class_count: 16
   name: Przypominamy Com Context
@@ -273,21 +313,21 @@ modified: '2026-10-31'
 name: przypominamy-com
 nav: Providers
 network: true
-overview: 'przypominamy-com publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Czarna lista API, Kontakty i grupy API, Konto API, and 6 more. Tagged areas include Company, SMS, Communications, Poland, and Messaging.
+overview: 'przypominamy-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Czarna lista API, Kontakty i grupy API, Konto API, and 6 more. Tagged areas include Company, SMS, Communications, Poland, and Messaging.
 
 
   The przypominamy-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  przypominamy-com''s developer surface includes changelog, authentication, documentation, API reference, support, engineering blog, pricing, and 23 more developer resources.'
+  przypominamy-com''s developer surface includes changelog, authentication, documentation, API reference, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Przypominamy Com Plans Pricing
+- name: przypominamy-com Plans Pricing
   plan_count: 5
   slug: przypominamy-com-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Przypominamy Com Rate Limits
+  name: przypominamy-com Rate Limits
   slug: przypominamy-com-rate-limits
 rules:
 - authorship: generated
@@ -303,28 +343,45 @@ rules:
     warn: 4
   slug: przypominamy-com-rules
 scopes:
-- name: Przypominamy Com Scopes
+- name: przypominamy-com Scopes
   scope_count: 3
   slug: przypominamy-com-scopes
   summary_line: 3 scopes
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.63
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 73.7
-    developer_ergonomics: 37.4
-    discoverability: 66.1
-    operational_transparency: 44.7
+    contract_quality: 78.9
+    developer_ergonomics: 49.3
+    discoverability: 73.2
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +390,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 59.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,22 +412,21 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 31.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/przypominamy-com/przypominamy-com-2026-11-03T141659.png
 security:
 - kind: authentication
-  name: Przypominamy Com Authentication
+  name: przypominamy-com Authentication
   slug: przypominamy-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Przypominamy Com Domain Security
+  name: przypominamy-com Domain Security
   slug: przypominamy-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

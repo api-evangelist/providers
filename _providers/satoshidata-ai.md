@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
-  name: Satoshidata Ai Agentic Access
+  name: satoshidata-ai Agentic Access
   operation_count: 96
   slug: satoshidata-ai-agentic-access
   summary_line: 96 operations · 16 acting · 1 human-in-the-loop
@@ -93,8 +97,13 @@ apis:
 - description: Chain intelligence endpoints for trust, summary, detail, and source depth.
   name: satoshidata-ai Wallets API
   slug: satoshidata-ai-wallets-api
-artifact_total: 30
+artifact_total: 67
 common:
+- group: agent
+  href: https://artifacts.apis.io/satoshidata-ai/mcp/satoshidata-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/satoshidata-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/satoshidata-ai/agentic-access/satoshidata-ai-agentic-access.yml
   title: ''
@@ -252,28 +261,159 @@ common:
   title: ''
   type: Postman
   url: https://satoshidata.ai/postman
+- group: commercial
+  href: https://artifacts.apis.io/satoshidata-ai/terms/satoshidata-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/satoshidata-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/satoshidata-ai/privacy/satoshidata-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/satoshidata-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/satoshidata-ai/eligibility/satoshidata-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/satoshidata-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/satoshidata-ai/ai-preferences/satoshidata-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/satoshidata-ai-ai-preferences.yml
 created: '2026-10-30'
 description: SatoshiData.ai provides a Bitcoin chain intelligence API designed for AI agents and developers. It offers wallet trust-safety analysis, on-chain signals, transaction verification, Bitcoin timestamping, and a discovery layer for machine-readable data. The service runs in a public beta, offering free access with optional paid tiers for higher limits. Documentation includes a quick-start guide, API reference, and examples. The platform emphasizes privacy, security, and transparent pricing.
 image: https://satoshidata.ai/logo.png
 json_schemas:
+- name: AddressEvidencePackResponse
+  property_count: 15
+  slug: satoshidata-ai-address-evidence-pack-response
+- name: AgentCardDiscoveryResponse
+  property_count: 11
+  slug: satoshidata-ai-agent-card-discovery-response
 - name: ApiHealthFullResponse
   property_count: 39
   slug: satoshidata-ai-api-health-full-response
 - name: ApiHealthResponse
   property_count: 39
   slug: satoshidata-ai-api-health-response
+- name: BatchAddressRequest
+  property_count: 1
+  slug: satoshidata-ai-batch-address-request
+- name: BetaStatusResponse
+  property_count: 14
+  slug: satoshidata-ai-beta-status-response
+- name: BillingCatalogResponse
+  property_count: 21
+  slug: satoshidata-ai-billing-catalog-response
+- name: BillingCheckoutCreateResponse
+  property_count: 16
+  slug: satoshidata-ai-billing-checkout-create-response
+- name: BillingCheckoutRefreshResponse
+  property_count: 16
+  slug: satoshidata-ai-billing-checkout-refresh-response
+- name: BillingCheckoutStatusResponse
+  property_count: 16
+  slug: satoshidata-ai-billing-checkout-status-response
+- name: BillingRedeemResponse
+  property_count: 16
+  slug: satoshidata-ai-billing-redeem-response
+- name: CapabilitiesResponse
+  property_count: 26
+  slug: satoshidata-ai-capabilities-response
+- name: ChainAwakeningsResponse
+  property_count: 15
+  slug: satoshidata-ai-chain-awakenings-response
+- name: CheckoutCreateRequest
+  property_count: 3
+  slug: satoshidata-ai-checkout-create-request
+- name: CommunityReportCreateRequest
+  property_count: 6
+  slug: satoshidata-ai-community-report-create-request
+- name: CommunityReportCreateResponse
+  property_count: 6
+  slug: satoshidata-ai-community-report-create-response
+- name: CommunityReportStatusResponse
+  property_count: 4
+  slug: satoshidata-ai-community-report-status-response
+- name: CommunityReportVoteRequest
+  property_count: 2
+  slug: satoshidata-ai-community-report-vote-request
+- name: CommunityReportVoteResponse
+  property_count: 6
+  slug: satoshidata-ai-community-report-vote-response
+- name: CommunityReportsResponse
+  property_count: 5
+  slug: satoshidata-ai-community-reports-response
+- name: FeedbackSubmitRequest
+  property_count: 14
+  slug: satoshidata-ai-feedback-submit-request
+- name: LabelSearchResponse
+  property_count: 8
+  slug: satoshidata-ai-label-search-response
+- name: McpDiscoveryResponse
+  property_count: 10
+  slug: satoshidata-ai-mcp-discovery-response
 - name: NetworkIntelligenceResponse
   property_count: 37
   slug: satoshidata-ai-network-intelligence-response
+- name: OnchainStatsResponse
+  property_count: 12
+  slug: satoshidata-ai-onchain-stats-response
+- name: RiskCheckBatchResponse
+  property_count: 8
+  slug: satoshidata-ai-risk-check-batch-response
+- name: RiskCheckResponse
+  property_count: 14
+  slug: satoshidata-ai-risk-check-response
+- name: RiskExposureOracleResponse
+  property_count: 16
+  slug: satoshidata-ai-risk-exposure-oracle-response
+- name: SanctionsOfacComplianceTierV1SanctionsOfacComplianceTierGet200Response
+  property_count: 2
+  slug: satoshidata-ai-sanctions-ofac-compliance-tier-v1-sanctions-ofac-compliance-tier-get200-response
+- name: SanctionsOfacCoverageV1SanctionsOfacCoverageGet200Response
+  property_count: 2
+  slug: satoshidata-ai-sanctions-ofac-coverage-v1-sanctions-ofac-coverage-get200-response
+- name: SubmitFeedbackResponse
+  property_count: 6
+  slug: satoshidata-ai-submit-feedback-response
+- name: SupplyDistributionResponse
+  property_count: 20
+  slug: satoshidata-ai-supply-distribution-response
+- name: TimestampHashResponse
+  property_count: 12
+  slug: satoshidata-ai-timestamp-hash-response
+- name: TimestampProofResponse
+  property_count: 4
+  slug: satoshidata-ai-timestamp-proof-response
+- name: TimestampQuoteResponse
+  property_count: 21
+  slug: satoshidata-ai-timestamp-quote-response
+- name: TimestampStatusResponse
+  property_count: 12
+  slug: satoshidata-ai-timestamp-status-response
+- name: TimestampVerifyRequest
+  property_count: 2
+  slug: satoshidata-ai-timestamp-verify-request
+- name: VerifyTimestampResponse
+  property_count: 6
+  slug: satoshidata-ai-verify-timestamp-response
 - name: WalletOverviewResponse
   property_count: 34
   slug: satoshidata-ai-wallet-overview-response
+- name: WalletSanctionsExposureV1WalletsAddressSanctionsExposureGet200Response
+  property_count: 2
+  slug: satoshidata-ai-wallet-sanctions-exposure-v1-wallets-address-sanctions-exposure-get200-response
 - name: WalletSummaryResponse
   property_count: 39
   slug: satoshidata-ai-wallet-summary-response
 - name: WalletTrustSafetyResponse
   property_count: 35
   slug: satoshidata-ai-wallet-trust-safety-response
+- name: X402DiscoveryResponse
+  property_count: 12
+  slug: satoshidata-ai-x402-discovery-response
 jsonld:
 - class_count: 120
   name: Satoshidata Ai Context
@@ -284,21 +424,21 @@ modified: '2026-10-30'
 name: satoshidata-ai
 nav: Providers
 network: true
-overview: 'satoshidata-ai publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Billing API, Chain API, and 12 more. Tagged areas include Bitcoin, Artificial Intelligence, Finance, Chain-Intelligence, and Company.
+overview: 'satoshidata-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Batch API, Billing API, Chain API, and 12 more. Tagged areas include Bitcoin, Artificial Intelligence, Finance, Chain-Intelligence, and Company.
 
 
   The satoshidata-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  satoshidata-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  satoshidata-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
-- name: Satoshidata Ai Plans Pricing
+- name: satoshidata-ai Plans Pricing
   plan_count: 0
   slug: satoshidata-ai-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Satoshidata Ai Rate Limits
+  name: satoshidata-ai Rate Limits
   slug: satoshidata-ai-rate-limits
 rules:
 - authorship: generated
@@ -314,30 +454,47 @@ rules:
     warn: 2
   slug: satoshidata-ai-rules
 score:
-  band: developing
-  composite: 41.7
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.98
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 50.5
-    discoverability: 64.3
-    operational_transparency: 31.6
+    contract_quality: 65.3
+    developer_ergonomics: 75.5
+    discoverability: 76.7
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.1
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,32 +503,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 15
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/satoshidata-ai/satoshidata-ai-2026-11-03T142734.png
 security:
 - kind: authentication
-  name: Satoshidata Ai Authentication
+  name: satoshidata-ai Authentication
   slug: satoshidata-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Satoshidata Ai Domain Security
+  name: satoshidata-ai Domain Security
   slug: satoshidata-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Satoshidata Ai Vulnerability Disclosure
+  name: satoshidata-ai Vulnerability Disclosure
   slug: satoshidata-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

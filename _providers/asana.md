@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 169
+- acting_count: 89
   human_in_the_loop: 0
   name: Asana Agentic Access
-  operation_count: 316
+  operation_count: 168
   slug: asana-agentic-access
-  summary_line: 316 operations · 169 acting
+  summary_line: 168 operations · 89 acting
 api_count: 2
 apis:
 - baseURL: https://app.asana.com/api/1.0
@@ -1329,6 +1333,16 @@ common:
   title: ''
   type: LlmsText
   url: https://asana.com/llms.txt
+- group: operate
+  href: https://artifacts.apis.io/asana/deprecation/asana-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/asana-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asana/compliance/asana-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/asana-compliance.yml
 created: '2023-11-01'
 description: Asana is a web and mobile application designed to help teams organize, track, and manage their work. The Asana API allows developers to programmatically access and integrate Asana's project management capabilities into their applications.
 features:
@@ -1985,13 +1999,13 @@ modified: '2026-09-16'
 name: Asana
 nav: Providers
 network: true
-overview: 'Asana publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments  API, Custom Fields  API, Events  API, and 37 more. Tagged areas include Collaboration, Productivity, Project Management, Project, and Task Management.
+overview: 'Asana publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Attachments  API, Custom Fields  API, Events  API, and 37 more. Tagged areas include Collaboration, Productivity, Project Management, Project, and Task Management.
 
 
   The Asana catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Asana''s developer surface includes authentication, sandbox, getting-started guide, FAQ, documentation, code examples, changelog, and 78 more developer resources.'
+  Asana''s developer surface includes authentication, sandbox, getting-started guide, FAQ, documentation, code examples, changelog, and 80 more developer resources.'
 plans:
 - name: Asana Plans Pricing
   plan_count: 9
@@ -1999,7 +2013,7 @@ plans:
 - name: Asana Price Estimates
   plan_count: 0
   slug: asana-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Asana Rate Limits
@@ -2035,28 +2049,45 @@ scopes:
   summary_line: 18 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.8
+  composite: 72.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 67.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.49
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 67.9
     catalog_earned_first_party: 12.0
     catalog_gap: 47.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 78.7
     contract_governance: 13.6
     contract_quality: 80.6
     developer_ergonomics: 69.0
     discoverability: 66.7
-    operational_transparency: 71.1
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.1
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     contracts:
@@ -2071,8 +2102,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

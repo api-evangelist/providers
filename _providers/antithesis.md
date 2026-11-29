@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.0
-  scored_at: '2026-11-06'
+  score: 6.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to the Antithesis autonomous testing platform via tenant-scoped webhook endpoints. POST /basic_test launches a test run; POST /debugging starts a multiverse debugging session. Auth
@@ -142,6 +146,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/antithesis-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/antithesis/terms/antithesis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antithesis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antithesis/privacy/antithesis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antithesis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/antithesis/compliance/antithesis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/antithesis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/antithesis/eligibility/antithesis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/antithesis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/antithesis/ai-preferences/antithesis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/antithesis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/antithesis/data-license/antithesis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/antithesis-data-license.yml
 created: '2026-07-17'
 description: Antithesis is an autonomous software testing platform that finds deep bugs in mission-critical systems using deterministic simulation and continuous fuzzing. It runs your entire system inside a deterministic hypervisor, injects faults and network partitions, explores reachable states, and reproduces any bug perfectly for time-travel "multiverse" debugging and automated root-cause analysis. Teams integrate through language SDKs (Go, Java, C/C++, Python, JavaScript, Rust, .NET) that define always/sometimes properties and assertions, package their software with Docker Compose or Kubernetes, then launch tests through a webhook/REST API or the snouty CLI. It is used to harden databases, distributed systems, blockchains, and financial trading infrastructure.
 image: https://github.com/antithesishq.png
@@ -153,13 +187,24 @@ network: true
 overview: 'Antithesis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Testing, Software Testing, and Deterministic Simulation.
 
 
-  Antithesis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 15 more developer resources.'
-random_paper: 4
+  Antithesis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 21 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 34.2
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 35.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.03
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 34.2
+    operational_transparency: 11.9
+  previous_composite: 37.0
   provenance:
     conformance: derived
     skills: first-party
@@ -182,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

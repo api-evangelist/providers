@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Pandascore Agentic Access
+  name: PandaScore Agentic Access
   operation_count: 19
   slug: pandascore-agentic-access
   summary_line: 19 operations
@@ -154,6 +158,11 @@ collections:
   name: PandaScore API
   slug: open-pandascore
 common:
+- group: other
+  href: https://artifacts.apis.io/pandascore/capabilities/pandascore-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pandascore-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/pandascore/plans/pandascore-plans-pricing.yml
   title: ''
@@ -224,12 +233,37 @@ common:
   title: ''
   type: Contact
   url: mailto:sales@pandascore.co
+- group: commercial
+  href: https://artifacts.apis.io/pandascore/terms/pandascore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pandascore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pandascore/privacy/pandascore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pandascore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pandascore/eligibility/pandascore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pandascore-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pandascore/ai-preferences/pandascore-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pandascore-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pandascore/data-license/pandascore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pandascore-data-license.yml
 created: '2026-05-23'
 description: PandaScore is a Paris-based esports data and odds provider supplying real-time fixtures, live statistics, historical data, and betting markets across 13+ esports titles including League of Legends, Counter-Strike 2, Dota 2, Valorant, Rainbow Six Siege, Overwatch, Call of Duty, Rocket League, EA Sports FC, King of Glory, Wild Rift, StarCraft, and Mobile Legends Bang Bang. The PandaScore REST API at api.pandascore.co plus WebSocket feeds power fantasy platforms, media outlets, predictive analytics, live score apps, and regulated sportsbooks.
 finops:
 - has_sources: false
   method: generated
-  name: Pandascore Finops
+  name: PandaScore Finops
   primary_unit: ''
   service_category: API
   slug: pandascore-finops
@@ -240,21 +274,21 @@ modified: '2026-05-23'
 name: PandaScore
 nav: Providers
 network: true
-overview: 'PandaScore publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Changes API, Game - CS:GO API, Game - Dota 2 API, and 11 more. Tagged areas include Esports, Odds, Betting, Live Data, and Stats.
+overview: 'PandaScore publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Changes API, Game - CS:GO API, Game - Dota 2 API, and 11 more. Tagged areas include Esports, Odds, Betting, Live Data, and Stats.
 
 
   The PandaScore catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PandaScore''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, and 11 more developer resources.'
+  PandaScore''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, and 17 more developer resources.'
 plans:
-- name: Pandascore Plans Pricing
+- name: PandaScore Plans Pricing
   plan_count: 1
   slug: pandascore-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Pandascore Rate Limits
+  name: PandaScore Rate Limits
   slug: pandascore-rate-limits
 rules:
 - authorship: generated
@@ -270,23 +304,34 @@ rules:
     warn: 1
   slug: pandascore-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 39.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.65
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 51.3
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,7 +340,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 34.8
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -308,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -319,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/pandascore/pandascore-2026-08-17T083019.png
 security:
 - kind: authentication
-  name: Pandascore Authentication
+  name: PandaScore Authentication
   slug: pandascore-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pandascore Domain Security
+  name: PandaScore Domain Security
   slug: pandascore-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: pandascore

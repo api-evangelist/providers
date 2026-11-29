@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'An OAuth 2.1-protected Model Context Protocol (MCP) server exposed on DispatchHealth''s own host by the WordPress MCP adapter running on www.dispatchhealth.com. Discovery is fully machine-readable: RFC'
@@ -158,6 +162,26 @@ common:
   title: ''
   type: Locations
   url: https://www.dispatchhealth.com/locations/
+- group: commercial
+  href: https://artifacts.apis.io/dispatchhealth/terms/dispatchhealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dispatchhealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dispatchhealth/privacy/dispatchhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dispatchhealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dispatchhealth/eligibility/dispatchhealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dispatchhealth-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dispatchhealth/data-license/dispatchhealth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dispatchhealth-data-license.yml
 created: '2026-07-31'
 description: DispatchHealth is a Denver, Colorado-based provider of complex medical care in the home, founded in 2013 and merged with Medically Home in June 2025 to create one of the largest hospital-at-home platforms in the United States. The combined company delivers same-day urgent care, hospital-alternative (hospital-at-home) care, transitional and recovery care across roughly 50 metropolitan areas in partnership with nearly 40 health systems and national payers. Its CESIA technology platform handles rules-based and AI-assisted care planning, dispatching, routing, scheduling, care-team status, real-time two-way patient communications and field equipment tracking, and is designed to integrate with a partner health system's existing EMR rather than replace it. DispatchHealth partners access the platform through the Dispatch Express portal and patients through an online request flow; the company publishes no public developer portal, API documentation, or machine-readable API contract as
   of this profiling pass.
@@ -174,18 +198,29 @@ network: true
 overview: 'DispatchHealth is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Systems, Hospital at Home, and Home Care.
 
 
-  DispatchHealth''s developer surface includes authentication, engineering blog, support, FAQ, pricing, signup flow, and 20 more developer resources.'
-random_paper: 14
+  DispatchHealth''s developer surface includes authentication, engineering blog, support, FAQ, pricing, signup flow, and 24 more developer resources.'
+random_paper: 22
 scopes:
-- name: Dispatchhealth Scopes
+- name: DispatchHealth Scopes
   scope_count: 1
   slug: dispatchhealth-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 28.4
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 24.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.48
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -193,12 +228,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 75.8
-    operational_transparency: 2.6
+    discoverability: 76.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +241,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.4
+  previous_composite: 27.5
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -219,9 +254,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -230,15 +265,15 @@ score:
 screenshot: https://apis.io/screenshots/dispatchhealth/dispatchhealth-2026-08-07T164356.png
 security:
 - kind: authentication
-  name: Dispatchhealth Authentication
+  name: DispatchHealth Authentication
   slug: dispatchhealth-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Dispatchhealth Domain Security
+  name: DispatchHealth Domain Security
   slug: dispatchhealth-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Dispatchhealth Trust Center
+  name: DispatchHealth Trust Center
   slug: dispatchhealth-trust-center
   summary_line: trust center published
 slug: dispatchhealth

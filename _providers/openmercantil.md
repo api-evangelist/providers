@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 2
-  name: Openmercantil Agentic Access
+  name: OpenMercantil Agentic Access
   operation_count: 210
   slug: openmercantil-agentic-access
   summary_line: 210 operations · 61 acting · 2 human-in-the-loop
@@ -130,6 +134,7 @@ apis:
   slug: openmercantil-borme-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 1
   description: Company reports and registry events
   name: OpenMercantil Companies API
   phrasing_intents:
@@ -161,6 +166,7 @@ apis:
   slug: openmercantil-companies-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 6
   description: Bulk exports (CSV / JSON / aggregated stats)
   name: OpenMercantil Datasets API
   phrasing_intents:
@@ -208,6 +214,7 @@ apis:
   slug: openmercantil-graph-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 1
   description: Public read-only connector catalog. Never exposes credentials, OAuth tokens, webhook secrets or operator actions.
   name: OpenMercantil Integrations API
   phrasing_intents:
@@ -224,6 +231,7 @@ apis:
   slug: openmercantil-integrations-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 3
   description: 'Spanish mercantile-law layer (derecho mercantil): legislation corpus + article texts + act→norm bridge. Distributes the consolidated BOE legal corpus structured by OpenMercantil so LLMs and agents can'
   name: OpenMercantil Legal API
   phrasing_intents:
@@ -252,6 +260,7 @@ apis:
   slug: openmercantil-legal-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 1
   description: Documentary mentions of natural persons in BORME (officer roles). Persons treated as documentary mentions only — no DNI, no contact data, no scoring.
   name: OpenMercantil Persons API
   phrasing_intents:
@@ -274,6 +283,7 @@ apis:
   slug: openmercantil-persons-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 3
   description: Public procurement awards (PLACSP) and grants (BDNS)
   name: OpenMercantil Public Procurement API
   phrasing_intents:
@@ -305,6 +315,7 @@ apis:
   slug: openmercantil-public-procurement-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 2
   description: Company and person search endpoints
   name: OpenMercantil Search API
   phrasing_intents:
@@ -318,6 +329,7 @@ apis:
   slug: openmercantil-search-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 1
   description: CNAE sector aggregates, ratios and company listings
   name: OpenMercantil Sectors API
   phrasing_intents:
@@ -450,6 +462,7 @@ apis:
   slug: openmercantil-webhooks-api
 - baseURL: https://openmercantil.es
   baseurl_source: spec
+  conformant_ops: 0
   description: Public procurement (PLACSP) rankings
   name: OpenMercantil Contracts API
   phrasing_intents:
@@ -874,26 +887,56 @@ common:
   title: ''
   type: HelpCenter
   url: https://openmercantil.es/faq
+- group: commercial
+  href: https://artifacts.apis.io/openmercantil/terms/openmercantil-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openmercantil-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openmercantil/privacy/openmercantil-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openmercantil-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openmercantil/compliance/openmercantil-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/openmercantil-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/openmercantil/eligibility/openmercantil-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openmercantil-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openmercantil/ai-preferences/openmercantil-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openmercantil-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openmercantil/data-license/openmercantil-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openmercantil-data-license.yml
 created: '2026-05-09'
 description: OpenMercantil is an independent public-data API for Spanish company intelligence. It indexes the Boletin Oficial del Registro Mercantil (BORME) and cross-references it with 80+ official public sources (BOE, CNMV, CNMC, AEAT, AEPD, PLACSP, TED EU, BDNS, OEPM, EPO, WIPO, CENDOJ, GLEIF, OpenSanctions, ICIJ and more) to expose company and person search, structured company reports, BORME registry event timelines, documentary officer mentions, CNAE sector navigation and ratios, daily BORME summaries, public-procurement notices and rankings, documentary risk signals, a corporate relationship graph, a Spanish mercantile-law corpus that bridges registry acts to the governing BOE norm, account-plane datasets and HMAC-signed outbound webhooks, and CSV/JSON bulk exports. The live OpenAPI 3.1 contract (v1.9.3) declares 118 paths and 139 operations. The public read plane is free and anonymous with no API key, rate-limited at 60 req/min and 200 req/day per IP, with paid Profesional, MAX and
   Enterprise tiers raising the quota. Derived data is CC BY 4.0 and every response carries its own source and attribution metadata. The project is informational and does not replace official Registro Mercantil certificates.
 examples:
 - key_count: 2
-  name: Openmercantil Get Company Events Example
+  name: OpenMercantil Get Company Events Example
   slug: openmercantil-get-company-events-example
 - key_count: 2
-  name: Openmercantil Get Company Example
+  name: OpenMercantil Get Company Example
   slug: openmercantil-get-company-example
 - key_count: 2
-  name: Openmercantil Health Example
+  name: OpenMercantil Health Example
   slug: openmercantil-health-example
 - key_count: 2
-  name: Openmercantil Search Companies Example
+  name: OpenMercantil Search Companies Example
   slug: openmercantil-search-companies-example
 finops:
 - has_sources: true
   method: derived
-  name: Openmercantil Finops
+  name: OpenMercantil Finops
   primary_unit: ''
   service_category: ''
   slug: openmercantil-finops
@@ -907,7 +950,7 @@ json_schemas:
   property_count: 5
   slug: openmercantil-event
 json_structures:
-- name: Openmercantil Company Structure
+- name: OpenMercantil Company Structure
   property_count: 13
   slug: openmercantil-company-structure
 jsonld:
@@ -920,21 +963,21 @@ modified: '2026-08-14'
 name: OpenMercantil
 nav: Providers
 network: true
-overview: 'OpenMercantil publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Credentials API, Billing API, BORME API, and 22 more. Tagged areas include BDNS, BORME, Business Registry, CIF, and CNAE.
+overview: 'OpenMercantil publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including API Credentials API, Billing API, BORME API, and 22 more. Tagged areas include BDNS, BORME, Business Registry, CIF, and CNAE.
 
 
   The OpenMercantil catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  OpenMercantil''s developer surface includes authentication, documentation, pricing, support, code examples, changelog, API reference, and 45 more developer resources.'
+  OpenMercantil''s developer surface includes authentication, documentation, pricing, support, code examples, changelog, API reference, and 51 more developer resources.'
 plans:
-- name: Openmercantil Plans Pricing
+- name: OpenMercantil Plans Pricing
   plan_count: 4
   slug: openmercantil-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 4
-  name: Openmercantil Rate Limits
+  name: OpenMercantil Rate Limits
   slug: openmercantil-rate-limits
 rules:
 - authorship: generated
@@ -961,28 +1004,45 @@ rules:
     warn: 4
   slug: openmercantil-rules
 scopes:
-- name: Openmercantil Scopes
+- name: OpenMercantil Scopes
   scope_count: 6
   slug: openmercantil-scopes
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 80.3
+  composite: 77.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.77
+      facet: regulatory
+      mean: 13.3
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.66
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 76.0
     catalog_earned_first_party: 24.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 75.9
+    contract_quality: 77.2
     developer_ergonomics: 56.5
-    discoverability: 69.6
-    operational_transparency: 94.7
+    discoverability: 76.8
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -991,7 +1051,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 79.0
+  previous_composite: 77.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1012,28 +1072,28 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/openmercantil/openmercantil-2026-06-20T191016.png
 security:
 - kind: authentication
-  name: Openmercantil Authentication
+  name: OpenMercantil Authentication
   slug: openmercantil-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Openmercantil Domain Security
+  name: OpenMercantil Domain Security
   slug: openmercantil-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Openmercantil Vulnerability Disclosure
+  name: OpenMercantil Vulnerability Disclosure
   slug: openmercantil-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Openmercantil Trust Center
+  name: OpenMercantil Trust Center
   slug: openmercantil-trust-center
   summary_line: trust center published
 skill_count: 5

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Apache Couchdb Agentic Access
+  name: Apache CouchDB Agentic Access
   operation_count: 21
   slug: apache-couchdb-agentic-access
   summary_line: 21 operations · 10 acting
@@ -256,80 +260,85 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/apache-couchdb/refs/heads/main/vocabulary/apache-couchdb-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-couchdb/data-license/apache-couchdb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-couchdb-data-license.yml
 created: '2026-03-16'
 description: Apache CouchDB is an open-source distributed document-oriented NoSQL database governed by the Apache Software Foundation. It uses JSON for data storage, a RESTful HTTP/JSON API for all database operations, and the Couch Replication Protocol for multi-primary synchronization across servers, mobile devices, and browsers. CouchDB supports Mango queries, MapReduce views, and offline-first application architectures.
 examples:
 - key_count: 3
-  name: Apache Couchdb All Docs Response Example
+  name: Apache CouchDB All Docs Response Example
   slug: apache-couchdb-all-docs-response-example
 - key_count: 2
-  name: Apache Couchdb Bulk Docs Request Example
+  name: Apache CouchDB Bulk Docs Request Example
   slug: apache-couchdb-bulk-docs-request-example
 - key_count: 5
-  name: Apache Couchdb Change Row Example
+  name: Apache CouchDB Change Row Example
   slug: apache-couchdb-change-row-example
 - key_count: 3
-  name: Apache Couchdb Changes Response Example
+  name: Apache CouchDB Changes Response Example
   slug: apache-couchdb-changes-response-example
 - key_count: 1
-  name: Apache Couchdb Cluster Setup Response Example
+  name: Apache CouchDB Cluster Setup Response Example
   slug: apache-couchdb-cluster-setup-response-example
 - key_count: 4
-  name: Apache Couchdb Create Index Request Example
+  name: Apache CouchDB Create Index Request Example
   slug: apache-couchdb-create-index-request-example
 - key_count: 3
-  name: Apache Couchdb Create Index Response Example
+  name: Apache CouchDB Create Index Response Example
   slug: apache-couchdb-create-index-response-example
 - key_count: 5
-  name: Apache Couchdb Database Info Example
+  name: Apache CouchDB Database Info Example
   slug: apache-couchdb-database-info-example
 - key_count: 4
-  name: Apache Couchdb Doc Row Example
+  name: Apache CouchDB Doc Row Example
   slug: apache-couchdb-doc-row-example
 - key_count: 3
-  name: Apache Couchdb Document Example
+  name: Apache CouchDB Document Example
   slug: apache-couchdb-document-example
 - key_count: 2
-  name: Apache Couchdb Document Input Example
+  name: Apache CouchDB Document Input Example
   slug: apache-couchdb-document-input-example
 - key_count: 2
-  name: Apache Couchdb Error Response Example
+  name: Apache CouchDB Error Response Example
   slug: apache-couchdb-error-response-example
 - key_count: 6
-  name: Apache Couchdb Find Request Example
+  name: Apache CouchDB Find Request Example
   slug: apache-couchdb-find-request-example
 - key_count: 3
-  name: Apache Couchdb Find Response Example
+  name: Apache CouchDB Find Response Example
   slug: apache-couchdb-find-response-example
 - key_count: 2
-  name: Apache Couchdb Indexes Response Example
+  name: Apache CouchDB Indexes Response Example
   slug: apache-couchdb-indexes-response-example
 - key_count: 1
-  name: Apache Couchdb Keys Request Example
+  name: Apache CouchDB Keys Request Example
   slug: apache-couchdb-keys-request-example
 - key_count: 3
-  name: Apache Couchdb Ok Response Example
+  name: Apache CouchDB Ok Response Example
   slug: apache-couchdb-ok-response-example
 - key_count: 6
-  name: Apache Couchdb Replication Request Example
+  name: Apache CouchDB Replication Request Example
   slug: apache-couchdb-replication-request-example
 - key_count: 4
-  name: Apache Couchdb Replication Response Example
+  name: Apache CouchDB Replication Response Example
   slug: apache-couchdb-replication-response-example
 - key_count: 5
-  name: Apache Couchdb Server Info Example
+  name: Apache CouchDB Server Info Example
   slug: apache-couchdb-server-info-example
 - key_count: 3
-  name: Apache Couchdb Session Info Example
+  name: Apache CouchDB Session Info Example
   slug: apache-couchdb-session-info-example
 - key_count: 2
-  name: Apache Couchdb Session Request Example
+  name: Apache CouchDB Session Request Example
   slug: apache-couchdb-session-request-example
 - key_count: 3
-  name: Apache Couchdb View Response Example
+  name: Apache CouchDB View Response Example
   slug: apache-couchdb-view-response-example
 - key_count: 3
-  name: Apache Couchdb Write Response Example
+  name: Apache CouchDB Write Response Example
   slug: apache-couchdb-write-response-example
 features:
 - description: All database operations are performed via a clean HTTP API using JSON, making it accessible from any HTTP-capable client.
@@ -351,7 +360,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Couchdb Finops
+  name: Apache CouchDB Finops
   primary_unit: request
   service_category: API
   slug: apache-couchdb-finops
@@ -444,76 +453,76 @@ json_schemas:
   property_count: 3
   slug: apache-couchdb-write-response
 json_structures:
-- name: Apache Couchdb All Docs Response Structure
+- name: Apache CouchDB All Docs Response Structure
   property_count: 3
   slug: apache-couchdb-all-docs-response-structure
-- name: Apache Couchdb Bulk Docs Request Structure
+- name: Apache CouchDB Bulk Docs Request Structure
   property_count: 2
   slug: apache-couchdb-bulk-docs-request-structure
-- name: Apache Couchdb Change Row Structure
+- name: Apache CouchDB Change Row Structure
   property_count: 5
   slug: apache-couchdb-change-row-structure
-- name: Apache Couchdb Changes Response Structure
+- name: Apache CouchDB Changes Response Structure
   property_count: 3
   slug: apache-couchdb-changes-response-structure
-- name: Apache Couchdb Cluster Setup Response Structure
+- name: Apache CouchDB Cluster Setup Response Structure
   property_count: 1
   slug: apache-couchdb-cluster-setup-response-structure
-- name: Apache Couchdb Create Index Request Structure
+- name: Apache CouchDB Create Index Request Structure
   property_count: 4
   slug: apache-couchdb-create-index-request-structure
-- name: Apache Couchdb Create Index Response Structure
+- name: Apache CouchDB Create Index Response Structure
   property_count: 3
   slug: apache-couchdb-create-index-response-structure
-- name: Apache Couchdb Database Info Structure
+- name: Apache CouchDB Database Info Structure
   property_count: 5
   slug: apache-couchdb-database-info-structure
-- name: Apache Couchdb Doc Row Structure
+- name: Apache CouchDB Doc Row Structure
   property_count: 4
   slug: apache-couchdb-doc-row-structure
-- name: Apache Couchdb Document Input Structure
+- name: Apache CouchDB Document Input Structure
   property_count: 2
   slug: apache-couchdb-document-input-structure
-- name: Apache Couchdb Document Structure
+- name: Apache CouchDB Document Structure
   property_count: 3
   slug: apache-couchdb-document-structure
-- name: Apache Couchdb Error Response Structure
+- name: Apache CouchDB Error Response Structure
   property_count: 2
   slug: apache-couchdb-error-response-structure
-- name: Apache Couchdb Find Request Structure
+- name: Apache CouchDB Find Request Structure
   property_count: 6
   slug: apache-couchdb-find-request-structure
-- name: Apache Couchdb Find Response Structure
+- name: Apache CouchDB Find Response Structure
   property_count: 3
   slug: apache-couchdb-find-response-structure
-- name: Apache Couchdb Indexes Response Structure
+- name: Apache CouchDB Indexes Response Structure
   property_count: 2
   slug: apache-couchdb-indexes-response-structure
-- name: Apache Couchdb Keys Request Structure
+- name: Apache CouchDB Keys Request Structure
   property_count: 1
   slug: apache-couchdb-keys-request-structure
-- name: Apache Couchdb Ok Response Structure
+- name: Apache CouchDB Ok Response Structure
   property_count: 3
   slug: apache-couchdb-ok-response-structure
-- name: Apache Couchdb Replication Request Structure
+- name: Apache CouchDB Replication Request Structure
   property_count: 6
   slug: apache-couchdb-replication-request-structure
-- name: Apache Couchdb Replication Response Structure
+- name: Apache CouchDB Replication Response Structure
   property_count: 4
   slug: apache-couchdb-replication-response-structure
-- name: Apache Couchdb Server Info Structure
+- name: Apache CouchDB Server Info Structure
   property_count: 5
   slug: apache-couchdb-server-info-structure
-- name: Apache Couchdb Session Info Structure
+- name: Apache CouchDB Session Info Structure
   property_count: 3
   slug: apache-couchdb-session-info-structure
-- name: Apache Couchdb Session Request Structure
+- name: Apache CouchDB Session Request Structure
   property_count: 2
   slug: apache-couchdb-session-request-structure
-- name: Apache Couchdb View Response Structure
+- name: Apache CouchDB View Response Structure
   property_count: 3
   slug: apache-couchdb-view-response-structure
-- name: Apache Couchdb Write Response Structure
+- name: Apache CouchDB Write Response Structure
   property_count: 3
   slug: apache-couchdb-write-response-structure
 jsonld:
@@ -532,15 +541,15 @@ overview: 'Apache CouchDB is listed with 9 APIs on the [APIs.io](https://apis.io
   The Apache CouchDB catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Apache CouchDB''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, release notes, support, and 16 more developer resources.'
+  Apache CouchDB''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, release notes, support, and 17 more developer resources.'
 plans:
-- name: Apache Couchdb Plans Pricing
+- name: Apache CouchDB Plans Pricing
   plan_count: 3
   slug: apache-couchdb-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Apache Couchdb Rate Limits
+  name: Apache CouchDB Rate Limits
   slug: apache-couchdb-rate-limits
 rules:
 - authorship: generated
@@ -580,9 +589,31 @@ rules:
   slug: apache-couchdb-spectral-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: base
+      contribution: 0.16
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.18
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 65.5
     catalog_earned_first_party: 0.0
     catalog_gap: 49.5
@@ -590,16 +621,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 37.2
+    contract_quality: 38.6
     developer_ergonomics: 72.6
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 40.9
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     contracts:
@@ -613,8 +644,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -622,15 +653,15 @@ score:
 screenshot: https://apis.io/screenshots/apache-couchdb/apache-couchdb-2026-06-20T172052.png
 security:
 - kind: authentication
-  name: Apache Couchdb Authentication
+  name: Apache CouchDB Authentication
   slug: apache-couchdb-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Apache Couchdb Domain Security
+  name: Apache CouchDB Domain Security
   slug: apache-couchdb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Couchdb Vulnerability Disclosure
+  name: Apache CouchDB Vulnerability Disclosure
   slug: apache-couchdb-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-couchdb

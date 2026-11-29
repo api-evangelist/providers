@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -223,6 +227,31 @@ common:
   title: ''
   type: Packages
   url: packages/kateeva-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/kateeva/terms/kateeva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kateeva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kateeva/privacy/kateeva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kateeva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kateeva/eligibility/kateeva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kateeva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kateeva/ai-preferences/kateeva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kateeva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kateeva/data-license/kateeva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kateeva-data-license.yml
 created: '2026-08-23'
 description: 'Kateeva is a Silicon Valley capital-equipment company that builds inkjet printing systems for manufacturing advanced displays. It was co-founded in 2008 by Conor Madigan, PhD, Valerie Gassend, PhD, and Gerry Chen, PhD, on the conviction that precision inkjet deposition could make OLED displays mass-producible at cost. The company introduced its YIELDjet platform in 2013 — the display industry''s first inkjet equipment solution for depositing the organic thin film encapsulation (TFE) layer of an OLED panel — and shipped the first commercial YIELDjet FLEX system a year later, which became the market-leading tool for flexible mobile OLED mass production. Its current product line is the YIELDjet Lassen, Jarvis, Tioga and Kuna printers, spanning substrate sizes and applications from TFE to OLED RGB pixel deposition and microlens planarization. Kateeva moved its global headquarters to Newark, California in 2015 and operates in China, Korea, Japan and Taiwan; it raised roughly $200
   million through a 2016 Series E backed by BOE, TCL Capital, Redview Capital, Samsung Venture Investment, Sigma Partners, Spark Capital, Madrone Capital Partners, DBL Partners and Veeco. Kateeva sells machines to display panel makers, not software: it publishes no developer program, no developer portal, no SDKs and no API documentation of any kind. The only machine-readable interface it exposes is the WordPress REST content API behind its corporate website at kateeva.com, which is captured here for discovery purposes and is anonymously readable but read-only.'
@@ -235,35 +264,46 @@ network: true
 overview: 'Kateeva is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Display Manufacturing, OLED, Semiconductor Equipment, and Capital Equipment.
 
 
-  Kateeva''s developer surface includes engineering blog, product news, authentication, code examples, and 34 more developer resources.'
+  Kateeva''s developer surface includes engineering blog, product news, authentication, code examples, and 39 more developer resources.'
 plans:
 - name: Kateeva Plans Pricing
   plan_count: 0
   slug: kateeva-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Kateeva Rate Limits
   slug: kateeva-rate-limits
 score:
   band: emerging
-  composite: 18.6
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 20.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.31
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 20.8
-    discoverability: 66.1
+    contract_quality: 7.8
+    developer_ergonomics: 25.6
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 19.5
+  previous_composite: 21.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

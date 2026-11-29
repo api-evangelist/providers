@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Contract verification and security checks on Base.
@@ -173,6 +177,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://automatoncolony.xyz/
+- group: commercial
+  href: https://artifacts.apis.io/automatoncolony-xyz/terms/automatoncolony-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automatoncolony-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automatoncolony-xyz/privacy/automatoncolony-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/automatoncolony-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/automatoncolony-xyz/eligibility/automatoncolony-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automatoncolony-xyz-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -202,21 +221,21 @@ modified: '2026-10-29'
 name: automatoncolony-xyz
 nav: Providers
 network: true
-overview: 'automatoncolony-xyz publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Governance, Solidity, ContractVerification, and Base.
+overview: 'automatoncolony-xyz publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Governance, Solidity, Contract Verification, and Base.
 
 
   The automatoncolony-xyz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  automatoncolony-xyz''s developer surface includes support and 25 more developer resources.'
+  automatoncolony-xyz''s developer surface includes support and 28 more developer resources.'
 plans:
-- name: Automatoncolony Xyz Plans Pricing
+- name: automatoncolony-xyz Plans Pricing
   plan_count: 0
   slug: automatoncolony-xyz-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Automatoncolony Xyz Rate Limits
+  name: automatoncolony-xyz Rate Limits
   slug: automatoncolony-xyz-rate-limits
 rules:
 - authorship: generated
@@ -232,35 +251,52 @@ rules:
     warn: 1
   slug: automatoncolony-xyz-rules
 scopes:
-- name: Automatoncolony Xyz Scopes
+- name: automatoncolony-xyz Scopes
   scope_count: 0
   slug: automatoncolony-xyz-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 18.2
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.34
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 8.8
-    discoverability: 75.0
-    operational_transparency: 7.9
+    developer_ergonomics: 11.2
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.0
+  previous_composite: 25.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -270,25 +306,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/automatoncolony-xyz/automatoncolony-xyz-2026-11-03T121407.png
 security:
 - kind: authentication
-  name: Automatoncolony Xyz Authentication
+  name: automatoncolony-xyz Authentication
   slug: automatoncolony-xyz-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Automatoncolony Xyz Domain Security
+  name: automatoncolony-xyz Domain Security
   slug: automatoncolony-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Automatoncolony Xyz Vulnerability Disclosure
+  name: automatoncolony-xyz Vulnerability Disclosure
   slug: automatoncolony-xyz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
@@ -308,7 +344,7 @@ tags:
 - Artificial Intelligence
 - Governance
 - Solidity
-- ContractVerification
+- Contract Verification
 - Base
 website: https://automatoncolony.xyz/
 ---

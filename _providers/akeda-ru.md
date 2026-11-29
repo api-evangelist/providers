@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 57.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1055
-  human_in_the_loop: 31
-  name: Akeda Ru Agentic Access
-  operation_count: 1844
+- acting_count: 1053
+  human_in_the_loop: 9
+  name: Akeda Agentic Access
+  operation_count: 1845
   slug: akeda-ru-agentic-access
-  summary_line: 1844 operations · 1055 acting · 31 human-in-the-loop
+  summary_line: 1845 operations · 1053 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://erp.akeda.ru
@@ -642,7 +646,7 @@ apis:
   description: Модуль tasks (задачник)
   name: Akeda Tasks API
   slug: akeda-ru-tasks-api
-artifact_total: 132
+artifact_total: 192
 asyncapis:
 - description: ''
   name: Akeda Ru Webhooks
@@ -764,10 +768,189 @@ common:
   title: ''
   type: Blog
   url: https://akeda.ru/articles/
+- group: commercial
+  href: https://artifacts.apis.io/akeda-ru/terms/akeda-ru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akeda-ru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akeda-ru/privacy/akeda-ru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akeda-ru-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/akeda-ru/eligibility/akeda-ru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/akeda-ru-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/akeda-ru/data-license/akeda-ru-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/akeda-ru-data-license.yml
 created: '2026-11-01'
 description: Akeda — российская IT‑компания, разрабатывающая ERP‑системы и AI‑решения для автоматизации бизнеса. Компания предлагает модульную ERP‑платформу Akeda ERP, интеграцию с 1С, CRM, BI‑дашбордами и более 100 AI‑моделей через единый REST‑API и MCP. Основана в августе 2026 года, обслуживает клиентов в России и странах СНГ, предоставляя решения для производства, финансового учёта, управления процессами и клиентских порталов.
 image: https://akeda.ru/assets/akeda-social-card.png
 json_schemas:
+- name: AppFinanceClassificationSuggestionInput
+  property_count: 4
+  slug: akeda-ru-app-finance-classification-suggestion-input
+- name: AssistantDigestInput
+  property_count: 12
+  slug: akeda-ru-assistant-digest-input
+- name: AssistantDigest
+  property_count: 18
+  slug: akeda-ru-assistant-digest
+- name: AutomationAppInstallation
+  property_count: 10
+  slug: akeda-ru-automation-app-installation
+- name: AutomationManifest
+  property_count: 14
+  slug: akeda-ru-automation-manifest
+- name: AutomationRuleDocument
+  property_count: 17
+  slug: akeda-ru-automation-rule-document
+- name: AutomationRuleSimulation
+  property_count: 12
+  slug: akeda-ru-automation-rule-simulation
+- name: AutomationRuleTestRequest
+  property_count: 3
+  slug: akeda-ru-automation-rule-test-request
+- name: AutomationRuleTestResult
+  property_count: 11
+  slug: akeda-ru-automation-rule-test-result
+- name: CalendarBookingLinkCreate
+  property_count: 18
+  slug: akeda-ru-calendar-booking-link-create
+- name: CalendarBookingLinkPatch
+  property_count: 16
+  slug: akeda-ru-calendar-booking-link-patch
+- name: CalendarEventCreate
+  property_count: 25
+  slug: akeda-ru-calendar-event-create
+- name: CalendarEventPatch
+  property_count: 25
+  slug: akeda-ru-calendar-event-patch
+- name: CalendarSettingsEnvelope
+  property_count: 2
+  slug: akeda-ru-calendar-settings-envelope
+- name: CalendarSlotPage
+  property_count: 3
+  slug: akeda-ru-calendar-slot-page
+- name: ChatAttachmentPage
+  property_count: 3
+  slug: akeda-ru-chat-attachment-page
+- name: ChatConversation
+  property_count: 27
+  slug: akeda-ru-chat-conversation
+- name: ChatFolder
+  property_count: 9
+  slug: akeda-ru-chat-folder
+- name: ChatForwardedAttachment
+  property_count: 15
+  slug: akeda-ru-chat-forwarded-attachment
+- name: ChatForwardedMessage
+  property_count: 17
+  slug: akeda-ru-chat-forwarded-message
+- name: ChatSendMessage
+  property_count: 7
+  slug: akeda-ru-chat-send-message
+- name: CoreAccountingPeriodClose
+  property_count: 3
+  slug: akeda-ru-core-accounting-period-close
+- name: CoreAccountingPeriodEvent
+  property_count: 9
+  slug: akeda-ru-core-accounting-period-event
+- name: CoreAccountingPeriodReopen
+  property_count: 3
+  slug: akeda-ru-core-accounting-period-reopen
+- name: CoreAccountingPeriodState
+  property_count: 3
+  slug: akeda-ru-core-accounting-period-state
+- name: CoreActionRequestExecuteInput
+  property_count: 3
+  slug: akeda-ru-core-action-request-execute-input
+- name: CoreActionRequest
+  property_count: 27
+  slug: akeda-ru-core-action-request
+- name: CoreContactBankAccountPatch
+  property_count: 6
+  slug: akeda-ru-core-contact-bank-account-patch
+- name: CoreContactBankAccount
+  property_count: 11
+  slug: akeda-ru-core-contact-bank-account
+- name: CoreContactCreate
+  property_count: 25
+  slug: akeda-ru-core-contact-create
+- name: CoreContactMergeResult
+  property_count: 10
+  slug: akeda-ru-core-contact-merge-result
+- name: CoreContactPatch
+  property_count: 28
+  slug: akeda-ru-core-contact-patch
+- name: CoreContact
+  property_count: 34
+  slug: akeda-ru-core-contact
+- name: CoreCurrencyRateInput
+  property_count: 7
+  slug: akeda-ru-core-currency-rate-input
+- name: CoreCurrencyRatePage
+  property_count: 2
+  slug: akeda-ru-core-currency-rate-page
+- name: CoreCurrencyRateRefreshResult
+  property_count: 1
+  slug: akeda-ru-core-currency-rate-refresh-result
+- name: CoreCurrencyRate
+  property_count: 10
+  slug: akeda-ru-core-currency-rate
+- name: CoreCurrencyRateSourcePage
+  property_count: 1
+  slug: akeda-ru-core-currency-rate-source-page
+- name: CoreDocumentNumberingInput
+  property_count: 5
+  slug: akeda-ru-core-document-numbering-input
+- name: CoreEmployeeEquipmentInput
+  property_count: 7
+  slug: akeda-ru-core-employee-equipment-input
+- name: CoreEmployeeEquipmentPage
+  property_count: 2
+  slug: akeda-ru-core-employee-equipment-page
+- name: CoreEmployeeEquipment
+  property_count: 11
+  slug: akeda-ru-core-employee-equipment
+- name: CoreEmployeeLifecycleTemplateInput
+  property_count: 4
+  slug: akeda-ru-core-employee-lifecycle-template-input
+- name: CoreEmployeeLifecycleTemplatePage
+  property_count: 2
+  slug: akeda-ru-core-employee-lifecycle-template-page
+- name: CoreEmployeeLifecycleTemplate
+  property_count: 7
+  slug: akeda-ru-core-employee-lifecycle-template
+- name: CoreItemInput
+  property_count: 13
+  slug: akeda-ru-core-item-input
+- name: CoreItemMove
+  property_count: 4
+  slug: akeda-ru-core-item-move
+- name: CoreItemMoved
+  property_count: 1
+  slug: akeda-ru-core-item-moved
+- name: CoreItemPage
+  property_count: 2
+  slug: akeda-ru-core-item-page
+- name: CoreItemPatch
+  property_count: 13
+  slug: akeda-ru-core-item-patch
+- name: CoreItem
+  property_count: 25
+  slug: akeda-ru-core-item
+- name: CorePolicyTaxModeInput
+  property_count: 3
+  slug: akeda-ru-core-policy-tax-mode-input
+- name: CorePolicyTaxRegimeInput
+  property_count: 4
+  slug: akeda-ru-core-policy-tax-regime-input
 - name: CoreSalesChannel
   property_count: 43
   slug: akeda-ru-core-sales-channel
@@ -777,15 +960,36 @@ json_schemas:
 - name: CRMInboxLine
   property_count: 43
   slug: akeda-ru-crminbox-line
+- name: DocflowAppSalesOrderInput
+  property_count: 22
+  slug: akeda-ru-docflow-app-sales-order-input
+- name: DocflowFlowCommercial
+  property_count: 8
+  slug: akeda-ru-docflow-flow-commercial
+- name: DocflowFlowDocument
+  property_count: 31
+  slug: akeda-ru-docflow-flow-document
 - name: DocflowMessage
   property_count: 51
   slug: akeda-ru-docflow-message
+- name: DocflowSalesOrder
+  property_count: 43
+  slug: akeda-ru-docflow-sales-order
+- name: FinanceAcquiringCaptureInput
+  property_count: 10
+  slug: akeda-ru-finance-acquiring-capture-input
+- name: FinanceOperationAccrualCreate
+  property_count: 10
+  slug: akeda-ru-finance-operation-accrual-create
 - name: MarketplaceStore
   property_count: 36
   slug: akeda-ru-marketplace-store
 - name: StockSettings
   property_count: 22
   slug: akeda-ru-stock-settings
+- name: TransferDownloadLink
+  property_count: 10
+  slug: akeda-ru-transfer-download-link
 jsonld:
 - class_count: 120
   name: Akeda Ru Context
@@ -796,14 +1000,14 @@ modified: '2026-11-01'
 name: Akeda
 nav: Providers
 network: true
-overview: 'Akeda publishes 119 API contracts indexed on the [APIs.io](https://apis.io/) network, including App runtime API, Assistant API, Automation API, and 116 more. Tagged areas include ERP, Automation, Artificial Intelligence, Business, and Russia.
+overview: 'Akeda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 119 APIs, including App runtime API, Assistant API, Automation API, and 116 more. Tagged areas include ERP, Automation, Artificial Intelligence, Business, and Russia.
 
 
   The Akeda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Akeda''s developer surface includes authentication, documentation, pricing, engineering blog, and 21 more developer resources.'
-random_paper: 10
+  Akeda''s developer surface includes authentication, documentation, pricing, engineering blog, and 25 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -818,28 +1022,45 @@ rules:
     warn: 2
   slug: akeda-ru-rules
 scopes:
-- name: Akeda Ru Scopes
+- name: Akeda Scopes
   scope_count: 1
   slug: akeda-ru-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 39.8
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 7.07
+      facet: upsert
+      mean: 7.06
+      score: 77.8
+      weight: 0.1
+    base: 48.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.07
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 71.5
-    developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 13.2
+    contract_quality: 75.4
+    developer_ergonomics: 33.3
+    discoverability: 83.9
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -848,7 +1069,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -863,21 +1090,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 77.8
 security:
 - kind: authentication
-  name: Akeda Ru Authentication
+  name: Akeda Authentication
   slug: akeda-ru-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Akeda Ru Domain Security
+  name: Akeda Domain Security
   slug: akeda-ru-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: akeda-ru

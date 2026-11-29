@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Air Products and Chemicals provides industrial, specialty, and process gases including hydrogen, helium, nitrogen, oxygen, argon, and carbon dioxide. The company also offers gas generation equipment, '
@@ -131,6 +135,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/air-products-and-chemicals-llms.txt
+- group: other
+  href: https://artifacts.apis.io/air-products-and-chemicals/privacy/air-products-and-chemicals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/air-products-and-chemicals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/air-products-and-chemicals/compliance/air-products-and-chemicals-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/air-products-and-chemicals-compliance.yml
 coverage:
   checked: '2026-08-30'
   detail: Air Products runs a live Axway (Vordel) API gateway at api.airproducts.com that answers every anonymous path - including "/" and "?wsdl" - with an HTTP 404 SOAP fault:MessageBlocked, and the only other digital surfaces (MyAirProducts ordering and Smart Technology tank telemetry) redirect to the account.airproducts.com login, so the contract is reachable only by an existing contracted customer.
@@ -179,7 +193,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Air Products And Chemicals Finops
+  name: Air Products and Chemicals Finops
   primary_unit: ''
   service_category: Industrial Gases / Chemicals
   slug: air-products-and-chemicals-finops
@@ -228,9 +242,9 @@ overview: 'Air Products and Chemicals is listed with 1 API on the [APIs.io](http
   The Air Products and Chemicals catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Air Products and Chemicals'' developer surface includes documentation, developer portal, support, engineering blog, and 16 more developer resources.'
+  Air Products and Chemicals'' developer surface includes documentation, developer portal, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Air Products And Chemicals Plans Pricing
+- name: Air Products and Chemicals Plans Pricing
   plan_count: 1
   slug: air-products-and-chemicals-plans-pricing
 press:
@@ -249,10 +263,10 @@ press:
 - date: ''
   title: Air Products & Chemicals Inc. APD
   url: https://decarbonfuse.com/companies/air-products-chemicals-inc
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Air Products And Chemicals Rate Limits
+  name: Air Products and Chemicals Rate Limits
   slug: air-products-and-chemicals-rate-limits
 rules:
 - authorship: generated
@@ -268,9 +282,20 @@ rules:
   slug: air-products-and-chemicals-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 13.2
+      score: 14.8
+      weight: 0.15
+    base: 26.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.25
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -278,18 +303,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 9.8
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 26.2
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 26.7
+  previous_composite: 26.2
   provenance:
     conformance: first-party
   regulatory:
@@ -297,9 +322,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -308,7 +333,7 @@ score:
 screenshot: https://apis.io/screenshots/air-products-and-chemicals/air-products-and-chemicals-2026-10-11T140413.png
 security:
 - kind: domain-security
-  name: Air Products And Chemicals Domain Security
+  name: Air Products and Chemicals Domain Security
   slug: air-products-and-chemicals-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: air-products-and-chemicals

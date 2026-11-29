@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Educative API is a platform that provides developers with access to a wide range of educational materials and resources through an easy-to-use interface. With Educative API, developers can access tuto
@@ -106,6 +110,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Educative-Inc
+- group: commercial
+  href: https://artifacts.apis.io/educative/terms/educative-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/educative-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/educative/privacy/educative-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/educative-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/educative/eligibility/educative-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/educative-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/educative/ai-preferences/educative-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/educative-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/educative/data-license/educative-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/educative-data-license.yml
 coverage:
   checked: '2026-09-06'
   detail: 'Educative ships an end-user learning product only — there is no developer program to profile: api., developers., developer., docs. and help.educative.io do not resolve in DNS, /developers, /docs and /api all 404 on the marketing site, the 318KB llms.txt the company itself publishes names every course and blog section but not one endpoint, and the /integrations page offers only Slack, Google Calendar and Figma "Connect" buttons with no API, webhook, SSO, SCIM or LTI surface behind them.'
@@ -141,7 +170,7 @@ network: true
 overview: 'Educative is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Courses, Education, Learning, E-Learning, and Developer Training.
 
 
-  Educative''s developer surface includes engineering blog, pricing, signup flow, support, and 10 more developer resources.'
+  Educative''s developer surface includes engineering blog, pricing, signup flow, support, and 15 more developer resources.'
 plans:
 - name: Educative Plans Pricing
   plan_count: 0
@@ -153,9 +182,20 @@ rate_limits:
   slug: educative-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 18.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.1
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -163,21 +203,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 16.4
+    operational_transparency: 4.8
+  previous_composite: 17.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

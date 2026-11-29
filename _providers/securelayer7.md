@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API Penetration Testing service offering testing of REST, GraphQL, and gRPC APIs.
@@ -102,6 +106,26 @@ common:
   title: ''
   type: Contact
   url: https://securelayer7.net/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/securelayer7/terms/securelayer7-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/securelayer7-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/securelayer7/privacy/securelayer7-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/securelayer7-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/securelayer7/eligibility/securelayer7-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/securelayer7-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/securelayer7/data-license/securelayer7-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/securelayer7-data-license.yml
 created: '2026-10-21'
 description: SecureLayer7 provides penetration testing and offensive security services, offering AI‑driven autonomous pentesting, on‑premise API scanning, and comprehensive red‑team assessments. Their platform continuously monitors and attacks APIs, web applications, cloud resources, and infrastructure to uncover real‑world exploits, delivering detailed remediation reports and integrations with JIRA, Slack, and CI/CD pipelines. Trusted by fintech, SaaS, enterprise, and critical infrastructure sectors, SecureLayer7 combines over a decade of research with a modern CTEM framework to protect evolving attack surfaces.
 image: https://securelayer7.net/media/og-index-4383b4ae.png
@@ -113,37 +137,48 @@ network: true
 overview: 'SecureLayer7 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security, Penetration Testing, Offensive Security, API Protection, and Red Team.
 
 
-  SecureLayer7''s developer surface includes engineering blog, pricing, and 11 more developer resources.'
+  SecureLayer7''s developer surface includes engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Securelayer7 Plans Pricing
+- name: SecureLayer7 Plans Pricing
   plan_count: 4
   slug: securelayer7-plans-pricing
-random_paper: 19
+random_paper: 21
 score:
   band: emerging
-  composite: 15.8
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.38
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 65.2
-    operational_transparency: 2.6
+    developer_ergonomics: 2.4
+    discoverability: 66.1
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.2
+  previous_composite: 19.4
   provenance:
     mcp: unknown
   regulatory:
@@ -151,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/securelayer7/securelayer7-2026-11-03T142948.png
 security:
 - kind: domain-security
-  name: Securelayer7 Domain Security
+  name: SecureLayer7 Domain Security
   slug: securelayer7-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: securelayer7

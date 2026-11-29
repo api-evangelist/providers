@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Clevercarehealthplan Agentic Access
+  name: Clever Care Health Plan Agentic Access
   operation_count: 27
   slug: clevercarehealthplan-agentic-access
   summary_line: 27 operations
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://fhir.clevercarehealthplan.com/r4
   baseurl_source: declared
+  conformant_ops: 0
   description: Public (rate limited) drug formulary resources
   name: Clever Care Health Plan Drug Formulary API
   slug: clevercarehealthplan-drug-formulary-api
@@ -63,6 +68,7 @@ apis:
   slug: clevercarehealthplan-patient-access-api
 - baseURL: https://fhir.clevercarehealthplan.com/r4
   baseurl_source: declared
+  conformant_ops: 0
   description: Public (rate limited) provider directory resources
   name: Clever Care Health Plan Provider Directory API
   slug: clevercarehealthplan-provider-directory-api
@@ -189,6 +195,31 @@ common:
   title: ''
   type: Website
   url: https://clevercarehealthplan.com
+- group: commercial
+  href: https://artifacts.apis.io/clevercarehealthplan/terms/clevercarehealthplan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clevercarehealthplan-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clevercarehealthplan/privacy/clevercarehealthplan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clevercarehealthplan-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clevercarehealthplan/compliance/clevercarehealthplan-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clevercarehealthplan-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clevercarehealthplan/eligibility/clevercarehealthplan-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clevercarehealthplan-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clevercarehealthplan/data-license/clevercarehealthplan-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clevercarehealthplan-data-license.yml
 created: '2026-07-17'
 description: 'Clever Care Health Plan is a California Medicare Advantage (HMO and HMO C-SNP) insurer that blends Eastern and Western medicine for seniors. For developers it publishes an HL7 FHIR R4 (4.0.1) API implementing the CMS Interoperability and Patient Access final rule (CMS-9115-F): a secured Patient Access API (Patient, Coverage, and CARIN Blue Button ExplanationOfBenefit) protected with SMART-on-FHIR OAuth 2.0 / OpenID Connect, plus public, rate-limited Provider Directory and Drug Formulary APIs. The FHIR server runs on WSO2 Open Healthcare with a developer portal for app registration and API subscription.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clevercarehealthplan.png
@@ -197,14 +228,14 @@ modified: '2026-07-18'
 name: Clever Care Health Plan
 nav: Providers
 network: true
-overview: 'Clever Care Health Plan publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Drug Formulary API, Patient Access API, and Provider Directory API. Tagged areas include Company, Healthcare, Health Insurance, Medicare Advantage, and FHIR.
+overview: 'Clever Care Health Plan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Drug Formulary API, Patient Access API, and Provider Directory API. Tagged areas include Company, Healthcare, Health Insurance, Medicare Advantage, and FHIR.
 
 
   The Clever Care Health Plan catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clever Care Health Plan''s developer surface includes getting-started guide, documentation, API reference, signup flow, authentication, and 19 more developer resources.'
-random_paper: 21
+  Clever Care Health Plan''s developer surface includes getting-started guide, documentation, API reference, signup flow, authentication, and 24 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -219,29 +250,40 @@ rules:
     warn: 1
   slug: clevercarehealthplan-rules
 scopes:
-- name: Clevercarehealthplan Scopes
+- name: Clever Care Health Plan Scopes
   scope_count: 4
   slug: clevercarehealthplan-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.3
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.57
+      facet: regulatory
+      mean: 12.1
+      score: 49.2
+      weight: 0.15
+    base: 43.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 44.5
+    contract_quality: 48.4
     developer_ergonomics: 51.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 37.6
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -263,10 +305,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 53.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 49.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -274,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/clevercarehealthplan/clevercarehealthplan-2026-07-25T205602.png
 security:
 - kind: authentication
-  name: Clevercarehealthplan Authentication
+  name: Clever Care Health Plan Authentication
   slug: clevercarehealthplan-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Clevercarehealthplan Domain Security
+  name: Clever Care Health Plan Domain Security
   slug: clevercarehealthplan-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

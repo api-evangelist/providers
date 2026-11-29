@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Self-hosted HTTP API of Parallax, the Apache-2.0 runtime security engine Scalarr publishes for AI agents. Two endpoints: POST /evaluate takes a lifecycle event (message.before, tool.before, tool.after'
@@ -193,6 +197,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/scalarr-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/scalarr/terms/scalarr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scalarr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scalarr/privacy/scalarr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scalarr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scalarr/eligibility/scalarr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scalarr-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/scalarr/data-license/scalarr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scalarr-data-license.yml
 created: '2026-07-17'
 description: 'Scalarr Inc. is a cybersecurity company that now operates primarily as AI EdgeLabs (edgelabs.ai), an AI-native runtime detection and response platform for workloads, containers, GPU environments, AI agents and edge infrastructure, with local inference, zero data egress, and out-of-the-box NIS2 and Cyber Resilience Act control mapping in its Compliance Center. It publishes Parallax, an Apache-2.0 runtime security engine for AI agents written in Rust, which ships as a single binary exposing a two-endpoint HTTP evaluation API (POST /evaluate, GET /health) plus a proxy mode that sits between an agent and the LLM API, 54 curated rules across five evaluator engines, and first-party integrations for OpenClaw, Claude Code and the Codex CLI. Scalarr''s original business - the machine-learning mobile ad-fraud Protection Suite and DeepView on scalarr.io - appears dormant: the site is still served but its content and sitemap have not been updated since 2022-2023 and api.scalarr.io answers
   every path with a default OpenResty 404. Scalarr is a portfolio company of Speedinvest. The hosted AI EdgeLabs platform API at portal.edgelabs.ai/api/ is real but undocumented and authentication-gated; no OpenAPI, AsyncAPI, GraphQL schema or MCP server is published for any surface.'
@@ -216,7 +240,7 @@ overview: 'Scalarr is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Scalarr catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Scalarr''s developer surface includes engineering blog, pricing, signup flow, support, CLI, changelog, authentication, and 24 more developer resources.'
+  Scalarr''s developer surface includes engineering blog, pricing, signup flow, support, CLI, changelog, authentication, and 28 more developer resources.'
 plans:
 - name: Scalarr Plans Pricing
   plan_count: 4
@@ -224,16 +248,27 @@ plans:
 - name: Scalarr Price Estimates
   plan_count: 0
   slug: scalarr-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Scalarr Rate Limits
   slug: scalarr-rate-limits
 score:
   band: developing
-  composite: 51.9
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 49.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.48
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -241,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 51.9
+    operational_transparency: 40.5
+  previous_composite: 51.5
   provenance:
     conformance: first-party
   regulatory:
@@ -256,8 +291,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

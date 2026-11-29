@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Helpscout Agentic Access
+  name: Help Scout Agentic Access
   operation_count: 17
   slug: helpscout-agentic-access
   summary_line: 17 operations · 7 acting
@@ -79,46 +83,115 @@ apis:
   baseurl_source: spec
   description: The Conversations API from Help Scout — 2 operation(s) for conversations.
   name: Help Scout Conversations API
+  phrasing_intents:
+  - id: listConversations
+    intent: List conversations
+    question: Which conversations are still open in my mailbox?
+  - id: createConversation
+    intent: Create a conversation
+    question: How do I open a new conversation for a customer?
+  - id: getConversation
+    intent: Get a conversation
+    question: What are the details of one conversation?
+  - id: updateConversation
+    intent: Update a conversation
+    question: Can I change the status of an existing conversation?
+  - id: deleteConversation
+    intent: Delete a conversation
+    question: How do I delete a conversation?
+  phrasing_ops: 5
   slug: helpscout-conversations-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: Manage customer profiles including addresses, emails, phone numbers, chat handles, social profiles, websites, and properties.
   name: Help Scout Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: Who are my customers?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer?
+  - id: getCustomer
+    intent: Get a customer
+    question: How do I look up a customer by ID?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's name?
+  phrasing_ops: 4
   slug: helpscout-customers-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: Read mailbox / inbox configuration including routing settings, saved replies, custom fields, and folders.
   name: Help Scout Mailboxes API
+  phrasing_intents:
+  - id: listMailboxes
+    intent: List mailboxes
+    question: Which mailboxes exist in my account?
+  phrasing_ops: 1
   slug: helpscout-mailboxes-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: List, create, and apply tags to conversations for categorization, automation, and reporting.
   name: Help Scout Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List mailbox tags
+    question: What tags are available in my mailbox?
+  phrasing_ops: 1
   slug: helpscout-tags-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: Manage teams that group users for routing and assignment within shared inboxes.
   name: Help Scout Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List mailbox teams
+    question: Which teams exist in my mailbox?
+  phrasing_ops: 1
   slug: helpscout-teams-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: Append customer replies, agent replies, internal notes, phone, chat, and forwards to an existing conversation as new threads.
   name: Help Scout Threads API
+  phrasing_intents:
+  - id: createThread
+    intent: Add a reply to a conversation
+    question: How do I reply to a customer conversation?
+  phrasing_ops: 1
   slug: helpscout-threads-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: Retrieve Help Scout user accounts (agents) including roles, permissions, and online/offline status.
   name: Help Scout Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List mailbox users
+    question: Which users have access to our mailboxes?
+  phrasing_ops: 1
   slug: helpscout-users-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: Subscribe to Help Scout events (convo.created, convo.assigned, convo.tag, customer.created, rating.received) for downstream automation. Webhooks include HMAC signatures for verification.
   name: Help Scout Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I get notified when a conversation is created?
+  phrasing_ops: 2
   slug: helpscout-webhooks-api
 - baseURL: https://api.helpscout.net/v2
   baseurl_source: spec
   description: List automation workflows and trigger them manually against a conversation.
   name: Help Scout Workflows API
+  phrasing_intents:
+  - id: listWorkflows
+    intent: List mail workflows
+    question: What workflows are set up in my mailbox?
+  phrasing_ops: 1
   slug: helpscout-workflows-api
 artifact_total: 57
 asyncapis:
@@ -302,6 +375,31 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.helpscout.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/helpscout/terms/helpscout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/helpscout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/helpscout/privacy/helpscout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/helpscout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/helpscout/eligibility/helpscout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/helpscout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/helpscout/ai-preferences/helpscout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/helpscout-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/helpscout/data-license/helpscout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/helpscout-data-license.yml
 created: '2026-05-08'
 description: Help Scout is an email-first help desk platform with shared inboxes, live chat, knowledge bases, and a customer portal. The Help Scout APIs expose conversations, customers, inboxes, users, workflows, ratings, reports, Docs (knowledge base), Beacon (in-app messaging), and webhooks.
 features:
@@ -318,7 +416,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Helpscout Finops
+  name: Help Scout Finops
   primary_unit: user
   service_category: ''
   slug: helpscout-finops
@@ -335,18 +433,18 @@ overview: 'Help Scout is listed with 17 APIs on the [APIs.io](https://apis.io/) 
   The Help Scout catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Help Scout''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 21 more developer resources.'
+  Help Scout''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
-- name: Helpscout Plans Pricing
+- name: Help Scout Plans Pricing
   plan_count: 5
   slug: helpscout-plans-pricing
-- name: Helpscout Price Estimates
+- name: Help Scout Price Estimates
   plan_count: 0
   slug: helpscout-price-estimates
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: Helpscout Rate Limits
+  name: Help Scout Rate Limits
   slug: helpscout-rate-limits
 rules:
 - authorship: generated
@@ -362,15 +460,32 @@ rules:
     warn: 5
   slug: helpscout-asyncapi-spectral-rules
 scopes:
-- name: Helpscout Scopes
+- name: Help Scout Scopes
   scope_count: 0
   slug: helpscout-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.7
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.73
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 52.5
     catalog_earned_first_party: 12.0
     catalog_gap: 62.5
@@ -378,13 +493,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 53.7
+    contract_quality: 58.5
     developer_ergonomics: 34.5
     discoverability: 60.7
-    operational_transparency: 34.2
-  previous_composite: 51.7
+    operational_transparency: 33.3
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     contracts:
@@ -397,9 +512,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -407,15 +522,15 @@ score:
 screenshot: https://apis.io/screenshots/helpscout/helpscout-2026-06-20T182635.png
 security:
 - kind: authentication
-  name: Helpscout Authentication
+  name: Help Scout Authentication
   slug: helpscout-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Helpscout Domain Security
+  name: Help Scout Domain Security
   slug: helpscout-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Helpscout Trust Center
+  name: Help Scout Trust Center
   slug: helpscout-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: helpscout

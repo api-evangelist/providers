@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://madapi.madkudu.com
@@ -51,8 +55,8 @@ apis:
   description: The AI API from MadKudu — 1 operation(s) for ai.
   name: MadKudu AI API
   slug: madkudu-ai-api
-- baseURL: https://madapi.madkudu.com
-  baseurl_source: declared
+- baseURL: https://api.madkudu.com
+  baseurl_source: contract
   description: The Companies API from MadKudu — 1 operation(s) for companies.
   name: MadKudu Companies API
   slug: madkudu-companies-api
@@ -66,8 +70,8 @@ apis:
   description: The Ingestion API from MadKudu — 3 operation(s) for ingestion.
   name: MadKudu Ingestion API
   slug: madkudu-ingestion-api
-- baseURL: https://madapi.madkudu.com
-  baseurl_source: declared
+- baseURL: https://api.madkudu.com
+  baseurl_source: contract
   description: The Job Changes API from MadKudu — 1 operation(s) for job changes.
   name: MadKudu Job Changes API
   slug: madkudu-job-changes-api
@@ -81,8 +85,8 @@ apis:
   description: The Organisation API from MadKudu — 2 operation(s) for organisation.
   name: MadKudu Organisation API
   slug: madkudu-organisation-api
-- baseURL: https://madapi.madkudu.com
-  baseurl_source: declared
+- baseURL: https://api.madkudu.com
+  baseurl_source: contract
   description: The Persons API from MadKudu — 3 operation(s) for persons.
   name: MadKudu Persons API
   slug: madkudu-persons-api
@@ -96,8 +100,8 @@ apis:
   description: The Sourcing API from MadKudu — 3 operation(s) for sourcing.
   name: MadKudu Sourcing API
   slug: madkudu-sourcing-api
-- baseURL: https://madapi.madkudu.com
-  baseurl_source: declared
+- baseURL: https://api.madkudu.com
+  baseurl_source: contract
   description: The Utilities API from MadKudu — 1 operation(s) for utilities.
   name: MadKudu Utilities API
   slug: madkudu-utilities-api
@@ -269,7 +273,7 @@ description: MadKudu is a predictive lead scoring and account intelligence platf
 finops:
 - has_sources: true
   method: derived
-  name: Madkudu Finops
+  name: MadKudu Finops
   primary_unit: ''
   service_category: ''
   slug: madkudu-finops
@@ -284,7 +288,7 @@ modified: '2026-08-14'
 name: MadKudu
 nav: Providers
 network: true
-overview: 'MadKudu publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AI API, Companies API, and 9 more. Tagged areas include Company, Applicative Saas, Sales Intelligence, Lead Scoring, and Predictive Analytics.
+overview: 'MadKudu publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, AI API, Companies API, and 9 more. Tagged areas include Company, Applicative Saas, Sales Intelligence, Lead Scoring, and Predictive Analytics.
 
 
   The MadKudu catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -292,13 +296,13 @@ overview: 'MadKudu publishes 12 API contracts indexed on the [APIs.io](https://a
 
   MadKudu''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 28 more developer resources.'
 plans:
-- name: Madkudu Plans Pricing
+- name: MadKudu Plans Pricing
   plan_count: 0
   slug: madkudu-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Madkudu Rate Limits
+  name: MadKudu Rate Limits
   slug: madkudu-rate-limits
 rules:
 - authorship: generated
@@ -315,9 +319,26 @@ rules:
   slug: madkudu-rules
 score:
   band: developing
-  composite: 52.9
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.39
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -325,13 +346,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 49.3
+    contract_quality: 55.7
     developer_ergonomics: 70.8
     discoverability: 68.3
-    operational_transparency: 39.5
-  previous_composite: 52.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.4
   provenance:
     conformance: derived
     contracts:
@@ -346,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -356,15 +383,15 @@ score:
 screenshot: https://apis.io/screenshots/madkudu/madkudu-2026-07-25T225833.png
 security:
 - kind: authentication
-  name: Madkudu Authentication
+  name: MadKudu Authentication
   slug: madkudu-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Madkudu Domain Security
+  name: MadKudu Domain Security
   slug: madkudu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Madkudu Trust Center
+  name: MadKudu Trust Center
   slug: madkudu-trust-center
   summary_line: SOC 2 Type 2, CAIQ, SIG Lite
 skill_count: 3

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,46 +59,154 @@ apis:
   baseurl_source: declared
   description: Authenticated user account.
   name: Genius Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my Genius account details
+    question: What account is my API token signed in as?
+  phrasing_ops: 1
   slug: genius-account-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Album metadata, tracks, cover art, and leaderboards.
   name: Genius Albums API
+  phrasing_intents:
+  - id: getAlbum
+    intent: Get an album's metadata
+    question: Who is the artist and when was this album released?
+  - id: getAlbumTracks
+    intent: List an album's tracks
+    question: What songs are on this album, in order?
+  - id: getAlbumComments
+    intent: Get comments on an album
+    question: What do fans say about this album?
+  - id: getAlbumCoverArts
+    intent: Get an album's cover art images
+    question: What cover art images exist for this album?
+  - id: getAlbumLeaderboard
+    intent: Get top contributors to an album
+    question: Who are the top annotators of this album?
+  phrasing_ops: 5
   slug: genius-albums-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Community annotations attached to lyric fragments.
   name: Genius Annotations API
+  phrasing_intents:
+  - id: getAnnotation
+    intent: Get an annotation and its referent
+    question: What does a specific annotation explain about a lyric line?
+  - id: deleteAnnotation
+    intent: Delete an annotation I own
+    question: How do I remove an annotation I posted?
+  - id: createAnnotation
+    intent: Annotate a word or phrase on a web page
+    question: How do I annotate a word or phrase on a web page?
+  - id: getAnnotationEdits
+    intent: See an annotation's edit history
+    question: Who edited an annotation and when?
+  - id: getAnnotationComments
+    intent: List comments on an annotation
+    question: What comments have been left on an annotation?
+  - id: upvoteAnnotation
+    intent: Upvote an annotation
+    question: How do I upvote an annotation?
+  - id: removeAnnotationVote
+    intent: Remove my vote from an annotation
+    question: How do I take back my upvote on an annotation?
+  - id: downvoteAnnotation
+    intent: Downvote an annotation
+    question: How do I downvote an annotation?
+  phrasing_ops: 8
   slug: genius-annotations-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Artist profiles, discography, followers, and leaderboards.
   name: Genius Artists API
+  phrasing_intents:
+  - id: getArtist
+    intent: Get an artist's profile and stats
+    question: How many followers does a particular artist have?
+  - id: getArtistSongs
+    intent: List an artist's songs
+    question: Which songs has an artist released, sorted by popularity?
+  - id: getArtistAlbums
+    intent: List an artist's albums
+    question: What albums are associated with an artist?
+  - id: getArtistActivity
+    intent: Get an artist's activity stream
+    question: What is the latest activity on an artist's songs?
+  - id: getArtistFollowers
+    intent: List an artist's followers
+    question: Who follows a particular artist?
+  - id: getArtistLeaderboard
+    intent: Get an artist's top scholars
+    question: Who are the top contributors to an artist's songs?
+  phrasing_ops: 6
   slug: genius-artists-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Lyric fragments (referents) and their attached annotations.
   name: Genius Referents API
+  phrasing_intents:
+  - id: listReferents
+    intent: List lyric fragments (referents)
+    question: Which lyric fragments reference a particular song?
+  - id: getReferents
+    intent: Get lyric fragments by ID
+    question: How do I fetch specific lyric fragments by their IDs?
+  phrasing_ops: 2
   slug: genius-referents-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Full-text search across the Genius corpus.
   name: Genius Search API
+  phrasing_intents:
+  - id: search
+    intent: Search songs, artists and lyrics
+    question: How do I find songs, artists or lyrics by keyword?
+  phrasing_ops: 1
   slug: genius-search-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Song metadata, contributors, and activity.
   name: Genius Songs API
+  phrasing_intents:
+  - id: getSong
+    intent: Get a song's metadata
+    question: Who is the artist of a song and when was it released?
+  - id: getSongComments
+    intent: List comments on a song
+    question: What comments have fans left on a song's page?
+  - id: getSongActivity
+    intent: View a song's activity stream
+    question: Who annotated or edited a song recently?
+  - id: getSongContributors
+    intent: List contributors to a song
+    question: Which users have transcribed or annotated a song?
+  phrasing_ops: 4
   slug: genius-songs-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Genius user profiles and contributions.
   name: Genius Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user profile
+    question: What profile data is stored for a Genius user?
+  - id: getUserContributions
+    intent: List a user's contributions
+    question: What annotations and songs has a user contributed?
+  phrasing_ops: 2
   slug: genius-users-api
 - baseURL: https://api.genius.com
   baseurl_source: declared
   description: Web page lookup for the annotation network.
   name: Genius Web Pages API
+  phrasing_intents:
+  - id: lookupWebPage
+    intent: Look up a web page by URL
+    question: How do I find the web page record for a song's Genius page?
+  phrasing_ops: 1
   slug: genius-web-pages-api
 artifact_total: 44
 collections:
@@ -129,6 +241,11 @@ collections:
   name: Genius API
   slug: open-genius
 common:
+- group: other
+  href: https://artifacts.apis.io/genius/capabilities/genius-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/genius-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/genius/plans/genius-plans-pricing.yml
   title: ''
@@ -218,6 +335,26 @@ common:
   title: omniauth-genius (OAuth strategy)
   type: Tools
   url: https://github.com/Genius/omniauth-genius
+- group: commercial
+  href: https://artifacts.apis.io/genius/terms/genius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/genius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/genius/eligibility/genius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/genius-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/genius/ai-preferences/genius-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/genius-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/genius/data-license/genius-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/genius-data-license.yml
 created: '2026-05-28'
 description: Crowdsourced music knowledge — the Genius/Rap Genius platform. The Genius API exposes structured metadata for songs, artists, albums, annotations, referents, and contributors. Raw lyric text is not served by the API; consumers receive the public song page URL and scrape lyrics from there.
 examples:
@@ -288,12 +425,12 @@ overview: 'Genius is listed with 9 APIs on the [APIs.io](https://apis.io/) netwo
   The Genius catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Genius'' developer surface includes authentication, tooling, and 18 more developer resources.'
+  Genius'' developer surface includes authentication, tooling, and 23 more developer resources.'
 plans:
 - name: Genius Plans Pricing
   plan_count: 1
   slug: genius-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Genius Rate Limits
@@ -329,9 +466,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.4
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.21
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -339,13 +493,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 28.9
+    contract_quality: 33.3
     developer_ergonomics: 41.7
-    discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 34.4
+    discoverability: 71.4
+    operational_transparency: 4.8
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -358,9 +512,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

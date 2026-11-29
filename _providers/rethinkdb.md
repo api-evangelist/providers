@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ReQL (RethinkDB Query Language) is the expressive query language exposed by RethinkDB through official client drivers. Drivers communicate with the RethinkDB server using a native JSON protocol over T
@@ -93,6 +97,16 @@ common:
   title: ''
   type: Blog
   url: https://rethinkdb.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/rethinkdb/terms/rethinkdb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rethinkdb-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/rethinkdb/data-license/rethinkdb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rethinkdb-data-license.yml
 created: '2026-05-11'
 description: RethinkDB is an open source, distributed document-oriented NoSQL database designed for real-time applications, with push-based change feeds, native JSON storage, and an expressive query language called ReQL. Applications interact with RethinkDB through official client drivers (JavaScript, Python, Java, Ruby) that speak the native JSON driver protocol over TCP, rather than through an HTTP REST API. ReQL also includes an r.http command that lets queries pull data from external HTTP APIs directly.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rethinkdb.png
@@ -104,13 +118,24 @@ network: true
 overview: 'RethinkDB is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Database, NoSQL, Document Database, Real-Time, and Open Source.
 
 
-  RethinkDB''s developer surface includes documentation, API reference, engineering blog, and 9 more developer resources.'
+  RethinkDB''s developer surface includes documentation, API reference, engineering blog, and 11 more developer resources.'
 random_paper: 19
 score:
   band: minimal
-  composite: 9.1
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 12.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.29
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -118,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 20.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 9.1
+    operational_transparency: 4.8
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +167,7 @@ score:
 screenshot: https://apis.io/screenshots/rethinkdb/rethinkdb-2026-06-20T193037.png
 security:
 - kind: domain-security
-  name: Rethinkdb Domain Security
+  name: RethinkDB Domain Security
   slug: rethinkdb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rethinkdb

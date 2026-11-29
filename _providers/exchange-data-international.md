@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 24
 apis:
 - description: Worldwide end-of-day equity pricing (open, high, low, close, bid, ask, last trade, volume) queried by MIC, LocalCode, or ISIN via the GetLatestEODPrices endpoint, returned as JSON or pipe-separated va
@@ -198,6 +202,26 @@ common:
   title: ''
   type: Support
   url: https://developer.exchange-data.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/exchange-data-international/terms/exchange-data-international-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exchange-data-international-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exchange-data-international/privacy/exchange-data-international-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exchange-data-international-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exchange-data-international/eligibility/exchange-data-international-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exchange-data-international-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/exchange-data-international/data-license/exchange-data-international-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exchange-data-international-data-license.yml
 created: '2026-07-21'
 description: 'Exchange Data International (EDI) is an independent, privately held financial data vendor founded in 1994 by Jonathan Bloch and headquartered in London, with operations in the USA, India, and Morocco serving 450+ institutional clients. EDI sells securities reference data, worldwide equity and fixed income corporate actions, end-of-day pricing, adjustment factors, shares outstanding, derivatives reference and pricing, economic indicators and calendars, fund NAVs, and FX rates. Data is delivered as SFTP flat-file feeds and through a self-serve REST API: the EDI Developer portal (developer.exchange-data.com) documents 24 API products on a shared base at api3.exchange-data.com, with account registration, an API Playground, per-product subscriptions, and JSON or pipe-separated responses. No public OpenAPI or AsyncAPI specification is published.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/exchange-data-international.png
@@ -209,13 +233,24 @@ network: true
 overview: 'Exchange Data International is listed with 24 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Corporate Actions, Reference Data, and End of Day Pricing.
 
 
-  Exchange Data International''s developer surface includes authentication, sandbox, API reference, developer portal, documentation, signup flow, engineering blog, and 12 more developer resources.'
-random_paper: 23
+  Exchange Data International''s developer surface includes authentication, sandbox, API reference, developer portal, documentation, signup flow, engineering blog, and 16 more developer resources.'
+random_paper: 5
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 26.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.34
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -223,7 +258,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 52.4
@@ -237,7 +272,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.1
+  previous_composite: 27.3
   provenance:
     conformance: derived
   regulatory:
@@ -246,8 +281,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

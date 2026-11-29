@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://cyberark.github.io/conjur
@@ -206,10 +210,21 @@ overview: 'Conjur publishes 1 API contract indexed on the [APIs.io](https://apis
 
 
   Conjur''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 20 more developer resources.'
-random_paper: 9
+random_paper: 7
 score:
   band: thin
-  composite: 31.0
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 32.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.95
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -221,11 +236,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 39.1
+    contract_quality: 46.3
     developer_ergonomics: 54.2
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 31.0
+    operational_transparency: 19.0
+  previous_composite: 32.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -235,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

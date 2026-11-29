@@ -1,14 +1,13 @@
 ---
 access_model:
-  confidence: medium
-  label: Enterprise
-  onboarding: unknown
-  pricing: enterprise
+  confidence: high
+  label: Public docs and specs, approval-gated keys
+  onboarding: approval
+  pricing: unknown
   public: false
   source:
+  - documentation
   - authentication
-  - scopes
-  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,21 +37,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 215
+- acting_count: 214
   human_in_the_loop: 0
-  name: Vaultre Agentic Access
+  name: VaultRE Agentic Access
   operation_count: 533
   slug: vaultre-agentic-access
-  summary_line: 533 operations · 215 acting
+  summary_line: 533 operations · 214 acting
 api_count: 4
 apis:
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to property and agent advertising
   name: VaultRE Advertising API
   slug: vaultre-advertising-api
@@ -58,23 +61,23 @@ apis:
   description: Operations related to AML checks
   name: VaultRE Aml API
   slug: vaultre-aml-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to buildings
   name: VaultRE Buildings API
   slug: vaultre-buildings-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Bulk operations
   name: VaultRE Bulk API
   slug: vaultre-bulk-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to business properties
   name: VaultRE Business Properties API
   slug: vaultre-businessproperties-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to calendar events
   name: VaultRE Calendar API
   slug: vaultre-calendar-api
@@ -83,8 +86,8 @@ apis:
   description: Operations related to marketing campaigns
   name: VaultRE Campaigns API
   slug: vaultre-campaigns-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to categories
   name: VaultRE Categories API
   slug: vaultre-categories-api
@@ -93,8 +96,8 @@ apis:
   description: Operations related to clearing sales properties
   name: VaultRE Clearing Sales Properties API
   slug: vaultre-clearingsalesproperties-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to commercial properties
   name: VaultRE Commercial Properties API
   slug: vaultre-commercialproperties-api
@@ -103,28 +106,28 @@ apis:
   description: Operations related to conjunctional property deals
   name: VaultRE Conjunctionals API
   slug: vaultre-conjunctionals-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to contacts
   name: VaultRE Contacts API
   slug: vaultre-contacts-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to CoreLogic
   name: VaultRE Corelogic API
   slug: vaultre-corelogic-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to commercial deals
   name: VaultRE Deals API
   slug: vaultre-deals-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to email
   name: VaultRE Email API
   slug: vaultre-email-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to listing enquiries
   name: VaultRE Enquiries API
   slug: vaultre-enquiries-api
@@ -133,8 +136,8 @@ apis:
   description: Operations related to the event stream
   name: VaultRE Event Stream API
   slug: vaultre-eventstream-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to property feedback
   name: VaultRE Feedback API
   slug: vaultre-feedback-api
@@ -143,18 +146,18 @@ apis:
   description: Operations related to FMS leads
   name: VaultRE Fmsleads API
   slug: vaultre-fmsleads-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to holiday rental properties
   name: VaultRE Holiday Rental Properties API
   slug: vaultre-holidayrentalproperties-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to inspections
   name: VaultRE Inspections API
   slug: vaultre-inspections-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Special endpoints for access by integrating partners
   name: VaultRE Integrator API
   slug: vaultre-integrator-api
@@ -168,8 +171,8 @@ apis:
   description: Operations related to property keys
   name: VaultRE Keys API
   slug: vaultre-keys-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to land properties
   name: VaultRE Land Properties API
   slug: vaultre-landproperties-api
@@ -183,8 +186,8 @@ apis:
   description: Operations related to livestock properties
   name: VaultRE Livestock Properties API
   slug: vaultre-livestockproperties-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to maintenance jobs
   name: VaultRE Maintenance API
   slug: vaultre-maintenance-api
@@ -193,8 +196,8 @@ apis:
   description: Operations related to merge fields for SMS and email templates
   name: VaultRE Merge Fields API
   slug: vaultre-mergefields-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to franchise and user messages
   name: VaultRE Messages API
   slug: vaultre-messages-api
@@ -208,8 +211,8 @@ apis:
   description: Operations related to precincts
   name: VaultRE Precincts API
   slug: vaultre-precincts-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://aggregator.api.vaultre.com.au/api/v1.0
+  baseurl_source: contract
   description: Operations related to properties
   name: VaultRE Properties API
   slug: vaultre-properties-api
@@ -218,13 +221,13 @@ apis:
   description: Operations related to property offers
   name: VaultRE Property Offer API
   slug: vaultre-propertyoffer-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to property offer conditions
   name: VaultRE Property Offer Conditions API
   slug: vaultre-propertyofferconditions-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to property portal stats
   name: VaultRE Property Stats API
   slug: vaultre-propertystats-api
@@ -233,68 +236,68 @@ apis:
   description: Operations related to REINZ
   name: VaultRE Reinz API
   slug: vaultre-reinz-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to residential properties
   name: VaultRE Residential Properties API
   slug: vaultre-residentialproperties-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to rural properties
   name: VaultRE Rural Properties API
   slug: vaultre-ruralproperties-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to performing searches
   name: VaultRE Search API
   slug: vaultre-search-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to SMS
   name: VaultRE Sms API
   slug: vaultre-sms-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://aggregator.api.vaultre.com.au/api/v1.0
+  baseurl_source: contract
   description: Operations related to staff
   name: VaultRE Staff API
   slug: vaultre-staff-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to suburbs
   name: VaultRE Suburbs API
   slug: vaultre-suburbs-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to suggest services
   name: VaultRE Suggest API
   slug: vaultre-suggest-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: Operations related to creditors / suppliers
   name: VaultRE Suppliers API
   slug: vaultre-suppliers-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to tasks
   name: VaultRE Tasks API
   slug: vaultre-tasks-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to SMS and email templates
   name: VaultRE Templates API
   slug: vaultre-templates-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.2
+  baseurl_source: contract
   description: The tenancies API from VaultRE — 1 operation(s) for tenancies.
   name: VaultRE Tenancies API
   slug: vaultre-tenancies-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to various VaultRE object types
   name: VaultRE Types API
   slug: vaultre-types-api
-- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.3
-  baseurl_source: declared
+- baseURL: https://ap-southeast-2.api.vaultre.com.au/api/v1.1
+  baseurl_source: contract
   description: Operations related to users
   name: VaultRE User API
   slug: vaultre-user-api
@@ -510,7 +513,7 @@ description: 'VaultRE - now marketed as MRI Vault CRM, after VaultRE''s parent V
 finops:
 - has_sources: true
   method: derived
-  name: Vaultre Finops
+  name: VaultRE Finops
   primary_unit: ''
   service_category: ''
   slug: vaultre-finops
@@ -521,7 +524,7 @@ modified: '2026-07-26'
 name: VaultRE
 nav: Providers
 network: true
-overview: 'VaultRE publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advertising API, Aml API, Buildings API, and 47 more. Tagged areas include Real Estate, Australia, New Zealand, PropTech, and CRM.
+overview: 'VaultRE publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Advertising API, Aml API, Buildings API, and 47 more. Tagged areas include Real Estate, Australia, New Zealand, PropTech, and CRM.
 
 
   The VaultRE catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -529,10 +532,10 @@ overview: 'VaultRE publishes 50 API contracts indexed on the [APIs.io](https://a
 
   VaultRE''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, code examples, signup flow, and 34 more developer resources.'
 plans:
-- name: Vaultre Plans Pricing
+- name: VaultRE Plans Pricing
   plan_count: 0
   slug: vaultre-plans-pricing
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -547,28 +550,45 @@ rules:
     warn: 17
   slug: vaultre-rules
 scopes:
-- name: Vaultre Scopes
+- name: VaultRE Scopes
   scope_count: 0
   slug: vaultre-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.7
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.95
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 64.2
     developer_ergonomics: 58.9
     discoverability: 71.4
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -577,7 +597,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 52.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -593,9 +619,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -603,11 +629,11 @@ score:
 screenshot: https://apis.io/screenshots/vaultre/vaultre-2026-07-27T125402.png
 security:
 - kind: authentication
-  name: Vaultre Authentication
+  name: VaultRE Authentication
   slug: vaultre-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Vaultre Domain Security
+  name: VaultRE Domain Security
   slug: vaultre-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

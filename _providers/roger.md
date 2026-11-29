@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: Blog
   url: https://www.goroger.com/wissen/wissenswertes
+- group: commercial
+  href: https://artifacts.apis.io/roger/terms/roger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roger/privacy/roger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roger/eligibility/roger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roger/ai-preferences/roger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roger-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roger/data-license/roger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roger-data-license.yml
 created: '2026-07-17'
 description: Roger (operated by Sanos Services GmbH, Berlin, Germany) is a B2B SaaS practice-management platform for dental clinics. It layers automation and AI onto existing German dental practice-management systems (PVS) such as CGM Z1, Charly, Dampsoft, Evident and Dento Office, adding patient recall, digital intake forms, WhatsApp/SMS communication, AI-assisted documentation with billing-position capture, digital treatment-plan signing, factoring with default protection and instant payout, and outsourced ZMV/reception staffing. The product is DSGVO/GDPR-compliant and hosted in Germany. As surfaced in the API Evangelist network via VC-portfolio discovery, Roger publishes a marketing and product site but no public developer portal, API documentation, or machine-readable API surface at this time.
 image: https://cdn.prod.website-files.com/66d6de830d5d68dd79a93b91/66dac97d903c8371823b26a1_Roger_Logo_Main_Color_Web.svg
@@ -84,13 +113,24 @@ network: true
 overview: 'Roger is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Dental, Healthcare, and Practice Management.
 
 
-  Roger''s developer surface includes pricing, support, engineering blog, and 5 more developer resources.'
-random_paper: 15
+  Roger''s developer surface includes pricing, support, engineering blog, and 10 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 13.7
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 17.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.31
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,11 +138,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -112,15 +152,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 13.7
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

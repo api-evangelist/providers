@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 521
-  human_in_the_loop: 11
-  name: Mammoth Io Agentic Access
-  operation_count: 867
+- acting_count: 598
+  human_in_the_loop: 17
+  name: mammoth-io Agentic Access
+  operation_count: 1011
   slug: mammoth-io-agentic-access
-  summary_line: 867 operations · 521 acting · 11 human-in-the-loop
+  summary_line: 1011 operations · 598 acting · 17 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://app.mammoth.io/api/v2
@@ -621,7 +625,7 @@ apis:
   description: The Workspaces Support API from mammoth-io — 17 operation(s) for workspaces support.
   name: mammoth-io Workspaces Support API
   slug: mammoth-io-workspaces-support-api
-artifact_total: 131
+artifact_total: 192
 common:
 - group: agent
   href: https://artifacts.apis.io/mammoth-io/agentic-access/mammoth-io-agentic-access.yml
@@ -804,25 +808,243 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mammoth.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/mammoth-io/terms/mammoth-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mammoth-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mammoth-io/privacy/mammoth-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mammoth-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mammoth-io/compliance/mammoth-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mammoth-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mammoth-io/eligibility/mammoth-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mammoth-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mammoth-io/ai-preferences/mammoth-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mammoth-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mammoth-io/data-license/mammoth-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mammoth-io-data-license.yml
 created: '2026-10-30'
 description: Mammoth Analytics provides a data preparation, automation, and dashboard platform that enables businesses to clean, combine, and visualize data from spreadsheets, apps, and databases. Their AI‑driven tools let users build dashboards by describing desired outcomes, automating pipelines, and scheduling reports. The service offers free and paid plans, supports connectors for popular data sources, and emphasizes security with SOC 2 Type II, ISO 27001, HIPAA, and GDPR compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: mammoth-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: mammoth-io-finops
+  template: true
 image: https://mammoth.io/favicon.ico
 json_schemas:
+- name: AcceptInviteSchema
+  property_count: 1
+  slug: mammoth-io-accept-invite-schema
+- name: ActionResult
+  property_count: 2
+  slug: mammoth-io-action-result
 - name: ActivityFiltersSchema
   property_count: 16
   slug: mammoth-io-activity-filters-schema
+- name: AddCommentRequest
+  property_count: 1
+  slug: mammoth-io-add-comment-request
+- name: AgentChatRequest
+  property_count: 13
+  slug: mammoth-io-agent-chat-request
+- name: AgentRequestItem
+  property_count: 17
+  slug: mammoth-io-agent-request-item
+- name: AgentSessionSummary
+  property_count: 27
+  slug: mammoth-io-agent-session-summary
+- name: AgentSettings
+  property_count: 13
+  slug: mammoth-io-agent-settings
+- name: ChatHistoryResponse
+  property_count: 3
+  slug: mammoth-io-ai-connector-chat-schema-chat-history-response
+- name: AnnotationCommentResponse
+  property_count: 5
+  slug: mammoth-io-annotation-comment-response
+- name: AnnotationResponse
+  property_count: 10
+  slug: mammoth-io-annotation-response
+- name: AppUsageSchema
+  property_count: 1
+  slug: mammoth-io-app-usage-schema
 - name: AutomationCreationSchema
   property_count: 5
   slug: mammoth-io-automation-creation-schema
+- name: BatchDetails
+  property_count: 1
+  slug: mammoth-io-batch-details
+- name: BatchesList
+  property_count: 7
+  slug: mammoth-io-batches-list
+- name: BatchesPatchRequest
+  property_count: 1
+  slug: mammoth-io-batches-patch-request
+- name: BatchesPostRequest
+  property_count: 7
+  slug: mammoth-io-batches-post-request
+- name: BlockAnswer
+  property_count: 16
+  slug: mammoth-io-block-answer
+- name: BriefPatch
+  property_count: 14
+  slug: mammoth-io-brief-patch
+- name: CancelOutcome
+  property_count: 4
+  slug: mammoth-io-cancel-outcome
+- name: ChangePlanData
+  property_count: 3
+  slug: mammoth-io-change-plan-data
+- name: ChargebeeMoved
+  property_count: 2
+  slug: mammoth-io-chargebee-moved
+- name: ClientAppCreate
+  property_count: 3
+  slug: mammoth-io-client-app-create
+- name: ClientAppPostResponse
+  property_count: 7
+  slug: mammoth-io-client-app-post-response
+- name: ClientAppSchema
+  property_count: 8
+  slug: mammoth-io-client-app-schema
+- name: ClientAppsList
+  property_count: 1
+  slug: mammoth-io-client-apps-list
+- name: CollectionActivityOut
+  property_count: 5
+  slug: mammoth-io-collection-activity-out
+- name: CollectionDetail
+  property_count: 18
+  slug: mammoth-io-collection-detail
+- name: CollectionJobResponse
+  property_count: 5
+  slug: mammoth-io-collection-job-response
+- name: ColumnSelectionSubmission
+  property_count: 2
+  slug: mammoth-io-column-selection-submission
+- name: CondFormattingPatchRequest
+  property_count: 1
+  slug: mammoth-io-cond-formatting-patch-request
+- name: ConnectionPatchRequest
+  property_count: 1
+  slug: mammoth-io-connection-patch-request
+- name: ConnectionTestResultSchema
+  property_count: 3
+  slug: mammoth-io-connection-test-result-schema
+- name: ConnectorBucketImpact
+  property_count: 7
+  slug: mammoth-io-connector-bucket-impact
+- name: ConnectorChatRequest
+  property_count: 3
+  slug: mammoth-io-connector-chat-request
+- name: CreateAgentRequest
+  property_count: 8
+  slug: mammoth-io-create-agent-request
+- name: CreateAnnotationRequest
+  property_count: 3
+  slug: mammoth-io-create-annotation-request
 - name: DatasetsList
   property_count: 4
   slug: mammoth-io-datasets-list
 - name: DataviewInfo
   property_count: 23
   slug: mammoth-io-dataview-info
+- name: EmailUpdateSettingsBody
+  property_count: 8
+  slug: mammoth-io-email-update-settings-body
+- name: EmailUpdatesOut
+  property_count: 5
+  slug: mammoth-io-email-updates-out
+- name: EntitlementRegistry
+  property_count: 3
+  slug: mammoth-io-entitlement-registry
+- name: GetConnectionSchema
+  property_count: 2
+  slug: mammoth-io-get-connection-schema
+- name: GetPlanSchema
+  property_count: 1
+  slug: mammoth-io-get-plan-schema
+- name: HighlightEntry
+  property_count: 3
+  slug: mammoth-io-highlight-entry
+- name: ListConnectionsSchema
+  property_count: 1
+  slug: mammoth-io-list-connections-schema
+- name: OauthTokenExchangeResponse
+  property_count: 3
+  slug: mammoth-io-oauth-token-exchange-response
+- name: ObjectJobSchema
+  property_count: 3
+  slug: mammoth-io-object-job-schema
+- name: OpenCodeBody
+  property_count: 1
+  slug: mammoth-io-open-code-body
+- name: PatchAnnotationRequest
+  property_count: 1
+  slug: mammoth-io-patch-annotation-request
+- name: PatchRequest
+  property_count: 1
+  slug: mammoth-io-patch-request
+- name: PlansCatalog
+  property_count: 10
+  slug: mammoth-io-plans-catalog
+- name: ResolveAgentRequest
+  property_count: 1
+  slug: mammoth-io-resolve-agent-request
+- name: SaveChartRequest
+  property_count: 4
+  slug: mammoth-io-save-chart-request
+- name: SaveChartResponse
+  property_count: 1
+  slug: mammoth-io-save-chart-response
+- name: SearchResults
+  property_count: 1
+  slug: mammoth-io-search-results
+- name: SessionSummary
+  property_count: 5
+  slug: mammoth-io-session-summary
+- name: StartTrialData
+  property_count: 1
+  slug: mammoth-io-start-trial-data
+- name: TodayView
+  property_count: 23
+  slug: mammoth-io-today-view
+- name: ToolClaimStart
+  property_count: 2
+  slug: mammoth-io-tool-claim-start
+- name: TriageItems
+  property_count: 1
+  slug: mammoth-io-triage-items
+- name: TrialStarted
+  property_count: 2
+  slug: mammoth-io-trial-started
+- name: UpdateCollectionPayload
+  property_count: 6
+  slug: mammoth-io-update-collection-payload
 - name: UpdatePlanRequestSchema
   property_count: 22
   slug: mammoth-io-update-plan-request-schema
+- name: UsageTiles
+  property_count: 1
+  slug: mammoth-io-usage-tiles
 - name: WorkspaceCreate
   property_count: 21
   slug: mammoth-io-workspace-create
@@ -840,21 +1062,21 @@ modified: '2026-10-30'
 name: mammoth-io
 nav: Providers
 network: true
-overview: 'mammoth-io publishes 114 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept Invite API, Activity Logs API, Admin Home Support API, and 111 more. Tagged areas include Company, Data, Analytics, Automation, and Dashboards.
+overview: 'mammoth-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 114 APIs, including Accept Invite API, Activity Logs API, Admin Home Support API, and 111 more. Tagged areas include Company, Data, Analytics, Automation, and Dashboards.
 
 
   The mammoth-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mammoth-io''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, support, and 32 more developer resources.'
+  mammoth-io''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, support, and 38 more developer resources.'
 plans:
-- name: Mammoth Io Plans Pricing
+- name: mammoth-io Plans Pricing
   plan_count: 1
   slug: mammoth-io-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Mammoth Io Rate Limits
+  name: mammoth-io Rate Limits
   slug: mammoth-io-rate-limits
 rules:
 - authorship: generated
@@ -870,35 +1092,52 @@ rules:
     warn: 3
   slug: mammoth-io-rules
 scopes:
-- name: Mammoth Io Scopes
+- name: mammoth-io Scopes
   scope_count: 0
   slug: mammoth-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.0
+  band: exemplar
+  composite: 71.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 64.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.53
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 66.8
-    developer_ergonomics: 55.2
-    discoverability: 75.0
-    operational_transparency: 13.2
+    contract_quality: 68.6
+    developer_ergonomics: 77.9
+    discoverability: 85.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.4
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -920,25 +1159,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/mammoth-io/mammoth-io-2026-11-03T135309.png
 security:
 - kind: authentication
-  name: Mammoth Io Authentication
+  name: mammoth-io Authentication
   slug: mammoth-io-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Mammoth Io Domain Security
+  name: mammoth-io Domain Security
   slug: mammoth-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mammoth Io Vulnerability Disclosure
+  name: mammoth-io Vulnerability Disclosure
   slug: mammoth-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -236,6 +240,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/nhost-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/nhost/compliance/nhost-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nhost-compliance.yml
 created: '2026-06-12'
 description: Nhost is an open-source Firebase alternative that provides a fully managed backend platform built on PostgreSQL, GraphQL, and modern open-source tools. Developers get instant REST and GraphQL APIs auto-generated from their database schema, along with authentication supporting email/password, OAuth, magic links, WebAuthn, and one-time passwords. The platform includes S3- compatible file storage with CDN delivery and image transformation, serverless functions deployable as HTTP endpoints, and real-time GraphQL subscriptions. Nhost also offers a local development CLI, GitHub-based automated deployments, an AI toolkit with auto-embeddings and assistants, and managed container services—enabling teams to launch production-ready backends without infrastructure management.
 examples:
@@ -285,18 +294,18 @@ modified: '2026-06-12'
 name: Nhost
 nav: Providers
 network: true
-overview: 'Nhost publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documentation API, Excludeme API, and 11 more. Tagged areas include GraphQL, PostgreSQL, Authentication, File Storage, and Serverless Functions.
+overview: 'Nhost publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authentication API, Documentation API, Excludeme API, and 11 more. Tagged areas include GraphQL, PostgreSQL, Authentication, File Storage, and Serverless Functions.
 
 
   The Nhost catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nhost''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Nhost''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Nhost Plans Pricing
   plan_count: 4
   slug: nhost-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Nhost Rate Limits
@@ -314,10 +323,27 @@ rules:
     warn: 3
   slug: nhost-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 37.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -325,13 +351,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 56.0
+    contract_quality: 62.0
     developer_ergonomics: 23.8
     discoverability: 68.3
-    operational_transparency: 23.7
-  previous_composite: 37.8
+    operational_transparency: 26.2
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -346,8 +372,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -369,7 +395,7 @@ security:
 - kind: trust-center
   name: Nhost Trust Center
   slug: nhost-trust-center
-  summary_line: SOC 2, HIPAA
+  summary_line: SOC 2
 slug: nhost
 tags:
 - GraphQL

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: The Authorization API issues OAuth2 access tokens for the SVB commercial banking platform (now part of First Citizens). Partners exchange client credentials at /v1/security/oauth/token for a bearer to
@@ -180,6 +184,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.firstcitizens.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/first-citizens-bancshares/terms/first-citizens-bancshares-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/first-citizens-bancshares-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/first-citizens-bancshares/privacy/first-citizens-bancshares-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/first-citizens-bancshares-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/first-citizens-bancshares/eligibility/first-citizens-bancshares-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/first-citizens-bancshares-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/first-citizens-bancshares/ai-preferences/first-citizens-bancshares-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/first-citizens-bancshares-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/first-citizens-bancshares/data-license/first-citizens-bancshares-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/first-citizens-bancshares-data-license.yml
 created: '2025-03-01'
 description: First Citizens BancShares is a super-regional financial holding company (parent of First-Citizens Bank & Trust) providing general banking, trust, investment, insurance, and asset-management services to individuals, businesses, and professionals. Its programmable surface runs through Silicon Valley Bank (SVB) — acquired in 2023 and now a division of First Citizens — whose Apigee-backed developer portal at developer.svb.com publishes a family of commercial banking REST APIs covering authorization, account balance, transfers, ACH, instant payments, wires, stop payment, virtual cards, webhooks, and reference/reachability. Access is partner-gated (commercial onboarding); consumer account data is reachable via the Plaid aggregator.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/first-citizens-bancshares.png
@@ -194,13 +223,24 @@ overview: 'First Citizens BancShares is listed with 10 APIs on the [APIs.io](htt
   The First Citizens BancShares catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  First Citizens BancShares'' developer surface includes engineering blog, signup flow, authentication, sandbox, documentation, support, and 17 more developer resources.'
-random_paper: 21
+  First Citizens BancShares'' developer surface includes engineering blog, signup flow, authentication, sandbox, documentation, support, and 22 more developer resources.'
+random_paper: 17
 score:
   band: thin
-  composite: 33.6
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 20.4
+      score: 24.4
+      weight: 0.15
+    base: 34.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.27
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -208,12 +248,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 21.4
     discoverability: 78.6
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.6
+  previous_composite: 35.3
   provenance:
     conformance: derived
   regulatory:
@@ -230,8 +270,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -240,15 +280,15 @@ score:
 screenshot: https://apis.io/screenshots/first-citizens-bancshares/first-citizens-bancshares-2026-06-20T181238.png
 security:
 - kind: authentication
-  name: First Citizens Bancshares Authentication
+  name: First Citizens BancShares Authentication
   slug: first-citizens-bancshares-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: First Citizens Bancshares Domain Security
+  name: First Citizens BancShares Domain Security
   slug: first-citizens-bancshares-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: First Citizens Bancshares Vulnerability Disclosure
+  name: First Citizens BancShares Vulnerability Disclosure
   slug: first-citizens-bancshares-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: first-citizens-bancshares

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Flat‑rate pricing platform API (no public machine‑readable specification found).
@@ -101,6 +105,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://thenewflatrate.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/the-new-flat-rate/terms/the-new-flat-rate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-new-flat-rate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-new-flat-rate/privacy/the-new-flat-rate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-new-flat-rate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-new-flat-rate/eligibility/the-new-flat-rate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-new-flat-rate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-new-flat-rate/ai-preferences/the-new-flat-rate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-new-flat-rate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-new-flat-rate/data-license/the-new-flat-rate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-new-flat-rate-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: The provider's website offers documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL files were found.
@@ -119,7 +148,7 @@ network: true
 overview: 'The New Flat Rate is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Pricing, Software, Contractors, and HVAC.
 
 
-  The New Flat Rate''s developer surface includes documentation, support, engineering blog, pricing, and 9 more developer resources.'
+  The New Flat Rate''s developer surface includes documentation, support, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: The New Flat Rate Plans Pricing
   plan_count: 1
@@ -127,25 +156,36 @@ plans:
 - name: The New Flat Rate Plans
   plan_count: 0
   slug: the-new-flat-rate-plans
-random_paper: 5
+random_paper: 25
 score:
   band: emerging
-  composite: 14.0
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.89
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 38.0
     catalog_earned_first_party: 8.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 54.5
-    operational_transparency: 2.6
+    developer_ergonomics: 16.7
+    discoverability: 55.4
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -160,10 +200,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://api.leap.energy
@@ -307,6 +311,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/leap-manage-nominations.md
+- group: commercial
+  href: https://artifacts.apis.io/leap/terms/leap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leap/privacy/leap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leap/eligibility/leap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leap/ai-preferences/leap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leap/data-license/leap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leap-data-license.yml
 created: '2026-07-17'
 description: Leap is a San Francisco-based energy software company that lets technology brands build and scale virtual power plants (VPPs). Its platform aggregates distributed energy resources — residential and commercial battery storage, smart thermostats and heat pumps, and EV charging — and gives them a single point of integration into wholesale electricity markets and utility grid-service programs across CAISO, NYISO and other regions. Leap exposes a universal REST API covering meter onboarding and bulk creation, utility data authorization (Leap Connect), enrollment and participation management, market nominations and bidding, real-time dispatch delivery over webhooks or polling, event performance and interval data, and revenue settlement reporting. Partners authenticate with environment-scoped bearer API keys against separate staging and production hosts, and Leap publishes OpenAPI definitions, a dated changelog, an llms.txt index and a public status page.
 image: https://www.leap.energy/favicon.ico
@@ -315,14 +344,14 @@ modified: '2026-07-19'
 name: Leap
 nav: Providers
 network: true
-overview: 'Leap publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including create meters API, Group Dispatches API, Meter Details API, and 8 more. Tagged areas include Company, Energy, Electricity, Virtual Power Plant, and Demand Response.
+overview: 'Leap publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including create meters API, Group Dispatches API, Meter Details API, and 8 more. Tagged areas include Company, Energy, Electricity, Virtual Power Plant, and Demand Response.
 
 
   The Leap catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Leap''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 30 more developer resources.'
-random_paper: 10
+  Leap''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 35 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -338,22 +367,39 @@ rules:
   slug: leap-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 50.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.92
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 65.5
+    contract_quality: 66.3
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 39.5
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -361,7 +407,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.3
+  previous_composite: 51.9
   provenance:
     conformance: derived
     contracts:
@@ -376,9 +422,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

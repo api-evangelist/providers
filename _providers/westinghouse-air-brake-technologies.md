@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: WabtecONE is Wabtec's digital intelligence platform enabling railroads and industrial operators to connect embedded devices and transmit operational data to the cloud for analysis. The platform provid
@@ -103,11 +107,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.wabteccorp.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/westinghouse-air-brake-technologies/privacy/westinghouse-air-brake-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/westinghouse-air-brake-technologies-privacy-policy.yml
 description: Westinghouse Air Brake Technologies Corporation (Wabtec) is a leading global provider of equipment, systems, digital solutions, and value-added services for the freight rail and passenger transit industries. Wabtec's digital platform, WabtecONE, delivers cloud and on-premise solutions for fleet management, condition monitoring, transportation management (RailConnect TMS), performance analytics, predictive maintenance, and signaling. Wabtec provides B2B API integrations for railroad operators, mines, ports, and transit agencies to connect their operations with the WabtecONE platform.
 finops:
 - has_sources: false
   method: generated
-  name: Westinghouse Air Brake Technologies Finops
+  name: Wabtec Finops
   primary_unit: request
   service_category: API
   slug: westinghouse-air-brake-technologies-finops
@@ -121,7 +130,7 @@ json_schemas:
   property_count: 15
   slug: westinghouse-air-brake-technologies-work-order
 json_structures:
-- name: Westinghouse Air Brake Technologies Locomotive Structure
+- name: Wabtec Locomotive Structure
   property_count: 0
   slug: westinghouse-air-brake-technologies-locomotive-structure
 jsonld:
@@ -140,9 +149,9 @@ overview: 'Wabtec is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Wabtec catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wabtec''s developer surface includes engineering blog, developer portal, support, and 9 more developer resources.'
+  Wabtec''s developer surface includes engineering blog, developer portal, support, and 10 more developer resources.'
 plans:
-- name: Westinghouse Air Brake Technologies Plans Pricing
+- name: Wabtec Plans Pricing
   plan_count: 3
   slug: westinghouse-air-brake-technologies-plans-pricing
 press:
@@ -161,10 +170,10 @@ press:
 - date: ''
   title: Westinghouse Air Brake Technologies Corp (NYSE:WAB) ...
   url: https://www.proactiveinvestors.com/NYSE:WAB/Westinghouse-Air-Brake-Technologies-Corp
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Westinghouse Air Brake Technologies Rate Limits
+  name: Wabtec Rate Limits
   slug: westinghouse-air-brake-technologies-rate-limits
 rules:
 - authorship: generated
@@ -180,9 +189,20 @@ rules:
   slug: westinghouse-air-brake-technologies-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 17.9
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 18.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.82
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -190,21 +210,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 9.8
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 17.9
+    operational_transparency: 11.9
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +234,7 @@ score:
 screenshot: https://apis.io/screenshots/westinghouse-air-brake-technologies/westinghouse-air-brake-technologies-2026-06-20T201407.png
 security:
 - kind: domain-security
-  name: Westinghouse Air Brake Technologies Domain Security
+  name: Wabtec Domain Security
   slug: westinghouse-air-brake-technologies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: westinghouse-air-brake-technologies

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -168,7 +172,7 @@ apis:
   description: The users API from Collectly — 2 operation(s) for users.
   name: Collectly Users API
   slug: collectly-users-api
-artifact_total: 37
+artifact_total: 55
 asyncapis:
 - description: ''
   name: Collectly Webhooks
@@ -273,6 +277,31 @@ common:
   title: ''
   type: Website
   url: https://www.collectly.co/
+- group: commercial
+  href: https://artifacts.apis.io/collectly/terms/collectly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/collectly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/collectly/privacy/collectly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/collectly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/collectly/compliance/collectly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/collectly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/collectly/eligibility/collectly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/collectly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/collectly/data-license/collectly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/collectly-data-license.yml
 created: '2026-07-17'
 description: Collectly is a healthtech company providing AI-powered revenue cycle automation for healthcare providers, spanning the full patient financial journey from insurance eligibility and cost estimation through point-of-service and post-visit payment collection. Its platform includes pre-visit intake automation, AI eligibility and benefits checks, AI cost estimation, point-of-service payments, post-visit billing automation, a payments platform, and an AI voice agent (Billie) for patient billing support. Collectly exposes a Partners API (JWT-authenticated, practice-scoped REST) covering practices, patients, appointments, providers, locations, insurance companies and policies, statements, payments, refunds, and subscriptions, plus embeddable patient portal / iframe components and outbound webhooks. Backed by Sapphire Ventures.
 image: https://cdn.prod.website-files.com/69ba35b83a30189f9f939f89/69c40b30d5c3530eda3fe299_OpenGraph_Homepage_OG_1200x627px_2_BW20260325.png
@@ -280,21 +309,75 @@ json_schemas:
 - name: Appointment
   property_count: 27
   slug: collectly-appointment
+- name: Client
+  property_count: 15
+  slug: collectly-client
+- name: ClientShort
+  property_count: 10
+  slug: collectly-client-short
+- name: Company
+  property_count: 11
+  slug: collectly-company
+- name: InsuranceCompany
+  property_count: 5
+  slug: collectly-insurance-company
+- name: InsurancePolicy
+  property_count: 20
+  slug: collectly-insurance-policy
+- name: Location
+  property_count: 7
+  slug: collectly-location
+- name: PartnerLogin
+  property_count: 2
+  slug: collectly-partner-login
+- name: PartnersAPISubscription
+  property_count: 18
+  slug: collectly-partners-apisubscription
 - name: Patient_Checkout
   property_count: 36
   slug: collectly-patient-checkout
+- name: PatientForm
+  property_count: 19
+  slug: collectly-patient-form
+- name: PatientLookup
+  property_count: 3
+  slug: collectly-patient-lookup
 - name: Patient
   property_count: 26
   slug: collectly-patient
+- name: PaymentMethodCharge
+  property_count: 3
+  slug: collectly-payment-method-charge
 - name: PaymentMethod
   property_count: 10
   slug: collectly-payment-method
+- name: PaymentMethodStore
+  property_count: 2
+  slug: collectly-payment-method-store
+- name: PaymentMethodStoreWithCollectlyId
+  property_count: 3
+  slug: collectly-payment-method-store-with-collectly-id
 - name: PaymentPlanRequest
   property_count: 9
   slug: collectly-payment-plan-request
 - name: PaymentPlan
   property_count: 13
   slug: collectly-payment-plan
+- name: Payment
+  property_count: 14
+  slug: collectly-payment
+- name: Provider
+  property_count: 9
+  slug: collectly-provider
+- name: SnapshotPartner
+  property_count: 11
+  slug: collectly-snapshot-partner
+- name: UnmappedPatient
+  property_count: 8
+  slug: collectly-unmapped-patient
+- name: User
+  property_count: 12
+  slug: collectly-user
 jsonld:
 - class_count: 51
   name: Collectly Context
@@ -305,14 +388,14 @@ modified: '2026-07-18'
 name: Collectly
 nav: Providers
 network: true
-overview: 'Collectly publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Company API Login API, Company API, and 21 more. Tagged areas include Company, Health Tech, Revenue Cycle Management, Patient Payments, and Medical Billing.
+overview: 'Collectly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Appointments API, Company API Login API, Company API, and 21 more. Tagged areas include Company, Health Tech, Revenue Cycle Management, Patient Payments, and Medical Billing.
 
 
   The Collectly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Collectly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 18 more developer resources.'
-random_paper: 11
+  Collectly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 23 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -328,23 +411,40 @@ rules:
   slug: collectly-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 12.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.28
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 62.8
+    artifact_dirs: 34
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 69.6
+    contract_quality: 67.7
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 54.2
+    operational_transparency: 28.6
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -363,9 +463,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

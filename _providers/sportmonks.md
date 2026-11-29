@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -315,6 +319,26 @@ common:
   title: ''
   type: FinOps
   url: finops/sportmonks-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/sportmonks/terms/sportmonks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sportmonks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sportmonks/privacy/sportmonks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sportmonks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sportmonks/eligibility/sportmonks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sportmonks-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sportmonks/data-license/sportmonks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sportmonks-data-license.yml
 created: '2026-05-25'
 description: Sportmonks is a Dutch sports data provider (Deventer, Netherlands) delivering developer-friendly REST APIs for football/soccer, cricket, and motorsport (Formula 1). The platform serves 30,000+ active users and 20,000+ developers building livescore portals, fantasy games, betting platforms, sports media products, and analytics tools. Sportmonks emphasizes fast real-time updates (<15 seconds), 99.9% uptime, transparent per-league pricing, and a forever-free tier covering selected leagues. APIs use JSON over REST with API token authentication via either an Authorization header or an `api_token` query parameter, and support fine-grained response shaping through filters, includes, and field selection.
 examples:
@@ -383,13 +407,13 @@ modified: '2026-05-25'
 name: Sportmonks
 nav: Providers
 network: true
-overview: 'Sportmonks publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cricket API, Fixtures API, Leagues API, and 10 more. Tagged areas include Cricket, Data, Football, Formula 1, and Live Scores.
+overview: 'Sportmonks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Cricket API, Fixtures API, Leagues API, and 10 more. Tagged areas include Cricket, Data, Football, Formula 1, and Live Scores.
 
 
   The Sportmonks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sportmonks'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 24 more developer resources.'
+  Sportmonks'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 28 more developer resources.'
 plans:
 - name: Sportmonks Plans Pricing
   plan_count: 13
@@ -397,7 +421,7 @@ plans:
 - name: Sportmonks Price Estimates
   plan_count: 0
   slug: sportmonks-price-estimates
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Sportmonks Rate Limits
@@ -428,9 +452,20 @@ rules:
   slug: sportmonks-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 56.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.29
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -438,18 +473,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 27.3
-    contract_quality: 55.1
+    contract_quality: 60.0
     developer_ergonomics: 50.0
-    discoverability: 57.1
-    operational_transparency: 42.1
+    discoverability: 64.3
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - netherlands
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.5
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     contracts:
@@ -462,9 +497,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

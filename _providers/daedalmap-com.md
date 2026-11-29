@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
-  name: Daedalmap Com Agentic Access
+  name: daedalmap-com Agentic Access
   operation_count: 192
   slug: daedalmap-com-agentic-access
   summary_line: 192 operations · 56 acting
@@ -444,6 +448,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/xyver/daedal-map
+- group: commercial
+  href: https://artifacts.apis.io/daedalmap-com/terms/daedalmap-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daedalmap-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daedalmap-com/privacy/daedalmap-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daedalmap-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daedalmap-com/eligibility/daedalmap-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daedalmap-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/daedalmap-com/ai-preferences/daedalmap-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/daedalmap-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/daedalmap-com/data-license/daedalmap-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/daedalmap-com-data-license.yml
 created: '2026-10-29'
 description: DaedalMap resolves coordinates, place names, and reference codes into durable loc_id identities, reusable geometry, maintained data packs, and published crosswalks across geography families. It provides a hosted MCP and HTTP API for agents to access place identity services, geometry data, and curated data packs, enabling seamless integration into GIS workflows and data pipelines.
 image: https://www.daedalmap.com/site-static/daedalmap_logo_v2.png
@@ -461,14 +490,14 @@ modified: '2026-10-29'
 name: daedalmap-com
 nav: Providers
 network: true
-overview: 'daedalmap-com publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, Apis.json API, and 47 more. Tagged areas include Geography, Data, Mapping, and Open Source.
+overview: 'daedalmap-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Admin API, Agent API, Apis.json API, and 47 more. Tagged areas include Geography, Data, Mapping, and Open Source.
 
 
   The daedalmap-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  daedalmap-com''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
-random_paper: 13
+  daedalmap-com''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 31 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -483,35 +512,52 @@ rules:
     warn: 1
   slug: daedalmap-com-rules
 scopes:
-- name: Daedalmap Com Scopes
+- name: daedalmap-com Scopes
   scope_count: 0
   slug: daedalmap-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.32
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 40.9
-    developer_ergonomics: 27.9
-    discoverability: 66.7
-    operational_transparency: 10.5
+    contract_quality: 46.6
+    developer_ergonomics: 49.3
+    discoverability: 76.7
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.7
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -527,25 +573,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/daedalmap-com/daedalmap-com-2026-11-03T130009.png
 security:
 - kind: authentication
-  name: Daedalmap Com Authentication
+  name: daedalmap-com Authentication
   slug: daedalmap-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Daedalmap Com Domain Security
+  name: daedalmap-com Domain Security
   slug: daedalmap-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Daedalmap Com Vulnerability Disclosure
+  name: daedalmap-com Vulnerability Disclosure
   slug: daedalmap-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

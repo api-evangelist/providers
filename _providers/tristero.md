@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://api.tristero.com/v2
-  baseurl_source: declared
+- baseURL: https://feather-prod.tristero.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Assets API from Tristero — 1 operation(s) for assets.
   name: Tristero Assets API
   slug: tristero-assets-api
@@ -51,8 +56,9 @@ apis:
   description: Submit and manage orders
   name: Tristero Orders API
   slug: tristero-orders-api
-- baseURL: https://api.tristero.com/v2
-  baseurl_source: declared
+- baseURL: https://feather-prod.tristero.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Pricing API from Tristero — 1 operation(s) for pricing.
   name: Tristero Pricing API
   slug: tristero-pricing-api
@@ -61,8 +67,8 @@ apis:
   description: Request quotes for swaps and margin positions
   name: Tristero Quotes API
   slug: tristero-quotes-api
-- baseURL: https://api.tristero.com/v2
-  baseurl_source: declared
+- baseURL: https://feather-prod.tristero.com
+  baseurl_source: contract
   description: The Trading API from Tristero — 2 operation(s) for trading.
   name: Tristero Trading API
   slug: tristero-trading-api
@@ -95,6 +101,11 @@ collections:
   name: Tristero Assets Wallets API
   slug: open-tristero-wallets-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tristero/capabilities/tristero-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tristero-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/tristero/overlays/tristero-api-overlay.yaml
   title: ''
@@ -222,14 +233,14 @@ modified: '2026-07-21'
 name: Tristero
 nav: Providers
 network: true
-overview: 'Tristero publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Orders API, Pricing API, and 3 more. Tagged areas include Company, Cryptocurrency, Trading, DeFi, and Cross-Chain.
+overview: 'Tristero publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Assets API, Orders API, Pricing API, and 3 more. Tagged areas include Company, Cryptocurrency, Trading, DeFi, and Cross-Chain.
 
 
   The Tristero catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tristero''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 18 more developer resources.'
-random_paper: 4
+  Tristero''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 19 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -245,9 +256,26 @@ rules:
   slug: tristero-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.65
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -255,13 +283,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 51.5
+    contract_quality: 56.1
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 38.9
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.6
   provenance:
     conformance: derived
     contracts:
@@ -276,9 +310,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

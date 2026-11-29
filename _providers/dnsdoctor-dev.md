@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -23,34 +23,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 64.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Dnsdoctor Dev Agentic Access
+  name: DNS Doctor Agentic Access
   operation_count: 23
   slug: dnsdoctor-dev-agentic-access
   summary_line: 23 operations · 14 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://dnsdoctor.dev/api/v1
   baseurl_source: declared
@@ -77,7 +81,7 @@ apis:
   description: The watch API from DNS Doctor — 5 operation(s) for watch.
   name: DNS Doctor Watch API
   slug: dnsdoctor-dev-watch-api
-artifact_total: 20
+artifact_total: 31
 common:
 - group: agent
   href: https://artifacts.apis.io/dnsdoctor-dev/agentic-access/dnsdoctor-dev-agentic-access.yml
@@ -156,8 +160,33 @@ common:
   url: vendors/dnsdoctor-dev-vendors.yml
 - group: auth
   title: ''
-  type: TrustCenter
-  url: https://dnsdoctor.dev/scan/vanta.com
+  type: SecurityTxt
+  url: https://dnsdoctor.dev/.well-known/security.txt
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://dnsdoctor.dev/mcp
+- group: agent
+  href: https://artifacts.apis.io/dnsdoctor-dev/mcp/dnsdoctor-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/dnsdoctor-dev-hosted-mcp.yml
+- group: agent
+  title: ''
+  type: X-MCPServerCard
+  url: https://dnsdoctor.dev/.well-known/mcp/server-card.json
+- group: other
+  title: ''
+  type: X-x402
+  url: https://dnsdoctor.dev/.well-known/x402
+- group: other
+  title: ''
+  type: X-APICatalog
+  url: https://dnsdoctor.dev/.well-known/api-catalog
+- group: auth
+  title: ''
+  type: X-OAuthAuthorizationServer
+  url: https://dnsdoctor.dev/.well-known/oauth-authorization-server
 - group: commercial
   title: ''
   type: TermsOfService
@@ -205,13 +234,63 @@ common:
   title: ''
   type: SignUp
   url: https://dnsdoctor.dev/login
+- group: commercial
+  href: https://artifacts.apis.io/dnsdoctor-dev/terms/dnsdoctor-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dnsdoctor-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dnsdoctor-dev/privacy/dnsdoctor-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dnsdoctor-dev-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/dnsdoctor-dev/ai-preferences/dnsdoctor-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dnsdoctor-dev-ai-preferences.yml
 created: '2026-11-05'
-description: DNS Doctor provides a free DNS scanner and tools for domains, offering deterministic copy‑paste fixes for email authentication (SPF, DMARC, DKIM), MX, DNS health, blacklist checks, SSL expiry, global propagation, and reverse DNS lookups. It aims to help users quickly identify and resolve DNS issues without requiring sign‑up or payment.
+description: 'DNS Doctor scans, fixes and verifies a domain''s DNS: email authentication (SPF, DMARC, DKIM), MX, DNS health, blacklists, propagation and domain/SSL expiry, with copy-paste fix records from a deterministic engine. The scanner and tools are free with no sign-up; paid plans add DMARC report monitoring and alerts. Available as a REST API, an MCP server and pay-per-use x402 endpoints (USDC on Base).'
+finops:
+- has_sources: true
+  method: derived
+  name: DNS Doctor Finops
+  primary_unit: ''
+  service_category: ''
+  slug: dnsdoctor-dev-finops
+  template: true
 image: https://dnsdoctor.dev/opengraph-image?e11df9e033a19390
 json_schemas:
+- name: BulkPropagationIn
+  property_count: 1
+  slug: dnsdoctor-dev-bulk-propagation-in
+- name: BulkPropagationOut
+  property_count: 3
+  slug: dnsdoctor-dev-bulk-propagation-out
+- name: BulkRegistrationIn
+  property_count: 1
+  slug: dnsdoctor-dev-bulk-registration-in
+- name: BulkRegistrationOut
+  property_count: 3
+  slug: dnsdoctor-dev-bulk-registration-out
+- name: BulkReportsIn
+  property_count: 1
+  slug: dnsdoctor-dev-bulk-reports-in
+- name: BulkReportsOut
+  property_count: 3
+  slug: dnsdoctor-dev-bulk-reports-out
+- name: CheckRecordRequest
+  property_count: 4
+  slug: dnsdoctor-dev-check-record-request
 - name: DmarcUpgradeOut
   property_count: 7
   slug: dnsdoctor-dev-dmarc-upgrade-out
+- name: DomainIn
+  property_count: 1
+  slug: dnsdoctor-dev-domain-in
+- name: DomainsOut
+  property_count: 1
+  slug: dnsdoctor-dev-domains-out
 - name: ReadinessOut
   property_count: 16
   slug: dnsdoctor-dev-readiness-out
@@ -233,22 +312,26 @@ jsonld:
   property_count: 213
   slug: dnsdoctor-dev-context
 layout: provider
-modified: '2026-11-05'
+mcp_servers:
+- description: ''
+  name: DNS Doctor MCP Server
+  slug: mcp
+modified: '2026-11-07'
 name: DNS Doctor
 nav: Providers
 network: true
-overview: 'DNS Doctor publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Monitoring API, Scan API, and 2 more. Tagged areas include DNS, DNS Tools, Email Authentication, and Web Application.
+overview: 'DNS Doctor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Domains API, Monitoring API, Scan API, and 2 more. Tagged areas include DNS, DNS Tools, Email Authentication, and Web Application.
 
 
   The DNS Doctor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DNS Doctor''s developer surface includes API reference, authentication, documentation, pricing, signup flow, and 22 more developer resources.'
+  DNS Doctor''s developer surface includes API reference, authentication, documentation, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Dnsdoctor Dev Plans Pricing
+- name: DNS Doctor Plans Pricing
   plan_count: 3
   slug: dnsdoctor-dev-plans-pricing
-random_paper: 20
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -264,21 +347,40 @@ rules:
   slug: dnsdoctor-dev-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 65.8
+    contract_quality: 76.3
     developer_ergonomics: 30.4
-    discoverability: 57.1
-    operational_transparency: 15.8
+    discoverability: 76.7
+    operational_transparency: 14.3
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,31 +389,31 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dnsdoctor Dev Authentication
+  name: DNS Doctor Authentication
   slug: dnsdoctor-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dnsdoctor Dev Domain Security
+  name: DNS Doctor Domain Security
   slug: dnsdoctor-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dnsdoctor Dev Vulnerability Disclosure
+  name: DNS Doctor Vulnerability Disclosure
   slug: dnsdoctor-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Santevet Agentic Access
+  name: SantéVet Agentic Access
   operation_count: 64
   slug: santevet-agentic-access
   summary_line: 64 operations · 6 acting
@@ -301,6 +305,21 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/santevet-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/santevet/terms/santevet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/santevet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/santevet/privacy/santevet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/santevet-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/santevet/data-license/santevet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/santevet-data-license.yml
 created: '2026-08-17'
 description: 'SantéVet is a French pet-insurance company, founded in 2003 and headquartered in Lyon, that insures dogs, cats and small pets (NAC) across five European markets — France, Belgium, Spain, Italy and Germany. Alongside its direct-to-consumer business it runs a B2B distribution network: brokers, retailers, affinity partners and veterinary practices embed SantéVet quoting, subscription and claims into their own channels over HTTP APIs. Three of those partner APIs serve documentation anonymously — a reference-data Toolkit API (58 operations, API Platform, Hydra/JSON-LD), a Reimbursement API behind the PayVet third-party-payment product (6 operations, OpenAPI 3.0.3), and an Acquisition API carrying the quote-to-subscribe funnel and the rating engine (14 operations, HTML reference only). SantéVet publishes no developer portal, no SDK, no pricing and no self-serve signup; credentials are issued through a sales process.'
 jsonld:
@@ -313,21 +332,21 @@ modified: '2026-10-06'
 name: SantéVet
 nav: Providers
 network: true
-overview: 'SantéVet publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appareil API, Civilite API, Contrat Raison Annulation API, and 24 more. Tagged areas include Insurance, Insurtech, Pet Insurance, Veterinary, and Consumer.
+overview: 'SantéVet publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Appareil API, Civilite API, Contrat Raison Annulation API, and 24 more. Tagged areas include Insurance, Insurtech, Pet Insurance, Veterinary, and Consumer.
 
 
   The SantéVet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SantéVet''s developer surface includes engineering blog, signup flow, support, authentication, sandbox, and 20 more developer resources.'
+  SantéVet''s developer surface includes engineering blog, signup flow, support, authentication, sandbox, and 23 more developer resources.'
 plans:
-- name: Santevet Plans Pricing
+- name: SantéVet Plans Pricing
   plan_count: 0
   slug: santevet-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Santevet Rate Limits
+  name: SantéVet Rate Limits
   slug: santevet-rate-limits
 rules:
 - authorship: generated
@@ -344,9 +363,26 @@ rules:
   slug: santevet-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.22
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -354,9 +390,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 49.3
+    contract_quality: 53.7
     developer_ergonomics: 35.1
     discoverability: 69.6
     operational_transparency: 0.0
@@ -368,7 +404,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 36.1
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,9 +420,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -394,11 +430,11 @@ score:
 screenshot: https://apis.io/screenshots/santevet/santevet-2026-09-02T154405.png
 security:
 - kind: authentication
-  name: Santevet Authentication
+  name: SantéVet Authentication
   slug: santevet-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Santevet Domain Security
+  name: SantéVet Domain Security
   slug: santevet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

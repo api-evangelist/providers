@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Atinamos Co Uk Agentic Access
+  name: atinamos-co-uk Agentic Access
   operation_count: 9
   slug: atinamos-co-uk-agentic-access
   summary_line: 9 operations · 4 acting
@@ -67,6 +71,11 @@ apis:
   slug: atinamos-co-uk-health-api
 artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/atinamos-co-uk/mcp/atinamos-co-uk-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/atinamos-co-uk-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/atinamos-co-uk/agentic-access/atinamos-co-uk-agentic-access.yml
   title: ''
@@ -153,6 +162,11 @@ common:
   title: ''
   type: Support
   url: https://atinamos.co.uk/contact.php
+- group: other
+  href: https://artifacts.apis.io/atinamos-co-uk/privacy/atinamos-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atinamos-co-uk-privacy-policy.yml
 created: '2026-10-29'
 description: Atinamos supports businesses in Ely, Cambridge and across the United Kingdom with website fixes, bespoke software development, e‑commerce solutions, automation and practical AI applications. The company focuses on improving existing digital systems, integrating business tools, and building custom solutions when off‑the‑shelf products do not meet client needs. Their services span web development, system integration, AI‑driven automation, and tailored software engineering for UK enterprises.
 image: https://atinamos.co.uk/assets/images/atinamos-social-share.png
@@ -179,17 +193,17 @@ modified: '2026-10-29'
 name: atinamos-co-uk
 nav: Providers
 network: true
-overview: 'atinamos-co-uk publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Agent API, Catalog API, and Health API. Tagged areas include Web Development, Software, Automation, Artificial Intelligence, and E-Commerce.
+overview: 'atinamos-co-uk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Agent API, Catalog API, and Health API. Tagged areas include Web Development, Software, Automation, Artificial Intelligence, and E-Commerce.
 
 
   The atinamos-co-uk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  atinamos-co-uk''s developer surface includes support and 17 more developer resources.'
-random_paper: 16
+  atinamos-co-uk''s developer surface includes support and 19 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Atinamos Co Uk Rate Limits
+  name: atinamos-co-uk Rate Limits
   slug: atinamos-co-uk-rate-limits
 rules:
 - authorship: generated
@@ -205,28 +219,45 @@ rules:
     warn: 1
   slug: atinamos-co-uk-rules
 scopes:
-- name: Atinamos Co Uk Scopes
+- name: atinamos-co-uk Scopes
   scope_count: 0
   slug: atinamos-co-uk-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.61
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 51.2
-    developer_ergonomics: 8.8
-    discoverability: 73.2
-    operational_transparency: 2.6
+    contract_quality: 57.7
+    developer_ergonomics: 11.2
+    discoverability: 75.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -241,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.2
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -250,16 +281,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -267,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/atinamos-co-uk/atinamos-co-uk-2026-11-03T121241.png
 security:
 - kind: authentication
-  name: Atinamos Co Uk Authentication
+  name: atinamos-co-uk Authentication
   slug: atinamos-co-uk-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Atinamos Co Uk Domain Security
+  name: atinamos-co-uk Domain Security
   slug: atinamos-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

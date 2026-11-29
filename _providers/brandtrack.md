@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -257,6 +261,26 @@ common:
   title: ''
   type: Website
   url: https://www.brandtrack.ai
+- group: commercial
+  href: https://artifacts.apis.io/brandtrack/terms/brandtrack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brandtrack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brandtrack/privacy/brandtrack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brandtrack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brandtrack/eligibility/brandtrack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brandtrack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/brandtrack/data-license/brandtrack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brandtrack-data-license.yml
 created: '2026-07-17'
 description: Brandtrack is a licensed background-music and in-store audio platform for commercial spaces — retail, hospitality, and food & beverage. It centralizes multi-location music management with smart scheduling, real-time playlist adaptation to signals like foot traffic, weather, and time of day, brand guardrails, AI audio-ad creation, and audit-ready licensing documentation. The Brandtrack v2 REST API manages accounts, subscriptions, users, locations, zones, groups, and roles, authenticated with an x-customer-api-key header, with a partner flow for provisioning customers.
 finops:
@@ -273,13 +297,13 @@ modified: '2026-10-06'
 name: Brandtrack
 nav: Providers
 network: true
-overview: 'Brandtrack publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Groups API, Locations API, and 6 more. Tagged areas include Company, Music, Background Music, Audio, and Streaming.
+overview: 'Brandtrack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Groups API, Locations API, and 6 more. Tagged areas include Company, Music, Background Music, Audio, and Streaming.
 
 
   The Brandtrack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Brandtrack''s developer surface includes documentation, API reference, authentication, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Brandtrack''s developer surface includes documentation, API reference, authentication, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Brandtrack Plans Pricing
   plan_count: 5
@@ -287,7 +311,7 @@ plans:
 - name: Brandtrack Price Estimates
   plan_count: 0
   slug: brandtrack-price-estimates
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -308,23 +332,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 50.6
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 55.2
+    contract_quality: 60.1
     developer_ergonomics: 48.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 49.3
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Capital Company API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -143,6 +147,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://capitalcompany.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/capitalcompany-ai/terms/capitalcompany-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capitalcompany-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capitalcompany-ai/privacy/capitalcompany-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capitalcompany-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capitalcompany-ai/eligibility/capitalcompany-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capitalcompany-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/capitalcompany-ai/data-license/capitalcompany-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/capitalcompany-ai-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Documentation at https://capitalcompany.ai/docs is a JavaScript‑rendered single‑page app with no machine‑readable spec.
@@ -177,18 +201,18 @@ modified: '2026-11-04'
 name: Capital Company
 nav: Providers
 network: true
-overview: 'Capital Company is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Fund Administration, SPV, Investment, and CapitalManagement.
+overview: 'Capital Company is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Fund Administration, SPV, Investment, and Capital Management.
 
 
   The Capital Company catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Capital Company''s developer surface includes documentation, pricing, engineering blog, and 18 more developer resources.'
+  Capital Company''s developer surface includes documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
-- name: Capitalcompany Ai Plans Pricing
+- name: Capital Company Plans Pricing
   plan_count: 4
   slug: capitalcompany-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -204,21 +228,34 @@ rules:
   slug: capitalcompany-ai-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 33.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.23
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 6.0
-    discoverability: 57.1
-    operational_transparency: 10.5
+    contract_quality: 21.1
+    developer_ergonomics: 11.9
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -231,20 +268,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Capitalcompany Ai Domain Security
+  name: Capital Company Domain Security
   slug: capitalcompany-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Capitalcompany Ai Vulnerability Disclosure
+  name: Capital Company Vulnerability Disclosure
   slug: capitalcompany-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: capitalcompany-ai
@@ -253,6 +291,6 @@ tags:
 - Fund Administration
 - SPV
 - Investment
-- CapitalManagement
+- Capital Management
 website: https://capitalcompany.ai/
 ---

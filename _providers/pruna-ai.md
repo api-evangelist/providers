@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Pruna Ai Agentic Access
+  name: Pruna AI Agentic Access
   operation_count: 4
   slug: pruna-ai-agentic-access
   summary_line: 4 operations · 2 acting
@@ -213,12 +217,37 @@ common:
   title: ''
   type: Website
   url: https://www.pruna.ai/
+- group: commercial
+  href: https://artifacts.apis.io/pruna-ai/terms/pruna-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pruna-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pruna-ai/privacy/pruna-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pruna-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pruna-ai/eligibility/pruna-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pruna-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pruna-ai/ai-preferences/pruna-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pruna-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pruna-ai/data-license/pruna-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pruna-ai-data-license.yml
 created: '2026-07-17'
 description: 'Pruna AI builds Performance Models (P-Series) — optimized image and video generation models engineered to be faster, cheaper, and smaller than standard alternatives while keeping quality high. It ships three ways: a hosted HTTP API (P-API) that exposes ~20 models (text-to-image, image editing, upscaling, virtual try-on, text/image-to-video, avatar, animation and replacement, plus LoRA trainers) behind a single endpoint selected via a request header; an open-source Python optimization framework (pruna / pruna-pro) for caching, quantization, pruning, distillation and compilation of your own models; and hosted demos. The P-API uses apikey-header auth with an async submit/poll/download workflow and an optional synchronous mode. Pruna AI is a portfolio company of EQT Ventures.'
 finops:
 - has_sources: true
   method: derived
-  name: Pruna Ai Finops
+  name: Pruna AI Finops
   primary_unit: second
   service_category: ''
   slug: pruna-ai-finops
@@ -229,21 +258,21 @@ modified: '2026-07-20'
 name: Pruna AI
 nav: Providers
 network: true
-overview: 'Pruna AI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Content Delivery API, File Management API, and Predictions API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Image Generation, and Video Generation.
+overview: 'Pruna AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Content Delivery API, File Management API, and Predictions API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Image Generation, and Video Generation.
 
 
   The Pruna AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pruna AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 23 more developer resources.'
+  Pruna AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Pruna Ai Plans Pricing
+- name: Pruna AI Plans Pricing
   plan_count: 14
   slug: pruna-ai-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Pruna Ai Rate Limits
+  name: Pruna AI Rate Limits
   slug: pruna-ai-rate-limits
 rules:
 - authorship: generated
@@ -260,23 +289,40 @@ rules:
   slug: pruna-ai-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.83
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 58.5
+    contract_quality: 63.7
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 54.6
+    operational_transparency: 23.8
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +338,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,11 +348,11 @@ score:
 screenshot: https://apis.io/screenshots/pruna-ai/pruna-ai-2026-08-17T081359.png
 security:
 - kind: authentication
-  name: Pruna Ai Authentication
+  name: Pruna AI Authentication
   slug: pruna-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pruna Ai Domain Security
+  name: Pruna AI Domain Security
   slug: pruna-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

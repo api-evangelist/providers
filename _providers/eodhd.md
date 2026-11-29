@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Eodhd Agentic Access
+  name: EODHD Agentic Access
   operation_count: 84
   slug: eodhd-agentic-access
   summary_line: 84 operations
@@ -87,131 +91,423 @@ apis:
   baseurl_source: declared
   description: The Eod API from EODHD — 1 operation(s) for eod.
   name: EODHD Eod API
+  phrasing_intents:
+  - id: getEodHistoricalData
+    intent: Get end-of-day historical prices
+    question: Can I pull daily OHLCV history for a stock over a date range?
+  phrasing_ops: 1
   slug: eodhd-eod-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Calendar events including earnings, IPOs, splits, dividends, and trends
   name: EODHD Calendar API
+  phrasing_intents:
+  - id: GetUpcomingDividends
+    intent: List upcoming and historical dividends
+    question: Which stocks are paying dividends next week?
+  - id: GetUpcomingEarnings
+    intent: List upcoming earnings data
+    question: When are the next earnings announcements?
+  - id: GetUpcomingIPOs
+    intent: List upcoming IPOs
+    question: What IPOs are coming out this week?
+  - id: GetUpcomingSplits
+    intent: List upcoming and historical stock splits
+    question: What stock splits are coming up for Apple?
+  - id: GetEarningsTrends
+    intent: Get earnings trends for stocks
+    question: How are analysts revising earnings estimates for a stock?
+  phrasing_ops: 5
   slug: eodhd-calendar-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: CBOE index data and listings
   name: EODHD CBOE API
+  phrasing_intents:
+  - id: GetCBOEIndexData
+    intent: Get historical data for a CBOE index
+    question: Can I get daily open, high, low and close for the VIX?
+  - id: GetCBOEIndices
+    intent: List CBOE indices with latest values
+    question: Which CBOE indices are available and what are their latest values?
+  phrasing_ops: 2
   slug: eodhd-cboe-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Symbol changes and insider transactions
   name: EODHD Corporate Actions API
+  phrasing_intents:
+  - id: GetInsiderTransactions
+    intent: Get insider transactions for a stock
+    question: What have insiders bought or sold in a company recently?
+  - id: GetSymbolChangeHistory
+    intent: Get a stock's symbol change history
+    question: When did a company change its ticker symbol?
+  phrasing_ops: 2
   slug: eodhd-corporate-actions-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Sovereign risk premiums, credit ratings, CDS spreads, and corporate credit metrics
   name: EODHD Credit & Sovereign Risk API
+  phrasing_intents:
+  - id: GetSovereignRiskPremium
+    intent: Get sovereign country risk premiums
+    question: What is the country risk premium for a given country?
+  - id: GetSovereignCreditRatings
+    intent: Get sovereign credit ratings
+    question: What are the Moody's, S&P and Fitch ratings for a country?
+  - id: GetSovereignCdsSpreads
+    intent: Get sovereign CDS spreads
+    question: What are the sovereign credit default swap spreads for a country?
+  - id: GetSovereignDefaultSpreads
+    intent: Get default spreads mapped to credit ratings
+    question: What is the default spread for a given credit rating bucket?
+  - id: GetCorporateCmdi
+    intent: Get the corporate market debt index
+    question: What is the Corporate Market Debt Index for investment-grade and high-yield bonds?
+  - id: GetCorporateHqmYields
+    intent: Get high-quality market corporate bond yields
+    question: What are the par and spot yields on high-quality market corporate bonds?
+  - id: GetCdsMarketAggregates
+    intent: Get CDS market aggregate statistics
+    question: What is the gross notional outstanding in the CDS market?
+  phrasing_ops: 7
   slug: eodhd-credit-sovereign-risk-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Dividend and split history
   name: EODHD Dividends & Splits API
+  phrasing_intents:
+  - id: GetHistoricalDividends
+    intent: Get a stock's historical dividends
+    question: What dividends has a stock paid historically?
+  - id: GetHistoricalSplits
+    intent: Get a stock's historical splits
+    question: What stock splits has a company had?
+  phrasing_ops: 2
   slug: eodhd-dividends-splits-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Economic events and macro indicators
   name: EODHD Economic Data API
+  phrasing_intents:
+  - id: GetCommodityHistoricalData
+    intent: Get historical prices for a commodity
+    question: What were the historical prices for Brent crude oil?
+  - id: GetEconomicEventsData
+    intent: Get economic events for a date range
+    question: What economic events happened in the US last week?
+  - id: GetMacroIndicatorData
+    intent: Get a country's macroeconomic indicator
+    question: What is the current GDP for France?
+  phrasing_ops: 3
   slug: eodhd-economic-data-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Historical and current end-of-day price data
   name: EODHD End-of-Day Data API
+  phrasing_intents:
+  - id: GetEODDataByTicker
+    intent: Get end-of-day price history for a ticker
+    question: How do I pull daily closing prices for a stock over a date range?
+  - id: GetBulkEODData
+    intent: Get end-of-day, splits or dividends for an exchange
+    question: How do I download the last day of end-of-day data for every stock on an exchange?
+  phrasing_ops: 2
   slug: eodhd-end-of-day-data-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Environmental, Social, and Governance ratings (Investverte)
   name: EODHD ESG API
+  phrasing_intents:
+  - id: GetESGCompanies
+    intent: List companies with ESG ratings
+    question: Which companies have ESG ratings available?
+  - id: GetESGCountries
+    intent: List countries by ESG score
+    question: What are the ESG scores for each country?
+  - id: GetESGCountryDetails
+    intent: Get detailed ESG scores for a country
+    question: What are the ESG scores and metrics for a specific country?
+  - id: GetESGRating
+    intent: Get a company's ESG rating
+    question: What is the ESG rating of a company like Apple?
+  - id: GetESGSectorDetails
+    intent: Get detailed ESG scores for a sector
+    question: What are the ESG scores for a sector like utilities?
+  - id: GetESGSectors
+    intent: List sectors by ESG score
+    question: Which sectors have the best ESG scores?
+  phrasing_ops: 6
   slug: eodhd-esg-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Exchange information and symbols
   name: EODHD Exchanges API
+  phrasing_intents:
+  - id: GetExchangeDetails
+    intent: Get details for a single exchange
+    question: What are the trading hours and holidays for one exchange?
+  - id: GetExchangeSymbolList
+    intent: List tickers for an exchange
+    question: Which stocks trade on a given exchange?
+  - id: GetListOfExchanges
+    intent: List supported exchanges
+    question: Which exchanges does the API support?
+  - id: GetIdMapping
+    intent: Map securities between identifiers
+    question: How do I find a stock's FIGI from its ticker?
+  - id: ListExchangeDetailsV2
+    intent: List exchange codes for the v2 endpoint
+    question: Which exchange codes does the v2 endpoint accept?
+  - id: GetExchangeDetailsV2
+    intent: Get trading hours and holidays for an exchange
+    question: What are the pre-market and after-hours hours for an exchange?
+  phrasing_ops: 6
   slug: eodhd-exchanges-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Fundamental data for stocks and companies
   name: EODHD Fundamentals API
+  phrasing_intents:
+  - id: GetBulkFundamentals
+    intent: Download fundamental data for an exchange
+    question: Can I pull fundamental data for every stock on an exchange at once?
+  - id: GetFundamentalData
+    intent: Get filtered fundamental data for one stock
+    question: What are the quarterly balance sheets for a company?
+  - id: GetBulkFundamentalsV1_1
+    intent: Download fundamentals via v1.1 (json only)
+    question: Does v1.1 of bulk fundamentals only return JSON?
+  - id: GetFundamentalDataV1_1
+    intent: Get filtered fundamentals via v1.1
+    question: In v1.1, are quarterly and annual earnings trends split?
+  phrasing_ops: 4
   slug: eodhd-fundamentals-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: S&P/Dow Jones indices data and components
   name: EODHD Indices API
+  phrasing_intents:
+  - id: getIndexComponents
+    intent: Get the components of an index
+    question: Who are the current and historical components of an index like GSPC?
+  - id: listIndicesWithDetails
+    intent: List S&P and Dow Jones indices with details
+    question: What are the essential details for the S&P and Dow Jones indices?
+  phrasing_ops: 2
   slug: eodhd-indices-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Reference rates, central bank policy rates, and funding-stress spreads
   name: EODHD Interest Rates API
+  phrasing_intents:
+  - id: GetReferenceRates
+    intent: Get benchmark reference interest rates
+    question: What is the SOFR rate for USD today?
+  - id: GetPolicyRates
+    intent: Get central bank policy rates
+    question: What is the target interest rate set by the Federal Reserve?
+  - id: GetFundingStressSpreads
+    intent: Get funding-stress spread series
+    question: What is the funding-stress spread between SOFR and OIS?
+  phrasing_ops: 3
   slug: eodhd-interest-rates-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Intraday historical price data (time-based bars)
   name: EODHD Intraday Data API
+  phrasing_intents:
+  - id: GetIntradayHistoricalData
+    intent: Get intraday price history for a stock
+    question: Can I pull minute-by-minute stock prices for a ticker?
+  phrasing_ops: 1
   slug: eodhd-intraday-data-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Risk scoring, bond analysis, bank financials, reports (PRAAMS)
   name: EODHD Investment Analytics API
+  phrasing_intents:
+  - id: AnalysePRAAMSBond
+    intent: Get PRAAMS risk analysis for a bond
+    question: How risky is a specific bond according to PRAAMS?
+  - id: AnalysePRAAMSEquityByISIN
+    intent: Get PRAAMS risk analysis for an equity by ISIN
+    question: What is the PRAAMS risk score for a stock when I know its ISIN?
+  - id: AnalysePRAAMSEquityByTicker
+    intent: Get PRAAMS risk score for an equity
+    question: What is the PRAAMS risk score for a stock like Apple?
+  - id: GetPRAAMSBankBalanceSheetByISIN
+    intent: Get a bank's PRAAMS balance sheet analysis by ISIN
+    question: What does PRAAMS say about a bank's balance sheet by ISIN?
+  - id: GetPRAAMSBankBalanceSheetByTicker
+    intent: Get a bank's PRAAMS balance sheet
+    question: How do I get the PRAAMS balance sheet for JPMorgan Chase?
+  - id: GetPRAAMSBankIncomeByISIN
+    intent: Get a bank's PRAAMS income statement by ISIN
+    question: What does PRAAMS say about a bank's income statement by ISIN?
+  - id: GetPRAAMSBankIncomeByTicker
+    intent: Get a bank's income statement analysis by ticker
+    question: Can I see a bank's income statement analysis from PRAAMS using its ticker symbol?
+  - id: ExplorePRAAMSBonds
+    intent: Search bonds by PRAAMS risk category and yield
+    question: Which bonds have a low risk category and a yield above 3%?
+  phrasing_ops: 12
   slug: eodhd-investment-analytics-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Delayed real-time stock prices and US delayed quotes
   name: EODHD Live (Delayed) Data API
+  phrasing_intents:
+  - id: GetLiveDelayedStockPrices
+    intent: Get delayed real-time stock prices
+    question: How do I get delayed live prices for a stock like AAPL.US?
+  - id: GetUSQuoteDelayed
+    intent: Get delayed US equity quotes
+    question: What delayed quote data is available for US stocks?
+  phrasing_ops: 2
   slug: eodhd-live-delayed-data-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Company and ticker logos
   name: EODHD Logos API
+  phrasing_intents:
+  - id: getTickerLogo
+    intent: Get a ticker's logo as PNG
+    question: Can I get a 200x200 PNG logo for a company's ticker?
+  - id: getTickerLogoSvg
+    intent: Get a ticker's logo as SVG
+    question: Can I get a scalable vector logo for a company's ticker?
+  phrasing_ops: 2
   slug: eodhd-logos-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Market capitalization and other market data
   name: EODHD Market Data API
+  phrasing_intents:
+  - id: GetHistoricalMarketCap
+    intent: Get a stock's historical market cap
+    question: What has been Apple's market capitalization over time?
+  phrasing_ops: 1
   slug: eodhd-market-data-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Financial news and sentiment analysis
   name: EODHD News API
+  phrasing_intents:
+  - id: GetFinancialNews
+    intent: Get financial news articles for a ticker
+    question: What news is coming out about a stock like Tesla?
+  - id: getNewsWordWeights
+    intent: Find top news keywords for a ticker
+    question: Which words appear most in news about a stock?
+  - id: GetSentimentData
+    intent: Get sentiment analysis for news about tickers
+    question: What is the overall sentiment on news about a stock?
+  phrasing_ops: 3
   slug: eodhd-news-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Options contracts and pricing data
   name: EODHD Options API
+  phrasing_intents:
+  - id: getOptionsContracts
+    intent: List options contracts
+    question: What options contracts are available for a stock?
+  - id: getOptionsEOD
+    intent: Get end-of-day options trades
+    question: What did options trade for at the close?
+  - id: listUnderlyingSymbols
+    intent: List stocks with options
+    question: Which stocks have options contracts?
+  phrasing_ops: 3
   slug: eodhd-options-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Sanctioned entities, vessels, programs, and sources (OFAC and others)
   name: EODHD Sanctions API
+  phrasing_intents:
+  - id: GetSanctionsEntities
+    intent: Search sanctioned individuals and organizations
+    question: Who is on sanctions lists from OFAC and other sources?
+  - id: GetSanctionsVessels
+    intent: Search sanctioned vessels
+    question: Which ships are on sanctions lists?
+  - id: GetSanctionsPrograms
+    intent: List sanctions programs and entity counts
+    question: How many sanctioned entities are on each program?
+  - id: GetSanctionsSources
+    intent: List sanctions data sources
+    question: Which sanctions data sources does the dataset include?
+  phrasing_ops: 4
   slug: eodhd-sanctions-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Stock screening tools
   name: EODHD Screening API
+  phrasing_intents:
+  - id: GetStockScreenerData
+    intent: Screen stocks by filters
+    question: Which stocks have a market cap over $100 billion?
+  - id: SearchStocksByQuery
+    intent: Search stocks and ISINs
+    question: How do I find a company's stock by its ISIN?
+  phrasing_ops: 2
   slug: eodhd-screening-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Technical analysis indicators
   name: EODHD Technical API
+  phrasing_intents:
+  - id: GetTechnicalIndicatorData
+    intent: Get technical indicator data for a stock
+    question: How do I get a stock's moving average or other technical indicator?
+  phrasing_ops: 1
   slug: eodhd-technical-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: Historical and marketplace tick-level trade data
   name: EODHD Tick Data API
+  phrasing_intents:
+  - id: GetMarketplaceTickData
+    intent: Get tick data from UnicornBay marketplace
+    question: Can I pull trade-by-trade tick data for a symbol from UnicornBay?
+  - id: GetTickData
+    intent: Get US stock tick data by time
+    question: Can I get historical tick data for a US stock by UNIX time?
+  phrasing_ops: 2
   slug: eodhd-tick-data-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: US Treasury interest rates (bills, yields, long-term, real yields)
   name: EODHD US Treasury API
+  phrasing_intents:
+  - id: GetUSTBillRates
+    intent: Get US Treasury bill rates
+    question: What are the 4-week, 8-week and 13-week Treasury bill rates?
+  - id: GetUSTLongTermRates
+    intent: Get US Treasury long-term rates
+    question: What are the long-term Treasury rates and extrapolation factors?
+  - id: GetUSTRealYieldRates
+    intent: Get US Treasury real yield curve rates
+    question: What are the TIPS-derived real yields for 5-year and 10-year Treasuries?
+  - id: GetUSTYieldRates
+    intent: Get US Treasury yield curve rates
+    question: What are the 1-month to 30-year US Treasury yields for today?
+  phrasing_ops: 4
   slug: eodhd-us-treasury-api
 - baseURL: https://eodhd.com/api
   baseurl_source: declared
   description: User account and subscription information
   name: EODHD User API
+  phrasing_intents:
+  - id: GetInternalUserInfo
+    intent: Get my internal account details
+    question: What subscription type and usage stats does my internal account have?
+  - id: GetUserDetails
+    intent: Get my user account details
+    question: What subscription and API usage does my user account have?
+  phrasing_ops: 2
   slug: eodhd-user-api
 artifact_total: 67
 asyncapis:
@@ -235,6 +531,11 @@ collections:
   name: EODHD Financial Data API
   slug: open-eodhd-financial-data
 common:
+- group: other
+  href: https://artifacts.apis.io/eodhd/capabilities/eodhd-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eodhd-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/eodhd/plans/eodhd-plans-pricing.yml
   title: ''
@@ -447,12 +748,32 @@ common:
   title: ''
   type: LlmsText
   url: https://eodhd.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/eodhd/terms/eodhd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eodhd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eodhd/privacy/eodhd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eodhd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eodhd/eligibility/eodhd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eodhd-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eodhd/data-license/eodhd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eodhd-data-license.yml
 created: '2025-02-24'
 description: Access historical end-of-day stock prices, intraday data, US stock options, and real-time prices with free and advanced plans. EODHD provides financial data for 150,000+ tickers, including stocks, ETFs, funds, and currencies worldwide, through 68+ REST endpoints, WebSocket streaming, an official OpenAPI 3.1.0 specification, an OAuth-secured MCP server with 86 tools, and a published Claude Skills plugin.
 finops:
 - has_sources: true
   method: derived
-  name: Eodhd Finops
+  name: EODHD Finops
   primary_unit: add-on
   service_category: ''
   slug: eodhd-finops
@@ -463,7 +784,7 @@ json_schemas:
   property_count: 7
   slug: eodhd-eodbar
 json_structures:
-- name: Eodhd Structure
+- name: EODHD Structure
   property_count: 0
   slug: eodhd-structure
 layout: provider
@@ -478,24 +799,24 @@ modified: '2026-07-22'
 name: EODHD
 nav: Providers
 network: true
-overview: 'EODHD publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSockets Real-Time API, Eod API, Calendar API, and 32 more. Tagged areas include Finance, Market Data, Stock Options, Stocks, and ETFs.
+overview: 'EODHD publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including WebSockets Real-Time API, Eod API, Calendar API, and 32 more. Tagged areas include Finance, Market Data, Stock Options, Stocks, and ETFs.
 
 
   The EODHD catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EODHD''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 40 more developer resources.'
+  EODHD''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 45 more developer resources.'
 plans:
-- name: Eodhd Plans Pricing
+- name: EODHD Plans Pricing
   plan_count: 23
   slug: eodhd-plans-pricing
-- name: Eodhd Price Estimates
+- name: EODHD Price Estimates
   plan_count: 0
   slug: eodhd-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Eodhd Rate Limits
+  name: EODHD Rate Limits
   slug: eodhd-rate-limits
 rules:
 - authorship: generated
@@ -510,15 +831,26 @@ rules:
     warn: 3
   slug: eodhd-jsonschema-spectral-rules
 scopes:
-- name: Eodhd Scopes
+- name: EODHD Scopes
   scope_count: 12
   slug: eodhd-scopes
   summary_line: 12 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.2
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 60.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.9
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 58.3
     catalog_earned_first_party: 12.0
     catalog_gap: 56.8
@@ -526,13 +858,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 14.4
-    contract_quality: 56.5
+    contract_quality: 61.3
     developer_ergonomics: 83.3
     discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 62.2
+    operational_transparency: 26.2
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -548,9 +880,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -559,11 +891,11 @@ score:
 screenshot: https://apis.io/screenshots/eodhd/eodhd-2026-06-20T180745.png
 security:
 - kind: authentication
-  name: Eodhd Authentication
+  name: EODHD Authentication
   slug: eodhd-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Eodhd Domain Security
+  name: EODHD Domain Security
   slug: eodhd-domain-security
   summary_line: TLSv1.2
 skill_count: 13

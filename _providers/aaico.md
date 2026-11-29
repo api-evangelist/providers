@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Opus REST API. Generate a workflow from a natural-language prompt, run a workflow as a "case" with populated inputs, upload files as case inputs through a presigned-URL flow, poll or receive a cal
@@ -182,6 +186,31 @@ common:
   title: ''
   type: Webhooks
   url: conventions/aaico-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/aaico/terms/aaico-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aaico-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aaico/privacy/aaico-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aaico-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aaico/eligibility/aaico-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aaico-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aaico/ai-preferences/aaico-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aaico-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aaico/data-license/aaico-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aaico-data-license.yml
 created: '2026-09-05'
 description: 'AppliedAI — The Applied AI Company, or AAICO — is an Abu Dhabi headquartered company, founded in 2021, that builds AI-native workflow systems for heavily regulated industries: banking, fintech, insurance, healthcare, life sciences and government. Its platform, Opus, lets organizations discover an existing business process, build it as an auditable workflow of AI agents and human review steps, run it, and optimize it — automating document-heavy back-office and mid-office operations while keeping governance, audit trails and human oversight intact. Opus is built on a proprietary Large Work Model and Work Knowledge Graph that encode procedural knowledge. The company publishes a developer hub at developer.opus.com with a REST platform API for generating workflows, running them as cases, uploading files, reading discovered processes and authoring custom integrations, plus a remote MCP server over its documentation, an A2A agent card and a published Agent Skill. AAICO raised a $55M
   Series A led by G42 with Palantir, Bessemer Venture Partners, McKinsey, e& and Accrete Capital participating.'
@@ -198,21 +227,32 @@ network: true
 overview: 'AppliedAI (AAICO) is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Opus Platform API, and 1 more. Tagged areas include Company, Artificial Intelligence, Workflow Automation, Agents, and Enterprise.
 
 
-  AppliedAI (AAICO)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 22 more developer resources.'
+  AppliedAI (AAICO)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
 plans:
-- name: Aaico Plans Pricing
+- name: AppliedAI (AAICO) Plans Pricing
   plan_count: 0
   slug: aaico-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Aaico Rate Limits
+  name: AppliedAI (AAICO) Rate Limits
   slug: aaico-rate-limits
 score:
   band: thin
-  composite: 38.1
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 16.6
+      score: 15.6
+      weight: 0.15
+    base: 38.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.42
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -220,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 69.0
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 38.1
+    operational_transparency: 57.1
+  previous_composite: 38.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -236,9 +276,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -247,19 +287,19 @@ score:
 screenshot: https://apis.io/screenshots/aaico/aaico-2026-10-11T092340.png
 security:
 - kind: authentication
-  name: Aaico Authentication
+  name: AppliedAI (AAICO) Authentication
   slug: aaico-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aaico Domain Security
+  name: AppliedAI (AAICO) Domain Security
   slug: aaico-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aaico Vulnerability Disclosure
+  name: AppliedAI (AAICO) Vulnerability Disclosure
   slug: aaico-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Aaico Trust Center
+  name: AppliedAI (AAICO) Trust Center
   slug: aaico-trust-center
   summary_line: SOC 2 Type II, ISO 27001, ISO 42001, HIPAA, GDPR, EU AI Act
 skill_count: 1

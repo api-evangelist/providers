@@ -1,0 +1,207 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 5.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Free Small Biz Tools Agentic Access
+  operation_count: 1
+  slug: freesmallbiztools-com-agentic-access
+  summary_line: 1 operation
+api_count: 1
+apis:
+- description: 'Free small-business calculators from freesmallbiztools.com: quote/estimate totals (tax, discount, deposit), late-fee calculator, and the site''s free-tool directory as JSON.'
+  name: Free Small Biz Tools API
+  slug: free-small-biz-tools-api
+artifact_total: 4
+common:
+- group: agent
+  href: https://artifacts.apis.io/freesmallbiztools-com/agentic-access/freesmallbiztools-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/freesmallbiztools-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/freesmallbiztools-com/rules/freesmallbiztools-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/freesmallbiztools-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/freesmallbiztools-com/errors/freesmallbiztools-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/freesmallbiztools-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/freesmallbiztools-com/conformance/freesmallbiztools-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/freesmallbiztools-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/freesmallbiztools-com/llms/freesmallbiztools-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/freesmallbiztools-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/freesmallbiztools-com/well-known/freesmallbiztools-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/freesmallbiztools-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/freesmallbiztools-com/hosts/freesmallbiztools-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/freesmallbiztools-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/freesmallbiztools-com/vendors/freesmallbiztools-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/freesmallbiztools-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/freesmallbiztools-com/security/freesmallbiztools-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/freesmallbiztools-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://freesmallbiztools.com/
+- group: company
+  title: ''
+  type: About
+  url: https://freesmallbiztools.com/about
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://freesmallbiztools.com/about
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://freesmallbiztools.com/about
+created: '2026-11-08'
+description: Free Small Biz Tools is a directory of free and freemium tools for small businesses, curated by DME Computer Services in Omaha. It lists vendor tools, records check dates, and provides links to each tool, helping small business owners find cost‑effective solutions without hidden fees.
+image: https://freesmallbiztools.com/og.png
+layout: provider
+modified: '2026-11-08'
+name: Free Small Biz Tools
+nav: Providers
+network: true
+overview: 'Free Small Biz Tools is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Directory, Small Business, Omaha, and Open Source.
+
+
+  The Free Small Biz Tools catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Free Small Biz Tools'' developer surface includes documentation, getting-started guide, and 11 more developer resources.'
+random_paper: 21
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: Free Small Biz Tools API Rules
+  rule_count: 38
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 1
+  slug: freesmallbiztools-com-rules
+score:
+  band: emerging
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 13.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.43
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 36.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 75.0
+    operational_transparency: 0.0
+  previous_composite: 12.4
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Free Small Biz Tools Domain Security
+  slug: freesmallbiztools-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: freesmallbiztools-com
+tags:
+- Directory
+- Small Business
+- Omaha
+- Open Source
+website: https://freesmallbiztools.com/
+---

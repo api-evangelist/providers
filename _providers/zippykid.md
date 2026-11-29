@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 92
+- acting_count: 91
   human_in_the_loop: 7
-  name: Zippykid Agentic Access
+  name: ZippyKid Agentic Access
   operation_count: 149
   slug: zippykid-agentic-access
-  summary_line: 149 operations · 92 acting · 7 human-in-the-loop
+  summary_line: 149 operations · 91 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://my.pressable.com/v1
@@ -276,7 +280,7 @@ description: ZippyKid is the company behind Pressable, a managed WordPress hosti
 finops:
 - has_sources: true
   method: derived
-  name: Zippykid Finops
+  name: ZippyKid Finops
   primary_unit: subscription
   service_category: ''
   slug: zippykid-finops
@@ -291,7 +295,7 @@ modified: '2026-07-21'
 name: ZippyKid
 nav: Providers
 network: true
-overview: 'ZippyKid publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Activity API, Auth API, and 5 more. Tagged areas include Company, WordPress, Managed Hosting, WordPress Hosting, and Web Hosting.
+overview: 'ZippyKid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Activity API, Auth API, and 5 more. Tagged areas include Company, WordPress, Managed Hosting, WordPress Hosting, and Web Hosting.
 
 
   The ZippyKid catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -299,13 +303,13 @@ overview: 'ZippyKid publishes 8 API contracts indexed on the [APIs.io](https://a
 
   ZippyKid''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Zippykid Plans Pricing
+- name: ZippyKid Plans Pricing
   plan_count: 9
   slug: zippykid-plans-pricing
-- name: Zippykid Price Estimates
+- name: ZippyKid Price Estimates
   plan_count: 0
   slug: zippykid-price-estimates
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -320,29 +324,46 @@ rules:
     warn: 7
   slug: zippykid-rules
 scopes:
-- name: Zippykid Scopes
+- name: ZippyKid Scopes
   scope_count: 13
   slug: zippykid-scopes
   summary_line: 13 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 59.4
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 53.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.13
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 60.3
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 58.2
+    operational_transparency: 28.6
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,9 +379,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -368,11 +389,11 @@ score:
 screenshot: https://apis.io/screenshots/zippykid/zippykid-2026-08-17T083111.png
 security:
 - kind: authentication
-  name: Zippykid Authentication
+  name: ZippyKid Authentication
   slug: zippykid-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Zippykid Domain Security
+  name: ZippyKid Domain Security
   slug: zippykid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

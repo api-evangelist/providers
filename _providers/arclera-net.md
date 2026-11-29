@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 10.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -125,22 +129,33 @@ nav: Providers
 network: true
 overview: Arclera Digital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Backend, Cloud, Artificial Intelligence, MCP, and Consulting.
 plans:
-- name: Arclera Net Plans Pricing
+- name: Arclera Digital Plans Pricing
   plan_count: 0
   slug: arclera-net-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Arclera Net Rate Limits
+  name: Arclera Digital Rate Limits
   slug: arclera-net-rate-limits
 scopes:
-- name: Arclera Net Scopes
+- name: Arclera Digital Scopes
   scope_count: 0
   slug: arclera-net-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 9.9
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    base: 9.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.08
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -154,9 +169,15 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 6.4
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 9.9
+    discoverability: 68.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 10.1
   provenance:
     conformance: unknown
     mcp: first-party
@@ -167,8 +188,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,15 +197,15 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Arclera Net Authentication
+  name: Arclera Digital Authentication
   slug: arclera-net-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Arclera Net Domain Security
+  name: Arclera Digital Domain Security
   slug: arclera-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arclera Net Vulnerability Disclosure
+  name: Arclera Digital Vulnerability Disclosure
   slug: arclera-net-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: arclera-net

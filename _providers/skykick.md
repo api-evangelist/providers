@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Partner Integration API is the SkyKick / ConnectWise Cloud Services partner-facing REST API. The provider's own Get Started page documents an OAuth 2.0 client-credentials token exchange at /auth/t
@@ -183,22 +187,33 @@ overview: 'SkyKick is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   SkyKick''s developer surface includes engineering blog, getting-started guide, support, pricing, authentication, and 22 more developer resources.'
 plans:
-- name: Skykick Plans Pricing
+- name: SkyKick Plans Pricing
   plan_count: 0
   slug: skykick-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Skykick Rate Limits
+  name: SkyKick Rate Limits
   slug: skykick-rate-limits
 scopes:
-- name: Skykick Scopes
+- name: SkyKick Scopes
   scope_count: 2
   slug: skykick-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: thin
-  composite: 34.4
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 29.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -208,12 +223,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 28.9
+    discoverability: 73.2
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,7 +236,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.4
+  previous_composite: 34.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -231,8 +246,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,19 +256,19 @@ score:
 screenshot: https://apis.io/screenshots/skykick/skykick-2026-09-02T155808.png
 security:
 - kind: authentication
-  name: Skykick Authentication
+  name: SkyKick Authentication
   slug: skykick-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Skykick Domain Security
+  name: SkyKick Domain Security
   slug: skykick-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Skykick Vulnerability Disclosure
+  name: SkyKick Vulnerability Disclosure
   slug: skykick-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Skykick Trust Center
+  name: SkyKick Trust Center
   slug: skykick-trust-center
   summary_line: ISO/IEC 27001:2013, ISO/IEC 27701:2019, Cloud Security Alliance STAR Level 2, SOC 2, SOC 3
 slug: skykick

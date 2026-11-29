@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://m-api.eu.phas.io/api/manufacturer/v1
@@ -304,6 +308,11 @@ collections:
   name: Phasio Webhooks API
   slug: open-phasio-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/phasio/mcp/phasio-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/phasio-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/phasio/plans/phasio-plans-pricing.yml
   title: ''
@@ -446,6 +455,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/phasio-subscribe-to-webhooks.md
+- group: commercial
+  href: https://artifacts.apis.io/phasio/terms/phasio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phasio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phasio/privacy/phasio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phasio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phasio/compliance/phasio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/phasio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/phasio/eligibility/phasio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phasio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/phasio/ai-preferences/phasio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/phasio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/phasio/data-license/phasio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phasio-data-license.yml
 created: '2026-07-17'
 description: Phasio is an operating platform for manufacturing service providers that unifies intelligent quoting, production operations, connected back-office/ERP integration, part intelligence, and white-labeled customer storefronts. It serves contract manufacturers across additive manufacturing, CNC machining, and injection molding, generating CAD-based quotes in seconds and managing shop-floor routing and scheduling. The Phasio Manufacturer REST API (v1, base /api/manufacturer/v1) is published as an OpenAPI 3.2 contract of 130 operations across 32 resource groups covering orders, carts, customers and customer organisations, addresses, part revisions and specifications, requisitions and work orders, production steps and routing templates, documents, payments, shipments and shipping rates, and webhooks, authenticated with a Bearer API key created under Settings > API Keys.
 finops:
@@ -462,13 +501,13 @@ modified: '2026-10-06'
 name: Phasio
 nav: Providers
 network: true
-overview: 'Phasio publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Cart Resource API, Manufacturer Activity Controller API, and 29 more. Tagged areas include Company, Manufacturing, 3D Printing, CNC Machining, and Quoting.
+overview: 'Phasio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Addresses API, Cart Resource API, Manufacturer Activity Controller API, and 29 more. Tagged areas include Company, Manufacturing, 3D Printing, CNC Machining, and Quoting.
 
 
   The Phasio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Phasio''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, support, and 24 more developer resources.'
+  Phasio''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, support, and 31 more developer resources.'
 plans:
 - name: Phasio Plans Pricing
   plan_count: 2
@@ -492,9 +531,26 @@ rules:
   slug: phasio-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.7
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -502,13 +558,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 55.7
+    contract_quality: 62.0
     developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 60.5
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 61.7
   provenance:
     conformance: first-party
     contracts:
@@ -516,7 +572,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 32
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -527,9 +583,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

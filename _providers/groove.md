@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -62,46 +66,136 @@ apis:
   baseurl_source: declared
   description: The Agents API from Groove — 2 operation(s) for agents.
   name: Groove Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List help desk agents
+    question: Which agents are set up in our help desk?
+  - id: findAgent
+    intent: Look up one help desk agent
+    question: What are the details of a specific agent?
+  phrasing_ops: 2
   slug: groove-agents-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Attachments API from Groove — 1 operation(s) for attachments.
   name: Groove Attachments API
+  phrasing_intents:
+  - id: listAttachments
+    intent: List ticket attachments
+    question: Which attachments have been uploaded to my tickets?
+  - id: uploadAttachment
+    intent: Upload an attachment to a ticket
+    question: How do I attach a file to a ticket?
+  phrasing_ops: 2
   slug: groove-attachments-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Customers API from Groove — 2 operation(s) for customers.
   name: Groove Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: Who are all my customers?
+  - id: findCustomer
+    intent: Get a customer
+    question: How do I look up one customer by ID?
+  - id: updateCustomer
+    intent: Update a customer
+    question: Can I change a customer's details?
+  phrasing_ops: 3
   slug: groove-customers-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Folders API from Groove — 1 operation(s) for folders.
   name: Groove Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List help desk folders
+    question: What folders are set up in our help desk?
+  phrasing_ops: 1
   slug: groove-folders-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Groups API from Groove — 2 operation(s) for groups.
   name: Groove Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List support groups
+    question: Which support groups exist in our help desk?
+  - id: createGroup
+    intent: Create a support group
+    question: How do I create a new support group?
+  - id: findGroup
+    intent: Get a support group
+    question: How do I look up one support group by ID?
+  - id: updateGroup
+    intent: Update a support group
+    question: How do I rename or reassign an existing support group?
+  - id: deleteGroup
+    intent: Delete a support group
+    question: How do I delete a support group?
+  phrasing_ops: 5
   slug: groove-groups-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Mailboxes API from Groove — 1 operation(s) for mailboxes.
   name: Groove Mailboxes API
+  phrasing_intents:
+  - id: listMailboxes
+    intent: List mailboxes
+    question: Which mailboxes are set up in my Groove account?
+  phrasing_ops: 1
   slug: groove-mailboxes-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Messages API from Groove — 2 operation(s) for messages.
   name: Groove Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages in a ticket
+    question: What messages have been sent in a ticket?
+  - id: createMessage
+    intent: Send a message to a ticket
+    question: How do I reply to a customer's ticket?
+  - id: findMessage
+    intent: Get a ticket message
+    question: Can I fetch one message from a ticket?
+  phrasing_ops: 3
   slug: groove-messages-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Tickets API from Groove — 4 operation(s) for tickets.
   name: Groove Tickets API
+  phrasing_intents:
+  - id: listTickets
+    intent: List support tickets
+    question: What tickets are open in our help desk?
+  - id: createTicket
+    intent: Open a support ticket
+    question: How do I open a new support ticket from my app?
+  - id: findTicket
+    intent: Look up a support ticket
+    question: What is the status of ticket 123?
+  - id: updateTicketState
+    intent: Change a ticket's state
+    question: How do I close a support ticket?
+  - id: updateTicketAssignee
+    intent: Assign a ticket to an agent
+    question: How do I assign a ticket to a specific agent?
+  phrasing_ops: 5
   slug: groove-tickets-api
 - baseURL: https://api.groovehq.com/graphql
   baseurl_source: declared
   description: The Webhooks API from Groove — 2 operation(s) for webhooks.
   name: Groove Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send ticket events to my own server with a webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 2
   slug: groove-webhooks-api
 artifact_total: 29
 asyncapis:
@@ -208,14 +302,14 @@ modified: '2026-05-30'
 name: Groove
 nav: Providers
 network: true
-overview: 'Groove publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Agents API, Attachments API, and 9 more. Tagged areas include Customer Service, Help Desk, Shared Inbox, Knowledge Base, and Conversations.
+overview: 'Groove publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Webhooks, Agents API, Attachments API, and 9 more. Tagged areas include Customer Service, Help Desk, Shared Inbox, Knowledge Base, and Conversations.
 
 
   The Groove catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Groove''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, GitHub presence, and 6 more developer resources.'
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 35
@@ -231,9 +325,26 @@ rules:
   slug: groove-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.36
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -241,13 +352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 11.4
-    contract_quality: 52.3
+    contract_quality: 53.9
     developer_ergonomics: 33.3
-    discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 32.2
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -261,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

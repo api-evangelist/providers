@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GroupDocs provides a suite of document processing APIs across multiple platforms. Documentation is available at the Docs site.
@@ -107,6 +111,11 @@ common:
   title: ''
   type: Website
   url: https://groupdocs.com/
+- group: commercial
+  href: https://artifacts.apis.io/groupdocs/terms/groupdocs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groupdocs-terms-of-service.yml
 created: '2026-10-20'
 description: GroupDocs provides document processing SDKs and APIs for .NET, Java, and other platforms, enabling developers to load, assemble, search, convert, annotate, compare, and sign PDF documents, spreadsheets, presentations, images, ebooks, and more. Their solutions cover conversion, viewing, parsing, comparison, watermarking, metadata, merging, assembly, redaction, signature, search, editing, annotation, classification, and more, with extensive language support and cloud services.
 layout: provider
@@ -117,31 +126,42 @@ network: true
 overview: 'GroupDocs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Document Processing, SDK, .NET, Java, and Conversion.
 
 
-  GroupDocs'' developer surface includes pricing, engineering blog, documentation, and 11 more developer resources.'
+  GroupDocs'' developer surface includes pricing, engineering blog, documentation, and 12 more developer resources.'
 plans:
-- name: Groupdocs Plans Pricing
+- name: GroupDocs Plans Pricing
   plan_count: 30
   slug: groupdocs-plans-pricing
-random_paper: 22
+random_paper: 20
 score:
   band: emerging
-  composite: 18.9
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 23.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.54
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 19.0
     discoverability: 60.7
-    operational_transparency: 13.2
-  previous_composite: 25.3
+    operational_transparency: 23.8
+  previous_composite: 23.5
   provenance:
     mcp: unknown
   regulatory:
@@ -149,10 +169,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -160,7 +180,7 @@ score:
 screenshot: https://apis.io/screenshots/groupdocs/groupdocs-2026-11-03T133106.png
 security:
 - kind: domain-security
-  name: Groupdocs Domain Security
+  name: GroupDocs Domain Security
   slug: groupdocs-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: groupdocs

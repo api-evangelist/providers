@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 21
 common:
@@ -245,7 +249,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Mckinsey And Company Finops
+  name: McKinsey & Company Finops
   primary_unit: ''
   service_category: Professional Services
   slug: mckinsey-and-company-finops
@@ -269,17 +273,33 @@ overview: 'McKinsey & Company is profiled on the [APIs.io](https://apis.io/) net
 
   McKinsey & Company''s developer surface includes engineering blog, tooling, YouTube channel, and 40 more developer resources.'
 plans:
-- name: Mckinsey And Company Plans Pricing
+- name: McKinsey & Company Plans Pricing
   plan_count: 3
   slug: mckinsey-and-company-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Mckinsey And Company Rate Limits
+  name: McKinsey & Company Rate Limits
   slug: mckinsey-and-company-rate-limits
 score:
-  band: thin
-  composite: 26.4
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: base
+      contribution: 8.29
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 17.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.82
   coverage:
     artifact_dirs: 11
     catalog_earned: 40.0
@@ -289,12 +309,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,15 +323,16 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 26.4
+  previous_composite: 25.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -320,7 +341,7 @@ score:
 screenshot: https://apis.io/screenshots/mckinsey-and-company/mckinsey-and-company-2026-10-11T191407.png
 security:
 - kind: domain-security
-  name: Mckinsey And Company Domain Security
+  name: McKinsey & Company Domain Security
   slug: mckinsey-and-company-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mckinsey-and-company
@@ -341,7 +362,7 @@ tags:
 - Kubernetes
 - Data Visualization
 - Causal Inference
-- QuantumBlack
+- Quantum Black
 - Lilli
 - Industry Analysis
 use_cases:

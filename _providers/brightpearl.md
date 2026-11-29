@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -112,6 +116,11 @@ common:
   title: ''
   type: Website
   url: https://www.brightpearl.com/
+- group: other
+  href: https://artifacts.apis.io/brightpearl/privacy/brightpearl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brightpearl-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: Developer portal redirects to a login page, blocking access to API documentation.
@@ -146,8 +155,8 @@ overview: 'Brightpearl is profiled on the [APIs.io](https://apis.io/) network. T
   The Brightpearl catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Brightpearl''s developer surface includes support, engineering blog, documentation, and 13 more developer resources.'
-random_paper: 20
+  Brightpearl''s developer surface includes support, engineering blog, documentation, and 14 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Brightpearl Rate Limits
@@ -167,23 +176,34 @@ rules:
   slug: brightpearl-rules
 score:
   band: emerging
-  composite: 14.6
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 21.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.95
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 6.7
-    developer_ergonomics: 20.2
-    discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 19.6
+    contract_quality: 7.9
+    developer_ergonomics: 33.3
+    discoverability: 58.9
+    operational_transparency: 14.3
+  previous_composite: 22.0
   provenance:
     conformance: derived
     contracts:
@@ -198,13 +218,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/brightpearl/brightpearl-2026-11-03T122630.png
 security:
 - kind: domain-security

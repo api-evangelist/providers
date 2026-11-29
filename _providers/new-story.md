@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -55,6 +59,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://newstoryhomes.org/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/new-story/privacy/new-story-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/new-story-privacy-policy.yml
 created: '2026-07-17'
 description: New Story is a US 501(c)(3) nonprofit building a housing market that helps vulnerable families in Latin America become homeowners. It develops underused land into affordable communities, enables families to own land, and connects them to credit and home financing. Founded in 2014 (Y Combinator W15), New Story has housed thousands of people across Haiti, Bolivia, Mexico, and El Salvador, partnered with ICON to build the first community of 3D-printed homes, and reports outcomes like 60% of land titles going to women and a 100% portfolio repayment rate. Its impact-investing arm operates as New Story Capital. This is a company profile in the API Evangelist network; New Story publishes no public developer or API surface.
 image: https://cdn.prod.website-files.com/6553cf69648c427a4cd53fb3/68482a372769a759bd48e54f_New%20Story%20Open%20Graph.jpg
@@ -66,13 +75,24 @@ network: true
 overview: 'New Story is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Non-Profit, Housing, Real Estate, and Homeownership.
 
 
-  New Story''s developer surface includes engineering blog, support, and 2 more developer resources.'
+  New Story''s developer surface includes engineering blog, support, and 3 more developer resources.'
 random_paper: 16
 score:
   band: minimal
-  composite: 6.7
+  composite: 7.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 8.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.12
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -80,7 +100,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -97,15 +117,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 6.7
+  previous_composite: 7.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

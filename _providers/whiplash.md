@@ -12,33 +12,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -251,7 +256,7 @@ modified: '2026-06-13'
 name: Whiplash
 nav: Providers
 network: true
-overview: 'Whiplash publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bundle Items API, Consumer Returns API, Customers API, and 7 more. Tagged areas include Fulfillment, 3PL, Logistics, E-Commerce, and Order.
+overview: 'Whiplash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Bundle Items API, Consumer Returns API, Customers API, and 7 more. Tagged areas include Fulfillment, 3PL, Logistics, E-Commerce, and Order.
 
 
   The Whiplash catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -262,7 +267,7 @@ plans:
 - name: Whiplash Plans Pricing
   plan_count: 1
   slug: whiplash-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Whiplash Rate Limits
@@ -281,7 +286,24 @@ rules:
   slug: whiplash-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 30.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.41
   coverage:
     artifact_dirs: 19
     catalog_earned: 52.3
@@ -291,13 +313,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 51.9
+    contract_quality: 56.5
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 32.9
+    operational_transparency: 23.8
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -310,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

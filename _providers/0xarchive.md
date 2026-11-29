@@ -26,26 +26,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.7
-  scored_at: '2026-11-06'
+  score: 68.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time subscriptions for supported Hyperliquid channels and historical replay for Hyperliquid and Lighter. Clients authenticate during the handshake with a bearer API key.
@@ -56,6 +60,7 @@ apis:
   slug: 0xarchive-hosted-mcp
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Data quality monitoring: system status, coverage, incidents, latency, and SLA metrics.'
   name: 0xArchive Data Quality API
   phrasing_intents:
@@ -812,6 +817,7 @@ apis:
   slug: 0xarchive-lighter-trades-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
+  conformant_ops: 3
   description: Health checks and system status
   name: 0xArchive System API
   phrasing_intents:
@@ -854,7 +860,353 @@ apis:
     question: How do I finish wallet sign-in after signing the SIWE message?
   phrasing_ops: 6
   slug: 0xarchive-web3-authentication-api
-artifact_total: 70
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'HIP-3 builder perpetual positions by wallet address, optionally scoped to one dex: current and as-of positions, account summaries per dex, hourly history, the position change log, and market-wide list'
+  name: 0xArchive HIP-3 Builder Perps - Positions API
+  phrasing_intents:
+  - id: getHip3WalletPositions
+    intent: Get a wallet's HIP-3 positions
+    question: What are the open positions of a wallet on HIP-3?
+  - id: getHip3WalletPositionsHistory
+    intent: Get a wallet's hourly HIP-3 positions
+    question: How did a wallet's HIP-3 positions change over time?
+  - id: getHip3WalletPositionChanges
+    intent: Get a wallet's HIP-3 position changes
+    question: What trades, liquidations or settlements changed a wallet's HIP-3 positions?
+  - id: getHip3WalletAccount
+    intent: Get a wallet's HIP-3 account summary
+    question: What is a wallet's account value, margin used and position totals on HIP-3?
+  - id: getHip3WalletAccountHistory
+    intent: Get a wallet's hourly HIP-3 account history
+    question: How has a wallet's account value changed over time?
+  - id: getHip3MarketPositions
+    intent: Get positions in a HIP-3 market
+    question: Who holds the largest open positions in a HIP-3 market?
+  - id: getHip3MarketPositionsSummary
+    intent: Summarize a HIP-3 market's positions
+    question: What are the long and short counts, sizes and values in a HIP-3 market?
+  - id: getHip3AllPositions
+    intent: Get all HIP-3 positions at a snapshot
+    question: What are all open positions across every HIP-3 market at a given hour?
+  phrasing_ops: 8
+  slug: 0xarchive-hip-3-builder-perps-positions-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Hyperliquid core perpetual breadth snapshots: percentage of eligible instruments trading above their current UTC-session VWAP. Core perpetual namespace maps are always empty.'
+  name: 0xArchive Hyperliquid - Breadth API
+  phrasing_intents:
+  - id: getBreadthAboveVwapCurrent
+    intent: Get current breadth above session VWAP
+    question: What percentage of Hyperliquid perps are trading above their session VWAP right now?
+  - id: getBreadthAboveVwap
+    intent: Get Hyperliquid breadth above session VWAP history
+    question: Can I see how perp breadth above VWAP changed over the last day?
+  phrasing_ops: 2
+  slug: 0xarchive-hyperliquid-breadth-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Hyperliquid core perpetual positions by wallet address: current and as-of positions, account summaries, hourly history, the position change log, and market-wide listings. Change log from May 25, 2025 '
+  name: 0xArchive Hyperliquid - Positions API
+  phrasing_intents:
+  - id: getHyperliquidWalletPositions
+    intent: Get a wallet's open positions
+    question: What is the current open position of a Hyperliquid wallet?
+  - id: getHyperliquidWalletPositionsHistory
+    intent: Get a wallet's hourly position history
+    question: How has a wallet's position changed hour by hour?
+  - id: getHyperliquidWalletPositionChanges
+    intent: Get a wallet's position change log
+    question: What trades, liquidations and settlements moved a wallet's positions?
+  - id: getHyperliquidWalletAccount
+    intent: Get a wallet's account summary
+    question: What is a wallet's account value, margin used and position totals?
+  - id: getHyperliquidWalletAccountHistory
+    intent: Get a wallet's hourly account history
+    question: How has a wallet's account summary changed over time?
+  - id: getHyperliquidMarketPositions
+    intent: Get open positions in a market
+    question: Who holds the largest open positions in a Hyperliquid market?
+  - id: getHyperliquidMarketPositionsSummary
+    intent: Summarize a market's positions
+    question: What are the long and short counts and average entries for a market?
+  - id: getHyperliquidAllPositions
+    intent: Get all open positions across Hyperliquid
+    question: What are every open position across all Hyperliquid markets at a committed hour?
+  phrasing_ops: 8
+  slug: 0xarchive-hyperliquid-positions-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter on Robinhood Chain OHLCV candles derived from canonical trades from June 26, 2026. Intervals: 1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w. The route answers with an error until candles are enabled for th'
+  name: 0xArchive Lighter on Robinhood Chain - Candles API
+  phrasing_intents:
+  - id: getRhLighterCandles
+    intent: Get OHLCV candles for Lighter on Robinhood Chain
+    question: Can I get hourly candles for a Lighter on Robinhood Chain market?
+  phrasing_ops: 1
+  slug: 0xarchive-lighter-on-robinhood-chain-candles-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter on Robinhood Chain convenience endpoints: freshness, summary, and price history.'
+  name: 0xArchive Lighter on Robinhood Chain - Convenience API
+  phrasing_intents:
+  - id: getRhLighterFreshness
+    intent: Check how fresh Lighter on Robinhood Chain data is
+    question: When was the data for a Lighter on Robinhood Chain market last updated?
+  - id: getRhLighterSummary
+    intent: Get a Lighter on Robinhood Chain market summary
+    question: What is the price, funding and open interest for a Lighter on Robinhood Chain market?
+  - id: getRhLighterPriceHistory
+    intent: Get Lighter on Robinhood Chain price history
+    question: What has the mark price of a Lighter on Robinhood Chain market done over time?
+  phrasing_ops: 3
+  slug: 0xarchive-lighter-on-robinhood-chain-convenience-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Lighter on Robinhood Chain funding rate history for perpetual markets from August 22, 2026 18:43 UTC.
+  name: 0xArchive Lighter on Robinhood Chain - Funding API
+  phrasing_intents:
+  - id: getRhLighterFundingHistory
+    intent: Get Lighter on Robinhood Chain funding rate history
+    question: What were the historical funding rates on Lighter on Robinhood Chain?
+  - id: getCurrentRhLighterFunding
+    intent: Get the current Lighter on Robinhood Chain funding rate
+    question: What is the funding rate on Lighter on Robinhood Chain right now?
+  phrasing_ops: 2
+  slug: 0xarchive-lighter-on-robinhood-chain-funding-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter on Robinhood Chain is the second Lighter deployment: 84 USDG-quoted markets, 57 perpetuals and 27 spot. Perpetual symbols are uppercase (BTC); spot pairs are dashed (AAPL-USDG). Symbols can ma'
+  name: 0xArchive Lighter on Robinhood Chain - Instruments API
+  phrasing_intents:
+  - id: listRhLighterInstruments
+    intent: List Lighter on Robinhood Chain markets
+    question: What markets are available on Lighter on Robinhood Chain?
+  - id: getRhLighterInstrument
+    intent: Get a Lighter on Robinhood Chain market
+    question: What are the fees and minimum order size for a Lighter on Robinhood Chain market?
+  phrasing_ops: 2
+  slug: 0xarchive-lighter-on-robinhood-chain-instruments-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter on Robinhood Chain liquidation events and aggregated liquidation volume from June 26, 2026 20:10:26 UTC. Rows from before live capture began on August 22, 2026 carry `source: "bucket"` and an '
+  name: 0xArchive Lighter on Robinhood Chain - Liquidations API
+  phrasing_intents:
+  - id: getRhLighterLiquidations
+    intent: List liquidation events on Lighter on Robinhood Chain
+    question: Which positions were liquidated on Lighter on Robinhood Chain?
+  - id: getRhLighterLiquidationVolume
+    intent: Get Lighter on Robinhood Chain liquidation volume
+    question: How much notional was liquidated on Lighter on Robinhood Chain?
+  phrasing_ops: 2
+  slug: 0xarchive-lighter-on-robinhood-chain-liquidations-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Lighter on Robinhood Chain open interest for perpetual markets from August 22, 2026 18:43 UTC.
+  name: 0xArchive Lighter on Robinhood Chain - Open Interest API
+  phrasing_intents:
+  - id: getRhLighterOpenInterest
+    intent: Get Lighter on Robinhood Chain open interest history
+    question: What has Lighter on Robinhood Chain open interest been over time for a market?
+  - id: getCurrentRhLighterOpenInterest
+    intent: Get current Lighter on Robinhood Chain open interest
+    question: What is the open interest on Lighter on Robinhood Chain right now?
+  phrasing_ops: 2
+  slug: 0xarchive-lighter-on-robinhood-chain-open-interest-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Lighter on Robinhood Chain L2 order book snapshots and history from August 22, 2026 18:43 UTC. L3 order-level data is not captured on this deployment.
+  name: 0xArchive Lighter on Robinhood Chain - Order Book API
+  phrasing_intents:
+  - id: getRhLighterOrderbook
+    intent: Get the Lighter on Robinhood Chain order book
+    question: What are the best bid and ask prices on Lighter on Robinhood Chain right now?
+  - id: getRhLighterOrderbookHistory
+    intent: Get Lighter on Robinhood Chain order book history
+    question: How has the Lighter on Robinhood Chain book changed over time?
+  phrasing_ops: 2
+  slug: 0xarchive-lighter-on-robinhood-chain-order-book-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter on Robinhood Chain account positions by account index: current and as-of positions, hourly history, the position change log, and market-wide listings. Change log and hourly history from June 2'
+  name: 0xArchive Lighter on Robinhood Chain - Positions API
+  phrasing_intents:
+  - id: getRhLighterAccountPositions
+    intent: Get one account's positions on Lighter on Robinhood Chain
+    question: What is the latest position of a Lighter on Robinhood Chain account?
+  - id: getRhLighterAccountPositionsHistory
+    intent: Get an account's hourly position history
+    question: How did one Lighter on Robinhood Chain account's positions change hour by hour?
+  - id: getRhLighterAccountPositionChanges
+    intent: Get an account's position change log
+    question: What trades, liquidations and settlements moved an account's positions?
+  - id: getRhLighterAccountSummary
+    intent: Get an account's position aggregates
+    question: What are the long and short values and open position count for an account?
+  - id: getRhLighterAccountSummaryHistory
+    intent: Get an account's hourly position aggregates
+    question: How has one account's long and short value changed over time?
+  - id: getRhLighterMarketPositions
+    intent: Get positions in one market on Lighter on Robinhood Chain
+    question: Who holds the largest positions in a market on Lighter on Robinhood Chain?
+  - id: getRhLighterMarketPositionsSummary
+    intent: Get Lighter on RH Chain market positions
+    question: How many long and short positions are open on Lighter on RH Chain?
+  - id: getRhLighterAllPositions
+    intent: Get all positions across Lighter on Robinhood Chain
+    question: What is the full open position book across all markets?
+  phrasing_ops: 8
+  slug: 0xarchive-lighter-on-robinhood-chain-positions-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter on Robinhood Chain trade history from the venue launch on June 26, 2026 20:10:26 UTC. History is canonical up to `meta.finalized_through`, about a day behind; `/recent` serves the preliminary '
+  name: 0xArchive Lighter on Robinhood Chain - Trades API
+  phrasing_intents:
+  - id: getRhLighterTrades
+    intent: Get canonical trades on Lighter on Robinhood Chain
+    question: How do I get finalized trades on Lighter on Robinhood Chain for a symbol?
+  - id: getRhLighterRecentTrades
+    intent: Get recent Lighter on Robinhood Chain trades
+    question: What are the most recent Lighter on Robinhood Chain trades?
+  phrasing_ops: 2
+  slug: 0xarchive-lighter-on-robinhood-chain-trades-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Lighter mainnet account positions by account index: current and as-of positions, hourly history, the position change log, market-wide listings, and an L1 address resolver. Change log and hourly histor'
+  name: 0xArchive Lighter - Positions API
+  phrasing_intents:
+  - id: getLighterAccountPositions
+    intent: Get one Lighter account's positions
+    question: What are the open positions of a Lighter account right now?
+  - id: getLighterAccountPositionsHistory
+    intent: Get hourly positions for a Lighter account
+    question: How did one Lighter account's positions change hour by hour?
+  - id: getLighterAccountPositionChanges
+    intent: Get a Lighter account's position change log
+    question: What trades, liquidations and settlements changed a Lighter account's positions?
+  - id: getLighterAccountSummary
+    intent: Get one Lighter account's position totals
+    question: What are the total long and short values of a Lighter account?
+  - id: getLighterAccountSummaryHistory
+    intent: Get hourly Lighter position history
+    question: How has my Lighter account's position changed hour by hour?
+  - id: getLighterMarketPositions
+    intent: Get positions in one Lighter market
+    question: Who holds the largest positions in a Lighter market?
+  - id: getLighterMarketPositionsSummary
+    intent: Summarize positions in a Lighter market
+    question: What are the long and short counts and values for a Lighter market?
+  - id: getLighterAllPositions
+    intent: Get all Lighter positions at a snapshot
+    question: What are all open positions across every Lighter market at once?
+  phrasing_ops: 9
+  slug: 0xarchive-lighter-positions-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'The served webhook event catalog and what a plan allows. Read these before creating anything: the catalog is what a subscription is validated against, and the limits report is read from the same place'
+  name: 0xArchive Webhooks - Catalog and Limits API
+  phrasing_intents:
+  - id: listWebhookEventTypes
+    intent: List webhook event types
+    question: Which webhook event types can I subscribe to?
+  - id: getWebhookLimits
+    intent: Get webhook plan limits and usage
+    question: How many webhook deliveries does my plan allow?
+  phrasing_ops: 2
+  slug: 0xarchive-webhooks-catalog-and-limits-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: The delivery log for an endpoint, and repeating a delivery that has already been attempted.
+  name: 0xArchive Webhooks - Deliveries API
+  phrasing_intents:
+  - id: listWebhookDeliveries
+    intent: List a webhook endpoint's deliveries
+    question: Which events has a webhook endpoint already delivered?
+  - id: redeliverWebhookDelivery
+    intent: Retry a failed webhook delivery
+    question: How do I resend a webhook event that failed?
+  phrasing_ops: 2
+  slug: 0xarchive-webhooks-deliveries-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Delivery destinations, their signing secrets and their health. A secret is returned when an endpoint is created and when it is rotated, and never on a list.
+  name: 0xArchive Webhooks - Endpoints API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List my webhook endpoints
+    question: Which HTTPS destinations have I registered for webhook deliveries?
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I get a signing secret for a new webhook destination?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I remove a webhook destination and all subscriptions pointing at it?
+  - id: rotateWebhookEndpointSecret
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret on a webhook endpoint?
+  - id: enableWebhookEndpoint
+    intent: Re-enable a webhook endpoint
+    question: How do I turn a webhook endpoint back on after it was disabled?
+  - id: testWebhookEndpoint
+    intent: Send a test delivery to a webhook endpoint
+    question: How can I confirm my receiver and signature verification work end to end?
+  phrasing_ops: 6
+  slug: 0xarchive-webhooks-endpoints-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Evaluate a would-be subscription against history before creating it. Nothing is stored and no delivery is sent. Available on every plan, including Free.
+  name: 0xArchive Webhooks - Previews API
+  phrasing_intents:
+  - id: dryRunWebhookSubscription
+    intent: Preview which events a webhook would have caught
+    question: Which fill or transfer events would a webhook subscription have caught in the last hour?
+  - id: estimateWebhookSubscription
+    intent: Estimate how often a webhook would fire
+    question: How often would a fill or liquidation webhook have fired over the last month?
+  phrasing_ops: 2
+  slug: 0xarchive-webhooks-previews-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Rules: one event type and one configuration delivered to one endpoint, including the pause state a rule carries and the routes that clear it.'
+  name: 0xArchive Webhooks - Subscriptions API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions exist on my account?
+  - id: createWebhookSubscription
+    intent: Subscribe an endpoint to an event type
+    question: How do I get my endpoint notified when a new order is placed?
+  - id: resumeAllWebhookSubscriptions
+    intent: Resume every paused webhook subscription
+    question: Can I bring all my paused webhook rules back in one call?
+  - id: updateWebhookSubscription
+    intent: Edit a webhook subscription
+    question: Can I change the filters on an existing webhook rule?
+  - id: deleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook rule without touching its endpoint?
+  - id: resumeWebhookSubscription
+    intent: Resume one paused webhook subscription
+    question: Can I resume a single webhook rule that was paused?
+  phrasing_ops: 6
+  slug: 0xarchive-webhooks-subscriptions-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Wallets that address scoped event types report on. Only a wallet on this list may be named in a subscription configuration.
+  name: 0xArchive Webhooks - Watched Addresses API
+  phrasing_intents:
+  - id: listWebhookWatchedAddresses
+    intent: List watched wallet addresses
+    question: Which wallet addresses am I watching for events?
+  - id: addWebhookWatchedAddress
+    intent: Watch a wallet address for events
+    question: How do I start getting webhook events for a wallet?
+  - id: deleteWebhookWatchedAddress
+    intent: Stop watching a wallet address
+    question: How do I stop watching a wallet?
+  phrasing_ops: 3
+  slug: 0xarchive-webhooks-watched-addresses-api
+artifact_total: 89
 asyncapis:
 - description: ''
   name: 0Xarchive Websocket Channels
@@ -1107,13 +1459,38 @@ common:
   title: ''
   type: Examples
   url: https://github.com/0xArchiveIO/examples
+- group: commercial
+  href: https://artifacts.apis.io/0xarchive/terms/0xarchive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0xarchive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0xarchive/privacy/0xarchive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0xarchive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0xarchive/eligibility/0xarchive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0xarchive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/0xarchive/ai-preferences/0xarchive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/0xarchive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/0xarchive/data-license/0xarchive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/0xarchive-data-license.yml
 created: '2026-08-30'
 description: '0xArchive is a replayable market-data archive for two decentralised perpetuals venues, Hyperliquid and Lighter, delivered as one REST API, one WebSocket API that carries both live subscriptions and historical replay on a single connection, bulk Parquet export, and a hosted MCP server. Hyperliquid coverage is split into four route families - core perpetuals, Spot, HIP-3 builder perps and HIP-4 binary outcome markets - each with its own symbol format and its own set of available data types. Beyond order books, trades, candles, funding, open interest and liquidations, the archive reconstructs order-level depth that the venues do not serve directly: L4 for the Hyperliquid families and L3 for Lighter. Access is unusually flat - every plan including Free reaches every route family, schema and served depth, and plans gate capacity and Free''s rolling 30-day history window rather than route access. An agent can buy its own 30-day Build or Pro access with an x402 USDC payment on Base
   and receive an API key on settlement, with no human signup step.'
 finops:
 - has_sources: true
   method: derived
-  name: 0Xarchive Finops
+  name: 0xArchive Finops
   primary_unit: gb
   service_category: ''
   slug: 0xarchive-finops
@@ -1128,24 +1505,24 @@ modified: '2026-09-16'
 name: 0xArchive
 nav: Providers
 network: true
-overview: '0xArchive publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Quality API, HIP-3 Builder Perps - Breadth API, HIP-3 Builder Perps - Candles API, and 52 more. Tagged areas include Market Data, Historical Data, Cryptocurrency, DeFi, and Perpetuals.
+overview: '0xArchive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 74 APIs, including Data Quality API, HIP-3 Builder Perps - Breadth API, HIP-3 Builder Perps - Candles API, and 71 more. Tagged areas include Market Data, Historical Data, Cryptocurrency, DeFi, and Perpetuals.
 
 
   The 0xArchive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  0xArchive''s developer surface includes developer portal, pricing, status page, changelog, support, authentication, CLI, and 48 more developer resources.'
+  0xArchive''s developer surface includes developer portal, pricing, status page, changelog, support, authentication, CLI, and 53 more developer resources.'
 plans:
-- name: 0Xarchive Plans Pricing
+- name: 0xArchive Plans Pricing
   plan_count: 12
   slug: 0xarchive-plans-pricing
-- name: 0Xarchive Price Estimates
+- name: 0xArchive Price Estimates
   plan_count: 0
   slug: 0xarchive-price-estimates
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 6
-  name: 0Xarchive Rate Limits
+  name: 0xArchive Rate Limits
   slug: 0xarchive-rate-limits
 rules:
 - authorship: generated
@@ -1161,35 +1538,58 @@ rules:
     warn: 15
   slug: 0xarchive-rules
 scopes:
-- name: 0Xarchive Scopes
+- name: 0xArchive Scopes
   scope_count: 6
   slug: 0xarchive-scopes
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 75.7
+  composite: 74.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.38
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 67.0
+    contract_quality: 65.0
     developer_ergonomics: 85.7
     discoverability: 91.7
-    operational_transparency: 71.1
-  previous_composite: 75.1
+    operational_transparency: 66.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 74.4
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 41.7
+      marker_coverage: 0.0
       total: 127
     mcp: first-party
     skills: first-party
@@ -1199,8 +1599,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1208,15 +1608,15 @@ score:
 screenshot: https://apis.io/screenshots/0xarchive/0xarchive-2026-09-02T144104.png
 security:
 - kind: authentication
-  name: 0Xarchive Authentication
+  name: 0xArchive Authentication
   slug: 0xarchive-authentication
   summary_line: apiKey/oauth2/siwe · 4 schemes
 - kind: domain-security
-  name: 0Xarchive Domain Security
+  name: 0xArchive Domain Security
   slug: 0xarchive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 0Xarchive Vulnerability Disclosure
+  name: 0xArchive Vulnerability Disclosure
   slug: 0xarchive-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4
@@ -1245,7 +1645,7 @@ tags:
 - Prediction Markets
 - WebSocket
 - Streaming
-- historical-replay
+- Historical Replay
 - Parquet
 - Bulk Data
 - MCP

@@ -1,20 +1,17 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid (free tier) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
-  public: false
+  pricing: unknown
+  public: true
   source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  - sandbox
-  trial: false
+  - https://ibanforge.com/pricing
+  - https://api.ibanforge.com/v1/demo
+  - https://api.ibanforge.com/mcp
+  - https://api.ibanforge.com/v1/credits/bundles
+  - https://api.ibanforge.com/.well-known/rate-limits.yml
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
@@ -25,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,22 +41,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 52.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 17
   human_in_the_loop: 1
-  name: Ibanforge Agentic Access
-  operation_count: 39
+  name: IBANforge Agentic Access
+  operation_count: 42
   slug: ibanforge-agentic-access
-  summary_line: 39 operations · 20 acting · 1 human-in-the-loop
+  summary_line: 42 operations · 17 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
-  description: API key management — generate free keys and check usage
+  description: API key management — mint a key with or without an email address, claim it, rotate it, check its usage
   name: IBANforge API Keys API
   phrasing_intents:
   - id: generateApiKey
@@ -87,7 +88,7 @@ apis:
   slug: ibanforge-api-keys-api
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
-  description: BIC/SWIFT lookup endpoints (paid via x402)
+  description: BIC/SWIFT reference lookup with source provenance where available. Access with a reusable API key or x402; finding an institution does not confirm an account or its holder.
   name: IBANforge BIC API
   phrasing_intents:
   - id: lookupBIC
@@ -97,7 +98,7 @@ apis:
   slug: ibanforge-bic-api
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
-  description: Compliance check endpoint — IBAN validation + sanctions + SEPA + VoP + risk score (paid via x402)
+  description: 'Bank-level screening and reference checks: IBAN validation, sanctions, SEPA and VoP register information, and risk indicators. Access with a reusable API key or x402. These results are not account-hol'
   name: IBANforge Compliance API
   phrasing_intents:
   - id: complianceCheck
@@ -107,7 +108,8 @@ apis:
   slug: ibanforge-compliance-api
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
-  description: Prepaid credit bundles — pay once in USDC (x402), get an API key with N credits; batch validation debits 1 credit per IBAN
+  conformant_ops: 1
+  description: Prepaid credit bundles for reusable API keys, with card checkout and USDC (x402) purchase options. Keep the same key for top-ups; batch validation debits one credit per IBAN. See each operation for it
   name: IBANforge Credits API
   phrasing_intents:
   - id: getCreditBalance
@@ -123,6 +125,7 @@ apis:
   slug: ibanforge-credits-api
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
+  conformant_ops: 6
   description: Free endpoints — no payment required
   name: IBANforge Free API
   phrasing_intents:
@@ -154,7 +157,7 @@ apis:
   slug: ibanforge-free-api
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
-  description: IBAN validation endpoints (paid via x402)
+  description: IBAN validation and bank references. A limited keyless trial is available on POST /v1/iban/validate only; reusable API keys or x402 provide the access documented for each operation. Validation does no
   name: IBANforge IBAN API
   phrasing_intents:
   - id: validateIBAN
@@ -177,7 +180,7 @@ apis:
   slug: ibanforge-mcp-api
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
-  description: Swiss BC-Nummer / IID clearing lookup (paid via x402)
+  description: Swiss BC-Nummer / IID clearing reference lookup, including QR-IID allocation and institution-level payment-service participation. Access with a reusable API key or x402; no account or account-holder v
   name: IBANforge Swiss Clearing API
   phrasing_intents:
   - id: lookupChClearing
@@ -501,12 +504,37 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/cammac-creator/ibanforge/blob/ae22f27867ae94f251a5531f50a86c969e987500/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ibanforge/terms/ibanforge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ibanforge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ibanforge/privacy/ibanforge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ibanforge-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/ibanforge/deprecation/ibanforge-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/ibanforge-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ibanforge/eligibility/ibanforge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ibanforge-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ibanforge/data-license/ibanforge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ibanforge-data-license.yml
 created: '2026-05-28'
 description: Pre-payout IBAN screening for developers and AI agents — validation, issuing-bank identification against national bank registers, Swiss clearing including QR-IID, bank-level sanctions, SEPA and VoP reachability, and risk scoring across 89 IBAN countries.
 finops:
 - has_sources: true
   method: derived
-  name: Ibanforge Finops
+  name: IBANforge Finops
   primary_unit: credit
   service_category: ''
   slug: ibanforge-finops
@@ -557,24 +585,24 @@ modified: '2026-09-25'
 name: IBANforge
 nav: Providers
 network: true
-overview: 'IBANforge publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, BIC API, Compliance API, and 6 more. Tagged areas include Finance, Banking, Compliance, MCP, and A2A.
+overview: 'IBANforge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Keys API, BIC API, Compliance API, and 6 more. Tagged areas include Finance, Banking, Compliance, MCP, and A2A.
 
 
   The IBANforge catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  IBANforge''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, support, and 51 more developer resources.'
+  IBANforge''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, support, and 56 more developer resources.'
 plans:
-- name: Ibanforge Plans Pricing
+- name: IBANforge Plans Pricing
   plan_count: 6
   slug: ibanforge-plans-pricing
-- name: Ibanforge Price Estimates
+- name: IBANforge Price Estimates
   plan_count: 0
   slug: ibanforge-price-estimates
 random_paper: 5
 rate_limits:
 - limit_count: 6
-  name: Ibanforge Rate Limits
+  name: IBANforge Rate Limits
   slug: ibanforge-rate-limits
 rules:
 - authorship: provider
@@ -614,24 +642,41 @@ rules:
     warn: 1
   slug: ibanforge-rules
 score:
-  band: strong
-  composite: 65.1
+  band: exemplar
+  composite: 76.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.64
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 70.7
-    developer_ergonomics: 53.0
+    contract_quality: 80.5
+    developer_ergonomics: 68.5
     discoverability: 91.7
-    operational_transparency: 72.4
-  previous_composite: 73.6
+    operational_transparency: 88.1
+  previous_composite: 76.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -651,25 +696,25 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ibanforge/ibanforge-2026-06-20T183111.png
 security:
 - kind: authentication
-  name: Ibanforge Authentication
+  name: IBANforge Authentication
   slug: ibanforge-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Ibanforge Domain Security
+  name: IBANforge Domain Security
   slug: ibanforge-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ibanforge Vulnerability Disclosure
+  name: IBANforge Vulnerability Disclosure
   slug: ibanforge-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

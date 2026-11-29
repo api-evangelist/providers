@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 20
 common:
@@ -98,6 +102,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/outfront-media
+- group: commercial
+  href: https://artifacts.apis.io/outfront-media/terms/outfront-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outfront-media-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outfront-media/privacy/outfront-media-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outfront-media-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/outfront-media/ai-preferences/outfront-media-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/outfront-media-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/outfront-media/data-license/outfront-media-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/outfront-media-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: OUTFRONT ships software only as end-user product — the MyOutfront billing portal and the SmartSCOUT planning platform, both sold and provisioned through a sales conversation — and the one host that looks like an API, api.outfront.com, serves the unmodified "Create Next App" Vercel starter template rather than an API; the 677-URL sitemap contains no developer, docs, reference, status or pricing page, and developer.outfront.com, docs.outfront.com and apis.outfront.com do not resolve.
@@ -147,21 +171,32 @@ network: true
 overview: 'OUTFRONT Media is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Out-of-Home Advertising, Digital Out Of Home, Billboards, Transit Advertising, and Programmatic Advertising.
 
 
-  OUTFRONT Media''s developer surface includes engineering blog and 12 more developer resources.'
+  OUTFRONT Media''s developer surface includes engineering blog and 16 more developer resources.'
 plans:
-- name: Outfront Media Plans Pricing
+- name: OUTFRONT Media Plans Pricing
   plan_count: 0
   slug: outfront-media-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Outfront Media Rate Limits
+  name: OUTFRONT Media Rate Limits
   slug: outfront-media-rate-limits
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.51
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -169,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 9.6
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +228,7 @@ score:
 screenshot: https://apis.io/screenshots/outfront-media/outfront-media-2026-06-20T191230.png
 security:
 - kind: domain-security
-  name: Outfront Media Domain Security
+  name: OUTFRONT Media Domain Security
   slug: outfront-media-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: outfront-media

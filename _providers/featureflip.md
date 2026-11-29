@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Documentation for the @featureflip/mcp server, a local stdio process run via npx that calls the Management API on your behalf using a bearer token.
   name: MCP Server (local)
   slug: mcp-server-local
-- baseURL: https://api.featureflip.io
-  baseurl_source: declared
+- baseURL: https://eval.featureflip.io
+  baseurl_source: contract
   description: Client SDK endpoints for browser-side feature flag evaluation. All endpoints require a valid Client SDK key passed via the Authorization header. Unlike server SDK endpoints, these evaluate flags serve
   name: Featureflip Client SDK API
   slug: featureflip-client-sdk-api
@@ -83,8 +87,8 @@ apis:
   description: SDK keys within a resolved organization + project + environment — one level deeper than EnvironmentsController. Every action resolves `{project}` (key-or-guid, scoped to the resolved org, with the ser
   name: Featureflip SDK Keys API
   slug: featureflip-sdk-keys-api
-- baseURL: https://api.featureflip.io
-  baseurl_source: declared
+- baseURL: https://eval.featureflip.io
+  baseurl_source: contract
   description: SDK endpoints for feature flag evaluation and configuration retrieval. All endpoints require a valid SDK key passed via the Authorization header.
   name: Featureflip Server SDK API
   slug: featureflip-server-sdk-api
@@ -234,6 +238,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://featureflip.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/featureflip/terms/featureflip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/featureflip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/featureflip/privacy/featureflip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/featureflip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/featureflip/eligibility/featureflip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/featureflip-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/featureflip/data-license/featureflip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/featureflip-data-license.yml
 created: '2026-09-12'
 description: Feature flag platform with automated dead-flag cleanup (via a GitHub Action), flat pricing, and API-first, agent-native surfaces. Exposes a Management REST API and a high-performance Evaluation API, both with public OpenAPI contracts, plus official SDKs for 13 languages, OpenFeature providers, a Terraform provider, and a local MCP server.
 finops:
@@ -253,13 +277,13 @@ modified: '2026-09-13'
 name: Featureflip
 nav: Providers
 network: true
-overview: 'Featureflip publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client SDK API, Environments API, Feature Flags API, and 8 more. Tagged areas include Feature Flags, Feature Management, feature flag cleanup, Progressive Delivery, and Experimentation.
+overview: 'Featureflip publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Client SDK API, Environments API, Feature Flags API, and 8 more. Tagged areas include Feature Flags, Feature Management, feature flag cleanup, Progressive Delivery, and Experimentation.
 
 
   The Featureflip catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Featureflip''s developer surface includes authentication, changelog, documentation, getting-started guide, pricing, engineering blog, support, and 22 more developer resources.'
+  Featureflip''s developer surface includes authentication, changelog, documentation, getting-started guide, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
 - name: Featureflip Plans Pricing
   plan_count: 8
@@ -267,7 +291,7 @@ plans:
 - name: Featureflip Price Estimates
   plan_count: 0
   slug: featureflip-price-estimates
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Featureflip Rate Limits
@@ -287,23 +311,46 @@ rules:
   slug: featureflip-spectral
 score:
   band: developing
-  composite: 52.3
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.97
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 51.3
     catalog_earned_first_party: 12.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 49.2
+    contract_quality: 55.8
     developer_ergonomics: 66.1
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 51.8
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.0
   provenance:
     conformance: first-party
     contracts:
@@ -318,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

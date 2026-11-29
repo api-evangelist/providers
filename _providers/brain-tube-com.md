@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Personal knowledge corpus API covering search, corpus stats, bookmarks, ingest, and Brains over plain HTTP for use by web apps, mobile clients, and chat widgets.
@@ -53,7 +57,7 @@ apis:
   description: Personal knowledge corpus API covering search, corpus stats, bookmarks, ingest, and Brains over plain HTTP for use by web apps, mobile clients, and chat widgets. This is a subset of the full BrainTube
   name: BrainTube REST API API
   slug: braintube-rest-api-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/brain-tube-com/rules/brain-tube-com-rules.yml
@@ -171,8 +175,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://brain-tube.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/brain-tube-com/terms/brain-tube-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brain-tube-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brain-tube-com/privacy/brain-tube-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brain-tube-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brain-tube-com/eligibility/brain-tube-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brain-tube-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brain-tube-com/ai-preferences/brain-tube-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brain-tube-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brain-tube-com/data-license/brain-tube-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brain-tube-com-data-license.yml
 created: '2026-11-02'
 description: BrainTube is a platform that saves videos, podcasts, articles, PDFs and other content in a personal library, transcribes and indexes it, and lets users query the saved material via AI assistants like Claude, ChatGPT, or Cursor. Users can add content via a Chrome extension, iPhone app, or direct links, and then ask AI to retrieve specific moments or summaries. The service offers free and paid plans, includes MCP (Machine‑Content‑Protocol) integration for AI tools, and emphasizes data ownership, allowing full export of the library. BrainTube is operated by VR EXPRESS OOD, a Bulgarian company.
+finops:
+- has_sources: true
+  method: derived
+  name: BrainTube Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: brain-tube-com-finops
+  template: false
 image: https://brain-tube.com/og-image.png
 json_schemas:
 - name: Bookmark
@@ -207,18 +244,18 @@ modified: '2026-11-02'
 name: BrainTube
 nav: Providers
 network: true
-overview: 'BrainTube publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API API, and 1 more. Tagged areas include AI Integration and MCP.
+overview: 'BrainTube publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including REST API API, and 1 more. Tagged areas include AI Integration and MCP.
 
 
   The BrainTube catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BrainTube''s developer surface includes getting-started guide, changelog, authentication, support, engineering blog, pricing, and 19 more developer resources.'
+  BrainTube''s developer surface includes getting-started guide, changelog, authentication, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Brain Tube Com Plans Pricing
+- name: BrainTube Plans Pricing
   plan_count: 4
   slug: brain-tube-com-plans-pricing
-random_paper: 21
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -234,21 +271,46 @@ rules:
   slug: brain-tube-com-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.07
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 32.6
-    discoverability: 56.7
-    operational_transparency: 7.9
+    contract_quality: 64.1
+    developer_ergonomics: 46.9
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -258,20 +320,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Brain Tube Com Authentication
+  name: BrainTube Authentication
   slug: brain-tube-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Brain Tube Com Domain Security
+  name: BrainTube Domain Security
   slug: brain-tube-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brain-tube-com

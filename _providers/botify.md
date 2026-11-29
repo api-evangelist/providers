@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,11 +39,12 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 43.7
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: Hosted Model Context Protocol server at mcp.botify.com, advertised via RFC 9728 protected-resource metadata as "Botify Agents MCP" with the single scope mcp_read_write. Authorization is delegated to a
   name: Botify Agents MCP
@@ -80,7 +84,7 @@ apis:
   description: The User API from Botify — 1 operation(s) for user.
   name: Botify User API
   slug: botify-user-api
-- baseURL: https://api.botify.com/v1
+- baseURL: https://mcp.botify.com/
   baseurl_source: declared
   description: The Data Source API from Botify — 1 operation(s) for data source.
   name: Botify Data Source API
@@ -253,6 +257,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/botify-audit-sitemaps-and-orphans.md
+- group: commercial
+  href: https://artifacts.apis.io/botify/terms/botify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/botify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/botify/privacy/botify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/botify-privacy-policy.yml
 created: '2026-08-08'
 description: Botify is an enterprise organic-search and AI-search visibility platform that crawls a brand's website, ingests its server logs, and joins that with Google Search Console, analytics and third-party data to produce thousands of SEO metrics across its SiteCrawler, LogAnalyzer, RealKeywords, ActionBoard, AlertPanel, SpeedWorkers, PageWorkers and EngagementAnalytics products. All of that data is reachable programmatically through the Botify REST API at api.botify.com/v1, which is documented with Swagger/OpenAPI and driven by BQL (Botify Query Language), a JSON DSL used both for interactive queries (up to 2,000 rows per call) and for large export jobs delivered to direct download, AWS S3, AWS Redshift, Google Cloud Storage or Google BigQuery. Botify also operates a hosted, OAuth-protected MCP server ("Botify Agents MCP") at mcp.botify.com so agents can work with Botify data alongside the company's own AI agents.
 finops:
@@ -273,18 +287,18 @@ modified: '2026-08-08'
 name: Botify
 nav: Providers
 network: true
-overview: 'Botify publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, Collections API, Job API, and 6 more. Tagged areas include SEO, Organic search, Web Crawling, Log Analysis, and Search Console.
+overview: 'Botify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analysis API, Collections API, Job API, and 6 more. Tagged areas include SEO, Organic search, Web Crawling, Log Analysis, and Search Console.
 
 
   The Botify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Botify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Botify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Botify Plans Pricing
   plan_count: 0
   slug: botify-plans-pricing
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -305,23 +319,46 @@ scopes:
   summary_line: 1 scope · authorization_code
 score:
   band: developing
-  composite: 50.8
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.59
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 45.3
+    contract_quality: 53.3
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 46.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.6
   provenance:
     conformance: first-party
     contracts:
@@ -336,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -11,37 +11,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Ecoflow Agentic Access
+  name: EcoFlow Agentic Access
   operation_count: 5
   slug: ecoflow-agentic-access
   summary_line: 5 operations · 1 acting
@@ -49,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://api.ecoflow.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Device discovery and binding
   name: EcoFlow Devices API
   slug: ecoflow-devices-api
 - baseURL: https://api.ecoflow.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Obtain MQTT streaming/command certificate
   name: EcoFlow MQTT API
   slug: ecoflow-mqtt-api
@@ -175,14 +182,14 @@ modified: '2026-07-19'
 name: EcoFlow
 nav: Providers
 network: true
-overview: 'EcoFlow publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Devices API, MQTT API, and Quota API. Tagged areas include Company, Technology, Energy, Energy Storage, and Portable Power.
+overview: 'EcoFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Devices API, MQTT API, and Quota API. Tagged areas include Company, Technology, Energy, Energy Storage, and Portable Power.
 
 
   The EcoFlow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   EcoFlow''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -198,9 +205,26 @@ rules:
   slug: ecoflow-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.54
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -210,11 +234,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.3
+    contract_quality: 60.6
     developer_ergonomics: 16.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 27.2
+  previous_composite: 26.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -230,9 +254,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -240,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/ecoflow/ecoflow-2026-07-25T212755.png
 security:
 - kind: authentication
-  name: Ecoflow Authentication
+  name: EcoFlow Authentication
   slug: ecoflow-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Ecoflow Domain Security
+  name: EcoFlow Domain Security
   slug: ecoflow-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 3

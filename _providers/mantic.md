@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 159
+- acting_count: 161
   human_in_the_loop: 4
   name: Mantic Agentic Access
-  operation_count: 326
+  operation_count: 336
   slug: mantic-agentic-access
-  summary_line: 326 operations · 159 acting · 4 human-in-the-loop
+  summary_line: 336 operations · 161 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.mantic.com
@@ -245,7 +249,7 @@ apis:
   description: The .well Known API from Mantic — 1 operation(s) for .well known.
   name: Mantic .well Known API
   slug: mantic-well-known-api
-artifact_total: 56
+artifact_total: 116
 common:
 - group: agent
   href: https://artifacts.apis.io/mantic/agentic-access/mantic-agentic-access.yml
@@ -341,6 +345,31 @@ common:
   title: ''
   type: Support
   url: mailto:contact@mantic.com
+- group: commercial
+  href: https://artifacts.apis.io/mantic/terms/mantic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mantic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mantic/privacy/mantic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mantic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mantic/eligibility/mantic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mantic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mantic/ai-preferences/mantic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mantic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mantic/data-license/mantic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mantic-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -356,24 +385,204 @@ created: '2026-10-29'
 description: Mantic provides a platform for secure, scalable, and real‑time data integration across enterprise systems. It offers APIs that enable developers to connect, transform, and orchestrate data flows with robust authentication, rate‑limiting, and monitoring features. Backed by Radical Ventures, Mantic focuses on delivering high‑performance solutions for fintech, healthtech, and IoT applications, emphasizing security, compliance, and developer experience. The company’s services include data pipelines, event streaming, and API management tools designed for modern cloud environments.
 image: https://mantic.com/assets/share.png?v=a15ef774c0
 json_schemas:
+- name: AddScenarioRequest
+  property_count: 5
+  slug: mantic-add-scenario-request
+- name: AppendMessagesRequest
+  property_count: 1
+  slug: mantic-append-messages-request
+- name: AttachDocumentRequest
+  property_count: 1
+  slug: mantic-attach-document-request
+- name: AttachedDocumentView
+  property_count: 17
+  slug: mantic-attached-document-view
+- name: AttachedDocumentsResponse
+  property_count: 1
+  slug: mantic-attached-documents-response
+- name: CalendarFilterOptions
+  property_count: 5
+  slug: mantic-calendar-filter-options
+- name: CatalogQuestionDetail
+  property_count: 4
+  slug: mantic-catalog-question-detail
+- name: CatalogQuestionPage
+  property_count: 2
+  slug: mantic-catalog-question-page
 - name: CategoricalQuestionResponse
   property_count: 39
   slug: mantic-categorical-question-response
+- name: ConditionPreviewRequest
+  property_count: 2
+  slug: mantic-condition-preview-request
+- name: ConditionPreviewResponse
+  property_count: 11
+  slug: mantic-condition-preview-response
 - name: ConditionView
   property_count: 44
   slug: mantic-condition-view
+- name: ConversationDetail
+  property_count: 9
+  slug: mantic-conversation-detail
+- name: ConversationListResponse
+  property_count: 2
+  slug: mantic-conversation-list-response
+- name: ConversationMessagesResponse
+  property_count: 3
+  slug: mantic-conversation-messages-response
+- name: ConversationPatchRequest
+  property_count: 3
+  slug: mantic-conversation-patch-request
+- name: CreateConversationRequest
+  property_count: 2
+  slug: mantic-create-conversation-request
+- name: CreateGroupSummaryRequest
+  property_count: 3
+  slug: mantic-create-group-summary-request
+- name: DateQuestionDraftWithOutputParameters
+  property_count: 9
+  slug: mantic-date-question-draft-with-output-parameters
 - name: DateQuestionResponse
   property_count: 43
   slug: mantic-date-question-response
+- name: DocumentLibrarySearchRequest
+  property_count: 2
+  slug: mantic-document-library-search-request
+- name: DocumentListResponse
+  property_count: 3
+  slug: mantic-document-list-response
+- name: DocumentPrecheckResponse
+  property_count: 4
+  slug: mantic-document-precheck-response
+- name: DocumentQuotaResponse
+  property_count: 4
+  slug: mantic-document-quota-response
+- name: DocumentSummary
+  property_count: 21
+  slug: mantic-document-summary
+- name: DocumentTextResponse
+  property_count: 3
+  slug: mantic-document-text-response
+- name: DraftPatch
+  property_count: 13
+  slug: mantic-draft-patch
+- name: FlagBootstrapResponse
+  property_count: 2
+  slug: mantic-flag-bootstrap-response
+- name: GetAvailableSeriesResponse
+  property_count: 2
+  slug: mantic-get-available-series-response
+- name: GetCalendarPathsResponse
+  property_count: 1
+  slug: mantic-get-calendar-paths-response
+- name: GetCalendarResponse
+  property_count: 4
+  slug: mantic-get-calendar-response
+- name: GetComputeCalendarResponse
+  property_count: 2
+  slug: mantic-get-compute-calendar-response
+- name: GetFeedResponseForecastItem
+  property_count: 11
+  slug: mantic-get-feed-response-forecast-item
+- name: GetRaceResponse
+  property_count: 17
+  slug: mantic-get-race-response
+- name: GroupSummaryResponse
+  property_count: 14
+  slug: mantic-group-summary-response
+- name: ListedQuestionDraftView
+  property_count: 25
+  slug: mantic-listed-question-draft-view
+- name: MembershipResponse
+  property_count: 4
+  slug: mantic-membership-response
+- name: NotificationResponse
+  property_count: 7
+  slug: mantic-notification-response
+- name: NumericalQuestionDraft
+  property_count: 11
+  slug: mantic-numerical-question-draft
+- name: NumericalQuestionDraftWithOutputParameters
+  property_count: 14
+  slug: mantic-numerical-question-draft-with-output-parameters
 - name: NumericalQuestionResponse
   property_count: 47
   slug: mantic-numerical-question-response
+- name: QuestionDraftView
+  property_count: 24
+  slug: mantic-question-draft-view
 - name: QuestionResponseBase
   property_count: 38
   slug: mantic-question-response-base
+- name: QuestionSetQuestions
+  property_count: 2
+  slug: mantic-question-set-questions
+- name: QuestionSet
+  property_count: 8
+  slug: mantic-question-set
+- name: RedeemServiceAccountDemoSessionRequest
+  property_count: 1
+  slug: mantic-redeem-service-account-demo-session-request
+- name: ScenarioSuggestionsResponse
+  property_count: 4
+  slug: mantic-scenario-suggestions-response
+- name: GetReleaseForecastsResponse
+  property_count: 2
+  slug: mantic-service-api-routes-core-economics-releases-get-release-forecasts-response-1
+- name: GetReleaseForecastsResponse
+  property_count: 2
+  slug: mantic-service-api-routes-core-economics-releases-get-release-forecasts-response-2
+- name: IndicatorWithNextRelease
+  property_count: 6
+  slug: mantic-service-api-routes-core-economics-types-indicators-indicator-with-next-release-1
+- name: IndicatorWithNextRelease
+  property_count: 6
+  slug: mantic-service-api-routes-core-economics-types-indicators-indicator-with-next-release-2
+- name: ReleaseWithIndicator
+  property_count: 5
+  slug: mantic-service-api-routes-core-economics-types-releases-release-with-indicator-1
+- name: ReleaseWithIndicator
+  property_count: 5
+  slug: mantic-service-api-routes-core-economics-types-releases-release-with-indicator-2
+- name: GetForecastsResponse
+  property_count: 2
+  slug: mantic-service-api-routes-core-forecasts-get-forecasts-response-1
+- name: GetForecastsResponse
+  property_count: 2
+  slug: mantic-service-api-routes-core-forecasts-get-forecasts-response-2
+- name: CategoricalDetailedForecastWithQuestion
+  property_count: 8
+  slug: mantic-service-api-routes-core-types-forecasts-categorical-detailed-forecast-with-question-2
+- name: DateDetailedForecastWithQuestion
+  property_count: 11
+  slug: mantic-service-api-routes-core-types-forecasts-date-detailed-forecast-with-question-2
+- name: EventDetailedForecastWithQuestion
+  property_count: 10
+  slug: mantic-service-api-routes-core-types-forecasts-event-detailed-forecast-with-question-2
+- name: NumericalDetailedForecastWithQuestion
+  property_count: 11
+  slug: mantic-service-api-routes-core-types-forecasts-numerical-detailed-forecast-with-question-2
+- name: CreateQuestionSetRequest
+  property_count: 7
+  slug: mantic-service-api-routes-core-types-question-sets-create-question-set-request
+- name: CreateQuestionSetResponse
+  property_count: 2
+  slug: mantic-service-api-routes-core-types-question-sets-create-question-set-response
 - name: Question
   property_count: 10
   slug: mantic-service-api-routes-core-types-questions-question-1
+- name: SubscribeResponse
+  property_count: 3
+  slug: mantic-subscribe-response
+- name: UnsubscribeResponse
+  property_count: 2
+  slug: mantic-unsubscribe-response
+- name: UpdateGroupSummaryRequest
+  property_count: 3
+  slug: mantic-update-group-summary-request
+- name: UserResponse
+  property_count: 14
+  slug: mantic-user-response
 jsonld:
 - class_count: 120
   name: Mantic Context
@@ -384,13 +593,13 @@ modified: '2026-10-29'
 name: Mantic
 nav: Providers
 network: true
-overview: 'Mantic publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assistant API, Auth API, Calendar API, and 36 more. Tagged areas include Data Integration, API Management, Fintech, Health Tech, and IoT.
+overview: 'Mantic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Assistant API, Auth API, Calendar API, and 36 more. Tagged areas include Data Integration, API Management, Fintech, Health Tech, and IoT.
 
 
   The Mantic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mantic''s developer surface includes signup flow, authentication, engineering blog, support, and 16 more developer resources.'
+  Mantic''s developer surface includes signup flow, authentication, engineering blog, support, and 21 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -411,21 +620,38 @@ scopes:
   slug: mantic-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 36.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.22
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 55.7
-    developer_ergonomics: 19.6
+    contract_quality: 57.5
+    developer_ergonomics: 20.8
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -434,7 +660,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.3
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -450,13 +676,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/mantic/mantic-2026-11-03T135314.png
 security:
 - kind: authentication

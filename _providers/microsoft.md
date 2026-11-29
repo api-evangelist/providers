@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -54,19 +58,9 @@ apis:
   slug: microsoft-accounts-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
-  description: Manage application registrations
-  name: Microsoft Applications API
-  slug: microsoft-applications-api
-- baseURL: https://graph.microsoft.com
-  baseurl_source: declared
   description: Transcribe and translate audio
   name: Microsoft Audio API
   slug: microsoft-audio-api
-- baseURL: https://graph.microsoft.com
-  baseurl_source: declared
-  description: Access and manage Outlook calendar events
-  name: Microsoft Calendar API
-  slug: microsoft-calendar-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage channels within teams
@@ -92,11 +86,6 @@ apis:
   description: Analyze images and extract visual features
   name: Microsoft Computer Vision API
   slug: microsoft-computer-vision-api
-- baseURL: https://graph.microsoft.com
-  baseurl_source: declared
-  description: Manage contacts
-  name: Microsoft Contacts API
-  slug: microsoft-contacts-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Power BI dashboards
@@ -154,11 +143,6 @@ apis:
   slug: microsoft-git-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
-  description: Manage Microsoft Entra groups including Microsoft 365 groups and security groups
-  name: Microsoft Groups API
-  slug: microsoft-groups-api
-- baseURL: https://graph.microsoft.com
-  baseurl_source: declared
   description: Create and manage communication identities
   name: Microsoft Identity API
   slug: microsoft-identity-api
@@ -179,11 +163,6 @@ apis:
   slug: microsoft-imports-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
-  description: Manage files and folders
-  name: Microsoft Items API
-  slug: microsoft-items-api
-- baseURL: https://graph.microsoft.com
-  baseurl_source: declared
   description: Manage leads
   name: Microsoft Leads API
   slug: microsoft-leads-api
@@ -192,11 +171,6 @@ apis:
   description: Manage SharePoint lists
   name: Microsoft Lists API
   slug: microsoft-lists-api
-- baseURL: https://graph.microsoft.com
-  baseurl_source: declared
-  description: Access and manage Outlook mail messages and folders
-  name: Microsoft Mail API
-  slug: microsoft-mail-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage enrolled devices
@@ -342,6 +316,36 @@ apis:
   description: Access member profile information
   name: Microsoft Profile API
   slug: microsoft-profile-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Manage application registrations
+  name: Microsoft Applications API
+  slug: microsoft-applications-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Access and manage Outlook calendar events
+  name: Microsoft Calendar API
+  slug: microsoft-calendar-api
+- baseURL: https://graph.microsoft.com
+  baseurl_source: declared
+  description: Manage contacts
+  name: Microsoft Contacts API
+  slug: microsoft-contacts-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Manage Microsoft Entra groups including Microsoft 365 groups and security groups
+  name: Microsoft Groups API
+  slug: microsoft-groups-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Manage files and folders
+  name: Microsoft Items API
+  slug: microsoft-items-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Access and manage Outlook mail messages and folders
+  name: Microsoft Mail API
+  slug: microsoft-mail-api
 artifact_total: 256
 collections:
 - collection_type: postman
@@ -736,6 +740,20 @@ collections:
   slug: open-microsoft-work-items-api
 common:
 - group: build
+  href: https://artifacts.apis.io/microsoft/cli/microsoft-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-cli.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/graph/versioning-and-support
+- group: design
+  href: https://artifacts.apis.io/microsoft/lifecycle/microsoft-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-lifecycle.yml
+- group: build
   href: https://artifacts.apis.io/microsoft/integrations/microsoft-integration-edges.yml
   title: ''
   type: IntegrationEdges
@@ -979,6 +997,31 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/microsoft-managed-device-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/microsoft/terms/microsoft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft/compliance/microsoft-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft/eligibility/microsoft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft/ai-preferences/microsoft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft/data-license/microsoft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-data-license.yml
 created: '2024'
 description: Collection of Microsoft's primary APIs and developer resources.
 features:
@@ -1080,13 +1123,13 @@ modified: '2026-05-19'
 name: Microsoft
 nav: Providers
 network: true
-overview: 'Microsoft publishes 59 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Applications API, Audio API, and 56 more. Tagged areas include Fortune 100, Microsoft, Software, and Cloud.
+overview: 'Microsoft publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Accounts API, Audio API, Channels API, and 56 more. Tagged areas include Fortune 100, Microsoft, Software, and Cloud.
 
 
   The Microsoft catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Microsoft''s developer surface includes changelog, getting-started guide, documentation, authentication, support, engineering blog, signup flow, and 46 more developer resources.'
+  Microsoft''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: Microsoft Plans Pricing
   plan_count: 0
@@ -1107,7 +1150,7 @@ press:
 - date: ''
   title: Microsoft announces $5.5 billion spend and new ...
   url: https://news.microsoft.com/source/asia/2026/04/01/microsoft-announces-5-5-billion-spend-and-new-microsoft-elevate-programs-to-support-every-tertiary-student-educator-and-nonprofit-to-power-singapores-ai-future/
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Microsoft Rate Limits
@@ -1142,24 +1185,41 @@ scopes:
   slug: microsoft-scopes
   summary_line: 42 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.81
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 68.5
-    developer_ergonomics: 76.8
-    discoverability: 68.8
-    operational_transparency: 47.4
-  previous_composite: 67.0
+    contract_quality: 76.7
+    developer_ergonomics: 83.9
+    discoverability: 73.2
+    operational_transparency: 54.8
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1176,8 +1236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Docrocket Ai Agentic Access
+  name: docrocket-ai Agentic Access
   operation_count: 8
   slug: docrocket-ai-agentic-access
   summary_line: 8 operations · 4 acting
@@ -83,7 +87,7 @@ apis:
   description: The List Templates API from docrocket-ai — 1 operation(s) for list templates.
   name: docrocket-ai List Templates API
   slug: docrocket-ai-list-templates-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: agent
   href: https://artifacts.apis.io/docrocket-ai/agentic-access/docrocket-ai-agentic-access.yml
@@ -198,13 +202,21 @@ common:
   url: https://docrocket.ai/
 created: '2026-11-05'
 description: DocRocket provides a document generation layer that multi-tenant SaaS products embed to create customer‑branded PDFs and shareable URLs. It automatically extracts a brand’s logo, colors, and typography from a customer’s website URL and applies the brand to templates such as proposals, reports, contracts, and QBRs. The service isolates each customer’s brand assets behind a brand_id, allowing SaaS platforms to generate branded documents at scale without manual design work.
+finops:
+- has_sources: true
+  method: derived
+  name: docrocket-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: docrocket-ai-finops
+  template: false
 image: https://docrocket.ai/og-image.png
 layout: provider
 modified: '2026-11-05'
 name: docrocket-ai
 nav: Providers
 network: true
-overview: 'docrocket-ai publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand From Url API, Generate Document API, Get Document API, and 4 more. Tagged areas include Document Generation, Multi-tenant SaaS, Brand Extraction, PDF Generation, and AI Agents.
+overview: 'docrocket-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Brand From Url API, Generate Document API, Get Document API, and 4 more. Tagged areas include Document Generation, Multi-tenant SaaS, Brand Extraction, PDF Generation, and AI Agents.
 
 
   The docrocket-ai catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -212,10 +224,10 @@ overview: 'docrocket-ai publishes 7 API contracts indexed on the [APIs.io](https
 
   docrocket-ai''s developer surface includes changelog, support, pricing, engineering blog, documentation, API reference, authentication, and 17 more developer resources.'
 plans:
-- name: Docrocket Ai Plans Pricing
+- name: docrocket-ai Plans Pricing
   plan_count: 4
   slug: docrocket-ai-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -230,27 +242,46 @@ rules:
     warn: 1
   slug: docrocket-ai-rules
 scopes:
-- name: Docrocket Ai Scopes
+- name: docrocket-ai Scopes
   scope_count: 5
   slug: docrocket-ai-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.6
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.95
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 54.8
+    artifact_dirs: 28
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 50.7
+    contract_quality: 56.9
     developer_ergonomics: 37.5
-    discoverability: 66.1
-    operational_transparency: 15.8
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -272,20 +303,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Docrocket Ai Authentication
+  name: docrocket-ai Authentication
   slug: docrocket-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Docrocket Ai Domain Security
+  name: docrocket-ai Domain Security
   slug: docrocket-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

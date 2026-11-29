@@ -1,0 +1,195 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 21.5
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/namestl-com/plans/namestl-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/namestl-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/namestl-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/namestl-com/llms/namestl-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/namestl-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/namestl-com/well-known/namestl-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/namestl-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/namestl-com/hosts/namestl-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/namestl-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/namestl-com/vendors/namestl-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/namestl-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.namestl.com/login
+- group: auth
+  href: https://artifacts.apis.io/namestl-com/security/namestl-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/namestl-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.namestl.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.namestl.com/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.namestl.com/blog
+- group: company
+  title: ''
+  type: About
+  url: https://www.namestl.com/about
+coverage:
+  checked: '2026-11-19'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec was found on the API host or documentation pages.
+  evidence:
+  - status: 0
+    url: https://api.namestl.com/openapi.json
+  - status: 0
+    url: https://api.namestl.com/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: NameSTL provides an online 3D name generator that lets users create printable STL files from any text. The service offers multiple fonts, real‑time preview, and affordable pricing, targeting hobbyists, makers, and small businesses looking to produce personalized name plaques, wedding place cards, cake toppers, and other custom 3D printed gifts. It emphasizes ease of use with no software installation required, operating entirely in the browser.
+image: https://www.namestl.com/share.png
+layout: provider
+modified: '2026-11-19'
+name: NameSTL
+nav: Providers
+network: true
+overview: 'NameSTL is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include 3D Printing, Custom Gifts, Online Generator, STL Files, and Maker Community.
+
+
+  NameSTL''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+plans:
+- name: NameSTL Plans Pricing
+  plan_count: 3
+  slug: namestl-com-plans-pricing
+random_paper: 2
+score:
+  band: emerging
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 16.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.86
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 44.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 8.8
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.9
+  provenance:
+    mcp: unknown
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: NameSTL Domain Security
+  slug: namestl-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: namestl-com
+tags:
+- 3D Printing
+- Custom Gifts
+- Online Generator
+- STL Files
+- Maker Community
+website: https://www.namestl.com/
+---

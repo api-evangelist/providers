@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.1
-  scored_at: '2026-11-06'
+  score: 67.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 78
-  human_in_the_loop: 5
-  name: Autocontent Api Agentic Access
+- acting_count: 77
+  human_in_the_loop: 4
+  name: AutoContent API Agentic Access
   operation_count: 165
   slug: autocontent-api-agentic-access
-  summary_line: 165 operations · 78 acting · 5 human-in-the-loop
+  summary_line: 165 operations · 77 acting · 4 human-in-the-loop
 api_count: 3
 apis:
 - description: Generate AI-powered podcast episodes from URLs, PDFs, YouTube videos, plain text, or social media feeds. Produces MP3 audio with metadata using NotebookLM-style AI with support for standard voices and
@@ -69,6 +73,7 @@ apis:
   slug: autocontent-api-content-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dedicated Account API from AutoContent API — 4 operation(s) for dedicated account.
   name: AutoContent API Dedicated Account API
   slug: autocontent-api-dedicated-account-api
@@ -149,6 +154,7 @@ apis:
   slug: autocontent-api-documents-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Social media feed management operations
   name: AutoContent API Feeds API
   slug: autocontent-api-feeds-api
@@ -179,6 +185,7 @@ apis:
   slug: autocontent-api-projects-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Public API from AutoContent API — 4 operation(s) for public.
   name: AutoContent API Public API
   slug: autocontent-api-public-api
@@ -405,6 +412,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/autocontent-api/terms/autocontent-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autocontent-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autocontent-api/privacy/autocontent-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autocontent-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autocontent-api/eligibility/autocontent-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autocontent-api-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/autocontent-api/data-license/autocontent-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/autocontent-api-data-license.yml
 created: '2025-05-02'
 description: AutoContent API is an AI-powered content generation platform that enables developers and content teams to programmatically produce podcasts, explainer videos, video shorts, deep research reports, infographics, and quizzes from diverse input sources including URLs, PDFs, YouTube videos, plain text, and social data feeds. Built on NotebookLM-style AI technology, it provides REST API endpoints with a credit-based pricing model and integrations with Make.com, Zapier, and WordPress.
 features:
@@ -427,7 +454,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Autocontent Api Finops
+  name: AutoContent API Finops
   primary_unit: license
   service_category: ''
   slug: autocontent-api-finops
@@ -449,24 +476,24 @@ modified: '2026-09-04'
 name: AutoContent API
 nav: Providers
 network: true
-overview: 'AutoContent API publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content API, Dedicated Account API, Podcast API, and 31 more. Tagged areas include Artificial Intelligence, Audio, Content Generation, Podcasts, and Video.
+overview: 'AutoContent API publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Content API, Dedicated Account API, Podcast API, and 31 more. Tagged areas include Artificial Intelligence, Audio, Content Generation, Podcasts, and Video.
 
 
   The AutoContent API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AutoContent API''s developer surface includes authentication, engineering blog, documentation, signup flow, pricing, API reference, getting-started guide, and 28 more developer resources.'
+  AutoContent API''s developer surface includes authentication, engineering blog, documentation, signup flow, pricing, API reference, getting-started guide, and 32 more developer resources.'
 plans:
-- name: Autocontent Api Plans Pricing
+- name: AutoContent API Plans Pricing
   plan_count: 4
   slug: autocontent-api-plans-pricing
-- name: Autocontent Api Price Estimates
+- name: AutoContent API Price Estimates
   plan_count: 0
   slug: autocontent-api-price-estimates
 random_paper: 3
 rate_limits:
 - limit_count: 9
-  name: Autocontent Api Rate Limits
+  name: AutoContent API Rate Limits
   slug: autocontent-api-rate-limits
 rules:
 - authorship: generated
@@ -482,29 +509,46 @@ rules:
     warn: 8
   slug: autocontent-api-rules
 scopes:
-- name: Autocontent Api Scopes
+- name: AutoContent API Scopes
   scope_count: 8
   slug: autocontent-api-scopes
   summary_line: 8 scopes
 score:
   band: strong
-  composite: 63.4
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.6
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 59.6
+    contract_quality: 60.8
     developer_ergonomics: 61.3
     discoverability: 80.0
-    operational_transparency: 47.4
-  previous_composite: 62.2
+    operational_transparency: 42.9
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -520,9 +564,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -530,11 +574,11 @@ score:
 screenshot: https://apis.io/screenshots/autocontent-api/autocontent-api-2026-06-20T172653.png
 security:
 - kind: authentication
-  name: Autocontent Api Authentication
+  name: AutoContent API Authentication
   slug: autocontent-api-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Autocontent Api Domain Security
+  name: AutoContent API Domain Security
   slug: autocontent-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

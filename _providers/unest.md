@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,31 @@ common:
   title: ''
   type: SignUp
   url: https://web.unest.co
+- group: commercial
+  href: https://artifacts.apis.io/unest/terms/unest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unest/privacy/unest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unest/eligibility/unest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unest/ai-preferences/unest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unest/data-license/unest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unest-data-license.yml
 created: '2026-07-17'
 description: UNest is a Los Angeles-based fintech app that helps parents and families save and invest for their children's futures through UTMA/UGMA custodial investment accounts, with brand rewards contributions, gifting, financial literacy content, and term life insurance offered through Ladder. UNest Advisers, LLC is an SEC-registered investment adviser, with brokerage through UNest Securities, LLC (FINRA/SIPC) and clearing through Apex Clearing. The company is a consumer mobile-app business and publishes no public developer API, though its site ships a real llms.txt. Surfaced as a 500 Global portfolio company in the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/unest.png
@@ -98,13 +127,24 @@ network: true
 overview: 'UNest is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Investing, Custodial Accounts, and Savings.
 
 
-  UNest''s developer surface includes pricing, engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 7
+  UNest''s developer surface includes pricing, engineering blog, support, signup flow, and 11 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 12.9
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 15.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.89
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,7 +152,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -125,7 +165,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.9
+  previous_composite: 13.9
   provenance:
     mcp: first-party
   regulatory:
@@ -133,9 +173,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -144,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/unest/unest-2026-09-02T164850.png
 security:
 - kind: domain-security
-  name: Unest Domain Security
+  name: UNest Domain Security
   slug: unest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: unest

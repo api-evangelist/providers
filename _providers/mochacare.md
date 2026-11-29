@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.mochacare.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/mochacare/terms/mochacare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mochacare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mochacare/privacy/mochacare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mochacare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mochacare/eligibility/mochacare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mochacare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mochacare/ai-preferences/mochacare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mochacare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mochacare/data-license/mochacare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mochacare-data-license.yml
 created: '2026-07-17'
 description: 'MochaCare is an AI-powered operations platform for home care agencies and care facilities, combining human virtual assistants with AI agents to run hiring, scheduling, and client-intake operations end-to-end. The company offers two products: Mocha Managed, a 24/7 managed service where its team handles hiring and scheduling, and Mocha Tools, an AI software platform featuring an applicant tracking system, automated shift scheduling, shift-coverage management, document collection, and growth analytics. MochaCare builds custom integrations with existing care-agency systems (WellSky, AxisCare, AlayaCare), plus hiring and communication tools (Indeed, RingCentral), but does not publish a public developer API, developer portal, or API documentation. A Y Combinator portfolio company founded by Nick Walker and Pranav Uppiliappan.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mochacare.png
@@ -70,12 +99,23 @@ name: Mochacare
 nav: Providers
 network: true
 overview: Mochacare is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Home Care, Healthcare, Care Agencies, and Staffing.
-random_paper: 19
+random_paper: 21
 score:
   band: minimal
-  composite: 8.9
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.33
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -83,21 +123,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.9
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

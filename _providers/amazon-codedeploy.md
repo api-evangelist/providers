@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
-  name: Amazon Codedeploy Agentic Access
+  name: Amazon CodeDeploy Agentic Access
   operation_count: 54
   slug: amazon-codedeploy-agentic-access
   summary_line: 54 operations · 33 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://codedeploy.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -63,7 +68,11 @@ apis:
   description: The AWS CodeDeploy API from Amazon CodeDeploy — 47 operation(s) for aws codedeploy.
   name: Amazon CodeDeploy AWS CodeDeploy API
   slug: amazon-codedeploy-aws-codedeploy-api
-artifact_total: 1074
+artifact_total: 1077
+asyncapis:
+- description: ''
+  name: Amazon Codedeploy Webhooks
+  slug: amazon-codedeploy-webhooks
 collections:
 - collection_type: postman
   name: AWS CodeDeploy Applications API
@@ -360,6 +369,95 @@ collections:
   name: 'AWS CodeDeploy Applications #X Amz Target=CodeDeploy 20141006.UpdateDeploymentGroup API'
   slug: open-amazon-codedeploy-x-amz-target-codedeploy-20141006-updatedeploymentgroup-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-codedeploy/asyncapi/amazon-codedeploy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/amazon-codedeploy-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codedeploy/changelog/amazon-codedeploy-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-codedeploy-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codedeploy/finops/amazon-codedeploy-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-codedeploy-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codedeploy/rate-limits/amazon-codedeploy-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-codedeploy-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codedeploy/rules/amazon-codedeploy-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codedeploy-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codedeploy/rules/amazon-codedeploy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codedeploy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codedeploy/rules/amazon-codedeploy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codedeploy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codedeploy/vocabulary/amazon-codedeploy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-codedeploy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codedeploy/data-model/amazon-codedeploy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-codedeploy-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codedeploy/cli/amazon-codedeploy-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-codedeploy-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/codedeploy/latest/userguide/history.html
+- group: other
+  href: https://artifacts.apis.io/amazon-codedeploy/hosts/amazon-codedeploy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-codedeploy-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codedeploy/vendors/amazon-codedeploy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-codedeploy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codedeploy/packages/amazon-codedeploy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-codedeploy-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/deploy/index.html
 - group: commercial
   href: https://artifacts.apis.io/amazon-codedeploy/plans/amazon-codedeploy-plans-pricing.yml
   title: ''
@@ -519,470 +617,495 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-codedeploy-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codedeploy/terms/amazon-codedeploy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-codedeploy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codedeploy/privacy/amazon-codedeploy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-codedeploy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codedeploy/compliance/amazon-codedeploy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-codedeploy-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codedeploy/eligibility/amazon-codedeploy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-codedeploy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-codedeploy/ai-preferences/amazon-codedeploy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-codedeploy-ai-preferences.yml
 created: '2026-03-16'
 description: AWS CodeDeploy is a fully managed deployment service that automates software deployments to various compute services such as Amazon EC2, AWS Fargate, AWS Lambda, and on-premises servers. CodeDeploy makes it easier to rapidly release new features, helps avoid downtime during application deployment, and handles the complexity of updating your applications with in-place, blue/green, and canary deployment strategies.
 examples:
 - key_count: 2
-  name: Amazon Codedeploy Add Tags To On Premises Instances Input Example
+  name: Amazon CodeDeploy Add Tags To On Premises Instances Input Example
   slug: amazon-codedeploy-add-tags-to-on-premises-instances-input-example
 - key_count: 3
-  name: Amazon Codedeploy Alarm Configuration Example
+  name: Amazon CodeDeploy Alarm Configuration Example
   slug: amazon-codedeploy-alarm-configuration-example
 - key_count: 1
-  name: Amazon Codedeploy Alarm Example
+  name: Amazon CodeDeploy Alarm Example
   slug: amazon-codedeploy-alarm-example
 - key_count: 2
-  name: Amazon Codedeploy App Spec Content Example
+  name: Amazon CodeDeploy App Spec Content Example
   slug: amazon-codedeploy-app-spec-content-example
 - key_count: 1
-  name: Amazon Codedeploy Application Already Exists Exception Example
+  name: Amazon CodeDeploy Application Already Exists Exception Example
   slug: amazon-codedeploy-application-already-exists-exception-example
 - key_count: 1
-  name: Amazon Codedeploy Application Does Not Exist Exception Example
+  name: Amazon CodeDeploy Application Does Not Exist Exception Example
   slug: amazon-codedeploy-application-does-not-exist-exception-example
 - key_count: 6
-  name: Amazon Codedeploy Application Info Example
+  name: Amazon CodeDeploy Application Info Example
   slug: amazon-codedeploy-application-info-example
 - key_count: 2
-  name: Amazon Codedeploy Auto Rollback Configuration Example
+  name: Amazon CodeDeploy Auto Rollback Configuration Example
   slug: amazon-codedeploy-auto-rollback-configuration-example
 - key_count: 2
-  name: Amazon Codedeploy Auto Scaling Group Example
+  name: Amazon CodeDeploy Auto Scaling Group Example
   slug: amazon-codedeploy-auto-scaling-group-example
 - key_count: 2
-  name: Amazon Codedeploy Batch Get Application Revisions Input Example
+  name: Amazon CodeDeploy Batch Get Application Revisions Input Example
   slug: amazon-codedeploy-batch-get-application-revisions-input-example
 - key_count: 3
-  name: Amazon Codedeploy Batch Get Application Revisions Output Example
+  name: Amazon CodeDeploy Batch Get Application Revisions Output Example
   slug: amazon-codedeploy-batch-get-application-revisions-output-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get Applications Input Example
+  name: Amazon CodeDeploy Batch Get Applications Input Example
   slug: amazon-codedeploy-batch-get-applications-input-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get Applications Output Example
+  name: Amazon CodeDeploy Batch Get Applications Output Example
   slug: amazon-codedeploy-batch-get-applications-output-example
 - key_count: 2
-  name: Amazon Codedeploy Batch Get Deployment Groups Input Example
+  name: Amazon CodeDeploy Batch Get Deployment Groups Input Example
   slug: amazon-codedeploy-batch-get-deployment-groups-input-example
 - key_count: 2
-  name: Amazon Codedeploy Batch Get Deployment Groups Output Example
+  name: Amazon CodeDeploy Batch Get Deployment Groups Output Example
   slug: amazon-codedeploy-batch-get-deployment-groups-output-example
 - key_count: 2
-  name: Amazon Codedeploy Batch Get Deployment Instances Input Example
+  name: Amazon CodeDeploy Batch Get Deployment Instances Input Example
   slug: amazon-codedeploy-batch-get-deployment-instances-input-example
 - key_count: 2
-  name: Amazon Codedeploy Batch Get Deployment Instances Output Example
+  name: Amazon CodeDeploy Batch Get Deployment Instances Output Example
   slug: amazon-codedeploy-batch-get-deployment-instances-output-example
 - key_count: 2
-  name: Amazon Codedeploy Batch Get Deployment Targets Input Example
+  name: Amazon CodeDeploy Batch Get Deployment Targets Input Example
   slug: amazon-codedeploy-batch-get-deployment-targets-input-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get Deployment Targets Output Example
+  name: Amazon CodeDeploy Batch Get Deployment Targets Output Example
   slug: amazon-codedeploy-batch-get-deployment-targets-output-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get Deployments Input Example
+  name: Amazon CodeDeploy Batch Get Deployments Input Example
   slug: amazon-codedeploy-batch-get-deployments-input-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get Deployments Output Example
+  name: Amazon CodeDeploy Batch Get Deployments Output Example
   slug: amazon-codedeploy-batch-get-deployments-output-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get On Premises Instances Input Example
+  name: Amazon CodeDeploy Batch Get On Premises Instances Input Example
   slug: amazon-codedeploy-batch-get-on-premises-instances-input-example
 - key_count: 1
-  name: Amazon Codedeploy Batch Get On Premises Instances Output Example
+  name: Amazon CodeDeploy Batch Get On Premises Instances Output Example
   slug: amazon-codedeploy-batch-get-on-premises-instances-output-example
 - key_count: 3
-  name: Amazon Codedeploy Blue Green Deployment Configuration Example
+  name: Amazon CodeDeploy Blue Green Deployment Configuration Example
   slug: amazon-codedeploy-blue-green-deployment-configuration-example
 - key_count: 2
-  name: Amazon Codedeploy Blue Instance Termination Option Example
+  name: Amazon CodeDeploy Blue Instance Termination Option Example
   slug: amazon-codedeploy-blue-instance-termination-option-example
 - key_count: 7
-  name: Amazon Codedeploy Cloud Formation Target Example
+  name: Amazon CodeDeploy Cloud Formation Target Example
   slug: amazon-codedeploy-cloud-formation-target-example
 - key_count: 2
-  name: Amazon Codedeploy Continue Deployment Input Example
+  name: Amazon CodeDeploy Continue Deployment Input Example
   slug: amazon-codedeploy-continue-deployment-input-example
 - key_count: 3
-  name: Amazon Codedeploy Create Application Input Example
+  name: Amazon CodeDeploy Create Application Input Example
   slug: amazon-codedeploy-create-application-input-example
 - key_count: 1
-  name: Amazon Codedeploy Create Application Output Example
+  name: Amazon CodeDeploy Create Application Output Example
   slug: amazon-codedeploy-create-application-output-example
 - key_count: 2
-  name: Amazon Codedeploy Create Application Request Example
+  name: Amazon CodeDeploy Create Application Request Example
   slug: amazon-codedeploy-create-application-request-example
 - key_count: 1
-  name: Amazon Codedeploy Create Application Response Example
+  name: Amazon CodeDeploy Create Application Response Example
   slug: amazon-codedeploy-create-application-response-example
 - key_count: 4
-  name: Amazon Codedeploy Create Deployment Config Input Example
+  name: Amazon CodeDeploy Create Deployment Config Input Example
   slug: amazon-codedeploy-create-deployment-config-input-example
 - key_count: 1
-  name: Amazon Codedeploy Create Deployment Config Output Example
+  name: Amazon CodeDeploy Create Deployment Config Output Example
   slug: amazon-codedeploy-create-deployment-config-output-example
 - key_count: 8
-  name: Amazon Codedeploy Create Deployment Group Input Example
+  name: Amazon CodeDeploy Create Deployment Group Input Example
   slug: amazon-codedeploy-create-deployment-group-input-example
 - key_count: 1
-  name: Amazon Codedeploy Create Deployment Group Output Example
+  name: Amazon CodeDeploy Create Deployment Group Output Example
   slug: amazon-codedeploy-create-deployment-group-output-example
 - key_count: 8
-  name: Amazon Codedeploy Create Deployment Input Example
+  name: Amazon CodeDeploy Create Deployment Input Example
   slug: amazon-codedeploy-create-deployment-input-example
 - key_count: 1
-  name: Amazon Codedeploy Create Deployment Output Example
+  name: Amazon CodeDeploy Create Deployment Output Example
   slug: amazon-codedeploy-create-deployment-output-example
 - key_count: 5
-  name: Amazon Codedeploy Create Deployment Request Example
+  name: Amazon CodeDeploy Create Deployment Request Example
   slug: amazon-codedeploy-create-deployment-request-example
 - key_count: 1
-  name: Amazon Codedeploy Create Deployment Response Example
+  name: Amazon CodeDeploy Create Deployment Response Example
   slug: amazon-codedeploy-create-deployment-response-example
 - key_count: 1
-  name: Amazon Codedeploy Delete Application Input Example
+  name: Amazon CodeDeploy Delete Application Input Example
   slug: amazon-codedeploy-delete-application-input-example
 - key_count: 1
-  name: Amazon Codedeploy Delete Deployment Config Input Example
+  name: Amazon CodeDeploy Delete Deployment Config Input Example
   slug: amazon-codedeploy-delete-deployment-config-input-example
 - key_count: 2
-  name: Amazon Codedeploy Delete Deployment Group Input Example
+  name: Amazon CodeDeploy Delete Deployment Group Input Example
   slug: amazon-codedeploy-delete-deployment-group-input-example
 - key_count: 1
-  name: Amazon Codedeploy Delete Deployment Group Output Example
+  name: Amazon CodeDeploy Delete Deployment Group Output Example
   slug: amazon-codedeploy-delete-deployment-group-output-example
 - key_count: 1
-  name: Amazon Codedeploy Delete Git Hub Account Token Input Example
+  name: Amazon CodeDeploy Delete Git Hub Account Token Input Example
   slug: amazon-codedeploy-delete-git-hub-account-token-input-example
 - key_count: 1
-  name: Amazon Codedeploy Delete Git Hub Account Token Output Example
+  name: Amazon CodeDeploy Delete Git Hub Account Token Output Example
   slug: amazon-codedeploy-delete-git-hub-account-token-output-example
 - key_count: 1
-  name: Amazon Codedeploy Delete Resources By External Id Input Example
+  name: Amazon CodeDeploy Delete Resources By External Id Input Example
   slug: amazon-codedeploy-delete-resources-by-external-id-input-example
 - key_count: 0
-  name: Amazon Codedeploy Delete Resources By External Id Output Example
+  name: Amazon CodeDeploy Delete Resources By External Id Output Example
   slug: amazon-codedeploy-delete-resources-by-external-id-output-example
 - key_count: 6
-  name: Amazon Codedeploy Deployment Config Info Example
+  name: Amazon CodeDeploy Deployment Config Info Example
   slug: amazon-codedeploy-deployment-config-info-example
 - key_count: 1
-  name: Amazon Codedeploy Deployment Does Not Exist Exception Example
+  name: Amazon CodeDeploy Deployment Does Not Exist Exception Example
   slug: amazon-codedeploy-deployment-does-not-exist-exception-example
 - key_count: 8
-  name: Amazon Codedeploy Deployment Group Info Example
+  name: Amazon CodeDeploy Deployment Group Info Example
   slug: amazon-codedeploy-deployment-group-info-example
 - key_count: 8
-  name: Amazon Codedeploy Deployment Info Example
+  name: Amazon CodeDeploy Deployment Info Example
   slug: amazon-codedeploy-deployment-info-example
 - key_count: 6
-  name: Amazon Codedeploy Deployment Overview Example
+  name: Amazon CodeDeploy Deployment Overview Example
   slug: amazon-codedeploy-deployment-overview-example
 - key_count: 2
-  name: Amazon Codedeploy Deployment Ready Option Example
+  name: Amazon CodeDeploy Deployment Ready Option Example
   slug: amazon-codedeploy-deployment-ready-option-example
 - key_count: 2
-  name: Amazon Codedeploy Deployment Style Example
+  name: Amazon CodeDeploy Deployment Style Example
   slug: amazon-codedeploy-deployment-style-example
 - key_count: 5
-  name: Amazon Codedeploy Deployment Target Example
+  name: Amazon CodeDeploy Deployment Target Example
   slug: amazon-codedeploy-deployment-target-example
 - key_count: 1
-  name: Amazon Codedeploy Deregister On Premises Instance Input Example
+  name: Amazon CodeDeploy Deregister On Premises Instance Input Example
   slug: amazon-codedeploy-deregister-on-premises-instance-input-example
 - key_count: 4
-  name: Amazon Codedeploy Diagnostics Example
+  name: Amazon CodeDeploy Diagnostics Example
   slug: amazon-codedeploy-diagnostics-example
 - key_count: 3
-  name: Amazon Codedeploy Ec2 Tag Filter Example
+  name: Amazon CodeDeploy Ec2 Tag Filter Example
   slug: amazon-codedeploy-ec2-tag-filter-example
 - key_count: 1
-  name: Amazon Codedeploy Ec2 Tag Set Example
+  name: Amazon CodeDeploy Ec2 Tag Set Example
   slug: amazon-codedeploy-ec2-tag-set-example
 - key_count: 2
-  name: Amazon Codedeploy Ecs Service Example
+  name: Amazon CodeDeploy Ecs Service Example
   slug: amazon-codedeploy-ecs-service-example
 - key_count: 7
-  name: Amazon Codedeploy Ecs Target Example
+  name: Amazon CodeDeploy Ecs Target Example
   slug: amazon-codedeploy-ecs-target-example
 - key_count: 8
-  name: Amazon Codedeploy Ecs Task Set Example
+  name: Amazon CodeDeploy Ecs Task Set Example
   slug: amazon-codedeploy-ecs-task-set-example
 - key_count: 1
-  name: Amazon Codedeploy Elb Info Example
+  name: Amazon CodeDeploy Elb Info Example
   slug: amazon-codedeploy-elb-info-example
 - key_count: 2
-  name: Amazon Codedeploy Error Information Example
+  name: Amazon CodeDeploy Error Information Example
   slug: amazon-codedeploy-error-information-example
 - key_count: 5
-  name: Amazon Codedeploy Generic Revision Info Example
+  name: Amazon CodeDeploy Generic Revision Info Example
   slug: amazon-codedeploy-generic-revision-info-example
 - key_count: 1
-  name: Amazon Codedeploy Get Application Input Example
+  name: Amazon CodeDeploy Get Application Input Example
   slug: amazon-codedeploy-get-application-input-example
 - key_count: 1
-  name: Amazon Codedeploy Get Application Output Example
+  name: Amazon CodeDeploy Get Application Output Example
   slug: amazon-codedeploy-get-application-output-example
 - key_count: 1
-  name: Amazon Codedeploy Get Application Response Example
+  name: Amazon CodeDeploy Get Application Response Example
   slug: amazon-codedeploy-get-application-response-example
 - key_count: 2
-  name: Amazon Codedeploy Get Application Revision Input Example
+  name: Amazon CodeDeploy Get Application Revision Input Example
   slug: amazon-codedeploy-get-application-revision-input-example
 - key_count: 3
-  name: Amazon Codedeploy Get Application Revision Output Example
+  name: Amazon CodeDeploy Get Application Revision Output Example
   slug: amazon-codedeploy-get-application-revision-output-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Config Input Example
+  name: Amazon CodeDeploy Get Deployment Config Input Example
   slug: amazon-codedeploy-get-deployment-config-input-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Config Output Example
+  name: Amazon CodeDeploy Get Deployment Config Output Example
   slug: amazon-codedeploy-get-deployment-config-output-example
 - key_count: 2
-  name: Amazon Codedeploy Get Deployment Group Input Example
+  name: Amazon CodeDeploy Get Deployment Group Input Example
   slug: amazon-codedeploy-get-deployment-group-input-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Group Output Example
+  name: Amazon CodeDeploy Get Deployment Group Output Example
   slug: amazon-codedeploy-get-deployment-group-output-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Input Example
+  name: Amazon CodeDeploy Get Deployment Input Example
   slug: amazon-codedeploy-get-deployment-input-example
 - key_count: 2
-  name: Amazon Codedeploy Get Deployment Instance Input Example
+  name: Amazon CodeDeploy Get Deployment Instance Input Example
   slug: amazon-codedeploy-get-deployment-instance-input-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Instance Output Example
+  name: Amazon CodeDeploy Get Deployment Instance Output Example
   slug: amazon-codedeploy-get-deployment-instance-output-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Output Example
+  name: Amazon CodeDeploy Get Deployment Output Example
   slug: amazon-codedeploy-get-deployment-output-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Response Example
+  name: Amazon CodeDeploy Get Deployment Response Example
   slug: amazon-codedeploy-get-deployment-response-example
 - key_count: 2
-  name: Amazon Codedeploy Get Deployment Target Input Example
+  name: Amazon CodeDeploy Get Deployment Target Input Example
   slug: amazon-codedeploy-get-deployment-target-input-example
 - key_count: 1
-  name: Amazon Codedeploy Get Deployment Target Output Example
+  name: Amazon CodeDeploy Get Deployment Target Output Example
   slug: amazon-codedeploy-get-deployment-target-output-example
 - key_count: 1
-  name: Amazon Codedeploy Get On Premises Instance Input Example
+  name: Amazon CodeDeploy Get On Premises Instance Input Example
   slug: amazon-codedeploy-get-on-premises-instance-input-example
 - key_count: 1
-  name: Amazon Codedeploy Get On Premises Instance Output Example
+  name: Amazon CodeDeploy Get On Premises Instance Output Example
   slug: amazon-codedeploy-get-on-premises-instance-output-example
 - key_count: 2
-  name: Amazon Codedeploy Git Hub Location Example
+  name: Amazon CodeDeploy Git Hub Location Example
   slug: amazon-codedeploy-git-hub-location-example
 - key_count: 1
-  name: Amazon Codedeploy Green Fleet Provisioning Option Example
+  name: Amazon CodeDeploy Green Fleet Provisioning Option Example
   slug: amazon-codedeploy-green-fleet-provisioning-option-example
 - key_count: 7
-  name: Amazon Codedeploy Instance Info Example
+  name: Amazon CodeDeploy Instance Info Example
   slug: amazon-codedeploy-instance-info-example
 - key_count: 6
-  name: Amazon Codedeploy Instance Summary Example
+  name: Amazon CodeDeploy Instance Summary Example
   slug: amazon-codedeploy-instance-summary-example
 - key_count: 7
-  name: Amazon Codedeploy Instance Target Example
+  name: Amazon CodeDeploy Instance Target Example
   slug: amazon-codedeploy-instance-target-example
 - key_count: 1
-  name: Amazon Codedeploy Invalid Application Name Exception Example
+  name: Amazon CodeDeploy Invalid Application Name Exception Example
   slug: amazon-codedeploy-invalid-application-name-exception-example
 - key_count: 1
-  name: Amazon Codedeploy Invalid Deployment Group Name Exception Example
+  name: Amazon CodeDeploy Invalid Deployment Group Name Exception Example
   slug: amazon-codedeploy-invalid-deployment-group-name-exception-example
 - key_count: 1
-  name: Amazon Codedeploy Invalid Deployment Id Exception Example
+  name: Amazon CodeDeploy Invalid Deployment Id Exception Example
   slug: amazon-codedeploy-invalid-deployment-id-exception-example
 - key_count: 1
-  name: Amazon Codedeploy Invalid Next Token Exception Example
+  name: Amazon CodeDeploy Invalid Next Token Exception Example
   slug: amazon-codedeploy-invalid-next-token-exception-example
 - key_count: 5
-  name: Amazon Codedeploy Lambda Function Info Example
+  name: Amazon CodeDeploy Lambda Function Info Example
   slug: amazon-codedeploy-lambda-function-info-example
 - key_count: 7
-  name: Amazon Codedeploy Lambda Target Example
+  name: Amazon CodeDeploy Lambda Target Example
   slug: amazon-codedeploy-lambda-target-example
 - key_count: 4
-  name: Amazon Codedeploy Last Deployment Info Example
+  name: Amazon CodeDeploy Last Deployment Info Example
   slug: amazon-codedeploy-last-deployment-info-example
 - key_count: 5
-  name: Amazon Codedeploy Lifecycle Event Example
+  name: Amazon CodeDeploy Lifecycle Event Example
   slug: amazon-codedeploy-lifecycle-event-example
 - key_count: 7
-  name: Amazon Codedeploy List Application Revisions Input Example
+  name: Amazon CodeDeploy List Application Revisions Input Example
   slug: amazon-codedeploy-list-application-revisions-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Application Revisions Output Example
+  name: Amazon CodeDeploy List Application Revisions Output Example
   slug: amazon-codedeploy-list-application-revisions-output-example
 - key_count: 1
-  name: Amazon Codedeploy List Applications Input Example
+  name: Amazon CodeDeploy List Applications Input Example
   slug: amazon-codedeploy-list-applications-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Applications Output Example
+  name: Amazon CodeDeploy List Applications Output Example
   slug: amazon-codedeploy-list-applications-output-example
 - key_count: 2
-  name: Amazon Codedeploy List Applications Response Example
+  name: Amazon CodeDeploy List Applications Response Example
   slug: amazon-codedeploy-list-applications-response-example
 - key_count: 1
-  name: Amazon Codedeploy List Deployment Configs Input Example
+  name: Amazon CodeDeploy List Deployment Configs Input Example
   slug: amazon-codedeploy-list-deployment-configs-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Deployment Configs Output Example
+  name: Amazon CodeDeploy List Deployment Configs Output Example
   slug: amazon-codedeploy-list-deployment-configs-output-example
 - key_count: 2
-  name: Amazon Codedeploy List Deployment Groups Input Example
+  name: Amazon CodeDeploy List Deployment Groups Input Example
   slug: amazon-codedeploy-list-deployment-groups-input-example
 - key_count: 3
-  name: Amazon Codedeploy List Deployment Groups Output Example
+  name: Amazon CodeDeploy List Deployment Groups Output Example
   slug: amazon-codedeploy-list-deployment-groups-output-example
 - key_count: 4
-  name: Amazon Codedeploy List Deployment Instances Input Example
+  name: Amazon CodeDeploy List Deployment Instances Input Example
   slug: amazon-codedeploy-list-deployment-instances-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Deployment Instances Output Example
+  name: Amazon CodeDeploy List Deployment Instances Output Example
   slug: amazon-codedeploy-list-deployment-instances-output-example
 - key_count: 3
-  name: Amazon Codedeploy List Deployment Targets Input Example
+  name: Amazon CodeDeploy List Deployment Targets Input Example
   slug: amazon-codedeploy-list-deployment-targets-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Deployment Targets Output Example
+  name: Amazon CodeDeploy List Deployment Targets Output Example
   slug: amazon-codedeploy-list-deployment-targets-output-example
 - key_count: 6
-  name: Amazon Codedeploy List Deployments Input Example
+  name: Amazon CodeDeploy List Deployments Input Example
   slug: amazon-codedeploy-list-deployments-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Deployments Output Example
+  name: Amazon CodeDeploy List Deployments Output Example
   slug: amazon-codedeploy-list-deployments-output-example
 - key_count: 2
-  name: Amazon Codedeploy List Deployments Response Example
+  name: Amazon CodeDeploy List Deployments Response Example
   slug: amazon-codedeploy-list-deployments-response-example
 - key_count: 1
-  name: Amazon Codedeploy List Git Hub Account Token Names Input Example
+  name: Amazon CodeDeploy List Git Hub Account Token Names Input Example
   slug: amazon-codedeploy-list-git-hub-account-token-names-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Git Hub Account Token Names Output Example
+  name: Amazon CodeDeploy List Git Hub Account Token Names Output Example
   slug: amazon-codedeploy-list-git-hub-account-token-names-output-example
 - key_count: 3
-  name: Amazon Codedeploy List On Premises Instances Input Example
+  name: Amazon CodeDeploy List On Premises Instances Input Example
   slug: amazon-codedeploy-list-on-premises-instances-input-example
 - key_count: 2
-  name: Amazon Codedeploy List On Premises Instances Output Example
+  name: Amazon CodeDeploy List On Premises Instances Output Example
   slug: amazon-codedeploy-list-on-premises-instances-output-example
 - key_count: 2
-  name: Amazon Codedeploy List Tags For Resource Input Example
+  name: Amazon CodeDeploy List Tags For Resource Input Example
   slug: amazon-codedeploy-list-tags-for-resource-input-example
 - key_count: 2
-  name: Amazon Codedeploy List Tags For Resource Output Example
+  name: Amazon CodeDeploy List Tags For Resource Output Example
   slug: amazon-codedeploy-list-tags-for-resource-output-example
 - key_count: 3
-  name: Amazon Codedeploy Load Balancer Info Example
+  name: Amazon CodeDeploy Load Balancer Info Example
   slug: amazon-codedeploy-load-balancer-info-example
 - key_count: 2
-  name: Amazon Codedeploy Minimum Healthy Hosts Example
+  name: Amazon CodeDeploy Minimum Healthy Hosts Example
   slug: amazon-codedeploy-minimum-healthy-hosts-example
 - key_count: 1
-  name: Amazon Codedeploy On Premises Tag Set Example
+  name: Amazon CodeDeploy On Premises Tag Set Example
   slug: amazon-codedeploy-on-premises-tag-set-example
 - key_count: 3
-  name: Amazon Codedeploy Put Lifecycle Event Hook Execution Status Input Example
+  name: Amazon CodeDeploy Put Lifecycle Event Hook Execution Status Input Example
   slug: amazon-codedeploy-put-lifecycle-event-hook-execution-status-input-example
 - key_count: 1
-  name: Amazon Codedeploy Put Lifecycle Event Hook Execution Status Output Example
+  name: Amazon CodeDeploy Put Lifecycle Event Hook Execution Status Output Example
   slug: amazon-codedeploy-put-lifecycle-event-hook-execution-status-output-example
 - key_count: 2
-  name: Amazon Codedeploy Raw String Example
+  name: Amazon CodeDeploy Raw String Example
   slug: amazon-codedeploy-raw-string-example
 - key_count: 3
-  name: Amazon Codedeploy Register Application Revision Input Example
+  name: Amazon CodeDeploy Register Application Revision Input Example
   slug: amazon-codedeploy-register-application-revision-input-example
 - key_count: 3
-  name: Amazon Codedeploy Register On Premises Instance Input Example
+  name: Amazon CodeDeploy Register On Premises Instance Input Example
   slug: amazon-codedeploy-register-on-premises-instance-input-example
 - key_count: 2
-  name: Amazon Codedeploy Related Deployments Example
+  name: Amazon CodeDeploy Related Deployments Example
   slug: amazon-codedeploy-related-deployments-example
 - key_count: 2
-  name: Amazon Codedeploy Remove Tags From On Premises Instances Input Example
+  name: Amazon CodeDeploy Remove Tags From On Premises Instances Input Example
   slug: amazon-codedeploy-remove-tags-from-on-premises-instances-input-example
 - key_count: 2
-  name: Amazon Codedeploy Revision Info Example
+  name: Amazon CodeDeploy Revision Info Example
   slug: amazon-codedeploy-revision-info-example
 - key_count: 5
-  name: Amazon Codedeploy Revision Location Example
+  name: Amazon CodeDeploy Revision Location Example
   slug: amazon-codedeploy-revision-location-example
 - key_count: 3
-  name: Amazon Codedeploy Rollback Info Example
+  name: Amazon CodeDeploy Rollback Info Example
   slug: amazon-codedeploy-rollback-info-example
 - key_count: 5
-  name: Amazon Codedeploy S3 Location Example
+  name: Amazon CodeDeploy S3 Location Example
   slug: amazon-codedeploy-s3-location-example
 - key_count: 1
-  name: Amazon Codedeploy Skip Wait Time For Instance Termination Input Example
+  name: Amazon CodeDeploy Skip Wait Time For Instance Termination Input Example
   slug: amazon-codedeploy-skip-wait-time-for-instance-termination-input-example
 - key_count: 2
-  name: Amazon Codedeploy Stop Deployment Input Example
+  name: Amazon CodeDeploy Stop Deployment Input Example
   slug: amazon-codedeploy-stop-deployment-input-example
 - key_count: 2
-  name: Amazon Codedeploy Stop Deployment Output Example
+  name: Amazon CodeDeploy Stop Deployment Output Example
   slug: amazon-codedeploy-stop-deployment-output-example
 - key_count: 2
-  name: Amazon Codedeploy Tag Example
+  name: Amazon CodeDeploy Tag Example
   slug: amazon-codedeploy-tag-example
 - key_count: 3
-  name: Amazon Codedeploy Tag Filter Example
+  name: Amazon CodeDeploy Tag Filter Example
   slug: amazon-codedeploy-tag-filter-example
 - key_count: 2
-  name: Amazon Codedeploy Tag Resource Input Example
+  name: Amazon CodeDeploy Tag Resource Input Example
   slug: amazon-codedeploy-tag-resource-input-example
 - key_count: 0
-  name: Amazon Codedeploy Tag Resource Output Example
+  name: Amazon CodeDeploy Tag Resource Output Example
   slug: amazon-codedeploy-tag-resource-output-example
 - key_count: 0
-  name: Amazon Codedeploy Target Filters Example
+  name: Amazon CodeDeploy Target Filters Example
   slug: amazon-codedeploy-target-filters-example
 - key_count: 1
-  name: Amazon Codedeploy Target Group Info Example
+  name: Amazon CodeDeploy Target Group Info Example
   slug: amazon-codedeploy-target-group-info-example
 - key_count: 3
-  name: Amazon Codedeploy Target Group Pair Info Example
+  name: Amazon CodeDeploy Target Group Pair Info Example
   slug: amazon-codedeploy-target-group-pair-info-example
 - key_count: 3
-  name: Amazon Codedeploy Target Instances Example
+  name: Amazon CodeDeploy Target Instances Example
   slug: amazon-codedeploy-target-instances-example
 - key_count: 2
-  name: Amazon Codedeploy Time Based Canary Example
+  name: Amazon CodeDeploy Time Based Canary Example
   slug: amazon-codedeploy-time-based-canary-example
 - key_count: 2
-  name: Amazon Codedeploy Time Based Linear Example
+  name: Amazon CodeDeploy Time Based Linear Example
   slug: amazon-codedeploy-time-based-linear-example
 - key_count: 2
-  name: Amazon Codedeploy Time Range Example
+  name: Amazon CodeDeploy Time Range Example
   slug: amazon-codedeploy-time-range-example
 - key_count: 1
-  name: Amazon Codedeploy Traffic Route Example
+  name: Amazon CodeDeploy Traffic Route Example
   slug: amazon-codedeploy-traffic-route-example
 - key_count: 3
-  name: Amazon Codedeploy Traffic Routing Config Example
+  name: Amazon CodeDeploy Traffic Routing Config Example
   slug: amazon-codedeploy-traffic-routing-config-example
 - key_count: 3
-  name: Amazon Codedeploy Trigger Config Example
+  name: Amazon CodeDeploy Trigger Config Example
   slug: amazon-codedeploy-trigger-config-example
 - key_count: 2
-  name: Amazon Codedeploy Untag Resource Input Example
+  name: Amazon CodeDeploy Untag Resource Input Example
   slug: amazon-codedeploy-untag-resource-input-example
 - key_count: 0
-  name: Amazon Codedeploy Untag Resource Output Example
+  name: Amazon CodeDeploy Untag Resource Output Example
   slug: amazon-codedeploy-untag-resource-output-example
 - key_count: 2
-  name: Amazon Codedeploy Update Application Input Example
+  name: Amazon CodeDeploy Update Application Input Example
   slug: amazon-codedeploy-update-application-input-example
 - key_count: 8
-  name: Amazon Codedeploy Update Deployment Group Input Example
+  name: Amazon CodeDeploy Update Deployment Group Input Example
   slug: amazon-codedeploy-update-deployment-group-input-example
 - key_count: 1
-  name: Amazon Codedeploy Update Deployment Group Output Example
+  name: Amazon CodeDeploy Update Deployment Group Output Example
   slug: amazon-codedeploy-update-deployment-group-output-example
 features:
 - description: Support for in-place, blue/green, and canary deployment strategies across EC2, Lambda, ECS, and on-premises targets to minimize downtime and risk.
@@ -1002,7 +1125,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Codedeploy Finops
+  name: Amazon CodeDeploy Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-codedeploy-finops
@@ -2213,1183 +2336,1183 @@ json_schemas:
   property_count: 0
   slug: amazon-codedeploy-wait-time-in-mins
 json_structures:
-- name: Amazon Codedeploy Add Tags To On Premises Instances Input Structure
+- name: Amazon CodeDeploy Add Tags To On Premises Instances Input Structure
   property_count: 2
   slug: amazon-codedeploy-add-tags-to-on-premises-instances-input-structure
-- name: Amazon Codedeploy Additional Deployment Status Info Structure
+- name: Amazon CodeDeploy Additional Deployment Status Info Structure
   property_count: 0
   slug: amazon-codedeploy-additional-deployment-status-info-structure
-- name: Amazon Codedeploy Alarm Configuration Structure
+- name: Amazon CodeDeploy Alarm Configuration Structure
   property_count: 3
   slug: amazon-codedeploy-alarm-configuration-structure
-- name: Amazon Codedeploy Alarm List Structure
+- name: Amazon CodeDeploy Alarm List Structure
   property_count: 0
   slug: amazon-codedeploy-alarm-list-structure
-- name: Amazon Codedeploy Alarm Name Structure
+- name: Amazon CodeDeploy Alarm Name Structure
   property_count: 0
   slug: amazon-codedeploy-alarm-name-structure
-- name: Amazon Codedeploy Alarm Structure
+- name: Amazon CodeDeploy Alarm Structure
   property_count: 1
   slug: amazon-codedeploy-alarm-structure
-- name: Amazon Codedeploy Alarms Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Alarms Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-alarms-limit-exceeded-exception-structure
-- name: Amazon Codedeploy App Spec Content Structure
+- name: Amazon CodeDeploy App Spec Content Structure
   property_count: 2
   slug: amazon-codedeploy-app-spec-content-structure
-- name: Amazon Codedeploy Application Already Exists Exception Structure
+- name: Amazon CodeDeploy Application Already Exists Exception Structure
   property_count: 1
   slug: amazon-codedeploy-application-already-exists-exception-structure
-- name: Amazon Codedeploy Application Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Application Does Not Exist Exception Structure
   property_count: 1
   slug: amazon-codedeploy-application-does-not-exist-exception-structure
-- name: Amazon Codedeploy Application Id Structure
+- name: Amazon CodeDeploy Application Id Structure
   property_count: 0
   slug: amazon-codedeploy-application-id-structure
-- name: Amazon Codedeploy Application Info Structure
+- name: Amazon CodeDeploy Application Info Structure
   property_count: 6
   slug: amazon-codedeploy-application-info-structure
-- name: Amazon Codedeploy Application Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Application Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-application-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Application Name Required Exception Structure
+- name: Amazon CodeDeploy Application Name Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-application-name-required-exception-structure
-- name: Amazon Codedeploy Application Name Structure
+- name: Amazon CodeDeploy Application Name Structure
   property_count: 0
   slug: amazon-codedeploy-application-name-structure
-- name: Amazon Codedeploy Application Revision Sort By Structure
+- name: Amazon CodeDeploy Application Revision Sort By Structure
   property_count: 0
   slug: amazon-codedeploy-application-revision-sort-by-structure
-- name: Amazon Codedeploy Applications Info List Structure
+- name: Amazon CodeDeploy Applications Info List Structure
   property_count: 0
   slug: amazon-codedeploy-applications-info-list-structure
-- name: Amazon Codedeploy Applications List Structure
+- name: Amazon CodeDeploy Applications List Structure
   property_count: 0
   slug: amazon-codedeploy-applications-list-structure
-- name: Amazon Codedeploy Arn Not Supported Exception Structure
+- name: Amazon CodeDeploy Arn Not Supported Exception Structure
   property_count: 0
   slug: amazon-codedeploy-arn-not-supported-exception-structure
-- name: Amazon Codedeploy Arn Structure
+- name: Amazon CodeDeploy Arn Structure
   property_count: 0
   slug: amazon-codedeploy-arn-structure
-- name: Amazon Codedeploy Auto Rollback Configuration Structure
+- name: Amazon CodeDeploy Auto Rollback Configuration Structure
   property_count: 2
   slug: amazon-codedeploy-auto-rollback-configuration-structure
-- name: Amazon Codedeploy Auto Rollback Event Structure
+- name: Amazon CodeDeploy Auto Rollback Event Structure
   property_count: 0
   slug: amazon-codedeploy-auto-rollback-event-structure
-- name: Amazon Codedeploy Auto Rollback Events List Structure
+- name: Amazon CodeDeploy Auto Rollback Events List Structure
   property_count: 0
   slug: amazon-codedeploy-auto-rollback-events-list-structure
-- name: Amazon Codedeploy Auto Scaling Group Hook Structure
+- name: Amazon CodeDeploy Auto Scaling Group Hook Structure
   property_count: 0
   slug: amazon-codedeploy-auto-scaling-group-hook-structure
-- name: Amazon Codedeploy Auto Scaling Group List Structure
+- name: Amazon CodeDeploy Auto Scaling Group List Structure
   property_count: 0
   slug: amazon-codedeploy-auto-scaling-group-list-structure
-- name: Amazon Codedeploy Auto Scaling Group Name List Structure
+- name: Amazon CodeDeploy Auto Scaling Group Name List Structure
   property_count: 0
   slug: amazon-codedeploy-auto-scaling-group-name-list-structure
-- name: Amazon Codedeploy Auto Scaling Group Name Structure
+- name: Amazon CodeDeploy Auto Scaling Group Name Structure
   property_count: 0
   slug: amazon-codedeploy-auto-scaling-group-name-structure
-- name: Amazon Codedeploy Auto Scaling Group Structure
+- name: Amazon CodeDeploy Auto Scaling Group Structure
   property_count: 2
   slug: amazon-codedeploy-auto-scaling-group-structure
-- name: Amazon Codedeploy Batch Get Application Revisions Input Structure
+- name: Amazon CodeDeploy Batch Get Application Revisions Input Structure
   property_count: 2
   slug: amazon-codedeploy-batch-get-application-revisions-input-structure
-- name: Amazon Codedeploy Batch Get Application Revisions Output Structure
+- name: Amazon CodeDeploy Batch Get Application Revisions Output Structure
   property_count: 3
   slug: amazon-codedeploy-batch-get-application-revisions-output-structure
-- name: Amazon Codedeploy Batch Get Applications Input Structure
+- name: Amazon CodeDeploy Batch Get Applications Input Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-applications-input-structure
-- name: Amazon Codedeploy Batch Get Applications Output Structure
+- name: Amazon CodeDeploy Batch Get Applications Output Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-applications-output-structure
-- name: Amazon Codedeploy Batch Get Deployment Groups Input Structure
+- name: Amazon CodeDeploy Batch Get Deployment Groups Input Structure
   property_count: 2
   slug: amazon-codedeploy-batch-get-deployment-groups-input-structure
-- name: Amazon Codedeploy Batch Get Deployment Groups Output Structure
+- name: Amazon CodeDeploy Batch Get Deployment Groups Output Structure
   property_count: 2
   slug: amazon-codedeploy-batch-get-deployment-groups-output-structure
-- name: Amazon Codedeploy Batch Get Deployment Instances Input Structure
+- name: Amazon CodeDeploy Batch Get Deployment Instances Input Structure
   property_count: 2
   slug: amazon-codedeploy-batch-get-deployment-instances-input-structure
-- name: Amazon Codedeploy Batch Get Deployment Instances Output Structure
+- name: Amazon CodeDeploy Batch Get Deployment Instances Output Structure
   property_count: 2
   slug: amazon-codedeploy-batch-get-deployment-instances-output-structure
-- name: Amazon Codedeploy Batch Get Deployment Targets Input Structure
+- name: Amazon CodeDeploy Batch Get Deployment Targets Input Structure
   property_count: 2
   slug: amazon-codedeploy-batch-get-deployment-targets-input-structure
-- name: Amazon Codedeploy Batch Get Deployment Targets Output Structure
+- name: Amazon CodeDeploy Batch Get Deployment Targets Output Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-deployment-targets-output-structure
-- name: Amazon Codedeploy Batch Get Deployments Input Structure
+- name: Amazon CodeDeploy Batch Get Deployments Input Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-deployments-input-structure
-- name: Amazon Codedeploy Batch Get Deployments Output Structure
+- name: Amazon CodeDeploy Batch Get Deployments Output Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-deployments-output-structure
-- name: Amazon Codedeploy Batch Get On Premises Instances Input Structure
+- name: Amazon CodeDeploy Batch Get On Premises Instances Input Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-on-premises-instances-input-structure
-- name: Amazon Codedeploy Batch Get On Premises Instances Output Structure
+- name: Amazon CodeDeploy Batch Get On Premises Instances Output Structure
   property_count: 1
   slug: amazon-codedeploy-batch-get-on-premises-instances-output-structure
-- name: Amazon Codedeploy Batch Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Batch Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-batch-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Blue Green Deployment Configuration Structure
+- name: Amazon CodeDeploy Blue Green Deployment Configuration Structure
   property_count: 3
   slug: amazon-codedeploy-blue-green-deployment-configuration-structure
-- name: Amazon Codedeploy Blue Instance Termination Option Structure
+- name: Amazon CodeDeploy Blue Instance Termination Option Structure
   property_count: 2
   slug: amazon-codedeploy-blue-instance-termination-option-structure
-- name: Amazon Codedeploy Boolean Structure
+- name: Amazon CodeDeploy Boolean Structure
   property_count: 0
   slug: amazon-codedeploy-boolean-structure
-- name: Amazon Codedeploy Bucket Name Filter Required Exception Structure
+- name: Amazon CodeDeploy Bucket Name Filter Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-bucket-name-filter-required-exception-structure
-- name: Amazon Codedeploy Bundle Type Structure
+- name: Amazon CodeDeploy Bundle Type Structure
   property_count: 0
   slug: amazon-codedeploy-bundle-type-structure
-- name: Amazon Codedeploy Cloud Formation Resource Type Structure
+- name: Amazon CodeDeploy Cloud Formation Resource Type Structure
   property_count: 0
   slug: amazon-codedeploy-cloud-formation-resource-type-structure
-- name: Amazon Codedeploy Cloud Formation Target Structure
+- name: Amazon CodeDeploy Cloud Formation Target Structure
   property_count: 7
   slug: amazon-codedeploy-cloud-formation-target-structure
-- name: Amazon Codedeploy Commit Id Structure
+- name: Amazon CodeDeploy Commit Id Structure
   property_count: 0
   slug: amazon-codedeploy-commit-id-structure
-- name: Amazon Codedeploy Compute Platform Structure
+- name: Amazon CodeDeploy Compute Platform Structure
   property_count: 0
   slug: amazon-codedeploy-compute-platform-structure
-- name: Amazon Codedeploy Continue Deployment Input Structure
+- name: Amazon CodeDeploy Continue Deployment Input Structure
   property_count: 2
   slug: amazon-codedeploy-continue-deployment-input-structure
-- name: Amazon Codedeploy Create Application Input Structure
+- name: Amazon CodeDeploy Create Application Input Structure
   property_count: 3
   slug: amazon-codedeploy-create-application-input-structure
-- name: Amazon Codedeploy Create Application Output Structure
+- name: Amazon CodeDeploy Create Application Output Structure
   property_count: 1
   slug: amazon-codedeploy-create-application-output-structure
-- name: Amazon Codedeploy Create Application Request Structure
+- name: Amazon CodeDeploy Create Application Request Structure
   property_count: 2
   slug: amazon-codedeploy-create-application-request-structure
-- name: Amazon Codedeploy Create Application Response Structure
+- name: Amazon CodeDeploy Create Application Response Structure
   property_count: 1
   slug: amazon-codedeploy-create-application-response-structure
-- name: Amazon Codedeploy Create Deployment Config Input Structure
+- name: Amazon CodeDeploy Create Deployment Config Input Structure
   property_count: 4
   slug: amazon-codedeploy-create-deployment-config-input-structure
-- name: Amazon Codedeploy Create Deployment Config Output Structure
+- name: Amazon CodeDeploy Create Deployment Config Output Structure
   property_count: 1
   slug: amazon-codedeploy-create-deployment-config-output-structure
-- name: Amazon Codedeploy Create Deployment Group Input Structure
+- name: Amazon CodeDeploy Create Deployment Group Input Structure
   property_count: 18
   slug: amazon-codedeploy-create-deployment-group-input-structure
-- name: Amazon Codedeploy Create Deployment Group Output Structure
+- name: Amazon CodeDeploy Create Deployment Group Output Structure
   property_count: 1
   slug: amazon-codedeploy-create-deployment-group-output-structure
-- name: Amazon Codedeploy Create Deployment Input Structure
+- name: Amazon CodeDeploy Create Deployment Input Structure
   property_count: 11
   slug: amazon-codedeploy-create-deployment-input-structure
-- name: Amazon Codedeploy Create Deployment Output Structure
+- name: Amazon CodeDeploy Create Deployment Output Structure
   property_count: 1
   slug: amazon-codedeploy-create-deployment-output-structure
-- name: Amazon Codedeploy Create Deployment Request Structure
+- name: Amazon CodeDeploy Create Deployment Request Structure
   property_count: 5
   slug: amazon-codedeploy-create-deployment-request-structure
-- name: Amazon Codedeploy Create Deployment Response Structure
+- name: Amazon CodeDeploy Create Deployment Response Structure
   property_count: 1
   slug: amazon-codedeploy-create-deployment-response-structure
-- name: Amazon Codedeploy Delete Application Input Structure
+- name: Amazon CodeDeploy Delete Application Input Structure
   property_count: 1
   slug: amazon-codedeploy-delete-application-input-structure
-- name: Amazon Codedeploy Delete Deployment Config Input Structure
+- name: Amazon CodeDeploy Delete Deployment Config Input Structure
   property_count: 1
   slug: amazon-codedeploy-delete-deployment-config-input-structure
-- name: Amazon Codedeploy Delete Deployment Group Input Structure
+- name: Amazon CodeDeploy Delete Deployment Group Input Structure
   property_count: 2
   slug: amazon-codedeploy-delete-deployment-group-input-structure
-- name: Amazon Codedeploy Delete Deployment Group Output Structure
+- name: Amazon CodeDeploy Delete Deployment Group Output Structure
   property_count: 1
   slug: amazon-codedeploy-delete-deployment-group-output-structure
-- name: Amazon Codedeploy Delete Git Hub Account Token Input Structure
+- name: Amazon CodeDeploy Delete Git Hub Account Token Input Structure
   property_count: 1
   slug: amazon-codedeploy-delete-git-hub-account-token-input-structure
-- name: Amazon Codedeploy Delete Git Hub Account Token Output Structure
+- name: Amazon CodeDeploy Delete Git Hub Account Token Output Structure
   property_count: 1
   slug: amazon-codedeploy-delete-git-hub-account-token-output-structure
-- name: Amazon Codedeploy Delete Resources By External Id Input Structure
+- name: Amazon CodeDeploy Delete Resources By External Id Input Structure
   property_count: 1
   slug: amazon-codedeploy-delete-resources-by-external-id-input-structure
-- name: Amazon Codedeploy Delete Resources By External Id Output Structure
+- name: Amazon CodeDeploy Delete Resources By External Id Output Structure
   property_count: 0
   slug: amazon-codedeploy-delete-resources-by-external-id-output-structure
-- name: Amazon Codedeploy Deployment Already Completed Exception Structure
+- name: Amazon CodeDeploy Deployment Already Completed Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-already-completed-exception-structure
-- name: Amazon Codedeploy Deployment Config Already Exists Exception Structure
+- name: Amazon CodeDeploy Deployment Config Already Exists Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-already-exists-exception-structure
-- name: Amazon Codedeploy Deployment Config Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Deployment Config Does Not Exist Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-does-not-exist-exception-structure
-- name: Amazon Codedeploy Deployment Config Id Structure
+- name: Amazon CodeDeploy Deployment Config Id Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-id-structure
-- name: Amazon Codedeploy Deployment Config In Use Exception Structure
+- name: Amazon CodeDeploy Deployment Config In Use Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-in-use-exception-structure
-- name: Amazon Codedeploy Deployment Config Info Structure
+- name: Amazon CodeDeploy Deployment Config Info Structure
   property_count: 6
   slug: amazon-codedeploy-deployment-config-info-structure
-- name: Amazon Codedeploy Deployment Config Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Deployment Config Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Deployment Config Name Required Exception Structure
+- name: Amazon CodeDeploy Deployment Config Name Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-name-required-exception-structure
-- name: Amazon Codedeploy Deployment Config Name Structure
+- name: Amazon CodeDeploy Deployment Config Name Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-config-name-structure
-- name: Amazon Codedeploy Deployment Configs List Structure
+- name: Amazon CodeDeploy Deployment Configs List Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-configs-list-structure
-- name: Amazon Codedeploy Deployment Creator Structure
+- name: Amazon CodeDeploy Deployment Creator Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-creator-structure
-- name: Amazon Codedeploy Deployment Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Deployment Does Not Exist Exception Structure
   property_count: 1
   slug: amazon-codedeploy-deployment-does-not-exist-exception-structure
-- name: Amazon Codedeploy Deployment Group Already Exists Exception Structure
+- name: Amazon CodeDeploy Deployment Group Already Exists Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-already-exists-exception-structure
-- name: Amazon Codedeploy Deployment Group Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Deployment Group Does Not Exist Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-does-not-exist-exception-structure
-- name: Amazon Codedeploy Deployment Group Id Structure
+- name: Amazon CodeDeploy Deployment Group Id Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-id-structure
-- name: Amazon Codedeploy Deployment Group Info List Structure
+- name: Amazon CodeDeploy Deployment Group Info List Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-info-list-structure
-- name: Amazon Codedeploy Deployment Group Info Structure
+- name: Amazon CodeDeploy Deployment Group Info Structure
   property_count: 22
   slug: amazon-codedeploy-deployment-group-info-structure
-- name: Amazon Codedeploy Deployment Group Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Deployment Group Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Deployment Group Name Required Exception Structure
+- name: Amazon CodeDeploy Deployment Group Name Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-name-required-exception-structure
-- name: Amazon Codedeploy Deployment Group Name Structure
+- name: Amazon CodeDeploy Deployment Group Name Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-group-name-structure
-- name: Amazon Codedeploy Deployment Groups List Structure
+- name: Amazon CodeDeploy Deployment Groups List Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-groups-list-structure
-- name: Amazon Codedeploy Deployment Id Required Exception Structure
+- name: Amazon CodeDeploy Deployment Id Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-id-required-exception-structure
-- name: Amazon Codedeploy Deployment Id Structure
+- name: Amazon CodeDeploy Deployment Id Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-id-structure
-- name: Amazon Codedeploy Deployment Info Structure
+- name: Amazon CodeDeploy Deployment Info Structure
   property_count: 30
   slug: amazon-codedeploy-deployment-info-structure
-- name: Amazon Codedeploy Deployment Is Not In Ready State Exception Structure
+- name: Amazon CodeDeploy Deployment Is Not In Ready State Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-is-not-in-ready-state-exception-structure
-- name: Amazon Codedeploy Deployment Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Deployment Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Deployment Not Started Exception Structure
+- name: Amazon CodeDeploy Deployment Not Started Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-not-started-exception-structure
-- name: Amazon Codedeploy Deployment Option Structure
+- name: Amazon CodeDeploy Deployment Option Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-option-structure
-- name: Amazon Codedeploy Deployment Overview Structure
+- name: Amazon CodeDeploy Deployment Overview Structure
   property_count: 6
   slug: amazon-codedeploy-deployment-overview-structure
-- name: Amazon Codedeploy Deployment Ready Action Structure
+- name: Amazon CodeDeploy Deployment Ready Action Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-ready-action-structure
-- name: Amazon Codedeploy Deployment Ready Option Structure
+- name: Amazon CodeDeploy Deployment Ready Option Structure
   property_count: 2
   slug: amazon-codedeploy-deployment-ready-option-structure
-- name: Amazon Codedeploy Deployment Status List Structure
+- name: Amazon CodeDeploy Deployment Status List Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-status-list-structure
-- name: Amazon Codedeploy Deployment Status Message List Structure
+- name: Amazon CodeDeploy Deployment Status Message List Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-status-message-list-structure
-- name: Amazon Codedeploy Deployment Status Structure
+- name: Amazon CodeDeploy Deployment Status Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-status-structure
-- name: Amazon Codedeploy Deployment Style Structure
+- name: Amazon CodeDeploy Deployment Style Structure
   property_count: 2
   slug: amazon-codedeploy-deployment-style-structure
-- name: Amazon Codedeploy Deployment Target Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Deployment Target Does Not Exist Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-target-does-not-exist-exception-structure
-- name: Amazon Codedeploy Deployment Target Id Required Exception Structure
+- name: Amazon CodeDeploy Deployment Target Id Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-target-id-required-exception-structure
-- name: Amazon Codedeploy Deployment Target List Size Exceeded Exception Structure
+- name: Amazon CodeDeploy Deployment Target List Size Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-target-list-size-exceeded-exception-structure
-- name: Amazon Codedeploy Deployment Target List Structure
+- name: Amazon CodeDeploy Deployment Target List Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-target-list-structure
-- name: Amazon Codedeploy Deployment Target Structure
+- name: Amazon CodeDeploy Deployment Target Structure
   property_count: 5
   slug: amazon-codedeploy-deployment-target-structure
-- name: Amazon Codedeploy Deployment Target Type Structure
+- name: Amazon CodeDeploy Deployment Target Type Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-target-type-structure
-- name: Amazon Codedeploy Deployment Type Structure
+- name: Amazon CodeDeploy Deployment Type Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-type-structure
-- name: Amazon Codedeploy Deployment Wait Type Structure
+- name: Amazon CodeDeploy Deployment Wait Type Structure
   property_count: 0
   slug: amazon-codedeploy-deployment-wait-type-structure
-- name: Amazon Codedeploy Deployments Info List Structure
+- name: Amazon CodeDeploy Deployments Info List Structure
   property_count: 0
   slug: amazon-codedeploy-deployments-info-list-structure
-- name: Amazon Codedeploy Deployments List Structure
+- name: Amazon CodeDeploy Deployments List Structure
   property_count: 0
   slug: amazon-codedeploy-deployments-list-structure
-- name: Amazon Codedeploy Deregister On Premises Instance Input Structure
+- name: Amazon CodeDeploy Deregister On Premises Instance Input Structure
   property_count: 1
   slug: amazon-codedeploy-deregister-on-premises-instance-input-structure
-- name: Amazon Codedeploy Description Structure
+- name: Amazon CodeDeploy Description Structure
   property_count: 0
   slug: amazon-codedeploy-description-structure
-- name: Amazon Codedeploy Description Too Long Exception Structure
+- name: Amazon CodeDeploy Description Too Long Exception Structure
   property_count: 0
   slug: amazon-codedeploy-description-too-long-exception-structure
-- name: Amazon Codedeploy Diagnostics Structure
+- name: Amazon CodeDeploy Diagnostics Structure
   property_count: 4
   slug: amazon-codedeploy-diagnostics-structure
-- name: Amazon Codedeploy Duration Structure
+- name: Amazon CodeDeploy Duration Structure
   property_count: 0
   slug: amazon-codedeploy-duration-structure
-- name: Amazon Codedeploy E Tag Structure
+- name: Amazon CodeDeploy E Tag Structure
   property_count: 0
   slug: amazon-codedeploy-e-tag-structure
-- name: Amazon Codedeploy Ec2 Tag Filter List Structure
+- name: Amazon CodeDeploy Ec2 Tag Filter List Structure
   property_count: 0
   slug: amazon-codedeploy-ec2-tag-filter-list-structure
-- name: Amazon Codedeploy Ec2 Tag Filter Structure
+- name: Amazon CodeDeploy Ec2 Tag Filter Structure
   property_count: 3
   slug: amazon-codedeploy-ec2-tag-filter-structure
-- name: Amazon Codedeploy Ec2 Tag Filter Type Structure
+- name: Amazon CodeDeploy Ec2 Tag Filter Type Structure
   property_count: 0
   slug: amazon-codedeploy-ec2-tag-filter-type-structure
-- name: Amazon Codedeploy Ec2 Tag Set List Structure
+- name: Amazon CodeDeploy Ec2 Tag Set List Structure
   property_count: 0
   slug: amazon-codedeploy-ec2-tag-set-list-structure
-- name: Amazon Codedeploy Ec2 Tag Set Structure
+- name: Amazon CodeDeploy Ec2 Tag Set Structure
   property_count: 1
   slug: amazon-codedeploy-ec2-tag-set-structure
-- name: Amazon Codedeploy Ecs Cluster Name Structure
+- name: Amazon CodeDeploy Ecs Cluster Name Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-cluster-name-structure
-- name: Amazon Codedeploy Ecs Service List Structure
+- name: Amazon CodeDeploy Ecs Service List Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-service-list-structure
-- name: Amazon Codedeploy Ecs Service Mapping Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Ecs Service Mapping Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-service-mapping-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Ecs Service Name Structure
+- name: Amazon CodeDeploy Ecs Service Name Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-service-name-structure
-- name: Amazon Codedeploy Ecs Service Structure
+- name: Amazon CodeDeploy Ecs Service Structure
   property_count: 2
   slug: amazon-codedeploy-ecs-service-structure
-- name: Amazon Codedeploy Ecs Target Structure
+- name: Amazon CodeDeploy Ecs Target Structure
   property_count: 7
   slug: amazon-codedeploy-ecs-target-structure
-- name: Amazon Codedeploy Ecs Task Set Count Structure
+- name: Amazon CodeDeploy Ecs Task Set Count Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-task-set-count-structure
-- name: Amazon Codedeploy Ecs Task Set Identifier Structure
+- name: Amazon CodeDeploy Ecs Task Set Identifier Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-task-set-identifier-structure
-- name: Amazon Codedeploy Ecs Task Set List Structure
+- name: Amazon CodeDeploy Ecs Task Set List Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-task-set-list-structure
-- name: Amazon Codedeploy Ecs Task Set Status Structure
+- name: Amazon CodeDeploy Ecs Task Set Status Structure
   property_count: 0
   slug: amazon-codedeploy-ecs-task-set-status-structure
-- name: Amazon Codedeploy Ecs Task Set Structure
+- name: Amazon CodeDeploy Ecs Task Set Structure
   property_count: 8
   slug: amazon-codedeploy-ecs-task-set-structure
-- name: Amazon Codedeploy Elb Info List Structure
+- name: Amazon CodeDeploy Elb Info List Structure
   property_count: 0
   slug: amazon-codedeploy-elb-info-list-structure
-- name: Amazon Codedeploy Elb Info Structure
+- name: Amazon CodeDeploy Elb Info Structure
   property_count: 1
   slug: amazon-codedeploy-elb-info-structure
-- name: Amazon Codedeploy Elb Name Structure
+- name: Amazon CodeDeploy Elb Name Structure
   property_count: 0
   slug: amazon-codedeploy-elb-name-structure
-- name: Amazon Codedeploy Error Code Structure
+- name: Amazon CodeDeploy Error Code Structure
   property_count: 0
   slug: amazon-codedeploy-error-code-structure
-- name: Amazon Codedeploy Error Information Structure
+- name: Amazon CodeDeploy Error Information Structure
   property_count: 2
   slug: amazon-codedeploy-error-information-structure
-- name: Amazon Codedeploy Error Message Structure
+- name: Amazon CodeDeploy Error Message Structure
   property_count: 0
   slug: amazon-codedeploy-error-message-structure
-- name: Amazon Codedeploy External Id Structure
+- name: Amazon CodeDeploy External Id Structure
   property_count: 0
   slug: amazon-codedeploy-external-id-structure
-- name: Amazon Codedeploy File Exists Behavior Structure
+- name: Amazon CodeDeploy File Exists Behavior Structure
   property_count: 0
   slug: amazon-codedeploy-file-exists-behavior-structure
-- name: Amazon Codedeploy Filter Value List Structure
+- name: Amazon CodeDeploy Filter Value List Structure
   property_count: 0
   slug: amazon-codedeploy-filter-value-list-structure
-- name: Amazon Codedeploy Filter Value Structure
+- name: Amazon CodeDeploy Filter Value Structure
   property_count: 0
   slug: amazon-codedeploy-filter-value-structure
-- name: Amazon Codedeploy Generic Revision Info Structure
+- name: Amazon CodeDeploy Generic Revision Info Structure
   property_count: 5
   slug: amazon-codedeploy-generic-revision-info-structure
-- name: Amazon Codedeploy Get Application Input Structure
+- name: Amazon CodeDeploy Get Application Input Structure
   property_count: 1
   slug: amazon-codedeploy-get-application-input-structure
-- name: Amazon Codedeploy Get Application Output Structure
+- name: Amazon CodeDeploy Get Application Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-application-output-structure
-- name: Amazon Codedeploy Get Application Response Structure
+- name: Amazon CodeDeploy Get Application Response Structure
   property_count: 1
   slug: amazon-codedeploy-get-application-response-structure
-- name: Amazon Codedeploy Get Application Revision Input Structure
+- name: Amazon CodeDeploy Get Application Revision Input Structure
   property_count: 2
   slug: amazon-codedeploy-get-application-revision-input-structure
-- name: Amazon Codedeploy Get Application Revision Output Structure
+- name: Amazon CodeDeploy Get Application Revision Output Structure
   property_count: 3
   slug: amazon-codedeploy-get-application-revision-output-structure
-- name: Amazon Codedeploy Get Deployment Config Input Structure
+- name: Amazon CodeDeploy Get Deployment Config Input Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-config-input-structure
-- name: Amazon Codedeploy Get Deployment Config Output Structure
+- name: Amazon CodeDeploy Get Deployment Config Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-config-output-structure
-- name: Amazon Codedeploy Get Deployment Group Input Structure
+- name: Amazon CodeDeploy Get Deployment Group Input Structure
   property_count: 2
   slug: amazon-codedeploy-get-deployment-group-input-structure
-- name: Amazon Codedeploy Get Deployment Group Output Structure
+- name: Amazon CodeDeploy Get Deployment Group Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-group-output-structure
-- name: Amazon Codedeploy Get Deployment Input Structure
+- name: Amazon CodeDeploy Get Deployment Input Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-input-structure
-- name: Amazon Codedeploy Get Deployment Instance Input Structure
+- name: Amazon CodeDeploy Get Deployment Instance Input Structure
   property_count: 2
   slug: amazon-codedeploy-get-deployment-instance-input-structure
-- name: Amazon Codedeploy Get Deployment Instance Output Structure
+- name: Amazon CodeDeploy Get Deployment Instance Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-instance-output-structure
-- name: Amazon Codedeploy Get Deployment Output Structure
+- name: Amazon CodeDeploy Get Deployment Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-output-structure
-- name: Amazon Codedeploy Get Deployment Response Structure
+- name: Amazon CodeDeploy Get Deployment Response Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-response-structure
-- name: Amazon Codedeploy Get Deployment Target Input Structure
+- name: Amazon CodeDeploy Get Deployment Target Input Structure
   property_count: 2
   slug: amazon-codedeploy-get-deployment-target-input-structure
-- name: Amazon Codedeploy Get Deployment Target Output Structure
+- name: Amazon CodeDeploy Get Deployment Target Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-deployment-target-output-structure
-- name: Amazon Codedeploy Get On Premises Instance Input Structure
+- name: Amazon CodeDeploy Get On Premises Instance Input Structure
   property_count: 1
   slug: amazon-codedeploy-get-on-premises-instance-input-structure
-- name: Amazon Codedeploy Get On Premises Instance Output Structure
+- name: Amazon CodeDeploy Get On Premises Instance Output Structure
   property_count: 1
   slug: amazon-codedeploy-get-on-premises-instance-output-structure
-- name: Amazon Codedeploy Git Hub Account Token Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Git Hub Account Token Does Not Exist Exception Structure
   property_count: 0
   slug: amazon-codedeploy-git-hub-account-token-does-not-exist-exception-structure
-- name: Amazon Codedeploy Git Hub Account Token Name List Structure
+- name: Amazon CodeDeploy Git Hub Account Token Name List Structure
   property_count: 0
   slug: amazon-codedeploy-git-hub-account-token-name-list-structure
-- name: Amazon Codedeploy Git Hub Account Token Name Required Exception Structure
+- name: Amazon CodeDeploy Git Hub Account Token Name Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-git-hub-account-token-name-required-exception-structure
-- name: Amazon Codedeploy Git Hub Account Token Name Structure
+- name: Amazon CodeDeploy Git Hub Account Token Name Structure
   property_count: 0
   slug: amazon-codedeploy-git-hub-account-token-name-structure
-- name: Amazon Codedeploy Git Hub Location Structure
+- name: Amazon CodeDeploy Git Hub Location Structure
   property_count: 2
   slug: amazon-codedeploy-git-hub-location-structure
-- name: Amazon Codedeploy Green Fleet Provisioning Action Structure
+- name: Amazon CodeDeploy Green Fleet Provisioning Action Structure
   property_count: 0
   slug: amazon-codedeploy-green-fleet-provisioning-action-structure
-- name: Amazon Codedeploy Green Fleet Provisioning Option Structure
+- name: Amazon CodeDeploy Green Fleet Provisioning Option Structure
   property_count: 1
   slug: amazon-codedeploy-green-fleet-provisioning-option-structure
-- name: Amazon Codedeploy Iam Arn Required Exception Structure
+- name: Amazon CodeDeploy Iam Arn Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-iam-arn-required-exception-structure
-- name: Amazon Codedeploy Iam Session Arn Already Registered Exception Structure
+- name: Amazon CodeDeploy Iam Session Arn Already Registered Exception Structure
   property_count: 0
   slug: amazon-codedeploy-iam-session-arn-already-registered-exception-structure
-- name: Amazon Codedeploy Iam Session Arn Structure
+- name: Amazon CodeDeploy Iam Session Arn Structure
   property_count: 0
   slug: amazon-codedeploy-iam-session-arn-structure
-- name: Amazon Codedeploy Iam User Arn Already Registered Exception Structure
+- name: Amazon CodeDeploy Iam User Arn Already Registered Exception Structure
   property_count: 0
   slug: amazon-codedeploy-iam-user-arn-already-registered-exception-structure
-- name: Amazon Codedeploy Iam User Arn Required Exception Structure
+- name: Amazon CodeDeploy Iam User Arn Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-iam-user-arn-required-exception-structure
-- name: Amazon Codedeploy Iam User Arn Structure
+- name: Amazon CodeDeploy Iam User Arn Structure
   property_count: 0
   slug: amazon-codedeploy-iam-user-arn-structure
-- name: Amazon Codedeploy Instance Action Structure
+- name: Amazon CodeDeploy Instance Action Structure
   property_count: 0
   slug: amazon-codedeploy-instance-action-structure
-- name: Amazon Codedeploy Instance Arn Structure
+- name: Amazon CodeDeploy Instance Arn Structure
   property_count: 0
   slug: amazon-codedeploy-instance-arn-structure
-- name: Amazon Codedeploy Instance Count Structure
+- name: Amazon CodeDeploy Instance Count Structure
   property_count: 0
   slug: amazon-codedeploy-instance-count-structure
-- name: Amazon Codedeploy Instance Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Instance Does Not Exist Exception Structure
   property_count: 0
   slug: amazon-codedeploy-instance-does-not-exist-exception-structure
-- name: Amazon Codedeploy Instance Id Required Exception Structure
+- name: Amazon CodeDeploy Instance Id Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-instance-id-required-exception-structure
-- name: Amazon Codedeploy Instance Id Structure
+- name: Amazon CodeDeploy Instance Id Structure
   property_count: 0
   slug: amazon-codedeploy-instance-id-structure
-- name: Amazon Codedeploy Instance Info List Structure
+- name: Amazon CodeDeploy Instance Info List Structure
   property_count: 0
   slug: amazon-codedeploy-instance-info-list-structure
-- name: Amazon Codedeploy Instance Info Structure
+- name: Amazon CodeDeploy Instance Info Structure
   property_count: 7
   slug: amazon-codedeploy-instance-info-structure
-- name: Amazon Codedeploy Instance Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Instance Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-instance-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Instance Name Already Registered Exception Structure
+- name: Amazon CodeDeploy Instance Name Already Registered Exception Structure
   property_count: 0
   slug: amazon-codedeploy-instance-name-already-registered-exception-structure
-- name: Amazon Codedeploy Instance Name List Structure
+- name: Amazon CodeDeploy Instance Name List Structure
   property_count: 0
   slug: amazon-codedeploy-instance-name-list-structure
-- name: Amazon Codedeploy Instance Name Required Exception Structure
+- name: Amazon CodeDeploy Instance Name Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-instance-name-required-exception-structure
-- name: Amazon Codedeploy Instance Name Structure
+- name: Amazon CodeDeploy Instance Name Structure
   property_count: 0
   slug: amazon-codedeploy-instance-name-structure
-- name: Amazon Codedeploy Instance Not Registered Exception Structure
+- name: Amazon CodeDeploy Instance Not Registered Exception Structure
   property_count: 0
   slug: amazon-codedeploy-instance-not-registered-exception-structure
-- name: Amazon Codedeploy Instance Status List Structure
+- name: Amazon CodeDeploy Instance Status List Structure
   property_count: 0
   slug: amazon-codedeploy-instance-status-list-structure
-- name: Amazon Codedeploy Instance Status Structure
+- name: Amazon CodeDeploy Instance Status Structure
   property_count: 0
   slug: amazon-codedeploy-instance-status-structure
-- name: Amazon Codedeploy Instance Summary List Structure
+- name: Amazon CodeDeploy Instance Summary List Structure
   property_count: 0
   slug: amazon-codedeploy-instance-summary-list-structure
-- name: Amazon Codedeploy Instance Summary Structure
+- name: Amazon CodeDeploy Instance Summary Structure
   property_count: 6
   slug: amazon-codedeploy-instance-summary-structure
-- name: Amazon Codedeploy Instance Target Structure
+- name: Amazon CodeDeploy Instance Target Structure
   property_count: 7
   slug: amazon-codedeploy-instance-target-structure
-- name: Amazon Codedeploy Instance Type List Structure
+- name: Amazon CodeDeploy Instance Type List Structure
   property_count: 0
   slug: amazon-codedeploy-instance-type-list-structure
-- name: Amazon Codedeploy Instance Type Structure
+- name: Amazon CodeDeploy Instance Type Structure
   property_count: 0
   slug: amazon-codedeploy-instance-type-structure
-- name: Amazon Codedeploy Instances List Structure
+- name: Amazon CodeDeploy Instances List Structure
   property_count: 0
   slug: amazon-codedeploy-instances-list-structure
-- name: Amazon Codedeploy Invalid Alarm Config Exception Structure
+- name: Amazon CodeDeploy Invalid Alarm Config Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-alarm-config-exception-structure
-- name: Amazon Codedeploy Invalid Application Name Exception Structure
+- name: Amazon CodeDeploy Invalid Application Name Exception Structure
   property_count: 1
   slug: amazon-codedeploy-invalid-application-name-exception-structure
-- name: Amazon Codedeploy Invalid Arn Exception Structure
+- name: Amazon CodeDeploy Invalid Arn Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-arn-exception-structure
-- name: Amazon Codedeploy Invalid Auto Rollback Config Exception Structure
+- name: Amazon CodeDeploy Invalid Auto Rollback Config Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-auto-rollback-config-exception-structure
-- name: Amazon Codedeploy Invalid Auto Scaling Group Exception Structure
+- name: Amazon CodeDeploy Invalid Auto Scaling Group Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-auto-scaling-group-exception-structure
-- name: Amazon Codedeploy Invalid Blue Green Deployment Configuration Exception Structure
+- name: Amazon CodeDeploy Invalid Blue Green Deployment Configuration Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-blue-green-deployment-configuration-exception-structure
-- name: Amazon Codedeploy Invalid Bucket Name Filter Exception Structure
+- name: Amazon CodeDeploy Invalid Bucket Name Filter Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-bucket-name-filter-exception-structure
-- name: Amazon Codedeploy Invalid Compute Platform Exception Structure
+- name: Amazon CodeDeploy Invalid Compute Platform Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-compute-platform-exception-structure
-- name: Amazon Codedeploy Invalid Deployed State Filter Exception Structure
+- name: Amazon CodeDeploy Invalid Deployed State Filter Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployed-state-filter-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Config Name Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Config Name Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployment-config-name-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Group Name Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Group Name Exception Structure
   property_count: 1
   slug: amazon-codedeploy-invalid-deployment-group-name-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Id Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Id Exception Structure
   property_count: 1
   slug: amazon-codedeploy-invalid-deployment-id-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Instance Type Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Instance Type Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployment-instance-type-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Status Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Status Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployment-status-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Style Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Style Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployment-style-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Target Id Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Target Id Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployment-target-id-exception-structure
-- name: Amazon Codedeploy Invalid Deployment Wait Type Exception Structure
+- name: Amazon CodeDeploy Invalid Deployment Wait Type Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-deployment-wait-type-exception-structure
-- name: Amazon Codedeploy Invalid Ec2 Tag Combination Exception Structure
+- name: Amazon CodeDeploy Invalid Ec2 Tag Combination Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-ec2-tag-combination-exception-structure
-- name: Amazon Codedeploy Invalid Ec2 Tag Exception Structure
+- name: Amazon CodeDeploy Invalid Ec2 Tag Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-ec2-tag-exception-structure
-- name: Amazon Codedeploy Invalid Ecs Service Exception Structure
+- name: Amazon CodeDeploy Invalid Ecs Service Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-ecs-service-exception-structure
-- name: Amazon Codedeploy Invalid External Id Exception Structure
+- name: Amazon CodeDeploy Invalid External Id Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-external-id-exception-structure
-- name: Amazon Codedeploy Invalid File Exists Behavior Exception Structure
+- name: Amazon CodeDeploy Invalid File Exists Behavior Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-file-exists-behavior-exception-structure
-- name: Amazon Codedeploy Invalid Git Hub Account Token Exception Structure
+- name: Amazon CodeDeploy Invalid Git Hub Account Token Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-git-hub-account-token-exception-structure
-- name: Amazon Codedeploy Invalid Git Hub Account Token Name Exception Structure
+- name: Amazon CodeDeploy Invalid Git Hub Account Token Name Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-git-hub-account-token-name-exception-structure
-- name: Amazon Codedeploy Invalid Iam Session Arn Exception Structure
+- name: Amazon CodeDeploy Invalid Iam Session Arn Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-iam-session-arn-exception-structure
-- name: Amazon Codedeploy Invalid Iam User Arn Exception Structure
+- name: Amazon CodeDeploy Invalid Iam User Arn Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-iam-user-arn-exception-structure
-- name: Amazon Codedeploy Invalid Ignore Application Stop Failures Value Exception Structure
+- name: Amazon CodeDeploy Invalid Ignore Application Stop Failures Value Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-ignore-application-stop-failures-value-exception-structure
-- name: Amazon Codedeploy Invalid Instance Name Exception Structure
+- name: Amazon CodeDeploy Invalid Instance Name Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-instance-name-exception-structure
-- name: Amazon Codedeploy Invalid Instance Status Exception Structure
+- name: Amazon CodeDeploy Invalid Instance Status Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-instance-status-exception-structure
-- name: Amazon Codedeploy Invalid Instance Type Exception Structure
+- name: Amazon CodeDeploy Invalid Instance Type Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-instance-type-exception-structure
-- name: Amazon Codedeploy Invalid Key Prefix Filter Exception Structure
+- name: Amazon CodeDeploy Invalid Key Prefix Filter Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-key-prefix-filter-exception-structure
-- name: Amazon Codedeploy Invalid Lifecycle Event Hook Execution Id Exception Structure
+- name: Amazon CodeDeploy Invalid Lifecycle Event Hook Execution Id Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-lifecycle-event-hook-execution-id-exception-structure
-- name: Amazon Codedeploy Invalid Lifecycle Event Hook Execution Status Exception Structure
+- name: Amazon CodeDeploy Invalid Lifecycle Event Hook Execution Status Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-lifecycle-event-hook-execution-status-exception-structure
-- name: Amazon Codedeploy Invalid Load Balancer Info Exception Structure
+- name: Amazon CodeDeploy Invalid Load Balancer Info Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-load-balancer-info-exception-structure
-- name: Amazon Codedeploy Invalid Minimum Healthy Host Value Exception Structure
+- name: Amazon CodeDeploy Invalid Minimum Healthy Host Value Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-minimum-healthy-host-value-exception-structure
-- name: Amazon Codedeploy Invalid Next Token Exception Structure
+- name: Amazon CodeDeploy Invalid Next Token Exception Structure
   property_count: 1
   slug: amazon-codedeploy-invalid-next-token-exception-structure
-- name: Amazon Codedeploy Invalid On Premises Tag Combination Exception Structure
+- name: Amazon CodeDeploy Invalid On Premises Tag Combination Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-on-premises-tag-combination-exception-structure
-- name: Amazon Codedeploy Invalid Operation Exception Structure
+- name: Amazon CodeDeploy Invalid Operation Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-operation-exception-structure
-- name: Amazon Codedeploy Invalid Registration Status Exception Structure
+- name: Amazon CodeDeploy Invalid Registration Status Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-registration-status-exception-structure
-- name: Amazon Codedeploy Invalid Revision Exception Structure
+- name: Amazon CodeDeploy Invalid Revision Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-revision-exception-structure
-- name: Amazon Codedeploy Invalid Role Exception Structure
+- name: Amazon CodeDeploy Invalid Role Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-role-exception-structure
-- name: Amazon Codedeploy Invalid Sort By Exception Structure
+- name: Amazon CodeDeploy Invalid Sort By Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-sort-by-exception-structure
-- name: Amazon Codedeploy Invalid Sort Order Exception Structure
+- name: Amazon CodeDeploy Invalid Sort Order Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-sort-order-exception-structure
-- name: Amazon Codedeploy Invalid Tag Exception Structure
+- name: Amazon CodeDeploy Invalid Tag Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-tag-exception-structure
-- name: Amazon Codedeploy Invalid Tag Filter Exception Structure
+- name: Amazon CodeDeploy Invalid Tag Filter Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-tag-filter-exception-structure
-- name: Amazon Codedeploy Invalid Tags To Add Exception Structure
+- name: Amazon CodeDeploy Invalid Tags To Add Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-tags-to-add-exception-structure
-- name: Amazon Codedeploy Invalid Target Filter Name Exception Structure
+- name: Amazon CodeDeploy Invalid Target Filter Name Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-target-filter-name-exception-structure
-- name: Amazon Codedeploy Invalid Target Group Pair Exception Structure
+- name: Amazon CodeDeploy Invalid Target Group Pair Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-target-group-pair-exception-structure
-- name: Amazon Codedeploy Invalid Target Instances Exception Structure
+- name: Amazon CodeDeploy Invalid Target Instances Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-target-instances-exception-structure
-- name: Amazon Codedeploy Invalid Time Range Exception Structure
+- name: Amazon CodeDeploy Invalid Time Range Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-time-range-exception-structure
-- name: Amazon Codedeploy Invalid Traffic Routing Configuration Exception Structure
+- name: Amazon CodeDeploy Invalid Traffic Routing Configuration Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-traffic-routing-configuration-exception-structure
-- name: Amazon Codedeploy Invalid Trigger Config Exception Structure
+- name: Amazon CodeDeploy Invalid Trigger Config Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-trigger-config-exception-structure
-- name: Amazon Codedeploy Invalid Update Outdated Instances Only Value Exception Structure
+- name: Amazon CodeDeploy Invalid Update Outdated Instances Only Value Exception Structure
   property_count: 0
   slug: amazon-codedeploy-invalid-update-outdated-instances-only-value-exception-structure
-- name: Amazon Codedeploy Key Structure
+- name: Amazon CodeDeploy Key Structure
   property_count: 0
   slug: amazon-codedeploy-key-structure
-- name: Amazon Codedeploy Lambda Function Alias Structure
+- name: Amazon CodeDeploy Lambda Function Alias Structure
   property_count: 0
   slug: amazon-codedeploy-lambda-function-alias-structure
-- name: Amazon Codedeploy Lambda Function Info Structure
+- name: Amazon CodeDeploy Lambda Function Info Structure
   property_count: 5
   slug: amazon-codedeploy-lambda-function-info-structure
-- name: Amazon Codedeploy Lambda Function Name Structure
+- name: Amazon CodeDeploy Lambda Function Name Structure
   property_count: 0
   slug: amazon-codedeploy-lambda-function-name-structure
-- name: Amazon Codedeploy Lambda Target Structure
+- name: Amazon CodeDeploy Lambda Target Structure
   property_count: 7
   slug: amazon-codedeploy-lambda-target-structure
-- name: Amazon Codedeploy Last Deployment Info Structure
+- name: Amazon CodeDeploy Last Deployment Info Structure
   property_count: 4
   slug: amazon-codedeploy-last-deployment-info-structure
-- name: Amazon Codedeploy Lifecycle Error Code Structure
+- name: Amazon CodeDeploy Lifecycle Error Code Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-error-code-structure
-- name: Amazon Codedeploy Lifecycle Event Already Completed Exception Structure
+- name: Amazon CodeDeploy Lifecycle Event Already Completed Exception Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-event-already-completed-exception-structure
-- name: Amazon Codedeploy Lifecycle Event Hook Execution Id Structure
+- name: Amazon CodeDeploy Lifecycle Event Hook Execution Id Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-event-hook-execution-id-structure
-- name: Amazon Codedeploy Lifecycle Event List Structure
+- name: Amazon CodeDeploy Lifecycle Event List Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-event-list-structure
-- name: Amazon Codedeploy Lifecycle Event Name Structure
+- name: Amazon CodeDeploy Lifecycle Event Name Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-event-name-structure
-- name: Amazon Codedeploy Lifecycle Event Status Structure
+- name: Amazon CodeDeploy Lifecycle Event Status Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-event-status-structure
-- name: Amazon Codedeploy Lifecycle Event Structure
+- name: Amazon CodeDeploy Lifecycle Event Structure
   property_count: 5
   slug: amazon-codedeploy-lifecycle-event-structure
-- name: Amazon Codedeploy Lifecycle Hook Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Lifecycle Hook Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-hook-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Lifecycle Message Structure
+- name: Amazon CodeDeploy Lifecycle Message Structure
   property_count: 0
   slug: amazon-codedeploy-lifecycle-message-structure
-- name: Amazon Codedeploy List Application Revisions Input Structure
+- name: Amazon CodeDeploy List Application Revisions Input Structure
   property_count: 7
   slug: amazon-codedeploy-list-application-revisions-input-structure
-- name: Amazon Codedeploy List Application Revisions Output Structure
+- name: Amazon CodeDeploy List Application Revisions Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-application-revisions-output-structure
-- name: Amazon Codedeploy List Applications Input Structure
+- name: Amazon CodeDeploy List Applications Input Structure
   property_count: 1
   slug: amazon-codedeploy-list-applications-input-structure
-- name: Amazon Codedeploy List Applications Output Structure
+- name: Amazon CodeDeploy List Applications Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-applications-output-structure
-- name: Amazon Codedeploy List Applications Response Structure
+- name: Amazon CodeDeploy List Applications Response Structure
   property_count: 2
   slug: amazon-codedeploy-list-applications-response-structure
-- name: Amazon Codedeploy List Deployment Configs Input Structure
+- name: Amazon CodeDeploy List Deployment Configs Input Structure
   property_count: 1
   slug: amazon-codedeploy-list-deployment-configs-input-structure
-- name: Amazon Codedeploy List Deployment Configs Output Structure
+- name: Amazon CodeDeploy List Deployment Configs Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-deployment-configs-output-structure
-- name: Amazon Codedeploy List Deployment Groups Input Structure
+- name: Amazon CodeDeploy List Deployment Groups Input Structure
   property_count: 2
   slug: amazon-codedeploy-list-deployment-groups-input-structure
-- name: Amazon Codedeploy List Deployment Groups Output Structure
+- name: Amazon CodeDeploy List Deployment Groups Output Structure
   property_count: 3
   slug: amazon-codedeploy-list-deployment-groups-output-structure
-- name: Amazon Codedeploy List Deployment Instances Input Structure
+- name: Amazon CodeDeploy List Deployment Instances Input Structure
   property_count: 4
   slug: amazon-codedeploy-list-deployment-instances-input-structure
-- name: Amazon Codedeploy List Deployment Instances Output Structure
+- name: Amazon CodeDeploy List Deployment Instances Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-deployment-instances-output-structure
-- name: Amazon Codedeploy List Deployment Targets Input Structure
+- name: Amazon CodeDeploy List Deployment Targets Input Structure
   property_count: 3
   slug: amazon-codedeploy-list-deployment-targets-input-structure
-- name: Amazon Codedeploy List Deployment Targets Output Structure
+- name: Amazon CodeDeploy List Deployment Targets Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-deployment-targets-output-structure
-- name: Amazon Codedeploy List Deployments Input Structure
+- name: Amazon CodeDeploy List Deployments Input Structure
   property_count: 6
   slug: amazon-codedeploy-list-deployments-input-structure
-- name: Amazon Codedeploy List Deployments Output Structure
+- name: Amazon CodeDeploy List Deployments Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-deployments-output-structure
-- name: Amazon Codedeploy List Deployments Response Structure
+- name: Amazon CodeDeploy List Deployments Response Structure
   property_count: 2
   slug: amazon-codedeploy-list-deployments-response-structure
-- name: Amazon Codedeploy List Git Hub Account Token Names Input Structure
+- name: Amazon CodeDeploy List Git Hub Account Token Names Input Structure
   property_count: 1
   slug: amazon-codedeploy-list-git-hub-account-token-names-input-structure
-- name: Amazon Codedeploy List Git Hub Account Token Names Output Structure
+- name: Amazon CodeDeploy List Git Hub Account Token Names Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-git-hub-account-token-names-output-structure
-- name: Amazon Codedeploy List On Premises Instances Input Structure
+- name: Amazon CodeDeploy List On Premises Instances Input Structure
   property_count: 3
   slug: amazon-codedeploy-list-on-premises-instances-input-structure
-- name: Amazon Codedeploy List On Premises Instances Output Structure
+- name: Amazon CodeDeploy List On Premises Instances Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-on-premises-instances-output-structure
-- name: Amazon Codedeploy List State Filter Action Structure
+- name: Amazon CodeDeploy List State Filter Action Structure
   property_count: 0
   slug: amazon-codedeploy-list-state-filter-action-structure
-- name: Amazon Codedeploy List Tags For Resource Input Structure
+- name: Amazon CodeDeploy List Tags For Resource Input Structure
   property_count: 2
   slug: amazon-codedeploy-list-tags-for-resource-input-structure
-- name: Amazon Codedeploy List Tags For Resource Output Structure
+- name: Amazon CodeDeploy List Tags For Resource Output Structure
   property_count: 2
   slug: amazon-codedeploy-list-tags-for-resource-output-structure
-- name: Amazon Codedeploy Listener Arn List Structure
+- name: Amazon CodeDeploy Listener Arn List Structure
   property_count: 0
   slug: amazon-codedeploy-listener-arn-list-structure
-- name: Amazon Codedeploy Listener Arn Structure
+- name: Amazon CodeDeploy Listener Arn Structure
   property_count: 0
   slug: amazon-codedeploy-listener-arn-structure
-- name: Amazon Codedeploy Load Balancer Info Structure
+- name: Amazon CodeDeploy Load Balancer Info Structure
   property_count: 3
   slug: amazon-codedeploy-load-balancer-info-structure
-- name: Amazon Codedeploy Log Tail Structure
+- name: Amazon CodeDeploy Log Tail Structure
   property_count: 0
   slug: amazon-codedeploy-log-tail-structure
-- name: Amazon Codedeploy Message Structure
+- name: Amazon CodeDeploy Message Structure
   property_count: 0
   slug: amazon-codedeploy-message-structure
-- name: Amazon Codedeploy Minimum Healthy Hosts Structure
+- name: Amazon CodeDeploy Minimum Healthy Hosts Structure
   property_count: 2
   slug: amazon-codedeploy-minimum-healthy-hosts-structure
-- name: Amazon Codedeploy Minimum Healthy Hosts Type Structure
+- name: Amazon CodeDeploy Minimum Healthy Hosts Type Structure
   property_count: 0
   slug: amazon-codedeploy-minimum-healthy-hosts-type-structure
-- name: Amazon Codedeploy Minimum Healthy Hosts Value Structure
+- name: Amazon CodeDeploy Minimum Healthy Hosts Value Structure
   property_count: 0
   slug: amazon-codedeploy-minimum-healthy-hosts-value-structure
-- name: Amazon Codedeploy Multiple Iam Arns Provided Exception Structure
+- name: Amazon CodeDeploy Multiple Iam Arns Provided Exception Structure
   property_count: 0
   slug: amazon-codedeploy-multiple-iam-arns-provided-exception-structure
-- name: Amazon Codedeploy Next Token Structure
+- name: Amazon CodeDeploy Next Token Structure
   property_count: 0
   slug: amazon-codedeploy-next-token-structure
-- name: Amazon Codedeploy Nullable Boolean Structure
+- name: Amazon CodeDeploy Nullable Boolean Structure
   property_count: 0
   slug: amazon-codedeploy-nullable-boolean-structure
-- name: Amazon Codedeploy On Premises Tag Set List Structure
+- name: Amazon CodeDeploy On Premises Tag Set List Structure
   property_count: 0
   slug: amazon-codedeploy-on-premises-tag-set-list-structure
-- name: Amazon Codedeploy On Premises Tag Set Structure
+- name: Amazon CodeDeploy On Premises Tag Set Structure
   property_count: 1
   slug: amazon-codedeploy-on-premises-tag-set-structure
-- name: Amazon Codedeploy Operation Not Supported Exception Structure
+- name: Amazon CodeDeploy Operation Not Supported Exception Structure
   property_count: 0
   slug: amazon-codedeploy-operation-not-supported-exception-structure
-- name: Amazon Codedeploy Outdated Instances Strategy Structure
+- name: Amazon CodeDeploy Outdated Instances Strategy Structure
   property_count: 0
   slug: amazon-codedeploy-outdated-instances-strategy-structure
-- name: Amazon Codedeploy Percentage Structure
+- name: Amazon CodeDeploy Percentage Structure
   property_count: 0
   slug: amazon-codedeploy-percentage-structure
-- name: Amazon Codedeploy Put Lifecycle Event Hook Execution Status Input Structure
+- name: Amazon CodeDeploy Put Lifecycle Event Hook Execution Status Input Structure
   property_count: 3
   slug: amazon-codedeploy-put-lifecycle-event-hook-execution-status-input-structure
-- name: Amazon Codedeploy Put Lifecycle Event Hook Execution Status Output Structure
+- name: Amazon CodeDeploy Put Lifecycle Event Hook Execution Status Output Structure
   property_count: 1
   slug: amazon-codedeploy-put-lifecycle-event-hook-execution-status-output-structure
-- name: Amazon Codedeploy Raw String Content Structure
+- name: Amazon CodeDeploy Raw String Content Structure
   property_count: 0
   slug: amazon-codedeploy-raw-string-content-structure
-- name: Amazon Codedeploy Raw String Sha256 Structure
+- name: Amazon CodeDeploy Raw String Sha256 Structure
   property_count: 0
   slug: amazon-codedeploy-raw-string-sha256-structure
-- name: Amazon Codedeploy Raw String Structure
+- name: Amazon CodeDeploy Raw String Structure
   property_count: 2
   slug: amazon-codedeploy-raw-string-structure
-- name: Amazon Codedeploy Register Application Revision Input Structure
+- name: Amazon CodeDeploy Register Application Revision Input Structure
   property_count: 3
   slug: amazon-codedeploy-register-application-revision-input-structure
-- name: Amazon Codedeploy Register On Premises Instance Input Structure
+- name: Amazon CodeDeploy Register On Premises Instance Input Structure
   property_count: 3
   slug: amazon-codedeploy-register-on-premises-instance-input-structure
-- name: Amazon Codedeploy Registration Status Structure
+- name: Amazon CodeDeploy Registration Status Structure
   property_count: 0
   slug: amazon-codedeploy-registration-status-structure
-- name: Amazon Codedeploy Related Deployments Structure
+- name: Amazon CodeDeploy Related Deployments Structure
   property_count: 2
   slug: amazon-codedeploy-related-deployments-structure
-- name: Amazon Codedeploy Remove Tags From On Premises Instances Input Structure
+- name: Amazon CodeDeploy Remove Tags From On Premises Instances Input Structure
   property_count: 2
   slug: amazon-codedeploy-remove-tags-from-on-premises-instances-input-structure
-- name: Amazon Codedeploy Repository Structure
+- name: Amazon CodeDeploy Repository Structure
   property_count: 0
   slug: amazon-codedeploy-repository-structure
-- name: Amazon Codedeploy Resource Arn Required Exception Structure
+- name: Amazon CodeDeploy Resource Arn Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-resource-arn-required-exception-structure
-- name: Amazon Codedeploy Resource Validation Exception Structure
+- name: Amazon CodeDeploy Resource Validation Exception Structure
   property_count: 0
   slug: amazon-codedeploy-resource-validation-exception-structure
-- name: Amazon Codedeploy Revision Does Not Exist Exception Structure
+- name: Amazon CodeDeploy Revision Does Not Exist Exception Structure
   property_count: 0
   slug: amazon-codedeploy-revision-does-not-exist-exception-structure
-- name: Amazon Codedeploy Revision Info List Structure
+- name: Amazon CodeDeploy Revision Info List Structure
   property_count: 0
   slug: amazon-codedeploy-revision-info-list-structure
-- name: Amazon Codedeploy Revision Info Structure
+- name: Amazon CodeDeploy Revision Info Structure
   property_count: 2
   slug: amazon-codedeploy-revision-info-structure
-- name: Amazon Codedeploy Revision Location List Structure
+- name: Amazon CodeDeploy Revision Location List Structure
   property_count: 0
   slug: amazon-codedeploy-revision-location-list-structure
-- name: Amazon Codedeploy Revision Location Structure
+- name: Amazon CodeDeploy Revision Location Structure
   property_count: 5
   slug: amazon-codedeploy-revision-location-structure
-- name: Amazon Codedeploy Revision Location Type Structure
+- name: Amazon CodeDeploy Revision Location Type Structure
   property_count: 0
   slug: amazon-codedeploy-revision-location-type-structure
-- name: Amazon Codedeploy Revision Required Exception Structure
+- name: Amazon CodeDeploy Revision Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-revision-required-exception-structure
-- name: Amazon Codedeploy Role Required Exception Structure
+- name: Amazon CodeDeploy Role Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-role-required-exception-structure
-- name: Amazon Codedeploy Role Structure
+- name: Amazon CodeDeploy Role Structure
   property_count: 0
   slug: amazon-codedeploy-role-structure
-- name: Amazon Codedeploy Rollback Info Structure
+- name: Amazon CodeDeploy Rollback Info Structure
   property_count: 3
   slug: amazon-codedeploy-rollback-info-structure
-- name: Amazon Codedeploy S3 Bucket Structure
+- name: Amazon CodeDeploy S3 Bucket Structure
   property_count: 0
   slug: amazon-codedeploy-s3-bucket-structure
-- name: Amazon Codedeploy S3 Key Structure
+- name: Amazon CodeDeploy S3 Key Structure
   property_count: 0
   slug: amazon-codedeploy-s3-key-structure
-- name: Amazon Codedeploy S3 Location Structure
+- name: Amazon CodeDeploy S3 Location Structure
   property_count: 5
   slug: amazon-codedeploy-s3-location-structure
-- name: Amazon Codedeploy Script Name Structure
+- name: Amazon CodeDeploy Script Name Structure
   property_count: 0
   slug: amazon-codedeploy-script-name-structure
-- name: Amazon Codedeploy Skip Wait Time For Instance Termination Input Structure
+- name: Amazon CodeDeploy Skip Wait Time For Instance Termination Input Structure
   property_count: 1
   slug: amazon-codedeploy-skip-wait-time-for-instance-termination-input-structure
-- name: Amazon Codedeploy Sort Order Structure
+- name: Amazon CodeDeploy Sort Order Structure
   property_count: 0
   slug: amazon-codedeploy-sort-order-structure
-- name: Amazon Codedeploy Stop Deployment Input Structure
+- name: Amazon CodeDeploy Stop Deployment Input Structure
   property_count: 2
   slug: amazon-codedeploy-stop-deployment-input-structure
-- name: Amazon Codedeploy Stop Deployment Output Structure
+- name: Amazon CodeDeploy Stop Deployment Output Structure
   property_count: 2
   slug: amazon-codedeploy-stop-deployment-output-structure
-- name: Amazon Codedeploy Stop Status Structure
+- name: Amazon CodeDeploy Stop Status Structure
   property_count: 0
   slug: amazon-codedeploy-stop-status-structure
-- name: Amazon Codedeploy Tag Filter List Structure
+- name: Amazon CodeDeploy Tag Filter List Structure
   property_count: 0
   slug: amazon-codedeploy-tag-filter-list-structure
-- name: Amazon Codedeploy Tag Filter Structure
+- name: Amazon CodeDeploy Tag Filter Structure
   property_count: 3
   slug: amazon-codedeploy-tag-filter-structure
-- name: Amazon Codedeploy Tag Filter Type Structure
+- name: Amazon CodeDeploy Tag Filter Type Structure
   property_count: 0
   slug: amazon-codedeploy-tag-filter-type-structure
-- name: Amazon Codedeploy Tag Key List Structure
+- name: Amazon CodeDeploy Tag Key List Structure
   property_count: 0
   slug: amazon-codedeploy-tag-key-list-structure
-- name: Amazon Codedeploy Tag Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Tag Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-tag-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Tag List Structure
+- name: Amazon CodeDeploy Tag List Structure
   property_count: 0
   slug: amazon-codedeploy-tag-list-structure
-- name: Amazon Codedeploy Tag Required Exception Structure
+- name: Amazon CodeDeploy Tag Required Exception Structure
   property_count: 0
   slug: amazon-codedeploy-tag-required-exception-structure
-- name: Amazon Codedeploy Tag Resource Input Structure
+- name: Amazon CodeDeploy Tag Resource Input Structure
   property_count: 2
   slug: amazon-codedeploy-tag-resource-input-structure
-- name: Amazon Codedeploy Tag Resource Output Structure
+- name: Amazon CodeDeploy Tag Resource Output Structure
   property_count: 0
   slug: amazon-codedeploy-tag-resource-output-structure
-- name: Amazon Codedeploy Tag Set List Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Tag Set List Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-tag-set-list-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Tag Structure
+- name: Amazon CodeDeploy Tag Structure
   property_count: 2
   slug: amazon-codedeploy-tag-structure
-- name: Amazon Codedeploy Target Arn Structure
+- name: Amazon CodeDeploy Target Arn Structure
   property_count: 0
   slug: amazon-codedeploy-target-arn-structure
-- name: Amazon Codedeploy Target Filter Name Structure
+- name: Amazon CodeDeploy Target Filter Name Structure
   property_count: 0
   slug: amazon-codedeploy-target-filter-name-structure
-- name: Amazon Codedeploy Target Filters Structure
+- name: Amazon CodeDeploy Target Filters Structure
   property_count: 0
   slug: amazon-codedeploy-target-filters-structure
-- name: Amazon Codedeploy Target Group Info List Structure
+- name: Amazon CodeDeploy Target Group Info List Structure
   property_count: 0
   slug: amazon-codedeploy-target-group-info-list-structure
-- name: Amazon Codedeploy Target Group Info Structure
+- name: Amazon CodeDeploy Target Group Info Structure
   property_count: 1
   slug: amazon-codedeploy-target-group-info-structure
-- name: Amazon Codedeploy Target Group Name Structure
+- name: Amazon CodeDeploy Target Group Name Structure
   property_count: 0
   slug: amazon-codedeploy-target-group-name-structure
-- name: Amazon Codedeploy Target Group Pair Info List Structure
+- name: Amazon CodeDeploy Target Group Pair Info List Structure
   property_count: 0
   slug: amazon-codedeploy-target-group-pair-info-list-structure
-- name: Amazon Codedeploy Target Group Pair Info Structure
+- name: Amazon CodeDeploy Target Group Pair Info Structure
   property_count: 3
   slug: amazon-codedeploy-target-group-pair-info-structure
-- name: Amazon Codedeploy Target Id List Structure
+- name: Amazon CodeDeploy Target Id List Structure
   property_count: 0
   slug: amazon-codedeploy-target-id-list-structure
-- name: Amazon Codedeploy Target Id Structure
+- name: Amazon CodeDeploy Target Id Structure
   property_count: 0
   slug: amazon-codedeploy-target-id-structure
-- name: Amazon Codedeploy Target Instances Structure
+- name: Amazon CodeDeploy Target Instances Structure
   property_count: 3
   slug: amazon-codedeploy-target-instances-structure
-- name: Amazon Codedeploy Target Label Structure
+- name: Amazon CodeDeploy Target Label Structure
   property_count: 0
   slug: amazon-codedeploy-target-label-structure
-- name: Amazon Codedeploy Target Status Structure
+- name: Amazon CodeDeploy Target Status Structure
   property_count: 0
   slug: amazon-codedeploy-target-status-structure
-- name: Amazon Codedeploy Time Based Canary Structure
+- name: Amazon CodeDeploy Time Based Canary Structure
   property_count: 2
   slug: amazon-codedeploy-time-based-canary-structure
-- name: Amazon Codedeploy Time Based Linear Structure
+- name: Amazon CodeDeploy Time Based Linear Structure
   property_count: 2
   slug: amazon-codedeploy-time-based-linear-structure
-- name: Amazon Codedeploy Time Range Structure
+- name: Amazon CodeDeploy Time Range Structure
   property_count: 2
   slug: amazon-codedeploy-time-range-structure
-- name: Amazon Codedeploy Time Structure
+- name: Amazon CodeDeploy Time Structure
   property_count: 0
   slug: amazon-codedeploy-time-structure
-- name: Amazon Codedeploy Timestamp Structure
+- name: Amazon CodeDeploy Timestamp Structure
   property_count: 0
   slug: amazon-codedeploy-timestamp-structure
-- name: Amazon Codedeploy Traffic Route Structure
+- name: Amazon CodeDeploy Traffic Route Structure
   property_count: 1
   slug: amazon-codedeploy-traffic-route-structure
-- name: Amazon Codedeploy Traffic Routing Config Structure
+- name: Amazon CodeDeploy Traffic Routing Config Structure
   property_count: 3
   slug: amazon-codedeploy-traffic-routing-config-structure
-- name: Amazon Codedeploy Traffic Routing Type Structure
+- name: Amazon CodeDeploy Traffic Routing Type Structure
   property_count: 0
   slug: amazon-codedeploy-traffic-routing-type-structure
-- name: Amazon Codedeploy Traffic Weight Structure
+- name: Amazon CodeDeploy Traffic Weight Structure
   property_count: 0
   slug: amazon-codedeploy-traffic-weight-structure
-- name: Amazon Codedeploy Trigger Config List Structure
+- name: Amazon CodeDeploy Trigger Config List Structure
   property_count: 0
   slug: amazon-codedeploy-trigger-config-list-structure
-- name: Amazon Codedeploy Trigger Config Structure
+- name: Amazon CodeDeploy Trigger Config Structure
   property_count: 3
   slug: amazon-codedeploy-trigger-config-structure
-- name: Amazon Codedeploy Trigger Event Type List Structure
+- name: Amazon CodeDeploy Trigger Event Type List Structure
   property_count: 0
   slug: amazon-codedeploy-trigger-event-type-list-structure
-- name: Amazon Codedeploy Trigger Event Type Structure
+- name: Amazon CodeDeploy Trigger Event Type Structure
   property_count: 0
   slug: amazon-codedeploy-trigger-event-type-structure
-- name: Amazon Codedeploy Trigger Name Structure
+- name: Amazon CodeDeploy Trigger Name Structure
   property_count: 0
   slug: amazon-codedeploy-trigger-name-structure
-- name: Amazon Codedeploy Trigger Target Arn Structure
+- name: Amazon CodeDeploy Trigger Target Arn Structure
   property_count: 0
   slug: amazon-codedeploy-trigger-target-arn-structure
-- name: Amazon Codedeploy Trigger Targets Limit Exceeded Exception Structure
+- name: Amazon CodeDeploy Trigger Targets Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codedeploy-trigger-targets-limit-exceeded-exception-structure
-- name: Amazon Codedeploy Unsupported Action For Deployment Type Exception Structure
+- name: Amazon CodeDeploy Unsupported Action For Deployment Type Exception Structure
   property_count: 0
   slug: amazon-codedeploy-unsupported-action-for-deployment-type-exception-structure
-- name: Amazon Codedeploy Untag Resource Input Structure
+- name: Amazon CodeDeploy Untag Resource Input Structure
   property_count: 2
   slug: amazon-codedeploy-untag-resource-input-structure
-- name: Amazon Codedeploy Untag Resource Output Structure
+- name: Amazon CodeDeploy Untag Resource Output Structure
   property_count: 0
   slug: amazon-codedeploy-untag-resource-output-structure
-- name: Amazon Codedeploy Update Application Input Structure
+- name: Amazon CodeDeploy Update Application Input Structure
   property_count: 2
   slug: amazon-codedeploy-update-application-input-structure
-- name: Amazon Codedeploy Update Deployment Group Input Structure
+- name: Amazon CodeDeploy Update Deployment Group Input Structure
   property_count: 18
   slug: amazon-codedeploy-update-deployment-group-input-structure
-- name: Amazon Codedeploy Update Deployment Group Output Structure
+- name: Amazon CodeDeploy Update Deployment Group Output Structure
   property_count: 1
   slug: amazon-codedeploy-update-deployment-group-output-structure
-- name: Amazon Codedeploy Value Structure
+- name: Amazon CodeDeploy Value Structure
   property_count: 0
   slug: amazon-codedeploy-value-structure
-- name: Amazon Codedeploy Version Id Structure
+- name: Amazon CodeDeploy Version Id Structure
   property_count: 0
   slug: amazon-codedeploy-version-id-structure
-- name: Amazon Codedeploy Version Structure
+- name: Amazon CodeDeploy Version Structure
   property_count: 0
   slug: amazon-codedeploy-version-structure
-- name: Amazon Codedeploy Wait Time In Mins Structure
+- name: Amazon CodeDeploy Wait Time In Mins Structure
   property_count: 0
   slug: amazon-codedeploy-wait-time-in-mins-structure
 jsonld:
@@ -3402,18 +3525,22 @@ modified: '2026-09-16'
 name: Amazon CodeDeploy
 nav: Providers
 network: true
-overview: 'Amazon CodeDeploy publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API, Deployments API, and AWS CodeDeploy API. Tagged areas include Amazon, Amazon Web Services, Deployment, DevOps, and CI/CD.
+overview: 'Amazon CodeDeploy is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Applications API, Deployments API, and AWS CodeDeploy API. Tagged areas include Amazon, Amazon Web Services, Deployment, DevOps, and CI/CD.
 
 
-  The Amazon CodeDeploy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon CodeDeploy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon CodeDeploy''s developer surface includes authentication, getting-started guide, pricing, developer console, developer portal, documentation, engineering blog, and 28 more developer resources.'
+  Amazon CodeDeploy''s developer surface includes changelog, CLI, support, API reference, authentication, getting-started guide, pricing, and 52 more developer resources.'
 plans:
-- name: Amazon Codedeploy Plans Pricing
+- name: Amazon CodeDeploy Plans Pricing
   plan_count: 2
   slug: amazon-codedeploy-plans-pricing
-random_paper: 3
+random_paper: 13
+rate_limits:
+- limit_count: 33
+  name: Amazon CodeDeploy Rate Limits
+  slug: amazon-codedeploy-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -3427,6 +3554,18 @@ rules:
     warn: 3
   slug: amazon-codedeploy-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon CodeDeploy API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-codedeploy-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3439,37 +3578,54 @@ rules:
     warn: 9
   slug: amazon-codedeploy-spectral-rules
 score:
-  band: strong
-  composite: 62.4
+  band: exemplar
+  composite: 80.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 75.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.54
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 65.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 50.0
+    artifact_dirs: 47
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 62.2
-    developer_ergonomics: 60.7
-    discoverability: 73.2
-    operational_transparency: 28.9
+    contract_quality: 79.5
+    developer_ergonomics: 79.8
+    discoverability: 80.4
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  previous_composite: 80.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 60.0
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -3477,8 +3633,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3486,19 +3642,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-codedeploy/amazon-codedeploy-2026-07-25T195954.png
 security:
 - kind: authentication
-  name: Amazon Codedeploy Authentication
+  name: Amazon CodeDeploy Authentication
   slug: amazon-codedeploy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Codedeploy Domain Security
+  name: Amazon CodeDeploy Domain Security
   slug: amazon-codedeploy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Codedeploy Vulnerability Disclosure
+  name: Amazon CodeDeploy Vulnerability Disclosure
   slug: amazon-codedeploy-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Codedeploy Trust Center
+  name: Amazon CodeDeploy Trust Center
   slug: amazon-codedeploy-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-codedeploy

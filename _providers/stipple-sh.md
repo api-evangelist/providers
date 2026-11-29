@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 2
-  name: Stipple Sh Agentic Access
+  name: stipple-sh Agentic Access
   operation_count: 117
   slug: stipple-sh-agentic-access
   summary_line: 117 operations · 45 acting · 2 human-in-the-loop
@@ -49,11 +53,13 @@ api_count: 1
 apis:
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Card.json API from stipple-sh — 1 operation(s) for agent card.json.
   name: stipple-sh Agent Card.json API
   slug: stipple-sh-agent-card-json-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent.json API from stipple-sh — 1 operation(s) for agent.json.
   name: stipple-sh Agent.json API
   slug: stipple-sh-agent-json-api
@@ -79,21 +85,25 @@ apis:
   slug: stipple-sh-companies-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from stipple-sh — 1 operation(s) for health.
   name: stipple-sh Health API
   slug: stipple-sh-health-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The Healthz API from stipple-sh — 1 operation(s) for healthz.
   name: stipple-sh Healthz API
   slug: stipple-sh-healthz-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: Self-serve API keys and usage metering.
   name: stipple-sh Keys & usage API
   slug: stipple-sh-keys-usage-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The Livez API from stipple-sh — 1 operation(s) for livez.
   name: stipple-sh Livez API
   slug: stipple-sh-livez-api
@@ -114,16 +124,23 @@ apis:
   slug: stipple-sh-orgs-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tenders API from stipple-sh — 24 operation(s) for tenders.
   name: stipple-sh Tenders API
   slug: stipple-sh-tenders-api
 - baseURL: https://www.stipple.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from stipple-sh — 2 operation(s) for .well known.
   name: stipple-sh .well Known API
   slug: stipple-sh-well-known-api
-artifact_total: 29
+artifact_total: 37
 common:
+- group: other
+  href: https://artifacts.apis.io/stipple-sh/capabilities/stipple-sh-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/stipple-sh-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/stipple-sh/agentic-access/stipple-sh-agentic-access.yml
   title: ''
@@ -248,6 +265,31 @@ common:
   title: ''
   type: ChangeLog
   url: https://www.stipple.sh/changelog
+- group: commercial
+  href: https://artifacts.apis.io/stipple-sh/terms/stipple-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stipple-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stipple-sh/privacy/stipple-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stipple-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stipple-sh/eligibility/stipple-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stipple-sh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stipple-sh/ai-preferences/stipple-sh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stipple-sh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stipple-sh/data-license/stipple-sh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stipple-sh-data-license.yml
 created: '2026-10-29'
 description: Stipple.sh is an Australian‑focused platform that aggregates and publishes government procurement opportunities, tenders, and grant programmes across all Australian states and territories. It provides searchable listings, detailed resource pages, and tools for businesses and consultants to discover, track, and respond to public sector contracts and funding opportunities. The service includes up‑to‑date data on tender release dates, response timelines, and buyer information, helping users stay informed and competitive in the public procurement market.
 image: https://www.stipple.sh/og-image.png
@@ -255,9 +297,33 @@ json_schemas:
 - name: Body_upload_bid_files_v1_bids__bid__files_post
   property_count: 3
   slug: stipple-sh-body-upload-bid-files-v1-bids-bid-files-post
+- name: Body_upload_org_documents_v1_orgs__org__documents_post
+  property_count: 2
+  slug: stipple-sh-body-upload-org-documents-v1-orgs-org-documents-post
+- name: CheckoutBody
+  property_count: 1
+  slug: stipple-sh-checkout-body
+- name: CompanyResolveBody
+  property_count: 2
+  slug: stipple-sh-company-resolve-body
 - name: ContactBody
   property_count: 7
   slug: stipple-sh-contact-body
+- name: CreateKeyBody
+  property_count: 3
+  slug: stipple-sh-create-key-body
+- name: CreateOrgBody
+  property_count: 1
+  slug: stipple-sh-create-org-body
+- name: LinkKeyBody
+  property_count: 1
+  slug: stipple-sh-link-key-body
+- name: OrgDocumentPatch
+  property_count: 1
+  slug: stipple-sh-org-document-patch
+- name: OrgInviteBody
+  property_count: 2
+  slug: stipple-sh-org-invite-body
 - name: RequestLinkBody
   property_count: 4
   slug: stipple-sh-request-link-body
@@ -284,17 +350,17 @@ modified: '2026-10-29'
 name: stipple-sh
 nav: Providers
 network: true
-overview: 'stipple-sh publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Card.json API, Agent.json API, Agents.md API, and 12 more. Tagged areas include Company, Government, Procurement, Tenders, and Australia.
+overview: 'stipple-sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agent Card.json API, Agent.json API, Agents.md API, and 12 more. Tagged areas include Company, Government, Procurement, Tenders, and Australia.
 
 
   The stipple-sh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  stipple-sh''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, pricing, signup flow, and 20 more developer resources.'
-random_paper: 1
+  stipple-sh''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, pricing, signup flow, and 26 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Stipple Sh Rate Limits
+  name: stipple-sh Rate Limits
   slug: stipple-sh-rate-limits
 rules:
 - authorship: generated
@@ -310,23 +376,40 @@ rules:
     warn: 2
   slug: stipple-sh-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.23
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 58.5
-    developer_ergonomics: 32.6
-    discoverability: 75.0
-    operational_transparency: 13.2
+    contract_quality: 65.7
+    developer_ergonomics: 46.9
+    discoverability: 85.0
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -340,7 +423,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.5
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,21 +439,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/stipple-sh/stipple-sh-2026-11-03T143937.png
 security:
 - kind: authentication
-  name: Stipple Sh Authentication
+  name: stipple-sh Authentication
   slug: stipple-sh-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Stipple Sh Domain Security
+  name: stipple-sh Domain Security
   slug: stipple-sh-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

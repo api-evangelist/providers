@@ -14,12 +14,11 @@ created: '2025'
 description: SFTP is a technology or concept used in computing and information technology to address specific technical challenges. It provides capabilities that help practitioners build, manage, or improve systems and processes in their domain.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sftp.png
 layout: provider
-modified: '2025'
 name: SFTP
 nav: Providers
 network: true
 overview: SFTP is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include SFTP.
-random_paper: 13
+random_paper: 3
 slug: sftp
 tags:
 - SFTP

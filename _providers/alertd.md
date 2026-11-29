@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AlertD provides a REST API for monitoring and alerting on AWS resources; the API is gated behind authentication and not publicly documented.
@@ -93,6 +97,11 @@ common:
   title: ''
   type: Blog
   url: https://www.alertd.ai/blog
+- group: other
+  href: https://artifacts.apis.io/alertd/privacy/alertd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alertd-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: The API endpoints require authentication tokens and return 403 Missing Authentication Token, indicating the contract is behind a login wall.
@@ -112,25 +121,36 @@ network: true
 overview: 'AlertD is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Security, Cloud, Amazon Web Services, and DevOps.
 
 
-  AlertD''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, and 5 more developer resources.'
+  AlertD''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, and 6 more developer resources.'
 random_paper: 12
 score:
   band: emerging
-  composite: 14.2
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 19.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.98
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 34.5
-    discoverability: 66.1
+    developer_ergonomics: 50.0
+    discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -138,7 +158,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.7
+  previous_composite: 19.0
   provenance:
     mcp: derived
   regulatory:
@@ -146,9 +166,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,11 +177,11 @@ score:
 screenshot: https://apis.io/screenshots/alertd/alertd-2026-11-03T120611.png
 security:
 - kind: authentication
-  name: Alertd Authentication
+  name: AlertD Authentication
   slug: alertd-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Alertd Domain Security
+  name: AlertD Domain Security
   slug: alertd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: alertd

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The agent-facing commerce surface of L-Nutra's direct-to-consumer ProLon storefront. An anonymous MCP endpoint at https://prolonlife.com/api/ucp/mcp implements Universal Commerce Protocol 2026-04-08 a
@@ -169,6 +173,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/l-nutra-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/l-nutra/terms/l-nutra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/l-nutra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/l-nutra/privacy/l-nutra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/l-nutra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/l-nutra/eligibility/l-nutra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/l-nutra-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/l-nutra/data-license/l-nutra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/l-nutra-data-license.yml
 created: '2026-08-23'
 description: 'L-Nutra, Inc. is a Los Angeles based nutri-technology company founded on the fasting-mimicking diet (FMD) research of Dr. Valter Longo at the USC Longevity Institute. It develops and sells clinically studied nutrition programs — the ProLon 5-Day Fasting Mimicking Diet, Fast Bar and related longevity nutrition products — direct to consumers, to healthcare providers, and through an employer and health-plan channel. L-Nutra is not a developer-platform company and publishes no developer portal, OpenAPI description or API reference of its own. Its machine-readable surface is the agentic-commerce layer of its three Shopify storefronts (prolonlife.com, l-nutrahealth.com and l-nutraprofessional.com): each serves an llms.txt / agents.md agent instruction document, a Universal Commerce Protocol (UCP) discovery profile at /.well-known/ucp, an anonymous MCP endpoint at /api/ucp/mcp exposing thirteen catalog, cart, checkout and order tools, a Shopify Storefront MCP endpoint at /api/mcp,
   and Shopify customer-account OpenID Connect discovery documents.'
@@ -185,26 +209,37 @@ network: true
 overview: 'L-Nutra is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Nutrition, Health, Longevity, and Consumer Products.
 
 
-  L-Nutra''s developer surface includes engineering blog, documentation, support, pricing, signup flow, authentication, and 19 more developer resources.'
+  L-Nutra''s developer surface includes engineering blog, documentation, support, pricing, signup flow, authentication, and 23 more developer resources.'
 plans:
-- name: L Nutra Plans Pricing
+- name: L-Nutra Plans Pricing
   plan_count: 0
   slug: l-nutra-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: L Nutra Rate Limits
+  name: L-Nutra Rate Limits
   slug: l-nutra-rate-limits
 scopes:
-- name: L Nutra Scopes
+- name: L-Nutra Scopes
   scope_count: 4
   slug: l-nutra-scopes
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 27.5
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 25.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.61
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -212,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 27.5
+  previous_composite: 27.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -228,9 +263,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -239,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/l-nutra/l-nutra-2026-09-02T150213.png
 security:
 - kind: authentication
-  name: L Nutra Authentication
+  name: L-Nutra Authentication
   slug: l-nutra-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: L Nutra Domain Security
+  name: L-Nutra Domain Security
   slug: l-nutra-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

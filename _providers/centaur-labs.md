@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 3
@@ -72,6 +76,7 @@ apis:
   slug: centaur-labs-create-and-manage-cases-api
 - baseURL: https://api.centaurlabs.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The Get API Version API from Centaur Labs — 4 operation(s) for get api version.
   name: Centaur Labs Get API Version API
   slug: centaur-labs-get-api-version-api
@@ -127,10 +132,11 @@ apis:
   slug: centaur-labs-test-token-api
 - baseURL: https://api.centaurlabs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Report the running version of the Ingest API.
   name: Centaur Labs Version API
   slug: centaur-labs-version-api
-artifact_total: 46
+artifact_total: 63
 common:
 - group: agent
   href: https://artifacts.apis.io/centaur-labs/agentic-access/centaur-labs-agentic-access.yml
@@ -239,10 +245,30 @@ common:
   title: ''
   type: WellKnown
   url: well-known/centaur-labs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/centaur-labs/privacy/centaur-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centaur-labs-privacy-policy.yml
 created: '2026-07-17'
 description: Centaur Labs (centaur.ai) provides expert data annotation and labeling for healthcare and scientific AI. Its platform combines large crowds of vetted human experts with AI models in a competitive "collective intelligence" model to produce high-quality, aggregated training labels across images, text, audio, video, waveform and DICOM medical imaging. Centaur exposes a public REST API (api.centaurlabs.com) for importing data, creating and managing labeling projects, tasks, cases, gold standards, tags and prelabels, and for downloading aggregated results. The company is SOC 2 Type II audited and HIPAA compliant, was founded by Erik Duhaime out of the MIT Center for Collective Intelligence, and is backed by Accel and Matrix Partners.
 image: https://files.readme.io/90ad1dc-small-Centaur_Labs_black3x.png
 json_schemas:
+- name: AddAssetTagRequest
+  property_count: 3
+  slug: centaur-labs-add-asset-tag-request
+- name: AddAssetToTaskBody
+  property_count: 3
+  slug: centaur-labs-add-asset-to-task-body
+- name: AddAssetToTaskResponse
+  property_count: 1
+  slug: centaur-labs-add-asset-to-task-response
+- name: AddImportsToTaskBody
+  property_count: 3
+  slug: centaur-labs-add-imports-to-task-body
+- name: AddTagRequest
+  property_count: 4
+  slug: centaur-labs-add-tag-request
 - name: CaseResultList
   property_count: 4
   slug: centaur-labs-case-result-list
@@ -255,6 +281,15 @@ json_schemas:
 - name: CommitMasksResponse
   property_count: 2
   slug: centaur-labs-commit-masks-response
+- name: CreateProjectParams
+  property_count: 7
+  slug: centaur-labs-create-project-params
+- name: DatabaseExistingProblem
+  property_count: 6
+  slug: centaur-labs-database-existing-problem
+- name: DuplicateCaseFields
+  property_count: 11
+  slug: centaur-labs-duplicate-case-fields
 - name: ExistingTaskClassification
   property_count: 19
   slug: centaur-labs-existing-task-classification
@@ -273,9 +308,21 @@ json_schemas:
 - name: GeneratePresignedURLsResponse
   property_count: 3
   slug: centaur-labs-generate-presigned-urls-response
+- name: ListAssetTagsResponse
+  property_count: 1
+  slug: centaur-labs-list-asset-tags-response
+- name: ListTagsResponse
+  property_count: 3
+  slug: centaur-labs-list-tags-response
 - name: MessageResponse
   property_count: 1
   slug: centaur-labs-message-response
+- name: ProjectListResponse
+  property_count: 4
+  slug: centaur-labs-project-list-response
+- name: ProjectResponse
+  property_count: 11
+  slug: centaur-labs-project-response
 - name: PublicLoginRequest
   property_count: 2
   slug: centaur-labs-public-login-request
@@ -291,18 +338,33 @@ json_schemas:
 - name: RefreshTokenResponse
   property_count: 1
   slug: centaur-labs-refresh-token-response
+- name: ResponseSummary
+  property_count: 2
+  slug: centaur-labs-response-summary
 - name: ResultListV1
   property_count: 4
   slug: centaur-labs-result-list-v1
 - name: ResultV1
   property_count: 16
   slug: centaur-labs-result-v1
+- name: SetGoldStandardRequest
+  property_count: 1
+  slug: centaur-labs-set-gold-standard-request
+- name: SetGoldStandardResponse
+  property_count: 1
+  slug: centaur-labs-set-gold-standard-response
+- name: SetPreLabelRequest
+  property_count: 1
+  slug: centaur-labs-set-pre-label-request
 - name: TaskClassification_V2
   property_count: 16
   slug: centaur-labs-task-classification-v2
 - name: TaskRange_V2
   property_count: 16
   slug: centaur-labs-task-range-v2
+- name: UpdateProjectParams
+  property_count: 5
+  slug: centaur-labs-update-project-params
 - name: VersionResponse
   property_count: 1
   slug: centaur-labs-version-response
@@ -316,14 +378,14 @@ modified: '2026-07-18'
 name: Centaur Labs
 nav: Providers
 network: true
-overview: 'Centaur Labs publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add and Manage Labels API, Add and Manage Projects API, Add and Manage Tasks API, and 14 more. Tagged areas include Company, Artificial Intelligence, Data Annotation, Data Labeling, and Machine Learning.
+overview: 'Centaur Labs publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Add and Manage Labels API, Add and Manage Projects API, Add and Manage Tasks API, and 14 more. Tagged areas include Company, Artificial Intelligence, Data Annotation, Data Labeling, and Machine Learning.
 
 
   The Centaur Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Centaur Labs'' developer surface includes sandbox, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 17 more developer resources.'
-random_paper: 17
+  Centaur Labs'' developer surface includes sandbox, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 18 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -339,23 +401,40 @@ rules:
   slug: centaur-labs-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 12.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 68.9
-    developer_ergonomics: 53.0
-    discoverability: 79.5
-    operational_transparency: 23.7
-  previous_composite: 46.1
+    contract_quality: 75.4
+    developer_ergonomics: 56.5
+    discoverability: 80.4
+    operational_transparency: 21.4
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,9 +450,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

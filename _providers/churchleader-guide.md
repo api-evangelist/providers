@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documented at the Guides page, providing access to guide resources.
@@ -137,6 +141,26 @@ common:
   title: ''
   type: Website
   url: https://churchleader.guide/
+- group: commercial
+  href: https://artifacts.apis.io/churchleader-guide/terms/churchleader-guide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/churchleader-guide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/churchleader-guide/privacy/churchleader-guide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/churchleader-guide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/churchleader-guide/eligibility/churchleader-guide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/churchleader-guide-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/churchleader-guide/data-license/churchleader-guide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/churchleader-guide-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: OpenAPI document at https://churchleader.guide/openapi.json describes a different product (bicycle.guide) and does not belong to Church Leader Guide.
@@ -172,12 +196,12 @@ overview: 'Church Leader Guide is listed with 2 APIs on the [APIs.io](https://ap
   The Church Leader Guide catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Church Leader Guide''s developer surface includes support, documentation, API reference, and 16 more developer resources.'
+  Church Leader Guide''s developer surface includes support, documentation, API reference, and 20 more developer resources.'
 plans:
-- name: Churchleader Guide Plans Pricing
+- name: Church Leader Guide Plans Pricing
   plan_count: 3
   slug: churchleader-guide-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -192,22 +216,41 @@ rules:
     warn: 1
   slug: churchleader-guide-rules
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 30.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.49
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 17.4
-    developer_ergonomics: 17.1
-    discoverability: 56.7
+    contract_quality: 19.6
+    developer_ergonomics: 27.9
+    discoverability: 66.7
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.5
   provenance:
     conformance: derived
     contracts:
@@ -222,16 +265,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Churchleader Guide Domain Security
+  name: Church Leader Guide Domain Security
   slug: churchleader-guide-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

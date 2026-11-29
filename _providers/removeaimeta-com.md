@@ -1,0 +1,199 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Remove AI Meta metadata removal service
+  name: Remove AI Meta API
+  slug: remove-ai-meta-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/removeaimeta-com/plans/removeaimeta-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/removeaimeta-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/removeaimeta-com/llms/removeaimeta-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/removeaimeta-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/removeaimeta-com/hosts/removeaimeta-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/removeaimeta-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/removeaimeta-com/vendors/removeaimeta-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/removeaimeta-com-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://removeaimeta.com/guides
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://removeaimeta.com/changelog
+- group: auth
+  href: https://artifacts.apis.io/removeaimeta-com/security/removeaimeta-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/removeaimeta-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://removeaimeta.com/
+- group: company
+  title: ''
+  type: About
+  url: https://removeaimeta.com/about
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://removeaimeta.com/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://removeaimeta.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://removeaimeta.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://removeaimeta.com/help
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://removeaimeta.com/faq
+coverage:
+  checked: '2026-11-23'
+  detail: Documentation pages are served as HTML shells requiring JavaScript to render the API reference, preventing machine-readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://removeaimeta.com/guides
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-23'
+description: Remove AI Meta provides a web-based tool that strips AI-generated metadata, EXIF, GPS, and C2PA provenance information from images and documents. Operated by Wlaud Softwave, the service offers a free single-image cleanup and a paid unlimited plan without requiring user accounts. It aims to protect privacy and prevent AI label platforms from tracking image provenance. The platform supports multiple file formats including JPEG, PNG, WebP, HEIC, AVIF, GIF, TIFF, BMP, and also offers PDF and Word document metadata removal.
+image: https://removeaimeta.com/og.png
+layout: provider
+modified: '2026-11-23'
+name: Remove AI Meta
+nav: Providers
+network: true
+overview: 'Remove AI Meta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Privacy, Metadata, Image Processing, and Tools.
+
+
+  Remove AI Meta''s developer surface includes documentation, changelog, pricing, support, FAQ, and 9 more developer resources.'
+plans:
+- name: Remove AI Meta Plans Pricing
+  plan_count: 2
+  slug: removeaimeta-com-plans-pricing
+random_paper: 5
+score:
+  band: emerging
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 19.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.5
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 14.3
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Remove AI Meta Domain Security
+  slug: removeaimeta-com-domain-security
+  summary_line: TLSv1.3
+slug: removeaimeta-com
+tags:
+- Artificial Intelligence
+- Privacy
+- Metadata
+- Image Processing
+- Tools
+website: https://removeaimeta.com/
+---

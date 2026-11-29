@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Flux is a set of continuous and progressive delivery solutions for Kubernetes that are open and extensible, enabling GitOps-based automation for keeping Kubernetes clusters in sync with sources of con
@@ -99,7 +103,7 @@ description: Flux is a set of continuous and progressive delivery solutions for 
 finops:
 - has_sources: false
   method: generated
-  name: Fluxcd Finops
+  name: Flux CD Finops
   primary_unit: request
   service_category: API
   slug: fluxcd-finops
@@ -115,17 +119,28 @@ overview: 'Flux CD is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   Flux CD''s developer surface includes documentation, getting-started guide, engineering blog, and 8 more developer resources.'
 plans:
-- name: Fluxcd Plans Pricing
+- name: Flux CD Plans Pricing
   plan_count: 3
   slug: fluxcd-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Fluxcd Rate Limits
+  name: Flux CD Rate Limits
   slug: fluxcd-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 15.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.32
   coverage:
     artifact_dirs: 10
     catalog_earned: 38.0
@@ -135,21 +150,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 30.2
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 15.6
+    operational_transparency: 21.4
+  previous_composite: 15.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,11 +174,11 @@ score:
 screenshot: https://apis.io/screenshots/fluxcd/fluxcd-2026-06-20T181348.png
 security:
 - kind: domain-security
-  name: Fluxcd Domain Security
+  name: Flux CD Domain Security
   slug: fluxcd-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Fluxcd Vulnerability Disclosure
+  name: Flux CD Vulnerability Disclosure
   slug: fluxcd-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 5

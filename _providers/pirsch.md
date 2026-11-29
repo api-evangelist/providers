@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -118,6 +122,7 @@ apis:
   slug: pirsch-conversion-goals-api
 - baseURL: https://api.pirsch.io/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage tracked domains and their configuration
   name: Pirsch Domains API
   phrasing_intents:
@@ -769,6 +774,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/pirsch-webhooks-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/pirsch/terms/pirsch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pirsch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pirsch/privacy/pirsch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pirsch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pirsch/compliance/pirsch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pirsch-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pirsch/eligibility/pirsch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pirsch-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pirsch/data-license/pirsch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pirsch-data-license.yml
 created: '2026-06-13'
 description: Pirsch is a privacy-first website analytics platform built and hosted in Germany. GDPR, CCPA, PECR, and Schrems II compliant, it tracks page views, sessions, custom events, conversion goals, funnels, and traffic sources without cookies or personal data storage. Developers access all data via a RESTful API with OAuth and access-key authentication, supported by official Go, JavaScript, and PHP SDKs.
 examples:
@@ -819,13 +849,13 @@ modified: '2026-08-13'
 name: Pirsch
 nav: Providers
 network: true
-overview: 'Pirsch publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Links API, Authentication API, Clients API, and 12 more. Tagged areas include Analytics, Web Analytics, Privacy, GDPR, and Cookie-Free.
+overview: 'Pirsch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Access Links API, Authentication API, Clients API, and 12 more. Tagged areas include Analytics, Web Analytics, Privacy, GDPR, and Cookie-Free.
 
 
   The Pirsch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pirsch''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 67 more developer resources.'
+  Pirsch''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 72 more developer resources.'
 plans:
 - name: Pirsch Plans Pricing
   plan_count: 3
@@ -833,7 +863,7 @@ plans:
 - name: Pirsch Price Estimates
   plan_count: 0
   slug: pirsch-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Pirsch Rate Limits
@@ -852,9 +882,26 @@ rules:
   slug: pirsch-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.94
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 82.8
     catalog_earned_first_party: 24.0
     catalog_gap: 32.3
@@ -862,13 +909,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 23.5
     contract_quality: 64.8
     developer_ergonomics: 66.1
-    discoverability: 67.0
-    operational_transparency: 57.9
-  previous_composite: 68.5
+    discoverability: 75.0
+    operational_transparency: 54.8
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -884,9 +931,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

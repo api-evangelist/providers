@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Stop wrestling with OpenAPI specs. SpecLynx OpenAPI Toolkit delivers the most effective way to author and manage your API specs, bringing unprecedented ease, pinpoint accuracy, and unmatched power dir
@@ -104,11 +108,21 @@ common:
   title: ''
   type: LlmsText
   url: https://speclynx.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/speclynx/terms/speclynx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/speclynx-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/speclynx/data-license/speclynx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/speclynx-data-license.yml
 created: '2026-01-02'
 description: SpecLynx provides enterprise-ready API tooling for authors and maintainers of OpenAPI, AsyncAPI, and Arazzo specifications. Built by veterans with 15+ years of Swagger and OpenAPI development experience, SpecLynx products prioritize security (specs never leave your machine), accuracy, and developer productivity. Core products include a VS Code extension, browser-based editor, CLI, language service library, and the ApiDOM semantic parsing engine. Every SpecLynx product is open source under the Apache-2.0 license; there are no paid plans.
 examples:
 - key_count: 5
-  name: Speclynx Validation Result Example
+  name: SpecLynx Validation Result Example
   slug: speclynx-validation-result-example
 features:
 - name: Semantic Editing
@@ -137,7 +151,7 @@ json_schemas:
   property_count: 7
   slug: speclynx-validation-result
 json_structures:
-- name: Speclynx Product Structure
+- name: SpecLynx Product Structure
   property_count: 0
   slug: speclynx-product-structure
 jsonld:
@@ -156,8 +170,8 @@ overview: 'SpecLynx is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The SpecLynx catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SpecLynx''s developer surface includes documentation and 10 more developer resources.'
-random_paper: 22
+  SpecLynx''s developer surface includes documentation and 12 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -172,9 +186,20 @@ rules:
   slug: speclynx-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.3
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 18.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.69
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -182,21 +207,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 19.0
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 15.3
+    operational_transparency: 4.8
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -205,7 +231,7 @@ score:
 screenshot: https://apis.io/screenshots/speclynx/speclynx-2026-06-20T194256.png
 security:
 - kind: domain-security
-  name: Speclynx Domain Security
+  name: SpecLynx Domain Security
   slug: speclynx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: speclynx

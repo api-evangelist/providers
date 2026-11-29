@@ -1,42 +1,47 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Free
   onboarding: unknown
-  pricing: freemium
+  pricing: free
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
@@ -141,7 +146,12 @@ apis:
   description: The Vsock API from Firecracker — 1 operation(s) for vsock.
   name: Firecracker Vsock API
   slug: firecracker-vsock-api
-artifact_total: 43
+- baseURL: http://localhost/
+  baseurl_source: declared
+  description: The Enclave API from Firecracker — 1 operation(s) for enclave.
+  name: Firecracker Enclave API
+  slug: firecracker-enclave-api
+artifact_total: 80
 collections:
 - collection_type: open
   name: Firecracker Actions API
@@ -201,16 +211,100 @@ collections:
   name: Firecracker Actions Vsock API
   slug: open-firecracker-vsock-api
 common:
+- group: design
+  href: https://artifacts.apis.io/firecracker/rules/firecracker-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/firecracker-rules.yml
+- group: design
+  href: https://artifacts.apis.io/firecracker/json-ld/firecracker-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/firecracker-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/firecracker/vocabulary/firecracker-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/firecracker-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/firecracker/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/firecracker/data-model/firecracker-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/firecracker-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/firecracker/cli/firecracker-cli.yml
+  title: ''
+  type: CLI
+  url: cli/firecracker-cli.yml
+- group: design
+  href: https://artifacts.apis.io/firecracker/conventions/firecracker-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/firecracker-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/firecracker/security/firecracker-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/firecracker-vulnerability-disclosure.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://github.com/firecracker-microvm/firecracker/blob/main/docs/RELEASE_POLICY.md#deprecation-of-elements-in-the-api
+- group: design
+  href: https://artifacts.apis.io/firecracker/lifecycle/firecracker-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/firecracker-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/firecracker/errors/firecracker-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/firecracker-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/firecracker/conformance/firecracker-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/firecracker-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/firecracker/well-known/firecracker-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/firecracker-security.txt
+- group: agent
+  href: https://artifacts.apis.io/firecracker/well-known/firecracker-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/firecracker-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/firecracker/hosts/firecracker-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/firecracker-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/firecracker/vendors/firecracker-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/firecracker-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/firecracker/packages/firecracker-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/firecracker-packages.yml
+- group: build
+  href: https://artifacts.apis.io/firecracker/packages/firecracker-packages.yml
+  title: ''
+  type: Packages
+  url: packages/firecracker-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/firecracker/plans/firecracker-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/firecracker-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/firecracker/rate-limits/firecracker-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/firecracker-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/firecracker/finops/firecracker-finops.yml
   title: ''
@@ -290,6 +384,16 @@ common:
   title: ''
   type: Email
   url: mailto:firecracker-maintainers@amazon.com
+- group: commercial
+  href: https://artifacts.apis.io/firecracker/terms/firecracker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/firecracker-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/firecracker/data-license/firecracker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/firecracker-data-license.yml
 created: '2026-03-26'
 description: Firecracker is an open source virtual machine monitor (VMM) built by Amazon Web Services that uses KVM to create and manage lightweight microVMs. Designed for serverless computing and container workloads, it provides the security and isolation of traditional VMs with the speed and resource efficiency of containers. Firecracker exposes a RESTful management API over a Unix Domain Socket, specified in OpenAPI (Swagger 2.0).
 finops:
@@ -301,25 +405,130 @@ finops:
   slug: firecracker-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/firecracker.png
+json_schemas:
+- name: BalloonHintingStatus
+  property_count: 2
+  slug: firecracker-balloon-hinting-status
+- name: Balloon
+  property_count: 5
+  slug: firecracker-balloon
+- name: BalloonStartCmd
+  property_count: 1
+  slug: firecracker-balloon-start-cmd
+- name: BalloonStats
+  property_count: 20
+  slug: firecracker-balloon-stats
+- name: BalloonStatsUpdate
+  property_count: 1
+  slug: firecracker-balloon-stats-update
+- name: BalloonUpdate
+  property_count: 1
+  slug: firecracker-balloon-update
+- name: BootSource
+  property_count: 3
+  slug: firecracker-boot-source
+- name: CpuConfig
+  property_count: 5
+  slug: firecracker-cpu-config
+- name: Drive
+  property_count: 9
+  slug: firecracker-drive
+- name: EnclaveConfig
+  property_count: 7
+  slug: firecracker-enclave-config
+- name: EntropyDevice
+  property_count: 1
+  slug: firecracker-entropy-device
+- name: FirecrackerVersion
+  property_count: 1
+  slug: firecracker-firecracker-version
+- name: FullVmConfiguration
+  property_count: 13
+  slug: firecracker-full-vm-configuration
+- name: InstanceActionInfo
+  property_count: 1
+  slug: firecracker-instance-action-info
+- name: InstanceInfo
+  property_count: 4
+  slug: firecracker-instance-info
+- name: Logger
+  property_count: 5
+  slug: firecracker-logger
+- name: MachineConfiguration
+  property_count: 6
+  slug: firecracker-machine-configuration
+- name: MemoryHotplugConfig
+  property_count: 3
+  slug: firecracker-memory-hotplug-config
+- name: MemoryHotplugSizeUpdate
+  property_count: 1
+  slug: firecracker-memory-hotplug-size-update
+- name: MemoryHotplugStatus
+  property_count: 5
+  slug: firecracker-memory-hotplug-status
+- name: Metrics
+  property_count: 1
+  slug: firecracker-metrics
+- name: MmdsConfig
+  property_count: 4
+  slug: firecracker-mmds-config
+- name: MmdsContentsObject
+  property_count: 0
+  slug: firecracker-mmds-contents-object
+- name: NetworkInterface
+  property_count: 5
+  slug: firecracker-network-interface
+- name: PartialDrive
+  property_count: 3
+  slug: firecracker-partial-drive
+- name: PartialNetworkInterface
+  property_count: 3
+  slug: firecracker-partial-network-interface
+- name: PartialPmem
+  property_count: 2
+  slug: firecracker-partial-pmem
+- name: Pmem
+  property_count: 5
+  slug: firecracker-pmem
+- name: SerialDevice
+  property_count: 2
+  slug: firecracker-serial-device
+- name: SnapshotCreateParams
+  property_count: 3
+  slug: firecracker-snapshot-create-params
+- name: SnapshotLoadParams
+  property_count: 9
+  slug: firecracker-snapshot-load-params
+- name: Vm
+  property_count: 1
+  slug: firecracker-vm
+- name: Vsock
+  property_count: 3
+  slug: firecracker-vsock
+jsonld:
+- class_count: 43
+  name: Firecracker Context
+  property_count: 121
+  slug: firecracker-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Firecracker
 nav: Providers
 network: true
-overview: 'Firecracker publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Balloon API, Boot Source API, and 16 more. Tagged areas include Amazon Web Services, Containers, MicroVM, Open Source, and Serverless.
+overview: 'Firecracker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Actions API, Balloon API, Boot Source API, and 17 more. Tagged areas include Amazon Web Services, Containers, MicroVM, Open Source, and Serverless.
 
 
-  The Firecracker catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Firecracker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Firecracker''s developer surface includes documentation, getting-started guide, changelog, FAQ, engineering blog, and 16 more developer resources.'
+  Firecracker''s developer surface includes CLI, documentation, getting-started guide, changelog, FAQ, engineering blog, and 34 more developer resources.'
 plans:
 - name: Firecracker Plans Pricing
-  plan_count: 3
+  plan_count: 1
   slug: firecracker-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
-- limit_count: 5
+- limit_count: 0
   name: Firecracker Rate Limits
   slug: firecracker-rate-limits
 rules:
@@ -330,53 +539,86 @@ rules:
   name: Firecracker API Rules
   rule_count: 51
   severity_counts:
-    error: 42
+    error: 41
     hint: 0
     info: 1
-    warn: 8
+    warn: 9
   slug: firecracker-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 5.83
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 41.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.19
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 42.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    artifact_dirs: 33
+    catalog_earned: 65.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 37.9
-    developer_ergonomics: 28.6
-    discoverability: 57.1
-    operational_transparency: 36.8
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 56.2
+    developer_ergonomics: 44.6
+    discoverability: 67.9
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.0
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 20
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/firecracker/firecracker-2026-06-20T181228.png
+security:
+- kind: vulnerability-disclosure
+  name: Firecracker Vulnerability Disclosure
+  slug: firecracker-vulnerability-disclosure
+  summary_line: contact published
+skill_count: 1
+skills:
+- name: boot-microvm
+  slug: firecracker-boot-microvm
 slug: firecracker
 tags:
 - Amazon Web Services

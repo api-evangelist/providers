@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The IT Glue API is a JSON:API-conformant REST interface over the IT Glue IT-documentation platform — organizations, configurations, contacts, locations, passwords, documents, flexible assets and flexi
@@ -2256,6 +2260,7 @@ apis:
   slug: kaseya-account-types-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
+  conformant_ops: 1
   description: The API Version API from Kaseya — 1 operation(s) for api version.
   name: Kaseya API Version API
   slug: kaseya-api-version-api
@@ -2681,6 +2686,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/kaseya/terms/kaseya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kaseya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kaseya/privacy/kaseya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kaseya-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kaseya/compliance/kaseya-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kaseya-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kaseya/eligibility/kaseya-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kaseya-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kaseya/data-license/kaseya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kaseya-data-license.yml
 created: '2026-08-01'
 description: 'Kaseya is a Miami-based provider of IT and security management software for managed service providers (MSPs) and internal IT teams, delivering its portfolio through the Kaseya 365 and IT Complete platforms. The company owns a large family of separately-branded products, several of which ship public REST APIs: Kaseya BMS (business management / PSA), Datto Autotask PSA, Datto RMM (remote monitoring and management), Kaseya VSA 9 and VSA 10 (endpoint management), IT Glue (IT documentation), myITprocess, Datto BCDR, SaaS Alerts, RocketCyber, Graphus, Spanning and Vonahi vPenTest. Kaseya publishes machine-readable contracts for three of these surfaces — the BMS API 2.0 (OpenAPI 3.0.1), the Datto|Autotask PSA REST API (Swagger 2.0, 3,000+ operations) and the Datto RMM API v2 (OpenAPI 3.1.0) — with the remainder documented in HTML help systems or behind tenant authentication.'
 finops:
@@ -2697,13 +2727,13 @@ modified: '2026-08-01'
 name: Kaseya
 nav: Providers
 network: true
-overview: 'Kaseya publishes 488 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Invoice Settings API, Accounts API, Action Types API, and 485 more. Tagged areas include Company, IT Management, Managed Service Providers, RMM, and Professional Services Automation.
+overview: 'Kaseya publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 488 APIs, including Account Invoice Settings API, Accounts API, Action Types API, and 485 more. Tagged areas include Company, IT Management, Managed Service Providers, RMM, and Professional Services Automation.
 
 
   The Kaseya catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kaseya''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, legal docs, and 35 more developer resources.'
+  Kaseya''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, legal docs, and 40 more developer resources.'
 plans:
 - name: Kaseya Plans Pricing
   plan_count: 1
@@ -2728,22 +2758,39 @@ rules:
   slug: kaseya-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.36
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 56.5
+    contract_quality: 56.8
     developer_ergonomics: 63.7
     discoverability: 78.6
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2751,7 +2798,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.7
+  previous_composite: 64.4
   provenance:
     conformance: derived
     contracts:
@@ -2767,8 +2814,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

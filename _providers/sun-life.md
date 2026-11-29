@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
@@ -56,18 +60,19 @@ apis:
   description: The Coverage API from Sun Life — 5 operation(s) for coverage.
   name: Sun Life Coverage API
   slug: sun-life-coverage-api
-- baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://api.dentaquest.com/FhirProviderDirectory
+  baseurl_source: contract
   description: The Endpoint API from Sun Life — 5 operation(s) for endpoint.
   name: Sun Life Endpoint API
   slug: sun-life-endpoint-api
-- baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://api.dentaquest.com/FhirProviderDirectory
+  baseurl_source: contract
   description: The Location API from Sun Life — 5 operation(s) for location.
   name: Sun Life Location API
   slug: sun-life-location-api
 - baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Metadata API from Sun Life — 1 operation(s) for metadata.
   name: Sun Life Metadata API
   slug: sun-life-metadata-api
@@ -103,21 +108,22 @@ apis:
   slug: sun-life-tokenhook-api
 - baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Sun Life — 1 operation(s) for .well known.
   name: Sun Life .well Known API
   slug: sun-life-well-known-api
-- baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://api.dentaquest.com/FhirProviderDirectory
+  baseurl_source: contract
   description: The Healthcare Service API from Sun Life — 5 operation(s) for healthcare service.
   name: Sun Life Healthcare Service API
   slug: sun-life-healthcare-service-api
-- baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://api.dentaquest.com/FhirProviderDirectory
+  baseurl_source: contract
   description: The Insurance Plan API from Sun Life — 5 operation(s) for insurance plan.
   name: Sun Life Insurance Plan API
   slug: sun-life-insurance-plan-api
-- baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://api.dentaquest.com/FhirProviderDirectory
+  baseurl_source: contract
   description: The Practitioner Role API from Sun Life — 5 operation(s) for practitioner role.
   name: Sun Life Practitioner Role API
   slug: sun-life-practitioner-role-api
@@ -133,6 +139,11 @@ collections:
   name: Fhir Provider Directory
   slug: open-sun-life-dentaquest-fhir-provider-directory
 common:
+- group: other
+  href: https://artifacts.apis.io/sun-life/capabilities/sun-life-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sun-life-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/sun-life/overlays/sun-life-dentaquest-fhir-patient-access-overlay.yaml
   title: ''
@@ -332,14 +343,14 @@ modified: '2026-07-25'
 name: Sun Life
 nav: Providers
 network: true
-overview: 'Sun Life publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorize API, Callback API, Coverage API, and 13 more. Tagged areas include Insurance, Canada, Life Insurance, Health Insurance, and Employee Benefits.
+overview: 'Sun Life publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authorize API, Callback API, Coverage API, and 13 more. Tagged areas include Insurance, Canada, Life Insurance, Health Insurance, and Employee Benefits.
 
 
   The Sun Life catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sun Life''s developer surface includes product news, documentation, API reference, getting-started guide, signup flow, support, authentication, and 36 more developer resources.'
-random_paper: 11
+  Sun Life''s developer surface includes product news, documentation, API reference, getting-started guide, signup flow, support, authentication, and 37 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -360,9 +371,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 44.1
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -370,11 +398,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 38.5
+    contract_quality: 41.9
     developer_ergonomics: 56.5
-    discoverability: 79.5
+    discoverability: 80.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -383,7 +411,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.6
   provenance:
     conformance: first-party
     contracts:
@@ -402,9 +436,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -443,7 +477,7 @@ tags:
 - Provider Directory
 - Interoperability
 - CMS-9115-F
-- DentaQuest
+- Denta Quest
 - SMART on FHIR
 - Dental Benefits
 website: https://www.sunlife.com/

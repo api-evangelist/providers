@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -167,6 +171,11 @@ collections:
   name: Datavant Healthjump EHR Integration Allergies Vitals API
   slug: open-roivant-sciences-vitals-api
 common:
+- group: other
+  href: https://artifacts.apis.io/roivant-sciences/capabilities/roivant-sciences-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/roivant-sciences-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -248,6 +257,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/roivant-sciences-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/roivant-sciences/terms/roivant-sciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roivant-sciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roivant-sciences/privacy/roivant-sciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roivant-sciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roivant-sciences/eligibility/roivant-sciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roivant-sciences-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roivant-sciences/ai-preferences/roivant-sciences-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roivant-sciences-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roivant-sciences/data-license/roivant-sciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roivant-sciences-data-license.yml
 created: '2026-05-23'
 description: 'Roivant Sciences (Nasdaq: ROIV) is a holding company that builds focused subsidiary biotech and health-tech operating units called "Vants." Founded by Vivek Ramaswamy in 2014 and now led by CEO Matt Gline, Roivant has launched companies across immunology (Immunovant, Priovant, Covant, PsiThera), pulmonology (Pulmovant), delivery technology (Genevant, Proxima), virtual care (Zest Health), and health-data infrastructure (Datavant, Lokavant). Roivant''s most material technology surface is operated by Datavant — the US health-data exchange and tokenization network it co-founded — which connects 80,000+ hospitals and clinics, links data for 100% of US payers, and operates a public EHR data-extraction API under the Healthjump brand. Lokavant operates a customer-only Clinical Trial Intelligence Platform on AWS. The drug-discovery Vants (Immunovant, Priovant, Genevant, etc.) do not expose developer APIs.'
 examples:
@@ -293,18 +327,18 @@ modified: '2026-05-23'
 name: Roivant Sciences
 nav: Providers
 network: true
-overview: 'Roivant Sciences publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allergies API, Appointments API, Diagnoses API, and 13 more. Tagged areas include Biotechnology, Pharmaceuticals, Drug Development, Clinical Trials, and Health Data.
+overview: 'Roivant Sciences publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Allergies API, Appointments API, Diagnoses API, and 13 more. Tagged areas include Biotechnology, Pharmaceuticals, Drug Development, Clinical Trials, and Health Data.
 
 
   The Roivant Sciences catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Roivant Sciences'' developer surface includes authentication, developer portal, documentation, engineering blog, and 14 more developer resources.'
+  Roivant Sciences'' developer surface includes authentication, developer portal, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Roivant Sciences Plans Pricing
   plan_count: 3
   slug: roivant-sciences-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Roivant Sciences Rate Limits
@@ -340,9 +374,20 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 31.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 31.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.43
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -350,13 +395,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 11.6
+    contract_quality: 12.6
     developer_ergonomics: 39.3
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 31.9
+    operational_transparency: 19.0
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -369,9 +414,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

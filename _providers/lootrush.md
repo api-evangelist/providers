@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Lootrush Agentic Access
+  name: LootRush Agentic Access
   operation_count: 5
   slug: lootrush-agentic-access
   summary_line: 5 operations · 2 acting
@@ -180,17 +184,17 @@ modified: '2026-07-20'
 name: LootRush
 nav: Providers
 network: true
-overview: 'LootRush publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connect API, History API, MCP API, and 1 more. Tagged areas include Company, Gaming, Cryptocurrency, Payments, and Withdrawals.
+overview: 'LootRush publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Connect API, History API, MCP API, and 1 more. Tagged areas include Company, Gaming, Cryptocurrency, Payments, and Withdrawals.
 
 
   The LootRush catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   LootRush''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 13 more developer resources.'
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Lootrush Rate Limits
+  name: LootRush Rate Limits
   slug: lootrush-rate-limits
 rules:
 - authorship: generated
@@ -207,9 +211,26 @@ rules:
   slug: lootrush-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.17
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
@@ -219,11 +240,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 50.5
+    contract_quality: 57.3
     developer_ergonomics: 47.0
     discoverability: 71.7
-    operational_transparency: 21.1
-  previous_composite: 35.6
+    operational_transparency: 19.0
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -239,9 +260,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -249,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/lootrush/lootrush-2026-07-25T225545.png
 security:
 - kind: authentication
-  name: Lootrush Authentication
+  name: LootRush Authentication
   slug: lootrush-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Lootrush Domain Security
+  name: LootRush Domain Security
   slug: lootrush-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

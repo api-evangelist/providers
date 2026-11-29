@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -327,6 +331,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/vectara-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectara/terms/vectara-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vectara-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vectara/privacy/vectara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vectara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vectara/eligibility/vectara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vectara-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectara/data-license/vectara-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vectara-data-license.yml
 created: '2026-05-23'
 description: Vectara is a Retrieval Augmented Generation (RAG) as a service platform that provides grounded generative AI for enterprises. The API-first platform exposes a unified REST API v2 for managing corpora, ingesting documents, performing semantic and hybrid search, generating answers with hallucination detection via the Hughes Hallucination Evaluation Model (HHEM), and building agents and pipelines on top of enterprise data. Headquartered in Mountain View, California and founded by former Google Search engineers, Vectara ships first-party Python and TypeScript SDKs, a public MCP server, React UI widgets, and an open ingestion framework.
 examples:
@@ -378,13 +402,13 @@ modified: '2026-05-25'
 name: Vectara
 nav: Providers
 network: true
-overview: 'Vectara publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Authentication API, Corpora API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Corpora, Embeddings, and Enterprise Search.
+overview: 'Vectara publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Authentication API, Corpora API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Corpora, Embeddings, and Enterprise Search.
 
 
   The Vectara catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vectara''s developer surface includes authentication, documentation, tooling, code examples, GitHub presence, engineering blog, pricing, and 37 more developer resources.'
+  Vectara''s developer surface includes authentication, documentation, tooling, code examples, GitHub presence, engineering blog, pricing, and 41 more developer resources.'
 plans:
 - name: Vectara Plans Pricing
   plan_count: 4
@@ -392,7 +416,7 @@ plans:
 - name: Vectara Price Estimates
   plan_count: 0
   slug: vectara-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Vectara Rate Limits
@@ -428,9 +452,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.2
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
@@ -438,12 +479,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 27.3
-    contract_quality: 61.4
+    contract_quality: 68.9
     developer_ergonomics: 29.8
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -451,7 +492,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.2
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     contracts:
@@ -464,9 +505,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

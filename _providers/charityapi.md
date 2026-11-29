@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Charityapi Agentic Access
+  name: CharityAPI Agentic Access
   operation_count: 3
   slug: charityapi-agentic-access
   summary_line: 3 operations
@@ -176,7 +180,7 @@ description: CharityAPI provides a simple REST API for data about US nonprofits 
 finops:
 - has_sources: false
   method: generated
-  name: Charityapi Finops
+  name: CharityAPI Finops
   primary_unit: request
   service_category: API
   slug: charityapi-finops
@@ -203,7 +207,7 @@ modified: '2026-10-06'
 name: CharityAPI
 nav: Providers
 network: true
-overview: 'CharityAPI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Autocomplete API, Organizations API, and Public Charity Check API. Tagged areas include 501c3, Charities, Donations, EIN, and IRS.
+overview: 'CharityAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Autocomplete API, Organizations API, and Public Charity Check API. Tagged areas include 501c3, Charities, Donations, EIN, and IRS.
 
 
   The CharityAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -211,13 +215,13 @@ overview: 'CharityAPI publishes 3 API contracts indexed on the [APIs.io](https:/
 
   CharityAPI''s developer surface includes engineering blog, authentication, documentation, pricing, signup flow, support, and 14 more developer resources.'
 plans:
-- name: Charityapi Plans Pricing
+- name: CharityAPI Plans Pricing
   plan_count: 3
   slug: charityapi-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Charityapi Rate Limits
+  name: CharityAPI Rate Limits
   slug: charityapi-rate-limits
 rules:
 - authorship: generated
@@ -233,7 +237,18 @@ rules:
   slug: charityapi-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 36.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.45
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.3
@@ -243,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 54.8
+    contract_quality: 61.7
     developer_ergonomics: 41.7
     discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 35.5
+    operational_transparency: 7.1
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -263,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -274,11 +289,11 @@ score:
 screenshot: https://apis.io/screenshots/charityapi/charityapi-2026-06-20T174221.png
 security:
 - kind: authentication
-  name: Charityapi Authentication
+  name: CharityAPI Authentication
   slug: charityapi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Charityapi Domain Security
+  name: CharityAPI Domain Security
   slug: charityapi-domain-security
   summary_line: TLSv1.3
 slug: charityapi

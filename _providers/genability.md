@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 1
   human_in_the_loop: 0
   name: Genability Agentic Access
   operation_count: 33
   slug: genability-agentic-access
-  summary_line: 33 operations · 3 acting
+  summary_line: 33 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.genability.com
@@ -252,14 +256,14 @@ modified: '2026-07-27'
 name: Genability
 nav: Providers
 network: true
-overview: 'Genability publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: GET API and Rest API. Tagged areas include Energy, United States, Utilities, Electricity, and Tariffs.
+overview: 'Genability publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: GET API and Rest API. Tagged areas include Energy, United States, Utilities, Electricity, and Tariffs.
 
 
   The Genability catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Genability''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, signup flow, and 33 more developer resources.'
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -275,22 +279,39 @@ rules:
   slug: genability-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.32
+      facet: regulatory
+      mean: 13.2
+      score: 28.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.14
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 49.9
+    contract_quality: 56.3
     developer_ergonomics: 82.7
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -298,7 +319,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.3
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,8 +336,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

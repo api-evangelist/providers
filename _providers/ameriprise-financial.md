@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ameriprise Financial is a diversified financial services company providing financial planning, products, and services including wealth management, asset management, insurance, and annuities. The compa
@@ -115,6 +119,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/ameriprise
+- group: commercial
+  href: https://artifacts.apis.io/ameriprise-financial/terms/ameriprise-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ameriprise-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ameriprise-financial/privacy/ameriprise-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ameriprise-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ameriprise-financial/eligibility/ameriprise-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ameriprise-financial-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ameriprise-financial/data-license/ameriprise-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ameriprise-financial-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: Ameriprise Financial serves a real /llms.txt (HTTP 200) that indexes its entire public site, and that index contains no developer, API, integration or partner section at all; every candidate developer host (developer., api., apis., developers., dev., partner..ameriprise.com) fails to resolve in DNS, and /openapi.json, /swagger.json, /api-docs, /graphql and /mcp all 404 on www.ameriprise.com — the company ships client software only, not a developer program.
@@ -176,7 +200,7 @@ network: true
 overview: 'Ameriprise Financial publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Planning, Wealth Management, Retirement, Insurance, and Annuities.
 
 
-  Ameriprise Financial''s developer surface includes legal docs, engineering blog, support, YouTube channel, and 11 more developer resources.'
+  Ameriprise Financial''s developer surface includes legal docs, engineering blog, support, YouTube channel, and 15 more developer resources.'
 plans:
 - name: Ameriprise Financial Plans Pricing
   plan_count: 0
@@ -197,16 +221,27 @@ press:
 - date: ''
   title: 'AI stocks: Boom or bust? Ameriprise Chief Market Strategist ...'
   url: https://www.instagram.com/reel/DSkc7-Dkgq0/
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Ameriprise Financial Rate Limits
   slug: ameriprise-financial-rate-limits
 score:
   band: emerging
-  composite: 12.7
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 15.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.49
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -214,21 +249,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 12.7
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

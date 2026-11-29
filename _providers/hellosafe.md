@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://atlas.hellosafe.com/api/v1/travel
@@ -89,6 +93,21 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://atlas.hellosafe.com/platform/api
+- group: commercial
+  href: https://artifacts.apis.io/hellosafe/terms/hellosafe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hellosafe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hellosafe/privacy/hellosafe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hellosafe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hellosafe/eligibility/hellosafe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hellosafe-eligibility.yml
 created: '2026-08-25'
 description: HelloSafe distributes travel insurance through APIs, under the Atlas platform at atlas.hellosafe.com. The Travel Insurance API returns multi-insurer pricing, tracked attributed links and a pre-sale coverage assessment, aimed at travel agencies, tour operators, OTAs, booking engines and travel apps. A second surface, the Coach API, sits alongside it. The contract is an OpenAPI 3.1 document of 4 operations and 8 schemas, and requests are HMAC-SIGNED rather than bearing a plain API key — three headers, AtlasKeyId, AtlasTimestamp and AtlasSignature, which is materially stronger than what most providers this size ship.
 layout: provider
@@ -100,7 +119,7 @@ modified: '2026-08-25'
 name: HelloSafe
 nav: Providers
 network: true
-overview: 'HelloSafe publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion API, Links API, Quotes API, and 1 more. Tagged areas include Travel Insurance, Insurance Distribution, Pricing, and Travel.
+overview: 'HelloSafe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Conversion API, Links API, Quotes API, and 1 more. Tagged areas include Travel Insurance, Insurance Distribution, Pricing, and Travel.
 
 
   The HelloSafe catalog on APIs.io includes 1 Spectral governance ruleset.'
@@ -120,23 +139,40 @@ rules:
   slug: hellosafe-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 16.6
+      score: 12.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.56
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 56.7
+    contract_quality: 64.2
     developer_ergonomics: 26.2
     discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 32.2
+  previous_composite: 35.6
   provenance:
     contracts:
       callable: 100.0
@@ -150,8 +186,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

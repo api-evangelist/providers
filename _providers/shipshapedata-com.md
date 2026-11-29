@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-06'
+  score: 61.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Shipshapedata Com Agentic Access
+  name: shipshapedata-com Agentic Access
   operation_count: 13
   slug: shipshapedata-com-agentic-access
   summary_line: 13 operations · 2 acting
@@ -55,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ai Readiness API from shipshapedata-com — 2 operation(s) for ai readiness.
   name: shipshapedata-com Ai Readiness API
   slug: shipshapedata-com-ai-readiness-api
@@ -65,11 +70,13 @@ apis:
   slug: shipshapedata-com-batch-api
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Case Studies API from shipshapedata-com — 2 operation(s) for case studies.
   name: shipshapedata-com Case Studies API
   slug: shipshapedata-com-case-studies-api
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Contact API from shipshapedata-com — 1 operation(s) for contact.
   name: shipshapedata-com Contact API
   slug: shipshapedata-com-contact-api
@@ -80,25 +87,29 @@ apis:
   slug: shipshapedata-com-export-api
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Industries API from shipshapedata-com — 1 operation(s) for industries.
   name: shipshapedata-com Industries API
   slug: shipshapedata-com-industries-api
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Resources API from shipshapedata-com — 2 operation(s) for resources.
   name: shipshapedata-com Resources API
   slug: shipshapedata-com-resources-api
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Services API from shipshapedata-com — 2 operation(s) for services.
   name: shipshapedata-com Services API
   slug: shipshapedata-com-services-api
 - baseURL: https://shipshapedata.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Shipshape Data API API from shipshapedata-com — 1 operation(s) for shipshape data api.
   name: shipshapedata-com Shipshape Data API
   slug: shipshapedata-com-shipshape-data-api-api
-artifact_total: 26
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/shipshapedata-com/agentic-access/shipshapedata-com-agentic-access.yml
@@ -226,6 +237,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/shipshapedata
+- group: commercial
+  href: https://artifacts.apis.io/shipshapedata-com/terms/shipshapedata-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shipshapedata-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shipshapedata-com/privacy/shipshapedata-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shipshapedata-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shipshapedata-com/eligibility/shipshapedata-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shipshapedata-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shipshapedata-com/data-license/shipshapedata-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shipshapedata-com-data-license.yml
 created: '2026-10-30'
 description: Shipshape Data is a London AI consultancy that builds the data foundation for AI applications. It provides a public read‑only API exposing services, industries, case studies and resources. The keyless API is open CORS, documented with an OpenAPI 3.1 spec, and supports quickstart examples. The company offers strategy, data consultancy, AI development, and data migration services, delivering governed data foundations that support AI from go‑live onward.
 image: https://shipshapedata.com/assets/apple-touch-icon.png
@@ -242,6 +273,12 @@ json_schemas:
 - name: BulkExport
   property_count: 8
   slug: shipshapedata-com-bulk-export
+- name: Contact
+  property_count: 6
+  slug: shipshapedata-com-contact
+- name: Page
+  property_count: 4
+  slug: shipshapedata-com-page
 - name: ReadinessResult
   property_count: 9
   slug: shipshapedata-com-readiness-result
@@ -262,21 +299,21 @@ modified: '2026-10-30'
 name: shipshapedata-com
 nav: Providers
 network: true
-overview: 'shipshapedata-com publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ai Readiness API, Batch API, Case Studies API, and 6 more. Tagged areas include Artificial Intelligence, Data, Consultancy, and London.
+overview: 'shipshapedata-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Ai Readiness API, Batch API, Case Studies API, and 6 more. Tagged areas include Artificial Intelligence, Data, Consultancy, and London.
 
 
   The shipshapedata-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  shipshapedata-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+  shipshapedata-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
 plans:
-- name: Shipshapedata Com Plans Pricing
+- name: shipshapedata-com Plans Pricing
   plan_count: 0
   slug: shipshapedata-com-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Shipshapedata Com Rate Limits
+  name: shipshapedata-com Rate Limits
   slug: shipshapedata-com-rate-limits
 rules:
 - authorship: generated
@@ -292,35 +329,52 @@ rules:
     warn: 1
   slug: shipshapedata-com-rules
 scopes:
-- name: Shipshapedata Com Scopes
+- name: shipshapedata-com Scopes
   scope_count: 0
   slug: shipshapedata-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.5
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.27
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 63.1
-    developer_ergonomics: 39.8
-    discoverability: 66.7
-    operational_transparency: 23.7
+    contract_quality: 70.7
+    developer_ergonomics: 61.2
+    discoverability: 76.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.6
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,21 +390,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/shipshapedata-com/shipshapedata-com-2026-11-03T143128.png
 security:
 - kind: authentication
-  name: Shipshapedata Com Authentication
+  name: shipshapedata-com Authentication
   slug: shipshapedata-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Shipshapedata Com Domain Security
+  name: shipshapedata-com Domain Security
   slug: shipshapedata-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

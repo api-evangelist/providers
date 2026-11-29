@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 47
+- acting_count: 46
   human_in_the_loop: 0
   name: Sublime Security Agentic Access
   operation_count: 91
   slug: sublime-security-agentic-access
-  summary_line: 91 operations · 47 acting
+  summary_line: 91 operations · 46 acting
 api_count: 2
 apis:
 - baseURL: https://platform.sublime.security
@@ -303,6 +307,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/sublime-security-platform-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/sublime-security/compliance/sublime-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sublime-security-compliance.yml
 created: '2026-07-17'
 description: Sublime Security is an adaptive, programmable email security platform that combines best-in-class detection effectiveness with deep visibility and control. Teams write detection-as-code in Sublime's Message Query Language (MQL) to stop business email compromise (BEC), credential phishing, malware, and other email attacks, and can hunt retroactively across historical messages. Sublime runs as a managed multi-region cloud service or self-managed on Docker, AWS, or Azure, integrates with Microsoft 365, Google Workspace, and IMAP, and exposes a REST Platform API (v0), outbound webhooks, SCIM 2.0 provisioning, a Multi-Tenancy API for MSPs, and a free Analysis API with an open rules community. Backed by Index Ventures and IVP.
 image: https://platform.sublime.security/logo@192.png
@@ -311,14 +320,14 @@ modified: '2026-07-21'
 name: Sublime Security
 nav: Providers
 network: true
-overview: 'Sublime Security publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including BinExplode API, Email Bombs API, Enrichment API, and 13 more. Tagged areas include Company, Security, Email Security, Phishing, and Detection as Code.
+overview: 'Sublime Security publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including BinExplode API, Email Bombs API, Enrichment API, and 13 more. Tagged areas include Company, Security, Email Security, Phishing, and Detection as Code.
 
 
   The Sublime Security catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sublime Security''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 20 more developer resources.'
-random_paper: 6
+  Sublime Security''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 21 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -334,30 +343,47 @@ rules:
   slug: sublime-security-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.53
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 55.3
+    contract_quality: 59.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 40.7
+    operational_transparency: 26.2
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 6.3
+      marker_coverage: 0.0
       total: 16
     mcp: derived
     skills: derived
@@ -366,10 +392,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

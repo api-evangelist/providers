@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Blackstone provides institutional and individual investors with access to portfolio information, capital account statements, fund documents, and reporting through its Investor Portal, which is served '
@@ -157,6 +161,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/blackstone-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/blackstone/privacy/blackstone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blackstone-privacy-policy.yml
 coverage:
   checked: '2026-08-10'
   detail: Blackstone runs a real GitBook developer-documentation site at docs.blackstone.com, but every path on it — including /openapi.json, /llms.txt and /robots.txt — 307s to the GitBook VA-Okta visitor-auth handshake against Blackstone's Okta tenant at login.bx.com, so no contract is readable without a Blackstone-issued identity.
@@ -243,7 +252,7 @@ overview: 'Blackstone is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Blackstone catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Blackstone''s developer surface includes documentation, support, authentication, engineering blog, and 19 more developer resources.'
+  Blackstone''s developer surface includes documentation, support, authentication, engineering blog, and 20 more developer resources.'
 plans:
 - name: Blackstone Plans Pricing
   plan_count: 1
@@ -273,7 +282,7 @@ press:
 - date: ''
   title: Blackstone confirms $13 billion investment in Britain for AI ...
   url: https://www.reuters.com/technology/artificial-intelligence/blackstone-confirms-13-bln-investment-britain-ai-data-centre-2024-09-25/
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Blackstone Rate Limits
@@ -308,9 +317,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.8
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    base: 34.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.22
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 77.8
     catalog_earned_first_party: 16.0
     catalog_gap: 37.3
@@ -318,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 28.0
-    contract_quality: 29.2
+    contract_quality: 34.8
     developer_ergonomics: 14.3
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 35.8
+    operational_transparency: 28.6
+  previous_composite: 37.2
   provenance:
     conformance: derived
   regulatory:
@@ -333,8 +353,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

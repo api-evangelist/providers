@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Hooklayer MCP provides 14 AI tools via a Model Context Protocol server.
@@ -155,11 +159,36 @@ common:
   title: ''
   type: Support
   url: https://hooklayer.dev/support
+- group: commercial
+  href: https://artifacts.apis.io/hooklayer-dev/terms/hooklayer-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hooklayer-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hooklayer-dev/privacy/hooklayer-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hooklayer-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hooklayer-dev/eligibility/hooklayer-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hooklayer-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hooklayer-dev/ai-preferences/hooklayer-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hooklayer-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hooklayer-dev/data-license/hooklayer-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hooklayer-dev-data-license.yml
 created: '2026-10-30'
 description: Hooklayer provides a Model Context Protocol (MCP) server that offers AI‑driven viral content intelligence for TikTok, Instagram Reels, and YouTube Shorts. It exposes 14 tools across scoring, research, analysis, shopping, generation, and monitoring, enabling creators, marketers, and agencies to test hooks, predict virality, and automate content workflows directly within Claude and ChatGPT. The platform offers a free tier with no credit‑card required and integrates with popular AI assistants and automation tools.
 examples:
 - key_count: 9
-  name: Hooklayer Dev Mcp
+  name: hooklayer-dev Mcp
   slug: hooklayer-dev-mcp
 image: https://hooklayer.dev/hooklayer-banner.png
 json_schemas:
@@ -186,15 +215,15 @@ overview: 'hooklayer-dev is listed with 2 APIs on the [APIs.io](https://apis.io/
   The hooklayer-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  hooklayer-dev''s developer surface includes signup flow, sandbox, changelog, documentation, API reference, pricing, engineering blog, and 16 more developer resources.'
+  hooklayer-dev''s developer surface includes signup flow, sandbox, changelog, documentation, API reference, pricing, engineering blog, and 21 more developer resources.'
 plans:
-- name: Hooklayer Dev Plans Pricing
+- name: hooklayer-dev Plans Pricing
   plan_count: 0
   slug: hooklayer-dev-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Hooklayer Dev Rate Limits
+  name: hooklayer-dev Rate Limits
   slug: hooklayer-dev-rate-limits
 rules:
 - authorship: generated
@@ -210,29 +239,46 @@ rules:
     warn: 1
   slug: hooklayer-dev-rules
 scopes:
-- name: Hooklayer Dev Scopes
+- name: hooklayer-dev Scopes
   scope_count: 0
   slug: hooklayer-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.3
+  band: thin
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 32.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.21
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 15.5
-    discoverability: 56.7
-    operational_transparency: 7.9
-  previous_composite: 32.4
+    contract_quality: 19.7
+    developer_ergonomics: 31.0
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.2
   provenance:
     conformance: derived
     contracts:
@@ -246,10 +292,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -257,11 +303,11 @@ score:
 screenshot: https://apis.io/screenshots/hooklayer-dev/hooklayer-dev-2026-11-03T133445.png
 security:
 - kind: authentication
-  name: Hooklayer Dev Authentication
+  name: hooklayer-dev Authentication
   slug: hooklayer-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hooklayer Dev Domain Security
+  name: hooklayer-dev Domain Security
   slug: hooklayer-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hooklayer-dev

@@ -1,0 +1,184 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 5.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Inquira provides an MCP API for survey creation and analysis.
+  name: Inquira API
+  slug: inquira-api
+artifact_total: 4
+common:
+- group: auth
+  href: https://artifacts.apis.io/getinquira-com/authentication/getinquira-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/getinquira-com-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/getinquira-com/llms/getinquira-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/getinquira-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/getinquira-com/mcp/getinquira-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/getinquira-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/getinquira-com/hosts/getinquira-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/getinquira-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/getinquira-com/vendors/getinquira-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/getinquira-com-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://getinquira.com/guides
+- group: auth
+  href: https://artifacts.apis.io/getinquira-com/security/getinquira-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/getinquira-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://getinquira.com/
+coverage:
+  checked: '2026-11-10'
+  detail: Provider offers MCP documentation at /docs/mcp but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract is published.
+  evidence:
+  - status: 200
+    url: https://getinquira.com/docs/mcp
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-09'
+description: Inquira is an AI‑powered survey platform that generates professional surveys from research goals, collects responses, and provides AI‑driven analysis reports. It offers a free tier with up to 3 active surveys and 100 API calls per month, and a Pro tier with unlimited surveys and 10,000 API calls per month. The service is designed for businesses to ask better questions and decide faster.
+image: https://getinquira.com/icon.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at getinquira.com.
+  name: Inquira MCP Server
+  slug: getinquira-com-mcp-yml
+modified: '2026-11-09'
+name: Inquira
+nav: Providers
+network: true
+overview: 'Inquira is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Surveys, Analytics, Business, and Platform.
+
+
+  Inquira''s developer surface includes authentication, documentation, and 6 more developer resources.'
+random_paper: 15
+score:
+  band: minimal
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.34
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 75.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 10.3
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Inquira Authentication
+  slug: getinquira-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Inquira Domain Security
+  slug: getinquira-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: getinquira-com
+tags:
+- Artificial Intelligence
+- Surveys
+- Analytics
+- Business
+- Platform
+- Company
+website: https://getinquira.com/
+---

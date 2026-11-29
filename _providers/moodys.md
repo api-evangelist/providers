@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
-  name: Moodys Agentic Access
+  name: Moody's Agentic Access
   operation_count: 94
   slug: moodys-agentic-access
   summary_line: 94 operations · 46 acting
@@ -402,59 +406,84 @@ common:
   title: ''
   type: Resources
   url: https://www.rms.com/developer-resources
+- group: commercial
+  href: https://artifacts.apis.io/moodys/terms/moodys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moodys-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moodys/privacy/moodys-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moodys-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moodys/eligibility/moodys-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moodys-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moodys/ai-preferences/moodys-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moodys-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moodys/data-license/moodys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moodys-data-license.yml
 created: '2024-09-25T00:00:00.000Z'
 description: Moody's provides a comprehensive suite of APIs spanning KYC compliance, economic data and forecasting, credit risk analytics, insurance and catastrophe modeling, climate risk, commercial real estate, and news aggregation. With evolving regulatory pressures and increasingly complex risk landscapes, Moody's technology, data, and analytical capabilities power industry-leading solutions across financial services, insurance, and risk management.
 examples:
 - key_count: 3
-  name: Moodys Data Buffet Access Token Example
+  name: Moody's Data Buffet Access Token Example
   slug: moodys-data-buffet-access-token-example
 - key_count: 3
-  name: Moodys Data Buffet Basket Create Example
+  name: Moody's Data Buffet Basket Create Example
   slug: moodys-data-buffet-basket-create-example
 - key_count: 6
-  name: Moodys Data Buffet Basket Example
+  name: Moody's Data Buffet Basket Example
   slug: moodys-data-buffet-basket-example
 - key_count: 3
-  name: Moodys Data Buffet Error Example
+  name: Moody's Data Buffet Error Example
   slug: moodys-data-buffet-error-example
 - key_count: 4
-  name: Moodys Data Buffet File Type Example
+  name: Moody's Data Buffet File Type Example
   slug: moodys-data-buffet-file-type-example
 - key_count: 3
-  name: Moodys Data Buffet Frequency Info Example
+  name: Moody's Data Buffet Frequency Info Example
   slug: moodys-data-buffet-frequency-info-example
 - key_count: 3
-  name: Moodys Data Buffet Health Status Example
+  name: Moody's Data Buffet Health Status Example
   slug: moodys-data-buffet-health-status-example
 - key_count: 1
-  name: Moodys Data Buffet Multi Series Request Example
+  name: Moody's Data Buffet Multi Series Request Example
   slug: moodys-data-buffet-multi-series-request-example
 - key_count: 1
-  name: Moodys Data Buffet Multi Series Response Example
+  name: Moody's Data Buffet Multi Series Response Example
   slug: moodys-data-buffet-multi-series-response-example
 - key_count: 3
-  name: Moodys Data Buffet Observation Example
+  name: Moody's Data Buffet Observation Example
   slug: moodys-data-buffet-observation-example
 - key_count: 2
-  name: Moodys Data Buffet Order Create Example
+  name: Moody's Data Buffet Order Create Example
   slug: moodys-data-buffet-order-create-example
 - key_count: 8
-  name: Moodys Data Buffet Order Example
+  name: Moody's Data Buffet Order Example
   slug: moodys-data-buffet-order-example
 - key_count: 4
-  name: Moodys Data Buffet Search Results Example
+  name: Moody's Data Buffet Search Results Example
   slug: moodys-data-buffet-search-results-example
 - key_count: 6
-  name: Moodys Data Buffet Series Request Example
+  name: Moody's Data Buffet Series Request Example
   slug: moodys-data-buffet-series-request-example
 - key_count: 13
-  name: Moodys Data Buffet Series Response Example
+  name: Moody's Data Buffet Series Response Example
   slug: moodys-data-buffet-series-response-example
 - key_count: 9
-  name: Moodys Data Buffet Series Summary Example
+  name: Moody's Data Buffet Series Summary Example
   slug: moodys-data-buffet-series-summary-example
 - key_count: 2
-  name: Moodys Data Buffet Vintage Example
+  name: Moody's Data Buffet Vintage Example
   slug: moodys-data-buffet-vintage-example
 features:
 - 'Moody''s: API access via partner / B2B contracts only'
@@ -463,7 +492,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Moodys Finops
+  name: Moody's Finops
   primary_unit: user
   service_category: ''
   slug: moodys-finops
@@ -525,55 +554,55 @@ json_schemas:
   property_count: 17
   slug: moodys-time-series
 json_structures:
-- name: Moodys Data Buffet Access Token Structure
+- name: Moody's Data Buffet Access Token Structure
   property_count: 3
   slug: moodys-data-buffet-access-token-structure
-- name: Moodys Data Buffet Basket Create Structure
+- name: Moody's Data Buffet Basket Create Structure
   property_count: 3
   slug: moodys-data-buffet-basket-create-structure
-- name: Moodys Data Buffet Basket Structure
+- name: Moody's Data Buffet Basket Structure
   property_count: 6
   slug: moodys-data-buffet-basket-structure
-- name: Moodys Data Buffet Error Structure
+- name: Moody's Data Buffet Error Structure
   property_count: 3
   slug: moodys-data-buffet-error-structure
-- name: Moodys Data Buffet File Type Structure
+- name: Moody's Data Buffet File Type Structure
   property_count: 4
   slug: moodys-data-buffet-file-type-structure
-- name: Moodys Data Buffet Frequency Info Structure
+- name: Moody's Data Buffet Frequency Info Structure
   property_count: 3
   slug: moodys-data-buffet-frequency-info-structure
-- name: Moodys Data Buffet Health Status Structure
+- name: Moody's Data Buffet Health Status Structure
   property_count: 3
   slug: moodys-data-buffet-health-status-structure
-- name: Moodys Data Buffet Multi Series Request Structure
+- name: Moody's Data Buffet Multi Series Request Structure
   property_count: 1
   slug: moodys-data-buffet-multi-series-request-structure
-- name: Moodys Data Buffet Multi Series Response Structure
+- name: Moody's Data Buffet Multi Series Response Structure
   property_count: 1
   slug: moodys-data-buffet-multi-series-response-structure
-- name: Moodys Data Buffet Observation Structure
+- name: Moody's Data Buffet Observation Structure
   property_count: 3
   slug: moodys-data-buffet-observation-structure
-- name: Moodys Data Buffet Order Create Structure
+- name: Moody's Data Buffet Order Create Structure
   property_count: 2
   slug: moodys-data-buffet-order-create-structure
-- name: Moodys Data Buffet Order Structure
+- name: Moody's Data Buffet Order Structure
   property_count: 8
   slug: moodys-data-buffet-order-structure
-- name: Moodys Data Buffet Search Results Structure
+- name: Moody's Data Buffet Search Results Structure
   property_count: 4
   slug: moodys-data-buffet-search-results-structure
-- name: Moodys Data Buffet Series Request Structure
+- name: Moody's Data Buffet Series Request Structure
   property_count: 6
   slug: moodys-data-buffet-series-request-structure
-- name: Moodys Data Buffet Series Response Structure
+- name: Moody's Data Buffet Series Response Structure
   property_count: 13
   slug: moodys-data-buffet-series-response-structure
-- name: Moodys Data Buffet Series Summary Structure
+- name: Moody's Data Buffet Series Summary Structure
   property_count: 9
   slug: moodys-data-buffet-series-summary-structure
-- name: Moodys Data Buffet Vintage Structure
+- name: Moody's Data Buffet Vintage Structure
   property_count: 2
   slug: moodys-data-buffet-vintage-structure
 jsonld:
@@ -590,18 +619,18 @@ modified: '2026-07-25'
 name: Moody's
 nav: Providers
 network: true
-overview: 'Moody''s publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Buffet API, Audit API, Data Series API, and 23 more. Tagged areas include Climate Risk, Compliance, Credit Risk, Economic Data, and Entity Verification.
+overview: 'Moody''s publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Data Buffet API, Audit API, Data Series API, and 23 more. Tagged areas include Climate Risk, Compliance, Credit Risk, Economic Data, and Entity Verification.
 
 
   The Moody''s catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Moody''s'' developer surface includes authentication, CLI, sandbox, developer portal, getting-started guide, developer console, engineering blog, and 35 more developer resources.'
+  Moody''s'' developer surface includes authentication, CLI, sandbox, developer portal, getting-started guide, developer console, engineering blog, and 40 more developer resources.'
 plans:
-- name: Moodys Plans Pricing
+- name: Moody's Plans Pricing
   plan_count: 5
   slug: moodys-plans-pricing
-- name: Moodys Price Estimates
+- name: Moody's Price Estimates
   plan_count: 0
   slug: moodys-price-estimates
 press:
@@ -620,10 +649,10 @@ press:
 - date: ''
   title: Moody's Advances Decision-Grade Credit Intelligence ...
   url: https://www.businesswire.com/news/home/20260421137955/en/Moodys-Advances-Decision-Grade-Credit-Intelligence-Across-Enterprise-AI-Workflows-Powered-by-Microsoft-365-Copilot
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Moodys Rate Limits
+  name: Moody's Rate Limits
   slug: moodys-rate-limits
 rules:
 - authorship: generated
@@ -650,15 +679,32 @@ rules:
     warn: 8
   slug: moodys-spectral-rules
 scopes:
-- name: Moodys Scopes
+- name: Moody's Scopes
   scope_count: 0
   slug: moodys-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.3
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.2
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 71.9
     catalog_earned_first_party: 12.0
     catalog_gap: 43.1
@@ -666,13 +712,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 48.3
+    contract_quality: 50.1
     developer_ergonomics: 76.8
     discoverability: 71.4
-    operational_transparency: 34.2
-  previous_composite: 56.3
+    operational_transparency: 31.0
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -688,9 +734,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -698,11 +744,11 @@ score:
 screenshot: https://apis.io/screenshots/moodys/moodys-2026-06-20T185751.png
 security:
 - kind: authentication
-  name: Moodys Authentication
+  name: Moody's Authentication
   slug: moodys-authentication
   summary_line: oauth2 · 4 schemes
 - kind: domain-security
-  name: Moodys Domain Security
+  name: Moody's Domain Security
   slug: moodys-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

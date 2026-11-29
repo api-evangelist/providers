@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Braintrust platform
@@ -105,6 +109,26 @@ common:
   title: ''
   type: About
   url: https://www.usebraintrust.com/about
+- group: commercial
+  href: https://artifacts.apis.io/braintrustbac9/terms/braintrustbac9-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/braintrustbac9-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/braintrustbac9/privacy/braintrustbac9-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/braintrustbac9-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/braintrustbac9/eligibility/braintrustbac9-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/braintrustbac9-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/braintrustbac9/data-license/braintrustbac9-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/braintrustbac9-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -123,27 +147,38 @@ network: true
 overview: 'Braintrustbac9 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Talent Marketplace, AI Recruiting, Enterprise Hiring, Workflow Automation, and Human Data Infrastructure.
 
 
-  Braintrustbac9''s developer surface includes support, pricing, documentation, engineering blog, and 10 more developer resources.'
-random_paper: 13
+  Braintrustbac9''s developer surface includes support, pricing, documentation, engineering blog, and 14 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 16.8
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 18.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.29
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 74.1
+    developer_ergonomics: 16.7
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 17.8
+  previous_composite: 18.3
   provenance:
     mcp: unknown
   regulatory:
@@ -151,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

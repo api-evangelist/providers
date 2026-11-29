@@ -47,7 +47,7 @@ name: Drop Mobility
 nav: Providers
 network: true
 overview: Drop Mobility is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 11
+random_paper: 3
 screenshot: https://apis.io/screenshots/drop-mobility/drop-mobility-2026-11-03T131054.png
 security:
 - kind: domain-security

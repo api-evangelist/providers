@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public Esri ArcGIS Online feature-service catalog Hawaiian Electric serves under tenant gfBpz2hbsVDgru6D. Twenty-three FeatureServers are shared publicly and answer anonymous queries: the External'
@@ -119,6 +123,21 @@ common:
   title: ''
   type: Packages
   url: packages/hawaiian-electric-industries-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/hawaiian-electric-industries/terms/hawaiian-electric-industries-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hawaiian-electric-industries-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hawaiian-electric-industries/privacy/hawaiian-electric-industries-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hawaiian-electric-industries-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hawaiian-electric-industries/data-license/hawaiian-electric-industries-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hawaiian-electric-industries-data-license.yml
 created: '2026-03-24'
 description: 'Hawaiian Electric Industries (HEI) is a Honolulu-based holding company whose principal subsidiary, Hawaiian Electric, delivers electricity to roughly 95% of Hawaii''s residents through three operating utilities — Hawaiian Electric (Oahu), Hawaii Electric Light (Hawaii Island) and Maui Electric (Maui County) — alongside Pacific Current, its clean-energy and sustainability investment arm. HEI runs no developer program and publishes no OpenAPI, SDK or MCP server. It does serve one real, anonymously callable machine-readable surface: a public Esri ArcGIS REST feature-service catalog carrying the Locational Value Maps, published grid needs and EV charging locations that its own hawaiianelectric.com map applications consume.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hawaiian-electric-industries.png
@@ -130,7 +149,7 @@ network: true
 overview: 'Hawaiian Electric Industries is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Utilities, Electricity, Grid, and Holding Company.
 
 
-  Hawaiian Electric Industries'' developer surface includes engineering blog and 16 more developer resources.'
+  Hawaiian Electric Industries'' developer surface includes engineering blog and 19 more developer resources.'
 plans:
 - name: Hawaiian Electric Industries Plans Pricing
   plan_count: 0
@@ -151,16 +170,27 @@ press:
 - date: ''
   title: 'Wall Street Recap: Can Hawaiian Electric Industries Inc. (HWI) stock ...'
   url: https://www.fitnessatfive.com/ati-del/258/Can-Hawaiian-Electric-Industries-Inc.-(HWI)-stock-sustain-institutional-flows
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Hawaiian Electric Industries Rate Limits
   slug: hawaiian-electric-industries-rate-limits
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 25.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.5
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -168,13 +198,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 31.0
-    discoverability: 74.1
-    operational_transparency: 31.6
-  previous_composite: 25.2
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 25.5
   provenance:
     conformance: first-party
   regulatory:
@@ -182,9 +212,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

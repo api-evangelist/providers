@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,43 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
-    spec_presence: false
+    rate_limit_signal: documented
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.2
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,36 +55,89 @@ agentic_access:
   operation_count: 28
   slug: companies-house-agentic-access
   summary_line: 28 operations
-api_count: 1
+api_count: 3
 apis:
-- description: The Companies House Streaming API delivers real-time changes to Companies House data via long-running HTTP connections. It streams updates across nine data categories including company information, fi
-  name: Companies House Streaming API
-  slug: companies-house-streaming-api
-- description: Charges
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Charges
   name: Companies House Charges API
   slug: companies-house-charges-api
-- description: Filing history
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Company profile
+  name: Companies House Company Profile API
+  slug: companies-house-companyprofile-api
+- baseURL: https://document-api.company-information.service.gov.uk
+  baseurl_source: declared
+  description: Document Location
+  name: Companies House Document Location API
+  slug: companies-house-documentlocation-api
+- baseURL: https://document-api.company-information.service.gov.uk
+  baseurl_source: declared
+  description: Document Metadata
+  name: Companies House Document Metadata API
+  slug: companies-house-documentmetadata-api
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Exemptions
+  name: Companies House Exemptions API
+  slug: companies-house-exemptions-api
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Filing history
   name: Companies House Filing History API
   slug: companies-house-filinghistory-api
-- description: Insolvency
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Insolvency
   name: Companies House Insolvency API
   slug: companies-house-insolvency-api
-- description: Officer disqualifications
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Officer appointments
+  name: Companies House Officer Appointments API
+  slug: companies-house-officerappointments-api
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Officer disqualifications
   name: Companies House Officer Disqualifications API
   slug: companies-house-officerdisqualifications-api
-- description: Officers
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Officers
   name: Companies House Officers API
   slug: companies-house-officers-api
-- description: Persons with significant control
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Persons with significant control
   name: Companies House Persons With Significant Control API
   slug: companies-house-personswithsignificantcontrol-api
-- description: Registered office address
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Persons with significant control notifications
+  name: Companies House Persons With Significant Control Notifications API
+  slug: companies-house-personswithsignificantcontrolnotifications-api
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Registered office address
   name: Companies House Registered Office Address API
   slug: companies-house-registeredofficeaddress-api
-- description: Search
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Registers
+  name: Companies House Registers API
+  slug: companies-house-registers-api
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: Search
   name: Companies House Search API
   slug: companies-house-search-api
-artifact_total: 154
+- baseURL: https://api.company-information.service.gov.uk/
+  baseurl_source: declared
+  description: UK Establishments
+  name: Companies House UK Establishments API
+  slug: companies-house-ukestablishments-api
+artifact_total: 166
 collections:
 - collection_type: open
   name: Companies House Public Data charges API
@@ -105,6 +164,124 @@ collections:
   name: Companies House Public Data charges search API
   slug: open-companies-house-search-api
 common:
+- group: design
+  href: https://artifacts.apis.io/companies-house/rules/companies-house-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/companies-house-rules.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/rules/companies-house-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/companies-house-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/json-ld/companies-house-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/companies-house-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/companies-house/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/data-model/companies-house-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/companies-house-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/companies-house/changelog/companies-house-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/companies-house-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/conventions/companies-house-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/companies-house-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/companies-house/sandbox/companies-house-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/companies-house-sandbox.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.gov.uk/help/report-vulnerability
+- group: operate
+  href: https://artifacts.apis.io/companies-house/lifecycle/companies-house-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/companies-house-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/lifecycle/companies-house-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/companies-house-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/errors/companies-house-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/companies-house-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/companies-house/conformance/companies-house-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/companies-house-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/companies-house/overlays/companies-house-document-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/companies-house-document-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/companies-house/hosts/companies-house-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/companies-house-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/companies-house/integrations/companies-house-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/companies-house-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/companies-house/vendors/companies-house-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/companies-house-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/companies-house/packages/companies-house-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/companies-house-packages.yml
+- group: build
+  href: https://artifacts.apis.io/companies-house/packages/companies-house-packages.yml
+  title: ''
+  type: Packages
+  url: packages/companies-house-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.gov.uk/help/terms-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.gov.uk/help
+- group: start
+  title: ''
+  type: SignUp
+  url: https://developer.company-information.service.gov.uk/how-to-create-an-application
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gov.uk/help/privacy-notice
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gov.uk/search/news-and-communications?organisations%5B%5D=companies-house&parent=companies-house
+- group: company
+  title: ''
+  type: NewsroomRSS
+  url: https://www.gov.uk/government/organisations/companies-house.atom
 - group: other
   href: https://artifacts.apis.io/companies-house/capabilities/companies-house-capability-edges.yml
   title: ''
@@ -134,10 +311,22 @@ common:
   title: ''
   type: Website
   url: https://www.gov.uk/government/organisations/companies-house
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.company-information.service.gov.uk/
 - group: docs
   title: ''
   type: Documentation
   url: https://developer.company-information.service.gov.uk/overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.company-information.service.gov.uk/get-started
 - group: build
   title: ''
   type: GitHubOrg
@@ -611,20 +800,20 @@ modified: '2026-06-12'
 name: Companies House
 nav: Providers
 network: true
-overview: 'Companies House publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Companies, UK Government, Business Registration, Company Search, and Officers.
+overview: 'Companies House publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Charges API, Company Profile API, Document Location API, and 13 more. Tagged areas include Companies, UK Government, Business Registration, Company Search, and Officers.
 
 
-  The Companies House catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Companies House catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Companies House''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
+  Companies House''s developer surface includes changelog, sandbox, support, signup flow, authentication, documentation, API reference, and 43 more developer resources.'
 plans:
 - name: Companies House Plans Pricing
   plan_count: 2
   slug: companies-house-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
-- limit_count: 2
+- limit_count: 1
   name: Companies House Rate Limits
   slug: companies-house-rate-limits
 rules:
@@ -639,40 +828,66 @@ rules:
     info: 1
     warn: 4
   slug: companies-house-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: Companies House API Rules
+  rule_count: 34
+  severity_counts:
+    error: 20
+    hint: 0
+    info: 1
+    warn: 13
+  slug: companies-house-rules
 score:
-  band: thin
-  composite: 32.1
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 60.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.61
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 62.2
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.9
+    artifact_dirs: 39
+    catalog_earned: 72.4
+    catalog_earned_first_party: 8.0
+    catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
-    contract_governance: 23.5
-    contract_quality: 30.4
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 32.1
+    access_clarity: 40.4
+    contract_governance: 45.5
+    contract_quality: 62.3
+    developer_ergonomics: 73.2
+    discoverability: 73.2
+    operational_transparency: 69.0
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 25
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -683,7 +898,7 @@ security:
 - kind: authentication
   name: Companies House Authentication
   slug: companies-house-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: Companies House Domain Security
   slug: companies-house-domain-security
@@ -692,6 +907,16 @@ security:
   name: Companies House Vulnerability Disclosure
   slug: companies-house-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 4
+skills:
+- name: companies-house-enrich-company-due-diligence
+  slug: companies-house-enrich-company-due-diligence
+- name: companies-house-find-and-profile-company
+  slug: companies-house-find-and-profile-company
+- name: companies-house-retrieve-filing-document
+  slug: companies-house-retrieve-filing-document
+- name: companies-house-screen-officer-disqualifications
+  slug: companies-house-screen-officer-disqualifications
 slug: companies-house
 tags:
 - Companies

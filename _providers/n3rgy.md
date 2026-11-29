@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
-  name: N3Rgy Agentic Access
+  name: n3rgy Agentic Access
   operation_count: 26
   slug: n3rgy-agentic-access
   summary_line: 26 operations · 12 acting · 1 human-in-the-loop
@@ -255,35 +259,50 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/n3rgy-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/n3rgy/terms/n3rgy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/n3rgy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/n3rgy/privacy/n3rgy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/n3rgy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/n3rgy/eligibility/n3rgy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/n3rgy-eligibility.yml
 created: '2026-07-27'
 description: 'n3rgy data limited is a United Kingdom smart-energy data platform, registered in England (No. 11712674) and owned by Smart Metering Systems Ltd. It sits between Great Britain''s mandated smart-metering infrastructure — the DCC network, SMETS2 home area networks (HANs), and the ESME/GSME electricity and gas meters behind them — and the organisations that want to read from it, letting a business collect consumption, production, and tariff data for a property (addressed by MPAN/MPRN, collectively MPxN) once the occupant has granted consent, without that business having to become a DCC user in its own right. Its API posture is public in documentation and closed in access: a genuinely anonymous MkDocs developer guide and a complete OpenAPI 3.0.1 contract for the Customer Service API V2 are served to anyone, while every operation is x-api-key gated and live keys must be enabled by the n3rgy back office after a business sign-up. Britain mandated the metering infrastructure, not a
   consumer data right, so nothing here is a Consumer Data Right or Green Button implementation — n3rgy publishes no open grid or market data at all, and the formerly public consumer API is, by the company''s own statement, no longer available.'
 examples:
 - key_count: 1
-  name: N3Rgy Error Bad Request Example
+  name: n3rgy Error Bad Request Example
   slug: n3rgy-error-bad-request-example
 - key_count: 1
-  name: N3Rgy Error Forbidden Example
+  name: n3rgy Error Forbidden Example
   slug: n3rgy-error-forbidden-example
 - key_count: 3
-  name: N3Rgy Push Configuration Request Example
+  name: n3rgy Push Configuration Request Example
   slug: n3rgy-push-configuration-request-example
 - key_count: 2
-  name: N3Rgy Push Configuration Response Example
+  name: n3rgy Push Configuration Response Example
   slug: n3rgy-push-configuration-response-example
 - key_count: 3
-  name: N3Rgy Push Status Response Example
+  name: n3rgy Push Status Response Example
   slug: n3rgy-push-status-response-example
 - key_count: 6
-  name: N3Rgy Retrieve Consented Mpxns Empty Example
+  name: n3rgy Retrieve Consented Mpxns Empty Example
   slug: n3rgy-retrieve-consented-mpxns-empty-example
 - key_count: 6
-  name: N3Rgy Retrieve Consented Mpxns Example
+  name: n3rgy Retrieve Consented Mpxns Example
   slug: n3rgy-retrieve-consented-mpxns-example
 finops:
 - has_sources: true
   method: derived
-  name: N3Rgy Finops
+  name: n3rgy Finops
   primary_unit: ''
   service_category: ''
   slug: n3rgy-finops
@@ -294,21 +313,21 @@ modified: '2026-10-06'
 name: n3rgy
 nav: Providers
 network: true
-overview: 'n3rgy publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Create Export Profiles API, Customer Service API V2 API, Find Mpxn API, and 10 more. Tagged areas include Energy, United Kingdom, Utilities, Smart Metering, and Electricity.
+overview: 'n3rgy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Create Export Profiles API, Customer Service API V2 API, Find Mpxn API, and 10 more. Tagged areas include Energy, United Kingdom, Utilities, Smart Metering, and Electricity.
 
 
   The n3rgy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  n3rgy''s developer surface includes authentication, documentation, signup flow, developer portal, pricing, support, changelog, and 22 more developer resources.'
+  n3rgy''s developer surface includes authentication, documentation, signup flow, developer portal, pricing, support, changelog, and 25 more developer resources.'
 plans:
-- name: N3Rgy Plans Pricing
+- name: n3rgy Plans Pricing
   plan_count: 4
   slug: n3rgy-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 4
-  name: N3Rgy Rate Limits
+  name: n3rgy Rate Limits
   slug: n3rgy-rate-limits
 rules:
 - authorship: generated
@@ -324,23 +343,40 @@ rules:
     warn: 16
   slug: n3rgy-rules
 score:
-  band: strong
-  composite: 56.3
+  band: developing
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 13.2
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 64.8
+    contract_quality: 66.6
     developer_ergonomics: 35.1
     discoverability: 66.1
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -349,7 +385,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.0
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +401,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 36.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -375,11 +411,11 @@ score:
 screenshot: https://apis.io/screenshots/n3rgy/n3rgy-2026-08-07T184554.png
 security:
 - kind: authentication
-  name: N3Rgy Authentication
+  name: n3rgy Authentication
   slug: n3rgy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: N3Rgy Domain Security
+  name: n3rgy Domain Security
   slug: n3rgy-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

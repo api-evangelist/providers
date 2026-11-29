@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -70,6 +74,26 @@ common:
   title: ''
   type: Website
   url: https://memorick.com
+- group: commercial
+  href: https://artifacts.apis.io/memorick/terms/memorick-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/memorick-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/memorick/eligibility/memorick-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/memorick-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/memorick/ai-preferences/memorick-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/memorick-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/memorick/data-license/memorick-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/memorick-data-license.yml
 created: '2026-07-17'
 description: Memorick is a 500 Global-backed company operating a live web application at memorick.com. Based on its observable application surface, it is a destination photography booking platform connecting customers with photographers across destinations, handling packages, orders, reviews, coupons, and messaging. The product is built on Laravel (Inertia.js single-page front end) and exposes an OAuth2 authorization server via Laravel Passport (authorize/token/clients/scopes plus personal access tokens), Sanctum first-party session auth, and optional two-factor authentication. It publishes no public API documentation, OpenAPI definition, SDKs, or developer portal at this time; the /api/* routes back the first-party application and are authentication-gated. This profile was enriched from live probing of the public surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/memorick.png
@@ -81,13 +105,24 @@ network: true
 overview: 'Memorick is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Photography, Booking, Marketplace, and Travel.
 
 
-  Memorick''s developer surface includes authentication, signup flow, and 4 more developer resources.'
-random_paper: 15
+  Memorick''s developer surface includes authentication, signup flow, and 8 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 12.0
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 13.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.37
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.0
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

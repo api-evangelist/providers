@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/fictiv-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/fictiv/terms/fictiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fictiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fictiv/privacy/fictiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fictiv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fictiv/eligibility/fictiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fictiv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fictiv/ai-preferences/fictiv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fictiv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fictiv/data-license/fictiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fictiv-data-license.yml
 created: '2026-07-17'
 description: Fictiv is a digital manufacturing and supply chain platform that connects engineering and hardware teams with a vetted global network of manufacturers to source custom mechanical parts. It provides instant online quoting, automated design-for-manufacturability (DFM) analysis, and end-to-end order visibility across CNC machining, injection molding, 3D printing, sheet metal, urethane casting, and compression molding — from rapid prototyping through full-scale production. Now part of MISUMI, Fictiv operates a quote-to-order web platform at app.fictiv.com; it does not currently publish a public developer API.
 image: https://www.fictiv.com/wp-content/uploads/2025/03/fictiv.jpg
@@ -97,13 +126,24 @@ network: true
 overview: 'Fictiv is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hardware, Manufacturing, Digital Manufacturing, and Supply Chain.
 
 
-  Fictiv''s developer surface includes engineering blog, changelog, support, signup flow, and 7 more developer resources.'
+  Fictiv''s developer surface includes engineering blog, changelog, support, signup flow, and 12 more developer resources.'
 random_paper: 21
 score:
   band: emerging
-  composite: 16.0
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.86
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,21 +151,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 16.0
+    operational_transparency: 19.0
+  previous_composite: 16.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

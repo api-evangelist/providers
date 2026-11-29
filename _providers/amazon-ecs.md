@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
-  human_in_the_loop: 1
-  name: Amazon Ecs Agentic Access
-  operation_count: 34
+- acting_count: 70
+  human_in_the_loop: 2
+  name: Amazon ECS Agentic Access
+  operation_count: 88
   slug: amazon-ecs-agentic-access
-  summary_line: 34 operations · 25 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 88 operations · 70 acting · 2 human-in-the-loop
+api_count: 18
 apis:
 - description: Amazon ECS Service Connect provides management of service-to-service communication as Amazon ECS configuration, building both service discovery and a service mesh for connecting services within and ac
   name: Amazon ECS Service Connect API
@@ -132,7 +136,7 @@ apis:
   description: The Ecs Task Set API from Amazon ECS — 4 operation(s) for ecs task set.
   name: Amazon ECS Ecs Task Set API
   slug: amazon-ecs-task-set-api
-artifact_total: 201
+artifact_total: 285
 collections:
 - collection_type: postman
   name: Amazon ECS Amazon Elastic Container Service (ECS) Capacity Providers API
@@ -198,6 +202,144 @@ collections:
   name: Amazon ECS Amazon Elastic Container Service (ECS) API
   slug: open-amazon-ecs
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/rules/amazon-ecs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ecs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/rules/amazon-ecs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ecs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/rules/amazon-ecs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ecs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/vocabulary/amazon-ecs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ecs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ecs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/data-model/amazon-ecs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-ecs-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ecs/cli/amazon-ecs-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-ecs-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/conventions/amazon-ecs-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-ecs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/conventions/amazon-ecs-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-ecs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/lifecycle/amazon-ecs-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-ecs-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/errors/amazon-ecs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ecs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ecs/conformance/amazon-ecs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-ecs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ecs/llms/amazon-ecs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-ecs-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-ecs/mcp/amazon-ecs-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-ecs-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ecs/mcp/amazon-ecs-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-ecs-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-ecs/well-known/amazon-ecs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ecs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ecs/well-known/amazon-ecs-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ecs-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ecs/well-known/amazon-ecs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-ecs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ecs/hosts/amazon-ecs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ecs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ecs/integrations/amazon-ecs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-ecs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ecs/vendors/amazon-ecs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ecs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ecs/packages/amazon-ecs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-ecs-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html
 - group: operate
   href: https://artifacts.apis.io/amazon-ecs/rate-limits/amazon-ecs-rate-limits.yml
   title: ''
@@ -339,10 +481,6 @@ common:
   title: ''
   type: Console
   url: https://console.aws.amazon.com/ecs/home
-- group: other
-  title: ''
-  type: KnowledgeCenter
-  url: https://repost.aws/tags/TAd-wgX2x3QgSxyelEN6raFg/amazon-elastic-container-service
 - group: operate
   title: ''
   type: ChangeLog
@@ -363,146 +501,161 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ecs/terms/amazon-ecs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ecs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ecs/compliance/amazon-ecs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ecs-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ecs/data-license/amazon-ecs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-ecs-data-license.yml
 created: '2024'
 description: Amazon Elastic Container Service (ECS) is a fully managed container orchestration service that makes it easy to deploy, manage, and scale containerized applications.
 examples:
 - key_count: 4
-  name: Amazon Ecs Attachment Example
+  name: Amazon ECS Attachment Example
   slug: amazon-ecs-attachment-example
 - key_count: 4
-  name: Amazon Ecs Auto Scaling Group Provider Example
+  name: Amazon ECS Auto Scaling Group Provider Example
   slug: amazon-ecs-auto-scaling-group-provider-example
 - key_count: 6
-  name: Amazon Ecs Capacity Provider Example
+  name: Amazon ECS Capacity Provider Example
   slug: amazon-ecs-capacity-provider-example
 - key_count: 3
-  name: Amazon Ecs Capacity Provider Strategy Item Example
+  name: Amazon ECS Capacity Provider Strategy Item Example
   slug: amazon-ecs-capacity-provider-strategy-item-example
 - key_count: 2
-  name: Amazon Ecs Cluster Configuration Example
+  name: Amazon ECS Cluster Configuration Example
   slug: amazon-ecs-cluster-configuration-example
 - key_count: 14
-  name: Amazon Ecs Cluster Example
+  name: Amazon ECS Cluster Example
   slug: amazon-ecs-cluster-example
 - key_count: 1
-  name: Amazon Ecs Cluster Service Connect Defaults Example
+  name: Amazon ECS Cluster Service Connect Defaults Example
   slug: amazon-ecs-cluster-service-connect-defaults-example
 - key_count: 2
-  name: Amazon Ecs Cluster Setting Example
+  name: Amazon ECS Cluster Setting Example
   slug: amazon-ecs-cluster-setting-example
 - key_count: 38
-  name: Amazon Ecs Container Definition Example
+  name: Amazon ECS Container Definition Example
   slug: amazon-ecs-container-definition-example
 - key_count: 17
-  name: Amazon Ecs Container Example
+  name: Amazon ECS Container Example
   slug: amazon-ecs-container-example
 - key_count: 18
-  name: Amazon Ecs Container Instance Example
+  name: Amazon ECS Container Instance Example
   slug: amazon-ecs-container-instance-example
 - key_count: 5
-  name: Amazon Ecs Create Cluster Request Example
+  name: Amazon ECS Create Cluster Request Example
   slug: amazon-ecs-create-cluster-request-example
 - key_count: 0
-  name: Amazon Ecs Create Cluster Response Example
+  name: Amazon ECS Create Cluster Response Example
   slug: amazon-ecs-create-cluster-response-example
 - key_count: 19
-  name: Amazon Ecs Create Service Request Example
+  name: Amazon ECS Create Service Request Example
   slug: amazon-ecs-create-service-request-example
 - key_count: 4
-  name: Amazon Ecs Deployment Configuration Example
+  name: Amazon ECS Deployment Configuration Example
   slug: amazon-ecs-deployment-configuration-example
 - key_count: 1
-  name: Amazon Ecs Deployment Controller Example
+  name: Amazon ECS Deployment Controller Example
   slug: amazon-ecs-deployment-controller-example
 - key_count: 15
-  name: Amazon Ecs Deployment Example
+  name: Amazon ECS Deployment Example
   slug: amazon-ecs-deployment-example
 - key_count: 1
-  name: Amazon Ecs Ephemeral Storage Example
+  name: Amazon ECS Ephemeral Storage Example
   slug: amazon-ecs-ephemeral-storage-example
 - key_count: 2
-  name: Amazon Ecs Error Example
+  name: Amazon ECS Error Example
   slug: amazon-ecs-error-example
 - key_count: 3
-  name: Amazon Ecs Failure Example
+  name: Amazon ECS Failure Example
   slug: amazon-ecs-failure-example
 - key_count: 5
-  name: Amazon Ecs Health Check Example
+  name: Amazon ECS Health Check Example
   slug: amazon-ecs-health-check-example
 - key_count: 2
-  name: Amazon Ecs Inference Accelerator Example
+  name: Amazon ECS Inference Accelerator Example
   slug: amazon-ecs-inference-accelerator-example
 - key_count: 2
-  name: Amazon Ecs Key Value Pair Example
+  name: Amazon ECS Key Value Pair Example
   slug: amazon-ecs-key-value-pair-example
 - key_count: 7
-  name: Amazon Ecs Linux Parameters Example
+  name: Amazon ECS Linux Parameters Example
   slug: amazon-ecs-linux-parameters-example
 - key_count: 4
-  name: Amazon Ecs Load Balancer Example
+  name: Amazon ECS Load Balancer Example
   slug: amazon-ecs-load-balancer-example
 - key_count: 3
-  name: Amazon Ecs Log Configuration Example
+  name: Amazon ECS Log Configuration Example
   slug: amazon-ecs-log-configuration-example
 - key_count: 3
-  name: Amazon Ecs Mount Point Example
+  name: Amazon ECS Mount Point Example
   slug: amazon-ecs-mount-point-example
 - key_count: 1
-  name: Amazon Ecs Network Configuration Example
+  name: Amazon ECS Network Configuration Example
   slug: amazon-ecs-network-configuration-example
 - key_count: 2
-  name: Amazon Ecs Placement Constraint Example
+  name: Amazon ECS Placement Constraint Example
   slug: amazon-ecs-placement-constraint-example
 - key_count: 2
-  name: Amazon Ecs Placement Strategy Example
+  name: Amazon ECS Placement Strategy Example
   slug: amazon-ecs-placement-strategy-example
 - key_count: 6
-  name: Amazon Ecs Port Mapping Example
+  name: Amazon ECS Port Mapping Example
   slug: amazon-ecs-port-mapping-example
 - key_count: 3
-  name: Amazon Ecs Proxy Configuration Example
+  name: Amazon ECS Proxy Configuration Example
   slug: amazon-ecs-proxy-configuration-example
 - key_count: 15
-  name: Amazon Ecs Register Task Definition Request Example
+  name: Amazon ECS Register Task Definition Request Example
   slug: amazon-ecs-register-task-definition-request-example
 - key_count: 6
-  name: Amazon Ecs Resource Example
+  name: Amazon ECS Resource Example
   slug: amazon-ecs-resource-example
 - key_count: 15
-  name: Amazon Ecs Run Task Request Example
+  name: Amazon ECS Run Task Request Example
   slug: amazon-ecs-run-task-request-example
 - key_count: 2
-  name: Amazon Ecs Run Task Response Example
+  name: Amazon ECS Run Task Response Example
   slug: amazon-ecs-run-task-response-example
 - key_count: 2
-  name: Amazon Ecs Runtime Platform Example
+  name: Amazon ECS Runtime Platform Example
   slug: amazon-ecs-runtime-platform-example
 - key_count: 4
-  name: Amazon Ecs Service Connect Configuration Example
+  name: Amazon ECS Service Connect Configuration Example
   slug: amazon-ecs-service-connect-configuration-example
 - key_count: 27
-  name: Amazon Ecs Service Example
+  name: Amazon ECS Service Example
   slug: amazon-ecs-service-example
 - key_count: 4
-  name: Amazon Ecs Service Registry Example
+  name: Amazon ECS Service Registry Example
   slug: amazon-ecs-service-registry-example
 - key_count: 2
-  name: Amazon Ecs Tag Example
+  name: Amazon ECS Tag Example
   slug: amazon-ecs-tag-example
 - key_count: 23
-  name: Amazon Ecs Task Definition Example
+  name: Amazon ECS Task Definition Example
   slug: amazon-ecs-task-definition-example
 - key_count: 2
-  name: Amazon Ecs Task Definition Placement Constraint Example
+  name: Amazon ECS Task Definition Placement Constraint Example
   slug: amazon-ecs-task-definition-placement-constraint-example
 - key_count: 34
-  name: Amazon Ecs Task Example
+  name: Amazon ECS Task Example
   slug: amazon-ecs-task-example
 - key_count: 6
-  name: Amazon Ecs Task Override Example
+  name: Amazon ECS Task Override Example
   slug: amazon-ecs-task-override-example
 - key_count: 5
-  name: Amazon Ecs Volume Example
+  name: Amazon ECS Volume Example
   slug: amazon-ecs-volume-example
 features:
 - description: Run and manage Docker containers at scale without managing the underlying infrastructure or control plane.
@@ -524,7 +677,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Ecs Finops
+  name: Amazon ECS Finops
   primary_unit: registered on-premises instance/hour
   service_category: ''
   slug: amazon-ecs-finops
@@ -564,15 +717,72 @@ json_schemas:
 - name: Container
   property_count: 17
   slug: amazon-ecs-container
+- name: CreateCapacityProviderRequest
+  property_count: 5
+  slug: amazon-ecs-create-capacity-provider-request
+- name: CreateCapacityProviderResponse
+  property_count: 1
+  slug: amazon-ecs-create-capacity-provider-response
 - name: CreateClusterRequest
   property_count: 5
   slug: amazon-ecs-create-cluster-request
 - name: CreateClusterResponse
   property_count: 0
   slug: amazon-ecs-create-cluster-response
+- name: CreateDaemonRequest
+  property_count: 11
+  slug: amazon-ecs-create-daemon-request
+- name: CreateDaemonResponse
+  property_count: 4
+  slug: amazon-ecs-create-daemon-response
+- name: CreateExpressGatewayServiceRequest
+  property_count: 14
+  slug: amazon-ecs-create-express-gateway-service-request
+- name: CreateExpressGatewayServiceResponse
+  property_count: 1
+  slug: amazon-ecs-create-express-gateway-service-response
+- name: CreateGatewayRequest
+  property_count: 7
+  slug: amazon-ecs-create-gateway-request
 - name: CreateServiceRequest
   property_count: 19
   slug: amazon-ecs-create-service-request
+- name: CreateTaskSetRequest
+  property_count: 13
+  slug: amazon-ecs-create-task-set-request
+- name: CreateTaskSetResponse
+  property_count: 1
+  slug: amazon-ecs-create-task-set-response
+- name: DeleteAccountSettingRequest
+  property_count: 2
+  slug: amazon-ecs-delete-account-setting-request
+- name: DeleteAccountSettingResponse
+  property_count: 1
+  slug: amazon-ecs-delete-account-setting-response
+- name: DeleteAttributesRequest
+  property_count: 2
+  slug: amazon-ecs-delete-attributes-request
+- name: DeleteAttributesResponse
+  property_count: 1
+  slug: amazon-ecs-delete-attributes-response
+- name: DeleteCapacityProviderRequest
+  property_count: 2
+  slug: amazon-ecs-delete-capacity-provider-request
+- name: DeleteDaemonResponse
+  property_count: 5
+  slug: amazon-ecs-delete-daemon-response
+- name: DeleteDaemonTaskDefinitionRequest
+  property_count: 1
+  slug: amazon-ecs-delete-daemon-task-definition-request
+- name: DeleteExpressGatewayServiceRequest
+  property_count: 1
+  slug: amazon-ecs-delete-express-gateway-service-request
+- name: DeleteServiceRequest
+  property_count: 3
+  slug: amazon-ecs-delete-service-request
+- name: DeleteTaskSetRequest
+  property_count: 4
+  slug: amazon-ecs-delete-task-set-request
 - name: DeploymentConfiguration
   property_count: 4
   slug: amazon-ecs-deployment-configuration
@@ -582,6 +792,54 @@ json_schemas:
 - name: Deployment
   property_count: 15
   slug: amazon-ecs-deployment
+- name: DeregisterContainerInstanceRequest
+  property_count: 3
+  slug: amazon-ecs-deregister-container-instance-request
+- name: DescribeCapacityProvidersRequest
+  property_count: 5
+  slug: amazon-ecs-describe-capacity-providers-request
+- name: DescribeCapacityProvidersResponse
+  property_count: 3
+  slug: amazon-ecs-describe-capacity-providers-response
+- name: DescribeClustersRequest
+  property_count: 2
+  slug: amazon-ecs-describe-clusters-request
+- name: DescribeClustersResponse
+  property_count: 2
+  slug: amazon-ecs-describe-clusters-response
+- name: DescribeContainerInstancesRequest
+  property_count: 3
+  slug: amazon-ecs-describe-container-instances-request
+- name: DescribeContainerInstancesResponse
+  property_count: 2
+  slug: amazon-ecs-describe-container-instances-response
+- name: DescribeDaemonTaskDefinitionRequest
+  property_count: 1
+  slug: amazon-ecs-describe-daemon-task-definition-request
+- name: DescribeExpressGatewayServiceRequest
+  property_count: 2
+  slug: amazon-ecs-describe-express-gateway-service-request
+- name: DescribeServiceDeploymentsRequest
+  property_count: 1
+  slug: amazon-ecs-describe-service-deployments-request
+- name: DescribeServiceDeploymentsResponse
+  property_count: 2
+  slug: amazon-ecs-describe-service-deployments-response
+- name: DescribeServicesRequest
+  property_count: 3
+  slug: amazon-ecs-describe-services-request
+- name: DescribeTaskSetsRequest
+  property_count: 4
+  slug: amazon-ecs-describe-task-sets-request
+- name: DescribeTaskSetsResponse
+  property_count: 2
+  slug: amazon-ecs-describe-task-sets-response
+- name: DescribeTasksRequest
+  property_count: 3
+  slug: amazon-ecs-describe-tasks-request
+- name: DisassociateGatewayFromClusterResponse
+  property_count: 3
+  slug: amazon-ecs-disassociate-gateway-from-cluster-response
 - name: EphemeralStorage
   property_count: 1
   slug: amazon-ecs-ephemeral-storage
@@ -603,6 +861,69 @@ json_schemas:
 - name: LinuxParameters
   property_count: 7
   slug: amazon-ecs-linux-parameters
+- name: ListAccountSettingsRequest
+  property_count: 6
+  slug: amazon-ecs-list-account-settings-request
+- name: ListAccountSettingsResponse
+  property_count: 2
+  slug: amazon-ecs-list-account-settings-response
+- name: ListAttributesRequest
+  property_count: 6
+  slug: amazon-ecs-list-attributes-request
+- name: ListAttributesResponse
+  property_count: 2
+  slug: amazon-ecs-list-attributes-response
+- name: ListClustersRequest
+  property_count: 2
+  slug: amazon-ecs-list-clusters-request
+- name: ListClustersResponse
+  property_count: 2
+  slug: amazon-ecs-list-clusters-response
+- name: ListContainerInstancesRequest
+  property_count: 5
+  slug: amazon-ecs-list-container-instances-request
+- name: ListContainerInstancesResponse
+  property_count: 2
+  slug: amazon-ecs-list-container-instances-response
+- name: ListDaemonDeploymentsRequest
+  property_count: 5
+  slug: amazon-ecs-list-daemon-deployments-request
+- name: ListDaemonTaskDefinitionsRequest
+  property_count: 7
+  slug: amazon-ecs-list-daemon-task-definitions-request
+- name: ListDaemonTaskDefinitionsResponse
+  property_count: 2
+  slug: amazon-ecs-list-daemon-task-definitions-response
+- name: ListDaemonsRequest
+  property_count: 4
+  slug: amazon-ecs-list-daemons-request
+- name: ListGatewaysRequest
+  property_count: 4
+  slug: amazon-ecs-list-gateways-request
+- name: ListGatewaysResponse
+  property_count: 2
+  slug: amazon-ecs-list-gateways-response
+- name: ListServiceDeploymentsRequest
+  property_count: 6
+  slug: amazon-ecs-list-service-deployments-request
+- name: ListServiceDeploymentsResponse
+  property_count: 2
+  slug: amazon-ecs-list-service-deployments-response
+- name: ListServicesByNamespaceRequest
+  property_count: 3
+  slug: amazon-ecs-list-services-by-namespace-request
+- name: ListServicesRequest
+  property_count: 6
+  slug: amazon-ecs-list-services-request
+- name: ListServicesResponse
+  property_count: 2
+  slug: amazon-ecs-list-services-response
+- name: ListTaskDefinitionFamiliesRequest
+  property_count: 4
+  slug: amazon-ecs-list-task-definition-families-request
+- name: ListTasksRequest
+  property_count: 10
+  slug: amazon-ecs-list-tasks-request
 - name: LoadBalancer
   property_count: 4
   slug: amazon-ecs-load-balancer
@@ -627,6 +948,33 @@ json_schemas:
 - name: ProxyConfiguration
   property_count: 3
   slug: amazon-ecs-proxy-configuration
+- name: PutAccountSettingDefaultRequest
+  property_count: 2
+  slug: amazon-ecs-put-account-setting-default-request
+- name: PutAccountSettingRequest
+  property_count: 3
+  slug: amazon-ecs-put-account-setting-request
+- name: PutAccountSettingResponse
+  property_count: 1
+  slug: amazon-ecs-put-account-setting-response
+- name: PutAttributesRequest
+  property_count: 2
+  slug: amazon-ecs-put-attributes-request
+- name: PutAttributesResponse
+  property_count: 1
+  slug: amazon-ecs-put-attributes-response
+- name: PutClusterCapacityProvidersRequest
+  property_count: 3
+  slug: amazon-ecs-put-cluster-capacity-providers-request
+- name: RegisterContainerInstanceRequest
+  property_count: 9
+  slug: amazon-ecs-register-container-instance-request
+- name: RegisterDaemonTaskDefinitionRequest
+  property_count: 10
+  slug: amazon-ecs-register-daemon-task-definition-request
+- name: RegisterDaemonTaskDefinitionResponse
+  property_count: 1
+  slug: amazon-ecs-register-daemon-task-definition-response
 - name: RegisterTaskDefinitionRequest
   property_count: 15
   slug: amazon-ecs-register-task-definition-request
@@ -651,6 +999,21 @@ json_schemas:
 - name: Service
   property_count: 27
   slug: amazon-ecs-service
+- name: StartTaskRequest
+  property_count: 13
+  slug: amazon-ecs-start-task-request
+- name: StopServiceDeploymentRequest
+  property_count: 2
+  slug: amazon-ecs-stop-service-deployment-request
+- name: StopServiceDeploymentResponse
+  property_count: 1
+  slug: amazon-ecs-stop-service-deployment-response
+- name: StopTaskRequest
+  property_count: 3
+  slug: amazon-ecs-stop-task-request
+- name: SubmitTaskStateChangeRequest
+  property_count: 10
+  slug: amazon-ecs-submit-task-state-change-request
 - name: Tag
   property_count: 2
   slug: amazon-ecs-tag
@@ -666,146 +1029,176 @@ json_schemas:
 - name: Task
   property_count: 34
   slug: amazon-ecs-task
+- name: UpdateCapacityProviderRequest
+  property_count: 4
+  slug: amazon-ecs-update-capacity-provider-request
+- name: UpdateClusterRequest
+  property_count: 4
+  slug: amazon-ecs-update-cluster-request
+- name: UpdateDaemonRequest
+  property_count: 8
+  slug: amazon-ecs-update-daemon-request
+- name: UpdateDaemonResponse
+  property_count: 5
+  slug: amazon-ecs-update-daemon-response
+- name: UpdateExpressGatewayServiceRequest
+  property_count: 11
+  slug: amazon-ecs-update-express-gateway-service-request
+- name: UpdateExpressGatewayServiceResponse
+  property_count: 1
+  slug: amazon-ecs-update-express-gateway-service-response
+- name: UpdateGatewayRequest
+  property_count: 5
+  slug: amazon-ecs-update-gateway-request
+- name: UpdateGatewayResponse
+  property_count: 3
+  slug: amazon-ecs-update-gateway-response
+- name: UpdateServiceRequest
+  property_count: 24
+  slug: amazon-ecs-update-service-request
+- name: UpdateTaskSetRequest
+  property_count: 4
+  slug: amazon-ecs-update-task-set-request
 - name: Volume
   property_count: 5
   slug: amazon-ecs-volume
 json_structures:
-- name: Amazon Ecs Attachment Structure
+- name: Amazon ECS Attachment Structure
   property_count: 4
   slug: amazon-ecs-attachment-structure
-- name: Amazon Ecs Auto Scaling Group Provider Structure
+- name: Amazon ECS Auto Scaling Group Provider Structure
   property_count: 4
   slug: amazon-ecs-auto-scaling-group-provider-structure
-- name: Amazon Ecs Capacity Provider Strategy Item Structure
+- name: Amazon ECS Capacity Provider Strategy Item Structure
   property_count: 3
   slug: amazon-ecs-capacity-provider-strategy-item-structure
-- name: Amazon Ecs Capacity Provider Structure
+- name: Amazon ECS Capacity Provider Structure
   property_count: 6
   slug: amazon-ecs-capacity-provider-structure
-- name: Amazon Ecs Cluster Configuration Structure
+- name: Amazon ECS Cluster Configuration Structure
   property_count: 2
   slug: amazon-ecs-cluster-configuration-structure
-- name: Amazon Ecs Cluster Service Connect Defaults Structure
+- name: Amazon ECS Cluster Service Connect Defaults Structure
   property_count: 1
   slug: amazon-ecs-cluster-service-connect-defaults-structure
-- name: Amazon Ecs Cluster Setting Structure
+- name: Amazon ECS Cluster Setting Structure
   property_count: 2
   slug: amazon-ecs-cluster-setting-structure
-- name: Amazon Ecs Cluster Structure
+- name: Amazon ECS Cluster Structure
   property_count: 14
   slug: amazon-ecs-cluster-structure
-- name: Amazon Ecs Container Definition Structure
+- name: Amazon ECS Container Definition Structure
   property_count: 38
   slug: amazon-ecs-container-definition-structure
-- name: Amazon Ecs Container Instance Structure
+- name: Amazon ECS Container Instance Structure
   property_count: 18
   slug: amazon-ecs-container-instance-structure
-- name: Amazon Ecs Container Structure
+- name: Amazon ECS Container Structure
   property_count: 17
   slug: amazon-ecs-container-structure
-- name: Amazon Ecs Create Cluster Request Structure
+- name: Amazon ECS Create Cluster Request Structure
   property_count: 5
   slug: amazon-ecs-create-cluster-request-structure
-- name: Amazon Ecs Create Cluster Response Structure
+- name: Amazon ECS Create Cluster Response Structure
   property_count: 0
   slug: amazon-ecs-create-cluster-response-structure
-- name: Amazon Ecs Create Service Request Structure
+- name: Amazon ECS Create Service Request Structure
   property_count: 19
   slug: amazon-ecs-create-service-request-structure
-- name: Amazon Ecs Deployment Configuration Structure
+- name: Amazon ECS Deployment Configuration Structure
   property_count: 4
   slug: amazon-ecs-deployment-configuration-structure
-- name: Amazon Ecs Deployment Controller Structure
+- name: Amazon ECS Deployment Controller Structure
   property_count: 1
   slug: amazon-ecs-deployment-controller-structure
-- name: Amazon Ecs Deployment Structure
+- name: Amazon ECS Deployment Structure
   property_count: 15
   slug: amazon-ecs-deployment-structure
-- name: Amazon Ecs Ephemeral Storage Structure
+- name: Amazon ECS Ephemeral Storage Structure
   property_count: 1
   slug: amazon-ecs-ephemeral-storage-structure
-- name: Amazon Ecs Error Structure
+- name: Amazon ECS Error Structure
   property_count: 2
   slug: amazon-ecs-error-structure
-- name: Amazon Ecs Failure Structure
+- name: Amazon ECS Failure Structure
   property_count: 3
   slug: amazon-ecs-failure-structure
-- name: Amazon Ecs Health Check Structure
+- name: Amazon ECS Health Check Structure
   property_count: 5
   slug: amazon-ecs-health-check-structure
-- name: Amazon Ecs Inference Accelerator Structure
+- name: Amazon ECS Inference Accelerator Structure
   property_count: 2
   slug: amazon-ecs-inference-accelerator-structure
-- name: Amazon Ecs Key Value Pair Structure
+- name: Amazon ECS Key Value Pair Structure
   property_count: 2
   slug: amazon-ecs-key-value-pair-structure
-- name: Amazon Ecs Linux Parameters Structure
+- name: Amazon ECS Linux Parameters Structure
   property_count: 7
   slug: amazon-ecs-linux-parameters-structure
-- name: Amazon Ecs Load Balancer Structure
+- name: Amazon ECS Load Balancer Structure
   property_count: 4
   slug: amazon-ecs-load-balancer-structure
-- name: Amazon Ecs Log Configuration Structure
+- name: Amazon ECS Log Configuration Structure
   property_count: 3
   slug: amazon-ecs-log-configuration-structure
-- name: Amazon Ecs Mount Point Structure
+- name: Amazon ECS Mount Point Structure
   property_count: 3
   slug: amazon-ecs-mount-point-structure
-- name: Amazon Ecs Network Configuration Structure
+- name: Amazon ECS Network Configuration Structure
   property_count: 1
   slug: amazon-ecs-network-configuration-structure
-- name: Amazon Ecs Placement Constraint Structure
+- name: Amazon ECS Placement Constraint Structure
   property_count: 2
   slug: amazon-ecs-placement-constraint-structure
-- name: Amazon Ecs Placement Strategy Structure
+- name: Amazon ECS Placement Strategy Structure
   property_count: 2
   slug: amazon-ecs-placement-strategy-structure
-- name: Amazon Ecs Port Mapping Structure
+- name: Amazon ECS Port Mapping Structure
   property_count: 6
   slug: amazon-ecs-port-mapping-structure
-- name: Amazon Ecs Proxy Configuration Structure
+- name: Amazon ECS Proxy Configuration Structure
   property_count: 3
   slug: amazon-ecs-proxy-configuration-structure
-- name: Amazon Ecs Register Task Definition Request Structure
+- name: Amazon ECS Register Task Definition Request Structure
   property_count: 15
   slug: amazon-ecs-register-task-definition-request-structure
-- name: Amazon Ecs Resource Structure
+- name: Amazon ECS Resource Structure
   property_count: 6
   slug: amazon-ecs-resource-structure
-- name: Amazon Ecs Run Task Request Structure
+- name: Amazon ECS Run Task Request Structure
   property_count: 15
   slug: amazon-ecs-run-task-request-structure
-- name: Amazon Ecs Run Task Response Structure
+- name: Amazon ECS Run Task Response Structure
   property_count: 2
   slug: amazon-ecs-run-task-response-structure
-- name: Amazon Ecs Runtime Platform Structure
+- name: Amazon ECS Runtime Platform Structure
   property_count: 2
   slug: amazon-ecs-runtime-platform-structure
-- name: Amazon Ecs Service Connect Configuration Structure
+- name: Amazon ECS Service Connect Configuration Structure
   property_count: 4
   slug: amazon-ecs-service-connect-configuration-structure
-- name: Amazon Ecs Service Registry Structure
+- name: Amazon ECS Service Registry Structure
   property_count: 4
   slug: amazon-ecs-service-registry-structure
-- name: Amazon Ecs Service Structure
+- name: Amazon ECS Service Structure
   property_count: 27
   slug: amazon-ecs-service-structure
-- name: Amazon Ecs Tag Structure
+- name: Amazon ECS Tag Structure
   property_count: 2
   slug: amazon-ecs-tag-structure
-- name: Amazon Ecs Task Definition Placement Constraint Structure
+- name: Amazon ECS Task Definition Placement Constraint Structure
   property_count: 2
   slug: amazon-ecs-task-definition-placement-constraint-structure
-- name: Amazon Ecs Task Definition Structure
+- name: Amazon ECS Task Definition Structure
   property_count: 23
   slug: amazon-ecs-task-definition-structure
-- name: Amazon Ecs Task Override Structure
+- name: Amazon ECS Task Override Structure
   property_count: 6
   slug: amazon-ecs-task-override-structure
-- name: Amazon Ecs Task Structure
+- name: Amazon ECS Task Structure
   property_count: 34
   slug: amazon-ecs-task-structure
-- name: Amazon Ecs Volume Structure
+- name: Amazon ECS Volume Structure
   property_count: 5
   slug: amazon-ecs-volume-structure
 jsonld:
@@ -814,25 +1207,29 @@ jsonld:
   property_count: 0
   slug: amazon-ecs-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at ecs-mcp.us-west-2.api.aws; 11 tools listed.
+  name: Amazon ECS MCP server
+  slug: amazon-ecs-mcp-server
 modified: '2026-09-16'
 name: Amazon ECS
 nav: Providers
 network: true
-overview: 'Amazon ECS publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capacity Providers API, Clusters API, Container Instances API, and 15 more. Tagged areas include Amazon, Amazon Web Services, Containers, Docker, and ECS.
+overview: 'Amazon ECS is listed with 18 APIs on the [APIs.io](https://apis.io/) network, including Capacity Providers API, Clusters API, Container Instances API, and 15 more. Tagged areas include Amazon, Amazon Web Services, Containers, Docker, and ECS.
 
 
-  The Amazon ECS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon ECS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon ECS''s developer surface includes authentication, documentation, pricing, FAQ, getting-started guide, engineering blog, CLI, and 32 more developer resources.'
+  Amazon ECS''s developer surface includes CLI, support, signup flow, API reference, authentication, documentation, pricing, and 63 more developer resources.'
 plans:
-- name: Amazon Ecs Plans Pricing
+- name: Amazon ECS Plans Pricing
   plan_count: 4
   slug: amazon-ecs-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Amazon Ecs Rate Limits
+  name: Amazon ECS Rate Limits
   slug: amazon-ecs-rate-limits
 rules:
 - authorship: generated
@@ -847,6 +1244,18 @@ rules:
     warn: 3
   slug: amazon-ecs-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Amazon ECS API Rules
+  rule_count: 67
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-ecs-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -859,23 +1268,45 @@ rules:
     warn: 7
   slug: amazon-ecs-spectral-rules
 score:
-  band: strong
-  composite: 63.0
+  band: exemplar
+  composite: 78.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: -0.78
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 72.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.2
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.9
+    artifact_dirs: 45
+    catalog_earned: 75.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.1
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 65.8
-    contract_governance: 13.6
-    contract_quality: 65.2
-    developer_ergonomics: 65.5
-    discoverability: 64.3
-    operational_transparency: 50.0
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 79.3
+    developer_ergonomics: 81.5
+    discoverability: 83.3
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -884,22 +1315,25 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 62.4
+  previous_composite: 78.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 60.0
-      total: 15
+      marker_coverage: 93.8
+      total: 16
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -907,21 +1341,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-ecs/amazon-ecs-2026-06-20T171639.png
 security:
 - kind: authentication
-  name: Amazon Ecs Authentication
+  name: Amazon ECS Authentication
   slug: amazon-ecs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Ecs Domain Security
+  name: Amazon ECS Domain Security
   slug: amazon-ecs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Ecs Vulnerability Disclosure
+  name: Amazon ECS Vulnerability Disclosure
   slug: amazon-ecs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Ecs Trust Center
+  name: Amazon ECS Trust Center
   slug: amazon-ecs-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: amazon-ecs-deploy-service
+  slug: amazon-ecs-deploy-service
+- name: amazon-ecs-troubleshoot-tasks
+  slug: amazon-ecs-troubleshoot-tasks
 slug: amazon-ecs
 tags:
 - Amazon

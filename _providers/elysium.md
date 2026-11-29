@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Elysium Health's storefront implements the Universal Commerce Protocol (UCP) for agent-driven commerce, discoverable at https://www.elysiumhealth.com/.well-known/ucp. The merchant profile advertises t
@@ -170,6 +174,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/elysium-agentic-purchase.md
+- group: commercial
+  href: https://artifacts.apis.io/elysium/terms/elysium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elysium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elysium/privacy/elysium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elysium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elysium/eligibility/elysium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elysium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elysium/ai-preferences/elysium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elysium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elysium/data-license/elysium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elysium-data-license.yml
 created: '2026-07-17'
 description: Elysium Health is a New York-based consumer longevity and healthspan company founded in 2014 by MIT biologist Leonard Guarente, Eric Marcotulli, and Dan Alminana, and backed by General Catalyst since 2016. It translates academic aging research into direct-to-consumer supplements and diagnostics — Basis (NAD+ / nicotinamide riboside plus pterostilbene), Matter, Signal, Format, Mosaic, Cofactor, Vision, Senolytic Complex, Creatine+, and the Index biological-age epigenetic test — supported by a scientific advisory board that includes multiple Nobel laureates and by academic partnerships and clinical trials published through its Aging Research Center. Elysium publishes no traditional developer API program; its machine-readable surface is an agent-facing commerce stack on Shopify — a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a UCP MCP endpoint, a published llms.txt / agents.md agent policy, Shopify Customer Account OIDC discovery, and the storefront
   product/collection JSON endpoints.
@@ -186,18 +215,29 @@ network: true
 overview: 'Elysium Health is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Longevity, Supplements, and Consumer Health.
 
 
-  Elysium Health''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, pricing, authentication, and 19 more developer resources.'
-random_paper: 8
+  Elysium Health''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, pricing, authentication, and 24 more developer resources.'
+random_paper: 22
 scopes:
-- name: Elysium Scopes
+- name: Elysium Health Scopes
   scope_count: 4
   slug: elysium-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.9
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 31.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.79
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -205,12 +245,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 51.8
     discoverability: 80.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -218,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.9
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -228,9 +268,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -239,11 +279,11 @@ score:
 screenshot: https://apis.io/screenshots/elysium/elysium-2026-07-25T213214.png
 security:
 - kind: authentication
-  name: Elysium Authentication
+  name: Elysium Health Authentication
   slug: elysium-authentication
   summary_line: openIdConnect/oauth2/none · 4 schemes
 - kind: domain-security
-  name: Elysium Domain Security
+  name: Elysium Health Domain Security
   slug: elysium-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

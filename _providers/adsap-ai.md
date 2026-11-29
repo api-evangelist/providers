@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ad specs, campaign objectives and optimization goals, platform differences, glossary, and frequently asked questions.
@@ -128,6 +132,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://app.adsap.ai/
+- group: commercial
+  href: https://artifacts.apis.io/adsap-ai/terms/adsap-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adsap-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adsap-ai/privacy/adsap-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adsap-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adsap-ai/eligibility/adsap-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adsap-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adsap-ai/ai-preferences/adsap-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adsap-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adsap-ai/data-license/adsap-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adsap-ai-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Public documentation exists but no machine‑readable OpenAPI, GraphQL, AsyncAPI, or other spec is published.
@@ -147,40 +176,57 @@ network: true
 overview: 'Adsap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Automation, Artificial Intelligence, Software-as-a-Service, and Marketing.
 
 
-  Adsap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 12 more developer resources.'
+  Adsap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 17 more developer resources.'
 plans:
-- name: Adsap Ai Plans Pricing
+- name: Adsap Plans Pricing
   plan_count: 2
   slug: adsap-ai-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Adsap Ai Rate Limits
+  name: Adsap Rate Limits
   slug: adsap-ai-rate-limits
 scopes:
-- name: Adsap Ai Scopes
+- name: Adsap Scopes
   scope_count: 0
   slug: adsap-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 21.1
+  band: thin
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 30.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.29
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 20.2
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 30.2
+    developer_ergonomics: 40.5
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -189,21 +235,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Adsap Ai Authentication
+  name: Adsap Authentication
   slug: adsap-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Adsap Ai Domain Security
+  name: Adsap Domain Security
   slug: adsap-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adsap-ai

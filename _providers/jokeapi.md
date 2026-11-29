@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Jokeapi Agentic Access
+  name: JokeAPI Agentic Access
   operation_count: 10
   slug: jokeapi-agentic-access
   summary_line: 10 operations · 1 acting
@@ -57,11 +61,13 @@ apis:
   slug: jokeapi-jokes-api
 - baseURL: https://v2.jokeapi.dev
   baseurl_source: declared
+  conformant_ops: 3
   description: Operations describing the API surface — categories, flags, formats, languages.
   name: JokeAPI Metadata API
   slug: jokeapi-metadata-api
 - baseURL: https://v2.jokeapi.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: Health and discovery endpoints.
   name: JokeAPI System API
   slug: jokeapi-system-api
@@ -175,51 +181,51 @@ created: '2026-05-28'
 description: JokeAPI is a free, open source REST API that delivers consistently formatted jokes in JSON, XML, YAML, or plain text. It exposes seven joke categories (Any, Misc, Programming, Dark, Pun, Spooky, Christmas), six blacklist content flags (nsfw, religious, political, racist, sexist, explicit), and filters for language, joke type, ID range, contains-text search, amount, and safe-mode. No sign-up is required and CORS is enabled. The service is rate-limited at 120 requests per minute per IP (5 per minute on submissions) and is maintained by Sv443 under the MIT license. The canonical source lives on Sv443's own Git server, with this GitHub repo kept open for issues and the community wrapper-library index.
 examples:
 - key_count: 4
-  name: Jokeapi Categories Response Example
+  name: JokeAPI Categories Response Example
   slug: jokeapi-categories-response-example
 - key_count: 3
-  name: Jokeapi Endpoints Response Example
+  name: JokeAPI Endpoints Response Example
   slug: jokeapi-endpoints-response-example
 - key_count: 3
-  name: Jokeapi Flags Response Example
+  name: JokeAPI Flags Response Example
   slug: jokeapi-flags-response-example
 - key_count: 3
-  name: Jokeapi Formats Response Example
+  name: JokeAPI Formats Response Example
   slug: jokeapi-formats-response-example
 - key_count: 8
-  name: Jokeapi Info Response Example
+  name: JokeAPI Info Response Example
   slug: jokeapi-info-response-example
 - key_count: 3
-  name: Jokeapi Joke Batch Example
+  name: JokeAPI Joke Batch Example
   slug: jokeapi-joke-batch-example
 - key_count: 6
-  name: Jokeapi Joke Flags Example
+  name: JokeAPI Joke Flags Example
   slug: jokeapi-joke-flags-example
 - key_count: 8
-  name: Jokeapi Joke Submission Example
+  name: JokeAPI Joke Submission Example
   slug: jokeapi-joke-submission-example
 - key_count: 3
-  name: Jokeapi Langcode Response Example
+  name: JokeAPI Langcode Response Example
   slug: jokeapi-langcode-response-example
 - key_count: 6
-  name: Jokeapi Languages Response Example
+  name: JokeAPI Languages Response Example
   slug: jokeapi-languages-response-example
 - key_count: 3
-  name: Jokeapi Ping Response Example
+  name: JokeAPI Ping Response Example
   slug: jokeapi-ping-response-example
 - key_count: 8
-  name: Jokeapi Single Joke Example
+  name: JokeAPI Single Joke Example
   slug: jokeapi-single-joke-example
 - key_count: 4
-  name: Jokeapi Submission Response Example
+  name: JokeAPI Submission Response Example
   slug: jokeapi-submission-response-example
 - key_count: 9
-  name: Jokeapi Twopart Joke Example
+  name: JokeAPI Twopart Joke Example
   slug: jokeapi-twopart-joke-example
 finops:
 - has_sources: false
   method: generated
-  name: Jokeapi Finops
+  name: JokeAPI Finops
   primary_unit: ''
   service_category: ''
   slug: jokeapi-finops
@@ -269,46 +275,46 @@ json_schemas:
   property_count: 9
   slug: jokeapi-twopart-joke
 json_structures:
-- name: Jokeapi Categories Response Structure
+- name: JokeAPI Categories Response Structure
   property_count: 4
   slug: jokeapi-categories-response-structure
-- name: Jokeapi Endpoints Response Structure
+- name: JokeAPI Endpoints Response Structure
   property_count: 3
   slug: jokeapi-endpoints-response-structure
-- name: Jokeapi Flags Response Structure
+- name: JokeAPI Flags Response Structure
   property_count: 3
   slug: jokeapi-flags-response-structure
-- name: Jokeapi Formats Response Structure
+- name: JokeAPI Formats Response Structure
   property_count: 3
   slug: jokeapi-formats-response-structure
-- name: Jokeapi Info Response Structure
+- name: JokeAPI Info Response Structure
   property_count: 8
   slug: jokeapi-info-response-structure
-- name: Jokeapi Joke Batch Structure
+- name: JokeAPI Joke Batch Structure
   property_count: 3
   slug: jokeapi-joke-batch-structure
-- name: Jokeapi Joke Flags Structure
+- name: JokeAPI Joke Flags Structure
   property_count: 6
   slug: jokeapi-joke-flags-structure
-- name: Jokeapi Joke Submission Structure
+- name: JokeAPI Joke Submission Structure
   property_count: 8
   slug: jokeapi-joke-submission-structure
-- name: Jokeapi Langcode Response Structure
+- name: JokeAPI Langcode Response Structure
   property_count: 3
   slug: jokeapi-langcode-response-structure
-- name: Jokeapi Languages Response Structure
+- name: JokeAPI Languages Response Structure
   property_count: 6
   slug: jokeapi-languages-response-structure
-- name: Jokeapi Ping Response Structure
+- name: JokeAPI Ping Response Structure
   property_count: 3
   slug: jokeapi-ping-response-structure
-- name: Jokeapi Single Joke Structure
+- name: JokeAPI Single Joke Structure
   property_count: 8
   slug: jokeapi-single-joke-structure
-- name: Jokeapi Submission Response Structure
+- name: JokeAPI Submission Response Structure
   property_count: 4
   slug: jokeapi-submission-response-structure
-- name: Jokeapi Twopart Joke Structure
+- name: JokeAPI Twopart Joke Structure
   property_count: 9
   slug: jokeapi-twopart-joke-structure
 jsonld:
@@ -329,13 +335,13 @@ overview: 'JokeAPI is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
 
   JokeAPI''s developer surface includes engineering blog, documentation, GitHub presence, and 18 more developer resources.'
 plans:
-- name: Jokeapi Plans Pricing
+- name: JokeAPI Plans Pricing
   plan_count: 2
   slug: jokeapi-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Jokeapi Rate Limits
+  name: JokeAPI Rate Limits
   slug: jokeapi-rate-limits
 rules:
 - authorship: generated
@@ -363,7 +369,24 @@ rules:
   slug: jokeapi-spectral-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.92
   coverage:
     artifact_dirs: 18
     catalog_earned: 64.0
@@ -373,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 21.1
+    contract_quality: 24.5
     developer_ergonomics: 33.3
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 25.5
+    operational_transparency: 23.8
+  previous_composite: 24.9
   provenance:
     agentic_access: derived
     contracts:
@@ -392,9 +415,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -402,7 +425,7 @@ score:
 screenshot: https://apis.io/screenshots/jokeapi/jokeapi-2026-06-20T183755.png
 security:
 - kind: domain-security
-  name: Jokeapi Domain Security
+  name: JokeAPI Domain Security
   slug: jokeapi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: jokeapi

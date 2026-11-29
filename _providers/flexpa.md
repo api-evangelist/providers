@@ -23,35 +23,44 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 58.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 0
+- acting_count: 10
+  human_in_the_loop: 2
   name: Flexpa Agentic Access
-  operation_count: 15
+  operation_count: 47
   slug: flexpa-agentic-access
-  summary_line: 15 operations · 2 acting
-api_count: 1
+  summary_line: 47 operations · 10 acting · 2 human-in-the-loop
+api_count: 2
 apis:
+- baseURL: https://api.flexpa.com
+  baseurl_source: declared
+  description: 'The Flexpa API as published by Flexpa at www.flexpa.com/openapi.json, covering OAuth 2.0 / SMART authorization and token introspection, consent records, payer organizations and endpoints, the FHIR R4 '
+  name: Flexpa API
+  slug: flexpa-api
 - baseURL: https://api.flexpa.com
   baseurl_source: declared
   description: The Access Tokens API from Flexpa — 1 operation(s) for access tokens.
@@ -86,6 +95,7 @@ apis:
   slug: flexpa-claims-data-api
 - baseURL: https://api.flexpa.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The FHIR API from Flexpa — 8 operation(s) for fhir.
   name: Flexpa FHIR API
   phrasing_intents:
@@ -125,7 +135,7 @@ apis:
     question: Where do I send a patient so they can pick their health insurance plan and authorize my app in Flexpa Link?
   phrasing_ops: 1
   slug: flexpa-link-api
-artifact_total: 29
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Flexpa Webhooks
@@ -147,6 +157,15 @@ collections:
   name: Flexpa API
   slug: open-flexpa
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.flexpa.com/security
+- group: auth
+  href: https://artifacts.apis.io/flexpa/security/flexpa-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/flexpa-vulnerability-disclosure.yml
 - group: build
   href: https://artifacts.apis.io/flexpa/integrations/flexpa-integration-edges.yml
   title: ''
@@ -371,8 +390,33 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/flexpa
+- group: commercial
+  href: https://artifacts.apis.io/flexpa/terms/flexpa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flexpa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flexpa/privacy/flexpa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flexpa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flexpa/eligibility/flexpa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flexpa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flexpa/ai-preferences/flexpa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flexpa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flexpa/data-license/flexpa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flexpa-data-license.yml
 created: '2026-06-21'
-description: Flexpa is a patient-access platform that lets applications connect a patient to their health insurance plan and retrieve claims and clinical data as normalized FHIR R4 resources. Patients authorize access through Flexpa Link / OAuth 2.0 PKCE, and applications read ExplanationOfBenefit, Coverage, Patient, and other resources from a single FHIR API at https://api.flexpa.com.
+description: Flexpa connects patient-consented health records (claims, coverage, labs, notes and medications from health plans, EHR patient portals and TEFCA Individual Access Services) to apps, AI agents and assistants through FHIR R4 APIs and hosted MCP servers. Patients authorize access through Flexpa Consent.
 finops:
 - has_sources: true
   method: derived
@@ -386,6 +430,18 @@ json_schemas:
 - name: Bundle
   property_count: 4
   slug: flexpa-bundle
+- name: Consent
+  property_count: 8
+  slug: flexpa-consent
+- name: Endpoint
+  property_count: 9
+  slug: flexpa-endpoint
+- name: Introspection
+  property_count: 8
+  slug: flexpa-introspection
+- name: JsonRpcRequest
+  property_count: 4
+  slug: flexpa-json-rpc-request
 - name: TokenRequest
   property_count: 6
   slug: flexpa-token-request
@@ -402,17 +458,17 @@ mcp_servers:
 - description: 'Flexpa ships two first-party remote MCP servers on api.flexpa.com. The patient MCP server (/mcp) is OAuth-protected and exposes a patient''s claims and clinical record as tools; the Endpoint Directory '
   name: Flexpa MCP Server
   slug: flexpa-mcp-yml
-modified: '2026-08-14'
+modified: '2026-11-27'
 name: Flexpa
 nav: Providers
 network: true
-overview: 'Flexpa publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Claims Data API, FHIR API, and 1 more. Tagged areas include Healthcare, FHIR, Patient Access, Claims Data, and Health Insurance.
+overview: 'Flexpa publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access Tokens API, Claims Data API, and 3 more. Tagged areas include Healthcare, FHIR, Patient Access, Claims Data, and Health Insurance.
 
 
   The Flexpa catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flexpa''s developer surface includes authentication, documentation, engineering blog, changelog, sandbox, API reference, getting-started guide, and 41 more developer resources.'
+  Flexpa''s developer surface includes authentication, documentation, engineering blog, changelog, sandbox, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Flexpa Plans Pricing
   plan_count: 7
@@ -427,16 +483,16 @@ rate_limits:
   slug: flexpa-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 53
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Flexpa API Rules
-  rule_count: 12
+  rule_count: 55
   severity_counts:
-    error: 10
+    error: 50
     hint: 0
     info: 1
-    warn: 1
+    warn: 4
   slug: flexpa-rules
 scopes:
 - name: Flexpa Scopes
@@ -445,23 +501,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 73.8
+  composite: 78.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.03
+      facet: regulatory
+      mean: 12.1
+      score: 52.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 70.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.85
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 48
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 63.1
+    contract_quality: 66.2
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 73.8
+    operational_transparency: 76.2
+  previous_composite: 76.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -469,7 +542,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 5
     mcp: first-party
     skills: derived
   regulatory:
@@ -477,13 +550,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 52.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/flexpa/flexpa-2026-07-25T214752.png
 security:
 - kind: authentication
@@ -494,10 +567,14 @@ security:
   name: Flexpa Domain Security
   slug: flexpa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Flexpa Vulnerability Disclosure
+  slug: flexpa-vulnerability-disclosure
+  summary_line: no policy recorded
 - kind: trust-center
   name: Flexpa Trust Center
   slug: flexpa-trust-center
-  summary_line: SOC 2 (published as "SOC II"), HIPAA, CARIN Alliance Code of Conduct
+  summary_line: SOC 2, HIPAA
 skill_count: 4
 skills:
 - name: flexpa-connect-patient

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getresq.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/res/terms/res-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/res-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/res/privacy/res-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/res-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/res/eligibility/res-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/res-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/res/ai-preferences/res-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/res-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/res/data-license/res-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/res-data-license.yml
 created: '2026-07-17'
 description: Res (ResQ) is an AI-powered operations platform for the service economy, connecting restaurants, hospitality groups, and facilities-management teams with vetted trades vendors to manage repair-and-maintenance work orders end to end. The platform covers work-order intake and dispatch, vendor sourcing and communication, invoicing and payments, and reporting across trades such as HVAC, plumbing, refrigeration, and electrical. Backed by Homebrew and surfaced through the API Evangelist network, ResQ operates a web and mobile SaaS product; it publishes no public developer API, OpenAPI definitions, SDKs, or webhook surface at this time, so this profile captures company identity, website properties, and probed domain-security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/res.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Res is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Facilities Management, Field Service Management, and Work Orders.
 
 
-  Res'' developer surface includes engineering blog, pricing, support, and 5 more developer resources.'
+  Res'' developer surface includes engineering blog, pricing, support, and 10 more developer resources.'
 random_paper: 18
 score:
   band: emerging
-  composite: 12.7
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.24
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,13 +142,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 51.7
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 12.7
+  previous_composite: 14.2
   provenance:
     mcp: first-party
   regulatory:
@@ -116,9 +156,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -15,23 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Blendduck Com Agentic Access
+  name: BlendDuck Agentic Access
   operation_count: 25
   slug: blendduck-com-agentic-access
   summary_line: 25 operations · 11 acting
@@ -87,7 +90,7 @@ apis:
   description: Organization event subscriptions and signing-secret lifecycle.
   name: BlendDuck Webhooks API
   slug: blendduck-com-webhooks-api
-artifact_total: 22
+artifact_total: 37
 asyncapis:
 - description: ''
   name: Blendduck Com Webhooks
@@ -254,6 +257,26 @@ common:
   title: ''
   type: Website
   url: https://blendduck.com/
+- group: commercial
+  href: https://artifacts.apis.io/blendduck-com/terms/blendduck-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blendduck-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blendduck-com/privacy/blendduck-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blendduck-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blendduck-com/eligibility/blendduck-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blendduck-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blendduck-com/data-license/blendduck-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blendduck-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -271,11 +294,40 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: BlendDuck is an agent‑native social workspace that unifies brand voice, knowledge, and guardrails for teams and AI agents. It lets brands turn ideas into channel‑ready content, offering shared workflows, collaborative editing, and controlled publishing, all while keeping AI agents aligned with brand guidelines. The platform emphasizes seamless integration, real‑time collaboration, and secure content management for modern marketing teams.
+finops:
+- has_sources: true
+  method: derived
+  name: BlendDuck Finops
+  primary_unit: seat
+  service_category: ''
+  slug: blendduck-com-finops
+  template: false
 image: https://blendduck.com/og.png
 json_schemas:
 - name: AnalyticsResponse
   property_count: 2
   slug: blendduck-com-analytics-response
+- name: ChannelResponse
+  property_count: 2
+  slug: blendduck-com-channel-response
+- name: ChannelsResponse
+  property_count: 2
+  slug: blendduck-com-channels-response
+- name: DeletedResponse
+  property_count: 2
+  slug: blendduck-com-deleted-response
+- name: MediaBatchResponse
+  property_count: 2
+  slug: blendduck-com-media-batch-response
+- name: MediaListResponse
+  property_count: 2
+  slug: blendduck-com-media-list-response
+- name: MediaResponse
+  property_count: 2
+  slug: blendduck-com-media-response
+- name: MediaUploadInput
+  property_count: 2
+  slug: blendduck-com-media-upload-input
 - name: PostResponse
   property_count: 2
   slug: blendduck-com-post-response
@@ -291,6 +343,27 @@ json_schemas:
 - name: UpdatePostInput
   property_count: 10
   slug: blendduck-com-update-post-input
+- name: WebhookDeliveriesResponse
+  property_count: 2
+  slug: blendduck-com-webhook-deliveries-response
+- name: WebhookDeliveryQueuedResponse
+  property_count: 2
+  slug: blendduck-com-webhook-delivery-queued-response
+- name: WebhookDeliveryResponse
+  property_count: 2
+  slug: blendduck-com-webhook-delivery-response
+- name: WebhookEndpointResponse
+  property_count: 2
+  slug: blendduck-com-webhook-endpoint-response
+- name: WebhookEndpointSecretResponse
+  property_count: 2
+  slug: blendduck-com-webhook-endpoint-secret-response
+- name: WebhookEndpointsResponse
+  property_count: 2
+  slug: blendduck-com-webhook-endpoints-response
+- name: WorkspaceResponse
+  property_count: 2
+  slug: blendduck-com-workspace-response
 jsonld:
 - class_count: 25
   name: Blendduck Com Context
@@ -301,18 +374,18 @@ modified: '2026-11-02'
 name: BlendDuck
 nav: Providers
 network: true
-overview: 'BlendDuck publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Channels API, Media API, and 4 more. Tagged areas include Social, Collaboration, Artificial Intelligence, Branding, and Marketing.
+overview: 'BlendDuck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analytics API, Channels API, Media API, and 4 more. Tagged areas include Social, Collaboration, Artificial Intelligence, Branding, and Marketing.
 
 
   The BlendDuck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BlendDuck''s developer surface includes authentication, support, pricing, changelog, engineering blog, getting-started guide, documentation, and 28 more developer resources.'
+  BlendDuck''s developer surface includes authentication, support, pricing, changelog, engineering blog, getting-started guide, documentation, and 32 more developer resources.'
 plans:
-- name: Blendduck Com Plans Pricing
+- name: BlendDuck Plans Pricing
   plan_count: 4
   slug: blendduck-com-plans-pricing
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -327,22 +400,47 @@ rules:
     warn: 2
   slug: blendduck-com-rules
 score:
-  band: developing
-  composite: 50.1
+  band: strong
+  composite: 63.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.3
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.8
+    artifact_dirs: 36
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 70.6
-    developer_ergonomics: 38.7
-    discoverability: 66.1
-    operational_transparency: 31.6
+    contract_quality: 75.7
+    developer_ergonomics: 56.5
+    discoverability: 73.2
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,20 +456,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Blendduck Com Authentication
+  name: BlendDuck Authentication
   slug: blendduck-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Blendduck Com Domain Security
+  name: BlendDuck Domain Security
   slug: blendduck-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2

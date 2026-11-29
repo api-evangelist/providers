@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 2
-  name: Xrhealth Agentic Access
+  name: XRHealth Agentic Access
   operation_count: 12
   slug: xrhealth-agentic-access
   summary_line: 12 operations · 8 acting · 2 human-in-the-loop
@@ -186,6 +190,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/xrhealth/terms/xrhealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xrhealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xrhealth/privacy/xrhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xrhealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xrhealth/eligibility/xrhealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xrhealth-eligibility.yml
 created: '2026-09-04'
 description: XRHealth is an extended-reality (XR) therapeutics and virtual-clinic company, founded in 2016 with offices in Boston, Massachusetts and Tel Aviv, Israel, that delivers FDA-registered and CE-marked virtual and augmented reality treatment for physical rehabilitation, cognitive training, pain management and mental health. Patients receive VR headsets at home and work with licensed clinicians through the XRHealth Virtual Clinic, while therapists use the XRHealth platform to prescribe applications, review session telemetry and track outcomes. The company merged with Amelia Virtual Care in 2023 to form one of the largest XR therapeutics platforms. Its programmable surface is the XRHealth Platform API on api.xr.health — a first-party OpenAPI 3.1 contract covering passwordless patient authentication, PKCE public-client token exchange, refresh-token rotation and JWKS key publication — plus an invitation-only XRH Developer portal for approved integrations.
 image: https://blog.xr.health/hubfs/logo%20to%20chat.png
@@ -194,21 +213,21 @@ modified: '2026-09-04'
 name: XRHealth
 nav: Providers
 network: true
-overview: 'XRHealth publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Me API, Openapi.json API, and 2 more. Tagged areas include Health, Digital Health, Telehealth, Virtual Reality, and Extended Reality.
+overview: 'XRHealth publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Auth API, Me API, Openapi.json API, and 2 more. Tagged areas include Health, Digital Health, Telehealth, Virtual Reality, and Extended Reality.
 
 
   The XRHealth catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  XRHealth''s developer surface includes authentication, signup flow, support, engineering blog, pricing, and 19 more developer resources.'
+  XRHealth''s developer surface includes authentication, signup flow, support, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Xrhealth Plans Pricing
+- name: XRHealth Plans Pricing
   plan_count: 0
   slug: xrhealth-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Xrhealth Rate Limits
+  name: XRHealth Rate Limits
   slug: xrhealth-rate-limits
 rules:
 - authorship: generated
@@ -224,29 +243,46 @@ rules:
     warn: 1
   slug: xrhealth-rules
 scopes:
-- name: Xrhealth Scopes
+- name: XRHealth Scopes
   scope_count: 2
   slug: xrhealth-scopes
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 35.9
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 44.5
+    contract_quality: 51.0
     developer_ergonomics: 30.4
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 34.8
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -262,9 +298,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -272,11 +308,11 @@ score:
 screenshot: https://apis.io/screenshots/xrhealth/xrhealth-2026-10-11T195303.png
 security:
 - kind: authentication
-  name: Xrhealth Authentication
+  name: XRHealth Authentication
   slug: xrhealth-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Xrhealth Domain Security
+  name: XRHealth Domain Security
   slug: xrhealth-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

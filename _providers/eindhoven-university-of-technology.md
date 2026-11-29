@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Live OAI-PMH 2.0 harvesting interface for the TU/e Research Portal, served by Elsevier Pure at TU/e''s own pure.tue.nl. Verified with a real harvest, not link presence: verb=Identify returns repository'
@@ -133,6 +137,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/eindhoven-university-of-technology/privacy/eindhoven-university-of-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eindhoven-university-of-technology-privacy-policy.yml
 coverage:
   checked: '2026-08-30'
   detail: 'TU/e publishes no institution-authored API contract and operates no developer portal. Every machine-readable surface found is a vendor''s product running under TU/e''s name: Elsevier Pure (research portal, Pure Web Service, OAI-PMH), Caci Osiris (student mobile), OCLC WorldCat (library discovery), Figshare via the 4TU.ResearchData consortium (datasets), and Microsoft Entra ID behind SURFconext (identity). Three of those are TU/e''s own deployments and are recorded as tenant surfaces; the rest belong in the vendors'' own repositories. The one fully public, keyless, verified-by-real-request surface is the OAI-PMH endpoint. Probed and NOT found, so the absence is measured rather than assumed: data.tue.nl, api.tue.nl, developer.tue.nl, opendata.tue.nl, ooapi.tue.nl, api.ooapi.tue.nl, idp.tue.nl, login.tue.nl, sts.tue.nl, sis.tue.nl, mytimetable.tue.nl and rooster.tue.nl all fail to resolve in DNS — they are not gated, they do not exist. purefaq.tue.nl, the Pure FAQ this repo previously
@@ -194,7 +203,7 @@ description: 'Eindhoven University of Technology (TU/e) is a public technical un
 finops:
 - has_sources: true
   method: generated
-  name: Eindhoven University Of Technology Finops
+  name: Eindhoven University of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: eindhoven-university-of-technology-finops
@@ -208,21 +217,32 @@ network: true
 overview: 'Eindhoven University of Technology is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Technical University, and Netherlands.
 
 
-  Eindhoven University of Technology''s developer surface includes documentation, GitHub presence, and 17 more developer resources.'
+  Eindhoven University of Technology''s developer surface includes documentation, GitHub presence, and 18 more developer resources.'
 plans:
-- name: Eindhoven University Of Technology Plans Pricing
+- name: Eindhoven University of Technology Plans Pricing
   plan_count: 2
   slug: eindhoven-university-of-technology-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Eindhoven University Of Technology Rate Limits
+  name: Eindhoven University of Technology Rate Limits
   slug: eindhoven-university-of-technology-rate-limits
 score:
   band: emerging
   composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 17.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.08
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -230,12 +250,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 1.9
+    contract_quality: 2.2
     developer_ergonomics: 9.5
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -253,8 +273,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,11 +283,11 @@ score:
 screenshot: https://apis.io/screenshots/eindhoven-university-of-technology/eindhoven-university-of-technology-2026-06-20T180525.png
 security:
 - kind: domain-security
-  name: Eindhoven University Of Technology Domain Security
+  name: Eindhoven University of Technology Domain Security
   slug: eindhoven-university-of-technology-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Eindhoven University Of Technology Vulnerability Disclosure
+  name: Eindhoven University of Technology Vulnerability Disclosure
   slug: eindhoven-university-of-technology-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: eindhoven-university-of-technology

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Cognigy.AI REST API for managing AI Agents throughout their lifecycle — deployment and snapshots, flow configuration and interaction, endpoints, resource monitoring, administration and user manage
@@ -166,6 +170,16 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/cognigy-sandbox.yml
+- group: other
+  href: https://artifacts.apis.io/cognigy/privacy/cognigy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognigy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cognigy/compliance/cognigy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cognigy-compliance.yml
 created: '2026-07-17'
 description: Cognigy (now NiCE Cognigy, following NICE's 2024 acquisition) is an enterprise conversational and agentic AI platform for building, deploying, and operating AI Agents across voice, chat, and messaging channels. Cognigy.AI lets teams design conversational flows, connect large language models and knowledge bases, orchestrate omnichannel customer service automation, and augment human contact center agents with real-time Agent Copilot assistance. The platform exposes a comprehensive REST API (the Cognigy.AI API) for managing agents, snapshots, flows, endpoints, users, and organizations, an OData analytics endpoint, webhook and REST endpoints for real-time interactions, a Socket client for webchat, an embeddable Webchat widget, and a first-party command-line interface for managing local copies of virtual agent projects.
 image: https://www.cognigy.com/favicon.ico
@@ -184,13 +198,24 @@ overview: 'Cognigy is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Cognigy catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cognigy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 19 more developer resources.'
-random_paper: 8
+  Cognigy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 21 more developer resources.'
+random_paper: 24
 score:
   band: developing
-  composite: 46.9
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.48
+      facet: regulatory
+      mean: 17.9
+      score: 14.7
+      weight: 0.15
+    base: 46.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.16
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -198,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 46.9
+    operational_transparency: 26.2
+  previous_composite: 46.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -217,9 +242,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

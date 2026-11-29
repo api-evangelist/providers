@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,132 +11,242 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 26
-  human_in_the_loop: 1
+- acting_count: 81
+  human_in_the_loop: 2
   name: Azure Storage Accounts Agentic Access
-  operation_count: 40
+  operation_count: 145
   slug: azure-storage-accounts-agentic-access
-  summary_line: 40 operations · 26 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 145 operations · 81 acting · 2 human-in-the-loop
+api_count: 3
 apis:
-- baseURL: https://{accountName}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The BlobContainers API from Azure Storage Accounts — 8 operation(s) for blobcontainers.
   name: Azure Storage Accounts BlobContainers API
   slug: azure-storage-accounts-blobcontainers-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: The BlobService API from Azure Storage Accounts — 2 operation(s) for blobservice.
-  name: Azure Storage Accounts BlobService API
-  slug: azure-storage-accounts-blobservice-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: The LocationUsage API from Azure Storage Accounts — 1 operation(s) for locationusage.
-  name: Azure Storage Accounts LocationUsage API
-  slug: azure-storage-accounts-locationusage-api
-- baseURL: https://{accountName}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ManagementPolicies API from Azure Storage Accounts — 1 operation(s) for managementpolicies.
   name: Azure Storage Accounts ManagementPolicies API
   slug: azure-storage-accounts-managementpolicies-api
-- baseURL: https://{accountName}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Storage Accounts — 1 operation(s) for operations.
   name: Azure Storage Accounts Operations API
   slug: azure-storage-accounts-operations-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: The PrivateLinkResources API from Azure Storage Accounts — 1 operation(s) for privatelinkresources.
-  name: Azure Storage Accounts PrivateLinkResources API
-  slug: azure-storage-accounts-privatelinkresources-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: The Skus API from Azure Storage Accounts — 1 operation(s) for skus.
-  name: Azure Storage Accounts Skus API
-  slug: azure-storage-accounts-skus-api
-- baseURL: https://{accountName}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The StorageAccounts API from Azure Storage Accounts — 11 operation(s) for storageaccounts.
   name: Azure Storage Accounts StorageAccounts API
   slug: azure-storage-accounts-storageaccounts-api
-- baseURL: https://{account}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The BlobContainers API from Azure Storage Account — 8 operation(s) for blobcontainers.
   name: Azure Storage Account BlobContainers API
   slug: azure-storage-account-blobcontainers-api
-- baseURL: https://{account}.blob.core.windows.net
-  baseurl_source: declared
-  description: The BlobService API from Azure Storage Account — 2 operation(s) for blobservice.
-  name: Azure Storage Account BlobService API
-  slug: azure-storage-account-blobservice-api
-- baseURL: https://{account}.blob.core.windows.net
-  baseurl_source: declared
-  description: The LocationUsage API from Azure Storage Account — 1 operation(s) for locationusage.
-  name: Azure Storage Account LocationUsage API
-  slug: azure-storage-account-locationusage-api
-- baseURL: https://{account}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ManagementPolicies API from Azure Storage Account — 1 operation(s) for managementpolicies.
   name: Azure Storage Account ManagementPolicies API
   slug: azure-storage-account-managementpolicies-api
-- baseURL: https://{account}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Storage Account — 1 operation(s) for operations.
   name: Azure Storage Account Operations API
   slug: azure-storage-account-operations-api
-- baseURL: https://{account}.blob.core.windows.net
-  baseurl_source: declared
-  description: The PrivateLinkResources API from Azure Storage Account — 1 operation(s) for privatelinkresources.
-  name: Azure Storage Account PrivateLinkResources API
-  slug: azure-storage-account-privatelinkresources-api
-- baseURL: https://{account}.blob.core.windows.net
-  baseurl_source: declared
-  description: The Skus API from Azure Storage Account — 1 operation(s) for skus.
-  name: Azure Storage Account Skus API
-  slug: azure-storage-account-skus-api
-- baseURL: https://{account}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The StorageAccounts API from Azure Storage Account — 11 operation(s) for storageaccounts.
   name: Azure Storage Account StorageAccounts API
   slug: azure-storage-account-storageaccounts-api
-- baseURL: https://{accountName}.blob.core.windows.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoint Connections API from Azure Storage Accounts — 1 operation(s) for private endpoint connections.
+  description: The AdvancedPlatformMetrics API from Azure Storage Accounts — 2 operation(s) for advancedplatformmetrics.
+  name: Azure Storage Accounts Advanced Platform Metrics API
+  slug: azure-storage-accounts-advancedplatformmetrics-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The BlobAccessPointConfigurations API from Azure Storage Accounts — 3 operation(s) for blobaccesspointconfigurations.
+  name: Azure Storage Accounts Blob Access Point Configurations API
+  slug: azure-storage-accounts-blobaccesspointconfigurations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The BlobAccessPointConnectionTests API from Azure Storage Accounts — 1 operation(s) for blobaccesspointconnectiontests.
+  name: Azure Storage Accounts Blob Access Point Connection Tests API
+  slug: azure-storage-accounts-blobaccesspointconnectiontests-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The BlobInventoryPolicies API from Azure Storage Accounts — 2 operation(s) for blobinventorypolicies.
+  name: Azure Storage Accounts Blob Inventory Policies API
+  slug: azure-storage-accounts-blobinventorypolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The BlobServices API from Azure Storage Accounts — 3 operation(s) for blobservices.
+  name: Azure Storage Accounts Blob Services API
+  slug: azure-storage-accounts-blobservices-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Connectors API from Azure Storage Accounts — 3 operation(s) for connectors.
+  name: Azure Storage Accounts Connectors API
+  slug: azure-storage-accounts-connectors-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ContextCacheContainers API from Azure Storage Accounts — 2 operation(s) for contextcachecontainers.
+  name: Azure Storage Accounts Context Cache Containers API
+  slug: azure-storage-accounts-contextcachecontainers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ContextCaches API from Azure Storage Accounts — 4 operation(s) for contextcaches.
+  name: Azure Storage Accounts Context Caches API
+  slug: azure-storage-accounts-contextcaches-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DataShares API from Azure Storage Accounts — 2 operation(s) for datashares.
+  name: Azure Storage Accounts Data Shares API
+  slug: azure-storage-accounts-datashares-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DeletedAccounts API from Azure Storage Accounts — 1 operation(s) for deletedaccounts.
+  name: Azure Storage Accounts Deleted Accounts API
+  slug: azure-storage-accounts-deletedaccounts-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The EncryptionScopes API from Azure Storage Accounts — 2 operation(s) for encryptionscopes.
+  name: Azure Storage Accounts Encryption Scopes API
+  slug: azure-storage-accounts-encryptionscopes-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The FileServices API from Azure Storage Accounts — 3 operation(s) for fileservices.
+  name: Azure Storage Accounts File Services API
+  slug: azure-storage-accounts-fileservices-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The FileServiceUsageOperationGroup API from Azure Storage Accounts — 2 operation(s) for fileserviceusageoperationgroup.
+  name: Azure Storage Accounts File Service Usage Operation Group API
+  slug: azure-storage-accounts-fileserviceusageoperationgroup-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ImmutabilityPolicies API from Azure Storage Accounts — 3 operation(s) for immutabilitypolicies.
+  name: Azure Storage Accounts Immutability Policies API
+  slug: azure-storage-accounts-immutabilitypolicies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LocalUserOperationGroup API from Azure Storage Accounts — 4 operation(s) for localuseroperationgroup.
+  name: Azure Storage Accounts Local User Operation Group API
+  slug: azure-storage-accounts-localuseroperationgroup-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The NetworkSecurityPerimeterConfigurations API from Azure Storage Accounts — 3 operation(s) for networksecurityperimeterconfigurations.
+  name: Azure Storage Accounts Network Security Perimeter Configurations API
+  slug: azure-storage-accounts-networksecurityperimeterconfigurations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ObjectReplicationPolicyOperationGroup API from Azure Storage Accounts — 2 operation(s) for objectreplicationpolicyoperationgroup.
+  name: Azure Storage Accounts Object Replication Policy Operation Group API
+  slug: azure-storage-accounts-objectreplicationpolicyoperationgroup-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The QueueServices API from Azure Storage Accounts — 3 operation(s) for queueservices.
+  name: Azure Storage Accounts Queue Services API
+  slug: azure-storage-accounts-queueservices-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The StorageAccountMigrations API from Azure Storage Accounts — 1 operation(s) for storageaccountmigrations.
+  name: Azure Storage Accounts Storage Account Migrations API
+  slug: azure-storage-accounts-storageaccountmigrations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The StorageQueues API from Azure Storage Accounts — 1 operation(s) for storagequeues.
+  name: Azure Storage Accounts Storage Queues API
+  slug: azure-storage-accounts-storagequeues-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The StorageTaskAssignments API from Azure Storage Accounts — 4 operation(s) for storagetaskassignments.
+  name: Azure Storage Accounts Storage Task Assignments API
+  slug: azure-storage-accounts-storagetaskassignments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Azure Storage Accounts — 3 operation(s) for subscriptions.
+  name: Azure Storage Accounts Subscriptions API
+  slug: azure-storage-accounts-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Tables API from Azure Storage Accounts — 2 operation(s) for tables.
+  name: Azure Storage Accounts Tables API
+  slug: azure-storage-accounts-tables-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The TableServices API from Azure Storage Accounts — 2 operation(s) for tableservices.
+  name: Azure Storage Accounts Table Services API
+  slug: azure-storage-accounts-tableservices-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The File Shares API from Azure Storage Accounts — 3 operation(s) for file shares.
+  name: Azure Storage Accounts File Shares API
+  slug: azure-storage-accounts-file-shares-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Azure Storage Accounts — 2 operation(s) for private endpoint connections.
   name: Azure Storage Accounts Private Endpoint Connections API
   slug: azure-storage-accounts-private-endpoint-connections-api
-artifact_total: 183
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The BlobService API from Azure Storage Accounts, for blobservice.
+  name: Azure Storage Accounts Blob Service API
+  slug: azure-storage-accounts-blobservice-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LocationUsage API from Azure Storage Accounts, for locationusage.
+  name: Azure Storage Accounts Location Usage API
+  slug: azure-storage-accounts-locationusage-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PrivateLinkResources API from Azure Storage Accounts, for privatelinkresources.
+  name: Azure Storage Accounts Private Link Resources API
+  slug: azure-storage-accounts-privatelinkresources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Skus API from Azure Storage Accounts, for skus.
+  name: Azure Storage Accounts Skus API
+  slug: azure-storage-accounts-skus-api
+artifact_total: 276
 collections:
 - collection_type: postman
   name: StorageManagementClient BlobContainers API
@@ -193,6 +303,122 @@ collections:
   name: StorageManagementClient BlobContainers StorageAccounts API
   slug: open-azure-storage-accounts-storageaccounts-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/azure-storage-accounts/well-known/azure-storage-accounts-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/azure-storage-accounts-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/azure-storage-accounts/well-known/azure-storage-accounts-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/azure-storage-accounts-well-known.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-storage-accounts/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-storage-accounts/llms/azure-storage-accounts-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/azure-storage-accounts-llms.txt
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://azure.microsoft.com/en-us/blog/
+- group: auth
+  href: https://artifacts.apis.io/azure-storage-accounts/security/azure-storage-accounts-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/azure-storage-accounts-vulnerability-disclosure.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://azure.microsoft.com/en-us/products/storage/
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/rules/azure-storage-accounts-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-storage-accounts-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/rules/azure-storage-accounts-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-storage-accounts-rules.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/rules/azure-storage-accounts-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-storage-accounts-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/json-ld/azure-storage-accounts-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/azure-storage-accounts-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/vocabulary/azure-storage-accounts-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/azure-storage-accounts-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/data-model/azure-storage-accounts-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/azure-storage-accounts-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/azure-storage-accounts/cli/azure-storage-accounts-cli.yml
+  title: ''
+  type: CLI
+  url: cli/azure-storage-accounts-cli.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/conventions/azure-storage-accounts-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/azure-storage-accounts-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/lifecycle/azure-storage-accounts-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/azure-storage-accounts-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/errors/azure-storage-accounts-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/azure-storage-accounts-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/azure-storage-accounts/conformance/azure-storage-accounts-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/azure-storage-accounts-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/azure-storage-accounts/hosts/azure-storage-accounts-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/azure-storage-accounts-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/azure-storage-accounts/vendors/azure-storage-accounts-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/azure-storage-accounts-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/azure-storage-accounts/packages/azure-storage-accounts-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/azure-storage-accounts-packages.yml
+- group: build
+  href: https://artifacts.apis.io/azure-storage-accounts/packages/azure-storage-accounts-packages.yml
+  title: ''
+  type: Packages
+  url: packages/azure-storage-accounts-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/azure-storage-accounts/plans/azure-storage-accounts-plans-pricing.yml
   title: ''
@@ -253,14 +479,22 @@ common:
   title: ''
   type: Authentication
   url: https://learn.microsoft.com/en-us/rest/api/storageservices/authorize-requests-to-azure-storage
-- group: build
-  title: ''
-  type: SDKs
-  url: https://learn.microsoft.com/en-us/azure/storage/common/storage-apis-and-sdks
 - group: operate
   title: ''
   type: StatusPage
   url: https://status.azure.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://learn.microsoft.com/en-us/rest/api/storagerp/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://azure.microsoft.com/en-us/pricing/details/storage/blobs/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Azure
 - group: operate
   title: ''
   type: Support
@@ -273,18 +507,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/en-us/privacystatement
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/azure-storage-accounts/refs/heads/main/rules/azure-storage-accounts-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/azure-storage-accounts/refs/heads/main/vocabulary/azure-storage-accounts-vocabulary.yaml
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/azure-storage-accounts/refs/heads/main/json-ld/azure-storage-accounts-context.jsonld
 created: '2024-01-01'
 description: Azure Storage is Microsoft's cloud storage solution for modern data storage scenarios offering highly available, massively scalable, durable, and secure storage for blobs, files, queues, tables, and disks.
 examples:
@@ -442,12 +664,39 @@ json_schemas:
 - name: ActiveDirectoryProperties
   property_count: 6
   slug: azure-storage-accounts-active-directory-properties
+- name: AdvancedPlatformMetricsRuleListResult
+  property_count: 2
+  slug: azure-storage-accounts-advanced-platform-metrics-rule-list-result
+- name: AdvancedPlatformMetricsRule
+  property_count: 5
+  slug: azure-storage-accounts-advanced-platform-metrics-rule
 - name: AzureFilesIdentityBasedAuthentication
   property_count: 2
   slug: azure-storage-accounts-azure-files-identity-based-authentication
+- name: BlobAccessPointConfigurationListResult
+  property_count: 2
+  slug: azure-storage-accounts-blob-access-point-configuration-list-result
+- name: BlobAccessPointConfiguration
+  property_count: 7
+  slug: azure-storage-accounts-blob-access-point-configuration
+- name: BlobAccessPointConfigurationUpdate
+  property_count: 2
+  slug: azure-storage-accounts-blob-access-point-configuration-update
+- name: BlobAccessPointConnectionTestRequest
+  property_count: 1
+  slug: azure-storage-accounts-blob-access-point-connection-test-request
+- name: BlobAccessPointConnectionTestResponse
+  property_count: 3
+  slug: azure-storage-accounts-blob-access-point-connection-test-response
+- name: BlobAccessPointProposedConnectionTestRequest
+  property_count: 1
+  slug: azure-storage-accounts-blob-access-point-proposed-connection-test-request
 - name: BlobContainer
   property_count: 1
   slug: azure-storage-accounts-blob-container
+- name: BlobInventoryPolicy
+  property_count: 5
+  slug: azure-storage-accounts-blob-inventory-policy
 - name: BlobRestoreParameters
   property_count: 2
   slug: azure-storage-accounts-blob-restore-parameters
@@ -469,24 +718,78 @@ json_schemas:
 - name: CheckNameAvailabilityResult
   property_count: 3
   slug: azure-storage-accounts-check-name-availability-result
+- name: ConnectorListResult
+  property_count: 2
+  slug: azure-storage-accounts-connector-list-result
+- name: Connector
+  property_count: 7
+  slug: azure-storage-accounts-connector
+- name: ConnectorUpdate
+  property_count: 6
+  slug: azure-storage-accounts-connector-update
 - name: ContainerProperties
   property_count: 10
   slug: azure-storage-accounts-container-properties
+- name: ContextCacheCheckNameAvailabilityParameters
+  property_count: 2
+  slug: azure-storage-accounts-context-cache-check-name-availability-parameters
+- name: ContextCacheCheckNameAvailabilityResult
+  property_count: 3
+  slug: azure-storage-accounts-context-cache-check-name-availability-result
+- name: ContextCacheContainerListResult
+  property_count: 2
+  slug: azure-storage-accounts-context-cache-container-list-result
+- name: ContextCacheContainer
+  property_count: 5
+  slug: azure-storage-accounts-context-cache-container
+- name: ContextCacheContainerUpdate
+  property_count: 1
+  slug: azure-storage-accounts-context-cache-container-update
+- name: ContextCacheListResult
+  property_count: 2
+  slug: azure-storage-accounts-context-cache-list-result
+- name: ContextCache
+  property_count: 8
+  slug: azure-storage-accounts-context-cache
+- name: ContextCacheUpdate
+  property_count: 3
+  slug: azure-storage-accounts-context-cache-update
 - name: CustomDomain
   property_count: 2
   slug: azure-storage-accounts-custom-domain
+- name: DataShareListResult
+  property_count: 2
+  slug: azure-storage-accounts-data-share-list-result
+- name: DataShare
+  property_count: 7
+  slug: azure-storage-accounts-data-share
+- name: DataShareUpdate
+  property_count: 6
+  slug: azure-storage-accounts-data-share-update
 - name: DateAfterCreation
   property_count: 1
   slug: azure-storage-accounts-date-after-creation
 - name: DateAfterModification
   property_count: 1
   slug: azure-storage-accounts-date-after-modification
+- name: DeletedAccount
+  property_count: 5
+  slug: azure-storage-accounts-deleted-account
+- name: DeletedShare
+  property_count: 2
+  slug: azure-storage-accounts-deleted-share
 - name: Dimension
   property_count: 2
   slug: azure-storage-accounts-dimension
 - name: Encryption
   property_count: 3
   slug: azure-storage-accounts-encryption
+- name: EncryptionScopeListResult
+  property_count: 2
+  slug: azure-storage-accounts-encryption-scope-list-result
+- name: EncryptionScope
+  property_count: 5
+  slug: azure-storage-accounts-encryption-scope
 - name: EncryptionService
   property_count: 3
   slug: azure-storage-accounts-encryption-service
@@ -496,6 +799,24 @@ json_schemas:
 - name: Endpoints
   property_count: 8
   slug: azure-storage-accounts-endpoints
+- name: FileServiceItems
+  property_count: 1
+  slug: azure-storage-accounts-file-service-items
+- name: FileServiceProperties
+  property_count: 6
+  slug: azure-storage-accounts-file-service-properties
+- name: FileServiceUsage
+  property_count: 5
+  slug: azure-storage-accounts-file-service-usage
+- name: FileServiceUsages
+  property_count: 2
+  slug: azure-storage-accounts-file-service-usages
+- name: FileShareItems
+  property_count: 2
+  slug: azure-storage-accounts-file-share-items
+- name: FileShare
+  property_count: 6
+  slug: azure-storage-accounts-file-share
 - name: GeoReplicationStats
   property_count: 3
   slug: azure-storage-accounts-geo-replication-stats
@@ -523,6 +844,12 @@ json_schemas:
 - name: LeaseContainerResponse
   property_count: 2
   slug: azure-storage-accounts-lease-container-response
+- name: LeaseShareRequest
+  property_count: 5
+  slug: azure-storage-accounts-lease-share-request
+- name: LeaseShareResponse
+  property_count: 2
+  slug: azure-storage-accounts-lease-share-response
 - name: LegalHoldProperties
   property_count: 2
   slug: azure-storage-accounts-legal-hold-properties
@@ -532,15 +859,42 @@ json_schemas:
 - name: ListAccountSasResponse
   property_count: 1
   slug: azure-storage-accounts-list-account-sas-response
+- name: ListBlobInventoryPolicy
+  property_count: 2
+  slug: azure-storage-accounts-list-blob-inventory-policy
 - name: ListContainerItem
   property_count: 1
   slug: azure-storage-accounts-list-container-item
 - name: ListContainerItems
   property_count: 2
   slug: azure-storage-accounts-list-container-items
+- name: ListQueueResource
+  property_count: 2
+  slug: azure-storage-accounts-list-queue-resource
+- name: ListQueueServices
+  property_count: 1
+  slug: azure-storage-accounts-list-queue-services
 - name: ListServiceSasResponse
   property_count: 1
   slug: azure-storage-accounts-list-service-sas-response
+- name: ListTableResource
+  property_count: 2
+  slug: azure-storage-accounts-list-table-resource
+- name: ListTableServices
+  property_count: 1
+  slug: azure-storage-accounts-list-table-services
+- name: LocalUserKeys
+  property_count: 2
+  slug: azure-storage-accounts-local-user-keys
+- name: LocalUserRegeneratePasswordResult
+  property_count: 1
+  slug: azure-storage-accounts-local-user-regenerate-password-result
+- name: LocalUser
+  property_count: 5
+  slug: azure-storage-accounts-local-user
+- name: LocalUsers
+  property_count: 2
+  slug: azure-storage-accounts-local-users
 - name: ManagementPolicyAction
   property_count: 2
   slug: azure-storage-accounts-management-policy-action
@@ -565,15 +919,87 @@ json_schemas:
 - name: ManagementPolicy
   property_count: 1
   slug: azure-storage-accounts-management-policy
+- name: NetworkSecurityPerimeterConfigurationList
+  property_count: 2
+  slug: azure-storage-accounts-network-security-perimeter-configuration-list
+- name: NetworkSecurityPerimeterConfiguration
+  property_count: 5
+  slug: azure-storage-accounts-network-security-perimeter-configuration
+- name: ObjectReplicationPolicies
+  property_count: 2
+  slug: azure-storage-accounts-object-replication-policies
+- name: ObjectReplicationPolicy
+  property_count: 5
+  slug: azure-storage-accounts-object-replication-policy
+- name: OperationListResult
+  property_count: 1
+  slug: azure-storage-accounts-operation-list-result
+- name: PrivateEndpointConnection
+  property_count: 4
+  slug: azure-storage-accounts-private-endpoint-connection
+- name: PrivateLinkResourceListResult
+  property_count: 1
+  slug: azure-storage-accounts-private-link-resource-list-result
+- name: QueueServiceProperties
+  property_count: 5
+  slug: azure-storage-accounts-queue-service-properties
 - name: RestorePolicyProperties
   property_count: 2
   slug: azure-storage-accounts-restore-policy-properties
+- name: ServiceSasParameters
+  property_count: 18
+  slug: azure-storage-accounts-service-sas-parameters
+- name: StorageAccountCreateParameters
+  property_count: 6
+  slug: azure-storage-accounts-storage-account-create-parameters
+- name: StorageAccountMigration
+  property_count: 5
+  slug: azure-storage-accounts-storage-account-migration
+- name: StorageAccount
+  property_count: 9
+  slug: azure-storage-accounts-storage-account
+- name: StorageAccountUpdateParameters
+  property_count: 5
+  slug: azure-storage-accounts-storage-account-update-parameters
+- name: StorageQueue
+  property_count: 5
+  slug: azure-storage-accounts-storage-queue
+- name: StorageSkuListResult
+  property_count: 1
+  slug: azure-storage-accounts-storage-sku-list-result
+- name: StorageTaskAssignment
+  property_count: 5
+  slug: azure-storage-accounts-storage-task-assignment
+- name: StorageTaskAssignmentUpdateParameters
+  property_count: 1
+  slug: azure-storage-accounts-storage-task-assignment-update-parameters
+- name: StorageTaskAssignmentsList
+  property_count: 2
+  slug: azure-storage-accounts-storage-task-assignments-list
+- name: StorageTaskReportSummary
+  property_count: 2
+  slug: azure-storage-accounts-storage-task-report-summary
+- name: Table
+  property_count: 5
+  slug: azure-storage-accounts-table
+- name: TableServiceProperties
+  property_count: 5
+  slug: azure-storage-accounts-table-service-properties
 - name: TagProperty
   property_count: 5
   slug: azure-storage-accounts-tag-property
+- name: TestConnectionResponse
+  property_count: 3
+  slug: azure-storage-accounts-test-connection-response
+- name: TestExistingConnectionRequest
+  property_count: 1
+  slug: azure-storage-accounts-test-existing-connection-request
 - name: UpdateHistoryProperty
   property_count: 6
   slug: azure-storage-accounts-update-history-property
+- name: UsageListResult
+  property_count: 1
+  slug: azure-storage-accounts-usage-list-result
 json_structures:
 - name: Azure Storage Accounts Account Sas Parameters Structure
   property_count: 8
@@ -723,18 +1149,18 @@ modified: '2026-05-19'
 name: Azure Storage Accounts
 nav: Providers
 network: true
-overview: 'Azure Storage Accounts publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including BlobContainers API, BlobService API, LocationUsage API, and 14 more. Tagged areas include Microsoft Azure, Blob Storage, Cloud Storage, File Storage, and Queue Storage.
+overview: 'Azure Storage Accounts publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including BlobContainers API, ManagementPolicies API, Operations API, and 35 more. Tagged areas include Microsoft Azure, Blob Storage, Cloud Storage, File Storage, and Queue Storage.
 
 
-  The Azure Storage Accounts catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Azure Storage Accounts catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Azure Storage Accounts'' developer surface includes authentication, developer portal, documentation, getting-started guide, support, and 16 more developer resources.'
+  Azure Storage Accounts'' developer surface includes changelog, engineering blog, CLI, authentication, developer portal, documentation, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Azure Storage Accounts Plans Pricing
   plan_count: 3
   slug: azure-storage-accounts-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Azure Storage Accounts Rate Limits
@@ -751,6 +1177,18 @@ rules:
     info: 2
     warn: 3
   slug: azure-storage-accounts-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Azure Storage Accounts API Rules
+  rule_count: 61
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 4
+    warn: 11
+  slug: azure-storage-accounts-rules
 - authorship: generated
   effective_rule_count: 59
   extends:
@@ -769,43 +1207,63 @@ scopes:
   slug: azure-storage-accounts-scopes
   summary_line: 1 scope · implicit
 score:
-  band: developing
-  composite: 48.3
+  band: strong
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 58.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.08
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 37
+    catalog_earned: 84.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 27.3
-    contract_quality: 53.0
-    developer_ergonomics: 56.0
-    discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 48.0
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 61.6
+    developer_ergonomics: 74.4
+    discoverability: 89.3
+    operational_transparency: 71.4
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 22.2
-      total: 9
+      marker_coverage: 0.0
+      total: 70
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 33.3
 screenshot: https://apis.io/screenshots/azure-storage-accounts/azure-storage-accounts-2026-06-20T172908.png
 security:
 - kind: authentication
@@ -816,6 +1274,16 @@ security:
   name: Azure Storage Accounts Domain Security
   slug: azure-storage-accounts-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Azure Storage Accounts Vulnerability Disclosure
+  slug: azure-storage-accounts-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: manage-blob-container
+  slug: azure-storage-accounts-manage-blob-container
+- name: provision-storage-account
+  slug: azure-storage-accounts-provision-storage-account
 slug: azure-storage-accounts
 tags:
 - Microsoft Azure
@@ -825,5 +1293,5 @@ tags:
 - Queue Storage
 - Storage
 - Table Storage
-website: https://portal.azure.com/#blade/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FStorageAccounts
+website: https://azure.microsoft.com/en-us/products/storage/
 ---

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: OpenAI-compatible chat completions for the Step model family (e.g. step-3.7-flash, step-3.5-flash, stepaudio-2.5-chat), with multimodal image/video/audio message parts, tool calling, JSON mode, stream
@@ -208,12 +212,37 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/stepfun-realtime-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/stepfun/terms/stepfun-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stepfun-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stepfun/privacy/stepfun-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stepfun-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stepfun/eligibility/stepfun-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stepfun-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stepfun/ai-preferences/stepfun-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stepfun-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stepfun/data-license/stepfun-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stepfun-data-license.yml
 created: '2026-07-17'
 description: StepFun (阶跃星辰) is a Shanghai-based AI foundation-model company whose open platform serves the Step model family — multimodal reasoning (step-3.7-flash), fast language reasoning (step-3.5-flash), vision, image generation and editing (step-2x-large, step-image-edit-2), and a deep audio stack spanning TTS, voice cloning, ASR, and end-to-end realtime voice (StepAudio 2.5) — via an OpenAI-compatible REST API at api.stepfun.com, an Anthropic-compatible Messages API, WebSocket realtime channels, and a hosted StepSearch MCP server for agent clients.
 finops:
 - has_sources: true
   method: derived
-  name: Stepfun Finops
+  name: StepFun Finops
   primary_unit: 1m tokens
   service_category: ''
   slug: stepfun-finops
@@ -234,21 +263,32 @@ overview: 'StepFun is listed with 12 APIs on the [APIs.io](https://apis.io/) net
   The StepFun catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  StepFun''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 20 more developer resources.'
+  StepFun''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Stepfun Plans Pricing
+- name: StepFun Plans Pricing
   plan_count: 29
   slug: stepfun-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 18
-  name: Stepfun Rate Limits
+  name: StepFun Rate Limits
   slug: stepfun-rate-limits
 score:
   band: strong
-  composite: 56.0
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 54.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -256,12 +296,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.6
     developer_ergonomics: 64.3
     discoverability: 80.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -269,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 56.0
+  previous_composite: 54.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -278,9 +318,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,11 +329,11 @@ score:
 screenshot: https://apis.io/screenshots/stepfun/stepfun-2026-08-17T082149.png
 security:
 - kind: authentication
-  name: Stepfun Authentication
+  name: StepFun Authentication
   slug: stepfun-authentication
   summary_line: http-bearer-api-key · 1 scheme
 - kind: domain-security
-  name: Stepfun Domain Security
+  name: StepFun Domain Security
   slug: stepfun-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: stepfun

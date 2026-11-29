@@ -16,42 +16,47 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: flavored
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-06'
+  score: 68.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
-  human_in_the_loop: 2
-  name: Hookpulse Agentic Access
-  operation_count: 31
+- acting_count: 27
+  human_in_the_loop: 6
+  name: HookPulse Agentic Access
+  operation_count: 60
   slug: hookpulse-agentic-access
-  summary_line: 31 operations · 14 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 60 operations · 27 acting · 6 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Apis.json API from HookPulse — 1 operation(s) for apis.json.
   name: HookPulse Apis.json API
   slug: hookpulse-apis-json-api
@@ -62,6 +67,7 @@ apis:
   slug: hookpulse-auth-api
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Billing API from HookPulse — 1 operation(s) for billing.
   name: HookPulse Billing API
   slug: hookpulse-billing-api
@@ -77,6 +83,7 @@ apis:
   slug: hookpulse-credito-api
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Endpoints API from HookPulse — 3 operation(s) for endpoints.
   name: HookPulse Endpoints API
   slug: hookpulse-endpoints-api
@@ -87,11 +94,13 @@ apis:
   slug: hookpulse-guest-api
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from HookPulse — 1 operation(s) for health.
   name: HookPulse Health API
   slug: hookpulse-health-api
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The HookPulse API from HookPulse — 1 operation(s) for hookpulse.
   name: HookPulse Hook Pulse API
   slug: hookpulse-hookpulse-api
@@ -112,6 +121,7 @@ apis:
   slug: hookpulse-me-api
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Metrics API from HookPulse — 1 operation(s) for metrics.
   name: HookPulse Metrics API
   slug: hookpulse-metrics-api
@@ -132,6 +142,7 @@ apis:
   slug: hookpulse-status-feed-api
 - baseURL: https://hookpulse.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Templates API from HookPulse — 1 operation(s) for templates.
   name: HookPulse Templates API
   slug: hookpulse-templates-api
@@ -145,12 +156,149 @@ apis:
   description: The .well Known API from HookPulse — 1 operation(s) for .well known.
   name: HookPulse .well Known API
   slug: hookpulse-well-known-api
-artifact_total: 32
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Account API from HookPulse — 7 operation(s) for account.
+  name: HookPulse Account API
+  slug: hookpulse-account-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Agent.json API from HookPulse — 1 operation(s) for agent.json.
+  name: HookPulse Agent.json API
+  slug: hookpulse-agent-json-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Erro Cliente API from HookPulse — 1 operation(s) for erro cliente.
+  name: HookPulse Erro Cliente API
+  slug: hookpulse-erro-cliente-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Funil API from HookPulse — 3 operation(s) for funil.
+  name: HookPulse Funil API
+  slug: hookpulse-funil-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Github API from HookPulse — 2 operation(s) for github.
+  name: HookPulse GitHub API
+  slug: hookpulse-github-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Import API from HookPulse — 1 operation(s) for import.
+  name: HookPulse Import API
+  slug: hookpulse-import-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Ingest Key API from HookPulse — 1 operation(s) for ingest key.
+  name: HookPulse Ingest Key API
+  slug: hookpulse-ingest-key-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Pagamento API from HookPulse — 1 operation(s) for pagamento.
+  name: HookPulse Pagamento API
+  slug: hookpulse-pagamento-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Partners API from HookPulse — 1 operation(s) for partners.
+  name: HookPulse Partners API
+  slug: hookpulse-partners-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Plans API from HookPulse — 4 operation(s) for plans.
+  name: HookPulse Plans API
+  slug: hookpulse-plans-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Pricing API from HookPulse — 1 operation(s) for pricing.
+  name: HookPulse Pricing API
+  slug: hookpulse-pricing-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Sites API from HookPulse — 1 operation(s) for sites.
+  name: HookPulse Sites API
+  slug: hookpulse-sites-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Vitrine API from HookPulse — 4 operation(s) for vitrine.
+  name: HookPulse Vitrine API
+  slug: hookpulse-vitrine-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The Newsletter API from HookPulse — 2 operation(s) for newsletter.
+  name: HookPulse Newsletter API
+  slug: hookpulse-newsletter-api
+- baseURL: https://hookpulse.net
+  baseurl_source: declared
+  description: The X402 API from HookPulse — 1 operation(s) for x402.
+  name: HookPulse X402 API
+  slug: hookpulse-x402-api
+artifact_total: 60
 asyncapis:
 - description: ''
   name: Hookpulse Webhooks
   slug: hookpulse-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/hookpulse/finops/hookpulse-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/hookpulse-finops.yml
+- group: design
+  href: https://artifacts.apis.io/hookpulse/rules/hookpulse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hookpulse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hookpulse/json-ld/hookpulse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hookpulse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hookpulse/vocabulary/hookpulse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hookpulse-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/hookpulse/changelog/hookpulse-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/hookpulse-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/hookpulse/a2a/hookpulse-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/hookpulse-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/hookpulse/hosts/hookpulse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hookpulse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hookpulse/integrations/hookpulse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hookpulse-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://hookpulse.net/status
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://hookpulse.net/guides
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://hookpulse.net/developers
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://hookpulse.net/changelog
 - group: other
   href: https://artifacts.apis.io/hookpulse/capabilities/hookpulse-capability-edges.yml
   title: ''
@@ -212,11 +360,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hookpulse-llms.txt
-- group: build
-  href: https://artifacts.apis.io/hookpulse/packages/hookpulse-packages.yml
-  title: ''
-  type: Packages
-  url: packages/hookpulse-packages.yml
 - group: other
   href: https://artifacts.apis.io/hookpulse/overlays/hookpulse-openapi-overlay.yaml
   title: ''
@@ -283,17 +426,79 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://hookpulse.net/privacy
+- group: commercial
+  href: https://artifacts.apis.io/hookpulse/terms/hookpulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hookpulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hookpulse/privacy/hookpulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hookpulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hookpulse/eligibility/hookpulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hookpulse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hookpulse/ai-preferences/hookpulse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hookpulse-ai-preferences.yml
 created: '2026-09-05'
-description: A dead-man's-switch for cron jobs and webhooks. You create a monitor and your cron/Stripe/n8n pings its ingest URL on schedule; if pings stop past a tolerated interval, it records a miss and alerts. Explicitly not website uptime monitoring; its stated primary consumer is AI agents. Offers a public REST API, a hosted MCP server, and llms.txt/OKF agent-readable docs, with x402/USDC micropayments for paid actions.
+description: HookPulse provides a dead‑man's‑switch monitoring service for scheduled tasks, webhooks, and automated workflows. Users configure monitors that periodically ping an ingest endpoint; if the expected pings cease, HookPulse records a miss and sends alerts. The platform targets AI agents and developers, offering a public REST API, a hosted MCP server, and agent‑readable documentation via llms.txt and OKF. It supports micropayments with x402/USDC for paid actions, and emphasizes monitoring of cron jobs, Stripe webhooks, n8n flows, and similar routines rather than traditional website uptime.
 finops:
 - has_sources: true
   method: derived
-  name: Hookpulse Finops
+  name: HookPulse Finops
   primary_unit: extra endpoint
   service_category: ''
   slug: hookpulse-finops
   template: false
 image: https://hookpulse.net/icon.svg
+json_schemas:
+- name: Billing
+  property_count: 20
+  slug: hookpulse-billing
+- name: Conta
+  property_count: 2
+  slug: hookpulse-conta
+- name: Feed
+  property_count: 6
+  slug: hookpulse-feed
+- name: FeedStatus
+  property_count: 4
+  slug: hookpulse-feed-status
+- name: Metricas
+  property_count: 9
+  slug: hookpulse-metricas
+- name: MonitorGithub
+  property_count: 9
+  slug: hookpulse-monitor-github
+- name: Monitor
+  property_count: 21
+  slug: hookpulse-monitor
+- name: Ok
+  property_count: 1
+  slug: hookpulse-ok
+- name: PaymentQuota
+  property_count: 7
+  slug: hookpulse-payment-quota
+- name: Ping
+  property_count: 4
+  slug: hookpulse-ping
+- name: Templates
+  property_count: 5
+  slug: hookpulse-templates
+- name: Trial
+  property_count: 5
+  slug: hookpulse-trial
+jsonld:
+- class_count: 22
+  name: Hookpulse Context
+  property_count: 127
+  slug: hookpulse-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -303,62 +508,85 @@ modified: '2026-09-05'
 name: HookPulse
 nav: Providers
 network: true
-overview: 'HookPulse publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apis.json API, Auth API, Billing API, and 16 more. Tagged areas include Monitoring, Observability, Cron, Webhook, and Heartbeat.
+overview: 'HookPulse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Apis.json API, Auth API, Billing API, and 31 more. Tagged areas include Monitoring, Observability, Cron, Webhook, and Heartbeat.
 
 
-  The HookPulse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The HookPulse catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  HookPulse''s developer surface includes authentication, API reference, pricing, and 25 more developer resources.'
+  HookPulse''s developer surface includes changelog, documentation, authentication, API reference, pricing, and 38 more developer resources.'
 plans:
-- name: Hookpulse Plans Pricing
+- name: HookPulse Plans Pricing
   plan_count: 3
   slug: hookpulse-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Hookpulse Rate Limits
+  name: HookPulse Rate Limits
   slug: hookpulse-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: HookPulse API Rules
-  rule_count: 56
+  rule_count: 55
   severity_counts:
-    error: 45
+    error: 41
     hint: 0
-    info: 3
-    warn: 8
+    info: 4
+    warn: 10
   slug: hookpulse-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 59.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.56
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 59.5
+    artifact_dirs: 41
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 9.5
   facets:
-    access_clarity: 71.1
-    contract_governance: 31.8
-    contract_quality: 57.0
-    developer_ergonomics: 30.4
-    discoverability: 66.7
-    operational_transparency: 34.2
-  previous_composite: 54.5
+    access_clarity: 70.2
+    contract_governance: 35.6
+    contract_quality: 70.9
+    developer_ergonomics: 39.9
+    discoverability: 73.3
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 36.5
-      total: 52
+      marker_coverage: 0.0
+      total: 54
     mcp: first-party
     skills: derived
   regulatory:
@@ -367,33 +595,33 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/hookpulse/hookpulse-2026-10-11T105413.png
 security:
 - kind: authentication
-  name: Hookpulse Authentication
+  name: HookPulse Authentication
   slug: hookpulse-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Hookpulse Domain Security
+  name: HookPulse Domain Security
   slug: hookpulse-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hookpulse Vulnerability Disclosure
+  name: HookPulse Vulnerability Disclosure
   slug: hookpulse-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Monitor a cron job with a dead-man switch
+- name: monitor-a-cron-job-with-a-dead-man-switch
   slug: hookpulse-monitor-a-cron-job
 - name: Pay for actions with x402
   slug: hookpulse-pay-with-x402
-- name: Publish a public status feed
+- name: publish-a-public-status-feed
   slug: hookpulse-publish-status-feed
 slug: hookpulse
 tags:

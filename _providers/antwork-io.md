@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Antwork Io Agentic Access
+  name: Antwork Agentic Access
   operation_count: 28
   slug: antwork-io-agentic-access
   summary_line: 28 operations · 15 acting
@@ -87,7 +91,7 @@ apis:
   description: The Workspaces API from Antwork — 3 operation(s) for workspaces.
   name: Antwork Workspaces API
   slug: antwork-io-workspaces-api
-artifact_total: 20
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/antwork-io/agentic-access/antwork-io-agentic-access.yml
@@ -144,11 +148,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/antwork-io-llms.txt
-- group: auth
-  href: https://artifacts.apis.io/antwork-io/well-known/antwork-io-chatgpt-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/antwork-io-chatgpt-security.txt
 - group: agent
   href: https://artifacts.apis.io/antwork-io/well-known/antwork-io-well-known.yml
   title: ''
@@ -227,6 +226,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/antwork
+- group: commercial
+  href: https://artifacts.apis.io/antwork-io/terms/antwork-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antwork-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antwork-io/privacy/antwork-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antwork-io-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/antwork-io/ai-preferences/antwork-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/antwork-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/antwork-io/data-license/antwork-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/antwork-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -247,21 +266,57 @@ json_schemas:
 - name: AccountDetail
   property_count: 18
   slug: antwork-io-account-detail
+- name: CampaignPublishBody
+  property_count: 1
+  slug: antwork-io-campaign-publish-body
+- name: CampaignScheduleBody
+  property_count: 2
+  slug: antwork-io-campaign-schedule-body
 - name: CommentList
   property_count: 9
   slug: antwork-io-comment-list
+- name: ConnectUrls
+  property_count: 7
+  slug: antwork-io-connect-urls
 - name: EngagementHistory
   property_count: 14
   slug: antwork-io-engagement-history
+- name: MediaCreate
+  property_count: 4
+  slug: antwork-io-media-create
+- name: MediaCreated
+  property_count: 11
+  slug: antwork-io-media-created
+- name: MediaDeleted
+  property_count: 3
+  slug: antwork-io-media-deleted
+- name: MediaList
+  property_count: 3
+  slug: antwork-io-media-list
+- name: MediaUpload
+  property_count: 6
+  slug: antwork-io-media-upload
 - name: Performance
   property_count: 10
   slug: antwork-io-performance
+- name: PlatformList
+  property_count: 2
+  slug: antwork-io-platform-list
+- name: PostBatch
+  property_count: 3
+  slug: antwork-io-post-batch
 - name: PostUpdate
   property_count: 8
   slug: antwork-io-post-update
 - name: Usage
   property_count: 5
   slug: antwork-io-usage
+- name: WorkspaceList
+  property_count: 2
+  slug: antwork-io-workspace-list
+- name: Workspace
+  property_count: 11
+  slug: antwork-io-workspace
 jsonld:
 - class_count: 44
   name: Antwork Io Context
@@ -272,14 +327,14 @@ modified: '2026-11-01'
 name: Antwork
 nav: Providers
 network: true
-overview: 'Antwork publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, Campaigns API, and 5 more. Tagged areas include Artificial Intelligence, Social Media, Automation, Scheduler, and Marketing.
+overview: 'Antwork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Analytics API, Campaigns API, and 5 more. Tagged areas include Artificial Intelligence, Social Media, Automation, Scheduler, and Marketing.
 
 
   The Antwork catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Antwork''s developer surface includes changelog, engineering blog, authentication, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
-random_paper: 3
+  Antwork''s developer surface includes changelog, engineering blog, authentication, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -295,23 +350,46 @@ rules:
   slug: antwork-io-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.98
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 64.2
-    developer_ergonomics: 45.7
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 52.7
+    contract_quality: 75.6
+    developer_ergonomics: 60.0
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,21 +405,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Antwork Io Authentication
+  name: Antwork Authentication
   slug: antwork-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Antwork Io Domain Security
+  name: Antwork Domain Security
   slug: antwork-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

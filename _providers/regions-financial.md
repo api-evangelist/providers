@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Regions Financial Agentic Access
+  name: Regions Financial Corporation Agentic Access
   operation_count: 8
   slug: regions-financial-agentic-access
   summary_line: 8 operations · 2 acting · 1 human-in-the-loop
@@ -172,7 +176,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Regions Financial Finops
+  name: Regions Financial Corporation Finops
   primary_unit: ''
   service_category: Banking
   slug: regions-financial-finops
@@ -202,7 +206,7 @@ modified: '2026-05-19'
 name: Regions Financial Corporation
 nav: Providers
 network: true
-overview: 'Regions Financial Corporation publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including regions-financial Account Information API, regions-financial Consent API, regions-financial Customer API, and 2 more. Tagged areas include Banking, Financial Services, Open Banking, FDX, and Consumer Banking.
+overview: 'Regions Financial Corporation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including regions-financial Account Information API, regions-financial Consent API, regions-financial Customer API, and 2 more. Tagged areas include Banking, Financial Services, Open Banking, FDX, and Consumer Banking.
 
 
   The Regions Financial Corporation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -210,7 +214,7 @@ overview: 'Regions Financial Corporation publishes 5 API contracts indexed on th
 
   Regions Financial Corporation''s developer surface includes authentication and 13 more developer resources.'
 plans:
-- name: Regions Financial Plans Pricing
+- name: Regions Financial Corporation Plans Pricing
   plan_count: 1
   slug: regions-financial-plans-pricing
 press:
@@ -229,10 +233,10 @@ press:
 - date: ''
   title: Regions AI tool helps steer cross-selling
   url: https://www.americanbanker.com/news/regions-ai-tool-helps-steer-cross-selling
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Regions Financial Rate Limits
+  name: Regions Financial Corporation Rate Limits
   slug: regions-financial-rate-limits
 rules:
 - authorship: generated
@@ -259,13 +263,30 @@ rules:
     warn: 6
   slug: regions-financial-rules
 scopes:
-- name: Regions Financial Scopes
+- name: Regions Financial Corporation Scopes
   scope_count: 4
   slug: regions-financial-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.3
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.55
   coverage:
     artifact_dirs: 23
     catalog_earned: 55.0
@@ -275,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 52.6
+    contract_quality: 57.3
     developer_ergonomics: 11.9
     discoverability: 60.7
-    operational_transparency: 5.3
-  previous_composite: 27.3
+    operational_transparency: 4.8
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -294,9 +315,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -304,11 +325,11 @@ score:
 screenshot: https://apis.io/screenshots/regions-financial/regions-financial-2026-10-11T192417.png
 security:
 - kind: authentication
-  name: Regions Financial Authentication
+  name: Regions Financial Corporation Authentication
   slug: regions-financial-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Regions Financial Domain Security
+  name: Regions Financial Corporation Domain Security
   slug: regions-financial-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: regions-financial

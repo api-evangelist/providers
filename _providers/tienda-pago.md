@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://tiendapago.com/es-MX/contract
+- group: commercial
+  href: https://artifacts.apis.io/tienda-pago/terms/tienda-pago-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tienda-pago-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tienda-pago/privacy/tienda-pago-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tienda-pago-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tienda-pago/eligibility/tienda-pago-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tienda-pago-eligibility.yml
 created: '2026-07-17'
 description: 'Tienda Pago is a fintech lender providing working capital and short-term inventory financing to small retailers - bodegas, convenience stores, bars and restaurants - across Mexico and Peru. Operating as a non-regulated financial entity (SOFOM E.N.R.), it offers three core products: LanaYa instant cash deposits, buy-now-pay-later 7-day terms for buying inventory from distributors, and no-upfront-cash mobile phone top-up (recargas). The platform reports serving over 80,000 businesses and more than 18 million families through mobile apps and a web onboarding portal. It is backed by QED Investors. No public API, developer portal, or SDK surface has been identified.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tienda-pago.png
@@ -72,21 +91,32 @@ network: true
 overview: 'Tienda Pago is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Lending, Fintech, Payments, and Working Capital.
 
 
-  Tienda Pago''s developer surface includes signup flow and 4 more developer resources.'
-random_paper: 17
+  Tienda Pago''s developer surface includes signup flow and 7 more developer resources.'
+random_paper: 5
 score:
   band: minimal
   composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 12.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.62
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -100,15 +130,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 8.0
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

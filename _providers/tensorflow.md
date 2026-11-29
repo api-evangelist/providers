@@ -22,16 +22,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Tensorflow Agentic Access
+  name: TensorFlow Agentic Access
   operation_count: 11
   slug: tensorflow-agentic-access
   summary_line: 11 operations · 6 acting
@@ -99,7 +103,7 @@ arazzos:
 - description: Score the same instances against a pinned candidate version and the default version to measure rollout drift.
   name: TensorFlow Serving Compare a Candidate Version Against the Default
   slug: tensorflow-version-canary-compare-workflow
-artifact_total: 32
+artifact_total: 41
 collections:
 - collection_type: open
   name: TensorFlow Serving REST Inference API
@@ -111,6 +115,66 @@ collections:
   name: TensorFlow Serving REST API
   slug: open-tensorflow-serving
 common:
+- group: design
+  href: https://artifacts.apis.io/tensorflow/rules/tensorflow-serving-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tensorflow-serving-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tensorflow/rules/tensorflow-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tensorflow-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tensorflow/rules/tensorflow-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tensorflow-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tensorflow/json-ld/tensorflow-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tensorflow-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tensorflow/vocabulary/tensorflow-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tensorflow-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.tensorflow.org/guide/versions
+- group: other
+  href: https://artifacts.apis.io/tensorflow/hosts/tensorflow-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tensorflow-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tensorflow/integrations/tensorflow-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tensorflow-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tensorflow/vendors/tensorflow-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tensorflow-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.tensorflow.org/api_docs/python/tf/RegisterGradient
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.tensorflow.org/tfx/model_analysis/api_docs/python/tfma/sdk
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.tensorflow.org/ranking/tutorials/quickstart
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.tensorflow.org/cloud/guides/run_guide
 - group: commercial
   href: https://artifacts.apis.io/tensorflow/plans/tensorflow-plans-pricing.yml
   title: ''
@@ -155,11 +219,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/tensorflow-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/tensorflow/llms/tensorflow-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/tensorflow-llms.txt
 - group: other
   href: https://artifacts.apis.io/tensorflow/overlays/tensorflow-serving-overlay.yaml
   title: ''
@@ -190,11 +249,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/tensorflow-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/tensorflow/authentication/tensorflow-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/tensorflow-authentication.yml
 - group: start
   href: https://artifacts.apis.io/tensorflow/sandbox/tensorflow-sandbox.yml
   title: ''
@@ -287,33 +341,54 @@ common:
   title: ''
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/tensorflow
-- group: docs
+- group: commercial
+  href: https://artifacts.apis.io/tensorflow/data-license/tensorflow-data-license.yml
   title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/tensorflow/refs/heads/main/openapi/tensorflow-serving-openapi.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/tensorflow/refs/heads/main/vocabulary/tensorflow-vocabulary.yml
+  type: DataLicense
+  url: data-license/tensorflow-data-license.yml
 created: '2024-01-15'
 description: TensorFlow is an end-to-end open source machine learning platform developed by Google. It provides a comprehensive ecosystem of tools, libraries, and community resources for building and deploying ML-powered applications, including model training, serving, mobile/edge deployment, and a hub of pre-trained models. TensorFlow Serving exposes REST and gRPC APIs for production model inference.
 examples:
 - key_count: 4
-  name: Tensorflow Serving Model Status Example
+  name: TensorFlow Serving Model Status Example
   slug: tensorflow-serving-model-status-example
 - key_count: 4
-  name: Tensorflow Serving Predict Example
+  name: TensorFlow Serving Predict Example
   slug: tensorflow-serving-predict-example
 finops:
 - has_sources: true
   method: generated
-  name: Tensorflow Finops
+  name: TensorFlow Finops
   primary_unit: ''
   service_category: Machine Learning Framework
   slug: tensorflow-finops
   template: false
 image: https://www.tensorflow.org/images/tf_logo_social.png
 json_schemas:
+- name: ClassifyRequest
+  property_count: 2
+  slug: tensorflow-classify-request
+- name: ClassifyResponse
+  property_count: 1
+  slug: tensorflow-classify-response
+- name: ModelMetadataResponse
+  property_count: 2
+  slug: tensorflow-model-metadata-response
+- name: ModelStatusResponse
+  property_count: 1
+  slug: tensorflow-model-status-response
+- name: PredictRequest
+  property_count: 3
+  slug: tensorflow-predict-request
+- name: PredictResponse
+  property_count: 2
+  slug: tensorflow-predict-response
+- name: RegressRequest
+  property_count: 2
+  slug: tensorflow-regress-request
+- name: RegressResponse
+  property_count: 1
+  slug: tensorflow-regress-response
 - name: TensorFlow Serving Model Status Response
   property_count: 1
   slug: tensorflow-serving-model-status
@@ -324,7 +399,7 @@ json_schemas:
   property_count: 3
   slug: tensorflow-serving-prediction-response
 json_structures:
-- name: Tensorflow Serving Prediction Request Structure
+- name: TensorFlow Serving Prediction Request Structure
   property_count: 0
   slug: tensorflow-serving-prediction-request-structure
 jsonld:
@@ -337,21 +412,21 @@ modified: '2026-09-16'
 name: TensorFlow
 nav: Providers
 network: true
-overview: 'TensorFlow publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inference API, Models API, and 5 more. Tagged areas include Artificial Intelligence, Deep Learning, JavaScript, Machine Learning, and Model Serving.
+overview: 'TensorFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Inference API, Models API, and 5 more. Tagged areas include Artificial Intelligence, Deep Learning, JavaScript, Machine Learning, and Model Serving.
 
 
-  The TensorFlow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The TensorFlow catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  TensorFlow''s developer surface includes authentication, sandbox, changelog, CLI, engineering blog, YouTube channel, Stack Overflow tag, and 32 more developer resources.'
+  TensorFlow''s developer surface includes signup flow, getting-started guide, documentation, sandbox, changelog, CLI, engineering blog, and 42 more developer resources.'
 plans:
-- name: Tensorflow Plans Pricing
+- name: TensorFlow Plans Pricing
   plan_count: 1
   slug: tensorflow-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Tensorflow Rate Limits
+  name: TensorFlow Rate Limits
   slug: tensorflow-rate-limits
 rules:
 - authorship: generated
@@ -365,6 +440,18 @@ rules:
     info: 1
     warn: 4
   slug: tensorflow-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: TensorFlow API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: tensorflow-rules
 - authorship: unmarked
   effective_rule_count: 54
   extends:
@@ -379,24 +466,41 @@ rules:
     false: 1
   slug: tensorflow-serving-rules
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.46
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 53.0
+    artifact_dirs: 40
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 31.8
-    contract_quality: 52.6
-    developer_ergonomics: 42.9
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 63.9
+    developer_ergonomics: 50.0
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 35.1
+    operational_transparency: 31.0
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,9 +515,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -421,11 +525,11 @@ score:
 screenshot: https://apis.io/screenshots/tensorflow/tensorflow-2026-06-20T195120.png
 security:
 - kind: authentication
-  name: Tensorflow Authentication
+  name: TensorFlow Authentication
   slug: tensorflow-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tensorflow Domain Security
+  name: TensorFlow Domain Security
   slug: tensorflow-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: tensorflow

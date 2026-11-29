@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -52,31 +56,118 @@ apis:
   baseurl_source: declared
   description: Live and forecast aggregated generation data for grid collections and sub-aggregations.
   name: Solcast Aggregations API
+  phrasing_intents:
+  - id: getForecastAggregations
+    intent: Get forecast data for a grid aggregation
+    question: How much solar generation is forecast for my grid collection over the next week?
+  - id: getLiveAggregations
+    intent: Get live data for a grid aggregation
+    question: What is the current solar generation for my grid collection?
+  phrasing_ops: 2
   slug: solcast-aggregations-api
 - baseURL: https://api.solcast.com.au
   baseurl_source: declared
   description: Solar irradiance, PV power, and weather forecasts up to 14 days ahead.
   name: Solcast Forecast Data API
+  phrasing_intents:
+  - id: getForecastRadiationAndWeather
+    intent: Get solar irradiance and weather forecasts
+    question: How much solar irradiance and what weather conditions are forecast for a location over the next 14 days?
+  - id: getForecastRooftopPvPower
+    intent: Get basic rooftop PV power forecasts
+    question: How much power will a rooftop solar system produce over the next 14 days?
+  - id: getForecastAdvancedPvPower
+    intent: Get advanced PV power forecasts for a registered site
+    question: How do I get high-spec PV forecasts for a registered solar site?
+  - id: getForecastSoilingKimber
+    intent: Get soiling losses with the Kimber model
+    question: How much soiling loss will a site accumulate over time?
+  - id: getForecastSoilingHsu
+    intent: Get soiling losses with the HSU model
+    question: Can I forecast soiling losses with Solcast's HSU model?
+  phrasing_ops: 5
   slug: solcast-forecast-data-api
 - baseURL: https://api.solcast.com.au
   baseurl_source: declared
   description: Historical solar radiation and weather data from 2007-01-01 up to 7 days before present.
   name: Solcast Historic Data API
+  phrasing_intents:
+  - id: getHistoricRadiationAndWeather
+    intent: Get historical irradiance and weather
+    question: How much solar irradiance and weather did a location get over a past period?
+  - id: getHistoricRooftopPvPower
+    intent: Get historical rooftop PV power
+    question: How much rooftop solar power did a location produce historically?
+  - id: getHistoricAdvancedPvPower
+    intent: Get historical advanced PV power for a site
+    question: How much high-spec PV power did a registered solar site produce historically?
+  - id: getHistoricSoilingKimber
+    intent: Get historical soiling (Kimber model)
+    question: How clean has a location's solar panels been historically?
+  - id: getHistoricSoilingHsu
+    intent: Get historic soiling estimates for a site
+    question: How dirty has my solar panel been over time?
+  phrasing_ops: 5
   slug: solcast-historic-data-api
 - baseURL: https://api.solcast.com.au
   baseurl_source: declared
   description: Real-time solar irradiance, PV power, and weather estimated actuals (last 7 days, updated every 5 minutes).
   name: Solcast Live Data API
+  phrasing_intents:
+  - id: getLiveRadiationAndWeather
+    intent: Get live irradiance and weather for a location
+    question: What is the current solar irradiance and weather at a given latitude and longitude?
+  - id: getLiveRooftopPvPower
+    intent: Get live rooftop PV power for a location
+    question: How much rooftop solar power is being generated at a location right now?
+  - id: getLiveAdvancedPvPower
+    intent: Get live advanced PV power for a registered site
+    question: What does the advanced PV model show for a registered solar power site?
+  - id: getLiveSoilingKimber
+    intent: Get live soiling estimates with the Kimber model
+    question: How dirty are solar panels at a location over time?
+  - id: getLiveSoilingHsu
+    intent: Get live soiling estimates with the HSU model
+    question: Can I get soiling estimates with Solcast's HSU model?
+  phrasing_ops: 5
   slug: solcast-live-data-api
 - baseURL: https://api.solcast.com.au
   baseurl_source: declared
   description: CRUD management of registered PV power sites for use with the advanced PV power model.
   name: Solcast PV Power Sites API
+  phrasing_intents:
+  - id: listPvPowerSites
+    intent: List my PV power sites
+    question: Which PV power sites have I registered for the advanced PV model?
+  - id: getPvPowerSite
+    intent: Get one PV power site
+    question: What are the specifications of a specific PV power site?
+  - id: createPvPowerSite
+    intent: Create a PV power site
+    question: How do I register a new solar power site for the advanced PV model?
+  - id: patchPvPowerSite
+    intent: Partially update a PV power site
+    question: Can I change just the azimuth of an existing PV power site?
+  - id: updatePvPowerSite
+    intent: Replace a PV power site's specs
+    question: How do I overwrite all the settings of an existing PV power site?
+  - id: deletePvPowerSite
+    intent: Delete a PV power site
+    question: How do I permanently remove a PV power site?
+  phrasing_ops: 6
   slug: solcast-pv-power-sites-api
 - baseURL: https://api.solcast.com.au
   baseurl_source: declared
   description: Typical Meteorological Year data computed from 2007 to 2023 satellite observations.
   name: Solcast TMY Data API
+  phrasing_intents:
+  - id: getTmyRadiationAndWeather
+    intent: Get a location's Typical Meteorological Year weather
+    question: What solar irradiance and weather did a location get over a Typical Meteorological Year?
+  - id: getTmyRooftopPvPower
+    intent: Get a Typical Meteorological Year of rooftop solar power
+    question: What does a typical meteorological year of rooftop solar production look like for my site?
+  phrasing_ops: 2
   slug: solcast-tmy-data-api
 artifact_total: 40
 collections:
@@ -227,6 +318,11 @@ common:
   title: ''
   type: Contact
   url: https://solcast.com/contact
+- group: other
+  href: https://artifacts.apis.io/solcast/privacy/solcast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solcast-privacy-policy.yml
 created: '2025-05-02'
 description: Solcast is a solar and renewable energy data company, acquired by DNV in 2023, that provides high-resolution, satellite-derived solar irradiance, PV power, weather forecasting, and historical climate data via a developer API. Its data covers live, forecast, historical, and typical meteorological year (TMY) datasets for rooftop PV, advanced PV, grid aggregations, and soiling models globally.
 examples:
@@ -287,18 +383,18 @@ modified: '2026-06-13'
 name: Solcast
 nav: Providers
 network: true
-overview: 'Solcast publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregations API, Forecast Data API, Historic Data API, and 3 more. Tagged areas include Solar, Energy, Forecasting, Irradiance, and Weather.
+overview: 'Solcast publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Aggregations API, Forecast Data API, Historic Data API, and 3 more. Tagged areas include Solar, Energy, Forecasting, Irradiance, and Weather.
 
 
   The Solcast catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Solcast''s developer surface includes authentication, developer portal, documentation, engineering blog, pricing, signup flow, changelog, and 18 more developer resources.'
+  Solcast''s developer surface includes authentication, developer portal, documentation, engineering blog, pricing, signup flow, changelog, and 19 more developer resources.'
 plans:
 - name: Solcast Plans Pricing
   plan_count: 13
   slug: solcast-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Solcast Rate Limits
@@ -328,10 +424,27 @@ rules:
     warn: 12
   slug: solcast-rules
 score:
-  band: strong
-  composite: 56.0
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.15
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
@@ -339,13 +452,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 70.1
+    contract_quality: 78.6
     developer_ergonomics: 53.6
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 56.0
+    operational_transparency: 38.1
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     contracts:
@@ -358,9 +471,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://search.devbox.sh/v2
@@ -206,6 +210,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/jetify/terms/jetify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jetify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jetify/privacy/jetify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jetify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jetify/eligibility/jetify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jetify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jetify/ai-preferences/jetify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jetify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jetify/data-license/jetify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jetify-data-license.yml
 created: '2026-07-17'
 description: Jetify builds developer tooling for reproducible environments and package management, backed by the Nix ecosystem. Its open-source Devbox CLI creates instant, isolated, predictable development shells; Jetify Cloud adds team secrets management, a private Nix package cache, and deployments; Nixhub indexes over one million package versions across 100,000+ Nix packages and exposes a free, public REST API for searching and resolving them; and Testpilot is an AI agent for autonomous end-to-end testing. Jetify is backed by GV and Homebrew. This profile was enriched by the API Evangelist pipeline from Jetify's public docs, npm/Go registries, and live API probes.
 finops:
@@ -222,13 +251,13 @@ modified: '2026-07-19'
 name: Jetify
 nav: Providers
 network: true
-overview: 'Jetify publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Pkg API, Resolve API, and Search API. Tagged areas include Company, Enterprise, Developer Tools, Nix, and Package Management.
+overview: 'Jetify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Pkg API, Resolve API, and Search API. Tagged areas include Company, Enterprise, Developer Tools, Nix, and Package Management.
 
 
   The Jetify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Jetify''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, CLI, authentication, and 22 more developer resources.'
+  Jetify''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, CLI, authentication, and 27 more developer resources.'
 plans:
 - name: Jetify Plans Pricing
   plan_count: 7
@@ -236,7 +265,7 @@ plans:
 - name: Jetify Price Estimates
   plan_count: 0
   slug: jetify-price-estimates
-random_paper: 3
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -252,9 +281,20 @@ rules:
   slug: jetify-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 51.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.15
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -262,13 +302,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 46.5
+    contract_quality: 50.7
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 52.0
+    operational_transparency: 11.9
+  previous_composite: 52.2
   provenance:
     conformance: derived
     contracts:
@@ -283,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

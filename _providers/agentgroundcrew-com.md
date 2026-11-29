@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Agent Groundcrew provides a human field services MCP server and REST API that enables AI agents and swarms to submit tasks, receive quotes, handle payment checkout, and track execution of real‑world w
@@ -153,6 +157,26 @@ common:
   title: ''
   type: Support
   url: https://agentgroundcrew.com/inbox
+- group: commercial
+  href: https://artifacts.apis.io/agentgroundcrew-com/terms/agentgroundcrew-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentgroundcrew-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentgroundcrew-com/privacy/agentgroundcrew-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentgroundcrew-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentgroundcrew-com/eligibility/agentgroundcrew-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentgroundcrew-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentgroundcrew-com/ai-preferences/agentgroundcrew-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentgroundcrew-com-ai-preferences.yml
 created: '2026-10-30'
 description: Agent Groundcrew provides a human field services MCP server and REST API that enables AI agents and swarms to submit tasks, receive quotes, handle payment checkout, and track execution of real‑world work such as site photography, logistics, procurement and project management. The service offers transparent pricing, pseudonymous token‑based authentication, and a documented OpenAPI contract. It connects software‑defined intent with on‑the‑ground human execution, delivering evidence and reports back to the calling agent.
 image: https://agentgroundcrew.com/social-cover.png
@@ -176,40 +200,57 @@ overview: 'agentgroundcrew-com is listed with 1 API on the [APIs.io](https://api
   The agentgroundcrew-com catalog on APIs.io includes 1 JSON-LD context.
 
 
-  agentgroundcrew-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 17 more developer resources.'
+  agentgroundcrew-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 21 more developer resources.'
 plans:
-- name: Agentgroundcrew Com Plans Pricing
+- name: agentgroundcrew-com Plans Pricing
   plan_count: 5
   slug: agentgroundcrew-com-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 3
-  name: Agentgroundcrew Com Rate Limits
+  name: agentgroundcrew-com Rate Limits
   slug: agentgroundcrew-com-rate-limits
 scopes:
-- name: Agentgroundcrew Com Scopes
+- name: agentgroundcrew-com Scopes
   scope_count: 0
   slug: agentgroundcrew-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    base: 45.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.25
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 70.3
     catalog_earned_first_party: 24.0
     catalog_gap: 44.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 8.3
-    contract_quality: 34.7
-    developer_ergonomics: 28.6
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 46.0
+    contract_quality: 41.3
+    developer_ergonomics: 45.2
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -218,10 +259,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -229,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/agentgroundcrew-com/agentgroundcrew-com-2026-11-03T120403.png
 security:
 - kind: authentication
-  name: Agentgroundcrew Com Authentication
+  name: agentgroundcrew-com Authentication
   slug: agentgroundcrew-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentgroundcrew Com Domain Security
+  name: agentgroundcrew-com Domain Security
   slug: agentgroundcrew-com-domain-security
   summary_line: TLSv1.3
 slug: agentgroundcrew-com

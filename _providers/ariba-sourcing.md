@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,30 +19,34 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,7 +71,7 @@ apis:
   description: Approval group membership retrieval
   name: Ariba Sourcing Groups API
   slug: ariba-sourcing-groups-api
-artifact_total: 70
+artifact_total: 75
 collections:
 - collection_type: postman
   name: Ariba Sourcing - External Approval Approval Tasks API
@@ -87,6 +92,100 @@ collections:
   name: Ariba Sourcing - External Approval Approval Tasks Groups API
   slug: open-ariba-sourcing-groups-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/rules/ariba-sourcing-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-sourcing-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/rules/ariba-sourcing-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-sourcing-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/rules/ariba-sourcing-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-sourcing-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/json-ld/ariba-sourcing-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ariba-sourcing-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/vocabulary/ariba-sourcing-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ariba-sourcing-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ariba-sourcing/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/data-model/ariba-sourcing-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ariba-sourcing-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/conventions/ariba-sourcing-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ariba-sourcing-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/ariba-sourcing/security/ariba-sourcing-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ariba-sourcing-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/ariba-sourcing/lifecycle/ariba-sourcing-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ariba-sourcing-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/lifecycle/ariba-sourcing-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/ariba-sourcing-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/errors/ariba-sourcing-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ariba-sourcing-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ariba-sourcing/conformance/ariba-sourcing-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ariba-sourcing-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/ariba-sourcing/well-known/ariba-sourcing-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ariba-sourcing-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ariba-sourcing/well-known/ariba-sourcing-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ariba-sourcing-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ariba-sourcing/well-known/ariba-sourcing-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ariba-sourcing-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ariba-sourcing/hosts/ariba-sourcing-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ariba-sourcing-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ariba-sourcing/vendors/ariba-sourcing-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ariba-sourcing-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.sap.com/products/spend-management/strategic-procurement-solutions.html
 - group: commercial
   href: https://artifacts.apis.io/ariba-sourcing/plans/ariba-sourcing-plans-pricing.yml
   title: ''
@@ -126,11 +225,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/ariba-sourcing-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/ariba-sourcing/scopes/ariba-sourcing-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/ariba-sourcing-scopes.yml
 - group: start
   title: ''
   type: Portal
@@ -143,10 +237,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://help.sap.com/docs/ariba-apis/help-for-sap-ariba-developer-portal/sap-ariba-developer-portal-quick-start-guide-for-developers
-- group: operate
-  title: ''
-  type: Support
-  url: https://help.sap.com/ariba
 - group: commercial
   title: ''
   type: TermsOfService
@@ -158,11 +248,11 @@ common:
 - group: build
   title: ''
   type: GitHubOrganization
-  url: https://github.com/SAP-samples
+  url: https://github.com/SAP-archive
 - group: build
   title: SAP Ariba Extensibility Samples
   type: CodeExamples
-  url: https://github.com/SAP-samples/ariba-extensibility-samples
+  url: https://github.com/SAP-archive/ariba-extensibility-samples
 - group: design
   href: https://artifacts.apis.io/ariba-sourcing/rules/ariba-sourcing-spectral-rules.yml
   title: ''
@@ -173,10 +263,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/ariba-sourcing-vocabulary.yaml
-- group: agent
+- group: other
+  href: https://artifacts.apis.io/ariba-sourcing/privacy/ariba-sourcing-privacy-policy.yml
   title: ''
-  type: LlmsText
-  url: https://developer.ariba.com/llms.txt
+  type: DataProcessing
+  url: privacy/ariba-sourcing-privacy-policy.yml
 created: '2024-01-01'
 description: SAP Ariba Sourcing provides cloud-based strategic sourcing capabilities for procurement organizations. It enables supplier collaboration, RFx management, electronic auctions, and contract management through APIs that integrate sourcing processes with enterprise systems.
 examples:
@@ -248,6 +339,9 @@ integrations:
 - description: Approve supplier lifecycle and performance management projects and supplier registration requests.
   name: SAP Ariba Supplier Management
 json_schemas:
+- name: GroupMembersResponse
+  property_count: 2
+  slug: ariba-sourcing-group-members-response
 - name: ApprovableDocument
   property_count: 5
   slug: external-approval-api-approvable-document
@@ -323,6 +417,10 @@ json_structures:
   slug: external-approval-api-pending-approval-task-structure
 jsonld:
 - class_count: 13
+  name: Ariba Sourcing Context
+  property_count: 23
+  slug: ariba-sourcing-context
+- class_count: 13
   name: Ariba Sourcing External Approval Api Context
   property_count: 20
   slug: ariba-sourcing-external-approval-api-context
@@ -334,17 +432,17 @@ network: true
 overview: 'Ariba Sourcing is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Approval Tasks API, Documents API, and Groups API. Tagged areas include Approvals, Auctions, B2B, Contracts, and Procurement.
 
 
-  The Ariba Sourcing catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Ariba Sourcing catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Ariba Sourcing''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, code examples, and 14 more developer resources.'
+  Ariba Sourcing''s developer surface includes authentication, developer portal, documentation, getting-started guide, code examples, and 32 more developer resources.'
 plans:
 - name: Ariba Sourcing Plans Pricing
   plan_count: 3
   slug: ariba-sourcing-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
-- limit_count: 5
+- limit_count: 4
   name: Ariba Sourcing Rate Limits
   slug: ariba-sourcing-rate-limits
 rules:
@@ -359,6 +457,18 @@ rules:
     info: 2
     warn: 3
   slug: ariba-sourcing-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Ariba Sourcing API Rules
+  rule_count: 71
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 3
+  slug: ariba-sourcing-rules
 - authorship: generated
   effective_rule_count: 75
   extends:
@@ -377,39 +487,59 @@ scopes:
   slug: ariba-sourcing-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.47
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 75.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 40.0
+    artifact_dirs: 33
+    catalog_earned: 84.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 28.9
-    contract_governance: 27.3
-    contract_quality: 30.8
-    developer_ergonomics: 22.6
-    discoverability: 78.6
-    operational_transparency: 21.1
-  previous_composite: 34.9
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 35.0
+    developer_ergonomics: 24.4
+    discoverability: 89.3
+    operational_transparency: 50.0
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -428,6 +558,12 @@ security:
   name: Ariba Sourcing Vulnerability Disclosure
   slug: ariba-sourcing-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: process-pending-approvals
+  slug: ariba-sourcing-process-pending-approvals
+- name: sync-approval-changes
+  slug: ariba-sourcing-sync-approval-changes
 slug: ariba-sourcing
 tags:
 - Approvals
@@ -449,5 +585,5 @@ use_cases:
   name: Supplier Onboarding Approval
 - description: Integrate contract workspace approvals with enterprise contract management systems for streamlined legal and commercial review.
   name: Contract Approval Automation
-website: https://developer.ariba.com
+website: https://www.sap.com/products/spend-management/strategic-procurement-solutions.html
 ---

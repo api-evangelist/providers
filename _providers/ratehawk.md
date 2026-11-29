@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Ratehawk Agentic Access
+  name: RateHawk Agentic Access
   operation_count: 13
   slug: ratehawk-agentic-access
   summary_line: 13 operations · 8 acting
@@ -160,7 +164,7 @@ description: RateHawk is the B2B hotel and travel booking brand of Emerging Trav
 finops:
 - has_sources: true
   method: generated
-  name: Ratehawk Finops
+  name: RateHawk Finops
   primary_unit: ''
   service_category: Travel and Booking
   slug: ratehawk-finops
@@ -171,7 +175,7 @@ modified: '2026-06-25'
 name: RateHawk
 nav: Providers
 network: true
-overview: 'RateHawk publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, Cancellation API, Hotel Content API, and 3 more. Tagged areas include Travel, Hotels, Booking, B2B, and Reservations.
+overview: 'RateHawk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Booking API, Cancellation API, Hotel Content API, and 3 more. Tagged areas include Travel, Hotels, Booking, B2B, and Reservations.
 
 
   The RateHawk catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -179,13 +183,13 @@ overview: 'RateHawk publishes 6 API contracts indexed on the [APIs.io](https://a
 
   RateHawk''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Ratehawk Plans Pricing
+- name: RateHawk Plans Pricing
   plan_count: 3
   slug: ratehawk-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Ratehawk Rate Limits
+  name: RateHawk Rate Limits
   slug: ratehawk-rate-limits
 rules:
 - authorship: generated
@@ -202,7 +206,24 @@ rules:
   slug: ratehawk-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.29
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -212,13 +233,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.4
+    contract_quality: 52.7
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 28.5
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -241,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/ratehawk/ratehawk-2026-09-02T152918.png
 security:
 - kind: authentication
-  name: Ratehawk Authentication
+  name: RateHawk Authentication
   slug: ratehawk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ratehawk Domain Security
+  name: RateHawk Domain Security
   slug: ratehawk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ratehawk

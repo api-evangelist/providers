@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
-  name: Amfionhq Com Agentic Access
+  name: amfionhq-com Agentic Access
   operation_count: 42
   slug: amfionhq-com-agentic-access
   summary_line: 42 operations · 24 acting · 1 human-in-the-loop
@@ -68,8 +72,13 @@ apis:
   description: The Usage API from amfionhq-com — 1 operation(s) for usage.
   name: amfionhq-com Usage API
   slug: amfionhq-com-usage-api
-artifact_total: 15
+artifact_total: 16
 common:
+- group: agent
+  href: https://artifacts.apis.io/amfionhq-com/mcp/amfionhq-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/amfionhq-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/amfionhq-com/agentic-access/amfionhq-com-agentic-access.yml
   title: ''
@@ -208,8 +217,41 @@ common:
   title: ''
   type: Support
   url: https://amfionhq.com/help/zapier
+- group: commercial
+  href: https://artifacts.apis.io/amfionhq-com/terms/amfionhq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amfionhq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amfionhq-com/privacy/amfionhq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amfionhq-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amfionhq-com/eligibility/amfionhq-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amfionhq-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amfionhq-com/ai-preferences/amfionhq-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amfionhq-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amfionhq-com/data-license/amfionhq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amfionhq-com-data-license.yml
 created: '2026-10-29'
 description: Amfion provides an AI-powered front desk solution for bookable businesses, handling phone calls, texts, WhatsApp, email, and website chat. It offers a customizable widget, knowledge center, and booking integration with calendars and Stripe, enabling businesses to automate customer interactions, capture leads, and streamline appointments across various service industries.
+finops:
+- has_sources: true
+  method: derived
+  name: amfionhq-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: amfionhq-com-finops
+  template: false
 image: https://amfionhq.com/og/amfion-og.png
 json_schemas:
 - name: FleetTenant
@@ -231,18 +273,18 @@ modified: '2026-10-29'
 name: amfionhq-com
 nav: Providers
 network: true
-overview: 'amfionhq-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fleet API, Tenants API, Tools API, and 1 more. Tagged areas include Company, Artificial Intelligence, Front Desk, Booking, and Automation.
+overview: 'amfionhq-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fleet API, Tenants API, Tools API, and 1 more. Tagged areas include Company, Artificial Intelligence, Front Desk, Booking, and Automation.
 
 
   The amfionhq-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  amfionhq-com''s developer surface includes changelog, API reference, authentication, documentation, getting-started guide, pricing, support, and 23 more developer resources.'
+  amfionhq-com''s developer surface includes changelog, API reference, authentication, documentation, getting-started guide, pricing, support, and 29 more developer resources.'
 plans:
-- name: Amfionhq Com Plans Pricing
+- name: amfionhq-com Plans Pricing
   plan_count: 5
   slug: amfionhq-com-plans-pricing
-random_paper: 15
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -257,30 +299,47 @@ rules:
     warn: 0
   slug: amfionhq-com-rules
 score:
-  band: developing
-  composite: 48.9
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 71.0
+    artifact_dirs: 32
+    catalog_earned: 74.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 19.7
-    contract_quality: 56.9
-    developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 13.2
+    contract_quality: 64.6
+    developer_ergonomics: 45.2
+    discoverability: 75.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.1
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,37 +348,37 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 4
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/amfionhq-com/amfionhq-com-2026-11-03T120815.png
 security:
 - kind: authentication
-  name: Amfionhq Com Authentication
+  name: amfionhq-com Authentication
   slug: amfionhq-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Amfionhq Com Domain Security
+  name: amfionhq-com Domain Security
   slug: amfionhq-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amfionhq Com Vulnerability Disclosure
+  name: amfionhq-com Vulnerability Disclosure
   slug: amfionhq-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Amfionhq Com Trust Center
+  name: amfionhq-com Trust Center
   slug: amfionhq-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: SOC 2
 slug: amfionhq-com
 tags:
 - Company

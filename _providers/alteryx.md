@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -255,6 +259,16 @@ common:
   title: ''
   type: Legal
   url: https://www.alteryx.com/legal
+- group: other
+  href: https://artifacts.apis.io/alteryx/privacy/alteryx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alteryx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alteryx/compliance/alteryx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alteryx-compliance.yml
 created: '2024-01-15'
 description: Alteryx is an analytics automation platform that enables data analysts and scientists to break data barriers, deliver insights, and experience the thrill of getting to the answer faster.
 examples:
@@ -601,13 +615,13 @@ modified: '2026-05-19'
 name: Alteryx
 nav: Providers
 network: true
-overview: 'Alteryx publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Credentials API, Jobs API, and 9 more. Tagged areas include Analytics, Automation, Data Engineering, Data Preparation, and Data Science.
+overview: 'Alteryx publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Collections API, Credentials API, Jobs API, and 9 more. Tagged areas include Analytics, Automation, Data Engineering, Data Preparation, and Data Science.
 
 
   The Alteryx catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Alteryx''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, legal docs, and 20 more developer resources.'
+  Alteryx''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, legal docs, and 22 more developer resources.'
 plans:
 - name: Alteryx Plans Pricing
   plan_count: 3
@@ -615,7 +629,7 @@ plans:
 - name: Alteryx Price Estimates
   plan_count: 0
   slug: alteryx-price-estimates
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Alteryx Rate Limits
@@ -650,10 +664,27 @@ scopes:
   slug: alteryx-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.5
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -661,13 +692,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 13.6
-    contract_quality: 53.0
+    contract_quality: 61.1
     developer_ergonomics: 53.6
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 53.8
+    operational_transparency: 26.2
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     contracts:
@@ -681,8 +712,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

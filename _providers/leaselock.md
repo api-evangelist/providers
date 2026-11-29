@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -95,6 +99,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/leaselock-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/leaselock/terms/leaselock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leaselock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leaselock/privacy/leaselock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leaselock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leaselock/eligibility/leaselock-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leaselock-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leaselock/ai-preferences/leaselock-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leaselock-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leaselock/data-license/leaselock-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leaselock-data-license.yml
 created: '2026-07-17'
 description: LeaseLock is an insurtech platform for rental housing that replaces the traditional cash security deposit with lease insurance. Its Zero Deposit program embeds coverage into the lease through a signed addendum, removing thousands of dollars of move-in cost for residents while protecting owners and operators against unpaid rent and damage. LeaseLock Shield applies AI to ledger data, market trends and lease profiles to underwrite risk, and LeaseLock Central gives property teams a portal for claims, support tickets and training. Founded in 2016 and headquartered in Dallas, Texas, the company says it integrates with all major property management systems, but publishes no public developer API, developer portal, API reference or client SDKs — integration is arranged as a managed engagement. Its public engineering output is two open-source PostgreSQL extensions, pgasync and pgflow.
 image: https://leaselock.com/wp-content/uploads/2024/01/multiple-modern-apartment-buildings.jpg
@@ -106,13 +135,24 @@ network: true
 overview: 'LeaseLock is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Real Estate, and Rental Housing.
 
 
-  LeaseLock''s developer surface includes engineering blog, support, FAQ, and 10 more developer resources.'
+  LeaseLock''s developer surface includes engineering blog, support, FAQ, and 15 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 13.1
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 16.6
+      score: 11.4
+      weight: 0.15
+    base: 15.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.46
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,12 +160,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -133,15 +173,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.1
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -150,7 +191,7 @@ score:
 screenshot: https://apis.io/screenshots/leaselock/leaselock-2026-07-25T224811.png
 security:
 - kind: domain-security
-  name: Leaselock Domain Security
+  name: LeaseLock Domain Security
   slug: leaselock-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: leaselock

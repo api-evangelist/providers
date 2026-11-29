@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: NetDocuments provides a cloud‑based document and email management platform. The public support site lists product guides and workflows but no machine‑readable API specifications were found.
@@ -98,6 +102,26 @@ common:
   title: ''
   type: Website
   url: https://netdocuments.com/
+- group: commercial
+  href: https://artifacts.apis.io/netdocuments/terms/netdocuments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netdocuments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netdocuments/privacy/netdocuments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netdocuments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netdocuments/eligibility/netdocuments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netdocuments-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/netdocuments/data-license/netdocuments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/netdocuments-data-license.yml
 created: '2026-10-28'
 description: NetDocuments provides cloud‑based document and email management solutions for legal firms and departments, offering secure storage, collaboration, AI‑driven context, and integration with Microsoft 365, Salesforce, and other enterprise tools. The platform emphasizes compliance, data governance, and advanced search capabilities to streamline legal workflows and improve productivity across organizations.
 image: https://www.netdocuments.com/wp-content/uploads/2026/06/generic-OG.jpg
@@ -109,33 +133,44 @@ network: true
 overview: 'NetDocuments is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Document Management, Email Management, Legal AI, Workflow Automation, and Integration.
 
 
-  NetDocuments'' developer surface includes support, engineering blog, and 10 more developer resources.'
-random_paper: 9
+  NetDocuments'' developer surface includes support, engineering blog, and 14 more developer resources.'
+random_paper: 5
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 15.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.94
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
+    developer_ergonomics: 14.3
     discoverability: 57.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.2
+  previous_composite: 14.9
   provenance:
     mcp: unknown
   regulatory:
@@ -143,9 +178,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/netdocuments/netdocuments-2026-11-03T140118.png
 security:
 - kind: domain-security
-  name: Netdocuments Domain Security
+  name: NetDocuments Domain Security
   slug: netdocuments-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: netdocuments

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Linqto website at www.linqto.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -118,6 +122,31 @@ common:
   title: ''
   type: AndroidApp
   url: https://play.google.com/store/apps/details?id=com.linqto.investor.id
+- group: commercial
+  href: https://artifacts.apis.io/linqto/terms/linqto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linqto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linqto/privacy/linqto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linqto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linqto/eligibility/linqto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linqto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linqto/ai-preferences/linqto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linqto-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linqto/data-license/linqto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linqto-data-license.yml
 created: '2026-08-01'
 description: Linqto is a San Jose, California private-markets investment platform that gives individual accredited investors access to equity in mid-to-late-stage private technology companies before an IPO or acquisition. Rather than operating as a marketplace intermediary, Linqto buys shares itself and delivers them to investors as units in a series-LLC private fund ("Liquidshares") that holds the underlying company's stock, with a stated single purchase-premium fee and no carry, profit, legal, or administrative fees. Investing runs through a web and mobile application at app.linqto.com covering accreditation and KYC/identity verification, a cash account funded by bank transfer or wire, order placement, and portfolio and document management. The company filed for Chapter 11 protection in the U.S. Bankruptcy Court for the Southern District of Texas in 2025 and has paused transactions while continuing operations. Linqto publishes no public developer API, SDK, OpenAPI, or developer portal;
   the only public machine-readable surfaces are the WordPress REST API and RSS feed behind its marketing site, and the investor application is served by a private, session-authenticated backend at api.app.linqto.com. This profile captures company identity, the discovered public surfaces, and the domain-security posture for the API Evangelist network.
@@ -130,35 +159,47 @@ network: true
 overview: 'Linqto is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Private Markets, Pre-IPO, Secondary Market, and Investing.
 
 
-  Linqto''s developer surface includes engineering blog, support, FAQ, getting-started guide, signup flow, and 12 more developer resources.'
-random_paper: 15
+  Linqto''s developer surface includes engineering blog, support, FAQ, getting-started guide, signup flow, and 17 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 16.0
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 18.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.28
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 65.2
-    operational_transparency: 2.6
-  previous_composite: 16.9
+    developer_ergonomics: 23.8
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

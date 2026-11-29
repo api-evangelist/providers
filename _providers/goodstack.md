@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
+- acting_count: 60
   human_in_the_loop: 0
   name: Goodstack Agentic Access
-  operation_count: 62
+  operation_count: 115
   slug: goodstack-agentic-access
-  summary_line: 62 operations · 28 acting
+  summary_line: 115 operations · 60 acting
 api_count: 1
 apis:
 - baseURL: https://api.goodstack.io/v1
@@ -479,6 +483,36 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.goodstack.io/
+- group: commercial
+  href: https://artifacts.apis.io/goodstack/terms/goodstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goodstack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goodstack/privacy/goodstack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goodstack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goodstack/compliance/goodstack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/goodstack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/goodstack/eligibility/goodstack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goodstack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goodstack/ai-preferences/goodstack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goodstack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/goodstack/data-license/goodstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goodstack-data-license.yml
 created: '2026-07-17'
 description: Goodstack (formerly Percent) is an impact platform whose REST API lets businesses build charitable giving, nonprofit verification, and fund disbursement into their own products. The Goodstack Services API covers monetary donations (direct and via a hosted donation gateway), a global registry of verified nonprofit and educational organisations, organisation name search, eligibility and monitoring subscriptions, agent verifications, validation requests and submissions, Gift Aid declarations, categories, and webhook subscriptions. Goodstack handles the vetting, validation, and timely disbursement of donations to good causes across multiple countries and currencies. The API is organised around REST, uses API-key authentication (publishable pk_ and secret sk_ keys), returns JSON with standard HTTP status codes, and offers a sandbox environment.
 finops:
@@ -495,13 +529,13 @@ modified: '2026-07-19'
 name: Goodstack
 nav: Providers
 network: true
-overview: 'Goodstack publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Agent Verifications API, Categories API, and 39 more. Tagged areas include Company, Non-Profit, Donations, Charitable Giving, and Fundraising.
+overview: 'Goodstack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Activities API, Agent Verifications API, Categories API, and 39 more. Tagged areas include Company, Non-Profit, Donations, Charitable Giving, and Fundraising.
 
 
   The Goodstack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Goodstack''s developer surface includes sandbox, changelog, authentication, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
+  Goodstack''s developer surface includes sandbox, changelog, authentication, documentation, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
 - name: Goodstack Plans Pricing
   plan_count: 4
@@ -525,23 +559,40 @@ rules:
   slug: goodstack-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.32
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 62.3
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 62.1
+    operational_transparency: 35.7
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -557,9 +608,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

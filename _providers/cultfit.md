@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -103,6 +107,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cultfit-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/cultfit/privacy/cultfit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cultfit-privacy-policy.yml
 coverage:
   checked: '2026-08-10'
   detail: 'Cult.fit ships only end-user apps — every spec path (/openapi.json, /swagger.json, /api-docs) 404s on www.cult.fit, api.cure.fit and www.cultsport.com, there is no developer.cult.fit or docs.cult.fit host at all (DNS does not resolve), and the private app backend at api.cure.fit is explicitly walled off by robots.txt "Disallow: /api/".'
@@ -128,21 +137,32 @@ network: true
 overview: 'Cult.fit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fitness, Health, and Wellness.
 
 
-  Cult.fit''s developer surface includes engineering blog, support, and 12 more developer resources.'
+  Cult.fit''s developer surface includes engineering blog, support, and 13 more developer resources.'
 plans:
-- name: Cultfit Plans Pricing
+- name: Cult.fit Plans Pricing
   plan_count: 0
   slug: cultfit-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Cultfit Rate Limits
+  name: Cult.fit Rate Limits
   slug: cultfit-rate-limits
 score:
   band: emerging
-  composite: 14.0
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 14.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -150,12 +170,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -163,15 +183,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 14.0
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,11 +201,11 @@ score:
 screenshot: https://apis.io/screenshots/cultfit/cultfit-2026-07-25T210923.png
 security:
 - kind: domain-security
-  name: Cultfit Domain Security
+  name: Cult.fit Domain Security
   slug: cultfit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cultfit Vulnerability Disclosure
+  name: Cult.fit Vulnerability Disclosure
   slug: cultfit-vulnerability-disclosure
   summary_line: contact published
 slug: cultfit

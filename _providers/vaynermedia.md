@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the VaynerMedia website at vaynermedia.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate A'
@@ -219,6 +223,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/vaynermedia
+- group: commercial
+  href: https://artifacts.apis.io/vaynermedia/terms/vaynermedia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vaynermedia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vaynermedia/privacy/vaynermedia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vaynermedia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vaynermedia/eligibility/vaynermedia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vaynermedia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vaynermedia/ai-preferences/vaynermedia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vaynermedia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vaynermedia/data-license/vaynermedia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vaynermedia-data-license.yml
 created: '2026-05-23'
 description: 'VaynerMedia is an integrated strategy, creative, and media agency founded by Gary Vaynerchuk, positioning itself as "The Modern Agency of Record" with social media at the center of its practice. Headquartered in New York with roughly 2,000 employees across offices in Los Angeles, Chattanooga, Chicago, Miami, Toronto, Amsterdam, London, Mexico City, Sydney, Mumbai, Tokyo, Kuala Lumpur, Singapore, and Bangkok, the agency serves clients including Bose, Coach, Diageo, Duracell, Indeed, Jimmy John''s, Meta, Mondelez, NatWest, PepsiCo, Tinder, and Wingstop. VaynerMedia is the flagship brand of holding company VaynerX, whose portfolio also includes Gallery Media Group, ChukMedia, Tamara Group, Eva Nosidam Productions, VaynerSpeakers, Tingley Lane, and the Marketing for the Now podcast. VaynerMedia is a services agency, not an API or platform company — it does not publish a developer API, SDK, or public technology product, and its public GitHub presence (github.com/vaynermedia and
   github.com/vaynerx) consists primarily of forked open source libraries and internal build tooling rather than maintained API products. The one machine-readable surface VaynerMedia does serve is its own website: vaynermedia.com runs on self-hosted WordPress at WP Engine and leaves the WordPress REST API open for anonymous reads at vaynermedia.com/wp-json/, with 365 registered routes covering posts, pages, media, taxonomies and the agency''s own case_study custom post type. The site also serves a Yoast-generated llms.txt. Neither is a developer product — they are the content surface of a marketing site — but both are real, public and callable, and they are what an agent researching the agency can actually read.'
@@ -231,34 +260,45 @@ network: true
 overview: 'VaynerMedia publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Agency, Brand Strategy, Content Production, and Creative.
 
 
-  VaynerMedia''s developer surface includes authentication, engineering blog, YouTube channel, and 36 more developer resources.'
+  VaynerMedia''s developer surface includes authentication, engineering blog, YouTube channel, and 41 more developer resources.'
 plans:
-- name: Vaynermedia Plans Pricing
+- name: VaynerMedia Plans Pricing
   plan_count: 0
   slug: vaynermedia-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Vaynermedia Rate Limits
+  name: VaynerMedia Rate Limits
   slug: vaynermedia-rate-limits
 score:
   band: emerging
-  composite: 17.4
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 19.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.62
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 20.8
+    developer_ergonomics: 25.6
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -266,7 +306,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.4
+  previous_composite: 19.6
   provenance:
     conformance: derived
     mcp: derived
@@ -276,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -287,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/vaynermedia/vaynermedia-2026-06-20T200840.png
 security:
 - kind: authentication
-  name: Vaynermedia Authentication
+  name: VaynerMedia Authentication
   slug: vaynermedia-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Vaynermedia Domain Security
+  name: VaynerMedia Domain Security
   slug: vaynermedia-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

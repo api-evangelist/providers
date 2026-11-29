@@ -27,305 +27,86 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 39
-  human_in_the_loop: 2
-  name: Github Actions Agentic Access
-  operation_count: 82
+- acting_count: 137
+  human_in_the_loop: 6
+  name: GitHub Actions Agentic Access
+  operation_count: 276
   slug: github-actions-agentic-access
-  summary_line: 82 operations · 39 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 276 operations · 137 acting · 6 human-in-the-loop
+api_count: 2
 apis:
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Download and manage workflow run artifacts
-  name: GitHub Actions Artifacts API
-  phrasing_intents:
-  - id: listArtifactsForRepo
-    intent: List build artifacts across a repository
-    question: What build artifacts are stored across all the workflow runs in my repository?
-  - id: getArtifact
-    intent: Look up one workflow artifact
-    question: How big is a specific artifact and when does it expire?
-  - id: deleteArtifact
-    intent: Delete a workflow artifact
-    question: How do I remove an old build artifact to free up Actions storage?
-  - id: downloadArtifact
-    intent: Download an artifact as a zip archive
-    question: How do I download the files a workflow uploaded as an artifact?
-  - id: listWorkflowRunArtifacts
-    intent: List the artifacts produced by one workflow run
-    question: What artifacts did a particular workflow run upload?
-  phrasing_ops: 5
-  slug: github-actions-artifacts-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage workflow dependency caches
-  name: GitHub Actions Cache API
-  phrasing_intents:
-  - id: listActionsCaches
-    intent: List a repository's Actions caches
-    question: What dependency caches are my GitHub Actions workflows keeping for this repo?
-  - id: deleteActionsCacheByKey
-    intent: Delete caches matching a full cache key
-    question: How do I clear every cache entry that has a specific key?
-  - id: deleteActionsCacheById
-    intent: Delete one Actions cache by its ID
-    question: Can I delete a single cache entry when I know its cache ID?
-  - id: getActionsCacheUsage
-    intent: Check a repository's Actions cache usage
-    question: How much cache storage is my repository using in GitHub Actions?
-  phrasing_ops: 4
-  slug: github-actions-cache-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Access information about workflow jobs
-  name: GitHub Actions Jobs API
-  phrasing_intents:
-  - id: listJobsForWorkflowRun
-    intent: List the jobs in a workflow run
-    question: Which jobs ran in a workflow run and which of them failed?
-  - id: listJobsForWorkflowRunAttempt
-    intent: List jobs for a specific run attempt
-    question: What jobs ran during the second attempt of a re-run workflow?
-  - id: getJobForWorkflowRun
-    intent: Get the status and steps of one job
-    question: Which step of a job failed and on what runner did it run?
-  - id: downloadJobLogsForWorkflowRun
-    intent: Download the log of a single job
-    question: How do I download the plain text log for one job instead of the whole run?
-  - id: rerunJobForWorkflowRun
-    intent: Re-run a single job and its dependents
-    question: Can I retry just one job instead of the whole workflow run?
-  phrasing_ops: 5
-  slug: github-actions-jobs-api
 - baseURL: https://api.github.com
   baseurl_source: declared
   description: Manage OIDC subject claim customization
   name: GitHub Actions OIDC API
   phrasing_intents:
-  - id: getCustomOidcSubClaimForRepo
-    intent: View a repository's OIDC subject claim template
-    question: What does the OIDC subject claim look like for tokens issued to my repository's workflows?
-  - id: setCustomOidcSubClaimForRepo
-    intent: Customize a repository's OIDC subject claim
-    question: How do I change which claims go into the OIDC sub for one repository?
-  - id: getCustomOidcSubClaimForOrg
+  - id: oidc/get-oidc-custom-sub-template-for-org
     intent: View an organization's OIDC subject claim template
     question: Which claim keys does my organization put into the OIDC subject claim?
-  - id: setCustomOidcSubClaimForOrg
+  - id: oidc/update-oidc-custom-sub-template-for-org
     intent: Customize an organization's OIDC subject claim
     question: How do I set a custom OIDC subject claim for every repository in my organization?
-  phrasing_ops: 4
+  phrasing_ops: 2
   slug: github-actions-oidc-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: Control Actions enablement and permissions
-  name: GitHub Actions Permissions API
+  description: Endpoints to manage GitHub Actions using the REST API.
+  name: GitHub Actions Actions API
   phrasing_intents:
-  - id: getGithubActionsPermissionsRepo
-    intent: Check whether Actions is enabled on a repository
-    question: Is GitHub Actions turned on for this repository, and which actions is it allowed to use?
-  - id: setGithubActionsPermissionsRepo
-    intent: Enable Actions and set allowed actions for a repo
-    question: How do I turn off GitHub Actions for a single repository?
-  - id: getGithubActionsDefaultWorkflowPermissionsRepo
-    intent: View default GITHUB_TOKEN permissions for a repo
-    question: Does the GITHUB_TOKEN in my repository's workflows get read-only or read-write access by default?
-  - id: setGithubActionsDefaultWorkflowPermissionsRepo
-    intent: Set default GITHUB_TOKEN permissions for a repo
-    question: How do I make the GITHUB_TOKEN read-only by default in a repository?
-  - id: getGithubActionsPermissionsOrg
-    intent: View an organization's Actions permissions policy
-    question: Which repositories in my organization are allowed to use GitHub Actions?
-  - id: setGithubActionsPermissionsOrg
-    intent: Set an organization's Actions permissions policy
-    question: How do I limit GitHub Actions to only selected repositories across my organization?
-  phrasing_ops: 6
-  slug: github-actions-permissions-api
+  - id: actions/get-actions-cache-retention-limit-for-enterprise
+    intent: Get the enterprise cache retention limit
+    question: What is the maximum cache retention period set for my enterprise?
+  - id: actions/set-actions-cache-retention-limit-for-enterprise
+    intent: Set the enterprise cache retention limit
+    question: How do I cap how long Actions caches stay in my enterprise?
+  - id: actions/get-actions-cache-storage-limit-for-enterprise
+    intent: Get the enterprise cache storage limit
+    question: What is the maximum total cache storage allowed for my enterprise?
+  - id: actions/set-actions-cache-storage-limit-for-enterprise
+    intent: Set the enterprise cache storage limit
+    question: How do I cap total Actions cache storage for my enterprise?
+  - id: actions/get-actions-cache-retention-limit-for-organization
+    intent: Get the cache retention limit for an organization
+    question: How long can caches stay in my organization's repos before they are deleted?
+  - id: actions/set-actions-cache-retention-limit-for-organization
+    intent: Set the organization cache retention limit
+    question: How do I cap how long Actions caches stay in my organization?
+  - id: actions/get-actions-cache-storage-limit-for-organization
+    intent: Get the cache storage limit for an organization
+    question: What is the total cache storage quota for my organization?
+  - id: actions/set-actions-cache-storage-limit-for-organization
+    intent: Set the organization cache storage limit
+    question: How do I cap total Actions cache storage for my organization?
+  phrasing_ops: 190
+  slug: github-actions-actions-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: Manage encrypted secrets for Actions
-  name: GitHub Actions Secrets API
-  phrasing_intents:
-  - id: listRepoSecrets
-    intent: List a repository's own Actions secrets
-    question: What secrets are defined directly on my repository for workflows to use?
-  - id: getRepoPublicKey
-    intent: Get the key for encrypting a repository secret
-    question: Which public key do I encrypt a new repository secret with before uploading it?
-  - id: getRepoSecret
-    intent: Look up one repository secret's metadata
-    question: When was a particular repository secret last updated?
-  - id: createOrUpdateRepoSecret
-    intent: Create or update a repository secret
-    question: How do I add a new secret to my repository for workflows to read?
-  - id: deleteRepoSecret
-    intent: Delete a repository secret
-    question: How do I remove a secret from a single repository?
-  - id: listRepoOrgSecrets
-    intent: List organization secrets shared with a repository
-    question: Which organization-level secrets can my repository's workflows access?
-  - id: listOrgSecrets
-    intent: List all of an organization's Actions secrets
-    question: What Actions secrets are defined at the organization level?
-  - id: getOrgPublicKey
-    intent: Get the key for encrypting an organization secret
-    question: Which public key do I use to encrypt an organization-level secret?
-  phrasing_ops: 13
-  slug: github-actions-secrets-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage runner groups for organizations
-  name: GitHub Actions Self-Hosted Runner Groups API
-  phrasing_intents:
-  - id: listSelfHostedRunnerGroupsForOrg
-    intent: List an organization's self-hosted runner groups
-    question: What self-hosted runner groups has my organization set up?
-  - id: createSelfHostedRunnerGroupForOrg
-    intent: Create a self-hosted runner group
-    question: How do I create a new group to organize my organization's self-hosted runners?
-  - id: getSelfHostedRunnerGroupForOrg
-    intent: Get the settings of one runner group
-    question: What visibility does a particular self-hosted runner group have?
-  - id: updateSelfHostedRunnerGroupForOrg
-    intent: Rename or change visibility of a runner group
-    question: How do I rename an existing self-hosted runner group?
-  - id: deleteSelfHostedRunnerGroupFromOrg
-    intent: Delete a self-hosted runner group
-    question: How do I delete a runner group my organization no longer uses?
-  phrasing_ops: 5
-  slug: github-actions-self-hosted-runner-groups-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage self-hosted runners for workflows
-  name: GitHub Actions Self-Hosted Runners API
-  phrasing_intents:
-  - id: listSelfHostedRunnersForRepo
-    intent: List a repository's self-hosted runners
-    question: Which self-hosted runners are registered to my repository and are they online?
-  - id: getSelfHostedRunnerForRepo
-    intent: Get details of one self-hosted runner
-    question: Is a specific self-hosted runner online and busy right now?
-  - id: deleteSelfHostedRunnerFromRepo
-    intent: Force-remove a self-hosted runner from a repo
-    question: How do I force the removal of a dead runner that no longer exists on the machine?
-  - id: listRunnerApplicationsForRepo
-    intent: List runner application downloads
-    question: Where do I download the runner application binary for Linux, macOS or Windows?
-  - id: createRegistrationTokenForRepo
-    intent: Get a token to register a new runner
-    question: How do I get the token the config script needs to register a self-hosted runner?
-  - id: createRemoveTokenForRepo
-    intent: Get a token to unregister a runner
-    question: Which token does the config script need to cleanly remove a runner from my repository?
-  - id: listLabelsForSelfHostedRunnerForRepo
-    intent: List the labels on a self-hosted runner
-    question: What labels does a self-hosted runner have that jobs can target with runs-on?
-  - id: addCustomLabelsToSelfHostedRunnerForRepo
-    intent: Add custom labels to a runner
-    question: How do I tag a self-hosted runner with an extra label like gpu without losing its existing ones?
-  phrasing_ops: 11
-  slug: github-actions-self-hosted-runners-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Create and manage workflow variables
-  name: GitHub Actions Variables API
-  phrasing_intents:
-  - id: listRepoVariables
-    intent: List a repository's Actions variables
-    question: What configuration variables are defined for my repository's workflows?
-  - id: createRepoVariable
-    intent: Create a repository variable
-    question: How do I add a new non-secret variable that my workflows can reference with vars?
-  - id: getRepoVariable
-    intent: Read one repository variable
-    question: What is the current value of a specific repository variable?
-  - id: updateRepoVariable
-    intent: Change an existing repository variable
-    question: How do I change the value of a variable that already exists in my repo?
-  - id: deleteRepoVariable
-    intent: Delete a repository variable
-    question: How do I remove a variable my workflows no longer use?
-  phrasing_ops: 5
-  slug: github-actions-variables-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage and monitor workflow run executions
-  name: GitHub Actions Workflow Runs API
-  phrasing_intents:
-  - id: listWorkflowRunsForRepo
-    intent: List workflow runs across a whole repository
-    question: What workflow runs have happened in my repository recently, across all workflows?
-  - id: getWorkflowRun
-    intent: Get the status of one workflow run
-    question: Did a particular workflow run succeed or fail?
-  - id: deleteWorkflowRun
-    intent: Delete a workflow run
-    question: How do I remove an old workflow run from my repository's history?
-  - id: approveWorkflowRun
-    intent: Approve a first-time contributor's fork run
-    question: How do I let a workflow run from a first-time contributor's fork pull request go ahead?
-  - id: getWorkflowRunApprovals
-    intent: See the deployment review history for a run
-    question: Who approved or rejected the deployments in a workflow run, and with what comment?
-  - id: getWorkflowRunAttempt
-    intent: Get one attempt of a re-run workflow
-    question: What was the outcome of the first attempt before I re-ran a workflow?
-  - id: downloadWorkflowRunAttemptLogs
-    intent: Download logs for one attempt of a run
-    question: How do I download the logs from an earlier attempt of a run I have since re-run?
-  - id: cancelWorkflowRun
-    intent: Cancel a workflow run
-    question: How do I stop a workflow run that is in progress?
-  phrasing_ops: 17
-  slug: github-actions-workflow-runs-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage workflow files and workflow runs
-  name: GitHub Actions Workflows API
-  phrasing_intents:
-  - id: listRepoWorkflows
-    intent: List the workflows defined in a repository
-    question: What GitHub Actions workflows exist in my repository?
-  - id: getWorkflow
-    intent: Get one workflow's definition details
-    question: Can I look up a workflow by its file name, like ci.yml, instead of its numeric ID?
-  - id: disableWorkflow
-    intent: Disable a workflow
-    question: How do I stop a workflow from running without deleting its file?
-  - id: enableWorkflow
-    intent: Re-enable a disabled workflow
-    question: How do I turn a manually disabled workflow back on?
-  - id: createWorkflowDispatch
-    intent: Manually trigger a workflow run
-    question: How do I kick off a workflow on demand through the API?
-  - id: listWorkflowRuns
-    intent: List the runs of one specific workflow
-    question: What is the run history of just my deploy workflow?
-  - id: getWorkflowUsage
-    intent: Check billable minutes used by a workflow
-    question: How many billable minutes has one workflow used this billing cycle?
-  phrasing_ops: 7
-  slug: github-actions-workflows-api
+  description: The merge-queue API from GitHub Actions — 0 operation(s) for merge-queue.
+  name: GitHub Actions Merge Queue API
+  slug: github-actions-merge-queue-api
 arazzos:
 - description: Get a run, find its pending deployment environments, approve them, then poll the run to completion.
   name: GitHub Actions Approve a Pending Deployment
@@ -360,7 +141,7 @@ arazzos:
 - description: Look up a repository variable by name and either create it or update it, then read it back.
   name: GitHub Actions Upsert a Repository Variable
   slug: github-actions-upsert-repo-variable-workflow
-artifact_total: 173
+artifact_total: 167
 asyncapis:
 - description: ''
   name: Github Actions Webhooks
@@ -406,6 +187,61 @@ collections:
   name: GitHub Actions API
   slug: open-github-actions
 common:
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-artifacts-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-artifacts-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-cache-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-cache-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-jobs-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-jobs-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-permissions-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-permissions-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-secrets-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-secrets-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-self-hosted-runner-groups-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-self-hosted-runner-groups-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-self-hosted-runners-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-self-hosted-runners-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-variables-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-variables-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-workflow-runs-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-workflow-runs-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/github-actions/overlays/github-actions-workflows-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-actions-workflows-api-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/github-actions/errors/github-actions-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/github-actions-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/github-actions/rules/github-actions-spectral-rules.yml
   title: ''
@@ -848,95 +684,125 @@ common:
   title: ''
   type: WellKnown
   url: well-known/github-actions-oauth-authorization-server.json
+- group: commercial
+  href: https://artifacts.apis.io/github-actions/terms/github-actions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/github-actions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/github-actions/privacy/github-actions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/github-actions-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/github-actions/deprecation/github-actions-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/github-actions-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/github-actions/eligibility/github-actions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/github-actions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/github-actions/ai-preferences/github-actions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/github-actions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/github-actions/data-license/github-actions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/github-actions-data-license.yml
 created: '2024'
 description: GitHub Actions is GitHub's hosted CI/CD and workflow automation platform, and this record covers the REST API surface that drives it. Eighty-two operations across eleven resource areas let a caller dispatch and cancel workflow runs, poll runs and jobs, read and prune logs, artifacts and caches, seal and rotate encrypted secrets and variables, set Actions permissions and default workflow token scopes, customize the OIDC subject claim used for cloud federation, and register, label and retire self-hosted runners and runner groups. The API is authenticated with bearer tokens (fine-grained or classic PATs, OAuth user tokens, GitHub App installation tokens, or the workflow's own GITHUB_TOKEN), versioned by a dated X-GitHub-Api-Version header, rate limited per hour by authentication method, and paired with a nine-event webhook surface that carries the run and job lifecycle plus the deployment approval callback.
 examples:
 - key_count: 7
-  name: Github Actions Actions Cache Entry Example
+  name: GitHub Actions Actions Cache Entry Example
   slug: github-actions-actions-cache-entry-example
 - key_count: 3
-  name: Github Actions Actions Cache Usage Example
+  name: GitHub Actions Actions Cache Usage Example
   slug: github-actions-actions-cache-usage-example
 - key_count: 2
-  name: Github Actions Actions Default Workflow Permissions Example
+  name: GitHub Actions Actions Default Workflow Permissions Example
   slug: github-actions-actions-default-workflow-permissions-example
 - key_count: 4
-  name: Github Actions Actions Organization Permissions Example
+  name: GitHub Actions Actions Organization Permissions Example
   slug: github-actions-actions-organization-permissions-example
 - key_count: 2
-  name: Github Actions Actions Public Key Example
+  name: GitHub Actions Actions Public Key Example
   slug: github-actions-actions-public-key-example
 - key_count: 3
-  name: Github Actions Actions Repository Permissions Example
+  name: GitHub Actions Actions Repository Permissions Example
   slug: github-actions-actions-repository-permissions-example
 - key_count: 3
-  name: Github Actions Actions Secret Example
+  name: GitHub Actions Actions Secret Example
   slug: github-actions-actions-secret-example
 - key_count: 4
-  name: Github Actions Actions Variable Example
+  name: GitHub Actions Actions Variable Example
   slug: github-actions-actions-variable-example
 - key_count: 11
-  name: Github Actions Artifact Example
+  name: GitHub Actions Artifact Example
   slug: github-actions-artifact-example
 - key_count: 2
-  name: Github Actions Authentication Token Example
+  name: GitHub Actions Authentication Token Example
   slug: github-actions-authentication-token-example
 - key_count: 8
-  name: Github Actions Deployment Example
+  name: GitHub Actions Deployment Example
   slug: github-actions-deployment-example
 - key_count: 3
-  name: Github Actions Environment Approval Example
+  name: GitHub Actions Environment Approval Example
   slug: github-actions-environment-approval-example
 - key_count: 21
-  name: Github Actions Job Example
+  name: GitHub Actions Job Example
   slug: github-actions-job-example
 - key_count: 6
-  name: Github Actions Job Step Example
+  name: GitHub Actions Job Step Example
   slug: github-actions-job-step-example
 - key_count: 8
-  name: Github Actions Minimal Repository Example
+  name: GitHub Actions Minimal Repository Example
   slug: github-actions-minimal-repository-example
 - key_count: 2
-  name: Github Actions Oidc Custom Sub Example
+  name: GitHub Actions Oidc Custom Sub Example
   slug: github-actions-oidc-custom-sub-example
 - key_count: 1
-  name: Github Actions Oidc Custom Sub Org Example
+  name: GitHub Actions Oidc Custom Sub Org Example
   slug: github-actions-oidc-custom-sub-org-example
 - key_count: 5
-  name: Github Actions Org Actions Secret Example
+  name: GitHub Actions Org Actions Secret Example
   slug: github-actions-org-actions-secret-example
 - key_count: 5
-  name: Github Actions Pending Deployment Example
+  name: GitHub Actions Pending Deployment Example
   slug: github-actions-pending-deployment-example
 - key_count: 6
-  name: Github Actions Runner Application Example
+  name: GitHub Actions Runner Application Example
   slug: github-actions-runner-application-example
 - key_count: 7
-  name: Github Actions Runner Group Example
+  name: GitHub Actions Runner Group Example
   slug: github-actions-runner-group-example
 - key_count: 3
-  name: Github Actions Runner Label Example
+  name: GitHub Actions Runner Label Example
   slug: github-actions-runner-label-example
 - key_count: 6
-  name: Github Actions Self Hosted Runner Example
+  name: GitHub Actions Self Hosted Runner Example
   slug: github-actions-self-hosted-runner-example
 - key_count: 6
-  name: Github Actions Simple Commit Example
+  name: GitHub Actions Simple Commit Example
   slug: github-actions-simple-commit-example
 - key_count: 7
-  name: Github Actions Simple User Example
+  name: GitHub Actions Simple User Example
   slug: github-actions-simple-user-example
 - key_count: 10
-  name: Github Actions Workflow Example
+  name: GitHub Actions Workflow Example
   slug: github-actions-workflow-example
 - key_count: 24
-  name: Github Actions Workflow Run Example
+  name: GitHub Actions Workflow Run Example
   slug: github-actions-workflow-run-example
 - key_count: 2
-  name: Github Actions Workflow Run Usage Example
+  name: GitHub Actions Workflow Run Usage Example
   slug: github-actions-workflow-run-usage-example
 - key_count: 1
-  name: Github Actions Workflow Usage Example
+  name: GitHub Actions Workflow Usage Example
   slug: github-actions-workflow-usage-example
 features:
 - Automated CI/CD workflows triggered by repository events
@@ -952,7 +818,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Github Actions Finops
+  name: GitHub Actions Finops
   primary_unit: user
   service_category: ''
   slug: github-actions-finops
@@ -1001,6 +867,9 @@ json_schemas:
 - name: GitHub Actions Cache Entry
   property_count: 7
   slug: github-actions-cache
+- name: Concurrency Group Run List
+  property_count: 2
+  slug: github-actions-concurrency-group-run-list
 - name: Deployment
   property_count: 8
   slug: github-actions-deployment
@@ -1028,6 +897,9 @@ json_schemas:
 - name: PendingDeployment
   property_count: 5
   slug: github-actions-pending-deployment
+- name: Repository
+  property_count: 98
+  slug: github-actions-repository
 - name: GitHub Actions Workflow Run
   property_count: 27
   slug: github-actions-run
@@ -1071,91 +943,91 @@ json_schemas:
   property_count: 1
   slug: github-actions-workflow-usage
 json_structures:
-- name: Github Actions Actions Cache Entry Structure
+- name: GitHub Actions Actions Cache Entry Structure
   property_count: 7
   slug: github-actions-actions-cache-entry-structure
-- name: Github Actions Actions Cache Usage Structure
+- name: GitHub Actions Actions Cache Usage Structure
   property_count: 3
   slug: github-actions-actions-cache-usage-structure
-- name: Github Actions Actions Default Workflow Permissions Structure
+- name: GitHub Actions Actions Default Workflow Permissions Structure
   property_count: 2
   slug: github-actions-actions-default-workflow-permissions-structure
-- name: Github Actions Actions Organization Permissions Structure
+- name: GitHub Actions Actions Organization Permissions Structure
   property_count: 4
   slug: github-actions-actions-organization-permissions-structure
-- name: Github Actions Actions Public Key Structure
+- name: GitHub Actions Actions Public Key Structure
   property_count: 2
   slug: github-actions-actions-public-key-structure
-- name: Github Actions Actions Repository Permissions Structure
+- name: GitHub Actions Actions Repository Permissions Structure
   property_count: 3
   slug: github-actions-actions-repository-permissions-structure
-- name: Github Actions Actions Secret Structure
+- name: GitHub Actions Actions Secret Structure
   property_count: 3
   slug: github-actions-actions-secret-structure
-- name: Github Actions Actions Variable Structure
+- name: GitHub Actions Actions Variable Structure
   property_count: 4
   slug: github-actions-actions-variable-structure
-- name: Github Actions Artifact Structure
+- name: GitHub Actions Artifact Structure
   property_count: 11
   slug: github-actions-artifact-structure
-- name: Github Actions Authentication Token Structure
+- name: GitHub Actions Authentication Token Structure
   property_count: 2
   slug: github-actions-authentication-token-structure
-- name: Github Actions Deployment Structure
+- name: GitHub Actions Deployment Structure
   property_count: 8
   slug: github-actions-deployment-structure
-- name: Github Actions Environment Approval Structure
+- name: GitHub Actions Environment Approval Structure
   property_count: 3
   slug: github-actions-environment-approval-structure
-- name: Github Actions Job Step Structure
+- name: GitHub Actions Job Step Structure
   property_count: 6
   slug: github-actions-job-step-structure
-- name: Github Actions Job Structure
+- name: GitHub Actions Job Structure
   property_count: 21
   slug: github-actions-job-structure
-- name: Github Actions Minimal Repository Structure
+- name: GitHub Actions Minimal Repository Structure
   property_count: 8
   slug: github-actions-minimal-repository-structure
-- name: Github Actions Oidc Custom Sub Org Structure
+- name: GitHub Actions Oidc Custom Sub Org Structure
   property_count: 1
   slug: github-actions-oidc-custom-sub-org-structure
-- name: Github Actions Oidc Custom Sub Structure
+- name: GitHub Actions Oidc Custom Sub Structure
   property_count: 2
   slug: github-actions-oidc-custom-sub-structure
-- name: Github Actions Org Actions Secret Structure
+- name: GitHub Actions Org Actions Secret Structure
   property_count: 5
   slug: github-actions-org-actions-secret-structure
-- name: Github Actions Pending Deployment Structure
+- name: GitHub Actions Pending Deployment Structure
   property_count: 5
   slug: github-actions-pending-deployment-structure
-- name: Github Actions Runner Application Structure
+- name: GitHub Actions Runner Application Structure
   property_count: 6
   slug: github-actions-runner-application-structure
-- name: Github Actions Runner Group Structure
+- name: GitHub Actions Runner Group Structure
   property_count: 7
   slug: github-actions-runner-group-structure
-- name: Github Actions Runner Label Structure
+- name: GitHub Actions Runner Label Structure
   property_count: 3
   slug: github-actions-runner-label-structure
-- name: Github Actions Self Hosted Runner Structure
+- name: GitHub Actions Self Hosted Runner Structure
   property_count: 6
   slug: github-actions-self-hosted-runner-structure
-- name: Github Actions Simple Commit Structure
+- name: GitHub Actions Simple Commit Structure
   property_count: 6
   slug: github-actions-simple-commit-structure
-- name: Github Actions Simple User Structure
+- name: GitHub Actions Simple User Structure
   property_count: 7
   slug: github-actions-simple-user-structure
-- name: Github Actions Workflow Run Structure
+- name: GitHub Actions Workflow Run Structure
   property_count: 24
   slug: github-actions-workflow-run-structure
-- name: Github Actions Workflow Run Usage Structure
+- name: GitHub Actions Workflow Run Usage Structure
   property_count: 2
   slug: github-actions-workflow-run-usage-structure
-- name: Github Actions Workflow Structure
+- name: GitHub Actions Workflow Structure
   property_count: 10
   slug: github-actions-workflow-structure
-- name: Github Actions Workflow Usage Structure
+- name: GitHub Actions Workflow Usage Structure
   property_count: 1
   slug: github-actions-workflow-usage-structure
 jsonld:
@@ -1172,24 +1044,24 @@ modified: '2026-09-17'
 name: GitHub Actions
 nav: Providers
 network: true
-overview: 'GitHub Actions publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Cache API, Jobs API, and 8 more. Tagged areas include CI/CD, Continuous Integration, Continuous Deployment, DevOps, and Pipelines.
+overview: 'GitHub Actions publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: OIDC API, Actions API, and Merge Queue API. Tagged areas include CI/CD, Continuous Integration, Continuous Deployment, DevOps, and Pipelines.
 
 
   The GitHub Actions catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  GitHub Actions'' developer surface includes authentication, engineering blog, changelog, getting-started guide, support, pricing, developer portal, and 88 more developer resources.'
+  GitHub Actions'' developer surface includes authentication, engineering blog, changelog, getting-started guide, support, pricing, developer portal, and 105 more developer resources.'
 plans:
-- name: Github Actions Plans Pricing
+- name: GitHub Actions Plans Pricing
   plan_count: 5
   slug: github-actions-plans-pricing
-- name: Github Actions Price Estimates
+- name: GitHub Actions Price Estimates
   plan_count: 0
   slug: github-actions-price-estimates
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 9
-  name: Github Actions Rate Limits
+  name: GitHub Actions Rate Limits
   slug: github-actions-rate-limits
 rules:
 - authorship: generated
@@ -1204,16 +1076,16 @@ rules:
     warn: 4
   slug: github-actions-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: GitHub Actions API Rules
-  rule_count: 64
+  rule_count: 59
   severity_counts:
-    error: 58
+    error: 48
     hint: 0
     info: 1
-    warn: 5
+    warn: 10
   slug: github-actions-rules
 - authorship: generated
   effective_rule_count: 56
@@ -1228,15 +1100,32 @@ rules:
     warn: 7
   slug: github-actions-spectral-rules
 scopes:
-- name: Github Actions Scopes
+- name: GitHub Actions Scopes
   scope_count: 4
   slug: github-actions-scopes
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 82.9
+  composite: 82.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 76.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.56
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 50
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
@@ -1244,13 +1133,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 70.2
+    contract_quality: 68.2
     developer_ergonomics: 83.3
     discoverability: 75.0
-    operational_transparency: 97.4
-  previous_composite: 82.9
+    operational_transparency: 95.2
+  previous_composite: 82.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1258,7 +1147,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 27
     mcp: first-party
     skills: derived
   regulatory:
@@ -1267,8 +1156,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1276,19 +1165,19 @@ score:
 screenshot: https://apis.io/screenshots/github-actions/github-actions-2026-06-20T181837.png
 security:
 - kind: authentication
-  name: Github Actions Authentication
+  name: GitHub Actions Authentication
   slug: github-actions-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Github Actions Domain Security
+  name: GitHub Actions Domain Security
   slug: github-actions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Github Actions Vulnerability Disclosure
+  name: GitHub Actions Vulnerability Disclosure
   slug: github-actions-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Github Actions Trust Center
+  name: GitHub Actions Trust Center
   slug: github-actions-trust-center
   summary_line: SOC 1 Type 2, SOC 2 Type 2, SOC 3, ISO/IEC 27001:2013, ISO/IEC 42001:2023, CSA STAR Level 2, FedRAMP LI-SaaS (ATO)
 skill_count: 6

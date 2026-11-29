@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 6
-  name: Scope Bid Agentic Access
+  name: scope-bid Agentic Access
   operation_count: 23
   slug: scope-bid-agentic-access
   summary_line: 23 operations · 12 acting · 6 human-in-the-loop
@@ -99,8 +103,13 @@ apis:
   description: The Webhooks API from scope-bid — 2 operation(s) for webhooks.
   name: scope-bid Webhooks API
   slug: scope-bid-webhooks-api
-artifact_total: 16
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/scope-bid/mcp/scope-bid-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/scope-bid-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/scope-bid/agentic-access/scope-bid-agentic-access.yml
   title: ''
@@ -201,26 +210,44 @@ common:
   title: ''
   type: Website
   url: https://scope.bid/
+- group: other
+  href: https://artifacts.apis.io/scope-bid/privacy/scope-bid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scope-bid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scope-bid/compliance/scope-bid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scope-bid-compliance.yml
 created: '2026-10-29'
 description: Scope Bid is a technology company that provides a platform for managing construction bids and contracts. The service enables contractors, subcontractors, and owners to streamline the bidding process, track bid submissions, and collaborate on project documentation. By offering real-time analytics, secure document storage, and integration with popular construction management tools, Scope Bid aims to improve transparency, reduce administrative overhead, and accelerate project delivery across the construction industry.
+finops:
+- has_sources: true
+  method: derived
+  name: scope-bid Finops
+  primary_unit: ''
+  service_category: ''
+  slug: scope-bid-finops
+  template: true
 image: https://scope.bid/opengraph-image?ffa207befa59053c
 layout: provider
 modified: '2026-10-29'
 name: scope-bid
 nav: Providers
 network: true
-overview: 'scope-bid publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carrier Feed API, Deliverables API, Dispatches API, and 7 more. Tagged areas include Construction, Bidding, Software-as-a-Service, Collaboration, and Analytics.
+overview: 'scope-bid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Carrier Feed API, Deliverables API, Dispatches API, and 7 more. Tagged areas include Construction, Bidding, Software-as-a-Service, Collaboration, and Analytics.
 
 
   The scope-bid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  scope-bid''s developer surface includes pricing, documentation, API reference, authentication, and 18 more developer resources.'
+  scope-bid''s developer surface includes pricing, documentation, API reference, authentication, and 21 more developer resources.'
 plans:
-- name: Scope Bid Plans Pricing
+- name: scope-bid Plans Pricing
   plan_count: 1
   slug: scope-bid-plans-pricing
-random_paper: 22
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -236,29 +263,46 @@ rules:
   slug: scope-bid-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 47.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.18
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 23
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 47.8
-    developer_ergonomics: 20.2
-    discoverability: 74.1
-    operational_transparency: 13.2
+    contract_quality: 54.0
+    developer_ergonomics: 28.6
+    discoverability: 76.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.8
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -267,7 +311,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 10
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     jurisdictions:
@@ -277,25 +321,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/scope-bid/scope-bid-2026-11-03T142819.png
 security:
 - kind: authentication
-  name: Scope Bid Authentication
+  name: scope-bid Authentication
   slug: scope-bid-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Scope Bid Domain Security
+  name: scope-bid Domain Security
   slug: scope-bid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Scope Bid Trust Center
+  name: scope-bid Trust Center
   slug: scope-bid-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: scope-bid

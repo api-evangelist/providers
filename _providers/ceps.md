@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: CEPS publishes roughly 150 working papers, policy insights, reports and commentaries a year across some 20 policy topics, listed on the public publications page and filterable by topic. This entry was
@@ -122,6 +126,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.ceps.eu/about-ceps/data-privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/ceps/privacy/ceps-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ceps-privacy-policy.yml
 coverage:
   checked: '2026-09-05'
   detail: 'CEPS is a Brussels policy research institute whose product is publications and events, not software: it runs no developer program, and the one machine-readable surface it used to serve — the site-wide WordPress RSS feed at /feed/ — now answers HTTP 500 "No feed available" and is Disallow''d in robots.txt, leaving the WordPress REST root the site itself declares at /wp-json/ (also robots-disallowed, and honored unprobed) as the only programmatic thing on the domain.'
@@ -141,7 +150,7 @@ description: 'Founded in Brussels in 1983, the Centre for European Policy Studie
 finops:
 - has_sources: false
   method: generated
-  name: Ceps Finops
+  name: CEPS (Centre for European Policy Studies) Finops
   primary_unit: request
   service_category: API
   slug: ceps-finops
@@ -155,21 +164,32 @@ network: true
 overview: 'CEPS (Centre for European Policy Studies) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Brussels, Data Governance, EU Policy, European Union, and Policy Research.
 
 
-  CEPS (Centre for European Policy Studies)''s developer surface includes product news, engineering blog, support, and 14 more developer resources.'
+  CEPS (Centre for European Policy Studies)''s developer surface includes product news, engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Ceps Plans Pricing
+- name: CEPS (Centre for European Policy Studies) Plans Pricing
   plan_count: 0
   slug: ceps-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Ceps Rate Limits
+  name: CEPS (Centre for European Policy Studies) Rate Limits
   slug: ceps-rate-limits
 score:
   band: minimal
-  composite: 8.5
+  composite: 8.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 9.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.19
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -177,26 +197,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 58.0
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 8.5
+  previous_composite: 8.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -205,7 +226,7 @@ score:
 screenshot: https://apis.io/screenshots/ceps/ceps-2026-06-20T174141.png
 security:
 - kind: domain-security
-  name: Ceps Domain Security
+  name: CEPS (Centre for European Policy Studies) Domain Security
   slug: ceps-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ceps

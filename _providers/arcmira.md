@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.6
-  scored_at: '2026-11-06'
+  score: 70.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 12
   human_in_the_loop: 0
   name: Arcmira Agentic Access
-  operation_count: 69
+  operation_count: 35
   slug: arcmira-agentic-access
-  summary_line: 69 operations · 25 acting
+  summary_line: 35 operations · 12 acting
 api_count: 2
 apis:
 - baseURL: https://api.arcmira.com
@@ -70,6 +74,7 @@ apis:
   slug: arcmira-mentions-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Meta API from Arcmira — 6 operation(s) for meta.
   name: Arcmira Meta API
   slug: arcmira-meta-api
@@ -103,12 +108,7 @@ apis:
   description: The Transcripts API from Arcmira — 2 operation(s) for transcripts.
   name: Arcmira Transcripts API
   slug: arcmira-transcripts-api
-- baseURL: https://api.arcmira.com
-  baseurl_source: declared
-  description: The Channels API from Arcmira — 2 operation(s) for channels.
-  name: Arcmira Channels API
-  slug: arcmira-channels-api
-artifact_total: 34
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/arcmira/agentic-access/arcmira-agentic-access.yml
@@ -313,36 +313,115 @@ common:
   title: ''
   type: OpenAPI
   url: https://api.arcmira.com/v1/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/arcmira/terms/arcmira-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arcmira-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arcmira/privacy/arcmira-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arcmira-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arcmira/eligibility/arcmira-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arcmira-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arcmira/ai-preferences/arcmira-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arcmira-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arcmira/data-license/arcmira-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arcmira-data-license.yml
 created: '2026-10-03'
 description: Arcmira provides AI-powered search of YouTube transcript data, enabling developers to retrieve timestamped passages, speaker mentions, sponsors, and ad reads. Their platform offers JavaScript and Python SDKs, a CLI, and an OAuth-enabled remote MCP for integrating spoken web insights into applications. The service includes monitoring capabilities and commercial intelligence features, targeting developers building conversational AI and analytics tools.
 finops:
 - has_sources: true
   method: derived
   name: Arcmira Finops
-  primary_unit: credit
+  primary_unit: ''
   service_category: ''
   slug: arcmira-finops
-  template: false
+  template: true
 image: https://arcmira.com/arcmira-cover.png?v=20261002
 json_schemas:
+- name: AlertListResponse
+  property_count: 3
+  slug: arcmira-alert-list-response
+- name: ChannelCoverageResponse
+  property_count: 2
+  slug: arcmira-channel-coverage-response
 - name: ChannelSponsorsResponse
   property_count: 4
   slug: arcmira-channel-sponsors-response
+- name: ChannelVideosResponse
+  property_count: 12
+  slug: arcmira-channel-videos-response
 - name: EntityMomentumResponse
   property_count: 9
   slug: arcmira-entity-momentum-response
+- name: FeedbackReadbackResponse
+  property_count: 7
+  slug: arcmira-feedback-readback-response
+- name: FeedbackResponse
+  property_count: 8
+  slug: arcmira-feedback-response
 - name: MeResponse
   property_count: 12
   slug: arcmira-me-response
 - name: MentionCountsResponse
   property_count: 10
   slug: arcmira-mention-counts-response
+- name: MergeSuggestionChange
+  property_count: 5
+  slug: arcmira-merge-suggestion-change
+- name: MessageResponse
+  property_count: 1
+  slug: arcmira-message-response
+- name: MissedAlertChange
+  property_count: 3
+  slug: arcmira-missed-alert-change
+- name: MonitorListResponse
+  property_count: 1
+  slug: arcmira-monitor-list-response
+- name: MonitorMutationResponse
+  property_count: 2
+  slug: arcmira-monitor-mutation-response
+- name: MonitorTrackersResponse
+  property_count: 2
+  slug: arcmira-monitor-trackers-response
+- name: SlackIntegrationListResponse
+  property_count: 1
+  slug: arcmira-slack-integration-list-response
+- name: TrackerListResponse
+  property_count: 2
+  slug: arcmira-tracker-list-response
+- name: TrackerMutationResponse
+  property_count: 2
+  slug: arcmira-tracker-mutation-response
 - name: TranscriptResponse
   property_count: 16
   slug: arcmira-transcript-response
 - name: TranscriptSearchResponse
   property_count: 13
   slug: arcmira-transcript-search-response
+- name: TranscriptionListResponse
+  property_count: 3
+  slug: arcmira-transcription-list-response
+- name: WebhookSecretRotateResponse
+  property_count: 3
+  slug: arcmira-webhook-secret-rotate-response
+- name: WrongClassificationChange
+  property_count: 1
+  slug: arcmira-wrong-classification-change
+- name: WrongEntityChange
+  property_count: 3
+  slug: arcmira-wrong-entity-change
 jsonld:
 - class_count: 68
   name: Arcmira Context
@@ -350,7 +429,7 @@ jsonld:
   slug: arcmira-context
 layout: provider
 mcp_servers:
-- description: 'Arcmira runs two remote MCP servers. The research server "Arcmira: YouTube Transcript Search" (io.github.arcmira/arcmira, version 0.10.4) is at https://mcp.arcmira.com/mcp over Streamable HTTP and req'
+- description: 'Arcmira runs two remote MCP servers. The research server "Arcmira: YouTube Transcript Search" (io.github.arcmira/arcmira, version 0.10.14) is at https://mcp.arcmira.com/mcp over Streamable HTTP and re'
   name: Arcmira MCP Server
   slug: io-github-arcmira-arcmira
 - description: ''
@@ -360,21 +439,21 @@ modified: '2026-10-05'
 name: Arcmira
 nav: Providers
 network: true
-overview: 'Arcmira publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Entities API, Feedback API, and 9 more. Tagged areas include Artificial Intelligence, Search, YouTube, Transcripts, and SDK.
+overview: 'Arcmira publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Channels API, Entities API, Feedback API, and 8 more. Tagged areas include Artificial Intelligence, Search, YouTube, Transcripts, and SDK.
 
 
   The Arcmira catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arcmira''s developer surface includes CLI, changelog, authentication, pricing, getting-started guide, API reference, documentation, and 37 more developer resources.'
+  Arcmira''s developer surface includes CLI, changelog, authentication, pricing, getting-started guide, API reference, documentation, and 42 more developer resources.'
 plans:
 - name: Arcmira Plans Pricing
   plan_count: 4
   slug: arcmira-plans-pricing
 - name: Arcmira Price Estimates
-  plan_count: 0
+  plan_count: 1
   slug: arcmira-price-estimates
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -390,31 +469,48 @@ rules:
   slug: arcmira-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 62.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.32
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 77.8
+    artifact_dirs: 40
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: -1.3
   facets:
-    access_clarity: 61.8
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 76.2
-    developer_ergonomics: 52.4
-    discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 65.9
+    contract_quality: 78.4
+    developer_ergonomics: 71.4
+    discoverability: 85.0
+    operational_transparency: 19.0
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 11
+      marker_coverage: 0.0
+      total: 22
     mcp: first-party
     skills: first-party
   regulatory:
@@ -422,10 +518,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

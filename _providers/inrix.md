@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Real-time, historical and predicted speed, travel time and reference speed for INRIX XD and TMC road segments, queried by bounding box, radius, point, segment set or corridor.
@@ -367,6 +371,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/inrix-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/inrix/terms/inrix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inrix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inrix/privacy/inrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inrix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inrix/eligibility/inrix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inrix-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inrix/ai-preferences/inrix-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inrix-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inrix/data-license/inrix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inrix-data-license.yml
 created: '2026-08-01'
 description: 'INRIX is a Kirkland, Washington-based transportation analytics company that turns anonymized GPS probe data from connected vehicles, mobile devices and fleets into real-time and historical road intelligence for automakers, cities, departments of transportation, retailers and app developers. Its developer surface is organized around the INRIX IQ platform and documented at docs.inrix.com, spanning Traffic APIs (segment speed, safety alerts/incidents, traffic tiles, routing, drive time polygons, traffic cameras, dangerous slowdowns, fuel stations and TPEG Connect), Parking APIs (INRIX Parking Services 3.0, formerly ParkMe: lots, blocks, occupancy and probability, destinations and reservations), Analytics APIs (trade area trips, trip trends, visits, dangerous roads and Roadway Analytics), Signals intersection analytics, a Data Download Service for map and XD network releases, and data-upload streams for GPS, XFCD and parking events. All access is brokered through the INRIX User
   Accounts System (UAS), which exchanges an appId and a SHA-1 hashToken for a bearer access token used across every product API.'
@@ -376,14 +405,14 @@ modified: '2026-10-06'
 name: INRIX
 nav: Providers
 network: true
-overview: 'INRIX publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Application API, Auth API, and 26 more. Tagged areas include Transportation, Traffic, Mobility, Parking, and Geospatial.
+overview: 'INRIX publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Accounts API, Application API, Auth API, and 26 more. Tagged areas include Transportation, Traffic, Mobility, Parking, and Geospatial.
 
 
   The INRIX catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  INRIX''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, signup flow, support, and 37 more developer resources.'
-random_paper: 2
+  INRIX''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, signup flow, support, and 42 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -399,22 +428,39 @@ rules:
   slug: inrix-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 45.0
+    contract_quality: 49.4
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -422,7 +468,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.8
+  previous_composite: 51.2
   provenance:
     conformance: first-party
     contracts:
@@ -437,9 +483,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -447,11 +493,11 @@ score:
 screenshot: https://apis.io/screenshots/inrix/inrix-2026-08-07T170714.png
 security:
 - kind: authentication
-  name: Inrix Authentication
+  name: INRIX Authentication
   slug: inrix-authentication
   summary_line: http/apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Inrix Domain Security
+  name: INRIX Domain Security
   slug: inrix-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

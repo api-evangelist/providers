@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -365,6 +369,26 @@ common:
   title: ''
   type: Email
   url: mailto:iqsalessupport@airtel.com
+- group: commercial
+  href: https://artifacts.apis.io/bharti-airtel/terms/bharti-airtel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bharti-airtel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bharti-airtel/privacy/bharti-airtel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bharti-airtel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bharti-airtel/eligibility/bharti-airtel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bharti-airtel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bharti-airtel/ai-preferences/bharti-airtel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bharti-airtel-ai-preferences.yml
 created: '2026-07-25'
 description: 'Bharti Airtel Limited is an Indian multinational telecommunications operator headquartered in New Delhi, and one of the two dominant mobile network operators in its home market of India alongside Reliance Jio. It runs mobile (2G/4G/5G), fixed broadband, DTH television, enterprise connectivity, data centre (Nxtra) and payments-bank businesses across India, South Asia and — through the separately listed Airtel Africa — fourteen African countries. In the telecom value chain Airtel is an access-network owner: it holds the spectrum, the SIM estate, the subscriber identity and the network signalling that the rest of the industry resells. Its API posture is split in two, and the split is the whole story. The connectivity-product side is genuinely API-native and publicly documented: Airtel IQ, the operator''s CPaaS suite, publishes open Swagger for its SMS and CDR reporting APIs and offers a self-serve trial account, while the Airtel IoT and Airtel Locate developer portals publish
   complete OpenAPI 3.0 catalogues (43 and 19 operations) as Redoc pages that need no login. The network-API side — the CAMARA and GSMA Open Gateway surface that defines this sector — is the opposite: Airtel is a GSMA Open Gateway signatory, a founding operator shareholder in Aduna (the Ericsson-led network-API joint venture), and has commercially launched a CAMARA SIM Swap API to Indian banks through a federated Jio/Vi/Airtel channel, yet it publishes no CAMARA endpoint, no CAMARA specification, no CIBA authorization surface and no network-API developer portal of its own. Developers reach Airtel''s network capabilities only through aggregators — Aduna, and Nokia''s Network as Code platform — never directly. Its own "Airtel API Marketplace" at developers.airtel.in is a login wall, and its original 2017 Smart API partner programme at openapi.airtel.in/smartapi survives as an unmaintained legacy portal.'
@@ -382,18 +406,18 @@ modified: '2026-09-16'
 name: Bharti Airtel
 nav: Providers
 network: true
-overview: 'Bharti Airtel publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Authorization API, Account Details API, IQ Sample CDR(Call Data Record) API, and 17 more. Tagged areas include Telecommunications, India, Mobile Network Operator, Network APIs, and CAMARA.
+overview: 'Bharti Airtel publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account Authorization API, Account Details API, IQ Sample CDR(Call Data Record) API, and 17 more. Tagged areas include Telecommunications, India, Mobile Network Operator, Network APIs, and CAMARA.
 
 
   The Bharti Airtel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bharti Airtel''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, developer console, and 36 more developer resources.'
+  Bharti Airtel''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, developer console, and 40 more developer resources.'
 plans:
 - name: Bharti Airtel Plans Pricing
   plan_count: 0
   slug: bharti-airtel-plans-pricing
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -414,9 +438,26 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode/implicit
 score:
   band: developing
-  composite: 48.4
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.32
+      facet: regulatory
+      mean: 20.4
+      score: 49.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.21
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -424,12 +465,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 52.0
+    contract_quality: 52.8
     developer_ergonomics: 56.5
     discoverability: 69.6
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -437,7 +478,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 48.4
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -454,8 +495,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 49.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -326,6 +330,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/surfe-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/surfe/terms/surfe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/surfe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/surfe/privacy/surfe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/surfe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/surfe/compliance/surfe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/surfe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/surfe/eligibility/surfe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/surfe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/surfe/ai-preferences/surfe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/surfe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/surfe/data-license/surfe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/surfe-data-license.yml
 created: '2026-07-01'
 description: Surfe (formerly Leadjet) is a B2B contact-data and sales-intelligence platform that syncs LinkedIn prospects into the CRM and exposes an API for people and company search plus enrichment. The Surfe API returns verified business emails and mobile phone numbers, company firmographics, and lookalike account recommendations, billed against a credit-based model.
 finops:
@@ -346,13 +380,13 @@ modified: '2026-08-13'
 name: Surfe
 nav: Providers
 network: true
-overview: 'Surfe publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Companies API, People API, and 1 more. Tagged areas include B2B Data, Contact Data, Sales Intelligence, Data Enrichment, and Lead Generation.
+overview: 'Surfe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Companies API, People API, and 1 more. Tagged areas include B2B Data, Contact Data, Sales Intelligence, Data Enrichment, and Lead Generation.
 
 
   The Surfe catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Surfe''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 35 more developer resources.'
+  Surfe''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 41 more developer resources.'
 plans:
 - name: Surfe Plans Pricing
   plan_count: 8
@@ -360,7 +394,7 @@ plans:
 - name: Surfe Price Estimates
   plan_count: 0
   slug: surfe-price-estimates
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 10
   name: Surfe Rate Limits
@@ -385,9 +419,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 77.3
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 69.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.96
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -399,9 +450,9 @@ score:
     contract_governance: 31.8
     contract_quality: 58.9
     developer_ergonomics: 66.1
-    discoverability: 68.3
-    operational_transparency: 76.3
-  previous_composite: 77.3
+    discoverability: 75.0
+    operational_transparency: 76.2
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -418,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

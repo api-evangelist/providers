@@ -17,6 +17,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,32 +26,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 39
   human_in_the_loop: 0
   name: Google Workspace Agentic Access
-  operation_count: 21
+  operation_count: 79
   slug: google-workspace-agentic-access
-  summary_line: 21 operations · 15 acting
-api_count: 1
+  summary_line: 79 operations · 39 acting
+api_count: 12
 apis:
 - description: Send and read email, manage drafts and labels, and handle mailbox settings.
   name: Gmail API
@@ -130,39 +135,264 @@ apis:
 - description: Manage customer and user license status for Google Workspace Marketplace applications.
   name: Google Workspace Marketplace API
   slug: marketplace
-- baseURL: https://gmail.googleapis.com
-  baseurl_source: declared
-  description: Manage groups in a Google Workspace domain
-  name: Google Workspace Groups API
-  slug: google-workspace-groups-api
-- baseURL: https://gmail.googleapis.com
-  baseurl_source: declared
-  description: Manage user accounts in a Google Workspace domain
-  name: Google Workspace Users API
-  slug: google-workspace-users-api
 - description: The Google Meet API allows developers to build applications that integrate with Google Meet.
   name: Google Meet API
   slug: google-meet-api
-- baseURL: https://gmail.googleapis.com
+- baseURL: https://cloudidentity.googleapis.com
   baseurl_source: declared
-  description: The Calendar API from Google Workspace APIs — 3 operation(s) for calendar.
-  name: Google Workspace APIs Calendar API
-  slug: google-suites-calendar-api
-- baseURL: https://gmail.googleapis.com
+  description: The AllowlistedDomains API from Google Workspace — 2 operation(s) for allowlisteddomains.
+  name: Google Workspace Allowlisted Domains API
+  phrasing_intents:
+  - id: cloudidentity.allowlistedDomains.get
+    intent: Get a domain on the allowlist
+    question: Is a particular domain on our allowlist?
+  - id: cloudidentity.allowlistedDomains.delete
+    intent: Remove a domain from the allowlist
+    question: How do I take a domain off the allowlist?
+  - id: cloudidentity.allowlistedDomains.create
+    intent: Add a domain to the allowlist
+    question: How do I allow a new domain for my users?
+  - id: cloudidentity.allowlistedDomains.list
+    intent: List domains on the allowlist
+    question: Which domains are on our allowlist?
+  phrasing_ops: 4
+  slug: google-workspace-allowlisteddomains-api
+- baseURL: https://appsmarket.googleapis.com
   baseurl_source: declared
-  description: The Drive API from Google Workspace APIs — 2 operation(s) for drive.
-  name: Google Workspace APIs Drive API
-  slug: google-suites-drive-api
-- baseURL: https://gmail.googleapis.com
+  description: The CustomerLicense API from Google Workspace — 1 operation(s) for customerlicense.
+  name: Google Workspace Customer License API
+  phrasing_intents:
+  - id: appsmarket.customerLicense.get
+    intent: Check a customer's license for an app
+    question: Has a particular customer been licensed for an app?
+  phrasing_ops: 1
+  slug: google-workspace-customerlicense-api
+- baseURL: https://cloudidentity.googleapis.com
   baseurl_source: declared
-  description: The Gmail API from Google Workspace APIs — 4 operation(s) for gmail.
-  name: Google Workspace APIs Gmail API
-  slug: google-suites-gmail-api
-- baseURL: https://admin.googleapis.com
+  description: The Customers API from Google Workspace — 5 operation(s) for customers.
+  name: Google Workspace Customers API
+  phrasing_intents:
+  - id: cloudidentity.customers.userinvitations.cancel
+    intent: Cancel a sent user invitation
+    question: How do I withdraw an invitation I already sent to a consumer account?
+  - id: cloudidentity.customers.userinvitations.get
+    intent: Get a user invitation
+    question: What is the current state of a user invitation I sent?
+  - id: cloudidentity.customers.userinvitations.isInvitableUser
+    intent: Check if an email can receive a user invitation
+    question: Is a given consumer account eligible to receive a user invitation?
+  - id: cloudidentity.customers.userinvitations.send
+    intent: Send a user invitation
+    question: How do I invite a consumer account to my customer?
+  - id: cloudidentity.customers.userinvitations.list
+    intent: List user invitations
+    question: Which user invitations have I sent out?
+  phrasing_ops: 5
+  slug: google-workspace-customers-api
+- baseURL: https://cloudidentity.googleapis.com
   baseurl_source: declared
-  description: Manage organizational units in a Google Workspace domain
-  name: Google Workspace Org Units API
-  slug: google-workspace-org-units-api
+  description: The Devices API from Google Workspace — 13 operation(s) for devices.
+  name: Google Workspace Devices API
+  phrasing_intents:
+  - id: cloudidentity.devices.list
+    intent: List company-owned devices
+    question: Which company-owned devices are enrolled in Cloud Identity?
+  - id: cloudidentity.devices.create
+    intent: Enroll a company-owned device
+    question: How do I enroll a new company-owned Android phone into Cloud Identity?
+  - id: cloudidentity.devices.delete
+    intent: Remove a device
+    question: How do I remove a device from Cloud Identity?
+  - id: cloudidentity.devices.get
+    intent: Get a device
+    question: What model and OS version does a specific enrolled device have?
+  - id: cloudidentity.devices.wipe
+    intent: Wipe a device
+    question: How do I wipe all data from a lost company-owned phone?
+  - id: cloudidentity.devices.cancelWipe
+    intent: Cancel a pending device wipe
+    question: Can I cancel a device wipe that hasn't started yet?
+  - id: cloudidentity.devices.deviceUsers.wipe
+    intent: Wipe a user's account on a device
+    question: How do I wipe only the work account from a company-owned device?
+  - id: cloudidentity.devices.deviceUsers.block
+    intent: Block a user from a device
+    question: How do I block a user's access to a company-owned device?
+  phrasing_ops: 17
+  slug: google-workspace-devices-api
+- baseURL: https://cloudidentity.googleapis.com
+  baseurl_source: declared
+  description: The Groups API from Google Workspace — 14 operation(s) for groups.
+  name: Google Workspace Groups API
+  phrasing_intents:
+  - id: cloudidentity.groups.patch
+    intent: Update a group's details
+    question: How do I rename a group or change its description?
+  - id: cloudidentity.groups.delete
+    intent: Delete a group
+    question: How do I delete a group?
+  - id: cloudidentity.groups.get
+    intent: Get a group
+    question: How do I look up a group's details by its ID?
+  - id: cloudidentity.groups.list
+    intent: List groups under a parent
+    question: Which groups exist under a given parent?
+  - id: cloudidentity.groups.create
+    intent: Create a group
+    question: How do I create a new group?
+  - id: cloudidentity.groups.lookup
+    intent: Look up a group by its entity key
+    question: How do I find the resource name of a group when I only know its email address?
+  - id: cloudidentity.groups.getSecuritySettings
+    intent: Get a group's security settings
+    question: What security settings are configured on a group?
+  - id: cloudidentity.groups.updateSecuritySettings
+    intent: Update a group's security settings
+    question: How do I change who can join a group?
+  phrasing_ops: 20
+  slug: google-workspace-groups-api
+- baseURL: https://cloudidentity.googleapis.com
+  baseurl_source: declared
+  description: The InboundOidcSsoProfiles API from Google Workspace — 2 operation(s) for inboundoidcssoprofiles.
+  name: Google Workspace Inbound Oidc SSO Profiles API
+  phrasing_intents:
+  - id: cloudidentity.inboundOidcSsoProfiles.delete
+    intent: Delete an inbound OIDC SSO profile
+    question: How do I remove an inbound OIDC SSO profile?
+  - id: cloudidentity.inboundOidcSsoProfiles.get
+    intent: Get an inbound OIDC SSO profile
+    question: How do I look up an inbound OIDC SSO profile by its ID?
+  - id: cloudidentity.inboundOidcSsoProfiles.patch
+    intent: Update an inbound OIDC SSO profile
+    question: Can I change the relying party settings of an inbound OIDC SSO profile?
+  - id: cloudidentity.inboundOidcSsoProfiles.list
+    intent: List inbound OIDC SSO profiles
+    question: Which inbound OIDC SSO profiles exist for my customer?
+  - id: cloudidentity.inboundOidcSsoProfiles.create
+    intent: Create an inbound OIDC SSO profile
+    question: How do I set up inbound OIDC SSO for my customer?
+  phrasing_ops: 5
+  slug: google-workspace-inboundoidcssoprofiles-api
+- baseURL: https://cloudidentity.googleapis.com
+  baseurl_source: declared
+  description: The InboundSamlSsoProfiles API from Google Workspace — 5 operation(s) for inboundsamlssoprofiles.
+  name: Google Workspace Inbound Saml SSO Profiles API
+  phrasing_intents:
+  - id: cloudidentity.inboundSamlSsoProfiles.create
+    intent: Create an inbound SAML SSO profile
+    question: How do I set up inbound SAML single sign-on for my customer?
+  - id: cloudidentity.inboundSamlSsoProfiles.list
+    intent: List inbound SAML SSO profiles
+    question: Which inbound SAML SSO profiles exist for my customer?
+  - id: cloudidentity.inboundSamlSsoProfiles.get
+    intent: Get an inbound SAML SSO profile
+    question: What are the details of one inbound SAML SSO profile?
+  - id: cloudidentity.inboundSamlSsoProfiles.delete
+    intent: Delete an inbound SAML SSO profile
+    question: How do I remove an inbound SAML SSO profile?
+  - id: cloudidentity.inboundSamlSsoProfiles.patch
+    intent: Update an inbound SAML SSO profile
+    question: Can I rotate the identity provider certificate on an inbound SAML profile?
+  - id: cloudidentity.inboundSamlSsoProfiles.idpCredentials.get
+    intent: Get an inbound SAML IDP credential
+    question: What public key certificate is stored for an inbound SAML identity provider credential?
+  - id: cloudidentity.inboundSamlSsoProfiles.idpCredentials.delete
+    intent: Delete an inbound SAML IDP credential
+    question: How do I remove an old identity provider certificate from an inbound SAML profile?
+  - id: cloudidentity.inboundSamlSsoProfiles.idpCredentials.add
+    intent: Add an IDP credential to an inbound SAML profile
+    question: How do I rotate the identity provider certificate on an inbound SAML profile?
+  phrasing_ops: 9
+  slug: google-workspace-inboundsamlssoprofiles-api
+- baseURL: https://cloudidentity.googleapis.com
+  baseurl_source: declared
+  description: The InboundSsoAssignments API from Google Workspace — 2 operation(s) for inboundssoassignments.
+  name: Google Workspace Inbound SSO Assignments API
+  phrasing_intents:
+  - id: cloudidentity.inboundSsoAssignments.delete
+    intent: Delete an inbound SSO assignment
+    question: How do I remove an inbound SSO assignment for a group?
+  - id: cloudidentity.inboundSsoAssignments.patch
+    intent: Update an inbound SSO assignment
+    question: How do I change the sign-in behavior of an inbound SSO assignment?
+  - id: cloudidentity.inboundSsoAssignments.get
+    intent: Get an inbound SSO assignment
+    question: How do I read one inbound SSO assignment for a group or org unit?
+  - id: cloudidentity.inboundSsoAssignments.list
+    intent: List inbound SSO assignments
+    question: Which inbound SSO assignments exist for a customer?
+  - id: cloudidentity.inboundSsoAssignments.create
+    intent: Create an inbound SSO assignment
+    question: How do I require SSO for a group of users?
+  phrasing_ops: 5
+  slug: google-workspace-inboundssoassignments-api
+- baseURL: https://workspaceevents.googleapis.com
+  baseurl_source: declared
+  description: The Operations API from Google Workspace — 1 operation(s) for operations.
+  name: Google Workspace Operations API
+  phrasing_intents:
+  - id: workspaceevents.operations.get
+    intent: Check a long-running Workspace Events operation
+    question: Has my long-running Workspace Events operation finished?
+  phrasing_ops: 1
+  slug: google-workspace-operations-api
+- baseURL: https://cloudidentity.googleapis.com
+  baseurl_source: declared
+  description: The Policies API from Google Workspace — 2 operation(s) for policies.
+  name: Google Workspace Policies API
+  phrasing_intents:
+  - id: cloudidentity.policies.get
+    intent: Get a Cloud Identity policy
+    question: What does a particular Cloud Identity policy contain?
+  - id: cloudidentity.policies.delete
+    intent: Delete a Cloud Identity policy
+    question: How do I remove a Cloud Identity policy?
+  - id: cloudidentity.policies.patch
+    intent: Update a Cloud Identity policy
+    question: Can I change the setting of an existing Cloud Identity policy?
+  - id: cloudidentity.policies.list
+    intent: List Cloud Identity policies
+    question: Which Cloud Identity policies are configured?
+  - id: cloudidentity.policies.create
+    intent: Create a Cloud Identity policy
+    question: How do I create a new Cloud Identity policy?
+  phrasing_ops: 5
+  slug: google-workspace-policies-api
+- baseURL: https://workspaceevents.googleapis.com
+  baseurl_source: declared
+  description: The Subscriptions API from Google Workspace — 3 operation(s) for subscriptions.
+  name: Google Workspace Subscriptions API
+  phrasing_intents:
+  - id: workspaceevents.subscriptions.create
+    intent: Create a Workspace event subscription
+    question: How do I subscribe to Workspace events like Drive or Chat?
+  - id: workspaceevents.subscriptions.list
+    intent: List Workspace event subscriptions
+    question: Which Google Workspace event subscriptions are set up?
+  - id: workspaceevents.subscriptions.delete
+    intent: Delete a Workspace event subscription
+    question: How do I stop receiving Workspace events by deleting a subscription?
+  - id: workspaceevents.subscriptions.patch
+    intent: Update or renew a Workspace event subscription
+    question: Can I renew an expiring subscription without recreating it?
+  - id: workspaceevents.subscriptions.get
+    intent: Get a Workspace event subscription
+    question: What events and endpoint does a specific subscription use?
+  - id: workspaceevents.subscriptions.reactivate
+    intent: Reactivate a suspended Workspace subscription
+    question: How do I bring back a subscription that got suspended?
+  phrasing_ops: 6
+  slug: google-workspace-subscriptions-api
+- baseURL: https://appsmarket.googleapis.com
+  baseurl_source: declared
+  description: The UserLicense API from Google Workspace — 1 operation(s) for userlicense.
+  name: Google Workspace User License API
+  phrasing_intents:
+  - id: appsmarket.userLicense.get
+    intent: Check a user's license for an app
+    question: Has a given user been licensed to use a Marketplace app?
+  phrasing_ops: 1
+  slug: google-workspace-userlicense-api
 arazzos:
 - description: Confirm a user exists, then list every group the user belongs to.
   name: Google Workspace Audit a User's Group Memberships
@@ -212,7 +442,7 @@ arazzos:
 - description: Find a recently deleted user, undelete it into an org unit, and confirm.
   name: Google Workspace Restore a Deleted User
   slug: google-workspace-restore-deleted-user-workflow
-artifact_total: 127
+artifact_total: 166
 collections:
 - collection_type: postman
   name: Google Workspace Admin SDK Directory API
@@ -536,6 +766,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://developers.google.com/workspace/guides/get-started
+- group: commercial
+  href: https://artifacts.apis.io/google-workspace/terms/google-workspace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-workspace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-workspace/privacy/google-workspace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-workspace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-workspace/eligibility/google-workspace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-workspace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-workspace/ai-preferences/google-workspace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-workspace-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-workspace/data-license/google-workspace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-workspace-data-license.yml
 created: '2024-01-01'
 description: A collection of productivity and collaboration tools from Google including Gmail, Drive, Calendar, Meet, and more.
 examples:
@@ -627,6 +882,21 @@ json_schemas:
 - name: Users
   property_count: 5
   slug: admin-sdk-directory-users
+- name: AddIdpCredentialRequest
+  property_count: 1
+  slug: google-workspace-add-idp-credential-request
+- name: AllowlistedDomain
+  property_count: 2
+  slug: google-workspace-allowlisted-domain
+- name: CancelUserInvitationRequest
+  property_count: 0
+  slug: google-workspace-cancel-user-invitation-request
+- name: CheckTransitiveMembershipResponse
+  property_count: 1
+  slug: google-workspace-check-transitive-membership-response
+- name: CustomerLicense
+  property_count: 6
+  slug: google-workspace-customer-license
 - name: Error
   property_count: 1
   slug: google-workspace-error
@@ -636,21 +906,105 @@ json_schemas:
 - name: File
   property_count: 6
   slug: google-workspace-file
+- name: GoogleAppsCloudidentityDevicesV1ClientState
+  property_count: 12
+  slug: google-workspace-google-apps-cloudidentity-devices-v1-client-state
+- name: GoogleAppsCloudidentityDevicesV1Device
+  property_count: 32
+  slug: google-workspace-google-apps-cloudidentity-devices-v1-device
+- name: GoogleAppsCloudidentityDevicesV1DeviceUser
+  property_count: 10
+  slug: google-workspace-google-apps-cloudidentity-devices-v1-device-user
+- name: GoogleAppsCloudidentityDevicesV1LookupSelfDeviceUsersResponse
+  property_count: 3
+  slug: google-workspace-google-apps-cloudidentity-devices-v1-lookup-self-device-users-response
+- name: GoogleAppsCloudidentityDevicesV1WipeDeviceRequest
+  property_count: 2
+  slug: google-workspace-google-apps-cloudidentity-devices-v1-wipe-device-request
 - name: Group
   property_count: 10
   slug: google-workspace-group
 - name: Groups
   property_count: 4
   slug: google-workspace-groups
+- name: IdpCredential
+  property_count: 4
+  slug: google-workspace-idp-credential
+- name: InboundOidcSsoProfile
+  property_count: 5
+  slug: google-workspace-inbound-oidc-sso-profile
+- name: InboundSamlSsoProfile
+  property_count: 5
+  slug: google-workspace-inbound-saml-sso-profile
+- name: InboundSsoAssignment
+  property_count: 9
+  slug: google-workspace-inbound-sso-assignment
+- name: IsInvitableUserResponse
+  property_count: 1
+  slug: google-workspace-is-invitable-user-response
+- name: ListAllowlistedDomainsResponse
+  property_count: 2
+  slug: google-workspace-list-allowlisted-domains-response
+- name: ListIdpCredentialsResponse
+  property_count: 2
+  slug: google-workspace-list-idp-credentials-response
+- name: ListInboundOidcSsoProfilesResponse
+  property_count: 2
+  slug: google-workspace-list-inbound-oidc-sso-profiles-response
+- name: ListInboundSamlSsoProfilesResponse
+  property_count: 2
+  slug: google-workspace-list-inbound-saml-sso-profiles-response
+- name: ListInboundSsoAssignmentsResponse
+  property_count: 2
+  slug: google-workspace-list-inbound-sso-assignments-response
+- name: ListPoliciesResponse
+  property_count: 2
+  slug: google-workspace-list-policies-response
+- name: ListSubscriptionsResponse
+  property_count: 2
+  slug: google-workspace-list-subscriptions-response
+- name: ListUserInvitationsResponse
+  property_count: 2
+  slug: google-workspace-list-user-invitations-response
+- name: Membership
+  property_count: 7
+  slug: google-workspace-membership
 - name: Message
   property_count: 4
   slug: google-workspace-message
+- name: ModifyMembershipRolesRequest
+  property_count: 3
+  slug: google-workspace-modify-membership-roles-request
+- name: Operation
+  property_count: 5
+  slug: google-workspace-operation
 - name: OrgUnit
   property_count: 9
   slug: google-workspace-orgunit
 - name: OrgUnits
   property_count: 3
   slug: google-workspace-orgunits
+- name: Policy
+  property_count: 5
+  slug: google-workspace-policy
+- name: ReactivateSubscriptionRequest
+  property_count: 0
+  slug: google-workspace-reactivate-subscription-request
+- name: SearchTransitiveGroupsResponse
+  property_count: 2
+  slug: google-workspace-search-transitive-groups-response
+- name: SendUserInvitationRequest
+  property_count: 0
+  slug: google-workspace-send-user-invitation-request
+- name: Subscription
+  property_count: 18
+  slug: google-workspace-subscription
+- name: UserInvitation
+  property_count: 4
+  slug: google-workspace-user-invitation
+- name: UserLicense
+  property_count: 8
+  slug: google-workspace-user-license
 - name: Google Workspace Admin SDK Directory API Models
   property_count: 0
   slug: google-workspace-user
@@ -706,13 +1060,13 @@ modified: '2026-05-19'
 name: Google Workspace
 nav: Providers
 network: true
-overview: 'Google Workspace publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Groups API, Users API, APIs Calendar API, and 30 more. Tagged areas include Calendar, Collaboration, Email, Productivity, and Storage.
+overview: 'Google Workspace publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Allowlisted Domains API, Customer License API, Customers API, and 36 more. Tagged areas include Calendar, Collaboration, Email, Productivity, and Storage.
 
 
   The Google Workspace catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Workspace''s developer surface includes CLI, documentation, authentication, developer console, support, pricing, engineering blog, and 58 more developer resources.'
+  Google Workspace''s developer surface includes CLI, documentation, authentication, developer console, support, pricing, engineering blog, and 63 more developer resources.'
 plans:
 - name: Google Workspace Plans Pricing
   plan_count: 4
@@ -720,7 +1074,7 @@ plans:
 - name: Google Workspace Price Estimates
   plan_count: 0
   slug: google-workspace-price-estimates
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Google Workspace Rate Limits
@@ -738,16 +1092,16 @@ rules:
     warn: 4
   slug: google-workspace-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Workspace API Rules
-  rule_count: 60
+  rule_count: 66
   severity_counts:
-    error: 55
+    error: 57
     hint: 0
     info: 1
-    warn: 4
+    warn: 8
   slug: google-workspace-rules
 - authorship: generated
   effective_rule_count: 59
@@ -768,31 +1122,54 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.6
+  composite: 73.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.83
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 78.4
+    artifact_dirs: 52
+    catalog_earned: 85.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 36.6
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 61.0
+    contract_quality: 79.3
     developer_ergonomics: 69.6
-    discoverability: 58.3
-    operational_transparency: 76.3
-  previous_composite: 61.9
+    discoverability: 73.3
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 63.2
+      total: 19
     mcp: first-party
     skills: derived
   regulatory:
@@ -801,9 +1178,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

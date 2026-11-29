@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Watttime Agentic Access
+  name: WattTime Agentic Access
   operation_count: 9
   slug: watttime-agentic-access
   summary_line: 9 operations · 1 acting
@@ -204,43 +208,43 @@ created: '2025-05-02'
 description: WattTime is a nonprofit organization that provides real-time, forecast, and historical data for electric grids around the world, enabling carbon-aware computing and clean energy procurement decisions. The WattTime API delivers marginal emissions data (CO2 MOER), health damage signals, average emissions rates, and renewable energy forecasts for 342 grid regions across 210 countries and territories. Developers and organizations use the API to schedule workloads during low-carbon windows, measure actual emissions reductions from clean energy procurement, and meet sustainability reporting requirements.
 examples:
 - key_count: 4
-  name: Watttime Data Meta Example
+  name: WattTime Data Meta Example
   slug: watttime-data-meta-example
 - key_count: 3
-  name: Watttime Data Point Example
+  name: WattTime Data Point Example
   slug: watttime-data-point-example
 - key_count: 2
-  name: Watttime Data Response Example
+  name: WattTime Data Response Example
   slug: watttime-data-response-example
 - key_count: 5
-  name: Watttime Forecast Meta Example
+  name: WattTime Forecast Meta Example
   slug: watttime-forecast-meta-example
 - key_count: 2
-  name: Watttime Forecast Response Example
+  name: WattTime Forecast Response Example
   slug: watttime-forecast-response-example
 - key_count: 2
-  name: Watttime Grid Maps Response Example
+  name: WattTime Grid Maps Response Example
   slug: watttime-grid-maps-response-example
 - key_count: 4
-  name: Watttime Historical Download Response Example
+  name: WattTime Historical Download Response Example
   slug: watttime-historical-download-response-example
 - key_count: 1
-  name: Watttime Login Response Example
+  name: WattTime Login Response Example
   slug: watttime-login-response-example
 - key_count: 2
-  name: Watttime My Access Response Example
+  name: WattTime My Access Response Example
   slug: watttime-my-access-response-example
 - key_count: 6
-  name: Watttime Region Access Example
+  name: WattTime Region Access Example
   slug: watttime-region-access-example
 - key_count: 3
-  name: Watttime Region Response Example
+  name: WattTime Region Response Example
   slug: watttime-region-response-example
 - key_count: 4
-  name: Watttime Register Request Example
+  name: WattTime Register Request Example
   slug: watttime-register-request-example
 - key_count: 2
-  name: Watttime Register Response Example
+  name: WattTime Register Response Example
   slug: watttime-register-response-example
 features:
 - description: CO2 MOER signal providing real-time marginal carbon intensity for local grid regions, updated every 5 minutes via the forecast endpoint.
@@ -260,7 +264,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Watttime Finops
+  name: WattTime Finops
   primary_unit: request
   service_category: API
   slug: watttime-finops
@@ -314,43 +318,43 @@ json_schemas:
   property_count: 2
   slug: watttime-register-response
 json_structures:
-- name: Watttime Data Meta Structure
+- name: WattTime Data Meta Structure
   property_count: 4
   slug: watttime-data-meta-structure
-- name: Watttime Data Point Structure
+- name: WattTime Data Point Structure
   property_count: 3
   slug: watttime-data-point-structure
-- name: Watttime Data Response Structure
+- name: WattTime Data Response Structure
   property_count: 2
   slug: watttime-data-response-structure
-- name: Watttime Forecast Meta Structure
+- name: WattTime Forecast Meta Structure
   property_count: 5
   slug: watttime-forecast-meta-structure
-- name: Watttime Forecast Response Structure
+- name: WattTime Forecast Response Structure
   property_count: 2
   slug: watttime-forecast-response-structure
-- name: Watttime Grid Maps Response Structure
+- name: WattTime Grid Maps Response Structure
   property_count: 2
   slug: watttime-grid-maps-response-structure
-- name: Watttime Historical Download Response Structure
+- name: WattTime Historical Download Response Structure
   property_count: 4
   slug: watttime-historical-download-response-structure
-- name: Watttime Login Response Structure
+- name: WattTime Login Response Structure
   property_count: 1
   slug: watttime-login-response-structure
-- name: Watttime My Access Response Structure
+- name: WattTime My Access Response Structure
   property_count: 2
   slug: watttime-my-access-response-structure
-- name: Watttime Region Access Structure
+- name: WattTime Region Access Structure
   property_count: 6
   slug: watttime-region-access-structure
-- name: Watttime Region Response Structure
+- name: WattTime Region Response Structure
   property_count: 3
   slug: watttime-region-response-structure
-- name: Watttime Register Request Structure
+- name: WattTime Register Request Structure
   property_count: 4
   slug: watttime-register-request-structure
-- name: Watttime Register Response Structure
+- name: WattTime Register Response Structure
   property_count: 2
   slug: watttime-register-response-structure
 jsonld:
@@ -371,13 +375,13 @@ overview: 'WattTime is listed with 6 APIs on the [APIs.io](https://apis.io/) net
 
   WattTime''s developer surface includes authentication, developer portal, documentation, release notes, support, engineering blog, and 13 more developer resources.'
 plans:
-- name: Watttime Plans Pricing
+- name: WattTime Plans Pricing
   plan_count: 3
   slug: watttime-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Watttime Rate Limits
+  name: WattTime Rate Limits
   slug: watttime-rate-limits
 rules:
 - authorship: generated
@@ -405,9 +409,26 @@ rules:
   slug: watttime-spectral-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
@@ -415,13 +436,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 31.4
+    contract_quality: 35.7
     developer_ergonomics: 46.4
     discoverability: 62.5
-    operational_transparency: 42.1
-  previous_composite: 33.1
+    operational_transparency: 40.5
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -434,9 +455,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -444,11 +465,11 @@ score:
 screenshot: https://apis.io/screenshots/watttime/watttime-2026-06-20T201256.png
 security:
 - kind: authentication
-  name: Watttime Authentication
+  name: WattTime Authentication
   slug: watttime-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Watttime Domain Security
+  name: WattTime Domain Security
   slug: watttime-domain-security
   summary_line: TLSv1.3
 slug: watttime

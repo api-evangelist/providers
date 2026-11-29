@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,6 +102,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cognito-therapeutics-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cognito-therapeutics/privacy/cognito-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognito-therapeutics-privacy-policy.yml
 created: '2026-08-02'
 description: 'Cognito Therapeutics is a clinical-stage neurotechnology company in Cambridge, Massachusetts, founded in 2016 out of MIT research by Ed Boyden and Li-Huei Tsai into the link between gamma-frequency neural oscillations and Alzheimer''s disease progression. Its lead investigational product, Spectris, is a non-invasive at-home neuromodulation device that delivers synchronized 40Hz light and sound stimulation through a headset and glasses for one hour daily, evoking gamma activity to slow cognitive and functional decline in mild-to-moderate Alzheimer''s disease. Spectris AD received FDA Breakthrough Device Designation in 2021, and the company closed an oversubscribed $105M Series C in March 2026 led by Morningside Ventures. Cognito Therapeutics is a medical device and therapeutics company: it publishes a corporate and clinical-information website and no public developer program, API, SDK, or machine-readable contract of any kind.'
 image: https://cdn.prod.website-files.com/656e26ef10850ea6428fe577/65aa38ce4ab404d2ce4a2358_Opengraph-Cognito_(2).png
@@ -107,12 +116,23 @@ name: Cognito Therapeutics
 nav: Providers
 network: true
 overview: Cognito Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Devices, Neurotechnology, and Neuroscience.
-random_paper: 9
+random_paper: 17
 score:
   band: minimal
-  composite: 7.4
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 8.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.54
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,21 +140,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 56.3
-    operational_transparency: 2.6
-  previous_composite: 7.4
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

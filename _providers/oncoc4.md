@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -104,6 +108,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/oncoc4_stock/
+- group: other
+  href: https://artifacts.apis.io/oncoc4/privacy/oncoc4-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oncoc4-privacy-policy.yml
 coverage:
   checked: '2026-08-04'
   detail: OncoC4 is a late clinical-stage biopharmaceutical company whose product is a drug, not software — the entire oncoc4.com site is an Umbraco-hosted corporate brochure (about, pipeline, clinical trials, publications, careers) with no developer section, and the only machine-readable documents it serves are Umbraco's default OIDC/OAuth member-login discovery files.
@@ -131,18 +140,29 @@ network: true
 overview: 'OncoC4 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Biopharmaceutical, Life Sciences, and Oncology.
 
 
-  OncoC4''s developer surface includes authentication, product news, and 12 more developer resources.'
-random_paper: 6
+  OncoC4''s developer surface includes authentication, product news, and 13 more developer resources.'
+random_paper: 10
 scopes:
-- name: Oncoc4 Scopes
+- name: OncoC4 Scopes
   scope_count: 2
   slug: oncoc4-scopes
   summary_line: 2 scopes
 score:
   band: emerging
-  composite: 12.6
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 12.1
+      score: 25.0
+      weight: 0.15
+    base: 10.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.42
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -150,11 +170,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -163,7 +183,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.6
+  previous_composite: 12.4
   provenance:
     conformance: derived
   regulatory:
@@ -171,9 +191,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,11 +202,11 @@ score:
 screenshot: https://apis.io/screenshots/oncoc4/oncoc4-2026-08-07T190225.png
 security:
 - kind: authentication
-  name: Oncoc4 Authentication
+  name: OncoC4 Authentication
   slug: oncoc4-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Oncoc4 Domain Security
+  name: OncoC4 Domain Security
   slug: oncoc4-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: oncoc4

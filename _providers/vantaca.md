@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 18.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -129,6 +133,11 @@ common:
   title: ''
   type: FinOps
   url: finops/vantaca-finops.yml
+- group: other
+  href: https://artifacts.apis.io/vantaca/compliance/vantaca-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vantaca-compliance.yml
 created: '2026-07-04'
 description: Vantaca is a cloud-based community association and HOA management software platform for management companies, boards, and homeowners - covering accounting and accounts payable, homeowner accounts and ledgers, action-item workflow automation (violations, architectural/ARC requests, work orders, collections), communications, and vendor/service-provider management. Vantaca exposes a documented public REST API - "Vantaca's Standard APIs" (v3.8.0), a JSON web service at api.vantaca.net. The OpenAPI is published on SwaggerHub, but access is not self-serve - each Vantaca customer grants a vendor scoped credentials (company, login, pwd) to their own dataset over Basic authentication, with the vendor's IP address(es) whitelisted. Vendors request credentials via vendorsupport@vantaca.com.
 finops:
@@ -145,18 +154,18 @@ modified: '2026-10-06'
 name: Vantaca
 nav: Providers
 network: true
-overview: 'Vantaca publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: /AP/ API, /read/ API, and /write/ API. Tagged areas include HOA, Community Association Management, CAM, Property Management, and Real Estate.
+overview: 'Vantaca publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: /AP/ API, /read/ API, and /write/ API. Tagged areas include HOA, Community Association Management, CAM, Property Management, and Real Estate.
 
 
   The Vantaca catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vantaca''s developer surface includes engineering blog, documentation, and 10 more developer resources.'
+  Vantaca''s developer surface includes engineering blog, documentation, and 11 more developer resources.'
 plans:
 - name: Vantaca Plans Pricing
   plan_count: 2
   slug: vantaca-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Vantaca Rate Limits
@@ -176,9 +185,26 @@ rules:
   slug: vantaca-rules
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.16
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -186,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 41.4
+    contract_quality: 45.6
     developer_ergonomics: 10.7
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 23.0
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 24.2
   provenance:
     agentic_access: derived
     contracts:
@@ -205,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

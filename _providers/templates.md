@@ -4,6 +4,6 @@ layout: provider
 name: templates
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 13
 slug: templates
 ---

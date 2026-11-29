@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API delivering airspace data and services for UAS applications — B4UFLY airspace briefings, LAANC SDSP operations and authorizations, ASL and ephemeral operations, surface/risk/routing, elevation
@@ -172,6 +176,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/airspace-link/terms/airspace-link-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airspace-link-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airspace-link/privacy/airspace-link-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airspace-link-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airspace-link/eligibility/airspace-link-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airspace-link-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airspace-link/ai-preferences/airspace-link-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airspace-link-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airspace-link/data-license/airspace-link-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airspace-link-data-license.yml
 created: '2026-07-17'
 description: Airspace Link provides digital infrastructure for safer skies, operating the AirHub platform for drone and unmanned aircraft system (UAS) operations. Its AirHub API is a REST service that delivers airspace awareness, FAA data, LAANC authorizations, B4UFLY briefings, operational hazard and risk assessment, routing, elevation, position telemetry, and vector tiles to power UAS applications. Airspace Link also offers a Drone Operations Management System (DOMS), FAA-approved Unmanned Traffic Management (UTM) services, and airspace security capabilities for state and local governments, federal and defense agencies, and commercial drone programs. The API authenticates with OAuth 2.0 client-credentials plus an API key and runs in separate sandbox and live environments.
 image: https://airspacelink.com/favicon.ico
@@ -183,8 +212,8 @@ network: true
 overview: 'Airspace Link is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Drones, UAS, Airspace, and Aviation.
 
 
-  Airspace Link''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 19
+  Airspace Link''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+random_paper: 15
 scopes:
 - name: Airspace Link Scopes
   scope_count: 15
@@ -192,9 +221,20 @@ scopes:
   summary_line: 15 scopes
 score:
   band: thin
-  composite: 33.3
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 32.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -202,13 +242,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 33.3
+    operational_transparency: 16.7
+  previous_composite: 35.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -218,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

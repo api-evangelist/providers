@@ -12,42 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: paginated
-    protected_resource_metadata: verified
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 6.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Cyberark Agentic Access
+  name: CyberArk Agentic Access
   operation_count: 13
   slug: cyberark-agentic-access
   summary_line: 13 operations · 5 acting
-api_count: 2
+api_count: 1
 apis:
 - description: The Privileged Access Manager Self-Hosted REST API exposes the Vault for managing accounts, safes, platforms, users, sessions, and applications. Authentication uses the Logon endpoint at /PasswordVaul
   name: CyberArk PAM Self-Hosted REST API
@@ -58,39 +61,25 @@ apis:
 - description: The CyberArk Identity REST API enables programmatic management of users, roles, applications, MFA policies, SSO, and SCIM-based provisioning across the workforce identity tenant. Tenants are addressed
   name: CyberArk Identity REST API
   slug: identity
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Authenticate hosts and users, exchange credentials for access tokens.
+- description: Authenticate hosts and users, exchange credentials for access tokens.
   name: CyberArk Authentication API
   slug: cyberark-authentication-api
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Health and information endpoints.
+- description: Health and information endpoints.
   name: CyberArk Health API
   slug: cyberark-health-api
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Load, update, and replace Conjur policy YAML.
+- description: Load, update, and replace Conjur policy YAML.
   name: CyberArk Policies API
   slug: cyberark-policies-api
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Inspect resources (hosts, users, groups, layers, variables) and check permissions.
+- description: Inspect resources (hosts, users, groups, layers, variables) and check permissions.
   name: CyberArk Resources API
   slug: cyberark-resources-api
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Manage role membership and inspect role information.
+- description: Manage role membership and inspect role information.
   name: CyberArk Roles API
   slug: cyberark-roles-api
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Store and retrieve secret values bound to variable resources.
+- description: Store and retrieve secret values bound to variable resources.
   name: CyberArk Secrets API
   slug: cyberark-secrets-api
-- baseURL: https://conjur.example.com
-  baseurl_source: declared
-  description: Retrieve public keys associated with users and hosts.
+- description: Retrieve public keys associated with users and hosts.
   name: CyberArk Public Keys API
   slug: cyberark-public-keys-api
 artifact_total: 34
@@ -337,7 +326,7 @@ description: CyberArk is the global leader in identity security, providing a uni
 finops:
 - has_sources: true
   method: generated
-  name: Cyberark Finops
+  name: CyberArk Finops
   primary_unit: seat-year
   service_category: Identity Security
   slug: cyberark-finops
@@ -366,7 +355,7 @@ modified: '2026-05-19'
 name: CyberArk
 nav: Providers
 network: true
-overview: 'CyberArk publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Health API, Policies API, and 7 more. Tagged areas include Authentication, Cloud Security, Conjur, Credential Vault, and DevOps Secrets.
+overview: 'CyberArk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs. Tagged areas include Authentication, Cloud Security, Conjur, Credential Vault, and DevOps Secrets.
 
 
   The CyberArk catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -374,13 +363,13 @@ overview: 'CyberArk publishes 10 API contracts indexed on the [APIs.io](https://
 
   CyberArk''s developer surface includes documentation, support, signup flow, engineering blog, authentication, and 42 more developer resources.'
 plans:
-- name: Cyberark Plans Pricing
+- name: CyberArk Plans Pricing
   plan_count: 4
   slug: cyberark-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Cyberark Rate Limits
+  name: CyberArk Rate Limits
   slug: cyberark-rate-limits
 rules:
 - authorship: unmarked
@@ -420,7 +409,18 @@ rules:
   slug: cyberark-rules
 score:
   band: thin
-  composite: 39.0
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.19
   coverage:
     artifact_dirs: 29
     catalog_earned: 63.4
@@ -428,15 +428,21 @@ score:
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 57.5
-    developer_ergonomics: 23.2
-    discoverability: 65.2
-    operational_transparency: 34.2
-  previous_composite: 41.3
+    contract_quality: 28.4
+    developer_ergonomics: 30.4
+    discoverability: 66.1
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,7 +450,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 15
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -452,25 +458,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/cyberark/cyberark-2026-06-20T175406.png
 security:
 - kind: authentication
-  name: Cyberark Authentication
+  name: CyberArk Authentication
   slug: cyberark-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cyberark Domain Security
+  name: CyberArk Domain Security
   slug: cyberark-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Cyberark Trust Center
+  name: CyberArk Trust Center
   slug: cyberark-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 1

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The OpenUSD C++ API is the primary interface for working with Universal Scene Description data. Provides access to USD core (scene composition and asset management), UsdImaging and Hydra (rendering in
@@ -128,10 +132,10 @@ created: '2026-03-16'
 description: The Alliance for OpenUSD (AOUSD) is a Linux Foundation project dedicated to promoting interoperability of 3D content through Universal Scene Description (OpenUSD). Founded by Pixar, Adobe, Apple, Autodesk, and NVIDIA, AOUSD standardizes 3D content ecosystems for film, gaming, architecture, industrial design, and the metaverse. OpenUSD provides a high-performance extensible software platform for collaboratively constructing animated 3D scenes with schemas for geometry, shading, lighting, physics, and volume rendering.
 examples:
 - key_count: 12
-  name: Aousd Usd Layer Example
+  name: Alliance for OpenUSD Usd Layer Example
   slug: aousd-usd-layer-example
 - key_count: 10
-  name: Aousd Usd Prim Example
+  name: Alliance for OpenUSD Usd Prim Example
   slug: aousd-usd-prim-example
 features:
 - description: USD's composition arcs (references, payloads, variants, instancing, and specializes) enable non-destructive scene assembly from multiple asset layers with override workflows.
@@ -147,7 +151,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Aousd Finops
+  name: Alliance for OpenUSD Finops
   primary_unit: request
   service_category: API
   slug: aousd-finops
@@ -172,10 +176,10 @@ json_schemas:
   property_count: 10
   slug: aousd-usd-prim
 json_structures:
-- name: Aousd Usd Layer Structure
+- name: Alliance for OpenUSD Usd Layer Structure
   property_count: 12
   slug: aousd-usd-layer-structure
-- name: Aousd Usd Prim Structure
+- name: Alliance for OpenUSD Usd Prim Structure
   property_count: 10
   slug: aousd-usd-prim-structure
 jsonld:
@@ -196,13 +200,13 @@ overview: 'Alliance for OpenUSD is listed with 2 APIs on the [APIs.io](https://a
 
   Alliance for OpenUSD''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, and 14 more developer resources.'
 plans:
-- name: Aousd Plans Pricing
+- name: Alliance for OpenUSD Plans Pricing
   plan_count: 3
   slug: aousd-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Aousd Rate Limits
+  name: Alliance for OpenUSD Rate Limits
   slug: aousd-rate-limits
 rules:
 - authorship: generated
@@ -218,7 +222,18 @@ rules:
   slug: aousd-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 29.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.6
   coverage:
     artifact_dirs: 14
     catalog_earned: 61.8
@@ -228,21 +243,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 47.6
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 28.3
+    operational_transparency: 35.7
+  previous_composite: 28.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,7 +267,7 @@ score:
 screenshot: https://apis.io/screenshots/aousd/aousd-2026-06-20T172036.png
 security:
 - kind: domain-security
-  name: Aousd Domain Security
+  name: Alliance for OpenUSD Domain Security
   slug: aousd-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: aousd

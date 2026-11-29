@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -292,6 +296,36 @@ common:
   title: ''
   type: Website
   url: https://www.exec.com
+- group: commercial
+  href: https://artifacts.apis.io/exec/terms/exec-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exec-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exec/privacy/exec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exec-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exec/compliance/exec-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exec-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/exec/eligibility/exec-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exec-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/exec/ai-preferences/exec-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/exec-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/exec/data-license/exec-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exec-data-license.yml
 created: '2026-07-17'
 description: 'Exec is an AI-powered roleplay and sales-training platform (exec.com) for practicing high-stakes conversations. Teams run voice-based AI roleplays, automatically score real calls, build structured programs and certifications, coach one-on-one, and manage training content in a Knowledge Hub. The Exec REST API gives programmatic access to a workspace: members and groups, scenarios and collections, roleplay sessions and analytics, skills and proficiency, Scenario Studio job creation, and Knowledge Hub pages and sources. Backed by a16z.'
 finops:
@@ -308,13 +342,13 @@ modified: '2026-08-14'
 name: Exec
 nav: Providers
 network: true
-overview: 'Exec publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Knowledge Hub - Folders API, Knowledge Hub - Pages API, and 6 more. Tagged areas include Company, Artificial Intelligence, Sales Enablement, Training, and Roleplay.
+overview: 'Exec publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Collections API, Knowledge Hub - Folders API, Knowledge Hub - Pages API, and 6 more. Tagged areas include Company, Artificial Intelligence, Sales Enablement, Training, and Roleplay.
 
 
   The Exec catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Exec''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Exec''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Exec Plans Pricing
   plan_count: 4
@@ -322,7 +356,7 @@ plans:
 - name: Exec Price Estimates
   plan_count: 0
   slug: exec-price-estimates
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Exec Rate Limits
@@ -342,23 +376,40 @@ rules:
   slug: exec-rules
 score:
   band: exemplar
-  composite: 70.1
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.51
+      facet: regulatory
+      mean: 18.4
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 65.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.59
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 66.9
+    contract_quality: 67.0
     developer_ergonomics: 65.5
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 68.7
+    operational_transparency: 47.6
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -374,9 +425,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

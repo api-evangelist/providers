@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 asyncapis:
@@ -181,13 +185,23 @@ common:
   title: ''
   type: DomainSecurity
   url: security/c-side-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/c-side/privacy/c-side-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/c-side-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/c-side/compliance/c-side-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/c-side-compliance.yml
 created: '2026-07-17'
 description: c/side (cside) is a client-side security platform that detects script attacks, AI agents, account takeover, and fraud at the browser layer. It provides active runtime detection that watches what third-party scripts, users, and agents actually do as they execute in the live browser session, in real time, rather than relying on static scans or block-lists, and it automates PCI DSS 4.0.1 requirements 6.4.3 and 11.6.1 (validated by a VikingCloud QSA). cside deploys as a single JavaScript snippet with no proxy and no DNS changes, and was the first client-side security product with integrated AI analysis. The platform protects websites from malicious third-party scripts, e-skimming, Magecart, and supply chain attacks, and adds device fingerprinting (102+ signals), VPN/bot/AI-agent detection, chargeback evidence, and privacy monitoring for GDPR, CCPA, and HIPAA. Founded in 2024 and backed by Uncork Capital, cside integrates via a CLI, Next.js and Vite plugins, a manual script tag,
   and Salesforce Lightning, and sends security alerts through webhook, S3, and Jira/Linear notification endpoints. cside publishes an llms.txt, a public read-only MCP server, and a Trust Center covering SOC 2 Type II, PCI SAQ-D, and ISO 27001.
 finops:
 - has_sources: true
   method: derived
-  name: C Side Finops
+  name: c/side Finops
   primary_unit: api calls
   service_category: ''
   slug: c-side-finops
@@ -208,20 +222,31 @@ overview: 'c/side is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The c/side catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  c/side''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, CLI, changelog, and 23 more developer resources.'
+  c/side''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, CLI, changelog, and 25 more developer resources.'
 plans:
-- name: C Side Plans Pricing
+- name: c/side Plans Pricing
   plan_count: 6
   slug: c-side-plans-pricing
-- name: C Side Price Estimates
+- name: c/side Price Estimates
   plan_count: 0
   slug: c-side-price-estimates
-random_paper: 13
+random_paper: 19
 score:
   band: developing
-  composite: 50.9
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.55
+      facet: regulatory
+      mean: 19.5
+      score: 23.2
+      weight: 0.15
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.96
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -229,13 +254,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 58.3
-    operational_transparency: 52.6
-  previous_composite: 50.9
+    operational_transparency: 54.8
+  previous_composite: 50.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,8 +278,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,15 +288,15 @@ score:
 screenshot: https://apis.io/screenshots/c-side/c-side-2026-07-25T204147.png
 security:
 - kind: domain-security
-  name: C Side Domain Security
+  name: c/side Domain Security
   slug: c-side-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: C Side Vulnerability Disclosure
+  name: c/side Vulnerability Disclosure
   slug: c-side-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: C Side Trust Center
+  name: c/side Trust Center
   slug: c-side-trust-center
   summary_line: SOC 2 Type II, PCI DSS (SAQ-D AOC), ISO 27001 (in progress), GDPR
 slug: c-side

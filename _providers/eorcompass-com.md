@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Eorcompass Com Agentic Access
+  name: eorcompass-com Agentic Access
   operation_count: 12
   slug: eorcompass-com-agentic-access
   summary_line: 12 operations · 10 acting
@@ -62,6 +34,7 @@ apis:
   slug: eorcompass-com-enquiry-api
 - baseURL: https://eorcompass.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from eorcompass-com — 1 operation(s) for mcp.
   name: eorcompass-com MCP API
   slug: eorcompass-com-mcp-api
@@ -179,6 +152,21 @@ common:
   title: ''
   type: Pricing
   url: https://eorcompass.com/datasets/eor-pricing-index/
+- group: commercial
+  href: https://artifacts.apis.io/eorcompass-com/terms/eorcompass-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eorcompass-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eorcompass-com/privacy/eorcompass-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eorcompass-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/eorcompass-com/data-license/eorcompass-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eorcompass-com-data-license.yml
 created: '2026-10-30'
 description: EOR Compass aggregates and compares employer of record (EOR) pricing data from multiple vendors, providing verified, dated price quotes across eight countries. The site offers guides on EOR models, payroll services, and international contractor payments, aiming to help businesses make informed hiring decisions.
 image: https://eorcompass.com/og.png
@@ -187,18 +175,18 @@ mcp_servers:
 - description: Remote MCP server at eorcompass.com.
   name: eorcompass-com MCP Server
   slug: eorcompass-com-mcp-yml
-modified: '2026-10-30'
+modified: '2026-11-09'
 name: eorcompass-com
 nav: Providers
 network: true
-overview: 'eorcompass-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dataset API, Enquiry API, MCP API, and 1 more. Tagged areas include Company, Employer of Record, Payroll, PricingComparison, and Human Resources.
+overview: 'eorcompass-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Dataset API, Enquiry API, MCP API, and 1 more. Tagged areas include Company, Employer of Record, Payroll, Pricing Comparison, and Human Resources.
 
 
   The eorcompass-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  eorcompass-com''s developer surface includes signup flow, authentication, getting-started guide, support, pricing, and 19 more developer resources.'
-random_paper: 8
+  eorcompass-com''s developer surface includes signup flow, authentication, getting-started guide, support, pricing, and 22 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -212,65 +200,18 @@ rules:
     info: 4
     warn: 1
   slug: eorcompass-com-rules
-score:
-  band: thin
-  composite: 32.4
-  coverage:
-    artifact_dirs: 16
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
-  facets:
-    access_clarity: 22.4
-    contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 22.0
-    discoverability: 75.0
-    operational_transparency: 5.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 39.8
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Employment & Payroll
-    regime_id: employment_payroll
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: true
-    score: 0.0
 screenshot: https://apis.io/screenshots/eorcompass-com/eorcompass-com-2026-11-03T131555.png
 security:
 - kind: authentication
-  name: Eorcompass Com Authentication
+  name: eorcompass-com Authentication
   slug: eorcompass-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Eorcompass Com Domain Security
+  name: eorcompass-com Domain Security
   slug: eorcompass-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Eorcompass Com Vulnerability Disclosure
+  name: eorcompass-com Vulnerability Disclosure
   slug: eorcompass-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -284,7 +225,7 @@ tags:
 - Company
 - Employer of Record
 - Payroll
-- PricingComparison
+- Pricing Comparison
 - Human Resources
 website: https://eorcompass.com/
 ---

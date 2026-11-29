@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,18 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 2
+- acting_count: 9
+  human_in_the_loop: 0
   name: Method Security Agentic Access
-  operation_count: 18
+  operation_count: 23
   slug: method-security-agentic-access
-  summary_line: 18 operations · 7 acting · 2 human-in-the-loop
-api_count: 2
+  summary_line: 23 operations · 9 acting
+api_count: 1
 apis:
 - baseURL: https://your-instance.method.delivery/method-api-gateway/api
   baseurl_source: declared
@@ -299,6 +303,26 @@ common:
   title: ''
   type: Compliance
   url: security/method-security-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/method-security/terms/method-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/method-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/method-security/privacy/method-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/method-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/method-security/eligibility/method-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/method-security-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/method-security/data-license/method-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/method-security-data-license.yml
 created: '2026-07-17'
 description: 'Method Security is a cybersecurity company delivering cyber resilience to the U.S. Government and critical enterprises through an AI-native, full-spectrum security platform. The Method Platform blends offensive and defensive operations across cloud, on-premise, and internet-denied environments, and ships two flagship products: Bastion (digital-twin driven exposure and attack-surface management that maps, validates, and controls resources and attack paths) and Reaper/Operations (software-defined offensive operations and red-team execution). The platform is built around an Ontology object model, AI Agents governed by granular Policies, Jackal C2 agents, Overwatch terminal session recording, and an Explorer/Automator workspace. Method exposes a public REST API (OpenAPI 3.1) through the method-api-gateway, a published Python SDK (methodsdk), a docs MCP server, and OAuth 2.0 client-credentials authentication backed by Keycloak. Backed by OpenAI, Palantir, Andreessen Horowitz, General
   Catalyst, and Blackstone.'
@@ -312,13 +336,13 @@ modified: '2026-07-20'
 name: Method Security
 nav: Providers
 network: true
-overview: 'Method Security publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Auth API, Blueprints API, and 9 more. Tagged areas include Company, Security, Cybersecurity, Offensive Security, and Exposure Management.
+overview: 'Method Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Audit API, Auth API, Blueprints API, and 9 more. Tagged areas include Company, Security, Cybersecurity, Offensive Security, and Exposure Management.
 
 
   The Method Security catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Method Security''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, CLI, changelog, and 26 more developer resources.'
+  Method Security''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, CLI, changelog, and 30 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -335,23 +359,46 @@ rules:
   slug: method-security-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 13.3
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.52
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 49.6
+    contract_quality: 52.3
     developer_ergonomics: 68.5
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 51.5
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -368,8 +415,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-11-06'
+  score: 48.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The Funnel Control Plane API provides configuration-management operations for a Funnel subscription — workspaces, data sources, custom dimensions and metrics, and data exports to BigQuery, Snowflake, '
@@ -215,6 +219,31 @@ common:
   title: ''
   type: Login
   url: https://app.funnel.io/
+- group: commercial
+  href: https://artifacts.apis.io/funnel/terms/funnel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/funnel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/funnel/privacy/funnel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/funnel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/funnel/compliance/funnel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/funnel-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/funnel/eligibility/funnel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/funnel-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/funnel/data-license/funnel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/funnel-data-license.yml
 created: '2026-07-17'
 description: Funnel (funnel.io) is a marketing intelligence and marketing data hub that helps agencies and brands become more data-driven. It connects to hundreds of advertising, analytics, CRM, and social data platforms, then automatically collects, normalizes, and transforms that marketing data into a single, business-ready model. Funnel exports the harmonized data to cloud data warehouses (BigQuery, Snowflake), Google Cloud Storage, BI and visualization tools, and back to ad platforms, and layers on advanced marketing measurement (Marketing Mix Modeling and Multi-Touch Attribution) plus dashboards and reporting. Programmatic configuration is exposed through the Funnel Control Plane API, consumed via an official Terraform provider and an OAuth 2.0 client-credentials (Auth0) system-user flow, with regional US and EU data residency. Funnel also ships a first-party hosted MCP server (Funnel MCP) that exposes six read-only tools over OAuth to Claude, ChatGPT, Cursor and other MCP clients,
   plus a documented inbound file-import webhook API. Funnel publishes no OpenAPI or AsyncAPI for any of the three surfaces.
@@ -242,7 +271,7 @@ overview: 'Funnel is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Funnel catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Funnel''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 28 more developer resources.'
+  Funnel''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Funnel Plans Pricing
   plan_count: 6
@@ -250,7 +279,7 @@ plans:
 - name: Funnel Price Estimates
   plan_count: 0
   slug: funnel-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Funnel Rate Limits
@@ -262,9 +291,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.2
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 55.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.69
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -272,18 +312,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 49.4
     discoverability: 80.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - sweden
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.2
+  previous_composite: 58.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -293,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

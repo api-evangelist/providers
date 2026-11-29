@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -56,17 +60,33 @@ apis:
   baseurl_source: declared
   description: Operations for creating, reading, and updating forms
   name: Google Forms API
+  phrasing_intents:
+  - id: forms.forms.get
+    intent: Get a form
+    question: How do I read the questions and settings of a Google Form?
+  - id: forms.forms.create
+    intent: Create a form
+    question: How do I create a new Google Form with a title?
+  - id: forms.forms.setPublishSettings
+    intent: Publish or unpublish a form
+    question: How do I make a form accept responses again?
+  - id: forms.forms.batchUpdate
+    intent: Update a form with a batch of changes
+    question: How do I add several questions to a form in one request?
+  - id: forms.forms.responses.get
+    intent: Get one form response
+    question: How do I read a single response to a form?
+  - id: forms.forms.responses.list
+    intent: List a form's responses
+    question: How do I list all the answers people have submitted to a form?
+  - id: forms.forms.watches.list
+    intent: List watches on a form
+    question: Which watches exist on my form?
+  - id: forms.forms.watches.create
+    intent: Watch a form for new responses
+    question: How do I get notified when someone submits a form?
+  phrasing_ops: 10
   slug: google-forms-forms-api
-- baseURL: https://forms.googleapis.com/v1
-  baseurl_source: declared
-  description: Operations for reading form responses
-  name: Google Forms Responses API
-  slug: google-forms-responses-api
-- baseURL: https://forms.googleapis.com/v1
-  baseurl_source: declared
-  description: Operations for managing form change notifications
-  name: Google Forms Watches API
-  slug: google-forms-watches-api
 arazzos:
 - description: Create a form, switch it into quiz mode with a graded question, publish it, and read scored submissions.
   name: Google Forms Build and Grade a Quiz
@@ -92,7 +112,7 @@ arazzos:
 - description: List the watches registered on a form and delete one to stop its notification delivery.
   name: Google Forms Unsubscribe Form Watches
   slug: google-forms-unsubscribe-form-watches-workflow
-artifact_total: 62
+artifact_total: 60
 collections:
 - collection_type: postman
   name: Google Forms API
@@ -114,9 +134,22 @@ collections:
   slug: open-google-forms-watches-api
 common:
 - group: operate
+  href: https://artifacts.apis.io/google-forms/lifecycle/google-forms-lifecycle.yml
   title: ''
   type: Deprecation
-  url: https://cloud.google.com/apis/design/deprecation
+  url: lifecycle/google-forms-lifecycle.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://workspace.google.com/pricing.html?source=gafb-docs-body-en&hl=en&ga_region=noram&ga_country=us&ga_lang=en
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://cloud.google.com/press/
+- group: company
+  title: ''
+  type: Blog
+  url: https://workspace.google.com/blog/
 - group: operate
   href: https://artifacts.apis.io/google-forms/rate-limits/google-forms-rate-limits.yml
   title: ''
@@ -368,6 +401,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/google-forms-unsubscribe-form-watches-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-forms/terms/google-forms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-forms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-forms/eligibility/google-forms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-forms-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-forms/ai-preferences/google-forms-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-forms-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-forms/data-license/google-forms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-forms-data-license.yml
 created: '2024-01-15'
 description: The Google Forms API is a RESTful interface that lets you create and modify Google Forms programmatically, read form responses, set up watches for notifications on form changes and new responses, and integrate forms with external applications.
 examples:
@@ -458,18 +511,18 @@ modified: '2026-09-16'
 name: Google Forms
 nav: Providers
 network: true
-overview: 'Google Forms publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Responses API, Watches API, and 1 more. Tagged areas include Data Collection, Forms, Google, Google Workspace, and Questionnaire.
+overview: 'Google Forms is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Collection, Forms, Google, Google Workspace, and Questionnaire.
 
 
   The Google Forms catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Forms'' developer surface includes documentation, changelog, authentication, developer console, getting-started guide, support, and 48 more developer resources.'
+  Google Forms'' developer surface includes pricing, engineering blog, documentation, changelog, authentication, developer console, getting-started guide, and 54 more developer resources.'
 plans:
 - name: Google Forms Plans Pricing
   plan_count: 3
   slug: google-forms-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Google Forms Rate Limits
@@ -487,16 +540,16 @@ rules:
     warn: 3
   slug: google-forms-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 113
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Google Forms API Rules
-  rule_count: 72
+  rule_count: 63
   severity_counts:
-    error: 67
+    error: 61
     hint: 0
     info: 1
-    warn: 4
+    warn: 1
   slug: google-forms-rules
 - authorship: generated
   effective_rule_count: 73
@@ -517,29 +570,46 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.8
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.45
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 31.3
-    developer_ergonomics: 58.9
-    discoverability: 80.4
-    operational_transparency: 60.5
-  previous_composite: 45.9
+    contract_quality: 35.0
+    developer_ergonomics: 61.3
+    discoverability: 75.0
+    operational_transparency: 57.1
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 4
+      derived: 3
       marker_coverage: 100.0
       total: 4
     mcp: derived
@@ -550,8 +620,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

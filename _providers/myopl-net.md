@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Myopl Net Agentic Access
+  name: myopl-net Agentic Access
   operation_count: 3
   slug: myopl-net-agentic-access
   summary_line: 3 operations · 2 acting
@@ -51,10 +55,11 @@ api_count: 1
 apis:
 - baseURL: https://api.myopl.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Mcp API from myopl-net — 3 operation(s) for mcp.
   name: myopl-net MCP API
   slug: myopl-net-mcp-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/myopl-net/agentic-access/myopl-net-agentic-access.yml
@@ -188,8 +193,36 @@ common:
   title: ''
   type: Documentation
   url: https://myopl.net/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/myopl-net/terms/myopl-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/myopl-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/myopl-net/privacy/myopl-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/myopl-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/myopl-net/eligibility/myopl-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/myopl-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/myopl-net/ai-preferences/myopl-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/myopl-net-ai-preferences.yml
 created: '2026-10-30'
 description: MYOPL is a platform that helps recreational pickleball players find local games, track match statistics, and build personal ratings. It offers tools for organizing rotating doubles matches, connecting community members, and enhancing the open‑play experience with real‑time scoring and social features. The service targets casual athletes seeking convenient ways to join games, improve skills, and engage with a vibrant pickleball community across multiple regions.
+finops:
+- has_sources: true
+  method: derived
+  name: myopl-net Finops
+  primary_unit: seat
+  service_category: ''
+  slug: myopl-net-finops
+  template: false
 image: https://myopl.net/assets/MYOPL_App_Icon_512.png?v=20260824-1
 json_schemas:
 - name: McpRequest
@@ -218,12 +251,12 @@ overview: 'myopl-net publishes 1 API contract indexed on the [APIs.io](https://a
   The myopl-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  myopl-net''s developer surface includes authentication, signup flow, getting-started guide, API reference, documentation, and 23 more developer resources.'
+  myopl-net''s developer surface includes authentication, signup flow, getting-started guide, API reference, documentation, and 27 more developer resources.'
 plans:
-- name: Myopl Net Plans Pricing
+- name: myopl-net Plans Pricing
   plan_count: 3
   slug: myopl-net-plans-pricing
-random_paper: 21
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -238,35 +271,52 @@ rules:
     warn: 7
   slug: myopl-net-rules
 scopes:
-- name: Myopl Net Scopes
+- name: myopl-net Scopes
   scope_count: 4
   slug: myopl-net-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 45.6
+  band: strong
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.92
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 1.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 69.3
-    developer_ergonomics: 26.2
-    discoverability: 75.0
-    operational_transparency: 5.3
+    contract_quality: 75.7
+    developer_ergonomics: 40.5
+    discoverability: 85.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.1
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,25 +331,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/myopl-net/myopl-net-2026-11-03T135938.png
 security:
 - kind: authentication
-  name: Myopl Net Authentication
+  name: myopl-net Authentication
   slug: myopl-net-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Myopl Net Domain Security
+  name: myopl-net Domain Security
   slug: myopl-net-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Myopl Net Vulnerability Disclosure
+  name: myopl-net Vulnerability Disclosure
   slug: myopl-net-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: myopl-net

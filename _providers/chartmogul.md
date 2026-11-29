@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Chartmogul Agentic Access
+  name: ChartMogul Agentic Access
   operation_count: 28
   slug: chartmogul-agentic-access
   summary_line: 28 operations · 9 acting
@@ -58,31 +62,127 @@ apis:
   baseurl_source: declared
   description: The Account API from ChartMogul — 1 operation(s) for account.
   name: ChartMogul Account API
+  phrasing_intents:
+  - id: retrieveAccount
+    intent: Get my account details
+    question: Which account is my API key authenticated against?
+  phrasing_ops: 1
   slug: chartmogul-account-api
 - baseURL: https://api.chartmogul.com
   baseurl_source: declared
   description: The Customers API from ChartMogul — 5 operation(s) for customers.
   name: ChartMogul Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: How do I get the list of customers in my ChartMogul account?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to ChartMogul?
+  - id: retrieveCustomer
+    intent: Get a customer
+    question: What details are stored for one customer?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email or company?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from ChartMogul?
+  - id: listCustomersByEmail
+    intent: Find customers by email
+    question: Which customer record matches an email address?
+  - id: listCustomerActivities
+    intent: List a customer's activities
+    question: What has happened to a customer over time?
+  - id: listCustomerInvoices
+    intent: List a customer's invoices
+    question: Which invoices have been sent to a customer?
+  phrasing_ops: 8
   slug: chartmogul-customers-api
 - baseURL: https://api.chartmogul.com
   baseurl_source: declared
   description: The Invoices API from ChartMogul — 2 operation(s) for invoices.
   name: ChartMogul Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List imported invoices
+    question: Which invoices have I imported into ChartMogul?
+  - id: importInvoices
+    intent: Import invoices
+    question: How do I import invoices from my billing system?
+  - id: retrieveInvoice
+    intent: Get an imported invoice
+    question: What are the details of one imported invoice?
+  - id: updateInvoice
+    intent: Update an imported invoice
+    question: Can I change the due date on an imported invoice?
+  - id: deleteInvoice
+    intent: Delete an imported invoice
+    question: Can I remove an invoice I imported by mistake?
+  phrasing_ops: 5
   slug: chartmogul-invoices-api
 - baseURL: https://api.chartmogul.com
   baseurl_source: declared
   description: The Metrics API from ChartMogul — 8 operation(s) for metrics.
   name: ChartMogul Metrics API
+  phrasing_intents:
+  - id: getAllMetrics
+    intent: Get all subscription metrics over a period
+    question: How has my MRR, ARR and churn changed over the last quarter?
+  - id: getMrr
+    intent: Get monthly recurring revenue
+    question: What is my monthly recurring revenue right now?
+  - id: getArr
+    intent: Get annual recurring revenue
+    question: What is my annual recurring revenue?
+  - id: getArpa
+    intent: Get average revenue per account
+    question: What is my average revenue per customer?
+  - id: getCustomerCount
+    intent: Get the number of customers
+    question: How many customers do I have?
+  - id: getChurnRate
+    intent: Get customer churn rate
+    question: What percentage of my customers are leaving each month?
+  - id: getMrrChurnRate
+    intent: Get MRR churn rate
+    question: How much of my MRR is being lost to churn?
+  - id: getLtv
+    intent: Get lifetime value
+    question: What is the lifetime value of my customers?
+  phrasing_ops: 8
   slug: chartmogul-metrics-api
 - baseURL: https://api.chartmogul.com
   baseurl_source: declared
   description: The Plans API from ChartMogul — 2 operation(s) for plans.
   name: ChartMogul Plans API
+  phrasing_intents:
+  - id: listPlans
+    intent: List subscription plans
+    question: What plans are set up in ChartMogul?
+  - id: createPlan
+    intent: Create a subscription plan
+    question: How do I add a new monthly or annual plan?
+  - id: retrievePlan
+    intent: Get a subscription plan
+    question: How do I look up one plan by its UUID?
+  - id: updatePlan
+    intent: Update a subscription plan
+    question: Can I change the interval of an existing plan?
+  - id: deletePlan
+    intent: Delete a subscription plan
+    question: How do I remove a plan I no longer offer?
+  phrasing_ops: 5
   slug: chartmogul-plans-api
 - baseURL: https://api.chartmogul.com
   baseurl_source: declared
   description: The Subscriptions API from ChartMogul — 1 operation(s) for subscriptions.
   name: ChartMogul Subscriptions API
+  phrasing_intents:
+  - id: listCustomerSubscriptions
+    intent: List a customer's subscriptions
+    question: Which subscriptions does a particular customer have?
+  phrasing_ops: 1
   slug: chartmogul-subscriptions-api
 artifact_total: 24
 collections:
@@ -173,6 +273,11 @@ common:
   title: ''
   type: Blog
   url: https://chartmogul.com/blog/feed.xml
+- group: other
+  href: https://artifacts.apis.io/chartmogul/compliance/chartmogul-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chartmogul-compliance.yml
 created: '2026-05-11'
 description: ChartMogul is a subscription analytics platform for SaaS companies that unifies billing data, customer information, and revenue analytics into one real-time view of MRR, churn, LTV, cohorts, and growth trends. The ChartMogul REST API provides programmatic access to import customers, subscriptions, invoices, transactions, and plans, and to read metrics, customer segments, and forecasts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chartmogul.png
@@ -188,14 +293,14 @@ modified: '2026-05-30'
 name: ChartMogul
 nav: Providers
 network: true
-overview: 'ChartMogul publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Account API, Customers API, and 5 more. Tagged areas include Subscription Analytics, SaaS Metrics, Revenue Analytics, MRR, and Churn.
+overview: 'ChartMogul publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Webhooks, Account API, Customers API, and 5 more. Tagged areas include Subscription Analytics, SaaS Metrics, Revenue Analytics, MRR, and Churn.
 
 
   The ChartMogul catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ChartMogul''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 9 more developer resources.'
-random_paper: 22
+  ChartMogul''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 10 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -211,9 +316,26 @@ rules:
   slug: chartmogul-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 37.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.9
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -221,13 +343,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 56.2
+    contract_quality: 57.8
     developer_ergonomics: 35.7
-    discoverability: 60.0
-    operational_transparency: 13.2
-  previous_composite: 40.0
+    discoverability: 66.7
+    operational_transparency: 14.3
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -242,8 +364,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -251,19 +373,19 @@ score:
 screenshot: https://apis.io/screenshots/chartmogul/chartmogul-2026-06-20T174231.png
 security:
 - kind: authentication
-  name: Chartmogul Authentication
+  name: ChartMogul Authentication
   slug: chartmogul-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Chartmogul Domain Security
+  name: ChartMogul Domain Security
   slug: chartmogul-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Chartmogul Vulnerability Disclosure
+  name: ChartMogul Vulnerability Disclosure
   slug: chartmogul-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Chartmogul Trust Center
+  name: ChartMogul Trust Center
   slug: chartmogul-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 slug: chartmogul

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 22
   human_in_the_loop: 1
   name: Calendly Agentic Access
-  operation_count: 35
+  operation_count: 65
   slug: calendly-agentic-access
-  summary_line: 35 operations · 10 acting · 1 human-in-the-loop
+  summary_line: 65 operations · 22 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.calendly.com
@@ -64,81 +68,299 @@ apis:
   baseurl_source: declared
   description: Endpoints for viewing available times for event types and managing user availability schedules.
   name: Calendly Availability API
+  phrasing_intents:
+  - id: availability_get-user-availability-schedule
+    intent: Get a user's availability schedule
+    question: What days and times is a given user's availability schedule set to?
+  - id: availability_get-event-type-availability
+    intent: Get an event type's availability
+    question: What times are set as available for a given event type?
+  - id: availability_update-event-type-availability
+    intent: Update an event type's availability
+    question: How do I change the available hours for an event type?
+  - id: availability_list-user-availability-schedules
+    intent: List a user's availability schedules
+    question: Which availability schedules does a user have?
+  - id: availability_list-user-busy-times
+    intent: List a user's busy times
+    question: When is a user already booked during a date range?
+  phrasing_ops: 5
   slug: calendly-availability-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: Endpoints for listing and retrieving organization groups.
   name: Calendly Groups API
+  phrasing_intents:
+  - id: groups_get-group
+    intent: Get a group
+    question: What are the details of a group?
+  - id: groups_get-group-relationship
+    intent: Get a group relationship
+    question: What is a group relationship?
+  - id: groups_list-group-relationships
+    intent: List group relationships
+    question: Who is a member of a group?
+  - id: groups_list-groups
+    intent: List groups in an organization
+    question: Which groups exist in my organization?
+  phrasing_ops: 4
   slug: calendly-groups-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: Endpoints for managing organization memberships, invitations, and organization-level settings.
   name: Calendly Organizations API
+  phrasing_intents:
+  - id: organizations_get-organization
+    intent: Get an organization
+    question: What are the details of a Calendly organization?
+  - id: organizations_get-organization-invitation
+    intent: Get an organization invitation
+    question: Has a pending organization invitation been sent to a member?
+  - id: organizations_revoke-organization-invitation
+    intent: Revoke an organization invitation
+    question: How do I cancel an invitation sent to a member of my organization?
+  - id: organizations_get-organization-membership
+    intent: Get a user's organization membership
+    question: What role does a user hold in an organization?
+  - id: organizations_delete-organization-membership
+    intent: Remove a user from an organization
+    question: How do I remove someone from my organization?
+  - id: organizations_get-team
+    intent: Get a team
+    question: What are the details of one team in an organization?
+  - id: organizations_create-organization-invitation
+    intent: Invite a user to an organization
+    question: How do I invite someone to join my organization?
+  - id: organizations_list-organization-invitations
+    intent: List organization invitations
+    question: Which invitations have been sent to members of my organization?
+  phrasing_ops: 10
   slug: calendly-organizations-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: Endpoints for creating and managing shareable scheduling links.
   name: Calendly Shares API
+  phrasing_intents:
+  - id: shares_create-share
+    intent: Customize and share a one-on-one event
+    question: Can I customize a one-on-one event for a specific invitee without creating a new event type?
+  phrasing_ops: 1
   slug: calendly-shares-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: Endpoints for retrieving user information and managing user accounts within Calendly.
   name: Calendly Users API
+  phrasing_intents:
+  - id: users_get-current-user
+    intent: Get my own user account
+    question: Which user account is my API token signed in as?
+  - id: users_get-user
+    intent: Get a user's profile
+    question: How do I look up another user's profile by UUID?
+  phrasing_ops: 2
   slug: calendly-users-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The activityLog API from Calendly — 1 operation(s) for activitylog.
   name: Calendly Activity Log API
+  phrasing_intents:
+  - id: activityLog_list-activity-log-entries
+    intent: List account activity log entries
+    question: Who changed settings in my account recently?
+  phrasing_ops: 1
   slug: calendly-activitylog-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The contacts API from Calendly — 4 operation(s) for contacts.
   name: Calendly Contacts API
+  phrasing_intents:
+  - id: contacts_create-contact
+    intent: Create a contact
+    question: How do I add a new person to my contacts?
+  - id: contacts_list-contacts
+    intent: List contacts
+    question: How do I find a contact by email address?
+  - id: contacts_delete-contacts-uuid
+    intent: Delete a contact
+    question: How do I remove a contact?
+  - id: contacts_get-contact
+    intent: Get a contact
+    question: What are the details of a specific contact?
+  - id: contacts_patch-contacts-uuid
+    intent: Update a contact
+    question: How do I change a contact's email address?
+  - id: contacts_get-contact-custom-field-definition
+    intent: Get a contact custom field definition
+    question: What does a particular custom field on contacts look like?
+  - id: contacts_list-contact-custom-field-definitions
+    intent: List contact custom field definitions
+    question: What custom fields are defined for contacts?
+  phrasing_ops: 7
   slug: calendly-contacts-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The dataCompliance API from Calendly — 2 operation(s) for datacompliance.
   name: Calendly Data Compliance API
+  phrasing_intents:
+  - id: dataCompliance_delete-invitee-data
+    intent: Delete invitee data from booked events
+    question: How do I remove an invitee's data from every event they booked?
+  - id: dataCompliance_delete-scheduled-event-data
+    intent: Delete scheduled event data
+    question: How do I delete data for scheduled events within a date range?
+  phrasing_ops: 2
   slug: calendly-datacompliance-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The eventTypes API from Calendly — 5 operation(s) for eventtypes.
   name: Calendly Event Types API
+  phrasing_intents:
+  - id: eventTypes_create-event-type
+    intent: Create a meeting event type
+    question: How do I create a new recurring meeting type for a team member?
+  - id: eventTypes_list-event-types
+    intent: List my event types
+    question: Which meeting types have I set up for scheduling?
+  - id: eventTypes_create-one-off-event-type
+    intent: Schedule a one-off meeting
+    question: Can I schedule a single meeting for a host on a specific date?
+  - id: eventTypes_get-event-type
+    intent: Get an event type
+    question: What are the settings of a particular event type?
+  - id: eventTypes_update-event-type
+    intent: Update an event type
+    question: Can I change the duration or description of an existing event type?
+  - id: eventTypes_list-event-type-available-times
+    intent: List available times for an event type
+    question: When is a host free to meet within a date range?
+  - id: eventTypes_list-event-type-memberships
+    intent: List who hosts an event type
+    question: Which hosts are assigned to a given event type?
+  phrasing_ops: 7
   slug: calendly-eventtypes-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The Locations API from Calendly — 1 operation(s) for locations.
   name: Calendly Locations API
+  phrasing_intents:
+  - id: locations_list-user-locations
+    intent: List a user's meeting locations
+    question: What meeting locations have I configured?
+  phrasing_ops: 1
   slug: calendly-locations-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The notetaker API from Calendly — 3 operation(s) for notetaker.
   name: Calendly Notetaker API
+  phrasing_intents:
+  - id: notetaker_delete-meeting-recaps-uuid
+    intent: Delete a meeting recap
+    question: Can I delete a meeting recap I no longer need?
+  - id: notetaker_get-meeting-recaps-uuid-recap
+    intent: Get a meeting recap
+    question: Can I read the recap written for a meeting?
+  - id: notetaker_update-meeting-recaps-uuid
+    intent: Update a meeting recap
+    question: Can I edit the summary or action items in a recap?
+  - id: notetaker_get-transcript-meeting-recaps
+    intent: Get a meeting transcript
+    question: Can I get the full transcript of a meeting?
+  - id: notetaker_list-meeting-recaps
+    intent: List meeting recaps
+    question: Which meetings have recaps available?
+  phrasing_ops: 5
   slug: calendly-notetaker-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The outgoingCommunications API from Calendly — 1 operation(s) for outgoingcommunications.
   name: Calendly Outgoing Communications API
+  phrasing_intents:
+  - id: outgoingCommunications_list-outgoing-communications
+    intent: List outgoing SMS and email messages
+    question: Which SMS and email messages has my organization sent?
+  phrasing_ops: 1
   slug: calendly-outgoingcommunications-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The routingForms API from Calendly — 4 operation(s) for routingforms.
   name: Calendly Routing Forms API
+  phrasing_intents:
+  - id: routingForms_get-routing-form
+    intent: Get a routing form
+    question: What are the questions and settings of a routing form?
+  - id: routingForms_get-routing-form-submission
+    intent: Get one routing form submission
+    question: How do I fetch a single routing form submission by its UUID?
+  - id: routingForms_list-routing-form-submissions
+    intent: List routing form submissions
+    question: Which routing form submissions have been received for a form?
+  - id: routingForms_list-routing-forms
+    intent: List routing forms
+    question: What routing forms exist in my organization?
+  phrasing_ops: 4
   slug: calendly-routingforms-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The scheduledEvents API from Calendly — 8 operation(s) for scheduledevents.
   name: Calendly Scheduled Events API
+  phrasing_intents:
+  - id: scheduledEvents_create-scheduled-event-cancellation
+    intent: Cancel a scheduled event
+    question: How do I cancel a scheduled event by its UUID?
+  - id: scheduledEvents_create-event-invitee
+    intent: Book an invitee directly into an event
+    question: Can I book a new invitee into an event type without the Calendly UI?
+  - id: scheduledEvents_create-invitee-no-show
+    intent: Mark an invitee as a no-show
+    question: How do I mark an invitee as a no-show without canceling the event?
+  - id: scheduledEvents_delete-invitee-no-show
+    intent: Remove an invitee no-show record
+    question: How do I undo marking an invitee as a no-show?
+  - id: scheduledEvents_get-invitee-no-show
+    intent: Get an invitee no-show record
+    question: What does a specific invitee no-show record contain?
+  - id: scheduledEvents_get-scheduled-event
+    intent: Get a scheduled event
+    question: What are the details of a scheduled event?
+  - id: scheduledEvents_get-event-invitee
+    intent: Get one invitee on an event
+    question: What are the details of a single invitee on an event?
+  - id: scheduledEvents_list-event-invitees
+    intent: List invitees on an event
+    question: Who are the invitees on a scheduled event?
+  phrasing_ops: 9
   slug: calendly-scheduledevents-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The Webhooks API from Calendly — 3 operation(s) for webhooks.
   name: Calendly Webhooks API
+  phrasing_intents:
+  - id: webhooks_create-webhook-subscription
+    intent: Subscribe a URL to webhook events
+    question: How do I get notified when a meeting is booked?
+  - id: webhooks_list-webhook-subscriptions
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed to on my organization?
+  - id: webhooks_delete-webhook-subscription
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending events?
+  - id: webhooks_get-webhook-subscription
+    intent: Get a webhook subscription
+    question: What events is a particular webhook subscribed to?
+  - id: webhooks_get-sample-webhook-data
+    intent: Get sample webhook payload
+    question: What does a sample webhook payload look like for a scheduled event?
+  phrasing_ops: 5
   slug: calendly-webhooks-api
 - baseURL: https://api.calendly.com
   baseurl_source: declared
   description: The Scheduling Links API from Calendly — 1 operation(s) for scheduling links.
   name: Calendly Scheduling Links API
+  phrasing_intents:
+  - id: schedulingLinks_create-scheduling-link
+    intent: Create a single-use scheduling link
+    question: Can I create a one-time scheduling link that only books one event?
+  phrasing_ops: 1
   slug: calendly-scheduling-links-api
 artifact_total: 46
 asyncapis:
@@ -290,6 +512,31 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.calendly.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/calendly/terms/calendly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calendly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calendly/privacy/calendly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calendly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calendly/eligibility/calendly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calendly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/calendly/ai-preferences/calendly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/calendly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/calendly/data-license/calendly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calendly-data-license.yml
 created: '2026-03-20'
 description: Calendly is a scheduling automation platform that helps individuals, teams, and organizations automate the meeting lifecycle by removing the back-and-forth of scheduling. Their developer platform provides APIs for programmatically managing scheduling workflows, receiving real-time event notifications via webhooks, and embedding scheduling interfaces directly into third-party applications.
 finops:
@@ -325,18 +572,18 @@ modified: '2026-05-19'
 name: Calendly
 nav: Providers
 network: true
-overview: 'Calendly publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhook API, Availability API, Groups API, and 15 more. Tagged areas include Appointments, Automation, Booking, Calendar, and Meetings.
+overview: 'Calendly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Webhook API, Availability API, Groups API, and 15 more. Tagged areas include Appointments, Automation, Booking, Calendar, and Meetings.
 
 
   The Calendly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Calendly''s developer surface includes authentication, developer portal, documentation, engineering blog, and 19 more developer resources.'
+  Calendly''s developer surface includes authentication, developer portal, documentation, engineering blog, and 24 more developer resources.'
 plans:
 - name: Calendly Plans Pricing
   plan_count: 4
   slug: calendly-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Calendly Rate Limits
@@ -367,23 +614,40 @@ rules:
   slug: calendly-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.93
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 13.6
-    contract_quality: 65.4
+    contract_quality: 67.1
     developer_ergonomics: 34.5
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 42.4
+    operational_transparency: 19.0
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     contracts:
@@ -398,8 +662,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

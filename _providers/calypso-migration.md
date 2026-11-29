@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Migration support for the Nasdaq Calypso capital markets platform, enabling migration of data and configurations between Calypso environments. Typical engagements cover version upgrades, data model tr
@@ -107,6 +111,31 @@ common:
   title: ''
   type: Training
   url: https://calypsoeducation.nasdaq.com/
+- group: commercial
+  href: https://artifacts.apis.io/calypso-migration/terms/calypso-migration-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calypso-migration-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calypso-migration/privacy/calypso-migration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calypso-migration-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calypso-migration/eligibility/calypso-migration-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calypso-migration-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/calypso-migration/ai-preferences/calypso-migration-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/calypso-migration-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/calypso-migration/data-license/calypso-migration-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calypso-migration-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Nasdaq Calypso's API and migration-tooling reference is issued only to licensed institutions through the Calypso support and client ITSM portals — the public nasdaq.com Calypso pages are marketing that end in a Contact Us form, and the old documentation domain www.calypso.com now refuses connections on both port 80 and port 443.
@@ -142,21 +171,32 @@ network: true
 overview: 'Calypso Migration is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Capital Markets, Data Migration, Financial Technology, Migration, and Trading.
 
 
-  Calypso Migration''s developer surface includes training material and 12 more developer resources.'
+  Calypso Migration''s developer surface includes training material and 17 more developer resources.'
 plans:
 - name: Calypso Migration Plans Pricing
   plan_count: 0
   slug: calypso-migration-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Calypso Migration Rate Limits
   slug: calypso-migration-rate-limits
 score:
   band: emerging
-  composite: 11.9
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 20.6
+      score: 25.9
+      weight: 0.15
+    base: 13.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.32
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -164,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 11.9
+    operational_transparency: 9.5
+  previous_composite: 14.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

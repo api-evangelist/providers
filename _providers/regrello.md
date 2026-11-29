@@ -19,27 +19,77 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.regrello.com/security
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.regrello.com/
+- group: design
+  href: https://artifacts.apis.io/regrello/lifecycle/regrello-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/regrello-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/regrello/llms/regrello-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/regrello-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/regrello/well-known/regrello-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/regrello-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/regrello/hosts/regrello-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/regrello-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/regrello/integrations/regrello-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/regrello-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/regrello/vendors/regrello-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/regrello-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.salesforce.com/news/stories/agentforce-operations-announcement/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.salesforce.com/
 - group: other
   title: ''
   type: ParentCompany
@@ -60,22 +110,10 @@ common:
   type: VulnerabilityDisclosure
   url: security/regrello-vulnerability-disclosure.yml
 - group: auth
-  title: ''
-  type: Security
-  url: https://www.regrello.com/security
-- group: auth
   href: https://artifacts.apis.io/regrello/security/regrello-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/regrello-domain-security.yml
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.regrello.com/support
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.regrello.com/terms-and-conditions
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -88,6 +126,35 @@ common:
   title: ''
   type: Website
   url: https://www.regrello.com/
+- group: start
+  title: ''
+  type: Login
+  url: https://app.regrello.com/
+- group: commercial
+  href: https://artifacts.apis.io/regrello/terms/regrello-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/regrello-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/regrello/compliance/regrello-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/regrello-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/regrello/eligibility/regrello-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/regrello-eligibility.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Regrello was acquired by Salesforce and every www.regrello.com path now redirects to salesforce.com/agentforce/regrello; api.regrello.com serves only the app shell and no spec, docs or MCP surface was found on any Regrello host.
+  evidence:
+  - status: 200
+    url: https://www.regrello.com/security
+  - status: 200
+    url: https://api.regrello.com/
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Regrello is an AI operating system for manufacturing and supply chain operations, giving teams that are stuck in email and stifled by decades-old ERPs an agentic AI platform to accelerate innovation and productivity. Its product, Agentforce Operations, orchestrates enterprise manufacturing and supply chain workflows with generative AI. Regrello was acquired by Salesforce and is backed by a16z and Bloomberg Beta. This profile currently exposes no public API, developer portal, or documentation surface; it is tracked in the API Evangelist network for its identity, security posture, and published compliance program.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/regrello.png
@@ -99,35 +166,47 @@ network: true
 overview: 'Regrello is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Supply Chain, Workflow Automation, and Artificial Intelligence.
 
 
-  Regrello''s developer surface includes support and 10 more developer resources.'
-random_paper: 20
+  Regrello''s developer surface includes documentation and 21 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 15.6
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 19.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.63
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 15.6
+    developer_ergonomics: 9.5
+    discoverability: 57.1
+    operational_transparency: 23.8
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,7 +217,7 @@ security:
 - kind: domain-security
   name: Regrello Domain Security
   slug: regrello-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Regrello Vulnerability Disclosure
   slug: regrello-vulnerability-disclosure

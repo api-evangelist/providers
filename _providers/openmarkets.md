@@ -15,7 +15,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation is provided at the OpenMarkets developer portal. No machine-readable contract was found despite probing known spec locations and documentation pages.
@@ -155,6 +158,16 @@ common:
   title: ''
   type: Website
   url: https://openmarkets.com.au/
+- group: other
+  href: https://artifacts.apis.io/openmarkets/privacy/openmarkets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openmarkets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openmarkets/compliance/openmarkets-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/openmarkets-compliance.yml
 coverage:
   checked: '2026-10-21'
   detail: Documentation pages are served as HTML with no machine‑readable OpenAPI or other spec discovered.
@@ -193,8 +206,8 @@ overview: 'OpenMarkets Group is listed with 2 APIs on the [APIs.io](https://apis
   The OpenMarkets Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenMarkets Group''s developer surface includes authentication, support, getting-started guide, documentation, and 18 more developer resources.'
-random_paper: 17
+  OpenMarkets Group''s developer surface includes authentication, support, getting-started guide, documentation, and 20 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -209,24 +222,35 @@ rules:
     warn: 1
   slug: openmarkets-rules
 score:
-  band: emerging
-  composite: 21.2
+  band: thin
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 29.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.82
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 9.2
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 21.5
-    developer_ergonomics: 29.8
-    discoverability: 51.7
+    contract_quality: 23.9
+    developer_ergonomics: 47.6
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 27.4
+  previous_composite: 29.8
   provenance:
     conformance: derived
     contracts:
@@ -240,21 +264,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/openmarkets/openmarkets-2026-11-03T140650.png
 security:
 - kind: authentication
-  name: Openmarkets Authentication
+  name: OpenMarkets Group Authentication
   slug: openmarkets-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Openmarkets Domain Security
+  name: OpenMarkets Group Domain Security
   slug: openmarkets-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: openmarkets

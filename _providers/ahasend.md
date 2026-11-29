@@ -27,32 +27,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 59.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 59
   human_in_the_loop: 0
-  name: Ahasend Agentic Access
-  operation_count: 44
+  name: AhaSend Agentic Access
+  operation_count: 100
   slug: ahasend-agentic-access
-  summary_line: 44 operations · 25 acting
-api_count: 3
+  summary_line: 100 operations · 59 acting
+api_count: 2
 apis:
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
@@ -267,26 +271,141 @@ apis:
   baseurl_source: declared
   description: Create, change, read and delete the account's campaign templates, the designs a campaign copies when it is made from one
   name: AhaSend Campaign Templates API
+  phrasing_intents:
+  - id: listCampaignTemplates
+    intent: List campaign templates
+    question: What campaign templates exist in my account?
+  - id: createCampaignTemplate
+    intent: Create a campaign template
+    question: How do I create a reusable campaign template?
+  - id: getCampaignTemplate
+    intent: Get a campaign template's content
+    question: What content does a campaign template hold?
+  - id: updateCampaignTemplate
+    intent: Update a campaign template
+    question: How do I rename a campaign template?
+  - id: deleteCampaignTemplate
+    intent: Delete a campaign template
+    question: How do I delete a campaign template?
+  phrasing_ops: 5
   slug: ahasend-campaign-templates-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Create, change, read, duplicate, delete, test and send the account's marketing campaigns, and read their stats and recipients
   name: AhaSend Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List marketing campaigns
+    question: What marketing campaigns have I created in AhaSend?
+  - id: createCampaign
+    intent: Create a draft marketing campaign
+    question: How do I create a draft email campaign without sending it yet?
+  - id: getCampaign
+    intent: Get a marketing campaign
+    question: What lists, content and issues does a draft campaign have?
+  - id: updateCampaign
+    intent: Update a draft marketing campaign
+    question: How do I change the subject or sender of a draft campaign?
+  - id: deleteCampaign
+    intent: Delete a draft marketing campaign
+    question: How do I delete a draft campaign I no longer need?
+  - id: duplicateCampaign
+    intent: Duplicate a marketing campaign
+    question: How do I make a copy of an existing campaign?
+  - id: sendCampaign
+    intent: Send a draft marketing campaign
+    question: How do I send a draft campaign immediately?
+  - id: unscheduleCampaign
+    intent: Cancel a scheduled campaign
+    question: How do I cancel a campaign that is scheduled to send?
+  phrasing_ops: 11
   slug: ahasend-campaigns-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Read, create, update, batch upsert, and delete account-global contacts
   name: AhaSend Contacts API
+  phrasing_intents:
+  - id: createContact
+    intent: Create an account-wide contact
+    question: How do I add a new contact to my account without adding them to a list?
+  - id: getContacts
+    intent: List account-wide contacts
+    question: Which contacts exist across my whole account?
+  - id: batchUpsertContacts
+    intent: Create or update many contacts at once
+    question: Can I upsert up to 1,000 contacts in one request?
+  - id: getContact
+    intent: Get one account contact
+    question: How do I look up a single contact by email?
+  - id: updateContact
+    intent: Update an existing contact
+    question: How do I change a contact's name or status?
+  - id: deleteContact
+    intent: Permanently delete a contact
+    question: How do I permanently remove a contact from my account?
+  phrasing_ops: 6
   slug: ahasend-contacts-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Manage contact lists and the contacts on them
   name: AhaSend Lists API
+  phrasing_intents:
+  - id: getLists
+    intent: List the account's contact lists
+    question: What contact lists exist in my account?
+  - id: createList
+    intent: Create a contact list
+    question: How do I create a new list to send campaigns to?
+  - id: getList
+    intent: Get a contact list
+    question: How many members does a particular list have?
+  - id: updateList
+    intent: Update a contact list
+    question: How do I rename a list or change its description?
+  - id: deleteList
+    intent: Delete a contact list
+    question: How do I delete a list I no longer use?
+  - id: getListContacts
+    intent: List the members of a list
+    question: Who is on a particular list?
+  - id: batchAddListContacts
+    intent: Add many contacts to a list at once
+    question: How do I bulk add existing contacts to a list?
+  - id: upsertListContact
+    intent: Add or update a contact on a list
+    question: How do I add an existing contact to a list?
+  phrasing_ops: 10
   slug: ahasend-lists-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Create, change, publish and delete the account's transactional templates, and read them with their drafts, their published versions and the variables a send must supply
   name: AhaSend Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List transactional email templates
+    question: Which transactional email templates exist in my account?
+  - id: createTemplate
+    intent: Create a transactional email template
+    question: How do I create a new transactional email template for my account?
+  - id: getTemplate
+    intent: Get a transactional template's published copy
+    question: What subject, from address and content does my published email template have?
+  - id: updateTemplate
+    intent: Update a transactional template's draft
+    question: How do I change the subject line of an email template before it is published?
+  - id: deleteTemplate
+    intent: Delete a transactional template
+    question: How do I delete an email template so no more sends can use it?
+  - id: getTemplateDraft
+    intent: Get a template's unpublished draft
+    question: What changes have I made to a template that aren't published yet?
+  - id: discardTemplateDraft
+    intent: Discard a template's draft
+    question: How do I throw away the draft of an email template without publishing it?
+  - id: publishTemplate
+    intent: Publish a template's draft
+    question: How do I publish the draft of a transactional template so sends use it?
+  phrasing_ops: 11
   slug: ahasend-templates-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
@@ -398,6 +517,11 @@ collections:
   name: AhaSend Email API
   slug: open-ahasend
 common:
+- group: agent
+  href: https://artifacts.apis.io/ahasend/mcp/ahasend-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ahasend-hosted-mcp.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -631,6 +755,31 @@ common:
   title: ''
   type: DataProcessingAgreement
   url: https://ahasend.com/dpa
+- group: commercial
+  href: https://artifacts.apis.io/ahasend/terms/ahasend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ahasend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ahasend/privacy/ahasend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ahasend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ahasend/compliance/ahasend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ahasend-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ahasend/eligibility/ahasend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ahasend-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ahasend/ai-preferences/ahasend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ahasend-ai-preferences.yml
 created: '2025-02-06'
 description: AhaSend is a developer-focused transactional email platform providing fast, reliable email delivery via REST API and SMTP relay. It offers features including email tracking, webhooks, email routing, suppression management, domain management, SMTP credentials, and detailed delivery statistics.
 examples:
@@ -844,7 +993,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ahasend Finops
+  name: AhaSend Finops
   primary_unit: emails
   service_category: ''
   slug: ahasend-finops
@@ -1244,24 +1393,24 @@ modified: '2026-08-30'
 name: AhaSend
 nav: Providers
 network: true
-overview: 'AhaSend publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Domains API, and 14 more. Tagged areas include Email, Transactional Email, Developer Tools, SMTP, and Webhook.
+overview: 'AhaSend publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, API Keys API, Domains API, and 14 more. Tagged areas include Email, Transactional Email, Developer Tools, SMTP, and Webhook.
 
 
   The AhaSend catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  AhaSend''s developer surface includes pricing, authentication, engineering blog, support, signup flow, CLI, changelog, and 44 more developer resources.'
+  AhaSend''s developer surface includes pricing, authentication, engineering blog, support, signup flow, CLI, changelog, and 50 more developer resources.'
 plans:
-- name: Ahasend Plans Pricing
+- name: AhaSend Plans Pricing
   plan_count: 3
   slug: ahasend-plans-pricing
-- name: Ahasend Price Estimates
+- name: AhaSend Price Estimates
   plan_count: 0
   slug: ahasend-price-estimates
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 8
-  name: Ahasend Rate Limits
+  name: AhaSend Rate Limits
   slug: ahasend-rate-limits
 rules:
 - authorship: generated
@@ -1288,29 +1437,52 @@ rules:
     warn: 24
   slug: ahasend-spectral-rules
 scopes:
-- name: Ahasend Scopes
+- name: AhaSend Scopes
   scope_count: 51
   slug: ahasend-scopes
   summary_line: 51 scopes
 score:
   band: exemplar
-  composite: 89.9
+  composite: 90.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 80.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 90.14
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 87.0
+    artifact_dirs: 48
+    catalog_earned: 84.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 97.9
     contract_governance: 45.5
-    contract_quality: 70.3
+    contract_quality: 72.1
     developer_ergonomics: 91.1
-    discoverability: 78.6
-    operational_transparency: 92.1
-  previous_composite: 91.0
+    discoverability: 75.0
+    operational_transparency: 88.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 90.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1319,7 +1491,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 29
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -1327,8 +1499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1336,19 +1508,19 @@ score:
 screenshot: https://apis.io/screenshots/ahasend/ahasend-2026-06-20T170542.png
 security:
 - kind: authentication
-  name: Ahasend Authentication
+  name: AhaSend Authentication
   slug: ahasend-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ahasend Domain Security
+  name: AhaSend Domain Security
   slug: ahasend-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ahasend Vulnerability Disclosure
+  name: AhaSend Vulnerability Disclosure
   slug: ahasend-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Ahasend Trust Center
+  name: AhaSend Trust Center
   slug: ahasend-trust-center
   summary_line: GDPR, Certified Senders Alliance (CSA), ISO/IEC 27001, SOC 2
 skill_count: 5

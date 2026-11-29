@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The Unreal Engine C++ API is the primary programmatic surface of the engine. It is shipped as engine source on GitHub (under the Unreal Engine EULA) and documented as a per-module class reference cove
@@ -157,6 +161,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/showcase/unreal-engine
+- group: commercial
+  href: https://artifacts.apis.io/unreal-engine/terms/unreal-engine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unreal-engine-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/unreal-engine/data-license/unreal-engine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unreal-engine-data-license.yml
 created: '2024-01-01'
 description: Unreal Engine is Epic Games' real-time 3D engine for games, film, broadcast, architecture, simulation, automotive, and live events. The engine is shipped as a downloadable editor, source on GitHub (under the Unreal Engine EULA), and a deep C++ and Blueprint API surface rather than a public REST API. The developer-facing surface includes the Unreal C++ API reference, the Blueprint visual scripting API, the Online Subsystem (OSS) abstraction over platform backends, the Pixel Streaming framework for streaming Unreal apps over WebRTC, the Render Hardware Interface (RHI), the Slate UI framework, and a plugin and Marketplace ecosystem (now Fab). Programmatic backend integration for Unreal-built games is typically delivered via Epic Online Services (EOS), profiled separately. This profile documents Unreal Engine as an SDK and tooling surface rather than as a REST API.
 finops:
@@ -176,21 +190,32 @@ network: true
 overview: 'Unreal Engine is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include 3D, Blueprints, C++, Game Development, and Game Engine.
 
 
-  Unreal Engine''s developer surface includes documentation, engineering blog, release notes, support, YouTube channel, and 18 more developer resources.'
+  Unreal Engine''s developer surface includes documentation, engineering blog, release notes, support, YouTube channel, and 20 more developer resources.'
 plans:
 - name: Unreal Engine Plans Pricing
   plan_count: 1
   slug: unreal-engine-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Unreal Engine Rate Limits
   slug: unreal-engine-rate-limits
 score:
   band: emerging
-  composite: 18.0
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 19.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.57
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -198,21 +223,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 18.0
+    operational_transparency: 33.3
+  previous_composite: 18.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

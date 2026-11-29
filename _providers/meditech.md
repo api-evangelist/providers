@@ -1,19 +1,13 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Self-serve signup
-  onboarding: self-serve
+  confidence: high
+  label: Unknown pricing · Registration request required
+  onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - authentication
-  - scopes
-  - rate-limits
-  - security
-  - sandbox
+  - https://ehr.meditech.com/ehr-solutions/greenfield-workspace
+  - https://greenfield.meditech.com/explorer/topic/welcome
   trial: false
   try_now: false
 agent_readiness:
@@ -26,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Meditech Agentic Access
+  name: MEDITECH Agentic Access
   operation_count: 10
   slug: meditech-agentic-access
   summary_line: 10 operations
@@ -374,12 +372,32 @@ common:
   title: ''
   type: TermsOfService
   url: https://home.meditech.com/en/d/restapiresources/pages/apiterms.htm
+- group: commercial
+  href: https://artifacts.apis.io/meditech/terms/meditech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meditech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meditech/privacy/meditech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meditech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meditech/eligibility/meditech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meditech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/meditech/data-license/meditech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meditech-data-license.yml
 created: '2026-05-04'
 description: MEDITECH (Medical Information Technology, Inc.) is an electronic health record vendor serving community hospitals and health systems, primarily through its MEDITECH Expanse platform. Its API program is delivered through the Greenfield Workspace — a registration-gated developer environment where approved app developers get interactive documentation and a sandbox to execute APIs against a real MEDITECH EHR. Published surfaces are US Core FHIR R4 (view-only patient-facing data, USCDI v1, DSTU2/R4 compatible) and FHIR Scheduling APIs. MEDITECH also operates Traverse Exchange, its national data exchange network and TEFCA on-ramp, connecting 700+ facilities across 41 US states plus Canadian deployments.
 finops:
 - has_sources: true
   method: derived
-  name: Meditech Finops
+  name: MEDITECH Finops
   primary_unit: ''
   service_category: ''
   slug: meditech-finops
@@ -399,21 +417,21 @@ modified: '2026-08-14'
 name: MEDITECH
 nav: Providers
 network: true
-overview: 'MEDITECH publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allergy API, Capability API, Condition API, and 6 more. Tagged areas include Company, Electronic Health Records, Healthcare, FHIR, and HL7.
+overview: 'MEDITECH publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Allergy API, Capability API, Condition API, and 6 more. Tagged areas include Company, Electronic Health Records, Healthcare, FHIR, and HL7.
 
 
   The MEDITECH catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MEDITECH''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, getting-started guide, engineering blog, and 47 more developer resources.'
+  MEDITECH''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, getting-started guide, engineering blog, and 51 more developer resources.'
 plans:
-- name: Meditech Plans Pricing
+- name: MEDITECH Plans Pricing
   plan_count: 0
   slug: meditech-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Meditech Rate Limits
+  name: MEDITECH Rate Limits
   slug: meditech-rate-limits
 rules:
 - authorship: generated
@@ -428,15 +446,26 @@ rules:
     warn: 4
   slug: meditech-jsonschema-spectral-rules
 scopes:
-- name: Meditech Scopes
+- name: MEDITECH Scopes
   scope_count: 0
   slug: meditech-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.6
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    base: 39.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.01
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 53.7
     catalog_earned_first_party: 0.0
     catalog_gap: 61.4
@@ -444,13 +473,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 9.8
-    contract_quality: 27.6
+    contract_quality: 30.2
     developer_ergonomics: 57.7
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 43.6
+    operational_transparency: 14.3
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -466,9 +495,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -477,19 +506,19 @@ score:
 screenshot: https://apis.io/screenshots/meditech/meditech-2026-06-20T185121.png
 security:
 - kind: authentication
-  name: Meditech Authentication
+  name: MEDITECH Authentication
   slug: meditech-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Meditech Domain Security
+  name: MEDITECH Domain Security
   slug: meditech-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Meditech Vulnerability Disclosure
+  name: MEDITECH Vulnerability Disclosure
   slug: meditech-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Meditech Trust Center
+  name: MEDITECH Trust Center
   slug: meditech-trust-center
   summary_line: ONC Health IT Certification (2015 Edition Cures Update)
 skill_count: 2

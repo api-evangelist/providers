@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: BankUnited's first-party developer portal ("API Experience Hub"), a Salesforce Experience Cloud site backed by MuleSoft Anypoint Exchange. Provides self-service developer registration, OAuth applicati
@@ -120,6 +124,26 @@ common:
   title: ''
   type: Security
   url: https://www.bankunited.com/security
+- group: commercial
+  href: https://artifacts.apis.io/bankunited/terms/bankunited-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankunited-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankunited/privacy/bankunited-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankunited-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bankunited/eligibility/bankunited-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bankunited-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bankunited/data-license/bankunited-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bankunited-data-license.yml
 created: '2026-07-23'
 description: 'BankUnited, N.A. is a national bank (OCC-chartered National Association) and the principal subsidiary of BankUnited, Inc. (NYSE: BKU), a bank holding company headquartered in Miami Lakes, Florida. With roughly $35 billion in total assets and banking centers across Florida, the New York metro area, Dallas, Atlanta, New Jersey and North Carolina, it is a mid-size regional commercial and consumer bank focused on business banking, commercial lending and treasury/depository services. On the open-finance front, BankUnited runs a first-party developer portal branded the "API Experience Hub" (developer.bankunited.com), a Salesforce Experience Cloud site fronting a MuleSoft Anypoint Exchange catalog with self-service registration, OAuth application provisioning and API contracts; the specific API products and any OpenAPI specifications sit behind portal registration/login rather than being openly downloadable. No FDX-conformant public data-access API or published CFPB Section 1033 posture
   is documented; consumer-permissioned account data is reached primarily through third-party aggregators (e.g. Plaid) rather than a public first-party consumer data API.'
@@ -132,18 +156,29 @@ network: true
 overview: 'BankUnited is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Regional Bank, and Commercial Banking.
 
 
-  BankUnited''s developer surface includes authentication, signup flow, developer portal, engineering blog, and 13 more developer resources.'
-random_paper: 5
+  BankUnited''s developer surface includes authentication, signup flow, developer portal, engineering blog, and 17 more developer resources.'
+random_paper: 21
 scopes:
-- name: Bankunited Scopes
+- name: BankUnited Scopes
   scope_count: 36
   slug: bankunited-scopes
   summary_line: 36 scopes · authorizationCode
 score:
   band: emerging
-  composite: 24.1
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.61
+      facet: regulatory
+      mean: 20.4
+      score: 37.8
+      weight: 0.15
+    base: 23.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.75
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -151,12 +186,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 35.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -164,7 +199,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.1
+  previous_composite: 25.8
   provenance:
     conformance: first-party
   regulatory:
@@ -173,8 +208,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,11 +218,11 @@ score:
 screenshot: https://apis.io/screenshots/bankunited/bankunited-2026-07-25T202350.png
 security:
 - kind: authentication
-  name: Bankunited Authentication
+  name: BankUnited Authentication
   slug: bankunited-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Bankunited Domain Security
+  name: BankUnited Domain Security
   slug: bankunited-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: bankunited

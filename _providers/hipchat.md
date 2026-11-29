@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The HipChat REST API v2 was the primary developer surface for the team chat platform, exposing rooms, users, messages, notifications, emoticons, OAuth sessions, add-on capabilities, and webhook manage
@@ -111,27 +115,32 @@ common:
   title: Historical FinOps record (no longer billable)
   type: FinOps
   url: finops/hipchat-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/hipchat/deprecation/hipchat-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/hipchat-deprecation-policy.yml
 created: 2024-01-01 00:00:00+00:00
 deprecated: true
 deprecated_note: HipChat has been discontinued. Retained for historical reference.
 description: HipChat was Atlassian's team chat platform, providing persistent group chat, video, file sharing, and an extensive integration ecosystem. Atlassian discontinued HipChat Cloud, Stride, HipChat Server, and HipChat Data Center on February 15, 2019 after selling the IP to Slack in July 2018 and committing to a joint migration path for customers. This profile preserves the historical API surface (REST API v2, Webhooks, Connect add-on framework) for archival and migration-pattern research; no live endpoints remain.
 examples:
 - key_count: 13
-  name: Hipchat Room Example
+  name: HipChat Room Example
   slug: hipchat-room-example
 - key_count: 4
-  name: Hipchat Room Message Webhook Example
+  name: HipChat Room Message Webhook Example
   slug: hipchat-room-message-webhook-example
 - key_count: 2
-  name: Hipchat Send Notification Example
+  name: HipChat Send Notification Example
   slug: hipchat-send-notification-example
 - key_count: 15
-  name: Hipchat User Example
+  name: HipChat User Example
   slug: hipchat-user-example
 finops:
 - has_sources: false
   method: generated
-  name: Hipchat Finops
+  name: HipChat Finops
   primary_unit: ''
   service_category: ''
   slug: hipchat-finops
@@ -151,10 +160,10 @@ json_schemas:
   property_count: 7
   slug: hipchat-webhook
 json_structures:
-- name: Hipchat Message Structure
+- name: HipChat Message Structure
   property_count: 8
   slug: hipchat-message-structure
-- name: Hipchat Room Structure
+- name: HipChat Room Structure
   property_count: 11
   slug: hipchat-room-structure
 jsonld:
@@ -173,15 +182,15 @@ overview: 'HipChat is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The HipChat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  HipChat''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  HipChat''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Hipchat Plans Pricing
+- name: HipChat Plans Pricing
   plan_count: 4
   slug: hipchat-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Hipchat Rate Limits
+  name: HipChat Rate Limits
   slug: hipchat-rate-limits
 rules:
 - authorship: generated
@@ -251,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,15 +270,15 @@ score:
 screenshot: https://apis.io/screenshots/hipchat/hipchat-2026-06-20T182747.png
 security:
 - kind: domain-security
-  name: Hipchat Domain Security
+  name: HipChat Domain Security
   slug: hipchat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hipchat Vulnerability Disclosure
+  name: HipChat Vulnerability Disclosure
   slug: hipchat-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Hipchat Trust Center
+  name: HipChat Trust Center
   slug: hipchat-trust-center
   summary_line: FedRAMP
 slug: hipchat

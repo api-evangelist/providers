@@ -10,7 +10,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -19,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ecfr Io Agentic Access
+  name: ecfr-io Agentic Access
   operation_count: 3
   slug: ecfr-io-agentic-access
   summary_line: 3 operations
@@ -48,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://ecfr.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Document API from ecfr-io — 1 operation(s) for document.
   name: ecfr-io Document API
   slug: ecfr-io-document-api
@@ -58,11 +64,22 @@ apis:
   slug: ecfr-io-search-api
 - baseURL: https://ecfr.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Titles API from ecfr-io — 1 operation(s) for titles.
   name: ecfr-io Titles API
   slug: ecfr-io-titles-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/ecfr-io/capabilities/ecfr-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ecfr-io-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/ecfr-io/mcp/ecfr-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ecfr-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/ecfr-io/agentic-access/ecfr-io-agentic-access.yml
   title: ''
@@ -133,6 +150,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ecfr.io/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/ecfr-io/privacy/ecfr-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ecfr-io-privacy-policy.yml
 created: '2026-10-30'
 description: eCFR.io provides free, read‑only JSON API and MCP server access to the Electronic Code of Federal Regulations (eCFR). Users can search, browse, and retrieve current and historical federal regulations without authentication. The service includes an OpenAPI specification, developer guides, and example usage, supporting cross‑origin requests for applications and AI agents.
 layout: provider
@@ -140,14 +162,14 @@ modified: '2026-10-30'
 name: ecfr-io
 nav: Providers
 network: true
-overview: 'ecfr-io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Document API, Search API, and Titles API. Tagged areas include Government, Law, Regulations, Open Data, and Free.
+overview: 'ecfr-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Document API, Search API, and Titles API. Tagged areas include Government, Law, Regulations, Open Data, and Free.
 
 
   The ecfr-io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ecfr-io''s developer surface includes documentation, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 5
+  ecfr-io''s developer surface includes documentation, API reference, getting-started guide, and 15 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -163,21 +185,32 @@ rules:
   slug: ecfr-io-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 34.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.8
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 26.1
     contract_governance: 18.2
-    contract_quality: 41.0
-    developer_ergonomics: 20.7
-    discoverability: 69.6
+    contract_quality: 47.6
+    developer_ergonomics: 35.0
+    discoverability: 81.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -185,7 +218,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.3
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -194,17 +227,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -212,7 +245,7 @@ score:
 screenshot: https://apis.io/screenshots/ecfr-io/ecfr-io-2026-11-03T131255.png
 security:
 - kind: domain-security
-  name: Ecfr Io Domain Security
+  name: ecfr-io Domain Security
   slug: ecfr-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: ecfr-io

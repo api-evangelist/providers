@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SuperTest is a Node.js library for testing HTTP servers by providing a high-level abstraction for HTTP assertions with a fluent API built on SuperAgent. Supports GET, POST, PUT, DELETE, PATCH HTTP met
@@ -99,15 +103,15 @@ created: '2026-03-25'
 description: SuperTest is a Node.js library for testing HTTP servers by providing a high-level abstraction for HTTP assertions with a fluent API built on SuperAgent. Maintained by the Forward Email / ladjs open source organization, SuperTest allows developers to pass any http.Server or Express/Koa application and test HTTP requests and responses with chained assertions. It is widely used with Mocha, Jest, and other JavaScript testing frameworks for integration and end-to-end API testing.
 examples:
 - key_count: 4
-  name: Supertest Get Request Example
+  name: SuperTest Get Request Example
   slug: supertest-get-request-example
 - key_count: 4
-  name: Supertest Post Request Example
+  name: SuperTest Post Request Example
   slug: supertest-post-request-example
 finops:
 - has_sources: false
   method: generated
-  name: Supertest Finops
+  name: SuperTest Finops
   primary_unit: request
   service_category: API
   slug: supertest-finops
@@ -118,7 +122,7 @@ json_schemas:
   property_count: 8
   slug: supertest-test-config
 json_structures:
-- name: Supertest Test Config Structure
+- name: SuperTest Test Config Structure
   property_count: 0
   slug: supertest-test-config-structure
 jsonld:
@@ -139,13 +143,13 @@ overview: 'SuperTest is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   SuperTest''s developer surface includes documentation, release notes, and 10 more developer resources.'
 plans:
-- name: Supertest Plans Pricing
+- name: SuperTest Plans Pricing
   plan_count: 3
   slug: supertest-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Supertest Rate Limits
+  name: SuperTest Rate Limits
   slug: supertest-rate-limits
 rules:
 - authorship: generated
@@ -161,7 +165,23 @@ rules:
   slug: supertest-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 4.38
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 21.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.01
   coverage:
     artifact_dirs: 12
     catalog_earned: 59.2
@@ -171,24 +191,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 17.9
+    contract_quality: 21.3
     developer_ergonomics: 9.5
-    discoverability: 57.1
-    operational_transparency: 26.3
+    discoverability: 64.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 22.9
+  previous_composite: 24.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -147,6 +151,26 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/Atmosic/openair
+- group: commercial
+  href: https://artifacts.apis.io/atmosic/terms/atmosic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atmosic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atmosic/privacy/atmosic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atmosic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atmosic/eligibility/atmosic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atmosic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmosic/data-license/atmosic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atmosic-data-license.yml
 created: '2026-08-02'
 description: 'Atmosic Technologies is a fabless semiconductor company headquartered in San Jose, California that designs ultra-low-power wireless system-on-chips for the Internet of Things, with the stated goal of radically reducing — and in some deployments eliminating — device dependence on batteries. Its ATM2, ATM3, ATM33/e and ATM34/e families combine Bluetooth LE (plus 802.15.4 for Thread, Matter and Zigbee on the ATM34/e) radios with an Arm Cortex-M33F application processor, Arm TrustZone, cryptographic accelerators, and patented energy-harvesting and controlled wake-up receiver technology. Design wins include Samsung''s SmartTag2 and Google Android TV remote controls. Atmosic ships an EMBEDDED developer surface rather than a public web API: the open-source OpenAir SDK built on the Zephyr RTOS and distributed from the Atmosic GitHub organization as a west manifest, a published AT command set for host control of BLE peripheral, central and GATT roles, an atm_isp protobuf schema describing
   the in-system-programming archive format, desktop programming and RF utilities, DevTools mobile apps, evaluation kits, and an NDA-gated customer portal for the commercial SDK and datasheets.'
@@ -159,13 +183,24 @@ network: true
 overview: 'Atmosic is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Bluetooth Low Energy, Wireless, and Energy Harvesting.
 
 
-  Atmosic''s developer surface includes CLI, changelog, documentation, getting-started guide, API reference, support, engineering blog, and 17 more developer resources.'
-random_paper: 8
+  Atmosic''s developer surface includes CLI, changelog, documentation, getting-started guide, API reference, support, engineering blog, and 21 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 34.9
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 38.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.89
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -173,12 +208,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 59.5
     discoverability: 55.4
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -186,7 +221,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.9
+  previous_composite: 37.9
   provenance:
     conformance: first-party
   regulatory:
@@ -194,9 +229,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

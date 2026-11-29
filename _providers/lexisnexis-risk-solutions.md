@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: C.L.U.E. Auto is a contributory claim-history information exchange containing up to seven years of personal automobile claims matching the search criteria, used by carriers during quoting and underwri
@@ -228,6 +232,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lexisnexis-risk-solutions-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lexisnexis-risk-solutions/terms/lexisnexis-risk-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lexisnexis-risk-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lexisnexis-risk-solutions/privacy/lexisnexis-risk-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lexisnexis-risk-solutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lexisnexis-risk-solutions/eligibility/lexisnexis-risk-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lexisnexis-risk-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lexisnexis-risk-solutions/ai-preferences/lexisnexis-risk-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lexisnexis-risk-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lexisnexis-risk-solutions/data-license/lexisnexis-risk-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lexisnexis-risk-solutions-data-license.yml
 created: '2026-07-25'
 description: 'LexisNexis Risk Solutions is the risk-data and analytics arm of RELX, headquartered in Alpharetta, Georgia, and one of the small number of intermediaries that sit between United States property and casualty carriers and the distribution channel. In insurance it does not underwrite risk; it sells the contributory databases and scores that carriers rate against — C.L.U.E. Auto claims history, Current Carrier prior-coverage verification, Motor Vehicle Records across all fifty states, Driver Discovery undisclosed-driver detection, InsurView public-records attributes and VIN Services vehicle data — alongside telematics exchange, data prefill, fraud detection, claims and life-insurance underwriting products. Because the United States has no federal insurance regulator and no open-insurance mandate, value in this market accrued to exactly this layer rather than to the carriers, and LexisNexis Risk reaches its customers through carrier policy-administration and rating systems (a Guidewire
   PolicyCenter marketplace listing for Motor Vehicle Records is the visible example) rather than through an open API. Its API posture reflects that: a real first-party developer portal exists at developer.lexisnexisrisk.com, built on SwaggerHub Portal, and it publicly enumerates six insurance API products with descriptions — but every product page redirects an anonymous visitor to a session-expired login screen. No OpenAPI or Swagger definition, no base URL, no scopes, no webhook catalog and no Postman collection are published to the open web. Access is contract-first and partner-gated; the six entries below are recorded as named, first-party-documented API products whose reference documentation is behind authentication.'
@@ -240,13 +269,24 @@ network: true
 overview: 'LexisNexis Risk Solutions is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Risk Data, Property and Casualty, and Underwriting.
 
 
-  LexisNexis Risk Solutions'' developer surface includes documentation, support, engineering blog, authentication, sandbox, and 32 more developer resources.'
-random_paper: 23
+  LexisNexis Risk Solutions'' developer surface includes documentation, support, engineering blog, authentication, sandbox, and 37 more developer resources.'
+random_paper: 13
 score:
   band: thin
-  composite: 35.0
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 35.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.36
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -254,12 +294,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 62.5
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -267,7 +307,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.0
+  previous_composite: 37.4
   provenance:
     conformance: first-party
   regulatory:
@@ -276,8 +316,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,19 +326,19 @@ score:
 screenshot: https://apis.io/screenshots/lexisnexis-risk-solutions/lexisnexis-risk-solutions-2026-07-25T224959.png
 security:
 - kind: authentication
-  name: Lexisnexis Risk Solutions Authentication
+  name: LexisNexis Risk Solutions Authentication
   slug: lexisnexis-risk-solutions-authentication
   summary_line: oauth1/oauth2 · 2 schemes
 - kind: domain-security
-  name: Lexisnexis Risk Solutions Domain Security
+  name: LexisNexis Risk Solutions Domain Security
   slug: lexisnexis-risk-solutions-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lexisnexis Risk Solutions Vulnerability Disclosure
+  name: LexisNexis Risk Solutions Vulnerability Disclosure
   slug: lexisnexis-risk-solutions-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Lexisnexis Risk Solutions Trust Center
+  name: LexisNexis Risk Solutions Trust Center
   slug: lexisnexis-risk-solutions-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: lexisnexis-risk-solutions

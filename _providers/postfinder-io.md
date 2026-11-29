@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Postfinder Io Agentic Access
+  name: Postfinder Agentic Access
   operation_count: 12
   slug: postfinder-io-agentic-access
   summary_line: 12 operations
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://api.postfinder.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'What is nearest a coordinate: the question most callers are asking.'
   name: Postfinder Nearby API
   slug: postfinder-io-nearby-api
 - baseURL: https://api.postfinder.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The directory as the site''s pages have it: countries, regions, suburbs and places.'
   name: Postfinder Places API
   slug: postfinder-io-places-api
@@ -63,16 +69,23 @@ apis:
   slug: postfinder-io-postcodes-api
 - baseURL: https://api.postfinder.io
   baseurl_source: declared
+  conformant_ops: 0
   description: This document.
   name: Postfinder Reference API
   slug: postfinder-io-reference-api
 - baseURL: https://api.postfinder.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Turn what somebody typed into a suburb or a place.
   name: Postfinder Search API
   slug: postfinder-io-search-api
 artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/postfinder-io/mcp/postfinder-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/postfinder-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/postfinder-io/agentic-access/postfinder-io-agentic-access.yml
   title: ''
@@ -162,6 +175,31 @@ common:
   title: ''
   type: Documentation
   url: https://postfinder.io/api/
+- group: commercial
+  href: https://artifacts.apis.io/postfinder-io/terms/postfinder-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postfinder-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postfinder-io/privacy/postfinder-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postfinder-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/postfinder-io/eligibility/postfinder-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/postfinder-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/postfinder-io/ai-preferences/postfinder-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postfinder-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postfinder-io/data-license/postfinder-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postfinder-io-data-license.yml
 created: '2026-10-02'
 description: Postfinder provides an API for Australian address autocomplete and location lookup of post offices, parcel lockers, carrier drop‑off points and street post boxes. The service aggregates data from Australia Post, OpenStreetMap and carrier feeds, offering opening hours, addresses, maps and postcode lookup. Users can search by suburb, street address or postcode, and also browse locations by state or country, covering Australia, Canada, New Zealand, the United Kingdom and the United States. The API returns structured JSON suitable for integration into e‑commerce, logistics and mapping applications.
 image: https://postfinder.io/og.png
@@ -194,14 +232,14 @@ modified: '2026-10-02'
 name: Postfinder
 nav: Providers
 network: true
-overview: 'Postfinder publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Nearby API, Places API, Postcodes API, and 2 more. Tagged areas include Company, Address, Autocomplete, Logistics, and Australia.
+overview: 'Postfinder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Nearby API, Places API, Postcodes API, and 2 more. Tagged areas include Company, Address, Autocomplete, Logistics, and Australia.
 
 
   The Postfinder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Postfinder''s developer surface includes documentation and 18 more developer resources.'
-random_paper: 3
+  Postfinder''s developer surface includes documentation and 24 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -216,23 +254,34 @@ rules:
     warn: 0
   slug: postfinder-io-rules
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.08
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 38.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 65.2
     contract_governance: 19.7
-    contract_quality: 67.7
-    developer_ergonomics: 16.7
-    discoverability: 73.2
-    operational_transparency: 2.6
+    contract_quality: 76.0
+    developer_ergonomics: 26.2
+    discoverability: 81.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +289,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 43.1
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -249,16 +298,16 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 5
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -266,7 +315,7 @@ score:
 screenshot: https://apis.io/screenshots/postfinder-io/postfinder-io-2026-10-11T112723.png
 security:
 - kind: domain-security
-  name: Postfinder Io Domain Security
+  name: Postfinder Domain Security
   slug: postfinder-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: postfinder-io

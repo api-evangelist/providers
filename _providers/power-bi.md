@@ -18,37 +18,41 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
-  human_in_the_loop: 0
-  name: Power Bi Agentic Access
-  operation_count: 36
+- acting_count: 153
+  human_in_the_loop: 1
+  name: Power BI Agentic Access
+  operation_count: 332
   slug: power-bi-agentic-access
-  summary_line: 36 operations · 14 acting
+  summary_line: 332 operations · 153 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: Microsoft-hosted (preview) and local stdio (GA) MCP server that lets AI agents create, change, validate and document Power BI semantic models, run DAX, and work with TMDL and PBIP files.
@@ -413,66 +417,275 @@ apis:
   baseurl_source: declared
   description: The Admin API from Power BI — 55 operation(s) for admin.
   name: Power BI Admin API
+  phrasing_intents:
+  - id: WorkspaceInfo_PostWorkspaceInfo
+    intent: Scan workspaces for metadata
+    question: How do I get lineage and data source details for a list of workspaces?
+  - id: WorkspaceInfo_GetScanStatus
+    intent: Check a workspace metadata scan
+    question: Has my workspace metadata scan finished?
+  - id: WorkspaceInfo_GetScanResult
+    intent: Get results of a workspace metadata scan
+    question: Where do I get the results of a workspace metadata scan?
+  - id: WorkspaceInfo_GetModifiedWorkspaces
+    intent: List workspaces changed since a date
+    question: Which workspaces were changed since a given date?
+  - id: Capacities_AssignWorkspacesToCapacity
+    intent: Assign workspaces to a Premium capacity
+    question: How do I move workspaces onto a Premium capacity?
+  - id: Capacities_UnassignWorkspacesFromCapacity
+    intent: Unassign workspaces from capacity
+    question: How do I move workspaces off a Premium capacity?
+  - id: Datasets_GetDatasetsAsAdmin
+    intent: List all datasets in the organization
+    question: What datasets exist across the whole organization?
+  - id: Datasets_GetDatasourcesAsAdmin
+    intent: List data sources for a dataset
+    question: Which data sources feed a particular dataset?
+  phrasing_ops: 59
   slug: power-bi-admin-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The AvailableFeatures API from Power BI — 2 operation(s) for availablefeatures.
   name: Power BI Available Features API
+  phrasing_intents:
+  - id: AvailableFeatures_GetAvailableFeatures
+    intent: List features available to the user
+    question: Which Power BI features are available to me right now?
+  - id: AvailableFeatures_GetAvailableFeatureByName
+    intent: Check whether a feature is available
+    question: Is a particular feature enabled for my user?
+  phrasing_ops: 2
   slug: power-bi-availablefeatures-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The DataflowStorageAccounts API from Power BI — 2 operation(s) for dataflowstorageaccounts.
   name: Power BI Dataflow Storage Accounts API
+  phrasing_intents:
+  - id: DataflowStorageAccounts_GetDataflowStorageAccounts
+    intent: List dataflow storage accounts
+    question: Which dataflow storage accounts can I assign workspaces to?
+  - id: Groups_AssignToDataflowStorage
+    intent: Assign a workspace to a dataflow storage account
+    question: How do I assign a workspace to a dataflow storage account?
+  phrasing_ops: 2
   slug: power-bi-dataflowstorageaccounts-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The GoalNotes_(Preview) API from Power BI — 2 operation(s) for goalnotes_(preview).
   name: Power BI Goal Notes (Preview) API
+  phrasing_intents:
+  - id: GoalNotes_(Preview)_Post
+    intent: Add a note to a goal check-in
+    question: How do I add a note to a goal's check-in value?
+  - id: GoalNotes_(Preview)_PatchByID
+    intent: Update a goal check-in note
+    question: How do I edit a note on a goal check-in?
+  - id: GoalNotes_(Preview)_DeleteByID
+    intent: Delete a goal check-in note
+    question: How do I remove a note from a goal check-in?
+  phrasing_ops: 3
   slug: power-bi-goalnotes-preview-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The Goals_(Preview) API from Power BI — 7 operation(s) for goals_(preview).
   name: Power BI Goals (Preview) API
+  phrasing_intents:
+  - id: Goals_(Preview)_Get
+    intent: List goals on a scorecard
+    question: What goals are on a Power BI scorecard?
+  - id: Goals_(Preview)_Post
+    intent: Add a goal to a scorecard
+    question: How do I add a new goal to a Power BI scorecard?
+  - id: Goals_(Preview)_GetByID
+    intent: Get one goal from a scorecard
+    question: How do I read a single goal on a scorecard?
+  - id: Goals_(Preview)_PatchByID
+    intent: Update a goal on a scorecard
+    question: How do I change a goal's target date on a scorecard?
+  - id: Goals_(Preview)_DeleteByID
+    intent: Delete a goal from a scorecard
+    question: How do I delete a goal from a Power BI scorecard?
+  - id: Goals_(Preview)_GetRefreshHistory
+    intent: Read a goal's refresh history
+    question: When did a goal's values last refresh?
+  - id: Goals_(Preview)_DeleteGoalCurrentValueConnection
+    intent: Disconnect a goal's current value
+    question: How do I disconnect the current value from a goal?
+  - id: Goals_(Preview)_DeleteGoalTargetValueConnection
+    intent: Disconnect a goal's target value
+    question: How do I disconnect the target value from a goal?
+  phrasing_ops: 10
   slug: power-bi-goals-preview-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The GoalsStatusRules_(Preview) API from Power BI — 1 operation(s) for goalsstatusrules_(preview).
   name: Power BI Goals Status Rules (Preview) API
+  phrasing_intents:
+  - id: GoalsStatusRules_(Preview)_Get
+    intent: Get a goal's status rules
+    question: What status rules are defined for a goal?
+  - id: GoalsStatusRules_(Preview)_Post
+    intent: Set a goal's status rules
+    question: How do I define what status a goal gets when its metric crosses a threshold?
+  - id: GoalsStatusRules_(Preview)_Delete
+    intent: Remove a goal's status rules
+    question: How do I clear the status rules from a goal?
+  phrasing_ops: 3
   slug: power-bi-goalsstatusrules-preview-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The GoalValues_(Preview) API from Power BI — 2 operation(s) for goalvalues_(preview).
   name: Power BI Goal Values (Preview) API
+  phrasing_intents:
+  - id: GoalValues_(Preview)_Get
+    intent: List a goal's value check-ins
+    question: What values have been recorded for a goal over time?
+  - id: GoalValues_(Preview)_Post
+    intent: Record a goal value check-in
+    question: How do I record a team's progress against a goal?
+  - id: GoalValues_(Preview)_GetByID
+    intent: Read one goal value check-in by date
+    question: What value was recorded for a goal on a specific day?
+  - id: GoalValues_(Preview)_PatchByID
+    intent: Update a goal value check-in
+    question: Can I correct a goal value I already recorded?
+  - id: GoalValues_(Preview)_DeleteByID
+    intent: Delete a goal value check-in
+    question: How do I remove a goal check-in I recorded by mistake?
+  phrasing_ops: 5
   slug: power-bi-goalvalues-preview-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The Pipelines API from Power BI — 12 operation(s) for pipelines.
   name: Power BI Pipelines API
+  phrasing_intents:
+  - id: Pipelines_GetPipelines
+    intent: List deployment pipelines
+    question: Which deployment pipelines do I have access to?
+  - id: Pipelines_CreatePipeline
+    intent: Create a deployment pipeline
+    question: How do I create a new deployment pipeline?
+  - id: Pipelines_GetPipeline
+    intent: Get a deployment pipeline
+    question: What are the details of one deployment pipeline?
+  - id: Pipelines_UpdatePipeline
+    intent: Update a deployment pipeline
+    question: Can I rename an existing deployment pipeline?
+  - id: Pipelines_DeletePipeline
+    intent: Delete a deployment pipeline
+    question: How do I delete a deployment pipeline?
+  - id: Pipelines_GetPipelineUsers
+    intent: List users with access to a pipeline
+    question: Who has access to a given deployment pipeline?
+  - id: Pipelines_UpdatePipelineUser
+    intent: Grant a user access to a pipeline
+    question: How do I give a user access to a deployment pipeline?
+  - id: Pipelines_DeletePipelineUser
+    intent: Revoke a user's access to a pipeline
+    question: How do I remove a user's permissions from a deployment pipeline?
+  phrasing_ops: 16
   slug: power-bi-pipelines-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The Profiles API from Power BI — 2 operation(s) for profiles.
   name: Power BI Profiles API
+  phrasing_intents:
+  - id: Profiles_GetProfiles
+    intent: List my service principal profiles
+    question: Which service principal profiles do I have in my tenant?
+  - id: Profiles_CreateProfile
+    intent: Create a service principal profile
+    question: How do I create a new service principal profile for my app?
+  - id: Profiles_GetProfile
+    intent: Get a service principal profile
+    question: What are the details of one of my service principal profiles?
+  - id: Profiles_UpdateProfile
+    intent: Rename a service principal profile
+    question: Can I rename an existing service principal profile?
+  - id: Profiles_DeleteProfile
+    intent: Delete a service principal profile
+    question: How do I delete a service principal profile I no longer use?
+  phrasing_ops: 5
   slug: power-bi-profiles-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The PushDatasets API from Power BI — 8 operation(s) for pushdatasets.
   name: Power BI Push Datasets API
+  phrasing_intents:
+  - id: Datasets_PostDataset
+    intent: Create a push dataset in My workspace
+    question: How do I create a new push dataset in my own workspace?
+  - id: Datasets_GetTables
+    intent: List tables in a push dataset
+    question: What tables are in my push dataset?
+  - id: Datasets_PutTable
+    intent: Update a table's schema in My workspace
+    question: How do I change the column schema of a table in my own dataset?
+  - id: Datasets_PostRows
+    intent: Add rows to a table in My workspace
+    question: How do I push new data rows into a table of my own dataset?
+  - id: Datasets_DeleteRows
+    intent: Clear all rows from a table in My workspace
+    question: How do I empty a table in my own dataset?
+  - id: Datasets_PostDatasetInGroup
+    intent: Create a push dataset in a group workspace
+    question: How do I create a dataset in a shared group workspace?
+  - id: Datasets_GetTablesInGroup
+    intent: List tables in a dataset of a group workspace
+    question: What tables are in a dataset of a shared group workspace?
+  - id: Datasets_PutTableInGroup
+    intent: Update a table's schema in a group workspace
+    question: How do I change a table's schema in a shared group dataset?
+  phrasing_ops: 10
   slug: power-bi-pushdatasets-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The Scorecards_(Preview) API from Power BI — 4 operation(s) for scorecards_(preview).
   name: Power BI Scorecards (Preview) API
+  phrasing_intents:
+  - id: Scorecards_(Preview)_Get
+    intent: List scorecards in a workspace
+    question: Which scorecards exist in my Power BI workspace?
+  - id: Scorecards_(Preview)_Post
+    intent: Create a scorecard in a workspace
+    question: How do I create a new scorecard in a workspace?
+  - id: Scorecards_(Preview)_GetByID
+    intent: Get a scorecard by ID
+    question: What are the details of one scorecard?
+  - id: Scorecards_(Preview)_PatchByID
+    intent: Update a scorecard by ID
+    question: Can I rename an existing scorecard?
+  - id: Scorecards_(Preview)_DeleteByID
+    intent: Delete a scorecard by ID
+    question: How do I delete a scorecard?
+  - id: Scorecards_(Preview)_GetScorecardByReportId
+    intent: Find the scorecard behind a report
+    question: Which scorecard is linked to a given report?
+  - id: Scorecards_(Preview)_MoveGoals
+    intent: Reorder goals within a scorecard
+    question: How do I change the rank of a goal inside a scorecard?
+  phrasing_ops: 7
   slug: power-bi-scorecards-preview-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The TemplateApps API from Power BI — 1 operation(s) for templateapps.
   name: Power BI Template Apps API
+  phrasing_intents:
+  - id: TemplateApps_CreateInstallTicket
+    intent: Create a ticket to install a template app
+    question: How do I generate an install ticket for a template app?
+  phrasing_ops: 1
   slug: power-bi-templateapps-api
 - baseURL: https://api.powerbi.com
   baseurl_source: declared
   description: The Users API from Power BI — 1 operation(s) for users.
   name: Power BI Users API
+  phrasing_intents:
+  - id: Users_RefreshUserPermissions
+    intent: Refresh a user's permissions after granting them
+    question: Why can't a newly granted user see a workspace through the API?
+  phrasing_ops: 1
   slug: power-bi-users-api
 arazzos:
 - description: Walk from the dashboard list down to a single tile and capture the embed URL, report, and dataset it needs.
@@ -511,7 +724,7 @@ arazzos:
 - description: Create a workspace, add a principal with a specific access right, and verify the resulting membership.
   name: Power BI Provision a Workspace and Grant Access
   slug: power-bi-workspace-provision-access-workflow
-artifact_total: 306
+artifact_total: 345
 collections:
 - collection_type: postman
   name: Power BI REST Dashboards API
@@ -557,6 +770,11 @@ common:
   title: ''
   type: Deprecation
   url: https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-analytics-power-bi-changelog
+- group: agent
+  href: https://artifacts.apis.io/power-bi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/rules/power-bi-spectral-rules.yml
   title: ''
@@ -920,230 +1138,240 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/power-bi-workspace-access-review-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/power-bi/terms/power-bi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/power-bi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/power-bi/eligibility/power-bi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/power-bi-eligibility.yml
 created: '2024'
 description: Microsoft Power BI is a business analytics service that delivers insights to enable fast, informed decisions. It provides interactive visualizations and business intelligence capabilities with an interface simple enough for end users to create their own reports and dashboards.
 examples:
 - key_count: 6
-  name: Power Bi Addgroupuser Example
+  name: Power BI Addgroupuser Example
   slug: power-bi-addgroupuser-example
 - key_count: 6
-  name: Power Bi Clonereport Example
+  name: Power BI Clonereport Example
   slug: power-bi-clonereport-example
 - key_count: 6
-  name: Power Bi Createdashboard Example
+  name: Power BI Createdashboard Example
   slug: power-bi-createdashboard-example
 - key_count: 6
-  name: Power Bi Createdataset Example
+  name: Power BI Createdataset Example
   slug: power-bi-createdataset-example
 - key_count: 6
-  name: Power Bi Creategroup Example
+  name: Power BI Creategroup Example
   slug: power-bi-creategroup-example
 - key_count: 6
-  name: Power Bi Createimportingroup Example
+  name: Power BI Createimportingroup Example
   slug: power-bi-createimportingroup-example
 - key_count: 6
-  name: Power Bi Deletedataset Example
+  name: Power BI Deletedataset Example
   slug: power-bi-deletedataset-example
 - key_count: 6
-  name: Power Bi Deletegroup Example
+  name: Power BI Deletegroup Example
   slug: power-bi-deletegroup-example
 - key_count: 6
-  name: Power Bi Deletegroupuser Example
+  name: Power BI Deletegroupuser Example
   slug: power-bi-deletegroupuser-example
 - key_count: 6
-  name: Power Bi Deletereport Example
+  name: Power BI Deletereport Example
   slug: power-bi-deletereport-example
 - key_count: 6
-  name: Power Bi Exportreport Example
+  name: Power BI Exportreport Example
   slug: power-bi-exportreport-example
 - key_count: 6
-  name: Power Bi Getdashboard Example
+  name: Power BI Getdashboard Example
   slug: power-bi-getdashboard-example
 - key_count: 6
-  name: Power Bi Getdashboards Example
+  name: Power BI Getdashboards Example
   slug: power-bi-getdashboards-example
 - key_count: 6
-  name: Power Bi Getdashboardsingroup Example
+  name: Power BI Getdashboardsingroup Example
   slug: power-bi-getdashboardsingroup-example
 - key_count: 6
-  name: Power Bi Getdataset Example
+  name: Power BI Getdataset Example
   slug: power-bi-getdataset-example
 - key_count: 6
-  name: Power Bi Getdatasets Example
+  name: Power BI Getdatasets Example
   slug: power-bi-getdatasets-example
 - key_count: 6
-  name: Power Bi Getdatasetsingroup Example
+  name: Power BI Getdatasetsingroup Example
   slug: power-bi-getdatasetsingroup-example
 - key_count: 6
-  name: Power Bi Getdatasources Example
+  name: Power BI Getdatasources Example
   slug: power-bi-getdatasources-example
 - key_count: 6
-  name: Power Bi Getgateway Example
+  name: Power BI Getgateway Example
   slug: power-bi-getgateway-example
 - key_count: 6
-  name: Power Bi Getgatewaydatasources Example
+  name: Power BI Getgatewaydatasources Example
   slug: power-bi-getgatewaydatasources-example
 - key_count: 6
-  name: Power Bi Getgateways Example
+  name: Power BI Getgateways Example
   slug: power-bi-getgateways-example
 - key_count: 6
-  name: Power Bi Getgroups Example
+  name: Power BI Getgroups Example
   slug: power-bi-getgroups-example
 - key_count: 6
-  name: Power Bi Getgroupusers Example
+  name: Power BI Getgroupusers Example
   slug: power-bi-getgroupusers-example
 - key_count: 6
-  name: Power Bi Getimportsingroup Example
+  name: Power BI Getimportsingroup Example
   slug: power-bi-getimportsingroup-example
 - key_count: 6
-  name: Power Bi Getpages Example
+  name: Power BI Getpages Example
   slug: power-bi-getpages-example
 - key_count: 6
-  name: Power Bi Getparameters Example
+  name: Power BI Getparameters Example
   slug: power-bi-getparameters-example
 - key_count: 6
-  name: Power Bi Getrefreshhistory Example
+  name: Power BI Getrefreshhistory Example
   slug: power-bi-getrefreshhistory-example
 - key_count: 6
-  name: Power Bi Getreport Example
+  name: Power BI Getreport Example
   slug: power-bi-getreport-example
 - key_count: 6
-  name: Power Bi Getreports Example
+  name: Power BI Getreports Example
   slug: power-bi-getreports-example
 - key_count: 6
-  name: Power Bi Getreportsingroup Example
+  name: Power BI Getreportsingroup Example
   slug: power-bi-getreportsingroup-example
 - key_count: 6
-  name: Power Bi Gettile Example
+  name: Power BI Gettile Example
   slug: power-bi-gettile-example
 - key_count: 6
-  name: Power Bi Gettiles Example
+  name: Power BI Gettiles Example
   slug: power-bi-gettiles-example
 - key_count: 6
-  name: Power Bi Rebindreport Example
+  name: Power BI Rebindreport Example
   slug: power-bi-rebindreport-example
 - key_count: 6
-  name: Power Bi Refreshdataset Example
+  name: Power BI Refreshdataset Example
   slug: power-bi-refreshdataset-example
 - key_count: 3
-  name: Power Bi Rest Clone Report Request Example
+  name: Power BI Rest Clone Report Request Example
   slug: power-bi-rest-clone-report-request-example
 - key_count: 5
-  name: Power Bi Rest Column Example
+  name: Power BI Rest Column Example
   slug: power-bi-rest-column-example
 - key_count: 1
-  name: Power Bi Rest Create Dashboard Request Example
+  name: Power BI Rest Create Dashboard Request Example
   slug: power-bi-rest-create-dashboard-request-example
 - key_count: 4
-  name: Power Bi Rest Create Dataset Request Example
+  name: Power BI Rest Create Dataset Request Example
   slug: power-bi-rest-create-dataset-request-example
 - key_count: 1
-  name: Power Bi Rest Create Group Request Example
+  name: Power BI Rest Create Group Request Example
   slug: power-bi-rest-create-group-request-example
 - key_count: 6
-  name: Power Bi Rest Dashboard Example
+  name: Power BI Rest Dashboard Example
   slug: power-bi-rest-dashboard-example
 - key_count: 2
-  name: Power Bi Rest Dashboard List Example
+  name: Power BI Rest Dashboard List Example
   slug: power-bi-rest-dashboard-list-example
 - key_count: 14
-  name: Power Bi Rest Dataset Example
+  name: Power BI Rest Dataset Example
   slug: power-bi-rest-dataset-example
 - key_count: 2
-  name: Power Bi Rest Dataset List Example
+  name: Power BI Rest Dataset List Example
   slug: power-bi-rest-dataset-list-example
 - key_count: 4
-  name: Power Bi Rest Datasource Example
+  name: Power BI Rest Datasource Example
   slug: power-bi-rest-datasource-example
 - key_count: 2
-  name: Power Bi Rest Datasource List Example
+  name: Power BI Rest Datasource List Example
   slug: power-bi-rest-datasource-list-example
 - key_count: 1
-  name: Power Bi Rest Error Response Example
+  name: Power BI Rest Error Response Example
   slug: power-bi-rest-error-response-example
 - key_count: 6
-  name: Power Bi Rest Gateway Datasource Example
+  name: Power BI Rest Gateway Datasource Example
   slug: power-bi-rest-gateway-datasource-example
 - key_count: 2
-  name: Power Bi Rest Gateway Datasource List Example
+  name: Power BI Rest Gateway Datasource List Example
   slug: power-bi-rest-gateway-datasource-list-example
 - key_count: 5
-  name: Power Bi Rest Gateway Example
+  name: Power BI Rest Gateway Example
   slug: power-bi-rest-gateway-example
 - key_count: 2
-  name: Power Bi Rest Gateway List Example
+  name: Power BI Rest Gateway List Example
   slug: power-bi-rest-gateway-list-example
 - key_count: 7
-  name: Power Bi Rest Group Example
+  name: Power BI Rest Group Example
   slug: power-bi-rest-group-example
 - key_count: 2
-  name: Power Bi Rest Group List Example
+  name: Power BI Rest Group List Example
   slug: power-bi-rest-group-list-example
 - key_count: 6
-  name: Power Bi Rest Group User Example
+  name: Power BI Rest Group User Example
   slug: power-bi-rest-group-user-example
 - key_count: 2
-  name: Power Bi Rest Group User List Example
+  name: Power BI Rest Group User List Example
   slug: power-bi-rest-group-user-list-example
 - key_count: 7
-  name: Power Bi Rest Import Example
+  name: Power BI Rest Import Example
   slug: power-bi-rest-import-example
 - key_count: 2
-  name: Power Bi Rest Import List Example
+  name: Power BI Rest Import List Example
   slug: power-bi-rest-import-list-example
 - key_count: 4
-  name: Power Bi Rest Measure Example
+  name: Power BI Rest Measure Example
   slug: power-bi-rest-measure-example
 - key_count: 3
-  name: Power Bi Rest Page Example
+  name: Power BI Rest Page Example
   slug: power-bi-rest-page-example
 - key_count: 2
-  name: Power Bi Rest Page List Example
+  name: Power BI Rest Page List Example
   slug: power-bi-rest-page-list-example
 - key_count: 5
-  name: Power Bi Rest Parameter Example
+  name: Power BI Rest Parameter Example
   slug: power-bi-rest-parameter-example
 - key_count: 2
-  name: Power Bi Rest Parameter List Example
+  name: Power BI Rest Parameter List Example
   slug: power-bi-rest-parameter-list-example
 - key_count: 1
-  name: Power Bi Rest Rebind Report Request Example
+  name: Power BI Rest Rebind Report Request Example
   slug: power-bi-rest-rebind-report-request-example
 - key_count: 7
-  name: Power Bi Rest Refresh Example
+  name: Power BI Rest Refresh Example
   slug: power-bi-rest-refresh-example
 - key_count: 2
-  name: Power Bi Rest Refresh List Example
+  name: Power BI Rest Refresh List Example
   slug: power-bi-rest-refresh-list-example
 - key_count: 5
-  name: Power Bi Rest Refresh Request Example
+  name: Power BI Rest Refresh Request Example
   slug: power-bi-rest-refresh-request-example
 - key_count: 6
-  name: Power Bi Rest Relationship Example
+  name: Power BI Rest Relationship Example
   slug: power-bi-rest-relationship-example
 - key_count: 10
-  name: Power Bi Rest Report Example
+  name: Power BI Rest Report Example
   slug: power-bi-rest-report-example
 - key_count: 2
-  name: Power Bi Rest Report List Example
+  name: Power BI Rest Report List Example
   slug: power-bi-rest-report-list-example
 - key_count: 4
-  name: Power Bi Rest Table Example
+  name: Power BI Rest Table Example
   slug: power-bi-rest-table-example
 - key_count: 9
-  name: Power Bi Rest Tile Example
+  name: Power BI Rest Tile Example
   slug: power-bi-rest-tile-example
 - key_count: 2
-  name: Power Bi Rest Tile List Example
+  name: Power BI Rest Tile List Example
   slug: power-bi-rest-tile-list-example
 - key_count: 1
-  name: Power Bi Rest Update Parameters Request Example
+  name: Power BI Rest Update Parameters Request Example
   slug: power-bi-rest-update-parameters-request-example
 - key_count: 6
-  name: Power Bi Updategroupuser Example
+  name: Power BI Updategroupuser Example
   slug: power-bi-updategroupuser-example
 - key_count: 6
-  name: Power Bi Updateparameters Example
+  name: Power BI Updateparameters Example
   slug: power-bi-updateparameters-example
 features:
 - description: Create and share interactive dashboards with real-time data visualizations and drill-down capabilities.
@@ -1165,7 +1393,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Power Bi Finops
+  name: Power BI Finops
   primary_unit: ''
   service_category: ''
   slug: power-bi-finops
@@ -1189,6 +1417,18 @@ integrations:
 - description: Connect to Salesforce data with native connectors for CRM analytics and reporting.
   name: Salesforce
 json_schemas:
+- name: ActivityEventResponse
+  property_count: 3
+  slug: power-bi-activity-event-response
+- name: AssignToDataflowStorageRequest
+  property_count: 1
+  slug: power-bi-assign-to-dataflow-storage-request
+- name: AvailableFeature
+  property_count: 4
+  slug: power-bi-available-feature
+- name: AvailableFeatures
+  property_count: 2
+  slug: power-bi-available-features
 - name: CloneReportRequest
   property_count: 3
   slug: power-bi-clone-report-request
@@ -1204,6 +1444,15 @@ json_schemas:
 - name: CreateDatasetRequest
   property_count: 4
   slug: power-bi-create-dataset-request
+- name: CreateInstallTicketRequest
+  property_count: 1
+  slug: power-bi-create-install-ticket-request
+- name: CreateOrUpdateProfileRequest
+  property_count: 1
+  slug: power-bi-create-or-update-profile-request
+- name: CreatePipelineRequest
+  property_count: 2
+  slug: power-bi-create-pipeline-request
 - name: CreateDashboardRequest
   property_count: 1
   slug: power-bi-createdashboardrequest
@@ -1222,6 +1471,9 @@ json_schemas:
 - name: DashboardList
   property_count: 2
   slug: power-bi-dashboardlist
+- name: DataflowStorageAccounts
+  property_count: 2
+  slug: power-bi-dataflow-storage-accounts
 - name: DatasetList
   property_count: 2
   slug: power-bi-dataset-list
@@ -1264,6 +1516,42 @@ json_schemas:
 - name: GenericObject
   property_count: 0
   slug: power-bi-generic-object
+- name: GoalCreateRequest
+  property_count: 6
+  slug: power-bi-goal-create-request
+- name: GoalNoteRequest
+  property_count: 1
+  slug: power-bi-goal-note-request
+- name: GoalNote
+  property_count: 8
+  slug: power-bi-goal-note
+- name: GoalRefreshHistories
+  property_count: 2
+  slug: power-bi-goal-refresh-histories
+- name: Goal
+  property_count: 19
+  slug: power-bi-goal
+- name: GoalValueCreateRequest
+  property_count: 6
+  slug: power-bi-goal-value-create-request
+- name: GoalValue
+  property_count: 13
+  slug: power-bi-goal-value
+- name: GoalValues
+  property_count: 2
+  slug: power-bi-goal-values
+- name: GoalsMoveRequest
+  property_count: 4
+  slug: power-bi-goals-move-request
+- name: Goals.Rules.GoalStatusRules
+  property_count: 5
+  slug: power-bi-goals-rules-goal-status-rules
+- name: Goals.Rules.GoalStatusRulesUpdateRequest
+  property_count: 2
+  slug: power-bi-goals-rules-goal-status-rules-update-request
+- name: Goals
+  property_count: 2
+  slug: power-bi-goals
 - name: GroupList
   property_count: 2
   slug: power-bi-group-list
@@ -1291,6 +1579,18 @@ json_schemas:
 - name: ImportList
   property_count: 2
   slug: power-bi-importlist
+- name: InformationProtectionArtifactsChangeLabel
+  property_count: 4
+  slug: power-bi-information-protection-artifacts-change-label
+- name: InformationProtectionChangeLabelDetails
+  property_count: 4
+  slug: power-bi-information-protection-change-label-details
+- name: InformationProtectionChangeLabelResponse
+  property_count: 4
+  slug: power-bi-information-protection-change-label-response
+- name: InstallTicket
+  property_count: 3
+  slug: power-bi-install-ticket
 - name: Measure
   property_count: 4
   slug: power-bi-measure
@@ -1309,6 +1609,18 @@ json_schemas:
 - name: ParameterList
   property_count: 2
   slug: power-bi-parameterlist
+- name: PipelineOperation
+  property_count: 12
+  slug: power-bi-pipeline-operation
+- name: PipelineStageArtifacts
+  property_count: 5
+  slug: power-bi-pipeline-stage-artifacts
+- name: PipelineUser
+  property_count: 3
+  slug: power-bi-pipeline-user
+- name: PostRowsRequest
+  property_count: 1
+  slug: power-bi-post-rows-request
 - name: RebindReportRequest
   property_count: 1
   slug: power-bi-rebind-report-request
@@ -1456,9 +1768,33 @@ json_schemas:
 - name: UpdateParametersRequest
   property_count: 1
   slug: power-bi-rest-update-parameters-request
+- name: ScorecardCreateRequest
+  property_count: 3
+  slug: power-bi-scorecard-create-request
+- name: Scorecard
+  property_count: 12
+  slug: power-bi-scorecard
+- name: Scorecards
+  property_count: 4
+  slug: power-bi-scorecards
+- name: SelectiveDeployRequest
+  property_count: 11
+  slug: power-bi-selective-deploy-request
+- name: ServicePrincipalProfile
+  property_count: 2
+  slug: power-bi-service-principal-profile
+- name: ServicePrincipalProfiles
+  property_count: 2
+  slug: power-bi-service-principal-profiles
 - name: Table
   property_count: 4
   slug: power-bi-table
+- name: Tables
+  property_count: 2
+  slug: power-bi-tables
+- name: TenantKey
+  property_count: 6
+  slug: power-bi-tenant-key
 - name: TileList
   property_count: 2
   slug: power-bi-tile-list
@@ -1471,125 +1807,128 @@ json_schemas:
 - name: UpdateParametersRequest
   property_count: 1
   slug: power-bi-update-parameters-request
+- name: UpdatePipelineRequest
+  property_count: 2
+  slug: power-bi-update-pipeline-request
 - name: UpdateParametersRequest
   property_count: 1
   slug: power-bi-updateparametersrequest
 json_structures:
-- name: Power Bi Rest Clone Report Request Structure
+- name: Power BI Rest Clone Report Request Structure
   property_count: 3
   slug: power-bi-rest-clone-report-request-structure
-- name: Power Bi Rest Column Structure
+- name: Power BI Rest Column Structure
   property_count: 5
   slug: power-bi-rest-column-structure
-- name: Power Bi Rest Create Dashboard Request Structure
+- name: Power BI Rest Create Dashboard Request Structure
   property_count: 1
   slug: power-bi-rest-create-dashboard-request-structure
-- name: Power Bi Rest Create Dataset Request Structure
+- name: Power BI Rest Create Dataset Request Structure
   property_count: 4
   slug: power-bi-rest-create-dataset-request-structure
-- name: Power Bi Rest Create Group Request Structure
+- name: Power BI Rest Create Group Request Structure
   property_count: 1
   slug: power-bi-rest-create-group-request-structure
-- name: Power Bi Rest Dashboard List Structure
+- name: Power BI Rest Dashboard List Structure
   property_count: 2
   slug: power-bi-rest-dashboard-list-structure
-- name: Power Bi Rest Dashboard Structure
+- name: Power BI Rest Dashboard Structure
   property_count: 6
   slug: power-bi-rest-dashboard-structure
-- name: Power Bi Rest Dataset List Structure
+- name: Power BI Rest Dataset List Structure
   property_count: 2
   slug: power-bi-rest-dataset-list-structure
-- name: Power Bi Rest Dataset Structure
+- name: Power BI Rest Dataset Structure
   property_count: 14
   slug: power-bi-rest-dataset-structure
-- name: Power Bi Rest Datasource List Structure
+- name: Power BI Rest Datasource List Structure
   property_count: 2
   slug: power-bi-rest-datasource-list-structure
-- name: Power Bi Rest Datasource Structure
+- name: Power BI Rest Datasource Structure
   property_count: 4
   slug: power-bi-rest-datasource-structure
-- name: Power Bi Rest Error Response Structure
+- name: Power BI Rest Error Response Structure
   property_count: 1
   slug: power-bi-rest-error-response-structure
-- name: Power Bi Rest Gateway Datasource List Structure
+- name: Power BI Rest Gateway Datasource List Structure
   property_count: 2
   slug: power-bi-rest-gateway-datasource-list-structure
-- name: Power Bi Rest Gateway Datasource Structure
+- name: Power BI Rest Gateway Datasource Structure
   property_count: 6
   slug: power-bi-rest-gateway-datasource-structure
-- name: Power Bi Rest Gateway List Structure
+- name: Power BI Rest Gateway List Structure
   property_count: 2
   slug: power-bi-rest-gateway-list-structure
-- name: Power Bi Rest Gateway Structure
+- name: Power BI Rest Gateway Structure
   property_count: 5
   slug: power-bi-rest-gateway-structure
-- name: Power Bi Rest Group List Structure
+- name: Power BI Rest Group List Structure
   property_count: 2
   slug: power-bi-rest-group-list-structure
-- name: Power Bi Rest Group Structure
+- name: Power BI Rest Group Structure
   property_count: 7
   slug: power-bi-rest-group-structure
-- name: Power Bi Rest Group User List Structure
+- name: Power BI Rest Group User List Structure
   property_count: 2
   slug: power-bi-rest-group-user-list-structure
-- name: Power Bi Rest Group User Structure
+- name: Power BI Rest Group User Structure
   property_count: 6
   slug: power-bi-rest-group-user-structure
-- name: Power Bi Rest Import List Structure
+- name: Power BI Rest Import List Structure
   property_count: 2
   slug: power-bi-rest-import-list-structure
-- name: Power Bi Rest Import Structure
+- name: Power BI Rest Import Structure
   property_count: 7
   slug: power-bi-rest-import-structure
-- name: Power Bi Rest Measure Structure
+- name: Power BI Rest Measure Structure
   property_count: 4
   slug: power-bi-rest-measure-structure
-- name: Power Bi Rest Page List Structure
+- name: Power BI Rest Page List Structure
   property_count: 2
   slug: power-bi-rest-page-list-structure
-- name: Power Bi Rest Page Structure
+- name: Power BI Rest Page Structure
   property_count: 3
   slug: power-bi-rest-page-structure
-- name: Power Bi Rest Parameter List Structure
+- name: Power BI Rest Parameter List Structure
   property_count: 2
   slug: power-bi-rest-parameter-list-structure
-- name: Power Bi Rest Parameter Structure
+- name: Power BI Rest Parameter Structure
   property_count: 5
   slug: power-bi-rest-parameter-structure
-- name: Power Bi Rest Rebind Report Request Structure
+- name: Power BI Rest Rebind Report Request Structure
   property_count: 1
   slug: power-bi-rest-rebind-report-request-structure
-- name: Power Bi Rest Refresh List Structure
+- name: Power BI Rest Refresh List Structure
   property_count: 2
   slug: power-bi-rest-refresh-list-structure
-- name: Power Bi Rest Refresh Request Structure
+- name: Power BI Rest Refresh Request Structure
   property_count: 5
   slug: power-bi-rest-refresh-request-structure
-- name: Power Bi Rest Refresh Structure
+- name: Power BI Rest Refresh Structure
   property_count: 7
   slug: power-bi-rest-refresh-structure
-- name: Power Bi Rest Relationship Structure
+- name: Power BI Rest Relationship Structure
   property_count: 6
   slug: power-bi-rest-relationship-structure
-- name: Power Bi Rest Report List Structure
+- name: Power BI Rest Report List Structure
   property_count: 2
   slug: power-bi-rest-report-list-structure
-- name: Power Bi Rest Report Structure
+- name: Power BI Rest Report Structure
   property_count: 10
   slug: power-bi-rest-report-structure
-- name: Power Bi Rest Table Structure
+- name: Power BI Rest Table Structure
   property_count: 4
   slug: power-bi-rest-table-structure
-- name: Power Bi Rest Tile List Structure
+- name: Power BI Rest Tile List Structure
   property_count: 2
   slug: power-bi-rest-tile-list-structure
-- name: Power Bi Rest Tile Structure
+- name: Power BI Rest Tile Structure
   property_count: 9
   slug: power-bi-rest-tile-structure
-- name: Power Bi Rest Update Parameters Request Structure
+- name: Power BI Rest Update Parameters Request Structure
   property_count: 1
   slug: power-bi-rest-update-parameters-request-structure
-- name: Power Bi Structure
+- name: Power BI Structure
   property_count: 0
   slug: power-bi-structure
 jsonld:
@@ -1606,21 +1945,21 @@ modified: '2026-06-20'
 name: Power BI
 nav: Providers
 network: true
-overview: 'Power BI publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboards API, Datasets API, Gateways API, and 34 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Analysis, and Reporting.
+overview: 'Power BI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Dashboards API, Datasets API, Gateways API, and 34 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Analysis, and Reporting.
 
 
   The Power BI catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Power BI''s developer surface includes getting-started guide, authentication, sandbox, changelog, CLI, developer portal, engineering blog, and 73 more developer resources.'
+  Power BI''s developer surface includes getting-started guide, authentication, sandbox, changelog, CLI, developer portal, engineering blog, and 76 more developer resources.'
 plans:
-- name: Power Bi Plans Pricing
+- name: Power BI Plans Pricing
   plan_count: 8
   slug: power-bi-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Power Bi Rate Limits
+  name: Power BI Rate Limits
   slug: power-bi-rate-limits
 rules:
 - authorship: generated
@@ -1635,16 +1974,16 @@ rules:
     warn: 4
   slug: power-bi-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Power BI API Rules
-  rule_count: 66
+  rule_count: 57
   severity_counts:
-    error: 47
+    error: 38
     hint: 0
-    info: 2
-    warn: 17
+    info: 6
+    warn: 13
   slug: power-bi-rules
 - authorship: generated
   effective_rule_count: 57
@@ -1659,29 +1998,46 @@ rules:
     warn: 7
   slug: power-bi-spectral-rules
 scopes:
-- name: Power Bi Scopes
+- name: Power BI Scopes
   scope_count: 17
   slug: power-bi-scopes
   summary_line: 17 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 78.3
+  composite: 78.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.53
+      facet: regulatory
+      mean: 13.2
+      score: 43.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.6
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 47
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 63.8
-    developer_ergonomics: 95.7
-    discoverability: 75.0
-    operational_transparency: 84.2
-  previous_composite: 70.7
+    contract_quality: 74.7
+    developer_ergonomics: 91.1
+    discoverability: 76.7
+    operational_transparency: 78.6
+  previous_composite: 78.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1691,36 +2047,43 @@ score:
       marker_coverage: 0.0
       total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/power-bi/power-bi-2026-06-20T192022.png
 security:
 - kind: authentication
-  name: Power Bi Authentication
+  name: Power BI Authentication
   slug: power-bi-authentication
   summary_line: http/oauth2 · 1 scheme
 - kind: domain-security
-  name: Power Bi Domain Security
+  name: Power BI Domain Security
   slug: power-bi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Power Bi Vulnerability Disclosure
+  name: Power BI Vulnerability Disclosure
   slug: power-bi-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Power Bi Trust Center
+  name: Power BI Trust Center
   slug: power-bi-trust-center
   summary_line: GDPR
+skill_count: 2
+skills:
+- name: power-bi-export-report
+  slug: power-bi-export-report
+- name: power-bi-refresh-dataset
+  slug: power-bi-refresh-dataset
 slug: power-bi
 tags:
 - Analytics

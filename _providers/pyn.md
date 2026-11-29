@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 asyncapis:
@@ -106,6 +110,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/pyn-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/pyn/terms/pyn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pyn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pyn/privacy/pyn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pyn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pyn/compliance/pyn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pyn-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pyn/eligibility/pyn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pyn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pyn/data-license/pyn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pyn-data-license.yml
 created: '2026-07-17'
 description: Pyn is an HR automation platform ("Productivity for AI-First Organizations") that helps people teams streamline the employee lifecycle through automated communications, manager enablement, and personalized employee journeys. It offers an HR marketplace of pre-built automation templates plus custom AI agent capabilities covering onboarding, manager nudges and training, company-wide communications, performance-review processes, and Slack-based engagement such as peer recognition and sentiment polling. Pyn connects to 40+ HR, comms, SSO, and AI systems (ADP, Workday, BambooHR, Rippling, Slack, Microsoft Teams, Okta, Anthropic, OpenAI) and can fire outbound webhooks to Zapier, n8n, AutomateNow, or a customer's own systems on key employee moments. Pyn is backed by a16z and Accel. This profile is maintained in the API Evangelist network; Pyn publishes no public REST API or developer portal, so this record captures its security, webhook, and identity surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pyn.png
@@ -120,17 +149,28 @@ overview: 'Pyn is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
   The Pyn catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Pyn''s developer surface includes pricing, engineering blog, support, and 11 more developer resources.'
+  Pyn''s developer surface includes pricing, engineering blog, support, and 16 more developer resources.'
 plans:
 - name: Pyn Plans Pricing
   plan_count: 1
   slug: pyn-plans-pricing
-random_paper: 7
+random_paper: 5
 score:
   band: thin
-  composite: 34.0
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.58
+      facet: regulatory
+      mean: 18.8
+      score: 22.7
+      weight: 0.15
+    base: 34.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.35
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -138,21 +178,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 34.0
+    operational_transparency: 16.7
+  previous_composite: 35.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

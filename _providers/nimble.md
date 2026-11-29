@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -134,6 +139,11 @@ collections:
   name: Nimble CRM API
   slug: open-nimble
 common:
+- group: agent
+  href: https://artifacts.apis.io/nimble/mcp/nimble-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/nimble-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/nimble/capabilities/nimble-capability-edges.yml
   title: ''
@@ -274,6 +284,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nimble-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/nimble/terms/nimble-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nimble-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nimble/privacy/nimble-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nimble-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nimble/eligibility/nimble-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nimble-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nimble/ai-preferences/nimble-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nimble-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nimble/data-license/nimble-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nimble-data-license.yml
 created: '2026-05-11'
 description: Nimble is a relationship-focused CRM that unifies contacts, communications, social profiles, calendar and email into a single shared record for small businesses and whole-company teams. Founded in 2010 by GoldMine co-founder Jon Ferrara and headquartered in Santa Monica, California, the platform combines contact management, sales pipelines, email marketing, sequences, web forms, web chat and workflow automation, and enriches contact profiles automatically from email, calendar, social and web data. Nimble publishes a full OpenAPI 3.0.0 contract for its REST API — 89 operations over contacts, user-definable contact fields, contact and deal pipelines, deals, leads, activities, tasks and messages — authenticated with an account API key or OAuth 2.0 authorization_code.
 finops:
@@ -290,13 +325,13 @@ modified: '2026-08-13'
 name: Nimble
 nav: Providers
 network: true
-overview: 'Nimble publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Contacts API, Contacts Fields API, and 9 more. Tagged areas include CRM, Sales, Contact Management, Relationship Management, and Marketing Automation.
+overview: 'Nimble publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Activities API, Contacts API, Contacts Fields API, and 9 more. Tagged areas include CRM, Sales, Contact Management, Relationship Management, and Marketing Automation.
 
 
   The Nimble catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nimble''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Nimble''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Nimble Plans Pricing
   plan_count: 1
@@ -329,9 +364,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 51.7
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.76
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -339,12 +391,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 52.1
+    contract_quality: 58.1
     developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 15.8
+    discoverability: 75.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -352,7 +404,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.7
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,16 +413,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 12
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

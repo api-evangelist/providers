@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 5
-  name: Bulkurlchecker Com Agentic Access
+  name: Bulk URL Checker Agentic Access
   operation_count: 186
   slug: bulkurlchecker-com-agentic-access
   summary_line: 186 operations · 88 acting · 5 human-in-the-loop
@@ -223,7 +227,7 @@ apis:
   description: The Webhooks API from Bulk URL Checker — 3 operation(s) for webhooks.
   name: Bulk URL Checker Webhooks API
   slug: bulkurlchecker-com-webhooks-api
-artifact_total: 52
+artifact_total: 76
 common:
 - group: agent
   href: https://artifacts.apis.io/bulkurlchecker-com/agentic-access/bulkurlchecker-com-agentic-access.yml
@@ -351,28 +355,120 @@ common:
   title: ''
   type: Website
   url: https://bulkurlchecker.com/
+- group: commercial
+  href: https://artifacts.apis.io/bulkurlchecker-com/terms/bulkurlchecker-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bulkurlchecker-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bulkurlchecker-com/privacy/bulkurlchecker-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bulkurlchecker-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bulkurlchecker-com/compliance/bulkurlchecker-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bulkurlchecker-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bulkurlchecker-com/eligibility/bulkurlchecker-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bulkurlchecker-com-eligibility.yml
 created: '2026-11-03'
 description: Bulk URL Checker provides a cloud‑based service that checks massive lists of URLs for broken links, redirects, and server errors. It supports up to 100,000 URLs per job, offers a free starter tier, and returns detailed reports via email or API. The platform is aimed at SEO agencies, developers, and enterprises needing automated link health monitoring at scale. Features include automatic retry logic, proxy rotation, webhook notifications, and a published OpenAPI spec for programmatic access.
 image: https://bulkurlchecker.com/hero_flat.png
 json_schemas:
+- name: AgencyEventIngest
+  property_count: 6
+  slug: bulkurlchecker-com-agency-event-ingest
+- name: Body_analyze_csv_analyze_csv_post
+  property_count: 1
+  slug: bulkurlchecker-com-body-analyze-csv-analyze-csv-post
+- name: ClaimBody
+  property_count: 1
+  slug: bulkurlchecker-com-claim-body
 - name: ClientRegistrationRequest
   property_count: 9
   slug: bulkurlchecker-com-client-registration-request
+- name: _CreateAuditBody
+  property_count: 3
+  slug: bulkurlchecker-com-create-audit-body
+- name: CreateCheckoutRequest
+  property_count: 3
+  slug: bulkurlchecker-com-create-checkout-request
 - name: CreateEndpointRequest
   property_count: 3
   slug: bulkurlchecker-com-create-endpoint-request
+- name: CreateKeyRequest
+  property_count: 1
+  slug: bulkurlchecker-com-create-key-request
+- name: CreateKeyResponse
+  property_count: 5
+  slug: bulkurlchecker-com-create-key-response
+- name: CreatePortalRequest
+  property_count: 1
+  slug: bulkurlchecker-com-create-portal-request
+- name: _CreateWebhookEndpointBody
+  property_count: 3
+  slug: bulkurlchecker-com-create-webhook-endpoint-body
 - name: CreatedEndpointResponse
   property_count: 8
   slug: bulkurlchecker-com-created-endpoint-response
+- name: EmailBody
+  property_count: 1
+  slug: bulkurlchecker-com-email-body
+- name: EventBatchIn
+  property_count: 1
+  slug: bulkurlchecker-com-event-batch-in
+- name: InsightPatch
+  property_count: 2
+  slug: bulkurlchecker-com-insight-patch
+- name: KeyListItem
+  property_count: 6
+  slug: bulkurlchecker-com-key-list-item
+- name: OperatorNotifyBody
+  property_count: 5
+  slug: bulkurlchecker-com-operator-notify-body
+- name: PinIn
+  property_count: 2
+  slug: bulkurlchecker-com-pin-in
 - name: PromotionUpdate
   property_count: 9
   slug: bulkurlchecker-com-promotion-update
+- name: ReplyBody
+  property_count: 1
+  slug: bulkurlchecker-com-reply-body
+- name: RewardsDrawerPref
+  property_count: 1
+  slug: bulkurlchecker-com-rewards-drawer-pref
+- name: SendBody
+  property_count: 3
+  slug: bulkurlchecker-com-send-body
+- name: _SitemapPreviewBody
+  property_count: 4
+  slug: bulkurlchecker-com-sitemap-preview-body
 - name: JobStatusResponse
   property_count: 13
   slug: bulkurlchecker-com-src-api-routes-job-status-response
+- name: StatusBody
+  property_count: 1
+  slug: bulkurlchecker-com-status-body
 - name: SubmitReviewRequest
   property_count: 14
   slug: bulkurlchecker-com-submit-review-request
+- name: TrialBannerPref
+  property_count: 2
+  slug: bulkurlchecker-com-trial-banner-pref
+- name: UiStatePref
+  property_count: 2
+  slug: bulkurlchecker-com-ui-state-pref
+- name: _UpdateWebhookEndpointBody
+  property_count: 4
+  slug: bulkurlchecker-com-update-webhook-endpoint-body
+- name: UserPreferencesPatch
+  property_count: 1
+  slug: bulkurlchecker-com-user-preferences-patch
 jsonld:
 - class_count: 64
   name: Bulkurlchecker Com Context
@@ -383,17 +479,17 @@ modified: '2026-11-03'
 name: Bulk URL Checker
 nav: Providers
 network: true
-overview: 'Bulk URL Checker publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agency Events API, Agent API, and 32 more. Tagged areas include Bulk URL Checker, Link Checking, SEO tools, API Service, and Automation.
+overview: 'Bulk URL Checker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Admin API, Agency Events API, Agent API, and 32 more. Tagged areas include Bulk URL Checker, Link-checking, SEO Tools, API Service, and Automation.
 
 
   The Bulk URL Checker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bulk URL Checker''s developer surface includes documentation, engineering blog, API reference, and 24 more developer resources.'
-random_paper: 10
+  Bulk URL Checker''s developer surface includes documentation, engineering blog, API reference, and 28 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Bulkurlchecker Com Rate Limits
+  name: Bulk URL Checker Rate Limits
   slug: bulkurlchecker-com-rate-limits
 rules:
 - authorship: generated
@@ -409,22 +505,41 @@ rules:
     warn: 9
   slug: bulkurlchecker-com-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 53.2
-    developer_ergonomics: 18.5
-    discoverability: 66.1
-    operational_transparency: 34.2
+    contract_quality: 55.7
+    developer_ergonomics: 28.0
+    discoverability: 73.2
+    operational_transparency: 42.9
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -446,24 +561,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: domain-security
-  name: Bulkurlchecker Com Domain Security
+  name: Bulk URL Checker Domain Security
   slug: bulkurlchecker-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bulkurlchecker Com Vulnerability Disclosure
+  name: Bulk URL Checker Vulnerability Disclosure
   slug: bulkurlchecker-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Bulkurlchecker Com Trust Center
+  name: Bulk URL Checker Trust Center
   slug: bulkurlchecker-com-trust-center
   summary_line: PCI DSS, GDPR
 skill_count: 4
@@ -479,8 +594,8 @@ skills:
 slug: bulkurlchecker-com
 tags:
 - Bulk URL Checker
-- Link Checking
-- SEO tools
+- Link-checking
+- SEO Tools
 - API Service
 - Automation
 - Company

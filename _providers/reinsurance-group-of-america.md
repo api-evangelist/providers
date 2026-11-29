@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: AURA NEXT is RGA's SaaS-based automated underwriting decision management platform powered by 40+ years of underwriting expertise. The API enables insurance carriers to integrate real-time underwriting
@@ -168,15 +172,15 @@ created: '2025-01-01'
 description: Reinsurance Group of America (RGA) is a leading global provider of life and health reinsurance and financial solutions, serving clients in more than 70 countries. RGA is the only global reinsurance company focused exclusively on life and health solutions. The company provides reinsurance, automated underwriting platforms, digital health data scoring, and financial risk management solutions to insurance carriers worldwide.
 examples:
 - key_count: 10
-  name: Reinsurance Group Of America Health Score Example
+  name: Reinsurance Group of America Health Score Example
   slug: reinsurance-group-of-america-health-score-example
 - key_count: 14
-  name: Reinsurance Group Of America Underwriting Decision Example
+  name: Reinsurance Group of America Underwriting Decision Example
   slug: reinsurance-group-of-america-underwriting-decision-example
 finops:
 - has_sources: true
   method: generated
-  name: Reinsurance Group Of America Finops
+  name: Reinsurance Group of America Finops
   primary_unit: ''
   service_category: Reinsurance
   slug: reinsurance-group-of-america-finops
@@ -190,7 +194,7 @@ json_schemas:
   property_count: 14
   slug: reinsurance-group-of-america-underwriting-decision
 json_structures:
-- name: Reinsurance Group Of America Underwriting Decision Structure
+- name: Reinsurance Group of America Underwriting Decision Structure
   property_count: 0
   slug: reinsurance-group-of-america-underwriting-decision-structure
 jsonld:
@@ -211,7 +215,7 @@ overview: 'Reinsurance Group of America is listed with 4 APIs on the [APIs.io](h
 
   Reinsurance Group of America''s developer surface includes documentation, code examples, and 24 more developer resources.'
 plans:
-- name: Reinsurance Group Of America Plans Pricing
+- name: Reinsurance Group of America Plans Pricing
   plan_count: 1
   slug: reinsurance-group-of-america-plans-pricing
 press:
@@ -233,7 +237,7 @@ press:
 random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Reinsurance Group Of America Rate Limits
+  name: Reinsurance Group of America Rate Limits
   slug: reinsurance-group-of-america-rate-limits
 rules:
 - authorship: generated
@@ -249,7 +253,18 @@ rules:
   slug: reinsurance-group-of-america-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 16.6
+      score: 4.4
+      weight: 0.15
+    base: 16.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.16
   coverage:
     artifact_dirs: 15
     catalog_earned: 51.8
@@ -259,21 +274,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 23.5
-    contract_quality: 13.2
+    contract_quality: 15.7
     developer_ergonomics: 9.5
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 15.3
+    operational_transparency: 9.5
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -282,7 +298,7 @@ score:
 screenshot: https://apis.io/screenshots/reinsurance-group-of-america/reinsurance-group-of-america-2026-06-20T192808.png
 security:
 - kind: domain-security
-  name: Reinsurance Group Of America Domain Security
+  name: Reinsurance Group of America Domain Security
   slug: reinsurance-group-of-america-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: reinsurance-group-of-america

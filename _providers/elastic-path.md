@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: verified
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 290
-  human_in_the_loop: 3
+- acting_count: 289
+  human_in_the_loop: 0
   name: Elastic Path Agentic Access
   operation_count: 534
   slug: elastic-path-agentic-access
-  summary_line: 534 operations · 290 acting · 3 human-in-the-loop
+  summary_line: 534 operations · 289 acting
 api_count: 27
 apis:
 - description: GraphQL abstraction over a subset of the Elastic Path Commerce Cloud APIs, providing a flexible query interface optimized for shopper-facing experiences including product browsing and catalog queries.
@@ -96,8 +100,8 @@ apis:
   description: An Account represents the entity that participates in a Commerce transaction. Accounts can have Carts, Orders, Subscriptions, and Addresses.
   name: Elastic Path Accounts API
   slug: elastic-path-accounts-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'Use the Administrator Latest Releases Catalog View API to retrieve product, hierarchy and node information. :::danger The Administrator Latest Releases Catalog View API is for Administrator use only. '
   name: Elastic Path Administrator Latest Releases Catalog API
   slug: elastic-path-administrator-latest-releases-catalog-api-api
@@ -111,8 +115,8 @@ apis:
   description: 'An authentication realm is a container that consists of the following: - Users - Represented by [User Authentication Info](/docs/api/single-sign-on/user-authentication-infos) objects - Authentication '
   name: Elastic Path Authentication Realms API
   slug: elastic-path-authentication-realms-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: With Product Experience Manager, you can create and manage bundles. A bundle is a purchasable product, consisting of one or more products that you want to sell together. You can create multiple compon
   name: Elastic Path Bundle Component Products Relationships API
   slug: elastic-path-bundle-component-products-relationships-api
@@ -141,8 +145,8 @@ apis:
   description: The Cart Shipping Groups API from Elastic Path — 2 operation(s) for cart shipping groups.
   name: Elastic Path Cart Shipping Groups API
   slug: elastic-path-cart-shipping-groups-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: A catalog contains the products available for sale either in your organization or store. A catalog also contains information about how to organize those products for navigation menus and search facets
   name: Elastic Path Catalogs API
   slug: elastic-path-catalogs-api
@@ -181,8 +185,8 @@ apis:
   description: A Custom Field represents a single field of data (for example a Product Rating). A Custom API is composed of one or more Custom Fields. Here is a comparison of different types and validation available
   name: Elastic Path Custom Fields API
   slug: elastic-path-custom-fields-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: The Custom Relationships API from Elastic Path — 2 operation(s) for custom relationships.
   name: Elastic Path Custom Relationships API
   slug: elastic-path-custom-relationships-api
@@ -196,43 +200,43 @@ apis:
   description: You can create associations between a customer and one or more carts. After cart associations exist for a customer, those carts are accessible across any device. You can delete associations as require
   name: Elastic Path Customer Cart Associations API
   slug: elastic-path-customer-cart-associations-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: Dunning is the process of handling failed payment attempts. This is important for recovering revenue from failed payments, reduces customer churn and maintains cashflow. By implementing efficient dunn
   name: Elastic Path Dunning Rules API
   slug: elastic-path-dunning-rules-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '### Entries in Commerce Entries hold the pieces of data collected within the fields. If your flow has more than one field related to it, you see multiple field slugs. ### Entries in Product Experience'
   name: Elastic Path Entries API
   slug: elastic-path-entries-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '### Entry Relationships in Commerce When you create a field that uses `relationship` as a `field_type`, you update your entry values using the `Entry Relationship` endpoints. ### Entry Relationships i'
   name: Elastic Path Entry Relationships API
   slug: elastic-path-entry-relationships-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import TemplatesOverview from ''/docs/partials/pxm/templates/extendingproducts.mdx''; <TemplatesOverview /> ```'
   name: Elastic Path Extending Products with Templates API
   slug: elastic-path-extending-products-with-templates-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: A feature indicates some benefit that is received as a result of having an active subscription. This translates to tags being applied to the subscriber's account allowing access to some resource to be
   name: Elastic Path Features API
   slug: elastic-path-features-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'With fields, you can: - in Commerce, use a field in your flows to represent single field of data (for example a `Product Rating`) to be applied to an entity - in Product Experience Manager, use an att'
   name: Elastic Path Fields API
   slug: elastic-path-fields-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'You can upload image files or URLs by using `multipart/form-data` as the content type header. For example, `"Content-Type: multipart/form-data" \`. Commerce supports the following file types. | File E'
   name: Elastic Path Files API
   slug: elastic-path-files-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '### Flows in Commerce There are two scenarios for using flows: - Extend an existing resource, such as customers and orders. - Create a new resource, such as a blog, wishlist, or customer review. #### '
   name: Elastic Path Flows API
   slug: elastic-path-flows-api
@@ -246,48 +250,48 @@ apis:
   description: The Generate an Access Token API from Elastic Path — 1 operation(s) for generate an access token.
   name: Elastic Path Generate an Access Token API
   slug: elastic-path-generate-an-access-token-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import HierarchyOverview from ''/docs/partials/pxm/hierarchies/hierarchies.mdx''; import HierarchyCatalog from ''/docs/partials/pxm/hierarchies/hierarchycatalogs.mdx''; <HierarchyOvervie'
   name: Elastic Path Hierarchies API
   slug: elastic-path-hierarchies-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: You can create and update product price books and prices in bulk, at both organization and store level, using the Price Book Import API. This is useful, for example, if you have a promotion and want t
   name: Elastic Path Import a Price Book and Prices API
   slug: elastic-path-import-a-price-book-and-prices-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: You can import stock positions for up to 50,000 products in a single operation via an import. This is useful for synchronosing external systems with Elastic Path. The API uses a [**JSONL**](https://js
   name: Elastic Path Imports API
   slug: elastic-path-imports-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: 'Indexable Fields allow you to extend and fine-tune the search schema. By default, the search index includes all the core product fields like name, description, SKU, slug etc. Indexable Fields let you:'
   name: Elastic Path Indexable Fields API
   slug: elastic-path-indexable-fields-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: Setting up and managing integrations.
   name: Elastic Path Integrations API
   slug: elastic-path-integrations-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: The Inventory API allows you to manage stock for products at both organization and store levels. Each product keeps a history of inventory transactions, enabling easier stock auditing. You can specify
   name: Elastic Path Inventory API
   slug: elastic-path-inventory-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'Invoices represent the amount a customer owes for a subscription. Elastic Path Subscriptions generates an invoice for every period in a subscription billing cycle. Invoices provide: - an itemized list'
   name: Elastic Path Invoices API
   slug: elastic-path-invoices-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: 'Jobs manage the indexing operations for catalog search. When catalogs are published or when reindexing is required, jobs process the product data and build search indexes. ### Job Types | Type | Descr'
   name: Elastic Path Jobs API
   slug: elastic-path-jobs-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: The Locations API from Elastic Path — 2 operation(s) for locations.
   name: Elastic Path Locations API
   slug: elastic-path-locations-api
@@ -301,8 +305,8 @@ apis:
   description: The Merchant Realm Mappings API from Elastic Path — 2 operation(s) for merchant realm mappings.
   name: Elastic Path Merchant Realm Mappings API
   slug: elastic-path-merchant-realm-mappings-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: An offering is a combination of plans and pricing options; plans are combined with one or more pricing options to form an offering. For example, your company provides online streaming of movies, web-s
   name: Elastic Path Offerings API
   slug: elastic-path-offerings-api
@@ -351,53 +355,53 @@ apis:
   description: This is a supplementary endpoint for the [logs](/docs/api/personal-data/logs-time-to-live-settings) endpoint. It allows you to view all data entries that are related to the resource specified in the f
   name: Elastic Path Personal Data Related Data Entries API
   slug: elastic-path-personal-data-related-data-entries-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: You can use price modifiers to change the price property of child products. By default, child products inherit the same price as their base products. Using price modifiers, you can enable child produc
   name: Elastic Path Price Book Modifiers API
   slug: elastic-path-price-book-modifiers-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: Price books contain prices for the products in your catalog. Each catalog must have one price book. In your storefront, the product prices are displayed in the currency for the selected locale. If a p
   name: Elastic Path Price Books API
   slug: elastic-path-price-books-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'Price books contain prices for the products in your catalog. Use the Price Books API to create price books and add product prices to the price book. ### Volume (tiers) Pricing Using volume (tiers) pri'
   name: Elastic Path Prices API
   slug: elastic-path-prices-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import ProductExport from ''/docs/partials/pxm/import/export.mdx''; <ProductExport /> ``` ### Characteristics of Exporting Products - Product exports are an asynchronous operation. Whe'
   name: Elastic Path Product Export API
   slug: elastic-path-product-export-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: Products are the items or services that you might want to sell in your store. In Product Experience Manager, products can also have associated rich media assets, such as product images or a file conta
   name: Elastic Path Product File Relationships API
   slug: elastic-path-product-file-relationships-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: Products are the items or services that you might want to sell in your store. In Product Experience Manager, products can also have associated rich media assets, such as product images or a file conta
   name: Elastic Path Product Image Relationships API
   slug: elastic-path-product-image-relationships-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import ProductImport from ''/docs/partials/pxm/import/import.mdx''; <ProductImport /> ``` #### Using Imported Main Image Files You can use the main images that you have previously uplo'
   name: Elastic Path Product Import/Bulk Update API
   slug: elastic-path-product-import-bulk-update-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: The Product Relationships API from Elastic Path — 3 operation(s) for product relationships.
   name: Elastic Path Product Relationships API
   slug: elastic-path-product-relationships-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import ProductTags from ''/docs/partials/pxm/products/tags.mdx''; <ProductTags /> ```'
   name: Elastic Path Product Tags API
   slug: elastic-path-product-tags-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import ProductsOverview from ''/docs/partials/pxm/products/productsoverview.mdx''; import ProductTypes from ''/docs/partials/pxm/products/types.mdx''; import ProductTags from ''/docs/part'
   name: Elastic Path Products API
   slug: elastic-path-products-api
@@ -416,13 +420,13 @@ apis:
   description: The Promotions Standard API from Elastic Path — 3 operation(s) for promotions standard.
   name: Elastic Path Promotions Standard API
   slug: elastic-path-promotions-standard-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'Proration is the adjustment of charges or credits on a subscriber''s account based on the amount of time a service is used. Proration ensures that subscribers are only charged for the actual time they '
   name: Elastic Path Proration Policies API
   slug: elastic-path-proration-policies-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: 'When a catalog is published, a catalog release is created. A catalog release provides a snapshot of the product information taken at the time of publication. You can have one or more catalog releases '
   name: Elastic Path Releases API
   slug: elastic-path-releases-api
@@ -446,33 +450,33 @@ apis:
   description: The Rule Promotions API from Elastic Path — 2 operation(s) for rule promotions.
   name: Elastic Path Rule Promotions API
   slug: elastic-path-rule-promotions-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: If your store requires multiple catalogs, add catalog rules to control when a catalog is displayed. A catalog rule contains a catalog plus the criteria under which to display the catalog. :::caution Y
   name: Elastic Path Rules API
   slug: elastic-path-rules-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: You can schedule your billing, tax, and payment runs. By scheduling billing, tax, and payment runs, you automate the process, reducing manual intervention and ensuring the jobs are run in a timely man
   name: Elastic Path Schedules API
   slug: elastic-path-schedules-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: The Search API enables you to search for products in your published catalogs. Search provides powerful capabilities including full-text search, filtering, faceting, and sorting to help shoppers find p
   name: Elastic Path Search API
   slug: elastic-path-search-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: Search Indexes represent the indexed data for your catalog releases. Each time a catalog is published with search enabled, a search index is created containing the product data optimized for fast quer
   name: Elastic Path Search Indexes API
   slug: elastic-path-search-indexes-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: Search Profiles are configuration objects that control how search queries are executed. They provide a powerful way to customize search relevance, filtering, and ranking without requiring code changes
   name: Elastic Path Search Profiles API
   slug: elastic-path-search-profiles-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: The Searchable Fields API returns a list of all fields available for searching, filtering, faceting, and sorting in your search queries. This includes both the standard product fields that are indexed
   name: Elastic Path Searchable Fields API
   slug: elastic-path-searchable-fields-api
@@ -481,8 +485,8 @@ apis:
   description: The Settings API allow you to configure global settings for your project.
   name: Elastic Path Settings API
   slug: elastic-path-settings-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: Use the Shopper Catalog View API to retrieve hierarchy, node and product information for a catalog release. When you publish a catalog for a store, you can define catalog rules so that you can show ca
   name: Elastic Path Shopper Catalog API
   slug: elastic-path-shopper-catalog-api-api
@@ -496,23 +500,23 @@ apis:
   description: Standard User Roles represent the roles that can be assigned to users through Commerce Manager. These roles define the level of access a user has to Commerce Manager.
   name: Elastic Path Standard User Roles API
   slug: elastic-path-standard-user-roles-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: 'Stopword Sets allow you to define sets of common words (such as "the", "a", "an", "is") that should be ignored during search queries. By removing these low-value terms from search processing, you can '
   name: Elastic Path Stopword Sets API
   slug: elastic-path-stopword-sets-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: A subscriber is someone who subscribes to your plan or service.
   name: Elastic Path Subscribers API
   slug: elastic-path-subscribers-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: Elastic Path Subscriptions enables you to manage your subscriptions plans and pricing options, using offerings. Offerings can contain any combination of pricing options and a plan. When a customer cho
   name: Elastic Path Subscriptions API
   slug: elastic-path-subscriptions-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: 'Synonym Sets allow you to define groups of equivalent or related terms so that searches for one term also return results for its synonyms. This helps shoppers find products regardless of the specific '
   name: Elastic Path Synonym Sets API
   slug: elastic-path-synonym-sets-api
@@ -521,8 +525,8 @@ apis:
   description: Taxes differ by country and can differ within the country by region, state, or province. Each jurisdiction has a unique tax code and rate. If your store serves many jurisdictions, integrate a third-pa
   name: Elastic Path Tax Items API
   slug: elastic-path-tax-items-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com/v2
+  baseurl_source: contract
   description: Methods to allow you to modify and view a products stock via transactions.
   name: Elastic Path Transactions API
   slug: elastic-path-transactions-api
@@ -541,8 +545,8 @@ apis:
   description: The `user-authentication-password-profile-info` object is the information object about the relationship between a [User Authentication Info](/docs/api/single-sign-on/user-authentication-infos) and a [
   name: Elastic Path User Authentication Password Profile Infos API
   slug: elastic-path-user-authentication-password-profile-infos-api
-- baseURL: https://useast.api.elasticpath.com
-  baseurl_source: declared
+- baseURL: https://euwest.api.elasticpath.com
+  baseurl_source: contract
   description: '```mdx-code-block import VariationsOverview from ''/docs/partials/pxm/variations/variationsoverview.mdx''; import VariationsReusability from ''/docs/partials/pxm/variations/variationsreusability.mdx''; im'
   name: Elastic Path Variations API
   slug: elastic-path-variations-api
@@ -995,7 +999,7 @@ modified: '2026-09-16'
 name: Elastic Path
 nav: Providers
 network: true
-overview: 'Elastic Path publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Addresses API, Account Authentication Settings API, Account Cart Associations API, and 97 more. Tagged areas include Commerce, Headless Commerce, Composable Commerce, E-Commerce, and B2B.
+overview: 'Elastic Path publishes 27 API contracts, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including Account Addresses API, Account Authentication Settings API, Account Cart Associations API, and 97 more. Tagged areas include Commerce, Headless Commerce, Composable Commerce, E-Commerce, and B2B.
 
 
   The Elastic Path catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -1009,7 +1013,7 @@ plans:
 - name: Elastic Path Price Estimates
   plan_count: 0
   slug: elastic-path-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Elastic Path Rate Limits
@@ -1028,9 +1032,26 @@ rules:
   slug: elastic-path-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.02
+      facet: regulatory
+      mean: 19.5
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 44.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.79
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 61.3
     catalog_earned_first_party: 12.0
     catalog_gap: 53.8
@@ -1038,13 +1059,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 59.2
+    contract_quality: 64.7
     developer_ergonomics: 33.3
-    discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 48.1
+    discoverability: 78.6
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
@@ -1058,8 +1085,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

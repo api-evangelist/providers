@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Professional ICD-10-CM coding API with database‑verified accuracy.
@@ -132,6 +136,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://accurecord.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/accurecord-io/terms/accurecord-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accurecord-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accurecord-io/privacy/accurecord-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accurecord-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accurecord-io/compliance/accurecord-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accurecord-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accurecord-io/eligibility/accurecord-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accurecord-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accurecord-io/ai-preferences/accurecord-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accurecord-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accurecord-io/data-license/accurecord-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accurecord-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -154,31 +188,48 @@ network: true
 overview: 'Accurecord is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, and Coding.
 
 
-  Accurecord''s developer surface includes documentation, pricing, and 17 more developer resources.'
+  Accurecord''s developer surface includes documentation, pricing, and 23 more developer resources.'
 plans:
-- name: Accurecord Io Plans Pricing
+- name: Accurecord Plans Pricing
   plan_count: 3
   slug: accurecord-io-plans-pricing
-random_paper: 16
+random_paper: 12
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 12.1
+      score: 22.1
+      weight: 0.15
+    base: 32.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.2
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 33.3
+    developer_ergonomics: 16.0
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.3
   provenance:
     conformance: first-party
     mcp: unknown
@@ -192,27 +243,27 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Accurecord Io Domain Security
+  name: Accurecord Domain Security
   slug: accurecord-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Accurecord Io Vulnerability Disclosure
+  name: Accurecord Vulnerability Disclosure
   slug: accurecord-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Accurecord Io Trust Center
+  name: Accurecord Trust Center
   slug: accurecord-io-trust-center
-  summary_line: SOC 2, HIPAA
+  summary_line: HIPAA
 slug: accurecord-io
 tags:
 - Company

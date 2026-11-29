@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -48,106 +52,106 @@ agentic_access:
   summary_line: 51 operations · 22 acting · 1 human-in-the-loop
 api_count: 3
 apis:
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: Alert management
   name: Broadcom Alerts API
   slug: broadcom-alerts-api
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: API token management
   name: Broadcom API Tokens API
   slug: broadcom-api-tokens-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
+- baseURL: https://{sddc-manager}/v1
+  baseurl_source: declared
   description: Token-based authentication
   name: Broadcom Authentication API
   slug: broadcom-authentication-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
-  description: Cluster management
-  name: Broadcom Clusters API
-  slug: broadcom-clusters-api
-- baseURL_template: https://{vcenter}/api
-  baseurl_source: spec_template
+- baseURL: https://{vcenter}/api
+  baseurl_source: declared
   description: Content library management
   name: Broadcom Content Library API
   slug: broadcom-content-library-api
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: Dashboard management
   name: Broadcom Dashboards API
   slug: broadcom-dashboards-api
-- baseURL_template: https://{vcenter}/api
-  baseurl_source: spec_template
+- baseURL: https://{vcenter}/api
+  baseurl_source: declared
   description: Operations for managing datastores
   name: Broadcom Datastores API
   slug: broadcom-datastores-api
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: Event management
   name: Broadcom Events API
   slug: broadcom-events-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
-  description: ESXi host management
-  name: Broadcom Hosts API
-  slug: broadcom-hosts-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
+- baseURL: https://{sddc-manager}/v1
+  baseurl_source: declared
   description: Network pool management
   name: Broadcom Network Pools API
   slug: broadcom-network-pools-api
-- baseURL_template: https://{vcenter}/api
-  baseurl_source: spec_template
+- baseURL: https://{vcenter}/api
+  baseurl_source: declared
   description: Operations for managing networks
   name: Broadcom Networks API
   slug: broadcom-networks-api
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: Proxy management
   name: Broadcom Proxies API
   slug: broadcom-proxies-api
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: Query metrics data
   name: Broadcom Query API
   slug: broadcom-query-api
-- baseURL_template: https://{vcenter}/api
-  baseurl_source: spec_template
+- baseURL: https://{vcenter}/api
+  baseurl_source: declared
   description: Session management operations
   name: Broadcom Session API
   slug: broadcom-session-api
-- baseURL_template: https://{instance}.wavefront.com/api/v2
-  baseurl_source: spec_template
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
   description: Source management
   name: Broadcom Sources API
   slug: broadcom-sources-api
-- baseURL_template: https://{vcenter}/api
-  baseurl_source: spec_template
+- baseURL: https://{vcenter}/api
+  baseurl_source: declared
   description: Tag management and association operations
   name: Broadcom Tagging API
   slug: broadcom-tagging-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
+- baseURL: https://{sddc-manager}/v1
+  baseurl_source: declared
   description: Asynchronous task monitoring
   name: Broadcom Tasks API
   slug: broadcom-tasks-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
+- baseURL: https://{sddc-manager}/v1
+  baseurl_source: declared
   description: System upgrade management
   name: Broadcom Upgrades API
   slug: broadcom-upgrades-api
-- baseURL_template: https://{vcenter}/api
-  baseurl_source: spec_template
+- baseURL: https://{vcenter}/api
+  baseurl_source: declared
   description: Operations for managing virtual machines
   name: Broadcom Virtual Machines API
   slug: broadcom-virtual-machines-api
-- baseURL_template: https://{sddc-manager}/v1
-  baseurl_source: spec_template
+- baseURL: https://{sddc-manager}/v1
+  baseurl_source: declared
   description: Workload domain lifecycle management
   name: Broadcom Workload Domains API
   slug: broadcom-workload-domains-api
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
+  description: Cluster management
+  name: Broadcom Clusters API
+  slug: broadcom-clusters-api
+- baseURL: https://{instance}.wavefront.com/api/v2
+  baseurl_source: declared
+  description: ESXi host management
+  name: Broadcom Hosts API
+  slug: broadcom-hosts-api
 artifact_total: 64
 collections:
 - collection_type: open
@@ -220,6 +224,21 @@ collections:
   name: Broadcom Operations for Applications REST Alerts Workload Domains API
   slug: open-broadcom-workload-domains-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/broadcom/llms/broadcom-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/broadcom-llms.txt
+- group: build
+  href: https://artifacts.apis.io/broadcom/packages/broadcom-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/broadcom-packages.yml
+- group: build
+  href: https://artifacts.apis.io/broadcom/packages/broadcom-packages.yml
+  title: ''
+  type: Packages
+  url: packages/broadcom-packages.yml
 - group: auth
   href: https://artifacts.apis.io/broadcom/well-known/broadcom-apis-security.txt
   title: ''
@@ -414,6 +433,26 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/vmware/
+- group: commercial
+  href: https://artifacts.apis.io/broadcom/terms/broadcom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/broadcom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/broadcom/privacy/broadcom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/broadcom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/broadcom/eligibility/broadcom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/broadcom-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/broadcom/data-license/broadcom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/broadcom-data-license.yml
 created: '2025-01-14'
 description: Broadcom is a global technology company that specializes in the design and manufacturing of semiconductors and other hardware components for a wide range of industries. They provide a diverse portfolio of products for the enterprise, data center, networking, telecommunications, and consumer electronics markets. Broadcom's technology is used in a variety of devices such as smartphones, tablets, routers, and smart TVs.
 finops:
@@ -457,13 +496,13 @@ modified: '2026-09-16'
 name: Broadcom
 nav: Providers
 network: true
-overview: 'Broadcom publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, API Tokens API, Authentication API, and 17 more. Tagged areas include Cloud Infrastructure, Gateways, Management, Networks, and Observability.
+overview: 'Broadcom publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Alerts API, API Tokens API, Authentication API, and 17 more. Tagged areas include Cloud Infrastructure, Gateways, Management, Networks, and Observability.
 
 
   The Broadcom catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Broadcom''s developer surface includes support, signup flow, getting-started guide, documentation, API reference, authentication, and 37 more developer resources.'
+  Broadcom''s developer surface includes support, signup flow, getting-started guide, documentation, API reference, authentication, and 44 more developer resources.'
 plans:
 - name: Broadcom Plans Pricing
   plan_count: 1
@@ -484,7 +523,7 @@ press:
 - date: ''
   title: News Releases - Broadcom News and Stories
   url: https://news.broadcom.com/releases
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Broadcom Rate Limits
@@ -514,24 +553,41 @@ rules:
     warn: 6
   slug: broadcom-rules
 score:
-  band: developing
-  composite: 48.4
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.6
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 65.8
+    artifact_dirs: 41
+    catalog_earned: 70.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 2.3
   facets:
-    access_clarity: 40.8
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 63.3
-    developer_ergonomics: 53.0
-    discoverability: 63.4
-    operational_transparency: 31.6
-  previous_composite: 47.6
+    contract_quality: 70.7
+    developer_ergonomics: 63.7
+    discoverability: 80.4
+    operational_transparency: 42.9
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -548,8 +604,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

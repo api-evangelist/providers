@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Hampden And Co Agentic Access
+  name: Hampden & Co Agentic Access
   operation_count: 74
   slug: hampden-and-co-agentic-access
   summary_line: 74 operations · 20 acting
@@ -338,6 +342,26 @@ common:
   title: ''
   type: APIReference
   url: https://standards.openbanking.org.uk/api-specifications/latest/
+- group: commercial
+  href: https://artifacts.apis.io/hampden-and-co/terms/hampden-and-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hampden-and-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hampden-and-co/privacy/hampden-and-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hampden-and-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hampden-and-co/eligibility/hampden-and-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hampden-and-co-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hampden-and-co/data-license/hampden-and-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hampden-and-co-data-license.yml
 created: '2026-07-23'
 description: 'Hampden & Co (trading as Hampden Bank since March 2024) is an independent UK private bank headquartered at 20/21 Charlotte Square, Edinburgh, with offices in London and Manchester, serving high-net-worth individuals, their families, and their businesses with day-to-day banking, deposits, and specialist lending. Incorporated in 2010 as "Scoban" and launched in 2015, it was the first newly created UK private bank in three decades; it is a shareholder-owned public limited company (SC386922) - not a mutual or building society - backed by cornerstone shareholders and hundreds of smaller investors, and passed £1 billion in deposits in 2025. It is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the PRA. Although not one of the CMA9 mandated banks, Hampden & Co is an FCA-authorised ASPSP registered with the Open Banking Implementation Entity (OBIE) and exposes a PSD2 dedicated interface: an Open Data reference API plus the OBIE
   Read/Write family (Account & Transaction Information, Payment Initiation, and Confirmation of Funds), onboarded through a developer sandbox portal and secured with FAPI-grade OAuth2/OIDC, mutual-TLS, PSD2 strong customer authentication, and eIDAS/OBIE certificate-based dynamic client registration.'
@@ -347,14 +371,14 @@ modified: '2026-07-23'
 name: Hampden & Co
 nav: Providers
 network: true
-overview: 'Hampden & Co publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, Balances API, and 26 more. Tagged areas include Financial Services, Banking, Private Banking, Open Banking, and PSD2.
+overview: 'Hampden & Co publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Account Access Consents API, Accounts API, Balances API, and 26 more. Tagged areas include Financial Services, Banking, Private Banking, Open Banking, and PSD2.
 
 
   The Hampden & Co catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hampden & Co''s developer surface includes authentication, documentation, signup flow, engineering blog, support, API reference, and 23 more developer resources.'
-random_paper: 20
+  Hampden & Co''s developer surface includes authentication, documentation, signup flow, engineering blog, support, API reference, and 27 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -369,15 +393,32 @@ rules:
     warn: 5
   slug: hampden-and-co-rules
 scopes:
-- name: Hampden And Co Scopes
+- name: Hampden & Co Scopes
   scope_count: 3
   slug: hampden-and-co-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 39.7
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.4
+      score: 43.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.73
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -385,9 +426,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 56.0
     developer_ergonomics: 28.0
     discoverability: 78.6
     operational_transparency: 0.0
@@ -399,7 +440,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.7
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,9 +460,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -429,11 +470,11 @@ score:
 screenshot: https://apis.io/screenshots/hampden-and-co/hampden-and-co-2026-07-25T220602.png
 security:
 - kind: authentication
-  name: Hampden And Co Authentication
+  name: Hampden & Co Authentication
   slug: hampden-and-co-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Hampden And Co Domain Security
+  name: Hampden & Co Domain Security
   slug: hampden-and-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: documented
+    rate_limit_signal: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 4
-  name: Kinesis Agentic Access
+  name: AWS Kinesis Agentic Access
   operation_count: 99
   slug: kinesis-agentic-access
   summary_line: 99 operations · 81 acting · 4 human-in-the-loop
-api_count: 4
+api_count: 15
 apis:
 - description: 'Amazon Managed Service for Apache Flink (formerly Amazon Kinesis Data Analytics for Apache Flink) is a fully managed service for processing and analyzing streaming data using Apache Flink. Developers '
   name: Amazon Managed Service for Apache Flink API
@@ -55,158 +60,209 @@ apis:
   baseurl_source: declared
   description: The ListStreams API from AWS Kinesis — 1 operation(s) for liststreams.
   name: AWS Kinesis ListStreams API
+  phrasing_intents:
+  - id: ListStreams
+    intent: List Kinesis data streams
+    question: Which Kinesis data streams do I have?
+  phrasing_ops: 1
   slug: kinesis-liststreams-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Amazon Kinesis Analytics API from AWS Kinesis — 31 operation(s) for amazon kinesis analytics.
   name: AWS Kinesis Amazon Kinesis Analytics API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a Kinesis resource
+    question: How do I remove tags from a Kinesis stream?
+  - id: ListTagsForResource
+    intent: List tags on a Kinesis resource
+    question: What tags are on my Kinesis stream?
+  - id: TagResource
+    intent: Add or update tags on a Kinesis resource
+    question: How do I tag a Kinesis stream for cost allocation?
+  phrasing_ops: 3
   slug: kinesis-amazon-kinesis-analytics-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Amazon Kinesis API from AWS Kinesis — 28 operation(s) for amazon kinesis.
   name: AWS Kinesis Amazon Kinesis API
+  phrasing_intents:
+  - id: AddTagsToStream
+    intent: Tag a Kinesis data stream
+    question: How do I add tags to a Kinesis data stream?
+  - id: RemoveTagsFromStream
+    intent: Remove tags from a Kinesis data stream
+    question: How do I remove tags from a Kinesis data stream?
+  - id: DescribeStream
+    intent: Describe a Kinesis data stream
+    question: What is the status and retention period of my Kinesis stream?
+  - id: DecreaseStreamRetentionPeriod
+    intent: Shorten a stream's retention period
+    question: How do I reduce how long data stays in a Kinesis stream?
+  - id: IncreaseStreamRetentionPeriod
+    intent: Increase a stream's retention period
+    question: How long can Kinesis keep my stream's data before it expires?
+  - id: MergeShards
+    intent: Merge two adjacent shards
+    question: How do I combine two adjacent shards into one?
+  - id: SplitShard
+    intent: Split a shard into two
+    question: How do I double a stream's shard count by splitting a shard?
+  - id: DeregisterStreamConsumer
+    intent: Deregister a stream consumer
+    question: How do I stop a consumer from reading a Kinesis stream?
+  phrasing_ops: 28
   slug: kinesis-amazon-kinesis-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Amazon Kinesis Firehose API from AWS Kinesis — 12 operation(s) for amazon kinesis firehose.
   name: AWS Kinesis Amazon Kinesis Firehose API
+  phrasing_intents:
+  - id: PutRecord
+    intent: Put a record into a Kinesis stream
+    question: How do I send one record into a Kinesis data stream?
+  phrasing_ops: 1
   slug: kinesis-amazon-kinesis-firehose-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
-  description: The Create Signaling Channel API from AWS Kinesis — 1 operation(s) for create signaling channel.
-  name: AWS Kinesis Create Signaling Channel API
-  slug: kinesis-create-signaling-channel-api
+  description: The Channel API from AWS Kinesis — 5 operation(s) for channel.
+  name: AWS Kinesis Channel API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Create a channel to deliver stream records to S3
+    question: How do I deliver records from a Kinesis stream to an S3 bucket or Iceberg table?
+  - id: DeleteChannel
+    intent: Delete a channel
+    question: How do I stop a channel from delivering records to its destination?
+  - id: DescribeChannel
+    intent: Describe a channel's configuration and status
+    question: Has my channel reached the ACTIVE state?
+  - id: ListChannels
+    intent: List channels in the account
+    question: Which channels exist in my account?
+  - id: UpdateChannel
+    intent: Update a channel's data freshness or logs
+    question: Can I change how fresh a channel's records must be?
+  phrasing_ops: 5
+  slug: kinesis-channel-api
+- baseURL: https://kinesisanalytics.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Operations API from AWS Kinesis — 6 operation(s) for operations.
+  name: AWS Kinesis Operations API
+  phrasing_intents:
+  - id: DecreaseStreamRetentionPeriod
+    intent: Shorten a stream's data retention period
+    question: How long does data stay in a Kinesis stream before it's dropped?
+  - id: IncreaseStreamRetentionPeriod
+    intent: Extend a stream's data retention period
+    question: How do I keep stream data around longer?
+  - id: MergeShards
+    intent: Merge two adjacent shards
+    question: How do I combine two adjacent shards into one?
+  - id: SplitShard
+    intent: Split a shard into two
+    question: How do I double a stream's capacity by splitting a shard?
+  - id: SubscribeToShard
+    intent: Subscribe a consumer to one shard
+    question: How do I connect a consumer to a specific shard to read records from it?
+  - id: DescribeAccountSettings
+    intent: View Kinesis account-level settings
+    question: What are my current minimum throughput billing commitments for Kinesis Data Streams?
+  - id: UpdateAccountSettings
+    intent: Update account-level Kinesis settings
+    question: How do I change my account's minimum throughput billing commitment?
+  - id: UpdateMaxRecordSize
+    intent: Change the maximum record size of a stream
+    question: What is the largest record size I can write to a stream?
+  phrasing_ops: 10
+  slug: kinesis-operations-api
+- baseURL: https://kinesisanalytics.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Resource Policy API from AWS Kinesis — 3 operation(s) for resource policy.
+  name: AWS Kinesis Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a stream or consumer policy
+    question: How do I remove the resource policy from a Kinesis stream?
+  - id: GetResourcePolicy
+    intent: Get a stream or consumer policy
+    question: What resource policy is attached to my stream?
+  - id: PutResourcePolicy
+    intent: Attach a stream or consumer policy
+    question: How do I attach a resource-based policy to a stream?
+  phrasing_ops: 3
+  slug: kinesis-resource-policy-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Create Stream API from AWS Kinesis — 1 operation(s) for create stream.
   name: AWS Kinesis Create Stream API
+  phrasing_intents:
+  - id: CreateStream
+    intent: Create a Kinesis data stream
+    question: How do I create a stream to capture and transport data records?
+  phrasing_ops: 1
   slug: kinesis-create-stream-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Delete Signaling Channel API from AWS Kinesis — 1 operation(s) for delete signaling channel.
-  name: AWS Kinesis Delete Signaling Channel API
-  slug: kinesis-delete-signaling-channel-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Delete Stream API from AWS Kinesis — 1 operation(s) for delete stream.
   name: AWS Kinesis Delete Stream API
+  phrasing_intents:
+  - id: DeleteStream
+    intent: Delete a Kinesis data stream
+    question: How do I delete a Kinesis stream I no longer need?
+  phrasing_ops: 1
   slug: kinesis-delete-stream-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Describe Edge Configuration API from AWS Kinesis — 1 operation(s) for describe edge configuration.
-  name: AWS Kinesis Describe Edge Configuration API
-  slug: kinesis-describe-edge-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Describe Image Generation Configuration API from AWS Kinesis — 1 operation(s) for describe image generation configuration.
-  name: AWS Kinesis Describe Image Generation Configuration API
-  slug: kinesis-describe-image-generation-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Describe Mapped Resource Configuration API from AWS Kinesis — 1 operation(s) for describe mapped resource configuration.
-  name: AWS Kinesis Describe Mapped Resource Configuration API
-  slug: kinesis-describe-mapped-resource-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Describe Media Storage Configuration API from AWS Kinesis — 1 operation(s) for describe media storage configuration.
-  name: AWS Kinesis Describe Media Storage Configuration API
-  slug: kinesis-describe-media-storage-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Describe Notification Configuration API from AWS Kinesis — 1 operation(s) for describe notification configuration.
-  name: AWS Kinesis Describe Notification Configuration API
-  slug: kinesis-describe-notification-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Describe Signaling Channel API from AWS Kinesis — 1 operation(s) for describe signaling channel.
-  name: AWS Kinesis Describe Signaling Channel API
-  slug: kinesis-describe-signaling-channel-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Describe Stream API from AWS Kinesis — 1 operation(s) for describe stream.
   name: AWS Kinesis Describe Stream API
+  phrasing_intents:
+  - id: DescribeStream
+    intent: Describe a Kinesis data stream
+    question: What are the details of a Kinesis data stream?
+  phrasing_ops: 1
   slug: kinesis-describe-stream-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Get Data Endpoint API from AWS Kinesis — 1 operation(s) for get data endpoint.
-  name: AWS Kinesis Get Data Endpoint API
-  slug: kinesis-get-data-endpoint-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Get Signaling Channel Endpoint API from AWS Kinesis — 1 operation(s) for get signaling channel endpoint.
-  name: AWS Kinesis Get Signaling Channel Endpoint API
-  slug: kinesis-get-signaling-channel-endpoint-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The List Signaling Channels API from AWS Kinesis — 1 operation(s) for list signaling channels.
-  name: AWS Kinesis List Signaling Channels API
-  slug: kinesis-list-signaling-channels-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The List Tags For Resource API from AWS Kinesis — 1 operation(s) for list tags for resource.
   name: AWS Kinesis List Tags For Resource API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Kinesis resource
+    question: Which tags are attached to my Kinesis stream?
+  phrasing_ops: 1
   slug: kinesis-list-tags-for-resource-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The List Tags For Stream API from AWS Kinesis — 1 operation(s) for list tags for stream.
   name: AWS Kinesis List Tags For Stream API
+  phrasing_intents:
+  - id: ListTagsForStream
+    intent: List tags on a Kinesis stream
+    question: Which tags are attached to my Kinesis stream?
+  phrasing_ops: 1
   slug: kinesis-list-tags-for-stream-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Start Edge Configuration Update API from AWS Kinesis — 1 operation(s) for start edge configuration update.
-  name: AWS Kinesis Start Edge Configuration Update API
-  slug: kinesis-start-edge-configuration-update-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tag Resource API from AWS Kinesis — 1 operation(s) for tag resource.
   name: AWS Kinesis Tag Resource API
+  phrasing_intents:
+  - id: TagResource
+    intent: Add or update tags on a Kinesis resource
+    question: How do I tag a Kinesis stream so I can find it later?
+  phrasing_ops: 1
   slug: kinesis-tag-resource-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Tag Stream API from AWS Kinesis — 1 operation(s) for tag stream.
-  name: AWS Kinesis Tag Stream API
-  slug: kinesis-tag-stream-api
 - baseURL: https://kinesisanalytics.{region}.amazonaws.com
   baseurl_source: declared
   description: The Untag Resource API from AWS Kinesis — 1 operation(s) for untag resource.
   name: AWS Kinesis Untag Resource API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a Kinesis resource
+    question: How do I remove tags from a Kinesis stream or data stream?
+  phrasing_ops: 1
   slug: kinesis-untag-resource-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Untag Stream API from AWS Kinesis — 1 operation(s) for untag stream.
-  name: AWS Kinesis Untag Stream API
-  slug: kinesis-untag-stream-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Update Data Retention API from AWS Kinesis — 1 operation(s) for update data retention.
-  name: AWS Kinesis Update Data Retention API
-  slug: kinesis-update-data-retention-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Update Image Generation Configuration API from AWS Kinesis — 1 operation(s) for update image generation configuration.
-  name: AWS Kinesis Update Image Generation Configuration API
-  slug: kinesis-update-image-generation-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Update Media Storage Configuration API from AWS Kinesis — 1 operation(s) for update media storage configuration.
-  name: AWS Kinesis Update Media Storage Configuration API
-  slug: kinesis-update-media-storage-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The update Notification Configuration API from AWS Kinesis — 1 operation(s) for update notification configuration.
-  name: AWS Kinesis update Notification Configuration API
-  slug: kinesis-update-notification-configuration-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Update Signaling Channel API from AWS Kinesis — 1 operation(s) for update signaling channel.
-  name: AWS Kinesis Update Signaling Channel API
-  slug: kinesis-update-signaling-channel-api
-- baseURL: https://kinesisanalytics.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Update Stream API from AWS Kinesis — 1 operation(s) for update stream.
-  name: AWS Kinesis Update Stream API
-  slug: kinesis-update-stream-api
-artifact_total: 875
+artifact_total: 938
 collections:
 - collection_type: open
   name: Amazon Kinesis Firehose CreateSignalingChannel API
@@ -506,6 +562,137 @@ collections:
   name: 'Amazon Kinesis Firehose CreateSignalingChannel #X Amz Target=KinesisAnalytics 20180523.UpdateApplicationMaintenanceConfiguration API'
   slug: open-kinesis-x-amz-target-kinesisanalytics-20180523-updateapplicationmaintenanceconfiguration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/kinesis/rules/kinesis-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kinesis-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kinesis/rules/kinesis-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kinesis-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kinesis/json-ld/kinesis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kinesis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kinesis/vocabulary/kinesis-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kinesis-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/kinesis/data-model/kinesis-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kinesis-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/kinesis/cli/kinesis-cli.yml
+  title: ''
+  type: CLI
+  url: cli/kinesis-cli.yml
+- group: design
+  href: https://artifacts.apis.io/kinesis/conventions/kinesis-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/kinesis-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/kinesisanalytics/latest/dev/discontinuation.html
+- group: design
+  href: https://artifacts.apis.io/kinesis/lifecycle/kinesis-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/kinesis-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/kinesis/errors/kinesis-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kinesis-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/kinesis/conformance/kinesis-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kinesis-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kinesis/llms/kinesis-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kinesis-llms.txt
+- group: build
+  href: https://artifacts.apis.io/kinesis/mcp/kinesis-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/kinesis-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/kinesis/mcp/kinesis-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kinesis-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/kinesis/well-known/kinesis-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/kinesis-security.txt
+- group: agent
+  href: https://artifacts.apis.io/kinesis/well-known/kinesis-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kinesis-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kinesis/hosts/kinesis-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kinesis-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kinesis/integrations/kinesis-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kinesis-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kinesis/vendors/kinesis-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kinesis-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/kinesis/packages/kinesis-packages.yml
+  title: ''
+  type: Packages
+  url: packages/kinesis-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
 - group: operate
   href: https://artifacts.apis.io/kinesis/rate-limits/kinesis-rate-limits.yml
   title: ''
@@ -604,7 +791,7 @@ description: Amazon Kinesis is a family of fully managed AWS services for collec
 finops:
 - has_sources: true
   method: derived
-  name: Kinesis Finops
+  name: AWS Kinesis Finops
   primary_unit: gb-month
   service_category: ''
   slug: kinesis-finops
@@ -845,6 +1032,12 @@ json_schemas:
 - name: CatalogConfigurationUpdate
   property_count: 1
   slug: kinesis-catalogconfigurationupdate
+- name: ChannelName
+  property_count: 0
+  slug: kinesis-channel-name
+- name: ChannelRole
+  property_count: 0
+  slug: kinesis-channel-role
 - name: ChannelInfo
   property_count: 7
   slug: kinesis-channelinfo
@@ -934,6 +1127,9 @@ json_schemas:
   slug: kinesis-columntojsonkeymappings
 - name: ComparisonOperator
   property_count: 0
+  slug: kinesis-comparison-operator
+- name: ComparisonOperator
+  property_count: 0
   slug: kinesis-comparisonoperator
 - name: CompressionFormat
   property_count: 0
@@ -944,6 +1140,9 @@ json_schemas:
 - name: ConditionalToken
   property_count: 0
   slug: kinesis-conditionaltoken
+- name: ConfigurationStatus
+  property_count: 0
+  slug: kinesis-configuration-status
 - name: ConfigurationStatus
   property_count: 0
   slug: kinesis-configurationstatus
@@ -980,6 +1179,18 @@ json_schemas:
 - name: CopyOptions
   property_count: 0
   slug: kinesis-copyoptions
+- name: CreateChannelInput
+  property_count: 8
+  slug: kinesis-create-channel-input
+- name: CreateSignalingChannelOutput
+  property_count: 1
+  slug: kinesis-create-signaling-channel-output
+- name: CreateStreamInput
+  property_count: 7
+  slug: kinesis-create-stream-input
+- name: CreateStreamOutput
+  property_count: 1
+  slug: kinesis-create-stream-output
 - name: CreateApplicationPresignedUrlRequest
   property_count: 3
   slug: kinesis-createapplicationpresignedurlrequest
@@ -1058,6 +1269,21 @@ json_schemas:
 - name: DecreaseStreamRetentionPeriodInput
   property_count: 3
   slug: kinesis-decreasestreamretentionperiodinput
+- name: DeleteChannelInput
+  property_count: 1
+  slug: kinesis-delete-channel-input
+- name: DeleteResourcePolicyInput
+  property_count: 2
+  slug: kinesis-delete-resource-policy-input
+- name: DeleteSignalingChannelOutput
+  property_count: 0
+  slug: kinesis-delete-signaling-channel-output
+- name: DeleteStreamInput
+  property_count: 4
+  slug: kinesis-delete-stream-input
+- name: DeleteStreamOutput
+  property_count: 0
+  slug: kinesis-delete-stream-output
 - name: DeleteAfterUpload
   property_count: 0
   slug: kinesis-deleteafterupload
@@ -1123,6 +1349,9 @@ json_schemas:
   slug: kinesis-deletestreamoutput
 - name: DeletionConfig
   property_count: 3
+  slug: kinesis-deletion-config
+- name: DeletionConfig
+  property_count: 3
   slug: kinesis-deletionconfig
 - name: DeliveryStartTimestamp
   property_count: 0
@@ -1172,6 +1401,33 @@ json_schemas:
 - name: DeregisterStreamConsumerInput
   property_count: 3
   slug: kinesis-deregisterstreamconsumerinput
+- name: DescribeChannelInput
+  property_count: 1
+  slug: kinesis-describe-channel-input
+- name: DescribeEdgeConfigurationOutput
+  property_count: 7
+  slug: kinesis-describe-edge-configuration-output
+- name: DescribeImageGenerationConfigurationOutput
+  property_count: 1
+  slug: kinesis-describe-image-generation-configuration-output
+- name: DescribeMappedResourceConfigurationOutput
+  property_count: 2
+  slug: kinesis-describe-mapped-resource-configuration-output
+- name: DescribeMediaStorageConfigurationOutput
+  property_count: 1
+  slug: kinesis-describe-media-storage-configuration-output
+- name: DescribeNotificationConfigurationOutput
+  property_count: 1
+  slug: kinesis-describe-notification-configuration-output
+- name: DescribeSignalingChannelOutput
+  property_count: 1
+  slug: kinesis-describe-signaling-channel-output
+- name: DescribeStreamInput
+  property_count: 5
+  slug: kinesis-describe-stream-input
+- name: DescribeStreamOutput
+  property_count: 1
+  slug: kinesis-describe-stream-output
 - name: DescribeApplicationRequest
   property_count: 2
   slug: kinesis-describeapplicationrequest
@@ -1424,6 +1680,9 @@ json_schemas:
 - name: FlinkRunConfiguration
   property_count: 1
   slug: kinesis-flinkrunconfiguration
+- name: FormatConfig
+  property_count: 0
+  slug: kinesis-format-config
 - name: Format
   property_count: 0
   slug: kinesis-format
@@ -1436,6 +1695,21 @@ json_schemas:
 - name: FormatConfigValue
   property_count: 0
   slug: kinesis-formatconfigvalue
+- name: GetDataEndpointOutput
+  property_count: 1
+  slug: kinesis-get-data-endpoint-output
+- name: GetResourcePolicyInput
+  property_count: 2
+  slug: kinesis-get-resource-policy-input
+- name: GetResourcePolicyOutput
+  property_count: 1
+  slug: kinesis-get-resource-policy-output
+- name: GetShardIteratorInput
+  property_count: 8
+  slug: kinesis-get-shard-iterator-input
+- name: GetSignalingChannelEndpointOutput
+  property_count: 1
+  slug: kinesis-get-signaling-channel-endpoint-output
 - name: GetDataEndpointInput
   property_count: 3
   slug: kinesis-getdataendpointinput
@@ -1490,6 +1764,9 @@ json_schemas:
 - name: HECToken
   property_count: 0
   slug: kinesis-hectoken
+- name: HeightPixels
+  property_count: 0
+  slug: kinesis-height-pixels
 - name: HeightPixels
   property_count: 0
   slug: kinesis-heightpixels
@@ -1555,10 +1832,19 @@ json_schemas:
   slug: kinesis-httpendpointurl
 - name: HubDeviceArn
   property_count: 0
+  slug: kinesis-hub-device-arn
+- name: HubDeviceArn
+  property_count: 0
   slug: kinesis-hubdevicearn
 - name: Id
   property_count: 0
   slug: kinesis-id
+- name: ImageGenerationDestinationConfig
+  property_count: 2
+  slug: kinesis-image-generation-destination-config
+- name: ImageSelectorType
+  property_count: 0
+  slug: kinesis-image-selector-type
 - name: ImageGenerationConfiguration
   property_count: 8
   slug: kinesis-imagegenerationconfiguration
@@ -1754,6 +2040,42 @@ json_schemas:
 - name: LimitExceededException
   property_count: 0
   slug: kinesis-limitexceededexception
+- name: ListChannelsInput
+  property_count: 3
+  slug: kinesis-list-channels-input
+- name: ListChannelsOutput
+  property_count: 2
+  slug: kinesis-list-channels-output
+- name: ListOfProtocols
+  property_count: 0
+  slug: kinesis-list-of-protocols
+- name: ListShardsInput
+  property_count: 8
+  slug: kinesis-list-shards-input
+- name: ListSignalingChannelsOutput
+  property_count: 2
+  slug: kinesis-list-signaling-channels-output
+- name: ListStreamConsumersInput
+  property_count: 5
+  slug: kinesis-list-stream-consumers-input
+- name: ListStreamsInput
+  property_count: 3
+  slug: kinesis-list-streams-input
+- name: ListStreamsOutput
+  property_count: 4
+  slug: kinesis-list-streams-output
+- name: ListTagsForResourceInput
+  property_count: 2
+  slug: kinesis-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: kinesis-list-tags-for-resource-output
+- name: ListTagsForStreamInput
+  property_count: 5
+  slug: kinesis-list-tags-for-stream-input
+- name: ListTagsForStreamOutput
+  property_count: 2
+  slug: kinesis-list-tags-for-stream-output
 - name: ListApplicationsInputLimit
   property_count: 0
   slug: kinesis-listapplicationsinputlimit
@@ -1907,6 +2229,9 @@ json_schemas:
 - name: MaxLocalMediaSizeInMB
   property_count: 0
   slug: kinesis-maxlocalmediasizeinmb
+- name: MediaStorageConfigurationStatus
+  property_count: 0
+  slug: kinesis-media-storage-configuration-status
 - name: MediaSourceConfig
   property_count: 2
   slug: kinesis-mediasourceconfig
@@ -1928,6 +2253,9 @@ json_schemas:
 - name: MergeShardsInput
   property_count: 4
   slug: kinesis-mergeshardsinput
+- name: MessageTtlSeconds
+  property_count: 0
+  slug: kinesis-message-ttl-seconds
 - name: MessageTtlSeconds
   property_count: 0
   slug: kinesis-messagettlseconds
@@ -1976,6 +2304,9 @@ json_schemas:
 - name: NotAuthorizedException
   property_count: 0
   slug: kinesis-notauthorizedexception
+- name: NotificationDestinationConfig
+  property_count: 1
+  slug: kinesis-notification-destination-config
 - name: NotificationConfiguration
   property_count: 2
   slug: kinesis-notificationconfiguration
@@ -2129,6 +2460,15 @@ json_schemas:
 - name: ProvisionedThroughputExceededException
   property_count: 0
   slug: kinesis-provisionedthroughputexceededexception
+- name: PutRecordInput
+  property_count: 8
+  slug: kinesis-put-record-input
+- name: PutRecordOutput
+  property_count: 3
+  slug: kinesis-put-record-output
+- name: PutResourcePolicyInput
+  property_count: 3
+  slug: kinesis-put-resource-policy-input
 - name: PutRecordBatchInput
   property_count: 2
   slug: kinesis-putrecordbatchinput
@@ -2203,6 +2543,9 @@ json_schemas:
   slug: kinesis-recordencoding
 - name: RecorderConfig
   property_count: 2
+  slug: kinesis-recorder-config
+- name: RecorderConfig
+  property_count: 2
   slug: kinesis-recorderconfig
 - name: RecordFormat
   property_count: 2
@@ -2264,6 +2607,9 @@ json_schemas:
 - name: RemoveTagsFromStreamInput
   property_count: 3
   slug: kinesis-removetagsfromstreaminput
+- name: ResourceARN
+  property_count: 0
+  slug: kinesis-resource-arn
 - name: ResourceARN
   property_count: 0
   slug: kinesis-resourcearn
@@ -2360,6 +2706,9 @@ json_schemas:
 - name: S3ReferenceDataSourceUpdate
   property_count: 2
   slug: kinesis-s3referencedatasourceupdate
+- name: SamplingInterval
+  property_count: 0
+  slug: kinesis-sampling-interval
 - name: SamplingInterval
   property_count: 0
   slug: kinesis-samplinginterval
@@ -2489,6 +2838,12 @@ json_schemas:
 - name: SqlRunConfigurations
   property_count: 0
   slug: kinesis-sqlrunconfigurations
+- name: StartEdgeConfigurationUpdateOutput
+  property_count: 7
+  slug: kinesis-start-edge-configuration-update-output
+- name: StartStreamEncryptionInput
+  property_count: 5
+  slug: kinesis-start-stream-encryption-input
 - name: StartApplicationRequest
   property_count: 2
   slug: kinesis-startapplicationrequest
@@ -2582,12 +2937,30 @@ json_schemas:
 - name: SubnetIds
   property_count: 0
   slug: kinesis-subnetids
+- name: SubscribeToShardInput
+  property_count: 5
+  slug: kinesis-subscribe-to-shard-input
 - name: SyncStatus
   property_count: 0
   slug: kinesis-syncstatus
+- name: TagKey
+  property_count: 0
+  slug: kinesis-tag-key
+- name: TagResourceInput
+  property_count: 3
+  slug: kinesis-tag-resource-input
+- name: TagResourceOutput
+  property_count: 0
+  slug: kinesis-tag-resource-output
 - name: Tag
   property_count: 2
   slug: kinesis-tag
+- name: TagStreamOutput
+  property_count: 0
+  slug: kinesis-tag-stream-output
+- name: TagValue
+  property_count: 0
+  slug: kinesis-tag-value
 - name: TagDeliveryStreamInput
   property_count: 2
   slug: kinesis-tagdeliverystreaminput
@@ -2660,6 +3033,15 @@ json_schemas:
 - name: UnsupportedOperationException
   property_count: 0
   slug: kinesis-unsupportedoperationexception
+- name: UntagResourceInput
+  property_count: 3
+  slug: kinesis-untag-resource-input
+- name: UntagResourceOutput
+  property_count: 0
+  slug: kinesis-untag-resource-output
+- name: UntagStreamOutput
+  property_count: 0
+  slug: kinesis-untag-stream-output
 - name: UntagDeliveryStreamInput
   property_count: 2
   slug: kinesis-untagdeliverystreaminput
@@ -2684,6 +3066,39 @@ json_schemas:
 - name: UntagStreamOutput
   property_count: 0
   slug: kinesis-untagstreamoutput
+- name: UpdateAccountSettingsInput
+  property_count: 1
+  slug: kinesis-update-account-settings-input
+- name: UpdateChannelInput
+  property_count: 4
+  slug: kinesis-update-channel-input
+- name: UpdateDataRetentionOutput
+  property_count: 0
+  slug: kinesis-update-data-retention-output
+- name: UpdateMaxRecordSizeInput
+  property_count: 3
+  slug: kinesis-update-max-record-size-input
+- name: UpdateMediaStorageConfigurationOutput
+  property_count: 0
+  slug: kinesis-update-media-storage-configuration-output
+- name: UpdateNotificationConfigurationOutput
+  property_count: 0
+  slug: kinesis-update-notification-configuration-output
+- name: UpdateSignalingChannelOutput
+  property_count: 0
+  slug: kinesis-update-signaling-channel-output
+- name: UpdateStreamOutput
+  property_count: 0
+  slug: kinesis-update-stream-output
+- name: UpdateStreamRecordDistributionStrategyInput
+  property_count: 3
+  slug: kinesis-update-stream-record-distribution-strategy-input
+- name: UpdateStreamWarmThroughputInput
+  property_count: 4
+  slug: kinesis-update-stream-warm-throughput-input
+- name: UpdateStreamWarmThroughputOutput
+  property_count: 3
+  slug: kinesis-update-stream-warm-throughput-output
 - name: UpdateApplicationMaintenanceConfigurationRequest
   property_count: 2
   slug: kinesis-updateapplicationmaintenanceconfigurationrequest
@@ -2752,6 +3167,9 @@ json_schemas:
   slug: kinesis-updatestreamoutput
 - name: UploaderConfig
   property_count: 1
+  slug: kinesis-uploader-config
+- name: UploaderConfig
+  property_count: 1
   slug: kinesis-uploaderconfig
 - name: UrlType
   property_count: 0
@@ -2814,29 +3232,38 @@ json_schemas:
   property_count: 0
   slug: kinesis-zipfilecontent
 json_structures:
-- name: Kinesis Structure
+- name: AWS Kinesis Structure
   property_count: 0
   slug: kinesis-structure
+jsonld:
+- class_count: 116
+  name: Kinesis Context
+  property_count: 127
+  slug: kinesis-context
 layout: provider
+mcp_servers:
+- description: MCP server; 29 tools listed.
+  name: AWS Kinesis MCP server
+  slug: aws-kinesis-mcp-server
 modified: '2026-09-16'
 name: AWS Kinesis
 nav: Providers
 network: true
-overview: 'AWS Kinesis publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including ListStreams API, Amazon Kinesis Analytics API, Amazon Kinesis API, and 29 more. Tagged areas include Analytics, Apache Flink, Amazon Web Services, Big Data, and Data Processing.
+overview: 'AWS Kinesis is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including ListStreams API, Amazon Kinesis Analytics API, Amazon Kinesis API, and 12 more. Tagged areas include Analytics, Apache Flink, Amazon Web Services, Big Data, and Data Processing.
 
 
-  The AWS Kinesis catalog on APIs.io includes 1 Spectral governance ruleset.
+  The AWS Kinesis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AWS Kinesis'' developer surface includes pricing, authentication, documentation, engineering blog, developer console, support, getting-started guide, and 14 more developer resources.'
+  AWS Kinesis'' developer surface includes CLI, signup flow, pricing, authentication, documentation, engineering blog, developer console, and 42 more developer resources.'
 plans:
-- name: Kinesis Plans Pricing
+- name: AWS Kinesis Plans Pricing
   plan_count: 3
   slug: kinesis-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
-- limit_count: 16
-  name: Kinesis Rate Limits
+- limit_count: 31
+  name: AWS Kinesis Rate Limits
   slug: kinesis-rate-limits
 rules:
 - authorship: generated
@@ -2850,60 +3277,91 @@ rules:
     info: 1
     warn: 4
   slug: kinesis-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: AWS Kinesis API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: kinesis-rules
 score:
-  band: developing
-  composite: 49.3
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.32
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 61.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 53.8
+    artifact_dirs: 41
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
-    contract_governance: 9.8
-    contract_quality: 49.9
-    developer_ergonomics: 54.8
-    discoverability: 71.4
-    operational_transparency: 34.2
-  previous_composite: 49.3
+    access_clarity: 80.9
+    contract_governance: 22.0
+    contract_quality: 76.4
+    developer_ergonomics: 71.4
+    discoverability: 88.3
+    operational_transparency: 69.0
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 31
+      marker_coverage: 36.8
+      total: 38
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 11.1
+    score: 0.0
 screenshot: https://apis.io/screenshots/kinesis/kinesis-2026-06-20T184044.png
 security:
 - kind: authentication
-  name: Kinesis Authentication
+  name: AWS Kinesis Authentication
   slug: kinesis-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kinesis Domain Security
+  name: AWS Kinesis Domain Security
   slug: kinesis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kinesis Vulnerability Disclosure
+  name: AWS Kinesis Vulnerability Disclosure
   slug: kinesis-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Kinesis Trust Center
+  name: AWS Kinesis Trust Center
   slug: kinesis-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: kinesis

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Cboe LiveVol All Access API is a REST API suite offering quote and trade details for equities and options via live, delayed, and historical endpoints. Endpoint groups cover Market at a Glance (opt
@@ -176,12 +180,17 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cboe-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/cboe/privacy/cboe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cboe-privacy-policy.yml
 created: '2026-05-05'
 description: Cboe Global Markets is one of the world's largest exchange holding companies, operating options, futures, equities, and FX markets including the Cboe Options Exchange, home of the VIX Index and SPX options. Cboe offers market data programmatically through the Cboe DataShop platform and the LiveVol All Access API — a REST API suite covering real-time, delayed, and historical options and equities quotes and trades, Greeks and implied volatility analytics, earnings events, custom market scanners, and trade review — secured with OAuth 2.0 via the LiveVol identity service, plus free public delayed-quote JSON endpoints that back cboe.com quote pages.
 finops:
 - has_sources: true
   method: derived
-  name: Cboe Finops
+  name: Cboe Global Markets Finops
   primary_unit: points/mo
   service_category: ''
   slug: cboe-finops
@@ -195,29 +204,40 @@ network: true
 overview: 'Cboe Global Markets is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Market Data, Options, Stocks, Derivatives, and Volatility.
 
 
-  Cboe Global Markets'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 20 more developer resources.'
+  Cboe Global Markets'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 21 more developer resources.'
 plans:
-- name: Cboe Plans Pricing
+- name: Cboe Global Markets Plans Pricing
   plan_count: 3
   slug: cboe-plans-pricing
-- name: Cboe Price Estimates
+- name: Cboe Global Markets Price Estimates
   plan_count: 0
   slug: cboe-price-estimates
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Cboe Rate Limits
+  name: Cboe Global Markets Rate Limits
   slug: cboe-rate-limits
 scopes:
-- name: Cboe Scopes
+- name: Cboe Global Markets Scopes
   scope_count: 42
   slug: cboe-scopes
   summary_line: 42 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 50.9
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 45.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.26
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -225,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 64.3
     discoverability: 66.1
-    operational_transparency: 63.2
-  previous_composite: 50.9
+    operational_transparency: 57.1
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -240,9 +260,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/cboe/cboe-2026-06-20T174055.png
 security:
 - kind: authentication
-  name: Cboe Authentication
+  name: Cboe Global Markets Authentication
   slug: cboe-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Cboe Domain Security
+  name: Cboe Global Markets Domain Security
   slug: cboe-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cboe

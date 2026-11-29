@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -191,6 +195,36 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.replit.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/replit/terms/replit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replit/privacy/replit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/replit/compliance/replit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/replit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/replit/eligibility/replit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/replit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/replit/ai-preferences/replit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/replit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/replit/data-license/replit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/replit-data-license.yml
 created: '2026-01-02'
 description: Replit is a cloud-based development platform that lets you create, run, and deploy software directly from your browser. It provides instant, containerized environments for many programming languages, real-time multiplayer collaboration, an integrated editor and terminal, built-in package management, version control, and AI coding assistance. Use the Replit API to manage Repls, deployments, and users programmatically.
 examples:
@@ -224,13 +258,13 @@ modified: '2026-05-19'
 name: Replit
 nav: Providers
 network: true
-overview: 'Replit publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Deployments API, Repls API, and Users API. Tagged areas include Code, Compiling, Developer Tools, Development Environment, and Programming Language.
+overview: 'Replit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Deployments API, Repls API, and Users API. Tagged areas include Code, Compiling, Developer Tools, Development Environment, and Programming Language.
 
 
   The Replit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Replit''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 19 more developer resources.'
+  Replit''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 25 more developer resources.'
 plans:
 - name: Replit Plans Pricing
   plan_count: 9
@@ -238,7 +272,7 @@ plans:
 - name: Replit Price Estimates
   plan_count: 0
   slug: replit-price-estimates
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Replit Rate Limits
@@ -269,9 +303,26 @@ rules:
   slug: replit-rules
 score:
   band: strong
-  composite: 55.5
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.71
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 34
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -279,13 +330,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 27.3
-    contract_quality: 60.3
+    contract_quality: 67.6
     developer_ergonomics: 44.0
     discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 55.5
+    operational_transparency: 31.0
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     contracts:
@@ -298,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Token API from ParkourSC — 1 operation(s) for token.
@@ -104,6 +108,21 @@ common:
   title: ''
   type: Website
   url: https://www.parkoursc.com
+- group: commercial
+  href: https://artifacts.apis.io/cloudleaf/terms/cloudleaf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudleaf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudleaf/eligibility/cloudleaf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudleaf-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudleaf/data-license/cloudleaf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudleaf-data-license.yml
 coverage:
   checked: '2026-10-09'
   detail: No OpenAPI, Swagger, or Redoc spec found at common API host paths.
@@ -140,7 +159,7 @@ overview: 'ParkourSC is listed with 1 API on the [APIs.io](https://apis.io/) net
   The ParkourSC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ParkourSC''s developer surface includes engineering blog and 12 more developer resources.'
+  ParkourSC''s developer surface includes engineering blog and 15 more developer resources.'
 random_paper: 7
 rules:
 - authorship: generated
@@ -157,23 +176,40 @@ rules:
   slug: cloudleaf-rules
 score:
   band: emerging
-  composite: 16.1
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.64
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 19.9
-    developer_ergonomics: 1.2
+    contract_quality: 23.1
+    developer_ergonomics: 2.4
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 20.3
+  previous_composite: 20.6
   provenance:
     conformance: derived
     contracts:
@@ -187,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -197,7 +233,7 @@ score:
 screenshot: https://apis.io/screenshots/cloudleaf/cloudleaf-2026-11-03T124524.png
 security:
 - kind: domain-security
-  name: Cloudleaf Domain Security
+  name: ParkourSC Domain Security
   slug: cloudleaf-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: cloudleaf

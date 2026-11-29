@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.bey.dev
@@ -296,6 +300,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/beyond-presence/terms/beyond-presence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beyond-presence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-presence/privacy/beyond-presence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beyond-presence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-presence/compliance/beyond-presence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/beyond-presence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-presence/eligibility/beyond-presence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beyond-presence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beyond-presence/ai-preferences/beyond-presence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beyond-presence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beyond-presence/data-license/beyond-presence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beyond-presence-data-license.yml
 created: '2026-07-17'
 description: 'Beyond Presence (brand "bey") is a Europe-based AI company building real-time conversational AI video agents and speech-to-video (S2V) technology. Its platform lets developers deploy hyper-realistic AI video avatars that respond in real time (sub-1.2s latency at up to 1080p) across HR, sales, support, and coaching use cases. Two products are exposed through one REST API at api.bey.dev: a Speech-to-Video API that turns audio streams into lifelike avatars over LiveKit, and a Managed Agents API that runs end-to-end conversational agents with knowledge files, external LLM/API configuration, and webhook events. Official Python and TypeScript SDKs, an OpenAPI spec, and GDPR / SOC 2 Type II compliance are published. Surfaced as an HV Capital portfolio company and enriched from its public developer surface.'
 finops:
@@ -312,13 +346,13 @@ modified: '2026-09-16'
 name: Beyond Presence
 nav: Providers
 network: true
-overview: 'Beyond Presence publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Authentication API, Avatars API, and 5 more. Tagged areas include Company, Ai Enterprise Software, Artificial Intelligence, Avatars, and Video.
+overview: 'Beyond Presence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agents API, Authentication API, Avatars API, and 5 more. Tagged areas include Company, Ai Enterprise Software, Artificial Intelligence, Avatars, and Video.
 
 
   The Beyond Presence catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Beyond Presence''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 29 more developer resources.'
+  Beyond Presence''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 35 more developer resources.'
 plans:
 - name: Beyond Presence Plans Pricing
   plan_count: 5
@@ -326,7 +360,7 @@ plans:
 - name: Beyond Presence Price Estimates
   plan_count: 0
   slug: beyond-presence-price-estimates
-random_paper: 3
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -342,23 +376,40 @@ rules:
   slug: beyond-presence-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.66
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 65.0
+    contract_quality: 66.9
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 63.3
+    operational_transparency: 42.9
+  previous_composite: 64.7
   provenance:
     conformance: first-party
     contracts:
@@ -377,9 +428,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

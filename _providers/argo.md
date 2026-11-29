@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 2
@@ -264,6 +268,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/argo-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/argo/terms/argo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/argo-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/argo/data-license/argo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/argo-data-license.yml
 created: '2025-01-01'
 description: Argo is a collection of open-source Kubernetes-native tools for workflows, events, CI/CD, and progressive delivery. The project includes Argo Workflows (container-native workflow engine), Argo CD (declarative GitOps continuous delivery), Argo Events (event-driven automation framework), and Argo Rollouts (progressive delivery with canary and blue-green strategies). Argo is a CNCF graduated project governed by the Linux Foundation.
 examples:
@@ -782,18 +796,18 @@ modified: '2026-05-19'
 name: Argo
 nav: Providers
 network: true
-overview: 'Argo publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Applications API, Clusters API, and 11 more. Tagged areas include CNCF, CI/CD, GitOps, Kubernetes, and Open Source.
+overview: 'Argo publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Events API, Applications API, Clusters API, and 11 more. Tagged areas include CNCF, CI/CD, GitOps, Kubernetes, and Open Source.
 
 
   The Argo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Argo''s developer surface includes authentication, documentation, engineering blog, support, and 18 more developer resources.'
+  Argo''s developer surface includes authentication, documentation, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Argo Plans Pricing
   plan_count: 3
   slug: argo-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Argo Rate Limits
@@ -836,9 +850,31 @@ rules:
   slug: argo-spectral-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 4.29
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 42.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.03
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -846,16 +882,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
     contract_quality: 63.4
     developer_ergonomics: 47.6
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 46.3
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     contracts:
@@ -869,8 +905,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

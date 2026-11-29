@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Jnana Therapeutics website at www.jnanatx.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -162,6 +166,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/jnana-therapeutics/terms/jnana-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jnana-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jnana-therapeutics/privacy/jnana-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jnana-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jnana-therapeutics/eligibility/jnana-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jnana-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/jnana-therapeutics/data-license/jnana-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jnana-therapeutics-data-license.yml
 created: '2026-08-23'
 description: 'Jnana Therapeutics Inc. is a biotechnology company headquartered at One Design Center Place, Suite 19-400, Boston, Massachusetts, that built RAPID — Reactive Affinity Probe Interaction Discovery — a next-generation chemoproteomics platform for discovering small-molecule medicines against target classes that conventional screening has struggled to drug, including SLC transporters, transcription factors, signaling scaffold proteins, phosphatases, GPCRs and helicases. RAPID runs in living cells: a proprietary Reactive Affinity Probe library covalently labels druggable pockets on a validated target, and a proprietary detection technology then screens large drug-like compound libraries for binders that displace the probe, yielding allosteric inhibitors, localization modulators and molecular glues without iterative structural biology. Its internal pipeline focuses on phenylketonuria (PKU) — where JNT-517, an oral inhibitor acting at a cryptic allosteric site on the SLC6A19 transporter,
   reached Phase 1b/2 — and on immune-mediated diseases including targets such as interferon regulatory factor 3 (IRF3), alongside biopharma collaborations that include Roche. Otsuka Pharmaceutical Co., Ltd. completed its acquisition of Jnana on 23 September 2024 for $800 million plus up to $325 million in development and regulatory milestones, making Jnana a direct subsidiary of Otsuka America, Inc.; Otsuka initiated a global Phase 3 trial of repinatrabit in PKU in December 2025. Jnana Therapeutics runs no developer program and publishes no product API, developer portal, API reference or SDK. The only machine-readable surface reachable without credentials is the WordPress REST content API behind www.jnanatx.com, catalogued here.'
@@ -174,35 +198,46 @@ network: true
 overview: 'Jnana Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and chemoproteomics.
 
 
-  Jnana Therapeutics'' developer surface includes product news, authentication, and 24 more developer resources.'
+  Jnana Therapeutics'' developer surface includes product news, authentication, and 28 more developer resources.'
 plans:
 - name: Jnana Therapeutics Plans Pricing
   plan_count: 0
   slug: jnana-therapeutics-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Jnana Therapeutics Rate Limits
   slug: jnana-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.16
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 65.2
+    developer_ergonomics: 23.2
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 17.0
+  previous_composite: 18.2
   provenance:
     conformance: derived
     mcp: derived
@@ -212,9 +247,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -247,6 +282,6 @@ tags:
 - Immunology
 - Life Sciences
 - Clinical Trials
-- content-api
+- Content API
 website: https://www.jnanatx.com/
 ---

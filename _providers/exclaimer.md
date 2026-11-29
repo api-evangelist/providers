@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://cloudapi.exclaimer.com/exclaimerapi
@@ -251,6 +255,36 @@ common:
   title: ''
   type: Plans
   url: plans/exclaimer-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/exclaimer/terms/exclaimer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exclaimer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exclaimer/privacy/exclaimer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exclaimer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exclaimer/compliance/exclaimer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exclaimer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/exclaimer/eligibility/exclaimer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exclaimer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/exclaimer/ai-preferences/exclaimer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/exclaimer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/exclaimer/data-license/exclaimer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exclaimer-data-license.yml
 created: '2026-07-17'
 description: Exclaimer is an email signature management platform used by IT, marketing, and sales teams to centrally create, deploy, and govern corporate email signatures across Microsoft 365, Microsoft Exchange, and Google Workspace. It manages signatures for more than 9 million email accounts, adding campaign banners, meeting-branding backgrounds, click-tracking analytics, directory synchronization with Azure AD and Google Directory, and role-based access control. Exclaimer publishes the Exclaimer Cloud API — a partner/distributor provisioning REST API documented at cloudapi.exclaimer.com with a machine- readable OpenAPI 3.0.1 definition covering subscriptions, MSP subscriptions, subscription users, resellers, end users, mailbox counts, subscription transfers and reference data. It operates a multi-region Exclaimer Cloud with a real-time status page and a strong security and compliance program (SOC 2 Type II, ISO 27001/27018, HIPAA, PCI DSS, CSA STAR, Cyber Essentials).
 finops:
@@ -267,13 +301,13 @@ modified: '2026-08-13'
 name: Exclaimer
 nav: Providers
 network: true
-overview: 'Exclaimer publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including End Users API, Mailboxes API, Miscellaneous API, and 6 more. Tagged areas include Company, Email, Email Signatures, Email Signature Management, and Microsoft 365.
+overview: 'Exclaimer publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including End Users API, Mailboxes API, Miscellaneous API, and 6 more. Tagged areas include Company, Email, Email Signatures, Email Signature Management, and Microsoft 365.
 
 
   The Exclaimer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exclaimer''s developer surface includes pricing, engineering blog, signup flow, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  Exclaimer''s developer surface includes pricing, engineering blog, signup flow, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
 plans:
 - name: Exclaimer Plans Pricing
   plan_count: 4
@@ -301,28 +335,45 @@ rules:
   slug: exclaimer-rules
 score:
   band: exemplar
-  composite: 67.7
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 65.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.62
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 56.7
+    contract_quality: 61.7
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.3
+  previous_composite: 68.6
   provenance:
     conformance: derived
     contracts:
@@ -338,8 +389,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

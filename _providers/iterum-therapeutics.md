@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -59,6 +63,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.iterumtx.com/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/iterum-therapeutics/terms/iterum-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iterum-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iterum-therapeutics/privacy/iterum-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iterum-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iterum-therapeutics/eligibility/iterum-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iterum-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/iterum-therapeutics/ai-preferences/iterum-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/iterum-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/iterum-therapeutics/data-license/iterum-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iterum-therapeutics-data-license.yml
 created: '2026-07-17'
 description: Iterum Therapeutics plc is a clinical-stage pharmaceutical company headquartered in Dublin, Ireland, focused on developing novel anti-infective medications to treat multi-drug resistant (MDR) bacterial infections. Its lead product, ORLYNVAH (sulopenem), is described as the first oral and IV penem antibiotic targeting gram-negative resistant infections. The company was surfaced as a portfolio company of canaan-partners and added to the API Evangelist network. Iterum Therapeutics is a pharmaceutical/biotech company and does not operate a public developer API; as of March 2026 the company entered liquidation following a High Court order in Ireland.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/iterum-therapeutics.png
@@ -70,13 +99,13 @@ network: true
 overview: 'Iterum Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Pharmaceuticals, Biotechnology, Anti-Infectives, and Antibiotics.
 
 
-  Iterum Therapeutics'' developer surface includes support and 4 more developer resources.'
-random_paper: 12
+  Iterum Therapeutics'' developer surface includes support and 9 more developer resources.'
+random_paper: 2
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,14 +135,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

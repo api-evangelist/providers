@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Ragas Python library is the primary surface of the project, installed via `pip install ragas` and imported as `ragas`. It exposes evaluation entry points (`ragas.evaluate`), metric classes (Faithf
@@ -125,6 +129,16 @@ common:
   title: ''
   type: Contact
   url: mailto:founders@vibrantlabs.com
+- group: commercial
+  href: https://artifacts.apis.io/ragas-ai/terms/ragas-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ragas-ai-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ragas-ai/data-license/ragas-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ragas-ai-data-license.yml
 created: '2026-05-25'
 description: Ragas is an open-source evaluation toolkit for Large Language Model applications, with particular depth on Retrieval Augmented Generation (RAG) and agentic systems. Originally created under the Exploding Gradients organization on GitHub and now maintained by Vibrant Labs AI, Ragas is a Python library distributed on PyPI under the Apache 2.0 license. It moves teams from informal "vibe checks" to systematic evaluation loops by providing objective LLM-based and traditional metrics, automated test dataset generation, experiment tracking, and integrations with the broader LLM ecosystem including LangChain, LlamaIndex, OpenAI, Anthropic, and popular observability platforms. Ragas exposes a metrics library covering faithfulness, response relevancy, context precision and recall, factual correctness, semantic similarity, agent tool-use accuracy, SQL equivalence, Nvidia-defined RAG metrics, and general-purpose rubric scoring. The project ships a CLI (`ragas`) with quickstart templates
   such as `rag_eval`, and is consumed primarily as a `pip install ragas` library rather than as a hosted API service. Ragas is widely cited as a default evaluation harness for RAG applications and has grown a substantial community on GitHub and Discord.
@@ -177,13 +191,29 @@ network: true
 overview: 'Ragas is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include LLM Evaluation, RAG Evaluation, RAG, AI Evaluation, and Open Source.
 
 
-  Ragas'' developer surface includes documentation, getting-started guide, release notes, and 17 more developer resources.'
-random_paper: 5
+  Ragas'' developer surface includes documentation, getting-started guide, release notes, and 19 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 23.1
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 8.26
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 17.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.25
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -191,24 +221,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 23.1
+  previous_composite: 24.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,7 +248,7 @@ score:
 screenshot: https://apis.io/screenshots/ragas-ai/ragas-ai-2026-06-20T192527.png
 security:
 - kind: domain-security
-  name: Ragas Ai Domain Security
+  name: Ragas Domain Security
   slug: ragas-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ragas-ai

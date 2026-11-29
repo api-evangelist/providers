@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/plantshopme-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/plantshopme/terms/plantshopme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plantshopme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plantshopme/eligibility/plantshopme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plantshopme-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/plantshopme/data-license/plantshopme-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plantshopme-data-license.yml
 created: '2026-07-17'
 description: PlantShop.me (operated by Lamento Trading LLC, Dubai) is the largest online plant store in the Middle East, selling indoor and outdoor plants, pots and planters, seeds, terrariums, fertilizers and plant-care accessories with UAE-wide delivery and localized shipping to Saudi Arabia, Bahrain and Kuwait. It offers cash on delivery, same-week delivery, and free plant-care support from a real team. Surfaced as a portfolio company of 500 Global and added to the API Evangelist network. The company publishes no public developer API; its machine-readable surface is a first-party /llms.txt AI overview, an AI-crawler-friendly robots.txt, and schema.org structured data on product pages.
 image: https://www.plantshop.me/assets/images/ps-logo-png.png
@@ -81,13 +100,24 @@ network: true
 overview: 'PlantShop.me is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Plants, and Gardening.
 
 
-  PlantShop.me''s developer surface includes support, engineering blog, and 5 more developer resources.'
-random_paper: 19
+  PlantShop.me''s developer surface includes support, engineering blog, and 8 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 8.3
+  composite: 8.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 10.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.68
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -109,15 +139,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 8.3
+  previous_composite: 8.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,7 +157,7 @@ score:
 screenshot: https://apis.io/screenshots/plantshopme/plantshopme-2026-09-02T151456.png
 security:
 - kind: domain-security
-  name: Plantshopme Domain Security
+  name: PlantShop.me Domain Security
   slug: plantshopme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: plantshopme
@@ -139,6 +170,6 @@ tags:
 - Home & Garden
 - United Arab Emirates
 - Middle East
-- Llms.txt
+- llms.txt
 website: https://plantshop.me
 ---

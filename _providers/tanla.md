@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -87,6 +91,31 @@ common:
   title: ''
   type: Website
   url: https://www.tanla.com
+- group: commercial
+  href: https://artifacts.apis.io/tanla/terms/tanla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tanla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tanla/privacy/tanla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tanla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tanla/eligibility/tanla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tanla-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tanla/ai-preferences/tanla-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tanla-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tanla/data-license/tanla-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tanla-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: The Tanla website provides API information only via JavaScript‑rendered pages with no machine‑readable OpenAPI or other contract.
@@ -106,27 +135,38 @@ network: true
 overview: 'Tanla is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Communications, Messaging, and Platform.
 
 
-  Tanla''s developer surface includes engineering blog, getting-started guide, and 9 more developer resources.'
-random_paper: 0
+  Tanla''s developer surface includes engineering blog, getting-started guide, and 14 more developer resources.'
+random_paper: 8
 score:
-  band: minimal
-  composite: 7.2
+  band: emerging
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.06
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 41.1
-    operational_transparency: 2.6
-  previous_composite: 11.8
+    developer_ergonomics: 14.3
+    discoverability: 42.9
+    operational_transparency: 4.8
+  previous_composite: 13.1
   provenance:
     mcp: derived
   regulatory:
@@ -134,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

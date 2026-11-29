@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,16 +43,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server (Streamable HTTP, JSON-RPC 2.0, MCP 2026-07-28 and 2025-11-25) through which AI agents operate Dilohost hosting. It exposes one tool per area, each with several ac
   name: Dilohost MCP Server
   slug: dilohost-mcp-server
-artifact_total: 7
+artifact_total: 8
 common:
 - group: operate
   href: https://artifacts.apis.io/dilohost-es/rate-limits/dilohost-es-rate-limits.yml
@@ -186,8 +190,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dilohost-es-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/dilohost-es/terms/dilohost-es-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dilohost-es-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dilohost-es/privacy/dilohost-es-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dilohost-es-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dilohost-es/eligibility/dilohost-es-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dilohost-es-eligibility.yml
 created: '2026-11-05'
 description: Dilohost is a Spanish-language managed hosting service built to be operated entirely by AI agents over the Model Context Protocol (MCP). Users ask an agent such as Claude, Codex, ChatGPT, OpenCode, Cursor, GitHub Copilot or Gemini CLI to publish websites and server apps, create PostgreSQL databases, connect or buy domains and set up email mailboxes, and Dilohost carries it out with HTTPS, daily backups and servers in the European Union, with no control panel, servers or FTP to manage.
+finops:
+- has_sources: true
+  method: derived
+  name: Dilohost Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dilohost-es-finops
+  template: false
 image: https://dilohost.es/images/dilohost-logo.png
 layout: provider
 mcp_servers:
@@ -201,38 +228,62 @@ network: true
 overview: 'Dilohost is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hosting, Web Hosting, MCP, and AI Agents.
 
 
-  Dilohost''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, support, engineering blog, and 23 more developer resources.'
+  Dilohost''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, support, engineering blog, and 26 more developer resources.'
 plans:
-- name: Dilohost Es Plans Pricing
+- name: Dilohost Plans Pricing
   plan_count: 4
   slug: dilohost-es-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 8
-  name: Dilohost Es Rate Limits
+  name: Dilohost Rate Limits
   slug: dilohost-es-rate-limits
 scopes:
-- name: Dilohost Es Scopes
+- name: Dilohost Scopes
   scope_count: 1
   slug: dilohost-es-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 44.2
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 41.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.44
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 61.0
+    artifact_dirs: 26
+    catalog_earned: 64.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
-    discoverability: 71.7
-    operational_transparency: 55.3
+    discoverability: 75.0
+    operational_transparency: 50.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -241,20 +292,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dilohost Es Authentication
+  name: Dilohost Authentication
   slug: dilohost-es-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Dilohost Es Domain Security
+  name: Dilohost Domain Security
   slug: dilohost-es-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dilohost-es

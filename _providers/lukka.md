@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -58,18 +62,18 @@ apis:
 - description: Seven first-party hosted Model Context Protocol servers exposing 69 read-only tools over Lukka pricing, reference data, AML risk scoring, on-chain data, analytics, news intelligence and prediction mar
   name: Lukka MCP Servers
   slug: lukka-mcp-servers
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-analytics-api-v2.lukka.tech
+  baseurl_source: contract
   description: The Analytics - Analytics API API from Lukka — 3 operation(s) for analytics - analytics api.
   name: Lukka Analytics - Analytics API
   slug: lukka-analytics-analytics-api-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Analytics - Derived Data API from Lukka — 3 operation(s) for analytics - derived data.
   name: Lukka Analytics - Derived Data API
   slug: lukka-analytics-derived-data-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-calculation-api.lukka.tech
+  baseurl_source: contract
   description: The Analytics - Valuations API from Lukka — 2 operation(s) for analytics - valuations.
   name: Lukka Analytics - Valuations API
   slug: lukka-analytics-valuations-api
@@ -103,58 +107,58 @@ apis:
   description: The Pricing - Legacy Versions API from Lukka — 2 operation(s) for pricing - legacy versions.
   name: Lukka Pricing - Legacy Versions API
   slug: lukka-pricing-legacy-versions-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data API from Lukka — 3 operation(s) for reference data.
   name: Lukka Reference Data API
   slug: lukka-reference-data-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Asset Terms and Conditions API from Lukka — 3 operation(s) for reference data - asset terms and conditions.
   name: Lukka Reference Data - Asset Terms and Conditions API
   slug: lukka-reference-data-asset-terms-and-conditions-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Crypto Actions API from Lukka — 2 operation(s) for reference data - crypto actions.
   name: Lukka Reference Data - Crypto Actions API
   slug: lukka-reference-data-crypto-actions-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Custodian Terms and Conditions API from Lukka — 2 operation(s) for reference data - custodian terms and conditions.
   name: Lukka Reference Data - Custodian Terms and Conditions API
   slug: lukka-reference-data-custodian-terms-and-conditions-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data (Deprecated) API from Lukka — 8 operation(s) for reference data (deprecated).
   name: Lukka Reference Data (Deprecated) API
   slug: lukka-reference-data-deprecated-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Derivative Terms and Conditions API from Lukka — 2 operation(s) for reference data - derivative terms and conditions.
   name: Lukka Reference Data - Derivative Terms and Conditions API
   slug: lukka-reference-data-derivative-terms-and-conditions-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Mapping and Normalization API from Lukka — 5 operation(s) for reference data - mapping and normalization.
   name: Lukka Reference Data - Mapping and Normalization API
   slug: lukka-reference-data-mapping-and-normalization-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Marketplace Terms and Conditions API from Lukka — 2 operation(s) for reference data - marketplace terms and conditions.
   name: Lukka Reference Data - Marketplace Terms and Conditions API
   slug: lukka-reference-data-marketplace-terms-and-conditions-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Prediction Markets API from Lukka — 2 operation(s) for reference data - prediction markets.
   name: Lukka Reference Data - Prediction Markets API
   slug: lukka-reference-data-prediction-markets-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://api.lukka.tech/refdata
+  baseurl_source: contract
   description: The Reference Data v1 API from Lukka — 9 operation(s) for reference data v1.
   name: Lukka Reference Data v1 API
   slug: lukka-reference-data-v1-api
-- baseURL: https://data-pricing-api.lukka.tech
-  baseurl_source: declared
+- baseURL: https://data-refdata-api.lukka.tech
+  baseurl_source: contract
   description: The Reference Data - Virtual Asset Serivce Providers API from Lukka — 1 operation(s) for reference data - virtual asset serivce providers.
   name: Lukka Reference Data - Virtual Asset Serivce Providers API
   slug: lukka-reference-data-virtual-asset-serivce-providers-api
@@ -403,6 +407,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/lukkaglobal/
+- group: commercial
+  href: https://artifacts.apis.io/lukka/terms/lukka-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lukka-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lukka/privacy/lukka-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lukka-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lukka/compliance/lukka-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lukka-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lukka/eligibility/lukka-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lukka-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lukka/ai-preferences/lukka-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lukka-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lukka/data-license/lukka-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lukka-data-license.yml
 created: '2026-08-04'
 description: Lukka is an enterprise crypto data and financial software company that produces institutional-grade digital asset data for financial institutions, auditors, funds and corporates. Its products include Lukka Prime - the first fair-market-value pricing methodology for crypto assets, aligned to GAAP, IFRS and SEC guidance - plus reference rates and indices, Lukka Reference Data (a normalized 'golden copy' security master mapping thousands of crypto assets across hundreds of exchanges, custodians and VASPs), market data, derivatives analytics, AML risk scoring across 108+ blockchains, on-chain data, news intelligence and prediction markets. Data is delivered over REST, WebSocket streaming, FIX and SFTP, and - unusually for this sector - through seven first-party hosted Model Context Protocol (MCP) servers with an official Claude plugin, making Lukka one of the more agent-forward providers in the catalog. All access requires a Lukka account and per-product entitlement; there is no
   free tier or self-service signup.
@@ -591,14 +625,14 @@ modified: '2026-09-16'
 name: Lukka
 nav: Providers
 network: true
-overview: 'Lukka publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market Data Streaming API, Analytics - Analytics API, Analytics - Derived Data API, and 19 more. Tagged areas include Cryptocurrency, Digital Assets, Market Data, Reference Data, and Pricing.
+overview: 'Lukka publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Market Data Streaming API, Analytics - Analytics API, Analytics - Derived Data API, and 19 more. Tagged areas include Cryptocurrency, Digital Assets, Market Data, Reference Data, and Pricing.
 
 
   The Lukka catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lukka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 32 more developer resources.'
-random_paper: 8
+  Lukka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 38 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Lukka Rate Limits
@@ -623,9 +657,26 @@ scopes:
   summary_line: 9 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.1
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.13
+      facet: regulatory
+      mean: 20.6
+      score: 48.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -633,13 +684,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 59.1
+    contract_quality: 63.7
     developer_ergonomics: 53.6
     discoverability: 80.0
-    operational_transparency: 50.0
-  previous_composite: 55.1
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -655,9 +712,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 48.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

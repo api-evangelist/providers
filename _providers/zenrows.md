@@ -16,36 +16,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 54.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Zenrows Agentic Access
+  name: ZenRows Agentic Access
   operation_count: 2
   slug: zenrows-agentic-access
   summary_line: 2 operations · 1 acting
@@ -208,12 +213,12 @@ description: 'ZenRows is a Spanish web scraping platform headquartered in Madrid
   exposing scrape and 30+ browser automation tools to AI agents.'
 examples:
 - key_count: 2
-  name: Zenrows Scrape Url Example
+  name: ZenRows Scrape Url Example
   slug: zenrows-scrape-url-example
 finops:
 - has_sources: true
   method: generated
-  name: Zenrows Finops
+  name: ZenRows Finops
   primary_unit: ''
   service_category: Web Scraping / Data Extraction
   slug: zenrows-finops
@@ -224,7 +229,7 @@ json_schemas:
   property_count: 12
   slug: zenrows-scrape-response
 json_structures:
-- name: Zenrows Scrape Request Structure
+- name: ZenRows Scrape Request Structure
   property_count: 24
   slug: zenrows-scrape-request-structure
 jsonld:
@@ -241,7 +246,7 @@ modified: '2026-10-06'
 name: ZenRows
 nav: Providers
 network: true
-overview: 'ZenRows publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Universal Scraper API, and 5 more. Tagged areas include Web Scraping, Data Extraction, Anti-Bot, Proxies, and Residential Proxies.
+overview: 'ZenRows publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Universal Scraper API, and 5 more. Tagged areas include Web Scraping, Data Extraction, Anti-Bot, Proxies, and Residential Proxies.
 
 
   The ZenRows catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -249,13 +254,13 @@ overview: 'ZenRows publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   ZenRows'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, status page, changelog, and 22 more developer resources.'
 plans:
-- name: Zenrows Plans Pricing
+- name: ZenRows Plans Pricing
   plan_count: 8
   slug: zenrows-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 12
-  name: Zenrows Rate Limits
+  name: ZenRows Rate Limits
   slug: zenrows-rate-limits
 rules:
 - authorship: generated
@@ -283,9 +288,31 @@ rules:
   slug: zenrows-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: base
+      contribution: -3.97
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
@@ -293,12 +320,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 57.5
+    contract_quality: 62.6
     developer_ergonomics: 25.0
     discoverability: 66.7
-    operational_transparency: 28.9
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -310,7 +337,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 33.6
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -324,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -334,11 +361,11 @@ score:
 screenshot: https://apis.io/screenshots/zenrows/zenrows-2026-06-20T201820.png
 security:
 - kind: authentication
-  name: Zenrows Authentication
+  name: ZenRows Authentication
   slug: zenrows-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Zenrows Domain Security
+  name: ZenRows Domain Security
   slug: zenrows-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: zenrows

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.akkio.com/v1
@@ -592,6 +596,31 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/akkio-public-api-openapi.yaml
+- group: commercial
+  href: https://artifacts.apis.io/akkio/terms/akkio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akkio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akkio/privacy/akkio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akkio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/akkio/compliance/akkio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/akkio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/akkio/eligibility/akkio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/akkio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/akkio/data-license/akkio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/akkio-data-license.yml
 created: '2026-07-17'
 description: 'Akkio is a no-code predictive AI and AI-workflow-automation platform built for media agencies and data providers. Teams use it to activate data across the campaign lifecycle: audience segmentation, propensity modeling, RFM analysis, media-mix modeling, performance measurement, and campaign-strategy development, all from unified intelligence. Beyond the app, Akkio ships a developer REST API on https://api.akkio.com in two generations: the legacy /v1 datasets and models routes (api_key in query or body), and the current "Akkio Public API (Beta)" at /api/v1, which covers projects, asynchronous model training and Chat Explore natural-language querying behind an X-API-Key header. Akkio publishes its own OpenAPI 3.1.0 document at /api/v1/api.yaml with a Swagger UI at /api/v1/docs and documents generating clients from it; the two first-party SDKs (PyPI and npm `akkio`) cover only the legacy surface and have not been released since 2021. The company is SOC 2 Type 2 and HIPAA compliant
   (verified via Drata).'
@@ -609,18 +638,18 @@ modified: '2026-08-13'
 name: Akkio
 nav: Providers
 network: true
-overview: 'Akkio publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Models API, Ad Analytics API, and 75 more. Tagged areas include Company, Ai Apps, Machine Learning, Predictive Analytics, and No-Code.
+overview: 'Akkio publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Datasets API, Models API, Ad Analytics API, and 75 more. Tagged areas include Company, Ai Apps, Machine Learning, Predictive Analytics, and No-Code.
 
 
   The Akkio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Akkio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Akkio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Akkio Plans Pricing
   plan_count: 1
   slug: akkio-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Akkio Rate Limits
@@ -640,22 +669,39 @@ rules:
   slug: akkio-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.12
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 44.8
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   previous_composite: 55.1
   provenance:
     conformance: first-party
@@ -678,8 +724,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

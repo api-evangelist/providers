@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.zenhr.com/api/v3
@@ -664,6 +668,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenhr-inc/terms/zenhr-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenhr-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenhr-inc/privacy/zenhr-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenhr-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenhr-inc/compliance/zenhr-inc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zenhr-inc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zenhr-inc/eligibility/zenhr-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenhr-inc-eligibility.yml
 created: '2026-07-17'
 description: ZenHR is an AI-powered HR and payroll management platform (HRMS) serving businesses across the MENA region, with localization for Saudi Arabia, UAE, Egypt, Iraq, Jordan, and Kuwait (GOSI, WPS, social security, and local tax/labor laws). It provides automated payroll, attendance, employee self-service, performance management, and recruitment. ZenHR exposes a REST API (v3) that lets external applications integrate with branches, employees, master/professional/financial data, salaries, financial transactions, loans, overtime, time off, attendance, competencies, HR letters, terminations, business travel, and documents. The API responds in JSON, uses OAuth 2.0 (authorization code + PKCE), and is documented as a published Postman collection.
 image: https://content.pstmn.io/b1a76fa7-5d05-4725-b15e-0c4e97606ed9/WmVuSFIgTG9nbyAoNSkucG5n
@@ -672,14 +696,14 @@ modified: '2026-10-06'
 name: ZenHR
 nav: Providers
 network: true
-overview: 'ZenHR publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inc Approvals API, Inc Attendance Details API, Inc Bank Account API, and 55 more. Tagged areas include Company, Human Resources, Payroll, HRMS, and Employee Management.
+overview: 'ZenHR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Inc Approvals API, Inc Attendance Details API, Inc Bank Account API, and 55 more. Tagged areas include Company, Human Resources, Payroll, HRMS, and Employee Management.
 
 
   The ZenHR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ZenHR''s developer surface includes engineering blog, documentation, API reference, support, authentication, sandbox, and 27 more developer resources.'
-random_paper: 22
+  ZenHR''s developer surface includes engineering blog, documentation, API reference, support, authentication, sandbox, and 31 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -694,15 +718,32 @@ rules:
     warn: 4
   slug: zenhr-inc-rules
 scopes:
-- name: Zenhr Inc Scopes
+- name: ZenHR Scopes
   scope_count: 9
   slug: zenhr-inc-scopes
   summary_line: 9 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.4
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.88
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -710,18 +751,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 12.6
+    contract_quality: 14.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 41.4
+  previous_composite: 43.9
   provenance:
     conformance: first-party
     contracts:
@@ -737,8 +778,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -746,19 +787,19 @@ score:
 screenshot: https://apis.io/screenshots/zenhr-inc/zenhr-inc-2026-08-17T083041.png
 security:
 - kind: authentication
-  name: Zenhr Inc Authentication
+  name: ZenHR Authentication
   slug: zenhr-inc-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Zenhr Inc Domain Security
+  name: ZenHR Domain Security
   slug: zenhr-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Zenhr Inc Vulnerability Disclosure
+  name: ZenHR Vulnerability Disclosure
   slug: zenhr-inc-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Zenhr Inc Trust Center
+  name: ZenHR Trust Center
   slug: zenhr-inc-trust-center
   summary_line: SOC 2 Type II
 skill_count: 3

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Dealership account information for dealers who have a relationship with Dealer.com. GET /accounts/search returns a filterable, paginated list; GET /accounts/id/{accountId} returns one account. Payload
@@ -228,13 +232,38 @@ common:
   title: ''
   type: News
   url: https://www.dealer.com/company-news/data-integration-unlocks-website-personalization-press-release/
+- group: commercial
+  href: https://artifacts.apis.io/dealer-com/terms/dealer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dealer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dealer-com/privacy/dealer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dealer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dealer-com/eligibility/dealer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dealer-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dealer-com/ai-preferences/dealer-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dealer-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dealer-com/data-license/dealer-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dealer-com-data-license.yml
 created: '2026-07-10'
 description: Dealer.com, a Cox Automotive brand, builds automotive dealership websites, digital advertising, and digital marketing technology used by thousands of franchise and independent dealers across North America. It publishes two distinct developer surfaces. The Dealer Developer Portal at developer.inv.dealer.com documents a read-only REST family — Accounts, Incentives and Inventory (Vehicle, Equipment, Price) — authenticated with a single self-registered API key, with published quotas of 2 calls/second and 5,000 calls/day, offset pagination, sparse fieldsets via a repeatable select parameter, and HAL-style hypermedia links. The Website Integration API, documented in public git at github.com/DealerDotCom, is a browser-side JavaScript API that lets Integrated Partner Program partners subscribe to page and vehicle events and insert markup, CTAs and gallery content into named locations on dealer sites, with content-delivery authentication built on signed JWTs validated against a live
   JWK Set. Platform-level lead, deal and digital-retail data flows separately through the OAuth-gated Cox Automotive Integration Platform at developer.coxautoinc.com. Both Dealer.com surfaces are documented in public; the credentials, not the contracts, are what is gated. The published REST surface is decaying, though — the documented base host api.dealer.com no longer resolves, and the five Swagger documents the portal's own API Explorer loads have contained an AWS API Gateway error string since February 2020.
 finops:
 - has_sources: true
   method: derived
-  name: Dealer Com Finops
+  name: Dealer.com Finops
   primary_unit: ''
   service_category: ''
   slug: dealer-com-finops
@@ -248,21 +277,32 @@ network: true
 overview: 'Dealer.com is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Dealership, Digital Marketing, Website Platform, and Inventory.
 
 
-  Dealer.com''s developer surface includes pricing, authentication, changelog, sandbox, documentation, API reference, getting-started guide, and 29 more developer resources.'
+  Dealer.com''s developer surface includes pricing, authentication, changelog, sandbox, documentation, API reference, getting-started guide, and 34 more developer resources.'
 plans:
-- name: Dealer Com Plans Pricing
+- name: Dealer.com Plans Pricing
   plan_count: 3
   slug: dealer-com-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Dealer Com Rate Limits
+  name: Dealer.com Rate Limits
   slug: dealer-com-rate-limits
 score:
   band: developing
-  composite: 47.3
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 44.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.82
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 59.0
     catalog_earned_first_party: 24.0
     catalog_gap: 56.0
@@ -270,13 +310,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 61.9
-    discoverability: 69.2
-    operational_transparency: 76.3
-  previous_composite: 47.3
+    discoverability: 70.0
+    operational_transparency: 71.4
+  previous_composite: 46.8
   provenance:
     conformance: derived
     mcp: third-party
@@ -286,8 +326,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -296,15 +336,15 @@ score:
 screenshot: https://apis.io/screenshots/dealer-com/dealer-com-2026-07-25T211507.png
 security:
 - kind: authentication
-  name: Dealer Com Authentication
+  name: Dealer.com Authentication
   slug: dealer-com-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Dealer Com Domain Security
+  name: Dealer.com Domain Security
   slug: dealer-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Dealer Com Vulnerability Disclosure
+  name: Dealer.com Vulnerability Disclosure
   slug: dealer-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dealer-com

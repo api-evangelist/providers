@@ -1,0 +1,309 @@
+---
+access_model:
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - rate-limits
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: conformant
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: self
+    auth_clarity: bearer
+    consent_identity: deployed
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: documented
+    rate_limit_signal: documented
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 37.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: OfflineCreator Studio Agentic Access
+  operation_count: 3
+  slug: offlinecreatorstudio-com-agentic-access
+  summary_line: 3 operations · 2 acting
+api_count: 2
+apis:
+- baseURL: https://offlinecreatorstudio.com
+  baseurl_source: declared
+  description: The Agent API from OfflineCreator Studio — 1 operation(s) for agent.
+  name: OfflineCreator Studio Agent API
+  slug: offlinecreatorstudio-com-agent-api
+- baseURL: https://offlinecreatorstudio.com
+  baseurl_source: declared
+  description: The Generations API from OfflineCreator Studio — 2 operation(s) for generations.
+  name: OfflineCreator Studio Generations API
+  slug: offlinecreatorstudio-com-generations-api
+artifact_total: 9
+common:
+- group: design
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/vocabulary/offlinecreatorstudio-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/offlinecreatorstudio-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/data-model/offlinecreatorstudio-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/offlinecreatorstudio-com-data-model.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://offlinecreatorstudio.com/help/rate-limit-429
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://offlinecreatorstudio.com/guides/mcp-creative-workflows
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://offlinecreatorstudio.com/x402/wallet-setup
+- group: agent
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/agentic-access/offlinecreatorstudio-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/offlinecreatorstudio-com-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/rate-limits/offlinecreatorstudio-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/offlinecreatorstudio-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/plans/offlinecreatorstudio-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/offlinecreatorstudio-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/rules/offlinecreatorstudio-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/offlinecreatorstudio-com-rules.yml
+- group: build
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/cli/offlinecreatorstudio-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/offlinecreatorstudio-com-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/changelog/offlinecreatorstudio-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/offlinecreatorstudio-com-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/authentication/offlinecreatorstudio-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/offlinecreatorstudio-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/errors/offlinecreatorstudio-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/offlinecreatorstudio-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/conformance/offlinecreatorstudio-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/offlinecreatorstudio-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/a2a/offlinecreatorstudio-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/offlinecreatorstudio-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/well-known/offlinecreatorstudio-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/offlinecreatorstudio-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/hosts/offlinecreatorstudio-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/offlinecreatorstudio-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/vendors/offlinecreatorstudio-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/offlinecreatorstudio-com-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://offlinecreatorstudio.com/trust
+- group: auth
+  title: ''
+  type: Security
+  url: https://offlinecreatorstudio.com/security/mcp-security
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://offlinecreatorstudio.com/use-cases/developers
+- group: auth
+  href: https://artifacts.apis.io/offlinecreatorstudio-com/security/offlinecreatorstudio-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/offlinecreatorstudio-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://offlinecreatorstudio.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://offlinecreatorstudio.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://offlinecreatorstudio.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://offlinecreatorstudio.com/privacy
+created: '2026-11-19'
+description: OfflineCreator Studio provides an AI-powered platform for creating images, videos, and 3D models. It offers a unified studio, CLI, and MCP to compare routes across multiple AI providers, lock pricing, and generate content using leading AI models. The service includes a marketplace, templates, and tools for developers to integrate AI generation into applications.
+image: https://offlinecreatorstudio.com/opengraph-image?77e8075e98c583b4
+json_schemas:
+- name: GenerationRequest
+  property_count: 0
+  slug: offlinecreatorstudio-com-generation-request
+layout: provider
+modified: '2026-11-19'
+name: OfflineCreator Studio
+nav: Providers
+network: true
+overview: 'OfflineCreator Studio publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Agent API and Generations API. Tagged areas include AI Image Generation, AI Video Generation, AI 3D Generation, cloud AI routing, and offline generation.
+
+
+  The OfflineCreator Studio catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  OfflineCreator Studio''s developer surface includes support, documentation, getting-started guide, CLI, changelog, authentication, pricing, and 19 more developer resources.'
+plans:
+- name: OfflineCreator Studio Plans Pricing
+  plan_count: 3
+  slug: offlinecreatorstudio-com-plans-pricing
+random_paper: 23
+rate_limits:
+- limit_count: 2
+  name: OfflineCreator Studio Rate Limits
+  slug: offlinecreatorstudio-com-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 65
+  extends:
+  - spectral:oas
+  name: OfflineCreator Studio API Rules
+  rule_count: 24
+  severity_counts:
+    error: 22
+    hint: 0
+    info: 1
+    warn: 1
+  slug: offlinecreatorstudio-com-rules
+score:
+  band: developing
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.2
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 68.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 46.9
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 57.4
+    contract_governance: 22.0
+    contract_quality: 49.7
+    developer_ergonomics: 54.8
+    discoverability: 76.8
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: OfflineCreator Studio Authentication
+  slug: offlinecreatorstudio-com-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: OfflineCreator Studio Domain Security
+  slug: offlinecreatorstudio-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC
+slug: offlinecreatorstudio-com
+tags:
+- AI Image Generation
+- AI Video Generation
+- AI 3D Generation
+- cloud AI routing
+- offline generation
+website: https://offlinecreatorstudio.com/
+---

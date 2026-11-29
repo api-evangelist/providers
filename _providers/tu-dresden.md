@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: An OpenAI-compatible LLM inference API operated by ZIH and ScaDS.AI Dresden/Leipzig for TU Dresden staff, students and ScaDS.AI affiliates, served from a LiteLLM proxy on the university's own network.
@@ -176,6 +180,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/tu-dresden/terms/tu-dresden-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tu-dresden-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tu-dresden/privacy/tu-dresden-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tu-dresden-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tu-dresden/eligibility/tu-dresden-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tu-dresden-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tu-dresden/data-license/tu-dresden-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tu-dresden-data-license.yml
 coverage:
   detail: 'TU Dresden operates five surfaces of its own and four of the five require an institutional credential, which is the normal shape for a German university and is a finding about the institution, not about us. Nothing blocked the probe: more than sixty hosts and paths were fetched successfully with a browser User-Agent, every status code below was observed live, and the thinness that remains is real. Verified institution-operated and live: TUD:AI at https://llm.scads.ai/v1/models answers with a LiteLLM auth_error envelope for a missing key and a DIFFERENT envelope naming a key hash for an invalid one, which proves the token is validated rather than merely required; llm.scads.ai resolves to 141.76.18.84 and 141.76.19.193, inside the RIPE allocation 141.76.0.0/16 netname TUDINF-LAN, org "Technische Universitaet Dresden", and keys are issued from https://selfservice.tu-dresden.de/services/scads-llm-api/ with support at llm.scads.ai@tu-dresden.de. OPARA answers anonymously at https://opara.zih.tu-dresden.de/server/api
     with a DSpace 7.6.2 HAL root document and at /server/oai/request with a valid OAI-PMH 2.0 Identify naming adminEmail servicedesk@tu-dresden.de and twelve metadata prefixes. https://idp.tu-dresden.de/idp/shibboleth serves DFN-AAI-registered SAML metadata and /.well-known/openid-configuration plus /idp/profile/oidc/keyset now serve OIDC — correcting the June profile, which recorded OIDC as "planned but not yet available". https://vvz.phil.tu-dresden.de/api?auth_code=test returns "Der Auth-Code ist leider nicht richtig." under a 200. Verified live but tenant-operated: fis.tu-dresden.de is Elsevier Pure (a PureFacade marker in the portal HTML; /ws/api, /ws/oai and /ws/rest all answer 403 while /portal/ws/api answers 404), and https://tud.qucosa.de/oai/?verb=Identify returns an OAI-PMH envelope whose request element names the backend http://sdvcmr-prod-oai01.slub-dresden.de:8080/oai/ and whose adminEmail is qucosa-it@slub-dresden.de, with the DataCite client for it registered as tbyu.ozzulw
@@ -269,7 +293,7 @@ description: 'Technische Universität Dresden (TUD) is a German public technical
 finops:
 - has_sources: true
   method: generated
-  name: Tu Dresden Finops
+  name: TU Dresden Finops
   primary_unit: ''
   service_category: Education
   slug: tu-dresden-finops
@@ -283,21 +307,32 @@ network: true
 overview: 'TU Dresden is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Germany, and Saxony.
 
 
-  TU Dresden''s developer surface includes engineering blog, documentation, API reference, status page, support, authentication, and 20 more developer resources.'
+  TU Dresden''s developer surface includes engineering blog, documentation, API reference, status page, support, authentication, and 24 more developer resources.'
 plans:
-- name: Tu Dresden Plans Pricing
+- name: TU Dresden Plans Pricing
   plan_count: 2
   slug: tu-dresden-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 3
-  name: Tu Dresden Rate Limits
+  name: TU Dresden Rate Limits
   slug: tu-dresden-rate-limits
 score:
   band: thin
-  composite: 27.0
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 18.4
+      score: 28.2
+      weight: 0.15
+    base: 27.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.82
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
@@ -305,12 +340,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 35.7
     discoverability: 71.4
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -319,7 +354,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 27.0
+  previous_composite: 28.8
   provenance:
     conformance: first-party
   regulatory:
@@ -328,8 +363,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -338,15 +373,15 @@ score:
 screenshot: https://apis.io/screenshots/tu-dresden/tu-dresden-2026-06-20T195822.png
 security:
 - kind: authentication
-  name: Tu Dresden Authentication
+  name: TU Dresden Authentication
   slug: tu-dresden-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Tu Dresden Domain Security
+  name: TU Dresden Domain Security
   slug: tu-dresden-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tu Dresden Vulnerability Disclosure
+  name: TU Dresden Vulnerability Disclosure
   slug: tu-dresden-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tu-dresden

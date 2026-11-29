@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: deployed
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The REST API behind Ticket Fairy''s ticket-buying experience: events, ticket types, time slots, add-ons, promo codes, cart, checkout, payment, orders, issued tickets and face-value resale, plus OAuth t'
@@ -156,6 +160,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/the-ticket-fairy-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-ticket-fairy/terms/the-ticket-fairy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-ticket-fairy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-ticket-fairy/privacy/the-ticket-fairy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-ticket-fairy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-ticket-fairy/eligibility/the-ticket-fairy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-ticket-fairy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-ticket-fairy/ai-preferences/the-ticket-fairy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-ticket-fairy-ai-preferences.yml
 created: '2026-07-17'
 description: The Ticket Fairy is an event ticketing, marketing and operations platform for live events — festivals, club nights, concerts, conferences and tours — operating across the US, UK, Canada, Mexico, the EU, Australia, New Zealand, Singapore, Indonesia and India. Organizers get a ticketing storefront with transparent all-inclusive fees, embedded checkout on their own domain, an event website builder, referral and multi-network ad marketing, door scanning and RFID, face-value anti-scalping resale, payment plans, white-label ticketing, and embedded banking and working capital advanced against ticket sales. It is backed by Y Combinator and 500 Global and reports $300M+ in ticket sales processed. A real REST API exists and parts of it answer anonymously (https://www.ticketfairy.com/api), and the company ships first-party React and React Native checkout SDKs plus a WordPress plugin on npm and GitHub — but as of this pass it publishes no developer portal, no API reference, no machine-readable
   specification and no authentication documentation. It does publish an llms.txt and serves a Markdown twin of every website page.
@@ -168,21 +192,32 @@ network: true
 overview: 'The Ticket Fairy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ticketing, Event, Event Management, and Payments.
 
 
-  The Ticket Fairy''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 19 more developer resources.'
+  The Ticket Fairy''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 23 more developer resources.'
 plans:
 - name: The Ticket Fairy Plans Pricing
   plan_count: 0
   slug: the-ticket-fairy-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: The Ticket Fairy Rate Limits
   slug: the-ticket-fairy-rate-limits
 score:
   band: emerging
-  composite: 25.4
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    base: 24.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.59
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -190,13 +225,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 25.4
+    operational_transparency: 4.8
+  previous_composite: 24.6
   provenance:
     conformance: first-party
   regulatory:
@@ -204,9 +239,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

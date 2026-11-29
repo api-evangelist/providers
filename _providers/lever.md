@@ -16,7 +16,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,32 +24,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
+- acting_count: 64
   human_in_the_loop: 0
   name: Lever Agentic Access
-  operation_count: 55
+  operation_count: 133
   slug: lever-agentic-access
-  summary_line: 55 operations · 18 acting
-api_count: 33
+  summary_line: 133 operations · 64 acting
+api_count: 24
 apis:
 - baseURL: https://api.lever.co/v1
   baseurl_source: declared
@@ -143,19 +146,9 @@ apis:
   slug: oauth-authorization-server
 - baseURL: https://api.lever.co/v1
   baseurl_source: declared
-  description: The Candidates API from Lever — 11 operation(s) for candidates.
-  name: Lever Candidates API
-  slug: lever-candidates-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
   description: The Disposition Stages API from Lever — 1 operation(s) for disposition stages.
   name: Lever Disposition Stages API
   slug: lever-disposition-stages-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Feedback Templates API from Lever — 2 operation(s) for feedback templates.
-  name: Lever Feedback Templates API
-  slug: lever-feedback-templates-api
 - baseURL: https://api.lever.co/v1
   baseurl_source: declared
   description: The Form Templates API from Lever — 2 operation(s) for form templates.
@@ -176,42 +169,7 @@ apis:
   description: The Surveys API from Lever — 1 operation(s) for surveys.
   name: Lever Surveys API
   slug: lever-surveys-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Webhooks API from Lever — 2 operation(s) for webhooks.
-  name: Lever Webhooks API
-  slug: lever-webhooks-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Feedback API from Lever — 2 operation(s) for feedback.
-  name: Lever Feedback API
-  slug: lever-feedback-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Forms API from Lever — 2 operation(s) for forms.
-  name: Lever Forms API
-  slug: lever-forms-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Interviews API from Lever — 2 operation(s) for interviews.
-  name: Lever Interviews API
-  slug: lever-interviews-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Notes API from Lever — 1 operation(s) for notes.
-  name: Lever Notes API
-  slug: lever-notes-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Offers API from Lever — 1 operation(s) for offers.
-  name: Lever Offers API
-  slug: lever-offers-api
-- baseURL: https://api.lever.co/v1
-  baseurl_source: declared
-  description: The Resumes API from Lever — 1 operation(s) for resumes.
-  name: Lever Resumes API
-  slug: lever-resumes-api
-artifact_total: 86
+artifact_total: 99
 asyncapis:
 - description: ''
   name: Lever Webhooks
@@ -508,6 +466,26 @@ common:
   title: ''
   type: Security
   url: https://www.lever.co/security
+- group: commercial
+  href: https://artifacts.apis.io/lever/terms/lever-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lever-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lever/compliance/lever-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lever-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lever/eligibility/lever-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lever-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lever/data-license/lever-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lever-data-license.yml
 created: '2026-05-08'
 description: Lever is a talent acquisition and applicant tracking platform built on the Opportunities data model. The Lever API exposes candidates, opportunities, postings, interviews, feedback, requisitions, users, files, webhooks, and a public Postings API for embedding job sites.
 features:
@@ -530,6 +508,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lever.png
 json_schemas:
+- name: GetApplicationsDeletedResponse
+  property_count: 4
+  slug: lever-get-applications-deleted-response
+- name: GetArchiveReasonsArchivereasonResponse
+  property_count: 4
+  slug: lever-get-archive-reasons-archivereason-response
+- name: GetArchiveReasonsResponse
+  property_count: 4
+  slug: lever-get-archive-reasons-response
+- name: GetAuditEventsResponse
+  property_count: 6
+  slug: lever-get-audit-events-response
+- name: GetContactsContactResponse
+  property_count: 7
+  slug: lever-get-contacts-contact-response
+- name: GetOpportunitiesOpportunityApplicationsApplicationResponse
+  property_count: 11
+  slug: lever-get-opportunities-opportunity-applications-application-response
 - name: GetOpportunitiesOpportunityFeedbackFeedbackResponse
   property_count: 13
   slug: lever-get-opportunities-opportunity-feedback-feedback-response
@@ -539,15 +535,63 @@ json_schemas:
 - name: GetPostingsPostingResponse
   property_count: 21
   slug: lever-get-postings-posting-response
+- name: GetPostingsPostingUsersResponse
+  property_count: 3
+  slug: lever-get-postings-posting-users-response
+- name: GetPostingsResponse
+  property_count: 3
+  slug: lever-get-postings-response
 - name: GetRequisitionsRequisitionResponse
   property_count: 26
   slug: lever-get-requisitions-requisition-response
+- name: GetRequisitionsResponse
+  property_count: 2
+  slug: lever-get-requisitions-response
+- name: GetSourcesResponse
+  property_count: 2
+  slug: lever-get-sources-response
+- name: GetStagesResponse
+  property_count: 2
+  slug: lever-get-stages-response
+- name: GetStagesStageResponse
+  property_count: 2
+  slug: lever-get-stages-stage-response
+- name: GetV1TagsResponse
+  property_count: 1
+  slug: lever-get-v1-tags-response
+- name: GetV1UsersResponse
+  property_count: 1
+  slug: lever-get-v1-users-response
+- name: GetV1Users8D49B010Cc6A4F40Ace5E86061C677EdResponse
+  property_count: 1
+  slug: lever-get-v1-users8-d49-b010-cc6-a4-f40-ace5-e86061-c677-ed-response
 - name: PostCandidatesRequest
   property_count: 17
   slug: lever-post-candidates-request
+- name: PostOpportunitiesOpportunityInterviewsRequest
+  property_count: 11
+  slug: lever-post-opportunities-opportunity-interviews-request
 - name: PostOpportunitiesRequest
   property_count: 15
   slug: lever-post-opportunities-request
+- name: PostV1UsersE2BefaaeB8304C21A0022D5019486D1AReactivateRespons
+  property_count: 1
+  slug: lever-post-v1-users-e2-befaae-b8304-c21-a0022-d5019486-d1-areactivate-respons
+- name: PostV1UsersResponse
+  property_count: 1
+  slug: lever-post-v1-users-response
+- name: PostV1Users8D49B010Cc6A4F40Ace5E86061C677EdDeactivateRespons
+  property_count: 1
+  slug: lever-post-v1-users8-d49-b010-cc6-a4-f40-ace5-e86061-c677-ed-deactivate-respons
+- name: PutContactsContactRequest
+  property_count: 5
+  slug: lever-put-contacts-contact-request
+- name: PutContactsContactResponse
+  property_count: 6
+  slug: lever-put-contacts-contact-response
+- name: PutOpportunitiesOpportunityInterviewsInterviewRequest
+  property_count: 10
+  slug: lever-put-opportunities-opportunity-interviews-interview-request
 jsonld:
 - class_count: 120
   name: Lever Context
@@ -558,18 +602,18 @@ modified: '2026-05-19'
 name: Lever
 nav: Providers
 network: true
-overview: 'Lever is listed with 33 APIs on the [APIs.io](https://apis.io/) network, including Candidates API, Feedback Templates API, Webhooks API, and 30 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Talent Acquisition, and Software-as-a-Service.
+overview: 'Lever is listed with 24 APIs on the [APIs.io](https://apis.io/) network, including Candidates API, Feedback Templates API, Webhooks API, and 21 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Talent Acquisition, and Software-as-a-Service.
 
 
   The Lever catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lever''s developer surface includes changelog, sandbox, authentication, documentation, API reference, pricing, engineering blog, and 44 more developer resources.'
+  Lever''s developer surface includes changelog, sandbox, authentication, documentation, API reference, pricing, engineering blog, and 48 more developer resources.'
 plans:
 - name: Lever Plans Pricing
   plan_count: 0
   slug: lever-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Lever Rate Limits
@@ -594,23 +638,40 @@ scopes:
   summary_line: 51 scopes
 score:
   band: strong
-  composite: 58.2
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.11
+      facet: regulatory
+      mean: 18.8
+      score: 52.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.76
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 44
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 44.8
-    developer_ergonomics: 54.2
-    discoverability: 71.4
-    operational_transparency: 73.7
-  previous_composite: 38.3
+    contract_quality: 47.6
+    developer_ergonomics: 37.5
+    discoverability: 82.1
+    operational_transparency: 54.8
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -633,9 +694,9 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 52.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

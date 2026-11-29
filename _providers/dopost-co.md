@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Dopost Co Agentic Access
+  name: dopost Agentic Access
   operation_count: 10
   slug: dopost-co-agentic-access
   summary_line: 10 operations · 5 acting
@@ -172,7 +176,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Dopost Co Finops
+  name: dopost Finops
   primary_unit: ''
   service_category: ''
   slug: dopost-co-finops
@@ -202,7 +206,7 @@ modified: '2026-05-27'
 name: dopost
 nav: Providers
 network: true
-overview: 'dopost publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Media API, Posts API, Social Accounts API, and 1 more. Tagged areas include Social Media, Scheduling, Publishing, Instagram, and Facebook.
+overview: 'dopost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Media API, Posts API, Social Accounts API, and 1 more. Tagged areas include Social Media, Scheduling, Publishing, Instagram, and Facebook.
 
 
   The dopost catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -210,13 +214,13 @@ overview: 'dopost publishes 4 API contracts indexed on the [APIs.io](https://api
 
   dopost''s developer surface includes authentication, documentation, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Dopost Co Plans Pricing
+- name: dopost Plans Pricing
   plan_count: 3
   slug: dopost-co-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Dopost Co Rate Limits
+  name: dopost Rate Limits
   slug: dopost-co-rate-limits
 rules:
 - authorship: generated
@@ -244,7 +248,24 @@ rules:
   slug: dopost-co-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 19.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.55
   coverage:
     artifact_dirs: 22
     catalog_earned: 47.5
@@ -254,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 5.4
+    contract_quality: 5.9
     developer_ergonomics: 35.7
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 18.5
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -284,15 +305,15 @@ score:
 screenshot: https://apis.io/screenshots/dopost-co/dopost-co-2026-06-20T180157.png
 security:
 - kind: authentication
-  name: Dopost Co Authentication
+  name: dopost Authentication
   slug: dopost-co-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dopost Co Domain Security
+  name: dopost Domain Security
   slug: dopost-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dopost Co Vulnerability Disclosure
+  name: dopost Vulnerability Disclosure
   slug: dopost-co-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dopost-co

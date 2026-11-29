@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-06'
+  score: 58.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://beta-api.fixture.app/api/v1
@@ -280,6 +284,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/fixture/terms/fixture-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fixture-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fixture/privacy/fixture-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fixture-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fixture/eligibility/fixture-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fixture-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fixture/ai-preferences/fixture-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fixture-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fixture/data-license/fixture-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fixture-data-license.yml
 created: '2026-07-17'
 description: Fixture is an AI-native CRM built for startups, backed by Y Combinator (Winter 2026 batch). Fixture aggregates every customer interaction — email, calendar, Slack and Slack Connect, meeting notes from Granola, Notion and Circleback, and Stripe billing events — into a single structured activity graph across Accounts, Contacts, Deals, Leads, Tasks and Notes, then uses agents to surface next actions and keep records current without manual data entry. The whole system is programmable — Fixture publishes a documented REST v1 API with a generated OpenAPI 3.1 description, a hosted remote MCP server with OAuth 2.1 and dynamic client registration, and a first-party agent-oriented CLI, so humans and agents work against the same surface.
 image: https://fixture.app/logo-for-black.svg
@@ -292,14 +321,14 @@ modified: '2026-09-16'
 name: Fixture
 nav: Providers
 network: true
-overview: 'Fixture publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activities API, Contacts API, and 11 more. Tagged areas include Company, CRM, Sales, B2B, and Artificial Intelligence.
+overview: 'Fixture publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Activities API, Contacts API, and 11 more. Tagged areas include Company, CRM, Sales, B2B, and Artificial Intelligence.
 
 
   The Fixture catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fixture''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 23 more developer resources.'
-random_paper: 7
+  Fixture''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 28 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -320,23 +349,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.8
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.93
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 59.6
+    contract_quality: 70.5
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 48.0
+    operational_transparency: 11.9
+  previous_composite: 52.9
   provenance:
     conformance: derived
     contracts:
@@ -351,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

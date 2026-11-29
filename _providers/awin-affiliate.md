@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Awin Affiliate Agentic Access
+  name: Awin Agentic Access
   operation_count: 12
   slug: awin-affiliate-agentic-access
   summary_line: 12 operations
@@ -345,12 +349,27 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.awin.com/gb/privacy
+- group: other
+  href: https://artifacts.apis.io/awin-affiliate/privacy/awin-affiliate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/awin-affiliate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/awin-affiliate/compliance/awin-affiliate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/awin-affiliate-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/awin-affiliate/eligibility/awin-affiliate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/awin-affiliate-eligibility.yml
 created: '2026-07-05'
 description: Awin is a global affiliate marketing network connecting advertisers (brands) with publishers (content creators, cashback, voucher, and loyalty partners) across thousands of programmes worldwide. Awin exposes a documented public REST API at https://api.awin.com that lets both publishers and advertisers pull data such as individual transactions and aggregated performance reports, inspect commission groups and programme details, list the accounts a user can access, and generate tracking links and offers. All endpoints follow REST principles, return JSON, are served over HTTPS only, and authenticate with an OAuth 2.0 Bearer access token issued at the user level from the Awin UI (the Create Transactions API is the exception and uses an x-api-key). A platform-wide throttle limits requests to 20 API calls per minute per user.
 finops:
 - has_sources: true
   method: derived
-  name: Awin Affiliate Finops
+  name: Awin Finops
   primary_unit: account
   service_category: ''
   slug: awin-affiliate-finops
@@ -361,24 +380,24 @@ modified: '2026-08-13'
 name: Awin
 nav: Providers
 network: true
-overview: 'Awin publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Commission Groups API, Programmes API, and 2 more. Tagged areas include Affiliate Marketing, Advertising, Publishers, Advertisers, and Transaction.
+overview: 'Awin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Commission Groups API, Programmes API, and 2 more. Tagged areas include Affiliate Marketing, Advertising, Publishers, Advertisers, and Transaction.
 
 
   The Awin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Awin''s developer surface includes authentication, documentation, changelog, developer console, API reference, getting-started guide, support, and 37 more developer resources.'
+  Awin''s developer surface includes authentication, documentation, changelog, developer console, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
-- name: Awin Affiliate Plans Pricing
+- name: Awin Plans Pricing
   plan_count: 3
   slug: awin-affiliate-plans-pricing
-- name: Awin Affiliate Price Estimates
+- name: Awin Price Estimates
   plan_count: 0
   slug: awin-affiliate-price-estimates
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 6
-  name: Awin Affiliate Rate Limits
+  name: Awin Rate Limits
   slug: awin-affiliate-rate-limits
 rules:
 - authorship: generated
@@ -395,9 +414,20 @@ rules:
   slug: awin-affiliate-rules
 score:
   band: exemplar
-  composite: 71.7
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 66.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.32
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -405,18 +435,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 91.5
     contract_governance: 31.8
     contract_quality: 55.2
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 78.9
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.7
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -437,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -447,19 +477,19 @@ score:
 screenshot: https://apis.io/screenshots/awin-affiliate/awin-affiliate-2026-07-25T202025.png
 security:
 - kind: authentication
-  name: Awin Affiliate Authentication
+  name: Awin Authentication
   slug: awin-affiliate-authentication
   summary_line: http/apiKey · 3 schemes
 - kind: domain-security
-  name: Awin Affiliate Domain Security
+  name: Awin Domain Security
   slug: awin-affiliate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Awin Affiliate Vulnerability Disclosure
+  name: Awin Vulnerability Disclosure
   slug: awin-affiliate-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
 - kind: trust-center
-  name: Awin Affiliate Trust Center
+  name: Awin Trust Center
   slug: awin-affiliate-trust-center
   summary_line: ISO 27001, GDPR
 skill_count: 5

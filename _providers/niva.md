@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
-    idempotency: na
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.niva.co
@@ -124,6 +128,36 @@ common:
   title: ''
   type: Website
   url: https://www.niva.co/
+- group: commercial
+  href: https://artifacts.apis.io/niva/terms/niva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/niva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/niva/privacy/niva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/niva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/niva/compliance/niva-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/niva-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/niva/eligibility/niva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/niva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/niva/ai-preferences/niva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/niva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/niva/data-license/niva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/niva-data-license.yml
 created: '2026-10-24'
 description: Niva provides a global business identity platform that enables institutions to verify businesses faster, safer, and smarter using AI. Their solution automates KYB processes, helping fraud and compliance teams scale with real‑time verification, risk scoring, and seamless integration.
 image: https://cdn.prod.website-files.com/6632427d943f9ecea1208656/66858682853bdfa9ddc6d6ac_Niva%20share%20image.jpg
@@ -138,8 +172,8 @@ overview: 'Niva is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Niva catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Niva''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 22
+  Niva''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -154,30 +188,41 @@ rules:
     warn: 1
   slug: niva-rules
 score:
-  band: emerging
-  composite: 24.5
+  band: thin
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 31.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.62
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 19.8
-    developer_ergonomics: 23.8
+    contract_quality: 20.3
+    developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.7
+  previous_composite: 32.6
   provenance:
     conformance: derived
     contracts:
@@ -191,14 +236,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/niva/niva-2026-11-03T140232.png
 security:
 - kind: authentication

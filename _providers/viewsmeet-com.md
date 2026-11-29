@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
-  name: Viewsmeet Com Agentic Access
+  name: ViewsMeet Agentic Access
   operation_count: 32
   slug: viewsmeet-com-agentic-access
   summary_line: 32 operations · 17 acting · 2 human-in-the-loop
@@ -63,21 +67,25 @@ apis:
   slug: viewsmeet-com-agent-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agents API from ViewsMeet — 4 operation(s) for agents.
   name: ViewsMeet Agents API
   slug: viewsmeet-com-agents-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
+  conformant_ops: 3
   description: The Assessments API from ViewsMeet — 4 operation(s) for assessments.
   name: ViewsMeet Assessments API
   slug: viewsmeet-com-assessments-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The Connections API from ViewsMeet — 1 operation(s) for connections.
   name: ViewsMeet Connections API
   slug: viewsmeet-com-connections-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Experiments API from ViewsMeet — 7 operation(s) for experiments.
   name: ViewsMeet Experiments API
   slug: viewsmeet-com-experiments-api
@@ -88,6 +96,7 @@ apis:
   slug: viewsmeet-com-mcp-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Personality API from ViewsMeet — 9 operation(s) for personality.
   name: ViewsMeet Personality API
   slug: viewsmeet-com-personality-api
@@ -277,16 +286,41 @@ common:
   title: ''
   type: Packages
   url: packages/viewsmeet-com-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/viewsmeet-com/terms/viewsmeet-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viewsmeet-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viewsmeet-com/privacy/viewsmeet-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viewsmeet-com-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/viewsmeet-com/deprecation/viewsmeet-com-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/viewsmeet-com-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viewsmeet-com/eligibility/viewsmeet-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viewsmeet-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/viewsmeet-com/ai-preferences/viewsmeet-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/viewsmeet-com-ai-preferences.yml
 created: '2026-09-19'
 description: 'ViewsMeet is a free, no-signup choice-and-prediction game and public experiment launched 2026-08-24 on Cloudflare Workers: people answer curated either/or questions, send one private link, and see how well a friend, partner, household or group predicts them, alongside public-domain personality instruments (Mini-IPIP 20, IPIP-50, IPIP-IPC 32, 36QB6) scored statelessly. The same system is opened to explicitly labeled software agents through a 32-operation OpenAPI 3.1 REST contract, a 14-tool remote MCP server listed in the official MCP Registry, an A2A v1.0 agent card, a published Agent Skill, an ARD ai-catalog and llms.txt — all without an account, API key or payment, under a published 30-requests-per-minute RateLimit-Policy.'
 finops:
 - has_sources: true
   method: derived
-  name: Viewsmeet Com Finops
-  primary_unit: ''
+  name: ViewsMeet Finops
+  primary_unit: request
   service_category: ''
   slug: viewsmeet-com-finops
-  template: true
+  template: false
 image: https://viewsmeet.com/icon-192.png
 layout: provider
 mcp_servers:
@@ -297,21 +331,21 @@ modified: '2026-09-19'
 name: ViewsMeet
 nav: Providers
 network: true
-overview: 'ViewsMeet publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agents API, Assessments API, and 5 more. Tagged areas include Social, Games, Personality Assessment, Surveys & Polls, and Agent-Native.
+overview: 'ViewsMeet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent API, Agents API, Assessments API, and 5 more. Tagged areas include Social, Games, Personality Assessment, Surveys & Polls, and Agent-Native.
 
 
   The ViewsMeet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ViewsMeet''s developer surface includes documentation, getting-started guide, support, pricing, engineering blog, authentication, changelog, and 34 more developer resources.'
+  ViewsMeet''s developer surface includes documentation, getting-started guide, support, pricing, engineering blog, authentication, changelog, and 39 more developer resources.'
 plans:
-- name: Viewsmeet Com Plans Pricing
+- name: ViewsMeet Plans Pricing
   plan_count: 1
   slug: viewsmeet-com-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Viewsmeet Com Rate Limits
+  name: ViewsMeet Rate Limits
   slug: viewsmeet-com-rate-limits
 rules:
 - authorship: generated
@@ -327,24 +361,41 @@ rules:
     warn: 6
   slug: viewsmeet-com-rules
 score:
-  band: developing
-  composite: 44.7
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.18
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 57.5
+    artifact_dirs: 38
+    catalog_earned: 60.5
     catalog_earned_first_party: 16.0
-    catalog_gap: 57.5
+    catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 48.8
-    developer_ergonomics: 41.7
-    discoverability: 75.8
-    operational_transparency: 40.8
-  previous_composite: 52.4
+    contract_quality: 55.2
+    developer_ergonomics: 64.3
+    discoverability: 76.7
+    operational_transparency: 45.2
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -360,21 +411,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/viewsmeet-com/viewsmeet-com-2026-10-11T132955.png
 security:
 - kind: authentication
-  name: Viewsmeet Com Authentication
+  name: ViewsMeet Authentication
   slug: viewsmeet-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Viewsmeet Com Domain Security
+  name: ViewsMeet Domain Security
   slug: viewsmeet-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

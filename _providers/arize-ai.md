@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Arize Ai Agentic Access
+  name: Arize AI Agentic Access
   operation_count: 1
   slug: arize-ai-agentic-access
   summary_line: 1 operation · 1 acting
@@ -67,6 +71,11 @@ apis:
   baseurl_source: spec
   description: OTLP trace ingestion
   name: Arize AI Traces API
+  phrasing_intents:
+  - id: exportTraces
+    intent: Ingest OpenTelemetry traces over OTLP/HTTP
+    question: How do I send OpenTelemetry traces to Arize AX over OTLP/HTTP?
+  phrasing_ops: 1
   slug: arize-ai-traces-api
 artifact_total: 39
 collections:
@@ -202,7 +211,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Arize Ai Finops
+  name: Arize AI Finops
   primary_unit: ''
   service_category: API
   slug: arize-ai-finops
@@ -240,7 +249,7 @@ modified: '2026-05-23'
 name: Arize AI
 nav: Providers
 network: true
-overview: 'Arize AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Traces API, and 4 more. Tagged areas include LLM Observability, ML Monitoring, Open Source, OpenTelemetry, and Phoenix.
+overview: 'Arize AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Traces API, and 4 more. Tagged areas include LLM Observability, ML Monitoring, Open Source, OpenTelemetry, and Phoenix.
 
 
   The Arize AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -248,13 +257,13 @@ overview: 'Arize AI publishes 5 API contracts indexed on the [APIs.io](https://a
 
   Arize AI''s developer surface includes authentication, documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: Arize Ai Plans Pricing
+- name: Arize AI Plans Pricing
   plan_count: 1
   slug: arize-ai-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Arize Ai Rate Limits
+  name: Arize AI Rate Limits
   slug: arize-ai-rate-limits
 rules:
 - authorship: generated
@@ -271,9 +280,26 @@ rules:
   slug: arize-ai-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.25
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -281,13 +307,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 53.3
-    developer_ergonomics: 33.3
+    contract_quality: 60.0
+    developer_ergonomics: 35.7
     discoverability: 66.7
-    operational_transparency: 34.2
-  previous_composite: 36.0
+    operational_transparency: 33.3
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     contracts:
@@ -302,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,11 +337,11 @@ score:
 screenshot: https://apis.io/screenshots/arize-ai/arize-ai-2026-06-20T172430.png
 security:
 - kind: authentication
-  name: Arize Ai Authentication
+  name: Arize AI Authentication
   slug: arize-ai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Arize Ai Domain Security
+  name: Arize AI Domain Security
   slug: arize-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: arize-ai

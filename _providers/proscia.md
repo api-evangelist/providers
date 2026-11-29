@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Concentriq REST API exposes whole-slide images, annotations, regions of interest, users, and clinical/case data on Proscia's open, API-first digital pathology platform. Authentication is via a Con
@@ -137,6 +141,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/proscia-llms.txt
+- group: other
+  href: https://artifacts.apis.io/proscia/compliance/proscia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/proscia-compliance.yml
 created: '2026-07-17'
 description: 'Proscia is a digital pathology software company whose Concentriq platform powers AI-driven precision medicine and diagnostic pathology for clinical laboratories, pharmaceutical and biotech R&D, CROs, and academic research organizations. Concentriq is an open, API-first platform: its REST API, Custom APIs, SDK, Model Context Protocol (MCP) data backbone, Concentriq Embeddings foundation-model API, Compute service, and Analysis API let developers and data scientists manage whole-slide images, annotations, and clinical data and build next-generation pathology AI. Proscia is SOC 2 Type II, ISO 27001, and ISO 13485 certified, HIPAA- and GDPR-aligned, and ships FDA 510(k)-cleared and CE-IVDR-marked diagnostic products (Concentriq AP-Dx).'
 image: https://avatars.githubusercontent.com/u/6182466?v=4
@@ -152,13 +161,24 @@ network: true
 overview: 'Proscia is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Digital Pathology, Pathology, and Life Sciences.
 
 
-  Proscia''s developer surface includes documentation, engineering blog, signup flow, support, changelog, authentication, and 14 more developer resources.'
-random_paper: 9
+  Proscia''s developer surface includes documentation, engineering blog, signup flow, support, changelog, authentication, and 15 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 25.6
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    base: 24.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.01
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -166,13 +186,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 25.6
+    operational_transparency: 19.0
+  previous_composite: 25.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -187,9 +207,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

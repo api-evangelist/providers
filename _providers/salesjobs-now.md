@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Salesjobs Now Agentic Access
+  name: SalesJobs.Now Agentic Access
   operation_count: 4
   slug: salesjobs-now-agentic-access
   summary_line: 4 operations
@@ -52,6 +56,7 @@ api_count: 1
 apis:
 - baseURL: https://salesjobs.now
   baseurl_source: declared
+  conformant_ops: 1
   description: The Jobs API from SalesJobs.Now — 1 operation(s) for jobs.
   name: SalesJobs.Now Jobs API
   slug: salesjobs-now-jobs-api
@@ -62,11 +67,13 @@ apis:
   slug: salesjobs-now-pay-csv-api
 - baseURL: https://salesjobs.now
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pay.json API from SalesJobs.Now — 1 operation(s) for pay.json.
   name: SalesJobs.Now Pay.json API
   slug: salesjobs-now-pay-json-api
 - baseURL: https://salesjobs.now
   baseurl_source: declared
+  conformant_ops: 1
   description: The Roles.json API from SalesJobs.Now — 1 operation(s) for roles.json.
   name: SalesJobs.Now Roles.json API
   slug: salesjobs-now-roles-json-api
@@ -198,7 +205,7 @@ modified: '2026-11-02'
 name: SalesJobs.Now
 nav: Providers
 network: true
-overview: 'SalesJobs.Now publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Jobs API, Pay.csv API, Pay.json API, and 1 more. Tagged areas include Sales, Job, Recruiting, and Data.
+overview: 'SalesJobs.Now publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Jobs API, Pay.csv API, Pay.json API, and 1 more. Tagged areas include Sales, Job, Recruiting, and Data.
 
 
   The SalesJobs.Now catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -206,49 +213,62 @@ overview: 'SalesJobs.Now publishes 4 API contracts indexed on the [APIs.io](http
 
   SalesJobs.Now''s developer surface includes documentation, getting-started guide, API reference, and 18 more developer resources.'
 plans:
-- name: Salesjobs Now Plans Pricing
+- name: SalesJobs.Now Plans Pricing
   plan_count: 0
   slug: salesjobs-now-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Salesjobs Now Rate Limits
+  name: SalesJobs.Now Rate Limits
   slug: salesjobs-now-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 88
   extends:
   - spectral:oas
   name: SalesJobs.Now API Rules
-  rule_count: 44
+  rule_count: 47
   severity_counts:
-    error: 42
+    error: 45
     hint: 0
     info: 1
     warn: 1
   slug: salesjobs-now-rules
 scopes:
-- name: Salesjobs Now Scopes
+- name: SalesJobs.Now Scopes
   scope_count: 0
   slug: salesjobs-now-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.7
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 35.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.7
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 57.8
+    artifact_dirs: 36
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 20.7
-    discoverability: 56.7
+    contract_quality: 63.5
+    developer_ergonomics: 35.0
+    discoverability: 66.7
     operational_transparency: 0.0
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,20 +284,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Salesjobs Now Authentication
+  name: SalesJobs.Now Authentication
   slug: salesjobs-now-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Salesjobs Now Domain Security
+  name: SalesJobs.Now Domain Security
   slug: salesjobs-now-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

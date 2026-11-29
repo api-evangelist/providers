@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'REST API for the Allego sales enablement platform enabling programmatic access to video coaching sessions, content libraries, learning modules, certifications, rep readiness assessments, conversation '
@@ -172,6 +176,36 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.allego.com/
+- group: commercial
+  href: https://artifacts.apis.io/allego/terms/allego-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allego-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allego/privacy/allego-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allego-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allego/compliance/allego-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allego-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/allego/eligibility/allego-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allego-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allego/ai-preferences/allego-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allego-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allego/data-license/allego-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allego-data-license.yml
 created: '2026-06-13'
 description: Allego is an AI-powered sales enablement and revenue training platform providing a REST API for managing video coaching, content libraries, certifications, rep readiness assessments, conversation intelligence, and deal intelligence to help revenue teams improve performance.
 finops:
@@ -195,7 +229,7 @@ network: true
 overview: 'Allego is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Sales Enablement, Sales Training, Video Coaching, Content Management, and Conversation Intelligence.
 
 
-  Allego''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 22 more developer resources.'
+  Allego''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 28 more developer resources.'
 plans:
 - name: Allego Plans Pricing
   plan_count: 4
@@ -207,23 +241,34 @@ rate_limits:
   slug: allego-rate-limits
 score:
   band: thin
-  composite: 26.7
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    base: 29.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.2
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 14.3
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 26.3
+    operational_transparency: 11.9
+  previous_composite: 29.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -232,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

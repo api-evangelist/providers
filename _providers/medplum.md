@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 6
   human_in_the_loop: 0
   name: Medplum Agentic Access
-  operation_count: 8
+  operation_count: 11
   slug: medplum-agentic-access
-  summary_line: 8 operations · 4 acting
+  summary_line: 11 operations · 6 acting
 api_count: 1
 apis:
 - description: FHIR-aware GraphQL endpoint at https://api.medplum.com/fhir/R4/$graphql. Supports typed nested queries, reverse-reference traversal (_reference), FHIRPath-style array filtering, and access-policy enfo
@@ -482,6 +486,41 @@ common:
   title: ''
   type: ArazzoWorkflows
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/medplum/terms/medplum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medplum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medplum/privacy/medplum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medplum-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/medplum/deprecation/medplum-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/medplum-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medplum/compliance/medplum-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/medplum-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/medplum/eligibility/medplum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medplum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/medplum/ai-preferences/medplum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/medplum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/medplum/data-license/medplum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medplum-data-license.yml
 created: '2026-05-25'
 description: Medplum is an Apache 2.0 open-source, FHIR-native developer platform for shipping clinical software. It bundles a FHIR R4 datastore, REST and GraphQL APIs, a TypeScript SDK, React component library, OAuth 2.0 / SMART on FHIR authentication, declarative Access Policies, Subscriptions, and TypeScript-based serverless Bots — sold as a hosted service at api.medplum.com and as a self-hostable monorepo on GitHub. Medplum is HIPAA, SOC 2 Type II, and ONC-certified.
 examples:
@@ -595,13 +634,13 @@ modified: '2026-10-11'
 name: Medplum
 nav: Providers
 network: true
-overview: 'Medplum publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fhir API, and 3 more. Tagged areas include Healthcare, FHIR, Open Source, Developer Platform, and HIPAA.
+overview: 'Medplum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fhir API, and 3 more. Tagged areas include Healthcare, FHIR, Open Source, Developer Platform, and HIPAA.
 
 
   The Medplum catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Medplum''s developer surface includes authentication, documentation, getting-started guide, API reference, CLI, developer console, pricing, and 66 more developer resources.'
+  Medplum''s developer surface includes authentication, documentation, getting-started guide, API reference, CLI, developer console, pricing, and 73 more developer resources.'
 plans:
 - name: Medplum Plans Pricing
   plan_count: 4
@@ -609,7 +648,7 @@ plans:
 - name: Medplum Price Estimates
   plan_count: 0
   slug: medplum-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Medplum Rate Limits
@@ -645,9 +684,31 @@ scopes:
   summary_line: 12 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 77.4
+  composite: 78.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.86
+      facet: regulatory
+      mean: 12.1
+      score: 57.8
+      weight: 0.15
+    - against: base
+      contribution: -1.22
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 72.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.26
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 55
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
@@ -655,16 +716,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 74.1
+    contract_quality: 75.7
     developer_ergonomics: 74.4
     discoverability: 66.7
-    operational_transparency: 73.7
+    operational_transparency: 73.8
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 77.4
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -681,8 +742,8 @@ score:
     regime: Health
     regime_id: health
     score: 57.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -704,7 +765,7 @@ security:
 - kind: trust-center
   name: Medplum Trust Center
   slug: medplum-trust-center
-  summary_line: SOC 2, HIPAA, GDPR, CSA STAR
+  summary_line: SOC 2, HIPAA, GDPR
 skill_count: 3
 skills:
 - name: medplum-amend-resource-with-history

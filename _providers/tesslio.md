@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 111
-  human_in_the_loop: 19
-  name: Tesslio Agentic Access
-  operation_count: 225
+- acting_count: 132
+  human_in_the_loop: 1
+  name: tessl.io Agentic Access
+  operation_count: 257
   slug: tesslio-agentic-access
-  summary_line: 225 operations · 111 acting · 19 human-in-the-loop
+  summary_line: 257 operations · 132 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.tessl.io
@@ -84,6 +88,7 @@ apis:
   slug: tesslio-capacity-api
 - baseURL: https://api.tessl.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints used by the Tessl CLI.
   name: tessl.io CLI API
   slug: tesslio-cli-api
@@ -184,6 +189,7 @@ apis:
   slug: tesslio-reviews-api
 - baseURL: https://api.tessl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Search across tiles, skills, and repos.
   name: tessl.io Search API
   slug: tesslio-search-api
@@ -199,6 +205,7 @@ apis:
   slug: tesslio-skillinventory-api
 - baseURL: https://api.tessl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Skill discovery, reviews, and security checks.
   name: tessl.io Skills API
   slug: tesslio-skills-api
@@ -209,6 +216,7 @@ apis:
   slug: tesslio-tasks-api
 - baseURL: https://api.tessl.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Tile catalog, versions, and metadata.
   name: tessl.io Tiles API
   slug: tesslio-tiles-api
@@ -224,6 +232,7 @@ apis:
   slug: tesslio-workflows-api
 - baseURL: https://api.tessl.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Workspaces and workspace membership.
   name: tessl.io Workspaces API
   slug: tesslio-workspaces-api
@@ -500,12 +509,17 @@ common:
   title: ''
   type: Website
   url: https://tessl.io
+- group: other
+  href: https://artifacts.apis.io/tesslio/compliance/tesslio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tesslio-compliance.yml
 created: '2026-07-17'
 description: Tessl is an agent-enablement platform for spec-driven and agentic software development. It provides a registry of versioned "tiles"/plugins (10,000+ library docs) and 3,000+ searchable Agent Skills, a CLI for authoring, linting, reviewing, and publishing skills and plugins, server-side quality reviews and Snyk-powered security scanning, eval/scenario tooling to prove a skill changes agent behavior, org/workspace governance with install policies, and a first-party Model Context Protocol (MCP) server plus a workspace MCP gateway so AI coding agents can discover and install the right context. Backed by Index Ventures. The public REST API (api.tessl.io) exposes 225 operations across tiles, skills, workspaces, orgs, projects, evals, and integrations.
 finops:
 - has_sources: true
   method: derived
-  name: Tesslio Finops
+  name: tessl.io Finops
   primary_unit: subscription
   service_category: ''
   slug: tesslio-finops
@@ -520,21 +534,21 @@ modified: '2026-10-06'
 name: tessl.io
 nav: Providers
 network: true
-overview: 'tessl.io publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Keys API, Agent Logs API, API Keys API, and 32 more. Tagged areas include Company, Artificial Intelligence, Agent Enablement, Agentic Development, and Developer Tools.
+overview: 'tessl.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Admin Keys API, Agent Logs API, API Keys API, and 32 more. Tagged areas include Company, Artificial Intelligence, Agent Enablement, Agentic Development, and Developer Tools.
 
 
   The tessl.io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  tessl.io''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, support, and 31 more developer resources.'
+  tessl.io''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
-- name: Tesslio Plans Pricing
+- name: tessl.io Plans Pricing
   plan_count: 3
   slug: tesslio-plans-pricing
-- name: Tesslio Price Estimates
+- name: tessl.io Price Estimates
   plan_count: 0
   slug: tesslio-price-estimates
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -551,8 +565,25 @@ rules:
 score:
   band: strong
   composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 53.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -560,12 +591,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 47.8
+    contract_quality: 54.1
     developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   previous_composite: 59.5
   provenance:
     agentic_access: derived
@@ -583,8 +614,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -592,19 +623,19 @@ score:
 screenshot: https://apis.io/screenshots/tesslio/tesslio-2026-08-17T082329.png
 security:
 - kind: authentication
-  name: Tesslio Authentication
+  name: tessl.io Authentication
   slug: tesslio-authentication
   summary_line: http-bearer/apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Tesslio Domain Security
+  name: tessl.io Domain Security
   slug: tesslio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tesslio Vulnerability Disclosure
+  name: tessl.io Vulnerability Disclosure
   slug: tesslio-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Tesslio Trust Center
+  name: tessl.io Trust Center
   slug: tesslio-trust-center
   summary_line: trust center published
 skill_count: 2

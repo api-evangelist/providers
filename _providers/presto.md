@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +79,21 @@ common:
   title: ''
   type: Conformance
   url: conformance/presto-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/presto/terms/presto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/presto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/presto/privacy/presto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/presto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/presto/eligibility/presto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/presto-eligibility.yml
 created: '2026-07-17'
 description: Presto Charging (Presto) is an electric-vehicle charging platform that aggregates access to 180,000+ public chargers across 20+ North American networks — including EVgo, ChargePoint, Blink, BP Pulse, and Flo — behind a single mobile app, payment method, and account. For drivers it offers price comparison, real-time charger availability, and a unified charging experience on iOS and Android. For fleets and enterprises it delivers charge management, granular usage data, and white-label products so operators can "manage charging like they manage fuel." For charging networks it drives utilization and station profitability. Presto exposes OCPI-compliant, mobile-first APIs and SDKs so fleet-solution and mobility partners can embed public charging — including Plug and Charge and Autocharge — under their own brand. Backed by Union Square Ventures.
 image: https://cdn.prod.website-files.com/64c2545f1c07c2ceb39fa167/64d49910a80bf956071d9837_icon_256.png
@@ -86,13 +105,24 @@ network: true
 overview: 'Presto is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EV Charging, Electric Vehicles, Mobility, and Charging Networks.
 
 
-  Presto''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 21
+  Presto''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 12.1
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 13.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.65
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,13 +130,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 12.6
   provenance:
     conformance: first-party
   regulatory:
@@ -114,9 +144,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

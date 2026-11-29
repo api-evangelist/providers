@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AstroService API provides endpoints for natal chart calculations and related astrological data.
@@ -148,6 +152,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.freeastroapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/freeastroapi-com/terms/freeastroapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freeastroapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freeastroapi-com/privacy/freeastroapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freeastroapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freeastroapi-com/eligibility/freeastroapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freeastroapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freeastroapi-com/ai-preferences/freeastroapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freeastroapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/freeastroapi-com/data-license/freeastroapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/freeastroapi-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -172,31 +201,48 @@ network: true
 overview: 'freeastroapi-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Astrology, Developers, and Data.
 
 
-  freeastroapi-com''s developer surface includes authentication, changelog, documentation, pricing, and 18 more developer resources.'
+  freeastroapi-com''s developer surface includes authentication, changelog, documentation, pricing, and 23 more developer resources.'
 plans:
-- name: Freeastroapi Com Plans Pricing
+- name: freeastroapi-com Plans Pricing
   plan_count: 3
   slug: freeastroapi-com-plans-pricing
-random_paper: 17
+random_paper: 11
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 33.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.66
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 25.5
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 35.1
+    developer_ergonomics: 32.6
+    discoverability: 64.3
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.7
   provenance:
     conformance: derived
     mcp: derived
@@ -206,10 +252,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -217,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/freeastroapi-com/freeastroapi-com-2026-11-03T132330.png
 security:
 - kind: authentication
-  name: Freeastroapi Com Authentication
+  name: freeastroapi-com Authentication
   slug: freeastroapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Freeastroapi Com Domain Security
+  name: freeastroapi-com Domain Security
   slug: freeastroapi-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: freeastroapi-com

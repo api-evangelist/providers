@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time world-model API. Embeds continuous, interactive video simulations into applications via interactive streams, viewable/broadcast streams, and asynchronous simulations, over WebRTC + WebSocket
@@ -139,6 +143,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/odyssey-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/odyssey/terms/odyssey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/odyssey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/odyssey/privacy/odyssey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/odyssey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/odyssey/eligibility/odyssey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/odyssey-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/odyssey/ai-preferences/odyssey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/odyssey-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/odyssey/data-license/odyssey-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/odyssey-data-license.yml
 created: '2026-07-17'
 description: 'Odyssey is an AI research lab pioneering general-purpose world models — causal, multimodal systems that learn to understand and simulate the world beyond language. Its flagship, Odyssey-2 Pro, is a frontier world model that outputs continuous, interactive, multi-minute video simulations in real time from text or image prompts. Odyssey exposes this as a developer API: three surfaces (interactive streams, viewable/broadcast streams, and asynchronous simulations) delivered over WebRTC media plus a WebSocket signaling channel, driven by official JavaScript/ TypeScript and Python SDKs. Auth is an `ody_` API key with a client-credentials pattern that mints short-lived session JWTs so browsers can connect without exposing the key. Odyssey is backed by a16z, EQT Ventures, General Catalyst, GV, and Union Square Ventures and is based in Menlo Park, California.'
 image: https://odyssey.ml/logo-black.png
@@ -150,13 +179,24 @@ network: true
 overview: 'Odyssey is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, World Models, Generative AI, and Video Generation.
 
 
-  Odyssey''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 16
+  Odyssey''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+random_paper: 4
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    base: 27.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.35
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,12 +204,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -177,15 +217,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.9
+  previous_composite: 26.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

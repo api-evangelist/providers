@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,88 +42,163 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 13
   human_in_the_loop: 0
   name: Serper Agentic Access
-  operation_count: 10
+  operation_count: 15
   slug: serper-agentic-access
-  summary_line: 10 operations · 10 acting
+  summary_line: 15 operations · 13 acting
 api_count: 2
 apis:
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Search autocomplete suggestions
   name: Serper Autocomplete API
+  phrasing_intents:
+  - id: autocomplete
+    intent: Get Google search autocomplete suggestions
+    question: What autocomplete suggestions does Google show for a search term?
+  phrasing_ops: 1
   slug: serper-autocomplete-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Image search results
   name: Serper Images API
+  phrasing_intents:
+  - id: imageSearch
+    intent: Search Google Images
+    question: How do I find images for a keyword?
+  phrasing_ops: 1
   slug: serper-images-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Google Lens reverse image search from an image URL. Exposed to every playground user; costs 3 credits per query.
   name: Serper Lens API
+  phrasing_intents:
+  - id: lensSearch
+    intent: Reverse image search with Google Lens
+    question: How do I find what a product image is on Google Lens?
+  phrasing_ops: 1
   slug: serper-lens-api
 - baseURL: https://api.serper.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Canonical Google geo-target lookup for the location parameter used by every Serper search endpoint, plus a service health check. The only Serper surface that answers unauthenticated.
   name: Serper Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: Look up a supported location
+    question: What canonical location value should I pass for a city in the UK?
+  - id: getHealth
+    intent: Check the service health
+    question: Is the Serper location service up?
+  phrasing_ops: 2
   slug: serper-locations-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Maps and location search
   name: Serper Maps API
+  phrasing_intents:
+  - id: mapsSearch
+    intent: Search local businesses and places on Google Maps
+    question: How do I find restaurants or shops near a location?
+  phrasing_ops: 1
   slug: serper-maps-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: News search results
   name: Serper News API
+  phrasing_intents:
+  - id: newsSearch
+    intent: Search Google News
+    question: How do I get the latest news articles on a topic?
+  phrasing_ops: 1
   slug: serper-news-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Patent search results
   name: Serper Patents API
+  phrasing_intents:
+  - id: patentsSearch
+    intent: Search Google Patents
+    question: Which patents match a keyword search?
+  phrasing_ops: 1
   slug: serper-patents-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Local business and place search
   name: Serper Places API
+  phrasing_intents:
+  - id: placesSearch
+    intent: Search local places
+    question: How do I find restaurants or businesses near a location?
+  phrasing_ops: 1
   slug: serper-places-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Google place reviews by cid, fid or placeId, cursor-paginated with nextPageToken. The only Serper endpoint that uses cursor pagination and the only one where mini-batch is unsupported.
   name: Serper Reviews API
+  phrasing_intents:
+  - id: placeReviews
+    intent: Get Google reviews for a place
+    question: How do I pull Google reviews for a place by its place ID?
+  phrasing_ops: 1
   slug: serper-reviews-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Academic publication search
   name: Serper Scholar API
+  phrasing_intents:
+  - id: scholarSearch
+    intent: Search Google Scholar for academic papers
+    question: How do I find scholarly articles on a given topic?
+  phrasing_ops: 1
   slug: serper-scholar-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Web search results
   name: Serper Search API
+  phrasing_intents:
+  - id: webSearch
+    intent: Search Google results
+    question: How do I get Google's top organic results for a keyword?
+  phrasing_ops: 1
   slug: serper-search-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Product and shopping search results
   name: Serper Shopping API
+  phrasing_intents:
+  - id: shoppingSearch
+    intent: Search Google Shopping for products
+    question: How do I find products matching a search term on Google Shopping?
+  phrasing_ops: 1
   slug: serper-shopping-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Video search results
   name: Serper Videos API
+  phrasing_intents:
+  - id: videoSearch
+    intent: Search Google for videos
+    question: How do I find videos on a given topic from Google?
+  phrasing_ops: 1
   slug: serper-videos-api
 - baseURL: https://google.serper.dev
   baseurl_source: declared
   description: Webpage content extraction
   name: Serper Scrape API
+  phrasing_intents:
+  - id: scrapeWebpage
+    intent: Extract the contents of a webpage
+    question: How do I pull the text and links out of a webpage?
+  phrasing_ops: 1
   slug: serper-scrape-api
 artifact_total: 44
 collections:
@@ -155,6 +233,11 @@ collections:
   name: Serper Google Search Autocomplete Videos API
   slug: open-serper-videos-api
 common:
+- group: other
+  href: https://artifacts.apis.io/serper/capabilities/serper-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/serper-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/serper/overlays/serper-webpage-scrape-api-overlay.yaml
   title: ''
@@ -308,6 +391,26 @@ common:
   title: ''
   type: Blog
   url: https://medium.com/@serper/list/articles-3f700b49cbc4
+- group: commercial
+  href: https://artifacts.apis.io/serper/terms/serper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/serper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/serper/privacy/serper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/serper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/serper/eligibility/serper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/serper-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/serper/data-license/serper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/serper-data-license.yml
 created: '2026-06-13'
 description: Serper is the world's fastest and most affordable Google Search API, delivering real-time SERP data in 1-2 seconds via a simple REST interface. It supports web search, images, news, maps, places, videos, shopping, scholar, patents, and autocomplete — all returned as structured JSON. Widely used in AI agents, LLM pipelines, and SEO tooling, Serper uses a credit-based model with 2,500 free queries and volume pricing down to $0.30 per 1,000 requests.
 examples:
@@ -355,18 +458,18 @@ modified: '2026-08-13'
 name: Serper
 nav: Providers
 network: true
-overview: 'Serper publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Images API, Lens API, and 11 more. Tagged areas include Search, SERP, Google Search, Artificial Intelligence, and LLM.
+overview: 'Serper publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Autocomplete API, Images API, Lens API, and 11 more. Tagged areas include Search, SERP, Google Search, Artificial Intelligence, and LLM.
 
 
   The Serper catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Serper''s developer surface includes authentication, documentation, pricing, API reference, getting-started guide, signup flow, support, and 27 more developer resources.'
+  Serper''s developer surface includes authentication, documentation, pricing, API reference, getting-started guide, signup flow, support, and 32 more developer resources.'
 plans:
 - name: Serper Plans Pricing
   plan_count: 5
   slug: serper-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Serper Rate Limits
@@ -385,23 +488,46 @@ rules:
   slug: serper-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 78.3
     catalog_earned_first_party: 24.0
     catalog_gap: 36.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 14.4
-    contract_quality: 52.9
+    contract_quality: 57.6
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 56.4
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -417,9 +543,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

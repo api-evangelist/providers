@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: true
@@ -25,40 +26,72 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
-  name: Liquidagent Ai Agentic Access
-  operation_count: 17
+  name: Liquid Agent Agentic Access
+  operation_count: 43
   slug: liquidagent-ai-agentic-access
-  summary_line: 17 operations · 9 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 43 operations · 9 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.liquidagent.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Liquid Agent API from Liquid Agent — 15 operation(s) for liquid agent.
   name: Liquid Agent Liquid Agent API
   slug: liquidagent-ai-liquid-agent-api
-artifact_total: 10
+- baseURL: https://api.liquidagent.ai
+  baseurl_source: declared
+  description: The Leads API from Liquid Agent — 6 operation(s) for leads.
+  name: Liquid Agent Leads API
+  slug: liquidagent-ai-leads-api
+- baseURL: https://api.liquidagent.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Liquid Bridge API from Liquid Agent — 10 operation(s) for liquid bridge.
+  name: Liquid Agent Liquid Bridge API
+  slug: liquidagent-ai-liquid-bridge-api
+- baseURL: https://api.liquidagent.ai
+  baseurl_source: declared
+  description: The Polymarket API from Liquid Agent — 8 operation(s) for polymarket.
+  name: Liquid Agent Polymarket API
+  slug: liquidagent-ai-polymarket-api
+- baseURL: https://api.liquidagent.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Shops API from Liquid Agent — 2 operation(s) for shops.
+  name: Liquid Agent Shops API
+  slug: liquidagent-ai-shops-api
+artifact_total: 14
 common:
+- group: agent
+  href: https://artifacts.apis.io/liquidagent-ai/mcp/liquidagent-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/liquidagent-ai-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/liquidagent-ai/rate-limits/liquidagent-ai-rate-limits.yml
   title: ''
@@ -152,7 +185,7 @@ description: 'Liquid Agent is an agent-native money layer on Base: a USDC accoun
 finops:
 - has_sources: true
   method: derived
-  name: Liquidagent Ai Finops
+  name: Liquid Agent Finops
   primary_unit: ''
   service_category: ''
   slug: liquidagent-ai-finops
@@ -163,21 +196,21 @@ modified: '2026-09-19'
 name: Liquid Agent
 nav: Providers
 network: true
-overview: 'Liquid Agent publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Liquid Agent API. Tagged areas include Tokenized Stocks, DeFi, Investing, Agentic Commerce, and x402.
+overview: 'Liquid Agent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Liquid Agent API, Leads API, Liquid Bridge API, and 2 more. Tagged areas include Tokenized Stocks, DeFi, Investing, Agentic Commerce, and x402.
 
 
   The Liquid Agent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Liquid Agent''s developer surface includes pricing and 18 more developer resources.'
+  Liquid Agent''s developer surface includes pricing and 19 more developer resources.'
 plans:
-- name: Liquidagent Ai Plans Pricing
+- name: Liquid Agent Plans Pricing
   plan_count: 4
   slug: liquidagent-ai-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Liquidagent Ai Rate Limits
+  name: Liquid Agent Rate Limits
   slug: liquidagent-ai-rate-limits
 rules:
 - authorship: generated
@@ -194,41 +227,64 @@ rules:
   slug: liquidagent-ai-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.86
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 55.6
-    developer_ergonomics: 33.3
-    discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 44.1
+    contract_quality: 58.3
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 71.4
+      marker_coverage: 0.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -236,11 +292,11 @@ score:
 screenshot: https://apis.io/screenshots/liquidagent-ai/liquidagent-ai-2026-10-11T110548.png
 security:
 - kind: authentication
-  name: Liquidagent Ai Authentication
+  name: Liquid Agent Authentication
   slug: liquidagent-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Liquidagent Ai Domain Security
+  name: Liquid Agent Domain Security
   slug: liquidagent-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

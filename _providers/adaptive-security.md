@@ -13,39 +13,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
   name: Adaptive Security Agentic Access
-  operation_count: 15
+  operation_count: 21
   slug: adaptive-security-agentic-access
-  summary_line: 15 operations
+  summary_line: 21 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.adaptivesecurity.com
@@ -133,6 +138,26 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/adaptive-security-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-security/terms/adaptive-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adaptive-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-security/privacy/adaptive-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptive-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-security/eligibility/adaptive-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adaptive-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adaptive-security/ai-preferences/adaptive-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adaptive-security-ai-preferences.yml
 - group: company
   title: ''
   type: Website
@@ -284,18 +309,18 @@ modified: '2026-07-17'
 name: Adaptive Security
 nav: Providers
 network: true
-overview: 'Adaptive Security publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Logs API, Groups API, Phishing API, and 4 more. Tagged areas include Company, Security, Cybersecurity, Security Awareness Training, and Phishing Simulation.
+overview: 'Adaptive Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Audit Logs API, Groups API, Phishing API, and 4 more. Tagged areas include Company, Security, Cybersecurity, Security Awareness Training, and Phishing Simulation.
 
 
   The Adaptive Security catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Adaptive Security''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 29 more developer resources.'
+  Adaptive Security''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 33 more developer resources.'
 plans:
 - name: Adaptive Security Plans Pricing
   plan_count: 2
   slug: adaptive-security-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Adaptive Security Rate Limits
@@ -315,23 +340,40 @@ rules:
   slug: adaptive-security-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.42
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 63.1
+    contract_quality: 65.0
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 49.6
+    operational_transparency: 33.3
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,9 +395,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

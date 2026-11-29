@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 7
   human_in_the_loop: 0
-  name: Normapi Com Agentic Access
+  name: NormAPI Agentic Access
   operation_count: 14
   slug: normapi-com-agentic-access
-  summary_line: 14 operations · 9 acting
+  summary_line: 14 operations · 7 acting
 api_count: 3
 apis:
 - baseURL: https://api.normapi.de
@@ -149,6 +154,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://normapi.com/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/normapi-com/terms/normapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/normapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/normapi-com/privacy/normapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/normapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/normapi-com/eligibility/normapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/normapi-com-eligibility.yml
 created: '2026-10-26'
 description: NormAPI provides a German e‑invoicing API supporting XRechnung and ZUGFeRD standards. It offers validation and generation of invoices via REST endpoints, with a free tier of 50 invoices per month and enterprise plans. The service includes documentation, pricing, and legal information, targeting developers and businesses needing compliant e‑invoices in Germany.
 image: https://normapi.com/en/opengraph-image-1nh35u?aea9578972dfe4f7
@@ -188,18 +208,18 @@ modified: '2026-10-26'
 name: NormAPI
 nav: Providers
 network: true
-overview: 'NormAPI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: REST API. Tagged areas include Company, E-Invoicing, XRechnung, ZUGFeRD, and Germany.
+overview: 'NormAPI publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: REST API. Tagged areas include Company, E-Invoicing, XRechnung, ZUGFeRD, and Germany.
 
 
   The NormAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NormAPI''s developer surface includes sandbox, documentation, API reference, pricing, and 16 more developer resources.'
+  NormAPI''s developer surface includes sandbox, documentation, API reference, pricing, and 19 more developer resources.'
 plans:
-- name: Normapi Com Plans Pricing
+- name: NormAPI Plans Pricing
   plan_count: 5
   slug: normapi-com-plans-pricing
-random_paper: 18
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -214,23 +234,40 @@ rules:
     warn: 1
   slug: normapi-com-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.25
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 47.1
-    developer_ergonomics: 23.8
-    discoverability: 80.0
-    operational_transparency: 5.3
+    contract_quality: 55.2
+    developer_ergonomics: 40.5
+    discoverability: 90.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +282,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.7
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -260,25 +297,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/normapi-com/normapi-com-2026-11-03T140306.png
 security:
 - kind: authentication
-  name: Normapi Com Authentication
+  name: NormAPI Authentication
   slug: normapi-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Normapi Com Domain Security
+  name: NormAPI Domain Security
   slug: normapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Normapi Com Vulnerability Disclosure
+  name: NormAPI Vulnerability Disclosure
   slug: normapi-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: normapi-com

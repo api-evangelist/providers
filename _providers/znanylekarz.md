@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -42,17 +45,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
-  human_in_the_loop: 2
-  name: Znanylekarz Agentic Access
+  human_in_the_loop: 1
+  name: ZnanyLekarz Agentic Access
   operation_count: 44
   slug: znanylekarz-agentic-access
-  summary_line: 44 operations · 24 acting · 2 human-in-the-loop
+  summary_line: 44 operations · 24 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://www.znanylekarz.pl/api/v3/integration
@@ -274,6 +278,11 @@ collections:
   name: Docplanner Integrations API
   slug: postman-znanylekarz-integrations-api
 common:
+- group: other
+  href: https://artifacts.apis.io/znanylekarz/capabilities/znanylekarz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/znanylekarz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/znanylekarz/agentic-access/znanylekarz-agentic-access.yml
   title: ''
@@ -465,12 +474,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/znanylekarz/privacy/znanylekarz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/znanylekarz-privacy-policy.yml
 created: '2026-09-05'
 description: ZnanyLekarz is the Polish healthcare marketplace and practice-management platform operated by Docplanner Group, connecting patients with over 146,000 listed doctors and equipping medical practices with online booking, calendar management, appointment reminders, patient reviews, e-prescriptions, video consultations and online payments. ZnanyLekarz.pl is the founding brand of the Docplanner Group and the Polish locale of the group's marketplace, which also trades as Doctoralia, MioDottore, Jameda, Doktor Takvimi and Znamylekar. Its public developer surface is the Docplanner Integrations API — an OAuth 2.0 REST API served on the www.znanylekarz.pl host that lets medical-software vendors synchronise facilities, doctors, addresses, services, insurance providers, calendars, breaks, slots and bookings, and receive push or pull event notifications when patients book, move, confirm or cancel visits.
 finops:
 - has_sources: true
   method: derived
-  name: Znanylekarz Finops
+  name: ZnanyLekarz Finops
   primary_unit: subscription
   service_category: ''
   slug: znanylekarz-finops
@@ -586,21 +600,21 @@ modified: '2026-09-05'
 name: ZnanyLekarz
 nav: Providers
 network: true
-overview: 'ZnanyLekarz publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, API Notification Callbacks API, Bookings API, and 8 more. Tagged areas include Company, Healthcare, Health Tech, Appointments, and Booking.
+overview: 'ZnanyLekarz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Addresses API, API Notification Callbacks API, Bookings API, and 8 more. Tagged areas include Company, Healthcare, Health Tech, Appointments, and Booking.
 
 
   The ZnanyLekarz catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ZnanyLekarz''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  ZnanyLekarz''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
-- name: Znanylekarz Plans Pricing
+- name: ZnanyLekarz Plans Pricing
   plan_count: 4
   slug: znanylekarz-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Znanylekarz Rate Limits
+  name: ZnanyLekarz Rate Limits
   slug: znanylekarz-rate-limits
 rules:
 - authorship: generated
@@ -616,15 +630,32 @@ rules:
     warn: 2
   slug: znanylekarz-rules
 scopes:
-- name: Znanylekarz Scopes
+- name: ZnanyLekarz Scopes
   scope_count: 1
   slug: znanylekarz-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 75.8
+  composite: 72.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.81
+      facet: regulatory
+      mean: 12.1
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.72
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
@@ -632,12 +663,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 73.4
     developer_ergonomics: 75.6
     discoverability: 66.1
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -646,7 +677,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 75.8
+  previous_composite: 72.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -663,8 +694,8 @@ score:
     regime: Health
     regime_id: health
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -672,15 +703,15 @@ score:
 screenshot: https://apis.io/screenshots/znanylekarz/znanylekarz-2026-10-11T195534.png
 security:
 - kind: authentication
-  name: Znanylekarz Authentication
+  name: ZnanyLekarz Authentication
   slug: znanylekarz-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Znanylekarz Domain Security
+  name: ZnanyLekarz Domain Security
   slug: znanylekarz-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Znanylekarz Vulnerability Disclosure
+  name: ZnanyLekarz Vulnerability Disclosure
   slug: znanylekarz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

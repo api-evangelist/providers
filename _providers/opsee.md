@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Opsee provides a manufacturing execution system API documented at the Reference page.
@@ -111,7 +115,7 @@ overview: 'Opsee is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Opsee''s developer surface includes API reference, getting-started guide, documentation, and 6 more developer resources.'
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -127,23 +131,34 @@ rules:
   slug: opsee-rules
 score:
   band: emerging
-  composite: 11.9
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 16.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.94
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
-    contract_quality: 9.4
-    developer_ergonomics: 14.3
+    contract_quality: 10.7
+    developer_ergonomics: 28.6
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 14.8
+  previous_composite: 14.9
   provenance:
     conformance: derived
     contracts:
@@ -157,13 +172,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/opsee/opsee-2026-11-03T140711.png
 security:
 - kind: domain-security

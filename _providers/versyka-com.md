@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Docs: connect repos and configure migrations'
@@ -165,6 +169,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.versyka.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/versyka-com/terms/versyka-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/versyka-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/versyka-com/privacy/versyka-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/versyka-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/versyka-com/eligibility/versyka-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/versyka-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/versyka-com/ai-preferences/versyka-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/versyka-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/versyka-com/data-license/versyka-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/versyka-com-data-license.yml
 created: '2026-10-31'
 description: Versyka helps developers keep their code up‑to‑date when third‑party APIs, SDKs or AI models change. It continuously scans vendor changelogs, identifies breaking changes that affect a codebase, automatically generates migration edits, runs the project’s tests to verify correctness, and opens a pull request with the fixes. The platform also offers free tools such as upgrade checks, model retirement calendars, and an SDK tracker, and provides monitoring for vulnerable packages and retiring AI models. Founded by Karthik Mulugu, Versyka aims to eliminate the manual effort of updating integrations.
 image: https://www.versyka.com/icon-512.png
@@ -195,8 +224,8 @@ overview: 'versyka-com is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The versyka-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  versyka-com''s developer surface includes changelog, documentation, getting-started guide, pricing, and 21 more developer resources.'
-random_paper: 9
+  versyka-com''s developer surface includes changelog, documentation, getting-started guide, pricing, and 26 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -211,29 +240,46 @@ rules:
     warn: 1
   slug: versyka-com-rules
 scopes:
-- name: Versyka Com Scopes
+- name: versyka-com Scopes
   scope_count: 0
   slug: versyka-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.2
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 36.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.0
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 17.9
-    discoverability: 56.7
-    operational_transparency: 15.8
-  previous_composite: 35.5
+    contract_quality: 24.6
+    developer_ergonomics: 28.6
+    discoverability: 76.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.0
   provenance:
     conformance: derived
     contracts:
@@ -247,25 +293,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Versyka Com Authentication
+  name: versyka-com Authentication
   slug: versyka-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Versyka Com Domain Security
+  name: versyka-com Domain Security
   slug: versyka-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Versyka Com Vulnerability Disclosure
+  name: versyka-com Vulnerability Disclosure
   slug: versyka-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: versyka-com

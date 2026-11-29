@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/medefer-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/medefer/terms/medefer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medefer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medefer/privacy/medefer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medefer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medefer/eligibility/medefer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medefer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/medefer/data-license/medefer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medefer-data-license.yml
 created: '2026-07-17'
 description: Medefer is a UK digital-first managed clinical services company that connects patients directly with consultant specialists remotely and safely, working in partnership with the NHS. Its virtual, consultant-led model triages and manages patient referrals through remote review, coordinating in-person tests and treatment through a trusted local and national partner network only when they are needed. Backed by Seedcamp, Medefer brings hospital-level specialist expertise into patients' homes and communities, reducing waiting times for NHS and self-pay patients across a range of specialties. Medefer operates a patient/clinician application and a private internal application backend (api.medefer.com) rather than a public developer API program.
 image: https://medefer.com/wp-content/uploads/2025/10/0.0_featured-image_1200x628-1.jpg
@@ -76,13 +100,24 @@ network: true
 overview: 'Medefer is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health, NHS, and Telehealth.
 
 
-  Medefer''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 8
+  Medefer''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 0
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.33
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -104,15 +139,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 10.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

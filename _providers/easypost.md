@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Easypost Agentic Access
+  name: EasyPost Agentic Access
   operation_count: 15
   slug: easypost-agentic-access
   summary_line: 15 operations · 8 acting
@@ -72,31 +76,88 @@ apis:
   baseurl_source: declared
   description: The Addresses API from EasyPost — 2 operation(s) for addresses.
   name: EasyPost Addresses API
+  phrasing_intents:
+  - id: createAddress
+    intent: Save a new shipping address
+    question: How do I add a new ship-to or return address?
+  - id: listAddresses
+    intent: List my saved shipping addresses
+    question: Where can I see all the addresses I've saved for shipping?
+  - id: getAddress
+    intent: Look up one saved address
+    question: How do I pull up the details of a single saved address?
+  phrasing_ops: 3
   slug: easypost-addresses-api
 - baseURL: https://api.easypost.com/v2
   baseurl_source: declared
   description: The Parcels API from EasyPost — 1 operation(s) for parcels.
   name: EasyPost Parcels API
+  phrasing_intents:
+  - id: createParcel
+    intent: Record a package's size and weight
+    question: How do I enter a box's dimensions and weight before shipping?
+  phrasing_ops: 1
   slug: easypost-parcels-api
 - baseURL: https://api.easypost.com/v2
   baseurl_source: declared
   description: The Refunds API from EasyPost — 1 operation(s) for refunds.
   name: EasyPost Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Request refunds for unused labels by tracking number
+    question: Can I get money back for postage labels I never used?
+  phrasing_ops: 1
   slug: easypost-refunds-api
 - baseURL: https://api.easypost.com/v2
   baseurl_source: declared
   description: The Reports API from EasyPost — 1 operation(s) for reports.
   name: EasyPost Reports API
+  phrasing_intents:
+  - id: createReport
+    intent: Generate a shipping report for a date range
+    question: How do I get a report of last month's shipments?
+  phrasing_ops: 1
   slug: easypost-reports-api
 - baseURL: https://api.easypost.com/v2
   baseurl_source: declared
   description: The Shipments API from EasyPost — 5 operation(s) for shipments.
   name: EasyPost Shipments API
+  phrasing_intents:
+  - id: createShipment
+    intent: Start a shipment and get carrier rates
+    question: How do I compare shipping rates for a package?
+  - id: listShipments
+    intent: List my recent shipments
+    question: Where can I see all the shipments I've created?
+  - id: getShipment
+    intent: Look up one shipment
+    question: How do I check the details of a shipment I already created?
+  - id: buyShipment
+    intent: Buy postage for a shipment
+    question: How do I purchase a shipping label at a rate I picked?
+  - id: convertShipmentLabel
+    intent: Get a shipping label in another file format
+    question: Can I get my shipping label as a PDF or ZPL instead of a PNG?
+  - id: refundShipment
+    intent: Refund a shipment's unused label
+    question: How do I get my postage back for a shipment I won't send?
+  phrasing_ops: 6
   slug: easypost-shipments-api
 - baseURL: https://api.easypost.com/v2
   baseurl_source: declared
   description: The Trackers API from EasyPost — 2 operation(s) for trackers.
   name: EasyPost Trackers API
+  phrasing_intents:
+  - id: createTracker
+    intent: Start tracking a package
+    question: How do I track a package with its tracking number?
+  - id: listTrackers
+    intent: List my package trackers
+    question: Where can I see every package I'm tracking?
+  - id: getTracker
+    intent: Check one tracked package's status
+    question: Where is a specific package I'm already tracking?
+  phrasing_ops: 3
   slug: easypost-trackers-api
 artifact_total: 27
 asyncapis:
@@ -190,12 +251,17 @@ common:
   title: ''
   type: Blog
   url: https://www.easypost.com/feed/
+- group: other
+  href: https://artifacts.apis.io/easypost/compliance/easypost-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/easypost-compliance.yml
 created: '2026-05-08'
 description: EasyPost is a multi-carrier shipping API platform for the United States and international markets. It exposes a REST API spanning shipments, rating, labels, tracking, addresses, parcels, insurance, claims, pickups, scan forms, refunds, batches, end-shippers, reports, customs info, carrier accounts, and webhooks. EasyPost integrates 100+ carriers including USPS, UPS, FedEx, DHL, Canada Post, and Royal Mail.
 finops:
 - has_sources: true
   method: generated
-  name: Easypost Finops
+  name: EasyPost Finops
   primary_unit: ''
   service_category: Shipping API
   slug: easypost-finops
@@ -206,21 +272,21 @@ modified: '2026-05-30'
 name: EasyPost
 nav: Providers
 network: true
-overview: 'EasyPost publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Addresses API, Parcels API, and 8 more. Tagged areas include Shipping, Logistics, Multi-Carrier, Tracking, and Labels.
+overview: 'EasyPost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Webhooks API, Addresses API, Parcels API, and 8 more. Tagged areas include Shipping, Logistics, Multi-Carrier, Tracking, and Labels.
 
 
   The EasyPost catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EasyPost''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  EasyPost''s developer surface includes authentication, engineering blog, and 13 more developer resources.'
 plans:
-- name: Easypost Plans Pricing
+- name: EasyPost Plans Pricing
   plan_count: 5
   slug: easypost-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Easypost Rate Limits
+  name: EasyPost Rate Limits
   slug: easypost-rate-limits
 rules:
 - authorship: generated
@@ -238,8 +304,25 @@ rules:
 score:
   band: thin
   composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 16.6
+      score: 9.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -247,12 +330,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.2
+    contract_quality: 55.8
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   previous_composite: 32.4
   provenance:
     agentic_access: derived
@@ -266,9 +349,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -276,15 +359,15 @@ score:
 screenshot: https://apis.io/screenshots/easypost/easypost-2026-07-25T212719.png
 security:
 - kind: authentication
-  name: Easypost Authentication
+  name: EasyPost Authentication
   slug: easypost-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Easypost Domain Security
+  name: EasyPost Domain Security
   slug: easypost-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Easypost Trust Center
+  name: EasyPost Trust Center
   slug: easypost-trust-center
   summary_line: SOC 2
 slug: easypost

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 10
 common:
@@ -127,6 +131,31 @@ common:
   title: ''
   type: Packages
   url: packages/aig-aerospace-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/aig-aerospace/terms/aig-aerospace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aig-aerospace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aig-aerospace/privacy/aig-aerospace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aig-aerospace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aig-aerospace/eligibility/aig-aerospace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aig-aerospace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aig-aerospace/ai-preferences/aig-aerospace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aig-aerospace-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aig-aerospace/data-license/aig-aerospace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aig-aerospace-data-license.yml
 coverage:
   checked: '2026-09-14'
   detail: AIG Aerospace is a specialty-insurance line inside American International Group, not a software business — its whole public surface is the aviation pages on aig.com plus ten PDF application forms, quoting and binding happen through appointed brokers, and no AIG host served an OpenAPI, a /.well-known/ document or any developer portal when probed (AIG's own former portal host www.developers.aig.com refuses TCP connections on 443).
@@ -167,21 +196,32 @@ network: true
 overview: 'AIG Aerospace is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Aviation, Aerospace, Specialty Insurance, and Property and Casualty.
 
 
-  AIG Aerospace''s developer surface includes documentation, support, developer portal, engineering blog, and 16 more developer resources.'
+  AIG Aerospace''s developer surface includes documentation, support, developer portal, engineering blog, and 21 more developer resources.'
 plans:
-- name: Aig Aerospace Plans Pricing
+- name: AIG Aerospace Plans Pricing
   plan_count: 0
   slug: aig-aerospace-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Aig Aerospace Rate Limits
+  name: AIG Aerospace Rate Limits
   slug: aig-aerospace-rate-limits
 score:
   band: emerging
-  composite: 15.8
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    base: 17.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.81
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -189,21 +229,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 15.8
+    operational_transparency: 9.5
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,11 +253,11 @@ score:
 screenshot: https://apis.io/screenshots/aig-aerospace/aig-aerospace-2026-10-11T093258.png
 security:
 - kind: domain-security
-  name: Aig Aerospace Domain Security
+  name: AIG Aerospace Domain Security
   slug: aig-aerospace-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aig Aerospace Vulnerability Disclosure
+  name: AIG Aerospace Vulnerability Disclosure
   slug: aig-aerospace-vulnerability-disclosure
   summary_line: Hackerone
 slug: aig-aerospace

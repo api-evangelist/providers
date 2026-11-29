@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DonateStock provides a platform for donors to contribute publicly traded stock, cryptocurrency, and other assets to charitable organizations. The Help Center describes the service but no machine‑reada
@@ -106,6 +110,16 @@ common:
   title: ''
   type: Website
   url: https://donatestock.com/
+- group: other
+  href: https://artifacts.apis.io/donatestock/privacy/donatestock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/donatestock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/donatestock/compliance/donatestock-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/donatestock-compliance.yml
 coverage:
   checked: '2026-10-27'
   detail: The provider's Help Center contains only HTML documentation and no discoverable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -125,33 +139,44 @@ network: true
 overview: 'DonateStock is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Charity, Stocks, and Donations.
 
 
-  DonateStock''s developer surface includes support, engineering blog, documentation, and 11 more developer resources.'
-random_paper: 7
+  DonateStock''s developer surface includes support, engineering blog, documentation, and 13 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 13.0
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 17.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.53
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.8
-    discoverability: 58.0
-    operational_transparency: 5.3
+    developer_ergonomics: 23.1
+    discoverability: 58.9
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.0
+  previous_composite: 18.5
   provenance:
     mcp: derived
     skills: unknown
@@ -160,10 +185,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -171,15 +196,15 @@ score:
 screenshot: https://apis.io/screenshots/donatestock/donatestock-2026-11-03T130928.png
 security:
 - kind: domain-security
-  name: Donatestock Domain Security
+  name: DonateStock Domain Security
   slug: donatestock-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Donatestock Vulnerability Disclosure
+  name: DonateStock Vulnerability Disclosure
   slug: donatestock-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Donatestock Trust Center
+  name: DonateStock Trust Center
   slug: donatestock-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: donatestock

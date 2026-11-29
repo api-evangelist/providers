@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CXF provides Java APIs for building SOAP (JAX-WS) and REST (JAX-RS) web services with WSDL-first and code-first approaches, WS-* standards support, multiple data bindings (JAXB, Aegis, XMLBeans), plug
@@ -118,17 +122,27 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/apache-cxf/refs/heads/main/vocabulary/apache-cxf-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-cxf/terms/apache-cxf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-cxf-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-cxf/data-license/apache-cxf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-cxf-data-license.yml
 created: '2026-03-16'
 description: Apache CXF is an open-source Java services framework governed by the Apache Software Foundation that helps build and develop web services using JAX-WS (SOAP) and JAX-RS (REST) frontend APIs. It supports contract-first (WSDL) and code-first development, full WS-* standards (WS-Security, WS-ReliableMessaging, WS-Addressing, WS-Policy), multiple transports (HTTP, JMS), and integrates with Spring Framework, OSGi/ServiceMix, and major Java EE servers.
 examples:
 - key_count: 5
-  name: Apache Cxf Jaxrs Endpoint Example
+  name: Apache CXF Jaxrs Endpoint Example
   slug: apache-cxf-jaxrs-endpoint-example
 - key_count: 7
-  name: Apache Cxf Jaxws Endpoint Example
+  name: Apache CXF Jaxws Endpoint Example
   slug: apache-cxf-jaxws-endpoint-example
 - key_count: 8
-  name: Apache Cxf Ws Security Config Example
+  name: Apache CXF Ws Security Config Example
   slug: apache-cxf-ws-security-config-example
 features:
 - description: Full JAX-WS implementation for building contract-first and code-first SOAP web services with WSDL support.
@@ -150,7 +164,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Cxf Finops
+  name: Apache CXF Finops
   primary_unit: request
   service_category: API
   slug: apache-cxf-finops
@@ -180,13 +194,13 @@ json_schemas:
   property_count: 8
   slug: apache-cxf-ws-security-config
 json_structures:
-- name: Apache Cxf Jaxrs Endpoint Structure
+- name: Apache CXF Jaxrs Endpoint Structure
   property_count: 5
   slug: apache-cxf-jaxrs-endpoint-structure
-- name: Apache Cxf Jaxws Endpoint Structure
+- name: Apache CXF Jaxws Endpoint Structure
   property_count: 7
   slug: apache-cxf-jaxws-endpoint-structure
-- name: Apache Cxf Ws Security Config Structure
+- name: Apache CXF Ws Security Config Structure
   property_count: 8
   slug: apache-cxf-ws-security-config-structure
 jsonld:
@@ -205,15 +219,15 @@ overview: 'Apache CXF is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Apache CXF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apache CXF''s developer surface includes developer portal, documentation, getting-started guide, release notes, Stack Overflow tag, and 12 more developer resources.'
+  Apache CXF''s developer surface includes developer portal, documentation, getting-started guide, release notes, Stack Overflow tag, and 14 more developer resources.'
 plans:
-- name: Apache Cxf Plans Pricing
+- name: Apache CXF Plans Pricing
   plan_count: 3
   slug: apache-cxf-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Apache Cxf Rate Limits
+  name: Apache CXF Rate Limits
   slug: apache-cxf-rate-limits
 rules:
 - authorship: generated
@@ -229,9 +243,25 @@ rules:
   slug: apache-cxf-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 1.63
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 33.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.61
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
@@ -239,24 +269,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 29.2
+    contract_quality: 34.8
     developer_ergonomics: 54.8
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 33.6
+  previous_composite: 35.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -265,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-cxf/apache-cxf-2026-06-20T172051.png
 security:
 - kind: domain-security
-  name: Apache Cxf Domain Security
+  name: Apache CXF Domain Security
   slug: apache-cxf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Cxf Vulnerability Disclosure
+  name: Apache CXF Vulnerability Disclosure
   slug: apache-cxf-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-cxf

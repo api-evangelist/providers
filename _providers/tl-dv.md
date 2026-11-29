@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Tl Dv Agentic Access
+  name: tl;dv Agentic Access
   operation_count: 8
   slug: tl-dv-agentic-access
   summary_line: 8 operations · 1 acting
@@ -66,6 +70,7 @@ apis:
   slug: tl-dv-notes-api
 - baseURL: https://pasta.tldv.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Service health
   name: tl;dv System API
   slug: tl-dv-system-api
@@ -226,12 +231,42 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/tldv-public/tldv-mcp-server
+- group: commercial
+  href: https://artifacts.apis.io/tl-dv/terms/tl-dv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tl-dv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tl-dv/privacy/tl-dv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tl-dv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tl-dv/compliance/tl-dv-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tl-dv-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tl-dv/eligibility/tl-dv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tl-dv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tl-dv/ai-preferences/tl-dv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tl-dv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tl-dv/data-license/tl-dv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tl-dv-data-license.yml
 created: '2026-07-17'
 description: tl;dv is an AI meeting notetaker for Zoom, Google Meet and Microsoft Teams that automatically records, transcribes and summarizes meetings in 30+ languages and syncs the resulting insights into CRMs and productivity tools. Its public API (base URL https://pasta.tldv.io, version v1alpha1) gives developers programmatic access to meetings, speaker-attributed transcripts and AI-generated notes, plus meeting import from a URL and webhook delivery of MeetingReady and TranscriptReady events. Authentication is via an x-api-key header issued from account settings, and API access requires a Business or Enterprise plan. tl;dv also ships an official Model Context Protocol server — an open-source stdio build at github.com/tldv-public/tldv-mcp-server exposing four read tools, plus a live OAuth-protected hosted endpoint at https://mcp.tldv.io/mcp — making meetings, transcripts and highlights callable directly by AI agents.
 finops:
 - has_sources: true
   method: derived
-  name: Tl Dv Finops
+  name: tl;dv Finops
   primary_unit: seat/month, billed annually
   service_category: ''
   slug: tl-dv-finops
@@ -246,24 +281,24 @@ modified: '2026-08-14'
 name: tl;dv
 nav: Providers
 network: true
-overview: 'tl;dv publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Meetings API, Notes API, System API, and 1 more. Tagged areas include Company, Artificial Intelligence, Meetings, Transcription, and Note Taking.
+overview: 'tl;dv publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Meetings API, Notes API, System API, and 1 more. Tagged areas include Company, Artificial Intelligence, Meetings, Transcription, and Note Taking.
 
 
   The tl;dv catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  tl;dv''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 23 more developer resources.'
+  tl;dv''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Tl Dv Plans Pricing
+- name: tl;dv Plans Pricing
   plan_count: 4
   slug: tl-dv-plans-pricing
-- name: Tl Dv Price Estimates
+- name: tl;dv Price Estimates
   plan_count: 0
   slug: tl-dv-price-estimates
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Tl Dv Rate Limits
+  name: tl;dv Rate Limits
   slug: tl-dv-rate-limits
 rules:
 - authorship: generated
@@ -279,15 +314,32 @@ rules:
     warn: 1
   slug: tl-dv-rules
 scopes:
-- name: Tl Dv Scopes
+- name: tl;dv Scopes
   scope_count: 1
   slug: tl-dv-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 51.9
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.96
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -300,8 +352,8 @@ score:
     contract_quality: 21.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 51.9
+    operational_transparency: 21.4
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,8 +370,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -327,15 +379,15 @@ score:
 screenshot: https://apis.io/screenshots/tl-dv/tl-dv-2026-08-17T082359.png
 security:
 - kind: authentication
-  name: Tl Dv Authentication
+  name: tl;dv Authentication
   slug: tl-dv-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Tl Dv Domain Security
+  name: tl;dv Domain Security
   slug: tl-dv-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Tl Dv Trust Center
+  name: tl;dv Trust Center
   slug: tl-dv-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 skill_count: 2

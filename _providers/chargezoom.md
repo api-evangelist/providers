@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.chargezoom.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/chargezoom/terms/chargezoom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chargezoom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chargezoom/privacy/chargezoom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chargezoom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chargezoom/eligibility/chargezoom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chargezoom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chargezoom/ai-preferences/chargezoom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chargezoom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chargezoom/data-license/chargezoom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chargezoom-data-license.yml
 coverage:
   checked: '2026-10-08'
   detail: Chargezoom's documentation pages return HTML and no OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found.
@@ -123,31 +152,42 @@ network: true
 overview: 'Chargezoom is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, Automation, and Artificial Intelligence.
 
 
-  Chargezoom''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 9 more developer resources.'
+  Chargezoom''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Chargezoom Plans Pricing
   plan_count: 3
   slug: chargezoom-plans-pricing
-random_paper: 15
+random_paper: 5
 score:
   band: emerging
-  composite: 17.2
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 19.5
+      score: 11.7
+      weight: 0.15
+    base: 25.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.47
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 38.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 24.7
+  previous_composite: 24.5
   provenance:
     mcp: unknown
   regulatory:
@@ -155,10 +195,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

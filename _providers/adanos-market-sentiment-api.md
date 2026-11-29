@@ -11,27 +11,32 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -39,49 +44,108 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: Adanos Market Sentiment API Agentic Access
+  operation_count: 69
+  slug: adanos-market-sentiment-api-agentic-access
+  summary_line: 69 operations · 2 acting
 api_count: 7
 apis:
-- baseURL: https://api.adanos.org
+- baseURL: https://api.adanos.com
   baseurl_source: declared
-  description: Direct finance-tuned sentiment analysis for client-provided trading, market and investment text.
-  name: Adanos Market Sentiment API Finance Sentiment API
-  slug: adanos-market-sentiment-api-finance-sentiment-api
-- baseURL: https://api.adanos.org
-  baseurl_source: declared
+  conformant_ops: 6
   description: Operational health and freshness checks. Useful for monitoring, not required for normal client integrations.
   name: Adanos Market Sentiment API Health Check API
   slug: adanos-market-sentiment-api-health-check-api
-- baseURL: https://api.adanos.org
-  baseurl_source: declared
-  description: Editorial/news sentiment with source breadth. Use `source` on supported endpoints to isolate a publisher or canonical source id.
-  name: Adanos Market Sentiment API News Stocks API
-  slug: adanos-market-sentiment-api-news-stocks-api
-- baseURL: https://api.adanos.org
+- baseURL: https://api.adanos.com
   baseurl_source: declared
   description: Prediction-market based stock sentiment and attention from Polymarket prices, trades, liquidity and orderbook signals. Metrics are market-centric rather than mention-based.
   name: Adanos Market Sentiment API Polymarket Stocks API
   slug: adanos-market-sentiment-api-polymarket-stocks-api
-- baseURL: https://api.adanos.org
-  baseurl_source: declared
-  description: Crypto sentiment on Reddit with the same discovery/search/compare pattern as the stock APIs.
-  name: Adanos Market Sentiment API Reddit Crypto API
-  slug: adanos-market-sentiment-api-reddit-crypto-api
-- baseURL: https://api.adanos.org
+- baseURL: https://api.adanos.com
   baseurl_source: declared
   description: Retail stock discussion data from Reddit. Start with `/trending`, then drill into `/stock/{ticker}` or build watchlists with `/compare`.
   name: Adanos Market Sentiment API Reddit Stocks API
   slug: adanos-market-sentiment-api-reddit-stocks-api
-- baseURL: https://api.adanos.org
+- baseURL: https://api.adanos.com
   baseurl_source: declared
   description: Fast-moving stock attention from X/Twitter cashtags and tweet engagement, useful for momentum discovery and validation.
   name: Adanos Market Sentiment API X/Twitter Stocks API
   slug: adanos-market-sentiment-api-x-twitter-stocks-api
-artifact_total: 16
+- baseURL: https://api.adanos.com
+  baseurl_source: declared
+  description: Scores the sentiment of financial text you send, such as a headline or a sentence about a company. Uses Adanos News Sentiment 5.5. Professional plan.
+  name: Adanos Market Sentiment API Finance Sentiment API
+  slug: adanos-market-sentiment-api-finance-sentiment-api
+- baseURL: https://api.adanos.com
+  baseurl_source: declared
+  description: Editorial/news sentiment with source breadth. Use `source` on supported endpoints to isolate a publisher or canonical source id.
+  name: Adanos Market Sentiment API News Stocks API
+  slug: adanos-market-sentiment-api-news-stocks-api
+- baseURL: https://api.adanos.com
+  baseurl_source: declared
+  description: Token discussion from posts and comments in crypto subreddits. It mirrors Reddit Stocks, with `/token/{symbol}` in place of `/stock/{ticker}` and without the sector, country and AI explanation endpoin
+  name: Adanos Market Sentiment API Reddit Crypto API
+  slug: adanos-market-sentiment-api-reddit-crypto-api
+artifact_total: 55
 common:
+- group: agent
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/agentic-access/adanos-market-sentiment-api-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/adanos-market-sentiment-api-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/finops/adanos-market-sentiment-api-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/adanos-market-sentiment-api-finops.yml
+- group: design
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/rules/adanos-market-sentiment-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adanos-market-sentiment-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/json-ld/adanos-market-sentiment-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/adanos-market-sentiment-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/vocabulary/adanos-market-sentiment-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/adanos-market-sentiment-api-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/scopes/adanos-market-sentiment-api-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/adanos-market-sentiment-api-scopes.yml
+- group: agent
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/llms/adanos-market-sentiment-api-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/adanos-market-sentiment-api-llms.txt
+- group: other
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/hosts/adanos-market-sentiment-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/adanos-market-sentiment-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/integrations/adanos-market-sentiment-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/adanos-market-sentiment-api-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/vendors/adanos-market-sentiment-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/adanos-market-sentiment-api-vendors.yml
 - group: other
   href: https://artifacts.apis.io/adanos-market-sentiment-api/capabilities/adanos-market-sentiment-api-capability-edges.yml
   title: ''
@@ -90,7 +154,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://adanos.org
+  url: https://adanos.com
 - group: auth
   href: https://artifacts.apis.io/adanos-market-sentiment-api/security/adanos-market-sentiment-api-vulnerability-disclosure.yml
   title: ''
@@ -154,7 +218,7 @@ common:
 - group: operate
   title: ''
   type: StatusPage
-  url: https://status.adanos.org/
+  url: https://status.adanos.com/
 - group: operate
   href: https://artifacts.apis.io/adanos-market-sentiment-api/lifecycle/adanos-market-sentiment-api-lifecycle.yml
   title: ''
@@ -207,64 +271,208 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://adanos.org/pricing
+  url: https://adanos.com/pricing
 - group: start
   title: ''
   type: SignUp
-  url: https://adanos.org/register
+  url: https://adanos.com/register
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://adanos.org/terms
+  url: https://adanos.com/terms
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://adanos.org/privacy
+  url: https://adanos.com/privacy
 - group: operate
   title: ''
   type: Support
-  url: https://adanos.org/contact
+  url: https://adanos.com/contact
 - group: company
   title: ''
   type: Blog
-  url: https://adanos.org/insights/
+  url: https://adanos.com/insights/
 - group: docs
   title: ''
   type: APIReference
-  url: https://api.adanos.org/docs
+  url: https://api.adanos.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/terms/adanos-market-sentiment-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adanos-market-sentiment-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/privacy/adanos-market-sentiment-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adanos-market-sentiment-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/eligibility/adanos-market-sentiment-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adanos-market-sentiment-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/ai-preferences/adanos-market-sentiment-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adanos-market-sentiment-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adanos-market-sentiment-api/data-license/adanos-market-sentiment-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adanos-market-sentiment-api-data-license.yml
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://adanos.com/mcp
 created: '2026-07-17'
 description: Key-authenticated REST/JSON API for financial market sentiment analytics across Reddit, X.com, news, and Polymarket, plus stock news and crypto sentiment. Provides Buzz Score, Trend Detection, and directional Sentiment signals for traders, fintech, quant/research teams, and AI agents.
 finops:
 - has_sources: true
   method: derived
-  name: Adanos Market Sentiment Api Finops
+  name: Adanos Market Sentiment API Finops
   primary_unit: subscription
   service_category: ''
   slug: adanos-market-sentiment-api-finops
   template: false
+json_schemas:
+- name: CryptoCompareResponse
+  property_count: 2
+  slug: adanos-market-sentiment-api-crypto-compare-response
+- name: CryptoHealthResponse
+  property_count: 7
+  slug: adanos-market-sentiment-api-crypto-health-response
+- name: CryptoMarketSentimentResponse
+  property_count: 15
+  slug: adanos-market-sentiment-api-crypto-market-sentiment-response
+- name: CryptoRawMentionsResponse
+  property_count: 4
+  slug: adanos-market-sentiment-api-crypto-raw-mentions-response
+- name: CryptoSearchResponse
+  property_count: 4
+  slug: adanos-market-sentiment-api-crypto-search-response
+- name: CryptoTokenSentiment
+  property_count: 19
+  slug: adanos-market-sentiment-api-crypto-token-sentiment
+- name: CryptoTrendingToken
+  property_count: 12
+  slug: adanos-market-sentiment-api-crypto-trending-token
+- name: HealthResponse
+  property_count: 7
+  slug: adanos-market-sentiment-api-health-response
+- name: NewsMarketSentimentResponse
+  property_count: 14
+  slug: adanos-market-sentiment-api-news-market-sentiment-response
+- name: NewsStockSentiment
+  property_count: 17
+  slug: adanos-market-sentiment-api-news-stock-sentiment
+- name: NewsTrendingCountry
+  property_count: 11
+  slug: adanos-market-sentiment-api-news-trending-country
+- name: NewsTrendingSector
+  property_count: 11
+  slug: adanos-market-sentiment-api-news-trending-sector
+- name: NewsTrendingStock
+  property_count: 10
+  slug: adanos-market-sentiment-api-news-trending-stock
+- name: PolymarketHealthResponse
+  property_count: 7
+  slug: adanos-market-sentiment-api-polymarket-health-response
+- name: PolymarketMarketSentimentResponse
+  property_count: 16
+  slug: adanos-market-sentiment-api-polymarket-market-sentiment-response
+- name: PolymarketStatsResponse
+  property_count: 9
+  slug: adanos-market-sentiment-api-polymarket-stats-response
+- name: PolymarketStockDetailResponse
+  property_count: 20
+  slug: adanos-market-sentiment-api-polymarket-stock-detail-response
+- name: PolymarketTrendingCountry
+  property_count: 14
+  slug: adanos-market-sentiment-api-polymarket-trending-country
+- name: PolymarketTrendingSector
+  property_count: 14
+  slug: adanos-market-sentiment-api-polymarket-trending-sector
+- name: PolymarketTrendingStock
+  property_count: 13
+  slug: adanos-market-sentiment-api-polymarket-trending-stock
+- name: RedditMarketSentimentResponse
+  property_count: 15
+  slug: adanos-market-sentiment-api-reddit-market-sentiment-response
+- name: RootHealthResponse
+  property_count: 5
+  slug: adanos-market-sentiment-api-root-health-response
+- name: SentimentAnalyzeRequest
+  property_count: 1
+  slug: adanos-market-sentiment-api-sentiment-analyze-request
+- name: SentimentAnalyzeResponse
+  property_count: 4
+  slug: adanos-market-sentiment-api-sentiment-analyze-response
+- name: StockExplanationResponse
+  property_count: 6
+  slug: adanos-market-sentiment-api-stock-explanation-response
+- name: StockSentiment
+  property_count: 19
+  slug: adanos-market-sentiment-api-stock-sentiment
+- name: TrendingCountry
+  property_count: 12
+  slug: adanos-market-sentiment-api-trending-country
+- name: TrendingSector
+  property_count: 12
+  slug: adanos-market-sentiment-api-trending-sector
+- name: TrendingStock
+  property_count: 12
+  slug: adanos-market-sentiment-api-trending-stock
+- name: XHealthResponse
+  property_count: 7
+  slug: adanos-market-sentiment-api-xhealth-response
+- name: XMarketSentimentResponse
+  property_count: 15
+  slug: adanos-market-sentiment-api-xmarket-sentiment-response
+- name: XStockDetailResponse
+  property_count: 18
+  slug: adanos-market-sentiment-api-xstock-detail-response
+- name: XTrendingCountry
+  property_count: 12
+  slug: adanos-market-sentiment-api-xtrending-country
+- name: XTrendingSector
+  property_count: 12
+  slug: adanos-market-sentiment-api-xtrending-sector
+- name: XTrendingStock
+  property_count: 11
+  slug: adanos-market-sentiment-api-xtrending-stock
+jsonld:
+- class_count: 113
+  name: Adanos Market Sentiment Api Context
+  property_count: 175
+  slug: adanos-market-sentiment-api-context
 layout: provider
-modified: '2026-09-03'
+mcp_servers:
+- description: Remote MCP server (announced 2026-11-17, https://adanos.com/insights/blog/adanos-mcp-server/); works with Claude, ChatGPT and Cursor; sign in with an Adanos account, Free plan included. Confirmed by A
+  name: Adanos MCP Server
+  slug: adanos-mcp-server
+modified: '2026-11-25'
 name: Adanos Market Sentiment API
 nav: Providers
 network: true
-overview: 'Adanos Market Sentiment API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Finance Sentiment API, Health Check API, News Stocks API, and 4 more. Tagged areas include Markets, Sentiment, Stocks, Cryptocurrency, and Finance.
+overview: 'Adanos Market Sentiment API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health Check API, Polymarket Stocks API, Reddit Stocks API, and 4 more. Tagged areas include Markets, Sentiment, Stocks, Cryptocurrency, and Finance.
 
 
-  The Adanos Market Sentiment API catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Adanos Market Sentiment API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Adanos Market Sentiment API''s developer surface includes authentication, CLI, changelog, pricing, signup flow, support, engineering blog, and 25 more developer resources.'
+  Adanos Market Sentiment API''s developer surface includes authentication, CLI, changelog, pricing, signup flow, support, engineering blog, and 41 more developer resources.'
 plans:
-- name: Adanos Market Sentiment Api Plans Pricing
+- name: Adanos Market Sentiment API Plans Pricing
   plan_count: 6
   slug: adanos-market-sentiment-api-plans-pricing
-- name: Adanos Market Sentiment Api Price Estimates
+- name: Adanos Market Sentiment API Price Estimates
   plan_count: 0
   slug: adanos-market-sentiment-api-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 6
-  name: Adanos Market Sentiment Api Rate Limits
+  name: Adanos Market Sentiment API Rate Limits
   slug: adanos-market-sentiment-api-rate-limits
 rules:
 - authorship: generated
@@ -279,63 +487,86 @@ rules:
     info: 1
     warn: 13
   slug: adanos-market-sentiment-api-rules
+scopes:
+- name: Adanos Market Sentiment API Scopes
+  scope_count: 2
+  slug: adanos-market-sentiment-api-scopes
+  summary_line: 2 scopes
 score:
-  band: strong
-  composite: 63.9
+  band: exemplar
+  composite: 69.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.07
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 69.5
+    artifact_dirs: 45
+    catalog_earned: 90.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 45.5
+    catalog_gap: 24.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 5.6
   facets:
-    access_clarity: 84.2
-    contract_governance: 18.2
-    contract_quality: 58.6
+    access_clarity: 83.0
+    contract_governance: 22.0
+    contract_quality: 74.9
     developer_ergonomics: 57.1
-    discoverability: 75.0
-    operational_transparency: 76.3
+    discoverability: 76.7
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  previous_composite: 63.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 85.7
       derived: 0
-      marker_coverage: 57.1
+      marker_coverage: 0.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: first-party
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 43.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/adanos-market-sentiment-api/adanos-market-sentiment-api-2026-07-25T181547.png
 security:
 - kind: authentication
-  name: Adanos Market Sentiment Api Authentication
+  name: Adanos Market Sentiment API Authentication
   slug: adanos-market-sentiment-api-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Adanos Market Sentiment Api Domain Security
+  name: Adanos Market Sentiment API Domain Security
   slug: adanos-market-sentiment-api-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Adanos Market Sentiment Api Vulnerability Disclosure
+  name: Adanos Market Sentiment API Vulnerability Disclosure
   slug: adanos-market-sentiment-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -359,7 +590,7 @@ tags:
 - AI Agents
 - REST API
 - OpenAPI
-- Llms.txt
+- llms.txt
 - Agent Skills
-website: https://adanos.org
+website: https://adanos.com
 ---

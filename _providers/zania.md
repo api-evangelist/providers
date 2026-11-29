@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -156,6 +160,26 @@ common:
   title: ''
   type: Contact
   url: https://zania.ai/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/zania/terms/zania-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zania-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zania/privacy/zania-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zania-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zania/eligibility/zania-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zania-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zania/data-license/zania-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zania-data-license.yml
 coverage:
   checked: '2026-10-23'
   detail: The homepage is a Framer‑generated site with no machine‑readable API spec linked.
@@ -175,37 +199,48 @@ network: true
 overview: 'Zania is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Compliance, Risk Management, and GRC.
 
 
-  Zania''s developer surface includes pricing, engineering blog, and 25 more developer resources.'
+  Zania''s developer surface includes pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: Zania Plans Pricing
   plan_count: 0
   slug: zania-plans-pricing
-random_paper: 3
+random_paper: 11
 score:
   band: emerging
-  composite: 14.7
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 20.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.98
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 49.1
-    operational_transparency: 13.2
+    developer_ergonomics: 2.4
+    discoverability: 50.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.6
+  previous_composite: 22.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -220,10 +255,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

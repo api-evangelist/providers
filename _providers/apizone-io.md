@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Apizone Io Agentic Access
+  name: apizone-io Agentic Access
   operation_count: 3
   slug: apizone-io-agentic-access
   summary_line: 3 operations
@@ -52,11 +56,13 @@ api_count: 1
 apis:
 - baseURL: https://apizone.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from apizone-io — 2 operation(s) for status.
   name: apizone-io Status API
   slug: apizone-io-status-api
 - baseURL: https://apizone.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Uptime API from apizone-io — 1 operation(s) for uptime.
   name: apizone-io Uptime API
   slug: apizone-io-uptime-api
@@ -173,6 +179,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://apizone.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/apizone-io/terms/apizone-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apizone-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apizone-io/privacy/apizone-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apizone-io-privacy-policy.yml
 created: '2026-10-30'
 description: APIzone provides independent, real-time status monitoring for hundreds of popular public APIs. It continuously probes API endpoints, records uptime, latency, and incidents, and presents the data on a public status board. Users can view live status, browse historical outage history, and subscribe to email alerts for selected APIs. The service also offers embeddable badges and widgets for developers to display API health on their own sites. Paid plans add customizable alert notifications via email, Slack, Discord, or Microsoft Teams, with billing handled through Stripe. APIzone operates without storing personal data for status checks and respects privacy, as detailed in its privacy policy.
 image: https://apizone.io/opengraph-image?a4acc150de076a45
@@ -197,14 +213,14 @@ modified: '2026-10-30'
 name: apizone-io
 nav: Providers
 network: true
-overview: 'apizone-io publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Status API and Uptime API. Tagged areas include API Monitoring, Status, Uptime, Developer Tools, and MCP.
+overview: 'apizone-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Status API and Uptime API. Tagged areas include API Monitoring, Status, Uptime, Developer Tools, and MCP.
 
 
   The apizone-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  apizone-io''s developer surface includes documentation, API reference, getting-started guide, pricing, and 20 more developer resources.'
-random_paper: 11
+  apizone-io''s developer surface includes documentation, API reference, getting-started guide, pricing, and 22 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -219,24 +235,41 @@ rules:
     warn: 1
   slug: apizone-io-rules
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 41.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.7
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 59.8
+    artifact_dirs: 30
+    catalog_earned: 56.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
+    catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 60.5
-    developer_ergonomics: 20.7
-    discoverability: 65.8
-    operational_transparency: 2.6
-  previous_composite: 39.0
+    contract_quality: 65.3
+    developer_ergonomics: 35.0
+    discoverability: 76.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,22 +285,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/apizone-io/apizone-io-2026-11-03T121024.png
 security:
 - kind: authentication
-  name: Apizone Io Authentication
+  name: apizone-io Authentication
   slug: apizone-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Apizone Io Domain Security
+  name: apizone-io Domain Security
   slug: apizone-io-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

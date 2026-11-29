@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 1
-  name: Lithic Com Agentic Access
+  name: Lithic Agentic Access
   operation_count: 215
   slug: lithic-com-agentic-access
   summary_line: 215 operations · 108 acting · 1 human-in-the-loop
@@ -178,6 +182,7 @@ apis:
   slug: lithic-com-statements-api
 - baseURL: https://api.lithic.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: API status check.
   name: Lithic Status API
   slug: lithic-com-status-api
@@ -401,160 +406,180 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.lithic.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lithic-com/terms/lithic-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lithic-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lithic-com/privacy/lithic-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lithic-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lithic-com/compliance/lithic-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lithic-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lithic-com/eligibility/lithic-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lithic-com-eligibility.yml
 created: '2026-07-02'
 description: Lithic is a card issuing and issuer-processor API platform for building virtual and physical card programs - authorization, clearing, KYC/KYB account holder onboarding, programmable authorization rules, real-time Auth Stream Access (ASA) decisioning, disputes, digital wallet tokenization, 3DS authentication, ACH payments, ledgered financial accounts, and settlement reporting. Lithic publishes a full OpenAPI 3.1 specification (github.com/lithic-com/lithic-openapi) backing official Node, Python, Go, Java, and Kotlin SDKs, with a sandbox at sandbox.lithic.com that mirrors production functionality.
 examples:
 - key_count: 6
-  name: Lithic Com Createeventsubscription Example
+  name: Lithic Createeventsubscription Example
   slug: lithic-com-createeventsubscription-example
 - key_count: 6
-  name: Lithic Com Createexternalbankaccount Example
+  name: Lithic Createexternalbankaccount Example
   slug: lithic-com-createexternalbankaccount-example
 - key_count: 6
-  name: Lithic Com Deleteaccountholderentity Example
+  name: Lithic Deleteaccountholderentity Example
   slug: lithic-com-deleteaccountholderentity-example
 - key_count: 6
-  name: Lithic Com Get V2Auth Rulesresults Example
+  name: Lithic Get V2Auth Rulesresults Example
   slug: lithic-com-get-v2auth-rulesresults-example
 - key_count: 6
-  name: Lithic Com Getaccountholder Example
+  name: Lithic Getaccountholder Example
   slug: lithic-com-getaccountholder-example
 - key_count: 6
-  name: Lithic Com Getaccountholders Example
+  name: Lithic Getaccountholders Example
   slug: lithic-com-getaccountholders-example
 - key_count: 6
-  name: Lithic Com Getaccounts Example
+  name: Lithic Getaccounts Example
   slug: lithic-com-getaccounts-example
 - key_count: 6
-  name: Lithic Com Getembedcard Example
+  name: Lithic Getembedcard Example
   slug: lithic-com-getembedcard-example
 - key_count: 6
-  name: Lithic Com Getenhancedtransactiondata Example
+  name: Lithic Getenhancedtransactiondata Example
   slug: lithic-com-getenhancedtransactiondata-example
 - key_count: 6
-  name: Lithic Com Getevents Example
+  name: Lithic Getevents Example
   slug: lithic-com-getevents-example
 - key_count: 6
-  name: Lithic Com Geteventsubscription Example
+  name: Lithic Geteventsubscription Example
   slug: lithic-com-geteventsubscription-example
 - key_count: 6
-  name: Lithic Com Geteventsubscriptions Example
+  name: Lithic Geteventsubscriptions Example
   slug: lithic-com-geteventsubscriptions-example
 - key_count: 6
-  name: Lithic Com Geteventsubscriptionsecret Example
+  name: Lithic Geteventsubscriptionsecret Example
   slug: lithic-com-geteventsubscriptionsecret-example
 - key_count: 6
-  name: Lithic Com Getnetworkprogram Example
+  name: Lithic Getnetworkprogram Example
   slug: lithic-com-getnetworkprogram-example
 - key_count: 6
-  name: Lithic Com Getsettlementdetails Example
+  name: Lithic Getsettlementdetails Example
   slug: lithic-com-getsettlementdetails-example
 - key_count: 6
-  name: Lithic Com Gettokenization Example
+  name: Lithic Gettokenization Example
   slug: lithic-com-gettokenization-example
 - key_count: 6
-  name: Lithic Com Gettokenizations Example
+  name: Lithic Gettokenizations Example
   slug: lithic-com-gettokenizations-example
 - key_count: 6
-  name: Lithic Com Listenhancedtransactiondata Example
+  name: Lithic Listenhancedtransactiondata Example
   slug: lithic-com-listenhancedtransactiondata-example
 - key_count: 6
-  name: Lithic Com Patchaccountbytoken Example
+  name: Lithic Patchaccountbytoken Example
   slug: lithic-com-patchaccountbytoken-example
 - key_count: 6
-  name: Lithic Com Patchaccountholder Example
+  name: Lithic Patchaccountholder Example
   slug: lithic-com-patchaccountholder-example
 - key_count: 6
-  name: Lithic Com Patchcardbulkorder Example
+  name: Lithic Patchcardbulkorder Example
   slug: lithic-com-patchcardbulkorder-example
 - key_count: 6
-  name: Lithic Com Patchcardbytoken Example
+  name: Lithic Patchcardbytoken Example
   slug: lithic-com-patchcardbytoken-example
 - key_count: 6
-  name: Lithic Com Post V1Three Ds Decisioningsimulateenter Otp Example
+  name: Lithic Post V1Three Ds Decisioningsimulateenter Otp Example
   slug: lithic-com-post-v1three-ds-decisioningsimulateenter-otp-example
 - key_count: 6
-  name: Lithic Com Postaccountholderdocuments Example
+  name: Lithic Postaccountholderdocuments Example
   slug: lithic-com-postaccountholderdocuments-example
 - key_count: 6
-  name: Lithic Com Postaccountholderentities Example
+  name: Lithic Postaccountholderentities Example
   slug: lithic-com-postaccountholderentities-example
 - key_count: 6
-  name: Lithic Com Postaccountholders Example
+  name: Lithic Postaccountholders Example
   slug: lithic-com-postaccountholders-example
 - key_count: 6
-  name: Lithic Com Postcardbulkorder Example
+  name: Lithic Postcardbulkorder Example
   slug: lithic-com-postcardbulkorder-example
 - key_count: 6
-  name: Lithic Com Postcardprovision Example
+  name: Lithic Postcardprovision Example
   slug: lithic-com-postcardprovision-example
 - key_count: 6
-  name: Lithic Com Postcardreissue Example
+  name: Lithic Postcardreissue Example
   slug: lithic-com-postcardreissue-example
 - key_count: 6
-  name: Lithic Com Postcardrenew Example
+  name: Lithic Postcardrenew Example
   slug: lithic-com-postcardrenew-example
 - key_count: 6
-  name: Lithic Com Postcards Example
+  name: Lithic Postcards Example
   slug: lithic-com-postcards-example
 - key_count: 6
-  name: Lithic Com Postcardwebprovision Example
+  name: Lithic Postcardwebprovision Example
   slug: lithic-com-postcardwebprovision-example
 - key_count: 6
-  name: Lithic Com Postconvertphysical Example
+  name: Lithic Postconvertphysical Example
   slug: lithic-com-postconvertphysical-example
 - key_count: 6
-  name: Lithic Com Postdisputes Example
+  name: Lithic Postdisputes Example
   slug: lithic-com-postdisputes-example
 - key_count: 6
-  name: Lithic Com Postsimulateauthentication Example
+  name: Lithic Postsimulateauthentication Example
   slug: lithic-com-postsimulateauthentication-example
 - key_count: 6
-  name: Lithic Com Postsimulateauthorizationadvice Example
+  name: Lithic Postsimulateauthorizationadvice Example
   slug: lithic-com-postsimulateauthorizationadvice-example
 - key_count: 6
-  name: Lithic Com Postsimulateauthorize Example
+  name: Lithic Postsimulateauthorize Example
   slug: lithic-com-postsimulateauthorize-example
 - key_count: 6
-  name: Lithic Com Postsimulateclearing Example
+  name: Lithic Postsimulateclearing Example
   slug: lithic-com-postsimulateclearing-example
 - key_count: 6
-  name: Lithic Com Postsimulatecreditauthorizationadvice Example
+  name: Lithic Postsimulatecreditauthorizationadvice Example
   slug: lithic-com-postsimulatecreditauthorizationadvice-example
 - key_count: 6
-  name: Lithic Com Postsimulatereturn Example
+  name: Lithic Postsimulatereturn Example
   slug: lithic-com-postsimulatereturn-example
 - key_count: 6
-  name: Lithic Com Postsimulatereturnreversal Example
+  name: Lithic Postsimulatereturnreversal Example
   slug: lithic-com-postsimulatereturnreversal-example
 - key_count: 6
-  name: Lithic Com Postsimulatetokenizations Example
+  name: Lithic Postsimulatetokenizations Example
   slug: lithic-com-postsimulatetokenizations-example
 - key_count: 6
-  name: Lithic Com Postsimulatevoid Example
+  name: Lithic Postsimulatevoid Example
   slug: lithic-com-postsimulatevoid-example
 - key_count: 6
-  name: Lithic Com Resendactivationcodefortokenization Example
+  name: Lithic Resendactivationcodefortokenization Example
   slug: lithic-com-resendactivationcodefortokenization-example
 - key_count: 6
-  name: Lithic Com Searchcardbypan Example
+  name: Lithic Searchcardbypan Example
   slug: lithic-com-searchcardbypan-example
 - key_count: 6
-  name: Lithic Com Simulateaccountholderenrollmentdocumentreview Example
+  name: Lithic Simulateaccountholderenrollmentdocumentreview Example
   slug: lithic-com-simulateaccountholderenrollmentdocumentreview-example
 - key_count: 6
-  name: Lithic Com Simulateaccountholderenrollmentreview Example
+  name: Lithic Simulateaccountholderenrollmentreview Example
   slug: lithic-com-simulateaccountholderenrollmentreview-example
 - key_count: 6
-  name: Lithic Com Updatedigitalcardartfortokenization Example
+  name: Lithic Updatedigitalcardartfortokenization Example
   slug: lithic-com-updatedigitalcardartfortokenization-example
 - key_count: 6
-  name: Lithic Com Updateeventsubscription Example
+  name: Lithic Updateeventsubscription Example
   slug: lithic-com-updateeventsubscription-example
 finops:
 - has_sources: true
   method: generated
-  name: Lithic Com Finops
+  name: Lithic Finops
   primary_unit: ''
   service_category: Fintech and Payments
   slug: lithic-com-finops
@@ -1750,7 +1775,7 @@ json_schemas:
   property_count: 6
   slug: lithic-com-workflow-event-data
 json_structures:
-- name: Lithic Com Structure
+- name: Lithic Structure
   property_count: 0
   slug: lithic-com-structure
 layout: provider
@@ -1765,21 +1790,21 @@ modified: '2026-08-08'
 name: Lithic
 nav: Providers
 network: true
-overview: 'Lithic publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Holder API, Auth Rules API, and 28 more. Tagged areas include Fintech, Card Issuing, Payments, Issuer Processor, and KYC.
+overview: 'Lithic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Account API, Account Holder API, Auth Rules API, and 28 more. Tagged areas include Fintech, Card Issuing, Payments, Issuer Processor, and KYC.
 
 
   The Lithic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lithic''s developer surface includes changelog, getting-started guide, authentication, documentation, engineering blog, and 16 more developer resources.'
+  Lithic''s developer surface includes changelog, getting-started guide, authentication, documentation, engineering blog, and 20 more developer resources.'
 plans:
-- name: Lithic Com Plans Pricing
+- name: Lithic Plans Pricing
   plan_count: 4
   slug: lithic-com-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 13
-  name: Lithic Com Rate Limits
+  name: Lithic Rate Limits
   slug: lithic-com-rate-limits
 rules:
 - authorship: generated
@@ -1795,23 +1820,40 @@ rules:
   slug: lithic-com-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.27
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 9.8
-    contract_quality: 50.8
+    contract_quality: 55.3
     developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 44.0
+    operational_transparency: 50.0
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1826,8 +1868,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1835,19 +1877,19 @@ score:
 screenshot: https://apis.io/screenshots/lithic-com/lithic-com-2026-07-25T225335.png
 security:
 - kind: authentication
-  name: Lithic Com Authentication
+  name: Lithic Authentication
   slug: lithic-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lithic Com Domain Security
+  name: Lithic Domain Security
   slug: lithic-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lithic Com Vulnerability Disclosure
+  name: Lithic Vulnerability Disclosure
   slug: lithic-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Lithic Com Trust Center
+  name: Lithic Trust Center
   slug: lithic-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 slug: lithic-com

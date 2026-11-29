@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -67,10 +71,21 @@ name: Bank of New York
 nav: Providers
 network: true
 overview: Bank of New York is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Finance, Historical, and Institutional Banking.
-random_paper: 7
+random_paper: 9
 score:
   band: minimal
-  composite: 1.6
+  composite: 0.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 3.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 0.87
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -86,15 +101,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 1.6
+  previous_composite: 0.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -103,7 +119,7 @@ score:
 screenshot: https://apis.io/screenshots/bank-of-new-york/bank-of-new-york-2026-06-20T172954.png
 security:
 - kind: domain-security
-  name: Bank Of New York Domain Security
+  name: Bank of New York Domain Security
   slug: bank-of-new-york-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bank-of-new-york

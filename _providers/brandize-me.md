@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API reference for Brandize services
@@ -110,6 +114,31 @@ common:
   title: ''
   type: Website
   url: https://brandize.me/
+- group: commercial
+  href: https://artifacts.apis.io/brandize-me/terms/brandize-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brandize-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brandize-me/privacy/brandize-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brandize-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brandize-me/eligibility/brandize-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brandize-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brandize-me/ai-preferences/brandize-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brandize-me-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brandize-me/data-license/brandize-me-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brandize-me-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found despite documented API reference.
@@ -129,29 +158,48 @@ network: true
 overview: 'Brandize is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Logo, Design, Branding, and Software-as-a-Service.
 
 
-  Brandize''s developer surface includes pricing, engineering blog, and 12 more developer resources.'
+  Brandize''s developer surface includes pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Brandize Me Plans Pricing
+- name: Brandize Plans Pricing
   plan_count: 4
   slug: brandize-me-plans-pricing
-random_paper: 22
+random_paper: 10
 score:
   band: emerging
-  composite: 16.7
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 22.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.88
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 18
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 57.1
-    operational_transparency: 10.5
+    developer_ergonomics: 2.4
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -160,20 +208,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Brandize Me Domain Security
+  name: Brandize Domain Security
   slug: brandize-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Brandize Me Vulnerability Disclosure
+  name: Brandize Vulnerability Disclosure
   slug: brandize-me-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: brandize-me

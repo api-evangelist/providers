@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -69,51 +73,131 @@ apis:
   baseurl_source: declared
   description: Manage binary large objects used by models.
   name: Ollama Blobs API
+  phrasing_intents:
+  - id: checkBlob
+    intent: Check whether a blob exists
+    question: Has a blob with this digest already been uploaded?
+  - id: createBlob
+    intent: Upload a model layer blob
+    question: How do I upload a model layer file so it can be referenced by its digest?
+  phrasing_ops: 2
   slug: ollama-blobs-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Generate chat completions using the OpenAI-compatible chat endpoint with multi-turn conversation support.
   name: Ollama Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Chat with a model over the OpenAI-style endpoint
+    question: How do I send a chat conversation to an Ollama model through the OpenAI-style chat completions endpoint?
+  - id: generateChatCompletion
+    intent: Chat with a model over the native Ollama API
+    question: How do I chat with a model using the native Ollama API that returns JSON objects?
+  phrasing_ops: 2
   slug: ollama-chat-completions-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Generate text completions using the OpenAI-compatible completions endpoint.
   name: Ollama Completions API
+  phrasing_intents:
+  - id: createCompletion
+    intent: Generate a text completion for a prompt
+    question: How do I get a model to finish a prompt I give it?
+  phrasing_ops: 1
   slug: ollama-completions-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Generate vector embeddings from text input.
   name: Ollama Embeddings API
+  phrasing_intents:
+  - id: generateEmbeddings
+    intent: Generate vector embeddings for text
+    question: How do I turn a piece of text into vector embeddings with Ollama?
+  - id: createEmbedding
+    intent: Create OpenAI-style embeddings
+    question: Can I create embeddings that follow the OpenAI embeddings API format?
+  phrasing_ops: 2
   slug: ollama-embeddings-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Generate text completions from a prompt using a specified model.
   name: Ollama Generate API
+  phrasing_intents:
+  - id: generateCompletion
+    intent: Generate a text completion from a prompt
+    question: How do I get a model to finish a sentence I start?
+  phrasing_ops: 1
   slug: ollama-generate-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Generate images from text descriptions using the OpenAI-compatible images endpoint. Experimental feature.
   name: Ollama Images API
+  phrasing_intents:
+  - id: createImage
+    intent: Generate an image from a text prompt
+    question: How do I generate an image from a text prompt with Ollama?
+  phrasing_ops: 1
   slug: ollama-images-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: List, show, create, copy, pull, push, and delete models.
   name: Ollama Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available on the local Ollama server
+    question: Which models are installed on my local Ollama server?
+  - id: showModelInfo
+    intent: Show detailed information about a model
+    question: What parameters, template and license does a model have?
+  - id: createModel
+    intent: Create a custom model from an existing one
+    question: How do I create a new model from an existing model with my own system prompt?
+  - id: copyModel
+    intent: Copy an existing model under a new name
+    question: Can I duplicate a model so I can modify the copy without touching the original?
+  - id: pullModel
+    intent: Download a model from the Ollama registry
+    question: How do I download a model from the Ollama model registry?
+  - id: pushModel
+    intent: Upload a model to the Ollama registry
+    question: How do I share my model by uploading it to the Ollama registry?
+  - id: deleteModel
+    intent: Delete a model from the local server
+    question: How do I permanently remove a model and its data from my Ollama server?
+  - id: getModels
+    intent: List models via the OpenAI-style models endpoint
+    question: Which models are available through the OpenAI-style models list?
+  phrasing_ops: 9
   slug: ollama-models-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Generate structured responses with optional reasoning using the OpenAI-compatible Responses API.
   name: Ollama Responses API
+  phrasing_intents:
+  - id: createResponse
+    intent: Create a structured reasoning response
+    question: How do I get a model to give me reasoning along with its answer?
+  phrasing_ops: 1
   slug: ollama-responses-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: View models currently loaded in memory and their resource usage.
   name: Ollama Running Models API
+  phrasing_intents:
+  - id: listRunningModels
+    intent: List loaded models and their VRAM usage
+    question: Which models are currently loaded into memory on my Ollama server?
+  phrasing_ops: 1
   slug: ollama-running-models-api
 - baseURL: http://localhost:11434/api
   baseurl_source: declared
   description: Retrieve the Ollama server version.
   name: Ollama Version API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the Ollama server version
+    question: Which version of the Ollama server am I running?
+  phrasing_ops: 1
   slug: ollama-version-api
 artifact_total: 34
 collections:
@@ -408,7 +492,7 @@ modified: '2026-05-19'
 name: Ollama
 nav: Providers
 network: true
-overview: 'Ollama publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including System One Decision API, Blobs API, Chat Completions API, and 11 more. Tagged areas include LLM, Ollama, Artificial Intelligence, and Models.
+overview: 'Ollama publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including System One Decision API, Blobs API, Chat Completions API, and 11 more. Tagged areas include LLM, Ollama, Artificial Intelligence, and Models.
 
 
   The Ollama catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -439,23 +523,40 @@ rules:
   slug: ollama-rules
 score:
   band: thin
-  composite: 38.0
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 15.1
+      score: 10.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 35.5
     catalog_earned_first_party: 0.0
     catalog_gap: 79.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 43.1
+    contract_quality: 48.9
     developer_ergonomics: 54.8
-    discoverability: 39.3
-    operational_transparency: 31.6
-  previous_composite: 37.9
+    discoverability: 46.4
+    operational_transparency: 35.7
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     contracts:
@@ -469,8 +570,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

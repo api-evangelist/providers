@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +79,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://atlas.health/privacy
+- group: other
+  href: https://artifacts.apis.io/atlas-health/privacy/atlas-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atlas-health-privacy-policy.yml
 created: '2026-10-22'
 description: Atlas Health provides an AI‑powered platform that helps patients and health systems secure financial assistance for medical care. By matching patients to over 7,000 funding sources and automating eligibility, enrollment and claim workflows, Atlas improves access, reduces uncompensated care, and boosts revenue for providers. The service combines advanced AI with expert advocates to simplify complex financing, supporting hospitals, clinics and patients across the United States.
 image: https://cdn.prod.website-files.com/699fa348f09b2eb3496fc045/699fa571903821e0afd80084_e68ec2f6a1e69c2ebdfbeeb2d00d6847_Atlas_openGraph_thumb.png
@@ -86,24 +95,35 @@ network: true
 overview: 'Atlas is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Patient Financing, and Platform.
 
 
-  Atlas'' developer surface includes documentation, engineering blog, support, and 5 more developer resources.'
-random_paper: 8
+  Atlas'' developer surface includes documentation, engineering blog, support, and 6 more developer resources.'
+random_paper: 12
 score:
   band: minimal
-  composite: 6.6
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 10.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.34
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 16.7
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -112,15 +132,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 9.6
+  previous_composite: 9.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +150,7 @@ score:
 screenshot: https://apis.io/screenshots/atlas-health/atlas-health-2026-11-03T121247.png
 security:
 - kind: domain-security
-  name: Atlas Health Domain Security
+  name: Atlas Domain Security
   slug: atlas-health-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: atlas-health

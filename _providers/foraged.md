@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/foraged-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/foraged/terms/foraged-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foraged-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foraged/privacy/foraged-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/foraged-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/foraged/eligibility/foraged-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/foraged-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/foraged/ai-preferences/foraged-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/foraged-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/foraged/data-license/foraged-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/foraged-data-license.yml
 created: '2026-07-17'
 description: Foraged is a community marketplace for wild and specialty foods, connecting independent foragers, farmers, fishers, and artisan food producers directly with home cooks and professional chefs across the United States. Founded in 2021 and built on a custom Medusa commerce stack, Foraged provides an end-to-end platform covering vendor storefronts, product listings, shipping logistics, and secure payment processing for hard-to-source ingredients like wild mushrooms, truffles, foraged berries, sea vegetables, and other specialty foods. Sellers manage their entire shop from a vendor dashboard while buyers discover seasonal wild foods through the marketplace website and mobile app. Backed by Bessemer Venture Partners. This profile was surfaced as a portfolio-company lead and enriched by the API Evangelist pipeline; Foraged publishes no public developer API.
 image: https://cdn.foraged.com/assets/foraged-pattern-header.jpg
@@ -93,13 +122,24 @@ network: true
 overview: 'Foraged is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Food, E-Commerce, and Specialty Food.
 
 
-  Foraged''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, and 5 more developer resources.'
-random_paper: 8
+  Foraged''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 15.5
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.33
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.5
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

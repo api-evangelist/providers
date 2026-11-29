@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 133
+- acting_count: 132
   human_in_the_loop: 5
   name: Bigeye Agentic Access
   operation_count: 263
   slug: bigeye-agentic-access
-  summary_line: 263 operations · 133 acting · 5 human-in-the-loop
+  summary_line: 263 operations · 132 acting · 5 human-in-the-loop
 api_count: 3
 apis:
 - description: The Bigeye MCP Gateway is a hosted Model Context Protocol server at https://mcpgateway.bigeye.com/mcp that exposes 56 tools over the Bigeye platform for AI assistants and agents — listing and triaging
@@ -588,6 +592,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/bigeye-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/bigeye/terms/bigeye-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bigeye-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bigeye/privacy/bigeye-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bigeye-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bigeye/compliance/bigeye-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bigeye-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bigeye/eligibility/bigeye-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bigeye-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bigeye/ai-preferences/bigeye-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bigeye-ai-preferences.yml
 created: '2026-08-02'
 description: 'Bigeye is an enterprise data observability and AI trust platform that monitors data quality, detects schema changes and anomalies, classifies sensitive data, and maps column-level lineage across warehouses, lakes, BI tools and ETL pipelines. The platform combines automated data quality monitoring, ML-powered anomaly detection and lineage-based root-cause and downstream-impact analysis so teams can find and resolve data issues before they reach dashboards, reports or AI systems. Bigeye is API-first: its REST API is published as three OpenAPI 3.0 definitions (Metadata, Observability and Sensitivity) covering 263 operations, and it ships a first-party Python SDK, a Python CLI, Airflow operators, YAML-based observability-as-code configuration, and a hosted Model Context Protocol gateway that exposes 56 agent tools over the same platform.'
 image: https://cdn.prod.website-files.com/64b205c9041f2a26ac7cb23f/69135c34ecede8d3fb8c6be8_bigeye-logo-1200x1200.jpg
@@ -600,13 +629,13 @@ modified: '2026-08-02'
 name: Bigeye
 nav: Providers
 network: true
-overview: 'Bigeye publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Service API, Catalog Rebuilds Service API, Classifier Service API, and 42 more. Tagged areas include Company, Data Observability, Data Quality, Data Lineage, and Data Governance.
+overview: 'Bigeye publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Agent Service API, Catalog Rebuilds Service API, Classifier Service API, and 42 more. Tagged areas include Company, Data Observability, Data Quality, Data Lineage, and Data Governance.
 
 
   The Bigeye catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bigeye''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 32 more developer resources.'
+  Bigeye''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 37 more developer resources.'
 random_paper: 5
 rules:
 - authorship: generated
@@ -623,23 +652,40 @@ rules:
   slug: bigeye-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 53.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.19
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 55.6
     developer_ergonomics: 69.6
     discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 54.7
+    operational_transparency: 50.0
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -656,8 +702,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

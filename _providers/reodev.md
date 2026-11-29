@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API reference for Reo.dev low-code platform
@@ -144,6 +148,26 @@ common:
   title: ''
   type: Website
   url: https://www.reo.dev
+- group: commercial
+  href: https://artifacts.apis.io/reodev/terms/reodev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reodev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reodev/eligibility/reodev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reodev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reodev/ai-preferences/reodev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reodev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reodev/data-license/reodev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reodev-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract found despite documentation pages.
@@ -179,7 +203,7 @@ overview: 'Reo.dev is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Reo.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Reo.dev''s developer surface includes signup flow, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
+  Reo.dev''s developer surface includes signup flow, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -195,24 +219,35 @@ rules:
     warn: 1
   slug: reodev-rules
 score:
-  band: emerging
-  composite: 23.0
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.14
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 11.9
+    contract_quality: 26.4
+    developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 30.7
+    operational_transparency: 26.2
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -226,17 +261,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/reodev/reodev-2026-11-03T142150.png
 security:
 - kind: domain-security
-  name: Reodev Domain Security
+  name: Reo.dev Domain Security
   slug: reodev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: reodev

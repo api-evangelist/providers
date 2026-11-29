@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 16.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.secure.coro.net
@@ -171,12 +175,37 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/coronet-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/coronet/terms/coronet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coronet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coronet/privacy/coronet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coronet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coronet/eligibility/coronet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coronet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coronet/ai-preferences/coronet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coronet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coronet/data-license/coronet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coronet-data-license.yml
 created: '2026-07-17'
 description: 'Coro (CoroNet) is a cybersecurity company delivering a unified, AI-native security platform for lean IT teams, growing organizations, and managed service providers (MSPs). A single platform and dashboard consolidate endpoint protection, email protection, network protection (ZTNA/VPN), cloud app security, data governance, and security awareness training. The Coro Public API lets service providers and developers build applications that integrate with the platform: it is organized around workspaces (regular, channel, and child tenants) and exposes endpoints for managing workspaces, subscriptions, portal users, protected users and devices, device licensing, tickets, audit logs, and usage. Authentication uses OAuth2 client-credential pairs exchanged for a 24-hour bearer token, and Coro publishes a webhook surface with HMAC-signed events for billing and workspace automation.'
 finops:
 - has_sources: true
   method: derived
-  name: Coronet Finops
+  name: CoroNet Finops
   primary_unit: ''
   service_category: ''
   slug: coronet-finops
@@ -193,17 +222,28 @@ overview: 'CoroNet is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The CoroNet catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  CoroNet''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, pricing, signup flow, and 19 more developer resources.'
+  CoroNet''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Coronet Plans Pricing
+- name: CoroNet Plans Pricing
   plan_count: 4
   slug: coronet-plans-pricing
-random_paper: 18
+random_paper: 8
 score:
   band: developing
-  composite: 48.4
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 46.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -211,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 4.5
-    contract_quality: 39.6
+    contract_quality: 44.8
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 48.4
+    operational_transparency: 35.7
+  previous_composite: 47.1
   provenance:
     conformance: derived
     mcp: derived
@@ -226,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -237,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/coronet/coronet-2026-07-25T210438.png
 security:
 - kind: authentication
-  name: Coronet Authentication
+  name: CoroNet Authentication
   slug: coronet-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Coronet Domain Security
+  name: CoroNet Domain Security
   slug: coronet-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: coronet

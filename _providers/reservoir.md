@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 5
@@ -146,7 +150,7 @@ apis:
   description: The x-deprecated API from Reservoir — 8 operation(s) for x-deprecated.
   name: Reservoir X Deprecated API
   slug: reservoir-x-deprecated-api
-artifact_total: 33
+artifact_total: 90
 common:
 - group: agent
   href: https://artifacts.apis.io/reservoir/agentic-access/reservoir-agentic-access.yml
@@ -262,24 +266,195 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reservoir.png
 json_schemas:
+- name: getAsksEventsV3Response
+  property_count: 2
+  slug: reservoir-get-asks-events-v3-response
+- name: getAttributesAllV4Response
+  property_count: 1
+  slug: reservoir-get-attributes-all-v4-response
+- name: getAttributesExploreV6Response
+  property_count: 2
+  slug: reservoir-get-attributes-explore-v6-response
+- name: getBidEventsV3Response
+  property_count: 2
+  slug: reservoir-get-bid-events-v3-response
+- name: getChainStatsV5Response
+  property_count: 1
+  slug: reservoir-get-chain-stats-v5-response
+- name: getCollectionActivityV6Response
+  property_count: 2
+  slug: reservoir-get-collection-activity-v6-response
+- name: getCollectionOwnersDistributionV1Response
+  property_count: 1
+  slug: reservoir-get-collection-owners-distribution-v1-response
+- name: getCollectionsFloorAskV2Response
+  property_count: 2
+  slug: reservoir-get-collections-floor-ask-v2-response
+- name: getCollectionsSetOwnersDistributionV1Response
+  property_count: 1
+  slug: reservoir-get-collections-set-owners-distribution-v1-response
+- name: getCollectionsTopbidV2Response
+  property_count: 2
+  slug: reservoir-get-collections-topbid-v2-response
+- name: getCollectionsV7Response
+  property_count: 2
+  slug: reservoir-get-collections-v7-response
+- name: getCommonCollectionsOwnersV1Response
+  property_count: 1
+  slug: reservoir-get-common-collections-owners-v1-response
+- name: getCrossCollectionsOwnersV1Response
+  property_count: 1
+  slug: reservoir-get-cross-collections-owners-v1-response
+- name: getCrossPostingOrdersV1Response
+  property_count: 2
+  slug: reservoir-get-cross-posting-orders-v1-response
+- name: getDailyVolumesV1Response
+  property_count: 1
+  slug: reservoir-get-daily-volumes-v1-response
+- name: getFlaggedTokensV1Response
+  property_count: 2
+  slug: reservoir-get-flagged-tokens-v1-response
+- name: getOrdersAsksV4Response
+  property_count: 2
+  slug: reservoir-get-orders-asks-v4-response
+- name: getOrdersBidsV5Response
+  property_count: 2
+  slug: reservoir-get-orders-bids-v5-response
+- name: getOrdersDepthV1Response
+  property_count: 1
+  slug: reservoir-get-orders-depth-v1-response
+- name: getOwnersV2Response
+  property_count: 1
+  slug: reservoir-get-owners-v2-response
+- name: getSalesV4Response
+  property_count: 2
+  slug: reservoir-get-sales-v4-response
+- name: getSourcesV1Response
+  property_count: 2
+  slug: reservoir-get-sources-v1-response
+- name: getStatsV2Response
+  property_count: 1
+  slug: reservoir-get-stats-v2-response
+- name: getTokenActivityV5Response
+  property_count: 2
+  slug: reservoir-get-token-activity-v5-response
+- name: getTokensBootstrapV1Response
+  property_count: 2
+  slug: reservoir-get-tokens-bootstrap-v1-response
+- name: getTokensFloorAskV4Response
+  property_count: 2
+  slug: reservoir-get-tokens-floor-ask-v4-response
+- name: getTokensIdsV1Response
+  property_count: 2
+  slug: reservoir-get-tokens-ids-v1-response
+- name: getTokensV7Response
+  property_count: 2
+  slug: reservoir-get-tokens-v7-response
+- name: getTransactionSyncedV2Response
+  property_count: 1
+  slug: reservoir-get-transaction-synced-v2-response
+- name: getTransfersV4Response
+  property_count: 2
+  slug: reservoir-get-transfers-v4-response
+- name: getUserActivityV6Response
+  property_count: 2
+  slug: reservoir-get-user-activity-v6-response
+- name: getUserCollectionsV4Response
+  property_count: 1
+  slug: reservoir-get-user-collections-v4-response
+- name: getUserTokensV10Response
+  property_count: 2
+  slug: reservoir-get-user-tokens-v10-response
+- name: getUserTopBidsV4Response
+  property_count: 4
+  slug: reservoir-get-user-top-bids-v4-response
+- name: Model264
+  property_count: 2
+  slug: reservoir-model264
+- name: Model284
+  property_count: 1
+  slug: reservoir-model284
+- name: Model502
+  property_count: 1
+  slug: reservoir-model502
+- name: Model503
+  property_count: 1
+  slug: reservoir-model503
+- name: Model512
+  property_count: 2
+  slug: reservoir-model512
+- name: Model528
+  property_count: 3
+  slug: reservoir-model528
+- name: Model530
+  property_count: 2
+  slug: reservoir-model530
 - name: Model538
   property_count: 4
   slug: reservoir-model538
 - name: Model564
   property_count: 26
   slug: reservoir-model564
+- name: Model578
+  property_count: 4
+  slug: reservoir-model578
 - name: Model584
   property_count: 8
   slug: reservoir-model584
+- name: Model590
+  property_count: 2
+  slug: reservoir-model590
+- name: Model591
+  property_count: 2
+  slug: reservoir-model591
 - name: Model600
   property_count: 4
   slug: reservoir-model600
 - name: Model611
   property_count: 11
   slug: reservoir-model611
+- name: Model616
+  property_count: 4
+  slug: reservoir-model616
 - name: Model624
   property_count: 18
   slug: reservoir-model624
+- name: Model632
+  property_count: 3
+  slug: reservoir-model632
+- name: Model645
+  property_count: 2
+  slug: reservoir-model645
+- name: Model650
+  property_count: 3
+  slug: reservoir-model650
+- name: Model658
+  property_count: 9
+  slug: reservoir-model658
+- name: Model659
+  property_count: 9
+  slug: reservoir-model659
+- name: Model661
+  property_count: 3
+  slug: reservoir-model661
+- name: Model662
+  property_count: 5
+  slug: reservoir-model662
+- name: Model663
+  property_count: 2
+  slug: reservoir-model663
+- name: postExecuteCallV1Response
+  property_count: 2
+  slug: reservoir-post-execute-call-v1-response
+- name: postExecuteSolveCapacityV1Response
+  property_count: 5
+  slug: reservoir-post-execute-solve-capacity-v1-response
+- name: postExecuteSolveCapacityV2Response
+  property_count: 4
+  slug: reservoir-post-execute-solve-capacity-v2-response
+- name: postOrderV4Response
+  property_count: 1
+  slug: reservoir-post-order-v4-response
 jsonld:
 - class_count: 11
   name: Reservoir Context
@@ -290,7 +465,7 @@ modified: '2026-06-12'
 name: Reservoir
 nav: Providers
 network: true
-overview: 'Reservoir publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activity API, Attributes API, and 16 more. Tagged areas include NFT, Blockchain, Marketplace, Ethereum, and EVM.
+overview: 'Reservoir publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Activity API, Attributes API, and 16 more. Tagged areas include NFT, Blockchain, Marketplace, Ethereum, and EVM.
 
 
   The Reservoir catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -301,7 +476,7 @@ plans:
 - name: Reservoir Plans Pricing
   plan_count: 3
   slug: reservoir-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Reservoir Rate Limits
@@ -321,7 +496,24 @@ rules:
   slug: reservoir-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 36.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.12
   coverage:
     artifact_dirs: 24
     catalog_earned: 65.8
@@ -329,15 +521,15 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 60.7
+    contract_quality: 66.1
     developer_ergonomics: 34.5
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 32.8
+    operational_transparency: 11.9
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +544,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

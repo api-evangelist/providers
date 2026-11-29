@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.mcaptcha.org
@@ -111,6 +115,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mcaptcha.org/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/mcaptcha/privacy/mcaptcha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcaptcha-privacy-policy.yml
 created: '2026-10-28'
 description: mCaptcha provides a proof‑of‑work based captcha system that is privacy‑focused, fully automated, and open source. It protects websites from automated abuse without tracking users, offering a silent, user‑friendly experience. The service includes drop‑in compatibility with reCAPTCHA and hCaptcha, extensive documentation, and client libraries under permissive licenses, while the core remains AGPL‑licensed.
 image: https://mcaptcha.org/static/images/landing.jpg
@@ -122,33 +131,44 @@ network: true
 overview: 'mCaptcha is listed with 1 API on the [APIs.io](https://apis.io/) network: Guard API. Tagged areas include Company, CAPTCHA, Privacy, Open Source, and PoW.
 
 
-  mCaptcha''s developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, and 9 more developer resources.'
-random_paper: 17
+  mCaptcha''s developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, and 10 more developer resources.'
+random_paper: 1
 score:
-  band: emerging
-  composite: 23.0
+  band: thin
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 30.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.95
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 29.0
-    developer_ergonomics: 29.8
+    contract_quality: 32.3
+    developer_ergonomics: 52.4
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.9
+  previous_composite: 30.9
   provenance:
     conformance: derived
     contracts:
@@ -162,10 +182,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -173,11 +193,11 @@ score:
 screenshot: https://apis.io/screenshots/mcaptcha/mcaptcha-2026-11-03T135400.png
 security:
 - kind: domain-security
-  name: Mcaptcha Domain Security
+  name: mCaptcha Domain Security
   slug: mcaptcha-domain-security
   summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: Mcaptcha Vulnerability Disclosure
+  name: mCaptcha Vulnerability Disclosure
   slug: mcaptcha-vulnerability-disclosure
   summary_line: no policy recorded
 slug: mcaptcha

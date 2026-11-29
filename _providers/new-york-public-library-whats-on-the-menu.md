@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: New York Public Library Whats On The Menu Agentic Access
+  name: New York Public Library What's On The Menu Agentic Access
   operation_count: 9
   slug: new-york-public-library-whats-on-the-menu-agentic-access
   summary_line: 9 operations
@@ -120,21 +124,21 @@ created: '2024-11-14'
 description: The New York Public Library's What's On The Menu project is a crowdsourced digital collection of over 17,000 historical restaurant menus from the New York City area dating back to the 1850s, with more than 1.3 million transcribed dishes. The dataset is modeled as four related entities (Menu, MenuPage, MenuItem, Dish) and distributed as bulk CSV downloads. A companion HTTP API formerly provided programmatic access to menus, pages, and dishes; the live site and api.menus.nypl.org were retired in January 2025, but the crowdsourced dataset remains available as a gzip archive on Amazon S3 alongside a data dictionary.
 examples:
 - key_count: 9
-  name: New York Public Library Whats On The Menu Dish Example
+  name: New York Public Library What's On The Menu Dish Example
   slug: new-york-public-library-whats-on-the-menu-dish-example
 - key_count: 20
-  name: New York Public Library Whats On The Menu Menu Example
+  name: New York Public Library What's On The Menu Menu Example
   slug: new-york-public-library-whats-on-the-menu-menu-example
 - key_count: 9
-  name: New York Public Library Whats On The Menu Menu Item Example
+  name: New York Public Library What's On The Menu Menu Item Example
   slug: new-york-public-library-whats-on-the-menu-menu-item-example
 - key_count: 7
-  name: New York Public Library Whats On The Menu Menu Page Example
+  name: New York Public Library What's On The Menu Menu Page Example
   slug: new-york-public-library-whats-on-the-menu-menu-page-example
 finops:
 - has_sources: false
   method: generated
-  name: New York Public Library Whats On The Menu Finops
+  name: New York Public Library What's On The Menu Finops
   primary_unit: request
   service_category: API
   slug: new-york-public-library-whats-on-the-menu-finops
@@ -154,7 +158,7 @@ json_schemas:
   property_count: 20
   slug: new-york-public-library-whats-on-the-menu-menu
 json_structures:
-- name: New York Public Library Whats On The Menu Dataset Structure
+- name: New York Public Library What's On The Menu Dataset Structure
   property_count: 4
   slug: new-york-public-library-whats-on-the-menu-dataset-structure
 jsonld:
@@ -167,7 +171,7 @@ modified: '2026-06-03'
 name: New York Public Library What's On The Menu
 nav: Providers
 network: true
-overview: 'New York Public Library What''s On The Menu publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dishes API and Menus API. Tagged areas include Library, Menus, Restaurant, History, and Open Data.
+overview: 'New York Public Library What''s On The Menu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dishes API and Menus API. Tagged areas include Library, Menus, Restaurant, History, and Open Data.
 
 
   The New York Public Library What''s On The Menu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -175,13 +179,13 @@ overview: 'New York Public Library What''s On The Menu publishes 2 API contracts
 
   New York Public Library What''s On The Menu''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: New York Public Library Whats On The Menu Plans Pricing
+- name: New York Public Library What's On The Menu Plans Pricing
   plan_count: 3
   slug: new-york-public-library-whats-on-the-menu-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: New York Public Library Whats On The Menu Rate Limits
+  name: New York Public Library What's On The Menu Rate Limits
   slug: new-york-public-library-whats-on-the-menu-rate-limits
 rules:
 - authorship: generated
@@ -197,7 +201,18 @@ rules:
   slug: new-york-public-library-whats-on-the-menu-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 31.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.77
   coverage:
     artifact_dirs: 18
     catalog_earned: 70.8
@@ -207,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 56.5
+    contract_quality: 61.5
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 30.5
+    operational_transparency: 11.9
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     contracts:
@@ -226,9 +241,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -237,11 +252,11 @@ score:
 screenshot: https://apis.io/screenshots/new-york-public-library-whats-on-the-menu/new-york-public-library-whats-on-the-menu-2026-06-20T190231.png
 security:
 - kind: authentication
-  name: New York Public Library Whats On The Menu Authentication
+  name: New York Public Library What's On The Menu Authentication
   slug: new-york-public-library-whats-on-the-menu-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: New York Public Library Whats On The Menu Domain Security
+  name: New York Public Library What's On The Menu Domain Security
   slug: new-york-public-library-whats-on-the-menu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: new-york-public-library-whats-on-the-menu

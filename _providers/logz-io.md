@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.logz.io/v1/search
@@ -712,12 +716,37 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/logz-io-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/logz-io/terms/logz-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/logz-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/logz-io/privacy/logz-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logz-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logz-io/eligibility/logz-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/logz-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/logz-io/ai-preferences/logz-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/logz-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/logz-io/data-license/logz-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/logz-io-data-license.yml
 created: '2026-05-25'
 description: Logz.io is a managed cloud observability platform built on the ELK Stack (Elasticsearch / Logstash / Kibana, plus OpenSearch and Grafana) that unifies log management, infrastructure monitoring, distributed tracing, and Cloud SIEM behind a consumption-based pricing model. The platform pairs an AI Agent layer for root-cause analysis with native OpenTelemetry, Prometheus, Grafana, and Perses compatibility, and exposes its entire control plane through a single OpenAPI 2.0-described public API covering search, alerting, sub-account management, security rules, parsing pipelines, archive / restore, and visualization-as-code via the Logz.io fork of Grafana and Perses.
 finops:
 - has_sources: true
   method: derived
-  name: Logz Io Finops
+  name: Logz.io Finops
   primary_unit: additional day
   service_category: ''
   slug: logz-io-finops
@@ -746,21 +775,21 @@ modified: '2026-09-16'
 name: Logz.io
 nav: Providers
 network: true
-overview: 'Logz.io publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Archive logs API, Associated accounts API, and 54 more. Tagged areas include Observability, Logging, Metrics, Tracing, and SIEM.
+overview: 'Logz.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Alerts API, Archive logs API, Associated accounts API, and 54 more. Tagged areas include Observability, Logging, Metrics, Tracing, and SIEM.
 
 
   The Logz.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Logz.io''s developer surface includes developer portal, documentation, authentication, getting-started guide, engineering blog, changelog, support, and 74 more developer resources.'
+  Logz.io''s developer surface includes developer portal, documentation, authentication, getting-started guide, engineering blog, changelog, support, and 79 more developer resources.'
 plans:
-- name: Logz Io Plans Pricing
+- name: Logz.io Plans Pricing
   plan_count: 9
   slug: logz-io-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Logz Io Rate Limits
+  name: Logz.io Rate Limits
   slug: logz-io-rate-limits
 rules:
 - authorship: generated
@@ -776,9 +805,26 @@ rules:
   slug: logz-io-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 62.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.65
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 74.3
     catalog_earned_first_party: 12.0
     catalog_gap: 40.8
@@ -786,18 +832,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 9.8
-    contract_quality: 58.7
+    contract_quality: 64.2
     developer_ergonomics: 71.0
     discoverability: 66.1
-    operational_transparency: 52.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.5
+  previous_composite: 64.7
   provenance:
     contracts:
       callable: 100.0
@@ -810,8 +856,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -819,11 +865,11 @@ score:
 screenshot: https://apis.io/screenshots/logz-io/logz-io-2026-06-20T184702.png
 security:
 - kind: domain-security
-  name: Logz Io Domain Security
+  name: Logz.io Domain Security
   slug: logz-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Logz Io Trust Center
+  name: Logz.io Trust Center
   slug: logz-io-trust-center
   summary_line: SOC 2, HIPAA, FedRAMP
 slug: logz-io

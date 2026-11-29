@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Ketch Io Agentic Access
+  name: Ketch Agentic Access
   operation_count: 6
   slug: ketch-io-agentic-access
   summary_line: 6 operations · 2 acting
@@ -60,21 +64,47 @@ apis:
   baseurl_source: declared
   description: Fetch per-property bootstrap and consent configuration.
   name: Ketch Configuration API
+  phrasing_intents:
+  - id: getConsentConfiguration
+    intent: Get a property's consent configuration
+    question: What consent experience does my property show in a given jurisdiction?
+  - id: getFullConfiguration
+    intent: Get a property's full configuration
+    question: What does the full configuration file for a property contain?
+  phrasing_ops: 2
   slug: ketch-io-configuration-api
 - baseURL: https://global.ketchapi.com
   baseurl_source: declared
   description: Retrieve and update visitor consent state.
   name: Ketch Consent API
+  phrasing_intents:
+  - id: getConsent
+    intent: Get a visitor's current consent state
+    question: What consent has a visitor currently given for specific purposes?
+  - id: setConsent
+    intent: Record a visitor's consent choices
+    question: How do I record a visitor's consent choices from my preference center?
+  phrasing_ops: 2
   slug: ketch-io-consent-api
 - baseURL: https://global.ketchapi.com
   baseurl_source: declared
   description: Generate QR codes for the preference center.
   name: Ketch Preferences API
+  phrasing_intents:
+  - id: getPreferencesQr
+    intent: Get a preference center QR code
+    question: How do I get a QR code for a visitor to open my preference center?
+  phrasing_ops: 1
   slug: ketch-io-preferences-api
 - baseURL: https://global.ketchapi.com
   baseurl_source: declared
   description: Submit data subject right requests (access, deletion, etc).
   name: Ketch Rights API
+  phrasing_intents:
+  - id: invokeRight
+    intent: Submit a data subject rights request
+    question: How do I submit an access, deletion or portability request for a user in Ketch?
+  phrasing_ops: 1
   slug: ketch-io-rights-api
 artifact_total: 18
 collections:
@@ -172,12 +202,22 @@ common:
   title: ''
   type: Blog
   url: https://www.ketch.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/ketch-io/terms/ketch-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ketch-io-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ketch-io/data-license/ketch-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ketch-io-data-license.yml
 created: '2026-05-23'
 description: Ketch is a data permissioning and consent platform that helps enterprises keep customer data clean, permissioned, and AI-ready across web, mobile, and backend systems. Its products span consent management, data subject rights automation, AI-powered data mapping, marketing preference management, risk and reporting, a Data Sentry privacy pentest, and an AI governance layer. The Ketch Agent Network turns privacy program insights into agent-driven actions. Builders use a public REST API hosted at global.ketchapi.com, web and mobile SDKs published on GitHub, and Google Tag Manager templates to enforce consent at the source. Ketch advertises more than 1,000 pre-built API integrations with systems, apps, and AI models, with a free tier alongside enterprise and mid-market editions.
 finops:
 - has_sources: false
   method: generated
-  name: Ketch Io Finops
+  name: Ketch Finops
   primary_unit: ''
   service_category: API
   slug: ketch-io-finops
@@ -188,21 +228,21 @@ modified: '2026-05-23'
 name: Ketch
 nav: Providers
 network: true
-overview: 'Ketch publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration API, Consent API, Preferences API, and 4 more. Tagged areas include Ketch, Privacy, Consent, Preference Management, and DSR.
+overview: 'Ketch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Configuration API, Consent API, Preferences API, and 4 more. Tagged areas include Ketch, Privacy, Consent, Preference Management, and DSR.
 
 
   The Ketch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ketch''s developer surface includes documentation, pricing, engineering blog, and 15 more developer resources.'
+  Ketch''s developer surface includes documentation, pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Ketch Io Plans Pricing
+- name: Ketch Plans Pricing
   plan_count: 1
   slug: ketch-io-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Ketch Io Rate Limits
+  name: Ketch Rate Limits
   slug: ketch-io-rate-limits
 rules:
 - authorship: generated
@@ -219,26 +259,48 @@ rules:
   slug: ketch-io-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 6.59
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.58
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 41.9
+    contract_quality: 47.7
     developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 36.8
+    discoverability: 64.3
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.4
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     contracts:
@@ -252,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,7 +323,7 @@ score:
 screenshot: https://apis.io/screenshots/ketch-io/ketch-io-2026-06-20T183959.png
 security:
 - kind: domain-security
-  name: Ketch Io Domain Security
+  name: Ketch Domain Security
   slug: ketch-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ketch-io

@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server (Streamable HTTP, server name luminary-mcp-server v1.0.0) that exposes a customer''s Lane workspace to MCP clients: brands, brand foundation (voice, personas, objec'
@@ -208,13 +212,38 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://www.luminarylane.app/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/luminarylane-app/terms/luminarylane-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/luminarylane-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/luminarylane-app/privacy/luminarylane-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luminarylane-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/luminarylane-app/eligibility/luminarylane-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/luminarylane-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/luminarylane-app/ai-preferences/luminarylane-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/luminarylane-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/luminarylane-app/data-license/luminarylane-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/luminarylane-app-data-license.yml
 created: '2026-09-19'
 description: Luminary Lane (a product of Lumi5 Labs Pte. Ltd., Singapore) is an agentic AI marketing platform built around Lane, a "Chief Marketing AI-Agent" that reads a company's brand foundation, proposes channel tests across the 19-channel Traction framework, drafts content and campaigns, and executes approved work through connected LinkedIn, Facebook, Instagram, X, Bluesky, YouTube, WordPress, Sanity, GA4, Search Console and Google Ads accounts — every consequential action waiting in a human approval queue. It is sold as a self-serve monthly subscription priced in weekly "Lane Cycles" (Discover $100/mo to Agency $3,500/mo). The machine-facing surface is a remote Model Context Protocol server at mcp.luminarylane.app/mcp exposing 46 workspace tools behind OAuth 2.1 (RFC 8414/9728/7591 discovery) or a per-user API key, plus an A2A agent card, two llms.txt files, a Claude Cowork plugin with provider-published skills, and fourteen open-source stdio MCP servers on npm and PyPI. No OpenAPI,
   GraphQL, AsyncAPI or SOAP contract is published.
 finops:
 - has_sources: true
   method: derived
-  name: Luminarylane App Finops
+  name: Luminary Lane Finops
   primary_unit: plus approved external budgets
   service_category: ''
   slug: luminarylane-app-finops
@@ -232,43 +261,54 @@ network: true
 overview: 'Luminary Lane is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Marketing Automation, AI Agents, and Agent-Native.
 
 
-  Luminary Lane''s developer surface includes documentation, getting-started guide, pricing, FAQ, support, engineering blog, changelog, and 30 more developer resources.'
+  Luminary Lane''s developer surface includes documentation, getting-started guide, pricing, FAQ, support, engineering blog, changelog, and 35 more developer resources.'
 plans:
-- name: Luminarylane App Plans Pricing
+- name: Luminary Lane Plans Pricing
   plan_count: 8
   slug: luminarylane-app-plans-pricing
-- name: Luminarylane App Price Estimates
+- name: Luminary Lane Price Estimates
   plan_count: 0
   slug: luminarylane-app-price-estimates
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Luminarylane App Rate Limits
+  name: Luminary Lane Rate Limits
   slug: luminarylane-app-rate-limits
 scopes:
-- name: Luminarylane App Scopes
+- name: Luminary Lane Scopes
   scope_count: 0
   slug: luminarylane-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.9
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    base: 38.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.87
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 42.3
+    operational_transparency: 19.0
+  previous_composite: 40.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -278,10 +318,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -289,11 +329,11 @@ score:
 screenshot: https://apis.io/screenshots/luminarylane-app/luminarylane-app-2026-10-11T110607.png
 security:
 - kind: authentication
-  name: Luminarylane App Authentication
+  name: Luminary Lane Authentication
   slug: luminarylane-app-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Luminarylane App Domain Security
+  name: Luminary Lane Domain Security
   slug: luminarylane-app-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: luminarylane-app

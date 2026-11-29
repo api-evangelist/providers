@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Auth0-backed OpenID Connect tenant behind nib member sign-in, issuer https://id.nib.com.au/. It is the only nib API surface with anonymously readable, machine-readable metadata: the OIDC discovery'
@@ -185,6 +189,11 @@ common:
   title: ''
   type: InvestorRelations
   url: https://www.nib.com.au/shareholders
+- group: other
+  href: https://artifacts.apis.io/nib-health-funds/privacy/nib-health-funds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nib-health-funds-privacy-policy.yml
 created: '2026-07-25'
 description: 'nib holdings limited (ASX:NHF), trading as nib, is an Australian private health insurer headquartered in Newcastle, New South Wales, and one of the country''s largest health funds alongside Medibank, Bupa and HCF. Its lines of business span Australian residents health insurance, New Zealand health insurance through nib nz insurance limited, international workers and overseas student health cover (OSHC), travel insurance, and nib Thrive, its National Disability Insurance Scheme plan-management arm. As a private health insurer it is regulated by APRA and the Private Health Insurance Act rather than by an open-data mandate — Australia''s Consumer Data Right was designated to extend to general insurance and then deferred, and it never reached private health insurance at all, so there is no regulatory forcing function pushing nib toward public APIs. Its API posture reflects that exactly: nib publishes no public, self-serve developer portal and no downloadable OpenAPI definitions.
   Probes of developer.nib.com.au, developers.nib.com.au, docs.nib.com.au and api.nib.com.au do not resolve, and /developers, /api, /developer, /partners and /integrations on nib.com.au all return 404. A real AWS API Gateway host, api-gateway.nib.com.au, is referenced by nib''s own web front-end Content-Security-Policy and answers anonymously with HTTP 403 {"message":"Forbidden"}, confirming a first-party, credential-gated gateway with no public documentation. Healthcare provider integration runs through the login-walled nib HCP portal and through third-party claiming terminals — HICAPS and HealthPoint — plus Honeysuckle Health for medical network and MediGap registration, not through an nib-published API. Member identity is an Auth0-backed OpenID Connect tenant at id.nib.com.au whose discovery document is publicly readable, as is an RFC 9116 security.txt at www.nib.com.au naming security@nib.com.au. nib also publishes three first-party npm scopes (@nib, @nib-styles, @nib-components) across
@@ -198,39 +207,50 @@ network: true
 overview: 'nib is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Health Insurance, Carrier, and Claims.
 
 
-  nib''s developer surface includes pricing, documentation, authentication, engineering blog, support, signup flow, and 25 more developer resources.'
+  nib''s developer surface includes pricing, documentation, authentication, engineering blog, support, signup flow, and 26 more developer resources.'
 plans:
-- name: Nib Health Funds Plans Pricing
+- name: nib Plans Pricing
   plan_count: 0
   slug: nib-health-funds-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Nib Health Funds Rate Limits
+  name: nib Rate Limits
   slug: nib-health-funds-rate-limits
 scopes:
-- name: Nib Health Funds Scopes
+- name: nib Scopes
   scope_count: 14
   slug: nib-health-funds-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials/implicit/deviceCode
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 16.6
+      score: 42.1
+      weight: 0.15
+    base: 24.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 74.1
-    operational_transparency: 7.9
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +259,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 27.6
+  previous_composite: 28.3
   provenance:
     conformance: derived
     mcp: derived
@@ -249,8 +269,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,15 +279,15 @@ score:
 screenshot: https://apis.io/screenshots/nib-health-funds/nib-health-funds-2026-08-07T185245.png
 security:
 - kind: authentication
-  name: Nib Health Funds Authentication
+  name: nib Authentication
   slug: nib-health-funds-authentication
   summary_line: oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Nib Health Funds Domain Security
+  name: nib Domain Security
   slug: nib-health-funds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nib Health Funds Vulnerability Disclosure
+  name: nib Vulnerability Disclosure
   slug: nib-health-funds-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: nib-health-funds

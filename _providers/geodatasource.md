@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Geocoding of city name by using latitude and longitude coordinates
@@ -66,10 +70,21 @@ name: GeoDataSource
 nav: Providers
 network: true
 overview: GeoDataSource is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Geocoding and Public APIs.
-random_paper: 14
+random_paper: 4
 score:
   band: minimal
-  composite: 5.2
+  composite: 4.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.28
   coverage:
     artifact_dirs: 5
     catalog_earned: 22.0
@@ -85,15 +100,16 @@ score:
     developer_ergonomics: 9.5
     discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 5.2
+  previous_composite: 4.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -102,7 +118,7 @@ score:
 screenshot: https://apis.io/screenshots/geodatasource/geodatasource-2026-06-20T181748.png
 security:
 - kind: domain-security
-  name: Geodatasource Domain Security
+  name: GeoDataSource Domain Security
   slug: geodatasource-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: geodatasource

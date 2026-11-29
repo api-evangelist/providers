@@ -1,22 +1,15 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Registration, Data Security Agreement and supervised onboarding required
+  onboarding: unknown
   pricing: free
   public: false
   source:
-  - plans
+  - documentation
   - authentication
-  - scopes
-  - rate-limits
-  - security
-  - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -27,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -41,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -140,6 +137,11 @@ collections:
   name: DCX GBC API V2
   slug: open-con-edison-green-button-connect-my-data-swagger
 common:
+- group: other
+  href: https://artifacts.apis.io/con-edison/capabilities/con-edison-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/con-edison-capability-edges.yml
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -285,6 +287,21 @@ common:
   title: ''
   type: IntegrationEdges
   url: integrations/con-edison-integration-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/con-edison/terms/con-edison-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/con-edison-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/con-edison/privacy/con-edison-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/con-edison-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/con-edison/eligibility/con-edison-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/con-edison-eligibility.yml
 created: '2026-07-27'
 description: 'Consolidated Edison Company of New York, Inc. (CECONY, trading as Con Edison) is the investor-owned electric, gas and steam utility that serves New York City and Westchester County, and together with its sibling Orange & Rockland Utilities (ORU) forms the regulated utility core of Consolidated Edison, Inc. It is a wires-and-pipes distribution utility rather than a competitive retailer: it owns and operates the distribution system, meters the customer and bills the customer, while wholesale energy markets are run by NYISO and competitive supply is sold by ESCOs. It is rate-regulated by the New York State Public Service Commission. Its API posture is the most interesting in the United States sample because both halves are real and they are gated completely differently. On the consumer side Con Edison runs a genuine, verified Green Button Connect My Data implementation — the NAESB REQ.21 ESPI standard, branded "Share My Data" — with a live production base URI at https://api.coned.com/gbc/espi/1_1
   that answers anonymously with HTTP 401 "Unauthorized. Access token is missing or invalid.", a publicly downloadable 37-path Swagger 2.0 definition ("DCX GBC API V2"), a public Postman collection titled "GBC Certification Third party V3.3", OAuth 2.0 authorization-code and client-credentials flows, ESPI functional-block scopes, batch and real-time interval endpoints, and a 35-page technical onboarding document last revised 2026-05-07. The United States has no federal energy consumer data right; Con Edison''s adoption sits under New York PSC supervision (the Joint Utilities DSIP proceeding, Case 16-M-0411, in which it committed to implement the first phase of GBC by end of 2017, the Data Access Framework in Case 20-M-0082, and a Customer Data Access Tariff) rather than under a statutory mandate like Australia''s Consumer Data Right or Ontario Regulation 633/21. That data is not self-serve: a third party must register, sign a Data Security Agreement, submit a technical onboarding form and
@@ -311,18 +328,18 @@ modified: '2026-10-06'
 name: Con Edison
 nav: Providers
 network: true
-overview: 'Con Edison publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Information API, Authorization API, Batch API, and 13 more. Tagged areas include Energy, United States, New York, Utilities, and Electricity.
+overview: 'Con Edison publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Application Information API, Authorization API, Batch API, and 13 more. Tagged areas include Energy, United States, New York, Utilities, and Electricity.
 
 
   The Con Edison catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Con Edison''s developer surface includes engineering blog, support, documentation, signup flow, authentication, and 28 more developer resources.'
+  Con Edison''s developer surface includes engineering blog, support, documentation, signup flow, authentication, and 32 more developer resources.'
 plans:
 - name: Con Edison Plans Pricing
   plan_count: 1
   slug: con-edison-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Con Edison Rate Limits
@@ -347,22 +364,39 @@ scopes:
   summary_line: 17 scopes · authorizationCode/refreshToken/clientCredentials
 score:
   band: developing
-  composite: 53.1
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.36
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 67.2
     catalog_earned_first_party: 16.0
     catalog_gap: 47.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 35.6
     contract_quality: 49.5
     developer_ergonomics: 70.4
-    discoverability: 63.4
-    operational_transparency: 28.9
+    discoverability: 64.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -370,7 +404,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.4
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -386,9 +420,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

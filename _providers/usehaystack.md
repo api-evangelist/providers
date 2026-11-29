@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Haystack provides API access for metrics, including global and team-specific endpoints. Documentation is available in markdown format.
@@ -176,6 +180,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.usehaystack.io/terms
+- group: commercial
+  href: https://artifacts.apis.io/usehaystack/terms/usehaystack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usehaystack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/usehaystack/privacy/usehaystack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usehaystack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usehaystack/eligibility/usehaystack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/usehaystack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/usehaystack/ai-preferences/usehaystack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/usehaystack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/usehaystack/data-license/usehaystack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/usehaystack-data-license.yml
 coverage:
   checked: '2026-10-21'
   detail: Documentation provides API details in markdown but no OpenAPI or other machine-readable contract.
@@ -210,18 +239,18 @@ modified: '2026-10-21'
 name: Haystack Analytics
 nav: Providers
 network: true
-overview: 'Haystack Analytics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DeliveryOps, Product Management, Engineering, and Analytics.
+overview: 'Haystack Analytics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Delivery Ops, Product Management, Engineering, and Analytics.
 
 
   The Haystack Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Haystack Analytics'' developer surface includes changelog, documentation, pricing, engineering blog, getting-started guide, signup flow, support, and 21 more developer resources.'
+  Haystack Analytics'' developer surface includes changelog, documentation, pricing, engineering blog, getting-started guide, signup flow, support, and 26 more developer resources.'
 plans:
-- name: Usehaystack Plans Pricing
+- name: Haystack Analytics Plans Pricing
   plan_count: 2
   slug: usehaystack-plans-pricing
-random_paper: 13
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -236,24 +265,35 @@ rules:
     warn: 1
   slug: usehaystack-rules
 score:
-  band: thin
-  composite: 29.9
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 41.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.32
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 64.8
     catalog_earned_first_party: 8.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 21.3
-    developer_ergonomics: 19.0
-    discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 40.9
+    contract_quality: 23.7
+    developer_ergonomics: 38.1
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 43.3
   provenance:
     conformance: derived
     contracts:
@@ -267,27 +307,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/usehaystack/usehaystack-2026-11-03T145529.png
 security:
 - kind: domain-security
-  name: Usehaystack Domain Security
+  name: Haystack Analytics Domain Security
   slug: usehaystack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Usehaystack Vulnerability Disclosure
+  name: Haystack Analytics Vulnerability Disclosure
   slug: usehaystack-vulnerability-disclosure
   summary_line: no policy recorded
 slug: usehaystack
 tags:
 - Company
-- DeliveryOps
+- Delivery Ops
 - Product Management
 - Engineering
 - Analytics

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -114,6 +118,36 @@ common:
   title: ''
   type: Blog
   url: https://www.revv.so/blog/
+- group: commercial
+  href: https://artifacts.apis.io/revv/terms/revv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revv/privacy/revv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revv/compliance/revv-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/revv-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/revv/eligibility/revv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/revv/ai-preferences/revv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/revv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/revv/data-license/revv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/revv-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: Revv's API is still advertised and priced on a frozen 2021 Webflow marketing site, but every surface behind it is dead after the LegalZoom acquisition — build.revv.so, the API reference named in Revv's own API-pricing FAQ, returns a Postman "Not found" 404, all ~200 www.revv.so/docs/* articles still in the sitemap return nginx 502, and api./apidocs./docs./help./app.revv.so all serve the LegalZoom single-page-app shell.
@@ -140,21 +174,32 @@ network: true
 overview: 'Revv is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Document Automation, E-Signature, Contract Management, and Sales Enablement.
 
 
-  Revv''s developer surface includes authentication, pricing, signup flow, engineering blog, and 12 more developer resources.'
+  Revv''s developer surface includes authentication, pricing, signup flow, engineering blog, and 18 more developer resources.'
 plans:
 - name: Revv Plans Pricing
   plan_count: 3
   slug: revv-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Revv Rate Limits
   slug: revv-rate-limits
 score:
   band: thin
-  composite: 30.1
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 28.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -162,21 +207,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 30.1
+    operational_transparency: 14.3
+  previous_composite: 30.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

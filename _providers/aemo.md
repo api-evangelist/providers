@@ -17,7 +17,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -40,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 143
+- acting_count: 134
   human_in_the_loop: 9
-  name: Aemo Agentic Access
+  name: AEMO Agentic Access
   operation_count: 478
   slug: aemo-agentic-access
-  summary_line: 478 operations · 143 acting · 9 human-in-the-loop
+  summary_line: 478 operations · 134 acting · 9 human-in-the-loop
 api_count: 76
 apis:
 - description: 'The JSON API behind AEMO''s public National Electricity Market data dashboard, and the closest thing AEMO operates to an open real-time market API. Confirmed live and fully anonymous on 2026-07-27: GET'
@@ -842,6 +845,11 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/aemo-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/aemo/privacy/aemo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aemo-privacy-policy.yml
 created: '2026-07-27'
 description: 'AEMO, the Australian Energy Market Operator, is the independent system and market operator for Australia''s electricity and gas systems — it dispatches and prices the National Electricity Market across Queensland, New South Wales, Victoria, South Australia and Tasmania every five minutes, runs the Wholesale Electricity Market and the Gas Bulletin Board in Western Australia, operates the Victorian gas declared wholesale market and the Gas Supply Hubs, maintains the MSATS metering registry and the national Distributed Energy Resources register, and publishes the Integrated System Plan. It sits at the centre of the value chain: it does not generate, network or retail energy, it clears the market and holds the settlement-grade metering data that every other participant depends on. Under the Consumer Data Right extended to energy, AEMO is the designated SECONDARY data holder and gateway — retailers are the primary data holders, and AEMO serves NMI standing data, distributed energy
   resource records and up to twenty-four months of interval meter data through mandated Consumer Data Standards endpoints. Its API posture splits cleanly in two, and the split is the whole story: the market-data half is genuinely, radically open — 103 live NEMWeb report directories plus 68 archive directories of dispatch, price, demand, bidding, constraint and settlement data downloadable by anyone with no key, no account and no licence, alongside anonymous JSON endpoints behind the public NEM dashboard; the participant and consumer half is completely closed — a public developer portal at dev.aemo.com.au catalogues 74 APIs and 771 operations that anyone may read, but every one of them requires registration as an AEMO market participant, a Participant ID, MSATS user rights and an AEMO-signed mutual-TLS client certificate, and the OpenAPI documents the portal exports publicly are empty shells that declare zero paths and point at internal hostnames.'
@@ -851,17 +859,17 @@ modified: '2026-07-27'
 name: AEMO
 nav: Providers
 network: true
-overview: 'AEMO publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including B2 B Messaging Pull API, B2 M Messaging Pull API, B2 M Messaging Sync API, and 60 more. Tagged areas include Energy, Australia, Electricity, Gas, and Energy Markets.
+overview: 'AEMO publishes 76 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including B2 B Messaging Pull API, B2 M Messaging Pull API, B2 M Messaging Sync API, and 60 more. Tagged areas include Energy, Australia, Electricity, Gas, and Energy Markets.
 
 
   The AEMO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AEMO''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 48 more developer resources.'
-random_paper: 10
+  AEMO''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 49 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Aemo Rate Limits
+  name: AEMO Rate Limits
   slug: aemo-rate-limits
 rules:
 - authorship: generated
@@ -877,15 +885,32 @@ rules:
     warn: 13
   slug: aemo-rules
 scopes:
-- name: Aemo Scopes
+- name: AEMO Scopes
   scope_count: 2
   slug: aemo-scopes
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.9
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.91
+      facet: regulatory
+      mean: 13.2
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.81
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 5.0
     catalog_gap: 65.5
@@ -893,12 +918,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 33.3
     contract_quality: 50.5
     developer_ergonomics: 70.8
     discoverability: 71.4
-    operational_transparency: 52.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -906,7 +931,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 55.9
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -923,8 +948,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -932,15 +957,15 @@ score:
 screenshot: https://apis.io/screenshots/aemo/aemo-2026-08-07T160947.png
 security:
 - kind: authentication
-  name: Aemo Authentication
+  name: AEMO Authentication
   slug: aemo-authentication
   summary_line: apiKey · 8 schemes
 - kind: domain-security
-  name: Aemo Domain Security
+  name: AEMO Domain Security
   slug: aemo-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Aemo Vulnerability Disclosure
+  name: AEMO Vulnerability Disclosure
   slug: aemo-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 7

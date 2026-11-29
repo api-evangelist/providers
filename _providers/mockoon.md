@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -161,7 +165,7 @@ modified: '2026-04-28'
 name: Mockoon
 nav: Providers
 network: true
-overview: 'Mockoon publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Buckets API, and 1 more. Tagged areas include Mock Servers, Mocking, Testing, REST API, and Desktop.
+overview: 'Mockoon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Data Buckets API, and 1 more. Tagged areas include Mock Servers, Mocking, Testing, REST API, and Desktop.
 
 
   The Mockoon catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -172,7 +176,7 @@ plans:
 - name: Mockoon Plans Pricing
   plan_count: 3
   slug: mockoon-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Mockoon Rate Limits
@@ -192,7 +196,23 @@ rules:
   slug: mockoon-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 3.44
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 30.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.52
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.5
@@ -202,16 +222,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 41.6
+    contract_quality: 47.3
     developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 32.7
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -224,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

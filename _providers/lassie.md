@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -134,6 +138,16 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/Lassie.Sweden
+- group: other
+  href: https://artifacts.apis.io/lassie/privacy/lassie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lassie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lassie/eligibility/lassie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lassie-eligibility.yml
 created: '2026-07-17'
 description: 'Lassie is a Swedish insurtech that sells preventive digital pet insurance for dogs and cats. Founded in Stockholm in 2020, the company pairs veterinary-care cover with an app-based prevention programme: owners take courses designed by animal experts and earn up to SEK 500 a year off their premium. Cover includes unlimited digital vet consultations through FirstVet, 24-hour claims handling, direct settlement with clinics, no breed or age restrictions and no lock-in period. Lassie AB is an insurance intermediary supervised by Finansinspektionen under the Swedish Insurance Distribution Act (2018:1219); policies are underwritten by Dina Forsakring AB. The company operates in Sweden, Germany and France with 100+ staff and more than one million insured animals, and is backed by a16z and Balderton Capital. Lassie publishes no public developer API - its GraphQL backend at api.lassie.co is private to its own apps - but it does publish a per-market llms.txt, making it an early example
   of a consumer insurer building an agent-readable surface without an API programme.'
@@ -146,13 +160,24 @@ network: true
 overview: 'Lassie is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Pet Insurance, and Pets.
 
 
-  Lassie''s developer surface includes support, pricing, signup flow, YouTube channel, and 18 more developer resources.'
+  Lassie''s developer surface includes support, pricing, signup flow, YouTube channel, and 20 more developer resources.'
 random_paper: 17
 score:
   band: emerging
-  composite: 20.8
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 16.6
+      score: 21.9
+      weight: 0.15
+    base: 18.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.26
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,7 +185,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -178,7 +203,7 @@ score:
     - europe
     - france-iberia
     - nordics
-  previous_composite: 20.8
+  previous_composite: 19.3
   provenance:
     conformance: first-party
   regulatory:
@@ -186,9 +211,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

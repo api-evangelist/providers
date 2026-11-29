@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Publish narrated presentations from an agent, and read any shared presentation as text.
@@ -46,6 +50,7 @@ apis:
   slug: bisque-api
 - baseURL: https://bisque.today
   baseurl_source: declared
+  conformant_ops: 1
   description: Bisque turns an HTML file an agent wrote into a narrated presentation on a shareable watch link (`/p/{handle}/{slug}`), and lets an agent read any shared presentation back as a transcript.
   name: Bisque API API
   slug: bisque-api-api
@@ -182,6 +187,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bisque.today/privacy
+- group: commercial
+  href: https://artifacts.apis.io/bisque-cloud/terms/bisque-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bisque-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bisque-cloud/privacy/bisque-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bisque-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bisque-cloud/eligibility/bisque-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bisque-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bisque-cloud/ai-preferences/bisque-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bisque-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bisque-cloud/data-license/bisque-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bisque-cloud-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -232,14 +262,14 @@ modified: '2026-11-02'
 name: Bisque
 nav: Providers
 network: true
-overview: 'Bisque publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include AI Agents and Code Presentation.
+overview: 'Bisque publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include AI Agents and Code Presentation.
 
 
   The Bisque catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bisque''s developer surface includes authentication, signup flow, API reference, documentation, support, and 23 more developer resources.'
-random_paper: 5
+  Bisque''s developer surface includes authentication, signup flow, API reference, documentation, support, and 28 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -254,22 +284,41 @@ rules:
     warn: 11
   slug: bisque-cloud-rules
 score:
-  band: thin
-  composite: 34.1
+  band: developing
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.16
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 27.4
-    discoverability: 53.3
-    operational_transparency: 7.9
+    contract_quality: 60.3
+    developer_ergonomics: 42.9
+    discoverability: 73.3
+    operational_transparency: 7.1
+  previous_composite: 46.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -278,26 +327,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bisque Cloud Authentication
+  name: Bisque Authentication
   slug: bisque-cloud-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bisque Cloud Domain Security
+  name: Bisque Domain Security
   slug: bisque-cloud-domain-security
   summary_line: TLSv1.3
 - kind: trust-center
-  name: Bisque Cloud Trust Center
+  name: Bisque Trust Center
   slug: bisque-cloud-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2
 slug: bisque-cloud
 tags:
 - AI Agents

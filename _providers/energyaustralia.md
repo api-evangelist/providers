@@ -1,18 +1,16 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Public CDR product data · Consumer data accredited-only
   onboarding: unknown
-  pricing: unknown
-  public: false
+  pricing: free
+  public: true
   source:
-  - authentication
-  - rate-limits
-  - security
+  - review
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +19,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Energyaustralia Agentic Access
+  name: EnergyAustralia Agentic Access
   operation_count: 27
   slug: energyaustralia-agentic-access
   summary_line: 27 operations
@@ -345,7 +347,7 @@ modified: '2026-10-21'
 name: EnergyAustralia
 nav: Providers
 network: true
-overview: 'EnergyAustralia publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
+overview: 'EnergyAustralia publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
 
 
   The EnergyAustralia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -353,13 +355,13 @@ overview: 'EnergyAustralia publishes 9 API contracts indexed on the [APIs.io](ht
 
   EnergyAustralia''s developer surface includes authentication, changelog, API reference, documentation, support, signup flow, pricing, and 30 more developer resources.'
 plans:
-- name: Energyaustralia Plans Pricing
+- name: EnergyAustralia Plans Pricing
   plan_count: 0
   slug: energyaustralia-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 15
-  name: Energyaustralia Rate Limits
+  name: EnergyAustralia Rate Limits
   slug: energyaustralia-rate-limits
 rules:
 - authorship: generated
@@ -375,15 +377,26 @@ rules:
     warn: 0
   slug: energyaustralia-rules
 scopes:
-- name: Energyaustralia Scopes
+- name: EnergyAustralia Scopes
   scope_count: 12
   slug: energyaustralia-scopes
   summary_line: 12 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.6
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    base: 42.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.2
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
@@ -391,12 +404,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 18.1
     contract_governance: 19.7
-    contract_quality: 58.3
+    contract_quality: 63.5
     developer_ergonomics: 32.7
     discoverability: 64.3
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -404,7 +417,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.6
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -420,21 +433,22 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/energyaustralia/energyaustralia-2026-08-07T164911.png
 security:
 - kind: authentication
-  name: Energyaustralia Authentication
+  name: EnergyAustralia Authentication
   slug: energyaustralia-authentication
   summary_line: none/mutualTLS/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Energyaustralia Domain Security
+  name: EnergyAustralia Domain Security
   slug: energyaustralia-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

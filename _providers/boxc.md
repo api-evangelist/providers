@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,18 +40,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 49
+- acting_count: 53
   human_in_the_loop: 0
   name: Boxc Agentic Access
-  operation_count: 83
+  operation_count: 92
   slug: boxc-agentic-access
-  summary_line: 83 operations · 49 acting
-api_count: 2
+  summary_line: 92 operations · 53 acting
+api_count: 1
 apis:
 - baseURL: https://api.boxc.com/v1
   baseurl_source: declared
@@ -285,10 +289,10 @@ common:
   type: Login
   url: https://accounts.boxc.com
 - group: docs
-  href: https://artifacts.apis.io/boxc/openapi/_original/boxc-openapi-original.yml
+  href: https://artifacts.apis.io/boxc/openapi/_original/boxc-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/boxc-openapi-original.yml
+  url: openapi/_original/boxc-openapi.yml
 - group: auth
   href: https://artifacts.apis.io/boxc/authentication/boxc-authentication.yml
   title: ''
@@ -392,14 +396,14 @@ modified: '2026-07-18'
 name: Boxc
 nav: Providers
 network: true
-overview: 'Boxc publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including CalculateDuty API, Classify API, Credentials API, and 21 more. Tagged areas include Company, Logistics, Shipping, E-Commerce, and Cross-Border.
+overview: 'Boxc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including CalculateDuty API, Classify API, Credentials API, and 21 more. Tagged areas include Company, Logistics, Shipping, E-Commerce, and Cross-Border.
 
 
   The Boxc catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Boxc''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, sandbox, and 23 more developer resources.'
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -420,9 +424,26 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.7
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.57
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -430,13 +451,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 57.2
     developer_ergonomics: 25.6
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 34.7
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -452,9 +479,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

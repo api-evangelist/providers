@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Hm Land Registry Agentic Access
+  name: HM Land Registry Agentic Access
   operation_count: 29
   slug: hm-land-registry-agentic-access
   summary_line: 29 operations · 11 acting
@@ -167,6 +171,10 @@ collections:
   name: Use Land and Property Data API
   slug: open-hm-land-registry-use-land-property-data
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gov.uk/world/mongolia/news
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -453,28 +461,53 @@ common:
   title: ''
   type: Testing
   url: https://landregistry.github.io/bg-dev-pack-redesign/a-guide-to-testing
+- group: commercial
+  href: https://artifacts.apis.io/hm-land-registry/terms/hm-land-registry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hm-land-registry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hm-land-registry/privacy/hm-land-registry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hm-land-registry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hm-land-registry/eligibility/hm-land-registry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hm-land-registry-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hm-land-registry/ai-preferences/hm-land-registry-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hm-land-registry-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hm-land-registry/data-license/hm-land-registry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hm-land-registry-data-license.yml
 created: '2026-07-26'
 description: 'HM Land Registry is the non-ministerial government department that registers the ownership of land and property in England and Wales, guaranteeing title to more than 26 million registered estates. In a United Kingdom market that has no MLS and no cooperative listing standard — residential listings are controlled by the Rightmove and Zoopla duopoly and reach them through agency CRM software — HMLR is the counterweight, and it sits at the legal foundation of the value chain rather than at the consumer end: it is the authoritative source of who owns what, what it sold for, and where its boundaries are, and every conveyancing transaction in England and Wales terminates at its register. Its API posture is genuinely and unusually good for a registry, but it is split into three tiers that should never be conflated. First, a real open layer: the landregistry.data.gov.uk platform serves a live, anonymous, unauthenticated SPARQL 1.1 endpoint plus a W3C Linked Data API over Price Paid
   Data and the UK House Price Index, with JSON/CSV/Turtle content negotiation, alongside bulk Price Paid CSVs and INSPIRE index polygons — all under the Open Government Licence v3.0 with no signup, no key and no fee. Second, a self-serve keyed tier: the Use land and property data service issues an API key automatically on account creation and exposes a documented REST API for dataset metadata and signed download URLs, but the datasets behind it require a signed licence per dataset and some are chargeable — the Registered Leases commercial licence is £5,000 a year plus VAT, and the National Polygon Service, which holds the title boundary polygons and the title number to UPRN lookup, is £20,000 a year plus VAT. A state registry selling the spatial extent of the public record back to the public is the finding, and it is recorded here plainly. Third, the Business Gateway: the B2B channel that conveyancers and their case management systems use to submit applications to change the register, order
   official copies and run priority searches. Its developer pack is fully public on GitHub Pages with eight downloadable OpenAPI 3.0/3.1 contracts and 37 SOAP XSDs, but the production host businessgateway.landregistry.gov.uk will not complete a TLS handshake without an HMLR-issued client certificate, and access requires signing a development licence and holding a business e-services account. There is no RESO Web API certification, no RESO Data Dictionary, no OData $metadata document and no Universal Property Identifier anywhere in HMLR''s stack — RESO is a North American NAR construct with no UK adoption, and HMLR''s machine-readable contracts are OpenAPI, XSD and W3C linked data instead.'
 examples:
 - key_count: 5
-  name: Hm Land Registry Application Information 1.0 Test Stubs
+  name: HM Land Registry Application Information 1.0 Test Stubs
   slug: hm-land-registry-application-information-1.0-test-stubs
 - key_count: 5
-  name: Hm Land Registry Attach A Document 1.0 Test Stubs
+  name: HM Land Registry Attach A Document 1.0 Test Stubs
   slug: hm-land-registry-attach-a-document-1.0-test-stubs
 - key_count: 5
-  name: Hm Land Registry Attach A Message 1.0 Test Stubs
+  name: HM Land Registry Attach A Message 1.0 Test Stubs
   slug: hm-land-registry-attach-a-message-1.0-test-stubs
 - key_count: 5
-  name: Hm Land Registry Notifications 1.0 Test Stubs
+  name: HM Land Registry Notifications 1.0 Test Stubs
   slug: hm-land-registry-notifications-1.0-test-stubs
 - key_count: 5
-  name: Hm Land Registry Send A Document 1.0 Test Stubs
+  name: HM Land Registry Send A Document 1.0 Test Stubs
   slug: hm-land-registry-send-a-document-1.0-test-stubs
 - key_count: 5
-  name: Hm Land Registry Submit An Application 1.0 Test Stubs
+  name: HM Land Registry Submit An Application 1.0 Test Stubs
   slug: hm-land-registry-submit-an-application-1.0-test-stubs
 json_schemas:
 - name: Hm Land Registry Application Accepted Priority Pending
@@ -515,14 +548,14 @@ modified: '2026-10-06'
 name: HM Land Registry
 nav: Providers
 network: true
-overview: 'HM Land Registry publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application information API, Attach a document API, Attach a message API, and 14 more. Tagged areas include Real Estate, United Kingdom, Land Registry, Open Data, and Title.
+overview: 'HM Land Registry publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Application information API, Attach a document API, Attach a message API, and 14 more. Tagged areas include Real Estate, United Kingdom, Land Registry, Open Data, and Title.
 
 
   The HM Land Registry catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HM Land Registry''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, support, sandbox, and 58 more developer resources.'
-random_paper: 23
+  HM Land Registry''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, support, sandbox, and 64 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -537,10 +570,27 @@ rules:
     warn: 13
   slug: hm-land-registry-rules
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.31
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -548,12 +598,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 60.5
+    contract_quality: 61.1
     developer_ergonomics: 67.3
-    discoverability: 67.9
-    operational_transparency: 28.9
+    discoverability: 69.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -562,7 +612,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 53.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -579,8 +629,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -588,15 +638,15 @@ score:
 screenshot: https://apis.io/screenshots/hm-land-registry/hm-land-registry-2026-08-07T170236.png
 security:
 - kind: authentication
-  name: Hm Land Registry Authentication
+  name: HM Land Registry Authentication
   slug: hm-land-registry-authentication
   summary_line: http/apiKey/none · 5 schemes
 - kind: domain-security
-  name: Hm Land Registry Domain Security
+  name: HM Land Registry Domain Security
   slug: hm-land-registry-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hm Land Registry Vulnerability Disclosure
+  name: HM Land Registry Vulnerability Disclosure
   slug: hm-land-registry-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4

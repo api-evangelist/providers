@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Bespoke MITA-built open-data portal (JS SPA) at portal.data.gov.mt / open.data.gov.mt. The catalog is DCAT-AP-compliant and harvested into data.europa.eu (~230+ datasets across sectors such as plannin
@@ -75,10 +79,21 @@ name: data.gov.mt (Open Data Malta)
 nav: Providers
 network: true
 overview: data.gov.mt (Open Data Malta) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, Custom Platform, DCAT-AP, Government Data, and National Government.
-random_paper: 1
+random_paper: 17
 score:
   band: minimal
-  composite: 6.9
+  composite: 6.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 13.3
+      score: 11.8
+      weight: 0.15
+    base: 6.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.72
   coverage:
     artifact_dirs: 4
     catalog_earned: 32.0
@@ -93,7 +108,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -102,15 +117,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 6.9
+  previous_composite: 6.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -119,11 +135,11 @@ score:
 screenshot: https://apis.io/screenshots/data-gov-mt/data-gov-mt-2026-07-25T211239.png
 security:
 - kind: domain-security
-  name: Data Gov Mt Domain Security
+  name: data.gov.mt (Open Data Malta) Domain Security
   slug: data-gov-mt-domain-security
   summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: Data Gov Mt Vulnerability Disclosure
+  name: data.gov.mt (Open Data Malta) Vulnerability Disclosure
   slug: data-gov-mt-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: data-gov-mt

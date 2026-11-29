@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,67 +11,83 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 14
   human_in_the_loop: 0
   name: Google Cloud Functions Agentic Access
-  operation_count: 9
+  operation_count: 21
   slug: google-cloud-functions-agentic-access
-  summary_line: 9 operations · 4 acting
+  summary_line: 21 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: https://cloudfunctions.googleapis.com
   baseurl_source: declared
-  description: Operations for managing cloud functions
-  name: Google Cloud Functions API
-  slug: google-cloud-functions-functions-api
-- baseURL: https://cloudfunctions.googleapis.com
-  baseurl_source: declared
-  description: Available locations for Cloud Functions
-  name: Google Cloud Functions Locations API
-  slug: google-cloud-functions-locations-api
-- baseURL: https://cloudfunctions.googleapis.com
-  baseurl_source: declared
-  description: Long-running operation management
-  name: Google Cloud Functions Operations API
-  slug: google-cloud-functions-operations-api
-- baseURL: https://cloudfunctions.googleapis.com
-  baseurl_source: declared
-  description: Operations for listing available runtimes
-  name: Google Cloud Functions Runtimes API
-  slug: google-cloud-functions-runtimes-api
-artifact_total: 24
+  description: The Cloud Functions Projects API from Google Cloud Functions — 18 operation(s) for cloud functions projects.
+  name: Google Cloud Functions Cloud Functions Projects API
+  phrasing_intents:
+  - id: cloudfunctions.projects.locations.list
+    intent: List Cloud Functions locations
+    question: Which regions and zones can I deploy Cloud Functions in?
+  - id: cloudfunctions.projects.locations.runtimes.list
+    intent: List runtimes supported in a location
+    question: Which runtime versions does Cloud Functions support in a region?
+  - id: cloudfunctions.projects.locations.functions.getIamPolicy
+    intent: Get a function's IAM policy
+    question: Who has access to a Cloud Function and what can they do?
+  - id: cloudfunctions.projects.locations.functions.list
+    intent: List Cloud Functions in a location
+    question: Which Cloud Functions exist in my project?
+  - id: cloudfunctions.projects.locations.functions.create
+    intent: Create a Cloud Function
+    question: How do I deploy a new Cloud Function?
+  - id: cloudfunctions.projects.locations.functions.redirectFunctionUpgradeTraffic
+    intent: Send traffic to a function's 2nd Gen copy
+    question: How do I shift traffic from a 1st Gen function to its 2nd Gen copy?
+  - id: cloudfunctions.projects.locations.functions.setIamPolicy
+    intent: Set a function's IAM policy
+    question: How do I grant a service account permission to invoke a function?
+  - id: cloudfunctions.projects.locations.functions.commitFunctionUpgrade
+    intent: Finalize a function upgrade to 2nd Gen
+    question: How do I permanently commit a function upgrade to 2nd Gen?
+  phrasing_ops: 21
+  slug: google-cloud-functions-projects-api
+artifact_total: 28
 collections:
 - collection_type: postman
   name: Google Cloud Functions API
@@ -101,6 +117,103 @@ collections:
   name: Google Cloud Functions API
   slug: open-google-cloud-functions
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/rules/google-cloud-functions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-functions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/rules/google-cloud-functions-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-functions-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/vocabulary/google-cloud-functions-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-functions-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-functions/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/data-model/google-cloud-functions-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-functions-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-functions/cli/google-cloud-functions-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-functions-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-functions/changelog/google-cloud-functions-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-functions-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/conventions/google-cloud-functions-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-functions-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/lifecycle/google-cloud-functions-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-functions-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/errors/google-cloud-functions-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-functions-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-functions/conformance/google-cloud-functions-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-functions-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-functions/llms/google-cloud-functions-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-functions-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-functions/well-known/google-cloud-functions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-functions-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-functions/well-known/google-cloud-functions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-functions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-functions/hosts/google-cloud-functions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-functions-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-functions/packages/google-cloud-functions-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-functions-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-functions/packages/google-cloud-functions-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-functions-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S436446409:1794455796197019
 - group: other
   href: https://artifacts.apis.io/google-cloud-functions/capabilities/google-cloud-functions-capability-edges.yml
   title: ''
@@ -199,6 +312,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-functions-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-functions/terms/google-cloud-functions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-functions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-functions/eligibility/google-cloud-functions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-functions-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-functions/data-license/google-cloud-functions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-functions-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Functions is a lightweight, event-driven, serverless compute platform that allows you to create small, single-purpose functions that respond to cloud events without the need to manage a server or runtime environment.
 finops:
@@ -214,6 +342,21 @@ json_schemas:
 - name: Google Cloud Function
   property_count: 10
   slug: google-cloud-functions-function
+- name: GenerateUploadUrlRequest
+  property_count: 2
+  slug: google-cloud-functions-generate-upload-url-request
+- name: GenerateUploadUrlResponse
+  property_count: 2
+  slug: google-cloud-functions-generate-upload-url-response
+- name: Operation
+  property_count: 5
+  slug: google-cloud-functions-operation
+- name: Policy
+  property_count: 4
+  slug: google-cloud-functions-policy
+- name: SetupFunctionUpgradeConfigRequest
+  property_count: 3
+  slug: google-cloud-functions-setup-function-upgrade-config-request
 jsonld:
 - class_count: 8
   name: Google Cloud Functions Context
@@ -224,18 +367,18 @@ modified: '2026-09-16'
 name: Google Cloud Functions
 nav: Providers
 network: true
-overview: 'Google Cloud Functions publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Operations API, and 2 more. Tagged areas include Event-Driven, Functions, Google Cloud, and Serverless.
+overview: 'Google Cloud Functions is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Functions Projects API. Tagged areas include Event-Driven, Functions, Google Cloud, and Serverless.
 
 
-  The Google Cloud Functions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Functions catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Functions'' developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Functions'' developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 38 more developer resources.'
 plans:
 - name: Google Cloud Functions Plans Pricing
   plan_count: 16
   slug: google-cloud-functions-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Google Cloud Functions Rate Limits
@@ -252,45 +395,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-functions-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Functions API Rules
+  rule_count: 63
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 3
+  slug: google-cloud-functions-rules
 scopes:
 - name: Google Cloud Functions Scopes
   scope_count: 1
   slug: google-cloud-functions-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 53.2
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.98
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 66.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.4
+    artifact_dirs: 45
+    catalog_earned: 81.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 58.1
-    developer_ergonomics: 48.8
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 53.2
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 75.1
+    developer_ergonomics: 72.0
+    discoverability: 75.0
+    operational_transparency: 71.4
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 16.7
+      total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -309,6 +484,10 @@ security:
   name: Google Cloud Functions Vulnerability Disclosure
   slug: google-cloud-functions-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: deploy-function
+  slug: google-cloud-functions-deploy-function
 slug: google-cloud-functions
 tags:
 - Event-Driven

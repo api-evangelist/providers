@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 242
+- acting_count: 238
   human_in_the_loop: 1
   name: Akamai Agentic Access
   operation_count: 501
   slug: akamai-agentic-access
-  summary_line: 501 operations · 242 acting · 1 human-in-the-loop
+  summary_line: 501 operations · 238 acting · 1 human-in-the-loop
 api_count: 12
 apis:
 - description: Adaptive Media Delivery supports Token Authentication. You can apply it to generate unique tokens and include them in requests for your content. Akamai validates these tokens to grant access to your m
@@ -3512,7 +3516,7 @@ modified: '2026-05-30'
 name: Akamai
 nav: Providers
 network: true
-overview: 'Akamai publishes 203 API contracts indexed on the [APIs.io](https://apis.io/) network, including DataStream 2 API V2, Identity Cloud Webhooks V3 API, Access tokens API, and 200 more. Tagged areas include CDN, Cloud, Edge Computing, Networks, and Platform.
+overview: 'Akamai publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 203 APIs, including DataStream 2 API V2, Identity Cloud Webhooks V3 API, Access tokens API, and 200 more. Tagged areas include CDN, Cloud, Edge Computing, Networks, and Platform.
 
 
   The Akamai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
@@ -3523,7 +3527,7 @@ plans:
 - name: Akamai Plans Pricing
   plan_count: 3
   slug: akamai-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Akamai Rate Limits
@@ -3558,24 +3562,41 @@ scopes:
   slug: akamai-scopes
   summary_line: 37 scopes · authorizationCode
 score:
-  band: strong
-  composite: 55.1
+  band: developing
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.82
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 41
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
     contract_quality: 56.2
     developer_ergonomics: 73.2
     discoverability: 68.3
-    operational_transparency: 65.8
-  previous_composite: 47.0
+    operational_transparency: 61.9
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3592,9 +3613,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

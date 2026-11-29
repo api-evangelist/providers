@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -71,6 +75,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aurealistherapeutics.com/cookie-policy/
+- group: other
+  href: https://artifacts.apis.io/aurealistherapeutics/privacy/aurealistherapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aurealistherapeutics-privacy-policy.yml
 coverage:
   checked: 2026-09-26
   detail: The provider's website does not expose any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications despite having a documentation site.
@@ -89,27 +98,38 @@ network: true
 overview: 'Aurealistherapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Therapeutics, Clinical Trials, Medical Devices, and Company.
 
 
-  Aurealistherapeutics'' developer surface includes support, engineering blog, and 5 more developer resources.'
-random_paper: 15
+  Aurealistherapeutics'' developer surface includes support, engineering blog, and 6 more developer resources.'
+random_paper: 19
 score:
   band: minimal
-  composite: 6.1
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 9.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.81
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 8.1
+  previous_composite: 7.8
   provenance:
     mcp: unknown
   regulatory:
@@ -117,9 +137,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

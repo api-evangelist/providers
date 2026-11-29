@@ -1,53 +1,56 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Self-serve signup
-  onboarding: self-serve
+  label: Unknown
+  onboarding: unknown
   pricing: unknown
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: derived
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 31
   human_in_the_loop: 0
-  name: Google Chat Integrations For Workspace Agentic Access
-  operation_count: 10
+  name: Google Chat Integrations for Workspace Agentic Access
+  operation_count: 55
   slug: google-chat-integrations-for-workspace-agentic-access
-  summary_line: 10 operations · 5 acting
+  summary_line: 55 operations · 31 acting
 api_count: 1
 apis:
 - description: REST API for sending and managing messages, spaces, members, reactions, attachments, custom emoji, user notification settings, and read states in Google Chat. Authentication uses OAuth 2.0 user creden
@@ -55,40 +58,28 @@ apis:
   slug: chat-api
 - baseURL: https://chat.googleapis.com
   baseurl_source: declared
-  description: The Google Chat API API from Google Chat Integrations for Workspace — 1 operation(s) for google chat api.
-  name: Google Chat Integrations for Workspace Google Chat API
-  slug: google-chat-integrations-for-workspace-google-chat-api-api
-- baseURL: https://chat.googleapis.com
-  baseurl_source: declared
-  description: The Members API from Google Chat Integrations for Workspace — 1 operation(s) for members.
-  name: Google Chat Integrations for Workspace Members API
-  slug: google-chat-integrations-for-workspace-members-api
-- baseURL: https://chat.googleapis.com
-  baseurl_source: declared
-  description: The Message API from Google Chat Integrations for Workspace — 1 operation(s) for message.
-  name: Google Chat Integrations for Workspace Message API
-  slug: google-chat-integrations-for-workspace-message-api
-- baseURL: https://chat.googleapis.com
-  baseurl_source: declared
-  description: The Messages API from Google Chat Integrations for Workspace — 1 operation(s) for messages.
-  name: Google Chat Integrations for Workspace Messages API
-  slug: google-chat-integrations-for-workspace-messages-api
-- baseURL: https://chat.googleapis.com
-  baseurl_source: declared
-  description: The Reactions API from Google Chat Integrations for Workspace — 1 operation(s) for reactions.
-  name: Google Chat Integrations for Workspace Reactions API
-  slug: google-chat-integrations-for-workspace-reactions-api
-- baseURL: https://chat.googleapis.com
-  baseurl_source: declared
   description: The Spaces API from Google Chat Integrations for Workspace — 1 operation(s) for spaces.
   name: Google Chat Integrations for Workspace Spaces API
   slug: google-chat-integrations-for-workspace-spaces-api
 - baseURL: https://chat.googleapis.com
   baseurl_source: declared
-  description: The Custom Emojis API from Google Chat Integrations for Workspace — 1 operation(s) for custom emojis.
+  description: The Chat Integrations For Workspace Media API from Google Chat Integrations for Workspace — 2 operation(s) for chat integrations for workspace media.
+  name: Google Chat Integrations for Workspace Chat Integrations For Workspace Media API
+  slug: google-chat-integrations-for-workspace-media-api
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Chat Integrations For Workspace Users API from Google Chat Integrations for Workspace — 12 operation(s) for chat integrations for workspace users.
+  name: Google Chat Integrations for Workspace Chat Integrations For Workspace Users API
+  slug: google-chat-integrations-for-workspace-users-api
+- description: Google's remote Model Context Protocol server for Google Chat, exposing tools such as list_messages, search_messages, search_conversations and send_message to MCP hosts using OAuth 2.0 bearer tokens.
+  name: Google Chat MCP Server
+  slug: chat-mcp-server
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Custom Emojis API from Google Chat Integrations for Workspace — 2 operation(s) for custom emojis.
   name: Google Chat Integrations for Workspace Custom Emojis API
   slug: google-chat-integrations-for-workspace-custom-emojis-api
-artifact_total: 22
+artifact_total: 41
 collections:
 - collection_type: open
   name: Google Chat CustomEmojis API
@@ -115,6 +106,106 @@ collections:
   name: Google Chat API
   slug: open-google-chat-integrations-for-workspace
 common:
+- group: operate
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/rate-limits/google-chat-integrations-for-workspace-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/google-chat-integrations-for-workspace-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/rules/google-chat-integrations-for-workspace-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-chat-integrations-for-workspace-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/json-ld/google-chat-integrations-for-workspace-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-chat-integrations-for-workspace-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/vocabulary/google-chat-integrations-for-workspace-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-chat-integrations-for-workspace-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/data-model/google-chat-integrations-for-workspace-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-chat-integrations-for-workspace-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/changelog/google-chat-integrations-for-workspace-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-chat-integrations-for-workspace-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/conventions/google-chat-integrations-for-workspace-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-chat-integrations-for-workspace-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/conventions/google-chat-integrations-for-workspace-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-chat-integrations-for-workspace-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/errors/google-chat-integrations-for-workspace-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-chat-integrations-for-workspace-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/conformance/google-chat-integrations-for-workspace-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-chat-integrations-for-workspace-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/llms/google-chat-integrations-for-workspace-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-chat-integrations-for-workspace-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/mcp/google-chat-integrations-for-workspace-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-chat-integrations-for-workspace-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/well-known/google-chat-integrations-for-workspace-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-chat-integrations-for-workspace-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/hosts/google-chat-integrations-for-workspace-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-chat-integrations-for-workspace-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/packages/google-chat-integrations-for-workspace-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-chat-integrations-for-workspace-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-chat-integrations-for-workspace/packages/google-chat-integrations-for-workspace-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-chat-integrations-for-workspace-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://workspace.google.com/security/
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://cloud.google.com/press/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794455789892845
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.google.com/discovery/v1/reference/apis
 - group: agent
   href: https://artifacts.apis.io/google-chat-integrations-for-workspace/agentic-access/google-chat-integrations-for-workspace-agentic-access.yml
   title: ''
@@ -176,74 +267,177 @@ common:
   title: ''
   type: Blog
   url: https://developers.google.com/feeds/chat-release-notes.xml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developers.google.com/workspace/chat/release-notes
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.google.com/workspace/guides/get-started
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developers.google.com/workspace/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
 created: '2026-05-11'
 description: Google Chat is the messaging and collaboration platform built into Google Workspace, allowing teams to chat in direct messages, group conversations, and spaces with threaded discussions, file sharing, tasks, and Chat app integrations. The Google Chat REST API lets developers build Chat apps that send messages, manage spaces and members, post cards, handle slash commands, react to events, and integrate external services into Workspace conversations. Authentication uses OAuth 2.0 (user credentials for user-impersonating calls) or service-account credentials for app-bot calls.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-chat-integrations-for-workspace.png
+json_schemas:
+- name: Availability
+  property_count: 4
+  slug: google-chat-integrations-for-workspace-availability
+- name: CustomEmoji
+  property_count: 5
+  slug: google-chat-integrations-for-workspace-custom-emoji
+- name: Empty
+  property_count: 0
+  slug: google-chat-integrations-for-workspace-empty
+- name: GoogleChatV1Section
+  property_count: 4
+  slug: google-chat-integrations-for-workspace-google-chat-v1-section
+- name: ListCustomEmojisResponse
+  property_count: 2
+  slug: google-chat-integrations-for-workspace-list-custom-emojis-response
+- name: Media
+  property_count: 1
+  slug: google-chat-integrations-for-workspace-media
+- name: Membership
+  property_count: 8
+  slug: google-chat-integrations-for-workspace-membership
+- name: Message
+  property_count: 29
+  slug: google-chat-integrations-for-workspace-message
+- name: PositionSectionRequest
+  property_count: 2
+  slug: google-chat-integrations-for-workspace-position-section-request
+- name: SearchMessagesRequest
+  property_count: 6
+  slug: google-chat-integrations-for-workspace-search-messages-request
+- name: SetUpSpaceRequest
+  property_count: 3
+  slug: google-chat-integrations-for-workspace-set-up-space-request
+- name: SpaceEvent
+  property_count: 21
+  slug: google-chat-integrations-for-workspace-space-event
+- name: SpaceNotificationSetting
+  property_count: 3
+  slug: google-chat-integrations-for-workspace-space-notification-setting
+- name: SpaceReadState
+  property_count: 2
+  slug: google-chat-integrations-for-workspace-space-read-state
+- name: Space
+  property_count: 21
+  slug: google-chat-integrations-for-workspace-space
+- name: ThreadReadState
+  property_count: 2
+  slug: google-chat-integrations-for-workspace-thread-read-state
+- name: UploadAttachmentRequest
+  property_count: 1
+  slug: google-chat-integrations-for-workspace-upload-attachment-request
+- name: UploadAttachmentResponse
+  property_count: 1
+  slug: google-chat-integrations-for-workspace-upload-attachment-response
+jsonld:
+- class_count: 120
+  name: Google Chat Integrations For Workspace Context
+  property_count: 242
+  slug: google-chat-integrations-for-workspace-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at chatmcp.googleapis.com requiring OAuth; 9 tools listed.
+  name: Google Chat MCP Server
+  slug: google-chat-mcp-server
 modified: '2026-09-16'
 name: Google Chat Integrations for Workspace
 nav: Providers
 network: true
-overview: 'Google Chat Integrations for Workspace publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Google Chat API, Members API, Message API, and 5 more. Tagged areas include Google Workspace, Team Chat, Messaging, Collaboration, and Chat Apps.
+overview: 'Google Chat Integrations for Workspace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Spaces API, Chat Integrations For Workspace Media API, Chat Integrations For Workspace Users API, and 3 more. Tagged areas include Google Workspace, Team Chat, Messaging, Collaboration, and Chat Apps.
 
 
-  The Google Chat Integrations for Workspace catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Chat Integrations for Workspace catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Chat Integrations for Workspace''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 8 more developer resources.'
-random_paper: 22
+  Google Chat Integrations for Workspace''s developer surface includes changelog, sandbox, API reference, authentication, documentation, pricing, signup flow, and 32 more developer resources.'
+random_paper: 16
+rate_limits:
+- limit_count: 18
+  name: Google Chat Integrations for Workspace Rate Limits
+  slug: google-chat-integrations-for-workspace-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Chat Integrations for Workspace API Rules
-  rule_count: 53
+  rule_count: 64
   severity_counts:
-    error: 51
+    error: 57
     hint: 0
     info: 1
-    warn: 1
+    warn: 6
   slug: google-chat-integrations-for-workspace-rules
 scopes:
-- name: Google Chat Integrations For Workspace Scopes
-  scope_count: 3
+- name: Google Chat Integrations for Workspace Scopes
+  scope_count: 41
   slug: google-chat-integrations-for-workspace-scopes
-  summary_line: 3 scopes · authorizationCode
+  summary_line: 41 scopes · authorizationCode
 score:
-  band: thin
-  composite: 35.0
+  band: strong
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.15
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 30
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
-    contract_governance: 13.6
-    contract_quality: 44.1
-    developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 35.0
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 79.1
+    developer_ergonomics: 66.7
+    discoverability: 76.7
+    operational_transparency: 57.1
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 7
+      marker_coverage: 40.0
+      total: 10
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -251,15 +445,15 @@ score:
 screenshot: https://apis.io/screenshots/google-chat-integrations-for-workspace/google-chat-integrations-for-workspace-2026-06-20T182041.png
 security:
 - kind: authentication
-  name: Google Chat Integrations For Workspace Authentication
+  name: Google Chat Integrations for Workspace Authentication
   slug: google-chat-integrations-for-workspace-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Chat Integrations For Workspace Domain Security
+  name: Google Chat Integrations for Workspace Domain Security
   slug: google-chat-integrations-for-workspace-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Chat Integrations For Workspace Vulnerability Disclosure
+  name: Google Chat Integrations for Workspace Vulnerability Disclosure
   slug: google-chat-integrations-for-workspace-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-chat-integrations-for-workspace

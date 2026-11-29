@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 168
   human_in_the_loop: 0
@@ -219,6 +223,16 @@ common:
   title: ''
   type: X
   url: https://twitter.com/cleanharbors
+- group: commercial
+  href: https://artifacts.apis.io/clean-harbors/terms/clean-harbors-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clean-harbors-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clean-harbors/privacy/clean-harbors-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clean-harbors-privacy-policy.yml
 created: '2026-03-23'
 description: 'Clean Harbors is the largest provider of environmental and industrial services in North America — hazardous and non-hazardous waste management, emergency response, industrial cleaning, remediation, and used-oil and solvent recycling through its Safety-Kleen subsidiary. It runs no developer programme: no developer portal, no API documentation, no SDK in any registry, no GitHub organisation, and no /.well-known/ document on any host. Customers use the authenticated Clean Harbors Online Services portal at clhsaas.cleanharbors.com and the EPA''s RCRA e-Manifest programme, whose machine-readable surface belongs to the EPA. Two callable contracts nonetheless run on Clean Harbors hosts, both found by direct probing: an anonymous, fully introspectable GraphQL endpoint at store.safety-kleen.com fronting six brand storefronts on one Adobe Commerce instance, and an unauthenticated Job Query API at careers.cleanharbors.com that the company documents in a published llms.txt.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clean-harbors.png
@@ -238,7 +252,7 @@ overview: 'Clean Harbors is listed with 4 APIs on the [APIs.io](https://apis.io/
   The Clean Harbors catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Clean Harbors'' developer surface includes support, authentication, code examples, signup flow, documentation, engineering blog, and 29 more developer resources.'
+  Clean Harbors'' developer surface includes support, authentication, code examples, signup flow, documentation, engineering blog, and 31 more developer resources.'
 plans:
 - name: Clean Harbors Plans Pricing
   plan_count: 0
@@ -259,16 +273,27 @@ press:
 - date: ''
   title: Depot Connect International Streamlines Portfolio with ...
   url: https://www.prnewswire.com/news-releases/depot-connect-international-streamlines-portfolio-with-sale-of-industrial-and-rail-services-to-clean-harbors-302692747.html
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Clean Harbors Rate Limits
   slug: clean-harbors-rate-limits
 score:
   band: thin
-  composite: 36.1
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 37.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
@@ -276,13 +301,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 4.5
-    contract_quality: 53.1
+    contract_quality: 60.9
     developer_ergonomics: 30.4
-    discoverability: 79.5
+    discoverability: 80.4
     operational_transparency: 0.0
-  previous_composite: 36.1
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

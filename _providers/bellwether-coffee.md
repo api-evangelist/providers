@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -132,6 +136,21 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/bellwether-coffee-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/bellwether-coffee/terms/bellwether-coffee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bellwether-coffee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bellwether-coffee/privacy/bellwether-coffee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bellwether-coffee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bellwether-coffee/eligibility/bellwether-coffee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bellwether-coffee-eligibility.yml
 created: '2026-08-02'
 description: 'Bellwether Coffee is a Berkeley, California coffee-technology company founded in 2013 by Ricardo Lopez that designs and manufactures an all-electric, ventless, automatic commercial coffee roaster. The Bellwether Shop Roaster (SCA Best New Product 2024) roasts 1.5 kg per batch on a standard 240V/30A circuit with no gas line, exhaust, or construction, and is paired with a complete coffee business program: a traceable Green Coffee Marketplace with ready-made roast profiles, cloud-connected roast automation and inventory software, custom retail packaging and labels, and ongoing service. Bellwether has raised roughly $92.7M across eight rounds and serves 500+ customers across 26 countries. It publishes no public developer API, but does maintain a genuine machine-readable web surface: an RFC 9727 /.well-known/api-catalog linkset, a structured facts.json, an llms.txt, and Content Signals AI-usage declarations in robots.txt.'
 image: https://bellwethercoffee.com/og-image.jpg
@@ -143,13 +162,24 @@ network: true
 overview: 'Bellwether Coffee is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Coffee, Coffee Roasting, Food and Beverage, and Hardware.
 
 
-  Bellwether Coffee''s developer surface includes pricing, support, engineering blog, FAQ, and 17 more developer resources.'
-random_paper: 3
+  Bellwether Coffee''s developer surface includes pricing, support, engineering blog, FAQ, and 20 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.94
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -157,13 +187,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 2.6
-  previous_composite: 17.7
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 18.9
   provenance:
     conformance: first-party
   regulatory:
@@ -171,9 +201,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

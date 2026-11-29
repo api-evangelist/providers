@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/latus-bio-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/latus-bio/terms/latus-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/latus-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/latus-bio/privacy/latus-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/latus-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/latus-bio/eligibility/latus-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/latus-bio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/latus-bio/ai-preferences/latus-bio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/latus-bio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/latus-bio/data-license/latus-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/latus-bio-data-license.yml
 created: '2026-07-17'
 description: Latus Bio is a clinical-stage gene therapy company engineering novel adeno-associated virus (AAV) capsids to deliver genetic medicines to precise cell types in the central nervous system and peripheral tissues. The company screens tens of millions of novel capsid variants to build a proprietary database of tissue-targeting "delivery zip codes," pairing engineered capsids with optimized routes of administration so therapeutics reach the intended tissue at a fraction of conventional doses and with minimal off-tissue biodistribution. Its lead programs are LTS-201 for Huntington's disease (AAV.DB-3 capsid) and LTS-101 for CLN2 disease, spanning CNS and ocular delivery (AAV.Ep+ capsid). Latus Bio operates offices and laboratories in Philadelphia, Pennsylvania and in Boston's Seaport district, and is backed by DCVC Bio, 8VC, BioAdvance, Samsung Venture Investment, and KDB. Latus Bio is catalogued in the API Evangelist network as a life-sciences company; it publishes no public developer
   platform, API, or SDK surface at this time.
@@ -94,13 +123,24 @@ network: true
 overview: 'Latus Bio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Therapy, Life Sciences, and Genomics.
 
 
-  Latus Bio''s developer surface includes product news and 9 more developer resources.'
-random_paper: 0
+  Latus Bio''s developer surface includes product news and 14 more developer resources.'
+random_paper: 2
 score:
-  band: minimal
-  composite: 9.7
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.22
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 9.7
+  previous_composite: 11.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

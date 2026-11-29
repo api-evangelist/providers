@@ -27,31 +27,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.9
-  scored_at: '2026-11-06'
+  score: 64.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 168
+- acting_count: 165
   human_in_the_loop: 4
   name: Algolia Agentic Access
   operation_count: 342
   slug: algolia-agentic-access
-  summary_line: 342 operations · 168 acting · 4 human-in-the-loop
+  summary_line: 342 operations · 165 acting · 4 human-in-the-loop
 api_count: 15
 apis:
 - baseURL: https://{appid}-dsn.algolia.net
@@ -146,6 +150,7 @@ apis:
   slug: algolia-recommend-api
 - baseURL: https://analytics.algolia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Reports top searches, no-result searches, click and conversion rates, revenue and other search analytics aggregated from query and Insights data. One of only six Algolia APIs that returns machine-read
   name: Algolia Analytics API
   phrasing_intents:
@@ -399,6 +404,7 @@ apis:
   slug: algolia-agent-studio-api
 - baseURL: https://status.algolia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Exposes server status, latency, indexing and reachability metrics for a specific application''s Algolia infrastructure. More than a status page: an agent can query the health of its own cluster rather '
   name: Algolia Monitoring API
   phrasing_intents:
@@ -688,6 +694,31 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/algolia-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/algolia/terms/algolia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/algolia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/algolia/privacy/algolia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/algolia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/algolia/compliance/algolia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/algolia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/algolia/eligibility/algolia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/algolia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/algolia/data-license/algolia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/algolia-data-license.yml
 created: '2026-05-04'
 description: Algolia is a hosted search and discovery platform that delivers fast, typo-tolerant search, browse, recommendations and personalization through a suite of REST APIs and edge-distributed infrastructure. It powers search experiences for ecommerce, media, SaaS and content sites, pairing a synchronous indexing and query control plane with event-driven Insights, Recommend, A/B Testing and Personalization products. Algolia generates every first-party API client and its reference documentation from 15 public OpenAPI documents totalling 342 operations, and has extended the platform into the agent layer with two managed MCP servers, an Agent Studio runtime and 18 self-published Agent Skills.
 finops:
@@ -900,18 +931,18 @@ modified: '2026-08-27'
 name: Algolia
 nav: Providers
 network: true
-overview: 'Algolia publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, Insights API, Recommend API, and 13 more. Tagged areas include Search, Discovery, Recommendations, Personalization, and Analytics.
+overview: 'Algolia publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Search API, Insights API, Recommend API, and 13 more. Tagged areas include Search, Discovery, Recommendations, Personalization, and Analytics.
 
 
   The Algolia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Algolia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 46 more developer resources.'
+  Algolia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 51 more developer resources.'
 plans:
 - name: Algolia Plans Pricing
   plan_count: 4
   slug: algolia-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 12
   name: Algolia Rate Limits
@@ -936,28 +967,45 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 79.9
+  composite: 83.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 75.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.05
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 66.1
+    contract_quality: 73.9
     developer_ergonomics: 78.6
-    discoverability: 81.7
-    operational_transparency: 84.2
+    discoverability: 83.3
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.3
+  previous_composite: 83.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -980,8 +1028,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

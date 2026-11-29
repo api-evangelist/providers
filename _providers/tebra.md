@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -322,6 +326,36 @@ common:
   title: ''
   type: Packages
   url: packages/tebra-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/tebra/terms/tebra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tebra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tebra/privacy/tebra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tebra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tebra/compliance/tebra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tebra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tebra/eligibility/tebra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tebra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tebra/ai-preferences/tebra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tebra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tebra/data-license/tebra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tebra-data-license.yml
 created: '2026-07-10'
 description: Tebra is a healthcare technology company providing an all-in-one operating system for independent medical practices - EHR, practice management, medical billing, patient engagement, and practice growth. Tebra was formed from the 2021 merger of Kareo (practice management and billing) and PatientPop (practice growth), and its developer surface reflects that lineage. Three documented API surfaces exist. The Tebra SOAP Practice Management API - the former Kareo Integration API, still served at webservice.kareo.com - covers patients, appointments, providers, practices, charges, encounters, payments, and transactions, and is partner / administrator gated. The Tebra Clinical Data API is a REST patient-access API documented under tebra.com/macra (ONC / 21st Century Cures Act) with an API Key the patient generates from the Tebra Patient Portal; its documented host (api.tebra.com) no longer resolves in DNS as of this review. Tebra has since published a SMART on FHIR API (R4, US Core STU3
   3.1.1, USCDI v1) at fhir.prd.cloud.tebra.com, built on the SmileCDR platform, offering no-charge patient read (GET) access to USCDI clinical resources over 2-legged or 3-legged OAuth 2.0.
@@ -339,13 +373,13 @@ modified: '2026-08-14'
 name: Tebra
 nav: Providers
 network: true
-overview: 'Tebra publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clinical API, Documents API, Patient API, and 24 more. Tagged areas include Healthcare, Practice Management, Electronic Health Records, Medical Billing, and Patient Engagement.
+overview: 'Tebra publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Clinical API, Documents API, Patient API, and 24 more. Tagged areas include Healthcare, Practice Management, Electronic Health Records, Medical Billing, and Patient Engagement.
 
 
   The Tebra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tebra''s developer surface includes authentication, documentation, support, engineering blog, pricing, and 24 more developer resources.'
+  Tebra''s developer surface includes authentication, documentation, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
 - name: Tebra Plans Pricing
   plan_count: 7
@@ -353,7 +387,7 @@ plans:
 - name: Tebra Price Estimates
   plan_count: 0
   slug: tebra-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Tebra Rate Limits
@@ -378,9 +412,20 @@ scopes:
   summary_line: 27 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 59.9
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.57
+      facet: regulatory
+      mean: 12.1
+      score: 49.2
+      weight: 0.15
+    base: 55.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.05
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -388,13 +433,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 49.9
+    contract_quality: 57.0
     developer_ergonomics: 55.4
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 59.9
+    operational_transparency: 31.0
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -418,9 +463,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 53.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 49.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -452,6 +497,6 @@ tags:
 - Medical Billing
 - Patient Engagement
 - Kareo
-- PatientPop
+- Patient Pop
 website: https://www.tebra.com
 ---

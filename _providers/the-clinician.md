@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -129,6 +133,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/the-clinician-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-clinician/terms/the-clinician-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-clinician-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-clinician/privacy/the-clinician-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-clinician-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-clinician/eligibility/the-clinician-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-clinician-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-clinician/data-license/the-clinician-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-clinician-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: The Clinician markets an "API-driven architecture" and an "OMOP Clinical Events API" on theclinician.com but serves no developer portal, no API reference and no contract of any kind — /docs, /developers, /api, /developer, /openapi.json, /swagger.json and /api-docs all return 404, the sitemap lists only the homepage, five /insights articles and the disclosure policy, and every integration call to action is "Book a demo" or "Request the security pack".
@@ -154,21 +178,32 @@ network: true
 overview: 'The Clinician is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health IT, Patient Reported Outcomes, and PROMs.
 
 
-  The Clinician''s developer surface includes engineering blog, support, authentication, and 16 more developer resources.'
+  The Clinician''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
 plans:
 - name: The Clinician Plans Pricing
   plan_count: 0
   slug: the-clinician-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: The Clinician Rate Limits
   slug: the-clinician-rate-limits
 score:
   band: emerging
-  composite: 18.1
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 12.1
+      score: 29.7
+      weight: 0.15
+    base: 17.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.14
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -176,12 +211,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 15.5
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +224,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 18.1
+  previous_composite: 20.1
   provenance:
     conformance: first-party
   regulatory:
@@ -198,8 +233,8 @@ score:
     regime: Health
     regime_id: health
     score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

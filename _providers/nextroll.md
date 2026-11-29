@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: The core REST service behind the AdRoll and AdRoll ABM dashboards. Create and manage organizations, advertisables, campaigns, ad groups, ads, pixels, rules, segments, product feeds, marketplace deals,
@@ -293,13 +297,38 @@ common:
   title: ''
   type: Examples
   url: https://apidocs.nextroll.com/crud-api/examples.html
+- group: commercial
+  href: https://artifacts.apis.io/nextroll/terms/nextroll-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nextroll-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nextroll/privacy/nextroll-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nextroll-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nextroll/compliance/nextroll-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextroll-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/nextroll/ai-preferences/nextroll-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nextroll-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nextroll/data-license/nextroll-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nextroll-data-license.yml
 created: '2026-08-01'
 description: 'NextRoll, Inc. is a San Francisco-based marketing technology company that operates two brands on a shared machine-learning and identity platform: AdRoll, a cross-channel digital advertising and retargeting platform for ecommerce and D2C marketers, and AdRoll ABM (formerly RollWorks), an account-based marketing platform for B2B demand generation and sales teams. The NextRoll API is the single developer surface behind both brands, served from https://services.adroll.com and split into focused services: a REST CRUD API for organizations, advertisables, campaigns, ad groups, ads, pixels, segments and product feeds; a GraphQL Reporting API that replaces the legacy per-object report endpoints; an Audience API for CRM, custom, composite, lookalike and target-account segments; Prospecting, Geotargeting and User Lists APIs; an ABM Activate/Playbooks API; and a Server-to-Server event API for conversion and engagement events. Developers register applications at developers.nextroll.com
   and authenticate with OAuth 2.0 or a Personal Access Token plus an application API key. In May 2026 NextRoll launched the AdRoll MCP Server, an OAuth 2.1 protected Model Context Protocol endpoint that exposes AdRoll reporting, draft-first campaign creation and ABM account intelligence to AI assistants and agents.'
 finops:
 - has_sources: true
   method: derived
-  name: Nextroll Finops
+  name: NextRoll Finops
   primary_unit: ''
   service_category: ''
   slug: nextroll-finops
@@ -324,26 +353,37 @@ overview: 'NextRoll is listed with 9 APIs on the [APIs.io](https://apis.io/) net
   The NextRoll catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  NextRoll''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
+  NextRoll''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
-- name: Nextroll Plans
+- name: NextRoll Plans
   plan_count: 7
   slug: nextroll-plans
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Nextroll Rate Limits
+  name: NextRoll Rate Limits
   slug: nextroll-rate-limits
 scopes:
-- name: Nextroll Scopes
+- name: NextRoll Scopes
   scope_count: 2
   slug: nextroll-scopes
   summary_line: 2 scopes · authorizationCode/implicit/password
 score:
   band: strong
-  composite: 61.8
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 56.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.31
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -351,12 +391,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 45.3
     developer_ergonomics: 49.4
     discoverability: 80.0
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -364,7 +404,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.8
+  previous_composite: 61.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -375,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -385,19 +425,19 @@ score:
 screenshot: https://apis.io/screenshots/nextroll/nextroll-2026-08-07T185216.png
 security:
 - kind: authentication
-  name: Nextroll Authentication
+  name: NextRoll Authentication
   slug: nextroll-authentication
   summary_line: oauth2/apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Nextroll Domain Security
+  name: NextRoll Domain Security
   slug: nextroll-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nextroll Vulnerability Disclosure
+  name: NextRoll Vulnerability Disclosure
   slug: nextroll-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Nextroll Trust Center
+  name: NextRoll Trust Center
   slug: nextroll-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 skill_count: 5

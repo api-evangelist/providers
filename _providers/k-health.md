@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/k-health-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/k-health/privacy/k-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/k-health-privacy-policy.yml
 created: '2026-07-17'
 description: K Health is a clinical AI and virtual primary care company founded in 2016 and headquartered in New York City. Its platform pairs an AI-led symptom investigation and intake engine with a 24/7 team of credentialed clinicians to deliver primary care, urgent care, mental health, and medical weight management. K Health licenses its clinical AI to health systems — including Cedars-Sinai, Mayo Clinic, Hackensack Meridian Health, Hartford HealthCare, Mass General Brigham, and Northwell Health — where it triages patients, combines intake with EMR data (Epic/MyChart), and automates clinical documentation. The company has raised more than $380M and was valued at roughly $900M as of 2024. K Health is a B2B2C consumer health application with no public developer API; integrations are handled through partners such as Health Gorilla for lab ordering. This profile was surfaced as a ggv-capital portfolio lead and enriched with verified public identity, link, and domain-security signals.
 image: https://images.ctfassets.net/xjguvgiou493/5QaOUQy7l5qjFFKB4Jpz48/aaafc6453f5f64b613c141ffcc03f7bd/khealth-logo.svg
@@ -84,13 +93,24 @@ network: true
 overview: 'K Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Telehealth, and Clinical AI.
 
 
-  K Health''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 14
+  K Health''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 2
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 11.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.97
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,26 +118,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 2.6
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 10.6
+  previous_composite: 11.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

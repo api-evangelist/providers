@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -86,6 +90,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/polaris-industries-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/polaris-industries/terms/polaris-industries-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/polaris-industries-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/polaris-industries/privacy/polaris-industries-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/polaris-industries-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/polaris-industries/eligibility/polaris-industries-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/polaris-industries-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/polaris-industries/ai-preferences/polaris-industries-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/polaris-industries-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/polaris-industries/data-license/polaris-industries-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/polaris-industries-data-license.yml
 coverage:
   checked: '2026-08-28'
   detail: 'Polaris Inc. runs a live API gateway at api.polaris.com (IBM DataPower / API Connect behind Cloudflare, x-backside-transport: FAIL FAIL) that answers HTTP 500 with a zero-length body to every anonymous path, and there is no developer hostname at all — developer.polaris.com and developers.polaris.com are NXDOMAIN — so the gateway is a private backend for the RIDE COMMAND app and the polarisportal.com dealer portal, not a published developer program; the only Polaris-served document reachable without credentials is the OpenID Connect discovery for the dealer portal''s Auth0 tenant.'
@@ -113,7 +142,7 @@ network: true
 overview: 'Polaris Industries is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 1000, Manufacturing, Power-Sports, Automotive, and Consumer Products.
 
 
-  Polaris Industries'' developer surface includes authentication and 9 more developer resources.'
+  Polaris Industries'' developer surface includes authentication and 14 more developer resources.'
 press:
 - date: ''
   title: Polaris Announces First Shipment of All Electric RANGER ...
@@ -130,7 +159,7 @@ press:
 - date: ''
   title: Polaris Industries is selling Indian Motorcycle
   url: https://www.ktiv.com/2025/10/14/polaris-industries-is-selling-indian-motorcycle/
-random_paper: 9
+random_paper: 7
 scopes:
 - name: Polaris Industries Scopes
   scope_count: 14
@@ -138,9 +167,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 16.8
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 15.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.21
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -148,7 +188,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 11.9
@@ -161,7 +201,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.8
+  previous_composite: 18.2
   provenance:
     conformance: first-party
   regulatory:
@@ -169,9 +209,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

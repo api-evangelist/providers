@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 2
@@ -349,6 +353,21 @@ common:
   title: ''
   type: Community
   url: https://github.com/orgs/apiman/discussions
+- group: commercial
+  href: https://artifacts.apis.io/apiman/terms/apiman-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiman-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/apiman/deprecation/apiman-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/apiman-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiman/data-license/apiman-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiman-data-license.yml
 created: '2026-03-25'
 description: Apiman is an open source API management platform featuring a REST API, manager UI, and standalone developer portal with multi-tenancy, events, notifications, permissions, and approval workflows. It provides extensible API gateway capabilities through a simple Java plugin architecture with support for policies, plans, organizations, and client management.
 examples:
@@ -404,13 +423,13 @@ modified: '2026-09-06'
 name: Apiman
 nav: Providers
 network: true
-overview: 'Apiman publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Blobs API, Developers API, and 13 more. Tagged areas include API Gateway, API Management, Developer Portal, Java, and Open Source.
+overview: 'Apiman publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Actions API, Blobs API, Developers API, and 13 more. Tagged areas include API Gateway, API Management, Developer Portal, Java, and Open Source.
 
 
   The Apiman catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apiman''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 30 more developer resources.'
+  Apiman''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 33 more developer resources.'
 plans:
 - name: Apiman Plans Pricing
   plan_count: 0
@@ -434,26 +453,48 @@ rules:
   slug: apiman-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: base
+      contribution: 3.08
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 28.0
-    contract_quality: 52.2
+    contract_quality: 56.8
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 44.2
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -470,8 +511,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

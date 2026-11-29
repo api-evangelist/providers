@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.3
-  scored_at: '2026-11-06'
+  score: 63.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 261
+- acting_count: 255
   human_in_the_loop: 5
   name: Scope3 Agentic Access
   operation_count: 466
   slug: scope3-agentic-access
-  summary_line: 466 operations · 261 acting · 5 human-in-the-loop
+  summary_line: 466 operations · 255 acting · 5 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://aiapi.scope3.com
@@ -1298,7 +1302,7 @@ modified: '2026-08-13'
 name: Scope3
 nav: Providers
 network: true
-overview: 'Scope3 publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Impact Measurement API, Benchmarks API, Creative API, and 48 more. Tagged areas include Company, Enterprise, Advertising, Carbon Emissions, and Sustainability.
+overview: 'Scope3 publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including AI Impact Measurement API, Benchmarks API, Creative API, and 48 more. Tagged areas include Company, Enterprise, Advertising, Carbon Emissions, and Sustainability.
 
 
   The Scope3 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1312,7 +1316,7 @@ plans:
 - name: Scope3 Price Estimates
   plan_count: 0
   slug: scope3-price-estimates
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Scope3 Rate Limits
@@ -1337,23 +1341,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.8
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 62.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.66
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 56.4
+    contract_quality: 57.3
     developer_ergonomics: 85.7
     discoverability: 78.6
-    operational_transparency: 65.8
-  previous_composite: 70.0
+    operational_transparency: 61.9
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1369,9 +1390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

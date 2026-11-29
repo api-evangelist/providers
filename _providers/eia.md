@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 53
   human_in_the_loop: 0
-  name: Eia Agentic Access
+  name: EIA Agentic Access
   operation_count: 278
   slug: eia-agentic-access
-  summary_line: 278 operations
+  summary_line: 278 operations · 53 acting
 api_count: 1
 apis:
 - description: EIA's bulk data distribution surface, served from the same api.eia.gov host as APIv2 but requiring no API key whatsoever. A single manifest at /bulk/manifest.txt returns a JSON catalog of every bulk d
@@ -137,6 +141,50 @@ collections:
   name: EIA APIv2
   slug: open-eia-api-v2
 common:
+- group: build
+  href: https://artifacts.apis.io/eia/packages/eia-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/eia-packages.yml
+- group: build
+  href: https://artifacts.apis.io/eia/packages/eia-packages.yml
+  title: ''
+  type: Packages
+  url: packages/eia-packages.yml
+- group: other
+  title: ''
+  type: X-Coverage
+  url: https://api.eia.gov/openapi.json
+- group: design
+  href: https://artifacts.apis.io/eia/rules/eia-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eia-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eia/json-ld/eia-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/eia-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/eia/vocabulary/eia-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/eia-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/eia/mcp/eia-mcp.yml
+  title: ''
+  type: X-MCPServerCandidate
+  url: mcp/eia-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/eia/hosts/eia-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eia-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/eia/vendors/eia-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eia-vendors.yml
 - group: other
   href: https://artifacts.apis.io/eia/capabilities/eia-capability-edges.yml
   title: ''
@@ -241,11 +289,6 @@ common:
   title: ''
   type: Copyright
   url: https://www.eia.gov/about/copyrights_reuse.php
-- group: build
-  href: https://artifacts.apis.io/eia/packages/eia-packages.yml
-  title: ''
-  type: Packages
-  url: packages/eia-packages.yml
 - group: agent
   href: https://artifacts.apis.io/eia/well-known/eia-well-known.yml
   title: ''
@@ -261,11 +304,6 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/eia-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/eia/llms/eia-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/eia-llms.txt
 - group: other
   href: https://artifacts.apis.io/eia/overlays/eia-api-v2-overlay.yaml
   title: ''
@@ -338,67 +376,114 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/eia/terms/eia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eia/privacy/eia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eia-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/eia/deprecation/eia-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/eia-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eia/eligibility/eia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eia/data-license/eia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eia-data-license.yml
+coverage:
+  checked: '2026-11-09'
+  detail: API endpoints require an API key which is only obtainable via a registration form.
+  evidence:
+  - status: 403
+    url: https://api.eia.gov/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-27'
 description: The U.S. Energy Information Administration (EIA) is the independent statistical and analytical agency within the U.S. Department of Energy, created by the Department of Energy Organization Act of 1977, that collects, analyzes, and disseminates energy information for the United States. EIA sits at the measurement layer of the American energy value chain rather than the operating layer - it does not generate, transmit, distribute, or retail energy, and it does not regulate anyone. Instead it compels the industry to report through mandatory survey forms (EIA-860, EIA-861, EIA-923, EIA-176, EIA-914, EIA-930 and dozens more) and then publishes the result as the reference statistics for electricity, natural gas, petroleum, coal, nuclear, renewables, emissions, and international energy. EIA's API posture is the strongest of any organization in this sector and a genuine benchmark for government data anywhere. The Open Data APIv2 at api.eia.gov/v2 is a fully RESTful, self-documenting,
   hierarchically routed API covering more than two million time series, described by a real downloadable OpenAPI 3.0.0 contract carrying 225 paths and 278 operations, opened by a free API key that is emailed automatically from a public registration form with no review, no accreditation, and no licence to sign. A companion bulk download facility at api.eia.gov/bulk serves the same data as manifest-indexed zip archives and requires no key at all. The split that defines this sector is absolute here. EIA's market, system, and grid data is wide open - hourly balancing-authority demand and interchange, wholesale and spot prices, generator-level capacity and operations - while EIA publishes no consumer energy data API of any kind. There is no Green Button, no ESPI, no Download My Data, no Connect My Data, no consent flow, and no customer usage or billing endpoint, because individual customer data is never collected by EIA in the first place; its surveys arrive already aggregated from utilities
   and are further protected by statutory confidentiality. EIA is therefore the clearest instance of the recurring finding in this series - a federal data agency that publishes a far better documented, far more accessible API than the regulated utilities whose numbers it reports.
 image: https://www.eia.gov/global/images/logos/eia_logo_print.png
+jsonld:
+- class_count: 18
+  name: Eia Context
+  property_count: 31
+  slug: eia-context
 layout: provider
-mcp_servers:
-- description: 'EIA publishes NO first-party MCP server, and no hosted/remote MCP endpoint exists on
-
-    api.eia.gov or www.eia.gov. What does exist is a real community MCP layer over APIv2:
-
-    two independently maintained '
-  name: No first-party MCP server; two community stdio servers over APIv2, plus a derived candidate tool set
-  slug: no-first-party-mcp-server-two-community-stdio-servers-over-apiv2-plus-a-derived-candidate-tool-set
 modified: '2026-07-27'
 name: EIA
 nav: Providers
 network: true
-overview: 'EIA publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including AEO API, COAL API, CRUD IMPORTS API, and 14 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Natural Gas.
+overview: 'EIA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AEO API, COAL API, CRUD IMPORTS API, and 14 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Natural Gas.
 
 
-  The EIA catalog on APIs.io includes 1 Spectral governance ruleset.
+  The EIA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EIA''s developer surface includes authentication, developer portal, documentation, signup flow, developer console, tooling, API reference, and 38 more developer resources.'
-random_paper: 15
+  EIA''s developer surface includes authentication, developer portal, documentation, signup flow, developer console, tooling, API reference, and 50 more developer resources.'
+random_paper: 17
 rate_limits:
-- limit_count: 2
-  name: Eia Rate Limits
+- limit_count: 3
+  name: EIA Rate Limits
   slug: eia-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: EIA API Rules
-  rule_count: 51
+  rule_count: 52
   severity_counts:
-    error: 45
+    error: 46
     hint: 0
     info: 1
     warn: 5
   slug: eia-rules
 score:
-  band: developing
-  composite: 49.8
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.2
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.83
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 49.5
-    catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    artifact_dirs: 42
+    catalog_earned: 65.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
-    contract_governance: 18.2
-    contract_quality: 47.1
-    developer_ergonomics: 66.1
-    discoverability: 71.7
-    operational_transparency: 57.9
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 59.5
+    developer_ergonomics: 73.2
+    discoverability: 75.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -406,7 +491,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.8
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -423,8 +508,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -432,24 +517,24 @@ score:
 screenshot: https://apis.io/screenshots/eia/eia-2026-08-07T164749.png
 security:
 - kind: authentication
-  name: Eia Authentication
+  name: EIA Authentication
   slug: eia-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Eia Domain Security
+  name: EIA Domain Security
   slug: eia-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Eia Vulnerability Disclosure
+  name: EIA Vulnerability Disclosure
   slug: eia-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: Bulk-download EIA datasets without an API key
   slug: eia-bulk-download
-- name: Discover and query an EIA dataset
+- name: discover-and-query-an-eia-dataset
   slug: eia-discover-and-query-a-dataset
-- name: Pull hourly grid operating data from EIA
+- name: pull-hourly-grid-operating-data-from-eia
   slug: eia-hourly-grid-operating-data
 slug: eia
 tags:

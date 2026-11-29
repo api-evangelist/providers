@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.9
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -1125,6 +1129,11 @@ collections:
   name: Polygon Crypto REST Aggregates Tickers API
   slug: open-polygon-tickers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/massive-com/capabilities/massive-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/massive-com-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -1398,6 +1407,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/polygon-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/massive-com/privacy/massive-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/massive-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/massive-com/eligibility/massive-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/massive-com-eligibility.yml
 created: '2026-05-28'
 description: Polygon (Polygon.io, rebranded as Massive in early 2026) provides real-time and historical market data APIs across US stocks, options, indices, forex, cryptocurrencies, and futures. Coverage is delivered through REST endpoints and WebSocket streams under a single api.polygon.io surface plus an S3 flat files product, with tiered subscription plans for retail developers and Business contracts for redistribution and exchange-licensed data.
 examples:
@@ -1491,15 +1510,15 @@ overview: 'Massive (formerly Polygon.io) publishes 70 API contracts indexed on t
   The Massive (formerly Polygon.io) catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Massive (formerly Polygon.io)''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, signup flow, and 52 more developer resources.'
+  Massive (formerly Polygon.io)''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, signup flow, and 55 more developer resources.'
 plans:
-- name: Massive Com Price Estimates
+- name: Massive (formerly Polygon.io) Price Estimates
   plan_count: 0
   slug: massive-com-price-estimates
 - name: Polygon Plans Pricing
   plan_count: 7
   slug: polygon-plans-pricing
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Polygon Rate Limits
@@ -1547,35 +1566,46 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 58.7
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 55.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.61
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 77.6
+    contract_quality: 74.8
     developer_ergonomics: 56.1
     discoverability: 80.0
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.9
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 98.4
+      marker_coverage: 0.0
       total: 63
     mcp: first-party
     skills: derived
@@ -1584,10 +1614,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

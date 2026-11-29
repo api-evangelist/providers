@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lap-coffee-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lap-coffee/terms/lap-coffee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lap-coffee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lap-coffee/privacy/lap-coffee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lap-coffee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lap-coffee/eligibility/lap-coffee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lap-coffee-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lap-coffee/ai-preferences/lap-coffee-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lap-coffee-ai-preferences.yml
 created: '2026-07-17'
 description: 'LAP Coffee (Life Among People) is a Berlin-founded specialty coffee retail chain operated by Micro Retail Technologies MRT GmbH. It opened its first store in Berlin Mitte in August 2023 and has grown to a network of neighbourhood cafes across Berlin, with further locations and openings in Cologne, Frankfurt, Munich and Hamburg. LAP serves locally roasted specialty coffee at everyday prices from small, high-throughput stores, and runs a consumer mobile app (LAP: Everyday Coffee) for pre-ordering, in-store pickup, a stamps and rewards loyalty program, gifting and referrals, replacing an earlier Apple/Google Wallet stamp pass. LAP is backed by HV Capital. As of this enrichment pass LAP publishes no public developer program, API, SDK or developer documentation; its technology surface is the consumer app, the order.lap.coffee deep-link service and a Webflow marketing site.'
 image: https://cdn.prod.website-files.com/6486f424f96e22d43c4d3612/678d004bf7f2025c6ec5e0ac_LAP%20Coffee%20Dynamic%2019.jpg
@@ -117,13 +141,24 @@ network: true
 overview: 'LAP Coffee is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Coffee, Retail, and Food and Beverage.
 
 
-  LAP Coffee''s developer surface includes support and 14 more developer resources.'
-random_paper: 18
+  LAP Coffee''s developer surface includes support and 18 more developer resources.'
+random_paper: 16
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.66
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,7 +166,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -145,7 +180,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 10.8
+  previous_composite: 11.7
   provenance:
     mcp: first-party
   regulatory:
@@ -153,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,7 +199,7 @@ score:
 screenshot: https://apis.io/screenshots/lap-coffee/lap-coffee-2026-07-25T224531.png
 security:
 - kind: domain-security
-  name: Lap Coffee Domain Security
+  name: LAP Coffee Domain Security
   slug: lap-coffee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lap-coffee

@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -52,63 +56,65 @@ agentic_access:
   summary_line: 116 operations · 58 acting
 api_count: 20
 apis:
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Account API from Sonetel — 11 operation(s) for account.
   name: Sonetel Account API
   slug: sonetel-account-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Ai Integration API from Sonetel — 4 operation(s) for ai integration.
   name: Sonetel Ai Integration API
   slug: sonetel-ai-integration-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Ai Service API from Sonetel — 8 operation(s) for ai service.
   name: Sonetel Ai Service API
   slug: sonetel-ai-service-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://api.sonetel.com
+  baseurl_source: contract
   description: The App View Settings API from Sonetel — 1 operation(s) for app view settings.
   name: Sonetel App View Settings API
   slug: sonetel-app-view-settings-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Business API from Sonetel — 2 operation(s) for business.
   name: Sonetel Business API
   slug: sonetel-business-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Call Recording API from Sonetel — 4 operation(s) for call recording.
   name: Sonetel Call Recording API
   slug: sonetel-call-recording-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Country API from Sonetel — 1 operation(s) for country.
   name: Sonetel Country API
   slug: sonetel-country-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Filemgr API from Sonetel — 6 operation(s) for filemgr.
   name: Sonetel Filemgr API
   slug: sonetel-filemgr-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Globaldata API from Sonetel — 3 operation(s) for globaldata.
   name: Sonetel Globaldata API
   slug: sonetel-globaldata-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Internal API from Sonetel — 2 operation(s) for internal.
   name: Sonetel Internal API
   slug: sonetel-internal-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Make Calls API from Sonetel — 1 operation(s) for make calls.
   name: Sonetel Make Calls API
   slug: sonetel-make-calls-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Numberstocksummary API from Sonetel — 2 operation(s) for numberstocksummary.
   name: Sonetel Numberstocksummary API
   slug: sonetel-numberstocksummary-api
@@ -117,37 +123,37 @@ apis:
   description: The Oauth API from Sonetel — 1 operation(s) for oauth.
   name: Sonetel OAuth API
   slug: sonetel-oauth-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Prompt API from Sonetel — 5 operation(s) for prompt.
   name: Sonetel Prompt API
   slug: sonetel-prompt-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Textmgr API from Sonetel — 19 operation(s) for textmgr.
   name: Sonetel Textmgr API
   slug: sonetel-textmgr-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Transcription API from Sonetel — 2 operation(s) for transcription.
   name: Sonetel Transcription API
   slug: sonetel-transcription-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Tts API from Sonetel — 2 operation(s) for tts.
   name: Sonetel Tts API
   slug: sonetel-tts-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The Usage API from Sonetel — 2 operation(s) for usage.
   name: Sonetel Usage API
   slug: sonetel-usage-api
-- baseURL: https://api.sonetel.com/SonetelAuth/beta
-  baseurl_source: declared
+- baseURL: https://public-api.sonetel.com
+  baseurl_source: contract
   description: The User API from Sonetel — 1 operation(s) for user.
   name: Sonetel User API
   slug: sonetel-user-api
-artifact_total: 54
+artifact_total: 55
 common:
 - group: other
   href: https://artifacts.apis.io/sonetel/capabilities/sonetel-capability-edges.yml
@@ -329,6 +335,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sonetel
+- group: commercial
+  href: https://artifacts.apis.io/sonetel/terms/sonetel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sonetel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sonetel/privacy/sonetel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sonetel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sonetel/eligibility/sonetel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sonetel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sonetel/ai-preferences/sonetel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sonetel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sonetel/data-license/sonetel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sonetel-data-license.yml
 created: '2026-10-09'
 description: Sonetel provides business phone numbers and communication services for entrepreneurs and small businesses, offering local phone numbers in 78 countries that ring in the Sonetel app for iPhone and Android or forward to any phone worldwide, with SMS on some number types, call recording, AI call summaries, call scoring and suggested follow-up emails. Sonetel publishes a developer API documented at docs.sonetel.com (Stoplight-hosted), with its API docs source maintained in the Sonetel GitHub organization.
 finops:
@@ -389,6 +420,9 @@ json_schemas:
 - name: User-Update
   property_count: 11
   slug: sonetel-user-update
+- name: view_settings
+  property_count: 3
+  slug: sonetel-view-settings
 - name: Voiceapp
   property_count: 13
   slug: sonetel-voiceapp
@@ -405,13 +439,13 @@ modified: '2026-10-09'
 name: Sonetel
 nav: Providers
 network: true
-overview: 'Sonetel publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Ai Integration API, Ai Service API, and 16 more. Tagged areas include Company, Telephony, Phone Numbers, VoIP, and Communications.
+overview: 'Sonetel publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Ai Integration API, Ai Service API, and 16 more. Tagged areas include Company, Telephony, Phone Numbers, VoIP, and Communications.
 
 
   The Sonetel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sonetel''s developer surface includes sandbox, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
+  Sonetel''s developer surface includes sandbox, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Sonetel Plans Pricing
   plan_count: 3
@@ -419,7 +453,7 @@ plans:
 - name: Sonetel Price Estimates
   plan_count: 0
   slug: sonetel-price-estimates
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Sonetel Rate Limits
@@ -456,24 +490,47 @@ scopes:
   slug: sonetel-scopes
   summary_line: 2 scopes · password
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.77
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 62.2
-    developer_ergonomics: 42.3
-    discoverability: 79.5
-    operational_transparency: 10.5
-  previous_composite: 60.2
+    contract_quality: 69.4
+    developer_ergonomics: 56.5
+    discoverability: 80.4
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -489,10 +546,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 31.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

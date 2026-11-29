@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 53.5
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: The Content API is Prismic's primary read surface. It queries published documents from a repository with a bracketed filter language (`q`), orderings, locale selection, link expansion (`fetchLinks`) a
@@ -253,6 +257,31 @@ common:
   title: ''
   type: FinOps
   url: finops/prismic-finops.md
+- group: commercial
+  href: https://artifacts.apis.io/prismic/terms/prismic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prismic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prismic/privacy/prismic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prismic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prismic/compliance/prismic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prismic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/prismic/eligibility/prismic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prismic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prismic/ai-preferences/prismic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prismic-ai-preferences.yml
 created: 2026-06-14
 description: 'Prismic is a headless CMS and page builder that lets marketing teams create and manage website content independently while developers work in their preferred stack. Content is modelled as custom types and reusable "slices", authored in a visual Page Builder or locally in Slice Machine, and delivered over a CDN-backed API. Prismic runs seven public HTTP APIs across four hosts: a Content API and Repository API for reads, a beta Tags API, a Types API for content models, an Asset API for the media library, a Migration API for bulk content creation, and a read-only GraphQL endpoint whose schema is generated per repository from the customer''s own content model. Every read is addressed to a content "ref" naming a specific published version. Prismic also ships a first-party CLI, a published Agent Skill, and a remote OAuth-protected MCP server with sixteen tools, and supports Next.js, Nuxt and SvelteKit with first-party rendering components.'
 finops:
@@ -273,7 +302,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.prismic.io over HTTP requiring OAuth; 16 tools listed.
   name: Prismic MCP Server
   slug: prismic-mcp-server
-modified: 2026-08-13
+modified: '2026-08-13'
 name: Prismic
 nav: Providers
 network: true
@@ -283,7 +312,7 @@ overview: 'Prismic is listed with 8 APIs on the [APIs.io](https://apis.io/) netw
   The Prismic catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Prismic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Prismic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Prismic Plans Pricing
   plan_count: 7
@@ -291,16 +320,27 @@ plans:
 - name: Prismic Price Estimates
   plan_count: 0
   slug: prismic-price-estimates
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Prismic Rate Limits
   slug: prismic-rate-limits
 score:
   band: exemplar
-  composite: 72.8
+  composite: 71.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 68.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.89
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -308,13 +348,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 45.8
     developer_ergonomics: 90.5
-    discoverability: 86.7
-    operational_transparency: 84.2
-  previous_composite: 72.8
+    discoverability: 80.0
+    operational_transparency: 83.3
+  previous_composite: 71.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -325,8 +365,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

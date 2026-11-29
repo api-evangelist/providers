@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 138
-  human_in_the_loop: 25
-  name: Kisi Agentic Access
+  human_in_the_loop: 13
+  name: KISI Agentic Access
   operation_count: 227
   slug: kisi-agentic-access
-  summary_line: 227 operations · 138 acting · 25 human-in-the-loop
+  summary_line: 227 operations · 138 acting · 13 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.kisi.io
@@ -581,12 +585,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/kisi-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/kisi/terms/kisi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kisi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kisi/privacy/kisi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kisi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kisi/eligibility/kisi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kisi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kisi/ai-preferences/kisi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kisi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kisi/data-license/kisi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kisi-data-license.yml
 created: '2026-07-17'
 description: Kisi is a cloud-based physical access control platform that combines hardware controllers and readers with software dashboards and a full REST API to manage building access, doors, locks, elevators, groups, members, access cards, visitor management, video surveillance, and security analytics. The Kisi API (OpenAPI 3.1, production host https://api.kisi.io) exposes 227 operations across 47 resource families, with header/OAuth2 authentication, offset/limit pagination, documented rate limits, RFC 8594 deprecation signaling, and a published Trust Center (SOC 2 Type 2, ISO/IEC 27001:2022, GDPR, NDAA). Kisi is a Point Nine portfolio company; this profile was enriched from Kisi's public developer surface.
 finops:
 - has_sources: true
   method: derived
-  name: Kisi Finops
+  name: KISI Finops
   primary_unit: device
   service_category: ''
   slug: kisi-finops
@@ -597,24 +626,24 @@ modified: '2026-07-20'
 name: KISI
 nav: Providers
 network: true
-overview: 'KISI publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendars API, Cameras API, Card assignments API, and 45 more. Tagged areas include Company, Physical Access Control, Security, Identity, and IoT.
+overview: 'KISI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Calendars API, Cameras API, Card assignments API, and 45 more. Tagged areas include Company, Physical Access Control, Security, Identity, and IoT.
 
 
   The KISI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  KISI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  KISI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Kisi Plans Pricing
+- name: KISI Plans Pricing
   plan_count: 9
   slug: kisi-plans-pricing
-- name: Kisi Price Estimates
+- name: KISI Price Estimates
   plan_count: 0
   slug: kisi-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Kisi Rate Limits
+  name: KISI Rate Limits
   slug: kisi-rate-limits
 rules:
 - authorship: generated
@@ -630,29 +659,46 @@ rules:
     warn: 11
   slug: kisi-rules
 scopes:
-- name: Kisi Scopes
+- name: KISI Scopes
   scope_count: 0
   slug: kisi-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.3
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.95
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 54.5
+    contract_quality: 64.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 58.1
+    operational_transparency: 26.2
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -668,9 +714,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -678,15 +724,15 @@ score:
 screenshot: https://apis.io/screenshots/kisi/kisi-2026-07-25T223853.png
 security:
 - kind: authentication
-  name: Kisi Authentication
+  name: KISI Authentication
   slug: kisi-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Kisi Domain Security
+  name: KISI Domain Security
   slug: kisi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Kisi Trust Center
+  name: KISI Trust Center
   slug: kisi-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3

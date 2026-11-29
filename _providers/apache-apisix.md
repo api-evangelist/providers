@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 40
+- acting_count: 39
   human_in_the_loop: 0
-  name: Apache Apisix Agentic Access
+  name: Apache APISIX Agentic Access
   operation_count: 76
   slug: apache-apisix-agentic-access
-  summary_line: 76 operations · 40 acting
+  summary_line: 76 operations · 39 acting
 api_count: 2
 apis:
 - description: Apache APISIX provides rich traffic management features including load balancing, dynamic upstream configuration, canary releases, circuit breaking, authentication, observability plugins, and more. It
@@ -372,6 +376,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-apisix-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-apisix/terms/apache-apisix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-apisix-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-apisix/data-license/apache-apisix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-apisix-data-license.yml
 created: '2026-03-18'
 description: Apache APISIX is a dynamic, real-time, high-performance cloud-native API gateway built on NGINX and etcd, developed by the Apache Software Foundation. It supports Lua and multi-language plugins for traffic management, authentication, observability, and security. APISIX provides a RESTful Admin API for dynamic configuration of routes, upstreams, services, consumers, SSL certificates, and plugins, and a Control API for health monitoring and schema introspection.
 examples:
@@ -429,7 +443,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Apisix Finops
+  name: Apache APISIX Finops
   primary_unit: request
   service_category: API
   slug: apache-apisix-finops
@@ -522,21 +536,21 @@ modified: '2026-05-19'
 name: Apache APISIX
 nav: Providers
 network: true
-overview: 'Apache APISIX publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consumer Groups API, Consumers API, Diagnostics API, and 15 more. Tagged areas include Apache, API Gateway, Cloud-Native, Kubernetes, and Lua.
+overview: 'Apache APISIX publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Consumer Groups API, Consumers API, Diagnostics API, and 15 more. Tagged areas include Apache, API Gateway, Cloud-Native, Kubernetes, and Lua.
 
 
   The Apache APISIX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache APISIX''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, Stack Overflow tag, and 31 more developer resources.'
+  Apache APISIX''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, Stack Overflow tag, and 33 more developer resources.'
 plans:
-- name: Apache Apisix Plans Pricing
+- name: Apache APISIX Plans Pricing
   plan_count: 3
   slug: apache-apisix-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Apache Apisix Rate Limits
+  name: Apache APISIX Rate Limits
   slug: apache-apisix-rate-limits
 rules:
 - authorship: generated
@@ -564,9 +578,31 @@ rules:
   slug: apache-apisix-spectral-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: base
+      contribution: 5.9
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.52
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -574,16 +610,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 56.0
+    contract_quality: 63.0
     developer_ergonomics: 41.7
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 47.2
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     contracts:
@@ -597,8 +633,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -606,15 +642,15 @@ score:
 screenshot: https://apis.io/screenshots/apache-apisix/apache-apisix-2026-06-20T172044.png
 security:
 - kind: authentication
-  name: Apache Apisix Authentication
+  name: Apache APISIX Authentication
   slug: apache-apisix-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apache Apisix Domain Security
+  name: Apache APISIX Domain Security
   slug: apache-apisix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Apisix Vulnerability Disclosure
+  name: Apache APISIX Vulnerability Disclosure
   slug: apache-apisix-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-apisix

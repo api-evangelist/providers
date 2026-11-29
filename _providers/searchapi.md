@@ -26,40 +26,59 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.2
-  scored_at: '2026-11-06'
+  score: 61.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://www.searchapi.io/api/v1/search
   baseurl_source: declared
   description: REST API returning structured JSON search results across 100+ engines (Google, Bing, Maps, News, Scholar, Images, Shopping, Trends, Jobs, YouTube, Amazon, Walmart, eBay). Single /api/v1/search endpoin
   name: SearchApi SERP API
+  phrasing_intents:
+  - id: search
+    intent: Search the web through a chosen engine
+    question: How do I run a real-time web search through Google?
+  phrasing_ops: 1
   slug: searchapi-serp-api
 - baseURL: https://www.searchapi.io/api/v1
   baseurl_source: declared
   description: The two account-management endpoints SearchApi documents alongside its SERP surface. GET /api/v1/me returns the calling key's monthly allowance, month-to-date usage, remaining credits, searches made i
   name: SearchApi Account & Analytics API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my account usage and rate limit
+    question: How many searches have I made this hour?
+  phrasing_ops: 1
   slug: searchapi-account-analytics-api
 - baseURL: https://www.searchapi.io/api/v1/search
   baseurl_source: declared
   description: Aggregated performance and error analytics for the account's own searches.
   name: SearchApi Analytics API
+  phrasing_intents:
+  - id: getSearchAnalytics
+    intent: Get aggregated search analytics
+    question: How many searches did my account run last month?
+  phrasing_ops: 1
   slug: searchapi-analytics-api
 artifact_total: 18
 collections:
@@ -70,6 +89,11 @@ collections:
   name: SearchApi SERP API
   slug: open-searchapi-search-api
 common:
+- group: other
+  href: https://artifacts.apis.io/searchapi/capabilities/searchapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/searchapi-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -239,12 +263,42 @@ common:
   title: ''
   type: OpenCollection
   url: collections/searchapi-search-api.opencollection.json
+- group: commercial
+  href: https://artifacts.apis.io/searchapi/terms/searchapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/searchapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/searchapi/privacy/searchapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/searchapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/searchapi/compliance/searchapi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/searchapi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/searchapi/eligibility/searchapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/searchapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/searchapi/ai-preferences/searchapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/searchapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/searchapi/data-license/searchapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/searchapi-data-license.yml
 created: '2026-07-23'
 description: SearchApi is a real-time SERP and search-data API that gives applications and AI agents structured access to results from 100+ search engines — Google Search, Google Maps, Google News, Google Scholar, Google Images, Google Shopping, Google Trends, Google Jobs, YouTube, Bing, Baidu, and marketplace engines like Amazon, Walmart, and eBay — returning clean JSON instead of scraped HTML. It handles proxy rotation, CAPTCHA solving, and geographic/locale targeting server-side, and ships an MCP server plus "use-case bundles" that group selected endpoints around a job so agents can be handed a capability rather than a whole catalog. Used for SEO/rank tracking, market and price intelligence, RAG grounding, and agentic research workflows.
 finops:
 - has_sources: true
   method: derived
-  name: Searchapi Finops
+  name: SearchApi Finops
   primary_unit: searches
   service_category: ''
   slug: searchapi-finops
@@ -265,18 +319,18 @@ overview: 'SearchApi is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The SearchApi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SearchApi''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, changelog, and 30 more developer resources.'
+  SearchApi''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, changelog, and 37 more developer resources.'
 plans:
-- name: Searchapi Plans Pricing
+- name: SearchApi Plans Pricing
   plan_count: 9
   slug: searchapi-plans-pricing
-- name: Searchapi Price Estimates
+- name: SearchApi Price Estimates
   plan_count: 0
   slug: searchapi-price-estimates
 random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Searchapi Rate Limits
+  name: SearchApi Rate Limits
   slug: searchapi-rate-limits
 rules:
 - authorship: generated
@@ -292,15 +346,26 @@ rules:
     warn: 1
   slug: searchapi-rules
 scopes:
-- name: Searchapi Scopes
+- name: SearchApi Scopes
   scope_count: 1
   slug: searchapi-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 57.8
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 54.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.18
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -310,11 +375,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 13.9
+    contract_quality: 16.9
     developer_ergonomics: 51.8
     discoverability: 80.0
-    operational_transparency: 65.8
-  previous_composite: 57.8
+    operational_transparency: 61.9
+  previous_composite: 57.2
   provenance:
     conformance: first-party
     contracts:
@@ -333,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -344,15 +409,15 @@ score:
 screenshot: https://apis.io/screenshots/searchapi/searchapi-2026-08-17T081744.png
 security:
 - kind: authentication
-  name: Searchapi Authentication
+  name: SearchApi Authentication
   slug: searchapi-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Searchapi Domain Security
+  name: SearchApi Domain Security
   slug: searchapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Searchapi Trust Center
+  name: SearchApi Trust Center
   slug: searchapi-trust-center
   summary_line: ISO/IEC 27001:2022, GDPR, SOC 2, PCI DSS, HIPAA, FedRAMP
 skill_count: 3

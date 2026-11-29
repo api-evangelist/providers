@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +78,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dialogus-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/dialogus/terms/dialogus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dialogus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dialogus/privacy/dialogus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dialogus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dialogus/compliance/dialogus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dialogus-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dialogus/eligibility/dialogus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dialogus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dialogus/data-license/dialogus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dialogus-data-license.yml
 created: '2026-07-17'
 description: Dialogus is a frontier AI voice lab building infrastructure for enterprise-grade voice agents that resolve, trace, and control every live conversation across phone systems, internal workflows, and customer systems. Its platform connects voice agents to phone systems, internal tools, databases, CRMs, and messaging channels, with human escalation flows, monitoring, and compliance built in. Agents run a Listen, Reason, Act, and Report loop that detects turns, silence, and intent, constrains the model with workflow state and policies, executes approved tools, and produces auditable transcripts and outcomes. Dialogus targets live customer support, phone order-taking into the POS, and past-due collections, and positions itself as SOC 2 compliant for live operations. Founded by ex-Google, Meta, and Microsoft engineers, it is a Y Combinator Summer 2026 company based in San Francisco.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dialogus.png
@@ -85,13 +114,24 @@ network: true
 overview: 'Dialogus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Voice Agents, AI Agents, Conversational AI, and Customer Service.
 
 
-  Dialogus'' developer surface includes support and 7 more developer resources.'
-random_paper: 16
+  Dialogus'' developer surface includes support and 12 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 15.9
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 17.9
+      score: 23.5
+      weight: 0.15
+    base: 17.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.12
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,12 +139,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -112,7 +152,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.9
+  previous_composite: 18.1
   provenance:
     conformance: first-party
   regulatory:
@@ -121,8 +161,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

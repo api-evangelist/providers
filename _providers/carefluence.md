@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The ONC-certified § 170.315(g)(10) Standardized API for Patient and Population Services. A HL7 FHIR R4 (4.0.1) RESTful server conforming to the US Core Implementation Guide v3.1.1, exposing 24 resourc
@@ -205,6 +209,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/carefluence-llms.txt
+- group: other
+  href: https://artifacts.apis.io/carefluence/compliance/carefluence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/carefluence-compliance.yml
 created: '2026-09-02'
 description: Carefluence is a US health-IT interoperability vendor whose product is an ONC-certified, FHIR-based Open API platform that EHR, telehealth, remote patient monitoring, HIE and health-analytics vendors license to reach regulatory compliance and to exchange clinical data with other systems. The Carefluence Open API R4 was certified on 2022-06-29 under CHPL ID 15.04.04.2657.Care.R4.01.0.220629 against ONC criteria 170.315 (d)(1,3,9-10,12-13) and (g)(4-7,9-10), including the § 170.315(g)(10) Standardized API for Patient and Population Services; the company states it was the first FHIR-based Open API product to earn ONC 2015 Edition certification, in July 2016, and was an early participant in the Argonaut Project. The platform is a FHIR R4 server (US Core IG v3.1.1, 24 resource types) fronted by a first-party SMART on FHIR OAuth 2.0 / OpenID Connect authorization server, with a data translator for HL7 v2 and C-CDA normalization, adapters for non-FHIR back ends, a built-in integration
   engine, an asynchronous FHIRops product, and an announced Model Context Protocol server for AI agents.
@@ -225,12 +234,12 @@ network: true
 overview: 'Carefluence is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Open API R4, and 1 more. Tagged areas include Company, Healthcare, Interoperability, FHIR, and HL7.
 
 
-  Carefluence''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
+  Carefluence''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
 plans:
 - name: Carefluence Plans Pricing
   plan_count: 0
   slug: carefluence-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Carefluence Rate Limits
@@ -242,9 +251,20 @@ scopes:
   summary_line: 51 scopes
 score:
   band: developing
-  composite: 44.0
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.23
+      facet: regulatory
+      mean: 12.1
+      score: 33.6
+      weight: 0.15
+    base: 41.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.71
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -252,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 38.7
+    contract_quality: 44.4
     developer_ergonomics: 66.1
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.0
+  previous_composite: 44.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -268,9 +288,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 38.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

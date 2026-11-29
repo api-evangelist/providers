@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Web portal for builders and developers in Vectren/CenterPoint Energy service territories in Indiana and Ohio. Provides self-service tools for ordering new gas and electric service, checking order stat
@@ -113,7 +117,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Vectren Finops
+  name: Vectren (CenterPoint Energy) Finops
   primary_unit: ''
   service_category: Utility
   slug: vectren-finops
@@ -134,7 +138,7 @@ overview: 'Vectren (CenterPoint Energy) is listed with 3 APIs on the [APIs.io](h
 
   Vectren (CenterPoint Energy)''s developer surface includes developer portal and 9 more developer resources.'
 plans:
-- name: Vectren Plans Pricing
+- name: Vectren (CenterPoint Energy) Plans Pricing
   plan_count: 1
   slug: vectren-plans-pricing
 press:
@@ -153,14 +157,25 @@ press:
 - date: ''
   title: $6 Billion Merger with CenterPoint Energy, Inc. | Experience
   url: https://www.bakerbotts.com/experience/v/vectren-corporation--6-billion-merger-wi
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Vectren Rate Limits
+  name: Vectren (CenterPoint Energy) Rate Limits
   slug: vectren-rate-limits
 score:
   band: emerging
-  composite: 11.9
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 13.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.67
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.0
@@ -170,21 +185,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 11.9
+    operational_transparency: 4.8
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -193,7 +209,7 @@ score:
 screenshot: https://apis.io/screenshots/vectren/vectren-2026-06-20T200948.png
 security:
 - kind: domain-security
-  name: Vectren Domain Security
+  name: Vectren (CenterPoint Energy) Domain Security
   slug: vectren-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: vectren

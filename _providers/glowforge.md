@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -94,6 +98,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/glowforge
+- group: commercial
+  href: https://artifacts.apis.io/glowforge/terms/glowforge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glowforge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glowforge/privacy/glowforge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glowforge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glowforge/eligibility/glowforge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glowforge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glowforge/ai-preferences/glowforge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glowforge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glowforge/data-license/glowforge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glowforge-data-license.yml
 created: '2026-07-17'
 description: 'Glowforge is a Seattle-based consumer hardware company that makes desktop 3D laser printers (Glowforge Pro, Plus, Aura, and Spark) which cut and engrave materials such as wood, acrylic, leather, fabric, and paper. The machines are cloud-connected: designs are prepared in the browser-based Glowforge App (app.glowforge.com) and sent to the printer over the internet, with camera-based material placement, autofocus, and an online design catalog and marketplace. Glowforge does not publish a public developer API; its developer-facing footprint is limited to open-source GPL firmware and kernel components on GitHub (published for license compliance) and a public system status page.'
 image: https://cdn.builder.io/api/v1/image/assets%2F69fac0673d2644f0a0a962e1cb3045ef%2F482977e3ddd44d169668d3e7397148fd
@@ -105,13 +134,24 @@ network: true
 overview: 'Glowforge is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hardware, Laser Cutting, 3D Printing, and Manufacturing.
 
 
-  Glowforge''s developer surface includes support, engineering blog, pricing, signup flow, and 9 more developer resources.'
-random_paper: 12
+  Glowforge''s developer surface includes support, engineering blog, pricing, signup flow, and 14 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 17.4
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 18.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.84
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -119,12 +159,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,15 +172,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.4
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

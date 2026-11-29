@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -113,10 +117,21 @@ press:
 - date: ''
   title: Artificial Intelligence at The Standard
   url: https://www.standard.com/get-to-know-standard/legal-privacy/artificial-intelligence
-random_paper: 6
+random_paper: 10
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 16.6
+      score: 4.4
+      weight: 0.15
+    base: 13.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.17
   coverage:
     artifact_dirs: 9
     catalog_earned: 35.0
@@ -128,9 +143,9 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 21.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -139,15 +154,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.7
+  previous_composite: 11.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +172,7 @@ score:
 screenshot: https://apis.io/screenshots/stancorp-financial-group/stancorp-financial-group-2026-10-11T192840.png
 security:
 - kind: domain-security
-  name: Stancorp Financial Group Domain Security
+  name: StanCorp Financial Group Domain Security
   slug: stancorp-financial-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: stancorp-financial-group

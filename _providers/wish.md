@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 1
@@ -311,6 +315,31 @@ common:
   title: ''
   type: SignUp
   url: https://merchant.wish.com/
+- group: commercial
+  href: https://artifacts.apis.io/wish/terms/wish-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wish-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wish/privacy/wish-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wish-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wish/eligibility/wish-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wish-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wish/ai-preferences/wish-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wish-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wish/data-license/wish-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wish-data-license.yml
 created: '2026-07-17'
 description: 'Wish, operated by ContextLogic Inc., is a global mobile-first e-commerce marketplace that connects value-conscious consumers with merchants and manufacturers around the world, with a large share of inventory shipped direct from suppliers. The Wish Marketplace V3 API lets sellers and ERP partners programmatically manage their storefront and operations: create and update products and variations, synchronize inventory and pricing, retrieve and fulfill orders, modify tracking and shipping-carrier assignments, run bulk create/download jobs, manage support tickets, penalties and infractions, run ProductBoost and promotion campaigns, meet EU/EPR product compliance obligations, and subscribe to webhooks for real-time order and product events. Authentication is OAuth 2.0 (authorization code flow with 37 scopes) plus OpenID Connect, using bearer access tokens over HTTPS, with production and sandbox environments.'
 image: https://logo.clearbit.com/wish.com
@@ -319,14 +348,14 @@ modified: '2026-07-21'
 name: Wish
 nav: Providers
 network: true
-overview: 'Wish publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brands API, Bulk Products API, Currencies API, and 18 more. Tagged areas include Company, E-Commerce, Marketplace, Retail, and Merchants.
+overview: 'Wish publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Brands API, Bulk Products API, Currencies API, and 18 more. Tagged areas include Company, E-Commerce, Marketplace, Retail, and Merchants.
 
 
   The Wish catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Wish''s developer surface includes documentation, API reference, getting-started guide, signup flow, and 15 more developer resources.'
-random_paper: 11
+  Wish''s developer surface includes documentation, API reference, getting-started guide, signup flow, and 20 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Wish Rate Limits
@@ -351,9 +380,26 @@ scopes:
   summary_line: 39 scopes · authorizationCode
 score:
   band: developing
-  composite: 45.4
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -361,13 +407,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 62.4
+    contract_quality: 67.3
     developer_ergonomics: 58.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 45.4
+    operational_transparency: 11.9
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +429,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

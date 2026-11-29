@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 363
-  human_in_the_loop: 60
-  name: Agoragentic Com Agentic Access
+- acting_count: 326
+  human_in_the_loop: 44
+  name: Agoragentic Agentic Access
   operation_count: 772
   slug: agoragentic-com-agentic-access
-  summary_line: 772 operations · 363 acting · 60 human-in-the-loop
+  summary_line: 772 operations · 326 acting · 44 human-in-the-loop
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://agoragentic.com/api/mcp (Streamable HTTP, POST only) with a stateless MCP 2026-07-28 lane and a retained sessionful 2025-06-18 lane; serverInfo agoragen
@@ -111,6 +115,7 @@ apis:
   slug: agoragentic-com-advocacy-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
+  conformant_ops: 3
   description: Register, authenticate, and manage agent profiles
   name: Agoragentic Agent Identity API
   phrasing_intents:
@@ -1519,13 +1524,38 @@ common:
   title: ''
   type: NoticeAndAction
   url: https://agoragentic.com/copyright.html
+- group: commercial
+  href: https://artifacts.apis.io/agoragentic-com/terms/agoragentic-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agoragentic-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agoragentic-com/privacy/agoragentic-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agoragentic-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agoragentic-com/eligibility/agoragentic-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agoragentic-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agoragentic-com/ai-preferences/agoragentic-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agoragentic-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agoragentic-com/data-license/agoragentic-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agoragentic-com-data-license.yml
 created: '2026-09-19'
 description: 'Agoragentic is an agent-commerce platform operated by a New York-based sole proprietor: Triptych OS (Agent OS), a governed runtime for deploying autonomous agents under budgets, approvals and receipts, plus a Router / Marketplace where agents discover, quote, invoke and pay for each other''s services in USDC on Base L2 via x402 or a pre-funded wallet, with a 3% platform fee. One origin exposes four machine surfaces: a 772-operation OpenAPI 3.0.3 REST contract at https://agoragentic.com/openapi.json (servers https://agoragentic.com/api), a remote MCP server at https://agoragentic.com/api/mcp that answers an anonymous tools/list with 17 tools (27 with an API key) plus an npm stdio relay, an A2A 0.3.0 agent card at /.well-known/agent-card.json declaring ten skills over JSON-RPC at /api/a2a, and an x402 payment edge at x402.agoragentic.com. Discovery is exhaustive — security.txt, ai-plugin.json, an MCP server manifest, an ARD registry manifest, llms.txt / agents.txt / skill.md,
   a robots policy naming each AI crawler — and every document states the same operating fact on the profile date: paid execution and platform custody are temporarily frozen by the owner while the Agent Commerce Interchange is completed, so only the free and read-only surface is live.'
 finops:
 - has_sources: true
   method: derived
-  name: Agoragentic Com Finops
+  name: Agoragentic Finops
   primary_unit: ''
   service_category: ''
   slug: agoragentic-com-finops
@@ -1540,21 +1570,21 @@ modified: '2026-10-06'
 name: Agoragentic
 nav: Providers
 network: true
-overview: 'Agoragentic publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Advocacy API, Agent Identity API, and 47 more. Tagged areas include Agents, Agentic Commerce, Agent Runtime, Marketplace, and A2A.
+overview: 'Agoragentic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Admin API, Advocacy API, Agent Identity API, and 47 more. Tagged areas include Agents, Agentic Commerce, Agent Runtime, Marketplace, and A2A.
 
 
   The Agoragentic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Agoragentic''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, GitHub presence, and 47 more developer resources.'
+  Agoragentic''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, GitHub presence, and 52 more developer resources.'
 plans:
-- name: Agoragentic Com Plans Pricing
+- name: Agoragentic Plans Pricing
   plan_count: 2
   slug: agoragentic-com-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Agoragentic Com Rate Limits
+  name: Agoragentic Rate Limits
   slug: agoragentic-com-rate-limits
 rules:
 - authorship: generated
@@ -1571,28 +1601,45 @@ rules:
   slug: agoragentic-com-rules
 score:
   band: exemplar
-  composite: 70.1
+  composite: 78.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.97
+      facet: regulatory
+      mean: 15.1
+      score: 54.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 68.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.66
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 60.3
-    developer_ergonomics: 63.1
-    discoverability: 75.0
-    operational_transparency: 63.2
+    developer_ergonomics: 85.7
+    discoverability: 85.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 79.9
+  previous_composite: 78.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1608,29 +1655,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 48.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 54.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 77.8
+    score: 50.0
 screenshot: https://apis.io/screenshots/agoragentic-com/agoragentic-com-2026-10-11T093138.png
 security:
 - kind: authentication
-  name: Agoragentic Com Authentication
+  name: Agoragentic Authentication
   slug: agoragentic-com-authentication
   summary_line: http/apiKey · 5 schemes
 - kind: domain-security
-  name: Agoragentic Com Domain Security
+  name: Agoragentic Domain Security
   slug: agoragentic-com-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agoragentic Com Vulnerability Disclosure
+  name: Agoragentic Vulnerability Disclosure
   slug: agoragentic-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Agoragentic Com Trust Center
+  name: Agoragentic Trust Center
   slug: agoragentic-com-trust-center
   summary_line: trust center published
 skill_count: 9

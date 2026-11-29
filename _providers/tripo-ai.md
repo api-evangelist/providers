@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: 'Unified task API for all Tripo generative 3D operations. A single POST creates an asynchronous task keyed by task_type (text_to_model, image_to_model, multiview_to_model, texture_model, refine_model, '
@@ -133,12 +137,22 @@ common:
   title: ''
   type: Blog
   url: https://www.tripo3d.ai/blog
+- group: commercial
+  href: https://artifacts.apis.io/tripo-ai/terms/tripo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tripo-ai-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/tripo-ai/data-license/tripo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tripo-ai-data-license.yml
 created: '2026-05-23'
 description: Tripo AI (VAST AI Research) is an AI 3D content platform that converts text, images, and multi-view photographs into production-ready 3D assets. The platform exposes a REST API at api.tripo3d.ai that orchestrates a unified "task" abstraction across text-to-3D, image-to-3D, multi-view-to-3D, AI texturing, mesh segmentation, model refinement, stylization, format conversion, automatic rigging, retargeting, and one-shot animation. An official Python SDK, an MCP server, and engine plugins for Blender, Unity, Unreal Engine, ComfyUI, Cocos, and Godot wrap the API for creative and game pipelines. Open-source research artifacts (TripoSR, TripoSG, UniRig) ship separately on GitHub under the VAST-AI-Research organization.
 finops:
 - has_sources: false
   method: generated
-  name: Tripo Ai Finops
+  name: Tripo AI Finops
   primary_unit: ''
   service_category: API
   slug: tripo-ai-finops
@@ -152,21 +166,37 @@ network: true
 overview: 'Tripo AI is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include 3D, Generative AI, 3D Modeling, Text-to-3D, and Image-to-3D.
 
 
-  Tripo AI''s developer surface includes documentation, signup flow, pricing, GitHub presence, engineering blog, and 10 more developer resources.'
+  Tripo AI''s developer surface includes documentation, signup flow, pricing, GitHub presence, engineering blog, and 12 more developer resources.'
 plans:
-- name: Tripo Ai Plans Pricing
+- name: Tripo AI Plans Pricing
   plan_count: 1
   slug: tripo-ai-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Tripo Ai Rate Limits
+  name: Tripo AI Rate Limits
   slug: tripo-ai-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 0.72
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 17.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.83
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -174,24 +204,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 66.1
-    operational_transparency: 26.3
+    discoverability: 73.2
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 16.1
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,7 +231,7 @@ score:
 screenshot: https://apis.io/screenshots/tripo-ai/tripo-ai-2026-06-20T195733.png
 security:
 - kind: domain-security
-  name: Tripo Ai Domain Security
+  name: Tripo AI Domain Security
   slug: tripo-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tripo-ai

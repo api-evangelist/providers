@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,42 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -53,20 +58,10 @@ api_count: 1
 apis:
 - baseURL: https://jobs.googleapis.com
   baseurl_source: declared
-  description: The Companies API from Google Cloud Talent Solution — 1 operation(s) for companies.
-  name: Google Cloud Talent Solution Companies API
-  slug: google-cloud-talent-solution-companies-api
-- baseURL: https://jobs.googleapis.com
-  baseurl_source: declared
-  description: The Jobs API from Google Cloud Talent Solution — 3 operation(s) for jobs.
-  name: Google Cloud Talent Solution Jobs API
-  slug: google-cloud-talent-solution-jobs-api
-- baseURL: https://jobs.googleapis.com
-  baseurl_source: declared
-  description: The Tenants API from Google Cloud Talent Solution — 2 operation(s) for tenants.
-  name: Google Cloud Talent Solution Tenants API
-  slug: google-cloud-talent-solution-tenants-api
-artifact_total: 18
+  description: The Cloud Talent Solution Projects API from Google Cloud Talent Solution — 14 operation(s) for cloud talent solution projects.
+  name: Google Cloud Talent Solution Cloud Talent Solution Projects API
+  slug: google-cloud-talent-solution-projects-api
+artifact_total: 22
 collections:
 - collection_type: open
   name: Google Cloud Talent Solution Companies API
@@ -81,6 +76,131 @@ collections:
   name: Google Cloud Talent Solution API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-talent-solution/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/conventions/google-cloud-talent-solution-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-talent-solution-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1964969195:1794451868878733
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.cloud.google.com/talent-solution/job-search/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/talent-solution/job-search/docs/reference/rest
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloud.google.com/support
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cloud.google.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/rules/google-cloud-talent-solution-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-talent-solution-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/rules/google-cloud-talent-solution-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-talent-solution-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/json-ld/google-cloud-talent-solution-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-talent-solution-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/vocabulary/google-cloud-talent-solution-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-talent-solution-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/data-model/google-cloud-talent-solution-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-talent-solution-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-talent-solution/changelog/google-cloud-talent-solution-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-talent-solution-changelog.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com/
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/lifecycle/google-cloud-talent-solution-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-talent-solution-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/errors/google-cloud-talent-solution-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-talent-solution-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-talent-solution/conformance/google-cloud-talent-solution-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-talent-solution-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-talent-solution/llms/google-cloud-talent-solution-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-talent-solution-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-talent-solution/well-known/google-cloud-talent-solution-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-talent-solution-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-talent-solution/well-known/google-cloud-talent-solution-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-talent-solution-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-talent-solution/hosts/google-cloud-talent-solution-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-talent-solution-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-talent-solution/packages/google-cloud-talent-solution-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-talent-solution-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-talent-solution/packages/google-cloud-talent-solution-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-talent-solution-packages.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-talent-solution/plans/google-cloud-talent-solution-plans-pricing.yml
   title: ''
@@ -163,6 +283,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-talent-solution.png
 json_schemas:
+- name: Company
+  property_count: 6
+  slug: google-cloud-talent-solution-company
+- name: Tenant
+  property_count: 2
+  slug: google-cloud-talent-solution-tenant
 - name: Job
   property_count: 14
   slug: job
@@ -171,25 +297,29 @@ jsonld:
   name: context Context
   property_count: 1
   slug: context
+- class_count: 45
+  name: Google Cloud Talent Solution Context
+  property_count: 168
+  slug: google-cloud-talent-solution-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Talent Solution
 nav: Providers
 network: true
-overview: 'Google Cloud Talent Solution publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Companies API, Jobs API, and Tenants API. Tagged areas include Google Cloud, Job, Machine Learning, Recruiting, and Search.
+overview: 'Google Cloud Talent Solution is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Talent Solution Projects API. Tagged areas include Google Cloud, Job, Machine Learning, Recruiting, and Search.
 
 
-  The Google Cloud Talent Solution catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Talent Solution catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Talent Solution''s developer surface includes authentication, getting-started guide, pricing, engineering blog, and 11 more developer resources.'
+  Google Cloud Talent Solution''s developer surface includes sandbox, documentation, API reference, support, changelog, authentication, getting-started guide, and 35 more developer resources.'
 plans:
 - name: Google Cloud Talent Solution Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: google-cloud-talent-solution-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
-- limit_count: 5
+- limit_count: 6
   name: Google Cloud Talent Solution Rate Limits
   slug: google-cloud-talent-solution-rate-limits
 rules:
@@ -204,45 +334,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-talent-solution-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Google Cloud Talent Solution API Rules
+  rule_count: 65
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 3
+  slug: google-cloud-talent-solution-rules
 scopes:
 - name: Google Cloud Talent Solution Scopes
   scope_count: 2
   slug: google-cloud-talent-solution-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 37.3
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 65.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.0
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 56.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    artifact_dirs: 35
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 54.2
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 37.3
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 77.5
+    developer_ergonomics: 73.2
+    discoverability: 73.2
+    operational_transparency: 71.4
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,6 +423,12 @@ security:
   name: Google Cloud Talent Solution Vulnerability Disclosure
   slug: google-cloud-talent-solution-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: manage-job-postings
+  slug: google-cloud-talent-solution-manage-job-postings
+- name: search-jobs
+  slug: google-cloud-talent-solution-search-jobs
 slug: google-cloud-talent-solution
 tags:
 - Google Cloud

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST APIs providing Australian property intelligence — address suggestion and matching, property and listing data, sold-transaction search (including point-and-radius queries), automated valuations (A
@@ -128,10 +132,21 @@ overview: 'PropTrack is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   PropTrack''s developer surface includes documentation, support, authentication, and 12 more developer resources.'
-random_paper: 22
+random_paper: 20
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.59
+      facet: regulatory
+      mean: 20.6
+      score: 16.7
+      weight: 0.15
+    base: 17.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.97
   coverage:
     artifact_dirs: 7
     catalog_earned: 37.0
@@ -146,7 +161,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -154,15 +169,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 17.3
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,15 +187,15 @@ score:
 screenshot: https://apis.io/screenshots/proptrack/proptrack-2026-07-27T125354.png
 security:
 - kind: authentication
-  name: Proptrack Authentication
+  name: PropTrack Authentication
   slug: proptrack-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Proptrack Domain Security
+  name: PropTrack Domain Security
   slug: proptrack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Proptrack Vulnerability Disclosure
+  name: PropTrack Vulnerability Disclosure
   slug: proptrack-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: proptrack

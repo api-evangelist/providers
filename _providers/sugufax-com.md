@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API reference for Sugufax online fax service.
@@ -44,6 +48,11 @@ apis:
   slug: sugufax-api
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/sugufax-com/mcp/sugufax-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/sugufax-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/sugufax-com/skills/_index.yml
   title: ''
@@ -85,6 +94,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sugufax.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/sugufax-com/terms/sugufax-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sugufax-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sugufax-com/privacy/sugufax-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sugufax-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sugufax-com/eligibility/sugufax-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sugufax-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sugufax-com/ai-preferences/sugufax-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sugufax-com-ai-preferences.yml
 coverage:
   checked: '2026-10-30'
   detail: 'SuguFAX (sugufax.com) is a live Japanese service for sending faxes from a phone without a fax machine -- its own site returns 200 with 54,465 bytes of readable HTML, titled ''すぐFAX｜FAX機なしでスマホからFAX送信''. It publishes no developer program: no portal, no contract, and its one /api/ path answers a plain 403 Forbidden (239 bytes, Apache-style, with NO Cloudflare or challenge markers), i.e. a closed directory rather than a bot gate or a login. Reclassified 2026-10-30 from `unreadable`/`js-rendered-docs`: nothing here was JavaScript-blocked, the site read fine.'
@@ -108,25 +137,36 @@ network: true
 overview: 'SuguFAX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fax, Mobile, Artificial Intelligence, Japan, and Software-as-a-Service.
 
 
-  SuguFAX''s developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 7
+  SuguFAX''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 17
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.03
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.6
-    discoverability: 64.3
+    developer_ergonomics: 8.8
+    discoverability: 66.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -135,18 +175,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 12.9
+  previous_composite: 14.0
   provenance:
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/sugufax-com/sugufax-com-2026-11-03T144007.png
 security:
 - kind: domain-security
-  name: Sugufax Com Domain Security
+  name: SuguFAX Domain Security
   slug: sugufax-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sugufax-com

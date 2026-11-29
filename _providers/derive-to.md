@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 135
-  human_in_the_loop: 8
-  name: Derive To Agentic Access
+  human_in_the_loop: 7
+  name: Derive Agentic Access
   operation_count: 201
   slug: derive-to-agentic-access
-  summary_line: 201 operations · 135 acting · 8 human-in-the-loop
+  summary_line: 201 operations · 135 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - description: 'Model accounts: the credential a machine uses to call a model. Write-only.'
@@ -132,7 +136,7 @@ apis:
 - description: 'The workspace itself: members, settings, invitations, and switching.'
   name: Derive Workspace API
   slug: derive-to-workspace-api
-artifact_total: 41
+artifact_total: 68
 asyncapis:
 - description: ''
   name: Derive To Webhooks
@@ -282,14 +286,49 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: Derive is an open‑source, self‑hostable platform where teams and AI agents publish, review, and revise work. It provides a collaborative space for AI artifacts, emphasizing openness, community contribution, and flexible deployment. The service aims to streamline AI workflow management and artifact sharing across organizations.
+finops:
+- has_sources: true
+  method: derived
+  name: Derive Finops
+  primary_unit: seat
+  service_category: ''
+  slug: derive-to-finops
+  template: false
 image: https://derive.to/site/og-approval.png
 json_schemas:
 - name: Agent
   property_count: 27
   slug: derive-to-agent
+- name: Analytics
+  property_count: 8
+  slug: derive-to-analytics
+- name: ArtifactDomain
+  property_count: 5
+  slug: derive-to-artifact-domain
+- name: ArtifactInvitePreview
+  property_count: 4
+  slug: derive-to-artifact-invite-preview
+- name: ArtifactInvite
+  property_count: 5
+  slug: derive-to-artifact-invite
+- name: ArtifactMember
+  property_count: 5
+  slug: derive-to-artifact-member
 - name: Artifact
   property_count: 45
   slug: derive-to-artifact
+- name: AssetRef
+  property_count: 5
+  slug: derive-to-asset-ref
+- name: AuditEntry
+  property_count: 7
+  slug: derive-to-audit-entry
+- name: AuthCapabilities
+  property_count: 7
+  slug: derive-to-auth-capabilities
+- name: BulkSummary
+  property_count: 3
+  slug: derive-to-bulk-summary
 - name: Collection
   property_count: 16
   slug: derive-to-collection
@@ -299,9 +338,60 @@ json_schemas:
 - name: ContextAnalysisInfo
   property_count: 7
   slug: derive-to-context-analysis-info
+- name: Delivery
+  property_count: 6
+  slug: derive-to-delivery
+- name: Folder
+  property_count: 5
+  slug: derive-to-folder
+- name: Follow
+  property_count: 9
+  slug: derive-to-follow
+- name: GithubRepositories
+  property_count: 3
+  slug: derive-to-github-repositories
+- name: GithubStatus
+  property_count: 8
+  slug: derive-to-github-status
 - name: Job
   property_count: 28
   slug: derive-to-job
+- name: ModelAccount
+  property_count: 9
+  slug: derive-to-model-account
+- name: Notification
+  property_count: 13
+  slug: derive-to-notification
+- name: Report
+  property_count: 8
+  slug: derive-to-report
+- name: ReviewRound
+  property_count: 12
+  slug: derive-to-review-round
+- name: ShareResult
+  property_count: 0
+  slug: derive-to-share-result
+- name: SlackStatus
+  property_count: 7
+  slug: derive-to-slack-status
+- name: SlackSubscription
+  property_count: 10
+  slug: derive-to-slack-subscription
+- name: TagSuggestions
+  property_count: 3
+  slug: derive-to-tag-suggestions
+- name: Viewer
+  property_count: 3
+  slug: derive-to-viewer
+- name: Webhook
+  property_count: 8
+  slug: derive-to-webhook
+- name: WorkspaceDomain
+  property_count: 4
+  slug: derive-to-workspace-domain
+- name: WorkspaceSubdomain
+  property_count: 4
+  slug: derive-to-workspace-subdomain
 jsonld:
 - class_count: 69
   name: Derive To Context
@@ -312,7 +402,7 @@ modified: '2026-11-05'
 name: Derive
 nav: Providers
 network: true
-overview: 'Derive publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activity API, Agents API, and 25 more. Tagged areas include Artificial Intelligence, Open Source, Collaboration, Platform, and Community.
+overview: 'Derive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Accounts API, Activity API, Agents API, and 25 more. Tagged areas include Artificial Intelligence, Open Source, Collaboration, Platform, and Community.
 
 
   The Derive catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -320,10 +410,10 @@ overview: 'Derive publishes 28 API contracts indexed on the [APIs.io](https://ap
 
   Derive''s developer surface includes CLI, pricing, engineering blog, getting-started guide, documentation, API reference, and 21 more developer resources.'
 plans:
-- name: Derive To Plans Pricing
+- name: Derive Plans Pricing
   plan_count: 4
   slug: derive-to-plans-pricing
-random_paper: 23
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -339,21 +429,46 @@ rules:
   slug: derive-to-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 43.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.84
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 29
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 55.1
+    contract_quality: 56.8
     developer_ergonomics: 38.1
-    discoverability: 57.1
-    operational_transparency: 18.4
+    discoverability: 75.0
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,19 +484,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: domain-security
-  name: Derive To Domain Security
+  name: Derive Domain Security
   slug: derive-to-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Derive To Vulnerability Disclosure
+  name: Derive Vulnerability Disclosure
   slug: derive-to-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: derive-to

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -55,36 +59,128 @@ apis:
   baseurl_source: declared
   description: Define code and no-code actions that trigger in-product surveys.
   name: Formbricks Action Classes API
+  phrasing_intents:
+  - id: getActionClasses
+    intent: List action classes
+    question: What action classes are configured for my account?
+  - id: createActionClass
+    intent: Create an action class
+    question: How do I create a new action class for my surveys?
+  - id: deleteActionClass
+    intent: Delete an action class
+    question: Can I delete an action class I no longer use?
+  phrasing_ops: 3
   slug: formbricks-action-classes-api
 - baseURL: https://app.formbricks.com/api
   baseurl_source: declared
   description: Public unauthenticated Client API used by survey front-ends.
   name: Formbricks Client API
+  phrasing_intents:
+  - id: createDisplay
+    intent: Record a survey display for a contact
+    question: How do I mark a survey as displayed for a contact?
+  - id: createClientResponse
+    intent: Submit a survey response from the front-end
+    question: How does a survey front-end submit a completed response?
+  phrasing_ops: 2
   slug: formbricks-client-api
 - baseURL: https://app.formbricks.com/api
   baseurl_source: declared
   description: Manage contacts and contact attribute keys.
   name: Formbricks Contacts API
+  phrasing_intents:
+  - id: getContacts
+    intent: List contacts
+    question: How do I list all contacts in my Formbricks account?
+  - id: bulkUpsertContacts
+    intent: Create or update many contacts at once
+    question: Can I upsert several hundred contacts and their attributes in one call?
+  - id: getContact
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: getContactAttributeKeys
+    intent: List contact attribute keys
+    question: What contact attribute keys have I defined?
+  - id: createContactAttributeKey
+    intent: Create a contact attribute key
+    question: How do I add a new custom field to contacts?
+  phrasing_ops: 5
   slug: formbricks-contacts-api
 - baseURL: https://app.formbricks.com/api
   baseurl_source: declared
   description: Account and environment information for an API key.
   name: Formbricks Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my account information
+    question: Which environment and project does my API key belong to?
+  phrasing_ops: 1
   slug: formbricks-me-api
 - baseURL: https://app.formbricks.com/api
   baseurl_source: declared
   description: Create, query, and manage survey responses.
   name: Formbricks Responses API
+  phrasing_intents:
+  - id: getResponses
+    intent: List survey responses
+    question: Which responses have been submitted to a survey?
+  - id: createResponse
+    intent: Submit a survey response
+    question: How do I record a completed survey submission?
+  - id: getResponse
+    intent: Get a survey response
+    question: What answers were given in a specific response?
+  - id: updateResponse
+    intent: Update a survey response
+    question: Can I change the answers in a response after it's submitted?
+  - id: deleteResponse
+    intent: Delete a survey response
+    question: Can I remove a submitted survey response?
+  phrasing_ops: 5
   slug: formbricks-responses-api
 - baseURL: https://app.formbricks.com/api
   baseurl_source: declared
   description: Create and manage surveys.
   name: Formbricks Surveys API
+  phrasing_intents:
+  - id: getSurveys
+    intent: List surveys in an environment
+    question: What surveys exist in my environment?
+  - id: createSurvey
+    intent: Create a survey
+    question: How do I create a new survey?
+  - id: getSurvey
+    intent: Get a survey
+    question: How do I view one survey's details?
+  - id: updateSurvey
+    intent: Update a survey
+    question: How do I change a survey's questions or status?
+  - id: deleteSurvey
+    intent: Delete a survey
+    question: How do I delete a survey?
+  - id: getSurveyContactLinks
+    intent: Generate single-use links for a segment
+    question: How do I get a personalized survey link for each contact in a segment?
+  phrasing_ops: 6
   slug: formbricks-surveys-api
 - baseURL: https://app.formbricks.com/api
   baseurl_source: declared
   description: Real-time HTTP notifications for response events.
   name: Formbricks Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my Formbricks account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send survey responses to my own server when a form is submitted?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What triggers and URL does a particular webhook have?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop Formbricks from sending responses to a webhook URL?
+  phrasing_ops: 4
   slug: formbricks-webhooks-api
 artifact_total: 22
 collections:
@@ -188,7 +284,7 @@ modified: '2026-06-20'
 name: Formbricks
 nav: Providers
 network: true
-overview: 'Formbricks publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Classes API, Client API, Contacts API, and 4 more. Tagged areas include Surveys, Experience Management, Feedback, Forms, and Open Source.
+overview: 'Formbricks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Action Classes API, Client API, Contacts API, and 4 more. Tagged areas include Surveys, Experience Management, Feedback, Forms, and Open Source.
 
 
   The Formbricks catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -199,7 +295,7 @@ plans:
 - name: Formbricks Plans Pricing
   plan_count: 5
   slug: formbricks-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Formbricks Rate Limits
@@ -219,9 +315,26 @@ rules:
   slug: formbricks-hub-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 31.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.45
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 48.0
     catalog_earned_first_party: 5.0
     catalog_gap: 67.0
@@ -229,13 +342,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 15.2
-    contract_quality: 49.7
+    contract_quality: 54.1
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.4
+    operational_transparency: 11.9
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

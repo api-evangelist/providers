@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Jelly's GraphQL API for costing and kitchen management. Single POST endpoint at api.getjelly.co.uk with bearer-token auth and public introspection; exposes kitchens, ingredients, recipes, dishes, menu
@@ -146,6 +150,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/jelly-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/jelly/terms/jelly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jelly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jelly/privacy/jelly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jelly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jelly/eligibility/jelly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jelly-eligibility.yml
 created: '2026-07-17'
 description: Jelly (getjelly.co.uk) is an all-in-one costing and kitchen-management platform for the hospitality industry - restaurants and professional kitchens. It handles supplier invoice processing, ingredient and recipe costing, gross-profit (GP) analysis, menu and dish management, suppliers, products, purchase orders and stock. Jelly runs a GraphQL API at api.getjelly.co.uk (bearer-authenticated, public introspection, 232 queries and 168 mutations) behind its kitchen web app, and publishes a first-party UI component library (Jelly UI, @getjelly/jelly-ui). Surfaced originally as a Seedcamp portfolio company and enriched here from its live public surface.
 image: https://kitchen.getjelly.co.uk/icons/apple-touch-icon.png
@@ -157,13 +176,24 @@ network: true
 overview: 'Jelly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hospitality, Restaurant, Kitchen Management, and Food Costing.
 
 
-  Jelly''s developer surface includes documentation, pricing, support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 16
+  Jelly''s developer surface includes documentation, pricing, support, signup flow, authentication, and 20 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 33.5
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 31.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.28
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -171,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 33.5
+    operational_transparency: 9.5
+  previous_composite: 34.3
   provenance:
     conformance: derived
     mcp: derived
@@ -188,8 +218,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

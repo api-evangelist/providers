@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Lund Agentic Access
+  name: Lund University Agentic Access
   operation_count: 2
   slug: lund-agentic-access
   summary_line: 2 operations
@@ -196,17 +200,27 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/lund/privacy/lund-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lund-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/lund/ai-preferences/lund-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lund-ai-preferences.yml
 created: '2026-06-03'
 description: 'Lund University is a public research university in Lund, Sweden, founded in 1666, with roughly 46,000 students across nine faculties and the MAX IV and ESS research infrastructures on its doorstep. Its programmable footprint is narrow, real, and almost entirely library-operated: Lund University Libraries run two self-hosted publication repositories on the university''s own host — Lund University Publications (LUP) for research output and LUP Student Papers for theses and degree projects — and each exposes the same open, keyless stack of a JSON(P) search API, an OAI-PMH 2.0 repository, an SRU 1.1/CQL search service, a unAPI 1 discovery service, RSS feeds and a bulk bibliographic export. Lund also operates its own Shibboleth Identity Provider, registered in the Swedish national federation SWAMID and interfederated through eduGAIN, which is a genuinely institution-operated machine-readable surface. Outside those, there is no central developer portal, no self-service API key, no
   open data portal at data.lu.se, and no public JSON endpoint behind the course finder — the education search at lunduniversity.lu.se is server-rendered with nothing machine-readable underneath. The research portal at portal.research.lu.se is the LUCRIS research information system running on Elsevier Pure: the data is Lund''s, the contract is Elsevier''s, and its web service refuses anonymous callers. Library discovery (LUBcat, LUBsearch) and the timetable (TimeEdit) are likewise vendor platforms carrying Lund''s name.'
 examples:
 - key_count: 5
-  name: Lund Searchpublications Example
+  name: Lund University Searchpublications Example
   slug: lund-searchpublications-example
 finops:
 - has_sources: true
   method: generated
-  name: Lund Finops
+  name: Lund University Finops
   primary_unit: ''
   service_category: Education
   slug: lund-finops
@@ -220,7 +234,7 @@ json_schemas:
   property_count: 5
   slug: lund-searchresult
 json_structures:
-- name: Lund Publication Structure
+- name: Lund University Publication Structure
   property_count: 21
   slug: lund-publication-structure
 jsonld:
@@ -233,21 +247,21 @@ modified: '2026-08-30'
 name: Lund University
 nav: Providers
 network: true
-overview: 'Lund University publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Publications Search API, and 7 more. Tagged areas include University, Higher Education, Education, Sweden, and Europe.
+overview: 'Lund University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Publications Search API, and 7 more. Tagged areas include University, Higher Education, Education, Sweden, and Europe.
 
 
   The Lund University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Lund University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 21 more developer resources.'
+  Lund University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 23 more developer resources.'
 plans:
-- name: Lund Plans Pricing
+- name: Lund University Plans Pricing
   plan_count: 2
   slug: lund-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Lund Rate Limits
+  name: Lund University Rate Limits
   slug: lund-rate-limits
 rules:
 - authorship: generated
@@ -274,9 +288,20 @@ rules:
   slug: lund-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.39
+      facet: regulatory
+      mean: 18.4
+      score: 34.3
+      weight: 0.15
+    base: 40.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.21
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -284,12 +309,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 28.0
-    contract_quality: 60.5
+    contract_quality: 65.7
     developer_ergonomics: 45.2
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -298,7 +323,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 41.5
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -313,8 +338,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -323,15 +348,15 @@ score:
 screenshot: https://apis.io/screenshots/lund/lund-2026-06-20T184805.png
 security:
 - kind: authentication
-  name: Lund Authentication
+  name: Lund University Authentication
   slug: lund-authentication
   summary_line: none/saml · 2 schemes
 - kind: domain-security
-  name: Lund Domain Security
+  name: Lund University Domain Security
   slug: lund-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lund Vulnerability Disclosure
+  name: Lund University Vulnerability Disclosure
   slug: lund-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: lund

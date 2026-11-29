@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Command-line tool and Go library that converts OpenAPI 3.0 and 3.1 specifications into Go server-side, client-side, and HTTP model code with support for multiple Go web frameworks.
@@ -162,12 +166,27 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/oapi-codegen-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/oapi-codegen/terms/oapi-codegen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oapi-codegen-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/oapi-codegen/deprecation/oapi-codegen-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/oapi-codegen-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/oapi-codegen/data-license/oapi-codegen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oapi-codegen-data-license.yml
 created: '2026-03-25'
 description: oapi-codegen is an open source Go code generator that produces client and server boilerplate from OpenAPI 3.0 and 3.1 specifications with support for Echo, Chi, Gin, Gorilla/Mux, Iris, Fiber, and the standard library net/http router.
 finops:
 - has_sources: false
   method: generated
-  name: Oapi Codegen Finops
+  name: Oapi-Codegen Finops
   primary_unit: request
   service_category: API
   slug: oapi-codegen-finops
@@ -185,21 +204,37 @@ network: true
 overview: 'Oapi-Codegen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Code Generation, Developer Tools, Go, OpenAPI, and SDK.
 
 
-  Oapi-Codegen''s developer surface includes documentation, API reference, getting-started guide, support, changelog, release notes, CLI, and 19 more developer resources.'
+  Oapi-Codegen''s developer surface includes documentation, API reference, getting-started guide, support, changelog, release notes, CLI, and 22 more developer resources.'
 plans:
-- name: Oapi Codegen Plans Pricing
+- name: Oapi-Codegen Plans Pricing
   plan_count: 3
   slug: oapi-codegen-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Oapi Codegen Rate Limits
+  name: Oapi-Codegen Rate Limits
   slug: oapi-codegen-rate-limits
 score:
   band: thin
-  composite: 31.5
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 1.92
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 30.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.0
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 48.4
     catalog_earned_first_party: 5.0
     catalog_gap: 66.6
@@ -207,16 +242,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 33.3
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 47.6
     discoverability: 64.3
-    operational_transparency: 44.7
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 31.5
+  previous_composite: 33.0
   provenance:
     conformance: first-party
   regulatory:
@@ -225,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,7 +270,7 @@ score:
 screenshot: https://apis.io/screenshots/oapi-codegen/oapi-codegen-2026-06-20T190551.png
 security:
 - kind: vulnerability-disclosure
-  name: Oapi Codegen Vulnerability Disclosure
+  name: Oapi-Codegen Vulnerability Disclosure
   slug: oapi-codegen-vulnerability-disclosure
   summary_line: contact published
 slug: oapi-codegen

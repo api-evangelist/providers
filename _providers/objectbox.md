@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -109,6 +113,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/objectbox-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/objectbox/terms/objectbox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/objectbox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/objectbox/privacy/objectbox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/objectbox-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/objectbox/data-license/objectbox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/objectbox-data-license.yml
 created: '2026-07-17'
 description: ObjectBox is a high-performance, low-footprint, offline-first on-device database with built-in data synchronization and on-device vector search, designed for mobile, IoT, embedded, and edge computing applications. It is delivered as native language bindings (Java, Kotlin, C/C++, Go, Swift, Flutter/Dart, and Python) rather than a hosted REST API, giving apps ACID-compliant local persistence that works reliably offline and is described as up to 10x faster than SQLite. ObjectBox was the first on-device vector database on the market, targeting Edge AI use cases such as semantic search, recommendations, and retrieval-augmented generation, and offers optional bi-directional Data Sync between devices and the cloud, including a direct connector to MongoDB. Founded in Germany and backed by Techstars.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/objectbox.png
@@ -120,13 +139,24 @@ network: true
 overview: 'ObjectBox is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Database, Embedded Database, Mobile Database, and Edge Computing.
 
 
-  ObjectBox''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, and 11 more developer resources.'
-random_paper: 0
+  ObjectBox''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, and 14 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 17.0
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 18.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.75
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 17.0
+    operational_transparency: 4.8
+  previous_composite: 17.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +188,7 @@ score:
 screenshot: https://apis.io/screenshots/objectbox/objectbox-2026-08-07T185904.png
 security:
 - kind: domain-security
-  name: Objectbox Domain Security
+  name: ObjectBox Domain Security
   slug: objectbox-domain-security
   summary_line: DMARC
 slug: objectbox

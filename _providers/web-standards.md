@@ -4,6 +4,6 @@ layout: provider
 name: web-standards
 nav: Providers
 network: true
-random_paper: 7
+random_paper: 1
 slug: web-standards
 ---

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 41
   human_in_the_loop: 1
   name: Socket Agentic Access
   operation_count: 101
   slug: socket-agentic-access
-  summary_line: 101 operations · 42 acting · 1 human-in-the-loop
+  summary_line: 101 operations · 41 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.socket.dev/v0
@@ -76,6 +80,7 @@ apis:
   slug: socket-dependencies-api
 - baseURL: https://api.socket.dev/v0
   baseurl_source: declared
+  conformant_ops: 0
   description: The deprecated API from Socket — 17 operation(s) for deprecated.
   name: Socket Deprecated API
   slug: socket-deprecated-api
@@ -101,6 +106,7 @@ apis:
   slug: socket-license-policy-api
 - baseURL: https://api.socket.dev/v0
   baseurl_source: declared
+  conformant_ops: 0
   description: The metadata API from Socket — 5 operation(s) for metadata.
   name: Socket Metadata API
   slug: socket-metadata-api
@@ -392,6 +398,11 @@ common:
   title: ''
   type: Login
   url: https://socket.dev/login
+- group: operate
+  href: https://artifacts.apis.io/socket/deprecation/socket-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/socket-deprecation-policy.yml
 created: '2026-07-17'
 description: Socket is a developer-first software supply chain security platform that protects applications from supply chain attacks by deeply inspecting open source dependencies across npm, PyPI, Maven, Go, NuGet, RubyGems, Cargo and more. Socket detects malware, hidden code, typosquats, install scripts, protestware, and risky capabilities in packages, scores their quality and risk, and enforces security and license policies across repositories through a REST API, CLI, GitHub App, MCP server, and static reachability analysis. Founded by Feross Aboukhadijeh and backed by a16z, Socket is used by engineering teams at organizations including Vercel, Replit, and Brave.
 finops:
@@ -412,13 +423,13 @@ modified: '2026-07-21'
 name: Socket
 nav: Providers
 network: true
-overview: 'Socket publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, API Tokens API, Audit Log API, and 17 more. Tagged areas include Company, Security, Software Supply Chain Security, Dependency Scanning, and Software Composition Analysis.
+overview: 'Socket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Alerts API, API Tokens API, Audit Log API, and 17 more. Tagged areas include Company, Security, Software Supply Chain Security, Dependency Scanning, and Software Composition Analysis.
 
 
   The Socket catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Socket''s developer surface includes documentation, getting-started guide, API reference, support, authentication, changelog, CLI, and 30 more developer resources.'
+  Socket''s developer surface includes documentation, getting-started guide, API reference, support, authentication, changelog, CLI, and 31 more developer resources.'
 plans:
 - name: Socket Plans Pricing
   plan_count: 4
@@ -426,7 +437,7 @@ plans:
 - name: Socket Price Estimates
   plan_count: 0
   slug: socket-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Socket Rate Limits
@@ -451,23 +462,40 @@ scopes:
   summary_line: 34 scopes
 score:
   band: strong
-  composite: 58.0
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.24
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 55.6
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 53.2
+    operational_transparency: 61.9
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

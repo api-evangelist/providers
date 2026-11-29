@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -82,31 +86,82 @@ apis:
   baseurl_source: declared
   description: The Attempts API from Veriff — 2 operation(s) for attempts.
   name: Veriff Attempts API
+  phrasing_intents:
+  - id: getSessionsBySessionIdAttempts
+    intent: List attempt IDs for a session
+    question: Which verification attempts were made on a session?
+  - id: getAttemptsByAttemptIdMedia
+    intent: Get media for a verification attempt
+    question: What media did a candidate submit in a verification attempt?
+  phrasing_ops: 2
   slug: veriff-attempts-api
 - baseURL: https://stationapi.veriff.com/v1
   baseurl_source: declared
   description: The Decisions API from Veriff — 1 operation(s) for decisions.
   name: Veriff Decisions API
+  phrasing_intents:
+  - id: getSessionsBySessionIdDecision
+    intent: Get a session's verification decision
+    question: Did a specific identity verification session pass?
+  phrasing_ops: 1
   slug: veriff-decisions-api
 - baseURL: https://stationapi.veriff.com/v1
   baseurl_source: declared
   description: The Media API from Veriff — 2 operation(s) for media.
   name: Veriff Media API
+  phrasing_intents:
+  - id: postSessionsBySessionIdMedia
+    intent: Submit documents and biometrics to a session
+    question: How do I upload identity documents and a live photo to a verification session?
+  - id: getSessionsBySessionIdMedia
+    intent: List media attached to a session
+    question: What documents and biometric media have been submitted to a session?
+  - id: getMediaByMediaId
+    intent: Download a media file
+    question: How do I download a specific media file from a session?
+  phrasing_ops: 3
   slug: veriff-media-api
 - baseURL: https://stationapi.veriff.com/v1
   baseurl_source: declared
   description: The Persons API from Veriff — 1 operation(s) for persons.
   name: Veriff Persons API
+  phrasing_intents:
+  - id: getSessionsBySessionIdPerson
+    intent: Get the person extracted from a session
+    question: What name and ID number were extracted from a completed session?
+  phrasing_ops: 1
   slug: veriff-persons-api
 - baseURL: https://stationapi.veriff.com/v1
   baseurl_source: declared
   description: The Sessions API from Veriff — 4 operation(s) for sessions.
   name: Veriff Sessions API
+  phrasing_intents:
+  - id: postSessions
+    intent: Start a verification session
+    question: How do I start a new identity verification session?
+  - id: patchSessionsBySessionId
+    intent: Update a verification session's status
+    question: How do I mark a verification session as submitted?
+  - id: deleteSessionsBySessionId
+    intent: Delete a test verification session
+    question: Can I delete a verification session I created for testing?
+  - id: postSessionsBySessionIdCollectedData
+    intent: Upload supplementary data for a session
+    question: How do I upload extra documents a user collected during verification?
+  - id: postSessionsValidateRegistry
+    intent: Create a session and validate registry data
+    question: Can I create a session and check national ID registry data at the same time?
+  phrasing_ops: 5
   slug: veriff-sessions-api
 - baseURL: https://stationapi.veriff.com/v1
   baseurl_source: declared
   description: The Watchlist API from Veriff — 1 operation(s) for watchlist.
   name: Veriff Watchlist API
+  phrasing_intents:
+  - id: getSessionsBySessionIdWatchlistScreening
+    intent: Get PEP and sanctions screening results for a session
+    question: Did the person on a session match any PEP or sanctions list?
+  phrasing_ops: 1
   slug: veriff-watchlist-api
 artifact_total: 30
 collections:
@@ -132,6 +187,11 @@ collections:
   name: Veriff Public API
   slug: open-veriff
 common:
+- group: other
+  href: https://artifacts.apis.io/veriff/capabilities/veriff-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/veriff-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -213,7 +273,7 @@ overview: 'Veriff is listed with 15 APIs on the [APIs.io](https://apis.io/) netw
   The Veriff catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Veriff''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 9 more developer resources.'
+  Veriff''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 10 more developer resources.'
 plans:
 - name: Veriff Plans Pricing
   plan_count: 6
@@ -238,9 +298,26 @@ rules:
   slug: veriff-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 17.9
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.47
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -248,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 52.0
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 23.7
-  previous_composite: 28.1
+    discoverability: 78.6
+    operational_transparency: 21.4
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -268,8 +345,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

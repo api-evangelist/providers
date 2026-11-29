@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.algrow.online
@@ -166,6 +170,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://algrow.online/docs/api
+- group: commercial
+  href: https://artifacts.apis.io/algrow-online/terms/algrow-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/algrow-online-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/algrow-online/privacy/algrow-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/algrow-online-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/algrow-online/eligibility/algrow-online-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/algrow-online-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/algrow-online/ai-preferences/algrow-online-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/algrow-online-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/algrow-online/data-license/algrow-online-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/algrow-online-data-license.yml
 created: '2026-11-01'
 description: Algrow is a platform that helps creators discover profitable YouTube niches, analyze outlier channels and videos, and generate faceless viral content. It offers tools for niche research, channel analysis, AI‑powered text‑to‑speech, media studio, and YouTube data access, all through a simple web interface and REST API.
 image: https://algrow.online/static/images/algrow-og-image.png
@@ -204,15 +233,15 @@ overview: 'Algrow is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Algrow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Algrow''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
+  Algrow''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Algrow Online Plans Pricing
+- name: Algrow Plans Pricing
   plan_count: 0
   slug: algrow-online-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 18
-  name: Algrow Online Rate Limits
+  name: Algrow Rate Limits
   slug: algrow-online-rate-limits
 rules:
 - authorship: generated
@@ -228,29 +257,46 @@ rules:
     warn: 1
   slug: algrow-online-rules
 scopes:
-- name: Algrow Online Scopes
+- name: Algrow Scopes
   scope_count: 0
   slug: algrow-online-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 47.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 41.0
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 46.2
+    contract_quality: 30.1
+    developer_ergonomics: 63.6
+    discoverability: 83.9
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.8
   provenance:
     conformance: derived
     contracts:
@@ -265,21 +311,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Algrow Online Authentication
+  name: Algrow Authentication
   slug: algrow-online-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Algrow Online Domain Security
+  name: Algrow Domain Security
   slug: algrow-online-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: algrow-online

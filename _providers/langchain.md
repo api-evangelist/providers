@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 302
+- acting_count: 298
   human_in_the_loop: 8
-  name: Langchain Agentic Access
+  name: LangChain Agentic Access
   operation_count: 506
   slug: langchain-agentic-access
-  summary_line: 506 operations · 302 acting · 8 human-in-the-loop
+  summary_line: 506 operations · 298 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.smith.langchain.com
@@ -679,7 +683,7 @@ description: 'LangChain is a comprehensive ecosystem for building and deploying 
 finops:
 - has_sources: true
   method: derived
-  name: Langchain Finops
+  name: LangChain Finops
   primary_unit: seat
   service_category: ''
   slug: langchain-finops
@@ -697,7 +701,7 @@ modified: '2026-05-19'
 name: LangChain
 nav: Providers
 network: true
-overview: 'LangChain publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Policies API, Ace API, Alert Rules API, and 63 more. Tagged areas include LLM, LangChain, Agents, Artificial Intelligence, and LLM Observability.
+overview: 'LangChain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Access Policies API, Ace API, Alert Rules API, and 63 more. Tagged areas include LLM, LangChain, Agents, Artificial Intelligence, and LLM Observability.
 
 
   The LangChain catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -705,16 +709,16 @@ overview: 'LangChain publishes 66 API contracts indexed on the [APIs.io](https:/
 
   LangChain''s developer surface includes pricing, authentication, engineering blog, documentation, changelog, support, GitHub presence, and 13 more developer resources.'
 plans:
-- name: Langchain Plans Pricing
+- name: LangChain Plans Pricing
   plan_count: 5
   slug: langchain-plans-pricing
-- name: Langchain Price Estimates
+- name: LangChain Price Estimates
   plan_count: 0
   slug: langchain-price-estimates
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Langchain Rate Limits
+  name: LangChain Rate Limits
   slug: langchain-rate-limits
 rules:
 - authorship: generated
@@ -731,9 +735,26 @@ rules:
   slug: langchain-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 41.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -741,13 +762,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 49.2
+    contract_quality: 51.2
     developer_ergonomics: 35.0
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 45.8
+    operational_transparency: 19.0
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     contracts:
@@ -761,9 +782,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -771,11 +792,11 @@ score:
 screenshot: https://apis.io/screenshots/langchain/langchain-2026-06-20T184304.png
 security:
 - kind: authentication
-  name: Langchain Authentication
+  name: LangChain Authentication
   slug: langchain-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Langchain Domain Security
+  name: LangChain Domain Security
   slug: langchain-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: langchain

@@ -17,27 +17,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The REST API behind the Lifebit Platform (CloudOS): manage workspace projects, job queues, workflows/pipelines, Nextflow and Cromwell/WDL job submission and monitoring, interactive analysis sessions, '
@@ -207,6 +211,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lifebit-biotech-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lifebit-biotech/terms/lifebit-biotech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lifebit-biotech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lifebit-biotech/privacy/lifebit-biotech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lifebit-biotech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lifebit-biotech/compliance/lifebit-biotech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lifebit-biotech-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/lifebit-biotech/data-license/lifebit-biotech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lifebit-biotech-data-license.yml
 created: '2026-07-17'
 description: 'Lifebit Biotech Ltd is a London-founded (2017) health-data infrastructure company that builds federated Trusted Research Environments (TREs) for population-scale biomedical research and sovereign health AI. Rather than centralising sensitive patient data, Lifebit sends compute to the data: analyses execute inside each participating custodian''s own infrastructure and every proposed output passes through an automated airlock (the "sixth safe") controlled by the data custodian rather than the vendor. The commercial platform, CloudOS, orchestrates Nextflow and WDL/Cromwell pipelines, interactive analysis sessions, projects, job queues and federated datasets, and exposes a REST API at https://cloudos.lifebit.ai/api (v1/v2/v3) authenticated with an apikey header. Lifebit publishes a first-party open-source Python client and command line interface, cloudos-cli, plus a GitHub Action wrapper. Product surface includes the federated TRE, Airlock Tower output disclosure control, an agentic
   federated TRE, AI-automated OMOP CDM v5.4 harmonisation, federated learning, a trusted data lakehouse and a trusted data marketplace. Publicly disclosed deployments include Genomics England, the US NIH National Library of Medicine, CanPath, Singapore Synapxe, Boehringer Ingelheim, Flatiron Health and 23andMe.'
@@ -219,13 +243,29 @@ network: true
 overview: 'Lifebit Biotech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Genomics, Bioinformatics, and Federated Learning.
 
 
-  Lifebit Biotech''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, YouTube channel, and 30 more developer resources.'
-random_paper: 2
+  Lifebit Biotech''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, YouTube channel, and 34 more developer resources.'
+random_paper: 6
 score:
   band: thin
-  composite: 33.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    - against: base
+      contribution: -1.01
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 35.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.64
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -233,16 +273,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 33.1
+  previous_composite: 34.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -251,9 +291,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 20.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

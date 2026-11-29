@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/fakto-app/mcp/fakto-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/fakto-app-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/fakto-app/well-known/fakto-app-well-known.yml
   title: ''
@@ -79,6 +88,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fakto.app/mcp/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/fakto-app/terms/fakto-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fakto-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fakto-app/privacy/fakto-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fakto-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fakto-app/eligibility/fakto-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fakto-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fakto-app/ai-preferences/fakto-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fakto-app-ai-preferences.yml
 created: '2026-10-30'
 description: Fakto.app provides an AI-driven integration platform that connects Polish accounting software wFirma and Fakturownia with large language models like ChatGPT and Claude. It automates invoicing, client management, and payment tracking through natural language commands, offering a no‑code assistant for businesses to streamline bookkeeping tasks.
 image: https://fakto.app/mcp/og-image.png
@@ -90,25 +119,36 @@ network: true
 overview: 'fakto-app is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Accounting, Integration, Poland, and Automation.
 
 
-  fakto-app''s developer surface includes pricing, documentation, and 7 more developer resources.'
-random_paper: 11
+  fakto-app''s developer surface includes pricing, documentation, and 12 more developer resources.'
+random_paper: 15
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 16.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.49
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 48.2
+    developer_ergonomics: 9.5
+    discoverability: 51.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -124,18 +164,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.1
+  previous_composite: 16.5
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -143,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/fakto-app/fakto-app-2026-11-03T131815.png
 security:
 - kind: domain-security
-  name: Fakto App Domain Security
+  name: fakto-app Domain Security
   slug: fakto-app-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: fakto-app

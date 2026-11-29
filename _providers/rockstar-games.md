@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Public OpenID Connect / OAuth 2.0 identity provider operated by Rockstar Games at signin.rockstargames.com. Backs authentication for the Rockstar Games website, Rockstar Games Launcher, Social Club, R
@@ -108,6 +112,31 @@ common:
   title: ''
   type: ProductPage
   url: https://www.rockstargames.com/VI
+- group: commercial
+  href: https://artifacts.apis.io/rockstar-games/terms/rockstar-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rockstar-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rockstar-games/privacy/rockstar-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rockstar-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rockstar-games/eligibility/rockstar-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rockstar-games-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rockstar-games/ai-preferences/rockstar-games-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rockstar-games-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rockstar-games/data-license/rockstar-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rockstar-games-data-license.yml
 created: '2026-05-23'
 description: 'Rockstar Games is an American video game publisher headquartered in New York City and a wholly-owned subsidiary of Take-Two Interactive Software (NASDAQ: TTWO). Best known for the Grand Theft Auto and Red Dead Redemption franchises, Rockstar operates online services for GTA Online and Red Dead Online, the Rockstar Games Launcher PC client, and the legacy Rockstar Games Social Club identity / authentication platform. Rockstar does not publish a public developer portal; its HTTP API surface is internal and consumed only by first-party clients (game executables, the Rockstar Games Launcher, and Rockstar''s mobile companion apps). The most visible public-facing API is its OpenID Connect / OAuth 2.0 identity provider at signin.rockstargames.com, which exposes standard /connect/authorize, /connect/Token, /connect/introspect, and /.well-known/jwks endpoints. Grand Theft Auto VI is scheduled to launch on November 19, 2026 for PlayStation 5 and Xbox Series X/S and will include a "significant
   online mode" succeeding GTA Online.'
@@ -120,13 +149,24 @@ network: true
 overview: 'Rockstar Games is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Entertainment, Video Games, Grand Theft Auto, and Red Dead Redemption.
 
 
-  Rockstar Games'' developer surface includes support, authentication, and 12 more developer resources.'
-random_paper: 3
+  Rockstar Games'' developer surface includes support, authentication, and 17 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 17.0
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 17.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.32
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -134,12 +174,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -147,15 +187,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.0
+  previous_composite: 19.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

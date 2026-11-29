@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -42,14 +45,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.5
-  scored_at: '2026-11-06'
+  score: 62.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Fullenrich Agentic Access
+  name: FullEnrich Agentic Access
   operation_count: 10
   slug: fullenrich-agentic-access
   summary_line: 10 operations · 4 acting
@@ -59,6 +63,14 @@ apis:
   baseurl_source: declared
   description: Check the workspace credit balance before spending, and validate that an API key is active. Both operations are free.
   name: FullEnrich Account API
+  phrasing_intents:
+  - id: checkKey
+    intent: Check whether my API key is valid
+    question: Is my API key still valid?
+  - id: getAccountCredits
+    intent: Check my workspace credit balance
+    question: How many credits do I have left in my workspace?
+  phrasing_ops: 2
   slug: fullenrich-account-api
 - description: First-party remote Model Context Protocol server exposing 13 tools for B2B contact and company search, waterfall enrichment, and CSV/JSON export. Streamable HTTP transport with browser OAuth against a
   name: FullEnrich MCP Server
@@ -67,16 +79,46 @@ apis:
   baseurl_source: declared
   description: The Company API from FullEnrich — 2 operation(s) for company.
   name: FullEnrich Company API
+  phrasing_intents:
+  - id: postCompanySearch
+    intent: Search companies by name, domain or industry
+    question: How do I find companies whose names contain a word?
+  - id: postCompanyLookup
+    intent: Look up a company by domain or network ID
+    question: How do I find one company's profile from its website domain?
+  phrasing_ops: 2
   slug: fullenrich-company-api
 - baseURL: https://app.fullenrich.com/api/v2
   baseurl_source: declared
   description: The Contact API from FullEnrich — 4 operation(s) for contact.
   name: FullEnrich Contact API
+  phrasing_intents:
+  - id: postContactBulkEnrich
+    intent: Enrich many contacts with emails and phone numbers
+    question: How do I bulk enrich a list of company contacts with emails and phone numbers?
+  - id: GetContactBulkEnrichByID
+    intent: Get results of a bulk contact enrichment
+    question: Where do I get the enriched emails and phone numbers after a bulk contact enrichment?
+  - id: postContactBulkReverseEmail
+    intent: Bulk reverse-lookup emails to find contacts
+    question: How do I find the people behind a list of company emails?
+  - id: GetContactBulkReverseEmailByID
+    intent: Get results of a bulk reverse email lookup
+    question: Where do I get the contacts found from a bulk reverse email lookup?
+  phrasing_ops: 4
   slug: fullenrich-contact-api
 - baseURL: https://app.fullenrich.com/api/v2
   baseurl_source: declared
   description: The People API from FullEnrich — 2 operation(s) for people.
   name: FullEnrich People API
+  phrasing_intents:
+  - id: postPeopleSearch
+    intent: Search people by company and title
+    question: How do I find the C-level people at a software company?
+  - id: postPeopleLookup
+    intent: Look up a person by name and company
+    question: Can I find one person's profile from their full name and company?
+  phrasing_ops: 2
   slug: fullenrich-people-api
 artifact_total: 32
 asyncapis:
@@ -310,12 +352,37 @@ common:
   title: ''
   type: Contact
   url: mailto:support@fullenrich.com
+- group: commercial
+  href: https://artifacts.apis.io/fullenrich/terms/fullenrich-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fullenrich-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fullenrich/privacy/fullenrich-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fullenrich-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fullenrich/compliance/fullenrich-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fullenrich-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fullenrich/eligibility/fullenrich-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fullenrich-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fullenrich/data-license/fullenrich-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fullenrich-data-license.yml
 created: '2026-07-01'
 description: FullEnrich is a B2B contact enrichment platform that finds verified business emails, personal emails and mobile phone numbers by running a waterfall across 25+ data vendors, billing credits only when data is found and passes verification. Its v2 REST API covers four surfaces — asynchronous bulk contact enrichment, bulk reverse email lookup, and synchronous people/company search and lookup across 800M people and 50M companies. Alongside the REST API it operates a first-party remote MCP server with 13 tools, publishes nine MIT-licensed Agent Skills, serves an A2A agent card, and maintains a machine-readable pricing document written for AI agents to read.
 finops:
 - has_sources: true
   method: derived
-  name: Fullenrich Finops
+  name: FullEnrich Finops
   primary_unit: credits
   service_category: ''
   slug: fullenrich-finops
@@ -330,24 +397,24 @@ modified: '2026-08-14'
 name: FullEnrich
 nav: Providers
 network: true
-overview: 'FullEnrich publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Company API, Contact API, and 2 more. Tagged areas include B2B Data, Contact Enrichment, Email Finder, Phone Finder, and Waterfall Enrichment.
+overview: 'FullEnrich publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Company API, Contact API, and 2 more. Tagged areas include B2B Data, Contact Enrichment, Email Finder, Phone Finder, and Waterfall Enrichment.
 
 
   The FullEnrich catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FullEnrich''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 39 more developer resources.'
+  FullEnrich''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 44 more developer resources.'
 plans:
-- name: Fullenrich Plans Pricing
+- name: FullEnrich Plans Pricing
   plan_count: 4
   slug: fullenrich-plans-pricing
-- name: Fullenrich Price Estimates
+- name: FullEnrich Price Estimates
   plan_count: 0
   slug: fullenrich-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 4
-  name: Fullenrich Rate Limits
+  name: FullEnrich Rate Limits
   slug: fullenrich-rate-limits
 rules:
 - authorship: generated
@@ -363,29 +430,46 @@ rules:
     warn: 1
   slug: fullenrich-rules
 scopes:
-- name: Fullenrich Scopes
+- name: FullEnrich Scopes
   scope_count: 14
   slug: fullenrich-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 65.4
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.12
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 64.9
+    contract_quality: 66.9
     developer_ergonomics: 44.0
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 63.9
+    operational_transparency: 61.9
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -402,8 +486,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -411,19 +495,19 @@ score:
 screenshot: https://apis.io/screenshots/fullenrich/fullenrich-2026-07-25T215257.png
 security:
 - kind: authentication
-  name: Fullenrich Authentication
+  name: FullEnrich Authentication
   slug: fullenrich-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Fullenrich Domain Security
+  name: FullEnrich Domain Security
   slug: fullenrich-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Fullenrich Vulnerability Disclosure
+  name: FullEnrich Vulnerability Disclosure
   slug: fullenrich-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Fullenrich Trust Center
+  name: FullEnrich Trust Center
   slug: fullenrich-trust-center
   summary_line: SOC 2 Type II, GDPR, CCPA
 skill_count: 10
@@ -459,7 +543,6 @@ tags:
 - People Search
 - Company Search
 - Reverse Email Lookup
-- Agent Ready
 - A2A
 - Data Enrichment
 website: https://fullenrich.com

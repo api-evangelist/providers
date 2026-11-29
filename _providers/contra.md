@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://contra.com/public-api
@@ -164,6 +168,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/contra-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/contra/terms/contra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/contra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/contra/privacy/contra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contra/eligibility/contra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/contra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/contra/ai-preferences/contra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/contra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/contra/data-license/contra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/contra-data-license.yml
 created: '2026-07-17'
 description: Contra is an independent-first, commission-free freelance marketplace and professional network for the jobs and skills of the future, founded in 2019 by Ben Huffman and Gajus Kuizinas and backed by Cowboy Ventures, Unusual Ventures, and NEA. Independents build a portfolio, get discovered, and manage work from inquiry to contract to payment without platform commissions. For developers, Contra exposes a read-only Public API (programs, filters, and expert profiles under https://contra.com/public-api/, authenticated with an X-API-Key header), an attribute-driven Webflow SDK, a React UI-kit, and a hosted, OAuth 2.1-protected Model Context Protocol (MCP) server at https://contra.com/mcp (scope mcp:tools).
 image: https://contra.com/static/opengraph-assets/v2/fallbacks/contra-fallback-open-graph-image.png
@@ -182,7 +211,7 @@ overview: 'Contra publishes 1 API contract indexed on the [APIs.io](https://apis
   The Contra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Contra''s developer surface includes documentation, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
+  Contra''s developer surface includes documentation, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -204,9 +233,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 41.2
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 40.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.54
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -214,13 +254,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 36.7
+    contract_quality: 40.0
     developer_ergonomics: 32.7
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 41.2
+    operational_transparency: 19.0
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     contracts:
@@ -235,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

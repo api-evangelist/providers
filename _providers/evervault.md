@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,26 +39,96 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.evervault.com
   baseurl_source: declared
   description: The Core API from Evervault — 9 operation(s) for core.
   name: Evervault Core API
+  phrasing_intents:
+  - id: encrypt
+    intent: Encrypt data for a vault app
+    question: How do I encrypt a JSON object so it can be stored in a vault app?
+  - id: decrypt
+    intent: Decrypt data from a vault app
+    question: How do I decrypt values that were stored in a vault app?
+  - id: fingerprint
+    intent: Get a fingerprint of encrypted data
+    question: Can I get a fingerprint of encrypted data without seeing the plaintext?
+  - id: createFunctionRun
+    intent: Run an Evervault Function
+    question: How do I invoke an Evervault Function with some data?
+  - id: create-client-side-token
+    intent: Create a client-side token for a vault action
+    question: How do I create a short-lived token that lets a client encrypt data?
+  - id: createRelay
+    intent: Create a relay for a domain
+    question: How do I set up a relay so requests to my domain get forwarded to a destination?
+  - id: listRelays
+    intent: List all relays for an app
+    question: Which relays are configured for my app?
+  - id: fetchRelay
+    intent: Get a relay by ID
+    question: What routes and settings does a specific relay have?
+  phrasing_ops: 14
   slug: evervault-core-api
 - baseURL: https://api.evervault.com
   baseurl_source: declared
   description: The Payments API from Evervault — 17 operation(s) for payments.
   name: Evervault Payments API
+  phrasing_intents:
+  - id: createCardInsight
+    intent: Check a card's address, name, CVV and phone
+    question: Can I verify a cardholder's address and phone with a card insight?
+  - id: createBinLookup
+    intent: Look up a card's BIN details
+    question: What brand and country is a card number from?
+  - id: createParLookup
+    intent: Look up a card's Payment Account Reference
+    question: Is there a stable PAR for a card number that survives reissues?
+  - id: createMerchant
+    intent: Enroll a merchant with card networks
+    question: How do I enroll a new merchant with the card networks?
+  - id: listMerchants
+    intent: List payment merchants
+    question: Which merchants have I enrolled for network tokens?
+  - id: getMerchant
+    intent: Retrieve a payment merchant
+    question: What details are stored for one merchant?
+  - id: updateMerchant
+    intent: Update a payment merchant
+    question: Can I change a merchant's short name or Apple Pay settings?
+  - id: deleteMerchant
+    intent: Delete a payment merchant
+    question: Can I remove a merchant I no longer need?
+  phrasing_ops: 42
   slug: evervault-payments-api
 - baseURL: https://api.evervault.com
   baseurl_source: declared
   description: The Webhooks API from Evervault — 2 operation(s) for webhooks.
   name: Evervault Webhooks API
+  phrasing_intents:
+  - id: createWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I send events to my own server when data is decrypted?
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are set up in my app?
+  - id: getWebhookEndpoint
+    intent: Retrieve a webhook endpoint
+    question: What URL and events does a particular webhook endpoint have?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint's events
+    question: Can I change which events a webhook endpoint listens for?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop a webhook endpoint from sending events?
+  phrasing_ops: 5
   slug: evervault-webhooks-api
 - baseURL: https://api.evervault.com
   baseurl_source: declared
@@ -315,6 +388,26 @@ common:
   title: ''
   type: Website
   url: https://evervault.com
+- group: commercial
+  href: https://artifacts.apis.io/evervault/terms/evervault-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evervault-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evervault/privacy/evervault-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evervault-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evervault/compliance/evervault-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/evervault-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/evervault/eligibility/evervault-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evervault-eligibility.yml
 created: '2026-07-17'
 description: 'Evervault is a data-security and payments-infrastructure platform that lets developers encrypt, tokenize, and process sensitive data - especially cardholder data - without it touching their own infrastructure. Its model stores encryption keys on Evervault''s side while customers hold the ciphertext, reducing breach scope. Core products include Relay (an encrypting/decrypting proxy), Functions (secure serverless runtimes), Enclaves (AWS Nitro Enclave workloads), UI Components for PCI-compliant card collection, plus payments tooling: network tokens, 3D Secure, BIN lookup, card account updater, and multi-PSP routing. Evervault is PCI DSS Level 1 and SOC 2 Type II, and supports HIPAA and GDPR.'
 finops:
@@ -331,13 +424,13 @@ modified: '2026-09-16'
 name: Evervault
 nav: Providers
 network: true
-overview: 'Evervault publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Payments API, Webhooks API, and 1 more. Tagged areas include Company, Data, Security, Encryption, and Payments.
+overview: 'Evervault publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Core API, Payments API, Webhooks API, and 1 more. Tagged areas include Company, Data, Security, Encryption, and Payments.
 
 
   The Evervault catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Evervault''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 31 more developer resources.'
+  Evervault''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 35 more developer resources.'
 plans:
 - name: Evervault Plans Pricing
   plan_count: 22
@@ -345,7 +438,7 @@ plans:
 - name: Evervault Price Estimates
   plan_count: 0
   slug: evervault-price-estimates
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -361,23 +454,40 @@ rules:
   slug: evervault-rules
 score:
   band: exemplar
-  composite: 67.9
+  composite: 68.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 64.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.98
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.6
+    contract_quality: 63.5
     developer_ergonomics: 76.8
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 67.7
+    operational_transparency: 50.0
+  previous_composite: 68.0
   provenance:
     conformance: first-party
     contracts:
@@ -399,8 +509,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

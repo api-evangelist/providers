@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Tinyfish Agentic Access
+  name: TinyFish Agentic Access
   operation_count: 17
   slug: tinyfish-agentic-access
   summary_line: 17 operations · 10 acting
@@ -58,18 +62,18 @@ apis:
   description: Endpoints for retrieving automation run data
   name: TinyFish Runs API
   slug: tinyfish-runs-api
-- baseURL: https://agent.tinyfish.ai
-  baseurl_source: declared
+- baseURL: https://api.browser.tinyfish.ai
+  baseurl_source: contract
   description: The TinyFish Browser API API from TinyFish — 1 operation(s) for tinyfish browser api.
   name: TinyFish Browser API
   slug: tinyfish-tinyfish-browser-api-api
-- baseURL: https://agent.tinyfish.ai
-  baseurl_source: declared
+- baseURL: https://api.search.tinyfish.ai
+  baseurl_source: contract
   description: The TinyFish Search API API from TinyFish — 1 operation(s) for tinyfish search api.
   name: TinyFish Search API
   slug: tinyfish-tinyfish-search-api-api
-- baseURL: https://agent.tinyfish.ai
-  baseurl_source: declared
+- baseURL: https://api.browser.tinyfish.ai
+  baseurl_source: contract
   description: The Usage API from TinyFish — 1 operation(s) for usage.
   name: TinyFish Usage API
   slug: tinyfish-usage-api
@@ -251,6 +255,31 @@ common:
   title: ''
   type: Website
   url: https://www.tinyfish.ai/
+- group: commercial
+  href: https://artifacts.apis.io/tinyfish/terms/tinyfish-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tinyfish-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tinyfish/privacy/tinyfish-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tinyfish-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tinyfish/eligibility/tinyfish-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tinyfish-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tinyfish/ai-preferences/tinyfish-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tinyfish-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tinyfish/data-license/tinyfish-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tinyfish-data-license.yml
 created: '2026-07-17'
 description: 'TinyFish provides enterprise infrastructure for AI web agents — a unified platform that lets AI systems interact with the live web at scale. It ships four API surfaces: a Web Agent Automation API that turns natural-language goals into browser automations on real websites (sync, async, SSE-streaming, and batch), a Search API returning structured JSON from browser-rendered results, a Fetch API that converts rendered pages to clean markdown/JSON/HTML, and a Browser API for cloud CDP browser sessions with stealth/anti-bot capabilities. All APIs authenticate with an X-API-Key header, are documented at docs.tinyfish.ai with published OpenAPI specs and an llms.txt, and are exposed to assistants through an official hosted MCP server. TinyFish is the company behind the open-source AgentQL project and is backed by ICONIQ Capital.'
 image: https://www.tinyfish.ai/favicon.ico
@@ -263,14 +292,14 @@ modified: '2026-10-06'
 name: TinyFish
 nav: Providers
 network: true
-overview: 'TinyFish publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automation API, Runs API, Browser API, and 3 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Browser Automation, and Web Scraping.
+overview: 'TinyFish publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Automation API, Runs API, Browser API, and 3 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Browser Automation, and Web Scraping.
 
 
   The TinyFish catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TinyFish''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, pricing, and 25 more developer resources.'
-random_paper: 14
+  TinyFish''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, pricing, and 30 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -286,9 +315,26 @@ rules:
   slug: tinyfish-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.03
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -296,13 +342,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 59.6
+    contract_quality: 59.4
     developer_ergonomics: 67.3
     discoverability: 80.0
-    operational_transparency: 10.5
-  previous_composite: 48.2
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -328,11 +380,11 @@ score:
 screenshot: https://apis.io/screenshots/tinyfish/tinyfish-2026-08-17T082359.png
 security:
 - kind: authentication
-  name: Tinyfish Authentication
+  name: TinyFish Authentication
   slug: tinyfish-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Tinyfish Domain Security
+  name: TinyFish Domain Security
   slug: tinyfish-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

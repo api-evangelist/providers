@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 143
   human_in_the_loop: 5
-  name: Arangodb Agentic Access
+  name: ArangoDB Agentic Access
   operation_count: 254
   slug: arangodb-agentic-access
   summary_line: 254 operations · 143 acting · 5 human-in-the-loop
@@ -394,12 +398,22 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/arangodb-agentic-access.yml
+- group: other
+  href: https://artifacts.apis.io/arangodb/privacy/arangodb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arangodb-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/arangodb/deprecation/arangodb-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/arangodb-deprecation-policy.yml
 created: '2026-08-02'
 description: ArangoDB (now operating as Arango) is the company behind the open-source, graph-native multi-model database of the same name, which unifies graph, document, key/value, vector and full-text search in a single core with one declarative query language, AQL. The database exposes its entire feature surface over a RESTful HTTP API documented with OpenAPI 3.1, and the company also runs the Arango Managed Platform (AMP, formerly ArangoGraph Insights Platform / Oasis) — a managed cloud on AWS, GCP and Azure whose control plane is a gRPC/Protobuf API at api.cloud.arangodb.com with a companion oasisctl CLI. Arango publishes official drivers for JavaScript, Python, Java, Go and PHP, an official Model Context Protocol server for AQL generation, and a Kubernetes operator.
 finops:
 - has_sources: true
   method: derived
-  name: Arangodb Finops
+  name: ArangoDB Finops
   primary_unit: ''
   service_category: ''
   slug: arangodb-finops
@@ -414,18 +428,18 @@ modified: '2026-10-06'
 name: ArangoDB
 nav: Providers
 network: true
-overview: 'ArangoDB publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration API, Analyzers API, Authentication API, and 21 more. Tagged areas include Company, Database, Graph Database, Multi-Model Database, and NoSQL.
+overview: 'ArangoDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Administration API, Analyzers API, Authentication API, and 21 more. Tagged areas include Company, Database, Graph Database, Multi-Model Database, and NoSQL.
 
 
   The ArangoDB catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ArangoDB''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 28 more developer resources.'
+  ArangoDB''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Arangodb Plans Pricing
+- name: ArangoDB Plans Pricing
   plan_count: 4
   slug: arangodb-plans-pricing
-random_paper: 14
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -440,10 +454,27 @@ rules:
     warn: 8
   slug: arangodb-rules
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 53.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -451,13 +482,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 42.3
+    contract_quality: 48.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 54.4
+    operational_transparency: 45.2
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -473,9 +504,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -483,11 +514,11 @@ score:
 screenshot: https://apis.io/screenshots/arangodb/arangodb-2026-08-07T161603.png
 security:
 - kind: authentication
-  name: Arangodb Authentication
+  name: ArangoDB Authentication
   slug: arangodb-authentication
   summary_line: http/apiKey · 0 schemes
 - kind: domain-security
-  name: Arangodb Domain Security
+  name: ArangoDB Domain Security
   slug: arangodb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5

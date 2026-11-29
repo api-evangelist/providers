@@ -12,36 +12,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cutluma Com Agentic Access
+  name: CutLuma Agentic Access
   operation_count: 12
   slug: cutluma-com-agentic-access
   summary_line: 12 operations
@@ -167,7 +172,7 @@ modified: '2026-11-04'
 name: CutLuma
 nav: Providers
 network: true
-overview: 'CutLuma publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including CutLuma Public API, Llms Full.txt API, Llms.txt API, and 3 more. Tagged areas include Video Editing, Artificial Intelligence, Free, Online, and Multilingual.
+overview: 'CutLuma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including CutLuma Public API, Llms Full.txt API, Llms.txt API, and 3 more. Tagged areas include Video Editing, Artificial Intelligence, Free, Online, and Multilingual.
 
 
   The CutLuma catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -175,13 +180,13 @@ overview: 'CutLuma publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   CutLuma''s developer surface includes pricing, documentation, API reference, and 14 more developer resources.'
 plans:
-- name: Cutluma Com Plans Pricing
+- name: CutLuma Plans Pricing
   plan_count: 5
   slug: cutluma-com-plans-pricing
-- name: Cutluma Com Plans
+- name: CutLuma Plans
   plan_count: 4
   slug: cutluma-com-plans
-random_paper: 23
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -197,7 +202,18 @@ rules:
   slug: cutluma-com-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 37.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.37
   coverage:
     artifact_dirs: 14
     catalog_earned: 53.5
@@ -205,13 +221,15 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 41.0
+    contract_quality: 46.7
     developer_ergonomics: 16.7
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -226,16 +244,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Cutluma Com Domain Security
+  name: CutLuma Domain Security
   slug: cutluma-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cutluma-com

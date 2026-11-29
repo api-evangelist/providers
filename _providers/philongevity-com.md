@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Official Model Context Protocol server for the PRISM biomarker-analysis engine. Hosted Streamable HTTP at https://philongevity.com/mcp (6 tools — analyze_biomarkers, list_supported_biomarkers, quick_c
@@ -213,12 +217,37 @@ common:
   title: ''
   type: AITransparency
   url: https://philongevity.com/trust
+- group: commercial
+  href: https://artifacts.apis.io/philongevity-com/terms/philongevity-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/philongevity-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/philongevity-com/privacy/philongevity-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/philongevity-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/philongevity-com/eligibility/philongevity-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/philongevity-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/philongevity-com/ai-preferences/philongevity-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/philongevity-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/philongevity-com/data-license/philongevity-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/philongevity-com-data-license.yml
 created: '2026-09-19'
 description: 'Phi Longevity is a US health-data intelligence company whose PRISM engine consolidates a person''s lab reports, wearable data and clinical notes into one scored, guideline-cited health report, with condition tracks for type-2 diabetes, lupus, cancer survivorship and general wellness. Its public developer surface is agent-native rather than REST: an official MCP server (hosted Streamable HTTP endpoint plus an npm stdio package, six tools, no key required, synthetic or de-identified values only), a signed A2A 1.0 agent card with an AP2/x402 pay-per-use extension, an llms.txt, and a $4.99 USDC per-call paid report settled via x402 on Base. Real medical records are analyzed only inside the authenticated app under a Google Cloud HIPAA BAA — PHI never transits the agent surfaces.'
 finops:
 - has_sources: true
   method: derived
-  name: Philongevity Com Finops
+  name: Phi Longevity Finops
   primary_unit: ''
   service_category: ''
   slug: philongevity-com-finops
@@ -236,38 +265,49 @@ network: true
 overview: 'Phi Longevity is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Data, Lab Results, and Biomarkers.
 
 
-  Phi Longevity''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, pricing, signup flow, authentication, and 28 more developer resources.'
+  Phi Longevity''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
-- name: Philongevity Com Plans Pricing
+- name: Phi Longevity Plans Pricing
   plan_count: 3
   slug: philongevity-com-plans-pricing
-- name: Philongevity Com Price Estimates
+- name: Phi Longevity Price Estimates
   plan_count: 0
   slug: philongevity-com-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Philongevity Com Rate Limits
+  name: Phi Longevity Rate Limits
   slug: philongevity-com-rate-limits
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 12.1
+      score: 29.4
+      weight: 0.15
+    base: 40.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.47
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 37.5
+    developer_ergonomics: 54.2
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 44.9
+    operational_transparency: 19.0
+  previous_composite: 43.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -281,10 +321,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -292,15 +332,15 @@ score:
 screenshot: https://apis.io/screenshots/philongevity-com/philongevity-com-2026-10-11T112532.png
 security:
 - kind: authentication
-  name: Philongevity Com Authentication
+  name: Phi Longevity Authentication
   slug: philongevity-com-authentication
   summary_line: none · 4 schemes
 - kind: domain-security
-  name: Philongevity Com Domain Security
+  name: Phi Longevity Domain Security
   slug: philongevity-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Philongevity Com Trust Center
+  name: Phi Longevity Trust Center
   slug: philongevity-com-trust-center
   summary_line: trust center published
 skill_count: 1

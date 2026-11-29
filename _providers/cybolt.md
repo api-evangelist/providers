@@ -47,7 +47,7 @@ name: Cybolt
 nav: Providers
 network: true
 overview: Cybolt is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 5
+random_paper: 3
 screenshot: https://apis.io/screenshots/cybolt/cybolt-2026-11-03T125951.png
 security:
 - kind: domain-security

@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 3
-  name: Lastscanned Com Agentic Access
+  name: lastscanned Agentic Access
   operation_count: 25
   slug: lastscanned-com-agentic-access
   summary_line: 25 operations · 10 acting · 3 human-in-the-loop
@@ -55,6 +59,7 @@ apis:
   slug: lastscanned-com-account-api
 - baseURL: https://api.lastscanned.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Carriers API from lastscanned — 1 operation(s) for carriers.
   name: lastscanned Carriers API
   slug: lastscanned-com-carriers-api
@@ -65,6 +70,7 @@ apis:
   slug: lastscanned-com-track-api
 - baseURL: https://api.lastscanned.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tracking API from lastscanned — 3 operation(s) for tracking.
   name: lastscanned Tracking API
   slug: lastscanned-com-tracking-api
@@ -78,12 +84,17 @@ apis:
   description: The Webhooks API from lastscanned — 6 operation(s) for webhooks.
   name: lastscanned Webhooks API
   slug: lastscanned-com-webhooks-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Lastscanned Com Webhooks
   slug: lastscanned-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/lastscanned-com/capabilities/lastscanned-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lastscanned-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lastscanned-com/agentic-access/lastscanned-com-agentic-access.yml
   title: ''
@@ -200,8 +211,26 @@ common:
   title: ''
   type: Pricing
   url: https://docs.lastscanned.com/#pricing
+- group: commercial
+  href: https://artifacts.apis.io/lastscanned-com/terms/lastscanned-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lastscanned-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lastscanned-com/privacy/lastscanned-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lastscanned-com-privacy-policy.yml
 created: '2026-10-29'
 description: lastscanned provides a Package Tracking API and an MCP server that supports integration with 542 carriers worldwide. It offers real‑time tracking number lookup, bulk CSV and batch tracking, webhook notifications, and AI‑agent enabled tracking with keyless Stripe MPP 402 support. The service includes detailed carrier auto‑detection, pricing plans, and extensive documentation for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: lastscanned Finops
+  primary_unit: seat
+  service_category: ''
+  slug: lastscanned-com-finops
+  template: false
 image: https://lastscanned.com/opengraph-image.png?opengraph-image.34e8ufk3hu7w5.png
 jsonld:
 - class_count: 11
@@ -213,18 +242,18 @@ modified: '2026-10-29'
 name: lastscanned
 nav: Providers
 network: true
-overview: 'lastscanned publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Carriers API, Track API, and 3 more. Tagged areas include Company, Tracking, Logistics, and MCP.
+overview: 'lastscanned publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Carriers API, Track API, and 3 more. Tagged areas include Company, Tracking, Logistics, and MCP.
 
 
   The lastscanned catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  lastscanned''s developer surface includes authentication, documentation, API reference, pricing, and 21 more developer resources.'
+  lastscanned''s developer surface includes authentication, documentation, API reference, pricing, and 24 more developer resources.'
 plans:
-- name: Lastscanned Com Plans Pricing
+- name: lastscanned Plans Pricing
   plan_count: 2
   slug: lastscanned-com-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -240,23 +269,40 @@ rules:
   slug: lastscanned-com-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.91
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 56.8
+    artifact_dirs: 29
+    catalog_earned: 59.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 58.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 1.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 63.6
-    developer_ergonomics: 26.8
+    contract_quality: 66.0
+    developer_ergonomics: 39.9
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 50.8
+    operational_transparency: 21.4
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,21 +317,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/lastscanned-com/lastscanned-com-2026-11-03T134657.png
 security:
 - kind: authentication
-  name: Lastscanned Com Authentication
+  name: lastscanned Authentication
   slug: lastscanned-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Lastscanned Com Domain Security
+  name: lastscanned Domain Security
   slug: lastscanned-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2

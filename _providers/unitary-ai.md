@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.unitary.ai/v1
@@ -194,6 +198,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/unitary-ai/privacy/unitary-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unitary-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unitary-ai/compliance/unitary-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unitary-ai-compliance.yml
 created: '2026-07-17'
 description: Unitary is a London-based, Creandum-backed AI company that provides multimodal content classification and moderation as an API, analyzing video, image, audio, and text in context to detect harmful or policy-violating content at a scale of tens of millions of videos per day. The Unitary API at api.unitary.ai offers policy classification, granular Items and Characteristics signals, Detoxify text-toxicity scoring, and a Virtual Moderator endpoint that blends AI agents with human review, with results delivered by signed webhooks or polling. The company also maintains the popular open-source Detoxify Python library, and has expanded into AI Virtual Agents that automate manual workflows across insurance, financial services, healthcare, and marketplaces.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/unitary-ai.png
@@ -202,14 +216,14 @@ modified: '2026-07-21'
 name: Unitary AI
 nav: Providers
 network: true
-overview: 'Unitary AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Authentication API, Detoxify API, Items & Characteristics API, and 2 more. Tagged areas include Company, Software-as-a-Service, Content Moderation, Trust and Safety, and Artificial Intelligence.
+overview: 'Unitary AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including API Authentication API, Detoxify API, Items & Characteristics API, and 2 more. Tagged areas include Company, Software-as-a-Service, Content Moderation, Trust and Safety, and Artificial Intelligence.
 
 
   The Unitary AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unitary AI''s developer surface includes documentation, getting-started guide, API reference, authentication, engineering blog, support, and 17 more developer resources.'
-random_paper: 19
+  Unitary AI''s developer surface includes documentation, getting-started guide, API reference, authentication, engineering blog, support, and 19 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -225,9 +239,26 @@ rules:
   slug: unitary-ai-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 33.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.81
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -235,12 +266,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 51.2
+    contract_quality: 53.5
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -249,7 +280,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.9
+  previous_composite: 35.8
   provenance:
     conformance: derived
     contracts:
@@ -268,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -278,15 +309,15 @@ score:
 screenshot: https://apis.io/screenshots/unitary-ai/unitary-ai-2026-09-02T164919.png
 security:
 - kind: authentication
-  name: Unitary Ai Authentication
+  name: Unitary AI Authentication
   slug: unitary-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Unitary Ai Domain Security
+  name: Unitary AI Domain Security
   slug: unitary-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Unitary Ai Trust Center
+  name: Unitary AI Trust Center
   slug: unitary-ai-trust-center
   summary_line: trust center published
 skill_count: 3

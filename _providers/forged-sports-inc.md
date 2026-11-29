@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/forgedsports
+- group: commercial
+  href: https://artifacts.apis.io/forged-sports-inc/terms/forged-sports-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forged-sports-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/forged-sports-inc/privacy/forged-sports-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forged-sports-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/forged-sports-inc/eligibility/forged-sports-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/forged-sports-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/forged-sports-inc/ai-preferences/forged-sports-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/forged-sports-inc-ai-preferences.yml
 created: '2026-07-17'
 description: Forged Sports, Inc. is a Palo Alto, California software company (founded May 2024) building a Venue Management System (VMS) for commercial indoor golf and golf-simulator venues. The platform consolidates bay operations, bookings, player profiles, waivers, leagues, business intelligence, and third-party integrations into a single command center — offering live bay monitoring, reservation and booking management, player-retention analytics, game-popularity insight, and bay-utilization reporting. Forged Sports also develops gamified indoor-golf experiences on top of launch-monitor technologies. Backed by 500 Global. No public developer API, documentation, or SDK surface is currently published.
 image: https://forgedsports.co/favicon.ico?favicon.7bde21e6.ico
@@ -76,13 +100,24 @@ network: true
 overview: 'Forged Sports is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Golf, Sports, Venue Management, and Business Intelligence.
 
 
-  Forged Sports'' developer surface includes support and 5 more developer resources.'
-random_paper: 14
+  Forged Sports'' developer surface includes support and 9 more developer resources.'
+random_paper: 2
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.27
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 10.1
+    operational_transparency: 4.8
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +149,7 @@ score:
 screenshot: https://apis.io/screenshots/forged-sports-inc/forged-sports-inc-2026-07-25T214938.png
 security:
 - kind: domain-security
-  name: Forged Sports Inc Domain Security
+  name: Forged Sports Domain Security
   slug: forged-sports-inc-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: forged-sports-inc

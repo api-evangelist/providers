@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: http://localhost:9000
@@ -192,6 +196,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://rustfs.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/rustfs/privacy/rustfs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rustfs-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -204,7 +213,7 @@ description: 'RustFS is an Apache-2.0, Rust-built, S3-compatible distributed obj
 finops:
 - has_sources: true
   method: derived
-  name: Rustfs Finops
+  name: RustFS Finops
   primary_unit: ''
   service_category: ''
   slug: rustfs-finops
@@ -248,12 +257,12 @@ overview: 'RustFS is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The RustFS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  RustFS''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 19 more developer resources.'
+  RustFS''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: Rustfs Plans Pricing
+- name: RustFS Plans Pricing
   plan_count: 2
   slug: rustfs-plans-pricing
-random_paper: 7
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -268,24 +277,41 @@ rules:
     warn: 2
   slug: rustfs-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.84
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 66.8
     catalog_earned_first_party: 8.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 31.3
-    developer_ergonomics: 38.1
+    contract_quality: 32.7
+    developer_ergonomics: 50.0
     discoverability: 65.0
-    operational_transparency: 26.3
-  previous_composite: 41.5
+    operational_transparency: 26.2
+  previous_composite: 39.8
   provenance:
     conformance: derived
     contracts:
@@ -299,21 +325,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/rustfs/rustfs-2026-11-03T142653.png
 security:
 - kind: authentication
-  name: Rustfs Authentication
+  name: RustFS Authentication
   slug: rustfs-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Rustfs Domain Security
+  name: RustFS Domain Security
   slug: rustfs-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: rustfs

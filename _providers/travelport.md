@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -234,14 +238,14 @@ modified: '2026-10-06'
 name: Travelport
 nav: Providers
 network: true
-overview: 'Travelport publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, EMDs API, Fare Rules API, and 11 more. Tagged areas include Travel, Travel Technology, Reservations, GDS, and NDC.
+overview: 'Travelport publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Booking API, EMDs API, Fare Rules API, and 11 more. Tagged areas include Travel, Travel Technology, Reservations, GDS, and NDC.
 
 
   The Travelport catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Travelport''s developer surface includes engineering blog, authentication, getting-started guide, support, product news, and 13 more developer resources.'
-random_paper: 3
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -257,9 +261,26 @@ rules:
   slug: travelport-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.86
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -269,11 +290,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 51.3
     developer_ergonomics: 40.5
-    discoverability: 74.1
-    operational_transparency: 2.6
-  previous_composite: 26.8
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     contracts:
@@ -286,9 +307,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

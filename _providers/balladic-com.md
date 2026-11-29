@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 172
+- acting_count: 171
   human_in_the_loop: 5
-  name: Balladic Com Agentic Access
+  name: Balladic Agentic Access
   operation_count: 286
   slug: balladic-com-agentic-access
-  summary_line: 286 operations · 172 acting · 5 human-in-the-loop
+  summary_line: 286 operations · 171 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.balladic.com
@@ -262,7 +266,7 @@ apis:
   description: The tenancy API from Balladic — 2 operation(s) for tenancy.
   name: Balladic Tenancy API
   slug: balladic-com-tenancy-api
-artifact_total: 57
+artifact_total: 118
 asyncapis:
 - description: ''
   name: Balladic Com Webhooks
@@ -383,25 +387,238 @@ common:
   title: ''
   type: Roadmap
   url: https://balladic.com/roadmap
+- group: commercial
+  href: https://artifacts.apis.io/balladic-com/terms/balladic-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/balladic-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/balladic-com/privacy/balladic-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/balladic-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/balladic-com/eligibility/balladic-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/balladic-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/balladic-com/ai-preferences/balladic-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/balladic-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/balladic-com/data-license/balladic-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/balladic-com-data-license.yml
 created: '2026-11-02'
 description: Balladic provides a fluid coworking platform that gives teams full visibility into ongoing work without requiring manual maintenance. It offers a shared information base where makers keep texture, team leads shape direction, and business layers see progress, ensuring nothing is lost in transit. The SaaS solution includes a free open beta with all features unlocked, supports various augmentations, and aims to streamline collaboration across developers, freelancers, and organizations.
+finops:
+- has_sources: true
+  method: derived
+  name: Balladic Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: balladic-com-finops
+  template: false
 image: https://balladic.com/logo.png
 json_schemas:
+- name: AdminCodeRow
+  property_count: 5
+  slug: balladic-com-admin-code-row
+- name: AdminGrantRow
+  property_count: 7
+  slug: balladic-com-admin-grant-row
+- name: AdminOverview
+  property_count: 7
+  slug: balladic-com-admin-overview
+- name: AnnouncementRequest
+  property_count: 4
+  slug: balladic-com-announcement-request
+- name: AnnouncementRow
+  property_count: 9
+  slug: balladic-com-announcement-row
+- name: ApprovalResponse
+  property_count: 9
+  slug: balladic-com-approval-response
+- name: AttachmentMeta
+  property_count: 4
+  slug: balladic-com-attachment-meta
+- name: AttachmentResponse
+  property_count: 6
+  slug: balladic-com-attachment-response
+- name: BillingPricesResponse
+  property_count: 3
+  slug: balladic-com-billing-prices-response
+- name: BillingStatusResponse
+  property_count: 9
+  slug: balladic-com-billing-status-response
+- name: BoardMatchRequest
+  property_count: 1
+  slug: balladic-com-board-match-request
+- name: BoardMatchResponse
+  property_count: 1
+  slug: balladic-com-board-match-response
+- name: BoardResponse
+  property_count: 1
+  slug: balladic-com-board-response
+- name: Body_token_exchange_oauth_token_post
+  property_count: 7
+  slug: balladic-com-body-token-exchange-oauth-token-post
+- name: ChatMessageResponse
+  property_count: 10
+  slug: balladic-com-chat-message-response
+- name: ChecklistItemResponse
+  property_count: 6
+  slug: balladic-com-checklist-item-response
+- name: CheckoutResponse
+  property_count: 1
+  slug: balladic-com-checkout-response
+- name: ColumnResponse
+  property_count: 8
+  slug: balladic-com-column-response
+- name: CommentResponse
+  property_count: 11
+  slug: balladic-com-comment-response
+- name: ConnectInstallationRequest
+  property_count: 3
+  slug: balladic-com-connect-installation-request
+- name: ConnectedInstallationResponse
+  property_count: 7
+  slug: balladic-com-connected-installation-response
+- name: ContactFormRequest
+  property_count: 7
+  slug: balladic-com-contact-form-request
+- name: ContactResponse
+  property_count: 4
+  slug: balladic-com-contact-response
+- name: ConversationResponse
+  property_count: 9
+  slug: balladic-com-conversation-response
+- name: CostResponse
+  property_count: 9
+  slug: balladic-com-cost-response
+- name: CostSummaryResponse
+  property_count: 4
+  slug: balladic-com-cost-summary-response
+- name: CreateChatMessageRequest
+  property_count: 3
+  slug: balladic-com-create-chat-message-request
+- name: CreateCheckoutRequest
+  property_count: 1
+  slug: balladic-com-create-checkout-request
+- name: CreateClientResponse
+  property_count: 7
+  slug: balladic-com-create-client-response
+- name: CreateColumnRequest
+  property_count: 5
+  slug: balladic-com-create-column-request
+- name: CreateCommentRequest
+  property_count: 4
+  slug: balladic-com-create-comment-request
+- name: CreateFilterRequest
+  property_count: 2
+  slug: balladic-com-create-filter-request
+- name: CreateLinkRequest
+  property_count: 2
+  slug: balladic-com-create-link-request
+- name: DependencyResponse
+  property_count: 7
+  slug: balladic-com-dependency-response
+- name: ExternalLinkResponse
+  property_count: 11
+  slug: balladic-com-external-link-response
+- name: FeedbackRequest
+  property_count: 2
+  slug: balladic-com-feedback-request
+- name: FilterResponse
+  property_count: 6
+  slug: balladic-com-filter-response
+- name: FirstNarrativeResponse
+  property_count: 5
+  slug: balladic-com-first-narrative-response
+- name: GenerateCodesRequest
+  property_count: 4
+  slug: balladic-com-generate-codes-request
+- name: GenerateFilterRequest
+  property_count: 1
+  slug: balladic-com-generate-filter-request
+- name: GenerateLinkNameRequest
+  property_count: 1
+  slug: balladic-com-generate-link-name-request
+- name: GenerateLinkNameResponse
+  property_count: 1
+  slug: balladic-com-generate-link-name-response
+- name: IntegrationBindingResponse
+  property_count: 11
+  slug: balladic-com-integration-binding-response
+- name: IntegrationProviderResponse
+  property_count: 4
+  slug: balladic-com-integration-provider-response
+- name: InviteLinkPreviewResponse
+  property_count: 12
+  slug: balladic-com-invite-link-preview-response
+- name: InviteLinkPublicPreviewResponse
+  property_count: 3
+  slug: balladic-com-invite-link-public-preview-response
+- name: InviteResponse
+  property_count: 8
+  slug: balladic-com-invite-response
+- name: NarrativeBalladResponse
+  property_count: 9
+  slug: balladic-com-narrative-ballad-response
+- name: NarrativeCompositionResponse
+  property_count: 4
+  slug: balladic-com-narrative-composition-response
 - name: NotificationResponse
   property_count: 16
   slug: balladic-com-notification-response
 - name: OrgBillingStatusResponse
   property_count: 17
   slug: balladic-com-org-billing-status-response
+- name: PaginatedChatMessagesResponse
+  property_count: 2
+  slug: balladic-com-paginated-chat-messages-response
+- name: PaginatedCommentsResponse
+  property_count: 2
+  slug: balladic-com-paginated-comments-response
+- name: PortalResponse
+  property_count: 1
+  slug: balladic-com-portal-response
+- name: PresignAttachmentRequest
+  property_count: 3
+  slug: balladic-com-presign-attachment-request
+- name: PresignAttachmentResponse
+  property_count: 2
+  slug: balladic-com-presign-attachment-response
 - name: ProjectDetailResponse
   property_count: 18
   slug: balladic-com-project-detail-response
 - name: ProjectListItemResponse
   property_count: 26
   slug: balladic-com-project-list-item-response
+- name: ProjectResponse
+  property_count: 12
+  slug: balladic-com-project-response
+- name: RecurrenceResponse
+  property_count: 9
+  slug: balladic-com-recurrence-response
+- name: RedeemCodeRequest
+  property_count: 1
+  slug: balladic-com-redeem-code-request
+- name: ReorderColumnsRequest
+  property_count: 1
+  slug: balladic-com-reorder-columns-request
 - name: TaskResponse
   property_count: 19
   slug: balladic-com-task-response
+- name: TimeEntryResponse
+  property_count: 5
+  slug: balladic-com-time-entry-response
+- name: UpdateColumnRequest
+  property_count: 5
+  slug: balladic-com-update-column-request
 - name: UserResponse
   property_count: 16
   slug: balladic-com-user-response
@@ -415,21 +632,21 @@ modified: '2026-11-02'
 name: Balladic
 nav: Providers
 network: true
-overview: 'Balladic publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Augments API, Auth API, and 39 more. Tagged areas include Co-Working, Collaboration, Visibility, Software-as-a-Service, and Project Management.
+overview: 'Balladic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Admin API, Augments API, Auth API, and 39 more. Tagged areas include Co-Working, Collaboration, Visibility, Software-as-a-Service, and Project Management.
 
 
   The Balladic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Balladic''s developer surface includes authentication, engineering blog, support, pricing, getting-started guide, signup flow, and 19 more developer resources.'
+  Balladic''s developer surface includes authentication, engineering blog, support, pricing, getting-started guide, signup flow, and 24 more developer resources.'
 plans:
-- name: Balladic Com Plans Pricing
+- name: Balladic Plans Pricing
   plan_count: 3
   slug: balladic-com-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Balladic Com Rate Limits
+  name: Balladic Rate Limits
   slug: balladic-com-rate-limits
 rules:
 - authorship: generated
@@ -445,24 +662,47 @@ rules:
     warn: 9
   slug: balladic-com-rules
 score:
-  band: developing
-  composite: 44.4
+  band: strong
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 8.18
+      facet: upsert
+      mean: 7.06
+      score: 88.9
+      weight: 0.1
+    base: 52.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.6
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 74.8
+    artifact_dirs: 35
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 27.9
+    contract_quality: 64.6
+    developer_ergonomics: 37.4
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 52.7
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -478,21 +718,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 88.9
 security:
 - kind: authentication
-  name: Balladic Com Authentication
+  name: Balladic Authentication
   slug: balladic-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Balladic Com Domain Security
+  name: Balladic Domain Security
   slug: balladic-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

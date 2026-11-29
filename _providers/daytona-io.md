@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,143 +39,549 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 177
-  human_in_the_loop: 11
-  name: Daytona Io Agentic Access
-  operation_count: 330
+- acting_count: 172
+  human_in_the_loop: 8
+  name: Daytona Agentic Access
+  operation_count: 329
   slug: daytona-io-agentic-access
-  summary_line: 330 operations · 177 acting · 11 human-in-the-loop
+  summary_line: 329 operations · 172 acting · 8 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The api-keys API from Daytona — 4 operation(s) for api-keys.
   name: Daytona API Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List API keys
+    question: Which API keys exist in my organization?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my organization?
+  - id: getCurrentApiKey
+    intent: Get the current API key
+    question: What are the details of the API key my client is using?
+  - id: deleteApiKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer need?
+  - id: getApiKey
+    intent: Get an API key
+    question: How do I look up one API key by name?
+  - id: deleteApiKeyForUser
+    intent: Delete an API key for a user
+    question: How do I revoke a user's API key?
+  phrasing_ops: 6
   slug: daytona-io-api-keys-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The audit API from Daytona — 1 operation(s) for audit.
   name: Daytona Audit API
+  phrasing_intents:
+  - id: getOrganizationAuditLogs
+    intent: List audit logs for an organization
+    question: Who changed what in my organization recently?
+  - id: getAuditScenarios
+    intent: List supported audit log scenarios
+    question: What actions and targets can appear in the audit log?
+  phrasing_ops: 2
   slug: daytona-io-audit-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The computer-use API from Daytona — 32 operation(s) for computer-use.
   name: Daytona Computer Use API
+  phrasing_intents:
+  - id: FindAccessibilityNodes
+    intent: Find accessibility nodes by role or name
+    question: How do I find a button or text field in an application's accessibility tree?
+  - id: FocusAccessibilityNode
+    intent: Focus an accessibility node
+    question: How do I move keyboard focus to a specific element in an application?
+  - id: InvokeAccessibilityNode
+    intent: Invoke an action on an accessibility node
+    question: How do I click a button or activate a menu item through its accessibility node?
+  - id: SetAccessibilityNodeValue
+    intent: Set the value of an accessibility node
+    question: How do I type text into an editable field through its accessibility node?
+  - id: GetAccessibilityTree
+    intent: Get the accessibility tree for an application
+    question: What does the accessibility tree of the focused application look like?
+  - id: GetDisplayInfo
+    intent: Get information about all displays
+    question: What displays are connected and what are their resolutions?
+  - id: GetWindows
+    intent: List open windows
+    question: Which windows are currently open on the desktop?
+  - id: PressHotkey
+    intent: Press a keyboard hotkey combination
+    question: How do I simulate pressing Ctrl+C or Cmd+V?
+  phrasing_ops: 33
   slug: daytona-io-computer-use-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The config API from Daytona — 1 operation(s) for config.
   name: Daytona Config API
+  phrasing_intents:
+  - id: ConfigController_getConfig
+    intent: Get the platform configuration
+    question: What is the current platform configuration?
+  phrasing_ops: 1
   slug: daytona-io-config-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The docker-registry API from Daytona — 3 operation(s) for docker-registry.
   name: Daytona Docker Registry API
+  phrasing_intents:
+  - id: listRegistries
+    intent: List Docker registries
+    question: Which Docker registries are configured for my organization?
+  - id: createRegistry
+    intent: Add a Docker registry
+    question: How do I add a private Docker registry for my organization?
+  - id: getTransientPushAccess
+    intent: Get temporary push access to a registry
+    question: How do I get temporary credentials to push a snapshot to a Docker registry?
+  - id: deleteRegistry
+    intent: Delete a Docker registry
+    question: How do I remove a Docker registry from my organization?
+  - id: getRegistry
+    intent: Get a Docker registry
+    question: What URL and credentials are stored for one Docker registry?
+  - id: updateRegistry
+    intent: Update a Docker registry
+    question: How do I change the URL or credentials of an existing Docker registry?
+  phrasing_ops: 6
   slug: daytona-io-docker-registry-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The git API from Daytona — 9 operation(s) for git.
   name: Daytona Git API
+  phrasing_intents:
+  - id: AddFiles
+    intent: Add files to Git staging
+    question: How do I stage files for commit in a sandbox repository?
+  - id: ListBranches
+    intent: List branches in a repository
+    question: What branches exist in my sandbox repository?
+  - id: CreateBranch
+    intent: Create a new branch
+    question: How do I create a new Git branch in a sandbox repo?
+  - id: DeleteBranch
+    intent: Delete a branch
+    question: How do I delete a branch from a sandbox repository?
+  - id: CheckoutBranch
+    intent: Switch to a branch or commit
+    question: How do I switch to a different branch in my sandbox repository?
+  - id: CloneRepository
+    intent: Clone a Git repository
+    question: How do I clone a Git repository into a sandbox path?
+  - id: CommitChanges
+    intent: Commit staged changes
+    question: How do I commit staged changes in a sandbox repository?
+  - id: GetCommitHistory
+    intent: Get commit history
+    question: What commits have been made in my sandbox repository?
+  phrasing_ops: 11
   slug: daytona-io-git-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The Health API from Daytona — 2 operation(s) for health.
   name: Daytona Health API
+  phrasing_intents:
+  - id: HealthController_live
+    intent: Check the server is live
+    question: Is the server up and responding?
+  - id: HealthController_check
+    intent: Check the server is ready
+    question: Is the server ready to accept requests?
+  phrasing_ops: 2
   slug: daytona-io-health-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The info API from Daytona — 3 operation(s) for info.
   name: Daytona Info API
+  phrasing_intents:
+  - id: GetUserHomeDir
+    intent: Get the current user home directory
+    question: Where is the home directory for the user I am logged in as?
+  - id: GetVersion
+    intent: Get the daemon version
+    question: Which version of the Daytona daemon is running?
+  - id: GetWorkDir
+    intent: Get the current working directory
+    question: What is the default working directory for running commands?
+  phrasing_ops: 3
   slug: daytona-io-info-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The interpreter API from Daytona — 3 operation(s) for interpreter.
   name: Daytona Interpreter API
+  phrasing_intents:
+  - id: ListInterpreterContexts
+    intent: List my interpreter contexts
+    question: Which interpreter contexts have I created?
+  - id: CreateInterpreterContext
+    intent: Create an interpreter context
+    question: How do I create a new isolated interpreter context?
+  - id: DeleteInterpreterContext
+    intent: Delete an interpreter context
+    question: How do I delete an interpreter context and stop its worker?
+  - id: ExecuteInterpreterCode
+    intent: Run code in an interpreter context
+    question: How do I execute code in an interpreter context over WebSocket?
+  phrasing_ops: 4
   slug: daytona-io-interpreter-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The jobs API from Daytona — 4 operation(s) for jobs.
   name: Daytona Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List jobs for a runner
+    question: Which jobs has my runner finished or failed?
+  - id: pollJobs
+    intent: Wait for pending jobs
+    question: How does a runner fetch pending jobs without polling?
+  - id: getJob
+    intent: Get a job's details
+    question: What status and result does a specific job have?
+  - id: updateJobStatus
+    intent: Report a job's status
+    question: How does a runner report a job as finished?
+  phrasing_ops: 4
   slug: daytona-io-jobs-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The lsp API from Daytona — 7 operation(s) for lsp.
   name: Daytona Lsp API
+  phrasing_intents:
+  - id: Completions
+    intent: Get code completion suggestions
+    question: How do I get autocomplete suggestions for a line of code in my sandbox?
+  - id: DidClose
+    intent: Notify the LSP server a document was closed
+    question: How do I tell the LSP server a file was closed in my sandbox?
+  - id: DidOpen
+    intent: Notify the LSP server a document was opened
+    question: How do I tell the LSP server that a file was opened?
+  - id: DocumentSymbols
+    intent: List symbols in a document
+    question: What functions and classes are in a single file in my sandbox?
+  - id: Start
+    intent: Start an LSP server for a language
+    question: How do I start a language server for a language in my sandbox?
+  - id: Stop
+    intent: Stop an LSP server
+    question: How do I stop the language server running in my sandbox?
+  - id: WorkspaceSymbols
+    intent: Search symbols across the workspace
+    question: Can I search for a function across every file in my sandbox?
+  phrasing_ops: 7
   slug: daytona-io-lsp-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The object-storage API from Daytona — 1 operation(s) for object-storage.
   name: Daytona Object Storage API
+  phrasing_intents:
+  - id: getPushAccess
+    intent: Get temporary access to push objects
+    question: Can I get temporary credentials to push files into object storage?
+  phrasing_ops: 1
   slug: daytona-io-object-storage-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The organizations API from Daytona — 30 operation(s) for organizations.
   name: Daytona Organizations API
+  phrasing_intents:
+  - id: listOrganizationInvitationsForAuthenticatedUser
+    intent: List organization invitations I have received
+    question: Which organizations have invited me to join?
+  - id: getOrganizationInvitationsCountForAuthenticatedUser
+    intent: Count my pending organization invitations
+    question: How many organization invitations am I waiting on?
+  - id: acceptOrganizationInvitation
+    intent: Accept an organization invitation
+    question: How do I join an organization that invited me?
+  - id: declineOrganizationInvitation
+    intent: Decline an organization invitation
+    question: Can I turn down an organization invitation?
+  - id: listOrganizations
+    intent: List the organizations I belong to
+    question: Which organizations am I a member of?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: setOrganizationDefaultRegion
+    intent: Set an organization's default region
+    question: How do I change which region new workspaces are created in for an organization?
+  - id: updateOrganizationDefaultQueueTimeout
+    intent: Set an organization's default sandbox queue timeout
+    question: How long does a new sandbox wait before the creation is cancelled?
+  phrasing_ops: 47
   slug: daytona-io-organizations-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The port API from Daytona — 2 operation(s) for port.
   name: Daytona Port API
+  phrasing_intents:
+  - id: GetPorts
+    intent: List active ports
+    question: Which ports are currently in use in my sandbox?
+  - id: IsPortInUse
+    intent: Check if a port is in use
+    question: Is port 3000 currently in use?
+  phrasing_ops: 2
   slug: daytona-io-port-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The preview API from Daytona — 4 operation(s) for preview.
   name: Daytona Preview API
+  phrasing_intents:
+  - id: isSandboxPublic
+    intent: Check whether a preview sandbox is public
+    question: Is this preview sandbox publicly accessible?
+  - id: isPreviewWarningEnabled
+    intent: Check whether the preview warning is shown
+    question: Is the preview warning page turned on for my sandbox?
+  - id: isValidAuthToken
+    intent: Validate a preview sandbox auth token
+    question: Is this preview sandbox auth token still valid?
+  - id: getSigningKey
+    intent: Get the signing key for a preview sandbox
+    question: Where do I get the signing key to verify preview tokens?
+  - id: hasSandboxAccess
+    intent: Check whether I can access a preview sandbox
+    question: Do I have access to this preview sandbox?
+  - id: getSandboxIdFromSignedPreviewUrlToken
+    intent: Resolve a signed preview URL token to a sandbox ID
+    question: Which sandbox does a signed preview URL token belong to?
+  phrasing_ops: 6
   slug: daytona-io-preview-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The process API from Daytona — 14 operation(s) for process.
   name: Daytona Process API
+  phrasing_intents:
+  - id: CodeRun
+    intent: Run Python, JavaScript or TypeScript code
+    question: How do I run a Python script in a sandboxed environment?
+  - id: ExecuteCommand
+    intent: Run a shell command in a sandbox
+    question: How do I run a shell command inside a sandboxed session?
+  - id: ListPtySessions
+    intent: List active pseudo-terminal sessions
+    question: Which pseudo-terminal sessions are currently active?
+  - id: CreatePtySession
+    intent: Create a pseudo-terminal session
+    question: How do I open a new terminal session in a sandbox?
+  - id: GetPtySession
+    intent: Get a pseudo-terminal session
+    question: What are the details of a specific PTY session?
+  - id: DeletePtySession
+    intent: Delete a pseudo-terminal session
+    question: How do I close and terminate a terminal session?
+  - id: ConnectPtySession
+    intent: Connect to a pseudo-terminal session over WebSocket
+    question: How do I attach to a terminal session in real time?
+  - id: ResizePtySession
+    intent: Resize a pseudo-terminal session
+    question: How do I change the terminal size of a running session?
+  phrasing_ops: 18
   slug: daytona-io-process-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The regions API from Daytona — 1 operation(s) for regions.
   name: Daytona Regions API
+  phrasing_intents:
+  - id: listSharedRegions
+    intent: List shared regions
+    question: Which regions are shared across my Daytona AI workspace?
+  phrasing_ops: 1
   slug: daytona-io-regions-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The runners API from Daytona — 9 operation(s) for runners.
   name: Daytona Runners API
+  phrasing_intents:
+  - id: listRunners
+    intent: List runners in an organization
+    question: Which runners are available in my organization?
+  - id: createRunner
+    intent: Create a runner in a region
+    question: How do I spin up a new runner in a specific region?
+  - id: getInfoForAuthenticatedRunner
+    intent: Get info for the runner I'm running on
+    question: What details does the runner I'm on report about itself?
+  - id: getSnapshotRefsForAuthenticatedRunner
+    intent: List snapshot refs my runner has
+    question: Which snapshot refs does the runner I'm on have access to?
+  - id: getRunnerBySandboxId
+    intent: Find the runner a sandbox runs on
+    question: Which runner is a given sandbox running on?
+  - id: getRunnersBySnapshotRef
+    intent: Find runners that use a snapshot ref
+    question: Which runners are using a particular snapshot reference?
+  - id: deleteRunner
+    intent: Delete a runner
+    question: How do I delete a runner that is no longer needed?
+  - id: getRunnerById
+    intent: Get a runner by ID
+    question: How do I look up a runner's details from its ID?
+  phrasing_ops: 12
   slug: daytona-io-runners-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The sandbox API from Daytona — 37 operation(s) for sandbox.
   name: Daytona Sandbox API
   slug: daytona-io-sandbox-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The server API from Daytona — 1 operation(s) for server.
   name: Daytona Server API
+  phrasing_intents:
+  - id: Initialize
+    intent: Initialize the toolbox server
+    question: How do I set the auth token for the toolbox server?
+  phrasing_ops: 1
   slug: daytona-io-server-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The snapshots API from Daytona — 6 operation(s) for snapshots.
   name: Daytona Snapshots API
+  phrasing_intents:
+  - id: getAllSnapshots
+    intent: List snapshots
+    question: Which saved snapshots of my sandboxes exist?
+  - id: createSnapshot
+    intent: Create a snapshot
+    question: How do I save a sandbox's state as a reusable snapshot?
+  - id: removeSnapshot
+    intent: Delete a snapshot
+    question: How do I delete a snapshot I no longer need?
+  - id: getSnapshot
+    intent: Get a snapshot
+    question: What are the details of one snapshot?
+  - id: getSnapshotBuildLogs
+    intent: Get a snapshot's build logs (deprecated)
+    question: Can I still read a snapshot's build logs with the older endpoint?
+  - id: getSnapshotBuildLogsUrl
+    intent: Get a snapshot's build logs URL
+    question: Where can I download a snapshot's build logs?
+  - id: activateSnapshot
+    intent: Activate a snapshot
+    question: How do I make a snapshot available for creating sandboxes?
+  - id: deactivateSnapshot
+    intent: Deactivate a snapshot
+    question: How do I stop a snapshot from being used to create sandboxes?
+  phrasing_ops: 8
   slug: daytona-io-snapshots-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The toolbox API from Daytona — 61 operation(s) for toolbox.
   name: Daytona Toolbox API
+  phrasing_intents:
+  - id: getProjectDir_deprecated
+    intent: Get a sandbox's project directory (deprecated)
+    question: How do I find the project root path inside a sandbox with the old toolbox?
+  - id: getUserHomeDir_deprecated
+    intent: Get a sandbox's user home directory (deprecated)
+    question: Where is the user home directory inside a sandbox with the old toolbox?
+  - id: getWorkDir_deprecated
+    intent: Get a sandbox's work directory (deprecated)
+    question: What is the work directory of a sandbox according to the deprecated toolbox?
+  - id: listFiles_deprecated
+    intent: List files in a sandbox directory (deprecated)
+    question: How do I list files inside a sandbox directory with the old toolbox?
+  - id: deleteFile_deprecated
+    intent: Delete a file in a sandbox (deprecated)
+    question: How do I delete a file inside a sandbox with the old toolbox?
+  - id: downloadFile_deprecated
+    intent: Download a file from a sandbox (deprecated)
+    question: How do I download a single file from a sandbox with the old toolbox?
+  - id: downloadFiles_deprecated
+    intent: Download several files from a sandbox (deprecated)
+    question: How do I download multiple sandbox files at once with the old toolbox?
+  - id: findInFiles_deprecated
+    intent: Search a pattern inside sandbox files (deprecated)
+    question: How do I search a pattern inside files in a sandbox with the old toolbox?
+  phrasing_ops: 68
   slug: daytona-io-toolbox-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The users API from Daytona — 5 operation(s) for users.
   name: Daytona Users API
+  phrasing_intents:
+  - id: getAuthenticatedUser
+    intent: Get the signed-in user
+    question: Who am I logged in as on the Daytona platform?
+  - id: recordLogin
+    intent: Record a sign-in event
+    question: How does the dashboard report a completed login to analytics?
+  - id: acceptPrivacyPolicies
+    intent: Accept the current privacy policies
+    question: How do I accept the privacy policies the platform shows me?
+  - id: getAccountProviders
+    intent: List social sign-in providers
+    question: Which social sign-in providers are enabled in my environment?
+  - id: linkAccount
+    intent: Link a secondary account (withdrawn)
+    question: Can I still link a secondary account through this endpoint?
+  - id: listPendingSsoLinks
+    intent: List pending SSO account links
+    question: Which SSO account links are waiting for me to confirm?
+  - id: confirmPendingSsoLink
+    intent: Confirm a pending SSO account link
+    question: How do I confirm a pending SSO link?
+  - id: dismissPendingSsoLink
+    intent: Dismiss a pending SSO account link
+    question: Can I dismiss a pending SSO link I don't want?
+  phrasing_ops: 8
   slug: daytona-io-users-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The volumes API from Daytona — 3 operation(s) for volumes.
   name: Daytona Volumes API
+  phrasing_intents:
+  - id: listVolumes
+    intent: List volumes
+    question: Which data volumes exist in my Daytona organization?
+  - id: createVolume
+    intent: Create a data volume
+    question: How do I create a new volume for my data?
+  - id: deleteVolume
+    intent: Delete a volume
+    question: How do I delete a volume I no longer need?
+  - id: getVolume
+    intent: Get a volume's details
+    question: What is the size and status of a specific volume?
+  - id: getVolumeByName
+    intent: Get a volume by name
+    question: Can I find a volume when I only know its name?
+  phrasing_ops: 5
   slug: daytona-io-volumes-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The webhooks API from Daytona — 3 operation(s) for webhooks.
   name: Daytona Webhooks API
+  phrasing_intents:
+  - id: WebhookController_getAppPortalAccess
+    intent: Get the app portal access URL for webhooks
+    question: Where do I get the Svix app portal link for my organization's webhooks?
+  - id: WebhookController_getInitializationStatus
+    intent: Check webhook initialization status
+    question: Has webhook initialization finished for my organization?
+  - id: WebhookController_initializeWebhooks
+    intent: Initialize webhooks for an organization
+    question: How do I set up webhooks for my organization?
+  - id: WebhookController_refreshEndpoints
+    intent: Refresh cached webhook endpoint flags
+    question: Can I force a refresh of cached webhook endpoint presence flags?
+  phrasing_ops: 4
   slug: daytona-io-webhooks-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
@@ -183,16 +592,76 @@ apis:
   baseurl_source: declared
   description: The secret API from Daytona — 3 operation(s) for secret.
   name: Daytona Secret API
+  phrasing_intents:
+  - id: listSecrets
+    intent: List secrets (deprecated)
+    question: Is there an older deprecated endpoint for listing secrets?
+  - id: createSecret
+    intent: Create a secret
+    question: How do I store a password or API key as a secret?
+  - id: listSecretsPaginated
+    intent: List secrets with pagination
+    question: How do I page through secrets when there are many?
+  - id: deleteSecret
+    intent: Delete a secret
+    question: How do I remove a secret?
+  - id: getSecret
+    intent: Get a secret
+    question: How do I read the value of a secret?
+  - id: updateSecret
+    intent: Update a secret
+    question: How do I rotate a secret's value?
+  phrasing_ops: 6
   slug: daytona-io-secret-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
   description: The warm-pools API from Daytona — 2 operation(s) for warm-pools.
   name: Daytona Warm Pools API
+  phrasing_intents:
+  - id: listWarmPools
+    intent: List warm pools
+    question: Which warm pools does my organization have?
+  - id: createWarmPool
+    intent: Keep a snapshot warm
+    question: How do I keep a snapshot's sandboxes warm for faster launches?
+  - id: deleteWarmPool
+    intent: Delete a warm pool
+    question: How do I remove a warm pool I no longer need?
+  - id: updateWarmPool
+    intent: Resize a warm pool
+    question: Can I shrink a warm pool to zero without deleting it?
+  phrasing_ops: 4
   slug: daytona-io-warm-pools-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
+- baseURL: https://proxy.app.daytona.io/toolbox
+  baseurl_source: contract
   description: The Filesystem API from Daytona — 12 operation(s) for filesystem.
   name: Daytona Filesystem API
+  phrasing_intents:
+  - id: ListFiles
+    intent: List files and directories
+    question: What files are in a directory?
+  - id: DeleteFile
+    intent: Delete a file or directory
+    question: How do I delete a file from my sandbox?
+  - id: DownloadFiles
+    intent: Download several files at once
+    question: Can I download multiple files in one request?
+  - id: UploadFiles
+    intent: Upload several files at once
+    question: Can I upload many files to my sandbox in one call?
+  - id: DownloadFile
+    intent: Download a file
+    question: How do I download a single file from my sandbox?
+  - id: FindInFiles
+    intent: Search text across files in a directory
+    question: Can I search a pattern across all files in a folder?
+  - id: CreateFolder
+    intent: Create a folder
+    question: How do I create a new directory in my sandbox?
+  - id: GetFileInfo
+    intent: Get information about a file or directory
+    question: What are the size, permissions and owner of a file?
+  phrasing_ops: 13
   slug: daytona-io-filesystem-api
 arazzos:
 - description: Register a snapshot from a container image, poll until it builds, and activate it if it lands inactive.
@@ -219,7 +688,7 @@ arazzos:
 - description: Stop a running sandbox, wait until it is fully stopped, then archive it to cold storage.
   name: Daytona Stop and Archive a Sandbox
   slug: daytona-io-stop-and-archive-sandbox-workflow
-artifact_total: 152
+artifact_total: 212
 collections:
 - collection_type: postman
   name: Daytona Admin API
@@ -615,6 +1084,31 @@ common:
   title: ''
   type: FinOps
   url: finops/daytona-io-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/daytona-io/terms/daytona-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daytona-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daytona-io/privacy/daytona-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daytona-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daytona-io/eligibility/daytona-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daytona-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/daytona-io/ai-preferences/daytona-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/daytona-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/daytona-io/data-license/daytona-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/daytona-io-data-license.yml
 created: '2026-05-25'
 description: Daytona is open-source, secure, and elastic infrastructure for running AI-generated code. Daytona sandboxes spin up in under 90 milliseconds and provide isolated Linux, Windows, and macOS environments where autonomous agents and developer workflows can execute untrusted code, perform file system and Git operations, run language servers, drive virtual desktops, and persist state via snapshots and volumes. The platform exposes a control-plane REST API (sandboxes, snapshots, volumes, organizations, runners, webhooks) and an in-sandbox Toolbox API (file system, Git, LSP, process execution, PTY, computer use, interpreter), with official SDKs for TypeScript, Python, Ruby, Go, and Java, plus a Go CLI and Homebrew/Windows installers.
 examples:
@@ -663,7 +1157,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Daytona Io Finops
+  name: Daytona Finops
   primary_unit: gpu hour
   service_category: ''
   slug: daytona-io-finops
@@ -700,6 +1194,186 @@ json_schemas:
 - name: ApiKeyResponse
   property_count: 5
   slug: daytona-api-key
+- name: AccessibilityNodesResponse
+  property_count: 2
+  slug: daytona-io-accessibility-nodes-response
+- name: ApiKeyList
+  property_count: 8
+  slug: daytona-io-api-key-list
+- name: ApiKeyResponse
+  property_count: 5
+  slug: daytona-io-api-key-response
+- name: AuditScenarios
+  property_count: 1
+  slug: daytona-io-audit-scenarios
+- name: CodeRunRequest
+  property_count: 5
+  slug: daytona-io-code-run-request
+- name: CompletionList
+  property_count: 2
+  slug: daytona-io-completion-list
+- name: CreateApiKey
+  property_count: 3
+  slug: daytona-io-create-api-key
+- name: CreateContextRequest
+  property_count: 2
+  slug: daytona-io-create-context-request
+- name: CreateDockerRegistry
+  property_count: 5
+  slug: daytona-io-create-docker-registry
+- name: CreateIdentityProvider
+  property_count: 7
+  slug: daytona-io-create-identity-provider
+- name: CreateRunnerResponse
+  property_count: 2
+  slug: daytona-io-create-runner-response
+- name: CreateRunner
+  property_count: 4
+  slug: daytona-io-create-runner
+- name: DaytonaConfiguration
+  property_count: 26
+  slug: daytona-io-daytona-configuration
+- name: DockerRegistry
+  property_count: 8
+  slug: daytona-io-docker-registry
+- name: ExecuteRequest
+  property_count: 4
+  slug: daytona-io-execute-request
+- name: FindAccessibilityNodesRequest
+  property_count: 7
+  slug: daytona-io-find-accessibility-nodes-request
+- name: GitAddRequest
+  property_count: 2
+  slug: daytona-io-git-add-request
+- name: GitCloneRequest
+  property_count: 6
+  slug: daytona-io-git-clone-request
+- name: GitCommitInfo
+  property_count: 5
+  slug: daytona-io-git-commit-info
+- name: GitCommitRequest
+  property_count: 5
+  slug: daytona-io-git-commit-request
+- name: GitRepoRequest
+  property_count: 3
+  slug: daytona-io-git-repo-request
+- name: GitStatus
+  property_count: 5
+  slug: daytona-io-git-status
+- name: HealthController_check_200_response
+  property_count: 4
+  slug: daytona-io-health-controller-check-200-response
+- name: IdentityProvider
+  property_count: 11
+  slug: daytona-io-identity-provider
+- name: InitializeRequest
+  property_count: 1
+  slug: daytona-io-initialize-request
+- name: InterpreterContext
+  property_count: 5
+  slug: daytona-io-interpreter-context
+- name: IsPortInUseResponse
+  property_count: 1
+  slug: daytona-io-is-port-in-use-response
+- name: Job
+  property_count: 10
+  slug: daytona-io-job
+- name: ListContextsResponse
+  property_count: 1
+  slug: daytona-io-list-contexts-response
+- name: LspCompletionParams
+  property_count: 5
+  slug: daytona-io-lsp-completion-params
+- name: LspDocumentRequest
+  property_count: 3
+  slug: daytona-io-lsp-document-request
+- name: LspServerRequest
+  property_count: 2
+  slug: daytona-io-lsp-server-request
+- name: LspSymbol
+  property_count: 3
+  slug: daytona-io-lsp-symbol
+- name: MouseClickRequest
+  property_count: 4
+  slug: daytona-io-mouse-click-request
+- name: MouseDragRequest
+  property_count: 5
+  slug: daytona-io-mouse-drag-request
+- name: MouseScrollRequest
+  property_count: 4
+  slug: daytona-io-mouse-scroll-request
+- name: Organization
+  property_count: 35
+  slug: daytona-io-organization
+- name: OrganizationUsageOverview
+  property_count: 5
+  slug: daytona-io-organization-usage-overview
+- name: PaginatedAuditLogs
+  property_count: 5
+  slug: daytona-io-paginated-audit-logs
+- name: PaginatedJobs
+  property_count: 4
+  slug: daytona-io-paginated-jobs
+- name: PollJobsResponse
+  property_count: 1
+  slug: daytona-io-poll-jobs-response
+- name: PortList
+  property_count: 1
+  slug: daytona-io-port-list
+- name: PreviewWarning
+  property_count: 1
+  slug: daytona-io-preview-warning
+- name: PtyCreateRequest
+  property_count: 6
+  slug: daytona-io-pty-create-request
+- name: PtySessionInfo
+  property_count: 8
+  slug: daytona-io-pty-session-info
+- name: Recording
+  property_count: 8
+  slug: daytona-io-recording
+- name: Region
+  property_count: 10
+  slug: daytona-io-region
+- name: RegistryPushAccessDto
+  property_count: 6
+  slug: daytona-io-registry-push-access-dto
+- name: RunnerFull
+  property_count: 34
+  slug: daytona-io-runner-full
+- name: RunnerHealthcheck
+  property_count: 6
+  slug: daytona-io-runner-healthcheck
+- name: Runner
+  property_count: 32
+  slug: daytona-io-runner
+- name: RunnerSnapshotDto
+  property_count: 3
+  slug: daytona-io-runner-snapshot-dto
+- name: SessionExecuteRequest
+  property_count: 4
+  slug: daytona-io-session-execute-request
+- name: SessionExecuteResponse
+  property_count: 5
+  slug: daytona-io-session-execute-response
+- name: StorageAccessDto
+  property_count: 7
+  slug: daytona-io-storage-access-dto
+- name: UpdateDockerRegistry
+  property_count: 5
+  slug: daytona-io-update-docker-registry
+- name: UpdateIdentityProvider
+  property_count: 7
+  slug: daytona-io-update-identity-provider
+- name: UpdateJobStatus
+  property_count: 3
+  slug: daytona-io-update-job-status
+- name: UserHomeDirResponse
+  property_count: 1
+  slug: daytona-io-user-home-dir-response
+- name: WorkDirResponse
+  property_count: 1
+  slug: daytona-io-work-dir-response
 - name: Organization
   property_count: 25
   slug: daytona-organization
@@ -750,21 +1424,21 @@ modified: '2026-09-16'
 name: Daytona
 nav: Providers
 network: true
-overview: 'Daytona publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Audit API, Computer Use API, and 26 more. Tagged areas include Artificial Intelligence, Agents, Cloud, Code Execution, and Computer Use.
+overview: 'Daytona publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including API Keys API, Audit API, Computer Use API, and 26 more. Tagged areas include Artificial Intelligence, Agents, Cloud, Code Execution, and Computer Use.
 
 
   The Daytona catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Daytona''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, developer console, signup flow, and 49 more developer resources.'
+  Daytona''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, developer console, signup flow, and 54 more developer resources.'
 plans:
-- name: Daytona Io Plans Pricing
+- name: Daytona Plans Pricing
   plan_count: 21
   slug: daytona-io-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 8
-  name: Daytona Io Rate Limits
+  name: Daytona Rate Limits
   slug: daytona-io-rate-limits
 rules:
 - authorship: generated
@@ -792,23 +1466,46 @@ rules:
   slug: daytona-rules
 score:
   band: exemplar
-  composite: 70.8
+  composite: 71.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.62
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 92.4
+    artifact_dirs: 34
+    catalog_earned: 96.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 22.6
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 27.3
-    contract_quality: 59.2
+    contract_quality: 62.3
     developer_ergonomics: 89.3
-    discoverability: 71.4
-    operational_transparency: 63.2
-  previous_composite: 70.5
+    discoverability: 78.6
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     contracts:
@@ -822,8 +1519,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -831,15 +1528,15 @@ score:
 screenshot: https://apis.io/screenshots/daytona-io/daytona-io-2026-06-20T175734.png
 security:
 - kind: authentication
-  name: Daytona Io Authentication
+  name: Daytona Authentication
   slug: daytona-io-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Daytona Io Domain Security
+  name: Daytona Domain Security
   slug: daytona-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Daytona Io Trust Center
+  name: Daytona Trust Center
   slug: daytona-io-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: daytona-io

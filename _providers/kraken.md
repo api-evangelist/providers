@@ -14,21 +14,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 63
   human_in_the_loop: 0
   name: Kraken Agentic Access
-  operation_count: 71
+  operation_count: 147
   slug: kraken-agentic-access
-  summary_line: 71 operations · 29 acting
+  summary_line: 147 operations · 63 acting
 api_count: 1
 apis:
 - baseURL: wss://ws.kraken.com/v2
@@ -109,8 +114,9 @@ apis:
 - description: Prime brokerage API surface (REST, WebSocket, FIX) for institutional clients consolidating execution, custody, financing, and reporting under a single relationship.
   name: Kraken Prime REST + WebSocket + FIX API
   slug: kraken-prime-rest-websocket-fix-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
+  conformant_ops: 5
   description: Accounts, positions, orders, fills
   name: Kraken Account API
   phrasing_intents:
@@ -162,8 +168,8 @@ apis:
     question: Can I fetch the details of a trade if I have its trade ID?
   phrasing_ops: 12
   slug: kraken-account-data-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: API key checks
   name: Kraken Auth API
   phrasing_intents:
@@ -172,8 +178,8 @@ apis:
     question: Is my Kraken API key still valid and when does it expire?
   phrasing_ops: 1
   slug: kraken-auth-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: OHLC candle data and analytics
   name: Kraken Charts API
   phrasing_intents:
@@ -238,8 +244,8 @@ apis:
     question: How do I fund my futures wallet from my spot balance?
   phrasing_ops: 8
   slug: kraken-funding-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: Account, execution, order, trigger, and market history
   name: Kraken History API
   phrasing_intents:
@@ -332,8 +338,8 @@ apis:
     question: Can I submit several orders on one spot pair in a single request?
   phrasing_ops: 14
   slug: kraken-trading-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: Wallet, margin, and subaccount transfers
   name: Kraken Transfers API
   phrasing_intents:
@@ -451,6 +457,11 @@ collections:
   name: Kraken Futures REST Account WebSocket API
   slug: open-kraken-websocket-api
 common:
+- group: other
+  href: https://artifacts.apis.io/kraken/capabilities/kraken-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kraken-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kraken/agentic-access/kraken-agentic-access.yml
   title: ''
@@ -746,6 +757,16 @@ common:
   title: ''
   type: FinOps
   url: finops/kraken-finops.yml
+- group: other
+  href: https://artifacts.apis.io/kraken/privacy/kraken-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kraken-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kraken/eligibility/kraken-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kraken-eligibility.yml
 created: '2026-05-28'
 description: Kraken is one of the world's largest and longest-running cryptocurrency exchanges, founded in 2011 and headquartered in San Francisco. Kraken offers Spot and Futures trading, staking and yield through Kraken Earn, NFT marketplace access, OTC services, custody, prime brokerage, and a B2B Embed surface for partners. Kraken exposes a comprehensive set of APIs spanning REST, WebSocket, and FIX across the Spot exchange, Futures exchange (Kraken Futures, formerly Crypto Facilities), institutional services (Custody, OTC, Prime), and partner integration surfaces (Embed, Ramp, OAuth).
 examples:
@@ -1725,13 +1746,13 @@ modified: '2026-06-20'
 name: Kraken
 nav: Providers
 network: true
-overview: 'Kraken publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spot WebSocket API v2, Earn API, Account API, and 23 more. Tagged areas include Kraken, Cryptocurrency, Exchange, Trading, and Market Data.
+overview: 'Kraken publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Spot WebSocket API v2, Earn API, Account API, and 23 more. Tagged areas include Kraken, Cryptocurrency, Exchange, Trading, and Market Data.
 
 
   The Kraken catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Kraken''s developer surface includes authentication, sandbox, CLI, developer portal, getting-started guide, signup flow, pricing, and 58 more developer resources.'
+  Kraken''s developer surface includes authentication, sandbox, CLI, developer portal, getting-started guide, signup flow, pricing, and 61 more developer resources.'
 plans:
 - name: Kraken Plans Pricing
   plan_count: 8
@@ -1779,28 +1800,51 @@ rules:
   slug: kraken-rules
 score:
   band: strong
-  composite: 64.3
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.85
+      facet: regulatory
+      mean: 20.6
+      score: 46.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 55.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.46
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 41
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 55.3
     contract_governance: 31.8
     contract_quality: 43.5
     developer_ergonomics: 89.3
-    discoverability: 78.3
-    operational_transparency: 36.8
+    discoverability: 71.7
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1816,8 +1860,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 46.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

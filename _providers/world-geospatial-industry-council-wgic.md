@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,10 +89,21 @@ name: World Geospatial Industry Council (WGIC)
 nav: Providers
 network: true
 overview: World Geospatial Industry Council (WGIC) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Geospatial, Trade Association, Industry Council, and Membership.
-random_paper: 6
+random_paper: 22
 score:
   band: minimal
-  composite: 3.3
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
     artifact_dirs: 9
     catalog_earned: 22.0
@@ -96,13 +111,13 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 47.3
+    discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -110,7 +125,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 3.4
+  previous_composite: 2.6
   provenance:
     mcp: unknown
   regulatory:
@@ -118,9 +133,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +144,7 @@ score:
 screenshot: https://apis.io/screenshots/world-geospatial-industry-council-wgic/world-geospatial-industry-council-wgic-2026-11-03T150245.png
 security:
 - kind: domain-security
-  name: World Geospatial Industry Council Wgic Domain Security
+  name: World Geospatial Industry Council (WGIC) Domain Security
   slug: world-geospatial-industry-council-wgic-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: world-geospatial-industry-council-wgic

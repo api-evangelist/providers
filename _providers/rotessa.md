@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -53,16 +57,61 @@ apis:
   baseurl_source: declared
   description: Create, retrieve, and update the customers (bank-account holders) that Rotessa withdraws recurring payments from. Supports lookup by Rotessa customer ID or by a merchant-supplied custom identifier, an
   name: Rotessa Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers on file
+    question: Which customers have I set up for recurring debit?
+  - id: createCustomer
+    intent: Add a customer with a bank account
+    question: How do I add a customer who pays by Canadian pre-authorized debit?
+  - id: updateCustomer
+    intent: Patch an existing customer
+    question: Can I change an existing customer's phone number with a PATCH request?
+  - id: getCustomer
+    intent: Get a customer by Rotessa ID
+    question: How do I look up a single customer when I know its Rotessa ID?
+  - id: showCustomerByCustomIdentifier
+    intent: Find a customer by my own ID
+    question: Can I find a customer using the identifier I assigned myself?
+  - id: updateCustomerViaPost
+    intent: Update a customer with a POST request
+    question: How do I update a customer when my client can't send PATCH?
+  phrasing_ops: 6
   slug: rotessa-customers-api
 - baseURL: https://api.rotessa.com/v1
   baseurl_source: declared
   description: Retrieve financial transaction records and their status (and status reasons) for reconciliation and reporting via the transaction report endpoint. Base URL https://api.rotessa.com/v1; API-key authenti
   name: Rotessa Transaction Report API
+  phrasing_intents:
+  - id: showTransactionReport
+    intent: Get PAD and ACH transaction records
+    question: How do I reconcile my PAD and ACH transactions?
+  phrasing_ops: 1
   slug: rotessa-transaction-report-api
 - baseURL: https://api.rotessa.com/v1
   baseurl_source: declared
   description: Create and manage one-time and recurring pre-authorized debit / ACH transaction schedules against a customer's bank account, including schedule frequency, creation by Rotessa customer ID or custom ide
   name: Rotessa Transaction Schedules API
+  phrasing_intents:
+  - id: createTransactionSchedule
+    intent: Schedule a recurring PAD or ACH withdrawal
+    question: How do I set up a recurring bank debit for a customer?
+  - id: createTransactionScheduleWithCustomIdentifier
+    intent: Schedule recurring payments with a custom customer ID
+    question: How do I bill a customer who doesn't have a Rotessa customer ID yet?
+  - id: getTransactionSchedule
+    intent: Get a transaction schedule
+    question: What amount and frequency is a transaction schedule set to?
+  - id: updateTransactionSchedule
+    intent: Update a transaction schedule via PATCH
+    question: Can I change the amount of a schedule with a PATCH request?
+  - id: deleteTransactionSchedule
+    intent: Delete a transaction schedule
+    question: How do I stop a recurring schedule permanently?
+  - id: updateTransactionScheduleViaPost
+    intent: Update a transaction schedule with a POST
+    question: Can I update a transaction schedule with a POST instead of a PATCH?
+  phrasing_ops: 6
   slug: rotessa-transaction-schedules-api
 artifact_total: 12
 collections:
@@ -225,6 +274,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/rotessa/privacy/rotessa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rotessa-privacy-policy.yml
 created: '2026-07-24'
 description: Rotessa is a Winnipeg, Manitoba-based fintech that helps small and mid-sized North American businesses collect recurring payments directly from their customers' bank accounts. In Canada it moves money over the pre-authorized debit (PAD) rails and in the United States over ACH, positioning itself as a low-cost, bank-account-native alternative to card processing for invoices, memberships, subscriptions, tuition, and rent. Rotessa exposes a genuine public REST API (https://api.rotessa.com/v1) that lets platforms and businesses programmatically create customers, verify bank details (including via the Flinks aggregator), and schedule one-time or recurring transactions, backed by a free sandbox (sandbox.rotessa.com) and API-key authentication. As an API-native SMB money-movement fintech, it sits in the thin-but-real account-to-account layer of Canada's payments market, alongside peers like VoPay, Plooto, and Helcim, operating through bank rails and aggregators rather than any live
   open-banking payment mandate.
@@ -234,13 +288,13 @@ modified: '2026-10-06'
 name: Rotessa
 nav: Providers
 network: true
-overview: 'Rotessa publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Customers API, Transaction Report API, and Transaction Schedules API. Tagged areas include Payments, Canada, Pre-Authorized Debit, ACH, and Account-to-Account.
+overview: 'Rotessa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Customers API, Transaction Report API, and Transaction Schedules API. Tagged areas include Payments, Canada, Pre-Authorized Debit, ACH, and Account-to-Account.
 
 
   The Rotessa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rotessa''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 27 more developer resources.'
+  Rotessa''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: Rotessa Plans Pricing
   plan_count: 7
@@ -248,7 +302,7 @@ plans:
 - name: Rotessa Price Estimates
   plan_count: 0
   slug: rotessa-price-estimates
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -264,9 +318,26 @@ rules:
   slug: rotessa-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.1
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -274,12 +345,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 53.1
+    contract_quality: 59.9
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,7 +358,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.5
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -303,9 +374,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Uk Caa Agentic Access
+  name: UK Civil Aviation Authority Agentic Access
   operation_count: 2
   slug: uk-caa-agentic-access
   summary_line: 2 operations
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://consultations.caa.co.uk/api/2.4
   baseurl_source: declared
+  conformant_ops: 1
   description: The Citizen Space (Delib) public consultation API deployed on the CAA's consultations domain. Two documented methods — json_search_results and json_consultation_details — return published CAA consulta
   name: CAA Consultations API
   slug: caa-consultations-api
@@ -62,6 +67,22 @@ collections:
   name: CAA Consultations API (Citizen Space 2.4)
   slug: open-uk-caa-consultations-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.caa.co.uk/commercial-industry/aerodromes/safeguarding/terms-of-reference/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://register-drones.caa.co.uk/my-registration
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.caa.co.uk/newsroom/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.caa.co.uk
 - group: other
   href: https://artifacts.apis.io/uk-caa/capabilities/uk-caa-capability-edges.yml
   title: ''
@@ -262,12 +283,17 @@ common:
   title: ''
   type: Legal
   url: https://www.caa.co.uk/about-us/information-requests/accessing-information-held-by-the-caa/
+- group: other
+  href: https://artifacts.apis.io/uk-caa/privacy/uk-caa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uk-caa-privacy-policy.yml
 created: '2026-07-28'
 description: 'The UK Civil Aviation Authority (CAA) is the United Kingdom''s independent aviation regulator and a public corporation of the Department for Transport. It licenses UK airlines, registers UK civil aircraft on the G-INFO register, regulates airspace and airports, economically regulates Heathrow and Gatwick, enforces UK air passenger rights, and — the part that matters most to travel distribution — runs the Air Travel Organiser''s Licence (ATOL) scheme, which is the statutory gate every business selling flight-inclusive packages to UK consumers must pass through, including sellers established outside the UK. The CAA sits above the distribution chain rather than inside it: it does not distribute inventory, does not operate a GDS or NDC connection, and has no NDC posture of its own. Its API posture is thin and honest to record — there is no developer portal, no OpenAPI, and no published aviation data API. The only documented, self-serve, key-free public API on a CAA domain is the
   Citizen Space (Delib) consultation API at consultations.caa.co.uk/api, a vendor platform API rather than an aviation data API. The aviation surfaces that do exist — the G-INFO aircraft register search and the Check an ATOL search — are undocumented ASP.NET JSON backends whose CORS policy is locked to www.caa.co.uk and which are reCAPTCHA-gated. Bulk aviation data is delivered as CSV, PDF and XLSX files behind opaque GUID download URLs, and the full G-INFO aircraft register is a paid subscription emailed as an MS Excel file licensed for use on a single PC. Home market is the United Kingdom.'
 examples:
 - key_count: 31
-  name: Uk Caa Json Consultation Details All
+  name: UK Civil Aviation Authority Json Consultation Details All
   slug: uk-caa-json-consultation-details-all
 image: https://www.caa.co.uk/apple-touch-icon.png
 json_schemas:
@@ -294,8 +320,8 @@ overview: 'UK Civil Aviation Authority is listed with 1 API on the [APIs.io](htt
   The UK Civil Aviation Authority catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  UK Civil Aviation Authority''s developer surface includes authentication, changelog, documentation, pricing, engineering blog, YouTube channel, support, and 38 more developer resources.'
-random_paper: 10
+  UK Civil Aviation Authority''s developer surface includes signup flow, authentication, changelog, documentation, pricing, engineering blog, YouTube channel, and 43 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -311,9 +337,20 @@ rules:
   slug: uk-caa-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 50.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.48
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
@@ -321,12 +358,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 56.6
-    developer_ergonomics: 49.4
-    discoverability: 83.9
-    operational_transparency: 26.3
+    contract_quality: 67.0
+    developer_ergonomics: 58.9
+    discoverability: 85.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,7 +372,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 44.7
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,9 +388,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -362,15 +399,15 @@ score:
 screenshot: https://apis.io/screenshots/uk-caa/uk-caa-2026-09-02T164750.png
 security:
 - kind: authentication
-  name: Uk Caa Authentication
+  name: UK Civil Aviation Authority Authentication
   slug: uk-caa-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Uk Caa Domain Security
+  name: UK Civil Aviation Authority Domain Security
   slug: uk-caa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Uk Caa Vulnerability Disclosure
+  name: UK Civil Aviation Authority Vulnerability Disclosure
   slug: uk-caa-vulnerability-disclosure
   summary_line: security.txt
 skill_count: 1

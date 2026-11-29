@@ -17,33 +17,38 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.icontact.com/icp/
@@ -167,12 +172,32 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.icontact.com/resources/blog/feed/
+- group: commercial
+  href: https://artifacts.apis.io/icontact/terms/icontact-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/icontact-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/icontact/privacy/icontact-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/icontact-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/icontact/eligibility/icontact-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/icontact-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/icontact/data-license/icontact-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/icontact-data-license.yml
 created: '2026-05-11'
 description: iContact is an email marketing and marketing automation platform (now part of Cision) that helps small and mid-market businesses build email campaigns, manage contacts and lists, automate drip sequences, and measure engagement. The iContact REST API v2.2 provides programmatic access to contacts, lists, segments, campaigns, messages, and reporting data using a combination of HTTP headers (API-AppId, API-Version, API-Username, API-Password) for authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Icontact Finops
+  name: iContact Finops
   primary_unit: 500 contacts
   service_category: ''
   slug: icontact-finops
@@ -189,24 +214,35 @@ overview: 'iContact is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The iContact catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  iContact''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 18 more developer resources.'
+  iContact''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 22 more developer resources.'
 plans:
-- name: Icontact Plans Pricing
+- name: iContact Plans Pricing
   plan_count: 12
   slug: icontact-plans-pricing
-- name: Icontact Price Estimates
+- name: iContact Price Estimates
   plan_count: 0
   slug: icontact-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Icontact Rate Limits
+  name: iContact Rate Limits
   slug: icontact-rate-limits
 score:
   band: strong
-  composite: 55.7
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 56.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.6
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -214,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 39.6
+    contract_quality: 44.8
     developer_ergonomics: 73.2
     discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 55.7
+    operational_transparency: 40.5
+  previous_composite: 56.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -230,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/icontact/icontact-2026-06-20T183200.png
 security:
 - kind: authentication
-  name: Icontact Authentication
+  name: iContact Authentication
   slug: icontact-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Icontact Domain Security
+  name: iContact Domain Security
   slug: icontact-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

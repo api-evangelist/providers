@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
-  name: Ccapi Ai Agentic Access
+  name: ccapi-ai Agentic Access
   operation_count: 38
   slug: ccapi-ai-agentic-access
   summary_line: 38 operations · 28 acting · 1 human-in-the-loop
@@ -235,6 +239,11 @@ common:
   title: ''
   type: SignUp
   url: https://ccapi.ai/register
+- group: other
+  href: https://artifacts.apis.io/ccapi-ai/privacy/ccapi-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ccapi-ai-privacy-policy.yml
 created: '2026-10-30'
 description: CCAPI provides a unified API gateway that gives developers access to over 100 AI models across text, image, video, and music domains, including models from OpenAI, Anthropic, Google, ByteDance, Suno and others. It offers a single API key, transparent pay‑as‑you‑go pricing, and supports OpenAI‑compatible endpoints, enabling easy integration without managing multiple provider accounts.
 image: https://ccapi.ai/logo.svg
@@ -252,21 +261,21 @@ modified: '2026-10-30'
 name: ccapi-ai
 nav: Providers
 network: true
-overview: 'ccapi-ai publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including CCAPI Image Upscale API, Claude / Anthropic LLM Integration API, DeepSeek LLM Integration API, and 17 more. Tagged areas include Company, Artificial Intelligence, Gateways, Models, and Platform.
+overview: 'ccapi-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including CCAPI Image Upscale API, Claude / Anthropic LLM Integration API, DeepSeek LLM Integration API, and 17 more. Tagged areas include Company, Artificial Intelligence, Gateways, Models, and Platform.
 
 
   The ccapi-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ccapi-ai''s developer surface includes authentication, sandbox, engineering blog, documentation, pricing, signup flow, and 13 more developer resources.'
+  ccapi-ai''s developer surface includes authentication, sandbox, engineering blog, documentation, pricing, signup flow, and 14 more developer resources.'
 plans:
-- name: Ccapi Ai Plans Pricing
+- name: ccapi-ai Plans Pricing
   plan_count: 0
   slug: ccapi-ai-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Ccapi Ai Rate Limits
+  name: ccapi-ai Rate Limits
   slug: ccapi-ai-rate-limits
 rules:
 - authorship: generated
@@ -282,29 +291,52 @@ rules:
     warn: 5
   slug: ccapi-ai-rules
 scopes:
-- name: Ccapi Ai Scopes
+- name: ccapi-ai Scopes
   scope_count: 0
   slug: ccapi-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.68
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 21.4
-    discoverability: 65.0
+    contract_quality: 62.1
+    developer_ergonomics: 31.0
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 38.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,22 +351,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ccapi-ai/ccapi-ai-2026-11-03T123539.png
 security:
 - kind: authentication
-  name: Ccapi Ai Authentication
+  name: ccapi-ai Authentication
   slug: ccapi-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ccapi Ai Domain Security
+  name: ccapi-ai Domain Security
   slug: ccapi-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ccapi-ai

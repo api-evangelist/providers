@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -304,6 +308,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/lightup-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightup/terms/lightup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightup/privacy/lightup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightup-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightup/compliance/lightup-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightup-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightup/eligibility/lightup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightup-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightup/ai-preferences/lightup-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightup-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightup/data-license/lightup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightup-data-license.yml
 created: '2026-07-17'
 description: Lightup Data, Inc. is an enterprise data quality and data observability platform that lets data teams detect, diagnose, and resolve data issues across cloud and hybrid data stacks. The platform runs pushdown data quality checks (DQIs) directly against customer datasources — Snowflake, Databricks, Redshift, BigQuery, Postgres, Athena, Oracle, Teradata, SAP HANA, Dremio, Incorta, ksqlDB and S3/Azure blob storage — so no customer source data is copied into the Lightup environment. Capabilities include zero-config auto metrics, sliced metrics, AI-based anomaly detection, data profiling, data reconciliation, data lineage, incident management, and an agentic interface (Lightup Agentic) that exposes the platform to MCP-compatible AI agents. Lightup exposes a REST API for workspaces, datasources, metrics, monitors, incidents, integrations, dashboards and users, a Python CLI (lightctl), an Airflow provider, and an official MCP server. Founded by Manu Bansal; backed by a16z; SOC 2 Type
   2 and ISAE 3000 compliant.
@@ -325,18 +359,18 @@ modified: '2026-07-19'
 name: Lightup
 nav: Providers
 network: true
-overview: 'Lightup publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Credentials API, Catalogs API, Dashboard chart API, and 9 more. Tagged areas include Data Quality, Data Observability, Data Monitoring, Anomaly Detection, and Data Engineering.
+overview: 'Lightup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Credentials API, Catalogs API, Dashboard chart API, and 9 more. Tagged areas include Data Quality, Data Observability, Data Monitoring, Anomaly Detection, and Data Engineering.
 
 
   The Lightup catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lightup''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Lightup''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Lightup Plans Pricing
   plan_count: 2
   slug: lightup-plans-pricing
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -352,23 +386,40 @@ rules:
   slug: lightup-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.31
+      facet: regulatory
+      mean: 15.1
+      score: 30.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.23
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 42.2
+    contract_quality: 47.9
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 56.5
+    operational_transparency: 28.6
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -385,8 +436,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

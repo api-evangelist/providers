@@ -1,0 +1,161 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/newread-com-br/llms/newread-com-br-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/newread-com-br-llms.txt
+- group: other
+  href: https://artifacts.apis.io/newread-com-br/hosts/newread-com-br-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/newread-com-br-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/newread-com-br/security/newread-com-br-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/newread-com-br-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://newread.com.br/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://newread.com.br/terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://newread.com.br/privacy-policy.html
+- group: operate
+  title: ''
+  type: Contact
+  url: https://newread.com.br
+coverage:
+  checked: '2026-11-19'
+  detail: No public API documentation or machine-readable contract was found on the provider's hosts.
+  evidence:
+  - status: 404
+    url: https://api.com.br/openapi.json
+  reason: no-developer-program
+  state: none
+created: '2026-11-19'
+description: NewRead provides software for water and gas meter reading for condominium management in Brazil. Their platform allows field technicians to capture meter readings via photos, calculate consumption, and generate unit‑by‑unit reports without spreadsheets. It supports both residential and corporate clients, offering plans, analytics, and integration with administrative tools. The service emphasizes offline operation, data accuracy, and compliance with local regulations, aiming to streamline utility billing for property managers.
+image: https://newread.com.br/images/og-image.png
+layout: provider
+modified: '2026-11-19'
+name: NewRead
+nav: Providers
+network: true
+overview: NewRead is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Water, Gas, Condominium, Billing, and Brazil.
+random_paper: 11
+score:
+  band: minimal
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 8.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.95
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 55.4
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - brazil
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - latin-america
+  previous_composite: 8.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: NewRead Domain Security
+  slug: newread-com-br-domain-security
+  summary_line: TLSv1.3
+slug: newread-com-br
+tags:
+- Water
+- Gas
+- Condominium
+- Billing
+- Brazil
+website: https://newread.com.br/
+---

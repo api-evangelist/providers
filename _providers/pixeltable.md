@@ -17,33 +17,38 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: deployed
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Read-only Model Context Protocol server served over HTTP at the Pixeltable apex host. Protocol version 2025-06-18, JSON-RPC 2.0 (initialize, tools/list, tools/call). Exposes two tools: search_docs, wh'
@@ -228,6 +233,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/pixeltable-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixeltable/terms/pixeltable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pixeltable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pixeltable/privacy/pixeltable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pixeltable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pixeltable/eligibility/pixeltable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pixeltable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pixeltable/ai-preferences/pixeltable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pixeltable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixeltable/data-license/pixeltable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pixeltable-data-license.yml
 created: '2026-08-17'
 description: 'Pixeltable is an open-source (Apache 2.0) Python data infrastructure company building a unified multimodal backend for AI data applications. A single `pip install pixeltable` provides declarative storage, transformation, indexing, retrieval, serving and versioning of images, video, audio, documents and structured data through computed columns that run AI inference incrementally on insert, embedding indexes that stay in sync for vector search, Python UDFs and query functions, and built-in table history and revert. The same declarative schema runs locally via `pxt serve` or a FastAPI router and deploys to Pixeltable Cloud via `pxt deploy` for managed databases, R2-backed media buckets, Deploy endpoints and serverless scale-to-zero workers. Pixeltable integrates 25-plus AI providers including OpenAI, Anthropic, Gemini, Hugging Face, Bedrock, Groq, Mistral, Together, Fireworks, Ollama and Whisper, and positions itself as a replacement for the glue between object storage, Postgres,
   a vector database, an orchestrator and a framework such as LangChain. The company is unusually agent-forward: it publishes an A2A agent card, a callable read-only WebMCP server, an NLWeb ask endpoint, an installable Agent Skill, markdown representations of its pages, and scoped llms.txt context files. A public REST API with OpenAPI and scoped OAuth is stated as in active development.'
@@ -252,7 +282,7 @@ network: true
 overview: 'Pixeltable is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Data, Multimodal AI, AI Data Infrastructure, and Vector Search.
 
 
-  Pixeltable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Pixeltable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Pixeltable Plans Pricing
   plan_count: 4
@@ -260,16 +290,27 @@ plans:
 - name: Pixeltable Price Estimates
   plan_count: 0
   slug: pixeltable-price-estimates
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Pixeltable Rate Limits
   slug: pixeltable-rate-limits
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    base: 51.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.52
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 63.0
     catalog_earned_first_party: 20.0
     catalog_gap: 52.0
@@ -277,13 +318,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 85.7
     discoverability: 80.0
-    operational_transparency: 65.8
-  previous_composite: 54.3
+    operational_transparency: 61.9
+  previous_composite: 53.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -294,8 +335,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

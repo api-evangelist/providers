@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: OBIE Read/Write Account and Transaction Information (AIS) API providing consented access to Nationwide account, balance, and transaction data for authorised third-party providers. FAPI-secured (OAuth2
@@ -238,14 +242,14 @@ modified: '2026-07-23'
 name: Nationwide Building Society
 nav: Providers
 network: true
-overview: 'Nationwide Building Society publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, Branch API, PCA API, and 4 more. Tagged areas include Financial Services, Banking, Building Society, Open Banking, and PSD2.
+overview: 'Nationwide Building Society publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including ATM API, Branch API, PCA API, and 4 more. Tagged areas include Financial Services, Banking, Building Society, Open Banking, and PSD2.
 
 
   The Nationwide Building Society catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Nationwide Building Society''s developer surface includes documentation, getting-started guide, support, signup flow, authentication, and 27 more developer resources.'
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -266,9 +270,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 42.2
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.78
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -276,12 +291,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 31.8
-    contract_quality: 36.3
+    contract_quality: 38.7
     developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -290,7 +305,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.2
+  previous_composite: 41.8
   provenance:
     conformance: first-party
     contracts:
@@ -306,8 +321,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

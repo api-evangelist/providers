@@ -22,64 +22,37 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 247
   human_in_the_loop: 1
-  name: Zoho Crm Agentic Access
+  name: Zoho CRM Agentic Access
   operation_count: 405
   slug: zoho-crm-agentic-access
   summary_line: 405 operations · 247 acting · 1 human-in-the-loop
 api_count: 105
 apis:
-- baseURL: https://www.zohoapis.com/crm/v8
-  baseurl_source: declared
-  description: The Actions API from Zoho CRM — 36 operation(s) for actions.
-  name: Zoho CRM Actions API
-  phrasing_intents:
-  - id: associateEmail
-    intent: Associate emails with a CRM record
-    question: How do I link an existing email to a specific contact or lead record?
-  - id: postUnenrolFromCadences
-    intent: Unenroll records from cadences
-    question: How do I take leads out of a follow-up cadence they were enrolled in?
-  - id: postEnrolInCadences
-    intent: Enroll records into a manual cadence
-    question: How do I enroll a batch of leads into a manual cadence in Zoho CRM?
-  - id: singleUpdate
-    intent: Change the owner of one record
-    question: How do I reassign a single deal to a different sales rep?
-  - id: bulkChangeOwner
-    intent: Change the owner of several chosen records
-    question: How do I reassign a hand-picked list of leads to one new owner in a single call?
-  - id: fetchFullDataForMultipleRecords
-    intent: Fetch full rich text for several records
-    question: How do I get the complete, untruncated rich text fields for a batch of records?
-  - id: fetchFullDataForSingleRecord
-    intent: Fetch full rich text for one record
-    question: How can I read the whole content of a long rich text field on one record?
-  - id: getMergeJobStatus
-    intent: Check the status of a record merge job
-    question: How do I find out whether an asynchronous merge of duplicate records has finished?
-  phrasing_ops: 48
-  slug: zoho-crm-actions-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
   description: The Appointments S API from Zoho CRM — 2 operation(s) for appointments s.
@@ -164,37 +137,6 @@ apis:
   slug: zoho-crm-contact-roles-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Contacts API from Zoho CRM — 4 operation(s) for contacts.
-  name: Zoho CRM Contacts API
-  phrasing_intents:
-  - id: getContactRoles
-    intent: List contact roles
-    question: What contact roles are defined in my CRM, like Decision Maker or Evaluator?
-  - id: createRoles
-    intent: Create new contact roles
-    question: How do I add a new contact role such as Technical Buyer?
-  - id: updateRoles
-    intent: Update several contact roles
-    question: Can I rename or reorder multiple contact roles at once?
-  - id: deleteRoles
-    intent: Delete several contact roles
-    question: Can I delete multiple contact role definitions by their IDs?
-  - id: getRole
-    intent: Get a contact role by ID
-    question: Where do I look up one contact role definition by its ID?
-  - id: updateRole
-    intent: Update a single contact role
-    question: Can I rename just one contact role by its ID?
-  - id: deleteRole
-    intent: Delete a single contact role
-    question: How do I delete one contact role definition?
-  - id: linkEmailsToDeals
-    intent: Link a contact's emails to deals
-    question: Can I link several emails from a contact to the related deals in the CRM?
-  phrasing_ops: 11
-  slug: zoho-crm-contacts-api
-- baseURL: https://www.zohoapis.com/crm/v8
-  baseurl_source: declared
   description: The Coql API from Zoho CRM — 1 operation(s) for coql.
   name: Zoho CRM Coql API
   phrasing_intents:
@@ -203,19 +145,6 @@ apis:
     question: Can I fetch CRM records with a SQL-like select query?
   phrasing_ops: 1
   slug: zoho-crm-coql-api
-- baseURL: https://www.zohoapis.com/crm/v8
-  baseurl_source: declared
-  description: The Deleted API from Zoho CRM — 2 operation(s) for deleted.
-  name: Zoho CRM Deleted API
-  phrasing_intents:
-  - id: getDeletedRecords
-    intent: List deleted records in a module
-    question: How do I see which records were deleted from a module?
-  - id: getDeletedRelatedRecord
-    intent: List deleted records once related to a record
-    question: Which records that were linked to this account have since been deleted?
-  phrasing_ops: 2
-  slug: zoho-crm-deleted-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
   description: The Email Drafts API from Zoho CRM — 2 operation(s) for email drafts.
@@ -238,19 +167,6 @@ apis:
     question: How do I discard a saved email draft?
   phrasing_ops: 5
   slug: zoho-crm-email-drafts-api
-- baseURL: https://www.zohoapis.com/crm/v8
-  baseurl_source: declared
-  description: The Emails API from Zoho CRM — 2 operation(s) for emails.
-  name: Zoho CRM Emails API
-  phrasing_intents:
-  - id: downloadEmailAttachments
-    intent: Download an email attachment on a record
-    question: How do I download a file attached to an email linked to a CRM record?
-  - id: getDownloadInlineImages
-    intent: Download inline images from a record's email
-    question: Can I download the images embedded in the body of an email on a record?
-  phrasing_ops: 2
-  slug: zoho-crm-emails-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
   description: The Emails Sharing Details API from Zoho CRM — 1 operation(s) for emails sharing details.
@@ -350,25 +266,6 @@ apis:
   slug: zoho-crm-layouts-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Leads API from Zoho CRM — 3 operation(s) for leads.
-  name: Zoho CRM Leads API
-  phrasing_intents:
-  - id: getLeadConversionOptions
-    intent: See conversion options for a lead
-    question: Before converting a lead, how do I see which existing contacts or accounts it matches?
-  - id: convertLead
-    intent: Convert a lead
-    question: How do I convert a qualified lead into a contact, account and deal?
-  - id: massConvert
-    intent: Convert many leads in one job
-    question: How do I convert up to 50 leads at once?
-  - id: getJobStatus
-    intent: Check a mass lead conversion job
-    question: How do I find out whether a mass lead conversion finished?
-  phrasing_ops: 4
-  slug: zoho-crm-leads-api
-- baseURL: https://www.zohoapis.com/crm/v8
-  baseurl_source: declared
   description: The Locking Information S API from Zoho CRM — 2 operation(s) for locking information s.
   name: Zoho CRM Locking Information S API
   phrasing_intents:
@@ -422,31 +319,19 @@ apis:
   description: The Org API from Zoho CRM — 5 operation(s) for org.
   name: Zoho CRM Org API
   phrasing_intents:
-  - id: getCurrencies
-    intent: List the organization's currencies
-    question: Which currencies have been added to my Zoho CRM organization?
-  - id: createCurrencies
-    intent: Add new currencies to the organization
-    question: How do I add a new currency like EUR to the organization?
-  - id: updateCurrencies
-    intent: Update several non-base currencies
-    question: Can I update exchange rates for several currencies in one go?
-  - id: getCurrencyById
-    intent: Get one currency's details
-    question: Where can I see the settings and rate of one specific currency?
-  - id: updateCurrencyById
-    intent: Update a single currency
-    question: Can I change the exchange rate of just one currency by its ID?
-  - id: enableCurrency
-    intent: Enable multi-currency and set base currency
-    question: How do I turn on multi-currency support for the organization?
-  - id: updateBaseCurrency
-    intent: Update the base currency
-    question: Can I edit the details of our existing base currency?
   - id: getOrganization
     intent: Get the organization's company details
     question: What company details does the CRM hold for my organization?
-  phrasing_ops: 11
+  - id: getOrgPhoto
+    intent: Get the organization's logo
+    question: Can I download the logo image set for our organization?
+  - id: uploadOrganizationPhoto
+    intent: Upload an organization logo
+    question: How do I set a new logo for our organization?
+  - id: delete
+    intent: Remove the organization's logo
+    question: Can I delete the organization photo altogether?
+  phrasing_ops: 4
   slug: zoho-crm-org-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
@@ -551,37 +436,6 @@ apis:
   slug: zoho-crm-services-s-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Settings API from Zoho CRM — 107 operation(s) for settings.
-  name: Zoho CRM Settings API
-  phrasing_intents:
-  - id: getAppointmentPreference
-    intent: Get appointment preferences
-    question: What are my current appointment preferences for deal creation and job sheets?
-  - id: updateAppointmentPreference
-    intent: Update appointment preferences
-    question: Can I change how appointments create deals when they are marked complete?
-  - id: getAssignmentRules
-    intent: List assignment rules
-    question: Which assignment rules are set up to route new records to owners?
-  - id: getAssignmentRuleById
-    intent: Get an assignment rule
-    question: What criteria and owners does a specific assignment rule use?
-  - id: createAuditLogExport
-    intent: Start an audit log export
-    question: Can I export the audit log for a date range to review admin changes?
-  - id: getAuditLogExports
-    intent: List audit log export jobs
-    question: What audit log exports have been run and are any still in progress?
-  - id: getAuditLogExportsById
-    intent: Get an audit log export job
-    question: Is a particular audit log export finished yet?
-  - id: createBusinessHours
-    intent: Set up business hours
-    question: How do I define business hours for an organization that has none configured yet?
-  phrasing_ops: 213
-  slug: zoho-crm-settings-api
-- baseURL: https://www.zohoapis.com/crm/v8
-  baseurl_source: declared
   description: The Timeline API from Zoho CRM — 1 operation(s) for timeline.
   name: Zoho CRM Timeline API
   phrasing_intents:
@@ -615,9 +469,6 @@ apis:
   description: The Users API from Zoho CRM — 10 operation(s) for users.
   name: Zoho CRM Users API
   phrasing_intents:
-  - id: getAssociatedGroupsForUser
-    intent: List the user groups a user belongs to
-    question: Which user groups is a particular CRM user a member of?
   - id: getUsers
     intent: List users in the organization
     question: How do I get a list of every user in my Zoho CRM organization?
@@ -636,10 +487,13 @@ apis:
   - id: deleteUser
     intent: Delete a user
     question: How do I remove a user from the CRM organization for good?
-  - id: getTerritoriesOfUser
-    intent: List territories assigned to a user
-    question: Which sales territories are assigned to a given user?
-  phrasing_ops: 18
+  - id: userTransfer
+    intent: Transfer a user's records and then delete the user
+    question: How do I hand off a departing user's records to someone else and delete their account?
+  - id: userTransferWithoutId
+    intent: Transfer and delete users in a batch
+    question: Can I transfer records from several users and delete all of them in one request?
+  phrasing_ops: 12
   slug: zoho-crm-users-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
@@ -715,12 +569,155 @@ apis:
     question: Which Zoho CRM REST endpoints can my user access in this account?
   phrasing_ops: 1
   slug: zoho-crm-apis-api
+- baseURL: https://www.zohoapis.com/crm/v8
+  baseurl_source: declared
+  description: The Actions API from Zoho CRM — 36 operation(s) for actions.
+  name: Zoho CRM Actions API
+  phrasing_intents:
+  - id: associateEmail
+    intent: Associate emails with a CRM record
+    question: How do I link an existing email to a specific contact or lead record?
+  - id: postUnenrolFromCadences
+    intent: Unenroll records from cadences
+    question: How do I take leads out of a follow-up cadence they were enrolled in?
+  - id: postEnrolInCadences
+    intent: Enroll records into a manual cadence
+    question: How do I enroll a batch of leads into a manual cadence in Zoho CRM?
+  - id: singleUpdate
+    intent: Change the owner of one record
+    question: How do I reassign a single deal to a different sales rep?
+  - id: bulkChangeOwner
+    intent: Change the owner of several chosen records
+    question: How do I reassign a hand-picked list of leads to one new owner in a single call?
+  - id: fetchFullDataForMultipleRecords
+    intent: Fetch full rich text for several records
+    question: How do I get the complete, untruncated rich text fields for a batch of records?
+  - id: fetchFullDataForSingleRecord
+    intent: Fetch full rich text for one record
+    question: How can I read the whole content of a long rich text field on one record?
+  - id: getMergeJobStatus
+    intent: Check the status of a record merge job
+    question: How do I find out whether an asynchronous merge of duplicate records has finished?
+  phrasing_ops: 48
+  slug: zoho-crm-actions-api
+- baseURL: https://www.zohoapis.com/crm/v8
+  baseurl_source: declared
+  description: The Contacts API from Zoho CRM — 4 operation(s) for contacts.
+  name: Zoho CRM Contacts API
+  phrasing_intents:
+  - id: getContactRoles
+    intent: List contact roles
+    question: What contact roles are defined in my CRM, like Decision Maker or Evaluator?
+  - id: createRoles
+    intent: Create new contact roles
+    question: How do I add a new contact role such as Technical Buyer?
+  - id: updateRoles
+    intent: Update several contact roles
+    question: Can I rename or reorder multiple contact roles at once?
+  - id: deleteRoles
+    intent: Delete several contact roles
+    question: Can I delete multiple contact role definitions by their IDs?
+  - id: getRole
+    intent: Get a contact role by ID
+    question: Where do I look up one contact role definition by its ID?
+  - id: updateRole
+    intent: Update a single contact role
+    question: Can I rename just one contact role by its ID?
+  - id: deleteRole
+    intent: Delete a single contact role
+    question: How do I delete one contact role definition?
+  - id: linkEmailsToDeals
+    intent: Link a contact's emails to deals
+    question: Can I link several emails from a contact to the related deals in the CRM?
+  phrasing_ops: 11
+  slug: zoho-crm-contacts-api
+- baseURL: https://www.zohoapis.com/crm/v8
+  baseurl_source: declared
+  description: The Deleted API from Zoho CRM — 2 operation(s) for deleted.
+  name: Zoho CRM Deleted API
+  phrasing_intents:
+  - id: getDeletedRecords
+    intent: List deleted records in a module
+    question: How do I see which records were deleted from a module?
+  - id: getDeletedRelatedRecord
+    intent: List deleted records once related to a record
+    question: Which records that were linked to this account have since been deleted?
+  phrasing_ops: 2
+  slug: zoho-crm-deleted-api
+- baseURL: https://www.zohoapis.com/crm/v8
+  baseurl_source: declared
+  description: The Emails API from Zoho CRM — 2 operation(s) for emails.
+  name: Zoho CRM Emails API
+  phrasing_intents:
+  - id: downloadEmailAttachments
+    intent: Download an email attachment on a record
+    question: How do I download a file attached to an email linked to a CRM record?
+  - id: getDownloadInlineImages
+    intent: Download inline images from a record's email
+    question: Can I download the images embedded in the body of an email on a record?
+  phrasing_ops: 2
+  slug: zoho-crm-emails-api
+- baseURL: https://www.zohoapis.com/crm/v8
+  baseurl_source: declared
+  description: The Leads API from Zoho CRM — 3 operation(s) for leads.
+  name: Zoho CRM Leads API
+  phrasing_intents:
+  - id: convertLead
+    intent: Convert a lead
+    question: How do I convert a qualified lead into a contact, account and deal?
+  - id: getLeadConversionOptions
+    intent: See conversion options for a lead
+    question: Before converting a lead, how do I see which existing contacts or accounts it matches?
+  - id: massConvert
+    intent: Convert many leads in one job
+    question: How do I convert up to 50 leads at once?
+  - id: getJobStatus
+    intent: Check a mass lead conversion job
+    question: How do I find out whether a mass lead conversion finished?
+  phrasing_ops: 4
+  slug: zoho-crm-leads-api
+- baseURL: https://www.zohoapis.com/crm/v8
+  baseurl_source: declared
+  description: The Settings API from Zoho CRM — 107 operation(s) for settings.
+  name: Zoho CRM Settings API
+  phrasing_intents:
+  - id: getAppointmentPreference
+    intent: Get appointment preferences
+    question: What are my current appointment preferences for deal creation and job sheets?
+  - id: updateAppointmentPreference
+    intent: Update appointment preferences
+    question: Can I change how appointments create deals when they are marked complete?
+  - id: getAssignmentRules
+    intent: List assignment rules
+    question: Which assignment rules are set up to route new records to owners?
+  - id: getAssignmentRuleById
+    intent: Get an assignment rule
+    question: What criteria and owners does a specific assignment rule use?
+  - id: createAuditLogExport
+    intent: Start an audit log export
+    question: Can I export the audit log for a date range to review admin changes?
+  - id: getAuditLogExports
+    intent: List audit log export jobs
+    question: What audit log exports have been run and are any still in progress?
+  - id: getAuditLogExportsById
+    intent: Get an audit log export job
+    question: Is a particular audit log export finished yet?
+  - id: getTasks
+    intent: List automation tasks
+    question: Which automation task actions are configured for workflows?
+  phrasing_ops: 213
+  slug: zoho-crm-settings-api
 artifact_total: 104
 asyncapis:
 - description: AsyncAPI 2.6 specification for the Zoho CRM Notifications (Instant Notifications) API surface. Subscribers register a notify_url (channel) with Zoho CRM via the REST "actions/watch" endpoint and recei
   name: Zoho CRM Notifications API
   slug: zoho-crm-notifications-asyncapi
 common:
+- group: commercial
+  href: https://artifacts.apis.io/zoho-crm/finops/zoho-crm-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/zoho-crm-finops.yml
 - group: design
   href: https://artifacts.apis.io/zoho-crm/conventions/zoho-crm-conventions.yml
   title: ''
@@ -1511,13 +1508,48 @@ common:
   title: ''
   type: Rules
   url: rules/zoho-crm-asyncapi-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/zoho-crm/terms/zoho-crm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zoho-crm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-crm/privacy/zoho-crm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zoho-crm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-crm/compliance/zoho-crm-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zoho-crm-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-crm/eligibility/zoho-crm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zoho-crm-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zoho-crm/data-license/zoho-crm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zoho-crm-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: The API itself is fully public (105 first-party OpenAPI files), but Zoho's hosted MCP server publishes no endpoint URL; the console at mcp.zoho.com 302s to /mcp-client behind a Zoho account sign-in, where each connector URL is minted per account.
+  evidence:
+  - status: 302
+    url: https://mcp.zoho.com/
+  - status: 200
+    url: https://www.zoho.com/mcp/
+  reason: auth-required
+  state: gated
 created: '2026-05-11'
 description: Zoho CRM is Zoho Corporation's AI-powered sales and customer relationship management platform, used to manage leads, contacts, accounts, deals, activities and customer engagement across channels. Its REST API is currently at v8 and is published as first-party OpenAPI 3.1.0 — 105 specification files covering 405 operations, hosted by Zoho at github.com/zoho/crm-oas and linked from the developer documentation. Authentication is OAuth 2.0 authorization-code against accounts.zoho.com with 458 distinct scopes, and every specification templates both the data centre and the API version into the server URL (https://zohoapis.{dc}/crm/{version}, dc one of com, eu, in, cn, au). Usage is metered in API credits on a rolling 24-hour window rather than in requests, alongside an org-level concurrency cap. Zoho additionally ships server-side SDKs for Node.js, TypeScript, Python, PHP, C#, Java, Ruby and Scala, a widget/extension CLI (ZET), a documented webhook surface (Instant Notifications),
   and a hosted MCP product that names Zoho CRM as a supported app.
 finops:
 - has_sources: true
   method: derived
-  name: Zoho Crm Finops
+  name: Zoho CRM Finops
   primary_unit: seat
   service_category: ''
   slug: zoho-crm-finops
@@ -1682,21 +1714,21 @@ modified: '2026-08-13'
 name: Zoho CRM
 nav: Providers
 network: true
-overview: 'Zoho CRM publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Appointments S API, Attachments API, and 33 more. Tagged areas include CRM, Sales, Marketing Automation, Lead Management, and Customer Engagement.
+overview: 'Zoho CRM publishes 105 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Appointments S API, Attachments API, Composite Requests API, and 33 more. Tagged areas include CRM, Sales, Marketing Automation, Lead Management, and Customer Engagement.
 
 
   The Zoho CRM catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Zoho CRM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 155 more developer resources.'
+  Zoho CRM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 161 more developer resources.'
 plans:
-- name: Zoho Crm Plans Pricing
+- name: Zoho CRM Plans Pricing
   plan_count: 5
   slug: zoho-crm-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 12
-  name: Zoho Crm Rate Limits
+  name: Zoho CRM Rate Limits
   slug: zoho-crm-rate-limits
 rules:
 - authorship: generated
@@ -1712,27 +1744,44 @@ rules:
     warn: 6
   slug: zoho-crm-asyncapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Zoho CRM API Rules
-  rule_count: 15
+  rule_count: 69
   severity_counts:
-    error: 10
+    error: 45
     hint: 0
     info: 1
-    warn: 4
+    warn: 23
   slug: zoho-crm-rules
 scopes:
-- name: Zoho Crm Scopes
+- name: Zoho CRM Scopes
   scope_count: 458
   slug: zoho-crm-scopes
   summary_line: 458 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 86.0
+  composite: 85.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 78.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 85.8
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 48
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
@@ -1740,13 +1789,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 73.8
+    contract_quality: 75.4
     developer_ergonomics: 82.7
     discoverability: 76.7
-    operational_transparency: 92.1
-  previous_composite: 86.0
+    operational_transparency: 90.5
+  previous_composite: 85.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1763,8 +1812,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1772,19 +1821,19 @@ score:
 screenshot: https://apis.io/screenshots/zoho-crm/zoho-crm-2026-06-20T201938.png
 security:
 - kind: authentication
-  name: Zoho Crm Authentication
+  name: Zoho CRM Authentication
   slug: zoho-crm-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Zoho Crm Domain Security
+  name: Zoho CRM Domain Security
   slug: zoho-crm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Zoho Crm Vulnerability Disclosure
+  name: Zoho CRM Vulnerability Disclosure
   slug: zoho-crm-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Zoho Crm Trust Center
+  name: Zoho CRM Trust Center
   slug: zoho-crm-trust-center
   summary_line: ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, ISO/IEC 27701, ISO 9001, ISO/IEC 20000-1, ISO 22301, SOC 1 Type 2 (SSAE 18 / ISAE 3402), SOC 2 Type 2, SOC 2 + HIPAA Type 2, PCI DSS (SAQ-D), CSA STAR Self-Assessment, Cyber Essentials Plus, TX-RAMP, ENS (Esquema Nacional de Seguridad, Spain), NCA Class B (Saudi Arabia), NHS DSPT (UK) v8, GoBD (Germany), 21 CFR Part 11 / EudraLex Annex 11, WCAG 2.2 AA
 skill_count: 6

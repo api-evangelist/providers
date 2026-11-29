@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -157,6 +161,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/admiral-group-llms.txt
+- group: other
+  href: https://artifacts.apis.io/admiral-group/privacy/admiral-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/admiral-group-privacy-policy.yml
 created: '2026-07-25'
 description: 'Admiral Group plc is a FTSE 100 personal-lines insurance group headquartered in Cardiff, Wales, and listed on the London Stock Exchange since 2004. Its home market is the United Kingdom, where it is one of the largest motor insurers, trading through the Admiral, Bell, Diamond, elephant.co.uk and Veygo brands and underwriting through EUI Limited and Admiral Insurance Company Limited. Beyond UK motor it writes household, travel and pet insurance (expanded by the 2024 acquisition of RSA''s UK home and pet book, including the MORE THAN brand), runs the Admiral Money consumer lending arm, owns the Confused.com price comparison site, and operates internationally as ConTe.it in Italy, L''olivier in France and Admiral Seguros in Spain. Its Admiral Pioneer venture arm builds new businesses including Veygo, Admiral Business and the API-first embedded insurance venture Connect by Admiral, and in 2026 it agreed to acquire the commercial fleet insurtech Flock. Admiral''s API posture is
   honestly recorded here as closed: it is a direct-to-consumer and price-comparison distributor, not a broker-channel or platform carrier. No developer, developers, docs or api subdomain resolves on admiralgroup.co.uk; the corporate site is bot-blocked to automated probes; admiral.com publishes 837 sitemap URLs with no developer, API, partner or integration page; and the only API hosts that resolve (api.admiral.com, api.veygo.com) are undocumented private mobile and web backends that return 502 and 403 respectively. No public self-serve API, no OpenAPI, no Postman collection, no GraphQL surface, no webhook or event catalog, and no ACORD, AL3 or NGDS reference was found. Distribution integration runs through price-comparison-website connections and partner agreements, not through a published developer program.'
@@ -169,13 +178,24 @@ network: true
 overview: 'Admiral Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Property and Casualty, Auto Insurance, and Home Insurance.
 
 
-  Admiral Group''s developer surface includes support, engineering blog, and 25 more developer resources.'
-random_paper: 12
+  Admiral Group''s developer surface includes support, engineering blog, and 26 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 15.4
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    base: 14.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.88
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -183,12 +203,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 10.5
+    discoverability: 57.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,15 +217,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.4
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

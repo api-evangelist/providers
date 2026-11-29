@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Sitefinity Cms Agentic Access
+  name: Sitefinity CMS Agentic Access
   operation_count: 10
   slug: sitefinity-cms-agentic-access
   summary_line: 10 operations · 6 acting
@@ -173,16 +177,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sitefinity-cms-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/sitefinity-cms/compliance/sitefinity-cms-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sitefinity-cms-compliance.yml
 created: '2025-01-08'
 description: Sitefinity CMS is a .NET-based content management system developed by Progress Software that provides REST APIs for managing content items, pages, users, roles, taxonomies, media, and e-commerce resources. Developers use the Sitefinity REST API to build headless front-ends, integrate third-party systems, automate content operations, and extend the platform with custom modules.
 examples:
 - key_count: 5
-  name: Sitefinity Cms List News Items Example
+  name: Sitefinity CMS List News Items Example
   slug: sitefinity-cms-list-news-items-example
 finops:
 - has_sources: true
   method: generated
-  name: Sitefinity Cms Finops
+  name: Sitefinity CMS Finops
   primary_unit: ''
   service_category: Digital Experience Platform
   slug: sitefinity-cms-finops
@@ -208,7 +217,7 @@ json_schemas:
   property_count: 1
   slug: sitefinity-cms-errorresponse
 json_structures:
-- name: Sitefinity Cms Structure
+- name: Sitefinity CMS Structure
   property_count: 0
   slug: sitefinity-cms-structure
 jsonld:
@@ -221,21 +230,21 @@ modified: '2026-05-19'
 name: Sitefinity CMS
 nav: Providers
 network: true
-overview: 'Sitefinity CMS publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blog Posts API, Events API, News Items API, and 4 more. Tagged areas include Content Management, Headless CMS, .NET, and REST.
+overview: 'Sitefinity CMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Blog Posts API, Events API, News Items API, and 4 more. Tagged areas include Content Management, Headless CMS, .NET, and REST.
 
 
   The Sitefinity CMS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sitefinity CMS''s developer surface includes authentication, documentation, developer portal, engineering blog, support, and 13 more developer resources.'
+  Sitefinity CMS''s developer surface includes authentication, documentation, developer portal, engineering blog, support, and 14 more developer resources.'
 plans:
-- name: Sitefinity Cms Plans Pricing
+- name: Sitefinity CMS Plans Pricing
   plan_count: 1
   slug: sitefinity-cms-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Sitefinity Cms Rate Limits
+  name: Sitefinity CMS Rate Limits
   slug: sitefinity-cms-rate-limits
 rules:
 - authorship: generated
@@ -262,10 +271,27 @@ rules:
     warn: 4
   slug: sitefinity-cms-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
@@ -273,13 +299,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 60.2
+    contract_quality: 67.6
     developer_ergonomics: 38.1
-    discoverability: 51.8
-    operational_transparency: 18.4
-  previous_composite: 37.3
+    discoverability: 58.9
+    operational_transparency: 19.0
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     contracts:
@@ -293,8 +319,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,19 +328,19 @@ score:
 screenshot: https://apis.io/screenshots/sitefinity-cms/sitefinity-cms-2026-06-20T194001.png
 security:
 - kind: authentication
-  name: Sitefinity Cms Authentication
+  name: Sitefinity CMS Authentication
   slug: sitefinity-cms-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sitefinity Cms Domain Security
+  name: Sitefinity CMS Domain Security
   slug: sitefinity-cms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sitefinity Cms Vulnerability Disclosure
+  name: Sitefinity CMS Vulnerability Disclosure
   slug: sitefinity-cms-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Sitefinity Cms Trust Center
+  name: Sitefinity CMS Trust Center
   slug: sitefinity-cms-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: sitefinity-cms

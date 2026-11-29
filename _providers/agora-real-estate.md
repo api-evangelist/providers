@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The tenant-scoped HTTPS API behind Agora''s client platform and investor portal. Its existence and shape are established from Agora''s own production surface: certificate transparency shows per-tenant h'
@@ -155,6 +159,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/agora-real-estate/compliance/agora-real-estate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agora-real-estate-compliance.yml
 created: '2026-09-12'
 description: 'Agora (agorareal.com) is a real estate investment management platform for general partners, syndicators, owners/operators and investment firms, covering fundraising and investor onboarding, an investor portal and investor CRM, digital subscriptions and e-signature, data rooms, cap table and transaction management, distribution waterfall automation, capital calls, ACH and cross-border payments, K-1 and document management, investor reporting, and integrated fund accounting, bookkeeping and tax services. It is sold as a subscription starting at $749/month for the Essential tier, with Pro and Enterprise tiers quoted, and its customer-facing platform is multi-tenant — every client firm gets its own investor portal and client-platform host under agorareal.com. Agora publishes no developer portal and no public reference for that platform API: "API Access" is an Enterprise line item priced separately, and the tenant API answers nothing anonymously. What it does publish anonymously
   is the first-party content API behind its own website, a headless WordPress install whose route index and custom agora/v1 namespace are served in the open, plus a full OAuth 2.0 / OpenID Connect authorization server on its own domain for the new Cortex AI product. Its own release feed schedules an "API + MCP" launch for 22 September 2026.'
@@ -164,18 +173,18 @@ modified: '2026-09-12'
 name: Agora Real Estate
 nav: Providers
 network: true
-overview: 'Agora Real Estate publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Investment Management, Private Equity, Fund Administration, and Investor Relations.
+overview: 'Agora Real Estate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs. Tagged areas include Real Estate, Investment Management, Private Equity, Fund Administration, and Investor Relations.
 
 
   The Agora Real Estate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agora Real Estate''s developer surface includes engineering blog, pricing, support, changelog, authentication, and 17 more developer resources.'
+  Agora Real Estate''s developer surface includes engineering blog, pricing, support, changelog, authentication, and 18 more developer resources.'
 plans:
 - name: Agora Real Estate Plans Pricing
   plan_count: 3
   slug: agora-real-estate-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Agora Real Estate Rate Limits
@@ -200,23 +209,34 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 35.8
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 33.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.72
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 36.8
+    operational_transparency: 19.0
+  previous_composite: 34.7
   provenance:
     conformance: first-party
     contracts:
@@ -235,9 +255,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -115,6 +119,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/doublezero-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/doublezero/terms/doublezero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doublezero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doublezero/privacy/doublezero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doublezero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doublezero/eligibility/doublezero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doublezero-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/doublezero/data-license/doublezero-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doublezero-data-license.yml
 created: '2026-07-17'
 description: DoubleZero is a decentralized physical infrastructure network (DePIN) that builds and operates a global, permissionless, dedicated-fiber backbone for distributed systems like blockchains — delivering low-latency, high-throughput connectivity where milliseconds matter. Its two-ring architecture pairs edge-node filtering with private high-bandwidth transport, connecting Solana validators, RPCs, and market-data consumers directly to one another. The network is coordinated by onchain smart contracts on Solana and powered by the 2Z SPL token, which meters bandwidth access, rewards fiber and device contributors for measured performance, and drives stake delegation. Operators connect through the first-party `doublezero` CLI and `doublezerod` daemon. Founded by Austin Federa with Malbec Labs; backed by Multicoin Capital and Dragonfly Capital.
 image: https://doublezero.xyz/og-image.jpg
@@ -126,13 +150,24 @@ network: true
 overview: 'DoubleZero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, DePIN, Blockchain, and Networking.
 
 
-  DoubleZero''s developer surface includes documentation, engineering blog, support, CLI, and 13 more developer resources.'
-random_paper: 3
+  DoubleZero''s developer surface includes documentation, engineering blog, support, CLI, and 17 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 16.9
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 18.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.79
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,21 +175,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 16.9
+    operational_transparency: 14.3
+  previous_composite: 18.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/doublezero/doublezero-2026-07-25T212328.png
 security:
 - kind: domain-security
-  name: Doublezero Domain Security
+  name: DoubleZero Domain Security
   slug: doublezero-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Doublezero Vulnerability Disclosure
+  name: DoubleZero Vulnerability Disclosure
   slug: doublezero-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: doublezero

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live, anonymously reachable Model Context Protocol endpoint served from Aro Biotherapeutics' own host and advertised in the site's llms.txt. It is provided by the Wix platform, not built by Aro — it
@@ -90,6 +94,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.arobiotx.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/aro-biotherapeutics/terms/aro-biotherapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aro-biotherapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aro-biotherapeutics/privacy/aro-biotherapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aro-biotherapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aro-biotherapeutics/eligibility/aro-biotherapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aro-biotherapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aro-biotherapeutics/ai-preferences/aro-biotherapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aro-biotherapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aro-biotherapeutics/data-license/aro-biotherapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aro-biotherapeutics-data-license.yml
 created: '2026-08-06'
 description: Aro Biotherapeutics is a Philadelphia-based biotechnology company developing tissue-targeted genetic medicines built on Centyrins, a proprietary engineered human protein scaffold that is small, stable and highly soluble. Aro conjugates Centyrins to oligonucleotide payloads (Centyrin-siRNA conjugates) to deliver RNA- and DNA-based therapeutics precisely to cells and tissues outside the liver, including muscle and immune cells. Its lead program, ABX1100, is a CD71-targeted Centyrin-siRNA conjugate for Pompe disease that has received FDA orphan drug designation. The company is privately held, raised a $41.5M Series B led by Cowen Healthcare Investments with participation from Johnson & Johnson Innovation, and is headquartered at 601 Walnut Street, Philadelphia, PA. Aro publishes no developer program, API reference or SDK; the only machine-readable surface on its domain is the Wix-platform llms.txt and Site MCP endpoint.
 image: https://static.wixstatic.com/media/55e8e9_a8e1814d42074178825df49af5a75963~mv2.jpg/v1/fill/w_1851,h_930,al_c/55e8e9_a8e1814d42074178825df49af5a75963~mv2.jpg
@@ -105,13 +134,24 @@ network: true
 overview: 'Aro Biotherapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Therapeutics, Genetic Medicine, and Life Sciences.
 
 
-  Aro Biotherapeutics'' developer surface includes authentication, engineering blog, support, and 7 more developer resources.'
-random_paper: 10
+  Aro Biotherapeutics'' developer surface includes authentication, engineering blog, support, and 12 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 18.8
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 19.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.27
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -119,7 +159,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -132,7 +172,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.8
+  previous_composite: 20.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -141,9 +181,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

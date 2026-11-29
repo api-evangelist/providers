@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Cmmsly Com Agentic Access
+  name: cmmsly-com Agentic Access
   operation_count: 18
   slug: cmmsly-com-agentic-access
   summary_line: 18 operations · 14 acting
@@ -54,6 +26,7 @@ apis:
   slug: cmmsly-com-dataset-api
 - baseURL: https://cmmsly.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from cmmsly-com — 1 operation(s) for mcp.
   name: cmmsly-com MCP API
   slug: cmmsly-com-mcp-api
@@ -176,6 +149,16 @@ common:
   title: ''
   type: GettingStarted
   url: https://cmmsly.com/tools/
+- group: other
+  href: https://artifacts.apis.io/cmmsly-com/privacy/cmmsly-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cmmsly-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cmmsly-com/data-license/cmmsly-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cmmsly-com-data-license.yml
 created: '2026-10-29'
 description: Cmmsly provides a cloud‑based equipment maintenance management system that helps organizations track, schedule, and document maintenance activities. The platform offers free worksheets for pricing reactive work, planning schedules, and daily checks, enabling teams to estimate costs and improve asset reliability. Built around a register of equipment, Cmmsly delivers tools for maintenance logs, forklift checklists, and work order templates, all accessible via a web interface and an MCP‑style API.
 image: https://cmmsly.com/og.png
@@ -184,18 +167,18 @@ mcp_servers:
 - description: Remote MCP server at cmmsly.com.
   name: cmmsly-com MCP Server
   slug: cmmsly-com-mcp-yml
-modified: '2026-10-29'
+modified: '2026-11-09'
 name: cmmsly-com
 nav: Providers
 network: true
-overview: 'cmmsly-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API and MCP API. Tagged areas include Company, CMMS, Maintenance, Equipment, and Software.
+overview: 'cmmsly-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dataset API and MCP API. Tagged areas include Company, CMMS, Maintenance, Equipment, and Software.
 
 
   The cmmsly-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  cmmsly-com''s developer surface includes authentication, API reference, pricing, support, getting-started guide, and 20 more developer resources.'
-random_paper: 17
+  cmmsly-com''s developer surface includes authentication, API reference, pricing, support, getting-started guide, and 22 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -209,65 +192,18 @@ rules:
     info: 1
     warn: 1
   slug: cmmsly-com-rules
-score:
-  band: thin
-  composite: 32.9
-  coverage:
-    artifact_dirs: 18
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
-  facets:
-    access_clarity: 15.8
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 30.2
-    discoverability: 75.0
-    operational_transparency: 5.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 39.7
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: true
-    score: 0.0
 screenshot: https://apis.io/screenshots/cmmsly-com/cmmsly-com-2026-11-03T124630.png
 security:
 - kind: authentication
-  name: Cmmsly Com Authentication
+  name: cmmsly-com Authentication
   slug: cmmsly-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cmmsly Com Domain Security
+  name: cmmsly-com Domain Security
   slug: cmmsly-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Cmmsly Com Vulnerability Disclosure
+  name: cmmsly-com Vulnerability Disclosure
   slug: cmmsly-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 7

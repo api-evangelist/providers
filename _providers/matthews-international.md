@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -101,6 +105,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/matthews-international-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/matthews-international/terms/matthews-international-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matthews-international-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matthews-international/privacy/matthews-international-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matthews-international-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matthews-international/eligibility/matthews-international-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/matthews-international-eligibility.yml
 coverage:
   checked: '2026-08-13'
   detail: Matthews International is a 175-year-old manufacturer of memorial products, cremation equipment and industrial marking systems with no developer program of any kind — the api.matw.com and developer.matw.com hosts this profile carried were scaffold values that are both NXDOMAIN, matw.com serves no robots.txt and a 368-URL sitemap with not one developer, API or documentation page, and the only integration surface it markets is the MPERIA controller's on-premises XML / command-line protocol over Ethernet or RS-232, documented in equipment datasheets rather than a public reference.
@@ -145,43 +164,55 @@ network: true
 overview: 'Matthews International is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Memorialization, Branding, Industrial, Manufacturing, and Marking and Coding.
 
 
-  Matthews International''s developer surface includes pricing, engineering blog, and 12 more developer resources.'
+  Matthews International''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
 plans:
 - name: Matthews International Plans Pricing
   plan_count: 1
   slug: matthews-international-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Matthews International Rate Limits
   slug: matthews-international-rate-limits
 score:
   band: emerging
-  composite: 18.0
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 19.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 43.0
     catalog_earned_first_party: 16.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 19.0
+    operational_transparency: 19.0
+  previous_composite: 18.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

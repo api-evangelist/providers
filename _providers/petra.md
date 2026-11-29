@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to Petra Security data and functionality.
@@ -105,6 +109,11 @@ common:
   title: ''
   type: Website
   url: https://www.petrasecurity.com
+- group: other
+  href: https://artifacts.apis.io/petra/privacy/petra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/petra-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -128,8 +137,8 @@ overview: 'Petra publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Petra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Petra''s developer surface includes changelog, authentication, support, documentation, API reference, and 8 more developer resources.'
-random_paper: 12
+  Petra''s developer surface includes changelog, authentication, support, documentation, API reference, and 9 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -145,23 +154,34 @@ rules:
   slug: petra-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 32.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.85
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 45.3
-    developer_ergonomics: 22.6
+    contract_quality: 49.3
+    developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 32.5
+    operational_transparency: 14.3
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -175,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

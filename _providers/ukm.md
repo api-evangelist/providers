@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: EPrints repository of journal articles published by UKM faculties, institutes and UKM Press, registered in OpenDOAR (record 2122) and ROAR as supporting OAI-PMH 2.0 via its EPrints oai2 interface. The
@@ -60,8 +64,8 @@ apis:
   description: SAML 2.0 metadata publication.
   name: Universiti Kebangsaan Malaysia Metadata API
   slug: ukm-metadata-api
-- baseURL: https://sso.ukm.my/saml2/idp
-  baseurl_source: declared
+- baseURL: https://ejournal.ukm.my/index.php/index
+  baseurl_source: contract
   description: Open Archives Initiative Protocol for Metadata Harvesting, version 2.0.
   name: Universiti Kebangsaan Malaysia OAI PMH API
   slug: ukm-oai-pmh-api
@@ -172,12 +176,12 @@ description: 'Universiti Kebangsaan Malaysia (UKM), The National University of M
   on the Berita UKM news site. It is the closest thing the university has to a public read API for its own content, and nothing about it is documented or governed. Nothing in this profile is a vendor contract attributed to UKM. Two vendor tenancies are recorded as relationships only — Springshare LibGuides and a RemoteXs e-resources proxy. No course catalog, open data portal, research computing or library discovery API was found; the GEMILANG discovery service did not answer.'
 examples:
 - key_count: 11
-  name: Ukm Portal Wp Json Root
+  name: Universiti Kebangsaan Malaysia Portal Wp Json Root
   slug: ukm-portal-wp-json-root
 finops:
 - has_sources: true
   method: generated
-  name: Ukm Finops
+  name: Universiti Kebangsaan Malaysia Finops
   primary_unit: ''
   service_category: Education
   slug: ukm-finops
@@ -197,7 +201,7 @@ modified: '2026-09-01'
 name: Universiti Kebangsaan Malaysia
 nav: Providers
 network: true
-overview: 'Universiti Kebangsaan Malaysia publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, OAI PMH API, Single Sign-On API, and 6 more. Tagged areas include University, Higher Education, Education, Research, and Malaysia.
+overview: 'Universiti Kebangsaan Malaysia publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Metadata API, OAI PMH API, Single Sign-On API, and 6 more. Tagged areas include University, Higher Education, Education, Research, and Malaysia.
 
 
   The Universiti Kebangsaan Malaysia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -205,13 +209,13 @@ overview: 'Universiti Kebangsaan Malaysia publishes 9 API contracts indexed on t
 
   Universiti Kebangsaan Malaysia''s developer surface includes engineering blog, API reference, authentication, and 17 more developer resources.'
 plans:
-- name: Ukm Plans Pricing
+- name: Universiti Kebangsaan Malaysia Plans Pricing
   plan_count: 2
   slug: ukm-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Ukm Rate Limits
+  name: Universiti Kebangsaan Malaysia Rate Limits
   slug: ukm-rate-limits
 rules:
 - authorship: generated
@@ -229,6 +233,17 @@ rules:
 score:
   band: thin
   composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 27.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.82
   coverage:
     artifact_dirs: 20
     catalog_earned: 62.5
@@ -236,14 +251,14 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 28.8
-    contract_quality: 41.4
+    contract_quality: 46.1
     developer_ergonomics: 26.2
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -251,7 +266,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 25.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.8
   provenance:
     conformance: first-party
     contracts:
@@ -264,9 +285,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -275,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/ukm/ukm-2026-06-20T200011.png
 security:
 - kind: authentication
-  name: Ukm Authentication
+  name: Universiti Kebangsaan Malaysia Authentication
   slug: ukm-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ukm Domain Security
+  name: Universiti Kebangsaan Malaysia Domain Security
   slug: ukm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ukm

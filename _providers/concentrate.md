@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: The Concentrate AI Responses API provides a unified interface for interacting with multiple AI model providers.
@@ -55,11 +59,13 @@ apis:
   slug: concentrate-messages-api
 - baseURL: https://api.concentrate.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Models API from Concentrate — 4 operation(s) for models.
   name: Concentrate Models API
   slug: concentrate-models-api
 - baseURL: https://api.concentrate.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Responses API from Concentrate — 3 operation(s) for responses.
   name: Concentrate Responses API
   slug: concentrate-responses-api
@@ -73,7 +79,7 @@ apis:
   description: The Chat Completions API from Concentrate — 2 operation(s) for chat completions.
   name: Concentrate Chat Completions API
   slug: concentrate-chat-completions-api
-artifact_total: 21
+artifact_total: 24
 common:
 - group: design
   href: https://artifacts.apis.io/concentrate/rules/concentrate-rules.yml
@@ -184,6 +190,31 @@ common:
   title: ''
   type: SignUp
   url: https://concentrate.ai/auth/login
+- group: commercial
+  href: https://artifacts.apis.io/concentrate/terms/concentrate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/concentrate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/concentrate/privacy/concentrate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/concentrate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/concentrate/eligibility/concentrate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/concentrate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/concentrate/ai-preferences/concentrate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/concentrate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/concentrate/data-license/concentrate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/concentrate-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: OpenAPI spec at https://concentrate.ai/docs/api-reference/openapi.json is unrelated to Concentrate and cannot be used.
@@ -199,6 +230,15 @@ json_schemas:
 - name: GetV1DecisionsResponse
   property_count: 5
   slug: concentrate-get-v1-decisions-response
+- name: GetV1ModelsAuthorsAuthorResponse
+  property_count: 1
+  slug: concentrate-get-v1-models-authors-author-response
+- name: GetV1ModelsModelProvidersProviderResponse
+  property_count: 1
+  slug: concentrate-get-v1-models-model-providers-provider-response
+- name: GetV1ModelsProvidersProviderModelsResponse
+  property_count: 1
+  slug: concentrate-get-v1-models-providers-provider-models-response
 - name: PostV1ChatCompletionsRequest2
   property_count: 36
   slug: concentrate-post-v1-chat-completions-request2
@@ -230,12 +270,12 @@ overview: 'Concentrate is listed with 7 APIs on the [APIs.io](https://apis.io/) 
   The Concentrate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Concentrate''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, pricing, signup flow, and 17 more developer resources.'
+  Concentrate''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: Concentrate Plans Pricing
   plan_count: 0
   slug: concentrate-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Concentrate Rate Limits
@@ -259,30 +299,47 @@ scopes:
   slug: concentrate-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.3
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 27.4
+    contract_quality: 29.3
+    developer_ergonomics: 42.9
     discoverability: 78.6
-    operational_transparency: 7.9
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.2
+  previous_composite: 43.3
   provenance:
     conformance: derived
     contracts:
@@ -296,10 +353,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Customer service API for e‑commerce teams, providing ticketing, multilingual support, and AI‑drafted replies.
@@ -45,6 +49,11 @@ apis:
   slug: samdesk-api
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/samdesk-nl/mcp/samdesk-nl-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/samdesk-nl-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/samdesk-nl/plans/samdesk-nl-plans-pricing.yml
   title: ''
@@ -125,6 +134,21 @@ common:
   title: ''
   type: Support
   url: https://samdesk.nl/en/contact/
+- group: commercial
+  href: https://artifacts.apis.io/samdesk-nl/terms/samdesk-nl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/samdesk-nl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/samdesk-nl/privacy/samdesk-nl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/samdesk-nl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/samdesk-nl/eligibility/samdesk-nl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/samdesk-nl-eligibility.yml
 coverage:
   checked: '2026-10-30'
   detail: Public documentation exists but no machine‑readable OpenAPI or other spec is published.
@@ -148,31 +172,42 @@ network: true
 overview: 'samdesk-nl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, CRM, Help Desk, E-Commerce, and Artificial Intelligence.
 
 
-  samdesk-nl''s developer surface includes changelog, pricing, documentation, engineering blog, getting-started guide, signup flow, support, and 11 more developer resources.'
+  samdesk-nl''s developer surface includes changelog, pricing, documentation, engineering blog, getting-started guide, signup flow, support, and 15 more developer resources.'
 plans:
-- name: Samdesk Nl Plans Pricing
+- name: samdesk-nl Plans Pricing
   plan_count: 3
   slug: samdesk-nl-plans-pricing
-random_paper: 23
+random_paper: 19
 score:
-  band: emerging
-  composite: 21.0
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 28.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.35
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 29.9
+    developer_ergonomics: 28.6
+    discoverability: 66.7
+    operational_transparency: 14.3
+  previous_composite: 28.3
   provenance:
     mcp: first-party
   regulatory:
@@ -180,10 +215,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -191,7 +226,7 @@ score:
 screenshot: https://apis.io/screenshots/samdesk-nl/samdesk-nl-2026-11-03T142655.png
 security:
 - kind: domain-security
-  name: Samdesk Nl Domain Security
+  name: samdesk-nl Domain Security
   slug: samdesk-nl-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: samdesk-nl

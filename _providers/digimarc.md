@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only REST API for the Digimarc Illuminate platform that returns metadata (digital twin ID, redirect URL, watermark/data carrier ID, custom attributes and serial metadata) for a scanned Digimarc w
@@ -161,6 +165,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/digimarc
+- group: commercial
+  href: https://artifacts.apis.io/digimarc/terms/digimarc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digimarc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digimarc/privacy/digimarc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digimarc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digimarc/eligibility/digimarc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digimarc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/digimarc/data-license/digimarc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digimarc-data-license.yml
 created: '2026-11-05'
 description: Digimarc Corporation (digimarc.com) provides digital watermarking and serialized QR code technology that it describes as a trust layer for identifying, authenticating and protecting physical products and digital content. Its solutions cover anti-counterfeiting, leak detection, piracy prevention, provenance and authenticity (C2PA), recycling, royalty monitoring and secure gift cards for consumer packaged goods, retail, pharma, media and government. Developers work with the Digimarc Illuminate platform (digimarc.app), the Illuminate REST API, and the Digimarc Mobile SDK (DM SDK) for iOS and Android, which scans Digimarc watermarks, retail 1D barcodes and QR codes.
 image: https://www.digimarc.com/themes/custom/digimarc/templates/dist/images/digimarc-icon.svg
@@ -172,33 +196,52 @@ network: true
 overview: 'Digimarc is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Watermarking, Product Authentication, Anti-Counterfeiting, and Connected Packaging.
 
 
-  Digimarc''s developer surface includes changelog, sandbox, authentication, engineering blog, documentation, getting-started guide, support, and 19 more developer resources.'
+  Digimarc''s developer surface includes changelog, sandbox, authentication, engineering blog, documentation, getting-started guide, support, and 23 more developer resources.'
 plans:
 - name: Digimarc Plans Pricing
   plan_count: 0
   slug: digimarc-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Digimarc Rate Limits
   slug: digimarc-rate-limits
 score:
   band: thin
-  composite: 30.6
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 30.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 69.6
-    operational_transparency: 39.5
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.3
   provenance:
     mcp: derived
   regulatory:
@@ -207,8 +250,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

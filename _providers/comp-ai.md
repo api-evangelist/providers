@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 246
-  human_in_the_loop: 246
-  name: Comp Ai Agentic Access
+- acting_count: 241
+  human_in_the_loop: 20
+  name: Comp AI Agentic Access
   operation_count: 412
   slug: comp-ai-agentic-access
-  summary_line: 412 operations · 246 acting · 246 human-in-the-loop
+  summary_line: 412 operations · 241 acting · 20 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.trycomp.ai
@@ -226,7 +230,7 @@ apis:
   description: Manage third-party vendors, global vendor search, risk assessment triggers, and Trust Center vendor visibility.
   name: Comp AI Vendors API
   slug: comp-ai-vendors-api
-artifact_total: 54
+artifact_total: 114
 common:
 - group: commercial
   href: https://artifacts.apis.io/comp-ai/plans/comp-ai-plans-pricing.yml
@@ -343,6 +347,16 @@ common:
   title: ''
   type: Website
   url: https://www.trycomp.ai/
+- group: other
+  href: https://artifacts.apis.io/comp-ai/privacy/comp-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/comp-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/comp-ai/compliance/comp-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/comp-ai-compliance.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -357,31 +371,211 @@ description: Comp AI provides AI‑driven compliance automation for SOC 2, ISO 2
 finops:
 - has_sources: true
   method: derived
-  name: Comp Ai Finops
+  name: Comp AI Finops
   primary_unit: ''
   service_category: ''
   slug: comp-ai-finops
   template: true
 image: https://www.trycomp.ai/og.webp
 json_schemas:
+- name: AddFrameworksDto
+  property_count: 1
+  slug: comp-ai-add-frameworks-dto
+- name: AnswerSingleQuestionDto
+  property_count: 5
+  slug: comp-ai-answer-single-question-dto
+- name: AttachmentResponseDto
+  property_count: 6
+  slug: comp-ai-attachment-response-dto
+- name: AuthCodeDto
+  property_count: 0
+  slug: comp-ai-auth-code-dto
+- name: AutoAnswerDto
+  property_count: 0
+  slug: comp-ai-auto-answer-dto
+- name: BulkCreatePeopleDto
+  property_count: 1
+  slug: comp-ai-bulk-create-people-dto
+- name: CheckInDto
+  property_count: 0
+  slug: comp-ai-check-in-dto
+- name: CommentResponseDto
+  property_count: 5
+  slug: comp-ai-comment-response-dto
+- name: CompleteChecklistItemDto
+  property_count: 5
+  slug: comp-ai-complete-checklist-item-dto
+- name: CreateAttachmentDto
+  property_count: 8
+  slug: comp-ai-create-attachment-dto
+- name: CreateCommentDto
+  property_count: 6
+  slug: comp-ai-create-comment-dto
+- name: CreateConnectionDto
+  property_count: 3
+  slug: comp-ai-create-connection-dto
+- name: CreateContextDto
+  property_count: 3
+  slug: comp-ai-create-context-dto
+- name: CreateControlDto
+  property_count: 6
+  slug: comp-ai-create-control-dto
+- name: CreateCustomFrameworkDto
+  property_count: 3
+  slug: comp-ai-create-custom-framework-dto
+- name: CreateCustomRequirementDto
+  property_count: 3
+  slug: comp-ai-create-custom-requirement-dto
+- name: CreateFindingDto
+  property_count: 12
+  slug: comp-ai-create-finding-dto
+- name: CreatePeopleDto
+  property_count: 6
+  slug: comp-ai-create-people-dto
 - name: CreateRiskDto
   property_count: 12
   slug: comp-ai-create-risk-dto
+- name: CreateRoleDto
+  property_count: 3
+  slug: comp-ai-create-role-dto
+- name: CreateTemplateItemDto
+  property_count: 3
+  slug: comp-ai-create-template-item-dto
 - name: CreateVendorDto
   property_count: 11
   slug: comp-ai-create-vendor-dto
+- name: DeleteAllManualAnswersDto
+  property_count: 0
+  slug: comp-ai-delete-all-manual-answers-dto
+- name: DeleteAnswerDto
+  property_count: 0
+  slug: comp-ai-delete-answer-dto
+- name: DeleteManualAnswerDto
+  property_count: 0
+  slug: comp-ai-delete-manual-answer-dto
 - name: DeviceResponseDto
   property_count: 62
   slug: comp-ai-device-response-dto
+- name: EnsureIsmsSetupDto
+  property_count: 1
+  slug: comp-ai-ensure-isms-setup-dto
+- name: ExchangeCodeDto
+  property_count: 0
+  slug: comp-ai-exchange-code-dto
+- name: ExportByIdDto
+  property_count: 0
+  slug: comp-ai-export-by-id-dto
+- name: ExportIsmsDocumentDto
+  property_count: 2
+  slug: comp-ai-export-isms-document-dto
+- name: GenerateAllDto
+  property_count: 1
+  slug: comp-ai-generate-all-dto
+- name: InvitePeopleDto
+  property_count: 1
+  slug: comp-ai-invite-people-dto
+- name: LinkControlsDto
+  property_count: 1
+  slug: comp-ai-link-controls-dto
+- name: LinkDocumentTypesDto
+  property_count: 1
+  slug: comp-ai-link-document-types-dto
+- name: LinkIsmsControlsDto
+  property_count: 1
+  slug: comp-ai-link-isms-controls-dto
+- name: LinkPoliciesDto
+  property_count: 1
+  slug: comp-ai-link-policies-dto
+- name: LinkRequirementsDto
+  property_count: 1
+  slug: comp-ai-link-requirements-dto
+- name: LinkRequirementsToControlDto
+  property_count: 1
+  slug: comp-ai-link-requirements-to-control-dto
+- name: LinkTasksDto
+  property_count: 1
+  slug: comp-ai-link-tasks-dto
+- name: MarkExceptionDto
+  property_count: 3
+  slug: comp-ai-mark-exception-dto
+- name: PeopleResponseDto
+  property_count: 12
+  slug: comp-ai-people-response-dto
 - name: PolicyResponseDto
   property_count: 20
   slug: comp-ai-policy-response-dto
+- name: ProcessDocumentsDto
+  property_count: 0
+  slug: comp-ai-process-documents-dto
+- name: RegisterDeviceDto
+  property_count: 0
+  slug: comp-ai-register-device-dto
+- name: RunCheckForTaskDto
+  property_count: 3
+  slug: comp-ai-run-check-for-task-dto
+- name: SaveManualAnswerDto
+  property_count: 0
+  slug: comp-ai-save-manual-answer-dto
+- name: SaveVariablesDto
+  property_count: 2
+  slug: comp-ai-save-variables-dto
+- name: SubmitIsmsForApprovalDto
+  property_count: 1
+  slug: comp-ai-submit-isms-for-approval-dto
+- name: ToggleCheckForTaskDto
+  property_count: 3
+  slug: comp-ai-toggle-check-for-task-dto
+- name: TriggerAutoAnswerResponseDto
+  property_count: 7
+  slug: comp-ai-trigger-auto-answer-response-dto
+- name: UpdateAwsScanModeDto
+  property_count: 1
+  slug: comp-ai-update-aws-scan-mode-dto
+- name: UpdateCommentDto
+  property_count: 3
+  slug: comp-ai-update-comment-dto
+- name: UpdateConnectionDto
+  property_count: 2
+  slug: comp-ai-update-connection-dto
+- name: UpdateConnectionServicesDto
+  property_count: 2
+  slug: comp-ai-update-connection-services-dto
+- name: UpdateContextDto
+  property_count: 3
+  slug: comp-ai-update-context-dto
+- name: UpdateCustomFrameworkDto
+  property_count: 2
+  slug: comp-ai-update-custom-framework-dto
+- name: UpdateFindingDto
+  property_count: 5
+  slug: comp-ai-update-finding-dto
+- name: UpdatePeopleDto
+  property_count: 14
+  slug: comp-ai-update-people-dto
 - name: UpdatePolicyDto
   property_count: 14
   slug: comp-ai-update-policy-dto
 - name: UpdateRiskDto
   property_count: 12
   slug: comp-ai-update-risk-dto
+- name: UpdateRoleDto
+  property_count: 3
+  slug: comp-ai-update-role-dto
+- name: UpdateTemplateItemDto
+  property_count: 5
+  slug: comp-ai-update-template-item-dto
+- name: UploadAndParseDto
+  property_count: 5
+  slug: comp-ai-upload-and-parse-dto
+- name: UploadAttachmentDto
+  property_count: 6
+  slug: comp-ai-upload-attachment-dto
+- name: UploadDocumentDto
+  property_count: 6
+  slug: comp-ai-upload-document-dto
+- name: UploadOrgChartDto
+  property_count: 3
+  slug: comp-ai-upload-org-chart-dto
 jsonld:
 - class_count: 120
   name: Comp Ai Context
@@ -392,18 +586,18 @@ modified: '2026-10-09'
 name: Comp AI
 nav: Providers
 network: true
-overview: 'Comp AI publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Audit Logs API, Cloud Security API, and 32 more. Tagged areas include Compliance, Artificial Intelligence, SOC 2, ISO 27001, and HIPAA.
+overview: 'Comp AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Attachments API, Audit Logs API, Cloud Security API, and 32 more. Tagged areas include Compliance, Artificial Intelligence, SOC 2, ISO 27001, and HIPAA.
 
 
   The Comp AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Comp AI''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, and 20 more developer resources.'
+  Comp AI''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Comp Ai Plans Pricing
+- name: Comp AI Plans Pricing
   plan_count: 0
   slug: comp-ai-plans-pricing
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -419,23 +613,40 @@ rules:
   slug: comp-ai-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.83
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 61.9
-    developer_ergonomics: 28.0
-    discoverability: 67.0
-    operational_transparency: 10.5
-  previous_composite: 47.2
+    contract_quality: 68.0
+    developer_ergonomics: 42.3
+    discoverability: 67.9
+    operational_transparency: 14.3
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -457,25 +668,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/comp-ai/comp-ai-2026-11-03T125003.png
 security:
 - kind: authentication
-  name: Comp Ai Authentication
+  name: Comp AI Authentication
   slug: comp-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Comp Ai Domain Security
+  name: Comp AI Domain Security
   slug: comp-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Comp Ai Trust Center
+  name: Comp AI Trust Center
   slug: comp-ai-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 skill_count: 5

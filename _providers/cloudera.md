@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 556
+- acting_count: 549
   human_in_the_loop: 30
   name: Cloudera Agentic Access
   operation_count: 778
   slug: cloudera-agentic-access
-  summary_line: 778 operations · 556 acting · 30 human-in-the-loop
+  summary_line: 778 operations · 549 acting · 30 human-in-the-loop
 api_count: 38
 apis:
 - description: Cloudera Manager exposes a JSON REST API at /api/v{N} for managing clusters, services, roles, configurations, hosts, parcels, tags and audits. Authentication uses HTTP basic auth with the same credent
@@ -938,6 +942,41 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/cloudera-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudera/terms/cloudera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudera/privacy/cloudera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudera-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/cloudera/deprecation/cloudera-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cloudera-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudera/compliance/cloudera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloudera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cloudera/eligibility/cloudera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudera-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudera/ai-preferences/cloudera-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudera-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudera/data-license/cloudera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudera-data-license.yml
 created: '2024-01-01'
 description: Cloudera is a hybrid data platform company offering the Cloudera Data Platform (CDP) for data engineering, data warehousing, machine learning, streaming, and operational data. The platform exposes multiple REST APIs including the CDP Public Cloud Control Plane API for managing environments, datalakes, data hubs and workloads, the Cloudera Manager API for cluster lifecycle and configuration management, and per-service REST APIs across the runtime (Cruise Control, Streams Replication Manager, HBase REST, YARN Queue Manager, etc.). APIs are JSON, support standard CRUD, and are typically authenticated via API access keys, basic auth, or session cookies.
 finops:
@@ -1267,13 +1306,13 @@ modified: '2026-09-05'
 name: Cloudera
 nav: Providers
 network: true
-overview: 'Cloudera publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, CDF Local RPCAPI Version1 API, Cloudprivatelinks API, and 21 more. Tagged areas include Big Data, Data Engineering, Data Lakehouse, Data Platform, and Data Warehouse.
+overview: 'Cloudera publishes 38 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Audit API, CDF Local RPCAPI Version1 API, Cloudprivatelinks API, and 21 more. Tagged areas include Big Data, Data Engineering, Data Lakehouse, Data Platform, and Data Warehouse.
 
 
   The Cloudera catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cloudera''s developer surface includes authentication, documentation, support, GitHub presence, CLI, sandbox, changelog, and 57 more developer resources.'
+  Cloudera''s developer surface includes authentication, documentation, support, GitHub presence, CLI, sandbox, changelog, and 64 more developer resources.'
 plans:
 - name: Cloudera Plans Pricing
   plan_count: 17
@@ -1281,7 +1320,7 @@ plans:
 - name: Cloudera Price Estimates
   plan_count: 0
   slug: cloudera-price-estimates
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Cloudera Rate Limits
@@ -1301,28 +1340,45 @@ rules:
   slug: cloudera-rules
 score:
   band: exemplar
-  composite: 68.3
+  composite: 69.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 63.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.02
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 46
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 19.7
-    contract_quality: 45.5
+    contract_quality: 49.6
     developer_ergonomics: 80.4
-    discoverability: 69.2
-    operational_transparency: 42.1
+    discoverability: 70.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.4
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1338,9 +1394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

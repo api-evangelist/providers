@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -241,6 +245,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mettle.co.uk/privacy-notice/
+- group: commercial
+  href: https://artifacts.apis.io/mettle/terms/mettle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mettle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mettle/eligibility/mettle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mettle-eligibility.yml
 created: '2026-07-23'
 description: Mettle is a digital-only business bank account brand for UK sole traders, freelancers, and small limited companies, wholly owned by NatWest Group and originally built with Capco. It has no physical branches and is run on separate technology from the core NatWest bank, offering an app-based current account with a UK sort code and account number, invoicing, bookkeeping, tax tools, and a free FreeAgent accounting integration. As a NatWest Group brand, Mettle participates in UK Open Banking through NatWest Group's "Bank of APIs" developer platform, publishing PSD2 / OBIE-conformant APIs - a public, unsecured Open Data (Product) API describing its business current accounts, plus the FAPI-secured Read/Write family (Account & Transaction Information, Payment Initiation, and Confirmation of Funds). Read/Write access runs against a live production gateway (api.openbanking.prd-mettle.co.uk) secured with OAuth2/OIDC, mutual-TLS client authentication, and PSD2 strong customer authentication
   using OBIE/eIDAS certificates, onboarded via the Bank of APIs portal. Mettle is delivered under NatWest Group's FCA-authorised banking group and is a challenger/digital proposition rather than one of the CMA9 mandated brands.
@@ -250,14 +264,14 @@ modified: '2026-07-23'
 name: Mettle
 nav: Providers
 network: true
-overview: 'Mettle publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, BCA API, Branch API, and 6 more. Tagged areas include Financial Services, Banking, Business Banking, Open Banking, and PSD2.
+overview: 'Mettle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ATM API, BCA API, Branch API, and 6 more. Tagged areas include Financial Services, Banking, Business Banking, Open Banking, and PSD2.
 
 
   The Mettle catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mettle''s developer surface includes sandbox, signup flow, authentication, documentation, engineering blog, support, and 26 more developer resources.'
-random_paper: 3
+  Mettle''s developer surface includes sandbox, signup flow, authentication, documentation, engineering blog, support, and 28 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -277,20 +291,31 @@ scopes:
   slug: mettle-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 39.6
+  band: thin
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 20.4
+      score: 39.4
+      weight: 0.15
+    base: 32.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.08
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
-    catalog_max: 100.0
+    catalog_gap: 72.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 34.0
     contract_governance: 35.6
-    contract_quality: 35.5
+    contract_quality: 38.7
     developer_ergonomics: 20.8
     discoverability: 73.2
     operational_transparency: 0.0
@@ -302,7 +327,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.1
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -324,9 +349,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
   name: Snowplow Agentic Access
   operation_count: 13
   slug: snowplow-agentic-access
-  summary_line: 13 operations · 6 acting
+  summary_line: 13 operations · 5 acting
 api_count: 1
 apis:
 - description: 'Snowplow provides tracker SDKs for all major platforms including JavaScript (web), iOS, Android, Python, Java, Go, Ruby, .NET, PHP, and Rust. Trackers generate self-describing events and send them to '
@@ -58,16 +62,61 @@ apis:
   baseurl_source: spec
   description: Credentials API for obtaining JWT access tokens from API key credentials.
   name: Snowplow Authentication API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Exchange API key for a JWT access token
+    question: How do I get a JWT access token to call the Snowplow Console API?
+  phrasing_ops: 1
   slug: snowplow-authentication-api
 - baseURL: https://console.snowplowanalytics.com/api/msc/v1
   baseurl_source: spec
   description: Manage data products (tracking plans) which organize event specifications and define the behavioral data strategy for a product or feature.
   name: Snowplow Data Products API
+  phrasing_intents:
+  - id: listDataProducts
+    intent: List tracking plans (data products)
+    question: Which tracking plans exist in my organization?
+  - id: createDataProduct
+    intent: Create a tracking plan
+    question: How do I create a new tracking plan for a domain?
+  - id: getDataProduct
+    intent: Get a tracking plan
+    question: What event specifications belong to one tracking plan?
+  - id: updateDataProduct
+    intent: Update a tracking plan's status
+    question: How do I publish or retire a tracking plan?
+  - id: getDataProductHistory
+    intent: Get a tracking plan's change log
+    question: Who changed a tracking plan and when?
+  phrasing_ops: 5
   slug: snowplow-data-products-api
 - baseURL: https://console.snowplowanalytics.com/api/msc/v1
   baseurl_source: spec
   description: Manage JSON Schema data structures (event schemas) in Snowplow. Data structures define the shape of events tracked in your pipeline. Supports versioning, validation, and deployment to dev/prod registr
   name: Snowplow Data Structures API
+  phrasing_intents:
+  - id: listDataStructures
+    intent: List JSON schemas in an organization
+    question: Which JSON schemas are defined in my organization?
+  - id: getDataStructure
+    intent: Get a data structure by hash
+    question: How do I look up a JSON schema by its hash?
+  - id: getDataStructureVersion
+    intent: Get one version of a data structure
+    question: What does a specific version of a schema contain?
+  - id: validateDataStructure
+    intent: Validate a JSON schema
+    question: How do I check a schema is valid before deploying it?
+  - id: getDataStructureDeployments
+    intent: View a data structure's deployment history
+    question: Has a schema been deployed to DEV or PROD?
+  - id: deployDataStructure
+    intent: Deploy a schema to an environment
+    question: How do I promote a schema to DEV or PROD?
+  - id: updateDataStructureMeta
+    intent: Update a data structure's metadata
+    question: Can I change the description or owner of a schema?
+  phrasing_ops: 7
   slug: snowplow-data-structures-api
 artifact_total: 26
 collections:
@@ -192,6 +241,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.snowplow.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/snowplow/compliance/snowplow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snowplow-compliance.yml
 created: '2026-03-26'
 description: Snowplow is a behavioral data platform that enables organizations to collect, process, and model granular event-level data from web, mobile, and server-side sources, providing a data pipeline for analytics and AI use cases. The platform uses a schema-first approach with self-describing JSON events validated against the Iglu schema registry. The Snowplow Console API provides programmatic governance of data structures (schemas), data products (tracking plans), and event specifications.
 examples:
@@ -231,18 +285,18 @@ modified: '2026-05-19'
 name: Snowplow
 nav: Providers
 network: true
-overview: 'Snowplow publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Data Products API, Data Structures API, and 1 more. Tagged areas include Analytics Platform, Behavioral Data, Data Collection, Data Engineering, and Data Pipeline.
+overview: 'Snowplow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Data Products API, Data Structures API, and 1 more. Tagged areas include Analytics Platform, Behavioral Data, Data Collection, Data Engineering, and Data Pipeline.
 
 
   The Snowplow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Snowplow''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 16 more developer resources.'
+  Snowplow''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 17 more developer resources.'
 plans:
 - name: Snowplow Plans Pricing
   plan_count: 3
   slug: snowplow-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Snowplow Rate Limits
@@ -274,8 +328,25 @@ rules:
 score:
   band: developing
   composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.13
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -283,12 +354,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 55.3
     contract_governance: 13.6
-    contract_quality: 59.5
-    developer_ergonomics: 39.3
+    contract_quality: 66.8
+    developer_ergonomics: 36.9
     discoverability: 64.3
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   previous_composite: 44.1
   provenance:
     agentic_access: derived
@@ -302,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

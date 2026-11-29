@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAuth-protected remote Model Context Protocol endpoint served from the AgentSmyth Kong Enterprise gateway. An unauthenticated POST of an MCP tools/list request returns HTTP 401 with an RFC 9728 WWW-Au
@@ -131,6 +135,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/agentsmyth-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentsmyth/terms/agentsmyth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentsmyth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentsmyth/privacy/agentsmyth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentsmyth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentsmyth/compliance/agentsmyth-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentsmyth-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agentsmyth/eligibility/agentsmyth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentsmyth-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentsmyth/ai-preferences/agentsmyth-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentsmyth-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentsmyth/data-license/agentsmyth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentsmyth-data-license.yml
 created: '2026-09-12'
 description: AgentSmyth is a New York based financial-technology company building autonomous AI agents for institutional trading and investment research. The platform orchestrates a set of specialized agents - Macro, Sentiment, Quant, Options and Earnings, plus an Agent Wealth beta - that compress the research-to-trade workflow from hours to seconds and return cited, auditable market intelligence to traders, hedge funds, banks and asset managers. Delivery is an enterprise SaaS desk with per-tenant isolation, SSO/SAML with SCIM, model allow/deny governance and optional VPC/on-prem inference. The company runs a Kong Enterprise API gateway at api.agentsmyth.com, a private Kong Konnect developer portal, and an OAuth-protected remote MCP server that exposes the agent desk to MCP clients. Founded in 2024 by Pulkit Jaiswal, Daniel McCooey and Robert DiFazio, it has raised 11.2M dollars including an 8.7M dollar seed co-led by FinTech Collective and Thomson Reuters, with BNY participating through
   its Ascent program.
@@ -147,26 +181,37 @@ network: true
 overview: 'AgentSmyth is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Capital Markets, Artificial Intelligence, AI Agents, and Trading.
 
 
-  AgentSmyth''s developer surface includes signup flow, authentication, and 16 more developer resources.'
+  AgentSmyth''s developer surface includes signup flow, authentication, and 22 more developer resources.'
 plans:
-- name: Agentsmyth Plans Pricing
+- name: AgentSmyth Plans Pricing
   plan_count: 0
   slug: agentsmyth-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Agentsmyth Rate Limits
+  name: AgentSmyth Rate Limits
   slug: agentsmyth-rate-limits
 scopes:
-- name: Agentsmyth Scopes
+- name: AgentSmyth Scopes
   scope_count: 4
   slug: agentsmyth-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 22.3
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.08
+      facet: regulatory
+      mean: 20.6
+      score: 34.5
+      weight: 0.15
+    base: 21.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.93
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -174,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.3
+  previous_composite: 23.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -189,9 +234,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 39.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +245,11 @@ score:
 screenshot: https://apis.io/screenshots/agentsmyth/agentsmyth-2026-10-11T093237.png
 security:
 - kind: authentication
-  name: Agentsmyth Authentication
+  name: AgentSmyth Authentication
   slug: agentsmyth-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agentsmyth Domain Security
+  name: AgentSmyth Domain Security
   slug: agentsmyth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agentsmyth

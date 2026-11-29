@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Bot Defender (formerly PerimeterX Bot Defender) is HUMAN's flagship product for stopping automated traffic against web and mobile properties. A JavaScript sensor and mobile SDKs collect signals from t
@@ -132,7 +136,7 @@ description: 'HUMAN Security (formerly PerimeterX) is an application security co
 finops:
 - has_sources: false
   method: generated
-  name: Human Security Finops
+  name: HUMAN Security Finops
   primary_unit: ''
   service_category: API
   slug: human-security-finops
@@ -148,17 +152,28 @@ overview: 'HUMAN Security is listed with 5 APIs on the [APIs.io](https://apis.io
 
   HUMAN Security''s developer surface includes documentation, engineering blog, product news, and 13 more developer resources.'
 plans:
-- name: Human Security Plans Pricing
+- name: HUMAN Security Plans Pricing
   plan_count: 1
   slug: human-security-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Human Security Rate Limits
+  name: HUMAN Security Rate Limits
   slug: human-security-rate-limits
 score:
   band: emerging
-  composite: 13.7
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 12.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.03
   coverage:
     artifact_dirs: 7
     catalog_earned: 39.0
@@ -168,21 +183,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 63.4
-    operational_transparency: 15.8
-  previous_composite: 13.7
+    discoverability: 64.3
+    operational_transparency: 14.3
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -191,15 +207,15 @@ score:
 screenshot: https://apis.io/screenshots/human-security/human-security-2026-06-20T182929.png
 security:
 - kind: domain-security
-  name: Human Security Domain Security
+  name: HUMAN Security Domain Security
   slug: human-security-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Human Security Vulnerability Disclosure
+  name: HUMAN Security Vulnerability Disclosure
   slug: human-security-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Human Security Trust Center
+  name: HUMAN Security Trust Center
   slug: human-security-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: human-security

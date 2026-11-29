@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The keyword-matching service behind Koko's Suicide Prevention Toolkit. Callers match a search term or post against Koko's risk taxonomy, filtered across three dimensions — category, confidence and int
@@ -185,6 +189,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/koko/terms/koko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/koko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/koko/privacy/koko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/koko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/koko/eligibility/koko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/koko-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/koko/ai-preferences/koko-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/koko-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/koko/data-license/koko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/koko-data-license.yml
 created: '2026-07-17'
 description: 'Koko is a 501(c)(3) nonprofit that makes free, evidence-based mental health support available to young people where they already are — inside the online platforms they use. Koko says it has reached more than 6 million users across 199 countries. Its model is detection plus direction: a keyword and AI engine identifies high-risk posts and searches on partner platforms, and matched users are routed to free crisis helplines and self-guided mini-courses covering mood regulation, body image and self-harm. Koko ships this as a developer-facing Suicide Prevention Toolkit built on two APIs — the credential-gated Koko Keywords API, wrapped by a native Rust client with Python, Ruby, Go and PHP bindings, and the public Crisis Helplines API, which returns crisis helpline contact data by country. Koko has been deployed by TikTok, Pinterest, Giphy, Snapchat, Tumblr, Bluesky, WhatsApp and Discord, and its work is backed by eight peer-reviewed publications including three randomized controlled
   trials.'
@@ -194,14 +223,14 @@ modified: '2026-07-19'
 name: Koko
 nav: Providers
 network: true
-overview: 'Koko publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Countries API, Helplines API, and 1 more. Tagged areas include Company, Mental Health, Crisis Support, Suicide Prevention, and Trust and Safety.
+overview: 'Koko publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Countries API, Helplines API, and 1 more. Tagged areas include Company, Mental Health, Crisis Support, Suicide Prevention, and Trust and Safety.
 
 
   The Koko catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Koko''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, changelog, authentication, and 20 more developer resources.'
-random_paper: 4
+  Koko''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, changelog, authentication, and 25 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -217,9 +246,20 @@ rules:
   slug: koko-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 32.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.24
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -227,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 12.6
+    contract_quality: 13.7
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 31.9
+    operational_transparency: 19.0
+  previous_composite: 33.2
   provenance:
     conformance: derived
     contracts:
@@ -248,9 +288,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

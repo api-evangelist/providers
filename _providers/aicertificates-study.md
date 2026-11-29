@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 55.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aicertificates Study Agentic Access
+  name: AI Certificates Agentic Access
   operation_count: 3
   slug: aicertificates-study-agentic-access
   summary_line: 3 operations
@@ -53,6 +57,7 @@ apis:
   slug: aicertificates-study-content-api
 - baseURL: https://aicertificates.study
   baseurl_source: declared
+  conformant_ops: 2
   description: The 12-question readiness check and its cohort statistics
   name: AI Certificates Readiness API
   slug: aicertificates-study-readiness-api
@@ -147,6 +152,31 @@ common:
   title: ''
   type: Website
   url: https://aicertificates.study/
+- group: commercial
+  href: https://artifacts.apis.io/aicertificates-study/terms/aicertificates-study-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aicertificates-study-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aicertificates-study/privacy/aicertificates-study-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aicertificates-study-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aicertificates-study/eligibility/aicertificates-study-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aicertificates-study-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aicertificates-study/ai-preferences/aicertificates-study-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aicertificates-study-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aicertificates-study/data-license/aicertificates-study-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aicertificates-study-data-license.yml
 created: '2026-11-01'
 description: AI Certificates provides free and paid practice exams for Anthropic Claude certifications. Run by Matthew Hartman, the site offers original practice questions written from official exam blueprints, detailed answer explanations, and readiness checks. It includes free exam forms for all four Claude tracks and premium full-access content, aiming to help candidates prepare ethically without using recalled exam content.
 image: https://aicertificates.study/opengraph-image-1c1a04?364edca5f927e43a
@@ -168,14 +198,14 @@ modified: '2026-11-01'
 name: AI Certificates
 nav: Providers
 network: true
-overview: 'AI Certificates publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Content API and Readiness API. Tagged areas include Education, Artificial Intelligence, Certification, Practice Exams, and Anthropic.
+overview: 'AI Certificates publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Content API and Readiness API. Tagged areas include Education, Artificial Intelligence, Certification, Practice Exams, and Anthropic.
 
 
   The AI Certificates catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Certificates'' developer surface includes documentation, API reference, and 17 more developer resources.'
-random_paper: 22
+  AI Certificates'' developer surface includes documentation, API reference, and 22 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -190,24 +220,35 @@ rules:
     warn: 1
   slug: aicertificates-study-rules
 score:
-  band: thin
-  composite: 28.0
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 18.4
+      score: 17.3
+      weight: 0.15
+    base: 44.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.41
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.9
-    catalog_max: 115.0
+    catalog_gap: 43.9
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 65.2
     contract_governance: 22.0
-    contract_quality: 56.3
-    developer_ergonomics: 13.1
-    discoverability: 65.0
+    contract_quality: 64.6
+    developer_ergonomics: 26.2
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 33.3
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -222,17 +263,17 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Aicertificates Study Domain Security
+  name: AI Certificates Domain Security
   slug: aicertificates-study-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: aicertificates-study

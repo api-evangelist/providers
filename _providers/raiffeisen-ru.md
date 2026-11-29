@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 193
-  human_in_the_loop: 28
-  name: Raiffeisen Ru Agentic Access
-  operation_count: 449
+- acting_count: 186
+  human_in_the_loop: 3
+  name: Raiffeisenbank (Russia) Agentic Access
+  operation_count: 439
   slug: raiffeisen-ru-agentic-access
-  summary_line: 449 operations · 193 acting · 28 human-in-the-loop
+  summary_line: 439 operations · 186 acting · 3 human-in-the-loop
 api_count: 53
 apis:
 - baseURL: https://api.raiffeisen.ru/raif-pay
@@ -55,28 +59,28 @@ apis:
   description: 'API для просмотра информации и управления счетами: * Получение баланса счёта, к которому привязаны карты * Получение списка счетов по номеру карты'
   name: Raiffeisenbank (Russia) Accounts Operation API
   slug: raiffeisen-ru-accounts-operation-api-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Агентский договора
   name: Raiffeisenbank (Russia) Agreement API
   slug: raiffeisen-ru-agreement-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/trade-finance
+  baseurl_source: contract
   description: Соглашения
   name: Raiffeisenbank (Russia) Agreements API
   slug: raiffeisen-ru-agreements-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Сумма договора Факторинга
   name: Raiffeisenbank (Russia) Agreement Sum API
   slug: raiffeisen-ru-agreementsum-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/rcam-insurance
+  baseurl_source: contract
   description: Информация о клиенте
   name: Raiffeisenbank (Russia) API - Client API
   slug: raiffeisen-ru-api-client-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/rcam-insurance
+  baseurl_source: contract
   description: The API - Fund API from Raiffeisenbank (Russia) — 1 operation(s) for api - fund.
   name: Raiffeisenbank (Russia) API - Fund API
   slug: raiffeisen-ru-api-fund-api
@@ -85,28 +89,28 @@ apis:
   description: The applications API from Raiffeisenbank (Russia) — 2 operation(s) for applications.
   name: Raiffeisenbank (Russia) Applications API
   slug: raiffeisen-ru-applications-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/enquiries
+  baseurl_source: contract
   description: Работа с аудиторскими запросами
   name: Raiffeisenbank (Russia) Audits Controller API
   slug: raiffeisen-ru-auditscontroller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/invoices
+  baseurl_source: contract
   description: Управление выставлением счетов на оплату
   name: Raiffeisenbank (Russia) Bills API
   slug: raiffeisen-ru-bills-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/brokerage
+  baseurl_source: contract
   description: The brokerage-payment-orders API from Raiffeisenbank (Russia) — 2 operation(s) for brokerage-payment-orders.
   name: Raiffeisenbank (Russia) Brokerage Payment Orders API
   slug: raiffeisen-ru-brokerage-payment-orders-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/brokerage
+  baseurl_source: contract
   description: The brokerage-reports API from Raiffeisenbank (Russia) — 4 operation(s) for brokerage-reports.
   name: Raiffeisenbank (Russia) Brokerage Reports API
   slug: raiffeisen-ru-brokerage-reports-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/pay-control
+  baseurl_source: contract
   description: Покупатели
   name: Raiffeisenbank (Russia) Buyer API
   slug: raiffeisen-ru-buyer-api
@@ -125,68 +129,68 @@ apis:
   description: Методы позволяют получить список операций и итоговые суммы за определенный промежуток времени. Возможно использование методов для закрытия кассового периода.
   name: Raiffeisenbank (Russia) Cash Reconciliation API
   slug: raiffeisen-ru-cashreconciliation-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/pay-control
+  baseurl_source: contract
   description: Клиенты
   name: Raiffeisenbank (Russia) Client API
   slug: raiffeisen-ru-client-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/fx
+  baseurl_source: contract
   description: The Client settings API from Raiffeisenbank (Russia) — 1 operation(s) for client settings.
   name: Raiffeisenbank (Russia) Client settings API
   slug: raiffeisen-ru-client-settings-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/client-tariffs
+  baseurl_source: contract
   description: The client-tariff-plan-change-correspond-controller API from Raiffeisenbank (Russia) — 1 operation(s) for client-tariff-plan-change-correspond-controller.
   name: Raiffeisenbank (Russia) Client Tariff Plan Change Correspond Controller API
   slug: raiffeisen-ru-client-tariff-plan-change-correspond-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/client-tariffs
+  baseurl_source: contract
   description: The client-tariff-plan-change-request-controller API from Raiffeisenbank (Russia) — 8 operation(s) for client-tariff-plan-change-request-controller.
   name: Raiffeisenbank (Russia) Client Tariff Plan Change Request Controller API
   slug: raiffeisen-ru-client-tariff-plan-change-request-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/client-tariffs
+  baseurl_source: contract
   description: The client-tariff-plan-change-request-dvr-controller API from Raiffeisenbank (Russia) — 1 operation(s) for client-tariff-plan-change-request-dvr-controller.
   name: Raiffeisenbank (Russia) Client Tariff Plan Change Request Dvr Controller API
   slug: raiffeisen-ru-client-tariff-plan-change-request-dvr-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/invoices
+  baseurl_source: contract
   description: Управление закрывающими документами
   name: Raiffeisenbank (Russia) Closing Documents API
   slug: raiffeisen-ru-closingdocuments-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/adm
+  baseurl_source: contract
   description: The code-blocking API from Raiffeisenbank (Russia) — 1 operation(s) for code-blocking.
   name: Raiffeisenbank (Russia) Code Blocking API
   slug: raiffeisen-ru-code-blocking-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/adm
+  baseurl_source: contract
   description: The Codes API from Raiffeisenbank (Russia) — 2 operation(s) for codes.
   name: Raiffeisenbank (Russia) Codes API
   slug: raiffeisen-ru-codes-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/pay-control
+  baseurl_source: contract
   description: Условия
   name: Raiffeisenbank (Russia) Condition API
   slug: raiffeisen-ru-condition-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/treasury
+  baseurl_source: contract
   description: The connection API from Raiffeisenbank (Russia) — 2 operation(s) for connection.
   name: Raiffeisenbank (Russia) Connection API
   slug: raiffeisen-ru-connection-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Контракт
   name: Raiffeisenbank (Russia) Contract API
   slug: raiffeisen-ru-contract-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/foreign-trade
+  baseurl_source: contract
   description: Сведения о контракте
   name: Raiffeisenbank (Russia) Contract Details API
   slug: raiffeisen-ru-contract-details-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/foreign-trade
+  baseurl_source: contract
   description: The Contracts API from Raiffeisenbank (Russia) — 2 operation(s) for contracts.
   name: Raiffeisenbank (Russia) Contracts API
   slug: raiffeisen-ru-contracts-api
@@ -197,6 +201,7 @@ apis:
   slug: raiffeisen-ru-corpcards-api-api
 - baseURL: https://api.raiffeisen.ru/raif-pay
   baseurl_source: declared
+  conformant_ops: 1
   description: Дополнительная информация для выпуска карт
   name: Raiffeisenbank (Russia) Corpcards Info API
   slug: raiffeisen-ru-corpcards-info-api-api
@@ -205,53 +210,54 @@ apis:
   description: 'Для просмотра информации и управления картой Райффайзенбанк предоставляет API: * Просмотр списка карт * Подробная информация по карте * История действий * Список операций * Реквизиты карты * Установка'
   name: Raiffeisenbank (Russia) Corpcards Operation API
   slug: raiffeisen-ru-corpcards-operation-api-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/letters
+  baseurl_source: contract
   description: Переписка
   name: Raiffeisenbank (Russia) Correspondences API
   slug: raiffeisen-ru-correspondences-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Кредитор
   name: Raiffeisenbank (Russia) Creditor API
   slug: raiffeisen-ru-creditor-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/foreign-trade
+  baseurl_source: contract
   description: Сведения о валютных операциях
   name: Raiffeisenbank (Russia) Currency Transaction Certificate API
   slug: raiffeisen-ru-currency-transaction-certificate-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/foreign-trade
+  baseurl_source: contract
   description: Операции с валютными переводами
   name: Raiffeisenbank (Russia) Currency Transfer API
   slug: raiffeisen-ru-currency-transfer-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/custody
+  baseurl_source: contract
   description: The custody API from Raiffeisenbank (Russia) — 4 operation(s) for custody.
   name: Raiffeisenbank (Russia) Custody API
   slug: raiffeisen-ru-custody-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Рабочий день
   name: Raiffeisenbank (Russia) Day API
   slug: raiffeisen-ru-day-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Основные условия обслуживания поставщик-дебитор
   name: Raiffeisenbank (Russia) Deal Conditions API
   slug: raiffeisen-ru-dealconditions-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/fx
+  baseurl_source: contract
   description: The Deals history API from Raiffeisenbank (Russia) — 3 operation(s) for deals history.
   name: Raiffeisenbank (Russia) Deals history API
   slug: raiffeisen-ru-deals-history-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Дебитор
   name: Raiffeisenbank (Russia) Debtor API
   slug: raiffeisen-ru-debtor-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://id.business.raiffeisen.ru
+  baseurl_source: contract
+  conformant_ops: 1
   description: Аутентификация пользователя и управление токенами OAuth2.
   name: Raiffeisenbank (Russia) Аутентификация API
   slug: raiffeisen-ru-default-api
@@ -265,23 +271,23 @@ apis:
   description: The deprecated API from Raiffeisenbank (Russia) — 3 operation(s) for deprecated.
   name: Raiffeisenbank (Russia) Deprecated API
   slug: raiffeisen-ru-deprecated-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/media-content
+  baseurl_source: contract
   description: The dictionaries-v-1-controller API from Raiffeisenbank (Russia) — 1 operation(s) for dictionaries-v-1-controller.
   name: Raiffeisenbank (Russia) Dictionaries V 1 Controller API
   slug: raiffeisen-ru-dictionaries-v-1-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/doc-recognition
+  baseurl_source: contract
   description: documents recognition
   name: Raiffeisenbank (Russia) Documents API
   slug: raiffeisen-ru-documents-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/domestic-payments
+  baseurl_source: contract
   description: The domestic-payments API from Raiffeisenbank (Russia) — 15 operation(s) for domestic-payments.
   name: Raiffeisenbank (Russia) Domestic Payments API
   slug: raiffeisen-ru-domestic-payments-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/loans-financing
+  baseurl_source: contract
   description: Досрочное погашение
   name: Raiffeisenbank (Russia) Early Repayment API
   slug: raiffeisen-ru-earlyrepayment-api
@@ -290,18 +296,18 @@ apis:
   description: 'API для управления категориями трат: * Получение категорий MCC * Создание и применение категорий трат по категориям и MCC * Получение сохраненных категорий трат'
   name: Raiffeisenbank (Russia) Expenses Categories API
   slug: raiffeisen-ru-expenses-categories-api-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Счета на оплату комиссий
   name: Raiffeisenbank (Russia) Fee Invoice API
   slug: raiffeisen-ru-feeinvoice-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/foreign-trade
+  baseurl_source: contract
   description: Загрузка, проверка и скачивание вложений
   name: Raiffeisenbank (Russia) Files API
   slug: raiffeisen-ru-files-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Запрос на финансирование
   name: Raiffeisenbank (Russia) Financing Request API
   slug: raiffeisen-ru-financingrequest-api
@@ -310,33 +316,33 @@ apis:
   description: 'Для фискализации чеков через партнёра Райффайзенбанк предоставляет API из следующих запросов: * Сохранение чека * Регистрация чека * Получение статуса чека Взаимодействие осуществляется по протоколу H'
   name: Raiffeisenbank (Russia) Fiscal Controller API
   slug: raiffeisen-ru-fiscal-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/fx
+  baseurl_source: contract
   description: The Forward API from Raiffeisenbank (Russia) — 3 operation(s) for forward.
   name: Raiffeisenbank (Russia) Forward API
   slug: raiffeisen-ru-forward-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/foreign-trade
+  baseurl_source: contract
   description: Операции с распоряжениями о распределении валютной выручки
   name: Raiffeisenbank (Russia) Funds Distribution Order API
   slug: raiffeisen-ru-funds-distribution-order-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/client-tariffs
+  baseurl_source: contract
   description: The future-client-tariff-plan-controller API from Raiffeisenbank (Russia) — 1 operation(s) for future-client-tariff-plan-controller.
   name: Raiffeisenbank (Russia) Future Client Tariff Plan Controller API
   slug: raiffeisen-ru-future-client-tariff-plan-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/trade-finance
+  baseurl_source: contract
   description: Выпущенные гарантии в кабинете бенефициара
   name: Raiffeisenbank (Russia) Guarantee Beneficiary API
   slug: raiffeisen-ru-guarantee-beneficiary-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/trade-finance
+  baseurl_source: contract
   description: Отказы от прав
   name: Raiffeisenbank (Russia) Guarantee Renunciation API
   slug: raiffeisen-ru-guarantee-renunciation-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/trade-finance
+  baseurl_source: contract
   description: Печатные формы для отказов от прав
   name: Raiffeisenbank (Russia) Guarantee Renunciation Forms API
   slug: raiffeisen-ru-guarantee-renunciation-forms-api
@@ -345,33 +351,33 @@ apis:
   description: Схема сценария работы с выставлением счета со стороны Получателя. Применяется в тех случаях, когда нужно выставить счета с использование СБП B2B или Платежного поручения <a href='images/b2b-invoice.sv
   name: Raiffeisenbank (Russia) Invoice API
   slug: raiffeisen-ru-invoice-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/trade-finance
+  baseurl_source: contract
   description: Выпущенные гарантии
   name: Raiffeisenbank (Russia) Issued guarantees API
   slug: raiffeisen-ru-issued-guarantees-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Лимит
   name: Raiffeisenbank (Russia) Limit API
   slug: raiffeisen-ru-limit-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/loans-financing
+  baseurl_source: contract
   description: Транш
   name: Raiffeisenbank (Russia) Loan API
   slug: raiffeisen-ru-loan-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/letters
+  baseurl_source: contract
   description: Письма
   name: Raiffeisenbank (Russia) Mails API
   slug: raiffeisen-ru-mails-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/loro
+  baseurl_source: contract
   description: Конвертация MX и MT сообщений
   name: Raiffeisenbank (Russia) Конвертация MX и MT сообщений API
   slug: raiffeisen-ru-mx-mt-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/pay-control
+  baseurl_source: contract
   description: Уведомление
   name: Raiffeisenbank (Russia) Notice API
   slug: raiffeisen-ru-notice-api
@@ -385,18 +391,18 @@ apis:
   description: The notification-settings-external API from Raiffeisenbank (Russia) — 2 operation(s) for notification-settings-external.
   name: Raiffeisenbank (Russia) Notification Settings External API
   slug: raiffeisen-ru-notification-settings-external-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Контекст факторингового предложения и доступности
   name: Raiffeisenbank (Russia) Offer API
   slug: raiffeisen-ru-offer-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/fx
+  baseurl_source: contract
   description: The Option API from Raiffeisenbank (Russia) — 1 operation(s) for option.
   name: Raiffeisenbank (Russia) Option API
   slug: raiffeisen-ru-option-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Поручение
   name: Raiffeisenbank (Russia) Order API
   slug: raiffeisen-ru-order-api
@@ -405,18 +411,18 @@ apis:
   description: 'Методы для работы с заказами: создание, получение списка, получение информации о заказе.'
   name: Raiffeisenbank (Russia) Orders API
   slug: raiffeisen-ru-orders-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Пакет поручений
   name: Raiffeisenbank (Russia) Packet API
   slug: raiffeisen-ru-packet-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/loro
+  baseurl_source: contract
   description: Валидация PACS.009.01 и PACS.008.01 сообщений mx формата
   name: Raiffeisenbank (Russia) Валидация pacs сообщений API
   slug: raiffeisen-ru-pacs-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Парсер файлов реестров
   name: Raiffeisenbank (Russia) Parser API
   slug: raiffeisen-ru-parser-api
@@ -425,8 +431,8 @@ apis:
   description: 'Для реализации взаимодействия с партнёром Райффайзенбанк предоставляет API для: * открытия платежной формы с использованием HTTP запросов; * получения информации о статусе заказа.'
   name: Raiffeisenbank (Russia) Pay Controller API
   slug: raiffeisen-ru-pay-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/adm
+  baseurl_source: contract
   description: The payer-email-change API from Raiffeisenbank (Russia) — 1 operation(s) for payer-email-change.
   name: Raiffeisenbank (Russia) Payer Email Change API
   slug: raiffeisen-ru-payer-email-change-api
@@ -445,18 +451,18 @@ apis:
   description: 'Для реализации взаимодействия с партнёром Райффайзенбанк предоставляет API из следующих запросов: * получение списка банков, принимающих выплаты по СБП, * запрос на проведение выплаты, * запрос на соз'
   name: Raiffeisenbank (Russia) Payout Controller API
   slug: raiffeisen-ru-payout-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payroll
+  baseurl_source: contract
   description: The payroll-statements-methods API from Raiffeisenbank (Russia) — 3 operation(s) for payroll-statements-methods.
   name: Raiffeisenbank (Russia) Payroll Statements Methods API
   slug: raiffeisen-ru-payroll-statements-methods-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/payables-financing
+  baseurl_source: contract
   description: Заявление на досрочное погашение основного долга
   name: Raiffeisenbank (Russia) Proposition API
   slug: raiffeisen-ru-proposition-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://pay.raif.ru/api
+  baseurl_source: contract
   description: 'Для реализации взаимодействия с партнёром Райффайзенбанк предоставляет API из следующих запросов: * отмена QR-кода, * получение данных по зарегистрированному QR-коду, * получение данных по платежу, * '
   name: Raiffeisenbank (Russia) QR API
   slug: raiffeisen-ru-qr-api
@@ -465,43 +471,43 @@ apis:
   description: The qr-sender API from Raiffeisenbank (Russia) — 5 operation(s) for qr-sender.
   name: Raiffeisenbank (Russia) Qr Sender API
   slug: raiffeisen-ru-qr-sender-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://pay.raif.ru/api
+  baseurl_source: contract
   description: 'Для реализации взаимодействия с кассовой ссылкой СБП (QRVariable) Райффайзенбанк предоставляет API из следующих запросов: * создание заказа * проведение возврата * получение статуса возврата * получен'
   name: Raiffeisenbank (Russia) QR Variable API
   slug: raiffeisen-ru-qrvariable-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/exchange-rate
+  baseurl_source: contract
   description: API курса валют ЦБ
   name: Raiffeisenbank (Russia) Rates API
   slug: raiffeisen-ru-rates-api-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Реестр поставок
   name: Raiffeisenbank (Russia) Registry API
   slug: raiffeisen-ru-registry-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Отчет
   name: Raiffeisenbank (Russia) Report API
   slug: raiffeisen-ru-report-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/bank-statements
+  baseurl_source: contract
   description: The Report V1 API from Raiffeisenbank (Russia) — 12 operation(s) for report v1.
   name: Raiffeisenbank (Russia) Report V1 API
   slug: raiffeisen-ru-report-v1-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/bank-statements
+  baseurl_source: contract
   description: The Report V1 Sync API from Raiffeisenbank (Russia) — 3 operation(s) for report v1 sync.
   name: Raiffeisenbank (Russia) Report V1 Sync API
   slug: raiffeisen-ru-report-v1-sync-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/bank-statements
+  baseurl_source: contract
   description: The Report V2 API from Raiffeisenbank (Russia) — 1 operation(s) for report v2.
   name: Raiffeisenbank (Russia) Report V2 API
   slug: raiffeisen-ru-report-v2-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/treasury
+  baseurl_source: contract
   description: The reports API from Raiffeisenbank (Russia) — 3 operation(s) for reports.
   name: Raiffeisenbank (Russia) Reports API
   slug: raiffeisen-ru-reports-api
@@ -530,18 +536,18 @@ apis:
   description: Этот раздел позволяет вам удобно управлять распределением денег при получении денежных средств через СБП B2B. Вы можете создать заказ и указать, на какие счета и в каком объёме нужно зачислить получен
   name: Raiffeisenbank (Russia) Splits API
   slug: raiffeisen-ru-splits-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/fx
+  baseurl_source: contract
   description: The Spot API from Raiffeisenbank (Russia) — 3 operation(s) for spot.
   name: Raiffeisenbank (Russia) Spot API
   slug: raiffeisen-ru-spot-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Сублимит - лимит на дебитора в рамках конкретного договора Факторинга
   name: Raiffeisenbank (Russia) Sublimit API
   slug: raiffeisen-ru-sublimit-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://pay.raif.ru/api
+  baseurl_source: contract
   description: Для включения подписок необходима дополнительная настройка. Для этого заполните заявку в [Онлайн-банке](https://www.rbo.raiffeisen.ru/sign-form/subscription). Посмотреть клиентский путь можно с помощь
   name: Raiffeisenbank (Russia) Subscription API
   slug: raiffeisen-ru-subscription-api
@@ -550,28 +556,28 @@ apis:
   description: В данном разделе описаны методы, с помощью которых можно провести списание по оформленной подписке, а также получить статус платежа. **API для данного сценария может быть расширяемым**.
   name: Raiffeisenbank (Russia) Subscriptions API
   slug: raiffeisen-ru-subscriptions-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Поставщик
   name: Raiffeisenbank (Russia) Supplier API
   slug: raiffeisen-ru-supplier-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Поставка
   name: Raiffeisenbank (Russia) Supply API
   slug: raiffeisen-ru-supply-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/client-tariffs
+  baseurl_source: contract
   description: The tariff-plan-controller API from Raiffeisenbank (Russia) — 1 operation(s) for tariff-plan-controller.
   name: Raiffeisenbank (Russia) Tariff Plan Controller API
   slug: raiffeisen-ru-tariff-plan-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/client-tariffs
+  baseurl_source: contract
   description: Операции с документами тарифных планов
   name: Raiffeisenbank (Russia) Tariff plan documents API
   slug: raiffeisen-ru-tariff-plan-documents-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/factoring
+  baseurl_source: contract
   description: Тарифный план
   name: Raiffeisenbank (Russia) Tariff Plan API
   slug: raiffeisen-ru-tariffplan-api
@@ -580,8 +586,8 @@ apis:
   description: Для получения тестовых данных для интеграции напишите на ecom@raiffeisen.ru. В ответном письме мы отправим вам токен для авторизации в тестовой среде и два счёта для тестирования сервиса. Ниже предста
   name: Raiffeisenbank (Russia) Testing API
   slug: raiffeisen-ru-testing-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/letters
+  baseurl_source: contract
   description: Темы переписок
   name: Raiffeisenbank (Russia) Topics API
   slug: raiffeisen-ru-topics-api
@@ -590,18 +596,18 @@ apis:
   description: '**Методы в разработке** Методы позволяют создавать и проводить B2B-платежи двумя способами: - по QR-коду или платежной ссылке, - по банковским реквизитам получателя. Способ зависит от значения поля `t'
   name: Raiffeisenbank (Russia) Transfers V2 API
   slug: raiffeisen-ru-transfers-v2-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/consents
+  baseurl_source: contract
   description: The ukep-controller API from Raiffeisenbank (Russia) — 3 operation(s) for ukep-controller.
   name: Raiffeisenbank (Russia) Ukep Controller API
   slug: raiffeisen-ru-ukep-controller-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/permissions
+  baseurl_source: contract
   description: The Пермиссии V1 API from Raiffeisenbank (Russia) — 2 operation(s) for пермиссии v1.
   name: Raiffeisenbank (Russia) Пермиссии V1 API
   slug: raiffeisen-ru-v1-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/permissions
+  baseurl_source: contract
   description: The Пермиссии V2 API from Raiffeisenbank (Russia) — 3 operation(s) for пермиссии v2.
   name: Raiffeisenbank (Russia) Пермиссии V2 API
   slug: raiffeisen-ru-v2-api
@@ -610,8 +616,8 @@ apis:
   description: Для работы с карточными платежами с вашей формой, потребуется PCI DSS сертификация вашей организации. PCI DSS — стандарт информационной безопасности, принятый в индустрии платежных карт Visa и MasterC
   name: Raiffeisenbank (Russia) White Label API
   slug: raiffeisen-ru-white-label-api
-- baseURL: https://api.raiffeisen.ru/raif-pay
-  baseurl_source: declared
+- baseURL: https://api.raiffeisen.ru/loans-financing
+  baseurl_source: contract
   description: Информация о клиенте
   name: Raiffeisenbank (Russia) Client Info API
   slug: raiffeisen-ru-client-info-api
@@ -845,6 +851,11 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/Raiffeisen-DGTL/rest-api-guide/blob/b2afc8e0247d5ff43a3cb61b2c343752fd2f6ee6/spectral/base-ruleset.yaml
+- group: other
+  href: https://artifacts.apis.io/raiffeisen-ru/privacy/raiffeisen-ru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raiffeisen-ru-privacy-policy.yml
 created: '2026-10-09'
 description: Raiffeisenbank (AO Raiffeisenbank, Райффайзен Банк) is a Russian bank providing a full range of banking services to retail and corporate clients (mortgages, loans, deposits, business banking). Through its Raiffeisen API developer portal (developer.raiffeisen.ru) it publishes a catalog of public corporate banking APIs for payments, account statements, payroll, liquidity and FX, connectable directly from 1C or ERP systems, with OAuth 2.0 authentication, a sandbox and documentation; it also runs the separate Raif Pay API for merchant payments, and its Raiffeisen-DGTL GitHub organization publishes a REST API design guide with Spectral rules.
 image: https://www.raiffeisen.ru/static/common/initial/opengraf.png
@@ -1223,21 +1234,21 @@ modified: '2026-10-09'
 name: Raiffeisenbank (Russia)
 nav: Providers
 network: true
-overview: 'Raiffeisenbank (Russia) publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Operation API, Agreement API, Agreements API, and 110 more. Tagged areas include Company, Banking, Financial Services, Corporate Banking, and Payments.
+overview: 'Raiffeisenbank (Russia) publishes 53 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Accounts Operation API, Agreement API, Agreements API, and 110 more. Tagged areas include Company, Banking, Financial Services, Corporate Banking, and Payments.
 
 
   The Raiffeisenbank (Russia) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Raiffeisenbank (Russia)''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, support, product news, and 41 more developer resources.'
+  Raiffeisenbank (Russia)''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, support, product news, and 42 more developer resources.'
 plans:
-- name: Raiffeisen Ru Plans Pricing
+- name: Raiffeisenbank (Russia) Plans Pricing
   plan_count: 0
   slug: raiffeisen-ru-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Raiffeisen Ru Rate Limits
+  name: Raiffeisenbank (Russia) Rate Limits
   slug: raiffeisen-ru-rate-limits
 rules:
 - authorship: provider
@@ -1265,28 +1276,45 @@ rules:
     warn: 6
   slug: raiffeisen-ru-rules
 scopes:
-- name: Raiffeisen Ru Scopes
+- name: Raiffeisenbank (Russia) Scopes
   scope_count: 4
   slug: raiffeisen-ru-scopes
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 54.8
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 58.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.14
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 79.3
     catalog_earned_first_party: 18.0
     catalog_gap: 35.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 76.5
-    contract_quality: 71.3
-    developer_ergonomics: 42.3
-    discoverability: 80.8
-    operational_transparency: 26.3
+    contract_quality: 72.1
+    developer_ergonomics: 63.7
+    discoverability: 91.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1295,7 +1323,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 63.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1311,21 +1345,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0
 screenshot: https://apis.io/screenshots/raiffeisen-ru/raiffeisen-ru-2026-10-11T113117.png
 security:
 - kind: authentication
-  name: Raiffeisen Ru Authentication
+  name: Raiffeisenbank (Russia) Authentication
   slug: raiffeisen-ru-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Raiffeisen Ru Domain Security
+  name: Raiffeisenbank (Russia) Domain Security
   slug: raiffeisen-ru-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

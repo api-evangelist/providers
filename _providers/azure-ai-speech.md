@@ -1,85 +1,183 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: false
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 56
+  human_in_the_loop: 0
+  name: Azure AI Speech Agentic Access
+  operation_count: 122
+  slug: azure-ai-speech-agentic-access
+  summary_line: 122 operations · 56 acting
 api_count: 6
 apis:
-- description: Speech service API providing speech-to-text, text-to-speech, translation, and custom voice models.
-  name: Azure AI Speech API
-  slug: azure-ai-speech-api
-- description: The Azure AI Speech API API from Azure AI Speech — 1 operation(s) for azure ai speech api.
-  name: Azure AI Speech Azure AI Speech API
-  slug: azure-ai-speech-azure-ai-speech-api-api
-- description: The Swagger API from Azure AI Speech — 1 operation(s) for swagger.
-  name: Azure AI Speech Swagger API
-  slug: azure-ai-speech-swagger-api
-- description: The Todoitems API from Azure AI Speech — 4 operation(s) for todoitems.
-  name: Azure AI Speech Todoitems API
-  slug: azure-ai-speech-todoitems-api
-- description: The Weatherforecast API from Azure AI Speech — 1 operation(s) for weatherforecast.
-  name: Azure AI Speech Weatherforecast API
-  slug: azure-ai-speech-weatherforecast-api
-- description: The To Dos API from Azure AI Speech — 2 operation(s) for to dos.
-  name: Azure AI Speech To Dos API
-  slug: azure-ai-speech-to-dos-api
-artifact_total: 17
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Basemodels API from Azure AI Speech — 1 operation(s) for basemodels.
+  name: Azure AI Speech Basemodels API
+  slug: azure-ai-speech-basemodels-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The BatchSynthesis API from Azure AI Speech — 2 operation(s) for batchsynthesis.
+  name: Azure AI Speech Batch Synthesis API
+  slug: azure-ai-speech-batchsynthesis-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Consents API from Azure AI Speech — 2 operation(s) for consents.
+  name: Azure AI Speech Consents API
+  slug: azure-ai-speech-consents-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech datasets for model adaptation: API from Azure AI Speech — 7 operation(s) for custom speech datasets for model adaptation:.'
+  name: 'Azure AI Speech Custom Speech datasets for model adaptation: API'
+  slug: azure-ai-speech-custom-speech-datasets-for-model-adaptation-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech endpoints: API from Azure AI Speech — 3 operation(s) for custom speech endpoints:.'
+  name: 'Azure AI Speech Custom Speech endpoints: API'
+  slug: azure-ai-speech-custom-speech-endpoints-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech model evaluations: API from Azure AI Speech — 5 operation(s) for custom speech model evaluations:.'
+  name: 'Azure AI Speech Custom Speech model evaluations: API'
+  slug: azure-ai-speech-custom-speech-model-evaluations-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech models: API from Azure AI Speech — 11 operation(s) for custom speech models:.'
+  name: 'Azure AI Speech Custom Speech models: API'
+  slug: azure-ai-speech-custom-speech-models-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech operations: API from Azure AI Speech — 1 operation(s) for custom speech operations:.'
+  name: 'Azure AI Speech Custom Speech operations: API'
+  slug: azure-ai-speech-custom-speech-operations-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech projects: API from Azure AI Speech — 8 operation(s) for custom speech projects:.'
+  name: 'Azure AI Speech Custom Speech projects: API'
+  slug: azure-ai-speech-custom-speech-projects-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech transcriptions: API from Azure AI Speech — 6 operation(s) for custom speech transcriptions:.'
+  name: 'Azure AI Speech Custom Speech transcriptions: API'
+  slug: azure-ai-speech-custom-speech-transcriptions-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: 'The Custom Speech web hooks: API from Azure AI Speech — 4 operation(s) for custom speech web hooks:.'
+  name: 'Azure AI Speech Custom Speech web hooks: API'
+  slug: azure-ai-speech-custom-speech-web-hooks-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Endpoints API from Azure AI Speech — 4 operation(s) for endpoints.
+  name: Azure AI Speech Endpoints API
+  slug: azure-ai-speech-endpoints-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Modelrecipes API from Azure AI Speech — 1 operation(s) for modelrecipes.
+  name: Azure AI Speech Modelrecipes API
+  slug: azure-ai-speech-modelrecipes-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Models API from Azure AI Speech — 2 operation(s) for models.
+  name: Azure AI Speech Models API
+  slug: azure-ai-speech-models-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Personalvoices API from Azure AI Speech — 2 operation(s) for personalvoices.
+  name: Azure AI Speech Personalvoices API
+  slug: azure-ai-speech-personalvoices-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Projects API from Azure AI Speech — 2 operation(s) for projects.
+  name: Azure AI Speech Projects API
+  slug: azure-ai-speech-projects-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Trainingsets API from Azure AI Speech — 3 operation(s) for trainingsets.
+  name: Azure AI Speech Trainingsets API
+  slug: azure-ai-speech-trainingsets-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Transcribe API from Azure AI Speech — 1 operation(s) for transcribe.
+  name: Azure AI Speech Transcribe API
+  slug: azure-ai-speech-transcribe-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The VideoTranslation API from Azure AI Speech — 7 operation(s) for videotranslation.
+  name: Azure AI Speech Video Translation API
+  slug: azure-ai-speech-videotranslation-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Operations API from Azure AI Speech — 1 operation(s) for operations.
+  name: Azure AI Speech Operations API
+  slug: azure-ai-speech-operations-api
+artifact_total: 36
 common:
-- group: auth
-  href: https://artifacts.apis.io/azure-ai-speech/well-known/azure-ai-speech-www-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/azure-ai-speech-www-security.txt
 - group: agent
-  href: https://artifacts.apis.io/azure-ai-speech/well-known/azure-ai-speech-well-known.yml
+  href: https://artifacts.apis.io/azure-ai-speech/agentic-access/azure-ai-speech-agentic-access.yml
   title: ''
-  type: WellKnown
-  url: well-known/azure-ai-speech-well-known.yml
+  type: AgenticAccess
+  url: agentic-access/azure-ai-speech-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/azure-ai-speech/rate-limits/azure-ai-speech-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/azure-ai-speech-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/azure-ai-speech/plans/azure-ai-speech-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/azure-ai-speech-plans-pricing.yml
 - group: design
   href: https://artifacts.apis.io/azure-ai-speech/rules/azure-ai-speech-rules.yml
   title: ''
   type: Spectral
   url: rules/azure-ai-speech-rules.yml
-- group: design
-  href: https://artifacts.apis.io/azure-ai-speech/json-ld/azure-ai-speech-context.jsonld
-  title: ''
-  type: JSONLD
-  url: json-ld/azure-ai-speech-context.jsonld
 - group: design
   href: https://artifacts.apis.io/azure-ai-speech/vocabulary/azure-ai-speech-vocabulary.yml
   title: ''
@@ -90,6 +188,74 @@ common:
   title: ''
   type: DataModel
   url: data-model/azure-ai-speech-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/azure-ai-speech/cli/azure-ai-speech-cli.yml
+  title: ''
+  type: CLI
+  url: cli/azure-ai-speech-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/azure-ai-speech/changelog/azure-ai-speech-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/azure-ai-speech-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/azure-ai-speech/conventions/azure-ai-speech-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/azure-ai-speech-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/azure-ai-speech/conventions/azure-ai-speech-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/azure-ai-speech-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://azure.status.microsoft/en-us/status
+- group: design
+  href: https://artifacts.apis.io/azure-ai-speech/lifecycle/azure-ai-speech-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/azure-ai-speech-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/azure-ai-speech/errors/azure-ai-speech-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/azure-ai-speech-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-ai-speech/llms/azure-ai-speech-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/azure-ai-speech-llms.txt
+- group: build
+  href: https://artifacts.apis.io/azure-ai-speech/mcp/azure-ai-speech-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/azure-ai-speech-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-ai-speech/mcp/azure-ai-speech-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/azure-ai-speech-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/azure-ai-speech/scopes/azure-ai-speech-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/azure-ai-speech-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/azure-ai-speech/well-known/azure-ai-speech-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/azure-ai-speech-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/azure-ai-speech/well-known/azure-ai-speech-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/azure-ai-speech-well-known.yml
 - group: auth
   title: ''
   type: Security
@@ -104,11 +270,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/azure-ai-speech-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/azure-ai-speech/llms/azure-ai-speech-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/azure-ai-speech-llms.txt
 - group: other
   href: https://artifacts.apis.io/azure-ai-speech/hosts/azure-ai-speech-hosts.yml
   title: ''
@@ -140,19 +301,19 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://azure.microsoft.com/en-us/pricing/
+  url: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/
 - group: build
   title: ''
   type: GitHubOrganization
-  url: https://github.com/community
+  url: https://github.com/Azure-Samples/cognitive-services-speech-sdk
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://developer.microsoft.com/
+  url: https://speech.microsoft.com/
 - group: operate
   title: ''
   type: ChangeLog
-  url: https://developer.microsoft.com/en-us/changelog
+  url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes
 - group: company
   title: ''
   type: Blog
@@ -178,19 +339,15 @@ common:
 - group: docs
   title: ''
   type: APIReference
-  url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/
+  url: https://learn.microsoft.com/en-us/rest/api/speechtotext/operation-groups
 - group: start
   title: ''
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text
-coverage:
-  checked: '2026-10-13'
-  detail: The API documentation returns HTML pages and no machine‑readable OpenAPI spec.
-  evidence:
-  - status: 200
-    url: https://speech.microsoft.com/azure-ai-speech/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
+- group: start
+  title: ''
+  type: Login
+  url: https://ai.azure.com/
 created: '2026-10-13'
 description: Azure AI Speech is a Microsoft cloud service that provides speech recognition, text‑to‑speech, speech translation, and custom voice models. It enables developers to integrate real‑time speech capabilities into applications, supporting dozens of languages and offering SDKs, REST APIs, and container deployments for scalable, secure, and compliant solutions.
 image: https://azure.microsoft.com/svgs/logo.svg
@@ -219,82 +376,117 @@ jsonld:
   property_count: 5
   slug: azure-ai-speech-context
 layout: provider
-modified: '2026-10-13'
+mcp_servers:
+- description: 'Microsoft''s Azure MCP Server includes Azure AI Services Speech operations (speech-to-text recognize, text-to-speech synthesize) as part of a multi-service local server. It is not a Speech-specific or '
+  name: Azure MCP Server (Azure AI Speech tools)
+  slug: azure-mcp-server-azure-ai-speech-tools
+modified: '2026-11-12'
 name: Azure AI Speech
 nav: Providers
 network: true
-overview: 'Azure AI Speech is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Azure AI Speech API, Swagger API, and 4 more. Tagged areas include Cloud, Artificial Intelligence, Speech, Microsoft, and Services.
+overview: 'Azure AI Speech publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Basemodels API, Batch Synthesis API, Consents API, and 17 more. Tagged areas include Cloud, Artificial Intelligence, Speech, Microsoft, and Services.
 
 
   The Azure AI Speech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure AI Speech''s developer surface includes authentication, support, pricing, changelog, engineering blog, documentation, API reference, and 20 more developer resources.'
-random_paper: 11
+  Azure AI Speech''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, documentation, and 34 more developer resources.'
+plans:
+- name: Azure AI Speech Plans Pricing
+  plan_count: 3
+  slug: azure-ai-speech-plans-pricing
+random_paper: 19
+rate_limits:
+- limit_count: 8
+  name: Azure AI Speech Rate Limits
+  slug: azure-ai-speech-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 51
+  effective_rule_count: 75
   extends:
   - spectral:oas
   name: Azure AI Speech API Rules
-  rule_count: 10
+  rule_count: 34
   severity_counts:
-    error: 8
+    error: 23
     hint: 0
-    info: 1
-    warn: 1
+    info: 4
+    warn: 7
   slug: azure-ai-speech-rules
+scopes:
+- name: Azure AI Speech Scopes
+  scope_count: 1
+  slug: azure-ai-speech-scopes
+  summary_line: 1 scope · implicit/authorizationCode
 score:
-  band: thin
-  composite: 32.9
+  band: strong
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.78
+      facet: regulatory
+      mean: 15.1
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.22
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    artifact_dirs: 31
+    catalog_earned: 77.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 56.0
-    discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 38.0
+    contract_quality: 36.6
+    developer_ergonomics: 71.4
+    discoverability: 80.0
+    operational_transparency: 78.6
+  previous_composite: 59.2
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
-      derived: 6
-      marker_coverage: 100.0
-      total: 6
-    mcp: derived
+      derived: 12
+      marker_coverage: 37.5
+      total: 32
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/azure-ai-speech/azure-ai-speech-2026-11-03T121502.png
 security:
 - kind: authentication
-  name: Azure Ai Speech Authentication
+  name: Azure AI Speech Authentication
   slug: azure-ai-speech-authentication
-  summary_line: 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
-  name: Azure Ai Speech Domain Security
+  name: Azure AI Speech Domain Security
   slug: azure-ai-speech-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Azure Ai Speech Vulnerability Disclosure
+  name: Azure AI Speech Vulnerability Disclosure
   slug: azure-ai-speech-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: azure-ai-speech

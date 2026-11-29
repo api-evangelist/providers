@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://data-openjustice.doj.ca.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 11
   description: Datasets, publications, stats pages, data stories and site pages (node entities).
   name: California Attorney General Content API
   slug: california-attorney-general-content-api
 - baseURL: https://data-openjustice.doj.ca.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 1
   description: The JSON:API index.
   name: California Attorney General Discovery API
   slug: california-attorney-general-discovery-api
@@ -63,21 +69,25 @@ apis:
   slug: california-attorney-general-feedback-api
 - baseURL: https://data-openjustice.doj.ca.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Downloadable distributions.
   name: California Attorney General Files API
   slug: california-attorney-general-files-api
 - baseURL: https://data-openjustice.doj.ca.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 18
   description: Composable page fragments (charts, tabs, report years, blocks).
   name: California Attorney General Paragraphs API
   slug: california-attorney-general-paragraphs-api
 - baseURL: https://data-openjustice.doj.ca.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 14
   description: Drupal config entities readable anonymously.
   name: California Attorney General Site Configuration API
   slug: california-attorney-general-site-configuration-api
 - baseURL: https://data-openjustice.doj.ca.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 0
   description: Vocabularies used to classify content.
   name: California Attorney General Taxonomies API
   slug: california-attorney-general-taxonomies-api
@@ -161,6 +171,26 @@ common:
   title: ''
   type: Datasets
   url: datasets/california-attorney-general-datasets.yml
+- group: commercial
+  href: https://artifacts.apis.io/california-attorney-general/terms/california-attorney-general-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/california-attorney-general-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/california-attorney-general/privacy/california-attorney-general-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/california-attorney-general-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/california-attorney-general/eligibility/california-attorney-general-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/california-attorney-general-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/california-attorney-general/data-license/california-attorney-general-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/california-attorney-general-data-license.yml
 created: '2026-09-17'
 description: The California Attorney General is the chief law officer of the State of California and heads the California Department of Justice (DOJ). The office runs OpenJustice, the DOJ Criminal Justice Statistics Center's open-data initiative, whose Open Data Portal publishes 26 criminal-justice datasets (Arrests, Crimes and Clearances, Homicide, Hate Crime, Use of Force, RIPA stop data, deaths in custody and more) as CSV/XLSX/ZIP files with context PDFs. The DOJ publishes no developer portal, API documentation or OpenAPI, but the OpenJustice single-page app reads its content from a live, anonymous, standards-conformant JSON:API 1.0 surface at https://data-openjustice.doj.ca.gov/jsonapi (Drupal 9) carrying every dataset, its distributions, the CJSC publications and the data stories — verified here. The California Data Broker Registry that first brought this office into the catalog is now maintained by the California Privacy Protection Agency, per the AG's own page, and is attributed there.
 examples:
@@ -191,18 +221,18 @@ modified: '2026-09-17'
 name: California Attorney General
 nav: Providers
 network: true
-overview: 'California Attorney General publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content API, Discovery API, Feedback API, and 4 more. Tagged areas include State Government, California, Criminal Justice, Open Data, and Law Enforcement.
+overview: 'California Attorney General publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Content API, Discovery API, Feedback API, and 4 more. Tagged areas include State Government, California, Criminal Justice, Open Data, and Law Enforcement.
 
 
   The California Attorney General catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  California Attorney General''s developer surface includes documentation, support, engineering blog, and 14 more developer resources.'
+  California Attorney General''s developer surface includes documentation, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: California Attorney General Plans Pricing
   plan_count: 0
   slug: california-attorney-general-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: California Attorney General Rate Limits
@@ -222,23 +252,40 @@ rules:
   slug: california-attorney-general-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.36
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 33.7
+    contract_quality: 38.9
     developer_ergonomics: 20.8
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 29.5
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -254,9 +301,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

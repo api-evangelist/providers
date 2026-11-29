@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Tiaa Agentic Access
+  name: TIAA Agentic Access
   operation_count: 12
   slug: tiaa-agentic-access
   summary_line: 12 operations · 2 acting
@@ -62,8 +66,8 @@ apis:
   description: Customer account information and balances
   name: TIAA Accounts API
   slug: tiaa-accounts-api
-- baseURL: https://api.tiaa.org/fdx/v6
-  baseurl_source: declared
+- baseURL: https://api.tiaa.org/sia/v1
+  baseurl_source: contract
   description: Contribution and allocation management
   name: TIAA Contributions API
   slug: tiaa-contributions-api
@@ -77,18 +81,18 @@ apis:
   description: Investment positions and holdings
   name: TIAA Investments API
   slug: tiaa-investments-api
-- baseURL: https://api.tiaa.org/fdx/v6
-  baseurl_source: declared
+- baseURL: https://api.tiaa.org/sia/v1
+  baseurl_source: contract
   description: Participant account management
   name: TIAA Participants API
   slug: tiaa-participants-api
-- baseURL: https://api.tiaa.org/fdx/v6
-  baseurl_source: declared
+- baseURL: https://api.tiaa.org/sia/v1
+  baseurl_source: contract
   description: Plan configuration and eligibility
   name: TIAA Plans API
   slug: tiaa-plans-api
-- baseURL: https://api.tiaa.org/fdx/v6
-  baseurl_source: declared
+- baseURL: https://api.tiaa.org/sia/v1
+  baseurl_source: contract
   description: Income projections and illustrations
   name: TIAA Projections API
   slug: tiaa-projections-api
@@ -138,6 +142,11 @@ collections:
   name: TIAA Financial Data Exchange Accounts Transactions API
   slug: open-tiaa-transactions-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tiaa/capabilities/tiaa-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tiaa-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -228,21 +237,21 @@ created: '2024'
 description: TIAA (Teachers Insurance and Annuity Association of America) is a leading provider of financial services in the academic, research, medical, cultural, and government fields. Originally founded to provide retirement security for educators, TIAA now offers retirement services, insurance, brokerage, and investment management products to individuals and institutions. TIAA operates a developer portal at developer.tiaa.org exposing APIs for financial data aggregation (FDX standard), secure income account management, and gateway integrations enabling plan portability and fintech connectivity.
 examples:
 - key_count: 2
-  name: Tiaa Fdx List Accounts Example
+  name: TIAA Fdx List Accounts Example
   slug: tiaa-fdx-list-accounts-example
 - key_count: 2
-  name: Tiaa Fdx List Transactions Example
+  name: TIAA Fdx List Transactions Example
   slug: tiaa-fdx-list-transactions-example
 - key_count: 2
-  name: Tiaa Sia Enroll Participant Example
+  name: TIAA Sia Enroll Participant Example
   slug: tiaa-sia-enroll-participant-example
 - key_count: 2
-  name: Tiaa Sia Get Income Projection Example
+  name: TIAA Sia Get Income Projection Example
   slug: tiaa-sia-get-income-projection-example
 finops:
 - has_sources: true
   method: generated
-  name: Tiaa Finops
+  name: TIAA Finops
   primary_unit: ''
   service_category: Financial Services
   slug: tiaa-finops
@@ -256,7 +265,7 @@ json_schemas:
   property_count: 9
   slug: tiaa-participant
 json_structures:
-- name: Tiaa Account Structure
+- name: TIAA Account Structure
   property_count: 0
   slug: tiaa-account-structure
 jsonld:
@@ -269,21 +278,21 @@ modified: '2026-05-19'
 name: TIAA
 nav: Providers
 network: true
-overview: 'TIAA publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Contributions API, Customer API, and 8 more. Tagged areas include Finance, Financial Data, Fintech, Insurance, and Investment Management.
+overview: 'TIAA publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Contributions API, Customer API, and 8 more. Tagged areas include Finance, Financial Data, Fintech, Insurance, and Investment Management.
 
 
   The TIAA catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TIAA''s developer surface includes authentication, developer portal, documentation, engineering blog, and 15 more developer resources.'
+  TIAA''s developer surface includes authentication, developer portal, documentation, engineering blog, and 16 more developer resources.'
 plans:
-- name: Tiaa Plans Pricing
+- name: TIAA Plans Pricing
   plan_count: 1
   slug: tiaa-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Tiaa Rate Limits
+  name: TIAA Rate Limits
   slug: tiaa-rate-limits
 rules:
 - authorship: generated
@@ -310,15 +319,32 @@ rules:
     warn: 6
   slug: tiaa-rules
 scopes:
-- name: Tiaa Scopes
+- name: TIAA Scopes
   scope_count: 8
   slug: tiaa-scopes
   summary_line: 8 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 31.7
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.73
+      facet: regulatory
+      mean: 16.6
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.46
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -326,13 +352,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 53.3
+    contract_quality: 58.0
     developer_ergonomics: 22.6
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 31.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.5
   provenance:
     agentic_access: derived
     contracts:
@@ -345,9 +377,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -355,11 +387,11 @@ score:
 screenshot: https://apis.io/screenshots/tiaa/tiaa-2026-06-20T195329.png
 security:
 - kind: authentication
-  name: Tiaa Authentication
+  name: TIAA Authentication
   slug: tiaa-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Tiaa Domain Security
+  name: TIAA Domain Security
   slug: tiaa-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: tiaa

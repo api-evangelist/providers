@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -72,8 +76,8 @@ apis:
   description: The invoicing-relationships API from Loop — 2 operation(s) for invoicing-relationships.
   name: Loop Invoicing Relationships API
   slug: loop-invoicing-relationships-api
-- baseURL: https://api.loop.com
-  baseurl_source: declared
+- baseURL: https://onboarding.api.loop.com
+  baseurl_source: contract
   description: The onboarding.api.loop.com API from Loop — 1 operation(s) for onboarding.api.loop.com.
   name: Loop Onboarding.api.loop.com API
   slug: loop-onboarding-api-loop-com-api
@@ -286,6 +290,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/loop/terms/loop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/loop/privacy/loop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/loop/compliance/loop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/loop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/loop/eligibility/loop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/loop-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/loop/data-license/loop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loop-data-license.yml
 created: '2026-07-17'
 description: Loop is a full-stack, AI-powered logistics data platform that unifies the fragmented operational and financial data of the physical economy. Founded by former Uber Freight leaders Matt McKinney and Shaosu Liu, Loop began in freight audit and payment and has expanded into an intelligence layer spanning freight audit, parcel and carrier-invoice auditing, real-time shipment visibility, parcel contract optimization, carrier payments, and autonomous exception management (DUX and the Exception Agent). The Loop developer platform exposes a REST API (api.loop.com/v1) for ingesting artifacts (invoices, shipment records, purchase orders), resolving business exceptions, managing organizations and factoring/invoicing relationships, and reading payable/receivable invoices and payments, plus a separate Onboarding API and Svix-based webhooks. Loop has raised $210M total, including a $95M Series C, from Valor Equity Partners, 8VC, Founders Fund, Index Ventures, J.P. Morgan Growth Equity, and
   others.
@@ -295,14 +324,14 @@ modified: '2026-07-20'
 name: Loop
 nav: Providers
 network: true
-overview: 'Loop publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Artifacts Schema Validated API, Business Exceptions API, and 11 more. Tagged areas include Company, Logistics, Supply Chain, Freight, and Freight Audit.
+overview: 'Loop publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Artifacts API, Artifacts Schema Validated API, Business Exceptions API, and 11 more. Tagged areas include Company, Logistics, Supply Chain, Freight, and Freight Audit.
 
 
   The Loop catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Loop''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 21 more developer resources.'
-random_paper: 10
+  Loop''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 26 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -318,9 +347,26 @@ rules:
   slug: loop-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 19.5
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.11
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -328,13 +374,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 54.7
+    contract_quality: 56.8
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 46.3
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -350,9 +402,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

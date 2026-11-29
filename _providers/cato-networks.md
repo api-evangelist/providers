@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Public GraphQL API for the Cato Management Application (CMA): site and account provisioning, policy configuration, network/security analytics, entity lookup, and event streaming. Single GraphQL endpoi'
@@ -167,6 +171,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cato-networks-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/cato-networks/compliance/cato-networks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cato-networks-compliance.yml
 created: '2026-07-17'
 description: Cato Networks is the SASE (Secure Access Service Edge) pioneer, delivering networking and security as a single global cloud platform that converges SD-WAN, a global private backbone, and a full cloud security stack — FWaaS, Secure Web Gateway, CASB, DLP, ZTNA/SDP, IPS, anti-malware, Remote Browser Isolation, and XDR. Cato exposes a public GraphQL API (api/v1/graphql2) for programmatic management, analytics, and event streaming of the Cato Management Application (CMA), authenticated with an API key sent in the x-api-key header. The official developer surface includes a Python CLI (catocli), a Go SDK (cato-go-sdk), a Terraform provider (catonetworks/cato), a local Model Context Protocol server (cato-mcp-server), and a web-based API explorer.
 image: https://avatars.githubusercontent.com/u/182921385
@@ -182,27 +191,38 @@ network: true
 overview: 'Cato Networks is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, SASE, SSE, and Networking.
 
 
-  Cato Networks'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 20 more developer resources.'
-random_paper: 17
+  Cato Networks'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 21 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 31.7
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 30.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.4
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 27.6
+    operational_transparency: 33.3
+  previous_composite: 32.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -218,8 +238,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

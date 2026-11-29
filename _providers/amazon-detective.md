@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -108,7 +112,7 @@ arazzos:
 - description: Discover behavior graphs, apply tag values to one, and read the tags back.
   name: Amazon Detective Tag a Behavior Graph
   slug: amazon-detective-tag-behavior-graph-workflow
-artifact_total: 210
+artifact_total: 211
 collections:
 - collection_type: postman
   name: Amazon Detective
@@ -138,6 +142,87 @@ collections:
   name: Amazon Detective
   slug: open-amazon-detective
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/conventions/amazon-detective-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-detective-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/rules/amazon-detective-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-detective-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/rules/amazon-detective-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-detective-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/rules/amazon-detective-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-detective-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/vocabulary/amazon-detective-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-detective-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/data-model/amazon-detective-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-detective-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/errors/amazon-detective-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-detective-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/conformance/amazon-detective-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-detective-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-detective/llms/amazon-detective-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-detective-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-detective/well-known/amazon-detective-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-detective-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-detective/well-known/amazon-detective-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-detective-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/hosts/amazon-detective-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-detective-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/vendors/amazon-detective-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-detective-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-detective/plans/amazon-detective-plans-pricing.yml
   title: ''
@@ -283,6 +368,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-detective-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-detective/terms/amazon-detective-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-detective-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/compliance/amazon-detective-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-detective-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/eligibility/amazon-detective-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-detective-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-detective/ai-preferences/amazon-detective-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-detective-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Detective is a security investigation service that makes it easy to analyze, investigate, and quickly identify the root cause of potential security issues or suspicious activities. It automatically collects log data from your AWS resources and uses machine learning, statistical analysis, and graph theory to build interactive visualizations that help you conduct faster and more efficient security investigations.
 examples:
@@ -813,10 +918,10 @@ network: true
 overview: 'Amazon Detective is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Graph API, Investigations API, Invitations API, and 4 more. Tagged areas include Amazon Web Services, Forensics, Investigations, and Security.
 
 
-  The Amazon Detective catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Detective catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Detective''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, engineering blog, and 25 more developer resources.'
+  Amazon Detective''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, developer console, signup flow, and 46 more developer resources.'
 plans:
 - name: Amazon Detective Plans Pricing
   plan_count: 5
@@ -824,7 +929,7 @@ plans:
 - name: Amazon Detective Price Estimates
   plan_count: 0
   slug: amazon-detective-price-estimates
-random_paper: 16
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Amazon Detective Rate Limits
@@ -842,6 +947,18 @@ rules:
     warn: 4
   slug: amazon-detective-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Detective API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-detective-rules
+- authorship: generated
   effective_rule_count: 87
   extends:
   - spectral:oas
@@ -854,10 +971,27 @@ rules:
     warn: 19
   slug: amazon-detective-spectral-rules
 score:
-  band: strong
-  composite: 56.1
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.96
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 42
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
@@ -865,28 +999,30 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 31.7
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 78.9
     developer_ergonomics: 58.3
-    discoverability: 69.6
-    operational_transparency: 52.6
-  previous_composite: 56.1
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 8
+      derived: 1
       marker_coverage: 100.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

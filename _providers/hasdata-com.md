@@ -11,7 +11,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://api.hasdata.com
@@ -191,6 +196,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://hasdata.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/hasdata-com/terms/hasdata-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hasdata-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hasdata-com/privacy/hasdata-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hasdata-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hasdata-com/eligibility/hasdata-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hasdata-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hasdata-com/ai-preferences/hasdata-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hasdata-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hasdata-com/data-license/hasdata-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hasdata-com-data-license.yml
 created: '2026-10-29'
 description: HasData provides a web scraping service for data pipelines and AI, offering a suite of APIs that transform any URL into structured JSON or Markdown. The platform includes specialized APIs for Google SERP, Maps, News, Amazon, Zillow, and more, with pricing per 1k requests. It supports no‑code scrapers, MCP servers for LLM integration, and a CLI tool. Users can get started quickly via a quickstart guide, and the service handles proxies, rendering, and retries automatically.
 image: https://hasdata.com/og-home.png
@@ -209,11 +239,11 @@ overview: 'hasdata-com is listed with 6 APIs on the [APIs.io](https://apis.io/) 
   The hasdata-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  hasdata-com''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, and 19 more developer resources.'
-random_paper: 10
+  hasdata-com''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, and 24 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Hasdata Com Rate Limits
+  name: hasdata-com Rate Limits
   slug: hasdata-com-rate-limits
 rules:
 - authorship: generated
@@ -229,35 +259,46 @@ rules:
     warn: 1
   slug: hasdata-com-rules
 scopes:
-- name: Hasdata Com Scopes
+- name: hasdata-com Scopes
   scope_count: 0
   slug: hasdata-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.8
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 35.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.0
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 11.9
-    developer_ergonomics: 41.0
+    contract_quality: 13.5
+    developer_ergonomics: 56.4
     discoverability: 71.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.8
+  previous_composite: 37.0
   provenance:
     conformance: derived
     contracts:
@@ -272,22 +313,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/hasdata-com/hasdata-com-2026-11-03T133229.png
 security:
 - kind: authentication
-  name: Hasdata Com Authentication
+  name: hasdata-com Authentication
   slug: hasdata-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hasdata Com Domain Security
+  name: hasdata-com Domain Security
   slug: hasdata-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

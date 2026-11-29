@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'Queen''s University Belfast operates a production Shibboleth SAML 2.0 Identity Provider registered in the UK Access Management Federation and, through it, eduGAIN. The signed SAML entity descriptor is '
@@ -143,13 +147,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/queens-university-belfast/privacy/queens-university-belfast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/queens-university-belfast-privacy-policy.yml
 created: '2026-06-03'
 description: 'Queen''s University Belfast is a public research-intensive university in Belfast, Northern Ireland, founded in 1845 and a member of the Russell Group. Its programmable footprint is almost entirely a buyer''s footprint rather than a builder''s: there is no central developer portal, no api.qub.ac.uk, no institutional open-data portal, and no institution-authored OpenAPI. The research surface people mistake for QUB engineering is an Elsevier Pure tenancy — pure.qub.ac.uk and pureadmin.qub.ac.uk both CNAME into eu.prod.elsevierpure.com, and the OpenAPI served there is titled "Pure API" with contact pure-support@elsevier.com, so the data is QUB''s and the contract is Elsevier''s. The same pattern holds for the VLE (Canvas at canvas.qub.ac.uk, CNAME qub-vanity.instructure.com) and library discovery (Ex Libris Primo at qub.primo.exlibrisgroup.com). What QUB genuinely operates and publishes in machine-readable form is its identity federation: a production Shibboleth SAML 2.0 Identity
   Provider (entityID https://qub.ac.uk/shibboleth) registered in the UK Access Management Federation, which also hosts federated identity for the Healthcare Library of Northern Ireland and AFBI. Alongside that sit a live OAI-PMH 2.0 harvesting endpoint for the Research Portal, a registered DataCite repository client (BL.QUB, 2015), a school-level Crossref membership, and the NI-HPC / Kelvin2 national high-performance computing service, whose site runs on QUB''s own web platform. This profile deliberately records those tenancies as relationships rather than as QUB''s own contracts.'
 finops:
 - has_sources: true
   method: generated
-  name: Queens University Belfast Finops
+  name: Queen's University Belfast Finops
   primary_unit: ''
   service_category: Education
   slug: queens-university-belfast-finops
@@ -163,21 +172,32 @@ network: true
 overview: 'Queen''s University Belfast is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
 
 
-  Queen''s University Belfast''s developer surface includes engineering blog, documentation, support, and 17 more developer resources.'
+  Queen''s University Belfast''s developer surface includes engineering blog, documentation, support, and 18 more developer resources.'
 plans:
-- name: Queens University Belfast Plans Pricing
+- name: Queen's University Belfast Plans Pricing
   plan_count: 2
   slug: queens-university-belfast-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Queens University Belfast Rate Limits
+  name: Queen's University Belfast Rate Limits
   slug: queens-university-belfast-rate-limits
 score:
   band: emerging
-  composite: 14.9
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 18.4
+      score: 8.8
+      weight: 0.15
+    base: 15.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.36
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -185,12 +205,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 16.7
     discoverability: 71.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +219,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 14.9
+  previous_composite: 14.4
   provenance:
     conformance: first-party
   regulatory:
@@ -207,9 +227,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,7 +238,7 @@ score:
 screenshot: https://apis.io/screenshots/queens-university-belfast/queens-university-belfast-2026-10-11T192056.png
 security:
 - kind: domain-security
-  name: Queens University Belfast Domain Security
+  name: Queen's University Belfast Domain Security
   slug: queens-university-belfast-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: queens-university-belfast

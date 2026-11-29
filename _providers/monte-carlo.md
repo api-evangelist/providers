@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 59.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -257,6 +261,16 @@ common:
   title: ''
   type: Blog
   url: https://montecarlo.ai/blog
+- group: other
+  href: https://artifacts.apis.io/monte-carlo/privacy/monte-carlo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monte-carlo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monte-carlo/compliance/monte-carlo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/monte-carlo-compliance.yml
 created: '2026-05-11'
 description: Monte Carlo is a data and AI observability platform that monitors data warehouses, lakes, and pipelines for freshness, volume, schema, and quality anomalies, helping data teams detect, resolve, and prevent data downtime across Snowflake, Databricks, BigQuery, Redshift, and other modern data stack tools. Monte Carlo exposes a GraphQL API at https://api.getmontecarlo.com/graphql used for programmatic access to monitors, incidents, lineage, assets, alerts, custom rules, and lake/metastore integrations, with a supporting Python SDK and CLI (pycarlo / montecarlo). Authentication uses an API Key ID and Token pair sent via headers.
 finops:
@@ -281,18 +295,18 @@ modified: '2026-09-16'
 name: Monte Carlo
 nav: Providers
 network: true
-overview: 'Monte Carlo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Graph QL API, and 3 more. Tagged areas include Data Observability, Data Quality, Data Reliability, Data Lake, and Data Warehouse.
+overview: 'Monte Carlo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Graph QL API, and 3 more. Tagged areas include Data Observability, Data Quality, Data Reliability, Data Lake, and Data Warehouse.
 
 
   The Monte Carlo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Monte Carlo''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, CLI, and 32 more developer resources.'
+  Monte Carlo''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, CLI, and 34 more developer resources.'
 plans:
 - name: Monte Carlo Plans Pricing
   plan_count: 4
   slug: monte-carlo-plans-pricing
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Monte Carlo Rate Limits
@@ -317,23 +331,40 @@ scopes:
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 71.4
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.78
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 53.2
+    contract_quality: 55.0
     developer_ergonomics: 73.8
-    discoverability: 75.0
-    operational_transparency: 92.1
-  previous_composite: 69.2
+    discoverability: 85.0
+    operational_transparency: 85.7
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -350,8 +381,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

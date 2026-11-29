@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API that extracts structured contact data from email signature text (parse), completes a known contact with verified details (enrich), retrieves canonical deduplicated person records, registers w
@@ -180,6 +184,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/evercontact-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/evercontact/terms/evercontact-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evercontact-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evercontact/privacy/evercontact-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evercontact-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evercontact/compliance/evercontact-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/evercontact-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/evercontact/eligibility/evercontact-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evercontact-eligibility.yml
 created: '2026-07-17'
 description: Evercontact is an AI-powered contact intelligence platform that automatically extracts, enriches, and syncs contact data from email signatures across Google Workspace and Microsoft 365. A multilingual model parses names, titles, phone numbers, and postal addresses from the signature block of every email in 30+ languages, deduplicates and enriches the resulting person records, and continuously syndicates clean contacts to CRMs (Salesforce, HubSpot, Pipedrive, Zoho, Microsoft Dynamics, Attio) and address books. Evercontact also exposes a REST API (parse, enrich, contacts, webhooks, events) and a webhook event stream for custom integrations, with SOC 2 Type II, Google CASA Tier 2, and GDPR compliance.
 finops:
@@ -202,7 +226,7 @@ overview: 'Evercontact is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Evercontact catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Evercontact''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, support, authentication, and 22 more developer resources.'
+  Evercontact''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, support, authentication, and 26 more developer resources.'
 plans:
 - name: Evercontact Plans Pricing
   plan_count: 6
@@ -210,16 +234,27 @@ plans:
 - name: Evercontact Price Estimates
   plan_count: 0
   slug: evercontact-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Evercontact Rate Limits
   slug: evercontact-rate-limits
 score:
   band: strong
-  composite: 60.2
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 56.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.79
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -227,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 60.2
+    operational_transparency: 59.5
+  previous_composite: 58.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -247,8 +282,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,16 @@ common:
   title: ''
   type: Partners
   url: https://mhk.com/about-us/partners/
+- group: other
+  href: https://artifacts.apis.io/medhok-hearst-communications/privacy/medhok-hearst-communications-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medhok-hearst-communications-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medhok-hearst-communications/compliance/medhok-hearst-communications-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/medhok-hearst-communications-compliance.yml
 created: '2026-07-17'
 description: MHK (formerly MedHOK), part of Hearst Health, is a healthcare technology company providing a unified SaaS platform for health plans and payers. Its CareProminence suite spans utilization management, care management, complaints/appeals and grievances, pharmacy management, population health and quality management, and interoperability (the MHK Interop Suite), while its MarketProminence suite covers enrollment and member maintenance, premium billing, financial reconciliation, and member web portals. MHK helps Medicare, Medicaid, and commercial health plans streamline operations, ensure regulatory compliance, and improve the member experience. The MHK Interop Suite supports FHIR, SMART on FHIR, Da Vinci, and CMS-0057 interoperability requirements. MHK publishes HITRUST and ISO 27001 certification and NCQA prevalidation. The company operates a public marketing and resource site but does not publish a public developer portal or API program.
 image: https://mhk.com/wp-content/uploads/elementor/thumbs/MHK-4438_WebsiteHomePage_Icons__DataConsolidation-rcvhp6cqxua6rxais8hgwdo3rftrfo8dv8tczelxfu.png
@@ -94,13 +108,24 @@ network: true
 overview: 'MedHOK (Hearst Communications) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Plans, Payers, and Care Management.
 
 
-  MedHOK (Hearst Communications)''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 2
+  MedHOK (Hearst Communications)''s developer surface includes engineering blog, support, and 10 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 15.0
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 12.1
+      score: 21.9
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.29
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,13 +133,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.0
+  previous_composite: 15.3
   provenance:
     conformance: first-party
   regulatory:
@@ -122,9 +147,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -133,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/medhok-hearst-communications/medhok-hearst-communications-2026-08-07T172323.png
 security:
 - kind: domain-security
-  name: Medhok Hearst Communications Domain Security
+  name: MedHOK (Hearst Communications) Domain Security
   slug: medhok-hearst-communications-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: medhok-hearst-communications

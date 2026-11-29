@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.3
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: PowMCP provides a suite of web-based developer utilities accessible via its web interface.
@@ -51,6 +55,11 @@ apis:
   slug: powmcp-developer-tools
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/powmcp-com/mcp/powmcp-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/powmcp-com-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/powmcp-com/rate-limits/powmcp-com-rate-limits.yml
   title: ''
@@ -124,6 +133,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://powmcp.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/powmcp-com/terms/powmcp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/powmcp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/powmcp-com/privacy/powmcp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/powmcp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/powmcp-com/eligibility/powmcp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/powmcp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/powmcp-com/ai-preferences/powmcp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/powmcp-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/powmcp-com/data-license/powmcp-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/powmcp-com-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Developer portal provides web tools but no machine‑readable API specification.
@@ -143,58 +177,69 @@ network: true
 overview: 'powmcp-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Utilities, ChatGPT, Claude, and MCP.
 
 
-  powmcp-com''s developer surface includes authentication and 15 more developer resources.'
+  powmcp-com''s developer surface includes authentication and 21 more developer resources.'
 plans:
-- name: Powmcp Com Plans Pricing
+- name: powmcp-com Plans Pricing
   plan_count: 3
   slug: powmcp-com-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Powmcp Com Rate Limits
+  name: powmcp-com Rate Limits
   slug: powmcp-com-rate-limits
 scopes:
-- name: Powmcp Com Scopes
+- name: powmcp-com Scopes
   scope_count: 0
   slug: powmcp-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 13.2
+      score: 28.5
+      weight: 0.15
+    base: 28.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.1
-    discoverability: 65.2
-    operational_transparency: 28.9
+    developer_ergonomics: 27.9
+    discoverability: 68.3
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.8
+  previous_composite: 30.5
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/powmcp-com/powmcp-com-2026-11-03T141430.png
 security:
 - kind: authentication
-  name: Powmcp Com Authentication
+  name: powmcp-com Authentication
   slug: powmcp-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Powmcp Com Domain Security
+  name: powmcp-com Domain Security
   slug: powmcp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: powmcp-com

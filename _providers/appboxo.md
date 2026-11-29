@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -156,6 +160,21 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/appboxo-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/appboxo/terms/appboxo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appboxo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appboxo/privacy/appboxo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appboxo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appboxo/eligibility/appboxo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appboxo-eligibility.yml
 created: '2026-07-17'
 description: Appboxo (Boxo) is a superapp / miniapp platform that lets any mobile app embed third-party services as native-feeling miniapps through a single integration. It ships host-app SDKs for iOS, Android, Flutter, React Native, Expo and Capacitor plus a web JavaScript SDK bridge that exposes native UI (tab bar, navigation bar, action sheets, QR reader, maps) and device capabilities to web miniapps. The Boxo Platform provides server-to-server integrations — Boxo Connect (SSO / user authorization), Boxo Payments (in-app order payments with host-app callbacks), custom events, and configurable request signaturing (RSA2 / HMAC / ECDSA) — so a host app can launch new services (eSIM, marketplace, remittance, insurance, travel, loyalty) far faster than building them in-house. Appboxo is a portfolio company of 500 Global.
 image: https://framerusercontent.com/assets/LHGWxAyjSr0ojCUUO5aqzWZOASs.png
@@ -170,13 +189,24 @@ overview: 'Appboxo is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Appboxo catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Appboxo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 17
+  Appboxo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
+random_paper: 7
 score:
   band: thin
-  composite: 35.1
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 36.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.57
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -184,21 +214,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 61.9
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 35.1
+    operational_transparency: 26.2
+  previous_composite: 35.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

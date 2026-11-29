@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent2Agent protocol surface: a JWS-signed (ES256, JWKS at /.well-known/jwks.json) A2A v1.0 agent card at https://www.remerrill.com/.well-known/agent-card.json declaring four skills — the pump line fi'
@@ -169,7 +173,7 @@ modified: '2026-09-19'
 name: R.E. Merrill & Associates
 nav: Providers
 network: true
-overview: 'R.E. Merrill & Associates publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Line Finder API, and 1 more. Tagged areas include Industrial Pumps, Pump Selection, Industrial Equipment, Chemical Processing, and Manufacturing.
+overview: 'R.E. Merrill & Associates publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including A2A API, Line Finder API, and 1 more. Tagged areas include Industrial Pumps, Pump Selection, Industrial Equipment, Chemical Processing, and Manufacturing.
 
 
   The R.E. Merrill & Associates catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -177,13 +181,13 @@ overview: 'R.E. Merrill & Associates publishes 3 API contracts indexed on the [A
 
   R.E. Merrill & Associates'' developer surface includes documentation, support, engineering blog, authentication, and 16 more developer resources.'
 plans:
-- name: Remerrill Com Plans Pricing
+- name: R.E. Merrill & Associates Plans Pricing
   plan_count: 0
   slug: remerrill-com-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Remerrill Com Rate Limits
+  name: R.E. Merrill & Associates Rate Limits
   slug: remerrill-com-rate-limits
 rules:
 - authorship: generated
@@ -200,9 +204,26 @@ rules:
   slug: remerrill-com-rules
 score:
   band: emerging
-  composite: 20.1
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 20.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.64
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -212,7 +233,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 13.4
+    contract_quality: 15.1
     developer_ergonomics: 30.4
     discoverability: 73.2
     operational_transparency: 0.0
@@ -223,7 +244,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.1
+  previous_composite: 19.6
   provenance:
     conformance: first-party
     contracts:
@@ -238,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -248,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/remerrill-com/remerrill-com-2026-10-11T125113.png
 security:
 - kind: authentication
-  name: Remerrill Com Authentication
+  name: R.E. Merrill & Associates Authentication
   slug: remerrill-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Remerrill Com Domain Security
+  name: R.E. Merrill & Associates Domain Security
   slug: remerrill-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

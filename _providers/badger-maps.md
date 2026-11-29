@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -255,6 +259,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.badgermapping.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/badger-maps/terms/badger-maps-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/badger-maps-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/badger-maps/privacy/badger-maps-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/badger-maps-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/badger-maps/eligibility/badger-maps-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/badger-maps-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/badger-maps/ai-preferences/badger-maps-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/badger-maps-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/badger-maps/data-license/badger-maps-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/badger-maps-data-license.yml
 created: '2026-07-04'
 description: Badger Maps is field sales route planning, mapping, and CRM software for outside sales and field teams - it optimizes daily driving routes, maps and filters accounts on a territory, captures check-ins, and reports on rep activity. Badger Maps also exposes a token-authenticated REST API (base https://badgerapis.badgermapping.com/api/2) that lets teams programmatically manage accounts (customers), account locations, routes, check-ins, and users, and sync data with CRMs and other systems. API/Developer Key access is included with paid plans (max 25k requests per day, per team); the key must be enabled by contacting Badger Maps support.
 finops:
@@ -271,13 +300,13 @@ modified: '2026-08-13'
 name: Badger Maps
 nav: Providers
 network: true
-overview: 'Badger Maps publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Check-Ins API, Locations API, and 2 more. Tagged areas include Field Sales, Route Planning, Mapping, CRM, and Sales Enablement.
+overview: 'Badger Maps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Check-Ins API, Locations API, and 2 more. Tagged areas include Field Sales, Route Planning, Mapping, CRM, and Sales Enablement.
 
 
   The Badger Maps catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Badger Maps'' developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 27 more developer resources.'
+  Badger Maps'' developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
 - name: Badger Maps Plans Pricing
   plan_count: 8
@@ -285,7 +314,7 @@ plans:
 - name: Badger Maps Price Estimates
   plan_count: 0
   slug: badger-maps-price-estimates
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Badger Maps Rate Limits
@@ -305,9 +334,26 @@ rules:
   slug: badger-maps-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.3
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -315,13 +361,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 61.3
     developer_ergonomics: 48.2
     discoverability: 66.1
-    operational_transparency: 57.9
-  previous_composite: 58.8
+    operational_transparency: 54.8
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,9 +383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

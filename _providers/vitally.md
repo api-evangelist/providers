@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: verified
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -294,6 +298,36 @@ common:
   title: ''
   type: Components
   url: components/vitally-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/vitally/terms/vitally-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vitally-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vitally/privacy/vitally-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vitally-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vitally/compliance/vitally-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vitally-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vitally/eligibility/vitally-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vitally-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vitally/ai-preferences/vitally-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vitally-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vitally/data-license/vitally-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vitally-data-license.yml
 created: '2026-07-17'
 description: Vitally is an AI-powered Customer Success platform (CSP) that unifies customer data, health scores, and revenue context with workflow automation — Hubs, automated Playbooks, Docs, Projects, and NPS and custom surveys — plus Vitally AI (Copilot, Summaries, Meeting Recorder). Its public REST API exposes the core Customer Success objects (accounts, organizations, users, tasks, notes, conversations, NPS responses, custom objects) over HTTP Basic auth with cursor pagination and RateLimit headers, and an official remote MCP server (Beta) connects MCP-compatible AI clients to a Vitally workspace.
 finops:
@@ -320,12 +354,12 @@ overview: 'Vitally is listed with 9 APIs on the [APIs.io](https://apis.io/) netw
   The Vitally catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vitally''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Vitally''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Vitally Plans Pricing
   plan_count: 3
   slug: vitally-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Vitally Rate Limits
@@ -345,9 +379,26 @@ rules:
   slug: vitally-rules
 score:
   band: strong
-  composite: 61.8
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.9
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -355,13 +406,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 24.4
+    contract_quality: 25.8
     developer_ergonomics: 57.7
     discoverability: 80.0
-    operational_transparency: 71.1
-  previous_composite: 61.8
+    operational_transparency: 64.3
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -378,8 +429,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fred Agentic Access
+  name: FRED Agentic Access
   operation_count: 35
   slug: fred-agentic-access
   summary_line: 35 operations
@@ -61,8 +65,8 @@ apis:
   description: The underlying time-series data values, with frequency aggregation and unit transformations.
   name: FRED Observations API
   slug: fred-observations-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: Regional data values for a series group across a geography.
   name: FRED Regional Data API
   slug: fred-regional-data-api
@@ -76,18 +80,18 @@ apis:
   description: Economic data series metadata, search, categorization, release linkage, tags, updates, and vintages.
   name: FRED Series API
   slug: fred-series-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: Regional data values attached to a specific FRED series.
   name: FRED Series Data API
   slug: fred-series-data-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: Series-group metadata — the regional identifier and supported region types for a series.
   name: FRED Series Group API
   slug: fred-series-group-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: GeoJSON shape files for state, county, MSA, country, and census-tract geographies.
   name: FRED Shapes API
   slug: fred-shapes-api
@@ -313,6 +317,26 @@ common:
   title: Example payloads directory (21 examples)
   type: Examples
   url: examples/
+- group: commercial
+  href: https://artifacts.apis.io/fred/terms/fred-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fred-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fred/eligibility/fred-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fred-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fred/ai-preferences/fred-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fred-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fred/data-license/fred-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fred-data-license.yml
 created: '2026-05-28'
 description: The Federal Reserve Economic Data (FRED) API is a public web service operated by the Research Division of the Federal Reserve Bank of St. Louis. It provides programmatic access to more than 800,000 economic time series drawn from 100+ data sources (BLS, BEA, OECD, World Bank, Census, Treasury, Eurostat, Federal Reserve Board, and others). The API exposes five primary endpoint families — Categories, Releases, Series, Sources, and Tags — plus an Observations endpoint that returns the underlying data values for any series, with optional frequency aggregation, unit transformations, and real-time / ALFRED vintage support. A companion Maps (GeoFRED) API surfaces regional data and GeoJSON shape files. All endpoints are HTTPS, return XML or JSON (CSV / Excel for observations), and require a free API key.
 examples:
@@ -532,15 +556,15 @@ overview: 'FRED is listed with 10 APIs on the [APIs.io](https://apis.io/) networ
   The FRED catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  FRED''s developer surface includes authentication, documentation, engineering blog, GitHub presence, tooling, code examples, and 34 more developer resources.'
+  FRED''s developer surface includes authentication, documentation, engineering blog, GitHub presence, tooling, code examples, and 38 more developer resources.'
 plans:
-- name: Fred Plans Pricing
+- name: FRED Plans Pricing
   plan_count: 1
   slug: fred-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Fred Rate Limits
+  name: FRED Rate Limits
   slug: fred-rate-limits
 rules:
 - authorship: generated
@@ -568,9 +592,20 @@ rules:
   slug: fred-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 31.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -578,13 +613,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 24.1
+    contract_quality: 27.8
     developer_ergonomics: 41.7
-    discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 31.5
+    discoverability: 71.4
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     contracts:
@@ -597,9 +638,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -608,11 +649,11 @@ score:
 screenshot: https://apis.io/screenshots/fred/fred-2026-06-20T181515.png
 security:
 - kind: authentication
-  name: Fred Authentication
+  name: FRED Authentication
   slug: fred-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fred Domain Security
+  name: FRED Domain Security
   slug: fred-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fred

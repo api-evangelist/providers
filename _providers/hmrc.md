@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Hmrc Agentic Access
+  name: HMRC UK Tax Authority Agentic Access
   operation_count: 5
   slug: hmrc-agentic-access
   summary_line: 5 operations · 1 acting
@@ -113,6 +117,22 @@ collections:
   name: HMRC VAT (Making Tax Digital) API
   slug: open-hmrc-vat-mtd
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.gov.uk/guidance/registering-and-renewing-eu-domain-names-in-the-uk
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gov.uk/help/privacy-notice
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.gov.uk/government/news/plans-announced-for-regional-growth-and-technology-centres
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gov.uk/world/mongolia/news
 - group: commercial
   href: https://artifacts.apis.io/hmrc/plans/hmrc-plans-pricing.yml
   title: ''
@@ -230,7 +250,7 @@ description: HM Revenue and Customs (HMRC) provides over 115 APIs through the HM
 finops:
 - has_sources: true
   method: generated
-  name: Hmrc Finops
+  name: HMRC UK Tax Authority Finops
   primary_unit: request
   service_category: Government / Tax
   slug: hmrc-finops
@@ -270,7 +290,7 @@ json_schemas:
   property_count: 11
   slug: hmrc-vatreturnrequest
 json_structures:
-- name: Hmrc Structure
+- name: HMRC UK Tax Authority Structure
   property_count: 0
   slug: hmrc-structure
 jsonld:
@@ -283,21 +303,21 @@ modified: '2026-10-06'
 name: HMRC UK Tax Authority
 nav: Providers
 network: true
-overview: 'HMRC UK Tax Authority publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Liabilities API, Obligations API, Payments API, and 5 more. Tagged areas include Government, Making Tax Digital, Regulatory, Tax, and United Kingdom.
+overview: 'HMRC UK Tax Authority publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Liabilities API, Obligations API, Payments API, and 5 more. Tagged areas include Government, Making Tax Digital, Regulatory, Tax, and United Kingdom.
 
 
   The HMRC UK Tax Authority catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HMRC UK Tax Authority''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, support, and 19 more developer resources.'
+  HMRC UK Tax Authority''s developer surface includes signup flow, pricing, engineering blog, authentication, developer portal, documentation, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Hmrc Plans Pricing
+- name: HMRC UK Tax Authority Plans Pricing
   plan_count: 2
   slug: hmrc-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Hmrc Rate Limits
+  name: HMRC UK Tax Authority Rate Limits
   slug: hmrc-rate-limits
 rules:
 - authorship: generated
@@ -312,15 +332,32 @@ rules:
     warn: 3
   slug: hmrc-jsonschema-spectral-rules
 scopes:
-- name: Hmrc Scopes
+- name: HMRC UK Tax Authority Scopes
   scope_count: 2
   slug: hmrc-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.7
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.45
+      facet: regulatory
+      mean: 13.3
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.14
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -328,12 +365,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 38.3
     contract_governance: 9.8
-    contract_quality: 56.3
+    contract_quality: 63.3
     developer_ergonomics: 58.3
-    discoverability: 62.5
-    operational_transparency: 36.8
+    discoverability: 64.3
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -342,7 +379,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.7
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     contracts:
@@ -355,9 +392,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -365,15 +402,15 @@ score:
 screenshot: https://apis.io/screenshots/hmrc/hmrc-2026-06-20T182805.png
 security:
 - kind: authentication
-  name: Hmrc Authentication
+  name: HMRC UK Tax Authority Authentication
   slug: hmrc-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Hmrc Domain Security
+  name: HMRC UK Tax Authority Domain Security
   slug: hmrc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hmrc Vulnerability Disclosure
+  name: HMRC UK Tax Authority Vulnerability Disclosure
   slug: hmrc-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: hmrc

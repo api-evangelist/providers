@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -107,6 +111,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/vorlon-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/vorlon/terms/vorlon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vorlon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vorlon/privacy/vorlon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vorlon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vorlon/compliance/vorlon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vorlon-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vorlon/eligibility/vorlon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vorlon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vorlon/ai-preferences/vorlon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vorlon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vorlon/data-license/vorlon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vorlon-data-license.yml
 created: '2026-07-17'
 description: Vorlon is an agentic ecosystem security platform that helps enterprises deploy AI agents and SaaS applications safely by protecting sensitive data in real time. The platform maps and monitors data flows between AI agents, enterprise applications, SaaS platforms, and cloud data stores, detecting threats, masking sensitive data in transit, and restricting agent access. Its patent-pending DataMatrix engine models the SaaS ecosystem — linking alerts, identities, APIs, data flows, and secrets — and a remote MCP server lets LLMs query security data and orchestrate investigations. Vorlon is backed by Accel and is SOC 2 Type II certified.
 image: https://vorlon.io/hubfs/Images%20-%202026/Vorlon%20-%20Secure%20your%20agentic%20ecosystem%20OG%20min.png
@@ -122,13 +156,24 @@ network: true
 overview: 'Vorlon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, SaaS Security, AI Agents, and API Security.
 
 
-  Vorlon''s developer surface includes engineering blog, support, and 13 more developer resources.'
-random_paper: 0
+  Vorlon''s developer surface includes engineering blog, support, and 19 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 19.8
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 20.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.12
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -136,13 +181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.0
-    operational_transparency: 15.8
-  previous_composite: 19.8
+    operational_transparency: 14.3
+  previous_composite: 21.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -151,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

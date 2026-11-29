@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Regulations Gov Agentic Access
+  name: Regulations.gov Agentic Access
   operation_count: 7
   slug: regulations-gov-agentic-access
   summary_line: 7 operations
@@ -163,7 +167,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Regulations Gov Finops
+  name: Regulations.gov Finops
   primary_unit: ''
   service_category: ''
   slug: regulations-gov-finops
@@ -189,7 +193,7 @@ modified: '2026-06-13'
 name: Regulations.gov
 nav: Providers
 network: true
-overview: 'Regulations.gov publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including comment submission utilities API, Comments API, Dockets API, and 1 more. Tagged areas include Government, Federal Rulemaking, Public Comments, Regulatory, and Dockets.
+overview: 'Regulations.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including comment submission utilities API, Comments API, Dockets API, and 1 more. Tagged areas include Government, Federal Rulemaking, Public Comments, Regulatory, and Dockets.
 
 
   The Regulations.gov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -197,13 +201,13 @@ overview: 'Regulations.gov publishes 4 API contracts indexed on the [APIs.io](ht
 
   Regulations.gov''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 8 more developer resources.'
 plans:
-- name: Regulations Gov Plans Pricing
+- name: Regulations.gov Plans Pricing
   plan_count: 2
   slug: regulations-gov-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Regulations Gov Rate Limits
+  name: Regulations.gov Rate Limits
   slug: regulations-gov-rate-limits
 rules:
 - authorship: generated
@@ -220,6 +224,17 @@ rules:
 score:
   band: thin
   composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 32.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.71
   coverage:
     artifact_dirs: 19
     catalog_earned: 53.3
@@ -229,12 +244,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 59.7
+    contract_quality: 65.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   previous_composite: 31.7
   provenance:
     agentic_access: derived
@@ -248,9 +263,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/regulations-gov/regulations-gov-2026-06-20T192801.png
 security:
 - kind: authentication
-  name: Regulations Gov Authentication
+  name: Regulations.gov Authentication
   slug: regulations-gov-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Regulations Gov Domain Security
+  name: Regulations.gov Domain Security
   slug: regulations-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: regulations-gov

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -166,6 +170,11 @@ collections:
   name: Octav Airdrops Wallet API
   slug: open-octav-wallet-api
 common:
+- group: other
+  href: https://artifacts.apis.io/octav/capabilities/octav-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/octav-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/octav/plans/octav-plans-pricing.yml
   title: ''
@@ -313,6 +322,31 @@ common:
   title: ''
   type: Website
   url: https://octav.fi
+- group: commercial
+  href: https://artifacts.apis.io/octav/terms/octav-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/octav-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/octav/privacy/octav-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octav-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/octav/eligibility/octav-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/octav-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/octav/ai-preferences/octav-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/octav-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/octav/data-license/octav-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/octav-data-license.yml
 created: '2026-07-17'
 description: Octav is a cryptocurrency portfolio intelligence platform that provides real-time, multi-chain portfolio data, transaction history, DeFi protocol positions, and historical snapshots across 65+ blockchain networks and 2M+ tokens. Its credit-based, read-only REST API lets developers and AI agents build portfolio dashboards, tax tools, NAV reporting, alerting, and analytics applications, with decoded DeFi positions (lending, LPs, staking, vaults, perps), Solana and EVM address support, Ethereum Beacon validator data, and drop-in migration guides from DeBank, Zerion, Zapper, Nansen, Covalent, and others. Octav is SOC 2 Type 1 & 2 certified and ships official MCP server, Rust CLI, and Agent Skill tooling. Backed by Speedinvest.
 finops:
@@ -333,13 +367,13 @@ modified: '2026-10-06'
 name: Octav
 nav: Providers
 network: true
-overview: 'Octav publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airdrops API, Approvals API, Beacon Validators API, and 11 more. Tagged areas include Company, Cryptocurrency, Blockchain, Portfolio, and DeFi.
+overview: 'Octav publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Airdrops API, Approvals API, Beacon Validators API, and 11 more. Tagged areas include Company, Cryptocurrency, Blockchain, Portfolio, and DeFi.
 
 
   The Octav catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Octav''s developer surface includes engineering blog, authentication, CLI, changelog, documentation, API reference, getting-started guide, and 25 more developer resources.'
+  Octav''s developer surface includes engineering blog, authentication, CLI, changelog, documentation, API reference, getting-started guide, and 31 more developer resources.'
 plans:
 - name: Octav Plans Pricing
   plan_count: 5
@@ -347,7 +381,7 @@ plans:
 - name: Octav Price Estimates
   plan_count: 0
   slug: octav-price-estimates
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -363,9 +397,26 @@ rules:
   slug: octav-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.22
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -373,13 +424,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 50.9
+    contract_quality: 55.5
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 59.3
+    operational_transparency: 19.0
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -395,9 +446,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

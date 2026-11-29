@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,6 +104,26 @@ common:
   title: ''
   type: Website
   url: https://augustinusbader.com/en-uk
+- group: commercial
+  href: https://artifacts.apis.io/augustinus-bader/terms/augustinus-bader-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/augustinus-bader-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/augustinus-bader/privacy/augustinus-bader-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/augustinus-bader-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/augustinus-bader/eligibility/augustinus-bader-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/augustinus-bader-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/augustinus-bader/data-license/augustinus-bader-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/augustinus-bader-data-license.yml
 coverage:
   checked: '2026-09-26'
   detail: GraphQL endpoint returns schema but cannot verify ownership as it appears to be a generic Shopify API.
@@ -118,27 +142,38 @@ network: true
 overview: 'Augustinus Bader is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Skincare, Luxury, Beauty, and Anti-Aging.
 
 
-  Augustinus Bader''s developer surface includes support and 12 more developer resources.'
-random_paper: 11
+  Augustinus Bader''s developer surface includes support and 16 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 8.5
+  band: emerging
+  composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 14.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.08
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 51.8
-    operational_transparency: 5.3
-  previous_composite: 12.4
+    developer_ergonomics: 4.8
+    discoverability: 62.5
+    operational_transparency: 9.5
+  previous_composite: 15.1
   provenance:
     mcp: unknown
   regulatory:
@@ -146,9 +181,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

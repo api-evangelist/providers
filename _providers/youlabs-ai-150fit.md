@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API providing health intelligence data.
@@ -87,6 +91,31 @@ common:
   title: ''
   type: Contact
   url: mailto:health@youlabs.co
+- group: commercial
+  href: https://artifacts.apis.io/youlabs-ai-150fit/terms/youlabs-ai-150fit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/youlabs-ai-150fit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/youlabs-ai-150fit/privacy/youlabs-ai-150fit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/youlabs-ai-150fit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/youlabs-ai-150fit/eligibility/youlabs-ai-150fit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/youlabs-ai-150fit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/youlabs-ai-150fit/ai-preferences/youlabs-ai-150fit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/youlabs-ai-150fit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/youlabs-ai-150fit/data-license/youlabs-ai-150fit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/youlabs-ai-150fit-data-license.yml
 created: '2026-10-29'
 description: YouLabs AI (150.fit) offers an AI-driven health intelligence platform that provides personalized, data‑driven health insights. By integrating whole‑genome sequencing, over 400 biomarkers, DNA methylation analysis, and fitness metrics, the service creates a longitudinal health profile. Users receive a detailed health report, a biological age estimate, and a customized protocol managed by AI and medical professionals to optimize health outcomes. The platform emphasizes longevity, metabolic health, and continuous monitoring through regular biomarker assessments and AI‑guided adjustments.
 image: https://150.fit/assets/img/og-image.png
@@ -98,24 +127,35 @@ network: true
 overview: 'YouLabs AI (150.fit) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Artificial Intelligence, Longevity, and Personalization.
 
 
-  YouLabs AI (150.fit)''s developer surface includes documentation, getting-started guide, engineering blog, and 7 more developer resources.'
-random_paper: 20
+  YouLabs AI (150.fit)''s developer surface includes documentation, getting-started guide, engineering blog, and 12 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 17.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.82
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 23.8
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -124,7 +164,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.3
+  previous_composite: 16.8
   provenance:
     mcp: derived
   regulatory:
@@ -132,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/youlabs-ai-150fit/youlabs-ai-150fit-2026-11-03T150545.png
 security:
 - kind: domain-security
-  name: Youlabs Ai 150Fit Domain Security
+  name: YouLabs AI (150.fit) Domain Security
   slug: youlabs-ai-150fit-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: youlabs-ai-150fit

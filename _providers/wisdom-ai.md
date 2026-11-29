@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Single GraphQL endpoint for programmatic access to WisdomAI domains, tables, users, dashboards, and analytics data. Supports queries, mutations, and real-time WebSocket subscriptions. Tenant-scoped: r'
@@ -181,6 +185,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/wisdom-ai-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/wisdom-ai/terms/wisdom-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wisdom-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wisdom-ai/privacy/wisdom-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wisdom-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wisdom-ai/compliance/wisdom-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wisdom-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wisdom-ai/eligibility/wisdom-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wisdom-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wisdom-ai/ai-preferences/wisdom-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wisdom-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wisdom-ai/data-license/wisdom-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wisdom-ai-data-license.yml
 created: '2026-07-17'
 description: WisdomAI is an enterprise agentic analytics platform built around an Adaptive Context Engine that governs business context across distributed data sources (Snowflake, BigQuery, Databricks, Redshift, SharePoint, and more). It powers conversational business intelligence, AI-powered dashboards, and analytics agents that the company reports deliver 95%+ answer accuracy in production. For developers, WisdomAI exposes a GraphQL API (queries, mutations, and WebSocket subscriptions), a React and Node embedding SDK (@wisdomai/react, @wisdomai/node), and a remote Model Context Protocol (MCP) server, all governed by row-level and column-level security, SSO, and SCIM/JIT provisioning so teams can build custom and embedded analytics experiences.
 image: https://framerusercontent.com/assets/43nPV2DraEOsNMFDaMIdigVzUU.png
@@ -196,13 +230,24 @@ network: true
 overview: 'Wisdom AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Analytics, Business Intelligence, and GraphQL.
 
 
-  Wisdom AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 23 more developer resources.'
-random_paper: 18
+  Wisdom AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 29 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 35.3
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 35.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -210,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 35.3
+    operational_transparency: 28.6
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -231,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,19 +286,19 @@ score:
 screenshot: https://apis.io/screenshots/wisdom-ai/wisdom-ai-2026-09-02T170818.png
 security:
 - kind: authentication
-  name: Wisdom Ai Authentication
+  name: Wisdom AI Authentication
   slug: wisdom-ai-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Wisdom Ai Domain Security
+  name: Wisdom AI Domain Security
   slug: wisdom-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wisdom Ai Vulnerability Disclosure
+  name: Wisdom AI Vulnerability Disclosure
   slug: wisdom-ai-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Wisdom Ai Trust Center
+  name: Wisdom AI Trust Center
   slug: wisdom-ai-trust-center
   summary_line: SOC 2 Type II, ISO 27001, GDPR, HIPAA-ready
 skill_count: 3

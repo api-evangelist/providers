@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.loudcrowd.com
@@ -258,12 +262,42 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/loudcrowd-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/loudcrowd/terms/loudcrowd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loudcrowd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/loudcrowd/privacy/loudcrowd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loudcrowd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/loudcrowd/compliance/loudcrowd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/loudcrowd-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/loudcrowd/eligibility/loudcrowd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/loudcrowd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/loudcrowd/ai-preferences/loudcrowd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/loudcrowd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/loudcrowd/data-license/loudcrowd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loudcrowd-data-license.yml
 created: '2026-08-25'
 description: 'LoudCrowd is a creator-commerce platform for consumer brands, combining an influencer/ambassador and affiliate marketing platform, on-domain Creator Storefronts, a ShopWith AI shopping concierge for product detail pages, AI Influencer Agents for discovery, outreach and moderation, and Creator GEO for turning earned creator content into AI-recommendable assets. For developers it publishes a small, purpose-built OpenAPI 3.0 surface across three services: a read-only account-scoped Brand API for pulling program-attributed orders, an HMAC-SHA256-signed Attribution Events API for pushing order create/update/cancel and refund events plus product-catalog batches from custom and headless commerce stacks, and a Creator Storefronts data API used in place of the hosted storefront web components. A browser SDK loaded from pub.loudcrowd.com renders storefront and influencer-list app blocks and performs first-party affiliate attribution on Shopify, Salesforce Commerce Cloud and custom sites.'
 finops:
 - has_sources: true
   method: derived
-  name: Loudcrowd Finops
+  name: LoudCrowd Finops
   primary_unit: subscription
   service_category: ''
   slug: loudcrowd-finops
@@ -274,24 +308,24 @@ modified: '2026-08-25'
 name: LoudCrowd
 nav: Providers
 network: true
-overview: 'LoudCrowd publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attribution Events API, Brand API, Product Data API, and 5 more. Tagged areas include Creator Marketing, Influencer Marketing, Affiliate Marketing, E-Commerce, and Creator Commerce.
+overview: 'LoudCrowd publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Attribution Events API, Brand API, Product Data API, and 5 more. Tagged areas include Creator Marketing, Influencer Marketing, Affiliate Marketing, E-Commerce, and Creator Commerce.
 
 
   The LoudCrowd catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LoudCrowd''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+  LoudCrowd''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Loudcrowd Plans Pricing
+- name: LoudCrowd Plans Pricing
   plan_count: 6
   slug: loudcrowd-plans-pricing
-- name: Loudcrowd Price Estimates
+- name: LoudCrowd Price Estimates
   plan_count: 0
   slug: loudcrowd-price-estimates
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Loudcrowd Rate Limits
+  name: LoudCrowd Rate Limits
   slug: loudcrowd-rate-limits
 rules:
 - authorship: generated
@@ -308,23 +342,40 @@ rules:
   slug: loudcrowd-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.44
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 54.8
     developer_ergonomics: 66.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 55.2
+  previous_composite: 58.4
   provenance:
     conformance: first-party
     contracts:
@@ -343,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -353,11 +404,11 @@ score:
 screenshot: https://apis.io/screenshots/loudcrowd/loudcrowd-2026-09-02T150320.png
 security:
 - kind: authentication
-  name: Loudcrowd Authentication
+  name: LoudCrowd Authentication
   slug: loudcrowd-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Loudcrowd Domain Security
+  name: LoudCrowd Domain Security
   slug: loudcrowd-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5

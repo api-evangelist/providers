@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 49.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Framethrower Agentic Access
+  name: FrameThrower Agentic Access
   operation_count: 11
   slug: framethrower-agentic-access
   summary_line: 11 operations · 1 acting
@@ -247,12 +251,37 @@ common:
   title: ''
   type: AboutUs
   url: https://framethrower.ai/about
+- group: commercial
+  href: https://artifacts.apis.io/framethrower/terms/framethrower-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/framethrower-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/framethrower/privacy/framethrower-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/framethrower-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/framethrower/eligibility/framethrower-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/framethrower-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/framethrower/ai-preferences/framethrower-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/framethrower-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/framethrower/data-license/framethrower-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/framethrower-data-license.yml
 created: '2026-09-25'
 description: FrameThrower is a film-still reference library for filmmakers, students and creative teams, indexed frame by frame on lighting, lens character, shot size, camera angle, colour palette, mood and era. A REST API (OpenAPI 3.1 at https://framethrower.ai/api/v1/openapi.json, 11 endpoints, bearer-token auth) and an MCP server at https://framethrower.ai/api/mcp (four tools, OAuth 2.1) expose visual-reference search and film and frame information; an npm SDK (framethrower-ai) and an MIT-licensed MCP repository (github.com/framethrower-ai/framethrower-mcp) are published. Free plan with usage-based paid upgrades. Submitter-stated by the founder, Leo Kadieff.
 finops:
 - has_sources: true
   method: derived
-  name: Framethrower Finops
+  name: FrameThrower Finops
   primary_unit: subscription
   service_category: ''
   slug: framethrower-finops
@@ -276,24 +305,24 @@ modified: '2026-09-25'
 name: FrameThrower
 nav: Providers
 network: true
-overview: 'FrameThrower publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Films API, Frames API, and 2 more. Tagged areas include Film, Cinematography, Visual Reference, Image Search, and Media.
+overview: 'FrameThrower publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Discovery API, Films API, Frames API, and 2 more. Tagged areas include Film, Cinematography, Visual Reference, Image Search, and Media.
 
 
   The FrameThrower catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FrameThrower''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 31 more developer resources.'
+  FrameThrower''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 36 more developer resources.'
 plans:
-- name: Framethrower Plans Pricing
+- name: FrameThrower Plans Pricing
   plan_count: 4
   slug: framethrower-plans-pricing
-- name: Framethrower Price Estimates
+- name: FrameThrower Price Estimates
   plan_count: 0
   slug: framethrower-price-estimates
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Framethrower Rate Limits
+  name: FrameThrower Rate Limits
   slug: framethrower-rate-limits
 rules:
 - authorship: generated
@@ -309,29 +338,46 @@ rules:
     warn: 1
   slug: framethrower-rules
 scopes:
-- name: Framethrower Scopes
+- name: FrameThrower Scopes
   scope_count: 4
   slug: framethrower-scopes
   summary_line: 4 scopes
 score:
-  band: developing
-  composite: 48.6
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 71.2
     catalog_earned_first_party: 12.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 66.8
-    developer_ergonomics: 29.2
+    contract_quality: 74.9
+    developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 54.2
+    operational_transparency: 4.8
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -347,21 +393,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/framethrower/framethrower-2026-10-11T104642.png
 security:
 - kind: authentication
-  name: Framethrower Authentication
+  name: FrameThrower Authentication
   slug: framethrower-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Framethrower Domain Security
+  name: FrameThrower Domain Security
   slug: framethrower-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

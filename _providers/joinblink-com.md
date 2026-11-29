@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 4
-  name: Joinblink Com Agentic Access
+  name: Blink Agentic Access
   operation_count: 51
   slug: joinblink-com-agentic-access
   summary_line: 51 operations · 30 acting · 4 human-in-the-loop
@@ -104,7 +108,7 @@ apis:
   description: The Service Provider Config API from Blink — 1 operation(s) for service provider config.
   name: Blink Service Provider Config API
   slug: joinblink-com-service-provider-config-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/joinblink-com/agentic-access/joinblink-com-agentic-access.yml
@@ -244,8 +248,31 @@ common:
   title: ''
   type: Website
   url: https://www.joinblink.com/
+- group: commercial
+  href: https://artifacts.apis.io/joinblink-com/terms/joinblink-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/joinblink-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/joinblink-com/privacy/joinblink-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/joinblink-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/joinblink-com/eligibility/joinblink-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/joinblink-com-eligibility.yml
 created: '2026-10-28'
 description: 'Blink is an employee communication app for frontline workers — the 200,000+ people in retail, hospitality, healthcare, logistics, and aviation who don''t sit at a desk, don''t have a company email, and aren''t issued a company device. Blink is a digital front door: consumer‑grade, real‑time, two‑way communication that actually reaches your people, plus everything they need to get work done in one tap, from day one to day 1,000. Across 350+ customers implemented since 2019, Blink achieves 87% adoption against an 80% target, 97%+ CSAT, and 99% year‑on‑year retention.'
+finops:
+- has_sources: true
+  method: derived
+  name: Blink Finops
+  primary_unit: seat
+  service_category: ''
+  slug: joinblink-com-finops
+  template: false
 image: https://cdn.prod.website-files.com/673646818ea715450da97028/67f426b35db49131f6dfa79f_blink-preview%20(1).png
 jsonld:
 - class_count: 66
@@ -257,21 +284,21 @@ modified: '2026-10-28'
 name: Blink
 nav: Providers
 network: true
-overview: 'Blink publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Chats API, Feed API, and 8 more. Tagged areas include Company, Employee Experience, MobileFirst, Frontline Workers, and Communications.
+overview: 'Blink publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Access API, Chats API, Feed API, and 8 more. Tagged areas include Company, Employee Experience, Mobile First, Frontline Workers, and Communications.
 
 
   The Blink catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Blink''s developer surface includes authentication, support, pricing, API reference, getting-started guide, documentation, and 24 more developer resources.'
+  Blink''s developer surface includes authentication, support, pricing, API reference, getting-started guide, documentation, and 27 more developer resources.'
 plans:
-- name: Joinblink Com Plans Pricing
+- name: Blink Plans Pricing
   plan_count: 3
   slug: joinblink-com-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Joinblink Com Rate Limits
+  name: Blink Rate Limits
   slug: joinblink-com-rate-limits
 rules:
 - authorship: generated
@@ -287,30 +314,47 @@ rules:
     warn: 2
   slug: joinblink-com-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.45
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 76.8
+    artifact_dirs: 30
+    catalog_earned: 79.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 38.3
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 67.2
-    developer_ergonomics: 30.4
-    discoverability: 79.5
-    operational_transparency: 34.2
+    contract_quality: 74.0
+    developer_ergonomics: 47.0
+    discoverability: 91.1
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.4
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,21 +370,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/joinblink-com/joinblink-com-2026-11-03T134215.png
 security:
 - kind: authentication
-  name: Joinblink Com Authentication
+  name: Blink Authentication
   slug: joinblink-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Joinblink Com Domain Security
+  name: Blink Domain Security
   slug: joinblink-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
@@ -359,7 +403,7 @@ slug: joinblink-com
 tags:
 - Company
 - Employee Experience
-- MobileFirst
+- Mobile First
 - Frontline Workers
 - Communications
 website: https://www.joinblink.com/

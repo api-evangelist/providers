@@ -11,33 +11,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -97,7 +102,7 @@ apis:
   description: Operations for managing server logins and database users including role assignments and permission management.
   name: Sybase Users API
   slug: sybase-users-api
-artifact_total: 57
+artifact_total: 65
 collections:
 - collection_type: postman
   name: Sybase ASE REST Backups API
@@ -145,6 +150,116 @@ collections:
   name: Sybase ASE REST Backups Users API
   slug: open-sybase-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sybase/rules/sybase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sybase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sybase/rules/sybase-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sybase-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sybase/json-ld/sybase-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sybase-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sybase/vocabulary/sybase-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sybase-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sybase/data-model/sybase-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sybase-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/sybase/security/sybase-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sybase-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sybase/errors/sybase-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sybase-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sybase/conformance/sybase-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sybase-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sybase/llms/sybase-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sybase-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-pages-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-pages-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-developer-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sybase/well-known/sybase-accounts-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sybase-accounts-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sybase/well-known/sybase-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sybase-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sybase/hosts/sybase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sybase-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sybase/vendors/sybase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sybase-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sybase/packages/sybase-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sybase-packages.yml
 - group: operate
   href: https://artifacts.apis.io/sybase/rate-limits/sybase-rate-limits.yml
   title: ''
@@ -197,14 +312,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sybase-software
-- group: start
-  title: ''
-  type: Portal
-  url: https://support.sap.com/sybase
-- group: operate
-  title: ''
-  type: Support
-  url: https://support.sap.com/en/product/database.html
 - group: operate
   title: ''
   type: Community
@@ -269,6 +376,14 @@ common:
   title: ''
   type: Pricing
   url: https://www.sap.com/products/data-cloud/sybase-ase.html
+coverage:
+  checked: '2026-11-25'
+  detail: Sybase (SAP ASE, SQL Anywhere, Replication Server) is self-hosted database software documented on help.sap.com as HTML and PDF manuals with no published OpenAPI, AsyncAPI, WSDL or MCP contract for any of its surfaces.
+  evidence:
+  - status: 200
+    url: https://help.sap.com/docs/SAP_ASE
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024'
 description: A collection of APIs and resources for Sybase database systems.
 examples:
@@ -287,12 +402,18 @@ finops:
   slug: sybase-finops
   template: true
 json_schemas:
+- name: BackupCreateRequest
+  property_count: 4
+  slug: sybase-backup-create-request
 - name: Backup
   property_count: 8
   slug: sybase-backup
 - name: BackupCreateRequest
   property_count: 4
   slug: sybase-backupcreaterequest
+- name: CacheMetrics
+  property_count: 5
+  slug: sybase-cache-metrics
 - name: CacheMetrics
   property_count: 5
   slug: sybase-cachemetrics
@@ -304,7 +425,13 @@ json_schemas:
   slug: sybase-configuration
 - name: ConfigurationUpdateRequest
   property_count: 1
+  slug: sybase-configuration-update-request
+- name: ConfigurationUpdateRequest
+  property_count: 1
   slug: sybase-configurationupdaterequest
+- name: DatabaseCreateRequest
+  property_count: 5
+  slug: sybase-database-create-request
 - name: Sybase ASE Database
   property_count: 8
   slug: sybase-database
@@ -319,7 +446,13 @@ json_schemas:
   slug: sybase-error
 - name: LockMetrics
   property_count: 7
+  slug: sybase-lock-metrics
+- name: LockMetrics
+  property_count: 7
   slug: sybase-lockmetrics
+- name: LoginCreateRequest
+  property_count: 4
+  slug: sybase-login-create-request
 - name: Login
   property_count: 6
   slug: sybase-login
@@ -328,10 +461,16 @@ json_schemas:
   slug: sybase-logincreaterequest
 - name: PerformanceMetrics
   property_count: 10
+  slug: sybase-performance-metrics
+- name: PerformanceMetrics
+  property_count: 10
   slug: sybase-performancemetrics
 - name: Sybase ASE Server
   property_count: 9
   slug: sybase-server
+- name: ServerStatus
+  property_count: 9
+  slug: sybase-server-status
 - name: ServerStatus
   property_count: 9
   slug: sybase-serverstatus
@@ -352,13 +491,13 @@ modified: '2026-08-21'
 name: Sybase
 nav: Providers
 network: true
-overview: 'Sybase publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backups API, Configuration API, Databases API, and 9 more. Tagged areas include Database, Enterprise, SAP, and SQL.
+overview: 'Sybase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Backups API, Configuration API, Databases API, and 9 more. Tagged areas include Database, Enterprise, SAP, and SQL.
 
 
   The Sybase catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sybase''s developer surface includes authentication, developer portal, support, engineering blog, documentation, getting-started guide, changelog, and 22 more developer resources.'
+  Sybase''s developer surface includes authentication, engineering blog, documentation, getting-started guide, changelog, signup flow, Stack Overflow tag, and 42 more developer resources.'
 plans:
 - name: Sybase Plans Pricing
   plan_count: 0
@@ -394,38 +533,57 @@ rules:
   slug: sybase-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.83
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 39.5
+    artifact_dirs: 36
+    catalog_earned: 49.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 38.2
-    contract_governance: 13.6
-    contract_quality: 53.8
-    developer_ergonomics: 41.7
-    discoverability: 51.8
-    operational_transparency: 34.2
-  previous_composite: 42.3
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 67.3
+    developer_ergonomics: 29.8
+    discoverability: 62.5
+    operational_transparency: 33.3
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

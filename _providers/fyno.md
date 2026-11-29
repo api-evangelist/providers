@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -221,6 +225,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/fyno-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/fyno/compliance/fyno-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fyno-compliance.yml
 created: '2026-06-12'
 description: Fyno is a notification routing and orchestration platform that provides a single unified REST API for sending and managing notifications across 10+ communication channels including email, SMS, push, WhatsApp, in-app, RCS, voice, and iMessage. Engineering teams integrate once to gain access to 100+ pre-built provider integrations, a no-code workflow builder, and an advanced routing engine with automated throttling. The platform provides detailed analytics, delivery tracking, user profile management, suppression lists, and campaign management capabilities with a 99.99% uptime SLA. Fyno also includes Fyno Verify (OTP/TOTP authentication) and Fyno Shorty (URL shortener) as bundled services.
 examples:
@@ -262,18 +271,18 @@ modified: '2026-09-16'
 name: Fyno
 nav: Providers
 network: true
-overview: 'Fyno publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fire an Event API, Verify API, Manage User Profiles API, and 7 more. Tagged areas include Notification, Messaging, Communications, Push Notifications, and Email.
+overview: 'Fyno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Fire an Event API, Verify API, Manage User Profiles API, and 7 more. Tagged areas include Notification, Messaging, Communications, Push Notifications, and Email.
 
 
   The Fyno catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fyno''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, changelog, and 14 more developer resources.'
+  Fyno''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, changelog, and 15 more developer resources.'
 plans:
 - name: Fyno Plans Pricing
   plan_count: 5
   slug: fyno-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 6
   name: Fyno Rate Limits
@@ -292,23 +301,40 @@ rules:
   slug: fyno-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 43.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 71.4
+    contract_quality: 77.8
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 40.0
+    operational_transparency: 38.1
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -321,9 +347,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

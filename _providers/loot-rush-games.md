@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://third-party.lootrush.com
@@ -173,14 +177,14 @@ modified: '2026-07-20'
 name: Loot Rush Games
 nav: Providers
 network: true
-overview: 'Loot Rush Games publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connect API, History API, MCP API, and 1 more. Tagged areas include Company, Cryptocurrency, Blockchain, Gaming, and Fintech.
+overview: 'Loot Rush Games publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Connect API, History API, MCP API, and 1 more. Tagged areas include Company, Cryptocurrency, Blockchain, Gaming, and Fintech.
 
 
   The Loot Rush Games catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Loot Rush Games'' developer surface includes documentation, API reference, getting-started guide, authentication, support, and 14 more developer resources.'
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -196,9 +200,26 @@ rules:
   slug: loot-rush-games-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 36.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.15
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -208,11 +229,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 50.5
+    contract_quality: 57.3
     developer_ergonomics: 56.5
     discoverability: 71.7
-    operational_transparency: 10.5
-  previous_composite: 36.1
+    operational_transparency: 11.9
+  previous_composite: 37.1
   provenance:
     conformance: derived
     contracts:
@@ -227,9 +248,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -264,6 +285,5 @@ tags:
 - Payments
 - Withdrawals
 - MCP
-- Agent Ready
 website: https://www.lootrush.com/
 ---

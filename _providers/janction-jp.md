@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 45
+- acting_count: 44
   human_in_the_loop: 2
-  name: Janction Jp Agentic Access
+  name: janction-jp Agentic Access
   operation_count: 80
   slug: janction-jp-agentic-access
-  summary_line: 80 operations · 45 acting · 2 human-in-the-loop
+  summary_line: 80 operations · 44 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://render.janction.jp
@@ -62,11 +66,13 @@ apis:
   slug: janction-jp-batches-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Billing API from janction-jp — 13 operation(s) for billing.
   name: janction-jp Billing API
   slug: janction-jp-billing-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Capabilities API from janction-jp — 1 operation(s) for capabilities.
   name: janction-jp Capabilities API
   slug: janction-jp-capabilities-api
@@ -97,11 +103,13 @@ apis:
   slug: janction-jp-files-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from janction-jp — 1 operation(s) for health.
   name: janction-jp Health API
   slug: janction-jp-health-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The JANCTION Render API API from janction-jp — 1 operation(s) for janction render api.
   name: janction-jp JANCTION Render API
   slug: janction-jp-janction-render-api-api
@@ -127,11 +135,13 @@ apis:
   slug: janction-jp-me-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Outcomes API from janction-jp — 2 operation(s) for outcomes.
   name: janction-jp Outcomes API
   slug: janction-jp-outcomes-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from janction-jp — 1 operation(s) for pricing.
   name: janction-jp Pricing API
   slug: janction-jp-pricing-api
@@ -152,6 +162,7 @@ apis:
   slug: janction-jp-start-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from janction-jp — 1 operation(s) for stats.
   name: janction-jp Stats API
   slug: janction-jp-stats-api
@@ -172,10 +183,11 @@ apis:
   slug: janction-jp-ui-api
 - baseURL: https://render.janction.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Uploads API from janction-jp — 3 operation(s) for uploads.
   name: janction-jp Uploads API
   slug: janction-jp-uploads-api
-artifact_total: 38
+artifact_total: 39
 common:
 - group: agent
   href: https://artifacts.apis.io/janction-jp/agentic-access/janction-jp-agentic-access.yml
@@ -318,8 +330,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/JasmyLab-JANCTION
+- group: commercial
+  href: https://artifacts.apis.io/janction-jp/terms/janction-jp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/janction-jp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/janction-jp/privacy/janction-jp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/janction-jp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/janction-jp/eligibility/janction-jp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/janction-jp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/janction-jp/ai-preferences/janction-jp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/janction-jp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/janction-jp/data-license/janction-jp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/janction-jp-data-license.yml
 created: '2026-10-30'
 description: JANCTION Render is a cloud GPU rendering service for Blender, offering an HTTP API and MCP server that AI agents can call to render .blend files, scripts, or 3D assets into frames or video. The platform provides free starter keys, per‑GPU‑second pricing, and returns preview verdicts to help improve renders. It supports multiple Blender versions, various file formats, and integrates with AI tools like Claude and ChatGPT.
+finops:
+- has_sources: true
+  method: derived
+  name: janction-jp Finops
+  primary_unit: ''
+  service_category: ''
+  slug: janction-jp-finops
+  template: true
 image: https://render.janction.jp/og/en/index.png
 json_schemas:
 - name: Body_create_drop_v1_drops_post
@@ -345,21 +390,21 @@ modified: '2026-10-30'
 name: janction-jp
 nav: Providers
 network: true
-overview: 'janction-jp publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Batches API, Billing API, and 22 more. Tagged areas include Company, Rendering, GPU, Blender, and Artificial Intelligence.
+overview: 'janction-jp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Assets API, Batches API, Billing API, and 22 more. Tagged areas include Company, Rendering, GPU, Blender, and Artificial Intelligence.
 
 
   The janction-jp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  janction-jp''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 23 more developer resources.'
+  janction-jp''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 28 more developer resources.'
 plans:
-- name: Janction Jp Plans Pricing
+- name: janction-jp Plans Pricing
   plan_count: 3
   slug: janction-jp-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Janction Jp Rate Limits
+  name: janction-jp Rate Limits
   slug: janction-jp-rate-limits
 rules:
 - authorship: generated
@@ -375,29 +420,52 @@ rules:
     warn: 2
   slug: janction-jp-rules
 scopes:
-- name: Janction Jp Scopes
+- name: janction-jp Scopes
   scope_count: 0
   slug: janction-jp-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.44
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 59.3
-    developer_ergonomics: 42.1
-    discoverability: 65.0
-    operational_transparency: 50.0
-  previous_composite: 59.3
+    contract_quality: 66.9
+    developer_ergonomics: 58.8
+    discoverability: 85.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -413,22 +481,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/janction-jp/janction-jp-2026-11-03T134119.png
 security:
 - kind: authentication
-  name: Janction Jp Authentication
+  name: janction-jp Authentication
   slug: janction-jp-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Janction Jp Domain Security
+  name: janction-jp Domain Security
   slug: janction-jp-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

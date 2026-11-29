@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 52.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -55,8 +59,8 @@ apis:
   description: The budgets API from Standard Metrics — 1 operation(s) for budgets.
   name: Standard Metrics Budgets API
   slug: standard-metrics-budgets-api
-- baseURL: https://api.standardmetrics.io/v1
-  baseurl_source: declared
+- baseURL: https://app.standardmetrics.io
+  baseurl_source: contract
   description: The cap_table API from Standard Metrics — 10 operation(s) for cap_table.
   name: Standard Metrics Cap Table API
   slug: standard-metrics-cap-table-api
@@ -105,8 +109,8 @@ apis:
   description: The notes API from Standard Metrics — 1 operation(s) for notes.
   name: Standard Metrics Notes API
   slug: standard-metrics-notes-api
-- baseURL: https://api.standardmetrics.io/v1
-  baseurl_source: declared
+- baseURL: https://api.standardmetrics.io
+  baseurl_source: contract
   description: The O API from Standard Metrics — 1 operation(s) for o.
   name: Standard Metrics O API
   slug: standard-metrics-o-api
@@ -312,6 +316,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/standard-metrics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/standard-metrics/terms/standard-metrics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/standard-metrics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/standard-metrics/privacy/standard-metrics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/standard-metrics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/standard-metrics/compliance/standard-metrics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/standard-metrics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/standard-metrics/eligibility/standard-metrics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/standard-metrics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/standard-metrics/ai-preferences/standard-metrics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/standard-metrics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/standard-metrics/data-license/standard-metrics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/standard-metrics-data-license.yml
 created: '2026-07-17'
 description: Standard Metrics is an AI-driven portfolio management platform for venture capital and private equity firms. It centralizes portfolio company performance data, financial metrics, documents, cap-table and investment data, and notes so investors can streamline portfolio reviews, audits, and LP reporting while reducing the reporting burden on portfolio companies. Standard Metrics exposes a REST API (OAuth2 client-credentials, Bearer tokens) covering companies, metrics, budgets, documents, funds, information requests, notes, users, and a beta Investment Data API for cap-table financing events, securities, share classes, and transactions. It also publishes two official remote MCP servers that connect Claude, ChatGPT, and other LLM clients directly to firm data.
 image: https://standardmetrics.io/wp-content/uploads/2024/07/Standard-Metrics-Thumbnail.jpg
@@ -324,14 +358,14 @@ modified: '2026-10-06'
 name: Standard Metrics
 nav: Providers
 network: true
-overview: 'Standard Metrics publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Budgets API, Cap Table API, Companies API, and 11 more. Tagged areas include Company, Venture Capital, Private Equity, Portfolio Management, and Financial Data.
+overview: 'Standard Metrics publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Budgets API, Cap Table API, Companies API, and 11 more. Tagged areas include Company, Venture Capital, Private Equity, Portfolio Management, and Financial Data.
 
 
   The Standard Metrics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Standard Metrics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 25 more developer resources.'
-random_paper: 21
+  Standard Metrics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 31 more developer resources.'
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Standard Metrics Rate Limits
@@ -356,9 +390,26 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 60.6
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 54.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.17
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -366,13 +417,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 48.8
+    contract_quality: 53.0
     developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 44.7
-  previous_composite: 60.6
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -392,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

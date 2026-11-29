@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -160,7 +164,7 @@ apis:
   description: The Template API from Namirial — 6 operation(s) for template.
   name: Namirial Template API
   slug: namirial-template-api
-artifact_total: 46
+artifact_total: 86
 common:
 - group: agent
   href: https://artifacts.apis.io/namirial/agentic-access/namirial-agentic-access.yml
@@ -349,16 +353,113 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/namirial/
+- group: other
+  href: https://artifacts.apis.io/namirial/privacy/namirial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/namirial-privacy-policy.yml
 created: '2026-10-18'
 description: Namirial is a European digital trust services company and qualified trust service provider. Its own site describes products for customer identification and identity verification (Namirial Onboarding), electronic signatures, digital identity wallets (Wallet Gateway, Wallet App), and related trust and compliance services for large enterprises, SMEs and public administration. It publishes product documentation, developer SDK docs (Android, iOS, Windows) and a Connectors APIs reference.
+finops:
+- has_sources: true
+  method: derived
+  name: Namirial Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: namirial-finops
+  template: false
 image: https://www.namirial.com/wp-content/uploads/cropped-favicon-namirial-360x360.png
 json_schemas:
+- name: AuthorizationWhoAmIResponse
+  property_count: 9
+  slug: namirial-authorization-who-am-iresponse
+- name: AutomaticProfileGetAllResponse
+  property_count: 2
+  slug: namirial-automatic-profile-get-all-response
+- name: ClientInstance
+  property_count: 2
+  slug: namirial-client-instance
 - name: CreateProcessDraftRequest
   property_count: 6
   slug: namirial-create-process-draft-request
+- name: DraftActivityReplaceRequest
+  property_count: 3
+  slug: namirial-draft-activity-replace-request
+- name: DraftCreateRequest
+  property_count: 19
+  slug: namirial-draft-create-request
+- name: DraftFindRequest
+  property_count: 4
+  slug: namirial-draft-find-request
+- name: DraftGetConfigurationResponse
+  property_count: 16
+  slug: namirial-draft-get-configuration-response
+- name: DraftGetResponse
+  property_count: 4
+  slug: namirial-draft-get-response
+- name: DraftSendResponse
+  property_count: 2
+  slug: namirial-draft-send-response
+- name: DraftUpdateRequest
+  property_count: 17
+  slug: namirial-draft-update-request
+- name: EnvelopeActivityDeleteRequest
+  property_count: 1
+  slug: namirial-envelope-activity-delete-request
+- name: EnvelopeActivityReplaceRequest
+  property_count: 3
+  slug: namirial-envelope-activity-replace-request
+- name: EnvelopeBulkFindRequest
+  property_count: 8
+  slug: namirial-envelope-bulk-find-request
+- name: EnvelopeBulkGetResponse
+  property_count: 2
+  slug: namirial-envelope-bulk-get-response
+- name: EnvelopeBulkRemindResponse
+  property_count: 4
+  slug: namirial-envelope-bulk-remind-response
+- name: EnvelopeBulkRestartExpiredRequest
+  property_count: 3
+  slug: namirial-envelope-bulk-restart-expired-request
+- name: EnvelopeBulkSendRequest
+  property_count: 15
+  slug: namirial-envelope-bulk-send-request
+- name: EnvelopeBulkSendResponse
+  property_count: 2
+  slug: namirial-envelope-bulk-send-response
 - name: EnvelopeDetailResponse
   property_count: 6
   slug: namirial-envelope-detail-response
+- name: EnvelopeFindRequest
+  property_count: 10
+  slug: namirial-envelope-find-request
+- name: EnvelopeGetConfigurationResponse
+  property_count: 12
+  slug: namirial-envelope-get-configuration-response
+- name: EnvelopeGetResponse
+  property_count: 7
+  slug: namirial-envelope-get-response
+- name: EnvelopeRemindResponse
+  property_count: 4
+  slug: namirial-envelope-remind-response
+- name: EnvelopeRestartExpiredRequest
+  property_count: 3
+  slug: namirial-envelope-restart-expired-request
+- name: EnvelopeSendRequest
+  property_count: 15
+  slug: namirial-envelope-send-request
+- name: FileDeleteRequest
+  property_count: 1
+  slug: namirial-file-delete-request
+- name: FilePrepareRequest
+  property_count: 3
+  slug: namirial-file-prepare-request
+- name: FilePrepareResponse
+  property_count: 2
+  slug: namirial-file-prepare-response
+- name: FileUploadResponse
+  property_count: 1
+  slug: namirial-file-upload-response
 - name: GetProcessResponse
   property_count: 5
   slug: namirial-get-process-response
@@ -368,9 +469,42 @@ json_schemas:
 - name: Instance
   property_count: 6
   slug: namirial-instance
+- name: LicenseGetResponse
+  property_count: 5
+  slug: namirial-license-get-response
+- name: OrganizationInstance
+  property_count: 2
+  slug: namirial-organization-instance
 - name: Organization
   property_count: 4
   slug: namirial-organization
+- name: SealingCertificateGetAllResponse
+  property_count: 1
+  slug: namirial-sealing-certificate-get-all-response
+- name: TeamGetAllResponse
+  property_count: 1
+  slug: namirial-team-get-all-response
+- name: TeamReplaceRequest
+  property_count: 1
+  slug: namirial-team-replace-request
+- name: TemplateCreateDraftRequest
+  property_count: 1
+  slug: namirial-template-create-draft-request
+- name: TemplateFindRequest
+  property_count: 2
+  slug: namirial-template-find-request
+- name: TemplateFindResponse
+  property_count: 1
+  slug: namirial-template-find-response
+- name: TemplateGetConfigurationResponse
+  property_count: 16
+  slug: namirial-template-get-configuration-response
+- name: TemplateGetElementsResponse
+  property_count: 2
+  slug: namirial-template-get-elements-response
+- name: TemplateGetResponse
+  property_count: 4
+  slug: namirial-template-get-response
 jsonld:
 - class_count: 28
   name: Namirial Context
@@ -381,18 +515,18 @@ modified: '2026-10-18'
 name: Namirial
 nav: Providers
 network: true
-overview: 'Namirial publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Authorization API, Automatic Profile API, and 19 more. Tagged areas include Company, Digital Trust, E-Signature, Identity Verification, and Digital Identity.
+overview: 'Namirial publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Auth API, Authorization API, Automatic Profile API, and 19 more. Tagged areas include Company, Digital Trust, E-Signature, Identity Verification, and Digital Identity.
 
 
   The Namirial catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Namirial''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, support, and 33 more developer resources.'
+  Namirial''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, support, and 34 more developer resources.'
 plans:
 - name: Namirial Plans Pricing
   plan_count: 3
   slug: namirial-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Namirial Rate Limits
@@ -416,30 +550,47 @@ scopes:
   slug: namirial-scopes
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.21
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 77.8
+    artifact_dirs: 41
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 1.3
   facets:
-    access_clarity: 40.8
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 60.2
-    developer_ergonomics: 50.6
-    discoverability: 79.5
-    operational_transparency: 28.9
+    contract_quality: 65.6
+    developer_ergonomics: 73.2
+    discoverability: 91.1
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.2
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -455,10 +606,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 154
+- acting_count: 106
   human_in_the_loop: 8
-  name: Runloop Ai Agentic Access
-  operation_count: 302
+  name: Runloop Agentic Access
+  operation_count: 200
   slug: runloop-ai-agentic-access
-  summary_line: 302 operations · 154 acting · 8 human-in-the-loop
+  summary_line: 200 operations · 106 acting · 8 human-in-the-loop
 api_count: 14
 apis:
 - baseURL: https://api.runloop.ai
@@ -660,7 +664,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Runloop Ai Finops
+  name: Runloop Finops
   primary_unit: gb-hr
   service_category: ''
   slug: runloop-ai-finops
@@ -735,7 +739,7 @@ modified: '2026-05-25'
 name: Runloop
 nav: Providers
 network: true
-overview: 'Runloop publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Axons API, Benchmark API, and 21 more. Tagged areas include Artificial Intelligence, AI Agents, Coding Agents, Sandbox, and Devboxes.
+overview: 'Runloop publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agents API, Axons API, Benchmark API, and 21 more. Tagged areas include Artificial Intelligence, AI Agents, Coding Agents, Sandbox, and Devboxes.
 
 
   The Runloop catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -743,16 +747,16 @@ overview: 'Runloop publishes 24 API contracts indexed on the [APIs.io](https://a
 
   Runloop''s developer surface includes authentication, documentation, API reference, developer portal, signup flow, pricing, engineering blog, and 58 more developer resources.'
 plans:
-- name: Runloop Ai Plans Pricing
+- name: Runloop Plans Pricing
   plan_count: 11
   slug: runloop-ai-plans-pricing
-- name: Runloop Ai Price Estimates
+- name: Runloop Price Estimates
   plan_count: 0
   slug: runloop-ai-price-estimates
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Runloop Ai Rate Limits
+  name: Runloop Rate Limits
   slug: runloop-ai-rate-limits
 rules:
 - authorship: generated
@@ -780,9 +784,26 @@ rules:
   slug: runloop-ai-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -790,13 +811,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 27.3
-    contract_quality: 67.3
+    contract_quality: 73.3
     developer_ergonomics: 65.5
-    discoverability: 71.4
-    operational_transparency: 31.6
-  previous_composite: 60.3
+    discoverability: 78.6
+    operational_transparency: 33.3
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     contracts:
@@ -810,8 +831,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -819,15 +840,15 @@ score:
 screenshot: https://apis.io/screenshots/runloop-ai/runloop-ai-2026-06-20T193255.png
 security:
 - kind: authentication
-  name: Runloop Ai Authentication
+  name: Runloop Authentication
   slug: runloop-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Runloop Ai Domain Security
+  name: Runloop Domain Security
   slug: runloop-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Runloop Ai Trust Center
+  name: Runloop Trust Center
   slug: runloop-ai-trust-center
   summary_line: SOC 2, HIPAA, FedRAMP, GDPR
 slug: runloop-ai

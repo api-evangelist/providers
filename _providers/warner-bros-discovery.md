@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 0
-  name: Warner Bros Discovery Agentic Access
+  name: Warner Bros. Discovery Agentic Access
   operation_count: 7
   slug: warner-bros-discovery-agentic-access
-  summary_line: 7 operations · 3 acting
+  summary_line: 7 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://partnerhub.warnermedia.com
@@ -162,12 +166,12 @@ created: '2026-03-21'
 description: Warner Bros. Discovery is a leading global media and entertainment company that creates and distributes the world's most differentiated and complete portfolio of branded content across television, film, and streaming. WBD operates the Max streaming platform, Warner Bros. film studio, HBO, CNN, Discovery, TNT, TBS, and many other brands. The company provides content partner APIs for media supply chain integration and maintains open source projects through its engineering teams.
 examples:
 - key_count: 2
-  name: Warner Bros Discovery Listdeliveries Example
+  name: Warner Bros. Discovery Listdeliveries Example
   slug: warner-bros-discovery-listDeliveries-example
 finops:
 - has_sources: true
   method: generated
-  name: Warner Bros Discovery Finops
+  name: Warner Bros. Discovery Finops
   primary_unit: ''
   service_category: Entertainment / Media
   slug: warner-bros-discovery-finops
@@ -178,7 +182,7 @@ json_schemas:
   property_count: 8
   slug: warner-bros-discovery-content
 json_structures:
-- name: Warner Bros Discovery Content Structure
+- name: Warner Bros. Discovery Content Structure
   property_count: 0
   slug: warner-bros-discovery-content-structure
 jsonld:
@@ -191,7 +195,7 @@ modified: '2026-05-19'
 name: Warner Bros. Discovery
 nav: Providers
 network: true
-overview: 'Warner Bros. Discovery publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Deliveries API, Metadata API, and 1 more. Tagged areas include Entertainment, Media, Streaming, Content, and Television.
+overview: 'Warner Bros. Discovery publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Assets API, Deliveries API, Metadata API, and 1 more. Tagged areas include Entertainment, Media, Streaming, Content, and Television.
 
 
   The Warner Bros. Discovery catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -199,13 +203,13 @@ overview: 'Warner Bros. Discovery publishes 4 API contracts indexed on the [APIs
 
   Warner Bros. Discovery''s developer surface includes authentication, developer portal, documentation, and 13 more developer resources.'
 plans:
-- name: Warner Bros Discovery Plans Pricing
+- name: Warner Bros. Discovery Plans Pricing
   plan_count: 1
   slug: warner-bros-discovery-plans-pricing
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Warner Bros Discovery Rate Limits
+  name: Warner Bros. Discovery Rate Limits
   slug: warner-bros-discovery-rate-limits
 rules:
 - authorship: generated
@@ -232,13 +236,30 @@ rules:
     warn: 4
   slug: warner-bros-discovery-rules
 scopes:
-- name: Warner Bros Discovery Scopes
+- name: Warner Bros. Discovery Scopes
   scope_count: 4
   slug: warner-bros-discovery-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: thin
-  composite: 32.3
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.38
   coverage:
     artifact_dirs: 21
     catalog_earned: 66.4
@@ -248,13 +269,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 58.8
+    contract_quality: 64.0
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.3
+    operational_transparency: 9.5
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -267,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -277,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/warner-bros-discovery/warner-bros-discovery-2026-06-20T201227.png
 security:
 - kind: authentication
-  name: Warner Bros Discovery Authentication
+  name: Warner Bros. Discovery Authentication
   slug: warner-bros-discovery-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Warner Bros Discovery Domain Security
+  name: Warner Bros. Discovery Domain Security
   slug: warner-bros-discovery-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: warner-bros-discovery

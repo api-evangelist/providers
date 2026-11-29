@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -131,6 +135,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/jet2-llms.txt
+- group: other
+  href: https://artifacts.apis.io/jet2/privacy/jet2-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jet2-privacy-policy.yml
 created: '2026-07-28'
 description: 'Jet2 plc (London Stock Exchange: JET2, formerly Dart Group plc) is a British leisure travel group headquartered at Low Fare Finder House, Leeds Bradford Airport, Yeadon, Leeds, West Yorkshire — an address confirmed verbatim in the Extended Validation TLS certificate served by www.jet2.com, issued to "JET2.COM LIMITED", company serial number 02739537, jurisdiction GB. Its home market is the United Kingdom. The group combines two businesses that are unusual in this sector for being deliberately fused: Jet2.com (IATA code LS, ICAO code EXS), the UK''s third-largest airline, and Jet2holidays, the UK''s largest ATOL holder and leading provider of ATOL-protected package holidays to the Mediterranean, the Canary Islands and European city destinations. For the year ended 31 March 2026 the group reported revenue of £7,482.1 million, operating profit of £439.6 million and a record 20.83 million passengers, flying from 14 UK airport bases including newly added London Luton and London
   Gatwick, with more than 63% of flown passengers buying an end-to-end package holiday and 155 Airbus A321neo aircraft on order. Jet2holidays sells through its own website and through more than 2,500 independent UK travel agent partners, and carries ABTA number Y1256. Where Jet2 sits in the distribution chain is the point of this record. Like easyJet and Ryanair, Jet2.com was built with no Global Distribution System dependency at all: it never filed fares into the GDS rail that Amadeus, Sabre and Travelport have intermediated for forty years, and it therefore never needed IATA''s New Distribution Capability as a remedy. Travelport supports Jet2 in Smartpoint only as a "Direct Payment Carrier" — its low-cost-carrier workaround — point-to-point only, no connecting flights, and with no post-booking change or cancellation possible through the GDS at all ("Requests for changes must be made directly through Jet2"). In June 2025 Jet2.com signed a distribution agreement with airline technology company
@@ -146,13 +155,24 @@ network: true
 overview: 'Jet2 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United Kingdom, Aviation, Airlines, and Low Cost Carrier.
 
 
-  Jet2''s developer surface includes engineering blog and 20 more developer resources.'
-random_paper: 13
+  Jet2''s developer surface includes engineering blog and 21 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 7.0
+  composite: 6.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.56
+      facet: regulatory
+      mean: 20.4
+      score: 3.3
+      weight: 0.15
+    base: 9.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.64
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,12 +180,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -174,15 +194,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 7.0
+  previous_composite: 6.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

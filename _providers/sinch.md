@@ -18,160 +18,709 @@ agent_readiness:
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.2
-  scored_at: '2026-11-06'
+  score: 74.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 299
-  human_in_the_loop: 68
+- acting_count: 256
+  human_in_the_loop: 13
   name: Sinch Agentic Access
-  operation_count: 550
+  operation_count: 473
   slug: sinch-agentic-access
-  summary_line: 550 operations · 299 acting · 68 human-in-the-loop
+  summary_line: 473 operations · 256 acting · 13 human-in-the-loop
 api_count: 25
 apis:
 - baseURL: https://{region}.conversation.api.sinch.com
   baseurl_source: declared
   description: 'One API for messaging across SMS, RCS, WhatsApp, Viber, Messenger, Instagram, Telegram and other channels: send and receive messages, manage apps, contacts and conversations. The recommended starting '
   name: Sinch Conversation API
+  phrasing_intents:
+  - id: Messages_SendMessage
+    intent: Send a message to a contact
+    question: How do I send a text to a WhatsApp number through Conversation API?
+  - id: Messages_UpdateMessageMetadata
+    intent: Update a message's metadata
+    question: How do I attach metadata to a message after it's sent?
+  - id: Messages_GetMessage
+    intent: Get a sent or received message
+    question: What did a specific message in my project say?
+  - id: Messages_DeleteMessage
+    intent: Delete a message from storage
+    question: Can I remove a message from Conversation API storage?
+  - id: Messages_ListMessages
+    intent: List messages in a project
+    question: Which messages have been sent or received in my project?
+  - id: Messages_ListMessagesByChannelIdentity
+    intent: Get the last message to a channel identity
+    question: What was the most recent message sent to a WhatsApp number?
+  - id: App_ListApps
+    intent: List Conversation API apps in a project
+    question: Which Conversation API apps exist in my project?
+  - id: App_CreateApp
+    intent: Create a Conversation API app
+    question: How do I create a new app to send messages on WhatsApp?
+  phrasing_ops: 42
   slug: sinch-conversation-api
 - baseURL: https://{region}.conversationbatch.api.sinch.com
   baseurl_source: declared
   description: Send Conversation API messages and run contact and consent operations in bulk.
   name: Sinch Conversation Batch API
+  phrasing_intents:
+  - id: Batch_SendBatch
+    intent: Send a batch of messages to many recipients
+    question: How do I send the same message to a large list of recipients in one request?
+  - id: Batch_CancelBatch
+    intent: Cancel scheduled messages
+    question: Can I cancel a message batch I scheduled for later?
+  - id: Batch_GetBatchStatusesByMetadata
+    intent: Get the status of message batches by metadata
+    question: How do I check the status of several message batches that share a metadata key?
+  - id: Batch_GetBatchStatus
+    intent: Get the status of one message batch
+    question: Has a specific message batch been sent yet?
+  - id: Batch_CreateContacts
+    intent: Create a batch of contacts
+    question: How do I add a large number of contacts to Conversation API at once?
+  - id: Batch_DeleteContacts
+    intent: Delete a batch of contacts
+    question: How do I remove a large number of contacts from Conversation API in one request?
+  - id: Batch_InsertConsents
+    intent: Insert consent records for many identifications
+    question: How do I store consent records for many phone numbers in one request?
+  phrasing_ops: 7
   slug: sinch-conversation-batch-api
 - baseURL: https://{region}.template.api.sinch.com
   baseurl_source: declared
   description: Create and manage omnichannel message templates for the Conversation API.
   name: Sinch Template Management API v2
+  phrasing_intents:
+  - id: Templates_v2_ListTemplates
+    intent: List message templates in a project
+    question: Which message templates are available in my Conversation API project?
+  - id: Templates_v2_CreateTemplate
+    intent: Create a message template
+    question: How do I create a new template for a Conversation API project?
+  - id: Templates_v2_ListTranslations
+    intent: List translations of a template
+    question: What language translations exist for one of my templates?
+  - id: Templates_v2_UpdateTemplate
+    intent: Update a message template
+    question: How do I change the text of an existing template?
+  - id: Templates_v2_GetTemplate
+    intent: Get a message template
+    question: What does a particular template contain, including its translations?
+  - id: Templates_v2_DeleteTemplate
+    intent: Delete a message template
+    question: How do I delete a template I no longer use?
+  phrasing_ops: 6
   slug: sinch-template-management-api
 - baseURL: https://{region}.sms.api.sinch.com
   baseurl_source: declared
   description: 'The standalone SMS API: batches, delivery reports, inbounds and groups. End of sale for new integrations; new integrations should use the Conversation API, which supports SMS alongside other channels.'
   name: Sinch SMS API (end of sale)
+  phrasing_intents:
+  - id: RetrieveGroup
+    intent: Get a group by ID
+    question: How do I look up a group's members by its ID?
+  - id: ReplaceGroup
+    intent: Replace a group's members and settings
+    question: How do I overwrite a group's members and auto-update setting?
+  - id: UpdateGroup
+    intent: Add, remove or rename a group
+    question: How do I add a phone number to an existing group?
+  - id: deleteGroup
+    intent: Delete a group
+    question: How do I delete a group I no longer need?
+  - id: GetBatchMessage
+    intent: Get a batch message
+    question: How do I look up a batch message by its ID?
+  - id: ReplaceBatch
+    intent: Replace a batch's parameters
+    question: How do I overwrite all parameters of a batch?
+  - id: UpdateBatchMessage
+    intent: Update a batch's parameters
+    question: How do I change the sender or text of a batch?
+  - id: CancelBatchMessage
+    intent: Cancel a batch message
+    question: How do I cancel a batch that's still being delivered?
+  phrasing_ops: 20
   slug: sinch-sms-api
 - baseURL: https://api.ci.mblox.com/ep/v2
   baseurl_source: declared
   description: Send MMS messages.
   name: Sinch MMS API
+  phrasing_intents:
+  - id: MMS
+    intent: Send an MMS message
+    question: How do I send an MMS picture message to a phone number?
+  phrasing_ops: 1
   slug: sinch-mms-api
 - baseURL: https://voice.api.sinch.com
   baseurl_source: declared
   description: Place and control voice calls, conferences and call batches (version 2).
   name: Sinch Voice API v2
+  phrasing_intents:
+  - id: listCalls
+    intent: List voice calls made with the project
+    question: Which calls did my project make last month?
+  - id: createCall
+    intent: Make an outbound voice call
+    question: How do I dial a single person with Sinch Voice?
+  - id: getCallById
+    intent: Get a voice call by ID
+    question: What happened during a specific call?
+  - id: patchCallById
+    intent: Control an ongoing call by ID
+    question: How do I play a message on a call that's already connected?
+  - id: patchCallBySessionAndName
+    intent: Control a call by session and call name
+    question: How do I interact with a call by its name inside a session?
+  - id: getSessionById
+    intent: Get a call session's details
+    question: What calls are in a particular session?
+  - id: createBatch
+    intent: Queue a batch of outbound calls
+    question: How do I dial many people in one batch?
+  - id: stopBatchProcessing
+    intent: Stop a batch of calls from starting
+    question: How do I stop a batch of calls before any are dialed?
+  phrasing_ops: 17
   slug: sinch-voice-v2-api
 - baseURL: https://calling.api.sinch.com
   baseurl_source: declared
   description: Place and control voice calls and conferences, and manage callbacks (version 1).
   name: Sinch Voice API v1
+  phrasing_intents:
+  - id: Callouts
+    intent: Place an outbound call to a phone number
+    question: How do I place an outbound call from my server?
+  - id: Calling_UpdateCall
+    intent: Manage an ongoing call
+    question: Can I play a sound on a connected call?
+  - id: Calling_GetCallResult
+    intent: Get a call's status
+    question: Has a call I made completed?
+  - id: Calling_ManageCallWithCallLeg
+    intent: Play or say on one leg of a call
+    question: Can I play a file on just one side of a call?
+  - id: Calling_GetConferenceInfo
+    intent: Get conference details
+    question: What participants are in a conference?
+  - id: Calling_KickConferenceAll
+    intent: Remove everyone from a conference
+    question: How do I end a conference by kicking all participants?
+  - id: Calling_ManageConferenceParticipant
+    intent: Mute, hold or play music to a conference participant
+    question: Can I mute a participant in a conference?
+  - id: Calling_KickConferenceParticipant
+    intent: Remove one participant from a conference
+    question: Can I drop a single caller from a conference?
+  phrasing_ops: 14
   slug: sinch-voice-api
 - baseURL: https://verification.api.sinch.com
   baseurl_source: declared
   description: Verify phone numbers by SMS, flash call, phone call or data verification.
   name: Sinch Verification API
+  phrasing_intents:
+  - id: StartVerification
+    intent: Start a phone number verification
+    question: How do I start a phone number verification from my backend?
+  - id: ReportVerificationByIdentity
+    intent: Report a verification code by phone number
+    question: How do I send the SMS code a user received back to Sinch?
+  - id: ReportVerificationById
+    intent: Report a verification code by ID
+    question: Can I submit the code a user typed in to confirm a verification?
+  - id: VerificationStatusById
+    intent: Get a verification result by ID
+    question: Did a verification with a given ID succeed?
+  - id: VerificationStatusByIdentity
+    intent: Get a verification result by phone number and method
+    question: Has the verification for this phone number using a specific method already finished?
+  - id: VerificationStatusByReference
+    intent: Get a verification result by reference
+    question: Can I look up a verification result using a custom reference?
+  phrasing_ops: 6
   slug: sinch-verification-api
 - baseURL: https://numbers.api.sinch.com
   baseurl_source: declared
   description: Search for, rent, configure and release phone numbers.
   name: Sinch Numbers API
+  phrasing_intents:
+  - id: NumberService_RentNumber
+    intent: Rent a specific number (deprecated)
+    question: How do I rent a specific US local number with the deprecated rent endpoint?
+  - id: NumberService_RentAnyNumber
+    intent: Rent the first available US local number matching criteria
+    question: Can I rent whichever US local number comes first without reviewing it, using the deprecated rent-any endpoint?
+  - id: NumberService_ListActiveNumbers
+    intent: List a project's active numbers
+    question: Which phone numbers are active in my project?
+  - id: NumberService_UpdateActiveNumber
+    intent: Update an active number
+    question: Can I rename an active number?
+  - id: NumberService_GetActiveNumber
+    intent: Retrieve an active number
+    question: What are the details of one active number in my project?
+  - id: NumberService_ReleaseNumber
+    intent: Release an active number
+    question: How do I cancel my subscription to a phone number?
+  - id: NumberService_ListAvailableNumbers
+    intent: Search available numbers
+    question: Which phone numbers are available for me to activate?
+  - id: NumberService_GetAvailableNumber
+    intent: Check a specific number is available
+    question: Is a particular phone number available for me to buy?
+  phrasing_ops: 22
   slug: sinch-numbers-api
 - baseURL: https://porting.api.sinch.com
   baseurl_source: declared
   description: Port phone numbers in to Sinch and track porting orders.
   name: Sinch Porting API
+  phrasing_intents:
+  - id: createConfiguration
+    intent: Create the porting project configuration
+    question: How do I set up the default contact and webhook URL for a new porting project?
+  - id: getConfiguration
+    intent: Get the porting project configuration
+    question: What contact and webhook URL are set for my porting project?
+  - id: updateConfiguration
+    intent: Update the porting project configuration
+    question: How do I change the contact and webhook URL on my porting project?
+  - id: checkPortingAvailability
+    intent: Check if phone numbers can be ported
+    question: Can I check whether a number is portable before ordering it ported?
+  - id: orderPortIn
+    intent: Order a port-in of phone numbers
+    question: How do I port numbers from another carrier into Sinch?
+  - id: getPortInOrders
+    intent: List port-in orders
+    question: Which port-in orders have I placed?
+  - id: getPortInAvailableActivation
+    intent: List activation groups on a port-in order
+    question: Which phone number groups on my port-in order are ready to activate?
+  - id: activatePortIn
+    intent: Activate a port-in order's numbers
+    question: How do I activate the numbers on a port-in order that is ready?
+  phrasing_ops: 14
   slug: sinch-porting-api
 - baseURL: https://imported.numbers.api.sinch.com
   baseurl_source: declared
   description: Import numbers hosted elsewhere and manage hosting orders.
   name: Sinch Imported Numbers and Hosting Orders API
+  phrasing_intents:
+  - id: ImportNumberService_ListImportedNumbers
+    intent: List numbers imported into a project
+    question: Which numbers have I already imported into a project?
+  - id: ImportNumberService_ImportNumber
+    intent: Import a number into a project
+    question: How do I import my own number into a project without porting it?
+  - id: ImportNumberService_GetImportedNumber
+    intent: Get an imported number
+    question: What is the status of a number I imported?
+  - id: ImportNumberService_DeleteImportedNumber
+    intent: Delete an imported number
+    question: How do I remove a number I imported from a project?
+  - id: ImportNumberService_UpdateImportedNumber
+    intent: Update an imported number
+    question: Can I rename an imported number?
+  - id: HostingOrderService_ListHostingOrders
+    intent: List hosting orders
+    question: What hosting orders exist for a project?
+  - id: HostingOrderService_GetHostingOrder
+    intent: Get a hosting order
+    question: What is the status of a hosting order?
+  - id: GetHostingOrderReport
+    intent: Get a hosting order report
+    question: Where can I see the report for a hosting order?
+  phrasing_ops: 23
   slug: sinch-imported-numbers-hosting-api
 - baseURL: https://lookup.api.sinch.com
   baseurl_source: declared
   description: Look up carrier, line type and porting information for a phone number (version 2).
   name: Sinch Number Lookup API v2
+  phrasing_intents:
+  - id: NumberLookupV2_Lookup
+    intent: Look up a phone number
+    question: How do I check a phone number's line type before sending a message?
+  phrasing_ops: 1
   slug: sinch-number-lookup-v2-api
 - baseURL: https://number-lookup.api.sinch.com
   baseurl_source: declared
   description: Look up information about a phone number (version 1).
   name: Sinch Number Lookup API v1
+  phrasing_intents:
+  - id: NumberLookup_Lookup
+    intent: Look up a phone number
+    question: What line type and carrier is a phone number?
+  phrasing_ops: 1
   slug: sinch-number-lookup-api
 - baseURL: https://us10dlc.numbers.api.sinch.com
   baseurl_source: declared
   description: Register US 10DLC brands and campaigns.
   name: Sinch 10DLC Registration API
+  phrasing_intents:
+  - id: CampaignRegistrationExternalService_CreateTcrCampaign
+    intent: Register a 10DLC campaign with The Campaign Registry
+    question: How do I submit a new 10DLC campaign to The Campaign Registry for review?
+  - id: CampaignRegistrationExternalService_UploadCampaignFile
+    intent: Upload supporting documents for a 10DLC campaign
+    question: How do I upload the supporting documents for a 10DLC campaign I already submitted?
+  - id: CampaignRegistrationExternalService_GetCampaign
+    intent: Get a 10DLC campaign's details
+    question: What is the status of a 10DLC campaign I submitted?
+  - id: CampaignRegistrationExternalService_GetCampaignByTcrCampaignId
+    intent: Get a 10DLC campaign by its TCR ID
+    question: Can I look up a 10DLC campaign using its TCR campaign ID?
+  - id: CampaignRegistrationExternalService_QualifyBrandByUseCase
+    intent: Check how a 10DLC campaign will be treated
+    question: Will my 10DLC campaign be supported by all carriers before I submit it?
+  - id: CampaignRegistrationExternalService_DeleteCampaign
+    intent: Deactivate a 10DLC campaign
+    question: How do I deactivate a 10DLC campaign I no longer need?
+  - id: CampaignRegistrationService_ListCampaignRegistrationRequest
+    intent: List 10DLC campaigns in a project
+    question: Which 10DLC campaigns have I submitted in this project?
+  - id: CampaignRegistrationService_GetCampaignRegistrationFeedback
+    intent: Get feedback on a rejected 10DLC campaign
+    question: Why was my 10DLC campaign rejected?
+  phrasing_ops: 22
   slug: sinch-10dlc-registration-api
 - baseURL: https://senderid.registrations.api.sinch.com
   baseurl_source: declared
   description: Register sender IDs by market, with policies, attachments and callbacks.
   name: Sinch Sender ID Registrations API
+  phrasing_intents:
+  - id: getCallbackConfiguration
+    intent: Get a project's callback configuration
+    question: What webhook URL and HMAC secret are set for my project's callback?
+  - id: updateCallbackConfiguration
+    intent: Update a project's callback configuration
+    question: How do I change the webhook URL notified about registration status updates for my project?
+  - id: listAvailableMarkets
+    intent: List markets available for sender ID registration
+    question: Which countries currently allow alphanumeric sender ID registration?
+  - id: listMarketVersions
+    intent: List market versions and policies in a project
+    question: What sender ID policies are active in a given market for my project?
+  - id: GetPolicy
+    intent: Get a sender ID policy
+    question: What fields and attachments does a sender ID policy require?
+  - id: downloadTemplate
+    intent: Download a sender ID policy template
+    question: Where do I get the template to fill in for a sender ID policy?
+  - id: listRegistrations
+    intent: List sender ID registrations
+    question: Which sender ID registrations are still in progress?
+  - id: createRegistration
+    intent: Register sender IDs for a project
+    question: How do I submit a sender ID registration for a project?
+  phrasing_ops: 13
   slug: sinch-sender-id-registrations-api
 - baseURL: https://brand.registrations.api.sinch.com
   baseurl_source: declared
   description: Register and manage brands for messaging compliance.
   name: Sinch Brands API
+  phrasing_intents:
+  - id: getCallbackConfiguration
+    intent: Get a project's callback configuration
+    question: What HMAC secret is set on my project's callback configuration?
+  - id: updateCallbackConfiguration
+    intent: Update a project's callback configuration
+    question: How do I rotate the HMAC secret on a project's callback?
+  - id: createBrand
+    intent: Create a draft brand
+    question: How do I start a new brand without submitting it yet?
+  - id: listBrands
+    intent: List brands in a project
+    question: Which brand identities are set up in my Sinch project?
+  - id: getBrand
+    intent: Get a brand's details
+    question: What status is a particular brand in?
+  - id: deleteBrand
+    intent: Delete a brand
+    question: How do I remove a brand I no longer need?
+  - id: updateBrand
+    intent: Update a brand
+    question: Can I change a brand's name or callback URL?
+  - id: submitBrand
+    intent: Submit a brand for review
+    question: How do I send a brand to review?
+  phrasing_ops: 10
   slug: sinch-brands-api
 - baseURL: https://compliance.api.sinch.com
   baseurl_source: declared
   description: Manage brand records in the Sinch Compliance Center.
   name: Sinch Compliance API - Brands
+  phrasing_intents:
+  - id: createBrand
+    intent: Create a new US brand
+    question: How do I create a new brand for 10DLC or RCS verification?
+  - id: listBrands
+    intent: List US brands in a project
+    question: Which US brands exist in my project?
+  - id: importBrand
+    intent: Import an existing US brand
+    question: Can I import a brand already registered with another reseller?
+  - id: getBrand
+    intent: Get a US brand
+    question: What details are stored for a particular brand?
+  - id: deleteBrand
+    intent: Delete a US brand
+    question: How do I delete a brand I no longer need?
+  - id: patchBrand
+    intent: Update a US brand
+    question: Can I change the legal name or website on an existing brand?
+  - id: uploadBrandAttachment
+    intent: Upload an attachment to a brand
+    question: How do I attach supporting documents to a brand?
+  - id: downloadBrandAttachment
+    intent: Download a brand attachment
+    question: Can I download a file attached to a brand?
+  phrasing_ops: 21
   slug: sinch-compliance-brands-api
 - baseURL: https://usshortcode.registrations.api.sinch.com
   baseurl_source: declared
   description: Register and manage US short code campaigns.
   name: Sinch US ShortCode Campaigns API
+  phrasing_intents:
+  - id: createCampaign
+    intent: Create a US short code campaign draft
+    question: How do I draft a new US short code campaign without submitting it?
+  - id: listCampaigns
+    intent: List US short code campaigns
+    question: Which US short code campaigns have I created?
+  - id: createAndSubmitCampaign
+    intent: Create and submit a US short code campaign
+    question: Can I create a US short code campaign and submit it for review in one step?
+  - id: updateCampaign
+    intent: Update a US short code campaign
+    question: How do I edit a US short code campaign draft?
+  - id: getCampaign
+    intent: Get a US short code campaign
+    question: What are the details of a US short code campaign?
+  - id: submitCampaign
+    intent: Submit a US short code campaign for review
+    question: How do I submit a US short code campaign for carrier review?
+  - id: cancelCampaign
+    intent: Cancel a US short code campaign
+    question: Can I cancel a US short code campaign before it is submitted?
+  - id: addCampaignNote
+    intent: Add a note to a US short code campaign
+    question: How do I leave a note on a US short code campaign for my team?
+  phrasing_ops: 16
   slug: sinch-us-shortcode-campaigns-api
 - baseURL: https://elastic-trunking.api.sinch.com
   baseurl_source: declared
   description: Create and manage elastic SIP trunks, SIP endpoints, access control lists and phone numbers.
   name: Sinch Elastic SIP Trunk API
+  phrasing_intents:
+  - id: findCalls
+    intent: Find SIP trunk calls
+    question: How do I list outbound calls from a SIP trunk?
+  - id: exportCallRecords
+    intent: Export SIP call records as CSV
+    question: How do I export SIP call records as CSV for billing?
+  - id: getPcap
+    intent: Download a PCAP of a SIP trunk call
+    question: Can I download a packet capture of a call on my SIP trunk?
+  - id: getBlockingRules
+    intent: List call blocking rules in a project
+    question: Which call blocking rules are set up in my project?
+  - id: createBlockingRule
+    intent: Block calls from certain countries or prefixes
+    question: Can I block all inbound calls from a country?
+  - id: updateBlockingRuleById
+    intent: Update a call blocking rule
+    question: Can I change the country or prefix a blocking rule matches?
+  - id: deleteBlockingRuleById
+    intent: Delete a call blocking rule
+    question: Can I remove a call blocking rule?
+  - id: getSipEndpoint
+    intent: List SIP endpoints on a trunk
+    question: Which SIP endpoints are provisioned on a trunk?
+  phrasing_ops: 46
   slug: sinch-elastic-sip-trunking-api
 - baseURL: https://fax.api.sinch.com
   baseurl_source: declared
   description: Send and receive faxes, and manage fax services and email-to-fax.
   name: Sinch Fax API
+  phrasing_intents:
+  - id: sendFax
+    intent: Send a fax
+    question: How do I send a fax from my Sinch number?
+  - id: getFaxes
+    intent: List faxes sent or received
+    question: Which faxes have I sent or received in a project?
+  - id: getFaxInfoPerId
+    intent: Get a fax's status and details
+    question: Has my fax gone through, and what's its status?
+  - id: getFaxFilebyId
+    intent: Download a fax's content
+    question: Can I download the pages of a fax I sent or received?
+  - id: deleteFaxContentById
+    intent: Delete a fax's stored content
+    question: Can I remove the stored pages of a fax?
+  - id: getFaxFileByIdDeprecated
+    intent: Download a fax's content
+    question: How do I download a fax's scanned pages as a PDF?
+  - id: createService
+    intent: Create a fax service
+    question: How do I create a service to set default fax settings?
+  - id: listServices
+    intent: List fax services in a project
+    question: What fax services exist in my project?
+  phrasing_ops: 31
   slug: sinch-fax-api
 - baseURL: https://provisioning.api.sinch.com
   baseurl_source: declared
   description: Provision messaging channels such as WhatsApp, RCS, KakaoTalk and Conversation API apps, including senders, templates and webhooks.
   name: Sinch Provisioning API
+  phrasing_intents:
+  - id: WebhookWebhookController_listWebhooks_v1
+    intent: List a project's webhooks
+    question: Which webhooks are registered for my project?
+  - id: WebhookWebhookController_createWebhook_v1
+    intent: Register a webhook for a project
+    question: How do I get webhook notifications when resources change?
+  - id: WebhookWebhookController_getWebhook_v1
+    intent: Get a webhook
+    question: What URL and triggers does a specific webhook use?
+  - id: WebhookWebhookController_deleteWebhook_v1
+    intent: Delete a webhook
+    question: How do I stop webhook notifications for a webhook?
+  - id: WebhookWebhookController_replaceWebhook_v1
+    intent: Replace a webhook
+    question: How do I overwrite a webhook's URL and triggers in one call?
+  - id: WebhookWebhookController_updateWebhook_v1
+    intent: Update a webhook
+    question: Can I change just the URL of an existing webhook?
+  - id: WhatsappAccountsController_getAccount_v1
+    intent: Get a WhatsApp account for a project
+    question: What WhatsApp account is my project connected to?
+  - id: WhatsappAccountsController_createAccount_v1
+    intent: Create a WhatsApp account for a project
+    question: How do I create a WhatsApp account for a project?
+  phrasing_ops: 94
   slug: sinch-provisioning-api
 - baseURL: https://accesskey.api.sinch.com
   baseurl_source: declared
   description: Create and manage project access keys.
   name: Sinch Access Keys Management API
+  phrasing_intents:
+  - id: AccessKeyService_ListAccessKeys
+    intent: List access keys for a project
+    question: Which access keys exist for my project?
+  - id: AccessKeyService_CreateAccessKey
+    intent: Create an access key
+    question: How do I generate a new access key for a project?
+  - id: AccessKeyService_GetAccessKey
+    intent: Get an access key
+    question: What are the details of one access key?
+  - id: AccessKeyService_DeleteAccessKey
+    intent: Delete an access key
+    question: Can I delete an access key from a project?
+  - id: AccessKeyService_UpdateAccessKey
+    intent: Rename an access key
+    question: Can I change the display name of an access key?
+  phrasing_ops: 5
   slug: sinch-access-keys-api
 - baseURL: https://account.api.sinch.com
   baseurl_source: declared
   description: The earlier version of the Access Keys Management API, served from account.api.sinch.com.
   name: Sinch Access Keys Management API (legacy)
+  phrasing_intents:
+  - id: AccessKeyService_ListAccessKeys
+    intent: List access keys for a project
+    question: Which access keys exist for my project?
+  - id: AccessKeyService_CreateAccessKey
+    intent: Create an access key for a project
+    question: How do I generate a new access key for my project?
+  - id: AccessKeyService_GetAccessKey
+    intent: Get one access key
+    question: What are the details of a specific access key?
+  - id: AccessKeyService_DeleteAccessKey
+    intent: Delete an access key
+    question: Can I delete an access key from my project?
+  - id: AccessKeyService_UpdateAccessKey
+    intent: Rename an access key
+    question: Can I rename an existing access key?
+  phrasing_ops: 5
   slug: sinch-access-keys-legacy-api
 - baseURL: https://subproject.api.sinch.com
   baseurl_source: declared
   description: Create and manage subprojects under a Sinch project.
   name: Sinch Subprojects API
+  phrasing_intents:
+  - id: SubprojectService_CreateSubproject
+    intent: Create a subproject under a project
+    question: How do I create a subproject to group resources under a parent project?
+  - id: SubprojectService_ListSubprojects
+    intent: List subprojects under a project
+    question: Which subprojects belong to a parent project?
+  - id: SubprojectService_GetSubproject
+    intent: Get a subproject by ID
+    question: What are the details of one subproject?
+  - id: SubprojectService_UpdateSubproject
+    intent: Update a subproject's name or labels
+    question: Can I rename a subproject or change its labels?
+  - id: SubprojectService_DeleteSubproject
+    intent: Delete a subproject
+    question: How do I delete a subproject I no longer need?
+  phrasing_ops: 5
   slug: sinch-subprojects-api
 - baseURL: https://analytics.api.chatlayer.ai
   baseurl_source: declared
   description: Retrieve analytics for Chatlayer conversational AI bots, including sessions, messages and voice minutes.
   name: Sinch Chatlayer Analytics API
+  phrasing_intents:
+  - id: Analytics_ListAppIntegrationsLogs
+    intent: Stream app integration logs
+    question: How do I stream the integration logs for an app over a time range?
+  - id: Analytics_GetConversations
+    intent: Get conversation counts per channel and language
+    question: How many conversations did my bot have in each channel and language?
+  - id: Analytics_GetConversationsInsights
+    intent: Get conversation statistics
+    question: What is the average duration of conversations for my bot?
+  - id: Analytics_GetConversationFlow
+    intent: Get a conversation's flow
+    question: How did a specific conversation flow through the bot?
+  - id: Analytics_GetEventAttributeValues
+    intent: List values for an event attribute
+    question: What values have been recorded for a custom event attribute?
+  - id: Analytics_ListEventDefinitions
+    intent: List custom event definitions
+    question: What custom events have I defined for my bot?
+  - id: Analytics_CreateEventDefinition
+    intent: Create a custom event definition
+    question: How do I define a new custom event for my bot?
+  - id: Analytics_ComputeEventsFunnel
+    intent: Compute a funnel of custom events
+    question: How many users drop off between each step of a custom event funnel?
+  phrasing_ops: 31
   slug: sinch-chatlayer-analytics-api
 artifact_total: 335
 asyncapis:
@@ -698,6 +1247,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/sinch/sinch-mcp-server
+- group: other
+  href: https://artifacts.apis.io/sinch/privacy/sinch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sinch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sinch/compliance/sinch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sinch-compliance.yml
 created: '2025-01-01'
 description: Sinch is a cloud communications platform. Its Conversation API is the recommended starting point for messaging, covering SMS, RCS, WhatsApp and other channels through one API, alongside APIs for voice, video, fax, verification and number management. The standalone SMS API is end of sale for new integrations.
 examples:
@@ -1311,12 +1870,12 @@ overview: 'Sinch publishes 25 API contracts indexed on the [APIs.io](https://api
   The Sinch catalog on APIs.io includes 5 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sinch''s developer surface includes CLI, changelog, authentication, documentation, pricing, engineering blog, support, and 51 more developer resources.'
+  Sinch''s developer surface includes CLI, changelog, authentication, documentation, pricing, engineering blog, support, and 53 more developer resources.'
 plans:
 - name: Sinch Plans Pricing
   plan_count: 0
   slug: sinch-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Sinch Rate Limits
@@ -1362,29 +1921,46 @@ scopes:
   slug: sinch-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.32
+      facet: regulatory
+      mean: 20.4
+      score: 42.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 65.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.8
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 48
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 67.7
-    developer_ergonomics: 70.2
-    discoverability: 80.8
-    operational_transparency: 67.1
+    contract_quality: 68.6
+    developer_ergonomics: 79.8
+    discoverability: 81.7
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - sweden
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.7
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1400,10 +1976,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 37.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 42.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

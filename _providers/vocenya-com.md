@@ -14,42 +14,18 @@ access_model:
   - sandbox
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: served
-    consent_identity: false
-    delegated_identity: served
-    dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: false
-    idempotency: false
-    mcp_server: false
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: verified
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
 api_count: 1
 apis:
 - description: Vocenya API for managing calls, leads, bookings, chats, and webhooks.
   name: Vocenya API
   slug: vocenya-api
-artifact_total: 7
+artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/vocenya-com/mcp/vocenya-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/vocenya-com-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/vocenya-com/rate-limits/vocenya-com-rate-limits.yml
   title: ''
@@ -180,85 +156,77 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vocenya.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/vocenya-com/terms/vocenya-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vocenya-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vocenya-com/privacy/vocenya-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vocenya-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vocenya-com/eligibility/vocenya-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vocenya-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vocenya-com/ai-preferences/vocenya-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vocenya-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vocenya-com/data-license/vocenya-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vocenya-com-data-license.yml
 created: '2026-10-29'
 description: Vocenya provides AI-powered receptionist and AI agents that answer calls, chats, and follow‑up interactions 24/7 for small businesses, with the option to involve skilled human agents when needed. Features include AI‑driven call handling, website chat, WhatsApp, outbound AI calling, appointment booking, and a talent marketplace for human support. Backed by GH Business Solutions, Vocenya offers HIPAA‑mode compliance and integrates with existing phone numbers.
+finops:
+- has_sources: true
+  method: derived
+  name: vocenya-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: vocenya-com-finops
+  template: false
 image: https://vocenya.com/images/og-default.png
 layout: provider
-modified: '2026-10-29'
+modified: '2026-11-09'
 name: vocenya-com
 nav: Providers
 network: true
 overview: 'vocenya-com is listed with 1 API on the [APIs.io](https://apis.io/) network: Vocenya API. Tagged areas include Artificial Intelligence, Communications, Customer Service, Automation, and Voice.
 
 
-  vocenya-com''s developer surface includes sandbox, authentication, changelog, signup flow, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  vocenya-com''s developer surface includes sandbox, authentication, changelog, signup flow, documentation, API reference, getting-started guide, and 28 more developer resources.'
 plans:
-- name: Vocenya Com Plans Pricing
+- name: vocenya-com Plans Pricing
   plan_count: 4
   slug: vocenya-com-plans-pricing
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Vocenya Com Rate Limits
+  name: vocenya-com Rate Limits
   slug: vocenya-com-rate-limits
 scopes:
-- name: Vocenya Com Scopes
+- name: vocenya-com Scopes
   scope_count: 11
   slug: vocenya-com-scopes
   summary_line: 11 scopes
-score:
-  band: developing
-  composite: 44.6
-  coverage:
-    artifact_dirs: 25
-    catalog_earned: 61.0
-    catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.6
-  facets:
-    access_clarity: 53.9
-    contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 41.7
-    discoverability: 73.2
-    operational_transparency: 55.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 57.2
-  provenance:
-    conformance: first-party
-    mcp: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 screenshot: https://apis.io/screenshots/vocenya-com/vocenya-com-2026-11-03T145908.png
 security:
 - kind: authentication
-  name: Vocenya Com Authentication
+  name: vocenya-com Authentication
   slug: vocenya-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Vocenya Com Domain Security
+  name: vocenya-com Domain Security
   slug: vocenya-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Vocenya Com Vulnerability Disclosure
+  name: vocenya-com Vulnerability Disclosure
   slug: vocenya-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: vocenya-com

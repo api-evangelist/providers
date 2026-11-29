@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 17
@@ -90,7 +94,7 @@ arazzos:
 - description: Update a landing zone's version or manifest, poll the async operation, then read back its details.
   name: AWS Control Tower Update Landing Zone and Confirm
   slug: amazon-control-tower-update-landing-zone-workflow
-artifact_total: 169
+artifact_total: 178
 collections:
 - collection_type: postman
   name: AWS Control Tower API
@@ -111,6 +115,107 @@ collections:
   name: AWS Control Tower API
   slug: open-amazon-control-tower
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/rules/amazon-control-tower-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-control-tower-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/rules/amazon-control-tower-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-control-tower-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/rules/amazon-control-tower-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-control-tower-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/vocabulary/amazon-control-tower-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-control-tower-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-control-tower/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/data-model/amazon-control-tower-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-control-tower-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/conventions/amazon-control-tower-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-control-tower-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/lifecycle/amazon-control-tower-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-control-tower-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/errors/amazon-control-tower-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-control-tower-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-control-tower/conformance/amazon-control-tower-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-control-tower-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-control-tower/llms/amazon-control-tower-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-control-tower-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-control-tower/well-known/amazon-control-tower-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-control-tower-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-control-tower/well-known/amazon-control-tower-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-control-tower-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-control-tower/hosts/amazon-control-tower-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-control-tower-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-control-tower/vendors/amazon-control-tower-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-control-tower-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-control-tower/packages/amazon-control-tower-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-control-tower-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-control-tower/packages/amazon-control-tower-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-control-tower-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-control-tower/plans/amazon-control-tower-plans-pricing.yml
   title: ''
@@ -260,6 +365,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-control-tower-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-control-tower/terms/amazon-control-tower-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-control-tower-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-control-tower/privacy/amazon-control-tower-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-control-tower-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-control-tower/compliance/amazon-control-tower-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-control-tower-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-control-tower/eligibility/amazon-control-tower-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-control-tower-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-control-tower/ai-preferences/amazon-control-tower-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-control-tower-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-control-tower/data-license/amazon-control-tower-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-control-tower-data-license.yml
 created: '2026-03-16'
 description: AWS Control Tower provides the easiest way to set up and govern a secure, multi-account AWS environment based on best practices. It establishes a landing zone with pre-configured governance and guardrails, enabling organizations to maintain compliance and manage accounts at scale. With over 750 preconfigured controls, it automates account creation, OU registration, and compliance enforcement across the entire AWS organization.
 examples:
@@ -417,6 +552,24 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-control-tower.png
 json_schemas:
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-control-tower-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-control-tower-list-tags-for-resource-output
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-control-tower-tag-resource-input
+- name: TagResourceOutput
+  property_count: 0
+  slug: amazon-control-tower-tag-resource-output
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-control-tower-untag-resource-input
+- name: UntagResourceOutput
+  property_count: 0
+  slug: amazon-control-tower-untag-resource-output
 - name: BaselineOperation
   property_count: 6
   slug: baseline-operation
@@ -689,15 +842,15 @@ network: true
 overview: 'Amazon Control Tower is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Baselines API, Controls API, Landing Zones API, and 1 more. Tagged areas include Amazon Web Services, Compliance, Governance, Landing Zone, and Multi-Account.
 
 
-  The Amazon Control Tower catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Control Tower catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Control Tower''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 26 more developer resources.'
+  Amazon Control Tower''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 53 more developer resources.'
 plans:
 - name: Amazon Control Tower Plans Pricing
   plan_count: 1
   slug: amazon-control-tower-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Amazon Control Tower Rate Limits
@@ -715,6 +868,18 @@ rules:
     warn: 3
   slug: amazon-control-tower-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Control Tower API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-control-tower-rules
+- authorship: generated
   effective_rule_count: 73
   extends:
   - spectral:oas
@@ -727,10 +892,27 @@ rules:
     warn: 14
   slug: amazon-control-tower-spectral-rules
 score:
-  band: developing
-  composite: 48.6
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 46
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
@@ -738,28 +920,31 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
-    contract_governance: 27.3
-    contract_quality: 27.9
-    developer_ergonomics: 53.6
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 48.6
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 70.9
+    developer_ergonomics: 62.5
+    discoverability: 91.1
+    operational_transparency: 35.7
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
-      derived: 5
+      callable: 80.0
+      derived: 1
       marker_coverage: 100.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -782,6 +967,12 @@ security:
   name: Amazon Control Tower Trust Center
   slug: amazon-control-tower-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: enable-control
+  slug: amazon-control-tower-enable-control
+- name: manage-baselines
+  slug: amazon-control-tower-manage-baselines
 slug: amazon-control-tower
 tags:
 - Amazon Web Services

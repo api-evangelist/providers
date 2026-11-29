@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Cautellus API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -150,6 +154,31 @@ common:
   title: ''
   type: Blog
   url: https://cautellus.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/cautellus-com/terms/cautellus-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cautellus-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cautellus-com/privacy/cautellus-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cautellus-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cautellus-com/eligibility/cautellus-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cautellus-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cautellus-com/ai-preferences/cautellus-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cautellus-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cautellus-com/data-license/cautellus-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cautellus-com-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Developer portal provides HTML docs but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
@@ -188,12 +217,12 @@ overview: 'Cautellus is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Cautellus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cautellus'' developer surface includes documentation, pricing, engineering blog, and 20 more developer resources.'
+  Cautellus'' developer surface includes documentation, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Cautellus Com Plans Pricing
+- name: Cautellus Plans Pricing
   plan_count: 6
   slug: cautellus-com-plans-pricing
-random_paper: 22
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -208,22 +237,41 @@ rules:
     warn: 1
   slug: cautellus-com-rules
 score:
-  band: thin
-  composite: 31.2
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 38.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.03
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 20.7
-    developer_ergonomics: 6.0
-    discoverability: 57.5
-    operational_transparency: 5.3
+    contract_quality: 22.4
+    developer_ergonomics: 11.9
+    discoverability: 68.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.0
   provenance:
     conformance: first-party
     contracts:
@@ -243,24 +291,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cautellus Com Domain Security
+  name: Cautellus Domain Security
   slug: cautellus-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cautellus Com Vulnerability Disclosure
+  name: Cautellus Vulnerability Disclosure
   slug: cautellus-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Cautellus Com Trust Center
+  name: Cautellus Trust Center
   slug: cautellus-com-trust-center
   summary_line: PCI DSS, GDPR
 slug: cautellus-com

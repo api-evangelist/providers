@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api-qa.phenompro.com
@@ -252,6 +256,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/phenom/terms/phenom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phenom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phenom/privacy/phenom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phenom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phenom/compliance/phenom-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/phenom-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/phenom/eligibility/phenom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phenom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/phenom/ai-preferences/phenom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/phenom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/phenom/data-license/phenom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phenom-data-license.yml
 created: '2026-07-17'
 description: Phenom is an HR technology company whose Intelligent Talent Experience platform applies AI to every stage of the talent lifecycle — helping candidates find and apply to the right jobs, recruiters and hiring managers source and engage talent, employees grow, and HR teams operate more efficiently. The Phenom Developer Portal exposes REST APIs for job sync, candidate management, onboarding, applications and applicants, resume and job-description parsing, SCIM 2.0 user and group management, candidate tagging, and AI-driven skills prediction, letting partners and ATS/HRIS systems integrate with the Phenom platform. Phenom is headquartered in Ambler, Pennsylvania and backed by Sierra Ventures among others.
 finops:
@@ -268,13 +302,13 @@ modified: '2026-07-20'
 name: Phenom
 nav: Providers
 network: true
-overview: 'Phenom publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applicants API, Applications API, Candidates API, and 6 more. Tagged areas include Company, Human Resources, Talent Experience, Recruiting, and Applicant Tracking.
+overview: 'Phenom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Applicants API, Applications API, Candidates API, and 6 more. Tagged areas include Company, Human Resources, Talent Experience, Recruiting, and Applicant Tracking.
 
 
   The Phenom catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Phenom''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 23 more developer resources.'
+  Phenom''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 29 more developer resources.'
 plans:
 - name: Phenom Plans Pricing
   plan_count: 0
@@ -295,9 +329,26 @@ rules:
   slug: phenom-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 18.8
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.05
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -305,12 +356,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,7 +369,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.5
+  previous_composite: 50.0
   provenance:
     conformance: first-party
     contracts:
@@ -334,8 +385,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

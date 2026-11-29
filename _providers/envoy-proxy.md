@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 4
@@ -335,6 +339,16 @@ common:
   title: ''
   type: Reference
   url: https://www.envoyproxy.io/docs/envoy/latest/api-v3/api
+- group: commercial
+  href: https://artifacts.apis.io/envoy-proxy/terms/envoy-proxy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/envoy-proxy-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/envoy-proxy/data-license/envoy-proxy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/envoy-proxy-data-license.yml
 created: '2026-01-02'
 description: Envoy Proxy is an open-source edge and service proxy that is designed for cloud-native applications. It acts as a gateway for all incoming and outgoing traffic within a microservices architecture, providing functionalities such as load balancing, service discovery, encryption, authentication, and observability. Envoy Proxy is known for its high performance and low latency, making it a popular choice for companies seeking to optimize their network traffic and improve overall system efficiency.
 finops:
@@ -369,18 +383,18 @@ modified: '2026-05-19'
 name: Envoy Proxy
 nav: Providers
 network: true
-overview: 'Envoy Proxy publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Cluster Discovery API, Clusters API, and 22 more. Tagged areas include Gateways and Proxies.
+overview: 'Envoy Proxy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Certificates API, Cluster Discovery API, Clusters API, and 22 more. Tagged areas include Gateways and Proxies.
 
 
   The Envoy Proxy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Envoy Proxy''s developer surface includes documentation, getting-started guide, engineering blog, changelog, and 22 more developer resources.'
+  Envoy Proxy''s developer surface includes documentation, getting-started guide, engineering blog, changelog, and 24 more developer resources.'
 plans:
 - name: Envoy Proxy Plans Pricing
   plan_count: 1
   slug: envoy-proxy-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Envoy Proxy Rate Limits
@@ -399,9 +413,31 @@ rules:
   slug: envoy-proxy-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.76
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.82
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 42.3
     catalog_earned_first_party: 0.0
     catalog_gap: 72.8
@@ -409,16 +445,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 45.2
+    contract_quality: 51.3
     developer_ergonomics: 35.7
     discoverability: 48.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.9
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -432,8 +468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

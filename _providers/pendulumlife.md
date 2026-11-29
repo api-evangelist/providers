@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pendulumlife.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/pendulumlife/terms/pendulumlife-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pendulumlife-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pendulumlife/privacy/pendulumlife-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pendulumlife-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pendulumlife/eligibility/pendulumlife-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pendulumlife-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pendulumlife/ai-preferences/pendulumlife-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pendulumlife-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pendulumlife/data-license/pendulumlife-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pendulumlife-data-license.yml
 created: '2026-07-17'
 description: 'Pendulum (pendulumlife.com) is a direct-to-consumer probiotics and metabolic-health company founded by PhD scientists from Johns Hopkins, Harvard, Berkeley and Stanford. It sells next-generation probiotic supplements such as Metabolic Daily, Akkermansia, Glucose Control (a medical probiotic clinically shown to improve A1C in type 2 diabetes) and Polyphenol Booster. Surfaced as a portfolio company of felicis and added to the API Evangelist network for enrichment. Enrichment finding: the site is a Shopify-hosted storefront and Pendulum publishes no first-party developer API, SDKs, or documentation; the only machine surface is Shopify''s platform customer-account OIDC discovery endpoint.'
 image: https://pendulumlife.com/cdn/shop/files/Pendulum_Logo_Registered_Petal_8e91b0c1-3451-4839-871e-b0b2612e30f3.png?v=1621028826
@@ -93,13 +122,24 @@ network: true
 overview: 'Pendulumlife is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Probiotics, Consumer, and Supplements.
 
 
-  Pendulumlife''s developer surface includes engineering blog, support, pricing, signup flow, and 6 more developer resources.'
-random_paper: 18
+  Pendulumlife''s developer surface includes engineering blog, support, pricing, signup flow, and 11 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 15.7
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 17.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.0
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

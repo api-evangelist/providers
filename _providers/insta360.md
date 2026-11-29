@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: On-device HTTP/JSON control API for Insta360 consumer 360 cameras (ONE X/X2/X3/X4/X5, ONE R/RS), implemented on Google's Open Spherical Camera (OSC) standard. The camera runs a built-in HTTP server re
@@ -113,10 +117,21 @@ overview: 'Insta360 is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Insta360''s developer surface includes engineering blog, documentation, API reference, and 9 more developer resources.'
-random_paper: 0
+random_paper: 20
 score:
   band: emerging
-  composite: 15.4
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 16.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.85
   coverage:
     artifact_dirs: 10
     catalog_earned: 32.0
@@ -131,8 +146,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 15.4
+    operational_transparency: 4.8
+  previous_composite: 14.8
   provenance:
     conformance: first-party
   regulatory:
@@ -140,9 +155,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

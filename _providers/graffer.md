@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/graffer-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/graffer/terms/graffer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/graffer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/graffer/privacy/graffer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/graffer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/graffer/compliance/graffer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/graffer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/graffer/eligibility/graffer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/graffer-eligibility.yml
 created: '2026-07-17'
 description: 'Graffer, Inc. (株式会社グラファー) is a Tokyo-based GovTech and generative-AI company founded in 2017 whose mission is to change behavior and society through the power of products. It operates two pillars: the Graffer Platform, a suite of digital-government services for municipalities and national agencies (Smart Application for online applications, Procedure Guide, Window Reservation, and Graffer Call AI voice guidance), adopted by 179+ Japanese municipalities including Fukuoka, Sapporo, Kyoto, and Oita; and Graffer AI Solution, a generative-AI adoption offering for enterprises (consulting, training, and the Graffer AI Studio product). Graffer also runs the citizen-facing お悩みハンドブック benefits-discovery service and the Govtech Trends media. In 2023 it entered a capital and business alliance with Change Holdings. Surfaced as a 500 Global portfolio company; no public developer API is currently published.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/graffer.png
@@ -93,13 +117,24 @@ network: true
 overview: 'Graffer is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GovTech, Government, Artificial Intelligence, and Generative AI.
 
 
-  Graffer''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 13
+  Graffer''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 14.2
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 13.3
+      score: 11.8
+      weight: 0.15
+    base: 15.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.96
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,7 +142,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -120,15 +155,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 14.2
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

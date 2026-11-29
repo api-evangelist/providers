@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Dubai Data API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
@@ -103,7 +107,7 @@ overview: 'Dubai Data is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   The Dubai Data catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -119,7 +123,18 @@ rules:
   slug: datadubai-ae-rules
 score:
   band: emerging
-  composite: 14.9
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 15.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.67
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.8
@@ -127,13 +142,21 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 9.4
+    contract_quality: 10.7
     developer_ergonomics: 9.5
-    discoverability: 57.1
+    discoverability: 64.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.7
   provenance:
     conformance: derived
     contracts:
@@ -147,16 +170,17 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Datadubai Ae Domain Security
+  name: Dubai Data Domain Security
   slug: datadubai-ae-domain-security
   summary_line: TLSv1.3
 slug: datadubai-ae

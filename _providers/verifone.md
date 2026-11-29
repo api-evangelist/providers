@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -67,111 +71,371 @@ apis:
   baseurl_source: declared
   description: Operations for listing and retrieving 3DS authentication records. Use these endpoints to query historical authentication results filtered by amount, currency, card, status, and more.
   name: Verifone 3DS Authentication API
+  phrasing_intents:
+  - id: getV23d
+    intent: List 3D Secure authentication records
+    question: Which 3D Secure transactions failed authentication?
+  phrasing_ops: 1
   slug: verifone-3ds-authentication-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Batch API from Verifone — 1 operation(s) for batch.
   name: Verifone Batch API
+  phrasing_intents:
+  - id: listBatches
+    intent: List order batches
+    question: Which order batches have been created?
+  phrasing_ops: 1
   slug: verifone-batch-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Billing Agreement API from Verifone — 5 operation(s) for billing agreement.
   name: Verifone Billing Agreement API
+  phrasing_intents:
+  - id: getBillingagreementAgreementid
+    intent: Get a billing agreement
+    question: What are the details of a billing agreement I set up?
+  - id: getBillingagreementTokenTokenid
+    intent: Get a billing agreement token
+    question: Can I see the details of a token for a recurring billing agreement?
+  - id: postBillingagreementCreate
+    intent: Create a billing agreement from a token
+    question: How do I turn a PayPal billing agreement token into a recurring agreement?
+  - id: postBillingagreementInitiate
+    intent: Start a billing agreement flow
+    question: How do I start a billing agreement sign-up flow?
+  - id: postBillingagreementAgreementidCancel
+    intent: Cancel a billing agreement
+    question: Can I cancel a billing agreement I set up?
+  phrasing_ops: 5
   slug: verifone-billing-agreement-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Billing Plans API from Verifone — 5 operation(s) for billing plans.
   name: Verifone Billing Plans API
+  phrasing_intents:
+  - id: getBillingplans
+    intent: List billing plans for a product
+    question: Which billing plans are available for a product in my payment provider contract?
+  - id: putBillingplansPlanidActivate
+    intent: Activate a billing plan
+    question: How do I activate a billing plan so it can be used for subscriptions?
+  - id: putBillingplansPlanidDeactivate
+    intent: Deactivate a billing plan
+    question: How do I stop a billing plan from being used for new subscriptions?
+  - id: getBillingplansPlanid
+    intent: Get a billing plan
+    question: What are the details of one billing plan?
+  - id: putBillingplansPlanid
+    intent: Update a billing plan
+    question: How do I change the billing cycles or taxes on an existing billing plan?
+  - id: postBillingplansCreate
+    intent: Create a billing plan
+    question: How do I create a recurring billing plan for a product?
+  phrasing_ops: 6
   slug: verifone-billing-plans-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: Create, retrieve, update, and manage checkout sessions. A checkout session generates a hosted payment page URL that the customer visits to complete payment.
   name: Verifone Checkout API
+  phrasing_intents:
+  - id: postV2Checkout
+    intent: Create a checkout session
+    question: How do I generate a hosted payment page for a customer?
+  phrasing_ops: 1
   slug: verifone-checkout-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting customer records.
   name: Verifone Customer API
+  phrasing_intents:
+  - id: getV2Customer
+    intent: List customers
+    question: How do I find customers matching a search term?
+  - id: postV2Customer
+    intent: Create a customer
+    question: How do I add a new customer to my account?
+  - id: getV2CustomerById
+    intent: Get a customer
+    question: How do I look up one customer's details?
+  - id: postV2CustomerById
+    intent: Update a customer
+    question: How do I change a customer's email or phone number?
+  - id: deleteV2CustomerById
+    intent: Delete a customer record
+    question: How do I delete a customer from my customer records?
+  phrasing_ops: 5
   slug: verifone-customer-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Ecom Payments API from Verifone — 10 operation(s) for ecom payments.
   name: Verifone Ecom Payments API
+  phrasing_intents:
+  - id: saleTransaction
+    intent: Initiate a card payment or card verification
+    question: How do I start a card payment with Verifone?
+  - id: walletTransaction
+    intent: Pay with Apple Pay or Google Pay
+    question: How do I accept Apple Pay or Google Pay in a browser?
+  - id: validationUrl
+    intent: Start an Apple Pay payment session
+    question: How do I start a payment session for Apple Pay?
+  - id: vippsTransaction
+    intent: Charge a Vipps payment
+    question: How do I charge a Vipps payment?
+  - id: mobilePayTransaction
+    intent: Charge a MobilePay payment
+    question: How do I charge a MobilePay payment?
+  - id: klarnaInitTransaction
+    intent: Charge a Klarna payment
+    question: How do I charge a Klarna payment?
+  - id: swishTransaction
+    intent: Start a Swish payment
+    question: How do I collect a payment over Swish?
+  - id: opOnlinePaymentTransaction
+    intent: Charge a Swedish OP Online payment
+    question: How do I charge a Swedish OP Online payment?
+  phrasing_ops: 10
   slug: verifone-ecom-payments-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Hardware Orders API from Verifone — 1 operation(s) for hardware orders.
   name: Verifone Hardware Orders API
+  phrasing_intents:
+  - id: addHardwareOrder
+    intent: Order hardware for a merchant
+    question: How do I order new hardware for a merchant?
+  phrasing_ops: 1
   slug: verifone-hardware-orders-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Lookup API from Verifone — 1 operation(s) for lookup.
   name: Verifone Lookup API
+  phrasing_intents:
+  - id: postV2Lookup
+    intent: Look up a cardholder's 3D Secure enrollment
+    question: How do I check whether a cardholder is enrolled in 3D Secure before charging them?
+  phrasing_ops: 1
   slug: verifone-lookup-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Merchant Maintenance API from Verifone — 1 operation(s) for merchant maintenance.
   name: Verifone Merchant Maintenance API
+  phrasing_intents:
+  - id: updateEntityAddress
+    intent: Update a merchant entity's trading address
+    question: How do I change the city or postal code on a merchant entity's trading address?
+  phrasing_ops: 1
   slug: verifone-merchant-maintenance-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: Operations to manage merchant orders.
   name: Verifone Merchant Orders API
+  phrasing_intents:
+  - id: addMerchantDraft
+    intent: Create a merchant order
+    question: How do I add a new merchant to the system and order hardware and services?
+  phrasing_ops: 1
   slug: verifone-merchant-orders-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Payment Modifications API from Verifone — 12 operation(s) for payment modifications.
   name: Verifone Payment Modifications API
+  phrasing_intents:
+  - id: voidAuthorization
+    intent: Void an authorization hold
+    question: How do I cancel a card authorization hold before it is captured?
+  - id: klarnaPaymentTransaction
+    intent: Complete a Klarna payment
+    question: How do I create an order in the system after a customer completes a Klarna purchase?
+  - id: AdjustPayment
+    intent: Adjust a preauthorized amount
+    question: Can I change the amount of a preauthorization before it is captured?
+  - id: captureAuthorization
+    intent: Capture an authorization
+    question: How do I capture a card authorization hold?
+  - id: refundPayment
+    intent: Refund a captured payment
+    question: How do I refund a customer after capturing their payment?
+  - id: unmatchedRefund
+    intent: Refund without a previous transaction
+    question: How do I refund a cardholder without tying it to a previous transaction?
+  - id: voidCapture
+    intent: Void a captured payment
+    question: How do I cancel a payment that has already been captured?
+  - id: reverseTransaction
+    intent: Reverse a transaction
+    question: How do I reverse a transaction for a technical reason?
+  phrasing_ops: 12
   slug: verifone-payment-modifications-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The POI Maintenance API from Verifone — 1 operation(s) for poi maintenance.
   name: Verifone POI Maintenance API
+  phrasing_intents:
+  - id: deletePoi
+    intent: Delete a point-of-interaction
+    question: How do I remove a POI from the system?
+  phrasing_ops: 1
   slug: verifone-poi-maintenance-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The POI Orders API from Verifone — 1 operation(s) for poi orders.
   name: Verifone POI Orders API
+  phrasing_intents:
+  - id: addPoiOrder
+    intent: Add terminals to a merchant
+    question: How do I add new terminals to an existing merchant?
+  phrasing_ops: 1
   slug: verifone-poi-orders-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Products API from Verifone — 2 operation(s) for products.
   name: Verifone Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List products for a payment provider contract
+    question: Which products are available for a given payment provider contract?
+  - id: postProducts
+    intent: Create a product
+    question: How do I add a new product to a payment provider contract?
+  - id: getProductsId
+    intent: Get a product
+    question: What are the details of one product?
+  - id: patchProductsId
+    intent: Update a product
+    question: How do I change a product's image or category?
+  phrasing_ops: 4
   slug: verifone-products-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Reports API from Verifone — 1 operation(s) for reports.
   name: Verifone Reports API
+  phrasing_intents:
+  - id: get_the_list_of_all_reports_get
+    intent: List reports
+    question: Which reports are available in the reporting system?
+  phrasing_ops: 1
   slug: verifone-reports-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Subscriptions API from Verifone — 7 operation(s) for subscriptions.
   name: Verifone Subscriptions API
+  phrasing_intents:
+  - id: postSubscriptions
+    intent: Create a subscription
+    question: How do I start a recurring subscription for a plan?
+  - id: getSubscriptionsId
+    intent: Get a subscription
+    question: What are the details of a subscription?
+  - id: patchSubscriptionsId
+    intent: Update a subscription's plan or billing details
+    question: Can I change the number of cycles or the price on an existing subscription?
+  - id: postSubscriptionsIdRevise
+    intent: Revise a subscription
+    question: How do I change the plan or quantity of a subscription?
+  - id: postSubscriptionsIdCancel
+    intent: Cancel a subscription
+    question: How do I cancel a subscription?
+  - id: postSubscriptionsIdCapture
+    intent: Capture an authorized payment on a subscription
+    question: How do I capture the authorized payment on a subscription?
+  - id: postSubscriptionsIdActivate
+    intent: Activate a subscription
+    question: How do I activate a subscription?
+  - id: postSubscriptionsIdSuspend
+    intent: Suspend a subscription
+    question: How do I suspend a subscription?
+  phrasing_ops: 8
   slug: verifone-subscriptions-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Templating API from Verifone — 1 operation(s) for templating.
   name: Verifone Templating API
+  phrasing_intents:
+  - id: listV2Template
+    intent: List checkout detail templates
+    question: Which checkout detail templates are available for my store?
+  phrasing_ops: 1
   slug: verifone-templating-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Theming API from Verifone — 1 operation(s) for theming.
   name: Verifone Theming API
+  phrasing_intents:
+  - id: putV2ThemeThemeid
+    intent: Update a checkout theme
+    question: How do I change the logo or colors of a checkout theme?
+  phrasing_ops: 1
   slug: verifone-theming-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Token Management API from Verifone — 4 operation(s) for token management.
   name: Verifone Token Management API
+  phrasing_intents:
+  - id: createUpdateToken
+    intent: Create or update a card token
+    question: How do I tokenize a cardholder's card data so it can be reused?
+  - id: getToken
+    intent: Get a card token's details
+    question: What card details are stored on a token?
+  - id: deleteToken
+    intent: Delete a card token
+    question: Can I permanently remove a stored card token?
+  - id: updateToken
+    intent: Update a card token's details
+    question: Can I change the expiry date on a token without resending the card?
+  - id: suspendToken
+    intent: Suspend a card token
+    question: Can I temporarily disable a token so it can't be charged?
+  - id: activateToken
+    intent: Activate a suspended card token
+    question: How do I reactivate a token I suspended?
+  phrasing_ops: 6
   slug: verifone-token-management-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Transaction API from Verifone — 3 operation(s) for transaction.
   name: Verifone Transaction API
+  phrasing_intents:
+  - id: readTransaction
+    intent: Get one transaction
+    question: How do I look up a single transaction by its ID?
+  - id: listTransactions
+    intent: List transactions
+    question: Which transactions did I process on a given day?
+  - id: countTransactions
+    intent: Count transactions
+    question: How many transactions did I process in a date range?
+  phrasing_ops: 3
   slug: verifone-transaction-api
 - baseURL: https://us.gsc.verifone.cloud/oidc/checkout-service
   baseurl_source: declared
   description: The Transactions API from Verifone — 7 operation(s) for transactions.
   name: Verifone Transactions API
+  phrasing_intents:
+  - id: postTransactions
+    intent: Create a transaction
+    question: How do I create a transaction through the PayPal eComm API?
+  - id: patchTransactionsId
+    intent: Update a transaction
+    question: Can I change the amount or shipping on an existing transaction?
+  - id: postTransactionsRiskContext
+    intent: Set a transaction's risk context
+    question: How do I send risk context for a transaction?
+  - id: postTransactionsIdVoid
+    intent: Cancel an authorisation
+    question: How do I cancel an authorisation that hasn't been captured?
+  - id: postTransactionsIdAuthorize
+    intent: Authorize a stored-card transaction
+    question: Can I charge a card already stored in my vault?
+  - id: postTransactionsIdCapture
+    intent: Capture a transaction
+    question: How do I capture an authorised amount?
+  - id: postTransactionsIdRefund
+    intent: Refund a transaction
+    question: How do I refund a customer's transaction?
+  phrasing_ops: 7
   slug: verifone-transactions-api
 artifact_total: 564
 collections:
@@ -1850,7 +2114,7 @@ modified: '2026-09-16'
 name: Verifone
 nav: Providers
 network: true
-overview: 'Verifone publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3DS Authentication API, Batch API, Billing Agreement API, and 24 more. Tagged areas include Payments, Point-of-Sale, Terminal Management, E-Commerce, and Fintech.
+overview: 'Verifone publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including 3DS Authentication API, Batch API, Billing Agreement API, and 24 more. Tagged areas include Payments, Point-of-Sale, Terminal Management, E-Commerce, and Fintech.
 
 
   The Verifone catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1861,7 +2125,7 @@ plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -1880,9 +2144,26 @@ rules:
   slug: verifone-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.0
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
@@ -1890,13 +2171,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.6
+    contract_quality: 58.4
     developer_ergonomics: 50.0
     discoverability: 71.4
-    operational_transparency: 15.8
-  previous_composite: 35.1
+    operational_transparency: 14.3
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1909,9 +2190,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

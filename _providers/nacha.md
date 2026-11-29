@@ -20,35 +20,39 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
+- acting_count: 19
   human_in_the_loop: 0
   name: Nacha Agentic Access
   operation_count: 30
   slug: nacha-agentic-access
-  summary_line: 30 operations · 22 acting
+  summary_line: 30 operations · 19 acting
 api_count: 24
 apis:
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/v1
+  baseurl_source: contract
   description: The Account Validation API from Nacha — 1 operation(s) for account validation.
   name: Nacha Account Validation API
   slug: nacha-account-validation-api
@@ -62,83 +66,83 @@ apis:
   description: The ACH Payments API from Nacha — 2 operation(s) for ach payments.
   name: Nacha ACH Payments API
   slug: nacha-ach-payments-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/v1
+  baseurl_source: contract
   description: The ACH Transaction Status API from Nacha — 4 operation(s) for ach transaction status.
   name: Nacha ACH Transaction Status API
   slug: nacha-ach-transaction-status-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/v1
+  baseurl_source: contract
   description: The Authorize to Pay API from Nacha — 1 operation(s) for authorize to pay.
   name: Nacha Authorize to Pay API
   slug: nacha-authorize-to-pay-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/v1
+  baseurl_source: contract
   description: The Banks API from Nacha — 1 operation(s) for banks.
   name: Nacha Banks API
   slug: nacha-banks-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/ASIG/Bank_Contact_v2/1.0.5
+  baseurl_source: contract
   description: The Expand Bank Contact V2 API from Nacha — 1 operation(s) for expand bank contact v2.
   name: Nacha Expand Bank Contact V2 API
   slug: nacha-expand-bank-contact-v2-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/accounts/v1
+  baseurl_source: contract
   description: The Get Corporate Account Balances API from Nacha — 1 operation(s) for get corporate account balances.
   name: Nacha Get Corporate Account Balances API
   slug: nacha-get-corporate-account-balances-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/ASIG/Get_Transaction_Detail_API/1.0.0/accounts/v1
+  baseurl_source: contract
   description: The Get Corporate Transaction History API from Nacha — 2 operation(s) for get corporate transaction history.
   name: Nacha Get Corporate Transaction History API
   slug: nacha-get-corporate-transaction-history-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/participants/v2
+  baseurl_source: contract
   description: The Get Participants Profile API from Nacha — 1 operation(s) for get participants profile.
   name: Nacha Get Participants Profile API
   slug: nacha-get-participants-profile-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.asig.org/payments/v1
+  baseurl_source: contract
   description: The Initiate Payment API from Nacha — 1 operation(s) for initiate payment.
   name: Nacha Initiate Payment API
   slug: nacha-initiate-payment-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.asig.org/payments/v1
+  baseurl_source: contract
   description: The Instant Payment API from Nacha — 1 operation(s) for instant payment.
   name: Nacha Instant Payment API
   slug: nacha-instant-payment-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.asig.org/payments/v1
+  baseurl_source: contract
   description: The Instant Payment Transfer API from Nacha — 1 operation(s) for instant payment transfer.
   name: Nacha Instant Payment Transfer API
   slug: nacha-instant-payment-transfer-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.asig.org/payments/v1
+  baseurl_source: contract
   description: The International ACH Remittance (IAR) API from Nacha — 2 operation(s) for international ach remittance (iar).
   name: Nacha International ACH Remittance (IAR) API
   slug: nacha-international-ach-remittance-iar-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/banks/v1
+  baseurl_source: contract
   description: The Proof of Authorization API from Nacha — 1 operation(s) for proof of authorization.
   name: Nacha Proof of Authorization API
   slug: nacha-proof-of-authorization-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/payments/ach/v1
+  baseurl_source: contract
   description: The Reporting ACH Return Payments API from Nacha — 1 operation(s) for reporting ach return payments.
   name: Nacha Reporting ACH Return Payments API
   slug: nacha-reporting-ach-return-payments-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/ASIG/Pay_Me_API/1.0.10
+  baseurl_source: contract
   description: The Route Billing Information API from Nacha — 1 operation(s) for route billing information.
   name: Nacha Route Billing Information API
   slug: nacha-route-billing-information-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.asig.org/payments/v1
+  baseurl_source: contract
   description: The Wire Transfer API from Nacha — 2 operation(s) for wire transfer.
   name: Nacha Wire Transfer API
   slug: nacha-wire-transfer-api
-- baseURL: https://api.asig.org/v1
-  baseurl_source: declared
+- baseURL: https://api.afinis.org/ASIG/Written_Statement_of_Unauthorized_Debit/1.0.0/accounts/v1
+  baseurl_source: contract
   description: The Written Statement of Unauthorized Debit (WSUD) API from Nacha — 1 operation(s) for written statement of unauthorized debit (wsud).
   name: Nacha Written Statement of Unauthorized Debit (WSUD) API
   slug: nacha-written-statement-of-unauthorized-debit-wsud-api
@@ -455,6 +459,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.nacha.org/content/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/nacha/terms/nacha-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nacha-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nacha/privacy/nacha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nacha-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nacha/eligibility/nacha-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nacha-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nacha/ai-preferences/nacha-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nacha-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nacha/data-license/nacha-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nacha-data-license.yml
 created: '2026-07-24'
 description: 'Nacha (formerly the National Automated Clearing House Association) is the nonprofit, member-governed steward of the ACH Network, the batch-based account-to-account payment rail that moves consumer and business direct deposits, direct payments, bill pay, and B2B transfers across the United States — more than 30 billion payments and over $80 trillion in value annually. Nacha writes and enforces the Nacha Operating Rules that bind the network''s participating depository financial institutions, but it is not itself an ACH Operator (the Federal Reserve and The Clearing House clear and settle the files). Nacha is documentation- and rulebook-first rather than a self-serve PSP: it does not operate a public production payments API of its own. Its API posture is delivered through Afinis Interoperability Standards, the Nacha-stewarded group that publishes royalty-free, standardized financial-services API specifications (payment initiation, account validation, transaction status, returns
   reporting, and directory services) as Swagger/OpenAPI documents on SwaggerHub, and through Phixius, its payment-information exchange platform. Its home market is the United States.'
@@ -464,14 +493,14 @@ modified: '2026-07-24'
 name: Nacha
 nav: Providers
 network: true
-overview: 'Nacha publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Validation API, Accounts API, ACH Payments API, and 16 more. Tagged areas include Payments, United States, ACH, Account-to-Account, and Real-Time Payments.
+overview: 'Nacha publishes 24 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account Validation API, Accounts API, ACH Payments API, and 16 more. Tagged areas include Payments, United States, ACH, Account-to-Account, and Real-Time Payments.
 
 
   The Nacha catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nacha''s developer surface includes authentication, API reference, documentation, getting-started guide, engineering blog, and 45 more developer resources.'
-random_paper: 3
+  Nacha''s developer surface includes authentication, API reference, documentation, getting-started guide, engineering blog, and 50 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -486,10 +515,27 @@ rules:
     warn: 11
   slug: nacha-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -497,9 +543,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 45.6
+    contract_quality: 50.7
     developer_ergonomics: 54.2
     discoverability: 78.6
     operational_transparency: 0.0
@@ -510,7 +556,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -526,9 +578,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -208,6 +212,31 @@ common:
   title: ''
   type: Support
   url: https://www.duckcreek.com/product/support/
+- group: commercial
+  href: https://artifacts.apis.io/duck-creek/terms/duck-creek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/duck-creek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/duck-creek/privacy/duck-creek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/duck-creek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/duck-creek/compliance/duck-creek-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/duck-creek-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/duck-creek/eligibility/duck-creek-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/duck-creek-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/duck-creek/data-license/duck-creek-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/duck-creek-data-license.yml
 description: The path forward to competing today and in the future requires an open platform designed to sit at the center of your P&C solutions – and seamlessly.
 finops:
 - has_sources: true
@@ -305,18 +334,18 @@ modified: '2026-09-16'
 name: Duck Creek
 nav: Providers
 network: true
-overview: 'Duck Creek publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Claims API, duck-creek Policies API, and 4 more. Tagged areas include Insurance, Payments, Claims, Payment Processing, and Product.
+overview: 'Duck Creek publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Billing API, Claims API, duck-creek Policies API, and 4 more. Tagged areas include Insurance, Payments, Claims, Payment Processing, and Product.
 
 
   The Duck Creek catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Duck Creek''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, and 18 more developer resources.'
+  Duck Creek''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Duck Creek Plans Pricing
   plan_count: 1
   slug: duck-creek-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Duck Creek Rate Limits
@@ -340,9 +369,26 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: developing
-  composite: 43.8
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.42
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -350,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 44.7
     contract_governance: 9.8
-    contract_quality: 53.1
+    contract_quality: 59.8
     developer_ergonomics: 65.5
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 43.8
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     contracts:
@@ -369,9 +415,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

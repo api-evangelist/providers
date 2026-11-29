@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,10 +84,21 @@ name: BenchLLM
 nav: Providers
 network: true
 overview: BenchLLM is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Benchmarking, LLM, and Evaluation.
-random_paper: 21
+random_paper: 5
 score:
   band: minimal
-  composite: 4.4
+  composite: 3.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.62
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -99,7 +114,7 @@ score:
     developer_ergonomics: 7.1
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 4.4
+  previous_composite: 3.6
   provenance:
     mcp: derived
   regulatory:
@@ -107,9 +122,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +133,7 @@ score:
 screenshot: https://apis.io/screenshots/benchllm/benchllm-2026-11-03T121650.png
 security:
 - kind: domain-security
-  name: Benchllm Domain Security
+  name: BenchLLM Domain Security
   slug: benchllm-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: benchllm

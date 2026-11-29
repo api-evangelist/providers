@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +111,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/meniga-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/meniga/terms/meniga-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meniga-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meniga/privacy/meniga-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meniga-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meniga/eligibility/meniga-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meniga-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/meniga/ai-preferences/meniga-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/meniga-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/meniga/data-license/meniga-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meniga-data-license.yml
 created: '2026-07-17'
 description: Meniga is a global leader in digital banking and personal finance management (PFM) solutions, serving over 100 million banking customers across 30 countries through partnerships with major financial institutions. Meniga provides RESTful APIs and mobile SDKs on top of its software products so banks can enrich transaction data, deliver personalized finance management, cashflow forecasting, smart savings, sustainability/carbon insights, and agentic banking experiences inside their own digital channels. The platform is delivered as a white-label, tenant-hosted API (each bank points client SDKs at their own Meniga API URL), secured with OAuth 2.0 and OpenID Connect via Meniga's IdentityServer stack, with official first-party iOS and Android SDKs published to CocoaPods and Maven Central. This profile was enriched from Meniga's public developer surface (developer portal, GitHub organization, and published SDKs).
 image: https://www.meniga.com/wp-content/uploads/meniga-logo.png
@@ -118,13 +147,24 @@ network: true
 overview: 'Meniga is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Digital Banking, Personal Finance Management, and Open Banking.
 
 
-  Meniga''s developer surface includes documentation, getting-started guide, engineering blog, support, authentication, and 10 more developer resources.'
+  Meniga''s developer surface includes documentation, getting-started guide, engineering blog, support, authentication, and 15 more developer resources.'
 random_paper: 1
 score:
   band: emerging
-  composite: 21.7
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    base: 24.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.44
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -132,13 +172,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 21.7
+    operational_transparency: 4.8
+  previous_composite: 23.4
   provenance:
     conformance: first-party
   regulatory:
@@ -146,9 +186,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

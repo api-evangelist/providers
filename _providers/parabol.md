@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://action.parabol.co/graphql
@@ -198,6 +202,36 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/parabol-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/parabol/terms/parabol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parabol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parabol/privacy/parabol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parabol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parabol/compliance/parabol-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/parabol-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/parabol/eligibility/parabol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parabol-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parabol/ai-preferences/parabol-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parabol-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parabol/data-license/parabol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parabol-data-license.yml
 created: '2026-07-17'
 description: Parabol is an open-source collaborative workspace that helps teams run more effective, inclusive, and engaging meetings — retrospectives, sprint poker estimation, check-ins/standups, and collaborative Pages documents — all in real time. Parabol exposes a public GraphQL API at action.parabol.co/graphql authenticated with scoped Personal Access Tokens (Bearer), letting developers and AI agents start meetings, create reflections and tasks, read team and organization data, and subscribe to live meeting events. The platform is dual-licensed AGPLv3, self-hostable for air-gapped deployments, and integrates with Jira, GitHub, GitLab, Linear, Azure DevOps, Slack, and Mattermost.
 finops:
@@ -220,12 +254,12 @@ overview: 'Parabol is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Parabol catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Parabol''s developer surface includes API reference, documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 25 more developer resources.'
+  Parabol''s developer surface includes API reference, documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
 plans:
 - name: Parabol Plans Pricing
   plan_count: 3
   slug: parabol-plans-pricing
-random_paper: 17
+random_paper: 9
 scopes:
 - name: Parabol Scopes
   scope_count: 16
@@ -233,9 +267,20 @@ scopes:
   summary_line: 16 scopes
 score:
   band: strong
-  composite: 58.1
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 53.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.25
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -243,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 4.5
     contract_quality: 52.2
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 58.1
+    operational_transparency: 50.0
+  previous_composite: 58.3
   provenance:
     conformance: derived
     mcp: derived
@@ -264,8 +309,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'Real-time Nasdaq market data delivered over Apache Kafka (TLS) with SASL/OAUTHBEARER authentication against a Keycloak pro-realm token endpoint. Topics documented in the NCDS Java and Python SDKs: GID'
@@ -167,6 +171,11 @@ common:
   title: ''
   type: Documentation
   url: https://docs.data.nasdaq.com/
+- group: other
+  href: https://artifacts.apis.io/nasdaq/privacy/nasdaq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nasdaq-privacy-policy.yml
 created: '2026-05-05'
 description: 'Nasdaq, Inc. operates the Nasdaq stock exchanges and sells market data, index, and financial technology products. Its developer surface is Nasdaq Data Link (data.nasdaq.com): a Tables API (REST, api_key, JSON/XML/CSV, 10,000-row pages with cursor and bulk export), a Bulk Download API, a request-based REST API for real-time and delayed equities, indexes, ETPs and options (Nasdaq Cloud Data Service, OAuth client-credentials, customer-specific base URL), and a Kafka-based Streaming API delivered through first-party Java and Python SDKs.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nasdaq.png
@@ -181,7 +190,7 @@ overview: 'Nasdaq is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The Nasdaq catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nasdaq''s developer surface includes authentication, documentation, and 21 more developer resources.'
+  Nasdaq''s developer surface includes authentication, documentation, and 22 more developer resources.'
 plans:
 - name: Nasdaq Plans Pricing
   plan_count: 0
@@ -205,32 +214,44 @@ rules:
     warn: 4
   slug: nasdaq-asyncapi-spectral-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 20.6
+      score: 18.5
+      weight: 0.15
+    base: 40.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 13.6
     contract_quality: 46.9
-    developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 60.5
-  previous_composite: 40.4
+    developer_ergonomics: 52.4
+    discoverability: 76.8
+    operational_transparency: 57.1
+  previous_composite: 40.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

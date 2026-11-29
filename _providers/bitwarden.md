@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -67,31 +71,115 @@ apis:
   baseurl_source: declared
   description: The Collections API from Bitwarden — 2 operation(s) for collections.
   name: Bitwarden Collections API
+  phrasing_intents:
+  - id: getPublicCollectionsById
+    intent: Get a public collection
+    question: How do I look up a public collection by its ID?
+  - id: putPublicCollectionsById
+    intent: Update a public collection
+    question: How do I change the groups a public collection belongs to?
+  - id: deletePublicCollectionsById
+    intent: Delete a public collection
+    question: How do I permanently delete a public collection?
+  - id: getPublicCollections
+    intent: List public collections
+    question: Which public collections exist in my organization?
+  phrasing_ops: 4
   slug: bitwarden-collections-api
 - baseURL: https://api.bitwarden.com/public
   baseurl_source: declared
   description: The Events API from Bitwarden — 1 operation(s) for events.
   name: Bitwarden Events API
+  phrasing_intents:
+  - id: getPublicEvents
+    intent: List organization event logs
+    question: What events has my organization's vault had recently?
+  phrasing_ops: 1
   slug: bitwarden-events-api
 - baseURL: https://api.bitwarden.com/public
   baseurl_source: declared
   description: The Groups API from Bitwarden — 3 operation(s) for groups.
   name: Bitwarden Groups API
+  phrasing_intents:
+  - id: getPublicGroupsById
+    intent: Get a public group
+    question: What are the details of a public group?
+  - id: putPublicGroupsById
+    intent: Update a public group
+    question: How do I rename a public group?
+  - id: deletePublicGroupsById
+    intent: Delete a public group
+    question: How do I permanently delete a public group?
+  - id: getPublicGroupsByIdMemberIds
+    intent: List a public group's members
+    question: Who are the members of a public group?
+  - id: putPublicGroupsByIdMemberIds
+    intent: Update a public group's members
+    question: How do I add or remove members from a public group?
+  - id: getPublicGroups
+    intent: List public groups
+    question: What public groups exist in my organization?
+  - id: postPublicGroups
+    intent: Create a public group
+    question: How do I create a public group?
+  phrasing_ops: 7
   slug: bitwarden-groups-api
 - baseURL: https://api.bitwarden.com/public
   baseurl_source: declared
   description: The Members API from Bitwarden — 4 operation(s) for members.
   name: Bitwarden Members API
+  phrasing_intents:
+  - id: getPublicMembersById
+    intent: Get a member's details
+    question: What role and groups does a particular member have in my organization?
+  - id: putPublicMembersById
+    intent: Change a member's role or groups
+    question: How do I promote a member to admin or make them a guest?
+  - id: deletePublicMembersById
+    intent: Remove a member from the organization
+    question: How do I remove a member from my organization?
+  - id: getPublicMembersByIdGroupIds
+    intent: List a member's group IDs
+    question: Which groups is a specific member part of?
+  - id: putPublicMembersByIdGroupIds
+    intent: Update a member's group associations
+    question: How do I add a member to a group?
+  - id: getPublicMembers
+    intent: List all members
+    question: Who are all the members of my organization?
+  - id: postPublicMembers
+    intent: Invite a new member
+    question: How do I invite a new user to my organization?
+  - id: postPublicMembersByIdReinvite
+    intent: Re-send a member's invitation
+    question: How do I resend the invitation email to a member?
+  phrasing_ops: 8
   slug: bitwarden-members-api
 - baseURL: https://api.bitwarden.com/public
   baseurl_source: declared
   description: The Organization API from Bitwarden — 1 operation(s) for organization.
   name: Bitwarden Organization API
+  phrasing_intents:
+  - id: postPublicOrganizationImport
+    intent: Import members and groups into an organization
+    question: How do I bulk import users and groups into my organization?
+  phrasing_ops: 1
   slug: bitwarden-organization-api
 - baseURL: https://api.bitwarden.com/public
   baseurl_source: declared
   description: The Policies API from Bitwarden — 3 operation(s) for policies.
   name: Bitwarden Policies API
+  phrasing_intents:
+  - id: getPublicPoliciesByType
+    intent: Get one organization policy
+    question: What does a specific organization policy contain?
+  - id: getPublicPolicies
+    intent: List organization policies
+    question: Which policies are defined for my organization?
+  - id: putPublicPoliciesById
+    intent: Update an organization policy
+    question: How do I turn a policy on or off?
+  phrasing_ops: 3
   slug: bitwarden-policies-api
 artifact_total: 26
 collections:
@@ -186,6 +274,11 @@ common:
   title: ''
   type: Blog
   url: https://bitwarden.com/blog/feed.xml
+- group: other
+  href: https://artifacts.apis.io/bitwarden/compliance/bitwarden-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitwarden-compliance.yml
 created: '2026-05-08'
 description: Bitwarden is an open-source password and secret management platform. The Bitwarden Public API exposes organization-level resources - members, groups, collections, policies, and event logs - plus a separate Vault Management API for personal vault items, an Identity (OAuth2) endpoint for token issuance, a SCIM endpoint for directory-based provisioning, and the Secrets Manager API for application secrets.
 finops:
@@ -202,18 +295,18 @@ modified: '2026-05-19'
 name: Bitwarden
 nav: Providers
 network: true
-overview: 'Bitwarden publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Events API, Groups API, and 7 more. Tagged areas include Security, Password Manager, Open Source, Vault, and Identity.
+overview: 'Bitwarden publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Collections API, Events API, Groups API, and 7 more. Tagged areas include Security, Password Manager, Open Source, Vault, and Identity.
 
 
   The Bitwarden catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitwarden''s developer surface includes authentication, documentation, API reference, engineering blog, and 11 more developer resources.'
+  Bitwarden''s developer surface includes authentication, documentation, API reference, engineering blog, and 12 more developer resources.'
 plans:
 - name: Bitwarden Plans Pricing
   plan_count: 6
   slug: bitwarden-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Bitwarden Rate Limits
@@ -238,9 +331,26 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 34.9
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 34.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -248,13 +358,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 52.3
+    contract_quality: 59.2
     developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 34.9
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -267,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

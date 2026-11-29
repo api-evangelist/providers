@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: HTTP API Query offers from user intent with Offer Query, read known Offer details with OfferInfo, or look up Offer cards you were served with the Offer Instance API; both use a Live API Key. Use Locat
@@ -186,6 +190,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/agentoffernetwork
+- group: commercial
+  href: https://artifacts.apis.io/aon-pro/terms/aon-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aon-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aon-pro/privacy/aon-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aon-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aon-pro/eligibility/aon-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aon-pro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aon-pro/data-license/aon-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aon-pro-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Docs provide a Base URL but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -230,21 +254,21 @@ modified: '2026-11-01'
 name: AON
 nav: Providers
 network: true
-overview: 'AON is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Commerce, Monetization, OfferNetwork, and Platform.
+overview: 'AON is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Commerce, Monetization, Offer Network, and Platform.
 
 
   The AON catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AON''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  AON''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Aon Pro Plans Pricing
+- name: AON Plans Pricing
   plan_count: 0
   slug: aon-pro-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Aon Pro Rate Limits
+  name: AON Rate Limits
   slug: aon-pro-rate-limits
 rules:
 - authorship: generated
@@ -260,29 +284,46 @@ rules:
     warn: 2
   slug: aon-pro-rules
 scopes:
-- name: Aon Pro Scopes
+- name: AON Scopes
   scope_count: 0
   slug: aon-pro-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 45.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.11
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 25.3
-    developer_ergonomics: 54.8
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 45.5
+    contract_quality: 28.0
+    developer_ergonomics: 76.2
+    discoverability: 75.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.1
   provenance:
     conformance: derived
     contracts:
@@ -296,21 +337,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aon Pro Authentication
+  name: AON Authentication
   slug: aon-pro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aon Pro Domain Security
+  name: AON Domain Security
   slug: aon-pro-domain-security
   summary_line: TLSv1.3
 slug: aon-pro
@@ -318,7 +359,7 @@ tags:
 - Artificial Intelligence
 - Commerce
 - Monetization
-- OfferNetwork
+- Offer Network
 - Platform
 website: https://aon.pro/
 ---

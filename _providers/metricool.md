@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Metricool API for social media management and analytics.
@@ -658,7 +662,7 @@ apis:
   description: The X Activity API Webhook API from Metricool — 1 operation(s) for x activity api webhook.
   name: Metricool X Activity API Webhook API
   slug: metricool-x-activity-api-webhook-api
-artifact_total: 136
+artifact_total: 196
 common:
 - group: other
   href: https://artifacts.apis.io/metricool/capabilities/metricool-capability-edges.yml
@@ -773,6 +777,31 @@ common:
   title: ''
   type: Support
   url: https://metricool.com/support
+- group: commercial
+  href: https://artifacts.apis.io/metricool/terms/metricool-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metricool-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metricool/privacy/metricool-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metricool-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metricool/eligibility/metricool-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metricool-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metricool/ai-preferences/metricool-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metricool-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metricool/data-license/metricool-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metricool-data-license.yml
 created: '2026-10-14'
 description: Metricool is a social media management platform that helps creators, marketers, and agencies plan, schedule, and analyze content across multiple networks. It offers tools for content calendar, performance analytics, social ads reporting, and AI‑assisted post generation. Users can integrate Instagram, TikTok, YouTube, Threads, Twitter, and more, with features like hashtag tracking, competitor analysis, and campaign dashboards. Metricool also provides a certification program and educational resources for social media professionals.
 finops:
@@ -788,9 +817,183 @@ json_schemas:
 - name: AdCampaign
   property_count: 52
   slug: metricool-ad-campaign
+- name: AgencyEndClientBrandDto
+  property_count: 9
+  slug: metricool-agency-end-client-brand-dto
+- name: AgencyEndClientCreationRequest
+  property_count: 2
+  slug: metricool-agency-end-client-creation-request
+- name: AgencyPropertiesForUpdateDto
+  property_count: 11
+  slug: metricool-agency-properties-for-update-dto
+- name: AgencySmtpConfigurationUpdateDto
+  property_count: 3
+  slug: metricool-agency-smtp-configuration-update-dto
+- name: AgencySmtpTestRequestDto
+  property_count: 2
+  slug: metricool-agency-smtp-test-request-dto
+- name: AgencyTeamMembersCreationRequest
+  property_count: 2
+  slug: metricool-agency-team-members-creation-request
+- name: ApprovalTasksDecisionRequest
+  property_count: 3
+  slug: metricool-approval-tasks-decision-request
+- name: AssistantMessageRequest
+  property_count: 6
+  slug: metricool-assistant-message-request
+- name: BlueskyEvent
+  property_count: 9
+  slug: metricool-bluesky-event
+- name: Board
+  property_count: 5
+  slug: metricool-board
+- name: BrandRoleAssignment
+  property_count: 8
+  slug: metricool-brand-role-assignment
+- name: CampaignCreationState
+  property_count: 17
+  slug: metricool-campaign-creation-state
 - name: ConnectedApplicationDto
   property_count: 9
   slug: metricool-connected-application-dto
+- name: JobInfoRequest
+  property_count: 2
+  slug: metricool-job-info-request
+- name: JsonOkListResponseAd
+  property_count: 3
+  slug: metricool-json-ok-list-response-ad
+- name: JsonOkListResponseAdgroup
+  property_count: 3
+  slug: metricool-json-ok-list-response-adgroup
+- name: JsonOkListResponseAffiliateCoupon
+  property_count: 3
+  slug: metricool-json-ok-list-response-affiliate-coupon
+- name: JsonOkListResponseAffiliateLinkDto
+  property_count: 3
+  slug: metricool-json-ok-list-response-affiliate-link-dto
+- name: JsonOkListResponseAffiliationPaymentDto
+  property_count: 3
+  slug: metricool-json-ok-list-response-affiliation-payment-dto
+- name: JsonOkListResponseAgencyEndClientBrandDto
+  property_count: 3
+  slug: metricool-json-ok-list-response-agency-end-client-brand-dto
+- name: JsonOkListResponseAgencyEndClientDto
+  property_count: 3
+  slug: metricool-json-ok-list-response-agency-end-client-dto
+- name: JsonOkListResponseAgencyTeamMemberCreationResult
+  property_count: 3
+  slug: metricool-json-ok-list-response-agency-team-member-creation-result
+- name: JsonOkListResponseApprovalTask
+  property_count: 3
+  slug: metricool-json-ok-list-response-approval-task
+- name: JsonOkListResponseBestTimes
+  property_count: 3
+  slug: metricool-json-ok-list-response-best-times
+- name: JsonOkListResponseBlueskyCompetitor
+  property_count: 3
+  slug: metricool-json-ok-list-response-bluesky-competitor
+- name: JsonOkListResponseBoard
+  property_count: 3
+  slug: metricool-json-ok-list-response-board
+- name: JsonOkListResponseBrandSummaryPost
+  property_count: 3
+  slug: metricool-json-ok-list-response-brand-summary-post
+- name: JsonOkListResponseCampaign
+  property_count: 3
+  slug: metricool-json-ok-list-response-campaign
+- name: JsonOkListResponseDistributionItem
+  property_count: 3
+  slug: metricool-json-ok-list-response-distribution-item
+- name: JsonOkListResponseHashtag
+  property_count: 3
+  slug: metricool-json-ok-list-response-hashtag
+- name: JsonOkListResponseJobInfoResponse
+  property_count: 3
+  slug: metricool-json-ok-list-response-job-info-response
+- name: JsonOkListResponseLanguageInfo
+  property_count: 3
+  slug: metricool-json-ok-list-response-language-info
+- name: JsonOkListResponseString
+  property_count: 3
+  slug: metricool-json-ok-list-response-string
+- name: JsonOkListResponseTeamMemberDto
+  property_count: 3
+  slug: metricool-json-ok-list-response-team-member-dto
+- name: JsonOkListResponseTeamMemberRoleDto
+  property_count: 3
+  slug: metricool-json-ok-list-response-team-member-role-dto
+- name: JsonOkListResponseTimelineSeries
+  property_count: 3
+  slug: metricool-json-ok-list-response-timeline-series
+- name: JsonOkListResponseYoutubeCompetitor
+  property_count: 3
+  slug: metricool-json-ok-list-response-youtube-competitor
+- name: JsonOkResponseAdPreview
+  property_count: 3
+  slug: metricool-json-ok-response-ad-preview
+- name: JsonOkResponseAdvancedAnalyticsAddonDiscoveryEligibilityResponse
+  property_count: 3
+  slug: metricool-json-ok-response-advanced-analytics-addon-discovery-eligibility-response
+- name: JsonOkResponseAgencyEndClientDto
+  property_count: 3
+  slug: metricool-json-ok-response-agency-end-client-dto
+- name: JsonOkResponseAgencyPropertiesForUpdateDto
+  property_count: 3
+  slug: metricool-json-ok-response-agency-properties-for-update-dto
+- name: JsonOkResponseAgencySmtpConfigurationDto
+  property_count: 3
+  slug: metricool-json-ok-response-agency-smtp-configuration-dto
+- name: JsonOkResponseAgencySmtpTestResultDto
+  property_count: 3
+  slug: metricool-json-ok-response-agency-smtp-test-result-dto
+- name: JsonOkResponseAgencyUserDto
+  property_count: 3
+  slug: metricool-json-ok-response-agency-user-dto
+- name: JsonOkResponseAssistantMessageResponse
+  property_count: 3
+  slug: metricool-json-ok-response-assistant-message-response
+- name: JsonOkResponseBoard
+  property_count: 3
+  slug: metricool-json-ok-response-board
+- name: JsonOkResponseBoolean
+  property_count: 3
+  slug: metricool-json-ok-response-boolean
+- name: JsonOkResponseCollectionString
+  property_count: 3
+  slug: metricool-json-ok-response-collection-string
+- name: JsonOkResponseConsolidationRunDto
+  property_count: 3
+  slug: metricool-json-ok-response-consolidation-run-dto
+- name: JsonOkResponseDouble
+  property_count: 3
+  slug: metricool-json-ok-response-double
+- name: JsonOkResponseInteger
+  property_count: 3
+  slug: metricool-json-ok-response-integer
+- name: JsonOkResponseJobInfoResponse
+  property_count: 3
+  slug: metricool-json-ok-response-job-info-response
+- name: JsonOkResponseNaturalLanguageScheduledPostsResultDto
+  property_count: 3
+  slug: metricool-json-ok-response-natural-language-scheduled-posts-result-dto
+- name: JsonOkResponseOpenedTasksCount
+  property_count: 3
+  slug: metricool-json-ok-response-opened-tasks-count
+- name: JsonOkResponseReviewerPostsDecisionResponse
+  property_count: 3
+  slug: metricool-json-ok-response-reviewer-posts-decision-response
+- name: JsonOkResponseSocialMediaSystemPromptResponse
+  property_count: 3
+  slug: metricool-json-ok-response-social-media-system-prompt-response
+- name: JsonOkResponseSystemPromptResponse
+  property_count: 3
+  slug: metricool-json-ok-response-system-prompt-response
+- name: JsonOkResponseUpdateAffiliationLinkResponse
+  property_count: 3
+  slug: metricool-json-ok-response-update-affiliation-link-response
+- name: PageDeletedBrandDto
+  property_count: 4
+  slug: metricool-page-deleted-brand-dto
 - name: PlannerList
   property_count: 54
   slug: metricool-planner-list
@@ -800,9 +1003,15 @@ json_schemas:
 - name: ScheduledPost
   property_count: 43
   slug: metricool-scheduled-post
+- name: TeamMemberForUpdateDto
+  property_count: 1
+  slug: metricool-team-member-for-update-dto
 - name: Tweet
   property_count: 46
   slug: metricool-tweet
+- name: UpdateJobStatusRequest
+  property_count: 1
+  slug: metricool-update-job-status-request
 jsonld:
 - class_count: 120
   name: Metricool Context
@@ -813,13 +1022,13 @@ modified: '2026-10-14'
 name: Metricool
 nav: Providers
 network: true
-overview: 'Metricool publishes 124 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addons Api Service API, Adgroups Api Service API, Admin API, and 121 more. Tagged areas include Company, Social Media, Marketing, Analytics, and Software-as-a-Service.
+overview: 'Metricool publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 124 APIs, including Addons Api Service API, Adgroups Api Service API, Admin API, and 121 more. Tagged areas include Company, Social Media, Marketing, Analytics, and Software-as-a-Service.
 
 
   The Metricool catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Metricool''s developer surface includes changelog, documentation, engineering blog, pricing, support, and 20 more developer resources.'
+  Metricool''s developer surface includes changelog, documentation, engineering blog, pricing, support, and 25 more developer resources.'
 plans:
 - name: Metricool Plans Pricing
   plan_count: 11
@@ -827,7 +1036,7 @@ plans:
 - name: Metricool Price Estimates
   plan_count: 0
   slug: metricool-price-estimates
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -843,23 +1052,40 @@ rules:
   slug: metricool-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 50.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 32
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 8.3
-    discoverability: 74.1
-    operational_transparency: 18.4
-  previous_composite: 53.3
+    contract_quality: 59.3
+    developer_ergonomics: 16.7
+    discoverability: 85.7
+    operational_transparency: 33.3
+  previous_composite: 54.0
   provenance:
     conformance: derived
     contracts:
@@ -873,10 +1099,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

@@ -1,0 +1,333 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 35.3
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: SnapGen provides a unified API for generating images, video, audio, and text. Documentation is available at the API reference page.
+  name: SnapGen API
+  slug: snapgen-api
+- baseURL: https://api.snapgen.org
+  baseurl_source: declared
+  description: 'SnapGen API as documented publicly: 19 operations. Contract generated from the documentation by API Evangelist (2026-11-09); not the provider''s own document.'
+  name: SnapGen API
+  slug: snapgen-org-api
+artifact_total: 14
+asyncapis:
+- description: ''
+  name: Snapgen Org Webhooks
+  slug: snapgen-org-webhooks
+common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.snapgen.org/quickstart
+- group: commercial
+  href: https://artifacts.apis.io/snapgen-org/plans/snapgen-org-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/snapgen-org-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/snapgen-org/rules/snapgen-org-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/snapgen-org-rules.yml
+- group: design
+  href: https://artifacts.apis.io/snapgen-org/json-ld/snapgen-org-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/snapgen-org-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/snapgen-org/vocabulary/snapgen-org-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/snapgen-org-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/snapgen-org/asyncapi/snapgen-org-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/snapgen-org-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/snapgen-org/data-model/snapgen-org-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/snapgen-org-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/snapgen-org/cli/snapgen-org-cli.yml
+  title: ''
+  type: CLI
+  url: cli/snapgen-org-cli.yml
+- group: auth
+  href: https://artifacts.apis.io/snapgen-org/authentication/snapgen-org-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/snapgen-org-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/snapgen-org/conformance/snapgen-org-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/snapgen-org-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/snapgen-org/llms/snapgen-org-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/snapgen-org-llms.txt
+- group: other
+  href: https://artifacts.apis.io/snapgen-org/a2a/snapgen-org-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/snapgen-org-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/snapgen-org/well-known/snapgen-org-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/snapgen-org-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/snapgen-org/hosts/snapgen-org-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/snapgen-org-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/snapgen-org/vendors/snapgen-org-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/snapgen-org-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/snapgen-org/packages/snapgen-org-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/snapgen-org-packages.yml
+- group: build
+  href: https://artifacts.apis.io/snapgen-org/packages/snapgen-org-packages.yml
+  title: ''
+  type: Packages
+  url: packages/snapgen-org-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/snapgen-ai
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://snapgen.org/changelog
+- group: start
+  title: ''
+  type: SignUp
+  url: https://snapgen.org/sign-up
+- group: auth
+  href: https://artifacts.apis.io/snapgen-org/security/snapgen-org-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/snapgen-org-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://snapgen.org
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api.snapgen.org/mcp
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.snapgen.org/api-reference
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://snapgen.org/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://snapgen.org/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://snapgen.org/contact
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://snapgen.org/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://snapgen.org/privacy-policy
+coverage:
+  checked: '2026-11-09'
+  detail: Provider documents API reference but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is publicly available.
+  evidence:
+  - status: 307
+    url: https://docs.snapgen.org/api-reference
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-09'
+description: SnapGen provides an AI-powered platform that generates images, videos, audio, and text using a unified API. Users can create multimedia content via integrations with ChatGPT, Claude, and other assistants, selecting from a catalog of models across providers like OpenAI, Google, and ByteDance. The service offers pay‑as‑you‑go pricing, detailed model documentation, and developer tools for seamless integration into applications.
+image: https://snapgen.org/imgs/sharing/snapgen-creative-v1.jpg
+json_schemas:
+- name: PostV1AudioDubbingRequest
+  property_count: 2
+  slug: snapgen-org-post-v1-audio-dubbing-request
+- name: PostV1ChatCompletionsRequest
+  property_count: 4
+  slug: snapgen-org-post-v1-chat-completions-request
+- name: PostV1ChatCompletionsResponse
+  property_count: 6
+  slug: snapgen-org-post-v1-chat-completions-response
+- name: PostV1ImagesGenerationsRequest
+  property_count: 7
+  slug: snapgen-org-post-v1-images-generations-request
+- name: PostV1MusicGenerationsRequest
+  property_count: 2
+  slug: snapgen-org-post-v1-music-generations-request
+- name: PostV1ResponsesRequest
+  property_count: 5
+  slug: snapgen-org-post-v1-responses-request
+jsonld:
+- class_count: 17
+  name: Snapgen Org Context
+  property_count: 33
+  slug: snapgen-org-context
+layout: provider
+modified: '2026-11-09'
+name: SnapGen
+nav: Providers
+network: true
+overview: 'SnapGen is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Audio Generation, and Multi-Modal.
+
+
+  The SnapGen catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  SnapGen''s developer surface includes getting-started guide, CLI, authentication, changelog, signup flow, documentation, API reference, and 22 more developer resources.'
+plans:
+- name: SnapGen Plans Pricing
+  plan_count: 4
+  slug: snapgen-org-plans-pricing
+random_paper: 3
+rules:
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: SnapGen API Rules
+  rule_count: 44
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 1
+  slug: snapgen-org-rules
+score:
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 45.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.66
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 69.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 45.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 34.2
+    developer_ergonomics: 61.9
+    discoverability: 64.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.7
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+  regulatory:
+    applies: true
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: SnapGen Authentication
+  slug: snapgen-org-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: SnapGen Domain Security
+  slug: snapgen-org-domain-security
+  summary_line: TLSv1.3
+slug: snapgen-org
+tags:
+- Artificial Intelligence
+- Image Generation
+- Video Generation
+- Audio Generation
+- Multi-Modal
+website: https://snapgen.org
+---

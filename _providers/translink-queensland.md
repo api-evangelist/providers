@@ -21,16 +21,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Unauthenticated GTFS Realtime v2.0 feeds, encoded in Protobuf, of trip updates, vehicle positions and service alerts for South East Queensland (whole network and per mode: bus, rail, tram, ferry) and '
@@ -72,11 +76,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/translink-queensland-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/translink-queensland/well-known/translink-queensland-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/translink-queensland-well-known.yml
 - group: other
   href: https://artifacts.apis.io/translink-queensland/hosts/translink-queensland-hosts.yml
   title: ''
@@ -127,6 +126,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/translink-queensland-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/translink-queensland/terms/translink-queensland-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/translink-queensland-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/translink-queensland/privacy/translink-queensland-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/translink-queensland-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/translink-queensland/eligibility/translink-queensland-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/translink-queensland-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/translink-queensland/data-license/translink-queensland-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/translink-queensland-data-license.yml
 created: '2026-10-22'
 description: 'Translink is the public transport division of the Queensland Government''s Department of Transport and Main Roads, with statewide responsibility for buses, trains, ferries and trams across South East Queensland, regional bus services, demand responsive transit, taxi regulation and long distance rail, coach and regional air services. Through its open data program Translink publishes GTFS schedule datasets and unauthenticated GTFS Realtime v2.0 (Protobuf) feeds of trip updates, vehicle positions and alerts at gtfsrt.api.translink.com.au, licensed CC BY 4.0. (Harvest source: australia-apidays-2026.)'
 image: https://framework.transinfo.com.au/v2.5.2.19619/images/logos/MyTL-app-icon@180.png
@@ -138,33 +157,44 @@ network: true
 overview: 'Translink is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Public Transport, Transit, GTFS, and GTFS Realtime.
 
 
-  Translink''s developer surface includes documentation, support, product news, and 14 more developer resources.'
+  Translink''s developer surface includes documentation, support, product news, and 17 more developer resources.'
 plans:
-- name: Translink Queensland Plans Pricing
+- name: Translink Plans Pricing
   plan_count: 1
   slug: translink-queensland-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Translink Queensland Rate Limits
+  name: Translink Rate Limits
   slug: translink-queensland-rate-limits
 score:
-  band: emerging
-  composite: 22.8
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 27.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.35
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 7.1
-    discoverability: 58.0
+    contract_quality: 28.6
+    developer_ergonomics: 14.3
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -179,7 +209,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.0
+  previous_composite: 27.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -188,9 +218,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/translink-queensland/translink-queensland-2026-11-03T145033.png
 security:
 - kind: authentication
-  name: Translink Queensland Authentication
+  name: Translink Authentication
   slug: translink-queensland-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Translink Queensland Domain Security
+  name: Translink Domain Security
   slug: translink-queensland-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: translink-queensland

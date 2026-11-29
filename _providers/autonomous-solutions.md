@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
+- acting_count: 62
   human_in_the_loop: 0
-  name: Autonomous Solutions Agentic Access
-  operation_count: 111
+  name: VenHub Agentic Access
+  operation_count: 133
   slug: autonomous-solutions-agentic-access
-  summary_line: 111 operations · 54 acting
+  summary_line: 133 operations · 62 acting
 api_count: 1
 apis:
 - baseURL: https://api.venhub.com
@@ -173,7 +177,7 @@ apis:
   description: The Health Check API from VenHub — 1 operation(s) for health check.
   name: VenHub Health Check API
   slug: autonomous-solutions-health-check-api
-artifact_total: 42
+artifact_total: 68
 common:
 - group: company
   title: ''
@@ -296,12 +300,87 @@ created: '2026-09-26'
 description: VenHub is the industry leader in robotic retail, providing fully autonomous, AI‑powered smart stores that operate 24/7 without staff. Their solutions enable rapid deployment, seamless checkout‑free experiences, and scalable retail automation across venues such as hospitals, hotels, schools, and transportation hubs.
 image: https://cdn.prod.website-files.com/677e907895fc1e8027870502/67d2abf76336b985bc173248_image%20(35)-min.png
 json_schemas:
+- name: ApplePayRequestSchema
+  property_count: 3
+  slug: autonomous-solutions-apple-pay-request-schema
+- name: BgTaskResponse
+  property_count: 1
+  slug: autonomous-solutions-bg-task-response
+- name: Body_calculate_potential_earnings_users_loyalty_calculate_earnings_post
+  property_count: 1
+  slug: autonomous-solutions-body-calculate-potential-earnings-users-loyalty-calculate-earnings-post
+- name: Body_create_hub_banner_hubs_owner_banners_post
+  property_count: 3
+  slug: autonomous-solutions-body-create-hub-banner-hubs-owner-banners-post
+- name: CardPaymentRequestSchema
+  property_count: 5
+  slug: autonomous-solutions-card-payment-request-schema
+- name: CeleryWorkerResponse
+  property_count: 4
+  slug: autonomous-solutions-celery-worker-response
+- name: ClientSecretSchema
+  property_count: 1
+  slug: autonomous-solutions-client-secret-schema
+- name: ConfirmPaymentSchema
+  property_count: 5
+  slug: autonomous-solutions-confirm-payment-schema
 - name: DealRetrieveSchema
   property_count: 16
   slug: autonomous-solutions-deal-retrieve-schema
+- name: GooglePayRequestSchema
+  property_count: 3
+  slug: autonomous-solutions-google-pay-request-schema
+- name: GuestCardPaymentSchema
+  property_count: 4
+  slug: autonomous-solutions-guest-card-payment-schema
+- name: GuestContactSchema
+  property_count: 3
+  slug: autonomous-solutions-guest-contact-schema
+- name: GuestSessionCreateSchema
+  property_count: 4
+  slug: autonomous-solutions-guest-session-create-schema
+- name: HubDefaultRequest
+  property_count: 1
+  slug: autonomous-solutions-hub-default-request
+- name: HubEvent
+  property_count: 2
+  slug: autonomous-solutions-hub-event
+- name: HubNameLookupRequest
+  property_count: 3
+  slug: autonomous-solutions-hub-name-lookup-request
+- name: HubStatusUpdateRequest
+  property_count: 1
+  slug: autonomous-solutions-hub-status-update-request
+- name: HubUserCurrentResponse
+  property_count: 15
+  slug: autonomous-solutions-hub-user-current-response
+- name: JobStatusFindRequest
+  property_count: 6
+  slug: autonomous-solutions-job-status-find-request
+- name: JobStatusResponse
+  property_count: 8
+  slug: autonomous-solutions-job-status-response
+- name: LoyaltyPointsBalanceSchema
+  property_count: 2
+  slug: autonomous-solutions-loyalty-points-balance-schema
+- name: LoyaltyPointsCalculationSchema
+  property_count: 3
+  slug: autonomous-solutions-loyalty-points-calculation-schema
+- name: PaymentMethodAttachRequestSchema
+  property_count: 1
+  slug: autonomous-solutions-payment-method-attach-request-schema
 - name: ProductRetrieveSchema
   property_count: 22
   slug: autonomous-solutions-product-retrieve-schema
+- name: SysInfoResponse
+  property_count: 4
+  slug: autonomous-solutions-sys-info-response
+- name: UpdateNotificationReadStatusSchema
+  property_count: 1
+  slug: autonomous-solutions-update-notification-read-status-schema
+- name: UpdateOrderItemSchema
+  property_count: 2
+  slug: autonomous-solutions-update-order-item-schema
 - name: UserCreate
   property_count: 17
   slug: autonomous-solutions-user-create
@@ -314,6 +393,9 @@ json_schemas:
 - name: WalletTransactionResponse
   property_count: 12
   slug: autonomous-solutions-wallet-transaction-response
+- name: ZendeskWebhookRequest
+  property_count: 8
+  slug: autonomous-solutions-zendesk-webhook-request
 jsonld:
 - class_count: 87
   name: Autonomous Solutions Context
@@ -324,17 +406,17 @@ modified: '2026-10-06'
 name: VenHub
 nav: Providers
 network: true
-overview: 'VenHub publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banners API, Bg Tasks API, Categories API, and 22 more. Tagged areas include Retail, Robotics, Automated Stores, Smart Lockers, and 24/7 Retail.
+overview: 'VenHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Banners API, Bg Tasks API, Categories API, and 22 more. Tagged areas include Retail, Robotics, Automated Stores, Smart Lockers, and 24/7 Retail.
 
 
   The VenHub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   VenHub''s developer surface includes engineering blog, authentication, getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Autonomous Solutions Rate Limits
+  name: VenHub Rate Limits
   slug: autonomous-solutions-rate-limits
 rules:
 - authorship: generated
@@ -351,23 +433,40 @@ rules:
   slug: autonomous-solutions-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.93
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 56.2
-    developer_ergonomics: 26.8
-    discoverability: 67.0
-    operational_transparency: 21.1
-  previous_composite: 39.4
+    contract_quality: 58.2
+    developer_ergonomics: 37.5
+    discoverability: 67.9
+    operational_transparency: 19.0
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +482,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -393,11 +492,11 @@ score:
 screenshot: https://apis.io/screenshots/autonomous-solutions/autonomous-solutions-2026-10-11T100954.png
 security:
 - kind: authentication
-  name: Autonomous Solutions Authentication
+  name: VenHub Authentication
   slug: autonomous-solutions-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Autonomous Solutions Domain Security
+  name: VenHub Domain Security
   slug: autonomous-solutions-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

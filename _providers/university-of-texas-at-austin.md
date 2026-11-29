@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: UT Austin's Shibboleth identity provider, and the most under-catalogued class of institutional API surface. It publishes SAML 2.0 metadata at /idp/shibboleth (entityID https://enterprise.login.utexas.
@@ -94,6 +98,7 @@ apis:
   slug: university-of-texas-at-austin-file-operations-api
 - baseURL: https://tacc.tapis.io/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: General service health and readiness
   name: University of Texas at Austin General API
   slug: university-of-texas-at-austin-general-api
@@ -247,21 +252,21 @@ description: 'The University of Texas at Austin is a flagship public research un
   the UT Libraries DSpace repository, with a public REST API and an OAI-PMH 2.0 harvesting endpoint on the university''s own host. Its research-data archive is a tenancy rather than an operation: UT Austin publishes into a Dataverse collection on the Texas Digital Library''s shared instance, and the library discovery layer is Ex Libris Primo. Both are recorded here as relationships, not as UT Austin engineering.'
 examples:
 - key_count: 26
-  name: University Of Texas At Austin Idp Openid Configuration
+  name: University of Texas at Austin Idp Openid Configuration
   slug: university-of-texas-at-austin-idp-openid-configuration
 - key_count: 6
-  name: University Of Texas At Austin Scholarworks Dspace Root
+  name: University of Texas at Austin Scholarworks Dspace Root
   slug: university-of-texas-at-austin-scholarworks-dspace-root
 - key_count: 7
-  name: University Of Texas At Austin Tapis Systems Healthcheck
+  name: University of Texas at Austin Tapis Systems Healthcheck
   slug: university-of-texas-at-austin-tapis-systems-healthcheck
 - key_count: 2
-  name: University Of Texas At Austin Tdr Dataverse Collection
+  name: University of Texas at Austin Tdr Dataverse Collection
   slug: university-of-texas-at-austin-tdr-dataverse-collection
 finops:
 - has_sources: true
   method: generated
-  name: University Of Texas At Austin Finops
+  name: University of Texas at Austin Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-texas-at-austin-finops
@@ -277,7 +282,7 @@ modified: '2026-08-30'
 name: University of Texas at Austin
 nav: Providers
 network: true
-overview: 'University of Texas at Austin publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Archive transfers (Beta) API, Child Systems API, and 18 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
+overview: 'University of Texas at Austin publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Applications API, Archive transfers (Beta) API, Child Systems API, and 18 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
 
 
   The University of Texas at Austin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -285,13 +290,13 @@ overview: 'University of Texas at Austin publishes 21 API contracts indexed on t
 
   University of Texas at Austin''s developer surface includes documentation, API reference, support, engineering blog, and 19 more developer resources.'
 plans:
-- name: University Of Texas At Austin Plans Pricing
+- name: University of Texas at Austin Plans Pricing
   plan_count: 2
   slug: university-of-texas-at-austin-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: University Of Texas At Austin Rate Limits
+  name: University of Texas at Austin Rate Limits
   slug: university-of-texas-at-austin-rate-limits
 rules:
 - authorship: generated
@@ -307,15 +312,32 @@ rules:
     warn: 13
   slug: university-of-texas-at-austin-rules
 scopes:
-- name: University Of Texas At Austin Scopes
+- name: University of Texas at Austin Scopes
   scope_count: 0
   slug: university-of-texas-at-austin-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.8
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -323,12 +345,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 57.3
+    contract_quality: 62.2
     developer_ergonomics: 35.7
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -336,7 +358,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.8
+  previous_composite: 39.9
   provenance:
     conformance: first-party
     contracts:
@@ -349,9 +371,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -359,11 +381,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-texas-at-austin/university-of-texas-at-austin-2026-10-11T131451.png
 security:
 - kind: authentication
-  name: University Of Texas At Austin Authentication
+  name: University of Texas at Austin Authentication
   slug: university-of-texas-at-austin-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Texas At Austin Domain Security
+  name: University of Texas at Austin Domain Security
   slug: university-of-texas-at-austin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-texas-at-austin

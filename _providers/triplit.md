@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -235,7 +239,7 @@ modified: '2026-06-12'
 name: Triplit
 nav: Providers
 network: true
-overview: 'Triplit publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advanced API, Auth API, Data API, and 6 more. Tagged areas include Database, Real-Time, Sync, Local-First, and Developer Tools.
+overview: 'Triplit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Advanced API, Auth API, Data API, and 6 more. Tagged areas include Database, Real-Time, Sync, Local-First, and Developer Tools.
 
 
   The Triplit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -246,7 +250,7 @@ plans:
 - name: Triplit Plans Pricing
   plan_count: 1
   slug: triplit-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Triplit Rate Limits
@@ -265,7 +269,29 @@ rules:
   slug: triplit-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 1.96
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.98
   coverage:
     artifact_dirs: 18
     catalog_earned: 50.3
@@ -275,16 +301,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 57.1
+    contract_quality: 63.8
     developer_ergonomics: 17.9
     discoverability: 57.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 30.5
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     contracts:
@@ -297,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

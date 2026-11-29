@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Conceptual GraphQL schema for the Peloton connected fitness platform, derived from community reverse-engineering of the internal REST API. Covers authentication, users, subscriptions, hardware devices
@@ -82,10 +86,21 @@ overview: 'Peloton is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Peloton''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 1
+random_paper: 15
 score:
   band: minimal
-  composite: 8.2
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 8.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.05
   coverage:
     artifact_dirs: 6
     catalog_earned: 37.0
@@ -100,8 +115,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 8.2
+    operational_transparency: 9.5
+  previous_composite: 8.0
   provenance:
     mcp: first-party
   regulatory:
@@ -110,8 +125,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

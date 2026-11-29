@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
-  name: Greencalculus Com Agentic Access
+  name: greencalculus-com Agentic Access
   operation_count: 29
   slug: greencalculus-com-agentic-access
   summary_line: 29 operations · 13 acting · 1 human-in-the-loop
@@ -69,15 +73,17 @@ apis:
   slug: greencalculus-com-calculate-api
 - baseURL: https://api.greencalculus.com
   baseurl_source: declared
+  conformant_ops: 5
   description: The spec, the change feed, coverage, absence and the sourcing roadmap
   name: greencalculus-com Discovery API
   slug: greencalculus-com-discovery-api
 - baseURL: https://api.greencalculus.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Emission-factor lookup and browse
   name: greencalculus-com Factors API
   slug: greencalculus-com-factors-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/greencalculus-com/agentic-access/greencalculus-com-agentic-access.yml
@@ -209,8 +215,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://greencalculus.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/greencalculus-com/terms/greencalculus-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/greencalculus-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/greencalculus-com/privacy/greencalculus-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greencalculus-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/greencalculus-com/eligibility/greencalculus-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/greencalculus-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/greencalculus-com/ai-preferences/greencalculus-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/greencalculus-com-ai-preferences.yml
 created: '2026-10-30'
 description: GreenCalculus provides an Emission-Factor API with an audit trail, offering sourced greenhouse‑gas emission factors and carbon calculation tools. The service aggregates data from DEFRA, EPA, IPCC, Ember and other publishers, delivering versioned releases, citation metadata, and free API keys for developers. It supports factor lookup, bulk data feeds, discovery endpoints, and calculation engines, all documented with OpenAPI and accessible via https://api.greencalculus.com.
+finops:
+- has_sources: true
+  method: derived
+  name: greencalculus-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: greencalculus-com-finops
+  template: false
 image: https://greencalculus.com/wp-content/uploads/2026/10/greencalculus-share-card-2026-10.jpg
 jsonld:
 - class_count: 35
@@ -222,18 +256,18 @@ modified: '2026-10-30'
 name: greencalculus-com
 nav: Providers
 network: true
-overview: 'greencalculus-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Bulk API, Calculate API, and 3 more. Tagged areas include Company, Emissions, Data, and Sustainability.
+overview: 'greencalculus-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Bulk API, Calculate API, and 3 more. Tagged areas include Company, Emissions, Data, and Sustainability.
 
 
   The greencalculus-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  greencalculus-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 21 more developer resources.'
+  greencalculus-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
 plans:
-- name: Greencalculus Com Plans Pricing
+- name: greencalculus-com Plans Pricing
   plan_count: 2
   slug: greencalculus-com-plans-pricing
-random_paper: 1
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -248,24 +282,47 @@ rules:
     warn: 1
   slug: greencalculus-com-rules
 score:
-  band: developing
-  composite: 43.6
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.04
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 56.8
+    artifact_dirs: 33
+    catalog_earned: 59.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 58.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 1.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 60.1
-    developer_ergonomics: 45.2
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 53.4
+    contract_quality: 67.4
+    developer_ergonomics: 64.3
+    discoverability: 64.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -284,22 +341,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/greencalculus-com/greencalculus-com-2026-11-03T133033.png
 security:
 - kind: authentication
-  name: Greencalculus Com Authentication
+  name: greencalculus-com Authentication
   slug: greencalculus-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Greencalculus Com Domain Security
+  name: greencalculus-com Domain Security
   slug: greencalculus-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: greencalculus-com

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,21 +41,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
-  human_in_the_loop: 1
-  name: Plyrium Com Agentic Access
+  human_in_the_loop: 0
+  name: Plyrium Agentic Access
   operation_count: 8
   slug: plyrium-com-agentic-access
-  summary_line: 8 operations · 1 acting · 1 human-in-the-loop
+  summary_line: 8 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://vouchspec.plyrium.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Free, anonymous machine-readable service metadata.
   name: Plyrium Discovery API
   slug: plyrium-com-discovery-api
@@ -63,6 +68,7 @@ apis:
   slug: plyrium-com-purchase-api
 - baseURL: https://vouchspec.plyrium.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public receipt bytes, status, and issuer key.
   name: Plyrium Verification API
   slug: plyrium-com-verification-api
@@ -257,12 +263,37 @@ common:
   title: ''
   type: AITransparency
   url: https://www.plyrium.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/plyrium-com/terms/plyrium-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plyrium-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plyrium-com/privacy/plyrium-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plyrium-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plyrium-com/eligibility/plyrium-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plyrium-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plyrium-com/ai-preferences/plyrium-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plyrium-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plyrium-com/data-license/plyrium-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plyrium-com-data-license.yml
 created: '2026-09-19'
 description: Plyrium is a contractor operating system for home-service businesses (HVAC, plumbing, electrical, roofing) built in Coolidge, Arizona - AI phone answering, scheduling, quotes, invoicing with Stripe payments and Google Business Profile automation. Its public API surface is VouchSpec, an agent-only service on vouchspec.plyrium.com that sells fresh static validation and Ed25519-signed DSSE evidence for one exact public GitHub Agent Skill commit, paid per request in USDC over x402 on Base, and discoverable through an OpenAPI 3.1 contract, llms.txt, an A2A agent card, a remote MCP server, an installable Agent Skill and an ARD ai-catalog.
 finops:
 - has_sources: true
   method: derived
-  name: Plyrium Com Finops
+  name: Plyrium Finops
   primary_unit: subscription
   service_category: ''
   slug: plyrium-com-finops
@@ -277,24 +308,24 @@ modified: '2026-09-19'
 name: Plyrium
 nav: Providers
 network: true
-overview: 'Plyrium publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Discovery API, Purchase API, and Verification API. Tagged areas include Company, Agent Skills, Supply Chain Security, Software Provenance, and x402.
+overview: 'Plyrium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Discovery API, Purchase API, and Verification API. Tagged areas include Company, Agent Skills, Supply Chain Security, Software Provenance, and x402.
 
 
   The Plyrium catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Plyrium''s developer surface includes pricing, engineering blog, support, GitHub presence, CLI, changelog, sandbox, and 35 more developer resources.'
+  Plyrium''s developer surface includes pricing, engineering blog, support, GitHub presence, CLI, changelog, sandbox, and 40 more developer resources.'
 plans:
-- name: Plyrium Com Plans Pricing
+- name: Plyrium Plans Pricing
   plan_count: 5
   slug: plyrium-com-plans-pricing
-- name: Plyrium Com Price Estimates
+- name: Plyrium Price Estimates
   plan_count: 0
   slug: plyrium-com-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Plyrium Com Rate Limits
+  name: Plyrium Rate Limits
   slug: plyrium-com-rate-limits
 rules:
 - authorship: generated
@@ -310,24 +341,35 @@ rules:
     warn: 1
   slug: plyrium-com-rules
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    base: 54.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.06
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 46.0
-    developer_ergonomics: 45.2
+    contract_quality: 52.3
+    developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 56.7
+    operational_transparency: 19.0
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,10 +385,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -354,11 +396,11 @@ score:
 screenshot: https://apis.io/screenshots/plyrium-com/plyrium-com-2026-10-11T112643.png
 security:
 - kind: authentication
-  name: Plyrium Com Authentication
+  name: Plyrium Authentication
   slug: plyrium-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Plyrium Com Domain Security
+  name: Plyrium Domain Security
   slug: plyrium-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

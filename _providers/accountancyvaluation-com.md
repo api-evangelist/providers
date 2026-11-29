@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Accountancyvaluation Com Agentic Access
+  name: Accountancy Valuation Agentic Access
   operation_count: 10
   slug: accountancyvaluation-com-agentic-access
   summary_line: 10 operations · 8 acting
@@ -54,6 +26,7 @@ apis:
   slug: accountancyvaluation-com-enquiry-api
 - baseURL: https://accountancyvaluation.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Accountancy Valuation — 1 operation(s) for mcp.
   name: Accountancy Valuation MCP API
   slug: accountancyvaluation-com-mcp-api
@@ -159,6 +132,26 @@ common:
   title: ''
   type: About
   url: https://accountancyvaluation.com/about/
+- group: commercial
+  href: https://artifacts.apis.io/accountancyvaluation-com/terms/accountancyvaluation-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accountancyvaluation-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accountancyvaluation-com/privacy/accountancyvaluation-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accountancyvaluation-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accountancyvaluation-com/eligibility/accountancyvaluation-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accountancyvaluation-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/accountancyvaluation-com/data-license/accountancyvaluation-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accountancyvaluation-com-data-license.yml
 created: '2026-10-31'
 description: Accountancy Valuation provides valuation services for accounting and CPA practices in the United States. The site offers guidance on practice valuation multiples, retention clauses, earn-outs, and allocation methods, along with data tables and broker quotes. It includes a quote form for practice owners to receive valuation estimates, and publishes articles, guides, and datasets related to practice sales and financial metrics. Contact is available via enquiries@accountancyvaluation.com, with terms and privacy policies linked.
 image: https://accountancyvaluation.com/og.png
@@ -167,7 +160,7 @@ mcp_servers:
 - description: Remote MCP server at accountancyvaluation.com.
   name: Accountancy Valuation MCP Server
   slug: accountancyvaluation-com-mcp-yml
-modified: '2026-10-31'
+modified: '2026-11-09'
 name: Accountancy Valuation
 nav: Providers
 network: true
@@ -177,7 +170,7 @@ overview: 'Accountancy Valuation publishes 2 API contracts indexed on the [APIs.
   The Accountancy Valuation catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accountancy Valuation''s developer surface includes authentication and 20 more developer resources.'
+  Accountancy Valuation''s developer surface includes authentication and 24 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -192,64 +185,17 @@ rules:
     info: 1
     warn: 1
   slug: accountancyvaluation-com-rules
-score:
-  band: thin
-  composite: 28.2
-  coverage:
-    artifact_dirs: 15
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 13.7
-    discoverability: 65.0
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - north-america
-  previous_composite: 31.6
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Accountancyvaluation Com Authentication
+  name: Accountancy Valuation Authentication
   slug: accountancyvaluation-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Accountancyvaluation Com Domain Security
+  name: Accountancy Valuation Domain Security
   slug: accountancyvaluation-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Accountancyvaluation Com Vulnerability Disclosure
+  name: Accountancy Valuation Vulnerability Disclosure
   slug: accountancyvaluation-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

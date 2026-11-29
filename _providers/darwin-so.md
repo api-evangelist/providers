@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.8
-  scored_at: '2026-11-06'
+  score: 63.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 5
-  name: Darwin So Agentic Access
+  name: Darwin Technologies, Inc. Agentic Access
   operation_count: 40
   slug: darwin-so-agentic-access
   summary_line: 40 operations · 19 acting · 5 human-in-the-loop
@@ -71,7 +75,7 @@ apis:
   description: The Search API from Darwin Technologies, Inc. — 1 operation(s) for search.
   name: Darwin Technologies, Inc. Search API
   slug: darwin-so-search-api
-artifact_total: 18
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/darwin-so/agentic-access/darwin-so-agentic-access.yml
@@ -226,8 +230,22 @@ common:
   url: https://darwin.so/
 created: '2026-11-04'
 description: Darwin Technologies, Inc. builds the agentic web, enabling people and AI to discover, use, and create agents. Their mission is to advance how the world interacts with agents, offering a platform for AI assistants, marketplaces, and productivity apps. The company provides developer tools, documentation, and a network connecting businesses and users to get work done efficiently.
+finops:
+- has_sources: true
+  method: derived
+  name: Darwin Technologies, Inc. Finops
+  primary_unit: seat
+  service_category: ''
+  slug: darwin-so-finops
+  template: false
 image: https://darwin.so/assets/marketing/darwin/editorial/social/darwin-social-gradient.png
 json_schemas:
+- name: CreateAccountRequest
+  property_count: 6
+  slug: darwin-so-create-account-request
+- name: CreatedAccount
+  property_count: 6
+  slug: darwin-so-created-account
 - name: GetPaymentOptionsResponse
   property_count: 14
   slug: darwin-so-get-payment-options-response
@@ -240,6 +258,12 @@ json_schemas:
 - name: PayResponse
   property_count: 0
   slug: darwin-so-pay-response
+- name: SearchRequest
+  property_count: 4
+  slug: darwin-so-search-request
+- name: SearchResponse
+  property_count: 6
+  slug: darwin-so-search-response
 - name: SendMessageBody
   property_count: 0
   slug: darwin-so-send-message-body
@@ -260,7 +284,7 @@ modified: '2026-11-04'
 name: Darwin Technologies, Inc.
 nav: Providers
 network: true
-overview: 'Darwin Technologies, Inc. publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Act API, and 1 more. Tagged areas include Company, Artificial Intelligence, Platform, Developer Tools, and Marketplace.
+overview: 'Darwin Technologies, Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Accounts API, Act API, and 1 more. Tagged areas include Company, Artificial Intelligence, Platform, Developer Tools, and Marketplace.
 
 
   The Darwin Technologies, Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -268,10 +292,10 @@ overview: 'Darwin Technologies, Inc. publishes 4 API contracts indexed on the [A
 
   Darwin Technologies, Inc.''s developer surface includes changelog, pricing, getting-started guide, API reference, authentication, and 27 more developer resources.'
 plans:
-- name: Darwin So Plans Pricing
+- name: Darwin Technologies, Inc. Plans Pricing
   plan_count: 4
   slug: darwin-so-plans-pricing
-random_paper: 4
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -287,21 +311,46 @@ rules:
   slug: darwin-so-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.06
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.8
+    artifact_dirs: 31
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 64.9
+    contract_quality: 72.8
     developer_ergonomics: 39.9
-    discoverability: 66.7
-    operational_transparency: 21.1
+    discoverability: 86.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,20 +366,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Darwin So Authentication
+  name: Darwin Technologies, Inc. Authentication
   slug: darwin-so-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Darwin So Domain Security
+  name: Darwin Technologies, Inc. Domain Security
   slug: darwin-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

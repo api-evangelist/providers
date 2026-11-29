@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,21 +38,22 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 59.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 8
   human_in_the_loop: 1
-  name: Domaintools Agentic Access
+  name: DomainTools Agentic Access
   operation_count: 52
   slug: domaintools-agentic-access
-  summary_line: 52 operations · 9 acting · 1 human-in-the-loop
+  summary_line: 52 operations · 8 acting · 1 human-in-the-loop
 api_count: 4
 apis:
-- baseURL: https://api.domaintools.com
-  baseurl_source: declared
+- baseURL: https://api.dnsdb.info/dnsdb/v2
+  baseurl_source: contract
   description: The Flex search API from DomainTools — 2 operation(s) for flex search.
   name: DomainTools Flex search API
   slug: domaintools-flex-search-api
@@ -83,28 +87,28 @@ apis:
   description: Endpoints for monitoring new domain registrations, changes to IP ranges, and other key infrastructure events based on specific terms.
   name: DomainTools Monitors API
   slug: domaintools-monitors-api
-- baseURL: https://api.domaintools.com
-  baseurl_source: declared
+- baseURL: https://api.dnsdb.info/dnsdb/v2
+  baseurl_source: contract
   description: The Ping API from DomainTools — 1 operation(s) for ping.
   name: DomainTools Ping API
   slug: domaintools-ping-api
-- baseURL: https://api.domaintools.com
-  baseurl_source: declared
+- baseURL: https://api.dnsdb.info/dnsdb/v2
+  baseurl_source: contract
   description: The Rate Limit API from DomainTools — 1 operation(s) for rate limit.
   name: DomainTools Rate Limit API
   slug: domaintools-rate-limit-api
-- baseURL: https://api.domaintools.com
-  baseurl_source: declared
+- baseURL: https://api.dnsdb.info/dnsdb/v2
+  baseurl_source: contract
   description: The rdata Lookups API from DomainTools — 4 operation(s) for rdata lookups.
   name: DomainTools rdata Lookups API
   slug: domaintools-rdata-lookups-api
-- baseURL: https://api.domaintools.com
-  baseurl_source: declared
+- baseURL: https://api.dnsdb.info/dnsdb/v2
+  baseurl_source: contract
   description: The rrset Lookups API from DomainTools — 6 operation(s) for rrset lookups.
   name: DomainTools rrset Lookups API
   slug: domaintools-rrset-lookups-api
-- baseURL: https://api.domaintools.com
-  baseurl_source: declared
+- baseURL: https://batch.sie-remote.net
+  baseurl_source: contract
   description: The Siebatchd API from DomainTools — 4 operation(s) for siebatchd.
   name: DomainTools Siebatchd API
   slug: domaintools-siebatchd-api
@@ -298,6 +302,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/domaintools-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/domaintools/terms/domaintools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/domaintools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/domaintools/privacy/domaintools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/domaintools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/domaintools/eligibility/domaintools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/domaintools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/domaintools/ai-preferences/domaintools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/domaintools-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/domaintools/data-license/domaintools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/domaintools-data-license.yml
 created: '2026-07-17'
 description: DomainTools is a domain and DNS intelligence company whose APIs power threat investigation, hunting, and monitoring for security teams. Its product surface spans Iris Investigate (pivot-based domain investigation), Iris Enrich (bulk domain enrichment), and Iris Detect (brand-infringement monitoring); the Farsight DNSDB passive DNS history API (300+ billion records); Lookups & Monitors (WHOIS, RDAP, hosting history, reverse IP/WHOIS, reputation, risk score, and change monitors); Threat Feeds (predictive risk and discovery feeds with RPZ integration); and Farsight SIE real-time DNS event streaming. DomainTools publishes OpenAPI specifications, an official Python SDK with a bundled CLI, and a remotely hosted MCP server for AI agents. A Battery Ventures portfolio company, enriched into the API Evangelist network.
 image: https://www.domaintools.com/wp-content/uploads/dt-logo.png
@@ -310,14 +339,14 @@ modified: '2026-10-06'
 name: DomainTools
 nav: Providers
 network: true
-overview: 'DomainTools publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Flex search API, Information API, Iris Detect API, and 9 more. Tagged areas include Company, Threat Intelligence, Domain Intelligence, DNS, and WHOIS.
+overview: 'DomainTools publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Flex search API, Information API, Iris Detect API, and 9 more. Tagged areas include Company, Threat Intelligence, Domain Intelligence, DNS, and WHOIS.
 
 
   The DomainTools catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DomainTools'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 26 more developer resources.'
-random_paper: 17
+  DomainTools'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 31 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -333,9 +362,26 @@ rules:
   slug: domaintools-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.85
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -343,13 +389,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 53.7
     developer_ergonomics: 73.2
     discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 50.0
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -375,11 +427,11 @@ score:
 screenshot: https://apis.io/screenshots/domaintools/domaintools-2026-07-25T212242.png
 security:
 - kind: authentication
-  name: Domaintools Authentication
+  name: DomainTools Authentication
   slug: domaintools-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Domaintools Domain Security
+  name: DomainTools Domain Security
   slug: domaintools-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 4

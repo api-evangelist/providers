@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Secure and modern passwordless authentication platform
@@ -78,10 +82,21 @@ overview: 'MojoAuth is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   MojoAuth''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 7
+random_paper: 13
 score:
   band: minimal
-  composite: 7.9
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 8.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.76
   coverage:
     artifact_dirs: 6
     catalog_earned: 22.0
@@ -96,16 +111,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 7.9
+    operational_transparency: 9.5
+  previous_composite: 7.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -114,11 +130,11 @@ score:
 screenshot: https://apis.io/screenshots/mojoauth/mojoauth-2026-06-20T185708.png
 security:
 - kind: domain-security
-  name: Mojoauth Domain Security
+  name: MojoAuth Domain Security
   slug: mojoauth-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Mojoauth Vulnerability Disclosure
+  name: MojoAuth Vulnerability Disclosure
   slug: mojoauth-vulnerability-disclosure
   summary_line: no policy recorded
 slug: mojoauth

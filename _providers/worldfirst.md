@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The WorldFirst Enterprise Solution (World Account) API — a RESTful, JSON, signed-request interface covering customer onboarding, account and beneficiary management, statements, foreign exchange, trans
@@ -156,6 +160,21 @@ common:
   title: ''
   type: Conformance
   url: conformance/worldfirst-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/worldfirst/terms/worldfirst-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worldfirst-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/worldfirst/privacy/worldfirst-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/worldfirst-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/worldfirst/eligibility/worldfirst-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/worldfirst-eligibility.yml
 created: '2026-07-24'
 description: 'WorldFirst is a United Kingdom-founded cross-border payments and money-movement company, headquartered in London and owned by Ant Group (Alipay) since 2019. It gives online sellers, marketplaces, and SMEs a multi-currency World Account to collect, hold, convert, and send money across borders, alongside a World Card for multi-currency spending and marketplace/supplier payouts. Its home market is the United Kingdom, but its book is global e-commerce and cross-border trade, serving merchants selling on Amazon and other marketplaces. WorldFirst ships a genuine, API-native developer platform at developers.worldfirst.com built on Ant Group''s Antom-style gateway (open-sea/open-eu/open-na hosts, /amsin/api/v1 paths): a RESTful, JSON, HTTPS-only interface segmented into an Enterprise Solution (account, beneficiary, FX, transfer, payout, invoicing, virtual-card credit), a Pay Solution (Cashier Payment / online checkout acceptance for merchants), and a WorldTrade Solution (cross-border
   trade orders). Requests are secured with RSA256/ECC224 digital signatures plus OAuth 2.0 access tokens; asynchronous notifications (webhooks) return payment and trade-order results. The public reference is documentation-and-console only — the underlying OpenAPI/Swagger is not offered as a downloadable spec (the gateway blocks anonymous spec fetches), so integration is gated behind partner onboarding and the console''s iMock/iTest tooling.'
@@ -171,13 +190,24 @@ overview: 'WorldFirst is listed with 3 APIs on the [APIs.io](https://apis.io/) n
   The WorldFirst catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  WorldFirst''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, authentication, and 15 more developer resources.'
-random_paper: 0
+  WorldFirst''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, authentication, and 18 more developer resources.'
+random_paper: 12
 score:
   band: thin
-  composite: 39.1
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 38.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.84
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -185,12 +215,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 78.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +229,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.1
+  previous_composite: 37.8
   provenance:
     conformance: derived
   regulatory:
@@ -207,9 +237,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/worldfirst/worldfirst-2026-08-17T083002.png
 security:
 - kind: authentication
-  name: Worldfirst Authentication
+  name: WorldFirst Authentication
   slug: worldfirst-authentication
   summary_line: signature/oauth2 · 2 schemes
 - kind: domain-security
-  name: Worldfirst Domain Security
+  name: WorldFirst Domain Security
   slug: worldfirst-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: worldfirst

@@ -16,7 +16,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,16 +41,17 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Manage DOS AI projects, leads, conversations and analytics programmatically.
   name: DOS AI Public API
   slug: dos-ai-public-api
-artifact_total: 6
+artifact_total: 7
 asyncapis:
 - description: ''
   name: Dosai Pro Webhooks
@@ -155,6 +158,14 @@ common:
   url: https://dosai.pro/blog
 created: '2026-11-05'
 description: DOS AI provides an AI-powered assistant platform for WhatsApp, Instagram, and Telegram, enabling businesses to automate sales, support, and lead qualification. The service integrates with CRM systems, offers 24/7 client interaction, and can be deployed in 10‑15 minutes without developers. It targets worldwide markets and supports multiple languages, positioning itself as a no‑code solution for conversational AI in messaging channels.
+finops:
+- has_sources: true
+  method: derived
+  name: DOS AI Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dosai-pro-finops
+  template: false
 image: https://dosai.pro/og?v=20261024
 layout: provider
 mcp_servers:
@@ -173,27 +184,46 @@ overview: 'DOS AI is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
   DOS AI''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 16 more developer resources.'
 plans:
-- name: Dosai Pro Plans Pricing
+- name: DOS AI Plans Pricing
   plan_count: 1
   slug: dosai-pro-plans-pricing
-random_paper: 22
+random_paper: 0
 score:
   band: developing
-  composite: 43.9
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 17.9
+      score: 22.7
+      weight: 0.15
+    base: 41.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.59
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 46.3
+    artifact_dirs: 22
+    catalog_earned: 49.3
     catalog_earned_first_party: 8.0
-    catalog_gap: 68.8
+    catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 39.0
     developer_ergonomics: 42.9
-    discoverability: 66.7
-    operational_transparency: 18.4
+    discoverability: 76.7
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -207,19 +237,20 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dosai Pro Authentication
+  name: DOS AI Authentication
   slug: dosai-pro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dosai Pro Domain Security
+  name: DOS AI Domain Security
   slug: dosai-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dosai-pro

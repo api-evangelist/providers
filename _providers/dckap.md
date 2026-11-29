@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: DCKAP Integrator API provides integration capabilities for ERP and eCommerce platforms, as documented in the DCKAP Integrator documentation.
@@ -184,6 +188,26 @@ common:
   title: ''
   type: Support
   url: https://docs.dckap.com/user-guide/contact-support/
+- group: commercial
+  href: https://artifacts.apis.io/dckap/terms/dckap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dckap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dckap/privacy/dckap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dckap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dckap/eligibility/dckap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dckap-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dckap/data-license/dckap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dckap-data-license.yml
 created: '2026-10-20'
 description: DCKAP provides ERP integration solutions for distributors and manufacturers, offering platform‑agnostic connectors to sync systems with major ERPs such as NetSuite, SAP, Microsoft Dynamics, and more. Their services include the DCKAP Integrator, DCKAP EDI, and custom data integration across ecommerce, CRM, and ERP platforms, helping businesses streamline operations and improve data flow.
 image: https://www.dckap.com/wp-content/uploads/2024/03/DCKAP-Integrator.png
@@ -222,12 +246,12 @@ overview: 'DCKAP is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The DCKAP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DCKAP''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  DCKAP''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Dckap Plans Pricing
+- name: DCKAP Plans Pricing
   plan_count: 1
   slug: dckap-plans-pricing
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -242,24 +266,35 @@ rules:
     warn: 1
   slug: dckap-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 48.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.4
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 31.6
-  previous_composite: 49.1
+    contract_quality: 27.6
+    developer_ergonomics: 50.0
+    discoverability: 67.9
+    operational_transparency: 47.6
+  previous_composite: 50.4
   provenance:
     conformance: derived
     contracts:
@@ -273,25 +308,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/dckap/dckap-2026-11-03T130347.png
 security:
 - kind: authentication
-  name: Dckap Authentication
+  name: DCKAP Authentication
   slug: dckap-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dckap Domain Security
+  name: DCKAP Domain Security
   slug: dckap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Dckap Trust Center
+  name: DCKAP Trust Center
   slug: dckap-trust-center
   summary_line: SOC 2
 slug: dckap

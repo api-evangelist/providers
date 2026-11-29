@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.bits.bi
@@ -192,6 +196,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bits.bi/resources/legal
+- group: other
+  href: https://artifacts.apis.io/bits-technology/privacy/bits-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bits-technology-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/bits-technology/deprecation/bits-technology-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bits-technology-deprecation-policy.yml
 coverage:
   checked: '2026-10-15'
   detail: API reference page is a JavaScript‑rendered Next.js site with no static OpenAPI spec
@@ -232,7 +246,7 @@ overview: 'Bits Technology is listed with 3 APIs on the [APIs.io](https://apis.i
   The Bits Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bits Technology''s developer surface includes changelog, sandbox, authentication, API reference, getting-started guide, documentation, engineering blog, and 22 more developer resources.'
+  Bits Technology''s developer surface includes changelog, sandbox, authentication, API reference, getting-started guide, documentation, engineering blog, and 24 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -248,29 +262,46 @@ rules:
     warn: 1
   slug: bits-technology-rules
 score:
-  band: thin
-  composite: 30.5
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 35.6
-    contract_quality: 21.4
-    developer_ergonomics: 39.3
-    discoverability: 70.5
-    operational_transparency: 22.4
+    contract_quality: 24.5
+    developer_ergonomics: 59.5
+    discoverability: 82.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 38.9
+  previous_composite: 41.0
   provenance:
     conformance: first-party
     contracts:
@@ -288,10 +319,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

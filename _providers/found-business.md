@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free business checking with a Mastercard business debit card, team cards with spend controls, check and cash deposits, wires, check payments, contractor payments, and sub-accounts. App feature only; n
@@ -108,12 +112,17 @@ common:
   title: ''
   type: Blog
   url: https://found.com/resources
+- group: other
+  href: https://artifacts.apis.io/found-business/compliance/found-business-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/found-business-compliance.yml
 created: '2026-06-20'
 description: Found is a fintech business-banking app for the self-employed, freelancers, and sole proprietors that combines a free business checking account (banking services provided by Lead Bank, Member FDIC) with built-in bookkeeping, real-time tax estimates and payments, invoicing, and contractor management. As of the 2026-06-20 review Found exposes no public or partner developer API; the surfaces below are documented as in-app product features, not programmatic APIs.
 finops:
 - has_sources: true
   method: generated
-  name: Found Business Finops
+  name: Found Finops
   primary_unit: ''
   service_category: Financial Services
   slug: found-business-finops
@@ -128,24 +137,35 @@ modified: '2026-06-20'
 name: Found
 nav: Providers
 network: true
-overview: 'Found publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking, Bookkeeping, Taxes, and 2 more. Tagged areas include Fintech, Business Banking, Bookkeeping, Tax, and Self-Employed.
+overview: 'Found publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Banking, Bookkeeping, Taxes, and 2 more. Tagged areas include Fintech, Business Banking, Bookkeeping, Tax, and Self-Employed.
 
 
-  Found''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  Found''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Found Business Plans Pricing
+- name: Found Plans Pricing
   plan_count: 3
   slug: found-business-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Found Business Rate Limits
+  name: Found Rate Limits
   slug: found-business-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 20.4
+      score: 13.4
+      weight: 0.15
+    base: 21.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -153,13 +173,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 29.7
+    contract_quality: 33.2
     developer_ergonomics: 11.9
-    discoverability: 60.0
-    operational_transparency: 10.5
-  previous_composite: 19.3
+    discoverability: 66.7
+    operational_transparency: 9.5
+  previous_composite: 20.9
   provenance:
     mcp: first-party
   regulatory:
@@ -168,8 +188,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -178,15 +198,15 @@ score:
 screenshot: https://apis.io/screenshots/found-business/found-business-2026-06-20T181457.png
 security:
 - kind: domain-security
-  name: Found Business Domain Security
+  name: Found Domain Security
   slug: found-business-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Found Business Vulnerability Disclosure
+  name: Found Vulnerability Disclosure
   slug: found-business-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Found Business Trust Center
+  name: Found Trust Center
   slug: found-business-trust-center
   summary_line: SOC 2, PCI DSS
 slug: found-business

@@ -1,15 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -20,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: partial
@@ -34,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,43 +60,83 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Tenor — 1 operation(s) for autocomplete.
   name: Tenor Autocomplete API
+  phrasing_intents:
+  - id: getAutocomplete
+    intent: Suggest search terms for a partial search
+    question: What autocomplete suggestions come up for a partial search term?
+  phrasing_ops: 1
   slug: tenor-autocomplete-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Categories API from Tenor — 1 operation(s) for categories.
   name: Tenor Categories API
+  phrasing_intents:
+  - id: getCategories
+    intent: List GIF categories
+    question: What trending GIF categories are available?
+  phrasing_ops: 1
   slug: tenor-categories-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Featured API from Tenor — 1 operation(s) for featured.
   name: Tenor Featured API
+  phrasing_intents:
+  - id: getFeatured
+    intent: Get the current featured GIFs or stickers
+    question: What GIFs are featured on Tenor right now?
+  phrasing_ops: 1
   slug: tenor-featured-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Posts API from Tenor — 1 operation(s) for posts.
   name: Tenor Posts API
+  phrasing_intents:
+  - id: getPosts
+    intent: Get GIFs and stickers by ID
+    question: Can I fetch specific GIFs and stickers by their IDs?
+  phrasing_ops: 1
   slug: tenor-posts-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Registershare API from Tenor — 1 operation(s) for registershare.
   name: Tenor Registershare API
+  phrasing_intents:
+  - id: getRegistershare
+    intent: Register a GIF or sticker share
+    question: How do I tell Tenor my user shared a GIF?
+  phrasing_ops: 1
   slug: tenor-registershare-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Search API from Tenor — 1 operation(s) for search.
   name: Tenor Search API
+  phrasing_intents:
+  - id: getSearch
+    intent: Search GIFs and stickers
+    question: How do I search for GIFs by keyword?
+  phrasing_ops: 1
   slug: tenor-search-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Search Suggestions API from Tenor — 1 operation(s) for search suggestions.
   name: Tenor Search Suggestions API
+  phrasing_intents:
+  - id: getSearchSuggestions
+    intent: Suggest related search terms for a GIF search
+    question: What related terms could a user try after searching for a GIF?
+  phrasing_ops: 1
   slug: tenor-search-suggestions-api
 - baseURL: https://tenor.googleapis.com/v2
   baseurl_source: declared
   description: The Trending Terms API from Tenor — 1 operation(s) for trending terms.
   name: Tenor Trending Terms API
+  phrasing_intents:
+  - id: getTrendingTerms
+    intent: Get trending search terms
+    question: What are the most trending search terms right now?
+  phrasing_ops: 1
   slug: tenor-trending-terms-api
-artifact_total: 33
+artifact_total: 40
 collections:
 - collection_type: open
   name: Tenor Autocomplete API
@@ -114,6 +163,88 @@ collections:
   name: Tenor Autocomplete Trending Terms API
   slug: open-tenor-trending-terms-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tenor/capabilities/tenor-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tenor-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/rules/tenor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tenor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/rules/tenor-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tenor-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/json-ld/tenor-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tenor-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tenor/vocabulary/tenor-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tenor-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/data-model/tenor-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tenor-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/conventions/tenor-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tenor-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://g.co/vrp
+- group: auth
+  href: https://artifacts.apis.io/tenor/authentication/tenor-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/tenor-authentication.yml
+- group: operate
+  href: https://artifacts.apis.io/tenor/lifecycle/tenor-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/tenor-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com/
+- group: design
+  href: https://artifacts.apis.io/tenor/lifecycle/tenor-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/tenor-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/errors/tenor-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tenor-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tenor/conformance/tenor-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tenor-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tenor/hosts/tenor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tenor-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tenor/packages/tenor-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tenor-packages.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.google.com/tenor/guides/quickstart
 - group: commercial
   href: https://artifacts.apis.io/tenor/plans/plans.yml
   title: ''
@@ -176,8 +307,28 @@ common:
   title: ''
   type: Status
   url: https://status.cloud.google.com/
+- group: commercial
+  href: https://artifacts.apis.io/tenor/terms/tenor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tenor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tenor/eligibility/tenor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tenor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tenor/ai-preferences/tenor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tenor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tenor/data-license/tenor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tenor-data-license.yml
 created: '2026-06-13'
-description: 'Tenor is Google''s GIF search engine REST API that enables developers to integrate animated GIF search, trending GIFs, featured content, and category browsing into applications. The API processes over 300 million searches per day across 45+ languages with localized, region-appropriate content. Note: As of January 2026, Google is no longer accepting new API clients; the API is scheduled for sunset on June 30, 2026.'
+description: 'Tenor is Google''s GIF search engine REST API that enables developers to integrate animated GIF search, trending GIFs, featured content, and category browsing into applications. The API processes over 300 million searches per day across 45+ languages with localized, region-appropriate content. Note: the developer docs state "As of Jan 2026, we are no longer accepting new API clients" and every docs page carries a Tenor API Service Discontinuation notice linking to Google''s Tenor help center.'
 examples:
 - key_count: 1
   name: Categories Response
@@ -216,30 +367,46 @@ json_schemas:
 - name: SuggestionsResults
   property_count: 1
   slug: SuggestionsResults
+- name: CategoriesResults
+  property_count: 1
+  slug: tenor-categories-results
+- name: PostsResults
+  property_count: 1
+  slug: tenor-posts-results
+- name: SearchResults
+  property_count: 2
+  slug: tenor-search-results
+- name: SuggestionsResults
+  property_count: 1
+  slug: tenor-suggestions-results
 jsonld:
 - class_count: 0
   name: Tenor Api Context
   property_count: 0
   slug: tenor-api
+- class_count: 6
+  name: Tenor Context
+  property_count: 13
+  slug: tenor-context
 layout: provider
-modified: '2026-06-13'
+modified: '2026-11-11'
 name: Tenor
 nav: Providers
 network: true
-overview: 'Tenor publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Categories API, Featured API, and 5 more. Tagged areas include GIFs, Animated Images, Search, Media, and Google.
+overview: 'Tenor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Autocomplete API, Categories API, Featured API, and 5 more. Tagged areas include GIFs, Animated Images, Search, Media, and Google.
 
 
-  The Tenor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Tenor catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Tenor''s developer surface includes documentation, getting-started guide, authentication, support, status page, and 9 more developer resources.'
+  Tenor''s developer surface includes authentication, documentation, getting-started guide, support, status page, and 30 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 0
+random_paper: 6
 rate_limits:
-- limit_count: 2
+- limit_count: 1
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -254,40 +421,65 @@ rules:
     info: 1
     warn: 4
   slug: tenor-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 88
+  extends:
+  - spectral:oas
+  name: Tenor API Rules
+  rule_count: 47
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 1
+  slug: tenor-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 48.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.44
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 49.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 65.8
+    artifact_dirs: 34
+    catalog_earned: 75.2
+    catalog_earned_first_party: 16.0
+    catalog_gap: 39.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 9.8
-    contract_quality: 46.9
-    developer_ergonomics: 33.3
+    access_clarity: 44.7
+    contract_governance: 22.0
+    contract_quality: 59.5
+    developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 35.8
+    operational_transparency: 50.0
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -295,6 +487,10 @@ score:
     reason: read_only
 screenshot: https://apis.io/screenshots/tenor/tenor-2026-06-20T195116.png
 security:
+- kind: authentication
+  name: Tenor Authentication
+  slug: tenor-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Tenor Domain Security
   slug: tenor-domain-security

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for BetterImage.io social card generator
@@ -138,6 +142,31 @@ common:
   title: ''
   type: Website
   url: https://betterimage.io/
+- group: commercial
+  href: https://artifacts.apis.io/betterimage-io/terms/betterimage-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/betterimage-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/betterimage-io/privacy/betterimage-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betterimage-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/betterimage-io/eligibility/betterimage-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/betterimage-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/betterimage-io/ai-preferences/betterimage-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/betterimage-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/betterimage-io/data-license/betterimage-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/betterimage-io-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: API reference page https://betterimage.io/api provides documentation but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract.
@@ -169,21 +198,21 @@ modified: '2026-11-02'
 name: BetterImage.io
 nav: Providers
 network: true
-overview: 'BetterImage.io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media and Image Generation.
+overview: 'BetterImage.io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, Image Generation, and No Sign Up.
 
 
   The BetterImage.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BetterImage.io''s developer surface includes changelog and 17 more developer resources.'
+  BetterImage.io''s developer surface includes changelog and 22 more developer resources.'
 plans:
-- name: Betterimage Io Plans Pricing
+- name: BetterImage.io Plans Pricing
   plan_count: 2
   slug: betterimage-io-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Betterimage Io Rate Limits
+  name: BetterImage.io Rate Limits
   slug: betterimage-io-rate-limits
 rules:
 - authorship: generated
@@ -199,27 +228,46 @@ rules:
     warn: 1
   slug: betterimage-io-rules
 scopes:
-- name: Betterimage Io Scopes
+- name: BetterImage.io Scopes
   scope_count: 0
   slug: betterimage-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.1
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 17.9
+      score: 28.4
+      weight: 0.15
+    base: 33.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.82
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 69.8
     catalog_earned_first_party: 20.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 22.1
+    contract_quality: 24.6
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 39.5
+    discoverability: 55.4
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.8
   provenance:
     conformance: derived
     contracts:
@@ -233,25 +281,27 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Betterimage Io Authentication
+  name: BetterImage.io Authentication
   slug: betterimage-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Betterimage Io Domain Security
+  name: BetterImage.io Domain Security
   slug: betterimage-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: betterimage-io
 tags:
 - Social Media
 - Image Generation
+- No Sign Up
 website: https://betterimage.io/
 ---

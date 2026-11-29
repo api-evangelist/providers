@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.partner.example.com/v1
@@ -152,14 +156,14 @@ modified: '2026-10-06'
 name: CopThis
 nav: Providers
 network: true
-overview: 'CopThis publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API and Stores API. Tagged areas include Company, Music, Merchandise, E-Commerce, and Retail.
+overview: 'CopThis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Orders API and Stores API. Tagged areas include Company, Music, Merchandise, E-Commerce, and Retail.
 
 
   The CopThis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   CopThis'' developer surface includes engineering blog, documentation, API reference, authentication, and 14 more developer resources.'
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -175,9 +179,26 @@ rules:
   slug: copthis-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.07
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -187,11 +208,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 51.0
+    contract_quality: 59.3
     developer_ergonomics: 32.7
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 29.7
+    operational_transparency: 11.9
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -206,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -216,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/copthis/copthis-2026-07-25T210411.png
 security:
 - kind: authentication
-  name: Copthis Authentication
+  name: CopThis Authentication
   slug: copthis-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Copthis Domain Security
+  name: CopThis Domain Security
   slug: copthis-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dbnomics Agentic Access
+  name: DBnomics Agentic Access
   operation_count: 9
   slug: dbnomics-agentic-access
   summary_line: 9 operations
@@ -52,16 +56,19 @@ api_count: 1
 apis:
 - baseURL: https://api.db.nomics.world/v22
   baseurl_source: declared
+  conformant_ops: 2
   description: Dataset metadata within a provider, plus the last-updates feed.
   name: DBnomics Datasets API
   slug: dbnomics-datasets-api
 - baseURL: https://api.db.nomics.world/v22
   baseurl_source: declared
+  conformant_ops: 2
   description: Statistical agencies, central banks, and institutions aggregated by DBnomics.
   name: DBnomics Providers API
   slug: dbnomics-providers-api
 - baseURL: https://api.db.nomics.world/v22
   baseurl_source: declared
+  conformant_ops: 1
   description: Full-text search across all datasets.
   name: DBnomics Search API
   slug: dbnomics-search-api
@@ -130,7 +137,7 @@ description: DBnomics is the world's economic database - a free, open-source agg
 finops:
 - has_sources: true
   method: generated
-  name: Dbnomics Finops
+  name: DBnomics Finops
   primary_unit: ''
   service_category: Analytics and Open Data
   slug: dbnomics-finops
@@ -141,7 +148,7 @@ modified: '2026-07-11'
 name: DBnomics
 nav: Providers
 network: true
-overview: 'DBnomics publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Providers API, Search API, and 1 more. Tagged areas include Economic Indicators, Macroeconomics, Open Data, Statistics, and Time Series.
+overview: 'DBnomics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Datasets API, Providers API, Search API, and 1 more. Tagged areas include Economic Indicators, Macroeconomics, Open Data, Statistics, and Time Series.
 
 
   The DBnomics catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -149,13 +156,13 @@ overview: 'DBnomics publishes 4 API contracts indexed on the [APIs.io](https://a
 
   DBnomics'' developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Dbnomics Plans Pricing
+- name: DBnomics Plans Pricing
   plan_count: 2
   slug: dbnomics-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Dbnomics Rate Limits
+  name: DBnomics Rate Limits
   slug: dbnomics-rate-limits
 rules:
 - authorship: generated
@@ -172,7 +179,18 @@ rules:
   slug: dbnomics-rules
 score:
   band: emerging
-  composite: 25.7
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 27.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.97
   coverage:
     artifact_dirs: 13
     catalog_earned: 46.5
@@ -180,15 +198,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 55.9
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 24.4
+    operational_transparency: 11.9
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -201,9 +219,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,7 +230,7 @@ score:
 screenshot: https://apis.io/screenshots/dbnomics/dbnomics-2026-07-25T211453.png
 security:
 - kind: domain-security
-  name: Dbnomics Domain Security
+  name: DBnomics Domain Security
   slug: dbnomics-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dbnomics

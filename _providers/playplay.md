@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -118,6 +122,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/playplay-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/playplay/terms/playplay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/playplay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/playplay/privacy/playplay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/playplay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/playplay/compliance/playplay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/playplay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/playplay/eligibility/playplay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/playplay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/playplay/ai-preferences/playplay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/playplay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/playplay/data-license/playplay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/playplay-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: PlayPlay ships no developer program at all — api./developer./developers./docs.playplay.com have no DNS record, /openapi.json 404s on playplay.com, app.playplay.com and design.playplay.com, and all 242 English Help Center articles pulled from the public Zendesk API mention an API zero times; the only integration PlayPlay documents is a copy-paste HTML video embed.
@@ -145,21 +179,32 @@ network: true
 overview: 'PlayPlay is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, Video Creation, Content Creation, and Marketing.
 
 
-  PlayPlay''s developer surface includes pricing, engineering blog, support, signup flow, and 13 more developer resources.'
+  PlayPlay''s developer surface includes pricing, engineering blog, support, signup flow, and 19 more developer resources.'
 plans:
-- name: Playplay Plans Pricing
+- name: PlayPlay Plans Pricing
   plan_count: 2
   slug: playplay-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Playplay Rate Limits
+  name: PlayPlay Rate Limits
   slug: playplay-rate-limits
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 25.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.36
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -167,21 +212,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 25.8
+    operational_transparency: 9.5
+  previous_composite: 26.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,15 +236,15 @@ score:
 screenshot: https://apis.io/screenshots/playplay/playplay-2026-09-02T151502.png
 security:
 - kind: domain-security
-  name: Playplay Domain Security
+  name: PlayPlay Domain Security
   slug: playplay-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Playplay Vulnerability Disclosure
+  name: PlayPlay Vulnerability Disclosure
   slug: playplay-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Playplay Trust Center
+  name: PlayPlay Trust Center
   slug: playplay-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: playplay

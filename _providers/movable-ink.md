@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A write-only HTTP collector that ingests customer behavioral events in real time so Movable Ink Studio can use them for targeting and content generation. Callers POST Segment-shaped JSON events (type,
@@ -217,6 +221,26 @@ common:
   title: ''
   type: Components
   url: components/movable-ink-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/movable-ink/terms/movable-ink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/movable-ink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/movable-ink/privacy/movable-ink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/movable-ink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/movable-ink/compliance/movable-ink-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/movable-ink-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/movable-ink/eligibility/movable-ink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/movable-ink-eligibility.yml
 created: '2026-08-04'
 description: Movable Ink is a New York-headquartered marketing technology company that turns customer data into personalized content across email, mobile and web. Its two products are Studio, which generates composite images and interactive content at the moment a message is opened, and Da Vinci, an AI decisioning layer that chooses what content each customer sees. The integration surface is a write-only Customer Data API that streams behavioral events into Studio, a family of native and wrapper mobile SDKs (iOS, Android, React Native, Cordova, Flutter, Expo), a Studio app toolchain built around the `movable` CLI and the cropduster library, and dozens of ESP/CDP connectors. API reference material is customer-gated; no OpenAPI is published.
 finops:
@@ -239,12 +263,12 @@ overview: 'Movable Ink is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Movable Ink catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Movable Ink''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, changelog, CLI, and 28 more developer resources.'
+  Movable Ink''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, changelog, CLI, and 32 more developer resources.'
 plans:
 - name: Movable Ink Plans Pricing
   plan_count: 0
   slug: movable-ink-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Movable Ink Rate Limits
@@ -256,9 +280,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 51.6
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 48.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.62
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -266,12 +301,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 50.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -279,7 +314,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.6
+  previous_composite: 52.6
   provenance:
     conformance: first-party
   regulatory:
@@ -288,8 +323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

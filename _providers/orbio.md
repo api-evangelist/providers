@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/orbio-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/orbio/terms/orbio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orbio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orbio/privacy/orbio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orbio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orbio/eligibility/orbio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orbio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/orbio/data-license/orbio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orbio-data-license.yml
 created: '2026-07-17'
 description: Orbio Earth is a climate-tech company (founded 2021; Dover, Delaware, USA and Cologne, Germany) that turns open satellite data into industrial methane intelligence for the energy sector. Its platform detects, quantifies, and tracks methane emissions from oil-and-gas infrastructure globally at asset level with a roughly 5-day revisit rate, using multispectral imagery (Sentinel-2, Landsat 8/9, EMIT) and machine learning, plus Bayesian uncertainty estimation. Customers — oil-and-gas operators and private-equity firms — use it for super-emitter identification, historical trend and root-cause analysis, and compliance with emerging methane regulation. Platform access is offered via the web application or a sales-gated data API integration; there is no public self-serve developer portal, OpenAPI, or SDK. Orbio also publishes the open-source Project Eucalyptus methane-detection pipelines on GitHub for research use.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/orbio.png
@@ -93,13 +117,24 @@ network: true
 overview: 'Orbio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate, Methane, Emissions Monitoring, and Satellite.
 
 
-  Orbio''s developer surface includes pricing, engineering blog, and 8 more developer resources.'
-random_paper: 11
+  Orbio''s developer surface includes pricing, engineering blog, and 12 more developer resources.'
+random_paper: 19
 score:
   band: minimal
-  composite: 4.6
+  composite: 6.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 8.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.74
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 4.6
+    operational_transparency: 4.8
+  previous_composite: 6.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

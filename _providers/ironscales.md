@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Remote Model Context Protocol server operated by IRONSCALES at mcp.ironscales.com, served over streamable HTTP at /mcp/. Access is OAuth 2.0 protected — an unauthenticated tools/list returns an RFC 67
@@ -292,13 +296,33 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ironscales/terms/ironscales-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ironscales-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ironscales/privacy/ironscales-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ironscales-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ironscales/eligibility/ironscales-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ironscales-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ironscales/ai-preferences/ironscales-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ironscales-ai-preferences.yml
 created: '2026-08-04'
 description: IRONSCALES is an AI-powered, API-based email security platform protecting organizations against phishing, business email compromise (BEC), account takeover (ATO), VIP impersonation, QR-code phishing, malicious URLs and attachments, and deepfake-assisted social engineering. Rather than sitting inline as a secure email gateway, IRONSCALES connects to Microsoft 365 and Google Workspace through their APIs and operates at the mailbox level — no MX record changes — combining adaptive AI detection, computer-vision analysis, automated multi-mailbox remediation, a crowdsourced threat-intelligence network, phishing simulation testing, and security awareness training in one platform. The public IRONSCALES Management API (appapi.ironscales.com) exposes incidents, mitigation statistics, escalated emails, mailbox management, deepfake SIEM events, phishing-simulation campaigns, SAT training campaigns, and tenant security settings, and is the surface behind the company's SIEM/SOAR/XDR integrations.
   IRONSCALES also operates an OAuth-protected remote MCP server for agent-based access.
 finops:
 - has_sources: true
   method: derived
-  name: Ironscales Finops
+  name: IRONSCALES Finops
   primary_unit: ''
   service_category: ''
   slug: ironscales-finops
@@ -319,15 +343,15 @@ overview: 'IRONSCALES publishes 10 API contracts indexed on the [APIs.io](https:
   The IRONSCALES catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  IRONSCALES''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  IRONSCALES''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Ironscales Plans Pricing
+- name: IRONSCALES Plans Pricing
   plan_count: 7
   slug: ironscales-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Ironscales Rate Limits
+  name: IRONSCALES Rate Limits
   slug: ironscales-rate-limits
 rules:
 - authorship: generated
@@ -344,9 +368,26 @@ rules:
   slug: ironscales-rules
 score:
   band: strong
-  composite: 64.3
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.42
+      facet: regulatory
+      mean: 17.9
+      score: 34.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 60.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.72
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -354,13 +395,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 51.7
+    contract_quality: 56.3
     developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 63.2
-  previous_composite: 64.3
+    operational_transparency: 57.1
+  previous_composite: 63.7
   provenance:
     conformance: derived
     contracts:
@@ -380,8 +421,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 34.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -389,19 +430,19 @@ score:
 screenshot: https://apis.io/screenshots/ironscales/ironscales-2026-08-07T170920.png
 security:
 - kind: authentication
-  name: Ironscales Authentication
+  name: IRONSCALES Authentication
   slug: ironscales-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Ironscales Domain Security
+  name: IRONSCALES Domain Security
   slug: ironscales-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ironscales Vulnerability Disclosure
+  name: IRONSCALES Vulnerability Disclosure
   slug: ironscales-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Ironscales Trust Center
+  name: IRONSCALES Trust Center
   slug: ironscales-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 42001:2023, SOC 2 Type 2
 skill_count: 6

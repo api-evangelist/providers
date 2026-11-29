@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 64
+- acting_count: 63
   human_in_the_loop: 1
-  name: Tzero Agentic Access
+  name: tZERO Agentic Access
   operation_count: 135
   slug: tzero-agentic-access
-  summary_line: 135 operations · 64 acting · 1 human-in-the-loop
+  summary_line: 135 operations · 63 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: FIX 4.2 / 4.4 protocol surface for low-latency order entry, drop-copy execution reports, market data (snapshot and incremental refresh, trading session status, security status) and Indication of Inter
@@ -66,38 +70,38 @@ apis:
   description: Managing bank accounts linked to an investor account (add, list, delete, verify).
   name: tZERO Bank Accounts API
   slug: tzero-bank-accounts-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Splits, mergers and other corporate actions — review-gated; on-chain splits broadcast via Fireblocks
   name: tZERO Corporate Actions API
   slug: tzero-corporate-actions-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: The Custody Accounts API from tZERO — 12 operation(s) for custody accounts.
   name: tZERO Custody Accounts API
   slug: tzero-custody-accounts-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Supported assets, address validation, and fee estimation (live)
   name: tZERO Custody Assets API
   slug: tzero-custody-assets-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Transfers of assets out of custody vaults
   name: tZERO Custody Transfers API
   slug: tzero-custody-transfers-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: On-chain instances of tokens and their operation history
   name: tZERO Deployments API
   slug: tzero-deployments-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Dividend declarations (cash & stock) — review-gated; on-chain execution via the dividend claim contract
   name: tZERO Dividends API
   slug: tzero-dividends-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Investor document upload and retrieval
   name: tZERO Documents API
   slug: tzero-documents-api
@@ -106,28 +110,29 @@ apis:
   description: Investments and assets (create, update, submit, cancel, agreements).
   name: tZERO Investments API
   slug: tzero-investments-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: The InvestorAccounts API from tZERO — 2 operation(s) for investoraccounts.
   name: tZERO Investor Accounts API
   slug: tzero-investoraccounts-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Investor KYC, accreditation, and holdings management
   name: tZERO Investors API
   slug: tzero-investors-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: The Iso API from tZERO — 4 operation(s) for iso.
   name: tZERO Iso API
   slug: tzero-iso-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Primary share issuance requests
   name: tZERO Issuances API
   slug: tzero-issuances-api
 - baseURL: https://gateway-web-api.tzero.com/app
   baseurl_source: declared
+  conformant_ops: 0
   description: Market schedule information including pre-market, regular, and post-market hours.
   name: tZERO Markets API
   slug: tzero-markets-api
@@ -136,33 +141,33 @@ apis:
   description: Managing accounts and users (create account, KYC, trusted contact, financial info).
   name: tZERO Onboarding API
   slug: tzero-onboarding-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Shareholder voting — proposal creation and results; off-chain or on-chain (anchored) voting modes
   name: tZERO Proposals API
   slug: tzero-proposals-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Security and instrument definitions
   name: tZERO Securities API
   slug: tzero-securities-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: The Settlements API from tZERO — 8 operation(s) for settlements.
   name: tZERO Settlements API
   slug: tzero-settlements-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: The Subred API from tZERO — 1 operation(s) for subred.
   name: tZERO Subred API
   slug: tzero-subred-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: The SubRed Embed API from tZERO — 8 operation(s) for subred embed.
   name: tZERO SubRed Embed API
   slug: tzero-subred-embed-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Token configurations — the issuer's token blueprints
   name: tZERO Tokens API
   slug: tzero-tokens-api
@@ -171,23 +176,23 @@ apis:
   description: Order management for secondary-market trading (fees, submit, cancel, list orders).
   name: tZERO Trading API
   slug: tzero-trading-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Book-entry transfer requests (secondary)
   name: tZERO Transfers API
   slug: tzero-transfers-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Custody vaults and their asset wallets
   name: tZERO Vaults API
   slug: tzero-vaults-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Webhook subscription management and event delivery
   name: tZERO Webhooks API
   slug: tzero-webhooks-api
-- baseURL: https://gateway-web-api.tzero.com/app
-  baseurl_source: declared
+- baseURL: https://api.t0direct.com
+  baseurl_source: contract
   description: Approved external addresses for custody transfers
   name: tZERO Whitelist API
   slug: tzero-whitelist-api
@@ -369,12 +374,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/tzero-institutional-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/tzero/terms/tzero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tzero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tzero/privacy/tzero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tzero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tzero/eligibility/tzero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tzero-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tzero/ai-preferences/tzero-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tzero-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tzero/data-license/tzero-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tzero-data-license.yml
 created: '2026-09-01'
 description: 'tZERO Technologies is a US financial-technology company building regulated infrastructure for tokenized real-world assets and digital securities. Through its SEC- and FINRA-regulated broker-dealer, Alternative Trading System (tZERO ATS, continuously operating since 2019), special purpose broker-dealer for digital custody, and SEC-registered transfer agent, tZERO covers the full lifecycle: capital formation and token issuance, secondary trading and market data, clearance and settlement, cap-table recordkeeping, corporate actions, dividends and proxy voting. Its developer surface — marketed as tZERO Connect — publishes two public OpenAPI 3.0.3 contracts (an Issuance & Secondary Markets REST API on gateway-web-api.tzero.com and an Institutional transfer-agent / tokenization / custody API on api.t0direct.com) alongside FIX 4.2 / 4.4 specifications for order entry, drop copy and market data.'
 finops:
 - has_sources: true
   method: derived
-  name: Tzero Finops
+  name: tZERO Finops
   primary_unit: ''
   service_category: ''
   slug: tzero-finops
@@ -385,21 +415,21 @@ modified: '2026-09-01'
 name: tZERO
 nav: Providers
 network: true
-overview: 'tZERO publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Balance API, Bank Accounts API, and 26 more. Tagged areas include Company, Digital Securities, Tokenization, Capital Markets, and Trading.
+overview: 'tZERO publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Authorization API, Balance API, Bank Accounts API, and 26 more. Tagged areas include Company, Digital Securities, Tokenization, Capital Markets, and Trading.
 
 
   The tZERO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  tZERO''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 31 more developer resources.'
+  tZERO''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 36 more developer resources.'
 plans:
-- name: Tzero Plans Pricing
+- name: tZERO Plans Pricing
   plan_count: 0
   slug: tzero-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Tzero Rate Limits
+  name: tZERO Rate Limits
   slug: tzero-rate-limits
 rules:
 - authorship: generated
@@ -417,8 +447,25 @@ rules:
 score:
   band: developing
   composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.6
+      score: 27.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.17
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -426,12 +473,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 55.9
+    contract_quality: 56.8
     developer_ergonomics: 58.9
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 49.2
   provenance:
     agentic_access: derived
@@ -448,9 +501,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -458,11 +511,11 @@ score:
 screenshot: https://apis.io/screenshots/tzero/tzero-2026-09-02T164703.png
 security:
 - kind: authentication
-  name: Tzero Authentication
+  name: tZERO Authentication
   slug: tzero-authentication
   summary_line: apiKey/http/refreshToken · 4 schemes
 - kind: domain-security
-  name: Tzero Domain Security
+  name: tZERO Domain Security
   slug: tzero-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5

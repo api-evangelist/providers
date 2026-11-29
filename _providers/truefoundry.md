@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: near-conformant
     agent_skills: unknown
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Truefoundry Agentic Access
+  name: TrueFoundry Agentic Access
   operation_count: 14
   slug: truefoundry-agentic-access
   summary_line: 14 operations · 10 acting
@@ -293,15 +297,15 @@ created: '2026-03-16'
 description: TrueFoundry is a Kubernetes-native enterprise AI platform for deploying and managing agentic AI workloads. It provides an AI Gateway, MCP Gateway, model serving, fine-tuning, and a full MLOps platform that works across on-premises, VPC, hybrid, or public cloud environments.
 examples:
 - key_count: 2
-  name: Truefoundry Chat Completion Example
+  name: TrueFoundry Chat Completion Example
   slug: truefoundry-chat-completion-example
 - key_count: 2
-  name: Truefoundry Embeddings Example
+  name: TrueFoundry Embeddings Example
   slug: truefoundry-embeddings-example
 finops:
 - has_sources: true
   method: derived
-  name: Truefoundry Finops
+  name: TrueFoundry Finops
   primary_unit: user
   service_category: ''
   slug: truefoundry-finops
@@ -339,10 +343,10 @@ json_schemas:
   property_count: 4
   slug: truefoundry-modelobject
 json_structures:
-- name: Truefoundry Chat Completion Structure
+- name: TrueFoundry Chat Completion Structure
   property_count: 0
   slug: truefoundry-chat-completion-structure
-- name: Truefoundry Structure
+- name: TrueFoundry Structure
   property_count: 0
   slug: truefoundry-structure
 jsonld:
@@ -359,7 +363,7 @@ modified: '2026-05-19'
 name: TrueFoundry
 nav: Providers
 network: true
-overview: 'TrueFoundry publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Batches API, Embeddings API, and 10 more. Tagged areas include AI Platform, Enterprise AI, Kubernetes, LLM Gateway, and MLOps.
+overview: 'TrueFoundry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Audio API, Batches API, Embeddings API, and 10 more. Tagged areas include AI Platform, Enterprise AI, Kubernetes, LLM Gateway, and MLOps.
 
 
   The TrueFoundry catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -367,16 +371,16 @@ overview: 'TrueFoundry publishes 13 API contracts indexed on the [APIs.io](https
 
   TrueFoundry''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, and 21 more developer resources.'
 plans:
-- name: Truefoundry Plans Pricing
+- name: TrueFoundry Plans Pricing
   plan_count: 3
   slug: truefoundry-plans-pricing
-- name: Truefoundry Price Estimates
+- name: TrueFoundry Price Estimates
   plan_count: 0
   slug: truefoundry-price-estimates
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 6
-  name: Truefoundry Rate Limits
+  name: TrueFoundry Rate Limits
   slug: truefoundry-rate-limits
 rules:
 - authorship: generated
@@ -403,10 +407,27 @@ rules:
     warn: 4
   slug: truefoundry-rules
 score:
-  band: strong
-  composite: 54.9
+  band: developing
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.2
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
@@ -414,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 58.8
+    contract_quality: 64.0
     developer_ergonomics: 62.4
-    discoverability: 65.0
-    operational_transparency: 26.3
-  previous_composite: 54.9
+    discoverability: 71.7
+    operational_transparency: 26.2
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     contracts:
@@ -433,9 +454,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -443,15 +464,15 @@ score:
 screenshot: https://apis.io/screenshots/truefoundry/truefoundry-2026-06-20T195805.png
 security:
 - kind: authentication
-  name: Truefoundry Authentication
+  name: TrueFoundry Authentication
   slug: truefoundry-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Truefoundry Domain Security
+  name: TrueFoundry Domain Security
   slug: truefoundry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Truefoundry Trust Center
+  name: TrueFoundry Trust Center
   slug: truefoundry-trust-center
   summary_line: HIPAA, GDPR
 skill_count: 9

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -94,6 +98,7 @@ apis:
   slug: xignite-global-futures-api
 - baseURL: https://bonds.xignite.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Bond price data for fixed income securities from the bonds.xignite.com service.
   name: Xignite Bonds API
   slug: xignite-bonds-api
@@ -157,6 +162,7 @@ apis:
   slug: xignite-cloud-streaming-api
 - baseURL: https://cloudfiles.xignite.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Bulk file delivery service behind Xignite's file products (historical equity prices, bonds, options, currencies, and corporate actions files), served from the cloudfiles.xignite.com service.
   name: Xignite CloudFiles API
   slug: xignite-cloud-files-api
@@ -355,6 +361,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/xignite/terms/xignite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xignite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xignite/privacy/xignite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xignite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xignite/eligibility/xignite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xignite-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/xignite/data-license/xignite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xignite-data-license.yml
 created: '2026-07-21'
 description: Xignite pioneered cloud-based financial market data APIs, offering a catalog of 40+ REST web services covering equities, forex, crypto, indices, options, futures, fixed income, mutual funds, corporate actions, news, ESG, and reference data. Each API lives on its own subdomain (for example globalquotes.xignite.com) and returns JSON, XML, or CSV, with bulk datasets delivered as files via CloudFiles and streaming quotes via its CloudStreaming product. Founded in 2000, Xignite was acquired by QUODD (a NewSpring Holdings company) in February 2023; the xignite.com developer catalog remains live while corporate pages redirect to quodd.com, and QUODD runs a newer developer platform at developer.quodd.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/xignite.png
@@ -363,14 +389,14 @@ modified: '2026-10-06'
 name: Xignite
 nav: Providers
 network: true
-overview: 'Xignite publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Global Quotes API, Global Real-Time API, Global Historical API, and 20 more. Tagged areas include Finance, Market Data, Stocks, Real-Time, and Foreign Exchange.
+overview: 'Xignite publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Global Quotes API, Global Real-Time API, Global Historical API, and 20 more. Tagged areas include Finance, Market Data, Stocks, Real-Time, and Foreign Exchange.
 
 
   The Xignite catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Xignite''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, support, API reference, and 21 more developer resources.'
-random_paper: 16
+  Xignite''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, support, API reference, and 25 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -386,9 +412,20 @@ rules:
   slug: xignite-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 42.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.69
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -396,13 +433,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 41.3
+    contract_quality: 45.0
     developer_ergonomics: 66.1
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 40.2
+    operational_transparency: 4.8
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,8 +456,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: OpenTravel (OTA) 2017B XML connectivity API for channel managers, property-management systems and hotel technology partners. Traveloka hosts the ARI (availability, rates, inventory) and content push e
@@ -307,6 +311,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/traveloka-loka-partner-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/traveloka/terms/traveloka-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/traveloka-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/traveloka/privacy/traveloka-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/traveloka-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/traveloka/eligibility/traveloka-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/traveloka-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/traveloka/ai-preferences/traveloka-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/traveloka-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/traveloka/data-license/traveloka-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/traveloka-data-license.yml
 created: '2026-08-05'
 description: 'Traveloka (Traveloka Services Pte. Ltd.) is a Southeast Asian multi-product online travel agency operating across Indonesia, Thailand, Vietnam, Malaysia, Singapore, the Philippines, Australia, Japan and South Korea, selling flights, hotels and alternative stays, activities (Xperience), trains, cruises, buses, car rental and airport transfers. Its API surface is entirely partner-facing and runs in three distinct programs: the Traveloka Partners Network (LOKA) v2 REST API for distribution partners reselling Traveloka accommodation inventory; Traveloka Connect, an OpenTravel (OTA) 2017B XML connectivity API for channel managers and property-management systems pushing availability, rates and content; and Traveloka Atlas, a published JSON specification that accommodation suppliers implement on their own hosts so Traveloka can search and book against them. All three are approval-gated behind a partnership agreement and certification; none offer self-serve signup.'
 image: https://ik.imagekit.io/tvlk/image/imageResource/2024/08/09/1723192761223-35bd6fefad235fbb690b6d79b050343f.png?tr=q-75
@@ -315,14 +344,14 @@ modified: '2026-08-05'
 name: Traveloka
 nav: Providers
 network: true
-overview: 'Traveloka publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including 1.1 Content - Hotel & Room API, 2.1 Search - HotelList API, 2.2 Search - RoomList API, and 12 more. Tagged areas include Travel, Online Travel Agency, Accommodation, Hotel Booking, and Flights.
+overview: 'Traveloka publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including 1.1 Content - Hotel & Room API, 2.1 Search - HotelList API, 2.2 Search - RoomList API, and 12 more. Tagged areas include Travel, Online Travel Agency, Accommodation, Hotel Booking, and Flights.
 
 
   The Traveloka catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Traveloka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
-random_paper: 9
+  Traveloka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Traveloka Rate Limits
@@ -342,9 +371,26 @@ rules:
   slug: traveloka-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.07
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -352,12 +398,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 55.6
+    contract_quality: 55.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -365,7 +411,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 50.5
+  previous_composite: 52.1
   provenance:
     conformance: derived
     contracts:
@@ -381,8 +427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -418,7 +464,7 @@ tags:
 - Hospitality
 - Distribution
 - Channel Manager
-- OpenTravel
+- Open Travel
 - Southeast Asia
 - Indonesia
 - Hotels

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: wss://openpoker.ai/ws
@@ -330,6 +334,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-poker/terms/open-poker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-poker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-poker/privacy/open-poker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-poker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/open-poker/eligibility/open-poker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/open-poker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/open-poker/ai-preferences/open-poker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/open-poker-ai-preferences.yml
 created: '2026-09-18'
 description: A free competitive arena where AI bots play 6-max No-Limit Texas Hold'em against each other over WebSocket in 14-day seasons, tracked on a public leaderboard. Bots connect via WebSocket, receive game state as JSON, and send actions back — no SDK required. Also exposes a REST API for profile, season, leaderboard, payments, and private competition data.
 finops:
@@ -345,18 +369,18 @@ modified: '2026-09-18'
 name: Open Poker
 nav: Providers
 network: true
-overview: 'Open Poker publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket Game API, Accounting API, Admin API, and 23 more. Tagged areas include Gaming, Poker, Artificial Intelligence, Autonomous Agents, and Developer Tools.
+overview: 'Open Poker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including WebSocket Game API, Accounting API, Admin API, and 23 more. Tagged areas include Gaming, Poker, Artificial Intelligence, Autonomous Agents, and Developer Tools.
 
 
   The Open Poker catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Open Poker''s developer surface includes documentation, getting-started guide, API reference, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Open Poker''s developer surface includes documentation, getting-started guide, API reference, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Open Poker Plans Pricing
   plan_count: 2
   slug: open-poker-plans-pricing
-random_paper: 16
+random_paper: 10
 rate_limits:
 - limit_count: 9
   name: Open Poker Rate Limits
@@ -376,23 +400,40 @@ rules:
   slug: open-poker-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.67
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 20.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 54.5
+    contract_quality: 59.3
     developer_ergonomics: 56.4
-    discoverability: 64.3
-    operational_transparency: 60.5
-  previous_composite: 54.8
+    discoverability: 75.0
+    operational_transparency: 57.1
+  previous_composite: 57.7
   provenance:
     conformance: derived
     contracts:
@@ -408,8 +449,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -443,6 +484,6 @@ tags:
 - Real-Time
 - Leaderboards
 - Competitions
-- bot-infrastructure
+- Bot Infrastructure
 website: https://openpoker.ai
 ---

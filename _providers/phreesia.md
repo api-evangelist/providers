@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Digital intake, consent, and clinical questionnaire capture - logic-driven interviews customized per patient and delivered as mobile intake in 20+ languages. Completed intake, consent, and patient-rep
@@ -102,6 +106,11 @@ common:
   title: ''
   type: Company
   url: https://www.phreesia.com/company/about-us/
+- group: other
+  href: https://artifacts.apis.io/phreesia/compliance/phreesia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/phreesia-compliance.yml
 created: '2026-07-05'
 description: Phreesia is a patient intake, registration, scheduling, payments, and engagement platform for healthcare organizations, powering more than 150 million patient visits annually. It delivers digital check-in, mobile intake and consent forms in 20+ languages, logic-driven patient interviews, real-time insurance eligibility verification, and patient payments, and pushes the resulting data back into the provider's systems of record. Phreesia is not a self-serve public API product - it is an enterprise platform whose integrations are delivered by a dedicated interoperability team using open healthcare standards (HL7v2, FHIR, CCD, CSV) alongside proprietary APIs and data extracts, with bidirectional interfaces into EHR/EMR, PM, HIE, data warehouse, and data lake systems (Epic, athenahealth, eClinicalWorks, NextGen, Oracle Health/Cerner, Veradigm, Meditech, ModMed, and more). There is no publicly documented developer portal, API reference, or self-service key registration as of this
   writing; the API surface below is modeled from Phreesia's published product and integration capabilities, not from public reference documentation.
@@ -114,13 +123,24 @@ network: true
 overview: 'Phreesia is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Patient Intake, Patient Registration, Patient Engagement, and Scheduling.
 
 
-  Phreesia''s developer surface includes engineering blog, documentation, and 7 more developer resources.'
-random_paper: 9
+  Phreesia''s developer surface includes engineering blog, documentation, and 8 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 9.7
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 12.1
+      score: 3.9
+      weight: 0.15
+    base: 10.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.52
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -128,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 9.7
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

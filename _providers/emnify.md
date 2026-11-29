@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 105
+- acting_count: 102
   human_in_the_loop: 1
-  name: Emnify Agentic Access
-  operation_count: 214
+  name: emnify Agentic Access
+  operation_count: 198
   slug: emnify-agentic-access
-  summary_line: 214 operations · 105 acting · 1 human-in-the-loop
+  summary_line: 198 operations · 102 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: emnify GraphQL API for flexible, single-request queries against the emnify data model with customizable response shapes. An in-browser GraphiQL IDE supports interactive exploration and testing.
@@ -568,16 +572,16 @@ created: '2026-05-25T00:00:00.000Z'
 description: emnify is a cloud-native global IoT cellular connectivity provider operating its own mobile core and SuperNetwork across 540+ MNOs in 190+ countries. emnify supplies SIMs, eUICC-enabled multi-form-factor cards, and Consumer/Advanced eSIM (SGP.32) profiles to enterprise IoT deployments — fleet tracking, EV charging, point-of-sale, smart buildings, micromobility, airline crew tablets, and more. The emnify REST API, GraphQL API, and Data Streamer give programmatic control over SIMs, endpoints, service and tariff profiles, eUICC profile operations, events, SMS, callbacks, and outbound usage/event streaming to S3, Kinesis, and webhooks. NTN-IoT satellite connectivity via Skylo extends coverage beyond terrestrial cellular.
 examples:
 - key_count: 2
-  name: Emnify Authenticate Example
+  name: emnify Authenticate Example
   slug: emnify-authenticate-example
 - key_count: 2
-  name: Emnify List Endpoints Example
+  name: emnify List Endpoints Example
   slug: emnify-list-endpoints-example
 - key_count: 2
-  name: Emnify List Events Example
+  name: emnify List Events Example
   slug: emnify-list-events-example
 - key_count: 2
-  name: Emnify Send Sms Example
+  name: emnify Send Sms Example
   slug: emnify-send-sms-example
 features:
 - Global cellular IoT connectivity across 540+ MNOs in 190+ countries via the emnify SuperNetwork
@@ -612,7 +616,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Emnify Finops
+  name: emnify Finops
   primary_unit: ''
   service_category: ''
   slug: emnify-finops
@@ -629,10 +633,10 @@ json_schemas:
   property_count: 14
   slug: emnify-sim
 json_structures:
-- name: Emnify Endpoint Structure
+- name: emnify Endpoint Structure
   property_count: 12
   slug: emnify-endpoint-structure
-- name: Emnify Sim Structure
+- name: emnify Sim Structure
   property_count: 13
   slug: emnify-sim-structure
 jsonld:
@@ -645,7 +649,7 @@ modified: '2026-09-16'
 name: emnify
 nav: Providers
 network: true
-overview: 'emnify publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Tokens API, Authentication API, Cloud Connect API, and 21 more. Tagged areas include IoT, Cellular Connectivity, IoT SIM, eSIM, and Consumer eSIM.
+overview: 'emnify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Application Tokens API, Authentication API, Cloud Connect API, and 21 more. Tagged areas include IoT, Cellular Connectivity, IoT SIM, eSIM, and Consumer eSIM.
 
 
   The emnify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -653,13 +657,13 @@ overview: 'emnify publishes 24 API contracts indexed on the [APIs.io](https://ap
 
   emnify''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, changelog, and 53 more developer resources.'
 plans:
-- name: Emnify Plans Pricing
+- name: emnify Plans Pricing
   plan_count: 0
   slug: emnify-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 4
-  name: Emnify Rate Limits
+  name: emnify Rate Limits
   slug: emnify-rate-limits
 rules:
 - authorship: generated
@@ -687,23 +691,40 @@ rules:
   slug: emnify-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 69.3
+    contract_quality: 77.5
     developer_ergonomics: 68.6
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 47.2
+    operational_transparency: 11.9
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     contracts:
@@ -716,9 +737,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -726,11 +747,11 @@ score:
 screenshot: https://apis.io/screenshots/emnify/emnify-2026-06-20T180637.png
 security:
 - kind: authentication
-  name: Emnify Authentication
+  name: emnify Authentication
   slug: emnify-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Emnify Domain Security
+  name: emnify Domain Security
   slug: emnify-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: emnify
@@ -744,7 +765,7 @@ tags:
 - M2M
 - NTN-IoT
 - Satellite
-- SuperNetwork
+- Super Network
 - Machine-to-Machine
 website: https://www.emnify.com/
 ---

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -67,126 +71,464 @@ apis:
   baseurl_source: declared
   description: The Balance API from Moralis — 2 operation(s) for balance.
   name: Moralis Balance API
+  phrasing_intents:
+  - id: getNativeBalance
+    intent: Get a wallet's native token balance
+    question: How much ETH does a wallet hold?
+  - id: getNativeBalancesForAddresses
+    intent: Get native token balances for wallets
+    question: What ETH or other native balances do these wallet addresses hold?
+  phrasing_ops: 2
   slug: moralis-balance-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Block API from Moralis — 3 operation(s) for block.
   name: Moralis Block API
+  phrasing_intents:
+  - id: getBlock
+    intent: Get a block by hash
+    question: What does a specific block contain on Ethereum?
+  - id: getLatestBlockNumber
+    intent: Get the latest block number
+    question: What is the most recent block on a blockchain?
+  - id: getDateToBlock
+    intent: Find the block closest to a date
+    question: Which block was mined closest to a given date?
+  phrasing_ops: 3
   slug: moralis-block-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Categories API from Moralis — 1 operation(s) for categories.
   name: Moralis Categories API
+  phrasing_intents:
+  - id: getTokenCategories
+    intent: List ERC20 token categories
+    question: Which categories exist for ERC20 tokens?
+  phrasing_ops: 1
   slug: moralis-categories-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The DeFi API from Moralis — 3 operation(s) for defi.
   name: Moralis DeFi API
+  phrasing_intents:
+  - id: getPairPrice
+    intent: Get the price of a DEX token pair
+    question: What is the current price of a Uniswap V2 token pair?
+  - id: getPairReserves
+    intent: Get the reserves of a DEX token pair
+    question: How much liquidity does a Uniswap V2 pair hold?
+  - id: getPairAddress
+    intent: Find the pair address for two tokens
+    question: What is the LP pair address for two tokens on Uniswap V2?
+  phrasing_ops: 3
   slug: moralis-defi-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Discovery API from Moralis — 11 operation(s) for discovery.
   name: Moralis Discovery API
+  phrasing_intents:
+  - id: getFilteredTokens
+    intent: Find tokens matching filters across chains
+    question: Which tokens on Ethereum and BSC have high volume and low whale ownership?
+  - id: getRisingLiquidityTokens
+    intent: Find tokens with rising liquidity
+    question: Which tokens are seeing growing liquidity on a chain?
+  - id: getBuyingPressureTokens
+    intent: List tokens with strong buying activity
+    question: Which tokens are showing strong buying pressure?
+  - id: getSolidPerformersTokens
+    intent: Find consistently performing tokens
+    question: Which tokens have solid price and volume performance?
+  - id: getExperiencedBuyersTokens
+    intent: Find tokens bought by experienced traders
+    question: Which tokens are being bought by experienced or high-volume traders?
+  - id: getRiskyBetsTokens
+    intent: List tokens with high-risk trading activity
+    question: Which tokens show high-risk trading activity?
+  - id: getBlueChipTokens
+    intent: Find established, high-value tokens
+    question: Which tokens are established, high-value investments?
+  - id: getTopGainersTokens
+    intent: Find tokens with the highest price gains
+    question: Which tokens have the biggest price increases?
+  phrasing_ops: 11
   slug: moralis-discovery-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Entities API from Moralis — 4 operation(s) for entities.
   name: Moralis Entities API
+  phrasing_intents:
+  - id: searchEntities
+    intent: Search blockchain entities, organizations or wallets
+    question: Which blockchain entities, organizations or wallets match a search term?
+  - id: getEntity
+    intent: Get details for a blockchain entity
+    question: What is the name, logo and description of a blockchain entity?
+  - id: getEntityCategories
+    intent: List blockchain entity categories
+    question: What categories are entities grouped into on the blockchain?
+  - id: getEntitiesByCategory
+    intent: List entities in a category
+    question: Which entities belong to a particular category?
+  phrasing_ops: 4
   slug: moralis-entities-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Balance API from Moralis — 1 operation(s) for get balance.
   name: Moralis Get Balance API
+  phrasing_intents:
+  - id: getWalletTokenBalances
+    intent: Get ERC20 token balances for a wallet
+    question: What ERC20 balances does a wallet hold?
+  phrasing_ops: 1
   slug: moralis-get-balance-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Collections API from Moralis — 4 operation(s) for get collections.
   name: Moralis Get Collections API
+  phrasing_intents:
+  - id: getWalletNFTCollections
+    intent: List NFT collections held by a wallet
+    question: Which NFT collections does a given wallet own?
+  - id: getNFTContractMetadata
+    intent: Get metadata for one NFT contract
+    question: What is the name, symbol and base URI of an NFT contract?
+  - id: getNFTBulkContractMetadata
+    intent: Get metadata for many NFT contracts
+    question: Can I fetch name and symbol for up to 25 NFT contracts in one call?
+  - id: syncNFTContract
+    intent: Resync an NFT contract
+    question: How do I make an NFT contract's data available after it wasn't synced?
+  phrasing_ops: 4
   slug: moralis-get-collections-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Floor Price API from Moralis — 3 operation(s) for get floor price.
   name: Moralis Get Floor Price API
+  phrasing_intents:
+  - id: getNFTFloorPriceByContract
+    intent: Get the floor price of an NFT collection
+    question: What is the cheapest NFT in a given collection right now?
+  - id: getNFTFloorPriceByToken
+    intent: Get the floor price of one NFT
+    question: What is the floor price of a specific NFT?
+  - id: getNFTHistoricalFloorPriceByContract
+    intent: Get historical NFT floor prices
+    question: How has an NFT collection's floor price changed over time?
+  phrasing_ops: 3
   slug: moralis-get-floor-price-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Market Data API from Moralis — 11 operation(s) for get market data.
   name: Moralis Get Market Data API
+  phrasing_intents:
+  - id: getNFTByContractTraits
+    intent: Find NFTs in a contract by trait
+    question: How do I find NFTs in a contract that match certain traits?
+  - id: getNFTTraitsByCollection
+    intent: List distinct traits of an NFT collection
+    question: What traits do the NFTs in a collection have?
+  - id: getNFTTraitsByCollectionPaginate
+    intent: List NFT traits with pagination
+    question: Can I page through an NFT collection's traits?
+  - id: resyncNFTRarity
+    intent: Refresh trait and rarity data for an NFT contract
+    question: How do I fix outdated trait and rarity data for an NFT collection?
+  - id: getNFTTrades
+    intent: Get NFT trades for a contract
+    question: What NFTs in a contract sold recently?
+  - id: getNFTTradesByToken
+    intent: Get trades for one NFT token
+    question: What is the sale history of a specific NFT?
+  - id: getNFTTradesByWallet
+    intent: Get NFT trades for a wallet
+    question: Which NFTs has a wallet bought or sold?
+  - id: getNFTContractSalePrices
+    intent: Get NFT sale prices for a contract
+    question: What is the highest, lowest and average sale price for an NFT contract?
+  phrasing_ops: 11
   slug: moralis-get-market-data-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Metadata API from Moralis — 4 operation(s) for get metadata.
   name: Moralis Get Metadata API
+  phrasing_intents:
+  - id: getNFTMetadata
+    intent: Get metadata for an NFT
+    question: What is the name, image and attributes of a specific NFT?
+  - id: reSyncMetadata
+    intent: Resync an NFT's metadata
+    question: How do I refresh an NFT's metadata from its token URI?
+  - id: getTokenMetadata
+    intent: Get ERC20 token metadata
+    question: What is the name, symbol and decimals of an ERC20 token?
+  - id: getTokenMetadataBySymbol
+    intent: Get ERC20 metadata by symbol
+    question: What is the contract address and decimals of a token by its symbol?
+  phrasing_ops: 4
   slug: moralis-get-metadata-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Mutiple NFTs API from Moralis — 1 operation(s) for get mutiple nfts.
   name: Moralis Get Mutiple NFTs API
+  phrasing_intents:
+  - id: getMultipleNFTs
+    intent: Get metadata for several NFTs
+    question: How do I fetch metadata for a batch of NFTs in one call?
+  phrasing_ops: 1
   slug: moralis-get-mutiple-nfts-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get NFTs API from Moralis — 2 operation(s) for get nfts.
   name: Moralis Get NFTs API
+  phrasing_intents:
+  - id: getWalletNFTs
+    intent: List NFTs held by a wallet
+    question: Which NFTs does a particular wallet hold?
+  - id: getContractNFTs
+    intent: List NFTs in a collection
+    question: What NFTs are in a given collection?
+  phrasing_ops: 2
   slug: moralis-get-nfts-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Owners API from Moralis — 3 operation(s) for get owners.
   name: Moralis Get Owners API
+  phrasing_intents:
+  - id: getNFTOwners
+    intent: List wallets that own NFTs in a collection
+    question: Which wallets hold NFTs from a given contract?
+  - id: getNFTTokenIdOwners
+    intent: List wallets that own a specific NFT
+    question: Who owns a particular token ID in an NFT collection?
+  - id: getNFTCollectionStats
+    intent: Get summary stats for an NFT collection
+    question: How many NFTs, transfers and owners does an NFT collection have?
+  phrasing_ops: 3
   slug: moralis-get-owners-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Ownership API from Moralis — 1 operation(s) for get ownership.
   name: Moralis Get Ownership API
+  phrasing_intents:
+  - id: getTokenOwners
+    intent: Get major holders of an ERC20 token
+    question: Who owns the largest shares of an ERC20 token?
+  phrasing_ops: 1
   slug: moralis-get-ownership-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Transactions API from Moralis — 2 operation(s) for get transactions.
   name: Moralis Get Transactions API
+  phrasing_intents:
+  - id: getWalletTokenTransfers
+    intent: List ERC20 token transfers for a wallet
+    question: What ERC20 tokens has a wallet address received?
+  - id: getTokenTransfers
+    intent: List ERC20 transfers for a token contract
+    question: Which wallets have received a particular ERC20 token?
+  phrasing_ops: 2
   slug: moralis-get-transactions-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Transfers API from Moralis — 3 operation(s) for get transfers.
   name: Moralis Get Transfers API
+  phrasing_intents:
+  - id: getWalletNFTTransfers
+    intent: List NFT transfers for a wallet
+    question: Which NFTs has a wallet received or sent?
+  - id: getNFTContractTransfers
+    intent: List NFT transfers for a contract
+    question: Who owns a particular NFT contract?
+  - id: getNFTTransfers
+    intent: List transfers of one NFT token
+    question: Who has owned a specific NFT over time?
+  phrasing_ops: 3
   slug: moralis-get-transfers-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Get Unique Owners API from Moralis — 1 operation(s) for get unique owners.
   name: Moralis Get Unique Owners API
+  phrasing_intents:
+  - id: getUniqueOwnersByCollection
+    intent: List unique owners of an NFT contract
+    question: Which wallet addresses own NFTs from a contract?
+  phrasing_ops: 1
   slug: moralis-get-unique-owners-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Market Data API from Moralis — 6 operation(s) for market data.
   name: Moralis Market Data API
+  phrasing_intents:
+  - id: getTopERC20TokensByMarketCap
+    intent: List top ERC20 tokens by market cap
+    question: Which ERC20 tokens have the highest market cap on Ethereum?
+  - id: getTopERC20TokensByPriceMovers
+    intent: List top ERC20 tokens by price movers
+    question: Which ERC20 tokens are the biggest price gainers and losers?
+  - id: getTopNFTCollectionsByMarketCap
+    intent: List top NFT collections by market cap
+    question: Which NFT collections have the highest market cap?
+  - id: getHottestNFTCollectionsByTradingVolume
+    intent: List NFT collections by 24-hour volume
+    question: Which NFT collections traded the most volume in 24 hours?
+  - id: getTopCryptoCurrenciesByMarketCap
+    intent: List top cryptocurrencies by market cap
+    question: Which cryptocurrencies have the highest market cap?
+  - id: getTopCryptoCurrenciesByTradingVolume
+    intent: List top cryptocurrencies by 24-hour volume
+    question: Which cryptocurrencies traded the most volume in 24 hours?
+  phrasing_ops: 6
   slug: moralis-market-data-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The NFT API from Moralis — 28 operation(s) for nft.
   name: Moralis NFT API
+  phrasing_intents:
+  - id: getWalletNFTs
+    intent: List NFTs held by a wallet
+    question: Which NFTs does a particular wallet hold?
+  - id: getMultipleNFTs
+    intent: Get metadata for several NFTs at once
+    question: Can I fetch metadata for many NFTs in one request?
+  - id: getWalletNFTTransfers
+    intent: List NFT transfers for a wallet
+    question: Who has sent or received NFTs to/from a wallet?
+  - id: getWalletNFTCollections
+    intent: List NFT collections held by a wallet
+    question: Which NFT collections does a wallet own?
+  - id: getContractNFTs
+    intent: List all NFTs in a collection
+    question: What NFTs make up a given collection?
+  - id: getUniqueOwnersByCollection
+    intent: Count unique owners of a collection
+    question: How many different wallets own NFTs in a collection?
+  - id: getNFTOwners
+    intent: List wallets that own NFTs in a collection
+    question: Which wallets hold a specific NFT in a collection?
+  - id: getNFTContractTransfers
+    intent: List NFT transfers for a collection
+    question: What NFT transfers have happened for a collection?
+  phrasing_ops: 28
   slug: moralis-nft-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Resolve Web3 Domain API from Moralis — 4 operation(s) for resolve web3 domain.
   name: Moralis Resolve Web3 Domain API
+  phrasing_intents:
+  - id: resolveAddress
+    intent: Reverse-resolve an ENS name from an address
+    question: Which ENS name is registered to an Ethereum address?
+  - id: resolveDomain
+    intent: Resolve an Unstoppable domain to an address
+    question: How do I get the blockchain address behind an Unstoppable domain?
+  - id: resolveAddressToDomain
+    intent: Find the Unstoppable domain for an address
+    question: Which Unstoppable domain is linked to a given address?
+  - id: resolveENSDomain
+    intent: Resolve an ENS domain to an address
+    question: What Ethereum address does an ENS domain point to?
+  phrasing_ops: 4
   slug: moralis-resolve-web3-domain-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Token API from Moralis — 35 operation(s) for token.
   name: Moralis Token API
+  phrasing_intents:
+  - id: getTokenPrice
+    intent: Get the price of an ERC20 token
+    question: What is the current price of an ERC20 token in USD and the native currency?
+  - id: getSwapsByTokenAddress
+    intent: List buy and sell swaps for a token
+    question: Who is buying and selling a particular ERC20 token?
+  - id: getTokenHolders
+    intent: Get a summary of a token's holders
+    question: How many holders does a token have, and what are the holder trends?
+  - id: getHistoricalTokenHolders
+    intent: Track a token's holder base over time
+    question: How has a token's holder base changed over time?
+  - id: getMultipleTokenPrices
+    intent: Get prices for many ERC20 tokens at once
+    question: Can I fetch the current price of up to 100 tokens in one request?
+  - id: getTokenOwners
+    intent: Identify major holders of a token
+    question: Which wallets hold the most of a given ERC20 token?
+  - id: getWalletTokenBalances
+    intent: Get a wallet's ERC20 token balances
+    question: What ERC20 tokens does a wallet hold, and how many of each?
+  - id: getWalletTokenTransfers
+    intent: List a wallet's ERC20 token transfers
+    question: Which ERC20 tokens has a wallet bought or sold recently?
+  phrasing_ops: 35
   slug: moralis-token-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Transaction API from Moralis — 4 operation(s) for transaction.
   name: Moralis Transaction API
+  phrasing_intents:
+  - id: getWalletTransactions
+    intent: List raw native transactions for a wallet
+    question: What native transactions has a wallet made, in block number order?
+  - id: getWalletTransactionsVerbose
+    intent: List decoded native transactions for a wallet
+    question: Can I see decoded native transactions for a wallet with function names?
+  - id: getTransaction
+    intent: Get a transaction by hash
+    question: What are the details of a transaction with a given hash?
+  - id: getTransactionVerbose
+    intent: Get a decoded transaction by hash
+    question: Can I see the ABI-decoded details of a transaction?
+  phrasing_ops: 4
   slug: moralis-transaction-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Utils API from Moralis — 4 operation(s) for utils.
   name: Moralis Utils API
+  phrasing_intents:
+  - id: runContractFunction
+    intent: Read a contract function
+    question: How do I call a read-only function on a smart contract?
+  - id: web3ApiVersion
+    intent: Check the Web3 API version
+    question: Which version of the Moralis Web3 API is currently live?
+  - id: endpointWeights
+    intent: View endpoint cost and rate limits
+    question: What do the rate limits and costs look like for each Moralis API endpoint?
+  - id: reviewContracts
+    intent: Classify contracts as spam or legitimate
+    question: How do I report a suspicious contract as spam?
+  phrasing_ops: 4
   slug: moralis-utils-api
 - baseURL: https://deep-index.moralis.io/api/v2.2
   baseurl_source: declared
   description: The Wallets API from Moralis — 13 operation(s) for wallets.
   name: Moralis Wallets API
+  phrasing_intents:
+  - id: getWalletApprovals
+    intent: List a wallet's ERC20 token approvals
+    question: Which ERC20 contracts has a wallet approved to spend?
+  - id: getWalletHistory
+    intent: Get a wallet's decoded transaction history
+    question: What transactions has a wallet made, decoded and categorized?
+  - id: getWalletTokenBalancesPrice
+    intent: Get a wallet's token balances with prices
+    question: What are a wallet's ERC20 and native token balances worth in USD?
+  - id: getWalletNetWorth
+    intent: Calculate a wallet's net worth in USD
+    question: What is a wallet's total net worth in dollars?
+  - id: getDefiSummary
+    intent: Summarize a wallet's DeFi activity
+    question: What is the total USD value of a wallet's DeFi positions?
+  - id: getDefiPositionsByProtocol
+    intent: Get a wallet's DeFi positions in one protocol
+    question: What positions does a wallet hold in a specific DeFi protocol?
+  - id: getDefiPositionsSummary
+    intent: Get a wallet's DeFi position summary
+    question: What DeFi positions does a wallet hold across all protocols?
+  - id: getWalletActiveChains
+    intent: List the chains a wallet is active on
+    question: On which blockchains has a wallet been active?
+  phrasing_ops: 13
   slug: moralis-wallets-api
 artifact_total: 63
 collections:
@@ -269,6 +611,11 @@ collections:
   name: EVM Balance Wallets API
   slug: open-moralis-wallets-api
 common:
+- group: other
+  href: https://artifacts.apis.io/moralis/capabilities/moralis-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/moralis-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/moralis/agentic-access/moralis-agentic-access.yml
   title: ''
@@ -324,6 +671,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.moralis.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/moralis/compliance/moralis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moralis-compliance.yml
 created: '2026-05-08'
 description: Moralis is a Web3 data platform offering REST-based Data APIs for EVM and Solana chains, real-time Streams (webhooks), Datashare exports, and an enterprise Data Indexer. Supports 30+ chains for wallets, analytics, automation, and data pipelines.
 finops:
@@ -340,18 +692,18 @@ modified: '2026-05-08'
 name: Moralis
 nav: Providers
 network: true
-overview: 'Moralis publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Block API, Categories API, and 26 more. Tagged areas include Web3, Blockchain, Data API, Streams, and Indexing.
+overview: 'Moralis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Balance API, Block API, Categories API, and 26 more. Tagged areas include Web3, Blockchain, Data API, Streams, and Indexing.
 
 
   The Moralis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moralis'' developer surface includes authentication, engineering blog, and 10 more developer resources.'
+  Moralis'' developer surface includes authentication, engineering blog, and 12 more developer resources.'
 plans:
 - name: Moralis Plans Pricing
   plan_count: 5
   slug: moralis-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Moralis Rate Limits
@@ -371,9 +723,26 @@ rules:
   slug: moralis-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.53
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -381,13 +750,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 46.6
+    contract_quality: 52.9
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 29.4
+    operational_transparency: 11.9
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -400,9 +769,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

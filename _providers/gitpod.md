@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 236
+- acting_count: 234
   human_in_the_loop: 5
   name: Gitpod Agentic Access
   operation_count: 388
   slug: gitpod-agentic-access
-  summary_line: 388 operations · 236 acting · 5 human-in-the-loop
+  summary_line: 388 operations · 234 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - description: REST API for managing organizations, groups, members, role assignments, permissions, and organization-level policies. Supports SSO login providers, secrets scoped to organizations, and audit trails fo
@@ -459,7 +463,7 @@ modified: '2026-09-16'
 name: Gitpod
 nav: Providers
 network: true
-overview: 'Gitpod publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gitpod.v1.AccountService API, Gitpod.v1.AgentSecurityService API, Gitpod.v1.AgentService API, and 31 more. Tagged areas include Developer Tools, Cloud Development Environments, Workspace, AI Agents, and DevOps.
+overview: 'Gitpod publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Gitpod.v1.AccountService API, Gitpod.v1.AgentSecurityService API, Gitpod.v1.AgentService API, and 31 more. Tagged areas include Developer Tools, Cloud Development Environments, Workspace, AI Agents, and DevOps.
 
 
   The Gitpod catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -489,7 +493,24 @@ rules:
   slug: gitpod-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 37.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.09
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.8
@@ -499,13 +520,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 23.5
-    contract_quality: 53.6
+    contract_quality: 59.4
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 37.8
+    discoverability: 73.2
+    operational_transparency: 31.0
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     contracts:
@@ -518,9 +539,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

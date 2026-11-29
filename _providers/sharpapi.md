@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Sharpapi Agentic Access
+  name: SharpAPI Agentic Access
   operation_count: 36
   slug: sharpapi-agentic-access
   summary_line: 36 operations · 5 acting · 1 human-in-the-loop
@@ -83,6 +87,7 @@ apis:
   slug: sharpapi-game-state-api
 - baseURL: https://api.sharpapi.io/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health and status
   name: SharpAPI Health API
   slug: sharpapi-health-api
@@ -106,7 +111,7 @@ apis:
   description: Real-time SSE streaming
   name: SharpAPI Streaming API
   slug: sharpapi-streaming-api
-artifact_total: 27
+artifact_total: 39
 common:
 - group: other
   href: https://artifacts.apis.io/sharpapi/capabilities/sharpapi-capability-edges.yml
@@ -242,36 +247,77 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Sharp-API
+- group: other
+  href: https://artifacts.apis.io/sharpapi/privacy/sharpapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sharpapi-privacy-policy.yml
 created: '2026-10-14'
 description: SharpAPI provides real-time sports betting odds with built-in expected value (EV) and arbitrage data across major US sportsbooks. Their API delivers over 47 million odds daily, supporting multiple sports and leagues, and offers free tier access for developers to integrate betting data, odds comparison, and EV calculations into applications.
 finops:
 - has_sources: true
   method: derived
-  name: Sharpapi Finops
+  name: SharpAPI Finops
   primary_unit: seat
   service_category: ''
   slug: sharpapi-finops
   template: false
 image: https://sharpapi.io/og-image.png
 json_schemas:
+- name: Account
+  property_count: 5
+  slug: sharpapi-account
+- name: ApiKey
+  property_count: 7
+  slug: sharpapi-api-key
+- name: DataEnvelope
+  property_count: 2
+  slug: sharpapi-data-envelope
 - name: EventGameState
   property_count: 40
   slug: sharpapi-event-game-state
 - name: EVOpportunity
   property_count: 38
   slug: sharpapi-evopportunity
+- name: FutureMarket
+  property_count: 7
+  slug: sharpapi-future-market
+- name: FutureOdds
+  property_count: 13
+  slug: sharpapi-future-odds
+- name: League
+  property_count: 5
+  slug: sharpapi-league
+- name: Market
+  property_count: 7
+  slug: sharpapi-market
 - name: MiddleOpportunity
   property_count: 36
   slug: sharpapi-middle-opportunity
 - name: Odds
   property_count: 39
   slug: sharpapi-odds
+- name: PaginatedEnvelope
+  property_count: 3
+  slug: sharpapi-paginated-envelope
 - name: SplitsGame
   property_count: 11
   slug: sharpapi-splits-game
+- name: Sport
+  property_count: 5
+  slug: sharpapi-sport
+- name: Sportsbook
+  property_count: 13
+  slug: sharpapi-sportsbook
 - name: StoreReadiness
   property_count: 7
   slug: sharpapi-store-readiness
+- name: Team
+  property_count: 7
+  slug: sharpapi-team
+- name: Usage
+  property_count: 3
+  slug: sharpapi-usage
 jsonld:
 - class_count: 30
   name: Sharpapi Context
@@ -282,21 +328,21 @@ modified: '2026-10-14'
 name: SharpAPI
 nav: Providers
 network: true
-overview: 'SharpAPI publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Betting Splits API, Deep Links API, and 8 more. Tagged areas include Company, Sports Betting, Real-Time Data, and Gambling.
+overview: 'SharpAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Betting Splits API, Deep Links API, and 8 more. Tagged areas include Company, Sports Betting, Real-Time Data, and Gambling.
 
 
   The SharpAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SharpAPI''s developer surface includes authentication, documentation, pricing, signup flow, API reference, getting-started guide, and 23 more developer resources.'
+  SharpAPI''s developer surface includes authentication, documentation, pricing, signup flow, API reference, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Sharpapi Plans Pricing
+- name: SharpAPI Plans Pricing
   plan_count: 5
   slug: sharpapi-plans-pricing
-- name: Sharpapi Price Estimates
+- name: SharpAPI Price Estimates
   plan_count: 0
   slug: sharpapi-price-estimates
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -311,24 +357,41 @@ rules:
     warn: 4
   slug: sharpapi-rules
 score:
-  band: developing
-  composite: 46.3
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 65.8
-    developer_ergonomics: 39.9
-    discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 55.5
+    contract_quality: 73.9
+    developer_ergonomics: 58.9
+    discoverability: 71.4
+    operational_transparency: 4.8
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,21 +407,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sharpapi/sharpapi-2026-11-03T143110.png
 security:
 - kind: authentication
-  name: Sharpapi Authentication
+  name: SharpAPI Authentication
   slug: sharpapi-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Sharpapi Domain Security
+  name: SharpAPI Domain Security
   slug: sharpapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

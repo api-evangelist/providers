@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -97,6 +101,21 @@ common:
   title: ''
   type: Login
   url: https://athomeconnect.quad.com/
+- group: commercial
+  href: https://artifacts.apis.io/quad-graphics/terms/quad-graphics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quad-graphics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quad-graphics/privacy/quad-graphics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quad-graphics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quad-graphics/eligibility/quad-graphics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quad-graphics-eligibility.yml
 coverage:
   checked: '2026-08-13'
   detail: Quad markets an At-Home Connect API for triggering direct mail from CRM and marketing automation platforms but publishes no reference for it — the product page's only next step is a contact form to "see if you qualify for early access", and the one reachable Quad API host, api.postal.quad.com, answers 403 to anonymous requests with no WWW-Authenticate challenge and real 404s on every spec path.
@@ -122,9 +141,9 @@ network: true
 overview: 'Quad/Graphics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Marketing, Print, Media, Advertising, and Direct Mail.
 
 
-  Quad/Graphics'' developer surface includes engineering blog, authentication, support, and 10 more developer resources.'
+  Quad/Graphics'' developer surface includes engineering blog, authentication, support, and 13 more developer resources.'
 plans:
-- name: Quad Graphics Plans Pricing
+- name: Quad/Graphics Plans Pricing
   plan_count: 0
   slug: quad-graphics-plans-pricing
 press:
@@ -143,16 +162,27 @@ press:
 - date: ''
   title: Quad makes audience creation easier, faster and more ...
   url: https://www.prnewswire.com/news-releases/quad-makes-audience-creation-easier-faster-and-more-precise-with-natural-language-ai-prompts-powered-by-snowflake-302578665.html
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Quad Graphics Rate Limits
+  name: Quad/Graphics Rate Limits
   slug: quad-graphics-rate-limits
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 17.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.41
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,21 +190,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.9
+    operational_transparency: 4.8
+  previous_composite: 17.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,11 +214,11 @@ score:
 screenshot: https://apis.io/screenshots/quad-graphics/quad-graphics-2026-06-20T192354.png
 security:
 - kind: authentication
-  name: Quad Graphics Authentication
+  name: Quad/Graphics Authentication
   slug: quad-graphics-authentication
   summary_line: openIdConnect · 1 scheme
 - kind: domain-security
-  name: Quad Graphics Domain Security
+  name: Quad/Graphics Domain Security
   slug: quad-graphics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: quad-graphics

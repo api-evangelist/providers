@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -143,6 +147,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/marshmallow/terms/marshmallow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marshmallow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marshmallow/privacy/marshmallow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/marshmallow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/marshmallow/compliance/marshmallow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/marshmallow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/marshmallow/eligibility/marshmallow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marshmallow-eligibility.yml
 created: '2026-07-25'
 description: 'Marshmallow is a London-headquartered UK insurtech founded in 2017 by twins Alexander and Oliver Kent-Braham with engineer David Goate, built around a single underserved segment: people who have recently moved to the United Kingdom. Traditional UK motor underwriters ignore overseas driving history and price newcomers punitively, so Marshmallow built its own pricing, fraud and underwriting models that consume global rather than only national driving data. It is one of the small number of UK insurtechs that owns the whole value chain rather than renting a carrier''s paper: Marshmallow Financial Services Limited distributes and is authorised and regulated by the Financial Conduct Authority (FRN 797672), Marshmallow Credit Services Limited holds a separate FCA authorisation (FRN 1024606) for its car-finance product, and Marshmallow Insurance Limited is an authorised insurance undertaking regulated by the Gibraltar Financial Services Commission that underwrites motor risk and files
   an annual Solvency and Financial Condition Report. Lines of business are private motor and telematics motor, van, home (buildings, contents and personal possessions) and car finance, sold direct-to-consumer through an app and web quote flow with offices in London and Budapest. The company reached unicorn valuation in 2021 and was ranked Europe''s second fastest-growing company by the Financial Times in 2023. Its API posture is honest and narrow: Marshmallow publishes NO public, self-serve developer portal and NO downloadable OpenAPI. There is no developer., developers. or api-docs surface; api.marshmallow.com and docs.marshmallow.com exist but return 403 to anonymous callers, and account.marshmallow.com / app.marshmallow.com are consumer login walls. The only anonymously reachable machine-readable artifact is an OpenID Connect discovery document at auth.marshmallow.com, which advertises authorization-code with PKCE, client-credentials, refresh-token and token-exchange grants, mTLS client
@@ -156,8 +180,8 @@ network: true
 overview: 'Marshmallow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Insurtech, Property and Casualty, and Auto Insurance.
 
 
-  Marshmallow''s developer surface includes engineering blog, authentication, support, and 19 more developer resources.'
-random_paper: 15
+  Marshmallow''s developer surface includes engineering blog, authentication, support, and 23 more developer resources.'
+random_paper: 21
 scopes:
 - name: Marshmallow Scopes
   scope_count: 1
@@ -165,9 +189,20 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials/refreshToken/tokenExchange
 score:
   band: emerging
-  composite: 19.0
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    base: 18.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.07
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -175,12 +210,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 48.2
-    operational_transparency: 2.6
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +224,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.0
+  previous_composite: 21.1
   provenance:
     conformance: derived
   regulatory:
@@ -197,9 +232,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

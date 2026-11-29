@@ -7,7 +7,6 @@ access_model:
   public: false
   source:
   - security
-  - '{''url'': ''https://appneta.com'', ''status'': 301, ''note'': ''declared website redirects to https://www.broadcom.com/products/software/network-management/appneta — a different registrable domain (appneta.com -> broadcom.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
@@ -20,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +36,28 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/tracelytics/hosts/tracelytics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tracelytics-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tracelytics/vendors/tracelytics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tracelytics-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.appneta.com/
 - group: other
   title: ''
   type: ParentCompany
@@ -63,53 +80,75 @@ common:
   title: ''
   type: SDKs
   url: packages/tracelytics-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/tracelytics/llms/tracelytics-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/tracelytics-llms.txt
 - group: auth
   href: https://artifacts.apis.io/tracelytics/security/tracelytics-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/tracelytics-domain-security.yml
+coverage:
+  checked: '2026-11-25'
+  detail: tracelytics.com and its TraceView Data API host api.tracelytics.com no longer resolve in DNS; the product was absorbed by AppNeta (now Broadcom) and only the github.com/tracelytics org remains.
+  evidence:
+  - status: 0
+    url: https://tracelytics.com
+  - status: 0
+    url: https://api.tracelytics.com
+  - status: 200
+    url: https://github.com/tracelytics
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Tracelytics was a Boston/Providence application-tracing (APM) startup, backed by investors including Google Ventures, that built full-stack distributed tracing for web applications. AppNeta acquired Tracelytics in 2012 and the product became AppNeta TraceView; SolarWinds acquired TraceView in 2016, and AppNeta itself was acquired by Broadcom in 2021. The company no longer operates independently — the tracelytics.com domain no longer resolves and its TraceView Data API (api.tracelytics.com) is defunct — but its verified GitHub organization and first-party TraceView instrumentation packages remain published on RubyGems and npm.
 image: https://avatars.githubusercontent.com/u/371101?v=4
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Tracelytics
 nav: Providers
 network: true
-overview: Tracelytics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Application Performance Monitoring, Tracing, and Observability.
-random_paper: 15
+overview: 'Tracelytics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Application Performance Monitoring, Tracing, and Observability.
+
+
+  Tracelytics'' developer surface includes documentation and 8 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 5.9
+  composite: 7.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 9.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.24
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 5.9
+    operational_transparency: 4.8
+  previous_composite: 5.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

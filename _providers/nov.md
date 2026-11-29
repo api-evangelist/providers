@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,10 +77,21 @@ overview: 'NOV is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
 
 
   NOV''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 3
+random_paper: 1
 score:
   band: minimal
-  composite: 3.5
+  composite: 3.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 5.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.05
   coverage:
     artifact_dirs: 5
     catalog_earned: 22.0
@@ -91,16 +106,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 39.3
-    operational_transparency: 2.6
-  previous_composite: 3.5
+    operational_transparency: 4.8
+  previous_composite: 3.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +125,7 @@ score:
 screenshot: https://apis.io/screenshots/nov/nov-2026-06-20T190430.png
 security:
 - kind: domain-security
-  name: Nov Domain Security
+  name: NOV Domain Security
   slug: nov-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nov

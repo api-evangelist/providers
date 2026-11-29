@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 42
   human_in_the_loop: 0
-  name: Api Video Agentic Access
-  operation_count: 13
+  name: API.Video Agentic Access
+  operation_count: 70
   slug: api-video-agentic-access
-  summary_line: 13 operations · 8 acting
+  summary_line: 70 operations · 42 acting
 api_count: 1
 apis:
 - description: The api.video Live Streaming API enables low-latency live video broadcasts with RTMP ingest, automatic recording, and global CDN delivery for audiences worldwide.
@@ -338,6 +342,26 @@ common:
   title: ''
   type: Webhooks
   url: https://docs.api.video/reference/create-and-manage-webhooks
+- group: commercial
+  href: https://artifacts.apis.io/api-video/terms/api-video-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api-video-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/api-video/privacy/api-video-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/api-video-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/api-video/eligibility/api-video-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/api-video-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/api-video/ai-preferences/api-video-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/api-video-ai-preferences.yml
 created: '2025-03-01'
 description: api.video is a video infrastructure platform - part of OVHcloud (its terms are contracted with OVHcloud OCT1, Roubaix, France) - offering a REST API at ws.api.video for video on demand, live streaming (RTMPS/SRT ingest, restreaming, DVR), a hosted player and player SDKs, viewer analytics, webhooks, and AI transcription and summarization. It publishes an OpenAPI 3.0 document (59 operations), eight generated API clients (Node, Python, PHP, Go, C#, Java, Swift, Android), uploader, recorder and live-stream SDKs for web and mobile, a free sandbox environment, and WordPress, Contentful, Strapi, Bubble and Zapier plugins. Encoding is free; hosting and delivery are billed per minute of video.
 features:
@@ -358,11 +382,11 @@ features:
 - description: Reliable large file uploads with resumable upload support for videos of any size.
   name: Resumable Uploads
 finops:
-- has_sources: false
-  method: generated
-  name: Api Video Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: API.Video Finops
+  primary_unit: ''
+  service_category: ''
   slug: api-video-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/api-video.png
@@ -516,21 +540,21 @@ modified: '2026-11-05'
 name: API.Video
 nav: Providers
 network: true
-overview: 'API.Video publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Videos API, Advanced authentication API, Analytics API, and 11 more. Tagged areas include Artificial Intelligence, Analytics, CDN, Encoding, and Live Streaming.
+overview: 'API.Video publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Videos API, Advanced authentication API, Analytics API, and 11 more. Tagged areas include Artificial Intelligence, Analytics, CDN, Encoding, and Live Streaming.
 
 
   The API.Video catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  API.Video''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, pricing, engineering blog, and 38 more developer resources.'
+  API.Video''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, pricing, engineering blog, and 42 more developer resources.'
 plans:
-- name: Api Video Plans Pricing
+- name: API.Video Plans Pricing
   plan_count: 2
   slug: api-video-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 6
-  name: Api Video Rate Limits
+  name: API.Video Rate Limits
   slug: api-video-rate-limits
 rules:
 - authorship: generated
@@ -547,30 +571,47 @@ rules:
   slug: api-video-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 68.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.34
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 38.8
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 79.2
+    contract_quality: 74.4
     developer_ergonomics: 73.2
-    discoverability: 66.1
-    operational_transparency: 92.1
-  previous_composite: 30.5
+    discoverability: 76.8
+    operational_transparency: 85.7
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 84.6
+      marker_coverage: 0.0
       total: 13
     mcp: derived
     skills: derived
@@ -580,20 +621,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/api-video/api-video-2026-06-20T172221.png
 security:
 - kind: authentication
-  name: Api Video Authentication
+  name: API.Video Authentication
   slug: api-video-authentication
   summary_line: http · 3 schemes
 - kind: domain-security
-  name: Api Video Domain Security
+  name: API.Video Domain Security
   slug: api-video-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

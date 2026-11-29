@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -106,6 +110,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/CENatGas
+- group: commercial
+  href: https://artifacts.apis.io/clean-energy-fuels/terms/clean-energy-fuels-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clean-energy-fuels-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clean-energy-fuels/eligibility/clean-energy-fuels-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clean-energy-fuels-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clean-energy-fuels/ai-preferences/clean-energy-fuels-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clean-energy-fuels-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clean-energy-fuels/data-license/clean-energy-fuels-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clean-energy-fuels-data-license.yml
 coverage:
   checked: '2026-09-17'
   detail: Clean Energy Fuels is a renewable-natural-gas producer and fueling-station operator whose public surface is a WordPress marketing site, a Q4 investor site and a React station locator; the api.cleanenergyfuels.com and developer.cleanenergyfuels.com hosts the prior scaffolded record named do not resolve in DNS (NXDOMAIN), every /openapi.json, /graphql, /.well-known/* and agent-card path on cleanenergyfuels.com, www and investors 404s (negative control 404s too), stations.cleanenergyfuels.com answers 500 for every non-root path, no GitHub org or npm/PyPI package exists, and the station locator reads its data from a static allstations.json in a contractor's (KMicro-Tech) GitHub repo rather than a company-served API. The customer fuel-card portal named in llms.txt has no public link or docs.
@@ -149,21 +173,32 @@ network: true
 overview: 'Clean Energy Fuels is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Natural Gas, Renewables, Transportation, Renewable Natural Gas, and Hydrogen.
 
 
-  Clean Energy Fuels'' developer surface includes engineering blog, support, YouTube channel, and 12 more developer resources.'
+  Clean Energy Fuels'' developer surface includes engineering blog, support, YouTube channel, and 16 more developer resources.'
 plans:
 - name: Clean Energy Fuels Plans Pricing
   plan_count: 1
   slug: clean-energy-fuels-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Clean Energy Fuels Rate Limits
   slug: clean-energy-fuels-rate-limits
 score:
   band: emerging
-  composite: 12.7
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 14.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 31.0
     catalog_earned_first_party: 0.0
     catalog_gap: 84.0
@@ -171,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 5.3
-  previous_composite: 12.7
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

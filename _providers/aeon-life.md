@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -105,6 +109,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://www.hiive.com/securities/aeon-life-stock
+- group: commercial
+  href: https://artifacts.apis.io/aeon-life/terms/aeon-life-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aeon-life-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aeon-life/privacy/aeon-life-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeon-life-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aeon-life/eligibility/aeon-life-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aeon-life-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aeon-life/data-license/aeon-life-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aeon-life-data-license.yml
 coverage:
   checked: '2026-09-10'
   detail: Aeon Life Insurance Company, Ltd. (百年人寿) is a Chinese retail life insurer whose only public surface is a Chinese-language corporate site and insurance mall; api., open. and developer.aeonlife.com.cn have no DNS record at all, and the one machine-readable host it does run — the group flexible-benefits gateway o2o.aeonlife.com.cn — answers every path, documented or not, with the same JSON envelope {"resultCode":"-3","resultMsg":"…认证失败"} and publishes no reference of any kind.
@@ -132,21 +156,32 @@ network: true
 overview: 'Aeon Life is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Life Insurance, Health Insurance, and Financial Services.
 
 
-  Aeon Life''s developer surface includes support, signup flow, and 13 more developer resources.'
+  Aeon Life''s developer surface includes support, signup flow, and 17 more developer resources.'
 plans:
 - name: Aeon Life Plans Pricing
   plan_count: 0
   slug: aeon-life-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Aeon Life Rate Limits
   slug: aeon-life-rate-limits
 score:
   band: emerging
-  composite: 12.8
+  composite: 13.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 14.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.31
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -154,11 +189,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -167,15 +202,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 12.8
+  previous_composite: 13.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

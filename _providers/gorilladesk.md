@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 7
   human_in_the_loop: 0
-  name: Gorilladesk Agentic Access
-  operation_count: 9
+  name: GorillaDesk Agentic Access
+  operation_count: 48
   slug: gorilladesk-agentic-access
-  summary_line: 9 operations · 3 acting
+  summary_line: 48 operations · 7 acting
 api_count: 1
 apis:
 - baseURL: https://api.gorilladesk.com/v1
@@ -76,7 +80,82 @@ apis:
   description: The User API from GorillaDesk — 2 operation(s) for user.
   name: GorillaDesk User API
   slug: gorilladesk-user-api
-artifact_total: 19
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Branches API from GorillaDesk — 1 operation(s) for branches.
+  name: GorillaDesk Branches API
+  slug: gorilladesk-branches-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Credits API from GorillaDesk — 2 operation(s) for credits.
+  name: GorillaDesk Credits API
+  slug: gorilladesk-credits-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Customers API from GorillaDesk — 1 operation(s) for customers.
+  name: GorillaDesk Customers API
+  slug: gorilladesk-customers-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Documents API from GorillaDesk — 2 operation(s) for documents.
+  name: GorillaDesk Documents API
+  slug: gorilladesk-documents-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Estimates API from GorillaDesk — 2 operation(s) for estimates.
+  name: GorillaDesk Estimates API
+  slug: gorilladesk-estimates-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Invoices API from GorillaDesk — 2 operation(s) for invoices.
+  name: GorillaDesk Invoices API
+  slug: gorilladesk-invoices-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Jobs API from GorillaDesk — 5 operation(s) for jobs.
+  name: GorillaDesk Jobs API
+  slug: gorilladesk-jobs-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Line Items API from GorillaDesk — 2 operation(s) for line items.
+  name: GorillaDesk Line Items API
+  slug: gorilladesk-line-items-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Payment Methods API from GorillaDesk — 2 operation(s) for payment methods.
+  name: GorillaDesk Payment Methods API
+  slug: gorilladesk-payment-methods-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Payments API from GorillaDesk — 2 operation(s) for payments.
+  name: GorillaDesk Payments API
+  slug: gorilladesk-payments-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Recurring Invoices API from GorillaDesk — 2 operation(s) for recurring invoices.
+  name: GorillaDesk Recurring Invoices API
+  slug: gorilladesk-recurring-invoices-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Schedules API from GorillaDesk — 2 operation(s) for schedules.
+  name: GorillaDesk Schedules API
+  slug: gorilladesk-schedules-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Service Templates API from GorillaDesk — 2 operation(s) for service templates.
+  name: GorillaDesk Service Templates API
+  slug: gorilladesk-service-templates-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Sources API from GorillaDesk — 2 operation(s) for sources.
+  name: GorillaDesk Sources API
+  slug: gorilladesk-sources-api
+- baseURL: https://api.gorilladesk.com/v1
+  baseurl_source: declared
+  description: The Taxes API from GorillaDesk — 2 operation(s) for taxes.
+  name: GorillaDesk Taxes API
+  slug: gorilladesk-taxes-api
+artifact_total: 34
 collections:
 - collection_type: open
   name: GorillaDesk Company API
@@ -161,7 +240,7 @@ description: GorillaDesk is field service management software for pest control, 
 finops:
 - has_sources: true
   method: generated
-  name: Gorilladesk Finops
+  name: GorillaDesk Finops
   primary_unit: ''
   service_category: Field Service Management Software
   slug: gorilladesk-finops
@@ -172,7 +251,7 @@ modified: '2026-10-06'
 name: GorillaDesk
 nav: Providers
 network: true
-overview: 'GorillaDesk publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Customer API, Note API, and 2 more. Tagged areas include Field Service Management, Pest Control, Lawn Care, Scheduling, and Invoicing.
+overview: 'GorillaDesk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Company API, Customer API, Note API, and 17 more. Tagged areas include Field Service Management, Pest Control, Lawn Care, Scheduling, and Invoicing.
 
 
   The GorillaDesk catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,13 +259,13 @@ overview: 'GorillaDesk publishes 5 API contracts indexed on the [APIs.io](https:
 
   GorillaDesk''s developer surface includes engineering blog, authentication, documentation, signup flow, and 8 more developer resources.'
 plans:
-- name: Gorilladesk Plans Pricing
+- name: GorillaDesk Plans Pricing
   plan_count: 4
   slug: gorilladesk-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Gorilladesk Rate Limits
+  name: GorillaDesk Rate Limits
   slug: gorilladesk-rate-limits
 rules:
 - authorship: generated
@@ -203,7 +282,24 @@ rules:
   slug: gorilladesk-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.82
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -211,30 +307,36 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.4
+    contract_quality: 50.5
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 26.8
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 27.6
+      marker_coverage: 0.0
       total: 29
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -242,11 +344,11 @@ score:
 screenshot: https://apis.io/screenshots/gorilladesk/gorilladesk-2026-07-25T220117.png
 security:
 - kind: authentication
-  name: Gorilladesk Authentication
+  name: GorillaDesk Authentication
   slug: gorilladesk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gorilladesk Domain Security
+  name: GorillaDesk Domain Security
   slug: gorilladesk-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: gorilladesk

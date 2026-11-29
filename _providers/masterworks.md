@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The single GraphQL endpoint behind the Masterworks web and mobile apps, covering art offerings, artists, auction and repeat-sale data, contributions, agreements and e-signature, KYC and accreditation,
@@ -142,6 +146,31 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/masterworks_stock/
+- group: commercial
+  href: https://artifacts.apis.io/masterworks/terms/masterworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/masterworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/masterworks/privacy/masterworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/masterworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/masterworks/eligibility/masterworks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/masterworks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/masterworks/ai-preferences/masterworks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/masterworks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/masterworks/data-license/masterworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/masterworks-data-license.yml
 created: '2026-08-04'
 description: 'Masterworks is a New York fintech platform that securitizes blue-chip contemporary art. Founded in 2017 and headquartered at 1 World Trade Center, it acquires paintings by artists such as Picasso, Basquiat, Warhol, Monet and Banksy, places each work in its own LLC, files it with the SEC as a separate Regulation A offering, and sells fractional shares to retail investors — who can also trade those shares with each other on a Masterworks-operated secondary market. The company runs a consumer web app, iOS/Android apps and an "Academy" education site, all backed by a single GraphQL endpoint at api.masterworks.com/graphql. Masterworks publishes no developer program, no OpenAPI, no API documentation and no SDKs: the GraphQL endpoint is the private backend for its own clients. It does, however, answer anonymous schema introspection, so the full machine-readable contract — 516 queries, 621 mutations, 5 subscriptions and 1,584 types — is publicly readable even though every data operation
   returns 401 invalidAuthentication without a user token.'
@@ -154,13 +183,24 @@ network: true
 overview: 'Masterworks is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Art, Art Investing, Alternative Investments, Fintech, and Investing.
 
 
-  Masterworks'' developer surface includes authentication, support, engineering blog, signup flow, and 18 more developer resources.'
-random_paper: 18
+  Masterworks'' developer surface includes authentication, support, engineering blog, signup flow, and 23 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 19.3
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    base: 24.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.87
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -168,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 19.3
+    operational_transparency: 4.8
+  previous_composite: 23.9
   provenance:
     conformance: derived
   regulatory:
@@ -183,8 +223,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

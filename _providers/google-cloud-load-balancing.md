@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,42 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: documented
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -71,7 +76,7 @@ apis:
   description: Manage URL maps for routing traffic
   name: Google Cloud Load Balancing URL maps API
   slug: google-cloud-load-balancing-url-maps-api
-artifact_total: 22
+artifact_total: 25
 collections:
 - collection_type: postman
   name: Google Cloud Load Balancing BackendServices API
@@ -101,6 +106,118 @@ collections:
   name: Google Cloud Load Balancing API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/rules/google-cloud-load-balancing-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-load-balancing-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/rules/google-cloud-load-balancing-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-load-balancing-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/json-ld/google-cloud-load-balancing-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-load-balancing-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/vocabulary/google-cloud-load-balancing-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-load-balancing-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/data-model/google-cloud-load-balancing-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-load-balancing-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-load-balancing/cli/google-cloud-load-balancing-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-load-balancing-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-load-balancing/changelog/google-cloud-load-balancing-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-load-balancing-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/conventions/google-cloud-load-balancing-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-cloud-load-balancing-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/conventions/google-cloud-load-balancing-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-load-balancing-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-load-balancing/lifecycle/google-cloud-load-balancing-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/google-cloud-load-balancing-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/lifecycle/google-cloud-load-balancing-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-load-balancing-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-load-balancing/conformance/google-cloud-load-balancing-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-load-balancing-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-load-balancing/llms/google-cloud-load-balancing-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-load-balancing-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-load-balancing/mcp/google-cloud-load-balancing-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-load-balancing-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-load-balancing/mcp/google-cloud-load-balancing-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-load-balancing-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-load-balancing/well-known/google-cloud-load-balancing-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-load-balancing-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-load-balancing/well-known/google-cloud-load-balancing-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-load-balancing-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-load-balancing/hosts/google-cloud-load-balancing-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-load-balancing-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-load-balancing/packages/google-cloud-load-balancing-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-load-balancing-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-load-balancing/packages/google-cloud-load-balancing-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-load-balancing-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1580488676:1794450185921686
 - group: operate
   href: https://artifacts.apis.io/google-cloud-load-balancing/rate-limits/google-cloud-load-balancing-rate-limits.yml
   title: ''
@@ -199,6 +316,26 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/json-ld.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-load-balancing/terms/google-cloud-load-balancing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-load-balancing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-load-balancing/eligibility/google-cloud-load-balancing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-load-balancing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-load-balancing/ai-preferences/google-cloud-load-balancing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-load-balancing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-load-balancing/data-license/google-cloud-load-balancing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-load-balancing-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Load Balancing provides high-performance, scalable load balancing for Google Cloud Platform services, distributing traffic across multiple instances, regions, and backends to ensure reliability and low latency.
 finops:
@@ -210,25 +347,34 @@ finops:
   slug: google-cloud-load-balancing-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-load-balancing.png
+jsonld:
+- class_count: 7
+  name: Google Cloud Load Balancing Context
+  property_count: 15
+  slug: google-cloud-load-balancing-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at compute.googleapis.com requiring OAuth; 25 tools listed.
+  name: Compute Engine remote MCP server
+  slug: compute-engine-remote-mcp-server
 modified: '2026-05-19'
 name: Google Cloud Load Balancing
 nav: Providers
 network: true
-overview: 'Google Cloud Load Balancing publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including BackendServices API, Forwarding Rules API, Health Checks API, and 1 more. Tagged areas include Google Cloud, Infrastructure, Load Balancing, Networking, and Traffic Management.
+overview: 'Google Cloud Load Balancing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including BackendServices API, Forwarding Rules API, Health Checks API, and 1 more. Tagged areas include Google Cloud, Infrastructure, Load Balancing, Networking, and Traffic Management.
 
 
-  The Google Cloud Load Balancing catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Load Balancing catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Load Balancing''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Load Balancing''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 42 more developer resources.'
 plans:
 - name: Google Cloud Load Balancing Plans Pricing
   plan_count: 11
   slug: google-cloud-load-balancing-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: Google Cloud Load Balancing Rate Limits
   slug: google-cloud-load-balancing-rate-limits
 rules:
@@ -243,45 +389,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-load-balancing-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Google Cloud Load Balancing API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-load-balancing-rules
 scopes:
 - name: Google Cloud Load Balancing Scopes
   scope_count: 2
   slug: google-cloud-load-balancing-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.0
+  band: exemplar
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.82
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 63.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 51.4
+    artifact_dirs: 40
+    catalog_earned: 82.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 52.7
-    developer_ergonomics: 48.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.0
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 67.5
+    developer_ergonomics: 70.2
+    discoverability: 85.0
+    operational_transparency: 69.0
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

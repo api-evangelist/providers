@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 262
   human_in_the_loop: 8
@@ -290,7 +294,7 @@ modified: '2026-06-12'
 name: Imperva
 nav: Providers
 network: true
-overview: 'Imperva publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Administration API, Auth API, and 12 more. Tagged areas include Security, Cybersecurity, WAF, DDoS Protection, and API Security.
+overview: 'Imperva publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account Management API, Administration API, Auth API, and 12 more. Tagged areas include Security, Cybersecurity, WAF, DDoS Protection, and API Security.
 
 
   The Imperva catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -301,7 +305,7 @@ plans:
 - name: Imperva Plans Pricing
   plan_count: 7
   slug: imperva-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Imperva Rate Limits
@@ -320,7 +324,24 @@ rules:
   slug: imperva-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.66
   coverage:
     artifact_dirs: 21
     catalog_earned: 56.8
@@ -328,15 +349,15 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 52.1
+    contract_quality: 56.9
     developer_ergonomics: 23.8
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 31.5
+    operational_transparency: 26.2
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -349,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

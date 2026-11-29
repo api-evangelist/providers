@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 27
   human_in_the_loop: 2
-  name: Awraiter Ai Agentic Access
+  name: AwrAiter Agentic Access
   operation_count: 66
   slug: awraiter-ai-agentic-access
-  summary_line: 66 operations · 29 acting · 2 human-in-the-loop
+  summary_line: 66 operations · 27 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://awraiter.ai
@@ -66,7 +69,7 @@ apis:
   description: Tools that create, change or schedule something.
   name: AwrAiter Write API
   slug: awraiter-ai-write-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/awraiter-ai/agentic-access/awraiter-ai-agentic-access.yml
@@ -166,6 +169,31 @@ common:
   title: ''
   type: Support
   url: https://awraiter.ai/support/
+- group: other
+  href: https://artifacts.apis.io/awraiter-ai/privacy/awraiter-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/awraiter-ai-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/awraiter-ai/terms/awraiter-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/awraiter-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/awraiter-ai/eligibility/awraiter-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/awraiter-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/awraiter-ai/ai-preferences/awraiter-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/awraiter-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/awraiter-ai/data-license/awraiter-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/awraiter-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -199,6 +227,9 @@ json_schemas:
 - name: SetAutopilotPolicyInput
   property_count: 3
   slug: awraiter-ai-set-autopilot-policy-input
+- name: ToolCatalog
+  property_count: 2
+  slug: awraiter-ai-tool-catalog
 jsonld:
 - class_count: 91
   name: Awraiter Ai Context
@@ -213,21 +244,21 @@ modified: '2026-11-02'
 name: AwrAiter
 nav: Providers
 network: true
-overview: 'AwrAiter publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Catalog API, Read API, and Write API. Tagged areas include Telegram, Content Planning, Analytics, AI Integration, and Software-as-a-Service.
+overview: 'AwrAiter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Catalog API, Read API, and Write API. Tagged areas include Telegram, Content Planning, Analytics, AI Integration, and Software-as-a-Service.
 
 
   The AwrAiter catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AwrAiter''s developer surface includes documentation, pricing, support, and 18 more developer resources.'
+  AwrAiter''s developer surface includes documentation, pricing, support, and 23 more developer resources.'
 plans:
-- name: Awraiter Ai Plans Pricing
+- name: AwrAiter Plans Pricing
   plan_count: 0
   slug: awraiter-ai-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Awraiter Ai Rate Limits
+  name: AwrAiter Rate Limits
   slug: awraiter-ai-rate-limits
 rules:
 - authorship: generated
@@ -243,29 +274,52 @@ rules:
     warn: 6
   slug: awraiter-ai-rules
 scopes:
-- name: Awraiter Ai Scopes
+- name: AwrAiter Scopes
   scope_count: 0
   slug: awraiter-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 42.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 63.8
-    developer_ergonomics: 13.6
-    discoverability: 65.0
+    contract_quality: 71.5
+    developer_ergonomics: 20.7
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 41.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,21 +335,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Awraiter Ai Authentication
+  name: AwrAiter Authentication
   slug: awraiter-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Awraiter Ai Domain Security
+  name: AwrAiter Domain Security
   slug: awraiter-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

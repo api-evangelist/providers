@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 239
   human_in_the_loop: 3
-  name: Livelike Agentic Access
+  name: LiveLike Agentic Access
   operation_count: 387
   slug: livelike-agentic-access
   summary_line: 387 operations · 239 acting · 3 human-in-the-loop
@@ -57,6 +61,7 @@ apis:
   slug: livelike-ab-test-quest-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ab Test Quests API from LiveLike — 1 operation(s) for ab test quests.
   name: LiveLike Ab Test Quests API
   slug: livelike-ab-test-quests-api
@@ -87,6 +92,7 @@ apis:
   slug: livelike-badges-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Base Roles API from LiveLike — 3 operation(s) for base roles.
   name: LiveLike Base Roles API
   slug: livelike-base-roles-api
@@ -100,8 +106,8 @@ apis:
   description: The Blocked Profile Ids API from LiveLike — 1 operation(s) for blocked profile ids.
   name: LiveLike Blocked Profile Ids API
   slug: livelike-blocked-profile-ids-api
-- baseURL: https://cf-blast.livelikecdn.com/api/v1/
-  baseurl_source: declared
+- baseURL: https://metabase.livelikecdn.com
+  baseurl_source: contract
   description: A Card is a single report. Use the metadata endpoint to see what data it returns and whether any filters are required, then use the download endpoint to get the data.
   name: LiveLike Cards API
   slug: livelike-cards-api
@@ -135,8 +141,8 @@ apis:
   description: The Cheer Meters API from LiveLike — 1 operation(s) for cheer meters.
   name: LiveLike Cheer Meters API
   slug: livelike-cheer-meters-api
-- baseURL: https://cf-blast.livelikecdn.com/api/v1/
-  baseurl_source: declared
+- baseURL: https://metabase.livelikecdn.com
+  baseurl_source: contract
   description: Your collection is the folder LiveLike has set up for you. It contains all your reports and dashboards.
   name: LiveLike Collections API
   slug: livelike-collections-api
@@ -200,8 +206,8 @@ apis:
   description: The Custom Messages API from LiveLike — 1 operation(s) for custom messages.
   name: LiveLike Custom Messages API
   slug: livelike-custom-messages-api
-- baseURL: https://cf-blast.livelikecdn.com/api/v1/
-  baseurl_source: declared
+- baseURL: https://metabase.livelikecdn.com
+  baseurl_source: contract
   description: A Dashboard groups multiple reports together. Use this if you want to download data from a specific report that lives inside a dashboard.
   name: LiveLike Dashboards API
   slug: livelike-dashboards-api
@@ -317,6 +323,7 @@ apis:
   slug: livelike-leaderboards-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The List Scopes API from LiveLike — 1 operation(s) for list scopes.
   name: LiveLike List Scopes API
   slug: livelike-list-scopes-api
@@ -347,6 +354,7 @@ apis:
   slug: livelike-periodic-streaks-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Permissions API from LiveLike — 1 operation(s) for permissions.
   name: LiveLike Permissions API
   slug: livelike-permissions-api
@@ -457,6 +465,7 @@ apis:
   slug: livelike-reported-chat-room-messages-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Resources API from LiveLike — 1 operation(s) for resources.
   name: LiveLike Resources API
   slug: livelike-resources-api
@@ -467,6 +476,7 @@ apis:
   slug: livelike-reward-actions-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Reward Items API from LiveLike — 2 operation(s) for reward items.
   name: LiveLike Reward Items API
   slug: livelike-reward-items-api
@@ -492,6 +502,7 @@ apis:
   slug: livelike-rich-posts-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Role Assignments API from LiveLike — 2 operation(s) for role assignments.
   name: LiveLike Role Assignments API
   slug: livelike-role-assignments-api
@@ -502,11 +513,13 @@ apis:
   slug: livelike-role-grants-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Role Templates API from LiveLike — 1 operation(s) for role templates.
   name: LiveLike Role Templates API
   slug: livelike-role-templates-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Roles API from LiveLike — 2 operation(s) for roles.
   name: LiveLike Roles API
   slug: livelike-roles-api
@@ -597,6 +610,7 @@ apis:
   slug: livelike-tier-groups-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tier Transactions API from LiveLike — 1 operation(s) for tier transactions.
   name: LiveLike Tier Transactions API
   slug: livelike-tier-transactions-api
@@ -677,6 +691,7 @@ apis:
   slug: livelike-widget-messages-api
 - baseURL: https://cf-blast.livelikecdn.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Widget Reports API from LiveLike — 2 operation(s) for widget reports.
   name: LiveLike Widget Reports API
   slug: livelike-widget-reports-api
@@ -864,6 +879,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/livelike/privacy/livelike-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/livelike-privacy-policy.yml
 created: '2026-07-17'
 description: LiveLike is an AI-powered fan engagement platform used by sports teams, leagues, media companies, and venues to drive registration, retention, and monetization through interactive experiences. Its developer platform exposes a REST API, GraphQL, webhooks, and native SDKs (iOS, Android, Web, React Native) for building live interactive widgets (polls, quizzes, predictions, alerts), real-time chat and community features, gamification (leaderboards, badges, quests, streaks, rewards), user profiles, and analytics that can be synchronized to live and on-demand video. LiveLike also publishes an official Model Context Protocol (MCP) server so AI assistants can manage programs and widgets.
 image: https://www.livelike.com/favicon.ico
@@ -900,14 +920,14 @@ modified: '2026-07-20'
 name: LiveLike
 nav: Providers
 network: true
-overview: 'LiveLike publishes 129 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ab Test Quest API, Ab Test Quests API, Alerts API, and 126 more. Tagged areas include Company, Fan Engagement, Live Streaming, Interactive Video, and Chat.
+overview: 'LiveLike publishes 49 API contracts, indexed on the [APIs.io](https://apis.io/) network as 129 APIs, including Ab Test Quest API, Ab Test Quests API, Alerts API, and 126 more. Tagged areas include Company, Fan Engagement, Live Streaming, Interactive Video, and Chat.
 
 
   The LiveLike catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LiveLike''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 29 more developer resources.'
-random_paper: 13
+  LiveLike''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 30 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -922,29 +942,52 @@ rules:
     warn: 2
   slug: livelike-rules
 scopes:
-- name: Livelike Scopes
+- name: LiveLike Scopes
   scope_count: 0
   slug: livelike-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.1
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.1
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 74.5
     developer_ergonomics: 55.4
     discoverability: 76.7
-    operational_transparency: 26.3
-  previous_composite: 50.0
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -960,25 +1003,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/livelike/livelike-2026-07-25T225358.png
 security:
 - kind: authentication
-  name: Livelike Authentication
+  name: LiveLike Authentication
   slug: livelike-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Livelike Domain Security
+  name: LiveLike Domain Security
   slug: livelike-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Livelike Trust Center
+  name: LiveLike Trust Center
   slug: livelike-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3

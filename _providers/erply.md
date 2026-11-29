@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 232
   human_in_the_loop: 0
@@ -718,6 +722,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/erply/terms/erply-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/erply-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/erply/privacy/erply-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/erply-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/erply/eligibility/erply-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/erply-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/erply/ai-preferences/erply-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/erply-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/erply/data-license/erply-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/erply-data-license.yml
 created: '2026-07-17'
 description: Erply is a cloud-based retail management platform providing point-of-sale (POS), inventory and warehouse management, product information management (PIM), CRM, sales reporting and ecommerce integrations for retailers running one or more stores, warehouses and online sales channels. Erply exposes a general-purpose classic API plus a growing set of purpose-built JSON REST APIs (PIM, Account/Assignments, CAFA app configuration, Reports, CDN, WMS) documented with Swagger, and a Webhook Manager for real-time POS and sales-order events. Authentication is session-key based (verifyUser -> sessionKey with a per-account clientCode). Surfaced as a portfolio company of 500 Global and Seedcamp and enriched into the API Evangelist network with its real developer surface.
 finops:
@@ -734,18 +763,18 @@ modified: '2026-07-19'
 name: Erply
 nav: Providers
 network: true
-overview: 'Erply publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assortment API, Assortment To Product Linking API, Attributes API, and 60 more. Tagged areas include Retail, Point-of-Sale, Inventory, Product Information Management, and CRM.
+overview: 'Erply publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Assortment API, Assortment To Product Linking API, Attributes API, and 60 more. Tagged areas include Retail, Point-of-Sale, Inventory, Product Information Management, and CRM.
 
 
   The Erply catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Erply''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Erply''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Erply Plans Pricing
   plan_count: 6
   slug: erply-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Erply Rate Limits
@@ -765,9 +794,26 @@ rules:
   slug: erply-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.74
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
@@ -775,18 +821,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 52.9
+    contract_quality: 54.4
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 55.3
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.7
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -802,9 +848,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

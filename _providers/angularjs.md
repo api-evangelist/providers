@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The AngularJS (Angular.js, version 1.x) core framework API for building dynamic single-page web applications using JavaScript. AngularJS introduced the MVC pattern to front-end development, two-way da
@@ -113,12 +117,17 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.angularjs.org/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/angularjs/data-license/angularjs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/angularjs-data-license.yml
 created: '2024-01-01'
 description: AngularJS (Angular.js, version 1.x) is the original Angular JavaScript framework for building dynamic single-page web applications, created by Google. It introduced MVC patterns to front-end development with two-way data binding, dependency injection, directives, filters, services, and controllers. AngularJS reached End of Life on December 31, 2021 and is no longer actively maintained. Developers should migrate to the modern Angular framework (v14+).
 finops:
 - has_sources: false
   method: generated
-  name: Angularjs Finops
+  name: AngularJS Finops
   primary_unit: request
   service_category: API
   slug: angularjs-finops
@@ -132,21 +141,32 @@ network: true
 overview: 'AngularJS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include End of Life, Framework, Frontend, Google, and JavaScript.
 
 
-  AngularJS''s developer surface includes documentation, GitHub presence, getting-started guide, engineering blog, Stack Overflow tag, and 11 more developer resources.'
+  AngularJS''s developer surface includes documentation, GitHub presence, getting-started guide, engineering blog, Stack Overflow tag, and 12 more developer resources.'
 plans:
-- name: Angularjs Plans Pricing
+- name: AngularJS Plans Pricing
   plan_count: 3
   slug: angularjs-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Angularjs Rate Limits
+  name: AngularJS Rate Limits
   slug: angularjs-rate-limits
 score:
   band: emerging
-  composite: 13.5
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 14.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.53
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -154,21 +174,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 67.9
-    operational_transparency: 13.2
-  previous_composite: 13.5
+    operational_transparency: 11.9
+  previous_composite: 12.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,7 +198,7 @@ score:
 screenshot: https://apis.io/screenshots/angularjs/angularjs-2026-06-20T172000.png
 security:
 - kind: domain-security
-  name: Angularjs Domain Security
+  name: AngularJS Domain Security
   slug: angularjs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: angularjs

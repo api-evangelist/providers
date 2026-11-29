@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Sunlight''s REST/JSON:API for managing education-spending groups: create groups, invite registered and unregistered users, edit individual member budgets (credits/transactions), list orders, and read t'
@@ -113,10 +117,21 @@ overview: 'Sunlight is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Sunlight''s developer surface includes documentation, API reference, authentication, and 9 more developer resources.'
-random_paper: 14
+random_paper: 20
 score:
   band: emerging
-  composite: 16.9
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 17.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.98
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -132,7 +147,7 @@ score:
     developer_ergonomics: 38.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 16.9
+  previous_composite: 16.0
   provenance:
     conformance: first-party
   regulatory:
@@ -140,9 +155,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,33 +21,39 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.openapi-generator.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The clients API from OpenAPI Generator — 3 operation(s) for clients.
   name: OpenAPI Generator Clients API
   slug: openapi-generator-clients-api
 - baseURL: https://api.openapi-generator.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The servers API from OpenAPI Generator — 3 operation(s) for servers.
   name: OpenAPI Generator Servers API
   slug: openapi-generator-servers-api
@@ -207,12 +213,22 @@ common:
   title: ''
   type: License
   url: https://github.com/OpenAPITools/openapi-generator/blob/master/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/openapi-generator/terms/openapi-generator-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openapi-generator-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/openapi-generator/data-license/openapi-generator-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openapi-generator-data-license.yml
 created: '2026-03-16'
 description: OpenAPI Generator is a community-governed, Apache-2.0 open-source project that generates client libraries (SDKs), server stubs, API documentation and configuration automatically from an OpenAPI Specification (v2 and v3). Forked from Swagger Codegen in 2018 by more than 40 of that project's top contributors and template creators, it is one of the most widely deployed implementations of the OpenAPI Specification in existence. The product is a CLI plus Maven, Gradle and sbt plugins, a Docker image and an embeddable JVM library, distributed through npm, PyPI, Maven Central, Homebrew, Scoop and Docker Hub. A hosted Online Generator REST API at api.openapi-generator.tech offers the same generation over HTTP, anonymously and without a key, across 84 client generators and 65 server frameworks.
 finops:
 - has_sources: true
   method: derived
-  name: Openapi Generator Finops
+  name: OpenAPI Generator Finops
   primary_unit: ''
   service_category: ''
   slug: openapi-generator-finops
@@ -223,21 +239,21 @@ modified: '2026-08-06'
 name: OpenAPI Generator
 nav: Providers
 network: true
-overview: 'OpenAPI Generator publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Clients API and Servers API. Tagged areas include Code Generation, Documentation, Open Source, OpenAPI, and SDK.
+overview: 'OpenAPI Generator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Clients API and Servers API. Tagged areas include Code Generation, Documentation, Open Source, OpenAPI, and SDK.
 
 
   The OpenAPI Generator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenAPI Generator''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  OpenAPI Generator''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
 plans:
-- name: Openapi Generator Plans Pricing
+- name: OpenAPI Generator Plans Pricing
   plan_count: 2
   slug: openapi-generator-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Openapi Generator Rate Limits
+  name: OpenAPI Generator Rate Limits
   slug: openapi-generator-rate-limits
 rules:
 - authorship: generated
@@ -254,26 +270,48 @@ rules:
   slug: openapi-generator-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 2.23
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.6
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 44.2
+    contract_quality: 48.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 42.0
+  previous_composite: 43.6
   provenance:
     conformance: derived
     contracts:
@@ -288,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -298,11 +336,11 @@ score:
 screenshot: https://apis.io/screenshots/openapi-generator/openapi-generator-2026-06-20T190908.png
 security:
 - kind: authentication
-  name: Openapi Generator Authentication
+  name: OpenAPI Generator Authentication
   slug: openapi-generator-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Openapi Generator Domain Security
+  name: OpenAPI Generator Domain Security
   slug: openapi-generator-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.sommelier.finance
@@ -47,6 +51,7 @@ apis:
   slug: sommelier-integrations-api
 - baseURL: https://api.sommelier.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: Protocol-wide metrics such as total value locked.
   name: Sommelier Protocol API
   slug: sommelier-protocol-api
@@ -139,7 +144,7 @@ overview: 'Sommelier is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Sommelier''s developer surface includes engineering blog, authentication, and 10 more developer resources.'
-random_paper: 13
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -155,9 +160,20 @@ rules:
   slug: sommelier-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 31.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.96
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -167,11 +183,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.3
+    contract_quality: 52.4
     developer_ergonomics: 42.3
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 29.6
+  previous_composite: 31.0
   provenance:
     conformance: derived
     contracts:
@@ -186,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

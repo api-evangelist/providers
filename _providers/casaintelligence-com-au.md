@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 149
+- acting_count: 150
   human_in_the_loop: 3
-  name: Casaintelligence Com Au Agentic Access
-  operation_count: 359
+  name: Casa Intelligence Agentic Access
+  operation_count: 370
   slug: casaintelligence-com-au-agentic-access
-  summary_line: 359 operations · 149 acting · 3 human-in-the-loop
+  summary_line: 370 operations · 150 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.casaintelligence.com.au
@@ -372,8 +376,13 @@ apis:
   description: The widget API from Casa Intelligence — 3 operation(s) for widget.
   name: Casa Intelligence Widget API
   slug: casaintelligence-com-au-widget-api
-artifact_total: 78
+artifact_total: 138
 common:
+- group: other
+  href: https://artifacts.apis.io/casaintelligence-com-au/capabilities/casaintelligence-com-au-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/casaintelligence-com-au-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/casaintelligence-com-au/agentic-access/casaintelligence-com-au-agentic-access.yml
   title: ''
@@ -463,24 +472,229 @@ common:
   title: ''
   type: Support
   url: https://www.casaintelligence.com.au/contact
+- group: commercial
+  href: https://artifacts.apis.io/casaintelligence-com-au/terms/casaintelligence-com-au-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casaintelligence-com-au-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casaintelligence-com-au/privacy/casaintelligence-com-au-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casaintelligence-com-au-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casaintelligence-com-au/eligibility/casaintelligence-com-au-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casaintelligence-com-au-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/casaintelligence-com-au/ai-preferences/casaintelligence-com-au-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/casaintelligence-com-au-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/casaintelligence-com-au/data-license/casaintelligence-com-au-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/casaintelligence-com-au-data-license.yml
 created: '2026-11-03'
 description: Casa Intelligence provides town planning reports across Australia, offering a fast, done‑for‑you service that delivers professional planning reports for any address within one business day. The platform aggregates a database of over 285,000 development applications and 1.4 million properties, serving developers, agents, and homeowners with detailed planning context, pricing, FAQs, and support resources.
 json_schemas:
+- name: AccountIn
+  property_count: 12
+  slug: casaintelligence-com-au-account-in
+- name: AccountPatch
+  property_count: 13
+  slug: casaintelligence-com-au-account-patch
+- name: AdminLoginIn
+  property_count: 3
+  slug: casaintelligence-com-au-admin-login-in
+- name: AdminPasswordIn
+  property_count: 3
+  slug: casaintelligence-com-au-admin-password-in
+- name: AgentExecuteRequest
+  property_count: 7
+  slug: casaintelligence-com-au-agent-execute-request
+- name: AmalgamationResponse
+  property_count: 4
+  slug: casaintelligence-com-au-amalgamation-response
+- name: OrderIn
+  property_count: 13
+  slug: casaintelligence-com-au-app-api-v1-agency-order-in
+- name: LandingPageResponse
+  property_count: 10
+  slug: casaintelligence-com-au-app-api-v1-client-pages-landing-page-response
+- name: DocumentSearchRequest
+  property_count: 5
+  slug: casaintelligence-com-au-app-api-v1-deep-intelligence-document-search-request
+- name: OrderIn
+  property_count: 7
+  slug: casaintelligence-com-au-app-api-v1-desk-orders-order-in
+- name: ApplicationIn
+  property_count: 14
+  slug: casaintelligence-com-au-application-in
+- name: ApproveIn
+  property_count: 4
+  slug: casaintelligence-com-au-approve-in
+- name: ArtefactPDFRequest
+  property_count: 12
+  slug: casaintelligence-com-au-artefact-pdfrequest
+- name: Body_login_submit_engine_console_login_post
+  property_count: 1
+  slug: casaintelligence-com-au-body-login-submit-engine-console-login-post
+- name: BriefingRequest
+  property_count: 7
+  slug: casaintelligence-com-au-briefing-request
+- name: CallBody
+  property_count: 7
+  slug: casaintelligence-com-au-call-body
+- name: ComparableDAResponse
+  property_count: 10
+  slug: casaintelligence-com-au-comparable-daresponse
+- name: ComposeRfqRequest
+  property_count: 1
+  slug: casaintelligence-com-au-compose-rfq-request
+- name: ConfirmActionRequest
+  property_count: 2
+  slug: casaintelligence-com-au-confirm-action-request
+- name: CreateRFIRequest
+  property_count: 7
+  slug: casaintelligence-com-au-create-rfirequest
 - name: DADetailResponse
   property_count: 25
   slug: casaintelligence-com-au-dadetail-response
+- name: DAProjectCheckoutRequest
+  property_count: 14
+  slug: casaintelligence-com-au-daproject-checkout-request
+- name: DASearchResponse
+  property_count: 4
+  slug: casaintelligence-com-au-dasearch-response
+- name: DASearchStats
+  property_count: 5
+  slug: casaintelligence-com-au-dasearch-stats
+- name: DealSheetResponse
+  property_count: 2
+  slug: casaintelligence-com-au-deal-sheet-response
+- name: EventsBatchRequest
+  property_count: 3
+  slug: casaintelligence-com-au-events-batch-request
+- name: FeasibilityComposeRequest
+  property_count: 6
+  slug: casaintelligence-com-au-feasibility-compose-request
+- name: FeasibilityPDFRequest
+  property_count: 10
+  slug: casaintelligence-com-au-feasibility-pdfrequest
+- name: FollowupSweepRequest
+  property_count: 2
+  slug: casaintelligence-com-au-followup-sweep-request
 - name: FreeFeasibilityResponse
   property_count: 31
   slug: casaintelligence-com-au-free-feasibility-response
+- name: LogSearchRequest
+  property_count: 8
+  slug: casaintelligence-com-au-log-search-request
+- name: MapBoundsResponse
+  property_count: 7
+  slug: casaintelligence-com-au-map-bounds-response
+- name: MapBundleResponse
+  property_count: 6
+  slug: casaintelligence-com-au-map-bundle-response
+- name: MarkLodgedRequest
+  property_count: 1
+  slug: casaintelligence-com-au-mark-lodged-request
+- name: MatchBriefsRequest
+  property_count: 2
+  slug: casaintelligence-com-au-match-briefs-request
+- name: MatchBriefsResponse
+  property_count: 1
+  slug: casaintelligence-com-au-match-briefs-response
+- name: NearbyParcelsResponse
+  property_count: 2
+  slug: casaintelligence-com-au-nearby-parcels-response
+- name: OverlayQueryResponse
+  property_count: 9
+  slug: casaintelligence-com-au-overlay-query-response
+- name: PasswordIn
+  property_count: 3
+  slug: casaintelligence-com-au-password-in
+- name: PortalSendRequest
+  property_count: 2
+  slug: casaintelligence-com-au-portal-send-request
+- name: PrecedentSeedRequest
+  property_count: 6
+  slug: casaintelligence-com-au-precedent-seed-request
+- name: PrecedentSeedResponse
+  property_count: 6
+  slug: casaintelligence-com-au-precedent-seed-response
 - name: PreliminaryCheckoutRequest
   property_count: 16
   slug: casaintelligence-com-au-preliminary-checkout-request
 - name: PricingAssessmentResponse
   property_count: 24
   slug: casaintelligence-com-au-pricing-assessment-response
+- name: ProactiveResponse
+  property_count: 3
+  slug: casaintelligence-com-au-proactive-response
+- name: PropertyBriefResponse
+  property_count: 10
+  slug: casaintelligence-com-au-property-brief-response
 - name: PropertyDetailResponse
   property_count: 20
   slug: casaintelligence-com-au-property-detail-response
+- name: QuoteCardRequest
+  property_count: 4
+  slug: casaintelligence-com-au-quote-card-request
+- name: RenderPdfRequest
+  property_count: 4
+  slug: casaintelligence-com-au-render-pdf-request
+- name: ReportCheckoutRequest
+  property_count: 5
+  slug: casaintelligence-com-au-report-checkout-request
+- name: ReportCheckoutResponse
+  property_count: 3
+  slug: casaintelligence-com-au-report-checkout-response
+- name: ReportStatusResponse
+  property_count: 9
+  slug: casaintelligence-com-au-report-status-response
+- name: RequirementUpsertRequest
+  property_count: 9
+  slug: casaintelligence-com-au-requirement-upsert-request
+- name: SalesSearchResponse
+  property_count: 6
+  slug: casaintelligence-com-au-sales-search-response
+- name: SaveConversationRequest
+  property_count: 5
+  slug: casaintelligence-com-au-save-conversation-request
+- name: SavedSearchCreate
+  property_count: 2
+  slug: casaintelligence-com-au-saved-search-create
+- name: SavedSearchResponse
+  property_count: 4
+  slug: casaintelligence-com-au-saved-search-response
+- name: ScenarioRequest
+  property_count: 5
+  slug: casaintelligence-com-au-scenario-request
+- name: SetupIn
+  property_count: 16
+  slug: casaintelligence-com-au-setup-in
+- name: SignIn
+  property_count: 5
+  slug: casaintelligence-com-au-sign-in
+- name: SimpleAck
+  property_count: 2
+  slug: casaintelligence-com-au-simple-ack
+- name: StatusUpdateRequest
+  property_count: 3
+  slug: casaintelligence-com-au-status-update-request
+- name: SubscribeAlertRequest
+  property_count: 7
+  slug: casaintelligence-com-au-subscribe-alert-request
+- name: SurfaceQuotesRequest
+  property_count: 2
+  slug: casaintelligence-com-au-surface-quotes-request
+- name: WebsiteEventRequest
+  property_count: 9
+  slug: casaintelligence-com-au-website-event-request
 - name: WidgetPropertyResponse
   property_count: 26
   slug: casaintelligence-com-au-widget-property-response
@@ -494,14 +708,14 @@ modified: '2026-11-03'
 name: Casa Intelligence
 nav: Providers
 network: true
-overview: 'Casa Intelligence publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Monitoring API, Agency API, and 62 more. Tagged areas include Company, Town Planning, Real Estate, Australia, and Data.
+overview: 'Casa Intelligence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Admin API, Admin Monitoring API, Agency API, and 62 more. Tagged areas include Company, Town Planning, Real Estate, Australia, and Data.
 
 
   The Casa Intelligence catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Casa Intelligence''s developer surface includes documentation, authentication, pricing, support, and 15 more developer resources.'
-random_paper: 18
+  Casa Intelligence''s developer surface includes documentation, authentication, pricing, support, and 21 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -517,20 +731,38 @@ rules:
   slug: casaintelligence-com-au-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 38.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.93
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 57.1
-    developer_ergonomics: 20.8
-    discoverability: 62.5
+    contract_quality: 58.9
+    developer_ergonomics: 28.0
+    discoverability: 69.6
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -539,6 +771,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -554,20 +787,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Casaintelligence Com Au Authentication
+  name: Casa Intelligence Authentication
   slug: casaintelligence-com-au-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Casaintelligence Com Au Domain Security
+  name: Casa Intelligence Domain Security
   slug: casaintelligence-com-au-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

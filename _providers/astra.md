@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -97,6 +101,11 @@ asyncapis:
   name: Astra Webhooks
   slug: astra-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/astra/capabilities/astra-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/astra-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/astra/agentic-access/astra-agentic-access.yml
   title: ''
@@ -249,6 +258,36 @@ common:
   title: ''
   type: Conformance
   url: conformance/astra-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/astra/terms/astra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astra/privacy/astra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astra/compliance/astra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/astra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/astra/eligibility/astra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/astra/ai-preferences/astra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/astra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/astra/data-license/astra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astra-data-license.yml
 created: '2026-07-17'
 description: Astra (Astra Finance, Inc.) is a financial technology company providing an all-in-one instant payments API that lets product teams embed real-time money movement between bank accounts and debit cards. The platform powers instant disbursements and payouts, instant account funding, accelerated bank transfers, card-to-account movement, cross-border payments, and automated "Routines," with built-in compliance, fraud detection, and chargeback management. Developers integrate over a versioned REST API (v1) using OAuth 2.0 authorization for end-user money movement plus client-credential authorization for administrative operations, with webhooks for asynchronous updates and a full sandbox environment for testing.
 image: https://astrafi.com/static/images/favicons/apple-touch-icon.png
@@ -266,14 +305,14 @@ modified: '2026-09-16'
 name: Astra
 nav: Providers
 network: true
-overview: 'Astra publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authorization API, Cards API, and 5 more. Tagged areas include Company, Payments, Fintech, Money Movement, and ACH.
+overview: 'Astra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Authorization API, Cards API, and 5 more. Tagged areas include Company, Payments, Fintech, Money Movement, and ACH.
 
 
   The Astra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Astra''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 11
+  Astra''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 33 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -289,23 +328,40 @@ rules:
   slug: astra-rules
 score:
   band: developing
-  composite: 52.9
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.81
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 75.1
+    contract_quality: 77.1
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 47.7
+    operational_transparency: 14.3
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -326,10 +382,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

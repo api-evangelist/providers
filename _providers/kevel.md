@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 47
   human_in_the_loop: 0
   name: Kevel Agentic Access
-  operation_count: 33
+  operation_count: 119
   slug: kevel-agentic-access
-  summary_line: 33 operations · 17 acting
+  summary_line: 119 operations · 47 acting
 api_count: 1
 apis:
 - description: The Decision API enables ad requests without using ad code. By posting to a RESTful endpoint, Kevel's ad engine returns decision data and creative contents for serving ads in your application across w
@@ -300,6 +304,11 @@ common:
   title: ''
   type: LlmsText
   url: https://dev.kevel.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/kevel/compliance/kevel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kevel-compliance.yml
 created: '2026-03-16'
 description: Kevel is an API-first ad serving platform that lets brands and publishers build unified, fully customized ad systems supporting any ad format, any creative, and multiple demand sources. Kevel exposes a Decision API for ad requests, a Management API for campaign and creative operations, a Reporting API for performance analytics, and a UserDB API for first-party audience and user data.
 finops:
@@ -320,18 +329,18 @@ modified: '2026-04-28'
 name: Kevel
 nav: Providers
 network: true
-overview: 'Kevel publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad API, Adtypes API, Advertiser API, and 25 more. Tagged areas include Ad Serving, Advertising, API-First, Audiences, and Monetization.
+overview: 'Kevel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Ad API, Adtypes API, Advertiser API, and 25 more. Tagged areas include Ad Serving, Advertising, API-First, Audiences, and Monetization.
 
 
   The Kevel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kevel''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, and 12 more developer resources.'
+  Kevel''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Kevel Plans Pricing
   plan_count: 3
   slug: kevel-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Kevel Rate Limits
@@ -351,23 +360,40 @@ rules:
   slug: kevel-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 38.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.96
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 49.1
+    contract_quality: 55.6
     developer_ergonomics: 59.5
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 39.2
+    operational_transparency: 7.1
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     contracts:
@@ -381,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

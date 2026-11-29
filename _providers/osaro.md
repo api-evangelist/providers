@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -110,6 +114,36 @@ common:
   title: ''
   type: SecurityProbe
   url: security/osaro-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/osaro/terms/osaro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/osaro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/osaro/privacy/osaro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/osaro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/osaro/compliance/osaro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/osaro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/osaro/eligibility/osaro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/osaro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/osaro/ai-preferences/osaro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/osaro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/osaro/data-license/osaro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/osaro-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: OSARO ships its SightWorks perception software only as part of an integrated robotic work cell delivered by its own field team and integrator partners, so its complete 74-URL sitemap contains no developer, docs or API page and no api./docs./developer.osaro.com host exists in DNS.
@@ -137,17 +171,28 @@ network: true
 overview: 'OSARO is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Artificial Intelligence, Machine Learning, and Warehouse Automation.
 
 
-  OSARO''s developer surface includes engineering blog, FAQ, YouTube channel, and 13 more developer resources.'
+  OSARO''s developer surface includes engineering blog, FAQ, YouTube channel, and 19 more developer resources.'
 plans:
-- name: Osaro Plans Pricing
+- name: OSARO Plans Pricing
   plan_count: 0
   slug: osaro-plans-pricing
-random_paper: 20
+random_paper: 2
 score:
   band: emerging
-  composite: 13.6
+  composite: 15.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 16.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.51
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -155,7 +200,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -168,7 +213,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.6
+  previous_composite: 15.5
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,15 +232,15 @@ score:
 screenshot: https://apis.io/screenshots/osaro/osaro-2026-09-02T150915.png
 security:
 - kind: domain-security
-  name: Osaro Domain Security
+  name: OSARO Domain Security
   slug: osaro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Osaro Vulnerability Disclosure
+  name: OSARO Vulnerability Disclosure
   slug: osaro-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Osaro Trust Center
+  name: OSARO Trust Center
   slug: osaro-trust-center
   summary_line: SOC 2 Type II
 slug: osaro

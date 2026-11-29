@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The PACER Case Locator (PCL) API allows users to programmatically search the nationwide index of federal court cases for U.S. district, bankruptcy, and appellate courts.
@@ -86,7 +90,7 @@ description: The PACER Case Locator (PCL) is a nationwide index of federal court
 finops:
 - has_sources: false
   method: generated
-  name: Pacer Case Locator Pcl  Finops
+  name: PACER Case Locator (PCL) Finops
   primary_unit: request
   service_category: API
   slug: pacer-case-locator-pcl--finops
@@ -102,17 +106,28 @@ overview: 'PACER Case Locator (PCL) is listed with 1 API on the [APIs.io](https:
 
   PACER Case Locator (PCL)''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Pacer Case Locator Pcl  Plans Pricing
+- name: PACER Case Locator (PCL) Plans Pricing
   plan_count: 3
   slug: pacer-case-locator-pcl--plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Pacer Case Locator Pcl  Rate Limits
+  name: PACER Case Locator (PCL) Rate Limits
   slug: pacer-case-locator-pcl--rate-limits
 score:
-  band: emerging
-  composite: 12.0
+  band: minimal
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 13.3
+      score: 5.9
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.67
   coverage:
     artifact_dirs: 8
     catalog_earned: 33.0
@@ -122,21 +137,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 12.0
+    operational_transparency: 7.1
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +161,7 @@ score:
 screenshot: https://apis.io/screenshots/pacer-case-locator-pcl-/pacer-case-locator-pcl--2026-06-20T191307.png
 security:
 - kind: domain-security
-  name: Pacer Case Locator Pcl  Domain Security
+  name: PACER Case Locator (PCL) Domain Security
   slug: pacer-case-locator-pcl--domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pacer-case-locator-pcl-

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/plixi-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/plixi/terms/plixi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plixi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plixi/privacy/plixi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plixi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plixi/eligibility/plixi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plixi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plixi/ai-preferences/plixi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plixi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plixi/data-license/plixi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plixi-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Plixi is a consumer Instagram-growth subscription with no developer surface at all — /api, /developers, /docs and /openapi.json return 404, no api./docs./developer. subdomain resolves, and the only /.well-known/ 200s are the marketing site's HTML single-page-app shell rather than documents.
@@ -123,21 +152,32 @@ network: true
 overview: 'Plixi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Social Media, Instagram, Marketing, and Growth.
 
 
-  Plixi''s developer surface includes pricing, signup flow, engineering blog, support, and 9 more developer resources.'
+  Plixi''s developer surface includes pricing, signup flow, engineering blog, support, and 14 more developer resources.'
 plans:
 - name: Plixi Plans Pricing
   plan_count: 3
   slug: plixi-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Plixi Rate Limits
   slug: plixi-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 22.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.19
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -145,21 +185,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 22.0
+  previous_composite: 21.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

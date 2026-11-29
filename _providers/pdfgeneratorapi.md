@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 14
   human_in_the_loop: 0
-  name: Pdfgeneratorapi Agentic Access
+  name: PDF Generator API Agentic Access
   operation_count: 26
   slug: pdfgeneratorapi-agentic-access
-  summary_line: 26 operations · 15 acting
+  summary_line: 26 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: https://us1.pdfgeneratorapi.com/api/v4
@@ -58,6 +62,7 @@ apis:
   slug: pdfgeneratorapi-documents-api
 - baseURL: https://us1.pdfgeneratorapi.com/api/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage reusable document templates and the template editor.
   name: PDF Generator API Templates API
   slug: pdfgeneratorapi-templates-api
@@ -136,7 +141,7 @@ description: PDF Generator API is a template-based document and PDF generation s
 finops:
 - has_sources: true
   method: generated
-  name: Pdfgeneratorapi Finops
+  name: PDF Generator API Finops
   primary_unit: ''
   service_category: Developer Tools and Document Automation
   slug: pdfgeneratorapi-finops
@@ -147,7 +152,7 @@ modified: '2026-06-25'
 name: PDF Generator API
 nav: Providers
 network: true
-overview: 'PDF Generator API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Documents API, Templates API, and Workspaces API. Tagged areas include PDF, Document Generation, Templates, Reporting, and Workspace.
+overview: 'PDF Generator API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Documents API, Templates API, and Workspaces API. Tagged areas include PDF, Document Generation, Templates, Reporting, and Workspace.
 
 
   The PDF Generator API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -155,13 +160,13 @@ overview: 'PDF Generator API publishes 3 API contracts indexed on the [APIs.io](
 
   PDF Generator API''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Pdfgeneratorapi Plans Pricing
+- name: PDF Generator API Plans Pricing
   plan_count: 7
   slug: pdfgeneratorapi-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Pdfgeneratorapi Rate Limits
+  name: PDF Generator API Rate Limits
   slug: pdfgeneratorapi-rate-limits
 rules:
 - authorship: generated
@@ -178,7 +183,24 @@ rules:
   slug: pdfgeneratorapi-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.41
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -188,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.9
+    contract_quality: 53.2
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 28.6
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -207,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -217,11 +239,11 @@ score:
 screenshot: https://apis.io/screenshots/pdfgeneratorapi/pdfgeneratorapi-2026-08-07T191716.png
 security:
 - kind: authentication
-  name: Pdfgeneratorapi Authentication
+  name: PDF Generator API Authentication
   slug: pdfgeneratorapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pdfgeneratorapi Domain Security
+  name: PDF Generator API Domain Security
   slug: pdfgeneratorapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pdfgeneratorapi

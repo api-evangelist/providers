@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -99,10 +103,21 @@ overview: 'Rolls-Royce is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Rolls-Royce''s developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 19
+random_paper: 3
 score:
   band: minimal
-  composite: 6.1
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 6.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.3
   coverage:
     artifact_dirs: 6
     catalog_earned: 26.5
@@ -117,21 +132,22 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 39.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 6.1
+  previous_composite: 5.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -140,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/rolls-royce/rolls-royce-2026-06-20T193209.png
 security:
 - kind: domain-security
-  name: Rolls Royce Domain Security
+  name: Rolls-Royce Domain Security
   slug: rolls-royce-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rolls-royce

@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -357,6 +361,26 @@ common:
   title: ''
   type: Support
   url: https://developer.coventrybuildingsociety.co.uk/
+- group: commercial
+  href: https://artifacts.apis.io/coventry-building-society/terms/coventry-building-society-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coventry-building-society-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coventry-building-society/privacy/coventry-building-society-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coventry-building-society-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coventry-building-society/eligibility/coventry-building-society-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coventry-building-society-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/coventry-building-society/data-license/coventry-building-society-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coventry-building-society-data-license.yml
 created: '2026-07-23'
 description: Coventry Building Society is the United Kingdom's second-largest building society, a member-owned mutual founded in 1884 and headquartered in Coventry, England, offering savings and residential mortgages to millions of members and in January 2025 completing its acquisition of The Co-operative Bank. As an FCA-authorised and PRA-regulated deposit-taker and Account Servicing Payment Service Provider (ASPSP), it participates in UK Open Banking under PSD2 and the Open Banking Implementation Entity (OBIE) standards. It is not one of the CMA9 mandated banks, but operates a public developer portal at developer.coventrybuildingsociety.co.uk that publishes CBS v2.0 Open Banking APIs - Account Information Services (AIS), Payment Initiation Services (PIS), and Confirmation of Funds (CBPII) - conformant to the OBIE Read/Write API Standard, alongside a public FCA Service Metrics open-data endpoint and a sandbox for TPP onboarding. Read/Write access is secured with FAPI-grade OAuth2/OIDC,
   PSD2 strong customer authentication, and mutual-TLS using Open Banking WAC or eIDAS QWAC certificates, with registered TPP onboarding handled via open.banking@thecoventry.co.uk.
@@ -366,14 +390,14 @@ modified: '2026-07-23'
 name: Coventry Building Society
 nav: Providers
 network: true
-overview: 'Coventry Building Society publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Building Society, Open Banking, and PSD2.
+overview: 'Coventry Building Society publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Building Society, Open Banking, and PSD2.
 
 
   The Coventry Building Society catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Coventry Building Society''s developer surface includes authentication, documentation, support, and 25 more developer resources.'
-random_paper: 2
+  Coventry Building Society''s developer surface includes authentication, documentation, support, and 29 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -394,9 +418,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 39.9
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.4
+      score: 43.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -404,9 +445,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 46.9
+    contract_quality: 53.3
     developer_ergonomics: 44.6
     discoverability: 78.6
     operational_transparency: 0.0
@@ -418,7 +459,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.9
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -440,9 +481,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

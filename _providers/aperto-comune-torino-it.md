@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN API for Turin Open Data, ~2,076 datasets.
@@ -82,7 +86,7 @@ description: Turin Open Data is a municipal government open-data portal for Ital
 finops:
 - has_sources: false
   method: generated
-  name: Aperto Comune Torino It Finops
+  name: Turin Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: aperto-comune-torino-it-finops
@@ -98,17 +102,28 @@ overview: 'Turin Open Data is listed with 1 API on the [APIs.io](https://apis.io
 
   Turin Open Data''s developer surface includes documentation and 6 more developer resources.'
 plans:
-- name: Aperto Comune Torino It Plans Pricing
+- name: Turin Open Data Plans Pricing
   plan_count: 0
   slug: aperto-comune-torino-it-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Aperto Comune Torino It Rate Limits
+  name: Turin Open Data Rate Limits
   slug: aperto-comune-torino-it-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 7.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.62
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -132,15 +147,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 6.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/aperto-comune-torino-it/aperto-comune-torino-it-2026-06-20T172202.png
 security:
 - kind: domain-security
-  name: Aperto Comune Torino It Domain Security
+  name: Turin Open Data Domain Security
   slug: aperto-comune-torino-it-domain-security
   summary_line: TLSv1.3
 slug: aperto-comune-torino-it

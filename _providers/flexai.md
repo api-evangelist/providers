@@ -22,38 +22,37 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: false
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Flexai Agentic Access
-  operation_count: 8
+  name: FlexAI Agentic Access
+  operation_count: 11
   slug: flexai-agentic-access
-  summary_line: 8 operations · 7 acting
-api_count: 2
+  summary_line: 11 operations · 7 acting
+api_count: 1
 apis:
-- baseURL: https://tokens.flex.ai/v1
-  baseurl_source: declared
-  description: Speech-to-text and text-to-speech
-  name: FlexAI Audio API
-  slug: flexai-audio-api
 - baseURL: https://tokens.flex.ai/v1
   baseurl_source: declared
   description: Legacy text completions
@@ -66,19 +65,9 @@ apis:
   slug: flexai-embeddings-api
 - baseURL: https://tokens.flex.ai/v1
   baseurl_source: declared
-  description: Image generation
-  name: FlexAI Images API
-  slug: flexai-images-api
-- baseURL: https://tokens.flex.ai/v1
-  baseurl_source: declared
   description: Model catalog
   name: FlexAI Models API
   slug: flexai-models-api
-- baseURL: https://tokens.flex.ai/v1
-  baseurl_source: declared
-  description: Video generation
-  name: FlexAI Video API
-  slug: flexai-video-api
 - baseURL: https://api.flex.ai
   baseurl_source: declared
   description: Programmatic spend and quota for the calling key.
@@ -89,7 +78,7 @@ apis:
   description: Chat completions (streaming, tool use, vision).
   name: FlexAI Chat Completions API
   slug: flexai-chat-completions-api
-artifact_total: 31
+artifact_total: 28
 collections:
 - collection_type: postman
   name: FlexAI Token Factory Audio API
@@ -265,12 +254,42 @@ common:
   title: ''
   type: Plans
   url: plans/flexai-plans.yml
+- group: commercial
+  href: https://artifacts.apis.io/flexai/terms/flexai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flexai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flexai/privacy/flexai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flexai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flexai/compliance/flexai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flexai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flexai/eligibility/flexai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flexai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flexai/ai-preferences/flexai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flexai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flexai/data-license/flexai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flexai-data-license.yml
 created: '2026-07-17'
 description: FlexAI is managed inference for builders — an OpenAI-compatible API (Token Factory) that provides a single API key across open models for text, code, reasoning, vision, embeddings, image, video, and audio, priced by usage per model. Beyond serverless inference the platform offers dedicated GPU endpoints, managed LoRA/QLoRA fine-tuning, distributed training, an Agent SDK (in trial), and a private AI cloud (AI Factory) deployable to VPC, on-prem, or air-gapped environments. Because the inference API is a drop-in OpenAI replacement, teams point the OpenAI SDK at the FlexAI base URL and change only the key. FlexAI is backed by Partech and profiled in the API Evangelist network for its developer surface and agent-native infrastructure.
 finops:
 - has_sources: true
   method: derived
-  name: Flexai Finops
+  name: FlexAI Finops
   primary_unit: gpu-hour
   service_category: ''
   slug: flexai-finops
@@ -281,21 +300,21 @@ modified: '2026-07-19'
 name: FlexAI
 nav: Providers
 network: true
-overview: 'FlexAI publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Completions API, Embeddings API, and 5 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
+overview: 'FlexAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Completions API, Embeddings API, Models API, and 2 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
 
 
   The FlexAI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FlexAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 22 more developer resources.'
+  FlexAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 28 more developer resources.'
 plans:
-- name: Flexai Plans
+- name: FlexAI Plans
   plan_count: 12
   slug: flexai-plans
 random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Flexai Rate Limits
+  name: FlexAI Rate Limits
   slug: flexai-rate-limits
 rules:
 - authorship: generated
@@ -312,31 +331,54 @@ rules:
   slug: flexai-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.89
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 14.6
+    contract_quality: 33.1
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 48.3
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 15
-      marker_coverage: 93.8
-      total: 16
+      derived: 8
+      marker_coverage: 61.5
+      total: 13
     mcp: derived
     skills: derived
   regulatory:
@@ -344,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -354,11 +396,11 @@ score:
 screenshot: https://apis.io/screenshots/flexai/flexai-2026-07-25T214748.png
 security:
 - kind: authentication
-  name: Flexai Authentication
+  name: FlexAI Authentication
   slug: flexai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Flexai Domain Security
+  name: FlexAI Domain Security
   slug: flexai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

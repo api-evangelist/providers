@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -97,6 +101,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/infinigods-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/infinigods/terms/infinigods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infinigods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infinigods/privacy/infinigods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infinigods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infinigods/eligibility/infinigods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infinigods-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/infinigods/ai-preferences/infinigods-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/infinigods-ai-preferences.yml
 created: '2026-07-17'
 description: InfiniGods is a gaming studio building fun, free-to-play, Web3-powered mobile games centered around ancient mythologies. Its titles — Immortal Siege, King of Destiny, and InfiniMerge — share interoperable gaming assets, items, power-ups, and currencies that span the InfiniGods Universe (IGU). Players collect blockchain assets such as the Elder Gods (a 4,488-piece Gen 0 NFT collection that unlocks abilities and boosts scoring across all titles) and the InfiniPass VIP membership (early access, bonus play, exclusive NFT drops, and in-game boosts). The company is backed by Pantera Capital. InfiniGods is a consumer game studio with no public developer/API program; this profile captures its public web, legal, community, and code-org surface.
 image: https://www.infinigods.com/logo192.png
@@ -108,13 +132,24 @@ network: true
 overview: 'InfiniGods is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Web3, Blockchain Games, and Gaming.
 
 
-  InfiniGods'' developer surface includes engineering blog, support, YouTube channel, and 11 more developer resources.'
-random_paper: 10
+  InfiniGods'' developer surface includes engineering blog, support, YouTube channel, and 15 more developer resources.'
+random_paper: 0
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.73
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -122,21 +157,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 10.6
+    operational_transparency: 4.8
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +181,7 @@ score:
 screenshot: https://apis.io/screenshots/infinigods/infinigods-2026-07-25T222404.png
 security:
 - kind: domain-security
-  name: Infinigods Domain Security
+  name: InfiniGods Domain Security
   slug: infinigods-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: infinigods

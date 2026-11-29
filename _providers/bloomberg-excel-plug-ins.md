@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Bloomberg Add-in for Microsoft Excel provides formula functions including BDP (Bloomberg Data Point), BDH (Bloomberg Data History), BDS (Bloomberg Data Set), and BQL for accessing Bloomberg data d
@@ -46,8 +50,42 @@ apis:
 - description: Access Bloomberg Query Language (BQL) directly within Excel to run flexible, custom queries for financial data, analytics, and derived metrics using the Bloomberg BQL Add-in.
   name: Bloomberg BQL in Excel
   slug: bloomberg-bql-excel
-artifact_total: 17
+artifact_total: 18
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/well-known/bloomberg-excel-plug-ins-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-excel-plug-ins-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/well-known/bloomberg-excel-plug-ins-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-excel-plug-ins-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/well-known/bloomberg-excel-plug-ins-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-excel-plug-ins-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/hosts/bloomberg-excel-plug-ins-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-excel-plug-ins-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/vendors/bloomberg-excel-plug-ins-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-excel-plug-ins-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/security/bloomberg-excel-plug-ins-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-excel-plug-ins-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-excel-plug-ins/plans/bloomberg-excel-plug-ins-plans-pricing.yml
   title: ''
@@ -96,6 +134,36 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/terms/bloomberg-excel-plug-ins-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-excel-plug-ins-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/eligibility/bloomberg-excel-plug-ins-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-excel-plug-ins-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/ai-preferences/bloomberg-excel-plug-ins-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-excel-plug-ins-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-excel-plug-ins/data-license/bloomberg-excel-plug-ins-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-excel-plug-ins-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: The Bloomberg Excel Add-in (BDP/BDH/BDS/BQL) is a Terminal-bundled desktop plug-in with no public HTTP contract; developer.bloomberg.com renders only a login link (/wisp/login) and the professional support pages refuse anonymous fetches.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 403
+    url: https://www.bloomberg.com/professional/solution/bloomberg-excel/
+  reason: customer-only-docs
+  state: gated
 created: '2024-01-01'
 description: Bloomberg Excel Plug-ins integrate Bloomberg market data, analytics, and functions directly into Microsoft Excel. The Bloomberg Add-in for Excel provides the BDH, BDP, BDS, and other Bloomberg formula functions to pull real-time and historical data, enabling quantitative analysis, financial modeling, and reporting without leaving the spreadsheet environment.
 features:
@@ -114,7 +182,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bloomberg Excel Plug Ins Finops
+  name: Bloomberg Excel Plug-ins Finops
   primary_unit: request
   service_category: API
   slug: bloomberg-excel-plug-ins-finops
@@ -128,43 +196,55 @@ network: true
 overview: 'Bloomberg Excel Plug-ins is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Excel, Spreadsheets, Financial Modeling, Market Data, and Bloomberg.
 
 
-  Bloomberg Excel Plug-ins'' developer surface includes developer portal, documentation, support, and 8 more developer resources.'
+  Bloomberg Excel Plug-ins'' developer surface includes developer portal, documentation, support, and 19 more developer resources.'
 plans:
-- name: Bloomberg Excel Plug Ins Plans Pricing
+- name: Bloomberg Excel Plug-ins Plans Pricing
   plan_count: 3
   slug: bloomberg-excel-plug-ins-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Bloomberg Excel Plug Ins Rate Limits
+  name: Bloomberg Excel Plug-ins Rate Limits
   slug: bloomberg-excel-plug-ins-rate-limits
 score:
   band: emerging
-  composite: 17.9
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 21.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.76
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 14
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 17.9
+    discoverability: 76.8
+    operational_transparency: 16.7
+  previous_composite: 21.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,9 +253,13 @@ score:
 screenshot: https://apis.io/screenshots/bloomberg-excel-plug-ins/bloomberg-excel-plug-ins-2026-06-20T173424.png
 security:
 - kind: domain-security
-  name: Bloomberg Excel Plug Ins Domain Security
+  name: Bloomberg Excel Plug-ins Domain Security
   slug: bloomberg-excel-plug-ins-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Excel Plug-ins Vulnerability Disclosure
+  slug: bloomberg-excel-plug-ins-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-excel-plug-ins
 tags:
 - Excel

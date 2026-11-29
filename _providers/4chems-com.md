@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 4
-  name: 4Chems Com Agentic Access
+  name: 4chems Agentic Access
   operation_count: 57
   slug: 4chems-com-agentic-access
   summary_line: 57 operations · 37 acting · 4 human-in-the-loop
@@ -117,7 +121,7 @@ apis:
   description: The trials API from 4chems — 5 operation(s) for trials.
   name: 4chems Trials API
   slug: 4chems-com-trials-api
-artifact_total: 30
+artifact_total: 58
 common:
 - group: agent
   href: https://artifacts.apis.io/4chems-com/agentic-access/4chems-com-agentic-access.yml
@@ -238,25 +242,114 @@ common:
   title: ''
   type: Support
   url: https://www.4chems.com/contact/
+- group: other
+  href: https://artifacts.apis.io/4chems-com/privacy/4chems-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4chems-com-privacy-policy.yml
 created: '2026-10-31'
 description: 4chems provides EU‑hosted AI‑enhanced services for chemical regulatory software such as IUCLID, CHESAR and QSAR Toolbox. They offer managed hosting, migration, and AI connectors that enable model‑based assessments and compliance workflows. The company serves consultants and firms handling REACH registration, biocides, plant protection and other chemical safety regulations, delivering cloud‑based instances of these specialist tools with expert support and integration options.
 image: https://www.4chems.com/images/og-templates/og-bg-2_hu_8fc38ffdee160d31.png
 json_schemas:
+- name: AccessRequestApprovedOut
+  property_count: 7
+  slug: 4chems-com-access-request-approved-out
+- name: AssignmentIn
+  property_count: 3
+  slug: 4chems-com-assignment-in
+- name: AssignmentOut
+  property_count: 9
+  slug: 4chems-com-assignment-out
 - name: BillingIn
   property_count: 10
   slug: 4chems-com-billing-in
 - name: BillingOut
   property_count: 14
   slug: 4chems-com-billing-out
+- name: ConsentIn
+  property_count: 3
+  slug: 4chems-com-consent-in
+- name: ConsentOut
+  property_count: 7
+  slug: 4chems-com-consent-out
+- name: DeviceChallengeOut
+  property_count: 6
+  slug: 4chems-com-device-challenge-out
+- name: EmailNotification
+  property_count: 3
+  slug: 4chems-com-email-notification
+- name: EnrichmentOut
+  property_count: 5
+  slug: 4chems-com-enrichment-out
+- name: InquiryChallengeOut
+  property_count: 3
+  slug: 4chems-com-inquiry-challenge-out
+- name: InquiryIn
+  property_count: 6
+  slug: 4chems-com-inquiry-in
+- name: InquiryReceivedOut
+  property_count: 3
+  slug: 4chems-com-inquiry-received-out
+- name: InquiryVerifyIn
+  property_count: 2
+  slug: 4chems-com-inquiry-verify-in
+- name: InvitationCreatedOut
+  property_count: 11
+  slug: 4chems-com-invitation-created-out
+- name: InvitationIn
+  property_count: 3
+  slug: 4chems-com-invitation-in
+- name: InvitationOut
+  property_count: 10
+  slug: 4chems-com-invitation-out
+- name: KillSwitchOut
+  property_count: 6
+  slug: 4chems-com-kill-switch-out
+- name: KillSwitchPatchIn
+  property_count: 1
+  slug: 4chems-com-kill-switch-patch-in
+- name: LegalEntityTypeOut
+  property_count: 3
+  slug: 4chems-com-legal-entity-type-out
+- name: MembersListOut
+  property_count: 2
+  slug: 4chems-com-members-list-out
 - name: OperationInfraOut
   property_count: 19
   slug: 4chems-com-operation-infra-out
+- name: OperationOut
+  property_count: 9
+  slug: 4chems-com-operation-out
+- name: RoutingOut
+  property_count: 6
+  slug: 4chems-com-routing-out
+- name: SelfServiceTenantCreateIn
+  property_count: 3
+  slug: 4chems-com-self-service-tenant-create-in
+- name: ServiceSubscription
+  property_count: 1
+  slug: 4chems-com-service-subscription
 - name: TemplateOut
   property_count: 15
   slug: 4chems-com-template-out
 - name: TemplateV1Out
   property_count: 12
   slug: 4chems-com-template-v1-out
+- name: TemplatedEmailNotification
+  property_count: 3
+  slug: 4chems-com-templated-email-notification
+- name: TenantAccessOut
+  property_count: 4
+  slug: 4chems-com-tenant-access-out
+- name: TenantCreateIn
+  property_count: 6
+  slug: 4chems-com-tenant-create-in
+- name: TenantListOut
+  property_count: 4
+  slug: 4chems-com-tenant-list-out
+- name: TenantOut
+  property_count: 11
+  slug: 4chems-com-tenant-out
 - name: TrialOut
   property_count: 14
   slug: 4chems-com-trial-out
@@ -270,13 +363,13 @@ modified: '2026-10-31'
 name: 4chems
 nav: Providers
 network: true
-overview: '4chems publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authz API, Billing API, Catalog API, and 11 more. Tagged areas include Chemicals, Regulatory, Artificial Intelligence, Hosting, and Consulting.
+overview: '4chems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authz API, Billing API, Catalog API, and 11 more. Tagged areas include Chemicals, Regulatory, Artificial Intelligence, Hosting, and Consulting.
 
 
   The 4chems catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  4chems'' developer surface includes pricing, authentication, support, and 22 more developer resources.'
+  4chems'' developer surface includes pricing, authentication, support, and 23 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -292,29 +385,52 @@ rules:
     warn: 3
   slug: 4chems-com-rules
 score:
-  band: thin
-  composite: 32.4
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.63
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 16.1
-    discoverability: 66.1
-    operational_transparency: 5.3
+    contract_quality: 65.8
+    developer_ergonomics: 18.5
+    discoverability: 83.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 37.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,25 +446,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 4Chems Com Authentication
+  name: 4chems Authentication
   slug: 4chems-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: 4Chems Com Domain Security
+  name: 4chems Domain Security
   slug: 4chems-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: 4Chems Com Vulnerability Disclosure
+  name: 4chems Vulnerability Disclosure
   slug: 4chems-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

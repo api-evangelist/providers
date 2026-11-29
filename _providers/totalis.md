@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.totalis.trade
@@ -49,6 +53,7 @@ apis:
   slug: totalis-api-keys-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
+  conformant_ops: 1
   description: Cached Kalshi and Polymarket market data.
   name: Totalis Markets API
   slug: totalis-markets-api
@@ -240,6 +245,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/totalis/terms/totalis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/totalis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/totalis/privacy/totalis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/totalis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/totalis/eligibility/totalis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/totalis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/totalis/ai-preferences/totalis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/totalis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/totalis/data-license/totalis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/totalis-data-license.yml
 created: '2026-07-17'
 description: Totalis (totalis.trade), operated by UCALLEDIT, Inc., is a Y Combinator-backed (Spring 2026) derivatives layer for prediction markets. Users pick two to five outcomes across underlying venues like Kalshi and Polymarket and combine them into a single parlay; market makers compete to price the trade through a request-for-quote (RFQ) system, and positions settle in non-custodial Solana vaults with USDC collateral. The Totalis RFQ API is a documented REST + SSE surface with scoped API keys, a WebSocket for post-trade events, and HMAC-signed webhooks — covering markets, quote requests, parlays, portfolio, funds, and market-maker flows.
 finops:
@@ -256,13 +286,13 @@ modified: '2026-10-06'
 name: Totalis
 nav: Providers
 network: true
-overview: 'Totalis publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Markets API, Portfolio API, and 4 more. Tagged areas include Company, Prediction Markets, Derivatives, Parlays, and Trading.
+overview: 'Totalis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including API Keys API, Markets API, Portfolio API, and 4 more. Tagged areas include Company, Prediction Markets, Derivatives, Parlays, and Trading.
 
 
   The Totalis catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Totalis'' developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, FAQ, and 22 more developer resources.'
+  Totalis'' developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, FAQ, and 27 more developer resources.'
 plans:
 - name: Totalis Plans Pricing
   plan_count: 2
@@ -270,7 +300,7 @@ plans:
 - name: Totalis Price Estimates
   plan_count: 0
   slug: totalis-price-estimates
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Totalis Rate Limits
@@ -289,10 +319,27 @@ rules:
     warn: 5
   slug: totalis-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.73
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -300,13 +347,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 55.9
+    contract_quality: 56.7
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 54.7
+    operational_transparency: 35.7
+  previous_composite: 53.7
   provenance:
     conformance: derived
     contracts:
@@ -321,9 +368,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The Cardless partner API surface used by brands to embed a co-branded credit card program: partner authentication (Basic-auth exchange of a partner-signed JWT for a bearer access token), application s'
@@ -139,6 +143,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cardless-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cardless/terms/cardless-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cardless-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cardless/privacy/cardless-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardless-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cardless/eligibility/cardless-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cardless-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cardless/ai-preferences/cardless-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cardless-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cardless/data-license/cardless-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cardless-data-license.yml
 created: '2026-08-01'
 description: Cardless, Inc. is a San Francisco fintech that operates an embedded co-branded credit card platform, letting consumer brands launch and run their own credit card programs natively inside their own apps and websites. The platform pairs a partner API surface with pre-built components covering the full credit journey — application and identity verification, real-time decisioning, checkout with instant virtual cards, card management and transaction disputes — while Cardless handles issuing-bank relationships, card production, underwriting, fraud, KYC/AML compliance, servicing and support behind the scenes. It is network-agnostic across Visa, Mastercard and American Express. Named partners include Coinbase (Coinbase One Card), Bilt, Qatar Airways Privilege Club, Alibaba.com, LATAM Airlines, Avianca LifeMiles, TAP Air Portugal and Avelo Airlines. Developer documentation at docs.cardless.com is gated behind a partner login, so no public OpenAPI, SDKs or sandbox credentials are published.
 image: https://framerusercontent.com/images/hm4RTByVdin3oyQTHY2rMm9doQ.jpg
@@ -154,8 +183,8 @@ network: true
 overview: 'Cardless is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Credit Cards, and Card Issuing.
 
 
-  Cardless'' developer surface includes documentation, engineering blog, support, signup flow, authentication, and 15 more developer resources.'
-random_paper: 9
+  Cardless'' developer surface includes documentation, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
+random_paper: 17
 scopes:
 - name: Cardless Scopes
   scope_count: 1
@@ -163,9 +192,20 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials/refreshToken
 score:
   band: emerging
-  composite: 20.1
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 20.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.99
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -173,13 +213,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 20.1
+  previous_composite: 21.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -188,9 +228,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

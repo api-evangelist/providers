@@ -12,33 +12,36 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Access your saved JSON APIs
@@ -173,6 +176,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.pulpminer.com/
+- group: commercial
+  href: https://artifacts.apis.io/pulpminer-com/terms/pulpminer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pulpminer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pulpminer-com/privacy/pulpminer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pulpminer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pulpminer-com/eligibility/pulpminer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pulpminer-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pulpminer-com/ai-preferences/pulpminer-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pulpminer-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pulpminer-com/data-license/pulpminer-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pulpminer-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages describe API endpoints but no OpenAPI/AsyncAPI/GraphQL spec is provided.
@@ -199,8 +227,8 @@ overview: 'pulpminer-com is listed with 2 APIs on the [APIs.io](https://apis.io/
   The pulpminer-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  pulpminer-com''s developer surface includes authentication, sandbox, engineering blog, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 8
+  pulpminer-com''s developer surface includes authentication, sandbox, engineering blog, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -215,29 +243,46 @@ rules:
     warn: 1
   slug: pulpminer-com-rules
 scopes:
-- name: Pulpminer Com Scopes
+- name: pulpminer-com Scopes
   scope_count: 0
   slug: pulpminer-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 28.6
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 38.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 11.9
-    developer_ergonomics: 47.6
-    discoverability: 56.7
-    operational_transparency: 7.9
-  previous_composite: 40.3
+    contract_quality: 13.5
+    developer_ergonomics: 71.4
+    discoverability: 66.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.8
   provenance:
     conformance: derived
     contracts:
@@ -251,10 +296,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -262,11 +307,11 @@ score:
 screenshot: https://apis.io/screenshots/pulpminer-com/pulpminer-com-2026-11-03T141713.png
 security:
 - kind: authentication
-  name: Pulpminer Com Authentication
+  name: pulpminer-com Authentication
   slug: pulpminer-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pulpminer Com Domain Security
+  name: pulpminer-com Domain Security
   slug: pulpminer-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: pulpminer-com

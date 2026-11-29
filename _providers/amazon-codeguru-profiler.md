@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Amazon Codeguru Profiler Agentic Access
+  name: Amazon CodeGuru Profiler Agentic Access
   operation_count: 23
   slug: amazon-codeguru-profiler-agentic-access
   summary_line: 23 operations · 13 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://codeguru-profiler.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -60,16 +64,10 @@ apis:
   - id: GetFindingsReportAccountSummary
     intent: Summarize findings reports across the account
     question: Which of my profiling groups have findings reports across my whole AWS account?
-  - id: GetRecommendations
-    intent: Get performance recommendations for a profiling group
-    question: What code performance recommendations does the profiler have for my application?
-  - id: ListFindingsReports
-    intent: List findings reports for a profiling group
-    question: What findings reports are available for one profiling group in a given time range?
   - id: SubmitFeedback
     intent: Give feedback on a detected anomaly
     question: How do I tell the profiler whether a detected anomaly was useful?
-  phrasing_ops: 4
+  phrasing_ops: 2
   slug: amazon-codeguru-profiler-internal-api
 - baseURL: https://codeguru-profiler.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -82,43 +80,40 @@ apis:
   - id: TagResource
     intent: Add tags to a profiling resource
     question: How do I add cost-allocation tags to an existing profiling group?
-  - id: UntagResource
-    intent: Remove tags from a profiling resource
-    question: How do I strip specific tag keys off a profiling group?
-  phrasing_ops: 3
+  phrasing_ops: 2
   slug: amazon-codeguru-profiler-tags-api
 - baseURL: https://codeguru-profiler.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Profiling Groups API from Amazon CodeGuru Profiler — 13 operation(s) for profiling groups.
   name: Amazon CodeGuru Profiler Profiling Groups API
   phrasing_intents:
-  - id: AddNotificationChannels
-    intent: Add anomaly notification channels to a group
-    question: How do I get alerted when the profiler detects an anomaly in my app?
-  - id: GetNotificationConfiguration
-    intent: View anomaly notification settings for a group
-    question: Where are anomaly alerts for my profiling group currently being sent?
-  - id: BatchGetFrameMetricData
-    intent: Get time series data for frame metrics
-    question: Can I chart how much time a specific stack frame took over a period?
-  - id: ConfigureAgent
-    intent: Report agent state and fetch its profiling config
-    question: How does a profiler agent find out whether it should be profiling and for how long?
-  - id: CreateProfilingGroup
-    intent: Create a profiling group
-    question: How do I start profiling a new application in CodeGuru Profiler?
-  - id: DeleteProfilingGroup
-    intent: Delete a profiling group
-    question: How do I permanently remove a profiling group I no longer use?
+  - id: ListProfilingGroups
+    intent: List profiling groups
+    question: Which profiling groups exist in my account?
   - id: DescribeProfilingGroup
     intent: Get details of one profiling group
     question: What compute platform and profiling status does a particular profiling group have?
   - id: UpdateProfilingGroup
     intent: Turn profiling on or off for a group
     question: How do I pause profiling on an existing profiling group without deleting it?
-  phrasing_ops: 16
+  - id: DeleteProfilingGroup
+    intent: Delete a profiling group
+    question: How do I permanently remove a profiling group I no longer use?
+  - id: AddNotificationChannels
+    intent: Add anomaly notification channels to a group
+    question: How do I get alerted when the profiler detects an anomaly in my app?
+  - id: GetNotificationConfiguration
+    intent: View anomaly notification settings for a group
+    question: Where are anomaly alerts for my profiling group currently being sent?
+  - id: RemoveNotificationChannel
+    intent: Remove an anomaly notification channel
+    question: How do I stop anomaly alerts going to one channel for a profiling group?
+  - id: BatchGetFrameMetricData
+    intent: Get time series data for frame metrics
+    question: Can I chart how much time a specific stack frame took over a period?
+  phrasing_ops: 12
   slug: amazon-codeguru-profiler-profiling-groups-api
-artifact_total: 346
+artifact_total: 348
 asyncapis:
 - description: ''
   name: Amazon Codeguru Profiler Notifications
@@ -137,6 +132,50 @@ collections:
   name: Amazon CodeGuru Profiler Internal Tags API
   slug: open-amazon-codeguru-profiler-tags-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/finops/amazon-codeguru-profiler-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-codeguru-profiler-finops.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/rules/amazon-codeguru-profiler-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codeguru-profiler-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/rules/amazon-codeguru-profiler-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codeguru-profiler-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/rules/amazon-codeguru-profiler-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codeguru-profiler-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/vocabulary/amazon-codeguru-profiler-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-codeguru-profiler-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/hosts/amazon-codeguru-profiler-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-codeguru-profiler-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/vendors/amazon-codeguru-profiler-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-codeguru-profiler-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: auth
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/security/amazon-codeguru-profiler-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-codeguru-profiler-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-codeguru-profiler/capabilities/amazon-codeguru-profiler-capability-edges.yml
   title: ''
@@ -279,11 +318,6 @@ common:
   title: ''
   type: Security
   url: security/amazon-codeguru-profiler-vulnerability-disclosure.yml
-- group: build
-  href: https://artifacts.apis.io/amazon-codeguru-profiler/mcp/amazon-codeguru-profiler-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/amazon-codeguru-profiler-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/amazon-codeguru-profiler/llms/amazon-codeguru-profiler-llms.txt
   title: ''
@@ -374,215 +408,230 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/terms/amazon-codeguru-profiler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-codeguru-profiler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/compliance/amazon-codeguru-profiler-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-codeguru-profiler-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-codeguru-profiler/ai-preferences/amazon-codeguru-profiler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-codeguru-profiler-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon CodeGuru Profiler collects runtime performance data from your live applications, providing recommendations to help you reduce CPU utilization, cut costs, and improve application performance. The profiler analyzes your application's CPU and heap usage to identify the most expensive lines of code and offers actionable recommendations.
 examples:
 - key_count: 1
-  name: Amazon Codeguru Profiler Add Notification Channels Request Example
+  name: Amazon CodeGuru Profiler Add Notification Channels Request Example
   slug: amazon-codeguru-profiler-add-notification-channels-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Add Notification Channels Response Example
+  name: Amazon CodeGuru Profiler Add Notification Channels Response Example
   slug: amazon-codeguru-profiler-add-notification-channels-response-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Agent Configuration Example
+  name: Amazon CodeGuru Profiler Agent Configuration Example
   slug: amazon-codeguru-profiler-agent-configuration-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Agent Orchestration Config Example
+  name: Amazon CodeGuru Profiler Agent Orchestration Config Example
   slug: amazon-codeguru-profiler-agent-orchestration-config-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Agent Parameters Example
+  name: Amazon CodeGuru Profiler Agent Parameters Example
   slug: amazon-codeguru-profiler-agent-parameters-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Aggregated Profile Time Example
+  name: Amazon CodeGuru Profiler Aggregated Profile Time Example
   slug: amazon-codeguru-profiler-aggregated-profile-time-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Anomaly Example
+  name: Amazon CodeGuru Profiler Anomaly Example
   slug: amazon-codeguru-profiler-anomaly-example
 - key_count: 4
-  name: Amazon Codeguru Profiler Anomaly Instance Example
+  name: Amazon CodeGuru Profiler Anomaly Instance Example
   slug: amazon-codeguru-profiler-anomaly-instance-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Batch Get Frame Metric Data Request Example
+  name: Amazon CodeGuru Profiler Batch Get Frame Metric Data Request Example
   slug: amazon-codeguru-profiler-batch-get-frame-metric-data-request-example
 - key_count: 6
-  name: Amazon Codeguru Profiler Batch Get Frame Metric Data Response Example
+  name: Amazon CodeGuru Profiler Batch Get Frame Metric Data Response Example
   slug: amazon-codeguru-profiler-batch-get-frame-metric-data-response-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Channel Example
+  name: Amazon CodeGuru Profiler Channel Example
   slug: amazon-codeguru-profiler-channel-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Configure Agent Request Example
+  name: Amazon CodeGuru Profiler Configure Agent Request Example
   slug: amazon-codeguru-profiler-configure-agent-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Configure Agent Response Example
+  name: Amazon CodeGuru Profiler Configure Agent Response Example
   slug: amazon-codeguru-profiler-configure-agent-response-example
 - key_count: 4
-  name: Amazon Codeguru Profiler Create Profiling Group Request Example
+  name: Amazon CodeGuru Profiler Create Profiling Group Request Example
   slug: amazon-codeguru-profiler-create-profiling-group-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Create Profiling Group Response Example
+  name: Amazon CodeGuru Profiler Create Profiling Group Response Example
   slug: amazon-codeguru-profiler-create-profiling-group-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Delete Profiling Group Request Example
+  name: Amazon CodeGuru Profiler Delete Profiling Group Request Example
   slug: amazon-codeguru-profiler-delete-profiling-group-request-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Delete Profiling Group Response Example
+  name: Amazon CodeGuru Profiler Delete Profiling Group Response Example
   slug: amazon-codeguru-profiler-delete-profiling-group-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Describe Profiling Group Request Example
+  name: Amazon CodeGuru Profiler Describe Profiling Group Request Example
   slug: amazon-codeguru-profiler-describe-profiling-group-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Describe Profiling Group Response Example
+  name: Amazon CodeGuru Profiler Describe Profiling Group Response Example
   slug: amazon-codeguru-profiler-describe-profiling-group-response-example
 - key_count: 5
-  name: Amazon Codeguru Profiler Findings Report Summary Example
+  name: Amazon CodeGuru Profiler Findings Report Summary Example
   slug: amazon-codeguru-profiler-findings-report-summary-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Frame Metric Datum Example
+  name: Amazon CodeGuru Profiler Frame Metric Datum Example
   slug: amazon-codeguru-profiler-frame-metric-datum-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Frame Metric Example
+  name: Amazon CodeGuru Profiler Frame Metric Example
   slug: amazon-codeguru-profiler-frame-metric-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Get Findings Report Account Summary Request Example
+  name: Amazon CodeGuru Profiler Get Findings Report Account Summary Request Example
   slug: amazon-codeguru-profiler-get-findings-report-account-summary-request-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Get Findings Report Account Summary Response Example
+  name: Amazon CodeGuru Profiler Get Findings Report Account Summary Response Example
   slug: amazon-codeguru-profiler-get-findings-report-account-summary-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Get Notification Configuration Request Example
+  name: Amazon CodeGuru Profiler Get Notification Configuration Request Example
   slug: amazon-codeguru-profiler-get-notification-configuration-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Get Notification Configuration Response Example
+  name: Amazon CodeGuru Profiler Get Notification Configuration Response Example
   slug: amazon-codeguru-profiler-get-notification-configuration-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Get Policy Request Example
+  name: Amazon CodeGuru Profiler Get Policy Request Example
   slug: amazon-codeguru-profiler-get-policy-request-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Get Policy Response Example
+  name: Amazon CodeGuru Profiler Get Policy Response Example
   slug: amazon-codeguru-profiler-get-policy-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Get Profile Request Example
+  name: Amazon CodeGuru Profiler Get Profile Request Example
   slug: amazon-codeguru-profiler-get-profile-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Get Profile Response Example
+  name: Amazon CodeGuru Profiler Get Profile Response Example
   slug: amazon-codeguru-profiler-get-profile-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Get Recommendations Request Example
+  name: Amazon CodeGuru Profiler Get Recommendations Request Example
   slug: amazon-codeguru-profiler-get-recommendations-request-example
 - key_count: 5
-  name: Amazon Codeguru Profiler Get Recommendations Response Example
+  name: Amazon CodeGuru Profiler Get Recommendations Response Example
   slug: amazon-codeguru-profiler-get-recommendations-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler List Findings Reports Request Example
+  name: Amazon CodeGuru Profiler List Findings Reports Request Example
   slug: amazon-codeguru-profiler-list-findings-reports-request-example
 - key_count: 2
-  name: Amazon Codeguru Profiler List Findings Reports Response Example
+  name: Amazon CodeGuru Profiler List Findings Reports Response Example
   slug: amazon-codeguru-profiler-list-findings-reports-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler List Profile Times Request Example
+  name: Amazon CodeGuru Profiler List Profile Times Request Example
   slug: amazon-codeguru-profiler-list-profile-times-request-example
 - key_count: 2
-  name: Amazon Codeguru Profiler List Profile Times Response Example
+  name: Amazon CodeGuru Profiler List Profile Times Response Example
   slug: amazon-codeguru-profiler-list-profile-times-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler List Profiling Groups Request Example
+  name: Amazon CodeGuru Profiler List Profiling Groups Request Example
   slug: amazon-codeguru-profiler-list-profiling-groups-request-example
 - key_count: 3
-  name: Amazon Codeguru Profiler List Profiling Groups Response Example
+  name: Amazon CodeGuru Profiler List Profiling Groups Response Example
   slug: amazon-codeguru-profiler-list-profiling-groups-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler List Tags For Resource Request Example
+  name: Amazon CodeGuru Profiler List Tags For Resource Request Example
   slug: amazon-codeguru-profiler-list-tags-for-resource-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler List Tags For Resource Response Example
+  name: Amazon CodeGuru Profiler List Tags For Resource Response Example
   slug: amazon-codeguru-profiler-list-tags-for-resource-response-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Match Example
+  name: Amazon CodeGuru Profiler Match Example
   slug: amazon-codeguru-profiler-match-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Metadata Example
+  name: Amazon CodeGuru Profiler Metadata Example
   slug: amazon-codeguru-profiler-metadata-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Metric Example
+  name: Amazon CodeGuru Profiler Metric Example
   slug: amazon-codeguru-profiler-metric-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Notification Configuration Example
+  name: Amazon CodeGuru Profiler Notification Configuration Example
   slug: amazon-codeguru-profiler-notification-configuration-example
 - key_count: 7
-  name: Amazon Codeguru Profiler Pattern Example
+  name: Amazon CodeGuru Profiler Pattern Example
   slug: amazon-codeguru-profiler-pattern-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Post Agent Profile Request Example
+  name: Amazon CodeGuru Profiler Post Agent Profile Request Example
   slug: amazon-codeguru-profiler-post-agent-profile-request-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Post Agent Profile Response Example
+  name: Amazon CodeGuru Profiler Post Agent Profile Response Example
   slug: amazon-codeguru-profiler-post-agent-profile-response-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Profile Time Example
+  name: Amazon CodeGuru Profiler Profile Time Example
   slug: amazon-codeguru-profiler-profile-time-example
 - key_count: 8
-  name: Amazon Codeguru Profiler Profiling Group Description Example
+  name: Amazon CodeGuru Profiler Profiling Group Description Example
   slug: amazon-codeguru-profiler-profiling-group-description-example
 - key_count: 3
-  name: Amazon Codeguru Profiler Profiling Status Example
+  name: Amazon CodeGuru Profiler Profiling Status Example
   slug: amazon-codeguru-profiler-profiling-status-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Put Permission Request Example
+  name: Amazon CodeGuru Profiler Put Permission Request Example
   slug: amazon-codeguru-profiler-put-permission-request-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Put Permission Response Example
+  name: Amazon CodeGuru Profiler Put Permission Response Example
   slug: amazon-codeguru-profiler-put-permission-response-example
 - key_count: 6
-  name: Amazon Codeguru Profiler Recommendation Example
+  name: Amazon CodeGuru Profiler Recommendation Example
   slug: amazon-codeguru-profiler-recommendation-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Remove Notification Channel Request Example
+  name: Amazon CodeGuru Profiler Remove Notification Channel Request Example
   slug: amazon-codeguru-profiler-remove-notification-channel-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Remove Notification Channel Response Example
+  name: Amazon CodeGuru Profiler Remove Notification Channel Response Example
   slug: amazon-codeguru-profiler-remove-notification-channel-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Remove Permission Request Example
+  name: Amazon CodeGuru Profiler Remove Permission Request Example
   slug: amazon-codeguru-profiler-remove-permission-request-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Remove Permission Response Example
+  name: Amazon CodeGuru Profiler Remove Permission Response Example
   slug: amazon-codeguru-profiler-remove-permission-response-example
 - key_count: 2
-  name: Amazon Codeguru Profiler Submit Feedback Request Example
+  name: Amazon CodeGuru Profiler Submit Feedback Request Example
   slug: amazon-codeguru-profiler-submit-feedback-request-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Submit Feedback Response Example
+  name: Amazon CodeGuru Profiler Submit Feedback Response Example
   slug: amazon-codeguru-profiler-submit-feedback-response-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Tag Resource Request Example
+  name: Amazon CodeGuru Profiler Tag Resource Request Example
   slug: amazon-codeguru-profiler-tag-resource-request-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Tag Resource Response Example
+  name: Amazon CodeGuru Profiler Tag Resource Response Example
   slug: amazon-codeguru-profiler-tag-resource-response-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Tags Map Example
+  name: Amazon CodeGuru Profiler Tags Map Example
   slug: amazon-codeguru-profiler-tags-map-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Timestamp Structure Example
+  name: Amazon CodeGuru Profiler Timestamp Structure Example
   slug: amazon-codeguru-profiler-timestamp-structure-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Unprocessed End Time Map Example
+  name: Amazon CodeGuru Profiler Unprocessed End Time Map Example
   slug: amazon-codeguru-profiler-unprocessed-end-time-map-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Untag Resource Request Example
+  name: Amazon CodeGuru Profiler Untag Resource Request Example
   slug: amazon-codeguru-profiler-untag-resource-request-example
 - key_count: 0
-  name: Amazon Codeguru Profiler Untag Resource Response Example
+  name: Amazon CodeGuru Profiler Untag Resource Response Example
   slug: amazon-codeguru-profiler-untag-resource-response-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Update Profiling Group Request Example
+  name: Amazon CodeGuru Profiler Update Profiling Group Request Example
   slug: amazon-codeguru-profiler-update-profiling-group-request-example
 - key_count: 1
-  name: Amazon Codeguru Profiler Update Profiling Group Response Example
+  name: Amazon CodeGuru Profiler Update Profiling Group Response Example
   slug: amazon-codeguru-profiler-update-profiling-group-response-example
 - key_count: 1
-  name: Amazon Codeguru Profiler User Feedback Example
+  name: Amazon CodeGuru Profiler User Feedback Example
   slug: amazon-codeguru-profiler-user-feedback-example
 features:
 - description: Continuously profile application CPU utilization and heap usage in production without significant overhead.
@@ -598,7 +647,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Codeguru Profiler Finops
+  name: Amazon CodeGuru Profiler Finops
   primary_unit: sampling hour
   service_category: ''
   slug: amazon-codeguru-profiler-finops
@@ -981,370 +1030,370 @@ json_schemas:
   property_count: 1
   slug: amazon-codeguru-profiler-user-feedback
 json_structures:
-- name: Amazon Codeguru Profiler Action Group Structure
+- name: Amazon CodeGuru Profiler Action Group Structure
   property_count: 0
   slug: amazon-codeguru-profiler-action-group-structure
-- name: Amazon Codeguru Profiler Add Notification Channels Request Structure
+- name: Amazon CodeGuru Profiler Add Notification Channels Request Structure
   property_count: 1
   slug: amazon-codeguru-profiler-add-notification-channels-request-structure
-- name: Amazon Codeguru Profiler Add Notification Channels Response Structure
+- name: Amazon CodeGuru Profiler Add Notification Channels Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-add-notification-channels-response-structure
-- name: Amazon Codeguru Profiler Agent Configuration Structure
+- name: Amazon CodeGuru Profiler Agent Configuration Structure
   property_count: 3
   slug: amazon-codeguru-profiler-agent-configuration-structure
-- name: Amazon Codeguru Profiler Agent Orchestration Config Structure
+- name: Amazon CodeGuru Profiler Agent Orchestration Config Structure
   property_count: 1
   slug: amazon-codeguru-profiler-agent-orchestration-config-structure
-- name: Amazon Codeguru Profiler Agent Parameter Field Structure
+- name: Amazon CodeGuru Profiler Agent Parameter Field Structure
   property_count: 0
   slug: amazon-codeguru-profiler-agent-parameter-field-structure
-- name: Amazon Codeguru Profiler Agent Parameters Structure
+- name: Amazon CodeGuru Profiler Agent Parameters Structure
   property_count: 0
   slug: amazon-codeguru-profiler-agent-parameters-structure
-- name: Amazon Codeguru Profiler Agent Profile Structure
+- name: Amazon CodeGuru Profiler Agent Profile Structure
   property_count: 0
   slug: amazon-codeguru-profiler-agent-profile-structure
-- name: Amazon Codeguru Profiler Aggregated Profile Structure
+- name: Amazon CodeGuru Profiler Aggregated Profile Structure
   property_count: 0
   slug: amazon-codeguru-profiler-aggregated-profile-structure
-- name: Amazon Codeguru Profiler Aggregated Profile Time Structure
+- name: Amazon CodeGuru Profiler Aggregated Profile Time Structure
   property_count: 2
   slug: amazon-codeguru-profiler-aggregated-profile-time-structure
-- name: Amazon Codeguru Profiler Aggregation Period Structure
+- name: Amazon CodeGuru Profiler Aggregation Period Structure
   property_count: 0
   slug: amazon-codeguru-profiler-aggregation-period-structure
-- name: Amazon Codeguru Profiler Anomalies Structure
+- name: Amazon CodeGuru Profiler Anomalies Structure
   property_count: 0
   slug: amazon-codeguru-profiler-anomalies-structure
-- name: Amazon Codeguru Profiler Anomaly Instance Id Structure
+- name: Amazon CodeGuru Profiler Anomaly Instance Id Structure
   property_count: 0
   slug: amazon-codeguru-profiler-anomaly-instance-id-structure
-- name: Amazon Codeguru Profiler Anomaly Instance Structure
+- name: Amazon CodeGuru Profiler Anomaly Instance Structure
   property_count: 4
   slug: amazon-codeguru-profiler-anomaly-instance-structure
-- name: Amazon Codeguru Profiler Anomaly Instances Structure
+- name: Amazon CodeGuru Profiler Anomaly Instances Structure
   property_count: 0
   slug: amazon-codeguru-profiler-anomaly-instances-structure
-- name: Amazon Codeguru Profiler Anomaly Structure
+- name: Amazon CodeGuru Profiler Anomaly Structure
   property_count: 3
   slug: amazon-codeguru-profiler-anomaly-structure
-- name: Amazon Codeguru Profiler Batch Get Frame Metric Data Request Structure
+- name: Amazon CodeGuru Profiler Batch Get Frame Metric Data Request Structure
   property_count: 1
   slug: amazon-codeguru-profiler-batch-get-frame-metric-data-request-structure
-- name: Amazon Codeguru Profiler Batch Get Frame Metric Data Response Structure
+- name: Amazon CodeGuru Profiler Batch Get Frame Metric Data Response Structure
   property_count: 6
   slug: amazon-codeguru-profiler-batch-get-frame-metric-data-response-structure
-- name: Amazon Codeguru Profiler Boolean Structure
+- name: Amazon CodeGuru Profiler Boolean Structure
   property_count: 0
   slug: amazon-codeguru-profiler-boolean-structure
-- name: Amazon Codeguru Profiler Channel Id Structure
+- name: Amazon CodeGuru Profiler Channel Id Structure
   property_count: 0
   slug: amazon-codeguru-profiler-channel-id-structure
-- name: Amazon Codeguru Profiler Channel Structure
+- name: Amazon CodeGuru Profiler Channel Structure
   property_count: 3
   slug: amazon-codeguru-profiler-channel-structure
-- name: Amazon Codeguru Profiler Channel Uri Structure
+- name: Amazon CodeGuru Profiler Channel Uri Structure
   property_count: 0
   slug: amazon-codeguru-profiler-channel-uri-structure
-- name: Amazon Codeguru Profiler Channels Structure
+- name: Amazon CodeGuru Profiler Channels Structure
   property_count: 0
   slug: amazon-codeguru-profiler-channels-structure
-- name: Amazon Codeguru Profiler Client Token Structure
+- name: Amazon CodeGuru Profiler Client Token Structure
   property_count: 0
   slug: amazon-codeguru-profiler-client-token-structure
-- name: Amazon Codeguru Profiler Compute Platform Structure
+- name: Amazon CodeGuru Profiler Compute Platform Structure
   property_count: 0
   slug: amazon-codeguru-profiler-compute-platform-structure
-- name: Amazon Codeguru Profiler Configure Agent Request Structure
+- name: Amazon CodeGuru Profiler Configure Agent Request Structure
   property_count: 2
   slug: amazon-codeguru-profiler-configure-agent-request-structure
-- name: Amazon Codeguru Profiler Configure Agent Response Structure
+- name: Amazon CodeGuru Profiler Configure Agent Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-configure-agent-response-structure
-- name: Amazon Codeguru Profiler Create Profiling Group Request Structure
+- name: Amazon CodeGuru Profiler Create Profiling Group Request Structure
   property_count: 4
   slug: amazon-codeguru-profiler-create-profiling-group-request-structure
-- name: Amazon Codeguru Profiler Create Profiling Group Response Structure
+- name: Amazon CodeGuru Profiler Create Profiling Group Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-create-profiling-group-response-structure
-- name: Amazon Codeguru Profiler Delete Profiling Group Request Structure
+- name: Amazon CodeGuru Profiler Delete Profiling Group Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-delete-profiling-group-request-structure
-- name: Amazon Codeguru Profiler Delete Profiling Group Response Structure
+- name: Amazon CodeGuru Profiler Delete Profiling Group Response Structure
   property_count: 0
   slug: amazon-codeguru-profiler-delete-profiling-group-response-structure
-- name: Amazon Codeguru Profiler Describe Profiling Group Request Structure
+- name: Amazon CodeGuru Profiler Describe Profiling Group Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-describe-profiling-group-request-structure
-- name: Amazon Codeguru Profiler Describe Profiling Group Response Structure
+- name: Amazon CodeGuru Profiler Describe Profiling Group Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-describe-profiling-group-response-structure
-- name: Amazon Codeguru Profiler Double Structure
+- name: Amazon CodeGuru Profiler Double Structure
   property_count: 0
   slug: amazon-codeguru-profiler-double-structure
-- name: Amazon Codeguru Profiler Event Publisher Structure
+- name: Amazon CodeGuru Profiler Event Publisher Structure
   property_count: 0
   slug: amazon-codeguru-profiler-event-publisher-structure
-- name: Amazon Codeguru Profiler Event Publishers Structure
+- name: Amazon CodeGuru Profiler Event Publishers Structure
   property_count: 0
   slug: amazon-codeguru-profiler-event-publishers-structure
-- name: Amazon Codeguru Profiler Feedback Type Structure
+- name: Amazon CodeGuru Profiler Feedback Type Structure
   property_count: 0
   slug: amazon-codeguru-profiler-feedback-type-structure
-- name: Amazon Codeguru Profiler Findings Report Id Structure
+- name: Amazon CodeGuru Profiler Findings Report Id Structure
   property_count: 0
   slug: amazon-codeguru-profiler-findings-report-id-structure
-- name: Amazon Codeguru Profiler Findings Report Summaries Structure
+- name: Amazon CodeGuru Profiler Findings Report Summaries Structure
   property_count: 0
   slug: amazon-codeguru-profiler-findings-report-summaries-structure
-- name: Amazon Codeguru Profiler Findings Report Summary Structure
+- name: Amazon CodeGuru Profiler Findings Report Summary Structure
   property_count: 5
   slug: amazon-codeguru-profiler-findings-report-summary-structure
-- name: Amazon Codeguru Profiler Fleet Instance Id Structure
+- name: Amazon CodeGuru Profiler Fleet Instance Id Structure
   property_count: 0
   slug: amazon-codeguru-profiler-fleet-instance-id-structure
-- name: Amazon Codeguru Profiler Frame Metric Data Structure
+- name: Amazon CodeGuru Profiler Frame Metric Data Structure
   property_count: 0
   slug: amazon-codeguru-profiler-frame-metric-data-structure
-- name: Amazon Codeguru Profiler Frame Metric Datum Structure
+- name: Amazon CodeGuru Profiler Frame Metric Datum Structure
   property_count: 2
   slug: amazon-codeguru-profiler-frame-metric-datum-structure
-- name: Amazon Codeguru Profiler Frame Metric Structure
+- name: Amazon CodeGuru Profiler Frame Metric Structure
   property_count: 3
   slug: amazon-codeguru-profiler-frame-metric-structure
-- name: Amazon Codeguru Profiler Frame Metric Value Structure
+- name: Amazon CodeGuru Profiler Frame Metric Value Structure
   property_count: 0
   slug: amazon-codeguru-profiler-frame-metric-value-structure
-- name: Amazon Codeguru Profiler Frame Metric Values Structure
+- name: Amazon CodeGuru Profiler Frame Metric Values Structure
   property_count: 0
   slug: amazon-codeguru-profiler-frame-metric-values-structure
-- name: Amazon Codeguru Profiler Frame Metrics Structure
+- name: Amazon CodeGuru Profiler Frame Metrics Structure
   property_count: 0
   slug: amazon-codeguru-profiler-frame-metrics-structure
-- name: Amazon Codeguru Profiler Get Findings Report Account Summary Request Structure
+- name: Amazon CodeGuru Profiler Get Findings Report Account Summary Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-get-findings-report-account-summary-request-structure
-- name: Amazon Codeguru Profiler Get Findings Report Account Summary Response Structure
+- name: Amazon CodeGuru Profiler Get Findings Report Account Summary Response Structure
   property_count: 2
   slug: amazon-codeguru-profiler-get-findings-report-account-summary-response-structure
-- name: Amazon Codeguru Profiler Get Notification Configuration Request Structure
+- name: Amazon CodeGuru Profiler Get Notification Configuration Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-get-notification-configuration-request-structure
-- name: Amazon Codeguru Profiler Get Notification Configuration Response Structure
+- name: Amazon CodeGuru Profiler Get Notification Configuration Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-get-notification-configuration-response-structure
-- name: Amazon Codeguru Profiler Get Policy Request Structure
+- name: Amazon CodeGuru Profiler Get Policy Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-get-policy-request-structure
-- name: Amazon Codeguru Profiler Get Policy Response Structure
+- name: Amazon CodeGuru Profiler Get Policy Response Structure
   property_count: 2
   slug: amazon-codeguru-profiler-get-policy-response-structure
-- name: Amazon Codeguru Profiler Get Profile Request Structure
+- name: Amazon CodeGuru Profiler Get Profile Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-get-profile-request-structure
-- name: Amazon Codeguru Profiler Get Profile Response Structure
+- name: Amazon CodeGuru Profiler Get Profile Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-get-profile-response-structure
-- name: Amazon Codeguru Profiler Get Recommendations Request Structure
+- name: Amazon CodeGuru Profiler Get Recommendations Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-get-recommendations-request-structure
-- name: Amazon Codeguru Profiler Get Recommendations Response Structure
+- name: Amazon CodeGuru Profiler Get Recommendations Response Structure
   property_count: 5
   slug: amazon-codeguru-profiler-get-recommendations-response-structure
-- name: Amazon Codeguru Profiler Integer Structure
+- name: Amazon CodeGuru Profiler Integer Structure
   property_count: 0
   slug: amazon-codeguru-profiler-integer-structure
-- name: Amazon Codeguru Profiler List Findings Reports Request Structure
+- name: Amazon CodeGuru Profiler List Findings Reports Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-list-findings-reports-request-structure
-- name: Amazon Codeguru Profiler List Findings Reports Response Structure
+- name: Amazon CodeGuru Profiler List Findings Reports Response Structure
   property_count: 2
   slug: amazon-codeguru-profiler-list-findings-reports-response-structure
-- name: Amazon Codeguru Profiler List Of Timestamps Structure
+- name: Amazon CodeGuru Profiler List Of Timestamps Structure
   property_count: 0
   slug: amazon-codeguru-profiler-list-of-timestamps-structure
-- name: Amazon Codeguru Profiler List Profile Times Request Structure
+- name: Amazon CodeGuru Profiler List Profile Times Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-list-profile-times-request-structure
-- name: Amazon Codeguru Profiler List Profile Times Response Structure
+- name: Amazon CodeGuru Profiler List Profile Times Response Structure
   property_count: 2
   slug: amazon-codeguru-profiler-list-profile-times-response-structure
-- name: Amazon Codeguru Profiler List Profiling Groups Request Structure
+- name: Amazon CodeGuru Profiler List Profiling Groups Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-list-profiling-groups-request-structure
-- name: Amazon Codeguru Profiler List Profiling Groups Response Structure
+- name: Amazon CodeGuru Profiler List Profiling Groups Response Structure
   property_count: 3
   slug: amazon-codeguru-profiler-list-profiling-groups-response-structure
-- name: Amazon Codeguru Profiler List Tags For Resource Request Structure
+- name: Amazon CodeGuru Profiler List Tags For Resource Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-list-tags-for-resource-request-structure
-- name: Amazon Codeguru Profiler List Tags For Resource Response Structure
+- name: Amazon CodeGuru Profiler List Tags For Resource Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-list-tags-for-resource-response-structure
-- name: Amazon Codeguru Profiler Locale Structure
+- name: Amazon CodeGuru Profiler Locale Structure
   property_count: 0
   slug: amazon-codeguru-profiler-locale-structure
-- name: Amazon Codeguru Profiler Match Structure
+- name: Amazon CodeGuru Profiler Match Structure
   property_count: 3
   slug: amazon-codeguru-profiler-match-structure
-- name: Amazon Codeguru Profiler Matches Structure
+- name: Amazon CodeGuru Profiler Matches Structure
   property_count: 0
   slug: amazon-codeguru-profiler-matches-structure
-- name: Amazon Codeguru Profiler Max Depth Structure
+- name: Amazon CodeGuru Profiler Max Depth Structure
   property_count: 0
   slug: amazon-codeguru-profiler-max-depth-structure
-- name: Amazon Codeguru Profiler Max Results Structure
+- name: Amazon CodeGuru Profiler Max Results Structure
   property_count: 0
   slug: amazon-codeguru-profiler-max-results-structure
-- name: Amazon Codeguru Profiler Metadata Field Structure
+- name: Amazon CodeGuru Profiler Metadata Field Structure
   property_count: 0
   slug: amazon-codeguru-profiler-metadata-field-structure
-- name: Amazon Codeguru Profiler Metadata Structure
+- name: Amazon CodeGuru Profiler Metadata Structure
   property_count: 0
   slug: amazon-codeguru-profiler-metadata-structure
-- name: Amazon Codeguru Profiler Metric Structure
+- name: Amazon CodeGuru Profiler Metric Structure
   property_count: 3
   slug: amazon-codeguru-profiler-metric-structure
-- name: Amazon Codeguru Profiler Metric Type Structure
+- name: Amazon CodeGuru Profiler Metric Type Structure
   property_count: 0
   slug: amazon-codeguru-profiler-metric-type-structure
-- name: Amazon Codeguru Profiler Notification Configuration Structure
+- name: Amazon CodeGuru Profiler Notification Configuration Structure
   property_count: 1
   slug: amazon-codeguru-profiler-notification-configuration-structure
-- name: Amazon Codeguru Profiler Order By Structure
+- name: Amazon CodeGuru Profiler Order By Structure
   property_count: 0
   slug: amazon-codeguru-profiler-order-by-structure
-- name: Amazon Codeguru Profiler Pagination Token Structure
+- name: Amazon CodeGuru Profiler Pagination Token Structure
   property_count: 0
   slug: amazon-codeguru-profiler-pagination-token-structure
-- name: Amazon Codeguru Profiler Pattern Structure
+- name: Amazon CodeGuru Profiler Pattern Structure
   property_count: 7
   slug: amazon-codeguru-profiler-pattern-structure
-- name: Amazon Codeguru Profiler Percentage Structure
+- name: Amazon CodeGuru Profiler Percentage Structure
   property_count: 0
   slug: amazon-codeguru-profiler-percentage-structure
-- name: Amazon Codeguru Profiler Period Structure
+- name: Amazon CodeGuru Profiler Period Structure
   property_count: 0
   slug: amazon-codeguru-profiler-period-structure
-- name: Amazon Codeguru Profiler Post Agent Profile Request Structure
+- name: Amazon CodeGuru Profiler Post Agent Profile Request Structure
   property_count: 1
   slug: amazon-codeguru-profiler-post-agent-profile-request-structure
-- name: Amazon Codeguru Profiler Post Agent Profile Response Structure
+- name: Amazon CodeGuru Profiler Post Agent Profile Response Structure
   property_count: 0
   slug: amazon-codeguru-profiler-post-agent-profile-response-structure
-- name: Amazon Codeguru Profiler Principal Structure
+- name: Amazon CodeGuru Profiler Principal Structure
   property_count: 0
   slug: amazon-codeguru-profiler-principal-structure
-- name: Amazon Codeguru Profiler Principals Structure
+- name: Amazon CodeGuru Profiler Principals Structure
   property_count: 0
   slug: amazon-codeguru-profiler-principals-structure
-- name: Amazon Codeguru Profiler Profile Time Structure
+- name: Amazon CodeGuru Profiler Profile Time Structure
   property_count: 1
   slug: amazon-codeguru-profiler-profile-time-structure
-- name: Amazon Codeguru Profiler Profile Times Structure
+- name: Amazon CodeGuru Profiler Profile Times Structure
   property_count: 0
   slug: amazon-codeguru-profiler-profile-times-structure
-- name: Amazon Codeguru Profiler Profiling Group Arn Structure
+- name: Amazon CodeGuru Profiler Profiling Group Arn Structure
   property_count: 0
   slug: amazon-codeguru-profiler-profiling-group-arn-structure
-- name: Amazon Codeguru Profiler Profiling Group Description Structure
+- name: Amazon CodeGuru Profiler Profiling Group Description Structure
   property_count: 8
   slug: amazon-codeguru-profiler-profiling-group-description-structure
-- name: Amazon Codeguru Profiler Profiling Group Descriptions Structure
+- name: Amazon CodeGuru Profiler Profiling Group Descriptions Structure
   property_count: 0
   slug: amazon-codeguru-profiler-profiling-group-descriptions-structure
-- name: Amazon Codeguru Profiler Profiling Group Name Structure
+- name: Amazon CodeGuru Profiler Profiling Group Name Structure
   property_count: 0
   slug: amazon-codeguru-profiler-profiling-group-name-structure
-- name: Amazon Codeguru Profiler Profiling Group Names Structure
+- name: Amazon CodeGuru Profiler Profiling Group Names Structure
   property_count: 0
   slug: amazon-codeguru-profiler-profiling-group-names-structure
-- name: Amazon Codeguru Profiler Profiling Status Structure
+- name: Amazon CodeGuru Profiler Profiling Status Structure
   property_count: 3
   slug: amazon-codeguru-profiler-profiling-status-structure
-- name: Amazon Codeguru Profiler Put Permission Request Structure
+- name: Amazon CodeGuru Profiler Put Permission Request Structure
   property_count: 2
   slug: amazon-codeguru-profiler-put-permission-request-structure
-- name: Amazon Codeguru Profiler Put Permission Response Structure
+- name: Amazon CodeGuru Profiler Put Permission Response Structure
   property_count: 2
   slug: amazon-codeguru-profiler-put-permission-response-structure
-- name: Amazon Codeguru Profiler Recommendation Structure
+- name: Amazon CodeGuru Profiler Recommendation Structure
   property_count: 6
   slug: amazon-codeguru-profiler-recommendation-structure
-- name: Amazon Codeguru Profiler Recommendations Structure
+- name: Amazon CodeGuru Profiler Recommendations Structure
   property_count: 0
   slug: amazon-codeguru-profiler-recommendations-structure
-- name: Amazon Codeguru Profiler Remove Notification Channel Request Structure
+- name: Amazon CodeGuru Profiler Remove Notification Channel Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-remove-notification-channel-request-structure
-- name: Amazon Codeguru Profiler Remove Notification Channel Response Structure
+- name: Amazon CodeGuru Profiler Remove Notification Channel Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-remove-notification-channel-response-structure
-- name: Amazon Codeguru Profiler Remove Permission Request Structure
+- name: Amazon CodeGuru Profiler Remove Permission Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-remove-permission-request-structure
-- name: Amazon Codeguru Profiler Remove Permission Response Structure
+- name: Amazon CodeGuru Profiler Remove Permission Response Structure
   property_count: 2
   slug: amazon-codeguru-profiler-remove-permission-response-structure
-- name: Amazon Codeguru Profiler Revision Id Structure
+- name: Amazon CodeGuru Profiler Revision Id Structure
   property_count: 0
   slug: amazon-codeguru-profiler-revision-id-structure
-- name: Amazon Codeguru Profiler String Structure
+- name: Amazon CodeGuru Profiler String Structure
   property_count: 0
   slug: amazon-codeguru-profiler-string-structure
-- name: Amazon Codeguru Profiler Strings Structure
+- name: Amazon CodeGuru Profiler Strings Structure
   property_count: 0
   slug: amazon-codeguru-profiler-strings-structure
-- name: Amazon Codeguru Profiler Submit Feedback Request Structure
+- name: Amazon CodeGuru Profiler Submit Feedback Request Structure
   property_count: 2
   slug: amazon-codeguru-profiler-submit-feedback-request-structure
-- name: Amazon Codeguru Profiler Submit Feedback Response Structure
+- name: Amazon CodeGuru Profiler Submit Feedback Response Structure
   property_count: 0
   slug: amazon-codeguru-profiler-submit-feedback-response-structure
-- name: Amazon Codeguru Profiler Tag Keys Structure
+- name: Amazon CodeGuru Profiler Tag Keys Structure
   property_count: 0
   slug: amazon-codeguru-profiler-tag-keys-structure
-- name: Amazon Codeguru Profiler Tag Resource Request Structure
+- name: Amazon CodeGuru Profiler Tag Resource Request Structure
   property_count: 1
   slug: amazon-codeguru-profiler-tag-resource-request-structure
-- name: Amazon Codeguru Profiler Tag Resource Response Structure
+- name: Amazon CodeGuru Profiler Tag Resource Response Structure
   property_count: 0
   slug: amazon-codeguru-profiler-tag-resource-response-structure
-- name: Amazon Codeguru Profiler Tags Map Structure
+- name: Amazon CodeGuru Profiler Tags Map Structure
   property_count: 0
   slug: amazon-codeguru-profiler-tags-map-structure
-- name: Amazon Codeguru Profiler Target Frame Structure
+- name: Amazon CodeGuru Profiler Target Frame Structure
   property_count: 0
   slug: amazon-codeguru-profiler-target-frame-structure
-- name: Amazon Codeguru Profiler Target Frames Structure
+- name: Amazon CodeGuru Profiler Target Frames Structure
   property_count: 0
   slug: amazon-codeguru-profiler-target-frames-structure
-- name: Amazon Codeguru Profiler Thread States Structure
+- name: Amazon CodeGuru Profiler Thread States Structure
   property_count: 0
   slug: amazon-codeguru-profiler-thread-states-structure
-- name: Amazon Codeguru Profiler Timestamp Structure Structure
+- name: Amazon CodeGuru Profiler Timestamp Structure Structure
   property_count: 1
   slug: amazon-codeguru-profiler-timestamp-structure-structure
-- name: Amazon Codeguru Profiler Timestamp Structure
+- name: Amazon CodeGuru Profiler Timestamp Structure
   property_count: 0
   slug: amazon-codeguru-profiler-timestamp-structure
-- name: Amazon Codeguru Profiler Unprocessed End Time Map Structure
+- name: Amazon CodeGuru Profiler Unprocessed End Time Map Structure
   property_count: 0
   slug: amazon-codeguru-profiler-unprocessed-end-time-map-structure
-- name: Amazon Codeguru Profiler Untag Resource Request Structure
+- name: Amazon CodeGuru Profiler Untag Resource Request Structure
   property_count: 0
   slug: amazon-codeguru-profiler-untag-resource-request-structure
-- name: Amazon Codeguru Profiler Untag Resource Response Structure
+- name: Amazon CodeGuru Profiler Untag Resource Response Structure
   property_count: 0
   slug: amazon-codeguru-profiler-untag-resource-response-structure
-- name: Amazon Codeguru Profiler Update Profiling Group Request Structure
+- name: Amazon CodeGuru Profiler Update Profiling Group Request Structure
   property_count: 1
   slug: amazon-codeguru-profiler-update-profiling-group-request-structure
-- name: Amazon Codeguru Profiler Update Profiling Group Response Structure
+- name: Amazon CodeGuru Profiler Update Profiling Group Response Structure
   property_count: 1
   slug: amazon-codeguru-profiler-update-profiling-group-response-structure
-- name: Amazon Codeguru Profiler User Feedback Structure
+- name: Amazon CodeGuru Profiler User Feedback Structure
   property_count: 1
   slug: amazon-codeguru-profiler-user-feedback-structure
 jsonld:
@@ -1357,21 +1406,21 @@ modified: '2026-09-01'
 name: Amazon CodeGuru Profiler
 nav: Providers
 network: true
-overview: 'Amazon CodeGuru Profiler publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Internal API, Tags API, and Profiling Groups API. Tagged areas include Amazon, Amazon Web Services, Application Performance, Profiling, and DevOps.
+overview: 'Amazon CodeGuru Profiler is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Internal API, Tags API, and Profiling Groups API. Tagged areas include Amazon, Amazon Web Services, Application Performance, Profiling, and DevOps.
 
 
-  The Amazon CodeGuru Profiler catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Amazon CodeGuru Profiler catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon CodeGuru Profiler''s developer surface includes getting-started guide, pricing, developer console, developer portal, documentation, engineering blog, signup flow, and 44 more developer resources.'
+  Amazon CodeGuru Profiler''s developer surface includes getting-started guide, pricing, developer console, developer portal, documentation, engineering blog, signup flow, and 55 more developer resources.'
 plans:
-- name: Amazon Codeguru Profiler Plans Pricing
+- name: Amazon CodeGuru Profiler Plans Pricing
   plan_count: 4
   slug: amazon-codeguru-profiler-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Amazon Codeguru Profiler Rate Limits
+  name: Amazon CodeGuru Profiler Rate Limits
   slug: amazon-codeguru-profiler-rate-limits
 rules:
 - authorship: generated
@@ -1386,6 +1435,18 @@ rules:
     warn: 3
   slug: amazon-codeguru-profiler-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon CodeGuru Profiler API Rules
+  rule_count: 58
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-codeguru-profiler-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -1399,36 +1460,53 @@ rules:
   slug: amazon-codeguru-profiler-spectral-rules
 score:
   band: exemplar
-  composite: 77.3
+  composite: 81.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 80.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.93
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 80.0
+    artifact_dirs: 46
+    catalog_earned: 92.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 35.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 69.2
+    contract_quality: 83.7
     developer_ergonomics: 81.5
-    discoverability: 73.2
-    operational_transparency: 81.6
+    discoverability: 91.1
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.3
+  previous_composite: 81.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 75.0
+      total: 4
     mcp: derived
     skills: derived
   regulatory:
@@ -1437,8 +1515,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1446,17 +1524,21 @@ score:
 screenshot: https://apis.io/screenshots/amazon-codeguru-profiler/amazon-codeguru-profiler-2026-07-25T195956.png
 security:
 - kind: authentication
-  name: Amazon Codeguru Profiler Authentication
+  name: Amazon CodeGuru Profiler Authentication
   slug: amazon-codeguru-profiler-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Codeguru Profiler Domain Security
+  name: Amazon CodeGuru Profiler Domain Security
   slug: amazon-codeguru-profiler-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Codeguru Profiler Vulnerability Disclosure
+  name: Amazon CodeGuru Profiler Vulnerability Disclosure
   slug: amazon-codeguru-profiler-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon CodeGuru Profiler Trust Center
+  slug: amazon-codeguru-profiler-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 3
 skills:
 - name: amazon-codeguru-profiler-configure-anomaly-notifications

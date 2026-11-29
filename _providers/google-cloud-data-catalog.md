@@ -1,77 +1,83 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Self-serve signup
-  onboarding: self-serve
+  confidence: high
+  label: Paid
+  onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: derived
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 29
   human_in_the_loop: 0
   name: Google Cloud Data Catalog Agentic Access
-  operation_count: 10
+  operation_count: 53
   slug: google-cloud-data-catalog-agentic-access
-  summary_line: 10 operations · 5 acting
-api_count: 1
+  summary_line: 53 operations · 29 acting
+api_count: 6
 apis:
+- description: Google-managed remote Model Context Protocol server for the Data Lineage API (Preview), exposing the search_lineage tool over Streamable HTTP for querying upstream and downstream lineage graphs.
+  name: Data Lineage Remote MCP Server
+  slug: data-lineage-mcp-server
 - baseURL: https://datacatalog.googleapis.com
   baseurl_source: declared
-  description: Search operations across the catalog
-  name: Google Cloud Data Catalog API
+  description: The Catalog API from Google Cloud Data Catalog — 1 operation(s) for catalog.
+  name: Google Cloud Data Catalog Catalog API
   slug: google-cloud-data-catalog-catalog-api
+- baseURL: https://datalineage.googleapis.com
+  baseurl_source: declared
+  description: The Folders API from Google Cloud Data Catalog — 1 operation(s) for folders.
+  name: Google Cloud Data Catalog Folders API
+  slug: google-cloud-data-catalog-folders-api
 - baseURL: https://datacatalog.googleapis.com
   baseurl_source: declared
-  description: Operations for managing catalog entries
-  name: Google Cloud Data Catalog Entries API
-  slug: google-cloud-data-catalog-entries-api
+  description: The Organizations API from Google Cloud Data Catalog — 4 operation(s) for organizations.
+  name: Google Cloud Data Catalog Organizations API
+  slug: google-cloud-data-catalog-organizations-api
 - baseURL: https://datacatalog.googleapis.com
   baseurl_source: declared
-  description: Operations for managing entry groups
-  name: Google Cloud Data Catalog EntryGroups API
-  slug: google-cloud-data-catalog-entrygroups-api
-- baseURL: https://datacatalog.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing tag templates
-  name: Google Cloud Data Catalog TagTemplates API
-  slug: google-cloud-data-catalog-tagtemplates-api
-artifact_total: 24
+  description: The Projects API from Google Cloud Data Catalog — 29 operation(s) for projects.
+  name: Google Cloud Data Catalog Projects API
+  slug: google-cloud-data-catalog-projects-api
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Google Cloud Data Catalog API
@@ -101,6 +107,101 @@ collections:
   name: Google Cloud Data Catalog API
   slug: open-google-cloud-data-catalog
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794455793763140
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/rules/google-cloud-data-catalog-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-data-catalog-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/rules/google-cloud-data-catalog-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-data-catalog-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/vocabulary/google-cloud-data-catalog-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-data-catalog-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/data-model/google-cloud-data-catalog-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-data-catalog-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/conventions/google-cloud-data-catalog-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-cloud-data-catalog-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/conventions/google-cloud-data-catalog-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-data-catalog-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.cloud.google.com/data-catalog/docs/deprecations
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/lifecycle/google-cloud-data-catalog-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-data-catalog-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/errors/google-cloud-data-catalog-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-data-catalog-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-data-catalog/conformance/google-cloud-data-catalog-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-data-catalog-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-data-catalog/llms/google-cloud-data-catalog-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-data-catalog-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-data-catalog/mcp/google-cloud-data-catalog-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-data-catalog-tool-crosswalk.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-data-catalog/well-known/google-cloud-data-catalog-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-data-catalog-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-data-catalog/well-known/google-cloud-data-catalog-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-data-catalog-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-data-catalog/hosts/google-cloud-data-catalog-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-data-catalog-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-data-catalog/packages/google-cloud-data-catalog-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-data-catalog-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloud.google.com/data-catalog/docs/quickstarts/quickstart-search-tag
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-data-catalog/plans/google-cloud-data-catalog-plans-pricing.yml
   title: ''
@@ -162,10 +263,6 @@ common:
   title: ''
   type: Portal
   url: https://cloud.google.com/data-catalog
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://cloud.google.com/data-catalog/docs/quickstart
 - group: docs
   title: ''
   type: Documentation
@@ -199,6 +296,28 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-data-catalog-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-data-catalog/terms/google-cloud-data-catalog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-data-catalog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-data-catalog/eligibility/google-cloud-data-catalog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-data-catalog-eligibility.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/data-catalog/docs/reference/rest
+- group: operate
+  title: ''
+  type: ReleaseNotes
+  url: https://docs.cloud.google.com/data-catalog/docs/release-notes
+- group: build
+  title: ''
+  type: SDKs
+  url: https://docs.cloud.google.com/data-catalog/docs/reference/libraries
 created: '2026-03-13'
 description: Google Cloud Data Catalog is a fully managed, scalable metadata management service that helps organizations discover, understand, and manage their data. It provides a unified view of data assets across Google Cloud and allows users to search, tag, and classify data resources.
 finops:
@@ -214,30 +333,82 @@ json_schemas:
 - name: Google Cloud Data Catalog Entry
   property_count: 10
   slug: google-cloud-data-catalog-entry
+- name: GoogleCloudDatacatalogLineageConfigmanagementV1Config
+  property_count: 3
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-lineage-configmanagement-v1-config
+- name: GoogleCloudDatacatalogLineageV1LineageEvent
+  property_count: 4
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-lineage-v1-lineage-event
+- name: GoogleCloudDatacatalogLineageV1Process
+  property_count: 4
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-lineage-v1-process
+- name: GoogleCloudDatacatalogLineageV1Run
+  property_count: 6
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-lineage-v1-run
+- name: GoogleCloudDatacatalogLineageV1SearchLinksRequest
+  property_count: 6
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-lineage-v1-search-links-request
+- name: GoogleCloudDatacatalogV1MigrationConfig
+  property_count: 3
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-migration-config
+- name: GoogleCloudDatacatalogV1OrganizationConfig
+  property_count: 1
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-organization-config
+- name: GoogleCloudDatacatalogV1PolicyTag
+  property_count: 5
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-policy-tag
+- name: GoogleCloudDatacatalogV1SearchCatalogRequest
+  property_count: 6
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-search-catalog-request
+- name: GoogleCloudDatacatalogV1SearchCatalogResponse
+  property_count: 4
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-search-catalog-response
+- name: GoogleCloudDatacatalogV1SetConfigRequest
+  property_count: 2
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-set-config-request
+- name: GoogleCloudDatacatalogV1Taxonomy
+  property_count: 7
+  slug: google-cloud-data-catalog-google-cloud-datacatalog-v1-taxonomy
+- name: GoogleLongrunningOperation
+  property_count: 5
+  slug: google-cloud-data-catalog-google-longrunning-operation
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-cloud-data-catalog-list-operations-response
+- name: Operation
+  property_count: 5
+  slug: google-cloud-data-catalog-operation
+- name: Policy
+  property_count: 3
+  slug: google-cloud-data-catalog-policy
 jsonld:
 - class_count: 12
   name: Google Cloud Data Catalog Context
   property_count: 1
   slug: google-cloud-data-catalog-context
 layout: provider
-modified: '2026-09-16'
+mcp_servers:
+- description: Remote MCP server at datalineage.googleapis.com requiring OAuth; 1 tool listed.
+  name: Data lineage remote MCP server
+  slug: data-lineage-remote-mcp-server
+modified: '2026-11-11'
 name: Google Cloud Data Catalog
 nav: Providers
 network: true
-overview: 'Google Cloud Data Catalog publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Entries API, EntryGroups API, and 2 more. Tagged areas include Data Catalog, Data Governance, Google Cloud, and Metadata.
+overview: 'Google Cloud Data Catalog publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Catalog API, Folders API, Organizations API, and 2 more. Tagged areas include Data Catalog, Data Governance, Google Cloud, and Metadata.
 
 
-  The Google Cloud Data Catalog catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Data Catalog catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Data Catalog''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Data Catalog''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, pricing, support, and 39 more developer resources.'
 plans:
 - name: Google Cloud Data Catalog Plans Pricing
   plan_count: 8
   slug: google-cloud-data-catalog-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
-- limit_count: 5
+- limit_count: 4
   name: Google Cloud Data Catalog Rate Limits
   slug: google-cloud-data-catalog-rate-limits
 rules:
@@ -252,45 +423,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-data-catalog-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Google Cloud Data Catalog API Rules
+  rule_count: 66
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 6
+  slug: google-cloud-data-catalog-rules
 scopes:
 - name: Google Cloud Data Catalog Scopes
-  scope_count: 1
+  scope_count: 3
   slug: google-cloud-data-catalog-scopes
-  summary_line: 1 scope · authorizationCode
+  summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 50.9
+  band: exemplar
+  composite: 69.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.02
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 66.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.4
+    artifact_dirs: 40
+    catalog_earned: 84.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 58.1
-    developer_ergonomics: 36.9
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 50.9
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 73.5
+    developer_ergonomics: 58.3
+    discoverability: 81.7
+    operational_transparency: 78.6
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 44.4
+      total: 9
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -300,7 +502,7 @@ security:
 - kind: authentication
   name: Google Cloud Data Catalog Authentication
   slug: google-cloud-data-catalog-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Data Catalog Domain Security
   slug: google-cloud-data-catalog-domain-security

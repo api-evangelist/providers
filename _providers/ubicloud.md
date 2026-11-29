@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 4
@@ -351,6 +355,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/ubicloud/
+- group: commercial
+  href: https://artifacts.apis.io/ubicloud/terms/ubicloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ubicloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ubicloud/privacy/ubicloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ubicloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ubicloud/compliance/ubicloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ubicloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ubicloud/eligibility/ubicloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ubicloud-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubicloud/data-license/ubicloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ubicloud-data-license.yml
 created: '2026-10-09'
 description: Ubicloud is an open source cloud that can run anywhere, positioned as an open source alternative to AWS. It provides cloud services such as compute (virtual machines), managed PostgreSQL, Kubernetes, GitHub Actions runners and machine images on bare metal providers like Hetzner, Leaseweb and AWS Bare Metal, offered as a managed service at console.ubicloud.com or self-hosted. It publishes an API reference and documentation at ubicloud.com/docs. Founded by Ozgun Erdogan, Umur Cubukcu and Daniel Farina.
 finops:
@@ -391,13 +420,13 @@ modified: '2026-10-09'
 name: Ubicloud
 nav: Providers
 network: true
-overview: 'Ubicloud publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Log API, Firewall API, Firewall Rule API, and 15 more. Tagged areas include Company, Cloud Computing, Open Source, Infrastructure-as-a-Service, and PostgreSQL.
+overview: 'Ubicloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Audit Log API, Firewall API, Firewall Rule API, and 15 more. Tagged areas include Company, Cloud Computing, Open Source, Infrastructure-as-a-Service, and PostgreSQL.
 
 
   The Ubicloud catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ubicloud''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 39 more developer resources.'
+  Ubicloud''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 44 more developer resources.'
 plans:
 - name: Ubicloud Plans Pricing
   plan_count: 13
@@ -405,7 +434,7 @@ plans:
 - name: Ubicloud Price Estimates
   plan_count: 0
   slug: ubicloud-price-estimates
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Ubicloud Rate Limits
@@ -436,24 +465,41 @@ rules:
     warn: 0
   slug: ubicloud-ubicloud-spectral-rules
 score:
-  band: developing
-  composite: 49.6
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.6
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 56.2
-    developer_ergonomics: 45.8
+    contract_quality: 62.1
+    developer_ergonomics: 63.7
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 61.8
+    operational_transparency: 45.2
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -469,10 +515,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

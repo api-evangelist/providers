@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -69,11 +73,48 @@ apis:
   baseurl_source: declared
   description: 'The SlsInternalService : Services destinés aux applications internes API from La Poste — 3 operation(s) for slsinternalservice : services destinés aux applications internes.'
   name: 'La Poste SlsInternalService : Services destinés aux applications internes API'
+  phrasing_intents:
+  - id: checkInfoPlanPickup_1
+    intent: Check a parcel's mailbox pickup plan
+    question: Can I check whether a parcel is planned for mailbox pickup?
+  - id: getListMailBoxPickingDates
+    intent: List mailbox pickup dates for a sender
+    question: Which mailbox pickup dates are available for a sender?
+  - id: planPickup_1
+    intent: Plan a parcel for mailbox pickup
+    question: How do I schedule a parcel for pickup from a mailbox?
+  phrasing_ops: 3
   slug: la-poste-slsinternalservice-services-destin-s-aux-applications-internes-api
 - baseURL: https://api.laposte.fr
   baseurl_source: declared
   description: 'The SlsServiceWS : documentation API from La Poste — 9 operation(s) for slsservicews : documentation.'
   name: 'La Poste SlsServiceWS : documentation API'
+  phrasing_intents:
+  - id: checkGenerateLabel_1
+    intent: Check label data without generating a label
+    question: Can I validate a shipment's address and options before printing a label?
+  - id: generateLabel_1
+    intent: Create a Colissimo shipment and print its label
+    question: How do I create a Colissimo shipment and print its label in one call?
+  - id: generateCN23_1
+    intent: Generate a customs CN23 form
+    question: How do I generate the customs CN23 form for an international shipment?
+  - id: getListMailBoxPickingDates_2
+    intent: Check mailbox pick-up eligibility for a return
+    question: Is a return address eligible for mailbox pick-up tomorrow?
+  - id: getLabel_1
+    intent: Get a Colissimo label for a parcel
+    question: Can I reprint a Colissimo label for a parcel I already shipped?
+  - id: generateBordereauByParcelsNumbers_1
+    intent: Generate a bordereau for several parcels
+    question: How do I batch a bordereau for several parcels from one account?
+  - id: generateToken_1
+    intent: Generate a token for reprinting return labels
+    question: How do I secure a return label so it can be reprinted at a post office?
+  - id: getProductInter_1
+    intent: List return options for an international shipment
+    question: What return options are available for an international parcel to a given country?
+  phrasing_ops: 9
   slug: la-poste-slsservicews-documentation-api
 artifact_total: 106
 collections:
@@ -410,7 +451,7 @@ modified: '2026-06-13'
 name: La Poste
 nav: Providers
 network: true
-overview: 'La Poste publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including SlsInternalService : Services destinés aux applications internes API, SlsServiceWS : documentation API, and 6 more. Tagged areas include Postal, Parcel Tracking, Address Validation, Geolocation, and Shipping.
+overview: 'La Poste publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including SlsInternalService : Services destinés aux applications internes API, SlsServiceWS : documentation API, and 6 more. Tagged areas include Postal, Parcel Tracking, Address Validation, Geolocation, and Shipping.
 
 
   The La Poste catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -439,7 +480,7 @@ plans:
 - name: Suivi Plans
   plan_count: 2
   slug: suivi-plans
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Colissimo Rate Limits
@@ -476,22 +517,39 @@ rules:
   slug: la-poste-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.92
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 41.9
+    contract_quality: 45.6
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -500,7 +558,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 31.1
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -514,8 +572,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

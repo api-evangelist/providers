@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: TLC is the primary model checker for specifications written in TLA+. It can be run from the command line using tla2tools.jar or consumed as a Java dependency via Maven from central.sonatype.org. Requi
@@ -116,6 +120,16 @@ common:
   title: ''
   type: Support
   url: mailto:support@tlapl.us
+- group: commercial
+  href: https://artifacts.apis.io/tla-plus-foundation/terms/tla-plus-foundation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tla-plus-foundation-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/tla-plus-foundation/data-license/tla-plus-foundation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tla-plus-foundation-data-license.yml
 created: '2026-03-16'
 description: The TLA+ Foundation is an independent nonprofit hosted by the Linux Foundation, dedicated to fostering the adoption of the TLA+ specification language in industry, academia, and education. Created by Leslie Lamport, TLA+ is a high-level formal specification language based on set theory and temporal logic for modeling concurrent and distributed systems. Inaugural members include Amazon Web Services (AWS) and Oracle. The Foundation funds research and development, maintains the TLC model checker, TLAPS proof system, and TLA+ Toolbox IDE, and coordinates community resources including the VS Code extension, CommunityModules, and formal verification examples. The current stable release is v1.7.4 (The Xenophanes release).
 features:
@@ -138,7 +152,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Tla Plus Foundation Finops
+  name: TLA Plus Foundation Finops
   primary_unit: request
   service_category: API
   slug: tla-plus-foundation-finops
@@ -165,21 +179,37 @@ network: true
 overview: 'TLA Plus Foundation is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Formal Methods, Linux Foundation, Specification, Verification, and Distributed Systems.
 
 
-  TLA Plus Foundation''s developer surface includes documentation, support, and 11 more developer resources.'
+  TLA Plus Foundation''s developer surface includes documentation, support, and 13 more developer resources.'
 plans:
-- name: Tla Plus Foundation Plans Pricing
+- name: TLA Plus Foundation Plans Pricing
   plan_count: 3
   slug: tla-plus-foundation-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Tla Plus Foundation Rate Limits
+  name: TLA Plus Foundation Rate Limits
   slug: tla-plus-foundation-rate-limits
 score:
   band: emerging
   composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 4.99
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 15.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.8
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -187,24 +217,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 62.5
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
   previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +244,7 @@ score:
 screenshot: https://apis.io/screenshots/tla-plus-foundation/tla-plus-foundation-2026-06-20T195420.png
 security:
 - kind: domain-security
-  name: Tla Plus Foundation Domain Security
+  name: TLA Plus Foundation Domain Security
   slug: tla-plus-foundation-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: tla-plus-foundation

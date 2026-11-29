@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Apinity API enables organizations to manage their compliant API marketplace programmatically, including API registration, discovery, subscription management, and governance policy enforcement acro
@@ -147,7 +151,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apinity Io Finops
+  name: Apinity.io Finops
   primary_unit: request
   service_category: API
   slug: apinity-io-finops
@@ -183,13 +187,13 @@ overview: 'Apinity.io is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   Apinity.io''s developer surface includes documentation, support, changelog, and 14 more developer resources.'
 plans:
-- name: Apinity Io Plans Pricing
+- name: Apinity.io Plans Pricing
   plan_count: 0
   slug: apinity-io-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Apinity Io Rate Limits
+  name: Apinity.io Rate Limits
   slug: apinity-io-rate-limits
 rules:
 - authorship: generated
@@ -206,8 +210,19 @@ rules:
 score:
   band: emerging
   composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 26.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.63
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 53.7
     catalog_earned_first_party: 0.0
     catalog_gap: 61.4
@@ -217,10 +232,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 28.0
-    contract_quality: 17.9
+    contract_quality: 21.3
     developer_ergonomics: 38.1
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   previous_composite: 25.6
   provenance:
     conformance: first-party
@@ -230,9 +245,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,11 +256,11 @@ score:
 screenshot: https://apis.io/screenshots/apinity-io/apinity-io-2026-06-20T172250.png
 security:
 - kind: authentication
-  name: Apinity Io Authentication
+  name: Apinity.io Authentication
   slug: apinity-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Apinity Io Domain Security
+  name: Apinity.io Domain Security
   slug: apinity-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: apinity-io

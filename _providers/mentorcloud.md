@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -87,6 +91,26 @@ common:
   title: ''
   type: Login
   url: https://app.mentorcloud.com/accounts/login/
+- group: commercial
+  href: https://artifacts.apis.io/mentorcloud/terms/mentorcloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mentorcloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mentorcloud/privacy/mentorcloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mentorcloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mentorcloud/eligibility/mentorcloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mentorcloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mentorcloud/ai-preferences/mentorcloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mentorcloud-ai-preferences.yml
 created: '2026-07-17'
 description: MentorCloud is an AI-enabled, enterprise mentoring software platform that helps organizations optimize employee engagement, retention, and career development through structured mentoring programs. It serves HR and Learning & Development teams and enterprise leaders looking to scale human-led learning across engineering, management, higher education, hospitality, and non-profit contexts. The platform covers mentor/mentee matching, program management, sessions, circles, learning, and community, with use cases spanning new-hire onboarding, leadership development, career progression, and Diversity, Equity & Inclusion (DEI) initiatives. MentorCloud is delivered as a hosted B2B SaaS product with managed, custom two-way integrations to enterprise CRM, HR, and single sign-on systems rather than a self-serve public developer API. Surfaced as a 500 Global portfolio company and enriched into the API Evangelist network.
 image: https://cdn.prod.website-files.com/5f97aed45612e672a043c898/607c65ec9205e0d37a646d20_MC_Open-Graph-Image.jpg
@@ -98,13 +122,24 @@ network: true
 overview: 'MentorCloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mentoring, Mentorship, Talent Development, and Employee Engagement.
 
 
-  MentorCloud''s developer surface includes changelog, release notes, engineering blog, pricing, and 7 more developer resources.'
-random_paper: 20
+  MentorCloud''s developer surface includes changelog, release notes, engineering blog, pricing, and 11 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 15.5
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 18.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 15.5
+    operational_transparency: 14.3
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -135,7 +171,7 @@ score:
 screenshot: https://apis.io/screenshots/mentorcloud/mentorcloud-2026-08-07T172536.png
 security:
 - kind: domain-security
-  name: Mentorcloud Domain Security
+  name: MentorCloud Domain Security
   slug: mentorcloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mentorcloud

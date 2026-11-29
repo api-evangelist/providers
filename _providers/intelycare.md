@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Intelycare Agentic Access
+  name: IntelyCare Agentic Access
   operation_count: 6
   slug: intelycare-agentic-access
   summary_line: 6 operations · 6 acting
@@ -207,12 +211,37 @@ common:
   title: ''
   type: Examples
   url: examples/intelycare-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/intelycare/terms/intelycare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intelycare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intelycare/privacy/intelycare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intelycare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/intelycare/eligibility/intelycare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/intelycare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/intelycare/ai-preferences/intelycare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/intelycare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/intelycare/data-license/intelycare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intelycare-data-license.yml
 created: '2026-08-01'
 description: IntelyCare is a healthcare workforce platform that connects post-acute and acute-care facilities with W2-employed per-diem nursing professionals ("IntelyPros") — RNs, LPNs and CNAs — through an app-based marketplace covering per-diem shifts, contract placements and travel assignments, plus credentialing, onboarding, continuing education (IntelyEdu) and 24/7 clinical support. For facilities it provides scheduling, shift-fill and timekeeping software. IntelyCare exposes a public External Scheduling REST API that lets a facility's own scheduling or EHR system programmatically create, update and cancel shift requests, exchange timecards for billing reconciliation, and post clock-in/clock-out events, with HMAC-signed webhooks pushing shift-accept and shift-release status back in real time. IntelyCare acquired CareRev in January 2026 and also operates the Credenza verified-nursing-identity job board.
 finops:
 - has_sources: true
   method: derived
-  name: Intelycare Finops
+  name: IntelyCare Finops
   primary_unit: subscription
   service_category: ''
   slug: intelycare-finops
@@ -223,21 +252,21 @@ modified: '2026-10-06'
 name: IntelyCare
 nav: Providers
 network: true
-overview: 'IntelyCare publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check In / Check Out API, Shift API, Webhook Events API, and 1 more. Tagged areas include Healthcare, Healthcare Staffing, Nursing, Workforce Management, and Scheduling.
+overview: 'IntelyCare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Check In / Check Out API, Shift API, Webhook Events API, and 1 more. Tagged areas include Healthcare, Healthcare Staffing, Nursing, Workforce Management, and Scheduling.
 
 
   The IntelyCare catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  IntelyCare''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+  IntelyCare''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Intelycare Plans Pricing
+- name: IntelyCare Plans Pricing
   plan_count: 3
   slug: intelycare-plans-pricing
-- name: Intelycare Price Estimates
+- name: IntelyCare Price Estimates
   plan_count: 0
   slug: intelycare-price-estimates
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -253,9 +282,26 @@ rules:
   slug: intelycare-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.73
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -263,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 58.8
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 53.8
+    operational_transparency: 7.1
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,9 +331,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,11 +341,11 @@ score:
 screenshot: https://apis.io/screenshots/intelycare/intelycare-2026-08-07T170739.png
 security:
 - kind: authentication
-  name: Intelycare Authentication
+  name: IntelyCare Authentication
   slug: intelycare-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Intelycare Domain Security
+  name: IntelyCare Domain Security
   slug: intelycare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

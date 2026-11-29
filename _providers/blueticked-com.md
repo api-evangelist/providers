@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.1
-  scored_at: '2026-11-06'
+  score: 62.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 2
-  name: Blueticked Com Agentic Access
+  name: Blueticked Agentic Access
   operation_count: 140
   slug: blueticked-com-agentic-access
   summary_line: 140 operations · 75 acting · 2 human-in-the-loop
@@ -163,7 +167,7 @@ apis:
   description: Operations for workspace.
   name: Blueticked Workspace API
   slug: blueticked-com-workspace-api
-artifact_total: 35
+artifact_total: 36
 asyncapis:
 - description: ''
   name: Blueticked Com Webhooks
@@ -300,6 +304,26 @@ common:
   title: ''
   type: Website
   url: https://blueticked.com/
+- group: commercial
+  href: https://artifacts.apis.io/blueticked-com/terms/blueticked-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blueticked-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blueticked-com/privacy/blueticked-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blueticked-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blueticked-com/eligibility/blueticked-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blueticked-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blueticked-com/data-license/blueticked-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blueticked-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -311,6 +335,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Blueticked provides WhatsApp, SMS and email communication services for South African businesses, offering campaigns, Flow Studio automation, AI agents, and integrated website/shop solutions. Built in South Africa, priced in rand, and POPIA-aligned, it operates under Sinosa Trading (Pty) Ltd, aiming to keep no customer left on grey.
+finops:
+- has_sources: true
+  method: derived
+  name: Blueticked Finops
+  primary_unit: seat
+  service_category: ''
+  slug: blueticked-com-finops
+  template: false
 image: https://blueticked.com/og.png
 jsonld:
 - class_count: 1
@@ -322,18 +354,18 @@ modified: '2026-11-02'
 name: Blueticked
 nav: Providers
 network: true
-overview: 'Blueticked publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agents API, Automations API, Businesses API, and 20 more. Tagged areas include Communications, South Africa, WhatsApp, SMS, and Email.
+overview: 'Blueticked publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including AI Agents API, Automations API, Businesses API, and 20 more. Tagged areas include Communications, South Africa, WhatsApp, SMS, and Email.
 
 
   The Blueticked catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Blueticked''s developer surface includes changelog, authentication, support, pricing, getting-started guide, API reference, and 22 more developer resources.'
+  Blueticked''s developer surface includes changelog, authentication, support, pricing, getting-started guide, API reference, and 26 more developer resources.'
 plans:
-- name: Blueticked Com Plans Pricing
+- name: Blueticked Plans Pricing
   plan_count: 6
   slug: blueticked-com-plans-pricing
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -348,22 +380,54 @@ rules:
     warn: 4
   slug: blueticked-com-rules
 score:
-  band: developing
-  composite: 44.9
+  band: strong
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 59.8
+    artifact_dirs: 33
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 64.6
-    developer_ergonomics: 30.4
-    discoverability: 66.1
-    operational_transparency: 23.7
+    contract_quality: 69.7
+    developer_ergonomics: 47.0
+    discoverability: 73.2
+    operational_transparency: 21.4
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - south-africa
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - africa
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,20 +443,20 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Blueticked Com Authentication
+  name: Blueticked Authentication
   slug: blueticked-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Blueticked Com Domain Security
+  name: Blueticked Domain Security
   slug: blueticked-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

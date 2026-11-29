@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The agent-facing commerce surface for TRUFF''s online store. A Model Context Protocol endpoint at https://shop.truff.com/api/ucp/mcp implements the Universal Commerce Protocol dev.ucp.shopping service '
@@ -146,6 +150,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/truff-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/truff/terms/truff-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truff-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truff/privacy/truff-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truff-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truff/eligibility/truff-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truff-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truff/ai-preferences/truff-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truff-ai-preferences.yml
 created: '2026-08-30'
 description: 'TRUFF is a Los Angeles-based luxury condiments company founded in 2017 by Nick Ajluni and Nick Guillen, known for its black-truffle-infused hot sauce and a pantry line that has grown to include truffle oil, pasta sauce, aioli, mayonnaise and salt. The brand began as a digitally-native direct-to-consumer business selling through its own storefront at truff.com and has since expanded into a multichannel food business carried in more than 20,000 retail stores including Whole Foods, Kroger, Publix and Target, alongside foodservice collaborations with restaurant chains. SKKY Partners took a significant minority stake in the company in November 2023. TRUFF is a consumer packaged goods manufacturer, not a software vendor: it publishes no developer portal, no OpenAPI, no SDKs and issues no API keys. It does, however, expose a live and completely unauthenticated agent commerce surface at shop.truff.com — a Universal Commerce Protocol (UCP) shopping service reachable over MCP, advertised
   in the store''s own llms.txt and /.well-known/ucp, through which an agent can search the catalog, build a cart and complete a purchase. That surface is Shopify''s platform-native UCP implementation running under TRUFF''s merchant identity rather than something TRUFF engineered, and it is recorded here with that provenance.'
@@ -162,21 +186,32 @@ network: true
 overview: 'TRUFF is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Food and Beverage, Condiments, and Direct to Consumer.
 
 
-  TRUFF''s developer surface includes engineering blog, support, documentation, authentication, and 17 more developer resources.'
+  TRUFF''s developer surface includes engineering blog, support, documentation, authentication, and 21 more developer resources.'
 plans:
-- name: Truff Plans Pricing
+- name: TRUFF Plans Pricing
   plan_count: 0
   slug: truff-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Truff Rate Limits
+  name: TRUFF Rate Limits
   slug: truff-rate-limits
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.89
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,7 +219,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
@@ -197,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.0
+  previous_composite: 21.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -206,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,11 +252,11 @@ score:
 screenshot: https://apis.io/screenshots/truff/truff-2026-09-02T164357.png
 security:
 - kind: authentication
-  name: Truff Authentication
+  name: TRUFF Authentication
   slug: truff-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Truff Domain Security
+  name: TRUFF Domain Security
   slug: truff-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: truff

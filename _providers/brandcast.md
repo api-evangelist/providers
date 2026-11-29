@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -220,6 +224,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/brandcast-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/brandcast/terms/brandcast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brandcast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brandcast/eligibility/brandcast-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brandcast-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/brandcast/data-license/brandcast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brandcast-data-license.yml
 created: '2026-07-17'
 description: Brandcast is a no-code digital customer experience and website platform, founded in 2013 and backed by Shasta Ventures, that fuses web design, content creation, and brand asset management into a single system. Business and marketing teams use its Design Studio to build and maintain branded websites, sales proposals, brochures, and content programs, with Salesforce integration for personalized, trackable sites. The Brandcast API opens the Design Studio to developers to create websites from templates and update site content, authenticated with an API key sent in the x-api-key header over HTTPS. Brandcast's website product has since been rebranded as "Sites" and joined Vev; the developer API portal remains at developer.brandcast.io.
 finops:
@@ -236,13 +255,13 @@ modified: '2026-08-13'
 name: Brandcast
 nav: Providers
 network: true
-overview: 'Brandcast publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Salesforce API, Templates API, and 1 more. Tagged areas include Company, Enterprise Software, No-Code, Website Builder, and Content Management.
+overview: 'Brandcast publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Salesforce API, Templates API, and 1 more. Tagged areas include Company, Enterprise Software, No-Code, Website Builder, and Content Management.
 
 
   The Brandcast catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Brandcast''s developer surface includes documentation, authentication, getting-started guide, support, changelog, and 24 more developer resources.'
+  Brandcast''s developer surface includes documentation, authentication, getting-started guide, support, changelog, and 27 more developer resources.'
 plans:
 - name: Brandcast Plans Pricing
   plan_count: 0
@@ -267,9 +286,26 @@ rules:
   slug: brandcast-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.54
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -277,13 +313,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 54.8
+    contract_quality: 61.7
     developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 48.1
+    operational_transparency: 28.6
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,8 +336,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

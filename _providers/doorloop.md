@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
-  name: Doorloop Agentic Access
+  name: DoorLoop Agentic Access
   operation_count: 96
   slug: doorloop-agentic-access
   summary_line: 96 operations · 49 acting
@@ -153,7 +157,7 @@ apis:
   description: The Vendors API from DoorLoop — 2 operation(s) for vendors.
   name: DoorLoop Vendors API
   slug: doorloop-vendors-api
-artifact_total: 38
+artifact_total: 52
 common:
 - group: other
   href: https://artifacts.apis.io/doorloop/capabilities/doorloop-capability-edges.yml
@@ -331,19 +335,52 @@ description: DoorLoop is property management software with a REST API for managi
 finops:
 - has_sources: true
   method: derived
-  name: Doorloop Finops
+  name: DoorLoop Finops
   primary_unit: unit
   service_category: ''
   slug: doorloop-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/doorloop.png
 json_schemas:
+- name: Account
+  property_count: 5
+  slug: doorloop-account
+- name: communication
+  property_count: 17
+  slug: doorloop-communication
+- name: expense
+  property_count: 11
+  slug: doorloop-expense
+- name: file
+  property_count: 10
+  slug: doorloop-file
 - name: fullLeaseCreateRequest
   property_count: 18
   slug: doorloop-full-lease-create-request
 - name: Lease-Payment
   property_count: 21
   slug: doorloop-lease-payment
+- name: leaseReversedPayment
+  property_count: 7
+  slug: doorloop-lease-reversed-payment
+- name: journalEntry
+  property_count: 6
+  slug: doorloop-lease-transaction
+- name: mongoId
+  property_count: 0
+  slug: doorloop-mongo-id
+- name: note
+  property_count: 7
+  slug: doorloop-note
+- name: owner
+  property_count: 22
+  slug: doorloop-owner
+- name: profitAndLossReportItem
+  property_count: 2
+  slug: doorloop-profit-and-loss-report-item
+- name: propertyGroup
+  property_count: 3
+  slug: doorloop-property-group
 - name: property
   property_count: 12
   slug: doorloop-property
@@ -356,6 +393,15 @@ json_schemas:
 - name: unit
   property_count: 15
   slug: doorloop-unit
+- name: user
+  property_count: 23
+  slug: doorloop-user
+- name: vendor
+  property_count: 23
+  slug: doorloop-vendor
+- name: vendorTransaction
+  property_count: 10
+  slug: doorloop-vendor-transaction
 jsonld:
 - class_count: 31
   name: Doorloop Context
@@ -370,7 +416,7 @@ modified: '2026-06-13'
 name: DoorLoop
 nav: Providers
 network: true
-overview: 'DoorLoop publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Communications API, Expenses API, and 18 more. Tagged areas include Property Management, Real Estate, Leases, Rent Collection, and Maintenance.
+overview: 'DoorLoop publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Accounts API, Communications API, Expenses API, and 18 more. Tagged areas include Property Management, Real Estate, Leases, Rent Collection, and Maintenance.
 
 
   The DoorLoop catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -378,16 +424,16 @@ overview: 'DoorLoop publishes 21 API contracts indexed on the [APIs.io](https://
 
   DoorLoop''s developer surface includes support, authentication, documentation, engineering blog, pricing, and 32 more developer resources.'
 plans:
-- name: Doorloop Plans Pricing
+- name: DoorLoop Plans Pricing
   plan_count: 3
   slug: doorloop-plans-pricing
-- name: Doorloop Price Estimates
+- name: DoorLoop Price Estimates
   plan_count: 0
   slug: doorloop-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Doorloop Rate Limits
+  name: DoorLoop Rate Limits
   slug: doorloop-rate-limits
 rules:
 - authorship: generated
@@ -404,23 +450,40 @@ rules:
   slug: doorloop-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.26
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 75.1
-    developer_ergonomics: 33.3
-    discoverability: 75.8
-    operational_transparency: 26.3
-  previous_composite: 58.0
+    contract_quality: 84.4
+    developer_ergonomics: 35.7
+    discoverability: 86.7
+    operational_transparency: 28.6
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -435,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -445,15 +508,15 @@ score:
 screenshot: https://apis.io/screenshots/doorloop/doorloop-2026-06-20T180153.png
 security:
 - kind: authentication
-  name: Doorloop Authentication
+  name: DoorLoop Authentication
   slug: doorloop-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Doorloop Domain Security
+  name: DoorLoop Domain Security
   slug: doorloop-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Doorloop Vulnerability Disclosure
+  name: DoorLoop Vulnerability Disclosure
   slug: doorloop-vulnerability-disclosure
   summary_line: no policy recorded
 slug: doorloop

@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +25,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -209,11 +214,6 @@ apis:
   slug: salesforce-experience-cloud-templates-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
-  description: Site theme and branding operations
-  name: Salesforce Experience Cloud Themes API
-  slug: salesforce-experience-cloud-themes-api
-- baseURL: https://yourInstance.salesforce.com/services/data/v59.0
-  baseurl_source: declared
   description: Topic management and assignments
   name: Salesforce Experience Cloud Topics API
   slug: salesforce-experience-cloud-topics-api
@@ -232,6 +232,11 @@ apis:
   description: Salesforce object operations
   name: Salesforce Experience Cloud s Objects API
   slug: salesforce-experience-cloud-s-objects-api
+- baseURL: https://yourInstance.salesforce.com/services/Soap/m/59.0
+  baseurl_source: declared
+  description: Site theme and branding operations
+  name: Salesforce Experience Cloud Themes API
+  slug: salesforce-experience-cloud-themes-api
 arazzos:
 - description: Create an Account, add a Contact under it, then open a Case for that Contact.
   name: Salesforce Experience Cloud Account Contact Case Onboarding
@@ -296,7 +301,7 @@ arazzos:
 - description: Create, read, and update a record through the User Interface API.
   name: Salesforce Experience Cloud UI API Record Lifecycle
   slug: salesforce-experience-cloud-ui-record-lifecycle-workflow
-artifact_total: 228
+artifact_total: 284
 collections:
 - collection_type: postman
   name: Salesforce Experience Cloud Salesforce CMS Connect API
@@ -458,6 +463,124 @@ collections:
   name: Salesforce Experience Cloud Salesforce CMS Connect Actions Versions API
   slug: open-salesforce-experience-cloud-versions-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/salesforce-experience-cloud/rate-limits/salesforce-experience-cloud-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/salesforce-experience-cloud-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/salesforce-experience-cloud/rules/salesforce-experience-cloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/salesforce-experience-cloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/salesforce-experience-cloud/rules/salesforce-experience-cloud-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/salesforce-experience-cloud-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/salesforce-experience-cloud/json-ld/salesforce-experience-cloud-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/salesforce-experience-cloud-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/salesforce-experience-cloud/data-model/salesforce-experience-cloud-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/salesforce-experience-cloud-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/salesforce-experience-cloud/cli/salesforce-experience-cloud-cli.yml
+  title: ''
+  type: CLI
+  url: cli/salesforce-experience-cloud-cli.yml
+- group: design
+  href: https://artifacts.apis.io/salesforce-experience-cloud/errors/salesforce-experience-cloud-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/salesforce-experience-cloud-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/salesforce-experience-cloud/conformance/salesforce-experience-cloud-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/salesforce-experience-cloud-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/salesforce-experience-cloud/llms/salesforce-experience-cloud-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/salesforce-experience-cloud-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/salesforce-experience-cloud/mcp/salesforce-experience-cloud-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/salesforce-experience-cloud-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/salesforce-experience-cloud/well-known/salesforce-experience-cloud-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/salesforce-experience-cloud-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/salesforce-experience-cloud/hosts/salesforce-experience-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/salesforce-experience-cloud-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/salesforce-experience-cloud/vendors/salesforce-experience-cloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/salesforce-experience-cloud-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/salesforce-experience-cloud/packages/salesforce-experience-cloud-packages.yml
+  title: ''
+  type: Packages
+  url: packages/salesforce-experience-cloud-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.salesforce.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://admin.salesforce.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.salesforce.com/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.salesforce.com/company/leadership/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.salesforce.com/products/experience-cloud/overview/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.salesforce.com/products/experience-cloud/pricing/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.salesforce.com/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.salesforce.com/s/?language=en_US
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.salesforce.com/company/legal/sfdc-website-terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.salesforce.com/company/privacy/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/forcedotcom
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.salesforce.com/platform/free-trial/signup/?d=pb
 - group: commercial
   href: https://artifacts.apis.io/salesforce-experience-cloud/plans/salesforce-experience-cloud-plans-pricing.yml
   title: ''
@@ -744,6 +867,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/salesforce-experience-cloud-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/salesforce-experience-cloud/terms/salesforce-experience-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/salesforce-experience-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/salesforce-experience-cloud/privacy/salesforce-experience-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salesforce-experience-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/salesforce-experience-cloud/eligibility/salesforce-experience-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/salesforce-experience-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/salesforce-experience-cloud/ai-preferences/salesforce-experience-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/salesforce-experience-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/salesforce-experience-cloud/data-license/salesforce-experience-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/salesforce-experience-cloud-data-license.yml
 created: '2024'
 description: APIs for building and managing Salesforce Experience Cloud sites, communities, and digital experiences including content management, theming, navigation, and Lightning Web Runtime powered portals.
 examples:
@@ -775,7 +923,19 @@ json_schemas:
   slug: salesforce-experience-cloud-actorreference
 - name: ApiVersion
   property_count: 3
+  slug: salesforce-experience-cloud-api-version
+- name: ApiVersion
+  property_count: 3
   slug: salesforce-experience-cloud-apiversion
+- name: BrandingSetCollection
+  property_count: 2
+  slug: salesforce-experience-cloud-branding-set-collection
+- name: BrandingSetInput
+  property_count: 3
+  slug: salesforce-experience-cloud-branding-set-input
+- name: BrandingSet
+  property_count: 4
+  slug: salesforce-experience-cloud-branding-set
 - name: BrandingProperty
   property_count: 3
   slug: salesforce-experience-cloud-brandingproperty
@@ -788,6 +948,9 @@ json_schemas:
 - name: BrandingSetInput
   property_count: 3
   slug: salesforce-experience-cloud-brandingsetinput
+- name: ChannelCollection
+  property_count: 4
+  slug: salesforce-experience-cloud-channel-collection
 - name: Channel
   property_count: 7
   slug: salesforce-experience-cloud-channel
@@ -802,10 +965,16 @@ json_schemas:
   slug: salesforce-experience-cloud-cms-channel
 - name: CollectionList
   property_count: 4
+  slug: salesforce-experience-cloud-collection-list
+- name: CollectionList
+  property_count: 4
   slug: salesforce-experience-cloud-collectionlist
 - name: CollectionSummary
   property_count: 4
   slug: salesforce-experience-cloud-collectionsummary
+- name: CommentPage
+  property_count: 6
+  slug: salesforce-experience-cloud-comment-page
 - name: Comment
   property_count: 7
   slug: salesforce-experience-cloud-comment
@@ -815,6 +984,9 @@ json_schemas:
 - name: CommentPage
   property_count: 6
   slug: salesforce-experience-cloud-commentpage
+- name: CommunityListResponse
+  property_count: 2
+  slug: salesforce-experience-cloud-community-list-response
 - name: Community
   property_count: 19
   slug: salesforce-experience-cloud-community
@@ -827,9 +999,18 @@ json_schemas:
 - name: CommunityUser
   property_count: 14
   slug: salesforce-experience-cloud-communityuser
+- name: ContentCollection
+  property_count: 4
+  slug: salesforce-experience-cloud-content-collection
+- name: ContentInput
+  property_count: 5
+  slug: salesforce-experience-cloud-content-input
 - name: Content
   property_count: 11
   slug: salesforce-experience-cloud-content
+- name: ContentTypeCollection
+  property_count: 2
+  slug: salesforce-experience-cloud-content-type-collection
 - name: ContentCollection
   property_count: 4
   slug: salesforce-experience-cloud-contentcollection
@@ -847,10 +1028,31 @@ json_schemas:
   slug: salesforce-experience-cloud-contenttypecollection
 - name: CreateCommunityInput
   property_count: 4
+  slug: salesforce-experience-cloud-create-community-input
+- name: CreateResult
+  property_count: 3
+  slug: salesforce-experience-cloud-create-result
+- name: CreateCommunityInput
+  property_count: 4
   slug: salesforce-experience-cloud-createcommunityinput
 - name: CreateResult
   property_count: 3
   slug: salesforce-experience-cloud-createresult
+- name: DeliveryChannelCollection
+  property_count: 4
+  slug: salesforce-experience-cloud-delivery-channel-collection
+- name: DeliveryChannel
+  property_count: 6
+  slug: salesforce-experience-cloud-delivery-channel
+- name: DeliveryCollection
+  property_count: 6
+  slug: salesforce-experience-cloud-delivery-collection
+- name: DeliveryContentCollection
+  property_count: 6
+  slug: salesforce-experience-cloud-delivery-content-collection
+- name: DeliveryContentItem
+  property_count: 10
+  slug: salesforce-experience-cloud-delivery-content-item
 - name: DeliveryChannel
   property_count: 6
   slug: salesforce-experience-cloud-deliverychannel
@@ -868,6 +1070,12 @@ json_schemas:
   slug: salesforce-experience-cloud-deliverycontentitem
 - name: DescribeGlobalResult
   property_count: 3
+  slug: salesforce-experience-cloud-describe-global-result
+- name: DescribeSObjectResult
+  property_count: 35
+  slug: salesforce-experience-cloud-describe-sobject-result
+- name: DescribeGlobalResult
+  property_count: 3
   slug: salesforce-experience-cloud-describeglobalresult
 - name: DescribeSObjectResult
   property_count: 35
@@ -875,6 +1083,9 @@ json_schemas:
 - name: ErrorResponse
   property_count: 2
   slug: salesforce-experience-cloud-errorresponse
+- name: FavoriteInput
+  property_count: 4
+  slug: salesforce-experience-cloud-favorite-input
 - name: Favorite
   property_count: 7
   slug: salesforce-experience-cloud-favorite
@@ -883,7 +1094,16 @@ json_schemas:
   slug: salesforce-experience-cloud-favoriteinput
 - name: FavoritesRepresentation
   property_count: 1
+  slug: salesforce-experience-cloud-favorites-representation
+- name: FavoritesRepresentation
+  property_count: 1
   slug: salesforce-experience-cloud-favoritesrepresentation
+- name: FeedElementInput
+  property_count: 3
+  slug: salesforce-experience-cloud-feed-element-input
+- name: FeedElementPage
+  property_count: 9
+  slug: salesforce-experience-cloud-feed-element-page
 - name: Feed Element
   property_count: 10
   slug: salesforce-experience-cloud-feed-element
@@ -905,12 +1125,21 @@ json_schemas:
 - name: FieldValueRepresentation
   property_count: 2
   slug: salesforce-experience-cloud-fieldvaluerepresentation
+- name: FolderCollection
+  property_count: 2
+  slug: salesforce-experience-cloud-folder-collection
 - name: Folder
   property_count: 3
   slug: salesforce-experience-cloud-folder
 - name: FolderCollection
   property_count: 2
   slug: salesforce-experience-cloud-foldercollection
+- name: GraphQLRequest
+  property_count: 3
+  slug: salesforce-experience-cloud-graph-qlrequest
+- name: GraphQLResponse
+  property_count: 3
+  slug: salesforce-experience-cloud-graph-qlresponse
 - name: GraphQLConnection
   property_count: 3
   slug: salesforce-experience-cloud-graphqlconnection
@@ -935,12 +1164,21 @@ json_schemas:
 - name: LayoutSection
   property_count: 7
   slug: salesforce-experience-cloud-layoutsection
+- name: LikePage
+  property_count: 6
+  slug: salesforce-experience-cloud-like-page
 - name: Like
   property_count: 4
   slug: salesforce-experience-cloud-like
 - name: LikePage
   property_count: 6
   slug: salesforce-experience-cloud-likepage
+- name: ListViewRepresentation
+  property_count: 9
+  slug: salesforce-experience-cloud-list-view-representation
+- name: ListViewSummaryCollection
+  property_count: 7
+  slug: salesforce-experience-cloud-list-view-summary-collection
 - name: ListViewInfo
   property_count: 13
   slug: salesforce-experience-cloud-listviewinfo
@@ -950,9 +1188,18 @@ json_schemas:
 - name: ListViewSummaryCollection
   property_count: 7
   slug: salesforce-experience-cloud-listviewsummarycollection
+- name: ManagedContentDeliveryPage
+  property_count: 4
+  slug: salesforce-experience-cloud-managed-content-delivery-page
 - name: Managed Content Version
   property_count: 11
   slug: salesforce-experience-cloud-managed-content
+- name: ManagedContentVersionCollection
+  property_count: 6
+  slug: salesforce-experience-cloud-managed-content-version-collection
+- name: ManagedContentVersion
+  property_count: 10
+  slug: salesforce-experience-cloud-managed-content-version
 - name: ManagedContentDeliveryPage
   property_count: 4
   slug: salesforce-experience-cloud-managedcontentdeliverypage
@@ -962,6 +1209,12 @@ json_schemas:
 - name: ManagedContentVersionCollection
   property_count: 6
   slug: salesforce-experience-cloud-managedcontentversioncollection
+- name: MediaCollection
+  property_count: 4
+  slug: salesforce-experience-cloud-media-collection
+- name: MediaFile
+  property_count: 8
+  slug: salesforce-experience-cloud-media-file
 - name: MediaCollection
   property_count: 4
   slug: salesforce-experience-cloud-mediacollection
@@ -982,7 +1235,13 @@ json_schemas:
   slug: salesforce-experience-cloud-messagesegmentinput
 - name: ModerationFlagCollection
   property_count: 5
+  slug: salesforce-experience-cloud-moderation-flag-collection
+- name: ModerationFlagCollection
+  property_count: 5
   slug: salesforce-experience-cloud-moderationflagcollection
+- name: NavigationMenuItemCollection
+  property_count: 2
+  slug: salesforce-experience-cloud-navigation-menu-item-collection
 - name: NavigationMenuItem
   property_count: 7
   slug: salesforce-experience-cloud-navigationmenuitem
@@ -991,10 +1250,22 @@ json_schemas:
   slug: salesforce-experience-cloud-navigationmenuitemcollection
 - name: ObjectInfoRepresentation
   property_count: 21
+  slug: salesforce-experience-cloud-object-info-representation
+- name: ObjectInfoRepresentation
+  property_count: 21
   slug: salesforce-experience-cloud-objectinforepresentation
 - name: OrgLimits
   property_count: 0
+  slug: salesforce-experience-cloud-org-limits
+- name: OrgLimits
+  property_count: 0
   slug: salesforce-experience-cloud-orglimits
+- name: PublishResult
+  property_count: 2
+  slug: salesforce-experience-cloud-publish-result
+- name: PublishStatus
+  property_count: 2
+  slug: salesforce-experience-cloud-publish-status
 - name: PublishResult
   property_count: 2
   slug: salesforce-experience-cloud-publishresult
@@ -1003,7 +1274,25 @@ json_schemas:
   slug: salesforce-experience-cloud-publishstatus
 - name: QueryResult
   property_count: 4
+  slug: salesforce-experience-cloud-query-result
+- name: QueryResult
+  property_count: 4
   slug: salesforce-experience-cloud-queryresult
+- name: RecordActionsRepresentation
+  property_count: 1
+  slug: salesforce-experience-cloud-record-actions-representation
+- name: RecordInput
+  property_count: 2
+  slug: salesforce-experience-cloud-record-input
+- name: RecordLayoutRepresentation
+  property_count: 4
+  slug: salesforce-experience-cloud-record-layout-representation
+- name: RecordRepresentation
+  property_count: 11
+  slug: salesforce-experience-cloud-record-representation
+- name: RecordUiRepresentation
+  property_count: 4
+  slug: salesforce-experience-cloud-record-ui-representation
 - name: RecordActionsRepresentation
   property_count: 1
   slug: salesforce-experience-cloud-recordactionsrepresentation
@@ -1027,10 +1316,16 @@ json_schemas:
   slug: salesforce-experience-cloud-reputation
 - name: SearchResult
   property_count: 1
+  slug: salesforce-experience-cloud-search-result
+- name: SearchResult
+  property_count: 1
   slug: salesforce-experience-cloud-searchresult
 - name: Experience Cloud Site
   property_count: 19
   slug: salesforce-experience-cloud-site
+- name: SObjectBasicInfo
+  property_count: 2
+  slug: salesforce-experience-cloud-sobject-basic-info
 - name: sObject Record
   property_count: 11
   slug: salesforce-experience-cloud-sobject-record
@@ -1043,12 +1338,21 @@ json_schemas:
 - name: SObjectRecord
   property_count: 2
   slug: salesforce-experience-cloud-sobjectrecord
+- name: TemplateCollection
+  property_count: 2
+  slug: salesforce-experience-cloud-template-collection
 - name: Template
   property_count: 9
   slug: salesforce-experience-cloud-template
 - name: TemplateCollection
   property_count: 2
   slug: salesforce-experience-cloud-templatecollection
+- name: Theme_2
+  property_count: 6
+  slug: salesforce-experience-cloud-theme-2
+- name: ThemeCollection
+  property_count: 1
+  slug: salesforce-experience-cloud-theme-collection
 - name: Theme
   property_count: 4
   slug: salesforce-experience-cloud-theme
@@ -1058,6 +1362,9 @@ json_schemas:
 - name: ThemeProperty
   property_count: 4
   slug: salesforce-experience-cloud-themeproperty
+- name: TopicCollection
+  property_count: 3
+  slug: salesforce-experience-cloud-topic-collection
 - name: Topic
   property_count: 7
   slug: salesforce-experience-cloud-topic
@@ -1069,7 +1376,13 @@ json_schemas:
   slug: salesforce-experience-cloud-topicinput
 - name: UpdateCommunityInput
   property_count: 3
+  slug: salesforce-experience-cloud-update-community-input
+- name: UpdateCommunityInput
+  property_count: 3
   slug: salesforce-experience-cloud-updatecommunityinput
+- name: UserPage
+  property_count: 5
+  slug: salesforce-experience-cloud-user-page
 - name: UserPage
   property_count: 5
   slug: salesforce-experience-cloud-userpage
@@ -1083,25 +1396,29 @@ jsonld:
   property_count: 14
   slug: salesforce-experience-cloud-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Salesforce DX MCP Server
+  slug: salesforce-dx-mcp-server
 modified: '2026-08-21'
 name: Salesforce Experience Cloud
 nav: Providers
 network: true
-overview: 'Salesforce Experience Cloud publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Branding Sets API, Channels API, and 34 more. Tagged areas include CMS, Community, CRM, Customer Portal, and Digital Experience.
+overview: 'Salesforce Experience Cloud publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Actions API, Branding Sets API, Channels API, and 34 more. Tagged areas include CMS, Community, CRM, Customer Portal, and Digital Experience.
 
 
   The Salesforce Experience Cloud catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Salesforce Experience Cloud''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 55 more developer resources.'
+  Salesforce Experience Cloud''s developer surface includes CLI, pricing, support, signup flow, authentication, developer portal, documentation, and 86 more developer resources.'
 plans:
 - name: Salesforce Experience Cloud Plans Pricing
-  plan_count: 8
+  plan_count: 7
   slug: salesforce-experience-cloud-plans-pricing
 - name: Salesforce Experience Cloud Price Estimates
   plan_count: 0
   slug: salesforce-experience-cloud-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Salesforce Experience Cloud Rate Limits
@@ -1136,40 +1453,59 @@ scopes:
   slug: salesforce-experience-cloud-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: strong
-  composite: 58.3
+  band: exemplar
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.85
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 69.0
+    artifact_dirs: 44
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 67.1
-    contract_governance: 27.3
-    contract_quality: 61.0
-    developer_ergonomics: 69.0
-    discoverability: 62.5
-    operational_transparency: 31.6
-  previous_composite: 58.3
+    access_clarity: 89.4
+    contract_governance: 22.0
+    contract_quality: 75.0
+    developer_ergonomics: 76.2
+    discoverability: 71.7
+    operational_transparency: 40.5
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 35
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

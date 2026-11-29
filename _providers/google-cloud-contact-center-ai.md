@@ -15,58 +15,52 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 117
   human_in_the_loop: 0
-  name: Google Cloud Contact Center Ai Agentic Access
-  operation_count: 8
+  name: Google Cloud Contact Center AI Agentic Access
+  operation_count: 197
   slug: google-cloud-contact-center-ai-agentic-access
-  summary_line: 8 operations · 5 acting
-api_count: 1
+  summary_line: 197 operations · 117 acting
+api_count: 2
 apis:
-- baseURL: https://contactcenterai.googleapis.com
+- baseURL: https://contactcenteraiplatform.googleapis.com
   baseurl_source: declared
-  description: The Analyses API from Google Cloud Contact Center AI — 1 operation(s) for analyses.
-  name: Google Cloud Contact Center AI Analyses API
-  slug: google-cloud-contact-center-ai-analyses-api
-- baseURL: https://contactcenterai.googleapis.com
-  baseurl_source: declared
-  description: The Conversations API from Google Cloud Contact Center AI — 2 operation(s) for conversations.
-  name: Google Cloud Contact Center AI Conversations API
-  slug: google-cloud-contact-center-ai-conversations-api
-- baseURL: https://contactcenterai.googleapis.com
-  baseurl_source: declared
-  description: The Insights API from Google Cloud Contact Center AI — 1 operation(s) for insights.
-  name: Google Cloud Contact Center AI Insights API
-  slug: google-cloud-contact-center-ai-insights-api
-artifact_total: 21
+  description: The Projects API from Google Cloud Contact Center AI — 123 operation(s) for projects.
+  name: Google Cloud Contact Center AI Projects API
+  slug: google-cloud-contact-center-ai-projects-api
+artifact_total: 29
 collections:
 - collection_type: postman
   name: Google Cloud Contact Center AI Analyses API
@@ -90,6 +84,83 @@ collections:
   name: Google Cloud Contact Center AI API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/rules/google-cloud-contact-center-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-contact-center-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/rules/google-cloud-contact-center-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-contact-center-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/json-ld/google-cloud-contact-center-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-contact-center-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/vocabulary/google-cloud-contact-center-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-contact-center-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/data-model/google-cloud-contact-center-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-contact-center-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/errors/google-cloud-contact-center-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-contact-center-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/conformance/google-cloud-contact-center-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-contact-center-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/llms/google-cloud-contact-center-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-contact-center-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/well-known/google-cloud-contact-center-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-contact-center-ai-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/well-known/google-cloud-contact-center-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-contact-center-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/hosts/google-cloud-contact-center-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-contact-center-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/packages/google-cloud-contact-center-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-contact-center-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/packages/google-cloud-contact-center-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-contact-center-ai-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794446615924178
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-contact-center-ai/plans/google-cloud-contact-center-ai-plans-pricing.yml
   title: ''
@@ -188,12 +259,27 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/terms/google-cloud-contact-center-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-contact-center-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/eligibility/google-cloud-contact-center-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-contact-center-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-contact-center-ai/data-license/google-cloud-contact-center-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-contact-center-ai-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Contact Center AI (CCAI) provides AI-powered solutions for contact centers, enabling virtual agents, agent assist capabilities, and insights from customer conversations. It combines Dialogflow, speech-to-text, text-to-speech, and natural language processing to improve customer service.
 finops:
 - has_sources: false
   method: generated
-  name: Google Cloud Contact Center Ai Finops
+  name: Google Cloud Contact Center AI Finops
   primary_unit: request
   service_category: API
   slug: google-cloud-contact-center-ai-finops
@@ -203,31 +289,59 @@ json_schemas:
 - name: Conversation
   property_count: 11
   slug: conversation
+- name: Analysis
+  property_count: 3
+  slug: google-cloud-contact-center-ai-analysis
+- name: GoogleCloudContactcenterinsightsV1AnalysisRule
+  property_count: 10
+  slug: google-cloud-contact-center-ai-google-cloud-contactcenterinsights-v1-analysis-rule
+- name: GoogleCloudContactcenterinsightsV1Conversation
+  property_count: 25
+  slug: google-cloud-contact-center-ai-google-cloud-contactcenterinsights-v1-conversation
+- name: GoogleCloudContactcenterinsightsV1GenerativeInsightsRequest
+  property_count: 10
+  slug: google-cloud-contact-center-ai-google-cloud-contactcenterinsights-v1-generative-insights-request
+- name: GoogleCloudContactcenterinsightsV1QaQuestion
+  property_count: 16
+  slug: google-cloud-contact-center-ai-google-cloud-contactcenterinsights-v1-qa-question
+- name: GoogleCloudContactcenterinsightsV1Settings
+  property_count: 14
+  slug: google-cloud-contact-center-ai-google-cloud-contactcenterinsights-v1-settings
+- name: GoogleIamV1Policy
+  property_count: 4
+  slug: google-cloud-contact-center-ai-google-iam-v1-policy
+- name: Operation
+  property_count: 4
+  slug: google-cloud-contact-center-ai-operation
 jsonld:
 - class_count: 2
   name: context Context
   property_count: 0
   slug: context
+- class_count: 120
+  name: Google Cloud Contact Center Ai Context
+  property_count: 346
+  slug: google-cloud-contact-center-ai-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Contact Center AI
 nav: Providers
 network: true
-overview: 'Google Cloud Contact Center AI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Analyses API, Conversations API, and Insights API. Tagged areas include Artificial Intelligence, Contact Center, Conversations, Customer Service, and Google Cloud.
+overview: 'Google Cloud Contact Center AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Projects API. Tagged areas include Artificial Intelligence, Contact Center, Conversations, Customer Service, and Google Cloud.
 
 
-  The Google Cloud Contact Center AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Contact Center AI catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Contact Center AI''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Contact Center AI''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, support, and 34 more developer resources.'
 plans:
-- name: Google Cloud Contact Center Ai Plans Pricing
+- name: Google Cloud Contact Center AI Plans Pricing
   plan_count: 3
   slug: google-cloud-contact-center-ai-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Google Cloud Contact Center Ai Rate Limits
+  name: Google Cloud Contact Center AI Rate Limits
   slug: google-cloud-contact-center-ai-rate-limits
 rules:
 - authorship: generated
@@ -241,45 +355,75 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-contact-center-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Contact Center AI API Rules
+  rule_count: 64
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 8
+  slug: google-cloud-contact-center-ai-rules
 scopes:
-- name: Google Cloud Contact Center Ai Scopes
+- name: Google Cloud Contact Center AI Scopes
   scope_count: 1
   slug: google-cloud-contact-center-ai-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.72
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 56.7
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 54.2
-    developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 39.0
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 74.1
+    developer_ergonomics: 36.9
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -287,15 +431,15 @@ score:
 screenshot: https://apis.io/screenshots/google-cloud-contact-center-ai/google-cloud-contact-center-ai-2026-06-20T182101.png
 security:
 - kind: authentication
-  name: Google Cloud Contact Center Ai Authentication
+  name: Google Cloud Contact Center AI Authentication
   slug: google-cloud-contact-center-ai-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Cloud Contact Center Ai Domain Security
+  name: Google Cloud Contact Center AI Domain Security
   slug: google-cloud-contact-center-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Cloud Contact Center Ai Vulnerability Disclosure
+  name: Google Cloud Contact Center AI Vulnerability Disclosure
   slug: google-cloud-contact-center-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-cloud-contact-center-ai

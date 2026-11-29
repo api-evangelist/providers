@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -186,7 +190,7 @@ modified: '2026-06-20'
 name: Whippy
 nav: Providers
 network: true
-overview: 'Whippy publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Channels API, Contacts API, and 4 more. Tagged areas include Communications, Messaging, SMS, Email, and Voice.
+overview: 'Whippy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Campaigns API, Channels API, Contacts API, and 4 more. Tagged areas include Communications, Messaging, SMS, Email, and Voice.
 
 
   The Whippy catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -200,7 +204,7 @@ plans:
 - name: Whippy Price Estimates
   plan_count: 0
   slug: whippy-price-estimates
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 12
   name: Whippy Rate Limits
@@ -220,23 +224,40 @@ rules:
   slug: whippy-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.36
+      facet: regulatory
+      mean: 20.4
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 40.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.17
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 49.8
+    contract_quality: 54.2
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 31.6
-  previous_composite: 43.1
+    operational_transparency: 28.6
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +271,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

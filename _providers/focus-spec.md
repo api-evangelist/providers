@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: FOCUS defines a common normalized data schema for cloud and technology billing data. The specification is delivered as a set of normative documents and supporting artifacts (column library, requiremen
@@ -103,7 +107,7 @@ description: FOCUS, the FinOps Open Cost and Usage Specification, is an open sta
 finops:
 - has_sources: false
   method: generated
-  name: Focus Spec Finops
+  name: FOCUS (FinOps Open Cost and Usage Specification) Finops
   primary_unit: request
   service_category: API
   slug: focus-spec-finops
@@ -126,13 +130,13 @@ overview: 'FOCUS (FinOps Open Cost and Usage Specification) is listed with 1 API
 
   FOCUS (FinOps Open Cost and Usage Specification)''s developer surface includes documentation and 11 more developer resources.'
 plans:
-- name: Focus Spec Plans Pricing
+- name: FOCUS (FinOps Open Cost and Usage Specification) Plans Pricing
   plan_count: 3
   slug: focus-spec-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Focus Spec Rate Limits
+  name: FOCUS (FinOps Open Cost and Usage Specification) Rate Limits
   slug: focus-spec-rate-limits
 rules:
 - authorship: generated
@@ -148,7 +152,18 @@ rules:
   slug: focus-spec-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 14.2
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 15.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.36
   coverage:
     artifact_dirs: 10
     catalog_earned: 46.7
@@ -158,21 +173,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 14.2
+    operational_transparency: 26.2
+  previous_composite: 13.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/focus-spec/focus-spec-2026-06-20T181352.png
 security:
 - kind: domain-security
-  name: Focus Spec Domain Security
+  name: FOCUS (FinOps Open Cost and Usage Specification) Domain Security
   slug: focus-spec-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: focus-spec

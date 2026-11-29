@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The WaniWani AI-distribution platform and its hosted MCP server — build MCP funnels with the open-source SDK/CLI, operate environments, API keys, analytics and sessions via the OAuth 2.1 MCP server.
@@ -197,6 +201,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/waniwani-sdk-skill.md
+- group: commercial
+  href: https://artifacts.apis.io/waniwani/terms/waniwani-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/waniwani-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/waniwani/privacy/waniwani-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/waniwani-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/waniwani/compliance/waniwani-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/waniwani-compliance.yml
 created: '2026-07-17'
 description: 'Waniwani is an AI distribution platform: it helps companies build, deploy, and optimize AI apps — lightweight services built on the Model Context Protocol (MCP) that represent a product inside AI conversations on ChatGPT, Claude, Gemini, and Perplexity. The platform spans an AI app builder, synthetic-buyer monitoring, full-funnel analytics, and continuous compliance monitoring (GDPR, EU AI Act, DORA, SOC 2). Its open-source TypeScript SDK (@waniwani/sdk) and CLI (@waniwani/cli) let any quote-based vendor — insurance, mortgage, software, home services — build multi-step conversational funnels (lead generation, booking, quotes) that compile to a single MCP tool, backed by a hosted MCP server for operating the platform from an AI client. Backed by an $8M seed round led by Seedcamp.'
 image: https://compliance.waniwani.ai/brand/logo
@@ -212,8 +231,8 @@ network: true
 overview: 'Waniwani is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, MCP, AI Distribution, and Conversational AI.
 
 
-  Waniwani''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 26 more developer resources.'
-random_paper: 22
+  Waniwani''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 29 more developer resources.'
+random_paper: 4
 scopes:
 - name: Waniwani Scopes
   scope_count: 25
@@ -221,9 +240,20 @@ scopes:
   summary_line: 25 scopes
 score:
   band: developing
-  composite: 43.0
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.02
+      facet: regulatory
+      mean: 16.6
+      score: 43.4
+      weight: 0.15
+    base: 39.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -231,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 43.0
+    operational_transparency: 35.7
+  previous_composite: 44.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,8 +278,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.3
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Israeli Company Risk Intelligence API
@@ -143,18 +147,29 @@ overview: 'v-safe-ai is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   v-safe-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 10 more developer resources.'
 plans:
-- name: V Safe Ai Plans Pricing
+- name: v-safe-ai Plans Pricing
   plan_count: 9
   slug: v-safe-ai-plans-pricing
-random_paper: 9
+random_paper: 19
 scopes:
-- name: V Safe Ai Scopes
+- name: v-safe-ai Scopes
   scope_count: 0
   slug: v-safe-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 28.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.74
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.0
@@ -162,21 +177,27 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
+    developer_ergonomics: 47.6
     discoverability: 62.5
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
     - middle-east
-  previous_composite: 33.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.7
   provenance:
     conformance: unknown
     mcp: derived
@@ -185,21 +206,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: V Safe Ai Authentication
+  name: v-safe-ai Authentication
   slug: v-safe-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: V Safe Ai Domain Security
+  name: v-safe-ai Domain Security
   slug: v-safe-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: v-safe-ai

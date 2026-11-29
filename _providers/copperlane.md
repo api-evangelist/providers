@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/copperlane-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/copperlane/terms/copperlane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/copperlane-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/copperlane/privacy/copperlane-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/copperlane-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/copperlane/eligibility/copperlane-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/copperlane-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/copperlane/data-license/copperlane-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/copperlane-data-license.yml
 created: '2026-07-17'
 description: 'Copperlane is an AI-native mortgage loan origination platform founded in 2025 by Brianna Lin and Athan Zhang and backed by Y Combinator (W26 batch). Its AI agent, Penny, behaves like a real loan officer: it guides borrowers through intake, pulls and reads borrower documents, verifies loan eligibility in real time, answers borrower questions live, and generates Letters of Explanation, delivering cleaner files to human loan officers so they can focus on closing loans instead of chasing paperwork. The San Francisco company raised a $4.1M seed round to modernize a mortgage origination process that remains largely manual. Copperlane is currently a demo-request business application and does not publish a public developer API, SDK, or developer portal.'
 image: https://www.copperlane.ai/favicon.ico
@@ -76,13 +100,24 @@ network: true
 overview: 'Copperlane is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mortgage, Lending, Loan Origination, and Financial Services.
 
 
-  Copperlane''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 9
+  Copperlane''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 9.2
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 11.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.81
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.2
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

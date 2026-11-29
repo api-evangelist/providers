@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -186,6 +190,11 @@ common:
   title: ''
   type: Blog
   url: https://orkes.io/blog
+- group: other
+  href: https://artifacts.apis.io/orkes/compliance/orkes-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/orkes-compliance.yml
 created: '2026-03-26'
 description: Orkes is a modern workflow orchestration platform built on Netflix Conductor for orchestrating microservices, AI agents, and durable workflows.
 finops:
@@ -202,18 +211,18 @@ modified: '2026-05-19'
 name: Orkes
 nav: Providers
 network: true
-overview: 'Orkes publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Human Tasks API, Schedules API, and 5 more. Tagged areas include Microservices.
+overview: 'Orkes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Human Tasks API, Schedules API, and 5 more. Tagged areas include Microservices.
 
 
   The Orkes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Orkes'' developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  Orkes'' developer surface includes authentication, engineering blog, and 13 more developer resources.'
 plans:
 - name: Orkes Plans Pricing
   plan_count: 3
   slug: orkes-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Orkes Rate Limits
@@ -233,9 +242,26 @@ rules:
   slug: orkes-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 28.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.41
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 32.5
     catalog_earned_first_party: 0.0
     catalog_gap: 82.5
@@ -243,13 +269,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 47.6
+    contract_quality: 53.9
     developer_ergonomics: 14.3
     discoverability: 46.4
-    operational_transparency: 21.1
-  previous_composite: 29.6
+    operational_transparency: 21.4
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -263,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

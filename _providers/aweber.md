@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
-  name: Aweber Agentic Access
+  name: AWeber Agentic Access
   operation_count: 57
   slug: aweber-agentic-access
   summary_line: 57 operations · 19 acting · 1 human-in-the-loop
@@ -561,12 +565,42 @@ common:
   title: ''
   type: Examples
   url: https://github.com/aweber/public-api-examples
+- group: commercial
+  href: https://artifacts.apis.io/aweber/terms/aweber-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aweber-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aweber/privacy/aweber-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aweber-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aweber/compliance/aweber-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aweber-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aweber/eligibility/aweber-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aweber-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aweber/ai-preferences/aweber-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aweber-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aweber/data-license/aweber-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aweber-data-license.yml
 created: '2026-05-11'
 description: AWeber is an email marketing and automation platform for small businesses, creators, and entrepreneurs providing email broadcasts, drip campaigns, landing pages, sign-up forms, and subscriber management. The AWeber REST API at api.aweber.com offers full programmatic access to lists, subscribers, broadcasts, campaigns, custom fields, segments, and tags using OAuth 2.0 authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Aweber Finops
+  name: AWeber Finops
   primary_unit: account
   service_category: ''
   slug: aweber-finops
@@ -581,24 +615,24 @@ modified: '2026-08-13'
 name: AWeber
 nav: Providers
 network: true
-overview: 'AWeber publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Broadcasts API, Campaigns API, and 10 more. Tagged areas include Email Marketing, Marketing Automation, Email, Newsletters, and Subscribers.
+overview: 'AWeber publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Broadcasts API, Campaigns API, and 10 more. Tagged areas include Email Marketing, Marketing Automation, Email, Newsletters, and Subscribers.
 
 
   The AWeber catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AWeber''s developer surface includes authentication, documentation, signup flow, pricing, support, engineering blog, YouTube channel, and 43 more developer resources.'
+  AWeber''s developer surface includes authentication, documentation, signup flow, pricing, support, engineering blog, YouTube channel, and 49 more developer resources.'
 plans:
-- name: Aweber Plans Pricing
+- name: AWeber Plans Pricing
   plan_count: 3
   slug: aweber-plans-pricing
-- name: Aweber Price Estimates
+- name: AWeber Price Estimates
   plan_count: 0
   slug: aweber-price-estimates
 random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Aweber Rate Limits
+  name: AWeber Rate Limits
   slug: aweber-rate-limits
 rules:
 - authorship: generated
@@ -614,15 +648,32 @@ rules:
     warn: 18
   slug: aweber-rules
 scopes:
-- name: Aweber Scopes
+- name: AWeber Scopes
   scope_count: 9
   slug: aweber-scopes
   summary_line: 9 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.2
+  composite: 72.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.99
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
@@ -632,11 +683,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 59.3
+    contract_quality: 60.3
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 65.8
-  previous_composite: 72.2
+    operational_transparency: 61.9
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -653,8 +704,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -662,19 +713,19 @@ score:
 screenshot: https://apis.io/screenshots/aweber/aweber-2026-06-20T172736.png
 security:
 - kind: authentication
-  name: Aweber Authentication
+  name: AWeber Authentication
   slug: aweber-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Aweber Domain Security
+  name: AWeber Domain Security
   slug: aweber-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Aweber Vulnerability Disclosure
+  name: AWeber Vulnerability Disclosure
   slug: aweber-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Aweber Trust Center
+  name: AWeber Trust Center
   slug: aweber-trust-center
   summary_line: PCI Security certification, Privacy Shield certification, GDPR
 skill_count: 4

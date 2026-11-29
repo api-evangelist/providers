@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.4
-  scored_at: '2026-11-06'
+  score: 65.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 723
+- acting_count: 715
   human_in_the_loop: 51
-  name: Dialogbrain Com Agentic Access
+  name: dialogbrain-com Agentic Access
   operation_count: 1219
   slug: dialogbrain-com-agentic-access
-  summary_line: 1219 operations · 723 acting · 51 human-in-the-loop
+  summary_line: 1219 operations · 715 acting · 51 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.dialogbrain.com
@@ -566,8 +570,13 @@ apis:
   description: The Workspaces API from dialogbrain-com — 20 operation(s) for workspaces.
   name: dialogbrain-com Workspaces API
   slug: dialogbrain-com-workspaces-api
-artifact_total: 114
+artifact_total: 174
 common:
+- group: agent
+  href: https://artifacts.apis.io/dialogbrain-com/mcp/dialogbrain-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/dialogbrain-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/dialogbrain-com/agentic-access/dialogbrain-com-agentic-access.yml
   title: ''
@@ -686,15 +695,149 @@ common:
   title: ''
   type: Support
   url: https://dialogbrain.com/help
+- group: commercial
+  href: https://artifacts.apis.io/dialogbrain-com/terms/dialogbrain-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dialogbrain-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dialogbrain-com/privacy/dialogbrain-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dialogbrain-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dialogbrain-com/eligibility/dialogbrain-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dialogbrain-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dialogbrain-com/ai-preferences/dialogbrain-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dialogbrain-com-ai-preferences.yml
 created: '2026-10-30'
 description: DialogBrain provides an AI-powered customer communication platform that integrates with WhatsApp, Telegram, Instagram, email, and voice calls. It offers a unified inbox where businesses can manage inquiries across multiple channels, automate replies with customizable rules, and approve messages before they are sent. The service includes a no‑code setup, pricing plans for various business sizes, and tools for sales, support, and appointment scheduling, all accessible via web and mobile apps.
 json_schemas:
+- name: AddWalletRequest
+  property_count: 3
+  slug: dialogbrain-com-add-wallet-request
 - name: AgentUpdateRequest
   property_count: 86
   slug: dialogbrain-com-agent-update-request
+- name: AiAgentCreate
+  property_count: 15
+  slug: dialogbrain-com-ai-agent-create
+- name: AiAgentUpdate
+  property_count: 19
+  slug: dialogbrain-com-ai-agent-update
+- name: AIUsageResponse
+  property_count: 13
+  slug: dialogbrain-com-aiusage-response
+- name: AnalyticsResponse
+  property_count: 18
+  slug: dialogbrain-com-analytics-response
+- name: AutoReplyDraftResponse
+  property_count: 24
+  slug: dialogbrain-com-auto-reply-draft-response
+- name: AutoReplyHistoryItem
+  property_count: 11
+  slug: dialogbrain-com-auto-reply-history-item
+- name: AutoReplySettingsResponse
+  property_count: 10
+  slug: dialogbrain-com-auto-reply-settings-response
+- name: CodeRequest
+  property_count: 1
+  slug: dialogbrain-com-code-request
+- name: ConfirmResponse
+  property_count: 2
+  slug: dialogbrain-com-confirm-response
+- name: ContactSummaryResponse
+  property_count: 14
+  slug: dialogbrain-com-contact-summary-response
+- name: ContactSyncResponse
+  property_count: 11
+  slug: dialogbrain-com-contact-sync-response
+- name: CreateAppLoginRequest
+  property_count: 2
+  slug: dialogbrain-com-create-app-login-request
+- name: CreateCallRequest
+  property_count: 6
+  slug: dialogbrain-com-create-call-request
+- name: CreateCampaignRequest
+  property_count: 12
+  slug: dialogbrain-com-create-campaign-request
+- name: CreateFilterRequest
+  property_count: 3
+  slug: dialogbrain-com-create-filter-request
+- name: CreatePendingRequest
+  property_count: 4
+  slug: dialogbrain-com-create-pending-request
+- name: CreateTagRequest
+  property_count: 6
+  slug: dialogbrain-com-create-tag-request
+- name: DraftCard
+  property_count: 7
+  slug: dialogbrain-com-draft-card
+- name: ExecuteActionResponse
+  property_count: 5
+  slug: dialogbrain-com-execute-action-response
+- name: FromTemplateRequest
+  property_count: 1
+  slug: dialogbrain-com-from-template-request
+- name: GenerateActionRequest
+  property_count: 8
+  slug: dialogbrain-com-generate-action-request
+- name: GetTimelineRequest
+  property_count: 5
+  slug: dialogbrain-com-get-timeline-request
+- name: IdentityEgressPatch
+  property_count: 2
+  slug: dialogbrain-com-identity-egress-patch
+- name: InstallRequest
+  property_count: 2
+  slug: dialogbrain-com-install-request
+- name: InvoiceResponse
+  property_count: 12
+  slug: dialogbrain-com-invoice-response
+- name: IsSharedPatch
+  property_count: 1
+  slug: dialogbrain-com-is-shared-patch
+- name: LoginResponse
+  property_count: 5
+  slug: dialogbrain-com-login-response
+- name: OpenIdentityRequest
+  property_count: 1
+  slug: dialogbrain-com-open-identity-request
+- name: PersonDetailResponse
+  property_count: 16
+  slug: dialogbrain-com-person-detail-response
+- name: PlanResponse
+  property_count: 9
+  slug: dialogbrain-com-plan-response
 - name: PostSessionsRequest
   property_count: 16
   slug: dialogbrain-com-post-sessions-request
+- name: RegisterRequest
+  property_count: 5
+  slug: dialogbrain-com-register-request
+- name: RegisterResponse
+  property_count: 4
+  slug: dialogbrain-com-register-response
+- name: ReorderRequest
+  property_count: 1
+  slug: dialogbrain-com-reorder-request
+- name: SetupResponse
+  property_count: 2
+  slug: dialogbrain-com-setup-response
+- name: QueryRequest
+  property_count: 5
+  slug: dialogbrain-com-src-api-agent-query-request
+- name: StatusResponse
+  property_count: 5
+  slug: dialogbrain-com-src-api-auth-totp-status-response
+- name: SubscriptionResponse
+  property_count: 14
+  slug: dialogbrain-com-src-api-billing-subscription-response
 - name: WidgetCreateRequest
   property_count: 31
   slug: dialogbrain-com-src-api-livechat-config-widget-create-request
@@ -704,9 +847,75 @@ json_schemas:
 - name: WidgetUpdateRequest
   property_count: 29
   slug: dialogbrain-com-src-api-v1-tool-schema-widget-update-request
+- name: CompleteRequest
+  property_count: 1
+  slug: dialogbrain-com-src-api-workspace-app-logins-complete-request
+- name: CompleteRequest
+  property_count: 2
+  slug: dialogbrain-com-src-api-workspace-browser-identities-complete-request
+- name: TestFilterRequest
+  property_count: 1
+  slug: dialogbrain-com-test-filter-request
+- name: ThreadSummaryResponse
+  property_count: 7
+  slug: dialogbrain-com-thread-summary-response
+- name: ThreadTagsRequest
+  property_count: 1
+  slug: dialogbrain-com-thread-tags-request
+- name: TriggerPreviewRequest
+  property_count: 8
+  slug: dialogbrain-com-trigger-preview-request
 - name: TriggerUpdateRequest
   property_count: 9
   slug: dialogbrain-com-trigger-update-request
+- name: TtsKeyListResponse
+  property_count: 2
+  slug: dialogbrain-com-tts-key-list-response
+- name: TtsKeyState
+  property_count: 5
+  slug: dialogbrain-com-tts-key-state
+- name: TtsKeyUpdateRequest
+  property_count: 1
+  slug: dialogbrain-com-tts-key-update-request
+- name: TwoFARequiredResponse
+  property_count: 6
+  slug: dialogbrain-com-two-farequired-response
+- name: UpdateFilterRequest
+  property_count: 4
+  slug: dialogbrain-com-update-filter-request
+- name: UpdatePersonResponse
+  property_count: 10
+  slug: dialogbrain-com-update-person-response
+- name: UpdateTagRequest
+  property_count: 7
+  slug: dialogbrain-com-update-tag-request
+- name: UserResponse
+  property_count: 6
+  slug: dialogbrain-com-user-response
+- name: VerifyEmailResponse
+  property_count: 7
+  slug: dialogbrain-com-verify-email-response
+- name: VoiceBridgeRequest
+  property_count: 9
+  slug: dialogbrain-com-voice-bridge-request
+- name: VoiceBridgeResponse
+  property_count: 3
+  slug: dialogbrain-com-voice-bridge-response
+- name: VoiceTokenRequest
+  property_count: 3
+  slug: dialogbrain-com-voice-token-request
+- name: VoiceTokenResponse
+  property_count: 5
+  slug: dialogbrain-com-voice-token-response
+- name: WhatsAppAddonResponse
+  property_count: 8
+  slug: dialogbrain-com-whats-app-addon-response
+- name: WorkspaceTtsBYOKItem
+  property_count: 3
+  slug: dialogbrain-com-workspace-tts-byokitem
+- name: WorkspaceTtsToggleRequest
+  property_count: 1
+  slug: dialogbrain-com-workspace-tts-toggle-request
 jsonld:
 - class_count: 120
   name: Dialogbrain Com Context
@@ -717,14 +926,14 @@ modified: '2026-10-30'
 name: dialogbrain-com
 nav: Providers
 network: true
-overview: 'dialogbrain-com publishes 104 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Log API, Agent API, Agent Webhook API, and 101 more. Tagged areas include Company, Artificial Intelligence, Customer Service, Messaging, and Voice.
+overview: 'dialogbrain-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 104 APIs, including Access Log API, Agent API, Agent Webhook API, and 101 more. Tagged areas include Company, Artificial Intelligence, Customer Service, Messaging, and Voice.
 
 
   The dialogbrain-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  dialogbrain-com''s developer surface includes changelog, getting-started guide, documentation, API reference, pricing, support, and 20 more developer resources.'
-random_paper: 0
+  dialogbrain-com''s developer surface includes changelog, getting-started guide, documentation, API reference, pricing, support, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -740,29 +949,46 @@ rules:
   slug: dialogbrain-com-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 45.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 54.1
-    developer_ergonomics: 21.4
-    discoverability: 69.6
-    operational_transparency: 13.2
+    contract_quality: 56.0
+    developer_ergonomics: 42.9
+    discoverability: 71.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.6
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -771,23 +997,23 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 104
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/dialogbrain-com/dialogbrain-com-2026-11-03T130640.png
 security:
 - kind: domain-security
-  name: Dialogbrain Com Domain Security
+  name: dialogbrain-com Domain Security
   slug: dialogbrain-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dialogbrain-com

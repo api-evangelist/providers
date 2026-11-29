@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time balloon telemetry feed delivered over WebSocket via the Urban Sky SDK (JavaScript and Python, distributed by CDN loader from sdk.atmosys.com), with balloon and unassigned-device location upd
@@ -152,6 +156,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/urban-sky-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/urban-sky/terms/urban-sky-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/urban-sky-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/urban-sky/privacy/urban-sky-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/urban-sky-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/urban-sky/eligibility/urban-sky-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/urban-sky-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/urban-sky/ai-preferences/urban-sky-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/urban-sky-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/urban-sky/data-license/urban-sky-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/urban-sky-data-license.yml
 created: '2026-07-17'
 description: Urban Sky is a Denver-based aerospace company, founded in 2016, that designs and operates reusable stratospheric microballoons for high-altitude remote sensing, persistent aerial surveillance, communications relay, and atmospheric data collection. Its balloons launch in under five minutes, float at 61,000-75,000 feet for multi-day missions, and carry the modular Wallabee payload platform with RGB, VNIR, and LWIR thermal sensors delivering 10cm-resolution imagery with real-time downlink. Through its Atmosys software platform, Urban Sky publishes an SDK for developers (JavaScript and Python, delivered via CDN loader) that streams real-time balloon telemetry over WebSocket and provides mission imagery access, serving defense and intelligence, commercial monitoring, and science and weather markets. Urban Sky is a Techstars portfolio company.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/urban-sky.png
@@ -166,13 +195,24 @@ overview: 'Urban Sky is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Urban Sky catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Urban Sky''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, sandbox, and 17 more developer resources.'
-random_paper: 12
+  Urban Sky''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, sandbox, and 22 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 33.3
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 35.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.82
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -180,12 +220,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,7 +233,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.3
+  previous_composite: 34.8
   provenance:
     skills: first-party
   regulatory:
@@ -201,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

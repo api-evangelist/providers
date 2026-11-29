@@ -27,38 +27,42 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 55.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 114
-  human_in_the_loop: 93
+  human_in_the_loop: 12
   name: Drata Agentic Access
-  operation_count: 238
+  operation_count: 253
   slug: drata-agentic-access
-  summary_line: 238 operations · 114 acting · 93 human-in-the-loop
+  summary_line: 253 operations · 114 acting · 12 human-in-the-loop
 api_count: 3
 apis:
 - description: Drata's hosted remote Model Context Protocol server (Beta). MCP-compatible clients (Claude, ChatGPT, Cursor, Microsoft Copilot) connect over OAuth 2.1 with PKCE to regional endpoints for the US, EU an
   name: Drata MCP Server
   slug: mcp
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Account Members API from Drata — 3 operation(s) for account members.
   name: Drata Account Members API
   phrasing_intents:
@@ -76,8 +80,8 @@ apis:
     question: What's the way to resend an invitation email to an account member?
   phrasing_ops: 4
   slug: drata-account-members-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Accounts API from Drata — 3 operation(s) for accounts.
   name: Drata Accounts API
   phrasing_intents:
@@ -367,8 +371,8 @@ apis:
     question: Can I remove a device I pushed through a custom connection?
   phrasing_ops: 7
   slug: drata-devices-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Documents API from Drata — 4 operation(s) for documents.
   name: Drata Documents API
   phrasing_intents:
@@ -530,8 +534,8 @@ apis:
     question: How do I remove an employee identity from a custom HRIS connection?
   phrasing_ops: 4
   slug: drata-hris-user-identities-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Knowledge Base API from Drata — 3 operation(s) for knowledge base.
   name: Drata Knowledge Base API
   phrasing_intents:
@@ -571,8 +575,8 @@ apis:
     question: Which resources currently pass a given monitoring test?
   phrasing_ops: 6
   slug: drata-monitoring-tests-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Organization API from Drata — 4 operation(s) for organization.
   name: Drata Organization API
   phrasing_intents:
@@ -668,8 +672,8 @@ apis:
     question: Can I fetch one translated variant of a policy version by its ID?
   phrasing_ops: 3
   slug: drata-policy-languages-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Portals API from Drata — 1 operation(s) for portals.
   name: Drata Portals API
   phrasing_intents:
@@ -691,8 +695,8 @@ apis:
     question: Can I change how procurement records map to vendor fields?
   phrasing_ops: 2
   slug: drata-procurement-connection-mappings-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Products API from Drata — 1 operation(s) for products.
   name: Drata Products API
   phrasing_intents:
@@ -701,8 +705,8 @@ apis:
     question: Which products are set up in our trust center?
   phrasing_ops: 1
   slug: drata-products-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Questionnaires API from Drata — 2 operation(s) for questionnaires.
   name: Drata Questionnaires API
   phrasing_intents:
@@ -714,8 +718,8 @@ apis:
     question: Where can I download a questionnaire once it's completed?
   phrasing_ops: 2
   slug: drata-questionnaires-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Requests API from Drata — 3 operation(s) for requests.
   name: Drata Requests API
   phrasing_intents:
@@ -840,8 +844,8 @@ apis:
     question: What does the risk heatmap look like for a register?
   phrasing_ops: 8
   slug: drata-risks-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Tags API from Drata — 1 operation(s) for tags.
   name: Drata Tags API
   phrasing_intents:
@@ -875,8 +879,8 @@ apis:
     question: What policy renewals and vendor reviews are coming due?
   phrasing_ops: 6
   slug: drata-tasks-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Trust Center Updates API from Drata — 4 operation(s) for trust center updates.
   name: Drata Trust Center Updates API
   phrasing_intents:
@@ -1292,6 +1296,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://drata.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/drata/terms/drata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/drata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/drata/privacy/drata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drata/eligibility/drata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/drata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/drata/ai-preferences/drata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/drata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/drata/data-license/drata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/drata-data-license.yml
 created: '2026-05-08'
 description: Drata is a continuous security and compliance automation platform supporting SOC 2, ISO 27001, HIPAA, PCI DSS, GDPR, and more, with policies, evidence, and trust center. Drata exposes a public REST API plus the SafeBase Trust API (acquired) and a Custom Connections framework for evidence collection.
 finops:
@@ -1312,18 +1341,18 @@ modified: '2026-08-27'
 name: Drata
 nav: Providers
 network: true
-overview: 'Drata publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Members API, Accounts API, Assets API, and 53 more. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Security.
+overview: 'Drata publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Account Members API, Accounts API, Assets API, and 53 more. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Security.
 
 
   The Drata catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Drata''s developer surface includes authentication, changelog, code examples, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
+  Drata''s developer surface includes authentication, changelog, code examples, documentation, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
 - name: Drata Plans Pricing
   plan_count: 1
   slug: drata-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Drata Rate Limits
@@ -1348,23 +1377,46 @@ scopes:
   summary_line: 34 scopes
 score:
   band: exemplar
-  composite: 70.7
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.42
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 58.6
+    contract_quality: 65.3
     developer_ergonomics: 58.9
-    discoverability: 73.3
-    operational_transparency: 65.8
-  previous_composite: 70.6
+    discoverability: 80.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1381,8 +1433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

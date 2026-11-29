@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Echo AI platform providing chatbot and AI agent capabilities.
@@ -48,7 +52,7 @@ apis:
   description: 'Echo AI API as documented publicly: 14 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: Echo AI API
   slug: echoai-so-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: commercial
   href: https://artifacts.apis.io/echoai-so/plans/echoai-so-plans-pricing.yml
@@ -173,6 +177,14 @@ coverage:
   state: unreadable
 created: '2026-11-06'
 description: Echo AI is a no‑code platform that lets businesses create autonomous AI agents in seconds. The service provides multi‑channel chatbots that can sell, book appointments, capture leads, and integrate with WhatsApp, Instagram, Messenger, Telegram, websites, Shopify and Stripe. It offers a free tier and paid plans with more channels, voice minutes, custom domains and team seats, positioning itself as an easy‑to‑use SaaS solution for AI‑driven customer engagement.
+finops:
+- has_sources: true
+  method: derived
+  name: Echo AI Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: echoai-so-finops
+  template: false
 image: https://echoai.so/__l5e/assets-v1/30fb2e52-0056-441c-bb75-09ba729f2f6e/echo-web-cover-1920x1080.png
 json_schemas:
 - name: GetConfigResponse
@@ -211,10 +223,10 @@ overview: 'Echo AI is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   Echo AI''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Echoai So Plans Pricing
+- name: Echo AI Plans Pricing
   plan_count: 4
   slug: echoai-so-plans-pricing
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -230,21 +242,40 @@ rules:
   slug: echoai-so-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    base: 39.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.27
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 69.8
+    artifact_dirs: 23
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 24.8
+    contract_quality: 27.6
     developer_ergonomics: 38.1
-    discoverability: 58.9
-    operational_transparency: 10.5
+    discoverability: 66.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -259,23 +290,24 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Echoai So Domain Security
+  name: Echo AI Domain Security
   slug: echoai-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Echoai So Vulnerability Disclosure
+  name: Echo AI Vulnerability Disclosure
   slug: echoai-so-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Echoai So Trust Center
+  name: Echo AI Trust Center
   slug: echoai-so-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: echoai-so

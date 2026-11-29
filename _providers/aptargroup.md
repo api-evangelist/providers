@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Aptargroup Agentic Access
+  name: AptarGroup Agentic Access
   operation_count: 3
   slug: aptargroup-agentic-access
   summary_line: 3 operations · 1 acting
@@ -59,7 +63,7 @@ apis:
   description: AptarGroup product catalog
   name: AptarGroup Products API
   slug: aptargroup-products-api
-artifact_total: 16
+artifact_total: 18
 collections:
 - collection_type: open
   name: AptarGroup Product Catalog Orders API
@@ -127,6 +131,26 @@ common:
   title: ''
   type: Blog
   url: https://aptar.com/en-us/news-events
+- group: commercial
+  href: https://artifacts.apis.io/aptargroup/terms/aptargroup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptargroup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptargroup/privacy/aptargroup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptargroup-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptargroup/eligibility/aptargroup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptargroup-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptargroup/data-license/aptargroup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptargroup-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: 'Aptar ships software only as an end-user product: its software-bearing division site aptardigitalhealth.com is fully crawlable (robots.txt allows all) and carries careers, news, contact, privacy and terms but no developer, API or documentation section anywhere, and neither developer.aptar.com nor api.aptar.com resolves in DNS - the only "request access" surface Aptar publishes is a regulatory document portal, not an API.'
@@ -154,13 +178,19 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Aptargroup Finops
+  name: AptarGroup Finops
   primary_unit: ''
   service_category: Industrial / Packaging
   slug: aptargroup-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aptargroup.png
 json_schemas:
+- name: Order
+  property_count: 4
+  slug: aptargroup-order
+- name: SampleRequest
+  property_count: 4
+  slug: aptargroup-sample-request
 - name: Product
   property_count: 8
   slug: product
@@ -178,15 +208,15 @@ modified: '2026-09-04'
 name: AptarGroup
 nav: Providers
 network: true
-overview: 'AptarGroup publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API and Products API. Tagged areas include Packaging, Dispensing, Manufacturing, Sustainability, and Consumer Goods.
+overview: 'AptarGroup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Orders API and Products API. Tagged areas include Packaging, Dispensing, Manufacturing, Sustainability, and Consumer Goods.
 
 
   The AptarGroup catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AptarGroup''s developer surface includes authentication, support, engineering blog, and 10 more developer resources.'
+  AptarGroup''s developer surface includes authentication, support, engineering blog, and 14 more developer resources.'
 plans:
-- name: Aptargroup Plans Pricing
+- name: AptarGroup Plans Pricing
   plan_count: 0
   slug: aptargroup-plans-pricing
 press:
@@ -205,10 +235,10 @@ press:
 - date: ''
   title: Healthcare's Quiet AI Boom Is Creating a New Class of ...
   url: https://www.prnewswire.com/news-releases/healthcares-quiet-ai-boom-is-creating-a-new-class-of-breakout-contenders-302465869.html
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Aptargroup Rate Limits
+  name: AptarGroup Rate Limits
   slug: aptargroup-rate-limits
 rules:
 - authorship: generated
@@ -235,24 +265,41 @@ rules:
     warn: 13
   slug: aptargroup-spectral-rules
 score:
-  band: emerging
-  composite: 24.1
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.22
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 54.4
+    artifact_dirs: 27
+    catalog_earned: 58.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.6
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 25.6
+    contract_quality: 30.6
     developer_ergonomics: 19.0
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 22.7
+  previous_composite: 26.2
   provenance:
     agentic_access: derived
     contracts:
@@ -265,9 +312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -275,11 +322,11 @@ score:
 screenshot: https://apis.io/screenshots/aptargroup/aptargroup-2026-10-11T100042.png
 security:
 - kind: authentication
-  name: Aptargroup Authentication
+  name: AptarGroup Authentication
   slug: aptargroup-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Aptargroup Domain Security
+  name: AptarGroup Domain Security
   slug: aptargroup-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aptargroup

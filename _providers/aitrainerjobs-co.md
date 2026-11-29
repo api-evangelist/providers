@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aitrainerjobs Co Agentic Access
+  name: AI Trainer Jobs Agentic Access
   operation_count: 3
   slug: aitrainerjobs-co-agentic-access
   summary_line: 3 operations
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://aitrainerjobs.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The Categories API from AI Trainer Jobs — 1 operation(s) for categories.
   name: AI Trainer Jobs Categories API
   slug: aitrainerjobs-co-categories-api
 - baseURL: https://aitrainerjobs.co
   baseurl_source: declared
+  conformant_ops: 2
   description: The Jobs API from AI Trainer Jobs — 2 operation(s) for jobs.
   name: AI Trainer Jobs Jobs API
   slug: aitrainerjobs-co-jobs-api
@@ -180,6 +186,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://aitrainerjobs.co/terms
+- group: commercial
+  href: https://artifacts.apis.io/aitrainerjobs-co/terms/aitrainerjobs-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aitrainerjobs-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aitrainerjobs-co/privacy/aitrainerjobs-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aitrainerjobs-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aitrainerjobs-co/eligibility/aitrainerjobs-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aitrainerjobs-co-eligibility.yml
 created: '2026-11-01'
 description: AI Trainer Jobs is a job board that connects remote AI trainers with companies needing data annotation, model training, and specialized expertise. It lists over 2,000 remote AI training positions across fields such as coding, law, medicine, languages, and more, with median pay of $40 per hour and updates every five minutes. The platform aims to provide flexible, paid work for experts to help improve AI models.
 image: https://aitrainerjobs.co/og.jpg
@@ -207,21 +228,21 @@ modified: '2026-11-01'
 name: AI Trainer Jobs
 nav: Providers
 network: true
-overview: 'AI Trainer Jobs publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Categories API and Jobs API. Tagged areas include Artificial Intelligence, Training, Job, Remote, and Marketplace.
+overview: 'AI Trainer Jobs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Categories API and Jobs API. Tagged areas include Artificial Intelligence, Training, Job, Remote, and Marketplace.
 
 
   The AI Trainer Jobs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Trainer Jobs'' developer surface includes signup flow, pricing, documentation, API reference, support, and 20 more developer resources.'
+  AI Trainer Jobs'' developer surface includes signup flow, pricing, documentation, API reference, support, and 23 more developer resources.'
 plans:
-- name: Aitrainerjobs Co Plans Pricing
+- name: AI Trainer Jobs Plans Pricing
   plan_count: 0
   slug: aitrainerjobs-co-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Aitrainerjobs Co Rate Limits
+  name: AI Trainer Jobs Rate Limits
   slug: aitrainerjobs-co-rate-limits
 rules:
 - authorship: generated
@@ -237,29 +258,46 @@ rules:
     warn: 1
   slug: aitrainerjobs-co-rules
 scopes:
-- name: Aitrainerjobs Co Scopes
+- name: AI Trainer Jobs Scopes
   scope_count: 0
   slug: aitrainerjobs-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 45.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.89
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 12.5
-    discoverability: 65.0
-    operational_transparency: 28.9
-  previous_composite: 42.8
+    contract_quality: 65.9
+    developer_ergonomics: 23.2
+    discoverability: 85.0
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,21 +313,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Aitrainerjobs Co Authentication
+  name: AI Trainer Jobs Authentication
   slug: aitrainerjobs-co-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aitrainerjobs Co Domain Security
+  name: AI Trainer Jobs Domain Security
   slug: aitrainerjobs-co-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

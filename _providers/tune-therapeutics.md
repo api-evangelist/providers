@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Two Model Context Protocol servers exposed from the Tune Therapeutics corporate WordPress site via the WordPress MCP Adapter plugin, backed by the WordPress Abilities API. Both endpoints are live and '
@@ -105,6 +109,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tune-therapeutics-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tune-therapeutics/terms/tune-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tune-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tune-therapeutics/privacy/tune-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tune-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tune-therapeutics/eligibility/tune-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tune-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tune-therapeutics/data-license/tune-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tune-therapeutics-data-license.yml
 created: '2026-08-05'
 description: Tune Therapeutics is a clinical-stage epigenetic editing biotechnology company headquartered in Durham, North Carolina with a second site in Seattle, Washington. Founded in 2021 by Charles Gersbach, Fyodor Urnov and Dan McHugh, the company develops its TEMPO platform for tunable epigenome editing — programmable DNA-binding modulation of gene expression that does not cut or permanently alter the underlying DNA sequence. Its lead program, TUNE-401, is an investigational epigenetic silencing therapy for chronic hepatitis B cleared by New Zealand Medsafe for a Phase 1b trial. Tune publishes no product API and operates no developer program; the only machine-readable surface it exposes is the WordPress REST API and a pair of OAuth-gated Model Context Protocol servers shipped by plugins on its corporate marketing site.
 image: https://tunetx.com/wp-content/uploads/2022/10/TuneTx_Meta.png
@@ -120,8 +144,8 @@ network: true
 overview: 'Tune Therapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Life Sciences, Therapeutics, and Genomics.
 
 
-  Tune Therapeutics'' developer surface includes engineering blog, support, authentication, and 10 more developer resources.'
-random_paper: 10
+  Tune Therapeutics'' developer surface includes engineering blog, support, authentication, and 14 more developer resources.'
+random_paper: 18
 scopes:
 - name: Tune Therapeutics Scopes
   scope_count: 1
@@ -129,9 +153,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 20.8
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 19.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.84
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -139,7 +174,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -152,7 +187,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.8
+  previous_composite: 21.8
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -161,9 +196,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

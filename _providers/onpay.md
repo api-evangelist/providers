@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Onpay Agentic Access
+  name: OnPay Agentic Access
   operation_count: 58
   slug: onpay-agentic-access
   summary_line: 58 operations · 28 acting
@@ -237,12 +241,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/onpay/terms/onpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onpay/privacy/onpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onpay/compliance/onpay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onpay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onpay/eligibility/onpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onpay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/onpay/data-license/onpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onpay-data-license.yml
 created: '2026-08-04'
 description: OnPay is an Atlanta, Georgia based provider of full-service online payroll, HR, and employee benefits software for small and mid-size US businesses, founded in 2011 and funded by Carrick Capital Partners. The platform runs payroll and direct deposit, files federal, state, and local payroll taxes, and handles onboarding, PTO, org charts, health insurance, 401(k), and workers' compensation. For developers, OnPay publishes a partner-only REST API (v2) documented on a public ReadMe hub, covering employees, employee deductions, wages, leave, tax fields, bank accounts, terminations and rehires, company worksites, locations, departments and positions, pay schedules, and payroll reporting. Access is limited to approved partners, authorized with OAuth 2.0 authorization-code grants against app.onpay.com and role-scoped bearer tokens.
 finops:
 - has_sources: true
   method: derived
-  name: Onpay Finops
+  name: OnPay Finops
   primary_unit: base + per worker
   service_category: ''
   slug: onpay-finops
@@ -253,21 +282,21 @@ modified: '2026-08-04'
 name: OnPay
 nav: Providers
 network: true
-overview: 'OnPay publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Deductions API, Employees API, and 3 more. Tagged areas include Payroll, Human Resources, Employee Benefits, payroll-tax, and Small Business.
+overview: 'OnPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Company API, Deductions API, Employees API, and 3 more. Tagged areas include Payroll, Human Resources, Employee Benefits, Payroll Tax, and Small Business.
 
 
   The OnPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OnPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  OnPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Onpay Plans Pricing
+- name: OnPay Plans Pricing
   plan_count: 9
   slug: onpay-plans-pricing
-- name: Onpay Price Estimates
+- name: OnPay Price Estimates
   plan_count: 0
   slug: onpay-price-estimates
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -282,29 +311,46 @@ rules:
     warn: 1
   slug: onpay-rules
 scopes:
-- name: Onpay Scopes
+- name: OnPay Scopes
   scope_count: 6
   slug: onpay-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.5
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.28
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 44.9
+    contract_quality: 48.9
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 51.7
+    operational_transparency: 9.5
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,8 +367,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -330,15 +376,15 @@ score:
 screenshot: https://apis.io/screenshots/onpay/onpay-2026-08-07T190403.png
 security:
 - kind: authentication
-  name: Onpay Authentication
+  name: OnPay Authentication
   slug: onpay-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Onpay Domain Security
+  name: OnPay Domain Security
   slug: onpay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Onpay Vulnerability Disclosure
+  name: OnPay Vulnerability Disclosure
   slug: onpay-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3
@@ -354,11 +400,11 @@ tags:
 - Payroll
 - Human Resources
 - Employee Benefits
-- payroll-tax
+- Payroll Tax
 - Small Business
 - Workforce Management
 - Fintech
 - Time and Attendance
-- retirement-401k
+- Retirement 401k
 website: https://onpay.com/
 ---

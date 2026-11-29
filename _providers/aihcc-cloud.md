@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation available at https://aihcc.cloud/docs
@@ -140,6 +144,31 @@ common:
   title: ''
   type: Website
   url: https://aihcc.cloud/
+- group: commercial
+  href: https://artifacts.apis.io/aihcc-cloud/terms/aihcc-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aihcc-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aihcc-cloud/privacy/aihcc-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aihcc-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aihcc-cloud/eligibility/aihcc-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aihcc-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aihcc-cloud/ai-preferences/aihcc-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aihcc-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aihcc-cloud/data-license/aihcc-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aihcc-cloud-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -189,12 +218,12 @@ overview: 'AIHCC is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The AIHCC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIHCC''s developer surface includes changelog, pricing, documentation, and 17 more developer resources.'
+  AIHCC''s developer surface includes changelog, pricing, documentation, and 22 more developer resources.'
 plans:
-- name: Aihcc Cloud Plans Pricing
+- name: AIHCC Plans Pricing
   plan_count: 6
   slug: aihcc-cloud-plans-pricing
-random_paper: 4
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -210,23 +239,34 @@ rules:
   slug: aihcc-cloud-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 35.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.08
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 4.8
-    discoverability: 54.2
-    operational_transparency: 7.9
-  previous_composite: 34.2
+    contract_quality: 28.9
+    developer_ergonomics: 9.5
+    discoverability: 65.0
+    operational_transparency: 14.3
+  previous_composite: 35.1
   provenance:
     conformance: derived
     contracts:
@@ -240,17 +280,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aihcc Cloud Domain Security
+  name: AIHCC Domain Security
   slug: aihcc-cloud-domain-security
   summary_line: TLSv1.3
 slug: aihcc-cloud

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,18 +41,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 17
   human_in_the_loop: 1
   name: Amazon Mainframe Modernization Agentic Access
-  operation_count: 33
+  operation_count: 38
   slug: amazon-mainframe-modernization-agentic-access
-  summary_line: 33 operations · 15 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 38 operations · 17 acting · 1 human-in-the-loop
+api_count: 6
 apis:
 - baseURL: https://m2.amazonaws.com
   baseurl_source: declared
@@ -81,7 +85,7 @@ apis:
   description: The Mainframe Modernization Operations API from Amazon Mainframe Modernization — 4 operation(s) for mainframe modernization operations.
   name: Amazon Mainframe Modernization Mainframe Modernization Operations API
   slug: amazon-mainframe-modernization-operations-api
-artifact_total: 540
+artifact_total: 547
 collections:
 - collection_type: postman
   name: AWSMainframeModernization Applications API
@@ -114,6 +118,102 @@ collections:
   name: AWSMainframeModernization Applications Tags API
   slug: open-amazon-mainframe-modernization-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/rules/amazon-mainframe-modernization-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mainframe-modernization-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/rules/amazon-mainframe-modernization-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mainframe-modernization-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/rules/amazon-mainframe-modernization-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mainframe-modernization-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/vocabulary/amazon-mainframe-modernization-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mainframe-modernization-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/data-model/amazon-mainframe-modernization-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mainframe-modernization-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/cli/amazon-mainframe-modernization-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-mainframe-modernization-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/conventions/amazon-mainframe-modernization-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-mainframe-modernization-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/conventions/amazon-mainframe-modernization-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mainframe-modernization-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/lifecycle/amazon-mainframe-modernization-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-mainframe-modernization-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/errors/amazon-mainframe-modernization-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mainframe-modernization-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/conformance/amazon-mainframe-modernization-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mainframe-modernization-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/llms/amazon-mainframe-modernization-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mainframe-modernization-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/well-known/amazon-mainframe-modernization-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mainframe-modernization-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/well-known/amazon-mainframe-modernization-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mainframe-modernization-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/hosts/amazon-mainframe-modernization-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mainframe-modernization-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/vendors/amazon-mainframe-modernization-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mainframe-modernization-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-mainframe-modernization/plans/amazon-mainframe-modernization-plans-pricing.yml
   title: ''
@@ -220,6 +320,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mainframe-modernization-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/terms/amazon-mainframe-modernization-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mainframe-modernization-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/privacy/amazon-mainframe-modernization-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-mainframe-modernization-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/eligibility/amazon-mainframe-modernization-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-mainframe-modernization-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-mainframe-modernization/ai-preferences/amazon-mainframe-modernization-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-mainframe-modernization-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Mainframe Modernization provides tools and resources to help you plan and implement migration and modernization of your mainframe applications to AWS. It supports automated refactoring and replatforming of COBOL applications to run natively on AWS with managed runtime environments, deployment pipelines, and batch job execution capabilities.
 examples:
@@ -835,6 +955,9 @@ json_schemas:
 - name: CreateApplicationResponse
   property_count: 3
   slug: amazon-mainframe-modernization-create-application-response
+- name: CreateDataSetExportTaskRequest
+  property_count: 4
+  slug: amazon-mainframe-modernization-create-data-set-export-task-request
 - name: CreateDataSetImportTaskRequest
   property_count: 2
   slug: amazon-mainframe-modernization-create-data-set-import-task-request
@@ -997,6 +1120,12 @@ json_schemas:
 - name: GetDataSetDetailsResponse
   property_count: 8
   slug: amazon-mainframe-modernization-get-data-set-details-response
+- name: GetDataSetExportTaskRequest
+  property_count: 2
+  slug: amazon-mainframe-modernization-get-data-set-export-task-request
+- name: GetDataSetExportTaskResponse
+  property_count: 5
+  slug: amazon-mainframe-modernization-get-data-set-export-task-response
 - name: GetDataSetImportTaskRequest
   property_count: 0
   slug: amazon-mainframe-modernization-get-data-set-import-task-request
@@ -1057,6 +1186,15 @@ json_schemas:
 - name: ListBatchJobExecutionsResponse
   property_count: 2
   slug: amazon-mainframe-modernization-list-batch-job-executions-response
+- name: ListBatchJobRestartPointsRequest
+  property_count: 3
+  slug: amazon-mainframe-modernization-list-batch-job-restart-points-request
+- name: ListDataSetExportHistoryRequest
+  property_count: 3
+  slug: amazon-mainframe-modernization-list-data-set-export-history-request
+- name: ListDataSetExportHistoryResponse
+  property_count: 2
+  slug: amazon-mainframe-modernization-list-data-set-export-history-response
 - name: ListDataSetImportHistoryRequest
   property_count: 0
   slug: amazon-mainframe-modernization-list-data-set-import-history-request
@@ -1767,18 +1905,18 @@ modified: '2026-09-16'
 name: Amazon Mainframe Modernization
 nav: Providers
 network: true
-overview: 'Amazon Mainframe Modernization publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Engine Versions API, Environments API, and 3 more. Tagged areas include Amazon Web Services, COBOL, Mainframe, Migration, and Modernization.
+overview: 'Amazon Mainframe Modernization is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Applications API, Engine Versions API, Environments API, and 3 more. Tagged areas include Amazon Web Services, COBOL, Mainframe, Migration, and Modernization.
 
 
-  The Amazon Mainframe Modernization catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Mainframe Modernization catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Mainframe Modernization''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon Mainframe Modernization''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 41 more developer resources.'
 plans:
 - name: Amazon Mainframe Modernization Plans Pricing
   plan_count: 21
   slug: amazon-mainframe-modernization-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Amazon Mainframe Modernization Rate Limits
@@ -1796,6 +1934,18 @@ rules:
     warn: 3
   slug: amazon-mainframe-modernization-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon Mainframe Modernization API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-mainframe-modernization-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -1808,44 +1958,63 @@ rules:
     warn: 10
   slug: amazon-mainframe-modernization-spectral-rules
 score:
-  band: strong
-  composite: 62.5
+  band: exemplar
+  composite: 72.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.69
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 80.4
+    artifact_dirs: 43
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 67.1
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 83.9
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.3
+  previous_composite: 72.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 16.7
-      total: 6
+      marker_coverage: 85.7
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

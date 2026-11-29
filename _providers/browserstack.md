@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Browserstack Agentic Access
+  name: BrowserStack Agentic Access
   operation_count: 18
   slug: browserstack-agentic-access
   summary_line: 18 operations · 7 acting
@@ -425,12 +429,37 @@ common:
   title: ''
   type: APIReference
   url: https://www.browserstack.com/docs/automate/api-reference/selenium/introduction
+- group: commercial
+  href: https://artifacts.apis.io/browserstack/terms/browserstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/browserstack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/browserstack/privacy/browserstack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/browserstack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/browserstack/compliance/browserstack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/browserstack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/browserstack/eligibility/browserstack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/browserstack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/browserstack/data-license/browserstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/browserstack-data-license.yml
 created: '2025-02-17'
 description: BrowserStack provides instant access to 3,500+ real desktop browsers and 30,000+ real mobile device units for manual and automated software testing. Its products span cross-browser testing (Live, Automate), mobile app testing (App Live, App Automate), visual regression testing (Percy, App Percy), accessibility testing, test management, test reporting and analytics, and low-code automation. Each product exposes its own REST API on its own host, and BrowserStack ships an official Model Context Protocol server — hosted at mcp.browserstack.com and distributed as an npm package — carrying 44 tools across those products.
 finops:
 - has_sources: true
   method: derived
-  name: Browserstack Finops
+  name: BrowserStack Finops
   primary_unit: 5 users
   service_category: ''
   slug: browserstack-finops
@@ -445,24 +474,24 @@ modified: '2026-09-04'
 name: BrowserStack
 nav: Providers
 network: true
-overview: 'BrowserStack publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccessKey API, Browsers API, Builds API, and 19 more. Tagged areas include Accessibility, Appium, Application, Automation, and CI/CD.
+overview: 'BrowserStack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including AccessKey API, Browsers API, Builds API, and 19 more. Tagged areas include Accessibility, Appium, Application, Automation, and CI/CD.
 
 
   The BrowserStack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BrowserStack''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, pricing, signup flow, support, and 38 more developer resources.'
+  BrowserStack''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, pricing, signup flow, support, and 43 more developer resources.'
 plans:
-- name: Browserstack Plans Pricing
+- name: BrowserStack Plans Pricing
   plan_count: 18
   slug: browserstack-plans-pricing
-- name: Browserstack Price Estimates
+- name: BrowserStack Price Estimates
   plan_count: 0
   slug: browserstack-price-estimates
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 6
-  name: Browserstack Rate Limits
+  name: BrowserStack Rate Limits
   slug: browserstack-rate-limits
 rules:
 - authorship: generated
@@ -479,9 +508,26 @@ rules:
   slug: browserstack-rules
 score:
   band: exemplar
-  composite: 69.5
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.64
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
@@ -489,13 +535,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 73.2
     discoverability: 66.7
-    operational_transparency: 78.9
-  previous_composite: 69.5
+    operational_transparency: 71.4
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -512,8 +558,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -521,19 +567,19 @@ score:
 screenshot: https://apis.io/screenshots/browserstack/browserstack-2026-06-20T173725.png
 security:
 - kind: authentication
-  name: Browserstack Authentication
+  name: BrowserStack Authentication
   slug: browserstack-authentication
   summary_line: http/oauth2/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Browserstack Domain Security
+  name: BrowserStack Domain Security
   slug: browserstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Browserstack Vulnerability Disclosure
+  name: BrowserStack Vulnerability Disclosure
   slug: browserstack-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Browserstack Trust Center
+  name: BrowserStack Trust Center
   slug: browserstack-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3

@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 191
   human_in_the_loop: 3
@@ -1042,6 +1045,11 @@ collections:
   slug: open-punchh-pos
 common:
 - group: other
+  href: https://artifacts.apis.io/punchh/capabilities/punchh-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/punchh-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/punchh/overlays/punchh-mobile-api-overlay.yaml
   title: ''
   type: Overlay
@@ -1295,6 +1303,21 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/par-tech/workspace/par-tech-apis-official
+- group: commercial
+  href: https://artifacts.apis.io/punchh/terms/punchh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/punchh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/punchh/eligibility/punchh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/punchh-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/punchh/data-license/punchh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/punchh-data-license.yml
 created: '2026-06-02'
 description: Punchh, now part of PAR Technology and offered under the PAR Engagement brand, is an enterprise loyalty, offers, and customer engagement platform for restaurants. It unifies guest data from online ordering, mobile apps, POS, and kiosks into a single view so brands can run personalized loyalty and marketing programs. PAR exposes well-documented Punchh APIs through its developer portal covering platform functions, mobile, online ordering, POS and kiosk integration, and a webhooks manager, with sample collections published to Postman. Most integration surfaces require partner certification. Over 275 restaurant brands rely on Punchh to grow customer lifetime value.
 examples:
@@ -1466,13 +1489,13 @@ modified: '2026-08-13'
 name: Punchh
 nav: Providers
 network: true
-overview: 'Punchh publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including POS API, Api2 API, Auth API, and 43 more. Tagged areas include Gift Cards, Guest Engagement, Loyalty, Marketing, and Mobile.
+overview: 'Punchh publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including POS API, Api2 API, Auth API, and 43 more. Tagged areas include Gift Cards, Guest Engagement, Loyalty, Marketing, and Mobile.
 
 
   The Punchh catalog on APIs.io includes 1 event-driven AsyncAPI specification, 4 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Punchh''s developer surface includes authentication, documentation, developer portal, getting-started guide, engineering blog, sandbox, changelog, and 47 more developer resources.'
+  Punchh''s developer surface includes authentication, documentation, developer portal, getting-started guide, engineering blog, sandbox, changelog, and 51 more developer resources.'
 plans:
 - name: Punchh Plans Pricing
   plan_count: 1
@@ -1508,9 +1531,26 @@ rules:
   slug: punchh-spectral-rules
 score:
   band: exemplar
-  composite: 67.8
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 63.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.15
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 89.0
     catalog_earned_first_party: 20.0
     catalog_gap: 26.0
@@ -1518,13 +1558,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 45.5
-    contract_quality: 64.0
+    contract_quality: 68.2
     developer_ergonomics: 68.5
     discoverability: 78.6
-    operational_transparency: 92.1
-  previous_composite: 67.8
+    operational_transparency: 85.7
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1541,8 +1581,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

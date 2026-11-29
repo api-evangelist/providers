@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'DeGirum Corp API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-22); not the provider''s own document.'
@@ -118,6 +122,31 @@ common:
   title: ''
   type: Support
   url: https://community.degirum.com
+- group: commercial
+  href: https://artifacts.apis.io/degirum-corp/terms/degirum-corp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/degirum-corp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/degirum-corp/privacy/degirum-corp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/degirum-corp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/degirum-corp/eligibility/degirum-corp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/degirum-corp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/degirum-corp/ai-preferences/degirum-corp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/degirum-corp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/degirum-corp/data-license/degirum-corp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/degirum-corp-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -140,8 +169,8 @@ overview: 'DeGirum Corp is listed with 1 API on the [APIs.io](https://apis.io/
   The DeGirum Corp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DeGirum Corp''s developer surface includes changelog, documentation, support, and 13 more developer resources.'
-random_paper: 6
+  DeGirum Corp''s developer surface includes changelog, documentation, support, and 18 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -157,28 +186,39 @@ rules:
   slug: degirum-corp-rules
 score:
   band: emerging
-  composite: 22.4
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.33
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.3
-    catalog_max: 100.0
+    catalog_gap: 79.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 9.4
-    developer_ergonomics: 19.0
+    contract_quality: 10.7
+    developer_ergonomics: 31.0
     discoverability: 60.7
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.1
+  previous_composite: 25.3
   provenance:
     conformance: derived
     contracts:
@@ -192,17 +232,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: domain-security
-  name: Degirum Corp Domain Security
+  name: DeGirum Corp Domain Security
   slug: degirum-corp-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: degirum-corp
@@ -212,6 +252,6 @@ tags:
 - Development Tools
 - Cloud
 - Python SDK
-- CeasedOperations
+- Ceased-Operations
 website: https://degirum.com
 ---

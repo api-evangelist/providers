@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AVAP BRUNIX is an AI copilot integrated into the AVAP framework, providing intelligent assistance for API development, code generation, testing automation, and API lifecycle management.
@@ -138,12 +142,17 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/avap-brunix-llms.txt
+- group: other
+  href: https://artifacts.apis.io/avap-brunix/privacy/avap-brunix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avap-brunix-privacy-policy.yml
 created: '2025-05-02'
 description: AVAP BRUNIX is an AI-powered API development platform that serves as a copilot for developers, integrating artificial intelligence directly into the core of the AVAP framework to enhance efficiency and productivity in API development, testing, and management.
 finops:
 - has_sources: false
   method: generated
-  name: Avap Brunix Finops
+  name: AVAP BRUNIX Finops
   primary_unit: request
   service_category: API
   slug: avap-brunix-finops
@@ -157,44 +166,56 @@ network: true
 overview: 'AVAP BRUNIX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, API Development, Developer Tools, Low-Code, and Automation.
 
 
-  AVAP BRUNIX''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, CLI, and 14 more developer resources.'
+  AVAP BRUNIX''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, CLI, and 15 more developer resources.'
 plans:
-- name: Avap Brunix Plans Pricing
+- name: AVAP BRUNIX Plans Pricing
   plan_count: 9
   slug: avap-brunix-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Avap Brunix Rate Limits
+  name: AVAP BRUNIX Rate Limits
   slug: avap-brunix-rate-limits
 score:
   band: emerging
-  composite: 23.9
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 23.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.92
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 15.1
+    operational_transparency: 23.8
+  previous_composite: 21.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -202,7 +223,7 @@ score:
 screenshot: https://apis.io/screenshots/avap-brunix/avap-brunix-2026-06-20T172724.png
 security:
 - kind: domain-security
-  name: Avap Brunix Domain Security
+  name: AVAP BRUNIX Domain Security
   slug: avap-brunix-domain-security
   summary_line: TLSv1.2
 slug: avap-brunix

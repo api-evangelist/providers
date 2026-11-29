@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -147,6 +151,16 @@ common:
   title: ''
   type: GettingStarted
   url: https://help.clarisights.com/en/collections/3767521-using-clarisights-101
+- group: other
+  href: https://artifacts.apis.io/clarisights/privacy/clarisights-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clarisights-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clarisights/compliance/clarisights-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clarisights-compliance.yml
 created: '2026-07-17'
 description: Clarisights is an enterprise marketing analytics platform that unifies marketing data from channels, web analytics, attribution platforms, and the data warehouse into a single self-service system. Marketing teams explore data, build custom dashboards, and generate trustworthy insights without SQL or data-engineering support, accelerating reporting cycles and reducing manual spreadsheet work. Clarisights also ships a Marketing Data MCP server that connects governed marketing data to AI tools such as Claude, ChatGPT, Cursor, and Gemini, exposing discovery, query, and report-navigation tools scoped by the same workspace access controls as the UI. The platform advertises 50+ connectors, ISO 27001 certification, and SOC 2 Type 2 attestation.
 image: https://clarisights.com/favicon.ico
@@ -162,21 +176,32 @@ network: true
 overview: 'Clarisights is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing Analytics, Marketing Intelligence, Business Intelligence, and Data Integration.
 
 
-  Clarisights'' developer surface includes engineering blog, authentication, documentation, support, getting-started guide, and 18 more developer resources.'
+  Clarisights'' developer surface includes engineering blog, authentication, documentation, support, getting-started guide, and 20 more developer resources.'
 plans:
 - name: Clarisights Plans Pricing
   plan_count: 0
   slug: clarisights-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Clarisights Rate Limits
   slug: clarisights-rate-limits
 score:
   band: thin
-  composite: 27.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 27.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.28
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -184,13 +209,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 27.6
+    operational_transparency: 14.3
+  previous_composite: 29.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -205,8 +230,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

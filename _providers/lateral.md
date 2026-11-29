@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -122,6 +126,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lateral-llms.txt
+- group: other
+  href: https://artifacts.apis.io/lateral/privacy/lateral-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lateral-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/lateral/ai-preferences/lateral-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lateral-ai-preferences.yml
 created: '2026-07-17'
 description: Lateral was a Berlin- and Hobart-based AI research software company founded in 2013 that built machine-learning powered content recommendation and document navigation tools. Its early product was a conceptual text-matching and recommendation API that let developers insert documents and retrieve semantically similar content, with pre-populated corpora covering arXiv, PubMed, Wikipedia, news and SEC filings. The company later pivoted to an LLM-assisted research workspace for navigating information across large document sets, and published open-source research on hyperbolic-space word embeddings (Poincare embeddings, hyperplane hashers, WARP recommenders). Lateral was permanently shut down on 26 June 2025; the team pointed users to a successor open-source research platform at coordination.network. The public API, its documentation host and the application host are all retired, so this profile documents a historical API surface and the client libraries that remain published.
 image: https://cdn.prod.website-files.com/604f6b2251674c0379a638b8/61a511aeafe19f5ff2965c3a_lateral.jpg
@@ -133,13 +147,13 @@ network: true
 overview: 'Lateral is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Recommendations, and Search.
 
 
-  Lateral''s developer surface includes engineering blog, pricing, YouTube channel, and 16 more developer resources.'
-random_paper: 21
+  Lateral''s developer surface includes engineering blog, pricing, YouTube channel, and 18 more developer resources.'
+random_paper: 13
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -162,14 +176,15 @@ score:
     - anz
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

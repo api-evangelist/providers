@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -138,6 +142,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/veratech-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/veratech/terms/veratech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veratech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veratech/privacy/veratech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veratech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veratech/eligibility/veratech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veratech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/veratech/data-license/veratech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veratech-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: VeraTech for Health sells consulting plus the LinkEHR desktop/server tooling and has no developer program at all — full contract discovery across every company-controlled host found no OpenAPI, GraphQL, MCP, WSDL or AsyncAPI, no /.well-known/ document, no SDK in any public registry and no GitHub organization; the only machine-readable file the company serves is a Yoast-generated /llms.txt, and its live openEHR-to-FHIR transformer at openehr2fhir.veratech.es is a browser-only app with no documented endpoint.
@@ -170,34 +194,45 @@ network: true
 overview: 'Veratech for Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Data, Semantic Interoperability, and openEHR.
 
 
-  Veratech for Health''s developer surface includes pricing, documentation, support, engineering blog, changelog, and 17 more developer resources.'
+  Veratech for Health''s developer surface includes pricing, documentation, support, engineering blog, changelog, and 21 more developer resources.'
 plans:
-- name: Veratech Plans Pricing
+- name: Veratech for Health Plans Pricing
   plan_count: 2
   slug: veratech-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Veratech Rate Limits
+  name: Veratech for Health Rate Limits
   slug: veratech-rate-limits
 score:
   band: emerging
-  composite: 19.2
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 12.1
+      score: 7.0
+      weight: 0.15
+    base: 21.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.32
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 10.7
     discoverability: 55.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -214,9 +249,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,7 +260,7 @@ score:
 screenshot: https://apis.io/screenshots/veratech/veratech-2026-10-11T132835.png
 security:
 - kind: domain-security
-  name: Veratech Domain Security
+  name: Veratech for Health Domain Security
   slug: veratech-domain-security
   summary_line: DMARC
 slug: veratech

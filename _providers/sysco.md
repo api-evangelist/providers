@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -52,26 +56,69 @@ apis:
   baseurl_source: spec
   description: Manage customer account information.
   name: Sysco Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List customer accounts
+    question: Which customer accounts exist in my Sysco account?
+  - id: getAccount
+    intent: Get a customer account
+    question: What details are stored for one customer account?
+  phrasing_ops: 2
   slug: sysco-accounts-api
 - baseURL: https://api.sysco.com
   baseurl_source: spec
   description: Track delivery status and scheduling.
   name: Sysco Deliveries API
+  phrasing_intents:
+  - id: listDeliveries
+    intent: List deliveries with tracking
+    question: Which deliveries are scheduled or completed with tracking?
+  - id: getDelivery
+    intent: Get a delivery's tracking status
+    question: What is the current status of a specific delivery?
+  phrasing_ops: 2
   slug: sysco-deliveries-api
 - baseURL: https://api.sysco.com
   baseurl_source: spec
   description: Create and manage food distribution orders.
   name: Sysco Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List my orders
+    question: What orders have I placed with Sysco over the last year?
+  - id: createOrder
+    intent: Place a food distribution order
+    question: How do I order products for my restaurant's next delivery?
+  - id: getOrder
+    intent: Get an order's details
+    question: What items are in one of my orders?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: Can I cancel an order that hasn't shipped yet?
+  phrasing_ops: 4
   slug: sysco-orders-api
 - baseURL: https://api.sysco.com
   baseurl_source: spec
   description: Retrieve product pricing and contract pricing.
   name: Sysco Pricing API
+  phrasing_intents:
+  - id: listPricing
+    intent: Get contract pricing for products
+    question: What is my contract price for a product?
+  phrasing_ops: 1
   slug: sysco-pricing-api
 - baseURL: https://api.sysco.com
   baseurl_source: spec
   description: Browse and search the Sysco product catalog.
   name: Sysco Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: Search the food distribution catalog
+    question: What products are in the Sysco catalog for a given category?
+  - id: getProduct
+    intent: Get a product's details and allergens
+    question: What are the allergens and nutrition facts for a specific product?
+  phrasing_ops: 2
   slug: sysco-products-api
 artifact_total: 25
 collections:
@@ -204,7 +251,7 @@ modified: '2026-10-06'
 name: Sysco
 nav: Providers
 network: true
-overview: 'Sysco publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Deliveries API, Orders API, and 2 more. Tagged areas include Fortune 100, Food Distribution, Food Service, Supply Chain, and Wholesale.
+overview: 'Sysco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Deliveries API, Orders API, and 2 more. Tagged areas include Fortune 100, Food Distribution, Food Service, Supply Chain, and Wholesale.
 
 
   The Sysco catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -231,7 +278,7 @@ press:
 - date: ''
   title: 2023 ANNUAL REPORT
   url: https://investors.sysco.com/~/media/Files/S/Sysco-IR/documents/annual-reports/Sysco_2023-Annual-Report_Web.pdf
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Sysco Rate Limits
@@ -262,9 +309,26 @@ rules:
   slug: sysco-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
@@ -272,13 +336,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 52.3
+    contract_quality: 59.0
     developer_ergonomics: 33.3
     discoverability: 51.8
-    operational_transparency: 21.1
-  previous_composite: 35.0
+    operational_transparency: 19.0
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
@@ -292,8 +356,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

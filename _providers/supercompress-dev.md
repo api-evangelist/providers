@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: MCP (Machine-Callable Protocol) endpoint providing tools for prompt compression.
@@ -47,6 +51,7 @@ apis:
   slug: supercompress-mcp
 - baseURL: https://supercompress.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: 'supercompress-dev API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: supercompress-dev API
   slug: supercompress-dev-api
@@ -186,6 +191,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.supercompress.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/supercompress-dev/terms/supercompress-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supercompress-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supercompress-dev/privacy/supercompress-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supercompress-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supercompress-dev/eligibility/supercompress-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supercompress-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/supercompress-dev/ai-preferences/supercompress-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/supercompress-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/supercompress-dev/data-license/supercompress-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supercompress-dev-data-license.yml
 created: '2026-10-31'
 description: SuperCompress provides a cutting‑edge API that compresses prompts for large language models, reducing token usage and cost by up to 65 %. It enables developers to integrate context compression into chatbots, AI search, RAG pipelines, and agent workflows, offering a free tier of 1 M tokens per month and transparent pricing thereafter. The service runs on a secure, scalable platform and includes detailed documentation, quick‑start guides, and SDKs for easy adoption.
 image: https://supercompress.dev/assets/img/og-image-v4.png
@@ -225,15 +255,15 @@ overview: 'supercompress-dev is listed with 2 APIs on the [APIs.io](https://apis
   The supercompress-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  supercompress-dev''s developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  supercompress-dev''s developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 27 more developer resources.'
 plans:
-- name: Supercompress Dev Plans Pricing
+- name: supercompress-dev Plans Pricing
   plan_count: 0
   slug: supercompress-dev-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Supercompress Dev Rate Limits
+  name: supercompress-dev Rate Limits
   slug: supercompress-dev-rate-limits
 rules:
 - authorship: generated
@@ -249,24 +279,41 @@ rules:
     warn: 1
   slug: supercompress-dev-rules
 score:
-  band: thin
-  composite: 29.9
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 40.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.1
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 45.2
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 38.8
+    contract_quality: 28.9
+    developer_ergonomics: 64.3
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -280,10 +327,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -291,11 +338,11 @@ score:
 screenshot: https://apis.io/screenshots/supercompress-dev/supercompress-dev-2026-11-03T144034.png
 security:
 - kind: authentication
-  name: Supercompress Dev Authentication
+  name: supercompress-dev Authentication
   slug: supercompress-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Supercompress Dev Domain Security
+  name: supercompress-dev Domain Security
   slug: supercompress-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: supercompress-dev

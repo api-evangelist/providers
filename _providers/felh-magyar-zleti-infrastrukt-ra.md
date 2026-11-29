@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Authenticated, read-only REST/JSON API for company search and lookup, typeahead suggestions, single-company retrieval (by id or tax number), and domain WHOIS/RDAP lookups. Static bearer API-key auth (
@@ -90,6 +94,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://felho.hu/adatvedelem
+- group: commercial
+  href: https://artifacts.apis.io/felh-magyar-zleti-infrastrukt-ra/terms/felh-magyar-zleti-infrastrukt-ra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/felh-magyar-zleti-infrastrukt-ra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/felh-magyar-zleti-infrastrukt-ra/privacy/felh-magyar-zleti-infrastrukt-ra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/felh-magyar-zleti-infrastrukt-ra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/felh-magyar-zleti-infrastrukt-ra/eligibility/felh-magyar-zleti-infrastrukt-ra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/felh-magyar-zleti-infrastrukt-ra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/felh-magyar-zleti-infrastrukt-ra/ai-preferences/felh-magyar-zleti-infrastrukt-ra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/felh-magyar-zleti-infrastrukt-ra-ai-preferences.yml
 created: '2026-09-17'
 description: Hungarian business-infrastructure platform offering company information (registry data, financials, officers/owners, TEÁOR'25 activity codes), business verification and risk scoring, address/tax-number and bank routing lookups, and domain/WHOIS-RDAP tools. Provides an authenticated REST/JSON API and agent-native llms.txt artifacts. Operated by Verde Holding Kft.; data is drawn from the public Hungarian company register, published financial statements and the NAV VAT registry. Missing data is returned as null, never estimated.
 image: https://felho.hu/og
@@ -105,21 +129,32 @@ network: true
 overview: 'Felhő — Magyar üzleti infrastruktúra is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company Data, Business Verification, Domains, WHOIS/RDAP, and Hungary.
 
 
-  Felhő — Magyar üzleti infrastruktúra''s developer surface includes documentation, pricing, signup flow, and 7 more developer resources.'
+  Felhő — Magyar üzleti infrastruktúra''s developer surface includes documentation, pricing, signup flow, and 11 more developer resources.'
 plans:
-- name: Felh Magyar Zleti Infrastrukt Ra Plans Pricing
+- name: Felhő — Magyar üzleti infrastruktúra Plans Pricing
   plan_count: 3
   slug: felh-magyar-zleti-infrastrukt-ra-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Felh Magyar Zleti Infrastrukt Ra Rate Limits
+  name: Felhő — Magyar üzleti infrastruktúra Rate Limits
   slug: felh-magyar-zleti-infrastrukt-ra-rate-limits
 score:
   band: thin
-  composite: 37.5
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 35.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.7
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 58.0
     catalog_earned_first_party: 24.0
     catalog_gap: 57.0
@@ -127,12 +162,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 67.9
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -141,7 +176,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 37.5
+  previous_composite: 35.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -150,9 +185,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,11 +196,11 @@ score:
 screenshot: https://apis.io/screenshots/felh-magyar-zleti-infrastrukt-ra/felh-magyar-zleti-infrastrukt-ra-2026-10-11T104439.png
 security:
 - kind: authentication
-  name: Felh Magyar Zleti Infrastrukt Ra Authentication
+  name: Felhő — Magyar üzleti infrastruktúra Authentication
   slug: felh-magyar-zleti-infrastrukt-ra-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Felh Magyar Zleti Infrastrukt Ra Domain Security
+  name: Felhő — Magyar üzleti infrastruktúra Domain Security
   slug: felh-magyar-zleti-infrastrukt-ra-domain-security
   summary_line: TLSv1.3
 slug: felh-magyar-zleti-infrastrukt-ra

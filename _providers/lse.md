@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: LSE operates its own SAML2 Shibboleth identity provider for staff, students and library resource access, registered in the UK Access Management Federation under entityID https://lse.ac.uk/idp with the
@@ -66,6 +70,7 @@ apis:
   slug: datacite-doi
 - baseURL: https://gate.library.lse.ac.uk/idp/shibboleth
   baseurl_source: declared
+  conformant_ops: 0
   description: IMS Global Learning Tools Interoperability 1.3 / LTI Advantage platform endpoints.
   name: London School of Economics and Political Science LTI API
   slug: lse-lti-api
@@ -170,17 +175,37 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/lse-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/lse/terms/lse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lse/privacy/lse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lse/eligibility/lse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lse/data-license/lse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lse-data-license.yml
 created: '2026-06-03'
 description: 'The London School of Economics and Political Science (LSE) is a public research university in London, United Kingdom, a member of the Russell Group and the University of London, ranked in the QS World University Rankings top 40 and specialised in the social sciences. LSE operates no public developer portal, no open data portal, no course-catalog or timetable API, and no official GitHub organisation — github.com/lse is an unrelated systems-programming lab. Re-profiled on 2026-08-19 against the operator axis, its genuinely institution-operated machine-readable footprint is two things: a SAML2 Shibboleth identity provider registered in the UK Access Management Federation under entityID https://lse.ac.uk/idp, and an IMS LTI 1.3 platform on its own Moodle VLE serving a live JWKS, OAuth 2.0 token endpoint and OIDC authorization endpoint. Everything else that appears to be an LSE API is a vendor contract running under an LSE tenancy — EPrints Services hosts the research repository,
   Ex Libris Primo VE the library discovery layer, Quartex the digital library, Epexio the archive catalogue, and DataCite the DOI registration. Those tenancies are real institutional facts and are recorded as such; the contracts behind them belong to the vendors, not to LSE.'
 examples:
 - key_count: 1
-  name: Lse Lti Jwks Response
+  name: London School of Economics and Political Science Lti Jwks Response
   slug: lse-lti-jwks-response
 finops:
 - has_sources: true
   method: generated
-  name: Lse Finops
+  name: London School of Economics and Political Science Finops
   primary_unit: ''
   service_category: Education
   slug: lse-finops
@@ -206,15 +231,15 @@ overview: 'London School of Economics and Political Science publishes 1 API cont
   The London School of Economics and Political Science catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  London School of Economics and Political Science''s developer surface includes authentication, engineering blog, and 20 more developer resources.'
+  London School of Economics and Political Science''s developer surface includes authentication, engineering blog, and 24 more developer resources.'
 plans:
-- name: Lse Plans Pricing
+- name: London School of Economics and Political Science Plans Pricing
   plan_count: 2
   slug: lse-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Lse Rate Limits
+  name: London School of Economics and Political Science Rate Limits
   slug: lse-rate-limits
 rules:
 - authorship: generated
@@ -231,9 +256,26 @@ rules:
   slug: lse-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.33
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 63.0
     catalog_earned_first_party: 5.0
     catalog_gap: 52.0
@@ -241,12 +283,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 28.8
-    contract_quality: 25.3
+    contract_quality: 28.0
     developer_ergonomics: 22.6
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -255,7 +297,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 27.1
+  previous_composite: 28.3
   provenance:
     conformance: first-party
     contracts:
@@ -268,9 +310,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -278,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/lse/lse-2026-06-20T184742.png
 security:
 - kind: authentication
-  name: Lse Authentication
+  name: London School of Economics and Political Science Authentication
   slug: lse-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Lse Domain Security
+  name: London School of Economics and Political Science Domain Security
   slug: lse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lse

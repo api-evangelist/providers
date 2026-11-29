@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Enterprise Reports API for Kahoot! 360 organizations. Exposes data on games, users, participants, organizations, and kahoots created by the organization. Uses OAuth 2.0 client_credentials at https://a
@@ -150,12 +154,37 @@ common:
   title: ''
   type: LlmsText
   url: https://kahoot.it/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kahoot/terms/kahoot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kahoot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kahoot/privacy/kahoot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kahoot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kahoot/compliance/kahoot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kahoot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kahoot/eligibility/kahoot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kahoot-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kahoot/data-license/kahoot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kahoot-data-license.yml
 created: '2026-05-23'
 description: Kahoot! is a game-based learning and engagement platform used in schools, businesses, and at home. Its primary surface is the Kahoot! consumer/teacher product and the Kahoot! 360 enterprise tier, with integrations into Microsoft Teams, Zoom, RingCentral, PowerPoint, Google Slides, and LMSs (Cornerstone, Docebo, TalentLMS, Litmos, RiseUp, 360Learning, Absorb). For Kahoot! 360 enterprise customers, a Reports API is available (OAuth 2.0 client_credentials) for pulling games, users, participants, organizations, and kahoots data, and Motimate (acquired by Kahoot!) exposes a separate gated Public API. Access to both APIs is provisioned by a customer success manager and not publicly self-serve.
 finops:
 - has_sources: false
   method: generated
-  name: Kahoot Finops
+  name: Kahoot! Finops
   primary_unit: ''
   service_category: API
   slug: kahoot-finops
@@ -169,21 +198,32 @@ network: true
 overview: 'Kahoot! is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Game-Based Learning, Education, Quiz, Engagement, and Enterprise Learning.
 
 
-  Kahoot!''s developer surface includes pricing, academy / training, engineering blog, GitHub presence, YouTube channel, and 19 more developer resources.'
+  Kahoot!''s developer surface includes pricing, academy / training, engineering blog, GitHub presence, YouTube channel, and 24 more developer resources.'
 plans:
-- name: Kahoot Plans Pricing
+- name: Kahoot! Plans Pricing
   plan_count: 1
   slug: kahoot-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Kahoot Rate Limits
+  name: Kahoot! Rate Limits
   slug: kahoot-rate-limits
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 24.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.75
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -191,21 +231,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 22.6
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 25.3
+    operational_transparency: 19.0
+  previous_composite: 26.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,15 +255,15 @@ score:
 screenshot: https://apis.io/screenshots/kahoot/kahoot-2026-06-20T183854.png
 security:
 - kind: domain-security
-  name: Kahoot Domain Security
+  name: Kahoot! Domain Security
   slug: kahoot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kahoot Vulnerability Disclosure
+  name: Kahoot! Vulnerability Disclosure
   slug: kahoot-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Kahoot Trust Center
+  name: Kahoot! Trust Center
   slug: kahoot-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: kahoot

@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,6 +97,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/metcash/
+- group: commercial
+  href: https://artifacts.apis.io/metcash/terms/metcash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metcash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metcash/privacy/metcash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metcash-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metcash/eligibility/metcash-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metcash-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/metcash/data-license/metcash-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metcash-data-license.yml
 created: '2026-10-21'
 description: Metcash Limited is Australia's leading wholesale distribution and marketing company, with a diversified business across food, grocery, hardware and liquor. It supplies and supports independent retailers under banners including IGA, Foodland, Campbells, Superior Food, Mitre 10, Home Hardware, Total Tools, Hardings Hardware, Cellarbrations, IGA Liquor and the Bottle-O, and operates the MetConnect retailer portal. Metcash is listed on the ASX. It was surfaced via the API Evangelist harvest backlog (australia-apidays-2026); no public developer API or documentation was identified on metcash.com.
 image: https://www.metcash.com/wp-content/uploads/2024/03/cropped-cropped-metcash-ltd-logo-sans-outline-192x192-1-192x192.png
@@ -104,26 +128,37 @@ network: true
 overview: 'Metcash is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wholesale, Grocery, Retail, and Hardware.
 
 
-  Metcash''s developer surface includes support, engineering blog, and 10 more developer resources.'
-random_paper: 21
+  Metcash''s developer surface includes support, engineering blog, and 14 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 8.1
+  band: emerging
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 12.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.61
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -137,7 +172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.8
+  previous_composite: 12.6
   provenance:
     mcp: derived
   regulatory:
@@ -145,9 +180,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

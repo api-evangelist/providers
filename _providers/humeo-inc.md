@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,26 @@ common:
   title: ''
   type: Careers
   url: https://mission.humeo.com/roles
+- group: commercial
+  href: https://artifacts.apis.io/humeo-inc/terms/humeo-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/humeo-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/humeo-inc/privacy/humeo-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/humeo-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/humeo-inc/eligibility/humeo-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/humeo-inc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/humeo-inc/data-license/humeo-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/humeo-inc-data-license.yml
 created: '2026-07-17'
 description: Humeo, INC. is a San Francisco-based applied AI research lab focused on creative intelligence, blending design, social science, and frontier AI research. Its products include VideoClaw, a desktop creative production agent that transforms existing media and automates media creation, and Studio, a web application for producing high-impact short-form video content. Humeo's research spans creative attunement, taste modeling, universal media transformation, world models of attention, and creative efficiency. The company is backed by 500 Global. As of this profile Humeo publishes no public API, developer portal, or documentation; VideoClaw is in private alpha with access granted by request.
 image: https://mission.humeo.com/img/humeo_vertical_black_header.svg
@@ -70,12 +94,23 @@ name: Humeo
 nav: Providers
 network: true
 overview: Humeo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Creative Intelligence, Generative Media, and Video.
-random_paper: 13
+random_paper: 17
 score:
   band: minimal
-  composite: 8.3
+  composite: 9.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 10.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.19
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -83,7 +118,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -96,15 +131,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 8.3
+  previous_composite: 9.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +149,7 @@ score:
 screenshot: https://apis.io/screenshots/humeo-inc/humeo-inc-2026-07-25T221706.png
 security:
 - kind: domain-security
-  name: Humeo Inc Domain Security
+  name: Humeo Domain Security
   slug: humeo-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: humeo-inc

@@ -1,0 +1,251 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 17.2
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Public API documented at the guides page. No machine‑readable contract was found; the documentation is HTML only.
+  name: Toolfound API
+  slug: toolfound-api
+- baseURL: https://toolfound.com
+  baseurl_source: declared
+  description: Toolfound API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-26); not the provider's own document.
+  name: Toolfound API
+  slug: toolfound-com-api
+artifact_total: 7
+common:
+- group: commercial
+  href: https://artifacts.apis.io/toolfound-com/plans/toolfound-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/toolfound-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/toolfound-com/rules/toolfound-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/toolfound-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/toolfound-com/json-ld/toolfound-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/toolfound-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/toolfound-com/vocabulary/toolfound-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/toolfound-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/toolfound-com/data-model/toolfound-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/toolfound-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/toolfound-com/conformance/toolfound-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/toolfound-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/toolfound-com/llms/toolfound-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/toolfound-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/toolfound-com/well-known/toolfound-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/toolfound-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/toolfound-com/hosts/toolfound-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/toolfound-com-hosts.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://toolfound.com/mcp
+- group: auth
+  href: https://artifacts.apis.io/toolfound-com/security/toolfound-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/toolfound-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://toolfound.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://toolfound.com/guides
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://toolfound.com/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://toolfound.com/legal/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://toolfound.com/legal/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://toolfound.com/mcp/security
+coverage:
+  checked: '2026-11-26'
+  detail: Documentation pages are HTML only and no OpenAPI or other machine‑readable contract could be located.
+  evidence:
+  - status: 200
+    url: https://toolfound.com/guides
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-26'
+description: Toolfound is a launch platform that helps developers and product teams publish their software tools, SaaS products, and AI applications. It provides a public listing, launch date scheduling, and visibility across a curated directory of launch platforms. Users can submit tools for free, upgrade to paid promotion, and integrate with the MCP server for automated listings and status updates.
+image: https://toolfound.com/opengraph-image-35z9bs?8a3cfaaac8be7559
+json_schemas:
+- name: PostApiMcpRequest
+  property_count: 4
+  slug: toolfound-com-post-api-mcp-request
+jsonld:
+- class_count: 1
+  name: Toolfound Com Context
+  property_count: 4
+  slug: toolfound-com-context
+layout: provider
+modified: '2026-11-26'
+name: Toolfound
+nav: Providers
+network: true
+overview: 'Toolfound is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Launch Platform, Software-as-a-Service, Developer Tools, Directory, and Startups.
+
+
+  The Toolfound catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Toolfound''s developer surface includes getting-started guide, documentation, pricing, and 14 more developer resources.'
+plans:
+- name: Toolfound Plans Pricing
+  plan_count: 4
+  slug: toolfound-com-plans-pricing
+random_paper: 24
+rules:
+- authorship: generated
+  effective_rule_count: 70
+  extends:
+  - spectral:oas
+  name: Toolfound API Rules
+  rule_count: 29
+  severity_counts:
+    error: 27
+    hint: 0
+    info: 1
+    warn: 1
+  slug: toolfound-com-rules
+score:
+  band: thin
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.31
+  coverage:
+    artifact_dirs: 15
+    catalog_earned: 60.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 54.9
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 19.9
+    developer_ergonomics: 21.4
+    discoverability: 64.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Toolfound Domain Security
+  slug: toolfound-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: toolfound-com
+tags:
+- Launch Platform
+- Software-as-a-Service
+- Developer Tools
+- Directory
+- Startups
+website: https://toolfound.com/
+---

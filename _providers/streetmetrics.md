@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://dashboard.streetmetrics.io/v3/public/
@@ -249,6 +253,26 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/streetmetrics-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/streetmetrics/terms/streetmetrics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/streetmetrics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/streetmetrics/privacy/streetmetrics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/streetmetrics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/streetmetrics/eligibility/streetmetrics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/streetmetrics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/streetmetrics/data-license/streetmetrics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/streetmetrics-data-license.yml
 created: '2026-07-17'
 description: StreetMetrics is an out-of-home (OOH) advertising measurement, planning, and attribution platform that gives operators, agencies, and brands data-driven tools to plan campaigns, track delivery in near real-time across 1.6M+ OOH units, and measure business outcomes from outdoor advertising. Its SmartSearch planning intelligence surfaces unit-level performance and audience insights, daily-refreshed impression measurement tracks delivery, and attribution connects OOH exposure to website visits, app opens, and in-store lift. StreetMetrics publishes a public REST API — the StreetMetrics Public API, documented at docs.streetmetrics.com and served from dashboard.streetmetrics.io/v3/public/ — covering campaigns, ad groups, assets, frames, creatives, markets, media, attribution studies, conversion pixels, and impression/demographic/uniques-and-frequency reporting. Authentication is a JWT bearer token minted from the same email and password used to sign in to the StreetMetrics platform,
   so API access follows a platform subscription rather than self-serve developer signup.
@@ -262,21 +286,21 @@ modified: '2026-08-12'
 name: StreetMetrics
 nav: Providers
 network: true
-overview: 'StreetMetrics publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Groups API, Assets API, Attribution Studies API, and 8 more. Tagged areas include Company, Advertising, Out-of-Home, Measurements, and Attribution.
+overview: 'StreetMetrics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Ad Groups API, Assets API, Attribution Studies API, and 8 more. Tagged areas include Company, Advertising, Out-of-Home, Measurements, and Attribution.
 
 
   The StreetMetrics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  StreetMetrics'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, changelog, and 25 more developer resources.'
+  StreetMetrics'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, changelog, and 29 more developer resources.'
 plans:
-- name: Streetmetrics Plans Pricing
+- name: StreetMetrics Plans Pricing
   plan_count: 0
   slug: streetmetrics-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Streetmetrics Rate Limits
+  name: StreetMetrics Rate Limits
   slug: streetmetrics-rate-limits
 rules:
 - authorship: generated
@@ -292,24 +316,41 @@ rules:
     warn: 8
   slug: streetmetrics-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.28
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 44.9
+    contract_quality: 50.7
     developer_ergonomics: 49.4
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 36.1
+    operational_transparency: 19.0
+  previous_composite: 42.3
   provenance:
     conformance: derived
     contracts:
@@ -324,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -334,11 +375,11 @@ score:
 screenshot: https://apis.io/screenshots/streetmetrics/streetmetrics-2026-08-17T082138.png
 security:
 - kind: authentication
-  name: Streetmetrics Authentication
+  name: StreetMetrics Authentication
   slug: streetmetrics-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Streetmetrics Domain Security
+  name: StreetMetrics Domain Security
   slug: streetmetrics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

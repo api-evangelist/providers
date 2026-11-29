@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 109
   human_in_the_loop: 0
-  name: Bioflyte Agentic Access
+  name: BioFlyte Agentic Access
   operation_count: 147
   slug: bioflyte-agentic-access
   summary_line: 147 operations · 109 acting
@@ -293,6 +297,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bioflyte/terms/bioflyte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bioflyte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bioflyte/privacy/bioflyte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bioflyte-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bioflyte/eligibility/bioflyte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bioflyte-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bioflyte/ai-preferences/bioflyte-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bioflyte-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bioflyte/data-license/bioflyte-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bioflyte-data-license.yml
 created: '2026-08-07'
 description: 'BioFlyte, Inc. is an Albuquerque, New Mexico based biodefense instrument company founded in 2020 by Charles Call that commercializes a fieldable class of aerosol time-of-flight mass spectrometers for identifying airborne biological and low-volatility chemical threats. Its BioTOF z200 bioaerosol identifier autonomously collects, detects and identifies airborne biothreats for critical-infrastructure sites such as airports, arenas, transit hubs and federal buildings, and its MailScreen z200 workstation identifies hazardous biological powders in mail and parcels. The instruments pair an aerosol sample collector with robotic sample handling, archiving and UV-laser ionization, then match the resulting mass spectra against a threat library using AI/ML algorithms; the threat library and software updates are delivered through the cloud and the sensor is operated locally from a Windows-based tablet Command Console. BioFlyte has raised a $1.25M seed round (2020), a $6.1M Series A (2022)
   and a $5.4M Series B (2023), holds a U.S. Department of Homeland Security SAFETY Act Qualified Anti-Terrorism Technology designation and a U.S. Air Force SBIR Phase II contract, and has run deployments and pilots with Pittsburgh International Airport, SoBran and Los Alamos National Laboratory. BioFlyte publishes no developer program, API documentation, SDK, portal or pricing page. It does run two machine-readable API surfaces that a member of the public can reach: the fleet and alerting API behind its customer portal at portal.bioflyte.com, an ASP.NET Core service ("AdminWeb") whose OpenAPI 3.0.1 description is served openly at /swagger/v1/swagger.json even though every one of its 40 operations redirects an unauthenticated caller to a login page; and the anonymously readable WordPress REST API (wp/v2) on www.bioflyte.com, which serves the press-release newsroom, the Resources library of blog posts and whitepapers, the marketing pages, the media library, taxonomies and site search as JSON.'
@@ -302,14 +331,14 @@ modified: '2026-08-07'
 name: BioFlyte
 nav: Providers
 network: true
-overview: 'BioFlyte publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert API, Client API, Files API, and 7 more. Tagged areas include Company, Biodefense, Biothreat Detection, Mass Spectrometry, and Aerosol Monitoring.
+overview: 'BioFlyte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Alert API, Client API, Files API, and 7 more. Tagged areas include Company, Biodefense, Biothreat Detection, Mass Spectrometry, and Aerosol Monitoring.
 
 
   The BioFlyte catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BioFlyte''s developer surface includes authentication, engineering blog, product news, YouTube channel, and 24 more developer resources.'
-random_paper: 22
+  BioFlyte''s developer surface includes authentication, engineering blog, product news, YouTube channel, and 29 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -325,23 +354,40 @@ rules:
   slug: bioflyte-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.16
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 35.3
-    developer_ergonomics: 20.8
-    discoverability: 58.0
+    developer_ergonomics: 25.6
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 27.5
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -367,11 +413,11 @@ score:
 screenshot: https://apis.io/screenshots/bioflyte/bioflyte-2026-08-07T162453.png
 security:
 - kind: authentication
-  name: Bioflyte Authentication
+  name: BioFlyte Authentication
   slug: bioflyte-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bioflyte Domain Security
+  name: BioFlyte Domain Security
   slug: bioflyte-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

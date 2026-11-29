@@ -25,32 +25,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: false
+    onboarding_descriptor: false
+    openapi_examples: documented
+    operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
-  name: Youtube Agentic Access
+  name: YouTube Agentic Access
   operation_count: 91
   slug: youtube-agentic-access
   summary_line: 91 operations · 55 acting
-api_count: 5
+api_count: 38
 apis:
 - description: Manages sections that a channel has chosen to feature on its channel page, including inserting, updating, and deleting channel sections.
   name: Youtube Channel Sections API
@@ -58,17 +62,41 @@ apis:
 - description: Enables uploading a new banner image to a YouTube channel, returning the URL that identifies the uploaded image for use with the channels.update method.
   name: Youtube Channel Banners API
   slug: youtube-channel-banners-api
-- description: Provides access to channel membership data, allowing channel owners to retrieve a list of paying members who support the channel in exchange for exclusive benefits.
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: Provides access to channel membership data, allowing channel owners to retrieve a list of paying members who support the channel in exchange for exclusive benefits.
   name: Youtube Members API
+  phrasing_intents:
+  - id: youtube.members.list
+    intent: List a channel's members
+    question: Who are the members of my YouTube channel?
+  phrasing_ops: 1
   slug: youtube-members-api
 - description: Provides information about membership pricing tiers that a channel has set up, allowing retrieval of the levels that members can subscribe to.
   name: Youtube Memberships Levels API
   slug: youtube-memberships-levels-api
-- description: Manages custom video thumbnail images, enabling upload of a custom thumbnail image for a video that the authenticated user owns.
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: Manages custom video thumbnail images, enabling upload of a custom thumbnail image for a video that the authenticated user owns.
   name: Youtube Thumbnails API
+  phrasing_intents:
+  - id: youtube.thumbnails.set
+    intent: Set a video's thumbnail
+    question: How do I upload a custom thumbnail for a video?
+  phrasing_ops: 1
   slug: youtube-thumbnails-api
-- description: Manages images that display in the corner of a player during playback of a channel's videos, supporting upload and deletion of channel watermarks.
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: Manages images that display in the corner of a player during playback of a channel's videos, supporting upload and deletion of channel watermarks.
   name: Youtube Watermarks API
+  phrasing_intents:
+  - id: youtube.watermarks.unset
+    intent: Remove a channel watermark
+    question: How do I remove the watermark from a channel?
+  - id: youtube.watermarks.set
+    intent: Set a channel watermark
+    question: How do I upload and set a watermark image on a channel?
+  phrasing_ops: 2
   slug: youtube-watermarks-api
 - description: Retrieves a list of reasons that can be used to report abusive videos, supporting programmatic submission of video abuse reports.
   name: Youtube Video Abuse Report Reasons API
@@ -88,115 +116,535 @@ apis:
 - description: Provides an oEmbed-compliant endpoint that returns embed code and metadata for YouTube videos in JSON or XML format, enabling easy embedding of YouTube content on external websites.
   name: YouTube oEmbed API
   slug: youtube-oembed-api
-- baseURL: https://youtubeanalytics.googleapis.com
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations for managing analytics group definitions
-  name: Youtube Analytics Groups API
-  slug: youtube-analytics-groups-api
-- baseURL: https://youtubeanalytics.googleapis.com
+  description: The Activities API from YouTube — 1 operation(s) for activities.
+  name: YouTube Activities API
+  phrasing_intents:
+  - id: youtube.activities.list
+    intent: List a channel's activities
+    question: What videos has a channel posted recently?
+  phrasing_ops: 1
+  slug: youtube-activities-api
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations for retrieving YouTube Analytics reports and metrics
-  name: Youtube Analytics Reports API
-  slug: youtube-analytics-reports-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations related to YouTube video caption tracks
-  name: Youtube Captions API
+  description: The Captions API from YouTube — 2 operation(s) for captions.
+  name: YouTube Captions API
+  phrasing_intents:
+  - id: youtube.captions.update
+    intent: Update a caption track
+    question: Can I rename an existing caption track?
+  - id: youtube.captions.delete
+    intent: Delete a caption track
+    question: Can I remove a caption track from a video?
+  - id: youtube.captions.insert
+    intent: Upload closed captions for a video
+    question: How do I add captions to an uploaded video?
+  - id: youtube.captions.list
+    intent: List a video's captions
+    question: Which caption tracks exist for a video?
+  - id: youtube.captions.download
+    intent: Download a caption track
+    question: Can I download a caption track as SRT or VTT?
+  phrasing_ops: 5
   slug: youtube-captions-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations related to YouTube channel resources
-  name: Youtube Channels API
+  description: The ChannelBanners API from YouTube — 1 operation(s) for channelbanners.
+  name: YouTube Channel Banners API
+  phrasing_intents:
+  - id: youtube.channelBanners.insert
+    intent: Insert a channel banner image
+    question: How do I upload a banner image for a channel?
+  phrasing_ops: 1
+  slug: youtube-channelbanners-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Channels API from YouTube — 1 operation(s) for channels.
+  name: YouTube Channels API
+  phrasing_intents:
+  - id: youtube.channels.list
+    intent: List channels
+    question: How do I find the channel ID for a YouTube handle?
+  - id: youtube.channels.update
+    intent: Update a channel's details
+    question: How do I change a channel's description or branding?
+  phrasing_ops: 2
   slug: youtube-channels-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations related to individual YouTube comments
-  name: Youtube Comments API
+  description: The ChannelSections API from YouTube — 1 operation(s) for channelsections.
+  name: YouTube Channel Sections API
+  phrasing_intents:
+  - id: youtube.channelSections.insert
+    intent: Create a channel section
+    question: How do I add a new section to my channel's home page?
+  - id: youtube.channelSections.list
+    intent: List a channel's channel sections
+    question: Which channel sections are on my YouTube channel?
+  - id: youtube.channelSections.delete
+    intent: Delete a channel section
+    question: How do I remove a channel section from my channel?
+  - id: youtube.channelSections.update
+    intent: Update a channel section
+    question: How do I change the title or playlists of an existing channel section?
+  phrasing_ops: 4
+  slug: youtube-channelsections-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Comments API from YouTube — 3 operation(s) for comments.
+  name: YouTube Comments API
+  phrasing_intents:
+  - id: youtube.comments.markAsSpam
+    intent: Flag comments as spam
+    question: How do I mark a comment as spam?
+  - id: youtube.comments.insert
+    intent: Post a new comment on YouTube
+    question: How do I post a new comment through the YouTube Data API?
+  - id: youtube.comments.list
+    intent: List a comment thread
+    question: Can I see the replies to a video comment?
+  - id: youtube.comments.delete
+    intent: Delete a comment
+    question: How do I delete a comment?
+  - id: youtube.comments.update
+    intent: Edit a comment
+    question: Can I change the text of a comment I posted?
+  - id: youtube.comments.setModerationStatus
+    intent: Set a comment's moderation status
+    question: How do I approve a comment that's waiting for moderation?
+  phrasing_ops: 6
   slug: youtube-comments-api
 - baseURL: https://youtubeanalytics.googleapis.com
   baseurl_source: declared
-  description: Operations for managing items within analytics groups
-  name: Youtube Group Items API
-  slug: youtube-group-items-api
+  description: The Groups API from YouTube — 1 operation(s) for groups.
+  name: YouTube Groups API
+  phrasing_intents:
+  - id: youtubeAnalytics.groups.insert
+    intent: Create an analytics group
+    question: How do I create a new analytics group?
+  - id: youtubeAnalytics.groups.update
+    intent: Update an analytics group
+    question: How do I rename an analytics group?
+  - id: youtubeAnalytics.groups.list
+    intent: List analytics groups
+    question: Which analytics groups does the authenticated user own?
+  - id: youtubeAnalytics.groups.delete
+    intent: Delete an analytics group
+    question: How do I delete an analytics group?
+  phrasing_ops: 4
+  slug: youtube-groups-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The I18nLanguages API from YouTube — 1 operation(s) for i18nlanguages.
+  name: YouTube I18n Languages API
+  phrasing_intents:
+  - id: youtube.i18nLanguages.list
+    intent: List available i18n language codes
+    question: Which language codes can I use for captions and metadata?
+  phrasing_ops: 1
+  slug: youtube-i18nlanguages-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The I18nRegions API from YouTube — 1 operation(s) for i18nregions.
+  name: YouTube I18n Regions API
+  phrasing_intents:
+  - id: youtube.i18nRegions.list
+    intent: List supported country regions for localization
+    question: Which countries can I localize my YouTube content for?
+  phrasing_ops: 1
+  slug: youtube-i18nregions-api
+- baseURL: https://youtubereporting.googleapis.com
+  baseurl_source: declared
+  description: The Jobs API from YouTube — 4 operation(s) for jobs.
+  name: YouTube Jobs API
+  phrasing_intents:
+  - id: youtubereporting.jobs.get
+    intent: Get a reporting job
+    question: How do I look up a single reporting job by its ID?
+  - id: youtubereporting.jobs.delete
+    intent: Delete a reporting job
+    question: How do I delete a reporting job?
+  - id: youtubereporting.jobs.create
+    intent: Create a reporting job
+    question: How do I create a reporting job that generates a specific report type?
+  - id: youtubereporting.jobs.list
+    intent: List reporting jobs
+    question: Which reporting jobs have I created?
+  - id: youtubereporting.jobs.reports.get
+    intent: Get a report's metadata
+    question: How do I get the metadata of one report from a reporting job?
+  - id: youtubereporting.jobs.reports.list
+    intent: List reports from a job
+    question: What reports has a reporting job generated?
+  phrasing_ops: 6
+  slug: youtube-jobs-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The LiveBroadcasts API from YouTube — 4 operation(s) for livebroadcasts.
+  name: YouTube Live Broadcasts API
+  phrasing_intents:
+  - id: youtube.liveBroadcasts.insert
+    intent: Create a new live broadcast
+    question: How do I create a new live stream for a scheduled broadcast?
+  - id: youtube.liveBroadcasts.delete
+    intent: Delete a live broadcast
+    question: How do I delete a live broadcast I no longer need?
+  - id: youtube.liveBroadcasts.list
+    intent: List live broadcasts
+    question: Which live broadcasts are running on my channel right now?
+  - id: youtube.liveBroadcasts.update
+    intent: Update a live broadcast
+    question: How do I change the settings of a live broadcast I already created?
+  - id: youtube.liveBroadcasts.transition
+    intent: Transition a live broadcast to a status
+    question: How do I start or stop a live broadcast?
+  - id: youtube.liveBroadcasts.bind
+    intent: Bind a broadcast to a stream
+    question: How do I attach a live broadcast to a stream?
+  - id: youtube.liveBroadcasts.insertCuepoint
+    intent: Insert an ad cuepoint into a broadcast
+    question: How do I insert an ad cuepoint into a live broadcast?
+  phrasing_ops: 7
+  slug: youtube-livebroadcasts-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The LiveChatBans API from YouTube — 1 operation(s) for livechatbans.
+  name: YouTube Live Chat Bans API
+  phrasing_intents:
+  - id: youtube.liveChatBans.delete
+    intent: Unban a chat user
+    question: How do I lift a ban on a live chat user?
+  - id: youtube.liveChatBans.insert
+    intent: Ban a chat user from a live stream
+    question: How do I ban a viewer from a live chat?
+  phrasing_ops: 2
+  slug: youtube-livechatbans-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The LiveChatMessages API from YouTube — 2 operation(s) for livechatmessages.
+  name: YouTube Live Chat Messages API
+  phrasing_intents:
+  - id: youtube.liveChatMessages.delete
+    intent: Delete a live chat message
+    question: How do I delete a spam message from a live chat?
+  - id: youtube.liveChatMessages.insert
+    intent: Send a message to a live chat
+    question: How do I post a message to a live chat?
+  - id: youtube.liveChatMessages.list
+    intent: List live chat messages
+    question: How do I read the chat messages from a live stream?
+  - id: youtube.liveChatMessages.transition
+    intent: Transition a durable chat event
+    question: How do I move a durable chat event to a new status?
+  phrasing_ops: 4
+  slug: youtube-livechatmessages-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The LiveChatModerators API from YouTube — 1 operation(s) for livechatmoderators.
+  name: YouTube Live Chat Moderators API
+  phrasing_intents:
+  - id: youtube.liveChatModerators.delete
+    intent: Remove a live chat moderator
+    question: How do I remove a moderator from a live chat?
+  - id: youtube.liveChatModerators.insert
+    intent: Make a chat moderator
+    question: How do I make someone a chat moderator for my stream?
+  - id: youtube.liveChatModerators.list
+    intent: List a live chat's moderators
+    question: Who are the moderators of my live chat?
+  phrasing_ops: 3
+  slug: youtube-livechatmoderators-api
+- baseURL: https://youtubereporting.googleapis.com
+  baseurl_source: declared
+  description: The Media API from YouTube — 1 operation(s) for media.
+  name: YouTube Media API
+  phrasing_intents:
+  - id: youtubereporting.media.download
+    intent: Download a media file
+    question: How do I download a media file from a reporting report?
+  phrasing_ops: 1
+  slug: youtube-media-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The MembershipsLevels API from YouTube — 1 operation(s) for membershipslevels.
+  name: YouTube Memberships Levels API
+  phrasing_intents:
+  - id: youtube.membershipsLevels.list
+    intent: List a channel's membership pricing levels
+    question: What membership pricing levels does my YouTube channel offer to fans?
+  phrasing_ops: 1
+  slug: youtube-membershipslevels-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The PlaylistImages API from YouTube — 1 operation(s) for playlistimages.
+  name: YouTube Playlist Images API
+  phrasing_intents:
+  - id: youtube.playlistImages.insert
+    intent: Assign an image to a playlist
+    question: How do I set a custom image for a playlist?
+  - id: youtube.playlistImages.delete
+    intent: Remove an image from a playlist
+    question: How do I remove the image from a playlist?
+  - id: youtube.playlistImages.list
+    intent: List images assigned to playlists
+    question: Which images are assigned to a playlist?
+  - id: youtube.playlistImages.update
+    intent: Update an image assigned to a playlist
+    question: How do I change the image assigned to a playlist?
+  phrasing_ops: 4
+  slug: youtube-playlistimages-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Playlists API from YouTube — 1 operation(s) for playlists.
+  name: YouTube Playlists API
+  phrasing_intents:
+  - id: youtube.playlists.list
+    intent: List a channel's playlists
+    question: How do I list the playlists on a YouTube channel?
+  - id: youtube.playlists.update
+    intent: Update a playlist
+    question: How do I rename a playlist or change its description?
+  - id: youtube.playlists.insert
+    intent: Create a playlist
+    question: How do I create a new playlist on a channel?
+  - id: youtube.playlists.delete
+    intent: Delete a playlist
+    question: How do I delete a playlist?
+  phrasing_ops: 4
+  slug: youtube-playlists-api
 - baseURL: https://youtubeanalytics.googleapis.com
   baseurl_source: declared
-  description: Operations for managing YouTube Analytics groups
-  name: Youtube Groups API
-  slug: youtube-groups-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations related to internationalization resources
-  name: Youtube I18n API
-  slug: youtube-i18n-api
-- baseURL: https://youtubereporting.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing YouTube reporting jobs
-  name: Youtube Jobs API
-  slug: youtube-jobs-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations for managing YouTube live broadcast events
-  name: Youtube LiveBroadcasts API
-  slug: youtube-livebroadcasts-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations for managing messages in YouTube live chat
-  name: Youtube LiveChatMessages API
-  slug: youtube-livechatmessages-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations for managing moderators in YouTube live chat
-  name: Youtube LiveChatModerators API
-  slug: youtube-livechatmoderators-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations for managing items within playlists
-  name: Youtube Playlist Items API
-  slug: youtube-playlist-items-api
-- baseURL: https://www.googleapis.com/youtube/v3
-  baseurl_source: declared
-  description: Operations related to YouTube playlist resources
-  name: Youtube Playlists API
-  slug: youtube-playlists-api
-- baseURL: https://youtubereporting.googleapis.com
-  baseurl_source: declared
-  description: Operations for querying YouTube Analytics report data
-  name: Youtube Reports API
+  description: The Reports API from YouTube — 1 operation(s) for reports.
+  name: YouTube Reports API
+  phrasing_intents:
+  - id: youtubeAnalytics.reports.query
+    intent: Run a YouTube Analytics report
+    question: How do I pull a channel's views and watch time for last month?
+  phrasing_ops: 1
   slug: youtube-reports-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations for searching YouTube content
-  name: Youtube Search API
+  description: The Search API from YouTube — 1 operation(s) for search.
+  name: YouTube Search API
+  phrasing_intents:
+  - id: youtube.search.list
+    intent: Search videos, channels and playlists
+    question: How do I find videos matching a keyword?
+  phrasing_ops: 1
   slug: youtube-search-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations related to YouTube channel subscriptions
-  name: Youtube Subscriptions API
+  description: The Subscriptions API from YouTube — 1 operation(s) for subscriptions.
+  name: YouTube Subscriptions API
+  phrasing_intents:
+  - id: youtube.subscriptions.insert
+    intent: Subscribe to a channel
+    question: How do I subscribe to a YouTube channel?
+  - id: youtube.subscriptions.delete
+    intent: Unsubscribe from a channel
+    question: How do I unsubscribe from a channel?
+  - id: youtube.subscriptions.list
+    intent: List a user's subscriptions
+    question: Which channels am I subscribed to?
+  phrasing_ops: 3
   slug: youtube-subscriptions-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations related to YouTube video categories
-  name: Youtube VideoCategories API
+  description: The SuperChatEvents API from YouTube — 1 operation(s) for superchatevents.
+  name: YouTube Super Chat Events API
+  phrasing_intents:
+  - id: youtube.superChatEvents.list
+    intent: List Super Chat events
+    question: Which Super Chat events have happened on my channel?
+  phrasing_ops: 1
+  slug: youtube-superchatevents-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Tests API from YouTube — 1 operation(s) for tests.
+  name: YouTube Tests API
+  phrasing_intents:
+  - id: youtube.tests.insert
+    intent: Insert a test
+    question: How do I insert a test into the YouTube Data API?
+  phrasing_ops: 1
+  slug: youtube-tests-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The ThirdPartyLinks API from YouTube — 1 operation(s) for thirdpartylinks.
+  name: YouTube Third Party Links API
+  phrasing_intents:
+  - id: youtube.thirdPartyLinks.list
+    intent: List third-party links
+    question: Which third-party accounts are linked to my channel?
+  - id: youtube.thirdPartyLinks.update
+    intent: Update a third-party link
+    question: How do I change the status of a third-party link?
+  - id: youtube.thirdPartyLinks.delete
+    intent: Unlink a third-party account
+    question: How do I unlink a third-party account from my channel?
+  - id: youtube.thirdPartyLinks.insert
+    intent: Link a third-party account
+    question: How do I link my channel to a third-party account?
+  phrasing_ops: 4
+  slug: youtube-thirdpartylinks-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The VideoAbuseReportReasons API from YouTube — 1 operation(s) for videoabusereportreasons.
+  name: YouTube Video Abuse Report Reasons API
+  phrasing_intents:
+  - id: youtube.videoAbuseReportReasons.list
+    intent: List reasons for reporting videos
+    question: What reasons can I report a video for?
+  phrasing_ops: 1
+  slug: youtube-videoabusereportreasons-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The VideoCategories API from YouTube — 1 operation(s) for videocategories.
+  name: YouTube Video Categories API
+  phrasing_intents:
+  - id: youtube.videoCategories.list
+    intent: List video categories
+    question: What video categories can I use for tagging videos?
+  phrasing_ops: 1
   slug: youtube-videocategories-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations related to YouTube video resources
-  name: Youtube Videos API
+  description: The Videos API from YouTube — 5 operation(s) for videos.
+  name: YouTube Videos API
+  phrasing_intents:
+  - id: youtube.videos.insert
+    intent: Upload a video
+    question: How do I upload a new video to YouTube?
+  - id: youtube.videos.delete
+    intent: Delete a video
+    question: How do I remove a video from my channel?
+  - id: youtube.videos.update
+    intent: Update a video's details
+    question: How do I change a video's title or description?
+  - id: youtube.videos.list
+    intent: List videos
+    question: Which trending videos are in a given region?
+  - id: youtube.videos.reportAbuse
+    intent: Report a video as abusive
+    question: How do I report a video for abuse?
+  - id: youtube.videos.getRating
+    intent: Get my ratings on videos
+    question: What ratings have I given to specific videos?
+  - id: youtube.videos.rate
+    intent: Like or dislike a video
+    question: How do I like a video?
+  - id: youtube.videos.batchGetStats
+    intent: Get statistics for several videos
+    question: How do I get view counts for a batch of videos?
+  phrasing_ops: 8
   slug: youtube-videos-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations related to YouTube comment threads
+  description: The VideoTrainability API from YouTube — 1 operation(s) for videotrainability.
+  name: YouTube Video Trainability API
+  phrasing_intents:
+  - id: youtube.videoTrainability.get
+    intent: Get a video's trainability status
+    question: Is a given video eligible for training?
+  phrasing_ops: 1
+  slug: youtube-videotrainability-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Youtube API from YouTube — 1 operation(s) for youtube.
+  name: YouTube YouTube API
+  phrasing_intents:
+  - id: youtube.youtube.v3.liveChat.messages.stream
+    intent: Stream live chat messages
+    question: How do I stream live chat messages from a live stream?
+  phrasing_ops: 1
+  slug: youtube-youtube-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Abuse Reports API from YouTube — 1 operation(s) for abuse reports.
+  name: YouTube Abuse Reports API
+  phrasing_intents:
+  - id: youtube.abuseReports.insert
+    intent: Report abusive content
+    question: How do I report a video or channel for abuse?
+  phrasing_ops: 1
+  slug: youtube-abuse-reports-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Comment Threads API from YouTube — 1 operation(s) for comment threads.
   name: YouTube Comment Threads API
+  phrasing_intents:
+  - id: youtube.commentThreads.list
+    intent: List comment threads on a video
+    question: How do I see all comments and replies on a video?
+  - id: youtube.commentThreads.insert
+    intent: Post a new comment thread
+    question: How do I start a new comment thread on a video?
+  phrasing_ops: 2
   slug: youtube-comment-threads-api
-- baseURL: https://www.googleapis.com/youtube/v3
+- baseURL: https://youtubeanalytics.googleapis.com
   baseurl_source: declared
-  description: Operations for managing YouTube live video streams
+  description: The Group Items API from YouTube — 1 operation(s) for group items.
+  name: YouTube Group Items API
+  phrasing_intents:
+  - id: youtubeAnalytics.groupItems.delete
+    intent: Remove an item from a group
+    question: How do I take a video out of a group?
+  - id: youtubeAnalytics.groupItems.list
+    intent: List items in a group
+    question: What videos or channels are in a particular group?
+  - id: youtubeAnalytics.groupItems.insert
+    intent: Add an item to a group
+    question: How do I add a video to a group?
+  phrasing_ops: 3
+  slug: youtube-group-items-api
+- baseURL: https://youtube.googleapis.com
+  baseurl_source: declared
+  description: The Live Streams API from YouTube — 1 operation(s) for live streams.
   name: YouTube Live Streams API
+  phrasing_intents:
+  - id: youtube.liveStreams.delete
+    intent: Delete a live stream
+    question: How do I delete a live stream I no longer use?
+  - id: youtube.liveStreams.insert
+    intent: Create a live stream
+    question: How do I create a new live stream for my channel?
+  - id: youtube.liveStreams.list
+    intent: List my live streams
+    question: Which live streams are set up on my channel?
+  - id: youtube.liveStreams.update
+    intent: Update a live stream
+    question: How do I change the settings of an existing live stream?
+  phrasing_ops: 4
   slug: youtube-live-streams-api
-- baseURL: https://youtubereporting.googleapis.com/v1
+- baseURL: https://youtube.googleapis.com
   baseurl_source: declared
-  description: Operations for listing available report types
+  description: The Playlist Items API from YouTube — 1 operation(s) for playlist items.
+  name: YouTube Playlist Items API
+  phrasing_intents:
+  - id: youtube.playlistItems.update
+    intent: Update a playlist item
+    question: How do I change the description of a video in a playlist?
+  - id: youtube.playlistItems.list
+    intent: List items in a playlist
+    question: Which videos are in a particular playlist?
+  - id: youtube.playlistItems.delete
+    intent: Remove a video from a playlist
+    question: How do I remove a video from a playlist?
+  - id: youtube.playlistItems.insert
+    intent: Add a video to a playlist
+    question: How do I add a video to a playlist?
+  phrasing_ops: 4
+  slug: youtube-playlist-items-api
+- baseURL: https://youtubereporting.googleapis.com
+  baseurl_source: declared
+  description: The Report Types API from YouTube — 1 operation(s) for report types.
   name: YouTube Report Types API
+  phrasing_intents:
+  - id: youtubereporting.reportTypes.list
+    intent: List report types
+    question: Which report types can I use to create reporting jobs?
+  phrasing_ops: 1
   slug: youtube-report-types-api
 arazzos:
 - description: Read a channel, list the comment threads on its discussion, and reply to the first thread.
@@ -256,7 +704,7 @@ arazzos:
 - description: Pull a video's statistics, its top comment thread, and the replies under that thread's top comment.
   name: YouTube Video Engagement Report
   slug: youtube-video-engagement-report-workflow
-artifact_total: 442
+artifact_total: 508
 asyncapis:
 - description: ''
   name: Youtube Push Notifications
@@ -359,10 +807,14 @@ collections:
   name: YouTube Analytics Analytics Groups Videos API
   slug: open-youtube-videos-api
 common:
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits
 - group: operate
   title: ''
   type: Deprecation
-  url: https://developers.google.com/youtube/terms/deprecation-policy
+  url: https://developers.google.com/youtube/v3/revision_history
 - group: operate
   href: https://artifacts.apis.io/youtube/rate-limits/youtube-rate-limits.yml
   title: ''
@@ -819,311 +1271,331 @@ common:
   title: ''
   type: Blog
   url: https://blog.youtube/rss/
+- group: commercial
+  href: https://artifacts.apis.io/youtube/terms/youtube-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/youtube-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/youtube/privacy/youtube-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/youtube-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/youtube/eligibility/youtube-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/youtube-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/youtube/data-license/youtube-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/youtube-data-license.yml
 created: '2025-07-29'
 description: YouTube APIs provide programmatic access to YouTube data including videos, playlists, channels, user interactions, live streaming, analytics, captions, and embedded player controls.
 examples:
 - key_count: 3
-  name: Youtube Analytics Column Header Example
+  name: YouTube Analytics Column Header Example
   slug: youtube-analytics-column-header-example
 - key_count: 1
-  name: Youtube Analytics Error Response Example
+  name: YouTube Analytics Error Response Example
   slug: youtube-analytics-error-response-example
 - key_count: 2
-  name: Youtube Analytics Group Content Details Example
+  name: YouTube Analytics Group Content Details Example
   slug: youtube-analytics-group-content-details-example
 - key_count: 5
-  name: Youtube Analytics Group Example
+  name: YouTube Analytics Group Example
   slug: youtube-analytics-group-example
 - key_count: 5
-  name: Youtube Analytics Group Item Example
+  name: YouTube Analytics Group Item Example
   slug: youtube-analytics-group-item-example
 - key_count: 3
-  name: Youtube Analytics Group Item List Response Example
+  name: YouTube Analytics Group Item List Response Example
   slug: youtube-analytics-group-item-list-response-example
 - key_count: 4
-  name: Youtube Analytics Group List Response Example
+  name: YouTube Analytics Group List Response Example
   slug: youtube-analytics-group-list-response-example
 - key_count: 3
-  name: Youtube Analytics Query Response Example
+  name: YouTube Analytics Query Response Example
   slug: youtube-analytics-query-response-example
 - key_count: 4
-  name: Youtube Data Caption Example
+  name: YouTube Data Caption Example
   slug: youtube-data-caption-example
 - key_count: 3
-  name: Youtube Data Caption List Response Example
+  name: YouTube Data Caption List Response Example
   slug: youtube-data-caption-list-response-example
 - key_count: 7
-  name: Youtube Data Channel Example
+  name: YouTube Data Channel Example
   slug: youtube-data-channel-example
 - key_count: 6
-  name: Youtube Data Channel List Response Example
+  name: YouTube Data Channel List Response Example
   slug: youtube-data-channel-list-response-example
 - key_count: 7
-  name: Youtube Data Channel Snippet Example
+  name: YouTube Data Channel Snippet Example
   slug: youtube-data-channel-snippet-example
 - key_count: 4
-  name: Youtube Data Channel Statistics Example
+  name: YouTube Data Channel Statistics Example
   slug: youtube-data-channel-statistics-example
 - key_count: 4
-  name: Youtube Data Comment Example
+  name: YouTube Data Comment Example
   slug: youtube-data-comment-example
 - key_count: 5
-  name: Youtube Data Comment List Response Example
+  name: YouTube Data Comment List Response Example
   slug: youtube-data-comment-list-response-example
 - key_count: 5
-  name: Youtube Data Comment Thread Example
+  name: YouTube Data Comment Thread Example
   slug: youtube-data-comment-thread-example
 - key_count: 5
-  name: Youtube Data Comment Thread List Response Example
+  name: YouTube Data Comment Thread List Response Example
   slug: youtube-data-comment-thread-list-response-example
 - key_count: 1
-  name: Youtube Data Error Response Example
+  name: YouTube Data Error Response Example
   slug: youtube-data-error-response-example
 - key_count: 3
-  name: Youtube Data I18N Language List Response Example
+  name: YouTube Data I18N Language List Response Example
   slug: youtube-data-i18n-language-list-response-example
 - key_count: 3
-  name: Youtube Data I18N Region List Response Example
+  name: YouTube Data I18N Region List Response Example
   slug: youtube-data-i18n-region-list-response-example
 - key_count: 2
-  name: Youtube Data Page Info Example
+  name: YouTube Data Page Info Example
   slug: youtube-data-page-info-example
 - key_count: 6
-  name: Youtube Data Playlist Example
+  name: YouTube Data Playlist Example
   slug: youtube-data-playlist-example
 - key_count: 6
-  name: Youtube Data Playlist Item Example
+  name: YouTube Data Playlist Item Example
   slug: youtube-data-playlist-item-example
 - key_count: 6
-  name: Youtube Data Playlist Item List Response Example
+  name: YouTube Data Playlist Item List Response Example
   slug: youtube-data-playlist-item-list-response-example
 - key_count: 6
-  name: Youtube Data Playlist List Response Example
+  name: YouTube Data Playlist List Response Example
   slug: youtube-data-playlist-list-response-example
 - key_count: 7
-  name: Youtube Data Search List Response Example
+  name: YouTube Data Search List Response Example
   slug: youtube-data-search-list-response-example
 - key_count: 4
-  name: Youtube Data Search Result Example
+  name: YouTube Data Search Result Example
   slug: youtube-data-search-result-example
 - key_count: 4
-  name: Youtube Data Subscription Example
+  name: YouTube Data Subscription Example
   slug: youtube-data-subscription-example
 - key_count: 6
-  name: Youtube Data Subscription List Response Example
+  name: YouTube Data Subscription List Response Example
   slug: youtube-data-subscription-list-response-example
 - key_count: 1
-  name: Youtube Live Error Response Example
+  name: YouTube Live Error Response Example
   slug: youtube-live-error-response-example
 - key_count: 12
-  name: Youtube Live Live Broadcast Content Details Example
+  name: YouTube Live Live Broadcast Content Details Example
   slug: youtube-live-live-broadcast-content-details-example
 - key_count: 7
-  name: Youtube Live Live Broadcast Example
+  name: YouTube Live Live Broadcast Example
   slug: youtube-live-live-broadcast-example
 - key_count: 6
-  name: Youtube Live Live Broadcast List Response Example
+  name: YouTube Live Live Broadcast List Response Example
   slug: youtube-live-live-broadcast-list-response-example
 - key_count: 11
-  name: Youtube Live Live Broadcast Snippet Example
+  name: YouTube Live Live Broadcast Snippet Example
   slug: youtube-live-live-broadcast-snippet-example
 - key_count: 5
-  name: Youtube Live Live Broadcast Status Example
+  name: YouTube Live Live Broadcast Status Example
   slug: youtube-live-live-broadcast-status-example
 - key_count: 5
-  name: Youtube Live Live Chat Message Example
+  name: YouTube Live Live Chat Message Example
   slug: youtube-live-live-chat-message-example
 - key_count: 7
-  name: Youtube Live Live Chat Message List Response Example
+  name: YouTube Live Live Chat Message List Response Example
   slug: youtube-live-live-chat-message-list-response-example
 - key_count: 4
-  name: Youtube Live Live Chat Moderator Example
+  name: YouTube Live Live Chat Moderator Example
   slug: youtube-live-live-chat-moderator-example
 - key_count: 6
-  name: Youtube Live Live Chat Moderator List Response Example
+  name: YouTube Live Live Chat Moderator List Response Example
   slug: youtube-live-live-chat-moderator-list-response-example
 - key_count: 2
-  name: Youtube Live Live Stream Content Details Example
+  name: YouTube Live Live Stream Content Details Example
   slug: youtube-live-live-stream-content-details-example
 - key_count: 7
-  name: Youtube Live Live Stream Example
+  name: YouTube Live Live Stream Example
   slug: youtube-live-live-stream-example
 - key_count: 6
-  name: Youtube Live Live Stream List Response Example
+  name: YouTube Live Live Stream List Response Example
   slug: youtube-live-live-stream-list-response-example
 - key_count: 5
-  name: Youtube Live Live Stream Snippet Example
+  name: YouTube Live Live Stream Snippet Example
   slug: youtube-live-live-stream-snippet-example
 - key_count: 2
-  name: Youtube Live Live Stream Status Example
+  name: YouTube Live Live Stream Status Example
   slug: youtube-live-live-stream-status-example
 - key_count: 2
-  name: Youtube Live Page Info Example
+  name: YouTube Live Page Info Example
   slug: youtube-live-page-info-example
 - key_count: 6
-  name: Youtube Reporting Job Example
+  name: YouTube Reporting Job Example
   slug: youtube-reporting-job-example
 - key_count: 2
-  name: Youtube Reporting List Jobs Response Example
+  name: YouTube Reporting List Jobs Response Example
   slug: youtube-reporting-list-jobs-response-example
 - key_count: 2
-  name: Youtube Reporting List Report Types Response Example
+  name: YouTube Reporting List Report Types Response Example
   slug: youtube-reporting-list-report-types-response-example
 - key_count: 2
-  name: Youtube Reporting List Reports Response Example
+  name: YouTube Reporting List Reports Response Example
   slug: youtube-reporting-list-reports-response-example
 - key_count: 7
-  name: Youtube Reporting Report Example
+  name: YouTube Reporting Report Example
   slug: youtube-reporting-report-example
 - key_count: 4
-  name: Youtube Reporting Report Type Example
+  name: YouTube Reporting Report Type Example
   slug: youtube-reporting-report-type-example
 - key_count: 6
-  name: Youtube Youtubeanalyticsgroupitemsinsert Example
+  name: YouTube Youtubeanalyticsgroupitemsinsert Example
   slug: youtube-youtubeanalyticsgroupitemsinsert-example
 - key_count: 6
-  name: Youtube Youtubeanalyticsgroupitemslist Example
+  name: YouTube Youtubeanalyticsgroupitemslist Example
   slug: youtube-youtubeanalyticsgroupitemslist-example
 - key_count: 6
-  name: Youtube Youtubeanalyticsgroupsinsert Example
+  name: YouTube Youtubeanalyticsgroupsinsert Example
   slug: youtube-youtubeanalyticsgroupsinsert-example
 - key_count: 6
-  name: Youtube Youtubeanalyticsgroupslist Example
+  name: YouTube Youtubeanalyticsgroupslist Example
   slug: youtube-youtubeanalyticsgroupslist-example
 - key_count: 6
-  name: Youtube Youtubeanalyticsgroupsupdate Example
+  name: YouTube Youtubeanalyticsgroupsupdate Example
   slug: youtube-youtubeanalyticsgroupsupdate-example
 - key_count: 6
-  name: Youtube Youtubeanalyticsreportsquery Example
+  name: YouTube Youtubeanalyticsreportsquery Example
   slug: youtube-youtubeanalyticsreportsquery-example
 - key_count: 6
-  name: Youtube Youtubecaptionsinsert Example
+  name: YouTube Youtubecaptionsinsert Example
   slug: youtube-youtubecaptionsinsert-example
 - key_count: 6
-  name: Youtube Youtubecaptionslist Example
+  name: YouTube Youtubecaptionslist Example
   slug: youtube-youtubecaptionslist-example
 - key_count: 6
-  name: Youtube Youtubecaptionsupdate Example
+  name: YouTube Youtubecaptionsupdate Example
   slug: youtube-youtubecaptionsupdate-example
 - key_count: 6
-  name: Youtube Youtubechannelslist Example
+  name: YouTube Youtubechannelslist Example
   slug: youtube-youtubechannelslist-example
 - key_count: 6
-  name: Youtube Youtubechannelsupdate Example
+  name: YouTube Youtubechannelsupdate Example
   slug: youtube-youtubechannelsupdate-example
 - key_count: 6
-  name: Youtube Youtubecommentsinsert Example
+  name: YouTube Youtubecommentsinsert Example
   slug: youtube-youtubecommentsinsert-example
 - key_count: 6
-  name: Youtube Youtubecommentslist Example
+  name: YouTube Youtubecommentslist Example
   slug: youtube-youtubecommentslist-example
 - key_count: 6
-  name: Youtube Youtubecommentsupdate Example
+  name: YouTube Youtubecommentsupdate Example
   slug: youtube-youtubecommentsupdate-example
 - key_count: 6
-  name: Youtube Youtubecommentthreadsinsert Example
+  name: YouTube Youtubecommentthreadsinsert Example
   slug: youtube-youtubecommentthreadsinsert-example
 - key_count: 6
-  name: Youtube Youtubecommentthreadslist Example
+  name: YouTube Youtubecommentthreadslist Example
   slug: youtube-youtubecommentthreadslist-example
 - key_count: 6
-  name: Youtube Youtubecommentthreadsupdate Example
+  name: YouTube Youtubecommentthreadsupdate Example
   slug: youtube-youtubecommentthreadsupdate-example
 - key_count: 6
-  name: Youtube Youtubei18Nlanguageslist Example
+  name: YouTube Youtubei18Nlanguageslist Example
   slug: youtube-youtubei18nlanguageslist-example
 - key_count: 6
-  name: Youtube Youtubei18Nregionslist Example
+  name: YouTube Youtubei18Nregionslist Example
   slug: youtube-youtubei18nregionslist-example
 - key_count: 6
-  name: Youtube Youtubelivebroadcastsbind Example
+  name: YouTube Youtubelivebroadcastsbind Example
   slug: youtube-youtubelivebroadcastsbind-example
 - key_count: 6
-  name: Youtube Youtubelivebroadcastsinsert Example
+  name: YouTube Youtubelivebroadcastsinsert Example
   slug: youtube-youtubelivebroadcastsinsert-example
 - key_count: 6
-  name: Youtube Youtubelivebroadcastslist Example
+  name: YouTube Youtubelivebroadcastslist Example
   slug: youtube-youtubelivebroadcastslist-example
 - key_count: 6
-  name: Youtube Youtubelivebroadcaststransition Example
+  name: YouTube Youtubelivebroadcaststransition Example
   slug: youtube-youtubelivebroadcaststransition-example
 - key_count: 6
-  name: Youtube Youtubelivebroadcastsupdate Example
+  name: YouTube Youtubelivebroadcastsupdate Example
   slug: youtube-youtubelivebroadcastsupdate-example
 - key_count: 6
-  name: Youtube Youtubelivechatmessagesinsert Example
+  name: YouTube Youtubelivechatmessagesinsert Example
   slug: youtube-youtubelivechatmessagesinsert-example
 - key_count: 6
-  name: Youtube Youtubelivechatmessageslist Example
+  name: YouTube Youtubelivechatmessageslist Example
   slug: youtube-youtubelivechatmessageslist-example
 - key_count: 6
-  name: Youtube Youtubelivechatmoderatorsinsert Example
+  name: YouTube Youtubelivechatmoderatorsinsert Example
   slug: youtube-youtubelivechatmoderatorsinsert-example
 - key_count: 6
-  name: Youtube Youtubelivechatmoderatorslist Example
+  name: YouTube Youtubelivechatmoderatorslist Example
   slug: youtube-youtubelivechatmoderatorslist-example
 - key_count: 6
-  name: Youtube Youtubelivestreamsinsert Example
+  name: YouTube Youtubelivestreamsinsert Example
   slug: youtube-youtubelivestreamsinsert-example
 - key_count: 6
-  name: Youtube Youtubelivestreamslist Example
+  name: YouTube Youtubelivestreamslist Example
   slug: youtube-youtubelivestreamslist-example
 - key_count: 6
-  name: Youtube Youtubelivestreamsupdate Example
+  name: YouTube Youtubelivestreamsupdate Example
   slug: youtube-youtubelivestreamsupdate-example
 - key_count: 6
-  name: Youtube Youtubeplaylistitemsinsert Example
+  name: YouTube Youtubeplaylistitemsinsert Example
   slug: youtube-youtubeplaylistitemsinsert-example
 - key_count: 6
-  name: Youtube Youtubeplaylistitemslist Example
+  name: YouTube Youtubeplaylistitemslist Example
   slug: youtube-youtubeplaylistitemslist-example
 - key_count: 6
-  name: Youtube Youtubeplaylistsinsert Example
+  name: YouTube Youtubeplaylistsinsert Example
   slug: youtube-youtubeplaylistsinsert-example
 - key_count: 6
-  name: Youtube Youtubeplaylistslist Example
+  name: YouTube Youtubeplaylistslist Example
   slug: youtube-youtubeplaylistslist-example
 - key_count: 6
-  name: Youtube Youtubeplaylistsupdate Example
+  name: YouTube Youtubeplaylistsupdate Example
   slug: youtube-youtubeplaylistsupdate-example
 - key_count: 6
-  name: Youtube Youtubereportingjobscreate Example
+  name: YouTube Youtubereportingjobscreate Example
   slug: youtube-youtubereportingjobscreate-example
 - key_count: 6
-  name: Youtube Youtubereportingjobsget Example
+  name: YouTube Youtubereportingjobsget Example
   slug: youtube-youtubereportingjobsget-example
 - key_count: 6
-  name: Youtube Youtubereportingjobslist Example
+  name: YouTube Youtubereportingjobslist Example
   slug: youtube-youtubereportingjobslist-example
 - key_count: 6
-  name: Youtube Youtubereportingreportsget Example
+  name: YouTube Youtubereportingreportsget Example
   slug: youtube-youtubereportingreportsget-example
 - key_count: 6
-  name: Youtube Youtubereportingreportslist Example
+  name: YouTube Youtubereportingreportslist Example
   slug: youtube-youtubereportingreportslist-example
 - key_count: 6
-  name: Youtube Youtubereportingreporttypeslist Example
+  name: YouTube Youtubereportingreporttypeslist Example
   slug: youtube-youtubereportingreporttypeslist-example
 - key_count: 6
-  name: Youtube Youtubesearchlist Example
+  name: YouTube Youtubesearchlist Example
   slug: youtube-youtubesearchlist-example
 - key_count: 6
-  name: Youtube Youtubesubscriptionsinsert Example
+  name: YouTube Youtubesubscriptionsinsert Example
   slug: youtube-youtubesubscriptionsinsert-example
 - key_count: 6
-  name: Youtube Youtubesubscriptionslist Example
+  name: YouTube Youtubesubscriptionslist Example
   slug: youtube-youtubesubscriptionslist-example
 - key_count: 6
-  name: Youtube Youtubevideocategorieslist Example
+  name: YouTube Youtubevideocategorieslist Example
   slug: youtube-youtubevideocategorieslist-example
 - key_count: 6
-  name: Youtube Youtubevideosinsert Example
+  name: YouTube Youtubevideosinsert Example
   slug: youtube-youtubevideosinsert-example
 - key_count: 6
-  name: Youtube Youtubevideoslist Example
+  name: YouTube Youtubevideoslist Example
   slug: youtube-youtubevideoslist-example
 - key_count: 6
-  name: Youtube Youtubevideosupdate Example
+  name: YouTube Youtubevideosupdate Example
   slug: youtube-youtubevideosupdate-example
 features:
 - 'YouTube (Google): hundreds of services across Video Platform'
@@ -1138,7 +1610,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Youtube Finops
+  name: YouTube Finops
   primary_unit: ''
   service_category: Video Platform
   slug: youtube-finops
@@ -1160,6 +1632,12 @@ integrations:
 - description: Embed YouTube videos in Google Docs, Slides, and Sites for collaborative content.
   name: Google Workspace
 json_schemas:
+- name: AbuseReport
+  property_count: 4
+  slug: youtube-abuse-report
+- name: ActivityListResponse
+  property_count: 9
+  slug: youtube-activity-list-response
 - name: ColumnHeader
   property_count: 3
   slug: youtube-analytics-column-header
@@ -1187,6 +1665,12 @@ json_schemas:
 - name: AnalyticsReportResponse
   property_count: 3
   slug: youtube-analyticsreportresponse
+- name: BatchGetStatsResponse
+  property_count: 3
+  slug: youtube-batch-get-stats-response
+- name: CaptionListResponse
+  property_count: 5
+  slug: youtube-caption-list-response
 - name: Caption
   property_count: 4
   slug: youtube-caption
@@ -1196,9 +1680,21 @@ json_schemas:
 - name: CaptionSnippet
   property_count: 12
   slug: youtube-captionsnippet
+- name: ChannelBannerResource
+  property_count: 3
+  slug: youtube-channel-banner-resource
+- name: ChannelListResponse
+  property_count: 9
+  slug: youtube-channel-list-response
 - name: YouTube Channel
   property_count: 10
   slug: youtube-channel
+- name: ChannelSectionListResponse
+  property_count: 5
+  slug: youtube-channel-section-list-response
+- name: ChannelSection
+  property_count: 7
+  slug: youtube-channel-section
 - name: ChannelContentDetails
   property_count: 1
   slug: youtube-channelcontentdetails
@@ -1214,9 +1710,18 @@ json_schemas:
 - name: ColumnHeader
   property_count: 3
   slug: youtube-columnheader
+- name: CommentListResponse
+  property_count: 8
+  slug: youtube-comment-list-response
 - name: Comment
   property_count: 4
   slug: youtube-comment
+- name: CommentThreadListResponse
+  property_count: 8
+  slug: youtube-comment-thread-list-response
+- name: CommentThread
+  property_count: 5
+  slug: youtube-comment-thread
 - name: CommentListResponse
   property_count: 5
   slug: youtube-commentlistresponse
@@ -1235,6 +1740,9 @@ json_schemas:
 - name: CommentThreadSnippet
   property_count: 6
   slug: youtube-commentthreadsnippet
+- name: Cuepoint
+  property_count: 6
+  slug: youtube-cuepoint
 - name: CaptionListResponse
   property_count: 3
   slug: youtube-data-caption-list-response
@@ -1328,6 +1836,9 @@ json_schemas:
 - name: VideoStatus
   property_count: 6
   slug: youtube-data-video-status
+- name: EmptyResponse
+  property_count: 1
+  slug: youtube-empty-response
 - name: ErrorDetails
   property_count: 3
   slug: youtube-errordetails
@@ -1337,6 +1848,12 @@ json_schemas:
 - name: ErrorResponse
   property_count: 1
   slug: youtube-errorresponse
+- name: GdataMedia
+  property_count: 31
+  slug: youtube-gdata-media
+- name: GroupItem
+  property_count: 6
+  slug: youtube-group-item
 - name: Group
   property_count: 5
   slug: youtube-group
@@ -1368,14 +1885,38 @@ json_schemas:
   property_count: 2
   slug: youtube-groupupdaterequest
 - name: I18nLanguageListResponse
+  property_count: 5
+  slug: youtube-i18n-language-list-response
+- name: I18nRegionListResponse
+  property_count: 5
+  slug: youtube-i18n-region-list-response
+- name: I18nLanguageListResponse
   property_count: 3
   slug: youtube-i18nlanguagelistresponse
 - name: I18nRegionListResponse
   property_count: 3
   slug: youtube-i18nregionlistresponse
+- name: InvideoBranding
+  property_count: 5
+  slug: youtube-invideo-branding
 - name: Job
   property_count: 6
   slug: youtube-job
+- name: ListGroupItemsResponse
+  property_count: 4
+  slug: youtube-list-group-items-response
+- name: ListGroupsResponse
+  property_count: 5
+  slug: youtube-list-groups-response
+- name: ListJobsResponse
+  property_count: 2
+  slug: youtube-list-jobs-response
+- name: ListReportTypesResponse
+  property_count: 2
+  slug: youtube-list-report-types-response
+- name: ListReportsResponse
+  property_count: 2
+  slug: youtube-list-reports-response
 - name: ListJobsResponse
   property_count: 2
   slug: youtube-listjobsresponse
@@ -1385,6 +1926,27 @@ json_schemas:
 - name: ListReportTypesResponse
   property_count: 2
   slug: youtube-listreporttypesresponse
+- name: LiveBroadcastListResponse
+  property_count: 9
+  slug: youtube-live-broadcast-list-response
+- name: LiveBroadcast
+  property_count: 8
+  slug: youtube-live-broadcast
+- name: LiveChatBan
+  property_count: 4
+  slug: youtube-live-chat-ban
+- name: LiveChatMessageListResponse
+  property_count: 11
+  slug: youtube-live-chat-message-list-response
+- name: LiveChatMessage
+  property_count: 5
+  slug: youtube-live-chat-message
+- name: LiveChatModeratorListResponse
+  property_count: 9
+  slug: youtube-live-chat-moderator-list-response
+- name: LiveChatModerator
+  property_count: 4
+  slug: youtube-live-chat-moderator
 - name: ErrorResponse
   property_count: 1
   slug: youtube-live-error-response
@@ -1433,6 +1995,12 @@ json_schemas:
 - name: PageInfo
   property_count: 2
   slug: youtube-live-page-info
+- name: LiveStreamListResponse
+  property_count: 9
+  slug: youtube-live-stream-list-response
+- name: LiveStream
+  property_count: 7
+  slug: youtube-live-stream
 - name: LiveBroadcast
   property_count: 7
   slug: youtube-livebroadcast
@@ -1475,9 +2043,30 @@ json_schemas:
 - name: LiveStreamStatus
   property_count: 2
   slug: youtube-livestreamstatus
+- name: MemberListResponse
+  property_count: 8
+  slug: youtube-member-list-response
+- name: MembershipsLevelListResponse
+  property_count: 5
+  slug: youtube-memberships-level-list-response
 - name: PageInfo
   property_count: 2
   slug: youtube-pageinfo
+- name: PlaylistImageListResponse
+  property_count: 5
+  slug: youtube-playlist-image-list-response
+- name: PlaylistImage
+  property_count: 3
+  slug: youtube-playlist-image
+- name: PlaylistItemListResponse
+  property_count: 9
+  slug: youtube-playlist-item-list-response
+- name: PlaylistItem
+  property_count: 6
+  slug: youtube-playlist-item
+- name: PlaylistListResponse
+  property_count: 9
+  slug: youtube-playlist-list-response
 - name: Playlist
   property_count: 6
   slug: youtube-playlist
@@ -1515,6 +2104,9 @@ json_schemas:
   property_count: 2
   slug: youtube-playlistupdaterequest
 - name: QueryResponse
+  property_count: 4
+  slug: youtube-query-response
+- name: QueryResponse
   property_count: 3
   slug: youtube-queryresponse
 - name: Report
@@ -1545,6 +2137,9 @@ json_schemas:
   property_count: 4
   slug: youtube-resourceid
 - name: SearchListResponse
+  property_count: 10
+  slug: youtube-search-list-response
+- name: SearchListResponse
   property_count: 7
   slug: youtube-searchlistresponse
 - name: SearchResult
@@ -1553,6 +2148,9 @@ json_schemas:
 - name: SearchResultSnippet
   property_count: 6
   slug: youtube-searchresultsnippet
+- name: SubscriptionListResponse
+  property_count: 9
+  slug: youtube-subscription-list-response
 - name: Subscription
   property_count: 4
   slug: youtube-subscription
@@ -1568,15 +2166,48 @@ json_schemas:
 - name: SubscriptionSnippet
   property_count: 6
   slug: youtube-subscriptionsnippet
+- name: SuperChatEventListResponse
+  property_count: 8
+  slug: youtube-super-chat-event-list-response
+- name: TestItem
+  property_count: 5
+  slug: youtube-test-item
+- name: ThirdPartyLinkListResponse
+  property_count: 3
+  slug: youtube-third-party-link-list-response
+- name: ThirdPartyLink
+  property_count: 5
+  slug: youtube-third-party-link
 - name: Thumbnail
   property_count: 3
   slug: youtube-thumbnail
+- name: ThumbnailSetResponse
+  property_count: 5
+  slug: youtube-thumbnail-set-response
 - name: ThumbnailDetails
   property_count: 5
   slug: youtube-thumbnaildetails
+- name: VideoAbuseReportReasonListResponse
+  property_count: 5
+  slug: youtube-video-abuse-report-reason-list-response
+- name: VideoAbuseReport
+  property_count: 5
+  slug: youtube-video-abuse-report
+- name: VideoCategoryListResponse
+  property_count: 9
+  slug: youtube-video-category-list-response
+- name: VideoGetRatingResponse
+  property_count: 5
+  slug: youtube-video-get-rating-response
+- name: VideoListResponse
+  property_count: 9
+  slug: youtube-video-list-response
 - name: YouTube Video
   property_count: 10
   slug: youtube-video
+- name: VideoTrainability
+  property_count: 4
+  slug: youtube-video-trainability
 - name: VideoCategory
   property_count: 4
   slug: youtube-videocategory
@@ -1608,190 +2239,190 @@ json_schemas:
   property_count: 2
   slug: youtube-videoupdaterequest
 json_structures:
-- name: Youtube Analytics Column Header Structure
+- name: YouTube Analytics Column Header Structure
   property_count: 3
   slug: youtube-analytics-column-header-structure
-- name: Youtube Analytics Error Response Structure
+- name: YouTube Analytics Error Response Structure
   property_count: 1
   slug: youtube-analytics-error-response-structure
-- name: Youtube Analytics Group Content Details Structure
+- name: YouTube Analytics Group Content Details Structure
   property_count: 2
   slug: youtube-analytics-group-content-details-structure
-- name: Youtube Analytics Group Item List Response Structure
+- name: YouTube Analytics Group Item List Response Structure
   property_count: 3
   slug: youtube-analytics-group-item-list-response-structure
-- name: Youtube Analytics Group Item Structure
+- name: YouTube Analytics Group Item Structure
   property_count: 5
   slug: youtube-analytics-group-item-structure
-- name: Youtube Analytics Group List Response Structure
+- name: YouTube Analytics Group List Response Structure
   property_count: 4
   slug: youtube-analytics-group-list-response-structure
-- name: Youtube Analytics Group Structure
+- name: YouTube Analytics Group Structure
   property_count: 5
   slug: youtube-analytics-group-structure
-- name: Youtube Analytics Query Response Structure
+- name: YouTube Analytics Query Response Structure
   property_count: 3
   slug: youtube-analytics-query-response-structure
-- name: Youtube Data Caption List Response Structure
+- name: YouTube Data Caption List Response Structure
   property_count: 3
   slug: youtube-data-caption-list-response-structure
-- name: Youtube Data Caption Structure
+- name: YouTube Data Caption Structure
   property_count: 4
   slug: youtube-data-caption-structure
-- name: Youtube Data Channel List Response Structure
+- name: YouTube Data Channel List Response Structure
   property_count: 6
   slug: youtube-data-channel-list-response-structure
-- name: Youtube Data Channel Snippet Structure
+- name: YouTube Data Channel Snippet Structure
   property_count: 7
   slug: youtube-data-channel-snippet-structure
-- name: Youtube Data Channel Statistics Structure
+- name: YouTube Data Channel Statistics Structure
   property_count: 4
   slug: youtube-data-channel-statistics-structure
-- name: Youtube Data Channel Structure
+- name: YouTube Data Channel Structure
   property_count: 7
   slug: youtube-data-channel-structure
-- name: Youtube Data Comment List Response Structure
+- name: YouTube Data Comment List Response Structure
   property_count: 5
   slug: youtube-data-comment-list-response-structure
-- name: Youtube Data Comment Structure
+- name: YouTube Data Comment Structure
   property_count: 4
   slug: youtube-data-comment-structure
-- name: Youtube Data Comment Thread List Response Structure
+- name: YouTube Data Comment Thread List Response Structure
   property_count: 5
   slug: youtube-data-comment-thread-list-response-structure
-- name: Youtube Data Comment Thread Structure
+- name: YouTube Data Comment Thread Structure
   property_count: 5
   slug: youtube-data-comment-thread-structure
-- name: Youtube Data Error Response Structure
+- name: YouTube Data Error Response Structure
   property_count: 1
   slug: youtube-data-error-response-structure
-- name: Youtube Data I18N Language List Response Structure
+- name: YouTube Data I18N Language List Response Structure
   property_count: 3
   slug: youtube-data-i18n-language-list-response-structure
-- name: Youtube Data I18N Region List Response Structure
+- name: YouTube Data I18N Region List Response Structure
   property_count: 3
   slug: youtube-data-i18n-region-list-response-structure
-- name: Youtube Data Page Info Structure
+- name: YouTube Data Page Info Structure
   property_count: 2
   slug: youtube-data-page-info-structure
-- name: Youtube Data Playlist Item List Response Structure
+- name: YouTube Data Playlist Item List Response Structure
   property_count: 6
   slug: youtube-data-playlist-item-list-response-structure
-- name: Youtube Data Playlist Item Structure
+- name: YouTube Data Playlist Item Structure
   property_count: 6
   slug: youtube-data-playlist-item-structure
-- name: Youtube Data Playlist List Response Structure
+- name: YouTube Data Playlist List Response Structure
   property_count: 6
   slug: youtube-data-playlist-list-response-structure
-- name: Youtube Data Playlist Structure
+- name: YouTube Data Playlist Structure
   property_count: 6
   slug: youtube-data-playlist-structure
-- name: Youtube Data Search List Response Structure
+- name: YouTube Data Search List Response Structure
   property_count: 7
   slug: youtube-data-search-list-response-structure
-- name: Youtube Data Search Result Structure
+- name: YouTube Data Search Result Structure
   property_count: 4
   slug: youtube-data-search-result-structure
-- name: Youtube Data Subscription List Response Structure
+- name: YouTube Data Subscription List Response Structure
   property_count: 6
   slug: youtube-data-subscription-list-response-structure
-- name: Youtube Data Subscription Structure
+- name: YouTube Data Subscription Structure
   property_count: 4
   slug: youtube-data-subscription-structure
-- name: Youtube Data Video Category List Response Structure
+- name: YouTube Data Video Category List Response Structure
   property_count: 3
   slug: youtube-data-video-category-list-response-structure
-- name: Youtube Data Video Category Structure
+- name: YouTube Data Video Category Structure
   property_count: 4
   slug: youtube-data-video-category-structure
-- name: Youtube Data Video Content Details Structure
+- name: YouTube Data Video Content Details Structure
   property_count: 6
   slug: youtube-data-video-content-details-structure
-- name: Youtube Data Video List Response Structure
+- name: YouTube Data Video List Response Structure
   property_count: 6
   slug: youtube-data-video-list-response-structure
-- name: Youtube Data Video Player Structure
+- name: YouTube Data Video Player Structure
   property_count: 3
   slug: youtube-data-video-player-structure
-- name: Youtube Data Video Snippet Structure
+- name: YouTube Data Video Snippet Structure
   property_count: 11
   slug: youtube-data-video-snippet-structure
-- name: Youtube Data Video Statistics Structure
+- name: YouTube Data Video Statistics Structure
   property_count: 5
   slug: youtube-data-video-statistics-structure
-- name: Youtube Data Video Status Structure
+- name: YouTube Data Video Status Structure
   property_count: 6
   slug: youtube-data-video-status-structure
-- name: Youtube Data Video Structure
+- name: YouTube Data Video Structure
   property_count: 9
   slug: youtube-data-video-structure
-- name: Youtube Live Error Response Structure
+- name: YouTube Live Error Response Structure
   property_count: 1
   slug: youtube-live-error-response-structure
-- name: Youtube Live Live Broadcast Content Details Structure
+- name: YouTube Live Live Broadcast Content Details Structure
   property_count: 12
   slug: youtube-live-live-broadcast-content-details-structure
-- name: Youtube Live Live Broadcast List Response Structure
+- name: YouTube Live Live Broadcast List Response Structure
   property_count: 6
   slug: youtube-live-live-broadcast-list-response-structure
-- name: Youtube Live Live Broadcast Snippet Structure
+- name: YouTube Live Live Broadcast Snippet Structure
   property_count: 11
   slug: youtube-live-live-broadcast-snippet-structure
-- name: Youtube Live Live Broadcast Status Structure
+- name: YouTube Live Live Broadcast Status Structure
   property_count: 5
   slug: youtube-live-live-broadcast-status-structure
-- name: Youtube Live Live Broadcast Structure
+- name: YouTube Live Live Broadcast Structure
   property_count: 7
   slug: youtube-live-live-broadcast-structure
-- name: Youtube Live Live Chat Message List Response Structure
+- name: YouTube Live Live Chat Message List Response Structure
   property_count: 7
   slug: youtube-live-live-chat-message-list-response-structure
-- name: Youtube Live Live Chat Message Structure
+- name: YouTube Live Live Chat Message Structure
   property_count: 5
   slug: youtube-live-live-chat-message-structure
-- name: Youtube Live Live Chat Moderator List Response Structure
+- name: YouTube Live Live Chat Moderator List Response Structure
   property_count: 6
   slug: youtube-live-live-chat-moderator-list-response-structure
-- name: Youtube Live Live Chat Moderator Structure
+- name: YouTube Live Live Chat Moderator Structure
   property_count: 4
   slug: youtube-live-live-chat-moderator-structure
-- name: Youtube Live Live Stream Content Details Structure
+- name: YouTube Live Live Stream Content Details Structure
   property_count: 2
   slug: youtube-live-live-stream-content-details-structure
-- name: Youtube Live Live Stream List Response Structure
+- name: YouTube Live Live Stream List Response Structure
   property_count: 6
   slug: youtube-live-live-stream-list-response-structure
-- name: Youtube Live Live Stream Snippet Structure
+- name: YouTube Live Live Stream Snippet Structure
   property_count: 5
   slug: youtube-live-live-stream-snippet-structure
-- name: Youtube Live Live Stream Status Structure
+- name: YouTube Live Live Stream Status Structure
   property_count: 2
   slug: youtube-live-live-stream-status-structure
-- name: Youtube Live Live Stream Structure
+- name: YouTube Live Live Stream Structure
   property_count: 7
   slug: youtube-live-live-stream-structure
-- name: Youtube Live Page Info Structure
+- name: YouTube Live Page Info Structure
   property_count: 2
   slug: youtube-live-page-info-structure
-- name: Youtube Reporting Job Structure
+- name: YouTube Reporting Job Structure
   property_count: 6
   slug: youtube-reporting-job-structure
-- name: Youtube Reporting List Jobs Response Structure
+- name: YouTube Reporting List Jobs Response Structure
   property_count: 2
   slug: youtube-reporting-list-jobs-response-structure
-- name: Youtube Reporting List Report Types Response Structure
+- name: YouTube Reporting List Report Types Response Structure
   property_count: 2
   slug: youtube-reporting-list-report-types-response-structure
-- name: Youtube Reporting List Reports Response Structure
+- name: YouTube Reporting List Reports Response Structure
   property_count: 2
   slug: youtube-reporting-list-reports-response-structure
-- name: Youtube Reporting Report Structure
+- name: YouTube Reporting Report Structure
   property_count: 7
   slug: youtube-reporting-report-structure
-- name: Youtube Reporting Report Type Structure
+- name: YouTube Reporting Report Type Structure
   property_count: 4
   slug: youtube-reporting-report-type-structure
-- name: Youtube Structure
+- name: YouTube Structure
   property_count: 0
   slug: youtube-structure
 jsonld:
@@ -1820,21 +2451,21 @@ modified: '2026-06-20'
 name: YouTube
 nav: Providers
 network: true
-overview: 'YouTube publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics Groups API, Analytics Reports API, Captions API, and 31 more. Tagged areas include Video, YouTube, Google, Media, and Social.
+overview: 'YouTube publishes 38 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Members API, Thumbnails API, Watermarks API, and 44 more. Tagged areas include Video, YouTube, Google, Media, and Social.
 
 
   The YouTube catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  YouTube''s developer surface includes authentication, changelog, developer portal, getting-started guide, documentation, code examples, support, and 92 more developer resources.'
+  YouTube''s developer surface includes pricing, authentication, changelog, developer portal, getting-started guide, documentation, code examples, and 97 more developer resources.'
 plans:
-- name: Youtube Plans Pricing
+- name: YouTube Plans Pricing
   plan_count: 3
   slug: youtube-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Youtube Rate Limits
+  name: YouTube Rate Limits
   slug: youtube-rate-limits
 rules:
 - authorship: generated
@@ -1849,16 +2480,16 @@ rules:
     warn: 3
   slug: youtube-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: YouTube API Rules
-  rule_count: 67
+  rule_count: 65
   severity_counts:
-    error: 55
+    error: 54
     hint: 0
-    info: 1
-    warn: 11
+    info: 2
+    warn: 9
   slug: youtube-rules
 - authorship: generated
   effective_rule_count: 99
@@ -1873,42 +2504,59 @@ rules:
     warn: 23
   slug: youtube-spectral-rules
 scopes:
-- name: Youtube Scopes
+- name: YouTube Scopes
   scope_count: 7
   slug: youtube-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.6
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.29
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 61.0
+    artifact_dirs: 52
+    catalog_earned: 57.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 57.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: -0.5
   facets:
-    access_clarity: 50.0
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 73.3
+    contract_quality: 77.6
     developer_ergonomics: 67.3
     discoverability: 53.6
-    operational_transparency: 60.5
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.6
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 3
-      marker_coverage: 13.0
-      total: 23
+      marker_coverage: 62.1
+      total: 66
     mcp: derived
     skills: derived
   regulatory:
@@ -1917,8 +2565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1926,15 +2574,15 @@ score:
 screenshot: https://apis.io/screenshots/youtube/youtube-2026-06-20T201752.png
 security:
 - kind: authentication
-  name: Youtube Authentication
+  name: YouTube Authentication
   slug: youtube-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Youtube Domain Security
+  name: YouTube Domain Security
   slug: youtube-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Youtube Vulnerability Disclosure
+  name: YouTube Vulnerability Disclosure
   slug: youtube-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

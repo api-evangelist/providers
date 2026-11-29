@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 128
   human_in_the_loop: 0
@@ -411,6 +415,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/accruent-maintenance-connection-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/accruent/terms/accruent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accruent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accruent/privacy/accruent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accruent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accruent/compliance/accruent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accruent-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accruent/eligibility/accruent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accruent-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accruent/ai-preferences/accruent-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accruent-ai-preferences.yml
 created: '2026-09-06'
 description: Accruent is a workplace, facilities and asset management software company serving more than 10,000 customers in over 150 countries, with a portfolio spanning CMMS/EAM (Maintenance Connection), engineering document management (Meridian), IWMS and lease accounting (Lucernex), space and event scheduling (EMS), telecom and wireless site management (Siterra), and IoT condition monitoring (Observe). Its public API surface is an Azure API Management developer network at developer.accruent.com plus per-product REST APIs; the Maintenance Connection Web API is the only contract published without a login — a Swagger 2.0 document describing 255 operations across assets, work orders, parts, purchasing, labor and lookup tables. Every other product API (Siterra, Meridian Cloud, EMS Platform Services, Lucernex) is documented publicly but its machine-readable definition sits behind developer-program approval or a customer tenancy.
 finops:
@@ -431,13 +460,13 @@ modified: '2026-09-06'
 name: Accruent
 nav: Providers
 network: true
-overview: 'Accruent publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Documents API, Asset Images API, Asset Meter History API, and 40 more. Tagged areas include Facilities Management, Asset Management, CMMS, EAM, and Maintenance.
+overview: 'Accruent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Asset Documents API, Asset Images API, Asset Meter History API, and 40 more. Tagged areas include Facilities Management, Asset Management, CMMS, EAM, and Maintenance.
 
 
   The Accruent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accruent''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Accruent''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Accruent Plans Pricing
   plan_count: 8
@@ -445,7 +474,7 @@ plans:
 - name: Accruent Price Estimates
   plan_count: 0
   slug: accruent-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Accruent Rate Limits
@@ -465,9 +494,26 @@ rules:
   slug: accruent-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.48
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
@@ -475,13 +521,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 35.7
+    contract_quality: 38.9
     developer_ergonomics: 66.1
     discoverability: 57.1
-    operational_transparency: 47.4
-  previous_composite: 59.3
+    operational_transparency: 45.2
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -497,9 +543,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

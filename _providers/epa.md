@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 148
-  human_in_the_loop: 1
-  name: Epa Agentic Access
-  operation_count: 611
+- acting_count: 145
+  human_in_the_loop: 0
+  name: EPA — U.S. Environmental Protection Agency Agentic Access
+  operation_count: 607
   slug: epa-agentic-access
-  summary_line: 611 operations · 148 acting · 1 human-in-the-loop
+  summary_line: 607 operations · 145 acting
 api_count: 22
 apis:
 - description: Master inventory of EPA-regulated facilities cross-walked across air, water, waste, and drinking-water programs. Production query and submit endpoints require a NAAS account.
@@ -75,43 +79,23 @@ apis:
 - description: Chemical, hazard, bioactivity, and exposure data covering tens of thousands of chemicals. Includes Chemical, Bioactivity, Hazard, Exposure, and ToxRefDB endpoints.
   name: CTX — Center for Computational Toxicology and Exposure APIs
   slug: ctx-center-for-computational-toxicology-and-exposure-apis
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Account Type Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for account type codes.
   name: EPA — U.S. Environmental Protection Agency Account Type Codes API
   slug: epa-account-type-codes-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Accounts API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for accounts.
-  name: EPA — U.S. Environmental Protection Agency Accounts API
-  slug: epa-accounts-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Air Emission Testing API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for air emission testing.
   name: EPA — U.S. Environmental Protection Agency Air Emission Testing API
   slug: epa-air-emission-testing-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
-  description: The Allowance Compliance API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance compliance.
-  name: EPA — U.S. Environmental Protection Agency Allowance Compliance API
-  slug: epa-allowance-compliance-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Allowance Holdings API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance holdings.
-  name: EPA — U.S. Environmental Protection Agency Allowance Holdings API
-  slug: epa-allowance-holdings-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Allowance Transactions API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance transactions.
-  name: EPA — U.S. Environmental Protection Agency Allowance Transactions API
-  slug: epa-allowance-transactions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
   description: The Analysis Services API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for analysis services.
   name: EPA — U.S. Environmental Protection Agency Analysis Services API
   slug: epa-analysis-services-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Analyzer Ranges API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for analyzer ranges.
   name: EPA — U.S. Environmental Protection Agency Analyzer Ranges API
   slug: epa-analyzer-ranges-api
@@ -120,73 +104,38 @@ apis:
   description: Annual aggregated values.
   name: EPA — U.S. Environmental Protection Agency Annual Data API
   slug: epa-annual-data-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Appendix E Correlation Test Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e correlation test run.
   name: EPA — U.S. Environmental Protection Agency Appendix E Correlation Test Run API
   slug: epa-appendix-e-correlation-test-run-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Appendix E Correlation Test Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e correlation test summary.
   name: EPA — U.S. Environmental Protection Agency Appendix E Correlation Test Summary API
   slug: epa-appendix-e-correlation-test-summary-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Appendix E Heat Input From Gas API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e heat input from gas.
   name: EPA — U.S. Environmental Protection Agency Appendix E Heat Input From Gas API
   slug: epa-appendix-e-heat-input-from-gas-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Appendix E Heat Input From Oil API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e heat input from oil.
   name: EPA — U.S. Environmental Protection Agency Appendix E Heat Input From Oil API
   slug: epa-appendix-e-heat-input-from-oil-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Annual Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned annual emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Annual Emissions API
-  slug: epa-apportioned-annual-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Daily Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned daily emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Daily Emissions API
-  slug: epa-apportioned-daily-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Apportioned Emissions API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for apportioned emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Emissions API
   slug: epa-apportioned-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Hourly Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned hourly emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Hourly Emissions API
-  slug: epa-apportioned-hourly-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Hourly MATS Emissions API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for apportioned hourly mats emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Hourly MATS Emissions API
-  slug: epa-apportioned-hourly-mats-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Apportioned MATS Emissions API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for apportioned mats emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned MATS Emissions API
   slug: epa-apportioned-mats-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Monthly Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned monthly emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Monthly Emissions API
-  slug: epa-apportioned-monthly-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Ozone Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned ozone emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Ozone Emissions API
-  slug: epa-apportioned-ozone-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Apportioned Quarterly Emissions API from EPA — U.S. Environmental Protection Agency — 9 operation(s) for apportioned quarterly emissions.
-  name: EPA — U.S. Environmental Protection Agency Apportioned Quarterly Emissions API
-  slug: epa-apportioned-quarterly-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Attributes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for attributes.
   name: EPA — U.S. Environmental Protection Agency Attributes API
   slug: epa-attributes-api
@@ -195,18 +144,18 @@ apis:
   description: The Bap API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for bap.
   name: EPA — U.S. Environmental Protection Agency Bap API
   slug: epa-bap-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Bulk Files API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for bulk files.
   name: EPA — U.S. Environmental Protection Agency Bulk Files API
   slug: epa-bulk-files-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Calibration Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for calibration injection.
   name: EPA — U.S. Environmental Protection Agency Calibration Injection API
   slug: epa-calibration-injection-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Case Enforcement API from EPA — U.S. Environmental Protection Agency — 9 operation(s) for case enforcement.
   name: EPA — U.S. Environmental Protection Agency Case Enforcement API
   slug: epa-case-enforcement-api
@@ -215,18 +164,18 @@ apis:
   description: The CIP Indexing Services API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for cip indexing services.
   name: EPA — U.S. Environmental Protection Agency CIP Indexing Services API
   slug: epa-cip-indexing-services-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Codes & Descriptions API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for codes & descriptions.
   name: EPA — U.S. Environmental Protection Agency Codes & Descriptions API
   slug: epa-codes-descriptions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Comments API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for comments.
   name: EPA — U.S. Environmental Protection Agency Comments API
   slug: epa-comments-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Components API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for components.
   name: EPA — U.S. Environmental Protection Agency Components API
   slug: epa-components-api
@@ -235,8 +184,8 @@ apis:
   description: The Config API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for config.
   name: EPA — U.S. Environmental Protection Agency Config API
   slug: epa-config-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Configurations API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for configurations.
   name: EPA — U.S. Environmental Protection Agency Configurations API
   slug: epa-configurations-api
@@ -245,8 +194,8 @@ apis:
   description: The Contact API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for contact.
   name: EPA — U.S. Environmental Protection Agency Contact API
   slug: epa-contact-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Control Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for control codes.
   name: EPA — U.S. Environmental Protection Agency Control Codes API
   slug: epa-control-codes-api
@@ -255,13 +204,13 @@ apis:
   description: The Custom Search API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for custom search.
   name: EPA — U.S. Environmental Protection Agency Custom Search API
   slug: epa-custom-search-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Cycle Time Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for cycle time injection.
   name: EPA — U.S. Environmental Protection Agency Cycle Time Injection API
   slug: epa-cycle-time-injection-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Cycle Time Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for cycle time summary.
   name: EPA — U.S. Environmental Protection Agency Cycle Time Summary API
   slug: epa-cycle-time-summary-api
@@ -270,68 +219,53 @@ apis:
   description: Daily aggregated values.
   name: EPA — U.S. Environmental Protection Agency Daily Data API
   slug: epa-daily-data-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://data.epa.gov
+  baseurl_source: contract
   description: Generic Envirofacts REST data service supporting any program.table.
   name: EPA — U.S. Environmental Protection Agency Data Service API
   slug: epa-data-service-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Defaults API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for defaults.
   name: EPA — U.S. Environmental Protection Agency Defaults API
   slug: epa-defaults-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Detailed Facility Report API from EPA — U.S. Environmental Protection Agency — 47 operation(s) for detailed facility report.
   name: EPA — U.S. Environmental Protection Agency Detailed Facility Report API
   slug: epa-detailed-facility-report-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Effluent Charts API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for effluent charts.
   name: EPA — U.S. Environmental Protection Agency Effluent Charts API
   slug: epa-effluent-charts-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Emissions API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for emissions.
-  name: EPA — U.S. Environmental Protection Agency Emissions API
-  slug: epa-emissions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Emissions Compliance API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for emissions compliance.
-  name: EPA — U.S. Environmental Protection Agency Emissions Compliance API
-  slug: epa-emissions-compliance-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Emissions Views API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for emissions views.
   name: EPA — U.S. Environmental Protection Agency Emissions Views API
   slug: epa-emissions-views-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Facilities API from EPA — U.S. Environmental Protection Agency — 12 operation(s) for facilities.
-  name: EPA — U.S. Environmental Protection Agency Facilities API
-  slug: epa-facilities-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Facility Info API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for facility info.
   name: EPA — U.S. Environmental Protection Agency Facility Info API
   slug: epa-facility-info-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Facility Information API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for facility information.
   name: EPA — U.S. Environmental Protection Agency Facility Information API
   slug: epa-facility-information-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Flow Rata Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for flow rata run.
   name: EPA — U.S. Environmental Protection Agency Flow Rata Run API
   slug: epa-flow-rata-run-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Flow To Load Check API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for flow to load check.
   name: EPA — U.S. Environmental Protection Agency Flow To Load Check API
   slug: epa-flow-to-load-check-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Flow To Load Reference API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for flow to load reference.
   name: EPA — U.S. Environmental Protection Agency Flow To Load Reference API
   slug: epa-flow-to-load-reference-api
@@ -340,28 +274,28 @@ apis:
   description: The Formio API from EPA — U.S. Environmental Protection Agency — 43 operation(s) for formio.
   name: EPA — U.S. Environmental Protection Agency Formio API
   slug: epa-formio-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Formulas API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for formulas.
   name: EPA — U.S. Environmental Protection Agency Formulas API
   slug: epa-formulas-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Fuel Flow To Load Baseline API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for fuel flow to load baseline.
   name: EPA — U.S. Environmental Protection Agency Fuel Flow To Load Baseline API
   slug: epa-fuel-flow-to-load-baseline-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Fuel Flow To Load Test API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for fuel flow to load test.
   name: EPA — U.S. Environmental Protection Agency Fuel Flow To Load Test API
   slug: epa-fuel-flow-to-load-test-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Fuel Flowmeter Accuracy API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for fuel flowmeter accuracy.
   name: EPA — U.S. Environmental Protection Agency Fuel Flowmeter Accuracy API
   slug: epa-fuel-flowmeter-accuracy-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Fuel Type Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for fuel type codes.
   name: EPA — U.S. Environmental Protection Agency Fuel Type Codes API
   slug: epa-fuel-type-codes-api
@@ -370,23 +304,13 @@ apis:
   description: The Glossary API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for glossary.
   name: EPA — U.S. Environmental Protection Agency Glossary API
   slug: epa-glossary-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Health API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for health.
-  name: EPA — U.S. Environmental Protection Agency Health API
-  slug: epa-health-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Help API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for help.
-  name: EPA — U.S. Environmental Protection Agency Help API
-  slug: epa-help-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Hg Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for hg injection.
   name: EPA — U.S. Environmental Protection Agency Hg Injection API
   slug: epa-hg-injection-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Hg Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for hg summary.
   name: EPA — U.S. Environmental Protection Agency Hg Summary API
   slug: epa-hg-summary-api
@@ -395,18 +319,18 @@ apis:
   description: The How's My Waterway API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for how's my waterway.
   name: EPA — U.S. Environmental Protection Agency How's My Waterway API
   slug: epa-how-s-my-waterway-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The LEE Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for lee qualifications.
   name: EPA — U.S. Environmental Protection Agency LEE Qualifications API
   slug: epa-lee-qualifications-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Linearity Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for linearity injection.
   name: EPA — U.S. Environmental Protection Agency Linearity Injection API
   slug: epa-linearity-injection-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Linearity Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for linearity summary.
   name: EPA — U.S. Environmental Protection Agency Linearity Summary API
   slug: epa-linearity-summary-api
@@ -415,18 +339,18 @@ apis:
   description: Reference lookups (states, counties, sites, CBSAs, parameter classes, agencies).
   name: EPA — U.S. Environmental Protection Agency Lists API
   slug: epa-lists-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The LME Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for lme qualifications.
   name: EPA — U.S. Environmental Protection Agency LME Qualifications API
   slug: epa-lme-qualifications-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Loads API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for loads.
   name: EPA — U.S. Environmental Protection Agency Loads API
   slug: epa-loads-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Locations API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for locations.
   name: EPA — U.S. Environmental Protection Agency Locations API
   slug: epa-locations-api
@@ -440,23 +364,13 @@ apis:
   description: The Logout API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for logout.
   name: EPA — U.S. Environmental Protection Agency Logout API
   slug: epa-logout-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Lookups API from EPA — U.S. Environmental Protection Agency — 10 operation(s) for lookups.
-  name: EPA — U.S. Environmental Protection Agency Lookups API
-  slug: epa-lookups-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The MATS Methods API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for mats methods.
   name: EPA — U.S. Environmental Protection Agency MATS Methods API
   slug: epa-mats-methods-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
-  description: The Metadata API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for metadata.
-  name: EPA — U.S. Environmental Protection Agency Metadata API
-  slug: epa-metadata-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Methods API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for methods.
   name: EPA — U.S. Environmental Protection Agency Methods API
   slug: epa-methods-api
@@ -465,18 +379,18 @@ apis:
   description: Monitor metadata filtered by site, county, state, bounding box, or CBSA.
   name: EPA — U.S. Environmental Protection Agency Monitors API
   slug: epa-monitors-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Online Offline Calibration API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for online offline calibration.
   name: EPA — U.S. Environmental Protection Agency Online Offline Calibration API
   slug: epa-online-offline-calibration-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The PCT Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for pct qualifications.
   name: EPA — U.S. Environmental Protection Agency PCT Qualifications API
   slug: epa-pct-qualifications-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Plans API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for plans.
   name: EPA — U.S. Environmental Protection Agency Plans API
   slug: epa-plans-api
@@ -490,28 +404,28 @@ apis:
   description: The Pollutants API from EPA — U.S. Environmental Protection Agency — 6 operation(s) for pollutants.
   name: EPA — U.S. Environmental Protection Agency Pollutants API
   slug: epa-pollutants-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Program Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for program codes.
   name: EPA — U.S. Environmental Protection Agency Program Codes API
   slug: epa-program-codes-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Protocol Gas API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for protocol gas.
   name: EPA — U.S. Environmental Protection Agency Protocol Gas API
   slug: epa-protocol-gas-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The QA Certification API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for qa certification.
   name: EPA — U.S. Environmental Protection Agency QA Certification API
   slug: epa-qa-certification-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The QA Certification Event API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for qa certification event.
   name: EPA — U.S. Environmental Protection Agency QA Certification Event API
   slug: epa-qa-certification-event-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for qualifications.
   name: EPA — U.S. Environmental Protection Agency Qualifications API
   slug: epa-qualifications-api
@@ -525,58 +439,58 @@ apis:
   description: Quarterly aggregated values.
   name: EPA — U.S. Environmental Protection Agency Quarterly Data API
   slug: epa-quarterly-data-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Rata API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata.
   name: EPA — U.S. Environmental Protection Agency Rata API
   slug: epa-rata-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Rata Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata run.
   name: EPA — U.S. Environmental Protection Agency Rata Run API
   slug: epa-rata-run-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Rata Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata summary.
   name: EPA — U.S. Environmental Protection Agency Rata Summary API
   slug: epa-rata-summary-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Rata Traverse API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata traverse.
   name: EPA — U.S. Environmental Protection Agency Rata Traverse API
   slug: epa-rata-traverse-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Rectangular Duct WAF API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for rectangular duct waf.
   name: EPA — U.S. Environmental Protection Agency Rectangular Duct WAF API
   slug: epa-rectangular-duct-waf-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Relationships API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for relationships.
   name: EPA — U.S. Environmental Protection Agency Relationships API
   slug: epa-relationships-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Reporting Frequencies API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for reporting frequencies.
   name: EPA — U.S. Environmental Protection Agency Reporting Frequencies API
   slug: epa-reporting-frequencies-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Reporting Periods API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for reporting periods.
   name: EPA — U.S. Environmental Protection Agency Reporting Periods API
   slug: epa-reporting-periods-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Reports API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for reports.
   name: EPA — U.S. Environmental Protection Agency Reports API
   slug: epa-reports-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Resource Conservation and Recovery Act API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for resource conservation and recovery act.
   name: EPA — U.S. Environmental Protection Agency Resource Conservation and Recovery Act API
   slug: epa-resource-conservation-and-recovery-act-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: contract
   description: The Safe Drinking Water API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for safe drinking water.
   name: EPA — U.S. Environmental Protection Agency Safe Drinking Water API
   slug: epa-safe-drinking-water-api
@@ -585,8 +499,8 @@ apis:
   description: Raw sample observations.
   name: EPA — U.S. Environmental Protection Agency Sample Data API
   slug: epa-sample-data-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Spans API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for spans.
   name: EPA — U.S. Environmental Protection Agency Spans API
   slug: epa-spans-api
@@ -595,38 +509,38 @@ apis:
   description: The Status API from EPA — U.S. Environmental Protection Agency — 12 operation(s) for status.
   name: EPA — U.S. Environmental Protection Agency Status API
   slug: epa-status-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Support API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for support.
   name: EPA — U.S. Environmental Protection Agency Support API
   slug: epa-support-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The System Components API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for system components.
   name: EPA — U.S. Environmental Protection Agency System Components API
   slug: epa-system-components-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The System Fuel Flows API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for system fuel flows.
   name: EPA — U.S. Environmental Protection Agency System Fuel Flows API
   slug: epa-system-fuel-flows-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Systems API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for systems.
   name: EPA — U.S. Environmental Protection Agency Systems API
   slug: epa-systems-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Test Extension Exemption API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for test extension exemption.
   name: EPA — U.S. Environmental Protection Agency Test Extension Exemption API
   slug: epa-test-extension-exemption-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Test Qualification API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for test qualification.
   name: EPA — U.S. Environmental Protection Agency Test Qualification API
   slug: epa-test-qualification-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Test Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for test summary.
   name: EPA — U.S. Environmental Protection Agency Test Summary API
   slug: epa-test-summary-api
@@ -635,8 +549,8 @@ apis:
   description: Raw transaction-format exports.
   name: EPA — U.S. Environmental Protection Agency Transactions API
   slug: epa-transactions-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Transmitter Transducer Accuracy API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for transmitter transducer accuracy.
   name: EPA — U.S. Environmental Protection Agency Transmitter Transducer Accuracy API
   slug: epa-transmitter-transducer-accuracy-api
@@ -645,43 +559,43 @@ apis:
   description: The Treatment Technologies API from EPA — U.S. Environmental Protection Agency — 6 operation(s) for treatment technologies.
   name: EPA — U.S. Environmental Protection Agency Treatment Technologies API
   slug: epa-treatment-technologies-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Capacities API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit capacities.
   name: EPA — U.S. Environmental Protection Agency Unit Capacities API
   slug: epa-unit-capacities-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Controls API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit controls.
   name: EPA — U.S. Environmental Protection Agency Unit Controls API
   slug: epa-unit-controls-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Default Test API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for unit default test.
   name: EPA — U.S. Environmental Protection Agency Unit Default Test API
   slug: epa-unit-default-test-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Default Test Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for unit default test run.
   name: EPA — U.S. Environmental Protection Agency Unit Default Test Run API
   slug: epa-unit-default-test-run-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Fuels API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit fuels.
   name: EPA — U.S. Environmental Protection Agency Unit Fuels API
   slug: epa-unit-fuels-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Programs API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit programs.
   name: EPA — U.S. Environmental Protection Agency Unit Programs API
   slug: epa-unit-programs-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Unit Type Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit type codes.
   name: EPA — U.S. Environmental Protection Agency Unit Type Codes API
   slug: epa-unit-type-codes-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: contract
   description: The Units API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for units.
   name: EPA — U.S. Environmental Protection Agency Units API
   slug: epa-units-api
@@ -695,22 +609,112 @@ apis:
   description: The Utility Services API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for utility services.
   name: EPA — U.S. Environmental Protection Agency Utility Services API
   slug: epa-utility-services-api
-- baseURL: https://aqs.epa.gov/data/api
-  baseurl_source: declared
+- baseURL: https://data.epa.gov
+  baseurl_source: contract
   description: UV index hourly and daily forecast endpoints.
   name: EPA — U.S. Environmental Protection Agency UV Index API
   slug: epa-uv-index-api
-- baseURL: https://frsqueryprd-api.epa.gov/facilityiptqueryprd
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Accounts API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for accounts.
+  name: EPA — U.S. Environmental Protection Agency Accounts API
+  slug: epa-accounts-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Allowance Compliance API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance compliance.
+  name: EPA — U.S. Environmental Protection Agency Allowance Compliance API
+  slug: epa-allowance-compliance-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Allowance Holdings API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance holdings.
+  name: EPA — U.S. Environmental Protection Agency Allowance Holdings API
+  slug: epa-allowance-holdings-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Allowance Transactions API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance transactions.
+  name: EPA — U.S. Environmental Protection Agency Allowance Transactions API
+  slug: epa-allowance-transactions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Annual Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned annual emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Annual Emissions API
+  slug: epa-apportioned-annual-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Daily Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned daily emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Daily Emissions API
+  slug: epa-apportioned-daily-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Hourly Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned hourly emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Hourly Emissions API
+  slug: epa-apportioned-hourly-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Hourly MATS Emissions API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for apportioned hourly mats emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Hourly MATS Emissions API
+  slug: epa-apportioned-hourly-mats-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Monthly Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned monthly emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Monthly Emissions API
+  slug: epa-apportioned-monthly-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Ozone Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned ozone emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Ozone Emissions API
+  slug: epa-apportioned-ozone-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Apportioned Quarterly Emissions API from EPA — U.S. Environmental Protection Agency — 9 operation(s) for apportioned quarterly emissions.
+  name: EPA — U.S. Environmental Protection Agency Apportioned Quarterly Emissions API
+  slug: epa-apportioned-quarterly-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Emissions API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for emissions.
+  name: EPA — U.S. Environmental Protection Agency Emissions API
+  slug: epa-emissions-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Emissions Compliance API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for emissions compliance.
+  name: EPA — U.S. Environmental Protection Agency Emissions Compliance API
+  slug: epa-emissions-compliance-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Facilities API from EPA — U.S. Environmental Protection Agency — 12 operation(s) for facilities.
+  name: EPA — U.S. Environmental Protection Agency Facilities API
+  slug: epa-facilities-api
+- baseURL: https://data.epa.gov
   baseurl_source: declared
   description: GraphQL endpoint for complex queries beyond REST capabilities.
   name: EPA — U.S. Environmental Protection Agency Graph QL API
   slug: epa-graph-ql-api
+- baseURL: https://api.epa.gov/easey
+  baseurl_source: declared
+  description: The Health API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for health.
+  name: EPA — U.S. Environmental Protection Agency Health API
+  slug: epa-health-api
 - baseURL: https://frsqueryprd-api.epa.gov/facilityiptqueryprd
+  baseurl_source: declared
+  description: The Help API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for help.
+  name: EPA — U.S. Environmental Protection Agency Help API
+  slug: epa-help-api
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: declared
+  description: The Lookups API from EPA — U.S. Environmental Protection Agency — 10 operation(s) for lookups.
+  name: EPA — U.S. Environmental Protection Agency Lookups API
+  slug: epa-lookups-api
+- baseURL: https://frsqueryprd-api.epa.gov/facilityiptqueryprd
+  baseurl_source: declared
+  description: The Metadata API from EPA — U.S. Environmental Protection Agency — 11 operation(s) for metadata.
+  name: EPA — U.S. Environmental Protection Agency Metadata API
+  slug: epa-metadata-api
+- baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Account registration.
   name: EPA — U.S. Environmental Protection Agency Signup API
   slug: epa-signup-api
-artifact_total: 2288
+artifact_total: 2291
 collections:
 - collection_type: postman
   name: EPA Air Quality System (AQS) Account Type Codes API
@@ -1547,6 +1551,146 @@ collections:
   name: US EPA How's My Waterway
   slug: open-mywaterway
 common:
+- group: design
+  href: https://artifacts.apis.io/epa/rules/epa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/epa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/epa/rules/epa-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/epa-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-mywaterway-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-mywaterway-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-envirofacts-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-envirofacts-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-elg-search-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-elg-search-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-sdw-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-sdw-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-rcra-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-rcra-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-effluent-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-effluent-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-dfr-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-dfr-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-cwa-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-cwa-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-case-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-case-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-all-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-all-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-echo-air-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-echo-air-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-csb-rebate-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-csb-rebate-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cip-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cip-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-streaming-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-streaming-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-qa-cert-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-qa-cert-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-monitor-plan-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-monitor-plan-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-master-data-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-master-data-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-facilities-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-facilities-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-emissions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-emissions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-camd-services-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-camd-services-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-cam-account-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-cam-account-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epa/json-ld/epa-aqs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epa-aqs-context.jsonld
+- group: operate
+  href: https://artifacts.apis.io/epa/lifecycle/epa-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/epa-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/epa/hosts/epa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/epa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/epa/integrations/epa-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/epa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/epa/vendors/epa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/epa-vendors.yml
 - group: other
   title: ''
   type: Developer Central
@@ -1614,11 +1758,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/epa/llms/epa-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/epa-llms.txt
 - group: other
   href: https://artifacts.apis.io/epa/overlays/epa-easey-emissions-mgmt-overlay.yaml
   title: ''
@@ -1688,26 +1827,14 @@ common:
   title: ''
   type: Blog
   url: https://www.epa.gov/newsroom
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/c/USEPAgov
 - group: other
   title: ''
   type: X
   url: https://twitter.com/EPA
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/u-s--environmental-protection-agency/
 - group: operate
   title: ''
   type: Support
   url: https://www.epa.gov/home/forms/contact-epa
-- group: operate
-  title: ''
-  type: Contact
-  url: https://www.epa.gov/aboutepa/forms/contact-us-about-epa
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -1756,6 +1883,31 @@ common:
   title: ''
   type: Portal
   url: https://www.epa.gov/enviro/envirofacts-data-service-api
+- group: commercial
+  href: https://artifacts.apis.io/epa/terms/epa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/epa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/epa/privacy/epa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/epa-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/epa/ai-preferences/epa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/epa-ai-preferences.yml
+coverage:
+  checked: '2026-11-17'
+  detail: EPA Easey API requires an API key and returns 403 for spec URLs.
+  evidence:
+  - status: 403
+    url: https://api.epa.gov/easey/account-mgmt/openapi.json
+  - status: 403
+    url: https://api.epa.gov/easey/camd-services/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-28'
 description: Web services, data products, and open data spanning the U.S. Environmental Protection Agency. Programmatic access to air quality, water quality, hazardous waste, toxic releases, facility compliance, power-sector emissions, computational toxicology, and watershed assessments through dozens of public APIs.
 examples:
@@ -3509,7 +3661,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Epa Finops
+  name: EPA — U.S. Environmental Protection Agency Finops
   primary_unit: ''
   service_category: ''
   slug: epa-finops
@@ -7352,21 +7504,21 @@ modified: '2026-05-29'
 name: EPA — U.S. Environmental Protection Agency
 nav: Providers
 network: true
-overview: 'EPA — U.S. Environmental Protection Agency publishes 136 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Type Codes API, Accounts API, Air Emission Testing API, and 133 more. Tagged areas include Government, Environmental, Open Data, Air Quality, and Water Quality.
+overview: 'EPA — U.S. Environmental Protection Agency publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 136 APIs, including Account Type Codes API, Air Emission Testing API, Analysis Services API, and 133 more. Tagged areas include Government, Environmental, Open Data, Air Quality, and Water Quality.
 
 
   The EPA — U.S. Environmental Protection Agency catalog on APIs.io includes 23 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  EPA — U.S. Environmental Protection Agency''s developer surface includes sandbox, signup flow, authentication, API reference, getting-started guide, documentation, engineering blog, and 40 more developer resources.'
+  EPA — U.S. Environmental Protection Agency''s developer surface includes sandbox, signup flow, authentication, API reference, getting-started guide, documentation, engineering blog, and 67 more developer resources.'
 plans:
-- name: Epa Plans Pricing
+- name: EPA — U.S. Environmental Protection Agency Plans Pricing
   plan_count: 0
   slug: epa-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 11
-  name: Epa Rate Limits
+  name: EPA — U.S. Environmental Protection Agency Rate Limits
   slug: epa-rate-limits
 rules:
 - authorship: generated
@@ -7394,45 +7546,69 @@ rules:
   slug: epa-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 13.3
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.3
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 72.0
+    artifact_dirs: 44
+    catalog_earned: 68.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 43.0
+    catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
-    contract_governance: 31.8
-    contract_quality: 64.1
+    access_clarity: 44.7
+    contract_governance: 45.5
+    contract_quality: 67.0
     developer_ergonomics: 83.9
-    discoverability: 78.6
-    operational_transparency: 18.4
+    discoverability: 71.4
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
-      callable: 94.4
+      callable: 92.7
       derived: 0
       marker_coverage: 0.0
       total: 127
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -7440,13 +7616,21 @@ score:
 screenshot: https://apis.io/screenshots/epa/epa-2026-06-20T180747.png
 security:
 - kind: authentication
-  name: Epa Authentication
+  name: EPA — U.S. Environmental Protection Agency Authentication
   slug: epa-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Epa Domain Security
+  name: EPA — U.S. Environmental Protection Agency Domain Security
   slug: epa-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: epa-detailed-facility-report-fetch-summary-and-csv
+  slug: epa-detailed-facility-report-fetch-summary-and-csv
+- name: epa-facilities-retrieve-details
+  slug: epa-facilities-retrieve-details
+- name: epa-facility-info-retrieve
+  slug: epa-facility-info-retrieve
 slug: epa
 solutions:
 - description: How's My Waterway, AirNow, and Insect Repellents are designed for consumer use.

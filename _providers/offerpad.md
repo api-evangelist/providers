@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 103
   human_in_the_loop: 0
@@ -241,6 +245,31 @@ common:
   title: ''
   type: DataModel
   url: data-model/offerpad-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/offerpad/terms/offerpad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/offerpad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/offerpad/privacy/offerpad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/offerpad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/offerpad/eligibility/offerpad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/offerpad-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/offerpad/ai-preferences/offerpad-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/offerpad-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/offerpad/data-license/offerpad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/offerpad-data-license.yml
 created: '2026-07-26'
 description: 'Offerpad Solutions Inc. (NYSE: OPAD), headquartered in Chandler, Arizona, is a United States iBuyer and licensed residential real estate brokerage that buys homes directly from sellers for cash, renovates them, and resells them, while also offering traditional listing services, a free local move, and a Renovate service. It sits in the middle of the US residential value chain as a principal-position buyer and MLS-participating brokerage in seventeen states, consuming licensed MLS listing data rather than publishing it. Offerpad''s API posture is honestly minimal: there is no developer portal, no published API documentation, and no self-serve API access of any kind. The developer., developers., api. and docs. subdomains do not resolve, and /developers, /api, /docs, /openapi.json, /swagger.json and /api-docs all return 404. Offerpad is NOT listed in the RESO certification directory, holds no RESO Web API or Data Dictionary certification, and serves no OData service document, $metadata
   document, or Universal Property Identifier. Its partner surfaces — the Direct+ investor-buyer program, the Powered By Offerpad agent partner portal, the homebuilder program and the vendor network — are human web portals gated behind an intake form and a Mutual Non-Disclosure Agreement, with no programmatic interface described anywhere. The only publicly callable, self-describing API on the domain is the stock WordPress REST API of the marketing site. Offerpad does, however, run a real versioned transaction API privately: helix.offerpad.com serves the customer identity, cash-offer transaction, contract, document and form endpoints behind the Offerpad Connect portal and mobile apps, and it publishes a live RFC 8414 authorization-server metadata document delegating to Okta — so Offerpad''s identity layer is machine discoverable while none of its business capability is documented, schema-backed or obtainable by a third party.'
@@ -254,14 +283,14 @@ modified: '2026-10-06'
 name: Offerpad
 nav: Providers
 network: true
-overview: 'Offerpad publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, United States, iBuyer, PropTech, and Property Listings.
+overview: 'Offerpad publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Real Estate, United States, iBuyer, PropTech, and Property Listings.
 
 
   The Offerpad catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Offerpad''s developer surface includes authentication, developer portal, signup flow, engineering blog, support, and 37 more developer resources.'
-random_paper: 23
+  Offerpad''s developer surface includes authentication, developer portal, signup flow, engineering blog, support, and 42 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -282,22 +311,39 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.7
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.43
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 35.1
+    developer_ergonomics: 39.9
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +351,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.7
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -316,9 +362,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for Contentrain Studio providing content generation and management features.
@@ -46,7 +50,7 @@ apis:
 - description: 'Contentrain API as documented publicly: 51 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Contentrain API
   slug: contentrain-io-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Contentrain Io Webhooks
@@ -175,6 +179,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: Contentrain provides open‑source developer tools and a Studio workflow that enable teams to govern AI‑generated UI copy, documentation and locale strings within Git repositories. It lets developers create, review and approve content changes through Git‑native models, and allows non‑developers to edit content in Studio while preserving branch, diff and validation controls.
+finops:
+- has_sources: true
+  method: derived
+  name: Contentrain Finops
+  primary_unit: seat
+  service_category: ''
+  slug: contentrain-io-finops
+  template: false
 image: https://contentrain.io/og-contentrain-1200x630.png
 json_schemas:
 - name: GetApiMediaV1ProjectidAssetsAssetidResponse
@@ -205,7 +217,7 @@ modified: '2026-11-04'
 name: Contentrain
 nav: Providers
 network: true
-overview: 'Contentrain is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Content Governance, Developer Tools, AI content, Studio Workflow, and Localization.
+overview: 'Contentrain is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Content Governance, Developer Tools, AI Content, Studio Workflow, and Localization.
 
 
   The Contentrain catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -213,10 +225,10 @@ overview: 'Contentrain is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
   Contentrain''s developer surface includes changelog, support, pricing, API reference, getting-started guide, documentation, and 19 more developer resources.'
 plans:
-- name: Contentrain Io Plans Pricing
+- name: Contentrain Plans Pricing
   plan_count: 4
   slug: contentrain-io-plans-pricing
-random_paper: 10
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -232,21 +244,40 @@ rules:
   slug: contentrain-io-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 42.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.11
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 69.8
+    artifact_dirs: 23
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 35.0
+    contract_quality: 35.7
     developer_ergonomics: 42.9
     discoverability: 64.3
-    operational_transparency: 39.5
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.8
   provenance:
     conformance: derived
     contracts:
@@ -261,22 +292,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Contentrain Io Domain Security
+  name: Contentrain Domain Security
   slug: contentrain-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: contentrain-io
 tags:
 - Content Governance
 - Developer Tools
-- AI content
+- AI Content
 - Studio Workflow
 - Localization
 website: https://contentrain.io/

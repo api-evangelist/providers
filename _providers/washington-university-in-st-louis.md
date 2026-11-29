@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: A free, open, community-curated knowledgebase of the clinical significance of variants in cancer, built and operated by The McDonnell Genome Institute at Washington University School of Medicine and r
@@ -193,13 +197,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/washington-university-in-st-louis/privacy/washington-university-in-st-louis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/washington-university-in-st-louis-privacy-policy.yml
 created: '2026-06-03'
 description: 'Washington University in St. Louis (WashU) is a private research university in St. Louis, Missouri, now presenting itself on washu.edu with the historic wustl.edu domain redirecting to it. Its programmable footprint is small but, unusually for this cohort, not empty and not entirely someone else''s: the McDonnell Genome Institute at WashU School of Medicine builds and operates CIViC, the Clinical Interpretation of Variants in Cancer knowledgebase, whose public GraphQL API at civicdb.org/api/graphql answers anonymous introspection with a 502-type schema, 112 root queries and 47 mutations, documents a bearer-token API key and a 3 request/second rate limit, and is released CC0. WashU also operates its own Shibboleth SAML 2.0 identity provider, published as signed metadata in InCommon with REFEDS Research & Scholarship and SIRTFI assurance — machine readable institutional infrastructure almost no university in this cohort catalogues. Its enterprise integration APIs (Person, Financial,
   Supplier, Location, Academic, Organization) are real but wholly gated: they live in a MuleSoft Anypoint Exchange tenant and access is granted by internal ServiceNow request, with no public specification, endpoint or sign-up. Everything else is a relationship rather than WashU engineering. The two research repositories that harvest cleanly over OAI-PMH 2.0 — the WashU Scholarly Repository and Digital Commons Data@Becker — both sit on wustl.edu hostnames that CNAME straight to Elsevier infrastructure (bepress and Mendeley Data), so the data and the DOIs are WashU''s and the contracts are Elsevier''s. WashU is a DataCite direct member with two registered repositories. There is no public open-data portal, no documented course or SIS API, and courses.wustl.edu no longer answers at all.'
 finops:
 - has_sources: true
   method: derived
-  name: Washington University In St Louis Finops
+  name: Washington University in St. Louis Finops
   primary_unit: ''
   service_category: Education
   slug: washington-university-in-st-louis-finops
@@ -225,21 +234,32 @@ overview: 'Washington University in St. Louis is listed with 10 APIs on the [API
   The Washington University in St. Louis catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Washington University in St. Louis'' developer surface includes documentation, API reference, GitHub presence, support, engineering blog, authentication, and 22 more developer resources.'
+  Washington University in St. Louis'' developer surface includes documentation, API reference, GitHub presence, support, engineering blog, authentication, and 23 more developer resources.'
 plans:
-- name: Washington University In St Louis Plans Pricing
+- name: Washington University in St. Louis Plans Pricing
   plan_count: 2
   slug: washington-university-in-st-louis-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Washington University In St Louis Rate Limits
+  name: Washington University in St. Louis Rate Limits
   slug: washington-university-in-st-louis-rate-limits
 score:
   band: thin
-  composite: 38.5
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 39.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.95
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -247,12 +267,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 0.0
-    contract_quality: 48.6
+    contract_quality: 55.2
     developer_ergonomics: 52.4
     discoverability: 53.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -260,7 +280,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.5
+  previous_composite: 39.0
   provenance:
     conformance: derived
   regulatory:
@@ -268,9 +288,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,11 +299,11 @@ score:
 screenshot: https://apis.io/screenshots/washington-university-in-st-louis/washington-university-in-st-louis-2026-06-20T201236.png
 security:
 - kind: authentication
-  name: Washington University In St Louis Authentication
+  name: Washington University in St. Louis Authentication
   slug: washington-university-in-st-louis-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Washington University In St Louis Domain Security
+  name: Washington University in St. Louis Domain Security
   slug: washington-university-in-st-louis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: washington-university-in-st-louis

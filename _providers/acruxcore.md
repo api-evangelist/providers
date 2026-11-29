@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The AcruxCore REST API provides endpoints for authentication, prompts, versions, gateway, tracing, tools, and evaluation.
@@ -70,7 +74,7 @@ apis:
   description: The Traces API from Acrux Core — 4 operation(s) for traces.
   name: Acrux Core Traces API
   slug: acruxcore-traces-api
-artifact_total: 20
+artifact_total: 24
 common:
 - group: operate
   href: https://artifacts.apis.io/acruxcore/rate-limits/acruxcore-rate-limits.yml
@@ -200,12 +204,27 @@ common:
   title: ''
   type: TermsOfService
   url: https://acruxcore.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/acruxcore/terms/acruxcore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acruxcore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acruxcore/privacy/acruxcore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acruxcore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acruxcore/eligibility/acruxcore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acruxcore-eligibility.yml
 created: '2026-10-15'
 description: Acrux Core is an open-source LLMOps platform designed for engineering teams to manage, version, and evaluate prompts, gateways, and tools across multiple LLM providers. It offers self-hostable deployment via Docker, a hosted beta, and SDKs for TypeScript and Python. Features include prompt versioning, tool integration, tracing, audit trails, and cost monitoring, all under an Apache-2.0 license.
 finops:
 - has_sources: true
   method: derived
-  name: Acruxcore Finops
+  name: Acrux Core Finops
   primary_unit: ''
   service_category: ''
   slug: acruxcore-finops
@@ -215,6 +234,18 @@ json_schemas:
 - name: GetAccountApiKeysResponse
   property_count: 4
   slug: acruxcore-get-account-api-keys-response
+- name: GetApiV1TracesFacetsValuesResponse
+  property_count: 1
+  slug: acruxcore-get-api-v1-traces-facets-values-response
+- name: GetApiV1TracesIdResponse
+  property_count: 2
+  slug: acruxcore-get-api-v1-traces-id-response
+- name: GetTracesIdResponse
+  property_count: 2
+  slug: acruxcore-get-traces-id-response
+- name: GetTracesResponse
+  property_count: 4
+  slug: acruxcore-get-traces-response
 - name: PatchToolsIdResponse
   property_count: 11
   slug: acruxcore-patch-tools-id-response
@@ -246,15 +277,15 @@ overview: 'Acrux Core is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The Acrux Core catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Acrux Core''s developer surface includes authentication, documentation, pricing, getting-started guide, API reference, engineering blog, support, and 21 more developer resources.'
+  Acrux Core''s developer surface includes authentication, documentation, pricing, getting-started guide, API reference, engineering blog, support, and 24 more developer resources.'
 plans:
-- name: Acruxcore Plans Pricing
+- name: Acrux Core Plans Pricing
   plan_count: 3
   slug: acruxcore-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Acruxcore Rate Limits
+  name: Acrux Core Rate Limits
   slug: acruxcore-rate-limits
 rules:
 - authorship: generated
@@ -270,24 +301,41 @@ rules:
     warn: 3
   slug: acruxcore-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.78
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 43.3
-    discoverability: 70.5
-    operational_transparency: 26.3
-  previous_composite: 46.5
+    contract_quality: 29.5
+    developer_ergonomics: 61.2
+    discoverability: 82.1
+    operational_transparency: 28.6
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -302,25 +350,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/acruxcore/acruxcore-2026-11-03T120208.png
 security:
 - kind: authentication
-  name: Acruxcore Authentication
+  name: Acrux Core Authentication
   slug: acruxcore-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Acruxcore Domain Security
+  name: Acrux Core Domain Security
   slug: acruxcore-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Acruxcore Vulnerability Disclosure
+  name: Acrux Core Vulnerability Disclosure
   slug: acruxcore-vulnerability-disclosure
   summary_line: no policy recorded
 slug: acruxcore

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for accessing iSpot.tv TV and video ad measurement data — airing occurrence, estimated spend, household and person-level impressions, attention metrics, OTT/streaming impressions, TV conversi
@@ -220,6 +224,31 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/ispottv-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/ispottv/terms/ispottv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ispottv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ispottv/privacy/ispottv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ispottv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ispottv/eligibility/ispottv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ispottv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ispottv/ai-preferences/ispottv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ispottv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ispottv/data-license/ispottv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ispottv-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -232,7 +261,7 @@ description: iSpot.tv is a TV and video advertising measurement company that pro
 finops:
 - has_sources: true
   method: derived
-  name: Ispottv Finops
+  name: iSpot.tv Finops
   primary_unit: ''
   service_category: ''
   slug: ispottv-finops
@@ -249,15 +278,15 @@ overview: 'iSpot.tv is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The iSpot.tv catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  iSpot.tv''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, changelog, and 29 more developer resources.'
+  iSpot.tv''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, changelog, and 34 more developer resources.'
 plans:
-- name: Ispottv Plans Pricing
+- name: iSpot.tv Plans Pricing
   plan_count: 0
   slug: ispottv-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 21
-  name: Ispottv Rate Limits
+  name: iSpot.tv Rate Limits
   slug: ispottv-rate-limits
 rules:
 - authorship: generated
@@ -273,15 +302,26 @@ rules:
     warn: 1
   slug: ispottv-rules
 scopes:
-- name: Ispottv Scopes
+- name: iSpot.tv Scopes
   scope_count: 0
   slug: ispottv-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.0
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 49.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
@@ -289,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 11.2
+    contract_quality: 12.8
     developer_ergonomics: 60.7
     discoverability: 78.6
-    operational_transparency: 73.7
-  previous_composite: 51.0
+    operational_transparency: 69.0
+  previous_composite: 51.9
   provenance:
     conformance: first-party
     contracts:
@@ -309,26 +349,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ispottv/ispottv-2026-07-25T222949.png
 security:
 - kind: authentication
-  name: Ispottv Authentication
+  name: iSpot.tv Authentication
   slug: ispottv-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Ispottv Domain Security
+  name: iSpot.tv Domain Security
   slug: ispottv-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ispottv Trust Center
+  name: iSpot.tv Trust Center
   slug: ispottv-trust-center
   summary_line: SOC 2, ISO 27001
 slug: ispottv

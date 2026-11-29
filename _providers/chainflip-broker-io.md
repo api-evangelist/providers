@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Chainflip Broker Io Agentic Access
+  name: Chainflip Broker as a Service Agentic Access
   operation_count: 19
   slug: chainflip-broker-io-agentic-access
   summary_line: 19 operations · 2 acting
@@ -95,8 +98,13 @@ apis:
   description: 'The swaps made through your broker: a filterable list, and a feed of completed swaps for processing each one exactly once.'
   name: Chainflip Broker as a Service Swaps API
   slug: chainflip-broker-io-swaps-api
-artifact_total: 23
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/chainflip-broker-io/capabilities/chainflip-broker-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/chainflip-broker-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/chainflip-broker-io/agentic-access/chainflip-broker-io-agentic-access.yml
   title: ''
@@ -233,16 +241,35 @@ common:
   title: ''
   type: Support
   url: https://docs.chainflip-broker.io/resources/contact/
+- group: other
+  href: https://artifacts.apis.io/chainflip-broker-io/privacy/chainflip-broker-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chainflip-broker-io-privacy-policy.yml
 created: '2026-11-03'
 description: Chainflip Broker as a Service (BaaS) enables users to run a Chainflip broker without managing infrastructure. It offers fully managed broker infrastructure, commission protection, automatic updates, DCA swaps, boosted deposits, and a REST API plus MCP server for AI agents. Pricing includes a 0.05% operating fee per swap with optional broker fees. The platform targets DeFi participants seeking seamless cross-chain swaps and liquidity provisioning.
+finops:
+- has_sources: true
+  method: derived
+  name: Chainflip Broker as a Service Finops
+  primary_unit: seat
+  service_category: ''
+  slug: chainflip-broker-io-finops
+  template: false
 image: https://chainflip-broker.io/img/social-card.jpg
 json_schemas:
+- name: ChainflipBaas.Assets.AssetsResponse
+  property_count: 1
+  slug: chainflip-broker-io-chainflip-baas-assets-assets-response
 - name: ChainflipBaas.Fees.FeesResponse
   property_count: 3
   slug: chainflip-broker-io-chainflip-baas-fees-fees-response
 - name: ChainflipBaas.Infrastructure.Http.OnboardingDocument
   property_count: 9
   slug: chainflip-broker-io-chainflip-baas-infrastructure-http-onboarding-document
+- name: ChainflipBaas.Networks.NetworksResponse
+  property_count: 1
+  slug: chainflip-broker-io-chainflip-baas-networks-networks-response
 - name: ChainflipBaas.Quote.Quote
   property_count: 23
   slug: chainflip-broker-io-chainflip-baas-quote-quote
@@ -269,15 +296,15 @@ modified: '2026-11-03'
 name: Chainflip Broker as a Service
 nav: Providers
 network: true
-overview: 'Chainflip Broker as a Service publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Fees API, Networks API, and 6 more. Tagged areas include Finance, DeFi, Cryptocurrency, Brokerage, and Infrastructure.
+overview: 'Chainflip Broker as a Service publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Assets API, Fees API, Networks API, and 6 more. Tagged areas include Finance, DeFi, Cryptocurrency, Brokerage, and Infrastructure.
 
 
   The Chainflip Broker as a Service catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chainflip Broker as a Service''s developer surface includes changelog, sandbox, authentication, signup flow, getting-started guide, documentation, API reference, and 22 more developer resources.'
+  Chainflip Broker as a Service''s developer surface includes changelog, sandbox, authentication, signup flow, getting-started guide, documentation, API reference, and 24 more developer resources.'
 plans:
-- name: Chainflip Broker Io Plans Pricing
+- name: Chainflip Broker as a Service Plans Pricing
   plan_count: 1
   slug: chainflip-broker-io-plans-pricing
 random_paper: 21
@@ -296,21 +323,46 @@ rules:
   slug: chainflip-broker-io-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 20.6
+      score: 30.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.04
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 65.8
+    artifact_dirs: 32
+    catalog_earned: 68.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 38.2
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 42.1
-    discoverability: 56.7
-    operational_transparency: 18.4
+    contract_quality: 64.1
+    developer_ergonomics: 58.8
+    discoverability: 76.7
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,24 +378,24 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Chainflip Broker Io Authentication
+  name: Chainflip Broker as a Service Authentication
   slug: chainflip-broker-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Chainflip Broker Io Domain Security
+  name: Chainflip Broker as a Service Domain Security
   slug: chainflip-broker-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Chainflip Broker Io Vulnerability Disclosure
+  name: Chainflip Broker as a Service Vulnerability Disclosure
   slug: chainflip-broker-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: chainflip-broker-io

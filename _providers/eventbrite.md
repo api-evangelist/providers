@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -60,41 +64,99 @@ apis:
   baseurl_source: declared
   description: The Attendees API from Eventbrite — 1 operation(s) for attendees.
   name: Eventbrite Attendees API
+  phrasing_intents:
+  - id: listEventAttendees
+    intent: List an event's attendees
+    question: Who has bought tickets to my event?
+  phrasing_ops: 1
   slug: eventbrite-attendees-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Categories API from Eventbrite — 1 operation(s) for categories.
   name: Eventbrite Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List event categories
+    question: What categories can I use for events?
+  phrasing_ops: 1
   slug: eventbrite-categories-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Events API from Eventbrite — 2 operation(s) for events.
   name: Eventbrite Events API
+  phrasing_intents:
+  - id: listOrganizationEvents
+    intent: List an organization's events
+    question: Which events does my organization have scheduled?
+  - id: getEvent
+    intent: Get an event
+    question: How do I look up one event by its ID?
+  - id: updateEvent
+    intent: Update an event
+    question: How do I change the details of an existing event?
+  phrasing_ops: 3
   slug: eventbrite-events-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Orders API from Eventbrite — 2 operation(s) for orders.
   name: Eventbrite Orders API
+  phrasing_intents:
+  - id: listEventOrders
+    intent: List orders for an event
+    question: Which orders have been placed for my event?
+  - id: getOrder
+    intent: Get an order
+    question: How do I look up one order by its ID?
+  phrasing_ops: 2
   slug: eventbrite-orders-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Organizations API from Eventbrite — 1 operation(s) for organizations.
   name: Eventbrite Organizations API
+  phrasing_intents:
+  - id: listUserOrganizations
+    intent: List organizations a user belongs to
+    question: Which organizations does a user belong to?
+  phrasing_ops: 1
   slug: eventbrite-organizations-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Ticket Classes API from Eventbrite — 1 operation(s) for ticket classes.
   name: Eventbrite Ticket Classes API
+  phrasing_intents:
+  - id: listTicketClasses
+    intent: List ticket classes for an event
+    question: What ticket classes are available for my event?
+  - id: createTicketClass
+    intent: Create a ticket class
+    question: How do I add a new ticket type to an event?
+  phrasing_ops: 2
   slug: eventbrite-ticket-classes-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Users API from Eventbrite — 1 operation(s) for users.
   name: Eventbrite Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current authenticated user
+    question: Who am I logged in as on Eventbrite?
+  phrasing_ops: 1
   slug: eventbrite-users-api
 - baseURL: https://www.eventbriteapi.com/v3
   baseurl_source: declared
   description: The Venues API from Eventbrite — 2 operation(s) for venues.
   name: Eventbrite Venues API
+  phrasing_intents:
+  - id: getVenue
+    intent: Get a venue
+    question: How do I look up a venue's details by its ID?
+  - id: listOrganizationVenues
+    intent: List an organization's venues
+    question: Which venues does an organization own?
+  - id: createOrganizationVenue
+    intent: Create a venue for an organization
+    question: How do I add a new venue to an organizer?
+  phrasing_ops: 3
   slug: eventbrite-venues-api
 artifact_total: 26
 collections:
@@ -126,6 +188,11 @@ collections:
   name: Eventbrite Platform API
   slug: open-eventbrite
 common:
+- group: other
+  href: https://artifacts.apis.io/eventbrite/capabilities/eventbrite-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eventbrite-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -211,6 +278,36 @@ common:
   title: ''
   type: Login
   url: https://www.eventbrite.com/signin/
+- group: commercial
+  href: https://artifacts.apis.io/eventbrite/terms/eventbrite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eventbrite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eventbrite/privacy/eventbrite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eventbrite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eventbrite/compliance/eventbrite-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eventbrite-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/eventbrite/eligibility/eventbrite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eventbrite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eventbrite/ai-preferences/eventbrite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eventbrite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eventbrite/data-license/eventbrite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eventbrite-data-license.yml
 created: '2026-05-05'
 description: A global self-service ticketing and event technology platform for live experiences. Enables creators to plan, promote, and sell tickets for events of all sizes. The Eventbrite Platform exposes a REST API plus webhooks that lets developers manage events, attendees, orders, organizations, ticket classes, and venues.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eventbrite.png
@@ -219,14 +316,14 @@ modified: '2026-05-16'
 name: Eventbrite
 nav: Providers
 network: true
-overview: 'Eventbrite publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendees API, Categories API, Events API, and 8 more. Tagged areas include Event, Event Technology, Ticketing, and Marketplace.
+overview: 'Eventbrite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Attendees API, Categories API, Events API, and 8 more. Tagged areas include Event, Event Technology, Ticketing, and Marketplace.
 
 
   The Eventbrite catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eventbrite''s developer surface includes authentication, documentation, support, engineering blog, and 16 more developer resources.'
-random_paper: 0
+  Eventbrite''s developer surface includes authentication, documentation, support, engineering blog, and 23 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -241,10 +338,32 @@ rules:
     warn: 1
   slug: eventbrite-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 0.96
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.92
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 20
     catalog_earned: 33.5
     catalog_earned_first_party: 0.0
     catalog_gap: 81.5
@@ -252,16 +371,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 13.6
-    contract_quality: 43.3
+    contract_quality: 49.2
     developer_ergonomics: 34.5
     discoverability: 51.8
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 38.8
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     contracts:
@@ -275,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

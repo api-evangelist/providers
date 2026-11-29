@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
-  name: Evergreen Marine Agentic Access
+  name: Evergreen Marine Corp. Agentic Access
   operation_count: 22
   slug: evergreen-marine-agentic-access
   summary_line: 22 operations · 13 acting · 1 human-in-the-loop
@@ -91,8 +95,13 @@ apis:
 - description: ''
   name: Evergreen Marine Corp. Vessel Schedule API
   slug: evergreen-marine-vessel-schedule-api
-artifact_total: 44
+artifact_total: 47
 common:
+- group: other
+  href: https://artifacts.apis.io/evergreen-marine/capabilities/evergreen-marine-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/evergreen-marine-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/evergreen-marine/agentic-access/evergreen-marine-agentic-access.yml
   title: ''
@@ -228,6 +237,14 @@ common:
   url: https://www.youtube.com/channel/UC0CfeZUHFm7w5A6c4rGhU4Q
 created: '2026-10-18'
 description: 'Evergreen Marine Corp. (Taiwan) Ltd. (TWSE: 2603) is a worldwide container shipping company founded by Dr. Yung-Fa Chang in 1968; since 2007 its group carriers have operated under the Evergreen Line brand. Through its ShipmentLink e-commerce platform it offers online cargo tracking, vessel schedules, booking, e-B/L, VGM submission, EDI services and an API Developer Portal with a catalogue of APIs such as shipment Track & Trace, available to customers after an application and registration process.'
+finops:
+- has_sources: true
+  method: derived
+  name: Evergreen Marine Corp. Finops
+  primary_unit: ''
+  service_category: ''
+  slug: evergreen-marine-finops
+  template: true
 image: https://www.evergreen-marine.com/emc/common/images/logo/emc_logo.svg
 json_schemas:
 - name: Approve Transport Document
@@ -254,6 +271,9 @@ json_schemas:
 - name: Create Shipping Instructions
   property_count: 32
   slug: evergreen-marine-create-shipping-instructions
+- name: EventServiceData
+  property_count: 3
+  slug: evergreen-marine-event-service-data
 - name: GetArrivalNoticesResponse
   property_count: 2
   slug: evergreen-marine-get-arrival-notices-response
@@ -269,6 +289,9 @@ json_schemas:
 - name: PostArrivalNoticesResponse
   property_count: 1
   slug: evergreen-marine-post-arrival-notices-response
+- name: subscription
+  property_count: 15
+  slug: evergreen-marine-subscription
 - name: Surrender Request Details
   property_count: 7
   slug: evergreen-marine-surrender-request-details
@@ -291,21 +314,21 @@ modified: '2026-10-18'
 name: Evergreen Marine Corp.
 nav: Providers
 network: true
-overview: 'Evergreen Marine Corp. publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including AN Publisher Endpoints API, AN Subscriber Endpoints API, Booking API, and 10 more. Tagged areas include Company, Container Shipping, Logistics, Maritime, and Shipping.
+overview: 'Evergreen Marine Corp. publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including AN Publisher Endpoints API, AN Subscriber Endpoints API, Booking API, and 10 more. Tagged areas include Company, Container Shipping, Logistics, Maritime, and Shipping.
 
 
   The Evergreen Marine Corp. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Evergreen Marine Corp.''s developer surface includes sandbox, authentication, documentation, FAQ, support, product news, YouTube channel, and 22 more developer resources.'
+  Evergreen Marine Corp.''s developer surface includes sandbox, authentication, documentation, FAQ, support, product news, YouTube channel, and 23 more developer resources.'
 plans:
-- name: Evergreen Marine Plans Pricing
+- name: Evergreen Marine Corp. Plans Pricing
   plan_count: 1
   slug: evergreen-marine-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Evergreen Marine Rate Limits
+  name: Evergreen Marine Corp. Rate Limits
   slug: evergreen-marine-rate-limits
 rules:
 - authorship: generated
@@ -321,28 +344,45 @@ rules:
     warn: 2
   slug: evergreen-marine-rules
 scopes:
-- name: Evergreen Marine Scopes
+- name: Evergreen Marine Corp. Scopes
   scope_count: 0
   slug: evergreen-marine-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.0
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.6
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 54.2
-    developer_ergonomics: 32.7
-    discoverability: 63.4
-    operational_transparency: 7.9
+    contract_quality: 59.3
+    developer_ergonomics: 44.6
+    discoverability: 64.3
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -356,7 +396,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.4
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -372,21 +412,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/evergreen-marine/evergreen-marine-2026-11-03T131658.png
 security:
 - kind: authentication
-  name: Evergreen Marine Authentication
+  name: Evergreen Marine Corp. Authentication
   slug: evergreen-marine-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Evergreen Marine Domain Security
+  name: Evergreen Marine Corp. Domain Security
   slug: evergreen-marine-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 6

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Open Banking Uk Agentic Access
+  name: UK Open Banking Agentic Access
   operation_count: 101
   slug: open-banking-uk-agentic-access
   summary_line: 101 operations · 31 acting
@@ -452,6 +456,26 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/open-banking-uk/refs/heads/main/finops/finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-banking-uk/terms/open-banking-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-banking-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-banking-uk/privacy/open-banking-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-banking-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/open-banking-uk/eligibility/open-banking-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/open-banking-uk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-banking-uk/data-license/open-banking-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/open-banking-uk-data-license.yml
 created: '2026-06-13'
 description: UK Open Banking standard with REST APIs for account and transaction data, payment initiation, variable recurring payments, and confirmation of funds for regulated financial services. Governed by the Open Banking Implementation Entity (OBIE) and overseen by the FCA and PSR under PSD2 and the CMA Order.
 examples:
@@ -511,18 +535,18 @@ modified: '2026-06-13'
 name: UK Open Banking
 nav: Providers
 network: true
-overview: 'UK Open Banking publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 39 more. Tagged areas include Open Banking, Financial Services, Payments, Account Information, and PSD2.
+overview: 'UK Open Banking publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Account Access Consents API, Accounts API, ATM API, and 39 more. Tagged areas include Open Banking, Financial Services, Payments, Account Information, and PSD2.
 
 
   The UK Open Banking catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UK Open Banking''s developer surface includes authentication, engineering blog, product news, and 15 more developer resources.'
+  UK Open Banking''s developer surface includes authentication, engineering blog, product news, and 19 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -540,28 +564,45 @@ rules:
     warn: 5
   slug: open-banking-uk-jsonschema-spectral-rules
 scopes:
-- name: Open Banking Uk Scopes
+- name: UK Open Banking Scopes
   scope_count: 3
   slug: open-banking-uk-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 35.3
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.61
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 27.7
     contract_governance: 9.8
-    contract_quality: 56.1
+    contract_quality: 63.4
     developer_ergonomics: 38.1
-    discoverability: 72.3
-    operational_transparency: 2.6
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -570,7 +611,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.1
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     contracts:
@@ -583,9 +624,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -593,11 +634,11 @@ score:
 screenshot: https://apis.io/screenshots/open-banking-uk/open-banking-uk-2026-06-20T190729.png
 security:
 - kind: authentication
-  name: Open Banking Uk Authentication
+  name: UK Open Banking Authentication
   slug: open-banking-uk-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Open Banking Uk Domain Security
+  name: UK Open Banking Domain Security
   slug: open-banking-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: open-banking-uk

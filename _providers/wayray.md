@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -66,6 +70,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wayray-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/wayray/terms/wayray-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wayray-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wayray/privacy/wayray-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wayray-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/wayray/data-license/wayray-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wayray-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: WayRay AG was declared bankrupt by the Zurich probate court effective 2023-08-14 and is in liquidation; the static wayray.com archive is still served, but the True AR SDK download the company's own 2018 press release names at wayray.com/sdk now 404s, and no API, spec, or /.well-known document survives on any WayRay host.
@@ -93,13 +112,13 @@ network: true
 overview: 'WayRay is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Augmented Reality, Holographic Display, and Deep Tech.
 
 
-  WayRay''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 21
+  WayRay''s developer surface includes engineering blog and 8 more developer resources.'
+random_paper: 19
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,14 +142,15 @@ score:
     - europe
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -139,7 +159,7 @@ score:
 screenshot: https://apis.io/screenshots/wayray/wayray-2026-10-11T194259.png
 security:
 - kind: domain-security
-  name: Wayray Domain Security
+  name: WayRay Domain Security
   slug: wayray-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: wayray

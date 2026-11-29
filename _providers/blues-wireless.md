@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 2
-  name: Blues Wireless Agentic Access
+  name: Blues Agentic Access
   operation_count: 128
   slug: blues-wireless-agentic-access
   summary_line: 128 operations · 62 acting · 2 human-in-the-loop
@@ -289,12 +293,12 @@ created: '2026-06-12'
 description: Blues (formerly Blues Wireless) is an IoT connectivity platform that provides hardware modules called Notecards and a cloud service called Notehub for routing device data from edge devices to cloud applications. The Notehub REST API enables developers to manage fleets of cellular, satellite, LoRa, and Wi-Fi connected devices across 130+ countries. Developers can use the API to retrieve device events, manage projects and fleets, configure routes to downstream cloud services, and monitor device health. Blues follows a consumption-based pricing model with no subscription fees, charging per ingressed event beyond a free monthly allowance bundled with each Notecard hardware purchase.
 examples:
 - key_count: 14
-  name: Blues Wireless Notehub Api Examples
+  name: Blues Notehub Api Examples
   slug: blues-wireless-notehub-api-examples
 finops:
 - has_sources: true
   method: derived
-  name: Blues Wireless Finops
+  name: Blues Finops
   primary_unit: event
   service_category: ''
   slug: blues-wireless-finops
@@ -344,7 +348,7 @@ modified: '2026-06-12'
 name: Blues
 nav: Providers
 network: true
-overview: 'Blues publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert API, Authorization API, Billing Account API, and 11 more. Tagged areas include IoT, Cellular, Connectivity, Device Management, and Fleet Management.
+overview: 'Blues publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Alert API, Authorization API, Billing Account API, and 11 more. Tagged areas include IoT, Cellular, Connectivity, Device Management, and Fleet Management.
 
 
   The Blues catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -352,16 +356,16 @@ overview: 'Blues publishes 14 API contracts indexed on the [APIs.io](https://api
 
   Blues'' developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 16 more developer resources.'
 plans:
-- name: Blues Wireless Plans Pricing
+- name: Blues Plans Pricing
   plan_count: 4
   slug: blues-wireless-plans-pricing
-- name: Blues Wireless Price Estimates
+- name: Blues Price Estimates
   plan_count: 0
   slug: blues-wireless-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Blues Wireless Rate Limits
+  name: Blues Rate Limits
   slug: blues-wireless-rate-limits
 rules:
 - authorship: generated
@@ -377,23 +381,40 @@ rules:
   slug: blues-wireless-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.3
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.91
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 23.5
-    contract_quality: 66.7
+    contract_quality: 74.5
     developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 49.9
+    discoverability: 73.2
+    operational_transparency: 40.5
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     contracts:
@@ -406,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -416,11 +437,11 @@ score:
 screenshot: https://apis.io/screenshots/blues-wireless/blues-wireless-2026-06-20T173533.png
 security:
 - kind: authentication
-  name: Blues Wireless Authentication
+  name: Blues Authentication
   slug: blues-wireless-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Blues Wireless Domain Security
+  name: Blues Domain Security
   slug: blues-wireless-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: blues-wireless

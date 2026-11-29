@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -52,46 +56,109 @@ apis:
   baseurl_source: declared
   description: The Deliveroo Catalogue API is part of the Retail Platform Suite and manages master grocery catalogues of up to 30,000 items per merchant. Retailers use it to publish product data, variations, and ava
   name: Deliveroo Catalogue API
+  phrasing_intents:
+  - id: getCatalogue
+    intent: Get a brand's catalogue
+    question: What is the latest uploaded catalogue for a brand?
+  phrasing_ops: 1
   slug: catalogue-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Deliveroo Picking API supports the Retail Platform Suite picking flow, letting grocery operators process incoming orders, remove unavailable items, propose substitutions, and accept or reject orde
   name: Deliveroo Picking API
+  phrasing_intents:
+  - id: getActiveOrders
+    intent: List active orders at a site
+    question: Which orders are currently active at my site?
+  - id: acceptPickingOrder
+    intent: Accept an order for picking
+    question: How do I accept an order so picking can begin?
+  - id: rejectPickingOrder
+    intent: Reject an order
+    question: Can I reject an order that is still in PLACED status?
+  - id: startPicking
+    intent: Start picking an order
+    question: How do I tell Deliveroo picking has started?
+  - id: updateOrderItems
+    intent: Amend items on an order
+    question: Can I remove unavailable items from an order before accepting it?
+  phrasing_ops: 5
   slug: picking-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Deliveries API from Deliveroo — 1 operation(s) for deliveries.
   name: Deliveroo Deliveries API
+  phrasing_intents:
+  - id: scheduleDelivery
+    intent: Schedule a delivery-as-a-service delivery
+    question: How do I schedule a delivery for an order my app manages?
+  phrasing_ops: 1
   slug: deliveroo-deliveries-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Menus API from Deliveroo — 1 operation(s) for menus.
   name: Deliveroo Menus API
+  phrasing_intents:
+  - id: uploadMenu
+    intent: Upload a menu for a brand
+    question: How do I publish a new menu so customers see my latest offerings?
+  - id: getMenu
+    intent: Get a menu
+    question: What is the status of a menu I uploaded earlier?
+  phrasing_ops: 2
   slug: deliveroo-menus-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Opening Hours API from Deliveroo — 1 operation(s) for opening hours.
   name: Deliveroo Opening Hours API
+  phrasing_intents:
+  - id: getSiteOpeningHours
+    intent: Get a site's opening hours
+    question: What hours is a restaurant open each day?
+  phrasing_ops: 1
   slug: deliveroo-opening-hours-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Orders API from Deliveroo — 2 operation(s) for orders.
   name: Deliveroo Orders API
+  phrasing_intents:
+  - id: updateOrderStatus
+    intent: Accept, reject or confirm an order
+    question: How do I accept a customer's order before it is auto-rejected?
+  - id: createOrder
+    intent: Place a new order from a quote
+    question: How do I place a new order for a customer?
+  phrasing_ops: 2
   slug: deliveroo-orders-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Pricing API from Deliveroo — 1 operation(s) for pricing.
   name: Deliveroo Pricing API
+  phrasing_intents:
+  - id: updatePricesPerSite
+    intent: Override item prices at a site
+    question: Can I set different prices for the same item at one site?
+  phrasing_ops: 1
   slug: deliveroo-pricing-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Quotes API from Deliveroo — 1 operation(s) for quotes.
   name: Deliveroo Quotes API
+  phrasing_intents:
+  - id: createQuote
+    intent: Get a delivery fee quote
+    question: How much would Deliveroo charge to deliver an order from my app?
+  phrasing_ops: 1
   slug: deliveroo-quotes-api
 - baseURL: https://api.developers.deliveroo.com
   baseurl_source: declared
   description: The Sync Status API from Deliveroo — 1 operation(s) for sync status.
   name: Deliveroo Sync Status API
+  phrasing_intents:
+  - id: createSyncStatus
+    intent: Report whether an order synced to the in-store system
+    question: Did my kitchen successfully send the order to the in-store system?
+  phrasing_ops: 1
   slug: deliveroo-sync-status-api
 artifact_total: 100
 asyncapis:
@@ -166,6 +233,11 @@ collections:
   name: Deliveroo Catalogue Sync Status API
   slug: open-deliveroo-sync-status-api
 common:
+- group: other
+  href: https://artifacts.apis.io/deliveroo/capabilities/deliveroo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deliveroo-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -259,6 +331,11 @@ common:
   title: ''
   type: FinOps
   url: finops/deliveroo-finops.yml
+- group: other
+  href: https://artifacts.apis.io/deliveroo/privacy/deliveroo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deliveroo-privacy-policy.yml
 created: '2026-05-05'
 description: A British online food delivery company operating across the United Kingdom, Europe, Asia, and the Middle East. Deliveroo's Developer Portal exposes three API suites — Partner Platform, Retail Platform, and Signature — that restaurants, grocers, and merchants use to integrate menus, orders, sites, and on-demand courier delivery.
 examples:
@@ -466,12 +543,12 @@ overview: 'Deliveroo is listed with 9 APIs on the [APIs.io](https://apis.io/) ne
   The Deliveroo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 7 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Deliveroo''s developer surface includes authentication, documentation, support, engineering blog, and 17 more developer resources.'
+  Deliveroo''s developer surface includes authentication, documentation, support, engineering blog, and 19 more developer resources.'
 plans:
 - name: Deliveroo Plans Pricing
   plan_count: 5
   slug: deliveroo-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Deliveroo Rate Limits
@@ -514,9 +591,26 @@ rules:
   slug: deliveroo-spectral-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.36
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -524,13 +618,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 27.3
-    contract_quality: 28.2
+    contract_quality: 29.5
     developer_ergonomics: 28.6
     discoverability: 66.1
     operational_transparency: 25.0
-  previous_composite: 33.3
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -544,8 +638,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -121,6 +125,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/yanyin-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/yanyin/privacy/yanyin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yanyin-privacy-policy.yml
 created: '2026-07-17'
 description: Yanyin Technology (衍因科技) is a Shanghai-based biomedical AI company building 衍因智研云 (Yanyin Zhiyun), a digital research-collaboration platform for life-sciences R&D. Its product suite spans an electronic lab notebook (Yan Note), molecular biology tools (Yan Molecule), a LIMS (Yan LIMS), AI literature and experiment assistants (Yan Research, Yan Reviewer, Yan Advisor), and the enterprise AI MEGASphere platform, whose Mega Open Platform exposes an API gateway (API Key and OAuth2 client-credentials authentication, rate limiting, request signing, idempotency and retries, versioning), a developer center with online docs, SDKs and a sandbox, and webhook callback management with HMAC signing and event replay. Yanyin serves 80+ pharma companies, 280+ research institutions and hospitals, and 430+ universities, and holds ISO 9001, ISO 27001 and ISO 20000 certifications plus China MLPS Level 3. Backed by Qiming Venture Partners.
 image: https://www.yanyin.tech/website2/apple-touch-icon.sxr5Uh9x.png
@@ -135,26 +144,37 @@ overview: 'Yanyin Technology is profiled on the [APIs.io](https://apis.io/) netw
   The Yanyin Technology catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Yanyin Technology''s developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 16
+  Yanyin Technology''s developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 12 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 33.2
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 12.1
+      score: 14.7
+      weight: 0.15
+    base: 30.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.09
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 38.1
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -162,7 +182,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 32.2
+  previous_composite: 31.1
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +190,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,11 +201,11 @@ score:
 screenshot: https://apis.io/screenshots/yanyin/yanyin-2026-09-02T171222.png
 security:
 - kind: authentication
-  name: Yanyin Authentication
+  name: Yanyin Technology Authentication
   slug: yanyin-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Yanyin Domain Security
+  name: Yanyin Technology Domain Security
   slug: yanyin-domain-security
   summary_line: TLSv1.3
 slug: yanyin

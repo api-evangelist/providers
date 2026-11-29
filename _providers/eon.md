@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 6
@@ -297,6 +301,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/eon/terms/eon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eon/privacy/eon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eon/eligibility/eon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eon/ai-preferences/eon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eon/data-license/eon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eon-data-license.yml
 created: '2026-07-17'
 description: Eon is a next-generation cloud backup and data-protection platform that turns cloud backups into live, searchable, strategic assets across AWS, Google Cloud, and Azure. It provides agentless backup, cloud backup posture management, ransomware protection, global search over backups, live and granular file/resource restore, and a zero-ETL data-lake storage tier that makes old snapshots useful for analytics and AI. Eon exposes a REST API (OpenAPI 3.0, 99 operations) covering source/restore accounts, resources, vaults, snapshots, backup policies, restores, jobs, IAM, billing, and multi-party action approvals, with an official Go SDK and Terraform provider. Backed by BOND Capital and Lightspeed Venture Partners.
 finops:
@@ -313,13 +342,13 @@ modified: '2026-07-19'
 name: Eon
 nav: Providers
 network: true
-overview: 'Eon publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Action Approvals API, Auth API, and 10 more. Tagged areas include Company, Cloud Backup, Data Protection, Disaster Recovery, and Ransomware Protection.
+overview: 'Eon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Action Approvals API, Auth API, and 10 more. Tagged areas include Company, Cloud Backup, Data Protection, Disaster Recovery, and Ransomware Protection.
 
 
   The Eon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eon''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 24 more developer resources.'
+  Eon''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 29 more developer resources.'
 plans:
 - name: Eon Plans Pricing
   plan_count: 0
@@ -341,29 +370,46 @@ rules:
 score:
   band: developing
   composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.2
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 55.9
+    contract_quality: 55.5
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 45.9
+    operational_transparency: 4.8
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 13
     mcp: derived
     skills: derived
@@ -378,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

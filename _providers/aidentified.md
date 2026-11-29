@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Bulk contact matching and enrichment. A customer creates a dataset, uploads a UTF-8 CSV of contacts as a dataset-file via a multipart upload, and Aidentified matches and enriches every record once. Th
@@ -176,6 +180,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aidentified-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aidentified/terms/aidentified-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aidentified-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aidentified/privacy/aidentified-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aidentified-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aidentified/compliance/aidentified-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aidentified-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aidentified/eligibility/aidentified-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aidentified-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aidentified/ai-preferences/aidentified-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aidentified-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aidentified/data-license/aidentified-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aidentified-data-license.yml
 created: '2026-09-14'
 description: Aidentified is a Wealth Network Intelligence platform for financial advisors, wealth managers, insurance brokers, investment banks and non-profits. Founded in 2017 and headquartered in Boston, it maps a user's existing relationships against more than 300 million professional and consumer profiles and over 16 billion connections to surface the warmest introduction path to any prospect, and it monitors 16 wealth events — job changes, liquidity events, insider stock purchases, acquisitions, property transactions and IPO filings — that signal when to reach out. Its machine surface is a bulk contact matching and enrichment API at matching-api.aidentified.com, a marketed realtime enrichment API, and a live OAuth-protected Model Context Protocol server at mcp.aidentified.com. API access is arranged through a sales representative and no public API reference or OpenAPI is published.
 finops:
@@ -199,7 +233,7 @@ network: true
 overview: 'Aidentified is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Enrichment, Wealth Management, Financial Services, and Relationship Intelligence.
 
 
-  Aidentified''s developer surface includes documentation, support, pricing, signup flow, authentication, CLI, and 22 more developer resources.'
+  Aidentified''s developer surface includes documentation, support, pricing, signup flow, authentication, CLI, and 28 more developer resources.'
 plans:
 - name: Aidentified Plans Pricing
   plan_count: 3
@@ -207,7 +241,7 @@ plans:
 - name: Aidentified Price Estimates
   plan_count: 0
   slug: aidentified-price-estimates
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Aidentified Rate Limits
@@ -219,9 +253,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 38.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.92
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -229,12 +274,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
-    discoverability: 68.3
-    operational_transparency: 2.6
+    discoverability: 75.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -242,7 +287,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.6
+  previous_composite: 40.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -251,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

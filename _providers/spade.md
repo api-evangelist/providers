@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -20,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
   name: Spade Agentic Access
-  operation_count: 73
+  operation_count: 74
   slug: spade-agentic-access
-  summary_line: 73 operations · 51 acting
+  summary_line: 74 operations · 51 acting
 api_count: 1
 apis:
 - baseURL: https://east.api.spade.com
@@ -278,6 +283,11 @@ collections:
   name: Spade Card Enrichment Universal Enrichment API
   slug: open-spade-universal-enrichment-api
 common:
+- group: other
+  href: https://artifacts.apis.io/spade/capabilities/spade-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/spade-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -452,6 +462,31 @@ common:
   title: ''
   type: Plans
   url: plans/spade-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/spade/terms/spade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spade/privacy/spade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spade/compliance/spade-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spade-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spade/eligibility/spade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spade-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/spade/data-license/spade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spade-data-license.yml
 created: '2026-07-17'
 description: Spade is a real-time transaction enrichment and merchant intelligence platform for financial services. Its API transforms raw, messy card, transfer, and universal transaction records into clean, structured, verified merchant, location, and category data with sub-50ms latency. Fintechs, banks, and card issuers use Spade for authorization decisions, rewards attribution, recurring-payment detection, risk and fraud signals, spend analytics, and category personalization, plus merchant search and account/program/user/card-scoped action triggers. Spade operates east and west US sandbox and production environments and is SOC 2 Type II certified.
 finops:
@@ -468,18 +503,18 @@ modified: '2026-08-14'
 name: Spade
 nav: Providers
 network: true
-overview: 'Spade publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Card Enrichment API, Category Action Triggers API, Category Personalization API, and 5 more. Tagged areas include Company, Financial Services, Transaction Enrichment, Merchant Intelligence, and Payments.
+overview: 'Spade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Card Enrichment API, Category Action Triggers API, Category Personalization API, and 5 more. Tagged areas include Company, Financial Services, Transaction Enrichment, Merchant Intelligence, and Payments.
 
 
   The Spade catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spade''s developer surface includes documentation, API reference, getting-started guide, support, pricing, changelog, authentication, and 31 more developer resources.'
+  Spade''s developer surface includes documentation, API reference, getting-started guide, support, pricing, changelog, authentication, and 37 more developer resources.'
 plans:
 - name: Spade Plans Pricing
   plan_count: 3
   slug: spade-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Spade Rate Limits
@@ -499,23 +534,40 @@ rules:
   slug: spade-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.22
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 64.7
+    contract_quality: 68.6
     developer_ergonomics: 69.0
-    discoverability: 73.2
-    operational_transparency: 81.6
-  previous_composite: 68.4
+    discoverability: 83.9
+    operational_transparency: 73.8
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -536,8 +588,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

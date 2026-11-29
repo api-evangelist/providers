@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 119
+- acting_count: 115
   human_in_the_loop: 7
-  name: Oracle Goldengate Agentic Access
+  name: Oracle GoldenGate Agentic Access
   operation_count: 249
   slug: oracle-goldengate-agentic-access
-  summary_line: 249 operations · 119 acting · 7 human-in-the-loop
+  summary_line: 249 operations · 115 acting · 7 human-in-the-loop
 api_count: 6
 apis:
 - baseURL: https://<goldengate-host>:<port>/services/v2
@@ -637,1373 +641,1393 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/oracle-goldengate-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/oracle-goldengate/terms/oracle-goldengate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-goldengate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-goldengate/eligibility/oracle-goldengate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-goldengate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-goldengate/ai-preferences/oracle-goldengate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-goldengate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-goldengate/data-license/oracle-goldengate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-goldengate-data-license.yml
 created: '2024-01-15'
 description: Oracle GoldenGate enables real-time data integration and replication in heterogeneous IT environments. These APIs provide programmatic access to manage and monitor GoldenGate deployments, processes, and configurations.
 examples:
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Command Response Example
+  name: Oracle GoldenGate Big Data Rest Command Response Example
   slug: oracle-goldengate-big-data-rest-command-response-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Config File Content Example
+  name: Oracle GoldenGate Big Data Rest Config File Content Example
   slug: oracle-goldengate-big-data-rest-config-file-content-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Config File Example
+  name: Oracle GoldenGate Big Data Rest Config File Example
   slug: oracle-goldengate-big-data-rest-config-file-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Config File List Example
+  name: Oracle GoldenGate Big Data Rest Config File List Example
   slug: oracle-goldengate-big-data-rest-config-file-list-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Create Credential Request Example
+  name: Oracle GoldenGate Big Data Rest Create Credential Request Example
   slug: oracle-goldengate-big-data-rest-create-credential-request-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Create Distribution Path Request Example
+  name: Oracle GoldenGate Big Data Rest Create Distribution Path Request Example
   slug: oracle-goldengate-big-data-rest-create-distribution-path-request-example
 - key_count: 4
-  name: Oracle Goldengate Big Data Rest Create Extract Request Example
+  name: Oracle GoldenGate Big Data Rest Create Extract Request Example
   slug: oracle-goldengate-big-data-rest-create-extract-request-example
 - key_count: 5
-  name: Oracle Goldengate Big Data Rest Create Replicat Request Example
+  name: Oracle GoldenGate Big Data Rest Create Replicat Request Example
   slug: oracle-goldengate-big-data-rest-create-replicat-request-example
 - key_count: 3
-  name: Oracle Goldengate Big Data Rest Credential Alias Example
+  name: Oracle GoldenGate Big Data Rest Credential Alias Example
   slug: oracle-goldengate-big-data-rest-credential-alias-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Credential Domain List Example
+  name: Oracle GoldenGate Big Data Rest Credential Domain List Example
   slug: oracle-goldengate-big-data-rest-credential-domain-list-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Data Target Type List Example
+  name: Oracle GoldenGate Big Data Rest Data Target Type List Example
   slug: oracle-goldengate-big-data-rest-data-target-type-list-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Data Target Type Schema Example
+  name: Oracle GoldenGate Big Data Rest Data Target Type Schema Example
   slug: oracle-goldengate-big-data-rest-data-target-type-schema-example
 - key_count: 4
-  name: Oracle Goldengate Big Data Rest Distribution Path Example
+  name: Oracle GoldenGate Big Data Rest Distribution Path Example
   slug: oracle-goldengate-big-data-rest-distribution-path-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Distribution Path List Example
+  name: Oracle GoldenGate Big Data Rest Distribution Path List Example
   slug: oracle-goldengate-big-data-rest-distribution-path-list-example
 - key_count: 4
-  name: Oracle Goldengate Big Data Rest Distribution Path Summary Example
+  name: Oracle GoldenGate Big Data Rest Distribution Path Summary Example
   slug: oracle-goldengate-big-data-rest-distribution-path-summary-example
 - key_count: 3
-  name: Oracle Goldengate Big Data Rest Error Response Example
+  name: Oracle GoldenGate Big Data Rest Error Response Example
   slug: oracle-goldengate-big-data-rest-error-response-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Execute Command Request Example
+  name: Oracle GoldenGate Big Data Rest Execute Command Request Example
   slug: oracle-goldengate-big-data-rest-execute-command-request-example
 - key_count: 5
-  name: Oracle Goldengate Big Data Rest Extract Example
+  name: Oracle GoldenGate Big Data Rest Extract Example
   slug: oracle-goldengate-big-data-rest-extract-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Extract List Example
+  name: Oracle GoldenGate Big Data Rest Extract List Example
   slug: oracle-goldengate-big-data-rest-extract-list-example
 - key_count: 3
-  name: Oracle Goldengate Big Data Rest Extract Summary Example
+  name: Oracle GoldenGate Big Data Rest Extract Summary Example
   slug: oracle-goldengate-big-data-rest-extract-summary-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Process Command Example
+  name: Oracle GoldenGate Big Data Rest Process Command Example
   slug: oracle-goldengate-big-data-rest-process-command-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Process Metrics List Example
+  name: Oracle GoldenGate Big Data Rest Process Metrics List Example
   slug: oracle-goldengate-big-data-rest-process-metrics-list-example
 - key_count: 4
-  name: Oracle Goldengate Big Data Rest Process Status Example
+  name: Oracle GoldenGate Big Data Rest Process Status Example
   slug: oracle-goldengate-big-data-rest-process-status-example
 - key_count: 7
-  name: Oracle Goldengate Big Data Rest Replicat Example
+  name: Oracle GoldenGate Big Data Rest Replicat Example
   slug: oracle-goldengate-big-data-rest-replicat-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Replicat List Example
+  name: Oracle GoldenGate Big Data Rest Replicat List Example
   slug: oracle-goldengate-big-data-rest-replicat-list-example
 - key_count: 6
-  name: Oracle Goldengate Big Data Rest Replicat Statistics Example
+  name: Oracle GoldenGate Big Data Rest Replicat Statistics Example
   slug: oracle-goldengate-big-data-rest-replicat-statistics-example
 - key_count: 4
-  name: Oracle Goldengate Big Data Rest Replicat Summary Example
+  name: Oracle GoldenGate Big Data Rest Replicat Summary Example
   slug: oracle-goldengate-big-data-rest-replicat-summary-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Service Health Example
+  name: Oracle GoldenGate Big Data Rest Service Health Example
   slug: oracle-goldengate-big-data-rest-service-health-example
 - key_count: 1
-  name: Oracle Goldengate Big Data Rest Trail List Example
+  name: Oracle GoldenGate Big Data Rest Trail List Example
   slug: oracle-goldengate-big-data-rest-trail-list-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Update Extract Request Example
+  name: Oracle GoldenGate Big Data Rest Update Extract Request Example
   slug: oracle-goldengate-big-data-rest-update-extract-request-example
 - key_count: 2
-  name: Oracle Goldengate Big Data Rest Update Replicat Request Example
+  name: Oracle GoldenGate Big Data Rest Update Replicat Request Example
   slug: oracle-goldengate-big-data-rest-update-replicat-request-example
 - key_count: 6
-  name: Oracle Goldengate Bulkcreateusers Example
+  name: Oracle GoldenGate Bulkcreateusers Example
   slug: oracle-goldengate-bulkcreateusers-example
 - key_count: 6
-  name: Oracle Goldengate Changedeploymentcompartment Example
+  name: Oracle GoldenGate Changedeploymentcompartment Example
   slug: oracle-goldengate-changedeploymentcompartment-example
 - key_count: 6
-  name: Oracle Goldengate Clonegroup Example
+  name: Oracle GoldenGate Clonegroup Example
   slug: oracle-goldengate-clonegroup-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Certificate Collection Example
+  name: Oracle GoldenGate Cloud Service Certificate Collection Example
   slug: oracle-goldengate-cloud-service-certificate-collection-example
 - key_count: 13
-  name: Oracle Goldengate Cloud Service Certificate Example
+  name: Oracle GoldenGate Cloud Service Certificate Example
   slug: oracle-goldengate-cloud-service-certificate-example
 - key_count: 4
-  name: Oracle Goldengate Cloud Service Certificate Summary Example
+  name: Oracle GoldenGate Cloud Service Certificate Summary Example
   slug: oracle-goldengate-cloud-service-certificate-summary-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Change Compartment Details Example
+  name: Oracle GoldenGate Cloud Service Change Compartment Details Example
   slug: oracle-goldengate-cloud-service-change-compartment-details-example
 - key_count: 3
-  name: Oracle Goldengate Cloud Service Collect Diagnostics Details Example
+  name: Oracle GoldenGate Cloud Service Collect Diagnostics Details Example
   slug: oracle-goldengate-cloud-service-collect-diagnostics-details-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Connection Assignment Collection Example
+  name: Oracle GoldenGate Cloud Service Connection Assignment Collection Example
   slug: oracle-goldengate-cloud-service-connection-assignment-collection-example
 - key_count: 7
-  name: Oracle Goldengate Cloud Service Connection Assignment Example
+  name: Oracle GoldenGate Cloud Service Connection Assignment Example
   slug: oracle-goldengate-cloud-service-connection-assignment-example
 - key_count: 4
-  name: Oracle Goldengate Cloud Service Connection Assignment Summary Example
+  name: Oracle GoldenGate Cloud Service Connection Assignment Summary Example
   slug: oracle-goldengate-cloud-service-connection-assignment-summary-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Connection Collection Example
+  name: Oracle GoldenGate Cloud Service Connection Collection Example
   slug: oracle-goldengate-cloud-service-connection-collection-example
 - key_count: 10
-  name: Oracle Goldengate Cloud Service Connection Example
+  name: Oracle GoldenGate Cloud Service Connection Example
   slug: oracle-goldengate-cloud-service-connection-example
 - key_count: 5
-  name: Oracle Goldengate Cloud Service Connection Summary Example
+  name: Oracle GoldenGate Cloud Service Connection Summary Example
   slug: oracle-goldengate-cloud-service-connection-summary-example
 - key_count: 2
-  name: Oracle Goldengate Cloud Service Create Certificate Details Example
+  name: Oracle GoldenGate Cloud Service Create Certificate Details Example
   slug: oracle-goldengate-cloud-service-create-certificate-details-example
 - key_count: 2
-  name: Oracle Goldengate Cloud Service Create Connection Assignment Details Example
+  name: Oracle GoldenGate Cloud Service Create Connection Assignment Details Example
   slug: oracle-goldengate-cloud-service-create-connection-assignment-details-example
 - key_count: 6
-  name: Oracle Goldengate Cloud Service Create Connection Details Example
+  name: Oracle GoldenGate Cloud Service Create Connection Details Example
   slug: oracle-goldengate-cloud-service-create-connection-details-example
 - key_count: 8
-  name: Oracle Goldengate Cloud Service Create Database Registration Details Example
+  name: Oracle GoldenGate Cloud Service Create Database Registration Details Example
   slug: oracle-goldengate-cloud-service-create-database-registration-details-example
 - key_count: 6
-  name: Oracle Goldengate Cloud Service Create Deployment Backup Details Example
+  name: Oracle GoldenGate Cloud Service Create Deployment Backup Details Example
   slug: oracle-goldengate-cloud-service-create-deployment-backup-details-example
 - key_count: 12
-  name: Oracle Goldengate Cloud Service Create Deployment Details Example
+  name: Oracle GoldenGate Cloud Service Create Deployment Details Example
   slug: oracle-goldengate-cloud-service-create-deployment-details-example
 - key_count: 5
-  name: Oracle Goldengate Cloud Service Create Pipeline Details Example
+  name: Oracle GoldenGate Cloud Service Create Pipeline Details Example
   slug: oracle-goldengate-cloud-service-create-pipeline-details-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Database Registration Collection Example
+  name: Oracle GoldenGate Cloud Service Database Registration Collection Example
   slug: oracle-goldengate-cloud-service-database-registration-collection-example
 - key_count: 10
-  name: Oracle Goldengate Cloud Service Database Registration Example
+  name: Oracle GoldenGate Cloud Service Database Registration Example
   slug: oracle-goldengate-cloud-service-database-registration-example
 - key_count: 4
-  name: Oracle Goldengate Cloud Service Database Registration Summary Example
+  name: Oracle GoldenGate Cloud Service Database Registration Summary Example
   slug: oracle-goldengate-cloud-service-database-registration-summary-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Deployment Backup Collection Example
+  name: Oracle GoldenGate Cloud Service Deployment Backup Collection Example
   slug: oracle-goldengate-cloud-service-deployment-backup-collection-example
 - key_count: 9
-  name: Oracle Goldengate Cloud Service Deployment Backup Example
+  name: Oracle GoldenGate Cloud Service Deployment Backup Example
   slug: oracle-goldengate-cloud-service-deployment-backup-example
 - key_count: 5
-  name: Oracle Goldengate Cloud Service Deployment Backup Summary Example
+  name: Oracle GoldenGate Cloud Service Deployment Backup Summary Example
   slug: oracle-goldengate-cloud-service-deployment-backup-summary-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Deployment Collection Example
+  name: Oracle GoldenGate Cloud Service Deployment Collection Example
   slug: oracle-goldengate-cloud-service-deployment-collection-example
 - key_count: 19
-  name: Oracle Goldengate Cloud Service Deployment Example
+  name: Oracle GoldenGate Cloud Service Deployment Example
   slug: oracle-goldengate-cloud-service-deployment-example
 - key_count: 6
-  name: Oracle Goldengate Cloud Service Deployment Summary Example
+  name: Oracle GoldenGate Cloud Service Deployment Summary Example
   slug: oracle-goldengate-cloud-service-deployment-summary-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Deployment Version Collection Example
+  name: Oracle GoldenGate Cloud Service Deployment Version Collection Example
   slug: oracle-goldengate-cloud-service-deployment-version-collection-example
 - key_count: 2
-  name: Oracle Goldengate Cloud Service Error Example
+  name: Oracle GoldenGate Cloud Service Error Example
   slug: oracle-goldengate-cloud-service-error-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Pipeline Collection Example
+  name: Oracle GoldenGate Cloud Service Pipeline Collection Example
   slug: oracle-goldengate-cloud-service-pipeline-collection-example
 - key_count: 9
-  name: Oracle Goldengate Cloud Service Pipeline Example
+  name: Oracle GoldenGate Cloud Service Pipeline Example
   slug: oracle-goldengate-cloud-service-pipeline-example
 - key_count: 4
-  name: Oracle Goldengate Cloud Service Pipeline Summary Example
+  name: Oracle GoldenGate Cloud Service Pipeline Summary Example
   slug: oracle-goldengate-cloud-service-pipeline-summary-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Restore Deployment Details Example
+  name: Oracle GoldenGate Cloud Service Restore Deployment Details Example
   slug: oracle-goldengate-cloud-service-restore-deployment-details-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Start Deployment Details Example
+  name: Oracle GoldenGate Cloud Service Start Deployment Details Example
   slug: oracle-goldengate-cloud-service-start-deployment-details-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Stop Deployment Details Example
+  name: Oracle GoldenGate Cloud Service Stop Deployment Details Example
   slug: oracle-goldengate-cloud-service-stop-deployment-details-example
 - key_count: 3
-  name: Oracle Goldengate Cloud Service Update Connection Details Example
+  name: Oracle GoldenGate Cloud Service Update Connection Details Example
   slug: oracle-goldengate-cloud-service-update-connection-details-example
 - key_count: 6
-  name: Oracle Goldengate Cloud Service Update Database Registration Details Example
+  name: Oracle GoldenGate Cloud Service Update Database Registration Details Example
   slug: oracle-goldengate-cloud-service-update-database-registration-details-example
 - key_count: 7
-  name: Oracle Goldengate Cloud Service Update Deployment Details Example
+  name: Oracle GoldenGate Cloud Service Update Deployment Details Example
   slug: oracle-goldengate-cloud-service-update-deployment-details-example
 - key_count: 2
-  name: Oracle Goldengate Cloud Service Update Pipeline Details Example
+  name: Oracle GoldenGate Cloud Service Update Pipeline Details Example
   slug: oracle-goldengate-cloud-service-update-pipeline-details-example
 - key_count: 2
-  name: Oracle Goldengate Cloud Service Upgrade Deployment Details Example
+  name: Oracle GoldenGate Cloud Service Upgrade Deployment Details Example
   slug: oracle-goldengate-cloud-service-upgrade-deployment-details-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Work Request Collection Example
+  name: Oracle GoldenGate Cloud Service Work Request Collection Example
   slug: oracle-goldengate-cloud-service-work-request-collection-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Work Request Error Collection Example
+  name: Oracle GoldenGate Cloud Service Work Request Error Collection Example
   slug: oracle-goldengate-cloud-service-work-request-error-collection-example
 - key_count: 8
-  name: Oracle Goldengate Cloud Service Work Request Example
+  name: Oracle GoldenGate Cloud Service Work Request Example
   slug: oracle-goldengate-cloud-service-work-request-example
 - key_count: 1
-  name: Oracle Goldengate Cloud Service Work Request Log Entry Collection Example
+  name: Oracle GoldenGate Cloud Service Work Request Log Entry Collection Example
   slug: oracle-goldengate-cloud-service-work-request-log-entry-collection-example
 - key_count: 5
-  name: Oracle Goldengate Cloud Service Work Request Summary Example
+  name: Oracle GoldenGate Cloud Service Work Request Summary Example
   slug: oracle-goldengate-cloud-service-work-request-summary-example
 - key_count: 6
-  name: Oracle Goldengate Collectdeploymentdiagnostics Example
+  name: Oracle GoldenGate Collectdeploymentdiagnostics Example
   slug: oracle-goldengate-collectdeploymentdiagnostics-example
 - key_count: 6
-  name: Oracle Goldengate Createcertificate Example
+  name: Oracle GoldenGate Createcertificate Example
   slug: oracle-goldengate-createcertificate-example
 - key_count: 6
-  name: Oracle Goldengate Createcollectorpath Example
+  name: Oracle GoldenGate Createcollectorpath Example
   slug: oracle-goldengate-createcollectorpath-example
 - key_count: 6
-  name: Oracle Goldengate Createcomparepairs Example
+  name: Oracle GoldenGate Createcomparepairs Example
   slug: oracle-goldengate-createcomparepairs-example
 - key_count: 6
-  name: Oracle Goldengate Createconfigfile Example
+  name: Oracle GoldenGate Createconfigfile Example
   slug: oracle-goldengate-createconfigfile-example
 - key_count: 6
-  name: Oracle Goldengate Createconnection Example
+  name: Oracle GoldenGate Createconnection Example
   slug: oracle-goldengate-createconnection-example
 - key_count: 6
-  name: Oracle Goldengate Createconnectionassignment Example
+  name: Oracle GoldenGate Createconnectionassignment Example
   slug: oracle-goldengate-createconnectionassignment-example
 - key_count: 6
-  name: Oracle Goldengate Createcredentialalias Example
+  name: Oracle GoldenGate Createcredentialalias Example
   slug: oracle-goldengate-createcredentialalias-example
 - key_count: 6
-  name: Oracle Goldengate Createdatabaseregistration Example
+  name: Oracle GoldenGate Createdatabaseregistration Example
   slug: oracle-goldengate-createdatabaseregistration-example
 - key_count: 6
-  name: Oracle Goldengate Createdatastream Example
+  name: Oracle GoldenGate Createdatastream Example
   slug: oracle-goldengate-createdatastream-example
 - key_count: 6
-  name: Oracle Goldengate Createdeployment Example
+  name: Oracle GoldenGate Createdeployment Example
   slug: oracle-goldengate-createdeployment-example
 - key_count: 6
-  name: Oracle Goldengate Createdeploymentbackup Example
+  name: Oracle GoldenGate Createdeploymentbackup Example
   slug: oracle-goldengate-createdeploymentbackup-example
 - key_count: 6
-  name: Oracle Goldengate Createdistributionpath Example
+  name: Oracle GoldenGate Createdistributionpath Example
   slug: oracle-goldengate-createdistributionpath-example
 - key_count: 6
-  name: Oracle Goldengate Createencryptionkey Example
+  name: Oracle GoldenGate Createencryptionkey Example
   slug: oracle-goldengate-createencryptionkey-example
 - key_count: 6
-  name: Oracle Goldengate Createextract Example
+  name: Oracle GoldenGate Createextract Example
   slug: oracle-goldengate-createextract-example
 - key_count: 6
-  name: Oracle Goldengate Creategroup Example
+  name: Oracle GoldenGate Creategroup Example
   slug: oracle-goldengate-creategroup-example
 - key_count: 6
-  name: Oracle Goldengate Createheartbeattable Example
+  name: Oracle GoldenGate Createheartbeattable Example
   slug: oracle-goldengate-createheartbeattable-example
 - key_count: 6
-  name: Oracle Goldengate Createjob Example
+  name: Oracle GoldenGate Createjob Example
   slug: oracle-goldengate-createjob-example
 - key_count: 6
-  name: Oracle Goldengate Createmasterkeyversion Example
+  name: Oracle GoldenGate Createmasterkeyversion Example
   slug: oracle-goldengate-createmasterkeyversion-example
 - key_count: 6
-  name: Oracle Goldengate Createpipeline Example
+  name: Oracle GoldenGate Createpipeline Example
   slug: oracle-goldengate-createpipeline-example
 - key_count: 6
-  name: Oracle Goldengate Createprofile Example
+  name: Oracle GoldenGate Createprofile Example
   slug: oracle-goldengate-createprofile-example
 - key_count: 6
-  name: Oracle Goldengate Createreplicat Example
+  name: Oracle GoldenGate Createreplicat Example
   slug: oracle-goldengate-createreplicat-example
 - key_count: 6
-  name: Oracle Goldengate Createservice Example
+  name: Oracle GoldenGate Createservice Example
   slug: oracle-goldengate-createservice-example
 - key_count: 6
-  name: Oracle Goldengate Createtask Example
+  name: Oracle GoldenGate Createtask Example
   slug: oracle-goldengate-createtask-example
 - key_count: 6
-  name: Oracle Goldengate Createuser Example
+  name: Oracle GoldenGate Createuser Example
   slug: oracle-goldengate-createuser-example
 - key_count: 6
-  name: Oracle Goldengate Createusergroup Example
+  name: Oracle GoldenGate Createusergroup Example
   slug: oracle-goldengate-createusergroup-example
 - key_count: 4
-  name: Oracle Goldengate Data Streams Rest Create Data Stream Request Example
+  name: Oracle GoldenGate Data Streams Rest Create Data Stream Request Example
   slug: oracle-goldengate-data-streams-rest-create-data-stream-request-example
 - key_count: 9
-  name: Oracle Goldengate Data Streams Rest Data Stream Example
+  name: Oracle GoldenGate Data Streams Rest Data Stream Example
   slug: oracle-goldengate-data-streams-rest-data-stream-example
 - key_count: 1
-  name: Oracle Goldengate Data Streams Rest Data Stream List Example
+  name: Oracle GoldenGate Data Streams Rest Data Stream List Example
   slug: oracle-goldengate-data-streams-rest-data-stream-list-example
 - key_count: 3
-  name: Oracle Goldengate Data Streams Rest Data Stream Summary Example
+  name: Oracle GoldenGate Data Streams Rest Data Stream Summary Example
   slug: oracle-goldengate-data-streams-rest-data-stream-summary-example
 - key_count: 2
-  name: Oracle Goldengate Data Streams Rest Error Response Example
+  name: Oracle GoldenGate Data Streams Rest Error Response Example
   slug: oracle-goldengate-data-streams-rest-error-response-example
 - key_count: 4
-  name: Oracle Goldengate Data Streams Rest Update Data Stream Request Example
+  name: Oracle GoldenGate Data Streams Rest Update Data Stream Request Example
   slug: oracle-goldengate-data-streams-rest-update-data-stream-request-example
 - key_count: 6
-  name: Oracle Goldengate Describeapiversion Example
+  name: Oracle GoldenGate Describeapiversion Example
   slug: oracle-goldengate-describeapiversion-example
 - key_count: 6
-  name: Oracle Goldengate Executecommand Example
+  name: Oracle GoldenGate Executecommand Example
   slug: oracle-goldengate-executecommand-example
 - key_count: 6
-  name: Oracle Goldengate Exportconfiguration Example
+  name: Oracle GoldenGate Exportconfiguration Example
   slug: oracle-goldengate-exportconfiguration-example
 - key_count: 6
-  name: Oracle Goldengate Exportpipeline Example
+  name: Oracle GoldenGate Exportpipeline Example
   slug: oracle-goldengate-exportpipeline-example
 - key_count: 6
-  name: Oracle Goldengate Generatecolumnmappings Example
+  name: Oracle GoldenGate Generatecolumnmappings Example
   slug: oracle-goldengate-generatecolumnmappings-example
 - key_count: 6
-  name: Oracle Goldengate Generatemappingobjects Example
+  name: Oracle GoldenGate Generatemappingobjects Example
   slug: oracle-goldengate-generatemappingobjects-example
 - key_count: 6
-  name: Oracle Goldengate Getapiversions Example
+  name: Oracle GoldenGate Getapiversions Example
   slug: oracle-goldengate-getapiversions-example
 - key_count: 6
-  name: Oracle Goldengate Getasyncapispec Example
+  name: Oracle GoldenGate Getasyncapispec Example
   slug: oracle-goldengate-getasyncapispec-example
 - key_count: 6
-  name: Oracle Goldengate Getcachestatistics Example
+  name: Oracle GoldenGate Getcachestatistics Example
   slug: oracle-goldengate-getcachestatistics-example
 - key_count: 6
-  name: Oracle Goldengate Getcertificate Example
+  name: Oracle GoldenGate Getcertificate Example
   slug: oracle-goldengate-getcertificate-example
 - key_count: 6
-  name: Oracle Goldengate Getcollectorpath Example
+  name: Oracle GoldenGate Getcollectorpath Example
   slug: oracle-goldengate-getcollectorpath-example
 - key_count: 6
-  name: Oracle Goldengate Getcomparepair Example
+  name: Oracle GoldenGate Getcomparepair Example
   slug: oracle-goldengate-getcomparepair-example
 - key_count: 6
-  name: Oracle Goldengate Getcomparepairstatistics Example
+  name: Oracle GoldenGate Getcomparepairstatistics Example
   slug: oracle-goldengate-getcomparepairstatistics-example
 - key_count: 6
-  name: Oracle Goldengate Getcomparisonreport Example
+  name: Oracle GoldenGate Getcomparisonreport Example
   slug: oracle-goldengate-getcomparisonreport-example
 - key_count: 6
-  name: Oracle Goldengate Getconfigfile Example
+  name: Oracle GoldenGate Getconfigfile Example
   slug: oracle-goldengate-getconfigfile-example
 - key_count: 6
-  name: Oracle Goldengate Getconfigsummary Example
+  name: Oracle GoldenGate Getconfigsummary Example
   slug: oracle-goldengate-getconfigsummary-example
 - key_count: 6
-  name: Oracle Goldengate Getconnection Example
+  name: Oracle GoldenGate Getconnection Example
   slug: oracle-goldengate-getconnection-example
 - key_count: 6
-  name: Oracle Goldengate Getconnectionassignment Example
+  name: Oracle GoldenGate Getconnectionassignment Example
   slug: oracle-goldengate-getconnectionassignment-example
 - key_count: 6
-  name: Oracle Goldengate Getconnectionmetadata Example
+  name: Oracle GoldenGate Getconnectionmetadata Example
   slug: oracle-goldengate-getconnectionmetadata-example
 - key_count: 6
-  name: Oracle Goldengate Getconnectionstatus Example
+  name: Oracle GoldenGate Getconnectionstatus Example
   slug: oracle-goldengate-getconnectionstatus-example
 - key_count: 6
-  name: Oracle Goldengate Getcredentialalias Example
+  name: Oracle GoldenGate Getcredentialalias Example
   slug: oracle-goldengate-getcredentialalias-example
 - key_count: 6
-  name: Oracle Goldengate Getcriticalevents Example
+  name: Oracle GoldenGate Getcriticalevents Example
   slug: oracle-goldengate-getcriticalevents-example
 - key_count: 6
-  name: Oracle Goldengate Getcurrentuser Example
+  name: Oracle GoldenGate Getcurrentuser Example
   slug: oracle-goldengate-getcurrentuser-example
 - key_count: 6
-  name: Oracle Goldengate Getdatabasenames Example
+  name: Oracle GoldenGate Getdatabasenames Example
   slug: oracle-goldengate-getdatabasenames-example
 - key_count: 6
-  name: Oracle Goldengate Getdatabaseregistration Example
+  name: Oracle GoldenGate Getdatabaseregistration Example
   slug: oracle-goldengate-getdatabaseregistration-example
 - key_count: 6
-  name: Oracle Goldengate Getdatabasetables Example
+  name: Oracle GoldenGate Getdatabasetables Example
   slug: oracle-goldengate-getdatabasetables-example
 - key_count: 6
-  name: Oracle Goldengate Getdatastream Example
+  name: Oracle GoldenGate Getdatastream Example
   slug: oracle-goldengate-getdatastream-example
 - key_count: 6
-  name: Oracle Goldengate Getdatatargettypeschema Example
+  name: Oracle GoldenGate Getdatatargettypeschema Example
   slug: oracle-goldengate-getdatatargettypeschema-example
 - key_count: 6
-  name: Oracle Goldengate Getdeployment Example
+  name: Oracle GoldenGate Getdeployment Example
   slug: oracle-goldengate-getdeployment-example
 - key_count: 6
-  name: Oracle Goldengate Getdeploymentbackup Example
+  name: Oracle GoldenGate Getdeploymentbackup Example
   slug: oracle-goldengate-getdeploymentbackup-example
 - key_count: 6
-  name: Oracle Goldengate Getdistributionpath Example
+  name: Oracle GoldenGate Getdistributionpath Example
   slug: oracle-goldengate-getdistributionpath-example
 - key_count: 6
-  name: Oracle Goldengate Getdistributionpathstats Example
+  name: Oracle GoldenGate Getdistributionpathstats Example
   slug: oracle-goldengate-getdistributionpathstats-example
 - key_count: 6
-  name: Oracle Goldengate Getencryptionkey Example
+  name: Oracle GoldenGate Getencryptionkey Example
   slug: oracle-goldengate-getencryptionkey-example
 - key_count: 6
-  name: Oracle Goldengate Getextract Example
+  name: Oracle GoldenGate Getextract Example
   slug: oracle-goldengate-getextract-example
 - key_count: 6
-  name: Oracle Goldengate Getextractcheckpoints Example
+  name: Oracle GoldenGate Getextractcheckpoints Example
   slug: oracle-goldengate-getextractcheckpoints-example
 - key_count: 6
-  name: Oracle Goldengate Getextractdatabasestats Example
+  name: Oracle GoldenGate Getextractdatabasestats Example
   slug: oracle-goldengate-getextractdatabasestats-example
 - key_count: 6
-  name: Oracle Goldengate Getextracthistory Example
+  name: Oracle GoldenGate Getextracthistory Example
   slug: oracle-goldengate-getextracthistory-example
 - key_count: 6
-  name: Oracle Goldengate Getextractreport Example
+  name: Oracle GoldenGate Getextractreport Example
   slug: oracle-goldengate-getextractreport-example
 - key_count: 6
-  name: Oracle Goldengate Getextractstatus Example
+  name: Oracle GoldenGate Getextractstatus Example
   slug: oracle-goldengate-getextractstatus-example
 - key_count: 6
-  name: Oracle Goldengate Getgroup Example
+  name: Oracle GoldenGate Getgroup Example
   slug: oracle-goldengate-getgroup-example
 - key_count: 6
-  name: Oracle Goldengate Getheartbeatentries Example
+  name: Oracle GoldenGate Getheartbeatentries Example
   slug: oracle-goldengate-getheartbeatentries-example
 - key_count: 6
-  name: Oracle Goldengate Getheartbeatmetrics Example
+  name: Oracle GoldenGate Getheartbeatmetrics Example
   slug: oracle-goldengate-getheartbeatmetrics-example
 - key_count: 6
-  name: Oracle Goldengate Getheartbeattable Example
+  name: Oracle GoldenGate Getheartbeattable Example
   slug: oracle-goldengate-getheartbeattable-example
 - key_count: 6
-  name: Oracle Goldengate Getjob Example
+  name: Oracle GoldenGate Getjob Example
   slug: oracle-goldengate-getjob-example
 - key_count: 6
-  name: Oracle Goldengate Getjobstatistics Example
+  name: Oracle GoldenGate Getjobstatistics Example
   slug: oracle-goldengate-getjobstatistics-example
 - key_count: 6
-  name: Oracle Goldengate Getlog Example
+  name: Oracle GoldenGate Getlog Example
   slug: oracle-goldengate-getlog-example
 - key_count: 6
-  name: Oracle Goldengate Getmessageexplanation Example
+  name: Oracle GoldenGate Getmessageexplanation Example
   slug: oracle-goldengate-getmessageexplanation-example
 - key_count: 6
-  name: Oracle Goldengate Getoutofsyncdata Example
+  name: Oracle GoldenGate Getoutofsyncdata Example
   slug: oracle-goldengate-getoutofsyncdata-example
 - key_count: 6
-  name: Oracle Goldengate Getparameterinfo Example
+  name: Oracle GoldenGate Getparameterinfo Example
   slug: oracle-goldengate-getparameterinfo-example
 - key_count: 6
-  name: Oracle Goldengate Getpipeline Example
+  name: Oracle GoldenGate Getpipeline Example
   slug: oracle-goldengate-getpipeline-example
 - key_count: 6
-  name: Oracle Goldengate Getprocessmetrics Example
+  name: Oracle GoldenGate Getprocessmetrics Example
   slug: oracle-goldengate-getprocessmetrics-example
 - key_count: 6
-  name: Oracle Goldengate Getprocessperformance Example
+  name: Oracle GoldenGate Getprocessperformance Example
   slug: oracle-goldengate-getprocessperformance-example
 - key_count: 6
-  name: Oracle Goldengate Getprofile Example
+  name: Oracle GoldenGate Getprofile Example
   slug: oracle-goldengate-getprofile-example
 - key_count: 6
-  name: Oracle Goldengate Getrepairedrowdetails Example
+  name: Oracle GoldenGate Getrepairedrowdetails Example
   slug: oracle-goldengate-getrepairedrowdetails-example
 - key_count: 6
-  name: Oracle Goldengate Getrepairreport Example
+  name: Oracle GoldenGate Getrepairreport Example
   slug: oracle-goldengate-getrepairreport-example
 - key_count: 6
-  name: Oracle Goldengate Getrepairstatistics Example
+  name: Oracle GoldenGate Getrepairstatistics Example
   slug: oracle-goldengate-getrepairstatistics-example
 - key_count: 6
-  name: Oracle Goldengate Getreplicat Example
+  name: Oracle GoldenGate Getreplicat Example
   slug: oracle-goldengate-getreplicat-example
 - key_count: 6
-  name: Oracle Goldengate Getreplicatcheckpoints Example
+  name: Oracle GoldenGate Getreplicatcheckpoints Example
   slug: oracle-goldengate-getreplicatcheckpoints-example
 - key_count: 6
-  name: Oracle Goldengate Getreplicatdatabasestats Example
+  name: Oracle GoldenGate Getreplicatdatabasestats Example
   slug: oracle-goldengate-getreplicatdatabasestats-example
 - key_count: 6
-  name: Oracle Goldengate Getreplicathistory Example
+  name: Oracle GoldenGate Getreplicathistory Example
   slug: oracle-goldengate-getreplicathistory-example
 - key_count: 6
-  name: Oracle Goldengate Getreplicatstats Example
+  name: Oracle GoldenGate Getreplicatstats Example
   slug: oracle-goldengate-getreplicatstats-example
 - key_count: 6
-  name: Oracle Goldengate Getreplicatstatus Example
+  name: Oracle GoldenGate Getreplicatstatus Example
   slug: oracle-goldengate-getreplicatstatus-example
 - key_count: 6
-  name: Oracle Goldengate Getrequeststatus Example
+  name: Oracle GoldenGate Getrequeststatus Example
   slug: oracle-goldengate-getrequeststatus-example
 - key_count: 6
-  name: Oracle Goldengate Getserverconfiguration Example
+  name: Oracle GoldenGate Getserverconfiguration Example
   slug: oracle-goldengate-getserverconfiguration-example
 - key_count: 6
-  name: Oracle Goldengate Getserverinfo Example
+  name: Oracle GoldenGate Getserverinfo Example
   slug: oracle-goldengate-getserverinfo-example
 - key_count: 6
-  name: Oracle Goldengate Getserverlogs Example
+  name: Oracle GoldenGate Getserverlogs Example
   slug: oracle-goldengate-getserverlogs-example
 - key_count: 6
-  name: Oracle Goldengate Getservice Example
+  name: Oracle GoldenGate Getservice Example
   slug: oracle-goldengate-getservice-example
 - key_count: 6
-  name: Oracle Goldengate Getservicehealth Example
+  name: Oracle GoldenGate Getservicehealth Example
   slug: oracle-goldengate-getservicehealth-example
 - key_count: 6
-  name: Oracle Goldengate Getservicehealthcheck Example
+  name: Oracle GoldenGate Getservicehealthcheck Example
   slug: oracle-goldengate-getservicehealthcheck-example
 - key_count: 6
-  name: Oracle Goldengate Getservicehealthdetails Example
+  name: Oracle GoldenGate Getservicehealthdetails Example
   slug: oracle-goldengate-getservicehealthdetails-example
 - key_count: 6
-  name: Oracle Goldengate Gettask Example
+  name: Oracle GoldenGate Gettask Example
   slug: oracle-goldengate-gettask-example
 - key_count: 6
-  name: Oracle Goldengate Getuser Example
+  name: Oracle GoldenGate Getuser Example
   slug: oracle-goldengate-getuser-example
 - key_count: 6
-  name: Oracle Goldengate Getusergroup Example
+  name: Oracle GoldenGate Getusergroup Example
   slug: oracle-goldengate-getusergroup-example
 - key_count: 6
-  name: Oracle Goldengate Getworkrequest Example
+  name: Oracle GoldenGate Getworkrequest Example
   slug: oracle-goldengate-getworkrequest-example
 - key_count: 6
-  name: Oracle Goldengate Importartifacts Example
+  name: Oracle GoldenGate Importartifacts Example
   slug: oracle-goldengate-importartifacts-example
 - key_count: 6
-  name: Oracle Goldengate Importconfiguration Example
+  name: Oracle GoldenGate Importconfiguration Example
   slug: oracle-goldengate-importconfiguration-example
 - key_count: 6
-  name: Oracle Goldengate Importgoldengateparameterfile Example
+  name: Oracle GoldenGate Importgoldengateparameterfile Example
   slug: oracle-goldengate-importgoldengateparameterfile-example
 - key_count: 6
-  name: Oracle Goldengate Issueextractcommand Example
+  name: Oracle GoldenGate Issueextractcommand Example
   slug: oracle-goldengate-issueextractcommand-example
 - key_count: 6
-  name: Oracle Goldengate Issuereplicatcommand Example
+  name: Oracle GoldenGate Issuereplicatcommand Example
   slug: oracle-goldengate-issuereplicatcommand-example
 - key_count: 6
-  name: Oracle Goldengate Listbackgroundrequests Example
+  name: Oracle GoldenGate Listbackgroundrequests Example
   slug: oracle-goldengate-listbackgroundrequests-example
 - key_count: 6
-  name: Oracle Goldengate Listcertificates Example
+  name: Oracle GoldenGate Listcertificates Example
   slug: oracle-goldengate-listcertificates-example
 - key_count: 6
-  name: Oracle Goldengate Listcertificatetypes Example
+  name: Oracle GoldenGate Listcertificatetypes Example
   slug: oracle-goldengate-listcertificatetypes-example
 - key_count: 6
-  name: Oracle Goldengate Listcollectorpaths Example
+  name: Oracle GoldenGate Listcollectorpaths Example
   slug: oracle-goldengate-listcollectorpaths-example
 - key_count: 6
-  name: Oracle Goldengate Listconfigfiles Example
+  name: Oracle GoldenGate Listconfigfiles Example
   slug: oracle-goldengate-listconfigfiles-example
 - key_count: 6
-  name: Oracle Goldengate Listconfigtypes Example
+  name: Oracle GoldenGate Listconfigtypes Example
   slug: oracle-goldengate-listconfigtypes-example
 - key_count: 6
-  name: Oracle Goldengate Listconnectionassignments Example
+  name: Oracle GoldenGate Listconnectionassignments Example
   slug: oracle-goldengate-listconnectionassignments-example
 - key_count: 6
-  name: Oracle Goldengate Listconnections Example
+  name: Oracle GoldenGate Listconnections Example
   slug: oracle-goldengate-listconnections-example
 - key_count: 6
-  name: Oracle Goldengate Listcredentialdomains Example
+  name: Oracle GoldenGate Listcredentialdomains Example
   slug: oracle-goldengate-listcredentialdomains-example
 - key_count: 6
-  name: Oracle Goldengate Listdatabaseregistrations Example
+  name: Oracle GoldenGate Listdatabaseregistrations Example
   slug: oracle-goldengate-listdatabaseregistrations-example
 - key_count: 6
-  name: Oracle Goldengate Listdatastreams Example
+  name: Oracle GoldenGate Listdatastreams Example
   slug: oracle-goldengate-listdatastreams-example
 - key_count: 6
-  name: Oracle Goldengate Listdatatargettypes Example
+  name: Oracle GoldenGate Listdatatargettypes Example
   slug: oracle-goldengate-listdatatargettypes-example
 - key_count: 6
-  name: Oracle Goldengate Listdeploymentbackups Example
+  name: Oracle GoldenGate Listdeploymentbackups Example
   slug: oracle-goldengate-listdeploymentbackups-example
 - key_count: 6
-  name: Oracle Goldengate Listdeployments Example
+  name: Oracle GoldenGate Listdeployments Example
   slug: oracle-goldengate-listdeployments-example
 - key_count: 6
-  name: Oracle Goldengate Listdeploymentversions Example
+  name: Oracle GoldenGate Listdeploymentversions Example
   slug: oracle-goldengate-listdeploymentversions-example
 - key_count: 6
-  name: Oracle Goldengate Listdistributionpaths Example
+  name: Oracle GoldenGate Listdistributionpaths Example
   slug: oracle-goldengate-listdistributionpaths-example
 - key_count: 6
-  name: Oracle Goldengate Listdomainaliases Example
+  name: Oracle GoldenGate Listdomainaliases Example
   slug: oracle-goldengate-listdomainaliases-example
 - key_count: 6
-  name: Oracle Goldengate Listencryptionkeys Example
+  name: Oracle GoldenGate Listencryptionkeys Example
   slug: oracle-goldengate-listencryptionkeys-example
 - key_count: 6
-  name: Oracle Goldengate Listextractlogs Example
+  name: Oracle GoldenGate Listextractlogs Example
   slug: oracle-goldengate-listextractlogs-example
 - key_count: 6
-  name: Oracle Goldengate Listextractreports Example
+  name: Oracle GoldenGate Listextractreports Example
   slug: oracle-goldengate-listextractreports-example
 - key_count: 6
-  name: Oracle Goldengate Listextracts Example
+  name: Oracle GoldenGate Listextracts Example
   slug: oracle-goldengate-listextracts-example
 - key_count: 6
-  name: Oracle Goldengate Listextracttrails Example
+  name: Oracle GoldenGate Listextracttrails Example
   slug: oracle-goldengate-listextracttrails-example
 - key_count: 6
-  name: Oracle Goldengate Listgroups Example
+  name: Oracle GoldenGate Listgroups Example
   slug: oracle-goldengate-listgroups-example
 - key_count: 6
-  name: Oracle Goldengate Listjobs Example
+  name: Oracle GoldenGate Listjobs Example
   slug: oracle-goldengate-listjobs-example
 - key_count: 6
-  name: Oracle Goldengate Listlogs Example
+  name: Oracle GoldenGate Listlogs Example
   slug: oracle-goldengate-listlogs-example
 - key_count: 6
-  name: Oracle Goldengate Listmasterkeyversions Example
+  name: Oracle GoldenGate Listmasterkeyversions Example
   slug: oracle-goldengate-listmasterkeyversions-example
 - key_count: 6
-  name: Oracle Goldengate Listmessagecodes Example
+  name: Oracle GoldenGate Listmessagecodes Example
   slug: oracle-goldengate-listmessagecodes-example
 - key_count: 6
-  name: Oracle Goldengate Listmessages Example
+  name: Oracle GoldenGate Listmessages Example
   slug: oracle-goldengate-listmessages-example
 - key_count: 6
-  name: Oracle Goldengate Listmonitoringmessages Example
+  name: Oracle GoldenGate Listmonitoringmessages Example
   slug: oracle-goldengate-listmonitoringmessages-example
 - key_count: 6
-  name: Oracle Goldengate Listparameters Example
+  name: Oracle GoldenGate Listparameters Example
   slug: oracle-goldengate-listparameters-example
 - key_count: 6
-  name: Oracle Goldengate Listpipelines Example
+  name: Oracle GoldenGate Listpipelines Example
   slug: oracle-goldengate-listpipelines-example
 - key_count: 6
-  name: Oracle Goldengate Listprocessmetrics Example
+  name: Oracle GoldenGate Listprocessmetrics Example
   slug: oracle-goldengate-listprocessmetrics-example
 - key_count: 6
-  name: Oracle Goldengate Listprofiles Example
+  name: Oracle GoldenGate Listprofiles Example
   slug: oracle-goldengate-listprofiles-example
 - key_count: 6
-  name: Oracle Goldengate Listreplicatreports Example
+  name: Oracle GoldenGate Listreplicatreports Example
   slug: oracle-goldengate-listreplicatreports-example
 - key_count: 6
-  name: Oracle Goldengate Listreplicats Example
+  name: Oracle GoldenGate Listreplicats Example
   slug: oracle-goldengate-listreplicats-example
 - key_count: 6
-  name: Oracle Goldengate Listservices Example
+  name: Oracle GoldenGate Listservices Example
   slug: oracle-goldengate-listservices-example
 - key_count: 6
-  name: Oracle Goldengate Liststatuschanges Example
+  name: Oracle GoldenGate Liststatuschanges Example
   slug: oracle-goldengate-liststatuschanges-example
 - key_count: 6
-  name: Oracle Goldengate Listtasks Example
+  name: Oracle GoldenGate Listtasks Example
   slug: oracle-goldengate-listtasks-example
 - key_count: 6
-  name: Oracle Goldengate Listtrails Example
+  name: Oracle GoldenGate Listtrails Example
   slug: oracle-goldengate-listtrails-example
 - key_count: 6
-  name: Oracle Goldengate Listusergroups Example
+  name: Oracle GoldenGate Listusergroups Example
   slug: oracle-goldengate-listusergroups-example
 - key_count: 6
-  name: Oracle Goldengate Listuserroles Example
+  name: Oracle GoldenGate Listuserroles Example
   slug: oracle-goldengate-listuserroles-example
 - key_count: 6
-  name: Oracle Goldengate Listusers Example
+  name: Oracle GoldenGate Listusers Example
   slug: oracle-goldengate-listusers-example
 - key_count: 6
-  name: Oracle Goldengate Listworkrequesterrors Example
+  name: Oracle GoldenGate Listworkrequesterrors Example
   slug: oracle-goldengate-listworkrequesterrors-example
 - key_count: 6
-  name: Oracle Goldengate Listworkrequestlogs Example
+  name: Oracle GoldenGate Listworkrequestlogs Example
   slug: oracle-goldengate-listworkrequestlogs-example
 - key_count: 6
-  name: Oracle Goldengate Listworkrequests Example
+  name: Oracle GoldenGate Listworkrequests Example
   slug: oracle-goldengate-listworkrequests-example
 - key_count: 6
-  name: Oracle Goldengate Login Example
+  name: Oracle GoldenGate Login Example
   slug: oracle-goldengate-login-example
 - key_count: 6
-  name: Oracle Goldengate Manageschemasupplementallogging Example
+  name: Oracle GoldenGate Manageschemasupplementallogging Example
   slug: oracle-goldengate-manageschemasupplementallogging-example
 - key_count: 6
-  name: Oracle Goldengate Managetablesupplementallogging Example
+  name: Oracle GoldenGate Managetablesupplementallogging Example
   slug: oracle-goldengate-managetablesupplementallogging-example
 - key_count: 6
-  name: Oracle Goldengate Modifylogproperties Example
+  name: Oracle GoldenGate Modifylogproperties Example
   slug: oracle-goldengate-modifylogproperties-example
 - key_count: 6
-  name: Oracle Goldengate Publishpipeline Example
+  name: Oracle GoldenGate Publishpipeline Example
   slug: oracle-goldengate-publishpipeline-example
 - key_count: 6
-  name: Oracle Goldengate Repairjob Example
+  name: Oracle GoldenGate Repairjob Example
   slug: oracle-goldengate-repairjob-example
 - key_count: 6
-  name: Oracle Goldengate Replacecomparepair Example
+  name: Oracle GoldenGate Replacecomparepair Example
   slug: oracle-goldengate-replacecomparepair-example
 - key_count: 6
-  name: Oracle Goldengate Replaceconfigfile Example
+  name: Oracle GoldenGate Replaceconfigfile Example
   slug: oracle-goldengate-replaceconfigfile-example
 - key_count: 6
-  name: Oracle Goldengate Replaceconnection Example
+  name: Oracle GoldenGate Replaceconnection Example
   slug: oracle-goldengate-replaceconnection-example
 - key_count: 6
-  name: Oracle Goldengate Replacecredentialalias Example
+  name: Oracle GoldenGate Replacecredentialalias Example
   slug: oracle-goldengate-replacecredentialalias-example
 - key_count: 6
-  name: Oracle Goldengate Replacejob Example
+  name: Oracle GoldenGate Replacejob Example
   slug: oracle-goldengate-replacejob-example
 - key_count: 6
-  name: Oracle Goldengate Replaceuser Example
+  name: Oracle GoldenGate Replaceuser Example
   slug: oracle-goldengate-replaceuser-example
 - key_count: 6
-  name: Oracle Goldengate Replaceusergroup Example
+  name: Oracle GoldenGate Replaceusergroup Example
   slug: oracle-goldengate-replaceusergroup-example
 - key_count: 6
-  name: Oracle Goldengate Resetprofile Example
+  name: Oracle GoldenGate Resetprofile Example
   slug: oracle-goldengate-resetprofile-example
 - key_count: 6
-  name: Oracle Goldengate Resetserverconfiguration Example
+  name: Oracle GoldenGate Resetserverconfiguration Example
   slug: oracle-goldengate-resetserverconfiguration-example
 - key_count: 4
-  name: Oracle Goldengate Rest Api Version Details Example
+  name: Oracle GoldenGate Rest Api Version Details Example
   slug: oracle-goldengate-rest-api-version-details-example
 - key_count: 1
-  name: Oracle Goldengate Rest Api Version List Example
+  name: Oracle GoldenGate Rest Api Version List Example
   slug: oracle-goldengate-rest-api-version-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Bulk Create Users Request Example
+  name: Oracle GoldenGate Rest Bulk Create Users Request Example
   slug: oracle-goldengate-rest-bulk-create-users-request-example
 - key_count: 4
-  name: Oracle Goldengate Rest Cache Statistics Example
+  name: Oracle GoldenGate Rest Cache Statistics Example
   slug: oracle-goldengate-rest-cache-statistics-example
 - key_count: 6
-  name: Oracle Goldengate Rest Certificate Example
+  name: Oracle GoldenGate Rest Certificate Example
   slug: oracle-goldengate-rest-certificate-example
 - key_count: 1
-  name: Oracle Goldengate Rest Certificate Name List Example
+  name: Oracle GoldenGate Rest Certificate Name List Example
   slug: oracle-goldengate-rest-certificate-name-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Certificate Type List Example
+  name: Oracle GoldenGate Rest Certificate Type List Example
   slug: oracle-goldengate-rest-certificate-type-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Checkpoints Example
+  name: Oracle GoldenGate Rest Checkpoints Example
   slug: oracle-goldengate-rest-checkpoints-example
 - key_count: 4
-  name: Oracle Goldengate Rest Collector Path Example
+  name: Oracle GoldenGate Rest Collector Path Example
   slug: oracle-goldengate-rest-collector-path-example
 - key_count: 1
-  name: Oracle Goldengate Rest Collector Path List Example
+  name: Oracle GoldenGate Rest Collector Path List Example
   slug: oracle-goldengate-rest-collector-path-list-example
 - key_count: 2
-  name: Oracle Goldengate Rest Collector Path Summary Example
+  name: Oracle GoldenGate Rest Collector Path Summary Example
   slug: oracle-goldengate-rest-collector-path-summary-example
 - key_count: 1
-  name: Oracle Goldengate Rest Command Response Example
+  name: Oracle GoldenGate Rest Command Response Example
   slug: oracle-goldengate-rest-command-response-example
 - key_count: 1
-  name: Oracle Goldengate Rest Config File Content Example
+  name: Oracle GoldenGate Rest Config File Content Example
   slug: oracle-goldengate-rest-config-file-content-example
 - key_count: 3
-  name: Oracle Goldengate Rest Config File Example
+  name: Oracle GoldenGate Rest Config File Example
   slug: oracle-goldengate-rest-config-file-example
 - key_count: 1
-  name: Oracle Goldengate Rest Config File List Example
+  name: Oracle GoldenGate Rest Config File List Example
   slug: oracle-goldengate-rest-config-file-list-example
 - key_count: 5
-  name: Oracle Goldengate Rest Config Summary Example
+  name: Oracle GoldenGate Rest Config Summary Example
   slug: oracle-goldengate-rest-config-summary-example
 - key_count: 1
-  name: Oracle Goldengate Rest Config Type List Example
+  name: Oracle GoldenGate Rest Config Type List Example
   slug: oracle-goldengate-rest-config-type-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Connection List Example
+  name: Oracle GoldenGate Rest Connection List Example
   slug: oracle-goldengate-rest-connection-list-example
 - key_count: 2
-  name: Oracle Goldengate Rest Create Collector Path Request Example
+  name: Oracle GoldenGate Rest Create Collector Path Request Example
   slug: oracle-goldengate-rest-create-collector-path-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Create Connection Request Example
+  name: Oracle GoldenGate Rest Create Connection Request Example
   slug: oracle-goldengate-rest-create-connection-request-example
 - key_count: 2
-  name: Oracle Goldengate Rest Create Credential Alias Request Example
+  name: Oracle GoldenGate Rest Create Credential Alias Request Example
   slug: oracle-goldengate-rest-create-credential-alias-request-example
 - key_count: 4
-  name: Oracle Goldengate Rest Create Deployment Request Example
+  name: Oracle GoldenGate Rest Create Deployment Request Example
   slug: oracle-goldengate-rest-create-deployment-request-example
 - key_count: 4
-  name: Oracle Goldengate Rest Create Distribution Path Request Example
+  name: Oracle GoldenGate Rest Create Distribution Path Request Example
   slug: oracle-goldengate-rest-create-distribution-path-request-example
 - key_count: 8
-  name: Oracle Goldengate Rest Create Extract Request Example
+  name: Oracle GoldenGate Rest Create Extract Request Example
   slug: oracle-goldengate-rest-create-extract-request-example
 - key_count: 4
-  name: Oracle Goldengate Rest Create Heartbeat Table Request Example
+  name: Oracle GoldenGate Rest Create Heartbeat Table Request Example
   slug: oracle-goldengate-rest-create-heartbeat-table-request-example
 - key_count: 7
-  name: Oracle Goldengate Rest Create Replicat Request Example
+  name: Oracle GoldenGate Rest Create Replicat Request Example
   slug: oracle-goldengate-rest-create-replicat-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Create Service Request Example
+  name: Oracle GoldenGate Rest Create Service Request Example
   slug: oracle-goldengate-rest-create-service-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Create Task Request Example
+  name: Oracle GoldenGate Rest Create Task Request Example
   slug: oracle-goldengate-rest-create-task-request-example
 - key_count: 2
-  name: Oracle Goldengate Rest Create User Request Example
+  name: Oracle GoldenGate Rest Create User Request Example
   slug: oracle-goldengate-rest-create-user-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Credential Alias Example
+  name: Oracle GoldenGate Rest Credential Alias Example
   slug: oracle-goldengate-rest-credential-alias-example
 - key_count: 1
-  name: Oracle Goldengate Rest Credential Alias List Example
+  name: Oracle GoldenGate Rest Credential Alias List Example
   slug: oracle-goldengate-rest-credential-alias-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Credential Domain List Example
+  name: Oracle GoldenGate Rest Credential Domain List Example
   slug: oracle-goldengate-rest-credential-domain-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Database Connection Example
+  name: Oracle GoldenGate Rest Database Connection Example
   slug: oracle-goldengate-rest-database-connection-example
 - key_count: 1
-  name: Oracle Goldengate Rest Database Name List Example
+  name: Oracle GoldenGate Rest Database Name List Example
   slug: oracle-goldengate-rest-database-name-list-example
 - key_count: 6
-  name: Oracle Goldengate Rest Database Statistics Example
+  name: Oracle GoldenGate Rest Database Statistics Example
   slug: oracle-goldengate-rest-database-statistics-example
 - key_count: 7
-  name: Oracle Goldengate Rest Deployment Example
+  name: Oracle GoldenGate Rest Deployment Example
   slug: oracle-goldengate-rest-deployment-example
 - key_count: 1
-  name: Oracle Goldengate Rest Deployment List Example
+  name: Oracle GoldenGate Rest Deployment List Example
   slug: oracle-goldengate-rest-deployment-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Deployment Summary Example
+  name: Oracle GoldenGate Rest Deployment Summary Example
   slug: oracle-goldengate-rest-deployment-summary-example
 - key_count: 6
-  name: Oracle Goldengate Rest Distribution Path Example
+  name: Oracle GoldenGate Rest Distribution Path Example
   slug: oracle-goldengate-rest-distribution-path-example
 - key_count: 1
-  name: Oracle Goldengate Rest Distribution Path List Example
+  name: Oracle GoldenGate Rest Distribution Path List Example
   slug: oracle-goldengate-rest-distribution-path-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Distribution Path Summary Example
+  name: Oracle GoldenGate Rest Distribution Path Summary Example
   slug: oracle-goldengate-rest-distribution-path-summary-example
 - key_count: 3
-  name: Oracle Goldengate Rest Encryption Key Example
+  name: Oracle GoldenGate Rest Encryption Key Example
   slug: oracle-goldengate-rest-encryption-key-example
 - key_count: 1
-  name: Oracle Goldengate Rest Encryption Key List Example
+  name: Oracle GoldenGate Rest Encryption Key List Example
   slug: oracle-goldengate-rest-encryption-key-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Error Response Example
+  name: Oracle GoldenGate Rest Error Response Example
   slug: oracle-goldengate-rest-error-response-example
 - key_count: 1
-  name: Oracle Goldengate Rest Event List Example
+  name: Oracle GoldenGate Rest Event List Example
   slug: oracle-goldengate-rest-event-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Execute Command Request Example
+  name: Oracle GoldenGate Rest Execute Command Request Example
   slug: oracle-goldengate-rest-execute-command-request-example
 - key_count: 10
-  name: Oracle Goldengate Rest Extract Example
+  name: Oracle GoldenGate Rest Extract Example
   slug: oracle-goldengate-rest-extract-example
 - key_count: 1
-  name: Oracle Goldengate Rest Extract List Example
+  name: Oracle GoldenGate Rest Extract List Example
   slug: oracle-goldengate-rest-extract-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Extract Summary Example
+  name: Oracle GoldenGate Rest Extract Summary Example
   slug: oracle-goldengate-rest-extract-summary-example
 - key_count: 1
-  name: Oracle Goldengate Rest Extract Trail List Example
+  name: Oracle GoldenGate Rest Extract Trail List Example
   slug: oracle-goldengate-rest-extract-trail-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Health Check Summary Example
+  name: Oracle GoldenGate Rest Health Check Summary Example
   slug: oracle-goldengate-rest-health-check-summary-example
 - key_count: 1
-  name: Oracle Goldengate Rest Heartbeat Entries Example
+  name: Oracle GoldenGate Rest Heartbeat Entries Example
   slug: oracle-goldengate-rest-heartbeat-entries-example
 - key_count: 3
-  name: Oracle Goldengate Rest Heartbeat Metrics Example
+  name: Oracle GoldenGate Rest Heartbeat Metrics Example
   slug: oracle-goldengate-rest-heartbeat-metrics-example
 - key_count: 5
-  name: Oracle Goldengate Rest Heartbeat Table Example
+  name: Oracle GoldenGate Rest Heartbeat Table Example
   slug: oracle-goldengate-rest-heartbeat-table-example
 - key_count: 3
-  name: Oracle Goldengate Rest Link Example
+  name: Oracle GoldenGate Rest Link Example
   slug: oracle-goldengate-rest-link-example
 - key_count: 3
-  name: Oracle Goldengate Rest Log Content Example
+  name: Oracle GoldenGate Rest Log Content Example
   slug: oracle-goldengate-rest-log-content-example
 - key_count: 1
-  name: Oracle Goldengate Rest Log List Example
+  name: Oracle GoldenGate Rest Log List Example
   slug: oracle-goldengate-rest-log-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Master Key Version Example
+  name: Oracle GoldenGate Rest Master Key Version Example
   slug: oracle-goldengate-rest-master-key-version-example
 - key_count: 1
-  name: Oracle Goldengate Rest Master Key Version List Example
+  name: Oracle GoldenGate Rest Master Key Version List Example
   slug: oracle-goldengate-rest-master-key-version-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Message Code List Example
+  name: Oracle GoldenGate Rest Message Code List Example
   slug: oracle-goldengate-rest-message-code-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Message Explanation Example
+  name: Oracle GoldenGate Rest Message Explanation Example
   slug: oracle-goldengate-rest-message-explanation-example
 - key_count: 1
-  name: Oracle Goldengate Rest Message List Example
+  name: Oracle GoldenGate Rest Message List Example
   slug: oracle-goldengate-rest-message-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Modify Log Request Example
+  name: Oracle GoldenGate Rest Modify Log Request Example
   slug: oracle-goldengate-rest-modify-log-request-example
 - key_count: 1
-  name: Oracle Goldengate Rest Monitoring Message List Example
+  name: Oracle GoldenGate Rest Monitoring Message List Example
   slug: oracle-goldengate-rest-monitoring-message-list-example
 - key_count: 5
-  name: Oracle Goldengate Rest Parameter Info Example
+  name: Oracle GoldenGate Rest Parameter Info Example
   slug: oracle-goldengate-rest-parameter-info-example
 - key_count: 1
-  name: Oracle Goldengate Rest Parameter Name List Example
+  name: Oracle GoldenGate Rest Parameter Name List Example
   slug: oracle-goldengate-rest-parameter-name-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Path Statistics Example
+  name: Oracle GoldenGate Rest Path Statistics Example
   slug: oracle-goldengate-rest-path-statistics-example
 - key_count: 2
-  name: Oracle Goldengate Rest Process Command Example
+  name: Oracle GoldenGate Rest Process Command Example
   slug: oracle-goldengate-rest-process-command-example
 - key_count: 2
-  name: Oracle Goldengate Rest Process History Example
+  name: Oracle GoldenGate Rest Process History Example
   slug: oracle-goldengate-rest-process-history-example
 - key_count: 8
-  name: Oracle Goldengate Rest Process Metrics Example
+  name: Oracle GoldenGate Rest Process Metrics Example
   slug: oracle-goldengate-rest-process-metrics-example
 - key_count: 1
-  name: Oracle Goldengate Rest Process Metrics List Example
+  name: Oracle GoldenGate Rest Process Metrics List Example
   slug: oracle-goldengate-rest-process-metrics-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Process Performance Example
+  name: Oracle GoldenGate Rest Process Performance Example
   slug: oracle-goldengate-rest-process-performance-example
 - key_count: 5
-  name: Oracle Goldengate Rest Process Status Example
+  name: Oracle GoldenGate Rest Process Status Example
   slug: oracle-goldengate-rest-process-status-example
 - key_count: 8
-  name: Oracle Goldengate Rest Replicat Example
+  name: Oracle GoldenGate Rest Replicat Example
   slug: oracle-goldengate-rest-replicat-example
 - key_count: 1
-  name: Oracle Goldengate Rest Replicat List Example
+  name: Oracle GoldenGate Rest Replicat List Example
   slug: oracle-goldengate-rest-replicat-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Replicat Summary Example
+  name: Oracle GoldenGate Rest Replicat Summary Example
   slug: oracle-goldengate-rest-replicat-summary-example
 - key_count: 2
-  name: Oracle Goldengate Rest Report Example
+  name: Oracle GoldenGate Rest Report Example
   slug: oracle-goldengate-rest-report-example
 - key_count: 1
-  name: Oracle Goldengate Rest Report List Example
+  name: Oracle GoldenGate Rest Report List Example
   slug: oracle-goldengate-rest-report-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Request List Example
+  name: Oracle GoldenGate Rest Request List Example
   slug: oracle-goldengate-rest-request-list-example
 - key_count: 5
-  name: Oracle Goldengate Rest Request Status Example
+  name: Oracle GoldenGate Rest Request Status Example
   slug: oracle-goldengate-rest-request-status-example
 - key_count: 1
-  name: Oracle Goldengate Rest Role List Example
+  name: Oracle GoldenGate Rest Role List Example
   slug: oracle-goldengate-rest-role-list-example
 - key_count: 5
-  name: Oracle Goldengate Rest Service Example
+  name: Oracle GoldenGate Rest Service Example
   slug: oracle-goldengate-rest-service-example
 - key_count: 2
-  name: Oracle Goldengate Rest Service Health Details Example
+  name: Oracle GoldenGate Rest Service Health Details Example
   slug: oracle-goldengate-rest-service-health-details-example
 - key_count: 1
-  name: Oracle Goldengate Rest Service List Example
+  name: Oracle GoldenGate Rest Service List Example
   slug: oracle-goldengate-rest-service-list-example
 - key_count: 4
-  name: Oracle Goldengate Rest Service Summary Example
+  name: Oracle GoldenGate Rest Service Summary Example
   slug: oracle-goldengate-rest-service-summary-example
 - key_count: 1
-  name: Oracle Goldengate Rest Status Change List Example
+  name: Oracle GoldenGate Rest Status Change List Example
   slug: oracle-goldengate-rest-status-change-list-example
 - key_count: 1
-  name: Oracle Goldengate Rest Table List Example
+  name: Oracle GoldenGate Rest Table List Example
   slug: oracle-goldengate-rest-table-list-example
 - key_count: 5
-  name: Oracle Goldengate Rest Task Example
+  name: Oracle GoldenGate Rest Task Example
   slug: oracle-goldengate-rest-task-example
 - key_count: 1
-  name: Oracle Goldengate Rest Task List Example
+  name: Oracle GoldenGate Rest Task List Example
   slug: oracle-goldengate-rest-task-list-example
 - key_count: 3
-  name: Oracle Goldengate Rest Task Summary Example
+  name: Oracle GoldenGate Rest Task Summary Example
   slug: oracle-goldengate-rest-task-summary-example
 - key_count: 1
-  name: Oracle Goldengate Rest Trail List Example
+  name: Oracle GoldenGate Rest Trail List Example
   slug: oracle-goldengate-rest-trail-list-example
 - key_count: 2
-  name: Oracle Goldengate Rest Trandata Request Example
+  name: Oracle GoldenGate Rest Trandata Request Example
   slug: oracle-goldengate-rest-trandata-request-example
 - key_count: 2
-  name: Oracle Goldengate Rest Trandata Response Example
+  name: Oracle GoldenGate Rest Trandata Response Example
   slug: oracle-goldengate-rest-trandata-response-example
 - key_count: 3
-  name: Oracle Goldengate Rest Update Collector Path Request Example
+  name: Oracle GoldenGate Rest Update Collector Path Request Example
   slug: oracle-goldengate-rest-update-collector-path-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Update Deployment Request Example
+  name: Oracle GoldenGate Rest Update Deployment Request Example
   slug: oracle-goldengate-rest-update-deployment-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Update Distribution Path Request Example
+  name: Oracle GoldenGate Rest Update Distribution Path Request Example
   slug: oracle-goldengate-rest-update-distribution-path-request-example
 - key_count: 5
-  name: Oracle Goldengate Rest Update Extract Request Example
+  name: Oracle GoldenGate Rest Update Extract Request Example
   slug: oracle-goldengate-rest-update-extract-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Update Heartbeat Table Request Example
+  name: Oracle GoldenGate Rest Update Heartbeat Table Request Example
   slug: oracle-goldengate-rest-update-heartbeat-table-request-example
 - key_count: 5
-  name: Oracle Goldengate Rest Update Replicat Request Example
+  name: Oracle GoldenGate Rest Update Replicat Request Example
   slug: oracle-goldengate-rest-update-replicat-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Update Service Request Example
+  name: Oracle GoldenGate Rest Update Service Request Example
   slug: oracle-goldengate-rest-update-service-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest Update Task Request Example
+  name: Oracle GoldenGate Rest Update Task Request Example
   slug: oracle-goldengate-rest-update-task-request-example
 - key_count: 2
-  name: Oracle Goldengate Rest Update User Request Example
+  name: Oracle GoldenGate Rest Update User Request Example
   slug: oracle-goldengate-rest-update-user-request-example
 - key_count: 3
-  name: Oracle Goldengate Rest User Example
+  name: Oracle GoldenGate Rest User Example
   slug: oracle-goldengate-rest-user-example
 - key_count: 1
-  name: Oracle Goldengate Rest User List Example
+  name: Oracle GoldenGate Rest User List Example
   slug: oracle-goldengate-rest-user-list-example
 - key_count: 2
-  name: Oracle Goldengate Rest Validation Result Example
+  name: Oracle GoldenGate Rest Validation Result Example
   slug: oracle-goldengate-rest-validation-result-example
 - key_count: 6
-  name: Oracle Goldengate Restoredeployment Example
+  name: Oracle GoldenGate Restoredeployment Example
   slug: oracle-goldengate-restoredeployment-example
 - key_count: 6
-  name: Oracle Goldengate Runjob Example
+  name: Oracle GoldenGate Runjob Example
   slug: oracle-goldengate-runjob-example
 - key_count: 6
-  name: Oracle Goldengate Startdeployment Example
+  name: Oracle GoldenGate Startdeployment Example
   slug: oracle-goldengate-startdeployment-example
 - key_count: 6
-  name: Oracle Goldengate Stopdeployment Example
+  name: Oracle GoldenGate Stopdeployment Example
   slug: oracle-goldengate-stopdeployment-example
 - key_count: 6
-  name: Oracle Goldengate Stopjob Example
+  name: Oracle GoldenGate Stopjob Example
   slug: oracle-goldengate-stopjob-example
 - key_count: 3
-  name: Oracle Goldengate Stream Analytics Rest Artifact Import Example
+  name: Oracle GoldenGate Stream Analytics Rest Artifact Import Example
   slug: oracle-goldengate-stream-analytics-rest-artifact-import-example
 - key_count: 2
-  name: Oracle Goldengate Stream Analytics Rest Create User Request Example
+  name: Oracle GoldenGate Stream Analytics Rest Create User Request Example
   slug: oracle-goldengate-stream-analytics-rest-create-user-request-example
 - key_count: 2
-  name: Oracle Goldengate Stream Analytics Rest Error Response Example
+  name: Oracle GoldenGate Stream Analytics Rest Error Response Example
   slug: oracle-goldengate-stream-analytics-rest-error-response-example
 - key_count: 3
-  name: Oracle Goldengate Stream Analytics Rest Import Result Example
+  name: Oracle GoldenGate Stream Analytics Rest Import Result Example
   slug: oracle-goldengate-stream-analytics-rest-import-result-example
 - key_count: 10
-  name: Oracle Goldengate Stream Analytics Rest Pipeline Example
+  name: Oracle GoldenGate Stream Analytics Rest Pipeline Example
   slug: oracle-goldengate-stream-analytics-rest-pipeline-example
 - key_count: 3
-  name: Oracle Goldengate Stream Analytics Rest Pipeline Export Example
+  name: Oracle GoldenGate Stream Analytics Rest Pipeline Export Example
   slug: oracle-goldengate-stream-analytics-rest-pipeline-export-example
 - key_count: 1
-  name: Oracle Goldengate Stream Analytics Rest Pipeline List Example
+  name: Oracle GoldenGate Stream Analytics Rest Pipeline List Example
   slug: oracle-goldengate-stream-analytics-rest-pipeline-list-example
 - key_count: 4
-  name: Oracle Goldengate Stream Analytics Rest Pipeline Source Example
+  name: Oracle GoldenGate Stream Analytics Rest Pipeline Source Example
   slug: oracle-goldengate-stream-analytics-rest-pipeline-source-example
 - key_count: 4
-  name: Oracle Goldengate Stream Analytics Rest Pipeline Stage Example
+  name: Oracle GoldenGate Stream Analytics Rest Pipeline Stage Example
   slug: oracle-goldengate-stream-analytics-rest-pipeline-stage-example
 - key_count: 4
-  name: Oracle Goldengate Stream Analytics Rest Pipeline Target Example
+  name: Oracle GoldenGate Stream Analytics Rest Pipeline Target Example
   slug: oracle-goldengate-stream-analytics-rest-pipeline-target-example
 - key_count: 1
-  name: Oracle Goldengate Stream Analytics Rest Publish Pipeline Request Example
+  name: Oracle GoldenGate Stream Analytics Rest Publish Pipeline Request Example
   slug: oracle-goldengate-stream-analytics-rest-publish-pipeline-request-example
 - key_count: 2
-  name: Oracle Goldengate Stream Analytics Rest Update User Request Example
+  name: Oracle GoldenGate Stream Analytics Rest Update User Request Example
   slug: oracle-goldengate-stream-analytics-rest-update-user-request-example
 - key_count: 3
-  name: Oracle Goldengate Stream Analytics Rest User Example
+  name: Oracle GoldenGate Stream Analytics Rest User Example
   slug: oracle-goldengate-stream-analytics-rest-user-example
 - key_count: 1
-  name: Oracle Goldengate Stream Analytics Rest User List Example
+  name: Oracle GoldenGate Stream Analytics Rest User List Example
   slug: oracle-goldengate-stream-analytics-rest-user-list-example
 - key_count: 6
-  name: Oracle Goldengate Unpublishpipeline Example
+  name: Oracle GoldenGate Unpublishpipeline Example
   slug: oracle-goldengate-unpublishpipeline-example
 - key_count: 6
-  name: Oracle Goldengate Updateasyncapispec Example
+  name: Oracle GoldenGate Updateasyncapispec Example
   slug: oracle-goldengate-updateasyncapispec-example
 - key_count: 6
-  name: Oracle Goldengate Updatecollectorpath Example
+  name: Oracle GoldenGate Updatecollectorpath Example
   slug: oracle-goldengate-updatecollectorpath-example
 - key_count: 6
-  name: Oracle Goldengate Updateconnection Example
+  name: Oracle GoldenGate Updateconnection Example
   slug: oracle-goldengate-updateconnection-example
 - key_count: 6
-  name: Oracle Goldengate Updatedatabaseregistration Example
+  name: Oracle GoldenGate Updatedatabaseregistration Example
   slug: oracle-goldengate-updatedatabaseregistration-example
 - key_count: 6
-  name: Oracle Goldengate Updatedatastream Example
+  name: Oracle GoldenGate Updatedatastream Example
   slug: oracle-goldengate-updatedatastream-example
 - key_count: 6
-  name: Oracle Goldengate Updatedeployment Example
+  name: Oracle GoldenGate Updatedeployment Example
   slug: oracle-goldengate-updatedeployment-example
 - key_count: 6
-  name: Oracle Goldengate Updatedistributionpath Example
+  name: Oracle GoldenGate Updatedistributionpath Example
   slug: oracle-goldengate-updatedistributionpath-example
 - key_count: 6
-  name: Oracle Goldengate Updateextract Example
+  name: Oracle GoldenGate Updateextract Example
   slug: oracle-goldengate-updateextract-example
 - key_count: 6
-  name: Oracle Goldengate Updategroup Example
+  name: Oracle GoldenGate Updategroup Example
   slug: oracle-goldengate-updategroup-example
 - key_count: 6
-  name: Oracle Goldengate Updateheartbeattable Example
+  name: Oracle GoldenGate Updateheartbeattable Example
   slug: oracle-goldengate-updateheartbeattable-example
 - key_count: 6
-  name: Oracle Goldengate Updatepipeline Example
+  name: Oracle GoldenGate Updatepipeline Example
   slug: oracle-goldengate-updatepipeline-example
 - key_count: 6
-  name: Oracle Goldengate Updateprofile Example
+  name: Oracle GoldenGate Updateprofile Example
   slug: oracle-goldengate-updateprofile-example
 - key_count: 6
-  name: Oracle Goldengate Updatereplicat Example
+  name: Oracle GoldenGate Updatereplicat Example
   slug: oracle-goldengate-updatereplicat-example
 - key_count: 6
-  name: Oracle Goldengate Updateserverconfiguration Example
+  name: Oracle GoldenGate Updateserverconfiguration Example
   slug: oracle-goldengate-updateserverconfiguration-example
 - key_count: 6
-  name: Oracle Goldengate Updateservice Example
+  name: Oracle GoldenGate Updateservice Example
   slug: oracle-goldengate-updateservice-example
 - key_count: 6
-  name: Oracle Goldengate Updatetask Example
+  name: Oracle GoldenGate Updatetask Example
   slug: oracle-goldengate-updatetask-example
 - key_count: 6
-  name: Oracle Goldengate Updateuser Example
+  name: Oracle GoldenGate Updateuser Example
   slug: oracle-goldengate-updateuser-example
 - key_count: 6
-  name: Oracle Goldengate Upgradedeployment Example
+  name: Oracle GoldenGate Upgradedeployment Example
   slug: oracle-goldengate-upgradedeployment-example
 - key_count: 6
-  name: Oracle Goldengate Validateagentconnection Example
+  name: Oracle GoldenGate Validateagentconnection Example
   slug: oracle-goldengate-validateagentconnection-example
 - key_count: 6
-  name: Oracle Goldengate Validatecomparepair Example
+  name: Oracle GoldenGate Validatecomparepair Example
   slug: oracle-goldengate-validatecomparepair-example
 - key_count: 6
-  name: Oracle Goldengate Validatecredentialalias Example
+  name: Oracle GoldenGate Validatecredentialalias Example
   slug: oracle-goldengate-validatecredentialalias-example
 - key_count: 6
-  name: Oracle Goldengate Validatedatabaseconnection Example
+  name: Oracle GoldenGate Validatedatabaseconnection Example
   slug: oracle-goldengate-validatedatabaseconnection-example
 - key_count: 6
-  name: Oracle Goldengate Validategroup Example
+  name: Oracle GoldenGate Validategroup Example
   slug: oracle-goldengate-validategroup-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Clone Group Request Example
+  name: Oracle GoldenGate Veridata Rest Clone Group Request Example
   slug: oracle-goldengate-veridata-rest-clone-group-request-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Column Mapping Example
+  name: Oracle GoldenGate Veridata Rest Column Mapping Example
   slug: oracle-goldengate-veridata-rest-column-mapping-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Column Mapping List Example
+  name: Oracle GoldenGate Veridata Rest Column Mapping List Example
   slug: oracle-goldengate-veridata-rest-column-mapping-list-example
 - key_count: 8
-  name: Oracle Goldengate Veridata Rest Compare Pair Example
+  name: Oracle GoldenGate Veridata Rest Compare Pair Example
   slug: oracle-goldengate-veridata-rest-compare-pair-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Compare Pair List Example
+  name: Oracle GoldenGate Veridata Rest Compare Pair List Example
   slug: oracle-goldengate-veridata-rest-compare-pair-list-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Compare Pair Statistics List Example
+  name: Oracle GoldenGate Veridata Rest Compare Pair Statistics List Example
   slug: oracle-goldengate-veridata-rest-compare-pair-statistics-list-example
 - key_count: 6
-  name: Oracle Goldengate Veridata Rest Comparison Report Example
+  name: Oracle GoldenGate Veridata Rest Comparison Report Example
   slug: oracle-goldengate-veridata-rest-comparison-report-example
 - key_count: 10
-  name: Oracle Goldengate Veridata Rest Connection Example
+  name: Oracle GoldenGate Veridata Rest Connection Example
   slug: oracle-goldengate-veridata-rest-connection-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Connection List Example
+  name: Oracle GoldenGate Veridata Rest Connection List Example
   slug: oracle-goldengate-veridata-rest-connection-list-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Connection Metadata Example
+  name: Oracle GoldenGate Veridata Rest Connection Metadata Example
   slug: oracle-goldengate-veridata-rest-connection-metadata-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Connection Status Example
+  name: Oracle GoldenGate Veridata Rest Connection Status Example
   slug: oracle-goldengate-veridata-rest-connection-status-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Create Compare Pairs Request Example
+  name: Oracle GoldenGate Veridata Rest Create Compare Pairs Request Example
   slug: oracle-goldengate-veridata-rest-create-compare-pairs-request-example
 - key_count: 11
-  name: Oracle Goldengate Veridata Rest Create Connection Request Example
+  name: Oracle GoldenGate Veridata Rest Create Connection Request Example
   slug: oracle-goldengate-veridata-rest-create-connection-request-example
 - key_count: 5
-  name: Oracle Goldengate Veridata Rest Create Group Request Example
+  name: Oracle GoldenGate Veridata Rest Create Group Request Example
   slug: oracle-goldengate-veridata-rest-create-group-request-example
 - key_count: 4
-  name: Oracle Goldengate Veridata Rest Create Job Request Example
+  name: Oracle GoldenGate Veridata Rest Create Job Request Example
   slug: oracle-goldengate-veridata-rest-create-job-request-example
 - key_count: 5
-  name: Oracle Goldengate Veridata Rest Create Profile Request Example
+  name: Oracle GoldenGate Veridata Rest Create Profile Request Example
   slug: oracle-goldengate-veridata-rest-create-profile-request-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Create User Group Request Example
+  name: Oracle GoldenGate Veridata Rest Create User Group Request Example
   slug: oracle-goldengate-veridata-rest-create-user-group-request-example
 - key_count: 7
-  name: Oracle Goldengate Veridata Rest Create User Request Example
+  name: Oracle GoldenGate Veridata Rest Create User Request Example
   slug: oracle-goldengate-veridata-rest-create-user-request-example
 - key_count: 2
-  name: Oracle Goldengate Veridata Rest Error Response Example
+  name: Oracle GoldenGate Veridata Rest Error Response Example
   slug: oracle-goldengate-veridata-rest-error-response-example
 - key_count: 7
-  name: Oracle Goldengate Veridata Rest Group Example
+  name: Oracle GoldenGate Veridata Rest Group Example
   slug: oracle-goldengate-veridata-rest-group-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Group List Example
+  name: Oracle GoldenGate Veridata Rest Group List Example
   slug: oracle-goldengate-veridata-rest-group-list-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Import Result Example
+  name: Oracle GoldenGate Veridata Rest Import Result Example
   slug: oracle-goldengate-veridata-rest-import-result-example
 - key_count: 6
-  name: Oracle Goldengate Veridata Rest Job Example
+  name: Oracle GoldenGate Veridata Rest Job Example
   slug: oracle-goldengate-veridata-rest-job-example
 - key_count: 5
-  name: Oracle Goldengate Veridata Rest Job Execution Example
+  name: Oracle GoldenGate Veridata Rest Job Execution Example
   slug: oracle-goldengate-veridata-rest-job-execution-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Job List Example
+  name: Oracle GoldenGate Veridata Rest Job List Example
   slug: oracle-goldengate-veridata-rest-job-list-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Job Statistics List Example
+  name: Oracle GoldenGate Veridata Rest Job Statistics List Example
   slug: oracle-goldengate-veridata-rest-job-statistics-list-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Login Response Example
+  name: Oracle GoldenGate Veridata Rest Login Response Example
   slug: oracle-goldengate-veridata-rest-login-response-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Mapping Object List Example
+  name: Oracle GoldenGate Veridata Rest Mapping Object List Example
   slug: oracle-goldengate-veridata-rest-mapping-object-list-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Mapping Rules Request Example
+  name: Oracle GoldenGate Veridata Rest Mapping Rules Request Example
   slug: oracle-goldengate-veridata-rest-mapping-rules-request-example
 - key_count: 2
-  name: Oracle Goldengate Veridata Rest Metadata Request Example
+  name: Oracle GoldenGate Veridata Rest Metadata Request Example
   slug: oracle-goldengate-veridata-rest-metadata-request-example
 - key_count: 2
-  name: Oracle Goldengate Veridata Rest Out Of Sync Data Example
+  name: Oracle GoldenGate Veridata Rest Out Of Sync Data Example
   slug: oracle-goldengate-veridata-rest-out-of-sync-data-example
 - key_count: 7
-  name: Oracle Goldengate Veridata Rest Profile Example
+  name: Oracle GoldenGate Veridata Rest Profile Example
   slug: oracle-goldengate-veridata-rest-profile-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Profile List Example
+  name: Oracle GoldenGate Veridata Rest Profile List Example
   slug: oracle-goldengate-veridata-rest-profile-list-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Repair Execution Example
+  name: Oracle GoldenGate Veridata Rest Repair Execution Example
   slug: oracle-goldengate-veridata-rest-repair-execution-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Repair Job Request Example
+  name: Oracle GoldenGate Veridata Rest Repair Job Request Example
   slug: oracle-goldengate-veridata-rest-repair-job-request-example
 - key_count: 6
-  name: Oracle Goldengate Veridata Rest Repair Report Example
+  name: Oracle GoldenGate Veridata Rest Repair Report Example
   slug: oracle-goldengate-veridata-rest-repair-report-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Repair Statistics List Example
+  name: Oracle GoldenGate Veridata Rest Repair Statistics List Example
   slug: oracle-goldengate-veridata-rest-repair-statistics-list-example
 - key_count: 2
-  name: Oracle Goldengate Veridata Rest Repaired Row Details Example
+  name: Oracle GoldenGate Veridata Rest Repaired Row Details Example
   slug: oracle-goldengate-veridata-rest-repaired-row-details-example
 - key_count: 5
-  name: Oracle Goldengate Veridata Rest Replace Compare Pair Request Example
+  name: Oracle GoldenGate Veridata Rest Replace Compare Pair Request Example
   slug: oracle-goldengate-veridata-rest-replace-compare-pair-request-example
 - key_count: 4
-  name: Oracle Goldengate Veridata Rest Replace Job Request Example
+  name: Oracle GoldenGate Veridata Rest Replace Job Request Example
   slug: oracle-goldengate-veridata-rest-replace-job-request-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Replace User Group Request Example
+  name: Oracle GoldenGate Veridata Rest Replace User Group Request Example
   slug: oracle-goldengate-veridata-rest-replace-user-group-request-example
 - key_count: 5
-  name: Oracle Goldengate Veridata Rest Replace User Request Example
+  name: Oracle GoldenGate Veridata Rest Replace User Request Example
   slug: oracle-goldengate-veridata-rest-replace-user-request-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Run Job Request Example
+  name: Oracle GoldenGate Veridata Rest Run Job Request Example
   slug: oracle-goldengate-veridata-rest-run-job-request-example
 - key_count: 4
-  name: Oracle Goldengate Veridata Rest Server Configuration Example
+  name: Oracle GoldenGate Veridata Rest Server Configuration Example
   slug: oracle-goldengate-veridata-rest-server-configuration-example
 - key_count: 4
-  name: Oracle Goldengate Veridata Rest Server Info Example
+  name: Oracle GoldenGate Veridata Rest Server Info Example
   slug: oracle-goldengate-veridata-rest-server-info-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest Server Logs Example
+  name: Oracle GoldenGate Veridata Rest Server Logs Example
   slug: oracle-goldengate-veridata-rest-server-logs-example
 - key_count: 6
-  name: Oracle Goldengate Veridata Rest Update Connection Request Example
+  name: Oracle GoldenGate Veridata Rest Update Connection Request Example
   slug: oracle-goldengate-veridata-rest-update-connection-request-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Update Group Request Example
+  name: Oracle GoldenGate Veridata Rest Update Group Request Example
   slug: oracle-goldengate-veridata-rest-update-group-request-example
 - key_count: 4
-  name: Oracle Goldengate Veridata Rest Update Profile Request Example
+  name: Oracle GoldenGate Veridata Rest Update Profile Request Example
   slug: oracle-goldengate-veridata-rest-update-profile-request-example
 - key_count: 3
-  name: Oracle Goldengate Veridata Rest Update Server Configuration Request Example
+  name: Oracle GoldenGate Veridata Rest Update Server Configuration Request Example
   slug: oracle-goldengate-veridata-rest-update-server-configuration-request-example
 - key_count: 7
-  name: Oracle Goldengate Veridata Rest User Example
+  name: Oracle GoldenGate Veridata Rest User Example
   slug: oracle-goldengate-veridata-rest-user-example
 - key_count: 4
-  name: Oracle Goldengate Veridata Rest User Group Example
+  name: Oracle GoldenGate Veridata Rest User Group Example
   slug: oracle-goldengate-veridata-rest-user-group-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest User Group List Example
+  name: Oracle GoldenGate Veridata Rest User Group List Example
   slug: oracle-goldengate-veridata-rest-user-group-list-example
 - key_count: 1
-  name: Oracle Goldengate Veridata Rest User List Example
+  name: Oracle GoldenGate Veridata Rest User List Example
   slug: oracle-goldengate-veridata-rest-user-list-example
 - key_count: 2
-  name: Oracle Goldengate Veridata Rest Validate Connection Request Example
+  name: Oracle GoldenGate Veridata Rest Validate Connection Request Example
   slug: oracle-goldengate-veridata-rest-validate-connection-request-example
 - key_count: 6
-  name: Oracle Goldengate Veridata Rest Validate Database Request Example
+  name: Oracle GoldenGate Veridata Rest Validate Database Request Example
   slug: oracle-goldengate-veridata-rest-validate-database-request-example
 - key_count: 2
-  name: Oracle Goldengate Veridata Rest Validation Result Example
+  name: Oracle GoldenGate Veridata Rest Validation Result Example
   slug: oracle-goldengate-veridata-rest-validation-result-example
 features:
 - Real-time data replication across heterogeneous databases
@@ -2017,7 +2041,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Oracle Goldengate Finops
+  name: Oracle GoldenGate Finops
   primary_unit: function invocation
   service_category: ''
   slug: oracle-goldengate-finops
@@ -3451,781 +3475,781 @@ json_schemas:
   property_count: 5
   slug: oracle-goldengate-workrequestsummary
 json_structures:
-- name: Oracle Goldengate Big Data Rest Command Response Structure
+- name: Oracle GoldenGate Big Data Rest Command Response Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-command-response-structure
-- name: Oracle Goldengate Big Data Rest Config File Content Structure
+- name: Oracle GoldenGate Big Data Rest Config File Content Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-config-file-content-structure
-- name: Oracle Goldengate Big Data Rest Config File List Structure
+- name: Oracle GoldenGate Big Data Rest Config File List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-config-file-list-structure
-- name: Oracle Goldengate Big Data Rest Config File Structure
+- name: Oracle GoldenGate Big Data Rest Config File Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-config-file-structure
-- name: Oracle Goldengate Big Data Rest Create Credential Request Structure
+- name: Oracle GoldenGate Big Data Rest Create Credential Request Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-create-credential-request-structure
-- name: Oracle Goldengate Big Data Rest Create Distribution Path Request Structure
+- name: Oracle GoldenGate Big Data Rest Create Distribution Path Request Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-create-distribution-path-request-structure
-- name: Oracle Goldengate Big Data Rest Create Extract Request Structure
+- name: Oracle GoldenGate Big Data Rest Create Extract Request Structure
   property_count: 4
   slug: oracle-goldengate-big-data-rest-create-extract-request-structure
-- name: Oracle Goldengate Big Data Rest Create Replicat Request Structure
+- name: Oracle GoldenGate Big Data Rest Create Replicat Request Structure
   property_count: 5
   slug: oracle-goldengate-big-data-rest-create-replicat-request-structure
-- name: Oracle Goldengate Big Data Rest Credential Alias Structure
+- name: Oracle GoldenGate Big Data Rest Credential Alias Structure
   property_count: 3
   slug: oracle-goldengate-big-data-rest-credential-alias-structure
-- name: Oracle Goldengate Big Data Rest Credential Domain List Structure
+- name: Oracle GoldenGate Big Data Rest Credential Domain List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-credential-domain-list-structure
-- name: Oracle Goldengate Big Data Rest Data Target Type List Structure
+- name: Oracle GoldenGate Big Data Rest Data Target Type List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-data-target-type-list-structure
-- name: Oracle Goldengate Big Data Rest Data Target Type Schema Structure
+- name: Oracle GoldenGate Big Data Rest Data Target Type Schema Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-data-target-type-schema-structure
-- name: Oracle Goldengate Big Data Rest Distribution Path List Structure
+- name: Oracle GoldenGate Big Data Rest Distribution Path List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-distribution-path-list-structure
-- name: Oracle Goldengate Big Data Rest Distribution Path Structure
+- name: Oracle GoldenGate Big Data Rest Distribution Path Structure
   property_count: 4
   slug: oracle-goldengate-big-data-rest-distribution-path-structure
-- name: Oracle Goldengate Big Data Rest Distribution Path Summary Structure
+- name: Oracle GoldenGate Big Data Rest Distribution Path Summary Structure
   property_count: 4
   slug: oracle-goldengate-big-data-rest-distribution-path-summary-structure
-- name: Oracle Goldengate Big Data Rest Error Response Structure
+- name: Oracle GoldenGate Big Data Rest Error Response Structure
   property_count: 3
   slug: oracle-goldengate-big-data-rest-error-response-structure
-- name: Oracle Goldengate Big Data Rest Execute Command Request Structure
+- name: Oracle GoldenGate Big Data Rest Execute Command Request Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-execute-command-request-structure
-- name: Oracle Goldengate Big Data Rest Extract List Structure
+- name: Oracle GoldenGate Big Data Rest Extract List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-extract-list-structure
-- name: Oracle Goldengate Big Data Rest Extract Structure
+- name: Oracle GoldenGate Big Data Rest Extract Structure
   property_count: 5
   slug: oracle-goldengate-big-data-rest-extract-structure
-- name: Oracle Goldengate Big Data Rest Extract Summary Structure
+- name: Oracle GoldenGate Big Data Rest Extract Summary Structure
   property_count: 3
   slug: oracle-goldengate-big-data-rest-extract-summary-structure
-- name: Oracle Goldengate Big Data Rest Process Command Structure
+- name: Oracle GoldenGate Big Data Rest Process Command Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-process-command-structure
-- name: Oracle Goldengate Big Data Rest Process Metrics List Structure
+- name: Oracle GoldenGate Big Data Rest Process Metrics List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-process-metrics-list-structure
-- name: Oracle Goldengate Big Data Rest Process Status Structure
+- name: Oracle GoldenGate Big Data Rest Process Status Structure
   property_count: 4
   slug: oracle-goldengate-big-data-rest-process-status-structure
-- name: Oracle Goldengate Big Data Rest Replicat List Structure
+- name: Oracle GoldenGate Big Data Rest Replicat List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-replicat-list-structure
-- name: Oracle Goldengate Big Data Rest Replicat Statistics Structure
+- name: Oracle GoldenGate Big Data Rest Replicat Statistics Structure
   property_count: 6
   slug: oracle-goldengate-big-data-rest-replicat-statistics-structure
-- name: Oracle Goldengate Big Data Rest Replicat Structure
+- name: Oracle GoldenGate Big Data Rest Replicat Structure
   property_count: 7
   slug: oracle-goldengate-big-data-rest-replicat-structure
-- name: Oracle Goldengate Big Data Rest Replicat Summary Structure
+- name: Oracle GoldenGate Big Data Rest Replicat Summary Structure
   property_count: 4
   slug: oracle-goldengate-big-data-rest-replicat-summary-structure
-- name: Oracle Goldengate Big Data Rest Service Health Structure
+- name: Oracle GoldenGate Big Data Rest Service Health Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-service-health-structure
-- name: Oracle Goldengate Big Data Rest Trail List Structure
+- name: Oracle GoldenGate Big Data Rest Trail List Structure
   property_count: 1
   slug: oracle-goldengate-big-data-rest-trail-list-structure
-- name: Oracle Goldengate Big Data Rest Update Extract Request Structure
+- name: Oracle GoldenGate Big Data Rest Update Extract Request Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-update-extract-request-structure
-- name: Oracle Goldengate Big Data Rest Update Replicat Request Structure
+- name: Oracle GoldenGate Big Data Rest Update Replicat Request Structure
   property_count: 2
   slug: oracle-goldengate-big-data-rest-update-replicat-request-structure
-- name: Oracle Goldengate Cloud Service Certificate Collection Structure
+- name: Oracle GoldenGate Cloud Service Certificate Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-certificate-collection-structure
-- name: Oracle Goldengate Cloud Service Certificate Structure
+- name: Oracle GoldenGate Cloud Service Certificate Structure
   property_count: 13
   slug: oracle-goldengate-cloud-service-certificate-structure
-- name: Oracle Goldengate Cloud Service Certificate Summary Structure
+- name: Oracle GoldenGate Cloud Service Certificate Summary Structure
   property_count: 4
   slug: oracle-goldengate-cloud-service-certificate-summary-structure
-- name: Oracle Goldengate Cloud Service Change Compartment Details Structure
+- name: Oracle GoldenGate Cloud Service Change Compartment Details Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-change-compartment-details-structure
-- name: Oracle Goldengate Cloud Service Collect Diagnostics Details Structure
+- name: Oracle GoldenGate Cloud Service Collect Diagnostics Details Structure
   property_count: 3
   slug: oracle-goldengate-cloud-service-collect-diagnostics-details-structure
-- name: Oracle Goldengate Cloud Service Connection Assignment Collection Structure
+- name: Oracle GoldenGate Cloud Service Connection Assignment Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-connection-assignment-collection-structure
-- name: Oracle Goldengate Cloud Service Connection Assignment Structure
+- name: Oracle GoldenGate Cloud Service Connection Assignment Structure
   property_count: 7
   slug: oracle-goldengate-cloud-service-connection-assignment-structure
-- name: Oracle Goldengate Cloud Service Connection Assignment Summary Structure
+- name: Oracle GoldenGate Cloud Service Connection Assignment Summary Structure
   property_count: 4
   slug: oracle-goldengate-cloud-service-connection-assignment-summary-structure
-- name: Oracle Goldengate Cloud Service Connection Collection Structure
+- name: Oracle GoldenGate Cloud Service Connection Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-connection-collection-structure
-- name: Oracle Goldengate Cloud Service Connection Structure
+- name: Oracle GoldenGate Cloud Service Connection Structure
   property_count: 10
   slug: oracle-goldengate-cloud-service-connection-structure
-- name: Oracle Goldengate Cloud Service Connection Summary Structure
+- name: Oracle GoldenGate Cloud Service Connection Summary Structure
   property_count: 5
   slug: oracle-goldengate-cloud-service-connection-summary-structure
-- name: Oracle Goldengate Cloud Service Create Certificate Details Structure
+- name: Oracle GoldenGate Cloud Service Create Certificate Details Structure
   property_count: 2
   slug: oracle-goldengate-cloud-service-create-certificate-details-structure
-- name: Oracle Goldengate Cloud Service Create Connection Assignment Details Structure
+- name: Oracle GoldenGate Cloud Service Create Connection Assignment Details Structure
   property_count: 2
   slug: oracle-goldengate-cloud-service-create-connection-assignment-details-structure
-- name: Oracle Goldengate Cloud Service Create Connection Details Structure
+- name: Oracle GoldenGate Cloud Service Create Connection Details Structure
   property_count: 6
   slug: oracle-goldengate-cloud-service-create-connection-details-structure
-- name: Oracle Goldengate Cloud Service Create Database Registration Details Structure
+- name: Oracle GoldenGate Cloud Service Create Database Registration Details Structure
   property_count: 8
   slug: oracle-goldengate-cloud-service-create-database-registration-details-structure
-- name: Oracle Goldengate Cloud Service Create Deployment Backup Details Structure
+- name: Oracle GoldenGate Cloud Service Create Deployment Backup Details Structure
   property_count: 6
   slug: oracle-goldengate-cloud-service-create-deployment-backup-details-structure
-- name: Oracle Goldengate Cloud Service Create Deployment Details Structure
+- name: Oracle GoldenGate Cloud Service Create Deployment Details Structure
   property_count: 12
   slug: oracle-goldengate-cloud-service-create-deployment-details-structure
-- name: Oracle Goldengate Cloud Service Create Pipeline Details Structure
+- name: Oracle GoldenGate Cloud Service Create Pipeline Details Structure
   property_count: 5
   slug: oracle-goldengate-cloud-service-create-pipeline-details-structure
-- name: Oracle Goldengate Cloud Service Database Registration Collection Structure
+- name: Oracle GoldenGate Cloud Service Database Registration Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-database-registration-collection-structure
-- name: Oracle Goldengate Cloud Service Database Registration Structure
+- name: Oracle GoldenGate Cloud Service Database Registration Structure
   property_count: 10
   slug: oracle-goldengate-cloud-service-database-registration-structure
-- name: Oracle Goldengate Cloud Service Database Registration Summary Structure
+- name: Oracle GoldenGate Cloud Service Database Registration Summary Structure
   property_count: 4
   slug: oracle-goldengate-cloud-service-database-registration-summary-structure
-- name: Oracle Goldengate Cloud Service Deployment Backup Collection Structure
+- name: Oracle GoldenGate Cloud Service Deployment Backup Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-deployment-backup-collection-structure
-- name: Oracle Goldengate Cloud Service Deployment Backup Structure
+- name: Oracle GoldenGate Cloud Service Deployment Backup Structure
   property_count: 9
   slug: oracle-goldengate-cloud-service-deployment-backup-structure
-- name: Oracle Goldengate Cloud Service Deployment Backup Summary Structure
+- name: Oracle GoldenGate Cloud Service Deployment Backup Summary Structure
   property_count: 5
   slug: oracle-goldengate-cloud-service-deployment-backup-summary-structure
-- name: Oracle Goldengate Cloud Service Deployment Collection Structure
+- name: Oracle GoldenGate Cloud Service Deployment Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-deployment-collection-structure
-- name: Oracle Goldengate Cloud Service Deployment Structure
+- name: Oracle GoldenGate Cloud Service Deployment Structure
   property_count: 19
   slug: oracle-goldengate-cloud-service-deployment-structure
-- name: Oracle Goldengate Cloud Service Deployment Summary Structure
+- name: Oracle GoldenGate Cloud Service Deployment Summary Structure
   property_count: 6
   slug: oracle-goldengate-cloud-service-deployment-summary-structure
-- name: Oracle Goldengate Cloud Service Deployment Version Collection Structure
+- name: Oracle GoldenGate Cloud Service Deployment Version Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-deployment-version-collection-structure
-- name: Oracle Goldengate Cloud Service Error Structure
+- name: Oracle GoldenGate Cloud Service Error Structure
   property_count: 2
   slug: oracle-goldengate-cloud-service-error-structure
-- name: Oracle Goldengate Cloud Service Pipeline Collection Structure
+- name: Oracle GoldenGate Cloud Service Pipeline Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-pipeline-collection-structure
-- name: Oracle Goldengate Cloud Service Pipeline Structure
+- name: Oracle GoldenGate Cloud Service Pipeline Structure
   property_count: 9
   slug: oracle-goldengate-cloud-service-pipeline-structure
-- name: Oracle Goldengate Cloud Service Pipeline Summary Structure
+- name: Oracle GoldenGate Cloud Service Pipeline Summary Structure
   property_count: 4
   slug: oracle-goldengate-cloud-service-pipeline-summary-structure
-- name: Oracle Goldengate Cloud Service Restore Deployment Details Structure
+- name: Oracle GoldenGate Cloud Service Restore Deployment Details Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-restore-deployment-details-structure
-- name: Oracle Goldengate Cloud Service Start Deployment Details Structure
+- name: Oracle GoldenGate Cloud Service Start Deployment Details Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-start-deployment-details-structure
-- name: Oracle Goldengate Cloud Service Stop Deployment Details Structure
+- name: Oracle GoldenGate Cloud Service Stop Deployment Details Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-stop-deployment-details-structure
-- name: Oracle Goldengate Cloud Service Update Connection Details Structure
+- name: Oracle GoldenGate Cloud Service Update Connection Details Structure
   property_count: 3
   slug: oracle-goldengate-cloud-service-update-connection-details-structure
-- name: Oracle Goldengate Cloud Service Update Database Registration Details Structure
+- name: Oracle GoldenGate Cloud Service Update Database Registration Details Structure
   property_count: 6
   slug: oracle-goldengate-cloud-service-update-database-registration-details-structure
-- name: Oracle Goldengate Cloud Service Update Deployment Details Structure
+- name: Oracle GoldenGate Cloud Service Update Deployment Details Structure
   property_count: 7
   slug: oracle-goldengate-cloud-service-update-deployment-details-structure
-- name: Oracle Goldengate Cloud Service Update Pipeline Details Structure
+- name: Oracle GoldenGate Cloud Service Update Pipeline Details Structure
   property_count: 2
   slug: oracle-goldengate-cloud-service-update-pipeline-details-structure
-- name: Oracle Goldengate Cloud Service Upgrade Deployment Details Structure
+- name: Oracle GoldenGate Cloud Service Upgrade Deployment Details Structure
   property_count: 2
   slug: oracle-goldengate-cloud-service-upgrade-deployment-details-structure
-- name: Oracle Goldengate Cloud Service Work Request Collection Structure
+- name: Oracle GoldenGate Cloud Service Work Request Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-work-request-collection-structure
-- name: Oracle Goldengate Cloud Service Work Request Error Collection Structure
+- name: Oracle GoldenGate Cloud Service Work Request Error Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-work-request-error-collection-structure
-- name: Oracle Goldengate Cloud Service Work Request Log Entry Collection Structure
+- name: Oracle GoldenGate Cloud Service Work Request Log Entry Collection Structure
   property_count: 1
   slug: oracle-goldengate-cloud-service-work-request-log-entry-collection-structure
-- name: Oracle Goldengate Cloud Service Work Request Structure
+- name: Oracle GoldenGate Cloud Service Work Request Structure
   property_count: 8
   slug: oracle-goldengate-cloud-service-work-request-structure
-- name: Oracle Goldengate Cloud Service Work Request Summary Structure
+- name: Oracle GoldenGate Cloud Service Work Request Summary Structure
   property_count: 5
   slug: oracle-goldengate-cloud-service-work-request-summary-structure
-- name: Oracle Goldengate Data Streams Rest Create Data Stream Request Structure
+- name: Oracle GoldenGate Data Streams Rest Create Data Stream Request Structure
   property_count: 4
   slug: oracle-goldengate-data-streams-rest-create-data-stream-request-structure
-- name: Oracle Goldengate Data Streams Rest Data Stream List Structure
+- name: Oracle GoldenGate Data Streams Rest Data Stream List Structure
   property_count: 1
   slug: oracle-goldengate-data-streams-rest-data-stream-list-structure
-- name: Oracle Goldengate Data Streams Rest Data Stream Structure
+- name: Oracle GoldenGate Data Streams Rest Data Stream Structure
   property_count: 9
   slug: oracle-goldengate-data-streams-rest-data-stream-structure
-- name: Oracle Goldengate Data Streams Rest Data Stream Summary Structure
+- name: Oracle GoldenGate Data Streams Rest Data Stream Summary Structure
   property_count: 3
   slug: oracle-goldengate-data-streams-rest-data-stream-summary-structure
-- name: Oracle Goldengate Data Streams Rest Error Response Structure
+- name: Oracle GoldenGate Data Streams Rest Error Response Structure
   property_count: 2
   slug: oracle-goldengate-data-streams-rest-error-response-structure
-- name: Oracle Goldengate Data Streams Rest Update Data Stream Request Structure
+- name: Oracle GoldenGate Data Streams Rest Update Data Stream Request Structure
   property_count: 4
   slug: oracle-goldengate-data-streams-rest-update-data-stream-request-structure
-- name: Oracle Goldengate Rest Api Version Details Structure
+- name: Oracle GoldenGate Rest Api Version Details Structure
   property_count: 4
   slug: oracle-goldengate-rest-api-version-details-structure
-- name: Oracle Goldengate Rest Api Version List Structure
+- name: Oracle GoldenGate Rest Api Version List Structure
   property_count: 1
   slug: oracle-goldengate-rest-api-version-list-structure
-- name: Oracle Goldengate Rest Bulk Create Users Request Structure
+- name: Oracle GoldenGate Rest Bulk Create Users Request Structure
   property_count: 1
   slug: oracle-goldengate-rest-bulk-create-users-request-structure
-- name: Oracle Goldengate Rest Cache Statistics Structure
+- name: Oracle GoldenGate Rest Cache Statistics Structure
   property_count: 4
   slug: oracle-goldengate-rest-cache-statistics-structure
-- name: Oracle Goldengate Rest Certificate Name List Structure
+- name: Oracle GoldenGate Rest Certificate Name List Structure
   property_count: 1
   slug: oracle-goldengate-rest-certificate-name-list-structure
-- name: Oracle Goldengate Rest Certificate Structure
+- name: Oracle GoldenGate Rest Certificate Structure
   property_count: 6
   slug: oracle-goldengate-rest-certificate-structure
-- name: Oracle Goldengate Rest Certificate Type List Structure
+- name: Oracle GoldenGate Rest Certificate Type List Structure
   property_count: 1
   slug: oracle-goldengate-rest-certificate-type-list-structure
-- name: Oracle Goldengate Rest Checkpoints Structure
+- name: Oracle GoldenGate Rest Checkpoints Structure
   property_count: 3
   slug: oracle-goldengate-rest-checkpoints-structure
-- name: Oracle Goldengate Rest Collector Path List Structure
+- name: Oracle GoldenGate Rest Collector Path List Structure
   property_count: 1
   slug: oracle-goldengate-rest-collector-path-list-structure
-- name: Oracle Goldengate Rest Collector Path Structure
+- name: Oracle GoldenGate Rest Collector Path Structure
   property_count: 4
   slug: oracle-goldengate-rest-collector-path-structure
-- name: Oracle Goldengate Rest Collector Path Summary Structure
+- name: Oracle GoldenGate Rest Collector Path Summary Structure
   property_count: 2
   slug: oracle-goldengate-rest-collector-path-summary-structure
-- name: Oracle Goldengate Rest Command Response Structure
+- name: Oracle GoldenGate Rest Command Response Structure
   property_count: 1
   slug: oracle-goldengate-rest-command-response-structure
-- name: Oracle Goldengate Rest Config File Content Structure
+- name: Oracle GoldenGate Rest Config File Content Structure
   property_count: 1
   slug: oracle-goldengate-rest-config-file-content-structure
-- name: Oracle Goldengate Rest Config File List Structure
+- name: Oracle GoldenGate Rest Config File List Structure
   property_count: 1
   slug: oracle-goldengate-rest-config-file-list-structure
-- name: Oracle Goldengate Rest Config File Structure
+- name: Oracle GoldenGate Rest Config File Structure
   property_count: 3
   slug: oracle-goldengate-rest-config-file-structure
-- name: Oracle Goldengate Rest Config Summary Structure
+- name: Oracle GoldenGate Rest Config Summary Structure
   property_count: 5
   slug: oracle-goldengate-rest-config-summary-structure
-- name: Oracle Goldengate Rest Config Type List Structure
+- name: Oracle GoldenGate Rest Config Type List Structure
   property_count: 1
   slug: oracle-goldengate-rest-config-type-list-structure
-- name: Oracle Goldengate Rest Connection List Structure
+- name: Oracle GoldenGate Rest Connection List Structure
   property_count: 1
   slug: oracle-goldengate-rest-connection-list-structure
-- name: Oracle Goldengate Rest Create Collector Path Request Structure
+- name: Oracle GoldenGate Rest Create Collector Path Request Structure
   property_count: 2
   slug: oracle-goldengate-rest-create-collector-path-request-structure
-- name: Oracle Goldengate Rest Create Connection Request Structure
+- name: Oracle GoldenGate Rest Create Connection Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-create-connection-request-structure
-- name: Oracle Goldengate Rest Create Credential Alias Request Structure
+- name: Oracle GoldenGate Rest Create Credential Alias Request Structure
   property_count: 2
   slug: oracle-goldengate-rest-create-credential-alias-request-structure
-- name: Oracle Goldengate Rest Create Deployment Request Structure
+- name: Oracle GoldenGate Rest Create Deployment Request Structure
   property_count: 4
   slug: oracle-goldengate-rest-create-deployment-request-structure
-- name: Oracle Goldengate Rest Create Distribution Path Request Structure
+- name: Oracle GoldenGate Rest Create Distribution Path Request Structure
   property_count: 4
   slug: oracle-goldengate-rest-create-distribution-path-request-structure
-- name: Oracle Goldengate Rest Create Extract Request Structure
+- name: Oracle GoldenGate Rest Create Extract Request Structure
   property_count: 8
   slug: oracle-goldengate-rest-create-extract-request-structure
-- name: Oracle Goldengate Rest Create Heartbeat Table Request Structure
+- name: Oracle GoldenGate Rest Create Heartbeat Table Request Structure
   property_count: 4
   slug: oracle-goldengate-rest-create-heartbeat-table-request-structure
-- name: Oracle Goldengate Rest Create Replicat Request Structure
+- name: Oracle GoldenGate Rest Create Replicat Request Structure
   property_count: 7
   slug: oracle-goldengate-rest-create-replicat-request-structure
-- name: Oracle Goldengate Rest Create Service Request Structure
+- name: Oracle GoldenGate Rest Create Service Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-create-service-request-structure
-- name: Oracle Goldengate Rest Create Task Request Structure
+- name: Oracle GoldenGate Rest Create Task Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-create-task-request-structure
-- name: Oracle Goldengate Rest Create User Request Structure
+- name: Oracle GoldenGate Rest Create User Request Structure
   property_count: 2
   slug: oracle-goldengate-rest-create-user-request-structure
-- name: Oracle Goldengate Rest Credential Alias List Structure
+- name: Oracle GoldenGate Rest Credential Alias List Structure
   property_count: 1
   slug: oracle-goldengate-rest-credential-alias-list-structure
-- name: Oracle Goldengate Rest Credential Alias Structure
+- name: Oracle GoldenGate Rest Credential Alias Structure
   property_count: 3
   slug: oracle-goldengate-rest-credential-alias-structure
-- name: Oracle Goldengate Rest Credential Domain List Structure
+- name: Oracle GoldenGate Rest Credential Domain List Structure
   property_count: 1
   slug: oracle-goldengate-rest-credential-domain-list-structure
-- name: Oracle Goldengate Rest Database Connection Structure
+- name: Oracle GoldenGate Rest Database Connection Structure
   property_count: 4
   slug: oracle-goldengate-rest-database-connection-structure
-- name: Oracle Goldengate Rest Database Name List Structure
+- name: Oracle GoldenGate Rest Database Name List Structure
   property_count: 1
   slug: oracle-goldengate-rest-database-name-list-structure
-- name: Oracle Goldengate Rest Database Statistics Structure
+- name: Oracle GoldenGate Rest Database Statistics Structure
   property_count: 6
   slug: oracle-goldengate-rest-database-statistics-structure
-- name: Oracle Goldengate Rest Deployment List Structure
+- name: Oracle GoldenGate Rest Deployment List Structure
   property_count: 1
   slug: oracle-goldengate-rest-deployment-list-structure
-- name: Oracle Goldengate Rest Deployment Structure
+- name: Oracle GoldenGate Rest Deployment Structure
   property_count: 7
   slug: oracle-goldengate-rest-deployment-structure
-- name: Oracle Goldengate Rest Deployment Summary Structure
+- name: Oracle GoldenGate Rest Deployment Summary Structure
   property_count: 3
   slug: oracle-goldengate-rest-deployment-summary-structure
-- name: Oracle Goldengate Rest Distribution Path List Structure
+- name: Oracle GoldenGate Rest Distribution Path List Structure
   property_count: 1
   slug: oracle-goldengate-rest-distribution-path-list-structure
-- name: Oracle Goldengate Rest Distribution Path Structure
+- name: Oracle GoldenGate Rest Distribution Path Structure
   property_count: 6
   slug: oracle-goldengate-rest-distribution-path-structure
-- name: Oracle Goldengate Rest Distribution Path Summary Structure
+- name: Oracle GoldenGate Rest Distribution Path Summary Structure
   property_count: 4
   slug: oracle-goldengate-rest-distribution-path-summary-structure
-- name: Oracle Goldengate Rest Encryption Key List Structure
+- name: Oracle GoldenGate Rest Encryption Key List Structure
   property_count: 1
   slug: oracle-goldengate-rest-encryption-key-list-structure
-- name: Oracle Goldengate Rest Encryption Key Structure
+- name: Oracle GoldenGate Rest Encryption Key Structure
   property_count: 3
   slug: oracle-goldengate-rest-encryption-key-structure
-- name: Oracle Goldengate Rest Error Response Structure
+- name: Oracle GoldenGate Rest Error Response Structure
   property_count: 3
   slug: oracle-goldengate-rest-error-response-structure
-- name: Oracle Goldengate Rest Event List Structure
+- name: Oracle GoldenGate Rest Event List Structure
   property_count: 1
   slug: oracle-goldengate-rest-event-list-structure
-- name: Oracle Goldengate Rest Execute Command Request Structure
+- name: Oracle GoldenGate Rest Execute Command Request Structure
   property_count: 1
   slug: oracle-goldengate-rest-execute-command-request-structure
-- name: Oracle Goldengate Rest Extract List Structure
+- name: Oracle GoldenGate Rest Extract List Structure
   property_count: 1
   slug: oracle-goldengate-rest-extract-list-structure
-- name: Oracle Goldengate Rest Extract Structure
+- name: Oracle GoldenGate Rest Extract Structure
   property_count: 10
   slug: oracle-goldengate-rest-extract-structure
-- name: Oracle Goldengate Rest Extract Summary Structure
+- name: Oracle GoldenGate Rest Extract Summary Structure
   property_count: 4
   slug: oracle-goldengate-rest-extract-summary-structure
-- name: Oracle Goldengate Rest Extract Trail List Structure
+- name: Oracle GoldenGate Rest Extract Trail List Structure
   property_count: 1
   slug: oracle-goldengate-rest-extract-trail-list-structure
-- name: Oracle Goldengate Rest Health Check Summary Structure
+- name: Oracle GoldenGate Rest Health Check Summary Structure
   property_count: 3
   slug: oracle-goldengate-rest-health-check-summary-structure
-- name: Oracle Goldengate Rest Heartbeat Entries Structure
+- name: Oracle GoldenGate Rest Heartbeat Entries Structure
   property_count: 1
   slug: oracle-goldengate-rest-heartbeat-entries-structure
-- name: Oracle Goldengate Rest Heartbeat Metrics Structure
+- name: Oracle GoldenGate Rest Heartbeat Metrics Structure
   property_count: 3
   slug: oracle-goldengate-rest-heartbeat-metrics-structure
-- name: Oracle Goldengate Rest Heartbeat Table Structure
+- name: Oracle GoldenGate Rest Heartbeat Table Structure
   property_count: 5
   slug: oracle-goldengate-rest-heartbeat-table-structure
-- name: Oracle Goldengate Rest Link Structure
+- name: Oracle GoldenGate Rest Link Structure
   property_count: 3
   slug: oracle-goldengate-rest-link-structure
-- name: Oracle Goldengate Rest Log Content Structure
+- name: Oracle GoldenGate Rest Log Content Structure
   property_count: 3
   slug: oracle-goldengate-rest-log-content-structure
-- name: Oracle Goldengate Rest Log List Structure
+- name: Oracle GoldenGate Rest Log List Structure
   property_count: 1
   slug: oracle-goldengate-rest-log-list-structure
-- name: Oracle Goldengate Rest Master Key Version List Structure
+- name: Oracle GoldenGate Rest Master Key Version List Structure
   property_count: 1
   slug: oracle-goldengate-rest-master-key-version-list-structure
-- name: Oracle Goldengate Rest Master Key Version Structure
+- name: Oracle GoldenGate Rest Master Key Version Structure
   property_count: 3
   slug: oracle-goldengate-rest-master-key-version-structure
-- name: Oracle Goldengate Rest Message Code List Structure
+- name: Oracle GoldenGate Rest Message Code List Structure
   property_count: 1
   slug: oracle-goldengate-rest-message-code-list-structure
-- name: Oracle Goldengate Rest Message Explanation Structure
+- name: Oracle GoldenGate Rest Message Explanation Structure
   property_count: 4
   slug: oracle-goldengate-rest-message-explanation-structure
-- name: Oracle Goldengate Rest Message List Structure
+- name: Oracle GoldenGate Rest Message List Structure
   property_count: 1
   slug: oracle-goldengate-rest-message-list-structure
-- name: Oracle Goldengate Rest Modify Log Request Structure
+- name: Oracle GoldenGate Rest Modify Log Request Structure
   property_count: 1
   slug: oracle-goldengate-rest-modify-log-request-structure
-- name: Oracle Goldengate Rest Monitoring Message List Structure
+- name: Oracle GoldenGate Rest Monitoring Message List Structure
   property_count: 1
   slug: oracle-goldengate-rest-monitoring-message-list-structure
-- name: Oracle Goldengate Rest Parameter Info Structure
+- name: Oracle GoldenGate Rest Parameter Info Structure
   property_count: 5
   slug: oracle-goldengate-rest-parameter-info-structure
-- name: Oracle Goldengate Rest Parameter Name List Structure
+- name: Oracle GoldenGate Rest Parameter Name List Structure
   property_count: 1
   slug: oracle-goldengate-rest-parameter-name-list-structure
-- name: Oracle Goldengate Rest Path Statistics Structure
+- name: Oracle GoldenGate Rest Path Statistics Structure
   property_count: 4
   slug: oracle-goldengate-rest-path-statistics-structure
-- name: Oracle Goldengate Rest Process Command Structure
+- name: Oracle GoldenGate Rest Process Command Structure
   property_count: 2
   slug: oracle-goldengate-rest-process-command-structure
-- name: Oracle Goldengate Rest Process History Structure
+- name: Oracle GoldenGate Rest Process History Structure
   property_count: 2
   slug: oracle-goldengate-rest-process-history-structure
-- name: Oracle Goldengate Rest Process Metrics List Structure
+- name: Oracle GoldenGate Rest Process Metrics List Structure
   property_count: 1
   slug: oracle-goldengate-rest-process-metrics-list-structure
-- name: Oracle Goldengate Rest Process Metrics Structure
+- name: Oracle GoldenGate Rest Process Metrics Structure
   property_count: 8
   slug: oracle-goldengate-rest-process-metrics-structure
-- name: Oracle Goldengate Rest Process Performance Structure
+- name: Oracle GoldenGate Rest Process Performance Structure
   property_count: 4
   slug: oracle-goldengate-rest-process-performance-structure
-- name: Oracle Goldengate Rest Process Status Structure
+- name: Oracle GoldenGate Rest Process Status Structure
   property_count: 5
   slug: oracle-goldengate-rest-process-status-structure
-- name: Oracle Goldengate Rest Replicat List Structure
+- name: Oracle GoldenGate Rest Replicat List Structure
   property_count: 1
   slug: oracle-goldengate-rest-replicat-list-structure
-- name: Oracle Goldengate Rest Replicat Structure
+- name: Oracle GoldenGate Rest Replicat Structure
   property_count: 8
   slug: oracle-goldengate-rest-replicat-structure
-- name: Oracle Goldengate Rest Replicat Summary Structure
+- name: Oracle GoldenGate Rest Replicat Summary Structure
   property_count: 3
   slug: oracle-goldengate-rest-replicat-summary-structure
-- name: Oracle Goldengate Rest Report List Structure
+- name: Oracle GoldenGate Rest Report List Structure
   property_count: 1
   slug: oracle-goldengate-rest-report-list-structure
-- name: Oracle Goldengate Rest Report Structure
+- name: Oracle GoldenGate Rest Report Structure
   property_count: 2
   slug: oracle-goldengate-rest-report-structure
-- name: Oracle Goldengate Rest Request List Structure
+- name: Oracle GoldenGate Rest Request List Structure
   property_count: 1
   slug: oracle-goldengate-rest-request-list-structure
-- name: Oracle Goldengate Rest Request Status Structure
+- name: Oracle GoldenGate Rest Request Status Structure
   property_count: 5
   slug: oracle-goldengate-rest-request-status-structure
-- name: Oracle Goldengate Rest Role List Structure
+- name: Oracle GoldenGate Rest Role List Structure
   property_count: 1
   slug: oracle-goldengate-rest-role-list-structure
-- name: Oracle Goldengate Rest Service Health Details Structure
+- name: Oracle GoldenGate Rest Service Health Details Structure
   property_count: 2
   slug: oracle-goldengate-rest-service-health-details-structure
-- name: Oracle Goldengate Rest Service List Structure
+- name: Oracle GoldenGate Rest Service List Structure
   property_count: 1
   slug: oracle-goldengate-rest-service-list-structure
-- name: Oracle Goldengate Rest Service Structure
+- name: Oracle GoldenGate Rest Service Structure
   property_count: 5
   slug: oracle-goldengate-rest-service-structure
-- name: Oracle Goldengate Rest Service Summary Structure
+- name: Oracle GoldenGate Rest Service Summary Structure
   property_count: 4
   slug: oracle-goldengate-rest-service-summary-structure
-- name: Oracle Goldengate Rest Status Change List Structure
+- name: Oracle GoldenGate Rest Status Change List Structure
   property_count: 1
   slug: oracle-goldengate-rest-status-change-list-structure
-- name: Oracle Goldengate Rest Table List Structure
+- name: Oracle GoldenGate Rest Table List Structure
   property_count: 1
   slug: oracle-goldengate-rest-table-list-structure
-- name: Oracle Goldengate Rest Task List Structure
+- name: Oracle GoldenGate Rest Task List Structure
   property_count: 1
   slug: oracle-goldengate-rest-task-list-structure
-- name: Oracle Goldengate Rest Task Structure
+- name: Oracle GoldenGate Rest Task Structure
   property_count: 5
   slug: oracle-goldengate-rest-task-structure
-- name: Oracle Goldengate Rest Task Summary Structure
+- name: Oracle GoldenGate Rest Task Summary Structure
   property_count: 3
   slug: oracle-goldengate-rest-task-summary-structure
-- name: Oracle Goldengate Rest Trail List Structure
+- name: Oracle GoldenGate Rest Trail List Structure
   property_count: 1
   slug: oracle-goldengate-rest-trail-list-structure
-- name: Oracle Goldengate Rest Trandata Request Structure
+- name: Oracle GoldenGate Rest Trandata Request Structure
   property_count: 2
   slug: oracle-goldengate-rest-trandata-request-structure
-- name: Oracle Goldengate Rest Trandata Response Structure
+- name: Oracle GoldenGate Rest Trandata Response Structure
   property_count: 2
   slug: oracle-goldengate-rest-trandata-response-structure
-- name: Oracle Goldengate Rest Update Collector Path Request Structure
+- name: Oracle GoldenGate Rest Update Collector Path Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-update-collector-path-request-structure
-- name: Oracle Goldengate Rest Update Deployment Request Structure
+- name: Oracle GoldenGate Rest Update Deployment Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-update-deployment-request-structure
-- name: Oracle Goldengate Rest Update Distribution Path Request Structure
+- name: Oracle GoldenGate Rest Update Distribution Path Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-update-distribution-path-request-structure
-- name: Oracle Goldengate Rest Update Extract Request Structure
+- name: Oracle GoldenGate Rest Update Extract Request Structure
   property_count: 5
   slug: oracle-goldengate-rest-update-extract-request-structure
-- name: Oracle Goldengate Rest Update Heartbeat Table Request Structure
+- name: Oracle GoldenGate Rest Update Heartbeat Table Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-update-heartbeat-table-request-structure
-- name: Oracle Goldengate Rest Update Replicat Request Structure
+- name: Oracle GoldenGate Rest Update Replicat Request Structure
   property_count: 5
   slug: oracle-goldengate-rest-update-replicat-request-structure
-- name: Oracle Goldengate Rest Update Service Request Structure
+- name: Oracle GoldenGate Rest Update Service Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-update-service-request-structure
-- name: Oracle Goldengate Rest Update Task Request Structure
+- name: Oracle GoldenGate Rest Update Task Request Structure
   property_count: 3
   slug: oracle-goldengate-rest-update-task-request-structure
-- name: Oracle Goldengate Rest Update User Request Structure
+- name: Oracle GoldenGate Rest Update User Request Structure
   property_count: 2
   slug: oracle-goldengate-rest-update-user-request-structure
-- name: Oracle Goldengate Rest User List Structure
+- name: Oracle GoldenGate Rest User List Structure
   property_count: 1
   slug: oracle-goldengate-rest-user-list-structure
-- name: Oracle Goldengate Rest User Structure
+- name: Oracle GoldenGate Rest User Structure
   property_count: 3
   slug: oracle-goldengate-rest-user-structure
-- name: Oracle Goldengate Rest Validation Result Structure
+- name: Oracle GoldenGate Rest Validation Result Structure
   property_count: 2
   slug: oracle-goldengate-rest-validation-result-structure
-- name: Oracle Goldengate Stream Analytics Rest Artifact Import Structure
+- name: Oracle GoldenGate Stream Analytics Rest Artifact Import Structure
   property_count: 3
   slug: oracle-goldengate-stream-analytics-rest-artifact-import-structure
-- name: Oracle Goldengate Stream Analytics Rest Create User Request Structure
+- name: Oracle GoldenGate Stream Analytics Rest Create User Request Structure
   property_count: 2
   slug: oracle-goldengate-stream-analytics-rest-create-user-request-structure
-- name: Oracle Goldengate Stream Analytics Rest Error Response Structure
+- name: Oracle GoldenGate Stream Analytics Rest Error Response Structure
   property_count: 2
   slug: oracle-goldengate-stream-analytics-rest-error-response-structure
-- name: Oracle Goldengate Stream Analytics Rest Import Result Structure
+- name: Oracle GoldenGate Stream Analytics Rest Import Result Structure
   property_count: 3
   slug: oracle-goldengate-stream-analytics-rest-import-result-structure
-- name: Oracle Goldengate Stream Analytics Rest Pipeline Export Structure
+- name: Oracle GoldenGate Stream Analytics Rest Pipeline Export Structure
   property_count: 3
   slug: oracle-goldengate-stream-analytics-rest-pipeline-export-structure
-- name: Oracle Goldengate Stream Analytics Rest Pipeline List Structure
+- name: Oracle GoldenGate Stream Analytics Rest Pipeline List Structure
   property_count: 1
   slug: oracle-goldengate-stream-analytics-rest-pipeline-list-structure
-- name: Oracle Goldengate Stream Analytics Rest Pipeline Source Structure
+- name: Oracle GoldenGate Stream Analytics Rest Pipeline Source Structure
   property_count: 4
   slug: oracle-goldengate-stream-analytics-rest-pipeline-source-structure
-- name: Oracle Goldengate Stream Analytics Rest Pipeline Stage Structure
+- name: Oracle GoldenGate Stream Analytics Rest Pipeline Stage Structure
   property_count: 4
   slug: oracle-goldengate-stream-analytics-rest-pipeline-stage-structure
-- name: Oracle Goldengate Stream Analytics Rest Pipeline Structure
+- name: Oracle GoldenGate Stream Analytics Rest Pipeline Structure
   property_count: 10
   slug: oracle-goldengate-stream-analytics-rest-pipeline-structure
-- name: Oracle Goldengate Stream Analytics Rest Pipeline Target Structure
+- name: Oracle GoldenGate Stream Analytics Rest Pipeline Target Structure
   property_count: 4
   slug: oracle-goldengate-stream-analytics-rest-pipeline-target-structure
-- name: Oracle Goldengate Stream Analytics Rest Publish Pipeline Request Structure
+- name: Oracle GoldenGate Stream Analytics Rest Publish Pipeline Request Structure
   property_count: 1
   slug: oracle-goldengate-stream-analytics-rest-publish-pipeline-request-structure
-- name: Oracle Goldengate Stream Analytics Rest Update User Request Structure
+- name: Oracle GoldenGate Stream Analytics Rest Update User Request Structure
   property_count: 2
   slug: oracle-goldengate-stream-analytics-rest-update-user-request-structure
-- name: Oracle Goldengate Stream Analytics Rest User List Structure
+- name: Oracle GoldenGate Stream Analytics Rest User List Structure
   property_count: 1
   slug: oracle-goldengate-stream-analytics-rest-user-list-structure
-- name: Oracle Goldengate Stream Analytics Rest User Structure
+- name: Oracle GoldenGate Stream Analytics Rest User Structure
   property_count: 3
   slug: oracle-goldengate-stream-analytics-rest-user-structure
-- name: Oracle Goldengate Structure
+- name: Oracle GoldenGate Structure
   property_count: 0
   slug: oracle-goldengate-structure
-- name: Oracle Goldengate Veridata Rest Clone Group Request Structure
+- name: Oracle GoldenGate Veridata Rest Clone Group Request Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-clone-group-request-structure
-- name: Oracle Goldengate Veridata Rest Column Mapping List Structure
+- name: Oracle GoldenGate Veridata Rest Column Mapping List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-column-mapping-list-structure
-- name: Oracle Goldengate Veridata Rest Column Mapping Structure
+- name: Oracle GoldenGate Veridata Rest Column Mapping Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-column-mapping-structure
-- name: Oracle Goldengate Veridata Rest Compare Pair List Structure
+- name: Oracle GoldenGate Veridata Rest Compare Pair List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-compare-pair-list-structure
-- name: Oracle Goldengate Veridata Rest Compare Pair Statistics List Structure
+- name: Oracle GoldenGate Veridata Rest Compare Pair Statistics List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-compare-pair-statistics-list-structure
-- name: Oracle Goldengate Veridata Rest Compare Pair Structure
+- name: Oracle GoldenGate Veridata Rest Compare Pair Structure
   property_count: 8
   slug: oracle-goldengate-veridata-rest-compare-pair-structure
-- name: Oracle Goldengate Veridata Rest Comparison Report Structure
+- name: Oracle GoldenGate Veridata Rest Comparison Report Structure
   property_count: 6
   slug: oracle-goldengate-veridata-rest-comparison-report-structure
-- name: Oracle Goldengate Veridata Rest Connection List Structure
+- name: Oracle GoldenGate Veridata Rest Connection List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-connection-list-structure
-- name: Oracle Goldengate Veridata Rest Connection Metadata Structure
+- name: Oracle GoldenGate Veridata Rest Connection Metadata Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-connection-metadata-structure
-- name: Oracle Goldengate Veridata Rest Connection Status Structure
+- name: Oracle GoldenGate Veridata Rest Connection Status Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-connection-status-structure
-- name: Oracle Goldengate Veridata Rest Connection Structure
+- name: Oracle GoldenGate Veridata Rest Connection Structure
   property_count: 10
   slug: oracle-goldengate-veridata-rest-connection-structure
-- name: Oracle Goldengate Veridata Rest Create Compare Pairs Request Structure
+- name: Oracle GoldenGate Veridata Rest Create Compare Pairs Request Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-create-compare-pairs-request-structure
-- name: Oracle Goldengate Veridata Rest Create Connection Request Structure
+- name: Oracle GoldenGate Veridata Rest Create Connection Request Structure
   property_count: 11
   slug: oracle-goldengate-veridata-rest-create-connection-request-structure
-- name: Oracle Goldengate Veridata Rest Create Group Request Structure
+- name: Oracle GoldenGate Veridata Rest Create Group Request Structure
   property_count: 5
   slug: oracle-goldengate-veridata-rest-create-group-request-structure
-- name: Oracle Goldengate Veridata Rest Create Job Request Structure
+- name: Oracle GoldenGate Veridata Rest Create Job Request Structure
   property_count: 4
   slug: oracle-goldengate-veridata-rest-create-job-request-structure
-- name: Oracle Goldengate Veridata Rest Create Profile Request Structure
+- name: Oracle GoldenGate Veridata Rest Create Profile Request Structure
   property_count: 5
   slug: oracle-goldengate-veridata-rest-create-profile-request-structure
-- name: Oracle Goldengate Veridata Rest Create User Group Request Structure
+- name: Oracle GoldenGate Veridata Rest Create User Group Request Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-create-user-group-request-structure
-- name: Oracle Goldengate Veridata Rest Create User Request Structure
+- name: Oracle GoldenGate Veridata Rest Create User Request Structure
   property_count: 7
   slug: oracle-goldengate-veridata-rest-create-user-request-structure
-- name: Oracle Goldengate Veridata Rest Error Response Structure
+- name: Oracle GoldenGate Veridata Rest Error Response Structure
   property_count: 2
   slug: oracle-goldengate-veridata-rest-error-response-structure
-- name: Oracle Goldengate Veridata Rest Group List Structure
+- name: Oracle GoldenGate Veridata Rest Group List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-group-list-structure
-- name: Oracle Goldengate Veridata Rest Group Structure
+- name: Oracle GoldenGate Veridata Rest Group Structure
   property_count: 7
   slug: oracle-goldengate-veridata-rest-group-structure
-- name: Oracle Goldengate Veridata Rest Import Result Structure
+- name: Oracle GoldenGate Veridata Rest Import Result Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-import-result-structure
-- name: Oracle Goldengate Veridata Rest Job Execution Structure
+- name: Oracle GoldenGate Veridata Rest Job Execution Structure
   property_count: 5
   slug: oracle-goldengate-veridata-rest-job-execution-structure
-- name: Oracle Goldengate Veridata Rest Job List Structure
+- name: Oracle GoldenGate Veridata Rest Job List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-job-list-structure
-- name: Oracle Goldengate Veridata Rest Job Statistics List Structure
+- name: Oracle GoldenGate Veridata Rest Job Statistics List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-job-statistics-list-structure
-- name: Oracle Goldengate Veridata Rest Job Structure
+- name: Oracle GoldenGate Veridata Rest Job Structure
   property_count: 6
   slug: oracle-goldengate-veridata-rest-job-structure
-- name: Oracle Goldengate Veridata Rest Login Response Structure
+- name: Oracle GoldenGate Veridata Rest Login Response Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-login-response-structure
-- name: Oracle Goldengate Veridata Rest Mapping Object List Structure
+- name: Oracle GoldenGate Veridata Rest Mapping Object List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-mapping-object-list-structure
-- name: Oracle Goldengate Veridata Rest Mapping Rules Request Structure
+- name: Oracle GoldenGate Veridata Rest Mapping Rules Request Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-mapping-rules-request-structure
-- name: Oracle Goldengate Veridata Rest Metadata Request Structure
+- name: Oracle GoldenGate Veridata Rest Metadata Request Structure
   property_count: 2
   slug: oracle-goldengate-veridata-rest-metadata-request-structure
-- name: Oracle Goldengate Veridata Rest Out Of Sync Data Structure
+- name: Oracle GoldenGate Veridata Rest Out Of Sync Data Structure
   property_count: 2
   slug: oracle-goldengate-veridata-rest-out-of-sync-data-structure
-- name: Oracle Goldengate Veridata Rest Profile List Structure
+- name: Oracle GoldenGate Veridata Rest Profile List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-profile-list-structure
-- name: Oracle Goldengate Veridata Rest Profile Structure
+- name: Oracle GoldenGate Veridata Rest Profile Structure
   property_count: 7
   slug: oracle-goldengate-veridata-rest-profile-structure
-- name: Oracle Goldengate Veridata Rest Repair Execution Structure
+- name: Oracle GoldenGate Veridata Rest Repair Execution Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-repair-execution-structure
-- name: Oracle Goldengate Veridata Rest Repair Job Request Structure
+- name: Oracle GoldenGate Veridata Rest Repair Job Request Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-repair-job-request-structure
-- name: Oracle Goldengate Veridata Rest Repair Report Structure
+- name: Oracle GoldenGate Veridata Rest Repair Report Structure
   property_count: 6
   slug: oracle-goldengate-veridata-rest-repair-report-structure
-- name: Oracle Goldengate Veridata Rest Repair Statistics List Structure
+- name: Oracle GoldenGate Veridata Rest Repair Statistics List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-repair-statistics-list-structure
-- name: Oracle Goldengate Veridata Rest Repaired Row Details Structure
+- name: Oracle GoldenGate Veridata Rest Repaired Row Details Structure
   property_count: 2
   slug: oracle-goldengate-veridata-rest-repaired-row-details-structure
-- name: Oracle Goldengate Veridata Rest Replace Compare Pair Request Structure
+- name: Oracle GoldenGate Veridata Rest Replace Compare Pair Request Structure
   property_count: 5
   slug: oracle-goldengate-veridata-rest-replace-compare-pair-request-structure
-- name: Oracle Goldengate Veridata Rest Replace Job Request Structure
+- name: Oracle GoldenGate Veridata Rest Replace Job Request Structure
   property_count: 4
   slug: oracle-goldengate-veridata-rest-replace-job-request-structure
-- name: Oracle Goldengate Veridata Rest Replace User Group Request Structure
+- name: Oracle GoldenGate Veridata Rest Replace User Group Request Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-replace-user-group-request-structure
-- name: Oracle Goldengate Veridata Rest Replace User Request Structure
+- name: Oracle GoldenGate Veridata Rest Replace User Request Structure
   property_count: 5
   slug: oracle-goldengate-veridata-rest-replace-user-request-structure
-- name: Oracle Goldengate Veridata Rest Run Job Request Structure
+- name: Oracle GoldenGate Veridata Rest Run Job Request Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-run-job-request-structure
-- name: Oracle Goldengate Veridata Rest Server Configuration Structure
+- name: Oracle GoldenGate Veridata Rest Server Configuration Structure
   property_count: 4
   slug: oracle-goldengate-veridata-rest-server-configuration-structure
-- name: Oracle Goldengate Veridata Rest Server Info Structure
+- name: Oracle GoldenGate Veridata Rest Server Info Structure
   property_count: 4
   slug: oracle-goldengate-veridata-rest-server-info-structure
-- name: Oracle Goldengate Veridata Rest Server Logs Structure
+- name: Oracle GoldenGate Veridata Rest Server Logs Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-server-logs-structure
-- name: Oracle Goldengate Veridata Rest Update Connection Request Structure
+- name: Oracle GoldenGate Veridata Rest Update Connection Request Structure
   property_count: 6
   slug: oracle-goldengate-veridata-rest-update-connection-request-structure
-- name: Oracle Goldengate Veridata Rest Update Group Request Structure
+- name: Oracle GoldenGate Veridata Rest Update Group Request Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-update-group-request-structure
-- name: Oracle Goldengate Veridata Rest Update Profile Request Structure
+- name: Oracle GoldenGate Veridata Rest Update Profile Request Structure
   property_count: 4
   slug: oracle-goldengate-veridata-rest-update-profile-request-structure
-- name: Oracle Goldengate Veridata Rest Update Server Configuration Request Structure
+- name: Oracle GoldenGate Veridata Rest Update Server Configuration Request Structure
   property_count: 3
   slug: oracle-goldengate-veridata-rest-update-server-configuration-request-structure
-- name: Oracle Goldengate Veridata Rest User Group List Structure
+- name: Oracle GoldenGate Veridata Rest User Group List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-user-group-list-structure
-- name: Oracle Goldengate Veridata Rest User Group Structure
+- name: Oracle GoldenGate Veridata Rest User Group Structure
   property_count: 4
   slug: oracle-goldengate-veridata-rest-user-group-structure
-- name: Oracle Goldengate Veridata Rest User List Structure
+- name: Oracle GoldenGate Veridata Rest User List Structure
   property_count: 1
   slug: oracle-goldengate-veridata-rest-user-list-structure
-- name: Oracle Goldengate Veridata Rest User Structure
+- name: Oracle GoldenGate Veridata Rest User Structure
   property_count: 7
   slug: oracle-goldengate-veridata-rest-user-structure
-- name: Oracle Goldengate Veridata Rest Validate Connection Request Structure
+- name: Oracle GoldenGate Veridata Rest Validate Connection Request Structure
   property_count: 2
   slug: oracle-goldengate-veridata-rest-validate-connection-request-structure
-- name: Oracle Goldengate Veridata Rest Validate Database Request Structure
+- name: Oracle GoldenGate Veridata Rest Validate Database Request Structure
   property_count: 6
   slug: oracle-goldengate-veridata-rest-validate-database-request-structure
-- name: Oracle Goldengate Veridata Rest Validation Result Structure
+- name: Oracle GoldenGate Veridata Rest Validation Result Structure
   property_count: 2
   slug: oracle-goldengate-veridata-rest-validation-result-structure
 jsonld:
@@ -4262,21 +4286,21 @@ modified: '2026-09-16'
 name: Oracle GoldenGate
 nav: Providers
 network: true
-overview: 'Oracle GoldenGate publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Certificates API, Commands API, and 34 more. Tagged areas include Change Data Capture, Data Integration, Data Synchronization, Database, and Enterprise.
+overview: 'Oracle GoldenGate publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Artifacts API, Certificates API, Commands API, and 34 more. Tagged areas include Change Data Capture, Data Integration, Data Synchronization, Database, and Enterprise.
 
 
   The Oracle GoldenGate catalog on APIs.io includes 7 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle GoldenGate''s developer surface includes authentication, developer portal, engineering blog, pricing, getting-started guide, documentation, signup flow, and 40 more developer resources.'
+  Oracle GoldenGate''s developer surface includes authentication, developer portal, engineering blog, pricing, getting-started guide, documentation, signup flow, and 44 more developer resources.'
 plans:
-- name: Oracle Goldengate Plans Pricing
+- name: Oracle GoldenGate Plans Pricing
   plan_count: 8
   slug: oracle-goldengate-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Oracle Goldengate Rate Limits
+  name: Oracle GoldenGate Rate Limits
   slug: oracle-goldengate-rate-limits
 rules:
 - authorship: generated
@@ -4304,9 +4328,31 @@ rules:
   slug: oracle-goldengate-spectral-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 1.37
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.41
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 70.5
     catalog_earned_first_party: 12.0
     catalog_gap: 44.5
@@ -4314,16 +4360,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 13.6
-    contract_quality: 63.8
+    contract_quality: 71.7
     developer_ergonomics: 72.6
     discoverability: 71.4
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 62.5
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     contracts:
@@ -4337,8 +4383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4346,11 +4392,11 @@ score:
 screenshot: https://apis.io/screenshots/oracle-goldengate/oracle-goldengate-2026-06-20T191134.png
 security:
 - kind: authentication
-  name: Oracle Goldengate Authentication
+  name: Oracle GoldenGate Authentication
   slug: oracle-goldengate-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Oracle Goldengate Domain Security
+  name: Oracle GoldenGate Domain Security
   slug: oracle-goldengate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: oracle-goldengate

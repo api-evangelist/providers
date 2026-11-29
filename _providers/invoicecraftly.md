@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Invoicecraftly Agentic Access
+  name: InvoiceCraftly Developer Document API Agentic Access
   operation_count: 3
   slug: invoicecraftly-agentic-access
   summary_line: 3 operations · 3 acting
@@ -203,12 +207,17 @@ common:
   title: ''
   type: Support
   url: https://invoicecraftly.com/contact
+- group: other
+  href: https://artifacts.apis.io/invoicecraftly/privacy/invoicecraftly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/invoicecraftly-privacy-policy.yml
 created: '2026-09-25'
 description: InvoiceCraftly provides a free, no‑signup invoice generator and related tools. Users can create, edit, and export professional invoices, quotes, estimates, receipts, and credit notes in PDF, PNG, SVG, and CSV formats. The platform offers templates, company lookup, QR‑code payment integration, and multilingual support, targeting freelancers, small businesses, and enterprises seeking a simple invoicing solution without account requirements.
 finops:
 - has_sources: true
   method: derived
-  name: Invoicecraftly Finops
+  name: InvoiceCraftly Developer Document API Finops
   primary_unit: ''
   service_category: ''
   slug: invoicecraftly-finops
@@ -237,18 +246,18 @@ modified: '2026-10-06'
 name: InvoiceCraftly Developer Document API
 nav: Providers
 network: true
-overview: 'InvoiceCraftly Developer Document API publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Documents API and Structured invoicing API. Tagged areas include Invoicing, Invoice Generator, Free Tools, DocumentExport, and Payment QR.
+overview: 'InvoiceCraftly Developer Document API publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Documents API and Structured invoicing API. Tagged areas include Invoicing, Invoice Generator, Document Export, Payment QR, and No Sign Up.
 
 
   The InvoiceCraftly Developer Document API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  InvoiceCraftly Developer Document API''s developer surface includes pricing, changelog, documentation, API reference, authentication, getting-started guide, support, and 23 more developer resources.'
+  InvoiceCraftly Developer Document API''s developer surface includes pricing, changelog, documentation, API reference, authentication, getting-started guide, support, and 24 more developer resources.'
 plans:
-- name: Invoicecraftly Plans Pricing
+- name: InvoiceCraftly Developer Document API Plans Pricing
   plan_count: 1
   slug: invoicecraftly-plans-pricing
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -264,23 +273,40 @@ rules:
   slug: invoicecraftly-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.71
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 70.1
-    developer_ergonomics: 37.5
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 47.9
+    contract_quality: 80.7
+    developer_ergonomics: 54.2
+    discoverability: 91.1
+    operational_transparency: 23.8
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,21 +322,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/invoicecraftly/invoicecraftly-2026-10-11T105827.png
 security:
 - kind: authentication
-  name: Invoicecraftly Authentication
+  name: InvoiceCraftly Developer Document API Authentication
   slug: invoicecraftly-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Invoicecraftly Domain Security
+  name: InvoiceCraftly Developer Document API Domain Security
   slug: invoicecraftly-domain-security
   summary_line: TLSv1.3
 skill_count: 1
@@ -321,9 +347,9 @@ slug: invoicecraftly
 tags:
 - Invoicing
 - Invoice Generator
-- Free Tools
-- DocumentExport
+- Document Export
 - Payment QR
+- No Sign Up
 - CSV Import
 - Company Lookup
 website: https://invoicecraftly.com/

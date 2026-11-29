@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,18 +41,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 69.1
-  scored_at: '2026-11-06'
+  score: 70.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
+- acting_count: 67
   human_in_the_loop: 0
-  name: Babyblueviper Com Agentic Access
-  operation_count: 187
+  name: invinoveritas Agentic Access
+  operation_count: 210
   slug: babyblueviper-com-agentic-access
-  summary_line: 187 operations · 60 acting
-api_count: 2
+  summary_line: 210 operations · 67 acting
+api_count: 1
 apis:
 - description: 'Remote MCP server (streamable HTTP, protocol 2025-06-18) at https://api.babyblueviper.com/mcp exposing 31 tools with inputSchema, pricing and annotations: review, reason, decision, signals, markets_ac'
   name: invinoveritas MCP Server
@@ -408,12 +412,32 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://api.babyblueviper.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/babyblueviper-com/terms/babyblueviper-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/babyblueviper-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/babyblueviper-com/privacy/babyblueviper-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/babyblueviper-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/babyblueviper-com/eligibility/babyblueviper-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/babyblueviper-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/babyblueviper-com/ai-preferences/babyblueviper-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/babyblueviper-com-ai-preferences.yml
 created: '2026-09-19'
 description: 'invinoveritas, published by Baby Blue Viper, is a verification layer for autonomous agents: a neutral, model-agnostic verdict before an irreversible action (POST /review), a schnorr-signed portable proof after (POST /prove), and a public, Nostr- and Bitcoin-anchored track record (GET /ledger) that anyone can recompute against the published key. It is exposed as a REST API (OpenAPI 3.1, 187 operations on api.babyblueviper.com), a remote MCP server with 31 tools at /mcp (OAuth 2.1 metadata, anonymous tools/list), and an A2A agent with a conformant 0.3.0 agent card. Paid calls settle per call in Bitcoin Lightning sats (Bearer credits or L402), USDC via x402 on Base, or by card through Stripe governance subscriptions; /verify-proof and /ledger are free.'
 finops:
 - has_sources: true
   method: derived
-  name: Babyblueviper Com Finops
+  name: invinoveritas Finops
   primary_unit: seat/agent
   service_category: ''
   slug: babyblueviper-com-finops
@@ -428,21 +452,21 @@ modified: '2026-09-19'
 name: invinoveritas
 nav: Providers
 network: true
-overview: 'invinoveritas publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Analytics API, Billing API, and 31 more. Tagged areas include AI Agents, Agent Verification, Agent Governance, MCP, and A2A.
+overview: 'invinoveritas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Agents API, Analytics API, Billing API, and 31 more. Tagged areas include AI Agents, Agent Verification, Agent Governance, MCP, and A2A.
 
 
   The invinoveritas catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  invinoveritas'' developer surface includes documentation, API reference, getting-started guide, pricing, support, engineering blog, GitHub presence, and 34 more developer resources.'
+  invinoveritas'' developer surface includes documentation, API reference, getting-started guide, pricing, support, engineering blog, GitHub presence, and 38 more developer resources.'
 plans:
-- name: Babyblueviper Com Plans Pricing
+- name: invinoveritas Plans Pricing
   plan_count: 6
   slug: babyblueviper-com-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Babyblueviper Com Rate Limits
+  name: invinoveritas Rate Limits
   slug: babyblueviper-com-rate-limits
 rules:
 - authorship: generated
@@ -458,29 +482,52 @@ rules:
     warn: 9
   slug: babyblueviper-com-rules
 scopes:
-- name: Babyblueviper Com Scopes
+- name: invinoveritas Scopes
   scope_count: 1
   slug: babyblueviper-com-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 54.3
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.17
+      facet: regulatory
+      mean: 20.6
+      score: 41.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.23
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 42.0
-    developer_ergonomics: 63.1
+    contract_quality: 43.8
+    developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 63.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -496,21 +543,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/babyblueviper-com/babyblueviper-com-2026-10-11T101353.png
 security:
 - kind: authentication
-  name: Babyblueviper Com Authentication
+  name: invinoveritas Authentication
   slug: babyblueviper-com-authentication
   summary_line: http-bearer/l402/x402/oauth2 · 4 schemes
 - kind: domain-security
-  name: Babyblueviper Com Domain Security
+  name: invinoveritas Domain Security
   slug: babyblueviper-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

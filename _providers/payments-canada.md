@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -59,18 +63,18 @@ apis:
   description: The application level heartbeat API from Payments Canada — 1 operation(s) for application level heartbeat.
   name: Payments Canada application level heartbeat API
   slug: payments-canada-application-level-heartbeat-api
-- baseURL: https://api.payments.ca/rtr-sandbox
-  baseurl_source: declared
+- baseURL: https://api.payments.ca
+  baseurl_source: contract
   description: Ccin Extract Resource
   name: Payments Canada Ccin Extract Resource API
   slug: payments-canada-ccin-extract-resource-api
-- baseURL: https://api.payments.ca/rtr-sandbox
-  baseurl_source: declared
+- baseURL: https://api.payments.ca/fif-branch
+  baseurl_source: contract
   description: Fif Branches Resource
   name: Payments Canada Fif Branches Resource API
   slug: payments-canada-fif-branches-resource-api
-- baseURL: https://api.payments.ca/rtr-sandbox
-  baseurl_source: declared
+- baseURL: https://api.payments.ca/fif-extracts
+  baseurl_source: contract
   description: Fif Extracts Resource
   name: Payments Canada Fif Extracts Resource API
   slug: payments-canada-fif-extracts-resource-api
@@ -79,8 +83,8 @@ apis:
   description: The Interest Report API from Payments Canada — 1 operation(s) for interest report.
   name: Payments Canada Interest Report API
   slug: payments-canada-interest-report-api
-- baseURL: https://api.payments.ca/rtr-sandbox
-  baseurl_source: declared
+- baseURL: https://api.payments.ca
+  baseurl_source: contract
   description: Master Extract Resource
   name: Payments Canada Master Extract Resource API
   slug: payments-canada-master-extract-resource-api
@@ -99,8 +103,8 @@ apis:
   description: The single credit transfer status enquiry API from Payments Canada — 1 operation(s) for single credit transfer status enquiry.
   name: Payments Canada single credit transfer status enquiry API
   slug: payments-canada-single-credit-transfer-status-enquiry-api
-- baseURL: https://api.payments.ca/rtr-sandbox
-  baseurl_source: declared
+- baseURL: https://api.payments.ca
+  baseurl_source: contract
   description: Update Extract Resource
   name: Payments Canada Update Extract Resource API
   slug: payments-canada-update-extract-resource-api
@@ -303,6 +307,31 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/paymentscanada
+- group: commercial
+  href: https://artifacts.apis.io/payments-canada/terms/payments-canada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/payments-canada-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/payments-canada/privacy/payments-canada-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payments-canada-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/payments-canada/eligibility/payments-canada-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/payments-canada-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/payments-canada/ai-preferences/payments-canada-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/payments-canada-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/payments-canada/data-license/payments-canada-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/payments-canada-data-license.yml
 created: '2026-07-23'
 description: Payments Canada (formerly the Canadian Payments Association) is the public-purpose organization created by federal statute (the Canadian Payments Act) that owns and operates Canada's core national payment clearing and settlement infrastructure, under the oversight of the Bank of Canada and the Minister of Finance. Its members are Canada's financial institutions. It operates Lynx (the high-value, ISO 20022 real-time gross settlement system that replaced LVTS), the Automated Clearing Settlement System (ACSS, Canada's retail batch/ACH rail), and is building the Real-Time Rail (RTR) — a 24/7/365 irrevocable faster-payments system fully based on the ISO 20022 messaging standard. Payments Canada is payments infrastructure, distinct from Canada's Consumer-Driven Banking (open banking) framework, which is legislated but not yet operational and overseen by the FCAC. It runs a real, publicly registerable API developer portal (developer.payments.ca, launched February 19, 2020) exposing
   member/registered-user sandbox and data-extract APIs — including downloadable RTR sandbox OpenAPI specifications — secured with OAuth2 client-credentials (Consumer Key/Secret via Apigee); production access is license/agreement gated.
@@ -312,14 +341,14 @@ modified: '2026-10-06'
 name: Payments Canada
 nav: Providers
 network: true
-overview: 'Payments Canada publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including application level heartbeat API, Ccin Extract Resource API, Fif Branches Resource API, and 9 more. Tagged areas include Financial Services, Payments, Canada, Payment Infrastructure, and Clearing and Settlement.
+overview: 'Payments Canada publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including application level heartbeat API, Ccin Extract Resource API, Fif Branches Resource API, and 9 more. Tagged areas include Financial Services, Payments, Canada, Payment Infrastructure, and Clearing and Settlement.
 
 
   The Payments Canada catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Payments Canada''s developer surface includes authentication, sandbox, documentation, getting-started guide, support, and 32 more developer resources.'
-random_paper: 14
+  Payments Canada''s developer surface includes authentication, sandbox, documentation, getting-started guide, support, and 37 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -340,9 +369,26 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 42.4
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 19.5
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.12
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -350,12 +396,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 44.8
+    contract_quality: 49.3
     developer_ergonomics: 68.5
     discoverability: 69.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -363,7 +409,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,9 +431,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 38.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

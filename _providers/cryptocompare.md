@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 55.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cryptocompare Agentic Access
+  name: CryptoCompare Agentic Access
   operation_count: 54
   slug: cryptocompare-agentic-access
   summary_line: 54 operations
@@ -57,85 +61,285 @@ apis:
 - description: Quantitative ranking of integrated exchanges across Legal, KYC and Transaction Risk, Team, Data Provision, Asset Quality and Diversity, Market Quality, Security, and Negative Reports Penalty. Grade po
   name: CryptoCompare Exchange Benchmark
   slug: exchange-benchmark
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: Asset metadata, overview, supply, and reference data.
   name: CryptoCompare Asset API
+  phrasing_intents:
+  - id: getAssetTopList
+    intent: Rank assets by market cap or volume
+    question: Which cryptocurrencies rank highest by market cap?
+  - id: getAssetBySymbol
+    intent: Get metadata for one asset
+    question: What consensus mechanism and social links does Bitcoin have?
+  - id: getAssetHistoricalSupplyDaily
+    intent: Get daily circulating and total supply history
+    question: How has Bitcoin's circulating supply changed over time?
+  phrasing_ops: 3
   slug: cryptocompare-asset-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: On-chain blockchain data including history and balance distribution.
   name: CryptoCompare Blockchain API
+  phrasing_intents:
+  - id: getBlockchainAvailableCoinList
+    intent: List coins with on-chain data
+    question: Which coins have transaction count, active addresses and average transaction value on-chain?
+  - id: getBlockchainLatestDay
+    intent: Get latest blockchain day for a coin
+    question: What was the latest blockchain day for Bitcoin?
+  - id: getBlockchainHistoricalDaily
+    intent: Get daily blockchain history for a coin
+    question: How has the transaction count and hashrate of Litecoin changed over time?
+  - id: getBlockchainBalanceDistributionDaily
+    intent: Get daily balance distribution for a coin
+    question: What share of a coin's addresses hold tiny balances?
+  phrasing_ops: 4
   slug: cryptocompare-blockchain-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: General coin listing, mapping, and reference metadata.
   name: CryptoCompare Coins API
+  phrasing_intents:
+  - id: getAllCoinsList
+    intent: List all supported coins
+    question: Which coins does CryptoCompare support?
+  phrasing_ops: 1
   slug: cryptocompare-coins-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: Exchange metadata and exchange-pair listings.
   name: CryptoCompare Exchanges API
+  phrasing_intents:
+  - id: getTopExchangesByPairVolume
+    intent: Rank exchanges by 24-hour volume for a pair
+    question: Which exchanges trade the most volume for BTC/USD?
+  - id: getTopExchangesFullByPairVolume
+    intent: Get full ticker data for top exchanges by pair volume
+    question: Can I see full ticker data for the exchanges with the most volume on a pair?
+  - id: getAllExchanges
+    intent: List all exchanges and their trading pairs
+    question: Which exchanges and trading pairs does CryptoCompare integrate?
+  - id: getExchangesGeneralInfo
+    intent: Get metadata and rankings for all exchanges
+    question: What is the ranking grade and country of each exchange?
+  phrasing_ops: 4
   slug: cryptocompare-exchanges-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: Futures market data across integrated derivatives venues.
   name: CryptoCompare Futures API
+  phrasing_intents:
+  - id: getFuturesLatestTick
+    intent: Get the latest tick for futures
+    question: What is the latest price and volume for BTC-USD futures?
+  - id: getFuturesHistoricalDaily
+    intent: Get daily OHLCV for futures
+    question: What were the daily open, high, low and close for BTC-USD futures?
+  phrasing_ops: 2
   slug: cryptocompare-futures-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: Historical OHLCV candle data by day, hour, and minute.
   name: CryptoCompare Historical API
+  phrasing_intents:
+  - id: getHistoricalDailyOHLCV
+    intent: Get daily OHLCV candles for a pair
+    question: Can I get daily candlesticks for BTC/USD?
+  - id: getHistoricalHourlyOHLCV
+    intent: Get hourly OHLCV candles for a pair
+    question: Can I get hourly candles for BTC/USD?
+  - id: getHistoricalMinuteOHLCV
+    intent: Get minute OHLCV candles for a pair
+    question: Can I get minute candles for BTC/USD?
+  phrasing_ops: 3
   slug: cryptocompare-historical-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: CoinDesk Indices (CADLI, CCIX, CCIXBE) latest tick, historical values, and composition.
   name: CryptoCompare Index API
+  phrasing_intents:
+  - id: getIndexLatestTick
+    intent: Get the latest tick for CoinDesk indices
+    question: What is the latest value of the CCIX index?
+  - id: getIndexHistoricalDaily
+    intent: Get daily index OHLC values
+    question: What were the daily open, high, low and close values for an index?
+  - id: getIndexHistoricalHourly
+    intent: Get hourly index OHLC values
+    question: Can I get hourly index bars for an instrument?
+  - id: getIndexHistoricalMinute
+    intent: Get minute index OHLC values
+    question: Can I get minute-by-minute index bars for an instrument?
+  - id: getIndexComposition
+    intent: Get an index's constituent weights and prices
+    question: What are the weights and prices of the assets in an index?
+  phrasing_ops: 5
   slug: cryptocompare-index-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: Crypto news articles, sources, categories, and search.
   name: CryptoCompare News API
+  phrasing_intents:
+  - id: getNewsArticleList
+    intent: List aggregated news articles
+    question: What's the latest cryptocurrency news across all sources?
+  - id: getNewsSourceList
+    intent: List integrated news sources
+    question: Which RSS, Twitter and API news sources are integrated?
+  - id: getNewsCategoryList
+    intent: List news categories
+    question: What categories are used to tag news articles?
+  - id: getLatestNewsArticles
+    intent: Get the latest news articles
+    question: What's the most recent cryptocurrency news right now?
+  - id: getNewsSources
+    intent: List news source feeds
+    question: Which source feeds can I filter the latest news by?
+  - id: getNewsCategories
+    intent: List news categories
+    question: What categories are articles tagged with?
+  - id: getNewsFeedsAndCategories
+    intent: Get news feeds and categories in one call
+    question: Can I get both source feeds and categories in a single response?
+  phrasing_ops: 7
   slug: cryptocompare-news-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: On-chain blockchain metrics aggregated across chains.
   name: CryptoCompare On-Chain API
+  phrasing_intents:
+  - id: getOnchainHistoricalSupplyDaily
+    intent: Get daily on-chain supply history
+    question: How many coins are active, circulating and in total on a chain each day?
+  - id: getOnchainHistoricalActiveAddressesDaily
+    intent: Get daily active address counts
+    question: How many unique addresses used a chain each day?
+  phrasing_ops: 2
   slug: cryptocompare-on-chain-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: Options market data across integrated derivatives venues.
   name: CryptoCompare Options API
+  phrasing_intents:
+  - id: getOptionsLatestTick
+    intent: Get the latest tick for options
+    question: What is the latest bid, ask and volume for BTC-USD options?
+  phrasing_ops: 1
   slug: cryptocompare-options-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: Cross-cutting overview endpoints (market cap, dominance).
   name: CryptoCompare Overview API
+  phrasing_intents:
+  - id: getOverviewHistoricalMarketCapDaily
+    intent: Get daily crypto market cap history
+    question: What has been the total crypto market cap every day?
+  phrasing_ops: 1
   slug: cryptocompare-overview-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: Real-time and historical price endpoints for single and multi-symbol queries.
   name: CryptoCompare Price API
+  phrasing_intents:
+  - id: getSingleSymbolPrice
+    intent: Get one coin's current price in target currencies
+    question: What is Bitcoin worth in US dollars right now?
+  - id: getMultipleSymbolsPrice
+    intent: Get several coins' prices in target currencies
+    question: Can I fetch the latest prices of Bitcoin and Ethereum in both USD and EUR in one call?
+  - id: getMultipleSymbolsFullPrice
+    intent: Get full ticker data for several coins
+    question: Can I get price, volume, high, low and market cap for Bitcoin and Ethereum all at once?
+  - id: getCustomAverage
+    intent: Compute a custom exchange average for a pair
+    question: Can I compute an average price for Bitcoin on only the exchanges I choose?
+  - id: getPriceHistorical
+    intent: Get a historical price for a coin
+    question: What was Bitcoin worth at a specific moment in the past?
+  phrasing_ops: 5
   slug: cryptocompare-price-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: Social statistics for coins and assets.
   name: CryptoCompare Social API
+  phrasing_intents:
+  - id: getCoinSocialStatsLatest
+    intent: Get a coin's latest social stats
+    question: What is the latest Twitter, Reddit and GitHub activity for Bitcoin?
+  - id: getCoinSocialStatsDaily
+    intent: Get a coin's daily social stats
+    question: How did a coin's social activity trend day by day?
+  - id: getCoinSocialStatsHourly
+    intent: Get a coin's hourly social stats
+    question: What happened with a coin's social activity hour by hour?
+  phrasing_ops: 3
   slug: cryptocompare-social-api
-- baseURL: https://min-api.cryptocompare.com/data
-  baseurl_source: declared
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: contract
   description: Spot market data including latest tick, historical OHLCV, trades, order book L1, and instrument metadata.
   name: CryptoCompare Spot API
+  phrasing_intents:
+  - id: getSpotLatestTick
+    intent: Get the latest spot tick for instruments
+    question: What is the most recent trade or top-of-book price for BTC-USD on Coinbase?
+  - id: getSpotMarketsList
+    intent: List spot exchanges and their status
+    question: Which integrated spot exchanges are online and what is their status?
+  - id: getSpotInstrumentMetadata
+    intent: Get spot instrument metadata
+    question: What are the base and quote currencies of BTC-USD on a given market?
+  - id: getSpotHistoricalDaily
+    intent: Get daily OHLCV candles for spot
+    question: What were the daily open, high, low and close for BTC-USD on Coinbase?
+  - id: getSpotHistoricalHourly
+    intent: Get hourly OHLCV candles for spot
+    question: What were the hourly candles for ETH-USD on Binance?
+  - id: getSpotHistoricalMinute
+    intent: Get minute OHLCV candles for spot
+    question: What were the minute candles for BTC-USD on Kraken?
+  - id: getSpotHistoricalTrades
+    intent: Get historical spot trade prints
+    question: What trades happened for BTC-USD on Coinbase in the last day?
+  - id: getSpotOrderbookL1Top
+    intent: Get the top of the spot book
+    question: What is the best bid and best ask for BTC-USD on Binance right now?
+  phrasing_ops: 8
   slug: cryptocompare-spot-api
 - baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: Top list endpoints by 24h volume, market cap, exchange volume, and pair volume.
   name: CryptoCompare Top Lists API
+  phrasing_intents:
+  - id: getTopListByTotalVolumeFull
+    intent: List top coins by 24-hour volume
+    question: Which cryptocurrencies traded the most volume in the last day?
+  - id: getTopListByMarketCapFull
+    intent: List top coins by market cap
+    question: What are the largest cryptocurrencies by market capitalization?
+  - id: getTopExchangesByPairVolume
+    intent: Rank exchanges by pair volume
+    question: Which exchanges trade the most volume for BTC/USD?
+  - id: getTopExchangesFullByPairVolume
+    intent: List exchanges with full data by pair volume
+    question: Can I get full ticker data for the exchanges with the most volume on a pair?
+  - id: getTopVolumesByCurrency
+    intent: List top coins by volume against a currency
+    question: Which coins have the highest aggregate 24-hour volume against USD?
+  - id: getTopPairsByVolume
+    intent: List most active trading pairs for a coin
+    question: What are the most active trading pairs for BTC across all exchanges?
+  phrasing_ops: 6
   slug: cryptocompare-top-lists-api
 - baseURL: wss://streamer.cryptocompare.com/v2
   baseurl_source: declared
   description: Top-of-book order book data across integrated exchanges.
   name: CryptoCompare Orderbook API
+  phrasing_intents:
+  - id: getOrderBookTopOfBook
+    intent: Get the best bid and ask for pairs
+    question: What is the best bid and ask price for BTC/USD?
+  phrasing_ops: 1
   slug: cryptocompare-orderbook-api
 arazzos:
 - description: Rank assets, read one asset's detail and supply history, then search news.
@@ -229,6 +433,11 @@ collections:
   name: CoinDesk Data API (CCData) Asset Top Lists API
   slug: open-cryptocompare-top-lists-api
 common:
+- group: other
+  href: https://artifacts.apis.io/cryptocompare/capabilities/cryptocompare-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cryptocompare-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/cryptocompare/overlays/cryptocompare-order-book-api-overlay.yaml
   title: ''
@@ -461,19 +670,19 @@ description: 'CryptoCompare (now CoinDesk Data / CCData, acquired by CoinDesk in
   the Free tier issues 100,000 monthly credits and commercial Starter / Professional / Enterprise tiers escalate credit budgets, history depth, and surface coverage (news, social, on-chain, derivatives, full streamer, on-demand bulk exports, reference-rate licensing).'
 examples:
 - key_count: 2
-  name: Cryptocompare Gethistoricaldailyohlcv Example
+  name: CryptoCompare Gethistoricaldailyohlcv Example
   slug: cryptocompare-getHistoricalDailyOHLCV-example
 - key_count: 2
-  name: Cryptocompare Getindexlatesttick Example
+  name: CryptoCompare Getindexlatesttick Example
   slug: cryptocompare-getIndexLatestTick-example
 - key_count: 2
-  name: Cryptocompare Getlatestnewsarticles Example
+  name: CryptoCompare Getlatestnewsarticles Example
   slug: cryptocompare-getLatestNewsArticles-example
 - key_count: 2
-  name: Cryptocompare Getsinglesymbolprice Example
+  name: CryptoCompare Getsinglesymbolprice Example
   slug: cryptocompare-getSingleSymbolPrice-example
 - key_count: 2
-  name: Cryptocompare Gettoplistbytotalvolumefull Example
+  name: CryptoCompare Gettoplistbytotalvolumefull Example
   slug: cryptocompare-getTopListByTotalVolumeFull-example
 features:
 - description: Default price source aggregating across 300+ integrated exchanges with outlier filtering.
@@ -493,7 +702,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Cryptocompare Finops
+  name: CryptoCompare Finops
   primary_unit: ''
   service_category: ''
   slug: cryptocompare-finops
@@ -542,7 +751,7 @@ json_schemas:
   property_count: 6
   slug: cryptocompare-socialstats
 json_structures:
-- name: Cryptocompare Structure
+- name: CryptoCompare Structure
   property_count: 0
   slug: cryptocompare-structure
 jsonld:
@@ -559,21 +768,21 @@ modified: '2026-07-22'
 name: CryptoCompare
 nav: Providers
 network: true
-overview: 'CryptoCompare publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Streaming WebSocket, Asset API, Blockchain API, and 15 more. Tagged areas include Cryptocurrency, Market Data, Reference Rates, News, and Blockchain.
+overview: 'CryptoCompare publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Streaming WebSocket, Asset API, Blockchain API, and 15 more. Tagged areas include Cryptocurrency, Market Data, Reference Rates, News, and Blockchain.
 
 
   The CryptoCompare catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  CryptoCompare''s developer surface includes authentication, developer portal, signup flow, pricing, support, engineering blog, documentation, and 42 more developer resources.'
+  CryptoCompare''s developer surface includes authentication, developer portal, signup flow, pricing, support, engineering blog, documentation, and 43 more developer resources.'
 plans:
-- name: Cryptocompare Plans Pricing
+- name: CryptoCompare Plans Pricing
   plan_count: 3
   slug: cryptocompare-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 11
-  name: Cryptocompare Rate Limits
+  name: CryptoCompare Rate Limits
   slug: cryptocompare-rate-limits
 rules:
 - authorship: generated
@@ -613,9 +822,20 @@ rules:
   slug: cryptocompare-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    base: 45.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.65
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 40
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
@@ -623,13 +843,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 69.1
+    contract_quality: 70.7
     developer_ergonomics: 25.6
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 46.2
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -645,9 +871,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -656,11 +882,11 @@ score:
 screenshot: https://apis.io/screenshots/cryptocompare/cryptocompare-2026-06-20T175310.png
 security:
 - kind: authentication
-  name: Cryptocompare Authentication
+  name: CryptoCompare Authentication
   slug: cryptocompare-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Cryptocompare Domain Security
+  name: CryptoCompare Domain Security
   slug: cryptocompare-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4

@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fourzerotwo Si Agentic Access
+  name: fourzerotwo-si Agentic Access
   operation_count: 547
   slug: fourzerotwo-si-agentic-access
   summary_line: 547 operations
@@ -386,6 +389,11 @@ apis:
   slug: fourzerotwo-si-world-bank-api
 artifact_total: 75
 common:
+- group: other
+  href: https://artifacts.apis.io/fourzerotwo-si/capabilities/fourzerotwo-si-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fourzerotwo-si-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fourzerotwo-si/agentic-access/fourzerotwo-si-agentic-access.yml
   title: ''
@@ -474,6 +482,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://fourzerotwo.si/
+- group: commercial
+  href: https://artifacts.apis.io/fourzerotwo-si/terms/fourzerotwo-si-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fourzerotwo-si-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fourzerotwo-si/eligibility/fourzerotwo-si-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fourzerotwo-si-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fourzerotwo-si/ai-preferences/fourzerotwo-si-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fourzerotwo-si-ai-preferences.yml
 created: '2026-10-29'
 description: fourzerotwo provides pay-per-call data APIs for AI agents, offering 547 endpoints across 66 APIs covering UK company, property, legal and public-sector data, economics, research, web and domain tools. Every endpoint is a plain HTTPS GET that returns HTTP 402 with x402 payment requirements (USDC) and a tool on a single MCP server. Most calls are free within a daily allowance; paid calls are billed per request. The service is hosted at https://fourzerotwo.si and includes documentation via llms.txt and an OpenAPI spec.
 image: https://fourzerotwo.si/icon.png
@@ -486,17 +509,17 @@ modified: '2026-10-29'
 name: fourzerotwo-si
 nav: Providers
 network: true
-overview: 'fourzerotwo-si publishes 67 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airports API, Arxiv API, Bank Of England API, and 64 more. Tagged areas include Company, Data, Artificial Intelligence, Payments, and MCP.
+overview: 'fourzerotwo-si publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Airports API, Arxiv API, Bank Of England API, and 64 more. Tagged areas include Company, Data, Artificial Intelligence, Payments, and MCP.
 
 
   The fourzerotwo-si catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fourzerotwo-si''s developer surface includes signup flow, documentation, API reference, and 16 more developer resources.'
-random_paper: 15
+  fourzerotwo-si''s developer surface includes signup flow, documentation, API reference, and 20 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Fourzerotwo Si Rate Limits
+  name: fourzerotwo-si Rate Limits
   slug: fourzerotwo-si-rate-limits
 rules:
 - authorship: generated
@@ -512,35 +535,46 @@ rules:
     warn: 1
   slug: fourzerotwo-si-rules
 scopes:
-- name: Fourzerotwo Si Scopes
+- name: fourzerotwo-si Scopes
   scope_count: 0
   slug: fourzerotwo-si-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.2
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 19.5
+      score: 15.8
+      weight: 0.15
+    base: 36.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.59
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 53.4
-    developer_ergonomics: 14.8
-    discoverability: 75.8
-    operational_transparency: 2.6
+    contract_quality: 60.2
+    developer_ergonomics: 23.1
+    discoverability: 76.7
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.9
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -556,9 +590,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -567,11 +601,11 @@ score:
 screenshot: https://apis.io/screenshots/fourzerotwo-si/fourzerotwo-si-2026-11-03T132314.png
 security:
 - kind: authentication
-  name: Fourzerotwo Si Authentication
+  name: fourzerotwo-si Authentication
   slug: fourzerotwo-si-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fourzerotwo Si Domain Security
+  name: fourzerotwo-si Domain Security
   slug: fourzerotwo-si-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

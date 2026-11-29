@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -135,6 +139,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sydneyairport/
+- group: commercial
+  href: https://artifacts.apis.io/sydney-airport/terms/sydney-airport-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sydney-airport-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sydney-airport/privacy/sydney-airport-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sydney-airport-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sydney-airport/eligibility/sydney-airport-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sydney-airport-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sydney-airport/ai-preferences/sydney-airport-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sydney-airport-ai-preferences.yml
 created: '2026-07-28'
 description: Sydney Airport Corporation Limited (ACN 082 578 809) operates Sydney Kingsford Smith Airport (IATA SYD, ICAO YSSY), Australia's principal international gateway, under private ownership by the Sydney Aviation Alliance consortium since its 2022 ASX delisting. In the travel distribution chain it is infrastructure rather than an intermediary - it sells no seats, holds no inventory, issues no PNRs, and sits outside the GDS and IATA NDC value chain entirely, monetising aeronautical charges, car parking, retail concessions and property instead. Its API posture is effectively nil - Sydney Airport publishes no developer portal, no API documentation, no OpenAPI, and no terms of use for machine access. Its public website is backed by undocumented JSON endpoints under /_a/ that return live flight and security wait-time data with no published contract, while its only credentialed partner surface, InfoSYD, is gated behind a ForgeRock OAuth 2.0 / OpenID Connect identity provider at id.syd.com.au
   and is restricted to airlines, ground handlers and on-airport tenants. The published terms of use expressly prohibit automated retrieval, scraping and indexing of the site, so there is public data but no public interface - and no documented exit path beyond an Australian Privacy Principle 12 personal-information access request.
@@ -147,8 +171,8 @@ network: true
 overview: 'Sydney Airport is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Australia, Airports, Aviation, and Airport Infrastructure.
 
 
-  Sydney Airport''s developer surface includes authentication, support, engineering blog, and 18 more developer resources.'
-random_paper: 18
+  Sydney Airport''s developer surface includes authentication, support, engineering blog, and 22 more developer resources.'
+random_paper: 0
 scopes:
 - name: Sydney Airport Scopes
   scope_count: 8
@@ -156,9 +180,20 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 15.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.51
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,12 +201,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 48.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -179,7 +214,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 17.8
+  previous_composite: 19.5
   provenance:
     conformance: derived
   regulatory:
@@ -188,8 +223,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

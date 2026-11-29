@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -121,6 +125,26 @@ common:
   title: ''
   type: Contact
   url: https://www.kodak.com/en/company/page/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/eastman-kodak/terms/eastman-kodak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eastman-kodak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eastman-kodak/privacy/eastman-kodak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eastman-kodak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eastman-kodak/eligibility/eastman-kodak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eastman-kodak-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eastman-kodak/data-license/eastman-kodak-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eastman-kodak-data-license.yml
 coverage:
   checked: '2026-09-06'
   detail: Kodak ships real software (PRINERGY Workflow, PRINERGY On Demand, ColorFlow, InSite) and even names four of its own cloud APIs in public documentation, but only as firewall allow-list entries on obfuscated Azure hosts that answer 403 to the public, and no developer portal, API reference, SDK or machine-readable contract exists anywhere on kodak.com.
@@ -148,7 +172,7 @@ network: true
 overview: 'Eastman Kodak is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Printing, Imaging, Packaging, Manufacturing, and Print Workflow.
 
 
-  Eastman Kodak''s developer surface includes changelog, documentation, support, engineering blog, and 14 more developer resources.'
+  Eastman Kodak''s developer surface includes changelog, documentation, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: Eastman Kodak Plans Pricing
   plan_count: 0
@@ -169,16 +193,27 @@ press:
 - date: ''
   title: Kodak press-release
   url: https://www.silverfast.com/show/kodak-press-release/de.html
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Eastman Kodak Rate Limits
   slug: eastman-kodak-rate-limits
 score:
   band: emerging
-  composite: 18.1
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 18.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.87
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -186,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 49.1
-    operational_transparency: 15.8
-  previous_composite: 18.1
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 18.9
   provenance:
     conformance: first-party
   regulatory:
@@ -200,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

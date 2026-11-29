@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.lance.live/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/lance/terms/lance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lance/privacy/lance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lance/eligibility/lance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lance-eligibility.yml
 created: '2026-07-17'
 description: 'Lance (Lance AI, Inc.) is a Y Combinator Winter 2026 company building autonomous AI agents for hotel operations. Its platform handles guest interactions and back-of-house coordination end to end: a Receptionist agent answers guest calls, SMS, email, and hotel messaging platforms 24/7 in multiple languages, resolving questions and routing service requests; a Sales agent responds to booking inquiries and RFPs, qualifies leads, and follows up on opportunities; and Lance Pad is a tablet-based coordination surface that replaces walkie-talkies and tracks guest requests, housekeeping, work orders, and scheduling in real time. Lance reports use across brands including Marriott, Hilton, and Hyatt and more than 50 hotels, citing an 89% call success rate and a 30%+ reduction in front-desk call volume. Architecturally the company is notable for deliberately avoiding integration APIs: it uses computer-use and computer-vision agents to drive legacy property management, task, and reservation
   systems through their user interfaces rather than through vendor APIs. Lance is surfaced here as a portfolio company of Y Combinator. It publishes no public developer API, OpenAPI definition, SDKs, developer portal, or documentation surface.'
@@ -82,13 +101,24 @@ network: true
 overview: 'Lance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Hospitality, and Hotels.
 
 
-  Lance''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 11
+  Lance''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 21
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 13.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.09
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -96,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.8
+  previous_composite: 12.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

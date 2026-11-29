@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.buxfer.com/api
@@ -200,6 +204,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/buxfer-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/buxfer/terms/buxfer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buxfer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buxfer/privacy/buxfer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buxfer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buxfer/compliance/buxfer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/buxfer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/buxfer/eligibility/buxfer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buxfer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buxfer/ai-preferences/buxfer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buxfer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buxfer/data-license/buxfer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buxfer-data-license.yml
 created: '2026-07-17'
 description: Buxfer is a personal finance and money management platform that consolidates bank, investment and retirement accounts in one place. It connects to 20,000+ banks across 70+ countries, tracks assets in 100+ currencies, and provides budgeting with real-time alerts, expense forecasting, net-worth projection, automatic transaction tagging with custom rules, investment and retirement planning, shared-expense groups, and encrypted cloud backups to Dropbox, Google Drive or OneDrive. Buxfer exposes a JSON HTTP API for reading accounts, transactions, tags, budgets, reminders, groups, contacts and loans, and for creating, editing and deleting transactions and uploading statements. Authentication uses a login call that returns an ephemeral token passed on every subsequent request. Buxfer is a Y Combinator company.
 image: https://www.buxfer.com/favicon.ico
@@ -208,14 +242,14 @@ modified: '2026-10-06'
 name: Buxfer
 nav: Providers
 network: true
-overview: 'Buxfer publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Organization API, and 2 more. Tagged areas include Company, Personal Finance, Money Management, Budgeting, and Banking.
+overview: 'Buxfer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Authentication API, Organization API, and 2 more. Tagged areas include Company, Personal Finance, Money Management, Budgeting, and Banking.
 
 
   The Buxfer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Buxfer''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
-random_paper: 4
+  Buxfer''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 25 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -231,9 +265,26 @@ rules:
   slug: buxfer-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 20.4
+      score: 18.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -241,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 13.5
+    contract_quality: 15.2
     developer_ergonomics: 47.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 34.2
+  previous_composite: 35.4
   provenance:
     conformance: derived
     contracts:
@@ -262,9 +313,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -25,25 +26,29 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 38.8
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - baseURL: https://api.latchkey.dev
   baseurl_source: declared
@@ -204,7 +209,7 @@ description: Managed ephemeral GitHub Actions runners that repair failing builds
 finops:
 - has_sources: true
   method: derived
-  name: Latchkey Finops
+  name: Latchkey Jobs API Finops
   primary_unit: minute (2 vcpu, 8 gb)
   service_category: ''
   slug: latchkey-finops
@@ -227,16 +232,16 @@ overview: 'Latchkey Jobs API publishes 1 API contract indexed on the [APIs.io](h
 
   Latchkey Jobs API''s developer surface includes authentication, CLI, documentation, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Latchkey Plans Pricing
+- name: Latchkey Jobs API Plans Pricing
   plan_count: 9
   slug: latchkey-plans-pricing
-- name: Latchkey Price Estimates
+- name: Latchkey Jobs API Price Estimates
   plan_count: 0
   slug: latchkey-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: Latchkey Rate Limits
+  name: Latchkey Jobs API Rate Limits
   slug: latchkey-rate-limits
 rules:
 - authorship: generated
@@ -253,23 +258,46 @@ rules:
   slug: latchkey-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 50.2
+    contract_quality: 57.0
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 54.7
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.7
   provenance:
     conformance: derived
     contracts:
@@ -285,8 +313,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -294,15 +322,15 @@ score:
 screenshot: https://apis.io/screenshots/latchkey/latchkey-2026-10-11T110327.png
 security:
 - kind: authentication
-  name: Latchkey Authentication
+  name: Latchkey Jobs API Authentication
   slug: latchkey-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Latchkey Domain Security
+  name: Latchkey Jobs API Domain Security
   slug: latchkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Latchkey Vulnerability Disclosure
+  name: Latchkey Jobs API Vulnerability Disclosure
   slug: latchkey-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

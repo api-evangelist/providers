@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Barnbridge Agentic Access
+  name: BarnBridge Agentic Access
   operation_count: 48
   slug: barnbridge-agentic-access
   summary_line: 48 operations
@@ -195,7 +199,7 @@ modified: '2026-06-14'
 name: BarnBridge
 nav: Providers
 network: true
-overview: 'BarnBridge publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Governance API, SMART Alpha API, SMART Exposure API, and 2 more. Tagged areas include DeFi, Risk Tokenization, Yield, Blockchain, and Ethereum.
+overview: 'BarnBridge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Governance API, SMART Alpha API, SMART Exposure API, and 2 more. Tagged areas include DeFi, Risk Tokenization, Yield, Blockchain, and Ethereum.
 
 
   The BarnBridge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -206,7 +210,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -225,7 +229,18 @@ rules:
   slug: barnbridge-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 21.3
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 24.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.95
   coverage:
     artifact_dirs: 13
     catalog_earned: 50.3
@@ -235,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 43.0
+    contract_quality: 49.4
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 21.3
+    operational_transparency: 4.8
+  previous_composite: 22.9
   provenance:
     agentic_access: derived
     contracts:
@@ -255,8 +270,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

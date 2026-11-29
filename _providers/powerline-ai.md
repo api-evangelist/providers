@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Powerline provides AI-accessible email and DNS utilities via an MCP JSON‑RPC endpoint. Tools include domain health checks, DNS record validation, blacklist lookup, email header analysis, and spam‑word
@@ -106,6 +110,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://powerline.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/powerline-ai/terms/powerline-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/powerline-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/powerline-ai/eligibility/powerline-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/powerline-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/powerline-ai/ai-preferences/powerline-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/powerline-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/powerline-ai/data-license/powerline-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/powerline-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Powerline only provides an MCP JSON‑RPC endpoint without an OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -129,46 +153,57 @@ network: true
 overview: 'powerline-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Automation, Email, and Productivity.
 
 
-  powerline-ai''s developer surface includes getting-started guide and 11 more developer resources.'
+  powerline-ai''s developer surface includes getting-started guide and 15 more developer resources.'
 plans:
-- name: Powerline Ai Plans Pricing
+- name: powerline-ai Plans Pricing
   plan_count: 0
   slug: powerline-ai-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Powerline Ai Rate Limits
+  name: powerline-ai Rate Limits
   slug: powerline-ai-rate-limits
 scopes:
-- name: Powerline Ai Scopes
+- name: powerline-ai Scopes
   scope_count: 0
   slug: powerline-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.0
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.09
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 12.4
+    developer_ergonomics: 18.3
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.5
+  previous_composite: 17.1
   provenance:
     conformance: unknown
     mcp: first-party
@@ -178,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,11 +224,11 @@ score:
 screenshot: https://apis.io/screenshots/powerline-ai/powerline-ai-2026-11-03T141428.png
 security:
 - kind: authentication
-  name: Powerline Ai Authentication
+  name: powerline-ai Authentication
   slug: powerline-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Powerline Ai Domain Security
+  name: powerline-ai Domain Security
   slug: powerline-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: powerline-ai

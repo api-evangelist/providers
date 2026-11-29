@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/pallet-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/pallet/terms/pallet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pallet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pallet/privacy/pallet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pallet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pallet/eligibility/pallet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pallet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pallet/ai-preferences/pallet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pallet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pallet/data-license/pallet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pallet-data-license.yml
 created: '2026-07-17'
 description: 'Pallet builds an AI-powered logistics workforce: autonomous AI agents that automate supply chain operations for freight brokerages, freight forwarders, FTL and LTL carriers, warehouses, and shippers. Its agents handle end-to-end workflows from quoting through order entry, track-and-trace, billing, and customer service, integrating with existing TMS, WMS, email, and legacy applications. The Atlas product surfaces revenue opportunities across freight operations. Pallet is backed by Bain Capital Ventures and General Catalyst. No public developer API, SDK, or documentation surface was found during enrichment.'
 image: https://cdn.sanity.io/images/1ua24syd/production/9e6b6371626a4ae6220937feaeea3ceca82a3a62-3600x1890.png?rect=0,5,3600,1881&w=1200&h=627&q=95&fit=crop&auto=format
@@ -80,13 +109,24 @@ network: true
 overview: 'Pallet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Physical AI, Logistics, Supply Chain, and Freight.
 
 
-  Pallet''s developer surface includes engineering blog, signup flow, and 4 more developer resources.'
+  Pallet''s developer surface includes engineering blog, signup flow, and 9 more developer resources.'
 random_paper: 18
 score:
   band: emerging
-  composite: 12.1
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.0
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,13 +134,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 51.7
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 13.0
   provenance:
     mcp: first-party
   regulatory:
@@ -108,9 +148,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

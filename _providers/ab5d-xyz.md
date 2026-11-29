@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 55.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Ab5D Xyz Agentic Access
+  name: AB5D Agentic Access
   operation_count: 16
   slug: ab5d-xyz-agentic-access
   summary_line: 16 operations · 4 acting
@@ -50,16 +54,19 @@ api_count: 1
 apis:
 - baseURL: https://ab5d.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Artist Tdh API from AB5D — 2 operation(s) for artist tdh.
   name: AB5D Artist Tdh API
   slug: ab5d-xyz-artist-tdh-api
 - baseURL: https://ab5d.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Artists API from AB5D — 2 operation(s) for artists.
   name: AB5D Artists API
   slug: ab5d-xyz-artists-api
 - baseURL: https://ab5d.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bounties API from AB5D — 5 operation(s) for bounties.
   name: AB5D Bounties API
   slug: ab5d-xyz-bounties-api
@@ -70,16 +77,19 @@ apis:
   slug: ab5d-xyz-eligibility-api
 - baseURL: https://ab5d.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Holdings API from AB5D — 1 operation(s) for holdings.
   name: AB5D Holdings API
   slug: ab5d-xyz-holdings-api
 - baseURL: https://ab5d.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Otdh API from AB5D — 2 operation(s) for otdh.
   name: AB5D Otdh API
   slug: ab5d-xyz-otdh-api
 - baseURL: https://ab5d.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Receipts.json API from AB5D — 1 operation(s) for receipts.json.
   name: AB5D Receipts.json API
   slug: ab5d-xyz-receipts-json-api
@@ -198,6 +208,21 @@ common:
   title: ''
   type: License
   url: https://ab5d.xyz/license/
+- group: commercial
+  href: https://artifacts.apis.io/ab5d-xyz/terms/ab5d-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ab5d-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ab5d-xyz/privacy/ab5d-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ab5d-xyz-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ab5d-xyz/data-license/ab5d-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ab5d-xyz-data-license.yml
 created: '2026-10-31'
 description: AB5D is a collector‑led archive and argument for the cultural significance of early generative art on Art Blocks. It treats the first five hundred Art Blocks projects (the AB[500]) as a closed cultural period, documenting, analyzing, and preserving them. The archive holds work from 493 of 500 projects, provides essays on each series, and offers a public research API, MCP server, and OpenAPI contract for developers. AB5D aims to assemble, document, and argue for the importance of this early blockchain‑native generative art era.
 image: https://ab5d.xyz/brand/ab5d-logo.png
@@ -225,14 +250,14 @@ modified: '2026-10-31'
 name: AB5D
 nav: Providers
 network: true
-overview: 'AB5D publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artist Tdh API, Artists API, Bounties API, and 5 more. Tagged areas include Company, Art, Blockchain, Generative Art, and Archives.
+overview: 'AB5D publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Artist Tdh API, Artists API, Bounties API, and 5 more. Tagged areas include Company, Art, Blockchain, Generative Art, and Archives.
 
 
   The AB5D catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AB5D''s developer surface includes authentication, signup flow, documentation, support, and 19 more developer resources.'
-random_paper: 12
+  AB5D''s developer surface includes authentication, signup flow, documentation, support, and 22 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -247,29 +272,52 @@ rules:
     warn: 0
   slug: ab5d-xyz-rules
 scopes:
-- name: Ab5D Xyz Scopes
+- name: AB5D Scopes
   scope_count: 0
   slug: ab5d-xyz-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.4
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 59.0
     catalog_earned_first_party: 0.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 29.8
     contract_governance: 19.7
-    contract_quality: 58.6
-    developer_ergonomics: 30.2
-    discoverability: 65.0
+    contract_quality: 65.8
+    developer_ergonomics: 42.1
+    discoverability: 85.0
     operational_transparency: 0.0
-  previous_composite: 39.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,21 +333,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Ab5D Xyz Authentication
+  name: AB5D Authentication
   slug: ab5d-xyz-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ab5D Xyz Domain Security
+  name: AB5D Domain Security
   slug: ab5d-xyz-domain-security
   summary_line: TLSv1.3
 slug: ab5d-xyz

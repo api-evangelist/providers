@@ -1,14 +1,12 @@
 ---
 access_model:
-  confidence: low
-  gated_conflict: 'x-api-posture: private but 1 published API entry'
-  label: Enterprise
+  confidence: high
+  label: No public API program
   onboarding: unknown
-  pricing: enterprise
+  pricing: unknown
   public: false
   source:
   - plans
-  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -21,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Machine-readable filing data for Core Natural Resources is available from the U.S. Securities and Exchange Commission, not from the company. The SEC EDGAR submissions API returns the full filing histo
@@ -114,6 +116,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/arch-coal-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/arch-coal/privacy/arch-coal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arch-coal-privacy-policy.yml
 created: '2026-03-23'
 description: 'Arch Coal was a St. Louis-based producer and marketer of metallurgical and thermal coal, renamed Arch Resources in 2020. In January 2025 Arch Resources merged with CONSOL Energy in a merger of equals to form Core Natural Resources, Inc. (NYSE: CNR), headquartered in Canonsburg, Pennsylvania. The combined company operates the Pennsylvania Mining Complex, Leer, Leer South, West Elk, Black Thunder, and other mines across six U.S. states with 5,000+ employees, and holds stakes in East Coast marine export terminals. Core Natural Resources does not publish a public developer API. Its external digital surface is a corporate website at corenaturalresources.com plus a separate investor relations portal, both serving HTML and PDF only — the investor portal''s /rss and /feed paths were probed on 2026-07-25 and every one returns HTML, not XML. Machine-readable company data is available only through third-party channels, namely the SEC''s own EDGAR APIs.'
 features:
@@ -151,7 +158,7 @@ network: true
 overview: 'Arch Coal is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Mining, Coal, Metallurgical Coal, Thermal Coal, and Energy.
 
 
-  Arch Coal''s developer surface includes developer portal, product news, and 14 more developer resources.'
+  Arch Coal''s developer surface includes developer portal, product news, and 15 more developer resources.'
 plans:
 - name: Arch Coal Plans Pricing
   plan_count: 1
@@ -172,16 +179,27 @@ press:
 - date: ''
   title: Despite a strong quarter for its Powder River Basin ...
   url: https://www.facebook.com/cowboystatedaily/posts/despite-a-strong-quarter-for-its-powder-river-basin-operations-arch-resources-in/500718778737496/
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Arch Coal Rate Limits
   slug: arch-coal-rate-limits
 score:
   band: emerging
-  composite: 16.7
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 16.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -189,12 +207,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
-    discoverability: 58.0
-    operational_transparency: 5.3
+    discoverability: 58.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,15 +220,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.7
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

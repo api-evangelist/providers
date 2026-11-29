@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Credential-gated HTTPS API behind the Nisos Ascend human risk management platform. Its existence and base URL are established from Nisos''s own production build: the Ascend console''s configuration modu'
@@ -103,6 +107,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/nisos-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/nisos/terms/nisos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nisos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nisos/privacy/nisos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nisos-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/nisos/ai-preferences/nisos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nisos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nisos/data-license/nisos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nisos-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: Nisos runs a live external API for its Ascend platform at https://api.ascend.nisos.com — named EXTERNAL_API_URL in the Ascend console's own production JavaScript — but it is reachable only with tenant credentials, answering every anonymous request including /openapi.json with HTTP 403 {"message":"Forbidden"}, and Nisos publishes no developer portal, API reference or specification anywhere on its 144-page public site.
@@ -133,21 +157,32 @@ network: true
 overview: 'Nisos is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Threat Intelligence, Human Risk Management, Insider Threat, Executive Protection, and OSINT.
 
 
-  Nisos'' developer surface includes engineering blog, support, and 11 more developer resources.'
+  Nisos'' developer surface includes engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Nisos Plans Pricing
   plan_count: 0
   slug: nisos-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Nisos Rate Limits
   slug: nisos-rate-limits
 score:
   band: emerging
-  composite: 17.4
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.65
+      facet: regulatory
+      mean: 13.3
+      score: 17.6
+      weight: 0.15
+    base: 18.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.75
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,7 +190,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -168,7 +203,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.4
+  previous_composite: 18.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -177,9 +212,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

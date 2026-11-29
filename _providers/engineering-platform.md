@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1382
-  human_in_the_loop: 36
-  name: Engineering Platform Agentic Access
-  operation_count: 2757
+- acting_count: 1446
+  human_in_the_loop: 33
+  name: APIs.io Engineering Platform Agentic Access
+  operation_count: 2858
   slug: engineering-platform-agentic-access
-  summary_line: 2757 operations · 1382 acting · 36 human-in-the-loop
+  summary_line: 2858 operations · 1446 acting · 33 human-in-the-loop
 api_count: 10
 apis:
 - description: RDS backs the platform databases. The archived contract at openapi/aws-rds-openapi-original.yml does not parse (a U+0081 control character at byte 1,214,721), so no OpenAPI pointer is wired until it i
@@ -565,6 +569,11 @@ apis:
   description: Raw Git functionality.
   name: APIs.io Engineering Platform Git API
   slug: engineering-platform-git-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The GitHub V3 REST API API from APIs.io Engineering Platform — 0 operation(s) for github v3 rest api.
+  name: APIs.io Engineering Platform GitHub V3 REST API
+  slug: engineering-platform-github-v3-rest-api-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
   description: View gitignore templates
@@ -1535,81 +1544,6 @@ apis:
   description: The Zones API from APIs.io Engineering Platform — 1 operation(s) for zones.
   name: APIs.io Engineering Platform Zones API
   slug: engineering-platform-zones-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Agents API from APIs.io Engineering Platform — 1 operation(s) for agents.
-  name: APIs.io Engineering Platform Agents API
-  slug: engineering-platform-agents-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The AgentTelemetry API from APIs.io Engineering Platform — 2 operation(s) for agenttelemetry.
-  name: APIs.io Engineering Platform Agent Telemetry API
-  slug: engineering-platform-agenttelemetry-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Configuration API from APIs.io Engineering Platform — 2 operation(s) for configuration.
-  name: APIs.io Engineering Platform Configuration API
-  slug: engineering-platform-configuration-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Failover API from APIs.io Engineering Platform — 1 operation(s) for failover.
-  name: APIs.io Engineering Platform Failover API
-  slug: engineering-platform-failover-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Health API from APIs.io Engineering Platform — 1 operation(s) for health.
-  name: APIs.io Engineering Platform Health API
-  slug: engineering-platform-health-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The HeartBeat API from APIs.io Engineering Platform — 1 operation(s) for heartbeat.
-  name: APIs.io Engineering Platform Heart Beat API
-  slug: engineering-platform-heartbeat-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Locations API from APIs.io Engineering Platform — 2 operation(s) for locations.
-  name: APIs.io Engineering Platform Locations API
-  slug: engineering-platform-locations-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Netmon API from APIs.io Engineering Platform — 1 operation(s) for netmon.
-  name: APIs.io Engineering Platform Netmon API
-  slug: engineering-platform-netmon-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The OpenIdDiscovery API from APIs.io Engineering Platform — 2 operation(s) for openiddiscovery.
-  name: APIs.io Engineering Platform Open ID Discovery API
-  slug: engineering-platform-openiddiscovery-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Pools API from APIs.io Engineering Platform — 4 operation(s) for pools.
-  name: APIs.io Engineering Platform Pools API
-  slug: engineering-platform-pools-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Prebuilds API from APIs.io Engineering Platform — 9 operation(s) for prebuilds.
-  name: APIs.io Engineering Platform Prebuilds API
-  slug: engineering-platform-prebuilds-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Resources API from APIs.io Engineering Platform — 2 operation(s) for resources.
-  name: APIs.io Engineering Platform Resources API
-  slug: engineering-platform-resources-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Tunnel API from APIs.io Engineering Platform — 1 operation(s) for tunnel.
-  name: APIs.io Engineering Platform Tunnel API
-  slug: engineering-platform-tunnel-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The VnetPoolDefinitions API from APIs.io Engineering Platform — 1 operation(s) for vnetpooldefinitions.
-  name: APIs.io Engineering Platform Vnet Pool Definitions API
-  slug: engineering-platform-vnetpooldefinitions-api
-- baseURL: https://online.visualstudio.com
-  baseurl_source: declared
-  description: The Warmup API from APIs.io Engineering Platform — 1 operation(s) for warmup.
-  name: APIs.io Engineering Platform Warmup API
-  slug: engineering-platform-warmup-api
 - baseURL: https://rds.amazonaws.com
   baseurl_source: declared
   description: The API Keys API from APIs.io Engineering Platform — 2 operation(s) for api keys.
@@ -1620,12 +1554,12 @@ apis:
   description: The Domain Names API from APIs.io Engineering Platform — 4 operation(s) for domain names.
   name: APIs.io Engineering Platform Domain Names API
   slug: engineering-platform-domain-names-api
-- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+- baseURL: https://rds.amazonaws.com
   baseurl_source: declared
   description: The News Category API from APIs.io Engineering Platform — 1 operation(s) for news category.
   name: APIs.io Engineering Platform News Category API
   slug: engineering-platform-news-category-api
-- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+- baseURL: https://rds.amazonaws.com
   baseurl_source: declared
   description: The News Search API from APIs.io Engineering Platform — 1 operation(s) for news search.
   name: APIs.io Engineering Platform News Search API
@@ -1645,17 +1579,92 @@ apis:
   description: The Usage Plans API from APIs.io Engineering Platform — 6 operation(s) for usage plans.
   name: APIs.io Engineering Platform Usage Plans API
   slug: engineering-platform-usage-plans-api
-- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+- baseURL: https://rds.amazonaws.com
   baseurl_source: declared
   description: The Video Search API from APIs.io Engineering Platform — 1 operation(s) for video search.
   name: APIs.io Engineering Platform Video Search API
   slug: engineering-platform-video-search-api
-- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+- baseURL: https://rds.amazonaws.com
   baseurl_source: declared
   description: The Web Search API from APIs.io Engineering Platform — 1 operation(s) for web search.
   name: APIs.io Engineering Platform Web Search API
   slug: engineering-platform-web-search-api
-artifact_total: 6831
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Agents API from APIs.io Engineering Platform, for agents.
+  name: APIs.io Engineering Platform Agents API
+  slug: engineering-platform-agents-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The AgentTelemetry API from APIs.io Engineering Platform, for agenttelemetry.
+  name: APIs.io Engineering Platform Agent Telemetry API
+  slug: engineering-platform-agenttelemetry-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Configuration API from APIs.io Engineering Platform, for configuration.
+  name: APIs.io Engineering Platform Configuration API
+  slug: engineering-platform-configuration-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Failover API from APIs.io Engineering Platform, for failover.
+  name: APIs.io Engineering Platform Failover API
+  slug: engineering-platform-failover-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Health API from APIs.io Engineering Platform, for health.
+  name: APIs.io Engineering Platform Health API
+  slug: engineering-platform-health-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The HeartBeat API from APIs.io Engineering Platform, for heartbeat.
+  name: APIs.io Engineering Platform Heart Beat API
+  slug: engineering-platform-heartbeat-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Locations API from APIs.io Engineering Platform, for locations.
+  name: APIs.io Engineering Platform Locations API
+  slug: engineering-platform-locations-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Netmon API from APIs.io Engineering Platform, for netmon.
+  name: APIs.io Engineering Platform Netmon API
+  slug: engineering-platform-netmon-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The OpenIdDiscovery API from APIs.io Engineering Platform, for openiddiscovery.
+  name: APIs.io Engineering Platform Open ID Discovery API
+  slug: engineering-platform-openiddiscovery-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Pools API from APIs.io Engineering Platform, for pools.
+  name: APIs.io Engineering Platform Pools API
+  slug: engineering-platform-pools-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Prebuilds API from APIs.io Engineering Platform, for prebuilds.
+  name: APIs.io Engineering Platform Prebuilds API
+  slug: engineering-platform-prebuilds-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Resources API from APIs.io Engineering Platform, for resources.
+  name: APIs.io Engineering Platform Resources API
+  slug: engineering-platform-resources-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Tunnel API from APIs.io Engineering Platform, for tunnel.
+  name: APIs.io Engineering Platform Tunnel API
+  slug: engineering-platform-tunnel-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The VnetPoolDefinitions API from APIs.io Engineering Platform, for vnetpooldefinitions.
+  name: APIs.io Engineering Platform Vnet Pool Definitions API
+  slug: engineering-platform-vnetpooldefinitions-api
+- baseURL: https://online.visualstudio.com
+  baseurl_source: declared
+  description: The Warmup API from APIs.io Engineering Platform, for warmup.
+  name: APIs.io Engineering Platform Warmup API
+  slug: engineering-platform-warmup-api
+artifact_total: 6832
 collections:
 - collection_type: open
   name: APIs.io Engineering Platform Amazon API Gateway 2014 11 13 API
@@ -3928,7 +3937,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Engineering Platform Finops
+  name: APIs.io Engineering Platform Finops
   primary_unit: ''
   service_category: Federated Engineering Platform
   slug: engineering-platform-finops
@@ -21227,7 +21236,7 @@ modified: '2026-09-16'
 name: APIs.io Engineering Platform
 nav: Providers
 network: true
-overview: 'APIs.io Engineering Platform publishes 323 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Relational Database Service, Amazon Simple Storage Service, Access Application-Scoped Policies API, and 320 more. Tagged areas include APIs.io, Engineering, and Platform.
+overview: 'APIs.io Engineering Platform publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 324 APIs, including Amazon Relational Database Service, Amazon Simple Storage Service, Access Application-Scoped Policies API, and 321 more. Tagged areas include APIs.io, Engineering, and Platform.
 
 
   The APIs.io Engineering Platform catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -21235,13 +21244,13 @@ overview: 'APIs.io Engineering Platform publishes 323 API contracts indexed on t
 
   APIs.io Engineering Platform''s developer surface includes authentication, developer portal, and 8 more developer resources.'
 plans:
-- name: Engineering Platform Plans Pricing
+- name: APIs.io Engineering Platform Plans Pricing
   plan_count: 1
   slug: engineering-platform-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Engineering Platform Rate Limits
+  name: APIs.io Engineering Platform Rate Limits
   slug: engineering-platform-rate-limits
 rules:
 - authorship: generated
@@ -21257,7 +21266,24 @@ rules:
   slug: engineering-platform-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 27.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.13
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.3
@@ -21265,30 +21291,30 @@ score:
     catalog_gap: 77.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
     contract_quality: 49.1
     developer_ergonomics: 31.0
     discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 32.7
+    operational_transparency: 9.5
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 26.5
       derived: 0
       marker_coverage: 0.0
-      total: 321
+      total: 322
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -21296,11 +21322,11 @@ score:
 screenshot: https://apis.io/screenshots/engineering-platform/engineering-platform-2026-06-20T180718.png
 security:
 - kind: authentication
-  name: Engineering Platform Authentication
+  name: APIs.io Engineering Platform Authentication
   slug: engineering-platform-authentication
   summary_line: apiKey/http · 7 schemes
 - kind: domain-security
-  name: Engineering Platform Domain Security
+  name: APIs.io Engineering Platform Domain Security
   slug: engineering-platform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: engineering-platform

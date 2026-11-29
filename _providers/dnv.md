@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dnv Agentic Access
+  name: DNV Agentic Access
   operation_count: 5
   slug: dnv-agentic-access
   summary_line: 5 operations
@@ -196,11 +200,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.dnv.com/maritime/
+- group: commercial
+  href: https://artifacts.apis.io/dnv/terms/dnv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dnv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dnv/privacy/dnv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dnv-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/dnv/data-license/dnv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dnv-data-license.yml
 description: DNV is a global classification, certification, and assurance provider for the maritime, energy, and industrial sectors. The API portfolio includes the Class Status API for vessel classification data, the Veracity industry data platform, and the public Vessel Register, supporting fleet management, regulatory compliance, and operational analytics workflows.
 finops:
 - has_sources: true
   method: generated
-  name: Dnv Finops
+  name: DNV Finops
   primary_unit: ''
   service_category: Maritime Classification / Data Platform
   slug: dnv-finops
@@ -220,21 +239,21 @@ modified: '2026-05-19'
 name: DNV
 nav: Providers
 network: true
-overview: 'DNV publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Surveys API, Vessels API, and 2 more. Tagged areas include Maritime, Energy, Classification, Vessel, and Data Platform.
+overview: 'DNV publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Certificates API, Surveys API, Vessels API, and 2 more. Tagged areas include Maritime, Energy, Classification, Vessel, and Data Platform.
 
 
   The DNV catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DNV''s developer surface includes authentication, developer portal, documentation, support, getting-started guide, and 20 more developer resources.'
+  DNV''s developer surface includes authentication, developer portal, documentation, support, getting-started guide, and 23 more developer resources.'
 plans:
-- name: Dnv Plans Pricing
+- name: DNV Plans Pricing
   plan_count: 2
   slug: dnv-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Dnv Rate Limits
+  name: DNV Rate Limits
   slug: dnv-rate-limits
 rules:
 - authorship: generated
@@ -249,15 +268,26 @@ rules:
     warn: 4
   slug: dnv-jsonschema-spectral-rules
 scopes:
-- name: Dnv Scopes
+- name: DNV Scopes
   scope_count: 1
   slug: dnv-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 47.0
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.91
+      facet: regulatory
+      mean: 13.2
+      score: 39.3
+      weight: 0.15
+    base: 45.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -265,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 57.5
+    contract_quality: 64.6
     developer_ergonomics: 56.0
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 47.0
+    operational_transparency: 33.3
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     contracts:
@@ -285,8 +315,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -295,15 +325,15 @@ score:
 screenshot: https://apis.io/screenshots/dnv/dnv-2026-06-20T180105.png
 security:
 - kind: authentication
-  name: Dnv Authentication
+  name: DNV Authentication
   slug: dnv-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Dnv Domain Security
+  name: DNV Domain Security
   slug: dnv-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dnv Vulnerability Disclosure
+  name: DNV Vulnerability Disclosure
   slug: dnv-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dnv

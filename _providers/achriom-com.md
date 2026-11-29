@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -103,6 +107,26 @@ common:
   title: ''
   type: Website
   url: https://www.achriom.com/
+- group: commercial
+  href: https://artifacts.apis.io/achriom-com/terms/achriom-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/achriom-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/achriom-com/privacy/achriom-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/achriom-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/achriom-com/eligibility/achriom-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/achriom-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/achriom-com/data-license/achriom-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/achriom-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract found on the API host.
@@ -122,31 +146,48 @@ network: true
 overview: 'Achriom is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Media, Entertainment, Library, Discovery, and Community.
 
 
-  Achriom''s developer surface includes support, pricing, engineering blog, and 11 more developer resources.'
+  Achriom''s developer surface includes support, pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Achriom Com Plans Pricing
+- name: Achriom Plans Pricing
   plan_count: 2
   slug: achriom-com-plans-pricing
-random_paper: 23
+random_paper: 11
 score:
   band: emerging
-  composite: 14.2
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 18.4
+      score: 13.7
+      weight: 0.15
+    base: 20.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.08
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 20.3
+    developer_ergonomics: 7.1
+    discoverability: 55.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.1
   provenance:
     mcp: derived
   regulatory:
@@ -154,17 +195,17 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Achriom Com Domain Security
+  name: Achriom Domain Security
   slug: achriom-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: achriom-com

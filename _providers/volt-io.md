@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Volt Io Agentic Access
+  name: Volt Agentic Access
   operation_count: 21
   slug: volt-io-agentic-access
   summary_line: 21 operations · 10 acting
@@ -294,13 +298,23 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/voltio
+- group: other
+  href: https://artifacts.apis.io/volt-io/privacy/volt-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/volt-io-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/volt-io/deprecation/volt-io-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/volt-io-deprecation-policy.yml
 created: '2026-07-24'
 description: 'Volt is a London-headquartered real-time payments company that operates a global account-to-account (A2A) "pay by bank" network built on open banking rails. Founded in 2019, Volt connects merchants to bank-initiated payments across the UK (Faster Payments / Open Banking under PSD2), Europe (SEPA), Brazil (Pix), Australia (PayTo), and other real-time schemes through a single API, so shoppers pay directly from their bank account without cards. Its platform spans payment initiation, refunds, payouts, recurring payments (mandates / variable recurring payments), Volt Accounts and virtual IBANs for settlement and collections, account verification (confirmation of payee), and reconciliation reporting. Volt sells to merchants and PSPs across ecommerce, travel, gaming, iGaming and financial services, and is FCA-authorised in its home market of the United Kingdom. Volt ships a genuine, API-native developer surface: a public developer portal and OpenAPI-backed API reference at docs.volt.io,
   a single production gateway host (gateway.volt.io) with a sandbox, OAuth2 authentication, and webhooks for asynchronous payment events. The docs.volt.io API reference renders schemas server-side, but Volt publishes a real OpenAPI 3.0.1 definition for its Accounts API (virtual IBANs, named accounts, settlement) in the github.com/volt-io/volt-io-accounts repository, and ships first-party mobile checkout SDKs (iOS/Android) plus e-commerce plugins in the same GitHub organization.'
 finops:
 - has_sources: true
   method: derived
-  name: Volt Io Finops
+  name: Volt Finops
   primary_unit: ''
   service_category: ''
   slug: volt-io-finops
@@ -311,18 +325,18 @@ modified: '2026-07-24'
 name: Volt
 nav: Providers
 network: true
-overview: 'Volt publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Holder Verification API, Accounts API, Aliases API, and 9 more. Tagged areas include Payments, United Kingdom, Open Banking, Account-to-Account, and Real-Time Payments.
+overview: 'Volt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account Holder Verification API, Accounts API, Aliases API, and 9 more. Tagged areas include Payments, United Kingdom, Open Banking, Account-to-Account, and Real-Time Payments.
 
 
   The Volt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Volt''s developer surface includes authentication, sandbox, pricing, signup flow, documentation, API reference, getting-started guide, and 35 more developer resources.'
+  Volt''s developer surface includes authentication, sandbox, pricing, signup flow, documentation, API reference, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Volt Io Plans Pricing
+- name: Volt Plans Pricing
   plan_count: 0
   slug: volt-io-plans-pricing
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -338,9 +352,26 @@ rules:
   slug: volt-io-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 20.4
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.54
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -348,12 +379,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 57.0
+    contract_quality: 58.3
     developer_ergonomics: 60.8
-    discoverability: 74.1
-    operational_transparency: 39.5
+    discoverability: 75.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -362,7 +393,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.7
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,8 +410,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -388,15 +419,15 @@ score:
 screenshot: https://apis.io/screenshots/volt-io/volt-io-2026-08-17T082816.png
 security:
 - kind: authentication
-  name: Volt Io Authentication
+  name: Volt Authentication
   slug: volt-io-authentication
   summary_line: http/oauth2 · 1 scheme
 - kind: domain-security
-  name: Volt Io Domain Security
+  name: Volt Domain Security
   slug: volt-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Volt Io Vulnerability Disclosure
+  name: Volt Vulnerability Disclosure
   slug: volt-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

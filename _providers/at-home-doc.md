@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,21 @@ common:
   title: ''
   type: X-Instagram
   url: https://www.instagram.com/athomedoc/
+- group: commercial
+  href: https://artifacts.apis.io/at-home-doc/terms/at-home-doc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/at-home-doc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/at-home-doc/privacy/at-home-doc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/at-home-doc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/at-home-doc/eligibility/at-home-doc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/at-home-doc-eligibility.yml
 created: '2026-07-17'
 description: At-Home-Doc (now branded MetaDoc) is a Qatar-based healthcare SuperApp operated by Medihealth Solutions (MOPH Licence No. 2066) offering round-the-clock virtual and in-person medical care. Patients book on-demand video consultations, in-network clinic appointments, or home doctor visits through the app, alongside pharmacy delivery, lab-at-home services, family insurance packages, and a Med Coins loyalty rewards program. The platform bundles Meta Doc (virtual clinics for practitioners), Meta Patient (a patient community), and Medi Shop into a single consumer healthcare experience delivered over iOS and Android. Surfaced as a 500 Global portfolio company and enriched in the API Evangelist network; no public developer API, OpenAPI, SDK, or documentation surface is currently published.
 image: https://at-home-doc.com/assets/logos/meta-doc1.svg
@@ -97,13 +116,24 @@ network: true
 overview: 'At-Home-Doc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Telehealth, Digital Health, and Home Care.
 
 
-  At-Home-Doc''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 6
+  At-Home-Doc''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.91
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,7 +141,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -125,15 +155,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 10.3
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/at-home-doc/at-home-doc-2026-07-25T201519.png
 security:
 - kind: domain-security
-  name: At Home Doc Domain Security
+  name: At-Home-Doc Domain Security
   slug: at-home-doc-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: at-home-doc

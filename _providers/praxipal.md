@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,11 @@ common:
   title: ''
   type: Support
   url: https://praxipal.com/kontakt
+- group: other
+  href: https://artifacts.apis.io/praxipal/privacy/praxipal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/praxipal-privacy-policy.yml
 created: '2026-07-17'
 description: PraxiPal GmbH (Berlin, Germany) builds Luna, an AI voice receptionist for medical, dental, therapeutic, and veterinary practices. Luna answers incoming phone calls 24/7, handles patient questions, books and reschedules appointments, and processes prescription requests autonomously, integrating directly with 40+ German practice-management systems (PVS) such as CGM MEDISTAR, tomedo, charly by solutio, DAMPSOFT, and DENSoffice. It operates in a GDPR-compliant manner on European servers with medical-confidentiality safeguards under German law. PraxiPal is backed by HV Capital. No public API, developer portal, or SDK is currently published; this profile tracks the company as an API Evangelist network lead.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/praxipal.png
@@ -68,13 +77,24 @@ network: true
 overview: 'PraxiPal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Voice AI, and Conversational AI.
 
 
-  PraxiPal''s developer surface includes support and 3 more developer resources.'
-random_paper: 1
+  PraxiPal''s developer surface includes support and 4 more developer resources.'
+random_paper: 7
 score:
   band: minimal
-  composite: 7.2
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 8.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.96
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -82,7 +102,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -96,15 +116,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 7.2
+  previous_composite: 7.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +134,7 @@ score:
 screenshot: https://apis.io/screenshots/praxipal/praxipal-2026-09-02T151900.png
 security:
 - kind: domain-security
-  name: Praxipal Domain Security
+  name: PraxiPal Domain Security
   slug: praxipal-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: praxipal

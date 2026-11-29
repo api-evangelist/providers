@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation is provided at the developer portal but no machine‑readable contract was found.
@@ -173,6 +177,11 @@ common:
   title: ''
   type: Blog
   url: https://likemagic.tech/blog
+- group: other
+  href: https://artifacts.apis.io/like-magic/privacy/like-magic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/like-magic-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: The API reference site renders documentation via JavaScript, providing no machine‑readable OpenAPI spec.
@@ -219,15 +228,15 @@ overview: 'LIKE MAGIC is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The LIKE MAGIC catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LIKE MAGIC''s developer surface includes support, changelog, authentication, getting-started guide, documentation, pricing, engineering blog, and 18 more developer resources.'
+  LIKE MAGIC''s developer surface includes support, changelog, authentication, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
 plans:
-- name: Like Magic Plans Pricing
+- name: LIKE MAGIC Plans Pricing
   plan_count: 2
   slug: like-magic-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Like Magic Rate Limits
+  name: LIKE MAGIC Rate Limits
   slug: like-magic-rate-limits
 rules:
 - authorship: generated
@@ -243,23 +252,34 @@ rules:
     warn: 3
   slug: like-magic-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 42.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.38
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 32.7
-    developer_ergonomics: 28.6
-    discoverability: 64.3
-    operational_transparency: 55.3
+    contract_quality: 33.2
+    developer_ergonomics: 40.5
+    discoverability: 75.0
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +291,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.2
+  previous_composite: 43.4
   provenance:
     conformance: derived
     contracts:
@@ -285,21 +305,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/like-magic/like-magic-2026-11-03T134859.png
 security:
 - kind: authentication
-  name: Like Magic Authentication
+  name: LIKE MAGIC Authentication
   slug: like-magic-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Like Magic Domain Security
+  name: LIKE MAGIC Domain Security
   slug: like-magic-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: like-magic

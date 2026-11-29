@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 830
+- acting_count: 415
   human_in_the_loop: 0
-  name: Unified To Agentic Access
-  operation_count: 1346
+  name: Unified.to Agentic Access
+  operation_count: 673
   slug: unified-to-agentic-access
-  summary_line: 1346 operations · 830 acting
+  summary_line: 673 operations · 415 acting
 api_count: 11
 apis:
 - description: Unified APIs for HR, ATS, CRM & Authentication. One API to access 360+ integrations across 22 categories with real-time pass-through architecture.
@@ -58,146 +62,828 @@ apis:
   baseurl_source: spec
   description: The accounting API from Unified.to — 38 operation(s) for accounting.
   name: Unified.to Accounting API
+  phrasing_intents:
+  - id: listAccountingAccounts
+    intent: List chart of accounts
+    question: What accounts are in my chart of accounts?
+  - id: createAccountingAccount
+    intent: Create an account
+    question: How do I add a new bank account to the chart of accounts?
+  - id: removeAccountingAccount
+    intent: Delete an account
+    question: How do I remove an account from the chart of accounts?
+  - id: getAccountingAccount
+    intent: Retrieve an account
+    question: What is the balance of a specific account?
+  - id: patchAccountingAccount
+    intent: Update an account
+    question: Can I mark an account as payable?
+  - id: updateAccountingAccount
+    intent: Replace an account
+    question: How do I rename an existing account?
+  - id: listAccountingBalancesheets
+    intent: List balance sheets
+    question: What balance sheets exist for a connection?
+  - id: getAccountingBalancesheet
+    intent: Retrieve a balance sheet
+    question: What does a specific balance sheet contain?
+  phrasing_ops: 90
   slug: unified-to-accounting-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The ads API from Unified.to — 17 operation(s) for ads.
   name: Unified.to Ads API
+  phrasing_intents:
+  - id: listAdsAds
+    intent: List ads on a connection
+    question: Which ads are running on my connection?
+  - id: createAdsAd
+    intent: Create an ad
+    question: How do I create a new ad on a connection?
+  - id: removeAdsAd
+    intent: Delete an ad
+    question: How do I delete an ad from a connection?
+  - id: getAdsAd
+    intent: Retrieve an ad
+    question: What headline and status does a particular ad have?
+  - id: patchAdsAd
+    intent: Change some fields of an ad
+    question: Can I change just an ad's headline without resending everything?
+  - id: updateAdsAd
+    intent: Replace an ad's details
+    question: How do I overwrite an ad's headline and final URL?
+  - id: listAdsCampaigns
+    intent: List campaigns on a connection
+    question: Which campaigns are running on my connection?
+  - id: createAdsCampaign
+    intent: Create a campaign
+    question: How do I create a new campaign on a connection?
+  phrasing_ops: 41
   slug: unified-to-ads-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The assessment API from Unified.to — 3 operation(s) for assessment.
   name: Unified.to Assessment API
+  phrasing_intents:
+  - id: patchAssessmentOrder
+    intent: Update an assessment order
+    question: Can I change just the status of an assessment order?
+  - id: updateAssessmentOrder
+    intent: Replace an assessment order's answers
+    question: How do I overwrite all the answers on an assessment order?
+  - id: listAssessmentPackages
+    intent: List assessment packages
+    question: What assessment packages are available for a connection?
+  - id: createAssessmentPackage
+    intent: Create an assessment package
+    question: How do I add a new background check package?
+  - id: removeAssessmentPackage
+    intent: Delete an assessment package
+    question: How do I remove a background check package?
+  - id: getAssessmentPackage
+    intent: Get an assessment package
+    question: What questions does a particular assessment package ask?
+  - id: patchAssessmentPackage
+    intent: Update an assessment package
+    question: Can I change just the description of an assessment package?
+  - id: updateAssessmentPackage
+    intent: Replace an assessment package
+    question: How do I overwrite an entire assessment package?
+  phrasing_ops: 8
   slug: unified-to-assessment-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The ats API from Unified.to — 17 operation(s) for ats.
   name: Unified.to Ats API
+  phrasing_intents:
+  - id: listAtsActivities
+    intent: List activities on an ATS connection
+    question: What happened in the applicant tracking system for a connection?
+  - id: createAtsActivity
+    intent: Create an activity on an ATS connection
+    question: How do I log an interview note in the ATS?
+  - id: removeAtsActivity
+    intent: Delete an activity on an ATS connection
+    question: How do I remove an activity from the ATS?
+  - id: getAtsActivity
+    intent: Retrieve an activity on an ATS connection
+    question: What details are stored on one activity?
+  - id: patchAtsActivity
+    intent: Partially update an activity on an ATS connection
+    question: Can I change just the notes on an activity without resending it?
+  - id: updateAtsActivity
+    intent: Replace an activity on an ATS connection
+    question: How do I overwrite an existing activity's details?
+  - id: listAtsApplications
+    intent: List applications on an ATS connection
+    question: Which applications have been submitted to a job in the ATS?
+  - id: createAtsApplication
+    intent: Create an application on an ATS connection
+    question: How do I submit a new application to a job in the ATS?
+  phrasing_ops: 49
   slug: unified-to-ats-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The auth API from Unified.to — 2 operation(s) for auth.
   name: Unified.to Auth API
+  phrasing_intents:
+  - id: getUnifiedIntegrationLogin
+    intent: Get a login URL for an integration
+    question: How do I get a sign-in link for a user to connect an integration to their workspace?
+  phrasing_ops: 1
   slug: unified-to-auth-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The calendar API from Unified.to — 11 operation(s) for calendar.
   name: Unified.to Calendar API
+  phrasing_intents:
+  - id: listCalendarBusies
+    intent: List busy times on a calendar
+    question: Which times are busy on a user's calendar?
+  - id: listCalendarCalendars
+    intent: List calendars on a connection
+    question: What calendars are connected to my account?
+  - id: createCalendarCalendar
+    intent: Create a calendar
+    question: How do I create a new calendar on a connection?
+  - id: removeCalendarCalendar
+    intent: Delete a calendar
+    question: How do I delete a calendar?
+  - id: getCalendarCalendar
+    intent: Retrieve a calendar
+    question: What are the details of one calendar?
+  - id: patchCalendarCalendar
+    intent: Update a calendar
+    question: Can I rename a calendar without replacing it?
+  - id: updateCalendarCalendar
+    intent: Replace a calendar's details
+    question: How do I overwrite a calendar's name and timezone?
+  - id: listCalendarEvents
+    intent: List events on a calendar
+    question: What events are on a user's calendar?
+  phrasing_ops: 27
   slug: unified-to-calendar-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The commerce API from Unified.to — 17 operation(s) for commerce.
   name: Unified.to Commerce API
+  phrasing_intents:
+  - id: listCommerceAvailabilities
+    intent: List availability slots for a connection
+    question: Which availability slots are set up for a connection?
+  - id: listCommerceCollections
+    intent: List collections for a connection
+    question: What collections exist for a connection?
+  - id: createCommerceCollection
+    intent: Create a collection for a connection
+    question: How do I create a new collection on a connection?
+  - id: removeCommerceCollection
+    intent: Delete a collection
+    question: How do I delete a collection?
+  - id: getCommerceCollection
+    intent: Retrieve a collection
+    question: What are the details of a single collection?
+  - id: patchCommerceCollection
+    intent: Update a collection
+    question: Can I change just the name of a collection?
+  - id: updateCommerceCollection
+    intent: Replace a collection
+    question: How do I overwrite a collection's details?
+  - id: listCommerceInventories
+    intent: List inventory for a connection
+    question: What inventory is held at a connection's locations?
+  phrasing_ops: 49
   slug: unified-to-commerce-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The crm API from Unified.to — 12 operation(s) for crm.
   name: Unified.to CRM API
+  phrasing_intents:
+  - id: listCrmCompanies
+    intent: List companies in a CRM connection
+    question: Which companies are in my CRM connection?
+  - id: createCrmCompany
+    intent: Create a company
+    question: How do I add a new company to my CRM?
+  - id: removeCrmCompany
+    intent: Delete a company
+    question: How do I remove a company from my CRM?
+  - id: getCrmCompany
+    intent: Retrieve a company
+    question: What are the details of a specific company?
+  - id: patchCrmCompany
+    intent: Update a company's fields
+    question: Can I change just a company's website without resending everything?
+  - id: updateCrmCompany
+    intent: Replace a company's details
+    question: How do I overwrite a company's industry and website?
+  - id: listCrmContacts
+    intent: List contacts in a CRM connection
+    question: Who are the contacts in my CRM connection?
+  - id: createCrmContact
+    intent: Create a contact
+    question: How do I add a new contact to my CRM?
+  phrasing_ops: 36
   slug: unified-to-crm-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The enrich API from Unified.to — 2 operation(s) for enrich.
   name: Unified.to Enrich API
+  phrasing_intents:
+  - id: listEnrichCompanies
+    intent: Enrich a company's profile
+    question: How do I get company data like employees and funding from a domain?
+  - id: listEnrichPeople
+    intent: Enrich a person's profile
+    question: How do I get a person's job title and company from their email?
+  phrasing_ops: 2
   slug: unified-to-enrich-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The forms API from Unified.to — 4 operation(s) for forms.
   name: Unified.to Forms API
+  phrasing_intents:
+  - id: listFormsForms
+    intent: List forms on a connection
+    question: Which forms exist on a given connection?
+  - id: createFormsForm
+    intent: Create a form on a connection
+    question: How do I create a new form on a connection?
+  - id: removeFormsForm
+    intent: Delete a form on a connection
+    question: How do I delete a form from a connection?
+  - id: getFormsForm
+    intent: Retrieve a form on a connection
+    question: What are the fields and settings of one form?
+  - id: patchFormsForm
+    intent: Update a form's fields
+    question: How do I change just one field of a form?
+  - id: updateFormsForm
+    intent: Replace a form's fields
+    question: How do I overwrite a form's fields entirely?
+  - id: listFormsSubmissions
+    intent: List form submissions on a connection
+    question: Which submissions have been sent to a form?
+  - id: getFormsSubmission
+    intent: Retrieve a form submission
+    question: What did a respondent answer in a submission?
+  phrasing_ops: 8
   slug: unified-to-forms-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The genai API from Unified.to — 4 operation(s) for genai.
   name: Unified.to Genai API
+  phrasing_intents:
+  - id: createGenaiEmbedding
+    intent: Create an embedding for text
+    question: How do I turn a piece of text into vector embeddings?
+  - id: listGenaiModels
+    intent: List models available for GenAI
+    question: Which large language models can I use for GenAI?
+  - id: getGenaiModel
+    intent: Retrieve a GenAI model
+    question: What are the details of one specific model?
+  - id: createGenaiPrompt
+    intent: Send a prompt to a GenAI model
+    question: How do I send a chat prompt to a large language model?
+  phrasing_ops: 4
   slug: unified-to-genai-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The hris API from Unified.to — 22 operation(s) for hris.
   name: Unified.to Hris API
+  phrasing_intents:
+  - id: listHrisBankaccounts
+    intent: List bank accounts on a payroll connection
+    question: Which bank accounts are set up on my payroll connection?
+  - id: createHrisBankaccount
+    intent: Add a bank account to a payroll connection
+    question: How do I add an employee's bank account to a payroll connection?
+  - id: removeHrisBankaccount
+    intent: Remove a bank account from a payroll connection
+    question: How do I remove a bank account from a payroll connection?
+  - id: getHrisBankaccount
+    intent: Get a bank account on a payroll connection
+    question: What routing number and bank name does a specific bank account have?
+  - id: patchHrisBankaccount
+    intent: Update a bank account on file
+    question: How do I correct the routing number on an employee's bank account?
+  - id: updateHrisBankaccount
+    intent: Replace a bank account on a payroll connection
+    question: How do I overwrite a bank account's routing number on a payroll connection?
+  - id: listHrisBenefits
+    intent: List benefits on a payroll connection
+    question: Which benefits are set up on my payroll connection?
+  - id: createHrisBenefit
+    intent: Add a benefit to a payroll connection
+    question: How do I add a health insurance benefit to a payroll connection?
+  phrasing_ops: 62
   slug: unified-to-hris-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The kms API from Unified.to — 6 operation(s) for kms.
   name: Unified.to Kms API
+  phrasing_intents:
+  - id: listKmsComments
+    intent: List comments on a knowledge base connection
+    question: How do I read the comments on a knowledge base connection?
+  - id: createKmsComment
+    intent: Add a comment to a knowledge base connection
+    question: How do I post a comment on a knowledge base connection?
+  - id: removeKmsComment
+    intent: Delete a comment from a knowledge base connection
+    question: How do I delete a comment from a knowledge base connection?
+  - id: getKmsComment
+    intent: Retrieve a comment on a knowledge base connection
+    question: How do I read one comment on a knowledge base connection?
+  - id: patchKmsComment
+    intent: Edit a comment on a knowledge base connection
+    question: How do I edit just the content of a comment on a knowledge base connection?
+  - id: updateKmsComment
+    intent: Replace a comment on a knowledge base connection
+    question: How do I overwrite a comment on a knowledge base connection?
+  - id: listKmsPages
+    intent: List pages in a knowledge base connection
+    question: How do I list the pages in a knowledge base connection?
+  - id: createKmsPage
+    intent: Create a page in a knowledge base connection
+    question: How do I create a page in a knowledge base connection?
+  phrasing_ops: 18
   slug: unified-to-kms-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The lms API from Unified.to — 14 operation(s) for lms.
   name: Unified.to Lms API
+  phrasing_intents:
+  - id: listLmsActivities
+    intent: List learning activities
+    question: What has a student done in a course?
+  - id: createLmsActivity
+    intent: Record a learning activity
+    question: How do I mark a student's course content as completed?
+  - id: removeLmsActivity
+    intent: Delete a learning activity
+    question: How do I remove a student's activity record?
+  - id: getLmsActivity
+    intent: Get one activity in an LMS connection
+    question: How do I read a single activity from a learning management connection?
+  - id: patchLmsActivity
+    intent: Update a learning activity
+    question: Can I change just the progress percentage on an activity?
+  - id: updateLmsActivity
+    intent: Replace a learning activity
+    question: How do I overwrite a learning activity record?
+  - id: listLmsClasses
+    intent: List classes in an LMS connection
+    question: Which classes are in a learning management connection?
+  - id: createLmsClass
+    intent: Create a class
+    question: How do I add a new class to a course?
+  phrasing_ops: 42
   slug: unified-to-lms-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The martech API from Unified.to — 7 operation(s) for martech.
   name: Unified.to Martech API
+  phrasing_intents:
+  - id: listMartechCampaigns
+    intent: List email campaigns
+    question: Which email campaigns exist on my martech connection?
+  - id: createMartechCampaign
+    intent: Create an email campaign
+    question: How do I create a new email campaign?
+  - id: removeMartechCampaign
+    intent: Delete an email campaign
+    question: How do I delete an email campaign?
+  - id: getMartechCampaign
+    intent: Retrieve an email campaign
+    question: What are the details of one email campaign?
+  - id: patchMartechCampaign
+    intent: Change part of an email campaign
+    question: Can I change just the subject line of a campaign?
+  - id: updateMartechCampaign
+    intent: Replace an email campaign
+    question: How do I overwrite an existing email campaign?
+  - id: listMartechLists
+    intent: List email lists
+    question: Which email lists are set up on my connection?
+  - id: createMartechList
+    intent: Create an email list
+    question: How do I create a new email list?
+  phrasing_ops: 19
   slug: unified-to-martech-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The messaging API from Unified.to — 5 operation(s) for messaging.
   name: Unified.to Messaging API
+  phrasing_intents:
+  - id: listMessagingChannels
+    intent: List channels on a messaging connection
+    question: What channels exist on my messaging connection?
+  - id: getMessagingChannel
+    intent: Get one messaging channel
+    question: What are the details of a single channel on a connection?
+  - id: patchMessagingEvent
+    intent: Edit a messaging event
+    question: Can I edit just the message text of an event without replacing it?
+  - id: updateMessagingEvent
+    intent: Replace a messaging event
+    question: How do I overwrite a message event entirely with a new message?
+  - id: listMessagingMessages
+    intent: List messages on a messaging connection
+    question: What messages have been sent on my messaging connection?
+  - id: createMessagingMessage
+    intent: Send a message on a messaging connection
+    question: How do I post a message to a channel on a messaging connection?
+  - id: removeMessagingMessage
+    intent: Delete a messaging message
+    question: How do I delete a message from a messaging connection?
+  - id: getMessagingMessage
+    intent: Get one messaging message
+    question: What are the details of a single message on a connection?
+  phrasing_ops: 10
   slug: unified-to-messaging-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The metadata API from Unified.to — 2 operation(s) for metadata.
   name: Unified.to Metadata API
+  phrasing_intents:
+  - id: listMetadataMetadatas
+    intent: List metadata fields on a connection
+    question: What metadata fields are defined on a connection?
+  - id: createMetadataMetadata
+    intent: Create a metadata field on a connection
+    question: How do I add a new metadata field to a connection?
+  - id: removeMetadataMetadata
+    intent: Delete a metadata field
+    question: How do I remove a metadata field from a connection?
+  - id: getMetadataMetadata
+    intent: Retrieve a metadata field
+    question: What type and options does a specific metadata field have?
+  - id: patchMetadataMetadata
+    intent: Update part of a metadata field
+    question: Can I change just the name or options of an existing metadata field without redefining it?
+  - id: updateMetadataMetadata
+    intent: Replace a metadata field
+    question: How do I overwrite a metadata field's type and options?
+  phrasing_ops: 6
   slug: unified-to-metadata-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The passthrough API from Unified.to — 1 operation(s) for passthrough.
   name: Unified.to Passthrough API
+  phrasing_intents:
+  - id: removePassthrough
+    intent: Delete a passthrough endpoint
+    question: How do I delete a passthrough endpoint?
+  - id: listPassthroughs
+    intent: Read a passthrough endpoint
+    question: How do I read the passthrough endpoint for a connection?
+  - id: patchPassthrough
+    intent: Update a passthrough endpoint
+    question: How do I partially update a passthrough endpoint?
+  - id: createPassthrough
+    intent: Create a passthrough endpoint
+    question: How do I add a passthrough endpoint to a connection?
+  - id: updatePassthrough
+    intent: Replace a passthrough endpoint
+    question: How do I overwrite a passthrough endpoint?
+  phrasing_ops: 5
   slug: unified-to-passthrough-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The payment API from Unified.to — 10 operation(s) for payment.
   name: Unified.to Payment API
+  phrasing_intents:
+  - id: listPaymentLinks
+    intent: List payment links
+    question: Which payment links have been created on a connection?
+  - id: createPaymentLink
+    intent: Create a payment link
+    question: How do I send a customer a link to pay?
+  - id: removePaymentLink
+    intent: Delete a payment link
+    question: How do I delete a payment link?
+  - id: getPaymentLink
+    intent: Get a payment link
+    question: What is the amount and status of a payment link?
+  - id: patchPaymentLink
+    intent: Partially update a payment link
+    question: Can I change just the amount of a payment link without resending it?
+  - id: updatePaymentLink
+    intent: Replace a payment link
+    question: How do I change the amount on an existing payment link?
+  - id: listPaymentPayments
+    intent: List payments
+    question: Which payments have been made on a connection?
+  - id: createPaymentPayment
+    intent: Record a payment
+    question: How do I record a payment received from a customer?
+  phrasing_ops: 22
   slug: unified-to-payment-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The repo API from Unified.to — 10 operation(s) for repo.
   name: Unified.to Repo API
+  phrasing_intents:
+  - id: listRepoBranches
+    intent: List branches in a repo connection
+    question: Which branches exist in a repo connection?
+  - id: createRepoBranch
+    intent: Create a branch in a repo connection
+    question: How do I create a new branch in a repo connection?
+  - id: removeRepoBranch
+    intent: Delete a branch in a repo connection
+    question: How do I delete a branch from a repo connection?
+  - id: getRepoBranch
+    intent: Get a branch in a repo connection
+    question: What are the details of one branch in a repo connection?
+  - id: patchRepoBranch
+    intent: Rename a branch in a repo connection
+    question: How do I rename an existing branch in a repo connection?
+  - id: updateRepoBranch
+    intent: Replace a branch in a repo connection
+    question: How do I overwrite a branch's name and repo in a repo connection?
+  - id: listRepoCommits
+    intent: List commits in a repo connection
+    question: Which commits have been pushed to a repo connection?
+  - id: createRepoCommit
+    intent: Create a commit in a repo connection
+    question: How do I add a new commit to a repo connection?
+  phrasing_ops: 30
   slug: unified-to-repo-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The scim API from Unified.to — 4 operation(s) for scim.
   name: Unified.to SCIM API
+  phrasing_intents:
+  - id: listScimGroups
+    intent: List SCIM groups in a connection
+    question: Which user groups exist in my SCIM connection?
+  - id: createScimGroups
+    intent: Create a SCIM group
+    question: How do I create a new group in a SCIM connection?
+  - id: removeScimGroups
+    intent: Delete a SCIM group
+    question: How do I delete a group from a SCIM connection?
+  - id: getScimGroups
+    intent: Get a SCIM group
+    question: What are the details of one group in a SCIM connection?
+  - id: patchScimGroups
+    intent: Patch a SCIM group
+    question: How do I change just a group's name in a SCIM connection?
+  - id: updateScimGroups
+    intent: Replace a SCIM group
+    question: How do I overwrite a group's name and members in a SCIM connection?
+  - id: listScimUsers
+    intent: List SCIM users in a connection
+    question: Which users are provisioned in my SCIM connection?
+  - id: createScimUsers
+    intent: Create a SCIM user
+    question: How do I provision a new user into a SCIM connection?
+  phrasing_ops: 12
   slug: unified-to-scim-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The shipping API from Unified.to — 8 operation(s) for shipping.
   name: Unified.to Shipping API
+  phrasing_intents:
+  - id: listShippingCarriers
+    intent: List shipping carriers
+    question: Which shipping carriers are available on my connection?
+  - id: getShippingCarrier
+    intent: Get a shipping carrier
+    question: What details are stored for one carrier?
+  - id: listShippingLabels
+    intent: List shipping labels
+    question: Which labels have been created for a shipment?
+  - id: createShippingLabel
+    intent: Create a shipping label
+    question: How do I create a label for a shipment?
+  - id: removeShippingLabel
+    intent: Delete a shipping label
+    question: How do I void a label?
+  - id: getShippingLabel
+    intent: Get a shipping label
+    question: How do I fetch the tracking label for a shipment?
+  - id: patchShippingLabel
+    intent: Change a shipping label
+    question: Can I change just the tracking number on a label?
+  - id: updateShippingLabel
+    intent: Replace a shipping label
+    question: How do I overwrite a label's tracking number?
+  phrasing_ops: 16
   slug: unified-to-shipping-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The signing API from Unified.to — 6 operation(s) for signing.
   name: Unified.to Signing API
+  phrasing_intents:
+  - id: listSigningDocuments
+    intent: List documents in a signing connection
+    question: Which documents are waiting for signature in my signing connection?
+  - id: createSigningDocument
+    intent: Create a document for a signing connection
+    question: How do I create a new document to send for signature in a signing connection?
+  - id: removeSigningDocument
+    intent: Delete a document from a signing connection
+    question: How do I remove a document from a signing connection?
+  - id: getSigningDocument
+    intent: Retrieve a document in a signing connection
+    question: What is the status of a specific document in my signing connection?
+  - id: patchSigningDocument
+    intent: Change a document's status or fields
+    question: Can I change just the status of a document without resending it?
+  - id: updateSigningDocument
+    intent: Replace a document's details
+    question: How do I overwrite a document's name or description in a signing connection?
+  - id: listSigningSignatories
+    intent: List signatories on documents
+    question: Who are the signatories on a document in my signing connection?
+  - id: createSigningSignatory
+    intent: Add a signatory to a document
+    question: How do I add someone to a document as a signatory?
+  phrasing_ops: 14
   slug: unified-to-signing-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The storage API from Unified.to — 2 operation(s) for storage.
   name: Unified.to Storage API
+  phrasing_intents:
+  - id: listStorageFiles
+    intent: List files in a storage connection
+    question: Which files are stored in my connection?
+  - id: createStorageFile
+    intent: Create a file in a storage connection
+    question: How do I upload a new file to a storage connection?
+  - id: removeStorageFile
+    intent: Delete a file from a storage connection
+    question: How do I delete a file from a storage connection?
+  - id: getStorageFile
+    intent: Retrieve a file from a storage connection
+    question: What are the details of one file in my storage connection?
+  - id: patchStorageFile
+    intent: Update a file in a storage connection
+    question: How do I rename a file in a storage connection?
+  - id: updateStorageFile
+    intent: Replace a file in a storage connection
+    question: How do I overwrite a file's metadata in a storage connection?
+  phrasing_ops: 6
   slug: unified-to-storage-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The task API from Unified.to — 8 operation(s) for task.
   name: Unified.to Task API
+  phrasing_intents:
+  - id: listTaskChanges
+    intent: List changes made to tasks
+    question: What changes have been made to tasks on a connection?
+  - id: getTaskChange
+    intent: Retrieve one task change
+    question: How do I read a single change made to a task?
+  - id: listTaskComments
+    intent: List comments on tasks
+    question: What comments have been left on tasks?
+  - id: createTaskComment
+    intent: Add a comment to a task
+    question: How do I comment on a task?
+  - id: removeTaskComment
+    intent: Delete a task comment
+    question: How do I delete a comment from a task?
+  - id: getTaskComment
+    intent: Retrieve one task comment
+    question: How do I read a single comment on a task?
+  - id: patchTaskComment
+    intent: Edit part of a task comment
+    question: How do I edit just the text of a task comment?
+  - id: updateTaskComment
+    intent: Replace a task comment
+    question: How do I overwrite a task comment entirely?
+  phrasing_ops: 20
   slug: unified-to-task-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The ticketing API from Unified.to — 8 operation(s) for ticketing.
   name: Unified.to Ticketing API
+  phrasing_intents:
+  - id: listTicketingCategories
+    intent: List ticket categories
+    question: What categories exist for a ticketing connection?
+  - id: createTicketingCategory
+    intent: Create a ticket category
+    question: How do I add a new category to a ticketing connection?
+  - id: removeTicketingCategory
+    intent: Delete a ticket category
+    question: How do I delete a category from a ticketing connection?
+  - id: getTicketingCategory
+    intent: Retrieve a ticket category
+    question: How do I look up one category by ID?
+  - id: patchTicketingCategory
+    intent: Update a ticket category
+    question: How do I rename just one category?
+  - id: updateTicketingCategory
+    intent: Replace a ticket category
+    question: How do I overwrite a category's name and parent?
+  - id: listTicketingCustomers
+    intent: List ticket customers
+    question: Who are the customers in my ticketing connection?
+  - id: createTicketingCustomer
+    intent: Create a ticket customer
+    question: How do I add a new customer to a ticketing connection?
+  phrasing_ops: 24
   slug: unified-to-ticketing-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The uc API from Unified.to — 8 operation(s) for uc.
   name: Unified.to Uc API
+  phrasing_intents:
+  - id: listUcCalls
+    intent: List calls on a Unified.to connection
+    question: Which calls were made on my Unified.to connection?
+  - id: getUcCall
+    intent: Get one call on a connection
+    question: What were the details of a specific call on my connection?
+  - id: listUcComments
+    intent: List comments on a connection
+    question: Which comments have been left on my connection?
+  - id: createUcComment
+    intent: Post a comment on a call
+    question: How do I add a comment to a call in my contact center?
+  - id: removeUcComment
+    intent: Delete a comment
+    question: How do I delete a comment?
+  - id: getUcComment
+    intent: Get one comment on a connection
+    question: What does a specific comment on my connection say?
+  - id: patchUcComment
+    intent: Edit part of a comment
+    question: Can I change just the text of a comment without resending the rest?
+  - id: updateUcComment
+    intent: Replace a comment
+    question: How do I overwrite an existing comment?
+  phrasing_ops: 20
   slug: unified-to-uc-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The unified API from Unified.to — 14 operation(s) for unified.
   name: Unified.to Unified API
+  phrasing_intents:
+  - id: listUnifiedApicalls
+    intent: List API calls made through Unified
+    question: What API calls has Unified made on my behalf?
+  - id: getUnifiedApicall
+    intent: Get one API call
+    question: How do I see the details of a single API call?
+  - id: listUnifiedConnections
+    intent: List all integration connections
+    question: Which integrations have I connected through Unified?
+  - id: createUnifiedConnection
+    intent: Import an existing integration connection
+    question: How do I import an existing customer's credentials as a connection?
+  - id: removeUnifiedConnection
+    intent: Remove an integration connection
+    question: How do I disconnect an integration from my workspace?
+  - id: getUnifiedConnection
+    intent: Get a connection to an integration
+    question: How do I see the details of one integration connection?
+  - id: patchUnifiedConnection
+    intent: Pause or resume an integration connection
+    question: How do I pause a connection without deleting it?
+  - id: updateUnifiedConnection
+    intent: Replace an integration connection
+    question: How do I overwrite an existing connection's credentials?
+  phrasing_ops: 24
   slug: unified-to-unified-api
 - baseURL: https://api.unified.to
   baseurl_source: spec
   description: The verification API from Unified.to — 4 operation(s) for verification.
   name: Unified.to Verification API
+  phrasing_intents:
+  - id: listVerificationPackages
+    intent: List verification packages
+    question: What KYC packages are available for a connection?
+  - id: getVerificationPackage
+    intent: Get a verification package
+    question: What does one verification package contain?
+  - id: listVerificationRequests
+    intent: List verification requests
+    question: Which verification requests have been made?
+  - id: createVerificationRequest
+    intent: Start a verification request
+    question: How do I start a KYC verification for a candidate?
+  - id: removeVerificationRequest
+    intent: Delete a verification request
+    question: How do I delete a verification request?
+  - id: getVerificationRequest
+    intent: Get a verification request
+    question: What is the status of a verification request?
+  - id: patchVerificationRequest
+    intent: Partially update a verification request
+    question: Can I change just the status of a verification request?
+  - id: updateVerificationRequest
+    intent: Replace a verification request
+    question: How do I overwrite a verification request's details?
+  phrasing_ops: 8
   slug: unified-to-verification-api
 arazzos:
 - description: Create an accounting contact (customer), bill them with an invoice, and read the invoice back.
@@ -1297,17 +1983,42 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.unified.to/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/unified-to/terms/unified-to-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unified-to-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unified-to/privacy/unified-to-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unified-to-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unified-to/compliance/unified-to-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unified-to-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unified-to/eligibility/unified-to-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unified-to-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unified-to/data-license/unified-to-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unified-to-data-license.yml
 created: '2026-01-02'
 description: Unified is a real-time unified API platform that provides access to over 360 integrations across 22 categories for B2B SaaS and AI-native products. Unlike traditional integration platforms that cache or sync data periodically, Unified operates with a pass-through architecture where every request hits the source API live, ensuring no stale data and eliminating the need for storage of customer information.
 examples:
 - key_count: 2
-  name: Unified To Create Hris Employee Example
+  name: Unified.to Create Hris Employee Example
   slug: unified-to-create-hris-employee-example
 - key_count: 2
-  name: Unified To List Ats Jobs Example
+  name: Unified.to List Ats Jobs Example
   slug: unified-to-list-ats-jobs-example
 - key_count: 2
-  name: Unified To List Crm Contacts Example
+  name: Unified.to List Crm Contacts Example
   slug: unified-to-list-crm-contacts-example
 features:
 - 'Grow $750/mo: 750K API calls, unlimited customer connections'
@@ -1329,7 +2040,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Unified To Finops
+  name: Unified.to Finops
   primary_unit: subscription
   service_category: ''
   slug: unified-to-finops
@@ -4642,40 +5353,40 @@ json_schemas:
   property_count: 0
   slug: unified-to-webhooks
 json_structures:
-- name: Unified To Accounting Invoice Structure
+- name: Unified.to Accounting Invoice Structure
   property_count: 0
   slug: unified-to-accounting-invoice-structure
-- name: Unified To Ats Candidate Structure
+- name: Unified.to Ats Candidate Structure
   property_count: 0
   slug: unified-to-ats-candidate-structure
-- name: Unified To Calendar Event Structure
+- name: Unified.to Calendar Event Structure
   property_count: 0
   slug: unified-to-calendar-event-structure
-- name: Unified To Commerce Item Structure
+- name: Unified.to Commerce Item Structure
   property_count: 0
   slug: unified-to-commerce-item-structure
-- name: Unified To Crm Contact Structure
+- name: Unified.to Crm Contact Structure
   property_count: 0
   slug: unified-to-crm-contact-structure
-- name: Unified To Crm Deal Structure
+- name: Unified.to Crm Deal Structure
   property_count: 0
   slug: unified-to-crm-deal-structure
-- name: Unified To Hris Employee Structure
+- name: Unified.to Hris Employee Structure
   property_count: 0
   slug: unified-to-hris-employee-structure
-- name: Unified To Messaging Message Structure
+- name: Unified.to Messaging Message Structure
   property_count: 0
   slug: unified-to-messaging-message-structure
-- name: Unified To Payment Payment Structure
+- name: Unified.to Payment Payment Structure
   property_count: 0
   slug: unified-to-payment-payment-structure
-- name: Unified To Structure
+- name: Unified.to Structure
   property_count: 0
   slug: unified-to-structure
-- name: Unified To Task Task Structure
+- name: Unified.to Task Task Structure
   property_count: 0
   slug: unified-to-task-task-structure
-- name: Unified To Ticketing Ticket Structure
+- name: Unified.to Ticketing Ticket Structure
   property_count: 0
   slug: unified-to-ticketing-ticket-structure
 jsonld:
@@ -4692,24 +5403,24 @@ modified: '2026-05-19'
 name: Unified.to
 nav: Providers
 network: true
-overview: 'Unified.to publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Ads API, Assessment API, and 28 more. Tagged areas include Integration and Unified API.
+overview: 'Unified.to publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Accounting API, Ads API, Assessment API, and 28 more. Tagged areas include Integration and Unified API.
 
 
   The Unified.to catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Unified.to''s developer surface includes authentication, engineering blog, changelog, pricing, documentation, getting-started guide, signup flow, and 49 more developer resources.'
+  Unified.to''s developer surface includes authentication, engineering blog, changelog, pricing, documentation, getting-started guide, signup flow, and 54 more developer resources.'
 plans:
-- name: Unified To Plans Pricing
+- name: Unified.to Plans Pricing
   plan_count: 4
   slug: unified-to-plans-pricing
-- name: Unified To Price Estimates
+- name: Unified.to Price Estimates
   plan_count: 0
   slug: unified-to-price-estimates
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Unified To Rate Limits
+  name: Unified.to Rate Limits
   slug: unified-to-rate-limits
 rules:
 - authorship: generated
@@ -4737,9 +5448,26 @@ rules:
   slug: unified-to-spectral-rules
 score:
   band: exemplar
-  composite: 70.2
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 67.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.18
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
@@ -4747,13 +5475,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 27.3
-    contract_quality: 65.7
+    contract_quality: 76.8
     developer_ergonomics: 69.0
     discoverability: 60.0
-    operational_transparency: 55.3
-  previous_composite: 70.2
+    operational_transparency: 50.0
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     contracts:
@@ -4767,8 +5495,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4776,19 +5504,19 @@ score:
 screenshot: https://apis.io/screenshots/unified-to/unified-to-2026-06-20T200106.png
 security:
 - kind: authentication
-  name: Unified To Authentication
+  name: Unified.to Authentication
   slug: unified-to-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Unified To Domain Security
+  name: Unified.to Domain Security
   slug: unified-to-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Unified To Vulnerability Disclosure
+  name: Unified.to Vulnerability Disclosure
   slug: unified-to-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Unified To Trust Center
+  name: Unified.to Trust Center
   slug: unified-to-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: unified-to

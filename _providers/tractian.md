@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API behind the Tractian platform, used for ERP, BI, and business-system integrations alongside native SQL access and prebuilt connectors. The API host is live (public health endpoint reporting v1
@@ -132,6 +136,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tractian-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tractian/privacy/tractian-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tractian-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tractian/compliance/tractian-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tractian-compliance.yml
 created: '2026-07-17'
 description: Tractian is a machine intelligence company providing condition monitoring, asset performance management, and predictive maintenance for industrial operations. Smart Trac sensors capture real-time vibration, temperature, and energy data over LTE; patented AI analytics auto-diagnose over 75 failure modes, predict failures, and prescribe actions; and the Tractian CMMS manages work orders, spare parts inventory, maintenance scheduling, and maintenance KPI reporting. The platform integrates with ERPs, BI tools, and fleet systems through native SQL access, prebuilt connectors, and REST APIs, and is FedRAMP High authorized, SOC 2 Type II compliant, and ISO 27001 certified.
 image: https://avatars.githubusercontent.com/u/63681035
@@ -143,13 +157,24 @@ network: true
 overview: 'Tractian is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Condition Monitoring, Predictive Maintenance, CMMS, Asset Management, and Industrial IoT.
 
 
-  Tractian''s developer surface includes engineering blog, changelog, support, pricing, and 16 more developer resources.'
-random_paper: 14
+  Tractian''s developer surface includes engineering blog, changelog, support, pricing, and 18 more developer resources.'
+random_paper: 22
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 13.2
+      score: 14.8
+      weight: 0.15
+    base: 26.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.67
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -157,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 26.1
+    operational_transparency: 31.0
+  previous_composite: 26.7
   provenance:
     conformance: first-party
   regulatory:
@@ -171,9 +196,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

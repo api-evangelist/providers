@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,6 +91,31 @@ common:
   title: ''
   type: TrustCenter
   url: security/quibim-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/quibim/terms/quibim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quibim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quibim/privacy/quibim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quibim-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quibim/compliance/quibim-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/quibim-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/quibim/eligibility/quibim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quibim-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/quibim/data-license/quibim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quibim-data-license.yml
 created: '2026-07-17'
 description: QUIBIM is a healthcare AI company that unlocks medical imaging data to improve patient outcomes through quantitative imaging biomarkers and radiomics. Its cloud-based, tissue-agnostic platform ingests, harmonizes, and analyzes imaging data (MRI, CT, PET) to extract automated radiomics and deep-learning imaging biomarkers that support clinical decision-making and biopharma drug development. Regulated clinical products include QP-Prostate, QP-Brain, QP-Liver, QP-Breast, QP-Lung, and the QP-Insights multi-omics platform, several of which are CE and UKCA marked and integrate with hospital PACS systems. QUIBIM is ISO 27001:2022 certified and HIPAA and GDPR compliant. This profile was surfaced as a portfolio company of Partech and enriched by the API Evangelist pipeline; QUIBIM publishes no public developer API surface at this time.
 image: https://quibim.ai/wp-content/uploads/quibim-logo.png
@@ -98,13 +127,24 @@ network: true
 overview: 'QUIBIM is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Imaging, Artificial Intelligence, and Radiology.
 
 
-  QUIBIM''s developer surface includes support, engineering blog, and 9 more developer resources.'
+  QUIBIM''s developer surface includes support, engineering blog, and 14 more developer resources.'
 random_paper: 23
 score:
   band: emerging
-  composite: 16.6
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    base: 18.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.67
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,13 +152,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 18.7
   provenance:
     conformance: first-party
   regulatory:
@@ -132,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,11 +183,11 @@ score:
 screenshot: https://apis.io/screenshots/quibim/quibim-2026-09-02T152648.png
 security:
 - kind: domain-security
-  name: Quibim Domain Security
+  name: QUIBIM Domain Security
   slug: quibim-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Quibim Trust Center
+  name: QUIBIM Trust Center
   slug: quibim-trust-center
   summary_line: ISO 27001, GDPR
 slug: quibim

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Shopify-hosted Universal Commerce Protocol shopping service exposed over MCP for agent-driven catalog search, cart, and buyer-approved checkout on the Pair Eyewear storefront.
@@ -119,6 +123,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/pair-eyewear/terms/pair-eyewear-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pair-eyewear-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pair-eyewear/privacy/pair-eyewear-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pair-eyewear-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pair-eyewear/eligibility/pair-eyewear-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pair-eyewear-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pair-eyewear/ai-preferences/pair-eyewear-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pair-eyewear-ai-preferences.yml
 created: '2026-07-17'
 description: 'Pair Eyewear is a direct-to-consumer eyewear brand known for its modular, magnetic Top Frames system: customers pick a base optical or sunglasses frame and swap interchangeable magnetic top frames in hundreds of patterns and licensed collaborations (Disney, Marvel, MLB, and more). Prescription and blue-light lenses are made and hand-assembled in California, with frames starting around $80, free shipping and 30-day returns, and a Pair+ membership. The paireyewear.com storefront runs on Shopify and exposes an agent-native commerce surface — a published agents.md and llms.txt, Shopify Customer Accounts OpenID Connect, and a live Universal Commerce Protocol (UCP) MCP endpoint for agent-driven catalog search, cart, and buyer-approved checkout.'
 image: https://paireyewear.com/cdn/shop/files/PAIR_SEO-Image.jpg
@@ -134,8 +158,8 @@ network: true
 overview: 'Pair Eyewear is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Eyewear, E-Commerce, and Retail.
 
 
-  Pair Eyewear''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 11 more developer resources.'
-random_paper: 3
+  Pair Eyewear''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 15 more developer resources.'
+random_paper: 5
 scopes:
 - name: Pair Eyewear Scopes
   scope_count: 4
@@ -143,9 +167,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.5
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 24.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.9
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -153,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 26.5
+  previous_composite: 26.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -169,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

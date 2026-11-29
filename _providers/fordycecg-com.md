@@ -1,0 +1,215 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 19.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for My Fordyce product offering small business tools.
+  name: My Fordyce API
+  slug: my-fordyce-api
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/fordycecg-com/plans/fordycecg-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/fordycecg-com-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/fordycecg-com/changelog/fordycecg-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/fordycecg-com-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/fordycecg-com/authentication/fordycecg-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/fordycecg-com-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/fordycecg-com/llms/fordycecg-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fordycecg-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/fordycecg-com/well-known/fordycecg-com-myfordyce-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/fordycecg-com-myfordyce-security.txt
+- group: agent
+  href: https://artifacts.apis.io/fordycecg-com/well-known/fordycecg-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fordycecg-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fordycecg-com/hosts/fordycecg-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fordycecg-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fordycecg-com/vendors/fordycecg-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fordycecg-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://fordycecg.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://fordycecg.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://fordycecg.com/products/myfordyce/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://fordycecg.com/products/myfordyce/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://fordycecg.com/guides
+- group: auth
+  href: https://artifacts.apis.io/fordycecg-com/security/fordycecg-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fordycecg-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://fordycecg.com/
+coverage:
+  checked: '2026-11-08'
+  detail: OpenAPI endpoint redirects to a sign‑in page, providing only HTML and no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://myfordyce.fordycecg.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-08'
+description: 'Fordyce CG builds fair, simple, well-made software: My Fordyce for small businesses, CrashCut for youth lacrosse clubs and Holofoyl for trading card collectors. They focus on transparent pricing and easy-to-use tools for niche markets.'
+image: https://fordycecg.com/opengraph-image?39fbb1482dde3e37
+layout: provider
+modified: '2026-11-08'
+name: Fordyce CG
+nav: Providers
+network: true
+overview: 'Fordyce CG is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software, Small Business, Lacrosse, and Collectibles.
+
+
+  Fordyce CG''s developer surface includes changelog, authentication, pricing, getting-started guide, and 11 more developer resources.'
+plans:
+- name: Fordyce CG Plans Pricing
+  plan_count: 2
+  slug: fordycecg-com-plans-pricing
+random_paper: 14
+score:
+  band: emerging
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 22.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.48
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 23.8
+    discoverability: 64.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.5
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Fordyce CG Authentication
+  slug: fordycecg-com-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: Fordyce CG Domain Security
+  slug: fordycecg-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: fordycecg-com
+tags:
+- Company
+- Software
+- Small Business
+- Lacrosse
+- Collectibles
+website: https://fordycecg.com/
+---

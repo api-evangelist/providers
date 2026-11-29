@@ -13,7 +13,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,33 +40,34 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 53
-  human_in_the_loop: 9
-  name: Agntcy Agentic Access
+- acting_count: 49
+  human_in_the_loop: 1
+  name: AGNTCY Agentic Access
   operation_count: 106
   slug: agntcy-agentic-access
-  summary_line: 106 operations · 53 acting · 9 human-in-the-loop
+  summary_line: 106 operations · 49 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - description: Distributed announce and discovery of multi-agent systems. gRPC-first, with services for storage (content-addressed by CID), routing over a DHT, structured search, signing and verification, domain nam
   name: Agent Directory (DIR)
   slug: agent-directory-dir
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{acp-agent-server-host}
   baseurl_source: declared
   description: Agents are AI workflows that can be configured and/or executed on this server. This means that a client of this server can start a Run on any of the Agents supported by this server. Each agent may sup
   name: AGNTCY Agents API
   slug: agntcy-agents-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: AppService manages apps.
   name: AGNTCY App Service API
   slug: agntcy-appservice-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: BadgeService manages badges.
   name: AGNTCY Badge Service API
@@ -72,17 +77,17 @@ apis:
   description: The Classes and Objects API from AGNTCY — 4 operation(s) for classes and objects.
   name: AGNTCY Classes and Objects API
   slug: agntcy-classes-and-objects-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: DeviceService manages device.
   name: AGNTCY Device Service API
   slug: agntcy-deviceservice-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: IdService is the service that provides ID operations.
   name: AGNTCY ID Service API
   slug: agntcy-idservice-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: IssuerService is the service that provides ISSUER node operations.
   name: AGNTCY Issuer Service API
@@ -92,7 +97,7 @@ apis:
   description: The JSON Schema API from AGNTCY — 4 operation(s) for json schema.
   name: AGNTCY JSON Schema API
   slug: agntcy-json-schema-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: PolicyService manages policy.
   name: AGNTCY Policy Service API
@@ -107,12 +112,12 @@ apis:
   description: The Schema API from AGNTCY — 8 operation(s) for schema.
   name: AGNTCY Schema API
   slug: agntcy-schema-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: SettingsService manages settings.
   name: AGNTCY Settings Service API
   slug: agntcy-settingsservice-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{acp-agent-server-host}
   baseurl_source: declared
   description: A Run represents an execution of an agent. The output of a Run can be a final result or an interrupt. Result from a run can be retrieved by polling or by blocking and waiting for the result. See `Run`
   name: AGNTCY Stateless Runs API
@@ -122,12 +127,12 @@ apis:
   description: The Taxonomy API from AGNTCY — 3 operation(s) for taxonomy.
   name: AGNTCY Taxonomy API
   slug: agntcy-taxonomy-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{acp-agent-server-host}
   baseurl_source: declared
   description: Thread Runs are runs created on a thread. A Thread Run can be created on a thread **only** if there is no run in the `pending` status on the same thread, i.e. if the thread is in the state `idle` Note
   name: AGNTCY Thread Runs API
   slug: agntcy-thread-runs-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{acp-agent-server-host}
   baseurl_source: declared
   description: If supported by the involved agents, Run can be grouped in Threads. When a run is executed on a thread is called Thread Run. At the end of a Thread Run, the server keeps a thread state associated to t
   name: AGNTCY Threads API
@@ -142,22 +147,221 @@ apis:
   description: The Validation API from AGNTCY — 4 operation(s) for validation.
   name: AGNTCY Validation API
   slug: agntcy-validation-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{identity-service-host}
   baseurl_source: declared
   description: VC is the service that provides VC operations.
   name: AGNTCY Vc Service API
   slug: agntcy-vcservice-api
-- baseURL: https://schema.oasf.outshift.com/api
+- baseURL: https://{acp-agent-server-host}
   baseurl_source: declared
   description: AuthService manages auth.
   name: AGNTCY Auth Service API
   slug: agntcy-auth-service-api
-artifact_total: 45
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Agntcy Events
   slug: agntcy-events
 common:
+- group: commercial
+  href: https://artifacts.apis.io/agntcy/finops/agntcy-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/agntcy-finops.yml
+- group: design
+  href: https://artifacts.apis.io/agntcy/rules/agntcy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agntcy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agntcy/json-ld/agntcy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agntcy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agntcy/vocabulary/agntcy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agntcy-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-slim-data-plane-v1-data_plane.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-slim-data-plane-v1-data_plane.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-slim-controlplane-v1-controlplane.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-slim-controlplane-v1-controlplane.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-slim-controller-v1-controller.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-slim-controller-v1-controller.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-slim-channel-manager-v1-commands.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-slim-channel-manager-v1-commands.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-oasf-types-v1-skill.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-oasf-types-v1-skill.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-oasf-types-v1-module.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-oasf-types-v1-module.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-oasf-types-v1-locator.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-oasf-types-v1-locator.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-oasf-types-v1-domain.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-oasf-types-v1-domain.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-oasf-types-v1-descriptor.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-oasf-types-v1-descriptor.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-node-v1alpha1-vc_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-node-v1alpha1-vc_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-node-v1alpha1-issuer_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-node-v1alpha1-issuer_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-issuer-v1alpha1-local_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-issuer-v1alpha1-local_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-core-v1alpha1-vc.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-core-v1alpha1-vc.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-core-v1alpha1-mcp.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-core-v1alpha1-mcp.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-core-v1alpha1-jwk.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-core-v1alpha1-jwk.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-core-v1alpha1-issuer.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-core-v1alpha1-issuer.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-core-v1alpha1-id.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-core-v1alpha1-id.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-identity-core-v1alpha1-errors.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-identity-core-v1alpha1-errors.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-store-v1-sync_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-store-v1-sync_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-store-v1-store_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-store-v1-store_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-sign-v1-sign_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-sign-v1-sign_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-security-v1-scan_report.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-security-v1-scan_report.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-search-v1-search_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-search-v1-search_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-runtime-v1-discovery_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-runtime-v1-discovery_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-routing-v1-routing_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-routing-v1-routing_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-routing-v1-publication_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-routing-v1-publication_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-naming-v1-naming_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-naming-v1-naming_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-events-v1-event_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-events-v1-event_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-core-v1-rules.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-core-v1-rules.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-core-v1-referrer.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-core-v1-referrer.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-core-v1-record.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-core-v1-record.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/grpc/agntcy-dir-catalog-v1-ai_finder_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/agntcy-dir-catalog-v1-ai_finder_service.proto
+- group: other
+  href: https://artifacts.apis.io/agntcy/hosts/agntcy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agntcy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/agntcy/integrations/agntcy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agntcy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/agntcy/vendors/agntcy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/agntcy-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cisco.com/
 - group: other
   href: https://artifacts.apis.io/agntcy/capabilities/agntcy-capability-edges.yml
   title: ''
@@ -225,11 +429,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/CiscoDevNet
-- group: agent
-  href: https://artifacts.apis.io/agntcy/llms/agntcy-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/agntcy-llms.txt
 - group: build
   href: https://artifacts.apis.io/agntcy/packages/agntcy-packages.yml
   title: ''
@@ -392,7 +591,7 @@ description: 'AGNTCY is the open collective for agent interoperability, initiate
 finops:
 - has_sources: true
   method: derived
-  name: Agntcy Finops
+  name: AGNTCY Finops
   primary_unit: ''
   service_category: ''
   slug: agntcy-finops
@@ -420,33 +619,38 @@ json_schemas:
 - name: ServerConfig
   property_count: 11
   slug: agntcy-slim-server-config.schema
+jsonld:
+- class_count: 99
+  name: Agntcy Context
+  property_count: 159
+  slug: agntcy-context
 layout: provider
 mcp_servers:
-- description: Local (stdio) MCP server requiring OAuth; 12 tools listed.
-  name: AGNTCY MCP Server
-  slug: dir-mcp-server
 - description: ''
   name: AGNTCY MCP Server
   slug: dir-mcp
+- description: Local (stdio) MCP server requiring OAuth; 12 tools listed.
+  name: AGNTCY MCP Server
+  slug: dir-mcp-server
 modified: '2026-08-19'
 name: AGNTCY
 nav: Providers
 network: true
-overview: 'AGNTCY publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, App Service API, Badge Service API, and 18 more. Tagged areas include AI Agents, Interoperability, Specification, Open Source, and Agent Discovery.
+overview: 'AGNTCY publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agents API, App Service API, Badge Service API, and 18 more. Tagged areas include AI Agents, Interoperability, Specification, Open Source, and Agent Discovery.
 
 
-  The AGNTCY catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The AGNTCY catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AGNTCY''s developer surface includes authentication, developer portal, documentation, API reference, sandbox, developer console, changelog, and 43 more developer resources.'
+  AGNTCY''s developer surface includes authentication, developer portal, documentation, API reference, sandbox, developer console, changelog, and 82 more developer resources.'
 plans:
-- name: Agntcy Plans Pricing
+- name: AGNTCY Plans Pricing
   plan_count: 0
   slug: agntcy-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Agntcy Rate Limits
+  name: AGNTCY Rate Limits
   slug: agntcy-rate-limits
 rules:
 - authorship: generated
@@ -462,24 +666,41 @@ rules:
     warn: 10
   slug: agntcy-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.1
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 48.5
+    artifact_dirs: 41
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 4.1
   facets:
-    access_clarity: 21.1
-    contract_governance: 18.2
-    contract_quality: 64.2
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 71.5
     developer_ergonomics: 80.4
     discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 50.6
+    operational_transparency: 42.9
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -496,8 +717,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -505,30 +726,30 @@ score:
 screenshot: https://apis.io/screenshots/agntcy/agntcy-2026-09-02T144115.png
 security:
 - kind: authentication
-  name: Agntcy Authentication
+  name: AGNTCY Authentication
   slug: agntcy-authentication
   summary_line: apiKey/http/openIdConnect/mutualTLS/none · 2 schemes
 - kind: domain-security
-  name: Agntcy Domain Security
+  name: AGNTCY Domain Security
   slug: agntcy-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Agntcy Vulnerability Disclosure
+  name: AGNTCY Vulnerability Disclosure
   slug: agntcy-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6
 skills:
-- name: Invoke a remote agent over the Agent Connect Protocol
+- name: invoke-a-remote-agent-over-the-agent-connect-protocol
   slug: agntcy-invoke-agent-over-acp
-- name: Issue and verify an AGNTCY Identity badge
+- name: issue-and-verify-an-agntcy-identity-badge
   slug: agntcy-issue-and-verify-agent-badge
-- name: Navigate the OASF skill and domain taxonomy
+- name: navigate-the-oasf-skill-and-domain-taxonomy
   slug: agntcy-navigate-oasf-taxonomy
 - name: Publish and discover an agent in the Agent Directory
   slug: agntcy-publish-and-discover-in-directory
-- name: Run a stateful ACP conversation on a thread
+- name: run-a-stateful-acp-conversation-on-a-thread
   slug: agntcy-run-stateful-acp-thread
-- name: Validate an OASF agent record
+- name: validate-an-oasf-agent-record
   slug: agntcy-validate-oasf-record
 slug: agntcy
 tags:

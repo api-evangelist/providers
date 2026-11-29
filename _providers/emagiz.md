@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -95,6 +99,11 @@ common:
   title: ''
   type: GettingStarted
   url: https://emagiz.com/demo/
+- group: other
+  href: https://artifacts.apis.io/emagiz/privacy/emagiz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emagiz-privacy-policy.yml
 created: '2026-10-20'
 description: eMagiz provides an integration Platform as a Service (iPaaS) enabling lifecycle management, integration landscape management, messaging, API gateway, event streaming, and state generation. The Dutch‑based company offers a unified platform for connecting applications, handling asynchronous message exchange, and supporting community resources, partners, and demos. It targets enterprises seeking seamless integration and API management across cloud and on‑premise environments.
 image: https://emagiz.com/wp-content/uploads/2025/07/emagiz-ipaas-landscape-management-mob.webp
@@ -106,28 +115,39 @@ network: true
 overview: 'eMagiz is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include iPaaS, Integration, Messaging, API Gateway, and Event Streaming.
 
 
-  eMagiz''s developer surface includes documentation, pricing, support, getting-started guide, and 8 more developer resources.'
+  eMagiz''s developer surface includes documentation, pricing, support, getting-started guide, and 9 more developer resources.'
 plans:
-- name: Emagiz Plans Pricing
+- name: eMagiz Plans Pricing
   plan_count: 4
   slug: emagiz-plans-pricing
 random_paper: 13
 score:
   band: emerging
-  composite: 16.4
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 20.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.35
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 26.2
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -136,16 +156,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.4
+  previous_composite: 19.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -153,7 +174,7 @@ score:
 screenshot: https://apis.io/screenshots/emagiz/emagiz-2026-11-03T131439.png
 security:
 - kind: domain-security
-  name: Emagiz Domain Security
+  name: eMagiz Domain Security
   slug: emagiz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: emagiz

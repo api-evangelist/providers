@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -57,8 +61,8 @@ apis:
 - description: REST API for converting text to natural-sounding speech with multiple voice options and language support.
   name: Speechmatics Text-to-Speech API
   slug: text-to-speech-api
-- baseURL: https://asr.api.speechmatics.com/v2
-  baseurl_source: declared
+- baseURL: https://mp.speechmatics.com/v1
+  baseurl_source: contract
   description: The API Keys API from Speechmatics — 2 operation(s) for api keys.
   name: Speechmatics API Keys API
   slug: speechmatics-api-keys-api
@@ -67,8 +71,8 @@ apis:
   description: The Jobs API from Speechmatics — 4 operation(s) for jobs.
   name: Speechmatics Jobs API
   slug: speechmatics-jobs-api
-- baseURL: https://asr.api.speechmatics.com/v2
-  baseurl_source: declared
+- baseURL: https://mp.speechmatics.com/v1
+  baseurl_source: contract
   description: The Projects API from Speechmatics — 2 operation(s) for projects.
   name: Speechmatics Projects API
   slug: speechmatics-projects-api
@@ -172,6 +176,11 @@ common:
   title: ''
   type: FinOps
   url: finops/speechmatics-finops.yml
+- group: other
+  href: https://artifacts.apis.io/speechmatics/compliance/speechmatics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/speechmatics-compliance.yml
 created: 2026-06-12
 description: Speechmatics is an enterprise-grade speech intelligence platform headquartered in Cambridge, UK, offering highly accurate speech-to-text APIs supporting 55+ languages with batch and real-time transcription modes. The platform provides REST APIs for batch transcription job management and WebSocket APIs for low-latency real-time streaming transcription, along with speaker diarization, speaker identification, custom vocabulary, sentiment analysis, translation, and topic detection. Speechmatics also offers a Text-to-Speech API, a Voice Agent API (early access), and a Management API for programmatic account and API key management. Deployments are available as cloud SaaS, containerized on-premises, Kubernetes, and virtual appliance options.
 examples:
@@ -197,17 +206,17 @@ jsonld:
   property_count: 18
   slug: speechmatics-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Speechmatics
 nav: Providers
 network: true
-overview: 'Speechmatics publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Jobs API, Projects API, and 4 more. Tagged areas include Speech Recognition, Speech-to-Text, Transcription, Real-Time Transcription, and Batch Transcription.
+overview: 'Speechmatics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including API Keys API, Jobs API, Projects API, and 4 more. Tagged areas include Speech Recognition, Speech-to-Text, Transcription, Real-Time Transcription, and Batch Transcription.
 
 
   The Speechmatics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Speechmatics'' developer surface includes authentication, documentation, engineering blog, pricing, developer portal, and 13 more developer resources.'
+  Speechmatics'' developer surface includes authentication, documentation, engineering blog, pricing, developer portal, and 14 more developer resources.'
 plans:
 - name: Speechmatics Plans Pricing
   plan_count: 13
@@ -215,7 +224,7 @@ plans:
 - name: Speechmatics Price Estimates
   plan_count: 0
   slug: speechmatics-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 11
   name: Speechmatics Rate Limits
@@ -234,9 +243,26 @@ rules:
   slug: speechmatics-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.33
+      facet: regulatory
+      mean: 17.9
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 69.3
     catalog_earned_first_party: 12.0
     catalog_gap: 45.8
@@ -244,18 +270,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 9.8
-    contract_quality: 59.2
+    contract_quality: 64.8
     developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 26.3
+    discoverability: 73.2
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 46.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     contracts:
@@ -268,9 +300,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

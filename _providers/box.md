@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,383 +42,1400 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.4
-  scored_at: '2026-11-06'
+  score: 56.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 145
-  human_in_the_loop: 7
+- acting_count: 165
+  human_in_the_loop: 3
   name: Box Agentic Access
-  operation_count: 263
+  operation_count: 297
   slug: box-agentic-access
-  summary_line: 263 operations · 145 acting · 7 human-in-the-loop
+  summary_line: 297 operations · 165 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to manage user authorization process.
   name: Box Authorization API
+  phrasing_intents:
+  - id: get_authorize
+    intent: Start OAuth 2.0 user authorization
+    question: How do I send a user to Box to grant my app permission?
+  - id: post_oauth2_token
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an OAuth authorization code into an access token?
+  - id: post_oauth2_token#refresh
+    intent: Refresh an expired access token
+    question: How do I get a new access token once the old one expires?
+  - id: post_oauth2_revoke
+    intent: Revoke an access token
+    question: How do I log a user out by revoking their access token?
+  phrasing_ops: 4
   slug: box-authorization-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Classification labels are used for content that is sensitive or under security restrictions.
   name: Box Classifications API
+  phrasing_intents:
+  - id: get_metadata_templates_enterprise_securityClassification-6VMVochwUWo_schema
+    intent: List security classifications
+    question: What security classifications are available in my enterprise?
+  - id: put_metadata_templates_enterprise_securityClassification-6VMVochwUWo_schema#add
+    intent: Add security classifications
+    question: How do I add a new security classification label?
+  - id: put_metadata_templates_enterprise_securityClassification-6VMVochwUWo_schema#update
+    intent: Update security classification labels
+    question: Can I change the label or description of an existing security classification?
+  - id: post_metadata_templates_schema#classifications
+    intent: Initialize security classifications
+    question: How do I set up security classifications for an enterprise that has none yet?
+  phrasing_ops: 4
   slug: box-classifications-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Classification labels are used for files that are sensitive or under security restrictions.
   name: Box Classifications on Files API
+  phrasing_intents:
+  - id: get_files_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Get a file's security classification
+    question: What security classification label is applied to a file?
+  - id: post_files_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Add a security classification to a file
+    question: How do I apply a security classification label to a file?
+  - id: put_files_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Update a file's security classification
+    question: Can I change the classification label on a file that already has one?
+  - id: delete_files_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Remove a file's security classification
+    question: How do I remove the security classification from a file?
+  phrasing_ops: 4
   slug: box-classifications-on-files-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Classification labels are used for folders that are sensitive or under security restrictions.
   name: Box Classifications on Folders API
+  phrasing_intents:
+  - id: get_folders_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Get a folder's security classification
+    question: What security classification is applied to a folder?
+  - id: post_folders_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Add a security classification to a folder
+    question: How do I apply a security classification label to a folder?
+  - id: put_folders_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Update a folder's security classification
+    question: Can I change the classification label on a folder?
+  - id: delete_folders_id_metadata_enterprise_securityClassification-6VMVochwUWo
+    intent: Remove a folder's security classification
+    question: How do I remove the classification from a folder?
+  phrasing_ops: 4
   slug: box-classifications-on-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Collaborations define access permissions for users and groups to files and folders, similar to access control lists.
   name: Box Collaborations API
+  phrasing_intents:
+  - id: get_collaborations_id
+    intent: Get a collaboration
+    question: What are the details of a specific collaboration?
+  - id: put_collaborations_id
+    intent: Update or accept a collaboration
+    question: How do I accept a pending collaboration invite?
+  - id: delete_collaborations_id
+    intent: Remove a collaboration
+    question: How do I remove someone's access to a file or folder?
+  - id: post_collaborations
+    intent: Share a file or folder with a user or group
+    question: How do I share a folder with a colleague by email?
+  phrasing_ops: 4
   slug: box-collaborations-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to retrieve file, folder, pending, and group collaborations.
   name: Box Collaborations (List) API
+  phrasing_intents:
+  - id: get_files_id_collaborations
+    intent: List who has access to a file
+    question: Who has been invited to or has access to a particular file?
+  - id: get_folders_id_collaborations
+    intent: List who has access to a folder
+    question: Who has been invited to or has access to a particular folder?
+  - id: get_collaborations
+    intent: List my pending collaboration invites
+    question: Which collaboration invites are still pending for me?
+  - id: get_groups_id_collaborations
+    intent: List a group's collaborations
+    question: Which files and folders has a group been given access to?
+  phrasing_ops: 4
   slug: box-collaborations-list-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Collections are a way to group files, folders, and web links without putting them all into a folder.
   name: Box Collections API
+  phrasing_intents:
+  - id: get_collections
+    intent: List a user's collections
+    question: Which collections does a user have, like favorites?
+  - id: get_collections_id_items
+    intent: List the items in a collection
+    question: What files and folders are in a collection?
+  - id: get_collections_id
+    intent: Get a collection by ID
+    question: How do I look up a collection by its ID?
+  phrasing_ops: 3
   slug: box-collections-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Comments are messages generated users on files, allowing users to collaborate on a file, discussing any feedback they might have on the content.
   name: Box Comments API
+  phrasing_intents:
+  - id: get_files_id_comments
+    intent: List comments on a file
+    question: What comments have been left on a file?
+  - id: get_comments_id
+    intent: Get a comment
+    question: Who wrote a specific comment and when?
+  - id: put_comments_id
+    intent: Edit a comment
+    question: Can I edit the text of a comment I already posted?
+  - id: delete_comments_id
+    intent: Delete a comment
+    question: Can I delete a comment I posted by mistake?
+  - id: post_comments
+    intent: Comment on a file or reply to a comment
+    question: How do I leave a comment on a file?
+  phrasing_ops: 5
   slug: box-comments-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Device pinners allow enterprises to control what devices can use native Box applications.
   name: Box Device Pinners API
+  phrasing_intents:
+  - id: get_device_pinners_id
+    intent: Get a device pin
+    question: How do I look up one device pin by its ID?
+  - id: delete_device_pinners_id
+    intent: Remove a device pin
+    question: How do I unpin a device from the enterprise?
+  - id: get_enterprises_id_device_pinners
+    intent: List an enterprise's device pins
+    question: Which devices are pinned in my enterprise?
+  phrasing_ops: 3
   slug: box-device-pinners-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints that manage domains for which users can collaborate with files and folders in an enterprise.
   name: Box Domain Restrictions for Collaborations API
+  phrasing_intents:
+  - id: get_collaboration_whitelist_entries
+    intent: List allowed collaboration domains
+    question: Which domains are allowed to collaborate in my enterprise?
+  - id: post_collaboration_whitelist_entries
+    intent: Add a domain to the allowed collaboration list
+    question: How do I let a new domain collaborate with my enterprise?
+  - id: get_collaboration_whitelist_entries_id
+    intent: Get an allowed collaboration domain
+    question: What direction is a specific allowed collaboration domain set to?
+  - id: delete_collaboration_whitelist_entries_id
+    intent: Remove a domain from allowed collaboration list
+    question: How do I stop a domain from collaborating with my enterprise?
+  phrasing_ops: 4
   slug: box-domain-restrictions-for-collaborations-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints that allow exempting users from restrictions imposed by the list of allowed collaboration domains for a specific enterprise.
   name: Box Domain Restrictions (User Exemptions) API
+  phrasing_intents:
+  - id: get_collaboration_whitelist_exempt_targets
+    intent: List users exempt from collaboration domain restrictions
+    question: Which users are exempt from the allowed collaboration domains?
+  - id: post_collaboration_whitelist_exempt_targets
+    intent: Exempt a user from collaboration domain restrictions
+    question: How do I let a user collaborate outside the allowed domains?
+  - id: get_collaboration_whitelist_exempt_targets_id
+    intent: Get a user exempt from collaboration domain restrictions
+    question: Which user does a specific collaboration exemption apply to?
+  - id: delete_collaboration_whitelist_exempt_targets_id
+    intent: Remove a user from collaboration domain exemptions
+    question: How do I stop a user from collaborating outside the allowed domains?
+  phrasing_ops: 4
   slug: box-domain-restrictions-user-exemptions-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Downloads allow saving files to the application's server, or directly by the end user in a browser.
   name: Box Downloads API
+  phrasing_intents:
+  - id: get_files_id_content
+    intent: Download a file
+    question: How do I download the raw bytes of a file?
+  phrasing_ops: 1
   slug: box-downloads-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Email aliases provide a list of emails additional to the user's primary login email.
   name: Box Email Aliases API
+  phrasing_intents:
+  - id: get_users_id_email_aliases
+    intent: List a user's email aliases
+    question: What secondary email addresses are set up on a user's account?
+  - id: post_users_id_email_aliases
+    intent: Add an email alias to a user
+    question: How do I let a user sign in with an extra email address?
+  - id: delete_users_id_email_aliases_id
+    intent: Remove an email alias
+    question: How do I stop a user from signing in with an alias?
+  phrasing_ops: 3
   slug: box-email-aliases-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Events provide a way for an application to subscribe to any actions performed by any user, users, or service in an enterprise.
   name: Box Events API
+  phrasing_intents:
+  - id: options_events
+    intent: Get long-poll URLs for events
+    question: Which long-poll URLs can I use to get real-time user events?
+  - id: get_events
+    intent: List user or enterprise events
+    question: How do I see a year of past events for a user or the whole enterprise?
+  phrasing_ops: 2
   slug: box-events-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: File Requests provide a fast and secure way to request files and associated metadata from anyone. Users can create new file requests based on an existing file request, update file request settings, ac
   name: Box File Requests API
+  phrasing_intents:
+  - id: get_file_requests_id
+    intent: Get a file request
+    question: What are the details of a file request?
+  - id: put_file_requests_id
+    intent: Activate, deactivate or rename a file request
+    question: How do I deactivate a file request so no more files can be submitted?
+  - id: delete_file_requests_id
+    intent: Delete a file request
+    question: Can I permanently delete a file request?
+  - id: post_file_requests_id_copy
+    intent: Copy a file request to another folder
+    question: How do I reuse an existing file request on a different folder?
+  phrasing_ops: 4
   slug: box-file-requests-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A legal hold is a process that an enterprise can use to preserve all forms of potentially relevant information when litigation is pending or reasonably anticipated. A File Version Legal Hold represent
   name: Box File Version Legal Holds API
+  phrasing_intents:
+  - id: get_file_version_legal_holds_id
+    intent: Get a file version's legal hold
+    question: Which legal hold policies apply to a specific file version?
+  - id: get_file_version_legal_holds
+    intent: List file versions on a legal hold
+    question: Which file versions are currently on a legal hold?
+  phrasing_ops: 2
   slug: box-file-version-legal-holds-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A retention policy blocks permanent deletion of content for a specified amount of time. A file version retention is a record for a retained file.
   name: Box File Version Retentions API
+  phrasing_intents:
+  - id: get_file_version_retentions
+    intent: List file version retentions (deprecated)
+    question: Which file versions are under retention under a legacy policy?
+  - id: get_file_version_retentions_id
+    intent: Get a file version retention (deprecated)
+    question: What does a single file version retention record contain?
+  phrasing_ops: 2
   slug: box-file-version-retentions-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to manage specific versions of a file.
   name: Box File Versions API
+  phrasing_intents:
+  - id: get_files_id_versions
+    intent: List a file's versions
+    question: How do I see all the past versions of a file?
+  - id: get_files_id_versions_id
+    intent: Get one file version
+    question: How do I fetch a single past version of a file?
+  - id: delete_files_id_versions_id
+    intent: Move a file version to the trash
+    question: How do I trash an old version of a file?
+  - id: put_files_id_versions_id
+    intent: Restore a deleted file version
+    question: How do I restore a file version after it was deleted?
+  - id: post_files_id_versions_current
+    intent: Promote an older file version
+    question: How do I make an older version the current file?
+  phrasing_ops: 5
   slug: box-file-versions-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Files, together with Folders, are at the core of the Box API. Files can be uploaded and downloaded, as well as hold important metadata information about the content.
   name: Box Files API
+  phrasing_intents:
+  - id: get_files_id
+    intent: Get a file's details
+    question: Can I look up the details of a file by its ID?
+  - id: put_files_id
+    intent: Rename, move or lock a file
+    question: How do I rename a file or move it to another folder?
+  - id: delete_files_id
+    intent: Delete a file
+    question: How do I permanently delete a file?
+  - id: options_files_content
+    intent: Check a file upload before sending it
+    question: Will Box accept a file of this name and size before I upload it?
+  - id: post_files_id_copy
+    intent: Copy a file
+    question: How do I make a copy of a file?
+  - id: get_files_id_thumbnail_id
+    intent: Get a thumbnail of a file
+    question: Can I get a small image preview of a file?
+  phrasing_ops: 6
   slug: box-files-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Folder locks define access restrictions placed by folder owners to prevent specific folders from being moved or deleted.
   name: Box Folder Locks API
+  phrasing_intents:
+  - id: get_folder_locks
+    intent: List locks on a folder
+    question: Which operations are locked on a folder?
+  - id: post_folder_locks
+    intent: Lock a folder against move or delete
+    question: How do I prevent a folder from being moved or deleted?
+  - id: delete_folder_locks_id
+    intent: Remove a folder lock
+    question: How do I remove a lock from a folder?
+  phrasing_ops: 3
   slug: box-folder-locks-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Folders, together with Files, are at the core of the Box API. Folders can be uploaded and downloaded, as well as hold important metadata information about the content.
   name: Box Folders API
+  phrasing_intents:
+  - id: get_folders_id
+    intent: Get a folder's details
+    question: What are the details of a folder, including its first 100 items?
+  - id: put_folders_id
+    intent: Update a folder
+    question: How do I rename a folder?
+  - id: delete_folders_id
+    intent: Delete a folder
+    question: How do I permanently delete a folder?
+  - id: get_folders_id_items
+    intent: List items in a folder
+    question: What files and folders are inside a folder?
+  - id: post_folders
+    intent: Create a folder
+    question: How do I create a new folder inside a parent folder?
+  - id: post_folders_id_copy
+    intent: Copy a folder
+    question: How do I make a copy of a folder?
+  phrasing_ops: 6
   slug: box-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Group memberships signify that a user is a part of the group.
   name: Box Group Memberships API
+  phrasing_intents:
+  - id: get_users_id_memberships
+    intent: List the groups a user belongs to
+    question: Which groups is a particular user a member of?
+  - id: get_groups_id_memberships
+    intent: List the members of a group
+    question: Who are the members of a given group?
+  - id: post_group_memberships
+    intent: Add a user to a group
+    question: How do I add a user to a group?
+  - id: get_group_memberships_id
+    intent: Get a group membership
+    question: What role does a specific user hold in a group?
+  - id: put_group_memberships_id
+    intent: Change a user's role in a group
+    question: How do I change a user's role in a group?
+  - id: delete_group_memberships_id
+    intent: Remove a user from a group
+    question: How do I remove a user from a group?
+  phrasing_ops: 6
   slug: box-group-memberships-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Groups created in an enterprise.
   name: Box Groups API
+  phrasing_intents:
+  - id: get_groups
+    intent: List enterprise groups
+    question: Which groups exist in our enterprise?
+  - id: post_groups
+    intent: Create an enterprise group
+    question: How do I create a new group of users in the enterprise?
+  - id: get_groups_id
+    intent: Get an enterprise group
+    question: What are the details of a specific enterprise group?
+  - id: put_groups_id
+    intent: Update an enterprise group
+    question: How do I rename an existing enterprise group?
+  - id: delete_groups_id
+    intent: Delete an enterprise group
+    question: How do I permanently remove a group from the enterprise?
+  phrasing_ops: 5
   slug: box-groups-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Integration Mappings allow the users to manage where content from partner apps is stored in Box.
   name: Box Integration Mappings API
+  phrasing_intents:
+  - id: get_integration_mappings_slack
+    intent: List Slack integration mappings
+    question: Which Slack channels are mapped to Box items in my enterprise?
+  - id: post_integration_mappings_slack
+    intent: Map a Slack channel to a Box item
+    question: How do I sync a Slack channel to a Box folder so files are shared automatically?
+  - id: put_integration_mappings_slack_id
+    intent: Update a Slack integration mapping
+    question: Can I change the Box folder a Slack integration mapping points to?
+  - id: delete_integration_mappings_slack_id
+    intent: Delete a Slack integration mapping
+    question: How do I stop a Slack integration mapping from syncing?
+  - id: get_integration_mappings_teams
+    intent: List Teams integration mappings
+    question: Which Teams channels are mapped to Box items in my enterprise?
+  - id: post_integration_mappings_teams
+    intent: Map a Teams channel to a folder
+    question: How do I connect a Teams channel to a Box folder?
+  - id: put_integration_mappings_teams_id
+    intent: Change the folder a Teams mapping points to
+    question: Can I move an existing Teams integration to a different folder?
+  - id: delete_integration_mappings_teams_id
+    intent: Delete a Teams integration mapping
+    question: How do I stop a Teams integration mapping from syncing?
+  phrasing_ops: 8
   slug: box-integration-mappings-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Invites are used to invite the user to an enterprise.
   name: Box Invites API
+  phrasing_intents:
+  - id: post_invites
+    intent: Invite an external user to an enterprise
+    question: How do I invite an existing external user to my enterprise?
+  - id: get_invites_id
+    intent: Check an enterprise invite's status
+    question: Has the external user accepted my enterprise invite?
+  phrasing_ops: 2
   slug: box-invites-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A legal hold is a process that an enterprise can use to preserve all forms of potentially relevant information when litigation is pending or reasonably anticipated.
   name: Box Legal Hold Policies API
+  phrasing_intents:
+  - id: get_legal_hold_policies
+    intent: List legal hold policies
+    question: Which legal hold policies exist in my enterprise?
+  - id: post_legal_hold_policies
+    intent: Create a legal hold policy
+    question: How do I put a legal hold on files for a specific date range?
+  - id: get_legal_hold_policies_id
+    intent: Get a legal hold policy
+    question: What are the details of one legal hold policy?
+  - id: put_legal_hold_policies_id
+    intent: Update a legal hold policy
+    question: How do I rename an existing legal hold policy?
+  - id: delete_legal_hold_policies_id
+    intent: Remove a legal hold policy
+    question: How do I delete a legal hold policy?
+  phrasing_ops: 5
   slug: box-legal-hold-policies-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A Legal Hold Policy Assignment is a relation between a policy and custodian. In this case, as custodian can be a user, folder, file, or file version.
   name: Box Legal Hold Policy Assignments API
+  phrasing_intents:
+  - id: get_legal_hold_policy_assignments
+    intent: List items a legal hold policy is assigned to
+    question: Which files and folders have a legal hold policy applied?
+  - id: post_legal_hold_policy_assignments
+    intent: Assign a legal hold to an item
+    question: How do I put a legal hold on a folder or user?
+  - id: get_legal_hold_policy_assignments_id
+    intent: Get a legal hold assignment
+    question: What does a specific legal hold assignment cover?
+  - id: delete_legal_hold_policy_assignments_id
+    intent: Remove a legal hold from an item
+    question: How do I lift a legal hold from a folder?
+  - id: get_legal_hold_policy_assignments_id_files_on_hold
+    intent: List files currently on hold
+    question: Which files are currently under legal hold?
+  - id: get_legal_hold_policy_assignments_id_file_versions_on_hold
+    intent: List previous file versions on hold
+    question: Which earlier versions of files are still on hold?
+  phrasing_ops: 6
   slug: box-legal-hold-policy-assignments-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A metadata cascade policy describes how metadata instances applied to a folder should be applied to any item within that folder.
   name: Box Metadata Cascade Policies API
+  phrasing_intents:
+  - id: get_metadata_cascade_policies
+    intent: List metadata cascade policies on a folder
+    question: Which metadata cascade policies are applied to a folder?
+  - id: post_metadata_cascade_policies
+    intent: Cascade metadata down a folder
+    question: How do I apply a metadata template to a folder and its files?
+  - id: get_metadata_cascade_policies_id
+    intent: Get a metadata cascade policy
+    question: What template and scope does a cascade policy use?
+  - id: delete_metadata_cascade_policies_id
+    intent: Remove a metadata cascade policy
+    question: How do I stop a metadata cascade policy from applying?
+  - id: post_metadata_cascade_policies_id_apply
+    intent: Force a cascade policy onto a folder's children
+    question: How do I make a new cascade policy apply to existing files?
+  phrasing_ops: 5
   slug: box-metadata-cascade-policies-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A metadata instance describes the relation between a template and a file, including the values that are assigned for every field.
   name: Box Metadata Instances (Files) API
+  phrasing_intents:
+  - id: get_files_id_metadata
+    intent: List metadata templates on a file
+    question: Which metadata templates are applied to a file?
+  - id: get_files_id_metadata_id_id
+    intent: Get a metadata instance on a file
+    question: What values are stored in one metadata template on a file?
+  - id: post_files_id_metadata_id_id
+    intent: Apply a metadata template to a file
+    question: How do I attach a metadata template to a file?
+  - id: put_files_id_metadata_id_id
+    intent: Update a metadata instance on a file
+    question: How do I change the values in a metadata template on a file?
+  - id: delete_files_id_metadata_id_id
+    intent: Remove a metadata instance from a file
+    question: How do I remove a metadata template from a file?
+  phrasing_ops: 5
   slug: box-metadata-instances-files-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A metadata instance describes the relation between a template and a folder, including the values that are assigned for every field.
   name: Box Metadata Instances (Folders) API
+  phrasing_intents:
+  - id: get_folders_id_metadata
+    intent: List metadata on a folder
+    question: What metadata templates are applied to a folder?
+  - id: get_folders_id_metadata_id_id
+    intent: Get one metadata instance on a folder
+    question: What values does one specific metadata template hold on a folder?
+  - id: post_folders_id_metadata_id_id
+    intent: Apply a metadata template to a folder
+    question: How do I tag a folder with a metadata template?
+  - id: put_folders_id_metadata_id_id
+    intent: Update a folder's metadata instance
+    question: How do I change the values of metadata already on a folder?
+  - id: delete_folders_id_metadata_id_id
+    intent: Remove a folder's metadata instance
+    question: How do I remove metadata from a folder?
+  phrasing_ops: 5
   slug: box-metadata-instances-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A metadata template describes a reusable set of key/value pairs that can be assigned to a file.
   name: Box Metadata Templates API
+  phrasing_intents:
+  - id: get_metadata_templates
+    intent: Find a metadata template by instance ID
+    question: How do I look up a metadata template when I only have an instance ID?
+  - id: get_metadata_templates_id_id_schema
+    intent: Get a metadata template's schema
+    question: What fields does a metadata template define?
+  - id: put_metadata_templates_id_id_schema
+    intent: Update a metadata template
+    question: How do I change the fields on an existing metadata template?
+  - id: delete_metadata_templates_id_id_schema
+    intent: Delete a metadata template and its instances
+    question: Can I permanently delete a metadata template along with all its instances?
+  - id: get_metadata_templates_id
+    intent: Get a metadata template by ID
+    question: How do I retrieve a metadata template when I know its template ID?
+  - id: get_metadata_templates_global
+    intent: List global metadata templates
+    question: What generic metadata templates are available to every enterprise?
+  - id: get_metadata_templates_enterprise
+    intent: List enterprise metadata templates
+    question: Which metadata templates are created for my enterprise?
+  - id: post_metadata_templates_schema
+    intent: Create a metadata template
+    question: How do I create a metadata template for files and folders?
+  phrasing_ops: 8
   slug: box-metadata-templates-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Recent items represent items such as files or folders that the user accessed recently.
   name: Box Recent Items API
+  phrasing_intents:
+  - id: get_recent_items
+    intent: List recently accessed items
+    question: Which files and folders has my user accessed recently?
+  phrasing_ops: 1
   slug: box-recent-items-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A retention policy blocks permanent deletion of content for a specified amount of time. Admins can create retention policies and then assign them to specific folders or their entire enterprise.
   name: Box Retention Policies API
+  phrasing_intents:
+  - id: get_retention_policies
+    intent: List retention policies
+    question: Which retention policies are set up in our enterprise?
+  - id: post_retention_policies
+    intent: Create a retention policy
+    question: How do I create a retention policy that deletes content after a set number of days?
+  - id: get_retention_policies_id
+    intent: Get a retention policy
+    question: What disposition action and length does a specific retention policy use?
+  - id: put_retention_policies_id
+    intent: Update a retention policy
+    question: Can I change the disposition action of an existing retention policy?
+  - id: delete_retention_policies_id
+    intent: Delete a retention policy
+    question: How do I permanently delete a retention policy?
+  phrasing_ops: 5
   slug: box-retention-policies-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A Retention Policy Assignment is a relation between a policy and folder or enterprise. Creating an assignment puts a retention on all the file versions that belong to that folder or enterprise.
   name: Box Retention Policy Assignments API
+  phrasing_intents:
+  - id: get_retention_policies_id_assignments
+    intent: List items a retention policy is assigned to
+    question: Which items have a given retention policy applied?
+  - id: post_retention_policy_assignments
+    intent: Apply a retention policy to an item
+    question: How do I put a retention policy on a folder or file?
+  - id: get_retention_policy_assignments_id
+    intent: Get a retention policy assignment
+    question: What does one retention policy assignment look like?
+  - id: delete_retention_policy_assignments_id
+    intent: Remove a retention policy assignment
+    question: How do I take a retention policy off a folder?
+  - id: get_retention_policy_assignments_id_files_under_retention
+    intent: List files under retention
+    question: Which files are currently under retention?
+  - id: get_retention_policy_assignments_id_file_versions_under_retention
+    intent: List file versions under retention
+    question: Which file versions are under retention?
+  phrasing_ops: 6
   slug: box-retention-policy-assignments-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: The Box API provides a way to find content in Box using full-text search queries.
   name: Box Search API
+  phrasing_intents:
+  - id: post_metadata_queries_execute_read
+    intent: Query files and folders by metadata
+    question: How do I find files that match a metadata template?
+  - id: get_search
+    intent: Search files, folders and shared links
+    question: How do I search my files for a word?
+  phrasing_ops: 2
   slug: box-search-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Session termination API is used to validate the roles and permissions of the group, and creates asynchronous jobs to terminate the group's sessions.
   name: Box Session Termination API
+  phrasing_intents:
+  - id: post_users_terminate_sessions
+    intent: Terminate sessions for users
+    question: How do I force all sessions of several users to end?
+  - id: post_groups_terminate_sessions
+    intent: Terminate sessions for a group
+    question: How do I revoke all sessions for every user in a group?
+  phrasing_ops: 2
   slug: box-session-termination-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Files shared links are URLs that are generated for files stored in Box, which provide direct, read-only access to the resource.
   name: Box Shared Links (Files) API
+  phrasing_intents:
+  - id: get_shared_items
+    intent: Resolve a shared link to its file
+    question: How do I find the file behind a shared link?
+  - id: get_files_id#get_shared_link
+    intent: Get a file's shared link
+    question: What shared link has been set on a file?
+  - id: put_files_id#add_shared_link
+    intent: Add a shared link to a file
+    question: How do I share a file with a link?
+  - id: put_files_id#update_shared_link
+    intent: Update a file's shared link
+    question: Can I change the access level of an existing shared link?
+  - id: put_files_id#remove_shared_link
+    intent: Remove a shared link from a file
+    question: How do I stop sharing a file by removing its link?
+  phrasing_ops: 5
   slug: box-shared-links-files-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Folders shared links are URLs that are generated for folders stored in Box, which provide direct, read-only access to the resource.
   name: Box Shared Links (Folders) API
+  phrasing_intents:
+  - id: get_shared_items#folders
+    intent: Find the folder behind a shared link
+    question: Which folder does a shared link point to?
+  - id: get_folders_id#get_shared_link
+    intent: Get a folder's shared link
+    question: Is a folder shared, and what are the share settings?
+  - id: put_folders_id#add_shared_link
+    intent: Share a folder with a link
+    question: How do I share a folder with a link anyone can open?
+  - id: put_folders_id#update_shared_link
+    intent: Change a folder's shared link settings
+    question: Can I change who can download a folder's shared link?
+  - id: put_folders_id#remove_shared_link
+    intent: Remove a folder's shared link
+    question: How do I stop sharing a folder by removing its link?
+  phrasing_ops: 5
   slug: box-shared-links-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Web links for files are URLs that are generated for web links in Box, which provide direct, read-only access to the resource.
   name: Box Shared Links (Web Links) API
+  phrasing_intents:
+  - id: get_shared_items#web_links
+    intent: Look up a web link from its shared link
+    question: How do I get the web link behind a shared link URL?
+  - id: get_web_links_id#get_shared_link
+    intent: Get a web link's shared link
+    question: What shared link settings does a web link have?
+  - id: put_web_links_id#add_shared_link
+    intent: Add a shared link to a web link
+    question: How do I make a web link shareable with a link?
+  - id: put_web_links_id#update_shared_link
+    intent: Update a web link's shared link
+    question: Can I change the password on an existing web link shared link?
+  - id: put_web_links_id#remove_shared_link
+    intent: Remove a web link's shared link
+    question: How do I stop sharing a web link by removing its shared link?
+  phrasing_ops: 5
   slug: box-shared-links-web-links-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Shield information barrier reports contain information on what existing collaborations will be removed permanently when the information barrier is enabled.
   name: Box Shield Information Barrier Reports API
+  phrasing_intents:
+  - id: get_shield_information_barrier_reports
+    intent: List information barrier reports
+    question: Which information barrier reports exist for a given barrier?
+  - id: post_shield_information_barrier_reports
+    intent: Create an information barrier report
+    question: How do I generate a report for an information barrier?
+  - id: get_shield_information_barrier_reports_id
+    intent: Get an information barrier report
+    question: What does one information barrier report contain?
+  phrasing_ops: 3
   slug: box-shield-information-barrier-reports-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Shield information barrier segment member represents a user that is assigned to a specific segment.
   name: Box Shield Information Barrier Segment Members API
+  phrasing_intents:
+  - id: get_shield_information_barrier_segment_members_id
+    intent: Get an information barrier segment member
+    question: Which users are members of a given information barrier segment?
+  - id: delete_shield_information_barrier_segment_members_id
+    intent: Remove an information barrier segment member
+    question: How do I remove a user from an information barrier segment?
+  - id: get_shield_information_barrier_segment_members
+    intent: List users in an information barrier segment
+    question: Who is a member of a particular information barrier segment?
+  - id: post_shield_information_barrier_segment_members
+    intent: Add a user to an information barrier segment
+    question: How do I restrict a user from seeing content in a segment?
+  phrasing_ops: 4
   slug: box-shield-information-barrier-segment-members-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Shield information barrier segment restriction is an access restriction based on the content (file or folder) owner.
   name: Box Shield Information Barrier Segment Restrictions API
+  phrasing_intents:
+  - id: get_shield_information_barrier_segment_restrictions_id
+    intent: Get an information barrier restriction
+    question: What are the details of one information barrier segment restriction?
+  - id: delete_shield_information_barrier_segment_restrictions_id
+    intent: Delete an information barrier restriction
+    question: How do I remove an information barrier restriction?
+  - id: get_shield_information_barrier_segment_restrictions
+    intent: List information barrier restrictions
+    question: Which members are restricted by an information barrier segment?
+  - id: post_shield_information_barrier_segment_restrictions
+    intent: Create an information barrier restriction
+    question: How do I restrict members from sharing within an information barrier segment?
+  phrasing_ops: 4
   slug: box-shield-information-barrier-segment-restrictions-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Shield information barrier segment represents a defined group of users. A user can be a member of only one segment, which makes segments different from groups.
   name: Box Shield Information Barrier Segments API
+  phrasing_intents:
+  - id: get_shield_information_barrier_segments_id
+    intent: Get an information barrier segment
+    question: What are the details of one information barrier segment?
+  - id: delete_shield_information_barrier_segments_id
+    intent: Delete an information barrier segment
+    question: How do I remove an information barrier segment?
+  - id: put_shield_information_barrier_segments_id
+    intent: Rename or redescribe an information barrier segment
+    question: Can I rename an information barrier segment?
+  - id: get_shield_information_barrier_segments
+    intent: List segments of an information barrier
+    question: Which segments make up an information barrier?
+  - id: post_shield_information_barrier_segments
+    intent: Create an information barrier segment
+    question: How do I create a segment inside an information barrier?
+  phrasing_ops: 5
   slug: box-shield-information-barrier-segments-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Shield information barrier in Box defines an ethical wall. An ethical wall is a mechanism that prevents exchanges or communication that could lead to conflicts of interest and therefore result in busi
   name: Box Shield Information Barriers API
+  phrasing_intents:
+  - id: get_shield_information_barriers_id
+    intent: Get an information barrier
+    question: How do I look up one information barrier by its ID?
+  - id: post_shield_information_barriers_change_status
+    intent: Change an information barrier's status
+    question: Can I pause or reactivate an information barrier?
+  - id: get_shield_information_barriers
+    intent: List information barriers
+    question: Which information barriers exist in my enterprise?
+  - id: post_shield_information_barriers
+    intent: Create an information barrier
+    question: How do I create an information barrier to separate people in my firm?
+  phrasing_ops: 4
   slug: box-shield-information-barriers-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Box Skills are designed to allow custom processing of files uploaded to Box, with the intent of enhancing the underlying metadata of the file.
   name: Box Skills API
+  phrasing_intents:
+  - id: get_files_id_metadata_global_boxSkillsCards
+    intent: List a file's Box Skill cards
+    question: Which Box Skill cards are attached to a file?
+  - id: post_files_id_metadata_global_boxSkillsCards
+    intent: Add Box Skill cards to a file
+    question: How do I attach new skill cards to a file?
+  - id: put_files_id_metadata_global_boxSkillsCards
+    intent: Update skills cards on a file
+    question: How do I attach or update skills cards on a file?
+  - id: delete_files_id_metadata_global_boxSkillsCards
+    intent: Remove Box Skill cards from a file
+    question: Can I remove all skill cards from a file?
+  - id: put_skill_invocations_id
+    intent: Overwrite a file's skill cards via a skill invocation
+    question: Can I overwrite every skill card on a file through a skill invocation?
+  phrasing_ops: 5
   slug: box-skills-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Storage policy assignment represents the storage zone for items in a given enterprise.
   name: Box Standard and Zones Storage Policies API
+  phrasing_intents:
+  - id: get_storage_policies
+    intent: List storage policies
+    question: Which storage policies are configured in my enterprise?
+  - id: get_storage_policies_id
+    intent: Get a storage policy
+    question: What are the settings of one storage policy?
+  phrasing_ops: 2
   slug: box-standard-and-zones-storage-policies-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Storage policy assignment represents the relation between storage zone and the assigned item (for example a file stored in a specific zone).
   name: Box Standard and Zones Storage Policy Assignments API
+  phrasing_intents:
+  - id: get_storage_policy_assignments
+    intent: List storage policy assignments
+    question: Which storage policies are assigned to a user or the whole enterprise?
+  - id: post_storage_policy_assignments
+    intent: Assign a storage policy to a user
+    question: How do I assign a storage policy to a user?
+  - id: get_storage_policy_assignments_id
+    intent: Get a storage policy assignment
+    question: What storage policy is assigned to a particular user?
+  - id: put_storage_policy_assignments_id
+    intent: Update a storage policy assignment
+    question: Can I change the storage policy on an existing assignment?
+  - id: delete_storage_policy_assignments_id
+    intent: Unassign a storage policy
+    question: What happens to a user's files when I unassign their storage policy?
+  phrasing_ops: 5
   slug: box-standard-and-zones-storage-policy-assignments-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A task assignment defines which task is assigned to which user to complete.
   name: Box Task Assignments API
+  phrasing_intents:
+  - id: get_tasks_id_assignments
+    intent: List assignments of a task
+    question: Who has been assigned a particular task?
+  - id: post_task_assignments
+    intent: Assign a task to a user
+    question: How do I assign a task to a colleague?
+  - id: get_task_assignments_id
+    intent: Get a task assignment
+    question: What state is a specific task assignment in?
+  - id: put_task_assignments_id
+    intent: Update a task assignment
+    question: How do I mark a task assignment as completed?
+  - id: delete_task_assignments_id
+    intent: Unassign a task
+    question: How do I remove a user's assignment to a task?
+  phrasing_ops: 5
   slug: box-task-assignments-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Tasks allow users to request collaborators on a file to review a file or complete a piece of work. Tasks can be used by developers to create file-centric workflows.
   name: Box Tasks API
+  phrasing_intents:
+  - id: get_files_id_tasks
+    intent: List tasks on a file
+    question: What tasks are open on a file?
+  - id: post_tasks
+    intent: Create a task on a file
+    question: How do I ask a colleague to review a file?
+  - id: get_tasks_id
+    intent: Get a task
+    question: What is the status of a specific task?
+  - id: put_tasks_id
+    intent: Update a task
+    question: Can I change the due date of an existing task?
+  - id: delete_tasks_id
+    intent: Remove a task
+    question: How do I remove a task from a file?
+  phrasing_ops: 5
   slug: box-tasks-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to manage terms of service agreements.
   name: Box Terms of Service API
+  phrasing_intents:
+  - id: get_terms_of_services
+    intent: List the enterprise's terms of service
+    question: What terms of service does our enterprise currently have?
+  - id: post_terms_of_services
+    intent: Create terms of service for the enterprise
+    question: How do I add new terms of service for our enterprise?
+  - id: get_terms_of_services_id
+    intent: Get a terms of service document
+    question: What are the terms of service text for a version?
+  - id: put_terms_of_services_id
+    intent: Update a terms of service document
+    question: How do I make a new terms of service text live?
+  phrasing_ops: 4
   slug: box-terms-of-service-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to manage the status of terms of service for a particular user.
   name: Box Terms of Service User Statuses API
+  phrasing_intents:
+  - id: get_terms_of_service_user_statuses
+    intent: List users' terms of service status
+    question: Has each user accepted the terms of service?
+  - id: post_terms_of_service_user_statuses
+    intent: Record a user's terms of service acceptance
+    question: How do I record that a new user accepted the terms of service?
+  - id: put_terms_of_service_user_statuses_id
+    intent: Update a user's terms of service status
+    question: Can I change a user's terms of service acceptance after the fact?
+  phrasing_ops: 3
   slug: box-terms-of-service-user-statuses-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: API designed to move all of the items (files, folders and workflows) owned by a user into another user's account.
   name: Box Transfer Folders API
+  phrasing_intents:
+  - id: put_users_id_folders_0
+    intent: Move a user's owned folders to another user
+    question: How do I move all of a user's owned folders into another user's account?
+  phrasing_ops: 1
   slug: box-transfer-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Files that were deleted and are in trash.
   name: Box Trashed Files API
+  phrasing_intents:
+  - id: post_files_id
+    intent: Restore a trashed file
+    question: How do I bring a file back from the trash?
+  - id: get_files_id_trash
+    intent: Get a trashed file
+    question: Is a particular file still in the trash?
+  - id: delete_files_id_trash
+    intent: Permanently delete a trashed file
+    question: How do I permanently delete a file from the trash?
+  phrasing_ops: 3
   slug: box-trashed-files-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Folders that were deleted and are in trash.
   name: Box Trashed Folders API
+  phrasing_intents:
+  - id: post_folders_id
+    intent: Restore a folder from the trash
+    question: How do I bring a folder back from the trash?
+  - id: get_folders_id_trash
+    intent: Get a folder in the trash
+    question: What is the status of a folder that was moved to the trash?
+  - id: delete_folders_id_trash
+    intent: Permanently delete a folder from the trash
+    question: How do I permanently delete a folder from the trash?
+  phrasing_ops: 3
   slug: box-trashed-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Items that were deleted and are in trash.
   name: Box Trashed Items API
+  phrasing_intents:
+  - id: get_folders_trash_items
+    intent: List items in the trash
+    question: Which files and folders are in the trash?
+  phrasing_ops: 1
   slug: box-trashed-items-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Web links that were deleted and are in trash.
   name: Box Trashed Web Links API
+  phrasing_intents:
+  - id: post_web_links_id
+    intent: Restore a trashed web link
+    question: How do I bring a web link back from the trash?
+  - id: get_web_links_id_trash
+    intent: Get a trashed web link
+    question: What are the details of a web link that's in the trash?
+  - id: delete_web_links_id_trash
+    intent: Permanently delete a trashed web link
+    question: How do I permanently delete a web link from the trash?
+  phrasing_ops: 3
   slug: box-trashed-web-links-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: The direct file upload API supports files up to 50MB in size and sends all the binary data to the Box API in 1 API request.
   name: Box Uploads API
+  phrasing_intents:
+  - id: post_files_id_content
+    intent: Replace a file's content
+    question: How do I replace the content of a file I already have in Box?
+  - id: post_files_content
+    intent: Upload a new file
+    question: How do I upload a new file to Box?
+  phrasing_ops: 2
   slug: box-uploads-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: The chunked upload endpoints support files from 20MB in size and allow an application to upload the file in parts, allowing for more control to catch any errors and retry parts individually.
   name: Box Uploads (Chunked) API
+  phrasing_intents:
+  - id: post_files_upload_sessions
+    intent: Start a new file upload session
+    question: How do I start a new upload session for a file I'm about to upload?
+  - id: post_files_id_upload_sessions
+    intent: Create an upload session for a file
+    question: How do I resume an upload to a file that's already in Box?
+  - id: get_files_upload_sessions_id
+    intent: Get an upload session
+    question: What is the status of an upload session I started?
+  - id: put_files_upload_sessions_id
+    intent: Upload a chunk of a file
+    question: How do I upload a chunk of a file to an upload session?
+  - id: delete_files_upload_sessions_id
+    intent: Abort an upload session
+    question: Can I cancel an upload session and throw away everything I uploaded?
+  - id: get_files_upload_sessions_id_parts
+    intent: List chunks uploaded to a session
+    question: Which chunks of my file have already been uploaded to an upload session?
+  - id: post_files_upload_sessions_id_plan
+    intent: Plan an upload by checking cached parts
+    question: Can I check which parts of a file already exist on the server before uploading?
+  - id: post_files_upload_sessions_id_commit
+    intent: Commit an upload session into a file
+    question: How do I turn an upload session into a real file?
+  phrasing_ops: 8
   slug: box-uploads-chunked-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: User avatars are JPG or PNG files uploaded to Box to represent the user image. They are then displayed in the user account.
   name: Box User Avatars API
+  phrasing_intents:
+  - id: get_users_id_avatar
+    intent: Get a user's avatar image
+    question: How do I download the profile picture of a user?
+  - id: post_users_id_avatar
+    intent: Upload or replace a user's avatar
+    question: How do I set a profile picture for a user?
+  - id: delete_users_id_avatar
+    intent: Remove a user's avatar
+    question: How do I clear a user's profile picture?
+  phrasing_ops: 3
   slug: box-user-avatars-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Box API supports a variety of users, ranging from real employees logging in with their Managed User account, to applications using App Users to drive powerful automation workflows.
   name: Box Users API
+  phrasing_intents:
+  - id: get_users
+    intent: List enterprise users
+    question: Who are all the users in my enterprise?
+  - id: post_users
+    intent: Create a managed user
+    question: How do I add a new managed user to my enterprise?
+  - id: get_users_me
+    intent: Get the current user
+    question: What are my own user details?
+  - id: get_users_id
+    intent: Get an enterprise user
+    question: How do I look up one enterprise user by ID?
+  - id: put_users_id
+    intent: Update an enterprise user
+    question: How do I change a user's role or job title?
+  - id: delete_users_id
+    intent: Delete an enterprise user
+    question: How do I delete a user who still owns files?
+  phrasing_ops: 6
   slug: box-users-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A watermark is a semi-transparent overlay on an embedded file preview that displays a viewer's email address or user ID and the time of access over the file.
   name: Box Watermarks (Files) API
+  phrasing_intents:
+  - id: get_files_id_watermark
+    intent: Get the watermark on a file
+    question: What watermark is applied to a document?
+  - id: put_files_id_watermark
+    intent: Apply or update a watermark on a file
+    question: How do I add a watermark to a document?
+  - id: delete_files_id_watermark
+    intent: Remove the watermark from a file
+    question: How do I remove a watermark from a document?
+  phrasing_ops: 3
   slug: box-watermarks-files-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A watermark is a semi-transparent overlay on an embedded folder preview that displays a viewer's email address or user ID and the time of access over the folder content.
   name: Box Watermarks (Folders) API
+  phrasing_intents:
+  - id: get_folders_id_watermark
+    intent: Get a folder's watermark
+    question: What watermark is applied to a folder?
+  - id: put_folders_id_watermark
+    intent: Apply or update a folder watermark
+    question: How do I stamp a watermark on a folder?
+  - id: delete_folders_id_watermark
+    intent: Remove a folder's watermark
+    question: How do I remove a watermark from a folder?
+  phrasing_ops: 3
   slug: box-watermarks-folders-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Web links are objects that point to URLs. These objects are also known as bookmarks within the Box web application.
   name: Box Web Links API
+  phrasing_intents:
+  - id: post_web_links
+    intent: Create a web link to a URL
+    question: How do I create a web link to a website in a folder?
+  - id: get_web_links_id
+    intent: Get a web link
+    question: What URL and description does a web link have?
+  - id: put_web_links_id
+    intent: Update a web link
+    question: How do I change the URL a web link points to?
+  - id: delete_web_links_id
+    intent: Delete a web link
+    question: How do I remove a web link from a folder?
+  phrasing_ops: 4
   slug: box-web-links-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Webhooks allow you to monitor Box content for events, and receive notifications to a URL of your choice when they occur. For example, a workflow may include waiting for a file to be downloaded to dele
   name: Box Webhooks API
+  phrasing_intents:
+  - id: get_webhooks
+    intent: List my application's webhooks
+    question: Which webhooks has my app registered?
+  - id: post_webhooks
+    intent: Create a webhook
+    question: How do I get notified when a file is shared?
+  - id: get_webhooks_id
+    intent: Get a webhook
+    question: What events does a particular webhook listen for?
+  - id: put_webhooks_id
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: delete_webhooks_id
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 5
   slug: box-webhooks-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Box Relay Workflows are objects that represent a named collection of flows.
   name: Box Workflows API
+  phrasing_intents:
+  - id: get_workflows
+    intent: List workflows that start manually
+    question: Which workflows can be started manually on a folder?
+  - id: post_workflows_id_start
+    intent: Start a manual-start workflow
+    question: How do I kick off a workflow manually?
+  phrasing_ops: 2
   slug: box-workflows-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Zip downloads represent a successful request to create a ZIP archive with files and folders.
   name: Box Zip Downloads API
+  phrasing_intents:
+  - id: post_zip_downloads
+    intent: Request a zip of files and folders
+    question: How do I download a large folder and several files as one zip?
+  - id: get_zip_downloads_id_content
+    intent: Download a zip archive
+    question: How do I download the zip once it's ready?
+  - id: get_zip_downloads_id_status
+    intent: Check a zip download's progress
+    question: Has my zip download finished yet?
+  phrasing_ops: 3
   slug: box-zip-downloads-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to interact with supported LLMs.
   name: Box AI API
+  phrasing_intents:
+  - id: post_ai_ask
+    intent: Ask an AI question about files
+    question: Can I ask an AI to summarize a file or a folder?
+  - id: post_ai_text_gen
+    intent: Generate text from a prompt
+    question: Can I get an AI to write text from a prompt?
+  - id: get_ai_agent_default
+    intent: Get the default AI agent config
+    question: What default AI agent settings are available?
+  - id: post_ai_extract
+    intent: Extract freeform metadata from files
+    question: Can I extract key-value metadata from files without a template?
+  - id: post_ai_extract_structured
+    intent: Extract structured metadata from files
+    question: Can I extract metadata into a predefined structure?
+  phrasing_ops: 5
   slug: box-ai-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A set of endpoints used to interact with AI Studio.
   name: Box AI Studio API
+  phrasing_intents:
+  - id: get_ai_agents
+    intent: List AI agents
+    question: Which AI agents are available for asking questions in AI Studio?
+  - id: post_ai_agents
+    intent: Create an AI agent
+    question: How do I create an AI agent that answers questions?
+  - id: put_ai_agents_id
+    intent: Update an AI agent
+    question: Can I change the capabilities of an existing agent?
+  - id: get_ai_agents_id
+    intent: Get an AI agent
+    question: What capabilities does a specific AI agent have?
+  - id: delete_ai_agents_id
+    intent: Delete an AI agent
+    question: How do I delete an AI agent?
+  phrasing_ops: 5
   slug: box-ai-studio-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: The App item associations API from Box — 2 operation(s) for app item associations.
   name: Box App item associations API
+  phrasing_intents:
+  - id: get_files_id_app_item_associations
+    intent: List app items a file is associated with
+    question: Which app items are my file associated with?
+  - id: get_folders_id_app_item_associations
+    intent: List app items a folder is associated with
+    question: Which app items are my folder associated with?
+  phrasing_ops: 2
   slug: box-app-item-associations-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Box Sign requests are used to submit a file for signature.
   name: Box Box Sign requests API
+  phrasing_intents:
+  - id: post_sign_requests_id_cancel
+    intent: Cancel a Box Sign request
+    question: How do I cancel a Box Sign request before it's signed?
+  - id: post_sign_requests_id_resend
+    intent: Resend a Box Sign request email
+    question: How do I resend the signature request email to signers who haven't signed yet?
+  - id: get_sign_requests_id
+    intent: Get a Box Sign request
+    question: What are the details of a specific Box Sign request?
+  - id: get_sign_requests
+    intent: List Box Sign requests
+    question: Which signature requests have I created?
+  - id: post_sign_requests
+    intent: Create a Box Sign request
+    question: How do I send a document out for signature using Box Sign?
+  phrasing_ops: 5
   slug: box-box-sign-requests-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: Sign templates allow you to use a predefined Box Sign template when creating a signature request. The template includes placeholders that are automatically populated with data when creating the reques
   name: Box Box Sign templates API
+  phrasing_intents:
+  - id: get_sign_templates
+    intent: List Box Sign templates
+    question: Which Box Sign templates have I created?
+  - id: get_sign_templates_id
+    intent: Get a Box Sign template
+    question: What are the details of one Box Sign template?
+  phrasing_ops: 2
   slug: box-box-sign-templates-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: A metadata taxonomy is a hierarchical classification system that helps organize and manage metadata within an enterprise.
   name: Box Metadata taxonomies API
+  phrasing_intents:
+  - id: post_metadata_taxonomies
+    intent: Create a metadata taxonomy
+    question: How do I create a new metadata taxonomy for my enterprise?
+  - id: get_metadata_taxonomies_id
+    intent: List metadata taxonomies in a namespace
+    question: What metadata taxonomies exist in a given namespace?
+  - id: get_metadata_taxonomies_id_id
+    intent: Get one metadata taxonomy
+    question: How do I look up a single metadata taxonomy by its key?
+  - id: patch_metadata_taxonomies_id_id
+    intent: Rename a metadata taxonomy
+    question: Can I rename an existing metadata taxonomy?
+  - id: delete_metadata_taxonomies_id_id
+    intent: Delete a metadata taxonomy
+    question: How do I permanently delete a metadata taxonomy?
+  - id: post_metadata_taxonomies_id_id_levels
+    intent: Add levels to a metadata taxonomy
+    question: How do I add several new levels to an existing taxonomy?
+  - id: patch_metadata_taxonomies_id_id_levels_id
+    intent: Rename a taxonomy level
+    question: Can I rename one level of a metadata taxonomy?
+  - id: post_metadata_taxonomies_id_id_levels:append
+    intent: Add a level to the end of a taxonomy
+    question: How do I append a new level to the bottom of a metadata taxonomy?
+  phrasing_ops: 15
   slug: box-metadata-taxonomies-api
 - baseURL: https://account.box.com/api/oauth2
   baseurl_source: declared
   description: URLs generated for app items stored in Box, which provide direct, read-only access to the resource.
   name: Box Shared links (App Items) API
+  phrasing_intents:
+  - id: get_shared_items#app_items
+    intent: Resolve a shared link to its item
+    question: What file or folder does a shared link point to?
+  phrasing_ops: 1
   slug: box-shared-links-app-items-api
 artifact_total: 474
 collections:
@@ -1062,6 +2082,26 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/box/box-skills-kit-nodejs
+- group: commercial
+  href: https://artifacts.apis.io/box/terms/box-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/box-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/box/eligibility/box-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/box-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/box/ai-preferences/box-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/box-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/box/data-license/box-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/box-data-license.yml
 created: 2023/11/09
 description: Box is a cloud content management and file sharing service for businesses. Box provides a secure platform for storing, managing, and sharing files and content, with features for collaboration, workflow automation, and integration with other business applications.
 examples:
@@ -1738,13 +2778,13 @@ modified: '2026-05-19'
 name: Box
 nav: Providers
 network: true
-overview: 'Box publishes 73 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Classifications API, Classifications on Files API, and 70 more. Tagged areas include Cloud Storage, Collaboration, Content Management, Documents, and Enterprise.
+overview: 'Box publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Authorization API, Classifications API, Classifications on Files API, and 70 more. Tagged areas include Cloud Storage, Collaboration, Content Management, Documents, and Enterprise.
 
 
   The Box catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  Box''s developer surface includes authentication, engineering blog, changelog, code examples, pricing, CLI, support, and 30 more developer resources.'
+  Box''s developer surface includes authentication, engineering blog, changelog, code examples, pricing, CLI, support, and 34 more developer resources.'
 plans:
 - name: Box Plans Pricing
   plan_count: 13
@@ -1788,28 +2828,45 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.5
+  composite: 63.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.04
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 13.6
-    contract_quality: 61.1
+    contract_quality: 61.2
     developer_ergonomics: 63.6
     discoverability: 68.3
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.0
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1823,9 +2880,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

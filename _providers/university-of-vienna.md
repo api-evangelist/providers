@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 0
-  name: University Of Vienna Agentic Access
+  name: University of Vienna Agentic Access
   operation_count: 145
   slug: university-of-vienna-agentic-access
   summary_line: 145 operations · 75 acting
@@ -292,20 +296,35 @@ common:
   title: ''
   type: Conformance
   url: conformance/university-of-vienna-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-vienna/terms/university-of-vienna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-vienna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-vienna/privacy/university-of-vienna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-vienna-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-vienna/data-license/university-of-vienna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-vienna-data-license.yml
 created: '2026-06-03'
 description: 'The University of Vienna (Universitat Wien), founded 1365, is Austria''s largest university and a member of LERU. Its programmable footprint is unusual for a university in one specific way: Vienna does not merely deploy a repository platform, it AUTHORS one. PHAIDRA (Permanent Hosting, Archiving and Indexing of Digital Resources and Assets) is open-source Fedora-based software built and hosted by the university''s Zentraler Informatikdienst and University Library, published under Apache 2.0 at github.com/phaidra, and deployed by 25+ institutions across Europe including Padua, Ca'' Foscari and IUAV. The OpenAPI in this repository is therefore the institution''s own engineering output, not a vendor''s contract running under its name. Everything else is bought: u:cris (research information) is Elsevier Pure, u:search is Ex Libris Primo, and u:ai runs on the ACOmarket-operated Academic AI platform shared by 20+ Austrian universities - all recorded here as tenant relationships,
   not as Vienna''s contracts. The university also operates a Shibboleth identity provider registered in the ACOnet federation and eduGAIN, and an authenticated API gateway at api.univie.ac.at. There is no central branded developer portal, no public API documentation site, and no official GitHub organization for the institution itself (github.com/univie is an unrelated personal account).'
 examples:
 - key_count: 3
-  name: University Of Vienna Object Info Example
+  name: University of Vienna Object Info Example
   slug: university-of-vienna-object-info-example
 - key_count: 3
-  name: University Of Vienna Search Select Example
+  name: University of Vienna Search Select Example
   slug: university-of-vienna-search-select-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Vienna Finops
+  name: University of Vienna Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-vienna-finops
@@ -319,10 +338,10 @@ json_schemas:
   property_count: 30
   slug: university-of-vienna-object-info
 json_structures:
-- name: University Of Vienna Index Structure
+- name: University of Vienna Index Structure
   property_count: 29
   slug: university-of-vienna-index-structure
-- name: University Of Vienna Object Info Structure
+- name: University of Vienna Object Info Structure
   property_count: 30
   slug: university-of-vienna-object-info-structure
 jsonld:
@@ -335,21 +354,21 @@ modified: '2026-10-06'
 name: University of Vienna
 nav: Providers
 network: true
-overview: 'University of Vienna publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including PHAIDRA directory API (University of Vienna), PHAIDRA imageserver API (University of Vienna), PHAIDRA lists API (University of Vienna), and 17 more. Tagged areas include Education, Higher Education, University, Public Research University, and Austria.
+overview: 'University of Vienna publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including PHAIDRA directory API (University of Vienna), PHAIDRA imageserver API (University of Vienna), PHAIDRA lists API (University of Vienna), and 17 more. Tagged areas include Education, Higher Education, University, Public Research University, and Austria.
 
 
   The University of Vienna catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Vienna''s developer surface includes engineering blog, authentication, documentation, API reference, support, and 20 more developer resources.'
+  University of Vienna''s developer surface includes engineering blog, authentication, documentation, API reference, support, and 23 more developer resources.'
 plans:
-- name: University Of Vienna Plans Pricing
+- name: University of Vienna Plans Pricing
   plan_count: 2
   slug: university-of-vienna-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: University Of Vienna Rate Limits
+  name: University of Vienna Rate Limits
   slug: university-of-vienna-rate-limits
 rules:
 - authorship: generated
@@ -377,9 +396,26 @@ rules:
   slug: university-of-vienna-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.85
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -387,12 +423,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 51.6
+    contract_quality: 55.8
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -401,7 +437,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 33.4
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -415,9 +451,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -425,11 +461,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-vienna/university-of-vienna-2026-06-20T200302.png
 security:
 - kind: authentication
-  name: University Of Vienna Authentication
+  name: University of Vienna Authentication
   slug: university-of-vienna-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: University Of Vienna Domain Security
+  name: University of Vienna Domain Security
   slug: university-of-vienna-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-vienna

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -107,6 +111,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/neko-health-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/neko-health/privacy/neko-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neko-health-privacy-policy.yml
 created: '2026-07-17'
 description: Neko Health is a Swedish preventive-healthcare company founded in 2018 by Daniel Ek and Hjalmar Nilsonne. It designs, engineers, and assembles its own full-body scanning hardware in Stockholm and operates clinics across Sweden, the UK (London, Manchester, Birmingham) and, following a $700M Series C, the United States. The roughly 60-minute Neko Health Scan is a non-invasive, radiation-free examination that captures millions of data points across the skin, heart, blood, and circulation in a single visit, feeding a consumer patient app. Neko exposes no public third-party developer API; its only public machine surface is a Duende IdentityServer OIDC provider (account.nekohealth.com) that authenticates the patient application. This profile was surfaced as a venture-portfolio lead and enriched from Neko's public web and identity surface.
 image: https://www.nekohealth.com/favicon.ico
@@ -118,8 +127,8 @@ network: true
 overview: 'Neko Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Preventive Health, and Medical.
 
 
-  Neko Health''s developer surface includes support, signup flow, pricing, engineering blog, authentication, and 10 more developer resources.'
-random_paper: 0
+  Neko Health''s developer surface includes support, signup flow, pricing, engineering blog, authentication, and 11 more developer resources.'
+random_paper: 12
 scopes:
 - name: Neko Health Scopes
   scope_count: 4
@@ -127,9 +136,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 17.2
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 14.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.48
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -137,7 +157,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 15.5
@@ -151,7 +171,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 17.2
+  previous_composite: 16.5
   provenance:
     conformance: first-party
   regulatory:
@@ -159,9 +179,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

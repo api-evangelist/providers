@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -134,6 +138,11 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.keyfactor.com/
+- group: other
+  href: https://artifacts.apis.io/keyfactor/privacy/keyfactor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keyfactor-privacy-policy.yml
 created: '2026-07-17'
 description: Keyfactor is a machine-identity and PKI (public key infrastructure) company that provides a control plane for digital trust — helping organizations discover, issue, automate, and govern cryptographic keys and certificates across enterprise, cloud, DevOps, and IoT environments. Its core products are Keyfactor Command (certificate lifecycle automation at scale), EJBCA Enterprise (modern, quantum-ready PKI and certificate authority), SignServer / Signum (code signing and verification), Cloud PKI-as-a-Service, and cryptographic discovery and inventory. Keyfactor Command and EJBCA expose REST APIs (self-hosted or cloud, per customer) with official Go, .NET, and CLI clients, and an experimental MCP server for agentic-AI integration. Keyfactor is trusted by roughly 40% of the Fortune 500 and is backed by Insight Partners.
 image: https://www.keyfactor.com/wp-content/uploads/keyfactor-logo-dark.svg
@@ -149,13 +158,24 @@ network: true
 overview: 'Keyfactor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, PKI, Machine Identity, and Certificate Lifecycle.
 
 
-  Keyfactor''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, CLI, authentication, and 14 more developer resources.'
-random_paper: 8
+  Keyfactor''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, CLI, authentication, and 15 more developer resources.'
+random_paper: 6
 score:
   band: thin
-  composite: 32.6
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 29.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.09
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -163,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 55.0
-    operational_transparency: 13.2
-  previous_composite: 32.6
+    operational_transparency: 14.3
+  previous_composite: 32.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -179,8 +199,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

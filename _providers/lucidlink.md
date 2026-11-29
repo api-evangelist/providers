@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The self-hosted administrative REST API for the new LucidLink platform, delivered as the lucidlink/lucidlink-api Docker image and run on customer infrastructure so that LucidLink's zero-knowledge mode
@@ -231,13 +235,33 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/lucidlink-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucidlink/terms/lucidlink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucidlink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucidlink/privacy/lucidlink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucidlink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucidlink/compliance/lucidlink-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lucidlink-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lucidlink/eligibility/lucidlink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucidlink-eligibility.yml
 created: '2026-08-25'
 description: 'LucidLink Corp. is a cloud file-streaming company whose product is a "filespace" — a shared, cloud-native filesystem that mounts on macOS, Windows, Linux, iOS and Android and streams only the bytes an application actually asks for, so distributed teams can open multi-gigabyte media, design and AEC files directly from S3 object storage without syncing or downloading them first. LucidLink is built around a zero-knowledge encryption model in which the customer holds the keys, which shapes its developer surface: the LucidLink Developer Platform ships a public cloud Service API for domain, filespace and billing management (OAuth2 client-credentials, Swagger 2.0 reference published at api.lucidlink.com), a self-hosted Management API delivered as a Docker container so administrative calls never traverse LucidLink infrastructure, a beta Python SDK on PyPI, LucidLink Connect for linking external S3 objects into a filespace, and a beta MCP server that exposes filespace read, write, search,
   locking and audit operations as tools for MCP-compatible agents.'
 finops:
 - has_sources: true
   method: derived
-  name: Lucidlink Finops
+  name: LucidLink Finops
   primary_unit: member
   service_category: ''
   slug: lucidlink-finops
@@ -256,24 +280,24 @@ modified: '2026-08-25'
 name: LucidLink
 nav: Providers
 network: true
-overview: 'LucidLink publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Domain API, Filespace API, and 2 more. Tagged areas include Company, Cloud Storage, File Streaming, File Collaboration, and Media and Entertainment.
+overview: 'LucidLink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Billing API, Domain API, Filespace API, and 2 more. Tagged areas include Company, Cloud Storage, File Streaming, File Collaboration, and Media and Entertainment.
 
 
   The LucidLink catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LucidLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  LucidLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
-- name: Lucidlink Plans Pricing
+- name: LucidLink Plans Pricing
   plan_count: 3
   slug: lucidlink-plans-pricing
-- name: Lucidlink Price Estimates
+- name: LucidLink Price Estimates
   plan_count: 0
   slug: lucidlink-price-estimates
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Lucidlink Rate Limits
+  name: LucidLink Rate Limits
   slug: lucidlink-rate-limits
 rules:
 - authorship: generated
@@ -289,15 +313,32 @@ rules:
     warn: 3
   slug: lucidlink-rules
 scopes:
-- name: Lucidlink Scopes
+- name: LucidLink Scopes
   scope_count: 0
   slug: lucidlink-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.6
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.62
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -305,13 +346,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 43.3
+    contract_quality: 48.8
     developer_ergonomics: 80.4
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 61.6
+    operational_transparency: 33.3
+  previous_composite: 60.6
   provenance:
     conformance: first-party
     contracts:
@@ -326,9 +367,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -336,15 +377,15 @@ score:
 screenshot: https://apis.io/screenshots/lucidlink/lucidlink-2026-09-02T150334.png
 security:
 - kind: authentication
-  name: Lucidlink Authentication
+  name: LucidLink Authentication
   slug: lucidlink-authentication
   summary_line: oauth2/http-bearer · 3 schemes
 - kind: domain-security
-  name: Lucidlink Domain Security
+  name: LucidLink Domain Security
   slug: lucidlink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Lucidlink Trust Center
+  name: LucidLink Trust Center
   slug: lucidlink-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II, ISO 27001, TPN (Trusted Partner Network), TPN Gold Shield, GDPR, CCPA
 skill_count: 3

@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API (gated behind authentication) for Armbrain AI memory platform.
@@ -136,6 +140,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://armbrain.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/armbrain-io/terms/armbrain-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/armbrain-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/armbrain-io/eligibility/armbrain-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/armbrain-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/armbrain-io/ai-preferences/armbrain-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/armbrain-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/armbrain-io/data-license/armbrain-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/armbrain-io-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: API documentation is behind a sign‑in page at https://hq.armbrain.io, requiring authentication to access.
@@ -155,32 +179,49 @@ network: true
 overview: 'Armbrain is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Memory, Productivity, Software-as-a-Service, and Multi-Client.
 
 
-  Armbrain''s developer surface includes documentation, changelog, getting-started guide, support, engineering blog, pricing, signup flow, and 13 more developer resources.'
-random_paper: 1
+  Armbrain''s developer surface includes documentation, changelog, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
+random_paper: 13
 scopes:
-- name: Armbrain Io Scopes
+- name: Armbrain Scopes
   scope_count: 0
   slug: armbrain-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 17.9
+  band: thin
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 27.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 28.5
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.2
   provenance:
     conformance: unknown
     mcp: derived
@@ -189,25 +230,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Armbrain Io Authentication
+  name: Armbrain Authentication
   slug: armbrain-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Armbrain Io Domain Security
+  name: Armbrain Domain Security
   slug: armbrain-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Armbrain Io Vulnerability Disclosure
+  name: Armbrain Vulnerability Disclosure
   slug: armbrain-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: armbrain-io

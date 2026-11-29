@@ -16,72 +16,163 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
+    pagination_ratio: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 59.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 11
   human_in_the_loop: 0
-  name: Listennotes Agentic Access
-  operation_count: 26
+  name: Listen Notes Agentic Access
+  operation_count: 32
   slug: listennotes-agentic-access
-  summary_line: 26 operations · 5 acting
-api_count: 3
+  summary_line: 32 operations · 11 acting
+api_count: 2
 apis:
 - baseURL: https://listen-api.listennotes.com/api/v2
   baseurl_source: declared
   description: Endpoints to get insights of podcasts, e.g., audience demographics.
   name: Listen Notes Insights API
+  phrasing_intents:
+  - id: getPodcastAudience
+    intent: Get a podcast's audience demographics
+    question: What regions does a podcast's audience come from?
+  - id: getPodcastsByDomainName
+    intent: Find podcasts by publisher domain
+    question: Which podcasts are published by a given website domain?
+  phrasing_ops: 2
   slug: insights-api
 - baseURL: https://listen-api.listennotes.com/api/v2
   baseurl_source: declared
   description: Endpoints to fetch Listen Later playlists data.
   name: Listen Notes Playlist API
+  phrasing_intents:
+  - id: deletePlaylist
+    intent: Delete a playlist
+    question: How do I permanently delete a playlist?
+  - id: updatePlaylist
+    intent: Rename or change a playlist's visibility
+    question: How do I make my playlist private?
+  - id: getPlaylistById
+    intent: Get a playlist's episodes or podcasts
+    question: How do I see the episodes in a playlist?
+  - id: createPlaylist
+    intent: Create an empty playlist
+    question: How do I create a new playlist to save episodes?
+  - id: getPlaylists
+    intent: List my playlists
+    question: Which playlists do I have access to?
+  - id: addPlaylistItem
+    intent: Add an episode or podcast to a playlist
+    question: How do I save an episode to a playlist?
+  - id: updatePlaylistItemNotes
+    intent: Edit notes on a playlist item
+    question: How do I add notes to an episode saved in a playlist?
+  - id: deletePlaylistItem
+    intent: Remove an item from a playlist
+    question: How do I take an episode out of a playlist?
+  phrasing_ops: 8
   slug: playlist-api
 - baseURL: https://listen-api.listennotes.com/api/v2
   baseurl_source: declared
   description: Endpoints to improve the podcast database.
   name: Listen Notes Podcaster API
+  phrasing_intents:
+  - id: deletePodcastById
+    intent: Request deletion of a podcast
+    question: How do I get a podcast removed from Listen Notes?
+  - id: submitPodcast
+    intent: Submit a podcast to Listen Notes
+    question: How do I add a new podcast to Listen Notes?
+  - id: refreshRss
+    intent: Refresh a podcast's RSS feed
+    question: How do I force Listen Notes to re-read a podcast's RSS feed?
+  phrasing_ops: 3
   slug: listennotes-podcaster-api-api
 - baseURL: https://listen-api.listennotes.com/api/v2
   baseurl_source: declared
   description: Endpoints to search podcasts and episodes.
   name: Listen Notes Search API
+  phrasing_intents:
+  - id: search
+    intent: Search podcasts, episodes and lists
+    question: How do I find podcasts about a given topic?
+  - id: typeahead
+    intent: Autocomplete search terms and genres
+    question: What podcasts or genres start with a given word?
+  - id: searchEpisodeTitles
+    intent: Find episodes by title
+    question: How do I find a specific episode by its title?
+  - id: getTrendingSearches
+    intent: Get trending search terms
+    question: What are the most popular searches on Listen Notes right now?
+  - id: getRelatedSearches
+    intent: Suggest related search terms
+    question: What else could I search for after typing a topic?
+  - id: spellcheck
+    intent: Correct a misspelled search term
+    question: How do I fix a typo in a search term?
+  phrasing_ops: 6
   slug: listennotes-search-api-api
 - baseURL: https://listen-api.listennotes.com/api/v2
   baseurl_source: declared
   description: Endpoints to fetch podcasts, episodes, charts, and reference data.
   name: Listen Notes Directory API
+  phrasing_intents:
+  - id: getBestPodcasts
+    intent: List the best podcasts by genre
+    question: Which podcasts are the best in a given genre?
+  - id: getPodcastById
+    intent: Get a podcast's metadata and episodes
+    question: How do I get the episodes of one podcast?
+  - id: getEpisodeById
+    intent: Get an episode's metadata
+    question: How do I get the details of a single episode?
+  - id: getEpisodesInBatch
+    intent: Batch fetch basic metadata for episodes
+    question: Can I fetch several episodes' basic metadata in one request?
+  - id: getPodcastsInBatch
+    intent: Batch fetch basic metadata for podcasts
+    question: Can I import a list of podcasts by RSS URL in one request?
+  - id: getCuratedPodcastById
+    intent: Get a curated podcast list
+    question: How do I get the podcasts in a curated list?
+  - id: getGenres
+    intent: List podcast genres
+    question: What podcast genres are supported?
+  - id: getRegions
+    intent: List countries for best podcasts
+    question: Which countries can I filter best podcasts by?
+  phrasing_ops: 13
   slug: listennotes-directory-api-api
-- baseURL: https://listen-api.listennotes.com/api/v2
-  baseurl_source: declared
-  description: 'The Listen API: Podcast Search, Directory, And Insights API API from Listen Notes — 0 operation(s) for listen api: podcast search, directory, and insights api.'
-  name: 'Listen Notes Listen API: Podcast Search, Directory, And Insights API'
-  slug: listennotes-listen-api-podcast-search-directory-and-insights-api-api
-artifact_total: 25
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Listennotes Webhooks
@@ -106,6 +197,11 @@ collections:
   name: Listen API (Listen Notes)
   slug: open-listennotes
 common:
+- group: agent
+  href: https://artifacts.apis.io/listennotes/mcp/listennotes-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/listennotes-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/listennotes/json-ld/listennotes-context.jsonld
   title: ''
@@ -285,12 +381,32 @@ common:
   title: ''
   type: SkillsRepo
   url: https://github.com/PodcastAPI/skills
+- group: commercial
+  href: https://artifacts.apis.io/listennotes/terms/listennotes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/listennotes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/listennotes/privacy/listennotes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/listennotes-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/listennotes/eligibility/listennotes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/listennotes-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/listennotes/ai-preferences/listennotes-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/listennotes-ai-preferences.yml
 created: '2026-07-03'
 description: Listen Notes runs the largest podcast search engine and database, and exposes it as the Listen API - a simple, no-nonsense podcast search, directory, and insights REST API. It lets developers full-text search millions of podcasts and episodes by people, places, and topics; fetch podcast and episode metadata; browse best-podcasts charts, curated lists, and genres; retrieve podcast/episode recommendations; power typeahead autocomplete; and pull audience demographics and publisher-domain insights. The API is served at https://listen-api.listennotes.com/api/v2 and authenticated with an X-ListenAPI-Key header, with FREE, PRO, and ENTERPRISE plans billed on a request basis.
 finops:
 - has_sources: true
   method: derived
-  name: Listennotes Finops
+  name: Listen Notes Finops
   primary_unit: requests/month
   service_category: ''
   slug: listennotes-finops
@@ -306,24 +422,24 @@ modified: '2026-09-16'
 name: Listen Notes
 nav: Providers
 network: true
-overview: 'Listen Notes publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Insights API, Playlist API, Podcaster API, and 3 more. Tagged areas include Podcasts, Podcast Search, Podcast Directory, Search, and Audio.
+overview: 'Listen Notes publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Insights API, Playlist API, Podcaster API, and 2 more. Tagged areas include Podcasts, Podcast Search, Podcast Directory, Search, and Audio.
 
 
   The Listen Notes catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Listen Notes'' developer surface includes support, pricing, engineering blog, authentication, documentation, and 34 more developer resources.'
+  Listen Notes'' developer surface includes support, pricing, engineering blog, authentication, documentation, and 39 more developer resources.'
 plans:
-- name: Listennotes Plans Pricing
+- name: Listen Notes Plans Pricing
   plan_count: 3
   slug: listennotes-plans-pricing
-- name: Listennotes Price Estimates
+- name: Listen Notes Price Estimates
   plan_count: 0
   slug: listennotes-price-estimates
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 8
-  name: Listennotes Rate Limits
+  name: Listen Notes Rate Limits
   slug: listennotes-rate-limits
 rules:
 - authorship: generated
@@ -339,31 +455,54 @@ rules:
     warn: 1
   slug: listennotes-rules
 score:
-  band: developing
-  composite: 50.4
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.05
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.8
+    artifact_dirs: 39
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 71.5
-    developer_ergonomics: 42.3
-    discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 54.3
+    contract_quality: 75.0
+    developer_ergonomics: 45.8
+    discoverability: 91.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 41.7
+      marker_coverage: 0.0
       total: 12
     mcp: first-party
     skills: derived
@@ -372,9 +511,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +521,11 @@ score:
 screenshot: https://apis.io/screenshots/listennotes/listennotes-2026-07-25T225323.png
 security:
 - kind: authentication
-  name: Listennotes Authentication
+  name: Listen Notes Authentication
   slug: listennotes-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Listennotes Domain Security
+  name: Listen Notes Domain Security
   slug: listennotes-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 43.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 506
+- acting_count: 498
   human_in_the_loop: 0
-  name: Apyhub Agentic Access
-  operation_count: 552
+  name: ApyHub Agentic Access
+  operation_count: 557
   slug: apyhub-agentic-access
-  summary_line: 552 operations · 506 acting
+  summary_line: 557 operations · 498 acting
 api_count: 215
 apis:
 - description: Classify a public JPG, PNG, or WebP URL as likely AI-generated, human, or uncertain. Returns ai_score, confidence, and source_breakdown.
@@ -942,7 +946,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Apyhub Finops
+  name: ApyHub Finops
   primary_unit: request
   service_category: API
   slug: apyhub-finops
@@ -970,7 +974,7 @@ modified: '2026-09-16'
 name: ApyHub
 nav: Providers
 network: true
-overview: 'ApyHub publishes 264 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artificial Intelligence API, Audio Processing API, Communications API, and 261 more. Tagged areas include API Marketplace, API Platform, Utility APIs, Document Conversion, and Data Processing.
+overview: 'ApyHub publishes 215 API contracts, indexed on the [APIs.io](https://apis.io/) network as 264 APIs, including Artificial Intelligence API, Audio Processing API, Communications API, and 261 more. Tagged areas include API Marketplace, API Platform, Utility APIs, Document Conversion, and Data Processing.
 
 
   The ApyHub catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -978,13 +982,13 @@ overview: 'ApyHub publishes 264 API contracts indexed on the [APIs.io](https://a
 
   ApyHub''s developer surface includes pricing and 5 more developer resources.'
 plans:
-- name: Apyhub Plans Pricing
+- name: ApyHub Plans Pricing
   plan_count: 3
   slug: apyhub-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Apyhub Rate Limits
+  name: ApyHub Rate Limits
   slug: apyhub-rate-limits
 rules:
 - authorship: generated
@@ -1012,7 +1016,24 @@ rules:
   slug: apyhub-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 13.2
+      score: 8.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.96
   coverage:
     artifact_dirs: 25
     catalog_earned: 59.5
@@ -1022,13 +1043,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 56.8
+    contract_quality: 61.8
     developer_ergonomics: 9.5
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 32.4
+    operational_transparency: 7.1
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1043,8 +1064,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 8.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1052,11 +1073,11 @@ score:
 screenshot: https://apis.io/screenshots/apyhub/apyhub-2026-06-20T172345.png
 security:
 - kind: authentication
-  name: Apyhub Authentication
+  name: ApyHub Authentication
   slug: apyhub-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apyhub Domain Security
+  name: ApyHub Domain Security
   slug: apyhub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: apyhub
@@ -1068,6 +1089,5 @@ tags:
 - Data Processing
 - Artificial Intelligence
 - MCP
-- Agent Ready
 website: https://apyhub.com
 ---

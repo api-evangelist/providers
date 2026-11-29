@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -58,41 +62,150 @@ apis:
   baseurl_source: declared
   description: Checkout Session management
   name: Super Payments Checkout Sessions API
+  phrasing_intents:
+  - id: create-checkout-session
+    intent: Start a checkout session
+    question: How do I open a new checkout session for a payment initiator?
+  - id: get-checkout-session
+    intent: Retrieve a checkout session
+    question: What's the current state of an existing checkout session?
+  - id: proceed-payment-via-checkout-session
+    intent: Take payment through a checkout session
+    question: How do I actually charge the customer once a checkout session exists?
+  - id: upsert-order-details
+    intent: Set order details on a checkout session
+    question: How do I add a shipping address to a checkout session before payment?
+  phrasing_ops: 4
   slug: super-payments-checkout-sessions-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: The Customer API from Super Payments — 2 operation(s) for customer.
   name: Super Payments Customer API
+  phrasing_intents:
+  - id: create-customer
+    intent: Create a customer
+    question: How do I create a customer record with my own identifier?
+  - id: list-customers
+    intent: List customers
+    question: How do I page through all the customers I've created?
+  - id: get-customer
+    intent: Retrieve a customer
+    question: Can I look up one customer using the Super customer ID?
+  - id: patch-customer
+    intent: Update a customer's details
+    question: How do I change a customer's email or phone number after creation?
+  phrasing_ops: 4
   slug: super-payments-customer-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: Manage payment links for one-time payments
   name: Super Payments Payment Links API
+  phrasing_intents:
+  - id: create-link
+    intent: Create a payment link
+    question: How do I make a shareable link to collect a payment?
+  - id: list-links
+    intent: List payment links
+    question: How do I see all the payment links I've created?
+  - id: delete-link
+    intent: Delete a payment link
+    question: How do I remove a payment link so it can't be used?
+  - id: get-link
+    intent: Retrieve a payment link
+    question: Can I look up a single payment link by its id?
+  - id: update-link
+    intent: Update an existing payment link
+    question: How do I change the amount on a payment link I already sent?
+  phrasing_ops: 5
   slug: super-payments-payment-links-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: The Payment Methods API from Super Payments — 4 operation(s) for payment methods.
   name: Super Payments Payment Methods API
+  phrasing_intents:
+  - id: create-payment-method
+    intent: Create a payment method for a customer
+    question: How do I save a payment method so I can charge a customer off-session later?
+  - id: list-payment-methods
+    intent: List saved payment methods
+    question: Which payment methods does a given customer have on file?
+  - id: create-setup-intent
+    intent: Start setup for a payment method
+    question: How does a customer finish setting up a debit payment method?
+  - id: get-payment-method
+    intent: Retrieve a payment method and its status
+    question: Is a customer's payment method fully set up and active yet?
+  - id: list-setup-intents
+    intent: List setup intents
+    question: What setup intents exist across my payment methods?
+  phrasing_ops: 5
   slug: super-payments-payment-methods-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: Payment processing and management
   name: Super Payments API
+  phrasing_intents:
+  - id: create-payment-intent
+    intent: Create an e-commerce payment intent
+    question: How do I create a payment intent for an online order?
+  - id: get-payment-transaction-2025-11-01
+    intent: Check a payment transaction's status
+    question: Has a specific payment gone through yet?
+  - id: search-payment-transactions-2025-11-01
+    intent: Search payment transactions
+    question: Which payments failed between two dates?
+  phrasing_ops: 3
   slug: super-payments-payments-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: Refund management
   name: Super Payments Refunds API
+  phrasing_intents:
+  - id: create-payout-refund
+    intent: Send a payout refund to a payment method
+    question: Can I refund money straight to a saved payment method without a transaction?
+  - id: create-refund
+    intent: Refund a payment transaction
+    question: How do I refund a customer for a payment they made?
+  - id: get-refund-transaction-2025-11-01
+    intent: Check a refund's status
+    question: Has my refund been processed yet?
+  - id: search-refund-transactions-2025-11-01
+    intent: Search refund transactions
+    question: Which refunds were issued against a particular payment?
+  phrasing_ops: 4
   slug: super-payments-refunds-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: Rewards configuration and calculation and management
   name: Super Payments Rewards API
+  phrasing_intents:
+  - id: generate-reward-calculation
+    intent: Calculate rewards for a purchase amount
+    question: How much reward would a customer earn on a given basket?
+  - id: get-reward-configuration
+    intent: View a brand's reward configuration
+    question: What reward percentage and minimum spend is my brand set to?
+  - id: upsert-brand-reward-configuration
+    intent: Set a brand's reward configuration
+    question: How do I change the reward percentage my brand offers?
+  phrasing_ops: 3
   slug: super-payments-rewards-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
   description: Settlement batches, details, and reconciliation
   name: Super Payments Settlements API
+  phrasing_intents:
+  - id: get-settlement-detail-2025-11-01
+    intent: Retrieve a settlement and its payments
+    question: Which payments were included in a particular settlement?
+  - id: get-settlement-reconciliation-2025-11-01
+    intent: Get reconciliation rows for a settlement
+    question: How do I reconcile a settlement against my ledger?
+  - id: list-settlements-2025-11-01
+    intent: List settlement batches
+    question: What settlements have been paid out to my merchant account?
+  phrasing_ops: 3
   slug: super-payments-settlements-api
 - baseURL: https://api.superpayments.com/2026-04-01
   baseurl_source: declared
@@ -367,6 +480,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/super-payments/deprecation/super-payments-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/super-payments-deprecation-policy.yml
 created: '2026-07-17'
 description: Super Payments is a UK payments provider offering free card and open-banking (pay-by-bank) payment processing for businesses, funded by a customer-acquisition and cash-rewards model rather than per-transaction fees. Its REST API lets merchants create payments and checkout sessions, issue refunds, manage customers and reusable payment methods, run settlements and reconciliation, create no-code payment links, and configure cash rewards. The API uses date-based URL versioning, static API-key authentication, RFC 9457 problem+json errors, cursor pagination, HMAC-signed webhooks, an embedded super-card web component and hosted payment page, and a React Native SDK. Backed by Accel and Union Square Ventures.
 finops:
@@ -504,13 +622,13 @@ modified: '2026-09-16'
 name: Super Payments
 nav: Providers
 network: true
-overview: 'Super Payments publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout Sessions API, Customer API, Payment Links API, and 6 more. Tagged areas include Company, Payments, Open Banking, Cash Rewards, and Checkout.
+overview: 'Super Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Checkout Sessions API, Customer API, Payment Links API, and 6 more. Tagged areas include Company, Payments, Open Banking, Cash Rewards, and Checkout.
 
 
   The Super Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Super Payments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  Super Payments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: Super Payments Plans Pricing
   plan_count: 11
@@ -518,7 +636,7 @@ plans:
 - name: Super Payments Price Estimates
   plan_count: 0
   slug: super-payments-price-estimates
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Super Payments Rate Limits
@@ -538,22 +656,39 @@ rules:
   slug: super-payments-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.81
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 42
     catalog_earned: 85.0
     catalog_earned_first_party: 20.0
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 33.3
-    contract_quality: 76.0
+    contract_quality: 78.0
     developer_ergonomics: 55.4
     discoverability: 75.0
-    operational_transparency: 71.1
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -562,7 +697,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 69.1
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -578,9 +713,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

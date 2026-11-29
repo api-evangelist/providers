@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/ukrdigital-org/mcp/ukrdigital-org-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ukrdigital-org-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/ukrdigital-org/hosts/ukrdigital-org-hosts.yml
   title: ''
@@ -70,11 +79,22 @@ modified: '2026-10-29'
 name: ukrdigital-org
 nav: Providers
 network: true
-overview: ukrdigital-org is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Charity, Blockchain, HumanitarianAid, Ukraine, and Web3.
-random_paper: 5
+overview: ukrdigital-org is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Charity, Blockchain, Humanitarian Aid, Ukraine, and Web3.
+random_paper: 15
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.91
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -88,7 +108,7 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
+    discoverability: 51.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -104,17 +124,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 3.4
+  previous_composite: 2.9
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -123,14 +143,14 @@ score:
 screenshot: https://apis.io/screenshots/ukrdigital-org/ukrdigital-org-2026-11-03T145355.png
 security:
 - kind: domain-security
-  name: Ukrdigital Org Domain Security
+  name: ukrdigital-org Domain Security
   slug: ukrdigital-org-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ukrdigital-org
 tags:
 - Charity
 - Blockchain
-- HumanitarianAid
+- Humanitarian Aid
 - Ukraine
 - Web3
 - Non-Profit

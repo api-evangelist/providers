@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: false
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 705
-  human_in_the_loop: 17
+- acting_count: 717
+  human_in_the_loop: 12
   name: Galileo Technologies Agentic Access
-  operation_count: 1161
+  operation_count: 1325
   slug: galileo-technologies-agentic-access
-  summary_line: 1161 operations · 705 acting · 17 human-in-the-loop
+  summary_line: 1325 operations · 717 acting · 12 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.galileo.ai
@@ -697,6 +701,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/galileo-technologies-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/galileo-technologies/terms/galileo-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/galileo-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/galileo-technologies/privacy/galileo-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/galileo-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/galileo-technologies/eligibility/galileo-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/galileo-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/galileo-technologies/ai-preferences/galileo-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/galileo-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/galileo-technologies/data-license/galileo-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/galileo-technologies-data-license.yml
 created: '2026-07-17'
 description: Galileo (Galileo Technologies Inc., formerly Rungalileo) is an AI observability and evaluation platform for teams building generative-AI applications and agents. Its REST API and Python/TypeScript SDKs let developers log traces and spans, run offline experiments and evaluations, create datasets and prompt templates, define LLM/code/preset scorers and metrics, monitor production log streams, configure alerts and generic webhooks, and apply runtime guardrails (Protect). The platform centralizes evaluation metrics, real-time observability, and runtime protection so offline evals can become production guardrails. Galileo Technologies is backed by Battery Ventures and Scale Venture Partners.
 finops:
@@ -722,13 +751,13 @@ modified: '2026-07-19'
 name: Galileo Technologies
 nav: Providers
 network: true
-overview: 'Galileo Technologies publishes 64 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotation API, Annotation Queue API, Annotation Queue Records API, and 61 more. Tagged areas include Company, AI Observability, LLM Evaluation, Generative AI, and Agents.
+overview: 'Galileo Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Annotation API, Annotation Queue API, Annotation Queue Records API, and 61 more. Tagged areas include Company, AI Observability, LLM Evaluation, Generative AI, and Agents.
 
 
   The Galileo Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Galileo Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 23 more developer resources.'
+  Galileo Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 28 more developer resources.'
 plans:
 - name: Galileo Technologies Plans Pricing
   plan_count: 3
@@ -736,7 +765,7 @@ plans:
 - name: Galileo Technologies Price Estimates
   plan_count: 0
   slug: galileo-technologies-price-estimates
-random_paper: 22
+random_paper: 8
 rules:
 - authorship: unmarked
   effective_rule_count: 47
@@ -757,23 +786,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.7
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 55.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.1
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 15.9
-    contract_quality: 60.8
+    contract_quality: 62.6
     developer_ergonomics: 51.8
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 59.5
+    operational_transparency: 26.2
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -789,9 +835,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

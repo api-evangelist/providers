@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 50.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Snoopscan Com Agentic Access
+  name: snoopscan-com Agentic Access
   operation_count: 46
   slug: snoopscan-com-agentic-access
   summary_line: 46 operations · 28 acting
@@ -122,6 +126,7 @@ apis:
   slug: snoopscan-com-social-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The source API from snoopscan-com — 1 operation(s) for source.
   name: snoopscan-com Source API
   slug: snoopscan-com-source-api
@@ -130,7 +135,7 @@ apis:
   description: The templates API from snoopscan-com — 1 operation(s) for templates.
   name: snoopscan-com Templates API
   slug: snoopscan-com-templates-api
-artifact_total: 31
+artifact_total: 41
 common:
 - group: agent
   href: https://artifacts.apis.io/snoopscan-com/agentic-access/snoopscan-com-agentic-access.yml
@@ -262,19 +267,69 @@ common:
   title: ''
   type: Login
   url: https://snoopscan.com/login
+- group: commercial
+  href: https://artifacts.apis.io/snoopscan-com/terms/snoopscan-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snoopscan-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snoopscan-com/privacy/snoopscan-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snoopscan-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snoopscan-com/eligibility/snoopscan-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snoopscan-com-eligibility.yml
 created: '2026-10-31'
 description: SnoopScan is a web scraping API for AI agents that turns any website into clean markdown, HTML, links or JSON. It offers endpoints to scrape, crawl, map, search, extract, batch, and retrieve products, posts, monitor changes, and domain reports. The service is metered in credits with free and paid plans, supports MCP, and provides a REST JSON interface for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: snoopscan-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: snoopscan-com-finops
+  template: true
 image: https://snoopscan.com/brand/snoopscan-card-v3.webp
 json_schemas:
+- name: Body_parse_document_v1_parse_post
+  property_count: 1
+  slug: snoopscan-com-body-parse-document-v1-parse-post
+- name: CompanyRequest
+  property_count: 2
+  slug: snoopscan-com-company-request
 - name: CrawlRequest
   property_count: 15
   slug: snoopscan-com-crawl-request
+- name: DomainReportRequest
+  property_count: 4
+  slug: snoopscan-com-domain-report-request
+- name: DomainRequest
+  property_count: 5
+  slug: snoopscan-com-domain-request
+- name: DomainScreenRequest
+  property_count: 2
+  slug: snoopscan-com-domain-screen-request
+- name: DomainSnapshotsRequest
+  property_count: 3
+  slug: snoopscan-com-domain-snapshots-request
+- name: ListingRequest
+  property_count: 2
+  slug: snoopscan-com-listing-request
+- name: MonitorRequest
+  property_count: 6
+  slug: snoopscan-com-monitor-request
 - name: ScrapeRequest
   property_count: 19
   slug: snoopscan-com-scrape-request
 - name: SearchRequest
   property_count: 12
   slug: snoopscan-com-search-request
+- name: SerpRequest
+  property_count: 8
+  slug: snoopscan-com-serp-request
 - name: WatchFields
   property_count: 8
   slug: snoopscan-com-watch-fields
@@ -298,21 +353,21 @@ modified: '2026-10-31'
 name: snoopscan-com
 nav: Providers
 network: true
-overview: 'snoopscan-com publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Crawl API, Domain API, and 13 more. Tagged areas include Web Scraping, AI Agents, MCP, and Data Extraction.
+overview: 'snoopscan-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Company API, Crawl API, Domain API, and 13 more. Tagged areas include Web Scraping, AI Agents, MCP, and Data Extraction.
 
 
   The snoopscan-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  snoopscan-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 22 more developer resources.'
+  snoopscan-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
 plans:
-- name: Snoopscan Com Plans Pricing
+- name: snoopscan-com Plans Pricing
   plan_count: 5
   slug: snoopscan-com-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Snoopscan Com Rate Limits
+  name: snoopscan-com Rate Limits
   slug: snoopscan-com-rate-limits
 rules:
 - authorship: generated
@@ -329,23 +384,46 @@ rules:
   slug: snoopscan-com-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.84
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 56.2
-    developer_ergonomics: 48.1
-    discoverability: 56.7
+    contract_quality: 63.8
+    developer_ergonomics: 70.7
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 54.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,22 +439,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/snoopscan-com/snoopscan-com-2026-11-03T143414.png
 security:
 - kind: authentication
-  name: Snoopscan Com Authentication
+  name: snoopscan-com Authentication
   slug: snoopscan-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Snoopscan Com Domain Security
+  name: snoopscan-com Domain Security
   slug: snoopscan-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

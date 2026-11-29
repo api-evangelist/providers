@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Onlinecompiler Io Agentic Access
+  name: onlinecompiler-io Agentic Access
   operation_count: 8
   slug: onlinecompiler-io-agentic-access
   summary_line: 8 operations · 3 acting
@@ -60,23 +64,56 @@ apis:
   baseurl_source: declared
   description: Usage and stored files of the calling key's account.
   name: onlinecompiler-io Account API
+  phrasing_intents:
+  - id: getUsage
+    intent: See my account's runs and limits
+    question: How many runs has my API key used this month?
+  - id: downloadFile
+    intent: Download a stored output file
+    question: How do I download the output file a run stored?
+  phrasing_ops: 2
   slug: onlinecompiler-io-account-api
 - baseURL: https://api.onlinecompiler.io
   baseurl_source: declared
   description: Run one program against many tests and score it.
   name: onlinecompiler-io Judge API
+  phrasing_intents:
+  - id: runTests
+    intent: Run a program against test cases and score it
+    question: How do I run a student's program against a list of test cases and get a score?
+  phrasing_ops: 1
   slug: onlinecompiler-io-judge-api
 - baseURL: https://api.onlinecompiler.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Compilers, limits and health. No API key needed.
   name: onlinecompiler-io Reference API
+  phrasing_intents:
+  - id: listCompilers
+    intent: List the compilers available for code runs
+    question: Which compiler ids can I pass to the run endpoint?
+  - id: getLimits
+    intent: Get the execution limits for code runs
+    question: What is the maximum file size I can submit for a run?
+  - id: getHealth
+    intent: Check whether code runs are currently working
+    question: Is the sandbox currently accepting runs right now?
+  phrasing_ops: 3
   slug: onlinecompiler-io-reference-api
 - baseURL: https://api.onlinecompiler.io
   baseurl_source: declared
   description: Run one program.
   name: onlinecompiler-io Run API
+  phrasing_intents:
+  - id: runCodeSync
+    intent: Run code and wait for the result
+    question: How do I run a program and wait for its output in a sandbox?
+  - id: runCodeAsync
+    intent: Queue a run and get the result by callback
+    question: Can I queue a run and get the result sent to a callback URL later?
+  phrasing_ops: 2
   slug: onlinecompiler-io-run-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Onlinecompiler Io Webhooks
@@ -187,6 +224,21 @@ common:
   title: ''
   type: Website
   url: https://onlinecompiler.io/
+- group: commercial
+  href: https://artifacts.apis.io/onlinecompiler-io/terms/onlinecompiler-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onlinecompiler-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onlinecompiler-io/privacy/onlinecompiler-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onlinecompiler-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onlinecompiler-io/eligibility/onlinecompiler-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onlinecompiler-io-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -202,6 +254,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: OnlineCompiler.io provides a Code Execution API that allows developers to run and judge code in 46 programming languages via a simple HTTP interface. The service offers a free tier with up to 100,000 runs per month and commercial plans, supports sandboxed execution, and includes features like test case evaluation, language selection, and result metrics. It targets developers building online judges, coding education platforms, assessments, and AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: onlinecompiler-io Finops
+  primary_unit: seat
+  service_category: ''
+  slug: onlinecompiler-io-finops
+  template: false
 image: https://onlinecompiler.io/og.png
 jsonld:
 - class_count: 20
@@ -213,21 +273,21 @@ modified: '2026-10-30'
 name: onlinecompiler-io
 nav: Providers
 network: true
-overview: 'onlinecompiler-io publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Judge API, Reference API, and 2 more. Tagged areas include Company, Code Execution, Developer Tools, Education, and Artificial Intelligence.
+overview: 'onlinecompiler-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Judge API, Reference API, and 2 more. Tagged areas include Company, Code Execution, Developer Tools, Education, and Artificial Intelligence.
 
 
   The onlinecompiler-io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  onlinecompiler-io''s developer surface includes authentication, API reference, and 20 more developer resources.'
+  onlinecompiler-io''s developer surface includes authentication, API reference, and 23 more developer resources.'
 plans:
-- name: Onlinecompiler Io Plans Pricing
+- name: onlinecompiler-io Plans Pricing
   plan_count: 5
   slug: onlinecompiler-io-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Onlinecompiler Io Rate Limits
+  name: onlinecompiler-io Rate Limits
   slug: onlinecompiler-io-rate-limits
 rules:
 - authorship: generated
@@ -243,24 +303,47 @@ rules:
     warn: 1
   slug: onlinecompiler-io-rules
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 18.4
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.71
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.8
+    artifact_dirs: 32
+    catalog_earned: 80.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 68.5
-    developer_ergonomics: 35.0
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 63.0
+    contract_quality: 70.4
+    developer_ergonomics: 51.7
+    discoverability: 73.2
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,28 +359,27 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/onlinecompiler-io/onlinecompiler-io-2026-11-03T140605.png
 security:
 - kind: authentication
-  name: Onlinecompiler Io Authentication
+  name: onlinecompiler-io Authentication
   slug: onlinecompiler-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Onlinecompiler Io Domain Security
+  name: onlinecompiler-io Domain Security
   slug: onlinecompiler-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Onlinecompiler Io Trust Center
+  name: onlinecompiler-io Trust Center
   slug: onlinecompiler-io-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: onlinecompiler-io
 tags:
 - Company

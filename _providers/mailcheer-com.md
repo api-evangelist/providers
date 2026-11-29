@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-06'
+  score: 63.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
+- acting_count: 21
   human_in_the_loop: 0
-  name: Mailcheer Com Agentic Access
+  name: mailcheer-com Agentic Access
   operation_count: 37
   slug: mailcheer-com-agentic-access
-  summary_line: 37 operations · 22 acting
+  summary_line: 37 operations · 21 acting
 api_count: 1
 apis:
 - baseURL: https://mailcheer.com
@@ -75,10 +79,11 @@ apis:
   slug: mailcheer-com-webhooks-api
 - baseURL: https://mailcheer.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Who the key belongs to.
   name: mailcheer-com Workspace API
   slug: mailcheer-com-workspace-api
-artifact_total: 22
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Mailcheer Com Webhooks
@@ -214,8 +219,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mailcheer.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/mailcheer-com/terms/mailcheer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailcheer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailcheer-com/privacy/mailcheer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailcheer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailcheer-com/eligibility/mailcheer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailcheer-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailcheer-com/ai-preferences/mailcheer-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailcheer-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailcheer-com/data-license/mailcheer-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailcheer-com-data-license.yml
 created: '2026-10-30'
 description: Mailcheer provides free newsletter software with a robust API and MCP server, enabling developers and marketers to create, manage, and send AI‑enhanced newsletters. The platform offers campaign editors, templates, deliverability analytics, subscriber segmentation, and integrations for e‑commerce, real‑estate, and SaaS businesses. With AI writing assistance and a comprehensive developer portal, Mailcheer supports automated newsletter workflows and custom applications via its RESTful API.
+finops:
+- has_sources: true
+  method: derived
+  name: mailcheer-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: mailcheer-com-finops
+  template: false
 image: https://mailcheer.com/og-en.png
 json_schemas:
 - name: Account
@@ -236,6 +274,36 @@ json_schemas:
 - name: EmailRequest
   property_count: 16
   slug: mailcheer-com-email-request
+- name: Liste
+  property_count: 4
+  slug: mailcheer-com-liste
+- name: SubscriberBatchResult
+  property_count: 3
+  slug: mailcheer-com-subscriber-batch-result
+- name: SubscriberRequest
+  property_count: 8
+  slug: mailcheer-com-subscriber-request
+- name: SubscriberResult
+  property_count: 6
+  slug: mailcheer-com-subscriber-result
+- name: Subscriber
+  property_count: 13
+  slug: mailcheer-com-subscriber
+- name: Suppression
+  property_count: 5
+  slug: mailcheer-com-suppression
+- name: TagUpdate
+  property_count: 6
+  slug: mailcheer-com-tag-update
+- name: WebhookDelivery
+  property_count: 13
+  slug: mailcheer-com-webhook-delivery
+- name: WebhookRequest
+  property_count: 3
+  slug: mailcheer-com-webhook-request
+- name: Webhook
+  property_count: 9
+  slug: mailcheer-com-webhook
 jsonld:
 - class_count: 29
   name: Mailcheer Com Context
@@ -246,18 +314,18 @@ modified: '2026-10-30'
 name: mailcheer-com
 nav: Providers
 network: true
-overview: 'mailcheer-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Emails API, Subscribers API, and 3 more. Tagged areas include Company, Newsletters, Marketing, and Artificial Intelligence.
+overview: 'mailcheer-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Emails API, Subscribers API, and 3 more. Tagged areas include Company, Newsletters, Marketing, and Artificial Intelligence.
 
 
   The mailcheer-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  mailcheer-com''s developer surface includes authentication, changelog, API reference, documentation, pricing, signup flow, support, and 21 more developer resources.'
+  mailcheer-com''s developer surface includes authentication, changelog, API reference, documentation, pricing, signup flow, support, and 26 more developer resources.'
 plans:
-- name: Mailcheer Com Plans Pricing
+- name: mailcheer-com Plans Pricing
   plan_count: 4
   slug: mailcheer-com-plans-pricing
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -272,24 +340,41 @@ rules:
     warn: 3
   slug: mailcheer-com-rules
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 56.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.38
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 73.8
-    developer_ergonomics: 24.4
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 55.6
+    contract_quality: 79.6
+    developer_ergonomics: 35.1
+    discoverability: 64.3
+    operational_transparency: 31.0
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,22 +389,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 screenshot: https://apis.io/screenshots/mailcheer-com/mailcheer-com-2026-11-03T135239.png
 security:
 - kind: authentication
-  name: Mailcheer Com Authentication
+  name: mailcheer-com Authentication
   slug: mailcheer-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mailcheer Com Domain Security
+  name: mailcheer-com Domain Security
   slug: mailcheer-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

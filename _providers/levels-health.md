@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.levelshealth.com
@@ -102,7 +106,7 @@ description: Levels is a continuous glucose monitoring (CGM) metabolic-health ap
 finops:
 - has_sources: true
   method: generated
-  name: Levels Health Finops
+  name: Levels Finops
   primary_unit: ''
   service_category: Health and Wellness
   slug: levels-health-finops
@@ -113,24 +117,35 @@ modified: '2026-06-20'
 name: Levels
 nav: Providers
 network: true
-overview: 'Levels publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Data Export, Health Data Integrations, and Partner Program. Tagged areas include Metabolic Health, CGM, Continuous Glucose Monitoring, Health, and Wellness.
+overview: 'Levels publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Data Export, Health Data Integrations, and Partner Program. Tagged areas include Metabolic Health, CGM, Continuous Glucose Monitoring, Health, and Wellness.
 
 
   Levels'' developer surface includes documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Levels Health Plans Pricing
+- name: Levels Plans Pricing
   plan_count: 4
   slug: levels-health-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Levels Health Rate Limits
+  name: Levels Rate Limits
   slug: levels-health-rate-limits
 score:
   band: emerging
-  composite: 18.2
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 19.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.03
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
@@ -138,21 +153,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 32.1
+    contract_quality: 35.8
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 18.2
+    operational_transparency: 4.8
+  previous_composite: 18.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +177,7 @@ score:
 screenshot: https://apis.io/screenshots/levels-health/levels-health-2026-06-20T184436.png
 security:
 - kind: domain-security
-  name: Levels Health Domain Security
+  name: Levels Domain Security
   slug: levels-health-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: levels-health

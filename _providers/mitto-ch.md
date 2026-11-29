@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://messaging.mittoapi.com
@@ -70,7 +74,7 @@ apis:
   description: The Webhooks API from Mitto — 2 operation(s) for webhooks.
   name: Mitto Webhooks API
   slug: mitto-ch-webhooks-api
-artifact_total: 16
+artifact_total: 20
 common:
 - group: company
   title: ''
@@ -176,6 +180,11 @@ common:
   title: ''
   type: Support
   url: https://mitto.ch/contact/
+- group: other
+  href: https://artifacts.apis.io/mitto-ch/privacy/mitto-ch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mitto-ch-privacy-policy.yml
 coverage:
   checked: '2026-10-03'
   detail: Documentation is served via GitBook with no machine‑readable OpenAPI or other contract found.
@@ -188,15 +197,27 @@ created: '2026-10-03'
 description: Mitto provides omnichannel messaging solutions, enabling businesses to engage customers across SMS, RCS, voice, Telegram, Viber, WhatsApp, Facebook Messenger, and Instagram. Their platform offers products for campaigns, conversations, number lookup, verification, and integrates with HubSpot, Salesforce, Zoho, and Oracle Responsys. Mitto aims to streamline communication, improve customer experiences, and support omnichannel strategies for enterprises worldwide.
 image: https://mitto.ch/wp-content/uploads/2025/06/adobe-1.svg
 json_schemas:
+- name: DeleteApiV11AutoreplyconfigsIdTrafficaccountsTrafficaccounti
+  property_count: 3
+  slug: mitto-ch-delete-api-v11-autoreplyconfigs-id-trafficaccounts-trafficaccounti
+- name: GetApiV1StatisticStatisticidResponse
+  property_count: 3
+  slug: mitto-ch-get-api-v1-statistic-statisticid-response
 - name: GetApiV1V1IdIdResponse
   property_count: 14
   slug: mitto-ch-get-api-v1-v1-id-id-response
+- name: GetApiV11StatisticStatisticidResponse
+  property_count: 3
+  slug: mitto-ch-get-api-v11-statistic-statisticid-response
 - name: PostApiV1CustomersCustomeridRequest
   property_count: 2
   slug: mitto-ch-post-api-v1-customers-customerid-request
 - name: PostApiV1WebhooksRequest
   property_count: 5
   slug: mitto-ch-post-api-v1-webhooks-request
+- name: PostApiV11AutoreplyconfigsIdTrafficaccountsTrafficaccountidR
+  property_count: 3
+  slug: mitto-ch-post-api-v11-autoreplyconfigs-id-trafficaccounts-trafficaccountid-r
 - name: PostApiV11CustomersCustomeridRequest
   property_count: 2
   slug: mitto-ch-post-api-v11-customers-customerid-request
@@ -222,8 +243,8 @@ overview: 'Mitto is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The Mitto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mitto''s developer surface includes getting-started guide, authentication, signup flow, documentation, API reference, pricing, engineering blog, and 16 more developer resources.'
-random_paper: 13
+  Mitto''s developer surface includes getting-started guide, authentication, signup flow, documentation, API reference, pricing, engineering blog, and 17 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -239,23 +260,40 @@ rules:
   slug: mitto-ch-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.83
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 25.9
-    developer_ergonomics: 29.8
-    discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 37.6
+    contract_quality: 29.6
+    developer_ergonomics: 47.6
+    discoverability: 80.4
+    operational_transparency: 23.8
+  previous_composite: 38.8
   provenance:
     conformance: first-party
     contracts:
@@ -273,21 +311,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mitto-ch/mitto-ch-2026-10-11T111145.png
 security:
 - kind: authentication
-  name: Mitto Ch Authentication
+  name: Mitto Authentication
   slug: mitto-ch-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mitto Ch Domain Security
+  name: Mitto Domain Security
   slug: mitto-ch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mitto-ch

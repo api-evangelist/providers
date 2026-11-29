@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Freemium
   onboarding: unknown
   pricing: freemium
@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
+- acting_count: 19
+  human_in_the_loop: 1
   name: Amazon Secrets Manager Agentic Access
-  operation_count: 12
+  operation_count: 24
   slug: amazon-secrets-manager-agentic-access
-  summary_line: 12 operations · 10 acting
-api_count: 1
+  summary_line: 24 operations · 19 acting · 1 human-in-the-loop
+api_count: 7
 apis:
 - baseURL: https://secretsmanager.{region}.amazonaws.com
   baseurl_source: declared
@@ -73,31 +78,28 @@ apis:
   description: Operations for managing secrets.
   name: Amazon Secrets Manager Secrets API
   phrasing_intents:
-  - id: CreateSecret
-    intent: Store a new secret
-    question: How do I store a new API key or database password in AWS Secrets Manager?
+  - id: DeleteSecret
+    intent: Delete a secret
+    question: How do I delete a secret and all of its versions?
+  - id: DescribeSecret
+    intent: View a secret's metadata
+    question: What rotation settings and tags does a particular secret have?
+  - id: ListSecrets
+    intent: List secrets in the account
+    question: Which secrets are stored in my AWS account?
+  - id: RestoreSecret
+    intent: Restore a secret scheduled for deletion
+    question: How do I undo the deletion of a secret during its recovery window?
+  - id: UpdateSecret
+    intent: Update a secret's details
+    question: How can I change the description of a secret I already created?
   - id: GetSecretValue
     intent: Retrieve a secret's value
     question: How do I read the actual password stored inside a secret?
   - id: PutSecretValue
     intent: Add a new version of a secret's value
     question: How do I store a new value for an existing secret as a fresh version?
-  - id: UpdateSecret
-    intent: Update a secret's details
-    question: How can I change the description of a secret I already created?
-  - id: DeleteSecret
-    intent: Delete a secret
-    question: How do I delete a secret and all of its versions?
-  - id: ListSecrets
-    intent: List secrets in the account
-    question: Which secrets are stored in my AWS account?
-  - id: DescribeSecret
-    intent: View a secret's metadata
-    question: What rotation settings and tags does a particular secret have?
-  - id: RestoreSecret
-    intent: Restore a secret scheduled for deletion
-    question: How do I undo the deletion of a secret during its recovery window?
-  phrasing_ops: 8
+  phrasing_ops: 7
   slug: amazon-secrets-manager-secrets-api
 - baseURL: https://secretsmanager.{region}.amazonaws.com
   baseurl_source: declared
@@ -116,16 +118,58 @@ apis:
   baseurl_source: declared
   description: The Secrets Manager Operations API from Amazon Secrets Manager — 5 operation(s) for secrets manager operations.
   name: Amazon Secrets Manager Secrets Manager Operations API
+  phrasing_intents:
+  - id: CancelRotateSecret
+    intent: Stop automatic rotation of a secret
+    question: How do I stop automatic rotation on a secret?
+  - id: ListSecretVersionIds
+    intent: List versions of a secret
+    question: Which versions exist for a secret?
+  - id: RemoveRegionsFromReplication
+    intent: Delete replica copies of a secret
+    question: How do I delete a secret's replica in a Region?
+  - id: StopReplicationToReplica
+    intent: Promote a replica to a primary secret
+    question: How do I promote a replica secret to primary?
+  - id: UpdateSecretVersionStage
+    intent: Move a staging label on a secret version
+    question: How do I move the AWSCURRENT label to a new version?
+  phrasing_ops: 5
   slug: amazon-secrets-manager-operations-api
 - baseURL: https://secretsmanager.{region}.amazonaws.com
   baseurl_source: declared
   description: The Secrets Manager Resource Policy API from Amazon Secrets Manager — 4 operation(s) for secrets manager resource policy.
   name: Amazon Secrets Manager Secrets Manager Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a secret's resource policy
+    question: How do I remove the resource-based policy from a secret?
+  - id: GetResourcePolicy
+    intent: Get a secret's resource policy
+    question: What resource-based policy is attached to a secret?
+  - id: PutResourcePolicy
+    intent: Attach a resource policy to a secret
+    question: How do I attach a resource-based policy to a secret?
+  - id: ValidateResourcePolicy
+    intent: Validate a resource policy for a secret
+    question: Does this resource policy on my secret allow broad access?
+  phrasing_ops: 4
   slug: amazon-secrets-manager-resource-policy-api
 - baseURL: https://secretsmanager.{region}.amazonaws.com
   baseurl_source: declared
   description: The Secrets Manager Secret Value API from Amazon Secrets Manager — 3 operation(s) for secrets manager secret value.
   name: Amazon Secrets Manager Secrets Manager Secret Value API
+  phrasing_intents:
+  - id: BatchGetSecretValue
+    intent: Get the values of several secrets at once
+    question: How do I fetch the secret strings of up to 20 secrets in one call?
+  - id: GetSecretValue
+    intent: Get one secret's value
+    question: How do I read the current value of a secret?
+  - id: PutSecretValue
+    intent: Add a new version to a secret
+    question: How do I rotate a secret by adding a new encrypted value?
+  phrasing_ops: 3
   slug: amazon-secrets-manager-secret-value-api
 arazzos:
 - description: Create a new secret, then immediately retrieve its decrypted value to confirm it was stored.
@@ -152,7 +196,7 @@ arazzos:
 - description: Update a secret's description and KMS key with UpdateSecret, then describe it to confirm the new metadata was applied.
   name: Amazon Secrets Manager Update Metadata and Verify
   slug: amazon-secrets-manager-update-metadata-and-verify-workflow
-artifact_total: 66
+artifact_total: 85
 collections:
 - collection_type: postman
   name: Amazon Secrets Manager API
@@ -176,6 +220,58 @@ collections:
   name: Amazon Secrets Manager API
   slug: open-amazon-secrets-manager
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-secrets-manager/rules/amazon-secrets-manager-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-secrets-manager-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-secrets-manager/rules/amazon-secrets-manager-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-secrets-manager-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-secrets-manager/rules/amazon-secrets-manager-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-secrets-manager-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-secrets-manager/vocabulary/amazon-secrets-manager-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-secrets-manager-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-secrets-manager/conventions/amazon-secrets-manager-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-secrets-manager-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/sdkref/latest/guide/overview.html
+- group: other
+  href: https://artifacts.apis.io/amazon-secrets-manager/hosts/amazon-secrets-manager-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-secrets-manager-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-secrets-manager/vendors/amazon-secrets-manager-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-secrets-manager-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-secrets-manager/packages/amazon-secrets-manager-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-secrets-manager-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: operate
   href: https://artifacts.apis.io/amazon-secrets-manager/rate-limits/amazon-secrets-manager-rate-limits.yml
   title: ''
@@ -499,6 +595,31 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-secrets-manager-tag-example.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-secrets-manager/terms/amazon-secrets-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-secrets-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-secrets-manager/privacy/amazon-secrets-manager-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-secrets-manager-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-secrets-manager/compliance/amazon-secrets-manager-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-secrets-manager-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-secrets-manager/eligibility/amazon-secrets-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-secrets-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-secrets-manager/ai-preferences/amazon-secrets-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-secrets-manager-ai-preferences.yml
 created: '2024-01-01'
 description: Amazon Secrets Manager helps you manage, retrieve, and rotate database credentials, API keys, and other secrets throughout their lifecycle. It provides centralized secrets management with built-in integration for Amazon RDS, Amazon Redshift, and Amazon DocumentDB, enabling automatic rotation of secrets without requiring application changes.
 examples:
@@ -547,12 +668,57 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-secrets-manager.png
 json_schemas:
+- name: BatchGetSecretValueRequest
+  property_count: 4
+  slug: amazon-secrets-manager-batch-get-secret-value-request
+- name: BatchGetSecretValueResponse
+  property_count: 3
+  slug: amazon-secrets-manager-batch-get-secret-value-response
+- name: CancelRotateSecretResponse
+  property_count: 3
+  slug: amazon-secrets-manager-cancel-rotate-secret-response
+- name: DeleteResourcePolicyRequest
+  property_count: 1
+  slug: amazon-secrets-manager-delete-resource-policy-request
 - name: GetRandomPasswordResponse
   property_count: 1
   slug: amazon-secrets-manager-get-random-password-response
+- name: GetResourcePolicyRequest
+  property_count: 1
+  slug: amazon-secrets-manager-get-resource-policy-request
+- name: GetResourcePolicyResponse
+  property_count: 3
+  slug: amazon-secrets-manager-get-resource-policy-response
+- name: GetSecretValueRequest
+  property_count: 3
+  slug: amazon-secrets-manager-get-secret-value-request
+- name: GetSecretValueResponse
+  property_count: 7
+  slug: amazon-secrets-manager-get-secret-value-response
+- name: ListSecretVersionIdsRequest
+  property_count: 4
+  slug: amazon-secrets-manager-list-secret-version-ids-request
+- name: ListSecretVersionIdsResponse
+  property_count: 4
+  slug: amazon-secrets-manager-list-secret-version-ids-response
 - name: ListSecretsResponse
   property_count: 2
   slug: amazon-secrets-manager-list-secrets-response
+- name: PutResourcePolicyRequest
+  property_count: 3
+  slug: amazon-secrets-manager-put-resource-policy-request
+- name: PutSecretValueRequest
+  property_count: 6
+  slug: amazon-secrets-manager-put-secret-value-request
+- name: PutSecretValueResponse
+  property_count: 4
+  slug: amazon-secrets-manager-put-secret-value-response
+- name: RemoveRegionsFromReplicationRequest
+  property_count: 2
+  slug: amazon-secrets-manager-remove-regions-from-replication-request
+- name: RemoveRegionsFromReplicationResponse
+  property_count: 2
+  slug: amazon-secrets-manager-remove-regions-from-replication-response
 - name: RotationRules
   property_count: 3
   slug: amazon-secrets-manager-rotation-rules
@@ -565,6 +731,15 @@ json_schemas:
 - name: Tag
   property_count: 2
   slug: amazon-secrets-manager-tag
+- name: UpdateSecretVersionStageRequest
+  property_count: 4
+  slug: amazon-secrets-manager-update-secret-version-stage-request
+- name: ValidateResourcePolicyRequest
+  property_count: 2
+  slug: amazon-secrets-manager-validate-resource-policy-request
+- name: ValidateResourcePolicyResponse
+  property_count: 2
+  slug: amazon-secrets-manager-validate-resource-policy-response
 json_structures:
 - name: Amazon Secrets Manager Get Random Password Response Structure
   property_count: 1
@@ -594,13 +769,13 @@ modified: '2026-09-16'
 name: Amazon Secrets Manager
 nav: Providers
 network: true
-overview: 'Amazon Secrets Manager publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Passwords API, Rotation API, Secrets API, and 4 more. Tagged areas include Amazon Web Services, Configuration, Credentials, Rotation, and Secrets.
+overview: 'Amazon Secrets Manager is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Passwords API, Rotation API, Secrets API, and 4 more. Tagged areas include Amazon Web Services, Configuration, Credentials, Rotation, and Secrets.
 
 
-  The Amazon Secrets Manager catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Secrets Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Secrets Manager''s developer surface includes authentication, CLI, developer portal, getting-started guide, documentation, API reference, developer console, and 62 more developer resources.'
+  Amazon Secrets Manager''s developer surface includes signup flow, authentication, CLI, developer portal, getting-started guide, documentation, API reference, and 78 more developer resources.'
 plans:
 - name: Amazon Secrets Manager Plans Pricing
   plan_count: 3
@@ -608,9 +783,9 @@ plans:
 - name: Amazon Secrets Manager Price Estimates
   plan_count: 0
   slug: amazon-secrets-manager-price-estimates
-random_paper: 20
+random_paper: 18
 rate_limits:
-- limit_count: 5
+- limit_count: 13
   name: Amazon Secrets Manager Rate Limits
   slug: amazon-secrets-manager-rate-limits
 rules:
@@ -626,6 +801,18 @@ rules:
     warn: 4
   slug: amazon-secrets-manager-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Secrets Manager API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-secrets-manager-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -639,36 +826,53 @@ rules:
   slug: amazon-secrets-manager-spectral-rules
 score:
   band: exemplar
-  composite: 70.3
+  composite: 79.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.04
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 81.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    artifact_dirs: 47
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 69.6
-    developer_ergonomics: 72.6
+    contract_quality: 86.0
+    developer_ergonomics: 79.8
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.8
+  previous_composite: 79.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
-      total: 7
+      marker_coverage: 87.5
+      total: 8
     mcp: derived
   regulatory:
     applies: true
@@ -676,8 +880,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

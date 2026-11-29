@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -55,61 +59,238 @@ apis:
   baseurl_source: declared
   description: Operations for managing API keys, including creation, listing, and deletion
   name: Xata API Keys API
+  phrasing_intents:
+  - id: listOrganizationAPIKeys
+    intent: List an organization's API keys
+    question: Which API keys exist for my Xata organization?
+  - id: createOrganizationAPIKey
+    intent: Create an organization API key
+    question: How do I generate a new API key for my organization?
+  - id: deleteOrganizationAPIKeys
+    intent: Delete several organization API keys at once
+    question: Can I revoke multiple organization API keys in one request?
+  - id: listUserAPIKeys
+    intent: List my own API keys
+    question: What API keys have I created for myself?
+  - id: createUserAPIKey
+    intent: Create a personal API key
+    question: How do I create an API key tied to my own account?
+  - id: deleteUserAPIKeys
+    intent: Delete several of my own API keys at once
+    question: Can I revoke several of my own API keys in one request?
+  phrasing_ops: 6
   slug: xata-api-keys-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Internal organization billing operations
   name: Xata Billing API
+  phrasing_intents:
+  - id: createBillingCheckoutSession
+    intent: Start card billing for an organization
+    question: How do I get an organization's card billing set up?
+  - id: createBillingPaymentMethodSession
+    intent: Add or update an organization's payment method
+    question: How do I add a card to an organization's billing?
+  - id: getBillingCustomer
+    intent: Get an organization's billing customer details
+    question: What billing email and address does an organization have?
+  - id: updateBillingCustomer
+    intent: Update an organization's billing details
+    question: How do I change the billing email on an organization?
+  - id: getBillingInvoices
+    intent: List an organization's billing invoices
+    question: What invoices has an organization been billed for?
+  - id: getBillingUpcomingInvoice
+    intent: Get the upcoming invoice for an organization
+    question: What will an organization's next bill be?
+  phrasing_ops: 6
   slug: xata-billing-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for managing database branches within projects, including creation, configuration, and deletion
   name: Xata Branches API
+  phrasing_intents:
+  - id: listBranches
+    intent: List a project's branches
+    question: Which branches exist in my Xata project?
+  - id: createBranch
+    intent: Create a branch
+    question: How do I create a new branch from an existing parent?
+  - id: describeBranch
+    intent: Get details of a branch
+    question: What is the status of a particular branch?
+  - id: updateBranch
+    intent: Update a branch's configuration
+    question: How do I scale replicas or change the instance type of a branch?
+  - id: deleteBranch
+    intent: Delete a branch
+    question: How do I permanently delete a branch and its data?
+  - id: getBranchCredentials
+    intent: Get a branch's database credentials
+    question: Where do I find the database credentials for a branch?
+  - id: rotateBranchCredentials
+    intent: Rotate a branch's database credentials
+    question: How do I rotate the database user credentials for a branch?
+  - id: branchMetrics
+    intent: Get time-series metrics for a branch
+    question: What does CPU and memory usage look like for a branch over time?
+  phrasing_ops: 11
   slug: xata-branches-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: PostgreSQL connectivity via HTTP SQL, WebSocket wire protocol proxy, and native wire protocol.
   name: Xata Gateway API
+  phrasing_intents:
+  - id: query
+    intent: Run SQL queries over the HTTP gateway
+    question: How do I run a raw SQL query against my Xata branch through the HTTP gateway?
+  - id: websocket
+    intent: Proxy the PostgreSQL wire protocol over WebSocket
+    question: Can I connect to my PostgreSQL branch over WebSocket instead of HTTP?
+  phrasing_ops: 2
   slug: xata-gateway-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for managing GitHub App installation mappings
   name: Xata GitHub App API
+  phrasing_intents:
+  - id: listGithubAppInstallations
+    intent: List GitHub App installations for an org
+    question: Which GitHub App installations exist for my organization?
+  - id: createGithubAppInstallation
+    intent: Install a GitHub App for an org
+    question: How do I install a GitHub App on my organization?
+  - id: updateGithubAppInstallation
+    intent: Update a GitHub App installation mapping
+    question: Can I change the GitHub App installation ID on an existing mapping?
+  - id: getGithubRepository
+    intent: Get the GitHub repo mapped to a branch
+    question: Which GitHub repository is mapped to a branch?
+  - id: createGithubRepository
+    intent: Map a GitHub repo to a branch
+    question: How do I map a new GitHub repository to a branch?
+  - id: updateGithubRepository
+    intent: Update the GitHub repo mapped to a branch
+    question: Can I change which GitHub repository a branch maps to?
+  - id: deleteGithubRepository
+    intent: Unmap the GitHub repo from a branch
+    question: Can I remove the GitHub repository mapping from a branch?
+  phrasing_ops: 7
   slug: xata-github-app-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for retrieving log entries for a branch
   name: Xata Logs API
+  phrasing_intents:
+  - id: branchLogs
+    intent: Get logs for a branch
+    question: How do I see the logs for a branch between two timestamps?
+  phrasing_ops: 1
   slug: xata-logs-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for linking user accounts to cloud marketplace subscriptions
   name: Xata Marketplace API
+  phrasing_intents:
+  - id: registerMarketplace
+    intent: Register a user with a cloud marketplace
+    question: How do I link my account to a cloud marketplace subscription?
+  phrasing_ops: 1
   slug: xata-marketplace-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for retrieving observability metrics for a branch
   name: Xata Metrics API
+  phrasing_intents:
+  - id: branchMetrics
+    intent: Get time-series metrics for a branch
+    question: How many requests did a particular branch handle over a time period?
+  phrasing_ops: 1
   slug: xata-metrics-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting organizations
   name: Xata Organizations API
+  phrasing_intents:
+  - id: getOrganizationsList
+    intent: List organizations I belong to
+    question: Which organizations does my account have access to?
+  - id: createOrganization
+    intent: Create a new organization
+    question: How do I create a new organization with myself as the only owner?
+  - id: getOrganization
+    intent: Get an organization's details
+    question: What information is stored for a specific organization?
+  - id: updateOrganization
+    intent: Rename an organization
+    question: Can I rename an organization I own?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: Can I permanently delete an organization?
+  - id: listOrganizationMembers
+    intent: List members of an organization
+    question: Who are the members of a given organization?
+  - id: removeOrganizationMember
+    intent: Remove a member from an organization
+    question: How do I kick a user out of an organization?
+  - id: listOrganizationInvitations
+    intent: List pending organization invitations
+    question: Which invitations to join my organization are still open?
+  phrasing_ops: 14
   slug: xata-organizations-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting projects within an organization
   name: Xata Projects API
+  phrasing_intents:
+  - id: listRegions
+    intent: List regions where branches can be deployed
+    question: Which regions can I deploy new branches into for my organization?
+  - id: listInstanceTypes
+    intent: List instance types for a region
+    question: What instance types can I choose from in a given region?
+  - id: listImages
+    intent: List images for a region
+    question: What base images are available in a region?
+  - id: listExtensions
+    intent: List extensions for an image
+    question: What extensions are available for a given image?
+  - id: getOrganizationLimits
+    intent: Get organization resource limits
+    question: What are my organization's limits on projects and branches?
+  - id: getDefaultProjectLimits
+    intent: Get default project limits
+    question: What are the default limits for new projects in my organization?
+  - id: listProjects
+    intent: List projects in an organization
+    question: Which projects does my organization have?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project in my organization?
+  phrasing_ops: 14
   slug: xata-projects-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: The Projects Webhooks API from Xata — 1 operation(s) for projects webhooks.
   name: Xata Projects Webhooks API
+  phrasing_intents:
+  - id: githubWebhook
+    intent: Receive GitHub App events
+    question: How does GitHub send App events to my Xata project?
+  phrasing_ops: 1
   slug: xata-projects-webhooks-api
 - baseURL: https://api.xata.tech
   baseurl_source: declared
   description: The Webhooks API from Xata — 2 operation(s) for webhooks.
   name: Xata Webhooks API
+  phrasing_intents:
+  - id: orbWebhook
+    intent: Receive Orb billing webhook events
+    question: How does Orb send billing events to my Xata database?
+  - id: stripeWebhook
+    intent: Receive Stripe webhook events
+    question: How does Stripe send payment events to my Xata database?
+  phrasing_ops: 2
   slug: xata-webhooks-api
 artifact_total: 51
 collections:
@@ -240,6 +421,11 @@ common:
   title: ''
   type: FinOps
   url: finops/xata-finops.yml
+- group: other
+  href: https://artifacts.apis.io/xata/compliance/xata-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/xata-compliance.yml
 created: '2026-06-12'
 description: Xata is a serverless Postgres platform designed for modern development and agentic workloads, offering instant database branching with copy-on-write storage so teams can clone any Postgres database in under one second. The platform provides a managed REST API, CLI, TypeScript and Python SDKs, and a WebSocket wire-protocol proxy for direct Postgres connections. Xata supports schema migrations, built-in PII anonymization, and scale-to-zero compute, with deployment options spanning Xata Cloud (SaaS), BYOC, and open-source self-hosted. An open-source AI agent (Xata Agent) monitors and optimizes PostgreSQL performance with MCP server extensibility.
 examples:
@@ -311,18 +497,18 @@ modified: '2026-06-12'
 name: Xata
 nav: Providers
 network: true
-overview: 'Xata publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Billing API, Branches API, and 9 more. Tagged areas include Database, PostgreSQL, Serverless, Developer Tools, and Branching.
+overview: 'Xata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Keys API, Billing API, Branches API, and 9 more. Tagged areas include Database, PostgreSQL, Serverless, Developer Tools, and Branching.
 
 
   The Xata catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Xata''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
+  Xata''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Xata Plans Pricing
   plan_count: 4
   slug: xata-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Xata Rate Limits
@@ -345,10 +531,27 @@ scopes:
   slug: xata-scopes
   summary_line: 15 scopes · implicit
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.41
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -356,13 +559,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 52.7
+    contract_quality: 58.2
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 38.6
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -376,8 +579,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

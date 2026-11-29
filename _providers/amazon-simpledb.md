@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Amazon Simpledb Agentic Access
+  name: Amazon SimpleDB Agentic Access
   operation_count: 20
   slug: amazon-simpledb-agentic-access
   summary_line: 20 operations · 10 acting
@@ -56,7 +61,7 @@ apis:
   description: The Amazon SimpleDB API from Amazon SimpleDB — 10 operation(s) for amazon simpledb.
   name: Amazon SimpleDB Amazon SimpleDB API
   slug: amazon-simpledb-amazon-simpledb-api
-artifact_total: 153
+artifact_total: 154
 collections:
 - collection_type: postman
   name: 'Amazon SimpleDB #Action=BatchDeleteAttributes #Action=BatchDeleteAttributes #Action=BatchDeleteAttributes API'
@@ -119,6 +124,116 @@ collections:
   name: 'Amazon SimpleDB #Action=BatchDeleteAttributes #Action=BatchDeleteAttributes #Action=Select API'
   slug: open-amazon-simpledb-action-select-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/rules/amazon-simpledb-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-simpledb-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/rules/amazon-simpledb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-simpledb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/rules/amazon-simpledb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-simpledb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/json-ld/amazon-simpledb-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-simpledb-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/vocabulary/amazon-simpledb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-simpledb-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/data-model/amazon-simpledb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-simpledb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/conventions/amazon-simpledb-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-simpledb-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/lifecycle/amazon-simpledb-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-simpledb-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/errors/amazon-simpledb-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-simpledb-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/errors/amazon-simpledb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-simpledb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-simpledb/conformance/amazon-simpledb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-simpledb-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-simpledb/llms/amazon-simpledb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-simpledb-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-simpledb/well-known/amazon-simpledb-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-simpledb-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-simpledb/well-known/amazon-simpledb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-simpledb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-simpledb/hosts/amazon-simpledb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-simpledb-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-simpledb/vendors/amazon-simpledb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-simpledb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-simpledb/packages/amazon-simpledb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-simpledb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-simpledb/packages/amazon-simpledb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-simpledb-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-simpledb/plans/amazon-simpledb-plans-pricing.yml
   title: ''
@@ -197,10 +312,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/simpledb/
-- group: start
-  title: ''
   type: Signup
   url: https://portal.aws.amazon.com/billing/signup
 - group: start
@@ -225,122 +336,137 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-simpledb-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-simpledb/terms/amazon-simpledb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-simpledb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-simpledb/privacy/amazon-simpledb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-simpledb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-simpledb/compliance/amazon-simpledb-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-simpledb-compliance.yml
 created: '2026-03-16'
 description: Amazon SimpleDB is a highly available NoSQL data store that offloads the work of database administration. It provides simple and powerful data storage and querying capabilities to enable you to build web applications with structured data storage without the overhead of database administration.
 examples:
 - key_count: 1
-  name: Amazon Simpledb Attribute Does Not Exist Example
+  name: Amazon SimpleDB Attribute Does Not Exist Example
   slug: amazon-simpledb-attribute-does-not-exist-example
 - key_count: 4
-  name: Amazon Simpledb Attribute Example
+  name: Amazon SimpleDB Attribute Example
   slug: amazon-simpledb-attribute-example
 - key_count: 2
-  name: Amazon Simpledb Batch Delete Attributes Request Example
+  name: Amazon SimpleDB Batch Delete Attributes Request Example
   slug: amazon-simpledb-batch-delete-attributes-request-example
 - key_count: 2
-  name: Amazon Simpledb Batch Put Attributes Request Example
+  name: Amazon SimpleDB Batch Put Attributes Request Example
   slug: amazon-simpledb-batch-put-attributes-request-example
 - key_count: 1
-  name: Amazon Simpledb Create Domain Request Example
+  name: Amazon SimpleDB Create Domain Request Example
   slug: amazon-simpledb-create-domain-request-example
 - key_count: 2
-  name: Amazon Simpledb Deletable Attribute Example
+  name: Amazon SimpleDB Deletable Attribute Example
   slug: amazon-simpledb-deletable-attribute-example
 - key_count: 2
-  name: Amazon Simpledb Deletable Item Example
+  name: Amazon SimpleDB Deletable Item Example
   slug: amazon-simpledb-deletable-item-example
 - key_count: 4
-  name: Amazon Simpledb Delete Attributes Request Example
+  name: Amazon SimpleDB Delete Attributes Request Example
   slug: amazon-simpledb-delete-attributes-request-example
 - key_count: 1
-  name: Amazon Simpledb Delete Domain Request Example
+  name: Amazon SimpleDB Delete Domain Request Example
   slug: amazon-simpledb-delete-domain-request-example
 - key_count: 1
-  name: Amazon Simpledb Domain Metadata Request Example
+  name: Amazon SimpleDB Domain Metadata Request Example
   slug: amazon-simpledb-domain-metadata-request-example
 - key_count: 7
-  name: Amazon Simpledb Domain Metadata Result Example
+  name: Amazon SimpleDB Domain Metadata Result Example
   slug: amazon-simpledb-domain-metadata-result-example
 - key_count: 1
-  name: Amazon Simpledb Duplicate Item Name Example
+  name: Amazon SimpleDB Duplicate Item Name Example
   slug: amazon-simpledb-duplicate-item-name-example
 - key_count: 4
-  name: Amazon Simpledb Get Attributes Request Example
+  name: Amazon SimpleDB Get Attributes Request Example
   slug: amazon-simpledb-get-attributes-request-example
 - key_count: 1
-  name: Amazon Simpledb Get Attributes Result Example
+  name: Amazon SimpleDB Get Attributes Result Example
   slug: amazon-simpledb-get-attributes-result-example
 - key_count: 1
-  name: Amazon Simpledb Invalid Next Token Example
+  name: Amazon SimpleDB Invalid Next Token Example
   slug: amazon-simpledb-invalid-next-token-example
 - key_count: 1
-  name: Amazon Simpledb Invalid Number Predicates Example
+  name: Amazon SimpleDB Invalid Number Predicates Example
   slug: amazon-simpledb-invalid-number-predicates-example
 - key_count: 1
-  name: Amazon Simpledb Invalid Number Value Tests Example
+  name: Amazon SimpleDB Invalid Number Value Tests Example
   slug: amazon-simpledb-invalid-number-value-tests-example
 - key_count: 1
-  name: Amazon Simpledb Invalid Parameter Value Example
+  name: Amazon SimpleDB Invalid Parameter Value Example
   slug: amazon-simpledb-invalid-parameter-value-example
 - key_count: 1
-  name: Amazon Simpledb Invalid Query Expression Example
+  name: Amazon SimpleDB Invalid Query Expression Example
   slug: amazon-simpledb-invalid-query-expression-example
 - key_count: 3
-  name: Amazon Simpledb Item Example
+  name: Amazon SimpleDB Item Example
   slug: amazon-simpledb-item-example
 - key_count: 2
-  name: Amazon Simpledb List Domains Request Example
+  name: Amazon SimpleDB List Domains Request Example
   slug: amazon-simpledb-list-domains-request-example
 - key_count: 2
-  name: Amazon Simpledb List Domains Result Example
+  name: Amazon SimpleDB List Domains Result Example
   slug: amazon-simpledb-list-domains-result-example
 - key_count: 1
-  name: Amazon Simpledb Missing Parameter Example
+  name: Amazon SimpleDB Missing Parameter Example
   slug: amazon-simpledb-missing-parameter-example
 - key_count: 1
-  name: Amazon Simpledb No Such Domain Example
+  name: Amazon SimpleDB No Such Domain Example
   slug: amazon-simpledb-no-such-domain-example
 - key_count: 1
-  name: Amazon Simpledb Number Domain Attributes Exceeded Example
+  name: Amazon SimpleDB Number Domain Attributes Exceeded Example
   slug: amazon-simpledb-number-domain-attributes-exceeded-example
 - key_count: 1
-  name: Amazon Simpledb Number Domain Bytes Exceeded Example
+  name: Amazon SimpleDB Number Domain Bytes Exceeded Example
   slug: amazon-simpledb-number-domain-bytes-exceeded-example
 - key_count: 1
-  name: Amazon Simpledb Number Domains Exceeded Example
+  name: Amazon SimpleDB Number Domains Exceeded Example
   slug: amazon-simpledb-number-domains-exceeded-example
 - key_count: 1
-  name: Amazon Simpledb Number Item Attributes Exceeded Example
+  name: Amazon SimpleDB Number Item Attributes Exceeded Example
   slug: amazon-simpledb-number-item-attributes-exceeded-example
 - key_count: 1
-  name: Amazon Simpledb Number Submitted Attributes Exceeded Example
+  name: Amazon SimpleDB Number Submitted Attributes Exceeded Example
   slug: amazon-simpledb-number-submitted-attributes-exceeded-example
 - key_count: 1
-  name: Amazon Simpledb Number Submitted Items Exceeded Example
+  name: Amazon SimpleDB Number Submitted Items Exceeded Example
   slug: amazon-simpledb-number-submitted-items-exceeded-example
 - key_count: 4
-  name: Amazon Simpledb Put Attributes Request Example
+  name: Amazon SimpleDB Put Attributes Request Example
   slug: amazon-simpledb-put-attributes-request-example
 - key_count: 3
-  name: Amazon Simpledb Replaceable Attribute Example
+  name: Amazon SimpleDB Replaceable Attribute Example
   slug: amazon-simpledb-replaceable-attribute-example
 - key_count: 2
-  name: Amazon Simpledb Replaceable Item Example
+  name: Amazon SimpleDB Replaceable Item Example
   slug: amazon-simpledb-replaceable-item-example
 - key_count: 1
-  name: Amazon Simpledb Request Timeout Example
+  name: Amazon SimpleDB Request Timeout Example
   slug: amazon-simpledb-request-timeout-example
 - key_count: 3
-  name: Amazon Simpledb Select Request Example
+  name: Amazon SimpleDB Select Request Example
   slug: amazon-simpledb-select-request-example
 - key_count: 2
-  name: Amazon Simpledb Select Result Example
+  name: Amazon SimpleDB Select Result Example
   slug: amazon-simpledb-select-result-example
 - key_count: 1
-  name: Amazon Simpledb Too Many Requested Attributes Example
+  name: Amazon SimpleDB Too Many Requested Attributes Example
   slug: amazon-simpledb-too-many-requested-attributes-example
 - key_count: 3
-  name: Amazon Simpledb Update Condition Example
+  name: Amazon SimpleDB Update Condition Example
   slug: amazon-simpledb-update-condition-example
 features:
 - description: NoSQL data store with no database administration overhead.
@@ -354,7 +480,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Simpledb Finops
+  name: Amazon SimpleDB Finops
   primary_unit: machine hour
   service_category: ''
   slug: amazon-simpledb-finops
@@ -476,118 +602,118 @@ json_schemas:
   property_count: 3
   slug: amazon-simpledb-update-condition
 json_structures:
-- name: Amazon Simpledb Attribute Does Not Exist Structure
+- name: Amazon SimpleDB Attribute Does Not Exist Structure
   property_count: 1
   slug: amazon-simpledb-attribute-does-not-exist-structure
-- name: Amazon Simpledb Attribute Structure
+- name: Amazon SimpleDB Attribute Structure
   property_count: 4
   slug: amazon-simpledb-attribute-structure
-- name: Amazon Simpledb Batch Delete Attributes Request Structure
+- name: Amazon SimpleDB Batch Delete Attributes Request Structure
   property_count: 2
   slug: amazon-simpledb-batch-delete-attributes-request-structure
-- name: Amazon Simpledb Batch Put Attributes Request Structure
+- name: Amazon SimpleDB Batch Put Attributes Request Structure
   property_count: 2
   slug: amazon-simpledb-batch-put-attributes-request-structure
-- name: Amazon Simpledb Create Domain Request Structure
+- name: Amazon SimpleDB Create Domain Request Structure
   property_count: 1
   slug: amazon-simpledb-create-domain-request-structure
-- name: Amazon Simpledb Deletable Attribute Structure
+- name: Amazon SimpleDB Deletable Attribute Structure
   property_count: 2
   slug: amazon-simpledb-deletable-attribute-structure
-- name: Amazon Simpledb Deletable Item Structure
+- name: Amazon SimpleDB Deletable Item Structure
   property_count: 2
   slug: amazon-simpledb-deletable-item-structure
-- name: Amazon Simpledb Delete Attributes Request Structure
+- name: Amazon SimpleDB Delete Attributes Request Structure
   property_count: 4
   slug: amazon-simpledb-delete-attributes-request-structure
-- name: Amazon Simpledb Delete Domain Request Structure
+- name: Amazon SimpleDB Delete Domain Request Structure
   property_count: 1
   slug: amazon-simpledb-delete-domain-request-structure
-- name: Amazon Simpledb Domain Metadata Request Structure
+- name: Amazon SimpleDB Domain Metadata Request Structure
   property_count: 1
   slug: amazon-simpledb-domain-metadata-request-structure
-- name: Amazon Simpledb Domain Metadata Result Structure
+- name: Amazon SimpleDB Domain Metadata Result Structure
   property_count: 7
   slug: amazon-simpledb-domain-metadata-result-structure
-- name: Amazon Simpledb Duplicate Item Name Structure
+- name: Amazon SimpleDB Duplicate Item Name Structure
   property_count: 1
   slug: amazon-simpledb-duplicate-item-name-structure
-- name: Amazon Simpledb Get Attributes Request Structure
+- name: Amazon SimpleDB Get Attributes Request Structure
   property_count: 4
   slug: amazon-simpledb-get-attributes-request-structure
-- name: Amazon Simpledb Get Attributes Result Structure
+- name: Amazon SimpleDB Get Attributes Result Structure
   property_count: 1
   slug: amazon-simpledb-get-attributes-result-structure
-- name: Amazon Simpledb Invalid Next Token Structure
+- name: Amazon SimpleDB Invalid Next Token Structure
   property_count: 1
   slug: amazon-simpledb-invalid-next-token-structure
-- name: Amazon Simpledb Invalid Number Predicates Structure
+- name: Amazon SimpleDB Invalid Number Predicates Structure
   property_count: 1
   slug: amazon-simpledb-invalid-number-predicates-structure
-- name: Amazon Simpledb Invalid Number Value Tests Structure
+- name: Amazon SimpleDB Invalid Number Value Tests Structure
   property_count: 1
   slug: amazon-simpledb-invalid-number-value-tests-structure
-- name: Amazon Simpledb Invalid Parameter Value Structure
+- name: Amazon SimpleDB Invalid Parameter Value Structure
   property_count: 1
   slug: amazon-simpledb-invalid-parameter-value-structure
-- name: Amazon Simpledb Invalid Query Expression Structure
+- name: Amazon SimpleDB Invalid Query Expression Structure
   property_count: 1
   slug: amazon-simpledb-invalid-query-expression-structure
-- name: Amazon Simpledb Item Structure
+- name: Amazon SimpleDB Item Structure
   property_count: 3
   slug: amazon-simpledb-item-structure
-- name: Amazon Simpledb List Domains Request Structure
+- name: Amazon SimpleDB List Domains Request Structure
   property_count: 2
   slug: amazon-simpledb-list-domains-request-structure
-- name: Amazon Simpledb List Domains Result Structure
+- name: Amazon SimpleDB List Domains Result Structure
   property_count: 2
   slug: amazon-simpledb-list-domains-result-structure
-- name: Amazon Simpledb Missing Parameter Structure
+- name: Amazon SimpleDB Missing Parameter Structure
   property_count: 1
   slug: amazon-simpledb-missing-parameter-structure
-- name: Amazon Simpledb No Such Domain Structure
+- name: Amazon SimpleDB No Such Domain Structure
   property_count: 1
   slug: amazon-simpledb-no-such-domain-structure
-- name: Amazon Simpledb Number Domain Attributes Exceeded Structure
+- name: Amazon SimpleDB Number Domain Attributes Exceeded Structure
   property_count: 1
   slug: amazon-simpledb-number-domain-attributes-exceeded-structure
-- name: Amazon Simpledb Number Domain Bytes Exceeded Structure
+- name: Amazon SimpleDB Number Domain Bytes Exceeded Structure
   property_count: 1
   slug: amazon-simpledb-number-domain-bytes-exceeded-structure
-- name: Amazon Simpledb Number Domains Exceeded Structure
+- name: Amazon SimpleDB Number Domains Exceeded Structure
   property_count: 1
   slug: amazon-simpledb-number-domains-exceeded-structure
-- name: Amazon Simpledb Number Item Attributes Exceeded Structure
+- name: Amazon SimpleDB Number Item Attributes Exceeded Structure
   property_count: 1
   slug: amazon-simpledb-number-item-attributes-exceeded-structure
-- name: Amazon Simpledb Number Submitted Attributes Exceeded Structure
+- name: Amazon SimpleDB Number Submitted Attributes Exceeded Structure
   property_count: 1
   slug: amazon-simpledb-number-submitted-attributes-exceeded-structure
-- name: Amazon Simpledb Number Submitted Items Exceeded Structure
+- name: Amazon SimpleDB Number Submitted Items Exceeded Structure
   property_count: 1
   slug: amazon-simpledb-number-submitted-items-exceeded-structure
-- name: Amazon Simpledb Put Attributes Request Structure
+- name: Amazon SimpleDB Put Attributes Request Structure
   property_count: 4
   slug: amazon-simpledb-put-attributes-request-structure
-- name: Amazon Simpledb Replaceable Attribute Structure
+- name: Amazon SimpleDB Replaceable Attribute Structure
   property_count: 3
   slug: amazon-simpledb-replaceable-attribute-structure
-- name: Amazon Simpledb Replaceable Item Structure
+- name: Amazon SimpleDB Replaceable Item Structure
   property_count: 2
   slug: amazon-simpledb-replaceable-item-structure
-- name: Amazon Simpledb Request Timeout Structure
+- name: Amazon SimpleDB Request Timeout Structure
   property_count: 1
   slug: amazon-simpledb-request-timeout-structure
-- name: Amazon Simpledb Select Request Structure
+- name: Amazon SimpleDB Select Request Structure
   property_count: 3
   slug: amazon-simpledb-select-request-structure
-- name: Amazon Simpledb Select Result Structure
+- name: Amazon SimpleDB Select Result Structure
   property_count: 2
   slug: amazon-simpledb-select-result-structure
-- name: Amazon Simpledb Too Many Requested Attributes Structure
+- name: Amazon SimpleDB Too Many Requested Attributes Structure
   property_count: 1
   slug: amazon-simpledb-too-many-requested-attributes-structure
-- name: Amazon Simpledb Update Condition Structure
+- name: Amazon SimpleDB Update Condition Structure
   property_count: 3
   slug: amazon-simpledb-update-condition-structure
 jsonld:
@@ -603,18 +729,18 @@ network: true
 overview: 'Amazon SimpleDB publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Amazon SimpleDB API. Tagged areas include Amazon Web Services, Cloud Storage, Data Storage, Database, and NoSQL.
 
 
-  The Amazon SimpleDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon SimpleDB catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon SimpleDB''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon SimpleDB''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
 plans:
-- name: Amazon Simpledb Plans Pricing
+- name: Amazon SimpleDB Plans Pricing
   plan_count: 4
   slug: amazon-simpledb-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
-- limit_count: 5
-  name: Amazon Simpledb Rate Limits
+- limit_count: 10
+  name: Amazon SimpleDB Rate Limits
   slug: amazon-simpledb-rate-limits
 rules:
 - authorship: generated
@@ -629,6 +755,18 @@ rules:
     warn: 4
   slug: amazon-simpledb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon SimpleDB API Rules
+  rule_count: 61
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-simpledb-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -641,39 +779,58 @@ rules:
     warn: 13
   slug: amazon-simpledb-spectral-rules
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.01
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 39
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 59.5
-    developer_ergonomics: 54.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 58.9
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 71.5
+    developer_ergonomics: 61.4
+    discoverability: 85.7
+    operational_transparency: 57.1
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -681,19 +838,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-simpledb/amazon-simpledb-2026-06-20T171823.png
 security:
 - kind: authentication
-  name: Amazon Simpledb Authentication
+  name: Amazon SimpleDB Authentication
   slug: amazon-simpledb-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Simpledb Domain Security
+  name: Amazon SimpleDB Domain Security
   slug: amazon-simpledb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Simpledb Vulnerability Disclosure
+  name: Amazon SimpleDB Vulnerability Disclosure
   slug: amazon-simpledb-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Simpledb Trust Center
+  name: Amazon SimpleDB Trust Center
   slug: amazon-simpledb-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-simpledb

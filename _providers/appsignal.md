@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://appsignal.com
@@ -188,6 +192,36 @@ common:
   title: ''
   type: Support
   url: https://www.appsignal.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/appsignal/terms/appsignal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appsignal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appsignal/privacy/appsignal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appsignal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appsignal/compliance/appsignal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/appsignal-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/appsignal/eligibility/appsignal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appsignal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/appsignal/ai-preferences/appsignal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/appsignal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/appsignal/data-license/appsignal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appsignal-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Docs are served as static markdown via llms.txt with no OpenAPI or other machine‑readable contract.
@@ -234,9 +268,9 @@ overview: 'AppSignal is listed with 1 API on the [APIs.io](https://apis.io/) net
   The AppSignal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AppSignal''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 24 more developer resources.'
+  AppSignal''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 30 more developer resources.'
 plans:
-- name: Appsignal Plans Pricing
+- name: AppSignal Plans Pricing
   plan_count: 4
   slug: appsignal-plans-pricing
 random_paper: 23
@@ -254,24 +288,35 @@ rules:
     warn: 1
   slug: appsignal-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 50.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.6
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 22.9
-    developer_ergonomics: 32.1
+    contract_quality: 25.4
+    developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 50.7
+    operational_transparency: 42.9
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     contracts:
@@ -291,21 +336,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/appsignal/appsignal-2026-11-03T121041.png
 security:
 - kind: domain-security
-  name: Appsignal Domain Security
+  name: AppSignal Domain Security
   slug: appsignal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Appsignal Trust Center
+  name: AppSignal Trust Center
   slug: appsignal-trust-center
   summary_line: ISO 27001, HIPAA, GDPR
 slug: appsignal

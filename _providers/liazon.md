@@ -27,7 +27,7 @@ name: Liazon
 nav: Providers
 network: true
 overview: Liazon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, Employee Benefits, Insurance, and Health Insurance.
-random_paper: 5
+random_paper: 3
 security:
 - kind: domain-security
   name: Liazon Domain Security

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only real-time cricket data API. 51 operations on the apiv5 tier (30 on apiv3), all reads, served from https://apicricketchampion.in/apiv{3|4|5}/ with an opaque API token as the final path segmen
@@ -103,6 +107,21 @@ common:
   title: ''
   type: Pricing
   url: https://latiyalinfotech.com/cricket-live-line-api-pricing/
+- group: commercial
+  href: https://artifacts.apis.io/latiyalinfotech/terms/latiyalinfotech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/latiyalinfotech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/latiyalinfotech/privacy/latiyalinfotech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/latiyalinfotech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/latiyalinfotech/eligibility/latiyalinfotech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/latiyalinfotech-eligibility.yml
 created: '2026-08-31'
 description: 'Latiyal Infotech Private Limited (CIN U72200RJ2022PTC084893) is a software development company in Kuchera, Rajasthan, India that builds mobile and web applications and sells one API product of its own: the Cricket Live Line API. The feed covers 108+ cricket leagues -- international, women''s, franchise league, domestic, T10 and local -- and returns ball-by-ball live match state, scorecards, commentary, playing XI and impact players, squads, points tables, over-by-over and probability history, player and team rankings, venue scoring patterns and cricket news. It is a read-only, poll-driven REST feed hosted at apicricketchampion.in and sold in four monthly INR tiers direct or in four USD tiers through RapidAPI. The published machine-readable contract is a pair of first-party Postman collections; there is no OpenAPI, no event surface and no agent surface.'
 image: https://latiyalinfotech.com/wp-content/uploads/2023/06/cropped-favicon-270x270.png
@@ -114,21 +133,32 @@ network: true
 overview: 'Latiyal Infotech is listed with 1 API on the [APIs.io](https://apis.io/) network: Cricket Live Line API. Tagged areas include Cricket, Sports, Live Scores, Sports Data, and Odds.
 
 
-  Latiyal Infotech''s developer surface includes engineering blog, support, pricing, and 8 more developer resources.'
+  Latiyal Infotech''s developer surface includes engineering blog, support, pricing, and 11 more developer resources.'
 plans:
-- name: Latiyalinfotech Plans Pricing
+- name: Latiyal Infotech Plans Pricing
   plan_count: 8
   slug: latiyalinfotech-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Latiyalinfotech Rate Limits
+  name: Latiyal Infotech Rate Limits
   slug: latiyalinfotech-rate-limits
 score:
   band: thin
-  composite: 34.1
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 32.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.54
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -136,12 +166,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -149,7 +179,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 34.1
+  previous_composite: 32.5
   provenance:
     conformance: derived
     mcp: derived
@@ -158,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/latiyalinfotech/latiyalinfotech-2026-09-02T150217.png
 security:
 - kind: authentication
-  name: Latiyalinfotech Authentication
+  name: Latiyal Infotech Authentication
   slug: latiyalinfotech-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Latiyalinfotech Domain Security
+  name: Latiyal Infotech Domain Security
   slug: latiyalinfotech-domain-security
   summary_line: TLSv1.3
 slug: latiyalinfotech

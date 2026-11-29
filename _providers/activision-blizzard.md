@@ -18,7 +18,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -27,33 +26,40 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 2
   human_in_the_loop: 0
   name: Activision Blizzard Agentic Access
-  operation_count: 17
+  operation_count: 268
   slug: activision-blizzard-agentic-access
-  summary_line: 17 operations
+  summary_line: 268 operations · 2 acting
 api_count: 1
 apis:
+- description: Protocol Buffers definition of the StarCraft II API used by bots and AI agents to control the StarCraft II game client, published by Blizzard in the Blizzard/s2client-proto GitHub repository. Requests
+  name: StarCraft II Client Protocol (s2client-proto)
+  slug: starcraft-ii-client-protocol
 - baseURL: https://oauth.battle.net
   baseurl_source: declared
   description: Battle.net account and user profile APIs
@@ -459,7 +465,7 @@ apis:
   description: The WoW Token API API from Activision Blizzard — 1 operation(s) for wow token api.
   name: Activision Blizzard WoW Token API
   slug: activision-blizzard-wow-token-api-api
-artifact_total: 151
+artifact_total: 152
 collections:
 - collection_type: open
   name: Activision Blizzard Battle.net Account API
@@ -480,6 +486,61 @@ collections:
   name: Activision Blizzard Battle.net Account World of Warcraft API
   slug: open-activision-blizzard-world-of-warcraft-api
 common:
+- group: design
+  href: https://artifacts.apis.io/activision-blizzard/data-model/activision-blizzard-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/activision-blizzard-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/activision-blizzard/errors/activision-blizzard-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/activision-blizzard-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-ui.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-ui.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-spatial.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-spatial.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-score.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-score.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-raw.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-raw.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-query.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-query.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-error.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-error.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-debug.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-debug.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-data.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-data.proto
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/grpc/activision-blizzard-s2client-common.proto
+  title: ''
+  type: Protobuf
+  url: grpc/activision-blizzard-s2client-common.proto
 - group: agent
   href: https://artifacts.apis.io/activision-blizzard/well-known/activision-blizzard-well-known.yml
   title: ''
@@ -630,6 +691,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.activisionblizzard.com/legal/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/activision-blizzard/privacy/activision-blizzard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/activision-blizzard-privacy-policy.yml
 created: '2026-05-04'
 description: Activision Blizzard is a global video game developer and publisher producing franchises including Call of Duty, World of Warcraft, Diablo, Overwatch, and Candy Crush across console, PC, and mobile platforms. Through the Battle.net Community Developer Portal it publishes free OAuth 2.0-secured game data, community and profile APIs for World of Warcraft (retail and Classic), Diablo III, Hearthstone and StarCraft II. Part of Microsoft Gaming since 2023.
 examples:
@@ -807,13 +873,13 @@ modified: '2026-11-04'
 name: Activision Blizzard
 nav: Providers
 network: true
-overview: 'Activision Blizzard publishes 81 API contracts indexed on the [APIs.io](https://apis.io/) network, including Battle.net Battle.net OAuth API, Battle.net Diablo III API, Battle.net Hearthstone API, and 78 more. Tagged areas include Fortune 1000, Video Games, Gaming, Entertainment, and Game Publisher.
+overview: 'Activision Blizzard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including Battle.net Battle.net OAuth API, Battle.net Diablo III API, Battle.net Hearthstone API, and 79 more. Tagged areas include Fortune 1000, Video Games, Gaming, Entertainment, and Game Publisher.
 
 
   The Activision Blizzard catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Activision Blizzard''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, API reference, and 26 more developer resources.'
+  Activision Blizzard''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, API reference, and 38 more developer resources.'
 plans:
 - name: Activision Blizzard Plans Pricing
   plan_count: 0
@@ -834,7 +900,7 @@ press:
 - date: ''
   title: Activision Blizzard and Google Enter Into Multi-year ...
   url: https://www.googlecloudpresscorner.com/2020-01-24-Activision-Blizzard-and-Google-Enter-Into-Multi-year-Strategic-Relationship-to-Power-New-Player-Experiences
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Activision Blizzard Rate Limits
@@ -852,16 +918,16 @@ rules:
     warn: 3
   slug: activision-blizzard-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Activision Blizzard API Rules
-  rule_count: 58
+  rule_count: 69
   severity_counts:
-    error: 49
+    error: 54
     hint: 0
     info: 1
-    warn: 8
+    warn: 14
   slug: activision-blizzard-rules
 - authorship: generated
   effective_rule_count: 69
@@ -882,23 +948,40 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 33.0
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.43
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.4
+    artifact_dirs: 35
+    catalog_earned: 69.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.6
+    catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 31.8
-    contract_quality: 27.7
-    developer_ergonomics: 30.4
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 20.9
+    contract_quality: 30.7
+    developer_ergonomics: 23.2
+    discoverability: 57.1
+    operational_transparency: 33.3
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -914,14 +997,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/activision-blizzard/activision-blizzard-2026-06-20T164248.png
 security:
 - kind: authentication

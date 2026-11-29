@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -82,6 +86,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zentist-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/zentist/privacy/zentist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zentist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zentist/compliance/zentist-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zentist-compliance.yml
 created: '2026-07-17'
 description: Zentist is a cloud-based revenue cycle management (RCM) platform built specifically for dental support organizations (DSOs) and multi-location dental practices. Its flagship product, Remit AI, uses artificial intelligence to automate electronic remittance advice (ERA) and explanation of benefits (EOB) parsing, payment posting, denial and adjustment categorization, and claims status tracking, while Cavi AR drives intelligent accounts-receivable follow-up. Executive dashboards deliver practice-level and organization-wide analytics. Trusted by more than 400 DSOs, Zentist reports doubling RCM productivity and cutting the cash-to-claim cycle in half within the first 100 days. This profile is maintained in the API Evangelist network; Zentist operates as a login-gated SaaS application with no public developer API surface at this time.
 image: https://avatars.githubusercontent.com/u/64710498?v=4
@@ -97,13 +111,24 @@ network: true
 overview: 'Zentist is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Dental, Revenue Cycle Management, Healthcare IT, and Claims Processing.
 
 
-  Zentist''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
-random_paper: 17
+  Zentist''s developer surface includes engineering blog, signup flow, support, and 9 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 11.5
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 16.6
+      score: 7.4
+      weight: 0.15
+    base: 13.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.45
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,13 +136,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 51.7
-    operational_transparency: 2.6
-  previous_composite: 11.5
+    discoverability: 58.3
+    operational_transparency: 4.8
+  previous_composite: 12.5
   provenance:
     mcp: first-party
   regulatory:
@@ -125,9 +150,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

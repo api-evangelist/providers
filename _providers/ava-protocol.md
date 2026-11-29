@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 15
   human_in_the_loop: 0
   name: Ava Protocol Agentic Access
   operation_count: 32
   slug: ava-protocol-agentic-access
-  summary_line: 32 operations · 16 acting
+  summary_line: 32 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://gateway.avaprotocol.org/api/v1
@@ -282,6 +286,21 @@ common:
   title: ''
   type: Discord
   url: https://discord.gg/7W9UDvsbwh
+- group: commercial
+  href: https://artifacts.apis.io/ava-protocol/terms/ava-protocol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ava-protocol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ava-protocol/privacy/ava-protocol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ava-protocol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ava-protocol/eligibility/ava-protocol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ava-protocol-eligibility.yml
 created: '2026-07-17'
 description: Ava Protocol is an AI-powered onchain automation platform for Ethereum and L2s (Base, Soneium), and the evolution of the OAK Network Substrate automation parachain. Users create "workflows" that connect triggers (scheduled time, price conditions, onchain events, or manual) to actions (swaps, transfers, contract calls, notifications) and run them non-custodially from scoped smart wallets — the user always approves before execution. Verifiable execution is provided by an EigenLayer AVS (Actively Validated Service). Developers integrate through a public REST API (the AVS aggregator gateway) and a TypeScript SDK, authenticating with a JWT bearer token obtained via wallet signature (EIP-191) or an operator-minted key.
 image: https://avaprotocol.org/image/open-graph/index.jpg
@@ -290,14 +309,14 @@ modified: '2026-07-18'
 name: Ava Protocol
 nav: Providers
 network: true
-overview: 'Ava Protocol publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Executions API, Health API, and 7 more. Tagged areas include Company, Fintech, Blockchain, DeFi, and Automation.
+overview: 'Ava Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auth API, Executions API, Health API, and 7 more. Tagged areas include Company, Fintech, Blockchain, DeFi, and Automation.
 
 
   The Ava Protocol catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ava Protocol''s developer surface includes authentication, sandbox, CLI, documentation, API reference, getting-started guide, engineering blog, and 26 more developer resources.'
-random_paper: 15
+  Ava Protocol''s developer surface includes authentication, sandbox, CLI, documentation, API reference, getting-started guide, engineering blog, and 29 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -313,9 +332,26 @@ rules:
   slug: ava-protocol-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.18
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -323,13 +359,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 42.2
+    contract_quality: 48.7
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 45.2
+    operational_transparency: 4.8
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +381,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

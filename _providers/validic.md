@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -69,8 +73,8 @@ apis:
   description: Event-based webhook delivery to a customer endpoint.
   name: Validic Push Service API
   slug: validic-push-service-api
-- baseURL: https://streams.v2.validic.com
-  baseurl_source: declared
+- baseURL: https://api.v2.validic.com
+  baseurl_source: contract
   description: Server-Sent Events stream of organization-wide health events.
   name: Validic Streaming API
   slug: validic-streaming-api
@@ -92,8 +96,8 @@ apis:
   description: The Organizations API from Validic — 15 operation(s) for organizations.
   name: Validic Organizations API
   slug: validic-organizations-api
-- baseURL: https://api.v2.validic.com
-  baseurl_source: declared
+- baseURL: https://streams.v2.validic.com
+  baseurl_source: contract
   description: The Streams API from Validic — 1 operation(s) for streams.
   name: Validic Streams API
   slug: validic-streams-api
@@ -287,6 +291,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/validic-streaming-resources-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/validic/terms/validic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/validic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/validic/privacy/validic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/validic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/validic/eligibility/validic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/validic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/validic/data-license/validic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/validic-data-license.yml
 created: '2026-07-05'
 description: Validic is an enterprise health-data platform that connects patient-recorded data from digital health applications, medical devices, and wearables to healthcare organizations. Its Inform API and Mobile SDK provision users against an organization, present a hosted Marketplace for connecting API/cloud and Bluetooth sources, and return standardized health observations - CGM, intraday activity, point-in-time measurements, nutrition, sleep, daily summaries, and workouts. Validic also manages cellular-enabled devices, exposes connection-event history, and delivers data in real time through a Server-Sent Events Streaming API and a webhook Push Service. The platform is HITRUST-certified and HIPAA-compliant. Requests authenticate with an organization access token passed as the token query parameter over HTTPS.
 finops:
@@ -303,18 +327,18 @@ modified: '2026-08-15'
 name: Validic
 nav: Providers
 network: true
-overview: 'Validic publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Marketplace & Connections API, Observations & Data API, and 7 more. Tagged areas include Health Data, Digital Health, Wearables, Remote Patient Monitoring, and Health IoT.
+overview: 'Validic publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Devices API, Marketplace & Connections API, Observations & Data API, and 7 more. Tagged areas include Health Data, Digital Health, Wearables, Remote Patient Monitoring, and Health IoT.
 
 
   The Validic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Validic''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 28 more developer resources.'
+  Validic''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 32 more developer resources.'
 plans:
 - name: Validic Plans Pricing
   plan_count: 4
   slug: validic-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Validic Rate Limits
@@ -334,23 +358,46 @@ rules:
   slug: validic-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 12.1
+      score: 28.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.1
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 13.6
-    contract_quality: 37.4
+    contract_quality: 38.4
     developer_ergonomics: 73.8
     discoverability: 78.6
-    operational_transparency: 73.7
-  previous_composite: 58.5
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -366,9 +413,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

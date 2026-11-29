@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 127
   human_in_the_loop: 0
@@ -174,7 +178,7 @@ apis:
   description: The watchqueries API from Opoint — 2 operation(s) for watchqueries.
   name: Opoint Watchqueries API
   slug: opoint-watchqueries-api
-artifact_total: 44
+artifact_total: 104
 common:
 - group: other
   href: https://artifacts.apis.io/opoint/capabilities/opoint-capability-edges.yml
@@ -312,6 +316,11 @@ common:
   title: ''
   type: Login
   url: https://portal.opoint.com/
+- group: other
+  href: https://artifacts.apis.io/opoint/privacy/opoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opoint-privacy-policy.yml
 created: '2026-10-07'
 description: Opoint is a Copenhagen-based real-time global news data provider in the Infomedia group. It crawls news from more than 250,000 online sources in 135 languages, and sells that data to media-monitoring, compliance (adverse media, AML/KYC, due diligence), financial-services and business-intelligence buyers. Developers reach it through the Opoint REST API on api.opoint.com (archive Search, StoredSearch near-real-time feeds, Alerts, Profiles, Tags, Tracking of press releases, Analytics, Trends), the SafeFeed pull feed on feed.opoint.com, and a suggestion server on suggest.api.opoint.com that translates names and URLs into filter ids, with enrichment such as topics and entities, readership estimates and sentiment. An OpenAPI 3.1 contract is served at api.opoint.com/schema/ and a Python client library is published on PyPI.
 image: https://opoint.com/wp-content/uploads/fallback-home.png
@@ -322,18 +331,198 @@ json_schemas:
 - name: Agreement
   property_count: 14
   slug: opoint-agreement
+- name: AlertCountResponse
+  property_count: 1
+  slug: opoint-alert-count-response
 - name: AlertDetail
   property_count: 22
   slug: opoint-alert-detail
+- name: AlertHistoryItem
+  property_count: 1
+  slug: opoint-alert-history-item
+- name: AlertMails
+  property_count: 4
+  slug: opoint-alert-mails
+- name: AnalyticsReport
+  property_count: 15
+  slug: opoint-analytics-report
+- name: ArticleReference
+  property_count: 28
+  slug: opoint-article-reference
+- name: AsyncReportCreateResponse
+  property_count: 2
+  slug: opoint-async-report-create-response
+- name: CustomerDetail
+  property_count: 10
+  slug: opoint-customer-detail
+- name: Customer
+  property_count: 3
+  slug: opoint-customer
+- name: CustomerUsageListResponse
+  property_count: 2
+  slug: opoint-customer-usage-list-response
+- name: CustomerUsageResponse
+  property_count: 3
+  slug: opoint-customer-usage-response
+- name: FindArticle
+  property_count: 4
+  slug: opoint-find-article
+- name: FolderSortRequestBody
+  property_count: 2
+  slug: opoint-folder-sort-request-body
+- name: FolderViewCreate
+  property_count: 9
+  slug: opoint-folder-view-create
+- name: FolderViewDetail
+  property_count: 10
+  slug: opoint-folder-view-detail
+- name: FolderView
+  property_count: 9
+  slug: opoint-folder-view
+- name: GlueSearch
+  property_count: 3
+  slug: opoint-glue-search
+- name: IFMLogin
+  property_count: 4
+  slug: opoint-ifmlogin
+- name: invite_direct_post_response
+  property_count: 2
+  slug: opoint-invite-direct-post-response
+- name: License
+  property_count: 6
+  slug: opoint-license
+- name: ListNotifications
+  property_count: 4
+  slug: opoint-list-notifications
+- name: MailLookup
+  property_count: 3
+  slug: opoint-mail-lookup
+- name: MailStats
+  property_count: 7
+  slug: opoint-mail-stats
+- name: MostImportantFails
+  property_count: 4
+  slug: opoint-most-important-fails
+- name: MultiUserInvitation
+  property_count: 9
+  slug: opoint-multi-user-invitation
+- name: MultiUserInvitePaginated
+  property_count: 4
+  slug: opoint-multi-user-invite-paginated
+- name: Notification
+  property_count: 4
+  slug: opoint-notification
+- name: OpointUser
+  property_count: 8
+  slug: opoint-opoint-user
+- name: PatchedCustomerDetail
+  property_count: 10
+  slug: opoint-patched-customer-detail
+- name: PatchedFolderViewDetail
+  property_count: 10
+  slug: opoint-patched-folder-view-detail
+- name: PatchedMultiUserInvitation
+  property_count: 9
+  slug: opoint-patched-multi-user-invitation
+- name: PatchedNotification
+  property_count: 4
+  slug: opoint-patched-notification
+- name: PatchedReportUpdate
+  property_count: 12
+  slug: opoint-patched-report-update
+- name: PatchedSafefeed
+  property_count: 16
+  slug: opoint-patched-safefeed
 - name: PatchedSiteRequest
   property_count: 24
   slug: opoint-patched-site-request
+- name: PatchedStoredSearchPatch
+  property_count: 7
+  slug: opoint-patched-stored-search-patch
 - name: ProfileDetail
   property_count: 31
   slug: opoint-profile-detail
+- name: Remaining_invites_response_old
+  property_count: 1
+  slug: opoint-remaining-invites-response-old
+- name: Remaining_invites_response
+  property_count: 2
+  slug: opoint-remaining-invites-response
+- name: Report
+  property_count: 11
+  slug: opoint-report
+- name: ReportUpdate
+  property_count: 12
+  slug: opoint-report-update
+- name: Resend_email_response
+  property_count: 1
+  slug: opoint-resend-email-response
+- name: Response
+  property_count: 1
+  slug: opoint-response
+- name: SafefeedLastId
+  property_count: 2
+  slug: opoint-safefeed-last-id
+- name: SafefeedLogResponse
+  property_count: 2
+  slug: opoint-safefeed-log-response
+- name: Safefeed
+  property_count: 16
+  slug: opoint-safefeed
+- name: SafefeedStats
+  property_count: 5
+  slug: opoint-safefeed-stats
+- name: ScheduleItemDelay
+  property_count: 3
+  slug: opoint-schedule-item-delay
+- name: SearchArticles
+  property_count: 4
+  slug: opoint-search-articles
+- name: SearchResponse
+  property_count: 1
+  slug: opoint-search-response
+- name: SearchResultSchema
+  property_count: 1
+  slug: opoint-search-result-schema
+- name: Search
+  property_count: 5
+  slug: opoint-search
+- name: SingleUserInvitation
+  property_count: 12
+  slug: opoint-single-user-invitation
+- name: SingleUserInvitePaginated
+  property_count: 4
+  slug: opoint-single-user-invite-paginated
 - name: SiteRequest
   property_count: 24
   slug: opoint-site-request
+- name: StoredSearchDetail
+  property_count: 7
+  slug: opoint-stored-search-detail
+- name: StoredSearchPatch
+  property_count: 7
+  slug: opoint-stored-search-patch
+- name: StoredSearch
+  property_count: 6
+  slug: opoint-stored-search
+- name: SupportIssue
+  property_count: 13
+  slug: opoint-support-issue
+- name: TagReportSearch
+  property_count: 2
+  slug: opoint-tag-report-search
+- name: Topic
+  property_count: 11
+  slug: opoint-topic
+- name: TopicUpdate
+  property_count: 11
+  slug: opoint-topic-update
+- name: TotalStatusesPaginated
+  property_count: 3
+  slug: opoint-total-statuses-paginated
+- name: UserInvitationSearch
+  property_count: 4
+  slug: opoint-user-invitation-search
 jsonld:
 - class_count: 120
   name: Opoint Context
@@ -348,18 +537,18 @@ modified: '2026-10-07'
 name: Opoint
 nav: Providers
 network: true
-overview: 'Opoint publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Alert Info API, Alerts API, and 23 more. Tagged areas include Company, News, News Data, Media Monitoring, and Search.
+overview: 'Opoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Agreements API, Alert Info API, Alerts API, and 23 more. Tagged areas include Company, News, News Data, Media Monitoring, and Search.
 
 
   The Opoint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Opoint''s developer surface includes support, authentication, documentation, API reference, getting-started guide, engineering blog, and 23 more developer resources.'
+  Opoint''s developer surface includes support, authentication, documentation, API reference, getting-started guide, engineering blog, and 24 more developer resources.'
 plans:
 - name: Opoint Plans Pricing
   plan_count: 0
   slug: opoint-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Opoint Rate Limits
@@ -378,23 +567,40 @@ rules:
     warn: 1
   slug: opoint-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.99
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 63.4
-    developer_ergonomics: 38.7
+    contract_quality: 71.1
+    developer_ergonomics: 56.5
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -403,7 +609,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 44.2
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,10 +625,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

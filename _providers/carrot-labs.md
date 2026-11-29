@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The SuperPenguin platform tracks and attributes AI spend per request, per customer, per feature, and per prompt version across 14+ LLM, speech, and gateway providers. Access is via first-party Python '
@@ -145,6 +149,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/carrot-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/carrot-labs/terms/carrot-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carrot-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carrot-labs/privacy/carrot-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carrot-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carrot-labs/eligibility/carrot-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carrot-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carrot-labs/ai-preferences/carrot-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carrot-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carrot-labs/data-license/carrot-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carrot-labs-data-license.yml
 created: '2026-07-17'
 description: Carrot Labs is the company behind SuperPenguin, an AI spend intelligence platform that tracks, attributes, and forecasts spending across 14+ LLM, speech, and gateway providers including OpenAI, Anthropic, Google Gemini, AWS Bedrock, Vercel AI Gateway, Deepgram, ElevenLabs, LiveKit, and LiteLLM. SuperPenguin provides per-request cost attribution (by customer, feature, team, environment, prompt key, and prompt version), a multi-provider spend dashboard, prompt version analytics, engineering ROI via Cursor pull-request cost attribution, billing reconciliation against actual provider invoices, and spend alerts over Slack, email, or Discord. It ships lightweight first-party Python (`pip install superpenguin`) and TypeScript (`npm install @superpenguin/js`) SDKs that wrap native provider clients, add sub-10ms overhead, and capture cost metadata without storing prompt or response content by default. Carrot Labs is a Y Combinator (Winter 2026) company based in San Francisco.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/carrot-labs.png
@@ -156,17 +185,28 @@ network: true
 overview: 'Carrot Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, FinOps, AIOps, and Cost Management.
 
 
-  Carrot Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 15 more developer resources.'
+  Carrot Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 20 more developer resources.'
 plans:
 - name: Carrot Labs Plans Pricing
   plan_count: 4
   slug: carrot-labs-plans-pricing
-random_paper: 10
+random_paper: 22
 score:
   band: thin
-  composite: 33.9
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 33.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.32
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -174,7 +214,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 59.5
@@ -187,15 +227,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.9
+  previous_composite: 33.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

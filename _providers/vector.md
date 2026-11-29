@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,6 +61,14 @@ apis:
   baseurl_source: declared
   description: Health check endpoints for load balancers and Kubernetes probes.
   name: Vector Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check whether Vector is running
+    question: Is my Vector instance up and running?
+  - id: headHealth
+    intent: Lightweight health check without a body
+    question: Can I ping Vector for a health check without getting a response body?
+  phrasing_ops: 2
   slug: vector-health-api
 artifact_total: 39
 collections:
@@ -228,7 +240,7 @@ plans:
 - name: Vector Plans Pricing
   plan_count: 3
   slug: vector-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Vector Rate Limits
@@ -259,9 +271,25 @@ rules:
   slug: vector-spectral-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 1.62
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.91
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
@@ -269,16 +297,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 21.7
+    contract_quality: 25.1
     developer_ergonomics: 16.7
     discoverability: 62.5
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 24.3
+  previous_composite: 23.9
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

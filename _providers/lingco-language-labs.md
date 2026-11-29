@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 7.6
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Lingco Classroom is registered in an LMS as an IMS/1EdTech LTI 1.3 tool. The platform performs an OIDC third-party-initiated login against Lingco's initiation endpoint, launches into the target link U
@@ -121,6 +125,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lingco-language-labs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lingco-language-labs/terms/lingco-language-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lingco-language-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lingco-language-labs/privacy/lingco-language-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lingco-language-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lingco-language-labs/eligibility/lingco-language-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lingco-language-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lingco-language-labs/ai-preferences/lingco-language-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lingco-language-labs-ai-preferences.yml
 created: '2026-07-17'
 description: 'Lingco Language Labs, Inc. is a Delaware-incorporated education technology company operating Lingco Classroom, a cloud language-learning platform used by schools and universities. Lingco pairs a library of pre-built, customizable world-language content with an instructor platform for building courses, assigning activities and tracking learner outcomes. Lingco publishes no general-purpose public developer API; its integration surface is standards-based education interoperability: an IMS/1EdTech LTI 1.3 tool (OIDC third-party-initiated login, JWKS, Assignment and Grade Services and Names and Role Provisioning Services) hosted at class.lingco.io, OneRoster v1.1 rostering via REST or SFTP CSV, a Canvas API client integration, and SSO with Google Classroom, Schoology and Clever.'
 image: https://www.lingco.io/og-image.png
@@ -132,13 +156,24 @@ network: true
 overview: 'Lingco Language Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Language Learning, and LMS.
 
 
-  Lingco Language Labs'' developer surface includes documentation, support, authentication, and 14 more developer resources.'
-random_paper: 12
+  Lingco Language Labs'' developer surface includes documentation, support, authentication, and 18 more developer resources.'
+random_paper: 4
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    base: 25.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.2
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -146,13 +181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 25.1
+    operational_transparency: 11.9
+  previous_composite: 26.2
   provenance:
     conformance: first-party
   regulatory:
@@ -160,9 +195,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

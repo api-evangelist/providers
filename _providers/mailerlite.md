@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 3
   human_in_the_loop: 0
-  name: Mailerlite Agentic Access
-  operation_count: 21
+  name: MailerLite Agentic Access
+  operation_count: 6
   slug: mailerlite-agentic-access
-  summary_line: 21 operations · 10 acting
+  summary_line: 6 operations · 3 acting
 api_count: 1
 apis:
 - description: 'The MailerLite Classic API serves legacy MailerLite Classic accounts. New integrations should target the current API at connect.mailerlite.com. Corrected 2026-08-13: the Classic documentation host is '
@@ -60,6 +64,26 @@ apis:
   baseurl_source: declared
   description: The webhook API from MailerLite — 3 operation(s) for webhook.
   name: MailerLite Webhook API
+  phrasing_intents:
+  - id: createWebhook
+    intent: List webhooks
+    question: Which webhooks are set up for my account?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I send MailerLite events to my own server?
+  - id: showWebhookById
+    intent: Get a webhook
+    question: What URL and event does a specific webhook use?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  - id: getCountOfWebhooks
+    intent: Count webhooks
+    question: How many webhooks do I have set up?
+  phrasing_ops: 6
   slug: mailerlite-webhook-api
 artifact_total: 24
 asyncapis:
@@ -338,12 +362,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mailerlite.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/mailerlite/terms/mailerlite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailerlite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailerlite/privacy/mailerlite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailerlite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailerlite/compliance/mailerlite-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mailerlite-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mailerlite/eligibility/mailerlite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailerlite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailerlite/ai-preferences/mailerlite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailerlite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailerlite/data-license/mailerlite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailerlite-data-license.yml
 created: '2026-05-08'
 description: MailerLite is an email marketing and automation platform used by creators, e-commerce sellers and small businesses to build lists, send campaigns and run behavioural automations. The current REST API at connect.mailerlite.com exposes subscribers, groups, segments, custom fields, campaigns, automations, forms, webhooks, batching, and a full e-commerce surface (shops, products, categories, customers, orders, carts) that drives abandoned-cart and post-purchase automations. Authentication is a bearer API key minted in the dashboard; responses are cursor-paginated and the API version can be pinned with an X-Version date header. Alongside the REST API, MailerLite ships six official SDKs, a first-party Go CLI with an interactive TUI, a published Agent Skill, and a hosted OAuth-protected MCP server at mcp.mailerlite.com exposing roughly 76 tools to AI assistants. A legacy Classic API v2 still serves older accounts.
 finops:
 - has_sources: true
   method: derived
-  name: Mailerlite Finops
+  name: MailerLite Finops
   primary_unit: subscriber tier
   service_category: ''
   slug: mailerlite-finops
@@ -358,24 +412,24 @@ modified: '2026-08-13'
 name: MailerLite
 nav: Providers
 network: true
-overview: 'MailerLite publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhook API, and 1 more. Tagged areas include Email Marketing, Automation, Newsletters, Subscribers, and Campaigns.
+overview: 'MailerLite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Webhook API, and 1 more. Tagged areas include Email Marketing, Automation, Newsletters, Subscribers, and Campaigns.
 
 
   The MailerLite catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MailerLite''s developer surface includes authentication, developer portal, pricing, CLI, documentation, API reference, getting-started guide, and 46 more developer resources.'
+  MailerLite''s developer surface includes authentication, developer portal, pricing, CLI, documentation, API reference, getting-started guide, and 52 more developer resources.'
 plans:
-- name: Mailerlite Plans Pricing
+- name: MailerLite Plans Pricing
   plan_count: 4
   slug: mailerlite-plans-pricing
-- name: Mailerlite Price Estimates
+- name: MailerLite Price Estimates
   plan_count: 0
   slug: mailerlite-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Mailerlite Rate Limits
+  name: MailerLite Rate Limits
   slug: mailerlite-rate-limits
 rules:
 - authorship: generated
@@ -392,28 +446,45 @@ rules:
   slug: mailerlite-asyncapi-spectral-rules
 score:
   band: exemplar
-  composite: 71.2
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.31
+      facet: regulatory
+      mean: 20.4
+      score: 35.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.4
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 63.8
     catalog_earned_first_party: 20.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 29.5
     contract_quality: 53.6
     developer_ergonomics: 88.1
     discoverability: 75.0
-    operational_transparency: 57.9
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.1
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,8 +505,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -443,19 +514,19 @@ score:
 screenshot: https://apis.io/screenshots/mailerlite/mailerlite-2026-06-20T184854.png
 security:
 - kind: authentication
-  name: Mailerlite Authentication
+  name: MailerLite Authentication
   slug: mailerlite-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Mailerlite Domain Security
+  name: MailerLite Domain Security
   slug: mailerlite-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mailerlite Vulnerability Disclosure
+  name: MailerLite Vulnerability Disclosure
   slug: mailerlite-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Mailerlite Trust Center
+  name: MailerLite Trust Center
   slug: mailerlite-trust-center
   summary_line: ISO/IEC 27001:2022, PCI DSS, GDPR, EU-U.S. Data Privacy Framework, Swiss-U.S. Data Privacy Framework, UK Extension to the EU-U.S. Data Privacy Framework
 skill_count: 1

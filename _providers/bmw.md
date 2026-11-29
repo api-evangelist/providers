@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The BMW Vehicle Identification API allows users to access detailed information about BMW vehicles by inputting their unique vehicle identification number (VIN). Provides essential data about a vehicle
@@ -116,12 +120,32 @@ common:
   title: ''
   type: Blog
   url: https://www.press.bmwgroup.com/global/rss
+- group: commercial
+  href: https://artifacts.apis.io/bmw/terms/bmw-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bmw-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bmw/eligibility/bmw-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bmw-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bmw/ai-preferences/bmw-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bmw-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bmw/data-license/bmw-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bmw-data-license.yml
 created: '2025-02-08'
 description: BMW is a German multinational company specializing in manufacturing luxury vehicles and motorcycles. BMW provides automotive data APIs through the Aftersales Online System (AOS) portal and the BMW Open Data Platform, enabling dealers, repair shops, and developers to access vehicle identification, maintenance, technical campaign, pricing, and diagnostic data.
 finops:
 - has_sources: false
   method: generated
-  name: Bmw Finops
+  name: BMW Finops
   primary_unit: request
   service_category: API
   slug: bmw-finops
@@ -135,21 +159,32 @@ network: true
 overview: 'BMW is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automobiles, Cars, Vehicles, Automotive, and Connected Vehicles.
 
 
-  BMW''s developer surface includes developer portal, getting-started guide, support, pricing, engineering blog, and 8 more developer resources.'
+  BMW''s developer surface includes developer portal, getting-started guide, support, pricing, engineering blog, and 12 more developer resources.'
 plans:
-- name: Bmw Plans Pricing
+- name: BMW Plans Pricing
   plan_count: 3
   slug: bmw-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Bmw Rate Limits
+  name: BMW Rate Limits
   slug: bmw-rate-limits
 score:
   band: emerging
-  composite: 20.2
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 22.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.54
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -157,26 +192,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.2
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,7 +221,7 @@ score:
 screenshot: https://apis.io/screenshots/bmw/bmw-2026-06-20T173545.png
 security:
 - kind: domain-security
-  name: Bmw Domain Security
+  name: BMW Domain Security
   slug: bmw-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bmw

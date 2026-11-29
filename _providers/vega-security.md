@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -130,6 +134,11 @@ common:
   title: ''
   type: Partners
   url: https://vega.io/partners
+- group: other
+  href: https://artifacts.apis.io/vega-security/privacy/vega-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vega-security-privacy-policy.yml
 created: '2026-07-17'
 description: Vega (vega.io) is an AI-native security operations platform that bills itself as the operating system for agentic SecOps in the post-SIEM era. Its Security Analytics Mesh (SAM) federates queries across security data sources in place -- with no ingestion, migration, or egress -- and powers agentic detection engineering, autonomous alert triage, and security analytics, continuously assessing detection coverage against MITRE ATT&CK. Backed by Accel. The product app and documentation are login-gated and no public API surface has been published yet.
 image: https://cdn.prod.website-files.com/68791f04ead01339340acbbe/687e5eab154f5a8607c2f647_webclip.png
@@ -145,13 +154,24 @@ network: true
 overview: 'Vega Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Security Operations, SIEM, and AI Agents.
 
 
-  Vega Security''s developer surface includes engineering blog, documentation, and 18 more developer resources.'
-random_paper: 8
+  Vega Security''s developer surface includes engineering blog, documentation, and 19 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 17.8
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 17.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.66
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,13 +179,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.0
-    operational_transparency: 18.4
-  previous_composite: 17.8
+    operational_transparency: 19.0
+  previous_composite: 17.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -178,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

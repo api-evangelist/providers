@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 18
   human_in_the_loop: 0
-  name: Eth Zurich Agentic Access
-  operation_count: 78
+  name: ETH Zurich – Swiss Federal Institute of Technology Agentic Access
+  operation_count: 110
   slug: eth-zurich-agentic-access
-  summary_line: 78 operations
+  summary_line: 110 operations · 18 acting
 api_count: 8
 apis:
 - baseURL: https://api.library.ethz.ch/research-collection/v1/
@@ -560,20 +564,40 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/eth-zurich-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/eth-zurich/terms/eth-zurich-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eth-zurich-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eth-zurich/privacy/eth-zurich-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eth-zurich-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eth-zurich/eligibility/eth-zurich-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eth-zurich-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eth-zurich/data-license/eth-zurich-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eth-zurich-data-license.yml
 created: '2026-06-03'
 description: 'ETH Zurich (Eidgenössische Technische Hochschule Zürich) is Switzerland''s federal institute of technology, founded in 1855 and part of the ETH Domain. Unlike most of the university cohort, ETH operates a genuinely first-party programmable footprint rather than a set of vendor contracts running under its name. The ETH Library API Platform (api.library.ethz.ch) publishes seven documented OpenAPI 3.0 REST APIs — Discovery, ETHorama, Geo, Persons, Research Collection v1 and v2, and Vector — written and operated by ETH Library and specified in ETH''s own eth-library/opendata-apis repository. The Swiss National Supercomputing Centre (CSCS), an autonomous unit of ETH Zurich, operates FirecREST v2, an OAuth2-secured OpenAPI 3.1 REST interface to national HPC systems at api.cscs.ch. ETH also runs two live OAI-PMH endpoints on its own hosts (the Research Collection and e-rara), a Shibboleth SAML 2.0 Identity Provider whose metadata is published through SWITCHaai and eduGAIN, and 308
   federated service-provider entities — more than any other Swiss institution. What ETH does NOT publish is equally part of the record: there is no public API for the VVZ course catalogue (the widely used vvzapi.ch is a student project that states plainly it is not affiliated with or endorsed by ETH), no campus-life or facilities API, and no central institution-wide developer portal — the developer portal that exists belongs to ETH Library alone. Library discovery and open data reach the public through tenant relationships on platforms ETH does not operate: swisscovery (Ex Libris Alma/Primo via SLSP) and opendata.swiss (the Swiss federal CKAN).'
 examples:
 - key_count: 2
-  name: Eth Zurich Discovery Resources Example
+  name: ETH Zurich – Swiss Federal Institute of Technology Discovery Resources Example
   slug: eth-zurich-discovery-resources-example
 - key_count: 3
-  name: Eth Zurich Research Collection Search Example
+  name: ETH Zurich – Swiss Federal Institute of Technology Research Collection Search Example
   slug: eth-zurich-research-collection-search-example
 finops:
 - has_sources: true
   method: generated
-  name: Eth Zurich Finops
+  name: ETH Zurich – Swiss Federal Institute of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: eth-zurich-finops
@@ -584,7 +608,7 @@ json_schemas:
   property_count: 4
   slug: eth-zurich-research-collection-item
 json_structures:
-- name: Eth Zurich Research Collection Item Structure
+- name: ETH Zurich – Swiss Federal Institute of Technology Research Collection Item Structure
   property_count: 4
   slug: eth-zurich-research-collection-item-structure
 jsonld:
@@ -597,21 +621,21 @@ modified: '2026-08-19'
 name: ETH Zurich – Swiss Federal Institute of Technology
 nav: Providers
 network: true
-overview: 'ETH Zurich – Swiss Federal Institute of Technology publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bitstreams API, Collections API, Communities API, and 41 more. Tagged areas include University, Higher Education, Education, Switzerland, and ETH Domain.
+overview: 'ETH Zurich – Swiss Federal Institute of Technology publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Bitstreams API, Collections API, Communities API, and 41 more. Tagged areas include University, Higher Education, Education, Switzerland, and ETH Domain.
 
 
   The ETH Zurich – Swiss Federal Institute of Technology catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ETH Zurich – Swiss Federal Institute of Technology''s developer surface includes authentication, documentation, GitHub presence, engineering blog, API reference, support, and 37 more developer resources.'
+  ETH Zurich – Swiss Federal Institute of Technology''s developer surface includes authentication, documentation, GitHub presence, engineering blog, API reference, support, and 41 more developer resources.'
 plans:
-- name: Eth Zurich Plans Pricing
+- name: ETH Zurich – Swiss Federal Institute of Technology Plans Pricing
   plan_count: 2
   slug: eth-zurich-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Eth Zurich Rate Limits
+  name: ETH Zurich – Swiss Federal Institute of Technology Rate Limits
   slug: eth-zurich-rate-limits
 rules:
 - authorship: generated
@@ -637,10 +661,27 @@ rules:
     warn: 3
   slug: eth-zurich-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.97
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
@@ -648,12 +689,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 23.5
-    contract_quality: 54.7
+    contract_quality: 59.4
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -662,7 +703,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 37.6
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -677,8 +718,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -686,15 +727,15 @@ score:
 screenshot: https://apis.io/screenshots/eth-zurich/eth-zurich-2026-06-20T180834.png
 security:
 - kind: authentication
-  name: Eth Zurich Authentication
+  name: ETH Zurich – Swiss Federal Institute of Technology Authentication
   slug: eth-zurich-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Eth Zurich Domain Security
+  name: ETH Zurich – Swiss Federal Institute of Technology Domain Security
   slug: eth-zurich-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Eth Zurich Vulnerability Disclosure
+  name: ETH Zurich – Swiss Federal Institute of Technology Vulnerability Disclosure
   slug: eth-zurich-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: eth-zurich

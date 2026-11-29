@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -102,7 +106,7 @@ apis:
   description: 'This section describes the operations you can perform on time series sample data. ### Origin of Time Series data The Metasys system has two locations from which time series samples can be retrieved. T'
   name: Johnson Controls time series API
   slug: johnson-controls-time-series-api
-artifact_total: 27
+artifact_total: 43
 common:
 - group: other
   href: https://artifacts.apis.io/johnson-controls/capabilities/johnson-controls-capability-edges.yml
@@ -275,6 +279,31 @@ common:
   title: ''
   type: Newsroom
   url: https://www.johnsoncontrols.com/media-center/news
+- group: commercial
+  href: https://artifacts.apis.io/johnson-controls/terms/johnson-controls-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/johnson-controls-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/johnson-controls/privacy/johnson-controls-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/johnson-controls-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/johnson-controls/eligibility/johnson-controls-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/johnson-controls-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/johnson-controls/ai-preferences/johnson-controls-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/johnson-controls-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/johnson-controls/data-license/johnson-controls-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/johnson-controls-data-license.yml
 created: '2026-03-24'
 description: Johnson Controls is a global diversified technology and multi-industrial leader serving customers in over 150 countries, providing products, services, and solutions for buildings (HVAC, fire, security, building automation), energy storage, and connected building platforms (Metasys, OpenBlue). Its developer surface is the Metasys REST API, served by each customer's own Metasys site director and documented publicly (with a versioned OpenAPI reference) at jci-metasys.github.io/api-landing.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/johnson-controls.png
@@ -288,15 +317,63 @@ json_schemas:
 - name: audit
   property_count: 24
   slug: johnson-controls-audit
+- name: condition
+  property_count: 0
+  slug: johnson-controls-condition
+- name: effectivePermissions
+  property_count: 2
+  slug: johnson-controls-effective-permissions
 - name: Equipment
   property_count: 17
   slug: johnson-controls-equipment-item
 - name: equipmentPoints
   property_count: 5
   slug: johnson-controls-equipment-points
+- name: Object Tree
+  property_count: 3
+  slug: johnson-controls-get-objects-response
+- name: loginRequest
+  property_count: 2
+  slug: johnson-controls-login-request
 - name: networkDevice
   property_count: 26
   slug: johnson-controls-network-device
+- name: Samples
+  property_count: 6
+  slug: johnson-controls-objects-attribute-samples-response
+- name: points
+  property_count: 5
+  slug: johnson-controls-points
+- name: post-objects-request
+  property_count: 4
+  slug: johnson-controls-post-objects-request
+- name: Time Series Samples Retrieval Success
+  property_count: 8
+  slug: johnson-controls-repo-attribute-samples-response
+- name: Time Series Get Trended Object Retrieval Success
+  property_count: 5
+  slug: johnson-controls-repo-trended-object-response
+- name: Space
+  property_count: 12
+  slug: johnson-controls-schemas-space
+- name: spacesInTree
+  property_count: 2
+  slug: johnson-controls-spaces-in-tree
+- name: spaces
+  property_count: 5
+  slug: johnson-controls-spaces
+- name: Standard Error
+  property_count: 5
+  slug: johnson-controls-standard-error-message
+- name: Time series streaming subscription request payload
+  property_count: 1
+  slug: johnson-controls-time-series-streaming-subscription-request
+- name: Time Series Get Trended Attributes Retrieval Success
+  property_count: 3
+  slug: johnson-controls-trended-attributes-response
+- name: views
+  property_count: 0
+  slug: johnson-controls-views
 jsonld:
 - class_count: 62
   name: Johnson Controls Context
@@ -307,13 +384,13 @@ modified: '2026-10-20'
 name: Johnson Controls
 nav: Providers
 network: true
-overview: 'Johnson Controls publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Alarms API, Audits API, and 8 more. Tagged areas include Building Automation, Energy Storage, Fire & Security, HVAC, and Smart Buildings.
+overview: 'Johnson Controls publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Activities API, Alarms API, Audits API, and 8 more. Tagged areas include Building Automation, Energy Storage, Fire & Security, HVAC, and Smart Buildings.
 
 
   The Johnson Controls catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Johnson Controls'' developer surface includes CLI, changelog, getting-started guide, authentication, documentation, support, and 31 more developer resources.'
+  Johnson Controls'' developer surface includes CLI, changelog, getting-started guide, authentication, documentation, support, and 36 more developer resources.'
 plans:
 - name: Johnson Controls Plans Pricing
   plan_count: 0
@@ -334,7 +411,7 @@ press:
 - date: ''
   title: Johnson Controls expands AI features in OpenBlue digital ...
   url: https://www.johnsoncontrols.com/media-center/news/press-releases/2024/11/12/johnson-controls-expands-ai-features-in-openblue
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Johnson Controls Rate Limits
@@ -354,23 +431,40 @@ rules:
   slug: johnson-controls-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 13.2
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.06
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 59.7
-    developer_ergonomics: 41.1
-    discoverability: 74.1
-    operational_transparency: 15.8
-  previous_composite: 50.7
+    contract_quality: 65.2
+    developer_ergonomics: 54.2
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -386,10 +480,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

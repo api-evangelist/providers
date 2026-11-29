@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 276
   human_in_the_loop: 11
-  name: Vee3 Io Agentic Access
+  name: vee3-io Agentic Access
   operation_count: 539
   slug: vee3-io-agentic-access
   summary_line: 539 operations · 276 acting · 11 human-in-the-loop
@@ -187,7 +191,7 @@ apis:
   description: The youtube API from vee3-io — 19 operation(s) for youtube.
   name: vee3-io YouTube API
   slug: vee3-io-youtube-api
-artifact_total: 41
+artifact_total: 102
 common:
 - group: agent
   href: https://artifacts.apis.io/vee3-io/agentic-access/vee3-io-agentic-access.yml
@@ -314,28 +318,241 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vee3.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/vee3-io/terms/vee3-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vee3-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vee3-io/privacy/vee3-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vee3-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vee3-io/eligibility/vee3-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vee3-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vee3-io/ai-preferences/vee3-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vee3-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vee3-io/data-license/vee3-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vee3-io-data-license.yml
 created: '2026-10-31'
 description: Vee3 provides an all-in-one platform that gives AI agents real‑world capabilities they cannot perform on their own. It offers a single API and a growing catalog of over 269 tools, enabling agents to buy domains, conduct research, host websites, and post content. The platform continuously ships new capabilities without requiring integration changes, delivering a unified dashboard for managing these agent functions.
+finops:
+- has_sources: true
+  method: derived
+  name: vee3-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: vee3-io-finops
+  template: true
 image: https://vee3.io/brand/logo_white_black_bg.png
 json_schemas:
 - name: AdminAccountDetailResponse
   property_count: 21
   slug: vee3-io-admin-account-detail-response
+- name: AgentUploadFinalizeResponse
+  property_count: 4
+  slug: vee3-io-agent-upload-finalize-response
+- name: AgentUploadRetentionExpireResponse
+  property_count: 3
+  slug: vee3-io-agent-upload-retention-expire-response
+- name: ClerkSignUpDetail
+  property_count: 12
+  slug: vee3-io-clerk-sign-up-detail
+- name: CreateClerkEnterpriseConnectionRequest
+  property_count: 12
+  slug: vee3-io-create-clerk-enterprise-connection-request
+- name: CreatePortalApiKeyResponse
+  property_count: 12
+  slug: vee3-io-create-portal-api-key-response
+- name: DomainTldRecord
+  property_count: 9
+  slug: vee3-io-domain-tld-record
+- name: DomainsAddDnsHostBody
+  property_count: 5
+  slug: vee3-io-domains-add-dns-host-body
+- name: DomainsGetManagedResult
+  property_count: 13
+  slug: vee3-io-domains-get-managed-result
+- name: DomainsRegisterRequest
+  property_count: 5
+  slug: vee3-io-domains-register-request
+- name: DomainsRegisterResult
+  property_count: 8
+  slug: vee3-io-domains-register-result
+- name: DomainsRenewResult
+  property_count: 7
+  slug: vee3-io-domains-renew-result
+- name: DownloadFileResult
+  property_count: 9
+  slug: vee3-io-download-file-result
+- name: EditImageRequest
+  property_count: 6
+  slug: vee3-io-edit-image-request
+- name: ExtendFileRequest
+  property_count: 2
+  slug: vee3-io-extend-file-request
+- name: ExtendFileResult
+  property_count: 5
+  slug: vee3-io-extend-file-result
+- name: GenerateImageRequest
+  property_count: 5
+  slug: vee3-io-generate-image-request
+- name: GoogleSearchAutocompleteResult
+  property_count: 2
+  slug: vee3-io-google-search-autocomplete-result
+- name: GoogleSearchLanguage
+  property_count: 2
+  slug: vee3-io-google-search-language
+- name: GoogleSearchLocation
+  property_count: 2
+  slug: vee3-io-google-search-location
+- name: GoogleTrendsCategoriesResult
+  property_count: 2
+  slug: vee3-io-google-trends-categories-result
+- name: GoogleTrendsInterestByRegionResult
+  property_count: 0
+  slug: vee3-io-google-trends-interest-by-region-result
+- name: GoogleTrendsInterestOverTimeResult
+  property_count: 0
+  slug: vee3-io-google-trends-interest-over-time-result
+- name: GoogleTrendsRegionsResult
+  property_count: 2
+  slug: vee3-io-google-trends-regions-result
+- name: GoogleTrendsRelatedQueriesResult
+  property_count: 0
+  slug: vee3-io-google-trends-related-queries-result
+- name: GoogleTrendsSuggestionsResult
+  property_count: 1
+  slug: vee3-io-google-trends-suggestions-result
+- name: HealthResponse
+  property_count: 1
+  slug: vee3-io-health-response
+- name: HostingBandwidthBillingResponse
+  property_count: 3
+  slug: vee3-io-hosting-bandwidth-billing-response
+- name: HostingCreateSiteResult
+  property_count: 8
+  slug: vee3-io-hosting-create-site-result
+- name: HostingDeployResult
+  property_count: 4
+  slug: vee3-io-hosting-deploy-result
+- name: HostingEditSiteRequest
+  property_count: 2
+  slug: vee3-io-hosting-edit-site-request
+- name: HostingGetSiteResult
+  property_count: 10
+  slug: vee3-io-hosting-get-site-result
+- name: HostingSetCustomDomainResult
+  property_count: 11
+  slug: vee3-io-hosting-set-custom-domain-result
+- name: ImageGenerationResult
+  property_count: 11
+  slug: vee3-io-image-generation-result
+- name: KeywordTrafficInsight
+  property_count: 7
+  slug: vee3-io-keyword-traffic-insight
+- name: ListGroupToolsResult
+  property_count: 2
+  slug: vee3-io-list-group-tools-result
+- name: MoveFileRequest
+  property_count: 2
+  slug: vee3-io-move-file-request
+- name: NotReadyResponse
+  property_count: 6
+  slug: vee3-io-not-ready-response
+- name: PagesStatisticsResult
+  property_count: 7
+  slug: vee3-io-pages-statistics-result
+- name: PortalBillingResponse
+  property_count: 12
+  slug: vee3-io-portal-billing-response
+- name: PortalConnectedAccountResponse
+  property_count: 12
+  slug: vee3-io-portal-connected-account-response
 - name: PublishYouTubeVideoRequest
   property_count: 9
   slug: vee3-io-publish-you-tube-video-request
 - name: QueryGoogleSearchConsoleSearchAnalyticsRequest
   property_count: 9
   slug: vee3-io-query-google-search-console-search-analytics-request
+- name: ReadyResponse
+  property_count: 5
+  slug: vee3-io-ready-response
 - name: ReplyToXPostRequest
   property_count: 17
   slug: vee3-io-reply-to-xpost-request
+- name: ReportBugRequest
+  property_count: 4
+  slug: vee3-io-report-bug-request
+- name: ReportBugResult
+  property_count: 3
+  slug: vee3-io-report-bug-result
+- name: RequestFeatureRequest
+  property_count: 4
+  slug: vee3-io-request-feature-request
+- name: RequestFeatureResult
+  property_count: 3
+  slug: vee3-io-request-feature-result
+- name: ResolveAgentDownloadRequest
+  property_count: 1
+  slug: vee3-io-resolve-agent-download-request
+- name: ResolveAgentDownloadResult
+  property_count: 7
+  slug: vee3-io-resolve-agent-download-result
+- name: ResolveAgentUploadRequest
+  property_count: 3
+  slug: vee3-io-resolve-agent-upload-request
+- name: ResolveAgentUploadResult
+  property_count: 9
+  slug: vee3-io-resolve-agent-upload-result
+- name: ResolveMainMcpResponse
+  property_count: 2
+  slug: vee3-io-resolve-main-mcp-response
 - name: ScreenshotRequest
   property_count: 12
   slug: vee3-io-screenshot-request
+- name: SetupFollowUpResponse
+  property_count: 3
+  slug: vee3-io-setup-follow-up-response
+- name: TokenBalanceResult
+  property_count: 7
+  slug: vee3-io-token-balance-result
+- name: UpdateClerkEnterpriseConnectionRequest
+  property_count: 11
+  slug: vee3-io-update-clerk-enterprise-connection-request
+- name: UpdateClerkInstanceOrganizationSettingsRequest
+  property_count: 9
+  slug: vee3-io-update-clerk-instance-organization-settings-request
+- name: UpdateClerkInstanceSettingsRequest
+  property_count: 9
+  slug: vee3-io-update-clerk-instance-settings-request
+- name: UpdateClerkJwtTemplateRequest
+  property_count: 8
+  slug: vee3-io-update-clerk-jwt-template-request
 - name: UpdateYouTubeVideoRequest
   property_count: 12
   slug: vee3-io-update-you-tube-video-request
+- name: UploadFileRequest
+  property_count: 3
+  slug: vee3-io-upload-file-request
+- name: UploadFileResult
+  property_count: 9
+  slug: vee3-io-upload-file-result
+- name: UptimeProbeRunResponse
+  property_count: 3
+  slug: vee3-io-uptime-probe-run-response
+- name: UrlTrafficInsight
+  property_count: 7
+  slug: vee3-io-url-traffic-insight
 jsonld:
 - class_count: 120
   name: Vee3 Io Context
@@ -346,21 +563,21 @@ modified: '2026-10-31'
 name: vee3-io
 nav: Providers
 network: true
-overview: 'vee3-io publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Downloads API, Agent Uploads API, Clerk API, and 24 more. Tagged areas include Company, Artificial Intelligence, Agents, Platform, and MCP.
+overview: 'vee3-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Agent Downloads API, Agent Uploads API, Clerk API, and 24 more. Tagged areas include Company, Artificial Intelligence, Agents, Platform, and MCP.
 
 
   The vee3-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  vee3-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 20 more developer resources.'
+  vee3-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Vee3 Io Plans Pricing
+- name: vee3-io Plans Pricing
   plan_count: 4
   slug: vee3-io-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Vee3 Io Rate Limits
+  name: vee3-io Rate Limits
   slug: vee3-io-rate-limits
 rules:
 - authorship: generated
@@ -376,24 +593,47 @@ rules:
     warn: 1
   slug: vee3-io-rules
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.78
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 56.8
-    developer_ergonomics: 39.8
+    contract_quality: 60.6
+    developer_ergonomics: 54.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 52.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -409,21 +649,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Vee3 Io Authentication
+  name: vee3-io Authentication
   slug: vee3-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Vee3 Io Domain Security
+  name: vee3-io Domain Security
   slug: vee3-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

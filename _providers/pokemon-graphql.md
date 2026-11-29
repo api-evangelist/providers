@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hasura-powered GraphQL interface to the complete PokéAPI dataset, providing flexible queries over Pokémon species, moves, abilities, items, evolutions, encounters, and game version data via a single e
@@ -124,10 +128,26 @@ overview: 'PokéAPI GraphQL is listed with 1 API on the [APIs.io](https://apis.i
 
 
   PokéAPI GraphQL''s developer surface includes documentation and 14 more developer resources.'
-random_paper: 21
+random_paper: 23
 score:
   band: thin
-  composite: 27.0
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 13.3
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 7.86
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 21.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.13
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -139,22 +159,23 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 27.0
+  previous_composite: 28.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/pokemon-graphql/pokemon-graphql-2026-06-20T191846.png
 security:
 - kind: domain-security
-  name: Pokemon Graphql Domain Security
+  name: PokéAPI GraphQL Domain Security
   slug: pokemon-graphql-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pokemon-graphql

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.vettly.dev
@@ -54,6 +58,7 @@ apis:
   slug: vettly-moderation-api
 - baseURL: https://api.vettly.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Health checks and monitoring
   name: Vettly System API
   slug: vettly-system-api
@@ -209,6 +214,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vettly.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/vettly/terms/vettly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vettly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vettly/privacy/vettly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vettly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vettly/eligibility/vettly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vettly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vettly/ai-preferences/vettly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vettly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vettly/data-license/vettly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vettly-data-license.yml
 created: '2026-09-06'
 description: Developer-first content moderation for text, images, and video with policy versioning, appeals, and audit trails. Also offers OpenClaw Guardrails for vetting agent skills and authorizing runtime actions.
 finops:
@@ -229,13 +259,13 @@ modified: '2026-09-07'
 name: Vettly
 nav: Providers
 network: true
-overview: 'Vettly publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Moderation API and System API. Tagged areas include Content Moderation, Trust and Safety, Security, Text Analysis, and Image Moderation.
+overview: 'Vettly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Moderation API and System API. Tagged areas include Content Moderation, Trust and Safety, Security, Text Analysis, and Image Moderation.
 
 
   The Vettly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vettly''s developer surface includes authentication, changelog, sandbox, getting-started guide, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Vettly''s developer surface includes authentication, changelog, sandbox, getting-started guide, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Vettly Plans Pricing
   plan_count: 3
@@ -243,7 +273,7 @@ plans:
 - name: Vettly Price Estimates
   plan_count: 0
   slug: vettly-price-estimates
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Vettly Rate Limits
@@ -263,9 +293,26 @@ rules:
   slug: vettly-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.95
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -273,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 72.4
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 56.1
     developer_ergonomics: 58.9
     discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 56.6
+    operational_transparency: 42.9
+  previous_composite: 55.9
   provenance:
     conformance: derived
     contracts:
@@ -295,8 +342,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -328,10 +375,10 @@ tags:
 - Security
 - Text Analysis
 - Image Moderation
-- video-moderation
+- Video Moderation
 - UGC
 - Compliance
-- agent-guardrails
+- Agent Guardrails
 - MCP
 website: https://vettly.dev
 ---

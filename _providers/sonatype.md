@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 123
-  human_in_the_loop: 15
+- acting_count: 143
+  human_in_the_loop: 20
   name: Sonatype Agentic Access
-  operation_count: 265
+  operation_count: 306
   slug: sonatype-agentic-access
-  summary_line: 265 operations · 123 acting · 15 human-in-the-loop
+  summary_line: 306 operations · 143 acting · 20 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://{iq-server-host}/
@@ -750,6 +754,26 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.sonatype.com/
+- group: commercial
+  href: https://artifacts.apis.io/sonatype/terms/sonatype-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sonatype-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sonatype/privacy/sonatype-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sonatype-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sonatype/compliance/sonatype-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sonatype-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sonatype/eligibility/sonatype-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sonatype-eligibility.yml
 created: '2025-02-12'
 description: Sonatype provides software supply chain management solutions including Sonatype Lifecycle (IQ Server), Sonatype Repository Firewall, SBOM Manager, and Nexus Repository. The Lifecycle Public REST API provides 188 endpoints for application portfolio management, policy enforcement, vulnerability reporting, component analysis, SBOM generation, source control integration, and software composition analysis across the SDLC.
 examples:
@@ -789,13 +813,13 @@ modified: '2026-05-19'
 name: Sonatype
 nav: Providers
 network: true
-overview: 'Sonatype publishes 67 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advanced Search API, Application Categories API, Application Report Data API, and 64 more. Tagged areas include Software Supply Chain, Security, Vulnerability Management, SBOM, and Software Composition Analysis.
+overview: 'Sonatype publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Advanced Search API, Application Categories API, Application Report Data API, and 64 more. Tagged areas include Software Supply Chain, Security, Vulnerability Management, SBOM, and Software Composition Analysis.
 
 
   The Sonatype catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sonatype''s developer surface includes authentication, developer portal, documentation, GitHub presence, engineering blog, changelog, support, and 33 more developer resources.'
+  Sonatype''s developer surface includes authentication, developer portal, documentation, GitHub presence, engineering blog, changelog, support, and 37 more developer resources.'
 plans:
 - name: Sonatype Plans Pricing
   plan_count: 8
@@ -803,7 +827,7 @@ plans:
 - name: Sonatype Price Estimates
   plan_count: 0
   slug: sonatype-price-estimates
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Sonatype Rate Limits
@@ -834,28 +858,45 @@ rules:
   slug: sonatype-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 63.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.78
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 54.0
-    developer_ergonomics: 49.4
-    discoverability: 74.1
-    operational_transparency: 50.0
+    contract_quality: 58.8
+    developer_ergonomics: 54.2
+    discoverability: 85.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.8
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -871,10 +912,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

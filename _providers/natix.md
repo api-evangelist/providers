@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,6 +110,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/natix-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/natix/terms/natix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/natix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/natix/eligibility/natix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/natix-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/natix/ai-preferences/natix-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/natix-ai-preferences.yml
 created: '2026-07-17'
 description: NATIX Network is a decentralized physical infrastructure (DePIN) network building what it calls the world's largest on-street camera network to power Physical AI, autonomous driving, and real-time mapping. Drivers use the Drive& smartphone app and the VX360 plug-and-earn smart camera for Tesla to collect, validate, anonymize, and monetize multi-camera dashcam footage, earning $NATIX token rewards. NATIX packages the resulting data into training datasets, edge cases, and OpenScenario/OpenDrive simulation scenarios for AI and mapping customers, and runs an on-chain token economy with staking, governance, and xNodes. As of 2026 it reports 2.89M+ registered drivers and coverage across 33 countries. It was added to the API Evangelist network as a Techstars portfolio company; enrichment confirms NATIX publishes no public REST/GraphQL developer API — the surface is consumer apps, an on-chain token, and a proprietary partner Vision SDK.
 image: https://cdn.prod.website-files.com/65ae82ef7e37a0d48a19fd64/6a0415e2d5c945f8cebb5a77_meta%20image%20homepage%20natix.webp
@@ -117,13 +136,24 @@ network: true
 overview: 'NATIX is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DePIN, Mapping, Autonomous Driving, and Physical AI.
 
 
-  NATIX''s developer surface includes documentation, engineering blog, support, signup flow, YouTube channel, and 11 more developer resources.'
-random_paper: 20
+  NATIX''s developer surface includes documentation, engineering blog, support, signup flow, YouTube channel, and 14 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.57
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.7
+    operational_transparency: 4.8
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +185,7 @@ score:
 screenshot: https://apis.io/screenshots/natix/natix-2026-08-07T184656.png
 security:
 - kind: domain-security
-  name: Natix Domain Security
+  name: NATIX Domain Security
   slug: natix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: natix

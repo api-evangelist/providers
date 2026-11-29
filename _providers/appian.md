@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -76,26 +80,57 @@ apis:
   baseurl_source: spec_template
   description: Operations for exporting applications and packages from an Appian environment.
   name: Appian Export API
+  phrasing_intents:
+  - id: createDeployment
+    intent: Export or import an application deployment
+    question: How do I export an Appian application to a package for deployment?
+  phrasing_ops: 1
   slug: appian-export-api
 - baseURL_template: https://{domain}/suite/deployment-management/v2
   baseurl_source: spec_template
   description: Operations for importing and deploying applications and packages into an Appian environment.
   name: Appian Import API
+  phrasing_intents:
+  - id: createDeployment
+    intent: Export or import an application deployment
+    question: How do I import an Appian package into a target environment?
+  phrasing_ops: 1
   slug: appian-import-api
 - baseURL_template: https://{domain}/suite/deployment-management/v2
   baseurl_source: spec_template
   description: Operations for inspecting packages before deployment to identify potential issues, errors, and warnings.
   name: Appian Inspection API
+  phrasing_intents:
+  - id: createInspection
+    intent: Inspect a package before deployment
+    question: How do I check a deployment package for issues before importing it?
+  - id: getInspectionResults
+    intent: Get inspection results for a package
+    question: Did my package inspection find any errors or warnings?
+  phrasing_ops: 2
   slug: appian-inspection-api
 - baseURL_template: https://{domain}/suite/deployment-management/v2
   baseurl_source: spec_template
   description: Operations for retrieving package details associated with an Appian application.
   name: Appian Packages API
+  phrasing_intents:
+  - id: getApplicationPackages
+    intent: List in-flight packages for an application
+    question: What in-flight packages exist for an application?
+  phrasing_ops: 1
   slug: appian-packages-api
 - baseURL_template: https://{domain}/suite/deployment-management/v2
   baseurl_source: spec_template
   description: Operations for retrieving the status, results, and logs of deployments and inspections.
   name: Appian Results API
+  phrasing_intents:
+  - id: getDeploymentResults
+    intent: Get the results of a deployment
+    question: Did my app import or export succeed?
+  - id: getDeploymentLog
+    intent: Get the log of a completed deployment
+    question: What errors did my deployment hit?
+  phrasing_ops: 2
   slug: appian-results-api
 arazzos:
 - description: Retrieve a deployment's current results and pull its full deployment log in one pass.
@@ -698,6 +733,16 @@ common:
   title: ''
   type: Examples
   url: examples/deployment-rest-inspection-warning-example.json
+- group: other
+  href: https://artifacts.apis.io/appian/privacy/appian-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appian-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appian/compliance/appian-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/appian-compliance.yml
 created: '2025-02-08'
 description: Appian is a low-code automation platform that accelerates the creation of high-impact business applications. The platform combines intelligent automation and enterprise low-code development to help organizations build apps and workflows rapidly.
 examples:
@@ -983,13 +1028,13 @@ modified: '2026-05-19'
 name: Appian
 nav: Providers
 network: true
-overview: 'Appian publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, Import API, Inspection API, and 9 more. Tagged areas include Automation, Business Process Management, Enterprise Software, Low-Code, and Process Automation.
+overview: 'Appian publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Export API, Import API, Inspection API, and 9 more. Tagged areas include Automation, Business Process Management, Enterprise Software, Low-Code, and Process Automation.
 
 
   The Appian catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Appian''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, support, engineering blog, and 107 more developer resources.'
+  Appian''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, support, engineering blog, and 109 more developer resources.'
 plans:
 - name: Appian Plans Pricing
   plan_count: 4
@@ -1025,9 +1070,26 @@ rules:
   slug: appian-rules
 score:
   band: exemplar
-  composite: 72.2
+  composite: 73.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.16
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
@@ -1035,18 +1097,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 45.5
-    contract_quality: 66.0
+    contract_quality: 75.9
     developer_ergonomics: 74.4
-    discoverability: 64.3
-    operational_transparency: 63.2
+    discoverability: 75.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.2
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1063,8 +1125,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

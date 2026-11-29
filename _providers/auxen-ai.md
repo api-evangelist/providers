@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
-  name: Auxen Ai Agentic Access
+  name: Auxen Agentic Access
   operation_count: 71
   slug: auxen-ai-agentic-access
   summary_line: 71 operations · 45 acting
@@ -77,6 +81,7 @@ apis:
   slug: auxen-ai-models-api
 - baseURL: https://api.auxen.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pay with USDC API from Auxen — 6 operation(s) for pay with usdc.
   name: Auxen Pay with USDC API
   slug: auxen-ai-pay-with-usdc-api
@@ -92,10 +97,11 @@ apis:
   slug: auxen-ai-webhooks-api
 - baseURL: https://api.auxen.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Workers API from Auxen — 16 operation(s) for workers.
   name: Auxen Workers API
   slug: auxen-ai-workers-api
-artifact_total: 20
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/auxen-ai/agentic-access/auxen-ai-agentic-access.yml
@@ -222,6 +228,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/auxen-ai
+- group: commercial
+  href: https://artifacts.apis.io/auxen-ai/terms/auxen-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auxen-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auxen-ai/privacy/auxen-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auxen-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auxen-ai/eligibility/auxen-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auxen-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/auxen-ai/ai-preferences/auxen-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/auxen-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/auxen-ai/data-license/auxen-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auxen-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -237,6 +268,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Auxen provides an AI‑powered platform that lets users hire autonomous AI workers to monitor websites, track price changes, watch status pages, and perform automated actions. Users define jobs with a brief, schedule, and budget; the workers run on schedule, read only allowed sites, and report results via email, Slack, or other integrations. The service is billed per minute of AI compute and offers a free test run.
+finops:
+- has_sources: true
+  method: derived
+  name: Auxen Finops
+  primary_unit: ''
+  service_category: ''
+  slug: auxen-ai-finops
+  template: true
 image: https://auxen.ai/favicon.ico
 json_schemas:
 - name: Deployment
@@ -258,21 +297,21 @@ modified: '2026-11-02'
 name: Auxen
 nav: Providers
 network: true
-overview: 'Auxen publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Deployments API, Deprecated API, and 6 more. Tagged areas include Artificial Intelligence, Automation, Platform, Workers, and Productivity.
+overview: 'Auxen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Billing API, Deployments API, Deprecated API, and 6 more. Tagged areas include Artificial Intelligence, Automation, Platform, Workers, and Productivity.
 
 
   The Auxen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Auxen''s developer surface includes authentication, documentation, API reference, support, pricing, and 22 more developer resources.'
+  Auxen''s developer surface includes authentication, documentation, API reference, support, pricing, and 27 more developer resources.'
 plans:
-- name: Auxen Ai Plans Pricing
+- name: Auxen Plans Pricing
   plan_count: 2
   slug: auxen-ai-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Auxen Ai Rate Limits
+  name: Auxen Rate Limits
   slug: auxen-ai-rate-limits
 rules:
 - authorship: generated
@@ -288,29 +327,52 @@ rules:
     warn: 5
   slug: auxen-ai-rules
 scopes:
-- name: Auxen Ai Scopes
+- name: Auxen Scopes
   scope_count: 0
   slug: auxen-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.7
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.02
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 51.9
+    contract_quality: 70.6
+    developer_ergonomics: 33.3
+    discoverability: 73.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,21 +387,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Auxen Ai Authentication
+  name: Auxen Authentication
   slug: auxen-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Auxen Ai Domain Security
+  name: Auxen Domain Security
   slug: auxen-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: auxen-ai

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,166 +41,167 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 174
   human_in_the_loop: 1
-  name: Amtrust Financial Services Agentic Access
+  name: AmTrust Financial Services Agentic Access
   operation_count: 371
   slug: amtrust-financial-services-agentic-access
   summary_line: 371 operations · 174 acting · 1 human-in-the-loop
 api_count: 9
 apis:
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The Admin API from AmTrust Financial Services — 31 operation(s) for admin.
   name: AmTrust Financial Services Admin API
   slug: amtrust-financial-services-admin-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Agent Contacts API from AmTrust Financial Services — 1 operation(s) for agent contacts.
   name: AmTrust Financial Services Agent Contacts API
   slug: amtrust-financial-services-agent-contacts-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://api.amtrustservices.com
+  baseurl_source: contract
   description: Coverage appetite and eligibility checks
   name: AmTrust Financial Services Appetite API
   slug: amtrust-financial-services-appetite-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://api.amtrustservices.com
+  baseurl_source: contract
   description: OAuth 2.0 token management
   name: AmTrust Financial Services Authentication API
   slug: amtrust-financial-services-authentication-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Bind API from AmTrust Financial Services — 1 operation(s) for bind.
   name: AmTrust Financial Services Bind API
   slug: amtrust-financial-services-bind-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/btgchatbot
+  baseurl_source: contract
   description: The Callconsent API from AmTrust Financial Services — 1 operation(s) for callconsent.
   name: AmTrust Financial Services Callconsent API
   slug: amtrust-financial-services-callconsent-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The Contract API from AmTrust Financial Services — 23 operation(s) for contract.
   name: AmTrust Financial Services Contract API
   slug: amtrust-financial-services-contract-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/experience-next-gen-bond-pro-api
+  baseurl_source: contract
   description: The DmsDocument API from AmTrust Financial Services — 4 operation(s) for dmsdocument.
   name: AmTrust Financial Services Dms Document API
   slug: amtrust-financial-services-dmsdocument-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Document API from AmTrust Financial Services — 1 operation(s) for document.
   name: AmTrust Financial Services Document API
   slug: amtrust-financial-services-document-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The DownloadInfo API from AmTrust Financial Services — 1 operation(s) for downloadinfo.
   name: AmTrust Financial Services Download Info API
   slug: amtrust-financial-services-downloadinfo-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The HardStops API from AmTrust Financial Services — 2 operation(s) for hardstops.
   name: AmTrust Financial Services Hard Stops API
   slug: amtrust-financial-services-hardstops-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/experience-next-gen-bond-pro-api
+  baseurl_source: contract
   description: The Health API from AmTrust Financial Services — 1 operation(s) for health.
   name: AmTrust Financial Services Health API
   slug: amtrust-financial-services-health-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Insured Clearance API from AmTrust Financial Services — 1 operation(s) for insured clearance.
   name: AmTrust Financial Services Insured Clearance API
   slug: amtrust-financial-services-insured-clearance-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The Layer API from AmTrust Financial Services — 9 operation(s) for layer.
   name: AmTrust Financial Services Layer API
   slug: amtrust-financial-services-layer-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-pac
+  baseurl_source: contract
   description: The Liability Limits API from AmTrust Financial Services — 1 operation(s) for liability limits.
   name: AmTrust Financial Services Liability Limits API
   slug: amtrust-financial-services-liability-limits-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Location API from AmTrust Financial Services — 11 operation(s) for location.
   name: AmTrust Financial Services Location API
   slug: amtrust-financial-services-location-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Loss History API from AmTrust Financial Services — 1 operation(s) for loss history.
   name: AmTrust Financial Services Loss History API
   slug: amtrust-financial-services-loss-history-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/experience-claims-medical-case
+  baseurl_source: contract
   description: The Mcm API from AmTrust Financial Services — 3 operation(s) for mcm.
   name: AmTrust Financial Services Mcm API
   slug: amtrust-financial-services-mcm-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Payment Plans API from AmTrust Financial Services — 4 operation(s) for payment plans.
   name: AmTrust Financial Services Payment Plans API
   slug: amtrust-financial-services-payment-plans-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Payments API from AmTrust Financial Services — 2 operation(s) for payments.
   name: AmTrust Financial Services Payments API
   slug: amtrust-financial-services-payments-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://api.amtrustservices.com
+  baseurl_source: contract
   description: Policy binding and management
   name: AmTrust Financial Services Policies API
   slug: amtrust-financial-services-policies-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Policy API from AmTrust Financial Services — 3 operation(s) for policy.
   name: AmTrust Financial Services Policy API
   slug: amtrust-financial-services-policy-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-cyber
+  baseurl_source: contract
   description: The Quote API from AmTrust Financial Services — 6 operation(s) for quote.
   name: AmTrust Financial Services Quote API
   slug: amtrust-financial-services-quote-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Quotes API from AmTrust Financial Services — 18 operation(s) for quotes.
   name: AmTrust Financial Services Quotes API
   slug: amtrust-financial-services-quotes-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Reference Resources API from AmTrust Financial Services — 15 operation(s) for reference resources.
   name: AmTrust Financial Services Reference Resources API
   slug: amtrust-financial-services-reference-resources-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The Shared API from AmTrust Financial Services — 15 operation(s) for shared.
   name: AmTrust Financial Services Shared API
   slug: amtrust-financial-services-shared-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The SyncLog API from AmTrust Financial Services — 2 operation(s) for synclog.
   name: AmTrust Financial Services Sync Log API
   slug: amtrust-financial-services-synclog-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Terms of Agreement API from AmTrust Financial Services — 3 operation(s) for terms of agreement.
   name: AmTrust Financial Services Terms of Agreement API
   slug: amtrust-financial-services-terms-of-agreement-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-cyber
+  baseurl_source: contract
   description: The Underwriting API from AmTrust Financial Services — 1 operation(s) for underwriting.
   name: AmTrust Financial Services Underwriting API
   slug: amtrust-financial-services-underwriting-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/digital-bop
+  baseurl_source: contract
   description: The Underwriting Questions API from AmTrust Financial Services — 2 operation(s) for underwriting questions.
   name: AmTrust Financial Services Underwriting Questions API
   slug: amtrust-financial-services-underwriting-questions-api
@@ -211,8 +215,8 @@ apis:
   description: The Workers Comp-Specialty Programs API from AmTrust Financial Services — 77 operation(s) for workers comp-specialty programs.
   name: AmTrust Financial Services Workers Comp-Specialty Programs API
   slug: amtrust-financial-services-workers-comp-specialty-programs-api
-- baseURL: https://gateway.amtrustgroup.com/DigitalAPI
-  baseurl_source: declared
+- baseURL: https://gateway.amtrustgroup.com/RCEAPI
+  baseurl_source: contract
   description: The Action Log API from AmTrust Financial Services — 2 operation(s) for action log.
   name: AmTrust Financial Services Action Log API
   slug: amtrust-financial-services-action-log-api
@@ -470,19 +474,44 @@ common:
   title: ''
   type: Blog
   url: https://amtrustfinancial.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/amtrust-financial-services/terms/amtrust-financial-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amtrust-financial-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amtrust-financial-services/privacy/amtrust-financial-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amtrust-financial-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amtrust-financial-services/eligibility/amtrust-financial-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amtrust-financial-services-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amtrust-financial-services/ai-preferences/amtrust-financial-services-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amtrust-financial-services-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amtrust-financial-services/data-license/amtrust-financial-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amtrust-financial-services-data-license.yml
 description: AmTrust Financial Services is a multinational specialty property and casualty insurer focused on small to mid-sized businesses, with more than 7,000 employees, 500,000+ small commercial policies in force and an AM Best rating of A- (Excellent). AmTrust runs a real, production API program on Azure API Management — nine externally exposed APIs at gateway.amtrustgroup.com spanning 387 operations, covering workers' compensation, Businessowners Policy, cyber, Excess & Surplus and commercial package quote-rate-bind, plus medical case management claims, surety bond documents and reinsurance contract entry. Authentication is two-factor at the edge — an Azure API Management subscription key (subscriber_id) alongside a four-hour OpenID Connect bearer token from AmTrust's own IdentityServer at auth.amtrustgroup.com. Access is partner-gated; there is no self-serve signup and no published pricing, and credentials follow a Digital Partner Vetting Questionnaire.
 examples:
 - key_count: 4
-  name: Amtrust Financial Services Appetite Request Example
+  name: AmTrust Financial Services Appetite Request Example
   slug: amtrust-financial-services-appetite-request-example
 - key_count: 7
-  name: Amtrust Financial Services Policy Example
+  name: AmTrust Financial Services Policy Example
   slug: amtrust-financial-services-policy-example
 - key_count: 6
-  name: Amtrust Financial Services Quote Request Example
+  name: AmTrust Financial Services Quote Request Example
   slug: amtrust-financial-services-quote-request-example
 - key_count: 9
-  name: Amtrust Financial Services Quote Response Example
+  name: AmTrust Financial Services Quote Response Example
   slug: amtrust-financial-services-quote-response-example
 features:
 - description: Review coverage eligibility for specific business classes and risk profiles.
@@ -500,7 +529,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amtrust Financial Services Finops
+  name: AmTrust Financial Services Finops
   primary_unit: ''
   service_category: ''
   slug: amtrust-financial-services-finops
@@ -538,25 +567,25 @@ json_schemas:
   property_count: 10
   slug: amtrust-financial-services-quote-response
 json_structures:
-- name: Amtrust Financial Services Appetite Request Structure
+- name: AmTrust Financial Services Appetite Request Structure
   property_count: 4
   slug: amtrust-financial-services-appetite-request-structure
-- name: Amtrust Financial Services Appetite Response Structure
+- name: AmTrust Financial Services Appetite Response Structure
   property_count: 4
   slug: amtrust-financial-services-appetite-response-structure
-- name: Amtrust Financial Services Bind Request Structure
+- name: AmTrust Financial Services Bind Request Structure
   property_count: 3
   slug: amtrust-financial-services-bind-request-structure
-- name: Amtrust Financial Services Insured Structure
+- name: AmTrust Financial Services Insured Structure
   property_count: 7
   slug: amtrust-financial-services-insured-structure
-- name: Amtrust Financial Services Policy Response Structure
+- name: AmTrust Financial Services Policy Response Structure
   property_count: 8
   slug: amtrust-financial-services-policy-response-structure
-- name: Amtrust Financial Services Quote Request Structure
+- name: AmTrust Financial Services Quote Request Structure
   property_count: 7
   slug: amtrust-financial-services-quote-request-structure
-- name: Amtrust Financial Services Quote Response Structure
+- name: AmTrust Financial Services Quote Response Structure
   property_count: 10
   slug: amtrust-financial-services-quote-response-structure
 jsonld:
@@ -569,15 +598,15 @@ modified: '2026-09-02'
 name: AmTrust Financial Services
 nav: Providers
 network: true
-overview: 'AmTrust Financial Services publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent Contacts API, Appetite API, and 30 more. Tagged areas include Commercial Insurance, Insurance, Property and Casualty, Small Business, and Workers Compensation.
+overview: 'AmTrust Financial Services publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Admin API, Agent Contacts API, Appetite API, and 30 more. Tagged areas include Commercial Insurance, Insurance, Property and Casualty, Small Business, and Workers Compensation.
 
 
   The AmTrust Financial Services catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AmTrust Financial Services'' developer surface includes authentication, developer portal, API reference, documentation, signup flow, support, sandbox, and 41 more developer resources.'
+  AmTrust Financial Services'' developer surface includes authentication, developer portal, API reference, documentation, signup flow, support, sandbox, and 46 more developer resources.'
 plans:
-- name: Amtrust Financial Services Plans Pricing
+- name: AmTrust Financial Services Plans Pricing
   plan_count: 0
   slug: amtrust-financial-services-plans-pricing
 press:
@@ -596,10 +625,10 @@ press:
 - date: ''
   title: 'AmTrust partners with Blackstone: Insurance news'
   url: https://www.dig-in.com/news/amtrust-partners-with-blackstone-insurance-news
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Amtrust Financial Services Rate Limits
+  name: AmTrust Financial Services Rate Limits
   slug: amtrust-financial-services-rate-limits
 rules:
 - authorship: generated
@@ -626,15 +655,32 @@ rules:
     warn: 10
   slug: amtrust-financial-services-spectral-rules
 scopes:
-- name: Amtrust Financial Services Scopes
+- name: AmTrust Financial Services Scopes
   scope_count: 7
   slug: amtrust-financial-services-scopes
   summary_line: 7 scopes
 score:
   band: developing
-  composite: 45.8
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 16.6
+      score: 42.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.41
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -642,13 +688,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 46.9
+    contract_quality: 51.1
     developer_ergonomics: 55.4
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 45.8
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -665,8 +717,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -674,15 +726,15 @@ score:
 screenshot: https://apis.io/screenshots/amtrust-financial-services/amtrust-financial-services-2026-06-20T171943.png
 security:
 - kind: authentication
-  name: Amtrust Financial Services Authentication
+  name: AmTrust Financial Services Authentication
   slug: amtrust-financial-services-authentication
   summary_line: apiKey/openIdConnect · 4 schemes
 - kind: domain-security
-  name: Amtrust Financial Services Domain Security
+  name: AmTrust Financial Services Domain Security
   slug: amtrust-financial-services-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amtrust Financial Services Vulnerability Disclosure
+  name: AmTrust Financial Services Vulnerability Disclosure
   slug: amtrust-financial-services-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

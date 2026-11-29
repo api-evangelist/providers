@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 37
   human_in_the_loop: 0
   name: Langbase Agentic Access
-  operation_count: 23
+  operation_count: 55
   slug: langbase-agentic-access
-  summary_line: 23 operations · 17 acting
+  summary_line: 55 operations · 37 acting
 api_count: 1
 apis:
 - baseURL: https://api.langbase.com/v1
@@ -236,7 +240,7 @@ modified: '2026-07-01'
 name: Langbase
 nav: Providers
 network: true
-overview: 'Langbase publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Chunker API, Embed API, and 12 more. Tagged areas include Artificial Intelligence, Agents, RAG, LLM, and Serverless.
+overview: 'Langbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agent API, Chunker API, Embed API, and 12 more. Tagged areas include Artificial Intelligence, Agents, RAG, LLM, and Serverless.
 
 
   The Langbase catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -247,7 +251,7 @@ plans:
 - name: Langbase Plans Pricing
   plan_count: 4
   slug: langbase-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: Langbase Rate Limits
@@ -267,23 +271,40 @@ rules:
   slug: langbase-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.47
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 47.2
+    contract_quality: 51.4
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 37.3
+    operational_transparency: 21.4
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -297,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

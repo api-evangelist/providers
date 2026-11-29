@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The WordPress core REST API served from the company''s marketing site. It is live, anonymous for published content, and self-describing: the discovery document at /wp-json/ lists 472 routes across 19 n'
@@ -137,6 +141,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/droplet-biosciences-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/droplet-biosciences/terms/droplet-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/droplet-biosciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/droplet-biosciences/privacy/droplet-biosciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/droplet-biosciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/droplet-biosciences/eligibility/droplet-biosciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/droplet-biosciences-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/droplet-biosciences/ai-preferences/droplet-biosciences-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/droplet-biosciences-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/droplet-biosciences/data-license/droplet-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/droplet-biosciences-data-license.yml
 created: '2026-08-12'
 description: 'Droplet Biosciences is a Cambridge, Massachusetts clinical-stage molecular diagnostics company, founded in 2021 by physician scientists and backed by The Engine Ventures, that has pioneered a lymph liquid biopsy platform for detecting molecular residual disease after cancer surgery. Rather than sampling blood, Droplet stabilizes and extracts lymphatic fluid from routine post-surgical drain material through a proprietary isolation process, yielding an analyte source in which circulating tumor DNA is present at substantially higher levels than in matched plasma. Its lead test, LymphDetect, is an ultra-sensitive tumor-informed ctDNA assay initially targeting HPV-independent head and neck squamous cell carcinoma, run out of the company''s own CLIA-licensed laboratory. Droplet is a laboratory and assay company, not a software vendor: it publishes no developer program, no documentation, no SDK and no OpenAPI. The machine-readable endpoints catalogued here are not a product API —
   they are the WordPress REST API, an OAuth 2.0 authorization server and three Model Context Protocol endpoints emitted by plugins on the company''s marketing site, all found live and callable on dropletbiosci.com during contract discovery on 2026-08-12.'
@@ -153,12 +182,12 @@ network: true
 overview: 'Droplet Biosciences is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Diagnostics, and Oncology.
 
 
-  Droplet Biosciences'' developer surface includes authentication and 19 more developer resources.'
+  Droplet Biosciences'' developer surface includes authentication and 24 more developer resources.'
 plans:
 - name: Droplet Biosciences Plans Pricing
   plan_count: 0
   slug: droplet-biosciences-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Droplet Biosciences Rate Limits
@@ -170,9 +199,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 21.0
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 19.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.21
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -180,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 69.2
+    discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 21.0
+  previous_composite: 22.2
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -195,9 +235,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

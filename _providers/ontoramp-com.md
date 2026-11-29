@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Ontoramp Com Agentic Access
+  name: ontoramp-com Agentic Access
   operation_count: 10
   slug: ontoramp-com-agentic-access
   summary_line: 10 operations · 10 acting
@@ -73,8 +77,13 @@ apis:
   description: 'Run governance maturity simulations and retrieve domain-level assessment verdicts with evidence-backed rationale. Free tier: fair-use allowance; running projections is Org tier.'
   name: ontoramp-com Projection Engine API
   slug: ontoramp-com-projection-engine-api
-artifact_total: 15
+artifact_total: 16
 common:
+- group: agent
+  href: https://artifacts.apis.io/ontoramp-com/mcp/ontoramp-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ontoramp-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/ontoramp-com/agentic-access/ontoramp-com-agentic-access.yml
   title: ''
@@ -187,8 +196,41 @@ common:
   title: ''
   type: Website
   url: https://ontoramp.com/
+- group: commercial
+  href: https://artifacts.apis.io/ontoramp-com/terms/ontoramp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ontoramp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ontoramp-com/privacy/ontoramp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ontoramp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ontoramp-com/eligibility/ontoramp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ontoramp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ontoramp-com/ai-preferences/ontoramp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ontoramp-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ontoramp-com/data-license/ontoramp-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ontoramp-com-data-license.yml
 created: '2026-10-29'
 description: OntoRamp provides a governance operating system for agentic AI, offering tools to assess, certify, and roadmap governance integrity. The platform delivers a 3D governance simulation, certification programs, and a marketplace of governance tools, helping organizations ensure responsible AI deployment and compliance with emerging standards.
+finops:
+- has_sources: true
+  method: derived
+  name: ontoramp-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: ontoramp-com-finops
+  template: false
 image: https://ontoramp.com/opengraph-image?aa455c3aac66d993
 json_schemas:
 - name: CheckoutLink
@@ -213,18 +255,18 @@ modified: '2026-10-29'
 name: ontoramp-com
 nav: Providers
 network: true
-overview: 'ontoramp-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commerce API, Decision Intelligence API, Governance Evaluator API, and 2 more. Tagged areas include Company, AI Governance, AI Agents, Compliance, and Certification.
+overview: 'ontoramp-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Commerce API, Decision Intelligence API, Governance Evaluator API, and 2 more. Tagged areas include Company, AI Governance, AI Agents, Compliance, and Certification.
 
 
   The ontoramp-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ontoramp-com''s developer surface includes authentication, support, pricing, getting-started guide, API reference, and 19 more developer resources.'
+  ontoramp-com''s developer surface includes authentication, support, pricing, getting-started guide, API reference, and 25 more developer resources.'
 plans:
-- name: Ontoramp Com Plans Pricing
+- name: ontoramp-com Plans Pricing
   plan_count: 6
   slug: ontoramp-com-plans-pricing
-random_paper: 20
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -240,29 +282,46 @@ rules:
   slug: ontoramp-com-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.85
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 74.8
+    artifact_dirs: 31
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 61.2
-    developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 5.3
+    contract_quality: 68.7
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.9
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,27 +330,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/ontoramp-com/ontoramp-com-2026-11-03T140614.png
 security:
 - kind: authentication
-  name: Ontoramp Com Authentication
+  name: ontoramp-com Authentication
   slug: ontoramp-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ontoramp Com Domain Security
+  name: ontoramp-com Domain Security
   slug: ontoramp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ontoramp-com

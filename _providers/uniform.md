@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://uniform.app
@@ -529,6 +533,21 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/uniform-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/uniform/terms/uniform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uniform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uniform/privacy/uniform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uniform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uniform/eligibility/uniform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uniform-eligibility.yml
 created: '2026-07-17'
 description: Uniform (Uniform Systems, Inc.) is a visual workspace and composable digital experience platform (DXP) that lets marketing and engineering teams compose content, commerce, and data from 70+ integrated sources — headless CMSes, commerce engines, DAMs, search, CDNs — into personalized, A/B-tested digital experiences without glue code. The Uniform Platform API (REST under /api/v1 and /api/v2 on uniform.app, with an EU data center at eu.uniform.app) manages compositions (Canvas), entries and content types, components, assets, releases, project maps, redirects, webhooks, integrations, roles and teams, and the classification/personalization surfaces (signals, quirks, tests, aggregates). Uniform ships 100+ npm packages under @uniformdev (framework SDKs for React, Next.js, Vue, Nuxt), a CLI, Svix-signed webhooks, an official hosted MCP server, and a published AI-rules library for LLM assistants. Recognized as a Visionary in the 2025 Gartner Magic Quadrant for Digital Experience Platforms;
   backed by Insight Partners.
@@ -550,13 +569,13 @@ modified: '2026-07-21'
 name: Uniform
 nav: Providers
 network: true
-overview: 'Uniform publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregates API, AI Agents API, Assets API, and 38 more. Tagged areas include Company, Digital Experience Platform, Content Management, Personalization, and A/B Testing.
+overview: 'Uniform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Aggregates API, AI Agents API, Assets API, and 38 more. Tagged areas include Company, Digital Experience Platform, Content Management, Personalization, and A/B Testing.
 
 
   The Uniform catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Uniform''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
+  Uniform''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 30 more developer resources.'
 plans:
 - name: Uniform Plans Pricing
   plan_count: 4
@@ -564,7 +583,7 @@ plans:
 - name: Uniform Price Estimates
   plan_count: 0
   slug: uniform-price-estimates
-random_paper: 0
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -581,22 +600,39 @@ rules:
 score:
   band: strong
   composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 62.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 58.5
     developer_ergonomics: 73.2
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 62.6
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 63.7
   provenance:
     conformance: derived
     contracts:
@@ -615,9 +651,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

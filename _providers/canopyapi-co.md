@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Canopy API provides Amazon product data via REST, GraphQL, and MCP interfaces. Documentation is hosted at docs.canopyapi.co.
@@ -103,6 +107,26 @@ common:
   title: ''
   type: Website
   url: https://canopyapi.co/
+- group: commercial
+  href: https://artifacts.apis.io/canopyapi-co/terms/canopyapi-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canopyapi-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canopyapi-co/privacy/canopyapi-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canopyapi-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canopyapi-co/eligibility/canopyapi-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canopyapi-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canopyapi-co/ai-preferences/canopyapi-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canopyapi-co-ai-preferences.yml
 coverage:
   checked: '2026-10-30'
   detail: Docs site renders via Next.js and provides no machine‑readable OpenAPI spec.
@@ -122,27 +146,44 @@ network: true
 overview: 'canopyapi-co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Amazon, Data, E-Commerce, and Pricing.
 
 
-  canopyapi-co''s developer surface includes authentication, engineering blog, documentation, and 10 more developer resources.'
-random_paper: 19
+  canopyapi-co''s developer surface includes authentication, engineering blog, documentation, and 14 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 13.1
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 20.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.75
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 18.7
+    developer_ergonomics: 23.8
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.8
   provenance:
     mcp: derived
   regulatory:
@@ -150,10 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -161,11 +202,11 @@ score:
 screenshot: https://apis.io/screenshots/canopyapi-co/canopyapi-co-2026-11-03T123132.png
 security:
 - kind: authentication
-  name: Canopyapi Co Authentication
+  name: canopyapi-co Authentication
   slug: canopyapi-co-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Canopyapi Co Domain Security
+  name: canopyapi-co Domain Security
   slug: canopyapi-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: canopyapi-co

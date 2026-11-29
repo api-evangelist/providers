@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'Xact via SWIFT delivers settlement, custody, asset servicing and reporting messages over the SWIFTNet FIN network. The interface uses ISO 15022 MT messages today and is being migrated to ISO 20022 MX '
@@ -218,6 +222,11 @@ common:
   title: ''
   type: Roadmap
   url: https://www.clearstream.com/clearstream-en/res-library/releases-and-initiatives
+- group: other
+  href: https://artifacts.apis.io/clearstream/privacy/clearstream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clearstream-privacy-policy.yml
 created: '2024-01-15'
 description: 'Clearstream Banking S.A. is the Deutsche Borse Group post-trade infrastructure business, providing settlement, custody, collateral management and investment-fund order routing for international securities. Its programmable surface has two layers. The incumbent layer is regulated post-trade messaging: clients connect through ClearstreamXact (Xact Web Portal, Xact File Transfer over SWIFTNet FileAct, and Xact via SWIFT FIN), CASCADE via SWIFT and MQ, Vestima for fund order routing and CmaX for triparty collateral, exchanging ISO 15022 MT and ISO 20022 MX messages whose specifications Clearstream publishes to SWIFT MyStandards, with migration to ISO 20022 driven by the SWIFT CBPR+ programme. The newer layer is a genuine REST platform at api.clearstream.com, running an OAuth 2.0 password grant hardened by mandatory mutual TLS, whose first published API is SCIM 2.0 user management for the Xact Web Portal; a free synthetic Playground API and a CmaX collateral surface are live alongside
   it. The OpenAPI definitions are published into the Deutsche Borse Digital Business Platform catalogue, which requires registration.'
@@ -246,12 +255,12 @@ overview: 'Clearstream is listed with 8 APIs on the [APIs.io](https://apis.io/) 
   The Clearstream catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clearstream''s developer surface includes developer portal, documentation, getting-started guide, support, signup flow, engineering blog, authentication, and 25 more developer resources.'
+  Clearstream''s developer surface includes developer portal, documentation, getting-started guide, support, signup flow, engineering blog, authentication, and 26 more developer resources.'
 plans:
 - name: Clearstream Plans Pricing
   plan_count: 0
   slug: clearstream-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Clearstream Rate Limits
@@ -276,9 +285,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 39.0
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 35.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.13
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
@@ -286,13 +306,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 29.5
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 52.4
     discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 39.0
+    operational_transparency: 33.3
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -301,9 +321,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

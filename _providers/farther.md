@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -101,6 +105,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/farther-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/farther/terms/farther-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/farther-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/farther/privacy/farther-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/farther-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/farther/eligibility/farther-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/farther-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/farther/ai-preferences/farther-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/farther-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/farther/data-license/farther-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/farther-data-license.yml
 created: '2026-07-17'
 description: Farther is a technology-driven wealth management and registered investment advisory (RIA) firm that pairs human financial advisors with a proprietary "Intelligent Wealth Platform." The firm has recruited more than $23 billion in client assets and positions itself among the fastest-growing US financial services firms (Inc. Magazine, Deloitte Technology Fast 500). Services span financial and retirement planning, investment and portfolio management, tax-intelligent optimization, trust and estate planning, generational wealth, small-business services, Farther Asset Management, and institutional offerings. The client experience runs through a single-page web/mobile application at app.farther.com and integrates account aggregation via Plaid. Farther does not publish a public developer API, OpenAPI/AsyncAPI specification, SDKs, or a developer portal; this profile captures the firm's public web, security, and identity surface. Backed by Bessemer Venture Partners and Lightspeed Venture
   Partners.
@@ -113,13 +142,24 @@ network: true
 overview: 'Farther is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Wealth Management, Financial Services, and Registered Investment Advisor.
 
 
-  Farther''s developer surface includes engineering blog, support, and 12 more developer resources.'
-random_paper: 4
+  Farther''s developer surface includes engineering blog, support, and 17 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 13.8
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.39
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,21 +167,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 13.8
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 17.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

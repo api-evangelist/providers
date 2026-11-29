@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The LiquidTrust API lets platform partners embed conditional payment logic - Micro Escrow(R) holds, milestone approvals, and rule-based release - directly into their own product, with LiquidTrust hand
@@ -140,6 +144,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/liquidtrust-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/liquidtrust/terms/liquidtrust-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liquidtrust-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liquidtrust/privacy/liquidtrust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liquidtrust-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liquidtrust/compliance/liquidtrust-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/liquidtrust-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/liquidtrust/eligibility/liquidtrust-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liquidtrust-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/liquidtrust/data-license/liquidtrust-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liquidtrust-data-license.yml
 created: '2026-07-17'
 description: LiquidTrust, operated by Liquid Global, Inc., is a B2B payments platform that embeds trust and conditionality directly into the payment flow. Its core product, Micro Escrow(R), holds funds and releases them against defined conditions such as milestones, approvals, and deliveries, giving buyers and sellers recourse without a traditional escrow agent. The platform bundles KYC/KYB, AML and sanctions screening into the payment rails and settles to 200+ countries, with J.P. Morgan named as a payment-rails partner. LiquidTrust is sold to marketplaces, banks, and platform partners through three integration models - referral, white-label, and a direct API integration that embeds conditional payment logic into a partner platform. Pricing is a flat 1% all-in per protected transaction, with a $10 flat Simple Pay option for lower-risk transfers. The API surface at api.liquidtrust.io is live but access-gated behind sales onboarding; no public developer portal, OpenAPI description, SDKs,
   or sandbox documentation is published at this time.
@@ -152,13 +181,24 @@ network: true
 overview: 'LiquidTrust is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, B2B Payments, Escrow, and Fintech.
 
 
-  LiquidTrust''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
-random_paper: 2
+  LiquidTrust''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 28.9
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 28.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.64
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -166,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 28.9
+    operational_transparency: 28.6
+  previous_composite: 30.6
   provenance:
     conformance: first-party
   regulatory:
@@ -187,8 +227,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,15 +237,15 @@ score:
 screenshot: https://apis.io/screenshots/liquidtrust/liquidtrust-2026-07-25T225317.png
 security:
 - kind: domain-security
-  name: Liquidtrust Domain Security
+  name: LiquidTrust Domain Security
   slug: liquidtrust-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Liquidtrust Vulnerability Disclosure
+  name: LiquidTrust Vulnerability Disclosure
   slug: liquidtrust-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Liquidtrust Trust Center
+  name: LiquidTrust Trust Center
   slug: liquidtrust-trust-center
   summary_line: SOC 2 Type II, ISO 27001, PCI DSS, GDPR, CCPA
 slug: liquidtrust

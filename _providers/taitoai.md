@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 5.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -98,6 +102,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/taitoai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/taitoai/terms/taitoai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taitoai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taitoai/privacy/taitoai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taitoai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taitoai/compliance/taitoai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/taitoai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/taitoai/eligibility/taitoai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taitoai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/taitoai/ai-preferences/taitoai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/taitoai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/taitoai/data-license/taitoai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taitoai-data-license.yml
 created: '2026-07-17'
 description: Taito.ai is an AI-native people operations (HRIS) platform headquartered in Helsinki, Finland, built for teams scaling from roughly 30 to 300 employees. It unifies the employee lifecycle in one system — a people directory, time-off and attendance, documents and eSignatures, and performance reviews — alongside AI "people agents" that handle onboarding, reminders, payroll reporting, and policy questions on demand from Slack, Claude, or any MCP-compatible tool. Every platform action is exposed over the Model Context Protocol rather than a public REST API. Pricing is a single per-seat tier covering both the people-ops and performance modules. The company is ISO 27001 certified and GDPR compliant, publishing audit reports on a Vanta-hosted Trust Center, and raised a $2.7M seed round led by Accel.
 image: https://taito.ai/og-default.jpg
@@ -113,17 +147,28 @@ network: true
 overview: 'Taito.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Human Resources, People Operations, and HRIS.
 
 
-  Taito.ai''s developer surface includes pricing, engineering blog, and 11 more developer resources.'
+  Taito.ai''s developer surface includes pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Taitoai Plans Pricing
+- name: Taito.ai Plans Pricing
   plan_count: 2
   slug: taitoai-plans-pricing
-random_paper: 3
+random_paper: 19
 score:
   band: emerging
-  composite: 18.5
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 18.8
+      score: 11.8
+      weight: 0.15
+    base: 20.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.45
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -131,7 +176,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -145,7 +190,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 18.5
+  previous_composite: 19.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -158,9 +203,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,11 +214,11 @@ score:
 screenshot: https://apis.io/screenshots/taitoai/taitoai-2026-09-02T162426.png
 security:
 - kind: domain-security
-  name: Taitoai Domain Security
+  name: Taito.ai Domain Security
   slug: taitoai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Taitoai Trust Center
+  name: Taito.ai Trust Center
   slug: taitoai-trust-center
   summary_line: ISO 27001
 slug: taitoai

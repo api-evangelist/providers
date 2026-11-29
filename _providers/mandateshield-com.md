@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
-  name: Mandateshield Com Agentic Access
+  name: MandateShield Agentic Access
   operation_count: 43
   slug: mandateshield-com-agentic-access
   summary_line: 43 operations · 17 acting · 1 human-in-the-loop
@@ -71,6 +75,7 @@ apis:
   slug: mandateshield-com-account-execution-control-api
 - baseURL: https://mandateshield.com/api/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: Privacy-thresholded context. Signals can require REVIEW but do not automatically block.
   name: MandateShield Advisory intelligence API
   phrasing_intents:
@@ -94,6 +99,7 @@ apis:
   slug: mandateshield-com-analysis-only-api
 - baseURL: https://mandateshield.com/api/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: Signed, account-bound records of an externally bound subject reaching one server-observed strict live reservation and one fresh credential-bound permit redemption. The proof flow submits no payment an
   name: MandateShield Deployment activation proofs API
   phrasing_intents:
@@ -262,6 +268,7 @@ apis:
   slug: mandateshield-com-provider-submissions-api
 - baseURL: https://mandateshield.com/api/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: Signed externally bound self-reports. MandateShield verifies domain or exact GitHub-commit binding and claimant-report integrity; it does not run the claimant implementation, independently verify conf
   name: MandateShield Public proof network API
   phrasing_intents:
@@ -543,12 +550,27 @@ common:
   title: ''
   type: JWKS
   url: https://mandateshield.com/.well-known/jwks.json
+- group: commercial
+  href: https://artifacts.apis.io/mandateshield-com/terms/mandateshield-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mandateshield-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mandateshield-com/privacy/mandateshield-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mandateshield-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mandateshield-com/eligibility/mandateshield-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mandateshield-com-eligibility.yml
 created: '2026-09-19'
 description: MandateShield is a fail-closed authority-verification and execution-evidence boundary for autonomous AI-agent purchases, operated from Bern, Switzerland. It binds a signed purchase approval (AP2, TAP, UCP, x402, MPP, ACP or a custom envelope) to a registered mandate and a pinned issuer key, reserves cumulative budget atomically, consumes the reservation into a one-use provider-bound execution permit for an exact Stripe PaymentIntent or x402 request, and then checks the provider outcome without trusting the caller before issuing a signed terminal receipt. The hosted service never moves money or holds payment credentials. It publishes an OpenAPI 3.1 contract with 26 operations, a remote MCP server whose tools/list answers anonymously, a signed A2A agent card, llms.txt, an SPDX SBOM, a JWKS, a 91-code reason registry, a 19-vector conformance suite and self-hosted JavaScript, Python and Go clients.
 finops:
 - has_sources: true
   method: derived
-  name: Mandateshield Com Finops
+  name: MandateShield Finops
   primary_unit: decisions
   service_category: ''
   slug: mandateshield-com-finops
@@ -569,24 +591,24 @@ modified: '2026-09-19'
 name: MandateShield
 nav: Providers
 network: true
-overview: 'MandateShield publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account execution control API, Advisory intelligence API, Analysis only API, and 19 more. Tagged areas include Company, Payments, Agentic Commerce, AI Agents, and Payment Authorization.
+overview: 'MandateShield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account execution control API, Advisory intelligence API, Analysis only API, and 19 more. Tagged areas include Company, Payments, Agentic Commerce, AI Agents, and Payment Authorization.
 
 
   The MandateShield catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MandateShield''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
+  MandateShield''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
 plans:
-- name: Mandateshield Com Plans Pricing
+- name: MandateShield Plans Pricing
   plan_count: 5
   slug: mandateshield-com-plans-pricing
-- name: Mandateshield Com Price Estimates
+- name: MandateShield Price Estimates
   plan_count: 0
   slug: mandateshield-com-price-estimates
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Mandateshield Com Rate Limits
+  name: MandateShield Rate Limits
   slug: mandateshield-com-rate-limits
 rules:
 - authorship: generated
@@ -603,22 +625,39 @@ rules:
   slug: mandateshield-com-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 77.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.58
+      facet: regulatory
+      mean: 19.5
+      score: 50.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 69.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.12
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 73.5
     catalog_earned_first_party: 20.0
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 58.7
-    developer_ergonomics: 61.3
-    discoverability: 75.0
-    operational_transparency: 55.3
+    contract_quality: 66.1
+    developer_ergonomics: 80.4
+    discoverability: 85.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -627,7 +666,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 77.9
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -643,29 +682,29 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 46.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 50.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/mandateshield-com/mandateshield-com-2026-10-11T110655.png
 security:
 - kind: authentication
-  name: Mandateshield Com Authentication
+  name: MandateShield Authentication
   slug: mandateshield-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Mandateshield Com Domain Security
+  name: MandateShield Domain Security
   slug: mandateshield-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mandateshield Com Vulnerability Disclosure
+  name: MandateShield Vulnerability Disclosure
   slug: mandateshield-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mandateshield Com Trust Center
+  name: MandateShield Trust Center
   slug: mandateshield-com-trust-center
   summary_line: trust center published
 skill_count: 4

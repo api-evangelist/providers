@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,11 @@ common:
   title: ''
   type: TrustCenter
   url: https://app.vanta.com/novasoftware.ai/trust/p83comjtnonkkjycksuelo
+- group: other
+  href: https://artifacts.apis.io/nova/compliance/nova-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nova-compliance.yml
 created: '2026-07-17'
 description: Nova (Nova Intelligence) is an agentic AI platform for SAP teams, used in production across documentation, functional design, development, and production issue resolution. Its capabilities include code intelligence and system visibility, fit-to-standard analysis mapping custom code to SAP standard, development acceleration for ABAP Cloud and BTP CAP, S/4HANA and Clean Core transformation support, and security vulnerability identification, with claims of a 3x productivity boost at 50% lower cost. Nova is an enterprise, demo-led product with no public API, developer portal, or SDKs at this time; it is backed by Accel and Battery Ventures. This profile was enriched by the API Evangelist pipeline, which probed the company's public surface and found a domain-security posture and a Vanta trust center but no developer or API artifacts to harvest.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nova.png
@@ -68,13 +77,24 @@ network: true
 overview: 'Nova is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, SAP, AI Agents, and Enterprise Software.
 
 
-  Nova''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 4
+  Nova''s developer surface includes engineering blog and 4 more developer resources.'
+random_paper: 20
 score:
   band: minimal
-  composite: 3.9
+  composite: 4.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.62
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -82,21 +102,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 3.9
+  previous_composite: 4.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

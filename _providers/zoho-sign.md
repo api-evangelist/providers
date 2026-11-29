@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,24 +25,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -71,7 +76,7 @@ apis:
   description: The Users API from Zoho Sign — 1 operation(s) for users.
   name: Zoho Sign Users API
   slug: zoho-sign-users-api
-artifact_total: 22
+artifact_total: 24
 collections:
 - collection_type: open
   name: Zoho Sign Accounts API
@@ -86,6 +91,119 @@ collections:
   name: Zoho Sign Accounts Users API
   slug: open-zoho-sign-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/rules/zoho-sign-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-sign-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/rules/zoho-sign-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-sign-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/json-ld/zoho-sign-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-sign-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/vocabulary/zoho-sign-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-sign-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/data-model/zoho-sign-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zoho-sign-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/conventions/zoho-sign-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zoho-sign-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugbounty.zohocorp.com/bb/info
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/errors/zoho-sign-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-sign-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/errors/zoho-sign-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-sign-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-sign/conformance/zoho-sign-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoho-sign-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-sign/llms/zoho-sign-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoho-sign-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zoho-sign/well-known/zoho-sign-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-sign-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zoho-sign/well-known/zoho-sign-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoho-sign-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-sign/hosts/zoho-sign-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-sign-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-sign/integrations/zoho-sign-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-sign-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-sign/vendors/zoho-sign-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-sign-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-sign/packages/zoho-sign-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/zoho-sign-packages.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-sign/packages/zoho-sign-packages.yml
+  title: ''
+  type: Packages
+  url: packages/zoho-sign-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zoho.com/terms.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.zoho.com/portal/en/home
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.zoho.com/signup.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zoho.com/privacy.html
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zoho.com/zia/developers/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.zoho.com/portal/en/kb/mail/getting-started-with-zoho-mail/articles/zoho-mail-as-imap-in-iphone-ipad-apple-client
 - group: agent
   href: https://artifacts.apis.io/zoho-sign/agentic-access/zoho-sign-agentic-access.yml
   title: ''
@@ -158,7 +276,7 @@ common:
   title: ''
   type: FinOps
   url: finops/zoho-sign-finops.yml
-created: 2026-06-13
+created: '2026-06-13'
 description: Zoho Sign is a cloud-based electronic signature platform that provides a REST API for sending documents for signature, managing templates, tracking signing status, and automating signature workflows. The API supports OAuth 2.0 authentication and enables developers to create envelopes, manage recipients, configure signing fields, trigger bulk sends, and retrieve audit trails programmatically. Over 25,000 envelopes are sent daily through Zoho Sign APIs, covering use cases from simple document signing to embedded signing, in-person signing, and enterprise compliance workflows including 21 CFR Part 11 and QES.
 examples:
 - key_count: 5
@@ -184,29 +302,33 @@ json_schemas:
   property_count: 0
   slug: zoho-sign
 jsonld:
+- class_count: 1
+  name: Zoho Sign Context
+  property_count: 3
+  slug: zoho-sign-context
 - class_count: 0
   name: Zoho Sign Context
   property_count: 0
   slug: zoho-sign
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Zoho Sign
 nav: Providers
 network: true
-overview: 'Zoho Sign publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Requests API, Templates API, and 1 more. Tagged areas include E-Signature, Document Management, Digital Signature, Signature Workflows, and Templates.
+overview: 'Zoho Sign publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Accounts API, Requests API, Templates API, and 1 more. Tagged areas include E-Signature, Document Management, Digital Signature, Signature Workflows, and Templates.
 
 
-  The Zoho Sign catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Zoho Sign catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Zoho Sign''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Zoho Sign''s developer surface includes support, signup flow, getting-started guide, authentication, documentation, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Zoho Sign Plans Pricing
   plan_count: 5
   slug: zoho-sign-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
-- limit_count: 5
+- limit_count: 3
   name: Zoho Sign Rate Limits
   slug: zoho-sign-rate-limits
 rules:
@@ -221,46 +343,77 @@ rules:
     info: 1
     warn: 5
   slug: zoho-sign-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Zoho Sign API Rules
+  rule_count: 53
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 1
+  slug: zoho-sign-rules
 scopes:
 - name: Zoho Sign Scopes
   scope_count: 3
   slug: zoho-sign-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: thin
-  composite: 39.0
+  band: strong
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.42
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 51.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    artifact_dirs: 31
+    catalog_earned: 71.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.9
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 53.3
-    developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 39.0
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 58.1
+    developer_ergonomics: 57.1
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

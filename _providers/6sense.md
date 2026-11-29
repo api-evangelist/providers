@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: 6Sense Agentic Access
+  name: 6sense Agentic Access
   operation_count: 16
   slug: 6sense-agentic-access
   summary_line: 16 operations · 5 acting
@@ -388,12 +392,32 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/6si
+- group: commercial
+  href: https://artifacts.apis.io/6sense/terms/6sense-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/6sense-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/6sense/privacy/6sense-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/6sense-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/6sense/deprecation/6sense-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/6sense-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/6sense/data-license/6sense-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/6sense-data-license.yml
 created: '2026-05-25'
 description: 6sense Insights is a B2B revenue AI platform that identifies in-market accounts from anonymous buying signals and orchestrates marketing and sales against them. Its Signalverse intent graph, Master Company Database of roughly 76 million company accounts and predictive models power account-based marketing, advertising, AI email agents and sales intelligence. For developers, 6sense exposes six HTTP data APIs across three hosts — Company Identification, Company Firmographics, Lead Scoring, Lead Scoring and Firmographics, People Enrichment and People Search — plus the acquired AI Email (Saleswhale) API with a signed webhook surface, and a hosted remote MCP server at api.6sense.com/mcp for agent access. Access is token-based and metered against contract-year credit pools rather than list-priced plans.
 finops:
 - has_sources: true
   method: derived
-  name: 6Sense Finops
+  name: 6sense Finops
   primary_unit: ''
   service_category: ''
   slug: 6sense-finops
@@ -423,21 +447,21 @@ modified: '2026-08-13'
 name: 6sense
 nav: Providers
 network: true
-overview: '6sense publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Enrichment API, People API, and 2 more. Tagged areas include Account Based Marketing, Intent Data, B2B, Predictive Analytics, and Revenue.
+overview: '6sense publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Company API, Enrichment API, People API, and 2 more. Tagged areas include Account Based Marketing, Intent Data, B2B, Predictive Analytics, and Revenue.
 
 
   The 6sense catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  6sense''s developer surface includes authentication, documentation, developer portal, support, engineering blog, GitHub presence, pricing, and 41 more developer resources.'
+  6sense''s developer surface includes authentication, documentation, developer portal, support, engineering blog, GitHub presence, pricing, and 45 more developer resources.'
 plans:
-- name: 6Sense Plans Pricing
+- name: 6sense Plans Pricing
   plan_count: 4
   slug: 6sense-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 6
-  name: 6Sense Rate Limits
+  name: 6sense Rate Limits
   slug: 6sense-rate-limits
 rules:
 - authorship: generated
@@ -452,15 +476,32 @@ rules:
     warn: 3
   slug: 6sense-jsonschema-spectral-rules
 scopes:
-- name: 6Sense Scopes
+- name: 6sense Scopes
   scope_count: 1
   slug: 6sense-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 70.2
+  composite: 69.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.2
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 85.8
     catalog_earned_first_party: 24.0
     catalog_gap: 29.3
@@ -468,13 +509,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 85.1
     contract_governance: 41.7
     contract_quality: 60.8
     developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 81.6
-  previous_composite: 70.2
+    operational_transparency: 81.0
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -490,9 +531,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -500,15 +541,15 @@ score:
 screenshot: https://apis.io/screenshots/6sense/6sense-2026-06-20T162740.png
 security:
 - kind: authentication
-  name: 6Sense Authentication
+  name: 6sense Authentication
   slug: 6sense-authentication
   summary_line: apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: 6Sense Domain Security
+  name: 6sense Domain Security
   slug: 6sense-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: 6Sense Trust Center
+  name: 6sense Trust Center
   slug: 6sense-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 4

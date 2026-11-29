@@ -20,34 +20,38 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 41
-  human_in_the_loop: 2
-  name: Gradetv Agentic Access
-  operation_count: 83
+- acting_count: 48
+  human_in_the_loop: 4
+  name: Grade Agentic Access
+  operation_count: 114
   slug: gradetv-agentic-access
-  summary_line: 83 operations · 41 acting · 2 human-in-the-loop
+  summary_line: 114 operations · 48 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://gradetv.net
@@ -57,6 +61,7 @@ apis:
   slug: gradetv-admin-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Apis.json API from Grade — 1 operation(s) for apis.json.
   name: Grade Apis.json API
   slug: gradetv-apis-json-api
@@ -67,16 +72,19 @@ apis:
   slug: gradetv-auth-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Billing API from Grade — 1 operation(s) for billing.
   name: Grade Billing API
   slug: gradetv-billing-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Categories API from Grade — 2 operation(s) for categories.
   name: Grade Categories API
   slug: gradetv-categories-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Channels API from Grade — 5 operation(s) for channels.
   name: Grade Channels API
   slug: gradetv-channels-api
@@ -87,6 +95,7 @@ apis:
   slug: gradetv-chat-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Cities API from Grade — 1 operation(s) for cities.
   name: Grade Cities API
   slug: gradetv-cities-api
@@ -102,6 +111,7 @@ apis:
   slug: gradetv-contact-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Countries API from Grade — 1 operation(s) for countries.
   name: Grade Countries API
   slug: gradetv-countries-api
@@ -122,11 +132,13 @@ apis:
   slug: gradetv-favorites-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Geo API from Grade — 1 operation(s) for geo.
   name: Grade Geo API
   slug: gradetv-geo-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Grade API from Grade — 1 operation(s) for grade.
   name: Grade Grade API
   slug: gradetv-grade-api
@@ -142,6 +154,7 @@ apis:
   slug: gradetv-guest-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from Grade — 1 operation(s) for health.
   name: Grade Health API
   slug: gradetv-health-api
@@ -162,6 +175,7 @@ apis:
   slug: gradetv-keys-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Languages API from Grade — 1 operation(s) for languages.
   name: Grade Languages API
   slug: gradetv-languages-api
@@ -192,11 +206,13 @@ apis:
   slug: gradetv-me-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Metrics API from Grade — 1 operation(s) for metrics.
   name: Grade Metrics API
   slug: gradetv-metrics-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Networks API from Grade — 1 operation(s) for networks.
   name: Grade Networks API
   slug: gradetv-networks-api
@@ -227,11 +243,13 @@ apis:
   slug: gradetv-play-reports-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Producers API from Grade — 1 operation(s) for producers.
   name: Grade Producers API
   slug: gradetv-producers-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Qualities API from Grade — 1 operation(s) for qualities.
   name: Grade Qualities API
   slug: gradetv-qualities-api
@@ -242,11 +260,13 @@ apis:
   slug: gradetv-s-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Subdivisions API from Grade — 1 operation(s) for subdivisions.
   name: Grade Subdivisions API
   slug: gradetv-subdivisions-api
 - baseURL: https://gradetv.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Tags API from Grade — 1 operation(s) for tags.
   name: Grade Tags API
   slug: gradetv-tags-api
@@ -260,7 +280,71 @@ apis:
   description: The .well Known API from Grade — 1 operation(s) for .well known.
   name: Grade .well Known API
   slug: gradetv-well-known-api
-artifact_total: 54
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Account API from Grade — 7 operation(s) for account.
+  name: Grade Account API
+  slug: gradetv-account-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Agent.json API from Grade — 1 operation(s) for agent.json.
+  name: Grade Agent.json API
+  slug: gradetv-agent-json-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Erro Cliente API from Grade — 1 operation(s) for erro cliente.
+  name: Grade Erro Cliente API
+  slug: gradetv-erro-cliente-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Funil API from Grade — 3 operation(s) for funil.
+  name: Grade Funil API
+  slug: gradetv-funil-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Legacy API from Grade — 1 operation(s) for legacy.
+  name: Grade Legacy API
+  slug: gradetv-legacy-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Pagamento API from Grade — 1 operation(s) for pagamento.
+  name: Grade Pagamento API
+  slug: gradetv-pagamento-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Partners API from Grade — 1 operation(s) for partners.
+  name: Grade Partners API
+  slug: gradetv-partners-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Pay API from Grade — 1 operation(s) for pay.
+  name: Grade Pay API
+  slug: gradetv-pay-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Pricing API from Grade — 1 operation(s) for pricing.
+  name: Grade Pricing API
+  slug: gradetv-pricing-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Programacao API from Grade — 3 operation(s) for programacao.
+  name: Grade Programacao API
+  slug: gradetv-programacao-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The TV API from Grade — 6 operation(s) for tv.
+  name: Grade TV API
+  slug: gradetv-tv-api
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  description: The Vitrine API from Grade — 4 operation(s) for vitrine.
+  name: Grade Vitrine API
+  slug: gradetv-vitrine-api
+artifact_total: 66
 common:
 - group: other
   href: https://artifacts.apis.io/gradetv/capabilities/gradetv-capability-edges.yml
@@ -381,12 +465,37 @@ common:
   title: ''
   type: Authentication
   url: authentication/gradetv-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/gradetv/terms/gradetv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gradetv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gradetv/privacy/gradetv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gradetv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gradetv/eligibility/gradetv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gradetv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gradetv/ai-preferences/gradetv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gradetv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gradetv/data-license/gradetv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gradetv-data-license.yml
 created: '2026-09-05'
 description: A searchable directory of public/free-to-air TV and radio broadcasts (sourced from iptv-org) plus a personal, URL-addressable media library with exportable feeds (M3U, M3U8, JSON, XSPF), EPG guide, per-channel health scores, and live chat. Exposes a REST API with OpenAPI 3.1, a hosted MCP server, and llms.txt agent docs.
 finops:
 - has_sources: true
   method: derived
-  name: Gradetv Finops
+  name: Grade Finops
   primary_unit: chat
   service_category: ''
   slug: gradetv-finops
@@ -401,21 +510,21 @@ modified: '2026-09-05'
 name: Grade
 nav: Providers
 network: true
-overview: 'Grade publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Apis.json API, Auth API, and 39 more. Tagged areas include IPTV, Streaming, Live TV, Live Radio, and Media Catalog.
+overview: 'Grade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Admin API, Apis.json API, Auth API, and 51 more. Tagged areas include IPTV, Streaming, Live TV, Live Radio, and Media Catalog.
 
 
   The Grade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Grade''s developer surface includes pricing, getting-started guide, authentication, and 22 more developer resources.'
+  Grade''s developer surface includes pricing, getting-started guide, authentication, and 27 more developer resources.'
 plans:
-- name: Gradetv Plans Pricing
+- name: Grade Plans Pricing
   plan_count: 2
   slug: gradetv-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Gradetv Rate Limits
+  name: Grade Rate Limits
   slug: gradetv-rate-limits
 rules:
 - authorship: generated
@@ -432,22 +541,39 @@ rules:
   slug: gradetv-rules
 score:
   band: strong
-  composite: 58.0
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 50.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.75
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 50.6
+    contract_quality: 54.5
     developer_ergonomics: 42.3
-    discoverability: 66.7
-    operational_transparency: 42.1
+    discoverability: 73.3
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -455,14 +581,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 57.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 43.9
+      marker_coverage: 0.0
       total: 98
     mcp: first-party
     skills: derived
@@ -472,8 +604,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -481,15 +613,15 @@ score:
 screenshot: https://apis.io/screenshots/gradetv/gradetv-2026-10-11T105008.png
 security:
 - kind: authentication
-  name: Gradetv Authentication
+  name: Grade Authentication
   slug: gradetv-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gradetv Domain Security
+  name: Grade Domain Security
   slug: gradetv-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Gradetv Vulnerability Disclosure
+  name: Grade Vulnerability Disclosure
   slug: gradetv-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

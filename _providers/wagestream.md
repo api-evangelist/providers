@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -231,6 +235,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/wagestream/terms/wagestream-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wagestream-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wagestream/privacy/wagestream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wagestream-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wagestream/compliance/wagestream-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wagestream-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wagestream/eligibility/wagestream-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wagestream-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wagestream/data-license/wagestream-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wagestream-data-license.yml
 created: '2026-08-05'
 description: Wagestream — trading as Stream since its 2025 rebrand — is a UK-founded, B Corp certified workplace financial wellbeing platform that gives hourly and salaried employees earned wage access (flexible pay), shift and pay tracking, workplace savings, budgeting tools, salary-deducted workplace loans, benefits and state-benefit claim support, financial coaching and discounts, delivered as a mobile app funded by the employer rather than the worker. Employers connect their HR, workforce management and payroll systems to Stream through the Wagestream Integrations API — a small, batch-oriented REST push API over employees, shifts (time and attendance), absences, off-cycle payments and Stream-generated enrolment banking records — or via SFTP file feeds and browser upload into the employer administration portal. The API is API-key authenticated, asynchronous (every write returns a transaction id polled through a matching GET), and idempotent through an optional per-request nonce.
 image: https://stream.co/api/media/file/Home_Hero_Left.webp
@@ -239,14 +268,14 @@ modified: '2026-08-05'
 name: Wagestream
 nav: Providers
 network: true
-overview: 'Wagestream publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences API, Employees API, Enrollment API, and 2 more. Tagged areas include Financial Wellbeing, Earned Wage Access, Fintech, Payroll, and Human Resources.
+overview: 'Wagestream publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Absences API, Employees API, Enrollment API, and 2 more. Tagged areas include Financial Wellbeing, Earned Wage Access, Fintech, Payroll, and Human Resources.
 
 
   The Wagestream catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wagestream''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 24 more developer resources.'
-random_paper: 16
+  Wagestream''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 29 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -262,22 +291,39 @@ rules:
   slug: wagestream-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 18.8
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 50.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 49.8
+    contract_quality: 55.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -286,7 +332,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 45.7
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -302,10 +348,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

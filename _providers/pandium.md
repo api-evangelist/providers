@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,48 +40,133 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Pandium Agentic Access
   operation_count: 29
   slug: pandium-agentic-access
-  summary_line: 29 operations · 14 acting · 1 human-in-the-loop
+  summary_line: 29 operations · 14 acting
 api_count: 2
 apis:
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Proxy calls to external APIs on behalf of a tenant.
   name: Pandium Connector Calls API
+  phrasing_intents:
+  - id: proxyConnectorCall
+    intent: Proxy a call to an external API
+    question: How do I call an external REST or SOAP API on behalf of a tenant?
+  phrasing_ops: 1
   slug: pandium-connector-calls-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Manage integrations on the Pandium platform.
   name: Pandium Integrations API
+  phrasing_intents:
+  - id: get_many_integrations_v2_integrations_get
+    intent: List my integrations
+    question: Which integrations have I installed?
+  - id: get_one_integration_v2_integrations__integration_id__get
+    intent: Get one integration
+    question: What are the details of a single integration?
+  - id: get_integration_releases_v2_integrations__integration_id__releases_get
+    intent: List releases of an integration
+    question: Which versions have been released for an integration?
+  - id: get_default_integration_release_v2_integrations__integration_id__releases_default_get
+    intent: Get an integration's default release
+    question: Which release is set as the default for an integration?
+  - id: get_latest_release_v2_integrations__integration_id__releases_latest_get
+    intent: Get an integration's latest release
+    question: What is the newest release of an integration?
+  - id: get_one_integration_release_v2_integrations__integration_id__releases__release_id__get
+    intent: Get one integration release
+    question: Can I fetch a specific release of an integration?
+  - id: sync_by_integration_id_v2_integrations__integration_id__sync_post
+    intent: Sync an integration by integration ID
+    question: How do I trigger a sync for an integration my user installed?
+  phrasing_ops: 7
   slug: pandium-integrations-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: View run status and trigger syncs.
   name: Pandium Runs API
+  phrasing_intents:
+  - id: get_run_status_from_trigger_v2_runs_triggers__trigger_id__status_get
+    intent: Check a sync trigger's run status
+    question: Has the sync triggered by a particular trigger ID finished yet?
+  - id: get_run_log_v2_runs__run_id__log_get
+    intent: Download a run's log
+    question: How do I download the log for a completed sync run?
+  - id: triggerTenantSync
+    intent: Trigger a sync for a tenant
+    question: How do I kick off a sync for a tenant that already exists?
+  - id: listTenantRuns
+    intent: List a tenant's sync runs
+    question: What sync runs have happened for a tenant?
+  - id: getRunByTriggerId
+    intent: Get a tenant's run by trigger ID
+    question: Can I look up a tenant's sync run by the trigger ID that started it?
+  phrasing_ops: 5
   slug: pandium-runs-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Manage metadata associated with tenants.
   name: Pandium Tenant Metadata API
+  phrasing_intents:
+  - id: getTenantMetadata
+    intent: Get a tenant's metadata
+    question: What metadata is stored for a tenant?
+  - id: updateTenantMetadata
+    intent: Update a tenant's metadata
+    question: How do I update metadata on a tenant?
+  phrasing_ops: 2
   slug: pandium-tenant-metadata-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Manage tenants (customer instances of integrations).
   name: Pandium Tenants API
+  phrasing_intents:
+  - id: get_many_tenants_v2_tenants_get
+    intent: List tenants
+    question: Which tenants do I have set up on Pandium?
+  - id: create_one_v2_tenants_post
+    intent: Create a new tenant
+    question: How do I create a new tenant that starts paused?
+  - id: delete_tenant_v2_tenants__tenant_id__delete
+    intent: Archive a tenant
+    question: How do I archive a tenant?
+  - id: getTenant
+    intent: Get a tenant
+    question: What are the details of one tenant?
+  - id: updateTenant
+    intent: Update a tenant
+    question: Can I pause or unpause a tenant?
+  - id: proxy_connector_call_rest_v2_tenants__tenant_id__connectors__connector_name__call_post
+    intent: Call a connector's REST endpoint
+    question: Can I call a REST endpoint through a tenant's connector?
+  - id: disconnect_tenant_connector_v2_tenants__tenant_id__connectors__connector_name__disconnect_patch
+    intent: Disconnect a tenant's connector
+    question: How do I disconnect a connector from a tenant?
+  - id: proxy_connector_call_soap_v2_tenants__tenant_id__connectors__connector_name__soap_post
+    intent: Call a SOAP connector on a tenant
+    question: How do I call a SOAP endpoint through a connector on a tenant?
+  phrasing_ops: 13
   slug: pandium-tenants-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Create builds for integrations from source control; a build can then be used to create a release.
   name: Pandium Builds API
+  phrasing_intents:
+  - id: create_build_v2_v2_sourcecontrol_build_post
+    intent: Build a tagged version of an integration
+    question: How do I build a specific tag of an integration?
+  phrasing_ops: 1
   slug: pandium-builds-api
 artifact_total: 239
 asyncapis:
@@ -560,7 +648,7 @@ modified: '2026-09-03'
 name: Pandium
 nav: Providers
 network: true
-overview: 'Pandium publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connector Calls API, Integrations API, Runs API, and 3 more. Tagged areas include B2B, Hub, Integration, Workflows, and iPaaS.
+overview: 'Pandium publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Connector Calls API, Integrations API, Runs API, and 3 more. Tagged areas include B2B, Hub, Integration, Workflows, and iPaaS.
 
 
   The Pandium catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -574,7 +662,7 @@ plans:
 - name: Pandium Price Estimates
   plan_count: 0
   slug: pandium-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Pandium Rate Limits
@@ -592,24 +680,41 @@ rules:
     warn: 4
   slug: pandium-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 67.8
+  band: strong
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.3
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 69.3
     catalog_earned_first_party: 12.0
     catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 70.2
     contract_governance: 14.4
-    contract_quality: 75.7
+    contract_quality: 77.7
     developer_ergonomics: 64.8
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 66.9
+    operational_transparency: 50.0
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -626,8 +731,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

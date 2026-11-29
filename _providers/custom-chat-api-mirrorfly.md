@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Token-authenticated REST API for building in-app chat, split into User APIs and Admin APIs (users, contacts, recent/history chat, groups, media, metadata, presence, block/unblock, call logs, device to
@@ -171,6 +175,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mirrorfly.com/privacy-policy.php
+- group: commercial
+  href: https://artifacts.apis.io/custom-chat-api-mirrorfly/terms/custom-chat-api-mirrorfly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/custom-chat-api-mirrorfly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/custom-chat-api-mirrorfly/privacy/custom-chat-api-mirrorfly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/custom-chat-api-mirrorfly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/custom-chat-api-mirrorfly/compliance/custom-chat-api-mirrorfly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/custom-chat-api-mirrorfly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/custom-chat-api-mirrorfly/eligibility/custom-chat-api-mirrorfly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/custom-chat-api-mirrorfly-eligibility.yml
 created: '2026-07-21'
 description: MirrorFly is a self-hosted CPaaS providing token-authenticated REST Chat Platform APIs (User and Admin) plus SDKs for in-app chat, HD video/voice calling, VoIP, contact center, chatbot/conversational AI, and live streaming for web and mobile apps.
 layout: provider
@@ -181,21 +205,32 @@ network: true
 overview: 'Custom Chat API | MirrorFly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Chat API, Messaging, CPaaS, VoIP, and Voice.
 
 
-  Custom Chat API | MirrorFly''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  Custom Chat API | MirrorFly''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Custom Chat Api Mirrorfly Plans Pricing
+- name: Custom Chat API | MirrorFly Plans Pricing
   plan_count: 4
   slug: custom-chat-api-mirrorfly-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Custom Chat Api Mirrorfly Rate Limits
+  name: Custom Chat API | MirrorFly Rate Limits
   slug: custom-chat-api-mirrorfly-rate-limits
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    base: 28.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -203,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 25.9
+    operational_transparency: 19.0
+  previous_composite: 27.0
   provenance:
     conformance: first-party
   regulatory:
@@ -223,9 +258,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -234,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/custom-chat-api-mirrorfly/custom-chat-api-mirrorfly-2026-07-25T211005.png
 security:
 - kind: authentication
-  name: Custom Chat Api Mirrorfly Authentication
+  name: Custom Chat API | MirrorFly Authentication
   slug: custom-chat-api-mirrorfly-authentication
   summary_line: custom-token · 1 scheme
 - kind: domain-security
-  name: Custom Chat Api Mirrorfly Domain Security
+  name: Custom Chat API | MirrorFly Domain Security
   slug: custom-chat-api-mirrorfly-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: custom-chat-api-mirrorfly

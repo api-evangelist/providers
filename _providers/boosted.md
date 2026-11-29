@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Boosted.ai (Alfa) API delivers personalized, autonomous market insights and conversational investment research to platforms via API, SDK, or embedded UI. Documented endpoints let a client execute '
@@ -137,6 +141,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/boosted-llms.txt
+- group: other
+  href: https://artifacts.apis.io/boosted/compliance/boosted-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/boosted-compliance.yml
 created: '2026-07-17'
 description: Boosted.ai is an agentic AI platform purpose-built for the financial services and investment management industry. Its Alfa product gives portfolio managers, analysts, and wealth and institutional platforms conversational financial chat and autonomous investment agents that automate research, market monitoring, idea generation, and reporting over verified, financial-grade data. Boosted.ai exposes these capabilities to developers through an API, SDK, and embeddable UI so platforms can deliver an investing assistant, an insights feed of agent-generated research, and custom compliant agents inside their own products. The company reports serving 300+ global clients managing $5T+ in assets and is headquartered in New York, with offices in Toronto and San Francisco.
 image: https://cdn.prod.website-files.com/67ad5f417c605912a4a03b1b/691e1dfb823530400d9145e7_Meta-Home%203.jpeg
@@ -148,13 +157,24 @@ network: true
 overview: 'Boosted.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Finance, Investment Management, and Financial Services.
 
 
-  Boosted.ai''s developer surface includes documentation, getting-started guide, signup flow, support, authentication, and 16 more developer resources.'
-random_paper: 8
+  Boosted.ai''s developer surface includes documentation, getting-started guide, signup flow, support, authentication, and 17 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 31.7
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 27.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.7
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -162,12 +182,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -175,7 +195,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.7
+  previous_composite: 29.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -189,8 +209,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,19 +219,19 @@ score:
 screenshot: https://apis.io/screenshots/boosted/boosted-2026-07-25T203622.png
 security:
 - kind: authentication
-  name: Boosted Authentication
+  name: Boosted.ai Authentication
   slug: boosted-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Boosted Domain Security
+  name: Boosted.ai Domain Security
   slug: boosted-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Boosted Vulnerability Disclosure
+  name: Boosted.ai Vulnerability Disclosure
   slug: boosted-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Boosted Trust Center
+  name: Boosted.ai Trust Center
   slug: boosted-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II, ISO 27001:2022, ISO 27701, GDPR
 slug: boosted

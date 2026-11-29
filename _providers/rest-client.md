@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST Client is a Visual Studio Code extension for sending HTTP requests and viewing responses directly within the editor. It supports .http and .rest file formats, GraphQL, cURL, multiple auth schemes
@@ -101,19 +105,24 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/rest-client/refs/heads/main/json-ld/rest-client-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/rest-client/data-license/rest-client-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rest-client-data-license.yml
 created: '2026-03-27'
 description: REST Client is a Visual Studio Code extension developed by Huachao Mao that enables developers to send HTTP requests and view responses directly within the VS Code editor. It supports RFC 2616 HTTP request format using .http and .rest files, GraphQL queries, cURL commands, multiple authentication schemes (Basic, Digest, SSL Client Certificates, Azure AD, AWS Signature v4, AWS Cognito), environment and file variables, request chaining, cookie management, code generation to multiple languages, and response saving. The extension is installed via the VS Code Marketplace under the identifier humao.rest-client and is widely used as a lightweight alternative to dedicated API clients like Postman and Insomnia.
 examples:
 - key_count: 5
-  name: Rest Client Get Request Example
+  name: REST Client Get Request Example
   slug: rest-client-get-request-example
 - key_count: 4
-  name: Rest Client Request Chaining Example
+  name: REST Client Request Chaining Example
   slug: rest-client-request-chaining-example
 finops:
 - has_sources: false
   method: generated
-  name: Rest Client Finops
+  name: REST Client Finops
   primary_unit: request
   service_category: API
   slug: rest-client-finops
@@ -128,7 +137,7 @@ json_schemas:
   property_count: 9
   slug: rest-client-request
 json_structures:
-- name: Rest Client Request Structure
+- name: REST Client Request Structure
   property_count: 0
   slug: rest-client-request-structure
 jsonld:
@@ -147,15 +156,15 @@ overview: 'REST Client is listed with 1 API on the [APIs.io](https://apis.io/) n
   The REST Client catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  REST Client''s developer surface includes documentation and 12 more developer resources.'
+  REST Client''s developer surface includes documentation and 13 more developer resources.'
 plans:
-- name: Rest Client Plans Pricing
+- name: REST Client Plans Pricing
   plan_count: 3
   slug: rest-client-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Rest Client Rate Limits
+  name: REST Client Rate Limits
   slug: rest-client-rate-limits
 rules:
 - authorship: generated
@@ -170,10 +179,26 @@ rules:
     warn: 3
   slug: rest-client-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 1.36
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    base: 26.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.2
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 62.2
     catalog_earned_first_party: 0.0
     catalog_gap: 52.9
@@ -181,24 +206,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 23.5
-    contract_quality: 28.4
+    contract_quality: 33.8
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 25.8
+  previous_composite: 26.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -207,7 +233,7 @@ score:
 screenshot: https://apis.io/screenshots/rest-client/rest-client-2026-06-20T193111.png
 security:
 - kind: domain-security
-  name: Rest Client Domain Security
+  name: REST Client Domain Security
   slug: rest-client-domain-security
   summary_line: TLSv1.3
 slug: rest-client

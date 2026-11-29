@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sensefinity-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/sensefinity/privacy/sensefinity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sensefinity-privacy-policy.yml
 created: '2026-07-17'
 description: Sensefinity is a supply-chain IoT company ("The IoT Transformation Company") delivering real-time tracking, monitoring, and analytics for global cargo and logistics operations. Its platform combines GPS/NB-IoT tracking devices for maritime containers, pallets, and vehicles with temperature and condition (cold-chain) sensors, indoor location tracking, a cloud analytics and machine learning layer, and digital product passport / blockchain integrations. The operational platform is delivered as a hosted web application (uiadmin.sensefinity.com) and mobile asset-management apps, serving enterprise customers across food, pharma, automotive, and manufacturing supply chains. No public developer portal, OpenAPI specification, or SDK surface is published as of this profile; a private API host (api.sensefinity.com) backs the platform.
 image: https://sensefinity.com/media/logos/sensefinity_iot-small.png
@@ -88,13 +97,24 @@ network: true
 overview: 'Sensefinity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IoT, Supply Chain, Logistics, and Cold Chain.
 
 
-  Sensefinity''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 1
+  Sensefinity''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 5
 score:
   band: minimal
-  composite: 9.2
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 11.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.86
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +122,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 9.2
+    operational_transparency: 4.8
+  previous_composite: 9.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chain Love Agentic Access
+  name: Chain.Love Agentic Access
   operation_count: 5
   slug: chain-love-agentic-access
   summary_line: 5 operations
@@ -53,6 +57,7 @@ apis:
   slug: chain-love-ai-context-api
 - baseURL: https://www.chain.love
   baseurl_source: declared
+  conformant_ops: 1
   description: Public endpoints for discovering Chain.Love resources.
   name: Chain.Love Discovery API
   slug: chain-love-discovery-api
@@ -147,14 +152,14 @@ modified: '2026-11-03'
 name: Chain.Love
 nav: Providers
 network: true
-overview: 'Chain.Love publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: AI Context API and Discovery API. Tagged areas include Web3 Infrastructure, RPC, Indexing, Oracle, and Bridge.
+overview: 'Chain.Love publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: AI Context API and Discovery API. Tagged areas include Web3 Infrastructure, RPC, Indexing, Oracle, and Bridge.
 
 
   The Chain.Love catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Chain.Love''s developer surface includes API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -169,22 +174,41 @@ rules:
     warn: 1
   slug: chain-love-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 33.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.37
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
+    catalog_gap: 57.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 44.7
-    developer_ergonomics: 20.2
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 50.7
+    developer_ergonomics: 33.3
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -200,15 +224,16 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Chain Love Domain Security
+  name: Chain.Love Domain Security
   slug: chain-love-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: chain-love

@@ -19,6 +19,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Mapped API is a single GraphQL endpoint exposing every query, mutation and type of the Mapped building world model (70 queries, 99 mutations), authenticated with a Personal Access Token sent in th
@@ -53,7 +58,7 @@ apis:
 - description: Hosted Mapped Model Context Protocol server with two tool sets - GraphQL generation and execution against the Mapped API, and Mapped ontology navigation. The endpoint answers anonymous tools/list with
   name: Mapped MCP Server
   slug: mapped-mcp-server
-artifact_total: 8
+artifact_total: 9
 common:
 - group: auth
   href: https://artifacts.apis.io/mapped-com/well-known/mapped-com-status-security.txt
@@ -210,8 +215,41 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mapped-com-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mapped-com/terms/mapped-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mapped-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mapped-com/privacy/mapped-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mapped-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mapped-com/eligibility/mapped-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mapped-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mapped-com/ai-preferences/mapped-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mapped-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mapped-com/data-license/mapped-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mapped-com-data-license.yml
 created: '2026-10-18'
 description: Mapped turns any building's systems, sensors, and devices into a structured, real-time world model — the data foundation AI agents and applications need to understand and act on the physical world. Its platform normalizes building data through source and destination connectors and on-premises gateways into an ontology based on Brick, REC and Mapped classes, exposed through the Mapped GraphQL API and a Mapped MCP server for AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: Mapped Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: mapped-com-finops
+  template: false
 image: https://www.mapped.com/img/og-image.png
 layout: provider
 mcp_servers:
@@ -225,46 +263,57 @@ network: true
 overview: 'Mapped is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Smart Buildings, IoT, GraphQL, and Data Integration.
 
 
-  Mapped''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 27 more developer resources.'
+  Mapped''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
-- name: Mapped Com Plans Pricing
+- name: Mapped Plans Pricing
   plan_count: 6
   slug: mapped-com-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Mapped Com Rate Limits
+  name: Mapped Rate Limits
   slug: mapped-com-rate-limits
 scopes:
-- name: Mapped Com Scopes
+- name: Mapped Scopes
   scope_count: 9
   slug: mapped-com-scopes
   summary_line: 9 scopes
 score:
-  band: developing
-  composite: 45.1
+  band: strong
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 57.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.07
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 49.0
+    artifact_dirs: 34
+    catalog_earned: 52.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 35.1
-    developer_ergonomics: 48.8
-    discoverability: 75.0
-    operational_transparency: 28.9
+    contract_quality: 40.2
+    developer_ergonomics: 71.4
+    discoverability: 85.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.0
+  previous_composite: 58.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -273,10 +322,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -284,11 +333,11 @@ score:
 screenshot: https://apis.io/screenshots/mapped-com/mapped-com-2026-11-03T135324.png
 security:
 - kind: authentication
-  name: Mapped Com Authentication
+  name: Mapped Authentication
   slug: mapped-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mapped Com Domain Security
+  name: Mapped Domain Security
   slug: mapped-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: mapped-com

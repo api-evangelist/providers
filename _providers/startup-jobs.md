@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Startup Jobs Agentic Access
+  name: startup-jobs Agentic Access
   operation_count: 7
   slug: startup-jobs-agentic-access
   summary_line: 7 operations
@@ -64,6 +68,7 @@ apis:
   slug: startup-jobs-locations-api
 - baseURL: https://api.startup.jobs
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from startup-jobs — 1 operation(s) for openapi.json.
   name: startup-jobs Openapi.json API
   slug: startup-jobs-openapi-json-api
@@ -184,7 +189,7 @@ modified: '2026-10-31'
 name: startup-jobs
 nav: Providers
 network: true
-overview: 'startup-jobs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Jobs API, Locations API, and 2 more. Tagged areas include Company.
+overview: 'startup-jobs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Companies API, Jobs API, Locations API, and 2 more. Tagged areas include Company.
 
 
   The startup-jobs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -192,13 +197,13 @@ overview: 'startup-jobs publishes 5 API contracts indexed on the [APIs.io](https
 
   startup-jobs'' developer surface includes authentication and 15 more developer resources.'
 plans:
-- name: Startup Jobs Plans Pricing
+- name: startup-jobs Plans Pricing
   plan_count: 0
   slug: startup-jobs-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Startup Jobs Rate Limits
+  name: startup-jobs Rate Limits
   slug: startup-jobs-rate-limits
 rules:
 - authorship: generated
@@ -214,13 +219,24 @@ rules:
     warn: 1
   slug: startup-jobs-rules
 scopes:
-- name: Startup Jobs Scopes
+- name: startup-jobs Scopes
   scope_count: 0
   slug: startup-jobs-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.0
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 29.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.93
   coverage:
     artifact_dirs: 30
     catalog_earned: 52.8
@@ -232,11 +248,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 63.1
+    contract_quality: 71.7
     developer_ergonomics: 13.7
-    discoverability: 44.6
-    operational_transparency: 5.3
-  previous_composite: 28.0
+    discoverability: 51.8
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,21 +274,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Startup Jobs Authentication
+  name: startup-jobs Authentication
   slug: startup-jobs-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Startup Jobs Domain Security
+  name: startup-jobs Domain Security
   slug: startup-jobs-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 7

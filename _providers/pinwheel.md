@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 3
@@ -233,6 +237,11 @@ common:
   title: ''
   type: FinOps
   url: finops/pinwheel-finops.yml
+- group: other
+  href: https://artifacts.apis.io/pinwheel/compliance/pinwheel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pinwheel-compliance.yml
 created: '2026-06-13'
 description: Pinwheel is the leading payroll connectivity platform providing a REST API for direct deposit switching, income verification, employment history, and tax form retrieval from 1,800+ payroll providers and 40+ time-and-attendance systems. Financial institutions and fintechs use Pinwheel to activate customer accounts, verify income and employment, automate bill switching, and build primary banking relationships through a single, SOC 2 Type 2 and ISO 27001 certified integration.
 examples:
@@ -706,18 +715,18 @@ modified: '2026-06-13'
 name: Pinwheel
 nav: Providers
 network: true
-overview: 'Pinwheel publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Company Connect API, and 11 more. Tagged areas include Payroll, Direct Deposit, Income Verification, Employment, and Tax Forms.
+overview: 'Pinwheel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, API Keys API, Company Connect API, and 11 more. Tagged areas include Payroll, Direct Deposit, Income Verification, Employment, and Tax Forms.
 
 
   The Pinwheel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Pinwheel''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Pinwheel''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
 - name: Pinwheel Plans Pricing
   plan_count: 3
   slug: pinwheel-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Pinwheel Rate Limits
@@ -736,9 +745,26 @@ rules:
   slug: pinwheel-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 38.3
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.4
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.48
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 64.2
     catalog_earned_first_party: 0.0
     catalog_gap: 50.9
@@ -746,13 +772,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 64.9
+    contract_quality: 70.6
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 38.3
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -765,9 +791,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

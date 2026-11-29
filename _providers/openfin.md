@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -120,6 +124,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/openfin-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/openfin/terms/openfin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openfin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openfin/eligibility/openfin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openfin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openfin/ai-preferences/openfin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openfin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openfin/data-license/openfin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openfin-data-license.yml
 created: '2026-07-17'
 description: OpenFin — now branded HERE — is the operating-system layer for enterprise financial desktops. Its container/runtime lets web applications run as secure, interoperable desktop apps, adding Workspace surfaces (Home, Dock, Store, Notifications Center, Browser) and FDC3-based application interop. The developer surface is a JavaScript `fin` runtime/container API (with Java and .NET adapters and a rich set of @openfin npm packages), not a REST/HTTP API. OpenFin is deployed across banks and financial institutions and is backed by Bain Capital Ventures. This profile was enriched from OpenFin/HERE's public developer surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openfin.png
@@ -131,13 +155,24 @@ network: true
 overview: 'OpenFin is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Financial Services, Desktop, and Containers.
 
 
-  OpenFin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, and 12 more developer resources.'
-random_paper: 7
+  OpenFin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, and 16 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 27.0
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 27.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.42
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -145,13 +180,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 27.0
+    operational_transparency: 4.8
+  previous_composite: 27.4
   provenance:
     conformance: first-party
   regulatory:
@@ -159,9 +194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,7 +205,7 @@ score:
 screenshot: https://apis.io/screenshots/openfin/openfin-2026-08-07T190559.png
 security:
 - kind: domain-security
-  name: Openfin Domain Security
+  name: OpenFin Domain Security
   slug: openfin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: openfin

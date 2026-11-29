@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 57
   human_in_the_loop: 0
-  name: Datacrunch Agentic Access
-  operation_count: 39
+  name: DataCrunch Agentic Access
+  operation_count: 126
   slug: datacrunch-agentic-access
-  summary_line: 39 operations · 17 acting
+  summary_line: 126 operations · 57 acting
 api_count: 1
 apis:
 - baseURL: https://api.datacrunch.io/v1
@@ -66,6 +70,7 @@ apis:
   slug: datacrunch-instance-availability-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Instance Types API from DataCrunch — 1 operation(s) for instance types.
   name: DataCrunch Instance Types API
   slug: datacrunch-instance-types-api
@@ -106,16 +111,19 @@ apis:
   slug: datacrunch-authentication-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Deploy and manage clusters. **Beta:** Clusters API is under active development and may change without notice.
   name: DataCrunch Clusters API
   slug: datacrunch-clusters-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Container Registry API from DataCrunch — 1 operation(s) for container registry.
   name: DataCrunch Container Registry API
   slug: datacrunch-container-registry-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Container Types API from DataCrunch — 1 operation(s) for container types.
   name: DataCrunch Container Types API
   slug: datacrunch-container-types-api
@@ -131,11 +139,13 @@ apis:
   slug: datacrunch-journal-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: The Long Term API from DataCrunch — 3 operation(s) for long term.
   name: DataCrunch Long Term API
   slug: datacrunch-long-term-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Managed Endpoints API from DataCrunch — 1 operation(s) for managed endpoints.
   name: DataCrunch Managed Endpoints API
   slug: datacrunch-managed-endpoints-api
@@ -156,6 +166,7 @@ apis:
   slug: datacrunch-serverless-jobs-api
 - baseURL: https://api.datacrunch.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Volume Types API from DataCrunch — 1 operation(s) for volume types.
   name: DataCrunch Volume Types API
   slug: datacrunch-volume-types-api
@@ -263,7 +274,7 @@ description: DataCrunch is a European (Finland-based) GPU cloud offering on-dema
 finops:
 - has_sources: true
   method: generated
-  name: Datacrunch Finops
+  name: DataCrunch Finops
   primary_unit: ''
   service_category: Compute
   slug: datacrunch-finops
@@ -274,7 +285,7 @@ modified: '2026-06-21'
 name: DataCrunch
 nav: Providers
 network: true
-overview: 'DataCrunch publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Images API, Instance Availability API, and 19 more. Tagged areas include GPU Cloud, Infrastructure, Compute, Inference, and Serverless.
+overview: 'DataCrunch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Balance API, Images API, Instance Availability API, and 19 more. Tagged areas include GPU Cloud, Infrastructure, Compute, Inference, and Serverless.
 
 
   The DataCrunch catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -282,13 +293,13 @@ overview: 'DataCrunch publishes 22 API contracts indexed on the [APIs.io](https:
 
   DataCrunch''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Datacrunch Plans Pricing
+- name: DataCrunch Plans Pricing
   plan_count: 4
   slug: datacrunch-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Datacrunch Rate Limits
+  name: DataCrunch Rate Limits
   slug: datacrunch-rate-limits
 rules:
 - authorship: generated
@@ -305,7 +316,24 @@ rules:
   slug: datacrunch-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.4
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -313,14 +341,14 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 53.2
+    contract_quality: 61.9
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 21.1
+    discoverability: 73.2
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -328,7 +356,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 30.9
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
@@ -342,8 +370,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -351,15 +379,15 @@ score:
 screenshot: https://apis.io/screenshots/datacrunch/datacrunch-2026-07-25T211313.png
 security:
 - kind: authentication
-  name: Datacrunch Authentication
+  name: DataCrunch Authentication
   slug: datacrunch-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Datacrunch Domain Security
+  name: DataCrunch Domain Security
   slug: datacrunch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Datacrunch Vulnerability Disclosure
+  name: DataCrunch Vulnerability Disclosure
   slug: datacrunch-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: datacrunch

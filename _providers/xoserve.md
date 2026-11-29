@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -231,6 +235,36 @@ common:
   title: ''
   type: Website
   url: https://www.findmysupplier.energy/
+- group: commercial
+  href: https://artifacts.apis.io/xoserve/terms/xoserve-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xoserve-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xoserve/privacy/xoserve-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xoserve-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xoserve/compliance/xoserve-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/xoserve-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/xoserve/eligibility/xoserve-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xoserve-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xoserve/ai-preferences/xoserve-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xoserve-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xoserve/data-license/xoserve-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xoserve-data-license.yml
 created: '2026-07-27'
 description: 'Xoserve Limited is the Central Data Services Provider (CDSP) for Great Britain''s gas market — funded, governed and owned by the gas industry itself. From Solihull it operates the central register of every gas supply point in Britain and runs the systems the market clears through: UK Link, the Gemini transmission system, the Gas Enquiry Service, the Contact Management Service, SwitchStream and the Data Discovery Platform. It sits between the gas transporters, the independent gas transporters, the shippers and the retail suppliers under the Uniform Network Code (UNC) and the Data Services Contract (DSC), with further obligations under the Retail Energy Code. Britain mandated this data infrastructure, not a consumer data right: there is no CDR-style, consent-driven data portability obligation on Xoserve, and no Green Button or Consumer Data Standards implementation. Its API posture reflects that split exactly. Xoserve does publish a real developer portal — the Discovery API Platform,
   delivered by its service provider Correla at discoveryapiportal.correla.com — where four documented REST APIs (Shipper, Supplier, Meter Asset v1 and v2) expose meter-point-level information including proposed Formula Year Annual Quantity values, current supplier, network and meter asset detail. Anyone may browse that catalogue and export the OpenAPI documents anonymously, but nobody can call the gateway without being an eligible licensed GB gas industry party: every product requires a subscription AND approval, keys are issued only after a contract is countersigned, and the gateway returns 401 for everyone else. Consumer usage data is therefore reachable through a documented API, but only by accredited industry, never by a consumer or an agent acting on their behalf. On the other side, Xoserve publishes no open machine-readable market-data API at all — its public outputs are the free findmysupplier consumer lookup it operates and the Market Domain Data participant list as a spreadsheet
@@ -252,10 +286,10 @@ finops:
 - has_sources: true
   method: derived
   name: Xoserve Finops
-  primary_unit: ''
+  primary_unit: api_calls
   service_category: ''
   slug: xoserve-finops
-  template: true
+  template: false
 image: https://www.xoserve.com/assets/images/Favicons/favicon-96x96.png
 json_schemas:
 - name: Xoserve Meter Asset Api V1 Components
@@ -278,34 +312,45 @@ network: true
 overview: 'Xoserve is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Shipper API and Supplier API. Tagged areas include Energy, United Kingdom, Gas, Utilities, and Energy Markets.
 
 
-  Xoserve''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, getting-started guide, and 28 more developer resources.'
+  Xoserve''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, getting-started guide, and 34 more developer resources.'
 plans:
 - name: Xoserve Plans
   plan_count: 4
   slug: xoserve-plans
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 6
   name: Xoserve Rate Limits
   slug: xoserve-rate-limits
 score:
   band: strong
-  composite: 62.1
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.44
+      facet: regulatory
+      mean: 13.2
+      score: 36.1
+      weight: 0.15
+    base: 60.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.73
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 66.4
+    artifact_dirs: 38
+    catalog_earned: 69.4
     catalog_earned_first_party: 24.0
-    catalog_gap: 48.6
+    catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
-    access_clarity: 84.2
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 42.6
+    contract_quality: 47.6
     developer_ergonomics: 67.3
     discoverability: 66.1
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -314,7 +359,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 62.1
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,9 +375,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 41.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 53
+- acting_count: 52
   human_in_the_loop: 1
-  name: Mixedbread Ai Agentic Access
+  name: Mixedbread Agentic Access
   operation_count: 93
   slug: mixedbread-ai-agentic-access
-  summary_line: 93 operations · 53 acting · 1 human-in-the-loop
+  summary_line: 93 operations · 52 acting · 1 human-in-the-loop
 api_count: 12
 apis:
 - baseURL: https://api.mixedbread.com
@@ -96,6 +100,7 @@ apis:
   slug: mixedbread-ai-files-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Mixedbread Embeddings API API from Mixedbread — 1 operation(s) for mixedbread embeddings api.
   name: Mixedbread Embeddings API
   slug: mixedbread-ai-mixedbread-embeddings-api-api
@@ -111,6 +116,7 @@ apis:
   slug: mixedbread-ai-reranking-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The schemas API from Mixedbread — 1 operation(s) for schemas.
   name: Mixedbread Schemas API
   slug: mixedbread-ai-schemas-api
@@ -392,7 +398,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Mixedbread Ai Finops
+  name: Mixedbread Finops
   primary_unit: 1k queries
   service_category: ''
   slug: mixedbread-ai-finops
@@ -422,7 +428,7 @@ modified: '2026-09-16'
 name: Mixedbread
 nav: Providers
 network: true
-overview: 'Mixedbread publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, API Keys API, Billing API, and 11 more. Tagged areas include Artificial Intelligence, Embeddings, Reranking, Search, and Retrieval.
+overview: 'Mixedbread publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Admin API, API Keys API, Billing API, and 11 more. Tagged areas include Artificial Intelligence, Embeddings, Reranking, Search, and Retrieval.
 
 
   The Mixedbread catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -430,16 +436,16 @@ overview: 'Mixedbread publishes 14 API contracts indexed on the [APIs.io](https:
 
   Mixedbread''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 25 more developer resources.'
 plans:
-- name: Mixedbread Ai Plans Pricing
+- name: Mixedbread Plans Pricing
   plan_count: 12
   slug: mixedbread-ai-plans-pricing
-- name: Mixedbread Ai Price Estimates
+- name: Mixedbread Price Estimates
   plan_count: 0
   slug: mixedbread-ai-price-estimates
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Mixedbread Ai Rate Limits
+  name: Mixedbread Rate Limits
   slug: mixedbread-ai-rate-limits
 rules:
 - authorship: generated
@@ -467,9 +473,26 @@ rules:
   slug: mixedbread-ai-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 50.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.42
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 73.5
     catalog_earned_first_party: 12.0
     catalog_gap: 41.5
@@ -477,12 +500,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 59.5
+    contract_quality: 67.6
     developer_ergonomics: 63.1
-    discoverability: 68.3
-    operational_transparency: 13.2
+    discoverability: 75.0
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -491,7 +514,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 53.1
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     contracts:
@@ -505,9 +528,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -515,11 +538,11 @@ score:
 screenshot: https://apis.io/screenshots/mixedbread-ai/mixedbread-ai-2026-08-17T124213.png
 security:
 - kind: authentication
-  name: Mixedbread Ai Authentication
+  name: Mixedbread Authentication
   slug: mixedbread-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Mixedbread Ai Domain Security
+  name: Mixedbread Domain Security
   slug: mixedbread-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mixedbread-ai

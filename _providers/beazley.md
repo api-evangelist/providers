@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -392,6 +396,16 @@ common:
   title: ''
   type: News
   url: https://www.beazley.com/en-us/news-and-events/
+- group: commercial
+  href: https://artifacts.apis.io/beazley/terms/beazley-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beazley-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beazley/privacy/beazley-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beazley-privacy-policy.yml
 created: '2026-07-25'
 description: Beazley plc is a London-headquartered specialty insurer and one of the largest managing agents at Lloyd's of London, underwriting through Lloyd's syndicates alongside US admitted and surplus lines carriers and a European company platform. Its book is specialty property and casualty — cyber and technology risks (where it is a global market leader), professional indemnity, management liability and directors and officers, marine, political risk, contingency, environmental, healthcare and property. Its home market is the United Kingdom, where there is no open-insurance mandate; the only market-wide data and API modernization effort is the Lloyd's Blueprint Two programme, and Beazley sat on the closed beta group that tested Lloyd's ACORD-based Core Data Record. Unusually for a carrier, Beazley operates a real first-party developer portal at developer.beazley.com — an Azure API Management portal with self-serve account signup, a publicly browsable catalog of 14 published APIs across
   nine families, sandbox environments, and machine-readable OpenAPI 3.0.1 for every one of them. The APIs are partner-and-broker oriented rather than consumer facing — risk and quote data capture into Beazley's core Record of Risk systems, broker and insured marketing data, compliance validation, currency exchange, a cyber rater, and insurance-terms reference data. Every API is behind an Azure APIM subscription key and every product carries approvalRequired, so browsing and spec download are open but actually calling the gateway requires Beazley to approve the subscription. There is no ACORD, AL3 or IVANS reference anywhere in the portal or the specs, no webhook or event catalog, no GraphQL, and no bind, issue or FNOL endpoint — bind is done by brokers through the gated myBeazley quote-and-bind portal, not through the public API surface. Beazley is subject to a recommended all-cash offer from Zurich Insurance Group announced 2 March 2026.
@@ -409,18 +423,18 @@ modified: '2026-07-25'
 name: Beazley
 nav: Providers
 network: true
-overview: 'Beazley publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Check API, Contacts API, and 16 more. Tagged areas include Insurance, United Kingdom, Property and Casualty, Cyber Insurance, and Specialty Insurance.
+overview: 'Beazley publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Audit API, Check API, Contacts API, and 16 more. Tagged areas include Insurance, United Kingdom, Property and Casualty, Cyber Insurance, and Specialty Insurance.
 
 
   The Beazley catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Beazley''s developer surface includes authentication, documentation, API reference, signup flow, sandbox, support, product news, and 37 more developer resources.'
+  Beazley''s developer surface includes authentication, documentation, API reference, signup flow, sandbox, support, product news, and 39 more developer resources.'
 plans:
 - name: Beazley Plans
   plan_count: 9
   slug: beazley-plans
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 8
   name: Beazley Rate Limits
@@ -440,9 +454,26 @@ rules:
   slug: beazley-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.27
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -450,12 +481,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 43.1
+    contract_quality: 46.9
     developer_ergonomics: 51.8
-    discoverability: 79.5
-    operational_transparency: 34.2
+    discoverability: 80.4
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -464,7 +495,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 50.2
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,9 +511,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

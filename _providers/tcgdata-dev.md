@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Tcgdata Dev Agentic Access
+  name: tcgdata-dev Agentic Access
   operation_count: 17
   slug: tcgdata-dev-agentic-access
   summary_line: 17 operations · 1 acting
@@ -161,6 +165,26 @@ common:
   title: ''
   type: Login
   url: https://tcgdata.dev/login
+- group: commercial
+  href: https://artifacts.apis.io/tcgdata-dev/terms/tcgdata-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tcgdata-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tcgdata-dev/privacy/tcgdata-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tcgdata-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tcgdata-dev/eligibility/tcgdata-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tcgdata-dev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tcgdata-dev/data-license/tcgdata-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tcgdata-dev-data-license.yml
 created: '2026-10-31'
 description: TCGData.dev provides a unified API for pricing and historical data of trading card games (TCGs) in Europe. It covers popular games such as Pokémon, Magic, Lorcana, One Piece, and Yu‑Gi‑Oh!, offering real‑time price lookups, trend analysis, and batch data retrieval. The service includes free tier access with 500 calls for 30 days and detailed documentation for developers to integrate pricing data into apps, marketplaces, and analytics platforms.
 image: https://tcgdata.dev/icon-512.png
@@ -221,15 +245,15 @@ overview: 'tcgdata-dev publishes 1 API contract indexed on the [APIs.io](https:/
   The tcgdata-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tcgdata-dev''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, signup flow, and 17 more developer resources.'
+  tcgdata-dev''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, signup flow, and 21 more developer resources.'
 plans:
-- name: Tcgdata Dev Plans Pricing
+- name: tcgdata-dev Plans Pricing
   plan_count: 4
   slug: tcgdata-dev-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Tcgdata Dev Rate Limits
+  name: tcgdata-dev Rate Limits
   slug: tcgdata-dev-rate-limits
 rules:
 - authorship: generated
@@ -245,29 +269,57 @@ rules:
     warn: 1
   slug: tcgdata-dev-rules
 scopes:
-- name: Tcgdata Dev Scopes
+- name: tcgdata-dev Scopes
   scope_count: 0
   slug: tcgdata-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.38
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 46.5
-    developer_ergonomics: 9.5
-    discoverability: 48.3
-    operational_transparency: 36.8
-  previous_composite: 46.8
+    contract_quality: 54.3
+    developer_ergonomics: 19.0
+    discoverability: 58.3
+    operational_transparency: 47.6
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,22 +335,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/tcgdata-dev/tcgdata-dev-2026-11-03T144342.png
 security:
 - kind: authentication
-  name: Tcgdata Dev Authentication
+  name: tcgdata-dev Authentication
   slug: tcgdata-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tcgdata Dev Domain Security
+  name: tcgdata-dev Domain Security
   slug: tcgdata-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 2

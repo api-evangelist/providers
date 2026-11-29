@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -176,6 +180,36 @@ common:
   title: ''
   type: Authentication
   url: authentication/harmony-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmony/terms/harmony-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harmony-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harmony/privacy/harmony-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harmony-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harmony/compliance/harmony-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/harmony-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/harmony/eligibility/harmony-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harmony-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/harmony/ai-preferences/harmony-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harmony-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmony/data-license/harmony-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harmony-data-license.yml
 created: '2026-07-17'
 description: Harmony is an agentic enterprise service management (ESM) platform that gives every employee an always-on AI expert for IT, HR, finance, procurement, and legal service requests inside Slack and Microsoft Teams. Its AI agents autonomously resolve requests — password and MFA resets, application access, device recovery, employee onboarding and offboarding — using a context graph that connects each employee's identity, devices, applications, and history, often resolving issues before a ticket is opened. Harmony exposes a public REST Service Desk API for programmatically listing, creating, updating, querying, and bulk-updating tickets along with their custom fields and activity history. Founded in 2025 by Nitzan Shapira and Ran Ribenzaft and backed by Lightspeed Venture Partners.
 finops:
@@ -198,12 +232,12 @@ overview: 'Harmony publishes 1 API contract indexed on the [APIs.io](https://api
   The Harmony catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Harmony''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 19 more developer resources.'
+  Harmony''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 25 more developer resources.'
 plans:
 - name: Harmony Plans Pricing
   plan_count: 1
   slug: harmony-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Harmony Rate Limits
@@ -223,9 +257,26 @@ rules:
   slug: harmony-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.16
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
@@ -233,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 50.1
+    operational_transparency: 42.9
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -255,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

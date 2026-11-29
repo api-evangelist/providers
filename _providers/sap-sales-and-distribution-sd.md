@@ -12,37 +12,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 48.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
-  name: Sap Sales And Distribution Sd Agentic Access
+  name: SAP Sales and Distribution (SD) Agentic Access
   operation_count: 118
   slug: sap-sales-and-distribution-sd-agentic-access
   summary_line: 118 operations · 52 acting
@@ -330,7 +335,7 @@ arazzos:
 - description: Read a returns delivery, list its items, then post goods receipt for it.
   name: SAP SD Returns Goods Receipt
   slug: sap-sales-and-distribution-sd-returns-goods-receipt-workflow
-artifact_total: 257
+artifact_total: 259
 collections:
 - collection_type: postman
   name: SAP Sales and Distribution (SD) SAP Billing Document API
@@ -573,6 +578,125 @@ collections:
   name: SAP Sales and Distribution (SD) SAP Sales Scheduling Agreement API
   slug: open-sap-sd-sales-scheduling-agreement
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/f77dde055ecb4541b57787d362c46a36/2962fce53eef47b4b3a8e6c945adafbe.html?locale=en-US&state=PRODUCTION&version=1.0
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/rules/sap-sd-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-sd-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/rules/sap-sales-and-distribution-sd-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-sales-and-distribution-sd-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/rules/sap-sales-and-distribution-sd-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-sales-and-distribution-sd-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/json-ld/sap-sales-and-distribution-sd-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sap-sales-and-distribution-sd-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/vocabulary/sap-sales-and-distribution-sd-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sap-sales-and-distribution-sd-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/data-model/sap-sales-and-distribution-sd-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-sales-and-distribution-sd-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/conventions/sap-sales-and-distribution-sd-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sap-sales-and-distribution-sd-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/security/sap-sales-and-distribution-sd-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-sales-and-distribution-sd-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/errors/sap-sales-and-distribution-sd-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sap-sales-and-distribution-sd-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/conformance/sap-sales-and-distribution-sd-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-sales-and-distribution-sd-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/llms/sap-sales-and-distribution-sd-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-sales-and-distribution-sd-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/a2a/sap-sales-and-distribution-sd-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-sales-and-distribution-sd-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-developer-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-accounts-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-sales-and-distribution-sd-accounts-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/well-known/sap-sales-and-distribution-sd-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-sales-and-distribution-sd-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/hosts/sap-sales-and-distribution-sd-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-sales-and-distribution-sd-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/vendors/sap-sales-and-distribution-sd-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-sales-and-distribution-sd-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/plans/sap-sales-and-distribution-sd-plans-pricing.yml
   title: ''
@@ -723,10 +847,6 @@ common:
   title: ''
   type: Website
   url: https://www.sap.com
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developers.sap.com/tutorials.html
 - group: auth
   title: ''
   type: Authentication
@@ -785,6 +905,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sap-sd-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/sap-sales-and-distribution-sd/privacy/sap-sales-and-distribution-sd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-sales-and-distribution-sd-privacy-policy.yml
 created: '2024-01-01'
 description: APIs for SAP Sales and Distribution module covering sales orders, pricing, delivery, billing, and customer management processes within SAP S/4HANA. These OData-based APIs enable integration with external applications for end-to-end order-to-cash operations including sales document management, logistics execution, billing, and credit management.
 examples:
@@ -797,7 +922,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Sap Sales And Distribution Sd Finops
+  name: SAP Sales and Distribution (SD) Finops
   primary_unit: ''
   service_category: ERP Module
   slug: sap-sales-and-distribution-sd-finops
@@ -1098,7 +1223,7 @@ json_schemas:
   property_count: 34
   slug: sap-sd-sales-order
 json_structures:
-- name: Sap Sales And Distribution Sd Structure
+- name: SAP Sales and Distribution (SD) Structure
   property_count: 0
   slug: sap-sales-and-distribution-sd-structure
 - name: Sap Sd Billing Document Structure
@@ -1108,6 +1233,10 @@ json_structures:
   property_count: 0
   slug: sap-sd-sales-order-structure
 jsonld:
+- class_count: 86
+  name: Sap Sales And Distribution Sd Context
+  property_count: 246
+  slug: sap-sales-and-distribution-sd-context
 - class_count: 0
   name: Sap Sd Context
   property_count: 65
@@ -1117,21 +1246,21 @@ modified: '2026-08-21'
 name: SAP Sales and Distribution (SD)
 nav: Providers
 network: true
-overview: 'SAP Sales and Distribution (SD) publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing Document API, Billing Document Item API, Billing Document Partner API, and 43 more. Tagged areas include Distribution, ERP, OData, S/4HANA, and Sales.
+overview: 'SAP Sales and Distribution (SD) publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Billing Document API, Billing Document Item API, Billing Document Partner API, and 43 more. Tagged areas include Distribution, ERP, OData, S/4HANA, and Sales.
 
 
-  The SAP Sales and Distribution (SD) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The SAP Sales and Distribution (SD) catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  SAP Sales and Distribution (SD)''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 39 more developer resources.'
+  SAP Sales and Distribution (SD)''s developer surface includes getting-started guide, authentication, developer portal, documentation, engineering blog, support, signup flow, and 63 more developer resources.'
 plans:
-- name: Sap Sales And Distribution Sd Plans Pricing
+- name: SAP Sales and Distribution (SD) Plans Pricing
   plan_count: 1
   slug: sap-sales-and-distribution-sd-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Sap Sales And Distribution Sd Rate Limits
+  name: SAP Sales and Distribution (SD) Rate Limits
   slug: sap-sales-and-distribution-sd-rate-limits
 rules:
 - authorship: generated
@@ -1145,6 +1274,18 @@ rules:
     info: 1
     warn: 4
   slug: sap-sales-and-distribution-sd-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: SAP Sales and Distribution (SD) API Rules
+  rule_count: 65
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 9
+  slug: sap-sales-and-distribution-sd-rules
 - authorship: unmarked
   effective_rule_count: 58
   extends:
@@ -1158,44 +1299,69 @@ rules:
     warn: 9
   slug: sap-sd-rules
 scopes:
-- name: Sap Sales And Distribution Sd Scopes
+- name: SAP Sales and Distribution (SD) Scopes
   scope_count: 17
   slug: sap-sales-and-distribution-sd-scopes
   summary_line: 17 scopes · clientCredentials
 score:
   band: developing
-  composite: 48.2
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.47
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 68.0
+    artifact_dirs: 39
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.0
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 32.9
-    contract_governance: 27.3
-    contract_quality: 66.8
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 77.0
     developer_ergonomics: 36.9
-    discoverability: 67.9
-    operational_transparency: 34.2
-  previous_composite: 48.2
+    discoverability: 85.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 46
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1203,15 +1369,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-sales-and-distribution-sd/sap-sales-and-distribution-sd-2026-06-20T193430.png
 security:
 - kind: authentication
-  name: Sap Sales And Distribution Sd Authentication
+  name: SAP Sales and Distribution (SD) Authentication
   slug: sap-sales-and-distribution-sd-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sap Sales And Distribution Sd Domain Security
+  name: SAP Sales and Distribution (SD) Domain Security
   slug: sap-sales-and-distribution-sd-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Sales And Distribution Sd Vulnerability Disclosure
+  name: SAP Sales and Distribution (SD) Vulnerability Disclosure
   slug: sap-sales-and-distribution-sd-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-sales-and-distribution-sd

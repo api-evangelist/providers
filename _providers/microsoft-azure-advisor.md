@@ -15,52 +15,51 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 10
   human_in_the_loop: 0
   name: Microsoft Azure Advisor Agentic Access
-  operation_count: 7
+  operation_count: 27
   slug: microsoft-azure-advisor-agentic-access
-  summary_line: 7 operations · 3 acting
-api_count: 1
+  summary_line: 27 operations · 10 acting
+api_count: 2
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: Operations operations
   name: Microsoft Azure Advisor Operations API
   slug: microsoft-azure-advisor-operations-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Recommendations operations
-  name: Microsoft Azure Advisor Recommendations API
-  slug: microsoft-azure-advisor-recommendations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The AdvisorScoreEntities API from Microsoft Azure Advisor — 2 operation(s) for advisorscoreentities.
@@ -91,7 +90,7 @@ apis:
   description: The SuppressionContracts API from Microsoft Azure Advisor — 1 operation(s) for suppressioncontracts.
   name: Microsoft Azure Advisor Suppression Contracts API
   slug: microsoft-azure-advisor-suppressioncontracts-api
-artifact_total: 25
+artifact_total: 42
 collections:
 - collection_type: open
   name: Azure Advisor REST Operations API
@@ -103,10 +102,25 @@ collections:
   name: Azure Advisor REST API
   slug: open-microsoft-azure-advisor
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-advisor/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-advisor/changelog/microsoft-azure-advisor-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/microsoft-azure-advisor-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-advisor/lifecycle/microsoft-azure-advisor-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-advisor-lifecycle.yml
 - group: start
   title: ''
   type: GettingStarted
-  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+  url: https://learn.microsoft.com/en-us/azure/advisor/advisor-get-started
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-advisor/rules/microsoft-azure-advisor-rules.yml
   title: ''
@@ -282,6 +296,26 @@ common:
   title: ''
   type: LlmsText
   url: https://portal.azure.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-advisor/terms/microsoft-azure-advisor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-advisor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-advisor/eligibility/microsoft-azure-advisor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-advisor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-advisor/ai-preferences/microsoft-azure-advisor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-advisor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-advisor/data-license/microsoft-azure-advisor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-advisor-data-license.yml
 created: '2026-03-13'
 description: Microsoft Azure Advisor is a personalized cloud consultant that helps you follow best practices to optimize your Azure deployments. It analyzes your resource configuration and usage telemetry, then recommends solutions to improve the cost effectiveness, performance, reliability, security, and operational excellence of your Azure resources.
 finops:
@@ -294,15 +328,60 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-azure-advisor.png
 json_schemas:
+- name: advisorScoreEntity
+  property_count: 5
+  slug: microsoft-azure-advisor-advisor-score-entity
+- name: AdvisorScoreResponse
+  property_count: 1
+  slug: microsoft-azure-advisor-advisor-score-response
+- name: ConfigData
+  property_count: 5
+  slug: microsoft-azure-advisor-config-data
+- name: ConfigurationListResult
+  property_count: 2
+  slug: microsoft-azure-advisor-configuration-list-result
+- name: MetadataEntityListResult
+  property_count: 2
+  slug: microsoft-azure-advisor-metadata-entity-list-result
+- name: MetadataEntity
+  property_count: 5
+  slug: microsoft-azure-advisor-metadata-entity
 - name: OperationList
   property_count: 2
   slug: microsoft-azure-advisor-operation-list
+- name: PredictionRequest
+  property_count: 1
+  slug: microsoft-azure-advisor-prediction-request
+- name: PredictionResponse
+  property_count: 1
+  slug: microsoft-azure-advisor-prediction-response
+- name: RecommendationPatchPayload
+  property_count: 1
+  slug: microsoft-azure-advisor-recommendation-patch-payload
+- name: resiliencyReviewCollection
+  property_count: 2
+  slug: microsoft-azure-advisor-resiliency-review-collection
+- name: resiliencyReview
+  property_count: 5
+  slug: microsoft-azure-advisor-resiliency-review
 - name: ResourceList
   property_count: 2
   slug: microsoft-azure-advisor-resource-list
+- name: ResourceRecommendationBaseListResult
+  property_count: 2
+  slug: microsoft-azure-advisor-resource-recommendation-base-list-result
+- name: ResourceRecommendationBase
+  property_count: 5
+  slug: microsoft-azure-advisor-resource-recommendation-base
 - name: Resource
   property_count: 6
   slug: microsoft-azure-advisor-resource
+- name: SuppressionContractListResult
+  property_count: 2
+  slug: microsoft-azure-advisor-suppression-contract-list-result
+- name: SuppressionContract
+  property_count: 5
+  slug: microsoft-azure-advisor-suppression-contract
 jsonld:
 - class_count: 5
   name: Microsoft Azure Advisor Context
@@ -313,34 +392,34 @@ modified: '2026-09-16'
 name: Microsoft Azure Advisor
 nav: Providers
 network: true
-overview: 'Microsoft Azure Advisor publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Operations API, Recommendations API, Advisor Score Entities API, and 5 more. Tagged areas include Advisor, Best Practices, Cost Optimization, Microsoft Azure, and Optimization.
+overview: 'Microsoft Azure Advisor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Operations API, Advisor Score Entities API, Metadata Entities API, and 4 more. Tagged areas include Advisor, Best Practices, Cost Optimization, Microsoft Azure, and Optimization.
 
 
   The Microsoft Azure Advisor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Azure Advisor''s developer surface includes getting-started guide, CLI, changelog, engineering blog, authentication, developer portal, documentation, and 32 more developer resources.'
+  Microsoft Azure Advisor''s developer surface includes changelog, getting-started guide, CLI, engineering blog, authentication, developer portal, documentation, and 39 more developer resources.'
 plans:
 - name: Microsoft Azure Advisor Plans Pricing
   plan_count: 0
   slug: microsoft-azure-advisor-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure Advisor Rate Limits
   slug: microsoft-azure-advisor-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Microsoft Azure Advisor API Rules
-  rule_count: 43
+  rule_count: 59
   severity_counts:
-    error: 40
+    error: 51
     hint: 0
     info: 1
-    warn: 2
+    warn: 7
   slug: microsoft-azure-advisor-rules
 scopes:
 - name: Microsoft Azure Advisor Scopes
@@ -348,24 +427,41 @@ scopes:
   slug: microsoft-azure-advisor-scopes
   summary_line: 1 scope · implicit
 score:
-  band: strong
-  composite: 64.7
+  band: exemplar
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.48
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 40
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 71.4
-    discoverability: 82.1
-    operational_transparency: 76.3
-  previous_composite: 44.1
+    contract_quality: 62.2
+    developer_ergonomics: 73.2
+    discoverability: 85.7
+    operational_transparency: 71.4
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,17 +469,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 19
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
@@ -405,6 +502,14 @@ security:
   name: Microsoft Azure Advisor Trust Center
   slug: microsoft-azure-advisor-trust-center
   summary_line: GDPR
+skill_count: 3
+skills:
+- name: microsoft-azure-advisor-check-advisor-score
+  slug: microsoft-azure-advisor-check-advisor-score
+- name: microsoft-azure-advisor-review-recommendations
+  slug: microsoft-azure-advisor-review-recommendations
+- name: microsoft-azure-advisor-suppress-recommendation
+  slug: microsoft-azure-advisor-suppress-recommendation
 slug: microsoft-azure-advisor
 tags:
 - Advisor

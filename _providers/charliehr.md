@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Charliehr Agentic Access
+  name: CharlieHR Agentic Access
   operation_count: 13
   slug: charliehr-agentic-access
   summary_line: 13 operations
@@ -55,21 +59,68 @@ apis:
   baseurl_source: declared
   description: Company record, offices, and teams.
   name: CharlieHR Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get my company record
+    question: What is the name and address of the company I'm authenticated against?
+  - id: listOffices
+    intent: List offices
+    question: Which offices does my company have?
+  - id: getOffice
+    intent: Get an office
+    question: What are the details of one office?
+  - id: listTeams
+    intent: List teams
+    question: Which teams are defined in my company?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of one team?
+  phrasing_ops: 5
   slug: charliehr-company-api
 - baseURL: https://charliehr.com/api/v1
   baseurl_source: declared
   description: Leave (time off) requests.
   name: CharlieHR Leave / Absences API
+  phrasing_intents:
+  - id: listTeamMemberLeaveRequests
+    intent: List one team member's leave requests
+    question: What leave requests has a particular employee submitted?
+  - id: listLeaveRequests
+    intent: List all leave requests in the company
+    question: Which leave requests have been submitted across the whole company?
+  - id: getLeaveRequest
+    intent: Get one leave request
+    question: How do I look up a single leave request by ID?
+  phrasing_ops: 3
   slug: charliehr-leave-absences-api
 - baseURL: https://charliehr.com/api/v1
   baseurl_source: declared
   description: Leave allowance balances.
   name: CharlieHR Leave Allowances API
+  phrasing_intents:
+  - id: getTeamMemberLeaveAllowance
+    intent: Get one team member's leave allowance
+    question: How many leave days does a specific employee have left?
+  - id: listLeaveAllowances
+    intent: List leave allowances for all employees
+    question: What are the current leave allowances for every team member?
+  phrasing_ops: 2
   slug: charliehr-leave-allowances-api
 - baseURL: https://charliehr.com/api/v1
   baseurl_source: declared
   description: Company team members and their notes.
   name: CharlieHR Team Members API
+  phrasing_intents:
+  - id: listTeamMembers
+    intent: List team members
+    question: Who are the employees in my company?
+  - id: getTeamMember
+    intent: Get a team member
+    question: What are the details of one employee?
+  - id: listTeamMemberNotes
+    intent: List a team member's notes
+    question: What notes have been recorded about an employee?
+  phrasing_ops: 3
   slug: charliehr-team-members-api
 artifact_total: 18
 collections:
@@ -154,12 +205,17 @@ common:
   title: ''
   type: Blog
   url: https://www.charliehr.com/blog
+- group: other
+  href: https://artifacts.apis.io/charliehr/compliance/charliehr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/charliehr-compliance.yml
 created: '2026-06-21'
 description: CharlieHR is a small-business HR platform that handles people management, time off, onboarding, and employee records. Its REST API exposes a company's team members, leave requests, leave allowances, and company structure (offices and teams) using OAuth 2.0 client credentials over HTTPS.
 finops:
 - has_sources: true
   method: generated
-  name: Charliehr Finops
+  name: CharlieHR Finops
   primary_unit: ''
   service_category: Business Applications
   slug: charliehr-finops
@@ -170,21 +226,21 @@ modified: '2026-06-21'
 name: CharlieHR
 nav: Providers
 network: true
-overview: 'CharlieHR publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Leave / Absences API, Leave Allowances API, and 1 more. Tagged areas include Human Resources, HRIS, People, Leave, and Time Off.
+overview: 'CharlieHR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Company API, Leave / Absences API, Leave Allowances API, and 1 more. Tagged areas include Human Resources, HRIS, People, Leave, and Time Off.
 
 
   The CharlieHR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CharlieHR''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  CharlieHR''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Charliehr Plans Pricing
+- name: CharlieHR Plans Pricing
   plan_count: 4
   slug: charliehr-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Charliehr Rate Limits
+  name: CharlieHR Rate Limits
   slug: charliehr-rate-limits
 rules:
 - authorship: generated
@@ -200,15 +256,26 @@ rules:
     warn: 1
   slug: charliehr-rules
 scopes:
-- name: Charliehr Scopes
+- name: CharlieHR Scopes
   scope_count: 0
   slug: charliehr-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.0
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 18.8
+      score: 20.6
+      weight: 0.15
+    base: 32.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -216,13 +283,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 49.6
+    contract_quality: 56.7
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.0
+    operational_transparency: 9.5
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +302,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,15 +313,15 @@ score:
 screenshot: https://apis.io/screenshots/charliehr/charliehr-2026-07-25T205104.png
 security:
 - kind: authentication
-  name: Charliehr Authentication
+  name: CharlieHR Authentication
   slug: charliehr-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Charliehr Domain Security
+  name: CharlieHR Domain Security
   slug: charliehr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Charliehr Trust Center
+  name: CharlieHR Trust Center
   slug: charliehr-trust-center
   summary_line: ISO 27001, GDPR
 slug: charliehr

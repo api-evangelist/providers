@@ -1,0 +1,187 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: flavored
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Read-only access to blog posts and site data on erikbethke.com.
+  name: erikbethke.com Public API
+  slug: erikbethke-com-public-api
+artifact_total: 3
+common:
+- group: design
+  href: https://artifacts.apis.io/erikbethke-com/conformance/erikbethke-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/erikbethke-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/erikbethke-com/llms/erikbethke-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/erikbethke-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/erikbethke-com/a2a/erikbethke-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/erikbethke-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/erikbethke-com/mcp/erikbethke-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/erikbethke-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/erikbethke-com/hosts/erikbethke-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/erikbethke-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/erikbethke-com/vendors/erikbethke-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/erikbethke-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://erikbethke.com/consuls/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://erikbethke.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://erikbethke.com/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://erikbethke.com/blog
+- group: auth
+  href: https://artifacts.apis.io/erikbethke-com/security/erikbethke-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/erikbethke-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://erikbethke.com/
+created: '2026-11-07'
+description: Erik Bethke is a personal site and thought‑leadership hub covering AI, energy, China, semiconductors, policy, investing, and gaming. Since 1993 he has published over 3,800 posts, offering deep analysis and commentary on technology trends, geopolitical dynamics, and the intersection of intelligence and play.
+layout: provider
+mcp_servers:
+- description: Remote MCP server at erikbethke.com.
+  name: Erik Bethke MCP Server
+  slug: erikbethke-com-mcp-yml
+modified: '2026-11-07'
+name: Erik Bethke
+nav: Providers
+network: true
+overview: 'Erik Bethke is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Personal, Artificial Intelligence, Energy, Policy, and Gaming.
+
+
+  Erik Bethke''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 14
+score:
+  band: emerging
+  composite: 13.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.48
+      facet: regulatory
+      mean: 13.2
+      score: 10.0
+      weight: 0.15
+    base: 13.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.25
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 35.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 4.5
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 71.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.3
+  provenance:
+    conformance: derived
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Erik Bethke Domain Security
+  slug: erikbethke-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: erikbethke-com
+tags:
+- Personal
+- Artificial Intelligence
+- Energy
+- Policy
+- Gaming
+website: https://erikbethke.com/
+---

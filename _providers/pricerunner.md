@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Product and price data API marketed by Pricerunner for retailers and businesses: product search, competitor analysis, market trend identification, price history and automatic price matching across rou'
@@ -77,6 +81,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/pricerunner-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/pricerunner/terms/pricerunner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pricerunner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pricerunner/privacy/pricerunner-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pricerunner-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pricerunner/eligibility/pricerunner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pricerunner-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pricerunner/ai-preferences/pricerunner-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pricerunner-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pricerunner/data-license/pricerunner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pricerunner-data-license.yml
 created: '2026-07-17'
 description: Pricerunner is a product price-comparison platform founded in 1999 and owned by Klarna since 2022 (operated by Klarna Technologies AB). It helps shoppers compare prices and products across thousands of retailers in 13 countries (Sweden, Denmark, the UK, Norway, USA, Germany, Austria, Finland, France, Ireland, Italy, the Netherlands and Spain). Pricerunner markets a product-and-price-data API for retailers and businesses covering product search, competitor analysis, price history and automatic price matching across roughly 126 million daily-updated prices, but access is gated behind a sales contact form, with no public developer documentation, OpenAPI specification, or self-serve onboarding published.
 image: https://owp.klarna.com/images/assets/library/illustrations/b2b/signup/pr-emblem.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Pricerunner is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Price Comparison, E-Commerce, and Shopping.
 
 
-  Pricerunner''s developer surface includes engineering blog, signup flow, support, and 5 more developer resources.'
-random_paper: 21
+  Pricerunner''s developer surface includes engineering blog, signup flow, support, and 10 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.48
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

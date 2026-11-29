@@ -1,9 +1,9 @@
 ---
 access_model:
-  confidence: high
-  label: Paid
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
   - plans
@@ -19,29 +19,40 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 58.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 167
+  human_in_the_loop: 2
+  name: ThousandEyes Agentic Access
+  operation_count: 326
+  slug: thousandeyes-agentic-access
+  summary_line: 326 operations · 167 acting · 2 human-in-the-loop
 api_count: 27
 apis:
 - baseURL: https://api.thousandeyes.com/v7
@@ -1681,12 +1692,52 @@ apis:
     question: How do I send alert notifications to my own webhook?
   phrasing_ops: 5
   slug: thousandeyes-webhook-operations-api
-artifact_total: 113
+artifact_total: 352
 asyncapis:
 - description: ''
   name: Thousandeyes Webhooks
   slug: thousandeyes-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/thousandeyes/agentic-access/thousandeyes-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/thousandeyes-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/thousandeyes/finops/thousandeyes-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/thousandeyes-finops.yml
+- group: design
+  href: https://artifacts.apis.io/thousandeyes/rules/thousandeyes-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thousandeyes-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thousandeyes/json-ld/thousandeyes-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/thousandeyes-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/thousandeyes/vocabulary/thousandeyes-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/thousandeyes-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/thousandeyes/hosts/thousandeyes-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thousandeyes-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/thousandeyes/integrations/thousandeyes-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/thousandeyes-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/thousandeyes/vendors/thousandeyes-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/thousandeyes-vendors.yml
 - group: other
   href: https://artifacts.apis.io/thousandeyes/capabilities/thousandeyes-capability-edges.yml
   title: ''
@@ -2036,18 +2087,740 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/thousandeyes/deprecation/thousandeyes-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/thousandeyes-deprecation-policy.yml
 created: '2026-08-19'
 description: ThousandEyes is Cisco's digital experience monitoring platform, acquired in 2020 and operated as part of Cisco Networking. It runs a global fleet of Cloud, Enterprise, Endpoint and Connected Device agents that measure network paths, BGP routing, DNS, application response and internet outages end to end, then exposes that telemetry through the ThousandEyes v7 REST API. The v7 API is documented on Cisco DevNet and publishes 26 downloadable OpenAPI 3.0 documents plus a unified document covering 326 operations across tests, instant tests, test results, agents, endpoint agents, alerts, event detection, dashboards, tags, templates, integrations, credentials, Internet Insights, Cloud Insights, usage and administration. Authentication is a bearer API token, with an OAuth 2.0 authorization-code and device-code flow advertised anonymously at /.well-known/oauth-authorization-server. Cisco also runs a remote MCP server at https://api.thousandeyes.com/mcp with about 51 documented tools,
   generated SDKs for Python, Java and Go, a Go CLI, a Terraform provider, a public Postman collection and a ThousandEyes for Government FedRAMP Moderate instance.
 finops:
 - has_sources: true
   method: derived
-  name: Thousandeyes Finops
-  primary_unit: license/month
+  name: ThousandEyes Finops
+  primary_unit: ''
   service_category: ''
   slug: thousandeyes-finops
-  template: false
+  template: true
 image: https://docs.thousandeyes.com/~gitbook/image?url=https%3A%2F%2F1112912342-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-legacy-files%2Fo%2Fspaces%252F-M4QARF6s57qxMrOHDTZ%252Favatar-1586888079651.png%3Fgeneration%3D1586888079959831%26alt%3Dmedia&width=180&height=180&sign=8b5c0248&sv=2
+json_schemas:
+- name: Administrative_API_AccountGroupDetail
+  property_count: 10
+  slug: thousandeyes-administrative-api-account-group-detail
+- name: Administrative_API_AccountGroupRequest
+  property_count: 2
+  slug: thousandeyes-administrative-api-account-group-request
+- name: Administrative_API_AccountGroups
+  property_count: 2
+  slug: thousandeyes-administrative-api-account-groups
+- name: Administrative_API_AuditUserEvents
+  property_count: 4
+  slug: thousandeyes-administrative-api-audit-user-events
+- name: Administrative_API_CreatedAccountGroup
+  property_count: 8
+  slug: thousandeyes-administrative-api-created-account-group
+- name: Administrative_API_CreatedUser
+  property_count: 8
+  slug: thousandeyes-administrative-api-created-user
+- name: Administrative_API_Permissions
+  property_count: 2
+  slug: thousandeyes-administrative-api-permissions
+- name: Administrative_API_RoleDetail
+  property_count: 5
+  slug: thousandeyes-administrative-api-role-detail
+- name: Administrative_API_RoleRequestBody
+  property_count: 2
+  slug: thousandeyes-administrative-api-role-request-body
+- name: Administrative_API_Roles
+  property_count: 2
+  slug: thousandeyes-administrative-api-roles
+- name: Administrative_API_UserDetail
+  property_count: 9
+  slug: thousandeyes-administrative-api-user-detail
+- name: Administrative_API_UserRequest
+  property_count: 5
+  slug: thousandeyes-administrative-api-user-request
+- name: Administrative_API_Users
+  property_count: 2
+  slug: thousandeyes-administrative-api-users
+- name: Agents_API_AgentDetails
+  property_count: 0
+  slug: thousandeyes-agents-api-agent-details
+- name: Agents_API_AgentProxies
+  property_count: 2
+  slug: thousandeyes-agents-api-agent-proxies
+- name: Agents_API_AgentRequest
+  property_count: 8
+  slug: thousandeyes-agents-api-agent-request
+- name: Agents_API_AgentTestsAssignRequest
+  property_count: 1
+  slug: thousandeyes-agents-api-agent-tests-assign-request
+- name: Agents_API_CloudEnterpriseAgents
+  property_count: 2
+  slug: thousandeyes-agents-api-cloud-enterprise-agents
+- name: Agents_API_ListNotificationRulesResponse
+  property_count: 2
+  slug: thousandeyes-agents-api-list-notification-rules-response
+- name: Agents_API_LocalProblemAgentResults
+  property_count: 4
+  slug: thousandeyes-agents-api-local-problem-agent-results
+- name: Agents_API_NotificationRuleDetail
+  property_count: 8
+  slug: thousandeyes-agents-api-notification-rule-detail
+- name: Alerts_API_AlertDetail
+  property_count: 15
+  slug: thousandeyes-alerts-api-alert-detail
+- name: Alerts_API_AlertSuppressionWindowDetail
+  property_count: 10
+  slug: thousandeyes-alerts-api-alert-suppression-window-detail
+- name: Alerts_API_AlertSuppressionWindowRequest
+  property_count: 9
+  slug: thousandeyes-alerts-api-alert-suppression-window-request
+- name: Alerts_API_AlertSuppressionWindows
+  property_count: 2
+  slug: thousandeyes-alerts-api-alert-suppression-windows
+- name: Alerts_API_Alerts
+  property_count: 2
+  slug: thousandeyes-alerts-api-alerts
+- name: Alerts_API_RuleDetail
+  property_count: 24
+  slug: thousandeyes-alerts-api-rule-detail
+- name: Alerts_API_RuleDetailUpdate
+  property_count: 22
+  slug: thousandeyes-alerts-api-rule-detail-update
+- name: Alerts_API_Rule
+  property_count: 23
+  slug: thousandeyes-alerts-api-rule
+- name: Alerts_API_Rules
+  property_count: 2
+  slug: thousandeyes-alerts-api-rules
+- name: API_Token_Management_API_ApiToken
+  property_count: 2
+  slug: thousandeyes-api-token-management-api-api-token
+- name: Autonomous_Systems_API_AsPrefixAssociations
+  property_count: 2
+  slug: thousandeyes-autonomous-systems-api-as-prefix-associations
+- name: BGP_Monitors_API_Monitors
+  property_count: 2
+  slug: thousandeyes-bgp-monitors-api-monitors
+- name: Cloud_Insights_Integrations_API_AwsIntegrationPolicySetting
+  property_count: 4
+  slug: thousandeyes-cloud-insights-integrations-api-aws-integration-policy-setting
+- name: Cloud_Insights_Integrations_API_AwsMonitoringIntegration
+  property_count: 7
+  slug: thousandeyes-cloud-insights-integrations-api-aws-monitoring-integration
+- name: Cloud_Insights_Integrations_API_AzureFlowLogsIntegrationRequest
+  property_count: 5
+  slug: thousandeyes-cloud-insights-integrations-api-azure-flow-logs-integration-request
+- name: Cloud_Insights_Integrations_API_AzureIntegrationPolicySetting
+  property_count: 3
+  slug: thousandeyes-cloud-insights-integrations-api-azure-integration-policy-setting
+- name: Cloud_Insights_Integrations_API_AzureInventoryIntegrationRequest
+  property_count: 4
+  slug: thousandeyes-cloud-insights-integrations-api-azure-inventory-integration-request
+- name: Cloud_Insights_Integrations_API_AzureMonitoringIntegration
+  property_count: 8
+  slug: thousandeyes-cloud-insights-integrations-api-azure-monitoring-integration
+- name: Credentials_API_CredentialRequest
+  property_count: 2
+  slug: thousandeyes-credentials-api-credential-request
+- name: Credentials_API_Credential
+  property_count: 4
+  slug: thousandeyes-credentials-api-credential
+- name: Credentials_API_CredentialWithoutValue
+  property_count: 3
+  slug: thousandeyes-credentials-api-credential-without-value
+- name: Credentials_API_Credentials
+  property_count: 2
+  slug: thousandeyes-credentials-api-credentials
+- name: Dashboards_API_ApiContextFilterRequest
+  property_count: 3
+  slug: thousandeyes-dashboards-api-api-context-filter-request
+- name: Dashboards_API_ApiContextFilterResponse
+  property_count: 10
+  slug: thousandeyes-dashboards-api-api-context-filter-response
+- name: Dashboards_API_ApiContextFiltersResponse
+  property_count: 1
+  slug: thousandeyes-dashboards-api-api-context-filters-response
+- name: Dashboards_API_ApiDashboard
+  property_count: 27
+  slug: thousandeyes-dashboards-api-api-dashboard
+- name: Dashboards_API_ApiDashboardSnapshot
+  property_count: 16
+  slug: thousandeyes-dashboards-api-api-dashboard-snapshot
+- name: Dashboards_API_ApiMultiMetricColumnData
+  property_count: 6
+  slug: thousandeyes-dashboards-api-api-multi-metric-column-data
+- name: Dashboards_API_ApiNumbersCardData
+  property_count: 12
+  slug: thousandeyes-dashboards-api-api-numbers-card-data
+- name: Dashboards_API_ApiWidgetDataSnapshotResponse
+  property_count: 6
+  slug: thousandeyes-dashboards-api-api-widget-data-snapshot-response
+- name: Dashboards_API_CloneDashboardRequest
+  property_count: 13
+  slug: thousandeyes-dashboards-api-clone-dashboard-request
+- name: Dashboards_API_DashboardScheduleRequest
+  property_count: 10
+  slug: thousandeyes-dashboards-api-dashboard-schedule-request
+- name: Dashboards_API_Dashboard
+  property_count: 20
+  slug: thousandeyes-dashboards-api-dashboard
+- name: Dashboards_API_DashboardSnapshotResponse
+  property_count: 2
+  slug: thousandeyes-dashboards-api-dashboard-snapshot-response
+- name: Dashboards_API_DashboardSnapshotsPage
+  property_count: 3
+  slug: thousandeyes-dashboards-api-dashboard-snapshots-page
+- name: Dashboards_API_GenerateDashboardSnapshotRequest
+  property_count: 7
+  slug: thousandeyes-dashboards-api-generate-dashboard-snapshot-request
+- name: Dashboards_API_UpdateSnapshotExpirationDateApiRequest
+  property_count: 2
+  slug: thousandeyes-dashboards-api-update-snapshot-expiration-date-api-request
+- name: Emulation_API_EmulatedDeviceResponse
+  property_count: 8
+  slug: thousandeyes-emulation-api-emulated-device-response
+- name: Emulation_API_EmulatedDeviceResponses
+  property_count: 2
+  slug: thousandeyes-emulation-api-emulated-device-responses
+- name: Emulation_API_EmulatedDevice
+  property_count: 3
+  slug: thousandeyes-emulation-api-emulated-device
+- name: Emulation_API_UserAgents
+  property_count: 2
+  slug: thousandeyes-emulation-api-user-agents
+- name: Endpoint_Agent_Labels_API_LabelRequest
+  property_count: 5
+  slug: thousandeyes-endpoint-agent-labels-api-label-request
+- name: Endpoint_Agent_Labels_API_LabelResponse
+  property_count: 6
+  slug: thousandeyes-endpoint-agent-labels-api-label-response
+- name: Endpoint_Agent_Labels_API_Label
+  property_count: 5
+  slug: thousandeyes-endpoint-agent-labels-api-label
+- name: Endpoint_Agent_Labels_API_Labels
+  property_count: 2
+  slug: thousandeyes-endpoint-agent-labels-api-labels
+- name: Endpoint_Agents_API_BulkAgentTransferResponse
+  property_count: 1
+  slug: thousandeyes-endpoint-agents-api-bulk-agent-transfer-response
+- name: Endpoint_Agents_API_ConnectionString
+  property_count: 2
+  slug: thousandeyes-endpoint-agents-api-connection-string
+- name: Endpoint_Agents_API_EndpointAgentLogItemsResponse
+  property_count: 2
+  slug: thousandeyes-endpoint-agents-api-endpoint-agent-log-items-response
+- name: Endpoint_Agents_API_EndpointAgentUpdate
+  property_count: 2
+  slug: thousandeyes-endpoint-agents-api-endpoint-agent-update
+- name: Endpoint_Agents_API_EndpointProxiesResponse
+  property_count: 1
+  slug: thousandeyes-endpoint-agents-api-endpoint-proxies-response
+- name: Endpoint_Agents_API_FilterEndpointAgentsResponse
+  property_count: 3
+  slug: thousandeyes-endpoint-agents-api-filter-endpoint-agents-response
+- name: Endpoint_Agents_API_ListEndpointAgentsResponse
+  property_count: 3
+  slug: thousandeyes-endpoint-agents-api-list-endpoint-agents-response
+- name: Endpoint_Instant_Scheduled_Tests_API_EndpointAgentToServerInstantTest
+  property_count: 10
+  slug: thousandeyes-endpoint-instant-scheduled-tests-api-endpoint-agent-to-server-instant-test
+- name: Endpoint_Instant_Scheduled_Tests_API_EndpointAgentToServerTest
+  property_count: 20
+  slug: thousandeyes-endpoint-instant-scheduled-tests-api-endpoint-agent-to-server-test
+- name: Endpoint_Instant_Scheduled_Tests_API_EndpointHttpServerInstantTest
+  property_count: 21
+  slug: thousandeyes-endpoint-instant-scheduled-tests-api-endpoint-http-server-instant-test
+- name: Endpoint_Instant_Scheduled_Tests_API_EndpointHttpServerTest
+  property_count: 31
+  slug: thousandeyes-endpoint-instant-scheduled-tests-api-endpoint-http-server-test
+- name: Endpoint_Instant_Scheduled_Tests_API_EndpointRunScheduledInstantTestResult
+  property_count: 1
+  slug: thousandeyes-endpoint-instant-scheduled-tests-api-endpoint-run-scheduled-instant-test-result
+- name: Endpoint_Test_Results_API_DynamicEndpointTestsDataRoundSearch
+  property_count: 3
+  slug: thousandeyes-endpoint-test-results-api-dynamic-endpoint-tests-data-round-search
+- name: Endpoint_Test_Results_API_EndpointNetworkTopologyResultRequest
+  property_count: 2
+  slug: thousandeyes-endpoint-test-results-api-endpoint-network-topology-result-request
+- name: Endpoint_Test_Results_API_EndpointTestsDataRoundsSearch
+  property_count: 3
+  slug: thousandeyes-endpoint-test-results-api-endpoint-tests-data-rounds-search
+- name: Endpoint_Test_Results_API_HttpEndpointTestResults
+  property_count: 6
+  slug: thousandeyes-endpoint-test-results-api-http-endpoint-test-results
+- name: Endpoint_Test_Results_API_HttpEndpointTestsDataRoundsSearch
+  property_count: 3
+  slug: thousandeyes-endpoint-test-results-api-http-endpoint-tests-data-rounds-search
+- name: Endpoint_Test_Results_API_HttpMultiEndpointTestResults
+  property_count: 5
+  slug: thousandeyes-endpoint-test-results-api-http-multi-endpoint-test-results
+- name: Endpoint_Test_Results_API_LocalNetworkResults
+  property_count: 2
+  slug: thousandeyes-endpoint-test-results-api-local-network-results
+- name: Endpoint_Test_Results_API_LocalNetworkTopologyDetailResults
+  property_count: 2
+  slug: thousandeyes-endpoint-test-results-api-local-network-topology-detail-results
+- name: Endpoint_Test_Results_API_LocalNetworkTopologyResults
+  property_count: 4
+  slug: thousandeyes-endpoint-test-results-api-local-network-topology-results
+- name: Endpoint_Test_Results_API_MultiTestIdEndpointTestsDataRoundsSearch
+  property_count: 3
+  slug: thousandeyes-endpoint-test-results-api-multi-test-id-endpoint-tests-data-rounds-search
+- name: Endpoint_Test_Results_API_MultiTestIdNetworkEndpointTestResults
+  property_count: 5
+  slug: thousandeyes-endpoint-test-results-api-multi-test-id-network-endpoint-test-results
+- name: Endpoint_Test_Results_API_NetworkDynamicEndpointTestResults
+  property_count: 6
+  slug: thousandeyes-endpoint-test-results-api-network-dynamic-endpoint-test-results
+- name: Endpoint_Test_Results_API_NetworkEndpointTestResults
+  property_count: 6
+  slug: thousandeyes-endpoint-test-results-api-network-endpoint-test-results
+- name: Endpoint_Test_Results_API_PathVisDetailDynamicEndpointTestResults
+  property_count: 3
+  slug: thousandeyes-endpoint-test-results-api-path-vis-detail-dynamic-endpoint-test-results
+- name: Endpoint_Test_Results_API_PathVisDetailEndpointTestResults
+  property_count: 3
+  slug: thousandeyes-endpoint-test-results-api-path-vis-detail-endpoint-test-results
+- name: Endpoint_Test_Results_API_PathVisDynamicEndpointTestResults
+  property_count: 6
+  slug: thousandeyes-endpoint-test-results-api-path-vis-dynamic-endpoint-test-results
+- name: Endpoint_Test_Results_API_PathVisEndpointTestResults
+  property_count: 5
+  slug: thousandeyes-endpoint-test-results-api-path-vis-endpoint-test-results
+- name: Endpoint_Test_Results_API_RealUserEndpointTestDetailResults
+  property_count: 2
+  slug: thousandeyes-endpoint-test-results-api-real-user-endpoint-test-detail-results
+- name: Endpoint_Test_Results_API_RealUserEndpointTestNetworkResults
+  property_count: 4
+  slug: thousandeyes-endpoint-test-results-api-real-user-endpoint-test-network-results
+- name: Endpoint_Test_Results_API_RealUserEndpointTestPageDetailResult
+  property_count: 2
+  slug: thousandeyes-endpoint-test-results-api-real-user-endpoint-test-page-detail-result
+- name: Endpoint_Test_Results_API_RealUserEndpointTestPageResults
+  property_count: 4
+  slug: thousandeyes-endpoint-test-results-api-real-user-endpoint-test-page-results
+- name: Endpoint_Test_Results_API_RealUserEndpointTestResultRequestFilter
+  property_count: 16
+  slug: thousandeyes-endpoint-test-results-api-real-user-endpoint-test-result-request-filter
+- name: Endpoint_Test_Results_API_RealUserEndpointTestResults
+  property_count: 4
+  slug: thousandeyes-endpoint-test-results-api-real-user-endpoint-test-results
+- name: Endpoint_Tests_API_DynamicTestRequest
+  property_count: 13
+  slug: thousandeyes-endpoint-tests-api-dynamic-test-request
+- name: Endpoint_Tests_API_DynamicTest
+  property_count: 19
+  slug: thousandeyes-endpoint-tests-api-dynamic-test
+- name: Endpoint_Tests_API_DynamicTests
+  property_count: 2
+  slug: thousandeyes-endpoint-tests-api-dynamic-tests
+- name: Endpoint_Tests_API_EndpointAgentToServerTestRequest
+  property_count: 13
+  slug: thousandeyes-endpoint-tests-api-endpoint-agent-to-server-test-request
+- name: Endpoint_Tests_API_EndpointAgentToServerTest
+  property_count: 20
+  slug: thousandeyes-endpoint-tests-api-endpoint-agent-to-server-test
+- name: Endpoint_Tests_API_EndpointAgentToServerTests
+  property_count: 2
+  slug: thousandeyes-endpoint-tests-api-endpoint-agent-to-server-tests
+- name: Endpoint_Tests_API_EndpointDynamicTestUpdate
+  property_count: 6
+  slug: thousandeyes-endpoint-tests-api-endpoint-dynamic-test-update
+- name: Endpoint_Tests_API_EndpointHttpServerTestRequest
+  property_count: 23
+  slug: thousandeyes-endpoint-tests-api-endpoint-http-server-test-request
+- name: Endpoint_Tests_API_EndpointHttpServerTest
+  property_count: 31
+  slug: thousandeyes-endpoint-tests-api-endpoint-http-server-test
+- name: Endpoint_Tests_API_EndpointHttpServerTests
+  property_count: 2
+  slug: thousandeyes-endpoint-tests-api-endpoint-http-server-tests
+- name: Endpoint_Tests_API_EndpointHttpTestUpdate
+  property_count: 6
+  slug: thousandeyes-endpoint-tests-api-endpoint-http-test-update
+- name: Endpoint_Tests_API_EndpointNetworkTestUpdate
+  property_count: 7
+  slug: thousandeyes-endpoint-tests-api-endpoint-network-test-update
+- name: Endpoint_Tests_API_EndpointRealUserTestsResponse
+  property_count: 1
+  slug: thousandeyes-endpoint-tests-api-endpoint-real-user-tests-response
+- name: Endpoint_Tests_API_EndpointTests
+  property_count: 2
+  slug: thousandeyes-endpoint-tests-api-endpoint-tests
+- name: Event_Detection_API_EventDetail
+  property_count: 0
+  slug: thousandeyes-event-detection-api-event-detail
+- name: Event_Detection_API_Events
+  property_count: 5
+  slug: thousandeyes-event-detection-api-events
+- name: Instant_Tests_API_AgentToAgentInstantTestRequest
+  property_count: 29
+  slug: thousandeyes-instant-tests-api-agent-to-agent-instant-test-request
+- name: Instant_Tests_API_AgentToAgentInstantTestResponse
+  property_count: 29
+  slug: thousandeyes-instant-tests-api-agent-to-agent-instant-test-response
+- name: Instant_Tests_API_AgentToServerInstantTestRequest
+  property_count: 30
+  slug: thousandeyes-instant-tests-api-agent-to-server-instant-test-request
+- name: Instant_Tests_API_AgentToServerInstantTestResponse
+  property_count: 30
+  slug: thousandeyes-instant-tests-api-agent-to-server-instant-test-response
+- name: Instant_Tests_API_ApiInstantTestRequest
+  property_count: 37
+  slug: thousandeyes-instant-tests-api-api-instant-test-request
+- name: Instant_Tests_API_ApiInstantTestResponse
+  property_count: 37
+  slug: thousandeyes-instant-tests-api-api-instant-test-response
+- name: Instant_Tests_API_DnsSecInstantTestRequest
+  property_count: 18
+  slug: thousandeyes-instant-tests-api-dns-sec-instant-test-request
+- name: Instant_Tests_API_DnsSecInstantTestResponse
+  property_count: 18
+  slug: thousandeyes-instant-tests-api-dns-sec-instant-test-response
+- name: Instant_Tests_API_DnsServerInstantTestRequest
+  property_count: 30
+  slug: thousandeyes-instant-tests-api-dns-server-instant-test-request
+- name: Instant_Tests_API_DnsServerInstantTestResponse
+  property_count: 30
+  slug: thousandeyes-instant-tests-api-dns-server-instant-test-response
+- name: Instant_Tests_API_DnsTraceInstantTestRequest
+  property_count: 19
+  slug: thousandeyes-instant-tests-api-dns-trace-instant-test-request
+- name: Instant_Tests_API_DnsTraceInstantTestResponse
+  property_count: 19
+  slug: thousandeyes-instant-tests-api-dns-trace-instant-test-response
+- name: Instant_Tests_API_FtpServerInstantTestRequest
+  property_count: 34
+  slug: thousandeyes-instant-tests-api-ftp-server-instant-test-request
+- name: Instant_Tests_API_FtpServerInstantTestResponse
+  property_count: 34
+  slug: thousandeyes-instant-tests-api-ftp-server-instant-test-response
+- name: Instant_Tests_API_HttpServerInstantTestRequest
+  property_count: 56
+  slug: thousandeyes-instant-tests-api-http-server-instant-test-request
+- name: Instant_Tests_API_HttpServerInstantTestResponse
+  property_count: 56
+  slug: thousandeyes-instant-tests-api-http-server-instant-test-response
+- name: Instant_Tests_API_PageLoadInstantTestRequest
+  property_count: 65
+  slug: thousandeyes-instant-tests-api-page-load-instant-test-request
+- name: Instant_Tests_API_PageLoadInstantTestResponse
+  property_count: 65
+  slug: thousandeyes-instant-tests-api-page-load-instant-test-response
+- name: Instant_Tests_API_SipServerInstantTestRequest
+  property_count: 28
+  slug: thousandeyes-instant-tests-api-sip-server-instant-test-request
+- name: Instant_Tests_API_SipServerInstantTestResponse
+  property_count: 33
+  slug: thousandeyes-instant-tests-api-sip-server-instant-test-response
+- name: Instant_Tests_API_VoiceInstantTestRequest
+  property_count: 25
+  slug: thousandeyes-instant-tests-api-voice-instant-test-request
+- name: Instant_Tests_API_VoiceInstantTestResponse
+  property_count: 25
+  slug: thousandeyes-instant-tests-api-voice-instant-test-response
+- name: Integrations_API_Assignments
+  property_count: 2
+  slug: thousandeyes-integrations-api-assignments
+- name: Integrations_API_ConjurConnector
+  property_count: 8
+  slug: thousandeyes-integrations-api-conjur-connector
+- name: Integrations_API_ConjurConnectors
+  property_count: 2
+  slug: thousandeyes-integrations-api-conjur-connectors
+- name: Integrations_API_CredentialVaultOperation
+  property_count: 6
+  slug: thousandeyes-integrations-api-credential-vault-operation
+- name: Integrations_API_CredentialVaultOperations
+  property_count: 2
+  slug: thousandeyes-integrations-api-credential-vault-operations
+- name: Integrations_API_GenericConnector
+  property_count: 8
+  slug: thousandeyes-integrations-api-generic-connector
+- name: Integrations_API_GenericConnectors
+  property_count: 2
+  slug: thousandeyes-integrations-api-generic-connectors
+- name: Integrations_API_PanoramaConnector
+  property_count: 7
+  slug: thousandeyes-integrations-api-panorama-connector
+- name: Integrations_API_PanoramaConnectors
+  property_count: 2
+  slug: thousandeyes-integrations-api-panorama-connectors
+- name: Internet_Insights_API_ApiApplicationOutageDetails
+  property_count: 15
+  slug: thousandeyes-internet-insights-api-api-application-outage-details
+- name: Internet_Insights_API_ApiCatalogProviderDetails
+  property_count: 8
+  slug: thousandeyes-internet-insights-api-api-catalog-provider-details
+- name: Internet_Insights_API_ApiCatalogProviderFilter
+  property_count: 6
+  slug: thousandeyes-internet-insights-api-api-catalog-provider-filter
+- name: Internet_Insights_API_ApiCatalogProviderResponse
+  property_count: 2
+  slug: thousandeyes-internet-insights-api-api-catalog-provider-response
+- name: Internet_Insights_API_ApiNetworkOutageDetails
+  property_count: 15
+  slug: thousandeyes-internet-insights-api-api-network-outage-details
+- name: Internet_Insights_API_ApiOutageFilter
+  property_count: 7
+  slug: thousandeyes-internet-insights-api-api-outage-filter
+- name: Internet_Insights_API_ApiOutagesResponse
+  property_count: 2
+  slug: thousandeyes-internet-insights-api-api-outages-response
+- name: Tags_API_BulkTagAssignment
+  property_count: 3
+  slug: thousandeyes-tags-api-bulk-tag-assignment
+- name: Tags_API_BulkTagAssignments
+  property_count: 2
+  slug: thousandeyes-tags-api-bulk-tag-assignments
+- name: Tags_API_BulkTagResponse
+  property_count: 3
+  slug: thousandeyes-tags-api-bulk-tag-response
+- name: Tags_API_TagInfo
+  property_count: 17
+  slug: thousandeyes-tags-api-tag-info
+- name: Tags_API_Tag
+  property_count: 18
+  slug: thousandeyes-tags-api-tag
+- name: Tags_API_Tags
+  property_count: 2
+  slug: thousandeyes-tags-api-tags
+- name: Templates_API_DeployTemplate
+  property_count: 3
+  slug: thousandeyes-templates-api-deploy-template
+- name: Templates_API_SharingSettingsResponse
+  property_count: 2
+  slug: thousandeyes-templates-api-sharing-settings-response
+- name: Templates_API_SharingSettings
+  property_count: 1
+  slug: thousandeyes-templates-api-sharing-settings
+- name: Templates_API_TemplateResponse
+  property_count: 21
+  slug: thousandeyes-templates-api-template-response
+- name: Template
+  property_count: 18
+  slug: thousandeyes-templates-api-template
+- name: Templates_API_TemplatesResponse
+  property_count: 2
+  slug: thousandeyes-templates-api-templates-response
+- name: Test_Results_API_ApiDetailTestResults
+  property_count: 3
+  slug: thousandeyes-test-results-api-api-detail-test-results
+- name: Test_Results_API_ApiTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-api-test-results
+- name: Test_Results_API_BgpTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-bgp-test-results
+- name: Test_Results_API_BgpTestRouteInformationResults
+  property_count: 3
+  slug: thousandeyes-test-results-api-bgp-test-route-information-results
+- name: Test_Results_API_DnsServerTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-dns-server-test-results
+- name: Test_Results_API_DnsTraceTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-dns-trace-test-results
+- name: Test_Results_API_DnssecTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-dnssec-test-results
+- name: Test_Results_API_NetworkTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-network-test-results
+- name: Test_Results_API_PathVisDetailTestResults
+  property_count: 3
+  slug: thousandeyes-test-results-api-path-vis-detail-test-results
+- name: Test_Results_API_PathVisTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-path-vis-test-results
+- name: Test_Results_API_RtpStreamTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-rtp-stream-test-results
+- name: Test_Results_API_SipServerTestResults
+  property_count: 5
+  slug: thousandeyes-test-results-api-sip-server-test-results
+- name: Test_Snapshots_API_SnapshotRequest
+  property_count: 4
+  slug: thousandeyes-test-snapshots-api-snapshot-request
+- name: Test_Snapshots_API_SnapshotResponse
+  property_count: 12
+  slug: thousandeyes-test-snapshots-api-snapshot-response
+- name: Tests_API_AgentToAgentTestRequest
+  property_count: 36
+  slug: thousandeyes-tests-api-agent-to-agent-test-request
+- name: Tests_API_AgentToAgentTestResponse
+  property_count: 36
+  slug: thousandeyes-tests-api-agent-to-agent-test-response
+- name: Tests_API_AgentToAgentTests
+  property_count: 2
+  slug: thousandeyes-tests-api-agent-to-agent-tests
+- name: Tests_API_AgentToServerTestRequest
+  property_count: 38
+  slug: thousandeyes-tests-api-agent-to-server-test-request
+- name: Tests_API_AgentToServerTestResponse
+  property_count: 37
+  slug: thousandeyes-tests-api-agent-to-server-test-response
+- name: Tests_API_AgentToServerTests
+  property_count: 2
+  slug: thousandeyes-tests-api-agent-to-server-tests
+- name: Tests_API_ApiTestRequest
+  property_count: 44
+  slug: thousandeyes-tests-api-api-test-request
+- name: Tests_API_ApiTestResponse
+  property_count: 44
+  slug: thousandeyes-tests-api-api-test-response
+- name: Tests_API_ApiTests
+  property_count: 2
+  slug: thousandeyes-tests-api-api-tests
+- name: Tests_API_BgpTestRequest
+  property_count: 21
+  slug: thousandeyes-tests-api-bgp-test-request
+- name: Tests_API_BgpTestResponse
+  property_count: 21
+  slug: thousandeyes-tests-api-bgp-test-response
+- name: Tests_API_BgpTests
+  property_count: 2
+  slug: thousandeyes-tests-api-bgp-tests
+- name: Tests_API_DnsSecTestRequest
+  property_count: 22
+  slug: thousandeyes-tests-api-dns-sec-test-request
+- name: Tests_API_DnsSecTestResponse
+  property_count: 22
+  slug: thousandeyes-tests-api-dns-sec-test-response
+- name: Tests_API_DnsSecTests
+  property_count: 2
+  slug: thousandeyes-tests-api-dns-sec-tests
+- name: Tests_API_DnsServerTestRequest
+  property_count: 37
+  slug: thousandeyes-tests-api-dns-server-test-request
+- name: Tests_API_DnsServerTestResponse
+  property_count: 37
+  slug: thousandeyes-tests-api-dns-server-test-response
+- name: Tests_API_DnsServerTests
+  property_count: 2
+  slug: thousandeyes-tests-api-dns-server-tests
+- name: Tests_API_DnsTraceTestRequest
+  property_count: 23
+  slug: thousandeyes-tests-api-dns-trace-test-request
+- name: Tests_API_DnsTraceTestResponse
+  property_count: 23
+  slug: thousandeyes-tests-api-dns-trace-test-response
+- name: Tests_API_DnsTraceTests
+  property_count: 2
+  slug: thousandeyes-tests-api-dns-trace-tests
+- name: Tests_API_FtpServerTestRequest
+  property_count: 41
+  slug: thousandeyes-tests-api-ftp-server-test-request
+- name: Tests_API_FtpServerTestResponse
+  property_count: 41
+  slug: thousandeyes-tests-api-ftp-server-test-response
+- name: Tests_API_FtpServerTests
+  property_count: 2
+  slug: thousandeyes-tests-api-ftp-server-tests
+- name: Tests_API_HttpServerTestRequest
+  property_count: 63
+  slug: thousandeyes-tests-api-http-server-test-request
+- name: Tests_API_HttpServerTestResponse
+  property_count: 63
+  slug: thousandeyes-tests-api-http-server-test-response
+- name: Tests_API_HttpServerTests
+  property_count: 2
+  slug: thousandeyes-tests-api-http-server-tests
+- name: Tests_API_InterfaceGroup
+  property_count: 5
+  slug: thousandeyes-tests-api-interface-group
+- name: Tests_API_InterfaceGroups
+  property_count: 2
+  slug: thousandeyes-tests-api-interface-groups
+- name: Tests_API_PageLoadTestRequest
+  property_count: 74
+  slug: thousandeyes-tests-api-page-load-test-request
+- name: Tests_API_PageLoadTestResponse
+  property_count: 74
+  slug: thousandeyes-tests-api-page-load-test-response
+- name: Tests_API_PageLoadTests
+  property_count: 2
+  slug: thousandeyes-tests-api-page-load-tests
+- name: Tests_API_SipServerTestRequest
+  property_count: 35
+  slug: thousandeyes-tests-api-sip-server-test-request
+- name: Tests_API_SipServerTestResponse
+  property_count: 40
+  slug: thousandeyes-tests-api-sip-server-test-response
+- name: Tests_API_SipServerTests
+  property_count: 2
+  slug: thousandeyes-tests-api-sip-server-tests
+- name: Tests_API_TestVersionHistoryResponse
+  property_count: 2
+  slug: thousandeyes-tests-api-test-version-history-response
+- name: Tests_API_Tests
+  property_count: 2
+  slug: thousandeyes-tests-api-tests
+- name: Tests_API_UpdateAgentToServerTestRequest
+  property_count: 29
+  slug: thousandeyes-tests-api-update-agent-to-server-test-request
+- name: Tests_API_UpdateBgpTestRequest
+  property_count: 20
+  slug: thousandeyes-tests-api-update-bgp-test-request
+- name: Tests_API_VoiceTestRequest
+  property_count: 32
+  slug: thousandeyes-tests-api-voice-test-request
+- name: Tests_API_VoiceTestResponse
+  property_count: 32
+  slug: thousandeyes-tests-api-voice-test-response
+- name: Tests_API_VoiceTests
+  property_count: 2
+  slug: thousandeyes-tests-api-voice-tests
+- name: ThousandEyes_for_OpenTelemetry_API_CreateStreamResponse
+  property_count: 19
+  slug: thousandeyes-thousand-eyes-for-open-telemetry-api-create-stream-response
+- name: ThousandEyes_for_OpenTelemetry_API_GetStreamResponse
+  property_count: 19
+  slug: thousandeyes-thousand-eyes-for-open-telemetry-api-get-stream-response
+- name: ThousandEyes_for_OpenTelemetry_API_PutStream
+  property_count: 11
+  slug: thousandeyes-thousand-eyes-for-open-telemetry-api-put-stream
+- name: ThousandEyes_for_OpenTelemetry_API_StreamCollection
+  property_count: 0
+  slug: thousandeyes-thousand-eyes-for-open-telemetry-api-stream-collection
+- name: ThousandEyes_for_OpenTelemetry_API_Stream
+  property_count: 15
+  slug: thousandeyes-thousand-eyes-for-open-telemetry-api-stream
+- name: Usage_API_EnterpriseAgentsUsage
+  property_count: 2
+  slug: thousandeyes-usage-api-enterprise-agents-usage
+- name: Usage_API_OrganizationsQuotasAssign
+  property_count: 1
+  slug: thousandeyes-usage-api-organizations-quotas-assign
+- name: Usage_API_OrganizationsQuotasUnassign
+  property_count: 1
+  slug: thousandeyes-usage-api-organizations-quotas-unassign
+- name: Usage_API_QuotasAssignRequest
+  property_count: 1
+  slug: thousandeyes-usage-api-quotas-assign-request
+- name: Usage_API_QuotasAssignResponse
+  property_count: 1
+  slug: thousandeyes-usage-api-quotas-assign-response
+- name: Usage_API_Quotas
+  property_count: 2
+  slug: thousandeyes-usage-api-quotas
+- name: Usage_API_QuotasUnassign
+  property_count: 1
+  slug: thousandeyes-usage-api-quotas-unassign
+- name: Usage_API_TestsUsage
+  property_count: 2
+  slug: thousandeyes-usage-api-tests-usage
+- name: Usage_API_Usage
+  property_count: 2
+  slug: thousandeyes-usage-api-usage
+jsonld:
+- class_count: 120
+  name: Thousandeyes Context
+  property_count: 132
+  slug: thousandeyes-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.thousandeyes.com over HTTP requiring OAuth; 51 tools listed.
@@ -2057,21 +2830,21 @@ modified: '2026-08-19'
 name: ThousandEyes
 nav: Providers
 network: true
-overview: 'ThousandEyes publishes 98 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Groups API, Agent Proxies API, Agent to Agent Instant Tests API, and 95 more. Tagged areas include Monitoring, Network Visibility, Digital Experience, Observability, and Networking.
+overview: 'ThousandEyes publishes 27 API contracts, indexed on the [APIs.io](https://apis.io/) network as 98 APIs, including Account Groups API, Agent Proxies API, Agent to Agent Instant Tests API, and 95 more. Tagged areas include Monitoring, Network Visibility, Digital Experience, Observability, and Networking.
 
 
-  The ThousandEyes catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The ThousandEyes catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ThousandEyes'' developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, quickstart, support, and 68 more developer resources.'
+  ThousandEyes'' developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, quickstart, support, and 77 more developer resources.'
 plans:
-- name: Thousandeyes Plans Pricing
+- name: ThousandEyes Plans Pricing
   plan_count: 7
   slug: thousandeyes-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Thousandeyes Rate Limits
+  name: ThousandEyes Rate Limits
   slug: thousandeyes-rate-limits
 rules:
 - authorship: generated
@@ -2087,35 +2860,53 @@ rules:
     warn: 14
   slug: thousandeyes-rules
 scopes:
-- name: Thousandeyes Scopes
+- name: ThousandEyes Scopes
   scope_count: 2
   slug: thousandeyes-scopes
   summary_line: 2 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 80.2
+  composite: 78.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 71.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.53
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 71.5
+    artifact_dirs: 41
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 2.5
   facets:
-    access_clarity: 93.4
-    contract_governance: 18.2
-    contract_quality: 68.5
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 84.5
     developer_ergonomics: 75.6
     discoverability: 80.0
-    operational_transparency: 92.1
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.8
+  previous_composite: 76.0
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -2130,8 +2921,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2139,19 +2930,19 @@ score:
 screenshot: https://apis.io/screenshots/thousandeyes/thousandeyes-2026-09-02T163600.png
 security:
 - kind: authentication
-  name: Thousandeyes Authentication
+  name: ThousandEyes Authentication
   slug: thousandeyes-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Thousandeyes Domain Security
+  name: ThousandEyes Domain Security
   slug: thousandeyes-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Thousandeyes Vulnerability Disclosure
+  name: ThousandEyes Vulnerability Disclosure
   slug: thousandeyes-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Thousandeyes Trust Center
+  name: ThousandEyes Trust Center
   slug: thousandeyes-trust-center
   summary_line: FedRAMP Moderate
 skill_count: 4

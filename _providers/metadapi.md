@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -140,6 +144,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.metadapi.com/Privacy
+- group: commercial
+  href: https://artifacts.apis.io/metadapi/terms/metadapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metadapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metadapi/privacy/metadapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metadapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metadapi/eligibility/metadapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metadapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metadapi/ai-preferences/metadapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metadapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metadapi/data-license/metadapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metadapi-data-license.yml
 created: '2026-10-20'
 description: Metadapi provides reliable reference data APIs for applications, offering datasets such as zip code statistics, languages, continents, and countries. Their platform emphasizes fast, secure, and easy integration of standard JSON reference data, supporting developers with comprehensive documentation, change logs, and support resources.
 json_schemas:
@@ -168,8 +197,8 @@ overview: 'Metadapi publishes 1 API contract indexed on the [APIs.io](https://ap
   The Metadapi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Metadapi''s developer surface includes support, authentication, documentation, API reference, getting-started guide, engineering blog, and 13 more developer resources.'
-random_paper: 21
+  Metadapi''s developer surface includes support, authentication, documentation, API reference, getting-started guide, engineering blog, and 18 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -184,24 +213,35 @@ rules:
     warn: 1
   slug: metadapi-rules
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 41.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 66.1
-    developer_ergonomics: 29.8
+    contract_quality: 71.5
+    developer_ergonomics: 47.6
     discoverability: 44.6
-    operational_transparency: 2.6
-  previous_composite: 39.5
+    operational_transparency: 4.8
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,10 +256,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

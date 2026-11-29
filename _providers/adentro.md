@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,31 @@ common:
   title: ''
   type: Authentication
   url: authentication/adentro-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/adentro/terms/adentro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adentro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adentro/privacy/adentro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adentro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adentro/eligibility/adentro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adentro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adentro/ai-preferences/adentro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adentro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adentro/data-license/adentro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adentro-data-license.yml
 created: '2026-07-17'
 description: Adentro (formerly Zenreach) is a WiFi marketing and customer-intelligence platform that connects online marketing spend to real-world, in-store visits for brick-and-mortar businesses. Branded guest-WiFi portals capture and enrich first-party customer profiles, measure foot traffic and a "Walk-Through Rate" attribution metric, and power automated email and audience-targeting campaigns across roughly 100 million verified US consumer profiles. Adentro serves retail, food and beverage, venues and arenas, and entertainment and hospitality brands. It exposes a partner/customer-gated Contacts API and a Location & Scanning API (V2/V3) for syncing captured contacts, visits, and location data into CRMs and loyalty platforms such as Fishbowl and Alpine IQ; access is granted via an Adentro-issued token passed in the Authorization header rather than through a public self-serve developer portal.
 image: https://adentro.com/wp-content/uploads/2024/06/adentro-logo.png
@@ -90,13 +119,24 @@ network: true
 overview: 'Adentro is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, WiFi Marketing, Customer Intelligence, and Location Analytics.
 
 
-  Adentro''s developer surface includes support, documentation, pricing, authentication, and 5 more developer resources.'
-random_paper: 5
+  Adentro''s developer surface includes support, documentation, pricing, authentication, and 10 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 12.1
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 15.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.63
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,21 +144,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 14.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

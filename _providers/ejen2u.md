@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ejen2u-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ejen2u/terms/ejen2u-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ejen2u-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ejen2u/privacy/ejen2u-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ejen2u-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ejen2u/eligibility/ejen2u-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ejen2u-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ejen2u/ai-preferences/ejen2u-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ejen2u-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ejen2u/data-license/ejen2u-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ejen2u-data-license.yml
 created: '2026-07-17'
 description: Ejen2u is a Malaysian reseller and agent-management technology company that operates one of the country's largest cloud-based reseller ecosystems for MSME brand owners, stockists, agents, dropshippers, and affiliates. Its platform spans EjenGO, a digital reseller and stockist management system; WEMAP, an entrepreneurial education program; and EjenVenture, custom reseller-network solutions for corporate brands, alongside fintech and logistics integrations (Pos Laju, Boost, Curlec, Delyva, J&T). Founded in 2019 and headquartered in Seri Kembangan, Ejen2u is backed by 500 Global, Gobi Partners, and Artem Ventures, and has facilitated hundreds of millions of ringgit in reseller commerce across a network of hundreds of thousands of agents. It exposes no public developer API today; this profile is an API Evangelist network entry enriched from public sources.
 image: https://ejen2u.com/wp-content/uploads/2024/03/featuresicon.png
@@ -76,13 +105,24 @@ network: true
 overview: 'Ejen2u is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reseller Management, Agent Management, E-Commerce, and Software-as-a-Service.
 
 
-  Ejen2u''s developer surface includes support and 5 more developer resources.'
-random_paper: 9
+  Ejen2u''s developer surface includes support and 10 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 11.1
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.93
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,11 +130,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -103,15 +143,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 11.1
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -120,7 +161,7 @@ score:
 screenshot: https://apis.io/screenshots/ejen2u/ejen2u-2026-08-07T164834.png
 security:
 - kind: domain-security
-  name: Ejen2U Domain Security
+  name: Ejen2u Domain Security
   slug: ejen2u-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ejen2u

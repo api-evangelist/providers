@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Jb Hunt Transport Services Agentic Access
+  name: J.B. Hunt Transport Services Agentic Access
   operation_count: 8
   slug: jb-hunt-transport-services-agentic-access
   summary_line: 8 operations · 4 acting
@@ -156,7 +160,7 @@ description: J.B. Hunt Transport Services, Inc. is one of the largest transporta
 finops:
 - has_sources: true
   method: generated
-  name: Jb Hunt Transport Services Finops
+  name: J.B. Hunt Transport Services Finops
   primary_unit: ''
   service_category: Logistics / Transportation
   slug: jb-hunt-transport-services-finops
@@ -167,7 +171,7 @@ modified: '2026-05-19'
 name: J.B. Hunt Transport Services
 nav: Providers
 network: true
-overview: 'J.B. Hunt Transport Services publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Orders API, Quotes API, and 2 more. Tagged areas include Freight, Intermodal, Logistics, Shipping, and Supply Chain.
+overview: 'J.B. Hunt Transport Services publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Documents API, Orders API, Quotes API, and 2 more. Tagged areas include Freight, Intermodal, Logistics, Shipping, and Supply Chain.
 
 
   The J.B. Hunt Transport Services catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -175,7 +179,7 @@ overview: 'J.B. Hunt Transport Services publishes 5 API contracts indexed on the
 
   J.B. Hunt Transport Services'' developer surface includes developer portal, engineering blog, and 11 more developer resources.'
 plans:
-- name: Jb Hunt Transport Services Plans Pricing
+- name: J.B. Hunt Transport Services Plans Pricing
   plan_count: 1
   slug: jb-hunt-transport-services-plans-pricing
 press:
@@ -194,10 +198,10 @@ press:
 - date: ''
   title: J.B. Hunt Teams up with Google for Next-Generation ...
   url: https://www.truckinginfo.com/news/j-b-hunt-teams-up-with-google-for-next-generation-supply-chain-technology
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Jb Hunt Transport Services Rate Limits
+  name: J.B. Hunt Transport Services Rate Limits
   slug: jb-hunt-transport-services-rate-limits
 rules:
 - authorship: generated
@@ -214,7 +218,24 @@ rules:
   slug: jb-hunt-transport-services-rules
 score:
   band: emerging
-  composite: 21.8
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.21
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.5
@@ -224,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 7.1
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 21.8
+    operational_transparency: 4.8
+  previous_composite: 22.2
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -253,7 +274,7 @@ score:
 screenshot: https://apis.io/screenshots/jb-hunt-transport-services/jb-hunt-transport-services-2026-06-20T183810.png
 security:
 - kind: domain-security
-  name: Jb Hunt Transport Services Domain Security
+  name: J.B. Hunt Transport Services Domain Security
   slug: jb-hunt-transport-services-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: jb-hunt-transport-services

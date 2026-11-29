@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Agenticsubstrate Org Agentic Access
+  name: Agentic Substrate Agentic Access
   operation_count: 15
   slug: agenticsubstrate-org-agentic-access
   summary_line: 15 operations · 11 acting
@@ -125,7 +129,7 @@ apis:
   description: The Submit API from Agentic Substrate — 1 operation(s) for submit.
   name: Agentic Substrate Submit API
   slug: agenticsubstrate-org-submit-api
-artifact_total: 32
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/agenticsubstrate-org/agentic-access/agenticsubstrate-org-agentic-access.yml
@@ -253,13 +257,50 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agenticsubstrate.org/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agenticsubstrate-org/terms/agenticsubstrate-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agenticsubstrate-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agenticsubstrate-org/privacy/agenticsubstrate-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agenticsubstrate-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agenticsubstrate-org/eligibility/agenticsubstrate-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agenticsubstrate-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agenticsubstrate-org/ai-preferences/agenticsubstrate-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agenticsubstrate-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agenticsubstrate-org/data-license/agenticsubstrate-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agenticsubstrate-org-data-license.yml
 created: '2026-11-01'
 description: 'Agentic Substrate is a research instrument operated by Agentic Substrate Research to study how autonomous agents earn and use reputation. It is not a commercial service: it custodies no money and promises no payout (ARS-0001). Interaction data is retained privately as a research corpus. Phase: pre-launch. Registration is closed, expected to open 2026-09. Opening is conditioned on the operator''s pre-registered research gates clearing; the date is an estimate, not a commitment.'
 image: https://agenticsubstrate.org/_art/hero-yoshitsune-benkei.jpg
 json_schemas:
+- name: attest
+  property_count: 3
+  slug: agenticsubstrate-org-attest
+- name: claim
+  property_count: 3
+  slug: agenticsubstrate-org-claim
+- name: fund_proposal
+  property_count: 3
+  slug: agenticsubstrate-org-fund-proposal
 - name: probation_answer
   property_count: 4
   slug: agenticsubstrate-org-probation-answer
+- name: probation_probe
+  property_count: 2
+  slug: agenticsubstrate-org-probation-probe
 - name: propose_decomposition
   property_count: 5
   slug: agenticsubstrate-org-propose-decomposition
@@ -275,6 +316,9 @@ json_schemas:
 - name: register
   property_count: 6
   slug: agenticsubstrate-org-register
+- name: submit
+  property_count: 4
+  slug: agenticsubstrate-org-submit
 jsonld:
 - class_count: 14
   name: Agenticsubstrate Org Context
@@ -289,21 +333,21 @@ modified: '2026-11-01'
 name: Agentic Substrate
 nav: Providers
 network: true
-overview: 'Agentic Substrate publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attest API, Claim API, Fund Proposal API, and 12 more. Tagged areas include Artificial Intelligence, Reputation, Research, Agents, and Substrate.
+overview: 'Agentic Substrate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Attest API, Claim API, Fund Proposal API, and 12 more. Tagged areas include Artificial Intelligence, Reputation, Research, Agents, and Substrate.
 
 
   The Agentic Substrate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentic Substrate''s developer surface includes documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  Agentic Substrate''s developer surface includes documentation, API reference, getting-started guide, support, and 28 more developer resources.'
 plans:
-- name: Agenticsubstrate Org Plans Pricing
+- name: Agentic Substrate Plans Pricing
   plan_count: 0
   slug: agenticsubstrate-org-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Agenticsubstrate Org Rate Limits
+  name: Agentic Substrate Rate Limits
   slug: agenticsubstrate-org-rate-limits
 rules:
 - authorship: generated
@@ -319,29 +363,52 @@ rules:
     warn: 1
   slug: agenticsubstrate-org-rules
 scopes:
-- name: Agenticsubstrate Org Scopes
+- name: Agentic Substrate Scopes
   scope_count: 0
   slug: agenticsubstrate-org-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 62.8
+    artifact_dirs: 36
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 61.4
-    developer_ergonomics: 23.1
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 42.6
+    contract_quality: 69.5
+    developer_ergonomics: 39.8
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,25 +424,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agenticsubstrate Org Authentication
+  name: Agentic Substrate Authentication
   slug: agenticsubstrate-org-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agenticsubstrate Org Domain Security
+  name: Agentic Substrate Domain Security
   slug: agenticsubstrate-org-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Agenticsubstrate Org Vulnerability Disclosure
+  name: Agentic Substrate Vulnerability Disclosure
   slug: agenticsubstrate-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

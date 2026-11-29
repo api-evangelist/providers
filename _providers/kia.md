@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,21 +36,60 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://prd.kr-ccapi.kia.com
   baseurl_source: declared
   description: The 계정 API API from Kia — 3 operation(s) for 계정 api.
   name: Kia 계정 API
+  phrasing_intents:
+  - id: account_authorize
+    intent: Start the OAuth login flow
+    question: How do I get an authorization code to connect a Kia account?
+  - id: account_profile
+    intent: Get the connected car user's profile
+    question: What profile information is available for the connected car user?
+  - id: account_token
+    intent: Issue, refresh or revoke a user token
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 3
   slug: kia-api-api
 - baseURL: https://prd.kr-ccapi.kia.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The 개인정보 제공 동의 및 철회 API from Kia — 15 operation(s) for 개인정보 제공 동의 및 철회.
   name: Kia 개인정보 제공 동의 및 철회 API
+  phrasing_intents:
+  - id: service_agreement
+    intent: Open the data-sharing consent page
+    question: How do I send the user to the third-party data sharing consent page?
+  - id: service_termreject
+    intent: Report that data sharing was declined
+    question: How do I tell the developer server that the user declined data sharing?
+  - id: statuswarning_breakoil
+    intent: Check the brake oil warning light
+    question: Is the brake oil warning light on for my car?
+  - id: statuswarning_engineoil
+    intent: Check the engine oil warning light
+    question: Is the engine oil warning light on for my car?
+  - id: statuswarning_lampwire
+    intent: Check the lamp wire warning light
+    question: Is the lamp wire warning light on for my car?
+  - id: statuswarning_lowfuellight
+    intent: Check the low fuel warning light
+    question: Is the low fuel warning light on for my car?
+  - id: statuswarning_smartkeybattery
+    intent: Check the smart key battery warning light
+    question: Is the smart key battery warning light on for my car?
+  - id: statuswarning_tirepressurelamp
+    intent: Check the tire pressure warning light
+    question: Is the tire pressure warning light on for my car?
+  phrasing_ops: 15
   slug: kia-default-api
 artifact_total: 6
 asyncapis:
@@ -55,6 +97,11 @@ asyncapis:
   name: Kia Webhooks
   slug: kia-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/kia/capabilities/kia-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kia-capability-edges.yml
 - group: operate
   title: ''
   type: StatusPage
@@ -169,8 +216,8 @@ overview: 'Kia is listed with 2 APIs on the [APIs.io](https://apis.io/) network:
   The Kia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kia''s developer surface includes pricing, documentation, FAQ, support, and 16 more developer resources.'
-random_paper: 21
+  Kia''s developer surface includes pricing, documentation, FAQ, support, and 17 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -185,23 +232,40 @@ rules:
     warn: 1
   slug: kia-rules
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.22
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 21.4
-    developer_ergonomics: 17.9
-    discoverability: 66.1
-    operational_transparency: 26.3
+    contract_quality: 22.7
+    developer_ergonomics: 35.7
+    discoverability: 83.9
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -209,7 +273,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 32.8
+  previous_composite: 33.2
   provenance:
     conformance: derived
     contracts:
@@ -223,10 +287,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -16,33 +16,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: near-conformant
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Generate a website from a prompt, upload custom code, list/get/update/delete websites, deploy to a .chilledsites.com subdomain, generate images, videos and ad creative, check the token balance and tri
@@ -171,6 +175,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/chilledsites-com-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/chilledsites-com/terms/chilledsites-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chilledsites-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chilledsites-com/privacy/chilledsites-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chilledsites-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chilledsites-com/eligibility/chilledsites-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chilledsites-com-eligibility.yml
 created: '2026-09-19'
 description: 'ChilledSites is a UK-built AI website builder (by p0stman) that generates, edits and deploys complete small-business websites from a text prompt, with hosting, custom domains, contact forms, an AI chatbot, reviews and analytics included from GBP 9 a month. It is unusually agent-native for its size: a REST API at api.chilledsites.com (websites CRUD, deploy, image/video/ad generation, token balance) behind a two-header API key, an A2A agent card at /.well-known/agent-card.json, a hosted MCP endpoint plus the @chilledsites/mcp-server npm package (16 tools), agent self-signup with no human step, and a 402 token-billing flow that emails the account owner a payment link so an agent can resume after a human pays. Discovery files (llms.txt, context.md, agents.md, mcp.json, agent-meta.json) are published at the domain root. No OpenAPI, status page, changelog or deprecation policy is published.'
 image: https://chilledsites.com/img/logo.svg
@@ -186,34 +205,45 @@ network: true
 overview: 'ChilledSites is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Website Builder, Artificial Intelligence, No-Code, and Web Hosting.
 
 
-  ChilledSites'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 20 more developer resources.'
+  ChilledSites'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
 plans:
-- name: Chilledsites Com Plans Pricing
+- name: ChilledSites Plans Pricing
   plan_count: 3
   slug: chilledsites-com-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Chilledsites Com Rate Limits
+  name: ChilledSites Rate Limits
   slug: chilledsites-com-rate-limits
 score:
   band: thin
-  composite: 29.7
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    base: 37.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.8
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 39.3
+    developer_ergonomics: 59.5
     discoverability: 75.0
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -222,7 +252,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.8
+  previous_composite: 36.8
   provenance:
     mcp: first-party
     skills: first-party
@@ -231,10 +261,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -242,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/chilledsites-com/chilledsites-com-2026-10-11T102902.png
 security:
 - kind: authentication
-  name: Chilledsites Com Authentication
+  name: ChilledSites Authentication
   slug: chilledsites-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Chilledsites Com Domain Security
+  name: ChilledSites Domain Security
   slug: chilledsites-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: chilledsites-com

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://bucketlist.nl
   baseurl_source: spec
+  conformant_ops: 1
   description: The Droom Van De Dag API from Bucketlist.nl Dream of the Day API — 1 operation(s) for droom van de dag.
   name: Bucketlist.nl Dream of the Day API Droom Van De Dag API
   slug: bucketlist-nl-droom-van-de-dag-api
@@ -151,10 +156,26 @@ common:
   title: ''
   type: x-coverage
   url: https://bucketlist.nl/
-coverage:
-  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
-  reason: no-developer-program
-  state: none
+- group: commercial
+  href: https://artifacts.apis.io/bucketlist-nl/terms/bucketlist-nl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bucketlist-nl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bucketlist-nl/privacy/bucketlist-nl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bucketlist-nl-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/bucketlist-nl/ai-preferences/bucketlist-nl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bucketlist-nl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bucketlist-nl/data-license/bucketlist-nl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bucketlist-nl-data-license.yml
 created: '2026-09-25'
 description: Bucketlist.nl is a lifestyle platform that helps users discover destinations and unique experiences, save ideas, and plan their next adventure. It offers a curated collection of bucket‑list items across the world, allowing users to build personal lists, explore travel options, and find practical booking information.
 image: https://bucketlist.nl/concept/coastal-dream-hero-v2.png
@@ -174,8 +195,8 @@ overview: 'Bucketlist.nl Dream of the Day API publishes 1 API contract indexed o
   The Bucketlist.nl Dream of the Day API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bucketlist.nl Dream of the Day API''s developer surface includes signup flow, getting-started guide, support, and 20 more developer resources.'
-random_paper: 1
+  Bucketlist.nl Dream of the Day API''s developer surface includes signup flow, getting-started guide, support, and 24 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -191,21 +212,32 @@ rules:
   slug: bucketlist-nl-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 36.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 53.1
-    developer_ergonomics: 12.5
-    discoverability: 55.4
+    contract_quality: 60.0
+    developer_ergonomics: 23.2
+    discoverability: 62.5
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -215,7 +247,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 32.2
+  previous_composite: 36.3
   provenance:
     conformance: derived
     contracts:
@@ -230,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,7 +273,7 @@ score:
 screenshot: https://apis.io/screenshots/bucketlist-nl/bucketlist-nl-2026-10-11T102619.png
 security:
 - kind: domain-security
-  name: Bucketlist Nl Domain Security
+  name: Bucketlist.nl Dream of the Day API Domain Security
   slug: bucketlist-nl-domain-security
   summary_line: TLSv1.3
 skill_count: 1

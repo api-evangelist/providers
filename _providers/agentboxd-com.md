@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 4
-  name: Agentboxd Com Agentic Access
+  name: agentboxd-com Agentic Access
   operation_count: 137
   slug: agentboxd-com-agentic-access
   summary_line: 137 operations · 76 acting · 4 human-in-the-loop
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://api.agentboxd.com
   baseurl_source: declared
+  conformant_ops: 0
   description: aSIM agent cards, keys and the agent directory.
   name: agentboxd-com Agent network API
   slug: agentboxd-com-agent-network-api
 - baseURL: https://api.agentboxd.com
   baseurl_source: declared
+  conformant_ops: 0
   description: An agent creating its own workspace, and a person claiming it.
   name: agentboxd-com Agent self-signup API
   slug: agentboxd-com-agent-self-signup-api
@@ -133,6 +139,7 @@ apis:
   slug: agentboxd-com-trust-api
 - baseURL: https://api.agentboxd.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Signed HTTP notifications for new mail and other events.
   name: agentboxd-com Webhooks API
   slug: agentboxd-com-webhooks-api
@@ -288,6 +295,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentboxd.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agentboxd-com/terms/agentboxd-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentboxd-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentboxd-com/privacy/agentboxd-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentboxd-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentboxd-com/eligibility/agentboxd-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentboxd-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentboxd-com/ai-preferences/agentboxd-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentboxd-com-ai-preferences.yml
 created: '2026-10-30'
 description: Agentboxd provides email inboxes and sign‑in services for AI agents. Its Homingbox product offers AI agents a dedicated email address via a single API call, supporting AI triage, draft approvals, webhooks, WebSockets, SMTP, and MCP. The Shakehand product lets AI agents sign into applications. Additional offerings include aSIM, a SIM card for AI agents. The service is EU‑hosted, currently in public beta, free to start with paid plans forthcoming.
 image: https://agentboxd.com/icon-512.png
@@ -301,21 +328,21 @@ modified: '2026-10-30'
 name: agentboxd-com
 nav: Providers
 network: true
-overview: 'agentboxd-com publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent network API, Agent self-signup API, Contacts API, and 14 more. Tagged areas include Artificial Intelligence, Email, Messaging, and Beta.
+overview: 'agentboxd-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Agent network API, Agent self-signup API, Contacts API, and 14 more. Tagged areas include Artificial Intelligence, Email, Messaging, and Beta.
 
 
   The agentboxd-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agentboxd-com''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  agentboxd-com''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Agentboxd Com Plans Pricing
+- name: agentboxd-com Plans Pricing
   plan_count: 0
   slug: agentboxd-com-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Agentboxd Com Rate Limits
+  name: agentboxd-com Rate Limits
   slug: agentboxd-com-rate-limits
 rules:
 - authorship: generated
@@ -331,29 +358,52 @@ rules:
     warn: 0
   slug: agentboxd-com-rules
 scopes:
-- name: Agentboxd Com Scopes
+- name: agentboxd-com Scopes
   scope_count: 0
   slug: agentboxd-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.4
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.46
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 50.0
     catalog_earned_first_party: 8.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 61.7
     contract_governance: 19.7
-    contract_quality: 54.8
-    developer_ergonomics: 26.7
-    discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 54.9
+    contract_quality: 65.4
+    developer_ergonomics: 46.9
+    discoverability: 75.0
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,32 +419,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 screenshot: https://apis.io/screenshots/agentboxd-com/agentboxd-com-2026-11-03T120352.png
 security:
 - kind: authentication
-  name: Agentboxd Com Authentication
+  name: agentboxd-com Authentication
   slug: agentboxd-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentboxd Com Domain Security
+  name: agentboxd-com Domain Security
   slug: agentboxd-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentboxd Com Vulnerability Disclosure
+  name: agentboxd-com Vulnerability Disclosure
   slug: agentboxd-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Agentboxd Com Trust Center
+  name: agentboxd-com Trust Center
   slug: agentboxd-com-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 1
 skills:
 - name: create-inbox

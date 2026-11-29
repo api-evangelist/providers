@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 asyncapis:
@@ -138,6 +142,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tonkean-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tonkean/terms/tonkean-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tonkean-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tonkean/privacy/tonkean-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tonkean-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tonkean/compliance/tonkean-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tonkean-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tonkean/eligibility/tonkean-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tonkean-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tonkean/ai-preferences/tonkean-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tonkean-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tonkean/data-license/tonkean-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tonkean-data-license.yml
 created: '2026-07-17'
 description: Tonkean is an enterprise AI process-orchestration platform that acts as an "AI front door" for internal service teams. Procurement, legal, and IT/HR teams use its no-code process builder, proactive AI agents, and 100+ data-source integrations to orchestrate intake, triage, and fulfillment across existing enterprise systems. Tonkean publishes no public developer API; data flows in and out through documented inbound/outbound webhook connections and no-code custom data sources. Backed by Accel and Lightspeed Venture Partners.
 finops:
@@ -160,17 +194,28 @@ overview: 'Tonkean is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Tonkean catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tonkean''s developer surface includes documentation, engineering blog, pricing, signup flow, support, changelog, and 15 more developer resources.'
+  Tonkean''s developer surface includes documentation, engineering blog, pricing, signup flow, support, changelog, and 21 more developer resources.'
 plans:
 - name: Tonkean Plans Pricing
   plan_count: 0
   slug: tonkean-plans-pricing
-random_paper: 8
+random_paper: 24
 score:
   band: developing
-  composite: 40.7
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 41.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.19
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -178,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 42.1
-  previous_composite: 40.7
+    operational_transparency: 40.5
+  previous_composite: 41.2
   provenance:
     conformance: first-party
   regulatory:
@@ -198,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

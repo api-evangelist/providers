@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Apache Thrift is a lightweight, language-independent software stack for point-to-point RPC implementation. It provides abstractions for data transport, serialization, and application-level processing '
@@ -114,15 +118,15 @@ created: '2026-03-27'
 description: Apache Thrift is a cross-language RPC framework originally developed at Facebook for scalable cross-language services development. It provides a lightweight, language-independent software stack for point-to-point RPC implementation with clean abstractions for data transport, serialization, and application-level processing. The framework includes an Interface Definition Language (IDL) compiler that generates client and server code for 28+ programming languages including C++, Java, Python, Go, Ruby, PHP, Node.js, C#, and many others, enabling seamless cross-language service communication.
 examples:
 - key_count: 11
-  name: Thrift Calculator Service Example
+  name: Apache Thrift Calculator Service Example
   slug: thrift-calculator-service-example
 - key_count: 7
-  name: Thrift Client Server Example
+  name: Apache Thrift Client Server Example
   slug: thrift-client-server-example
 finops:
 - has_sources: false
   method: generated
-  name: Thrift Finops
+  name: Apache Thrift Finops
   primary_unit: request
   service_category: API
   slug: thrift-finops
@@ -133,7 +137,7 @@ json_schemas:
   property_count: 9
   slug: thrift-idl
 json_structures:
-- name: Thrift Idl Structure
+- name: Apache Thrift Idl Structure
   property_count: 0
   slug: thrift-idl-structure
 jsonld:
@@ -154,13 +158,13 @@ overview: 'Apache Thrift is listed with 1 API on the [APIs.io](https://apis.io/)
 
   Apache Thrift''s developer surface includes documentation and 14 more developer resources.'
 plans:
-- name: Thrift Plans Pricing
+- name: Apache Thrift Plans Pricing
   plan_count: 3
   slug: thrift-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Thrift Rate Limits
+  name: Apache Thrift Rate Limits
   slug: thrift-rate-limits
 rules:
 - authorship: generated
@@ -176,7 +180,18 @@ rules:
   slug: thrift-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 25.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.47
   coverage:
     artifact_dirs: 12
     catalog_earned: 62.2
@@ -186,21 +201,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 21.9
+    contract_quality: 26.0
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 24.9
+    operational_transparency: 35.7
+  previous_composite: 25.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/thrift/thrift-2026-06-20T195317.png
 security:
 - kind: domain-security
-  name: Thrift Domain Security
+  name: Apache Thrift Domain Security
   slug: thrift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Thrift Vulnerability Disclosure
+  name: Apache Thrift Vulnerability Disclosure
   slug: thrift-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: thrift

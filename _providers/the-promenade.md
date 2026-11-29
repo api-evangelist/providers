@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://simcluster.ai
@@ -141,14 +145,14 @@ modified: '2026-07-21'
 name: The Promenade
 nav: Providers
 network: true
-overview: 'The Promenade publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Payments API, Session API, and Signup API. Tagged areas include Company, Artificial Intelligence, Agents, MCP, and Media Generation.
+overview: 'The Promenade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Payments API, Session API, and Signup API. Tagged areas include Company, Artificial Intelligence, Agents, MCP, and Media Generation.
 
 
   The The Promenade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   The Promenade''s developer surface includes documentation, support, authentication, and 10 more developer resources.'
-random_paper: 1
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -164,9 +168,26 @@ rules:
   slug: the-promenade-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.0
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -176,11 +197,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 47.3
+    contract_quality: 53.6
     developer_ergonomics: 23.2
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 24.3
+  previous_composite: 25.0
   provenance:
     conformance: derived
     contracts:
@@ -195,9 +216,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

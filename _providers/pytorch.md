@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Core PyTorch library for tensor computation and deep learning.
@@ -114,7 +118,7 @@ description: APIs and resources for PyTorch, an open source machine learning fra
 finops:
 - has_sources: false
   method: generated
-  name: Pytorch Finops
+  name: PyTorch Finops
   primary_unit: request
   service_category: API
   slug: pytorch-finops
@@ -130,17 +134,28 @@ overview: 'PyTorch is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
 
   PyTorch''s developer surface includes engineering blog, getting-started guide, and 10 more developer resources.'
 plans:
-- name: Pytorch Plans Pricing
+- name: PyTorch Plans Pricing
   plan_count: 3
   slug: pytorch-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Pytorch Rate Limits
+  name: PyTorch Rate Limits
   slug: pytorch-rate-limits
 score:
   band: emerging
-  composite: 13.5
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 16.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.77
   coverage:
     artifact_dirs: 9
     catalog_earned: 36.0
@@ -150,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
-    discoverability: 53.6
-    operational_transparency: 10.5
-  previous_composite: 13.5
+    developer_ergonomics: 35.7
+    discoverability: 60.7
+    operational_transparency: 11.9
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/pytorch/pytorch-2026-06-20T192332.png
 security:
 - kind: domain-security
-  name: Pytorch Domain Security
+  name: PyTorch Domain Security
   slug: pytorch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pytorch

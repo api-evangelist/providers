@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -64,6 +68,7 @@ apis:
   slug: motion-elements-media-types-api
 - baseURL: https://api.motionelements.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Search the marketplace across media types.
   name: Motion Elements Search API
   slug: motion-elements-search-api
@@ -194,6 +199,26 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://api-docs.motionelements.com/
+- group: commercial
+  href: https://artifacts.apis.io/motion-elements/terms/motion-elements-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motion-elements-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motion-elements/privacy/motion-elements-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/motion-elements-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/motion-elements/eligibility/motion-elements-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motion-elements-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/motion-elements/ai-preferences/motion-elements-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/motion-elements-ai-preferences.yml
 created: '2026-07-17'
 description: 'MotionElements is a global creative-asset marketplace and AI production platform offering an unlimited-download subscription catalog of 26M+ royalty-free assets: stock video, music, sound effects, motion and editing templates (After Effects, Premiere Pro, Final Cut / Apple Motion, DaVinci Resolve, .mogrt), photos, vectors, GIFs and Lottie animations, plus Studio AI generative tools. Its Marketplace API v2 lets platforms search, retrieve, license and download from the catalog using HTTP Basic authentication (API secret key as username) over HTTPS.'
 image: https://static.moele.me/img/motionelements-og-en.220830.jpg
@@ -202,13 +227,13 @@ modified: '2026-09-16'
 name: Motion Elements
 nav: Providers
 network: true
-overview: 'Motion Elements publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Media types API, and 2 more. Tagged areas include Media, Stock Media, Video, Music, and Sound Effects.
+overview: 'Motion Elements publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Media types API, and 2 more. Tagged areas include Media, Stock Media, Video, Music, and Sound Effects.
 
 
   The Motion Elements catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Motion Elements'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
+  Motion Elements'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -225,9 +250,26 @@ rules:
   slug: motion-elements-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.04
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -235,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 50.9
+    contract_quality: 55.4
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 42.6
+    operational_transparency: 4.8
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,9 +299,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

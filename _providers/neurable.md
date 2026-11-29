@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://analytics-service.neurable.com
@@ -190,6 +194,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/neurable/terms/neurable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neurable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neurable/privacy/neurable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neurable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/neurable/eligibility/neurable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neurable-eligibility.yml
 created: '2026-08-04'
 description: 'Neurable is a Boston, Massachusetts neurotechnology company, founded in 2015 on University of Michigan EEG signal-processing research, that builds non-invasive brain-computer interface (BCI) hardware and the AI models that interpret the signal. Its consumer product is the MW75 Neuro — Master & Dynamic over-ear headphones with dry conductive-fabric EEG electrodes that measure focus, fatigue and cognitive load — and it also ships an MW75 Neuro Research Kit (12-channel, 500 Hz raw EEG plus accelerometer/gyroscope, exported for LSL and BrainVision toolchains) and a partner Development Kit for hardware and software OEMs embedding Neurable sensing into their own devices. Neurable publishes no public developer portal or API reference, but its production backend services expose FastAPI-generated OpenAPI 3.1.0 descriptions at their host roots: an Analytics Service handling the EEG recording lifecycle and headset feature licensing, a real-time data processing pipe service that is also
   a full OpenID Connect authorization server, and a Brain Health Service.'
@@ -199,14 +218,14 @@ modified: '2026-08-04'
 name: Neurable
 nav: Providers
 network: true
-overview: 'Neurable publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, OIDC API, Open API, and 2 more. Tagged areas include Neurotechnology, Brain-Computer Interface, EEG, Neuroscience, and Wearables.
+overview: 'Neurable publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Core API, OIDC API, Open API, and 2 more. Tagged areas include Neurotechnology, Brain-Computer Interface, EEG, Neuroscience, and Wearables.
 
 
   The Neurable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Neurable''s developer surface includes engineering blog, support, authentication, and 18 more developer resources.'
-random_paper: 6
+  Neurable''s developer surface includes engineering blog, support, authentication, and 21 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -227,23 +246,40 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 34.6
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 41.3
+    contract_quality: 47.1
     developer_ergonomics: 28.0
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 34.1
+    operational_transparency: 4.8
+  previous_composite: 36.9
   provenance:
     conformance: first-party
     contracts:
@@ -258,9 +294,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -296,7 +332,7 @@ tags:
 - Hardware
 - Consumer Electronics
 - Research Tools
-- cognitive-analytics
+- Cognitive Analytics
 - Health Data
 - OAuth
 - Authentication

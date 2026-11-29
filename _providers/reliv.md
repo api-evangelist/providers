@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/reliv-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/reliv/terms/reliv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reliv-terms-of-service.yml
 created: '2026-07-17'
 description: Reliv is a digital medical ecosystem operating in Ecuador and Mexico that aims to simplify healthcare management for clinics, hospitals, doctors, and patients. Its platform combines a Hospital Information System (HIS) for hospital and clinic operations, an Electronic Health Record (EHR) offering digital clinical histories with online scheduling and electronic prescriptions, and a patient-facing Pacientes mobile app for appointments, digital prescriptions, and offers. Reliv positions itself as the first integrated digital medical ecosystem of Ecuador and runs a Reliv Academy training platform. Surfaced as a 500 Global portfolio company and added to the API Evangelist network as a lead; no public API, developer portal, or documentation surface was found during enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reliv.png
@@ -68,13 +77,24 @@ network: true
 overview: 'Reliv is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Electronic Health Records, Hospital Information System, and Digital Health.
 
 
-  Reliv''s developer surface includes support and 3 more developer resources.'
-random_paper: 18
+  Reliv''s developer surface includes support and 4 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 7.2
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 8.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.99
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -82,7 +102,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -96,15 +116,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 7.2
+  previous_composite: 7.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

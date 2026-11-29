@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-11-06'
+  score: 57.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 4
   human_in_the_loop: 0
-  name: Aixbt Tech Agentic Access
+  name: AIXBT Agentic Access
   operation_count: 45
   slug: aixbt-tech-agentic-access
-  summary_line: 45 operations · 5 acting
+  summary_line: 45 operations · 4 acting
 api_count: 2
 apis:
 - baseURL: https://api.aixbt.tech/v2
@@ -76,6 +80,7 @@ apis:
   slug: aixbt-tech-candles-api
 - baseURL: https://api.aixbt.tech
   baseurl_source: declared
+  conformant_ops: 1
   description: The Clusters API from AIXBT — 2 operation(s) for clusters.
   name: AIXBT Clusters API
   slug: aixbt-tech-clusters-api
@@ -136,6 +141,7 @@ apis:
   slug: aixbt-tech-signals-api
 - baseURL: https://api.aixbt.tech
   baseurl_source: declared
+  conformant_ops: 5
   description: The Topics API from AIXBT — 8 operation(s) for topics.
   name: AIXBT Topics API
   slug: aixbt-tech-topics-api
@@ -144,7 +150,7 @@ apis:
   description: Versioned value sets used by every filter.
   name: AIXBT Vocabulary API
   slug: aixbt-tech-vocabulary-api
-artifact_total: 39
+artifact_total: 42
 common:
 - group: agent
   href: https://artifacts.apis.io/aixbt-tech/agentic-access/aixbt-tech-agentic-access.yml
@@ -278,12 +284,21 @@ json_schemas:
 - name: Alert
   property_count: 10
   slug: aixbt-tech-alert
+- name: Cluster
+  property_count: 4
+  slug: aixbt-tech-cluster
+- name: HistoryResponseMeta
+  property_count: 1
+  slug: aixbt-tech-history-response-meta
 - name: Intel
   property_count: 16
   slug: aixbt-tech-intel
 - name: Me
   property_count: 3
   slug: aixbt-tech-me
+- name: Meta
+  property_count: 2
+  slug: aixbt-tech-meta
 - name: MomentumContext
   property_count: 6
   slug: aixbt-tech-momentum-context
@@ -325,17 +340,17 @@ modified: '2026-11-01'
 name: AIXBT
 nav: Providers
 network: true
-overview: 'AIXBT publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including AIXBT Public API, Alerts API, Api Keys API, and 16 more. Tagged areas include Cryptocurrency, Market Intelligence, Analytics, and Data.
+overview: 'AIXBT publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including AIXBT Public API, Alerts API, Api Keys API, and 16 more. Tagged areas include Cryptocurrency, Market Intelligence, Analytics, and Data.
 
 
   The AIXBT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   AIXBT''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 20 more developer resources.'
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Aixbt Tech Rate Limits
+  name: AIXBT Rate Limits
   slug: aixbt-tech-rate-limits
 rules:
 - authorship: generated
@@ -352,23 +367,46 @@ rules:
   slug: aixbt-tech-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 61.5
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 49.3
+    contract_quality: 70.9
+    developer_ergonomics: 63.6
+    discoverability: 76.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -384,21 +422,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aixbt Tech Authentication
+  name: AIXBT Authentication
   slug: aixbt-tech-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aixbt Tech Domain Security
+  name: AIXBT Domain Security
   slug: aixbt-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

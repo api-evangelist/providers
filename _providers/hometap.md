@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.hometap.com/legal?section=terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/hometap/terms/hometap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hometap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hometap/privacy/hometap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hometap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hometap/eligibility/hometap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hometap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hometap/ai-preferences/hometap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hometap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hometap/data-license/hometap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hometap-data-license.yml
 created: '2026-07-17'
 description: Hometap is a Boston-based fintech founded in 2017 that offers homeowners a home equity investment (HEI) — an alternative to home equity loans and HELOCs. In exchange for a share of a home's future value, homeowners receive cash up front with no monthly payments, no interest, and no income or debt-to-income requirements, settling any time within a 10-year term via sale, refinance, or buyout. Homeowners manage their investment and track equity through the free Hometap Home Equity Dashboard. The company has helped more than 26,000 homeowners and completed over $1 billion in investments, and is backed by investors including General Catalyst. Hometap does not publish a public developer API or developer portal; this profile captures its public web properties and identity for the API Evangelist network.
 image: https://www.hometap.com/favicon/apple-icon-180x180.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Hometap is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Home Equity, Real Estate, and Lending.
 
 
-  Hometap''s developer surface includes getting-started guide, support, engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 6
+  Hometap''s developer surface includes getting-started guide, support, engineering blog, signup flow, and 10 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.91
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,7 +142,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -115,15 +155,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.6
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

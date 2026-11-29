@@ -1,54 +1,94 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Data-centric GRC REST API for IBM OpenPages, specified in terms of resources, their URIs, and the actions that can be performed on those URIs. Available as v1 and v2. The API is hosted per service ins
   name: IBM OpenPages GRC REST API
   slug: ibm-openpages-grc-rest-api
-artifact_total: 5
+artifact_total: 8
 asyncapis:
 - description: ''
   name: Openpages Events Webhooks
   slug: openpages-events-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/openpages/plans/openpages-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/openpages-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/openpages/llms/openpages-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openpages-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/openpages/well-known/openpages-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openpages-security.txt
+- group: agent
+  href: https://artifacts.apis.io/openpages/well-known/openpages-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openpages-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openpages/hosts/openpages-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openpages-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/openpages/vendors/openpages-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openpages-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/IBM
 - group: other
   title: ''
   type: ParentCompany
@@ -86,6 +126,10 @@ common:
   title: ''
   type: Pricing
   url: https://cloud.ibm.com/docs/openpages?topic=openpages-openpages-choose-plan
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.ibm.com/products/openpages/pricing
 - group: start
   title: ''
   type: SignUp
@@ -149,8 +193,25 @@ common:
   title: ''
   type: DomainSecurity
   url: security/openpages-domain-security.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 401
+    url: https://cloud.ibm.com/mcp
+  - status: 200
+    url: https://www.ibm.com/products/openpages
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: IBM OpenPages is an AI-driven, unified governance, risk, and compliance (GRC) platform delivered as a managed service on IBM Cloud. Originally founded as OpenPages Inc. (a Matrix Partners portfolio company) and acquired by IBM in 2010, it consolidates operational risk, regulatory compliance, financial controls, policy, IT governance, third-party risk, and model/AI governance (watsonx.governance) into one system of record. OpenPages exposes a data-centric GRC REST API (v1 and v2), an ObjectManager CLI (ibmcloud openpages), IBM Cloud IAM authentication, and event notifications (CloudEvents v1.0) so teams can automate configuration, integrate risk data, and drive event-driven workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: OpenPages Finops
+  primary_unit: ''
+  service_category: ''
+  slug: openpages-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openpages.png
 layout: provider
 modified: '2026-08-21'
@@ -163,27 +224,46 @@ overview: 'OpenPages is listed with 1 API on the [APIs.io](https://apis.io/) net
   The OpenPages catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  OpenPages'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, changelog, and 16 more developer resources.'
-random_paper: 2
+  OpenPages'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, changelog, and 24 more developer resources.'
+plans:
+- name: OpenPages Plans Pricing
+  plan_count: 5
+  slug: openpages-plans-pricing
+random_paper: 0
+rate_limits:
+- limit_count: 0
+  name: OpenPages Rate Limits
+  slug: openpages-rate-limits
 score:
   band: developing
-  composite: 47.8
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 50.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.95
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 32.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    artifact_dirs: 20
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
-    access_clarity: 44.7
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 61.9
-    discoverability: 57.1
+    discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 47.8
+  previous_composite: 47.2
   provenance:
     conformance: first-party
   regulatory:
@@ -192,9 +272,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -202,15 +282,15 @@ score:
 screenshot: https://apis.io/screenshots/openpages/openpages-2026-08-07T190623.png
 security:
 - kind: authentication
-  name: Openpages Authentication
+  name: OpenPages Authentication
   slug: openpages-authentication
   summary_line: oauth2/http · 1 scheme
 - kind: domain-security
-  name: Openpages Domain Security
+  name: OpenPages Domain Security
   slug: openpages-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Openpages Vulnerability Disclosure
+  name: OpenPages Vulnerability Disclosure
   slug: openpages-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: openpages

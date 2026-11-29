@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lendup-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lendup/terms/lendup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lendup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lendup/privacy/lendup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lendup-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lendup/eligibility/lendup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lendup-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lendup/ai-preferences/lendup-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lendup-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lendup/data-license/lendup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lendup-data-license.yml
 created: '2026-07-17'
 description: LendUp was a San Francisco consumer-lending fintech founded in 2011 and backed by GV and QED Investors, offering single-payment and installment loans to subprime borrowers alongside a gamified "LendUp Ladder" program that promised cheaper credit and credit-bureau reporting as borrowers repaid. LendUp Loans LLC ceased lending operations in January 2022 following Consumer Financial Protection Bureau enforcement actions over misleading marketing and pricing claims. The lendup.com domain is now operated by an unrelated company, LendUp LLC of Dover, Delaware, which runs a consumer loan-matching and financial-education site connecting borrowers to licensed lenders for a referral fee; it states it has no corporate, ownership, or operational relationship to the former lender and no access to its customer data. Neither entity publishes a public API, developer portal, SDKs, or any machine-readable discovery surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lendup.png
@@ -81,13 +110,13 @@ network: true
 overview: 'LendUp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Consumer Lending, Fintech, and Financial Services.
 
 
-  LendUp''s developer surface includes support and 6 more developer resources.'
-random_paper: 0
+  LendUp''s developer surface includes support and 11 more developer resources.'
+random_paper: 24
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,14 +132,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -119,7 +149,7 @@ score:
 screenshot: https://apis.io/screenshots/lendup/lendup-2026-07-25T224909.png
 security:
 - kind: domain-security
-  name: Lendup Domain Security
+  name: LendUp Domain Security
   slug: lendup-domain-security
   summary_line: TLSv1.3
 slug: lendup

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Urbanfox Agentic Access
+  name: UrbanFox Agentic Access
   operation_count: 14
   slug: urbanfox-agentic-access
   summary_line: 14 operations · 6 acting
@@ -226,7 +230,7 @@ modified: '2026-07-21'
 name: UrbanFox
 nav: Providers
 network: true
-overview: 'UrbanFox publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cases API, End User Accounts API, Metrics API, and 3 more. Tagged areas include Fraud Prevention, Payment Fraud, Account Takeover, Bot Detection, and Risk Management.
+overview: 'UrbanFox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Cases API, End User Accounts API, Metrics API, and 3 more. Tagged areas include Fraud Prevention, Payment Fraud, Account Takeover, Bot Detection, and Risk Management.
 
 
   The UrbanFox catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -234,10 +238,10 @@ overview: 'UrbanFox publishes 6 API contracts indexed on the [APIs.io](https://a
 
   UrbanFox''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 18 more developer resources.'
 plans:
-- name: Urbanfox Plans Pricing
+- name: UrbanFox Plans Pricing
   plan_count: 0
   slug: urbanfox-plans-pricing
-random_paper: 5
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 118
@@ -252,15 +256,32 @@ rules:
     warn: 4
   slug: urbanfox-rules
 scopes:
-- name: Urbanfox Scopes
+- name: UrbanFox Scopes
   scope_count: 13
   slug: urbanfox-scopes
   summary_line: 13 scopes · clientCredentials
 score:
   band: thin
   composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 19.5
+      score: 17.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.12
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -268,9 +289,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 62.0
     developer_ergonomics: 56.5
     discoverability: 73.2
     operational_transparency: 0.0
@@ -290,9 +311,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -300,11 +321,11 @@ score:
 screenshot: https://apis.io/screenshots/urbanfox/urbanfox-2026-08-17T082646.png
 security:
 - kind: authentication
-  name: Urbanfox Authentication
+  name: UrbanFox Authentication
   slug: urbanfox-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Urbanfox Domain Security
+  name: UrbanFox Domain Security
   slug: urbanfox-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

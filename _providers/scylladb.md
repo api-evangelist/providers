@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Scylladb Agentic Access
+  name: ScyllaDB Agentic Access
   operation_count: 41
   slug: scylladb-agentic-access
   summary_line: 41 operations · 20 acting
@@ -91,7 +95,7 @@ apis:
   description: The Vector Search API from ScyllaDB — 1 operation(s) for vector search.
   name: ScyllaDB Vector Search API
   slug: scylladb-vector-search-api
-artifact_total: 41
+artifact_total: 56
 collections:
 - collection_type: postman
   name: ScyllaDB Cloud Account API
@@ -244,40 +248,90 @@ common:
   title: ''
   type: FinOps
   url: finops/scylladb-finops.yml
+- group: other
+  href: https://artifacts.apis.io/scylladb/compliance/scylladb-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scylladb-compliance.yml
 created: '2026-06-12'
 description: ScyllaDB is a high-performance distributed NoSQL database engineered for real-time, data-intensive applications, offering close-to-the-metal architecture with predictable single-digit millisecond latencies and millions of operations per second. It is fully compatible with Apache Cassandra's CQL interface and Amazon DynamoDB's API (via Project Alternator), enabling drop-in migration from either platform. ScyllaDB Cloud is a fully managed database-as-a-service available on AWS and GCP, providing a REST management API for automating cluster provisioning, scaling, networking, and configuration. The platform supports vector search, multi-region active-active replication, and a Kubernetes operator for self-managed deployments.
 examples:
 - key_count: 10
-  name: Scylladb Create Cluster Example
+  name: ScyllaDB Create Cluster Example
   slug: scylladb-create-cluster-example
 - key_count: 1
-  name: Scylladb Firewall Rules Example
+  name: ScyllaDB Firewall Rules Example
   slug: scylladb-firewall-rules-example
 - key_count: 1
-  name: Scylladb List Clusters Example
+  name: ScyllaDB List Clusters Example
   slug: scylladb-list-clusters-example
 - key_count: 1
-  name: Scylladb Node Info Example
+  name: ScyllaDB Node Info Example
   slug: scylladb-node-info-example
 finops:
 - has_sources: true
   method: derived
-  name: Scylladb Finops
+  name: ScyllaDB Finops
   primary_unit: ''
   service_category: ''
   slug: scylladb-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/scylladb.png
 json_schemas:
+- name: Account
+  property_count: 6
+  slug: scylladb-account
+- name: CIDR
+  property_count: 0
+  slug: scylladb-cidr
+- name: CloudAccount
+  property_count: 6
+  slug: scylladb-cloud-account
+- name: cloudProvider
+  property_count: 3
+  slug: scylladb-cloud-provider
+- name: ClusterConnection
+  property_count: 14
+  slug: scylladb-cluster-connection
+- name: ClusterRequest
+  property_count: 14
+  slug: scylladb-cluster-request
 - name: ClusterInfo
   property_count: 24
   slug: scylladb-cluster
+- name: ClusterVPCPeeringInfo
+  property_count: 13
+  slug: scylladb-cluster-vpcpeering-info
+- name: errorObject
+  property_count: 1
+  slug: scylladb-error-object
 - name: FirewallRule
   property_count: 3
   slug: scylladb-firewall-rule
+- name: FirewallRules
+  property_count: 3
+  slug: scylladb-firewall-rules
+- name: instance
+  property_count: 26
+  slug: scylladb-instance
 - name: NodeInfo
   property_count: 17
   slug: scylladb-node
+- name: NotificationEmail
+  property_count: 3
+  slug: scylladb-notification-email
+- name: region
+  property_count: 13
+  slug: scylladb-region
+- name: scyllaVersion
+  property_count: 6
+  slug: scylladb-scylla-version
+- name: VectorSearchInfo
+  property_count: 2
+  slug: scylladb-vector-search-info
+- name: VectorSearchRequest
+  property_count: 2
+  slug: scylladb-vector-search-request
 jsonld:
 - class_count: 13
   name: Scylladb Context
@@ -288,21 +342,21 @@ modified: '2026-06-12'
 name: ScyllaDB
 nav: Providers
 network: true
-overview: 'ScyllaDB publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Cluster Network API, Account network cluster connection API, and 6 more. Tagged areas include Database, NoSQL, Cassandra Compatible, DynamoDB Compatible, and Distributed Database.
+overview: 'ScyllaDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Account Cluster Network API, Account network cluster connection API, and 6 more. Tagged areas include Database, NoSQL, Cassandra Compatible, DynamoDB Compatible, and Distributed Database.
 
 
   The ScyllaDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ScyllaDB''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, release notes, and 17 more developer resources.'
+  ScyllaDB''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, release notes, and 18 more developer resources.'
 plans:
-- name: Scylladb Plans Pricing
+- name: ScyllaDB Plans Pricing
   plan_count: 4
   slug: scylladb-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Scylladb Rate Limits
+  name: ScyllaDB Rate Limits
   slug: scylladb-rate-limits
 rules:
 - authorship: generated
@@ -318,9 +372,26 @@ rules:
   slug: scylladb-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.57
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
@@ -328,13 +399,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 23.5
-    contract_quality: 62.3
+    contract_quality: 67.6
     developer_ergonomics: 39.3
     discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 47.4
+    operational_transparency: 38.1
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     contracts:
@@ -347,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,15 +428,15 @@ score:
 screenshot: https://apis.io/screenshots/scylladb/scylladb-2026-06-20T193611.png
 security:
 - kind: authentication
-  name: Scylladb Authentication
+  name: ScyllaDB Authentication
   slug: scylladb-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Scylladb Domain Security
+  name: ScyllaDB Domain Security
   slug: scylladb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Scylladb Trust Center
+  name: ScyllaDB Trust Center
   slug: scylladb-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS
 slug: scylladb

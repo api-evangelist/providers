@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +37,52 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 0
-artifact_total: 2
+artifact_total: 4
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.vals.ai/vulnerability-disclosure-program
+- group: other
+  href: https://artifacts.apis.io/vals-ai/a2a/vals-ai-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/vals-ai-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/vals-ai/mcp/vals-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/vals-ai-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/vals-ai/hosts/vals-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vals-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vals-ai/integrations/vals-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vals-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vals-ai/vendors/vals-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vals-ai-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.vals.ai/news
+- group: auth
+  href: https://artifacts.apis.io/vals-ai/security/vals-ai-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/vals-ai-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Blog
@@ -115,10 +157,28 @@ common:
   title: ''
   type: Authentication
   url: authentication/vals-ai-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/vals-ai/privacy/vals-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vals-ai-privacy-policy.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: null
+    url: https://docs.vals.ai/mcp
+  - status: 200
+    url: https://vals.ai
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Vals AI is an independent AI model evaluation company that publishes private, domain-specific benchmarks in legal, tax, finance, medical, and coding domains, and operates the Vals Platform - scalable evaluation infrastructure that lets labs and engineering teams build test suites, run LLM evaluations with LLM-as-judge and expert review, and wire evals into CI/CD. Developers work with the platform through the valsai Python SDK, the vals CLI, and a GitHub Action; the company is backed by 8VC, a16z, and Bloomberg Beta.
 image: https://www.vals.ai/og.jpg
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.vals.ai; 3 tools listed.
+  name: Vals AI documentation MCP server
+  slug: vals-ai-documentation-mcp-server
 modified: '2026-10-06'
 name: Vals Ai
 nav: Providers
@@ -126,13 +186,24 @@ network: true
 overview: 'Vals Ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, LLM, Evaluation, and Benchmarks.
 
 
-  Vals Ai''s developer surface includes engineering blog, documentation, getting-started guide, signup flow, CLI, authentication, and 11 more developer resources.'
-random_paper: 13
+  Vals Ai''s developer surface includes engineering blog, documentation, getting-started guide, signup flow, CLI, authentication, and 20 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 22.4
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    base: 24.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.17
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,21 +211,23 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 59.5
-    discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.4
+    discoverability: 60.0
+    operational_transparency: 14.3
+  previous_composite: 25.2
+  provenance:
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,6 +243,10 @@ security:
   name: Vals Ai Domain Security
   slug: vals-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Vals Ai Vulnerability Disclosure
+  slug: vals-ai-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: vals-ai
 tags:
 - Company

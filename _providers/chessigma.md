@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -49,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://www.chessigma.com/public-api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Daily Puzzle API from Chessigma — 1 operation(s) for daily puzzle.
   name: Chessigma Daily Puzzle API
   slug: chessigma-daily-puzzle-api
 - baseURL: https://www.chessigma.com/public-api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Elo Calculator API from Chessigma — 1 operation(s) for elo calculator.
   name: Chessigma Elo Calculator API
   slug: chessigma-elo-calculator-api
@@ -64,6 +71,11 @@ apis:
   slug: chessigma-game-api
 artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/chessigma/mcp/chessigma-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/chessigma-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/chessigma/agentic-access/chessigma-agentic-access.yml
   title: ''
@@ -172,6 +184,26 @@ common:
   title: ''
   type: Support
   url: https://www.chessigma.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/chessigma/terms/chessigma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chessigma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chessigma/privacy/chessigma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chessigma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chessigma/eligibility/chessigma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chessigma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chessigma/ai-preferences/chessigma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chessigma-ai-preferences.yml
 created: '2026-10-05'
 description: Chessigma provides a free, no‑auth API for chess game analysis and daily puzzles. Users can submit PGN games, retrieve engine analysis, calculate rating changes, and access training puzzles without signup or rate‑limited keys. The platform runs Stockfish in the browser, offering compute‑free, unlimited analysis for Chess.com, Lichess and uploaded PGN files.
 finops:
@@ -209,13 +241,13 @@ modified: '2026-10-05'
 name: Chessigma
 nav: Providers
 network: true
-overview: 'Chessigma publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Daily Puzzle API, Elo Calculator API, and Game API. Tagged areas include Company, Chess, Free, and No Auth.
+overview: 'Chessigma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Daily Puzzle API, Elo Calculator API, and Game API. Tagged areas include Company, Chess, Free, and No Auth.
 
 
   The Chessigma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chessigma''s developer surface includes documentation, engineering blog, pricing, support, and 19 more developer resources.'
+  Chessigma''s developer surface includes documentation, engineering blog, pricing, support, and 24 more developer resources.'
 plans:
 - name: Chessigma Plans Pricing
   plan_count: 5
@@ -236,23 +268,40 @@ rules:
   slug: chessigma-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.79
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 63.4
-    developer_ergonomics: 17.3
-    discoverability: 64.3
+    contract_quality: 71.0
+    developer_ergonomics: 25.6
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 45.7
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -268,10 +317,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -103,6 +107,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/almanac-health-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/almanac-health/compliance/almanac-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/almanac-health-compliance.yml
 created: '2026-07-17'
 description: Almanac Health is a clinical AI company building a research-validated clinical decision support platform, delivered as Almanac Chat, that brings specialist-grade, evidence-based answers to clinicians at the point of care. Founded by physician-researcher Cyril Zakka, MD, the platform is designed to work within existing electronic health record (EHR) workflows, is governed by institutional controls, and is grounded in peer-reviewed research rather than pharmaceutical promotion. In April 2026 the company raised a $10 million seed round led by F-Prime with participation from General Catalyst and Lightspeed Venture Partners. This API Evangelist profile currently tracks the company's public web, trust, and security surface; Almanac Health does not publish a public developer API, OpenAPI specification, or SDKs at this time.
 image: https://almanac.chat/images/almanac-symbol.svg
@@ -114,13 +123,24 @@ network: true
 overview: 'Almanac Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Clinical AI, Artificial Intelligence, and Clinical Decision Support.
 
 
-  Almanac Health''s developer surface includes signup flow, engineering blog, and 13 more developer resources.'
-random_paper: 0
+  Almanac Health''s developer surface includes signup flow, engineering blog, and 14 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 14.3
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 13.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.21
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 14.3
+    operational_transparency: 4.8
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

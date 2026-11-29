@@ -24,25 +24,29 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 54.8
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: Hosted, unified Model Context Protocol server exposing 100 documented tools across five domains — Common/Auth (10), FinOps (24), Graphion (45), Assessment (15) and Workload (6) — at a single /mcp endp
   name: CoreStack MCP Server
@@ -227,11 +231,6 @@ apis:
   description: Manage Policy
   name: CoreStack Guardrails API
   slug: corestack-guardrails-api
-- baseURL: https://api.corestack.io/
-  baseurl_source: declared
-  description: User, Tenants & Roles Management
-  name: CoreStack Identity API
-  slug: corestack-identity-api
 - baseURL: https://api.corestack.io/
   baseurl_source: declared
   description: Jira Service Management
@@ -517,7 +516,7 @@ apis:
   description: User Group Management
   name: CoreStack User Groups API
   slug: corestack-user-groups-api
-artifact_total: 109
+artifact_total: 108
 asyncapis:
 - description: ''
   name: Corestack Webhooks
@@ -699,12 +698,32 @@ common:
   title: ''
   type: Packages
   url: packages/corestack-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/corestack/terms/corestack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/corestack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/corestack/privacy/corestack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corestack-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/corestack/ai-preferences/corestack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/corestack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/corestack/data-license/corestack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/corestack-data-license.yml
 created: '2026-08-11'
 description: CoreStack is a multi-cloud governance and security platform that unifies FinOps (cost visibility, budgets, anomaly detection, rightsizing and commitment optimization), CloudOps (workload lifecycle, tagging, automation and self-service), SecOps/compliance (policy guardrails, posture management and continuous assessment against ISO, NIST, HIPAA, PCI DSS, CIS and the AWS Well-Architected Framework), and Graphion, its AI-native CNAPP layer covering SBOM, container findings and vulnerability intelligence, across AWS, Microsoft Azure, Google Cloud and Oracle Cloud Infrastructure. Every one of those capabilities is exposed through the CoreStack External API — a Swagger 2.0 contract of 838 operations across 767 paths, published live at the API host — and, since 2026, through a hosted unified MCP server that surfaces 100 documented tools to AI clients over OAuth or API key headers.
 finops:
 - has_sources: true
   method: derived
-  name: Corestack Finops
+  name: CoreStack Finops
   primary_unit: ''
   service_category: ''
   slug: corestack-finops
@@ -719,24 +738,24 @@ modified: '2026-10-06'
 name: CoreStack
 nav: Providers
 network: true
-overview: 'CoreStack publishes 95 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Account Governance API, AI Agent API, and 92 more. Tagged areas include Cloud Governance, FinOps, Cloud Cost Management, Cloud Security Posture Management, and Compliance.
+overview: 'CoreStack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 94 APIs, including Access API, Account Governance API, AI Agent API, and 91 more. Tagged areas include Cloud Governance, FinOps, Cloud Cost Management, Cloud Security Posture Management, and Compliance.
 
 
   The CoreStack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CoreStack''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 31 more developer resources.'
+  CoreStack''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Corestack Plans Pricing
+- name: CoreStack Plans Pricing
   plan_count: 6
   slug: corestack-plans-pricing
-- name: Corestack Price Estimates
+- name: CoreStack Price Estimates
   plan_count: 0
   slug: corestack-price-estimates
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Corestack Rate Limits
+  name: CoreStack Rate Limits
   slug: corestack-rate-limits
 rules:
 - authorship: generated
@@ -752,35 +771,58 @@ rules:
     warn: 17
   slug: corestack-rules
 scopes:
-- name: Corestack Scopes
+- name: CoreStack Scopes
   scope_count: 3
   slug: corestack-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.0
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.96
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 51.4
+    contract_quality: 51.7
     developer_ergonomics: 49.4
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 54.7
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.0
   provenance:
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 0.6
       total: 178
     mcp: first-party
     skills: derived
@@ -789,9 +831,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -799,11 +841,11 @@ score:
 screenshot: https://apis.io/screenshots/corestack/corestack-2026-08-17T080832.png
 security:
 - kind: authentication
-  name: Corestack Authentication
+  name: CoreStack Authentication
   slug: corestack-authentication
   summary_line: apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Corestack Domain Security
+  name: CoreStack Domain Security
   slug: corestack-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

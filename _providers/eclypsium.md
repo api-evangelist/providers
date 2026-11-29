@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,6 +102,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/eclypsium-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/eclypsium/terms/eclypsium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eclypsium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eclypsium/privacy/eclypsium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eclypsium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eclypsium/compliance/eclypsium-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eclypsium-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/eclypsium/eligibility/eclypsium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eclypsium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eclypsium/ai-preferences/eclypsium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eclypsium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eclypsium/data-license/eclypsium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eclypsium-data-license.yml
 created: '2026-07-17'
 description: Eclypsium is a supply-chain and infrastructure security company that delivers firmware, hardware, and low-level software assurance for enterprise and national infrastructure. Its cloud-based platform continuously scans laptops, servers, network gear, and other devices for firmware implants, rootkits, backdoors, vulnerable components, and integrity drift below the operating system, giving security teams device-level visibility, threat detection, and supply-chain risk management across the hardware and firmware lifecycle. Eclypsium integrates with SIEM, SOAR, and IT workflows and is used to defend against firmware-level attacks, enforce device integrity, and meet supply-chain security and compliance requirements. The company was surfaced as an a16z portfolio company and is profiled here in the API Evangelist network. No public self-service developer API is currently published; enrichment captured the company's security, trust, and disclosure posture.
 image: https://www.google.com/s2/favicons?domain=eclypsium.com&sz=128
@@ -109,13 +143,24 @@ network: true
 overview: 'Eclypsium is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Firmware Security, and Supply Chain Security.
 
 
-  Eclypsium''s developer surface includes documentation, support, engineering blog, and 11 more developer resources.'
-random_paper: 3
+  Eclypsium''s developer surface includes documentation, support, engineering blog, and 17 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 11.9
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 15.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.79
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 11.9
+    discoverability: 55.4
+    operational_transparency: 14.3
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Open Insurance Agentic Access
+  name: Open Agentic Access
   operation_count: 1
   slug: open-insurance-agentic-access
   summary_line: 1 operation
@@ -238,6 +242,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/open-insurance-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/open-insurance/terms/open-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-insurance/eligibility/open-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/open-insurance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/open-insurance/ai-preferences/open-insurance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/open-insurance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-insurance/data-license/open-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/open-insurance-data-license.yml
 created: '2026-07-25'
 description: Open Insurance Pty Limited (ABN 23 166 949 444, AFSL 451712), trading as Open, is an Australian insurtech and underwriting agency that packages car, home and contents, landlord and travel cover as an embedded product other brands can sell. Open is not a carrier — it holds a binding authority from the insurer, acts as the insurer's agent to issue, vary, renew and cancel policies and to handle claims, and appoints partner brands as authorised representatives. Huddle Insurance is a business name of Open, and partner programs include Bupa and the SuperSaveClub marketplace; the business also operates in the United Kingdom and New Zealand from its Australian home market. Its API posture is real but narrow and partner-gated. Open runs a public, unauthenticated ReadMe developer hub at developers.beopen.com covering the Open.js browser SDK, the Open.Widget embed and a URL-handover redirect, plus exactly one documented server-side REST operation — POST /v1/policy/coc, Retrieve a Certificate
   of Currency — for which a real OpenAPI 3.0.3 definition is published. Quote is only prepared and polled through the SDK; bind, issue, policy servicing and claims all happen inside Open's hosted (optionally white-labelled) journey rather than over an API, and there is no public FNOL, webhook, GraphQL or Postman surface. API keys and secrets are issued by Open at partner account creation — there is no self-serve signup — and no ACORD, AL3 or NGDS reference appears anywhere on the site or in the documentation.
@@ -247,14 +271,14 @@ modified: '2026-07-25'
 name: Open
 nav: Providers
 network: true
-overview: 'Open publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Policy API, and 1 more. Tagged areas include Insurance, Australia, Insurtech, Embedded Insurance, and Property and Casualty.
+overview: 'Open publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Policy API, and 1 more. Tagged areas include Insurance, Australia, Insurtech, Embedded Insurance, and Property and Casualty.
 
 
   The Open catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open''s developer surface includes documentation, API reference, authentication, status page, developer portal, getting-started guide, support, and 32 more developer resources.'
-random_paper: 7
+  Open''s developer surface includes documentation, API reference, authentication, status page, developer portal, getting-started guide, support, and 36 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -270,22 +294,39 @@ rules:
   slug: open-insurance-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.56
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 41.0
+    contract_quality: 44.7
     developer_ergonomics: 56.5
     discoverability: 75.0
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +334,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 42.4
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -309,9 +350,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +360,11 @@ score:
 screenshot: https://apis.io/screenshots/open-insurance/open-insurance-2026-08-07T190517.png
 security:
 - kind: authentication
-  name: Open Insurance Authentication
+  name: Open Authentication
   slug: open-insurance-authentication
   summary_line: apiKey/jwt-bearer (deprecated) · 5 schemes
 - kind: domain-security
-  name: Open Insurance Domain Security
+  name: Open Domain Security
   slug: open-insurance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

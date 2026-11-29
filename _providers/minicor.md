@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -237,6 +241,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/minicor-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/minicor/terms/minicor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/minicor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/minicor/privacy/minicor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/minicor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/minicor/eligibility/minicor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/minicor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/minicor/ai-preferences/minicor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/minicor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/minicor/data-license/minicor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/minicor-data-license.yml
 created: '2026-07-17'
 description: 'Minicor (operated by Laminar Run, Inc.) is a platform for building and running desktop automations at scale using computer-use AI agents. Legacy desktop software such as EHRs, ERPs, DMS, WMS and PMS systems often has no API, so the only way to read or write data is to drive the desktop like a human. Minicor automates these systems reliably: install a desktop client on the machines running the legacy software, record a workflow, and trigger a full desktop workflow on a Windows VM with a single API call that returns structured JSON. Automations are stored as deterministic code for speed while a reasoning model, grounding model, reflection agent and OCR handle recovery, adaptation and edge cases, self-healing when UIs change. The developer-facing surface is the Laminar API (api.laminar.run) for executing workflows and managing configuration stores, authenticated with an API key. Minicor is SOC 2 Type II and HIPAA compliant and is a Y Combinator (X26) company.'
 image: https://minicor.com/images/logo-minicor.svg
@@ -255,8 +284,8 @@ overview: 'Minicor publishes 1 API contract indexed on the [APIs.io](https://api
   The Minicor catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Minicor''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 28 more developer resources.'
-random_paper: 9
+  Minicor''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 33 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -272,23 +301,40 @@ rules:
   slug: minicor-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.21
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 63.1
     developer_ergonomics: 67.3
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 55.4
+    operational_transparency: 42.9
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -309,8 +355,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

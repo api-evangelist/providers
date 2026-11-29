@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 12
   human_in_the_loop: 0
-  name: Sfcompute Agentic Access
-  operation_count: 25
+  name: SF Compute Agentic Access
+  operation_count: 41
   slug: sfcompute-agentic-access
-  summary_line: 25 operations · 7 acting
+  summary_line: 41 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.sfcompute.com/v0
@@ -261,10 +265,10 @@ features:
   name: Cancel Anytime
 finops:
 - has_sources: true
-  method: generated
-  name: Sfcompute Finops
-  primary_unit: ''
-  service_category: Compute
+  method: derived
+  name: SF Compute Finops
+  primary_unit: gpu/hr
+  service_category: ''
   slug: sfcompute-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sfcompute.png
@@ -273,7 +277,7 @@ modified: '2026-10-06'
 name: SF Compute
 nav: Providers
 network: true
-overview: 'SF Compute publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Balance API, Clusters API, and 7 more. Tagged areas include GPU, Compute, Marketplace, H100, and Spot Pricing.
+overview: 'SF Compute publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Balance API, Clusters API, and 7 more. Tagged areas include GPU, Compute, Marketplace, H100, and Spot Pricing.
 
 
   The SF Compute catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -281,13 +285,13 @@ overview: 'SF Compute publishes 10 API contracts indexed on the [APIs.io](https:
 
   SF Compute''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, changelog, support, and 16 more developer resources.'
 plans:
-- name: Sfcompute Plans Pricing
+- name: SF Compute Plans Pricing
   plan_count: 3
   slug: sfcompute-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Sfcompute Rate Limits
+  name: SF Compute Rate Limits
   slug: sfcompute-rate-limits
 rules:
 - authorship: generated
@@ -304,23 +308,40 @@ rules:
   slug: sfcompute-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.34
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 56.5
+    artifact_dirs: 21
+    catalog_earned: 59.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 43.9
+    contract_quality: 48.2
     developer_ergonomics: 44.0
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 40.7
+    operational_transparency: 26.2
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     contracts:
@@ -333,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -343,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/sfcompute/sfcompute-2026-06-20T193742.png
 security:
 - kind: authentication
-  name: Sfcompute Authentication
+  name: SF Compute Authentication
   slug: sfcompute-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sfcompute Domain Security
+  name: SF Compute Domain Security
   slug: sfcompute-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sfcompute

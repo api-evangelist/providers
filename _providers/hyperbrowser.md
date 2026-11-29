@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
-  human_in_the_loop: 6
+- acting_count: 56
+  human_in_the_loop: 11
   name: Hyperbrowser Agentic Access
-  operation_count: 54
+  operation_count: 111
   slug: hyperbrowser-agentic-access
-  summary_line: 54 operations · 22 acting · 6 human-in-the-loop
+  summary_line: 111 operations · 56 acting · 11 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.hyperbrowser.ai
@@ -118,6 +122,7 @@ apis:
   slug: hyperbrowser-sandboxes-api
 - baseURL: https://api.hyperbrowser.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Secrets API from Hyperbrowser — 5 operation(s) for secrets.
   name: Hyperbrowser Secrets API
   slug: hyperbrowser-secrets-api
@@ -423,6 +428,26 @@ common:
   title: ''
   type: SpectralRules
   url: rules/hyperbrowser-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperbrowser/terms/hyperbrowser-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyperbrowser-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyperbrowser/eligibility/hyperbrowser-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hyperbrowser-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hyperbrowser/ai-preferences/hyperbrowser-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hyperbrowser-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperbrowser/data-license/hyperbrowser-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hyperbrowser-data-license.yml
 created: '2026-05-23'
 description: Hyperbrowser provides cloud browser infrastructure tailored for AI agents, bundling managed Chromium sessions with web scraping, crawling, and data-extraction APIs. The platform ships the open-source HyperAgent framework and first-class integrations for Browser-Use, Claude Computer Use, Gemini Computer Use, and OpenAI's CUA, so teams can deploy general-purpose web agents quickly. Customers include AI startups, data teams, and enterprises that need stealthy, multi-region browsers with CAPTCHA solving, proxies, and session profiles. Python and Node SDKs cover sessions, scrape/crawl/extract jobs, agent task management, and an MCP server lets any Model Context Protocol client (Claude Desktop, Cursor, Windsurf, etc.) drive Hyperbrowser tools. Pricing is usage-based via the hyperbrowser.ai pricing page.
 examples:
@@ -480,13 +505,13 @@ modified: '2026-05-25'
 name: Hyperbrowser
 nav: Providers
 network: true
-overview: 'Hyperbrowser publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Sessions API, Profiles API, Scrape API, and 14 more. Tagged areas include Browser Automation, Browser Infrastructure, Web Scraping, Web Crawling, and Data Extraction.
+overview: 'Hyperbrowser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Sessions API, Profiles API, Scrape API, and 14 more. Tagged areas include Browser Automation, Browser Infrastructure, Web Scraping, Web Crawling, and Data Extraction.
 
 
   The Hyperbrowser catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Hyperbrowser''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Hyperbrowser''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: Hyperbrowser Plans Pricing
   plan_count: 16
@@ -494,7 +519,7 @@ plans:
 - name: Hyperbrowser Price Estimates
   plan_count: 0
   slug: hyperbrowser-price-estimates
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Hyperbrowser Rate Limits
@@ -526,22 +551,39 @@ rules:
 score:
   band: developing
   composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 76.4
     catalog_earned_first_party: 12.0
     catalog_gap: 38.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 27.3
-    contract_quality: 58.5
+    contract_quality: 63.7
     developer_ergonomics: 60.7
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 52.5
+    operational_transparency: 9.5
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     contracts:
@@ -554,9 +596,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -584,7 +626,7 @@ tags:
 - Proxies
 - CAPTCHA Solving
 - MCP
-- HyperAgent
+- Hyper Agent
 - x402
 website: https://hyperbrowser.ai
 ---

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 61.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
-  name: Trendsfast Agentic Access
+  name: TrendsFast Agentic Access
   operation_count: 25
   slug: trendsfast-agentic-access
   summary_line: 25 operations · 10 acting · 1 human-in-the-loop
@@ -66,6 +70,7 @@ apis:
   slug: trendsfast-projects-api
 - baseURL: https://trendsfast.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Public API from TrendsFast — 1 operation(s) for public.
   name: TrendsFast Public API
   slug: trendsfast-public-api
@@ -74,7 +79,7 @@ apis:
   description: The Trends API from TrendsFast — 10 operation(s) for trends.
   name: TrendsFast Trends API
   slug: trendsfast-trends-api
-artifact_total: 16
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/trendsfast/agentic-access/trendsfast-agentic-access.yml
@@ -205,13 +210,54 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://trendsfast.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/trendsfast/terms/trendsfast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trendsfast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trendsfast/privacy/trendsfast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trendsfast-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trendsfast/eligibility/trendsfast-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trendsfast-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trendsfast/data-license/trendsfast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trendsfast-data-license.yml
 created: '2026-10-30'
 description: Connect your agent to current trends in your niche. Social, search and AI-search intelligence with sources, context and evidence through one API. TrendsFast offers a free tier with 100 credits and paid plans ranging from $10 per 500 credits to $299 for 40,000 credits per month, enabling developers to integrate real‑time social, search and AI‑driven trend data from platforms like X, TikTok, YouTube, Instagram, Facebook, Reddit, Google and Hacker News.
 image: https://trendsfast.com/icons/signal-sprite-512.png
 json_schemas:
+- name: AiAnswersResearchStatusV1
+  property_count: 0
+  slug: trendsfast-ai-answers-research-status-v1
+- name: CreativeResearchStatusV1
+  property_count: 0
+  slug: trendsfast-creative-research-status-v1
+- name: NextMoveRequest
+  property_count: 10
+  slug: trendsfast-next-move-request
+- name: NextMoveStatus
+  property_count: 0
+  slug: trendsfast-next-move-status
+- name: ShipToUsersCreativeHandoffV1
+  property_count: 41
+  slug: trendsfast-ship-to-users-creative-handoff-v1
 - name: TrendsApiV3Response
   property_count: 10
   slug: trendsfast-trends-api-v3-response
+- name: VisualUgcBriefRequestV1
+  property_count: 0
+  slug: trendsfast-visual-ugc-brief-request-v1
+- name: VisualUgcBriefStatusV1
+  property_count: 0
+  slug: trendsfast-visual-ugc-brief-status-v1
 jsonld:
 - class_count: 15
   name: Trendsfast Context
@@ -219,28 +265,28 @@ jsonld:
   slug: trendsfast-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at trendsfast.com requiring an API key.
+- description: Remote MCP server at trendsfast.com requiring OAuth.
   name: TrendsFast MCP Server
   slug: trendsfast-mcp-yml
 modified: '2026-10-30'
 name: TrendsFast
 nav: Providers
 network: true
-overview: 'TrendsFast publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Next Move API, Next Moves API, Projects API, and 2 more. Tagged areas include Trends, Social Media, Search, and Artificial Intelligence.
+overview: 'TrendsFast publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Next Move API, Next Moves API, Projects API, and 2 more. Tagged areas include Trends, Social Media, Search, and Artificial Intelligence.
 
 
   The TrendsFast catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TrendsFast''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, and 22 more developer resources.'
+  TrendsFast''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Trendsfast Plans Pricing
+- name: TrendsFast Plans Pricing
   plan_count: 0
   slug: trendsfast-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Trendsfast Rate Limits
+  name: TrendsFast Rate Limits
   slug: trendsfast-rate-limits
 rules:
 - authorship: generated
@@ -256,35 +302,52 @@ rules:
     warn: 2
   slug: trendsfast-rules
 scopes:
-- name: Trendsfast Scopes
+- name: TrendsFast Scopes
   scope_count: 0
   slug: trendsfast-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.4
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.18
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 61.2
+    artifact_dirs: 37
+    catalog_earned: 64.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.9
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 30.2
-    discoverability: 59.2
-    operational_transparency: 34.2
+    contract_quality: 68.1
+    developer_ergonomics: 42.1
+    discoverability: 60.0
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,21 +363,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/trendsfast/trendsfast-2026-11-03T145052.png
 security:
 - kind: authentication
-  name: Trendsfast Authentication
+  name: TrendsFast Authentication
   slug: trendsfast-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Trendsfast Domain Security
+  name: TrendsFast Domain Security
   slug: trendsfast-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 1

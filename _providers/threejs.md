@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'The Three.js core library provides the scene graph, cameras, lights, geometries, materials, textures, loaders, and animation primitives used to build interactive 3D applications in the browser and on '
@@ -180,12 +184,22 @@ common:
   title: ''
   type: Documentation
   url: https://github.com/mrdoob/three.js/blob/dev/README.md
+- group: commercial
+  href: https://artifacts.apis.io/threejs/terms/threejs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/threejs-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/threejs/data-license/threejs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/threejs-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Three.js is an open-source JavaScript 3D library originally created by Ricardo Cabello (mrdoob) in 2010 and now maintained by a broad community of contributors. It abstracts WebGL and WebGPU behind a clean object-oriented API — Scenes, Cameras, Lights, Geometries, Materials, Textures, Loaders, Controls, Animation, and Post-Processing — to make interactive 3D in the browser practical for games, product configurators, data visualization, generative art, GIS, scientific visualization, simulations, AR/VR (WebXR), and creative coding. The library ships as the `three` npm package under MIT license with a rich addon ecosystem (`three/addons/*`) including dozens of loaders for industry asset formats (glTF, OBJ, FBX, USDZ, KTX2, DRACO), controls, helpers, post-processing passes, and a node-based shading language (TSL) that targets both WebGL and WebGPU. A browser-based editor at threejs.org/editor produces scenes in a documented JSON object format. Three.js has become the de-facto foundation
   for the JavaScript 3D ecosystem and underpins higher-level projects including React Three Fiber, A-Frame, model-viewer, Threlte, and TroisJS.
 examples:
 - key_count: 6
-  name: Threejs Gltf Scene Example
+  name: Three.js Gltf Scene Example
   slug: threejs-gltf-scene-example
 features:
 - WebGLRenderer — production WebGL 2 renderer with PBR materials, shadows, instancing, and morph targets
@@ -236,8 +250,8 @@ overview: 'Three.js is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The Three.js catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Three.js'' developer surface includes developer portal, documentation, code examples, sandbox, changelog, support, tooling, and 23 more developer resources.'
-random_paper: 13
+  Three.js'' developer surface includes developer portal, documentation, code examples, sandbox, changelog, support, tooling, and 25 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -251,10 +265,21 @@ rules:
     warn: 3
   slug: threejs-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 28.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.68
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 55.3
     catalog_earned_first_party: 0.0
     catalog_gap: 59.8
@@ -262,21 +287,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 29.2
+    contract_quality: 34.8
     developer_ergonomics: 38.1
-    discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 24.4
+    discoverability: 69.6
+    operational_transparency: 19.0
+  previous_composite: 26.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -285,7 +311,7 @@ score:
 screenshot: https://apis.io/screenshots/threejs/threejs-2026-06-20T195317.png
 security:
 - kind: domain-security
-  name: Threejs Domain Security
+  name: Three.js Domain Security
   slug: threejs-domain-security
   summary_line: TLSv1.3
 slug: threejs

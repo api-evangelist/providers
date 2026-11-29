@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The AZION v4 REST API.
@@ -50,10 +54,11 @@ apis:
   slug: azion-api
 - baseURL: https://api.azion.com/v4
   baseurl_source: declared
+  conformant_ops: 1
   description: The AZION v4 REST API.
   name: azion-api API
   slug: azion-api-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Azion Webhooks
@@ -214,8 +219,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.azion.com/en/documentation/agreements/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/azion/terms/azion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/azion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/azion/privacy/azion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azion-privacy-policy.yml
 created: '2026-10-19'
 description: Azion provides an edge computing platform that enables developers to deploy serverless functions, AI inference, and other compute workloads close to users worldwide. Their solutions include edge functions, durable objects, load balancer, AI gateway, object storage, and security services, all managed via a unified console. Azion serves enterprises across various industries, offering performance, scalability, and security at the edge.
+finops:
+- has_sources: true
+  method: derived
+  name: Azion Finops
+  primary_unit: ''
+  service_category: ''
+  slug: azion-finops
+  template: true
 image: https://anp9wamula0.map.azionedge.net/?title=Azion%20Web%20Platform&subtitle=Azion%20enables%20you%20to%20build%2C%20protect%2C%20and%20scale%20applications%20everywhere.&type=dotGrid
 json_schemas:
 - name: CertificateRequest
@@ -246,18 +269,18 @@ modified: '2026-10-19'
 name: Azion
 nav: Providers
 network: true
-overview: 'Azion publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including azion-api API, and 1 more. Tagged areas include Edge Computing, Serverless, Artificial Intelligence, Cloud Infrastructure, and Platform.
+overview: 'Azion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including azion-api API, and 1 more. Tagged areas include Edge Computing, Serverless, Artificial Intelligence, Cloud Infrastructure, and Platform.
 
 
   The Azion catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Azion''s developer surface includes getting-started guide, API reference, CLI, changelog, authentication, documentation, support, and 27 more developer resources.'
+  Azion''s developer surface includes getting-started guide, API reference, CLI, changelog, authentication, documentation, support, and 29 more developer resources.'
 plans:
 - name: Azion Plans Pricing
   plan_count: 4
   slug: azion-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Azion Rate Limits
@@ -276,24 +299,41 @@ rules:
     warn: 13
   slug: azion-rules
 score:
-  band: strong
-  composite: 56.7
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.61
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 71.4
-    developer_ergonomics: 48.8
-    discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 70.8
+    contract_quality: 64.9
+    developer_ergonomics: 71.4
+    discoverability: 83.9
+    operational_transparency: 69.0
+  previous_composite: 66.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -302,10 +342,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

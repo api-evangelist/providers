@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API to connect to the Meadow platform
@@ -136,6 +140,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getmeadow.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/getmeadow-com/terms/getmeadow-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getmeadow-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getmeadow-com/privacy/getmeadow-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getmeadow-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getmeadow-com/eligibility/getmeadow-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getmeadow-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/getmeadow-com/data-license/getmeadow-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getmeadow-com-data-license.yml
 created: '2026-10-29'
 description: Meadow provides a comprehensive cannabis point‑of‑sale (POS) and e‑commerce platform for dispensaries across the United States. Founded in 2014, Meadow offers integrated inventory management, compliance reporting, delivery logistics, and retail analytics, helping cannabis retailers streamline operations and scale across multiple states. The platform supports integrations with major partners and delivers a unified dashboard for sales, compliance, and customer engagement.
 image: https://images.ctfassets.net/6kwu1u6s8j23/KQ4SXA1l85wsCNt4aA1Pp/328c29905e8489630079ab5ad8db6555/index.png?fm=jpg
@@ -147,37 +171,48 @@ network: true
 overview: 'Meadow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cannabis, Point-of-Sale, E-Commerce, and Software-as-a-Service.
 
 
-  Meadow''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, and 14 more developer resources.'
-random_paper: 1
+  Meadow''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, and 18 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Getmeadow Com Rate Limits
+  name: Meadow Rate Limits
   slug: getmeadow-com-rate-limits
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 26.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.2
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 31.0
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.3
+  previous_composite: 27.2
   provenance:
     conformance: derived
     mcp: unknown
@@ -186,10 +221,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -197,11 +232,11 @@ score:
 screenshot: https://apis.io/screenshots/getmeadow-com/getmeadow-com-2026-11-03T132731.png
 security:
 - kind: authentication
-  name: Getmeadow Com Authentication
+  name: Meadow Authentication
   slug: getmeadow-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Getmeadow Com Domain Security
+  name: Meadow Domain Security
   slug: getmeadow-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: getmeadow-com

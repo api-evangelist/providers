@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.precision.dext.com
@@ -193,6 +197,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/dext-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/dext/terms/dext-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dext-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dext/privacy/dext-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dext-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dext/compliance/dext-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dext-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dext/eligibility/dext-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dext-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dext/data-license/dext-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dext-data-license.yml
 created: '2026-07-17'
 description: Dext is bookkeeping automation software for businesses, accountants and bookkeepers (formerly Receipt Bank / Dext Precision / Dext Commerce). It captures receipts, invoices and bank statements, extracts and validates the data with high accuracy, and publishes it into accounting software such as Xero, QuickBooks, Sage, Zoho and MYOB. Dext serves over 700,000 customers worldwide across the UK, US, Canada, Australia, France and South Africa. For accounting practices, Dext exposes a read-only Data Health & Insights REST API that returns client data-health metrics and rolling activity statistics, authenticated with practice-scoped bearer tokens and rate limited to 60 requests per minute.
 finops:
@@ -215,7 +244,7 @@ overview: 'Dext publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Dext catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dext''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Dext''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Dext Plans Pricing
   plan_count: 9
@@ -223,7 +252,7 @@ plans:
 - name: Dext Price Estimates
   plan_count: 0
   slug: dext-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Dext Rate Limits
@@ -243,9 +272,20 @@ rules:
   slug: dext-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 58.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -253,13 +293,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 60.8
+    operational_transparency: 47.6
+  previous_composite: 61.2
   provenance:
     conformance: derived
     contracts:
@@ -275,8 +315,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

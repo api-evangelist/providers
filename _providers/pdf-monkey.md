@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Pdf Monkey Agentic Access
+  name: PDF Monkey Agentic Access
   operation_count: 13
   slug: pdf-monkey-agentic-access
   summary_line: 13 operations · 7 acting
@@ -55,16 +59,61 @@ apis:
   baseurl_source: declared
   description: Endpoints for verifying API credentials and retrieving account information
   name: PDF Monkey Authentication API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current authenticated user
+    question: Which user account is my API key authenticated as?
+  phrasing_ops: 1
   slug: pdf-monkey-authentication-api
 - baseURL: https://api.pdfmonkey.io/api/v1
   baseurl_source: declared
   description: Create, retrieve, update, delete, and list PDF documents
   name: PDF Monkey Documents API
+  phrasing_intents:
+  - id: createDocument
+    intent: Create a PDF document from a template
+    question: How do I generate a PDF from a Handlebars template and JSON data?
+  - id: createDocumentSync
+    intent: Generate a PDF synchronously
+    question: Can I wait for a document to finish generating before my app continues?
+  - id: getDocument
+    intent: Get a full document with payload and logs
+    question: Where can I see the full payload and generation logs for a document?
+  - id: updateDocument
+    intent: Update a document's properties
+    question: How do I regenerate an existing document?
+  - id: deleteDocument
+    intent: Delete a document and its file
+    question: How do I permanently remove a generated PDF document?
+  - id: listDocumentCards
+    intent: List lightweight document cards
+    question: Which documents are ready to download in my workspace?
+  - id: getDocumentCard
+    intent: Check a document's generation status
+    question: Has my document finished generating yet?
+  phrasing_ops: 7
   slug: pdf-monkey-documents-api
 - baseURL: https://api.pdfmonkey.io/api/v1
   baseurl_source: declared
   description: Manage document templates for PDF generation
   name: PDF Monkey Templates API
+  phrasing_intents:
+  - id: listTemplateCards
+    intent: List document templates
+    question: Which document templates are available in my workspace?
+  - id: createTemplate
+    intent: Create a document template
+    question: How do I create a new document template with HTML and SCSS?
+  - id: getTemplate
+    intent: Get a document template
+    question: What HTML, SCSS and settings does a template have?
+  - id: updateTemplate
+    intent: Update a document template
+    question: How do I change the HTML body of an existing template?
+  - id: deleteTemplate
+    intent: Delete a document template
+    question: How do I permanently delete a template?
+  phrasing_ops: 5
   slug: pdf-monkey-templates-api
 artifact_total: 21
 collections:
@@ -165,7 +214,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Pdf Monkey Finops
+  name: PDF Monkey Finops
   primary_unit: ''
   service_category: ''
   slug: pdf-monkey-finops
@@ -188,7 +237,7 @@ modified: '2026-08-08'
 name: PDF Monkey
 nav: Providers
 network: true
-overview: 'PDF Monkey publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API, Documents API, and Templates API. Tagged areas include PDF, Document Generation, Templates, Handlebars, and REST API.
+overview: 'PDF Monkey publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Authentication API, Documents API, and Templates API. Tagged areas include PDF, Document Generation, Templates, Handlebars, and REST API.
 
 
   The PDF Monkey catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -196,13 +245,13 @@ overview: 'PDF Monkey publishes 3 API contracts indexed on the [APIs.io](https:/
 
   PDF Monkey''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Pdf Monkey Plans Pricing
+- name: PDF Monkey Plans Pricing
   plan_count: 5
   slug: pdf-monkey-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Pdf Monkey Rate Limits
+  name: PDF Monkey Rate Limits
   slug: pdf-monkey-rate-limits
 rules:
 - authorship: generated
@@ -218,9 +267,26 @@ rules:
   slug: pdf-monkey-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 48.3
     catalog_earned_first_party: 0.0
     catalog_gap: 66.8
@@ -228,13 +294,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 62.6
+    contract_quality: 69.4
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.8
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     contracts:
@@ -247,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -257,11 +323,11 @@ score:
 screenshot: https://apis.io/screenshots/pdf-monkey/pdf-monkey-2026-08-07T191719.png
 security:
 - kind: authentication
-  name: Pdf Monkey Authentication
+  name: PDF Monkey Authentication
   slug: pdf-monkey-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pdf Monkey Domain Security
+  name: PDF Monkey Domain Security
   slug: pdf-monkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pdf-monkey

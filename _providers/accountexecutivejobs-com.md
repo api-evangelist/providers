@@ -12,36 +12,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: true
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Accountexecutivejobs Com Agentic Access
+  name: AccountExecutiveJobs.com Agentic Access
   operation_count: 1
   slug: accountexecutivejobs-com-agentic-access
   summary_line: 1 operation
@@ -49,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://accountexecutivejobs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Jobs API from AccountExecutiveJobs.com — 1 operation(s) for jobs.
   name: AccountExecutiveJobs.com Jobs API
   slug: accountexecutivejobs-com-jobs-api
@@ -155,6 +161,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://accountexecutivejobs.com/legal/terms
+- group: commercial
+  href: https://artifacts.apis.io/accountexecutivejobs-com/terms/accountexecutivejobs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accountexecutivejobs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accountexecutivejobs-com/privacy/accountexecutivejobs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accountexecutivejobs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accountexecutivejobs-com/eligibility/accountexecutivejobs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accountexecutivejobs-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accountexecutivejobs-com/ai-preferences/accountexecutivejobs-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accountexecutivejobs-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accountexecutivejobs-com/data-license/accountexecutivejobs-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accountexecutivejobs-com-data-license.yml
 created: '2026-10-31'
 description: AccountExecutiveJobs.com is a niche job board focused on connecting sales professionals, especially account executives, with employers. It offers specialized listings that highlight compensation, territory, and sales motion, helping candidates quickly assess fit. Employers can post reusable job slots, access templates, and tools for hiring sales talent. The platform emphasizes transparency of pay and role specifics, catering to SaaS, B2B, and revenue teams.
 image: https://accountexecutivejobs.com/static-images/og/aejobs-og-default.png
@@ -169,12 +200,12 @@ overview: 'AccountExecutiveJobs.com publishes 1 API contract indexed on the [API
   The AccountExecutiveJobs.com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AccountExecutiveJobs.com''s developer surface includes documentation, pricing, engineering blog, and 19 more developer resources.'
+  AccountExecutiveJobs.com''s developer surface includes documentation, pricing, engineering blog, and 24 more developer resources.'
 plans:
-- name: Accountexecutivejobs Com Plans Pricing
+- name: AccountExecutiveJobs.com Plans Pricing
   plan_count: 3
   slug: accountexecutivejobs-com-plans-pricing
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -189,24 +220,41 @@ rules:
     warn: 1
   slug: accountexecutivejobs-com-rules
 score:
-  band: thin
-  composite: 33.7
+  band: developing
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 40.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.16
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 22
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 38.6
-    developer_ergonomics: 6.0
-    discoverability: 67.9
-    operational_transparency: 10.5
-  previous_composite: 40.1
+    contract_quality: 44.0
+    developer_ergonomics: 11.9
+    discoverability: 87.5
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,21 +269,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Accountexecutivejobs Com Domain Security
+  name: AccountExecutiveJobs.com Domain Security
   slug: accountexecutivejobs-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Accountexecutivejobs Com Vulnerability Disclosure
+  name: AccountExecutiveJobs.com Vulnerability Disclosure
   slug: accountexecutivejobs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: accountexecutivejobs-com

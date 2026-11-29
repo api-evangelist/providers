@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,48 +21,68 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 29.8
+  scored_at: '2026-11-28'
+api_count: 2
 apis:
-- description: The Bookings API from GetYourGuide — 2 operation(s) for bookings.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Bookings API from GetYourGuide — 2 operation(s) for bookings.
   name: GetYourGuide Bookings API
   slug: getyourguide-bookings-api
-- description: The Carts API from GetYourGuide — 2 operation(s) for carts.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Carts API from GetYourGuide — 2 operation(s) for carts.
   name: GetYourGuide Carts API
   slug: getyourguide-carts-api
-- description: The Categories API from GetYourGuide — 2 operation(s) for categories.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Categories API from GetYourGuide — 2 operation(s) for categories.
   name: GetYourGuide Categories API
   slug: getyourguide-categories-api
-- description: The Configuration API from GetYourGuide — 2 operation(s) for configuration.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Configuration API from GetYourGuide — 2 operation(s) for configuration.
   name: GetYourGuide Configuration API
   slug: getyourguide-configuration-api
-- description: The Options API from GetYourGuide — 1 operation(s) for options.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Options API from GetYourGuide — 1 operation(s) for options.
   name: GetYourGuide Options API
   slug: getyourguide-options-api
-- description: The Reviews API from GetYourGuide — 1 operation(s) for reviews.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Reviews API from GetYourGuide — 1 operation(s) for reviews.
   name: GetYourGuide Reviews API
   slug: getyourguide-reviews-api
-- description: The Suppliers API from GetYourGuide — 1 operation(s) for suppliers.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Suppliers API from GetYourGuide — 1 operation(s) for suppliers.
   name: GetYourGuide Suppliers API
   slug: getyourguide-suppliers-api
-- description: The Tours API from GetYourGuide — 5 operation(s) for tours.
+- baseURL: https://api.getyourguide.com
+  baseurl_source: declared
+  description: The Tours API from GetYourGuide — 5 operation(s) for tours.
   name: GetYourGuide Tours API
   slug: getyourguide-tours-api
 arazzos:
@@ -226,6 +246,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/getyourguide-search-and-book.yml
+- group: commercial
+  href: https://artifacts.apis.io/getyourguide/terms/getyourguide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getyourguide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getyourguide/privacy/getyourguide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getyourguide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getyourguide/eligibility/getyourguide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getyourguide-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getyourguide/ai-preferences/getyourguide-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getyourguide-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getyourguide/data-license/getyourguide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getyourguide-data-license.yml
 created: '2026-07-17'
 description: GetYourGuide is a Berlin-based online travel marketplace for booking tours, activities, attraction tickets, and experiences in destinations around the world. Founded in 2009, the company connects travelers with local activity suppliers and operators, and exposes a public Partner API that gives affiliates, agencies, and technology partners programmatic access to the GetYourGuide marketplace catalog — searching tours and activities, retrieving categories, options, availability, price breakdowns, supplier details, and reviews, and creating shopping carts and bookings. The RESTful Partner API uses JSON, is secured over TLS with an API access token (X-ACCESS-TOKEN header), and publishes its OpenAPI specification as open source on GitHub. GetYourGuide is backed by Battery Ventures and SoftBank Vision Fund.
 image: https://cdn.getyourguide.com/tf/assets/static/logos/gyg-logo.svg
@@ -234,29 +279,46 @@ modified: '2026-09-16'
 name: GetYourGuide
 nav: Providers
 network: true
-overview: 'GetYourGuide publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Tourism, Tours and Activities, and Marketplace.
+overview: 'GetYourGuide publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bookings API, Carts API, Categories API, and 5 more. Tagged areas include Company, Travel, Tourism, Tours and Activities, and Marketplace.
 
 
-  GetYourGuide''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 13
+  GetYourGuide''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 27 more developer resources.'
+random_paper: 9
 score:
-  band: thin
-  composite: 30.8
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.96
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 6.1
+    contract_quality: 56.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -265,14 +327,14 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 30.8
+  previous_composite: 32.7
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 11.1
-      total: 9
+      marker_coverage: 5.9
+      total: 17
     mcp: derived
     skills: derived
   regulatory:
@@ -281,25 +343,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/getyourguide/getyourguide-2026-07-25T215748.png
 security:
 - kind: authentication
-  name: Getyourguide Authentication
+  name: GetYourGuide Authentication
   slug: getyourguide-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Getyourguide Domain Security
+  name: GetYourGuide Domain Security
   slug: getyourguide-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Getyourguide Vulnerability Disclosure
+  name: GetYourGuide Vulnerability Disclosure
   slug: getyourguide-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

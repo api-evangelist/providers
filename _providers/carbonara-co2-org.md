@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 3
   human_in_the_loop: 0
-  name: Carbonara Co2 Org Agentic Access
+  name: Carbonara CO2 Agentic Access
   operation_count: 8
   slug: carbonara-co2-org-agentic-access
-  summary_line: 8 operations · 5 acting
+  summary_line: 8 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://sootcase.org
@@ -58,6 +62,7 @@ apis:
   slug: carbonara-co2-org-factors-api
 - baseURL: https://sootcase.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Healthz API from Carbonara CO2 — 1 operation(s) for healthz.
   name: Carbonara CO2 Healthz API
   slug: carbonara-co2-org-healthz-api
@@ -81,7 +86,7 @@ apis:
   description: The Scenario API from Carbonara CO2 — 1 operation(s) for scenario.
   name: Carbonara CO2 Scenario API
   slug: carbonara-co2-org-scenario-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/carbonara-co2-org/agentic-access/carbonara-co2-org-agentic-access.yml
@@ -140,6 +145,11 @@ common:
   title: ''
   type: Website
   url: https://carbonara-co2.org/
+- group: other
+  href: https://artifacts.apis.io/carbonara-co2-org/privacy/carbonara-co2-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carbonara-co2-org-privacy-policy.yml
 created: '2026-11-03'
 description: Carbonara CO2 provides an open-source platform for developers to assess and reduce the carbon emissions of their software. By integrating with code editors and CI pipelines, it measures energy consumption, estimates CO2 output, and offers actionable recommendations. The project is backed by Climate+Tech Think‑Tank and aims to promote sustainable software development practices across the industry.
 image: https://sootcase.org/og.png
@@ -147,6 +157,9 @@ json_schemas:
 - name: Dataset
   property_count: 18
   slug: carbonara-co2-org-dataset
+- name: Place
+  property_count: 10
+  slug: carbonara-co2-org-place
 - name: RecommendResult
   property_count: 14
   slug: carbonara-co2-org-recommend-result
@@ -172,14 +185,14 @@ modified: '2026-11-03'
 name: Carbonara CO2
 nav: Providers
 network: true
-overview: 'Carbonara CO2 publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calculate API, Factors API, Healthz API, and 4 more. Tagged areas include Company, Sustainability, Open Source, Climate Tech, and Software.
+overview: 'Carbonara CO2 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Calculate API, Factors API, Healthz API, and 4 more. Tagged areas include Company, Sustainability, Open Source, Climate Tech, and Software.
 
 
   The Carbonara CO2 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carbonara CO2''s developer surface includes documentation and 11 more developer resources.'
-random_paper: 7
+  Carbonara CO2''s developer surface includes documentation and 12 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -194,22 +207,41 @@ rules:
     warn: 1
   slug: carbonara-co2-org-rules
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 55.0
-    developer_ergonomics: 4.8
+    contract_quality: 62.2
+    developer_ergonomics: 9.5
     discoverability: 66.1
     operational_transparency: 0.0
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -224,16 +256,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Carbonara Co2 Org Domain Security
+  name: Carbonara CO2 Domain Security
   slug: carbonara-co2-org-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: carbonara-co2-org

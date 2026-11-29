@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -274,6 +278,36 @@ common:
   title: ''
   type: StatusPage
   url: https://arch-group.gitlab.io/status-page/
+- group: commercial
+  href: https://artifacts.apis.io/arch/terms/arch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arch/privacy/arch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arch/compliance/arch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/arch-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/arch/eligibility/arch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arch/ai-preferences/arch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arch/data-license/arch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arch-data-license.yml
 created: '2026-07-17'
 description: Arch (Arch Labs, Inc.) is the digital administration platform for private markets and alternative investments. It aggregates statements, capital calls, tax documents, and data from hundreds of funds and sources into one secure portal, then uses automation and AI to extract data, summarize documents, surface insights, and coordinate workflows for limited partners, advisors, accountants, family offices, and fund service providers. The Arch Client API is a JSON HTTP REST API that lets customers programmatically access holdings, cash flows, investing/issuing entities, activities, tasks, files, and tax documents on the platform, authenticating with client-credential JWT bearer tokens. Founded in 2018, Arch is backed by Oak HC/FT, Menlo Ventures, Craft Ventures, Uncork Capital, Citi Ventures, and others.
 image: https://archlabs.com/images/arch-logo.svg
@@ -282,14 +316,14 @@ modified: '2026-07-18'
 name: Arch
 nav: Providers
 network: true
-overview: 'Arch publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activities API, Addepar API, and 12 more. Tagged areas include Company, Private Markets, Alternative Investments, Fintech, and Wealth Management.
+overview: 'Arch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Activities API, Addepar API, and 12 more. Tagged areas include Company, Private Markets, Alternative Investments, Fintech, and Wealth Management.
 
 
   The Arch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arch''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 17 more developer resources.'
-random_paper: 6
+  Arch''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 23 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Arch Rate Limits
@@ -309,9 +343,26 @@ rules:
   slug: arch-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -319,13 +370,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 45.3
+    contract_quality: 50.5
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 45.6
+    operational_transparency: 14.3
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +396,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

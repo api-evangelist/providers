@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The agent-facing commerce surface for Cosmos Store, Agnikul's branded merchandise shop, implementing the Universal Commerce Protocol (dev.ucp.shopping) over MCP. Thirteen tools cover catalog search an
@@ -172,22 +176,33 @@ overview: 'Agnikul Cosmos is listed with 2 APIs on the [APIs.io](https://apis.io
 
   Agnikul Cosmos'' developer surface includes documentation, engineering blog, support, authentication, and 17 more developer resources.'
 plans:
-- name: Agnikul Plans Pricing
+- name: Agnikul Cosmos Plans Pricing
   plan_count: 0
   slug: agnikul-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Agnikul Rate Limits
+  name: Agnikul Cosmos Rate Limits
   slug: agnikul-rate-limits
 scopes:
-- name: Agnikul Scopes
+- name: Agnikul Cosmos Scopes
   scope_count: 4
   slug: agnikul-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 17.5
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 15.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.59
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -210,7 +225,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 17.5
+  previous_composite: 16.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -220,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -231,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/agnikul/agnikul-2026-10-11T093133.png
 security:
 - kind: authentication
-  name: Agnikul Authentication
+  name: Agnikul Cosmos Authentication
   slug: agnikul-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Agnikul Domain Security
+  name: Agnikul Cosmos Domain Security
   slug: agnikul-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

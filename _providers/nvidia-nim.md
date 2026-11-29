@@ -11,37 +11,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Nvidia Nim Agentic Access
+  name: NVIDIA NIM Agentic Access
   operation_count: 16
   slug: nvidia-nim-agentic-access
   summary_line: 16 operations · 11 acting
@@ -79,6 +83,7 @@ apis:
   slug: nvidia-nim-reranking-api
 - baseURL: https://integrate.api.nvidia.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: 'OpenAI-compatible model catalog endpoint (/v1/models) returning the list of models served by the NIM endpoint or container. Each entry includes id, owned_by, and created timestamp. Used by clients to '
   name: NVIDIA NIM Models API
   phrasing_intents:
@@ -603,6 +608,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/nvidia-nim-health-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/nvidia-nim/terms/nvidia-nim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nvidia-nim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nvidia-nim/eligibility/nvidia-nim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nvidia-nim-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nvidia-nim/ai-preferences/nvidia-nim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nvidia-nim-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nvidia-nim/data-license/nvidia-nim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nvidia-nim-data-license.yml
 created: '2026-05-25'
 description: NVIDIA NIM (NVIDIA Inference Microservices) is a catalog of GPU-accelerated, containerized AI inference microservices that package optimized model engines (TensorRT-LLM, vLLM, SGLang, Triton) behind industry-standard OpenAI-compatible REST APIs. NIM covers large language models, embeddings and reranking, vision-language models, speech (Riva), visual generative AI, and biology (BioNeMo) — exposed identically whether consumed from the hosted endpoint at integrate.api.nvidia.com or self-hosted via Docker containers and the Kubernetes-native NIM Operator. NIM ships with NVIDIA AI Enterprise for commercial deployment and is the inference layer underneath NVIDIA AI Blueprints, NeMo Retriever, NeMo Guardrails, and the broader NVIDIA developer stack.
 features:
@@ -628,7 +653,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Nvidia Nim Finops
+  name: NVIDIA NIM Finops
   primary_unit: ''
   service_category: ''
   slug: nvidia-nim-finops
@@ -655,21 +680,21 @@ modified: '2026-06-20'
 name: NVIDIA NIM
 nav: Providers
 network: true
-overview: 'NVIDIA NIM publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Completions API, Embeddings API, Reranking API, and 7 more. Tagged areas include Artificial Intelligence, Inference, Microservices, LLM, and Foundation Models.
+overview: 'NVIDIA NIM publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Completions API, Embeddings API, Reranking API, and 7 more. Tagged areas include Artificial Intelligence, Inference, Microservices, LLM, and Foundation Models.
 
 
   The NVIDIA NIM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NVIDIA NIM''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, pricing, and 70 more developer resources.'
+  NVIDIA NIM''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, pricing, and 74 more developer resources.'
 plans:
-- name: Nvidia Nim Plans Pricing
+- name: NVIDIA NIM Plans Pricing
   plan_count: 0
   slug: nvidia-nim-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 6
-  name: Nvidia Nim Rate Limits
+  name: NVIDIA NIM Rate Limits
   slug: nvidia-nim-rate-limits
 rules:
 - authorship: generated
@@ -685,28 +710,45 @@ rules:
   slug: nvidia-nim-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.87
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 59.7
     catalog_earned_first_party: 0.0
     catalog_gap: 55.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 20.5
-    contract_quality: 64.0
+    contract_quality: 72.8
     developer_ergonomics: 82.6
     discoverability: 69.6
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.1
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -722,8 +764,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -731,15 +773,15 @@ score:
 screenshot: https://apis.io/screenshots/nvidia-nim/nvidia-nim-2026-06-20T190540.png
 security:
 - kind: authentication
-  name: Nvidia Nim Authentication
+  name: NVIDIA NIM Authentication
   slug: nvidia-nim-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nvidia Nim Domain Security
+  name: NVIDIA NIM Domain Security
   slug: nvidia-nim-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nvidia Nim Vulnerability Disclosure
+  name: NVIDIA NIM Vulnerability Disclosure
   slug: nvidia-nim-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 237

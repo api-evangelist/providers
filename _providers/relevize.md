@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/relevize-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/relevize/terms/relevize-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/relevize-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/relevize/privacy/relevize-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/relevize-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/relevize/compliance/relevize-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/relevize-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/relevize/eligibility/relevize-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/relevize-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/relevize/ai-preferences/relevize-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/relevize-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/relevize/data-license/relevize-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/relevize-data-license.yml
 created: '2026-07-17'
 description: Relevize is an AI-driven partner payments and channel marketing platform that helps B2B companies run Market Development Funds (MDF), SPIFs, and partner incentive programs. It combines virtual and physical expense cards (Magic Cards) with spending controls, AI-powered claims and receipt processing that cuts submission time, automated purchase orders and vendor invoicing, and a compliance engine that validates proof of execution. A companion DemandGen product runs partner-led demand generation campaigns. Customers include Apptio, Atlassian, Chili Piper, New Relic, and WatchGuard. Added to the API Evangelist network as a portfolio company of Insight Partners.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/relevize.png
@@ -84,13 +118,24 @@ network: true
 overview: 'Relevize is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Partner Marketing, Channel Marketing, Market Development Funds, and MDF.
 
 
-  Relevize''s developer surface includes support, engineering blog, and 6 more developer resources.'
-random_paper: 6
+  Relevize''s developer surface includes support, engineering blog, and 12 more developer resources.'
+random_paper: 12
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.74
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.7
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

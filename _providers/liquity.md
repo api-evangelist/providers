@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,36 +52,43 @@ api_count: 1
 apis:
 - baseURL: https://api.liquity.org/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Provides JSON snapshots of Liquity V2 (BOLD) protocol state including total BOLD supply, collateral values, stability pool deposits, TVL, per-branch (WETH/wstETH/rETH) metrics, token prices, and yield
   name: Liquity V2 Protocol Stats API
   slug: liquity-v2-protocol-stats-api
 - baseURL: https://api.liquity.org/v2/website
   baseurl_source: declared
+  conformant_ops: 2
   description: Provides JSON data feeds used by the Liquity website including yield venue listings for BOLD, protocol fork venues, points leaderboard rankings, and collateral borrow rate comparisons versus DeFi aver
   name: Liquity V2 Website Data API
   slug: liquity-v2-website-data-api
 - baseURL: https://api.liquity.org/v2/governance
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Provides JSON snapshots of Liquity V2 governance state including active initiatives, epoch allocation data, and the latest completed governance epoch number. Updated via The Graph subgraph queries on '
   name: Liquity V2 Governance API
   slug: liquity-v2-governance-api
 - baseURL: https://api.liquity.org/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Liquity V1 circulating supply and BAMM stats endpoints.
   name: Liquity V1 Supply API
   slug: liquity-v1-supply-api
 - baseURL: https://api.liquity.org/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Liquity V2 governance state including initiatives and epoch data.
   name: Liquity V2 Governance API
   slug: liquity-v2-governance-api
 - baseURL: https://api.liquity.org/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Liquity V2 (BOLD) protocol state snapshots for mainnet and testnet.
   name: Liquity V2 Protocol Stats API
   slug: liquity-v2-protocol-stats-api
 - baseURL: https://api.liquity.org/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Data feeds for the Liquity website including yield venues, leaderboard, and borrow rates.
   name: Liquity V2 Website Data API
   slug: liquity-v2-website-data-api
@@ -182,6 +193,11 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/api-evangelist/liquity
+- group: other
+  href: https://artifacts.apis.io/liquity/privacy/liquity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liquity-privacy-policy.yml
 created: '2026-06-14'
 description: Liquity is a decentralized borrowing protocol that allows users to draw interest-free loans against Ether and liquid staking tokens as collateral. The protocol (V1) issues LUSD stablecoin backed by ETH, while V2 (BOLD) supports multi-collateral borrowing with WETH, wstETH, and rETH. Liquity exposes a static JSON API at api.liquity.org covering circulating supplies, protocol stats, stability pool data, prices, governance epochs, yield opportunities, borrow rates, and a points leaderboard — all generated on-chain and published as flat files to GitHub Pages.
 examples:
@@ -215,14 +231,14 @@ modified: '2026-06-14'
 name: Liquity
 nav: Providers
 network: true
-overview: 'Liquity publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including V2 Protocol Stats API, V2 Website Data API, V2 Governance API, and 4 more. Tagged areas include DeFi, Decentralized Finance, Lending, Stablecoins, and Ethereum.
+overview: 'Liquity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including V2 Protocol Stats API, V2 Website Data API, V2 Governance API, and 4 more. Tagged areas include DeFi, Decentralized Finance, Lending, Stablecoins, and Ethereum.
 
 
   The Liquity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Liquity''s developer surface includes documentation, engineering blog, and 19 more developer resources.'
-random_paper: 17
+  Liquity''s developer surface includes documentation, engineering blog, and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -237,9 +253,20 @@ rules:
   slug: liquity-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 31.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.38
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -247,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 53.9
+    contract_quality: 60.6
     developer_ergonomics: 21.4
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 29.7
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

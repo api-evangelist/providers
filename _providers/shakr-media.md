@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'REST API for programmatic, end-to-end video creation and automated delivery. OAuth 2.0 client-credentials + bearer auth. Resources: TemplateStyleVersion, Mapping, RenderSession.'
@@ -157,7 +161,7 @@ overview: 'Shakr Media is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   Shakr Media''s developer surface includes documentation, API reference, getting-started guide, authentication, and 15 more developer resources.'
-random_paper: 14
+random_paper: 2
 scopes:
 - name: Shakr Media Scopes
   scope_count: 6
@@ -165,7 +169,18 @@ scopes:
   summary_line: 6 scopes
 score:
   band: emerging
-  composite: 25.1
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 24.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.43
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -180,8 +195,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 25.1
+    operational_transparency: 11.9
+  previous_composite: 24.4
   provenance:
     mcp: derived
   regulatory:
@@ -189,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

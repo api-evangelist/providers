@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-06'
+  score: 57.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Konbiniapi Agentic Access
-  operation_count: 67
+  name: KonbiniAPI Agentic Access
+  operation_count: 84
   slug: konbiniapi-agentic-access
-  summary_line: 67 operations
+  summary_line: 84 operations
 api_count: 2
 apis:
 - baseURL: https://api.konbiniapi.com/v1
@@ -331,103 +335,128 @@ common:
   title: ''
   type: Contact
   url: mailto:hello@konbiniapi.com
+- group: commercial
+  href: https://artifacts.apis.io/konbiniapi/terms/konbiniapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/konbiniapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/konbiniapi/privacy/konbiniapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/konbiniapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/konbiniapi/eligibility/konbiniapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/konbiniapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/konbiniapi/ai-preferences/konbiniapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/konbiniapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/konbiniapi/data-license/konbiniapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/konbiniapi-data-license.yml
 created: '2026-05-06'
 description: KonbiniAPI is the social data layer for Instagram, TikTok, X, Reddit and LinkedIn, normalizing real-time public profile, post, video, comment, audio, community, subreddit, location and search data into a single consistent ActivityStreams 2.0 (W3C) shape. Sixty-seven endpoints are exposed through one Bearer-authenticated REST API and, one-for-one, through a hosted remote MCP (Model Context Protocol) server at mcp.konbiniapi.com with OAuth 2.1, so developers, AI agents and automation platforms can fetch normalized social data without managing platform-specific JSON quirks, TLS fingerprinting, sessions or pagination internals. Billing is a flat credit model — one successful request costs one credit, failed and upstream-error requests are refunded, and the provider publishes no rate limits at all.
 examples:
 - key_count: 4
-  name: Konbiniapi Instagramgethighlightstories Example
+  name: KonbiniAPI Instagramgethighlightstories Example
   slug: konbiniapi-instagramGetHighlightStories-example
 - key_count: 4
-  name: Konbiniapi Instagramgetlocationposts Example
+  name: KonbiniAPI Instagramgetlocationposts Example
   slug: konbiniapi-instagramGetLocationPosts-example
 - key_count: 4
-  name: Konbiniapi Instagramgetpost Example
+  name: KonbiniAPI Instagramgetpost Example
   slug: konbiniapi-instagramGetPost-example
 - key_count: 4
-  name: Konbiniapi Instagramgetpostcomments Example
+  name: KonbiniAPI Instagramgetpostcomments Example
   slug: konbiniapi-instagramGetPostComments-example
 - key_count: 4
-  name: Konbiniapi Instagramgetuser Example
+  name: KonbiniAPI Instagramgetuser Example
   slug: konbiniapi-instagramGetUser-example
 - key_count: 4
-  name: Konbiniapi Instagramgetuserhighlights Example
+  name: KonbiniAPI Instagramgetuserhighlights Example
   slug: konbiniapi-instagramGetUserHighlights-example
 - key_count: 4
-  name: Konbiniapi Instagramgetuserposts Example
+  name: KonbiniAPI Instagramgetuserposts Example
   slug: konbiniapi-instagramGetUserPosts-example
 - key_count: 4
-  name: Konbiniapi Instagramgetuserreels Example
+  name: KonbiniAPI Instagramgetuserreels Example
   slug: konbiniapi-instagramGetUserReels-example
 - key_count: 4
-  name: Konbiniapi Instagramgetusertagged Example
+  name: KonbiniAPI Instagramgetusertagged Example
   slug: konbiniapi-instagramGetUserTagged-example
 - key_count: 4
-  name: Konbiniapi Instagramsearchmedia Example
+  name: KonbiniAPI Instagramsearchmedia Example
   slug: konbiniapi-instagramSearchMedia-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetaudio Example
+  name: KonbiniAPI Tiktokgetaudio Example
   slug: konbiniapi-tiktokGetAudio-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetaudiovideos Example
+  name: KonbiniAPI Tiktokgetaudiovideos Example
   slug: konbiniapi-tiktokGetAudioVideos-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetcollectionvideos Example
+  name: KonbiniAPI Tiktokgetcollectionvideos Example
   slug: konbiniapi-tiktokGetCollectionVideos-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetcommentreplies Example
+  name: KonbiniAPI Tiktokgetcommentreplies Example
   slug: konbiniapi-tiktokGetCommentReplies-example
 - key_count: 4
-  name: Konbiniapi Tiktokgettagvideos Example
+  name: KonbiniAPI Tiktokgettagvideos Example
   slug: konbiniapi-tiktokGetTagVideos-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuser Example
+  name: KonbiniAPI Tiktokgetuser Example
   slug: konbiniapi-tiktokGetUser-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetusercollections Example
+  name: KonbiniAPI Tiktokgetusercollections Example
   slug: konbiniapi-tiktokGetUserCollections-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuserfollowers Example
+  name: KonbiniAPI Tiktokgetuserfollowers Example
   slug: konbiniapi-tiktokGetUserFollowers-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuserfollowing Example
+  name: KonbiniAPI Tiktokgetuserfollowing Example
   slug: konbiniapi-tiktokGetUserFollowing-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuserlikes Example
+  name: KonbiniAPI Tiktokgetuserlikes Example
   slug: konbiniapi-tiktokGetUserLikes-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuserlive Example
+  name: KonbiniAPI Tiktokgetuserlive Example
   slug: konbiniapi-tiktokGetUserLive-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuserreposts Example
+  name: KonbiniAPI Tiktokgetuserreposts Example
   slug: konbiniapi-tiktokGetUserReposts-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuserstories Example
+  name: KonbiniAPI Tiktokgetuserstories Example
   slug: konbiniapi-tiktokGetUserStories-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetuservideos Example
+  name: KonbiniAPI Tiktokgetuservideos Example
   slug: konbiniapi-tiktokGetUserVideos-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetvideo Example
+  name: KonbiniAPI Tiktokgetvideo Example
   slug: konbiniapi-tiktokGetVideo-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetvideocomments Example
+  name: KonbiniAPI Tiktokgetvideocomments Example
   slug: konbiniapi-tiktokGetVideoComments-example
 - key_count: 4
-  name: Konbiniapi Tiktokgetvideotranscript Example
+  name: KonbiniAPI Tiktokgetvideotranscript Example
   slug: konbiniapi-tiktokGetVideoTranscript-example
 - key_count: 4
-  name: Konbiniapi Tiktoksearchcontent Example
+  name: KonbiniAPI Tiktoksearchcontent Example
   slug: konbiniapi-tiktokSearchContent-example
 - key_count: 4
-  name: Konbiniapi Tiktoksearchusers Example
+  name: KonbiniAPI Tiktoksearchusers Example
   slug: konbiniapi-tiktokSearchUsers-example
 - key_count: 4
-  name: Konbiniapi Tiktoksearchvideos Example
+  name: KonbiniAPI Tiktoksearchvideos Example
   slug: konbiniapi-tiktokSearchVideos-example
 finops:
 - has_sources: true
   method: searched
-  name: Konbiniapi Finops
+  name: KonbiniAPI Finops
   primary_unit: ''
   service_category: ''
   slug: konbiniapi-finops
@@ -513,82 +542,82 @@ json_schemas:
   property_count: 22
   slug: konbiniapi-tik-tok-video
 json_structures:
-- name: Konbiniapi Instagram Attachment Structure
+- name: KonbiniAPI Instagram Attachment Structure
   property_count: 0
   slug: konbiniapi-instagram-attachment-structure
-- name: Konbiniapi Instagram Audio Structure
+- name: KonbiniAPI Instagram Audio Structure
   property_count: 0
   slug: konbiniapi-instagram-audio-structure
-- name: Konbiniapi Instagram Carousel Item Structure
+- name: KonbiniAPI Instagram Carousel Item Structure
   property_count: 0
   slug: konbiniapi-instagram-carousel-item-structure
-- name: Konbiniapi Instagram Comment Structure
+- name: KonbiniAPI Instagram Comment Structure
   property_count: 0
   slug: konbiniapi-instagram-comment-structure
-- name: Konbiniapi Instagram Embedded User Structure
+- name: KonbiniAPI Instagram Embedded User Structure
   property_count: 0
   slug: konbiniapi-instagram-embedded-user-structure
-- name: Konbiniapi Instagram Highlight Structure
+- name: KonbiniAPI Instagram Highlight Structure
   property_count: 0
   slug: konbiniapi-instagram-highlight-structure
-- name: Konbiniapi Instagram Image Structure
+- name: KonbiniAPI Instagram Image Structure
   property_count: 0
   slug: konbiniapi-instagram-image-structure
-- name: Konbiniapi Instagram Image With Dimensions Structure
+- name: KonbiniAPI Instagram Image With Dimensions Structure
   property_count: 0
   slug: konbiniapi-instagram-image-with-dimensions-structure
-- name: Konbiniapi Instagram Link Structure
+- name: KonbiniAPI Instagram Link Structure
   property_count: 0
   slug: konbiniapi-instagram-link-structure
-- name: Konbiniapi Instagram Location Structure
+- name: KonbiniAPI Instagram Location Structure
   property_count: 0
   slug: konbiniapi-instagram-location-structure
-- name: Konbiniapi Instagram Post Structure
+- name: KonbiniAPI Instagram Post Structure
   property_count: 0
   slug: konbiniapi-instagram-post-structure
-- name: Konbiniapi Instagram Story Item Structure
+- name: KonbiniAPI Instagram Story Item Structure
   property_count: 0
   slug: konbiniapi-instagram-story-item-structure
-- name: Konbiniapi Instagram Tag Structure
+- name: KonbiniAPI Instagram Tag Structure
   property_count: 0
   slug: konbiniapi-instagram-tag-structure
-- name: Konbiniapi Tik Tok Audio Structure
+- name: KonbiniAPI Tik Tok Audio Structure
   property_count: 0
   slug: konbiniapi-tik-tok-audio-structure
-- name: Konbiniapi Tik Tok Collection Structure
+- name: KonbiniAPI Tik Tok Collection Structure
   property_count: 0
   slug: konbiniapi-tik-tok-collection-structure
-- name: Konbiniapi Tik Tok Comment Structure
+- name: KonbiniAPI Tik Tok Comment Structure
   property_count: 0
   slug: konbiniapi-tik-tok-comment-structure
-- name: Konbiniapi Tik Tok Embedded User Structure
+- name: KonbiniAPI Tik Tok Embedded User Structure
   property_count: 0
   slug: konbiniapi-tik-tok-embedded-user-structure
-- name: Konbiniapi Tik Tok Image Structure
+- name: KonbiniAPI Tik Tok Image Structure
   property_count: 0
   slug: konbiniapi-tik-tok-image-structure
-- name: Konbiniapi Tik Tok Link Structure
+- name: KonbiniAPI Tik Tok Link Structure
   property_count: 0
   slug: konbiniapi-tik-tok-link-structure
-- name: Konbiniapi Tik Tok Live Stream Attachment Structure
+- name: KonbiniAPI Tik Tok Live Stream Attachment Structure
   property_count: 0
   slug: konbiniapi-tik-tok-live-stream-attachment-structure
-- name: Konbiniapi Tik Tok Story Attachment Structure
+- name: KonbiniAPI Tik Tok Story Attachment Structure
   property_count: 0
   slug: konbiniapi-tik-tok-story-attachment-structure
-- name: Konbiniapi Tik Tok Story Structure
+- name: KonbiniAPI Tik Tok Story Structure
   property_count: 0
   slug: konbiniapi-tik-tok-story-structure
-- name: Konbiniapi Tik Tok Tag Structure
+- name: KonbiniAPI Tik Tok Tag Structure
   property_count: 0
   slug: konbiniapi-tik-tok-tag-structure
-- name: Konbiniapi Tik Tok Video Attachment Headers Structure
+- name: KonbiniAPI Tik Tok Video Attachment Headers Structure
   property_count: 0
   slug: konbiniapi-tik-tok-video-attachment-headers-structure
-- name: Konbiniapi Tik Tok Video Attachment Structure
+- name: KonbiniAPI Tik Tok Video Attachment Structure
   property_count: 0
   slug: konbiniapi-tik-tok-video-attachment-structure
-- name: Konbiniapi Tik Tok Video Structure
+- name: KonbiniAPI Tik Tok Video Structure
   property_count: 0
   slug: konbiniapi-tik-tok-video-structure
 jsonld:
@@ -605,24 +634,24 @@ modified: '2026-08-13'
 name: KonbiniAPI
 nav: Providers
 network: true
-overview: 'KonbiniAPI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instagram API, TikTok API, X API, and 3 more. Tagged areas include Social Media, Instagram, TikTok, X, and Reddit.
+overview: 'KonbiniAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Instagram API, TikTok API, X API, and 3 more. Tagged areas include Social Media, Instagram, TikTok, X, and Reddit.
 
 
   The KonbiniAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  KonbiniAPI''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, signup flow, pricing, and 44 more developer resources.'
+  KonbiniAPI''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, signup flow, pricing, and 49 more developer resources.'
 plans:
-- name: Konbiniapi Plans Pricing
+- name: KonbiniAPI Plans Pricing
   plan_count: 6
   slug: konbiniapi-plans-pricing
-- name: Konbiniapi Price Estimates
+- name: KonbiniAPI Price Estimates
   plan_count: 0
   slug: konbiniapi-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Konbiniapi Rate Limits
+  name: KonbiniAPI Rate Limits
   slug: konbiniapi-rate-limits
 rules:
 - authorship: generated
@@ -649,29 +678,46 @@ rules:
     warn: 3
   slug: konbiniapi-rules
 scopes:
-- name: Konbiniapi Scopes
+- name: KonbiniAPI Scopes
   scope_count: 5
   slug: konbiniapi-scopes
   summary_line: 5 scopes
 score:
-  band: strong
-  composite: 64.1
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.87
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 68.5
+    contract_quality: 76.7
     developer_ergonomics: 66.7
-    discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 63.5
+    discoverability: 81.7
+    operational_transparency: 28.6
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -688,8 +734,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -697,15 +743,15 @@ score:
 screenshot: https://apis.io/screenshots/konbiniapi/konbiniapi-2026-06-20T184125.png
 security:
 - kind: authentication
-  name: Konbiniapi Authentication
+  name: KonbiniAPI Authentication
   slug: konbiniapi-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Konbiniapi Domain Security
+  name: KonbiniAPI Domain Security
   slug: konbiniapi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Konbiniapi Vulnerability Disclosure
+  name: KonbiniAPI Vulnerability Disclosure
   slug: konbiniapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

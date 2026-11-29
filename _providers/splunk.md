@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-06'
+  score: 57.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -86,16 +90,85 @@ apis:
   baseurl_source: spec_template
   description: Endpoints for configuring and managing data inputs including monitors, TCP/UDP inputs, scripted inputs, and HTTP Event Collector (HEC) tokens. Data inputs define how Splunk ingests data.
   name: Splunk Data Inputs API
+  phrasing_intents:
+  - id: listMonitorInputs
+    intent: List file and directory monitor inputs
+    question: Which files and directories am I monitoring for log data?
+  - id: createMonitorInput
+    intent: Monitor a file or directory for new data
+    question: How do I get Splunk to watch a new log file as it grows?
+  - id: getMonitorInput
+    intent: Get a monitor input's configuration
+    question: What index and sourcetype is a particular monitor input sending to?
+  - id: updateMonitorInput
+    intent: Update a monitor input
+    question: How do I change the index a monitor input sends to?
+  - id: deleteMonitorInput
+    intent: Stop monitoring a file or directory
+    question: How do I stop Splunk from watching a log file I no longer ship?
+  - id: listTcpCookedInputs
+    intent: List cooked TCP inputs
+    question: Which TCP inputs receive data from Splunk forwarders?
+  - id: listTcpRawInputs
+    intent: List raw TCP inputs
+    question: Which raw TCP inputs receive unframed data over a port?
+  - id: listUdpInputs
+    intent: List UDP inputs
+    question: Which UDP ports are receiving data on this Splunk instance?
+  phrasing_ops: 13
   slug: splunk-data-inputs-api
 - baseURL_template: https://{host}:{port}
   baseurl_source: spec_template
   description: Endpoints for managing Splunk indexes, which store and organize ingested data. Indexes can be created, modified, listed, and configured for retention and storage policies.
   name: Splunk Index API
+  phrasing_intents:
+  - id: listIndexes
+    intent: List data indexes
+    question: Which indexes exist on my Splunk instance?
+  - id: createIndex
+    intent: Create a new index
+    question: How do I create a new index for my data?
+  - id: getIndex
+    intent: Get an index's details
+    question: What are the storage paths and retention settings of a specific index?
+  - id: updateIndex
+    intent: Update an index's configuration
+    question: Can I change how long data stays in an index after it's created?
+  - id: deleteIndex
+    intent: Delete an index
+    question: How do I delete an index I no longer need?
+  phrasing_ops: 5
   slug: splunk-index-api
 - baseURL_template: https://{host}:{port}
   baseurl_source: spec_template
   description: Endpoints for creating, managing, and retrieving search jobs and their results. Splunk search processing language (SPL) queries are submitted as search jobs that run asynchronously.
   name: Splunk Search API
+  phrasing_intents:
+  - id: listSearchJobs
+    intent: List my running search jobs
+    question: Which searches am I running right now?
+  - id: createSearchJob
+    intent: Run a search and get its job ID
+    question: How do I kick off a search and get its search ID back?
+  - id: getSearchJob
+    intent: Get details of a search job
+    question: What progress has my search made and how much memory is it using?
+  - id: deleteSearchJob
+    intent: Cancel and delete a search job
+    question: How do I cancel a search that is taking too long?
+  - id: controlSearchJob
+    intent: Pause, cancel or touch a search job
+    question: Can I pause a long-running search for now?
+  - id: getSearchResults
+    intent: Get the results of a completed search
+    question: Where do I fetch the results of a search that has finished?
+  - id: getSearchEvents
+    intent: Get the raw events of a search
+    question: Can I see the raw events a search returned before any transforming commands?
+  - id: exportSearchResults
+    intent: Stream search results as they arrive
+    question: How do I stream search results back as they become available instead of waiting?
+  phrasing_ops: 8
   slug: splunk-search-api
 arazzos:
 - description: Dispatch a long search, finalize it early, read partial results, then delete the job.
@@ -134,6 +207,36 @@ collections:
   name: Splunk Enterprise REST Data Inputs Search API
   slug: open-splunk-search-api
 common:
+- group: build
+  href: https://artifacts.apis.io/splunk/cli/splunk-cli.yml
+  title: ''
+  type: CLI
+  url: cli/splunk-cli.yml
+- group: design
+  href: https://artifacts.apis.io/splunk/conventions/splunk-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/splunk-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/splunk/errors/splunk-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/splunk-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/splunk/overlays/splunk-data-inputs-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/splunk-data-inputs-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/splunk/mcp/splunk-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/splunk-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/splunk/packages/splunk-packages.yml
+  title: ''
+  type: Packages
+  url: packages/splunk-packages.yml
 - group: auth
   href: https://artifacts.apis.io/splunk/well-known/splunk-apis-security.txt
   title: ''
@@ -500,6 +603,31 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/splunk-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/splunk/terms/splunk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splunk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splunk/compliance/splunk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/splunk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/splunk/eligibility/splunk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/splunk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/splunk/ai-preferences/splunk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/splunk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/splunk/data-license/splunk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/splunk-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: No OpenAPI or other machine-readable contract was found despite probing common spec URLs on api.splunk.com and docs hosts.
@@ -920,13 +1048,13 @@ modified: '2026-08-19'
 name: Splunk
 nav: Providers
 network: true
-overview: 'Splunk publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Inputs API, Index API, Search API, and 11 more. Tagged areas include Analytics, Data Analysis, Logging, Machine Data, and Monitoring.
+overview: 'Splunk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Data Inputs API, Index API, Search API, and 11 more. Tagged areas include Analytics, Data Analysis, Logging, Machine Data, and Monitoring.
 
 
   The Splunk catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Splunk''s developer surface includes signup flow, API reference, authentication, engineering blog, support, documentation, getting-started guide, and 76 more developer resources.'
+  Splunk''s developer surface includes CLI, signup flow, API reference, authentication, engineering blog, support, documentation, and 87 more developer resources.'
 plans:
 - name: Splunk Plans Pricing
   plan_count: 18
@@ -934,7 +1062,7 @@ plans:
 - name: Splunk Price Estimates
   plan_count: 0
   slug: splunk-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Splunk Rate Limits
@@ -977,22 +1105,44 @@ rules:
   slug: splunk-spectral-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: -2.68
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.75
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 49
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 1.3
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 66.9
-    developer_ergonomics: 67.3
-    discoverability: 65.2
-    operational_transparency: 34.2
+    contract_quality: 75.1
+    developer_ergonomics: 74.4
+    discoverability: 71.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1001,7 +1151,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 64.9
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1010,7 +1160,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -1018,8 +1168,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

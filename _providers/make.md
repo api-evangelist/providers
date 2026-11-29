@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -64,21 +68,83 @@ apis:
   baseurl_source: declared
   description: The AI Agents API from Make — 1 operation(s) for ai agents.
   name: Make AI Agents API
+  phrasing_intents:
+  - id: listAiAgentScenarios
+    intent: List AI agent scenarios
+    question: Which AI agent scenarios are available?
+  phrasing_ops: 1
   slug: make-ai-agents-api
 - baseURL: https://us1.make.com/api/v2
   baseurl_source: declared
   description: The Scenario Execution API from Make — 5 operation(s) for scenario execution.
   name: Make Scenario Execution API
+  phrasing_intents:
+  - id: startScenario
+    intent: Activate a scenario
+    question: How do I turn on a scenario so it starts running?
+  - id: stopScenario
+    intent: Deactivate a scenario
+    question: How do I pause a scenario that is running?
+  - id: runScenario
+    intent: Execute a scenario once
+    question: How do I run a scenario once instead of keeping it active?
+  - id: replayScenario
+    intent: Replay a scenario execution
+    question: How do I replay a scenario execution that already ran?
+  - id: getScenarioModuleData
+    intent: Inspect module data in a scenario
+    question: How do I see the output of one module in a scenario?
+  phrasing_ops: 5
   slug: make-scenario-execution-api
 - baseURL: https://us1.make.com/api/v2
   baseurl_source: declared
   description: The Scenario Variables API from Make — 1 operation(s) for scenario variables.
   name: Make Scenario Variables API
+  phrasing_intents:
+  - id: listScenarioBuildVariables
+    intent: List a scenario's buildtime variables
+    question: Which variables are set for a scenario's build?
+  - id: addScenarioBuildVariables
+    intent: Add buildtime variables to a scenario
+    question: Can I add new build-time variables to a scenario?
+  - id: updateScenarioBuildVariables
+    intent: Replace a scenario's buildtime variables
+    question: How do I overwrite all build-time variables of a scenario?
+  - id: deleteScenarioBuildVariable
+    intent: Delete a buildtime variable from a scenario
+    question: How do I remove one build-time variable from a scenario?
+  phrasing_ops: 4
   slug: make-scenario-variables-api
 - baseURL: https://us1.make.com/api/v2
   baseurl_source: declared
   description: The Scenarios API from Make — 6 operation(s) for scenarios.
   name: Make Scenarios API
+  phrasing_intents:
+  - id: listScenarios
+    intent: List all scenarios
+    question: Which automation scenarios do I have in Make?
+  - id: createScenario
+    intent: Create a new scenario
+    question: How do I create a new automation scenario?
+  - id: getScenario
+    intent: Get a scenario's details
+    question: What are the settings of a specific scenario?
+  - id: updateScenario
+    intent: Update a scenario
+    question: Can I edit an existing scenario's settings?
+  - id: deleteScenario
+    intent: Delete a scenario
+    question: How do I delete an automation scenario?
+  - id: getScenarioTriggers
+    intent: Get a scenario's trigger details
+    question: Which trigger does a scenario use?
+  - id: cloneScenario
+    intent: Clone a scenario
+    question: How do I duplicate an existing scenario?
+  - id: getScenarioInterface
+    intent: Get a scenario's inputs and outputs
+    question: What inputs and outputs does a scenario expect?
+  phrasing_ops: 10
   slug: make-scenarios-api
 artifact_total: 37
 collections:
@@ -208,6 +274,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.make.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/make/privacy/make-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/make-privacy-policy.yml
 created: '2026-03-03'
 description: Make (formerly Integromat) is a visual scenario-based automation builder with advanced data transformation and routing logic.
 features:
@@ -245,18 +316,18 @@ modified: '2026-05-04'
 name: Make
 nav: Providers
 network: true
-overview: 'Make publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agents API, Scenario Execution API, Scenario Variables API, and 5 more. Tagged areas include Automation, Integration, iPaaS, No-Code, and Scenarios.
+overview: 'Make publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI Agents API, Scenario Execution API, Scenario Variables API, and 5 more. Tagged areas include Automation, Integration, iPaaS, No-Code, and Scenarios.
 
 
   The Make catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Make''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, signup flow, pricing, academy / training, and 19 more developer resources.'
+  Make''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, signup flow, pricing, academy / training, and 20 more developer resources.'
 plans:
 - name: Make Plans Pricing
   plan_count: 0
   slug: make-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Make Rate Limits
@@ -276,23 +347,40 @@ rules:
   slug: make-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.01
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 33.5
     catalog_earned_first_party: 0.0
     catalog_gap: 81.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 57.1
     discoverability: 58.3
-    operational_transparency: 36.8
-  previous_composite: 43.0
+    operational_transparency: 33.3
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -307,8 +395,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

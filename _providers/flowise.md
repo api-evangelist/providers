@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -55,66 +59,215 @@ apis:
   baseurl_source: declared
   description: The assistants API from Flowise — 2 operation(s) for assistants.
   name: Flowise Assistants API
+  phrasing_intents:
+  - id: createAssistant
+    intent: Create an assistant
+    question: How do I create a new assistant with a custom icon?
+  - id: listAssistants
+    intent: List all assistants
+    question: Which assistants have I created in Flowise?
+  - id: getAssistantById
+    intent: Get an assistant
+    question: How do I view one assistant's details?
+  - id: updateAssistant
+    intent: Update an assistant
+    question: Can I change an existing assistant's details?
+  - id: deleteAssistant
+    intent: Delete an assistant
+    question: How do I delete an assistant I no longer use?
+  phrasing_ops: 5
   slug: flowise-assistants-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The attachments API from Flowise — 1 operation(s) for attachments.
   name: Flowise Attachments API
+  phrasing_intents:
+  - id: createAttachment
+    intent: Upload files to a chat
+    question: How do I attach files to a chat in a Flowise chatflow?
+  phrasing_ops: 1
   slug: flowise-attachments-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The chatflows API from Flowise — 3 operation(s) for chatflows.
   name: Flowise Chatflows API
+  phrasing_intents:
+  - id: createChatflow
+    intent: Create a chatflow
+    question: How do I create a new chatbot flow?
+  - id: listChatflows
+    intent: List chatflows
+    question: Which chatflows are available in my Flowise instance?
+  - id: getChatflowById
+    intent: Get a chatflow by ID
+    question: How do I fetch one chatflow by its ID?
+  - id: updateChatflow
+    intent: Update a chatflow
+    question: How do I change the flow data of an existing chatflow?
+  - id: deleteChatflow
+    intent: Delete a chatflow
+    question: How do I delete a chatflow?
+  - id: getChatflowByApiKey
+    intent: Get a chatflow by API key
+    question: How do I find the chatflow that uses a given API key?
+  phrasing_ops: 6
   slug: flowise-chatflows-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The chatmessage API from Flowise — 1 operation(s) for chatmessage.
   name: Flowise Chatmessage API
+  phrasing_intents:
+  - id: getAllChatMessages
+    intent: List chat messages in a chatflow
+    question: How do I see all chat messages from a chatflow?
+  - id: removeAllChatMessages
+    intent: Delete all chat messages in a chatflow
+    question: How do I clear every chat message from a chatflow?
+  phrasing_ops: 2
   slug: flowise-chatmessage-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The document-store API from Flowise — 9 operation(s) for document-store.
   name: Flowise Document Store API
+  phrasing_intents:
+  - id: createDocumentStore
+    intent: Create a document store
+    question: How do I create a new document store for my vector store?
+  - id: getAllDocumentStores
+    intent: List document stores
+    question: Which document stores exist in my Flowise instance?
+  - id: getDocumentStoreById
+    intent: Get a document store
+    question: What loaders and embedding config does a document store have?
+  - id: updateDocumentStore
+    intent: Update a document store
+    question: How do I change the embedding config of an existing document store?
+  - id: deleteDocumentStore
+    intent: Delete a document store
+    question: How do I delete a document store I no longer use?
+  - id: upsertDocument
+    intent: Add or replace documents in a store
+    question: How do I load new files into an existing document store?
+  - id: refreshDocument
+    intent: Re-process all documents in a store
+    question: How do I re-process every document in a document store?
+  - id: queryVectorStore
+    intent: Search a document store's chunks
+    question: How do I find the chunks in a document store that match a query?
+  phrasing_ops: 13
   slug: flowise-document-store-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The feedback API from Flowise — 2 operation(s) for feedback.
   name: Flowise Feedback API
+  phrasing_intents:
+  - id: createChatMessageFeedbackForChatflow
+    intent: Give feedback on a chat message
+    question: How do I rate a specific message in a chatflow?
+  - id: getAllChatMessageFeedback
+    intent: List feedback on a chatflow's messages
+    question: What feedback have users given on a chatflow?
+  - id: updateChatMessageFeedbackForChatflow
+    intent: Update chat message feedback
+    question: Can I change a rating I already gave on a chat message?
+  phrasing_ops: 3
   slug: flowise-feedback-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The leads API from Flowise — 2 operation(s) for leads.
   name: Flowise Leads API
+  phrasing_intents:
+  - id: createLead
+    intent: Create a lead in a chatflow
+    question: How do I add a new lead to a chatflow?
+  - id: getAllLeadsForChatflow
+    intent: List leads in a chatflow
+    question: Which leads have been captured in a chatflow?
+  phrasing_ops: 2
   slug: flowise-leads-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The ping API from Flowise — 1 operation(s) for ping.
   name: Flowise Ping API
+  phrasing_intents:
+  - id: pingServer
+    intent: Ping the Flowise server
+    question: Is the Flowise server up and running?
+  phrasing_ops: 1
   slug: flowise-ping-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The prediction API from Flowise — 1 operation(s) for prediction.
   name: Flowise Prediction API
+  phrasing_intents:
+  - id: createPrediction
+    intent: Ask a flow a question and get an AI response
+    question: How do I send a message to a flow and get an AI answer back?
+  phrasing_ops: 1
   slug: flowise-prediction-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The tools API from Flowise — 2 operation(s) for tools.
   name: Flowise Tools API
+  phrasing_intents:
+  - id: createTool
+    intent: Create a tool
+    question: How do I add a new tool to Flowise?
+  - id: getAllTools
+    intent: List all tools
+    question: Which tools are available in my Flowise instance?
+  - id: getToolById
+    intent: Get a tool by ID
+    question: How do I look up one tool by its ID?
+  - id: updateTool
+    intent: Update a tool by ID
+    question: Can I change a tool's description or icon after creating it?
+  - id: deleteTool
+    intent: Delete a tool by ID
+    question: How do I remove a tool I no longer use?
+  phrasing_ops: 5
   slug: flowise-tools-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The upsert-history API from Flowise — 1 operation(s) for upsert-history.
   name: Flowise Upsert History API
+  phrasing_intents:
+  - id: getAllUpsertHistory
+    intent: List upsert history records
+    question: What changes have been made to a chatflow over time?
+  - id: patchDeleteUpsertHistory
+    intent: Delete upsert history records
+    question: How do I remove old upsert history entries?
+  phrasing_ops: 2
   slug: flowise-upsert-history-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The variables API from Flowise — 2 operation(s) for variables.
   name: Flowise Variables API
+  phrasing_intents:
+  - id: createVariable
+    intent: Create a variable
+    question: How do I add a new variable to store a value?
+  - id: getAllVariables
+    intent: List all variables
+    question: What variables are defined in my Flowise instance?
+  - id: updateVariable
+    intent: Update a variable by ID
+    question: How do I change the value of an existing variable?
+  - id: deleteVariable
+    intent: Delete a variable by ID
+    question: How do I remove a variable I no longer need?
+  phrasing_ops: 4
   slug: flowise-variables-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
   description: The vector API from Flowise — 1 operation(s) for vector.
   name: Flowise Vector API
+  phrasing_intents:
+  - id: vectorUpsert
+    intent: Upsert vector embeddings into a chatflow
+    question: How do I add document embeddings to a chatflow?
+  phrasing_ops: 1
   slug: flowise-vector-api
 artifact_total: 49
 collections:
@@ -272,6 +425,16 @@ common:
   title: ''
   type: FinOps
   url: finops/flowise-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/flowise/terms/flowise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flowise-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/flowise/data-license/flowise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flowise-data-license.yml
 created: '2026-05-24'
 description: Flowise is an open-source, low-code visual builder for LangChain-based LLM workflows and AI agents. Built on Node.js and TypeScript as a pnpm/Turbo monorepo, Flowise lets developers and non-developers compose chatflows, multi-agent agentflows, RAG pipelines, tools, and assistants on a drag-and-drop canvas, then expose them as REST APIs, embeddable chat widgets, or programmatic SDK calls. The project ships a self-hostable server, a React admin UI, a third-party node component library, an auto-generated Swagger UI, official TypeScript and Python SDKs, an embed widget, and a managed Flowise Cloud offering with metered prediction quotas. Flowise was acquired by Workday in 2025.
 examples:
@@ -335,18 +498,18 @@ modified: '2026-05-24'
 name: Flowise
 nav: Providers
 network: true
-overview: 'Flowise publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assistants API, Attachments API, Chatflows API, and 10 more. Tagged areas include Agents, Agent Workflows, Artificial Intelligence, LLM, and Low-Code.
+overview: 'Flowise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Assistants API, Attachments API, Chatflows API, and 10 more. Tagged areas include Agents, Agent Workflows, Artificial Intelligence, LLM, and Low-Code.
 
 
   The Flowise catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Flowise''s developer surface includes authentication, documentation, GitHub presence, pricing, signup flow, YouTube channel, and 20 more developer resources.'
+  Flowise''s developer surface includes authentication, documentation, GitHub presence, pricing, signup flow, YouTube channel, and 22 more developer resources.'
 plans:
 - name: Flowise Plans Pricing
   plan_count: 4
   slug: flowise-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Flowise Rate Limits
@@ -377,9 +540,26 @@ rules:
   slug: flowise-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 37.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.65
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -387,13 +567,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 57.5
+    contract_quality: 63.4
     developer_ergonomics: 31.0
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 37.1
+    operational_transparency: 11.9
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     contracts:
@@ -406,9 +586,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

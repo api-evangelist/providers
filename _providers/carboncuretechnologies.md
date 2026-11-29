@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 1
@@ -270,8 +274,13 @@ apis:
   description: The TSS - Reports API from Carboncuretechnologies — 23 operation(s) for tss - reports.
   name: Carboncuretechnologies TSS - Reports API
   slug: carboncuretechnologies-tss-reports-api
-artifact_total: 56
+artifact_total: 116
 common:
+- group: other
+  href: https://artifacts.apis.io/carboncuretechnologies/capabilities/carboncuretechnologies-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/carboncuretechnologies-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/carboncuretechnologies/agentic-access/carboncuretechnologies-agentic-access.yml
   title: ''
@@ -354,13 +363,144 @@ common:
   title: ''
   type: Contact
   url: https://www.carboncure.com/get-in-touch/
+- group: other
+  href: https://artifacts.apis.io/carboncuretechnologies/privacy/carboncuretechnologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carboncuretechnologies-privacy-policy.yml
 created: '2026-10-07'
 description: CarbonCure Technologies provides innovative carbon removal technology that injects recycled CO₂ into concrete during mixing, permanently storing it while improving concrete strength. Founded in 2012, the company partners with concrete producers worldwide to reduce the carbon footprint of construction. Their platform offers a digital API for concrete producers to integrate CO₂ injection data, track usage, and report sustainability metrics, supporting green building certifications and regulatory compliance.
 image: https://www.carboncure.com/wp-content/uploads/2026/05/10M-Milestone-Homepage-Image.png
 json_schemas:
+- name: AccountArgs
+  property_count: 25
+  slug: carboncuretechnologies-account-args
+- name: AccountCreationArgs
+  property_count: 16
+  slug: carboncuretechnologies-account-creation-args
+- name: ActionItems
+  property_count: 3
+  slug: carboncuretechnologies-action-items
+- name: AlarmArgs
+  property_count: 2
+  slug: carboncuretechnologies-alarm-args
+- name: Alarm
+  property_count: 9
+  slug: carboncuretechnologies-alarm
+- name: BatchingActionItem
+  property_count: 3
+  slug: carboncuretechnologies-batching-action-item
+- name: BatchingTableTableResults
+  property_count: 2
+  slug: carboncuretechnologies-batching-table-table-results
+- name: CementPlantArgs
+  property_count: 2
+  slug: carboncuretechnologies-cement-plant-args
+- name: CementPlantMapPoint
+  property_count: 9
+  slug: carboncuretechnologies-cement-plant-map-point
+- name: CementTypeArgs
+  property_count: 2
+  slug: carboncuretechnologies-cement-type-args
+- name: CO2Readings
+  property_count: 9
+  slug: carboncuretechnologies-co2-readings
+- name: CO2SupplierMapPoint
+  property_count: 14
+  slug: carboncuretechnologies-co2-supplier-map-point
+- name: ConstructionProject
+  property_count: 20
+  slug: carboncuretechnologies-construction-project
+- name: CorporationSalesOverview
+  property_count: 5
+  slug: carboncuretechnologies-corporation-sales-overview
+- name: CreditSaleRow
+  property_count: 15
+  slug: carboncuretechnologies-credit-sale-row
+- name: CreditSalesTableTableResults
+  property_count: 2
+  slug: carboncuretechnologies-credit-sales-table-table-results
+- name: CreditSummary
+  property_count: 2
+  slug: carboncuretechnologies-credit-summary
+- name: CreditTableTableResults
+  property_count: 2
+  slug: carboncuretechnologies-credit-table-table-results
+- name: CustomerFeedbackRow
+  property_count: 11
+  slug: carboncuretechnologies-customer-feedback-row
+- name: CustomerProject
+  property_count: 10
+  slug: carboncuretechnologies-customer-project
+- name: DailySummary
+  property_count: 7
+  slug: carboncuretechnologies-daily-summary
+- name: DivisionDropdown
+  property_count: 4
+  slug: carboncuretechnologies-division-dropdown
+- name: DorsalGraphs
+  property_count: 11
+  slug: carboncuretechnologies-dorsal-graphs
+- name: DorsalSystemConnectivity
+  property_count: 3
+  slug: carboncuretechnologies-dorsal-system-connectivity
+- name: DorsalSystemInfoArgs
+  property_count: 3
+  slug: carboncuretechnologies-dorsal-system-info-args
+- name: DorsalTable
+  property_count: 3
+  slug: carboncuretechnologies-dorsal-table
+- name: EstimateArgs
+  property_count: 11
+  slug: carboncuretechnologies-estimate-args
+- name: EstimateArgsTableResults
+  property_count: 2
+  slug: carboncuretechnologies-estimate-args-table-results
+- name: FeatureFlagArgs
+  property_count: 4
+  slug: carboncuretechnologies-feature-flag-args
+- name: HmiDataTransferAlarmPayload
+  property_count: 2
+  slug: carboncuretechnologies-hmi-data-transfer-alarm-payload
+- name: HmiIssuedErrorPayload
+  property_count: 2
+  slug: carboncuretechnologies-hmi-issued-error-payload
 - name: ImplementationReportArgs
   property_count: 33
   slug: carboncuretechnologies-implementation-report-args
+- name: InflowOutflowDeviceReadings
+  property_count: 4
+  slug: carboncuretechnologies-inflow-outflow-device-readings
+- name: InjectionBody
+  property_count: 2
+  slug: carboncuretechnologies-injection-body
+- name: InjectionReadingBody
+  property_count: 2
+  slug: carboncuretechnologies-injection-reading-body
+- name: InjectionReadingTableResults
+  property_count: 2
+  slug: carboncuretechnologies-injection-reading-table-results
+- name: Injection
+  property_count: 11
+  slug: carboncuretechnologies-injection
+- name: InjectionTableResults
+  property_count: 2
+  slug: carboncuretechnologies-injection-table-results
+- name: KrillConfig
+  property_count: 10
+  slug: carboncuretechnologies-krill-config
+- name: LaggingPlantOrGroup
+  property_count: 3
+  slug: carboncuretechnologies-lagging-plant-or-group
+- name: LaneArgs
+  property_count: 17
+  slug: carboncuretechnologies-lane-args
+- name: LaneProductionArgs
+  property_count: 3
+  slug: carboncuretechnologies-lane-production-args
+- name: MassReadings
+  property_count: 14
+  slug: carboncuretechnologies-mass-readings
 - name: MaterialArgs
   property_count: 30
   slug: carboncuretechnologies-material-args
@@ -373,9 +513,63 @@ json_schemas:
 - name: MixGroupBatchSampleArgs
   property_count: 28
   slug: carboncuretechnologies-mix-group-batch-sample-args
+- name: MixStrengthsRow
+  property_count: 24
+  slug: carboncuretechnologies-mix-strengths-row
+- name: MyCCAsset
+  property_count: 17
+  slug: carboncuretechnologies-my-ccasset
+- name: MyDataMaterialSourcesTable
+  property_count: 4
+  slug: carboncuretechnologies-my-data-material-sources-table
+- name: NewMyCCTestUserResponse
+  property_count: 3
+  slug: carboncuretechnologies-new-my-cctest-user-response
+- name: OldStyleMixDesignArgs
+  property_count: 14
+  slug: carboncuretechnologies-old-style-mix-design-args
 - name: RcaReadingInput
   property_count: 45
   slug: carboncuretechnologies-rca-reading-input
+- name: ReadingsProcessedResponse
+  property_count: 1
+  slug: carboncuretechnologies-readings-processed-response
+- name: ReadyMixUnitArgs
+  property_count: 2
+  slug: carboncuretechnologies-ready-mix-unit-args
+- name: RemoteUnitProduction
+  property_count: 4
+  slug: carboncuretechnologies-remote-unit-production
+- name: SalesOpportunityResponse
+  property_count: 9
+  slug: carboncuretechnologies-sales-opportunity-response
+- name: StaffMembers
+  property_count: 4
+  slug: carboncuretechnologies-staff-members
+- name: StaffTask
+  property_count: 2
+  slug: carboncuretechnologies-staff-task
+- name: StatusBody
+  property_count: 2
+  slug: carboncuretechnologies-status-body
+- name: StatusReadings
+  property_count: 7
+  slug: carboncuretechnologies-status-readings
+- name: StatusTableResults
+  property_count: 2
+  slug: carboncuretechnologies-status-table-results
+- name: TestStructureArgs
+  property_count: 4
+  slug: carboncuretechnologies-test-structure-args
+- name: UploadLog
+  property_count: 13
+  slug: carboncuretechnologies-upload-log
+- name: VolumeGoalProgress
+  property_count: 4
+  slug: carboncuretechnologies-volume-goal-progress
+- name: WatchDetails
+  property_count: 1
+  slug: carboncuretechnologies-watch-details
 jsonld:
 - class_count: 120
   name: Carboncuretechnologies Context
@@ -386,14 +580,14 @@ modified: '2026-10-07'
 name: Carboncuretechnologies
 nav: Providers
 network: true
-overview: 'Carboncuretechnologies publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth Test API, Cellular - Reclaimed Water API, Cellular - Recycled Concrete Aggregates API, and 41 more. Tagged areas include Company, Concrete, Sustainability, Carbon Removal, and Construction.
+overview: 'Carboncuretechnologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Auth Test API, Cellular - Reclaimed Water API, Cellular - Recycled Concrete Aggregates API, and 41 more. Tagged areas include Company, Concrete, Sustainability, Carbon Removal, and Construction.
 
 
   The Carboncuretechnologies catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carboncuretechnologies'' developer surface includes authentication, documentation, engineering blog, and 15 more developer resources.'
-random_paper: 16
+  Carboncuretechnologies'' developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -414,23 +608,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.1
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 30.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.51
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 50.6
-    developer_ergonomics: 17.9
-    discoverability: 67.9
+    contract_quality: 55.1
+    developer_ergonomics: 23.8
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 31.8
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -445,9 +656,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

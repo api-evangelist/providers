@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OpenBao HTTP API gives full access to every OpenBao capability over REST-like HTTP verbs. All routes are prefixed with /v1/ and the API is versioned only at that prefix. Authentication is by clien
@@ -190,7 +194,7 @@ description: 'OpenBao is an open source, community-driven identity-based secrets
 finops:
 - has_sources: true
   method: derived
-  name: Openbao Finops
+  name: OpenBao Finops
   primary_unit: ''
   service_category: ''
   slug: openbao-finops
@@ -209,19 +213,30 @@ overview: 'OpenBao is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   OpenBao''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 22 more developer resources.'
 plans:
-- name: Openbao Plans Pricing
+- name: OpenBao Plans Pricing
   plan_count: 0
   slug: openbao-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Openbao Rate Limits
+  name: OpenBao Rate Limits
   slug: openbao-rate-limits
 score:
   band: developing
-  composite: 51.7
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 47.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -229,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 85.7
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 51.7
+    operational_transparency: 47.6
+  previous_composite: 50.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -246,8 +261,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,15 +271,15 @@ score:
 screenshot: https://apis.io/screenshots/openbao/openbao-2026-09-02T150850.png
 security:
 - kind: authentication
-  name: Openbao Authentication
+  name: OpenBao Authentication
   slug: openbao-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Openbao Domain Security
+  name: OpenBao Domain Security
   slug: openbao-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Openbao Vulnerability Disclosure
+  name: OpenBao Vulnerability Disclosure
   slug: openbao-vulnerability-disclosure
   summary_line: Hackerone
 slug: openbao

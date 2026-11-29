@@ -1,12 +1,14 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -17,27 +19,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 1
@@ -402,7 +408,7 @@ apis:
   description: The Update Profile API from Amazon Transfer Family — 1 operation(s) for update profile.
   name: Amazon Transfer Family Update Profile API
   slug: amazon-transfer-family-update-profile-api
-artifact_total: 157
+artifact_total: 285
 collections:
 - collection_type: open
   name: Amazon Transfer Family CreateAccess API
@@ -621,6 +627,113 @@ collections:
   name: Amazon Transfer Family
   slug: open-amazon-transfer-family
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/rules/amazon-transfer-family-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-transfer-family-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/rules/amazon-transfer-family-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-transfer-family-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/json-ld/amazon-transfer-family-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-transfer-family-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/vocabulary/amazon-transfer-family-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-transfer-family-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/data-model/amazon-transfer-family-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-transfer-family-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-transfer-family/cli/amazon-transfer-family-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-transfer-family-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-transfer-family/changelog/amazon-transfer-family-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-transfer-family-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/conventions/amazon-transfer-family-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-transfer-family-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/lifecycle/amazon-transfer-family-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-transfer-family-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/errors/amazon-transfer-family-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-transfer-family-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transfer-family/conformance/amazon-transfer-family-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-transfer-family-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-transfer-family/llms/amazon-transfer-family-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-transfer-family-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-transfer-family/well-known/amazon-transfer-family-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-transfer-family-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-transfer-family/well-known/amazon-transfer-family-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-transfer-family-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transfer-family/hosts/amazon-transfer-family-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-transfer-family-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transfer-family/vendors/amazon-transfer-family-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-transfer-family-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-transfer-family/packages/amazon-transfer-family-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-transfer-family-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-transfer-family/packages/amazon-transfer-family-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-transfer-family-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: auth
+  href: https://artifacts.apis.io/amazon-transfer-family/authentication/amazon-transfer-family-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-transfer-family-authentication.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-transfer-family/rate-limits/amazon-transfer-family-rate-limits.yml
   title: ''
@@ -705,20 +818,41 @@ common:
   title: ''
   type: StatusPage
   url: https://health.aws.amazon.com/health/status
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/transfer/latest/APIReference/Welcome.html
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-transfer-family/terms/amazon-transfer-family-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-transfer-family/refs/heads/main/rules/amazon-transfer-family-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-transfer-family-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transfer-family/privacy/amazon-transfer-family-privacy-policy.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-transfer-family/refs/heads/main/vocabulary/amazon-transfer-family-vocabulary.yaml
+  type: DataProcessing
+  url: privacy/amazon-transfer-family-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transfer-family/compliance/amazon-transfer-family-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-transfer-family-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transfer-family/eligibility/amazon-transfer-family-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-transfer-family-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-transfer-family/ai-preferences/amazon-transfer-family-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-transfer-family-ai-preferences.yml
 created: '2026-03-16'
-description: AWS Transfer Family is a secure transfer service that enables you to transfer files into and out of AWS storage services. It supports SFTP, FTPS, and FTP protocols, providing a fully managed file transfer service with native integration to Amazon S3 and Amazon EFS.
+description: AWS Transfer Family is a secure transfer service that enables you to transfer files into and out of AWS storage services. It supports SFTP, FTPS, and FTP protocols, providing a fully managed file transfer service with native integration to Amazon S3 and Amazon EFS. Its control-plane API (version 2018-11-05) manages servers, users, AS2 connectors, agreements, profiles and certificates, managed workflows and Transfer Family web apps.
 examples:
 - key_count: 2
   name: Amazon Transfer Family Example
@@ -737,23 +871,402 @@ finops:
   slug: amazon-transfer-family-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-transfer-family.png
+json_schemas:
+- name: CreateAccessRequest
+  property_count: 8
+  slug: amazon-transfer-family-create-access-request
+- name: CreateAccessResponse
+  property_count: 2
+  slug: amazon-transfer-family-create-access-response
+- name: CreateAgreementRequest
+  property_count: 11
+  slug: amazon-transfer-family-create-agreement-request
+- name: CreateAgreementResponse
+  property_count: 1
+  slug: amazon-transfer-family-create-agreement-response
+- name: CreateConnectorRequest
+  property_count: 9
+  slug: amazon-transfer-family-create-connector-request
+- name: CreateConnectorResponse
+  property_count: 1
+  slug: amazon-transfer-family-create-connector-response
+- name: CreateProfileRequest
+  property_count: 4
+  slug: amazon-transfer-family-create-profile-request
+- name: CreateProfileResponse
+  property_count: 1
+  slug: amazon-transfer-family-create-profile-response
+- name: CreateServerRequest
+  property_count: 19
+  slug: amazon-transfer-family-create-server-request
+- name: CreateServerResponse
+  property_count: 1
+  slug: amazon-transfer-family-create-server-response
+- name: CreateUserRequest
+  property_count: 10
+  slug: amazon-transfer-family-create-user-request
+- name: CreateUserResponse
+  property_count: 2
+  slug: amazon-transfer-family-create-user-response
+- name: CreateWebAppRequest
+  property_count: 6
+  slug: amazon-transfer-family-create-web-app-request
+- name: CreateWebAppResponse
+  property_count: 1
+  slug: amazon-transfer-family-create-web-app-response
+- name: CreateWorkflowRequest
+  property_count: 5
+  slug: amazon-transfer-family-create-workflow-request
+- name: CreateWorkflowResponse
+  property_count: 1
+  slug: amazon-transfer-family-create-workflow-response
+- name: DeleteAccessRequest
+  property_count: 2
+  slug: amazon-transfer-family-delete-access-request
+- name: DeleteAgreementRequest
+  property_count: 2
+  slug: amazon-transfer-family-delete-agreement-request
+- name: DeleteCertificateRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-certificate-request
+- name: DeleteConnectorRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-connector-request
+- name: DeleteHostKeyRequest
+  property_count: 2
+  slug: amazon-transfer-family-delete-host-key-request
+- name: DeleteProfileRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-profile-request
+- name: DeleteServerRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-server-request
+- name: DeleteSshPublicKeyRequest
+  property_count: 3
+  slug: amazon-transfer-family-delete-ssh-public-key-request
+- name: DeleteUserRequest
+  property_count: 2
+  slug: amazon-transfer-family-delete-user-request
+- name: DeleteWebAppCustomizationRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-web-app-customization-request
+- name: DeleteWebAppRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-web-app-request
+- name: DeleteWorkflowRequest
+  property_count: 1
+  slug: amazon-transfer-family-delete-workflow-request
+- name: DescribeAccessRequest
+  property_count: 2
+  slug: amazon-transfer-family-describe-access-request
+- name: DescribeAccessResponse
+  property_count: 2
+  slug: amazon-transfer-family-describe-access-response
+- name: DescribeAgreementRequest
+  property_count: 2
+  slug: amazon-transfer-family-describe-agreement-request
+- name: DescribeAgreementResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-agreement-response
+- name: DescribeCertificateRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-certificate-request
+- name: DescribeCertificateResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-certificate-response
+- name: DescribeConnectorRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-connector-request
+- name: DescribeConnectorResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-connector-response
+- name: DescribeExecutionRequest
+  property_count: 2
+  slug: amazon-transfer-family-describe-execution-request
+- name: DescribeExecutionResponse
+  property_count: 2
+  slug: amazon-transfer-family-describe-execution-response
+- name: DescribeHostKeyRequest
+  property_count: 2
+  slug: amazon-transfer-family-describe-host-key-request
+- name: DescribeHostKeyResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-host-key-response
+- name: DescribeProfileRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-profile-request
+- name: DescribeProfileResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-profile-response
+- name: DescribeSecurityPolicyRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-security-policy-request
+- name: DescribeSecurityPolicyResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-security-policy-response
+- name: DescribeServerRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-server-request
+- name: DescribeServerResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-server-response
+- name: DescribeUserRequest
+  property_count: 2
+  slug: amazon-transfer-family-describe-user-request
+- name: DescribeUserResponse
+  property_count: 2
+  slug: amazon-transfer-family-describe-user-response
+- name: DescribeWebAppCustomizationRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-web-app-customization-request
+- name: DescribeWebAppCustomizationResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-web-app-customization-response
+- name: DescribeWebAppRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-web-app-request
+- name: DescribeWebAppResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-web-app-response
+- name: DescribeWorkflowRequest
+  property_count: 1
+  slug: amazon-transfer-family-describe-workflow-request
+- name: DescribeWorkflowResponse
+  property_count: 1
+  slug: amazon-transfer-family-describe-workflow-response
+- name: ImportCertificateRequest
+  property_count: 8
+  slug: amazon-transfer-family-import-certificate-request
+- name: ImportCertificateResponse
+  property_count: 1
+  slug: amazon-transfer-family-import-certificate-response
+- name: ImportHostKeyRequest
+  property_count: 6
+  slug: amazon-transfer-family-import-host-key-request
+- name: ImportHostKeyResponse
+  property_count: 2
+  slug: amazon-transfer-family-import-host-key-response
+- name: ImportSshPublicKeyRequest
+  property_count: 3
+  slug: amazon-transfer-family-import-ssh-public-key-request
+- name: ImportSshPublicKeyResponse
+  property_count: 3
+  slug: amazon-transfer-family-import-ssh-public-key-response
+- name: ListAccessesRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-accesses-request
+- name: ListAccessesResponse
+  property_count: 3
+  slug: amazon-transfer-family-list-accesses-response
+- name: ListAgreementsRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-agreements-request
+- name: ListAgreementsResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-agreements-response
+- name: ListCertificatesRequest
+  property_count: 2
+  slug: amazon-transfer-family-list-certificates-request
+- name: ListCertificatesResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-certificates-response
+- name: ListConnectorsRequest
+  property_count: 2
+  slug: amazon-transfer-family-list-connectors-request
+- name: ListConnectorsResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-connectors-response
+- name: ListExecutionsRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-executions-request
+- name: ListExecutionsResponse
+  property_count: 3
+  slug: amazon-transfer-family-list-executions-response
+- name: ListFileTransferResultsRequest
+  property_count: 4
+  slug: amazon-transfer-family-list-file-transfer-results-request
+- name: ListFileTransferResultsResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-file-transfer-results-response
+- name: ListHostKeysRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-host-keys-request
+- name: ListHostKeysResponse
+  property_count: 3
+  slug: amazon-transfer-family-list-host-keys-response
+- name: ListProfilesRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-profiles-request
+- name: ListProfilesResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-profiles-response
+- name: ListSecurityPoliciesRequest
+  property_count: 2
+  slug: amazon-transfer-family-list-security-policies-request
+- name: ListSecurityPoliciesResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-security-policies-response
+- name: ListServersRequest
+  property_count: 2
+  slug: amazon-transfer-family-list-servers-request
+- name: ListServersResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-servers-response
+- name: ListTagsForResourceRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 3
+  slug: amazon-transfer-family-list-tags-for-resource-response
+- name: ListUsersRequest
+  property_count: 3
+  slug: amazon-transfer-family-list-users-request
+- name: ListUsersResponse
+  property_count: 3
+  slug: amazon-transfer-family-list-users-response
+- name: ListWebAppsRequest
+  property_count: 2
+  slug: amazon-transfer-family-list-web-apps-request
+- name: ListWebAppsResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-web-apps-response
+- name: ListWorkflowsRequest
+  property_count: 2
+  slug: amazon-transfer-family-list-workflows-request
+- name: ListWorkflowsResponse
+  property_count: 2
+  slug: amazon-transfer-family-list-workflows-response
+- name: SendWorkflowStepStateRequest
+  property_count: 4
+  slug: amazon-transfer-family-send-workflow-step-state-request
+- name: SendWorkflowStepStateResponse
+  property_count: 0
+  slug: amazon-transfer-family-send-workflow-step-state-response
+- name: StartDirectoryListingRequest
+  property_count: 4
+  slug: amazon-transfer-family-start-directory-listing-request
+- name: StartDirectoryListingResponse
+  property_count: 2
+  slug: amazon-transfer-family-start-directory-listing-response
+- name: StartFileTransferRequest
+  property_count: 6
+  slug: amazon-transfer-family-start-file-transfer-request
+- name: StartFileTransferResponse
+  property_count: 1
+  slug: amazon-transfer-family-start-file-transfer-response
+- name: StartRemoteDeleteRequest
+  property_count: 2
+  slug: amazon-transfer-family-start-remote-delete-request
+- name: StartRemoteDeleteResponse
+  property_count: 1
+  slug: amazon-transfer-family-start-remote-delete-response
+- name: StartRemoteMoveRequest
+  property_count: 3
+  slug: amazon-transfer-family-start-remote-move-request
+- name: StartRemoteMoveResponse
+  property_count: 1
+  slug: amazon-transfer-family-start-remote-move-response
+- name: StartServerRequest
+  property_count: 1
+  slug: amazon-transfer-family-start-server-request
+- name: StopServerRequest
+  property_count: 1
+  slug: amazon-transfer-family-stop-server-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-transfer-family-tag-resource-request
+- name: TestConnectionRequest
+  property_count: 1
+  slug: amazon-transfer-family-test-connection-request
+- name: TestConnectionResponse
+  property_count: 4
+  slug: amazon-transfer-family-test-connection-response
+- name: TestIdentityProviderRequest
+  property_count: 5
+  slug: amazon-transfer-family-test-identity-provider-request
+- name: TestIdentityProviderResponse
+  property_count: 4
+  slug: amazon-transfer-family-test-identity-provider-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-transfer-family-untag-resource-request
+- name: UpdateAccessRequest
+  property_count: 8
+  slug: amazon-transfer-family-update-access-request
+- name: UpdateAccessResponse
+  property_count: 2
+  slug: amazon-transfer-family-update-access-response
+- name: UpdateAgreementRequest
+  property_count: 11
+  slug: amazon-transfer-family-update-agreement-request
+- name: UpdateAgreementResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-agreement-response
+- name: UpdateCertificateRequest
+  property_count: 4
+  slug: amazon-transfer-family-update-certificate-request
+- name: UpdateCertificateResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-certificate-response
+- name: UpdateConnectorRequest
+  property_count: 9
+  slug: amazon-transfer-family-update-connector-request
+- name: UpdateConnectorResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-connector-response
+- name: UpdateHostKeyRequest
+  property_count: 5
+  slug: amazon-transfer-family-update-host-key-request
+- name: UpdateHostKeyResponse
+  property_count: 2
+  slug: amazon-transfer-family-update-host-key-response
+- name: UpdateProfileRequest
+  property_count: 2
+  slug: amazon-transfer-family-update-profile-request
+- name: UpdateProfileResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-profile-response
+- name: UpdateServerRequest
+  property_count: 17
+  slug: amazon-transfer-family-update-server-request
+- name: UpdateServerResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-server-response
+- name: UpdateUserRequest
+  property_count: 8
+  slug: amazon-transfer-family-update-user-request
+- name: UpdateUserResponse
+  property_count: 2
+  slug: amazon-transfer-family-update-user-response
+- name: UpdateWebAppCustomizationRequest
+  property_count: 4
+  slug: amazon-transfer-family-update-web-app-customization-request
+- name: UpdateWebAppCustomizationResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-web-app-customization-response
+- name: UpdateWebAppRequest
+  property_count: 5
+  slug: amazon-transfer-family-update-web-app-request
+- name: UpdateWebAppResponse
+  property_count: 1
+  slug: amazon-transfer-family-update-web-app-response
 jsonld:
 - class_count: 0
   name: Amazon Transfer Family Context
   property_count: 0
   slug: amazon-transfer-family-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Amazon Transfer Family
 nav: Providers
 network: true
-overview: 'Amazon Transfer Family is listed with 71 APIs on the [APIs.io](https://apis.io/) network, including CreateAccess API, CreateAgreement API, CreateConnector API, and 68 more. Tagged areas include Amazon Web Services, File Transfer, FTP, and SFTP.
+overview: 'Amazon Transfer Family is listed with 71 APIs on the [APIs.io](https://apis.io/) network, including CreateAccess API, CreateAgreement API, CreateConnector API, and 68 more. Tagged areas include Amazon Web Services, File Transfer, FTP, SFTP, and FTPS.
 
 
-  The Amazon Transfer Family catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon Transfer Family catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Transfer Family''s developer surface includes pricing, developer portal, documentation, developer console, support, signup flow, and 16 more developer resources.'
+  Amazon Transfer Family''s developer surface includes CLI, changelog, authentication, pricing, developer portal, documentation, developer console, and 41 more developer resources.'
 plans:
 - name: Amazon Transfer Family Plans Pricing
   plan_count: 9
@@ -761,12 +1274,24 @@ plans:
 - name: Amazon Transfer Family Price Estimates
   plan_count: 0
   slug: amazon-transfer-family-price-estimates
-random_paper: 15
+random_paper: 11
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Amazon Transfer Family Rate Limits
   slug: amazon-transfer-family-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon Transfer Family API Rules
+  rule_count: 65
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-transfer-family-rules
 - authorship: generated
   effective_rule_count: 53
   extends:
@@ -780,45 +1305,68 @@ rules:
     warn: 8
   slug: amazon-transfer-family-spectral-rules
 score:
-  band: developing
-  composite: 52.3
+  band: exemplar
+  composite: 81.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 76.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.28
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 66.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    artifact_dirs: 44
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 25.0
-    contract_quality: 38.9
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 52.3
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 76.6
+    developer_ergonomics: 76.2
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 81.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 98.6
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 98.6
       total: 72
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/amazon-transfer-family/amazon-transfer-family-2026-06-20T171837.png
 security:
+- kind: authentication
+  name: Amazon Transfer Family Authentication
+  slug: amazon-transfer-family-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: Amazon Transfer Family Domain Security
   slug: amazon-transfer-family-domain-security
@@ -837,6 +1385,9 @@ tags:
 - File Transfer
 - FTP
 - SFTP
+- FTPS
+- AS2
+- Managed File Transfer
 use_cases:
 - description: Use Amazon Transfer Family to manage and automate cloud operations.
   name: Cloud Operations

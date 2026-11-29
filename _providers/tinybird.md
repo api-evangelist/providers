@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -55,51 +59,182 @@ apis:
   baseurl_source: declared
   description: Analyze files to generate data source schemas
   name: Tinybird Analyze API
+  phrasing_intents:
+  - id: analyzeFile
+    intent: Analyze a file to generate a data source schema
+    question: How do I generate a data source schema from a CSV or Parquet file?
+  phrasing_ops: 1
   slug: tinybird-analyze-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Manage data source lifecycle and data operations
   name: Tinybird Data Sources API
+  phrasing_intents:
+  - id: listDataSources
+    intent: List data sources in the workspace
+    question: Which data sources exist in my Tinybird workspace?
+  - id: createDataSource
+    intent: Create, append or replace a data source
+    question: How do I create a new data source to start ingesting data?
+  - id: getDataSource
+    intent: Get a data source's info and stats
+    question: What are the details and statistics of one data source?
+  - id: updateDataSource
+    intent: Update a data source's attributes
+    question: Can I rename a data source or change its connector settings?
+  - id: deleteDataSource
+    intent: Drop a data source and its data
+    question: How do I permanently remove a data source and all of its data?
+  - id: alterDataSource
+    intent: Change a data source's schema or TTL
+    question: Can I change the schema of an existing data source?
+  - id: truncateDataSource
+    intent: Empty a data source but keep its schema
+    question: How do I clear all the data from a data source without dropping it?
+  - id: deleteDataSourceRows
+    intent: Delete rows from a data source matching a condition
+    question: Can I delete rows from a data source that match a SQL condition?
+  phrasing_ops: 8
   slug: tinybird-data-sources-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Create and manage workspace variables
   name: Tinybird Environment Variables API
+  phrasing_intents:
+  - id: listEnvironmentVariables
+    intent: List environment variables
+    question: Which environment variables are set in my workspace?
+  - id: createEnvironmentVariable
+    intent: Create an environment variable
+    question: How do I add a new environment variable for use in my pipes?
+  - id: updateEnvironmentVariable
+    intent: Update an environment variable
+    question: How do I change the value of an existing environment variable?
+  - id: deleteEnvironmentVariable
+    intent: Delete an environment variable
+    question: How do I remove an environment variable from my workspace?
+  phrasing_ops: 4
   slug: tinybird-environment-variables-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Ingest NDJSON events via HTTP POST
   name: Tinybird Events API
+  phrasing_intents:
+  - id: ingestEvents
+    intent: Ingest events into a data source
+    question: How do I send events to a data source over HTTP?
+  phrasing_ops: 1
   slug: tinybird-events-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Retrieve job details and historical records
   name: Tinybird Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List recent job history
+    question: What jobs have run on my workspace in the last 48 hours?
+  - id: getJob
+    intent: Get a job's details
+    question: What happened in a specific job?
+  phrasing_ops: 2
   slug: tinybird-jobs-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Handle organization management, members, workspaces, and clusters
   name: Tinybird Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations I belong to
+    question: Which organizations does my API key have access to?
+  - id: listOrganizationMembers
+    intent: List members of an organization
+    question: Who are the members of a given organization?
+  - id: listOrganizationWorkspaces
+    intent: List workspaces in an organization
+    question: What workspaces exist inside an organization?
+  phrasing_ops: 3
   slug: tinybird-organizations-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Manage pipes, API endpoints, and materialized views
   name: Tinybird Pipes API
+  phrasing_intents:
+  - id: listPipes
+    intent: List all pipes in the workspace
+    question: Which SQL transformation pipes exist in my workspace?
+  - id: createPipe
+    intent: Create a pipe with SQL nodes
+    question: How do I build a new pipe that transforms my data with SQL?
+  - id: getPipe
+    intent: Get a pipe's details
+    question: What nodes and SQL does a specific pipe contain?
+  - id: updatePipe
+    intent: Rename or redescribe a pipe
+    question: Can I rename a pipe without recreating it?
+  - id: deletePipe
+    intent: Delete a pipe and its nodes
+    question: How do I remove a pipe I no longer need?
+  - id: createPipeNode
+    intent: Add a SQL node to a pipe
+    question: How do I add a new SQL transformation step to an existing pipe?
+  - id: updatePipeNode
+    intent: Update a node in a pipe
+    question: How do I change the SQL of one node in a pipe?
+  - id: deletePipeNode
+    intent: Delete a node from a pipe
+    question: How do I remove a single transformation step from a pipe?
+  phrasing_ops: 9
   slug: tinybird-pipes-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Execute SQL queries against pipes and data sources
   name: Tinybird Query API
+  phrasing_intents:
+  - id: querySql
+    intent: Run a SQL query via GET
+    question: How do I run a SQL query against my sources with a GET request?
+  - id: querySqlPost
+    intent: Run a SQL query via POST
+    question: Can I POST a long SQL query to the query engine?
+  phrasing_ops: 2
   slug: tinybird-query-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Manage sink pipes with scheduling and triggering
   name: Tinybird Sink Pipes API
+  phrasing_intents:
+  - id: listSinkPipes
+    intent: List sink pipes
+    question: Which sink pipes are set up in my workspace?
+  - id: createSinkPipe
+    intent: Create a scheduled sink pipe
+    question: How do I create a pipe that runs on a schedule?
+  phrasing_ops: 2
   slug: tinybird-sink-pipes-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
   description: Manage authentication tokens
   name: Tinybird Tokens API
+  phrasing_intents:
+  - id: listTokens
+    intent: List static API tokens
+    question: Which static API tokens exist in my workspace?
+  - id: createToken
+    intent: Create a static API token
+    question: How do I create a new static token with read and write scopes?
+  - id: getToken
+    intent: Get a static token
+    question: What scopes does a specific static token have?
+  - id: updateToken
+    intent: Change a static token's scopes
+    question: Can I change the scopes on an existing static token?
+  - id: deleteToken
+    intent: Revoke a static token
+    question: How do I revoke a leaked static token immediately?
+  - id: refreshToken
+    intent: Rotate a static token's value
+    question: Can I rotate a static token's value without changing its scopes?
+  phrasing_ops: 6
   slug: tinybird-tokens-api
 artifact_total: 55
 collections:
@@ -263,6 +398,11 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/tinybirdco/tinybird-agent-skills
+- group: other
+  href: https://artifacts.apis.io/tinybird/compliance/tinybird-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tinybird-compliance.yml
 created: '2025-01-08'
 description: Tinybird is a real-time data platform that allows you to ingest, process, and expose data through low-latency, high-concurrency APIs. The platform supports real-time analytics at scale with a SQL-based transformation layer and instant REST API endpoint publishing.
 examples:
@@ -315,13 +455,13 @@ modified: '2026-05-19'
 name: Tinybird
 nav: Providers
 network: true
-overview: 'Tinybird publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyze API, Data Sources API, Environment Variables API, and 7 more. Tagged areas include Analytics, Data, Real-Time, SQL, and Streaming.
+overview: 'Tinybird publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Analyze API, Data Sources API, Environment Variables API, and 7 more. Tagged areas include Analytics, Data, Real-Time, SQL, and Streaming.
 
 
   The Tinybird catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tinybird''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, and 17 more developer resources.'
+  Tinybird''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, and 18 more developer resources.'
 plans:
 - name: Tinybird Plans Pricing
   plan_count: 5
@@ -329,7 +469,7 @@ plans:
 - name: Tinybird Price Estimates
   plan_count: 0
   slug: tinybird-price-estimates
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Tinybird Rate Limits
@@ -360,9 +500,26 @@ rules:
   slug: tinybird-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.71
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
@@ -370,13 +527,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 27.3
-    contract_quality: 61.4
+    contract_quality: 66.8
     developer_ergonomics: 43.3
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 47.8
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -390,9 +547,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

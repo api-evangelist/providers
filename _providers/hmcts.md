@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
+- acting_count: 35
   human_in_the_loop: 2
-  name: Hmcts Agentic Access
+  name: HM Courts & Tribunals Service Agentic Access
   operation_count: 78
   slug: hmcts-agentic-access
-  summary_line: 78 operations · 36 acting · 2 human-in-the-loop
+  summary_line: 78 operations · 35 acting · 2 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
@@ -147,12 +151,21 @@ apis:
   description: The validation-rules API from HM Courts & Tribunals Service — 2 operation(s) for validation-rules.
   name: HM Courts & Tribunals Service Validation Rules API
   slug: hmcts-validation-rules-api
-artifact_total: 51
+artifact_total: 84
 asyncapis:
 - description: ''
   name: Hmcts Webhooks
   slug: hmcts-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/hmcts/capabilities/hmcts-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hmcts-capability-edges.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.gov.uk/government/news/plans-announced-for-regional-growth-and-technology-centres
 - group: agent
   href: https://artifacts.apis.io/hmcts/agentic-access/hmcts-agentic-access.yml
   title: ''
@@ -163,11 +176,6 @@ common:
   title: ''
   type: Spectral
   url: rules/hmcts-rules.yml
-- group: design
-  href: https://artifacts.apis.io/hmcts/rules/hmcts-api-cp-crime-hearing-results-validator-spectral-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/hmcts-api-cp-crime-hearing-results-validator-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/hmcts/rules/hmcts-api-cp-crime-hearing-results-document-subscription-spectral-rules.yml
   title: ''
@@ -342,19 +350,75 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/hmcts/api-cp-crime-hearing-results-document-subscription/blob/9f3ab203a23196e728b1e8ae68092245b98ddb7b/.spectral.yml
+- group: other
+  href: https://artifacts.apis.io/hmcts/privacy/hmcts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hmcts-privacy-policy.yml
 created: '2026-10-09'
 description: HM Courts & Tribunals Service (HMCTS) is the executive agency of the UK Ministry of Justice responsible for administering the criminal, civil and family courts in England and Wales and the reserved unified tribunals across the United Kingdom. Its engineering teams publish open source code on GitHub (github.com/hmcts) and the "HMCTS way" engineering standards at hmcts.github.io, including Spectral API linting rulesets used in its API repositories.
 image: https://avatars.githubusercontent.com/u/22817111?v=4
 json_schemas:
+- name: admin-job-status
+  property_count: 2
+  slug: hmcts-admin-job-status
 - name: application-code-get-detail-dto
   property_count: 14
   slug: hmcts-application-code-get-detail-dto
+- name: application-list-create-dto
+  property_count: 9
+  slug: hmcts-application-list-create-dto
+- name: application-list-get-detail-dto
+  property_count: 13
+  slug: hmcts-application-list-get-detail-dto
+- name: application-list-get-print-dto
+  property_count: 7
+  slug: hmcts-application-list-get-print-dto
+- name: application-list-page
+  property_count: 9
+  slug: hmcts-application-list-page
+- name: application-list-update-dto
+  property_count: 9
+  slug: hmcts-application-list-update-dto
+- name: bulk-delete-results-dto
+  property_count: 1
+  slug: hmcts-bulk-delete-results-dto
+- name: bulk-get-application-list-entries-request-dto
+  property_count: 2
+  slug: hmcts-bulk-get-application-list-entries-request-dto
+- name: bulk-result-dto
+  property_count: 2
+  slug: hmcts-bulk-result-dto
+- name: CaseEventTrigger
+  property_count: 5
+  slug: hmcts-case-event-trigger
+- name: CaseTabCollection
+  property_count: 3
+  slug: hmcts-case-tab-collection
+- name: CaseType
+  property_count: 7
+  slug: hmcts-case-type
+- name: CaseView
+  property_count: 7
+  slug: hmcts-case-view
 - name: ClientSubscriptionRequest
   property_count: 2
   slug: hmcts-client-subscription-request
 - name: ClientSubscription
   property_count: 6
   slug: hmcts-client-subscription
+- name: court-location-get-detail-dto
+  property_count: 4
+  slug: hmcts-court-location-get-detail-dto
+- name: court-location-page
+  property_count: 9
+  slug: hmcts-court-location-page
+- name: criminal-justice-area-get-dto
+  property_count: 2
+  slug: hmcts-criminal-justice-area-get-dto
+- name: criminal-justice-area-page
+  property_count: 9
+  slug: hmcts-criminal-justice-area-page
 - name: DraftValidationRequest
   property_count: 7
   slug: hmcts-draft-validation-request
@@ -385,6 +449,30 @@ json_schemas:
 - name: job-acknowledgement
   property_count: 8
   slug: hmcts-job-acknowledgement
+- name: job-retention-policy
+  property_count: 1
+  slug: hmcts-job-retention-policy
+- name: Profile
+  property_count: 4
+  slug: hmcts-profile
+- name: result-code-get-detail-dto
+  property_count: 5
+  slug: hmcts-result-code-get-detail-dto
+- name: result-code-page
+  property_count: 9
+  slug: hmcts-result-code-page
+- name: result-create-dto
+  property_count: 2
+  slug: hmcts-result-create-dto
+- name: result-get-dto
+  property_count: 5
+  slug: hmcts-result-get-dto
+- name: result-page
+  property_count: 9
+  slug: hmcts-result-page
+- name: result-update-dto
+  property_count: 2
+  slug: hmcts-result-update-dto
 - name: RotateSecretRequest
   property_count: 1
   slug: hmcts-rotate-secret-request
@@ -394,9 +482,33 @@ json_schemas:
 - name: RuleListResponse
   property_count: 3
   slug: hmcts-rule-list-response
+- name: SearchInputDefinition
+  property_count: 1
+  slug: hmcts-search-input-definition
+- name: SearchInput
+  property_count: 3
+  slug: hmcts-search-input
+- name: SearchResultDefinition
+  property_count: 1
+  slug: hmcts-search-result-definition
+- name: SearchResultView
+  property_count: 2
+  slug: hmcts-search-result-view
+- name: standard-applicant-get-detail-dto
+  property_count: 4
+  slug: hmcts-standard-applicant-get-detail-dto
+- name: standard-applicant-page
+  property_count: 9
+  slug: hmcts-standard-applicant-page
+- name: standard-applicant-print-dto
+  property_count: 5
+  slug: hmcts-standard-applicant-print-dto
 - name: UpdateRuleRequest
   property_count: 2
   slug: hmcts-update-rule-request
+- name: WorkBasketResult
+  property_count: 1
+  slug: hmcts-work-basket-result
 jsonld:
 - class_count: 103
   name: Hmcts Context
@@ -407,21 +519,21 @@ modified: '2026-10-09'
 name: HM Courts & Tribunals Service
 nav: Providers
 network: true
-overview: 'HM Courts & Tribunals Service publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Application Codes API, Application List Entries API, and 17 more. Tagged areas include Company, Government, Courts, Justice, and Public Sector.
+overview: 'HM Courts & Tribunals Service publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Admin API, Application Codes API, Application List Entries API, and 17 more. Tagged areas include Company, Government, Courts, Justice, and Public Sector.
 
 
   The HM Courts & Tribunals Service catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  HM Courts & Tribunals Service''s developer surface includes signup flow, authentication, documentation, engineering blog, support, YouTube channel, and 34 more developer resources.'
+  HM Courts & Tribunals Service''s developer surface includes pricing, signup flow, authentication, documentation, engineering blog, support, YouTube channel, and 35 more developer resources.'
 plans:
-- name: Hmcts Plans Pricing
+- name: HM Courts & Tribunals Service Plans Pricing
   plan_count: 0
   slug: hmcts-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Hmcts Rate Limits
+  name: HM Courts & Tribunals Service Rate Limits
   slug: hmcts-rate-limits
 rules:
 - authorship: provider
@@ -450,22 +562,39 @@ rules:
   slug: hmcts-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 47.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.86
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 65.8
+    artifact_dirs: 34
+    catalog_earned: 63.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
-    contract_governance: 35.6
-    contract_quality: 71.0
-    developer_ergonomics: 29.2
-    discoverability: 72.3
-    operational_transparency: 15.8
+    access_clarity: 40.4
+    contract_governance: 28.0
+    contract_quality: 71.1
+    developer_ergonomics: 37.5
+    discoverability: 83.9
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -474,7 +603,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.7
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -490,25 +619,25 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/hmcts/hmcts-2026-10-11T105332.png
 security:
 - kind: authentication
-  name: Hmcts Authentication
+  name: HM Courts & Tribunals Service Authentication
   slug: hmcts-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Hmcts Domain Security
+  name: HM Courts & Tribunals Service Domain Security
   slug: hmcts-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Hmcts Vulnerability Disclosure
+  name: HM Courts & Tribunals Service Vulnerability Disclosure
   slug: hmcts-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4

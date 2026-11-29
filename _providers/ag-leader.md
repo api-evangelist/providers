@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ag Leader provides an AgFiniti API for transfer of files to and from its cloud-based AgFiniti system, alongside file components (DLLs) for reading and writing its proprietary file formats; access is r
@@ -121,6 +125,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/ag-leader-technology
+- group: other
+  href: https://artifacts.apis.io/ag-leader/privacy/ag-leader-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ag-leader-privacy-policy.yml
 created: '2026-10-18'
 description: Ag Leader Technology is an American precision agriculture company founded in 1992 by Al Myers that makes displays and data management (InCommand Go, AgFiniti cloud, SMS software), GPS receivers and machine guidance (SteerCommand Z2, SteadySteer), planter, applicator and combine yield-monitoring technology, plus precision turf equipment. For third-party developers it provides file components (DLLs) for reading and writing its proprietary file formats and an AgFiniti API for transferring files to and from its cloud, with access requested via its Developers page.
 image: https://www.agleader.com/wp-content/uploads/2024/04/Ag-Leader-Logo1-1.png
@@ -132,12 +141,12 @@ network: true
 overview: 'Ag Leader is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, Precision Agriculture, Farm Data, and GPS Guidance.
 
 
-  Ag Leader''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, support, and 11 more developer resources.'
+  Ag Leader''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, support, and 12 more developer resources.'
 plans:
 - name: Ag Leader Plans Pricing
   plan_count: 0
   slug: ag-leader-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Ag Leader Rate Limits
@@ -149,22 +158,33 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.3
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 22.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 50.0
     discoverability: 64.3
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -176,7 +196,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.8
+  previous_composite: 23.6
   provenance:
     conformance: unknown
     mcp: derived
@@ -185,10 +205,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

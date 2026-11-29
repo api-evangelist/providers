@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Sungkyunkwan University's institutional identity provider, publishing machine-readable SAML 2.0 metadata through the KAFE (Korea Access Federation) aggregate and interfederated internationally through
@@ -154,6 +158,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/skku/terms/skku-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skku-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skku/privacy/skku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skku-privacy-policy.yml
 coverage:
   detail: 'Re-profiled 2026-09-01 under the university pipeline, with the operator axis settled before anything was saved. Sungkyunkwan University publishes no public, documented developer API and no open-data portal, and that absence was established by negative probe rather than assumed: api.skku.edu, developer.skku.edu, data.skku.edu, open.skku.edu, research.skku.edu, repository.skku.edu, dspace.skku.edu, scholarworks.skku.edu, hpc.skku.edu and status.skku.edu all fail to resolve, and www.skku.edu returns 404 for llms.txt, .well-known/security.txt and .well-known/openid-configuration. Every consumable system SKKU runs is behind enrolment authentication — Kingo Portal SSO, iCampus, sugang.skku.edu course registration, the library discovery layer — which is why the state is `gated` rather than `none`: real surfaces exist, and none of them is reachable without credentials. The two exceptions were probed and are recorded: the SAML 2.0 identity provider metadata for kafe.skku.edu, which is
     public and machine-readable through the eduGAIN aggregate, and the OAI-PMH 2.0 provider at pure.skku.edu, which is public and unauthenticated but is an Elsevier Pure tenancy and is credited as such, not as SKKU engineering. The Pure Web Service itself (pure.skku.edu/ws/api) returns 401 and its documentation canonicalises to api.elsevierpure.com, so even the tenant has no publicly reachable programmable interface there. Deliberate exclusions, each with a reason: github.com/GDG-SKKU is a Google Developer Group student chapter publishing student project code, not SKKU''s engineering, so the previous profile''s institutional GitHub pointer has been removed rather than re-credited; github.com/skku exists but holds zero repositories and carries no name, description or website, so it is not evidence of an institutional presence; skku.dcollection.net is a KERIS dCollection tenancy whose robots.txt disallows all crawling and whose /oai, /srv/oai and /oai/request paths return the site''s HTML
@@ -246,7 +260,7 @@ description: 'Sungkyunkwan University (SKKU) is a private research university in
 finops:
 - has_sources: true
   method: generated
-  name: Skku Finops
+  name: Sungkyunkwan University Finops
   primary_unit: ''
   service_category: Education
   slug: skku-finops
@@ -268,21 +282,32 @@ overview: 'Sungkyunkwan University is listed with 6 APIs on the [APIs.io](https:
   The Sungkyunkwan University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Sungkyunkwan University''s developer surface includes documentation, support, code examples, authentication, and 17 more developer resources.'
+  Sungkyunkwan University''s developer surface includes documentation, support, code examples, authentication, and 19 more developer resources.'
 plans:
-- name: Skku Plans Pricing
+- name: Sungkyunkwan University Plans Pricing
   plan_count: 2
   slug: skku-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Skku Rate Limits
+  name: Sungkyunkwan University Rate Limits
   slug: skku-rate-limits
 score:
   band: thin
-  composite: 26.8
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 26.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.45
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -290,12 +315,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 20.4
+    contract_quality: 23.9
     developer_ergonomics: 26.2
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +328,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 26.8
+  previous_composite: 27.4
   provenance:
     conformance: first-party
   regulatory:
@@ -311,9 +336,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -322,11 +347,11 @@ score:
 screenshot: https://apis.io/screenshots/skku/skku-2026-06-20T194017.png
 security:
 - kind: authentication
-  name: Skku Authentication
+  name: Sungkyunkwan University Authentication
   slug: skku-authentication
   summary_line: saml2 · 1 scheme
 - kind: domain-security
-  name: Skku Domain Security
+  name: Sungkyunkwan University Domain Security
   slug: skku-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: skku

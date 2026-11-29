@@ -19,7 +19,7 @@ name: Omniture
 nav: Providers
 network: true
 overview: Omniture is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Web Analytics, Marketing, and Adobe.
-random_paper: 19
+random_paper: 25
 slug: omniture
 tags:
 - Company
@@ -28,5 +28,5 @@ tags:
 - Marketing
 - Adobe
 - Acquired
-- SiteCatalyst
+- Site Catalyst
 ---

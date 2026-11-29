@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: Support
   url: https://www.pitproauto.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/pitpro-automation/terms/pitpro-automation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pitpro-automation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pitpro-automation/privacy/pitpro-automation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pitpro-automation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pitpro-automation/eligibility/pitpro-automation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pitpro-automation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pitpro-automation/ai-preferences/pitpro-automation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pitpro-automation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pitpro-automation/data-license/pitpro-automation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pitpro-automation-data-license.yml
 created: '2026-07-17'
 description: PitPro Automation is a fleet-maintenance technology company building automated tire-service systems that perform full tire changes and rotations on commercial fleet vehicles in under fifteen minutes. Targeting Class 2 and smaller vehicles, the company serves last-mile delivery, rideshare, utility, telecom, moving, and government fleets with in-bay automation, 24/7 monitoring, and field support. Backed by Bloomberg Beta, PitPro is a hardware-and-software provider focused on reducing fleet downtime; it currently publishes no public API, developer portal, or SDK.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pitpro-automation.png
@@ -72,13 +101,24 @@ network: true
 overview: 'PitPro Automation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fleet Maintenance, Automotive, Automation, and Robotics.
 
 
-  PitPro Automation''s developer surface includes support and 4 more developer resources.'
-random_paper: 4
+  PitPro Automation''s developer surface includes support and 9 more developer resources.'
+random_paper: 10
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.07
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +150,7 @@ score:
 screenshot: https://apis.io/screenshots/pitpro-automation/pitpro-automation-2026-09-02T151326.png
 security:
 - kind: domain-security
-  name: Pitpro Automation Domain Security
+  name: PitPro Automation Domain Security
   slug: pitpro-automation-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: pitpro-automation

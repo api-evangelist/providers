@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -59,101 +63,372 @@ apis:
   baseurl_source: spec_template
   description: Administrative endpoints for managing users. Requires service_role key.
   name: Supabase Admin API
+  phrasing_intents:
+  - id: adminListUsers
+    intent: List all users in the project
+    question: How do I see every user in my Supabase project?
+  - id: adminCreateUser
+    intent: Create a user without email confirmation
+    question: How do I create a user without sending them an email confirmation?
+  - id: adminGetUser
+    intent: Get a user by ID
+    question: How do I look up a single user's profile by UUID?
+  - id: adminUpdateUser
+    intent: Update a user's profile or role
+    question: How do I change a user's email or password?
+  - id: adminDeleteUser
+    intent: Permanently delete a user
+    question: How do I permanently remove a user and all their data?
+  - id: inviteUser
+    intent: Invite a user by email
+    question: How do I invite someone to sign up with an email link?
+  phrasing_ops: 6
   slug: supabase-admin-api
 - baseURL_template: https://{project_ref}.supabase.co/auth/v1
   baseurl_source: spec_template
   description: User signup, signin, and token management endpoints.
   name: Supabase Authentication API
+  phrasing_intents:
+  - id: signUp
+    intent: Sign up a new user
+    question: How do I create a new user account with an email and password?
+  - id: signIn
+    intent: Sign in a user and get session tokens
+    question: How do I authenticate a user and get an access and refresh token?
+  - id: sendOtp
+    intent: Send a one-time password
+    question: How do I send a one-time password to a user's email or phone?
+  - id: sendMagicLink
+    intent: Send a magic link for passwordless login
+    question: How do I send a magic link to a user's email for passwordless login?
+  - id: recoverPassword
+    intent: Send a password recovery email
+    question: How do I send a password reset link to a user?
+  - id: verifyOtp
+    intent: Verify an OTP or token hash
+    question: How do I verify a one-time password a user received by email or SMS?
+  - id: verifyOtpRedirect
+    intent: Verify an OTP from a magic link redirect
+    question: How do I verify a magic link token hash from a redirect URL?
+  - id: signOut
+    intent: Sign out a user and invalidate their session
+    question: How do I sign a user out and invalidate their refresh token?
+  phrasing_ops: 8
   slug: supabase-authentication-api
 - baseURL_template: https://{project_ref}.supabase.co/storage/v1
   baseurl_source: spec_template
   description: Manage storage buckets that organize files and folders. Buckets can be public or private and have configurable file size limits and allowed MIME types.
   name: Supabase Buckets API
+  phrasing_intents:
+  - id: listBuckets
+    intent: List storage buckets
+    question: Which storage buckets exist in my Supabase project?
+  - id: createBucket
+    intent: Create a storage bucket
+    question: How do I create a new bucket to store images?
+  - id: getBucket
+    intent: Get a storage bucket's details
+    question: What visibility and file size limit does a bucket have?
+  - id: updateBucket
+    intent: Update a storage bucket
+    question: How do I make an existing bucket public?
+  - id: deleteBucket
+    intent: Delete an empty storage bucket
+    question: How do I delete a bucket that has no files left?
+  - id: emptyBucket
+    intent: Empty a storage bucket
+    question: How do I clear all files out of a bucket without deleting it?
+  phrasing_ops: 6
   slug: supabase-buckets-api
 - baseURL_template: https://{project_ref}.supabase.co/auth/v1
   baseurl_source: spec_template
   description: Server configuration and settings endpoints.
   name: Supabase Configuration API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get the auth server settings
+    question: Which OAuth providers are enabled on my auth server?
+  phrasing_ops: 1
   slug: supabase-configuration-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Manage database configurations, migrations, and extensions.
   name: Supabase Database API
+  phrasing_intents:
+  - id: listDatabaseMigrations
+    intent: List a project's database migrations
+    question: Which migrations have been applied to my Supabase project's database?
+  - id: createDatabaseMigration
+    intent: Run a new database migration
+    question: How do I run a new SQL migration on my Supabase project?
+  phrasing_ops: 2
   slug: supabase-database-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Configure custom domains and vanity subdomains for projects.
   name: Supabase Domains API
+  phrasing_intents:
+  - id: getCustomHostname
+    intent: Get a project's custom domain status
+    question: Is my custom domain verified yet?
+  - id: activateCustomHostname
+    intent: Activate a custom domain
+    question: How do I point my own domain at a Supabase project?
+  - id: removeCustomHostname
+    intent: Remove a custom domain
+    question: How do I stop using my custom domain and go back to the default subdomain?
+  - id: getVanitySubdomain
+    intent: Get a project's vanity subdomain
+    question: What vanity subdomain is set on my project?
+  - id: activateVanitySubdomain
+    intent: Activate a vanity subdomain
+    question: How do I get a project subdomain like myproject.supabase.co?
+  - id: removeVanitySubdomain
+    intent: Remove a vanity subdomain
+    question: How do I stop using my vanity subdomain?
+  phrasing_ops: 6
   slug: supabase-domains-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Deploy and manage Edge Functions for serverless compute at the edge.
   name: Supabase Functions API
+  phrasing_intents:
+  - id: listFunctions
+    intent: List a project's Edge Functions
+    question: Which Edge Functions are deployed to my project?
+  - id: createFunction
+    intent: Deploy a new Edge Function
+    question: How do I deploy a new serverless function to my project?
+  - id: getFunction
+    intent: Get an Edge Function
+    question: What is the status and version of one function?
+  - id: updateFunction
+    intent: Update an Edge Function
+    question: Can I change the code of an existing function?
+  - id: deleteFunction
+    intent: Delete an Edge Function
+    question: How do I permanently remove a function from my project?
+  phrasing_ops: 5
   slug: supabase-functions-api
 - baseURL_template: https://{project_ref}.supabase.co/functions/v1
   baseurl_source: spec_template
   description: Invoke deployed Edge Functions via HTTP requests. Each function is accessible at its own URL path based on its slug.
   name: Supabase Invocation API
+  phrasing_intents:
+  - id: invokeEdgeFunctionGet
+    intent: Invoke an Edge Function with a GET request
+    question: How do I call a deployed Edge Function with a GET request?
+  - id: invokeEdgeFunctionPost
+    intent: Invoke an Edge Function with a POST request
+    question: How do I invoke an Edge Function that needs a request body?
+  phrasing_ops: 2
   slug: supabase-invocation-api
 - baseURL_template: https://{project_ref}.supabase.co/auth/v1
   baseurl_source: spec_template
   description: Multi-factor authentication enrollment and verification endpoints.
   name: Supabase MFA API
+  phrasing_intents:
+  - id: enrollMfaFactor
+    intent: Enroll a multi-factor authentication factor
+    question: How do I set up a TOTP authenticator app for my account?
+  - id: challengeMfaFactor
+    intent: Start a multi-factor authentication challenge
+    question: How do I prompt my authenticator app for a code?
+  - id: verifyMfaFactor
+    intent: Verify an MFA code
+    question: How do I confirm the code my authenticator app gave me?
+  phrasing_ops: 3
   slug: supabase-mfa-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Manage network restrictions, bans, and SSL enforcement.
   name: Supabase Network API
+  phrasing_intents:
+  - id: listNetworkBans
+    intent: List IP addresses banned from a project
+    question: Which IP addresses are currently blocked from my project?
+  - id: removeNetworkBans
+    intent: Unban IP addresses from a project
+    question: How do I let a banned IP address connect to my project again?
+  - id: getNetworkRestrictions
+    intent: Get a project's database network restrictions
+    question: Which IP ranges are allowed to connect to my project's database?
+  - id: updateNetworkRestrictions
+    intent: Set allowed IP ranges for a project
+    question: How do I restrict my database to only certain IP ranges?
+  phrasing_ops: 4
   slug: supabase-network-api
 - baseURL_template: https://{project_ref}.supabase.co/storage/v1
   baseurl_source: spec_template
   description: Upload, download, move, copy, and delete files within storage buckets.
   name: Supabase Objects API
+  phrasing_intents:
+  - id: uploadObject
+    intent: Upload a file to storage
+    question: How do I upload an image or document to a storage bucket?
+  - id: updateObject
+    intent: Replace a file in storage
+    question: How do I overwrite an existing file in a Supabase storage bucket?
+  - id: deleteObject
+    intent: Delete a file from storage
+    question: How do I permanently remove a file from a bucket?
+  - id: downloadAuthenticatedObject
+    intent: Download a private file
+    question: How do I download a file from a private storage bucket?
+  - id: downloadPublicObject
+    intent: Download a public file
+    question: How do I download a file from a public storage bucket?
+  - id: createSignedUrl
+    intent: Generate a time-limited link to a private file
+    question: How do I share a private file temporarily without giving out my account?
+  - id: listObjects
+    intent: List files in a bucket
+    question: Which files are in a storage bucket?
+  - id: moveObject
+    intent: Move or rename a file
+    question: How do I move a file to a different folder or bucket?
+  phrasing_ops: 9
   slug: supabase-objects-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Manage organizations including membership, billing, and settings.
   name: Supabase Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations I belong to
+    question: Which Supabase organizations does my account belong to?
+  - id: createOrganization
+    intent: Create a new organization
+    question: How do I create a new organization to group my projects?
+  - id: listOrganizationMembers
+    intent: List members of an organization
+    question: Who are the members of an organization and what roles do they have?
+  phrasing_ops: 3
   slug: supabase-organizations-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Manage Supabase projects including creation, configuration, pausing, restoring, and deletion.
   name: Supabase Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my Supabase projects
+    question: Which Supabase projects do I have access to across all my organizations?
+  - id: createProject
+    intent: Create a new project
+    question: How do I create a new Supabase project in an organization?
+  - id: getProject
+    intent: Get a project's details
+    question: What region and status is a project in?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I permanently delete a project and its data?
+  - id: getProjectApiKeys
+    intent: Get a project's API keys
+    question: Where do I find the anon and service_role API keys for a project?
+  - id: getProjectHealth
+    intent: Check a project's health
+    question: Is the database, Auth and Storage in my project up?
+  - id: pauseProject
+    intent: Pause a project to stop costs
+    question: How do I pause a project so it stops incurring compute costs?
+  - id: restoreProject
+    intent: Restore a paused project
+    question: How do I bring a paused project back online?
+  phrasing_ops: 8
   slug: supabase-projects-api
 - baseURL_template: https://{project_ref}.supabase.co/storage/v1
   baseurl_source: spec_template
   description: Serve and transform stored files including image resizing and format conversion.
   name: Supabase Rendering API
+  phrasing_intents:
+  - id: renderAuthenticatedImage
+    intent: Render a private image with on-the-fly transforms
+    question: How do I resize a private image stored in a private bucket?
+  - id: renderPublicImage
+    intent: Render a public image with on-the-fly transforms
+    question: How do I serve a public image resized to a certain width?
+  phrasing_ops: 2
   slug: supabase-rendering-api
 - baseURL_template: https://{project_ref}.supabase.co/rest/v1
   baseurl_source: spec_template
   description: Invoke PostgreSQL functions via remote procedure calls.
   name: Supabase RPC API
+  phrasing_intents:
+  - id: invokeFunction
+    intent: Call a PostgreSQL function
+    question: How do I run a stored procedure in my Supabase database over REST?
+  phrasing_ops: 1
   slug: supabase-rpc-api
 - baseURL: https://api.supabase.com/v1
   baseurl_source: spec
   description: Manage project secrets used by Edge Functions and other services.
   name: Supabase Secrets API
+  phrasing_intents:
+  - id: listSecrets
+    intent: List a project's secrets
+    question: Which secrets are stored in my Supabase project?
+  - id: createSecrets
+    intent: Create project secrets
+    question: How do I add new secrets to my project?
+  - id: deleteSecrets
+    intent: Delete project secrets
+    question: How do I remove secrets from my project?
+  phrasing_ops: 3
   slug: supabase-secrets-api
 - baseURL_template: https://{project_ref}.supabase.co/auth/v1
   baseurl_source: spec_template
   description: SAML-based single sign-on endpoints.
   name: Supabase SSO API
+  phrasing_intents:
+  - id: samlAcs
+    intent: Complete SAML single sign-on
+    question: How does a user finish logging in after the identity provider sends a SAML assertion?
+  phrasing_ops: 1
   slug: supabase-sso-api
 - baseURL_template: https://{project_ref}.supabase.co/rest/v1
   baseurl_source: spec_template
   description: CRUD operations on database tables. Paths are auto-generated based on your database schema.
   name: Supabase Tables API
+  phrasing_intents:
+  - id: selectRows
+    intent: Query rows from a table
+    question: How do I fetch rows from a table with PostgREST?
+  - id: insertRows
+    intent: Insert rows into a table
+    question: How do I insert new rows into a table?
+  - id: updateRows
+    intent: Update rows in a table
+    question: How do I update rows in a table?
+  - id: deleteRows
+    intent: Delete rows from a table
+    question: How do I delete rows from a table?
+  phrasing_ops: 4
   slug: supabase-tables-api
 - baseURL_template: https://{project_ref}.supabase.co/auth/v1
   baseurl_source: spec_template
   description: Endpoints for managing the currently authenticated user profile.
   name: Supabase User Management API
+  phrasing_intents:
+  - id: getUser
+    intent: Get the current user
+    question: Who am I signed in as right now?
+  - id: updateUser
+    intent: Update the current user
+    question: How do I change my own email or phone number?
+  phrasing_ops: 2
   slug: supabase-user-management-api
 - baseURL_template: https://{project_ref}.supabase.co/auth/v1
   baseurl_source: spec_template
   description: OAuth social login provider endpoints.
   name: Supabase O Auth API
+  phrasing_intents:
+  - id: authorizeOAuth
+    intent: Start OAuth login with a provider
+    question: How do I send a user to an OAuth provider to sign in?
+  - id: oauthCallback
+    intent: Complete the OAuth login callback
+    question: What happens after the user returns from the OAuth provider?
+  phrasing_ops: 2
   slug: supabase-oauth-api
 artifact_total: 85
 asyncapis:
@@ -326,6 +601,11 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/supabase/agent-skills
+- group: other
+  href: https://artifacts.apis.io/supabase/compliance/supabase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/supabase-compliance.yml
 created: '2026-05-02'
 description: Supabase is an open-source Firebase alternative that provides a suite of backend services built on top of PostgreSQL. It offers a managed PostgreSQL database with auto-generated REST and GraphQL APIs via PostgREST, real-time data subscriptions via WebSockets, user authentication with JWT (GoTrue), file storage with S3-compatible object storage, edge compute via globally distributed TypeScript functions on the Deno runtime, and a management API for programmatic control of projects and organizations. Supabase is available as a fully managed cloud service (app.supabase.com) and as a self-hosted open-source deployment.
 examples:
@@ -389,13 +669,13 @@ modified: '2026-09-16'
 name: Supabase
 nav: Providers
 network: true
-overview: 'Supabase publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Realtime API, Admin API, Authentication API, and 18 more. Tagged areas include Backend-as-a-Service, PostgreSQL, Open Source, Authentication, and Real-Time.
+overview: 'Supabase publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Realtime API, Admin API, Authentication API, and 18 more. Tagged areas include Backend-as-a-Service, PostgreSQL, Open Source, Authentication, and Real-Time.
 
 
   The Supabase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Supabase''s developer surface includes authentication, documentation, pricing, engineering blog, and 16 more developer resources.'
+  Supabase''s developer surface includes authentication, documentation, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Supabase Plans Pricing
   plan_count: 17
@@ -403,7 +683,7 @@ plans:
 - name: Supabase Price Estimates
   plan_count: 0
   slug: supabase-price-estimates
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 8
   name: Supabase Rate Limits
@@ -446,9 +726,26 @@ rules:
   slug: supabase-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 47.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -456,13 +753,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 63.2
-    developer_ergonomics: 32.6
-    discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 49.1
+    contract_quality: 64.8
+    developer_ergonomics: 35.0
+    discoverability: 71.7
+    operational_transparency: 40.5
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     contracts:
@@ -477,8 +774,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

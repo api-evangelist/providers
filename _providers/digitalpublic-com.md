@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 95
+- acting_count: 94
   human_in_the_loop: 3
-  name: Digitalpublic Com Agentic Access
+  name: digitalpublic-com Agentic Access
   operation_count: 115
   slug: digitalpublic-com-agentic-access
-  summary_line: 115 operations · 95 acting · 3 human-in-the-loop
+  summary_line: 115 operations · 94 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://platform.digitalpublic.com
@@ -279,71 +283,76 @@ apis:
   slug: digitalpublic-com-wordpress-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Capabilities API from digitalpublic-com — 1 operation(s) for capabilities.
+  description: The Capabilities API from digitalpublic-com, for capabilities.
   name: digitalpublic-com Capabilities API
   slug: digitalpublic-com-capabilities-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Catalog API from digitalpublic-com — 1 operation(s) for catalog.
+  description: The Catalog API from digitalpublic-com, for catalog.
   name: digitalpublic-com Catalog API
   slug: digitalpublic-com-catalog-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Catalog Validation API from digitalpublic-com — 1 operation(s) for catalog validation.
+  description: The Catalog Validation API from digitalpublic-com, for catalog validation.
   name: digitalpublic-com Catalog Validation API
   slug: digitalpublic-com-catalog-validation-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Checkout Intents API from digitalpublic-com — 3 operation(s) for checkout intents.
+  description: The Checkout Intents API from digitalpublic-com, for checkout intents.
   name: digitalpublic-com Checkout Intents API
   slug: digitalpublic-com-checkout-intents-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Company API from digitalpublic-com — 1 operation(s) for company.
+  description: The Company API from digitalpublic-com, for company.
   name: digitalpublic-com Company API
   slug: digitalpublic-com-company-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Fit Assessments API from digitalpublic-com — 1 operation(s) for fit assessments.
+  description: The Fit Assessments API from digitalpublic-com, for fit assessments.
   name: digitalpublic-com Fit Assessments API
   slug: digitalpublic-com-fit-assessments-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Projects API from digitalpublic-com — 2 operation(s) for projects.
+  description: The Projects API from digitalpublic-com, for projects.
   name: digitalpublic-com Projects API
   slug: digitalpublic-com-projects-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Readiness API from digitalpublic-com — 1 operation(s) for readiness.
+  description: The Readiness API from digitalpublic-com, for readiness.
   name: digitalpublic-com Readiness API
   slug: digitalpublic-com-readiness-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Roi API from digitalpublic-com — 1 operation(s) for roi.
+  description: The Roi API from digitalpublic-com, for roi.
   name: digitalpublic-com Roi API
   slug: digitalpublic-com-roi-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Status API from digitalpublic-com — 1 operation(s) for status.
+  description: The Status API from digitalpublic-com, for status.
   name: digitalpublic-com Status API
   slug: digitalpublic-com-status-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Trials API from digitalpublic-com — 3 operation(s) for trials.
+  description: The Trials API from digitalpublic-com, for trials.
   name: digitalpublic-com Trials API
   slug: digitalpublic-com-trials-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Trust API from digitalpublic-com — 1 operation(s) for trust.
+  description: The Trust API from digitalpublic-com, for trust.
   name: digitalpublic-com Trust API
   slug: digitalpublic-com-trust-api
 - baseURL: https://platform.digitalpublic.com/api/commercial
   baseurl_source: declared
-  description: The Use Cases API from digitalpublic-com — 1 operation(s) for use cases.
+  description: The Use Cases API from digitalpublic-com, for use cases.
   name: digitalpublic-com Use Cases API
   slug: digitalpublic-com-use-cases-api
-artifact_total: 67
+artifact_total: 68
 common:
+- group: agent
+  href: https://artifacts.apis.io/digitalpublic-com/mcp/digitalpublic-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/digitalpublic-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/digitalpublic-com/agentic-access/digitalpublic-com-agentic-access.yml
   title: ''
@@ -494,6 +503,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/digitalpublic/workspace
+- group: commercial
+  href: https://artifacts.apis.io/digitalpublic-com/terms/digitalpublic-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digitalpublic-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digitalpublic-com/privacy/digitalpublic-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digitalpublic-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/digitalpublic-com/ai-preferences/digitalpublic-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/digitalpublic-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/digitalpublic-com/data-license/digitalpublic-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digitalpublic-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -507,6 +536,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: DigitalPublic.com is a technology company focused on providing public data APIs that enable developers to access a wide range of civic, demographic, and governmental information. Their platform aggregates data from multiple public sources, standardizes it, and offers it through RESTful endpoints, supporting use cases such as research, analytics, and application development. The company emphasizes transparency, open data principles, and easy integration for developers building public sector solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: digitalpublic-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: digitalpublic-com-finops
+  template: false
 image: https://digitalpublic.com/social/digitalpublic-og-es-v3.png
 json_schemas:
 - name: AgentRequest
@@ -525,18 +562,18 @@ modified: '2026-10-30'
 name: digitalpublic-com
 nav: Providers
 network: true
-overview: 'digitalpublic-com publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including AEO API, Agent API, Analytics API, and 55 more. Tagged areas include Company, Data, Public, and Civic.
+overview: 'digitalpublic-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including AEO API, Agent API, Analytics API, and 55 more. Tagged areas include Company, Data, Public, and Civic.
 
 
   The digitalpublic-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  digitalpublic-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
+  digitalpublic-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
 plans:
-- name: Digitalpublic Com Plans Pricing
+- name: digitalpublic-com Plans Pricing
   plan_count: 4
   slug: digitalpublic-com-plans-pricing
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -551,30 +588,47 @@ rules:
     warn: 1
   slug: digitalpublic-com-rules
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 13.3
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.92
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.8
+    artifact_dirs: 31
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.2
+  delta: 1.2
   facets:
-    access_clarity: 57.9
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 36.9
-    discoverability: 64.3
-    operational_transparency: 13.2
+    contract_quality: 68.4
+    developer_ergonomics: 61.9
+    discoverability: 76.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.6
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -583,31 +637,31 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 58
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/digitalpublic-com/digitalpublic-com-2026-11-03T130725.png
 security:
 - kind: authentication
-  name: Digitalpublic Com Authentication
+  name: digitalpublic-com Authentication
   slug: digitalpublic-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Digitalpublic Com Domain Security
+  name: digitalpublic-com Domain Security
   slug: digitalpublic-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Digitalpublic Com Vulnerability Disclosure
+  name: digitalpublic-com Vulnerability Disclosure
   slug: digitalpublic-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: digitalpublic-com

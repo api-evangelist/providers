@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 16
   human_in_the_loop: 1
   name: Two Agentic Access
   operation_count: 34
   slug: two-agentic-access
-  summary_line: 34 operations · 17 acting · 1 human-in-the-loop
+  summary_line: 34 operations · 16 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.two.inc
@@ -72,12 +76,17 @@ apis:
   description: The Settlement report API from Two — 3 operation(s) for settlement report.
   name: Two Settlement report API
   slug: two-settlement-report-api
-artifact_total: 25
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Two Webhooks
   slug: two-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/two/capabilities/two-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/two-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -208,10 +217,18 @@ common:
   title: ''
   type: Press
   url: https://www.two.inc/company/two-in-the-press
+- group: other
+  href: https://artifacts.apis.io/two/privacy/two-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/two-privacy-policy.yml
 created: '2026-10-29'
 description: Two is the global B2B payments leader for SMBs and enterprises, offering instant net‑terms to improve cash flow, average order value, and conversions. The platform provides a suite of APIs for checkout, trade accounts, billing, marketplace, and more, enabling businesses to embed financing directly into their payment flows. Backed by Sequoia Capital, Two serves thousands of merchants worldwide with a focus on seamless integration and robust security.
 image: https://cdn.prod.website-files.com/67125812d0e0a2a3306a1206/68fb8312b3371671274c9163_Two%20Logo%20-%20navy_yellow%20(1).png
 json_schemas:
+- name: CreateMerchantAPIKeyResponseSchema
+  property_count: 10
+  slug: two-create-merchant-apikey-response-schema
 - name: CreateOrderIntentRequestSchema
   property_count: 13
   slug: two-create-order-intent-request-schema
@@ -224,12 +241,21 @@ json_schemas:
 - name: InvoiceDetailsWithStatusSchema
   property_count: 28
   slug: two-invoice-details-with-status-schema
+- name: MerchantAPIKeyResponseSchemaList
+  property_count: 0
+  slug: two-merchant-apikey-response-schema-list
+- name: MerchantAPIKeyResponseSchema
+  property_count: 9
+  slug: two-merchant-apikey-response-schema
 - name: OrderIntentResponseSchema
   property_count: 19
   slug: two-order-intent-response-schema
 - name: OrderResponseSchema
   property_count: 77
   slug: two-order-response-schema
+- name: PaginatedSettlementListCursorSchema
+  property_count: 2
+  slug: two-paginated-settlement-list-cursor-schema
 jsonld:
 - class_count: 112
   name: Two Context
@@ -240,14 +266,14 @@ modified: '2026-10-29'
 name: Two
 nav: Providers
 network: true
-overview: 'Two publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Key API, Invoice API, Order API, and 2 more. Tagged areas include Company, B2B Payments, Fintech, API Platform, and Checkout.
+overview: 'Two publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including API Key API, Invoice API, Order API, and 2 more. Tagged areas include Company, B2B Payments, Fintech, API Platform, and Checkout.
 
 
   The Two catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Two''s developer surface includes pricing, authentication, getting-started guide, documentation, API reference, support, and 22 more developer resources.'
-random_paper: 10
+  Two''s developer surface includes pricing, authentication, getting-started guide, documentation, API reference, support, and 24 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -263,23 +289,40 @@ rules:
   slug: two-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 19.5
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 70.1
-    developer_ergonomics: 35.1
-    discoverability: 74.1
-    operational_transparency: 18.4
-  previous_composite: 42.6
+    contract_quality: 73.1
+    developer_ergonomics: 56.5
+    discoverability: 75.0
+    operational_transparency: 16.7
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,9 +338,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

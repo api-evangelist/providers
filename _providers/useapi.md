@@ -14,21 +14,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,27 +40,28 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 57.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Cross-cutting account API for the useapi.net subscription itself — retrieve account details and the configured service accounts, set the default replyUrl webhook applied to every API, and query per-bo
   name: useapi.net Account Management API v2
   slug: account-v2
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v2
+  baseurl_source: contract
   description: The Account API from useapi.net — 4 operation(s) for account.
   name: useapi.net Account API
   slug: useapi-account-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v1/dreamina
+  baseurl_source: contract
   description: Dreamina API v1 by useapi.net
   name: useapi.net Dreamina API
   slug: useapi-dreamina-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v1/flowmusic
+  baseurl_source: contract
   description: FlowMusic API v1 by useapi.net
   name: useapi.net Flowmusic API
   slug: useapi-flowmusic-api
@@ -65,33 +70,33 @@ apis:
   description: Google Flow API v1 by useapi.net
   name: useapi.net Google Flow API
   slug: useapi-google-flow-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v2
+  baseurl_source: contract
   description: The Jobs API from useapi.net — 12 operation(s) for jobs.
   name: useapi.net Jobs API
   slug: useapi-jobs-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v1/kling
+  baseurl_source: contract
   description: Kling API v1 by useapi.net
   name: useapi.net Kling API
   slug: useapi-kling-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v1/mureka
+  baseurl_source: contract
   description: Mureka API v1 by useapi.net
   name: useapi.net Mureka API
   slug: useapi-mureka-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v2/pixverse
+  baseurl_source: contract
   description: PixVerse API v2 (web) by useapi.net
   name: useapi.net Pixverse API
   slug: useapi-pixverse-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v1/runwayml
+  baseurl_source: contract
   description: Runway API v1 by useapi.net
   name: useapi.net Runwayml API
   slug: useapi-runwayml-api
-- baseURL: https://api.useapi.net/v1/google-flow
-  baseurl_source: declared
+- baseURL: https://api.useapi.net/v1/tempolor
+  baseurl_source: contract
   description: TemPolor API v1 by useapi.net
   name: useapi.net Tempolor API
   slug: useapi-tempolor-api
@@ -163,6 +168,11 @@ collections:
   name: TemPolor API v1 by useapi.net
   slug: open-useapi-tempolor-v1
 common:
+- group: agent
+  href: https://artifacts.apis.io/useapi/mcp/useapi-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/useapi-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/useapi/plans/useapi-plans-pricing.yml
   title: ''
@@ -418,13 +428,33 @@ common:
   title: ''
   type: SwaggerHub
   url: https://app.swaggerhub.com/apis/useapi/Midjourney_API_v2/1.0
+- group: commercial
+  href: https://artifacts.apis.io/useapi/terms/useapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/useapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/useapi/privacy/useapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/useapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/useapi/eligibility/useapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/useapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/useapi/data-license/useapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/useapi-data-license.yml
 created: '2026-07-27'
 description: useapi.net is a third-party, unified REST API platform, in production since 2023, that fronts a set of consumer AI content-generation services — video, image, music, speech and face-swap models — behind one flat $15/month subscription and a single bearer-token API surface, so developers do not have to hold a separate developer account with each underlying provider. Thirteen services are exposed today (Google Flow, Flow Music, Google Vids, Gemini Notebook (NotebookLM), Meta Muse, Dreamina, Kling, MiniMax/Hailuo, Runway, PixVerse, Mureka, TemPolor and InsightFaceSwap), each as its own versioned REST API under api.useapi.net with its own native request/response shapes, and seven of them (Google Flow, Google Vids, Muse, Gemini Notebook, Kling, Mureka, Flow Music) also as hosted MCP servers (Streamable HTTP, Bearer token) listed in the official MCP Registry under net.useapi/*. useapi.net is an independent third-party service, not affiliated with Google, Meta or the other model vendors.
   The platform is built around bring-your-own-account access — the caller links one or more of their existing accounts on the underlying AI service and useapi.net performs automated multi-account load balancing, quarantine of rate-limited accounts, asynchronous job handling and replyUrl webhook callbacks on job completion or failure. It is positioned as substantially cheaper than the official first-party APIs of the services it wraps.
 finops:
 - has_sources: true
   method: derived
-  name: Useapi Finops
+  name: useapi.net Finops
   primary_unit: subscription
   service_category: ''
   slug: useapi-finops
@@ -457,18 +487,18 @@ modified: '2026-10-19'
 name: useapi.net
 nav: Providers
 network: true
-overview: 'useapi.net publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Dreamina API, Flowmusic API, and 13 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Image Generation.
+overview: 'useapi.net publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Dreamina API, Flowmusic API, and 13 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Image Generation.
 
 
   The useapi.net catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  useapi.net''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 49 more developer resources.'
+  useapi.net''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 54 more developer resources.'
 plans:
-- name: Useapi Plans Pricing
+- name: useapi.net Plans Pricing
   plan_count: 2
   slug: useapi-plans-pricing
-- name: Useapi Price Estimates
+- name: useapi.net Price Estimates
   plan_count: 0
   slug: useapi-price-estimates
 random_paper: 23
@@ -487,9 +517,26 @@ rules:
   slug: useapi-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.16
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -497,13 +544,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 21.8
     developer_ergonomics: 75.6
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 49.2
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.2
   provenance:
     conformance: derived
     contracts:
@@ -511,16 +564,16 @@ score:
       derived: 20
       marker_coverage: 90.9
       total: 22
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -528,11 +581,11 @@ score:
 screenshot: https://apis.io/screenshots/useapi/useapi-2026-08-17T082646.png
 security:
 - kind: authentication
-  name: Useapi Authentication
+  name: useapi.net Authentication
   slug: useapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Useapi Domain Security
+  name: useapi.net Domain Security
   slug: useapi-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 5

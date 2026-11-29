@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,21 +40,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aikstockdata Agentic Access
-  operation_count: 37
+  name: 한국주식데이터 (aikstockdata) Agentic Access
+  operation_count: 39
   slug: aikstockdata-agentic-access
-  summary_line: 37 operations
+  summary_line: 39 operations
 api_count: 2
 apis:
 - baseURL: https://aikstockdata.com/data/public
   baseurl_source: declared
+  conformant_ops: 0
   description: The Data API from 한국주식데이터 (aikstockdata) — 37 operation(s) for data.
   name: 한국주식데이터 (aikstockdata) Data API
   slug: aikstockdata-data-api
@@ -191,12 +196,27 @@ common:
   title: ''
   type: Support
   url: https://aikstockdata.com/about
+- group: commercial
+  href: https://artifacts.apis.io/aikstockdata/terms/aikstockdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aikstockdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aikstockdata/privacy/aikstockdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aikstockdata-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aikstockdata/data-license/aikstockdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aikstockdata-data-license.yml
 created: '2026-09-10'
 description: An automated Korean equities open-data publisher. Each trading day it compiles DART filings and T+1 (previous-session) closing prices for KOSPI/KOSDAQ/KONEX names and re-publishes them as machine-readable JSON/CSV files, refreshed once per trading day at 18:10 KST. Free, keyless, and unauthenticated, with a REST/static-file API (OpenAPI 3.1), a hosted MCP server, and an llms.txt.
 finops:
 - has_sources: true
   method: derived
-  name: Aikstockdata Finops
+  name: 한국주식데이터 (aikstockdata) Finops
   primary_unit: ''
   service_category: ''
   slug: aikstockdata-finops
@@ -239,21 +259,21 @@ modified: '2026-09-10'
 name: 한국주식데이터 (aikstockdata)
 nav: Providers
 network: true
-overview: '한국주식데이터 (aikstockdata) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Data API. Tagged areas include South Korea, Stock Market, Financial Data, Open Data, and Dart.
+overview: '한국주식데이터 (aikstockdata) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Data API. Tagged areas include South Korea, Stock Market, Financial Data, Open Data, and Dart.
 
 
   The 한국주식데이터 (aikstockdata) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  한국주식데이터 (aikstockdata)''s developer surface includes changelog, documentation, engineering blog, support, and 25 more developer resources.'
+  한국주식데이터 (aikstockdata)''s developer surface includes changelog, documentation, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Aikstockdata Plans Pricing
+- name: 한국주식데이터 (aikstockdata) Plans Pricing
   plan_count: 1
   slug: aikstockdata-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Aikstockdata Rate Limits
+  name: 한국주식데이터 (aikstockdata) Rate Limits
   slug: aikstockdata-rate-limits
 rules:
 - authorship: generated
@@ -270,22 +290,33 @@ rules:
   slug: aikstockdata-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 49.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.03
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 53.2
     catalog_earned_first_party: 8.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 56.1
+    contract_quality: 57.3
     developer_ergonomics: 58.9
-    discoverability: 70.8
-    operational_transparency: 31.6
+    discoverability: 78.3
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,14 +324,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 48.5
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 1
     mcp: first-party
     skills: derived
@@ -309,9 +340,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -320,11 +351,11 @@ score:
 screenshot: https://apis.io/screenshots/aikstockdata/aikstockdata-2026-10-11T093311.png
 security:
 - kind: authentication
-  name: Aikstockdata Authentication
+  name: 한국주식데이터 (aikstockdata) Authentication
   slug: aikstockdata-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aikstockdata Domain Security
+  name: 한국주식데이터 (aikstockdata) Domain Security
   slug: aikstockdata-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2
@@ -346,7 +377,7 @@ tags:
 - Filings
 - Stocks
 - MCP
-- Llms.txt
+- llms.txt
 - OpenAPI
 website: https://aikstockdata.com/
 ---

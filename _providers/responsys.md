@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 46
+  human_in_the_loop: 0
+  name: Responsys Agentic Access
+  operation_count: 88
+  slug: responsys-agentic-access
+  summary_line: 88 operations · 46 acting
 api_count: 2
 apis:
 - description: The Event Notification API pushes real-time campaign event data to a customer-owned callback URL. Register a callback, verify it, then subscribe it to any of the 26 supported event types across email,
@@ -172,7 +183,7 @@ apis:
   description: Trigger SMS messages to existing members of a profile list.
   name: Responsys Trigger SMS Message API
   slug: responsys-trigger-sms-message-api
-artifact_total: 41
+artifact_total: 79
 asyncapis:
 - description: ''
   name: Responsys Event Notification Webhooks
@@ -182,6 +193,67 @@ collections:
   name: REST API for Oracle Responsys Marketing Cloud Service
   slug: open-responsys
 common:
+- group: agent
+  href: https://artifacts.apis.io/responsys/agentic-access/responsys-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/responsys-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/responsys/finops/responsys-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/responsys-finops.yml
+- group: design
+  href: https://artifacts.apis.io/responsys/rules/responsys-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/responsys-rules.yml
+- group: design
+  href: https://artifacts.apis.io/responsys/json-ld/responsys-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/responsys-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/responsys/vocabulary/responsys-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/responsys-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/responsys/lifecycle/responsys-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/responsys-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/responsys/hosts/responsys-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/responsys-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/responsys/integrations/responsys-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/responsys-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/responsys/vendors/responsys-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/responsys-vendors.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.oracle.com/cloud/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.oracle.com/news/announcement/oracle-ai-agents-help-marketing-sales-and-service-leaders-enhance-cx-2026-02-10/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.oracle.com/human-capital-management/taleo/signin/
 - group: other
   href: https://artifacts.apis.io/responsys/capabilities/responsys-capability-edges.yml
   title: ''
@@ -329,11 +401,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/responsys/llms/responsys-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/responsys-llms.txt
 created: '2026-07-17'
 description: Oracle Responsys (Oracle Responsys Campaign Management) is a B2C cross-channel marketing orchestration platform, originally founded as Responsys and acquired by Oracle in 2014, now part of Oracle Marketing. It lets marketing teams design and deliver targeted, personalized customer experiences across email, mobile push, SMS, MMS, web push, display, and web channels, unifying data from disparate sources into precisely targeted audiences delivered in near real-time. Responsys exposes a REST API (v1.3, published as a Swagger 2.0 document with 88 operations), an asynchronous AFTM API, an Event Notification webhook API covering 26 campaign event types, and a legacy SOAP API — managing profile lists and recipients, profile extension tables, supplemental tables, campaigns and schedules, programs, folders, the content library, triggered email/SMS/push messages, events, and account settings. This profile catalogs the public Oracle Responsys developer surface for the API Evangelist network.
 finops:
@@ -345,23 +412,137 @@ finops:
   slug: responsys-finops
   template: true
 image: https://www.oracle.com/asset/web/favicons/favicon-192.png
+json_schemas:
+- name: Add Email Domain Rules Request
+  property_count: 3
+  slug: responsys-add-email-domain-request
+- name: bulk profile Extension Recipients
+  property_count: 3
+  slug: responsys-bulk-profile-extension-recipients
+- name: Campaign Proof List Request
+  property_count: 2
+  slug: responsys-campaign-proof-list-attribute-request
+- name: Email or Push Campaign Schedule
+  property_count: 4
+  slug: responsys-campaign-schedule
+- name: Content Library Document Images
+  property_count: 2
+  slug: responsys-cl-doc-images
+- name: Content Library Documents
+  property_count: 2
+  slug: responsys-cl-docs
+- name: Content Library Folders
+  property_count: 1
+  slug: responsys-cl-folders
+- name: Content Library Media Files
+  property_count: 2
+  slug: responsys-cl-items
+- name: copy content document Request
+  property_count: 1
+  slug: responsys-copy-content-item-request
+- name: copy content document Request
+  property_count: 1
+  slug: responsys-copy-content-request
+- name: Create Folder Request
+  property_count: 1
+  slug: responsys-create-folder-request
+- name: Create Profile List Request model
+  property_count: 5
+  slug: responsys-create-profile-list-request
+- name: Delete List Recipients
+  property_count: 2
+  slug: responsys-delete-list-recipients-request
+- name: Edit Access Attributes Request
+  property_count: 1
+  slug: responsys-edit-access-attributes-request
+- name: exit-program-enactments-request
+  property_count: 2
+  slug: responsys-exit-program-enactments-request
+- name: Profile Extension
+  property_count: 2
+  slug: responsys-list-extensions
+- name: Merge Org List Recipients
+  property_count: 4
+  slug: responsys-merge-org-list-recipients
+- name: Merge Trigger Email
+  property_count: 2
+  slug: responsys-merge-trigger-email
+- name: Merge Trigger Email With Attachments
+  property_count: 2
+  slug: responsys-merge-trigger-email-with-attachments
+- name: Merge Trigger SMS
+  property_count: 2
+  slug: responsys-merge-trigger-sms
+- name: Profile Extension Recipients
+  property_count: 4
+  slug: responsys-profile-extension-recipients
+- name: Profile List Recipients
+  property_count: 2
+  slug: responsys-profile-list-recipients
+- name: Retrieve List Recipients
+  property_count: 3
+  slug: responsys-retrieve-list-recipients-request
+- name: searchCampaigns-request
+  property_count: 3
+  slug: responsys-search-campaigns-request-body
+- name: Supplemental Table members with PK
+  property_count: 4
+  slug: responsys-supplemental-table-memberswithpk
+- name: Supplemental Table records
+  property_count: 4
+  slug: responsys-supplemental-table-records
+- name: create supplemental table Request
+  property_count: 3
+  slug: responsys-supplemental-table
+- name: Trigger Custom Event
+  property_count: 2
+  slug: responsys-trigger-custom-event
+- name: Trigger Email Message
+  property_count: 1
+  slug: responsys-trigger-email-message
+- name: Trigger Email Message With Attachments
+  property_count: 1
+  slug: responsys-trigger-email-message-with-attachments
+- name: Trigger Push Message
+  property_count: 1
+  slug: responsys-trigger-push-message
+- name: Trigger Rei Event
+  property_count: 2
+  slug: responsys-trigger-rei-event
+- name: Trigger SMS Message
+  property_count: 1
+  slug: responsys-trigger-sms-message
+- name: Update Email or Push Campaign Schedule Request
+  property_count: 2
+  slug: responsys-update-campaign-schedule-request
+- name: update-program-request
+  property_count: 2
+  slug: responsys-update-program-request
+- name: Update Supplemental Data Table Request
+  property_count: 2
+  slug: responsys-update-supp-request
+jsonld:
+- class_count: 86
+  name: Responsys Context
+  property_count: 154
+  slug: responsys-context
 layout: provider
 modified: '2026-09-16'
 name: Responsys
 nav: Providers
 network: true
-overview: 'Responsys publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Attachments API, Campaign Attributes API, and 24 more. Tagged areas include Company, Marketing, Email Marketing, Marketing Automation, and Campaign Management.
+overview: 'Responsys publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account API, Attachments API, Campaign Attributes API, and 24 more. Tagged areas include Company, Marketing, Email Marketing, Marketing Automation, and Campaign Management.
 
 
-  The Responsys catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Responsys catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Responsys'' developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, and 27 more developer resources.'
+  Responsys'' developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, changelog, and 38 more developer resources.'
 plans:
 - name: Responsys Plans Pricing
   plan_count: 0
   slug: responsys-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 7
   name: Responsys Rate Limits
@@ -380,30 +561,48 @@ rules:
     warn: 7
   slug: responsys-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.21
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 53.5
+    artifact_dirs: 37
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 9.3
   facets:
-    access_clarity: 36.8
-    contract_governance: 18.2
-    contract_quality: 43.4
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 53.6
     developer_ergonomics: 63.7
-    discoverability: 66.1
-    operational_transparency: 68.4
-  previous_composite: 50.8
+    discoverability: 67.9
+    operational_transparency: 76.2
+  previous_composite: 48.9
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 25
     mcp: derived
     skills: derived
@@ -413,9 +612,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -439,11 +638,11 @@ security:
   summary_line: SOC 1, SOC 2, SOC 3, ISO/IEC 27001, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR, FIPS 140, HITRUST, C5, IRAP
 skill_count: 4
 skills:
-- name: Manage Responsys profile lists, extensions and supplemental tables
+- name: manage-responsys-profile-lists-extensions-and-supplemental-table
   slug: responsys-manage-profile-data
-- name: Merge a recipient into a profile list and trigger a campaign email
+- name: merge-a-recipient-into-a-profile-list-and-trigger-a-campaign-ema
   slug: responsys-merge-and-trigger-email
-- name: Find, preview and schedule a Responsys campaign
+- name: find-preview-and-schedule-a-responsys-campaign
   slug: responsys-schedule-and-preview-campaign
 - name: Subscribe to Responsys event notifications (webhooks)
   slug: responsys-subscribe-to-event-notifications

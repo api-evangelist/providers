@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.legend.trade/ws
@@ -47,6 +51,7 @@ apis:
   slug: websocket
 - baseURL: https://api.legend.trade
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health and liveness.
   name: LegendTrade Health API
   slug: legendtrade-health-api
@@ -57,6 +62,7 @@ apis:
   slug: legendtrade-info-api
 - baseURL: https://api.legend.trade
   baseurl_source: declared
+  conformant_ops: 0
   description: Legend-specific market data extensions.
   name: LegendTrade Market Data API
   slug: legendtrade-market-data-api
@@ -179,6 +185,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/legendtrade/terms/legendtrade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/legendtrade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/legendtrade/privacy/legendtrade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/legendtrade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/legendtrade/eligibility/legendtrade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/legendtrade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/legendtrade/ai-preferences/legendtrade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/legendtrade-ai-preferences.yml
 created: '2026-07-17'
 description: 'Legend (legend.trade) is a competitive social trading platform — it describes itself as "the esports layer for trading". Users trade perpetual contracts across 500+ crypto, equity, and commodity markets with leverage, and the platform wraps that in game mechanics: Arena head-to-head duels with ELO ratings and wagers, clans, leaderboards, a social feed, referrals, and copy trading that mirrors top traders in a single tap. Orders placed on Legend execute on Hyperliquid''s on-chain order book, with Legend charging a builder-code platform fee on top of Hyperliquid''s volume-tiered maker/taker fees. Legend is available on iOS, Android, web, and through a Telegram bot. Its programmable surface is a Hyperliquid-compatible read API at api.legend.trade (a multiplexed POST /info endpoint, custom sparklines, and an authenticated wallet-registration surface) plus a subscription-based WebSocket carrying market-data and account channels. Legend is backed by Electric Capital.'
 image: https://www.legend.trade/images/og-image.png
@@ -187,14 +213,14 @@ modified: '2026-07-19'
 name: LegendTrade
 nav: Providers
 network: true
-overview: 'LegendTrade publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Legend WebSocket API, Health API, Info API, and 2 more. Tagged areas include Company, DeFi, Trading, Cryptocurrency, and Perpetual Futures.
+overview: 'LegendTrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Legend WebSocket API, Health API, Info API, and 2 more. Tagged areas include Company, DeFi, Trading, Cryptocurrency, and Perpetual Futures.
 
 
   The LegendTrade catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LegendTrade''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, pricing, authentication, and 14 more developer resources.'
-random_paper: 23
+  LegendTrade''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, pricing, authentication, and 18 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -210,9 +236,26 @@ rules:
   slug: legendtrade-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.74
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -220,13 +263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 55.8
+    contract_quality: 61.0
     developer_ergonomics: 51.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 42.4
+  previous_composite: 43.7
   provenance:
     conformance: derived
     contracts:
@@ -241,9 +284,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -251,11 +294,11 @@ score:
 screenshot: https://apis.io/screenshots/legendtrade/legendtrade-2026-07-25T224835.png
 security:
 - kind: authentication
-  name: Legendtrade Authentication
+  name: LegendTrade Authentication
   slug: legendtrade-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Legendtrade Domain Security
+  name: LegendTrade Domain Security
   slug: legendtrade-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

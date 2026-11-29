@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Rics Agentic Access
+  name: RICS (Royal Institution of Chartered Surveyors) Agentic Access
   operation_count: 16
   slug: rics-agentic-access
   summary_line: 16 operations · 7 acting
@@ -329,6 +333,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/rics
+- group: commercial
+  href: https://artifacts.apis.io/rics/terms/rics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rics/privacy/rics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rics/eligibility/rics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rics/ai-preferences/rics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rics/data-license/rics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rics-data-license.yml
 created: '2026-07-26'
 description: 'RICS, the Royal Institution of Chartered Surveyors, is the British royal-chartered professional body founded in London in 1868 that qualifies, regulates and sets standards for surveyors, valuers and built-environment professionals worldwide, with the United Kingdom as its home market. In the property value chain it sits on the professional and valuation side rather than the listings side: it writes the RICS Valuation - Global Standards (the Red Book, incorporating IVS), the RICS Home Survey Standard, RICS Property Measurement / IPMS, ICMS, ILMS and the Rules of Conduct, it regulates roughly 12,000 RICS-regulated firms, and it runs the consumer-facing Find a Surveyor directory at ricsfirms.com and the isurv knowledge platform. Because the United Kingdom has no MLS, there is no RESO here at all - no RESO Web API or Data Dictionary certification, no OData $metadata, no Universal Property Identifier - so the "certified but unreachable" pattern does not apply; there is simply no
   listing-data certification layer in this market. What RICS does publish is genuinely machine-readable: the RICS Data Standard (RDS) 3.3.3 is an MIT-licensed JSON Schema and XSD covering land, property and infrastructure assets and incorporating ICMS, ILMS, IPMS, IVS and IBOS, hosted openly on GitHub at RICS-Data-Standard/RDS and downloadable anonymously. RICS also operates one real production API - the DigitalCommunity API at api.rics.org, whose OpenAPI 3.0.1 contract is served publicly and anonymously from a live Swagger UI - but it is not a public data API: it exposes RICS firm regulation schemes, PII and redress records, subscriptions, payments, member profiles and survey-writer integration, and its own description states that credentials must first be issued by RICS. There is no developer portal, no self-serve signup, and no open dataset from RICS; the UK''s open property data layer belongs to HM Land Registry and Ordnance Survey, not to the professional body.'
@@ -337,14 +366,14 @@ modified: '2026-07-26'
 name: RICS (Royal Institution of Chartered Surveyors)
 nav: Providers
 network: true
-overview: 'RICS (Royal Institution of Chartered Surveyors) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Azure Storage API, Ola Merchant Post API, Payment API, and 4 more. Tagged areas include Real Estate, United Kingdom, Industry Body, Valuation, and Standards.
+overview: 'RICS (Royal Institution of Chartered Surveyors) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Azure Storage API, Ola Merchant Post API, Payment API, and 4 more. Tagged areas include Real Estate, United Kingdom, Industry Body, Valuation, and Standards.
 
 
   The RICS (Royal Institution of Chartered Surveyors) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RICS (Royal Institution of Chartered Surveyors)''s developer surface includes authentication, changelog, code examples, engineering blog, support, signup flow, pricing, and 43 more developer resources.'
-random_paper: 1
+  RICS (Royal Institution of Chartered Surveyors)''s developer surface includes authentication, changelog, code examples, engineering blog, support, signup flow, pricing, and 48 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -359,28 +388,50 @@ rules:
     warn: 1
   slug: rics-rules
 scopes:
-- name: Rics Scopes
+- name: RICS (Royal Institution of Chartered Surveyors) Scopes
   scope_count: 1
   slug: rics-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: base
+      contribution: -1.45
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.38
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 47.1
+    contract_quality: 51.3
     developer_ergonomics: 28.0
     discoverability: 62.5
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -392,7 +443,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 37.1
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,9 +459,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -418,11 +469,11 @@ score:
 screenshot: https://apis.io/screenshots/rics/rics-2026-09-02T153806.png
 security:
 - kind: authentication
-  name: Rics Authentication
+  name: RICS (Royal Institution of Chartered Surveyors) Authentication
   slug: rics-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rics Domain Security
+  name: RICS (Royal Institution of Chartered Surveyors) Domain Security
   slug: rics-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

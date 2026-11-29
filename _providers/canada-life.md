@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'A live, production API gateway at api.canadalife.com serving Canada Life''s partner, distributor and MGA integrations. It is fully gated: every business path probed (including /v1, /docs, /health, /ope'
@@ -158,6 +162,31 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/canada-life/terms/canada-life-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canada-life-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canada-life/privacy/canada-life-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canada-life-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canada-life/eligibility/canada-life-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canada-life-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canada-life/ai-preferences/canada-life-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canada-life-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/canada-life/data-license/canada-life-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canada-life-data-license.yml
 created: '2026-07-25'
 description: 'The Canada Life Assurance Company is one of Canada''s largest life and health insurers, formed from the 2020 amalgamation of Great-West Life, London Life and Canada Life under Winnipeg-based parent Great-West Lifeco. From its home market of Canada it underwrites individual life insurance, critical illness and disability coverage, individual and group health and dental benefits, group retirement and savings, segregated funds and annuities, distributed through an advisor and managing-general-agent channel rather than direct-to-developer. Canada Life publishes no public, self-serve developer portal and no downloadable API specifications. Its integration surface is entirely partner-gated: a live OAuth2-protected API gateway at api.canadalife.com that returns 403 on every path and exposes only OpenID discovery and JWKS anonymously, a Liferay "Digital Agent" advisor login wall at advisor.canadalife.com, a Salesforce-hosted customer portal at my.canadalife.com that publishes its own
   OpenID Connect discovery document with 36 platform scopes, and — the real machine-to-machine channel for this market — ACORD XML for Life data exchange with distributors through its carrier membership in CLIEDIS, the Canadian Life Insurance EDI Standards body. A former Apigee developer portal at developers.canadalife.com survives only as a dangling DNS CNAME pointing at prod-canadalife-portal.apigee.net, which no longer resolves.'
@@ -170,8 +199,8 @@ network: true
 overview: 'Canada Life is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Life Insurance, Health Insurance, and Employee Benefits.
 
 
-  Canada Life''s developer surface includes support, engineering blog, product news, authentication, and 20 more developer resources.'
-random_paper: 5
+  Canada Life''s developer surface includes support, engineering blog, product news, authentication, and 25 more developer resources.'
+random_paper: 21
 scopes:
 - name: Canada Life Scopes
   scope_count: 36
@@ -179,9 +208,20 @@ scopes:
   summary_line: 36 scopes · clientCredentials/authorizationCode
 score:
   band: emerging
-  composite: 22.8
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 16.6
+      score: 42.1
+      weight: 0.15
+    base: 21.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.92
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -189,12 +229,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 74.1
-    operational_transparency: 10.5
+    discoverability: 75.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,7 +242,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.8
+  previous_composite: 24.9
   provenance:
     conformance: first-party
   regulatory:
@@ -211,8 +251,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 349
   human_in_the_loop: 1
@@ -718,6 +722,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/rubicon-project
+- group: commercial
+  href: https://artifacts.apis.io/magnite/terms/magnite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/magnite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/magnite/privacy/magnite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/magnite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/magnite/compliance/magnite-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/magnite-compliance.yml
 created: '2026-05-25'
 description: 'Magnite, Inc. (NASDAQ: MGNI) is the world''s largest independent sell-side advertising platform, headquartered in New York with major operations in Los Angeles. Formed in 2020 from the merger of Rubicon Project and Telaria, and expanded through the acquisitions of SpotX (2021), SpringServe (2021), and Streamr.ai (2025), Magnite operates an omnichannel SSP spanning Connected TV (CTV), online video, display, audio, and mobile in-app. Its flagship offering is the Magnite Streaming platform — a next-generation CTV/OTT solution that unifies the SpringServe ad server with Magnite''s Streaming SSP — alongside DV+ for display/video web and mobile, ClearLine for agency self-service direct buying of premium video, and Magnite Access for first- and third-party data activation. Magnite connects publishers including Disney Advertising, Paramount, Roku, Samsung, LG Ad Solutions, and Warner Bros. Discovery to virtually all major DSPs, and Jounce Media''s March 2025 Supply Path Benchmarking
   Report verified Magnite reaches 99% of US streaming supply on a dollar-weighted basis. The company exposes developer surfaces through the SpringServe REST API, the Magnite Streaming Public API, the Magnite Seller Platform / CTV Platform Public APIs, an OpenRTB v2.5 bidder integration, and iOS/Android in-app SDKs. The SpringServe UI API publishes a real, anonymously reachable OpenAPI 3.1.2 contract in two concurrent versions (v0, 289 operations; v1, 379 operations) from the Swagger UI at https://api.springserve.com/api-docs, with the callable base at https://console.springserve.com. The Magnite Streaming and Seller Platform reference material on help.magnite.com remains gated behind an authenticated partner login. In Q1 2026 Magnite reported $164.4M revenue with CTV crossing 51% of contribution ex-TAC for the first time.'
@@ -735,18 +754,18 @@ modified: '2026-09-16'
 name: Magnite
 nav: Providers
 network: true
-overview: 'Magnite publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Partner Segments API, Accounts API, Advertiser Domain Lists API, and 75 more. Tagged areas include Advertising, Programmatic Advertising, Sell-Side Platform, Supply Side Platform, and Connected TV.
+overview: 'Magnite publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Account Partner Segments API, Accounts API, Advertiser Domain Lists API, and 75 more. Tagged areas include Advertising, Programmatic Advertising, Sell-Side Platform, Supply Side Platform, and Connected TV.
 
 
   The Magnite catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Magnite''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 56 more developer resources.'
+  Magnite''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 59 more developer resources.'
 plans:
 - name: Magnite Plans Pricing
   plan_count: 0
   slug: magnite-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Magnite Rate Limits
@@ -766,22 +785,39 @@ rules:
   slug: magnite-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.92
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 49.2
+    contract_quality: 55.8
     developer_ergonomics: 66.1
-    discoverability: 79.5
-    operational_transparency: 34.2
+    discoverability: 80.4
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -811,9 +847,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

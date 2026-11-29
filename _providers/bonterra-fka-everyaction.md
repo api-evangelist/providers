@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 94
   human_in_the_loop: 0
-  name: Bonterra Fka Everyaction Agentic Access
+  name: Bonterra (fka EveryAction) Agentic Access
   operation_count: 219
   slug: bonterra-fka-everyaction-agentic-access
   summary_line: 219 operations · 94 acting
@@ -473,6 +477,11 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/bonterra-fka-everyaction-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/bonterra-fka-everyaction/privacy/bonterra-fka-everyaction-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bonterra-fka-everyaction-privacy-policy.yml
 created: '2026-07-17'
 description: Bonterra (formerly EveryAction) is a social-good technology company whose EveryAction / NGP VAN platform powers fundraising, advocacy, organizing, and supporter engagement for nonprofits, unions, and political campaigns. The EveryAction 8 (EA8) REST API at api.securevan.com/v4 exposes people matching, contributions and recurring commitments, disbursements, events, survey questions, activist codes, canvass responses, bulk import and file-loading jobs, early-vote and voter-registration fields, employers/worksites, scores, printed lists, and MiniVAN exports. It uses HTTP Basic authentication with an application name and an API key scoped to a database mode (My Voters or My Campaign), and is documented on a ReadMe-hosted developer portal with a reference, recipes, changelog, and an llms.txt.
 image: https://docs.everyaction.com/favicon.ico
@@ -481,14 +490,14 @@ modified: '2026-10-06'
 name: Bonterra (fka EveryAction)
 nav: Providers
 network: true
-overview: 'Bonterra (fka EveryAction) publishes 60 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activist Codes API, API Key Profiles API, Ballot Request Types API, and 57 more. Tagged areas include Company, CRM, Non-Profit, Fundraising, and Advocacy.
+overview: 'Bonterra (fka EveryAction) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Activist Codes API, API Key Profiles API, Ballot Request Types API, and 57 more. Tagged areas include Company, CRM, Non-Profit, Fundraising, and Advocacy.
 
 
   The Bonterra (fka EveryAction) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bonterra (fka EveryAction)''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 20 more developer resources.'
-random_paper: 2
+  Bonterra (fka EveryAction)''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 21 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -504,23 +513,40 @@ rules:
   slug: bonterra-fka-everyaction-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 42.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 57.9
-    developer_ergonomics: 54.8
-    discoverability: 74.1
-    operational_transparency: 18.4
-  previous_composite: 37.0
+    contract_quality: 65.2
+    developer_ergonomics: 57.1
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -535,9 +561,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -545,11 +571,11 @@ score:
 screenshot: https://apis.io/screenshots/bonterra-fka-everyaction/bonterra-fka-everyaction-2026-07-25T203601.png
 security:
 - kind: authentication
-  name: Bonterra Fka Everyaction Authentication
+  name: Bonterra (fka EveryAction) Authentication
   slug: bonterra-fka-everyaction-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bonterra Fka Everyaction Domain Security
+  name: Bonterra (fka EveryAction) Domain Security
   slug: bonterra-fka-everyaction-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bonterra-fka-everyaction

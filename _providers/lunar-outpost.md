@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An unauthenticated remote Model Context Protocol server served from Lunar Outpost's own host and advertised by the company's llms.txt as its "Site MCP Endpoint". It exposes nine tools that let an agen
@@ -113,6 +117,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.lunaroutpost.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/lunar-outpost/terms/lunar-outpost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lunar-outpost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lunar-outpost/privacy/lunar-outpost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lunar-outpost-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/lunar-outpost/data-license/lunar-outpost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lunar-outpost-data-license.yml
 created: '2026-08-25'
 description: 'Lunar Outpost is a space robotics company founded in 2017 and headquartered in Golden, Colorado, with additional operations in Australia and Luxembourg. It builds lunar surface mobility and robotic infrastructure — the MAPP (Mobile Autonomous Prospecting Platform) rover, which operated at the lunar South Pole in 2025 as the first commercial rover on another planetary body, and the Eagle and Pegasus Lunar Terrain Vehicles developed for NASA''s Artemis programme. Alongside the hardware it ships an integrated mission-operations software suite: Stargate, a spaceflight-proven command, control and communication platform that reached TRL 9 with 99.998% uptime on Lunar Voyage 1; Starweave (formerly MARS), a distributed autonomy and mesh-networking layer built under AFRL and AFWERX contract for coordinating heterogeneous robotic fleets in GPS-denied environments; and Spark, an AI mission-operations assistant. None of these products expose a public API, developer portal or machine-readable
   specification — Lunar Outpost sells to government and defence customers rather than through a self-serve developer channel. Its only public machine-readable surfaces are a Wix platform-generated llms.txt and an unauthenticated site MCP endpoint.'
@@ -129,21 +148,32 @@ network: true
 overview: 'Lunar Outpost is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Space, Robotics, Aerospace, Lunar Exploration, and Autonomous Systems.
 
 
-  Lunar Outpost''s developer surface includes authentication, engineering blog, support, and 11 more developer resources.'
+  Lunar Outpost''s developer surface includes authentication, engineering blog, support, and 14 more developer resources.'
 plans:
 - name: Lunar Outpost Plans Pricing
   plan_count: 0
   slug: lunar-outpost-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Lunar Outpost Rate Limits
   slug: lunar-outpost-rate-limits
 score:
   band: emerging
-  composite: 18.8
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 19.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.35
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -151,7 +181,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -164,7 +194,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.8
+  previous_composite: 19.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -173,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

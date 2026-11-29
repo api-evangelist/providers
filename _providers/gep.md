@@ -19,48 +19,83 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api-leoeu.gep.com
   baseurl_source: declared
   description: The Leo Gr Domaingateway Api API from GEP — 1 operation(s) for leo gr domaingateway api.
   name: GEP Leo Gr Domaingateway API
+  phrasing_intents:
+  - id: get_leo_gr_domaingateway_api_api_v1_v1id
+    intent: Get a goods receipt
+    question: Can I read a goods receipt by its ID?
+  - id: post_leo_gr_domaingateway_api_api_v1_v1id
+    intent: Delete a goods receipt
+    question: How do I delete a goods receipt in QUANTUM?
+  phrasing_ops: 2
   slug: gep-leo-gr-domaingateway-api-api
 - baseURL: https://api-leoeu.gep.com
   baseurl_source: declared
   description: The Leo Order Aggregator Api API from GEP — 2 operation(s) for leo order aggregator api.
   name: GEP Leo Order Aggregator API
+  phrasing_intents:
+  - id: get_leo_order_aggregator_api_api_v1_OrderAggregation_v1
+    intent: List aggregated order aggregations
+    question: Which aggregated order aggregations exist in Leo?
+  - id: get_leo_order_aggregator_api_api_v1_OrderAggregation_v1_GetOrderByDocumentNumber
+    intent: Find an aggregated order aggregation by document number
+    question: How do I find an aggregated order aggregation using its document number?
+  phrasing_ops: 2
   slug: gep-leo-order-aggregator-api-api
 - baseURL: https://api-leoeu.gep.com
   baseurl_source: declared
   description: The Leo Sc Aggregator Api API from GEP — 1 operation(s) for leo sc aggregator api.
   name: GEP Leo Sc Aggregator API
+  phrasing_intents:
+  - id: get_leo_sc_aggregator_api_api_v1_SCAggregator_GetServiceConfirmation
+    intent: Get a service confirmation
+    question: Can I fetch the service confirmation for a document?
+  phrasing_ops: 1
   slug: gep-leo-sc-aggregator-api-api
 - baseURL: https://api-leoeu.gep.com
   baseurl_source: declared
   description: The Token API from GEP — 1 operation(s) for token.
   name: GEP Token API
+  phrasing_intents:
+  - id: get_token_gep
+    intent: Get the GEP token
+    question: What is my GEP token?
+  phrasing_ops: 1
   slug: gep-token-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/gep/capabilities/gep-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gep-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/gep/rules/gep-rules.yml
   title: ''
@@ -134,6 +169,31 @@ common:
   title: ''
   type: Website
   url: https://www.gep.com
+- group: commercial
+  href: https://artifacts.apis.io/gep/terms/gep-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gep-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gep/privacy/gep-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gep-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gep/eligibility/gep-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gep-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gep/ai-preferences/gep-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gep-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gep/data-license/gep-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gep-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -177,7 +237,7 @@ overview: 'GEP is listed with 4 APIs on the [APIs.io](https://apis.io/) network,
   The GEP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GEP''s developer surface includes engineering blog and 15 more developer resources.'
+  GEP''s developer surface includes engineering blog and 21 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -194,23 +254,40 @@ rules:
   slug: gep-rules
 score:
   band: emerging
-  composite: 19.5
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.62
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 1.2
-    discoverability: 76.8
+    contract_quality: 29.3
+    developer_ergonomics: 2.4
+    discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 23.9
+  previous_composite: 25.6
   provenance:
     conformance: derived
     contracts:
@@ -224,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -234,7 +311,7 @@ score:
 screenshot: https://apis.io/screenshots/gep/gep-2026-11-03T132636.png
 security:
 - kind: domain-security
-  name: Gep Domain Security
+  name: GEP Domain Security
   slug: gep-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: gep

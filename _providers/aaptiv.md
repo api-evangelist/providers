@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: Blog
   url: https://medium.com/aaptiv-engineering
+- group: commercial
+  href: https://artifacts.apis.io/aaptiv/terms/aaptiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aaptiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aaptiv/privacy/aaptiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aaptiv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aaptiv/eligibility/aaptiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aaptiv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aaptiv/ai-preferences/aaptiv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aaptiv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aaptiv/data-license/aaptiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aaptiv-data-license.yml
 created: '2026-07-17'
 description: Aaptiv is a digital fitness and wellness platform offering 10,000+ on-demand audio and video workout classes, AI-powered coaching, access to a network of gyms and studios, and wellness resources such as meditation and mindfulness. It is sold to employers as an employee benefit, to health plans, and to individuals seeking personalized fitness. Backed by Insight Partners. Aaptiv publishes no public developer API, SDK, or developer portal at this time; this API Evangelist profile captures its public web, support, and domain-security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aaptiv.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Aaptiv is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fitness, Wellness, and Health.
 
 
-  Aaptiv''s developer surface includes engineering blog, support, and 7 more developer resources.'
+  Aaptiv''s developer surface includes engineering blog, support, and 12 more developer resources.'
 random_paper: 21
 score:
   band: emerging
-  composite: 11.6
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.89
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.6
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -38,7 +38,7 @@ name: Immunio
 nav: Providers
 network: true
 overview: Immunio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Application Security, RASP, and Runtime Application Self-Protection.
-random_paper: 22
+random_paper: 12
 screenshot: https://apis.io/screenshots/immunio/immunio-2026-07-25T222138.png
 slug: immunio
 tags:

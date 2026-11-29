@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Didlogic Com Agentic Access
+  name: DID Logic Agentic Access
   operation_count: 53
   slug: didlogic-com-agentic-access
   summary_line: 53 operations · 21 acting
@@ -124,8 +128,13 @@ apis:
   description: The SMS API from DID Logic — 2 operation(s) for sms.
   name: DID Logic SMS API
   slug: didlogic-com-sms-api
-artifact_total: 30
+artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/didlogic-com/capabilities/didlogic-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/didlogic-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/didlogic-com/agentic-access/didlogic-com-agentic-access.yml
   title: ''
@@ -351,8 +360,41 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/didlogic/
+- group: commercial
+  href: https://artifacts.apis.io/didlogic-com/terms/didlogic-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/didlogic-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/didlogic-com/privacy/didlogic-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/didlogic-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/didlogic-com/compliance/didlogic-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/didlogic-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/didlogic-com/eligibility/didlogic-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/didlogic-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/didlogic-com/data-license/didlogic-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/didlogic-com-data-license.yml
 created: '2026-11-05'
 description: DID Logic (didlogic, legal entity DID Logic PTE. LTD.) is a global SIP trunk and DID number provider operating 12 points of presence worldwide, offering direct, low-latency access to regional voice carriers. It sells virtual phone numbers by country, wholesale international voice and SMS, an SMS API, AI voice agent integrations (e.g. Vapi), a Voice SDK and an MCP server, with a developer portal at docs.didlogic.com documenting REST APIs (v1 and v2) for balance, calls, Click2Call, purchases, SIP accounts, SMS, number inventory, HLR lookups and KYC.
+finops:
+- has_sources: true
+  method: derived
+  name: DID Logic Finops
+  primary_unit: ''
+  service_category: ''
+  slug: didlogic-com-finops
+  template: true
 image: https://didlogic.com/wp-content/uploads/2024/11/DiDLogic_Featured-image.png
 json_schemas:
 - name: CdrListResponse
@@ -375,21 +417,21 @@ modified: '2026-11-05'
 name: DID Logic
 nav: Providers
 network: true
-overview: 'DID Logic publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Balance API, API Access API, Calls API, and 11 more. Tagged areas include Company, Telecommunications, VoIP, SIP Trunking, and DID Numbers.
+overview: 'DID Logic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account Balance API, API Access API, Calls API, and 11 more. Tagged areas include Company, Telecommunications, VoIP, SIP Trunking, and DID Numbers.
 
 
   The DID Logic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DID Logic''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 42 more developer resources.'
+  DID Logic''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 48 more developer resources.'
 plans:
-- name: Didlogic Com Plans Pricing
+- name: DID Logic Plans Pricing
   plan_count: 5
   slug: didlogic-com-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Didlogic Com Rate Limits
+  name: DID Logic Rate Limits
   slug: didlogic-com-rate-limits
 rules:
 - authorship: generated
@@ -406,21 +448,46 @@ rules:
   slug: didlogic-com-rules
 score:
   band: exemplar
-  composite: 68.8
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 20.4
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.61
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 82.8
+    artifact_dirs: 43
+    catalog_earned: 79.2
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 63.5
+    contract_quality: 69.3
     developer_ergonomics: 73.2
-    discoverability: 66.7
-    operational_transparency: 63.2
+    discoverability: 76.7
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -437,23 +504,23 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Didlogic Com Authentication
+  name: DID Logic Authentication
   slug: didlogic-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Didlogic Com Domain Security
+  name: DID Logic Domain Security
   slug: didlogic-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Didlogic Com Trust Center
+  name: DID Logic Trust Center
   slug: didlogic-com-trust-center
   summary_line: ISO 27001
 skill_count: 5

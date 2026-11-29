@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/detail-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/detail/terms/detail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/detail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/detail/privacy/detail-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/detail-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/detail/eligibility/detail-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/detail-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/detail/data-license/detail-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/detail-data-license.yml
 created: '2026-07-17'
 description: Detail is a video creation and editing app for iOS and macOS built by Detail Technologies B.V., a Point Nine portfolio company. It combines multi-camera recording, AI-powered auto-editing (silence removal, zoom cuts, captions, titles, and music), live multi-platform streaming to YouTube, Twitch, Instagram, and LinkedIn, a built-in teleprompter, green-screen background removal, and automatic captions, aimed at creators, podcasters, and streamers producing polished video quickly. Detail won the 2025 App Store Award for iPad App of the Year and was a 2026 Apple Design Award finalist. It is a consumer application and does not currently publish a public developer API.
 image: https://framerusercontent.com/images/PY6SI6nAIvLSm0pvOzztSSuOE5Y.jpg
@@ -92,13 +116,24 @@ network: true
 overview: 'Detail is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, Video Editing, Live Streaming, and Content Creation.
 
 
-  Detail''s developer surface includes engineering blog, support, getting-started guide, pricing, signup flow, and 5 more developer resources.'
+  Detail''s developer surface includes engineering blog, support, getting-started guide, pricing, signup flow, and 9 more developer resources.'
 random_paper: 3
 score:
   band: emerging
   composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 17.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.29
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

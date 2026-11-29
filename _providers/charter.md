@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Spectrum Enterprise Open API provides B2B REST API access for enterprise clients to integrate directly with the Spectrum Enterprise portal. It supports automated ticket creation and management, ci
@@ -117,7 +121,7 @@ description: Charter Communications, operating under the Spectrum brand, is the 
 finops:
 - has_sources: false
   method: generated
-  name: Charter Finops
+  name: Charter Communications Finops
   primary_unit: ''
   service_category: ''
   slug: charter-finops
@@ -133,17 +137,28 @@ overview: 'Charter Communications is listed with 3 APIs on the [APIs.io](https:/
 
   Charter Communications'' developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Charter Plans Pricing
+- name: Charter Communications Plans Pricing
   plan_count: 3
   slug: charter-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Charter Rate Limits
+  name: Charter Communications Rate Limits
   slug: charter-rate-limits
 score:
   band: emerging
-  composite: 14.9
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.81
+      facet: regulatory
+      mean: 20.4
+      score: 1.7
+      weight: 0.15
+    base: 15.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.01
   coverage:
     artifact_dirs: 10
     catalog_earned: 43.0
@@ -153,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 14.9
+    operational_transparency: 19.0
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 6.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,7 +192,7 @@ score:
 screenshot: https://apis.io/screenshots/charter/charter-2026-06-20T174232.png
 security:
 - kind: domain-security
-  name: Charter Domain Security
+  name: Charter Communications Domain Security
   slug: charter-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: charter

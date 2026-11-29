@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -98,7 +102,7 @@ apis:
   description: API to submit entity's attributes to ASAPP
   name: Asapp3 Metadata API
   slug: asapp3-metadata-api
-artifact_total: 29
+artifact_total: 54
 asyncapis:
 - description: ''
   name: Asapp3 Webhooks
@@ -252,6 +256,11 @@ common:
   title: ''
   type: Website
   url: https://www.asapp.com
+- group: other
+  href: https://artifacts.apis.io/asapp3/privacy/asapp3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asapp3-privacy-policy.yml
 created: '2026-09-26'
 description: ASAPP (formerly Asapp3) is a leading AI‑powered customer experience platform for enterprise contact centers. It provides generative AI agents, human‑in‑the‑loop workflows, and real‑time interaction intelligence to automate and augment customer service across voice, digital and human channels. The platform integrates with existing systems, offers safety and security guardrails, and is backed by extensive AI research and patents, serving industries such as finance, healthcare, retail, and telecommunications.
 image: https://cdn.prod.website-files.com/6436aca7069acc764910d397/685d7d32c1b63f6563bf2fd7_Primary%20Opengraph.png
@@ -262,18 +271,93 @@ json_schemas:
 - name: Article
   property_count: 14
   slug: asapp3-article
+- name: AuthObject
+  property_count: 3
+  slug: asapp3-auth-object
 - name: ConversationMetadata
   property_count: 18
   slug: asapp3-conversation-metadata
+- name: Conversation
+  property_count: 5
+  slug: asapp3-conversation
+- name: FreeTextSummaryFeedback
+  property_count: 3
+  slug: asapp3-free-text-summary-feedback
+- name: FreeTextSummaryRequest
+  property_count: 0
+  slug: asapp3-free-text-summary-request
+- name: FreeTextSummaryResponse
+  property_count: 3
+  slug: asapp3-free-text-summary-response
+- name: GetFeedFileRequest
+  property_count: 6
+  slug: asapp3-get-feed-file-request
+- name: GetFeedFileResponse
+  property_count: 7
+  slug: asapp3-get-feed-file-response
+- name: GetMessageResponse
+  property_count: 5
+  slug: asapp3-get-message-response
+- name: GetMessagesResponse
+  property_count: 1
+  slug: asapp3-get-messages-response
+- name: GetTwilioMediaStreamsResponse
+  property_count: 1
+  slug: asapp3-get-twilio-media-streams-response
+- name: health-check
+  property_count: 1
+  slug: asapp3-health-check
+- name: IntentResponse
+  property_count: 2
+  slug: asapp3-intent-response
+- name: ListFeedFilesRequest
+  property_count: 5
+  slug: asapp3-list-feed-files-request
+- name: ListFeedFilesResponse
+  property_count: 6
+  slug: asapp3-list-feed-files-response
+- name: ListFeedIntervalsRequest
+  property_count: 4
+  slug: asapp3-list-feed-intervals-request
+- name: ListFeedIntervalsResponse
+  property_count: 5
+  slug: asapp3-list-feed-intervals-response
 - name: MessageAnalyticEvent
   property_count: 7
   slug: asapp3-message-analytic-event
+- name: Message
+  property_count: 3
+  slug: asapp3-message
 - name: MessageSentEvent
   property_count: 13
   slug: asapp3-message-sent-event
+- name: StartStreamingRequest
+  property_count: 8
+  slug: asapp3-start-streaming-request
+- name: StartStreamingResponse
+  property_count: 3
+  slug: asapp3-start-streaming-response
+- name: StopStreamingRequest
+  property_count: 2
+  slug: asapp3-stop-streaming-request
+- name: StopStreamingResponse
+  property_count: 3
+  slug: asapp3-stop-streaming-response
+- name: StreamingUrl
+  property_count: 1
+  slug: asapp3-streaming-url
+- name: StructuredDataRequest
+  property_count: 0
+  slug: asapp3-structured-data-request
+- name: StructuredDataResponse
+  property_count: 3
+  slug: asapp3-structured-data-response
 - name: SubmissionRequest
   property_count: 7
   slug: asapp3-submission-request
+- name: TimeBasedConversation
+  property_count: 6
+  slug: asapp3-time-based-conversation
 jsonld:
 - class_count: 101
   name: Asapp3 Context
@@ -284,14 +368,14 @@ modified: '2026-09-26'
 name: Asapp3
 nav: Providers
 network: true
-overview: 'Asapp3 publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auto Compose API, Auto Summary API, Auto Transcribe API, and 7 more. Tagged areas include Artificial Intelligence, Customer Experience, Enterprise, Contact Center, and Platform.
+overview: 'Asapp3 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auto Compose API, Auto Summary API, Auto Transcribe API, and 7 more. Tagged areas include Artificial Intelligence, Customer Experience, Enterprise, Contact Center, and Platform.
 
 
   The Asapp3 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Asapp3''s developer surface includes authentication, support, changelog, engineering blog, getting-started guide, documentation, API reference, and 25 more developer resources.'
-random_paper: 8
+  Asapp3''s developer surface includes authentication, support, changelog, engineering blog, getting-started guide, documentation, API reference, and 26 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Asapp3 Rate Limits
@@ -311,23 +395,40 @@ rules:
   slug: asapp3-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 56.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.94
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 76.7
-    developer_ergonomics: 32.7
-    discoverability: 74.1
-    operational_transparency: 57.9
-  previous_composite: 60.2
+    contract_quality: 78.3
+    developer_ergonomics: 49.4
+    discoverability: 85.7
+    operational_transparency: 69.0
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -344,8 +445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

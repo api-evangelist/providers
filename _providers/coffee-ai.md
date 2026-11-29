@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -136,6 +140,36 @@ common:
   title: ''
   type: Blog
   url: https://www.coffee.ai/blog
+- group: other
+  href: https://artifacts.apis.io/coffee-ai/compliance/coffee-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coffee-ai-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/coffee-ai/terms/coffee-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coffee-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coffee-ai/privacy/coffee-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coffee-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coffee-ai/eligibility/coffee-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coffee-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coffee-ai/ai-preferences/coffee-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coffee-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coffee-ai/data-license/coffee-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coffee-ai-data-license.yml
 created: '2026-10-22'
 description: Coffee is an AI-powered CRM platform that helps sales teams automate data entry, pipeline intelligence, and meeting insights. By integrating with major CRMs like Salesforce and HubSpot, Coffee reduces manual effort, improves data quality, and boosts revenue. The service offers AI agents for lead generation, automatic data entry, and real‑time pipeline analytics, targeting sales organizations seeking to streamline workflows and increase productivity.
 image: https://www.coffee.ai/og-image.jpg
@@ -147,37 +181,48 @@ network: true
 overview: 'Coffee is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, CRM, Sales, and Automation.
 
 
-  Coffee''s developer surface includes getting-started guide, documentation, pricing, support, engineering blog, and 16 more developer resources.'
+  Coffee''s developer surface includes getting-started guide, documentation, pricing, support, engineering blog, and 22 more developer resources.'
 plans:
-- name: Coffee Ai Plans Pricing
+- name: Coffee Plans Pricing
   plan_count: 3
   slug: coffee-ai-plans-pricing
-random_paper: 23
+random_paper: 5
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 31.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.92
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 55.4
-    operational_transparency: 5.3
+    developer_ergonomics: 35.7
+    discoverability: 66.1
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.2
+  previous_composite: 31.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -186,10 +231,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -197,11 +242,11 @@ score:
 screenshot: https://apis.io/screenshots/coffee-ai/coffee-ai-2026-11-03T124743.png
 security:
 - kind: domain-security
-  name: Coffee Ai Domain Security
+  name: Coffee Domain Security
   slug: coffee-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Coffee Ai Trust Center
+  name: Coffee Trust Center
   slug: coffee-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: coffee-ai

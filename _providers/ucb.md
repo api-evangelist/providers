@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'Berkeley IT''s centralized API management developer portal, operated by the Engineering and Integration Services (EIS) team. The catalog itself is public: an anonymous client can read all roughly 28 pu'
@@ -193,6 +197,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucb/terms/ucb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ucb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ucb/privacy/ucb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ucb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ucb/eligibility/ucb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ucb-eligibility.yml
 coverage:
   detail: 'UC Berkeley operates a real, centrally governed API program with a publicly readable catalog of roughly 28 campus APIs, but every contract in it is behind CalNet SSO plus Data Owner approval. developers.api.berkeley.edu/apis returns 200 to an anonymous client and lists every API''s name, description, data classification and owning organization; no API''s interactive documentation or OpenAPI definition is reachable without a CalNet identity. This profile therefore holds no OpenAPI, no JSON Schema and no examples, and none were generated, because generating them would credit Berkeley with contracts it has not published. Three institution-operated machine-readable surfaces WERE found and verified by protocol response rather than by link presence: the CalNet Shibboleth/SAML IdP metadata, the library''s GeoBlacklight JSON catalog, and the MyBRC research-computing API (401 JSON). Two repository surfaces were found and are recorded as TENANT rather than as Berkeley contracts. Berkeleytime
     (berkeleytime.com), the well-known student-built Berkeley course-data API, was probed and is live behind a Cloudflare challenge, but it runs on a non-institution domain under the ASUC student association and no evidence of University endorsement or operation was found, so it is deliberately NOT credited to Berkeley here.'
@@ -233,7 +252,7 @@ description: 'The University of California, Berkeley is a public land-grant rese
 finops:
 - has_sources: true
   method: generated
-  name: Ucb Finops
+  name: University of California, Berkeley Finops
   primary_unit: ''
   service_category: Education
   slug: ucb-finops
@@ -255,21 +274,32 @@ overview: 'University of California, Berkeley is listed with 8 APIs on the [APIs
   The University of California, Berkeley catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of California, Berkeley''s developer surface includes API reference, documentation, support, status page, authentication, and 25 more developer resources.'
+  University of California, Berkeley''s developer surface includes API reference, documentation, support, status page, authentication, and 28 more developer resources.'
 plans:
-- name: Ucb Plans Pricing
+- name: University of California, Berkeley Plans Pricing
   plan_count: 2
   slug: ucb-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Ucb Rate Limits
+  name: University of California, Berkeley Rate Limits
   slug: ucb-rate-limits
 score:
   band: thin
-  composite: 27.0
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 27.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.8
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -277,12 +307,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 42.9
     discoverability: 62.5
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -290,7 +320,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.0
+  previous_composite: 28.8
   provenance:
     conformance: first-party
   regulatory:
@@ -299,8 +329,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -309,11 +339,11 @@ score:
 screenshot: https://apis.io/screenshots/ucb/ucb-2026-06-20T195937.png
 security:
 - kind: authentication
-  name: Ucb Authentication
+  name: University of California, Berkeley Authentication
   slug: ucb-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ucb Domain Security
+  name: University of California, Berkeley Domain Security
   slug: ucb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ucb

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 57
+- acting_count: 56
   human_in_the_loop: 0
   name: Fixie Agentic Access
   operation_count: 114
   slug: fixie-agentic-access
-  summary_line: 114 operations · 57 acting
+  summary_line: 114 operations · 56 acting
 api_count: 1
 apis:
 - baseURL: https://api.ultravox.ai/api
@@ -93,6 +97,7 @@ apis:
   slug: fixie-models-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The schema API from Fixie — 1 operation(s) for schema.
   name: Fixie Schema API
   slug: fixie-schema-api
@@ -290,6 +295,11 @@ common:
   title: ''
   type: Website
   url: https://ultravox.ai/
+- group: operate
+  href: https://artifacts.apis.io/fixie/deprecation/fixie-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fixie-deprecation-policy.yml
 created: '2026-07-17'
 description: Fixie is the company behind Ultravox Realtime, a speech-native voice AI platform for building natural, low-latency conversational voice agents. Rather than transcribing speech to text first, Ultravox processes audio directly to preserve tone, cadence, and pitch while cutting latency. The Ultravox Realtime REST API (api.ultravox.ai) lets developers create reusable agents, start and manage calls, define custom and built-in tools, clone and manage voices, build RAG corpora, wire telephony (Twilio, Telnyx, Plivo, SIP), and subscribe to call-lifecycle webhooks. Client SDKs ship for JavaScript, Python, Flutter/Dart, React Native, Kotlin/Android, and Swift/iOS. Fixie was backed by Redpoint Ventures; fixie.ai now redirects to ultravox.ai and its open models are published under the fixie-ai organization on Hugging Face.
 finops:
@@ -306,13 +316,13 @@ modified: '2026-07-19'
 name: Fixie
 nav: Providers
 network: true
-overview: 'Fixie publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Agents API, API Keys API, and 11 more. Tagged areas include Company, Voice AI, Conversational AI, Real-Time, and Speech.
+overview: 'Fixie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Agents API, API Keys API, and 11 more. Tagged areas include Company, Voice AI, Conversational AI, Real-Time, and Speech.
 
 
   The Fixie catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fixie''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  Fixie''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 21 more developer resources.'
 plans:
 - name: Fixie Plans Pricing
   plan_count: 7
@@ -320,7 +330,7 @@ plans:
 - name: Fixie Price Estimates
   plan_count: 0
   slug: fixie-price-estimates
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -336,9 +346,26 @@ rules:
   slug: fixie-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.0
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -346,13 +373,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 53.9
+    contract_quality: 54.5
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 60.8
+    operational_transparency: 45.2
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,9 +395,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Counter Dev Agentic Access
+  name: Counter Agentic Access
   operation_count: 8
   slug: counter-dev-agentic-access
   summary_line: 8 operations · 5 acting · 1 human-in-the-loop
@@ -226,12 +230,17 @@ common:
   title: ''
   type: License
   url: https://github.com/ihucos/counter.dev/blob/master/LICENSE
+- group: other
+  href: https://artifacts.apis.io/counter-dev/privacy/counter-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/counter-dev-privacy-policy.yml
 created: '2026-06-21'
 description: Counter (counter.dev) is an open-source, privacy-friendly web analytics service. A lightweight tracking snippet POSTs a single aggregated hit per visit to a public collect endpoint (t.counter.dev), and a token-authenticated dashboard data feed returns aggregated stats. Counter uses no cookies, no logging, and no IP fingerprinting. It is AGPL-3.0 licensed and can be self-hosted; the hosted service is pay-what-you-want.
 finops:
 - has_sources: true
   method: derived
-  name: Counter Dev Finops
+  name: Counter Finops
   primary_unit: ''
   service_category: ''
   slug: counter-dev-finops
@@ -242,21 +251,21 @@ modified: '2026-08-13'
 name: Counter
 nav: Providers
 network: true
-overview: 'Counter publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API, Stats API, and Tracking API. Tagged areas include Web Analytics, Privacy, Open Source, Tracking, and Self-Hosted.
+overview: 'Counter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Stats API, and Tracking API. Tagged areas include Web Analytics, Privacy, Open Source, Tracking, and Self-Hosted.
 
 
   The Counter catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Counter''s developer surface includes authentication, documentation, engineering blog, sandbox, CLI, getting-started guide, support, and 23 more developer resources.'
+  Counter''s developer surface includes authentication, documentation, engineering blog, sandbox, CLI, getting-started guide, support, and 24 more developer resources.'
 plans:
-- name: Counter Dev Plans Pricing
+- name: Counter Plans Pricing
   plan_count: 2
   slug: counter-dev-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Counter Dev Rate Limits
+  name: Counter Rate Limits
   slug: counter-dev-rate-limits
 rules:
 - authorship: generated
@@ -273,9 +282,26 @@ rules:
   slug: counter-dev-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.39
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -283,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 51.9
     developer_ergonomics: 64.9
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 48.3
+    operational_transparency: 33.3
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,11 +341,11 @@ score:
 screenshot: https://apis.io/screenshots/counter-dev/counter-dev-2026-07-25T210507.png
 security:
 - kind: authentication
-  name: Counter Dev Authentication
+  name: Counter Authentication
   slug: counter-dev-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Counter Dev Domain Security
+  name: Counter Domain Security
   slug: counter-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

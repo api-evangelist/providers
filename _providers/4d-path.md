@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,6 +110,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/4d-path-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/4d-path/terms/4d-path-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4d-path-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/4d-path/privacy/4d-path-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4d-path-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4d-path/eligibility/4d-path-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/4d-path-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/4d-path/data-license/4d-path-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/4d-path-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: 4D Path ships the QPOR reader as a software-as-a-medical-device product consumed by pathologists inside PathPresenter's ClinPx whole-slide viewer, and 4dpath.com is a WordPress marketing site with no developer, API, documentation or integration section anywhere in its nav or sitemap; the one API-shaped host that resolves in DNS, api.4dpath.com, is an Azure Web App that answers Microsoft's stock 404 page for its own root and for every contract path probed, including /openapi.json and /swagger/v1/swagger.json.
@@ -138,13 +162,24 @@ network: true
 overview: '4D Path is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Digital Pathology, Oncology, and Cancer Diagnostics.
 
 
-  4D Path''s developer surface includes engineering blog and 15 more developer resources.'
+  4D Path''s developer surface includes engineering blog and 19 more developer resources.'
 random_paper: 2
 score:
   band: minimal
-  composite: 6.5
+  composite: 7.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 9.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.94
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -152,21 +187,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 1.2
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 6.5
+  previous_composite: 7.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

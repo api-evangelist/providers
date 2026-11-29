@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API reference for SugarCRM version 26.2, covering modules, filters, and authentication.
@@ -156,6 +160,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/sugarcrm
+- group: commercial
+  href: https://artifacts.apis.io/sugarcrm-com/terms/sugarcrm-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sugarcrm-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sugarcrm-com/privacy/sugarcrm-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sugarcrm-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sugarcrm-com/eligibility/sugarcrm-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sugarcrm-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sugarcrm-com/ai-preferences/sugarcrm-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sugarcrm-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sugarcrm-com/data-license/sugarcrm-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sugarcrm-com-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation is available but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec was found.
@@ -202,8 +231,8 @@ overview: 'SugarCRM is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The SugarCRM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SugarCRM''s developer surface includes changelog, getting-started guide, engineering blog, pricing, documentation, support, and 18 more developer resources.'
-random_paper: 8
+  SugarCRM''s developer surface includes changelog, getting-started guide, engineering blog, pricing, documentation, support, and 23 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -219,29 +248,40 @@ rules:
   slug: sugarcrm-com-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 37.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.96
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 46.8
     contract_governance: 35.6
-    contract_quality: 23.3
-    developer_ergonomics: 21.4
-    discoverability: 58.0
-    operational_transparency: 28.9
+    contract_quality: 26.0
+    developer_ergonomics: 35.7
+    discoverability: 69.6
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.0
+  previous_composite: 39.0
   provenance:
     conformance: first-party
     contracts:
@@ -255,17 +295,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/sugarcrm-com/sugarcrm-com-2026-11-03T144004.png
 security:
 - kind: domain-security
-  name: Sugarcrm Com Domain Security
+  name: SugarCRM Domain Security
   slug: sugarcrm-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sugarcrm-com

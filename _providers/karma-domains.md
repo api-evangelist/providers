@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Karma Domains Agentic Access
+  name: Karma.Domains Agentic Access
   operation_count: 40
   slug: karma-domains-agentic-access
   summary_line: 40 operations · 14 acting
@@ -219,12 +223,37 @@ common:
   title: ''
   type: Website
   url: https://karma.domains
+- group: commercial
+  href: https://artifacts.apis.io/karma-domains/terms/karma-domains-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karma-domains-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karma-domains/privacy/karma-domains-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karma-domains-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/karma-domains/eligibility/karma-domains-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/karma-domains-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/karma-domains/ai-preferences/karma-domains-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/karma-domains-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/karma-domains/data-license/karma-domains-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/karma-domains-data-license.yml
 created: '2026-10-06'
 description: Karma.Domains provides a public REST API delivering comprehensive domain intelligence for expired and auctioned domains. Leveraging data from over 40 auction sources and 90+ SEO filters, the API returns metrics such as Ahrefs DR, Majestic TF/CF, Moz DA, SEMrush scores, SimilarWeb traffic, Wayback history, backlink counts, domain age, and more. Users can query up to 400,000+ newly expired domains daily, apply advanced filters, save annotations, and receive enriched SEO data. The service offers a Pro tier with bearer token authentication, rate‑limited to 60 requests per minute, enabling integration into SEO tools, market analysis, and competitive research workflows.
 finops:
 - has_sources: true
   method: derived
-  name: Karma Domains Finops
+  name: Karma.Domains Finops
   primary_unit: 99 credits
   service_category: ''
   slug: karma-domains-finops
@@ -259,21 +288,21 @@ modified: '2026-10-06'
 name: Karma.Domains
 nav: Providers
 network: true
-overview: 'Karma.Domains publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Reports API, User API, and 1 more. Tagged areas include Company, SEO, Domains, and Data.
+overview: 'Karma.Domains publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Domains API, Reports API, User API, and 1 more. Tagged areas include Company, SEO, Domains, and Data.
 
 
   The Karma.Domains catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Karma.Domains'' developer surface includes CLI, support, pricing, documentation, engineering blog, API reference, authentication, and 24 more developer resources.'
+  Karma.Domains'' developer surface includes CLI, support, pricing, documentation, engineering blog, API reference, authentication, and 29 more developer resources.'
 plans:
-- name: Karma Domains Plans Pricing
+- name: Karma.Domains Plans Pricing
   plan_count: 7
   slug: karma-domains-plans-pricing
-- name: Karma Domains Price Estimates
+- name: Karma.Domains Price Estimates
   plan_count: 0
   slug: karma-domains-price-estimates
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -288,24 +317,41 @@ rules:
     warn: 1
   slug: karma-domains-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.4
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 79.8
-    developer_ergonomics: 44.6
-    discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 62.2
+    contract_quality: 81.6
+    developer_ergonomics: 61.3
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -325,20 +371,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Karma Domains Authentication
+  name: Karma.Domains Authentication
   slug: karma-domains-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Karma Domains Domain Security
+  name: Karma.Domains Domain Security
   slug: karma-domains-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

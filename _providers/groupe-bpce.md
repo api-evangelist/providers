@@ -28,31 +28,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 15
   human_in_the_loop: 0
-  name: Groupe Bpce Agentic Access
-  operation_count: 49
+  name: Groupe BPCE Agentic Access
+  operation_count: 32
   slug: groupe-bpce-agentic-access
-  summary_line: 49 operations · 16 acting
+  summary_line: 32 operations · 15 acting
 api_count: 10
 apis:
 - baseURL: https://www.{etab}.oba-bad-me-live-api.banquepopulaire.fr/stet/psd2/v1.6.2
@@ -300,12 +304,32 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/bpce
+- group: commercial
+  href: https://artifacts.apis.io/groupe-bpce/terms/groupe-bpce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groupe-bpce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/groupe-bpce/privacy/groupe-bpce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/groupe-bpce-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/groupe-bpce/deprecation/groupe-bpce-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/groupe-bpce-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/groupe-bpce/eligibility/groupe-bpce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/groupe-bpce-eligibility.yml
 created: '2026-10-09'
 description: Groupe BPCE is the second-largest banking group in France, operating retail banking and insurance through its main brands Banque Populaire, Caisse d'Epargne and Natixis (per groupebpce.com). Through its Group BPCE API STORE (apistore.groupebpce.com) it publishes an API product catalog and developer center covering payment and collection services and PSD2 (DSP2) regulatory APIs for account information, payment initiation and funds confirmation for authorized payment service providers, with technical and sales support. It also publishes its API design guidelines and Spectral rulesets on GitHub (github.com/BPCE).
 finops:
 - has_sources: true
   method: derived
-  name: Groupe Bpce Finops
+  name: Groupe BPCE Finops
   primary_unit: ''
   service_category: ''
   slug: groupe-bpce-finops
@@ -382,21 +406,21 @@ modified: '2026-10-09'
 name: Groupe BPCE
 nav: Providers
 network: true
-overview: 'Groupe BPCE publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including AISP API, CBPII API, External Accounts API, and 4 more. Tagged areas include Company, Banking, Financial Services, Open Banking, and PSD2.
+overview: 'Groupe BPCE publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including AISP API, CBPII API, External Accounts API, and 4 more. Tagged areas include Company, Banking, Financial Services, Open Banking, and PSD2.
 
 
   The Groupe BPCE catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Groupe BPCE''s developer surface includes changelog, sandbox, authentication, API reference, documentation, getting-started guide, support, and 38 more developer resources.'
+  Groupe BPCE''s developer surface includes changelog, sandbox, authentication, API reference, documentation, getting-started guide, support, and 42 more developer resources.'
 plans:
-- name: Groupe Bpce Plans Pricing
+- name: Groupe BPCE Plans Pricing
   plan_count: 1
   slug: groupe-bpce-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Groupe Bpce Rate Limits
+  name: Groupe BPCE Rate Limits
   slug: groupe-bpce-rate-limits
 rules:
 - authorship: provider
@@ -424,28 +448,45 @@ rules:
     warn: 4
   slug: groupe-bpce-rules
 scopes:
-- name: Groupe Bpce Scopes
+- name: Groupe BPCE Scopes
   scope_count: 12
   slug: groupe-bpce-scopes
   summary_line: 12 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.61
+      facet: regulatory
+      mean: 20.4
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.41
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 81.8
     catalog_earned_first_party: 16.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 68.0
-    developer_ergonomics: 43.5
-    discoverability: 72.3
-    operational_transparency: 53.9
+    contract_quality: 75.8
+    developer_ergonomics: 66.1
+    discoverability: 83.9
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -454,7 +495,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 62.4
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -474,25 +515,25 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/groupe-bpce/groupe-bpce-2026-10-11T105034.png
 security:
 - kind: authentication
-  name: Groupe Bpce Authentication
+  name: Groupe BPCE Authentication
   slug: groupe-bpce-authentication
   summary_line: mutualTLS/oauth2 · 5 schemes
 - kind: domain-security
-  name: Groupe Bpce Domain Security
+  name: Groupe BPCE Domain Security
   slug: groupe-bpce-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Groupe Bpce Vulnerability Disclosure
+  name: Groupe BPCE Vulnerability Disclosure
   slug: groupe-bpce-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

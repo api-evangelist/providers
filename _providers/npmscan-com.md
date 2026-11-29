@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Public unauthenticated API for NPMScan
+  name: npmscan API
+  slug: npmscan-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/npmscan-com/llms/npmscan-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/npmscan-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/npmscan-com/hosts/npmscan-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/npmscan-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/npmscan-com/vendors/npmscan-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/npmscan-com-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/NPMscan
+- group: auth
+  href: https://artifacts.apis.io/npmscan-com/security/npmscan-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/npmscan-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://npmscan.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://npmscan.com/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://npmscan.com/api
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://npmscan.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://npmscan.com/privacy
+coverage:
+  checked: '2026-11-20'
+  detail: Provider's API documentation is behind Cloudflare bot challenge, preventing machine-readable spec retrieval.
+  evidence:
+  - status: 403
+    url: https://npmscan.com/api
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-20'
+description: NPMScan provides a free, public security scanning service for npm packages, detecting malicious behavior such as drainers, obfuscation, and supply‑chain attacks. Users can paste a package.json or package name on the website to receive an instant risk summary without requiring an account, API key, or installation. The platform offers real‑time threat intelligence, AI‑powered analysis of over 2.5 million packages, and a public unauthenticated API at https://npmscan.com/api. It emphasizes privacy‑first design, storing no source code and complying with GDPR.
+layout: provider
+modified: '2026-11-20'
+name: NPMScan
+nav: Providers
+network: true
+overview: 'NPMScan is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security, Supply Chain Security, Malware Detection, npm, and Threat Intelligence.
+
+
+  NPMScan''s developer surface includes documentation, API reference, and 8 more developer resources.'
+random_paper: 24
+score:
+  band: emerging
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.34
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.7
+    discoverability: 60.7
+    operational_transparency: 4.8
+  previous_composite: 12.3
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: NPMScan Domain Security
+  slug: npmscan-com-domain-security
+  summary_line: TLSv1.3
+slug: npmscan-com
+tags:
+- Security
+- Supply Chain Security
+- Malware Detection
+- npm
+- Threat Intelligence
+- Developer Tools
+website: https://npmscan.com/
+---

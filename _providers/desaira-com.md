@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Desaira Com Agentic Access
+  name: DesAira Agentic Access
   operation_count: 15
   slug: desaira-com-agentic-access
   summary_line: 15 operations · 1 acting
@@ -205,14 +209,14 @@ modified: '2026-11-05'
 name: DesAira
 nav: Providers
 network: true
-overview: 'DesAira publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Tags API, Users API, and 1 more. Tagged areas include Adult, Artificial Intelligence, Pornography, Video, and Platform.
+overview: 'DesAira publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agents API, Tags API, Users API, and 1 more. Tagged areas include Adult, Artificial Intelligence, Pornography, Video, and Platform.
 
 
   The DesAira catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   DesAira''s developer surface includes authentication, support, and 20 more developer resources.'
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -228,7 +232,24 @@ rules:
   slug: desaira-com-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.27
   coverage:
     artifact_dirs: 19
     catalog_earned: 59.8
@@ -236,13 +257,21 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 56.6
+    contract_quality: 63.6
     developer_ergonomics: 16.7
-    discoverability: 65.0
-    operational_transparency: 10.5
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -258,23 +287,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Desaira Com Authentication
+  name: DesAira Authentication
   slug: desaira-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Desaira Com Domain Security
+  name: DesAira Domain Security
   slug: desaira-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Desaira Com Vulnerability Disclosure
+  name: DesAira Vulnerability Disclosure
   slug: desaira-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: desaira-com

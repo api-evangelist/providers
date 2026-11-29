@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -67,7 +71,7 @@ apis:
   description: The Schema API API from Golden — 4 operation(s) for schema api.
   name: Golden Schema API
   slug: golden-schema-api-api
-artifact_total: 15
+artifact_total: 16
 collections:
 - collection_type: open
   name: Golden API v2 Entity API API
@@ -207,22 +211,55 @@ common:
   title: ''
   type: DomainSecurity
   url: security/golden-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden/terms/golden-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/golden-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/golden/privacy/golden-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/golden-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/golden/eligibility/golden-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/golden-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/golden/ai-preferences/golden-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/golden-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden/data-license/golden-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/golden-data-license.yml
 created: '2026-07-17'
 description: 'Golden is a company-data and knowledge-graph platform that builds a continuously updated, citation-backed map of companies, technologies, people, and the relationships between them. The Golden Public API v2 gives developers programmatic, read access to that knowledge graph: retrieve entities and their properties, resolve the schema of entity types and predicates, and run natural-language Queries that return curated, source-cited lists of entities (for example, "companies in the artificial intelligence industry"). Authentication is via an API key passed in the `apikey` header, responses are cursor-paginated, and the API is documented with an OpenAPI 3.1 specification. Golden was founded in San Francisco in 2017 by Jude Gomila, raised roughly $59.5M led by a16z with DCVC, Founders Fund, Gigafund and SV Angel participating, and was acquired by financial- crime-intelligence firm ComplyAdvantage in April 2024; the product site, self-serve plans and the Public API v2 host remain
   live and reachable.'
+finops:
+- has_sources: true
+  method: derived
+  name: Golden Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: golden-finops
+  template: false
 image: https://golden.com/static/images/38d57130206f78fb48c9.png
 layout: provider
 modified: '2026-10-06'
 name: Golden
 nav: Providers
 network: true
-overview: 'Golden publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entity API, Query API, and Schema API. Tagged areas include Company, Knowledge Graph, Company Data, Data, and Entities.
+overview: 'Golden publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entity API, Query API, and Schema API. Tagged areas include Company, Knowledge Graph, Company Data, Data, and Entities.
 
 
   The Golden catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Golden''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 21 more developer resources.'
+  Golden''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Golden Plans Pricing
   plan_count: 4
@@ -247,23 +284,34 @@ rules:
   slug: golden-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.37
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 53.5
+    artifact_dirs: 35
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.7
+  delta: 1.3
   facets:
-    access_clarity: 52.6
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 62.2
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 34.2
+    operational_transparency: 4.8
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,10 +327,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

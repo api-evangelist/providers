@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -113,6 +118,101 @@ collections:
   name: Zoho People REST API
   slug: open-zoho-people
 common:
+- group: design
+  href: https://artifacts.apis.io/zoho-people/conventions/zoho-people-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zoho-people-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-people/rules/zoho-people-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-people-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-people/rules/zoho-people-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-people-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-people/json-ld/zoho-people-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-people-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-people/vocabulary/zoho-people-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-people-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-people/data-model/zoho-people-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zoho-people-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugbounty.zohocorp.com/bb/info
+- group: design
+  href: https://artifacts.apis.io/zoho-people/lifecycle/zoho-people-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/zoho-people-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-people/errors/zoho-people-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-people-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-people/conformance/zoho-people-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoho-people-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-people/llms/zoho-people-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoho-people-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zoho-people/well-known/zoho-people-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-people-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zoho-people/well-known/zoho-people-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoho-people-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-people/hosts/zoho-people-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-people-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-people/integrations/zoho-people-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-people-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-people/vendors/zoho-people-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-people-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zoho.com/terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zoho.com/privacy.html
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zoho.com/zia/developers/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.zoho.com/people/onboarding-software.html?src=people-header
 - group: commercial
   href: https://artifacts.apis.io/zoho-people/plans/zoho-people-plans-pricing.yml
   title: ''
@@ -266,20 +366,20 @@ modified: '2026-05-23'
 name: Zoho People
 nav: Providers
 network: true
-overview: 'Zoho People publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendance API, Automation API, Dashboard API, and 4 more. Tagged areas include Human Resources, HRMS, HRIS, Employee Management, and Attendance.
+overview: 'Zoho People publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Attendance API, Automation API, Dashboard API, and 4 more. Tagged areas include Human Resources, HRMS, HRIS, Employee Management, and Attendance.
 
 
   The Zoho People catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zoho People''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 17 more developer resources.'
+  Zoho People''s developer surface includes getting-started guide, authentication, documentation, pricing, signup flow, engineering blog, and 36 more developer resources.'
 plans:
 - name: Zoho People Plans Pricing
   plan_count: 5
   slug: zoho-people-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
-- limit_count: 1
+- limit_count: 4
   name: Zoho People Rate Limits
   slug: zoho-people-rate-limits
 rules:
@@ -312,40 +412,59 @@ scopes:
   slug: zoho-people-scopes
   summary_line: 13 scopes · authorizationCode
 score:
-  band: developing
-  composite: 40.1
+  band: strong
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.21
+      facet: regulatory
+      mean: 18.8
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.37
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 64.4
-    catalog_earned_first_party: 0.0
-    catalog_gap: 50.6
+    artifact_dirs: 36
+    catalog_earned: 80.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.1
   facets:
-    access_clarity: 25.0
-    contract_governance: 27.3
-    contract_quality: 54.9
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 40.1
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 61.8
+    developer_ergonomics: 50.0
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -375,7 +494,6 @@ tags:
 - Performance Management
 - Onboarding
 - Zoho
-- OAuth
 - Authentication
 website: https://www.zoho.com/people/
 ---

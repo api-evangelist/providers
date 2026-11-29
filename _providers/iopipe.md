@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -111,6 +115,31 @@ common:
   title: ''
   type: Login
   url: https://dashboard.iopipe.com/login/
+- group: commercial
+  href: https://artifacts.apis.io/iopipe/terms/iopipe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iopipe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iopipe/privacy/iopipe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iopipe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iopipe/eligibility/iopipe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iopipe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/iopipe/ai-preferences/iopipe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/iopipe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/iopipe/data-license/iopipe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iopipe-data-license.yml
 created: '2026-10-22'
 description: IOpipe provides real‑time observability for serverless applications on AWS Lambda. It offers detailed tracing, profiling, alerts, metrics, and logging to help developers monitor function performance, detect issues, and optimize costs. The platform integrates with existing CI/CD pipelines and supports custom dashboards, enabling teams to gain deep insights into their serverless workloads.
 image: https://www.iopipe.com/static/img/iopipe_serverless_observability_og.png
@@ -122,37 +151,48 @@ network: true
 overview: 'IOpipe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Monitoring, Observability, Serverless, and Amazon Web Services.
 
 
-  IOpipe''s developer surface includes pricing, documentation, engineering blog, and 13 more developer resources.'
+  IOpipe''s developer surface includes pricing, documentation, engineering blog, and 18 more developer resources.'
 plans:
-- name: Iopipe Plans Pricing
+- name: IOpipe Plans Pricing
   plan_count: 4
   slug: iopipe-plans-pricing
 random_paper: 22
 score:
-  band: emerging
-  composite: 19.4
+  band: thin
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 27.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.51
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 28.6
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.8
+  previous_composite: 27.5
   provenance:
     mcp: unknown
   regulatory:
@@ -160,10 +200,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -171,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/iopipe/iopipe-2026-11-03T134022.png
 security:
 - kind: domain-security
-  name: Iopipe Domain Security
+  name: IOpipe Domain Security
   slug: iopipe-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: iopipe

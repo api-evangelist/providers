@@ -27,31 +27,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 26
+- acting_count: 68
   human_in_the_loop: 0
   name: Google Tag Manager Agentic Access
-  operation_count: 44
+  operation_count: 106
   slug: google-tag-manager-agentic-access
-  summary_line: 44 operations · 26 acting
+  summary_line: 106 operations · 68 acting
 api_count: 2
 apis:
 - description: The Server-side Tagging API provides APIs for building custom tags, clients, and variables that run in a server-side container, enabling server-to-server data collection and processing.
@@ -62,41 +66,6 @@ apis:
   description: Operations for managing Google Tag Manager accounts.
   name: Google Tag Manager Accounts API
   slug: google-tag-manager-accounts-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing containers within a Google Tag Manager account.
-  name: Google Tag Manager Containers API
-  slug: google-tag-manager-containers-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing triggers within a workspace that control when tags fire.
-  name: Google Tag Manager Triggers API
-  slug: google-tag-manager-triggers-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing user permissions on Google Tag Manager accounts.
-  name: Google Tag Manager User Permissions API
-  slug: google-tag-manager-user-permissions-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing variables within a workspace that provide dynamic values to tags and triggers.
-  name: Google Tag Manager Variables API
-  slug: google-tag-manager-variables-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing container versions, including publishing and rollback.
-  name: Google Tag Manager Versions API
-  slug: google-tag-manager-versions-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing workspaces within a container, including version creation and conflict resolution.
-  name: Google Tag Manager Workspaces API
-  slug: google-tag-manager-workspaces-api
-- baseURL: https://tagmanager.googleapis.com
-  baseurl_source: declared
-  description: The Tag Manager API from Google Tag Manager — 3 operation(s) for tag manager.
-  name: Google Tag Manager Tag Manager API
-  slug: google-tag-manager-tag-manager-api
 arazzos:
 - description: List a container's version headers, then fetch the newest one in full.
   name: Google Tag Manager Audit Container Versions
@@ -134,7 +103,7 @@ arazzos:
 - description: Freeze a workspace into a container version and publish it live.
   name: Google Tag Manager Version and Publish a Workspace
   slug: google-tag-manager-version-and-publish-workspace-workflow
-artifact_total: 186
+artifact_total: 179
 collections:
 - collection_type: postman
   name: Google Tag Manager API
@@ -210,7 +179,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://marketingplatform.google.com/about/tag-manager/
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/capabilities/google-tag-manager-capability-edges.yml
   title: ''
@@ -515,6 +484,36 @@ common:
   title: ''
   type: SpectralRules
   url: rules/google-tag-manager-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-tag-manager/terms/google-tag-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-tag-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-tag-manager/privacy/google-tag-manager-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-tag-manager-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-tag-manager/compliance/google-tag-manager-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/google-tag-manager-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/google-tag-manager/eligibility/google-tag-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-tag-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-tag-manager/ai-preferences/google-tag-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-tag-manager-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-tag-manager/data-license/google-tag-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-tag-manager-data-license.yml
 created: '2024-01-01'
 description: 'Google Tag Manager is a tag management system that lets teams deploy and update measurement codes and related code fragments — collectively known as tags — on a website, mobile app, or server-side container without editing site code on every change. The Tag Manager API v2 exposes that configuration programmatically: accounts, containers, workspaces, tags, triggers, variables, container versions, and user permissions, across web, iOS, Android, AMP, and server-side usage contexts. Changes are staged in a workspace, frozen into an immutable container version, and then published to live traffic, with fingerprint-based optimistic concurrency guarding every write. Access is OAuth 2.0 only, with seven granular scopes separating read, edit, publish, and user-management rights.'
 examples:
@@ -920,18 +919,18 @@ modified: '2026-08-13'
 name: Google Tag Manager
 nav: Providers
 network: true
-overview: 'Google Tag Manager publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Containers API, Triggers API, and 6 more. Tagged areas include Analytics, Conversion Tracking, Marketing, Tag Management, and Tracking.
+overview: 'Google Tag Manager is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Accounts API, and 1 more. Tagged areas include Analytics, Conversion Tracking, Marketing, Tag Management, and Tracking.
 
 
   The Google Tag Manager catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Tag Manager''s developer surface includes sandbox, pricing, API reference, changelog, authentication, developer portal, getting-started guide, and 67 more developer resources.'
+  Google Tag Manager''s developer surface includes sandbox, pricing, API reference, changelog, authentication, developer portal, getting-started guide, and 73 more developer resources.'
 plans:
 - name: Google Tag Manager Plans Pricing
   plan_count: 2
   slug: google-tag-manager-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Google Tag Manager Rate Limits
@@ -949,16 +948,16 @@ rules:
     warn: 4
   slug: google-tag-manager-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 116
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Google Tag Manager API Rules
-  rule_count: 75
+  rule_count: 61
   severity_counts:
-    error: 68
+    error: 54
     hint: 0
-    info: 2
-    warn: 5
+    info: 1
+    warn: 6
   slug: google-tag-manager-rules
 - authorship: generated
   effective_rule_count: 56
@@ -978,37 +977,54 @@ scopes:
   slug: google-tag-manager-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.83
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 52
     catalog_earned: 75.4
     catalog_earned_first_party: 16.0
     catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 45.5
-    contract_quality: 62.3
+    contract_quality: 72.0
     developer_ergonomics: 69.6
-    discoverability: 80.4
-    operational_transparency: 34.2
+    discoverability: 73.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.6
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 8
+      marker_coverage: 11.1
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -1017,8 +1033,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1073,5 +1089,5 @@ use_cases:
   name: A/B Testing
 - description: Process data server-side for improved performance, accuracy, and privacy compliance.
   name: Server-Side Data Collection
-website: https://www.google.com/
+website: https://marketingplatform.google.com/about/tag-manager/
 ---

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -78,10 +82,21 @@ name: Skience (The Athene Group)
 nav: Providers
 network: true
 overview: Skience (The Athene Group) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wealth Management, Financial Services, WealthTech, and Salesforce.
-random_paper: 4
+random_paper: 14
 score:
   band: minimal
-  composite: 9.6
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 8.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.86
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -91,21 +106,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 9.6
+    operational_transparency: 9.5
+  previous_composite: 8.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -114,15 +130,15 @@ score:
 screenshot: https://apis.io/screenshots/skience-the-athene-group/skience-the-athene-group-2026-09-02T155725.png
 security:
 - kind: domain-security
-  name: Skience The Athene Group Domain Security
+  name: Skience (The Athene Group) Domain Security
   slug: skience-the-athene-group-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Skience The Athene Group Vulnerability Disclosure
+  name: Skience (The Athene Group) Vulnerability Disclosure
   slug: skience-the-athene-group-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Skience The Athene Group Trust Center
+  name: Skience (The Athene Group) Trust Center
   slug: skience-the-athene-group-trust-center
   summary_line: SOC 2 Type 2, SOC 2 + HITRUST
 slug: skience-the-athene-group

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -54,6 +58,7 @@ apis:
   slug: dexterity-games-api
 - baseURL: https://dexterity.ai/challenge/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Retrieve the public Foresight Packing Challenge leaderboard.
   name: Dexterity Leaderboard API
   slug: dexterity-leaderboard-api
@@ -64,6 +69,7 @@ apis:
   slug: dexterity-players-api
 - baseURL: https://dexterity.ai/challenge/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Service health and operational endpoints.
   name: Dexterity System API
   slug: dexterity-system-api
@@ -169,6 +175,26 @@ common:
   title: ''
   type: FinOps
   url: finops/dexterity-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/dexterity/terms/dexterity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dexterity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dexterity/eligibility/dexterity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dexterity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dexterity/ai-preferences/dexterity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dexterity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dexterity/data-license/dexterity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dexterity-data-license.yml
 created: '2026-05-24'
 description: Dexterity is a Redwood City, California Physical AI company founded in 2017 by Samir Menon and a group of Stanford roboticists. It builds a full-stack industrial robotics platform that combines the Mech — a roving, dual-arm superhumanoid robot — with Foresight, an in-house world model trained on more than 100 million autonomous actions in production. Foresight orchestrates 68+ skill agents (packing, motion, actualization, trajectory, force-control) across the IRIS hardware abstraction layer to drive Kawasaki arms, HiWin motion components, and Dexterity's own mobile bases at sub-400ms decision latency with zero reported safety incidents. Customers include FedEx, UPS, Sagawa Express, Maersk, and VFC, and the company has raised more than 291M USD from Kleiner Perkins, Lightspeed Venture Partners, Obvious Ventures, Sumitomo Corporation, and B37 Ventures. Dexterity's commercial offering is enterprise Physical AI deployment (no self-service developer API), but it does run a public,
   research-grade REST API — the Foresight Packing Challenge — that exposes the bin-packing facet of Foresight as a programmable sequential placement game, with a 50,000 USD grand prize and participation restricted to .edu email holders.
@@ -270,18 +296,18 @@ modified: '2026-05-24'
 name: Dexterity
 nav: Providers
 network: true
-overview: 'Dexterity publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Games API, Leaderboard API, Players API, and 1 more. Tagged areas include Physical AI, Industrial Robotics, Robotics, Warehouse Automation, and Logistics.
+overview: 'Dexterity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Games API, Leaderboard API, Players API, and 1 more. Tagged areas include Physical AI, Industrial Robotics, Robotics, Warehouse Automation, and Logistics.
 
 
   The Dexterity catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dexterity''s developer surface includes engineering blog and 18 more developer resources.'
+  Dexterity''s developer surface includes engineering blog and 22 more developer resources.'
 plans:
 - name: Dexterity Plans Pricing
   plan_count: 2
   slug: dexterity-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Dexterity Rate Limits
@@ -311,10 +337,27 @@ rules:
     warn: 3
   slug: dexterity-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -322,13 +365,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 57.6
+    contract_quality: 64.7
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.2
+    operational_transparency: 7.1
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -341,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -9,33 +9,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 api_count: 23
 apis:
 - baseURL: https://example.org/edr
@@ -65,6 +70,7 @@ apis:
   slug: ogc-collections-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Conformance API from Open Geospatial Consortium (OGC) — 1 operation(s) for conformance.
   name: Open Geospatial Consortium (OGC) Conformance API
   slug: ogc-conformance-api
@@ -90,6 +96,7 @@ apis:
   slug: ogc-data-collections-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The DGGRS Description API from Open Geospatial Consortium (OGC) — 6 operation(s) for dggrs description.
   name: Open Geospatial Consortium (OGC) DGGRS Description API
   slug: ogc-dggrs-description-api
@@ -133,11 +140,13 @@ apis:
   slug: ogc-joblist-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Landing Page API from Open Geospatial Consortium (OGC) — 1 operation(s) for landing page.
   name: Open Geospatial Consortium (OGC) Landing Page API
   slug: ogc-landing-page-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Map Tiles API from Open Geospatial Consortium (OGC) — 12 operation(s) for map tiles.
   name: Open Geospatial Consortium (OGC) Map Tiles API
   slug: ogc-map-tiles-api
@@ -198,16 +207,19 @@ apis:
   slug: ogc-temporalproperty-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Tiling Schemes API from Open Geospatial Consortium (OGC) — 2 operation(s) for tiling schemes.
   name: Open Geospatial Consortium (OGC) Tiling Schemes API
   slug: ogc-tiling-schemes-api
 - baseURL: https://maps.ecere.com/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Vector Tiles API from Open Geospatial Consortium (OGC) — 12 operation(s) for vector tiles.
   name: Open Geospatial Consortium (OGC) Vector Tiles API
   slug: ogc-vector-tiles-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The All Collections API from Open Geospatial Consortium (OGC) — 1 operation(s) for all collections.
   name: Open Geospatial Consortium (OGC) All Collections API
   slug: ogc-all-collections-api
@@ -218,36 +230,43 @@ apis:
   slug: ogc-coverage-collections-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Dggs API from Open Geospatial Consortium (OGC) — 1 operation(s) for dggs.
   name: Open Geospatial Consortium (OGC) Dggs API
   slug: ogc-dggs-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The OGC API Discrete Global Grid Systems API from Open Geospatial Consortium (OGC) — 1 operation(s) for ogc api discrete global grid systems.
   name: Open Geospatial Consortium (OGC) OGC API Discrete Global Grid Systems API
   slug: ogc-ogc-api-discrete-global-grid-systems-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The OGC API Maps API from Open Geospatial Consortium (OGC) — 1 operation(s) for ogc api maps.
   name: Open Geospatial Consortium (OGC) OGC API Maps API
   slug: ogc-ogc-api-maps-api
 - baseURL: https://maps.ecere.com/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The OGC API Tiles API from Open Geospatial Consortium (OGC) — 1 operation(s) for ogc api tiles.
   name: Open Geospatial Consortium (OGC) OGC API Tiles API
   slug: ogc-ogc-api-tiles-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The Styles API from Open Geospatial Consortium (OGC) — 1 operation(s) for styles.
   name: Open Geospatial Consortium (OGC) Styles API
   slug: ogc-styles-api
 - baseURL: https://maps.gnosis.earth/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The TileMatrixSets API from Open Geospatial Consortium (OGC) — 1 operation(s) for tilematrixsets.
   name: Open Geospatial Consortium (OGC) Tile Matrix Sets API
   slug: ogc-tilematrixsets-api
 - baseURL: https://maps.ecere.com/ogcapi
   baseurl_source: spec
+  conformant_ops: 0
   description: The VectorTiles Collections API from Open Geospatial Consortium (OGC) — 1 operation(s) for vectortiles collections.
   name: Open Geospatial Consortium (OGC) VectorTiles Collections API
   slug: ogc-vectortiles-collections-api
@@ -345,7 +364,7 @@ modified: '2026-10-06'
 name: Open Geospatial Consortium (OGC)
 nav: Providers
 network: true
-overview: 'Open Geospatial Consortium (OGC) publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Collection API, Collection data queries API, and 42 more. Tagged areas include OGC, OGC API, Geospatial, GIS, and Standards.
+overview: 'Open Geospatial Consortium (OGC) publishes 23 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Capabilities API, Collection API, Collection data queries API, and 42 more. Tagged areas include OGC, OGC API, Geospatial, GIS, and Standards.
 
 
   The Open Geospatial Consortium (OGC) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -368,9 +387,26 @@ rules:
   slug: ogc-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.06
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
@@ -380,11 +416,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 52.3
+    contract_quality: 57.5
     developer_ergonomics: 2.4
-    discoverability: 53.6
-    operational_transparency: 18.4
-  previous_composite: 20.0
+    discoverability: 60.7
+    operational_transparency: 19.0
+  previous_composite: 22.1
   provenance:
     conformance: unknown
     contracts:
@@ -398,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -417,7 +453,7 @@ tags:
 - WMS
 - WFS
 - WMTS
-- SensorThings
+- Sensor Things
 - Earth Observation
 - Consortium
 website: https://www.ogc.org/

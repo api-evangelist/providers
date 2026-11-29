@@ -6,7 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - '{''url'': ''http://www.brightmail.com'', ''status'': 301, ''note'': ''declared website redirects to https://www.broadcom.com/ — a different registrable domain (brightmail.com -> broadcom.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,29 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/brightmail/hosts/brightmail-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/brightmail-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/brightmail/vendors/brightmail-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/brightmail-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/brightmail/security/brightmail-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/brightmail-domain-security.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -48,21 +67,31 @@ common:
   title: ''
   type: Website
   url: http://www.brightmail.com
+coverage:
+  checked: '2026-11-25'
+  detail: Brightmail was absorbed into Symantec (2004) and then Broadcom; www.brightmail.com 301-redirects to www.broadcom.com and brightmail.com does not resolve, so no independent API surface exists.
+  evidence:
+  - status: 301
+    url: http://www.brightmail.com
+  - status: 0
+    url: https://brightmail.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Brightmail was an email anti-spam software company founded in 1998 by Sunil Paul, best known for its network of "spam probe" honeypot email addresses that fed real-time anti-spam filtering rules to enterprise mail servers. Symantec acquired Brightmail in 2004 for roughly $370 million, and the technology shipped for years as Symantec Brightmail AntiSpam and later Symantec Mail Security; Symantec's enterprise security business was subsequently acquired by Broadcom in 2019. Brightmail today is a defunct brand with no independent developer program or public API surface — www.brightmail.com redirects to broadcom.com and the brightmail.com apex domain no longer resolves. This profile is retained for historical/network completeness rather than active API enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/brightmail.png
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Brightmail
 nav: Providers
 network: true
 overview: Brightmail is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Email, Anti-Spam, Email Security, and Security.
-random_paper: 3
+random_paper: 19
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -77,27 +106,27 @@ score:
     discoverability: 0.0
     operational_transparency: 0.0
   lifecycle: defunct
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/brightmail/brightmail-2026-07-25T203848.png
+security:
+- kind: domain-security
+  name: Brightmail Domain Security
+  slug: brightmail-domain-security
+  summary_line: DMARC
 slug: brightmail
 tags:
 - Company

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://joinfightcamp.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/fightcamp/terms/fightcamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fightcamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fightcamp/privacy/fightcamp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fightcamp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fightcamp/eligibility/fightcamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fightcamp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fightcamp/ai-preferences/fightcamp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fightcamp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fightcamp/data-license/fightcamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fightcamp-data-license.yml
 created: '2026-07-17'
 description: FightCamp is a consumer connected-fitness company that sells an at-home boxing and kickboxing training system combining physical equipment (a free-standing bag, quick-wrap gloves, and Bluetooth motion-tracking punch trackers) with a subscription app of on-demand classes led by professional fighters. The trackers use motion sensors and AI to measure punch output, speed, and workout stats, syncing to a member app and customer dashboard for progress tracking. FightCamp is a direct-to-consumer hardware-plus-membership business (backed by IVP) and does not publish a public developer API; this profile captures its public web, commerce, support, and domain-security surface for the API Evangelist network.
 image: https://cdn.joinfightcamp.com/images/og/fc-og-2025.jpg
@@ -88,13 +117,24 @@ network: true
 overview: 'Fightcamp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fitness, Connected Fitness, and Boxing.
 
 
-  Fightcamp''s developer surface includes engineering blog, support, pricing, signup flow, and 5 more developer resources.'
+  Fightcamp''s developer surface includes engineering blog, support, pricing, signup flow, and 10 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 12.4
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.4
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,0 +1,200 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 19.9
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Runable MCP API documented at the MCP setup page.
+  name: Runable MCP
+  slug: runable-mcp
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/runable-com/plans/runable-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/runable-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/runable-com/conformance/runable-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/runable-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/runable-com/llms/runable-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/runable-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/runable-com/well-known/runable-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/runable-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/runable-com/hosts/runable-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/runable-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/runable-com/vendors/runable-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/runable-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://runable.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://runable.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://runable.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://runable.com/v1/chat/sign-in
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://runable.com/docs/mcp
+- group: auth
+  href: https://artifacts.apis.io/runable-com/security/runable-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/runable-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://runable.com/
+coverage:
+  checked: '2026-11-24'
+  detail: MCP documentation page is a JavaScript‑rendered HTML site with no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://runable.com/docs/mcp
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-24'
+description: 'runable-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+image: https://runable.com/og_image.png
+layout: provider
+modified: '2026-11-24'
+name: Runable
+nav: Providers
+network: true
+overview: 'Runable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Website Builder, Small Business, and AI Agents.
+
+
+  Runable''s developer surface includes pricing, getting-started guide, and 11 more developer resources.'
+plans:
+- name: Runable Plans Pricing
+  plan_count: 3
+  slug: runable-com-plans-pricing
+random_paper: 17
+score:
+  band: emerging
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.07
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 34.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 81.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 46.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Runable Domain Security
+  slug: runable-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: runable-com
+tags:
+- Website Builder
+- Small Business
+- AI Agents
+website: https://runable.com/
+---

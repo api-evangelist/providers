@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HyperGuest's unified connectivity API for travel demand partners and accommodation providers to exchange real-time availability, rates, and bookings directly with hotels. Access is partner-provisioned
@@ -105,6 +109,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hyperguest-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hyperguest/terms/hyperguest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyperguest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyperguest/privacy/hyperguest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyperguest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hyperguest/compliance/hyperguest-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hyperguest-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hyperguest/eligibility/hyperguest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hyperguest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hyperguest/ai-preferences/hyperguest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hyperguest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperguest/data-license/hyperguest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hyperguest-data-license.yml
 created: '2026-07-17'
 description: HyperGuest is a B2B hospitality distribution platform that connects hotels directly with travel demand partners through a single unified connectivity API, removing wholesaler and intermediary layers so accommodation suppliers and travel providers can transact real-time availability, rates, and bookings at 100% direct rates. The platform provides real-time inventory and pricing control, direct payment settlement, guest-data visibility, and an adaptive distribution engine (Revenue Compass) that tunes incentives and rates between guest acquisition and revenue maximization. HyperGuest integrates with 100+ PMS, channel manager, and travel-tech systems (Mews, Cloudbeds, SiteMinder, Oracle Opera Cloud, Shiji, D-Edge, TravelgateX, and more). It was surfaced as a portfolio company of Lightspeed Venture Partners and profiled into the API Evangelist network.
 image: https://cdn.prod.website-files.com/63dcd07c76cffb83ef457ea8/63dcd07c76cffb5e63458041_Favicon%20Hyperguest.png
@@ -116,13 +150,24 @@ network: true
 overview: 'Hyperguest is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hospitality, Hotels, Travel, and Distribution.
 
 
-  Hyperguest''s developer surface includes signup flow, support, engineering blog, and 11 more developer resources.'
-random_paper: 0
+  Hyperguest''s developer surface includes signup flow, support, engineering blog, and 17 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 21.8
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 21.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.1
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -130,13 +175,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 21.8
+    operational_transparency: 9.5
+  previous_composite: 24.1
   provenance:
     conformance: first-party
   regulatory:
@@ -151,8 +196,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

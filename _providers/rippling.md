@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -112,6 +116,32 @@ apis:
   baseurl_source: spec
   description: The Rippling Platform API exposes core HRIS resources — companies, employees, departments, work locations, custom fields, employment types, and compensation history — for partners building HR-data int
   name: Rippling Platform API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the user behind the token
+    question: Which user does my API token belong to?
+  - id: getCompanies
+    intent: List companies the token can access
+    question: Which companies can my token read?
+  - id: getCompanyActivity
+    intent: List recent company activity events
+    question: What account changes happened in my company recently?
+  - id: getEmployees
+    intent: List active employees
+    question: Who are the active employees in my company?
+  - id: getEmployeesIncludeTerminated
+    intent: List all employees including terminated ones
+    question: Can I include terminated employees in the employee list?
+  - id: getEmployeeById
+    intent: Get an employee by ID
+    question: How do I look up one employee by their ID?
+  - id: getDepartments
+    intent: List departments
+    question: What departments exist in my company?
+  - id: getWorkLocations
+    intent: List work locations
+    question: Where do employees work?
+  phrasing_ops: 29
   slug: rippling-platform-api
 artifact_total: 40
 asyncapis:
@@ -217,6 +247,11 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://developer.rippling.com/documentation/mcp
+- group: other
+  href: https://artifacts.apis.io/rippling/privacy/rippling-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rippling-privacy-policy.yml
 created: '2026-05-08'
 description: Rippling is a unified workforce platform spanning HR, IT, and Finance with programmable APIs for employees, payroll, devices, apps, time tracking, benefits, expenses, and SCIM identity provisioning.
 features:
@@ -243,18 +278,18 @@ modified: '2026-09-19'
 name: Rippling
 nav: Providers
 network: true
-overview: 'Rippling publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Platform API, and 19 more. Tagged areas include Human Resources, HCM, Payroll, IT, and Identity.
+overview: 'Rippling publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Webhooks API, Platform API, and 19 more. Tagged areas include Human Resources, HCM, Payroll, IT, and Identity.
 
 
   The Rippling catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rippling''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 15 more developer resources.'
+  Rippling''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 16 more developer resources.'
 plans:
 - name: Rippling Plans Pricing
   plan_count: 8
   slug: rippling-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Rippling Rate Limits
@@ -274,23 +309,40 @@ rules:
   slug: rippling-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.22
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 31.8
     catalog_earned_first_party: 0.0
     catalog_gap: 83.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 11.4
-    contract_quality: 57.6
+    contract_quality: 59.2
     developer_ergonomics: 23.8
     discoverability: 46.4
-    operational_transparency: 34.2
-  previous_composite: 31.0
+    operational_transparency: 33.3
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
@@ -303,9 +355,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

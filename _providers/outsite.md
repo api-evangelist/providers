@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outsite-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/outsite/terms/outsite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outsite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outsite/privacy/outsite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outsite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outsite/eligibility/outsite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outsite-eligibility.yml
 created: '2026-07-17'
 description: Outsite is a coliving and community platform for remote workers, digital nomads, and distributed teams. It operates a global network of fully-furnished coliving spaces, curated stays, and cowork cafes across more than twenty destinations including Lisbon, Barcelona, Bali, Oaxaca, and Costa Rica, pairing dedicated coworking areas and fast WiFi with a built-in community of remote professionals. Outsite sells yearly and lifetime memberships, curated month-long Outsite Trips, and team retreat and business membership offerings for companies. It was surfaced as a 500 Global portfolio company; Outsite is a consumer hospitality and travel brand and publishes no public developer API, SDK, or webhook surface at this time.
 image: https://cdn.outsite.co/cms/home_open_graph_img_02c64193dd.jpg
@@ -80,13 +99,24 @@ network: true
 overview: 'Outsite is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Co-Living, Co-Working, Remote Work, and Digital Nomads.
 
 
-  Outsite''s developer surface includes engineering blog, support, pricing, and 4 more developer resources.'
-random_paper: 13
+  Outsite''s developer surface includes engineering blog, support, pricing, and 7 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 12.4
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.11
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +124,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.4
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

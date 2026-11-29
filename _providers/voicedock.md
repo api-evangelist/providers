@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: VoiceDock API provides endpoints for managing AI voice assistants and related telephony features.
@@ -53,6 +56,16 @@ apis:
   slug: reference-api
 artifact_total: 18
 common:
+- group: auth
+  href: https://artifacts.apis.io/voicedock/well-known/voicedock-resend-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/voicedock-resend-security.txt
+- group: auth
+  href: https://artifacts.apis.io/voicedock/well-known/voicedock-elevenlabs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/voicedock-elevenlabs-security.txt
 - group: commercial
   href: https://artifacts.apis.io/voicedock/plans/voicedock-plans-pricing.yml
   title: ''
@@ -103,20 +116,10 @@ common:
   type: SecurityTxt
   url: well-known/voicedock-trust-security.txt
 - group: auth
-  href: https://artifacts.apis.io/voicedock/well-known/voicedock-resend-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/voicedock-resend-security.txt
-- group: auth
   href: https://artifacts.apis.io/voicedock/well-known/voicedock-platform-security.txt
   title: ''
   type: SecurityTxt
   url: well-known/voicedock-platform-security.txt
-- group: auth
-  href: https://artifacts.apis.io/voicedock/well-known/voicedock-elevenlabs-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/voicedock-elevenlabs-security.txt
 - group: agent
   href: https://artifacts.apis.io/voicedock/well-known/voicedock-well-known.yml
   title: ''
@@ -196,6 +199,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/flireo-bv-org
+- group: other
+  href: https://artifacts.apis.io/voicedock/privacy/voicedock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voicedock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voicedock/compliance/voicedock-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/voicedock-compliance.yml
 coverage:
   checked: '2026-11-02'
   detail: Human‑readable documentation is available but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -248,15 +261,15 @@ overview: 'VoiceDock is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The VoiceDock catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  VoiceDock''s developer surface includes authentication, changelog, getting-started guide, documentation, pricing, support, and 25 more developer resources.'
+  VoiceDock''s developer surface includes authentication, changelog, getting-started guide, documentation, pricing, support, and 27 more developer resources.'
 plans:
-- name: Voicedock Plans Pricing
+- name: VoiceDock Plans Pricing
   plan_count: 1
   slug: voicedock-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Voicedock Rate Limits
+  name: VoiceDock Rate Limits
   slug: voicedock-rate-limits
 rules:
 - authorship: generated
@@ -272,22 +285,35 @@ rules:
     warn: 1
   slug: voicedock-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 17.9
+      score: 25.5
+      weight: 0.15
+    base: 47.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.24
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 23.8
-    developer_ergonomics: 36.9
-    discoverability: 62.5
-    operational_transparency: 28.9
+    contract_quality: 24.3
+    developer_ergonomics: 54.8
+    discoverability: 80.4
+    operational_transparency: 47.6
+  previous_composite: 48.2
   provenance:
     conformance: derived
     contracts:
@@ -301,24 +327,25 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Voicedock Authentication
+  name: VoiceDock Authentication
   slug: voicedock-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Voicedock Domain Security
+  name: VoiceDock Domain Security
   slug: voicedock-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Voicedock Trust Center
+  name: VoiceDock Trust Center
   slug: voicedock-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27018, PCI DSS, GDPR
 slug: voicedock

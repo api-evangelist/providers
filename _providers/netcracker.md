@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 145
-  human_in_the_loop: 35
+  human_in_the_loop: 2
   name: Netcracker Agentic Access
   operation_count: 320
   slug: netcracker-agentic-access
-  summary_line: 320 operations · 145 acting · 35 human-in-the-loop
+  summary_line: 320 operations · 145 acting · 2 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://{apihub}.qubership.org
@@ -534,6 +538,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/Netcracker/qubership-api-linter-service/blob/08730a6744a3efab7521aae436dbf0c9ff1a54d5/qubership-api-linter-service/resources/vacuum/rules/rules.yaml
+- group: commercial
+  href: https://artifacts.apis.io/netcracker/terms/netcracker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netcracker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netcracker/privacy/netcracker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netcracker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netcracker/compliance/netcracker-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/netcracker-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/netcracker/eligibility/netcracker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netcracker-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/netcracker/data-license/netcracker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/netcracker-data-license.yml
 created: '2026-07-25'
 description: 'Netcracker Technology is a Waltham, Massachusetts-based BSS/OSS and digital business software vendor and a wholly owned subsidiary of NEC Corporation. It sells cloud BSS, digital commerce and monetization, convergent charging, service and network orchestration, and API management and integration software to communications service providers worldwide — it is a supplier to carriers rather than a carrier itself, sitting one layer behind the operator in the telecom value chain and never touching a public developer directly. Netcracker is a long-standing TM Forum participant, claims the TM Forum Platinum Badge for Open API and "Ready for ODA" certification for its BSS/OSS portfolio, and contributed conformance toolkits to the TM Forum Open API program. Its API posture toward the outside world is honestly partner-gated: netcracker.com publishes no developer portal (developer., developers., docs., api. subdomains do not resolve; /developer, /developers and /api all return 404), no
   product OpenAPI is downloadable, and every commercial API — the TM Forum Open APIs its products implement — reaches integrators only through a customer or partner engagement. The one genuinely public, self-serve API surface Netcracker publishes is Qubership, its open-source cloud platform at github.com/Netcracker and netcracker.github.io, which ships real, downloadable OpenAPI contracts for its APIHUB API registry, integration, messaging and database services. On CAMARA, Netcracker names the standard in product marketing alongside TM Forum, MEF, ETSI, 3GPP and O-RAN and says CSPs can monetize "plug and play developer APIs, such as those from CAMARA" — but no CAMARA API is implemented, specified or callable anywhere in its public surface. That is a positioning statement, not an implementation.'
@@ -547,14 +576,14 @@ modified: '2026-07-25'
 name: Netcracker
 nav: Providers
 network: true
-overview: 'Netcracker publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Aggregated Database Administration No Namespace Controller V 3 API, AI Chat API, and 44 more. Tagged areas include Telecommunications, United States, BSS, OSS, and Network Vendor.
+overview: 'Netcracker publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Admin API, Aggregated Database Administration No Namespace Controller V 3 API, AI Chat API, and 44 more. Tagged areas include Telecommunications, United States, BSS, OSS, and Network Vendor.
 
 
   The Netcracker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Netcracker''s developer surface includes authentication, changelog, CLI, sandbox, documentation, getting-started guide, support, and 45 more developer resources.'
-random_paper: 2
+  Netcracker''s developer surface includes authentication, changelog, CLI, sandbox, documentation, getting-started guide, support, and 50 more developer resources.'
+random_paper: 18
 rules:
 - authorship: provider
   effective_rule_count: 51
@@ -570,9 +599,31 @@ rules:
   slug: netcracker-qubership-api-linter-service-spectral-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    - against: base
+      contribution: 4.28
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.72
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 55.0
     catalog_earned_first_party: 15.0
     catalog_gap: 60.0
@@ -580,12 +631,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 63.6
-    contract_quality: 51.3
+    contract_quality: 56.1
     developer_ergonomics: 75.6
-    discoverability: 72.3
-    operational_transparency: 28.9
+    discoverability: 73.2
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -596,7 +647,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 62.8
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -613,8 +664,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

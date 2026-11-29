@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The Quantcast Platform GraphQL API (v2) is the primary programmatic interface to the Quantcast advertising platform. It exposes queries and mutations for reporting, campaign and line item management, '
@@ -254,6 +258,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/quantcast-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/quantcast/terms/quantcast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quantcast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quantcast/privacy/quantcast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quantcast-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quantcast/eligibility/quantcast-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quantcast-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quantcast/ai-preferences/quantcast-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quantcast-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/quantcast/data-license/quantcast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quantcast-data-license.yml
 created: '2026-05-25'
 description: Quantcast is a San Francisco-headquartered digital advertising and audience intelligence company founded in 2006. Its flagship offering is the Quantcast Platform, an AI-driven demand-side platform (DSP) for programmatic display, video, CTV, audio, mobile, and native advertising, powered by the company's proprietary Audience Graph and Ara AI engine. Quantcast also operates Quantcast Measure, a free audience measurement product that has tagged millions of digital properties to produce demographic, psychographic, and cross-device audience insights. For programmatic access, Quantcast exposes a developer portal at developers.quantcast.com built around a GraphQL API (v2) for reporting, campaign management, and audience operations on the Quantcast Platform, secured via OAuth 2.0 client credentials. A server-to-server Conversion API augments the browser-side Live Tag for offline and signal-loss-resilient conversion tracking. Quantcast Choice, the company's IAB TCF v2-compliant Consent
   Management Platform, was acquired by InMobi in August 2023 and is now operated as part of InMobi CMP; legacy Quantcast Choice mobile SDKs remain published under the quantcast GitHub organization for reference. Quantcast also open-sources the Quantcast File System (QFS), a C++ distributed file system, and mobile/Roku measurement SDKs.
@@ -278,12 +307,12 @@ network: true
 overview: 'Quantcast is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Platform GraphQL API, and 2 more. Tagged areas include Advertising, AdTech, Programmatic Advertising, DSP, and Audience Measurement.
 
 
-  Quantcast''s developer surface includes documentation, API reference, getting-started guide, support, authentication, engineering blog, signup flow, and 39 more developer resources.'
+  Quantcast''s developer surface includes documentation, API reference, getting-started guide, support, authentication, engineering blog, signup flow, and 44 more developer resources.'
 plans:
 - name: Quantcast Plans Pricing
   plan_count: 0
   slug: quantcast-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Quantcast Rate Limits
@@ -295,9 +324,20 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 43.4
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 42.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.28
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -305,12 +345,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 80.4
-    discoverability: 79.5
-    operational_transparency: 50.0
+    discoverability: 80.4
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,7 +358,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 43.4
+  previous_composite: 44.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -328,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

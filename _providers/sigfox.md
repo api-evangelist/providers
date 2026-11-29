@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful backend API for the Sigfox 0G network — manage devices, device types, contracts, groups, users and base stations; retrieve device messages; predict coverage; and configure callbacks that deliv
@@ -134,6 +138,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sigfox-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sigfox/terms/sigfox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sigfox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sigfox/privacy/sigfox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sigfox-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/sigfox/deprecation/sigfox-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/sigfox-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sigfox/eligibility/sigfox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sigfox-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sigfox/data-license/sigfox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sigfox-data-license.yml
 created: '2026-07-17'
 description: Sigfox is the 0G low-power wide-area network (LPWAN) for massive IoT, now operated as a technology by UnaBiz. The Sigfox Cloud exposes a RESTful backend API (base https://api.sigfox.com/v2) for managing devices, device types, contracts, groups, users, base stations, coverage predictions, and for retrieving device messages and configuring callbacks that push uplink data to customer systems. The network reaches 70+ countries and millions of connected devices. The API uses HTTP Basic authentication with API-access credentials scoped by role-based profiles, URI-path versioning (/v2), documented rate limits, and a published OpenAPI specification.
 image: https://github.com/sigfox.png
@@ -145,17 +174,28 @@ network: true
 overview: 'Sigfox is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud API. Tagged areas include Company, Industrial, Energy & Iot, IoT, LPWAN, and Connectivity.
 
 
-  Sigfox''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 14 more developer resources.'
-random_paper: 8
+  Sigfox''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 19 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 12
   name: Sigfox Rate Limits
   slug: sigfox-rate-limits
 score:
   band: thin
-  composite: 36.9
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.72
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -163,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 36.9
+    operational_transparency: 59.5
+  previous_composite: 38.7
   provenance:
     conformance: derived
   regulatory:
@@ -177,9 +217,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

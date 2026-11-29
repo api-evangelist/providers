@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Open data on AI training job listings and advertised pay.
@@ -49,11 +53,13 @@ apis:
   slug: aitraining-jobs-pay-csv-api
 - baseURL: https://aitraining.jobs
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pay.json API from AITraining.jobs — 1 operation(s) for pay.json.
   name: AITraining.jobs Pay.json API
   slug: aitraining-jobs-pay-json-api
 - baseURL: https://aitraining.jobs
   baseurl_source: declared
+  conformant_ops: 1
   description: The Roles.json API from AITraining.jobs — 1 operation(s) for roles.json.
   name: AITraining.jobs Roles.json API
   slug: aitraining-jobs-roles-json-api
@@ -126,6 +132,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aitraining.jobs/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aitraining-jobs/terms/aitraining-jobs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aitraining-jobs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aitraining-jobs/privacy/aitraining-jobs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aitraining-jobs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aitraining-jobs/eligibility/aitraining-jobs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aitraining-jobs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aitraining-jobs/ai-preferences/aitraining-jobs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aitraining-jobs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aitraining-jobs/data-license/aitraining-jobs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aitraining-jobs-data-license.yml
 created: '2026-10-11'
 description: AITraining.jobs aggregates open data on AI‑training job listings and advertised pay across dozens of platforms. It provides daily‑updated role counts, hourly‑pay ranges, and research reports, helping workers compare opportunities and understand market trends. The site offers free access to role listings, pay data, and research without requiring sign‑up, and it invites companies to promote their jobs.
 image: https://aitraining.jobs/opengraph-image
@@ -144,8 +175,8 @@ overview: 'AITraining.jobs is listed with 4 APIs on the [APIs.io](https://apis.i
   The AITraining.jobs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AITraining.jobs'' developer surface includes signup flow, documentation, API reference, getting-started guide, pricing, and 10 more developer resources.'
-random_paper: 1
+  AITraining.jobs'' developer surface includes signup flow, documentation, API reference, getting-started guide, pricing, and 15 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -161,23 +192,34 @@ rules:
   slug: aitraining-jobs-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 39.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.13
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 44.7
-    developer_ergonomics: 14.3
+    contract_quality: 54.0
+    developer_ergonomics: 28.6
     discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 36.3
+  previous_composite: 39.1
   provenance:
     conformance: derived
     contracts:
@@ -191,10 +233,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -202,7 +244,7 @@ score:
 screenshot: https://apis.io/screenshots/aitraining-jobs/aitraining-jobs-2026-11-03T120546.png
 security:
 - kind: domain-security
-  name: Aitraining Jobs Domain Security
+  name: AITraining.jobs Domain Security
   slug: aitraining-jobs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aitraining-jobs

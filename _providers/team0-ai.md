@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Connect any MCP agent to Team0 at api.team0.ai/v1/mcp, or read the same understanding from your product over HTTP. Per-agent access, scoped reads.
@@ -46,6 +50,11 @@ apis:
   slug: team0-external-api
 artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/team0-ai/mcp/team0-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/team0-ai-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/team0-ai/rules/team0-ai-rules.yml
   title: ''
@@ -170,6 +179,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://team0.ai/product
+- group: commercial
+  href: https://artifacts.apis.io/team0-ai/terms/team0-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/team0-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/team0-ai/privacy/team0-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/team0-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/team0-ai/eligibility/team0-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/team0-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/team0-ai/ai-preferences/team0-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/team0-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/team0-ai/data-license/team0-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/team0-ai-data-license.yml
 created: '2026-10-30'
 description: 'Team0 builds a brain for a company’s AI agents: one for each person and one for the company, kept current from the work itself and installed in the company’s own cloud. It gives every employee a brain and one to the company, learns from meetings, tools and AI chats, and keeps decisions, promises and changes current for every agent your team uses, in your cloud or ours.'
 image: https://team0.ai/logo/logo_color.png
@@ -189,15 +223,15 @@ overview: 'team0-ai publishes 1 API contract indexed on the [APIs.io](https://ap
   The team0-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  team0-ai''s developer surface includes authentication, engineering blog, API reference, support, pricing, documentation, getting-started guide, and 20 more developer resources.'
+  team0-ai''s developer surface includes authentication, engineering blog, API reference, support, pricing, documentation, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Team0 Ai Plans Pricing
+- name: team0-ai Plans Pricing
   plan_count: 0
   slug: team0-ai-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Team0 Ai Rate Limits
+  name: team0-ai Rate Limits
   slug: team0-ai-rate-limits
 rules:
 - authorship: generated
@@ -213,59 +247,76 @@ rules:
     warn: 0
   slug: team0-ai-rules
 scopes:
-- name: Team0 Ai Scopes
+- name: team0-ai Scopes
   scope_count: 0
   slug: team0-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.1
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.75
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 46.8
     contract_governance: 33.3
-    contract_quality: 21.3
-    developer_ergonomics: 36.2
-    discoverability: 73.2
-    operational_transparency: 5.3
+    contract_quality: 17.5
+    developer_ergonomics: 54.0
+    discoverability: 75.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.7
+  previous_composite: 39.8
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/team0-ai/team0-ai-2026-11-03T144346.png
 security:
 - kind: authentication
-  name: Team0 Ai Authentication
+  name: team0-ai Authentication
   slug: team0-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Team0 Ai Domain Security
+  name: team0-ai Domain Security
   slug: team0-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: team0-ai

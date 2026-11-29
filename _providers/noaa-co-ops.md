@@ -19,35 +19,39 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Noaa Co Ops Agentic Access
+  name: NOAA CO-OPS Agentic Access
   operation_count: 14
   slug: noaa-co-ops-agentic-access
   summary_line: 14 operations
 api_count: 3
 apis:
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Benchmarks API from NOAA CO-OPS — 1 operation(s) for benchmarks.
   name: NOAA CO-OPS Benchmarks API
   slug: noaa-co-ops-benchmarks-api
@@ -56,58 +60,61 @@ apis:
   description: The Datagetter API from NOAA CO-OPS — 1 operation(s) for datagetter.
   name: NOAA CO-OPS Datagetter API
   slug: noaa-co-ops-datagetter-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Extremewaterlevels API from NOAA CO-OPS — 1 operation(s) for extremewaterlevels.
   name: NOAA CO-OPS Extremewaterlevels API
   slug: noaa-co-ops-extremewaterlevels-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Htf Annual API from NOAA CO-OPS — 1 operation(s) for htf annual.
   name: NOAA CO-OPS Htf Annual API
   slug: noaa-co-ops-htf-annual-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Htf Monthly API from NOAA CO-OPS — 1 operation(s) for htf monthly.
   name: NOAA CO-OPS Htf Monthly API
   slug: noaa-co-ops-htf-monthly-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Htf Projection Decadal API from NOAA CO-OPS — 1 operation(s) for htf projection decadal.
   name: NOAA CO-OPS Htf Projection Decadal API
   slug: noaa-co-ops-htf-projection-decadal-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Peakwaterlevels API from NOAA CO-OPS — 1 operation(s) for peakwaterlevels.
   name: NOAA CO-OPS Peakwaterlevels API
   slug: noaa-co-ops-peakwaterlevels-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Ports.json API from NOAA CO-OPS — 1 operation(s) for ports.json.
   name: NOAA CO-OPS Ports.json API
   slug: noaa-co-ops-ports-json-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Sealvltrends API from NOAA CO-OPS — 1 operation(s) for sealvltrends.
   name: NOAA CO-OPS Sealvltrends API
   slug: noaa-co-ops-sealvltrends-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Slr Projections API from NOAA CO-OPS — 1 operation(s) for slr projections.
   name: NOAA CO-OPS Slr Projections API
   slug: noaa-co-ops-slr-projections-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi
+  baseurl_source: contract
+  conformant_ops: 0
   description: NOAA CO-OPS station metadata, sensors, datums, and configuration
   name: NOAA CO-OPS Stations API
   slug: noaa-co-ops-stations-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Stations.json API from NOAA CO-OPS — 1 operation(s) for stations.json.
   name: NOAA CO-OPS Stations.json API
   slug: noaa-co-ops-stations-json-api
-- baseURL: https://api.tidesandcurrents.noaa.gov/api/prod/
-  baseurl_source: declared
+- baseURL: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi
+  baseurl_source: contract
   description: The Toptenwaterlevels API from NOAA CO-OPS — 1 operation(s) for toptenwaterlevels.
   name: NOAA CO-OPS Toptenwaterlevels API
   slug: noaa-co-ops-toptenwaterlevels-api
@@ -272,14 +279,14 @@ modified: '2026-06-13'
 name: NOAA CO-OPS
 nav: Providers
 network: true
-overview: 'NOAA CO-OPS publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Benchmarks API, Datagetter API, Extremewaterlevels API, and 10 more. Tagged areas include NOAA, Tides, Currents, Oceanographic, and Water Level.
+overview: 'NOAA CO-OPS publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Benchmarks API, Datagetter API, Extremewaterlevels API, and 10 more. Tagged areas include NOAA, Tides, Currents, Oceanographic, and Water Level.
 
 
   The NOAA CO-OPS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   NOAA CO-OPS''s developer surface includes developer portal, documentation, code examples, and 16 more developer resources.'
-random_paper: 21
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -294,9 +301,20 @@ rules:
   slug: noaa-co-ops-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 30.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.99
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
@@ -304,13 +322,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 23.5
-    contract_quality: 47.2
+    contract_quality: 53.4
     developer_ergonomics: 19.0
-    discoverability: 78.6
-    operational_transparency: 15.8
-  previous_composite: 30.6
+    discoverability: 71.4
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -323,9 +347,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -334,7 +358,7 @@ score:
 screenshot: https://apis.io/screenshots/noaa-co-ops/noaa-co-ops-2026-06-20T190339.png
 security:
 - kind: domain-security
-  name: Noaa Co Ops Domain Security
+  name: NOAA CO-OPS Domain Security
   slug: noaa-co-ops-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: noaa-co-ops

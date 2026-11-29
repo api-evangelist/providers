@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Neva''s agent-to-agent surface: an anonymous A2A 0.3.0 JSON-RPC endpoint at the root of neva.dt-agent.co.uk (POST only; GET returns 405) implementing the a2a-sdk method set. message/send takes a full M'
@@ -112,17 +116,28 @@ overview: 'Neva is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
   Neva''s developer surface includes authentication and 10 more developer resources.'
 plans:
-- name: Dt Agent Co Uk Plans Pricing
+- name: Neva Plans Pricing
   plan_count: 0
   slug: dt-agent-co-uk-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Dt Agent Co Uk Rate Limits
+  name: Neva Rate Limits
   slug: dt-agent-co-uk-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 9.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.28
   coverage:
     artifact_dirs: 15
     catalog_earned: 30.0
@@ -138,7 +153,7 @@ score:
     developer_ergonomics: 11.9
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 9.3
   provenance:
     conformance: first-party
   regulatory:
@@ -146,9 +161,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,11 +172,11 @@ score:
 screenshot: https://apis.io/screenshots/dt-agent-co-uk/dt-agent-co-uk-2026-10-11T185542.png
 security:
 - kind: authentication
-  name: Dt Agent Co Uk Authentication
+  name: Neva Authentication
   slug: dt-agent-co-uk-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Dt Agent Co Uk Domain Security
+  name: Neva Domain Security
   slug: dt-agent-co-uk-domain-security
   summary_line: TLSv1.3
 slug: dt-agent-co-uk

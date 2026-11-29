@@ -1,0 +1,192 @@
+---
+access_model:
+  confidence: low
+  label: Free
+  onboarding: unknown
+  pricing: free
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/gateroam-com/plans/gateroam-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/gateroam-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/gateroam-com/llms/gateroam-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gateroam-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gateroam-com/well-known/gateroam-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gateroam-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/gateroam-com/hosts/gateroam-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gateroam-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gateroam-com/vendors/gateroam-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gateroam-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://gateroam.com/legal/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://gateroam.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://gateroam.com/legal/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://gateroam.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://gateroam.com/amadeus-guide/sign-in
+- group: company
+  title: ''
+  type: Blog
+  url: https://gateroam.com/blog
+- group: auth
+  href: https://artifacts.apis.io/gateroam-com/security/gateroam-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gateroam-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://gateroam.com/
+coverage:
+  checked: '2026-11-09'
+  detail: Provider's documentation pages are JavaScript-rendered single-page apps, preventing machine-readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://gateroam.com/pricing
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-09'
+description: GateRoam offers AI‑driven flight quoting for travel agencies that have an Amadeus or Travelport+ (Galileo) contract. It connects Claude, ChatGPT or other MCP clients to the agency’s GDS keys, enabling plain‑language search, pricing and generation of branded client offers in a single click. The service uses the agency’s own fare data, does not resell flight content, and logs each AI call for audit purposes.
+image: https://gateroam.com/_og/s/o_o6e5jt.png
+layout: provider
+modified: '2026-11-09'
+name: GateRoam
+nav: Providers
+network: true
+overview: 'GateRoam is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Flight quoting, Travel Agencies, Amadeus, and Travelport.
+
+
+  GateRoam''s developer surface includes pricing, engineering blog, and 11 more developer resources.'
+plans:
+- name: GateRoam Plans Pricing
+  plan_count: 1
+  slug: gateroam-com-plans-pricing
+random_paper: 16
+score:
+  band: emerging
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 17.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.36
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 18.4
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: GateRoam Domain Security
+  slug: gateroam-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: gateroam-com
+tags:
+- Artificial Intelligence
+- Flight quoting
+- Travel Agencies
+- Amadeus
+- Travelport
+- GDS integration
+- Pricing
+- Booking tools
+website: https://gateroam.com/
+---

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SkyWest Airlines flight data including flight status, schedules, and routes is accessible through third-party aviation APIs such as AirLabs. SkyWest operates under IATA code OO / ICAO code SKW and ser
@@ -128,7 +132,7 @@ description: SkyWest Airlines is the largest regional airline in North America, 
 finops:
 - has_sources: false
   method: generated
-  name: Skywest Finops
+  name: SkyWest Airlines Finops
   primary_unit: request
   service_category: API
   slug: skywest-finops
@@ -149,7 +153,7 @@ overview: 'SkyWest Airlines is listed with 1 API on the [APIs.io](https://apis.i
 
   The SkyWest Airlines catalog on APIs.io includes 1 JSON-LD context.'
 plans:
-- name: Skywest Plans Pricing
+- name: SkyWest Airlines Plans Pricing
   plan_count: 3
   slug: skywest-plans-pricing
 press:
@@ -168,14 +172,25 @@ press:
 - date: ''
   title: SkyWest set to deploy CAE's next-generation Flight ...
   url: https://www.prnewswire.com/news-releases/skywest-set-to-deploy-caes-next-generation-flight-operations-solutions-301836499.html
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Skywest Rate Limits
+  name: SkyWest Airlines Rate Limits
   slug: skywest-rate-limits
 score:
-  band: emerging
-  composite: 11.4
+  band: minimal
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 12.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.79
   coverage:
     artifact_dirs: 12
     catalog_earned: 47.5
@@ -185,21 +200,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 0.0
-    discoverability: 58.0
-    operational_transparency: 10.5
-  previous_composite: 11.4
+    discoverability: 58.9
+    operational_transparency: 11.9
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -208,7 +224,7 @@ score:
 screenshot: https://apis.io/screenshots/skywest/skywest-2026-06-20T194019.png
 security:
 - kind: domain-security
-  name: Skywest Domain Security
+  name: SkyWest Airlines Domain Security
   slug: skywest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: skywest

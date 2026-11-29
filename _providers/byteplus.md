@@ -11,33 +11,36 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API reference for BytePlus services as listed in the documentation.
@@ -169,6 +172,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://docs.byteplus.com/en/legal/docs/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/byteplus/terms/byteplus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/byteplus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/byteplus/eligibility/byteplus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/byteplus-eligibility.yml
 coverage:
   checked: '2026-10-03'
   detail: API explorer pages render via JavaScript and return HTML shells, no machine‑readable OpenAPI spec was found.
@@ -199,8 +212,8 @@ overview: 'BytePlus is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The BytePlus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BytePlus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 20 more developer resources.'
-random_paper: 0
+  BytePlus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -216,23 +229,34 @@ rules:
   slug: byteplus-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 34.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.23
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 46.2
     catalog_earned_first_party: 0.0
     catalog_gap: 68.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 18.5
-    developer_ergonomics: 29.8
+    contract_quality: 20.9
+    developer_ergonomics: 52.4
     discoverability: 60.7
-    operational_transparency: 10.5
-  previous_composite: 37.3
+    operational_transparency: 9.5
+  previous_composite: 37.2
   provenance:
     conformance: derived
     contracts:
@@ -246,10 +270,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -257,15 +281,15 @@ score:
 screenshot: https://apis.io/screenshots/byteplus/byteplus-2026-10-11T102640.png
 security:
 - kind: domain-security
-  name: Byteplus Domain Security
+  name: BytePlus Domain Security
   slug: byteplus-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Byteplus Vulnerability Disclosure
+  name: BytePlus Vulnerability Disclosure
   slug: byteplus-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Byteplus Trust Center
+  name: BytePlus Trust Center
   slug: byteplus-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, PCI DSS, CSA STAR
 slug: byteplus

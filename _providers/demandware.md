@@ -15,43 +15,114 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: negotiable
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 48.8
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 122
+  human_in_the_loop: 5
+  name: Demandware Agentic Access
+  operation_count: 186
+  slug: demandware-agentic-access
+  summary_line: 186 operations · 122 acting · 5 human-in-the-loop
+api_count: 18
 apis:
-- description: The modern Salesforce Commerce API (SCAPI) — Shopper APIs (products, search, baskets, orders, customers), Admin APIs, and the Shopper Login and API Access Service (SLAS). Published as OpenAPI, secured
-  name: B2C Commerce API (SCAPI)
-  slug: b2c-commerce-api-scapi
 - description: The legacy Open Commerce API (OCAPI, deprecated in favor of SCAPI) — the Shop API for shopper interactions, the Data API for CRUD against instance data, and the Meta API for retrieving formal API desc
   name: Open Commerce API (OCAPI)
   slug: open-commerce-api-ocapi
-artifact_total: 7
+- baseURL: https://api.commercecloud.salesforce.com
+  baseurl_source: declared
+  description: The Organizations API from Demandware — 122 operation(s) for organizations.
+  name: Demandware Organizations API
+  slug: demandware-organizations-api
+artifact_total: 16
 common:
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.salesforce.com/slack/pricing/
+- group: agent
+  href: https://artifacts.apis.io/demandware/agentic-access/demandware-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/demandware-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/demandware/rules/demandware-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/demandware-rules.yml
+- group: design
+  href: https://artifacts.apis.io/demandware/json-ld/demandware-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/demandware-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/demandware/vocabulary/demandware-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/demandware-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/demandware/data-model/demandware-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/demandware-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/demandware/errors/demandware-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/demandware-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/demandware/well-known/demandware-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/demandware-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/demandware/hosts/demandware-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/demandware-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/demandware/vendors/demandware-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/demandware-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.salesforce.com/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.salesforce.com/company/leadership/
 - group: other
   title: ''
   type: ParentCompany
@@ -102,10 +173,6 @@ common:
   title: ''
   type: Support
   url: https://help.salesforce.com/s/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.salesforce.com/products/commerce/pricing/
 - group: start
   title: ''
   type: SignUp
@@ -205,6 +272,30 @@ common:
 created: '2026-07-17'
 description: 'Demandware is the cloud commerce platform now sold by Salesforce as Salesforce B2C Commerce Cloud. Founded in 2004 and taken public on the NYSE (DWRE) in 2012, Demandware was acquired by Salesforce in 2016 for roughly $2.8B and rebranded as Salesforce Commerce Cloud. Its developer surface centers on two REST API families: the modern B2C Commerce API (SCAPI) — Shopper APIs, Admin APIs, and the Shopper Login and API Access Service (SLAS) — published as OpenAPI, and the older Open Commerce API (OCAPI, now deprecated) with its Shop, Data, and Meta APIs. The platform ships first-party SDKs (commerce-sdk, commerce-sdk-isomorphic, PWA Kit), a B2C CLI (sfcc-ci and the newer @salesforce/b2c-cli), a developer-experience MCP server, packaged Agent Skills, and Account Manager / SLAS OAuth2 authentication.'
 image: https://developer.salesforce.com/resources2/logos/salesforce-developers-logo.png
+json_schemas:
+- name: LoginRequest
+  property_count: 8
+  slug: demandware-login-request
+- name: PasswordlessLoginRequest
+  property_count: 11
+  slug: demandware-passwordless-login-request
+- name: SessionBridgeTokenRequest
+  property_count: 11
+  slug: demandware-session-bridge-token-request
+- name: TokenRequest
+  property_count: 9
+  slug: demandware-token-request
+- name: TokenResponse
+  property_count: 12
+  slug: demandware-token-response
+- name: TrustedAgentTokenRequest
+  property_count: 10
+  slug: demandware-trusted-agent-token-request
+jsonld:
+- class_count: 120
+  name: Demandware Context
+  property_count: 395
+  slug: demandware-context
 layout: provider
 mcp_servers:
 - description: Salesforce publishes a first-party developer-experience MCP server for B2C Commerce (Demandware) as part of the B2C Developer Tooling monorepo. Distributed on npm as @salesforce/b2c-dx-mcp and intende
@@ -214,37 +305,76 @@ modified: '2026-08-21'
 name: Demandware
 nav: Providers
 network: true
-overview: 'Demandware is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Retail, and Commerce Cloud.
+overview: 'Demandware publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Organizations API, and 1 more. Tagged areas include Company, Commerce, E-Commerce, Retail, and Commerce Cloud.
 
 
-  Demandware''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
-random_paper: 16
+  The Demandware catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Demandware''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 38 more developer resources.'
+random_paper: 8
+rules:
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Demandware API Rules
+  rule_count: 61
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 8
+    warn: 16
+  slug: demandware-rules
 scopes:
 - name: Demandware Scopes
-  scope_count: 0
+  scope_count: 39
   slug: demandware-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 39 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 45.9
+  band: exemplar
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 59.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.84
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 37.0
+    artifact_dirs: 31
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.1
   facets:
-    access_clarity: 50.0
-    contract_governance: 18.2
-    contract_quality: 0.0
+    access_clarity: 40.4
+    contract_governance: 35.6
+    contract_quality: 68.1
     developer_ergonomics: 81.0
-    discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 45.9
+    discoverability: 80.0
+    operational_transparency: 42.9
+  previous_composite: 48.7
   provenance:
+    agentic_access: derived
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: first-party
     skills: first-party
   regulatory:
@@ -257,13 +387,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 screenshot: https://apis.io/screenshots/demandware/demandware-2026-07-25T211712.png
 security:
 - kind: authentication

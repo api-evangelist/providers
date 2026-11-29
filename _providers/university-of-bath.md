@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'OAI-PMH 2.0 metadata harvesting interface for the University of Bath Research Data Archive, an EPrints 3.4.7 repository the University runs on its own infrastructure (researchdata.bath.ac.uk resolves '
@@ -150,13 +154,23 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-bath/privacy/university-of-bath-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-bath-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-bath/ai-preferences/university-of-bath-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-bath-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Bath is a public research university in Bath, United Kingdom, and a member of the Russell Group. It operates no public developer program: a full crawl of its 21,530-URL sitemap on 2026-08-30 returned no developer portal, no API reference, and no published OpenAPI under any bath.ac.uk path. Its one genuinely institution-operated machine-readable surface is the Research Data Archive at researchdata.bath.ac.uk — EPrints 3.4.7 running on the University''s own infrastructure (138.38.44.144) — which serves a live OAI-PMH 2.0 interface, an EPrints REST/XML interface, and DataCite kernel-4 records carrying ORCID identifiers and DOIs under the University''s own 10.15125 prefix. Everything else that appears to be a Bath API is a vendor contract running under a Bath hostname: purehost.bath.ac.uk and researchportal.bath.ac.uk both CNAME to bath-prod.elsevierpure.com and are an Elsevier Pure tenancy; the library catalogue is an Ex Libris Alma/Primo tenancy; library.bath.ac.uk
   is Springshare LibGuides; status.bath.ac.uk is Better Stack. The programme and unit catalogue is entirely behind CAS authentication at auth.bath.ac.uk, and the student records system behind Microsoft Entra ID. An Azure API Management portal exists only as a non-production "test" instance and is not recorded as a surface. This profile is deliberately thin because the footprint is thin.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Bath Finops
+  name: University of Bath Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-bath-finops
@@ -170,21 +184,32 @@ network: true
 overview: 'University of Bath is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
 
 
-  University of Bath''s developer surface includes documentation, status page, and 20 more developer resources.'
+  University of Bath''s developer surface includes documentation, status page, and 22 more developer resources.'
 plans:
-- name: University Of Bath Plans Pricing
+- name: University of Bath Plans Pricing
   plan_count: 2
   slug: university-of-bath-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: University Of Bath Rate Limits
+  name: University of Bath Rate Limits
   slug: university-of-bath-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 17.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.26
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -192,12 +217,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 9.5
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +231,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 16.5
+  previous_composite: 16.3
   provenance:
     conformance: first-party
   regulatory:
@@ -214,9 +239,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,7 +250,7 @@ score:
 screenshot: https://apis.io/screenshots/university-of-bath/university-of-bath-2026-06-20T200134.png
 security:
 - kind: domain-security
-  name: University Of Bath Domain Security
+  name: University of Bath Domain Security
   slug: university-of-bath-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-bath

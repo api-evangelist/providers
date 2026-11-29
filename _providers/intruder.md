@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -54,40 +58,136 @@ api_count: 1
 apis:
 - baseURL: https://api.intruder.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Intruder — 1 operation(s) for health.
   name: Intruder Health API
+  phrasing_intents:
+  - id: health_list
+    intent: Check the API is running
+    question: Is the Intruder API up and running?
+  phrasing_ops: 1
   slug: intruder-health-api
 - baseURL: https://api.intruder.io
   baseurl_source: declared
   description: The Issues API from Intruder — 6 operation(s) for issues.
   name: Intruder Issues API
+  phrasing_intents:
+  - id: issues_list
+    intent: List current vulnerabilities
+    question: Which vulnerabilities are currently open across my targets?
+  - id: issues_occurrences_list
+    intent: List occurrences of a vulnerability
+    question: Where is a particular vulnerability occurring across my targets?
+  - id: issues_occurrences_snooze_create
+    intent: Snooze a vulnerability occurrence
+    question: How do I snooze a single occurrence of a vulnerability for a set time?
+  - id: issues_occurrences_comments_list
+    intent: List comments on a vulnerability occurrence
+    question: What comments have been left on a specific occurrence of a vulnerability?
+  - id: issues_occurrences_comments_create
+    intent: Comment on a vulnerability occurrence
+    question: How do I add a comment to a specific occurrence of a vulnerability?
+  - id: issues_occurrences_scanner_output_list
+    intent: List scanner output for a vulnerability occurrence
+    question: What scanner output was generated for a specific occurrence of a vulnerability?
+  - id: issues_targets_list
+    intent: List targets affected by an issue
+    question: Which targets have been affected by a particular issue?
+  phrasing_ops: 7
   slug: intruder-issues-api
 - baseURL: https://api.intruder.io
   baseurl_source: declared
   description: The Licenses API from Intruder — 1 operation(s) for licenses.
   name: Intruder Licenses API
+  phrasing_intents:
+  - id: licenses_list
+    intent: List infrastructure and application licenses
+    question: Which infrastructure and application licenses do we hold?
+  phrasing_ops: 1
   slug: intruder-licenses-api
 - baseURL: https://api.intruder.io
   baseurl_source: declared
   description: The Occurrences API from Intruder — 1 operation(s) for occurrences.
   name: Intruder Occurrences API
+  phrasing_intents:
+  - id: occurrences_fixed_list
+    intent: List fixed vulnerabilities
+    question: Which vulnerabilities have been fixed?
+  phrasing_ops: 1
   slug: intruder-occurrences-api
 - baseURL: https://api.intruder.io
   baseurl_source: declared
   description: The Scans API from Intruder — 5 operation(s) for scans.
   name: Intruder Scans API
+  phrasing_intents:
+  - id: scans_list
+    intent: List current scans
+    question: Which scans are currently running on my account?
+  - id: scans_create
+    intent: Start a new scan
+    question: How do I kick off a new vulnerability scan?
+  - id: scans_schedules_list
+    intent: List scheduled scans
+    question: What scheduled scans are configured on my account?
+  - id: scans_schedules_create
+    intent: Create a scheduled scan
+    question: How do I schedule a recurring vulnerability scan?
+  - id: scans_schedules_partial_update
+    intent: Update a scheduled scan
+    question: Can I change when a scheduled scan runs?
+  - id: scans_schedules_destroy
+    intent: Delete a scheduled scan
+    question: How do I stop a scheduled scan for good?
+  - id: scans_retrieve
+    intent: Get a scan's details
+    question: What are the details of a specific scan?
+  - id: scans_cancel_create
+    intent: Cancel a scan
+    question: How do I stop a scan that is still in progress?
+  phrasing_ops: 8
   slug: intruder-scans-api
 - baseURL: https://api.intruder.io
   baseurl_source: declared
   description: The Tags API from Intruder — 1 operation(s) for tags.
   name: Intruder Tags API
+  phrasing_intents:
+  - id: tags_list
+    intent: List tags
+    question: What tags have been created in Intruder?
+  phrasing_ops: 1
   slug: intruder-tags-api
 - baseURL: https://api.intruder.io
   baseurl_source: declared
   description: The Targets API from Intruder — 9 operation(s) for targets.
   name: Intruder Targets API
+  phrasing_intents:
+  - id: targets_list
+    intent: List targets
+    question: Which targets are still unscanned or unresponsive?
+  - id: targets_create
+    intent: Add a target
+    question: How do I add a new target to Intruder?
+  - id: targets_bulk_create
+    intent: Bulk add targets
+    question: Can I add many targets at once from a CIDR range?
+  - id: targets_destroy
+    intent: Delete a target
+    question: How do I remove a target I no longer scan?
+  - id: targets_api_schemas_list
+    intent: List API schemas on a target
+    question: What API schemas have been defined for a target?
+  - id: targets_api_schemas_create
+    intent: Add an API schema to a target
+    question: How do I add a new API schema to a target?
+  - id: targets_api_schemas_partial_update
+    intent: Update an API schema on a target
+    question: Can I change the base URL of an existing API schema?
+  - id: targets_api_schemas_destroy
+    intent: Delete an API schema from a target
+    question: How do I remove an API schema from a target?
+  phrasing_ops: 14
   slug: intruder-targets-api
-artifact_total: 25
+artifact_total: 36
 common:
 - group: agent
   href: https://artifacts.apis.io/intruder/agentic-access/intruder-agentic-access.yml
@@ -261,13 +361,71 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/intruder-io/workspace
+- group: commercial
+  href: https://artifacts.apis.io/intruder/terms/intruder-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intruder-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intruder/privacy/intruder-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intruder-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/intruder/compliance/intruder-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/intruder-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/intruder/data-license/intruder-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intruder-data-license.yml
 created: '2026-10-20'
 description: Intruder provides an AI‑powered platform that helps organizations stop security breaches before they start. Offering on‑demand cloud security, attack surface management, automated vulnerability scanning, and API security testing, Intruder combines continuous monitoring with actionable insights. Their solutions integrate with existing workflows, support compliance frameworks like SOC 2, ISO, HIPAA, and DORA, and deliver a unified view of multi‑cloud risk, enabling security teams to prioritize and remediate threats efficiently.
+finops:
+- has_sources: true
+  method: derived
+  name: Intruder Finops
+  primary_unit: ''
+  service_category: ''
+  slug: intruder-finops
+  template: true
 image: https://cdn.prod.website-files.com/61dd9339d05701b1440b323d/67a491743aabcda5309e1a8e_Open%20Graph.jpg
 json_schemas:
 - name: AssessmentSchedulesCreateUpdateRequest
   property_count: 9
   slug: intruder-assessment-schedules-create-update-request
+- name: Comment
+  property_count: 6
+  slug: intruder-comment
+- name: Health
+  property_count: 2
+  slug: intruder-health
+- name: PaginatedCommentList
+  property_count: 4
+  slug: intruder-paginated-comment-list
+- name: PaginatedFixedOccurrenceList
+  property_count: 4
+  slug: intruder-paginated-fixed-occurrence-list
+- name: PaginatedIssueList
+  property_count: 4
+  slug: intruder-paginated-issue-list
+- name: PaginatedIssueTargetList
+  property_count: 4
+  slug: intruder-paginated-issue-target-list
+- name: PaginatedLicensesList
+  property_count: 4
+  slug: intruder-paginated-licenses-list
+- name: PaginatedOccurrenceList
+  property_count: 4
+  slug: intruder-paginated-occurrence-list
+- name: PaginatedScannerOutputListList
+  property_count: 4
+  slug: intruder-paginated-scanner-output-list-list
+- name: PaginatedTagsList
+  property_count: 4
+  slug: intruder-paginated-tags-list
 - name: PatchedAssessmentSchedulesCreateUpdateRequest
   property_count: 9
   slug: intruder-patched-assessment-schedules-create-update-request
@@ -293,18 +451,18 @@ modified: '2026-10-20'
 name: Intruder
 nav: Providers
 network: true
-overview: 'Intruder publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Issues API, Licenses API, and 4 more. Tagged areas include Company, Security, Cloud, Artificial Intelligence, and Platform.
+overview: 'Intruder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Health API, Issues API, Licenses API, and 4 more. Tagged areas include Company, Security, Cloud, Artificial Intelligence, and Platform.
 
 
   The Intruder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Intruder''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
+  Intruder''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: Intruder Plans Pricing
   plan_count: 4
   slug: intruder-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Intruder Rate Limits
@@ -323,30 +481,47 @@ rules:
     warn: 4
   slug: intruder-rules
 score:
-  band: strong
-  composite: 57.0
+  band: exemplar
+  composite: 72.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.95
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.9
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 71.1
-    developer_ergonomics: 38.7
-    discoverability: 74.1
-    operational_transparency: 55.3
+    contract_quality: 79.6
+    developer_ergonomics: 63.7
+    discoverability: 85.7
+    operational_transparency: 71.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.9
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,10 +537,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

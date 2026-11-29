@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.databox.com
@@ -50,7 +54,7 @@ apis:
   description: 'Databox API as documented publicly: 103 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Databox API
   slug: databox-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: auth
   href: https://artifacts.apis.io/databox/well-known/databox-status-security.txt
@@ -248,6 +252,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://databox.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/databox/terms/databox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/databox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/databox/privacy/databox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/databox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/databox/eligibility/databox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/databox-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/databox/data-license/databox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/databox-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation is available at https://developers.databox.com/docs/api/overview but provides no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract.
@@ -258,6 +282,14 @@ coverage:
   state: unreadable
 created: '2026-10-29'
 description: Databox provides an agentic analytics platform designed for agencies and teams to harness live data with AI-driven insights. The platform offers AI Analyst for natural language queries, automation of recurring analyses, a semantic layer for unified metric definitions, and robust data governance. With integrations to over 130 tools, spreadsheets, databases, and APIs, Databox enables trusted AI analysis, customizable dashboards, and collaborative reporting, empowering businesses to make data‑driven decisions at scale.
+finops:
+- has_sources: true
+  method: derived
+  name: Databox Finops
+  primary_unit: seat
+  service_category: ''
+  slug: databox-finops
+  template: false
 image: https://cdnwebsite.databox.com/wp-content/uploads/2026/09/07082959/databox-og-agentic-analytics-platform-2026.png
 json_schemas:
 - name: GetV2DataSourcesResponse
@@ -298,12 +330,12 @@ overview: 'Databox is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Databox catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Databox''s developer surface includes changelog, authentication, support, engineering blog, documentation, getting-started guide, pricing, and 35 more developer resources.'
+  Databox''s developer surface includes changelog, authentication, support, engineering blog, documentation, getting-started guide, pricing, and 39 more developer resources.'
 plans:
 - name: Databox Plans Pricing
   plan_count: 6
   slug: databox-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Databox Rate Limits
@@ -322,30 +354,41 @@ rules:
     warn: 3
   slug: databox-rules
 score:
-  band: developing
-  composite: 46.1
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 56.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.49
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 82.8
+    artifact_dirs: 35
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.4
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 30.7
-    developer_ergonomics: 38.1
-    discoverability: 75.0
-    operational_transparency: 50.0
+    contract_quality: 30.1
+    developer_ergonomics: 57.1
+    discoverability: 85.0
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.5
+  previous_composite: 58.2
   provenance:
     conformance: derived
     contracts:
@@ -359,13 +402,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/databox/databox-2026-11-03T130131.png
 security:
 - kind: authentication

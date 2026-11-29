@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Twitr Sh Agentic Access
+  name: twitr-sh Agentic Access
   operation_count: 32
   slug: twitr-sh-agentic-access
   summary_line: 32 operations · 23 acting
@@ -211,6 +215,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/lnvestor
+- group: commercial
+  href: https://artifacts.apis.io/twitr-sh/terms/twitr-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twitr-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twitr-sh/privacy/twitr-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twitr-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twitr-sh/eligibility/twitr-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twitr-sh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/twitr-sh/ai-preferences/twitr-sh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twitr-sh-ai-preferences.yml
 created: '2026-10-31'
 description: twitr.sh provides a pay‑per‑call X/Twitter API designed for AI agents. It offers read, search, timeline, bulk extraction, real‑time monitoring, signed webhooks and posting capabilities, all billed per request in USDC via x402 or MPP. No signup, API keys, or developer accounts are required; the wallet acts as the account. The service emphasizes seamless integration with Claude Code, Cursor, and OpenClaw agents.
 image: https://twitr.sh/opengraph-image?4ae42b07156dcdc7
@@ -228,21 +252,21 @@ modified: '2026-10-31'
 name: twitr-sh
 nav: Providers
 network: true
-overview: 'twitr-sh publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Creator API, Intelligence API, and 5 more. Tagged areas include Company, X, Twitter, Pay-per-call, and Artificial Intelligence.
+overview: 'twitr-sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Creator API, Intelligence API, and 5 more. Tagged areas include Company, X, Twitter, Pay-per-call, and Artificial Intelligence.
 
 
   The twitr-sh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  twitr-sh''s developer surface includes authentication, documentation, API reference, getting-started guide, and 21 more developer resources.'
+  twitr-sh''s developer surface includes authentication, documentation, API reference, getting-started guide, and 25 more developer resources.'
 plans:
-- name: Twitr Sh Plans Pricing
+- name: twitr-sh Plans Pricing
   plan_count: 0
   slug: twitr-sh-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Twitr Sh Rate Limits
+  name: twitr-sh Rate Limits
   slug: twitr-sh-rate-limits
 rules:
 - authorship: generated
@@ -258,29 +282,52 @@ rules:
     warn: 1
   slug: twitr-sh-rules
 scopes:
-- name: Twitr Sh Scopes
+- name: twitr-sh Scopes
   scope_count: 0
   slug: twitr-sh-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.87
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 52.0
-    developer_ergonomics: 32.6
-    discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 43.3
+    contract_quality: 58.7
+    developer_ergonomics: 46.9
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -296,22 +343,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/twitr-sh/twitr-sh-2026-11-03T145316.png
 security:
 - kind: authentication
-  name: Twitr Sh Authentication
+  name: twitr-sh Authentication
   slug: twitr-sh-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Twitr Sh Domain Security
+  name: twitr-sh Domain Security
   slug: twitr-sh-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

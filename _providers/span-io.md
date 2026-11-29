@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
-  name: Span Io Agentic Access
+  name: SPAN Agentic Access
   operation_count: 24
   slug: span-io-agentic-access
   summary_line: 24 operations · 9 acting · 1 human-in-the-loop
@@ -280,6 +284,26 @@ common:
   title: ''
   type: FinOps
   url: finops/span-io-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/span-io/terms/span-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/span-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/span-io/eligibility/span-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/span-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/span-io/ai-preferences/span-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/span-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/span-io/data-license/span-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/span-io-data-license.yml
 created: '2026-05-25'
 description: SPAN is a San Francisco-based home energy technology company building smart electrical panels that replace traditional residential breaker boxes with a software-defined, controllable, and metered panel. SPAN Panel provides whole-home real-time power and energy metering, per-circuit monitoring and remote relay control, grid/islanding state management for whole-home backup with solar and energy storage, EV charging coordination via SPAN Drive, and a mobile app for energy management. As of the SPAN Panel firmware r202603 release (Q1 2026), SPAN exposes a public-beta on-premise SPAN API for software integrations between SPAN Panel and other devices on the home Local Area Network. The SPAN API is a real, documented HTTP + MQTT/Homie surface that runs directly on the panel — there is no cloud-hosted developer endpoint. The REST surface provides authentication, system status, Wi-Fi setup, panel state, per-circuit control, panel grid relay, energy storage state-of-energy, and emergency
   reconnect operations. The publish/subscribe surface uses the Electrification Bus (eBus) framework and Homie Convention over MQTT for streaming real-time panel state, per-circuit telemetry, and control of relays. SPAN API is licensed for personal, non-commercial use under MIT-0 for docs and example code; commercial / fleet use requires the separately licensed SPAN Fleet Manager.
@@ -303,7 +327,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Span Io Finops
+  name: SPAN Finops
   primary_unit: ''
   service_category: ''
   slug: span-io-finops
@@ -326,21 +350,21 @@ modified: '2026-05-25'
 name: SPAN
 nav: Providers
 network: true
-overview: 'SPAN publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including eBus MQTT API, Auth API, Circuits API, and 6 more. Tagged areas include Energy, Home Energy, Electrification, Smart Panel, and Electrical Panel.
+overview: 'SPAN publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including eBus MQTT API, Auth API, Circuits API, and 6 more. Tagged areas include Energy, Home Energy, Electrification, Smart Panel, and Electrical Panel.
 
 
   The SPAN catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  SPAN''s developer surface includes authentication, developer portal, documentation, engineering blog, support, changelog, tooling, and 30 more developer resources.'
+  SPAN''s developer surface includes authentication, developer portal, documentation, engineering blog, support, changelog, tooling, and 34 more developer resources.'
 plans:
-- name: Span Io Plans Pricing
+- name: SPAN Plans Pricing
   plan_count: 3
   slug: span-io-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Span Io Rate Limits
+  name: SPAN Rate Limits
   slug: span-io-rate-limits
 rules:
 - authorship: generated
@@ -369,9 +393,26 @@ rules:
   slug: span-io-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 13.2
+      score: 22.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.49
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 52.9
     catalog_earned_first_party: 0.0
     catalog_gap: 62.1
@@ -379,12 +420,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 25.5
     contract_governance: 13.6
     contract_quality: 56.9
     developer_ergonomics: 52.4
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -392,7 +433,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.1
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -406,8 +447,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -415,15 +456,15 @@ score:
 screenshot: https://apis.io/screenshots/span-io/span-io-2026-06-20T194242.png
 security:
 - kind: authentication
-  name: Span Io Authentication
+  name: SPAN Authentication
   slug: span-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Span Io Domain Security
+  name: SPAN Domain Security
   slug: span-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Span Io Vulnerability Disclosure
+  name: SPAN Vulnerability Disclosure
   slug: span-io-vulnerability-disclosure
   summary_line: no policy recorded
 slug: span-io

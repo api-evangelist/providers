@@ -16,35 +16,39 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Blitz Api Ai Agentic Access
+  name: blitz-api-ai Agentic Access
   operation_count: 40
   slug: blitz-api-ai-agentic-access
   summary_line: 40 operations · 27 acting
@@ -54,68 +58,208 @@ apis:
   baseurl_source: declared
   description: The Account API from blitz-api-ai — 1 operation(s) for account.
   name: blitz-api-ai Account API
+  phrasing_intents:
+  - id: getV2AccountKey-info
+    intent: Get my API key details
+    question: What are the details of my current API key?
+  phrasing_ops: 1
   slug: blitz-api-ai-account-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Changelog API from blitz-api-ai — 1 operation(s) for changelog.
   name: blitz-api-ai Changelog API
+  phrasing_intents:
+  - id: getChangelog
+    intent: Read the Blitz API changelog
+    question: What changes have been made to the Blitz API recently?
+  phrasing_ops: 1
   slug: blitz-api-ai-changelog-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Company API from blitz-api-ai — 2 operation(s) for company.
   name: blitz-api-ai Company API
+  phrasing_intents:
+  - id: postV2CompanyTamByJobs
+    intent: Find companies hiring for a job
+    question: Which companies are hiring for a particular job title?
+  - id: postV2CompanyTamByPeople
+    intent: Estimate total addressable market by people
+    question: Which companies employ people matching a job title?
+  phrasing_ops: 2
   slug: blitz-api-ai-company-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Company Enrichment API from blitz-api-ai — 5 operation(s) for company enrichment.
   name: blitz-api-ai Company Enrichment API
+  phrasing_intents:
+  - id: postV2EnrichmentDomain-to-linkedin
+    intent: Find a company's LinkedIn URL from its domain
+    question: How do I find the LinkedIn URL of a company from its website domain?
+  - id: postV2EnrichmentLinkedin-to-domain
+    intent: Find a company's website domain from its LinkedIn URL
+    question: How do I get a company's website domain from its LinkedIn URL?
+  - id: postV2EnrichmentCompany
+    intent: Enrich a company from its LinkedIn URL
+    question: How do I get company details from a LinkedIn URL?
+  - id: postV2EnrichmentCompany-distribution-by-country
+    intent: Count a company's employees by country
+    question: How many employees does a company have in each country?
+  - id: postV2EnrichmentCompany-distribution-by-department
+    intent: Count a company's employees by department
+    question: Which departments make up a company's workforce?
+  phrasing_ops: 5
   slug: blitz-api-ai-company-enrichment-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Company Search API from blitz-api-ai — 3 operation(s) for company search.
   name: blitz-api-ai Company Search API
+  phrasing_intents:
+  - id: postV2SearchCompanies
+    intent: Find companies matching criteria
+    question: How do I find companies matching a name or industry?
+  - id: postV2CompanyTam-by-jobs
+    intent: Estimate total addressable market by jobs
+    question: Which companies are hiring for a given job title?
+  - id: postV2CompanyTam-by-people
+    intent: Estimate total addressable market by employees
+    question: Which companies employ people matching a profile?
+  phrasing_ops: 3
   slug: blitz-api-ai-company-search-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Enrichment API from blitz-api-ai — 10 operation(s) for enrichment.
   name: blitz-api-ai Enrichment API
+  phrasing_intents:
+  - id: enrichCompany
+    intent: Get a full company profile from a LinkedIn URL
+    question: How do I pull a complete company profile from a LinkedIn company page?
+  - id: companyDistributionByCountry
+    intent: Count a company's employees by country
+    question: How many employees does a company have in each country?
+  - id: companyDistributionByDepartment
+    intent: Count a company's employees by department
+    question: How are a company's employees distributed across departments?
+  - id: domainToLinkedin
+    intent: Find a company's LinkedIn URL from its domain
+    question: How do I find the LinkedIn page for a company from its website domain?
+  - id: enrichEmail
+    intent: Find a verified work email from a LinkedIn profile
+    question: How do I get a verified work email address from a person's LinkedIn profile?
+  - id: emailToPerson
+    intent: Identify a person from a verified work email
+    question: How do I find a professional's full profile from their verified work email?
+  - id: linkedinToDomain
+    intent: Get a company's email domain from its LinkedIn URL
+    question: How do I find the email domain a company uses from its LinkedIn page?
+  - id: postV2EnrichmentPerson
+    intent: Get a person's full profile and career history
+    question: How do I get a professional's full profile and career history from their LinkedIn URL?
+  phrasing_ops: 10
   slug: blitz-api-ai-enrichment-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Job Search API from blitz-api-ai — 2 operation(s) for job search.
   name: blitz-api-ai Job Search API
+  phrasing_intents:
+  - id: postV2JobsSearch
+    intent: Search jobs across all companies
+    question: How do I find open jobs matching a title and location across every company?
+  - id: postV2JobsCompany
+    intent: Search a company's open jobs
+    question: How do I see every job a single company is hiring for?
+  phrasing_ops: 2
   slug: blitz-api-ai-job-search-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Jobs API from blitz-api-ai — 2 operation(s) for jobs.
   name: blitz-api-ai Jobs API
+  phrasing_intents:
+  - id: postV2JobsCompany
+    intent: List a company's job postings
+    question: How do I get the open jobs at a single company from its LinkedIn URL?
+  - id: postV2JobsSearch
+    intent: Search jobs across companies
+    question: Can I search open jobs by title and location across many companies?
+  phrasing_ops: 2
   slug: blitz-api-ai-jobs-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The People Enrichment API from blitz-api-ai — 5 operation(s) for people enrichment.
   name: blitz-api-ai People Enrichment API
+  phrasing_intents:
+  - id: postV2EnrichmentPerson
+    intent: Get a person's full career from LinkedIn
+    question: How do I get a person's full career history from their LinkedIn profile?
+  - id: postV2EnrichmentEmail
+    intent: Find a person's work email from LinkedIn
+    question: Can I find a person's work email address from their LinkedIn profile?
+  - id: postV2EnrichmentPhone
+    intent: Find a person's mobile and direct phone
+    question: Can I find a person's mobile and direct phone numbers from LinkedIn?
+  - id: postV2EnrichmentEmail-to-person
+    intent: Find a person from an email
+    question: Can I get a person's profile when I only have their email address?
+  - id: postV2EnrichmentPhone-to-person
+    intent: Reverse lookup a person from a phone number
+    question: Can I find a person from their phone number?
+  phrasing_ops: 5
   slug: blitz-api-ai-people-enrichment-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The People Search API from blitz-api-ai — 3 operation(s) for people search.
   name: blitz-api-ai People Search API
+  phrasing_intents:
+  - id: postV2SearchEmployee-finder
+    intent: Find employees at a company
+    question: How do I find the people who work at a company from its LinkedIn page?
+  - id: postV2SearchWaterfall-icp-keyword
+    intent: Find people by keyword across title tiers
+    question: How do I find people at a company using keyword-based title filters?
+  - id: postV2SearchPeople
+    intent: Find people matching company and people criteria
+    question: How do I find people who match both company and people criteria?
+  phrasing_ops: 3
   slug: blitz-api-ai-people-search-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Search API from blitz-api-ai — 4 operation(s) for search.
   name: blitz-api-ai Search API
+  phrasing_intents:
+  - id: postV2SearchCompanies
+    intent: Find companies matching ICP criteria
+    question: How do I find companies in a given industry, size and location?
+  - id: employeeFinder
+    intent: Find employees at one company
+    question: How do I find people at a company by job level and department?
+  - id: postV2SearchPeople
+    intent: Find decision-makers across many companies
+    question: How do I find decision-makers across many companies in one search?
+  - id: waterfallIcpSearch
+    intent: Find the best decision-maker at a company
+    question: How do I find the best decision-maker at a target company using a tiered cascade?
+  phrasing_ops: 4
   slug: blitz-api-ai-search-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Utilities API from blitz-api-ai — 1 operation(s) for utilities.
   name: blitz-api-ai Utilities API
+  phrasing_intents:
+  - id: postV2UtilsCurrent-date
+    intent: Get the current date and time
+    question: What is the current date and time in a given timezone?
+  phrasing_ops: 1
   slug: blitz-api-ai-utilities-api
 - baseURL: https://agents.blitz-api.ai
   baseurl_source: declared
   description: The Zeroclick API from blitz-api-ai — 1 operation(s) for zeroclick.
   name: blitz-api-ai Zeroclick API
+  phrasing_intents:
+  - id: sellerAgentQuote
+    intent: Get a free API quote and purchase guide
+    question: How much would it cost to buy the API for my task?
+  phrasing_ops: 1
   slug: blitz-api-ai-zeroclick-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/blitz-api-ai/agentic-access/blitz-api-ai-agentic-access.yml
@@ -270,6 +414,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.blitz-api.ai/pricing
+- group: commercial
+  href: https://artifacts.apis.io/blitz-api-ai/terms/blitz-api-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blitz-api-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blitz-api-ai/privacy/blitz-api-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blitz-api-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blitz-api-ai/eligibility/blitz-api-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blitz-api-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blitz-api-ai/data-license/blitz-api-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blitz-api-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -289,6 +453,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: BlitzAPI provides B2B data APIs enabling GTM builders to access company, people, employee, and job intelligence. Their platform offers searchable enrichment, reverse lookups, and integration via MCP server tools, with pricing starting at $99/month and a free tier of 1,000 records. The service targets developers, sales, and marketing teams seeking accurate data for decision‑making and workflow automation.
+finops:
+- has_sources: true
+  method: derived
+  name: blitz-api-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: blitz-api-ai-finops
+  template: false
 image: https://www.blitz-api.ai/og/og-default.jpg
 jsonld:
 - class_count: 1
@@ -300,21 +472,21 @@ modified: '2026-10-30'
 name: blitz-api-ai
 nav: Providers
 network: true
-overview: 'blitz-api-ai publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Changelog API, Company API, and 10 more. Tagged areas include B2B, Data, Data Enrichment, and Go-To-Market.
+overview: 'blitz-api-ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Changelog API, Company API, and 10 more. Tagged areas include B2B, Data, Data Enrichment, and Go-To-Market.
 
 
   The blitz-api-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  blitz-api-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
+  blitz-api-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
 plans:
-- name: Blitz Api Ai Plans Pricing
+- name: blitz-api-ai Plans Pricing
   plan_count: 4
   slug: blitz-api-ai-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Blitz Api Ai Rate Limits
+  name: blitz-api-ai Rate Limits
   slug: blitz-api-ai-rate-limits
 rules:
 - authorship: generated
@@ -330,24 +502,47 @@ rules:
     warn: 8
   slug: blitz-api-ai-rules
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.76
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 66.8
+    artifact_dirs: 36
+    catalog_earned: 69.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 51.5
-    developer_ergonomics: 42.3
-    discoverability: 57.1
-    operational_transparency: 47.4
-  previous_composite: 59.8
+    contract_quality: 58.1
+    developer_ergonomics: 63.7
+    discoverability: 64.3
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,22 +558,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/blitz-api-ai/blitz-api-ai-2026-11-03T121949.png
 security:
 - kind: authentication
-  name: Blitz Api Ai Authentication
+  name: blitz-api-ai Authentication
   slug: blitz-api-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Blitz Api Ai Domain Security
+  name: blitz-api-ai Domain Security
   slug: blitz-api-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

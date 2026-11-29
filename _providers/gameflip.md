@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://production-gameflip.fingershock.com/api/v1
@@ -54,6 +58,7 @@ apis:
   slug: gameflip-exchange-api
 - baseURL: https://production-gameflip.fingershock.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Create and manipulate listings of items for sale.
   name: Gameflip Listing API
   slug: gameflip-listing-api
@@ -183,6 +188,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gameflip-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/gameflip/terms/gameflip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gameflip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gameflip/privacy/gameflip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gameflip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gameflip/eligibility/gameflip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gameflip-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gameflip/ai-preferences/gameflip-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gameflip-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gameflip/data-license/gameflip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gameflip-data-license.yml
 created: '2026-07-17'
 description: 'Gameflip is a digital marketplace where gamers buy and sell games, in-game items, gift cards, game accounts, boosting/coaching gigs, and other digital goods, backed by an escrow-style buyer guarantee and a built-in wallet. For developers and power sellers, Gameflip publishes the GFAPI — a JSON REST API (base path /api/v1) for creating and managing listings, searching the marketplace, running exchanges (sell/buy records), reading account profiles and wallet history, and handling Steam item escrow and bulk trade-offer listings. Requests are authenticated with an API key plus a rotating TOTP one-time password sent in the Authorization header (`GFAPI <apikey>:<totp>`). Access is Beta and gated: API keys and TOTP secrets are issued to selected developers through Gameflip support / account settings. An official Node.js client library (gfapi) with sample code is published by Gameflip.'
 image: https://gameflip.com/img/app/gf_logo_280x150.jpg
@@ -191,14 +221,14 @@ modified: '2026-07-19'
 name: Gameflip
 nav: Providers
 network: true
-overview: 'Gameflip publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Exchange API, Listing API, and 3 more. Tagged areas include Company, Gaming, Marketplace, Digital Goods, and E-Commerce.
+overview: 'Gameflip publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Exchange API, Listing API, and 3 more. Tagged areas include Company, Gaming, Marketplace, Digital Goods, and E-Commerce.
 
 
   The Gameflip catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gameflip''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, signup flow, authentication, and 13 more developer resources.'
-random_paper: 21
+  Gameflip''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, signup flow, authentication, and 18 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Gameflip Rate Limits
@@ -218,9 +248,26 @@ rules:
   slug: gameflip-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.45
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -228,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 16.7
+    contract_quality: 18.7
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 36.1
+    operational_transparency: 23.8
+  previous_composite: 37.5
   provenance:
     conformance: derived
     contracts:
@@ -249,9 +296,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

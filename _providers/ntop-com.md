@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 4.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -121,6 +125,31 @@ common:
   title: ''
   type: Blog
   url: https://www.ntop.com/resources/
+- group: commercial
+  href: https://artifacts.apis.io/ntop-com/terms/ntop-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ntop-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ntop-com/privacy/ntop-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ntop-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ntop-com/eligibility/ntop-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ntop-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ntop-com/ai-preferences/ntop-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ntop-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ntop-com/data-license/ntop-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ntop-com-data-license.yml
 created: '2026-07-17'
 description: 'nTop (formerly nTopology) is computational design and engineering software for advanced and additive manufacturing. Its field-driven, implicit modeling engine lets engineers build reusable, logic-driven design workflows and systematically explore hundreds of design variants with manufacturing constraints, performance requirements, and simulation built in — spanning lattices, conformal structures, design-for-additive-manufacturing, and topology-informed optimization across aerospace, automotive, medical, and industrial applications. Beyond the desktop application, nTop exposes a developer surface: the nTop Core SDK (a native Windows DLL with C++, .NET, and Python bindings for querying implicit bodies), nTop Automate for headless workflow automation, extensive Mintlify-hosted documentation, and a public documentation MCP server for agent-based retrieval.'
 image: https://cdn.sanity.io/images/g5181r9i/production/069fbd12b0f03c5edc56d199e6eab2d66940f5ba-1200x627.png
@@ -136,27 +165,38 @@ network: true
 overview: 'nTop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Computational Design, 3D Printing, and Engineering Software.
 
 
-  nTop''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, signup flow, and 12 more developer resources.'
-random_paper: 21
+  nTop''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, signup flow, and 17 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 24.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.74
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 55.0
-    operational_transparency: 18.4
-  previous_composite: 25.4
+    operational_transparency: 19.0
+  previous_composite: 23.7
   provenance:
     mcp: first-party
   regulatory:
@@ -164,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

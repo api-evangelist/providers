@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -166,6 +170,11 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/june/refs/heads/main/finops/june-finops.yml
+- group: other
+  href: https://artifacts.apis.io/june/compliance/june-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/june-compliance.yml
 created: '2026-06-12'
 description: June is a product analytics platform purpose-built for B2B SaaS companies, providing company-level and user-level analytics focused on key SaaS metrics such as activation, retention, and feature adoption. The platform offers a REST-based Tracking API compatible with the Segment protocol, enabling teams to identify users, track events, group users into companies, and record page views. June also provides server-side SDKs for Node.js, Python, and Ruby, as well as client-side JavaScript and React/Next.js libraries. An Embed API (available as a Pro Plan add-on) allows embedding June dashboards directly into customer-facing products, and a Data Deletions API supports GDPR compliance by enabling deletion of user and workspace data.
 examples:
@@ -213,18 +222,18 @@ modified: '2026-06-12'
 name: June
 nav: Providers
 network: true
-overview: 'June publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Events API, Users API, and 3 more. Tagged areas include Analytics, Product Analytics, B2B SaaS, Event Tracking, and Segment Compatible.
+overview: 'June publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Companies API, Events API, Users API, and 3 more. Tagged areas include Analytics, Product Analytics, B2B SaaS, Event Tracking, and Segment Compatible.
 
 
   The June catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  June''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 12 more developer resources.'
+  June''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 13 more developer resources.'
 plans:
 - name: June Plans Pricing
   plan_count: 2
   slug: june-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: June Rate Limits
@@ -243,9 +252,26 @@ rules:
   slug: june-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.55
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -253,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 57.1
+    contract_quality: 62.1
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 37.5
+    operational_transparency: 35.7
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     contracts:
@@ -273,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

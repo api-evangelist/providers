@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
-  name: Twittrapi Com Agentic Access
+  name: twittrapi-com Agentic Access
   operation_count: 112
   slug: twittrapi-com-agentic-access
   summary_line: 112 operations · 59 acting
@@ -99,7 +103,7 @@ apis:
   description: Users endpoints (read-only GET).
   name: twittrapi-com Users API
   slug: twittrapi-com-users-api
-artifact_total: 35
+artifact_total: 38
 common:
 - group: agent
   href: https://artifacts.apis.io/twittrapi-com/agentic-access/twittrapi-com-agentic-access.yml
@@ -254,16 +258,55 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.twittrapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/twittrapi-com/terms/twittrapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twittrapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twittrapi-com/privacy/twittrapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twittrapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twittrapi-com/eligibility/twittrapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twittrapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/twittrapi-com/ai-preferences/twittrapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twittrapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/twittrapi-com/data-license/twittrapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twittrapi-com-data-license.yml
 created: '2026-10-31'
 description: TwittrAPI provides a REST and real‑time streaming API for Twitter/X data, delivering new tweets from watched accounts via webhook in seconds. Pricing starts at $0.0033 per 1,000 tweets, with prepaid plans and no need for an X developer account. The service supports AI agents, MCP servers, LangChain, LlamaIndex, crypto monitoring, social listening, and offers SDKs, no‑code integrations, and enterprise volume pricing.
+finops:
+- has_sources: true
+  method: derived
+  name: twittrapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: twittrapi-com-finops
+  template: true
 image: https://www.twittrapi.com/opengraph-image
 json_schemas:
 - name: CommunityPage
   property_count: 4
   slug: twittrapi-com-community-page
+- name: DataPassthrough
+  property_count: 1
+  slug: twittrapi-com-data-passthrough
 - name: JobLocationPage
   property_count: 4
   slug: twittrapi-com-job-location-page
+- name: RawPassthrough
+  property_count: 0
+  slug: twittrapi-com-raw-passthrough
 - name: TrendLocationPage
   property_count: 4
   slug: twittrapi-com-trend-location-page
@@ -286,21 +329,21 @@ modified: '2026-10-31'
 name: twittrapi-com
 nav: Providers
 network: true
-overview: 'twittrapi-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account actions API, Account API, Communities API, and 7 more. Tagged areas include Company, Twitter, X, Data API, and MCP.
+overview: 'twittrapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account actions API, Account API, Communities API, and 7 more. Tagged areas include Company, Twitter, X, Data API, and MCP.
 
 
   The twittrapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  twittrapi-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  twittrapi-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Twittrapi Com Plans Pricing
+- name: twittrapi-com Plans Pricing
   plan_count: 1
   slug: twittrapi-com-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Twittrapi Com Rate Limits
+  name: twittrapi-com Rate Limits
   slug: twittrapi-com-rate-limits
 rules:
 - authorship: generated
@@ -316,29 +359,52 @@ rules:
     warn: 1
   slug: twittrapi-com-rules
 scopes:
-- name: Twittrapi Com Scopes
+- name: twittrapi-com Scopes
   scope_count: 0
   slug: twittrapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.33
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 48.1
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 59.0
+    contract_quality: 74.5
+    developer_ergonomics: 70.7
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,26 +420,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/twittrapi-com/twittrapi-com-2026-11-03T145322.png
 security:
 - kind: authentication
-  name: Twittrapi Com Authentication
+  name: twittrapi-com Authentication
   slug: twittrapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Twittrapi Com Domain Security
+  name: twittrapi-com Domain Security
   slug: twittrapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Twittrapi Com Vulnerability Disclosure
+  name: twittrapi-com Vulnerability Disclosure
   slug: twittrapi-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 10

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 1
@@ -100,6 +104,21 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/source-beauty-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/source-beauty/terms/source-beauty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/source-beauty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/source-beauty/privacy/source-beauty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/source-beauty-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/source-beauty/eligibility/source-beauty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/source-beauty-eligibility.yml
 created: '2026-07-17'
 description: Source Beauty is an online beauty and wellbeing marketplace serving Egypt, selling skincare, makeup, fragrance, hair care, body care, K-beauty and wellness/supplement products from hundreds of local Egyptian and international brands. The consumer-facing storefront (sourcebeauty.com) offers curated brand pages, bundles and gift sets, promotional offers, bilingual English/Arabic shopping, and free shipping on qualifying orders. Source Beauty is a 500 Global portfolio company. As of this enrichment pass the company operates a direct-to-consumer e-commerce website only and publishes no public developer program, API, SDKs, or technical documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/source-beauty.png
@@ -115,8 +134,8 @@ network: true
 overview: 'Source Beauty is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Beauty, Cosmetics, E-Commerce, and Retail.
 
 
-  Source Beauty''s developer surface includes signup flow, authentication, and 9 more developer resources.'
-random_paper: 8
+  Source Beauty''s developer surface includes signup flow, authentication, and 12 more developer resources.'
+random_paper: 0
 scopes:
 - name: Source Beauty Scopes
   scope_count: 4
@@ -124,9 +143,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 15.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.13
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,7 +164,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
@@ -149,7 +179,7 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 17.2
+  previous_composite: 17.1
   provenance:
     agentic_access: first-party
     mcp: platform-generated
@@ -158,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

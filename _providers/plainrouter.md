@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.7
-  scored_at: '2026-11-06'
+  score: 68.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 41
-  human_in_the_loop: 2
+- acting_count: 21
+  human_in_the_loop: 1
   name: Plainrouter Agentic Access
-  operation_count: 84
+  operation_count: 50
   slug: plainrouter-agentic-access
-  summary_line: 84 operations · 41 acting · 2 human-in-the-loop
+  summary_line: 50 operations · 21 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://plainrouter.com/api/v1
@@ -126,7 +130,7 @@ apis:
   description: The Sandbox API from Plainrouter — 4 operation(s) for sandbox.
   name: Plainrouter Sandbox API
   slug: plainrouter-sandbox-api
-artifact_total: 34
+artifact_total: 51
 asyncapis:
 - description: ''
   name: Plainrouter Webhooks
@@ -305,10 +309,53 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://plainrouter.com/privacy.md
+- group: commercial
+  href: https://artifacts.apis.io/plainrouter/terms/plainrouter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plainrouter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plainrouter/privacy/plainrouter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plainrouter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plainrouter/eligibility/plainrouter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plainrouter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plainrouter/ai-preferences/plainrouter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plainrouter-ai-preferences.yml
 created: '2026-10-18'
 description: Plainrouter is a paid ads platform for developers and agents, enabling tracking of first‑party conversions, surfacing campaign evidence, and shipping governed ad changes. It offers API, SDKs, CLI, and MCP server integrations to connect Meta conversion tracking and approved creative work, providing self‑serve production access with a free tier and detailed pricing options.
+finops:
+- has_sources: true
+  method: derived
+  name: Plainrouter Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: plainrouter-finops
+  template: false
 image: https://plainrouter.com/cdn-cgi/image/width=1200,quality=85,format=png,onerror=redirect/brand/plainrouter-icon.png
 json_schemas:
+- name: ActionBatchRead
+  property_count: 1
+  slug: plainrouter-action-batch-read
+- name: ActionDecisionReceiptRead
+  property_count: 4
+  slug: plainrouter-action-decision-receipt-read
+- name: ActionDetailRead
+  property_count: 1
+  slug: plainrouter-action-detail-read
+- name: ActionListRead
+  property_count: 2
+  slug: plainrouter-action-list-read
+- name: ActionPolicyRead
+  property_count: 1
+  slug: plainrouter-action-policy-read
 - name: ActionProposalInput
   property_count: 9
   slug: plainrouter-action-proposal-input
@@ -327,9 +374,42 @@ json_schemas:
 - name: AdTestShowRead
   property_count: 1
   slug: plainrouter-ad-test-show-read
+- name: CookieDeclaration
+  property_count: 2
+  slug: plainrouter-cookie-declaration
+- name: CreativeIntakeRead
+  property_count: 1
+  slug: plainrouter-creative-intake-read
+- name: DeliveryStatus
+  property_count: 0
+  slug: plainrouter-delivery-status
 - name: DeploymentPlanRead
   property_count: 7
   slug: plainrouter-deployment-plan-read
+- name: DestinationCredentialSource
+  property_count: 0
+  slug: plainrouter-destination-credential-source
+- name: DestinationStatus
+  property_count: 0
+  slug: plainrouter-destination-status
+- name: DestinationType
+  property_count: 0
+  slug: plainrouter-destination-type
+- name: DraftBatchFileImportRequest
+  property_count: 8
+  slug: plainrouter-draft-batch-file-import-request
+- name: IngestionWarningCode
+  property_count: 0
+  slug: plainrouter-ingestion-warning-code
+- name: LaunchPolicy
+  property_count: 9
+  slug: plainrouter-launch-policy
+- name: StoreLaunchPolicyRequest
+  property_count: 3
+  slug: plainrouter-store-launch-policy-request
+- name: UpdateCreativeStatusRequest
+  property_count: 1
+  slug: plainrouter-update-creative-status-request
 jsonld:
 - class_count: 72
   name: Plainrouter Context
@@ -344,18 +424,18 @@ modified: '2026-10-18'
 name: Plainrouter
 nav: Providers
 network: true
-overview: 'Plainrouter publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Dry Run API, Action Proposal API, Action Read API, and 12 more. Tagged areas include Company, Advertising, Developer Tools, and PaidAds.
+overview: 'Plainrouter publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Action Dry Run API, Action Proposal API, Action Read API, and 12 more. Tagged areas include Company, Advertising, Developer Tools, and Paid Ads.
 
 
   The Plainrouter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Plainrouter''s developer surface includes changelog, authentication, API reference, documentation, pricing, and 32 more developer resources.'
+  Plainrouter''s developer surface includes changelog, authentication, API reference, documentation, pricing, and 36 more developer resources.'
 plans:
 - name: Plainrouter Plans Pricing
   plan_count: 9
   slug: plainrouter-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -376,23 +456,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.7
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.36
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 69.8
+    artifact_dirs: 39
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 71.2
-    developer_ergonomics: 33.9
-    discoverability: 66.7
-    operational_transparency: 31.6
-  previous_composite: 65.4
+    contract_quality: 72.8
+    developer_ergonomics: 47.0
+    discoverability: 76.7
+    operational_transparency: 42.9
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,13 +509,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/plainrouter/plainrouter-2026-11-03T141256.png
 security:
 - kind: authentication
@@ -444,6 +541,6 @@ tags:
 - Company
 - Advertising
 - Developer Tools
-- PaidAds
+- Paid Ads
 website: https://plainrouter.com/
 ---

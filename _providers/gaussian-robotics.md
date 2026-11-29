@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Gausium Cloud platform. Authenticated with OAuth 2.0 bearer tokens (custom open-access grant), it exposes robot information, robot status, task reports, robot maps and subareas, robot
@@ -138,6 +142,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gaussian-robotics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gaussian-robotics/terms/gaussian-robotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gaussian-robotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gaussian-robotics/privacy/gaussian-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gaussian-robotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gaussian-robotics/eligibility/gaussian-robotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gaussian-robotics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gaussian-robotics/ai-preferences/gaussian-robotics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gaussian-robotics-ai-preferences.yml
 created: '2026-07-17'
 description: Gaussian Robotics (Gausium) is an autonomous cleaning and service robotics company founded in 2013 and headquartered in Shanghai, with more than 6,500 customers across 70+ countries. Its commercial floor-care and delivery robots (Scrubber 50/75, Phantas, Beetle, Omnie, Vacuum 40) are built on AI, 3D LiDAR and SLAM navigation. Gausium publishes a public developer platform and the Gausium Cloud Open API (openapi.gs-robot.com), a REST API secured with OAuth 2.0 bearer tokens that lets facilities and partners list robots, query robot status and task reports, retrieve maps and subareas, issue robot commands, dispatch temporary cleaning tasks, and integrate the fleet with building IoT and elevator-control systems.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/gaussian-robotics.png
@@ -153,13 +177,24 @@ network: true
 overview: 'Gaussian Robotics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, Robotics, Autonomous Robots, and Cleaning Robots.
 
 
-  Gaussian Robotics'' developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, changelog, and 14 more developer resources.'
-random_paper: 21
+  Gaussian Robotics'' developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, changelog, and 18 more developer resources.'
+random_paper: 5
 score:
   band: thin
   composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.52
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,12 +202,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 71.7
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

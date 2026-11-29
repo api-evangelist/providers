@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +78,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/odaia-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/odaia/privacy/odaia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/odaia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/odaia/compliance/odaia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/odaia-compliance.yml
 created: '2026-07-17'
 description: ODAIA is a commercial intelligence platform for the pharmaceutical industry, using AI to replace manual analysis and static annual segmentation with real-time, predictive insights. Its products (ODAIA Field, Marketing Intelligence, and Opportunity Analysis) help pharma field reps, brand marketers, and commercial operations teams identify the right healthcare professionals (HCPs), prioritize outreach, and surface untapped prescription opportunities. ODAIA integrates with Veeva CRM to deliver insights directly inside existing rep workflows. It is a Toronto-based, enterprise-focused SaaS vendor backed by Threshold Ventures; the product is sold via sales/discovery calls rather than a self-service public API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/odaia.png
@@ -85,13 +99,24 @@ network: true
 overview: 'ODAIA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Pharmaceuticals, Life Sciences, and Commercial Intelligence.
 
 
-  ODAIA''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 6
+  ODAIA''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 8.4
+  composite: 9.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 10.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.98
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,7 +124,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -112,15 +137,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 8.4
+  previous_composite: 9.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +155,7 @@ score:
 screenshot: https://apis.io/screenshots/odaia/odaia-2026-08-07T185947.png
 security:
 - kind: domain-security
-  name: Odaia Domain Security
+  name: ODAIA Domain Security
   slug: odaia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: odaia

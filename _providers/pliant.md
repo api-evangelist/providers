@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 43.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 2
@@ -343,6 +347,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/pliant-domain-security.yml
+- group: operate
+  href: https://artifacts.apis.io/pliant/deprecation/pliant-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/pliant-deprecation-policy.yml
 created: '2026-07-17'
 description: Pliant is a Berlin-based financial technology company offering a business credit card and spend-management platform, plus Cards-as-a-Service (CaaS) and Banking-as-a-Service (BaaS) infrastructure for banks and platforms. Its Pro API lets customers programmatically issue physical, virtual, single-use and specialized cards (travel, fleet, benefits, insurance-claim), apply card controls and advanced limits, retrieve transactions and accounting data, manage receipts, projects, teams and statements, and subscribe to real-time callbacks. Pliant is PCI DSS certified, ISO/IEC 27001:2022 certified and holds an EU e-money license, with customers including BMW, Decathlon, Deutsche Telekom and Commerzbank.
 finops:
@@ -363,18 +372,18 @@ modified: '2026-07-20'
 name: Pliant
 nav: Providers
 network: true
-overview: 'Pliant publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Entries API, Accounting Projects API, Accounting Teams API, and 16 more. Tagged areas include Company, Payments, Corporate Cards, Card Issuing, and Spend Management.
+overview: 'Pliant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account Entries API, Accounting Projects API, Accounting Teams API, and 16 more. Tagged areas include Company, Payments, Corporate Cards, Card Issuing, and Spend Management.
 
 
   The Pliant catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pliant''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 34 more developer resources.'
+  Pliant''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Pliant Plans Pricing
   plan_count: 3
   slug: pliant-plans-pricing
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -389,23 +398,40 @@ rules:
     warn: 4
   slug: pliant-rules
 score:
-  band: exemplar
-  composite: 67.1
+  band: strong
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 56.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.43
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 63.2
+    contract_quality: 63.1
     developer_ergonomics: 57.7
-    discoverability: 75.8
-    operational_transparency: 40.8
+    discoverability: 76.7
+    operational_transparency: 41.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -414,7 +440,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 62.6
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -431,8 +457,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

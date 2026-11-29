@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -58,6 +62,32 @@ apis:
   baseurl_source: declared
   description: AEM Launches for Content Fragments (experimental)
   name: Adobe Experience Manager Launches API
+  phrasing_intents:
+  - id: getRoot
+    intent: List content fragment launches
+    question: Which content fragment launches exist in my AEM instance?
+  - id: postRoot
+    intent: Create a content fragment launch
+    question: How do I create a new launch for a content fragment?
+  - id: getByLaunchId
+    intent: Get a content fragment launch
+    question: What are the details of one content fragment launch?
+  - id: putByLaunchId
+    intent: Update a content fragment launch
+    question: Can I edit an existing content fragment launch?
+  - id: deleteByLaunchId
+    intent: Delete a content fragment launch
+    question: How do I delete a content fragment launch?
+  - id: getByLaunchIdSources
+    intent: List sources of a content fragment launch
+    question: Which sources feed a content fragment launch?
+  - id: postByLaunchIdSources
+    intent: Add a source to a content fragment launch
+    question: How do I add another source branch to a content fragment launch?
+  - id: postByLaunchIdRebase
+    intent: Rebase a content fragment launch onto production
+    question: How do I rebase a content fragment launch onto current production content?
+  phrasing_ops: 14
   slug: adobe-experience-manager-launches-api
 artifact_total: 11
 collections:
@@ -129,14 +159,14 @@ modified: '2026-05-11'
 name: Adobe Experience Manager
 nav: Providers
 network: true
-overview: 'Adobe Experience Manager publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Launches API, and 1 more. Tagged areas include Content Management, Enterprise CMS, Digital Asset Management, Headless CMS, and Content Fragments.
+overview: 'Adobe Experience Manager publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Launches API, and 1 more. Tagged areas include Content Management, Enterprise CMS, Digital Asset Management, Headless CMS, and Content Fragments.
 
 
   The Adobe Experience Manager catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Adobe Experience Manager''s developer surface includes authentication, documentation, pricing, signup flow, and 7 more developer resources.'
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -157,9 +187,26 @@ scopes:
   summary_line: 6 scopes · clientCredentials
 score:
   band: thin
-  composite: 28.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.34
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -167,13 +214,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 38.0
+    contract_quality: 43.3
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 28.6
+    operational_transparency: 14.3
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -187,8 +234,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

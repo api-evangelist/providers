@@ -12,33 +12,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.comet.com/opik/api/v1
@@ -123,6 +128,7 @@ apis:
   slug: opik-insights-views-api
 - baseURL: https://www.comet.com/opik/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Is Alive API from Opik — 2 operation(s) for is alive.
   name: Opik Is Alive API
   slug: opik-is-alive-api
@@ -143,6 +149,7 @@ apis:
   slug: opik-manual-evaluation-api
 - baseURL: https://www.comet.com/opik/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: MCP OAuth 2.1 Authorization Server resources
   name: Opik MCP OAuth API
   slug: opik-mcp-oauth-api
@@ -520,7 +527,7 @@ modified: '2026-06-13'
 name: Opik
 nav: Providers
 network: true
-overview: 'Opik publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Configs API, AI Spend API, Alerts API, and 36 more. Tagged areas include LLM, Evaluation, Observability, Tracing, and Open Source.
+overview: 'Opik publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Agent Configs API, AI Spend API, Alerts API, and 36 more. Tagged areas include LLM, Evaluation, Observability, Tracing, and Open Source.
 
 
   The Opik catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -534,7 +541,7 @@ plans:
 - name: Opik Price Estimates
   plan_count: 0
   slug: opik-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 15
   name: Opik Rate Limits
@@ -553,9 +560,31 @@ rules:
   slug: opik-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    - against: base
+      contribution: 0.49
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.29
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 79.8
     catalog_earned_first_party: 24.0
     catalog_gap: 35.3
@@ -563,16 +592,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 23.5
-    contract_quality: 49.3
+    contract_quality: 55.8
     developer_ergonomics: 17.9
-    discoverability: 66.1
-    operational_transparency: 68.4
+    discoverability: 73.2
+    operational_transparency: 61.9
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 48.8
+  previous_composite: 47.3
   provenance:
     contracts:
       callable: 100.0
@@ -584,9 +613,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

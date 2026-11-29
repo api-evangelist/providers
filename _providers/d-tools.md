@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://dtcloudapi.d-tools.cloud
@@ -55,8 +59,8 @@ apis:
   description: The Files API from D-Tools — 1 operation(s) for files.
   name: D-Tools Files API
   slug: d-tools-files-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: The Message API from D-Tools — 2 operation(s) for message.
   name: D-Tools Message API
   slug: d-tools-message-api
@@ -75,38 +79,38 @@ apis:
   description: The Projects API from D-Tools — 3 operation(s) for projects.
   name: D-Tools Projects API
   slug: d-tools-projects-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to update a client list to a SI user.
   name: D-Tools Publish Clients API
   slug: d-tools-publishclients-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to publish a product catalog to a SI user.
   name: D-Tools Publish Product Catalogs API
   slug: d-tools-publishproductcatalogs-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to publish or update a project to a SI user.
   name: D-Tools Publish Projects API
   slug: d-tools-publishprojects-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to publish a service order to a SI user.
   name: D-Tools Publish Service Orders API
   slug: d-tools-publishserviceorders-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to publish a task to a SI user.
   name: D-Tools Publish Tasks API
   slug: d-tools-publishtasks-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to publish a time sheet to a SI user.
   name: D-Tools Publish Time Sheets API
   slug: d-tools-publishtimesheets-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to update a vendor list to a SI user. d
   name: D-Tools Publish Vendors API
   slug: d-tools-publishvendors-api
@@ -120,48 +124,48 @@ apis:
   description: The ServiceContracts API from D-Tools — 2 operation(s) for servicecontracts.
   name: D-Tools Service Contracts API
   slug: d-tools-servicecontracts-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to clients published by SI users.
   name: D-Tools Subscribe Clients API
   slug: d-tools-subscribeclients-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to partial projects published by SI users.
   name: D-Tools Subscribe Partial Projects API
   slug: d-tools-subscribepartialprojects-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to product catalogs published by SI users.
   name: D-Tools Subscribe Product Catalogs API
   slug: d-tools-subscribeproductcatalogs-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to projects and change orders published by SI users.
   name: D-Tools Subscribe Projects API
   slug: d-tools-subscribeprojects-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to Purchase orders published by SI users.
   name: D-Tools Subscribe Purchase Order API
   slug: d-tools-subscribepurchaseorder-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to Service orders published by SI users.
   name: D-Tools Subscribe Service Order API
   slug: d-tools-subscribeserviceorder-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to Service plan published by SI users.
   name: D-Tools Subscribe Service Plan API
   slug: d-tools-subscribeserviceplan-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to Tasks published by SI users.
   name: D-Tools Subscribe Task API
   slug: d-tools-subscribetask-api
-- baseURL: https://dtcloudapi.d-tools.cloud
-  baseurl_source: declared
+- baseURL: https://api.d-tools.com/si
+  baseurl_source: contract
   description: Allows an integration to subscribe to Time sheets published by SI users.
   name: D-Tools Subscribe Time Sheet API
   slug: d-tools-subscribetimesheet-api
@@ -341,13 +345,38 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/d-tools/terms/d-tools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/d-tools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/d-tools/privacy/d-tools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/d-tools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/d-tools/eligibility/d-tools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/d-tools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/d-tools/ai-preferences/d-tools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/d-tools-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/d-tools/data-license/d-tools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/d-tools-data-license.yml
 created: '2026-08-11'
 description: 'D-Tools Inc. builds estimation, system design, project management and field-service software for audio-visual, low-voltage, security and systems-integration contractors. Two products carry two distinct public APIs. D-Tools Cloud is the web-native platform, and its REST API (dtcloudapi.d-tools.cloud) exposes Clients, Products, Opportunities, Quotes, Projects, Change Orders, Purchase Orders, Service Contracts, Files and Time Entries with documented rate limits, webhooks and a downloadable Postman collection. D-Tools System Integrator (SI) is the on-premises/hosted Windows product; because SI itself has no directly reachable API, D-Tools operates a cloud middleware queue at api.d-tools.com/si where third parties publish projects, change orders, tasks, service orders, purchase orders, time sheets, product catalogs, clients and vendors to an SI user and subscribe to what that SI user exports. Both APIs publish machine-readable specifications: OpenAPI 3.1.1 for SI and OpenAPI 3.0.4
   for Cloud.'
 finops:
 - has_sources: true
   method: derived
-  name: D Tools Finops
+  name: D-Tools Finops
   primary_unit: add-on
   service_category: ''
   slug: d-tools-finops
@@ -358,24 +387,24 @@ modified: '2026-10-06'
 name: D-Tools
 nav: Providers
 network: true
-overview: 'D-Tools publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Files API, Message API, and 24 more. Tagged areas include av-integration, Systems Integration, Project Management, Estimation, and Quoting.
+overview: 'D-Tools publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Clients API, Files API, Message API, and 24 more. Tagged areas include AV Integration, Systems Integration, Project Management, Estimation, and Quoting.
 
 
   The D-Tools catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  D-Tools'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 26 more developer resources.'
+  D-Tools'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: D Tools Plans Pricing
+- name: D-Tools Plans Pricing
   plan_count: 8
   slug: d-tools-plans-pricing
-- name: D Tools Price Estimates
+- name: D-Tools Price Estimates
   plan_count: 0
   slug: d-tools-price-estimates
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: D Tools Rate Limits
+  name: D-Tools Rate Limits
   slug: d-tools-rate-limits
 rules:
 - authorship: generated
@@ -392,23 +421,46 @@ rules:
   slug: d-tools-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 56.0
     developer_ergonomics: 45.8
     discoverability: 73.2
-    operational_transparency: 67.1
-  previous_composite: 57.7
+    operational_transparency: 60.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.0
   provenance:
     conformance: derived
     contracts:
@@ -423,9 +475,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -433,11 +485,11 @@ score:
 screenshot: https://apis.io/screenshots/d-tools/d-tools-2026-08-17T080847.png
 security:
 - kind: authentication
-  name: D Tools Authentication
+  name: D-Tools Authentication
   slug: d-tools-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: D Tools Domain Security
+  name: D-Tools Domain Security
   slug: d-tools-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -450,14 +502,14 @@ skills:
   slug: d-tools-sync-cloud-clients-and-opportunities
 slug: d-tools
 tags:
-- av-integration
+- AV Integration
 - Systems Integration
 - Project Management
 - Estimation
 - Quoting
 - Field Service Management
 - Construction Technology
-- low-voltage
+- Low Voltage
 - Product Catalog
 - ERP Integration
 - Vertical SaaS

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: MCP gateway providing 51 tools at https://mcp.aleeth.com/mcp, OAuth 2.0.
@@ -48,6 +52,7 @@ apis:
   slug: aleeth-mcp
 - baseURL: https://ica.aleeth.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'ALEETH API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: ALEETH API
   slug: aleeth-com-api
@@ -168,6 +173,16 @@ common:
   title: ''
   type: Security
   url: https://aleeth.com/security/
+- group: other
+  href: https://artifacts.apis.io/aleeth-com/privacy/aleeth-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aleeth-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aleeth-com/data-license/aleeth-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aleeth-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Developers page lists MCP endpoint but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -197,14 +212,14 @@ modified: '2026-11-01'
 name: ALEETH
 nav: Providers
 network: true
-overview: 'ALEETH is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Governance, Control Plane, Autonomous AI, and InstitutionalControl.
+overview: 'ALEETH is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Governance, Control Plane, Autonomous AI, and Institutional Control.
 
 
   The ALEETH catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ALEETH''s developer surface includes documentation, getting-started guide, engineering blog, and 22 more developer resources.'
-random_paper: 7
+  ALEETH''s developer surface includes documentation, getting-started guide, engineering blog, and 24 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -219,29 +234,46 @@ rules:
     warn: 1
   slug: aleeth-com-rules
 scopes:
-- name: Aleeth Com Scopes
+- name: ALEETH Scopes
   scope_count: 0
   slug: aleeth-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    base: 33.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.58
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 18.8
-    developer_ergonomics: 16.7
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 34.5
+    contract_quality: 21.0
+    developer_ergonomics: 33.3
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.6
   provenance:
     conformance: derived
     contracts:
@@ -255,37 +287,37 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aleeth Com Authentication
+  name: ALEETH Authentication
   slug: aleeth-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aleeth Com Domain Security
+  name: ALEETH Domain Security
   slug: aleeth-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aleeth Com Vulnerability Disclosure
+  name: ALEETH Vulnerability Disclosure
   slug: aleeth-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aleeth Com Trust Center
+  name: ALEETH Trust Center
   slug: aleeth-com-trust-center
-  summary_line: SOC 2, FedRAMP
+  summary_line: trust center published
 slug: aleeth-com
 tags:
 - Artificial Intelligence
 - Governance
 - Control Plane
 - Autonomous AI
-- InstitutionalControl
+- Institutional Control
 website: https://aleeth.com/
 ---

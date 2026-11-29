@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Bulk export API for LeanKit / Planview AgilePlace reporting data — cards, card lane positions, blocked card history, comments, connections, lanes, tags, and user assignments — consumed from Excel, Pow
@@ -506,7 +510,7 @@ description: LeanKit is the enterprise Kanban platform now shipped by Planview a
 finops:
 - has_sources: true
   method: derived
-  name: Leankit Finops
+  name: LeanKit Finops
   primary_unit: ''
   service_category: ''
   slug: leankit-finops
@@ -517,7 +521,7 @@ modified: '2026-10-06'
 name: LeanKit
 nav: Providers
 network: true
-overview: 'LeanKit publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Attachment API, Automation API, and 22 more. Tagged areas include Company, Kanban, Project Management, Agile, and Work Management.
+overview: 'LeanKit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account API, Attachment API, Automation API, and 22 more. Tagged areas include Company, Kanban, Project Management, Agile, and Work Management.
 
 
   The LeanKit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -525,10 +529,10 @@ overview: 'LeanKit publishes 25 API contracts indexed on the [APIs.io](https://a
 
   LeanKit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
-- name: Leankit Plans Pricing
+- name: LeanKit Plans Pricing
   plan_count: 2
   slug: leankit-plans-pricing
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -543,10 +547,27 @@ rules:
     warn: 6
   slug: leankit-rules
 score:
-  band: exemplar
-  composite: 68.6
+  band: strong
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.62
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -554,18 +575,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 64.7
+    contract_quality: 66.5
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.6
+  previous_composite: 64.6
   provenance:
     conformance: first-party
     contracts:
@@ -580,9 +601,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -590,15 +611,15 @@ score:
 screenshot: https://apis.io/screenshots/leankit/leankit-2026-07-25T224738.png
 security:
 - kind: authentication
-  name: Leankit Authentication
+  name: LeanKit Authentication
   slug: leankit-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Leankit Domain Security
+  name: LeanKit Domain Security
   slug: leankit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Leankit Trust Center
+  name: LeanKit Trust Center
   slug: leankit-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, CSA STAR
 skill_count: 4

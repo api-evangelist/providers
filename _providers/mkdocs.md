@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -123,7 +127,18 @@ rules:
   slug: mkdocs-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 12.0
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.35
   coverage:
     artifact_dirs: 9
     catalog_earned: 35.3
@@ -135,19 +150,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 21.4
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 12.0
+    operational_transparency: 4.8
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +172,7 @@ score:
 screenshot: https://apis.io/screenshots/mkdocs/mkdocs-2026-06-20T185621.png
 security:
 - kind: domain-security
-  name: Mkdocs Domain Security
+  name: MkDocs Domain Security
   slug: mkdocs-domain-security
   summary_line: TLSv1.3
 slug: mkdocs

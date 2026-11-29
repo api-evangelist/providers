@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-11-06'
+  score: 55.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.ev.energy/v2
@@ -72,6 +76,7 @@ apis:
   slug: ev-energy-ct-clamps-api
 - baseURL: https://api.ev.energy/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints for interacting with EVSEs.
   name: ev.energy EVS Es API
   slug: ev-energy-evses-api
@@ -97,6 +102,7 @@ apis:
   slug: ev-energy-notifications-api
 - baseURL: https://api.ev.energy/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints related to incentivised charging programs.
   name: ev.energy Programs API
   slug: ev-energy-programs-api
@@ -117,6 +123,7 @@ apis:
   slug: ev-energy-regions-api
 - baseURL: https://api.ev.energy/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The root endpoint which lists all the top-level collections.
   name: ev.energy Root API
   slug: ev-energy-root-api
@@ -281,12 +288,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ev-energy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ev-energy/terms/ev-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ev-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ev-energy/privacy/ev-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ev-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ev-energy/eligibility/ev-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ev-energy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ev-energy/ai-preferences/ev-energy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ev-energy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ev-energy/data-license/ev-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ev-energy-data-license.yml
 created: '2026-08-12'
 description: ev.energy is a London- and Palo-Alto-based smart electric-vehicle charging platform. Its cloud software connects EV drivers, vehicles, EVSEs (chargers), home batteries, solar inverters and utility programs so charging can be shifted to cheaper, greener periods and aggregated as grid flexibility. The company operates a consumer driver app across the UK, EU, US and Canada, a white-label platform for utilities and e-mobility businesses, an EV Flex virtual power plant product, and the Smart Charge API — a public OpenAPI 3.1 REST contract at api.ev.energy covering vehicles, EVSEs, charging sessions, schedules, tariffs, solar, home batteries, VPP dispatch, rebates and utility program enrollment.
 finops:
 - has_sources: true
   method: derived
-  name: Ev Energy Finops
+  name: ev.energy Finops
   primary_unit: ''
   service_category: ''
   slug: ev-energy-finops
@@ -301,21 +333,21 @@ modified: '2026-08-12'
 name: ev.energy
 nav: Providers
 network: true
-overview: 'ev.energy publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Boundary Meters API, Carbon API, and 22 more. Tagged areas include Company, Energy, Electric Vehicles, EV Charging, and Smart Charging.
+overview: 'ev.energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Auth API, Boundary Meters API, Carbon API, and 22 more. Tagged areas include Company, Energy, Electric Vehicles, EV Charging, and Smart Charging.
 
 
   The ev.energy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ev.energy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
+  ev.energy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
-- name: Ev Energy Plans Pricing
+- name: ev.energy Plans Pricing
   plan_count: 0
   slug: ev-energy-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Ev Energy Rate Limits
+  name: ev.energy Rate Limits
   slug: ev-energy-rate-limits
 rules:
 - authorship: generated
@@ -331,15 +363,32 @@ rules:
     warn: 18
   slug: ev-energy-rules
 scopes:
-- name: Ev Energy Scopes
+- name: ev.energy Scopes
   scope_count: 35
   slug: ev-energy-scopes
   summary_line: 35 scopes
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.53
+      facet: regulatory
+      mean: 13.2
+      score: 43.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.72
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -347,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 58.9
+    contract_quality: 62.4
     developer_ergonomics: 66.1
-    discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 53.9
+    discoverability: 85.0
+    operational_transparency: 40.5
+  previous_composite: 57.7
   provenance:
     conformance: first-party
     contracts:
@@ -369,8 +418,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -378,15 +427,15 @@ score:
 screenshot: https://apis.io/screenshots/ev-energy/ev-energy-2026-08-17T080920.png
 security:
 - kind: authentication
-  name: Ev Energy Authentication
+  name: ev.energy Authentication
   slug: ev-energy-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Ev Energy Domain Security
+  name: ev.energy Domain Security
   slug: ev-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ev Energy Vulnerability Disclosure
+  name: ev.energy Vulnerability Disclosure
   slug: ev-energy-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

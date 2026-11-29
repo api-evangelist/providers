@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'The public WordPress REST API (wp-json) of the University of Otago website at artificialintelligence.otago.ac.nz: the route index of the site''s content management system, catalogued as one site surfac'
@@ -160,15 +164,15 @@ description: 'The University of Otago — Te Whare Wānanga o Ōtākou — is Ne
   Learn tenancy running release 4000.21.0 whose REST API answers 401 to everything but a version check; and Otago''s SAML 2.0 identity is published in the signed Tuakiri NZ Access Federation metadata under entityID https://idp.otago.ac.nz/idp/shibboleth while every one of its SSO bindings actually resolves to REANNZ''s Tuakiri Hosted Login service. Otago''s scholarly identifier registrations are real and institution-attributed — DataCite provider otagouni with 334 DOIs in OUR Archive, and Crossref member 4843 "University of Otago Library" holding prefix 10.11157 with 2,537 DOIs. This profile is deliberately thin because the footprint is thin, and the surfaces that exist are recorded under the operator that actually runs them.'
 examples:
 - key_count: 1
-  name: University Of Otago Blackboard Version Response
+  name: University of Otago Blackboard Version Response
   slug: university-of-otago-blackboard-version-response
 - key_count: 14
-  name: University Of Otago Wp Rest Root Response
+  name: University of Otago Wp Rest Root Response
   slug: university-of-otago-wp-rest-root-response
 finops:
 - has_sources: true
   method: generated
-  name: University Of Otago Finops
+  name: University of Otago Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-otago-finops
@@ -192,19 +196,30 @@ overview: 'University of Otago is listed with 5 APIs on the [APIs.io](https://ap
 
   University of Otago''s developer surface includes API reference, support, authentication, code examples, engineering blog, and 17 more developer resources.'
 plans:
-- name: University Of Otago Plans Pricing
+- name: University of Otago Plans Pricing
   plan_count: 2
   slug: university-of-otago-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: University Of Otago Rate Limits
+  name: University of Otago Rate Limits
   slug: university-of-otago-rate-limits
 score:
   band: emerging
-  composite: 19.8
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 20.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.42
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 48.3
     catalog_earned_first_party: 0.0
     catalog_gap: 66.8
@@ -212,12 +227,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 3.8
-    contract_quality: 17.8
+    contract_quality: 20.9
     developer_ergonomics: 35.7
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -225,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 19.8
+  previous_composite: 19.4
   provenance:
     conformance: first-party
   regulatory:
@@ -233,9 +248,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -244,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-otago/university-of-otago-2026-06-20T200216.png
 security:
 - kind: authentication
-  name: University Of Otago Authentication
+  name: University of Otago Authentication
   slug: university-of-otago-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Otago Domain Security
+  name: University of Otago Domain Security
   slug: university-of-otago-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-otago

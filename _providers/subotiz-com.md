@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 49.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 4
-  name: Subotiz Com Agentic Access
+  name: subotiz-com Agentic Access
   operation_count: 108
   slug: subotiz-com-agentic-access
   summary_line: 108 operations · 44 acting · 4 human-in-the-loop
@@ -115,8 +119,13 @@ apis:
   description: The Webhook API from subotiz-com — 3 operation(s) for webhook.
   name: subotiz-com Webhook API
   slug: subotiz-com-webhook-api
-artifact_total: 29
+artifact_total: 55
 common:
+- group: other
+  href: https://artifacts.apis.io/subotiz-com/capabilities/subotiz-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/subotiz-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/subotiz-com/agentic-access/subotiz-com-agentic-access.yml
   title: ''
@@ -260,25 +269,133 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.subotiz.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/subotiz-com/terms/subotiz-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/subotiz-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/subotiz-com/privacy/subotiz-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/subotiz-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/subotiz-com/eligibility/subotiz-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/subotiz-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/subotiz-com/ai-preferences/subotiz-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/subotiz-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/subotiz-com/data-license/subotiz-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/subotiz-com-data-license.yml
 created: '2026-10-30'
 description: Subotiz provides an AI‑native billing platform that enables merchants to operate as a Merchant of Record, offering services such as custom checkout, global payments, subscription management, revenue intelligence, and AI‑driven financial insights. The platform includes developer tools, APIs, and documentation for integrating AI‑enhanced payment flows, supporting SaaS startups and AI developers. Subotiz’s suite also offers white‑label partnerships, pricing plans, and a help center for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: subotiz-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: subotiz-com-finops
+  template: true
 image: https://cdn.prod.website-files.com/67da8815fb02800d19851e2c%2F6a0afae5b4c1cbdc180b5f26_subotiz_compressed_poster.0000000.jpg
 json_schemas:
+- name: ApiAuthCustomerPortalRequest
+  property_count: 3
+  slug: subotiz-com-api-auth-customer-portal-request
+- name: ApiAuthCustomerPortalResponse
+  property_count: 3
+  slug: subotiz-com-api-auth-customer-portal-response
 - name: CreateCheckoutSessionRequest
   property_count: 26
   slug: subotiz-com-create-checkout-session-request
+- name: CreateCustomerRequest
+  property_count: 7
+  slug: subotiz-com-create-customer-request
+- name: CreateCustomerResponse
+  property_count: 3
+  slug: subotiz-com-create-customer-response
 - name: CreatePriceRequest
   property_count: 23
   slug: subotiz-com-create-price-request
+- name: CreateRefundRequest
+  property_count: 6
+  slug: subotiz-com-create-refund-request
+- name: CreateRefundResponse
+  property_count: 3
+  slug: subotiz-com-create-refund-response
 - name: CreateTradeRequest
   property_count: 14
   slug: subotiz-com-create-trade-request
+- name: DeleteCustomerRequest
+  property_count: 1
+  slug: subotiz-com-delete-customer-request
+- name: DeleteCustomerResponse
+  property_count: 3
+  slug: subotiz-com-delete-customer-response
+- name: EndDiscountRequest
+  property_count: 1
+  slug: subotiz-com-end-discount-request
+- name: EndDiscountResponse
+  property_count: 3
+  slug: subotiz-com-end-discount-response
+- name: GetDiscountResponse
+  property_count: 3
+  slug: subotiz-com-get-discount-response
+- name: GetDisputeResponse
+  property_count: 3
+  slug: subotiz-com-get-dispute-response
+- name: GetInvoiceResponse
+  property_count: 3
+  slug: subotiz-com-get-invoice-response
+- name: ListDiscountsResponse
+  property_count: 3
+  slug: subotiz-com-list-discounts-response
+- name: ListDisputesResponse
+  property_count: 3
+  slug: subotiz-com-list-disputes-response
+- name: ListEndpointResponse
+  property_count: 3
+  slug: subotiz-com-list-endpoint-response
+- name: ListInvoiceResponse
+  property_count: 3
+  slug: subotiz-com-list-invoice-response
+- name: ListPaymentResponse
+  property_count: 3
+  slug: subotiz-com-list-payment-response
+- name: ListPaymentsResponse
+  property_count: 3
+  slug: subotiz-com-list-payments-response
+- name: ListRefundResponse
+  property_count: 3
+  slug: subotiz-com-list-refund-response
+- name: ListWebhookEventResponse
+  property_count: 3
+  slug: subotiz-com-list-webhook-event-response
+- name: ListWebhookEventV2Response
+  property_count: 3
+  slug: subotiz-com-list-webhook-event-v2-response
 - name: Product
   property_count: 13
   slug: subotiz-com-product
 - name: ProductVersion
   property_count: 14
   slug: subotiz-com-product-version
+- name: QueryRefundResponse
+  property_count: 3
+  slug: subotiz-com-query-refund-response
+- name: UpdateCustomerRequest
+  property_count: 8
+  slug: subotiz-com-update-customer-request
+- name: UpdateCustomerResponse
+  property_count: 3
+  slug: subotiz-com-update-customer-response
 - name: UpdateSubscriptionRequest
   property_count: 6
   slug: subotiz-com-update-subscription-request
@@ -296,21 +413,21 @@ modified: '2026-10-30'
 name: subotiz-com
 nav: Providers
 network: true
-overview: 'subotiz-com publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout Session API, Customer API, Customer Portal API, and 10 more. Tagged areas include Payments, Artificial Intelligence, Billing, Software-as-a-Service, and Fintech.
+overview: 'subotiz-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Checkout Session API, Customer API, Customer Portal API, and 10 more. Tagged areas include Payments, Artificial Intelligence, Billing, Software-as-a-Service, and Fintech.
 
 
   The subotiz-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  subotiz-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
+  subotiz-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Subotiz Com Plans Pricing
+- name: subotiz-com Plans Pricing
   plan_count: 1
   slug: subotiz-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Subotiz Com Rate Limits
+  name: subotiz-com Rate Limits
   slug: subotiz-com-rate-limits
 rules:
 - authorship: generated
@@ -326,26 +443,43 @@ rules:
     warn: 8
   slug: subotiz-com-rules
 scopes:
-- name: Subotiz Com Scopes
+- name: subotiz-com Scopes
   scope_count: 0
   slug: subotiz-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.0
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 19.5
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.48
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 46
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 58.8
-    developer_ergonomics: 41.0
+    contract_quality: 64.0
+    developer_ergonomics: 63.6
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -354,7 +488,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.5
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -370,21 +504,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/subotiz-com/subotiz-com-2026-11-03T143951.png
 security:
 - kind: authentication
-  name: Subotiz Com Authentication
+  name: subotiz-com Authentication
   slug: subotiz-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Subotiz Com Domain Security
+  name: subotiz-com Domain Security
   slug: subotiz-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.8
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Browser-side JavaScript API (also called the External API) that embeds a Jitsi Meet conference into any web page through an iframe. Exposes the JitsiMeetExternalAPI constructor with commands (executeC
@@ -232,6 +236,16 @@ common:
   title: ''
   type: Company
   url: https://www.8x8.com
+- group: commercial
+  href: https://artifacts.apis.io/jitsi-org/terms/jitsi-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jitsi-org-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/jitsi-org/data-license/jitsi-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jitsi-org-data-license.yml
 created: '2026-05-25'
 description: Jitsi is a collection of free and open-source projects for secure, simple, and scalable real-time video conferencing, maintained by 8x8. The Jitsi stack combines a browser-based meeting application (Jitsi Meet), a WebRTC selective forwarding unit (Jitsi Videobridge), conference focus (Jicofo), SIP gateway (Jigasi), and broadcasting infrastructure (Jibri), along with web, mobile, desktop, and low-level SDKs for embedding meetings into other applications. Jitsi is also available as a fully managed offering — Jitsi as a Service (JaaS) — that exposes the same conferencing surface through a JWT-secured API and the Jitsi IFrame/External API.
 features:
@@ -285,13 +299,24 @@ network: true
 overview: 'Jitsi is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Video Conferencing, WebRTC, Real-Time Communication, Open Source, and Voice.
 
 
-  Jitsi''s developer surface includes developer portal, sandbox, documentation, getting-started guide, signup flow, pricing, tooling, and 33 more developer resources.'
-random_paper: 8
+  Jitsi''s developer surface includes developer portal, sandbox, documentation, getting-started guide, signup flow, pricing, tooling, and 35 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 33.3
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 33.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.57
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -299,21 +324,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 0.0
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 73.8
     discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 33.3
+    operational_transparency: 28.6
+  previous_composite: 33.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -322,7 +348,7 @@ score:
 screenshot: https://apis.io/screenshots/jitsi-org/jitsi-org-2026-06-20T183736.png
 security:
 - kind: domain-security
-  name: Jitsi Org Domain Security
+  name: Jitsi Domain Security
   slug: jitsi-org-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: jitsi-org

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Adverity Management API provides programmatic access to the Adverity platform for managing datastreams, authorizations, fetches, transformations, data mappings, destinations, workspaces, and users
@@ -212,6 +216,16 @@ common:
   title: ''
   type: DataModel
   url: data-model/adverity-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/adverity/privacy/adverity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adverity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adverity/compliance/adverity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/adverity-compliance.yml
 created: '2026-07-17'
 description: Adverity is a marketing data intelligence platform that integrates, harmonizes, transforms, and analyzes marketing and advertising data from hundreds of sources (Google Ads, Facebook Ads, LinkedIn Ads, and more) into a single, governed data foundation for reporting, dashboards, and downstream data warehouses. Adverity exposes a programmatic Management API across three surfaces (legacy /api/, /api/v1/ for cross-workspace operations, and /api/v2/ for multi-range smart-pulling) for managing datastreams, authorizations, fetches, transformations, destinations, workspaces, and users, plus a UI-configured webhook surface with three events. It also runs a hosted remote Model Context Protocol (MCP) server at https://mcp.eu.adverity.com/mcp (beta, 12 tools, OAuth 2.0 with PKCE and dynamic client registration) so AI assistants can monitor, configure, and control data pipelines in natural language. No OpenAPI is published; the REST contract is a documented endpoint table plus a public Postman
   collection, and API keys carry per-resource read/write scopes. The company is ISO/IEC 27001 certified (TUV Austria), SOC 2 Type 2 audited, and GDPR/UK GDPR/CCPA/HIPAA compliant.
@@ -239,12 +253,12 @@ overview: 'Adverity is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Adverity catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Adverity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 28 more developer resources.'
+  Adverity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 30 more developer resources.'
 plans:
 - name: Adverity Plans Pricing
   plan_count: 0
   slug: adverity-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Adverity Rate Limits
@@ -255,10 +269,21 @@ scopes:
   slug: adverity-scopes
   summary_line: 14 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 50.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.56
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -266,13 +291,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 61.9
-    discoverability: 65.0
-    operational_transparency: 71.1
-  previous_composite: 53.8
+    discoverability: 71.7
+    operational_transparency: 64.3
+  previous_composite: 54.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -292,8 +317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: TU Delft's SimpleSAMLphp identity provider — the machine-readable half of NetID. It publishes a signed SAML 2.0 EntityDescriptor with an IDPSSODescriptor and is registered in SURFconext, the Dutch nat
@@ -52,16 +56,19 @@ apis:
   slug: tu-delft-account-api
 - baseURL: https://data.4tu.nl
   baseurl_source: declared
+  conformant_ops: 0
   description: Curated groupings of published datasets.
   name: Delft University of Technology Collections API
   slug: tu-delft-collections-api
 - baseURL: https://data.4tu.nl
   baseurl_source: declared
+  conformant_ops: 4
   description: Published datasets (called "articles" on the Figshare-compatible v2 surface).
   name: Delft University of Technology Datasets API
   slug: tu-delft-datasets-api
 - baseURL: https://data.4tu.nl
   baseurl_source: declared
+  conformant_ops: 1
   description: Controlled vocabularies — licenses, categories and depositing groups.
   name: Delft University of Technology Reference API
   slug: tu-delft-reference-api
@@ -244,17 +251,27 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/tudelft
+- group: other
+  href: https://artifacts.apis.io/tu-delft/privacy/tu-delft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tu-delft-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/tu-delft/data-license/tu-delft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tu-delft-data-license.yml
 created: '2026-06-03'
 description: 'Delft University of Technology (TU Delft) is the oldest and largest public technical university in the Netherlands and a member of the 4TU.Federation. Its programmable footprint is narrow, and this profile states that plainly rather than padding it. TU Delft operates exactly one public, unauthenticated API: the 4TU.ResearchData repository at data.4tu.nl, which runs on djehuty, open-source repository software written by 4TU.ResearchData and Nikhef. The /v2 surface is deliberately shape-compatible with the Figshare v2 API because that was a requirement of the 2023 migration OFF Figshare — the contract is not Figshare''s, and the service runs inside TU Delft''s own RIPE netblock (DUNET, 131.180.0.0/16). The other genuinely institution-operated machine-readable surface is a SAML 2.0 identity provider at login.tudelft.nl, published into the SURFconext national federation and onward to eduGAIN. Beyond those two, the picture is retirement and tenancy. The general-purpose institutional
   API platform at api.tudelft.nl — campus, buildings, courses, schedules, study results, organisation — no longer answers on port 80 or 443, and its documentation host apidoc.tudelft.nl has no DNS record at all. The research information portal at pure.tudelft.nl / research.tudelft.nl is an Elsevier Pure tenancy whose own API documentation canonicalises to api.elsevierpure.com: TU Delft''s data, Elsevier''s contract. The library discovery layer is an OCLC WorldCat tenancy. No working OAI-PMH endpoint exists on any TU Delft-operated host despite third-party registry entries claiming otherwise. TU Delft publishes no OpenAPI, no llms.txt, no scope vocabulary and no API changelog.'
 examples:
 - key_count: 5
-  name: Tu Delft 4Tu Researchdata Examples
+  name: Delft University of Technology 4Tu Researchdata Examples
   slug: tu-delft-4tu-researchdata-examples
 finops:
 - has_sources: true
   method: generated
-  name: Tu Delft Finops
+  name: Delft University of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: tu-delft-finops
@@ -274,21 +291,21 @@ modified: '2026-08-19'
 name: Delft University of Technology
 nav: Providers
 network: true
-overview: 'Delft University of Technology publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Collections API, Datasets API, and 3 more. Tagged areas include University, Higher Education, Education, Technical University, and Research Data.
+overview: 'Delft University of Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Collections API, Datasets API, and 3 more. Tagged areas include University, Higher Education, Education, Technical University, and Research Data.
 
 
   The Delft University of Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Delft University of Technology''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 36 more developer resources.'
+  Delft University of Technology''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 38 more developer resources.'
 plans:
-- name: Tu Delft Plans Pricing
+- name: Delft University of Technology Plans Pricing
   plan_count: 2
   slug: tu-delft-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Tu Delft Rate Limits
+  name: Delft University of Technology Rate Limits
   slug: tu-delft-rate-limits
 rules:
 - authorship: generated
@@ -304,15 +321,26 @@ rules:
     warn: 2
   slug: tu-delft-4tu-rules
 scopes:
-- name: Tu Delft Scopes
+- name: Delft University of Technology Scopes
   scope_count: 0
   slug: tu-delft-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.6
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.44
+      facet: regulatory
+      mean: 18.4
+      score: 48.0
+      weight: 0.15
+    base: 45.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 59.4
     catalog_earned_first_party: 0.0
     catalog_gap: 55.6
@@ -320,12 +348,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 33.3
-    contract_quality: 58.7
+    contract_quality: 66.5
     developer_ergonomics: 35.7
     discoverability: 76.8
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -334,7 +362,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 47.6
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     contracts:
@@ -348,8 +376,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -358,15 +386,15 @@ score:
 screenshot: https://apis.io/screenshots/tu-delft/tu-delft-2026-10-11T194130.png
 security:
 - kind: authentication
-  name: Tu Delft Authentication
+  name: Delft University of Technology Authentication
   slug: tu-delft-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tu Delft Domain Security
+  name: Delft University of Technology Domain Security
   slug: tu-delft-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tu Delft Vulnerability Disclosure
+  name: Delft University of Technology Vulnerability Disclosure
   slug: tu-delft-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tu-delft

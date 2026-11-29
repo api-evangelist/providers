@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -370,6 +374,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-studio-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/workday-studio/privacy/workday-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-studio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-studio/compliance/workday-studio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-studio-compliance.yml
 created: '2024-01-01'
 description: Workday Studio is an integrated development environment (IDE) for building custom integrations and applications on the Workday platform. It provides tools for creating web services, custom reports, and integration solutions.
 features:
@@ -547,18 +561,18 @@ modified: '2026-05-19'
 name: Workday Studio
 nav: Providers
 network: true
-overview: 'Workday Studio publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absence Management API, Benefits Administration API, Compensation API, and 15 more. Tagged areas include Cloud, Developer Tools, Development, Enterprise, and Finance.
+overview: 'Workday Studio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Absence Management API, Benefits Administration API, Compensation API, and 15 more. Tagged areas include Cloud, Developer Tools, Development, Enterprise, and Finance.
 
 
   The Workday Studio catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  Workday Studio''s developer surface includes authentication, developer portal, developer console, signup flow, documentation, getting-started guide, API reference, and 25 more developer resources.'
+  Workday Studio''s developer surface includes authentication, developer portal, developer console, signup flow, documentation, getting-started guide, API reference, and 27 more developer resources.'
 plans:
 - name: Workday Studio Plans Pricing
   plan_count: 1
   slug: workday-studio-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Workday Studio Rate Limits
@@ -594,9 +608,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.5
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.17
+      facet: regulatory
+      mean: 18.8
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.2
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -604,13 +635,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 49.6
+    contract_quality: 56.0
     developer_ergonomics: 65.5
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 46.5
+    operational_transparency: 16.7
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     contracts:
@@ -623,9 +654,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

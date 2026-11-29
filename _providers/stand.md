@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.standshoes.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/stand/terms/stand-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stand-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stand/privacy/stand-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stand-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stand/eligibility/stand-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stand-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stand/ai-preferences/stand-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stand-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stand/data-license/stand-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stand-data-license.yml
 created: '2026-07-17'
 description: STAND+ is a Techstars-backed footwear company making biomechanically engineered "energy-recovery" shoes for people who spend long hours standing or walking - healthcare workers, frontline and workforce professionals, athletes, and everyday movers. Its proprietary midsole is designed to dissipate and disperse impact energy outward rather than returning it into the joints, which the company markets for fatigue and pain reduction. The product lineup includes the AntiGrav1, AntiGrav2, and AG3 recovery shoes, the Gales Pro and Gales Frontline workforce and healthcare lines, and standalone recovery insoles. STAND+ is APMA (American Podiatric Medical Association) certified and HSA/FSA eligible through a Truemed partnership. This is a direct-to-consumer e-commerce brand (standshoes.com) with no public developer API, SDK, or integration surface at the time of enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stand.png
@@ -72,13 +101,24 @@ network: true
 overview: 'STAND+ is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Footwear, Consumer Products, E-Commerce, and Health.
 
 
-  STAND+''s developer surface includes support and 4 more developer resources.'
-random_paper: 10
+  STAND+''s developer surface includes support and 9 more developer resources.'
+random_paper: 18
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.01
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +150,7 @@ score:
 screenshot: https://apis.io/screenshots/stand/stand-2026-09-02T160742.png
 security:
 - kind: domain-security
-  name: Stand Domain Security
+  name: STAND+ Domain Security
   slug: stand-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: stand

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Provides programmatic access to Bloomberg's financial market data including real-time and historical pricing, reference data, and analytics.
@@ -54,6 +58,16 @@ asyncapis:
   name: Bloomberg Applications Blpapi Events
   slug: bloomberg-applications-blpapi-events
 common:
+- group: other
+  href: https://artifacts.apis.io/bloomberg-applications/hosts/bloomberg-applications-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-applications-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-applications/vendors/bloomberg-applications-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-applications-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-applications/finops/bloomberg-applications-finops.yml
   title: ''
@@ -192,11 +206,36 @@ common:
   title: ''
   type: Plans
   url: plans/bloomberg-applications-plans-pricing.yml
-- group: agent
-  href: https://artifacts.apis.io/bloomberg-applications/llms/bloomberg-applications-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-applications/terms/bloomberg-applications-terms-of-service.yml
   title: ''
-  type: LLMsTxt
-  url: llms/bloomberg-applications-llms.txt
+  type: UsageTerms
+  url: terms/bloomberg-applications-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-applications/eligibility/bloomberg-applications-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-applications-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-applications/ai-preferences/bloomberg-applications-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-applications-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-applications/data-license/bloomberg-applications-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-applications-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Bloomberg's developer portal at developer.bloomberg.com renders only a Log In link to anonymous visitors, so the Data License Hypermedia API reference and any machine-readable contract sit behind a customer login, and api.bloomberg.com/mcp answers 401.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 401
+    url: https://api.bloomberg.com/mcp
+  reason: customer-only-docs
+  state: gated
 created: '2024-01-01'
 description: Bloomberg's financial data and application API surface, covering the BLPAPI family (Desktop API, Server API and B-PIPE) reached through first-party C++, Java, C#/.NET and Python SDKs, and the Data License Hypermedia API served over HTTP at api.bloomberg.com/eap. The surface delivers real-time and historical pricing, reference data, intraday bars and ticks, and streaming market data subscriptions. BLPAPI is an asynchronous binary event protocol rather than a REST API, so it carries no HTTP status codes, rate-limit headers or idempotency keys; errors and quota exhaustion arrive as typed messages on the event queue. Bloomberg publishes no OpenAPI description, no public pricing and no self-service signup — data access is entitlement-gated and provisioned under contract — but the SDKs, their full version archive and the BLPAPI developer guides are downloadable without an account.
 finops:
@@ -219,12 +258,12 @@ overview: 'Bloomberg Applications is listed with 2 APIs on the [APIs.io](https:/
   The Bloomberg Applications catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Bloomberg Applications'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, signup flow, CLI, and 24 more developer resources.'
+  Bloomberg Applications'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, signup flow, CLI, and 29 more developer resources.'
 plans:
 - name: Bloomberg Applications Plans Pricing
   plan_count: 0
   slug: bloomberg-applications-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: Bloomberg Applications Rate Limits
@@ -236,9 +275,20 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 49.0
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    base: 47.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.69
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 29
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -246,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 33.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 69.0
-    discoverability: 64.3
-    operational_transparency: 60.5
-  previous_composite: 49.0
+    discoverability: 75.0
+    operational_transparency: 57.1
+  previous_composite: 50.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -262,8 +312,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 2
   human_in_the_loop: 0
-  name: Geoinsight Agentic Access
-  operation_count: 14
+  name: GeoInsight Agentic Access
+  operation_count: 26
   slug: geoinsight-agentic-access
-  summary_line: 14 operations
+  summary_line: 26 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.geoinsight.ai
@@ -153,11 +157,6 @@ common:
   title: ''
   type: Support
   url: mailto:info@geoinsight.ai
-- group: docs
-  href: https://artifacts.apis.io/geoinsight/openapi/_original/geoinsight-ogc-api-dggs-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/geoinsight-ogc-api-dggs-openapi.yml
 - group: auth
   href: https://artifacts.apis.io/geoinsight/authentication/geoinsight-authentication.yml
   title: ''
@@ -233,6 +232,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/geoinsight-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/geoinsight/terms/geoinsight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geoinsight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geoinsight/privacy/geoinsight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geoinsight-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/geoinsight/data-license/geoinsight-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geoinsight-data-license.yml
 created: '2026-08-20'
 description: GeoInsight GmbH is a German geospatial-AI company running a Data-as-a-Service platform built on a Discrete Global Grid System (DGGS). It converts Earth-observation and vector data into AI-ready hierarchical hexagonal "Spatial Tokens" so that models can reason about geography the way language models reason about text. The platform is exposed through a standards-compliant OGC API - DGGS endpoint that answers zone-based queries across multiple DGGRS (H3, ISEA3H, IGEO7, IVEA3H), serving Sentinel-2 and Landsat imagery from the Copernicus and USGS archives, RADARSAT Constellation backscatter, Overture administrative boundaries, AIS vessel positions, building footprints and elevation models. Queries return GeoJSON, DGGS-JSON, GeoParquet or HTML, with CQL2 filtering, COG raster statistics and STAC search strategies. Target markets are OSINT and maritime intelligence, climate and environment, agriculture and food security, infrastructure and urban planning, disaster response, and finance
   and risk. The company is an NVIDIA Inception member and participates in the OGC AI-DGGS pilot programme.
@@ -242,21 +256,21 @@ modified: '2026-09-16'
 name: GeoInsight
 nav: Providers
 network: true
-overview: 'GeoInsight publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collection ID API, Collections API, Data API, and 10 more. Tagged areas include Geospatial, DGGS, Discrete Global Grid System, Earth Observation, and Remote Sensing.
+overview: 'GeoInsight publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Collection ID API, Collections API, Data API, and 10 more. Tagged areas include Geospatial, DGGS, Discrete Global Grid System, Earth Observation, and Remote Sensing.
 
 
   The GeoInsight catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GeoInsight''s developer surface includes documentation, API reference, sandbox, support, authentication, and 20 more developer resources.'
+  GeoInsight''s developer surface includes documentation, API reference, sandbox, support, authentication, and 22 more developer resources.'
 plans:
-- name: Geoinsight Plans Pricing
+- name: GeoInsight Plans Pricing
   plan_count: 0
   slug: geoinsight-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Geoinsight Rate Limits
+  name: GeoInsight Rate Limits
   slug: geoinsight-rate-limits
 rules:
 - authorship: generated
@@ -273,19 +287,36 @@ rules:
   slug: geoinsight-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.2
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.14
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 39.1
+    contract_quality: 46.1
     developer_ergonomics: 58.9
     discoverability: 66.1
     operational_transparency: 0.0
@@ -294,7 +325,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 34.2
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,9 +341,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -320,11 +351,11 @@ score:
 screenshot: https://apis.io/screenshots/geoinsight/geoinsight-2026-09-02T145559.png
 security:
 - kind: authentication
-  name: Geoinsight Authentication
+  name: GeoInsight Authentication
   slug: geoinsight-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Geoinsight Domain Security
+  name: GeoInsight Domain Security
   slug: geoinsight-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

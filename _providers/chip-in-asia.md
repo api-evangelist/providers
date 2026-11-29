@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -141,6 +145,31 @@ common:
   title: ''
   type: Website
   url: https://chip-in.asia/
+- group: commercial
+  href: https://artifacts.apis.io/chip-in-asia/terms/chip-in-asia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chip-in-asia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chip-in-asia/privacy/chip-in-asia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chip-in-asia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chip-in-asia/eligibility/chip-in-asia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chip-in-asia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chip-in-asia/ai-preferences/chip-in-asia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chip-in-asia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chip-in-asia/data-license/chip-in-asia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chip-in-asia-data-license.yml
 coverage:
   checked: '2026-10-26'
   detail: The developer documentation pages are rendered via JavaScript and no machine‑readable OpenAPI or other contract could be retrieved.
@@ -160,34 +189,45 @@ network: true
 overview: 'CHIP is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Payments, Small Business, and Malaysia.
 
 
-  CHIP''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 15 more developer resources.'
+  CHIP''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 20 more developer resources.'
 plans:
-- name: Chip In Asia Plans Pricing
+- name: CHIP Plans Pricing
   plan_count: 3
   slug: chip-in-asia-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Chip In Asia Rate Limits
+  name: CHIP Rate Limits
   slug: chip-in-asia-rate-limits
 score:
   band: thin
-  composite: 28.2
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 37.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.66
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 47.0
     catalog_earned_first_party: 20.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 39.3
-    discoverability: 62.5
-    operational_transparency: 31.6
+    developer_ergonomics: 59.5
+    discoverability: 55.4
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -201,16 +241,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.6
+  previous_composite: 36.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -218,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/chip-in-asia/chip-in-asia-2026-11-03T124042.png
 security:
 - kind: authentication
-  name: Chip In Asia Authentication
+  name: CHIP Authentication
   slug: chip-in-asia-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Chip In Asia Domain Security
+  name: CHIP Domain Security
   slug: chip-in-asia-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: chip-in-asia

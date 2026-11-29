@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -206,7 +210,7 @@ arazzos:
 - description: Detect whether a lookup exists, then update it if present or create it if missing, and read the result back.
   name: Oracle Integration Upsert a Lookup Table
   slug: oracle-integration-upsert-lookup-workflow
-artifact_total: 129
+artifact_total: 170
 collections:
 - collection_type: postman
   name: Oracle Integration Developer API
@@ -497,6 +501,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/oracle-integration-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-integration/terms/oracle-integration-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-integration-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-integration/privacy/oracle-integration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-integration-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-integration/eligibility/oracle-integration-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-integration-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-integration/ai-preferences/oracle-integration-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-integration-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-integration/data-license/oracle-integration-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-integration-data-license.yml
 created: '2024-01-15'
 description: Oracle Integration provides native connectivity to Oracle and non-Oracle Software as a Service (SaaS) and on-premises applications, such as Oracle ERP Cloud, Oracle Service Cloud, HCM Cloud, Salesforce, Workday, EBS, SAP, NetSuite and others. It combines application integration, process automation, visual application building, and integration analytics into a single unified cloud service.
 examples:
@@ -598,6 +627,129 @@ json_schemas:
 - name: TradingPartner
   property_count: 6
   slug: developer-api-trading-partner
+- name: AdapterBundleList
+  property_count: 1
+  slug: oracle-integration-adapter-bundle-list
+- name: AdapterBundle
+  property_count: 5
+  slug: oracle-integration-adapter-bundle
+- name: AnalyticsQueryCreate
+  property_count: 3
+  slug: oracle-integration-analytics-query-create
+- name: AnalyticsQueryList
+  property_count: 1
+  slug: oracle-integration-analytics-query-list
+- name: AnalyticsQueryResult
+  property_count: 2
+  slug: oracle-integration-analytics-query-result
+- name: B2BDocumentCreate
+  property_count: 4
+  slug: oracle-integration-b2-bdocument-create
+- name: B2BDocumentList
+  property_count: 3
+  slug: oracle-integration-b2-bdocument-list
+- name: B2BDocument
+  property_count: 6
+  slug: oracle-integration-b2-bdocument
+- name: B2BSchemaList
+  property_count: 1
+  slug: oracle-integration-b2-bschema-list
+- name: B2BStandardList
+  property_count: 1
+  slug: oracle-integration-b2-bstandard-list
+- name: BusinessMessageList
+  property_count: 1
+  slug: oracle-integration-business-message-list
+- name: CertificateList
+  property_count: 1
+  slug: oracle-integration-certificate-list
+- name: Certificate
+  property_count: 4
+  slug: oracle-integration-certificate
+- name: CorsDomainList
+  property_count: 1
+  slug: oracle-integration-cors-domain-list
+- name: DecisionModelList
+  property_count: 1
+  slug: oracle-integration-decision-model-list
+- name: DecisionModel
+  property_count: 3
+  slug: oracle-integration-decision-model
+- name: DynamicProcessDefinitionList
+  property_count: 1
+  slug: oracle-integration-dynamic-process-definition-list
+- name: DynamicProcessInstanceCreate
+  property_count: 2
+  slug: oracle-integration-dynamic-process-instance-create
+- name: DynamicProcessInstanceList
+  property_count: 1
+  slug: oracle-integration-dynamic-process-instance-list
+- name: DynamicProcessInstance
+  property_count: 4
+  slug: oracle-integration-dynamic-process-instance
+- name: IdentityList
+  property_count: 1
+  slug: oracle-integration-identity-list
+- name: LibraryList
+  property_count: 3
+  slug: oracle-integration-library-list
+- name: Library
+  property_count: 4
+  slug: oracle-integration-library
+- name: LookupCreate
+  property_count: 3
+  slug: oracle-integration-lookup-create
+- name: LookupList
+  property_count: 3
+  slug: oracle-integration-lookup-list
+- name: Lookup
+  property_count: 4
+  slug: oracle-integration-lookup
+- name: PackageList
+  property_count: 3
+  slug: oracle-integration-package-list
+- name: Package
+  property_count: 5
+  slug: oracle-integration-package
+- name: ProcessDefinitionList
+  property_count: 1
+  slug: oracle-integration-process-definition-list
+- name: ProcessMetadata
+  property_count: 2
+  slug: oracle-integration-process-metadata
+- name: ProjectCreate
+  property_count: 3
+  slug: oracle-integration-project-create
+- name: ProjectList
+  property_count: 3
+  slug: oracle-integration-project-list
+- name: Project
+  property_count: 5
+  slug: oracle-integration-project
+- name: QuickStartAppList
+  property_count: 1
+  slug: oracle-integration-quick-start-app-list
+- name: ScheduledJob
+  property_count: 3
+  slug: oracle-integration-scheduled-job
+- name: SpaceCreate
+  property_count: 2
+  slug: oracle-integration-space-create
+- name: SpaceList
+  property_count: 1
+  slug: oracle-integration-space-list
+- name: User
+  property_count: 4
+  slug: oracle-integration-user
+- name: WireMessageList
+  property_count: 1
+  slug: oracle-integration-wire-message-list
+- name: WorkspaceSpaceList
+  property_count: 1
+  slug: oracle-integration-workspace-space-list
+- name: WorkspaceSpace
+  property_count: 3
+  slug: oracle-integration-workspace-space
 - name: ProcessInstance
   property_count: 8
   slug: process-automation-api-process-instance
@@ -643,12 +795,12 @@ overview: 'Oracle Integration is listed with 25 APIs on the [APIs.io](https://ap
   The Oracle Integration catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle Integration''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, changelog, support, and 41 more developer resources.'
+  Oracle Integration''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, changelog, support, and 46 more developer resources.'
 plans:
 - name: Oracle Integration Plans Pricing
   plan_count: 7
   slug: oracle-integration-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 24
   name: Oracle Integration Rate Limits
@@ -684,9 +836,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 58.2
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.34
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
@@ -694,13 +863,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 31.2
+    contract_quality: 36.2
     developer_ergonomics: 72.6
     discoverability: 71.4
-    operational_transparency: 52.6
-  previous_composite: 58.2
+    operational_transparency: 50.0
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     contracts:
@@ -714,8 +883,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

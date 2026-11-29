@@ -16,27 +16,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/internet-brands-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/internet-brands/terms/internet-brands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/internet-brands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/internet-brands/privacy/internet-brands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/internet-brands-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/internet-brands/eligibility/internet-brands-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/internet-brands-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/internet-brands/ai-preferences/internet-brands-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/internet-brands-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/internet-brands/data-license/internet-brands-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/internet-brands-data-license.yml
 created: '2026-07-17'
 description: Internet Brands is a KKR-owned digital media and software company, founded in 1998 and headquartered in El Segundo, California, that operates a portfolio of vertical franchises across health, dental, legal, and auto/home/travel markets. Its brands include WebMD and Medscape (health), WebMD Ignite and PulsePoint (health engagement), Henry Schein One and Dentrix (dental SaaS), FindLaw and Avvo (legal), and CarsDirect and Fodor's (auto, home, and travel). It was surfaced as a portfolio company of Battery Ventures and Redpoint Ventures and added to the API Evangelist network. The holding company does not publish a single unified public developer API; developer surfaces live with its individual operating brands.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/internet-brands.png
@@ -89,13 +118,24 @@ network: true
 overview: 'Internet Brands is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Media, Health, Legal, and Dental.
 
 
-  Internet Brands'' developer surface includes product news, engineering blog, support, and 5 more developer resources.'
-random_paper: 16
+  Internet Brands'' developer surface includes product news, engineering blog, support, and 10 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 11.5
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 13.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.93
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,7 +143,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -116,7 +156,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.5
+  previous_composite: 12.9
   provenance:
     mcp: first-party
   regulatory:
@@ -124,9 +164,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

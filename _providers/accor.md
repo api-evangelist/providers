@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 14.1
+  scored_at: '2026-11-28'
 api_count: 13
 apis:
 - baseURL: https://api.accor.com
@@ -104,7 +108,7 @@ apis:
   description: The Health Check API from Accor — 1 operation(s) for health check.
   name: Accor Health Check API
   slug: accor-health-check-api
-artifact_total: 22
+artifact_total: 40
 common:
 - group: design
   href: https://artifacts.apis.io/accor/rules/accor-rules.yml
@@ -197,6 +201,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://developer.accor.com/legal_notice
+- group: commercial
+  href: https://artifacts.apis.io/accor/terms/accor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accor/eligibility/accor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accor/ai-preferences/accor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accor/data-license/accor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accor-data-license.yml
 coverage:
   checked: 2026-09-22
   detail: Developer portal returns HTML shells with no machine‑readable OpenAPI spec.
@@ -209,6 +233,21 @@ created: '2026-09-22'
 description: Accor is a global hospitality group operating a portfolio of hotels, resorts, and residences across more than 110 countries. The company focuses on delivering innovative travel experiences, sustainability initiatives, and digital services for guests and partners. While its consumer-facing sites provide booking and loyalty programs, Accor also offers partner solutions and data services, reflecting its commitment to technology-driven hospitality.
 image: https://images.group.accor.com/yrj0orc8tx24/7LDit16MyBanbXwhACNaGu/bb10a516761ba172d743f8b6feb3b319/ACCOR.COM_Hero-Homepage_LeireLeoz2.jpg?w=3840&q=100&fm=avif
 json_schemas:
+- name: DeleteWalletV2CardsCustomeridResponse
+  property_count: 1
+  slug: accor-delete-wallet-v2-cards-customerid-response
+- name: GetBusinessoffersV1BestOffersResponse
+  property_count: 1
+  slug: accor-get-businessoffers-v1-best-offers-response
+- name: GetBusinessoffersV1HotelsHotelidCalendarBestOffersResponse
+  property_count: 1
+  slug: accor-get-businessoffers-v1-hotels-hotelid-calendar-best-offers-response
+- name: GetBusinessoffersV1OffersOfferidPricingConditionsResponse
+  property_count: 1
+  slug: accor-get-businessoffers-v1-offers-offerid-pricing-conditions-response
+- name: GetBusinessoffersV1OffersOfferidResponse
+  property_count: 1
+  slug: accor-get-businessoffers-v1-offers-offerid-response
 - name: GetCatalogV1HotelsHotelidTaxesResponse
   property_count: 5
   slug: accor-get-catalog-v1-hotels-hotelid-taxes-response
@@ -221,12 +260,51 @@ json_schemas:
 - name: GetLoyaltyV1ReferentialsLoyaltyCardsThresholdsResponse
   property_count: 3
   slug: accor-get-loyalty-v1-referentials-loyalty-cards-thresholds-response
+- name: GetPaymentV2CardsPaymenttransactionidResponse
+  property_count: 1
+  slug: accor-get-payment-v2-cards-paymenttransactionid-response
+- name: GetWalletV2CardsCustomeridTokensResponse
+  property_count: 1
+  slug: accor-get-wallet-v2-cards-customerid-tokens-response
+- name: PatchWalletV2CardsCustomeridRequest
+  property_count: 1
+  slug: accor-patch-wallet-v2-cards-customerid-request
+- name: PatchWalletV2CardsCustomeridResponse
+  property_count: 1
+  slug: accor-patch-wallet-v2-cards-customerid-response
+- name: PostBusinessoffersV1BestOffersRequest
+  property_count: 1
+  slug: accor-post-businessoffers-v1-best-offers-request
+- name: PostBusinessoffersV1BestOffersResponse
+  property_count: 1
+  slug: accor-post-businessoffers-v1-best-offers-response
 - name: PostCatalogV1HotelsIdRatesResponse
   property_count: 2
   slug: accor-post-catalog-v1-hotels-id-rates-response
 - name: PostLoyaltyV1BurnPartnerxpPartnerxpidRequest
   property_count: 1
   slug: accor-post-loyalty-v1-burn-partnerxp-partnerxpid-request
+- name: PostPaymentV1InterfaceTerminalproviderTerminalprovideridRequ
+  property_count: 1
+  slug: accor-post-payment-v1-interface-terminalprovider-terminalproviderid-requ
+- name: PostPaymentV1InterfaceTerminalproviderTerminalprovideridResp
+  property_count: 1
+  slug: accor-post-payment-v1-interface-terminalprovider-terminalproviderid-resp
+- name: PostPaymentV2SessionsPaymentsessionidTransactionsRequest
+  property_count: 1
+  slug: accor-post-payment-v2-sessions-paymentsessionid-transactions-request
+- name: PostPaymentV2TransactionsPaymenttransactionidIdRequest
+  property_count: 1
+  slug: accor-post-payment-v2-transactions-paymenttransactionid-id-request
+- name: PostPaymentV2TransactionsPaymenttransactionidWalletTokenizat
+  property_count: 1
+  slug: accor-post-payment-v2-transactions-paymenttransactionid-wallet-tokenizat
+- name: PostWalletV2CardsCustomeridRequest
+  property_count: 1
+  slug: accor-post-wallet-v2-cards-customerid-request
+- name: PostWalletV2CardsCustomeridResponse
+  property_count: 1
+  slug: accor-post-wallet-v2-cards-customerid-response
 jsonld:
 - class_count: 57
   name: Accor Context
@@ -243,8 +321,8 @@ overview: 'Accor is listed with 13 APIs on the [APIs.io](https://apis.io/) netwo
   The Accor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Accor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
-random_paper: 16
+  Accor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -259,24 +337,41 @@ rules:
     warn: 2
   slug: accor-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.5
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 24.6
-    developer_ergonomics: 22.6
-    discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 33.3
+    contract_quality: 28.3
+    developer_ergonomics: 45.2
+    discoverability: 89.3
+    operational_transparency: 9.5
+  previous_composite: 36.5
   provenance:
     conformance: derived
     contracts:
@@ -290,10 +385,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

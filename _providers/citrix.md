@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 35
+- acting_count: 97
   human_in_the_loop: 0
   name: Citrix Agentic Access
-  operation_count: 69
+  operation_count: 184
   slug: citrix-agentic-access
-  summary_line: 69 operations · 35 acting
+  summary_line: 184 operations · 97 acting
 api_count: 7
 apis:
 - description: Integrate and customize Citrix Workspace for end users.
@@ -173,23 +177,23 @@ apis:
   description: User and group management
   name: Citrix Users API
   slug: citrix-users-api
-- baseURL: https://api.cloud.com
-  baseurl_source: declared
+- baseURL: https://api.analytics.cloud.com
+  baseurl_source: contract
   description: The casvc API from Citrix — 1 operation(s) for casvc.
   name: Citrix Casvc API
   slug: citrix-casvc-api
-- baseURL: https://api.cloud.com
-  baseurl_source: declared
+- baseURL: https://api.analytics.cloud.com
+  baseurl_source: contract
   description: The ctxana API from Citrix — 95 operation(s) for ctxana.
   name: Citrix Ctxana API
   slug: citrix-ctxana-api
-- baseURL: https://api.cloud.com
-  baseurl_source: declared
+- baseURL: https://api.analytics.cloud.com
+  baseurl_source: contract
   description: The internal API from Citrix — 1 operation(s) for internal.
   name: Citrix Internal API
   slug: citrix-internal-api
-- baseURL: https://api.cloud.com
-  baseurl_source: declared
+- baseURL: https://api.analytics.cloud.com
+  baseurl_source: contract
   description: The intra API from Citrix — 1 operation(s) for intra.
   name: Citrix Intra API
   slug: citrix-intra-api
@@ -622,7 +626,7 @@ modified: '2026-05-19'
 name: Citrix
 nav: Providers
 network: true
-overview: 'Citrix publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Policies API, Application Domains API, Applications API, and 28 more. Tagged areas include Application Delivery, Desktop as a Service, Networking, Virtualization, and Workspace.
+overview: 'Citrix publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Access Policies API, Application Domains API, Applications API, and 28 more. Tagged areas include Application Delivery, Desktop as a Service, Networking, Virtualization, and Workspace.
 
 
   The Citrix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -649,7 +653,7 @@ press:
 - date: ''
   title: Citrix Systems Archives - Software Strategies Blog
   url: http://softwarestrategiesblog.com/tag/citrix-systems/
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Citrix Rate Limits
@@ -680,23 +684,46 @@ rules:
   slug: citrix-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.2
-    developer_ergonomics: 63.1
-    discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 39.5
+    contract_quality: 61.0
+    developer_ergonomics: 60.7
+    discoverability: 78.6
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     contracts:
@@ -709,9 +736,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

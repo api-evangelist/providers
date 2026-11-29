@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,14 +37,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://events.mstone.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Milestone API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Milestone API
   slug: milestone-api
@@ -126,6 +131,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mstone.ai/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/milestone/terms/milestone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/milestone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/milestone/privacy/milestone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/milestone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/milestone/eligibility/milestone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/milestone-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/milestone/ai-preferences/milestone-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/milestone-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/milestone/data-license/milestone-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/milestone-data-license.yml
 created: '2026-10-29'
 description: Milestone AI provides a platform to measure AI spend, track engineering ROI, and manage AI agents across organizations. Their solution offers analytics, cost tracking, and performance insights to help businesses optimize AI investments and operational efficiency.
 image: https://mstone.ai/wp-content/uploads/2026/07/social-home.jpg?t=1792829161
@@ -158,8 +188,8 @@ overview: 'Milestone is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Milestone catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Milestone''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 13 more developer resources.'
-random_paper: 16
+  Milestone''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -174,24 +204,35 @@ rules:
     warn: 1
   slug: milestone-rules
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.98
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 21.4
-    developer_ergonomics: 23.8
+    contract_quality: 23.9
+    developer_ergonomics: 35.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 27.4
+  previous_composite: 30.0
   provenance:
     conformance: derived
     contracts:
@@ -205,13 +246,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/milestone/milestone-2026-11-03T135604.png
 security:
 - kind: authentication

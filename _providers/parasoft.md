@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Parasoft provides API testing solutions documented at the developer portal.
@@ -118,6 +122,11 @@ common:
   title: ''
   type: Website
   url: https://parasoft.com/
+- group: other
+  href: https://artifacts.apis.io/parasoft/privacy/parasoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parasoft-privacy-policy.yml
 coverage:
   checked: '2026-10-21'
   detail: Docs are served via a JavaScript-rendered Confluence site, preventing machine‑readable spec discovery.
@@ -136,27 +145,38 @@ network: true
 overview: 'Parasoft is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Testing, Automation, Software, and Quality.
 
 
-  Parasoft''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, and 11 more developer resources.'
-random_paper: 0
+  Parasoft''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, and 12 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 12.7
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 19.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.21
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 54.5
-    operational_transparency: 2.6
-  previous_composite: 19.1
+    developer_ergonomics: 42.9
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 18.2
   provenance:
     mcp: unknown
   regulatory:
@@ -164,10 +184,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

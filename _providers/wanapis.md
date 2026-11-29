@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenAI-compatible REST API gateway aggregating GPT, Claude, Gemini, DeepSeek, plus image, video, and audio model providers behind a single key and routing/failover layer. Model marketplace, usage logs
@@ -154,18 +158,18 @@ created: '2026-05-27'
 description: Developer-focused AI API gateway with an OpenAI-compatible endpoint. One API key gives access to GPT, Claude, Gemini, DeepSeek, image, video, and audio models behind a single unified surface. Platform includes a model marketplace, usage logs, quota management, transparent metering, multi-channel routing, and failover.
 examples:
 - key_count: 2
-  name: Wanapis Chat Completion Example
+  name: WanAPIs Chat Completion Example
   slug: wanapis-chat-completion-example
 - key_count: 2
-  name: Wanapis Embedding Example
+  name: WanAPIs Embedding Example
   slug: wanapis-embedding-example
 - key_count: 2
-  name: Wanapis Image Generation Example
+  name: WanAPIs Image Generation Example
   slug: wanapis-image-generation-example
 finops:
 - has_sources: true
   method: generated
-  name: Wanapis Finops
+  name: WanAPIs Finops
   primary_unit: Token
   service_category: AI Model Aggregation
   slug: wanapis-finops
@@ -197,7 +201,7 @@ modified: '2026-05-27'
 name: WanAPIs
 nav: Providers
 network: true
-overview: 'WanAPIs publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Completions API, Embeddings API, and 6 more. Tagged areas include LLM Gateway, AI API Gateway, OpenAI-Compatible, Model Marketplace, and LLM.
+overview: 'WanAPIs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Audio API, Completions API, Embeddings API, and 6 more. Tagged areas include LLM Gateway, AI API Gateway, OpenAI-Compatible, Model Marketplace, and LLM.
 
 
   The WanAPIs catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -205,13 +209,13 @@ overview: 'WanAPIs publishes 9 API contracts indexed on the [APIs.io](https://ap
 
   WanAPIs'' developer surface includes documentation, pricing, signup flow, and 6 more developer resources.'
 plans:
-- name: Wanapis Plans Pricing
+- name: WanAPIs Plans Pricing
   plan_count: 2
   slug: wanapis-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 4
-  name: Wanapis Rate Limits
+  name: WanAPIs Rate Limits
   slug: wanapis-rate-limits
 rules:
 - authorship: generated
@@ -239,7 +243,24 @@ rules:
   slug: wanapis-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.01
+      facet: regulatory
+      mean: 17.9
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.22
   coverage:
     artifact_dirs: 15
     catalog_earned: 57.5
@@ -249,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 57.7
+    contract_quality: 64.8
     developer_ergonomics: 9.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 31.8
+    operational_transparency: 7.1
+  previous_composite: 31.2
   provenance:
     contracts:
       callable: 100.0
@@ -267,9 +288,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -277,7 +298,7 @@ score:
 screenshot: https://apis.io/screenshots/wanapis/wanapis-2026-06-20T201218.png
 security:
 - kind: domain-security
-  name: Wanapis Domain Security
+  name: WanAPIs Domain Security
   slug: wanapis-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: wanapis

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The FRVR games SDK — one JavaScript SDK (plus Unity, Cocos Creator, and Construct 3 wrappers) that integrates ads, IAP, analytics, auth, storage, social, leaderboards, tournaments, and notifications i
@@ -138,6 +142,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/frvr-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/frvr/terms/frvr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/frvr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/frvr/privacy/frvr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/frvr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/frvr/eligibility/frvr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/frvr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/frvr/ai-preferences/frvr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/frvr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/frvr/data-license/frvr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/frvr-data-license.yml
 created: '2026-07-17'
 description: 'FRVR is a gaming company that builds and distributes instant, no-download HTML5 games across channels beyond the app stores — Facebook Instant, Google Play, iOS WebView, Samsung, Xiaomi, and web portals. Its developer surface is the FRVR SDK: a single JavaScript SDK (with thin wrappers for Unity WebGL exports, Cocos Creator, and Construct 3) that integrates ads, in-app purchases, analytics, auth, local and cloud storage, social/friends, leaderboards, tournaments, challenges, consent, and notifications into a game, then adapts per distribution channel while FRVR''s release pipeline injects the correct channel bundle at build time. FRVR also operates the UpIt no-code game creation tool. Backed by Accel.'
 image: https://frvr.com/i/share-image.jpg
@@ -149,13 +178,24 @@ network: true
 overview: 'FRVR is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Games, Game Development, and SDK.
 
 
-  FRVR''s developer surface includes engineering blog, documentation, getting-started guide, API reference, support, signup flow, sandbox, and 14 more developer resources.'
-random_paper: 16
+  FRVR''s developer surface includes engineering blog, documentation, getting-started guide, API reference, support, signup flow, sandbox, and 19 more developer resources.'
+random_paper: 6
 score:
   band: thin
-  composite: 28.8
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.91
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -163,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 28.8
+    operational_transparency: 4.8
+  previous_composite: 29.9
   provenance:
     conformance: derived
   regulatory:
@@ -177,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,11 +228,11 @@ score:
 screenshot: https://apis.io/screenshots/frvr/frvr-2026-07-25T215241.png
 security:
 - kind: authentication
-  name: Frvr Authentication
+  name: FRVR Authentication
   slug: frvr-authentication
   summary_line: oauth2-jwt/platform-federated/anonymous · 0 schemes
 - kind: domain-security
-  name: Frvr Domain Security
+  name: FRVR Domain Security
   slug: frvr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: frvr

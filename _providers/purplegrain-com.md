@@ -1,0 +1,283 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 20.7
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Purple Grain platform
+  name: Purple Grain API
+  slug: purple-grain-api
+artifact_total: 9
+common:
+- group: commercial
+  href: https://artifacts.apis.io/purplegrain-com/plans/purplegrain-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/purplegrain-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/rules/purplegrain-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/purplegrain-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/json-ld/purplegrain-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/purplegrain-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/vocabulary/purplegrain-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/purplegrain-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/purplegrain-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/data-model/purplegrain-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/purplegrain-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/conventions/purplegrain-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/purplegrain-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/conventions/purplegrain-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/purplegrain-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/errors/purplegrain-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/purplegrain-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/purplegrain-com/conformance/purplegrain-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/purplegrain-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/purplegrain-com/llms/purplegrain-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/purplegrain-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/purplegrain-com/well-known/purplegrain-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/purplegrain-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/purplegrain-com/hosts/purplegrain-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/purplegrain-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/purplegrain-com/vendors/purplegrain-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/purplegrain-com-vendors.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://purplegrain.com/roadmap
+- group: start
+  title: ''
+  type: Login
+  url: https://purplegrain.com/login
+- group: auth
+  href: https://artifacts.apis.io/purplegrain-com/security/purplegrain-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/purplegrain-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://purplegrain.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://purplegrain.com/developer
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://purplegrain.com/developer
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.purplegrain.com/openapi.json
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://purplegrain.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://purplegrain.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://purplegrain.com/privacy
+- group: operate
+  title: ''
+  type: Support
+  url: https://purplegrain.com/support
+created: '2026-11-22'
+description: Purple Grain provides a digital farm assistant platform that helps farmers record sprays, drenches, treatments, and other farm work in real time via typing or voice. It offers task management, contractor and service discovery, and detailed record-keeping for audit preparation. The solution supports mobile, tablet, and desktop interfaces, enabling users to plan upcoming work, track livestock treatment diaries, and export records for compliance. Built by Joshua Wilkosz, the platform showcases a public farm example (McKenzies) and integrates pricing, support, and developer resources.
+image: https://purplegrain.com/opengraph-image?fc467f49014fc3f3
+jsonld:
+- class_count: 120
+  name: Purplegrain Com Context
+  property_count: 213
+  slug: purplegrain-com-context
+layout: provider
+modified: '2026-11-22'
+name: Purple Grain
+nav: Providers
+network: true
+overview: 'Purple Grain publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Agriculture, Farm Management, Software-as-a-Service, Mobile App, and Data Recording.
+
+
+  The Purple Grain catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Purple Grain''s developer surface includes documentation, API reference, pricing, support, and 21 more developer resources.'
+plans:
+- name: Purple Grain Plans Pricing
+  plan_count: 2
+  slug: purplegrain-com-plans-pricing
+random_paper: 23
+rules:
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Purple Grain API Rules
+  rule_count: 59
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 19
+  slug: purplegrain-com-rules
+score:
+  band: thin
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.07
+  coverage:
+    artifact_dirs: 19
+    catalog_earned: 61.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 53.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 17.5
+    developer_ergonomics: 32.7
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 11.1
+security:
+- kind: domain-security
+  name: Purple Grain Domain Security
+  slug: purplegrain-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: purplegrain-com-accept-invite
+  slug: purplegrain-com-accept-invite
+- name: purplegrain-com-create-and-retrieve-organization
+  slug: purplegrain-com-create-and-retrieve-organization
+- name: purplegrain-com-create-and-retrieve-subscription
+  slug: purplegrain-com-create-and-retrieve-subscription
+- name: purplegrain-com-retrieve-client
+  slug: purplegrain-com-retrieve-client
+slug: purplegrain-com
+tags:
+- Agriculture
+- Farm Management
+- Software-as-a-Service
+- Mobile App
+- Data Recording
+website: https://purplegrain.com/
+---

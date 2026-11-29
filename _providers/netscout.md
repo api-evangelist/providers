@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: RESTful interface for the nGeniusONE platform, enabling network performance monitoring, analytics, and service assurance automation.
@@ -156,6 +160,16 @@ common:
   title: ''
   type: Security
   url: https://www.netscout.com/data-privacy-and-trust-center
+- group: other
+  href: https://artifacts.apis.io/netscout/privacy/netscout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netscout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netscout/compliance/netscout-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/netscout-compliance.yml
 created: '2025-01-20'
 description: Netscout provides service assurance, cybersecurity, and DDoS protection solutions. Their products enable network visibility, threat intelligence, and performance monitoring across hybrid and cloud environments. Several Netscout products expose REST APIs and integration interfaces for observability, security automation, and analytics workflows.
 finops:
@@ -175,21 +189,32 @@ network: true
 overview: 'Netscout is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cybersecurity, DDoS Protection, Network Monitoring, Network Performance, and Service Assurance.
 
 
-  Netscout''s developer surface includes developer portal, documentation, legal docs, engineering blog, support, and 16 more developer resources.'
+  Netscout''s developer surface includes developer portal, documentation, legal docs, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Netscout Plans Pricing
   plan_count: 3
   slug: netscout-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Netscout Rate Limits
   slug: netscout-rate-limits
 score:
   band: thin
-  composite: 29.4
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 28.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.97
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -197,21 +222,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
-    discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 29.4
+    discoverability: 69.6
+    operational_transparency: 21.4
+  previous_composite: 30.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

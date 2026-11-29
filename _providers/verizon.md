@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -358,6 +362,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Verizon
+- group: other
+  href: https://artifacts.apis.io/verizon/privacy/verizon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verizon-privacy-policy.yml
 created: '2024-11-19'
 description: Verizon is a leading telecommunications company providing wireless, wireline, broadband, and global enterprise services. Verizon offers developer APIs for IoT device management via ThingSpace, 5G edge computing, TM Forum service management, dynamic network bandwidth, and communications platform APIs for contact center and SMS solutions.
 examples:
@@ -545,7 +554,7 @@ overview: 'Verizon is listed with 18 APIs on the [APIs.io](https://apis.io/) net
   The Verizon catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Verizon''s developer surface includes engineering blog, authentication, developer portal, support, FAQ, signup flow, changelog, and 41 more developer resources.'
+  Verizon''s developer surface includes engineering blog, authentication, developer portal, support, FAQ, signup flow, changelog, and 42 more developer resources.'
 plans:
 - name: Verizon Plans Pricing
   plan_count: 1
@@ -566,7 +575,7 @@ press:
 - date: ''
   title: Verizon unveils AI strategy to power next-gen AI demands
   url: https://www.verizon.com/about/news/verizon-unveils-ai-strategy-power-next-gen-ai-demands
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Verizon Rate Limits
@@ -602,9 +611,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.9
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.32
+      facet: regulatory
+      mean: 20.4
+      score: 49.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.86
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 42
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
@@ -612,18 +638,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 36.3
+    contract_quality: 37.7
     developer_ergonomics: 83.9
     discoverability: 78.6
-    operational_transparency: 60.5
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.9
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -640,8 +666,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 49.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

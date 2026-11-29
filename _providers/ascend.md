@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -368,6 +372,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/ascend-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/ascend/terms/ascend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ascend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ascend/privacy/ascend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ascend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ascend/eligibility/ascend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ascend-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ascend/ai-preferences/ascend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ascend-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ascend/data-license/ascend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ascend-data-license.yml
 created: '2026-07-17'
 description: Ascend is a financial operations platform built for the insurance industry, offering AI-powered accounting automation, payments, and premium financing in a single vertically integrated solution. Its REST API (v1) lets insurance agencies, wholesalers, MGAs, and carriers automate billing and invoicing, premium financing and installment plans, cash application, carrier payables, and direct bill workflows — managing insureds, programs, billables, invoices, loans, payouts, refunds, and one-time payments programmatically, secured with bearer tokens and HMAC-signed webhooks for invoice, payout, and refund events. Trusted by over 4,000 insurance businesses, including over half of the 50 largest brokers.
 image: https://www.useascend.com/favicons/icon-512.png
@@ -376,14 +405,14 @@ modified: '2026-07-18'
 name: Ascend
 nav: Providers
 network: true
-overview: 'Ascend publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Attachments API, Billables API, and 20 more. Tagged areas include Company, Fintech, Insurance, Insurtech, and Payments.
+overview: 'Ascend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Accounts API, Attachments API, Billables API, and 20 more. Tagged areas include Company, Fintech, Insurance, Insurtech, and Payments.
 
 
   The Ascend catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ascend''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, sandbox, and 21 more developer resources.'
-random_paper: 22
+  Ascend''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, sandbox, and 26 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -399,23 +428,40 @@ rules:
   slug: ascend-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.56
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 54.2
+    contract_quality: 54.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 47.0
+    operational_transparency: 28.6
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -432,8 +478,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.5
-  scored_at: '2026-11-06'
+  score: 9.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The direct HTTP API behind the Atlas CLI — the research graph, Library, runs, evidence, compute, and research surfaces. Bearer (thk_*) auth; JSON responses; Idempotency-Key on writes. Base https://app
@@ -174,7 +178,18 @@ overview: 'Synthetic Sciences is listed with 1 API on the [APIs.io](https://apis
 random_paper: 5
 score:
   band: emerging
-  composite: 16.3
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    base: 16.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.76
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -189,8 +204,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 16.3
+    operational_transparency: 4.8
+  previous_composite: 15.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -200,9 +215,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

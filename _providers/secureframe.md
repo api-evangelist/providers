@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: First-party hosted (remote) Model Context Protocol server exposing the Secureframe compliance platform as 112 tools across 41 categories — 63 read, 49 write — mapped one-for-one onto the Public API op
@@ -443,6 +447,31 @@ common:
   title: ''
   type: FinOps
   url: finops/secureframe-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/secureframe/terms/secureframe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/secureframe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/secureframe/compliance/secureframe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/secureframe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/secureframe/eligibility/secureframe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/secureframe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/secureframe/ai-preferences/secureframe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/secureframe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/secureframe/data-license/secureframe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/secureframe-data-license.yml
 created: '2026-05-08'
 description: Secureframe automates security and privacy compliance for SOC 2, ISO 27001, HIPAA, PCI DSS, GDPR, CMMC, FedRAMP, NIST 800-171 and more. Its Public API is a 112-operation, JSON:API-shaped REST contract over the compliance record of truth — frameworks, requirements, controls, tests, evidence, policies, risks, personnel, devices, cloud resources, repositories, third-party vendors, trust center requests, and the System Security Plan and POA&M artifacts CMMC and FedRAMP assessments are conducted against. Secureframe also runs a first-party hosted MCP server that exposes all 112 operations as agent-callable tools over OAuth 2.1.
 finops:
@@ -463,13 +492,13 @@ modified: '2026-08-27'
 name: Secureframe
 nav: Providers
 network: true
-overview: 'Secureframe publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cloud Resource API, Cloud Resource Framework Asset Scope API, Comment API, and 39 more. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Risk Management.
+overview: 'Secureframe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Cloud Resource API, Cloud Resource Framework Asset Scope API, Comment API, and 39 more. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Risk Management.
 
 
   The Secureframe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Secureframe''s developer surface includes documentation, API reference, pricing, signup flow, support, changelog, engineering blog, and 35 more developer resources.'
+  Secureframe''s developer surface includes documentation, API reference, pricing, signup flow, support, changelog, engineering blog, and 40 more developer resources.'
 plans:
 - name: Secureframe Plans Pricing
   plan_count: 3
@@ -477,7 +506,7 @@ plans:
 - name: Secureframe Price Estimates
   plan_count: 0
   slug: secureframe-price-estimates
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Secureframe Rate Limits
@@ -502,9 +531,26 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 59.3
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.62
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -512,13 +558,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 48.4
+    contract_quality: 52.7
     developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 59.3
+    operational_transparency: 69.0
+  previous_composite: 59.6
   provenance:
     conformance: first-party
     contracts:
@@ -534,8 +580,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

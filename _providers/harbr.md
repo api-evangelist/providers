@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -106,6 +110,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/harbr-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/harbr/terms/harbr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harbr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harbr/privacy/harbr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harbr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harbr/eligibility/harbr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harbr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/harbr/ai-preferences/harbr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harbr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/harbr/data-license/harbr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harbr-data-license.yml
 created: '2026-07-17'
 description: Harbr is a white-label external data-sharing, exchange, and marketplace platform that lets organizations reveal, build, and manage a data ecosystem for external collaboration and commercial data distribution. The platform provides data discovery and cataloging, subscription-based access governance, secure data delivery to external environments and AI systems, and audit trails for compliance. It deploys across AWS, Azure, Google Cloud, and Databricks, and connects to Snowflake, BigQuery, Databricks, Looker, and Power BI. Harbr exposes REST APIs and event-driven webhooks for automating data exchanges, though the technical API reference is published in an invite-only Operator Documentation portal. Harbr is backed by Seedcamp.
 image: https://harbrdata.com/wp-content/uploads/2026/05/Harbr-Logo.svg
@@ -117,13 +146,24 @@ network: true
 overview: 'Harbr is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Sharing, Data Marketplace, Data Exchange, and Data Governance.
 
 
-  Harbr''s developer surface includes engineering blog, documentation, support, changelog, and 11 more developer resources.'
-random_paper: 23
+  Harbr''s developer surface includes engineering blog, documentation, support, changelog, and 16 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 22.1
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 22.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.85
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,13 +171,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 22.1
+    operational_transparency: 19.0
+  previous_composite: 22.8
   provenance:
     conformance: first-party
   regulatory:
@@ -149,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

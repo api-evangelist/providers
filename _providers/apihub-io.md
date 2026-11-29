@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Every public APIHub endpoint with parameters, request, and response examples.
@@ -47,6 +51,7 @@ apis:
   slug: apihub-api
 - baseURL: https://proxy.apihub.io
   baseurl_source: declared
+  conformant_ops: 0
   description: 'APIHub API as documented publicly: 257 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: APIHub API
   slug: apihub-io-api
@@ -186,6 +191,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/apihubio
+- group: commercial
+  href: https://artifacts.apis.io/apihub-io/terms/apihub-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apihub-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apihub-io/privacy/apihub-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apihub-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apihub-io/eligibility/apihub-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apihub-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apihub-io/ai-preferences/apihub-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apihub-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apihub-io/data-license/apihub-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apihub-io-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: API reference lists endpoints but no OpenAPI/AsyncAPI/GraphQL/WSDL contract is published.
@@ -236,15 +266,15 @@ overview: 'APIHub is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The APIHub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIHub''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, signup flow, and 22 more developer resources.'
+  APIHub''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Apihub Io Plans Pricing
+- name: APIHub Plans Pricing
   plan_count: 0
   slug: apihub-io-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Apihub Io Rate Limits
+  name: APIHub Rate Limits
   slug: apihub-io-rate-limits
 rules:
 - authorship: generated
@@ -260,29 +290,46 @@ rules:
     warn: 2
   slug: apihub-io-rules
 scopes:
-- name: Apihub Io Scopes
+- name: APIHub Scopes
   scope_count: 0
   slug: apihub-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 19.5
+      score: 24.2
+      weight: 0.15
+    base: 45.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.05
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 47.6
-    discoverability: 56.7
-    operational_transparency: 42.1
-  previous_composite: 44.6
+    contract_quality: 30.1
+    developer_ergonomics: 69.0
+    discoverability: 66.7
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     conformance: derived
     contracts:
@@ -296,21 +343,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Apihub Io Authentication
+  name: APIHub Authentication
   slug: apihub-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apihub Io Domain Security
+  name: APIHub Domain Security
   slug: apihub-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: apihub-io

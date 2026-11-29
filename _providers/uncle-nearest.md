@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -172,6 +176,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/uncle-nearest/terms/uncle-nearest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uncle-nearest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uncle-nearest/privacy/uncle-nearest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uncle-nearest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uncle-nearest/eligibility/uncle-nearest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uncle-nearest-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/uncle-nearest/data-license/uncle-nearest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uncle-nearest-data-license.yml
 created: '2026-08-02'
 description: Uncle Nearest, Inc. is an American whiskey company headquartered in Shelbyville, Tennessee, founded in 2017 by Fawn Weaver and Keith Weaver and named for Nathan "Nearest" Green, the formerly enslaved master distiller who taught Jack Daniel the craft. The company produces the Uncle Nearest 1856 Premium Aged, 1884 Small Batch, Master Blend, Single Barrel, Straight Rye and Uncut/Unfiltered Rye expressions, and operates the Nearest Green Distillery visitor destination in Shelbyville with tours, tastings, private events and a retail shop. Uncle Nearest is a privately held, consumer-facing brand with no developer program and no product API; its only public machine-readable surfaces are the WordPress REST API and the two OpenAPI-documented Events Calendar REST APIs served from its own web host at unclenearest.com, which expose the brand's published events, venues and organizers as read-only JSON.
 image: https://unclenearest.com/wp-content/themes/unclenearest/lib/img/un-logo-2022.svg
@@ -180,28 +204,45 @@ modified: '2026-08-02'
 name: Uncle Nearest
 nav: Providers
 network: true
-overview: 'Uncle Nearest publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Whiskey, Spirits, Beverage Alcohol, and Consumer Packaged Goods.
+overview: 'Uncle Nearest publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Whiskey, Spirits, Beverage Alcohol, and Consumer Packaged Goods.
 
 
-  Uncle Nearest''s developer surface includes support, FAQ, YouTube channel, authentication, and 23 more developer resources.'
-random_paper: 14
+  Uncle Nearest''s developer surface includes support, FAQ, YouTube channel, authentication, and 27 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 16.6
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.53
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 23.2
-    discoverability: 65.2
+    developer_ergonomics: 28.0
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -210,7 +251,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.7
+  previous_composite: 18.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

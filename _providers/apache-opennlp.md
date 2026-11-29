@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Apache Opennlp Agentic Access
+  name: Apache OpenNLP Agentic Access
   operation_count: 11
   slug: apache-opennlp-agentic-access
   summary_line: 11 operations · 8 acting
@@ -199,58 +203,58 @@ created: '2026-03-16'
 description: Apache OpenNLP is a machine learning based toolkit for the processing of natural language text. It supports common NLP tasks such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution.
 examples:
 - key_count: 2
-  name: Apache Opennlp Categorization Result Example
+  name: Apache OpenNLP Categorization Result Example
   slug: apache-opennlp-categorization-result-example
 - key_count: 4
-  name: Apache Opennlp Chunk Example
+  name: Apache OpenNLP Chunk Example
   slug: apache-opennlp-chunk-example
 - key_count: 1
-  name: Apache Opennlp Chunking Result Example
+  name: Apache OpenNLP Chunking Result Example
   slug: apache-opennlp-chunking-result-example
 - key_count: 3
-  name: Apache Opennlp Language Detection Result Example
+  name: Apache OpenNLP Language Detection Result Example
   slug: apache-opennlp-language-detection-result-example
 - key_count: 2
-  name: Apache Opennlp Language Probability Example
+  name: Apache OpenNLP Language Probability Example
   slug: apache-opennlp-language-probability-example
 - key_count: 2
-  name: Apache Opennlp Lemmatization Result Example
+  name: Apache OpenNLP Lemmatization Result Example
   slug: apache-opennlp-lemmatization-result-example
 - key_count: 5
-  name: Apache Opennlp Model Info Example
+  name: Apache OpenNLP Model Info Example
   slug: apache-opennlp-model-info-example
 - key_count: 1
-  name: Apache Opennlp Model List Example
+  name: Apache OpenNLP Model List Example
   slug: apache-opennlp-model-list-example
 - key_count: 5
-  name: Apache Opennlp Named Entity Example
+  name: Apache OpenNLP Named Entity Example
   slug: apache-opennlp-named-entity-example
 - key_count: 1
-  name: Apache Opennlp Ner Result Example
+  name: Apache OpenNLP Ner Result Example
   slug: apache-opennlp-ner-result-example
 - key_count: 2
-  name: Apache Opennlp Parse Result Example
+  name: Apache OpenNLP Parse Result Example
   slug: apache-opennlp-parse-result-example
 - key_count: 3
-  name: Apache Opennlp Pos Tagging Result Example
+  name: Apache OpenNLP Pos Tagging Result Example
   slug: apache-opennlp-pos-tagging-result-example
 - key_count: 2
-  name: Apache Opennlp Pos Tokens Request Example
+  name: Apache OpenNLP Pos Tokens Request Example
   slug: apache-opennlp-pos-tokens-request-example
 - key_count: 2
-  name: Apache Opennlp Sentence Detection Result Example
+  name: Apache OpenNLP Sentence Detection Result Example
   slug: apache-opennlp-sentence-detection-result-example
 - key_count: 3
-  name: Apache Opennlp Span Example
+  name: Apache OpenNLP Span Example
   slug: apache-opennlp-span-example
 - key_count: 3
-  name: Apache Opennlp Text Request Example
+  name: Apache OpenNLP Text Request Example
   slug: apache-opennlp-text-request-example
 - key_count: 3
-  name: Apache Opennlp Tokenization Result Example
+  name: Apache OpenNLP Tokenization Result Example
   slug: apache-opennlp-tokenization-result-example
 - key_count: 2
-  name: Apache Opennlp Tokens Request Example
+  name: Apache OpenNLP Tokens Request Example
   slug: apache-opennlp-tokens-request-example
 features:
 - description: Detects document language using ISO-639-3 classification
@@ -276,7 +280,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Opennlp Finops
+  name: Apache OpenNLP Finops
   primary_unit: request
   service_category: API
   slug: apache-opennlp-finops
@@ -349,58 +353,58 @@ json_schemas:
   property_count: 2
   slug: apache-opennlp-tokens-request
 json_structures:
-- name: Apache Opennlp Categorization Result Structure
+- name: Apache OpenNLP Categorization Result Structure
   property_count: 2
   slug: apache-opennlp-categorization-result-structure
-- name: Apache Opennlp Chunk Structure
+- name: Apache OpenNLP Chunk Structure
   property_count: 4
   slug: apache-opennlp-chunk-structure
-- name: Apache Opennlp Chunking Result Structure
+- name: Apache OpenNLP Chunking Result Structure
   property_count: 1
   slug: apache-opennlp-chunking-result-structure
-- name: Apache Opennlp Language Detection Result Structure
+- name: Apache OpenNLP Language Detection Result Structure
   property_count: 3
   slug: apache-opennlp-language-detection-result-structure
-- name: Apache Opennlp Language Probability Structure
+- name: Apache OpenNLP Language Probability Structure
   property_count: 2
   slug: apache-opennlp-language-probability-structure
-- name: Apache Opennlp Lemmatization Result Structure
+- name: Apache OpenNLP Lemmatization Result Structure
   property_count: 2
   slug: apache-opennlp-lemmatization-result-structure
-- name: Apache Opennlp Model Info Structure
+- name: Apache OpenNLP Model Info Structure
   property_count: 5
   slug: apache-opennlp-model-info-structure
-- name: Apache Opennlp Model List Structure
+- name: Apache OpenNLP Model List Structure
   property_count: 1
   slug: apache-opennlp-model-list-structure
-- name: Apache Opennlp Named Entity Structure
+- name: Apache OpenNLP Named Entity Structure
   property_count: 5
   slug: apache-opennlp-named-entity-structure
-- name: Apache Opennlp Ner Result Structure
+- name: Apache OpenNLP Ner Result Structure
   property_count: 1
   slug: apache-opennlp-ner-result-structure
-- name: Apache Opennlp Parse Result Structure
+- name: Apache OpenNLP Parse Result Structure
   property_count: 2
   slug: apache-opennlp-parse-result-structure
-- name: Apache Opennlp Pos Tagging Result Structure
+- name: Apache OpenNLP Pos Tagging Result Structure
   property_count: 3
   slug: apache-opennlp-pos-tagging-result-structure
-- name: Apache Opennlp Pos Tokens Request Structure
+- name: Apache OpenNLP Pos Tokens Request Structure
   property_count: 2
   slug: apache-opennlp-pos-tokens-request-structure
-- name: Apache Opennlp Sentence Detection Result Structure
+- name: Apache OpenNLP Sentence Detection Result Structure
   property_count: 2
   slug: apache-opennlp-sentence-detection-result-structure
-- name: Apache Opennlp Span Structure
+- name: Apache OpenNLP Span Structure
   property_count: 3
   slug: apache-opennlp-span-structure
-- name: Apache Opennlp Text Request Structure
+- name: Apache OpenNLP Text Request Structure
   property_count: 3
   slug: apache-opennlp-text-request-structure
-- name: Apache Opennlp Tokenization Result Structure
+- name: Apache OpenNLP Tokenization Result Structure
   property_count: 3
   slug: apache-opennlp-tokenization-result-structure
-- name: Apache Opennlp Tokens Request Structure
+- name: Apache OpenNLP Tokens Request Structure
   property_count: 2
   slug: apache-opennlp-tokens-request-structure
 jsonld:
@@ -421,13 +425,13 @@ overview: 'Apache OpenNLP is listed with 10 APIs on the [APIs.io](https://apis.i
 
   Apache OpenNLP''s developer surface includes documentation, getting-started guide, engineering blog, and 11 more developer resources.'
 plans:
-- name: Apache Opennlp Plans Pricing
+- name: Apache OpenNLP Plans Pricing
   plan_count: 3
   slug: apache-opennlp-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Apache Opennlp Rate Limits
+  name: Apache OpenNLP Rate Limits
   slug: apache-opennlp-rate-limits
 rules:
 - authorship: generated
@@ -455,7 +459,24 @@ rules:
   slug: apache-opennlp-spectral-rules
 score:
   band: emerging
-  composite: 22.7
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.45
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.0
@@ -465,13 +486,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 19.1
+    contract_quality: 23.0
     developer_ergonomics: 23.8
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 22.7
+    operational_transparency: 21.4
+  previous_composite: 23.5
   provenance:
     agentic_access: derived
     contracts:
@@ -485,8 +506,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -494,11 +515,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-opennlp/apache-opennlp-2026-06-20T172128.png
 security:
 - kind: domain-security
-  name: Apache Opennlp Domain Security
+  name: Apache OpenNLP Domain Security
   slug: apache-opennlp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Opennlp Vulnerability Disclosure
+  name: Apache OpenNLP Vulnerability Disclosure
   slug: apache-opennlp-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-opennlp

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://www.public.ankorstore-sandbox.com
@@ -78,6 +82,7 @@ apis:
   slug: ankorstore-fulfillment-api
 - baseURL: https://www.public.ankorstore-sandbox.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'ℹ️ This section contains general-purpose endpoints that are transversal to the system. These endpoints provide reference data useful across different integration scenarios. ## 💡 Currency Rates The cur'
   name: Ankorstore General API
   slug: ankorstore-general-api
@@ -138,6 +143,7 @@ apis:
   slug: ankorstore-user-api
 - baseURL: https://www.public.ankorstore-sandbox.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Users API from Ankorstore — 1 operation(s) for users.
   name: Ankorstore Users API
   slug: ankorstore-users-api
@@ -352,14 +358,14 @@ modified: '2026-07-17'
 name: Ankorstore
 nav: Providers
 network: true
-overview: 'Ankorstore publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Brands API, Catalog API, and 18 more. Tagged areas include Company, Retail, Wholesale, Marketplace, and E-Commerce.
+overview: 'Ankorstore publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Applications API, Brands API, Catalog API, and 18 more. Tagged areas include Company, Retail, Wholesale, Marketplace, and E-Commerce.
 
 
   The Ankorstore catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Ankorstore''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, changelog, and 20 more developer resources.'
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 115
@@ -375,23 +381,40 @@ rules:
   slug: ankorstore-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 42.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.01
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 58.9
+    contract_quality: 61.0
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 44.9
+    operational_transparency: 33.3
+  previous_composite: 44.0
   provenance:
     conformance: derived
     contracts:
@@ -406,9 +429,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

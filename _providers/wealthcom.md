@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Advisor API connects advisor applications to Wealth.com, exposing client, asset, document, contact, quiz, AI-notes, client-group and top-account resources over JSON HTTPS, with OAuth2 (authorizati
@@ -178,12 +182,22 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.wealth.com/legal-policies/#privacy-content
+- group: other
+  href: https://artifacts.apis.io/wealthcom/privacy/wealthcom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wealthcom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wealthcom/compliance/wealthcom-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wealthcom-compliance.yml
 created: '2026-07-17'
 description: Wealth.com is the industry-leading estate and tax planning platform for financial advisors, unifying estate document creation, tax intelligence, and its proprietary Ester AI assistant to help advisors deliver sophisticated planning at scale. For developers, Wealth.com publishes an Advisor API (OAuth2, JSON over HTTPS) that connects advisor applications to the platform for managing clients, assets, documents, contacts, quizzes, and AI notes, plus a webhook surface for real-time events and an Onboarding API for partner-referred client onboarding. A separate SFTP interface supports bulk data exchange. The company is backed by GV (Google Ventures) and integrates with Salesforce, Orion, Redtail, Wealthbox, Addepar, eMoney, and other advisor tools.
 finops:
 - has_sources: true
   method: derived
-  name: Wealthcom Finops
+  name: Wealth.com Finops
   primary_unit: ''
   service_category: ''
   slug: wealthcom-finops
@@ -204,26 +218,37 @@ overview: 'Wealth.com is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Wealth.com catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Wealth.com''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, signup flow, support, and 21 more developer resources.'
+  Wealth.com''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, signup flow, support, and 23 more developer resources.'
 plans:
-- name: Wealthcom Plans Pricing
+- name: Wealth.com Plans Pricing
   plan_count: 3
   slug: wealthcom-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Wealthcom Rate Limits
+  name: Wealth.com Rate Limits
   slug: wealthcom-rate-limits
 scopes:
-- name: Wealthcom Scopes
+- name: Wealth.com Scopes
   scope_count: 3
   slug: wealthcom-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 55.6
+  band: developing
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 48.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.25
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -231,13 +256,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 55.6
+    operational_transparency: 40.5
+  previous_composite: 51.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -246,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -257,15 +282,15 @@ score:
 screenshot: https://apis.io/screenshots/wealthcom/wealthcom-2026-08-17T082848.png
 security:
 - kind: authentication
-  name: Wealthcom Authentication
+  name: Wealth.com Authentication
   slug: wealthcom-authentication
   summary_line: oauth2/publicKey · 3 schemes
 - kind: domain-security
-  name: Wealthcom Domain Security
+  name: Wealth.com Domain Security
   slug: wealthcom-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Wealthcom Trust Center
+  name: Wealth.com Trust Center
   slug: wealthcom-trust-center
   summary_line: SOC 2 Type 2
 slug: wealthcom

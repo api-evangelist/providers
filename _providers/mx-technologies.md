@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 0
-  name: Mx Technologies Agentic Access
+  name: MX Technologies Agentic Access
   operation_count: 221
   slug: mx-technologies-agentic-access
   summary_line: 221 operations · 96 acting
@@ -1037,16 +1041,46 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/mx-technologies-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/mx-technologies/terms/mx-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mx-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mx-technologies/privacy/mx-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mx-technologies-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/mx-technologies/deprecation/mx-technologies-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/mx-technologies-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mx-technologies/compliance/mx-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mx-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mx-technologies/eligibility/mx-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mx-technologies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mx-technologies/data-license/mx-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mx-technologies-data-license.yml
 created: '2026-06-12'
 description: MX Technologies is a financial data connectivity platform that provides REST APIs for account aggregation, data cleansing, transaction categorization, and open banking connectivity across more than 16,000 financial institutions. The platform powers money experiences for over 2,000 banks, credit unions, and fintechs by turning raw, unstructured financial data into actionable intelligence. MX offers a suite of APIs including the Platform API for core aggregation and data services, the Atrium legacy API, SSO and authentication APIs, and a Data Access API built to FDX standards for permissioned open banking data sharing. Developers have access to OpenAPI specifications, SDKs in Node.js, Python, Java, Ruby, and Go, plus a hosted Connect Widget for rapid integration.
 examples:
 - key_count: 5
-  name: Mx Technologies Platform Api Examples
+  name: MX Technologies Platform Api Examples
   slug: mx-technologies-platform-api-examples
 finops:
 - has_sources: false
   method: generated
-  name: Mx Technologies Finops
+  name: MX Technologies Finops
   primary_unit: ''
   service_category: ''
   slug: mx-technologies-finops
@@ -1066,21 +1100,21 @@ modified: '2026-06-12'
 name: MX Technologies
 nav: Providers
 network: true
-overview: 'MX Technologies publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, ach return API, Budgets API, and 28 more. Tagged areas include Financial Data, Account Aggregation, Open Banking, Data Connectivity, and Fintech.
+overview: 'MX Technologies publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Accounts API, ach return API, Budgets API, and 28 more. Tagged areas include Financial Data, Account Aggregation, Open Banking, Data Connectivity, and Fintech.
 
 
   The MX Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  MX Technologies'' developer surface includes API reference, support, changelog, sandbox, signup flow, authentication, documentation, and 47 more developer resources.'
+  MX Technologies'' developer surface includes API reference, support, changelog, sandbox, signup flow, authentication, documentation, and 53 more developer resources.'
 plans:
-- name: Mx Technologies Plans Pricing
+- name: MX Technologies Plans Pricing
   plan_count: 2
   slug: mx-technologies-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 8
-  name: Mx Technologies Rate Limits
+  name: MX Technologies Rate Limits
   slug: mx-technologies-rate-limits
 rules:
 - authorship: generated
@@ -1107,29 +1141,46 @@ rules:
     warn: 1
   slug: mx-technologies-rules
 score:
-  band: strong
-  composite: 65.0
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 20.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.1
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 47
     catalog_earned: 64.2
     catalog_earned_first_party: 0.0
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 76.3
-    developer_ergonomics: 49.4
-    discoverability: 74.1
-    operational_transparency: 68.4
+    contract_quality: 77.8
+    developer_ergonomics: 53.0
+    discoverability: 75.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.9
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1146,8 +1197,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1155,19 +1206,19 @@ score:
 screenshot: https://apis.io/screenshots/mx-technologies/mx-technologies-2026-06-20T185910.png
 security:
 - kind: authentication
-  name: Mx Technologies Authentication
+  name: MX Technologies Authentication
   slug: mx-technologies-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Mx Technologies Domain Security
+  name: MX Technologies Domain Security
   slug: mx-technologies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mx Technologies Vulnerability Disclosure
+  name: MX Technologies Vulnerability Disclosure
   slug: mx-technologies-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mx Technologies Trust Center
+  name: MX Technologies Trust Center
   slug: mx-technologies-trust-center
   summary_line: SOC 2, PCI DSS
 slug: mx-technologies

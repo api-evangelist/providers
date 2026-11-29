@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Export Import Bank Of The United States Agentic Access
+  name: Export-Import Bank of the United States Agentic Access
   operation_count: 4
   slug: export-import-bank-of-the-united-states-agentic-access
   summary_line: 4 operations
@@ -161,6 +165,16 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/eximbankus/
+- group: other
+  href: https://artifacts.apis.io/export-import-bank-of-the-united-states/privacy/export-import-bank-of-the-united-states-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/export-import-bank-of-the-united-states-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/export-import-bank-of-the-united-states/eligibility/export-import-bank-of-the-united-states-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/export-import-bank-of-the-united-states-eligibility.yml
 coverage:
   checked: '2026-09-04'
   detail: EXIM retired its only programmatic surface — the Socrata/SODA portal at data.exim.gov — on 2023-09-14 by its own published announcement, and the host now has no DNS record at all; what replaced it is a quarterly CSV behind a Project Open Data catalog, so there is no endpoint left to document.
@@ -216,21 +230,32 @@ network: true
 overview: 'Export-Import Bank of the United States is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Export, Federal Government, Finance, Import, and Open Data.
 
 
-  Export-Import Bank of the United States'' developer surface includes developer portal, getting-started guide, authentication, engineering blog, support, YouTube channel, and 18 more developer resources.'
+  Export-Import Bank of the United States'' developer surface includes developer portal, getting-started guide, authentication, engineering blog, support, YouTube channel, and 20 more developer resources.'
 plans:
-- name: Export Import Bank Of The United States Plans Pricing
+- name: Export-Import Bank of the United States Plans Pricing
   plan_count: 0
   slug: export-import-bank-of-the-united-states-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Export Import Bank Of The United States Rate Limits
+  name: Export-Import Bank of the United States Rate Limits
   slug: export-import-bank-of-the-united-states-rate-limits
 score:
   band: thin
-  composite: 29.6
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 27.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.17
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -238,18 +263,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 57.1
-    discoverability: 67.0
-    operational_transparency: 10.5
+    discoverability: 67.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.6
+  previous_composite: 30.2
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -259,8 +284,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -269,15 +294,15 @@ score:
 screenshot: https://apis.io/screenshots/export-import-bank-of-the-united-states/export-import-bank-of-the-united-states-2026-06-20T180939.png
 security:
 - kind: authentication
-  name: Export Import Bank Of The United States Authentication
+  name: Export-Import Bank of the United States Authentication
   slug: export-import-bank-of-the-united-states-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Export Import Bank Of The United States Domain Security
+  name: Export-Import Bank of the United States Domain Security
   slug: export-import-bank-of-the-united-states-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Export Import Bank Of The United States Vulnerability Disclosure
+  name: Export-Import Bank of the United States Vulnerability Disclosure
   slug: export-import-bank-of-the-united-states-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: export-import-bank-of-the-united-states

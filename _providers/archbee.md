@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.3
-  scored_at: '2026-11-06'
+  score: 58.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -118,8 +122,8 @@ apis:
     question: How do I upload a new file to the Archbee File Manager?
   phrasing_ops: 5
   slug: archbee-file-manager-api
-- baseURL: https://api.archbee.com/api/public-api
-  baseurl_source: declared
+- baseURL: https://api.archbee.com/v1
+  baseurl_source: contract
   description: Team member and access management
   name: Archbee Members API
   phrasing_intents:
@@ -141,8 +145,8 @@ apis:
     question: How do I back up all my team's spaces, documents and assets from Archbee?
   phrasing_ops: 2
   slug: archbee-organization-api
-- baseURL: https://api.archbee.com/api/public-api
-  baseurl_source: declared
+- baseURL: https://api.archbee.com/v1
+  baseurl_source: contract
   description: Page content management
   name: Archbee Pages API
   phrasing_intents:
@@ -167,8 +171,8 @@ apis:
     question: How do I remove a space group I no longer need?
   phrasing_ops: 2
   slug: archbee-space-groups-api
-- baseURL: https://api.archbee.com/api/public-api
-  baseurl_source: declared
+- baseURL: https://api.archbee.com/v1
+  baseurl_source: contract
   description: Documentation space management
   name: Archbee Spaces API
   phrasing_intents:
@@ -224,6 +228,11 @@ collections:
   name: Archbee Public API
   slug: open-archbee-public-api
 common:
+- group: other
+  href: https://artifacts.apis.io/archbee/capabilities/archbee-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/archbee-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/archbee/finops/archbee-finops.yml
   title: ''
@@ -442,6 +451,36 @@ common:
   title: ''
   type: HelpCenter
   url: https://docs.archbee.com/
+- group: commercial
+  href: https://artifacts.apis.io/archbee/terms/archbee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archbee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archbee/privacy/archbee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archbee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archbee/compliance/archbee-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/archbee-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/archbee/eligibility/archbee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archbee-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/archbee/ai-preferences/archbee-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/archbee-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/archbee/data-license/archbee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archbee-data-license.yml
 created: '2026-03-16'
 description: Archbee is a documentation and knowledge-portal platform for software teams. It creates, manages and publishes technical documentation, API references and internal wikis, with collaborative editing, revision history, branching and review, custom-domain publishing, an embeddable in-product docs widget, and AI-assisted search, writing and translation. Archbee imports and syncs OpenAPI and Postman collections to generate rendered API reference documentation. Its own developer surface is a 24-operation REST Public API at https://api.archbee.com/api/public-api, a first-party CLI (@archbee/cli), a React widget package (@archbee/app-widget), and a Model Context Protocol server shipped in two deployments — a hosted OAuth endpoint at https://api.archbee.com/api/public-mcp-ds/sse and a local stdio server on npm as @archbee/mcp — exposing 26 tools over documents, spaces, templates, snippets and variables.
 examples:
@@ -574,7 +613,7 @@ overview: 'Archbee is listed with 11 APIs on the [APIs.io](https://apis.io/) net
   The Archbee catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Archbee''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, support, and 41 more developer resources.'
+  Archbee''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, support, and 48 more developer resources.'
 plans:
 - name: Archbee Plans Pricing
   plan_count: 4
@@ -582,7 +621,7 @@ plans:
 - name: Archbee Price Estimates
   plan_count: 0
   slug: archbee-price-estimates
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Archbee Rate Limits
@@ -618,9 +657,26 @@ scopes:
   summary_line: 2 scopes · authorization_code/refresh_token
 score:
   band: exemplar
-  composite: 69.8
+  composite: 71.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.55
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 49
     catalog_earned: 79.8
     catalog_earned_first_party: 20.0
     catalog_gap: 35.3
@@ -628,13 +684,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 52.2
+    contract_quality: 55.2
     developer_ergonomics: 77.5
     discoverability: 80.0
-    operational_transparency: 50.0
-  previous_composite: 69.8
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -651,8 +713,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

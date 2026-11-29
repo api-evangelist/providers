@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://carezone.com/tos.html
+- group: commercial
+  href: https://artifacts.apis.io/carezone/terms/carezone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carezone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carezone/privacy/carezone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carezone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carezone/eligibility/carezone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carezone-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carezone/ai-preferences/carezone-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carezone-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carezone/data-license/carezone-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carezone-data-license.yml
 created: '2026-07-17'
 description: CareZone is a consumer digital-health company (Care Zone Inc., backed by Obvious Ventures) offering a medication-management and family health-organization platform. Its mobile app lets people scan pill bottles to track medications, set reminders, log health readings such as blood glucose and blood pressure, and organize care information for themselves and loved ones, with a free medication delivery service and Medicare savings consultations. CareFlow, CareZone's pharmacy platform, automates traditional pharmacy workflows behind an ecommerce experience. The app reports over 5 million installs. CareZone operates as a consumer product and does not publish a public developer program, API documentation, or SDKs; this profile captures its public identity and domain-security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/carezone.png
@@ -66,12 +95,23 @@ name: Carezone
 nav: Providers
 network: true
 overview: Carezone is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Health, Medication Management, Digital Health, and Pharmacy.
-random_paper: 15
+random_paper: 23
 score:
   band: minimal
-  composite: 8.9
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.33
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -79,21 +119,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.9
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

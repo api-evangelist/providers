@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 55.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
-  name: Carbonguru Io Agentic Access
+  name: CarbonGuru Agentic Access
   operation_count: 61
   slug: carbonguru-io-agentic-access
   summary_line: 61 operations · 23 acting · 1 human-in-the-loop
@@ -76,6 +80,7 @@ apis:
   slug: carbonguru-io-reference-api
 - baseURL: https://carbonguru.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Health and the API contract.
   name: CarbonGuru Service API
   slug: carbonguru-io-service-api
@@ -89,7 +94,7 @@ apis:
   description: Endpoint registrations and the per-attempt delivery log.
   name: CarbonGuru Webhooks API
   slug: carbonguru-io-webhooks-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/carbonguru-io/agentic-access/carbonguru-io-agentic-access.yml
@@ -198,6 +203,31 @@ common:
   title: ''
   type: Website
   url: https://carbonguru.io/
+- group: commercial
+  href: https://artifacts.apis.io/carbonguru-io/terms/carbonguru-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carbonguru-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carbonguru-io/privacy/carbonguru-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carbonguru-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carbonguru-io/eligibility/carbonguru-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carbonguru-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carbonguru-io/ai-preferences/carbonguru-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carbonguru-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carbonguru-io/data-license/carbonguru-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carbonguru-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -215,6 +245,14 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: CarbonGuru provides merchants with embedded carbon‑footprint data and automated climate‑offsetting for every product sold in online stores, catalogs, or marketplaces. The service works for both B2C and B2B sellers and integrates with platforms such as WooCommerce, Shopify, Stripe, PayPal, BigCommerce, Wix and Squarespace, allowing customers to see footprints without additional charges while the seller offsets the impact automatically.
+finops:
+- has_sources: true
+  method: derived
+  name: CarbonGuru Finops
+  primary_unit: ''
+  service_category: ''
+  slug: carbonguru-io-finops
+  template: true
 image: https://carbonguru.io/app/themes/carbonguru-theme-v2/assets/images/og/home-card.png
 jsonld:
 - class_count: 21
@@ -226,18 +264,18 @@ modified: '2026-11-03'
 name: CarbonGuru
 nav: Providers
 network: true
-overview: 'CarbonGuru publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, History API, Offsets API, and 5 more. Tagged areas include Carbon Footprinting, Automated Offsetting, E-Commerce, Marketplace, and B2B.
+overview: 'CarbonGuru publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Analysis API, History API, Offsets API, and 5 more. Tagged areas include Carbon Footprinting, Automated Offsetting, E-Commerce, Marketplace, and B2B.
 
 
   The CarbonGuru catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CarbonGuru''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 17 more developer resources.'
+  CarbonGuru''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 22 more developer resources.'
 plans:
-- name: Carbonguru Io Plans Pricing
+- name: CarbonGuru Plans Pricing
   plan_count: 5
   slug: carbonguru-io-plans-pricing
-random_paper: 21
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -253,21 +291,40 @@ rules:
   slug: carbonguru-io-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.03
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 28.0
+    contract_quality: 65.2
+    developer_ergonomics: 42.3
     discoverability: 66.1
     operational_transparency: 0.0
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,20 +340,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Carbonguru Io Authentication
+  name: CarbonGuru Authentication
   slug: carbonguru-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Carbonguru Io Domain Security
+  name: CarbonGuru Domain Security
   slug: carbonguru-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

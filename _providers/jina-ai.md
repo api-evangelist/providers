@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,79 +25,144 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 10
   human_in_the_loop: 0
-  name: Jina Ai Agentic Access
-  operation_count: 9
+  name: Jina AI Agentic Access
+  operation_count: 24
   slug: jina-ai-agentic-access
-  summary_line: 9 operations · 5 acting
-api_count: 4
+  summary_line: 24 operations · 10 acting
+api_count: 1
 apis:
-- baseURL: https://api.jina.ai/v1
-  baseurl_source: declared
-  description: Asynchronous batch embedding jobs
-  name: Jina AI Batch API
-  slug: jina-ai-batch-api
-- baseURL: https://api.jina.ai/v1
-  baseurl_source: declared
-  description: Synchronous embedding generation
-  name: Jina AI Embeddings API
-  slug: jina-ai-embeddings-api
 - baseURL: https://api.jina.ai/v1
   baseurl_source: declared
   description: URL-to-markdown extraction
   name: Jina AI Reader API
+  phrasing_intents:
+  - id: reader_get_root
+    intent: Read a web page or PDF as Markdown
+    question: How do I turn a web page into LLM-friendly Markdown?
+  - id: reader_post_root
+    intent: Read a web page or PDF as Markdown
+    question: How do I turn a web page into clean Markdown?
+  - id: reader_get_url
+    intent: Read a web page as LLM-friendly Markdown
+    question: How do I turn a web page into clean Markdown for an LLM?
+  - id: reader_post_url
+    intent: Read a web page as clean Markdown
+    question: How do I turn a news article into clean, LLM-readable Markdown?
+  - id: reader_get_ephemeral_encodedFid
+    intent: Download an ephemeral resource link
+    question: How do I download a file from an ephemeral link?
+  - id: reader_post_ephemeral_encodedFid
+    intent: Download an ephemeral resource by POST
+    question: Can I fetch an ephemeral resource with a POST request?
+  phrasing_ops: 6
   slug: jina-ai-reader-api
-- baseURL: https://api.jina.ai/v1
-  baseurl_source: declared
-  description: Cross-encoder reranking
-  name: Jina AI Reranker API
-  slug: jina-ai-reranker-api
 - baseURL: https://api.jina.ai
   baseurl_source: declared
   description: 'Asynchronous embedding for large workloads: up to 50,000 inputs from a GCS file URL, or 10,000 inline. Submit with `POST /v1/batch/embeddings`, poll `GET /v1/batch/{batch_id}` until the status is `com'
   name: Jina AI Batch Embeddings API
+  phrasing_intents:
+  - id: create_batch_job_v1_batch_embeddings_post
+    intent: Embed a large batch of texts asynchronously
+    question: How do I embed a huge list of texts without waiting for each one?
+  - id: get_batch_status_v1_batch__batch_id__get
+    intent: Check a batch embedding job's status
+    question: Has my batch embedding job finished yet?
+  - id: cancel_batch_job_v1_batch__batch_id__delete
+    intent: Cancel a pending batch embedding job
+    question: Can I stop a batch embedding job that's still running?
+  - id: list_batch_jobs_v1_batches_get
+    intent: List my batch embedding jobs
+    question: Which batch embedding jobs have I submitted recently?
+  - id: download_batch_output_v1_batch__batch_id__output_get
+    intent: Download a batch job's output
+    question: Where do I download the embeddings from a completed batch job?
+  - id: download_batch_errors_v1_batch__batch_id__errors_get
+    intent: Download a batch job's error file
+    question: Which lines failed in my batch embedding job?
+  phrasing_ops: 6
   slug: jina-ai-batch-embeddings-api
 - baseURL: https://api.jina.ai
   baseurl_source: declared
   description: 'Document transcription over the OpenAI chat completions schema. Point any OpenAI-compatible client at the server URL above with `/v1` appended, set `model`, and send a page image; the response is the '
   name: Jina AI Generative Models API
+  phrasing_intents:
+  - id: chat_completions_v1_chat_completions_post
+    intent: Transcribe a document image into text
+    question: How do I extract the text from a scanned document image?
+  phrasing_ops: 1
   slug: jina-ai-generative-models-api
 - baseURL: https://api.jina.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Every model this API serves, in OpenRouter-compatible form: identifiers, input and output modalities, context lengths and prices. Read it before hardcoding a model name — the catalogue moves.'
   name: Jina AI Model List API
+  phrasing_intents:
+  - id: list_models_v1_models_get
+    intent: List all models in the catalogue
+    question: Which embedding, rerank and transcription models are available?
+  - id: get_model_v1_models__model_id__get
+    intent: Get a model by id
+    question: How do I look up one model by its id?
+  phrasing_ops: 2
   slug: jina-ai-model-list-api
 - baseURL: https://api.jina.ai
   baseurl_source: declared
   description: Search the web and get the result pages back in an LLM-friendly format.
   name: Jina AI Search API
+  phrasing_intents:
+  - id: search_get_q
+    intent: Search the web and return result pages as text
+    question: How do I search the web and get each result page's content as text?
+  - id: search_post_q
+    intent: Search the web and return result pages as text
+    question: How do I search the web and get the result pages as plain text?
+  - id: search_get_search
+    intent: Read a web page as LLM-friendly Markdown
+    question: How do I turn a web page into clean Markdown for an LLM?
+  - id: search_post_search
+    intent: Search the web
+    question: Can I search the web and get the result pages as plain text?
+  phrasing_ops: 4
   slug: jina-ai-search-api
 - baseURL: https://api.jina.ai
   baseurl_source: declared
   description: '**Embeddings** turn text, images, audio, video and PDFs into dense vectors for semantic search, RAG, clustering and classification. Task-specific variants (`retrieval.query`, `retrieval.passage`, `tex'
   name: Jina AI Search Foundation Models API
+  phrasing_intents:
+  - id: embeddings_v1_embeddings_post
+    intent: Embed text, images, audio, video or PDFs
+    question: How do I turn a long document into dense vectors for semantic search?
+  - id: rerank_v1_rerank_post
+    intent: Rerank documents against a query
+    question: How do I reorder a list of documents by relevance to my query?
+  phrasing_ops: 2
   slug: jina-ai-search-foundation-models-api
-artifact_total: 25
+artifact_total: 22
 collections:
 - collection_type: open
   name: Jina AI Embeddings Batch API
@@ -200,7 +266,7 @@ description: Jina AI provides Search Foundation APIs for AI-powered applications
 finops:
 - has_sources: true
   method: generated
-  name: Jina Ai Finops
+  name: Jina AI Finops
   primary_unit: ''
   service_category: AI Infrastructure
   slug: jina-ai-finops
@@ -218,7 +284,7 @@ modified: '2026-10-06'
 name: Jina AI
 nav: Providers
 network: true
-overview: 'Jina AI publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Embeddings API, Reader API, and 6 more. Tagged areas include Artificial Intelligence, Embeddings, Machine Learning, Reranking, and Search.
+overview: 'Jina AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Reader API, Batch Embeddings API, Generative Models API, and 3 more. Tagged areas include Artificial Intelligence, Embeddings, Machine Learning, Reranking, and Search.
 
 
   The Jina AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -226,13 +292,13 @@ overview: 'Jina AI publishes 9 API contracts indexed on the [APIs.io](https://ap
 
   Jina AI''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, signup flow, and 11 more developer resources.'
 plans:
-- name: Jina Ai Plans Pricing
+- name: Jina AI Plans Pricing
   plan_count: 5
   slug: jina-ai-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 9
-  name: Jina Ai Rate Limits
+  name: Jina AI Rate Limits
   slug: jina-ai-rate-limits
 rules:
 - authorship: generated
@@ -249,39 +315,62 @@ rules:
   slug: jina-ai-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.67
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 50.5
+    artifact_dirs: 20
+    catalog_earned: 47.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 52.3
+    contract_quality: 58.8
     developer_ergonomics: 45.2
-    discoverability: 80.0
-    operational_transparency: 10.5
-  previous_composite: 33.9
+    discoverability: 75.0
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 16
+      total: 13
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -289,11 +378,11 @@ score:
 screenshot: https://apis.io/screenshots/jina-ai/jina-ai-2026-06-20T183733.png
 security:
 - kind: authentication
-  name: Jina Ai Authentication
+  name: Jina AI Authentication
   slug: jina-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Jina Ai Domain Security
+  name: Jina AI Domain Security
   slug: jina-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: jina-ai

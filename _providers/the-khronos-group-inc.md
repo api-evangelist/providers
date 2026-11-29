@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Documentation and reference for Khronos standards and APIs.
@@ -139,6 +143,11 @@ common:
   title: ''
   type: SignUp
   url: https://www.khronos.org/members/
+- group: other
+  href: https://artifacts.apis.io/the-khronos-group-inc/privacy/the-khronos-group-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-khronos-group-inc-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: The Khronos Group provides documentation of its standards but no publicly accessible OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -158,38 +167,49 @@ network: true
 overview: 'The Khronos Group, Inc. is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Standard, Graphics, AR/VR, and Compute.
 
 
-  The Khronos Group, Inc.''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 11
+  The Khronos Group, Inc.''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 16 more developer resources.'
+random_paper: 19
 scopes:
-- name: The Khronos Group Inc Scopes
+- name: The Khronos Group, Inc. Scopes
   scope_count: 0
   slug: the-khronos-group-inc-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 18.0
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 26.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 65.2
-    operational_transparency: 15.8
+    developer_ergonomics: 33.3
+    discoverability: 76.8
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.5
+  previous_composite: 28.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -198,10 +218,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -209,15 +229,15 @@ score:
 screenshot: https://apis.io/screenshots/the-khronos-group-inc/the-khronos-group-inc-2026-11-03T144540.png
 security:
 - kind: authentication
-  name: The Khronos Group Inc Authentication
+  name: The Khronos Group, Inc. Authentication
   slug: the-khronos-group-inc-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: The Khronos Group Inc Domain Security
+  name: The Khronos Group, Inc. Domain Security
   slug: the-khronos-group-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: The Khronos Group Inc Vulnerability Disclosure
+  name: The Khronos Group, Inc. Vulnerability Disclosure
   slug: the-khronos-group-inc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: the-khronos-group-inc

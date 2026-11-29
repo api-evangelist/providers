@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Grainfinance Co Agentic Access
+  name: Grain Agentic Access
   operation_count: 36
   slug: grainfinance-co-agentic-access
   summary_line: 36 operations · 17 acting
@@ -92,12 +96,17 @@ apis:
   description: Endpoints to view balances, manage funding, and perform transfers.
   name: Grain Wallets API
   slug: grainfinance-co-wallets-api
-artifact_total: 25
+artifact_total: 47
 asyncapis:
 - description: ''
   name: Grainfinance Co Webhooks
   slug: grainfinance-co-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/grainfinance-co/capabilities/grainfinance-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/grainfinance-co-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/grainfinance-co/agentic-access/grainfinance-co-agentic-access.yml
   title: ''
@@ -213,19 +222,71 @@ common:
   title: ''
   type: Website
   url: https://www.grainfinance.com/
+- group: commercial
+  href: https://artifacts.apis.io/grainfinance-co/terms/grainfinance-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grainfinance-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grainfinance-co/privacy/grainfinance-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grainfinance-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grainfinance-co/eligibility/grainfinance-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grainfinance-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grainfinance-co/ai-preferences/grainfinance-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grainfinance-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grainfinance-co/data-license/grainfinance-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grainfinance-co-data-license.yml
 created: '2026-10-25'
 description: Grain provides an embedded FX hedging solution for platforms and marketplaces, offering AI‑driven cross‑currency protection via a flexible API. It helps businesses eliminate foreign‑exchange risk, reduce hedging costs, and increase sales by guaranteeing rates and handling transactions in multiple currencies. Backed by Bain Capital Ventures, Grain serves travel, payment providers, marketplaces, and supply‑chain platforms.
 image: https://static.wixstatic.com/media/4bced4_d1b65cdb19844fb29253bf3235765250~mv2.png/v1/fill/w_1200,h_628,al_c/4bced4_d1b65cdb19844fb29253bf3235765250~mv2.png
 json_schemas:
+- name: AcceptConversionProposalRequestBody
+  property_count: 3
+  slug: grainfinance-co-accept-conversion-proposal-request-body
 - name: AcceptOfflineDualHedgeProposalRequestBody
   property_count: 10
   slug: grainfinance-co-accept-offline-dual-hedge-proposal-request-body
 - name: AcceptOfflineHedgeProposalRequestBody
   property_count: 8
   slug: grainfinance-co-accept-offline-hedge-proposal-request-body
+- name: ConversionActionResponseBody
+  property_count: 1
+  slug: grainfinance-co-conversion-action-response-body
+- name: ConversionProposalResponseBody
+  property_count: 7
+  slug: grainfinance-co-conversion-proposal-response-body
+- name: ConversionQuoteRequestBody
+  property_count: 3
+  slug: grainfinance-co-conversion-quote-request-body
+- name: CreateObjectResponseBody
+  property_count: 1
+  slug: grainfinance-co-create-object-response-body
+- name: CreateUpdateCustomerRequestBody
+  property_count: 11
+  slug: grainfinance-co-create-update-customer-request-body
+- name: CreateVendorRequest
+  property_count: 13
+  slug: grainfinance-co-create-vendor-request
 - name: CreatedCustomerHedgeProposalResponseBody
   property_count: 13
   slug: grainfinance-co-created-customer-hedge-proposal-response-body
+- name: Customer
+  property_count: 13
+  slug: grainfinance-co-customer
+- name: CustomerVendor
+  property_count: 6
+  slug: grainfinance-co-customer-vendor
 - name: DrawdownProposalResponse
   property_count: 12
   slug: grainfinance-co-drawdown-proposal-response
@@ -235,6 +296,45 @@ json_schemas:
 - name: GetDualHedgeResponseBody
   property_count: 8
   slug: grainfinance-co-get-dual-hedge-response-body
+- name: InitiatePayoutRequest
+  property_count: 6
+  slug: grainfinance-co-initiate-payout-request
+- name: ListConversionsResponseBody
+  property_count: 2
+  slug: grainfinance-co-list-conversions-response-body
+- name: ListCustomersResponseBody
+  property_count: 2
+  slug: grainfinance-co-list-customers-response-body
+- name: OrganizationConversion
+  property_count: 10
+  slug: grainfinance-co-organization-conversion
+- name: PartnerWallet
+  property_count: 6
+  slug: grainfinance-co-partner-wallet
+- name: PayoutListResponse
+  property_count: 2
+  slug: grainfinance-co-payout-list-response
+- name: PayoutProposalResponse
+  property_count: 11
+  slug: grainfinance-co-payout-proposal-response
+- name: PayoutResponse
+  property_count: 12
+  slug: grainfinance-co-payout-response
+- name: SpotRatesResponseBody
+  property_count: 1
+  slug: grainfinance-co-spot-rates-response-body
+- name: UpdateCustomerRequestBody
+  property_count: 11
+  slug: grainfinance-co-update-customer-request-body
+- name: VendorListResponse
+  property_count: 2
+  slug: grainfinance-co-vendor-list-response
+- name: WalletsResponse
+  property_count: 1
+  slug: grainfinance-co-wallets-response
+- name: WithdrawRequestBody
+  property_count: 1
+  slug: grainfinance-co-withdraw-request-body
 jsonld:
 - class_count: 76
   name: Grainfinance Co Context
@@ -245,14 +345,14 @@ modified: '2026-10-25'
 name: Grain
 nav: Providers
 network: true
-overview: 'Grain publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversions API, Customers API, Dual Hedges API, and 6 more. Tagged areas include Fintech, Payments, Currency, and Embedded.
+overview: 'Grain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Conversions API, Customers API, Dual Hedges API, and 6 more. Tagged areas include Fintech, Payments, Currency, and Embedded.
 
 
   The Grain catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Grain''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 20 more developer resources.'
-random_paper: 20
+  Grain''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 26 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -267,24 +367,41 @@ rules:
     warn: 3
   slug: grainfinance-co-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.14
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 74.0
-    developer_ergonomics: 29.2
-    discoverability: 65.2
-    operational_transparency: 18.4
-  previous_composite: 46.4
+    contract_quality: 80.6
+    developer_ergonomics: 44.6
+    discoverability: 66.1
+    operational_transparency: 26.2
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,21 +417,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/grainfinance-co/grainfinance-co-2026-11-03T133011.png
 security:
 - kind: authentication
-  name: Grainfinance Co Authentication
+  name: Grain Authentication
   slug: grainfinance-co-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Grainfinance Co Domain Security
+  name: Grain Domain Security
   slug: grainfinance-co-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

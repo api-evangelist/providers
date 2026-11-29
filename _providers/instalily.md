@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/instalily-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/instalily/terms/instalily-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instalily-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instalily/privacy/instalily-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instalily-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instalily/eligibility/instalily-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instalily-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/instalily/data-license/instalily-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instalily-data-license.yml
 created: '2026-07-17'
 description: InstaLILY builds Lily, an AI "Forward Deployed Engineer" for the physical and regulated economy. Lily learns how an enterprise operates, builds custom software agents for high-friction operational work such as quoting, routing, field service, and approvals, and runs them inside the systems companies already use including SAP, NetSuite, Epicor, Salesforce, HubSpot, and Snowflake. InstaLILY serves industrial distribution and MRO, manufacturing and OEM, field service, healthcare and pharma, and private equity. The company is headquartered at 455 Broadway, New York, and is backed by Insight Partners. No public developer API is currently published.
 image: https://instalily.ai/og.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Instalily is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Enterprise Software, and Automation.
 
 
-  Instalily''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 1
+  Instalily''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 23
 score:
-  band: minimal
-  composite: 9.5
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 12.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.43
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 9.5
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

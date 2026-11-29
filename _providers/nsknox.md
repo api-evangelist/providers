@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -140,6 +144,11 @@ common:
   title: ''
   type: WellKnownProbe
   url: well-known/nsknox-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nsknox/privacy/nsknox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nsknox-privacy-policy.yml
 coverage:
   checked: '2026-08-26'
   detail: nsKnox markets "a full ERP API integration" for SAP and Oracle and an API interface into the PaymentKnox platform, but ships no developer portal — https://nsknox.net/docs/ answers 403 Forbidden, the site's own Yoast page sitemap lists 79 public pages and not one is a reference or spec, and every path on the PaymentKnox API host pknox.nsknox.net (read from the customer portals' own Content-Security-Policy connect-src) is intercepted by a BIG-IP WAF, so the contract is reachable only by an onboarded tenant.
@@ -166,21 +175,32 @@ network: true
 overview: 'nsKnox is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Payment Fraud, Financial Services, Banking, and Security.
 
 
-  nsKnox''s developer surface includes support, engineering blog, product news, and 20 more developer resources.'
+  nsKnox''s developer surface includes support, engineering blog, product news, and 21 more developer resources.'
 plans:
-- name: Nsknox Plans Pricing
+- name: nsKnox Plans Pricing
   plan_count: 0
   slug: nsknox-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Nsknox Rate Limits
+  name: nsKnox Rate Limits
   slug: nsknox-rate-limits
 score:
   band: emerging
-  composite: 13.6
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 20.4
+      score: 10.2
+      weight: 0.15
+    base: 15.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.08
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -188,12 +208,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,7 +222,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 13.6
+  previous_composite: 14.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -215,9 +235,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,7 +246,7 @@ score:
 screenshot: https://apis.io/screenshots/nsknox/nsknox-2026-09-02T150808.png
 security:
 - kind: domain-security
-  name: Nsknox Domain Security
+  name: nsKnox Domain Security
   slug: nsknox-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nsknox

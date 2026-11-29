@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -22,631 +23,4211 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1011
-  human_in_the_loop: 86
+- acting_count: 1071
+  human_in_the_loop: 131
   name: Webex Agentic Access
-  operation_count: 1969
+  operation_count: 2068
   slug: webex-agentic-access
-  summary_line: 1969 operations · 1011 acting · 86 human-in-the-loop
+  summary_line: 2068 operations · 1071 acting · 131 human-in-the-loop
 api_count: 10
 apis:
 - description: The Address Book API from Webex — 11 operation(s) for address book.
   name: Webex Address Book API
+  phrasing_intents:
+  - id: getAllConfigWithEntries
+    intent: List address books (legacy v2)
+    question: How do I list address books in an organization with the older v2 API?
+  - id: createConfigWithEntries
+    intent: Create an address book with entries
+    question: How do I create an address book and populate it with entries?
+  - id: bulkExport_22
+    intent: Bulk export address books (legacy v2)
+    question: How do I export all address books from an organization with the legacy v2 API?
+  - id: createConfig_31
+    intent: Add an entry to an address book
+    question: Can I add a phone number to an existing address book?
+  - id: saveAllConfig_24
+    intent: Bulk save address book entries
+    question: How do I create, update or delete many address book entries at once?
+  - id: getConfig_31
+    intent: Get an address book entry
+    question: How do I look up one phone number in an address book?
+  - id: updateConfig_31
+    intent: Update an address book entry
+    question: How do I change the phone number of an existing address book entry?
+  - id: deleteConfig_28
+    intent: Delete an address book entry
+    question: How do I remove a phone number from an address book?
+  phrasing_ops: 19
   slug: webex-address-book-api
 - description: The Admin Audit Events API from Webex — 2 operation(s) for admin audit events.
   name: Webex Admin Audit Events API
+  phrasing_intents:
+  - id: ListAdminAuditEvents
+    intent: List admin audit events
+    question: Who changed settings in my organization last week?
+  - id: ListAdminAuditEventCategories
+    intent: List admin audit event categories
+    question: What categories of admin events can I audit?
+  phrasing_ops: 2
   slug: webex-admin-audit-events-api
 - description: The Agent Personal Greeting Files API from Webex — 6 operation(s) for agent personal greeting files.
   name: Webex Agent Personal Greeting Files API
+  phrasing_intents:
+  - id: createConfigAgentPersonalGreeting
+    intent: Create an agent personal greeting file (legacy)
+    question: How do I upload a personal greeting audio for an agent using the legacy endpoint?
+  - id: deleteReferencesAgentPersonalGreeting
+    intent: Remove an agent's references from greeting files
+    question: How do I clean up greeting files when an agent is deleted or unassigned?
+  - id: getConfigAgentPersonalGreeting
+    intent: Get an agent personal greeting file (legacy)
+    question: How do I fetch a personal greeting file by ID with the legacy API?
+  - id: updateConfigAgentPersonalGreeting
+    intent: Replace an agent personal greeting file (legacy)
+    question: How do I replace an existing personal greeting file with a new audio file using the legacy API?
+  - id: deleteConfigAgentPersonalGreeting
+    intent: Delete an agent's personal greeting file
+    question: How do I delete a greeting file that an agent created for personal greetings?
+  - id: patchConfigAgentPersonalGreeting
+    intent: Change a greeting file's purpose (legacy)
+    question: How do I change the greeting purpose of an existing personal greeting file with the legacy API?
+  - id: getAllConfigWithMetaDataAgentPersonalGreeting
+    intent: List agent personal greeting files (legacy)
+    question: How do I list all personal greeting files in an organization with the legacy API?
+  - id: createV2ConfigAgentPersonalGreeting
+    intent: Create an agent personal greeting file
+    question: How do I upload a new personal greeting audio for an agent?
+  phrasing_ops: 13
   slug: webex-agent-personal-greeting-files-api
 - description: The Agent Summaries API from Webex — 1 operation(s) for agent summaries.
   name: Webex Agent Summaries API
+  phrasing_intents:
+  - id: listSummaries
+    intent: List agent summaries
+    question: Can I get a list of agent summaries generated for my contact center?
+  phrasing_ops: 1
   slug: webex-agent-summaries-api
 - description: The Agent Wellbeing API from Webex — 4 operation(s) for agent wellbeing.
   name: Webex Agent Wellbeing API
+  phrasing_intents:
+  - id: subscribe_agentburnout
+    intent: Subscribe to agent burnout events
+    question: How do I get real-time burnout alerts for my agents?
+  - id: post_action
+    intent: Record an action on an agent burnout event
+    question: How do I log a wellness action taken because of an agent burnout alert?
+  - id: getConfigAgentBurnout
+    intent: Get an agent burnout configuration
+    question: What burnout settings are configured for my organization?
+  - id: updateConfigAgentBurnout
+    intent: Update an agent burnout configuration
+    question: How do I turn agent burnout monitoring on or off?
+  - id: getAllConfigWithMetaDataAgentBurnout
+    intent: List agent burnout configurations
+    question: Which agent burnout configurations exist in my organization?
+  phrasing_ops: 5
   slug: webex-agent-wellbeing-api
 - description: The Agents API from Webex — 7 operation(s) for agents.
   name: Webex Agents API
+  phrasing_intents:
+  - id: loginRoute
+    intent: Log an agent into the desktop
+    question: How do I log an agent into the contact center desktop?
+  - id: logoutRoute
+    intent: Log out the agent from the desktop
+    question: How do I log an agent out of the Agent Desktop after their session starts?
+  - id: stateRoute
+    intent: Set an agent's state on the desktop
+    question: How do I make an agent available or idle on the Agent Desktop?
+  - id: reloadRoute
+    intent: Reload an agent's assigned contacts (v1)
+    question: How does an agent pull back their assigned contacts after a reconnect using the v1 reload endpoint?
+  - id: buddyAgentsRoute
+    intent: Find buddy agents in a state and media
+    question: Which agents on my buddy list are available on a given media?
+  - id: getAgentActivities
+    intent: List an agent's desktop activities
+    question: What has an agent been doing on the desktop recently?
+  - id: getDocumentByQueryParam
+    intent: Get agent statistics for a time period
+    question: How many calls did an agent handle in a given time window?
+  - id: LoginRoute
+    intent: Log an agent into the desktop (v2)
+    question: How do I log an agent into the desktop using the v2 endpoint?
+  phrasing_ops: 11
   slug: webex-agents-api
 - description: The AI Feature API from Webex — 6 operation(s) for ai feature.
   name: Webex AI Feature API
+  phrasing_intents:
+  - id: createConfigAutoCSATQuestion2
+    intent: Map a question to Auto CSAT
+    question: How do I add a question to the Auto CSAT survey?
+  - id: saveAllConfigAutoCSATQuestion2
+    intent: Bulk save Auto CSAT questions
+    question: Can I create, update or delete several Auto CSAT questions in one request?
+  - id: getConfigAutoCSATQuestion2
+    intent: Get an Auto CSAT question
+    question: What questionnaire is a particular Auto CSAT question mapped to?
+  - id: deleteConfigAutoCSATQuestion2
+    intent: Delete an Auto CSAT question
+    question: How do I remove a question from the Auto CSAT survey?
+  - id: getConfigAiFeature
+    intent: Get an AI Feature resource
+    question: Which AI features are enabled for my organization?
+  - id: patchConfigAiFeature
+    intent: Update an AI Feature resource
+    question: How do I turn on suggested responses for my agents?
+  - id: getAllConfigWithPagedMetaDataAiFeature
+    intent: List AI Feature resources
+    question: Which AI features are configured across my organization?
+  - id: getAllConfigWithMetaDataAutoCSATQuestion2
+    intent: List Auto CSAT questions
+    question: What questions are mapped to Auto CSAT?
+  phrasing_ops: 8
   slug: webex-ai-feature-api
 - description: The API - Domain Management API from Webex — 5 operation(s) for api - domain management.
   name: Webex API - Domain Management API
+  phrasing_intents:
+  - id: GetDomainVerificationToken
+    intent: Generate a domain verification token
+    question: How do I get a TXT record token to prove I own a domain in my organization?
+  - id: VerifyDomain
+    intent: Verify a domain's ownership
+    question: How do I prove I own a domain by checking its DNS TXT record?
+  - id: ClaimDomain
+    intent: Claim a verified domain
+    question: How do I claim a domain that's already verified?
+  - id: UnverifyDomain
+    intent: Remove a domain's verification
+    question: How do I remove a domain's DNS verification without unclaiming it?
+  - id: UnclaimDomain
+    intent: Unclaim a domain
+    question: How do I stop claiming a domain but keep it verified?
+  phrasing_ops: 5
   slug: webex-api-domain-management-api
 - description: The Archive Users API from Webex — 1 operation(s) for archive users.
   name: Webex Archive Users API
+  phrasing_intents:
+  - id: queryArchiveUser
+    intent: Search archived users in an organization
+    question: Which users were archived in my organization?
+  - id: getArchiveUser
+    intent: Get an archived user
+    question: What are the details of one archived user?
+  phrasing_ops: 2
   slug: webex-archive-users-api
 - description: The Attachment Actions API from Webex — 2 operation(s) for attachment actions.
   name: Webex Attachment Actions API
+  phrasing_intents:
+  - id: CreateAnAttachmentAction
+    intent: Create an action on an attachment
+    question: How do I add an action to an attachment in a message?
+  - id: GetAttachmentActionDetails
+    intent: Get an attachment action
+    question: What inputs did an attachment action receive?
+  phrasing_ops: 2
   slug: webex-attachment-actions-api
 - description: The Audio Files API from Webex — 4 operation(s) for audio files.
   name: Webex Audio Files API
+  phrasing_intents:
+  - id: createConfig_26
+    intent: Create an audio file
+    question: How do I upload an audio file for use in IVR?
+  - id: getConfig_26
+    intent: Get an audio file
+    question: How do I look up an audio file by ID?
+  - id: updateConfig_26
+    intent: Replace an audio file
+    question: How do I overwrite an audio file with a new one?
+  - id: deleteConfig_24
+    intent: Delete an audio file
+    question: How do I remove an audio file I no longer need?
+  - id: patchConfig_1
+    intent: Rename or redescribe an audio file
+    question: How do I change just the description of an audio file?
+  - id: getIncomingReferences_19
+    intent: Find what uses an audio file
+    question: Which IVR menus or agents reference a given audio file?
+  - id: getAllConfigWithMetaData_24
+    intent: List audio files in an organization
+    question: What audio files are available in my contact center organization?
+  phrasing_ops: 7
   slug: webex-audio-files-api
 - description: The Authorizations API from Webex — 3 operation(s) for authorizations.
   name: Webex Authorizations API
+  phrasing_intents:
+  - id: listAuthorizationsForUser
+    intent: List a user's authorizations
+    question: Which OAuth apps has a user authorized?
+  - id: DeleteAuthorizationOfOrgAndClientID
+    intent: Revoke an app's authorization for an org
+    question: How do I revoke an OAuth app's access to my organization?
+  - id: DeleteAuthorization
+    intent: Revoke an authorization
+    question: How do I revoke a single app authorization?
+  - id: getTokenExpirationStatus
+    intent: Check when the token expires
+    question: When does my current token expire?
+  phrasing_ops: 4
   slug: webex-authorizations-api
 - description: The Auto CSAT API from Webex — 6 operation(s) for auto csat.
   name: Webex Auto CSAT API
+  phrasing_intents:
+  - id: createConfigAutoCSATQuestion1
+    intent: Map a question to Auto CSAT (deprecated)
+    question: How do I map a survey question to Auto CSAT using the deprecated endpoint?
+  - id: saveAllConfigAutoCSATQuestion1
+    intent: Bulk save Auto CSAT questions (deprecated)
+    question: Can I create, update or delete several Auto CSAT questions in one request with the deprecated endpoint?
+  - id: getConfigAutoCSATQuestion1
+    intent: Get an Auto CSAT question mapping (deprecated)
+    question: How do I read one mapped question on an Auto CSAT resource with the deprecated endpoint?
+  - id: deleteConfigAutoCSATQuestion1
+    intent: Delete an Auto CSAT question mapping (deprecated)
+    question: How do I remove a question mapping from Auto CSAT with the deprecated endpoint?
+  - id: getConfigAutoCSAT
+    intent: Get an Auto CSAT resource (deprecated)
+    question: How do I read the Auto CSAT configuration with the deprecated endpoint?
+  - id: updateConfigAutoCSAT
+    intent: Enable or disable Auto CSAT (deprecated)
+    question: How do I turn Auto CSAT on or off with the deprecated endpoint?
+  - id: getAllConfigWithMetaDataAutoCSAT
+    intent: List Auto CSAT resources (deprecated)
+    question: How do I list Auto CSAT resources with the deprecated endpoint?
+  - id: getAllConfigWithMetaDataAutoCSATQuestion1
+    intent: List Auto CSAT question mappings (deprecated)
+    question: How do I list the questions mapped to Auto CSAT with the deprecated endpoint?
+  phrasing_ops: 8
   slug: webex-auto-csat-api
 - description: The Auxiliary Code API from Webex — 7 operation(s) for auxiliary code.
   name: Webex Auxiliary Code API
+  phrasing_intents:
+  - id: getAllConfig_12
+    intent: List auxiliary codes in an org
+    question: Which auxiliary codes are configured in my contact center organization?
+  - id: createConfig_23
+    intent: Create an auxiliary code
+    question: How do I add a new idle or wrap-up code to my contact center?
+  - id: saveAllConfig_20
+    intent: Create, update or delete auxiliary codes in bulk
+    question: Can I create, update or delete several auxiliary codes in one request?
+  - id: patchAllConfig_2
+    intent: Partially update auxiliary codes in bulk
+    question: Can I deactivate several auxiliary codes without resending their full definition?
+  - id: bulkExport_20
+    intent: Export all auxiliary codes
+    question: How do I export every auxiliary code in my organization?
+  - id: purgeInactiveConfig_10
+    intent: Purge old inactive auxiliary codes
+    question: How do I clean up auxiliary codes that have been inactive for a while?
+  - id: getConfig_24
+    intent: Get one auxiliary code
+    question: What work type and default status does a specific auxiliary code have?
+  - id: updateConfig_24
+    intent: Update one auxiliary code
+    question: How do I deactivate an auxiliary code I no longer use?
+  phrasing_ops: 11
   slug: webex-auxiliary-code-api
 - description: The Beta Call Settings For Me With Userhub Phase1 API from Webex — 9 operation(s) for beta call settings for me with userhub phase1.
   name: Webex Beta Call Settings For Me With Userhub Phase1 API
+  phrasing_intents:
+  - id: getMyCallPoliciesSettings
+    intent: Get my call privacy settings
+    question: How do I see the privacy settings for my connected line ID on redirected calls?
+  - id: updateMyCallPoliciesSettings
+    intent: Change my call privacy settings
+    question: How do I stop my connected line ID from being shown on redirected calls?
+  - id: getMyExecutiveScreeningSettings
+    intent: Get my executive screening settings
+    question: How do I check whether executive screening is enabled for me?
+  - id: updateMyExecutiveScreeningSettings
+    intent: Change my executive screening settings
+    question: How do I turn off executive screening for my phone?
+  - id: getMyExecutiveCallFilteringSettings
+    intent: Get my executive call filtering settings
+    question: How do I check whether executive call filtering is enabled for me?
+  - id: updateMyExecutiveCallFilteringSettings
+    intent: Change my executive call filtering settings
+    question: How do I turn off executive call filtering?
+  - id: getMyExecutiveCallFilteringCriteria
+    intent: Get one executive call filtering rule
+    question: How do I see the schedule and phone number filters of one executive call filtering rule?
+  - id: updateMyExecutiveCallFilteringCriteria
+    intent: Change an executive call filtering rule
+    question: How do I change the schedule of an executive call filtering rule?
+  phrasing_ops: 16
   slug: webex-beta-call-settings-for-me-with-userhub-phase1-api
-- description: The Beta Device Call Settings With Dynamic Device Settings API from Webex — 1 operation(s) for beta device call settings with dynamic device settings.
-  name: Webex Beta Device Call Settings With Dynamic Device Settings API
-  slug: webex-beta-device-call-settings-with-dynamic-device-settings-api
 - description: The Beta Settings Features For Barge-In API from Webex — 1 operation(s) for beta settings features for barge-in.
   name: Webex Beta Settings Features For Barge-In API
+  phrasing_intents:
+  - id: getBargeInSettings
+    intent: Get my Barge-In settings
+    question: Is Barge-In enabled for my user?
+  - id: configureBargeInSettings
+    intent: Enable or disable Barge-In
+    question: How do I turn on Barge-In for my account?
+  phrasing_ops: 2
   slug: webex-beta-settings-features-for-barge-in-api
 - description: The BroadWorks Billing Reports API from Webex — 2 operation(s) for broadworks billing reports.
   name: Webex BroadWorks Billing Reports API
+  phrasing_intents:
+  - id: ListBroadWorksBillingReports
+    intent: List BroadWorks billing reconciliation reports
+    question: Which BroadWorks billing reports exist for a given month?
+  - id: CreateABroadWorksBillingReport
+    intent: Generate a BroadWorks billing reconciliation report
+    question: How do I generate a monthly BroadWorks billing reconciliation report?
+  - id: GetABroadWorksBillingReport
+    intent: Get a BroadWorks billing reconciliation report
+    question: What does a specific BroadWorks billing report contain?
+  - id: DeleteABroadWorksBillingReport
+    intent: Delete a BroadWorks billing reconciliation report
+    question: How do I delete a BroadWorks billing report?
+  phrasing_ops: 4
   slug: webex-broadworks-billing-reports-api
 - description: The BroadWorks Enterprises API from Webex — 3 operation(s) for broadworks enterprises.
   name: Webex BroadWorks Enterprises API
+  phrasing_intents:
+  - id: ListBroadWorksEnterprises
+    intent: List BroadWorks enterprises
+    question: Which BroadWorks enterprises has my service provider provisioned?
+  - id: UpdateDirectorySyncForABroadWorksEnterprise
+    intent: Enable or disable directory sync for an enterprise
+    question: Can I turn directory sync on or off for a customer's enterprise?
+  - id: TriggerDirectorySyncForAnEnterprise
+    intent: Trigger a directory sync for an enterprise
+    question: Can I force a directory sync for an enterprise right now?
+  - id: GetDirectorySyncStatusForAnEnterprise
+    intent: Get directory sync status for an enterprise
+    question: When did the directory sync last run for a customer's enterprise?
+  - id: TriggerDirectorySyncForAUser
+    intent: Trigger a directory sync for an external user
+    question: Can I sync just one external user instead of the whole enterprise?
+  phrasing_ops: 5
   slug: webex-broadworks-enterprises-api
 - description: The BroadWorks Subscribers API from Webex — 4 operation(s) for broadworks subscribers.
   name: Webex BroadWorks Subscribers API
+  phrasing_intents:
+  - id: ListBroadWorksSubscribers
+    intent: List BroadWorks subscribers
+    question: Which Webex Calling users are still pending BroadWorks provisioning?
+  - id: ProvisionABroadWorksSubscriber
+    intent: Provision a BroadWorks subscriber
+    question: How do I map a BroadWorks user to a Webex user and assign licenses?
+  - id: GetABroadWorksSubscriber
+    intent: Get a BroadWorks subscriber
+    question: What are the current details of a provisioned BroadWorks subscriber?
+  - id: UpdateABroadWorksSubscriber
+    intent: Update a BroadWorks subscriber
+    question: Can I change a BroadWorks subscriber's phone number or extension?
+  - id: RemoveABroadWorksSubscriber
+    intent: Remove a BroadWorks subscriber mapping
+    question: How do I unlink a BroadWorks user from its Webex user?
+  - id: PrecheckABroadworksSubscriberProvisioning
+    intent: Precheck a BroadWorks provisioning
+    question: Will provisioning this BroadWorks user succeed before I send the full request?
+  - id: SendConsentUserMoveEmailToPendingBroadworksSubscribers
+    intent: Email a pending BroadWorks user to consent to move
+    question: How do I remind a BroadWorks user who is waiting for a user move?
+  phrasing_ops: 7
   slug: webex-broadworks-subscribers-api
 - description: APIs for managing BroadWorks Workspaces.
   name: Webex BroadWorks Workspaces API
+  phrasing_intents:
+  - id: provisionBroadWorksWorkspace
+    intent: Provision a BroadWorks workspace
+    question: How do I provision a new BroadWorks workspace for a customer?
+  - id: updateBroadworksWorkspace
+    intent: Update a BroadWorks workspace
+    question: Can I change the primary number or extension of an existing BroadWorks workspace?
+  - id: removeBroadWorksWorkspace
+    intent: Remove a BroadWorks workspace mapping
+    question: How do I unlink a BroadWorks workspace from its Webex device?
+  phrasing_ops: 3
   slug: webex-broadworks-workspaces-api
 - description: The Bulk Manage SCIM 2 Users and Groups API from Webex — 1 operation(s) for bulk manage scim 2 users and groups.
   name: Webex Bulk Manage SCIM 2 Users and Groups API
+  phrasing_intents:
+  - id: UserBulkAPI
+    intent: Run a bulk SCIM user operation
+    question: How do I create, update or delete many users in one SCIM request?
+  phrasing_ops: 1
   slug: webex-bulk-manage-scim-2-users-and-groups-api
 - description: The Business Hour API from Webex — 6 operation(s) for business hour.
   name: Webex Business Hour API
+  phrasing_intents:
+  - id: getAllConfigBusinessHours
+    intent: List business hours (legacy list)
+    question: How do I list business hours using the older legacy list endpoint?
+  - id: createConfigBusinessHours
+    intent: Create a business hours schedule
+    question: How do I set up a new business hours schedule for a contact center?
+  - id: saveAllConfigBusinessHours
+    intent: Create, update or delete business hours in bulk
+    question: How do I create, update or delete several business hours at once?
+  - id: getConfigBusinessHours
+    intent: Get a business hours schedule
+    question: How do I read one business hours schedule by its ID?
+  - id: updateConfigBusinessHours
+    intent: Update a business hours schedule
+    question: How do I change the working hours on an existing business hours schedule?
+  - id: deleteConfigBusinessHours
+    intent: Delete a business hours schedule
+    question: How do I delete a business hours schedule?
+  - id: getIncomingReferencesBusinessHours
+    intent: List entities referencing a business hours schedule
+    question: Which agents or queues reference a particular business hours schedule?
+  - id: getAllConfigWithMetaDataBusinessHours
+    intent: List business hours with metadata
+    question: How do I list business hours sorted by name with metadata?
+  phrasing_ops: 9
   slug: webex-business-hour-api
 - description: The Call Controls API from Webex — 29 operation(s) for call controls.
   name: Webex Call Controls API
+  phrasing_intents:
+  - id: dial
+    intent: Dial a number from a device
+    question: How do I dial a number from a user's device?
+  - id: answer
+    intent: Answer an incoming call
+    question: How do I answer an incoming call on a specific device?
+  - id: reject
+    intent: Reject an unanswered incoming call
+    question: How do I reject an unanswered incoming call?
+  - id: hangup
+    intent: Hang up a call
+    question: How do I hang up a call?
+  - id: hold
+    intent: Put a connected call on hold
+    question: How do I put a connected call on hold?
+  - id: resume
+    intent: Resume a held call
+    question: How do I resume a call that is on hold?
+  - id: mute
+    intent: Mute a call
+    question: How do I mute a call?
+  - id: unmute
+    intent: Unmute a call using the original call-ID endpoint
+    question: Which original endpoint unmutes a call when I only have the call ID in the body?
+  phrasing_ops: 73
   slug: webex-call-controls-api
 - description: The Call Monitoring API from Webex — 7 operation(s) for call monitoring.
   name: Webex Call Monitoring API
+  phrasing_intents:
+  - id: createMonitoringRequest
+    intent: Start monitoring a call
+    question: How do I listen in on an agent's call in real time?
+  - id: bargeInRoute
+    intent: Barge into a monitored call
+    question: Can a supervisor jump into a call that is already being monitored?
+  - id: endActiveMonitoringRoute
+    intent: End a monitoring session
+    question: How do I stop listening in on a call?
+  - id: supervisorHoldMonitoringRoute
+    intent: Hold a monitoring session
+    question: Can I pause monitoring without ending it?
+  - id: supervisorUnHoldMonitoringRoute
+    intent: Resume a held monitoring session
+    question: Can I resume a monitoring session I paused?
+  - id: fetchMonitoringSessionsRoute
+    intent: List active monitoring sessions
+    question: Which calls am I currently monitoring?
+  - id: deleteMonitoringRequestRoute
+    intent: Delete a monitoring request
+    question: How do I cancel a monitoring request I created?
+  phrasing_ops: 7
   slug: webex-call-monitoring-api
 - description: The Call Queue Settings with Playlist Settings API from Webex — 1 operation(s) for call queue settings with playlist settings.
   name: Webex Call Queue Settings with Playlist Settings API
+  phrasing_intents:
+  - id: getPlaylistUsage
+    intent: See where an announcement playlist is used
+    question: Which call queues and IVR menus use a given announcement playlist?
+  phrasing_ops: 1
   slug: webex-call-queue-settings-with-playlist-settings-api
 - description: The Call Routing API from Webex — 28 operation(s) for call routing.
   name: Webex Call Routing API
+  phrasing_intents:
+  - id: TestCallRouting
+    intent: Test whether an incoming call routes correctly
+    question: Can I test how a call would be routed before it actually goes through?
+  - id: GetLocalGatewayDialPlanUsageForATrunk
+    intent: See which dial plan a trunk uses
+    question: Which dial plan is a particular trunk using for its PSTN calls?
+  - id: GetLocationsUsingTheLocalGatewayAsPSTNConnectionRouting
+    intent: List locations using a trunk as PSTN connection
+    question: Which locations use a trunk as their PSTN connection?
+  - id: GetRouteGroupsUsingTheLocalGateway
+    intent: List route groups a trunk belongs to
+    question: Which route group is a trunk assigned to?
+  - id: GetLocalGatewayUsageCount
+    intent: Count calls routed through a trunk
+    question: How many calls has a trunk handled?
+  - id: ModifyDialPatterns
+    intent: Add or remove dial patterns on a dial plan
+    question: Can I add new dial patterns to a dial plan?
+  - id: ValidateADialPattern
+    intent: Check that dial patterns are valid
+    question: Can I validate a dial pattern before adding it to a dial plan?
+  - id: ReadTheListOfDialPlans
+    intent: List dial plans for an organization
+    question: What dial plans exist for my organization?
+  phrasing_ops: 47
   slug: webex-call-routing-api
 - description: The Call Settings For Me API from Webex — 41 operation(s) for call settings for me.
   name: Webex Call Settings For Me API
+  phrasing_intents:
+  - id: getListAvailablePreferredAnswerEndpoints
+    intent: List preferred answer endpoints available to me
+    question: Which devices can I choose as my preferred answer endpoint?
+  - id: getSecondaryLinesAvailablePreferredAnswerEndpointList
+    intent: List preferred answer endpoints for a secondary line
+    question: What devices can I choose as the preferred answer endpoint for a secondary line?
+  - id: getMyPreferredAnswerEndpoint
+    intent: Get my preferred answer endpoint
+    question: Which device is my preferred answer endpoint?
+  - id: modifyMyPreferredAnswerEndpoint
+    intent: Set my preferred answer endpoint
+    question: How do I make my desk phone my preferred answer device?
+  - id: getMySecondaryLinesPreferredAnswerEndpoint
+    intent: Get a secondary line's preferred answer endpoint
+    question: What is the preferred answer endpoint for a secondary line?
+  - id: modifyMySecondaryLinesPreferredAnswerEndpoint
+    intent: Set a secondary line's preferred answer endpoint
+    question: How do I change the preferred answer endpoint for a secondary line?
+  - id: getMyWebexGoOverrideSettings
+    intent: Get my Do Not Disturb override setting
+    question: Does my mobile device still ring when Do Not Disturb is on?
+  - id: modifyMyWebexGoOverrideSettings
+    intent: Set my Do Not Disturb override setting
+    question: How do I make my mobile ring even during Do Not Disturb?
+  phrasing_ops: 65
   slug: webex-call-settings-for-me-api
 - description: The Call Settings For Me Phase 4 API from Webex — 6 operation(s) for call settings for me phase 4.
   name: Webex Call Settings For Me Phase 4 API
+  phrasing_intents:
+  - id: uploadVoicemailBusyGreeting
+    intent: Upload a busy greeting for my voicemail
+    question: How do I set a busy greeting for my voicemail?
+  - id: uploadVoicemailNoAnswerGreeting
+    intent: Upload a no-answer greeting for my voicemail
+    question: How do I set a voicemail greeting that plays when I don't answer?
+  - id: getMySimultaneousRingSettings
+    intent: Get my simultaneous ring settings
+    question: Which phones ring at the same time when I'm not at my desk?
+  - id: updateMySimultaneousRingSettings
+    intent: Change my simultaneous ring settings
+    question: How do I change which phones ring at the same time?
+  - id: getMySimultaneousRingCriteria
+    intent: Get a simultaneous ring schedule
+    question: What schedule is a particular simultaneous ring rule based on?
+  - id: updateMySimultaneousRingCriteria
+    intent: Change a simultaneous ring schedule
+    question: How do I change when a simultaneous ring rule applies?
+  - id: deleteMySimultaneousRingCriteria
+    intent: Delete a simultaneous ring schedule
+    question: How do I remove a simultaneous ring schedule?
+  - id: createMySimultaneousRingCriteria
+    intent: Create a simultaneous ring schedule
+    question: How do I set up simultaneous ring for certain hours of the day?
+  phrasing_ops: 9
   slug: webex-call-settings-for-me-phase-4-api
 - description: The Call Settings For Me Phase 5 API from Webex — 5 operation(s) for call settings for me phase 5.
   name: Webex Call Settings For Me Phase 5 API
+  phrasing_intents:
+  - id: getPersonalAssistantSettings
+    intent: Get my personal assistant settings
+    question: How do I see the personal assistant settings on my phone?
+  - id: updatePersonalAssistantSettings
+    intent: Turn on or off my personal assistant
+    question: How do I set my personal assistant to answer calls when I'm away?
+  - id: getUserVoicemailRules
+    intent: Get my voicemail passcode rules
+    question: What passcode rules apply to my voicemail PIN?
+  - id: updateVoicemailPin
+    intent: Set my voicemail PIN
+    question: How do I set a new PIN to access my voicemail?
+  - id: getHotelingGuestSettings
+    intent: Get my hoteling guest settings
+    question: How do I see whether I am currently a hoteling guest on a device?
+  - id: updateHotelingGuestSettings
+    intent: Enable or disable hoteling guest access
+    question: How do I let a guest use my hoteling host device?
+  - id: getAvailableHotelingHosts
+    intent: Find hoteling hosts I can guest on
+    question: Which hoteling hosts are available for me to guest on?
+  phrasing_ops: 7
   slug: webex-call-settings-for-me-phase-5-api
 - description: The Call Settings For Me With UserHub Phase2 API from Webex — 18 operation(s) for call settings for me with userhub phase2.
   name: Webex Call Settings For Me With UserHub Phase2 API
+  phrasing_intents:
+  - id: getMyPriorityAlertSettings
+    intent: Get my priority alert settings
+    question: Is priority alerting turned on for me?
+  - id: updateMyPriorityAlertSettings
+    intent: Turn my priority alert on or off
+    question: How do I silence priority alerting for a while?
+  - id: createMyPriorityAlertCriteria
+    intent: Add a priority alert rule
+    question: How do I get a special ringtone for calls from a specific number?
+  - id: getMyPriorityAlertCriteriaSettings
+    intent: Get a priority alert rule
+    question: What does one priority alert rule include?
+  - id: updateMyPriorityAlertCriteriaSettings
+    intent: Change a priority alert rule
+    question: How do I change the ringtone on an existing priority alert rule?
+  - id: deleteMyPriorityAlertCriteria
+    intent: Delete a priority alert rule
+    question: How do I remove a priority alert rule?
+  - id: getMySchedules
+    intent: List my call schedules
+    question: What business hours and holiday schedules do I have?
+  - id: createMySchedule
+    intent: Create a call schedule
+    question: How do I create a business hours schedule?
+  phrasing_ops: 35
   slug: webex-call-settings-for-me-with-userhub-phase2-api
 - description: The Call Settings For Me With UserHub Phase3 API from Webex — 8 operation(s) for call settings for me with userhub phase3.
   name: Webex Call Settings For Me With UserHub Phase3 API
+  phrasing_intents:
+  - id: getMySelectiveRejectSettings
+    intent: Get selective call reject settings
+    question: Is selective call reject enabled for me?
+  - id: updateMySelectiveRejectSettings
+    intent: Enable or disable selective call reject
+    question: How do I turn selective call reject on or off?
+  - id: createMySelectiveRejectCriteria
+    intent: Add a selective reject rule
+    question: How do I block calls from private or unavailable callers?
+  - id: getMyAnonymousCallRejectSettings
+    intent: Get anonymous call rejection settings
+    question: Is anonymous call rejection turned on for me?
+  - id: updateMyAnonymousCallRejectSettings
+    intent: Enable or disable anonymous call rejection
+    question: How do I block calls from anonymous callers?
+  - id: getMySelectiveRejectCriteriaSettings
+    intent: Get one selective reject rule
+    question: What does a specific selective reject rule block?
+  - id: updateMySelectiveCallRejectCriteriaSettings
+    intent: Modify a selective reject rule
+    question: How do I change the phone numbers a selective reject rule applies to?
+  - id: deleteMySelectiveCallRejectCriteria
+    intent: Delete a selective reject rule
+    question: How do I remove a selective reject rule?
+  phrasing_ops: 16
   slug: webex-call-settings-for-me-with-userhub-phase3-api
 - description: APIs for scheduling and managing callbacks for customers.
   name: Webex Callbacks API
+  phrasing_intents:
+  - id: ScheduleCallback
+    intent: Schedule a callback for a customer
+    question: How do I schedule a callback for a customer who called in?
+  - id: GetScheduledCallbacks
+    intent: List scheduled callbacks
+    question: Which customers are waiting for a callback in my contact center?
+  - id: GetScheduledCallbackById
+    intent: Get a scheduled callback
+    question: What time and queue is a scheduled callback set for?
+  - id: UpdateScheduledCallbackById
+    intent: Update a scheduled callback
+    question: Can I reschedule a callback that's already scheduled?
+  - id: DeleteScheduledCallbackById
+    intent: Delete a scheduled callback
+    question: Can I cancel a callback that hasn't happened yet?
+  phrasing_ops: 5
   slug: webex-callbacks-api
 - description: The Caller Reputation Provider API from Webex — 4 operation(s) for caller reputation provider.
   name: Webex Caller Reputation Provider API
+  phrasing_intents:
+  - id: getCallerReputationProviderSettings
+    intent: Get caller reputation provider settings
+    question: Is caller reputation filtering turned on for my organization?
+  - id: updateCallerReputationProviderSettings
+    intent: Configure caller reputation filtering
+    question: How do I turn on caller reputation filtering for Webex Calling?
+  - id: getCallerReputationProviderStatus
+    intent: Check caller reputation integration status
+    question: Is the caller reputation provider currently integrated?
+  - id: unlockCallerReputationProvider
+    intent: Unlock the caller reputation provider
+    question: How do I unlock a caller reputation provider that is locked out?
+  - id: getCallerReputationProviderProviders
+    intent: List caller reputation providers
+    question: Which caller reputation providers are available and in which regions?
+  phrasing_ops: 5
   slug: webex-caller-reputation-provider-api
 - description: The Calling Service Settings API from Webex — 6 operation(s) for calling service settings.
   name: Webex Calling Service Settings API
+  phrasing_intents:
+  - id: ReadTheListOfAnnouncementLanguages
+    intent: List languages for announcement prompts
+    question: Which languages does Webex Calling support for voice prompts?
+  - id: GetVoicemailSettings
+    intent: Get the organization's voicemail settings
+    question: What voicemail features can users configure in my organization?
+  - id: UpdateVoicemailSettings
+    intent: Change the organization's voicemail settings
+    question: Can I change how long voicemail messages are kept before they expire?
+  - id: GetVoicemailRules
+    intent: View the organization's voicemail passcode rules
+    question: What passcode rules does the organization enforce for voicemail?
+  - id: UpdateVoicemailRules
+    intent: Change the organization's voicemail passcode rules
+    question: Can I set a default passcode for new people added to the organization?
+  - id: GetTheOrganizationMusicOnHoldConfiguration
+    intent: Get the organization's Music on Hold settings
+    question: What Music on Hold options does the organization use?
+  - id: UpdateTheOrganizationMusicOnHoldConfiguration
+    intent: Change the organization's Music on Hold settings
+    question: Can I change the default Music on Hold option for the organization?
+  - id: getLargeOrganizationStatus
+    intent: Check whether an organization is large
+    question: Is my organization categorized as a large organization?
+  phrasing_ops: 10
   slug: webex-calling-service-settings-api
 - description: The Campaign Manager API from Webex — 2 operation(s) for campaign manager.
   name: Webex Campaign Manager API
+  phrasing_intents:
+  - id: startCampaignRoute
+    intent: Start an outbound dialer campaign
+    question: How do I start an outbound dialer campaign from my own software?
+  - id: getValidCampaignTimesRoute
+    intent: Get valid campaign times for an agent
+    question: When can a specific agent run a campaign?
+  - id: updateCampaignRoute
+    intent: Update an outbound dialer campaign
+    question: How do I change the dialing rate of an existing campaign?
+  - id: stopCampaignRoute
+    intent: Stop an outbound dialer campaign
+    question: How do I stop an outbound dialer campaign?
+  phrasing_ops: 4
   slug: webex-campaign-manager-api
 - description: The Captures API from Webex — 1 operation(s) for captures.
   name: Webex Captures API
+  phrasing_intents:
+  - id: downloadMultiRecordingPath
+    intent: Download recordings for several tasks
+    question: How do I download recordings for a batch of tasks?
+  phrasing_ops: 1
   slug: webex-captures-api
 - description: The Chats API from Webex — 1 operation(s) for chats.
   name: Webex Chats API
+  phrasing_intents:
+  - id: ListMeetingChats
+    intent: List a finished meeting's chats
+    question: Can I read the chat messages from a meeting that has already ended?
+  - id: DeleteMeetingChats
+    intent: Delete a finished meeting's chats
+    question: How do I clear the chat history from a meeting that has already ended?
+  phrasing_ops: 2
   slug: webex-chats-api
 - description: The Classifications API from Webex — 1 operation(s) for classifications.
   name: Webex Classifications API
+  phrasing_intents:
+  - id: ListClassifications
+    intent: List space classifications
+    question: Which space classifications are configured in my organization?
+  phrasing_ops: 1
   slug: webex-classifications-api
 - description: The Client Call Settings API from Webex — 1 operation(s) for client call settings.
   name: Webex Client Call Settings API
+  phrasing_intents:
+  - id: GetAnOrganization'sMSTeamsSettings
+    intent: Get an organization's MS Teams settings
+    question: How do I see the Hide Webex App and Presence Sync settings for my organization?
+  - id: UpdateAnOrganization'sMSTeamsSetting
+    intent: Update an organization's MS Teams setting
+    question: How do I hide the Webex app on Microsoft Teams for everyone in my organization?
+  phrasing_ops: 2
   slug: webex-client-call-settings-api
 - description: The Closed Captions API from Webex — 3 operation(s) for closed captions.
   name: Webex Closed Captions API
+  phrasing_intents:
+  - id: getMeetingClosedCaptions
+    intent: List closed captions of a finished meeting
+    question: Where can I get the closed captions of a finished meeting?
+  - id: getMeetingClosedCaptionsSnippets
+    intent: List snippets of a meeting's closed captions
+    question: Can I get the individual caption snippets of a finished meeting?
+  - id: downloadTranscript
+    intent: Download a finished meeting's closed captions
+    question: How do I download the closed captions of a finished meeting?
+  phrasing_ops: 3
   slug: webex-closed-captions-api
 - description: The Conference Controls API from Webex — 8 operation(s) for conference controls.
   name: Webex Conference Controls API
+  phrasing_intents:
+  - id: StartConference
+    intent: Join calls into a conference
+    question: How do I conference several calls together?
+  - id: ReleaseConference
+    intent: Release the conference
+    question: How do I end a conference and hang up everyone?
+  - id: GetConferenceDetails
+    intent: Get the conference details for a line owner
+    question: Is there an active conference on the line owner's device?
+  - id: AddParticipant
+    intent: Add a participant to a conference
+    question: How do I add a new participant to an existing conference?
+  - id: Mute
+    intent: Mute the conference host or a participant
+    question: How do I mute the host of a conference?
+  - id: Unmute
+    intent: Unmute the conference host or a participant
+    question: How do I unmute the host of a conference?
+  - id: DeafenParticipant
+    intent: Deafen a conference participant
+    question: How do I stop a participant from hearing the conference?
+  - id: UndeafenParticipant
+    intent: Undeafen a conference participant
+    question: How do I let a deafened participant hear the conference again?
+  phrasing_ops: 36
   slug: webex-conference-controls-api
 - description: Operations for managing contact lists and contacts
   name: Webex Contact List Management API
+  phrasing_intents:
+  - id: createContactList
+    intent: Create and activate a contact list
+    question: How do I create a contact list for a campaign?
+  - id: createContactsInContactList
+    intent: Add contacts to a contact list
+    question: How do I add contacts to a contact list created by the API?
+  - id: updateContactStatusInContactList
+    intent: Close a contact in a contact list
+    question: How do I close a contact within a single contact list?
+  - id: updateContactStatusInCampaignChain
+    intent: Close a contact across the campaign chain
+    question: Can I close a contact across all campaigns in its chain?
+  - id: updateContactListStatus
+    intent: Update a campaign contact list's status
+    question: How do I mark an entire contact list as expired in a campaign?
+  - id: getContactListsInCampaign
+    intent: List contact lists (v3)
+    question: Which contact lists exist in a campaign using the v3 endpoint?
+  - id: getContactListsInACampaign
+    intent: List contact lists (v4)
+    question: What does the v4 endpoint return for each contact list?
+  phrasing_ops: 7
   slug: webex-contact-list-management-api
 - description: The Contact Number API from Webex — 6 operation(s) for contact number.
   name: Webex Contact Number API
+  phrasing_intents:
+  - id: createConfig_20
+    intent: Create a contact number
+    question: How do I add a new phone number to my contact center?
+  - id: getAllContactNumbers
+    intent: List contact numbers only
+    question: What phone numbers are configured in my contact center?
+  - id: saveAllConfig_17
+    intent: Create, update or delete contact numbers in bulk
+    question: Can I create and update several contact numbers in one request?
+  - id: bulkExport_17
+    intent: Export all contact numbers
+    question: Can I export every contact number in my organization?
+  - id: getConfig_21
+    intent: Get a contact number
+    question: What number is configured for a specific contact number ID?
+  - id: updateConfig_21
+    intent: Update a contact number
+    question: Can I change the number on an existing contact number?
+  - id: deleteConfig_19
+    intent: Delete a contact number
+    question: Can I remove a contact number from my organization?
+  - id: getAllConfigWithMetaData_19
+    intent: List contact numbers with metadata
+    question: Can I filter contact numbers by number or search text?
+  phrasing_ops: 8
   slug: webex-contact-number-api
 - description: The Contact Service Queue API from Webex — 24 operation(s) for contact service queue.
   name: Webex Contact Service Queue API
+  phrasing_intents:
+  - id: getAllFilteredConfigContactServiceQueue
+    intent: List contact service queues (legacy)
+    question: How do I list contact service queues in an organization using the older contact-service-queue endpoint?
+  - id: createConfig_16
+    intent: Create a contact service queue
+    question: How do I create a new contact service queue for inbound or outbound calls?
+  - id: saveAllConfigContactServiceQueue
+    intent: Bulk create, update or delete contact service queues
+    question: Can I create several contact service queues in one request?
+  - id: patchAllConfigContactServiceQueue
+    intent: Bulk partially update contact service queues
+    question: Can I change just some fields on many contact service queues at once?
+  - id: getSkillBasedCSQsBySkillProfileIdPublicContactServiceQueue
+    intent: List skill-based queues for a skill profile
+    question: Which skill-based contact service queues are linked to a given skill profile?
+  - id: deleteReferencesContactServiceQueue
+    intent: Remove references to teams, sites or agents from queues
+    question: How do I unlink teams, sites or agents from contact service queues?
+  - id: getSkillBasedCSQsByDynamicSkillsAndSkillProfileContactServiceQueue
+    intent: Find queues matching dynamic skills and a skill profile
+    question: Which skill-based queues match a set of dynamic skills for a skill profile?
+  - id: getSkillBasedCSQsBySkillProfileIdAndUserIdContactServiceQueue
+    intent: List queues for a user and skill profile
+    question: What skill-based queues can a specific user be assigned to?
+  phrasing_ops: 30
   slug: webex-contact-service-queue-api
 - description: The Converged Recordings API from Webex — 8 operation(s) for converged recordings.
   name: Webex Converged Recordings API
+  phrasing_intents:
+  - id: list_recordings
+    intent: List my recordings
+    question: How do I list my own recordings?
+  - id: list_recordings_for_admin_or_compliance_officer
+    intent: List recordings for a user
+    question: How do I list recordings for a specific user?
+  - id: get_recording_details
+    intent: Get a recording's details
+    question: How do I get the details of one recording?
+  - id: delete_a_recording
+    intent: Delete a recording
+    question: How do I permanently delete a recording?
+  - id: get_recording_metadata
+    intent: Get a recording's metadata
+    question: How do I see the metadata of a recording?
+  - id: reassign_recordings
+    intent: Reassign recordings to another user
+    question: How do I transfer recordings to a different owner?
+  - id: move_recordings_into_the_recycle_bin
+    intent: Move recordings to the recycle bin
+    question: How do I move recordings to the recycle bin?
+  - id: restore_recordings_from_recycle_bin
+    intent: Restore recordings from the recycle bin
+    question: How do I restore recordings from the recycle bin?
+  phrasing_ops: 9
   slug: webex-converged-recordings-api
-- description: The Data Sources API from Webex — 5 operation(s) for data sources.
-  name: Webex Data Sources API
-  slug: webex-data-sources-api
 - description: The DECT Devices Settings API from Webex — 14 operation(s) for dect devices settings.
   name: Webex DECT Devices Settings API
+  phrasing_intents:
+  - id: CreateADECTNetwork
+    intent: Create a DECT network
+    question: How do I set up a multi-cell DECT network for wireless handsets?
+  - id: GetTheListOfDECTNetworksForAnOrganization
+    intent: List DECT networks in an organization
+    question: Which DECT networks exist across my organization?
+  - id: GetDECTNetworkDetails
+    intent: Get DECT network details
+    question: What are the details of a DECT network at a location?
+  - id: UpdateDECTNetwork
+    intent: Update a DECT network
+    question: How do I rename a DECT network or change its default access code?
+  - id: DeleteDECTNetwork
+    intent: Delete a DECT network
+    question: How do I delete a DECT network I no longer need?
+  - id: CreateMultipleBaseStations
+    intent: Add base stations to a DECT network
+    question: How do I add several base stations to a DECT network at once?
+  - id: GetAListOfDECTNetworkBaseStations
+    intent: List base stations in a DECT network
+    question: Which base stations belong to a DECT network?
+  - id: DeleteBulkDECTNetworkBaseStations
+    intent: Remove all base stations from a DECT network
+    question: How do I clear every base station from a DECT network?
+  phrasing_ops: 23
   slug: webex-dect-devices-settings-api
 - description: The Desktop Layout API from Webex — 7 operation(s) for desktop layout.
   name: Webex Desktop Layout API
+  phrasing_intents:
+  - id: createConfig_14
+    intent: Create a desktop layout
+    question: How do I create a new desktop layout for my contact center agents?
+  - id: saveAllConfig_13
+    intent: Create, update or delete desktop layouts in bulk
+    question: Can I create or update several desktop layouts in one request?
+  - id: purgeInactiveConfig_6
+    intent: Purge old inactive desktop layouts
+    question: How do I clean up desktop layouts older than the retention interval?
+  - id: getConfig_14
+    intent: Get a desktop layout
+    question: What does a specific desktop layout contain?
+  - id: updateConfig_14
+    intent: Update a desktop layout
+    question: How do I change the file content of an existing desktop layout?
+  - id: deleteConfig_14
+    intent: Delete a desktop layout
+    question: How do I remove a desktop layout I no longer use?
+  - id: getIncomingReferences_12
+    intent: List entities that reference a desktop layout
+    question: Which other entities reference a given desktop layout?
+  - id: getAllConfigWithMetaData_14
+    intent: List desktop layouts
+    question: What desktop layouts exist in my organization?
+  phrasing_ops: 9
   slug: webex-desktop-layout-api
 - description: The Desktop Profile API from Webex — 7 operation(s) for desktop profile.
   name: Webex Desktop Profile API
+  phrasing_intents:
+  - id: getAllConfigDesktopProfile
+    intent: List desktop profiles (legacy)
+    question: How do I list desktop profiles in an organization with the older desktop-profile endpoint?
+  - id: createConfigDesktopProfile
+    intent: Create a desktop profile
+    question: How do I create a new desktop profile for agents in an organization?
+  - id: saveAllConfigDesktopProfile
+    intent: Create, update or delete desktop profiles in bulk
+    question: How do I bulk create, update or delete desktop profiles at once?
+  - id: purgeInactiveConfigDesktopProfile
+    intent: Purge inactive desktop profiles
+    question: How do I clean up desktop profiles that have been inactive for a while?
+  - id: getConfigDesktopProfile
+    intent: Get a desktop profile by ID
+    question: How do I look up one desktop profile by its ID?
+  - id: updateConfigDesktopProfile
+    intent: Update a desktop profile by ID
+    question: How do I change the settings of an existing desktop profile?
+  - id: deleteConfigDesktopProfile
+    intent: Delete a desktop profile by ID
+    question: How do I delete a desktop profile I no longer use?
+  - id: getIncomingReferencesDesktopProfile
+    intent: List entities referencing a desktop profile
+    question: Which other entities reference a given desktop profile?
+  phrasing_ops: 10
   slug: webex-desktop-profile-api
-- description: The Device Call Settings API from Webex — 33 operation(s) for device call settings.
-  name: Webex Device Call Settings API
-  slug: webex-device-call-settings-api
-- description: The Device Call Settings With Device Dynamic Settings API from Webex — 9 operation(s) for device call settings with device dynamic settings.
-  name: Webex Device Call Settings With Device Dynamic Settings API
-  slug: webex-device-call-settings-with-device-dynamic-settings-api
 - description: The Device Configurations API from Webex — 1 operation(s) for device configurations.
   name: Webex Device Configurations API
+  phrasing_intents:
+  - id: ListDeviceConfigurationsForDevice
+    intent: List a device's configurations
+    question: What configurations are set on a specific device?
+  - id: UpdateDeviceConfigurations
+    intent: Update a device's configurations
+    question: How do I change a setting on a device?
+  phrasing_ops: 2
   slug: webex-device-configurations-api
-- description: The Devices API from Webex — 3 operation(s) for devices.
-  name: Webex Devices API
-  slug: webex-devices-api
 - description: The Dial Number API from Webex — 8 operation(s) for dial number.
   name: Webex Dial Number API
+  phrasing_intents:
+  - id: getAllConfig_9
+    intent: List dialed number mappings (legacy v2)
+    question: How do I list the dialed number mappings in an organization using the older v2 endpoint?
+  - id: createConfig_14
+    intent: Create a dialed number mapping
+    question: How do I map a dialed number to an entry point in a contact center?
+  - id: deleteAllConfig
+    intent: Delete all dialed number mappings
+    question: How do I clear every dialed number mapping from an organization?
+  - id: saveAllConfig_14
+    intent: Bulk save dialed number mappings
+    question: How do I create, update or delete many dial number mappings in one request?
+  - id: bulkExport_12
+    intent: Export all dialed number mappings
+    question: How do I export every dialed number mapping from an organization?
+  - id: getDNsbyOrgID
+    intent: List only dialed numbers
+    question: How do I get just the dialed numbers from dial number mappings?
+  - id: getConfig_16
+    intent: Get a dialed number mapping
+    question: How do I look up one dialed number mapping by ID?
+  - id: updateConfig_16
+    intent: Update a dialed number mapping
+    question: How do I change which entry point a dialed number maps to?
+  phrasing_ops: 12
   slug: webex-dial-number-api
 - description: The Dial Plan API from Webex — 6 operation(s) for dial plan.
   name: Webex Dial Plan API
+  phrasing_intents:
+  - id: getAllConfigDialPlan
+    intent: List dial plans (deprecated)
+    question: Which dial plans are configured in my contact center?
+  - id: createConfigDialPlan
+    intent: Create a dial plan (deprecated)
+    question: How do I create a dial plan that validates agent dial numbers?
+  - id: saveAllConfigDialPlan
+    intent: Bulk save dial plans (deprecated)
+    question: Can I create, update or delete several dial plans in one request?
+  - id: getConfigDialPlan
+    intent: Get a dial plan (deprecated)
+    question: What regular expression does a specific dial plan use?
+  - id: updateConfigDialPlan
+    intent: Update a dial plan (deprecated)
+    question: How do I change the regular expression on an existing dial plan?
+  - id: deleteConfigDialPlan
+    intent: Delete a dial plan (deprecated)
+    question: How do I delete a dial plan I no longer use?
+  - id: getIncomingReferencesDialPlan
+    intent: List entities that reference a dial plan
+    question: Which agents or other entities use a given dial plan?
+  - id: getAllConfigWithMetaDataDialPlan
+    intent: List dial plans with metadata
+    question: Can I search dial plans by name with the v2 endpoint?
+  phrasing_ops: 9
   slug: webex-dial-plan-api
 - description: Operations for managing Do Not Contact (DNC) lists and phone number entries
   name: Webex DNC Management API
+  phrasing_intents:
+  - id: addPhoneNumberToDncList
+    intent: Add a number to a Do Not Call list
+    question: How do I add a phone number to a DNC list so we stop calling it?
+  - id: getPhoneNumberFromDncList
+    intent: Check a number on a Do Not Call list
+    question: Is a particular phone number already on a Do Not Call list?
+  - id: removePhoneNumberFromDncList
+    intent: Remove a number from a Do Not Call list
+    question: How do I take a number off a Do Not Call list so we can call it again?
+  phrasing_ops: 3
   slug: webex-dnc-management-api
 - description: The ECM folder linking API from Webex — 2 operation(s) for ecm folder linking.
   name: Webex ECM folder linking API
+  phrasing_intents:
+  - id: ListECMFolder
+    intent: List a room's ECM folder
+    question: Which SharePoint or OneDrive folder is linked to a room?
+  - id: CreateAnECMFolderConfiguration
+    intent: Link an ECM folder to a room
+    question: How do I make a SharePoint folder the default file storage for a room?
+  - id: GetECMFolderDetails
+    intent: Get a linked ECM folder
+    question: What are the details of a room's linked ECM folder?
+  - id: UpdateAnECMLinkedFolder
+    intent: Update a linked ECM folder
+    question: How do I change the folder a room is linked to?
+  - id: UnlinkAnECMLinkedFolder
+    intent: Unlink an ECM folder from a room
+    question: How do I unlink a SharePoint folder from a room?
+  phrasing_ops: 5
   slug: webex-ecm-folder-linking-api
 - description: The Emergency Services Settings API from Webex — 17 operation(s) for emergency services settings.
   name: Webex Emergency Services Settings API
+  phrasing_intents:
+  - id: UpdateRedSkyServiceSettings
+    intent: Enable or configure the RedSky E911 service
+    question: How do I turn on enhanced 911 for my Webex Calling organization?
+  - id: CreateAnAccountAndAdminInRedSky
+    intent: Create a RedSky E911 account and admin
+    question: How do I create a RedSky account for E911 calling?
+  - id: RetrieveRedSkyAccountDetailsForAnOrganization
+    intent: Get the RedSky E911 account details
+    question: What company ID and secret does my organization use for RedSky E911?
+  - id: UpdateTheOrganizationRedSkyAccount'sComplianceStatus
+    intent: Update the E911 compliance status
+    question: How do I mark my organization as compliant with E911?
+  - id: GetTheOrganizationComplianceStatusForARedSkyAccount
+    intent: Check the E911 compliance status
+    question: Is my organization compliant with the E911 service?
+  - id: GetTheOrganizationComplianceStatusAndTheLocationStatusList
+    intent: List E911 compliance for all locations
+    question: Which of my locations are compliant with E911?
+  - id: LoginToARedSkyAdminAccount
+    intent: Log in to a RedSky admin account
+    question: How do I get the RedSky company ID for an existing admin?
+  - id: GetALocation'sRedSkyEmergencyCallingParameters
+    intent: Get a location's E911 calling parameters
+    question: What emergency calling parameters are set for a location?
+  phrasing_ops: 26
   slug: webex-emergency-services-settings-api
 - description: The Entry Point API from Webex — 7 operation(s) for entry point.
   name: Webex Entry Point API
+  phrasing_intents:
+  - id: getAllFilteredConfig
+    intent: List entry points in an organization
+    question: Which entry points are configured in my contact center organization?
+  - id: createConfig_14
+    intent: Create an entry point
+    question: How do I add a new entry point for inbound calls?
+  - id: saveAllConfig_12
+    intent: Create, update or delete entry points in bulk
+    question: Can I create or update several entry points in one request?
+  - id: bulkExport_12
+    intent: Export all entry points in an organization
+    question: Can I export every entry point in my organization?
+  - id: purgeInactiveConfig_6
+    intent: Purge old inactive entry points
+    question: How do I clean up entry points that have been inactive for a while?
+  - id: getConfig_15
+    intent: Get an entry point by ID
+    question: What are the settings of one specific entry point?
+  - id: updateConfig_15
+    intent: Update an entry point
+    question: How do I change the service level threshold on an existing entry point?
+  - id: deleteConfig_14
+    intent: Delete an entry point
+    question: How do I delete an entry point I no longer use?
+  phrasing_ops: 10
   slug: webex-entry-point-api
 - description: The Estimated Wait Time API from Webex — 1 operation(s) for estimated wait time.
   name: Webex Estimated Wait Time API
+  phrasing_intents:
+  - id: getEwt
+    intent: Get estimated wait time for a queue
+    question: How long do callers wait on average in a queue?
+  phrasing_ops: 1
   slug: webex-estimated-wait-time-api
-- description: The Events API from Webex — 2 operation(s) for events.
-  name: Webex Events API
-  slug: webex-events-api
 - description: Operations related to external voicemail Message Waiting Indicator (MWI) status.
   name: Webex External Voicemail API
+  phrasing_intents:
+  - id: dial
+    intent: Dial a number from a device
+    question: How do I dial a number from a user's device?
+  - id: answer
+    intent: Answer an incoming call
+    question: How do I answer an incoming call on a specific endpoint?
+  - id: reject
+    intent: Reject an unanswered incoming call
+    question: How do I reject an unanswered incoming call?
+  - id: hangup
+    intent: Hang up a call
+    question: How do I hang up a call?
+  - id: hold
+    intent: Put a connected call on hold
+    question: How do I put a connected call on hold?
+  - id: resume
+    intent: Resume a held call
+    question: How do I resume a held call?
+  - id: mute
+    intent: Mute a call
+    question: How do I mute a call?
+  - id: unmute
+    intent: Unmute a muted call
+    question: How do I unmute a call on a device that reports it supports muting?
+  phrasing_ops: 27
   slug: webex-external-voicemail-api
 - description: 'The Features: Announcement Playlist API from Webex — 3 operation(s) for features: announcement playlist.'
   name: 'Webex Features: Announcement Playlist API'
+  phrasing_intents:
+  - id: listAnnouncementPlaylists
+    intent: List announcement playlists
+    question: Which music on hold playlists are configured in my organization?
+  - id: createAnnouncementPlaylist
+    intent: Create an announcement playlist
+    question: How do I group several announcement files into one playlist?
+  - id: getAnnouncementPlaylist
+    intent: Get an announcement playlist
+    question: What announcement files are in a particular playlist?
+  - id: updateAnnouncementPlaylist
+    intent: Update an announcement playlist
+    question: Can I change the announcement files in an existing playlist?
+  - id: deleteAnnouncementPlaylist
+    intent: Delete an announcement playlist
+    question: How do I remove an announcement playlist?
+  - id: listPlaylistLocations
+    intent: List locations using a playlist
+    question: Which locations play a given announcement playlist?
+  - id: updatePlaylistLocations
+    intent: Assign a playlist to locations
+    question: How do I make an announcement playlist play on hold at certain locations?
+  phrasing_ops: 7
   slug: webex-features-announcement-playlist-api
 - description: 'The Features: Announcement Repository API from Webex — 10 operation(s) for features: announcement repository.'
   name: 'Webex Features: Announcement Repository API'
+  phrasing_intents:
+  - id: FetchListOfAnnouncementGreetingsOnLocationAndOrganizationLevel
+    intent: List organization and location announcement greetings
+    question: Which phone system announcements have been uploaded at the organization level?
+  - id: UploadABinaryAnnouncementGreetingAtOrganizationLevel
+    intent: Upload an announcement greeting at the organization level
+    question: How do I upload a custom phone system greeting for the whole organization?
+  - id: FetchRepositoryUsageForAnnouncementsForAnOrganization
+    intent: Get announcement repository usage for an organization
+    question: How much of the announcement repository has the organization used?
+  - id: DeleteAnAnnouncementGreetingOfTheOrganization
+    intent: Delete an organization announcement greeting
+    question: How do I remove an announcement from the whole organization?
+  - id: FetchDetailsOfABinaryAnnouncementGreetingAtTheOrganizationLevel
+    intent: Get an organization announcement greeting
+    question: What file type and size is a specific organization announcement?
+  - id: ModifyABinaryAnnouncementGreetingAtOrganizationLevel
+    intent: Replace an organization announcement greeting
+    question: How do I replace an existing organization-wide announcement?
+  - id: getAnnouncementFileUri
+    intent: Get the file URI of an organization announcement
+    question: Where is the media file for an organization announcement stored?
+  - id: generateUploadUrl
+    intent: Generate an upload URL for an organization announcement
+    question: How do I upload an announcement media file to the organization announcement repository?
+  phrasing_ops: 19
   slug: webex-features-announcement-repository-api
 - description: 'The Features: Auto Attendant API from Webex — 12 operation(s) for features: auto attendant.'
   name: 'Webex Features:  Auto Attendant API'
+  phrasing_intents:
+  - id: listAutoAttendants
+    intent: List call handling auto attendants
+    question: Which auto attendants route callers in my organization?
+  - id: getAutoAttendant
+    intent: Get an auto attendant's details
+    question: What are the settings of a specific auto attendant?
+  - id: updateAutoAttendant
+    intent: Update an auto attendant
+    question: How do I change the phone number on an auto attendant?
+  - id: deleteAutoAttendant
+    intent: Delete an auto attendant
+    question: How do I remove an auto attendant I no longer need?
+  - id: createAutoAttendant
+    intent: Create an auto attendant
+    question: How do I set up a new auto attendant for a location?
+  - id: getAutoAttendantCallForwardingSettings
+    intent: Get an auto attendant's call forwarding settings
+    question: Which call forwarding rules are set on an auto attendant?
+  - id: updateAutoAttendantCallForwardingSettings
+    intent: Update an auto attendant's call forwarding settings
+    question: How do I change the call forwarding rules on an auto attendant?
+  - id: createAutoAttendantSelectiveCallForwardingRule
+    intent: Forward auto attendant calls selectively
+    question: How do I forward auto attendant calls only during the holidays?
+  phrasing_ops: 17
   slug: webex-features-auto-attendant-api
 - description: 'The Features: Call Park API from Webex — 8 operation(s) for features: call park.'
   name: 'Webex Features:  Call Park API'
+  phrasing_intents:
+  - id: ReadTheListOfCallParks
+    intent: List call parks in a location
+    question: Which call parks exist in my location for parking calls?
+  - id: CreateACallPark
+    intent: Create a call park
+    question: How do I create a call park so callers can be parked and retrieved?
+  - id: DeleteACallPark
+    intent: Delete a call park
+    question: How do I delete a call park I no longer use?
+  - id: GetDetailsForACallPark
+    intent: Get a call park's settings
+    question: What are the settings of a specific call park?
+  - id: UpdateACallPark
+    intent: Update a call park
+    question: How do I change the name or recall settings of an existing call park?
+  - id: GetAvailableAgentsFromCallParks
+    intent: List agents available to call parks
+    question: Which users can answer calls parked in a call park?
+  - id: GetAvailableRecallHuntGroupsFromCallParks
+    intent: List hunt groups available to call parks
+    question: Which hunt groups can receive calls parked in a call park?
+  - id: GetCallParkSettings
+    intent: Get call park settings for a location
+    question: What call park settings are configured for my location?
+  phrasing_ops: 14
   slug: webex-features-call-park-api
 - description: 'The Features: Call Pickup API from Webex — 3 operation(s) for features: call pickup.'
   name: 'Webex Features:  Call Pickup API'
+  phrasing_intents:
+  - id: ReadTheListOfCallPickups
+    intent: List call pickup groups
+    question: Which call pickup groups are configured for my location?
+  - id: CreateACallPickup
+    intent: Create a call pickup group
+    question: How do I let agents answer ringing lines in a pickup group?
+  - id: DeleteACallPickup
+    intent: Delete a call pickup group
+    question: How do I remove a call pickup group?
+  - id: GetDetailsForACallPickup
+    intent: Get a call pickup group
+    question: What agents are in a particular call pickup group?
+  - id: UpdateACallPickup
+    intent: Update a call pickup group
+    question: Can I rename an existing call pickup group?
+  - id: GetAvailableAgentsFromCallPickups
+    intent: List agents available to answer pickup calls
+    question: Which agents can answer calls in a pickup group?
+  phrasing_ops: 6
   slug: webex-features-call-pickup-api
 - description: 'The Features: Call Queue API from Webex — 24 operation(s) for features: call queue.'
   name: 'Webex Features:  Call Queue API'
+  phrasing_intents:
+  - id: listCallQueues
+    intent: List call queues in an organization
+    question: Which call queues are set up in my organization?
+  - id: getCallQueueSettings
+    intent: Get organization call queue settings
+    question: What tone notifications do call queues use for barge in and silent monitoring?
+  - id: updateCallQueueSettings
+    intent: Update organization call queue settings
+    question: Can I change the organization-wide call queue settings?
+  - id: createCallQueue
+    intent: Create a call queue
+    question: How do I set up a new call queue for my location?
+  - id: deleteCallQueue
+    intent: Delete a call queue
+    question: How do I remove a call queue I no longer need?
+  - id: getCallQueueWithCustomerAssist
+    intent: Get a call queue's details
+    question: What are the settings of a specific call queue?
+  - id: updateCallQueue
+    intent: Update a call queue
+    question: How do I change the agents on an existing call queue?
+  - id: listCallQueueAnnouncementFiles
+    intent: List announcement files for a call queue
+    question: Which announcement files are attached to a call queue?
+  phrasing_ops: 50
   slug: webex-features-call-queue-api
 - description: 'The Features: Call Recording API from Webex — 14 operation(s) for features: call recording.'
   name: 'Webex Features: Call Recording API'
+  phrasing_intents:
+  - id: getCallRecordingSettings
+    intent: Get the organization's call recording settings
+    question: Is call recording enabled for my organization?
+  - id: updateCallRecordingSettings
+    intent: Turn call recording on or off for the org
+    question: How do I enable call recording for my Webex Contact Center organization?
+  - id: getCallRecordingTermsOfServiceSettings
+    intent: Get call recording terms of service for a vendor
+    question: What terms of service does a specific call recording vendor require?
+  - id: updateCallRecordingTermsOfServiceSettings
+    intent: Set call recording terms of service for a vendor
+    question: How do I require agents to accept the call recording terms of service for a vendor?
+  - id: getDetailsForTheOrganizationComplianceAnnouncementSetting
+    intent: Get the org call recording compliance announcement
+    question: Is the compliance announcement played to PSTN callers when call recording is on?
+  - id: updateTheOrganizationComplianceAnnouncement
+    intent: Update the org compliance announcement
+    question: Can I change the compliance announcement played before calls start recording?
+  - id: getDetailsOfCallRecordingComplianceAnnouncementForTheLocation
+    intent: Get a location's call recording compliance announcement
+    question: What compliance announcement settings does a specific location have?
+  - id: updateCallRecordingComplianceAnnouncementForTheLocation
+    intent: Update a location's call recording compliance announcement
+    question: How do I change the compliance announcement for one location?
+  phrasing_ops: 22
   slug: webex-features-call-recording-api
 - description: 'The Features: Customer Assist API from Webex — 7 operation(s) for features: customer assist.'
   name: 'Webex Features: Customer Assist API'
+  phrasing_intents:
+  - id: ListWrapUpReasons
+    intent: List wrap-up reasons for calls
+    question: What wrap-up reasons are configured for my call queues?
+  - id: CreateWrapUpReason
+    intent: Create a wrap-up reason
+    question: How do I add a new wrap-up reason for agents to select after calls?
+  - id: ReadWrapUpReason
+    intent: Get a wrap-up reason by ID
+    question: How do I look up one wrap-up reason by its ID?
+  - id: UpdateWrapUpReason
+    intent: Update a wrap-up reason
+    question: How do I rename an existing wrap-up reason?
+  - id: DeleteWrapUpReason
+    intent: Delete a wrap-up reason
+    question: How do I remove a wrap-up reason no agent uses anymore?
+  - id: ValidateWrapUpReason
+    intent: Check a wrap-up reason name is valid
+    question: Is a wrap-up reason name already taken before I create it?
+  - id: ReadAvailableQueues
+    intent: List queues a wrap-up reason can be assigned to
+    question: Which queues can I assign a wrap-up reason to?
+  - id: ReadWrapUpReasonSettings
+    intent: Get a queue's wrap-up settings
+    question: What wrap-up reason is set for a queue at a location?
+  phrasing_ops: 13
   slug: webex-features-customer-assist-api
 - description: 'The Features: Hot Desking Sign-in via Voice Portal API from Webex — 2 operation(s) for features: hot desking sign-in via voice portal.'
   name: 'Webex Features: Hot Desking Sign-in via Voice Portal API'
+  phrasing_intents:
+  - id: VoicePortalHotDeskingSignInDetailsForALocation
+    intent: Get hot desking sign-in settings for a location
+    question: Is hot desking sign-in enabled for a location?
+  - id: UpdateVoicePortalHotDeskingSignInDetailsForALocation
+    intent: Enable or disable hot desking sign-in for a location
+    question: How do I turn on Voice Portal hot desking for a location?
+  - id: VoicePortalHotDeskingSignInDetailsForAUser
+    intent: Get hot desking sign-in settings for a user
+    question: Can I see a user's Voice Portal hot desking settings?
+  - id: UpdateVoicePortalHotDeskingSignInDetailsForAUser
+    intent: Enable or disable hot desking sign-in for a user
+    question: How do I give a user Voice Portal hot desking access?
+  phrasing_ops: 4
   slug: webex-features-hot-desking-sign-in-via-voice-portal-api
 - description: 'The Features: Hunt Group API from Webex — 10 operation(s) for features: hunt group.'
   name: 'Webex Features:  Hunt Group API'
+  phrasing_intents:
+  - id: listHuntGroups
+    intent: List hunt groups
+    question: Which hunt groups exist for my organization?
+  - id: createHuntGroup
+    intent: Create a hunt group
+    question: How do I set up a hunt group that routes calls to several agents?
+  - id: deleteHuntGroup
+    intent: Delete a hunt group
+    question: How do I remove a hunt group from a location?
+  - id: getHuntGroup
+    intent: Get a hunt group's details
+    question: What agents and call policies does a specific hunt group have?
+  - id: updateHuntGroup
+    intent: Update a hunt group
+    question: How do I change the agents or call policies on an existing hunt group?
+  - id: getHuntGroupCallForwardingSettings
+    intent: Get a hunt group's call forwarding rules
+    question: Which call forwarding rules apply to a hunt group?
+  - id: updateHuntGroupCallForwardingSettings
+    intent: Change a hunt group's call forwarding
+    question: How do I forward all calls to a hunt group automatically?
+  - id: createHuntGroupSelectiveCallForwardingRule
+    intent: Create a selective call forwarding rule for a hunt group
+    question: How do I forward calls from certain callers to a different number?
+  phrasing_ops: 15
   slug: webex-features-hunt-group-api
 - description: 'The Features: Operating Modes API from Webex — 7 operation(s) for features: operating modes.'
   name: 'Webex Features: Operating Modes API'
+  phrasing_intents:
+  - id: ReadTheListOfOperatingModes
+    intent: List operating modes at a location
+    question: Which call routing operating modes are defined at my location?
+  - id: GetDetailsForAnOperatingMode
+    intent: Get an operating mode
+    question: What hours and holidays does a particular operating mode use?
+  - id: ModifyAnOperatingMode
+    intent: Change an operating mode's hours or holidays
+    question: Can I change the business hours or holidays on an operating mode?
+  - id: DeleteAnOperatingMode
+    intent: Delete an operating mode
+    question: Can I delete an operating mode I no longer use?
+  - id: CreateAnOperatingMode
+    intent: Create an operating mode
+    question: How do I create a new operating mode for business hours?
+  - id: GetDetailsForAnOperatingModeHoliday
+    intent: Get a holiday on an operating mode
+    question: When is a specific holiday on an operating mode?
+  - id: ModifyAnOperatingModeHoliday
+    intent: Change a holiday on an operating mode
+    question: Can I extend the end date of a holiday on an operating mode?
+  - id: DeleteAnOperatingModeHoliday
+    intent: Delete a holiday from an operating mode
+    question: Can I remove a holiday from an operating mode?
+  phrasing_ops: 11
   slug: webex-features-operating-modes-api
 - description: 'The Features: Paging Group API from Webex — 4 operation(s) for features: paging group.'
   name: 'Webex Features:  Paging Group API'
+  phrasing_intents:
+  - id: ReadTheListOfPagingGroups
+    intent: List paging groups
+    question: How do I find out which paging groups exist for an organization?
+  - id: CreateANewPagingGroup
+    intent: Create a paging group
+    question: How do I set up a paging group for a location?
+  - id: DeleteAPagingGroup
+    intent: Delete a paging group
+    question: How do I remove a paging group?
+  - id: GetDetailsForAPagingGroup
+    intent: Get a paging group's details
+    question: What targets and originators does a paging group have?
+  - id: UpdateAPagingGroup
+    intent: Update a paging group
+    question: How do I change the targets on an existing paging group?
+  - id: GetPagingGroupPrimaryAvailablePhoneNumbers
+    intent: List available paging group numbers
+    question: Which phone numbers can I assign to a new paging group?
+  phrasing_ops: 6
   slug: webex-features-paging-group-api
 - description: 'The Features: Single Number Reach API from Webex — 4 operation(s) for features: single number reach.'
   name: 'Webex Features: Single Number Reach API'
+  phrasing_intents:
+  - id: GetSingleNumberReachPrimaryAvailablePhoneNumbers
+    intent: List numbers available for single number reach
+    question: Which PSTN numbers can I assign as a single number reach primary number?
+  - id: CreateSingleNumberReachForAPerson
+    intent: Set up single number reach for a person
+    question: How do I make a person's personal phone ring for work calls?
+  - id: GetSingleNumberReachSettingsForAPerson
+    intent: Get a person's single number reach settings
+    question: Which numbers ring for a user's single number reach?
+  - id: UpdateSingleNumberReachSettingsForAPerson
+    intent: Update a person's single number reach settings
+    question: Can I change the alerting of a user's single number reach numbers?
+  - id: UpdateSingleNumberReachSettingsForANumber
+    intent: Update a single number reach number
+    question: Can I change the phone number or name of a single number reach number?
+  - id: DeleteASingleNumberReachNumber
+    intent: Delete a single number reach number
+    question: How do I remove a phone number from a user's single number reach?
+  phrasing_ops: 6
   slug: webex-features-single-number-reach-api
 - description: 'The Features: Virtual Extensions API from Webex — 8 operation(s) for features: virtual extensions.'
   name: 'Webex Features: Virtual Extensions API'
+  phrasing_intents:
+  - id: CreateAVirtualExtension
+    intent: Create a virtual extension
+    question: How do I set up a virtual extension so remote workers can be reached by extension?
+  - id: ReadTheListOfVirtualExtensions
+    intent: List virtual extensions
+    question: Which virtual extensions are set up for my Webex Calling organization?
+  - id: GetAVirtualExtension
+    intent: Get a virtual extension
+    question: What phone number and display name does a given virtual extension have?
+  - id: UpdateAVirtualExtension
+    intent: Update a virtual extension
+    question: How do I change the phone number behind an existing virtual extension?
+  - id: DeleteAVirtualExtension
+    intent: Delete a virtual extension
+    question: How do I stop a virtual extension from routing calls?
+  - id: GetVirtualExtensionSettings
+    intent: Get virtual extension mode
+    question: Which virtual extension mode is my organization using?
+  - id: ModifyVirtualExtensionSettings
+    intent: Change virtual extension mode
+    question: How do I switch virtual extensions to enhanced mode?
+  - id: ValidateAnExternalPhoneNumber
+    intent: Validate an external phone number
+    question: Can I check that a phone number is valid and unused before making it a virtual extension?
+  phrasing_ops: 15
   slug: webex-features-virtual-extensions-api
 - description: The Flow API from Webex — 4 operation(s) for flow.
   name: Webex Flow API
+  phrasing_intents:
+  - id: findFlowsUsingGET
+    intent: List flows and subflows in a project
+    question: Which flows and subflows are in my contact center project?
+  - id: publishFlowVersionUsingPOST
+    intent: Publish a flow or subflow
+    question: How do I publish a flow so it can be used in contact center flows?
+  phrasing_ops: 2
   slug: webex-flow-api
 - description: The Generated Summaries API from Webex — 2 operation(s) for generated summaries.
   name: Webex Generated Summaries API
+  phrasing_intents:
+  - id: getConfigGeneratedSummaries
+    intent: Get a generated summaries config (deprecated)
+    question: How do I read the generated summaries settings for an organization?
+  - id: updateConfigGeneratedSummaries
+    intent: Update generated summaries config (deprecated)
+    question: How do I turn call drop summaries on for generated summaries?
+  - id: getAllConfigWithMetaDataGeneratedSummaries
+    intent: List generated summaries configs
+    question: Which organizations have generated summaries configured?
+  phrasing_ops: 3
   slug: webex-generated-summaries-api
 - description: The Global Variables API from Webex — 8 operation(s) for global variables.
   name: Webex Global Variables API
+  phrasing_intents:
+  - id: createConfig_21
+    intent: Create a global variable
+    question: How do I create a reusable global variable for contact center scripts?
+  - id: saveAllConfig_18
+    intent: Bulk save global variables
+    question: How do I save many global variables in one request?
+  - id: bulkExport_18
+    intent: Export all global variables
+    question: How do I export every global variable in an organization?
+  - id: purgeInactiveConfig_9
+    intent: Purge inactive global variables
+    question: How do I clean up global variables that have been inactive for a while?
+  - id: getReportableCountConfig
+    intent: Count reportable global variables
+    question: How many global variables are reportable in my organization?
+  - id: getConfig_22
+    intent: Get a global variable
+    question: How do I look up one global variable by ID?
+  - id: updateConfig_22
+    intent: Update a global variable
+    question: How do I change the default value of an existing global variable?
+  - id: deleteConfig_20
+    intent: Delete a global variable
+    question: How do I delete a global variable I no longer use?
+  phrasing_ops: 10
   slug: webex-global-variables-api
 - description: The Groups API from Webex — 3 operation(s) for groups.
   name: Webex Groups API
+  phrasing_intents:
+  - id: CreateAGroup
+    intent: Create a group
+    question: How do I create a new group for my organization?
+  - id: ListAndSearchGroups
+    intent: List and search groups
+    question: How do I find a group by its display name?
+  - id: UpdateAGroup
+    intent: Update a group's details
+    question: How do I rename an existing group?
+  - id: GetGroupDetails
+    intent: Get a group's details
+    question: What are the details of a specific group?
+  - id: DeleteAGroup
+    intent: Delete a group
+    question: How do I remove a group from my organization?
+  - id: GetGroupMembers
+    intent: List a group's members
+    question: Who are the members of a particular group?
+  phrasing_ops: 6
   slug: webex-groups-api
 - description: The Guest Management API from Webex — 2 operation(s) for guest management.
   name: Webex Guest Management API
+  phrasing_intents:
+  - id: CreateAGuest
+    intent: Create a guest access token
+    question: How do I issue a guest access token for a contractor?
+  - id: GetGuestCount
+    intent: Count guest users
+    question: How many guest users are in my organization?
+  phrasing_ops: 2
   slug: webex-guest-management-api
 - description: The Historical Analytics APIs API from Webex — 3 operation(s) for historical analytics apis.
   name: Webex Historical Analytics APIs API
+  phrasing_intents:
+  - id: HistoricalDataRelatedToMessaging
+    intent: Get daily messaging metrics
+    question: How many messages were sent each day in my organization?
+  - id: HistoricalDataRelatedToRoomDevices
+    intent: Get daily room device metrics
+    question: How are my room devices performing each day?
+  - id: HistoricalDataRelatedToMeetings
+    intent: Get meeting metrics for a site
+    question: What are the meeting metrics for my Webex site?
+  phrasing_ops: 3
   slug: webex-historical-analytics-apis-api
 - description: The Holiday List API from Webex — 5 operation(s) for holiday list.
   name: Webex Holiday List API
+  phrasing_intents:
+  - id: getAllConfigHolidayList
+    intent: List holiday lists in an org (legacy)
+    question: Which holiday lists exist in my contact center organization?
+  - id: createConfigHolidayList
+    intent: Create a holiday list
+    question: How do I add a new holiday list to my contact center?
+  - id: saveAllConfigHolidayList
+    intent: Bulk save holiday lists
+    question: Can I create, update or delete several holiday lists in one request?
+  - id: getConfigHolidayList
+    intent: Get a holiday list
+    question: What holidays are in a specific holiday list?
+  - id: updateConfigHolidayList
+    intent: Update a holiday list
+    question: How do I change the holidays in an existing holiday list?
+  - id: deleteConfigHolidayList
+    intent: Delete a holiday list
+    question: How do I remove a holiday list from my contact center?
+  - id: getIncomingReferencesHolidayList
+    intent: Find entities that reference a holiday list
+    question: Which objects in my contact center reference a given holiday list?
+  - id: getAllConfigWithMetaDataHolidayList
+    intent: List holiday lists with metadata
+    question: Can I search holiday lists by name and sort them?
+  phrasing_ops: 8
   slug: webex-holiday-list-api
-- description: The Hot Desk API from Webex — 2 operation(s) for hot desk.
-  name: Webex Hot Desk API
-  slug: webex-hot-desk-api
 - description: The Hybrid Clusters API from Webex — 2 operation(s) for hybrid clusters.
   name: Webex Hybrid Clusters API
+  phrasing_intents:
+  - id: ListHybridClusters
+    intent: List hybrid clusters
+    question: Which hybrid clusters are set up in my organization?
+  - id: GetHybridClusterDetails
+    intent: Get details of a hybrid cluster
+    question: What are the details of a specific hybrid cluster?
+  phrasing_ops: 2
   slug: webex-hybrid-clusters-api
 - description: The Hybrid Connectors API from Webex — 2 operation(s) for hybrid connectors.
   name: Webex Hybrid Connectors API
+  phrasing_intents:
+  - id: ListHybridConnectors
+    intent: List hybrid connectors
+    question: Which hybrid connectors are registered in my organization?
+  - id: GetHybridConnectorDetails
+    intent: Get a hybrid connector's details
+    question: What are the details of a specific hybrid connector?
+  phrasing_ops: 2
   slug: webex-hybrid-connectors-api
 - description: The Identity Organization API from Webex — 2 operation(s) for identity organization.
   name: Webex Identity Organization API
+  phrasing_intents:
+  - id: GetAnOrganization
+    intent: Get an organization's details
+    question: What are the details of a Webex organization?
+  - id: UpdateAnOrganization
+    intent: Rename an organization
+    question: How do I rename an organization?
+  - id: UpdateOrganizationAuthenticationConfigurationSettings
+    intent: Change an organization's login settings
+    question: How do I turn on multi-factor authentication for an organization?
+  - id: UpdateOrganizationPasswordPolicy
+    intent: Update an organization's password policy
+    question: How do I require users to include special characters in their passwords?
+  - id: GenerateOTP
+    intent: Generate a one-time password for a user
+    question: How can I give a partner user a one-time password to log in?
+  phrasing_ops: 5
   slug: webex-identity-organization-api
 - description: The Invitees API from Webex — 3 operation(s) for invitees.
   name: Webex Invitees API
+  phrasing_intents:
+  - id: ListMeetingInvitees
+    intent: List invitees of a meeting
+    question: Who has been invited to a scheduled meeting?
+  - id: CreateAMeetingInvitee
+    intent: Invite one person to a meeting
+    question: How do I invite a single person to a Webex meeting?
+  - id: CreateMeetingInvitees
+    intent: Invite many people to a meeting
+    question: Can I bulk invite a list of people to a meeting?
+  - id: GetAMeetingInvitee
+    intent: Get one meeting invitee
+    question: What are the details of a single meeting invitee?
+  - id: UpdateAMeetingInvitee
+    intent: Update a meeting invitee
+    question: How do I change the email or display name of an invitee?
+  - id: DeleteAMeetingInvitee
+    intent: Remove a meeting invitee
+    question: How do I remove someone from a meeting?
+  phrasing_ops: 6
   slug: webex-invitees-api
 - description: The Journey - Customer Identification API API from Webex — 7 operation(s) for journey - customer identification api.
   name: Webex Journey - Customer Identification API
+  phrasing_intents:
+  - id: deletePersonbyId
+    intent: Delete a person record
+    question: How do I remove a person record from Journey Data Services?
+  - id: addRemoveAliases
+    intent: Add, remove or replace a person's identities
+    question: How do I add an email or phone to an existing person?
+  - id: addIdentitiesToPerson
+    intent: Add identities to a person
+    question: How do I add a phone number to an existing person?
+  - id: removeIdentitiesFromPerson
+    intent: Remove identities from a person
+    question: How do I remove a phone number from a person?
+  - id: getPersonDetails
+    intent: Get a person's details
+    question: How do I look up a person's details by person ID?
+  - id: createPerson
+    intent: Create a person record in Journey Data Service
+    question: How do I create a person record in Journey Data Service for contact center customer identification?
+  - id: mergeAliases
+    intent: Merge identities into a primary person
+    question: How do I merge several identities into one primary person?
+  - id: mergeIdentities
+    intent: Create or merge aliases into a person
+    question: How do I consolidate multiple customer identifiers into one profile?
+  phrasing_ops: 9
   slug: webex-journey-customer-identification-api-api
 - description: The Journey - Data Ingestion API API from Webex — 1 operation(s) for journey - data ingestion api.
   name: Webex Journey - Data Ingestion API
+  phrasing_intents:
+  - id: journeyEventPosting
+    intent: Post a journey event
+    question: How do I record an interaction event across touch points?
+  phrasing_ops: 1
   slug: webex-journey-data-ingestion-api-api
 - description: The Journey - Profile Creation & Insights API API from Webex — 11 operation(s) for journey - profile creation & insights api.
   name: Webex Journey - Profile Creation & Insights API
+  phrasing_intents:
+  - id: getTemplatebyId
+    intent: Get a profile view template by ID
+    question: How do I fetch a profile view template's attributes by its template ID?
+  - id: updateProfileViewTemplate
+    intent: Update a profile view template
+    question: Can I rename a profile view template or change its attributes?
+  - id: deleteTemplatebyId
+    intent: Delete a profile view template
+    question: How do I delete a profile view template?
+  - id: getAllTemplates
+    intent: List profile view templates in a workspace
+    question: Which profile view templates exist in my workspace?
+  - id: createTemplate
+    intent: Create a profile view template
+    question: How do I create a new profile view template?
+  - id: getTemplatebyName
+    intent: Get a profile view template by name
+    question: Can I look up a JDS profile view template by its name?
+  - id: getProgressiveProfileViewByTemplateName
+    intent: Get a person's progressive profile view by template name
+    question: How do I see a contact's progressive profile view using the template name?
+  - id: getProgressiveProfileView
+    intent: Get historic profile views for a person
+    question: How do I see a contact's full profile history over time?
+  phrasing_ops: 14
   slug: webex-journey-profile-creation-insights-api-api
 - description: The Journey - Subscription API API from Webex — 1 operation(s) for journey - subscription api.
   name: Webex Journey - Subscription API
+  phrasing_intents:
+  - id: getWXCCSubscription
+    intent: Get a workspace's contact center subscription
+    question: Is my workspace subscribed to Webex Contact Center?
+  - id: createWXCCSubscription
+    intent: Subscribe a workspace to Webex Contact Center
+    question: How do I turn on contact center for a workspace?
+  - id: deleteWXCCSubscription
+    intent: Unsubscribe a workspace from Webex Contact Center
+    question: How do I remove contact center from a workspace?
+  phrasing_ops: 3
   slug: webex-journey-subscription-api-api
 - description: The Journey - Trigger Actions API API from Webex — 4 operation(s) for journey - trigger actions api.
   name: Webex Journey - Trigger Actions API
+  phrasing_intents:
+  - id: getAllJourneyActions
+    intent: List all journey actions in a workspace
+    question: What journey actions are configured in my workspace?
+  - id: getAllJourneyActionsForATemplate
+    intent: List journey actions for a template
+    question: Which journey actions belong to a template?
+  - id: createJourneyActionConfiguration
+    intent: Create a journey action
+    question: How do I add a new journey action to a template?
+  - id: getJourneyActionDetailsByName
+    intent: Get a journey action by name
+    question: How do I look up a journey action by its name?
+  - id: getJourneyActionDetailsById
+    intent: Get a journey action by its action ID
+    question: What are the details of a journey action when I already know its action ID?
+  - id: updateJourneyActionConfiguration
+    intent: Update a journey action
+    question: How do I change the rules of an existing journey action?
+  - id: deleteJourneyActionById
+    intent: Delete a journey action
+    question: How do I remove a journey action from a template?
+  phrasing_ops: 7
   slug: webex-journey-trigger-actions-api-api
 - description: The Journey - Workspace management API API from Webex — 2 operation(s) for journey - workspace management api.
   name: Webex Journey - Workspace management API
+  phrasing_intents:
+  - id: getWorkspaceById
+    intent: Get a workspace
+    question: What are the details of a contact center workspace?
+  - id: updateWorkspaceById
+    intent: Rename a workspace
+    question: How do I rename a contact center workspace?
+  - id: deleteWorkspaceById
+    intent: Delete a workspace
+    question: How do I delete a contact center workspace?
+  - id: getAllWorkspaces
+    intent: List all workspaces
+    question: Which workspaces exist in my organization?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new contact center workspace?
+  phrasing_ops: 5
   slug: webex-journey-workspace-management-api-api
 - description: The Licenses API from Webex — 3 operation(s) for licenses.
   name: Webex Licenses API
+  phrasing_intents:
+  - id: List_Licenses
+    intent: List licenses in an organization
+    question: Which licenses are available in my organization?
+  - id: Get_License_Details
+    intent: Get details of one license
+    question: What are the details of a specific license?
+  - id: Assign_Licenses_to_Users
+    intent: Assign licenses to users
+    question: How do I give a license to an existing user?
+  phrasing_ops: 3
   slug: webex-licenses-api
 - description: The Live Monitoring API from Webex — 1 operation(s) for live monitoring.
   name: Webex Live Monitoring API
+  phrasing_intents:
+  - id: getLiveMeetingMetricsByCountry
+    intent: Get live meeting metrics by country
+    question: How many live meetings are happening in each country right now?
+  phrasing_ops: 1
   slug: webex-live-monitoring-api
 - description: The Location Call Settings API from Webex — 28 operation(s) for location call settings.
   name: Webex Location Call Settings API
+  phrasing_intents:
+  - id: ReadTheListOfDialPatterns
+    intent: List dial patterns for a dial plan
+    question: Which dial patterns route calls to our on-premises PBX?
+  - id: ListLocationsWebexCallingDetails
+    intent: List locations with Webex Calling details
+    question: Which locations in my organization have Webex Calling enabled?
+  - id: EnableALocationForWebexCalling
+    intent: Enable a location for Webex Calling
+    question: How do I add a new location to Webex Calling?
+  - id: GetLocationWebexCallingDetails
+    intent: Get Webex Calling details for a location
+    question: What calling settings does a specific location have?
+  - id: UpdateLocationWebexCallingDetails
+    intent: Update a location's Webex Calling settings
+    question: How do I change the calling line ID or emergency callback number for a location?
+  - id: GetAListOfUpdateRoutingPrefixJobs
+    intent: List routing prefix update jobs
+    question: Which routing prefix update jobs are running in my organization?
+  - id: GetTheJobStatusOfUpdateRoutingPrefixJob
+    intent: Check a routing prefix update job
+    question: Has my routing prefix update job finished?
+  - id: GetJobErrorsForUpdateRoutingPrefixJob
+    intent: Get errors from a routing prefix job
+    question: Which numbers failed when I updated the routing prefix?
+  phrasing_ops: 38
   slug: webex-location-call-settings-api
 - description: 'The Location Call Settings: Call Handling API from Webex — 8 operation(s) for location call settings: call handling.'
   name: 'Webex Location Call Settings: Call Handling API'
+  phrasing_intents:
+  - id: GenerateExamplePasswordForLocation
+    intent: Generate a SIP password example for a location
+    question: Can I get a sample SIP password for a location's trunk settings?
+  - id: ReadTheInternalDialingConfigurationForALocation
+    intent: Read a location's internal dialing settings
+    question: How do I check whether unknown extensions are routed to the PBX at a location?
+  - id: ModifyTheInternalDialingConfigurationForALocation
+    intent: Change a location's internal dialing settings
+    question: Can I route unknown extensions to the PBX trunk at a location?
+  - id: GetLocationIntercept
+    intent: Get a location's call intercept settings
+    question: Is call intercept enabled for a location, and where are calls routed?
+  - id: PutLocationIntercept
+    intent: Enable or disable a location's call intercept
+    question: Can I turn on call intercept for a location so calls go to voicemail?
+  - id: GetLocationOutgoingPermission
+    intent: Get a location's outgoing call settings
+    question: What outgoing call permissions are set for a location?
+  - id: UpdateLocationOutgoingPermission
+    intent: Update a location's outgoing call settings
+    question: Can I change the outgoing call permissions for a location?
+  - id: GetOutgoingPermissionAutoTransferNumber
+    intent: Get a location's auto transfer numbers
+    question: Which numbers do outbound calls transfer to automatically at a location?
+  phrasing_ops: 19
   slug: webex-location-call-settings-call-handling-api
 - description: 'The Location Call Settings: Schedules API from Webex — 4 operation(s) for location call settings: schedules.'
   name: 'Webex Location Call Settings:  Schedules API'
+  phrasing_intents:
+  - id: ReadTheListOfSchedules
+    intent: List a location's schedules
+    question: What business hours and holiday schedules are configured for a location?
+  - id: CreateASchedule
+    intent: Create a business hours or holiday schedule
+    question: How do I set up a business hours schedule for a location?
+  - id: GetDetailsForASchedule
+    intent: Get a schedule's details
+    question: What events make up a business hours or holiday schedule?
+  - id: UpdateASchedule
+    intent: Rename or change a schedule's events
+    question: Can I rename a business hours schedule?
+  - id: DeleteASchedule
+    intent: Delete a schedule
+    question: How do I remove a holiday schedule from a location?
+  - id: GetDetailsForAScheduleEvent
+    intent: Get a schedule event's details
+    question: When does a particular holiday event run?
+  - id: UpdateAScheduleEvent
+    intent: Change a schedule event
+    question: Can I move a holiday event to a different date?
+  - id: DeleteAScheduleEvent
+    intent: Delete a schedule event
+    question: How do I remove a single event from a holiday schedule?
+  phrasing_ops: 9
   slug: webex-location-call-settings-schedules-api
 - description: 'The Location Call Settings: Voicemail API from Webex — 9 operation(s) for location call settings: voicemail.'
   name: 'Webex Location Call Settings:  Voicemail API'
+  phrasing_intents:
+  - id: GetLocationVoicemail
+    intent: Get a location's voicemail settings
+    question: Is voicemail transcription turned on for a location?
+  - id: UpdateLocationVoicemail
+    intent: Enable voicemail transcription for a location
+    question: How do I turn on voicemail transcription for a location?
+  - id: GetVoicePortal
+    intent: Get a location's voice portal settings
+    question: What voice portal settings does a location have?
+  - id: UpdateVoicePortal
+    intent: Update a location's voice portal settings
+    question: How do I change the voice portal passcode for a location?
+  - id: GetVoicePortalPasscodeRule
+    intent: Get a location's voice portal passcode rules
+    question: What complexity requirements must a voice portal passcode meet at a location?
+  - id: ListVoicemailGroup
+    intent: List voicemail groups
+    question: Which shared voicemail and inbound fax boxes exist in the organization?
+  - id: GetLocationVoicemailGroup
+    intent: Get a location's voicemail group
+    question: What are the settings of one voicemail group at a location?
+  - id: ModifyLocationVoicemailGroup
+    intent: Update a location's voicemail group
+    question: How do I change the passcode of a location voicemail group?
+  phrasing_ops: 13
   slug: webex-location-call-settings-voicemail-api
-- description: The Locations API from Webex — 4 operation(s) for locations.
-  name: Webex Locations API
-  slug: webex-locations-api
 - description: The Meeting Polls API from Webex — 3 operation(s) for meeting polls.
   name: Webex Meeting Polls API
+  phrasing_intents:
+  - id: ListMeetingPolls
+    intent: List the polls in a meeting
+    question: What polls were run in a meeting?
+  - id: GetMeetingPollResults
+    intent: Get poll results for a meeting
+    question: How did attendees vote in a meeting's polls?
+  - id: ListRespondentsOfAQuestion
+    intent: List who answered a poll question
+    question: Who voted in a particular poll question?
+  phrasing_ops: 3
   slug: webex-meeting-polls-api
 - description: The Meeting Q and A API from Webex — 2 operation(s) for meeting q and a.
   name: Webex Meeting Q and A API
+  phrasing_intents:
+  - id: ListMeetingQAndA
+    intent: List a meeting's Q&A
+    question: What questions and answers were collected in a finished meeting?
+  - id: ListAnswersOfAQuestion
+    intent: List answers to one meeting question
+    question: How was a specific question in a meeting answered?
+  phrasing_ops: 2
   slug: webex-meeting-q-and-a-api
-- description: The Meeting Qualities API from Webex — 1 operation(s) for meeting qualities.
-  name: Webex Meeting Qualities API
-  slug: webex-meeting-qualities-api
 - description: The Meetings API from Webex — 30 operation(s) for meetings.
   name: Webex Meetings API
+  phrasing_intents:
+  - id: adminGetMeetingById
+    intent: Get a meeting as an admin
+    question: Can an admin see the password of a meeting?
+  - id: adminListMeetings
+    intent: Find meetings by number or web link
+    question: How do I find a meeting by its web link?
+  - id: listGroupMeetings
+    intent: List a user's meetings
+    question: Which meetings does a particular user host?
+  - id: patchGroupMeeting
+    intent: Update a meeting's details
+    question: How do I change a meeting's password?
+  - id: updateGroupMeetingControl
+    intent: Start, stop or pause a meeting's recording
+    question: How do I start recording a meeting?
+  - id: createMeeting
+    intent: Schedule a meeting
+    question: How do I schedule a meeting for a room?
+  - id: listMeetings
+    intent: List meetings
+    question: Which meetings are scheduled for a given room?
+  - id: getMeetingById
+    intent: Get a meeting's details
+    question: What are the details of a meeting?
+  phrasing_ops: 48
   slug: webex-meetings-api
 - description: The Meetings Summary Report API from Webex — 2 operation(s) for meetings summary report.
   name: Webex Meetings Summary Report API
+  phrasing_intents:
+  - id: ListMeetingUsageReports
+    intent: List meeting usage reports for a site
+    question: How many meetings were hosted on my Webex site last month?
+  - id: ListMeetingAttendeeReports
+    intent: List meeting attendee reports
+    question: Who attended a particular meeting hosted on my site?
+  phrasing_ops: 2
   slug: webex-meetings-summary-report-api
 - description: The Memberships API from Webex — 2 operation(s) for memberships.
   name: Webex Memberships API
+  phrasing_intents:
+  - id: ListMemberships
+    intent: List who belongs to a room
+    question: Who are the members of a room?
+  - id: CreateAMembership
+    intent: Add someone to a room
+    question: How do I add a person to a room by email?
+  - id: GetMembershipDetails
+    intent: Get a room membership
+    question: What role does a specific person have in a room?
+  - id: UpdateAMembership
+    intent: Change a room membership
+    question: How do I make someone a room moderator?
+  - id: DeleteAMembership
+    intent: Remove someone from a room
+    question: How do I remove a person from a room?
+  phrasing_ops: 5
   slug: webex-memberships-api
-- description: The Messages API from Webex — 4 operation(s) for messages.
-  name: Webex Messages API
-  slug: webex-messages-api
 - description: The Mode Management API from Webex — 9 operation(s) for mode management.
   name: Webex Mode Management API
+  phrasing_intents:
+  - id: getModeManagementFeatures
+    intent: List mode management features I manage
+    question: Which Auto Attendants, Call Queues and Hunt Groups am I a mode manager for?
+  - id: getCommonModes
+    intent: Find common operating modes across features
+    question: Which operating modes exist in common across several of my features?
+  - id: switchModeMultipleFeatures
+    intent: Switch several features to the same mode
+    question: How do I switch all my Auto Attendants and Call Queues to Holiday mode at once?
+  - id: getModeManagementFeature
+    intent: Get the current mode of a feature
+    question: What operating mode is my Auto Attendant in right now?
+  - id: getNormalOperationMode
+    intent: Get a feature's scheduled operating mode
+    question: What operating mode should my feature be in according to its schedule?
+  - id: getOperatingMode
+    intent: Get details of an operating mode
+    question: What does a specific operating mode on a feature do?
+  - id: switchToNormalOperation
+    intent: Return a feature to its scheduled mode
+    question: How do I undo a manual mode change and go back to the schedule?
+  - id: switchModeForFeature
+    intent: Switch a single feature to a mode
+    question: How do I temporarily put one Auto Attendant into After-Hours mode?
+  phrasing_ops: 9
   slug: webex-mode-management-api
 - description: The Multimedia Profile API from Webex — 7 operation(s) for multimedia profile.
   name: Webex Multimedia Profile API
+  phrasing_intents:
+  - id: getAllConfig_6
+    intent: List multimedia profiles (legacy)
+    question: What multimedia profiles are configured in my contact center?
+  - id: createConfig_11
+    intent: Create a multimedia profile
+    question: How do I cap how many chat, email and social contacts an agent can handle?
+  - id: saveAllConfig_10
+    intent: Create, update or delete multimedia profiles in bulk
+    question: Can I bulk create or update several multimedia profiles at once?
+  - id: bulkExport_10
+    intent: Export all multimedia profiles
+    question: How do I export every multimedia profile in my organization?
+  - id: purgeInactiveConfig_5
+    intent: Purge inactive multimedia profiles
+    question: How do I clean up multimedia profiles older than the retention interval?
+  - id: getConfig_12
+    intent: Get a multimedia profile
+    question: What chat, email and social limits does a specific multimedia profile have?
+  - id: updateConfig_12
+    intent: Update a multimedia profile
+    question: How do I change the chat and email limits on an existing multimedia profile?
+  - id: deleteConfig_11
+    intent: Delete a multimedia profile
+    question: How do I delete a multimedia profile I no longer use?
+  phrasing_ops: 10
   slug: webex-multimedia-profile-api
 - description: The Notification API from Webex — 1 operation(s) for notification.
   name: Webex Notification API
+  phrasing_intents:
+  - id: subscribeNotificationRoute
+    intent: Subscribe to contact center notifications
+    question: How do I register for a WebSocket session to receive contact center notifications?
+  phrasing_ops: 1
   slug: webex-notification-api
 - description: The Numbers API from Webex — 8 operation(s) for numbers.
   name: Webex Numbers API
+  phrasing_intents:
+  - id: AddPhoneNumbersToALocation
+    intent: Add phone numbers to a location
+    question: How do I add new DID or toll-free numbers to a location?
+  - id: ManageNumberStateInALocation
+    intent: Activate or deactivate phone numbers in a location
+    question: How do I deactivate several phone numbers in a location at once?
+  - id: RemovePhoneNumbersFromALocation
+    intent: Remove phone numbers from a location
+    question: How do I remove phone numbers from a location?
+  - id: ValidatePhoneNumbers
+    intent: Check phone number availability
+    question: Are these phone numbers still available to add to a location?
+  - id: GetPhoneNumbersForAnOrganizationWithGivenCriteria
+    intent: List an organization's phone numbers
+    question: Which phone numbers in my organization are assigned to a location?
+  - id: ListManageNumbersJobs
+    intent: List pending number move jobs
+    question: Which number move jobs are still running in my organization?
+  - id: InitiateNumberJobs
+    intent: Move numbers between locations or change usage type
+    question: How do I move unassigned numbers from one location to another?
+  - id: GetManageNumbersJobStatus
+    intent: Check a number move job's status
+    question: Has my number move job finished?
+  phrasing_ops: 11
   slug: webex-numbers-api
 - description: The Organization Contacts API from Webex — 5 operation(s) for organization contacts.
   name: Webex Organization Contacts API
+  phrasing_intents:
+  - id: CreateAContact
+    intent: Create an organization contact
+    question: How do I add a new person to my organization's contact directory?
+  - id: GetAContact
+    intent: Get an organization contact
+    question: What details are stored for a specific organization contact?
+  - id: UpdateAContact
+    intent: Update an organization contact
+    question: How do I change a contact's phone number or email in the directory?
+  - id: DeleteAContact
+    intent: Delete an organization contact
+    question: How do I remove someone from my organization's contact directory?
+  - id: ListContacts
+    intent: List organization contacts
+    question: Which contacts are in my organization?
+  - id: BulkCreateOrUpdateContacts
+    intent: Create or update contacts in bulk
+    question: Can I add many contacts to the directory at once?
+  - id: BulkDeleteContacts
+    intent: Delete contacts in bulk
+    question: How do I remove several contacts from the directory at once?
+  phrasing_ops: 7
   slug: webex-organization-contacts-api
 - description: The Organizations API from Webex — 2 operation(s) for organizations.
   name: Webex Organizations API
+  phrasing_intents:
+  - id: ListOrganizations
+    intent: List my organizations
+    question: Which Webex organizations can my account see?
+  - id: GetOrganizationDetails
+    intent: Get an organization's details
+    question: What are the details of a specific organization?
+  - id: DeleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  phrasing_ops: 3
   slug: webex-organizations-api
 - description: The Outdial ANI API from Webex — 11 operation(s) for outdial ani.
   name: Webex Outdial ANI API
+  phrasing_intents:
+  - id: getAllConfigOutdialANI
+    intent: List outdial ANIs (legacy)
+    question: How do I list the outdial ANIs in an organization with the older outdial-ani path?
+  - id: createConfigOutdialANI
+    intent: Create an outdial ANI
+    question: How do I add a new outdial ANI to an organization?
+  - id: saveAllConfigOutdialANI
+    intent: Bulk create, update or delete outdial ANIs
+    question: How do I create or update many outdial ANIs in one request?
+  - id: getAllConfigWithMetaDataOutDialANIEntry2
+    intent: List outdial ANI entries (legacy)
+    question: How do I list the entries of an outdial ANI with the older outdial-ani path?
+  - id: getConfigOutdialANI
+    intent: Get an outdial ANI
+    question: How do I look up one outdial ANI by ID?
+  - id: updateConfigOutdialANI
+    intent: Update an outdial ANI
+    question: How do I change the ANI entries on an existing outdial ANI?
+  - id: deleteConfigOutdialANI
+    intent: Delete an outdial ANI
+    question: How do I remove an outdial ANI from an organization?
+  - id: getIncomingReferencesOutdialANI
+    intent: Find what references an outdial ANI
+    question: Which other objects in my contact center reference a given outdial ANI?
+  phrasing_ops: 16
   slug: webex-outdial-ani-api
 - description: The Overrides API from Webex — 5 operation(s) for overrides.
   name: Webex Overrides API
+  phrasing_intents:
+  - id: getAllConfig_4
+    intent: List overrides in an org (legacy)
+    question: How do I list overrides in an organization with the older overrides endpoint?
+  - id: createConfig_6
+    intent: Create an overrides profile
+    question: How do I set work hours overrides for a contact center?
+  - id: saveAllConfig_5
+    intent: Bulk save overrides
+    question: Can I create, update or delete overrides in one bulk request?
+  - id: getConfig_6
+    intent: Get an overrides profile
+    question: How do I read one overrides profile by ID?
+  - id: updateConfig_6
+    intent: Update an overrides profile
+    question: How do I change the work hours overrides on an existing profile?
+  - id: deleteConfig_6
+    intent: Delete an overrides profile
+    question: How do I delete an overrides profile?
+  - id: getIncomingReferences_5
+    intent: List entities referencing an overrides profile
+    question: Which entities reference a particular overrides profile?
+  - id: getAllConfigWithMetaData_7
+    intent: List overrides with metadata (v2)
+    question: How do I list overrides with metadata using the v2 endpoint?
+  phrasing_ops: 8
   slug: webex-overrides-api
 - description: The Participants API from Webex — 6 operation(s) for participants.
   name: Webex Participants API
+  phrasing_intents:
+  - id: ListMeetingParticipants
+    intent: List participants in a meeting
+    question: Who joined a Webex meeting and when?
+  - id: QueryMeetingParticipantsWithEmail
+    intent: Find meeting participants by email
+    question: Can I look up who attended a meeting by email?
+  - id: GetMeetingParticipantDetails
+    intent: Get a participant of a meeting
+    question: How do I see a person's details in a scheduled Webex meeting?
+  - id: UpdateAParticipant
+    intent: Mute, admit or expel a meeting participant
+    question: How do I mute a noisy participant in a live meeting?
+  - id: AdmitParticipants
+    intent: Admit several participants at once
+    question: Can I admit a batch of people from the lobby in one call?
+  - id: CallOutASIPParticipant
+    intent: Call a SIP participant into a meeting
+    question: How do I invite a phone participant to a Webex meeting?
+  - id: CancelCallingOutASIPParticipant
+    intent: Cancel calling a SIP participant
+    question: Can I stop a call-out to a SIP participant before they answer?
+  phrasing_ops: 7
   slug: webex-participants-api
 - description: The Partner Administrators API from Webex — 5 operation(s) for partner administrators.
   name: Webex Partner Administrators API
+  phrasing_intents:
+  - id: GetAllCustomersManagedByAPartnerAdmin
+    intent: List customers a partner admin manages
+    question: Which customer organizations does a given partner admin manage?
+  - id: GetAllPartnerAdminsAssignedToACustomer
+    intent: List partner admins on a customer
+    question: Who are the partner admins assigned to a customer organization?
+  - id: AssignPartnerAdminToACustomer
+    intent: Assign a partner admin to a customer
+    question: How do I give a partner admin access to a customer organization?
+  - id: UnassignPartnerAdminFromACustomer
+    intent: Remove a partner admin from a customer
+    question: How do I take a partner admin's access away from a customer?
+  - id: RevokeAllPartnerAdminRolesForAGivenPersonID
+    intent: Revoke all partner admin roles from a user
+    question: How do I revoke a user's partner administrator roles across all customers?
+  phrasing_ops: 5
   slug: webex-partner-administrators-api
-- description: The Partner Reports/Templates API from Webex — 3 operation(s) for partner reports/templates.
-  name: Webex Partner Reports/Templates API
-  slug: webex-partner-reports-templates-api
 - description: The Partner Tags API from Webex — 7 operation(s) for partner tags.
   name: Webex Partner Tags API
+  phrasing_intents:
+  - id: RetrieveAllCustomerTags
+    intent: List tags used by customer organizations
+    question: Which tags are currently assigned to any customer organization?
+  - id: CreateOrReplaceExistingCustomerTagsWithTheProvidedOnes
+    intent: Assign tags to a customer organization
+    question: How do I tag a customer organization for reporting?
+  - id: GetCustomerOrganization'sTags
+    intent: Get tags on a customer organization
+    question: What tags are assigned to a customer organization?
+  - id: FetchAllCustomersForAGivenSetOfTags
+    intent: Find customer organizations matching tags
+    question: Which customer organizations carry a given tag?
+  - id: CreateOrReplaceExistingSubscriptionTagsWithTheProvidedOnes
+    intent: Assign tags to a customer subscription
+    question: How do I tag a specific subscription of a customer organization?
+  - id: SubscriptionListOnAGivenTagNameOrASetOfTags
+    intent: List customer subscriptions tagged with a name
+    question: Which subscriptions carry a given tag?
+  - id: FetchASubscription
+    intent: Get a customer subscription with its tags
+    question: What are the tags on a specific subscription of a customer organization?
+  phrasing_ops: 7
   slug: webex-partner-tags-api
-- description: The People API from Webex — 3 operation(s) for people.
-  name: Webex People API
-  slug: webex-people-api
 - description: The Preferences API from Webex — 9 operation(s) for preferences.
   name: Webex Preferences API
+  phrasing_intents:
+  - id: GetMeetingPreferenceDetails
+    intent: Get a user's meeting preferences
+    question: What meeting preferences are set for a user?
+  - id: GetPersonalMeetingRoomOptions
+    intent: Get a user's Personal Meeting Room options
+    question: What Personal Meeting Room options does a user have?
+  - id: UpdatePersonalMeetingRoomOptions
+    intent: Update a user's Personal Meeting Room options
+    question: How do I change the Personal Meeting Room PIN and auto-lock settings?
+  - id: GetAudioOptions
+    intent: Get a user's audio options
+    question: What audio options are set for a user?
+  - id: UpdateAudioOptions
+    intent: Update a user's audio options
+    question: How do I change a user's default audio type and office phone number?
+  - id: GetVideoOptions
+    intent: Get a user's video options
+    question: What video options are set for a user?
+  - id: UpdateVideoOptions
+    intent: Update a user's video options
+    question: How do I change a user's default video device?
+  - id: GetSchedulingOptions
+    intent: Get a user's meeting scheduling options
+    question: What scheduling options are set for a user?
+  phrasing_ops: 14
   slug: webex-preferences-api
 - description: The PSTN API from Webex — 6 operation(s) for pstn.
   name: Webex PSTN API
+  phrasing_intents:
+  - id: RetrievePSTNConnectionOptionsForALocation
+    intent: List PSTN connection options for a location
+    question: Which PSTN providers can I choose for a location?
+  - id: SetupPSTNConnectionForALocation
+    intent: Set up or update a location's PSTN connection
+    question: How do I change the PSTN provider for a location?
+  - id: RetrievePSTNConnectionForALocation
+    intent: Get the PSTN connection configured for a location
+    question: What PSTN provider is currently configured for a location?
+  - id: updateEmergencyAddressForPhoneNumber
+    intent: Update a phone number's emergency address
+    question: How do I set the emergency address for a phone number?
+  - id: emergencyAddressLookup
+    intent: Check whether an emergency address is valid
+    question: Is this address valid for emergency services?
+  - id: getModifiableNumbers
+    intent: List numbers eligible for a PSTN action at a location
+    question: Which phone numbers at a location can be reassigned or changed?
+  - id: performNumbersAction
+    intent: Change the usage type of PSTN numbers
+    question: How do I change several phone numbers from standard to service or emergency location?
+  - id: addEmergencyAddressToLocation
+    intent: Add an emergency address to a location
+    question: How do I add a new emergency address to a location?
+  phrasing_ops: 9
   slug: webex-pstn-api
 - description: The Queues API from Webex — 1 operation(s) for queues.
   name: Webex Queues API
+  phrasing_intents:
+  - id: getDocumentByQueryParam_1
+    intent: Get queue statistics for a time range
+    question: How many contacts entered and were handled in my queues over the last hour?
+  phrasing_ops: 1
   slug: webex-queues-api
 - description: The Realtime API from Webex — 1 operation(s) for realtime.
   name: Webex Realtime API
+  phrasing_intents:
+  - id: subscribeRealtimeRoute
+    intent: Subscribe to contact center realtime events
+    question: How do I start receiving contact center realtime events over a WebSocket?
+  phrasing_ops: 1
   slug: webex-realtime-api
-- description: The Recording Report API from Webex — 4 operation(s) for recording report.
-  name: Webex Recording Report API
-  slug: webex-recording-report-api
-- description: The Recordings API from Webex — 11 operation(s) for recordings.
-  name: Webex Recordings API
-  slug: webex-recordings-api
 - description: The Report Templates API from Webex — 1 operation(s) for report templates.
   name: Webex Report Templates API
+  phrasing_intents:
+  - id: ListReportTemplates
+    intent: List report templates
+    question: Which report templates can I generate for my organization?
+  phrasing_ops: 1
   slug: webex-report-templates-api
-- description: The Reports API from Webex — 2 operation(s) for reports.
-  name: Webex Reports API
-  slug: webex-reports-api
 - description: 'The Reports: Detailed Call History API from Webex — 2 operation(s) for reports: detailed call history.'
   name: 'Webex Reports: Detailed Call History API'
+  phrasing_intents:
+  - id: getDetailedCallHistory
+    intent: Get detailed call history for a time range
+    question: How do I pull detailed call history for a specific date range?
+  - id: getLiveStreamDetailedCallHistory
+    intent: Stream detailed call history as it arrives
+    question: Can I get detailed call history as it is inserted into the cloud?
+  phrasing_ops: 2
   slug: webex-reports-detailed-call-history-api
 - description: The Resource Collection API from Webex — 6 operation(s) for resource collection.
   name: Webex Resource Collection API
+  phrasing_intents:
+  - id: createResourceCollection
+    intent: Create a resource collection
+    question: How do I group resources into a collection?
+  - id: bulkPatchResourceCollections
+    intent: Update several resource collections at once
+    question: Can I change properties of many resource collections in one call?
+  - id: updateResourceToResourceCollection
+    intent: Assign a resource to its default collection
+    question: How do I put a resource that has no collection into its default resource collection?
+  - id: getResourceCollectionById
+    intent: Get a resource collection
+    question: What resources are in a particular collection?
+  - id: updateResourceCollection
+    intent: Update a resource collection
+    question: How do I rename or change a resource collection?
+  - id: deleteResourceCollection
+    intent: Delete a resource collection
+    question: How do I delete a resource collection?
+  - id: getIncomingReferencesForResourceCollection
+    intent: List entities that reference a collection
+    question: Which other entities point to a given resource collection?
+  - id: getAllResourceCollections
+    intent: List resource collections
+    question: What resource collections exist in my organization?
+  phrasing_ops: 8
   slug: webex-resource-collection-api
 - description: The Resource Group Memberships API from Webex — 3 operation(s) for resource group memberships.
   name: Webex Resource Group Memberships API
+  phrasing_intents:
+  - id: ListResourceGroupMemberships
+    intent: List resource group memberships (legacy)
+    question: Which users and workspaces are members of resource groups in my organization?
+  - id: listResourceGroupMembershipsV2
+    intent: List resource group memberships by entity type
+    question: Can I filter resource group memberships by user or workspace?
+  - id: GetResourceGroupMembershipDetails
+    intent: Get a resource group membership
+    question: What resource group and license does a membership belong to?
+  - id: UpdateAResourceGroupMembership
+    intent: Move a resource group membership to another group
+    question: Can I change which resource group a membership belongs to?
+  phrasing_ops: 4
   slug: webex-resource-group-memberships-api
 - description: The Resource Groups API from Webex — 2 operation(s) for resource groups.
   name: Webex Resource Groups API
+  phrasing_intents:
+  - id: ListResourceGroups
+    intent: List resource groups
+    question: Which resource groups exist in my organization?
+  - id: GetResourceGroupDetails
+    intent: Get a resource group's details
+    question: What are the details of a resource group?
+  phrasing_ops: 2
   slug: webex-resource-groups-api
 - description: The Roles API from Webex — 2 operation(s) for roles.
   name: Webex Roles API
+  phrasing_intents:
+  - id: ListRoles
+    intent: List admin roles
+    question: Which admin roles can I assign to users?
+  - id: GetRoleDetails
+    intent: Get a role's details
+    question: What permissions does a particular role grant?
+  phrasing_ops: 2
   slug: webex-roles-api
 - description: The Room Tabs API from Webex — 2 operation(s) for room tabs.
   name: Webex Room Tabs API
+  phrasing_intents:
+  - id: ListRoomTabs
+    intent: List tabs in a room
+    question: Which tabs are added to a Webex room?
+  - id: CreateARoomTab
+    intent: Add a tab to a room
+    question: How do I add a new tab to a Webex room?
+  - id: GetRoomTabDetails
+    intent: Get a room tab's details
+    question: What URL and name does a room tab have?
+  - id: UpdateARoomTab
+    intent: Change a room tab's URL
+    question: How do I point an existing room tab at a new URL?
+  - id: DeleteARoomTab
+    intent: Remove a room tab
+    question: How do I remove a tab from a room?
+  phrasing_ops: 5
   slug: webex-room-tabs-api
 - description: The Rooms API from Webex — 3 operation(s) for rooms.
   name: Webex Rooms API
+  phrasing_intents:
+  - id: ListRooms
+    intent: List rooms I belong to
+    question: Which Webex Teams rooms do I belong to?
+  - id: CreateARoom
+    intent: Create a room
+    question: How do I create a new room for a team?
+  - id: GetRoomDetails
+    intent: Get a room's details
+    question: What is the title and description of a room?
+  - id: UpdateARoom
+    intent: Rename or reclassify a room
+    question: How do I rename an existing room?
+  - id: DeleteARoom
+    intent: Delete a room
+    question: How do I delete a room?
+  - id: GetRoomMeetingDetails
+    intent: Get a room's meeting details
+    question: How do I get the SIP address and dial-in numbers for a room's meeting?
+  phrasing_ops: 6
   slug: webex-rooms-api
 - description: The SCIM 2 Groups API from Webex — 3 operation(s) for scim 2 groups.
   name: Webex SCIM 2 Groups API
+  phrasing_intents:
+  - id: CreateAGroup
+    intent: Create a SCIM group
+    question: How do I create a new SCIM group?
+  - id: SearchGroups
+    intent: Search SCIM groups in an organization
+    question: Which SCIM groups exist in my organization?
+  - id: GetAGroup
+    intent: Get a SCIM group
+    question: What are the details of a SCIM group?
+  - id: UpdateAGroupWithPUT
+    intent: Replace a SCIM group's members
+    question: How do I overwrite all members of a SCIM group?
+  - id: UpdateAGroupWithPATCH
+    intent: Patch a SCIM group's attributes
+    question: Can I change only a few attributes of a SCIM group?
+  - id: DeleteAGroup
+    intent: Delete a SCIM group
+    question: How do I remove a SCIM group?
+  - id: GetGroupMembers
+    intent: List a SCIM group's members
+    question: Who are the members of a SCIM group?
+  phrasing_ops: 7
   slug: webex-scim-2-groups-api
 - description: The SCIM 2 Schemas API from Webex — 3 operation(s) for scim 2 schemas.
   name: Webex SCIM 2 Schemas API
+  phrasing_intents:
+  - id: GetGroupSchema
+    intent: Get the SCIM group schema
+    question: What attributes does the SCIM group schema define?
+  - id: GetUserSchema
+    intent: Get the SCIM user schema
+    question: What attributes does the SCIM user schema define?
+  - id: GetSchemaUsingGroupSchemaID
+    intent: Get a SCIM schema by ID
+    question: How do I fetch a specific SCIM schema by its ID?
+  phrasing_ops: 3
   slug: webex-scim-2-schemas-api
 - description: The SCIM 2 Users API from Webex — 3 operation(s) for scim 2 users.
   name: Webex SCIM 2 Users API
+  phrasing_intents:
+  - id: CreateAUser
+    intent: Create a user in an organization
+    question: How do I provision a new user in my organization?
+  - id: SearchUsers
+    intent: Search users in an organization
+    question: How do I find users in my Webex organization by email?
+  - id: GetAUser
+    intent: Get a user
+    question: How do I look up one user's details by ID?
+  - id: UpdateAUserWithPUT
+    intent: Replace a user's details
+    question: How do I overwrite a user's profile with a full update?
+  - id: UpdateAUserWithPATCH
+    intent: Patch a user's details
+    question: How do I change just a user's email address without resending everything?
+  - id: DeleteAUser
+    intent: Delete a user
+    question: How do I remove a user from my organization?
+  - id: GetMe
+    intent: Get my own user profile
+    question: How do I see my own user details with my access token?
+  phrasing_ops: 7
   slug: webex-scim-2-users-api
 - description: The Search API from Webex — 1 operation(s) for search.
   name: Webex Search API
+  phrasing_intents:
+  - id: getSearchResults
+    intent: Search Webex Contact Center tasks with GraphQL
+    question: Can I pull task records for a specific time window from the contact center search API?
+  phrasing_ops: 1
   slug: webex-search-api
 - description: The Security Audit Events API from Webex — 1 operation(s) for security audit events.
   name: Webex Security Audit Events API
+  phrasing_intents:
+  - id: ListSecurityAuditEvents
+    intent: List security audit events
+    question: Who signed in or out of our organization recently?
+  phrasing_ops: 1
   slug: webex-security-audit-events-api
 - description: The Send Activation Email API from Webex — 3 operation(s) for send activation email.
   name: Webex Send Activation Email API
+  phrasing_intents:
+  - id: InitiateBulkActivationEmailResendJob
+    intent: Resend activation emails to all users
+    question: How do I send activation emails to every user in an organization at once?
+  - id: GetBulkActivationEmailResendJobStatus
+    intent: Check a bulk activation email resend job
+    question: Has the activation email resend job finished?
+  - id: GetBulkActivationEmailResendJobErrors
+    intent: List errors from an activation email resend job
+    question: Which users failed to receive their activation email?
+  phrasing_ops: 3
   slug: webex-send-activation-email-api
 - description: Operations for managing Service App access tokens
   name: Webex Service Apps API
+  phrasing_intents:
+  - id: createServiceAppAccessToken
+    intent: Get a token for a service app
+    question: How does a service app get an access token after being authorized?
+  phrasing_ops: 1
   slug: webex-service-apps-api
 - description: The Session Types API from Webex — 2 operation(s) for session types.
   name: Webex Session Types API
+  phrasing_intents:
+  - id: ListSiteSessionTypes
+    intent: List a site's meeting session types
+    question: What session types are available for a Webex site?
+  - id: ListUserSessionType
+    intent: List a user's meeting session types
+    question: Which session types are available to a user?
+  - id: UpdateUserSessionTypes
+    intent: Assign meeting session types to a user
+    question: How do I give a user specific session types?
+  phrasing_ops: 3
   slug: webex-session-types-api
 - description: The Settings API from Webex — 2 operation(s) for settings.
   name: Webex Settings API
+  phrasing_intents:
+  - id: GetAnOrganizationSetting
+    intent: Get an organization setting
+    question: What is a particular setting value for my organization?
+  - id: CreateOrUpdateAnOrganizationSetting
+    intent: Set an organization setting
+    question: How do I change a setting value for my whole organization?
+  phrasing_ops: 2
   slug: webex-settings-api
-- description: The Site API from Webex — 8 operation(s) for site.
-  name: Webex Site API
-  slug: webex-site-api
 - description: The Skill API from Webex — 7 operation(s) for skill.
   name: Webex Skill API
+  phrasing_intents:
+  - id: getAllConfig_2
+    intent: List skills in an organization (legacy)
+    question: How do I list all skills in an organization using the older v1 endpoint?
+  - id: createConfig_3
+    intent: Create a skill
+    question: How do I add a new skill to an organization?
+  - id: saveAllConfig_2
+    intent: Bulk create, update or delete skills
+    question: Can I create, update or delete several skills in one request?
+  - id: populateJsonAttributesByOrgIdAndSkillId
+    intent: Populate a skill's JSON attributes
+    question: How do I populate the JSON attributes field for a skill?
+  - id: purgeInactiveConfig_2
+    intent: Purge inactive skills
+    question: How do I remove skills that have been inactive for a while?
+  - id: getConfig_3
+    intent: Get a skill by ID
+    question: How do I look up one skill by its ID?
+  - id: updateConfig_3
+    intent: Update a skill
+    question: How do I change an existing skill's configuration?
+  - id: deleteConfig_3
+    intent: Delete a skill
+    question: How do I delete a skill?
+  phrasing_ops: 10
   slug: webex-skill-api
 - description: The Skill Profile API from Webex — 5 operation(s) for skill profile.
   name: Webex Skill Profile API
+  phrasing_intents:
+  - id: getAllConfig_3
+    intent: List skill profiles (legacy)
+    question: What skill profiles exist in my contact center org?
+  - id: createConfig_4
+    intent: Create a skill profile
+    question: How do I add a new skill profile to a contact center org?
+  - id: saveAllConfig_3
+    intent: Bulk save skill profiles
+    question: Can I create, update or delete several skill profiles in one call?
+  - id: getConfig_4
+    intent: Get a skill profile
+    question: How do I look up one skill profile by ID?
+  - id: updateConfig_4
+    intent: Update a skill profile
+    question: How do I change an existing skill profile?
+  - id: deleteConfig_4
+    intent: Delete a skill profile
+    question: How do I remove a skill profile from a contact center org?
+  - id: getIncomingReferences_3
+    intent: List entities that reference a skill profile
+    question: Which other contact center entities reference a given skill profile?
+  - id: getAllConfigWithMetaData_5
+    intent: List skill profiles (v2)
+    question: What skill profiles exist in my contact center org using the v2 API?
+  phrasing_ops: 8
   slug: webex-skill-profile-api
 - description: APIs for Slido Secure Premium integration with Webex Meetings.
   name: Webex Slido Secure Premium API
+  phrasing_intents:
+  - id: listComplianceEvents
+    intent: List Slido Secure Premium compliance events
+    question: Who created or modified a poll in a Slido Secure Premium session?
+  phrasing_ops: 1
   slug: webex-slidosecurepremium-api
 - description: The Subscriptions API from Webex — 6 operation(s) for subscriptions.
   name: Webex Subscriptions API
+  phrasing_intents:
+  - id: getSubscriptionByOrgId
+    intent: List V1 event subscriptions
+    question: Which V1 event subscriptions exist in my organization?
+  - id: createSubscription
+    intent: Register a V1 event subscription
+    question: How do I register a webhook subscription to receive event notifications?
+  - id: getSubscriptionById
+    intent: Get a V1 event subscription
+    question: What events and destination does a specific V1 subscription listen to?
+  - id: deleteSubscriptionById
+    intent: Delete a V1 event subscription
+    question: How do I stop a V1 subscription from receiving events?
+  - id: updateSubscriptionById
+    intent: Update a V1 event subscription
+    question: Can I change the destination URL of an existing V1 subscription?
+  - id: getAllEventTypes
+    intent: List V1 event types
+    question: Which event types can I subscribe to with the V1 API?
+  - id: getSubscriptionByOrgIdV2
+    intent: List V2 event subscriptions
+    question: Which V2 event subscriptions exist in my organization?
+  - id: createSubscriptionWithV2
+    intent: Register a V2 event subscription
+    question: How do I register a webhook subscription for a specific resource version?
+  phrasing_ops: 12
   slug: webex-subscriptions-api
 - description: The Summaries API from Webex — 3 operation(s) for summaries.
   name: Webex Summaries API
+  phrasing_intents:
+  - id: getSummaryByMeetingID
+    intent: Get a meeting summary by meeting ID
+    question: Can I get the summary of a meeting I hosted?
+  - id: getSummaryForComplianceOfficer
+    intent: List summaries for a compliance officer
+    question: Can a compliance officer see summaries that were deleted?
+  - id: deleteSummary
+    intent: Delete a meeting summary
+    question: Can a deleted meeting summary be recovered?
+  phrasing_ops: 3
   slug: webex-summaries-api
 - description: The Tasks API from Webex — 21 operation(s) for tasks.
   name: Webex Tasks API
+  phrasing_intents:
+  - id: CreateTaskRoute
+    intent: Create a contact center task
+    question: How do I create a callback task for a customer?
+  - id: searchTasks
+    intent: List contact center tasks
+    question: Which inbound and outbound tasks are open or closed in my contact center?
+  - id: PatchTaskRoute
+    intent: Update a contact center task
+    question: How do I update the attributes of an existing contact center task?
+  - id: acceptTaskRoute
+    intent: Accept a contact center task
+    question: How do I accept an inbound or outbound contact center task?
+  - id: endTaskRoute
+    intent: End a contact center task
+    question: How do I end a contact center task when the conversation is over?
+  - id: agentWrapUpRoute
+    intent: Wrap up a contact center task
+    question: How do I end a call and select a wrap-up reason?
+  - id: agentHoldRoute
+    intent: Hold a contact center task
+    question: How do I put a contact center call on hold?
+  - id: agentUnHoldRoute
+    intent: Resume a held contact center task
+    question: How do I resume a call that was on hold?
+  phrasing_ops: 24
   slug: webex-tasks-api
 - description: The Team API from Webex — 6 operation(s) for team.
   name: Webex Team API
+  phrasing_intents:
+  - id: getAllConfigTeam
+    intent: List contact center teams (legacy)
+    question: Which contact center teams exist in my organization?
+  - id: createConfigTeam
+    intent: Create a contact center team
+    question: How do I create a new team for contact center agents?
+  - id: saveAllConfigTeam
+    intent: Create, update or delete teams in bulk
+    question: Can I bulk create, update or delete several teams at once?
+  - id: purgeInactiveConfigTeam
+    intent: Purge inactive contact center teams
+    question: How do I remove teams that have been inactive for a while?
+  - id: getConfigTeam
+    intent: Get a contact center team
+    question: What are the details of one contact center team?
+  - id: updateConfigTeam
+    intent: Update a contact center team
+    question: How do I rename or reconfigure an existing team?
+  - id: deleteConfigTeam
+    intent: Delete a contact center team
+    question: How do I delete a team I no longer use?
+  - id: getIncomingReferencesTeam
+    intent: List entities that reference a team
+    question: Which queues or users reference a given team?
+  phrasing_ops: 9
   slug: webex-team-api
 - description: The Team Memberships API from Webex — 2 operation(s) for team memberships.
   name: Webex Team Memberships API
+  phrasing_intents:
+  - id: listTeamMemberships
+    intent: List members of a team
+    question: Who are the members of a team?
+  - id: createTeamMembership
+    intent: Add a person to a team
+    question: How do I add a person to a team by email?
+  - id: GetTeamMembershipDetails
+    intent: Get a team membership
+    question: What are the details of one team membership?
+  - id: UpdateATeamMembership
+    intent: Make someone a team moderator
+    question: How do I promote a team member to moderator?
+  - id: DeleteATeamMembership
+    intent: Remove a team member
+    question: How do I remove someone from a team?
+  phrasing_ops: 5
   slug: webex-team-memberships-api
 - description: The Teams API from Webex — 2 operation(s) for teams.
   name: Webex Teams API
+  phrasing_intents:
+  - id: ListTeams
+    intent: List the teams I belong to
+    question: Which Webex Teams do I belong to?
+  - id: CreateATeam
+    intent: Create a team
+    question: How do I create a new team?
+  - id: GetTeamDetails
+    intent: Get a team's details
+    question: What are the details of a team I know the ID of?
+  - id: UpdateATeam
+    intent: Rename or redescribe a team
+    question: How do I rename an existing team?
+  - id: DeleteATeam
+    intent: Delete a team
+    question: How do I delete a team?
+  phrasing_ops: 5
   slug: webex-teams-api
 - description: The Telephony API from Webex — 1 operation(s) for telephony.
   name: Webex Telephony API
+  phrasing_intents:
+  - id: ReadTheContactCenterExtensions
+    intent: Get my contact center phone numbers and endpoints
+    question: Which contact center extensions are assigned to me?
+  phrasing_ops: 1
   slug: webex-telephony-api
 - description: The Tracking Codes API from Webex — 3 operation(s) for tracking codes.
   name: Webex Tracking Codes API
+  phrasing_intents:
+  - id: ListTrackingCodes
+    intent: List a site's tracking codes
+    question: Which tracking codes are set up for my site?
+  - id: CreateATrackingCode
+    intent: Create a tracking code
+    question: How do I add a new tracking code for a site?
+  - id: GetATrackingCode
+    intent: Get a tracking code
+    question: What options does a particular tracking code have?
+  - id: UpdateATrackingCode
+    intent: Update a meeting tracking code
+    question: How does an admin change the details of a tracking code?
+  - id: DeleteATrackingCode
+    intent: Delete a tracking code
+    question: How do I remove a tracking code from a site?
+  - id: GetUserTrackingCodes
+    intent: List a user's tracking codes
+    question: Which tracking codes are assigned to a particular user?
+  - id: UpdateUserTrackingCodes
+    intent: Set a user's tracking codes
+    question: How do I assign tracking codes to a specific user?
+  phrasing_ops: 7
   slug: webex-tracking-codes-api
 - description: The Transcripts API from Webex — 6 operation(s) for transcripts.
   name: Webex Transcripts API
+  phrasing_intents:
+  - id: ListMeetingTranscripts
+    intent: List transcripts of ended meetings
+    question: Can I get the transcripts of a meeting that already ended?
+  - id: ListMeetingTranscriptsForComplianceOfficer
+    intent: List transcripts for a site (admin)
+    question: Can a compliance officer list transcripts for a whole site?
+  - id: DownloadAMeetingTranscript
+    intent: Download a meeting transcript
+    question: How do I download the transcript of a meeting?
+  - id: ListSnippetsOfAMeetingTranscript
+    intent: List snippets of a transcript
+    question: Can I see the highlighted snippets of a meeting transcript?
+  - id: GetATranscriptSnippet
+    intent: Get one transcript snippet
+    question: Can I read the text of a single transcript snippet?
+  - id: UpdateATranscriptSnippet
+    intent: Edit a transcript snippet
+    question: Can I correct the text of a transcript snippet?
+  - id: DeleteATranscript
+    intent: Delete a meeting transcript
+    question: Can I permanently delete a meeting transcript?
+  phrasing_ops: 7
   slug: webex-transcripts-api
 - description: The UCM Profile API from Webex — 1 operation(s) for ucm profile.
   name: Webex UCM Profile API
+  phrasing_intents:
+  - id: ReadTheListOfUCManagerProfiles
+    intent: List UC Manager calling profiles
+    question: Which UC Manager profiles are configured for calling in my organization?
+  phrasing_ops: 1
   slug: webex-ucm-profile-api
 - description: The User Call Settings (1/2) API from Webex — 27 operation(s) for user call settings (1/2).
   name: Webex User Call Settings (1/2) API
+  phrasing_intents:
+  - id: ModifyApplicationServicesSettingsOfAPerson
+    intent: Configure ringing and app usage for a person
+    question: How do I make a person's devices ring for Click to Dial calls?
+  - id: ReadBargeInSettingsForAPerson
+    intent: Read a person's Barge In settings
+    question: Can a user barge in on another person's call with a Feature Access Code?
+  - id: ConfigureBargeInSettingsForAPerson
+    intent: Enable or disable Barge In for a person
+    question: How do I let a user barge in on another's call?
+  - id: ReadForwardingSettingsForAPerson
+    intent: Read a person's call forwarding settings
+    question: Where are a person's calls forwarded when they are busy or away?
+  - id: ConfigureCallForwardingSettingsForAPerson
+    intent: Set a person's call forwarding
+    question: How do I forward all calls to a user's mobile phone?
+  - id: ReadCallInterceptSettingsForAPerson
+    intent: Read a person's call intercept settings
+    question: Is a person's phone being intercepted so callers hear an announcement?
+  - id: ConfigureCallInterceptSettingsForAPerson
+    intent: Enable or disable call intercept for a person
+    question: How do I put a person's phone on call intercept?
+  - id: ConfigureCallInterceptGreetingForAPerson
+    intent: Upload a call intercept greeting
+    question: How do I record a custom greeting for when a person is on call intercept?
+  phrasing_ops: 47
   slug: webex-user-call-settings-1-2-api
 - description: APIs for managing user call settings including music on hold, access codes, transfer numbers, digit patterns, and more.
   name: Webex User Call Settings (2/2) API
+  phrasing_intents:
+  - id: getPersonsAppServicesSettingsNew
+    intent: Get a user's app ringing settings
+    question: How do I see the mobile and PC app settings for a user?
+  - id: validateOrInitiateMoveUsersJob
+    intent: Validate or start a user move job
+    question: How do I validate a list of users being moved to a new location?
+  - id: listMoveUsersJobs
+    intent: List user move jobs
+    question: Which users are being moved to a new location?
+  - id: getMoveUsersJobStatus
+    intent: Get a user move job's status
+    question: Has my user move job finished?
+  - id: pauseMoveUsersJob
+    intent: Pause a user move job
+    question: How do I pause a user move job that's in progress?
+  - id: resumeMoveUsersJob
+    intent: Resume a paused user move job
+    question: How do I resume a user move job I paused?
+  - id: listMoveUsersJobErrors
+    intent: List errors in a user move job
+    question: Which users failed to move in my user move job?
+  - id: retrieveMusicOnHoldSettingsForPerson
+    intent: Get a user's music on hold settings
+    question: How do I see the music on hold settings for a person?
+  phrasing_ops: 94
   slug: webex-user-call-settings-2-2-api
 - description: The User Profiles API from Webex — 5 operation(s) for user profiles.
   name: Webex User Profiles API
+  phrasing_intents:
+  - id: getIncomingReferencesUserProfile
+    intent: List entities that reference a user profile
+    question: Which reports, queues or other entities reference a given user profile?
+  - id: getAllConfigWithPagedMetaDataUserProfileGranularAccess
+    intent: List user profiles in an organization
+    question: What user profiles exist in my contact center organization?
+  - id: createConfigUserProfileGranularAccess
+    intent: Create a user profile
+    question: How do I create a new user profile with specific permissions?
+  - id: saveAllConfigUserProfileGranularAccess
+    intent: Create, update or delete user profiles in bulk
+    question: Can I create or delete several user profiles in one request?
+  - id: getConfigUserProfileGranularAccess
+    intent: Get a user profile
+    question: What permissions and access level does a specific user profile have?
+  - id: updateConfigUserProfileGranularAccess
+    intent: Update a user profile
+    question: How do I deactivate a user profile?
+  - id: deleteConfigUserProfileGranularAccess
+    intent: Delete a user profile
+    question: How do I remove a user profile I no longer need?
+  - id: getACLByUserProfileUserProfileGranularAccess
+    intent: Get a user profile's access control list
+    question: Which resources and permissions does a user profile have?
+  phrasing_ops: 8
   slug: webex-user-profiles-api
 - description: The Users API from Webex — 14 operation(s) for users.
   name: Webex Users API
+  phrasing_intents:
+  - id: getAllConfigUser
+    intent: List users in an organization (deprecated)
+    question: How do I list all users in a Webex Contact Center organization with the older List Users endpoint?
+  - id: patchAllConfigUser
+    intent: Bulk update users in an organization
+    question: How do I update several users' profiles in bulk for an organization?
+  - id: patchDynamicSkillsUser
+    intent: Assign or unassign a dynamic skill across users
+    question: How do I assign a dynamic skill to a group of users in bulk?
+  - id: getUsersByCallMonitoringIdUser
+    intent: List users on a call monitoring team
+    question: Which agents are on a given call monitoring team?
+  - id: getUserByCiUserIdUser
+    intent: Get a user by CI user ID (deprecated)
+    question: How do I look up a Webex Contact Center user by their Common Identity user ID with the older endpoint?
+  - id: getUsersByDynamicSkillIdUser
+    intent: List users assigned to a dynamic skill
+    question: Who has a particular dynamic skill assigned?
+  - id: getUsersBySkillRequirementsUser
+    intent: Find agents matching skill requirements
+    question: Which agents match a set of skill requirements?
+  - id: getUserdataByIdsUser
+    intent: Get user details by ID list
+    question: How do I fetch first name, last name and email for several users by their IDs?
+  phrasing_ops: 17
   slug: webex-users-api
 - description: The Video Mesh API from Webex — 29 operation(s) for video mesh.
   name: Webex Video Mesh API
+  phrasing_intents:
+  - id: ListClustersAvailability
+    intent: List Video Mesh cluster availability
+    question: Which Video Mesh clusters are available to handle calls in my organization?
+  - id: GetClusterAvailability
+    intent: Get Video Mesh cluster availability
+    question: Is a specific Video Mesh cluster available to take calls?
+  - id: ListNodeAvailability
+    intent: List node availability in a Video Mesh cluster
+    question: Which nodes inside a Video Mesh cluster were up or down during a time window?
+  - id: GetNodeAvailability
+    intent: Get Video Mesh node availability
+    question: Is a specific Video Mesh node available?
+  - id: ListMediaHealthMonitoringToolTestResultsV2
+    intent: List Video Mesh media health test results
+    question: What did the Video Mesh media health monitoring tool find in my organization?
+  - id: GetMediaHealthMonitoringToolTestResultsForClustersV2
+    intent: Get Media Health Tool results for a cluster
+    question: Can I see the Media Health Monitoring Tool results for a Video Mesh cluster?
+  - id: GetMediaHealthMonitoringToolTestResultsForNodeV2
+    intent: Get Media Health Tool results for a node
+    question: What media health test results did a Video Mesh node report?
+  - id: ListOverflowToCloudDetails
+    intent: List Video Mesh overflows to the cloud
+    question: Which Video Mesh clusters overflowed to the cloud?
+  phrasing_ops: 30
   slug: webex-video-mesh-api
 - description: The Virtual Line Call Settings API from Webex — 36 operation(s) for virtual line call settings.
   name: Webex Virtual Line Call Settings API
+  phrasing_intents:
+  - id: ReadTheListOfVirtualLines
+    intent: List virtual lines in an organization
+    question: Which virtual lines exist in my Webex Calling organization?
+  - id: CreateAVirtualLine
+    intent: Create a virtual line
+    question: How do I add a virtual line for a user?
+  - id: ReadCallRecordingSettingsForAVirtualLine
+    intent: Get a virtual line's call recording settings
+    question: Is call recording enabled for a virtual line?
+  - id: ConfigureCallRecordingSettingsForAVirtualLine
+    intent: Set a virtual line's call recording settings
+    question: How do I turn on call recording for a virtual line?
+  - id: DeleteAVirtualLine
+    intent: Delete a virtual line
+    question: How do I remove a virtual line?
+  - id: GetDetailsForAVirtualLine
+    intent: Get a virtual line's details
+    question: What are the details of a virtual line?
+  - id: UpdateAVirtualLine
+    intent: Update a virtual line
+    question: How do I change a virtual line's phone number?
+  - id: GetPhoneNumberAssignedForAVirtualLine
+    intent: Get a virtual line's phone number and extension
+    question: Which phone number and extension is assigned to a virtual line?
+  phrasing_ops: 68
   slug: webex-virtual-line-call-settings-api
-- description: The Webhooks API from Webex — 2 operation(s) for webhooks.
-  name: Webex Webhooks API
-  slug: webex-webhooks-api
 - description: The Wholesale Billing Reports API from Webex — 2 operation(s) for wholesale billing reports.
   name: Webex Wholesale Billing Reports API
+  phrasing_intents:
+  - id: ListWholesaleBillingReports
+    intent: List wholesale billing reconciliation reports
+    question: Which wholesale billing reconciliation reports exist for a partner?
+  - id: CreateAWholesaleBillingReport
+    intent: Generate a wholesale billing reconciliation report
+    question: How do I generate a partner billing reconciliation report?
+  - id: GetAWholesaleBillingReport
+    intent: Get a wholesale billing reconciliation report
+    question: How do I view the details of one wholesale billing report?
+  - id: DeleteAWholesaleBillingReport
+    intent: Delete a wholesale billing reconciliation report
+    question: How do I delete a partner billing reconciliation report?
+  phrasing_ops: 4
   slug: webex-wholesale-billing-reports-api
 - description: The Wholesale Provisioning API from Webex — 8 operation(s) for wholesale provisioning.
   name: Webex Wholesale Provisioning API
+  phrasing_intents:
+  - id: ListWholesaleCustomers
+    intent: List wholesale customers
+    question: Which wholesale customers have a given status?
+  - id: ProvisionAWholesaleCustomer
+    intent: Provision a wholesale customer
+    question: How do I provision a new wholesale customer with Webex Calling and Meetings?
+  - id: GetAWholesaleCustomer
+    intent: Get a wholesale customer
+    question: What packages and license info are provisioned for a wholesale customer?
+  - id: UpdateAWholesaleCustomer
+    intent: Update a wholesale customer
+    question: How do I change the packages on an existing wholesale customer?
+  - id: RemoveAWholesaleCustomer
+    intent: Remove a wholesale customer
+    question: How do I unmap a wholesale customer from its Webex organization?
+  - id: PrecheckAWholesaleCustomerProvisioning
+    intent: Check wholesale customer provisioning
+    question: Will provisioning this wholesale customer succeed before I send the real request?
+  - id: ListWholesaleSub-partners
+    intent: List wholesale sub-partners
+    question: Which sub-partners are provisioned and which are still pending?
+  - id: ListWholesaleSubscribers
+    intent: List wholesale subscribers
+    question: Which subscribers belong to a particular wholesale customer?
+  phrasing_ops: 14
   slug: webex-wholesale-provisioning-api
 - description: The Work Types API from Webex — 7 operation(s) for work types.
   name: Webex Work Types API
+  phrasing_intents:
+  - id: createConfig
+    intent: Create a wrap-up or idle work type
+    question: How do I add a wrap-up code for agents to use after handling a contact?
+  - id: saveAllConfig
+    intent: Create, update or delete work types in bulk
+    question: Can I create several work types in one request?
+  - id: bulkExport
+    intent: Export all work types
+    question: How do I export every wrap-up and idle work type in an organization?
+  - id: purgeInactiveConfig
+    intent: Purge old inactive work types
+    question: How do I clean up work types that have been inactive for a while?
+  - id: getConfig
+    intent: Get a work type by ID
+    question: What code and name does a particular work type have?
+  - id: updateConfig
+    intent: Update a work type
+    question: How do I rename an existing work type?
+  - id: deleteConfig
+    intent: Delete a work type
+    question: How do I remove a work type from an organization?
+  - id: getIncomingReferences
+    intent: List entities that reference a work type
+    question: Which workflows or queues still reference a given work type?
+  phrasing_ops: 9
   slug: webex-work-types-api
 - description: The Workspace Call Settings (1/2) API from Webex — 10 operation(s) for workspace call settings (1/2).
   name: Webex Workspace Call Settings (1/2) API
+  phrasing_intents:
+  - id: RetrieveCallForwardingSettingsForAWorkspace
+    intent: Get a workspace's call forwarding settings
+    question: How do I see where a workspace forwards its calls?
+  - id: ModifyCallForwardingSettingsForAWorkspace
+    intent: Change a workspace's call forwarding settings
+    question: How do I forward a workspace's calls to a different number?
+  - id: RetrieveCallWaitingSettingsForAWorkspace
+    intent: Get a workspace's call waiting settings
+    question: Is call waiting enabled on a workspace?
+  - id: ModifyCallWaitingSettingsForAWorkspace
+    intent: Turn call waiting on or off for a workspace
+    question: How do I turn call waiting on for a workspace?
+  - id: ReadCallerIDSettingsForAWorkspace
+    intent: Get a workspace's caller ID settings
+    question: What caller ID does a workspace show when it calls out?
+  - id: ConfigureCallerIDSettingsForAWorkspace
+    intent: Set a workspace's caller ID settings
+    question: How do I make a workspace show a custom caller ID number?
+  - id: ListNumbersAssociatedWithASpecificWorkspace
+    intent: List PSTN numbers for a workspace
+    question: Which PSTN phone numbers are assigned to a workspace?
+  - id: RetrieveIncomingPermissionSettingsForAWorkspace
+    intent: Get a workspace's incoming call permissions
+    question: What incoming call permissions does a workspace have?
+  phrasing_ops: 19
   slug: webex-workspace-call-settings-1-2-api
 - description: The Workspace Call Settings (2/2) API from Webex — 42 operation(s) for workspace call settings (2/2).
   name: Webex Workspace Call Settings (2/2) API
+  phrasing_intents:
+  - id: RetrieveMusicOnHoldSettingsForAWorkspace
+    intent: Get a workspace's music on hold settings
+    question: What music on hold is played when a caller is put on hold?
+  - id: ModifyMusicOnHoldSettingsForAWorkspace
+    intent: Set a workspace's music on hold settings
+    question: How do I change the music on hold for a workspace?
+  - id: DeleteASpecificAccessCodeForAWorkspace
+    intent: Delete an access code from a workspace
+    question: How do I remove an access code from a workspace?
+  - id: RetrieveAllDigitPatternsForAWorkspace
+    intent: List a workspace's digit patterns
+    question: Which digit patterns bypass permissions for a workspace?
+  - id: CreateDigitPatternForAWorkspace
+    intent: Add a digit pattern to a workspace
+    question: How do I create a new digit pattern for a workspace?
+  - id: ModifyTheDigitPatternCategoryControlSettingsForTheWorkspace
+    intent: Control digit pattern bypass for a workspace
+    question: How do I stop a workspace from using its custom digit patterns?
+  - id: DeleteAllDigitPatternsForAWorkspace
+    intent: Delete all digit patterns from a workspace
+    question: How do I clear every digit pattern from a workspace?
+  - id: RetrieveADigitPatternDetailsForTheWorkspace
+    intent: Get one digit pattern of a workspace
+    question: What does a specific digit pattern in a workspace do?
+  phrasing_ops: 80
   slug: webex-workspace-call-settings-2-2-api
-- description: The Workspace Locations API from Webex — 4 operation(s) for workspace locations.
-  name: Webex Workspace Locations API
-  slug: webex-workspace-locations-api
-- description: The Workspace Metrics API from Webex — 2 operation(s) for workspace metrics.
-  name: Webex Workspace Metrics API
-  slug: webex-workspace-metrics-api
 - description: The Workspace Personalization API from Webex — 2 operation(s) for workspace personalization.
   name: Webex Workspace Personalization API
+  phrasing_intents:
+  - id: PersonalizeAWorkspace
+    intent: Personalize a workspace for a user
+    question: How do I personalize a workspace so a user can start using it?
+  - id: GetPersonalizationTask
+    intent: Check a workspace's personalization task
+    question: Has my workspace personalization finished?
+  phrasing_ops: 2
   slug: webex-workspace-personalization-api
-- description: The Workspaces API from Webex — 3 operation(s) for workspaces.
-  name: Webex Workspaces API
-  slug: webex-workspaces-api
 - description: The Activities API from Webex — 3 operation(s) for activities.
   name: Webex Activities API
+  phrasing_intents:
+  - id: listActivityDefinitions
+    intent: List all activity types and schemas
+    question: Which activity types are available in my contact center project?
+  - id: describeActivity
+    intent: Get one activity type's definition
+    question: What inputs and outputs does a specific activity type have?
+  - id: getActivityInputChoices
+    intent: Get the values for an activity input
+    question: Which queues can I pick for an activity input?
+  phrasing_ops: 3
   slug: webex-activities-api
 - description: <!-- feature-toggle-name:calling-air-transcript-api-CALL-205781 --> APIs for retrieving AI Receptionist sessions and conversational transcripts. Restricted to organization Full Administrators (CI role
   name: Webex AI Receptionist API
+  phrasing_intents:
+  - id: listAiReceptionists
+    intent: List AI receptionists
+    question: Which AI receptionists are set up in my organization?
+  - id: validateAiReceptionistCountry
+    intent: Check if a country supports AI receptionists
+    question: Is AI receptionist available in a given country?
+  - id: listAiReceptionistTemplates
+    intent: List AI receptionist templates
+    question: What AI receptionist templates are available?
+  - id: getAiReceptionistTemplate
+    intent: Get an AI receptionist template
+    question: What are the goals and guidelines of a specific AI receptionist template?
+  - id: validateAiReceptionist
+    intent: Check an AI receptionist name is valid
+    question: Is an AI receptionist name already taken at a location?
+  - id: listAiReceptionistAvailableNumbers
+    intent: List numbers available for an AI receptionist
+    question: Which phone numbers can I assign to an AI receptionist?
+  - id: createAiReceptionist
+    intent: Create an AI receptionist
+    question: How do I set up an AI receptionist that answers calls and routes them?
+  - id: getAiReceptionist
+    intent: Get an AI receptionist's details
+    question: What are the settings of a specific AI receptionist?
+  phrasing_ops: 28
   slug: webex-ai-receptionist-api
 - description: APIs for managing AI Receptionists in Webex Calling.
   name: Webex AI Receptionist for Webex Calling API
+  phrasing_intents:
+  - id: listAiReceptionists
+    intent: List AI receptionists
+    question: Which AI receptionists are set up in my organization?
+  - id: validateAiReceptionistCountry
+    intent: Check if a country supports AI receptionists
+    question: Is AI receptionist available in a given country?
+  - id: listAiReceptionistTemplates
+    intent: List AI receptionist templates
+    question: What AI receptionist templates are available?
+  - id: getAiReceptionistTemplate
+    intent: Get an AI receptionist template
+    question: What goals and messages does a specific AI receptionist template define?
+  - id: validateAiReceptionist
+    intent: Check an AI receptionist name is valid
+    question: Is an AI receptionist name already taken at a location?
+  - id: listAiReceptionistAvailableNumbers
+    intent: List numbers available for an AI receptionist
+    question: Which phone numbers can I assign to an AI receptionist?
+  - id: createAiReceptionist
+    intent: Create an AI receptionist
+    question: How do I set up an AI receptionist that answers calls and routes them?
+  - id: getAiReceptionist
+    intent: Get an AI receptionist's details
+    question: What are the settings of a specific AI receptionist?
+  phrasing_ops: 28
   slug: webex-ai-receptionist-for-webex-calling-api
 - description: The Call Settings Configurable Storage Region API from Webex — 3 operation(s) for call settings configurable storage region.
   name: Webex Call Settings Configurable Storage Region API
+  phrasing_intents:
+  - id: ReadDataPolicySettings
+    intent: Get the organization's data storage policy
+    question: Which storage region is set for my organization's data?
+  - id: ModifyDataPolicySettings
+    intent: Set the organization's data storage policy
+    question: How do I change the storage region for all organization data?
+  - id: GetAvailableDataPolicyRegions
+    intent: List storage regions available for data policy
+    question: Which countries can I choose for the organization's data storage region?
+  - id: GetLocationDataPolicySettings
+    intent: Get a location's data storage policy
+    question: Which storage region is set for one of my locations?
+  - id: ModifyLocationDataPolicySettings
+    intent: Set a location's data storage policy
+    question: How do I make one location use a different storage region?
+  phrasing_ops: 5
   slug: webex-call-settings-configurable-storage-region-api
 - description: Operations for retrieving campaigns associated with a campaign group
   name: Webex Campaign Group API
+  phrasing_intents:
+  - id: getCampaignsByCampaignGroup
+    intent: List campaigns in a campaign group
+    question: Which campaigns belong to a given campaign group?
+  phrasing_ops: 1
   slug: webex-campaign-group-api
 - description: 'The Features: Hot Desking Members API from Webex — 2 operation(s) for features: hot desking members.'
   name: 'Webex Features: Hot Desking Members API'
+  phrasing_intents:
+  - id: searchAvailableHotDeskingMembers
+    intent: Find members available for hot desking
+    question: Which people, workspaces or virtual lines can be added to a hot desking guest profile?
+  - id: getHotDeskingMembers
+    intent: List members on a hot desking profile
+    question: Who is assigned as the primary and shared lines on a hot desking guest profile?
+  - id: updateHotDeskingMembers
+    intent: Replace the members on a hot desking profile
+    question: How do I change who shares a hot desking guest profile?
+  phrasing_ops: 3
   slug: webex-features-hot-desking-members-api
 - description: The Flows API from Webex — 11 operation(s) for flows.
   name: Webex Flows API
+  phrasing_intents:
+  - id: findFlowsUsingGET
+    intent: List flows and subflows
+    question: Which telephony flows exist in my contact center project?
+  - id: searchFlows
+    intent: Search flows by keyword
+    question: How do I find a flow by its name?
+  - id: deleteFlowUsingDELETE
+    intent: Delete a flow or subflow
+    question: How do I permanently delete a flow I no longer use?
+  - id: publishFlowVersionUsingPOST
+    intent: Publish a flow version
+    question: How do I publish a flow so it starts receiving live traffic?
+  - id: lockFlowUsingPOST
+    intent: Lock a flow to prevent editing
+    question: How do I lock a flow so no one else edits it while I work?
+  - id: unlockFlowUsingPOST
+    intent: Unlock a locked flow
+    question: How do I release a flow so others can edit it again?
+  - id: validateFlowV2
+    intent: Dry-run validate a flow definition
+    question: Can I check a flow definition for errors before importing it?
+  - id: importFlowV2
+    intent: Import a flow definition
+    question: How do I import a flow definition into my project?
+  phrasing_ops: 13
   slug: webex-flows-api
 - description: The Functions API from Webex — 7 operation(s) for functions.
   name: Webex Functions API
+  phrasing_intents:
+  - id: findAll
+    intent: List custom functions in an organization
+    question: Which custom functions are defined in my contact center organization?
+  - id: create
+    intent: Create a custom function
+    question: How do I create a custom function to process contact center data?
+  - id: findById
+    intent: Get a custom function
+    question: What is the source code of a custom function?
+  - id: update
+    intent: Update a custom function
+    question: How do I change the source code of an existing custom function?
+  - id: delete
+    intent: Delete a custom function
+    question: How do I delete a custom function I no longer use?
+  - id: importFn
+    intent: Import a custom function from a file
+    question: How do I import a custom function I exported earlier?
+  - id: unlockFnById
+    intent: Release the edit lock on a custom function
+    question: How do I unlock a custom function so others can edit it?
+  - id: lockFnById
+    intent: Acquire an edit lock on a custom function
+    question: How do I lock a custom function so no one else edits it?
+  phrasing_ops: 10
   slug: webex-functions-api
 - description: The Hybrid Data Security API from Webex — 11 operation(s) for hybrid data security.
   name: Webex Hybrid Data Security API
+  phrasing_intents:
+  - id: getHDSOrganizationDetails
+    intent: Get Hybrid Data Security organization details
+    question: What type of organization is my Hybrid Data Security organization?
+  - id: listHDSOrganizationClusters
+    intent: List clusters in an HDS organization
+    question: Which Hybrid Data Security clusters belong to my organization?
+  - id: getHDSClusterDetails
+    intent: Get a Hybrid Data Security cluster
+    question: What is the status and upgrade schedule of one HDS cluster?
+  - id: listHDSClusterNodes
+    intent: List nodes in an HDS cluster
+    question: Which nodes are in a Hybrid Data Security cluster?
+  - id: getHDSNodeDetails
+    intent: Get a Hybrid Data Security node
+    question: What host name and release version does a Hybrid Data Security node have?
+  - id: getHDSOrganizationDatabaseDetails
+    intent: Get the HDS database for an organization
+    question: What database type and version does my Hybrid Data Security organization use?
+  - id: getHDSMultiTenantOrganizationDetails
+    intent: Get details of a multi-tenant HDS organization
+    question: What is the CMK state and tenant status for my multi-tenant Hybrid Data Security organization?
+  - id: getHDSNodeAlarms
+    intent: Get alarms for an HDS node
+    question: What alarms have fired on a Hybrid Data Security node in the last 24 hours?
+  phrasing_ops: 11
   slug: webex-hybrid-data-security-api
 - description: The Legacy Flows API from Webex — 2 operation(s) for legacy flows.
   name: Webex Legacy Flows API
+  phrasing_intents:
+  - id: exportFlowVersionUsingGET
+    intent: Export a flow or subflow (legacy)
+    question: How do I export a Contact Center flow in the legacy format?
+  - id: importFlowVersionUsingPOST
+    intent: Import a flow or subflow (legacy)
+    question: How do I import a flow into Contact Center using the legacy endpoint?
+  phrasing_ops: 2
   slug: webex-legacy-flows-api
 - description: The Person Call Settings API from Webex — 1 operation(s) for person call settings.
   name: Webex Person Call Settings API
+  phrasing_intents:
+  - id: getMonitoringSettingsPerson
+    intent: Get a person's call monitoring settings
+    question: Which people, places or call park extensions is a given user being monitored for?
+  - id: modifyMonitoringSettingsPerson
+    intent: Change a person's call monitoring settings
+    question: How do I start monitoring a call park extension for a user?
+  phrasing_ops: 2
   slug: webex-person-call-settings-api
 - description: The Templates API from Webex — 2 operation(s) for templates.
   name: Webex Templates API
+  phrasing_intents:
+  - id: listFlowTemplates
+    intent: List flow templates
+    question: Which flow templates can I use to create new contact center flows?
+  - id: getFlowTemplate
+    intent: Get a flow template
+    question: What does a specific flow template contain before I create a flow from it?
+  phrasing_ops: 2
   slug: webex-templates-api
 - description: The User Call Settings (3/3) API from Webex — 8 operation(s) for user call settings (3/3).
   name: Webex User Call Settings (3/3) API
+  phrasing_intents:
+  - id: getPersonAnonymousCallRejectSettings
+    intent: Get a person's anonymous call rejection setting
+    question: Is a given person's setting to reject anonymous callers enabled?
+  - id: updatePersonAnonymousCallRejectSettings
+    intent: Enable or disable anonymous call rejection for a person
+    question: How do I make a user reject calls from people who hide their caller ID?
+  - id: getPersonCallingServices
+    intent: List calling services enabled for a person
+    question: Which calling services are turned on for a particular person?
+  - id: getPersonSimultaneousRingSettings
+    intent: Get a person's simultaneous ring settings
+    question: How do I see which phones ring at the same time for a person?
+  - id: updatePersonSimultaneousRingSettings
+    intent: Enable or disable simultaneous ring for a person
+    question: How do I turn on simultaneous ring for a user so several phones ring at once?
+  - id: createPersonSimultaneousRingCriteria
+    intent: Create a simultaneous ring schedule for a person
+    question: How do I make a person's phones ring together only during business hours?
+  - id: getPersonSimultaneousRingCriteria
+    intent: Get a simultaneous ring schedule for a person
+    question: What are the settings of one simultaneous ring schedule for a person?
+  - id: updatePersonSimultaneousRingCriteria
+    intent: Modify a simultaneous ring schedule for a person
+    question: How do I change the schedule type of an existing simultaneous ring schedule?
+  phrasing_ops: 18
   slug: webex-user-call-settings-3-3-api
 - description: The User Call Settings API from Webex — 2 operation(s) for user call settings.
   name: Webex User Call Settings API
+  phrasing_intents:
+  - id: getAvailableSpeedDialsForPersonMonitoring
+    intent: List members available as speed dials for monitoring
+    question: Which members can I add as speed dials to monitor a person?
+  - id: getAvailableMembersForPersonMonitoring
+    intent: List members available for person monitoring
+    question: Who can I add to a person's monitoring list?
+  phrasing_ops: 2
   slug: webex-user-call-settings-api
 - description: The Workspace Call Settings API from Webex — 3 operation(s) for workspace call settings.
   name: Webex Workspace Call Settings API
+  phrasing_intents:
+  - id: getMonitoringSettingsWorkspace
+    intent: Get a workspace's call monitoring settings
+    question: Which people, places and call park extensions are being monitored in my workspace?
+  - id: modifyMonitoringSettingsWorkspace
+    intent: Change a workspace's call monitoring settings
+    question: How do I start monitoring a new person or place in my workspace?
+  - id: getAvailableSpeedDialsForWorkspaceMonitoring
+    intent: List speed dials available for workspace monitoring
+    question: Which speed dials can I add to workspace monitoring?
+  - id: getAvailableMembersForWorkspaceMonitoring
+    intent: List members available for workspace monitoring
+    question: Which users can I add to workspace monitoring?
+  phrasing_ops: 4
   slug: webex-workspace-call-settings-api
 - description: The Call Controls Members API from Webex — 1 operation(s) for call controls members.
   name: Webex Call Controls Members API
+  phrasing_intents:
+  - id: setWrapupReasonsByMemberId
+    intent: Set wrap-up reasons on a member's last call
+    question: How do I set wrap-up reasons on a contact center agent's last completed call?
+  phrasing_ops: 1
   slug: webex-call-controls-members-api
 - description: The Call Controls Members Me API from Webex — 1 operation(s) for call controls members me.
   name: Webex Call Controls Members Me API
+  phrasing_intents:
+  - id: setWrapupReasons
+    intent: Set wrap-up reasons for my last call
+    question: How do I tag the wrap-up reasons on the call I just finished?
+  phrasing_ops: 1
   slug: webex-call-controls-members-me-api
 - description: Webex Calling call and media-quality metrics.
   name: Webex Calling Metrics API
+  phrasing_intents:
+  - id: getCallQualityStats
+    intent: Get Webex Calling media quality statistics
+    question: How has media quality been across my Webex Calling locations?
+  phrasing_ops: 1
   slug: webex-calling-metrics-api
 - description: The User Call Settings Members API from Webex — 6 operation(s) for user call settings members.
   name: Webex User Call Settings Members API
+  phrasing_intents:
+  - id: getMessageSummaryByMemberId
+    intent: Get a user's voicemail summary
+    question: How many voicemail messages does a user have?
+  - id: listMessagesByMemberId
+    intent: List a user's voicemail messages
+    question: What are all the voicemail messages for a user?
+  - id: deleteMessageByMemberId
+    intent: Delete a user's voicemail message
+    question: How do I delete one voicemail from a user?
+  - id: markAsReadByMemberId
+    intent: Mark a user's voicemail as read
+    question: How do I mark a voicemail as read for a user?
+  - id: markAsUnreadByMemberId
+    intent: Mark a user's voicemail as unread
+    question: How do I mark a voicemail as unread for a user?
+  - id: listVoiceMessageMembershipsByMemberId
+    intent: List shared voicemail memberships
+    question: Which call queues, hunt groups or auto attendants share voicemail with a user?
+  phrasing_ops: 6
   slug: webex-user-call-settings-members-api
 - description: The User Call Settings Members Me API from Webex — 6 operation(s) for user call settings members me.
   name: Webex User Call Settings Members Me API
+  phrasing_intents:
+  - id: getMessageSummary
+    intent: Summarize my voicemail messages
+    question: How many voicemail messages do I have waiting?
+  - id: listMessages
+    intent: List my voicemail messages
+    question: What voicemail messages have I received?
+  - id: deleteMessage
+    intent: Delete a voicemail message
+    question: How do I delete a voicemail I no longer need?
+  - id: markAsRead
+    intent: Mark my voicemail messages as read
+    question: How do I mark all my voicemail messages as read?
+  - id: markAsUnread
+    intent: Mark my voicemail messages as unread
+    question: How do I mark a voicemail message back as unread?
+  - id: listVoiceMessageMemberships
+    intent: List my shared voicemail memberships
+    question: Which call queues, hunt groups or auto attendants share a voicemail box with me?
+  phrasing_ops: 6
   slug: webex-user-call-settings-members-me-api
 - description: Operations for managing client registrations that enable organization-wide emission of Webex Calling webhook events that are not emitted by default.
   name: Webex Webhook Interest Registrations API
+  phrasing_intents:
+  - id: createWebhookInterestRegistration
+    intent: Register webhook interests
+    question: How do I register for webhook events like calls or devices?
+  - id: getWebhookInterestRegistration
+    intent: Get my webhook interest registration
+    question: Which webhook interests have I registered for?
+  - id: deleteWebhookInterestRegistration
+    intent: Delete my webhook interest registration
+    question: How do I stop receiving webhook events I registered for?
+  phrasing_ops: 3
   slug: webex-webhook-interest-registrations-api
+- description: The Beta Device Call Settings With Dynamic Device Settings API from Webex — 1 operation(s) for beta device call settings with dynamic device settings.
+  name: Webex Beta Device Call Settings With Dynamic Device Settings API
+  phrasing_intents:
+  - id: getValidationSchema
+    intent: Get the dynamic settings validation schema
+    question: What tags and values are valid for a device model's dynamic settings?
+  phrasing_ops: 1
+  slug: webex-beta-device-call-settings-with-dynamic-device-settings-api
+- description: The Data Sources API from Webex — 5 operation(s) for data sources.
+  name: Webex Data Sources API
+  phrasing_intents:
+  - id: RegisterADataSource
+    intent: Register a data source for BYODS
+    question: How do I register my own data source with Webex for Bring-Your-Own-Data Sources?
+  - id: RetrieveAllDataSources
+    intent: List all data sources
+    question: Which data sources has my service app registered?
+  - id: RetrieveDataSourceSchemas
+    intent: List data source schemas
+    question: What data source schemas are available for BYODS?
+  - id: RetrieveDetailsOfASpecificDataSourceSchema
+    intent: Get one data source schema
+    question: What does a specific data source schema expect?
+  - id: DeleteADataSource
+    intent: Delete a data source
+    question: How do I remove a data source I no longer need?
+  - id: RetrieveDataSourceDetails
+    intent: Get a data source's details
+    question: How do I check the URL and status of one data source?
+  - id: UpdateADataSource
+    intent: Update a data source
+    question: How do I change the URL or token lifetime of an existing data source?
+  phrasing_ops: 7
+  slug: webex-data-sources-api
+- description: The Device Call Settings API from Webex — 33 operation(s) for device call settings.
+  name: Webex Device Call Settings API
+  phrasing_intents:
+  - id: getDeviceMembers
+    intent: List the members of a device
+    question: Who are the primary and secondary users on a device?
+  - id: updateMembersOnDevice
+    intent: Replace the members of a device
+    question: How do I change who owns a device?
+  - id: searchMembers
+    intent: Search members assignable to a device
+    question: Which users can be assigned to a device?
+  - id: getCountOfMembers
+    intent: Count members assignable to a device
+    question: How many users can be assigned to a device?
+  - id: getCountOfAvailableMembers
+    intent: Count all assignable members in an organization
+    question: How many users and workspaces can be assigned to devices in my org?
+  - id: applyChangesForASpecificDevice
+    intent: Apply pending device configuration changes
+    question: How do I push pending changes to a device?
+  - id: getDeviceSettings
+    intent: Get a device's override settings
+    question: What override settings are configured on a device?
+  - id: updateDeviceSettings
+    intent: Update a device's override settings
+    question: How do I change a device's override settings?
+  phrasing_ops: 47
+  slug: webex-device-call-settings-api
+- description: The Device Call Settings With Device Dynamic Settings API from Webex — 9 operation(s) for device call settings with device dynamic settings.
+  name: Webex Device Call Settings With Device Dynamic Settings API
+  phrasing_intents:
+  - id: readTheListOfSupportedDevices
+    intent: List devices supported for telephony config
+    question: Which devices can I configure telephony settings for in my organization?
+  - id: getSettingsGroups
+    intent: List device dynamic settings groups
+    question: What settings groups organize device dynamic settings tags?
+  - id: getCustomerDeviceDynamicSettings
+    intent: Get customer-level device dynamic settings
+    question: What dynamic settings are configured at the customer level for a device model?
+  - id: getLocationDeviceDynamicSettings
+    intent: Get location-level device dynamic settings
+    question: What dynamic settings are configured at a location for a device model?
+  - id: getDeviceDynamicSettings
+    intent: Get a device's dynamic settings
+    question: What dynamic settings are configured on a specific device?
+  - id: updateSpecifiedSettingsForTheDevice
+    intent: Update a device's dynamic settings
+    question: How do I change the dynamic settings on one device?
+  - id: updatesDynamicDeviceSettingsAcrossOrganizationOrLocation
+    intent: Update device settings across an org or location
+    question: How do I push the same dynamic settings to every device in a location?
+  - id: listDynamicDeviceSettingsJobs
+    intent: List device dynamic settings jobs
+    question: Which bulk device dynamic settings jobs have run in my organization?
+  phrasing_ops: 10
+  slug: webex-device-call-settings-with-device-dynamic-settings-api
+- description: The Devices API from Webex — 3 operation(s) for devices.
+  name: Webex Devices API
+  phrasing_intents:
+  - id: ListDevices
+    intent: List personal and organization devices
+    question: Which personal devices are activated on my account?
+  - id: CreateADeviceByMACAddress
+    intent: Add a device by MAC address
+    question: How do I add a third-party phone to a workspace by its MAC address?
+  - id: getDeviceDetails
+    intent: Get a device's details
+    question: What are the details of one of my devices?
+  - id: DeleteADevice
+    intent: Delete a device
+    question: How do I remove a device from my account?
+  - id: ModifyDeviceTags
+    intent: Add, remove or replace a device's tags
+    question: How do I tag a device for tracking?
+  - id: CreateADeviceActivationCode
+    intent: Generate an activation code for a device
+    question: How do I generate an activation code for a device in a workspace?
+  phrasing_ops: 6
+  slug: webex-devices-api
+- description: The Events API from Webex — 3 operation(s) for events.
+  name: Webex Events API
+  phrasing_intents:
+  - id: ListEvents
+    intent: List events in the organization
+    question: Who in my organization created or deleted a room recently?
+  - id: GetEventDetails
+    intent: Get details of one event
+    question: What exactly happened when a particular event was fired?
+  - id: listEventSpecifications
+    intent: List event types available for flows
+    question: Which event types can I subscribe to in an event flow?
+  phrasing_ops: 3
+  slug: webex-events-api
+- description: The Hot Desk API from Webex — 2 operation(s) for hot desk.
+  name: Webex Hot Desk API
+  phrasing_intents:
+  - id: ListSessions
+    intent: List hot desk sessions
+    question: Which hot desk sessions are currently active?
+  - id: DeleteSession
+    intent: Delete a hot desk session
+    question: How do I end a hot desk session?
+  phrasing_ops: 2
+  slug: webex-hot-desk-api
+- description: The Locations API from Webex — 4 operation(s) for locations.
+  name: Webex Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List locations in an organization
+    question: Which offices or sites are set up in my organization?
+  - id: createLocation
+    intent: Create a location
+    question: How do I add a new office location?
+  - id: getLocationDetails
+    intent: Get a location's details
+    question: What details are stored for a location, like its address and timezone?
+  - id: updateLocation
+    intent: Update a location's details
+    question: How do I change the address or time zone of an existing location?
+  - id: deleteLocation
+    intent: Delete a location
+    question: How do I remove an office location?
+  - id: listLocationFloors
+    intent: List the floors of a location
+    question: Which floors are set up in a location?
+  - id: createLocationFloor
+    intent: Add a floor to a location
+    question: How do I add a new floor to an office location?
+  - id: getLocationFloorDetails
+    intent: Get a floor's details
+    question: What floor number and display name does a floor have?
+  phrasing_ops: 10
+  slug: webex-locations-api
+- description: The Meeting Qualities API from Webex — 1 operation(s) for meeting qualities.
+  name: Webex Meeting Qualities API
+  phrasing_intents:
+  - id: getMeetingQualities
+    intent: Get quality data for a meeting
+    question: How do I get quality metrics for a specific meeting?
+  phrasing_ops: 1
+  slug: webex-meeting-qualities-api
+- description: The Messages API from Webex — 4 operation(s) for messages.
+  name: Webex Messages API
+  phrasing_intents:
+  - id: DeleteAMeetingMessage
+    intent: Delete a message from a meeting chat
+    question: How do I delete a message that was posted in a Webex meeting?
+  - id: ListMessages
+    intent: List messages in a room
+    question: What messages have been posted in a room?
+  - id: CreateAMessage
+    intent: Send a message to a room
+    question: How do I post a text message into a Webex Teams room?
+  - id: ListDirectMessages
+    intent: List messages in a 1:1 room
+    question: What messages have been exchanged in a private 1:1 chat?
+  - id: EditAMessage
+    intent: Edit a message I posted
+    question: How do I fix a typo in a message I already posted?
+  - id: GetMessageDetails
+    intent: Get a message's details
+    question: What does a specific message contain?
+  - id: DeleteAMessage
+    intent: Delete a message from a room
+    question: How do I delete a message from a room?
+  phrasing_ops: 7
+  slug: webex-messages-api
+- description: The Partner Reports/Templates API from Webex — 3 operation(s) for partner reports/templates.
+  name: Webex Partner Reports/Templates API
+  phrasing_intents:
+  - id: listReports
+    intent: List partner-generated reports
+    question: Which reports have been generated for a partner's region?
+  - id: createAReport
+    intent: Generate a partner report
+    question: How do I generate a usage report for a partner?
+  - id: getReportDetails
+    intent: Get a partner report's details
+    question: Where do I download a partner report?
+  - id: deleteAReport
+    intent: Delete a partner report
+    question: Can I remove a partner report?
+  - id: listReportTemplates
+    intent: List partner report templates
+    question: What report templates are available for partners?
+  phrasing_ops: 5
+  slug: webex-partner-reports-templates-api
+- description: The People API from Webex — 3 operation(s) for people.
+  name: Webex People API
+  phrasing_intents:
+  - id: ListPeople
+    intent: List users in the organization
+    question: How do I find the people in my organization?
+  - id: CreateAPerson
+    intent: Create a user account
+    question: How do I add a new user to my organization?
+  - id: GetPersonDetails
+    intent: Get a user's profile details
+    question: What are the details of a specific user?
+  - id: UpdateAPerson
+    intent: Update a user's profile
+    question: How do I change a user's title or department?
+  - id: DeleteAPerson
+    intent: Delete a user from the organization
+    question: How do I remove a user from my organization?
+  - id: GetMyOwnDetails
+    intent: Get my own profile
+    question: What are my own profile details?
+  phrasing_ops: 6
+  slug: webex-people-api
+- description: The Recording Report API from Webex — 4 operation(s) for recording report.
+  name: Webex Recording Report API
+  phrasing_intents:
+  - id: ListOfRecordingAuditReportSummaries
+    intent: List recording access audit summaries
+    question: Which meetings did my team record and share, with an audit summary?
+  - id: GetRecordingAuditReportDetails
+    intent: Get details of a recording access audit
+    question: Who accessed a specific recording and when?
+  - id: ListMeetingArchiveSummaries
+    intent: List meeting archive summaries
+    question: Which meetings have been archived into a meeting archive?
+  - id: GetMeetingArchiveDetails
+    intent: Get details of a meeting archive
+    question: What recording metadata is in a meeting archive?
+  phrasing_ops: 4
+  slug: webex-recording-report-api
+- description: The Recordings API from Webex — 13 operation(s) for recordings.
+  name: Webex Recordings API
+  phrasing_intents:
+  - id: listRecordings
+    intent: List recordings for the current user
+    question: How do I list recordings of meetings I hosted or shared?
+  - id: queryRecordings
+    intent: Query recordings with a request body
+    question: Can I query recordings with filters in a JSON body instead of query parameters?
+  - id: listRecordingsForAdminOrComplianceOfficer
+    intent: List recordings for an admin or compliance officer
+    question: How does an admin list recordings across the whole site?
+  - id: queryRecordingsForAdminOrComplianceOfficer
+    intent: Query recordings for an admin or compliance officer
+    question: Can an admin query recordings across the site with a JSON body?
+  - id: adminDeleteRecordingById
+    intent: Delete a recording as an admin
+    question: How does an admin permanently delete a recording?
+  - id: getRecordByRecordId
+    intent: Get details of one recording
+    question: How do I get the details of a single recording?
+  - id: deleteRecordingByRecordId
+    intent: Delete a recording as a host
+    question: How do I delete a recording I hosted?
+  - id: bulkSoftDeleteRecordings
+    intent: Move recordings to the recycle bin
+    question: How do I move recordings to the recycle bin instead of deleting them permanently?
+  phrasing_ops: 14
+  slug: webex-recordings-api
+- description: The Reports API from Webex — 2 operation(s) for reports.
+  name: Webex Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List reports
+    question: Which reports have been generated in my organization?
+  - id: createaReport
+    intent: Create a report
+    question: How do I generate a usage report for a date range?
+  - id: getReportDetails
+    intent: Get a report's details
+    question: Has my report finished processing?
+  - id: deleteAReport
+    intent: Delete a report
+    question: Can I remove a report I no longer need?
+  phrasing_ops: 4
+  slug: webex-reports-api
+- description: The Site API from Webex — 8 operation(s) for site.
+  name: Webex Site API
+  phrasing_intents:
+  - id: getAllConfigWithoutPagination_1
+    intent: List contact center sites (legacy)
+    question: What sites are configured in my contact center organization?
+  - id: createConfig_7
+    intent: Create a contact center site
+    question: How do I add a new site to my contact center?
+  - id: saveAllConfig_6
+    intent: Create, update or delete sites in bulk
+    question: Can I bulk create or update several sites at once?
+  - id: bulkExport_7
+    intent: Export all sites in bulk
+    question: How do I export every site in my organization?
+  - id: purgeInactiveConfig_4
+    intent: Purge inactive sites
+    question: How do I clean up sites older than the configured interval?
+  - id: getConfig_8
+    intent: Get a contact center site
+    question: What multimedia profile and status does a specific site have?
+  - id: updateConfig_8
+    intent: Update a contact center site
+    question: How do I deactivate a site or change its multimedia profile?
+  - id: deleteConfig_7
+    intent: Delete a contact center site
+    question: How do I remove a site I no longer use?
+  phrasing_ops: 12
+  slug: webex-site-api
+- description: The Webhooks API from Webex — 2 operation(s) for webhooks.
+  name: Webex Webhooks API
+  phrasing_intents:
+  - id: ListWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I registered?
+  - id: CreateAWebhook
+    intent: Create a webhook
+    question: How do I get notified when a meeting is created?
+  - id: GetWebhookDetails
+    intent: Get a webhook's details
+    question: What URL and events does a given webhook listen for?
+  - id: UpdateAWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: DeleteAWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 5
+  slug: webex-webhooks-api
+- description: The Workspace Locations API from Webex — 4 operation(s) for workspace locations.
+  name: Webex Workspace Locations API
+  phrasing_intents:
+  - id: ListWorkspaceLocations
+    intent: List workspace locations
+    question: Which workspace locations are set up for my organization?
+  - id: CreateAWorkspaceLocation
+    intent: Create a workspace location
+    question: How do I add a new workspace location with its address and coordinates?
+  - id: GetAWorkspaceLocationDetails
+    intent: Get a workspace location
+    question: What address and coordinates are stored for a workspace location?
+  - id: UpdateAWorkspaceLocation
+    intent: Update a workspace location
+    question: How do I change the address or coordinates of an existing workspace location?
+  - id: DeleteAWorkspaceLocation
+    intent: Delete a workspace location
+    question: How do I remove a workspace location that is no longer used?
+  - id: ListWorkspaceLocationFloors
+    intent: List floors of a workspace location
+    question: Which floors are defined for a workspace location?
+  - id: CreateAWorkspaceLocationFloor
+    intent: Create a floor in a workspace location
+    question: How do I add a new floor to a workspace location?
+  - id: GetAWorkspaceLocationFloorDetails
+    intent: Get a workspace location floor
+    question: What floor plan and details exist for a workspace location floor?
+  phrasing_ops: 10
+  slug: webex-workspace-locations-api
+- description: The Workspace Metrics API from Webex — 2 operation(s) for workspace metrics.
+  name: Webex Workspace Metrics API
+  phrasing_intents:
+  - id: WorkspaceMetrics
+    intent: Get a workspace's metric data over time
+    question: How much time has a workspace been booked versus free?
+  - id: WorkspaceDurationMetrics
+    intent: Get how long a workspace spent in a state
+    question: How much time has a workspace been booked?
+  phrasing_ops: 2
+  slug: webex-workspace-metrics-api
+- description: The Workspaces API from Webex — 3 operation(s) for workspaces.
+  name: Webex Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List meeting room workspaces
+    question: Which meeting rooms are set up in my organization?
+  - id: createWorkspace
+    intent: Create a meeting room workspace
+    question: How do I add a new meeting room workspace?
+  - id: getWorkspaceDetails
+    intent: Get a workspace's details
+    question: What capacity and type is set on a workspace?
+  - id: updateWorkspace
+    intent: Update a workspace's details
+    question: How do I change the capacity of an existing workspace?
+  - id: deleteWorkspace
+    intent: Delete a workspace and its devices
+    question: What happens to the devices when I delete a workspace?
+  - id: getWorkspaceCapabilities
+    intent: Check a workspace's capabilities
+    question: Is occupancy detection supported and configured on a workspace?
+  phrasing_ops: 6
+  slug: webex-workspaces-api
 - description: The x API API from Webex — 3 operation(s) for x api.
   name: Webex x API
+  phrasing_intents:
+  - id: QueryStatus
+    intent: Get a device's status
+    question: Is my Webex RoomOS device registered and online?
+  - id: QuerySchema
+    intent: Get a device's status or command schema
+    question: What status expressions can I query on a device?
+  - id: ExecuteCommand
+    intent: Run a command on a device
+    question: How do I run an xAPI command on a Webex RoomOS device?
+  phrasing_ops: 3
   slug: webex-x-api-api
-artifact_total: 4822
+artifact_total: 4931
 asyncapis:
 - description: ''
   name: Review
@@ -1751,6 +5332,16 @@ collections:
   name: Webex Admin Address Book xAPI API
   slug: open-webex-xapi-api
 common:
+- group: other
+  href: https://artifacts.apis.io/webex/overlays/webex-activities-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/webex-activities-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/webex/packages/webex-packages.yml
+  title: ''
+  type: Packages
+  url: packages/webex-packages.yml
 - group: auth
   href: https://artifacts.apis.io/webex/well-known/webex-apis-security.txt
   title: ''
@@ -1953,10 +5544,6 @@ common:
   type: Authentication
   url: https://developer.webex.com/docs/authentication
 - group: build
-  title: ''
-  type: SDKs
-  url: https://developer.webex.com/docs/sdks
-- group: build
   title: JavaScript SDK
   type: SDKs
   url: https://github.com/webex/webex-js-sdk
@@ -2050,6 +5637,26 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/cisco-webex-meetings/
+- group: commercial
+  href: https://artifacts.apis.io/webex/terms/webex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webex/eligibility/webex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/webex/ai-preferences/webex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/webex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/webex/data-license/webex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webex-data-license.yml
 created: '2025-02-06'
 description: Cisco Webex is a comprehensive collaboration platform offering APIs for messaging, meetings, calling, devices, and contact center workflows. The Webex Developer Platform enables developers to build integrations, bots, embedded apps, and automations using REST APIs, SDKs, and webhooks. Webex supports OAuth 2.0 authentication and provides separate API surfaces for messaging, video conferencing, cloud calling, admin management, and more.
 examples:
@@ -6835,6 +10442,9 @@ json_schemas:
   slug: webex-actiontobeperformedobject
 - name: ActivationCode
   property_count: 2
+  slug: webex-activation-code
+- name: ActivationCode
+  property_count: 2
   slug: webex-activationcode
 - name: ActivationStates
   property_count: 0
@@ -6947,6 +10557,12 @@ json_schemas:
 - name: AgentPersonalGreetingPatchDTO_AgentPersonalGreetingsWithGreetingPurpose
   property_count: 2
   slug: webex-agent-personal-greeting-patch-dto-agent-personal-greetings-with-greeting-purpose
+- name: AgentProfileResponseDTO
+  property_count: 51
+  slug: webex-agent-profile-response-dto
+- name: AgentProfileResponseDTOList
+  property_count: 47
+  slug: webex-agent-profile-response-dtolist
 - name: AgentACDStateType
   property_count: 0
   slug: webex-agentacdstatetype
@@ -7034,6 +10650,15 @@ json_schemas:
 - name: AlternateNumbersWithPattern
   property_count: 2
   slug: webex-alternatenumberswithpattern
+- name: AnnouncementPlaylistGetResponse
+  property_count: 6
+  slug: webex-announcement-playlist-get-response
+- name: AnnouncementResponse
+  property_count: 12
+  slug: webex-announcement-response
+- name: AnnouncementResponseWithPlaylist
+  property_count: 13
+  slug: webex-announcement-response-with-playlist
 - name: AnnouncementAudioFile
   property_count: 4
   slug: webex-announcementaudiofile
@@ -7064,6 +10689,9 @@ json_schemas:
 - name: AnnouncementResponseWithPlaylist
   property_count: 13
   slug: webex-announcementresponsewithplaylist
+- name: AnnouncementsListResponse
+  property_count: 9
+  slug: webex-announcements-list-response
 - name: AnnouncementsListResponse
   property_count: 9
   slug: webex-announcementslistresponse
@@ -7133,6 +10761,9 @@ json_schemas:
 - name: AppliedServices
   property_count: 4
   slug: webex-appliedservices
+- name: ApplyLineKeyTemplateJobDetails
+  property_count: 13
+  slug: webex-apply-line-key-template-job-details
 - name: ApplyLineKeyTemplateJobDetails
   property_count: 13
   slug: webex-applylinekeytemplatejobdetails
@@ -7511,6 +11142,9 @@ json_schemas:
 - name: BulkExportDTOAddressBookBulkExportDTO
   property_count: 5
   slug: webex-bulk-export-dtoaddress-book-bulk-export-dto
+- name: BulkExportDTOAgentProfileBulkExportDTO
+  property_count: 5
+  slug: webex-bulk-export-dtoagent-profile-bulk-export-dto
 - name: BulkExportDTOAuxCodeBulkExportDTO
   property_count: 5
   slug: webex-bulk-export-dtoaux-code-bulk-export-dto
@@ -7523,9 +11157,21 @@ json_schemas:
 - name: BulkExportDTODesktopLayoutBulkExportDTO
   property_count: 5
   slug: webex-bulk-export-dtodesktop-layout-bulk-export-dto
+- name: BulkExportDTODialPlanBulkExportDTO
+  property_count: 5
+  slug: webex-bulk-export-dtodial-plan-bulk-export-dto
+- name: BulkExportDTODialledNumberEntryPointExportDTO
+  property_count: 5
+  slug: webex-bulk-export-dtodialled-number-entry-point-export-dto
+- name: BulkExportDTOEntryPointBulkExportDTO
+  property_count: 5
+  slug: webex-bulk-export-dtoentry-point-bulk-export-dto
 - name: BulkPurgeRecordingObject
   property_count: 3
   slug: webex-bulk-purge-recording-object
+- name: BulkRequestDTOAgentProfileDTO
+  property_count: 1
+  slug: webex-bulk-request-dtoagent-profile-dto
 - name: BulkRequestDTOAutoCSATQuestionDTO
   property_count: 1
   slug: webex-bulk-request-dtoauto-csatquestion-dto
@@ -7538,6 +11184,15 @@ json_schemas:
 - name: BulkRequestDTOContactNumberDTO
   property_count: 1
   slug: webex-bulk-request-dtocontact-number-dto
+- name: BulkRequestDTODialPlanDTO
+  property_count: 1
+  slug: webex-bulk-request-dtodial-plan-dto
+- name: BulkRequestDTODialledNumberEntryPointDTO
+  property_count: 1
+  slug: webex-bulk-request-dtodialled-number-entry-point-dto
+- name: BulkRequestDTOEntryPointDTO
+  property_count: 1
+  slug: webex-bulk-request-dtoentry-point-dto
 - name: BulkResponseDTO
   property_count: 1
   slug: webex-bulk-response-dto
@@ -7817,6 +11472,9 @@ json_schemas:
 - name: CadVariableDTO
   property_count: 16
   slug: webex-cadvariabledto
+- name: CallForwardSettingsGet
+  property_count: 1
+  slug: webex-call-forward-settings-get
 - name: CallForwardingInfo
   property_count: 2
   slug: webex-call-forwarding-info
@@ -7835,6 +11493,12 @@ json_schemas:
 - name: CallNotifyCriteriaPatch
   property_count: 8
   slug: webex-call-notify-criteria-patch
+- name: CallQueueCall
+  property_count: 17
+  slug: webex-call-queue-call
+- name: CallRecordingJobStatus
+  property_count: 12
+  slug: webex-call-recording-job-status
 - name: Call
   property_count: 13
   slug: webex-call
@@ -8444,6 +12108,9 @@ json_schemas:
 - name: CommSecurityType
   property_count: 0
   slug: webex-commsecuritytype
+- name: ComplianceStatusResponse
+  property_count: 6
+  slug: webex-compliance-status-response
 - name: ComplianceStatusLocationStatusObject
   property_count: 3
   slug: webex-compliancestatuslocationstatusobject
@@ -8600,6 +12267,9 @@ json_schemas:
 - name: Counts
   property_count: 2
   slug: webex-counts
+- name: CreateCallQueueEssentialsObject
+  property_count: 17
+  slug: webex-create-call-queue-essentials-object
 - name: CreateContactListRequest
   property_count: 3
   slug: webex-create-contact-list-request
@@ -8612,6 +12282,9 @@ json_schemas:
 - name: CreateDECTNetwork
   property_count: 5
   slug: webex-create-dectnetwork
+- name: CreateForwardingRuleObject
+  property_count: 7
+  slug: webex-create-forwarding-rule-object
 - name: CreateAgentObject
   property_count: 1
   slug: webex-createagentobject
@@ -8705,6 +12378,9 @@ json_schemas:
 - name: CSQGroupedAssistantSkillResponseDTO
   property_count: 3
   slug: webex-csqgroupedassistantskillresponsedto
+- name: CustomerDeviceDynamicSettingsListPostResponse
+  property_count: 3
+  slug: webex-customer-device-dynamic-settings-list-post-response
 - name: Customer
   property_count: 2
   slug: webex-customer
@@ -8870,6 +12546,12 @@ json_schemas:
 - name: DetailedTemplateObject
   property_count: 8
   slug: webex-detailedtemplateobject
+- name: DeviceCollectionResponse
+  property_count: 1
+  slug: webex-device-collection-response
+- name: DeviceConfigurationCollectionResponse
+  property_count: 2
+  slug: webex-device-configuration-collection-response
 - name: DeviceDynamicSettingsValidationSchemaGet
   property_count: 1
   slug: webex-device-dynamic-settings-validation-schema-get
@@ -8978,12 +12660,18 @@ json_schemas:
 - name: DiagramRes
   property_count: 2
   slug: webex-diagramres
+- name: DialPlanDTO
+  property_count: 12
+  slug: webex-dial-plan-dto
 - name: DialPlanGet
   property_count: 6
   slug: webex-dial-plan-get
 - name: DialPlan
   property_count: 5
   slug: webex-dial-plan
+- name: DialledNumberEntryPointDTO
+  property_count: 16
+  slug: webex-dialled-number-entry-point-dto
 - name: DialledNumberEntryPointDTO
   property_count: 16
   slug: webex-diallednumberentrypointdto
@@ -9070,10 +12758,22 @@ json_schemas:
   slug: webex-displaynameselection
 - name: DncEntryRequest
   property_count: 3
+  slug: webex-dnc-entry-request
+- name: DncEntryResponse
+  property_count: 6
+  slug: webex-dnc-entry-response
+- name: DncEntryRequest
+  property_count: 3
   slug: webex-dncentryrequest
 - name: DncEntryResponse
   property_count: 6
   slug: webex-dncentryresponse
+- name: DnisAnnouncementsGet
+  property_count: 7
+  slug: webex-dnis-announcements-get
+- name: DnisAnnouncementsModify
+  property_count: 7
+  slug: webex-dnis-announcements-modify
 - name: DNSResolutionTest
   property_count: 2
   slug: webex-dnsresolutiontest
@@ -9116,6 +12816,9 @@ json_schemas:
 - name: DurationMetric
   property_count: 3
   slug: webex-durationmetric
+- name: DynamicDeviceSettingsJobListResponse
+  property_count: 1
+  slug: webex-dynamic-device-settings-job-list-response
 - name: DynamicDeviceSettingsCustomerParentLevel
   property_count: 0
   slug: webex-dynamicdevicesettingscustomerparentlevel
@@ -9140,6 +12843,9 @@ json_schemas:
 - name: ECBNSelectionType
   property_count: 0
   slug: webex-ecbnselectiontype
+- name: ECMFolderCollectionResponse
+  property_count: 1
+  slug: webex-ecmfolder-collection-response
 - name: ECMFolder
   property_count: 10
   slug: webex-ecmfolder
@@ -9200,6 +12906,9 @@ json_schemas:
 - name: EntityReferenceInfoDTO
   property_count: 3
   slug: webex-entityreferenceinfodto
+- name: EntryPointDTO
+  property_count: 30
+  slug: webex-entry-point-dto
 - name: EntryPointBulkExportDTO
   property_count: 13
   slug: webex-entrypointbulkexportdto
@@ -9248,9 +12957,15 @@ json_schemas:
 - name: EvaluationsAnalyticsDTO
   property_count: 1
   slug: webex-evaluationsanalyticsdto
+- name: EventCollectionResponse
+  property_count: 1
+  slug: webex-event-collection-response
 - name: Event
   property_count: 8
   slug: webex-event
+- name: EventSpecificationsResponse
+  property_count: 2
+  slug: webex-event-specifications-response
 - name: EventCollectionResponse
   property_count: 1
   slug: webex-eventcollectionresponse
@@ -9296,6 +13011,9 @@ json_schemas:
 - name: EventTypesResponse
   property_count: 3
   slug: webex-eventtypesresponse
+- name: EWTApiResponse
+  property_count: 1
+  slug: webex-ewtapi-response
 - name: EWTApiResponse
   property_count: 1
   slug: webex-ewtapiresponse
@@ -9386,6 +13104,9 @@ json_schemas:
 - name: extentionStatusObject
   property_count: 4
   slug: webex-extentionstatusobject
+- name: ExternalVoicemailMwiRequest
+  property_count: 1
+  slug: webex-external-voicemail-mwi-request
 - name: ExternalAttributeObject
   property_count: 2
   slug: webex-externalattributeobject
@@ -9479,6 +13200,9 @@ json_schemas:
 - name: GeneralSettingsModel
   property_count: 1
   slug: webex-generalsettingsmodel
+- name: GenerateUploadUrlResponse
+  property_count: 3
+  slug: webex-generate-upload-url-response
 - name: GeneratedSummariesDTO
   property_count: 9
   slug: webex-generatedsummariesdto
@@ -9494,6 +13218,30 @@ json_schemas:
 - name: GenerateTtsResponse
   property_count: 1
   slug: webex-generatettsresponse
+- name: GetAutoAttendantCallForwardSelectiveRuleObject
+  property_count: 8
+  slug: webex-get-auto-attendant-call-forward-selective-rule-object
+- name: GetAutoAttendantObject
+  property_count: 22
+  slug: webex-get-auto-attendant-object
+- name: GetAvailableAgentsCallQueueObject
+  property_count: 8
+  slug: webex-get-available-agents-call-queue-object
+- name: GetCallParkObject
+  property_count: 6
+  slug: webex-get-call-park-object
+- name: GetCallPickupObject
+  property_count: 5
+  slug: webex-get-call-pickup-object
+- name: GetCallQueueEssentialsObject
+  property_count: 22
+  slug: webex-get-call-queue-essentials-object
+- name: GetComplianceAnnouncementObject
+  property_count: 7
+  slug: webex-get-compliance-announcement-object
+- name: GetComplianceStatusResponse
+  property_count: 6
+  slug: webex-get-compliance-status-response
 - name: GetContactListsResponse
   property_count: 3
   slug: webex-get-contact-lists-response
@@ -9503,15 +13251,57 @@ json_schemas:
 - name: GetDirectorySyncStatusResponse
   property_count: 2
   slug: webex-get-directory-sync-status-response
+- name: GetForwardingRuleObject
+  property_count: 8
+  slug: webex-get-forwarding-rule-object
+- name: GetHuntGroupObject
+  property_count: 17
+  slug: webex-get-hunt-group-object
+- name: GetLocationCallNotificationObject
+  property_count: 3
+  slug: webex-get-location-call-notification-object
+- name: GetLocationCallRecordingAnnouncementObject
+  property_count: 7
+  slug: webex-get-location-call-recording-announcement-object
+- name: GetMediaUrlResponse
+  property_count: 2
+  slug: webex-get-media-url-response
 - name: GetMusicOnHoldObject
   property_count: 4
   slug: webex-get-music-on-hold-object
+- name: GetOrgCallRecordingAnnouncementObject
+  property_count: 6
+  slug: webex-get-org-call-recording-announcement-object
+- name: GetPagingGroupObject
+  property_count: 15
+  slug: webex-get-paging-group-object
+- name: GetPersonCallbackNumberObject
+  property_count: 7
+  slug: webex-get-person-callback-number-object
+- name: GetPersonPlaceVirtualLineCallParksObject
+  property_count: 7
+  slug: webex-get-person-place-virtual-line-call-parks-object
+- name: GetPersonPlaceVirtualLineCallPickupObject
+  property_count: 7
+  slug: webex-get-person-place-virtual-line-call-pickup-object
+- name: GetScreenPopConfigurationObject
+  property_count: 4
+  slug: webex-get-screen-pop-configuration-object
+- name: GetSingleNumberReachObject
+  property_count: 3
+  slug: webex-get-single-number-reach-object
+- name: GetThirdPartyDeviceObject
+  property_count: 11
+  slug: webex-get-third-party-device-object
 - name: GetVoicemailRulesObject
   property_count: 4
   slug: webex-get-voicemail-rules-object
 - name: GetVoicemailSettingsObject
   property_count: 4
   slug: webex-get-voicemail-settings-object
+- name: GetWorkspaceCallbackNumberObject
+  property_count: 6
+  slug: webex-get-workspace-callback-number-object
 - name: GetAnnouncementFileInfo
   property_count: 6
   slug: webex-getannouncementfileinfo
@@ -10067,6 +13857,9 @@ json_schemas:
 - name: ItemObject
   property_count: 3
   slug: webex-itemobject
+- name: jobIdResponseObject
+  property_count: 15
+  slug: webex-job-id-response-object
 - name: JobDetailsResponse
   property_count: 13
   slug: webex-jobdetailsresponse
@@ -10217,6 +14010,21 @@ json_schemas:
 - name: ListAuthorizations
   property_count: 1
   slug: webex-list-authorizations
+- name: ListAutoAttendantObject
+  property_count: 9
+  slug: webex-list-auto-attendant-object
+- name: ListCallParkExtensionObject
+  property_count: 7
+  slug: webex-list-call-park-extension-object
+- name: ListCallParkObject
+  property_count: 4
+  slug: webex-list-call-park-object
+- name: ListCallPickupObject
+  property_count: 4
+  slug: webex-list-call-pickup-object
+- name: ListPagingGroupObject
+  property_count: 9
+  slug: webex-list-paging-group-object
 - name: ListAuthorizations
   property_count: 1
   slug: webex-listauthorizations
@@ -10304,6 +14112,9 @@ json_schemas:
 - name: LocalGatewayUsageCount
   property_count: 4
   slug: webex-localgatewayusagecount
+- name: LocationDeviceDynamicSettingsListPostResponse
+  property_count: 3
+  slug: webex-location-device-dynamic-settings-list-post-response
 - name: location
   property_count: 2
   slug: webex-location
@@ -10673,9 +14484,36 @@ json_schemas:
 - name: ModesPatch
   property_count: 3
   slug: webex-modespatch
+- name: ModifyAutoAttendantObject
+  property_count: 16
+  slug: webex-modify-auto-attendant-object
+- name: ModifyCallParkObject
+  property_count: 5
+  slug: webex-modify-call-park-object
+- name: ModifyCallPickupObject
+  property_count: 4
+  slug: webex-modify-call-pickup-object
+- name: ModifyCallQueueObject
+  property_count: 20
+  slug: webex-modify-call-queue-object
 - name: ModifyCustomerMSTeamsSettingsObject
   property_count: 2
   slug: webex-modify-customer-msteams-settings-object
+- name: ModifyForwardingRuleObject
+  property_count: 7
+  slug: webex-modify-forwarding-rule-object
+- name: ModifyHuntGroupObject
+  property_count: 15
+  slug: webex-modify-hunt-group-object
+- name: ModifyLocationCallRecordingAnnouncementObject
+  property_count: 7
+  slug: webex-modify-location-call-recording-announcement-object
+- name: ModifyOrgCallRecordingAnnouncementObject
+  property_count: 6
+  slug: webex-modify-org-call-recording-announcement-object
+- name: ModifyScreenPopConfigurationPayload
+  property_count: 4
+  slug: webex-modify-screen-pop-configuration-payload
 - name: ModifyAgentsForCallQueueObject
   property_count: 1
   slug: webex-modifyagentsforcallqueueobject
@@ -10997,6 +14835,24 @@ json_schemas:
 - name: OnboardingMethodObject
   property_count: 0
   slug: webex-onboardingmethodobject
+- name: OperatingModeGetObject
+  property_count: 9
+  slug: webex-operating-mode-get-object
+- name: OperatingModeHolidayGetObject
+  property_count: 8
+  slug: webex-operating-mode-holiday-get-object
+- name: OperatingModeHolidayPatchObject
+  property_count: 7
+  slug: webex-operating-mode-holiday-patch-object
+- name: OperatingModeHolidayPostRequestObject
+  property_count: 7
+  slug: webex-operating-mode-holiday-post-request-object
+- name: OperatingModeListGetObject
+  property_count: 6
+  slug: webex-operating-mode-list-get-object
+- name: OperatingModePostObject
+  property_count: 8
+  slug: webex-operating-mode-post-object
 - name: OperatingModeCallForwardAvailableNumberListGetObject
   property_count: 1
   slug: webex-operatingmodecallforwardavailablenumberlistgetobject
@@ -11180,6 +15036,9 @@ json_schemas:
 - name: PaginationLinks
   property_count: 5
   slug: webex-paginationlinks
+- name: PagingGroupPrimaryAvailableNumberListGetObject
+  property_count: 1
+  slug: webex-paging-group-primary-available-number-list-get-object
 - name: PagingGroupPrimaryAvailableNumberListGetObject
   property_count: 1
   slug: webex-paginggroupprimaryavailablenumberlistgetobject
@@ -11453,6 +15312,9 @@ json_schemas:
 - name: PlaceSimultaneousRingCriteriaPost
   property_count: 8
   slug: webex-placesimultaneousringcriteriapost
+- name: PlaylistObject
+  property_count: 2
+  slug: webex-playlist-object
 - name: PlaylistUsage
   property_count: 2
   slug: webex-playlist-usage
@@ -11495,12 +15357,42 @@ json_schemas:
 - name: PollResultCollectionResponse
   property_count: 1
   slug: webex-pollresultcollectionresponse
+- name: PostAnnouncementPlaylistObject
+  property_count: 2
+  slug: webex-post-announcement-playlist-object
+- name: PostApplyLineKeyTemplateRequest
+  property_count: 7
+  slug: webex-post-apply-line-key-template-request
+- name: PostAutoAttendantCallForwardSelectiveRuleObject
+  property_count: 7
+  slug: webex-post-auto-attendant-call-forward-selective-rule-object
+- name: PostAutoAttendantObject
+  property_count: 16
+  slug: webex-post-auto-attendant-object
+- name: PostCallParkObject
+  property_count: 5
+  slug: webex-post-call-park-object
+- name: PostCallPickupObject
+  property_count: 4
+  slug: webex-post-call-pickup-object
 - name: PostClaimDomain
   property_count: 3
   slug: webex-post-claim-domain
 - name: PostDomainVerification
   property_count: 3
   slug: webex-post-domain-verification
+- name: PostDynamicDeviceSettingsJobResponse
+  property_count: 14
+  slug: webex-post-dynamic-device-settings-job-response
+- name: PostDynamicSettingsUpdateStartJobRequest
+  property_count: 2
+  slug: webex-post-dynamic-settings-update-start-job-request
+- name: PostPagingGroupObject
+  property_count: 11
+  slug: webex-post-paging-group-object
+- name: PostSingleNumberReachObject
+  property_count: 5
+  slug: webex-post-single-number-reach-object
 - name: PostAnnouncementPlaylistObject
   property_count: 2
   slug: webex-postannouncementplaylistobject
@@ -11753,6 +15645,9 @@ json_schemas:
 - name: PushToTalkPut
   property_count: 4
   slug: webex-pushtotalkput
+- name: PutAnnouncementPlaylistObject
+  property_count: 2
+  slug: webex-put-announcement-playlist-object
 - name: PutVoicemailRulesObject
   property_count: 5
   slug: webex-put-voicemail-rules-object
@@ -11888,6 +15783,9 @@ json_schemas:
 - name: QuestionWithAnswersObject
   property_count: 4
   slug: webex-questionwithanswersobject
+- name: QueueObject
+  property_count: 6
+  slug: webex-queue-object
 - name: QueueAgentsDTO
   property_count: 2
   slug: webex-queueagentsdto
@@ -12005,6 +15903,9 @@ json_schemas:
 - name: ReassignRecordingObject
   property_count: 4
   slug: webex-reassignrecordingobject
+- name: RebuildPhonesJob
+  property_count: 14
+  slug: webex-rebuild-phones-job
 - name: RebuildPhonesJob
   property_count: 14
   slug: webex-rebuildphonesjob
@@ -12257,6 +16158,15 @@ json_schemas:
 - name: ResponseEnvelopeContactNumberDTO
   property_count: 2
   slug: webex-response-envelope-contact-number-dto
+- name: ResponseEnvelopeDialPlanDTO
+  property_count: 2
+  slug: webex-response-envelope-dial-plan-dto
+- name: ResponseEnvelopeDialledNumberEntryPointDTO
+  property_count: 2
+  slug: webex-response-envelope-dialled-number-entry-point-dto
+- name: ResponseEnvelopeEntryPointDTO
+  property_count: 2
+  slug: webex-response-envelope-entry-point-dto
 - name: Response
   property_count: 3
   slug: webex-response
@@ -12809,6 +16719,9 @@ json_schemas:
 - name: SimultaneousRingPut
   property_count: 4
   slug: webex-simultaneousringput
+- name: SingleNumberReachNumberPatchRequestObject
+  property_count: 5
+  slug: webex-single-number-reach-number-patch-request-object
 - name: singleNetworkTestResult
   property_count: 3
   slug: webex-singlenetworktestresult
@@ -12947,6 +16860,9 @@ json_schemas:
 - name: StartCampaignRequest
   property_count: 22
   slug: webex-start-campaign-request
+- name: StartJobResponse
+  property_count: 15
+  slug: webex-start-job-response
 - name: StartCampaignRequest
   property_count: 21
   slug: webex-startcampaignrequest
@@ -13097,6 +17013,9 @@ json_schemas:
 - name: SupportAndConfiguredInfo
   property_count: 2
   slug: webex-supportandconfiguredinfo
+- name: supportedDevicesObject
+  property_count: 2
+  slug: webex-supported-devices-object
 - name: supportedDevicesObject
   property_count: 2
   slug: webex-supporteddevicesobject
@@ -13300,6 +17219,9 @@ json_schemas:
   slug: webex-trunktypewithdevicetype
 - name: TtsStatusResponse
   property_count: 9
+  slug: webex-tts-status-response
+- name: TtsStatusResponse
+  property_count: 9
   slug: webex-ttsstatusresponse
 - name: TtsUsageResponse
   property_count: 3
@@ -13343,6 +17265,15 @@ json_schemas:
 - name: UpdateDirectorySyncResponse
   property_count: 2
   slug: webex-update-directory-sync-response
+- name: UpdatePagingGroupObject
+  property_count: 12
+  slug: webex-update-paging-group-object
+- name: UpdateWrapUpReasonByLocationQueuePayload
+  property_count: 4
+  slug: webex-update-wrap-up-reason-by-location-queue-payload
+- name: UpdateWrapUpReasonPayload
+  property_count: 6
+  slug: webex-update-wrap-up-reason-payload
 - name: UpdateBuildingRequest
   property_count: 1
   slug: webex-updatebuildingrequest
@@ -13796,6 +17727,9 @@ json_schemas:
 - name: ViewableStatisticsDTO
   property_count: 11
   slug: webex-viewablestatisticsdto
+- name: VirtualLinesECBNObject
+  property_count: 5
+  slug: webex-virtual-lines-ecbnobject
 - name: VirtualExtension
   property_count: 14
   slug: webex-virtualextension
@@ -14767,20 +18701,20 @@ modified: '2026-09-16'
 name: Webex
 nav: Providers
 network: true
-overview: 'Webex publishes 198 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Book API, Admin Audit Events API, Agent Personal Greeting Files API, and 195 more. Tagged areas include Calling, Collaboration, Communications, Enterprise, and Messaging.
+overview: 'Webex publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 198 APIs, including Address Book API, Admin Audit Events API, Agent Personal Greeting Files API, and 195 more. Tagged areas include Calling, Collaboration, Communications, Enterprise, and Messaging.
 
 
   The Webex catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 10 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Webex''s developer surface includes changelog, documentation, API reference, authentication, developer portal, getting-started guide, engineering blog, and 58 more developer resources.'
+  Webex''s developer surface includes changelog, documentation, API reference, authentication, developer portal, getting-started guide, engineering blog, and 63 more developer resources.'
 plans:
 - name: Webex Plans Pricing
   plan_count: 3
   slug: webex-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
-- limit_count: 2
+- limit_count: 1
   name: Webex Rate Limits
   slug: webex-rate-limits
 rules:
@@ -14825,36 +18759,53 @@ scopes:
   slug: webex-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 64.2
+  band: exemplar
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 60.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.88
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 69.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    artifact_dirs: 47
+    catalog_earned: 71.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 31.8
-    contract_quality: 63.2
-    developer_ergonomics: 73.2
-    discoverability: 69.6
-    operational_transparency: 68.4
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 71.4
+    developer_ergonomics: 76.8
+    discoverability: 80.4
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.1
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
-      derived: 61
-      marker_coverage: 100.0
+      derived: 7
+      marker_coverage: 66.2
       total: 198
     mcp: derived
     skills: derived
@@ -14864,8 +18815,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

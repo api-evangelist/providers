@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Behindthewatt Com Agentic Access
+  name: Behind the Watt Agentic Access
   operation_count: 10
   slug: behindthewatt-com-agentic-access
   summary_line: 10 operations
@@ -52,26 +56,31 @@ api_count: 2
 apis:
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Announcements.json API from Behind the Watt — 1 operation(s) for announcements.json.
   name: Behind the Watt Announcements.json API
   slug: behindthewatt-com-announcements-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Changes.json API from Behind the Watt — 1 operation(s) for changes.json.
   name: Behind the Watt Changes.json API
   slug: behindthewatt-com-changes-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage.json API from Behind the Watt — 1 operation(s) for coverage.json.
   name: Behind the Watt Coverage.json API
   slug: behindthewatt-com-coverage-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Events.json API from Behind the Watt — 1 operation(s) for events.json.
   name: Behind the Watt Events.json API
   slug: behindthewatt-com-events-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Facilities.json API from Behind the Watt — 1 operation(s) for facilities.json.
   name: Behind the Watt Facilities.json API
   slug: behindthewatt-com-facilities-json-api
@@ -82,21 +91,25 @@ apis:
   slug: behindthewatt-com-fleet-csv-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Index.json API from Behind the Watt — 1 operation(s) for index.json.
   name: Behind the Watt Index.json API
   slug: behindthewatt-com-index-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Opsb Review.json API from Behind the Watt — 1 operation(s) for opsb review.json.
   name: Behind the Watt Opsb Review.json API
   slug: behindthewatt-com-opsb-review-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Research Projects.json API from Behind the Watt — 1 operation(s) for research projects.json.
   name: Behind the Watt Research Projects.json API
   slug: behindthewatt-com-research-projects-json-api
 - baseURL: https://behindthewatt.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Summary.json API from Behind the Watt — 1 operation(s) for summary.json.
   name: Behind the Watt Summary.json API
   slug: behindthewatt-com-summary-json-api
@@ -171,6 +184,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://behindthewatt.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/behindthewatt-com/privacy/behindthewatt-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/behindthewatt-com-privacy-policy.yml
 created: '2026-11-02'
 description: Behind the Watt is an open database that tracks behind‑the‑meter data center power generation. It provides verified operating capacity, project pipelines, permits and evidence for data centers across the United States. Users can download CSV or JSON datasets without signup, under a CC BY 4.0 license, and access a read‑only MCP endpoint for AI agents.
 image: https://behindthewatt.com/og.png
@@ -183,14 +201,14 @@ modified: '2026-11-02'
 name: Behind the Watt
 nav: Providers
 network: true
-overview: 'Behind the Watt publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Announcements.json API, Changes.json API, Coverage.json API, and 7 more. Tagged areas include Energy, Data Center, Open Data, Power, and Economics.
+overview: 'Behind the Watt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Announcements.json API, Changes.json API, Coverage.json API, and 7 more. Tagged areas include Energy, Data Center, Open Data, Power, and Economics.
 
 
   The Behind the Watt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Behind the Watt''s developer surface includes documentation, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 23
+  Behind the Watt''s developer surface includes documentation, API reference, getting-started guide, and 13 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -205,27 +223,40 @@ rules:
     warn: 1
   slug: behindthewatt-com-rules
 scopes:
-- name: Behindthewatt Com Scopes
+- name: Behind the Watt Scopes
   scope_count: 0
   slug: behindthewatt-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.2
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 13.2
+      score: 21.3
+      weight: 0.15
+    base: 34.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.02
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 18.2
-    contract_quality: 38.6
-    developer_ergonomics: 25.5
-    discoverability: 65.0
+    contract_quality: 44.0
+    developer_ergonomics: 44.5
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -241,20 +272,21 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Behindthewatt Com Authentication
+  name: Behind the Watt Authentication
   slug: behindthewatt-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Behindthewatt Com Domain Security
+  name: Behind the Watt Domain Security
   slug: behindthewatt-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 10

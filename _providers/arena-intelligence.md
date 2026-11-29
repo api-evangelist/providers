@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Website
   url: https://arena.ai
+- group: commercial
+  href: https://artifacts.apis.io/arena-intelligence/terms/arena-intelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arena-intelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arena-intelligence/privacy/arena-intelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arena-intelligence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arena-intelligence/eligibility/arena-intelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arena-intelligence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arena-intelligence/ai-preferences/arena-intelligence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arena-intelligence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arena-intelligence/data-license/arena-intelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arena-intelligence-data-license.yml
 coverage:
   checked: '2026-09-25'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract found on discovered hosts.
@@ -137,36 +166,48 @@ network: true
 overview: 'Arena Intelligence is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Policy, Advocacy, Campaign, and Government.
 
 
-  Arena Intelligence''s developer surface includes support, signup flow, engineering blog, and 14 more developer resources.'
-random_paper: 7
+  Arena Intelligence''s developer surface includes support, signup flow, engineering blog, and 19 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 17.4
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 13.3
+      score: 19.6
+      weight: 0.15
+    base: 19.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.49
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 6.4
+    discoverability: 58.9
+    operational_transparency: 28.6
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

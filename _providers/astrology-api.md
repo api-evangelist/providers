@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-11-06'
+  score: 56.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: First-party hosted Model Context Protocol server exposing AstrologyAPI's calculation engine to LLM agents and IDEs. The provider advertises 109 tools spanning Vedic and Western astrology, configured w
@@ -53,8 +57,8 @@ apis:
   description: The Astrocartography API from Astrology API — 3 operation(s) for astrocartography.
   name: Astrology API Astrocartography API
   slug: astrology-api-astrocartography-api
-- baseURL: https://json.astrologyapi.com/v1
-  baseurl_source: declared
+- baseURL: https://vision.astrologyapi.com/face-reading
+  baseurl_source: contract
   description: The Face Reading API from Astrology API — 24 operation(s) for face reading.
   name: Astrology API Face Reading API
   slug: astrology-api-face-reading-api
@@ -73,8 +77,8 @@ apis:
   description: The Palmistry Service API API from Astrology API — 1 operation(s) for palmistry service api.
   name: Astrology API Palmistry Service API
   slug: astrology-api-palmistry-service-api-api
-- baseURL: https://json.astrologyapi.com/v1
-  baseurl_source: declared
+- baseURL: https://pdf.astrologyapi.com/v1
+  baseurl_source: contract
   description: The PDF Reports API from Astrology API — 12 operation(s) for pdf reports.
   name: Astrology API PDF Reports API
   slug: astrology-api-pdf-reports-api
@@ -336,6 +340,26 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/astrology-api-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/astrology-api/terms/astrology-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astrology-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astrology-api/privacy/astrology-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astrology-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astrology-api/eligibility/astrology-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astrology-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/astrology-api/ai-preferences/astrology-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/astrology-api-ai-preferences.yml
 created: '2025-01-07'
 description: AstrologyAPI (astrologyapi.com) is a developer-first astrology calculation platform, in production since 2013, providing 300+ REST endpoints across Vedic (Jyotish) and Western traditions under a single API key. Coverage includes Kundli and divisional charts, Vimshottari and Yogini dashas, KP sub-lords, Lal Kitab, Varshaphal, Shadbala and Bhavabala strength scoring, panchang and muhurta, Ashtakoot and Dashakoot matchmaking, natal, synastry, composite and solar-return charts, transits, AstroCartoGraphy, Human Design, numerology, tarot, palmistry and face reading, plus multi-language horoscope content feeds and white-labeled PDF report generation. The platform also runs a hosted MCP server exposing its calculation tools to LLM agents, and a chart-grounded AI chat product. Billing is a pay-as-you-go credit wallet in INR with optional suite subscriptions.
 features:
@@ -352,7 +376,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Astrology Api Finops
+  name: Astrology API Finops
   primary_unit: report
   service_category: ''
   slug: astrology-api-finops
@@ -372,21 +396,21 @@ modified: '2026-09-07'
 name: Astrology API
 nav: Providers
 network: true
-overview: 'Astrology API publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Astrocartography API, Face Reading API, Human Design API, and 12 more. Tagged areas include Astrology, Horoscopes, Zodiac, Vedic Astrology, and Western Astrology.
+overview: 'Astrology API publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Astrocartography API, Face Reading API, Human Design API, and 12 more. Tagged areas include Astrology, Horoscopes, Zodiac, Vedic Astrology, and Western Astrology.
 
 
   The Astrology API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Astrology API''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 37 more developer resources.'
+  Astrology API''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 41 more developer resources.'
 plans:
-- name: Astrology Api Plans Pricing
+- name: Astrology API Plans Pricing
   plan_count: 11
   slug: astrology-api-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Astrology Api Rate Limits
+  name: Astrology API Rate Limits
   slug: astrology-api-rate-limits
 rules:
 - authorship: generated
@@ -402,29 +426,52 @@ rules:
     warn: 9
   slug: astrology-api-rules
 scopes:
-- name: Astrology Api Scopes
+- name: Astrology API Scopes
   scope_count: 1
   slug: astrology-api-scopes
   summary_line: 1 scope
 score:
-  band: exemplar
-  composite: 66.5
+  band: strong
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.08
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 53.5
+    contract_quality: 55.4
     developer_ergonomics: 78.0
     discoverability: 80.0
-    operational_transparency: 44.7
-  previous_composite: 66.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.1
   provenance:
     conformance: first-party
     contracts:
@@ -440,8 +487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -449,15 +496,15 @@ score:
 screenshot: https://apis.io/screenshots/astrology-api/astrology-api-2026-06-20T172511.png
 security:
 - kind: authentication
-  name: Astrology Api Authentication
+  name: Astrology API Authentication
   slug: astrology-api-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Astrology Api Domain Security
+  name: Astrology API Domain Security
   slug: astrology-api-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Astrology Api Vulnerability Disclosure
+  name: Astrology API Vulnerability Disclosure
   slug: astrology-api-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 5

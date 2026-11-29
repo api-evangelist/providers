@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Simplevoip Agentic Access
+  name: SimpleVoIP Agentic Access
   operation_count: 5
   slug: simplevoip-agentic-access
   summary_line: 5 operations · 3 acting
@@ -51,6 +55,11 @@ apis:
   baseurl_source: declared
   description: Retrieval of recorded call audio.
   name: SimpleVoIP Call Recordings API
+  phrasing_intents:
+  - id: fetchCallRecording
+    intent: Stream a recorded call's audio
+    question: How do I download the audio of a recorded call?
+  phrasing_ops: 1
   slug: simplevoip-call-recordings-api
 - baseURL: https://public.simplevoip.us
   baseurl_source: declared
@@ -61,16 +70,34 @@ apis:
   baseurl_source: declared
   description: Bulk management of per-site Music on Hold settings.
   name: SimpleVoIP Music on Hold API
+  phrasing_intents:
+  - id: modifyMusicOnHold
+    intent: Set music on hold for sites
+    question: How do I put a custom song on hold for several sites at once?
+  phrasing_ops: 1
   slug: simplevoip-music-on-hold-api
 - baseURL: https://public.simplevoip.us
   baseurl_source: declared
   description: Programmatic SMS/MMS sending and inbound/outbound notification webhooks.
   name: SimpleVoIP SMS API
+  phrasing_intents:
+  - id: sendSms
+    intent: Send an SMS or MMS message
+    question: How do I send a text message from my SimpleVoIP number?
+  phrasing_ops: 1
   slug: simplevoip-sms-api
 - baseURL: https://public.simplevoip.us
   baseurl_source: declared
   description: Bulk management of per-site call routing rules based on time of day.
   name: SimpleVoIP Time of Day API
+  phrasing_intents:
+  - id: fetchTodRules
+    intent: List Time of Day rules for all locations
+    question: What Time of Day rules are set for my locations?
+  - id: modifyTodRules
+    intent: Bulk change Time of Day rules
+    question: How do I change the open and closed rules for several sites at once?
+  phrasing_ops: 2
   slug: simplevoip-time-of-day-api
 artifact_total: 19
 asyncapis:
@@ -211,6 +238,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://support.simplevoip.com/hc/en-us/articles/27831208180247-SMS-Privacy-Policy-Template
+- group: commercial
+  href: https://artifacts.apis.io/simplevoip/terms/simplevoip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simplevoip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simplevoip/privacy/simplevoip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simplevoip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simplevoip/eligibility/simplevoip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simplevoip-eligibility.yml
 created: '2026-10-28'
 description: SimpleVoIP provides cloud‑based voice communication solutions for distributed enterprises and small‑to‑medium businesses. Their platform offers VoIP phone services, AI‑driven call analytics, integration with CRM and POS systems, and customizable deployment options, aiming to simplify communications and improve operational efficiency.
 image: https://simplevoip.com/wp-content/uploads/Updated-SV-Logo.png
@@ -243,14 +285,14 @@ modified: '2026-10-28'
 name: SimpleVoIP
 nav: Providers
 network: true
-overview: 'SimpleVoIP publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Call Recordings API, CDR API, Music on Hold API, and 2 more. Tagged areas include VoIP, Communications, UCaaS, Artificial Intelligence, and Small Business.
+overview: 'SimpleVoIP publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Call Recordings API, CDR API, Music on Hold API, and 2 more. Tagged areas include VoIP, Communications, UCaaS, Artificial Intelligence, and Small Business.
 
 
   The SimpleVoIP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SimpleVoIP''s developer surface includes authentication, signup flow, documentation, API reference, support, engineering blog, pricing, and 22 more developer resources.'
-random_paper: 16
+  SimpleVoIP''s developer surface includes authentication, signup flow, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -265,35 +307,52 @@ rules:
     warn: 2
   slug: simplevoip-rules
 scopes:
-- name: Simplevoip Scopes
+- name: SimpleVoIP Scopes
   scope_count: 0
   slug: simplevoip-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.6
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.79
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 71.5
-    developer_ergonomics: 35.0
-    discoverability: 66.1
-    operational_transparency: 28.9
+    contract_quality: 73.3
+    developer_ergonomics: 51.7
+    discoverability: 76.8
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.3
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,21 +368,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/simplevoip/simplevoip-2026-11-03T143230.png
 security:
 - kind: authentication
-  name: Simplevoip Authentication
+  name: SimpleVoIP Authentication
   slug: simplevoip-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Simplevoip Domain Security
+  name: SimpleVoIP Domain Security
   slug: simplevoip-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

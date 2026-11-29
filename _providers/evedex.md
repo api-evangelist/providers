@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 281
-  human_in_the_loop: 14
-  name: Evedex Agentic Access
-  operation_count: 557
+- acting_count: 282
+  human_in_the_loop: 11
+  name: EVEDEX Agentic Access
+  operation_count: 551
   slug: evedex-agentic-access
-  summary_line: 557 operations · 281 acting · 14 human-in-the-loop
+  summary_line: 551 operations · 282 acting · 11 human-in-the-loop
 api_count: 11
 apis:
 - description: The GitBook developer portal and agent-native documentation surface. Every page is retrievable as markdown by appending .md, llms.txt indexes the full corpus, and GitBook exposes an ask= query paramet
@@ -66,6 +70,7 @@ apis:
   slug: evedex-acl-api
 - baseURL: https://exchange-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The AI Strategy API from EVEDEX — 5 operation(s) for ai strategy.
   name: EVEDEX AI Strategy API
   slug: evedex-ai-strategy-api
@@ -76,16 +81,18 @@ apis:
   slug: evedex-aml-api
 - baseURL: https://exchange-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Article API from EVEDEX — 2 operation(s) for article.
   name: EVEDEX Article API
   slug: evedex-article-api
 - baseURL: https://auth-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Auth API from EVEDEX — 11 operation(s) for auth.
   name: EVEDEX Auth API
   slug: evedex-auth-api
-- baseURL: https://exchange-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://backoffice-api.private.evedex.com
+  baseurl_source: contract
   description: The Badge API from EVEDEX — 10 operation(s) for badge.
   name: EVEDEX Badge API
   slug: evedex-badge-api
@@ -101,6 +108,7 @@ apis:
   slug: evedex-blocked-api
 - baseURL: https://exchange-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Bot API from EVEDEX — 6 operation(s) for bot.
   name: EVEDEX Bot API
   slug: evedex-bot-api
@@ -131,6 +139,7 @@ apis:
   slug: evedex-claim-stop-list-api
 - baseURL: https://exchange-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Coin API from EVEDEX — 2 operation(s) for coin.
   name: EVEDEX Coin API
   slug: evedex-coin-api
@@ -151,6 +160,7 @@ apis:
   slug: evedex-competition-templates-api
 - baseURL: https://game-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Competitions API from EVEDEX — 8 operation(s) for competitions.
   name: EVEDEX Competitions API
   slug: evedex-competitions-api
@@ -166,6 +176,7 @@ apis:
   slug: evedex-curatorcourse-api
 - baseURL: https://market-data-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The DailyStatistics API from EVEDEX — 1 operation(s) for dailystatistics.
   name: EVEDEX Daily Statistics API
   slug: evedex-dailystatistics-api
@@ -181,6 +192,7 @@ apis:
   slug: evedex-deposit-api
 - baseURL: https://exchange-api.evedex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Deposit Bonus API from EVEDEX — 4 operation(s) for deposit bonus.
   name: EVEDEX Deposit Bonus API
   slug: evedex-deposit-bonus-api
@@ -214,8 +226,8 @@ apis:
   description: The External API from EVEDEX — 3 operation(s) for external.
   name: EVEDEX External API
   slug: evedex-external-api
-- baseURL: https://auth-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://academy.evedex.com
+  baseurl_source: contract
   description: The File API from EVEDEX — 10 operation(s) for file.
   name: EVEDEX File API
   slug: evedex-file-api
@@ -289,8 +301,8 @@ apis:
   description: The Mail API from EVEDEX — 1 operation(s) for mail.
   name: EVEDEX Mail API
   slug: evedex-mail-api
-- baseURL: https://exchange-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://ai-strategies-api.evedex.com
+  baseurl_source: contract
   description: The Market API from EVEDEX — 9 operation(s) for market.
   name: EVEDEX Market API
   slug: evedex-market-api
@@ -324,8 +336,8 @@ apis:
   description: The Notifications API from EVEDEX — 6 operation(s) for notifications.
   name: EVEDEX Notifications API
   slug: evedex-notifications-api
-- baseURL: https://exchange-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://ai-strategies-api.evedex.com
+  baseurl_source: contract
   description: The Order API from EVEDEX — 15 operation(s) for order.
   name: EVEDEX Order API
   slug: evedex-order-api
@@ -344,8 +356,8 @@ apis:
   description: The Points API from EVEDEX — 4 operation(s) for points.
   name: EVEDEX Points API
   slug: evedex-points-api
-- baseURL: https://exchange-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://ai-strategies-api.evedex.com
+  baseurl_source: contract
   description: The Position API from EVEDEX — 4 operation(s) for position.
   name: EVEDEX Position API
   slug: evedex-position-api
@@ -374,8 +386,8 @@ apis:
   description: The Question API from EVEDEX — 2 operation(s) for question.
   name: EVEDEX Question API
   slug: evedex-question-api
-- baseURL: https://partner-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://game-api.evedex.com
+  baseurl_source: contract
   description: The Redirect API from EVEDEX — 6 operation(s) for redirect.
   name: EVEDEX Redirect API
   slug: evedex-redirect-api
@@ -469,13 +481,13 @@ apis:
   description: The Subtitle API from EVEDEX — 2 operation(s) for subtitle.
   name: EVEDEX Subtitle API
   slug: evedex-subtitle-api
-- baseURL: https://auth-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://academy.evedex.com
+  baseurl_source: contract
   description: The System API from EVEDEX — 2 operation(s) for system.
   name: EVEDEX System API
   slug: evedex-system-api
-- baseURL: https://partner-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://academy.evedex.com
+  baseurl_source: contract
   description: The Tag API from EVEDEX — 5 operation(s) for tag.
   name: EVEDEX Tag API
   slug: evedex-tag-api
@@ -519,13 +531,13 @@ apis:
   description: The TradingVolume API from EVEDEX — 1 operation(s) for tradingvolume.
   name: EVEDEX Trading Volume API
   slug: evedex-tradingvolume-api
-- baseURL: https://bridge-middleware-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://backoffice-api.private.evedex.com
+  baseurl_source: contract
   description: The Transfer API from EVEDEX — 8 operation(s) for transfer.
   name: EVEDEX Transfer API
   slug: evedex-transfer-api
-- baseURL: https://auth-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://academy.evedex.com
+  baseurl_source: contract
   description: The User API from EVEDEX — 74 operation(s) for user.
   name: EVEDEX User API
   slug: evedex-user-api
@@ -539,8 +551,8 @@ apis:
   description: The Wallet API from EVEDEX — 1 operation(s) for wallet.
   name: EVEDEX Wallet API
   slug: evedex-wallet-api
-- baseURL: https://bridge-middleware-api.evedex.com
-  baseurl_source: declared
+- baseURL: https://billing-api.evedex.com
+  baseurl_source: contract
   description: The Webhook API from EVEDEX — 3 operation(s) for webhook.
   name: EVEDEX Webhook API
   slug: evedex-webhook-api
@@ -801,13 +813,38 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/evedex/terms/evedex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evedex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evedex/privacy/evedex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evedex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evedex/eligibility/evedex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evedex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/evedex/ai-preferences/evedex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/evedex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/evedex/data-license/evedex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evedex-data-license.yml
 created: '2026-08-26'
 description: EVEDEX is a hybrid decentralized perpetual-futures exchange built on Arbitrum (Layer 3) that pairs an off-chain order book and matching engine with on-chain settlement and full self-custody, so users trade at centralized-exchange latency without surrendering their keys. Its public developer program spans eleven live OpenAPI 3.1.0 services totalling 557 operations — Auth, Exchange, Market Data, Referral/Affiliate, Notifications, Academy, Game, Billing, Bridge Middleware, AI Strategies and Backoffice — all published from a single Swagger UI at swagger.evedex.com. Authentication is either an X-API-Key issued from the exchange UI or a short-lived JWT minted through EIP-4361 Sign-In with Ethereum, and every write that moves value (order creation, replacement, position closure, withdrawal) additionally requires an EIP-712 typed-data signature from the user's own wallet. Asynchronous state is delivered over seventeen documented Centrifugo WebSocket channels using a snapshot-plus-updates
   consistency pattern. EVEDEX ships an official TypeScript SDK (@evedex/exchange-bot-sdk) with separate demo and production containers, and publishes agent-native documentation via llms.txt and per-page markdown with a GitBook ask-parameter query interface.
 finops:
 - has_sources: true
   method: derived
-  name: Evedex Finops
+  name: EVEDEX Finops
   primary_unit: ''
   service_category: ''
   slug: evedex-finops
@@ -818,24 +855,24 @@ modified: '2026-09-17'
 name: EVEDEX
 nav: Providers
 network: true
-overview: 'EVEDEX publishes 109 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACL API, AI Strategy API, Aml API, and 106 more. Tagged areas include Cryptocurrency Exchange, DeFi, Decentralized Exchange, Derivatives, and Perpetual Futures.
+overview: 'EVEDEX publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 109 APIs, including ACL API, AI Strategy API, Aml API, and 106 more. Tagged areas include Cryptocurrency Exchange, DeFi, Decentralized Exchange, Derivatives, and Perpetual Futures.
 
 
   The EVEDEX catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EVEDEX''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  EVEDEX''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
-- name: Evedex Plans Pricing
+- name: EVEDEX Plans Pricing
   plan_count: 3
   slug: evedex-plans-pricing
-- name: Evedex Price Estimates
+- name: EVEDEX Price Estimates
   plan_count: 0
   slug: evedex-price-estimates
 random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Evedex Rate Limits
+  name: EVEDEX Rate Limits
   slug: evedex-rate-limits
 rules:
 - authorship: generated
@@ -852,30 +889,53 @@ rules:
   slug: evedex-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.59
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 52.7
+    contract_quality: 52.9
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 55.3
-  previous_composite: 57.8
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 73.8
       derived: 0
-      marker_coverage: 36.4
+      marker_coverage: 1.9
       total: 107
     mcp: derived
     skills: derived
@@ -884,9 +944,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -894,11 +954,11 @@ score:
 screenshot: https://apis.io/screenshots/evedex/evedex-2026-09-02T145428.png
 security:
 - kind: authentication
-  name: Evedex Authentication
+  name: EVEDEX Authentication
   slug: evedex-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Evedex Domain Security
+  name: EVEDEX Domain Security
   slug: evedex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
@@ -922,7 +982,7 @@ tags:
 - Market Data
 - Blockchain
 - Web3
-- arbitrum-layer3
+- Arbitrum layer3
 - Fintech
 website: https://evedex.com/
 ---

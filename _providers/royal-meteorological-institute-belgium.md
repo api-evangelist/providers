@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -67,6 +71,26 @@ common:
   title: ''
   type: Support
   url: https://www.meteo.be/nl/over-het-kmi/contact
+- group: commercial
+  href: https://artifacts.apis.io/royal-meteorological-institute-belgium/terms/royal-meteorological-institute-belgium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/royal-meteorological-institute-belgium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/royal-meteorological-institute-belgium/privacy/royal-meteorological-institute-belgium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/royal-meteorological-institute-belgium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/royal-meteorological-institute-belgium/eligibility/royal-meteorological-institute-belgium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/royal-meteorological-institute-belgium-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/royal-meteorological-institute-belgium/data-license/royal-meteorological-institute-belgium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/royal-meteorological-institute-belgium-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: API documentation is behind a login page at https://app.meteo.be/
@@ -86,37 +110,48 @@ network: true
 overview: 'RMI Belgium WOW-BE is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Weather, Climate, Meteorology, Belgium, and Public Sector.
 
 
-  RMI Belgium WOW-BE''s developer surface includes support and 5 more developer resources.'
+  RMI Belgium WOW-BE''s developer surface includes support and 9 more developer resources.'
 plans:
-- name: Royal Meteorological Institute Belgium Plans Pricing
+- name: RMI Belgium WOW-BE Plans Pricing
   plan_count: 0
   slug: royal-meteorological-institute-belgium-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Royal Meteorological Institute Belgium Rate Limits
+  name: RMI Belgium WOW-BE Rate Limits
   slug: royal-meteorological-institute-belgium-rate-limits
 scopes:
-- name: Royal Meteorological Institute Belgium Scopes
+- name: RMI Belgium WOW-BE Scopes
   scope_count: 0
   slug: royal-meteorological-institute-belgium-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 8.3
+  band: emerging
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.65
+      facet: regulatory
+      mean: 13.3
+      score: 17.6
+      weight: 0.15
+    base: 11.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -133,7 +168,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.3
+  previous_composite: 12.4
   provenance:
     conformance: unknown
     mcp: derived
@@ -142,9 +177,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -153,11 +188,11 @@ score:
 screenshot: https://apis.io/screenshots/royal-meteorological-institute-belgium/royal-meteorological-institute-belgium-2026-11-03T142439.png
 security:
 - kind: authentication
-  name: Royal Meteorological Institute Belgium Authentication
+  name: RMI Belgium WOW-BE Authentication
   slug: royal-meteorological-institute-belgium-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Royal Meteorological Institute Belgium Domain Security
+  name: RMI Belgium WOW-BE Domain Security
   slug: royal-meteorological-institute-belgium-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: royal-meteorological-institute-belgium

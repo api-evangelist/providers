@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -111,6 +115,11 @@ collections:
   name: MLS Grid RESO Web API
   slug: open-mlsgrid-reso-web-api
 common:
+- group: other
+  href: https://artifacts.apis.io/mlsgrid/capabilities/mlsgrid-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mlsgrid-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -331,6 +340,31 @@ common:
   title: ''
   type: LLMsTxt
   url: https://docs.mlsgrid.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mlsgrid/terms/mlsgrid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mlsgrid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mlsgrid/privacy/mlsgrid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mlsgrid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mlsgrid/eligibility/mlsgrid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mlsgrid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mlsgrid/ai-preferences/mlsgrid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mlsgrid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mlsgrid/data-license/mlsgrid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mlsgrid-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: The MLS Grid is a normalized, RESO-compliant data distribution platform that gives brokers, MLSs, and application vendors a single OData v4 Web API and one master data license agreement covering 50+ participating MLSs across the United States. Built on the RESO Data Dictionary, the MLS Grid Web API standardizes Property, Member, Office, OpenHouse, Media, and Lookup resources for IDX, VOW, broker-only, and product-development use cases, replacing the per-MLS RETS feed sprawl that historically burdened real-estate technology vendors.
 examples:
@@ -379,18 +413,18 @@ modified: '2026-09-17'
 name: Mlsgrid
 nav: Providers
 network: true
-overview: 'Mlsgrid publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lookup API, Media API, Member API, and 4 more. Tagged areas include Real Estate, Property Listings, MLS, RESO, and Data Replication.
+overview: 'Mlsgrid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Lookup API, Media API, Member API, and 4 more. Tagged areas include Real Estate, Property Listings, MLS, RESO, and Data Replication.
 
 
   The Mlsgrid catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mlsgrid''s developer surface includes pricing, signup flow, FAQ, engineering blog, changelog, code examples, authentication, and 43 more developer resources.'
+  Mlsgrid''s developer surface includes pricing, signup flow, FAQ, engineering blog, changelog, code examples, authentication, and 49 more developer resources.'
 plans:
 - name: Mlsgrid Plans Pricing
   plan_count: 2
   slug: mlsgrid-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Mlsgrid Rate Limits
@@ -421,9 +455,20 @@ rules:
   slug: mlsgrid-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 63.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.84
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 83.0
     catalog_earned_first_party: 20.0
     catalog_gap: 32.0
@@ -431,13 +476,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 45.5
-    contract_quality: 68.1
+    contract_quality: 75.8
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 63.0
+    operational_transparency: 47.6
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -453,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

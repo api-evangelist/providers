@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -171,6 +175,36 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/KAYAK
+- group: commercial
+  href: https://artifacts.apis.io/kayak/terms/kayak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kayak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kayak/privacy/kayak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kayak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kayak/compliance/kayak-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kayak-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kayak/eligibility/kayak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kayak-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kayak/ai-preferences/kayak-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kayak-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kayak/data-license/kayak-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kayak-data-license.yml
 created: '2026-07-17'
 description: KAYAK is a free travel metasearch engine that searches hundreds of travel sites at once so travelers can compare and find the lowest available prices on flights, hotels, rental cars, and vacation packages, with an extensive filtering system for narrowing results. Founded in 2004 and part of Booking Holdings, KAYAK operates a family of global travel brands (including momondo, Cheapflights, HotelsCombined, SWOODOO, checkfelix and Mundi) across 60+ international sites in 25+ languages. Beyond consumer metasearch it offers KAYAK for Business, a Flight Tracker, an Explore destination-discovery tool, and KAYAK AI trip-planning. KAYAK is a metasearch and price-comparison engine rather than an online travel agency — bookings are completed with the airline, hotel, car-rental company, or travel agency. This profile documents KAYAK's public discovery, AI, and security surface; KAYAK does not currently operate a public self-serve developer API program.
 image: https://content.r9cdn.net/rimg/provider-logos/common/socialmedia/kayak-logo.png
@@ -182,13 +216,24 @@ network: true
 overview: 'Kayak is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Metasearch, Flights, and Hotels.
 
 
-  Kayak''s developer surface includes support, engineering blog, signup flow, privacy policy, terms of service, GitHub presence, YouTube channel, and 24 more developer resources.'
-random_paper: 1
+  Kayak''s developer surface includes support, engineering blog, signup flow, privacy policy, terms of service, GitHub presence, YouTube channel, and 30 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 20.5
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 21.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.67
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -196,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 15.8
-  previous_composite: 20.5
+    discoverability: 57.1
+    operational_transparency: 14.3
+  previous_composite: 22.7
   provenance:
     conformance: first-party
   regulatory:
@@ -219,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: X
   url: https://x.com/eunice_ai1
+- group: commercial
+  href: https://artifacts.apis.io/eunice/terms/eunice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eunice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eunice/privacy/eunice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eunice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eunice/compliance/eunice-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eunice-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/eunice/ai-preferences/eunice-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eunice-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eunice/data-license/eunice-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eunice-data-license.yml
 created: '2026-07-17'
 description: Eunice is a London-based AI fintech building institutional-grade due diligence and monitoring infrastructure for digital assets and private markets. Its platform automates token due diligence, classification, risk analysis, and disclosure requirements — including an AI-powered MiCA whitepaper library for streamlining compliance with the EU's Markets in Crypto-Assets Regulation — and delivers insights through a dashboard and API to exchanges, funds, custodians, issuers, and regulators. Founded in 2021 by Yi Luo, a second-time fintech entrepreneur and former VC, Eunice raised $8M in combined Seed and Pre-Seed funding led by Moonfire Ventures and Speedinvest with participation from Openspace Ventures in 2026, and counts Coinbase, Crypto.com, Copper, and Zodia Custody among its clients.
 image: https://framerusercontent.com/assets/Ep1Xh8MWpsASZ3okbXOWDZjNc.png
@@ -106,13 +135,24 @@ network: true
 overview: 'Eunice is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compliance, Due Diligence, Digital Assets, and Cryptocurrency.
 
 
-  Eunice''s developer surface includes engineering blog, support, and 10 more developer resources.'
+  Eunice''s developer surface includes engineering blog, support, and 15 more developer resources.'
 random_paper: 9
 score:
   band: emerging
-  composite: 12.7
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 15.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.16
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,7 +160,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -134,7 +174,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 12.7
+  previous_composite: 14.2
   provenance:
     mcp: first-party
   regulatory:
@@ -142,9 +182,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Etleap's external REST API for creating and managing connections, pipelines, models, dbt schedules, teams, and users. Uses HTTP Basic authentication.
@@ -144,6 +148,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/etleap-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/etleap/terms/etleap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/etleap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/etleap/privacy/etleap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/etleap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/etleap/eligibility/etleap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/etleap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/etleap/ai-preferences/etleap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/etleap-ai-preferences.yml
 created: '2026-07-17'
 description: 'Etleap is a managed ETL and data-integration platform that streamlines data ingestion, transformation, and observability so data teams can build cloud data warehouses and lakes with minimal engineering effort. Originally built as an "autopilot" for Amazon Redshift, S3, and AWS Glue, Etleap now centers on Apache Iceberg as a data foundation: it continuously ingests operational data from 50+ databases, SaaS applications, event streams, and files; shapes it with visual data wrangling and dbt Core in a single pipeline; and keeps destination tables healthy with automated maintenance. Destinations include Amazon Redshift, Snowflake, Databricks, Amazon S3, and Iceberg. Etleap exposes a REST API v2 for creating and managing connections, pipelines, models, teams, and users, and ships an official Terraform provider generated from that API.'
 image: https://framerusercontent.com/images/4uqulfTuAM7iY7udMPgBO6bEqME.png
@@ -155,13 +179,24 @@ network: true
 overview: 'Etleap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Integration, ETL, ELT, and Data Pipeline.
 
 
-  Etleap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 16 more developer resources.'
+  Etleap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 20 more developer resources.'
 random_paper: 11
 score:
   band: thin
-  composite: 29.2
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 28.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.63
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -169,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 41.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 29.2
+    operational_transparency: 19.0
+  previous_composite: 29.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -192,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

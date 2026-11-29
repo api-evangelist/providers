@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 92
   human_in_the_loop: 0
-  name: Dataleads Pro Agentic Access
+  name: dataleads-pro Agentic Access
   operation_count: 96
   slug: dataleads-pro-agentic-access
   summary_line: 96 operations · 92 acting
@@ -256,8 +260,13 @@ apis:
   description: The Youtube API from dataleads-pro — 6 operation(s) for youtube.
   name: dataleads-pro YouTube API
   slug: dataleads-pro-youtube-api
-artifact_total: 56
+artifact_total: 107
 common:
+- group: agent
+  href: https://artifacts.apis.io/dataleads-pro/mcp/dataleads-pro-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/dataleads-pro-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/dataleads-pro/agentic-access/dataleads-pro-agentic-access.yml
   title: ''
@@ -315,24 +324,177 @@ common:
 created: '2026-10-29'
 description: Dataleads Pro provides a platform for aggregating and delivering high-quality business leads across multiple industries. The service offers real-time lead generation, enrichment, and verification APIs that enable marketers, sales teams, and developers to integrate lead data directly into their workflows. With flexible pricing, robust documentation, and a focus on data accuracy, Dataleads Pro aims to streamline prospecting and improve conversion rates for its customers.
 json_schemas:
+- name: AdsAdvertiserRequest
+  property_count: 3
+  slug: dataleads-pro-ads-advertiser-request
+- name: AdsCreativeRequest
+  property_count: 3
+  slug: dataleads-pro-ads-creative-request
+- name: AdsHistoryRequest
+  property_count: 2
+  slug: dataleads-pro-ads-history-request
+- name: AdsSuggestionsRequest
+  property_count: 2
+  slug: dataleads-pro-ads-suggestions-request
+- name: AiModelsRefreshRequest
+  property_count: 1
+  slug: dataleads-pro-ai-models-refresh-request
+- name: AiModelsRequest
+  property_count: 1
+  slug: dataleads-pro-ai-models-request
+- name: AirbnbCalendarRequest
+  property_count: 4
+  slug: dataleads-pro-airbnb-calendar-request
+- name: AirbnbDetailsRequest
+  property_count: 2
+  slug: dataleads-pro-airbnb-details-request
+- name: AirbnbSearchRequest
+  property_count: 5
+  slug: dataleads-pro-airbnb-search-request
+- name: AppleDetailsRequest
+  property_count: 4
+  slug: dataleads-pro-apple-details-request
+- name: AppleReviewsRequest
+  property_count: 4
+  slug: dataleads-pro-apple-reviews-request
+- name: AppleSearchRequest
+  property_count: 4
+  slug: dataleads-pro-apple-search-request
 - name: BrowseRequest
   property_count: 5
   slug: dataleads-pro-browse-request
+- name: CaptchaSolveRequest
+  property_count: 4
+  slug: dataleads-pro-captcha-solve-request
+- name: CompanySignalsRequest
+  property_count: 3
+  slug: dataleads-pro-company-signals-request
+- name: CrawlRequest
+  property_count: 4
+  slug: dataleads-pro-crawl-request
+- name: DiffRequest
+  property_count: 3
+  slug: dataleads-pro-diff-request
+- name: DomainOverviewRequest
+  property_count: 3
+  slug: dataleads-pro-domain-overview-request
+- name: ExtractRequest
+  property_count: 3
+  slug: dataleads-pro-extract-request
+- name: FetchRequest
+  property_count: 3
+  slug: dataleads-pro-fetch-request
+- name: GPlayDetailsRequest
+  property_count: 2
+  slug: dataleads-pro-gplay-details-request
+- name: GPlayReviewsRequest
+  property_count: 5
+  slug: dataleads-pro-gplay-reviews-request
 - name: IGPostsRequest
   property_count: 5
   slug: dataleads-pro-igposts-request
+- name: InteractRequest
+  property_count: 4
+  slug: dataleads-pro-interact-request
 - name: JobsMultiRequest
   property_count: 6
   slug: dataleads-pro-jobs-multi-request
 - name: KeywordsIdeasRequest
   property_count: 6
   slug: dataleads-pro-keywords-ideas-request
+- name: MapsJobRequest
+  property_count: 2
+  slug: dataleads-pro-maps-job-request
+- name: MapsJobsListRequest
+  property_count: 1
+  slug: dataleads-pro-maps-jobs-list-request
+- name: MapsResultsRequest
+  property_count: 3
+  slug: dataleads-pro-maps-results-request
+- name: MapsSearchRequest
+  property_count: 5
+  slug: dataleads-pro-maps-search-request
+- name: MarkdownRequest
+  property_count: 4
+  slug: dataleads-pro-markdown-request
+- name: NewsArticleRequest
+  property_count: 3
+  slug: dataleads-pro-news-article-request
+- name: OSINTUsernameRequest
+  property_count: 3
+  slug: dataleads-pro-osintusername-request
+- name: ProductRequest
+  property_count: 3
+  slug: dataleads-pro-product-request
 - name: RankCreateRequest
   property_count: 6
   slug: dataleads-pro-rank-create-request
+- name: SaasPricingRequest
+  property_count: 3
+  slug: dataleads-pro-saas-pricing-request
+- name: ScreenshotRequest
+  property_count: 5
+  slug: dataleads-pro-screenshot-request
+- name: SearchRequest
+  property_count: 5
+  slug: dataleads-pro-search-request
+- name: SeoAuditRequest
+  property_count: 3
+  slug: dataleads-pro-seo-audit-request
+- name: SessionCreateRequest
+  property_count: 2
+  slug: dataleads-pro-session-create-request
+- name: SessionDeleteRequest
+  property_count: 2
+  slug: dataleads-pro-session-delete-request
+- name: SessionListRequest
+  property_count: 1
+  slug: dataleads-pro-session-list-request
+- name: TendersSearchRequest
+  property_count: 5
+  slug: dataleads-pro-tenders-search-request
+- name: TrackHistoryRequest
+  property_count: 3
+  slug: dataleads-pro-track-history-request
+- name: TrackRequest
+  property_count: 4
+  slug: dataleads-pro-track-request
 - name: TTFeedRequest
   property_count: 8
   slug: dataleads-pro-ttfeed-request
+- name: UrbanRequest
+  property_count: 3
+  slug: dataleads-pro-urban-request
+- name: WebsiteToJsonRequest
+  property_count: 4
+  slug: dataleads-pro-website-to-json-request
+- name: XListRequest
+  property_count: 5
+  slug: dataleads-pro-xlist-request
+- name: XProfileRequest
+  property_count: 4
+  slug: dataleads-pro-xprofile-request
+- name: XStatusRequest
+  property_count: 4
+  slug: dataleads-pro-xstatus-request
+- name: YouTubeChannelRequest
+  property_count: 3
+  slug: dataleads-pro-you-tube-channel-request
+- name: YouTubeSearchRequest
+  property_count: 3
+  slug: dataleads-pro-you-tube-search-request
+- name: YouTubeTranscriptRequest
+  property_count: 3
+  slug: dataleads-pro-you-tube-transcript-request
+- name: YTCommentsRequest
+  property_count: 4
+  slug: dataleads-pro-ytcomments-request
+- name: YTPlaylistRequest
+  property_count: 4
+  slug: dataleads-pro-ytplaylist-request
+- name: YTTrendingRequest
+  property_count: 2
+  slug: dataleads-pro-yttrending-request
 jsonld:
 - class_count: 71
   name: Dataleads Pro Context
@@ -343,18 +505,18 @@ modified: '2026-10-29'
 name: dataleads-pro
 nav: Providers
 network: true
-overview: 'dataleads-pro publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads API, AI API, Airbnb API, and 38 more. Tagged areas include Company, Lead Generation, Data Enrichment, and Marketing.
+overview: 'dataleads-pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Ads API, AI API, Airbnb API, and 38 more. Tagged areas include Company, Lead Generation, Data Enrichment, and Marketing.
 
 
   The dataleads-pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Dataleads Pro Plans Pricing
+- name: dataleads-pro Plans Pricing
   plan_count: 5
   slug: dataleads-pro-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Dataleads Pro Rate Limits
+  name: dataleads-pro Rate Limits
   slug: dataleads-pro-rate-limits
 rules:
 - authorship: generated
@@ -370,13 +532,30 @@ rules:
     warn: 4
   slug: dataleads-pro-rules
 scopes:
-- name: Dataleads Pro Scopes
+- name: dataleads-pro Scopes
   scope_count: 0
   slug: dataleads-pro-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.7
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.79
   coverage:
     artifact_dirs: 29
     catalog_earned: 67.8
@@ -384,13 +563,13 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 50.1
+    contract_quality: 56.6
     developer_ergonomics: 0.0
-    discoverability: 60.7
+    discoverability: 56.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -398,7 +577,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.6
+  previous_composite: 26.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -407,16 +586,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 41
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -424,11 +603,11 @@ score:
 screenshot: https://apis.io/screenshots/dataleads-pro/dataleads-pro-2026-11-03T130221.png
 security:
 - kind: authentication
-  name: Dataleads Pro Authentication
+  name: dataleads-pro Authentication
   slug: dataleads-pro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dataleads Pro Domain Security
+  name: dataleads-pro Domain Security
   slug: dataleads-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

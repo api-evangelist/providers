@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.skore.probabl.ai
@@ -205,6 +209,31 @@ common:
   title: ''
   type: Login
   url: https://skore.probabl.ai/
+- group: commercial
+  href: https://artifacts.apis.io/probabl/terms/probabl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/probabl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/probabl/privacy/probabl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/probabl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/probabl/eligibility/probabl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/probabl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/probabl/ai-preferences/probabl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/probabl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/probabl/data-license/probabl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/probabl-data-license.yml
 created: '2026-08-17'
 description: 'Probabl (styled ":probabl.") is the French, Inria-spun-out company behind scikit-learn — "the Tabular AI company by the creators of scikit-learn" — founded in 2023 to develop, maintain and commercially sustain the open-source Python data-science stack (scikit-learn, skrub, skore). Its commercial product is Skore: an open-source Python library (`skore`) that turns model training into structured, auditable artifacts — estimator reports, cross-validation reports, comparison reports, data and metric diagnostics — plus Skore Hub, a hosted collaboration platform where teams push, compare and track those artifacts across workspaces and projects. Skore Hub exposes a public REST API (Skore Hub, OpenAPI 3.1.0, 67 operations) covering identity/OAuth, workspaces, members and API keys, projects, estimator/cross-validation/comparison reports, artifacts, project goals, and OpenAI/Anthropic-compatible agent endpoints. Probabl also publishes a first-party Agent Skills package (probabl-skills,
   BSD-3-Clause) of 14 data-science skills for coding agents such as Claude Code and Cursor, a `skore` CLI, training via Skolar, and the Scikit-learn Central ecosystem explorer.'
@@ -226,18 +255,18 @@ modified: '2026-10-06'
 name: Probabl
 nav: Providers
 network: true
-overview: 'Probabl publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anthropic Compatible Agent API, Health API, Identity API, and 5 more. Tagged areas include Company, Open Source, Machine Learning, Data Science, and scikit-learn.
+overview: 'Probabl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Anthropic Compatible Agent API, Health API, Identity API, and 5 more. Tagged areas include Company, Open Source, Machine Learning, Data Science, and Scikit Learn.
 
 
   The Probabl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Probabl''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, CLI, and 20 more developer resources.'
+  Probabl''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, CLI, and 25 more developer resources.'
 plans:
 - name: Probabl Plans Pricing
   plan_count: 0
   slug: probabl-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Probabl Rate Limits
@@ -257,9 +286,26 @@ rules:
   slug: probabl-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.37
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -267,12 +313,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 41.9
+    contract_quality: 47.6
     developer_ergonomics: 71.4
     discoverability: 68.3
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -281,7 +327,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 43.1
+  previous_composite: 47.4
   provenance:
     conformance: derived
     contracts:
@@ -296,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -349,7 +395,7 @@ tags:
 - Open Source
 - Machine Learning
 - Data Science
-- scikit-learn
+- Scikit Learn
 - MLOps
 - Model Evaluation
 - Experiment Tracking

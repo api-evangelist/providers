@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -75,6 +79,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.alden.tech/privacy
+- group: commercial
+  href: https://artifacts.apis.io/alden-tech/terms/alden-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alden-tech-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/alden-tech/data-license/alden-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alden-tech-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: The public website does not provide any machine‑readable API specification.
@@ -94,29 +108,40 @@ network: true
 overview: 'Smart Diagnostics Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Diagnostics, Microbiology, Food Safety, and Healthcare.
 
 
-  Smart Diagnostics Systems'' developer surface includes documentation, support, and 6 more developer resources.'
-random_paper: 21
+  Smart Diagnostics Systems'' developer surface includes documentation, support, and 8 more developer resources.'
+random_paper: 19
 scopes:
-- name: Alden Tech Scopes
+- name: Smart Diagnostics Systems Scopes
   scope_count: 0
   slug: alden-tech-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    base: 14.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 23.8
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -125,7 +150,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.6
+  previous_composite: 15.4
   provenance:
     conformance: unknown
     mcp: derived
@@ -134,9 +159,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +170,11 @@ score:
 screenshot: https://apis.io/screenshots/alden-tech/alden-tech-2026-11-03T120612.png
 security:
 - kind: authentication
-  name: Alden Tech Authentication
+  name: Smart Diagnostics Systems Authentication
   slug: alden-tech-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Alden Tech Domain Security
+  name: Smart Diagnostics Systems Domain Security
   slug: alden-tech-domain-security
   summary_line: DMARC
 slug: alden-tech

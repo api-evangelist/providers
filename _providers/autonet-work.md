@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Autonet Work Agentic Access
-  operation_count: 5
+  name: Autonet Agentic Access
+  operation_count: 4
   slug: autonet-work-agentic-access
-  summary_line: 5 operations · 2 acting
+  summary_line: 4 operations · 2 acting
 api_count: 1
 apis:
 - description: Network intelligence API with Community (1,000 req/mo) and Architect (50,000 req/mo) tiers. Authenticate with X-Autonet-Token.
@@ -184,7 +188,7 @@ modified: '2026-11-02'
 name: Autonet
 nav: Providers
 network: true
-overview: 'Autonet publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Utils API, and 1 more. Tagged areas include Internet, Utilities, Agents, and Monitoring.
+overview: 'Autonet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Utils API, and 1 more. Tagged areas include Internet, Utilities, Agents, and Monitoring.
 
 
   The Autonet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -192,13 +196,13 @@ overview: 'Autonet publishes 2 API contracts indexed on the [APIs.io](https://ap
 
   Autonet''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 14 more developer resources.'
 plans:
-- name: Autonet Work Plans Pricing
+- name: Autonet Plans Pricing
   plan_count: 1
   slug: autonet-work-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Autonet Work Rate Limits
+  name: Autonet Rate Limits
   slug: autonet-work-rate-limits
 rules:
 - authorship: generated
@@ -214,13 +218,30 @@ rules:
     warn: 1
   slug: autonet-work-rules
 scopes:
-- name: Autonet Work Scopes
+- name: Autonet Scopes
   scope_count: 0
   slug: autonet-work-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 13.2
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.02
   coverage:
     artifact_dirs: 29
     catalog_earned: 61.5
@@ -228,15 +249,15 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 49.1
-    developer_ergonomics: 39.8
-    discoverability: 53.3
-    operational_transparency: 21.1
-  previous_composite: 47.4
+    contract_quality: 53.5
+    developer_ergonomics: 54.0
+    discoverability: 63.3
+    operational_transparency: 19.0
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,21 +273,20 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Autonet Work Authentication
+  name: Autonet Authentication
   slug: autonet-work-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Autonet Work Domain Security
+  name: Autonet Domain Security
   slug: autonet-work-domain-security
   summary_line: TLSv1.3
 skill_count: 2

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -196,6 +200,26 @@ common:
   title: ''
   type: Packages
   url: packages/hydrostor-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydrostor/terms/hydrostor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hydrostor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hydrostor/privacy/hydrostor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hydrostor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hydrostor/eligibility/hydrostor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hydrostor-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydrostor/data-license/hydrostor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hydrostor-data-license.yml
 created: '2026-08-22'
 description: 'Hydrostor is a Canadian long-duration energy storage developer founded in 2010 and headquartered in Toronto, with offices in Denver, Colorado and Melbourne and Adelaide, Australia. It builds and operates Advanced Compressed Air Energy Storage (A-CAES) facilities: surplus grid electricity runs a compressor, the heat of compression is captured and stored, and the cooled compressed air is sent into a purpose-built underground cavern held at constant pressure by a water column. On discharge the water weight pushes the air back to surface, where it is recombined with the stored heat and expanded through a turbine, giving eight or more hours of emissions-free storage from a plant with a multi-decade asset life. The company is backed by Goldman Sachs Alternatives, CPP Investments, the Canada Growth Fund, Canoe Financial and Arctern Ventures, operates a commercially contracted utility-scale facility in Goderich, Ontario, and is advancing a roughly 7 GW pipeline including the Willow
   Rock and Copper Valley centers in California, Silver City in New South Wales, and Quinte and Wellington in Ontario. Hydrostor is an energy infrastructure developer rather than a software vendor: it publishes no developer portal, no SDKs, no product API and no machine-readable specification of its own. The only machine-readable interface it exposes is the WordPress core REST content API behind hydrostor.ca, which is anonymously readable, read-only without credentials, and carries the project portfolio, the newsroom archive and the media library. That surface is profiled here for discovery purposes and is described from the site''s own self-describing route index.'
@@ -208,33 +232,44 @@ network: true
 overview: 'Hydrostor is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Energy Storage, Long Duration Energy Storage, and Compressed Air Energy Storage.
 
 
-  Hydrostor''s developer surface includes engineering blog, YouTube channel, authentication, code examples, and 28 more developer resources.'
+  Hydrostor''s developer surface includes engineering blog, YouTube channel, authentication, code examples, and 32 more developer resources.'
 plans:
 - name: Hydrostor Plans Pricing
   plan_count: 0
   slug: hydrostor-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Hydrostor Rate Limits
   slug: hydrostor-rate-limits
 score:
   band: emerging
-  composite: 17.4
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 20.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.36
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 20.8
-    discoverability: 57.1
+    contract_quality: 7.8
+    developer_ergonomics: 25.6
+    discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -243,7 +278,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.3
+  previous_composite: 20.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,9 +289,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

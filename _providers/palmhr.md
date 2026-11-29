@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Palm HR REST API surface (api.palm.hr). Customers create API keys with granular permissions to push HR, attendance, and payroll data to ERPs and external tools. No public OpenAPI specification or deve
@@ -92,6 +96,21 @@ common:
   title: ''
   type: WellKnown
   url: well-known/palmhr-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/palmhr/terms/palmhr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/palmhr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/palmhr/privacy/palmhr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/palmhr-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/palmhr/data-license/palmhr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/palmhr-data-license.yml
 created: '2026-07-17'
 description: Palm HR (palm.hr, operating on palmhr.net) is an HR management and payroll platform built specifically for the UAE and broader MENA region, trusted by organizations from startups to enterprises for local labor-law and WPS compliance. The platform spans people management (employee profiles, onboarding and offboarding, document management), attendance and time tracking (mobile check-in/out, timesheets, shift scheduling, project time), payroll automation (WPS-compliant processing, expenses, loans, multi-country and multi-currency), performance management, and recruiting, plus an outsourced-HR service. Palm HR exposes REST APIs with API keys carrying granular permissions so customers can push data to ERPs and external tools, and ships prebuilt integrations with accounting suites (Xero, QuickBooks, Zoho Books, Dynamics 365, NetSuite, Wafeq, Qoyod, Odoo, Tally), biometric devices (ZKTeco, CAMS), and automation platforms (Zapier, Make, Power Automate). The company is a portfolio company
   of Speedinvest. This profile was enriched from public web surfaces; no public OpenAPI specification or developer portal was discovered.
@@ -104,13 +123,24 @@ network: true
 overview: 'Palm HR is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, Payroll, Attendance, and Performance Management.
 
 
-  Palm HR''s developer surface includes pricing and 10 more developer resources.'
+  Palm HR''s developer surface includes pricing and 13 more developer resources.'
 random_paper: 20
 score:
   band: emerging
-  composite: 16.0
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 18.8
+      score: 19.6
+      weight: 0.15
+    base: 18.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.38
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -118,12 +148,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,15 +162,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 16.0
+  previous_composite: 18.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,11 +180,11 @@ score:
 screenshot: https://apis.io/screenshots/palmhr/palmhr-2026-08-07T191324.png
 security:
 - kind: domain-security
-  name: Palmhr Domain Security
+  name: Palm HR Domain Security
   slug: palmhr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Palmhr Vulnerability Disclosure
+  name: Palm HR Vulnerability Disclosure
   slug: palmhr-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: palmhr

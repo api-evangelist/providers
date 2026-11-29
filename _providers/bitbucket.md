@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 166
   human_in_the_loop: 4
@@ -580,6 +584,7 @@ apis:
   slug: bitbucket-users-api
 - baseURL: https://api.bitbucket.org/2.0
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Webhooks provide a way to configure Bitbucket Cloud to make requests to your server (or another external service) whenever certain events occur in Bitbucket Cloud. A webhook consists of: * A subject -'
   name: Bitbucket Webhooks API
   phrasing_intents:
@@ -932,6 +937,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/bitbucket-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/bitbucket/terms/bitbucket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitbucket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitbucket/privacy/bitbucket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitbucket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitbucket/compliance/bitbucket-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitbucket-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bitbucket/eligibility/bitbucket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitbucket-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitbucket/data-license/bitbucket-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitbucket-data-license.yml
 created: '2024-01-01'
 description: Bitbucket is a Git-based source code repository hosting service owned by Atlassian offering both commercial plans and free accounts with unlimited private repositories, along with CI/CD pipelines, code reviews via pull requests, and code collaboration tools for development teams.
 examples:
@@ -1029,13 +1059,13 @@ modified: '2026-05-29'
 name: Bitbucket
 nav: Providers
 network: true
-overview: 'Bitbucket publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addon API, Branch restrictions API, Branching model API, and 20 more. Tagged areas include Atlassian, CI/CD, Code Collaboration, Code Review, and Developer Tools.
+overview: 'Bitbucket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Addon API, Branch restrictions API, Branching model API, and 20 more. Tagged areas include Atlassian, CI/CD, Code Collaboration, Code Review, and Developer Tools.
 
 
   The Bitbucket catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Bitbucket''s developer surface includes pricing, authentication, developer portal, signup flow, engineering blog, support, and 19 more developer resources.'
+  Bitbucket''s developer surface includes pricing, authentication, developer portal, signup flow, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: Bitbucket Plans Pricing
   plan_count: 4
@@ -1091,22 +1121,39 @@ scopes:
   summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.0
+  composite: 72.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 59.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.57
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 27.3
     contract_quality: 74.5
-    developer_ergonomics: 39.3
+    developer_ergonomics: 42.4
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1126,8 +1173,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

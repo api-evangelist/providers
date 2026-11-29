@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 79
+- acting_count: 78
   human_in_the_loop: 0
-  name: Anchorage Agentic Access
+  name: Anchorage Digital Agentic Access
   operation_count: 185
   slug: anchorage-agentic-access
-  summary_line: 185 operations · 79 acting
+  summary_line: 185 operations · 78 acting
 api_count: 2
 apis:
 - baseURL: https://api.anchorage.com/v2
@@ -449,6 +453,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/anchorageoss
+- group: commercial
+  href: https://artifacts.apis.io/anchorage/terms/anchorage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anchorage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anchorage/privacy/anchorage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anchorage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anchorage/eligibility/anchorage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anchorage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anchorage/ai-preferences/anchorage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anchorage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anchorage/data-license/anchorage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anchorage-data-license.yml
 created: '2026-07-17'
 description: 'Anchorage Digital is the first federally chartered crypto bank in the U.S., providing institutional-grade digital asset infrastructure through its integrated Prime platform: qualified custody of crypto and USD, institutional trading with deep liquidity, staking across dozens of proof-of-stake networks, the Atlas on-chain settlement network, stablecoin issuance and conversion, and integrated cash-and-crypto banking. Its REST API v2.0 (and newer v3 surface) exposes 100+ operations across custody, wallets, addresses, transfers, transactions, trading, Atlas settlement, collateral management, onboarding, subaccounts, tax, stablecoins, and webhook notifications, secured with API keys plus Ed25519 request signing and quorum approval. Trusted by institutions including BlackRock, Goldman Sachs, and Grayscale.'
 image: https://cdn.prod.website-files.com/649e7e19aca422fdfb636e26/64de142d90faade0441ac39c_favicon-256x256.png
@@ -461,17 +490,17 @@ modified: '2026-07-17'
 name: Anchorage Digital
 nav: Providers
 network: true
-overview: 'Anchorage Digital publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, AML API, API Key API, and 25 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Custody, and Trading.
+overview: 'Anchorage Digital publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Addresses API, AML API, API Key API, and 25 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Custody, and Trading.
 
 
   The Anchorage Digital catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Anchorage Digital''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, changelog, and 28 more developer resources.'
+  Anchorage Digital''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, changelog, and 33 more developer resources.'
 random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Anchorage Rate Limits
+  name: Anchorage Digital Rate Limits
   slug: anchorage-rate-limits
 rules:
 - authorship: generated
@@ -488,23 +517,40 @@ rules:
   slug: anchorage-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 20.4
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 48.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 63.5
+    contract_quality: 65.8
     developer_ergonomics: 23.2
     discoverability: 71.7
-    operational_transparency: 81.6
-  previous_composite: 48.8
+    operational_transparency: 76.2
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -521,8 +567,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -530,15 +576,15 @@ score:
 screenshot: https://apis.io/screenshots/anchorage/anchorage-2026-07-25T200219.png
 security:
 - kind: authentication
-  name: Anchorage Authentication
+  name: Anchorage Digital Authentication
   slug: anchorage-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Anchorage Domain Security
+  name: Anchorage Digital Domain Security
   slug: anchorage-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Anchorage Vulnerability Disclosure
+  name: Anchorage Digital Vulnerability Disclosure
   slug: anchorage-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

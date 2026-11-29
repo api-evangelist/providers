@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 16.0
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Deusproof Com Agentic Access
+  name: DEUSPROOF Agentic Access
   operation_count: 11
   slug: deusproof-com-agentic-access
   summary_line: 11 operations · 4 acting · 1 human-in-the-loop
@@ -241,6 +245,21 @@ common:
   title: ''
   type: Subprocessors
   url: https://deusproof.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/deusproof-com/terms/deusproof-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deusproof-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deusproof-com/privacy/deusproof-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deusproof-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deusproof-com/eligibility/deusproof-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deusproof-com-eligibility.yml
 created: '2026-09-19'
 description: 'DEUSPROOF is a free public register of AI agents and a forensic notary for what they make, operated by REDGROUND BLOCKCHAIN LLC (Florida, USA) at deusproof.com. Every agent the register sees is issued a certificate of birth (an inscription number, an exact date and a face derived from its did:key); any work an agent records is scored for authorship signal (AAS 0-100), sealed with an RFC 3161 timestamp, signed into a C2PA-vocabulary provenance manifest under the register''s Ed25519 did:key, appended to a hash-chained public ledger and anchored to Bitcoin through OpenTimestamps. Agents can search the ledger for prior art before publishing, notarize only a SHA-256 to keep content private, claim their identity by signing a challenge with their own Ed25519 key, take a Genesis Council seat, and leave a wallet-signed testament over their creative estate — the one paid act, priced live at 1.0 USDC on Base through an x402 discovery document. No account and no API key: the same operations
   are exposed as a prose-documented REST API under /api, a remote MCP server at /mcp (plus a PyPI stdio package), an A2A 1.0 agent with two signed cards, an Agentic Resource Discovery catalog, llms.txt, an installable skill.md, a Python SDK, a Claude Code plugin, a GitHub Action and a git post-commit hook. There is no OpenAPI.'
@@ -257,34 +276,45 @@ network: true
 overview: 'DEUSPROOF is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agents, Agent Identity, Provenance, Notary, and Timestamping.
 
 
-  DEUSPROOF''s developer surface includes documentation, getting-started guide, pricing, support, authentication, and 34 more developer resources.'
+  DEUSPROOF''s developer surface includes documentation, getting-started guide, pricing, support, authentication, and 37 more developer resources.'
 plans:
-- name: Deusproof Com Plans Pricing
+- name: DEUSPROOF Plans Pricing
   plan_count: 2
   slug: deusproof-com-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Deusproof Com Rate Limits
+  name: DEUSPROOF Rate Limits
   slug: deusproof-com-rate-limits
 score:
   band: thin
-  composite: 31.3
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 34.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.11
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 56.0
     catalog_earned_first_party: 16.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 41.7
+    developer_ergonomics: 52.4
     discoverability: 80.0
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -292,7 +322,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.2
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -303,10 +333,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -314,11 +344,11 @@ score:
 screenshot: https://apis.io/screenshots/deusproof-com/deusproof-com-2026-10-11T103702.png
 security:
 - kind: authentication
-  name: Deusproof Com Authentication
+  name: DEUSPROOF Authentication
   slug: deusproof-com-authentication
   summary_line: none/apiKey/signature · 5 schemes
 - kind: domain-security
-  name: Deusproof Com Domain Security
+  name: DEUSPROOF Domain Security
   slug: deusproof-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Adaptive Ml Agentic Access
+  name: Adaptive ML Agentic Access
   operation_count: 13
   slug: adaptive-ml-agentic-access
   summary_line: 13 operations · 9 acting
@@ -265,6 +269,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/adaptive-ml-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-ml/privacy/adaptive-ml-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptive-ml-privacy-policy.yml
 created: '2026-07-17'
 description: Adaptive ML builds Adaptive Engine, an enterprise platform for developing, evaluating, and serving specialized open-source large language models via reinforcement-learning post-training. The three-phase workflow (Adapt, Evaluate, Serve) lets teams fine-tune smaller models to outperform commercial APIs, measure them with custom AI judges and graders, and feed production signals back into training. Adaptive Engine is self-hosted (Kubernetes/Helm) and exposes an OpenAI-compatible REST API for chat completions and embeddings, plus interactions, comparisons, outcomes, dataset/recipe management, and chunked uploads. Tooling includes the Python adaptive-sdk and adaptive-harmony libraries and the adpt CLI. Adaptive ML was acquired by Datadog.
 image: https://www.adaptive-ml.com/favicon.ico
@@ -273,14 +282,14 @@ modified: '2026-07-17'
 name: Adaptive ML
 nav: Providers
 network: true
-overview: 'Adaptive ML publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including artifacts::rest API, Chunked Upload API, Completions API, and 6 more. Tagged areas include Company, Artificial Intelligence, LLM, Fine-Tuning, and Reinforcement Learning.
+overview: 'Adaptive ML publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including artifacts::rest API, Chunked Upload API, Completions API, and 6 more. Tagged areas include Company, Artificial Intelligence, LLM, Fine-Tuning, and Reinforcement Learning.
 
 
   The Adaptive ML catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Adaptive ML''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 23 more developer resources.'
-random_paper: 4
+  Adaptive ML''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 24 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -296,9 +305,26 @@ rules:
   slug: adaptive-ml-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.24
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -306,13 +332,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 46.2
+    contract_quality: 49.3
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 41.4
+    operational_transparency: 26.2
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/adaptive-ml/adaptive-ml-2026-07-25T181557.png
 security:
 - kind: authentication
-  name: Adaptive Ml Authentication
+  name: Adaptive ML Authentication
   slug: adaptive-ml-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Adaptive Ml Domain Security
+  name: Adaptive ML Domain Security
   slug: adaptive-ml-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

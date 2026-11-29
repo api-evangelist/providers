@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Assembled Agentic Access
   operation_count: 70
   slug: assembled-agentic-access
-  summary_line: 70 operations · 41 acting · 3 human-in-the-loop
+  summary_line: 70 operations · 41 acting
 api_count: 4
 apis:
 - baseURL: https://api.assembledhq.com
@@ -616,6 +620,11 @@ common:
   title: ''
   type: SpectralRuleset
   url: rules/assembled-rules.yml
+- group: other
+  href: https://artifacts.apis.io/assembled/compliance/assembled-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/assembled-compliance.yml
 created: '2026-05-24'
 description: Assembled is a San Francisco-headquartered support operations platform that unifies workforce management (WFM), AI agents, and AI Copilot for modern customer support teams. Founded in 2020 by former Stripe operations engineers, Assembled lets support leaders plan, schedule, and orchestrate a hybrid workforce of in-house agents, BPO vendors, and AI agents from a single system. The platform delivers ML-based volume forecasting, automated schedule generation, real-time adherence, time-off and shift-swap automation, vendor capacity planning, multichannel routing, and structured reporting across phone, email, chat, SMS, social, and back-office channels. Its AI surface includes autonomous AI Agents that resolve customer conversations end-to-end across chat, email, SMS, and voice, plus AI Copilot, which drafts replies, translates in real time, and surfaces knowledge for human agents. The Assembled REST API (api.assembledhq.com/v0) exposes people, queues, sites, teams, skills, activities,
   agent states, forecasts, time-off requests, requirements, working hours, QA scores, structured reports, and the Assist endpoints for AI chat responses and knowledge articles. Assembled is used by Stripe, Etsy, Robinhood, Webflow, Canva, Duolingo, Autodesk, HubSpot, Intercom, and Ramp, and integrates with Zendesk, Salesforce Service Cloud, Intercom, Kustomer, Gladly, Gorgias, Dixa, ServiceNow, Five9, Genesys Cloud, Talkdesk, Amazon Connect, NiCE, UJET, Zoom Contact Center, Slack, Okta, Workday, HiBob, Google Calendar, Shopify, Notion, Confluence, Guru, SharePoint, Fivetran, and quality tools like Klaus, Rippit (MaestroQA), evaluagent, and Observe.AI.
@@ -688,13 +697,13 @@ modified: '2026-05-24'
 name: Assembled
 nav: Providers
 network: true
-overview: 'Assembled publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including People API, Agent State API, Activities API, and 24 more. Tagged areas include Customer Service, Workforce Management, WFM, AI Agents, and AI Copilot.
+overview: 'Assembled publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including People API, Agent State API, Activities API, and 24 more. Tagged areas include Customer Service, Workforce Management, WFM, AI Agents, and AI Copilot.
 
 
   The Assembled catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Assembled''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 50 more developer resources.'
+  Assembled''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 51 more developer resources.'
 plans:
 - name: Assembled Plans Pricing
   plan_count: 7
@@ -733,9 +742,26 @@ rules:
   slug: assembled-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 53.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.49
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 71.4
     catalog_earned_first_party: 12.0
     catalog_gap: 43.6
@@ -743,12 +769,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 56.3
+    contract_quality: 63.2
     developer_ergonomics: 58.3
-    discoverability: 62.5
-    operational_transparency: 34.2
+    discoverability: 69.6
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -756,7 +782,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.4
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     contracts:
@@ -770,8 +796,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

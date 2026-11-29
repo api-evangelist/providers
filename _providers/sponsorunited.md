@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.sponsorunited.com
@@ -584,13 +588,43 @@ common:
   title: ''
   type: Packages
   url: packages/sponsorunited-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/sponsorunited/terms/sponsorunited-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sponsorunited-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sponsorunited/privacy/sponsorunited-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sponsorunited-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sponsorunited/compliance/sponsorunited-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sponsorunited-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sponsorunited/eligibility/sponsorunited-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sponsorunited-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sponsorunited/ai-preferences/sponsorunited-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sponsorunited-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sponsorunited/data-license/sponsorunited-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sponsorunited-data-license.yml
 created: '2026-08-29'
 description: SponsorUnited is a sports and entertainment sponsorship intelligence platform, founded in 2018 and headquartered in Stamford, Connecticut. Its B2B SaaS product gives brands, rights holders (teams, leagues, venues and events), agencies and media companies a searchable dataset of marketing partnerships — the company reports 403,000+ brands, 2.2M+ tracked deals and 21.1M+ data points across sports, entertainment, media and talent — used to discover, evaluate, price, negotiate and activate sponsorships. The platform (SponsorUnited 4.0) layers AI features on that dataset, including the Surface AI analyst, a Proposal Evaluator, and SPND (Sponsorship Price of Negotiated Deals), a pricing-transparency product built on verified deal data. SponsorUnited runs a production REST API at api.sponsorunited.com whose OpenAPI 3.0 description is publicly served, but it publishes no developer portal, API reference or partner program around it; access is sold as a paid subscription with custom pricing
   and no self-serve sign-up.
 finops:
 - has_sources: true
   method: derived
-  name: Sponsorunited Finops
+  name: SponsorUnited Finops
   primary_unit: ''
   service_category: ''
   slug: sponsorunited-finops
@@ -601,21 +635,21 @@ modified: '2026-10-06'
 name: SponsorUnited
 nav: Providers
 network: true
-overview: 'SponsorUnited publishes 86 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Surface Context API, Agency API, Agency Services API, and 83 more. Tagged areas include Company, Sponsorship, Sports, Entertainment, and Marketing.
+overview: 'SponsorUnited publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including Admin Surface Context API, Agency API, Agency Services API, and 83 more. Tagged areas include Company, Sponsorship, Sports, Entertainment, and Marketing.
 
 
   The SponsorUnited catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SponsorUnited''s developer surface includes engineering blog, documentation, support, signup flow, changelog, and 19 more developer resources.'
+  SponsorUnited''s developer surface includes engineering blog, documentation, support, signup flow, changelog, and 25 more developer resources.'
 plans:
-- name: Sponsorunited Plans Pricing
+- name: SponsorUnited Plans Pricing
   plan_count: 0
   slug: sponsorunited-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Sponsorunited Rate Limits
+  name: SponsorUnited Rate Limits
   slug: sponsorunited-rate-limits
 rules:
 - authorship: generated
@@ -632,9 +666,26 @@ rules:
   slug: sponsorunited-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 48.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.02
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -642,18 +693,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 54.3
+    contract_quality: 54.6
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.3
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     contracts:
@@ -673,8 +724,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -682,15 +733,15 @@ score:
 screenshot: https://apis.io/screenshots/sponsorunited/sponsorunited-2026-09-02T160541.png
 security:
 - kind: authentication
-  name: Sponsorunited Authentication
+  name: SponsorUnited Authentication
   slug: sponsorunited-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Sponsorunited Domain Security
+  name: SponsorUnited Domain Security
   slug: sponsorunited-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Sponsorunited Trust Center
+  name: SponsorUnited Trust Center
   slug: sponsorunited-trust-center
   summary_line: SOC 2 Type II, GDPR
 skill_count: 2

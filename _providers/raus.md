@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.raus.life/data-privacy
+- group: commercial
+  href: https://artifacts.apis.io/raus/terms/raus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raus/privacy/raus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raus/eligibility/raus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raus-eligibility.yml
 created: '2026-07-17'
 description: Raus (operated by StayRaus GmbH, Berlin) is a consumer platform for booking sustainable, design-forward tiny cabins in nature across Germany and Austria, giving city dwellers a quick escape "close to home." Guests browse and book fully-equipped smart cabins in forests, by lakes, and on farms, add culinary experiences and extras, buy gift cards, and can list their own land as a host. Raus was surfaced as a portfolio company of Speedinvest and added to the API Evangelist network. It is a B2C hospitality/booking brand with a public consumer website but no publicly documented API, developer portal, SDKs, or developer documentation as of this enrichment pass.
 image: https://www.raus.life/favicon.ico
@@ -76,13 +95,24 @@ network: true
 overview: 'Raus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Hospitality, Booking, and Cabins.
 
 
-  Raus'' developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 11
+  Raus'' developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 1
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.69
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +120,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -105,15 +135,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 10.3
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

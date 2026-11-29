@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,6 +80,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://policy.animocabrands.com/terms-of-use-for-non-apple-platforms
+- group: commercial
+  href: https://artifacts.apis.io/animoca-brands/terms/animoca-brands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/animoca-brands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/animoca-brands/privacy/animoca-brands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/animoca-brands-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/animoca-brands/eligibility/animoca-brands-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/animoca-brands-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/animoca-brands/ai-preferences/animoca-brands-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/animoca-brands-ai-preferences.yml
 created: '2026-07-17'
 description: Animoca Brands is a Web3 company focused on advancing digital property rights and building the open metaverse through blockchain technology, gaming, and digital assets. Founded in Hong Kong, the company operates a portfolio of consumer products including The Sandbox, Moca Network (digital identity), Open Campus (education), and Anichess, alongside institutional offerings such as Anchorpoint Financial (stablecoins and real-world assets) and NUVA (treasury management). Animoca Brands is also one of the most active investors in Web3, backing 600+ builders across gaming, infrastructure, real-world assets, and digital-ownership platforms. This profile was surfaced as a portfolio company of the SoftBank Vision Fund and added to the API Evangelist network; Animoca operates primarily as a holding and investment company and does not publish a first-party public developer API.
 image: https://cdn.prod.website-files.com/694b47ff8f3088ab9288889c/694b47ff8f3088ab928888ff_logo.svg
@@ -87,13 +111,24 @@ network: true
 overview: 'Animoca Brands is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Web3, Blockchain, and Gaming.
 
 
-  Animoca Brands'' developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 15
+  Animoca Brands'' developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 3
 score:
   band: minimal
-  composite: 10.0
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.89
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -101,21 +136,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.0
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

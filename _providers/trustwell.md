@@ -15,33 +15,37 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -87,7 +91,7 @@ apis:
   description: Farm-to-fork traceability (FSMA 204)
   name: Trustwell Traceability API
   slug: trustwell-traceability-api
-artifact_total: 35
+artifact_total: 45
 collections:
 - collection_type: open
   name: Trustwell FoodLogiQ Compliance API
@@ -111,6 +115,96 @@ collections:
   name: Trustwell FoodLogiQ Compliance Traceability API
   slug: open-trustwell-traceability-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/trustwell/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trustwell/rules/trustwell-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trustwell-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trustwell/rules/trustwell-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trustwell-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trustwell/json-ld/trustwell-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/trustwell-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/trustwell/vocabulary/trustwell-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/trustwell-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/trustwell/data-model/trustwell-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trustwell-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.trustwell.com/
+- group: design
+  href: https://artifacts.apis.io/trustwell/errors/trustwell-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trustwell-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trustwell/conformance/trustwell-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trustwell-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/trustwell/well-known/trustwell-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trustwell-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trustwell/hosts/trustwell-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trustwell-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/trustwell/integrations/trustwell-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/trustwell-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/trustwell/vendors/trustwell-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trustwell-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/trustwell/packages/trustwell-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/trustwell-packages.yml
+- group: build
+  href: https://artifacts.apis.io/trustwell/packages/trustwell-packages.yml
+  title: ''
+  type: Packages
+  url: packages/trustwell-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.trustwell.com/support/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.trustwell.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.trustwell.com/sign-up/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.trustwell.com/get-started/
 - group: commercial
   href: https://artifacts.apis.io/trustwell/plans/trustwell-plans-pricing.yml
   title: ''
@@ -195,6 +289,39 @@ common:
   title: ''
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/trustwell/refs/heads/main/rules/trustwell-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/trustwell/terms/trustwell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trustwell-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trustwell/privacy/trustwell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trustwell-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trustwell/compliance/trustwell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trustwell-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/trustwell/eligibility/trustwell-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trustwell-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trustwell/data-license/trustwell-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trustwell-data-license.yml
+coverage:
+  checked: '2026-11-17'
+  detail: The Genesis Foods GraphQL API documentation is HTML only and does not expose a downloadable schema or OpenAPI file.
+  evidence:
+  - status: 200
+    url: https://docs.trustwell.com/genesis/api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-16'
 description: 'Trustwell is a food industry software company formed from the merger of ESHA Research and FoodLogiQ in 2023, providing the food and beverage industry with an integrated platform covering product formulation, nutrition labeling, regulatory compliance, supply chain management, traceability, quality assurance, and recall management. The Trustwell Connect Platform offers two primary APIs: the Genesis Foods GraphQL API for nutrition analysis, food formulation, and label generation (with support for US, Canadian, EU, Mexican, and Australian regulatory standards), and the FoodLogiQ API for supply chain visibility, compliance management, supplier relationships, and FSMA 204-compliant traceability. Both APIs require X-API-KEY authentication. The platform serves food manufacturers, retailers, restaurants, and distributors across the global food supply chain.'
 examples:
@@ -224,12 +351,30 @@ json_schemas:
 - name: FoodItem
   property_count: 13
   slug: trustwell-food-item
+- name: ProductInput
+  property_count: 4
+  slug: trustwell-product-input
+- name: QualityIncidentInput
+  property_count: 4
+  slug: trustwell-quality-incident-input
+- name: QualityIncidentListResponse
+  property_count: 2
+  slug: trustwell-quality-incident-list-response
 - name: QualityIncident
   property_count: 16
   slug: trustwell-quality-incident
+- name: RecallInput
+  property_count: 4
+  slug: trustwell-recall-input
 - name: Recall
   property_count: 17
   slug: trustwell-recall
+- name: SupplierInput
+  property_count: 3
+  slug: trustwell-supplier-input
+- name: SupplierListResponse
+  property_count: 3
+  slug: trustwell-supplier-list-response
 - name: Supplier
   property_count: 12
   slug: trustwell-supplier
@@ -250,18 +395,18 @@ modified: '2026-05-19'
 name: Trustwell
 nav: Providers
 network: true
-overview: 'Trustwell publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compliance API, Products API, Quality API, and 5 more. Tagged areas include Food Industry, Food Safety, Nutrition, Supply Chain, and Food Labeling.
+overview: 'Trustwell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Compliance API, Products API, Quality API, and 5 more. Tagged areas include Food Industry, Food Safety, Nutrition, Supply Chain, and Food Labeling.
 
 
   The Trustwell catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trustwell''s developer surface includes authentication, documentation, developer portal, engineering blog, product news, and 14 more developer resources.'
+  Trustwell''s developer surface includes support, signup flow, getting-started guide, authentication, documentation, developer portal, engineering blog, and 36 more developer resources.'
 plans:
 - name: Trustwell Plans Pricing
   plan_count: 1
   slug: trustwell-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Trustwell Rate Limits
@@ -291,39 +436,59 @@ rules:
     warn: 6
   slug: trustwell-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.51
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 53.5
+    artifact_dirs: 39
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
-    contract_governance: 13.6
-    contract_quality: 53.6
-    developer_ergonomics: 33.3
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 65.0
+    developer_ergonomics: 63.6
     discoverability: 67.9
-    operational_transparency: 5.3
-  previous_composite: 37.5
+    operational_transparency: 19.0
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -341,7 +506,17 @@ security:
 - kind: trust-center
   name: Trustwell Trust Center
   slug: trustwell-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: trustwell-create-and-retrieve-quality-incident
+  slug: trustwell-create-and-retrieve-quality-incident
+- name: trustwell-create-supplier
+  slug: trustwell-create-supplier
+- name: trustwell-list-and-create-product
+  slug: trustwell-list-and-create-product
+- name: trustwell-recall-management
+  slug: trustwell-recall-management
 slug: trustwell
 tags:
 - Food Industry
@@ -352,5 +527,8 @@ tags:
 - Traceability
 - Compliance
 - Food Technology
+- Quality Management
+- Recall
+- Artificial Intelligence
 website: https://www.trustwell.com/
 ---

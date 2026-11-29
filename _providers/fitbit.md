@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -56,16 +60,61 @@ apis:
   baseurl_source: spec
   description: Read and update the authorized Fitbit user's profile including display name, gender, birthday, height, weight, locale, timezone, and unit preferences (distance, weight, water, glucose, temperature).
   name: Fitbit User API
+  phrasing_intents:
+  - id: getDailyActivitySummary
+    intent: Get a day's activity summary
+    question: How many active zone minutes did I get on a given day?
+  - id: logActivity
+    intent: Log a workout or manual activity
+    question: How do I add a workout I did outside the Fitbit app?
+  - id: deleteActivityLog
+    intent: Delete an activity log entry
+    question: Can I remove a workout I logged by mistake?
+  - id: getActivityLogList
+    intent: List a user's activity log entries
+    question: Which workouts have I logged this week?
+  - id: getActivityGoals
+    intent: Get a user's daily or weekly activity goals
+    question: What are my current daily step and active zone minute goals?
+  - id: getAzmTimeSeriesByDate
+    intent: Get Active Zone Minutes for a date
+    question: How many active zone minutes did I get on a specific day?
+  - id: getActivityTimeSeriesByDateRange
+    intent: Get steps over a date range
+    question: How many steps did I take between two dates?
+  - id: getWeightLogsByDate
+    intent: Get weight logs for a day
+    question: What weight did I log on a particular day?
+  phrasing_ops: 48
   slug: fitbit-user-api
 - baseURL: https://api.fitbit.com
   baseurl_source: spec
   description: The Foods API from Fitbit — 1 operation(s) for foods.
   name: Fitbit Foods API
+  phrasing_intents:
+  - id: searchFoods
+    intent: Search the Fitbit foods database
+    question: What foods match a name I type into Fitbit?
+  phrasing_ops: 1
   slug: fitbit-foods-api
 - baseURL: https://www.fitbit.com
   baseurl_source: spec
   description: The Oauth2 API from Fitbit — 4 operation(s) for oauth2.
   name: Fitbit Oauth2 API
+  phrasing_intents:
+  - id: authorize
+    intent: Start the Fitbit OAuth 2.0 authorization flow
+    question: How do I send a user to the Fitbit consent screen?
+  - id: getAccessToken
+    intent: Exchange an authorization code for tokens
+    question: How do I turn an authorization code into an access token?
+  - id: introspectToken
+    intent: Check whether an access token is active
+    question: Is a given access token still valid?
+  - id: revokeToken
+    intent: Revoke a user's authorization and tokens
+    question: How do I revoke a user's Fitbit authorization?
+  phrasing_ops: 4
   slug: fitbit-oauth2-api
 artifact_total: 60
 asyncapis:
@@ -125,6 +174,11 @@ collections:
   name: Fitbit Activity Foods User API
   slug: open-fitbit-user-api
 common:
+- group: other
+  href: https://artifacts.apis.io/fitbit/capabilities/fitbit-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fitbit-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/fitbit/rules/fitbit-rules.yml
   title: ''
@@ -272,10 +326,6 @@ common:
   title: ''
   type: ErrorCodes
   url: https://dev.fitbit.com/build/reference/web-api/troubleshooting-guide/error-messages/
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://dev.fitbit.com/build/reference/web-api/rate-limits/
 - group: docs
   title: ''
   type: Documentation
@@ -340,10 +390,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/fitbit
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/user/fitbit
 - group: operate
   title: ''
   type: Support
@@ -403,6 +449,36 @@ common:
   title: ''
   type: FinOps
   url: finops/fitbit-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/fitbit/terms/fitbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fitbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fitbit/privacy/fitbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fitbit-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/fitbit/deprecation/fitbit-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fitbit-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fitbit/eligibility/fitbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fitbit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fitbit/ai-preferences/fitbit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fitbit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fitbit/data-license/fitbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fitbit-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Fitbit is a wearable health and fitness platform — devices (trackers, smartwatches, smart scales) plus a companion mobile app and cloud data services. Founded in 2007 and acquired by Google in January 2021, Fitbit is now operated as part of Google's hardware portfolio alongside the Pixel Watch. The Fitbit Web API exposes user activity, exercise, heart rate (including intraday and HRV), sleep with stage breakdowns, body and weight, nutrition and water, devices, friends and leaderboards, and advanced sensor metrics — SpO2, breathing rate, skin and core temperature, ECG, Irregular Rhythm Notifications, and Cardio Fitness Score (VO2 Max). Authentication is OAuth 2.0 Authorization Code Grant with PKCE; default quota is 150 requests per hour per authorized user per app. A webhook subscription system streams sync notifications for the activities, body, foods, sleep, and userRevokedAccess collections. The Fitbit OS SDK lets developers ship apps and clock faces directly to Versa, Sense,
   and other Fitbit devices using JavaScript/CSS/SVG. The legacy Fitbit Web API is scheduled for deprecation in September 2026; new and migrated integrations should target the successor Google Health API at developers.google.com/health, which uses Google OAuth 2.0 and Google's modern infrastructure.
@@ -466,13 +542,13 @@ modified: '2026-09-16'
 name: Fitbit
 nav: Providers
 network: true
-overview: 'Fitbit publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: User API, Foods API, and Oauth2 API. Tagged areas include Wearables, Health, Fitness, Activity Tracking, and Heart Rate.
+overview: 'Fitbit publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: User API, Foods API, and Oauth2 API. Tagged areas include Wearables, Health, Fitness, Activity Tracking, and Heart Rate.
 
 
   The Fitbit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Fitbit''s developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 57 more developer resources.'
+  Fitbit''s developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 62 more developer resources.'
 plans:
 - name: Fitbit Plans Pricing
   plan_count: 6
@@ -525,28 +601,45 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.6
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.23
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 48
     catalog_earned: 71.8
     catalog_earned_first_party: 8.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 67.2
     developer_ergonomics: 74.4
-    discoverability: 62.5
+    discoverability: 69.6
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.3
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -562,10 +655,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

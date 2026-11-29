@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -228,6 +232,11 @@ common:
   title: ''
   type: Website
   url: https://steadily.com
+- group: other
+  href: https://artifacts.apis.io/steadily/privacy/steadily-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/steadily-privacy-policy.yml
 created: '2026-07-17'
 description: Steadily is a US landlord-insurance provider — built by landlords, for landlords — writing rental-property policies in all 50 states with online quotes in minutes and coverage designed around how rental properties actually work. Its Partner API, a FastAPI-based REST service at api.steadily.com, lets property managers, lenders, and marketplaces generate instant insurance estimates, refer leads, and track bound policies. Appointed independent agencies use the companion Rater Quotes API to create, price, underwrite, and offer quotes directly from their rater. Steadily was founded by a landlord who could not find decent insurance for his own rental property.
 image: https://app.steadily.com/static/images/steadily-logo.svg
@@ -236,14 +245,14 @@ modified: '2026-10-06'
 name: Steadily
 nav: Providers
 network: true
-overview: 'Steadily publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Draft Quote API, Lead Referrals API, and 5 more. Tagged areas include Company, Fintech, Insurance, Landlord Insurance, and Insurtech.
+overview: 'Steadily publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Draft Quote API, Lead Referrals API, and 5 more. Tagged areas include Company, Fintech, Insurance, Landlord Insurance, and Insurtech.
 
 
   The Steadily catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Steadily''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 19 more developer resources.'
-random_paper: 23
+  Steadily''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -259,23 +268,40 @@ rules:
   slug: steadily-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.06
+      facet: regulatory
+      mean: 16.6
+      score: 23.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.15
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 44.5
+    contract_quality: 51.8
     developer_ergonomics: 49.4
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 37.1
+    operational_transparency: 9.5
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,8 +318,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 23.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

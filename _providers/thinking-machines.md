@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Managed training/fine-tuning and sampling API for open-weight language models, consumed through the official Tinker Python SDK and CLI. Supports SFT, RL, and distillation workflows, checkpoint managem
@@ -195,6 +199,31 @@ common:
   title: ''
   type: APIReference
   url: https://tinker-docs.thinkingmachines.ai/tinker/api-reference/restclient/
+- group: commercial
+  href: https://artifacts.apis.io/thinking-machines/terms/thinking-machines-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thinking-machines-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thinking-machines/privacy/thinking-machines-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thinking-machines-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/thinking-machines/deprecation/thinking-machines-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/thinking-machines-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thinking-machines/eligibility/thinking-machines-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thinking-machines-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thinking-machines/ai-preferences/thinking-machines-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thinking-machines-ai-preferences.yml
 created: '2026-07-17'
 description: Thinking Machines Lab is an artificial intelligence research and product company building tools to make AI systems more widely understood, customizable, and generally capable. Its flagship developer product is Tinker, a managed API with an official Python SDK and CLI for fine-tuning and sampling open-weight language models (supervised fine-tuning, reinforcement learning, and distillation), alongside Inkling, an open-weights model. The Tinker platform exposes ServiceClient, TrainingClient, SamplingClient, and RestClient interfaces plus OpenAI- and Anthropic-compatible inference endpoints, governed by a project-scoped permission model.
 finops:
@@ -214,31 +243,42 @@ network: true
 overview: 'Thinking Machines is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Fine-Tuning, and LLM.
 
 
-  Thinking Machines'' developer surface includes pricing, documentation, API reference, quickstart, signup flow, support, engineering blog, and 26 more developer resources.'
+  Thinking Machines'' developer surface includes pricing, documentation, API reference, quickstart, signup flow, support, engineering blog, and 31 more developer resources.'
 plans:
 - name: Thinking Machines Plans Pricing
   plan_count: 11
   slug: thinking-machines-plans-pricing
-random_paper: 17
+random_paper: 3
 score:
   band: developing
-  composite: 45.3
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    base: 43.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.13
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 43.9
+    operational_transparency: 40.5
+  previous_composite: 45.1
   provenance:
     conformance: derived
   regulatory:
@@ -247,8 +287,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

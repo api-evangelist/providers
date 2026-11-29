@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Compsapi Com Agentic Access
+  name: compsapi-com Agentic Access
   operation_count: 4
   slug: compsapi-com-agentic-access
   summary_line: 4 operations
@@ -59,6 +63,7 @@ apis:
   slug: compsapi-com-comps-api
 - baseURL: https://api.compsapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from compsapi-com — 1 operation(s) for health.
   name: compsapi-com Health API
   slug: compsapi-com-health-api
@@ -72,7 +77,7 @@ apis:
   description: The Usage API from compsapi-com — 1 operation(s) for usage.
   name: compsapi-com Usage API
   slug: compsapi-com-usage-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: agent
   href: https://artifacts.apis.io/compsapi-com/agentic-access/compsapi-com-agentic-access.yml
@@ -217,6 +222,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://compsapi.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/compsapi-com/terms/compsapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/compsapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/compsapi-com/privacy/compsapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/compsapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/compsapi-com/eligibility/compsapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/compsapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/compsapi-com/ai-preferences/compsapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/compsapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/compsapi-com/data-license/compsapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/compsapi-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -232,6 +262,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: CompsAPI provides a public API delivering eBay sold listings data with up to 1,095 days of price history and the real accepted Best Offer price. It returns up to 240 sales per GET request as JSON, replacing eBay findCompletedItems and Marketplace Insights workflows. The service offers a free tier with an API key, as well as paid plans for higher volume. The company focuses on giving developers easy access to historical eBay sales data for pricing analysis and market research.
+finops:
+- has_sources: true
+  method: derived
+  name: compsapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: compsapi-com-finops
+  template: true
 image: https://compsapi.com/og.png
 json_schemas:
 - name: SoldResponse
@@ -251,21 +289,21 @@ modified: '2026-10-30'
 name: compsapi-com
 nav: Providers
 network: true
-overview: 'compsapi-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comps API, Health API, Sold API, and 1 more. Tagged areas include Company, eBay, Data, Pricing, and Marketplace.
+overview: 'compsapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Comps API, Health API, Sold API, and 1 more. Tagged areas include Company, eBay, Data, Pricing, and Marketplace.
 
 
   The compsapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  compsapi-com''s developer surface includes changelog, authentication, engineering blog, documentation, pricing, signup flow, support, and 24 more developer resources.'
+  compsapi-com''s developer surface includes changelog, authentication, engineering blog, documentation, pricing, signup flow, support, and 29 more developer resources.'
 plans:
-- name: Compsapi Com Plans Pricing
+- name: compsapi-com Plans Pricing
   plan_count: 4
   slug: compsapi-com-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 4
-  name: Compsapi Com Rate Limits
+  name: compsapi-com Rate Limits
   slug: compsapi-com-rate-limits
 rules:
 - authorship: generated
@@ -281,29 +319,46 @@ rules:
     warn: 1
   slug: compsapi-com-rules
 scopes:
-- name: Compsapi Com Scopes
+- name: compsapi-com Scopes
   scope_count: 0
   slug: compsapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 58.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.97
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 83.2
     catalog_earned_first_party: 24.0
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 31.4
-    discoverability: 65.0
-    operational_transparency: 47.4
-  previous_composite: 59.1
+    contract_quality: 66.1
+    developer_ergonomics: 44.5
+    discoverability: 81.7
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,22 +374,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/compsapi-com/compsapi-com-2026-11-03T125021.png
 security:
 - kind: authentication
-  name: Compsapi Com Authentication
+  name: compsapi-com Authentication
   slug: compsapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Compsapi Com Domain Security
+  name: compsapi-com Domain Security
   slug: compsapi-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

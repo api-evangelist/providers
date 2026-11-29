@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: A public, unauthenticated JSON API served by the Wand platform status page. It reports overall platform health, the four Wand products and the twenty-two production services behind them, plus thirty-d
@@ -159,6 +163,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/wand-ai-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/wand-ai/terms/wand-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wand-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wand-ai/privacy/wand-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wand-ai-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/wand-ai/data-license/wand-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wand-ai-data-license.yml
 created: '2026-09-04'
 description: Wand (Wand Synthesis AI, Inc.) is a Palo Alto, California enterprise software company, founded in 2022 by Rotem Alaluf, that builds what it calls agentic labor infrastructure — an operating system for hybrid workforces in which AI agents are managed, executed and created as trusted team members alongside human employees. Its four published product areas are Process Agentizer (workforce automation, messaging and task orchestration), Collab (collaboration, chat and content ingestion), Governance (organization management and metrics) and Integration Hub (economy, billing and knowledge-vault integrations), offered on-premise, in a private cloud, or hosted. Wand publishes no developer portal, API reference or machine-readable contract; its platform API — named "AI Workforce API" in its own status feed — sits behind an enterprise sales gate at api.wand.ai. The public surfaces reached here are a JSON status API, a Keycloak OpenID Connect discovery document, a security.txt, and an llms.txt.
 image: https://wand.ai/hubfs/logo.png
@@ -170,26 +189,37 @@ network: true
 overview: 'Wand is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Enterprise Software, and Workforce Automation.
 
 
-  Wand''s developer surface includes engineering blog, authentication, and 21 more developer resources.'
+  Wand''s developer surface includes engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Wand Ai Plans Pricing
+- name: Wand Plans Pricing
   plan_count: 0
   slug: wand-ai-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Wand Ai Rate Limits
+  name: Wand Rate Limits
   slug: wand-ai-rate-limits
 scopes:
-- name: Wand Ai Scopes
+- name: Wand Scopes
   scope_count: 11
   slug: wand-ai-scopes
   summary_line: 11 scopes
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 23.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.17
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -197,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 24.2
+    discoverability: 89.3
+    operational_transparency: 33.3
+  previous_composite: 27.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -213,8 +243,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,15 +253,15 @@ score:
 screenshot: https://apis.io/screenshots/wand-ai/wand-ai-2026-10-11T133245.png
 security:
 - kind: authentication
-  name: Wand Ai Authentication
+  name: Wand Authentication
   slug: wand-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Wand Ai Domain Security
+  name: Wand Domain Security
   slug: wand-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wand Ai Vulnerability Disclosure
+  name: Wand Vulnerability Disclosure
   slug: wand-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: wand-ai

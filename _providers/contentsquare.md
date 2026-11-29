@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -58,21 +62,59 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Contentsquare — 1 operation(s) for authentication.
   name: Contentsquare Authentication API
+  phrasing_intents:
+  - id: postV1OauthToken
+    intent: Get an access token for data export
+    question: How do I get a bearer token to call the Contentsquare data export API?
+  phrasing_ops: 1
   slug: contentsquare-authentication-api
 - baseURL: https://api.eu-west-1.production.contentsquare.com
   baseurl_source: declared
   description: The Exports API from Contentsquare — 2 operation(s) for exports.
   name: Contentsquare Exports API
+  phrasing_intents:
+  - id: getV1Exports
+    intent: List export jobs
+    question: Which export jobs have I created?
+  - id: postV1Exports
+    intent: Create an export job
+    question: How do I export pageview or session data to a file?
+  - id: getV1ExportsByJobId
+    intent: Get a single export job
+    question: What's the status of one export job?
+  phrasing_ops: 3
   slug: contentsquare-exports-api
 - baseURL: https://api.eu-west-1.production.contentsquare.com
   baseurl_source: declared
   description: The Fields API from Contentsquare — 3 operation(s) for fields.
   name: Contentsquare Fields API
+  phrasing_intents:
+  - id: getV1ExportableFields
+    intent: List fields available for export
+    question: Which fields can I include in a pageview or session export?
+  - id: getV1CustomVars
+    intent: List custom variables in the project
+    question: What custom variables are defined in my project?
+  - id: getV1DynamicVarKeys
+    intent: List dynamic variable keys captured in a window
+    question: Which dynamic variables were captured in a given time window?
+  phrasing_ops: 3
   slug: contentsquare-fields-api
 - baseURL: https://api.eu-west-1.production.contentsquare.com
   baseurl_source: declared
   description: The Runs API from Contentsquare — 3 operation(s) for runs.
   name: Contentsquare Runs API
+  phrasing_intents:
+  - id: getV1ExportsSuccessfulRuns
+    intent: List successful export job runs
+    question: Which export jobs finished successfully across all my jobs?
+  - id: getV1ExportsByJobIdRuns
+    intent: List runs of one export job
+    question: What runs were attempted for a specific export job?
+  - id: getV1ExportsByJobIdRunsByRunId
+    intent: Get one export job run
+    question: Where do I download the files from a specific export run?
+  phrasing_ops: 3
   slug: contentsquare-runs-api
 artifact_total: 18
 collections:
@@ -161,14 +203,14 @@ modified: '2026-10-06'
 name: Contentsquare
 nav: Providers
 network: true
-overview: 'Contentsquare publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Exports API, Fields API, and 3 more. Tagged areas include Digital Experience Analytics, Product Analytics, Session Replay, Heatmaps, and Customer Experience.
+overview: 'Contentsquare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Exports API, Fields API, and 3 more. Tagged areas include Digital Experience Analytics, Product Analytics, Session Replay, Heatmaps, and Customer Experience.
 
 
   The Contentsquare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Contentsquare''s developer surface includes engineering blog, authentication, documentation, pricing, signup flow, and 8 more developer resources.'
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -184,9 +226,26 @@ rules:
   slug: contentsquare-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.51
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -194,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 46.8
+    contract_quality: 53.0
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 34.0
+    operational_transparency: 14.3
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
     contracts:
@@ -215,8 +274,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

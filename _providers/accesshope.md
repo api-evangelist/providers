@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -112,6 +116,31 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.myaccesshope.org/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/accesshope/terms/accesshope-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accesshope-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accesshope/privacy/accesshope-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accesshope-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accesshope/compliance/accesshope-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accesshope-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accesshope/eligibility/accesshope-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accesshope-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/accesshope/data-license/accesshope-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accesshope-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: AccessHope onboards employer clients with a weekly eligibility file coordinated by an implementation team rather than an API; its only software surfaces are the credentialed member portal at app.myaccesshope.org (NextAuth credentials provider, robots.txt Disallow /) and a login-gated document portal at docs.myaccesshope.org, and there is no developer portal, API reference, spec, SDK or /.well-known/ document anywhere on the myaccesshope.org estate.
@@ -142,13 +171,24 @@ network: true
 overview: 'AccessHope is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Oncology, Cancer Care, and Employee Benefits.
 
 
-  AccessHope''s developer surface includes engineering blog, product news, and 15 more developer resources.'
-random_paper: 22
+  AccessHope''s developer surface includes engineering blog, product news, and 20 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 15.8
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 17.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.97
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -156,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 15.8
+  previous_composite: 18.0
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +210,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,11 +221,11 @@ score:
 screenshot: https://apis.io/screenshots/accesshope/accesshope-2026-08-07T160757.png
 security:
 - kind: domain-security
-  name: Accesshope Domain Security
+  name: AccessHope Domain Security
   slug: accesshope-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Accesshope Trust Center
+  name: AccessHope Trust Center
   slug: accesshope-trust-center
   summary_line: HITRUST CSF r2, SOC 2 Type I, SOC 2 Type II
 slug: accesshope

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The PiggyVest Business API is a Bearer-token-authenticated REST API hosted at api.piggyvest.business that lets Nigerian businesses programmatically create and manage customers, provision customer wall
@@ -233,6 +237,31 @@ common:
   title: ''
   type: Terms
   url: https://www.piggyvest.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/piggyvest/terms/piggyvest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/piggyvest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/piggyvest/privacy/piggyvest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/piggyvest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/piggyvest/eligibility/piggyvest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/piggyvest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/piggyvest/ai-preferences/piggyvest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/piggyvest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/piggyvest/data-license/piggyvest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/piggyvest-data-license.yml
 created: '2026-05-24'
 description: PiggyVest is a Lagos-based Nigerian fintech (operated by Piggytech Global Limited, RC 1405222) running the country's largest online savings and investment platform, with 6M+ registered users as of 2026. Founded in January 2016 by Somto Ifezue, Odunayo Eweniyi, and Joshua Chibueze as Piggybank.ng and rebranded to PiggyVest in April 2019, the company digitizes the traditional Nigerian "kolo" piggy-bank, layering automated savings, fixed-term safe-locks, naira and dollar wallets, and curated investments on top of licensed banking partners (originally United Bank for Africa) and a PCI-DSS-compliant payment stack. The consumer product family includes Piggybank (automated daily/weekly/monthly savings), SafeLock (fixed-tenor savings with up-front interest), Target Savings (goal-based saving, solo or group), Flex Naira (flexible wallet with free transfers), Flex Dollar / SafeLock Dollar (USD savings), HouseMoney (rent wallet), Investify (curated investment opportunities), GetIT (lifestyle
   purchase plans), Piggy Points (rewards), and an Accountability Partner feature, all delivered through iOS, Android, and web apps published by Piggytech Global. On the developer side, PiggyVest operates a separate B2B brand — PiggyVest Business — at piggyvest.business and exposes the PiggyVest Business API at api.piggyvest.business, documented at www.piggyvestbusiness.com/docs. The Business API is a Bearer-token authenticated REST API (secret key in Authorization header) covering customer creation and retrieval, customer wallets (create / retrieve / list, accrued-interest tracking, reserved account numbers, funding accounts), wallet-to-wallet and bank transfers (with name inquiry and bank lookup), transactions (status, history, T+1 settlement), scheduled payments (create / cancel / reactivate), webhooks for real-time event notifications, and a "Pay with Pocket" SDK / hosted-checkout integration that lets merchants accept payments funded from a Piggyvest user's Pocket balance. Default rate
@@ -246,13 +275,24 @@ network: true
 overview: 'PiggyVest is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Savings, Investment, Digital Wallet, and Micro Savings.
 
 
-  PiggyVest''s developer surface includes documentation, authentication, signup flow, FAQ, engineering blog, GitHub presence, YouTube channel, and 40 more developer resources.'
-random_paper: 10
+  PiggyVest''s developer surface includes documentation, authentication, signup flow, FAQ, engineering blog, GitHub presence, YouTube channel, and 45 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 14.8
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 19.5
+      score: 8.9
+      weight: 0.15
+    base: 18.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.38
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -260,12 +300,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 67.0
-    operational_transparency: 5.3
+    discoverability: 67.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -273,15 +313,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 14.8
+  previous_composite: 17.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -290,7 +331,7 @@ score:
 screenshot: https://apis.io/screenshots/piggyvest/piggyvest-2026-06-20T191707.png
 security:
 - kind: domain-security
-  name: Piggyvest Domain Security
+  name: PiggyVest Domain Security
   slug: piggyvest-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: piggyvest

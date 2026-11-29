@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -199,6 +203,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://www.hiive.com/securities/vrify-stock
+- group: commercial
+  href: https://artifacts.apis.io/vrify/terms/vrify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vrify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vrify/privacy/vrify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vrify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vrify/compliance/vrify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vrify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vrify/eligibility/vrify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vrify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vrify/data-license/vrify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vrify-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: 'VRIFY sells DORA/VRIFY Predict and VRIFY Present as a closed end-user SaaS — the marketing site, sitemap and 488-URL help centre never mention an API, and the only machine surface reachable without credentials is the app''s own Django backend at services.vrify.com/v2/, which answers 401 with WWW-Authenticate: Bearer realm="api" and whose /v2/docs endpoint 302s to a Django staff login.'
@@ -225,17 +254,28 @@ network: true
 overview: 'VRIFY is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mining, Mineral Exploration, Geoscience, and Artificial Intelligence.
 
 
-  VRIFY''s developer surface includes documentation, getting-started guide, support, pricing, changelog, authentication, legal docs, and 30 more developer resources.'
+  VRIFY''s developer surface includes documentation, getting-started guide, support, pricing, changelog, authentication, legal docs, and 35 more developer resources.'
 plans:
-- name: Vrify Plans Pricing
+- name: VRIFY Plans Pricing
   plan_count: 0
   slug: vrify-plans-pricing
-random_paper: 8
+random_paper: 14
 score:
   band: thin
-  composite: 29.8
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 30.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.06
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -243,12 +283,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
-    discoverability: 56.3
-    operational_transparency: 31.6
+    discoverability: 57.1
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -256,15 +296,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.8
+  previous_composite: 31.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -273,15 +314,15 @@ score:
 screenshot: https://apis.io/screenshots/vrify/vrify-2026-09-02T170313.png
 security:
 - kind: authentication
-  name: Vrify Authentication
+  name: VRIFY Authentication
   slug: vrify-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Vrify Domain Security
+  name: VRIFY Domain Security
   slug: vrify-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Vrify Trust Center
+  name: VRIFY Trust Center
   slug: vrify-trust-center
   summary_line: SOC 2 Type II
 slug: vrify

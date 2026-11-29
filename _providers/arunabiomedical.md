@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +79,26 @@ common:
   title: ''
   type: Website
   url: https://www.arunabio.com
+- group: commercial
+  href: https://artifacts.apis.io/arunabiomedical/terms/arunabiomedical-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arunabiomedical-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arunabiomedical/privacy/arunabiomedical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arunabiomedical-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arunabiomedical/eligibility/arunabiomedical-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arunabiomedical-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arunabiomedical/data-license/arunabiomedical-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arunabiomedical-data-license.yml
 coverage:
   checked: 2026-09-26
   detail: No public API documentation or machine‑readable contract was found for Arunabiomedical.
@@ -94,21 +118,32 @@ overview: Arunabiomedical is profiled on the [APIs.io](https://apis.io/) network
 random_paper: 8
 score:
   band: minimal
-  composite: 6.1
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 10.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.91
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 46.4
+    discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -116,7 +151,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 8.9
+  previous_composite: 9.9
   provenance:
     mcp: unknown
   regulatory:
@@ -124,9 +159,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

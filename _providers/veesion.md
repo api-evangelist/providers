@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -89,6 +93,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/veesion-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/veesion/terms/veesion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veesion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veesion/privacy/veesion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veesion-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/veesion/data-license/veesion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veesion-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: 'Veesion ships AI shoplifting detection as an installed end-user product for store staff — a mobile alert app plus an on-site appliance — and publishes no developer surface at all: the word "API" does not appear in the copy of any of the 157 pages in its own sitemap, and every contract-discovery probe (OpenAPI, Swagger, GraphQL, WSDL, MCP tools/list, A2A agent card) missed on veesion.io, www.veesion.io, portal.veesion.io, veesion.pro and demo.veesion.io.'
@@ -122,21 +141,32 @@ network: true
 overview: 'Veesion is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Computer Vision, Video Surveillance, and Retail.
 
 
-  Veesion''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  Veesion''s developer surface includes engineering blog, support, and 12 more developer resources.'
 plans:
 - name: Veesion Plans Pricing
   plan_count: 0
   slug: veesion-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Veesion Rate Limits
   slug: veesion-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 16.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.07
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,12 +174,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -158,7 +188,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 15.6
+  previous_composite: 16.1
   provenance:
     conformance: first-party
   regulatory:
@@ -166,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

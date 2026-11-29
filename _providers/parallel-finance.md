@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Substrate/Polkadot JSON-RPC interface to the Parallel Finance parachain, accessed over WebSocket with the polkadot.js API and Parallel's @parallel-finance/api SDK. Exposes chain state, extrinsics (len
@@ -89,6 +93,16 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/ParallelFi
+- group: commercial
+  href: https://artifacts.apis.io/parallel-finance/terms/parallel-finance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parallel-finance-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/parallel-finance/data-license/parallel-finance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parallel-finance-data-license.yml
 created: '2026-07-17'
 description: Parallel Finance is a decentralized money-market protocol built on the Polkadot ecosystem, offering lending, staking, and borrowing where depositors can lend and stake simultaneously to earn combined yield and borrowers can post collateral to borrow. It runs as a Substrate/Polkadot parachain (Parallel mainnet and the Heiko canary network on Kusama). Rather than a REST API, developers integrate through a JSON-RPC node over WebSocket (wss://rpc.parallel.fi) using polkadot.js, aided by Parallel's first-party @parallel-finance TypeScript SDK packages on npm that supply the chain types, RPC definitions, and connection options. Source, chain specs, and the auction toolkit are published under the parallel-finance GitHub organization.
 image: https://avatars.githubusercontent.com/u/79623569?v=4
@@ -98,12 +112,28 @@ name: Parallel Finance
 nav: Providers
 network: true
 overview: Parallel Finance is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DeFi, Blockchain, Polkadot, and Lending.
-random_paper: 6
+random_paper: 2
 score:
   band: minimal
-  composite: 6.8
+  composite: 7.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: -1.06
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 10.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.31
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -111,24 +141,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 6.8
+  previous_composite: 7.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

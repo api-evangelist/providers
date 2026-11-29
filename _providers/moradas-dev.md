@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free API for Portuguese address autocomplete and postal code lookup.
@@ -157,6 +161,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://moradas.dev/privacy
+- group: other
+  href: https://artifacts.apis.io/moradas-dev/privacy/moradas-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moradas-dev-privacy-policy.yml
 created: '2026-10-30'
 description: Moradas.dev provides a free, public API for Portuguese address autocomplete and postal code lookup. It enables developers to retrieve street suggestions, resolve full addresses with door numbers, and obtain exact 7‑digit CP7 codes without requiring an API key or registration. The service is CORS‑enabled, offers a fair‑use limit of about 50 requests per 10 seconds per IP, and is intended for both client‑side and server‑side integrations. It is hosted at https://moradas.dev and documented with an OpenAPI 3.1 specification.
 image: https://moradas.dev/favicon.svg?v=2
@@ -180,15 +189,15 @@ overview: 'moradas-dev publishes 1 API contract indexed on the [APIs.io](https:/
   The moradas-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  moradas-dev''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+  moradas-dev''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
 plans:
-- name: Moradas Dev Plans Pricing
+- name: moradas-dev Plans Pricing
   plan_count: 0
   slug: moradas-dev-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Moradas Dev Rate Limits
+  name: moradas-dev Rate Limits
   slug: moradas-dev-rate-limits
 rules:
 - authorship: generated
@@ -204,28 +213,45 @@ rules:
     warn: 1
   slug: moradas-dev-rules
 scopes:
-- name: Moradas Dev Scopes
+- name: moradas-dev Scopes
   scope_count: 0
   slug: moradas-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.04
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 14.7
-    developer_ergonomics: 23.1
-    discoverability: 65.0
-    operational_transparency: 44.7
+    contract_quality: 17.5
+    developer_ergonomics: 39.8
+    discoverability: 75.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -234,7 +260,13 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 31.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -244,22 +276,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/moradas-dev/moradas-dev-2026-11-03T135852.png
 security:
 - kind: authentication
-  name: Moradas Dev Authentication
+  name: moradas-dev Authentication
   slug: moradas-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Moradas Dev Domain Security
+  name: moradas-dev Domain Security
   slug: moradas-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

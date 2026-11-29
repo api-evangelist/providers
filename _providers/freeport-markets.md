@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://freeportmarkets.com/privacy-policy.html
+- group: commercial
+  href: https://artifacts.apis.io/freeport-markets/terms/freeport-markets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freeport-markets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freeport-markets/privacy/freeport-markets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freeport-markets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freeport-markets/eligibility/freeport-markets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freeport-markets-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freeport-markets/ai-preferences/freeport-markets-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freeport-markets-ai-preferences.yml
 created: '2026-07-17'
 description: Freeport Markets is a Y Combinator-backed fintech and crypto trading platform offering 24/7 self-custody access to stocks, crypto, commodities, forex, rates, perpetual futures and pre-IPO shares, with leverage and AI analysts that turn social and financial media into a real-time feed of market-moving news and actionable trade ideas. The consumer product is delivered primarily through iOS and Android apps and emphasizes self-custody, "smart money" signal tracking (insiders, politicians, hedge funds and social media), and unified DeFi opportunities in a single interface. This profile was surfaced as a Y Combinator portfolio company and enriched by the API Evangelist pipeline; Freeport Markets does not publish a public developer API, OpenAPI, SDKs, or developer documentation at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/freeport-markets.png
@@ -81,13 +105,24 @@ network: true
 overview: 'Freeport Markets is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Trading, Cryptocurrency, Fintech, and Investing.
 
 
-  Freeport Markets'' developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 19
+  Freeport Markets'' developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 10.0
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 20.6
+      score: 7.4
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.94
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.0
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

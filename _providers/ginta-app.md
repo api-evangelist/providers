@@ -1,0 +1,268 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 38.2
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: 'Ginta API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-10); not the provider''s own document.'
+  name: Ginta API
+  slug: ginta-app-api
+artifact_total: 7
+common:
+- group: commercial
+  href: https://artifacts.apis.io/ginta-app/plans/ginta-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/ginta-app-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/ginta-app/rules/ginta-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ginta-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ginta-app/json-ld/ginta-app-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ginta-app-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ginta-app/vocabulary/ginta-app-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ginta-app-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ginta-app/data-model/ginta-app-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ginta-app-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ginta-app/conformance/ginta-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ginta-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ginta-app/llms/ginta-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ginta-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ginta-app/mcp/ginta-app-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ginta-app-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/ginta-app/well-known/ginta-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ginta-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ginta-app/hosts/ginta-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ginta-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ginta-app/vendors/ginta-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ginta-app-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://ginta.app/legal/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://ginta.app/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://ginta.app/legal/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://ginta.app/pricing/
+- group: start
+  title: ''
+  type: Login
+  url: https://ginta.app/login/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://ginta.app/docs/
+- group: company
+  title: ''
+  type: Blog
+  url: https://ginta.app/blog/
+- group: auth
+  href: https://artifacts.apis.io/ginta-app/security/ginta-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ginta-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://ginta.app/
+coverage:
+  checked: '2026-11-10'
+  detail: Provider documentation is HTML without any published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://ginta.app/docs/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-10'
+description: Ginta provides an AI-powered website builder for small businesses, allowing users to describe their business in a single sentence and receive a fully designed, hosted website within a minute. The service offers a free tier with 25 credits and daily credits thereafter, and integrates with AI assistants like Claude and ChatGPT.
+image: https://ginta.app/og/home.jpg
+json_schemas:
+- name: PostApiSitesRequest
+  property_count: 2
+  slug: ginta-app-post-api-sites-request
+jsonld:
+- class_count: 1
+  name: Ginta App Context
+  property_count: 2
+  slug: ginta-app-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at ginta.app.
+  name: Ginta MCP Server
+  slug: ginta-app-mcp-yml
+modified: '2026-11-10'
+name: Ginta
+nav: Providers
+network: true
+overview: 'Ginta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Website Builder, Small Business, No-Code, and Automation.
+
+
+  The Ginta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Ginta''s developer surface includes support, pricing, documentation, engineering blog, and 16 more developer resources.'
+plans:
+- name: Ginta Plans Pricing
+  plan_count: 7
+  slug: ginta-app-plans-pricing
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 71
+  extends:
+  - spectral:oas
+  name: Ginta API Rules
+  rule_count: 30
+  severity_counts:
+    error: 28
+    hint: 0
+    info: 1
+    warn: 1
+  slug: ginta-app-rules
+score:
+  band: thin
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 29.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.92
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 60.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 54.9
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 18.4
+    developer_ergonomics: 16.7
+    discoverability: 66.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.9
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Ginta Domain Security
+  slug: ginta-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: ginta-app
+tags:
+- Artificial Intelligence
+- Website Builder
+- Small Business
+- No-Code
+- Automation
+website: https://ginta.app/
+---

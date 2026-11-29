@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -84,6 +88,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/interintellect-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/interintellect/terms/interintellect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/interintellect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/interintellect/privacy/interintellect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/interintellect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/interintellect/eligibility/interintellect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/interintellect-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/interintellect/data-license/interintellect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/interintellect-data-license.yml
 created: '2026-07-17'
 description: Interintellect is the world's leading salon platform, a creator-led cultural center for intellectual conversation founded in March 2019 by art philosopher Anna Gat. The platform lets people attend and host high-quality salons and discussions online and offline, across philosophy, technology, poetry, history, and the arts, building community around shared intellectual interests. It supports independent thinkers and hosts through ticket revenue, training, and a peer community, with paid membership tiers granting event access, members-only sessions, community forums, and global in-person gatherings. Interintellect is a portfolio company of Bloomberg Beta; it publishes no public API or developer platform, so this profile carries identity and website-property signals rather than API artifacts.
 image: https://interintellect.nyc3.digitaloceanspaces.com/salon-images/1742939227754-twitter-bg.jpg
@@ -95,13 +119,24 @@ network: true
 overview: 'Interintellect is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Community, Event, Salon, and Membership.
 
 
-  Interintellect''s developer surface includes pricing, signup flow, support, engineering blog, and 6 more developer resources.'
-random_paper: 22
+  Interintellect''s developer surface includes pricing, signup flow, support, engineering blog, and 10 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 14.8
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.71
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -109,21 +144,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 6.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.8
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

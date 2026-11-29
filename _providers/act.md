@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: 'JSON-based REST API for the Act! CRM database exposing contacts, companies, groups, opportunities, tasks, activity series, calendar, notes, history, documents, attachments, users, teams, preferences, '
@@ -532,12 +536,42 @@ common:
   title: ''
   type: Blog
   url: https://www.act.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/act/terms/act-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/act-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/act/privacy/act-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/act-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/act/deprecation/act-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/act-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/act/eligibility/act-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/act-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/act/ai-preferences/act-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/act-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/act/data-license/act-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/act-data-license.yml
 created: '2026-05-11'
 description: Act! is a CRM and marketing automation platform built for small and mid-sized businesses, providing contact and activity management, opportunity tracking, email marketing, and pipeline reporting in cloud (Act! Advantage) or on-premises (Act! Premium Desktop) editions. The Act! Web API is a JSON-based REST API that exposes contacts, companies, groups, opportunities, activities, tasks, notes, history, documents and tenant-defined custom entities across 410 operations, with OData v4 query options ($filter, $orderby, $top, $skip, $select, $expand) on collection reads, multipart batching at POST /api/$batch, a webhook registration API, and a published Swagger 2.0 specification. Authentication is a JWT bearer token minted at GET /authorize from HTTP Basic credentials plus an Act-Database-Name header. The API is deployed per database — either on Act! Premium Cloud or on the customer's own IIS server — so the base URL is per-tenant.
 finops:
 - has_sources: true
   method: derived
-  name: Act Finops
+  name: Act! CRM Finops
   primary_unit: user
   service_category: ''
   slug: act-finops
@@ -554,18 +588,18 @@ overview: 'Act! CRM publishes 11 API contracts indexed on the [APIs.io](https://
   The Act! CRM catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Act! CRM''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
+  Act! CRM''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 31 more developer resources.'
 plans:
-- name: Act Plans Pricing
+- name: Act! CRM Plans Pricing
   plan_count: 9
   slug: act-plans-pricing
-- name: Act Price Estimates
+- name: Act! CRM Price Estimates
   plan_count: 0
   slug: act-price-estimates
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Act Rate Limits
+  name: Act! CRM Rate Limits
   slug: act-rate-limits
 rules:
 - authorship: generated
@@ -582,23 +616,40 @@ rules:
   slug: act-rules
 score:
   band: exemplar
-  composite: 74.3
+  composite: 74.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 66.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.16
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 59.9
+    contract_quality: 61.9
     developer_ergonomics: 66.1
     discoverability: 71.4
-    operational_transparency: 60.5
-  previous_composite: 73.2
+    operational_transparency: 61.9
+  previous_composite: 74.2
   provenance:
     conformance: first-party
     contracts:
@@ -614,8 +665,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -623,19 +674,19 @@ score:
 screenshot: https://apis.io/screenshots/act/act-2026-08-17T121405.png
 security:
 - kind: authentication
-  name: Act Authentication
+  name: Act! CRM Authentication
   slug: act-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Act Domain Security
+  name: Act! CRM Domain Security
   slug: act-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Act Vulnerability Disclosure
+  name: Act! CRM Vulnerability Disclosure
   slug: act-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Act Trust Center
+  name: Act! CRM Trust Center
   slug: act-trust-center
   summary_line: SOC 2, SOC 3, ISO 27001, PCI DSS, HIPAA, FedRAMP
 skill_count: 5

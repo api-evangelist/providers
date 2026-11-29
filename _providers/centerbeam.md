@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Realtime Voice API provides streaming voice recognition and synthesis for web and mobile applications.
@@ -110,6 +114,11 @@ common:
   title: ''
   type: SignUp
   url: https://centerbeam.ai/sign-up
+- group: other
+  href: https://artifacts.apis.io/centerbeam/compliance/centerbeam-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/centerbeam-compliance.yml
 coverage:
   checked: '2026-10-16'
   detail: API documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -132,12 +141,12 @@ overview: 'Centerbeam Voice AI SDK is listed with 2 APIs on the [APIs.io](https:
   The Centerbeam Voice AI SDK catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Centerbeam Voice AI SDK''s developer surface includes documentation, API reference, pricing, signup flow, and 10 more developer resources.'
+  Centerbeam Voice AI SDK''s developer surface includes documentation, API reference, pricing, signup flow, and 11 more developer resources.'
 plans:
-- name: Centerbeam Plans Pricing
+- name: Centerbeam Voice AI SDK Plans Pricing
   plan_count: 4
   slug: centerbeam-plans-pricing
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -152,24 +161,41 @@ rules:
     warn: 1
   slug: centerbeam-rules
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.33
+      facet: regulatory
+      mean: 17.9
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.23
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 9.4
-    developer_ergonomics: 13.1
+    contract_quality: 11.7
+    developer_ergonomics: 26.2
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 31.7
+    operational_transparency: 9.5
+  previous_composite: 30.2
   provenance:
     conformance: first-party
     contracts:
@@ -189,21 +215,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/centerbeam/centerbeam-2026-11-03T123643.png
 security:
 - kind: domain-security
-  name: Centerbeam Domain Security
+  name: Centerbeam Voice AI SDK Domain Security
   slug: centerbeam-domain-security
   summary_line: TLSv1.3
 - kind: trust-center
-  name: Centerbeam Trust Center
+  name: Centerbeam Voice AI SDK Trust Center
   slug: centerbeam-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: centerbeam

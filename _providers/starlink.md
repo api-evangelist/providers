@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 3
@@ -365,6 +369,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.starlink.com/legal
+- group: operate
+  href: https://artifacts.apis.io/starlink/deprecation/starlink-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/starlink-deprecation-policy.yml
 created: '2026-07-25'
 description: Starlink is the low-Earth-orbit satellite internet constellation operated by SpaceX from Hawthorne, California, delivering broadband and non-terrestrial connectivity to residential, business, maritime, aviation, and government customers in the United States and roughly a hundred other markets. In the telecom value chain Starlink is an access-network operator that sells connectivity directly to end customers and wholesales capacity to airlines, shipping lines, and mobile network operators, rather than a CPaaS aggregator or a GSMA-affiliated mobile network operator. Its API posture is unusually open for an access provider and unusually narrow in scope. The Starlink Public API V2 is fully documented in public at starlink.readme.io, its OpenAPI 3.0.4 description is downloadable anonymously from starlink.com with no login, and SpaceX publishes an official gRPC protobuf for the local device API on GitHub. But the API is operational rather than developer-product, covering account,
   service line, user terminal, router, billing, and telemetry management, and credentials are gated behind an enterprise or business Starlink account whose admin must mint a V2 service account. No CAMARA implementation, no GSMA Open Gateway participation, and no TM Forum Open API conformance was found anywhere in Starlink's published material.
@@ -382,13 +391,13 @@ modified: '2026-07-25'
 name: Starlink
 nav: Providers
 network: true
-overview: 'Starlink publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Telemetry Stream API, Account API, Addresses API, and 13 more. Tagged areas include Non-Terrestrial Network, Starlink, Telecommunications, United States, and Satellite.
+overview: 'Starlink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Telemetry Stream API, Account API, Addresses API, and 13 more. Tagged areas include Non-Terrestrial Network, Starlink, Telecommunications, United States, and Satellite.
 
 
   The Starlink catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Starlink''s developer surface includes documentation, getting-started guide, API reference, authentication, changelog, sandbox, developer portal, and 44 more developer resources.'
+  Starlink''s developer surface includes documentation, getting-started guide, API reference, authentication, changelog, sandbox, developer portal, and 45 more developer resources.'
 plans:
 - name: Starlink Plans Pricing
   plan_count: 1
@@ -396,7 +405,7 @@ plans:
 - name: Starlink Price Estimates
   plan_count: 0
   slug: starlink-price-estimates
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Starlink Rate Limits
@@ -421,22 +430,39 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: developing
-  composite: 51.1
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 20.4
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.7
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 56.4
+    contract_quality: 59.4
     developer_ergonomics: 51.8
     discoverability: 64.3
-    operational_transparency: 78.9
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,7 +470,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.5
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -461,8 +487,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 38.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

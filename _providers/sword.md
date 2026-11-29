@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -117,6 +121,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sword-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sword/terms/sword-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sword-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sword/privacy/sword-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sword-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sword/eligibility/sword-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sword-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sword/ai-preferences/sword-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sword-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sword/data-license/sword-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sword-data-license.yml
 created: '2026-07-17'
 description: Sword Health is a digital health company delivering AI-powered virtual care for musculoskeletal (MSK) pain, pelvic health, and injury prevention. Founded in 2015 in Portugal by Virgilio Bento, Sword pairs licensed physical therapists with motion-sensor and computer-vision technology so members can complete clinically supervised physical therapy from home. Its platform spans an enrollment platform, a treatment platform, a mobile application backed by a mobile API, a file-exchange platform for enterprise clients, and an AI care system. Sword serves 1,000+ enterprise and health-plan clients across three continents, is backed by investors including General Catalyst, Khosla Ventures, Founders Fund, and Transformation Capital, and maintains SOC 2 Type 2, HITRUST, ISO 13485, HIPAA, GDPR, and Cyber Essentials compliance. Sword does not currently publish a public developer API program; this profile captures its identity, status, security, and compliance surface.
 image: https://swordhealth.com/favicon.ico
@@ -128,39 +157,51 @@ network: true
 overview: 'Sword is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Health, Healthcare, Physical Therapy, and Musculoskeletal.
 
 
-  Sword''s developer surface includes pricing, engineering blog, support, and 15 more developer resources.'
+  Sword''s developer surface includes pricing, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Sword Plans Pricing
   plan_count: 0
   slug: sword-plans-pricing
-random_paper: 7
+random_paper: 13
 score:
   band: emerging
-  composite: 16.4
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    base: 19.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.86
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 3.6
     discoverability: 48.2
-    operational_transparency: 23.7
-  previous_composite: 17.5
+    operational_transparency: 23.8
+  previous_composite: 19.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

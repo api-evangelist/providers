@@ -22,72 +22,144 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 10
   human_in_the_loop: 0
-  name: Bump Sh Agentic Access
-  operation_count: 15
+  name: Bump.sh Agentic Access
+  operation_count: 17
   slug: bump-sh-agentic-access
-  summary_line: 15 operations · 9 acting
+  summary_line: 17 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: Manage branches of a given documentation
   name: Bump.sh Branches API
+  phrasing_intents:
+  - id: patchDocsByDocIdOrSlugBranchesBySlugSetDefault
+    intent: Promote a documentation branch to default
+    question: How do I make a documentation branch the default one?
+  - id: deleteDocsByDocIdOrSlugBranchesBySlug
+    intent: Delete a documentation branch
+    question: How do I delete a branch from my documentation?
+  - id: getDocsByDocIdOrSlugBranches
+    intent: List branches of a documentation
+    question: Which branches exist for my documentation?
+  - id: postDocsByDocIdOrSlugBranches
+    intent: Create a documentation branch
+    question: How do I create a new branch for my documentation?
+  phrasing_ops: 4
   slug: bump-sh-branches-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: The Diffs API from Bump.sh — 2 operation(s) for diffs.
   name: Bump.sh Diffs API
+  phrasing_intents:
+  - id: postDiffs
+    intent: Create a diff between two API definitions
+    question: How do I compare a previous API definition to the current one?
+  - id: getDiffsById
+    intent: Get the result of a diff
+    question: What did a diff between two API definitions find?
+  phrasing_ops: 2
   slug: bump-sh-diffs-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: The Hubs API from Bump.sh — 2 operation(s) for hubs.
   name: Bump.sh Hubs API
+  phrasing_intents:
+  - id: listHubs
+    intent: List documentation hubs
+    question: Which documentation hubs exist in my organization?
+  - id: getHubsByHubIdOrSlug
+    intent: Get a documentation hub
+    question: What APIs are in a particular hub?
+  phrasing_ops: 2
   slug: bump-sh-hubs-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: The MCP servers API from Bump.sh — 1 operation(s) for mcp servers.
   name: Bump.sh MCP servers API
+  phrasing_intents:
+  - id: MCPServerDeploy
+    intent: Deploy a new MCP server document
+    question: How do I deploy a new workflow document to an MCP server?
+  phrasing_ops: 1
   slug: bump-sh-mcp-servers-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ping API from Bump.sh — 1 operation(s) for ping.
   name: Bump.sh Ping API
+  phrasing_intents:
+  - id: getPing
+    intent: Check that the API is up
+    question: Is the Bump.sh API up and running?
+  phrasing_ops: 1
   slug: bump-sh-ping-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: The Previews API from Bump.sh — 2 operation(s) for previews.
   name: Bump.sh Previews API
+  phrasing_intents:
+  - id: postPreviews
+    intent: Create a temporary preview of API documentation
+    question: How do I get a shareable preview link for my OpenAPI or AsyncAPI file?
+  - id: putPreviewsByPreviewId
+    intent: Update an existing documentation preview
+    question: Can I refresh an existing preview without creating a new one?
+  phrasing_ops: 2
   slug: bump-sh-previews-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: The Validations API from Bump.sh — 1 operation(s) for validations.
   name: Bump.sh Validations API
+  phrasing_intents:
+  - id: postValidations
+    intent: Validate an OpenAPI or AsyncAPI definition
+    question: How do I check that a changed OpenAPI definition is valid before deploying it?
+  phrasing_ops: 1
   slug: bump-sh-validations-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
   description: The Versions API from Bump.sh — 2 operation(s) for versions.
   name: Bump.sh Versions API
+  phrasing_intents:
+  - id: postVersions
+    intent: Deploy a new documentation version
+    question: How do I deploy a new version of my API documentation?
+  - id: getVersionsByVersionId
+    intent: Get a documentation version and its diff
+    question: What changed in a particular documentation version?
+  - id: postVersionsByVersionIdRelease
+    intent: Release a documentation version
+    question: How do I make a deployed version publicly visible?
+  - id: postVersionsByVersionIdUnrelease
+    intent: Unrelease a documentation version
+    question: How do I hide a version from public view?
+  phrasing_ops: 4
   slug: bump-sh-versions-api
 - baseURL: https://bump.sh/api/v1
   baseurl_source: declared
@@ -398,61 +470,81 @@ common:
   title: ''
   type: MCP
   url: https://docs.bump.sh/mcp
+- group: commercial
+  href: https://artifacts.apis.io/bump-sh/terms/bump-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bump-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bump-sh/privacy/bump-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bump-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bump-sh/eligibility/bump-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bump-sh-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bump-sh/data-license/bump-sh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bump-sh-data-license.yml
 created: '2026-03-16'
 description: Bump.sh is "the modern API doc platform" — automatic, diff-aware documentation for OpenAPI and AsyncAPI specifications, plus a managed Model Context Protocol (MCP) platform that compiles Flower or Arazzo workflow documents into deterministic, observable MCP servers for AI agents. Customers include Aviobook, MongoDB, Elastic, Lightspeed, and BigID.
 examples:
 - key_count: 5
-  name: Bump Sh Create Branch Example
+  name: Bump.sh Create Branch Example
   slug: bump-sh-create-branch-example
 - key_count: 5
-  name: Bump Sh Create Diff Example
+  name: Bump.sh Create Diff Example
   slug: bump-sh-create-diff-example
 - key_count: 5
-  name: Bump Sh Create Preview Example
+  name: Bump.sh Create Preview Example
   slug: bump-sh-create-preview-example
 - key_count: 5
-  name: Bump Sh Create Version Example
+  name: Bump.sh Create Version Example
   slug: bump-sh-create-version-example
 - key_count: 5
-  name: Bump Sh Delete Branch Example
+  name: Bump.sh Delete Branch Example
   slug: bump-sh-delete-branch-example
 - key_count: 5
-  name: Bump Sh Deploy Mcp Server Example
+  name: Bump.sh Deploy Mcp Server Example
   slug: bump-sh-deploy-mcp-server-example
 - key_count: 4
-  name: Bump Sh Doc Change Webhook Example
+  name: Bump.sh Doc Change Webhook Example
   slug: bump-sh-doc-change-webhook-example
 - key_count: 5
-  name: Bump Sh Fetch Diff Example
+  name: Bump.sh Fetch Diff Example
   slug: bump-sh-fetch-diff-example
 - key_count: 5
-  name: Bump Sh Fetch Hub Example
+  name: Bump.sh Fetch Hub Example
   slug: bump-sh-fetch-hub-example
 - key_count: 5
-  name: Bump Sh Fetch Version Example
+  name: Bump.sh Fetch Version Example
   slug: bump-sh-fetch-version-example
 - key_count: 5
-  name: Bump Sh List Branches Example
+  name: Bump.sh List Branches Example
   slug: bump-sh-list-branches-example
 - key_count: 5
-  name: Bump Sh List Hubs Example
+  name: Bump.sh List Hubs Example
   slug: bump-sh-list-hubs-example
 - key_count: 5
-  name: Bump Sh Ping Example
+  name: Bump.sh Ping Example
   slug: bump-sh-ping-example
 - key_count: 5
-  name: Bump Sh Promote Branch Example
+  name: Bump.sh Promote Branch Example
   slug: bump-sh-promote-branch-example
 - key_count: 5
-  name: Bump Sh Update Preview Example
+  name: Bump.sh Update Preview Example
   slug: bump-sh-update-preview-example
 - key_count: 5
-  name: Bump Sh Validate Example
+  name: Bump.sh Validate Example
   slug: bump-sh-validate-example
 finops:
 - has_sources: true
   method: derived
-  name: Bump Sh Finops
+  name: Bump.sh Finops
   primary_unit: subscription
   service_category: ''
   slug: bump-sh-finops
@@ -484,16 +576,16 @@ json_schemas:
   property_count: 7
   slug: bump-sh-version
 json_structures:
-- name: Bump Sh Diff Structure
+- name: Bump.sh Diff Structure
   property_count: 6
   slug: bump-sh-diff-structure
-- name: Bump Sh Hub Structure
+- name: Bump.sh Hub Structure
   property_count: 6
   slug: bump-sh-hub-structure
-- name: Bump Sh Mcp Deployment Structure
+- name: Bump.sh Mcp Deployment Structure
   property_count: 4
   slug: bump-sh-mcp-deployment-structure
-- name: Bump Sh Version Structure
+- name: Bump.sh Version Structure
   property_count: 7
   slug: bump-sh-version-structure
 jsonld:
@@ -510,24 +602,24 @@ modified: '2026-05-22'
 name: Bump.sh
 nav: Providers
 network: true
-overview: 'Bump.sh publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Branches API, Diffs API, Hubs API, and 6 more. Tagged areas include API Changelog, API Documentation, API Hub, API Governance, and Arazzo.
+overview: 'Bump.sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Branches API, Diffs API, Hubs API, and 6 more. Tagged areas include API Changelog, API Documentation, API Hub, API Governance, and Arazzo.
 
 
   The Bump.sh catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Bump.sh''s developer surface includes CLI, getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 49 more developer resources.'
+  Bump.sh''s developer surface includes CLI, getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 53 more developer resources.'
 plans:
-- name: Bump Sh Plans Pricing
+- name: Bump.sh Plans Pricing
   plan_count: 3
   slug: bump-sh-plans-pricing
-- name: Bump Sh Price Estimates
+- name: Bump.sh Price Estimates
   plan_count: 0
   slug: bump-sh-price-estimates
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Bump Sh Rate Limits
+  name: Bump.sh Rate Limits
   slug: bump-sh-rate-limits
 rules:
 - authorship: unmarked
@@ -566,27 +658,49 @@ rules:
     warn: 6
   slug: bump-sh-rules
 score:
-  band: strong
-  composite: 60.1
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: -2.78
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.6
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 71.1
-    developer_ergonomics: 57.7
-    discoverability: 75.0
-    operational_transparency: 55.3
+    contract_quality: 77.5
+    developer_ergonomics: 62.5
+    discoverability: 85.0
+    operational_transparency: 57.1
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 61.7
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -602,9 +716,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -612,15 +726,15 @@ score:
 screenshot: https://apis.io/screenshots/bump-sh/bump-sh-2026-06-20T173758.png
 security:
 - kind: authentication
-  name: Bump Sh Authentication
+  name: Bump.sh Authentication
   slug: bump-sh-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Bump Sh Domain Security
+  name: Bump.sh Domain Security
   slug: bump-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bump Sh Vulnerability Disclosure
+  name: Bump.sh Vulnerability Disclosure
   slug: bump-sh-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

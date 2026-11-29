@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Provides translation, language detection, and glossary management via REST endpoints as described in the technical specifications page.
@@ -74,6 +78,26 @@ common:
   title: ''
   type: Support
   url: mailto:mymemory@translated.net?subject=MyMemory
+- group: commercial
+  href: https://artifacts.apis.io/mymemory/terms/mymemory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mymemory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mymemory/eligibility/mymemory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mymemory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mymemory/ai-preferences/mymemory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mymemory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mymemory/data-license/mymemory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mymemory-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation page provides HTML specs but no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract.
@@ -92,24 +116,35 @@ network: true
 overview: 'MyMemory (Translated) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Translation, Localization, and Machine Translation.
 
 
-  MyMemory (Translated)''s developer surface includes documentation, API reference, support, and 4 more developer resources.'
-random_paper: 7
+  MyMemory (Translated)''s developer surface includes documentation, API reference, support, and 8 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 7.0
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 12.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.88
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 21.4
     discoverability: 44.6
     operational_transparency: 0.0
   previous_composite: 10.9
@@ -120,9 +155,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/mymemory/mymemory-2026-11-03T135937.png
 security:
 - kind: domain-security
-  name: Mymemory Domain Security
+  name: MyMemory (Translated) Domain Security
   slug: mymemory-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: mymemory

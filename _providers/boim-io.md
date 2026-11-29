@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.3
-  scored_at: '2026-11-06'
+  score: 16.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -109,6 +113,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://boim.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/boim-io/terms/boim-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boim-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boim-io/privacy/boim-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boim-io-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/boim-io/ai-preferences/boim-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boim-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boim-io/data-license/boim-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boim-io-data-license.yml
 created: '2026-11-02'
 description: 보임(BOIM)은 AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로입니다. 우리 가게를 무료로 등록하면 AI가 읽는 업체 카드가 됩니다. 전국 전 업종 업체 2,750,939곳과 공공 실적 업체 카드 76,053장을 출처·기준일과 함께 엽니다. AEO·GEO의 첫걸음. This platform serves as a gateway for AI agents to discover Korean businesses, offering free registration for companies to appear in AI-read cards, covering millions of enterprises across various sectors with sourced and dated data.
 image: https://boim.io/assets/og.png?v=20261102
@@ -121,28 +145,41 @@ modified: '2026-11-02'
 name: 보임 (BOIM)
 nav: Providers
 network: true
-overview: '보임 (BOIM) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Korean, Business Directory, Artificial Intelligence, FreeRegistration, and Data Portal.
+overview: '보임 (BOIM) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Korean, Business Directory, Artificial Intelligence, Free Registration, and Data Portal.
 
 
-  보임 (BOIM)''s developer surface includes signup flow, support, and 13 more developer resources.'
-random_paper: 12
+  보임 (BOIM)''s developer surface includes signup flow, support, and 17 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 11.3
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 19.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.1
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 13.6
-    discoverability: 48.3
+    developer_ergonomics: 20.7
+    discoverability: 68.3
     operational_transparency: 0.0
+  previous_composite: 19.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -152,16 +189,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Boim Io Domain Security
+  name: 보임 (BOIM) Domain Security
   slug: boim-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: boim-io
@@ -169,7 +207,7 @@ tags:
 - Korean
 - Business Directory
 - Artificial Intelligence
-- FreeRegistration
+- Free Registration
 - Data Portal
 website: https://boim.io/
 ---

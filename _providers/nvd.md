@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nvd Agentic Access
+  name: NVD Agentic Access
   operation_count: 5
   slug: nvd-agentic-access
   summary_line: 5 operations
@@ -56,28 +60,56 @@ apis:
   slug: nvd-overview
 - baseURL: https://services.nvd.nist.gov/rest/json
   baseurl_source: spec
+  conformant_ops: 1
   description: Common Platform Enumeration product dictionary
   name: NVD CPE API
+  phrasing_intents:
+  - id: getCPEs
+    intent: Search the CPE dictionary
+    question: Which CPE entries match a software name like Apache Tomcat?
+  phrasing_ops: 1
   slug: nvd-cpe-api
 - baseURL: https://services.nvd.nist.gov/rest/json
   baseurl_source: spec
+  conformant_ops: 1
   description: CVE-to-product match criteria
   name: NVD CPE Match API
+  phrasing_intents:
+  - id: getCPEMatch
+    intent: Get CPE match strings for a CVE
+    question: Which CPE match strings are associated with a given CVE?
+  phrasing_ops: 1
   slug: nvd-cpe-match-api
 - baseURL: https://services.nvd.nist.gov/rest/json
   baseurl_source: spec
   description: Common Vulnerabilities and Exposures records
   name: NVD CVE API
+  phrasing_intents:
+  - id: getCVEs
+    intent: Search CVE records
+    question: How do I find CVEs that affect a specific CPE?
+  phrasing_ops: 1
   slug: nvd-cve-api
 - baseURL: https://services.nvd.nist.gov/rest/json
   baseurl_source: spec
   description: CVE record modification tracking
   name: NVD CVE Change History API
+  phrasing_intents:
+  - id: getCVEChangeHistory
+    intent: Track changes to CVE records
+    question: How has a CVE record changed over time?
+  phrasing_ops: 1
   slug: nvd-cve-change-history-api
 - baseURL: https://services.nvd.nist.gov/rest/json
   baseurl_source: spec
+  conformant_ops: 1
   description: NVD data source organizations
   name: NVD Sources API
+  phrasing_intents:
+  - id: getSources
+    intent: List data sources that feed the NVD
+    question: Which organizations contribute vulnerability data to the National Vulnerability Database?
+  phrasing_ops: 1
   slug: nvd-sources-api
 artifact_total: 32
 collections:
@@ -166,11 +198,26 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/nvd/refs/heads/main/json-ld/nvd-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/nvd/terms/nvd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nvd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nvd/eligibility/nvd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nvd-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nvd/data-license/nvd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nvd-data-license.yml
 description: The National Vulnerability Database (NVD) provides REST APIs for CVE (Common Vulnerabilities and Exposures) data, CPE (Common Platform Enumeration) records, match criteria, and source organizations. APIs deliver vulnerability descriptions, CVSS severity scores, affected product lists, CWE classifications, and reference links for security monitoring and dependency alerting.
 finops:
 - has_sources: true
   method: generated
-  name: Nvd Finops
+  name: NVD Finops
   primary_unit: request
   service_category: Public Sector / Security Data
   slug: nvd-finops
@@ -211,7 +258,7 @@ json_schemas:
   property_count: 5
   slug: nvd-sourceresponse
 json_structures:
-- name: Nvd Structure
+- name: NVD Structure
   property_count: 0
   slug: nvd-structure
 jsonld:
@@ -224,21 +271,21 @@ modified: '2026-05-19'
 name: NVD
 nav: Providers
 network: true
-overview: 'NVD publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including CPE API, CPE Match API, CVE API, and 3 more. Tagged areas include Security, CVE, CPE, Vulnerabilities, and CVSS.
+overview: 'NVD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including CPE API, CPE Match API, CVE API, and 3 more. Tagged areas include Security, CVE, CPE, Vulnerabilities, and CVSS.
 
 
   The NVD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NVD''s developer surface includes authentication, developer portal, getting-started guide, and 12 more developer resources.'
+  NVD''s developer surface includes authentication, developer portal, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Nvd Plans Pricing
+- name: NVD Plans Pricing
   plan_count: 2
   slug: nvd-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Nvd Rate Limits
+  name: NVD Rate Limits
   slug: nvd-rate-limits
 rules:
 - authorship: generated
@@ -254,9 +301,20 @@ rules:
   slug: nvd-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 38.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.67
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 58.7
     catalog_earned_first_party: 0.0
     catalog_gap: 56.4
@@ -264,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 27.7
     contract_governance: 9.8
-    contract_quality: 61.0
+    contract_quality: 68.4
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 37.0
+    operational_transparency: 4.8
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
@@ -283,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -294,11 +352,11 @@ score:
 screenshot: https://apis.io/screenshots/nvd/nvd-2026-06-20T190537.png
 security:
 - kind: authentication
-  name: Nvd Authentication
+  name: NVD Authentication
   slug: nvd-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Nvd Domain Security
+  name: NVD Domain Security
   slug: nvd-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nvd

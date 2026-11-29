@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,39 +24,44 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 148
-  human_in_the_loop: 12
-  name: Hydracept Com Agentic Access
-  operation_count: 270
+- acting_count: 69
+  human_in_the_loop: 6
+  name: hydracept-com Agentic Access
+  operation_count: 135
   slug: hydracept-com-agentic-access
-  summary_line: 270 operations · 148 acting · 12 human-in-the-loop
+  summary_line: 135 operations · 69 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.hydracept.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The public_api API from hydracept-com — 115 operation(s) for public_api.
   name: hydracept-com Public API
   slug: hydracept-com-public-api-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/hydracept-com/agentic-access/hydracept-com-agentic-access.yml
@@ -241,8 +246,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/zencodeinc
+- group: commercial
+  href: https://artifacts.apis.io/hydracept-com/terms/hydracept-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hydracept-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hydracept-com/privacy/hydracept-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hydracept-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hydracept-com/eligibility/hydracept-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hydracept-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hydracept-com/ai-preferences/hydracept-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hydracept-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydracept-com/data-license/hydracept-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hydracept-com-data-license.yml
 created: '2026-10-30'
 description: Run external AI capabilities from one API—for software teams and coding agents. Durable jobs, artifacts, execution receipts, BYOK, and managed billing. Eligible durable text jobs run at 50% of standard token rates.
+finops:
+- has_sources: true
+  method: derived
+  name: hydracept-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: hydracept-com-finops
+  template: true
 image: https://hydracept.com/og-card.png
 json_schemas:
 - name: CapabilityInvokeRequest
@@ -277,21 +315,21 @@ modified: '2026-10-30'
 name: hydracept-com
 nav: Providers
 network: true
-overview: 'hydracept-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Public API. Tagged areas include Company, Artificial Intelligence, ExternalCapabilities, DurableJobs, and Billing.
+overview: 'hydracept-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Public API. Tagged areas include Company, Artificial Intelligence, External Capabilities, Durable Jobs, and Billing.
 
 
   The hydracept-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  hydracept-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, pricing, signup flow, and 32 more developer resources.'
+  hydracept-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Hydracept Com Plans Pricing
+- name: hydracept-com Plans Pricing
   plan_count: 4
   slug: hydracept-com-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Hydracept Com Rate Limits
+  name: hydracept-com Rate Limits
   slug: hydracept-com-rate-limits
 rules:
 - authorship: generated
@@ -307,29 +345,52 @@ rules:
     warn: 4
   slug: hydracept-com-rules
 scopes:
-- name: Hydracept Com Scopes
+- name: hydracept-com Scopes
   scope_count: 0
   slug: hydracept-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 54.4
+  band: exemplar
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.46
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 60.7
-    developer_ergonomics: 42.3
-    discoverability: 65.0
-    operational_transparency: 28.9
-  previous_composite: 65.8
+    contract_quality: 68.1
+    developer_ergonomics: 56.5
+    discoverability: 85.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,32 +406,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/hydracept-com/hydracept-com-2026-11-03T133545.png
 security:
 - kind: authentication
-  name: Hydracept Com Authentication
+  name: hydracept-com Authentication
   slug: hydracept-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hydracept Com Domain Security
+  name: hydracept-com Domain Security
   slug: hydracept-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hydracept Com Vulnerability Disclosure
+  name: hydracept-com Vulnerability Disclosure
   slug: hydracept-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Hydracept Com Trust Center
+  name: hydracept-com Trust Center
   slug: hydracept-com-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 skill_count: 1
 skills:
 - name: list-aliases
@@ -379,8 +439,8 @@ slug: hydracept-com
 tags:
 - Company
 - Artificial Intelligence
-- ExternalCapabilities
-- DurableJobs
+- External Capabilities
+- Durable Jobs
 - Billing
 website: https://hydracept.com/
 ---

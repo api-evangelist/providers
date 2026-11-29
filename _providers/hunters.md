@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Authentication-gated runtime API for the Hunters SOC platform, used for data ingestion (API/webhook collection) and platform automation. No public OpenAPI is published; the developer knowledge base is
@@ -100,6 +104,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hunters-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hunters/terms/hunters-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hunters-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hunters/privacy/hunters-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hunters-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hunters/eligibility/hunters-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hunters-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hunters/ai-preferences/hunters-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hunters-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hunters/data-license/hunters-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hunters-data-license.yml
 created: '2026-07-17'
 description: Hunters is an AI-driven, next-generation SIEM and SOC platform that helps security operations teams do more with less by automating threat detection, triage, investigation, correlation, and response across an organization's entire security stack. It ingests data from cloud, identity, endpoint, and network sources (including customer-owned Snowflake and cloud data lakes), applies built-in detectors and threat-hunting content, and surfaces the alerts that matter with automated enrichment. Hunters exposes an API/webhook data ingestion path and outbound webhook automation recipes; the runtime API at api.hunters.ai is authentication-gated and no public OpenAPI is published. This profile was surfaced as a portfolio company of Bessemer Venture Partners and enriched by the API Evangelist enrichment pipeline.
 image: https://www.hunters.security/favicon.ico
@@ -114,13 +143,24 @@ overview: 'Hunters is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Hunters catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Hunters'' developer surface includes documentation, engineering blog, signup flow, changelog, and 8 more developer resources.'
-random_paper: 9
+  Hunters'' developer surface includes documentation, engineering blog, signup flow, changelog, and 13 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 28.8
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 29.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.53
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -128,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 11.9
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 28.8
+    operational_transparency: 21.4
+  previous_composite: 29.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

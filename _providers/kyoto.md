@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Kyoto Agentic Access
+  name: Kyoto University Agentic Access
   operation_count: 21
   slug: kyoto-agentic-access
   summary_line: 21 operations
@@ -54,11 +58,13 @@ apis:
   slug: kyoto-oai-pmh-api
 - baseURL: https://repository.kulib.kyoto-u.ac.jp/server/api
   baseurl_source: declared
+  conformant_ops: 4
   description: The DSpace 7.6 HAL+JSON REST API of the Kyoto University Research Information Repository. The root document at /server/api advertises every endpoint as HAL links and reports dspaceVersion "DSpace 7.6"
   name: KURENAI DSpace REST API
   slug: kyoto-rest-api
 - baseURL: https://panda.ecs.kyoto-u.ac.jp
   baseurl_source: declared
+  conformant_ops: 10
   description: PandA is the Kyoto University Learning Support System, a Sakai deployment operated by the Institute for Information Management and Communication and published by the IIMC as the university's own educa
   name: PandA Learning Support System API (Sakai Entity Broker + IMS LTI)
   slug: kyoto-lms-api
@@ -222,32 +228,42 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/kyoto/terms/kyoto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kyoto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kyoto/privacy/kyoto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kyoto-privacy-policy.yml
 created: '2026-06-03'
 description: 'Kyoto University (京都大学) is a national research university in Kyoto, Japan, established in 1897 and ranked #36 in the QS World University Rankings. It operates no developer portal, no API gateway, no API terms of service and no OpenAPI of its own, and this profile records that plainly. What it does run, on its own hosts and its own network, is a small set of genuinely institution-operated machine-readable surfaces: KURENAI, the Kyoto University Research Information Repository, a self-hosted DSpace 7.6 with an anonymous HAL+JSON REST API and an OAI-PMH 2.0 endpoint serving 15 metadata formats including JPCOAR and junii2, holding content back to 2006; PandA, the university''s Sakai Learning Support System, whose Entity Broker answers JSON on 53 registered entity prefixes and which is a live IMS LTI 1.3 platform publishing its own signing keyset alongside a working LTI 1.1 outcomes service; and its own Shibboleth SAML 2.0 identity provider, registered in GakuNin, the Japanese academic
   federation, which participates in eduGAIN. Those surfaces sit on hosts inside 133.3.0.0/16, registered by JPNIC to Kyoto University as KUINS, or in the university''s own AWS account. Five of the twelve Kin Score education-regime standards are met with live evidence — oai-pmh, shibboleth, saml, lti and orcid — which is unusual for this cohort and entirely first-party. Everything else is a human-facing service: the KULINE library catalogue, the KDB researcher database, OpenCourseWare, and the generative-AI tooling the IIMC brokers from Google and Microsoft. Student information, course registration and timetable systems are behind campus accounts and are not public APIs.'
 examples:
 - key_count: 7
-  name: Kyoto Getroot Example
+  name: Kyoto University Getroot Example
   slug: kyoto-getRoot-example
 - key_count: 3
-  name: Kyoto Listcommunities Example
+  name: Kyoto University Listcommunities Example
   slug: kyoto-listCommunities-example
 - key_count: 3
-  name: Kyoto Lti13 Keyset Example
+  name: Kyoto University Lti13 Keyset Example
   slug: kyoto-lti13-keyset-example
 - key_count: 4
-  name: Kyoto Oaiidentify Example
+  name: Kyoto University Oaiidentify Example
   slug: kyoto-oaiIdentify-example
 - key_count: 3
-  name: Kyoto Panda Session Example
+  name: Kyoto University Panda Session Example
   slug: kyoto-panda-session-example
 - key_count: 3
-  name: Kyoto Panda Tool Example
+  name: Kyoto University Panda Tool Example
   slug: kyoto-panda-tool-example
 finops:
 - has_sources: true
   method: derived
-  name: Kyoto Finops
+  name: Kyoto University Finops
   primary_unit: ''
   service_category: Education
   slug: kyoto-finops
@@ -267,10 +283,10 @@ json_schemas:
   property_count: 14
   slug: kyoto-panda-tool
 json_structures:
-- name: Kyoto Collection Structure
+- name: Kyoto University Collection Structure
   property_count: 5
   slug: kyoto-collection-structure
-- name: Kyoto Community Structure
+- name: Kyoto University Community Structure
   property_count: 7
   slug: kyoto-community-structure
 jsonld:
@@ -283,21 +299,21 @@ modified: '2026-08-19'
 name: Kyoto University
 nav: Providers
 network: true
-overview: 'Kyoto University publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including KURENAI OAI-PMH API, KURENAI DSpace REST API, PandA Learning Support System API (Sakai Entity Broker + IMS LTI), and 1 more. Tagged areas include University, Higher Education, Education, Japan, and National University.
+overview: 'Kyoto University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including KURENAI OAI-PMH API, KURENAI DSpace REST API, PandA Learning Support System API (Sakai Entity Broker + IMS LTI), and 1 more. Tagged areas include University, Higher Education, Education, Japan, and National University.
 
 
   The Kyoto University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Kyoto University''s developer surface includes documentation, GitHub presence, support, YouTube channel, authentication, and 28 more developer resources.'
+  Kyoto University''s developer surface includes documentation, GitHub presence, support, YouTube channel, authentication, and 30 more developer resources.'
 plans:
-- name: Kyoto Plans Pricing
+- name: Kyoto University Plans Pricing
   plan_count: 2
   slug: kyoto-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Kyoto Rate Limits
+  name: Kyoto University Rate Limits
   slug: kyoto-rate-limits
 rules:
 - authorship: derived
@@ -324,28 +340,39 @@ rules:
     warn: 3
   slug: kyoto-rules
 scopes:
-- name: Kyoto Scopes
+- name: Kyoto University Scopes
   scope_count: 0
   slug: kyoto-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 38.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.88
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 17.4
-    contract_quality: 62.5
+    contract_quality: 69.0
     developer_ergonomics: 26.2
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -353,7 +380,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 37.4
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -367,9 +394,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -378,11 +405,11 @@ score:
 screenshot: https://apis.io/screenshots/kyoto/kyoto-2026-06-20T184226.png
 security:
 - kind: authentication
-  name: Kyoto Authentication
+  name: Kyoto University Authentication
   slug: kyoto-authentication
   summary_line: none/saml/session · 6 schemes
 - kind: domain-security
-  name: Kyoto Domain Security
+  name: Kyoto University Domain Security
   slug: kyoto-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: kyoto

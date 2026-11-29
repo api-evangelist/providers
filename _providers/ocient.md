@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://docs.ocient.com/api-playgrounds/ocient-http-query-api
@@ -234,6 +238,36 @@ common:
   title: ''
   type: Contact
   url: mailto:info@ocient.com
+- group: commercial
+  href: https://artifacts.apis.io/ocient/terms/ocient-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ocient-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ocient/privacy/ocient-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ocient-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ocient/compliance/ocient-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ocient-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ocient/eligibility/ocient-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ocient-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ocient/ai-preferences/ocient-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ocient-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ocient/data-license/ocient-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ocient-data-license.yml
 created: '2026-08-02'
 description: Ocient is a Chicago-based data platform company founded in 2016 that builds OcientAIQ, a unified data platform for petabyte-scale analytics and production AI. Its Compute-Adjacent Storage Architecture (CASA) colocates NVMe storage with compute so that ingest, query optimization, machine learning, geospatial analysis, security and governance run against very large datasets without moving the data. The platform is reached with standard SQL over a JDBC driver, the pyocient Python DB-API 2.0 driver, a SQLAlchemy dialect, an Apache Spark connector, and an HTTP Query API that executes SQL statements over REST and returns JSON. Ocient serves communications service providers, national security and intelligence, adtech, and financial services customers, and offers OcientCloud, customer-deployed, and hybrid deployment models.
 finops:
@@ -254,13 +288,13 @@ modified: '2026-09-16'
 name: Ocient
 nav: Providers
 network: true
-overview: 'Ocient publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: HTTP Query API and System Information REST Endpoints API. Tagged areas include Company, Data, Analytics, Data Warehouse, and Database.
+overview: 'Ocient publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: HTTP Query API and System Information REST Endpoints API. Tagged areas include Company, Data, Analytics, Data Warehouse, and Database.
 
 
   The Ocient catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ocient''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 31 more developer resources.'
+  Ocient''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 37 more developer resources.'
 plans:
 - name: Ocient Plans Pricing
   plan_count: 3
@@ -282,21 +316,38 @@ rules:
 score:
   band: strong
   composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.85
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 46.3
+    contract_quality: 52.6
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +355,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.7
+  previous_composite: 57.9
   provenance:
     conformance: first-party
     contracts:
@@ -319,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

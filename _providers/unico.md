@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.id.unico.app
@@ -253,6 +257,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/unico-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/unico/terms/unico-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unico-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unico/privacy/unico-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unico-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unico/compliance/unico-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unico-compliance.yml
 created: '2026-09-02'
 description: 'Unico (unico IDtech) is a Brazilian identity-technology company whose IDCloud platform performs facial-biometric identity verification, liveness detection, document capture and OCR, and fraud-risk decisioning for customer onboarding, step-up authentication and card-not-present payment verification. Founded out of Acesso Digital and headquartered in Sao Paulo with offices in Mexico City, Londrina and Menlo Park, it has raised roughly $338M across four rounds and states it processes 150M+ transactions per month on Google Cloud. Its public developer surface is two REST contracts — an API contract where the integrator owns the camera and sends the selfie in the request, and a Web & SDK contract where Unico hosts the whole verification journey — plus an outbound webhook, four native capture SDKs, and three published Postman collections. It publishes no OpenAPI: the developer portal''s own OpenAPI page reads "Placeholder OpenAPI specification."'
 finops:
@@ -275,12 +294,12 @@ overview: 'Unico is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Unico catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Unico''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 31 more developer resources.'
+  Unico''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 34 more developer resources.'
 plans:
 - name: Unico Plans Pricing
   plan_count: 0
   slug: unico-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Unico Rate Limits
@@ -292,9 +311,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 57.1
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 17.9
+      score: 43.4
+      weight: 0.15
+    base: 54.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.47
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -302,12 +332,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 76.2
     discoverability: 78.6
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -315,7 +345,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 57.1
+  previous_composite: 58.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -325,8 +355,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

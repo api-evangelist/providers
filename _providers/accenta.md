@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The HTTP API behind Accenta's effiPilot building-energy platform. It is an RPC-style JSON surface — requests take the form /api/method/<methodName> — served per customer tenant from the wildcard accen
@@ -156,6 +160,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/accenta-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/accenta/terms/accenta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accenta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accenta/privacy/accenta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accenta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accenta/compliance/accenta-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accenta-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accenta/eligibility/accenta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accenta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accenta/ai-preferences/accenta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accenta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accenta/data-license/accenta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accenta-data-license.yml
 coverage:
   checked: '2026-08-17'
   detail: Accenta's effiPilot API reference is real and is Accenta's own — the login application at app.accenta.ai explicitly offers redirectTo=api%2Fdoc and search engines still index the page title "documentation API effiPilot 2.16.3" — but the /api/doc route is only served to an authenticated tenant session, so an anonymous GET returns {"message":"Route not found"} and no machine-readable contract of any kind (OpenAPI, GraphQL, MCP, AsyncAPI, agent card, or any /.well-known/ document) is reachable on www.accenta.ai, app.accenta.ai or demo.accenta.ai.
@@ -185,21 +219,32 @@ network: true
 overview: 'Accenta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Data, Energy, Buildings, and Smart Buildings.
 
 
-  Accenta''s developer surface includes support, engineering blog, authentication, and 22 more developer resources.'
+  Accenta''s developer surface includes support, engineering blog, authentication, and 28 more developer resources.'
 plans:
 - name: Accenta Plans Pricing
   plan_count: 0
   slug: accenta-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Accenta Rate Limits
   slug: accenta-rate-limits
 score:
   band: emerging
-  composite: 21.3
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.2
+      score: 18.5
+      weight: 0.15
+    base: 23.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.21
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -207,11 +252,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -221,7 +266,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 21.3
+  previous_composite: 24.2
   provenance:
     conformance: first-party
   regulatory:
@@ -233,9 +278,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

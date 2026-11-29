@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Tintri REST API (version v310.91, mapping to TXOS 4.5 and Tintri Global Center 4.1+) runs on each VMstore appliance and TGC instance. It is session-authenticated (POST /api/v310/session/login with
@@ -157,6 +161,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/tintri/terms/tintri-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tintri-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tintri/privacy/tintri-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tintri-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tintri/eligibility/tintri-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tintri-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tintri/data-license/tintri-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tintri-data-license.yml
 created: '2026-07-17'
 description: 'Tintri, now part of DDN, builds intelligent enterprise data-management and storage infrastructure: the VMstore virtualization-aware storage platform, the Tintri Cloud Platform (TCP) and Cloud Engine (TCE), and the Tintri Global Center (TGC) management fabric. Tintri exposes a versioned, session-authenticated REST API (v310) on every VMstore appliance and TGC instance, letting operators automate VM- and virtual-disk-level provisioning, snapshots, replication, QoS, alerting, and per-VM analytics. First-party automation ships as a Python SDK (PySDK), a PowerShell Automation Toolkit, Ansible playbooks, and Kubernetes CSI and OpenStack Cinder storage drivers, all published in the public Tintri GitHub organization alongside the REST API reference and code examples.'
 image: https://tintri.github.io/tintri-rest-api/TintriLogo-300.png
@@ -168,13 +192,29 @@ network: true
 overview: 'Tintri is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Data Management, Infrastructure, and Virtualization.
 
 
-  Tintri''s developer surface includes documentation, API reference, engineering blog, support, getting-started guide, authentication, and 19 more developer resources.'
-random_paper: 18
+  Tintri''s developer surface includes documentation, API reference, engineering blog, support, getting-started guide, authentication, and 23 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: -2.67
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 26.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.56
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -182,16 +222,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 23.6
+  previous_composite: 24.6
   provenance:
     conformance: derived
     mcp: derived
@@ -201,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

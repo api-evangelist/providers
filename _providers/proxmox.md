@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Proxmox Agentic Access
+  name: Proxmox VE Agentic Access
   operation_count: 8
   slug: proxmox-agentic-access
   summary_line: 8 operations · 5 acting
@@ -54,21 +58,53 @@ apis:
   baseurl_source: declared
   description: The Access API from Proxmox VE — 3 operation(s) for access.
   name: Proxmox VE Access API
+  phrasing_intents:
+  - id: postAccessTicket
+    intent: Log in and get an authentication ticket
+    question: How do I get a session ticket to call the Proxmox API?
+  - id: getAccessUsers
+    intent: List configured users
+    question: Which users are configured on the Proxmox cluster?
+  - id: postAccessUsers
+    intent: Create a new user
+    question: How do I add a new user to Proxmox?
+  - id: deleteAccessUsersByUserid
+    intent: Delete a user
+    question: How do I remove a user from the cluster?
+  phrasing_ops: 4
   slug: proxmox-access-api
 - baseURL: https://your.server:8006/api2/json
   baseurl_source: declared
   description: The Cluster API from Proxmox VE — 1 operation(s) for cluster.
   name: Proxmox VE Cluster API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the Proxmox VE API version
+    question: Which version of the Proxmox VE API is this node running?
+  phrasing_ops: 1
   slug: proxmox-cluster-api
 - baseURL: https://your.server:8006/api2/json
   baseurl_source: declared
   description: The Containers API from Proxmox VE — 2 operation(s) for containers.
   name: Proxmox VE Containers API
+  phrasing_intents:
+  - id: postNodesByNodeLxc
+    intent: Create an LXC container
+    question: How do I create a new LXC container on a Proxmox node?
+  - id: postNodesByNodeLxcByVmidStatusStart
+    intent: Start an LXC container
+    question: How do I start an LXC container that is stopped?
+  phrasing_ops: 2
   slug: proxmox-containers-api
 - baseURL: https://your.server:8006/api2/json
   baseurl_source: declared
   description: The Nodes API from Proxmox VE — 1 operation(s) for nodes.
   name: Proxmox VE Nodes API
+  phrasing_intents:
+  - id: getNodesByNodeStatus
+    intent: Get a node's runtime status
+    question: How do I check the CPU, memory and network load of a Proxmox node?
+  phrasing_ops: 1
   slug: proxmox-nodes-api
 artifact_total: 15
 collections:
@@ -153,14 +189,14 @@ modified: '2026-05-11'
 name: Proxmox VE
 nav: Providers
 network: true
-overview: 'Proxmox VE publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Cluster API, Containers API, and 2 more. Tagged areas include Virtualization, KVM, Containers, LXC, and Clustering.
+overview: 'Proxmox VE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access API, Cluster API, Containers API, and 2 more. Tagged areas include Virtualization, KVM, Containers, LXC, and Clustering.
 
 
   The Proxmox VE catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Proxmox VE''s developer surface includes authentication, documentation, pricing, GitHub presence, and 9 more developer resources.'
-random_paper: 5
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -176,9 +212,26 @@ rules:
   slug: proxmox-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.25
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -186,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 44.1
+    contract_quality: 50.0
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 27.4
+    operational_transparency: 14.3
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -206,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -215,15 +268,15 @@ score:
 screenshot: https://apis.io/screenshots/proxmox/proxmox-2026-06-20T192222.png
 security:
 - kind: authentication
-  name: Proxmox Authentication
+  name: Proxmox VE Authentication
   slug: proxmox-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Proxmox Domain Security
+  name: Proxmox VE Domain Security
   slug: proxmox-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Proxmox Vulnerability Disclosure
+  name: Proxmox VE Vulnerability Disclosure
   slug: proxmox-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: proxmox

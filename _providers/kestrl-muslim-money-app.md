@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,21 @@ common:
   title: ''
   type: SignUp
   url: https://kestrl.io/get-the-app
+- group: commercial
+  href: https://artifacts.apis.io/kestrl-muslim-money-app/terms/kestrl-muslim-money-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kestrl-muslim-money-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kestrl-muslim-money-app/privacy/kestrl-muslim-money-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kestrl-muslim-money-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kestrl-muslim-money-app/eligibility/kestrl-muslim-money-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kestrl-muslim-money-app-eligibility.yml
 created: '2026-07-17'
 description: Kestrl is a UK-based, FCA-regulated ethical fintech offering a values-aligned money app for Muslim and ethically-minded consumers. In partnership with Maybank Islamic, it provides interest-free (Sharia-compliant) banking, a Mastercard debit card with values filtering, goal-based sub-accounts, interest purification and Zakat calculation, transaction monitoring that alerts users to payments toward ethically questionable companies, and security features such as card freezing and biometric authentication. Kestrl is a consumer mobile application on iOS and Android; it does not currently publish a public developer API, SDK, or developer portal. This profile was surfaced as a Techstars portfolio company and enriched from public web sources.
 image: https://framerusercontent.com/images/1e1bojrtBFw4okK5e6fAdfRk.png
@@ -80,13 +99,24 @@ network: true
 overview: 'Kestrl: Muslim Money App is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Islamic Finance, Ethical Banking, and Personal Finance.
 
 
-  Kestrl: Muslim Money App''s developer surface includes engineering blog, support, signup flow, and 4 more developer resources.'
-random_paper: 4
+  Kestrl: Muslim Money App''s developer surface includes engineering blog, support, signup flow, and 7 more developer resources.'
+random_paper: 18
 score:
   band: emerging
   composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 13.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.04
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,7 +124,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -106,14 +136,15 @@ score:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -122,7 +153,7 @@ score:
 screenshot: https://apis.io/screenshots/kestrl-muslim-money-app/kestrl-muslim-money-app-2026-07-25T223640.png
 security:
 - kind: domain-security
-  name: Kestrl Muslim Money App Domain Security
+  name: 'Kestrl: Muslim Money App Domain Security'
   slug: kestrl-muslim-money-app-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: kestrl-muslim-money-app

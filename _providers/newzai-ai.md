@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Developer documentation for NewzAI API integration.
@@ -48,6 +52,11 @@ apis:
   slug: newzai-ai
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/newzai-ai/mcp/newzai-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/newzai-ai-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/newzai-ai/authentication/newzai-ai-authentication.yml
   title: ''
@@ -107,6 +116,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://newzai.ai/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/newzai-ai/terms/newzai-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/newzai-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/newzai-ai/privacy/newzai-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/newzai-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/newzai-ai/eligibility/newzai-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/newzai-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/newzai-ai/ai-preferences/newzai-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/newzai-ai-ai-preferences.yml
 coverage:
   checked: '2026-10-30'
   detail: OpenAPI spec at https://api.newzai.ai/openapi.json appears to be a generic FastAPI example unrelated to NewzAI.
@@ -126,25 +155,36 @@ network: true
 overview: 'newzai-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include News, Artificial Intelligence, Aggregation, Personalization, and Multilingual.
 
 
-  newzai-ai''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 9 more developer resources.'
-random_paper: 13
+  newzai-ai''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 14 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 16.1
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 21.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.28
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 64.3
+    developer_ergonomics: 35.7
+    discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -152,19 +192,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.1
+  previous_composite: 22.3
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -172,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/newzai-ai/newzai-ai-2026-11-03T140155.png
 security:
 - kind: authentication
-  name: Newzai Ai Authentication
+  name: newzai-ai Authentication
   slug: newzai-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Newzai Ai Domain Security
+  name: newzai-ai Domain Security
   slug: newzai-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: newzai-ai

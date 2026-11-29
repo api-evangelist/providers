@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -157,6 +161,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@RentSpree
+- group: commercial
+  href: https://artifacts.apis.io/rentspree/terms/rentspree-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rentspree-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rentspree/privacy/rentspree-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rentspree-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rentspree/eligibility/rentspree-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rentspree-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rentspree/ai-preferences/rentspree-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rentspree-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rentspree/data-license/rentspree-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rentspree-data-license.yml
 created: '2026-05-25'
 description: RentSpree is a Los Angeles-headquartered rental real estate technology platform that streamlines the long-tail rental transaction for real estate agents, landlords, property managers, and renters. Its consumer-facing product suite covers online rental applications, TransUnion-powered tenant screening (credit, background, eviction, and income verification), e-sign and lease workflows, ACH/card rent payments, AI-assisted listing pages and syndication, rent estimate, and renters insurance. RentSpree positions itself as the rental layer for the MLS and brokerage ecosystem and has built named integrations with Multiple Listing Services (Bright MLS, CRMLS, Beaches MLS, CJMLS, Florida Realtors) and PropTech partners (SkySlope, Lone Wolf, ZipLogix, C.A.R. OnlineEd). It also runs an Enterprise API Integration program for MLSs, associations, brokerages, and PropTech vendors that want to embed rental application intake and tenant screening into their own platforms — documentation is not
   publicly published; partners are onboarded through a sales/integration process with implementation quoted at as little as three weeks. There is no self-serve developer portal, no public OpenAPI specification, and no public SDK or CLI; the RentSpree GitHub org is effectively empty (only a .github org-defaults repo). RentSpree is SOC 2 Type II certified and reports more than four million agents, landlords, and renters on the platform.
@@ -169,13 +198,24 @@ network: true
 overview: 'RentSpree is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Rentals, Rental Applications, Tenant Screening, and Credit Check.
 
 
-  RentSpree''s developer surface includes pricing, engineering blog, GitHub presence, YouTube channel, and 25 more developer resources.'
-random_paper: 0
+  RentSpree''s developer surface includes pricing, engineering blog, GitHub presence, YouTube channel, and 30 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 12.6
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 16.6
+      score: 12.3
+      weight: 0.15
+    base: 14.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.3
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -183,12 +223,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -196,15 +236,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.6
+  previous_composite: 14.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +254,7 @@ score:
 screenshot: https://apis.io/screenshots/rentspree/rentspree-2026-06-20T192855.png
 security:
 - kind: domain-security
-  name: Rentspree Domain Security
+  name: RentSpree Domain Security
   slug: rentspree-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rentspree

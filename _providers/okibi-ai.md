@@ -1,0 +1,242 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 17.8
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Okibi API provides endpoints for managing CLIs and agents as documented in the developer reference.
+  name: Okibi API
+  slug: okibi-api
+- description: 'Okibi API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider''s own document.'
+  name: Okibi API
+  slug: okibi-ai-api
+artifact_total: 5
+common:
+- group: design
+  href: https://artifacts.apis.io/okibi-ai/rules/okibi-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/okibi-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/okibi-ai/vocabulary/okibi-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/okibi-ai-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/okibi-ai/cli/okibi-ai-cli.yml
+  title: ''
+  type: CLI
+  url: cli/okibi-ai-cli.yml
+- group: design
+  href: https://artifacts.apis.io/okibi-ai/conformance/okibi-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/okibi-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/okibi-ai/llms/okibi-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/okibi-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/okibi-ai/mcp/okibi-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/okibi-ai-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/okibi-ai/hosts/okibi-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/okibi-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/okibi-ai/vendors/okibi-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/okibi-ai-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://okibi.ai/docs
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://okibi.ai/docs/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://okibi.ai/docs/cli/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://okibi.ai/agent
+- group: auth
+  href: https://artifacts.apis.io/okibi-ai/security/okibi-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/okibi-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://okibi.ai/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://okibi.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://okibi.ai/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://okibi.ai/security
+coverage:
+  checked: '2026-11-19'
+  detail: Developer reference pages are served as JavaScript‑rendered SPA, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://okibi.ai/docs/cli/reference
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-19'
+description: Okibi provides a platform that transforms products into command‑line interfaces (CLIs) and enables autonomous agents to become customers of those products. By ingesting OpenAPI specs, GitHub repositories, or other service definitions, Okibi automatically generates fully‑featured CLIs that agents can invoke without manual integration. The service offers free starter tiers, paid plans for production use, and enterprise options with SSO and advanced security. It aims to simplify agent‑driven automation by handling identity, authentication, and command generation, allowing developers to focus on core product value rather than building custom agent interfaces.
+image: https://okibi.ai/og.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at porch.okibi.ai.
+  name: Okibi MCP Server
+  slug: okibi-ai-mcp-yml
+modified: '2026-11-19'
+name: Okibi
+nav: Providers
+network: true
+overview: 'Okibi is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, CLI, Automation, Agents, and Platform.
+
+
+  The Okibi catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Okibi''s developer surface includes CLI, documentation, changelog, API reference, getting-started guide, support, and 11 more developer resources.'
+random_paper: 19
+rules:
+- authorship: generated
+  effective_rule_count: 63
+  extends:
+  - spectral:oas
+  name: Okibi API Rules
+  rule_count: 22
+  severity_counts:
+    error: 20
+    hint: 0
+    info: 1
+    warn: 1
+  slug: okibi-ai-rules
+score:
+  band: emerging
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.15
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 37.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 77.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 11.9
+    developer_ergonomics: 40.5
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.1
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Okibi Domain Security
+  slug: okibi-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: okibi-ai
+tags:
+- Artificial Intelligence
+- CLI
+- Automation
+- Agents
+- Platform
+website: https://okibi.ai/
+---

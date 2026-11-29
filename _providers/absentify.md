@@ -22,34 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 23
-  human_in_the_loop: 0
+- acting_count: 46
+  human_in_the_loop: 1
   name: Absentify Agentic Access
-  operation_count: 40
+  operation_count: 79
   slug: absentify-agentic-access
-  summary_line: 40 operations · 23 acting
-api_count: 2
+  summary_line: 79 operations · 46 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
@@ -257,6 +261,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/absentify-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/absentify/terms/absentify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/absentify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/absentify/privacy/absentify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/absentify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/absentify/compliance/absentify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/absentify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/absentify/eligibility/absentify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/absentify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/absentify/ai-preferences/absentify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/absentify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/absentify/data-license/absentify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/absentify-data-license.yml
 created: '2025-02-17'
 description: Absentify is an absence management platform integrated with Microsoft 365 and Microsoft Teams that helps businesses track and manage employee absences, leave requests, approvals, and team schedules. Built by BrainCore Solutions GmbH, it provides a REST API for integrating absence management into custom workflows, HR systems, and business automation tools.
 examples:
@@ -374,18 +408,18 @@ modified: '2026-05-19'
 name: Absentify
 nav: Providers
 network: true
-overview: 'Absentify publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences API, Departments API, Leave types API, and 8 more. Tagged areas include Absence Management, Human Resources, Leave Management, and Microsoft Teams.
+overview: 'Absentify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Absences API, Departments API, Leave types API, and 8 more. Tagged areas include Absence Management, Human Resources, Leave Management, and Microsoft Teams.
 
 
   The Absentify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Absentify''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 17 more developer resources.'
+  Absentify''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 23 more developer resources.'
 plans:
 - name: Absentify Plans Pricing
   plan_count: 4
   slug: absentify-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Absentify Rate Limits
@@ -416,23 +450,46 @@ rules:
   slug: absentify-spectral-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.47
+      facet: regulatory
+      mean: 18.8
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 76.6
     contract_governance: 27.3
-    contract_quality: 69.5
+    contract_quality: 79.7
     developer_ergonomics: 34.5
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 57.0
+    discoverability: 64.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     contracts:
@@ -446,8 +503,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

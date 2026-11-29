@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://agentdisco.io/api/v1
@@ -273,7 +277,7 @@ description: Agent Disco grades any public website for AI-agent discoverability.
 finops:
 - has_sources: true
   method: derived
-  name: Agentdisco Io Finops
+  name: Agent Disco Finops
   primary_unit: ''
   service_category: ''
   slug: agentdisco-io-finops
@@ -288,7 +292,7 @@ modified: '2026-09-19'
 name: Agent Disco
 nav: Providers
 network: true
-overview: 'Agent Disco publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checks API, Keys API, Ops API, and 5 more. Tagged areas include AI Agents, Agent Discoverability, Website Auditing, Developer Tools, and Webhook.
+overview: 'Agent Disco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Checks API, Keys API, Ops API, and 5 more. Tagged areas include AI Agents, Agent Discoverability, Website Auditing, Developer Tools, and Webhook.
 
 
   The Agent Disco catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -296,13 +300,13 @@ overview: 'Agent Disco publishes 8 API contracts indexed on the [APIs.io](https:
 
   Agent Disco''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, authentication, and 31 more developer resources.'
 plans:
-- name: Agentdisco Io Plans Pricing
+- name: Agent Disco Plans Pricing
   plan_count: 3
   slug: agentdisco-io-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 8
-  name: Agentdisco Io Rate Limits
+  name: Agent Disco Rate Limits
   slug: agentdisco-io-rate-limits
 rules:
 - authorship: generated
@@ -318,24 +322,41 @@ rules:
     warn: 11
   slug: agentdisco-io-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.88
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 59.0
-    developer_ergonomics: 42.3
+    contract_quality: 61.6
+    developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 62.6
+    operational_transparency: 50.0
+  previous_composite: 60.9
   provenance:
     conformance: first-party
     contracts:
@@ -350,25 +371,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 38.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agentdisco-io/agentdisco-io-2026-10-11T093046.png
 security:
 - kind: authentication
-  name: Agentdisco Io Authentication
+  name: Agent Disco Authentication
   slug: agentdisco-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Agentdisco Io Domain Security
+  name: Agent Disco Domain Security
   slug: agentdisco-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentdisco Io Vulnerability Disclosure
+  name: Agent Disco Vulnerability Disclosure
   slug: agentdisco-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -386,7 +407,7 @@ tags:
 - Website Auditing
 - Developer Tools
 - Webhook
-- Llms.txt
+- llms.txt
 - A2A
 - MCP
 - Scanning

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Graybar's Azure API Management developer portal. The portal is publicly reachable and serves a sign-in/sign-up flow and a single published product ("Starter", the Azure APIM default), but the anonymou
@@ -97,6 +101,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/graybar-electric-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/graybar-electric/terms/graybar-electric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/graybar-electric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/graybar-electric/privacy/graybar-electric-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/graybar-electric-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/graybar-electric/eligibility/graybar-electric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/graybar-electric-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/graybar-electric/ai-preferences/graybar-electric-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/graybar-electric-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/graybar-electric/data-license/graybar-electric-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/graybar-electric-data-license.yml
 coverage:
   checked: '2026-08-28'
   detail: Graybar runs its own Azure API Management developer portal at apiportal-snd.graybar.com, and search engines have indexed descriptions of real APIs on it (material availability by location, orders and quotes for a customer, frequently-purchased materials), but the portal's anonymous API catalog returns an empty list and /developer/identity returns 401 — every API definition, reference and specification sits behind a developer-account sign-in, so nothing is readable without credentials.
@@ -122,7 +151,7 @@ network: true
 overview: 'Graybar Electric is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Distribution, Electrical, Data Networking, and Supply Chain.
 
 
-  Graybar Electric''s developer surface includes pricing, support, engineering blog, and 9 more developer resources.'
+  Graybar Electric''s developer surface includes pricing, support, engineering blog, and 14 more developer resources.'
 plans:
 - name: Graybar Electric Plans Pricing
   plan_count: 1
@@ -143,30 +172,41 @@ press:
 - date: ''
   title: Explore how Graybar stays connected to customers
   url: https://www.sap.com/asset/dynamic/2025/03/febfef39-f87e-0010-bca6-c68f7e60039b.html
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Graybar Electric Rate Limits
   slug: graybar-electric-rate-limits
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 25.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.67
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 48.0
     catalog_earned_first_party: 16.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 25.1
+    operational_transparency: 23.8
+  previous_composite: 24.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -175,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

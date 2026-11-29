@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 299
+- acting_count: 296
   human_in_the_loop: 4
   name: Datadog Agentic Access
   operation_count: 542
   slug: datadog-agentic-access
-  summary_line: 542 operations · 299 acting · 4 human-in-the-loop
+  summary_line: 542 operations · 296 acting · 4 human-in-the-loop
 api_count: 6
 apis:
 - baseURL: https://api.datadoghq.com
@@ -115,7 +119,7 @@ apis:
   slug: datadog-processes-api
 - baseURL: https://api.datadoghq.com
   baseurl_source: declared
-  description: The Teams API allows you to view and manage teams within Datadog. Teams can be associated with incidents, dashboards, and other resources to organize ownership and collaboration within your organizati
+  description: View and manage teams within Datadog. See the [Teams page](https://docs.datadoghq.com/account_management/teams/) for more information.
   name: Datadog Teams API
   phrasing_intents:
   - id: UpdateTeam
@@ -209,7 +213,7 @@ apis:
   slug: datadog-ip-allowlist-api
 - baseURL: https://api.datadoghq.com
   baseurl_source: declared
-  description: The Audit API allows you to search your Audit Logs events over HTTP. It returns Audit Logs events that match an audit search query, providing visibility into actions taken within your organization.
+  description: Search your Audit Logs events over HTTP.
   name: Datadog Audit API
   phrasing_intents:
   - id: ListAuditLogs
@@ -692,19 +696,6 @@ apis:
   slug: datadog-attributes-api
 - baseURL: https://api.datadoghq.com
   baseurl_source: declared
-  description: Search your Audit Logs events over HTTP.
-  name: Datadog Audit API
-  phrasing_intents:
-  - id: ListAuditLogs
-    intent: List recent audit log events
-    question: Who changed what in our Datadog org recently?
-  - id: SearchAuditLogs
-    intent: Search audit logs with a complex query
-    question: Can I run an advanced filtered search over audit logs with a timezone?
-  phrasing_ops: 2
-  slug: datadog-audit-api
-- baseURL: https://api.datadoghq.com
-  baseurl_source: declared
   description: The Available API from Datadog — 1 operation(s) for available.
   name: Datadog Available API
   phrasing_intents:
@@ -1019,22 +1010,6 @@ apis:
     question: Can I stop forwarding logs to a custom destination by deleting it?
   phrasing_ops: 13
   slug: datadog-custom-api
-- baseURL: https://api.datadoghq.com
-  baseurl_source: declared
-  description: The Dashboards API from Datadog — 1 operation(s) for dashboards.
-  name: Datadog Dashboards API
-  phrasing_intents:
-  - id: DeleteDashboardListItems
-    intent: Remove dashboards from a dashboard list
-    question: Can I take dashboards out of a list without deleting them?
-  - id: GetDashboardListItems
-    intent: Get dashboards in a dashboard list
-    question: Which dashboards are in a given dashboard list?
-  - id: UpdateDashboardListItems
-    intent: Replace the dashboards in a dashboard list
-    question: Can I set exactly which dashboards a list contains?
-  phrasing_ops: 3
-  slug: datadog-dashboards-api
 - baseURL: https://api.datadoghq.com
   baseurl_source: declared
   description: The Definition API from Datadog — 2 operation(s) for definition.
@@ -1933,16 +1908,6 @@ apis:
   slug: datadog-specific-api
 - baseURL: https://api.datadoghq.com
   baseurl_source: declared
-  description: View and manage teams within Datadog. See the [Teams page](https://docs.datadoghq.com/account_management/teams/) for more information.
-  name: Datadog Teams API
-  phrasing_intents:
-  - id: UpdateTeam
-    intent: Update a team
-    question: How do I rename a team or change its description?
-  phrasing_ops: 1
-  slug: datadog-teams-api
-- baseURL: https://api.datadoghq.com
-  baseurl_source: declared
   description: The Update API from Datadog — 72 operation(s) for update.
   name: Datadog Update API
   phrasing_intents:
@@ -2059,7 +2024,7 @@ arazzos:
 - description: Fetch a Datadog monitor, then update its options and alert thresholds.
   name: Datadog Tune Monitor Thresholds
   slug: datadog-tune-monitor-thresholds-workflow
-artifact_total: 678
+artifact_total: 675
 collections:
 - collection_type: postman
   name: Datadog API
@@ -3252,6 +3217,26 @@ common:
   title: ''
   type: VendorFacets
   url: vendor-facets/datadog-vendor-facets.yml
+- group: commercial
+  href: https://artifacts.apis.io/datadog/terms/datadog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datadog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datadog/privacy/datadog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datadog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datadog/eligibility/datadog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datadog-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/datadog/data-license/datadog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datadog-data-license.yml
 coverage:
   checked: '2026-10-04'
   detail: Datadog provides extensive HTML API documentation but no publicly accessible OpenAPI or other machine‑readable contract.
@@ -3873,13 +3858,13 @@ modified: '2026-09-23'
 name: Datadog
 nav: Providers
 network: true
-overview: 'Datadog publishes 186 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboards API, Teams API, Audit API, and 183 more. Tagged areas include Visualization, Datadog, Analytics, Dashboards, and Monitoring.
+overview: 'Datadog publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 183 APIs, including Dashboards API, Teams API, Audit API, and 180 more. Tagged areas include Visualization, Datadog, Analytics, Dashboards, and Monitoring.
 
 
   The Datadog catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Datadog''s developer surface includes CLI, authentication, YouTube channel, developer portal, documentation, engineering blog, support, and 108 more developer resources.'
+  Datadog''s developer surface includes CLI, authentication, YouTube channel, developer portal, documentation, engineering blog, support, and 112 more developer resources.'
 plans:
 - name: Datadog Plans Pricing
   plan_count: 17
@@ -3887,7 +3872,7 @@ plans:
 - name: Datadog Price Estimates
   plan_count: 0
   slug: datadog-price-estimates
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Datadog Rate Limits
@@ -3935,28 +3920,45 @@ scopes:
   summary_line: 68 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.2
+  composite: 82.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 73.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.43
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 78.0
+    artifact_dirs: 48
+    catalog_earned: 77.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 67.4
+    contract_quality: 83.8
     developer_ergonomics: 78.0
-    discoverability: 80.0
-    operational_transparency: 44.7
+    discoverability: 73.3
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.2
+  previous_composite: 82.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3973,8 +3975,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

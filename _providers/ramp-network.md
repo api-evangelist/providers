@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public REST API used alongside the Ramp Instant widget. Exposes available on-ramp assets and prices, off-ramp assets and prices, supported fiat currencies, payment methods, payout methods, on-ramp pur
@@ -202,6 +206,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ramp-network-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ramp-network/terms/ramp-network-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ramp-network-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ramp-network/privacy/ramp-network-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ramp-network-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ramp-network/compliance/ramp-network-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ramp-network-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ramp-network/eligibility/ramp-network-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ramp-network-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ramp-network/ai-preferences/ramp-network-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ramp-network-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ramp-network/data-license/ramp-network-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ramp-network-data-license.yml
 created: '2026-08-26'
 description: Ramp Network (Ramp Swaps Ltd) is a London-headquartered fiat-to-crypto on-ramp and off-ramp provider that lets wallets, dApps, exchanges and consumer apps embed crypto purchase, sale and swap flows without becoming a regulated money-services business themselves. Integrators embed the Ramp Instant widget (overlay, embedded, hosted or auto variant) via the TypeScript/JavaScript SDK or the native Android, iOS, React Native and Flutter SDKs, and drive it from a public REST "Host API" at https://api.rampnetwork.com/api that exposes available on-ramp and off-ramp assets with live prices, supported fiat currencies, payment methods, payout methods, purchase and off-ramp sale quotations, and purchase/sale status lookup. Transaction lifecycle is delivered back to the integrator over ECDSA-signed webhooks and SDK events. Ramp Network is registered with the UK FCA as a cryptoasset firm, authorised as a Crypto Asset Service Provider by the Central Bank of Ireland, registered as an MSB with
   FinCEN, and holds SOC 2 Type 1 certification.
@@ -225,7 +259,7 @@ overview: 'Ramp Network is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Ramp Network catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ramp Network''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Ramp Network''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Ramp Network Plans Pricing
   plan_count: 0
@@ -237,9 +271,20 @@ rate_limits:
   slug: ramp-network-rate-limits
 score:
   band: developing
-  composite: 49.0
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    base: 48.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -247,12 +292,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 61.9
-    discoverability: 66.1
-    operational_transparency: 42.1
+    discoverability: 73.2
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +306,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.0
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -275,8 +320,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

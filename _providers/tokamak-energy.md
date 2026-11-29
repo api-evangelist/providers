@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Tokamak Energy website at tokamakenergy.com: the route index of the site''s content management system, catalogued as one site surface rather than as separ'
@@ -146,6 +150,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/tokamak-energy/privacy/tokamak-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tokamak-energy-privacy-policy.yml
 created: '2026-08-30'
 description: 'Tokamak Energy is a private fusion energy company founded in 2009 as a spinout from the UK Atomic Energy Authority, headquartered at 173 Brook Drive, Milton Park, Oxfordshire OX14 4SD, with subsidiaries in the United States and Japan and more than 300 employees. It runs a two-track strategy: advancing commercial fusion energy through compact spherical tokamaks, and developing high temperature superconducting (HTS) magnet technology as a business in its own right. Its flagship device ST40 is the world''s highest field spherical tokamak and is undergoing a USD 52 million upgrade co-funded with the US Department of Energy and the UK Department for Energy Security and Net Zero. Demo4 became the first HTS fusion magnet system to achieve fusion-relevant magnetic fields in 2025, and the company was selected as Magnet Systems Partner for the UK''s STEP programme under a GBP 70 million contract running to 2029. The group is organised into three integrated businesses — TE Magnetics (HTS
   technology, established 2024), Ridgway Machines (manufacturing, acquired 2025) and Fusion. Tokamak Energy is a fusion and superconducting hardware company rather than a software vendor: it publishes no commercial or developer-facing product API, no developer portal, no SDKs and no OpenAPI of its own. The only machine-readable interface it exposes publicly is the WordPress REST content API behind its corporate website at tokamakenergy.com, which is anonymously readable, read-only for unauthenticated callers, and is captured here for discovery purposes. Its public engineering output is instead released as open-source plasma physics code — GSFit, RTGSFit and FORGE — through the tokamak-energy GitHub organisation.'
@@ -158,34 +167,45 @@ network: true
 overview: 'Tokamak Energy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fusion Energy, Energy, Superconductors, and HTS Magnets.
 
 
-  Tokamak Energy''s developer surface includes engineering blog, support, authentication, and 19 more developer resources.'
+  Tokamak Energy''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
 plans:
 - name: Tokamak Energy Plans Pricing
   plan_count: 0
   slug: tokamak-energy-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Tokamak Energy Rate Limits
   slug: tokamak-energy-rate-limits
 score:
   band: emerging
-  composite: 14.6
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 15.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.56
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,7 +214,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.5
+  previous_composite: 15.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -204,9 +224,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Glia platform REST API. Serves operators, sites, engagements, queues and reporting resources over api.glia.com (US) and api.glia.eu (EU). Authentication is a bearer token minted from an API key id
@@ -214,6 +218,31 @@ common:
   title: ''
   type: DataModel
   url: data-model/glia-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/glia/terms/glia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glia/privacy/glia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glia/compliance/glia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/glia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/glia/eligibility/glia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/glia/data-license/glia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glia-data-license.yml
 created: '2026-08-04'
 description: Glia (formerly SaleMove) is a digital customer service and applied-AI platform built for banks, credit unions and insurers, unifying chat, voice, video, messaging and CoBrowsing under what the company calls ChannelLess architecture. Its AI layer is packaged as Glia Banker (customer-facing AI agent), Glia CoPilot (real-time agent assist) and Glia Analyst (manager/QA AI), alongside Glia Voice. The developer surface is a REST API at api.glia.com with regional US/EU hosts, a public Visitor JS SDK for embedding engagements in web properties, native iOS/Android/Ionic widget SDKs published to CocoaPods and Maven Central, and Glia Functions - a workerd-based serverless JavaScript runtime with a first-party CLI and MCP server. Developer documentation is served from a Fern-hosted portal that requires a Glia account login, so no public OpenAPI is published.
 finops:
@@ -237,17 +266,28 @@ network: true
 overview: 'Glia is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Customer Service, Contact Center, Banking, and Credit Union.
 
 
-  Glia''s developer surface includes documentation, API reference, engineering blog, support, pricing, CLI, authentication, and 29 more developer resources.'
+  Glia''s developer surface includes documentation, API reference, engineering blog, support, pricing, CLI, authentication, and 34 more developer resources.'
 plans:
 - name: Glia Plans Pricing
   plan_count: 0
   slug: glia-plans-pricing
-random_paper: 5
+random_paper: 23
 score:
   band: developing
-  composite: 39.7
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    base: 40.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -255,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 39.7
+    operational_transparency: 42.9
+  previous_composite: 41.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -277,8 +317,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

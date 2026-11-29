@@ -19,7 +19,7 @@ name: Aporeto
 nav: Providers
 network: true
 overview: Aporeto is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Zero Trust, Microsegmentation, and Cloud Security.
-random_paper: 18
+random_paper: 8
 slug: aporeto
 tags:
 - Company

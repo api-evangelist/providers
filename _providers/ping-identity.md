@@ -19,16 +19,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: derived
+    dynamic_client_registration: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 28
   human_in_the_loop: 0
   name: Ping Identity Agentic Access
   operation_count: 54
   slug: ping-identity-agentic-access
-  summary_line: 54 operations · 29 acting
+  summary_line: 54 operations · 28 acting
 api_count: 1
 apis:
 - baseURL: https://api.pingone.com/v1
@@ -347,6 +351,16 @@ common:
   title: ''
   type: Pricing
   url: https://www.pingidentity.com/en/platform/capabilities/pricing.html
+- group: other
+  href: https://artifacts.apis.io/ping-identity/privacy/ping-identity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ping-identity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ping-identity/compliance/ping-identity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ping-identity-compliance.yml
 created: '2025-02-08'
 description: Identity for enterprises - flawless user experience with fortified enterprise protection. Ping Identity's PingOne platform provides cloud-based identity and access management with REST APIs covering authentication, authorization, user and population management, applications, MFA, risk, verification, and more.
 finops:
@@ -504,13 +518,13 @@ modified: '2026-05-19'
 name: Ping Identity
 nav: Providers
 network: true
-overview: 'Ping Identity publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration Management API, DaVinci Admin Application Flow Policies API, DaVinci Admin Applications API, and 8 more. Tagged areas include Identity, Authentication, Authorization, SSO, and MFA.
+overview: 'Ping Identity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Configuration Management API, DaVinci Admin Application Flow Policies API, DaVinci Admin Applications API, and 8 more. Tagged areas include Identity, Authentication, Authorization, SSO, and MFA.
 
 
   The Ping Identity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ping Identity''s developer surface includes pricing, support, changelog, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
+  Ping Identity''s developer surface includes pricing, support, changelog, getting-started guide, authentication, documentation, engineering blog, and 37 more developer resources.'
 plans:
 - name: Ping Identity Plans Pricing
   plan_count: 5
@@ -518,7 +532,7 @@ plans:
 - name: Ping Identity Price Estimates
   plan_count: 0
   slug: ping-identity-price-estimates
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Ping Identity Rate Limits
@@ -542,27 +556,49 @@ scopes:
   slug: ping-identity-scopes
   summary_line: 26 scopes · clientCredentials/authorizationCode
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -5.99
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.69
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 64.1
-    developer_ergonomics: 33.9
-    discoverability: 74.1
-    operational_transparency: 47.4
+    contract_quality: 71.9
+    developer_ergonomics: 42.3
+    discoverability: 85.7
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 55.2
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -578,9 +614,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

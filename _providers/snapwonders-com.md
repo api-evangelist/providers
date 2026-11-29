@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Snapwonders Com Agentic Access
+  name: snapwonders-com Agentic Access
   operation_count: 33
   slug: snapwonders-com-agentic-access
   summary_line: 33 operations · 13 acting
@@ -84,6 +88,7 @@ apis:
   slug: snapwonders-com-reveal-api
 - baseURL: https://snapwonders.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health endpoint. No authentication required.
   name: snapwonders-com Status API
   slug: snapwonders-com-status-api
@@ -237,6 +242,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/snapWONDERS
+- group: commercial
+  href: https://artifacts.apis.io/snapwonders-com/terms/snapwonders-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snapwonders-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snapwonders-com/privacy/snapwonders-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapwonders-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapwonders-com/eligibility/snapwonders-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snapwonders-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snapwonders-com/ai-preferences/snapwonders-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snapwonders-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snapwonders-com/data-license/snapwonders-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snapwonders-com-data-license.yml
 created: '2026-10-30'
 description: snapWONDERS provides free photo and video forensics tools that expose GPS data, device fingerprints, and metadata. It also offers Vaultify, a steganography service that hides any file inside a photo or video using military‑grade encryption. The platform operates over clearnet, Tor, and I2P, offering REST and MCP APIs for forensic analysis, steganography, and media conversion, with open‑source SDKs for Python, JavaScript, PHP, and Go.
 image: https://snapwonders.com/images/og/og-snapwonders.png
@@ -249,15 +279,15 @@ modified: '2026-10-30'
 name: snapwonders-com
 nav: Providers
 network: true
-overview: 'snapwonders-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyse API, Convert API, Hide API, and 5 more. Tagged areas include Forensics, Steganography, MediaConversion, Privacy, and Open Source.
+overview: 'snapwonders-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Analyse API, Convert API, Hide API, and 5 more. Tagged areas include Forensics, Steganography, Media Conversion, Privacy, and Open Source.
 
 
   The snapwonders-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  snapwonders-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 26 more developer resources.'
+  snapwonders-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Snapwonders Com Plans Pricing
+- name: snapwonders-com Plans Pricing
   plan_count: 0
   slug: snapwonders-com-plans-pricing
 random_paper: 8
@@ -275,35 +305,46 @@ rules:
     warn: 4
   slug: snapwonders-com-rules
 scopes:
-- name: Snapwonders Com Scopes
+- name: snapwonders-com Scopes
   scope_count: 0
   slug: snapwonders-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.27
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 48.2
-    developer_ergonomics: 44.5
-    discoverability: 75.8
-    operational_transparency: 7.9
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 49.1
+    contract_quality: 52.4
+    developer_ergonomics: 63.6
+    discoverability: 86.7
+    operational_transparency: 14.3
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,25 +360,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/snapwonders-com/snapwonders-com-2026-11-03T143410.png
 security:
 - kind: authentication
-  name: Snapwonders Com Authentication
+  name: snapwonders-com Authentication
   slug: snapwonders-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Snapwonders Com Domain Security
+  name: snapwonders-com Domain Security
   slug: snapwonders-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Snapwonders Com Vulnerability Disclosure
+  name: snapwonders-com Vulnerability Disclosure
   slug: snapwonders-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -352,7 +393,7 @@ slug: snapwonders-com
 tags:
 - Forensics
 - Steganography
-- MediaConversion
+- Media Conversion
 - Privacy
 - Open Source
 website: https://snapwonders.com/

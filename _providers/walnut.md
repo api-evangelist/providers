@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only REST API for Walnut demo analytics. Two data endpoints plus a health check — GET /demo-sessions returns individual demo-session records across 29 documented fields with filtering, offset pag
@@ -218,6 +222,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/walnut-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/walnut/terms/walnut-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/walnut-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/walnut/privacy/walnut-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/walnut-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/walnut/compliance/walnut-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/walnut-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/walnut/eligibility/walnut-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/walnut-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/walnut/ai-preferences/walnut-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/walnut-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/walnut/data-license/walnut-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/walnut-data-license.yml
 created: '2026-06-13'
 description: Walnut is an AI-powered interactive demo platform for B2B go-to-market teams, used to capture a live product into an editable demo, personalize it at scale, embed it, and measure how buyers engage with it. Its developer surface is the Walnut Customer Data API — a read-only REST analytics API at customer-api.teamwalnut.com that returns demo-session records with 29 documented fields, plus filtering, offset pagination, field selection and multi-dimensional aggregation. Walnut also ships a first-party Model Context Protocol server that wraps the same three operations for AI assistants, and two signed webhook events for demo and playlist session completion. API and MCP access are exclusive to the enterprise Scale plan, and keys are issued by an account representative rather than self-service.
 finops:
@@ -244,7 +278,7 @@ overview: 'Walnut is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Walnut catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Walnut''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Walnut''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Walnut Plans Pricing
   plan_count: 7
@@ -252,16 +286,27 @@ plans:
 - name: Walnut Price Estimates
   plan_count: 0
   slug: walnut-price-estimates
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Walnut Rate Limits
   slug: walnut-rate-limits
 score:
   band: strong
-  composite: 65.0
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 62.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.79
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -269,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 50.5
     developer_ergonomics: 64.3
     discoverability: 71.7
-    operational_transparency: 73.7
-  previous_composite: 65.0
+    operational_transparency: 69.0
+  previous_composite: 63.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -284,9 +329,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -314,7 +359,6 @@ tags:
 - Sales Enablement
 - Demo Analytics
 - Go-To-Market
-- AI-Powered
 - Webhook
 - MCP
 - Analytics

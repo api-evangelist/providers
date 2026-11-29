@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://api.terna.it
@@ -78,7 +82,7 @@ apis:
   description: The Transparency API from Terna — 1 operation(s) for transparency.
   name: Terna Transparency API
   slug: terna-transparency-api
-artifact_total: 17
+artifact_total: 19
 common:
 - group: design
   href: https://artifacts.apis.io/terna/rules/terna-rules.yml
@@ -144,6 +148,11 @@ common:
   title: ''
   type: Support
   url: https://www.terna.it/it/contatti
+- group: other
+  href: https://artifacts.apis.io/terna/privacy/terna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/terna-privacy-policy.yml
 coverage:
   checked: 2026-09-23
   detail: Documentation is served as HTML pages without machine‑readable OpenAPI or other contracts.
@@ -165,6 +174,9 @@ json_schemas:
 - name: GetIfeesV10MarketMarketidResponse
   property_count: 2
   slug: terna-get-ifees-v10-market-marketid-response
+- name: GetLoadV20V20IdResponse
+  property_count: 2
+  slug: terna-get-load-v20-v20-id-response
 - name: GetMarketV10AsteFcrResponse
   property_count: 2
   slug: terna-get-market-v10-aste-fcr-response
@@ -174,6 +186,9 @@ json_schemas:
 - name: GetTransparencyV10V10IdResponse
   property_count: 2
   slug: terna-get-transparency-v10-v10-id-response
+- name: PostPublicApiAccessTokenResponse
+  property_count: 3
+  slug: terna-post-public-api-access-token-response
 jsonld:
 - class_count: 9
   name: Terna Context
@@ -190,8 +205,8 @@ overview: 'Terna is listed with 7 APIs on the [APIs.io](https://apis.io/) networ
   The Terna catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Terna''s developer surface includes authentication, documentation, getting-started guide, support, and 10 more developer resources.'
-random_paper: 10
+  Terna''s developer surface includes authentication, documentation, getting-started guide, support, and 11 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -206,21 +221,38 @@ rules:
     warn: 0
   slug: terna-rules
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.07
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 19.7
-    contract_quality: 26.1
-    developer_ergonomics: 29.8
+    contract_quality: 29.3
+    developer_ergonomics: 47.6
     discoverability: 71.4
     operational_transparency: 0.0
   jurisdiction:
@@ -231,7 +263,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 27.5
+  previous_composite: 28.1
   provenance:
     conformance: derived
     contracts:
@@ -245,9 +277,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

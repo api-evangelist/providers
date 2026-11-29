@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An OAuth-protected Model Context Protocol endpoint served from the vi.co host and advertised through RFC 9728 protected resource metadata. It is the WordPress MCP adapter running on the Vi Labs corpor
@@ -162,6 +166,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/vi-labs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vi-labs/terms/vi-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vi-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vi-labs/privacy/vi-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vi-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vi-labs/eligibility/vi-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vi-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vi-labs/ai-preferences/vi-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vi-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vi-labs/data-license/vi-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vi-labs-data-license.yml
 created: '2026-09-02'
 description: 'Vi Labs (vi.co) is a New York-headquartered enterprise AI company for health, founded in 2011 and led by co-founder and CEO Omri Yoffe, with offices in Brooklyn, Los Angeles, Boston and Tel Aviv. Its platform is an AI orchestration layer for healthcare systems, payers, biopharma and wellness enterprises, built on the Vi Data Web — a privacy-safe network of de-identified patient and member profiles enriched with behavioral and consumer signals — and delivered through four applications: Vi Activate (patient acquisition and targeting), Vi Engage (predictive patient and provider engagement), Vi Operate (an agentic suite for operational workflows) and Vi Pulse (analytics and ROI reporting). The company says it serves more than 100 enterprise customers and supports over 190 million lives, and in May 2026 it completed a $145M transaction at a $1.64B valuation. Vi Labs publishes no developer program, documentation or machine-readable API contract; its only anonymously reachable machine
   surface is an OAuth-protected Model Context Protocol endpoint served from vi.co and advertised through RFC 8414 and RFC 9728 metadata.'
@@ -178,12 +207,12 @@ network: true
 overview: 'Vi Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Health, Healthcare, and Life Sciences.
 
 
-  Vi Labs'' developer surface includes engineering blog, YouTube channel, authentication, and 22 more developer resources.'
+  Vi Labs'' developer surface includes engineering blog, YouTube channel, authentication, and 27 more developer resources.'
 plans:
 - name: Vi Labs Plans Pricing
   plan_count: 0
   slug: vi-labs-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Vi Labs Rate Limits
@@ -195,9 +224,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 12.1
+      score: 30.1
+      weight: 0.15
+    base: 22.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.81
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -205,12 +245,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -218,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.6
+  previous_composite: 24.8
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -227,9 +267,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

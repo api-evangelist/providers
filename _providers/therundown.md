@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Therundown Agentic Access
+  name: The Rundown Agentic Access
   operation_count: 60
   slug: therundown-agentic-access
   summary_line: 60 operations
@@ -68,11 +72,13 @@ apis:
   slug: therundown-v1-lines-api
 - baseURL: https://therundown.io/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Reference data (V1 legacy)
   name: The Rundown V1 Reference API
   slug: therundown-v1-reference-api
 - baseURL: https://therundown.io/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Sport listings, dates, events, schedules (V1 legacy)
   name: The Rundown V1 Sports API
   slug: therundown-v1-sports-api
@@ -98,11 +104,13 @@ apis:
   slug: therundown-v2-players-api
 - baseURL: https://therundown.io/api/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: Reference data — affiliates, sportsbooks, season types (V2)
   name: The Rundown V2 Reference API
   slug: therundown-v2-reference-api
 - baseURL: https://therundown.io/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Sport listings, dates, and teams (V2)
   name: The Rundown V2 Sports API
   slug: therundown-v2-sports-api
@@ -250,24 +258,24 @@ created: '2026-06-12'
 description: The Rundown is a sports betting data API platform providing real-time odds, lines, scores, and results across 30+ sports leagues including NFL, NBA, MLB, NHL, WNBA, MLS, college football and basketball, and international soccer, tennis, cricket, and Formula 1. The API aggregates data from 16+ sportsbooks including DraftKings, FanDuel, BetMGM, and Pinnacle, as well as prediction markets like Kalshi and Polymarket, normalizing everything into a single unified schema with 600+ market types covering moneylines, spreads, totals, player props, team totals, futures, and live in-play odds. Developers can access data via REST endpoints or WebSocket streaming for sub-second real-time updates, with historical odds data and line movement tracking available on higher tiers.
 examples:
 - key_count: 4
-  name: Therundown Get Best Line Example
+  name: The Rundown Get Best Line Example
   slug: therundown-get-best-line-example
 - key_count: 4
-  name: Therundown Get Delta Example
+  name: The Rundown Get Delta Example
   slug: therundown-get-delta-example
 - key_count: 4
-  name: Therundown Get Events By Date Example
+  name: The Rundown Get Events By Date Example
   slug: therundown-get-events-by-date-example
 - key_count: 4
-  name: Therundown Get Market Odds Example
+  name: The Rundown Get Market Odds Example
   slug: therundown-get-market-odds-example
 - key_count: 4
-  name: Therundown List Sports Example
+  name: The Rundown List Sports Example
   slug: therundown-list-sports-example
 finops:
 - has_sources: false
   method: generated
-  name: Therundown Finops
+  name: The Rundown Finops
   primary_unit: ''
   service_category: ''
   slug: therundown-finops
@@ -468,7 +476,7 @@ modified: '2026-10-06'
 name: The Rundown
 nav: Providers
 network: true
-overview: 'The Rundown publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including V1 Delta API, V1 Events API, V1 Lines API, and 11 more. Tagged areas include Sports, Betting, Odds, NFL, and NBA.
+overview: 'The Rundown publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including V1 Delta API, V1 Events API, V1 Lines API, and 11 more. Tagged areas include Sports, Betting, Odds, NFL, and NBA.
 
 
   The The Rundown catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -476,13 +484,13 @@ overview: 'The Rundown publishes 14 API contracts indexed on the [APIs.io](https
 
   The Rundown''s developer surface includes engineering blog, authentication, documentation, pricing, and 14 more developer resources.'
 plans:
-- name: Therundown Plans Pricing
+- name: The Rundown Plans Pricing
   plan_count: 8
   slug: therundown-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 8
-  name: Therundown Rate Limits
+  name: The Rundown Rate Limits
   slug: therundown-rate-limits
 rules:
 - authorship: generated
@@ -498,9 +506,20 @@ rules:
   slug: therundown-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 34.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.37
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
@@ -508,13 +527,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 51.5
+    contract_quality: 56.1
     developer_ergonomics: 22.6
-    discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 32.7
+    discoverability: 75.0
+    operational_transparency: 16.7
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -528,9 +547,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -539,11 +558,11 @@ score:
 screenshot: https://apis.io/screenshots/therundown/therundown-2026-06-20T195255.png
 security:
 - kind: authentication
-  name: Therundown Authentication
+  name: The Rundown Authentication
   slug: therundown-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Therundown Domain Security
+  name: The Rundown Domain Security
   slug: therundown-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: therundown

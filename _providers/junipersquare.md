@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Developer API with broad read and write coverage across the GPX platform — investor data, fund accounting, payments, compliance, and reporting. Used to sync investor and fund data into CRMs (Salesforc
@@ -142,16 +146,39 @@ common:
   title: ''
   type: Conformance
   url: conformance/junipersquare-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/junipersquare/terms/junipersquare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/junipersquare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/junipersquare/privacy/junipersquare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/junipersquare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/junipersquare/eligibility/junipersquare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/junipersquare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/junipersquare/ai-preferences/junipersquare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/junipersquare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/junipersquare/data-license/junipersquare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/junipersquare-data-license.yml
 coverage:
-  checked: '2026-10-20'
-  detail: Juniper Square says its REST APIs and webhooks are built to OpenAPI and its Headless GPX MCP server is live, but neither a reference nor a spec is public; access comes through a 'Book an intro call' developer-led engagement and api.junipersquare.com answers 403 anonymously.
+  checked: '2026-11-17'
+  detail: The provider’s developer portal describes APIs but only provides HTML pages without any OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract.
   evidence:
   - status: 200
-    url: https://www.junipersquare.com/gpx/apis-and-integrations
-  - status: 403
-    url: https://api.junipersquare.com/openapi.json
-  reason: customer-only-docs
-  state: gated
+    url: https://www.junipersquare.com/platform/apis-and-integrations
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Juniper Square is a fund operating system for the private markets, used by 2,300+ general partners across private equity, venture capital, commercial real estate, and private credit to raise capital, run fund administration and fund accounting, and manage the LP experience. Its GPX platform unifies investor data, fund accounting, payments, compliance, and reporting, and exposes them through a developer API (broad read/write coverage delivered as a developer-led engagement), pre-built connectors (HubSpot, Preqin, Outlook, DocuSign, Yardi IM/Voyager, Lob), and Headless GPX — an MCP server that brings the platform to any MCP-compatible AI client (Claude, Copilot, ChatGPT, Gemini) with authentication, permissions, and audit inherited from the customer's existing configuration.
 image: https://assets.junipersquare.com/images/_1200x630_crop_center-center_82_none/share.png?v=1779402326
@@ -167,27 +194,38 @@ network: true
 overview: 'Juniper Square is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Investment Management, Private Markets, Fund Administration, and Fund Accounting.
 
 
-  Juniper Square''s developer surface includes getting-started guide, engineering blog, documentation, and 19 more developer resources.'
-random_paper: 6
+  Juniper Square''s developer surface includes getting-started guide, engineering blog, documentation, and 24 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 29.7
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 31.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.27
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 27.4
-    discoverability: 74.1
-    operational_transparency: 28.9
-  previous_composite: 30.9
+    developer_ergonomics: 33.3
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 33.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -203,8 +241,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,11 +251,11 @@ score:
 screenshot: https://apis.io/screenshots/junipersquare/junipersquare-2026-07-25T223322.png
 security:
 - kind: domain-security
-  name: Junipersquare Domain Security
+  name: Juniper Square Domain Security
   slug: junipersquare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Junipersquare Trust Center
+  name: Juniper Square Trust Center
   slug: junipersquare-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, GDPR
 slug: junipersquare

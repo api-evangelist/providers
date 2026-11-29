@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-06'
+  score: 58.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -240,6 +244,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/padlet/terms/padlet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/padlet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/padlet/privacy/padlet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/padlet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/padlet/eligibility/padlet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/padlet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/padlet/data-license/padlet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/padlet-data-license.yml
 created: '2026-07-17'
 description: Padlet is a collaborative visual platform of boards and canvases ("padlets") used across education and creative work to collect, organize, and share posts, images, links, and files. Its public REST API (api.padlet.dev, JSON:API) lets paying users read boards with their sections, posts, comments, and reactions, create posts, comments, and reactions, generate AI recipe boards, and read user and organization data — authenticated with an x-api-key header. Padlet also runs an official OAuth-protected MCP server at mcp.padlet.com for agent access.
 image: https://elvis.padletcdn.com/1/atat/e_1/appBY8jxCUCf4JUUZ/tblANzywOAIDDHQsQ/recwXBCnX3ozCHYBU/fldKQAixAlmwWEnhk/0
@@ -252,13 +276,13 @@ modified: '2026-10-06'
 name: Padlet
 nav: Providers
 network: true
-overview: 'Padlet publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Recipe Boards API, Boards API, Comments API, and 4 more. Tagged areas include Collaboration, Education, Visual Collaboration, Content, and Boards.
+overview: 'Padlet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including AI Recipe Boards API, Boards API, Comments API, and 4 more. Tagged areas include Collaboration, Education, Visual Collaboration, Content, and Boards.
 
 
   The Padlet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Padlet''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 22 more developer resources.'
+  Padlet''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
 random_paper: 10
 rate_limits:
 - limit_count: 1
@@ -279,23 +303,40 @@ rules:
   slug: padlet-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.35
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 49.9
+    contract_quality: 54.7
     developer_ergonomics: 54.2
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 47.9
+    operational_transparency: 35.7
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -312,8 +353,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

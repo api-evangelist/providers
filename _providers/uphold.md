@@ -28,31 +28,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 41
   human_in_the_loop: 0
   name: Uphold Agentic Access
   operation_count: 92
   slug: uphold-agentic-access
-  summary_line: 92 operations · 42 acting
+  summary_line: 92 operations · 41 acting
 api_count: 5
 apis:
 - description: The long-standing public Uphold API at api.uphold.com/v0 — tickers and exchange rates, supported currencies and assets, plus OAuth 2.0 authenticated access to a member's cards, transactions and accoun
@@ -784,6 +788,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/uphold-core-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/uphold/terms/uphold-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uphold-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uphold/privacy/uphold-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uphold-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/uphold/deprecation/uphold-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/uphold-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uphold/compliance/uphold-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/uphold-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/uphold/eligibility/uphold-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uphold-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uphold/ai-preferences/uphold-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uphold-ai-preferences.yml
 created: '2026-08-05'
 description: Uphold is a multi-asset digital money platform and regulated crypto exchange that lets consumers and businesses hold, trade, send and spend more than 300 cryptocurrencies, national currencies and precious metals from a single account. Its Enterprise API Suite ("Move on chain") is a modular set of OpenAPI 3.1 REST APIs — Core, Widgets, Topper, Market Pulse and KYC Connector — that partners embed to onboard and KYC/KYB-verify users, move value across bank rails (ACH, FedNow/RTP, Wire, FPS, SEPA), debit and credit cards, alternative payment methods (Apple Pay, PayPal) and 50+ blockchain networks, and to run buy/sell, trade, send, portfolio, statements and FATF Travel Rule flows. Uphold also runs a public legacy market-data and wallet API at api.uphold.com/v0, publishes embeddable Payment, KYC and Travel Rule widgets, a Svix-backed webhook event surface, a full Sandbox with test helpers, a public Postman workspace, an llms.txt, an A2A agent card and a documentation MCP server.
 finops:
@@ -809,18 +843,18 @@ modified: '2026-08-05'
 name: Uphold
 nav: Providers
 network: true
-overview: 'Uphold publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Assets API, Authentication API, and 22 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Payments, and Banking.
+overview: 'Uphold publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accounts API, Assets API, Authentication API, and 22 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Payments, and Banking.
 
 
   The Uphold catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Uphold''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 48 more developer resources.'
+  Uphold''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 54 more developer resources.'
 plans:
 - name: Uphold Plans Pricing
   plan_count: 7
   slug: uphold-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Uphold Rate Limits
@@ -845,28 +879,45 @@ scopes:
   summary_line: 64 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 81.6
+  composite: 82.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.13
+      facet: regulatory
+      mean: 20.6
+      score: 48.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 79.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.57
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 48
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 70.8
+    contract_quality: 74.9
     developer_ergonomics: 81.0
     discoverability: 80.0
-    operational_transparency: 92.1
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.2
+  previous_composite: 82.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -883,8 +934,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 48.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

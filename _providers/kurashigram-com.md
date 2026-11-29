@@ -1,0 +1,222 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 5.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Kurashigram Agentic Access
+  operation_count: 1
+  slug: kurashigram-com-agentic-access
+  summary_line: 1 operation
+api_count: 1
+apis:
+- description: Answer API providing price information for Japanese lifestyle items.
+  name: Kurashigram API
+  slug: api
+artifact_total: 5
+common:
+- group: agent
+  href: https://artifacts.apis.io/kurashigram-com/agentic-access/kurashigram-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/kurashigram-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/kurashigram-com/rules/kurashigram-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kurashigram-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kurashigram-com/conformance/kurashigram-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kurashigram-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kurashigram-com/llms/kurashigram-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kurashigram-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/kurashigram-com/mcp/kurashigram-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kurashigram-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/kurashigram-com/well-known/kurashigram-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kurashigram-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kurashigram-com/hosts/kurashigram-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kurashigram-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kurashigram-com/vendors/kurashigram-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kurashigram-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/kurashigram-com/security/kurashigram-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kurashigram-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kurashigram.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kurashigram.com/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://kurashigram.com/
+- group: other
+  title: ''
+  type: SiteMap
+  url: https://kurashigram.com/
+created: '2026-11-14'
+description: Kurashigram (暮らしグラム) is a Japanese lifestyle platform that aggregates price comparisons, cost‑of‑living data, and regional statistics for everyday items such as groceries, utilities, housing, and consumer goods. It provides users with up‑to‑date information on prices, discounts, and regional variations to help them make informed budgeting decisions. The site also features a crowdsourced marketplace for local products and links to government data sources, aiming to improve financial transparency for households across Japan.
+image: https://thumbnail.image.rakuten.co.jp/@0_mall/f014231-nanporo/cabinet/item2022/imgrc0091195588.jpg?_ex=800x800
+layout: provider
+mcp_servers:
+- description: Remote MCP server at kurashigram.com.
+  name: Kurashigram MCP Server
+  slug: kurashigram-com-mcp-yml
+modified: '2026-11-14'
+name: Kurashigram
+nav: Providers
+network: true
+overview: 'Kurashigram is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Japan, Data, and Consumer.
+
+
+  The Kurashigram catalog on APIs.io includes 1 Spectral governance ruleset.'
+random_paper: 12
+rules:
+- authorship: generated
+  effective_rule_count: 68
+  extends:
+  - spectral:oas
+  name: Kurashigram API Rules
+  rule_count: 27
+  severity_counts:
+    error: 25
+    hint: 0
+    info: 1
+    warn: 1
+  slug: kurashigram-com-rules
+score:
+  band: minimal
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 11.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.44
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 41.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 73.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 8.5
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 75.0
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - japan
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - japan-korea
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 10.4
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Kurashigram Domain Security
+  slug: kurashigram-com-domain-security
+  summary_line: TLSv1.3
+slug: kurashigram-com
+tags:
+- Company
+- Finance
+- Japan
+- Data
+- Consumer
+website: https://kurashigram.com/
+---

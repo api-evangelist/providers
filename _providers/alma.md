@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -107,6 +111,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/alma-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/alma/terms/alma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alma/privacy/alma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alma/compliance/alma-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alma-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/alma/eligibility/alma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alma/ai-preferences/alma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alma/data-license/alma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alma-data-license.yml
 created: '2026-07-17'
 description: Alma is a technology-enabled U.S. immigration law firm for companies and individuals, combining licensed immigration attorneys with a platform that learns from every case it files. Alma takes end-to-end ownership of the employment-based immigration process — from initial assessment through approval — across temporary work visas (E-2, E-3, H-1B, L-1A, L-1B, O-1A, O-1B, TN) and employment-based green cards (EB-1A, EB-1B, EB-1C, EB-2 NIW, EB-2 PERM, EB-3). For employers it offers a case-management platform with real-time visibility, LCA/compliance tooling, spend forecasting, SSO, and HRIS/ATS integrations (Workday, ADP, BambooHR, UKG, and more). Alma publishes no public developer API; system integration is delivered through its enterprise plan on SOC 2 Type II infrastructure. This profile was surfaced via VC-portfolio discovery and enriched by the API Evangelist pipeline.
 image: https://cdn.prod.website-files.com/67899ab4e6c7ecc71a7add09/67aa309974787a9771a7dbe8_graphurl-image.png
@@ -118,13 +152,24 @@ network: true
 overview: 'Alma is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Immigration, Legal, Legal Tech, and Visa.
 
 
-  Alma''s developer surface includes engineering blog, pricing, signup flow, support, and 12 more developer resources.'
-random_paper: 3
+  Alma''s developer surface includes engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 20.9
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 21.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -132,13 +177,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.9
+  previous_composite: 21.9
   provenance:
     conformance: first-party
   regulatory:
@@ -146,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

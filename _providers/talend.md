@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 92
-  human_in_the_loop: 8
+  human_in_the_loop: 2
   name: Talend Agentic Access
   operation_count: 168
   slug: talend-agentic-access
-  summary_line: 168 operations · 92 acting · 8 human-in-the-loop
+  summary_line: 168 operations · 92 acting · 2 human-in-the-loop
 api_count: 16
 apis:
 - description: Manages user, group, and role identity information for Talend Cloud accounts. Supports SCIM v2 for automated provisioning from enterprise identity providers.
@@ -213,6 +217,7 @@ apis:
   slug: talend-scim-2-0-group-management-api
 - baseURL: https://api.{region}.cloud.talend.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The SCIM 2.0 Resource Type API from Talend — 2 operation(s) for scim 2.0 resource type.
   name: Talend SCIM 2.0 Resource Type API
   slug: talend-scim-2-0-resource-type-api
@@ -223,11 +228,13 @@ apis:
   slug: talend-scim-2-0-role-management-api
 - baseURL: https://api.{region}.cloud.talend.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The SCIM 2.0 Schema API from Talend — 2 operation(s) for scim 2.0 schema.
   name: Talend SCIM 2.0 Schema API
   slug: talend-scim-2-0-schema-api
 - baseURL: https://api.{region}.cloud.talend.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The SCIM 2.0 Service Provider Config API from Talend — 1 operation(s) for scim 2.0 service provider config.
   name: Talend SCIM 2.0 Service Provider Config API
   slug: talend-scim-2-0-service-provider-config-api
@@ -512,6 +519,11 @@ common:
   title: ''
   type: Help
   url: https://help.qlik.com/en-US/cloud-services/Content/Sense_Helpsites/Home-talend-cloud.htm
+- group: other
+  href: https://artifacts.apis.io/talend/privacy/talend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/talend-privacy-policy.yml
 created: '2026-03-16'
 description: Talend (now part of Qlik) provides data integration, quality, and API management capabilities through cloud-native APIs for ETL, data pipelines, and application integration. The Qlik Talend Cloud platform exposes REST APIs for orchestrating tasks and plans, executing data integration jobs, managing remote engines, configuring connections, monitoring execution history, and administering identities, workspaces, and environments.
 examples:
@@ -827,13 +839,13 @@ modified: '2026-05-19'
 name: Talend
 nav: Providers
 network: true
-overview: 'Talend publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Connections API, Environments API, and 41 more. Tagged areas include API Management, Data Integration, Data Quality, ETL, and Orchestration.
+overview: 'Talend publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Artifacts API, Connections API, Environments API, and 41 more. Tagged areas include API Management, Data Integration, Data Quality, ETL, and Orchestration.
 
 
   The Talend catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Talend''s developer surface includes support, pricing, engineering blog, authentication, developer portal, documentation, getting-started guide, and 37 more developer resources.'
+  Talend''s developer surface includes support, pricing, engineering blog, authentication, developer portal, documentation, getting-started guide, and 38 more developer resources.'
 plans:
 - name: Talend Plans Pricing
   plan_count: 4
@@ -881,28 +893,45 @@ rules:
   slug: talend-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 55.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.03
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 65.8
+    contract_quality: 72.6
     developer_ergonomics: 58.9
-    discoverability: 80.4
-    operational_transparency: 21.1
+    discoverability: 92.9
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.5
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -918,9 +947,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

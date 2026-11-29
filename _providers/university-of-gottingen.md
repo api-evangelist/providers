@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The university's own SAML 2.0 identity provider, entityID https://shibboleth-idp.uni-goettingen.de/uni/shibboleth, registered by DFN-AAI, exported to eduGAIN as entity 696098 since 2017-04-13, scope u
@@ -187,23 +191,38 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-gottingen/terms/university-of-gottingen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-gottingen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-gottingen/privacy/university-of-gottingen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-gottingen-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-gottingen/ai-preferences/university-of-gottingen-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-gottingen-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Göttingen (Georg-August-Universität Göttingen) is a public research university in Lower Saxony, Germany, founded 1737, a German U15 member and QS-ranked in the mid-200s. Its programmable footprint is real but small, and it belongs almost entirely to the Göttingen State and University Library (SUB Göttingen) rather than to the university''s central IT: two live OAI-PMH 2.0 harvesting endpoints on the university''s own domains — the Göttinger Digitalisierungszentrum, harvesting back to 1998, and the eDiss dissertation server, which disseminates the German national xMetaDissPlus, epicur and picaxml profiles — plus a IIIF Image API 2.0 level-2 image service and IIIF Presentation manifests for the digitised collections. The university also operates its own SAML 2.0 identity provider, registered in DFN-AAI, exported to eduGAIN and Sirtfi-compliant, and holds the DataCite prefix 10.25625 as repository client SUBGOE.GRO. There is no central developer portal, no self-service
   API key, no published rate limits and no OpenAPI authored by the institution; every specification in this repository was written by API Evangelist from live probes and is marked as such. The GRO.data research-data repository and the SUB library catalogue are recorded here as relationships rather than as Göttingen contracts — GRO.data runs Dataverse and the catalogue resolves onto the GBV/VZG library platform.'
 examples:
 - key_count: 9
-  name: University Of Gottingen Ediss Oai Identify Example
+  name: University of Göttingen Ediss Oai Identify Example
   slug: university-of-gottingen-ediss-oai-identify-example
 - key_count: 9
-  name: University Of Gottingen Gdz Oai Identify Example
+  name: University of Göttingen Gdz Oai Identify Example
   slug: university-of-gottingen-gdz-oai-identify-example
 - key_count: 9
-  name: University Of Gottingen Sub Iiif Image Info Example
+  name: University of Göttingen Sub Iiif Image Info Example
   slug: university-of-gottingen-sub-iiif-image-info-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Gottingen Finops
+  name: University of Göttingen Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-gottingen-finops
@@ -214,21 +233,21 @@ modified: '2026-08-30'
 name: University of Göttingen
 nav: Providers
 network: true
-overview: 'University of Göttingen publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including IIIF Image API, IIIF Presentation API, OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, Germany, and German U15.
+overview: 'University of Göttingen publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including IIIF Image API, IIIF Presentation API, OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, Germany, and German U15.
 
 
   The University of Göttingen catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University of Göttingen''s developer surface includes engineering blog, documentation, support, authentication, and 23 more developer resources.'
+  University of Göttingen''s developer surface includes engineering blog, documentation, support, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Gottingen Plans Pricing
+- name: University of Göttingen Plans Pricing
   plan_count: 2
   slug: university-of-gottingen-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: University Of Gottingen Rate Limits
+  name: University of Göttingen Rate Limits
   slug: university-of-gottingen-rate-limits
 rules:
 - authorship: generated
@@ -244,28 +263,39 @@ rules:
     warn: 1
   slug: university-of-gottingen-rules
 scopes:
-- name: University Of Gottingen Scopes
+- name: University of Göttingen Scopes
   scope_count: 0
   slug: university-of-gottingen-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.1
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 34.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.16
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 40.6
+    contract_quality: 47.2
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -274,7 +304,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 33.3
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -287,9 +317,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -298,11 +328,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-gottingen/university-of-gottingen-2026-06-20T200154.png
 security:
 - kind: authentication
-  name: University Of Gottingen Authentication
+  name: University of Göttingen Authentication
   slug: university-of-gottingen-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Gottingen Domain Security
+  name: University of Göttingen Domain Security
   slug: university-of-gottingen-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-gottingen

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 6
-  name: Slashid Agentic Access
+  name: SlashID Agentic Access
   operation_count: 156
   slug: slashid-agentic-access
   summary_line: 156 operations · 95 acting · 6 human-in-the-loop
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://api.slashid.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Identity Management API from SlashID — 72 operation(s) for identity management.
   name: SlashID Identity Management API
   slug: slashid-identity-management-api
 - baseURL: https://api.slashid.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The OIDC discovery API from SlashID — 2 operation(s) for oidc discovery.
   name: SlashID OIDC discovery API
   slug: slashid-oidc-discovery-api
@@ -243,28 +249,33 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/slashid-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/slashid/compliance/slashid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/slashid-compliance.yml
 created: '2026-06-12'
 description: 'SlashID is a developer-first identity platform that provides REST APIs for passwordless authentication, multi-factor authentication, passkeys, and comprehensive user management across web and mobile applications. The platform offers three core modules: Identity Management for building authentication and user lifecycle flows, Identity Protection for monitoring and remediating security events across human and non-human identities, and Gate for identity-based traffic authorization at the API and workload edge. SlashID supports multiple authentication factors including magic links, biometrics, TOTP, and SSO, with global availability and an event-driven architecture. The service publishes an OpenAPI 1.1 specification and offers JavaScript, React, and Remix SDKs alongside API-key and OAuth2/OIDC authentication.'
 examples:
 - key_count: 3
-  name: Slashid Credential Example
+  name: SlashID Credential Example
   slug: slashid-credential-example
 - key_count: 4
-  name: Slashid Oauth2 Token Request Example
+  name: SlashID Oauth2 Token Request Example
   slug: slashid-oauth2-token-request-example
 - key_count: 6
-  name: Slashid Person Example
+  name: SlashID Person Example
   slug: slashid-person-example
 - key_count: 5
-  name: Slashid Webhook Example
+  name: SlashID Webhook Example
   slug: slashid-webhook-example
 - key_count: 4
-  name: Slashid Workflow Example
+  name: SlashID Workflow Example
   slug: slashid-workflow-example
 finops:
 - has_sources: false
   method: generated
-  name: Slashid Finops
+  name: SlashID Finops
   primary_unit: ''
   service_category: ''
   slug: slashid-finops
@@ -302,21 +313,21 @@ modified: '2026-06-12'
 name: SlashID
 nav: Providers
 network: true
-overview: 'SlashID publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Identity Management API, OIDC discovery API, Organization SSO config API, and 4 more. Tagged areas include Identity, Authentication, Passwordless, MFA, and Passkeys.
+overview: 'SlashID publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Identity Management API, OIDC discovery API, Organization SSO config API, and 4 more. Tagged areas include Identity, Authentication, Passwordless, MFA, and Passkeys.
 
 
   The SlashID catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SlashID''s developer surface includes authentication, documentation, engineering blog, signup flow, and 14 more developer resources.'
+  SlashID''s developer surface includes authentication, documentation, engineering blog, signup flow, and 15 more developer resources.'
 plans:
-- name: Slashid Plans Pricing
+- name: SlashID Plans Pricing
   plan_count: 3
   slug: slashid-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Slashid Rate Limits
+  name: SlashID Rate Limits
   slug: slashid-rate-limits
 rules:
 - authorship: generated
@@ -332,9 +343,26 @@ rules:
   slug: slashid-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 40.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
@@ -342,13 +370,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 23.5
-    contract_quality: 60.3
+    contract_quality: 65.9
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 41.0
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
@@ -361,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -371,15 +399,15 @@ score:
 screenshot: https://apis.io/screenshots/slashid/slashid-2026-06-20T194022.png
 security:
 - kind: authentication
-  name: Slashid Authentication
+  name: SlashID Authentication
   slug: slashid-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Slashid Domain Security
+  name: SlashID Domain Security
   slug: slashid-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Slashid Trust Center
+  name: SlashID Trust Center
   slug: slashid-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: slashid

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -57,16 +61,38 @@ apis:
   baseurl_source: declared
   description: The Appointments API from Acuity Scheduling — 2 operation(s) for appointments.
   name: Acuity Scheduling Appointments API
+  phrasing_intents:
+  - id: getAppointments
+    intent: List my scheduled appointments
+    question: Which appointments are scheduled on my calendar?
+  - id: postAppointments
+    intent: Schedule an appointment
+    question: How do I book a new appointment for a client?
+  - id: putAppointmentsById
+    intent: Update an appointment
+    question: Can I change the time or notes on an existing appointment?
+  phrasing_ops: 3
   slug: acuity-scheduling-appointments-api
 - baseURL: https://acuityscheduling.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Meta API from Acuity Scheduling — 1 operation(s) for meta.
   name: Acuity Scheduling Meta API
+  phrasing_intents:
+  - id: getMeta
+    intent: Get metadata for services
+    question: What metadata is available for my services?
+  phrasing_ops: 1
   slug: acuity-scheduling-meta-api
 - baseURL: https://acuityscheduling.com/api/v1
   baseurl_source: declared
   description: The Payments API from Acuity Scheduling — 1 operation(s) for payments.
   name: Acuity Scheduling Payments API
+  phrasing_intents:
+  - id: getAppointmentsByIdPayments
+    intent: List payments for an appointment
+    question: What payments have been made on a booked appointment?
+  phrasing_ops: 1
   slug: acuity-scheduling-payments-api
 artifact_total: 14
 collections:
@@ -86,6 +112,11 @@ collections:
   name: Acuity Scheduling API
   slug: open-acuity-scheduling
 common:
+- group: other
+  href: https://artifacts.apis.io/acuity-scheduling/capabilities/acuity-scheduling-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/acuity-scheduling-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/acuity-scheduling/agentic-access/acuity-scheduling-agentic-access.yml
   title: ''
@@ -137,14 +168,14 @@ modified: '2026-05-30'
 name: Acuity Scheduling
 nav: Providers
 network: true
-overview: 'Acuity Scheduling publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Appointments API, Meta API, and 2 more. Tagged areas include Appointment Scheduling, Booking, Calendar, Scheduling, and Squarespace.
+overview: 'Acuity Scheduling publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Webhooks, Appointments API, Meta API, and 2 more. Tagged areas include Appointment Scheduling, Booking, Calendar, Scheduling, and Squarespace.
 
 
   The Acuity Scheduling catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Acuity Scheduling''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 5 more developer resources.'
-random_paper: 10
+  Acuity Scheduling''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 6 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -160,23 +191,40 @@ rules:
   slug: acuity-scheduling-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.67
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 50.5
+    contract_quality: 52.1
     developer_ergonomics: 35.7
-    discoverability: 64.3
+    discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 30.2
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -189,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

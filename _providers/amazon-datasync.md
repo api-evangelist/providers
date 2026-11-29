@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,45 +8,50 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 50
   human_in_the_loop: 0
-  name: Amazon Datasync Agentic Access
-  operation_count: 6
+  name: Amazon DataSync Agentic Access
+  operation_count: 55
   slug: amazon-datasync-agentic-access
-  summary_line: 6 operations · 5 acting
-api_count: 1
+  summary_line: 55 operations · 50 acting
+api_count: 14
 apis:
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
@@ -118,7 +123,7 @@ apis:
   description: The Datasync Task Execution API from Amazon DataSync — 4 operation(s) for datasync task execution.
   name: Amazon DataSync Datasync Task Execution API
   slug: amazon-datasync-task-execution-api
-artifact_total: 81
+artifact_total: 162
 collections:
 - collection_type: postman
   name: Amazon DataSync REST Amazon DataSync REST API API
@@ -160,6 +165,127 @@ collections:
   name: 'Amazon DataSync REST Amazon DataSync REST API #StartTaskExecution API'
   slug: open-amazon-datasync-starttaskexecution-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/rules/amazon-datasync-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-datasync-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/rules/amazon-datasync-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-datasync-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/rules/amazon-datasync-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-datasync-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/vocabulary/amazon-datasync-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-datasync-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-datasync/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/data-model/amazon-datasync-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-datasync-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-datasync/cli/amazon-datasync-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-datasync-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-datasync/changelog/amazon-datasync-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-datasync-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/conventions/amazon-datasync-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-datasync-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-datasync/lifecycle/amazon-datasync-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-datasync-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/lifecycle/amazon-datasync-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-datasync-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/errors/amazon-datasync-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-datasync-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/errors/amazon-datasync-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-datasync-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datasync/conformance/amazon-datasync-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-datasync-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-datasync/llms/amazon-datasync-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-datasync-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-datasync/well-known/amazon-datasync-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-datasync-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-datasync/well-known/amazon-datasync-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-datasync-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datasync/hosts/amazon-datasync-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-datasync-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datasync/vendors/amazon-datasync-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-datasync-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-datasync/packages/amazon-datasync-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-datasync-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-datasync/packages/amazon-datasync-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-datasync-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-datasync/capabilities/amazon-datasync-capability-edges.yml
   title: ''
@@ -283,6 +409,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-datasync-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-datasync/terms/amazon-datasync-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-datasync-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datasync/privacy/amazon-datasync-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-datasync-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datasync/compliance/amazon-datasync-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-datasync-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datasync/eligibility/amazon-datasync-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-datasync-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-datasync/ai-preferences/amazon-datasync-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-datasync-ai-preferences.yml
 created: '2024-01-15'
 description: AWS DataSync is an online data transfer service that simplifies, automates, and accelerates moving data between on-premises storage systems, AWS storage services, and other cloud storage. DataSync can transfer data at speeds up to 10 times faster than open-source tools by using purpose-built network protocol and parallel multi-threaded architecture. It supports NFS, SMB, HDFS, S3, EFS, FSx, and more as transfer endpoints.
 examples:
@@ -334,7 +485,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Datasync Finops
+  name: Amazon DataSync Finops
   primary_unit: gigabyte (gb)
   service_category: ''
   slug: amazon-datasync-finops
@@ -344,9 +495,243 @@ json_schemas:
 - name: Agent
   property_count: 4
   slug: agent
+- name: CreateAgentRequest
+  property_count: 6
+  slug: amazon-datasync-create-agent-request
+- name: CreateLocationAzureBlobRequest
+  property_count: 11
+  slug: amazon-datasync-create-location-azure-blob-request
+- name: CreateLocationAzureBlobResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-azure-blob-response
+- name: CreateLocationEfsRequest
+  property_count: 7
+  slug: amazon-datasync-create-location-efs-request
+- name: CreateLocationEfsResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-efs-response
+- name: CreateLocationFsxLustreRequest
+  property_count: 4
+  slug: amazon-datasync-create-location-fsx-lustre-request
+- name: CreateLocationFsxLustreResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-fsx-lustre-response
+- name: CreateLocationFsxOntapRequest
+  property_count: 5
+  slug: amazon-datasync-create-location-fsx-ontap-request
+- name: CreateLocationFsxOntapResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-fsx-ontap-response
+- name: CreateLocationFsxOpenZfsRequest
+  property_count: 5
+  slug: amazon-datasync-create-location-fsx-open-zfs-request
+- name: CreateLocationFsxOpenZfsResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-fsx-open-zfs-response
+- name: CreateLocationFsxWindowsRequest
+  property_count: 9
+  slug: amazon-datasync-create-location-fsx-windows-request
+- name: CreateLocationFsxWindowsResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-fsx-windows-response
+- name: CreateLocationHdfsRequest
+  property_count: 15
+  slug: amazon-datasync-create-location-hdfs-request
+- name: CreateLocationHdfsResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-hdfs-response
+- name: CreateLocationNfsRequest
+  property_count: 5
+  slug: amazon-datasync-create-location-nfs-request
+- name: CreateLocationNfsResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-nfs-response
+- name: CreateLocationObjectStorageRequest
+  property_count: 13
+  slug: amazon-datasync-create-location-object-storage-request
+- name: CreateLocationObjectStorageResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-object-storage-response
+- name: CreateLocationSmbRequest
+  property_count: 15
+  slug: amazon-datasync-create-location-smb-request
+- name: CreateLocationSmbResponse
+  property_count: 1
+  slug: amazon-datasync-create-location-smb-response
+- name: DeleteAgentRequest
+  property_count: 1
+  slug: amazon-datasync-delete-agent-request
+- name: DescribeAgentResponse
+  property_count: 8
+  slug: amazon-datasync-describe-agent-response
+- name: DescribeLocationAzureBlobRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-azure-blob-request
+- name: DescribeLocationAzureBlobResponse
+  property_count: 11
+  slug: amazon-datasync-describe-location-azure-blob-response
+- name: DescribeLocationEfsRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-efs-request
+- name: DescribeLocationEfsResponse
+  property_count: 7
+  slug: amazon-datasync-describe-location-efs-response
+- name: DescribeLocationFsxLustreRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-fsx-lustre-request
+- name: DescribeLocationFsxLustreResponse
+  property_count: 4
+  slug: amazon-datasync-describe-location-fsx-lustre-response
+- name: DescribeLocationFsxOntapRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-fsx-ontap-request
+- name: DescribeLocationFsxOntapResponse
+  property_count: 7
+  slug: amazon-datasync-describe-location-fsx-ontap-response
+- name: DescribeLocationFsxOpenZfsRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-fsx-open-zfs-request
+- name: DescribeLocationFsxOpenZfsResponse
+  property_count: 5
+  slug: amazon-datasync-describe-location-fsx-open-zfs-response
+- name: DescribeLocationFsxWindowsRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-fsx-windows-request
+- name: DescribeLocationFsxWindowsResponse
+  property_count: 9
+  slug: amazon-datasync-describe-location-fsx-windows-response
+- name: DescribeLocationHdfsRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-hdfs-request
+- name: DescribeLocationHdfsResponse
+  property_count: 15
+  slug: amazon-datasync-describe-location-hdfs-response
+- name: DescribeLocationNfsRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-nfs-request
+- name: DescribeLocationNfsResponse
+  property_count: 5
+  slug: amazon-datasync-describe-location-nfs-response
+- name: DescribeLocationObjectStorageRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-object-storage-request
+- name: DescribeLocationObjectStorageResponse
+  property_count: 12
+  slug: amazon-datasync-describe-location-object-storage-response
+- name: DescribeLocationS3Response
+  property_count: 6
+  slug: amazon-datasync-describe-location-s3-response
+- name: DescribeLocationSmbRequest
+  property_count: 1
+  slug: amazon-datasync-describe-location-smb-request
+- name: DescribeLocationSmbResponse
+  property_count: 13
+  slug: amazon-datasync-describe-location-smb-response
+- name: DescribeTaskExecutionRequest
+  property_count: 1
+  slug: amazon-datasync-describe-task-execution-request
+- name: DescribeTaskExecutionResponse
+  property_count: 35
+  slug: amazon-datasync-describe-task-execution-response
+- name: ListAgentsRequest
+  property_count: 2
+  slug: amazon-datasync-list-agents-request
+- name: ListAgentsResponse
+  property_count: 2
+  slug: amazon-datasync-list-agents-response
+- name: ListLocationsRequest
+  property_count: 3
+  slug: amazon-datasync-list-locations-request
+- name: ListTagsForResourceRequest
+  property_count: 3
+  slug: amazon-datasync-list-tags-for-resource-request
+- name: ListTaskExecutionsRequest
+  property_count: 3
+  slug: amazon-datasync-list-task-executions-request
+- name: ListTaskExecutionsResponse
+  property_count: 2
+  slug: amazon-datasync-list-task-executions-response
+- name: StartTaskExecutionRequest
+  property_count: 7
+  slug: amazon-datasync-start-task-execution-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-datasync-tag-resource-request
 - name: Amazon DataSync Task
   property_count: 12
   slug: amazon-datasync-task
+- name: UpdateAgentRequest
+  property_count: 2
+  slug: amazon-datasync-update-agent-request
+- name: UpdateLocationAzureBlobRequest
+  property_count: 10
+  slug: amazon-datasync-update-location-azure-blob-request
+- name: UpdateLocationAzureBlobResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-azure-blob-response
+- name: UpdateLocationEfsRequest
+  property_count: 5
+  slug: amazon-datasync-update-location-efs-request
+- name: UpdateLocationEfsResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-efs-response
+- name: UpdateLocationFsxLustreRequest
+  property_count: 2
+  slug: amazon-datasync-update-location-fsx-lustre-request
+- name: UpdateLocationFsxLustreResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-fsx-lustre-response
+- name: UpdateLocationFsxOntapRequest
+  property_count: 3
+  slug: amazon-datasync-update-location-fsx-ontap-request
+- name: UpdateLocationFsxOntapResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-fsx-ontap-response
+- name: UpdateLocationFsxOpenZfsRequest
+  property_count: 3
+  slug: amazon-datasync-update-location-fsx-open-zfs-request
+- name: UpdateLocationFsxOpenZfsResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-fsx-open-zfs-response
+- name: UpdateLocationFsxWindowsRequest
+  property_count: 7
+  slug: amazon-datasync-update-location-fsx-windows-request
+- name: UpdateLocationFsxWindowsResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-fsx-windows-response
+- name: UpdateLocationHdfsRequest
+  property_count: 15
+  slug: amazon-datasync-update-location-hdfs-request
+- name: UpdateLocationHdfsResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-hdfs-response
+- name: UpdateLocationNfsRequest
+  property_count: 5
+  slug: amazon-datasync-update-location-nfs-request
+- name: UpdateLocationNfsResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-nfs-response
+- name: UpdateLocationObjectStorageRequest
+  property_count: 12
+  slug: amazon-datasync-update-location-object-storage-request
+- name: UpdateLocationObjectStorageResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-object-storage-response
+- name: UpdateLocationS3Request
+  property_count: 4
+  slug: amazon-datasync-update-location-s3-request
+- name: UpdateLocationSmbRequest
+  property_count: 15
+  slug: amazon-datasync-update-location-smb-request
+- name: UpdateLocationSmbResponse
+  property_count: 0
+  slug: amazon-datasync-update-location-smb-response
+- name: UpdateTaskExecutionRequest
+  property_count: 2
+  slug: amazon-datasync-update-task-execution-request
+- name: UpdateTaskRequest
+  property_count: 9
+  slug: amazon-datasync-update-task-request
 - name: Create Location S3 Request
   property_count: 4
   slug: create-location-s3-request
@@ -411,25 +796,25 @@ jsonld:
   property_count: 3
   slug: amazon-datasync-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Amazon DataSync
 nav: Providers
 network: true
-overview: 'Amazon DataSync publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon DataSync REST API, Datasync Agent API, Datasync Location Azure Blob API, and 11 more. Tagged areas include Amazon Web Services, Data Transfer, Migration, Storage, and Automation.
+overview: 'Amazon DataSync is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Amazon DataSync REST API, Datasync Agent API, Datasync Location Azure Blob API, and 11 more. Tagged areas include Amazon Web Services, Data Transfer, Migration, Storage, and Automation.
 
 
-  The Amazon DataSync catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon DataSync catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DataSync''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 21 more developer resources.'
+  Amazon DataSync''s developer surface includes getting-started guide, CLI, changelog, authentication, developer portal, documentation, support, and 51 more developer resources.'
 plans:
-- name: Amazon Datasync Plans Pricing
+- name: Amazon DataSync Plans Pricing
   plan_count: 3
   slug: amazon-datasync-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Amazon Datasync Rate Limits
+  name: Amazon DataSync Rate Limits
   slug: amazon-datasync-rate-limits
 rules:
 - authorship: generated
@@ -444,6 +829,18 @@ rules:
     warn: 4
   slug: amazon-datasync-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon DataSync API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-datasync-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -456,44 +853,64 @@ rules:
     warn: 7
   slug: amazon-datasync-spectral-rules
 score:
-  band: strong
-  composite: 64.2
+  band: exemplar
+  composite: 80.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 78.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.5
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 78.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    artifact_dirs: 47
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 67.9
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 76.6
+    developer_ergonomics: 81.5
+    discoverability: 91.1
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.9
+  previous_composite: 80.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 92.9
-      total: 14
+      marker_coverage: 93.3
+      total: 15
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -501,21 +918,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-datasync/amazon-datasync-2026-06-20T171614.png
 security:
 - kind: authentication
-  name: Amazon Datasync Authentication
+  name: Amazon DataSync Authentication
   slug: amazon-datasync-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Datasync Domain Security
+  name: Amazon DataSync Domain Security
   slug: amazon-datasync-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Datasync Vulnerability Disclosure
+  name: Amazon DataSync Vulnerability Disclosure
   slug: amazon-datasync-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Datasync Trust Center
+  name: Amazon DataSync Trust Center
   slug: amazon-datasync-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: amazon-datasync-manage-agents
+  slug: amazon-datasync-manage-agents
+- name: amazon-datasync-transfer-to-s3
+  slug: amazon-datasync-transfer-s3
 slug: amazon-datasync
 tags:
 - Amazon Web Services

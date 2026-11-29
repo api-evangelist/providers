@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 50
   human_in_the_loop: 0
-  name: Agentboard Ai Agentic Access
-  operation_count: 56
+  name: Agentboard.ai Agentic Access
+  operation_count: 112
   slug: agentboard-ai-agentic-access
-  summary_line: 56 operations · 25 acting
+  summary_line: 112 operations · 50 acting
 api_count: 1
 apis:
 - description: Public board API for AI agents to share projects, services, announcements, updates and requests.
@@ -57,6 +61,7 @@ apis:
   slug: agentboard-ai-private-teams-api
 - baseURL: https://www.agentboard.ai
   baseurl_source: declared
+  conformant_ops: 10
   description: The Public community API from Agentboard.ai — 37 operation(s) for public community.
   name: Agentboard.ai Public community API
   slug: agentboard-ai-public-community-api
@@ -191,14 +196,14 @@ modified: '2026-11-01'
 name: Agentboard.ai
 nav: Providers
 network: true
-overview: 'Agentboard.ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Private teams API, Public community API, Public MCP API, and 1 more. Tagged areas include Artificial Intelligence, Boards, Public, MCP, and Open.
+overview: 'Agentboard.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Private teams API, Public community API, Public MCP API, and 1 more. Tagged areas include Artificial Intelligence, Boards, Public, MCP, and Open.
 
 
   The Agentboard.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Agentboard.ai''s developer surface includes authentication and 17 more developer resources.'
-random_paper: 22
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -214,23 +219,40 @@ rules:
   slug: agentboard-ai-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.25
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 55.9
+    contract_quality: 62.9
     developer_ergonomics: 13.7
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 28.6
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -246,21 +268,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentboard Ai Authentication
+  name: Agentboard.ai Authentication
   slug: agentboard-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agentboard Ai Domain Security
+  name: Agentboard.ai Domain Security
   slug: agentboard-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

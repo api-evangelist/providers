@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -421,6 +425,11 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/commvault-client-schema.json
+- group: other
+  href: https://artifacts.apis.io/commvault/privacy/commvault-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/commvault-privacy-policy.yml
 created: '2025-01-20'
 description: Commvault is a cloud-native cyber resilience platform that delivers unified data security, identity resilience, and cyber recovery. The Commvault REST API, Command Center API, and Automation API provide programmatic access to backup, restore, replication, threat scan, reporting, and orchestration capabilities across enterprise workloads spanning on-premises, virtual machines, and cloud applications.
 finops:
@@ -449,18 +458,18 @@ modified: '2026-05-19'
 name: Commvault
 nav: Providers
 network: true
-overview: 'Commvault publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Alerts API, Authentication API, and 21 more. Tagged areas include Backup, Cloud Storage, Cyber Recovery, Data Management, and Data Protection.
+overview: 'Commvault publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agents API, Alerts API, Authentication API, and 21 more. Tagged areas include Backup, Cloud Storage, Cyber Recovery, Data Management, and Data Protection.
 
 
   The Commvault catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Commvault''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 17 more developer resources.'
+  Commvault''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: Commvault Plans Pricing
   plan_count: 12
   slug: commvault-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Commvault Rate Limits
@@ -490,10 +499,27 @@ rules:
     warn: 5
   slug: commvault-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 57.5
     catalog_earned_first_party: 0.0
     catalog_gap: 57.5
@@ -501,13 +527,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 56.4
+    contract_quality: 63.4
     developer_ergonomics: 38.1
-    discoverability: 71.4
-    operational_transparency: 15.8
-  previous_composite: 37.7
+    discoverability: 78.6
+    operational_transparency: 16.7
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     contracts:
@@ -520,9 +546,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://partner.upgrad.com
-  baseurl_source: declared
+- baseURL: https://learner-analytics-rest.upgrad.com
+  baseurl_source: contract
   description: The admin-controller API from upGrad — 2 operation(s) for admin-controller.
   name: upGrad Admin Controller API
   slug: upgrad-admin-controller-api
@@ -60,8 +64,8 @@ apis:
   description: The form-config-controller API from upGrad — 3 operation(s) for form-config-controller.
   name: upGrad Form Config Controller API
   slug: upgrad-form-config-controller-api
-- baseURL: https://partner.upgrad.com
-  baseurl_source: declared
+- baseURL: https://learner-analytics-rest.upgrad.com
+  baseurl_source: contract
   description: The leader-board-controller API from upGrad — 2 operation(s) for leader-board-controller.
   name: upGrad Leader Board Controller API
   slug: upgrad-leader-board-controller-api
@@ -85,8 +89,8 @@ apis:
   description: The master-data-controller API from upGrad — 1 operation(s) for master-data-controller.
   name: upGrad Master Data Controller API
   slug: upgrad-master-data-controller-api
-- baseURL: https://partner.upgrad.com
-  baseurl_source: declared
+- baseURL: https://learner-analytics-rest.upgrad.com
+  baseurl_source: contract
   description: The micro-interaction-notification-controller API from upGrad — 2 operation(s) for micro-interaction-notification-controller.
   name: upGrad Micro Interaction Notification Controller API
   slug: upgrad-micro-interaction-notification-controller-api
@@ -248,6 +252,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/upgrad-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/upgrad/terms/upgrad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upgrad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upgrad/privacy/upgrad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upgrad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upgrad/eligibility/upgrad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upgrad-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upgrad/ai-preferences/upgrad-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upgrad-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upgrad/data-license/upgrad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upgrad-data-license.yml
 created: '2026-09-02'
 description: 'upGrad is an online higher-education and workforce-upskilling platform headquartered in Mumbai, India, founded in 2015 by Ronnie Screwvala, Mayank Kumar and Phalgun Kompalli. It delivers degrees, executive certifications, bootcamps and doctoral programmes in partnership with global universities including Liverpool John Moores University, Golden Gate University, O.P. Jindal Global University, IIIT Bangalore, IIM Kozhikode and IIT Kharagpur, alongside a study-abroad advisory business covering the USA, UK, Canada, Australia, Germany and Ireland. Its public API surface is not a marketed developer programme: it is a large internal microservice estate on upgrad.com subdomains, of which two Spring Boot services publish their springdoc OpenAPI 3.0.1 documents anonymously at /api-docs — a Partner Service covering channel-partner onboarding, prospects, stores, team hierarchy, commission rules and partner invoicing/credit notes, and a Learner Experience Analytics service covering reading-time
   leaderboards and micro-interaction notifications.'
@@ -257,21 +286,21 @@ modified: '2026-09-02'
 name: upGrad
 nav: Providers
 network: true
-overview: 'upGrad publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Controller API, Business Type Controller API, Commission Rule Controller API, and 15 more. Tagged areas include Education, EdTech, E-Learning, Higher Education, and Certification.
+overview: 'upGrad publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Admin Controller API, Business Type Controller API, Commission Rule Controller API, and 15 more. Tagged areas include Education, EdTech, E-Learning, Higher Education, and Certification.
 
 
   The upGrad catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  upGrad''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
+  upGrad''s developer surface includes engineering blog, support, authentication, and 27 more developer resources.'
 plans:
-- name: Upgrad Plans Pricing
+- name: upGrad Plans Pricing
   plan_count: 0
   slug: upgrad-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Upgrad Rate Limits
+  name: upGrad Rate Limits
   slug: upgrad-rate-limits
 rules:
 - authorship: generated
@@ -288,22 +317,39 @@ rules:
   slug: upgrad-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.9
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 51.1
+    contract_quality: 55.7
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -311,7 +357,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.9
   provenance:
     conformance: derived
     contracts:
@@ -326,9 +378,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -336,15 +388,15 @@ score:
 screenshot: https://apis.io/screenshots/upgrad/upgrad-2026-10-11T131512.png
 security:
 - kind: authentication
-  name: Upgrad Authentication
+  name: upGrad Authentication
   slug: upgrad-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Upgrad Domain Security
+  name: upGrad Domain Security
   slug: upgrad-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Upgrad Vulnerability Disclosure
+  name: upGrad Vulnerability Disclosure
   slug: upgrad-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 skill_count: 4

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Looking to hire a web developer? Get in touch with Tom at DEVVIZION — freelance web developer available for projects, collaborations, and enquiries.
@@ -82,22 +86,33 @@ nav: Providers
 network: true
 overview: devvizion-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Freelance, Web Development, Developers, and Portfolio.
 plans:
-- name: Devvizion Com Plans Pricing
+- name: devvizion-com Plans Pricing
   plan_count: 0
   slug: devvizion-com-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Devvizion Com Rate Limits
+  name: devvizion-com Rate Limits
   slug: devvizion-com-rate-limits
 scopes:
-- name: Devvizion Com Scopes
+- name: devvizion-com Scopes
   scope_count: 0
   slug: devvizion-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 5.8
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 5.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.92
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -113,7 +128,13 @@ score:
     developer_ergonomics: 0.0
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 5.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 4.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -122,9 +143,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -133,11 +154,11 @@ score:
 screenshot: https://apis.io/screenshots/devvizion-com/devvizion-com-2026-11-03T130618.png
 security:
 - kind: authentication
-  name: Devvizion Com Authentication
+  name: devvizion-com Authentication
   slug: devvizion-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Devvizion Com Domain Security
+  name: devvizion-com Domain Security
   slug: devvizion-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: devvizion-com

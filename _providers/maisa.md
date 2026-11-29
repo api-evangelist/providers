@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Maisa''s developer REST API. Key-authenticated (X-API-Key), base URL https://api.maisa.ai, all operations under /v1. Surfaces: capabilities (compare/extract/summarize over text and media), models (embe'
@@ -126,25 +130,61 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://maisa.ai/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/maisa/terms/maisa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maisa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maisa/privacy/maisa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maisa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maisa/eligibility/maisa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maisa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/maisa/ai-preferences/maisa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maisa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/maisa/data-license/maisa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maisa-data-license.yml
 created: '2026-07-17'
 description: Maisa is an enterprise agentic-AI company whose platform, Maisa Studio, lets non-technical teams build, deploy, and manage "Digital Workers" — AI agents that automate complex, regulated, end-to-end business processes. Its proprietary Knowledge Processing Unit (KPU) and Chain-of-Work approach combine large and small language models to deliver deterministic, auditable, hallucination-resistant execution rather than probabilistic responses, making it regulator-ready from day one. Maisa targets highly regulated verticals — banking and financial services, insurance, manufacturing and supply chain, and engineering/infrastructure — with an employee-based pricing model instead of per-token API billing. Maisa also exposes a developer REST API at api.maisa.ai (API-key authenticated via X-API-Key) with capabilities (compare/extract/summarize over text and media), models (embeddings, rerank), a KPU run endpoint, a file-interpreter (PDF/DOCX/HTML/image/audio), and Mainet search — with official
   first-party Python and Node SDKs both named "maisa"; the Maisa Studio product and the docs portal (docs.maisa.ai) sit behind an AWS Cognito login. Backed by Creandum and ForgePoint, Maisa has raised a $25M seed round and been named a Gartner front-runner in agentic AI. This profile was enriched from Maisa's public marketing surface, llms.txt, and the official open-source SDK repositories.
 image: https://maisa.ai/favicon.ico
 layout: provider
-modified: '2026-07-20T12:00:00Z'
+modified: '2026-07-20'
 name: Maisa
 nav: Providers
 network: true
 overview: 'Maisa is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Digital Workers, and Business Process Automation.
 
 
-  Maisa''s developer surface includes authentication, API reference, documentation, engineering blog, support, and 13 more developer resources.'
-random_paper: 19
+  Maisa''s developer surface includes authentication, API reference, documentation, engineering blog, support, and 18 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 17.1
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.77
+      facet: regulatory
+      mean: 16.6
+      score: 11.5
+      weight: 0.15
+    base: 19.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.8
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -152,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 17.1
+    operational_transparency: 4.8
+  previous_composite: 18.8
   provenance:
     mcp: derived
   regulatory:
@@ -166,9 +206,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 8
   human_in_the_loop: 0
   name: Prestmit Agentic Access
   operation_count: 31
   slug: prestmit-agentic-access
-  summary_line: 31 operations · 9 acting
+  summary_line: 31 operations · 8 acting
 api_count: 1
 apis:
 - description: The Prestmit Partner API allows developers to automate the buying and selling of gift cards, manage wallet balances and payouts, and integrate Prestmit transactions into their own applications. The AP
@@ -206,7 +210,7 @@ modified: '2026-04-28'
 name: Prestmit
 nav: Providers
 network: true
-overview: 'Prestmit publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, General API, Gift Cards - Buy API, and 4 more. Tagged areas include Bills, Cryptocurrency, Fintech, Gift Cards, and Payments.
+overview: 'Prestmit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bank Accounts API, General API, Gift Cards - Buy API, and 4 more. Tagged areas include Bills, Cryptocurrency, Fintech, Gift Cards, and Payments.
 
 
   The Prestmit catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -217,7 +221,7 @@ plans:
 - name: Prestmit Plans Pricing
   plan_count: 3
   slug: prestmit-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Prestmit Rate Limits
@@ -237,7 +241,24 @@ rules:
   slug: prestmit-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.25
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -247,13 +268,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 51.3
     developer_ergonomics: 39.3
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 29.1
+    operational_transparency: 7.1
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +287,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

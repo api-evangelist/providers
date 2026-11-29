@@ -26,32 +26,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
-  name: Microsoft Azure Cost Management Agentic Access
+  name: Azure Cost Management Agentic Access
   operation_count: 75
   slug: microsoft-azure-cost-management-agentic-access
   summary_line: 75 operations · 40 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -76,24 +80,8 @@ apis:
   - id: Exports_GetExecutionHistory
     intent: Get an export's run history
     question: Did my cost export succeed the last few times it ran?
-  - id: listExportsBySubscription
-    intent: List export resources in a subscription
-    question: Which export resources exist across a whole subscription, by subscription ID?
-  - id: listExportsByResourceGroup
-    intent: List export resources in a resource group
-    question: What export resources are deployed in a specific resource group?
-  phrasing_ops: 12
+  phrasing_ops: 6
   slug: microsoft-azure-cost-management-exports-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: List every REST operation the Microsoft.CostManagement resource provider exposes.
-  name: Azure Cost Management Operations API
-  phrasing_intents:
-  - id: Operations_List
-    intent: List available Cost Management operations
-    question: What operations does the Azure Cost Management resource provider support?
-  phrasing_ops: 1
-  slug: microsoft-azure-cost-management-operations-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: List, read and dismiss the cost alerts raised by budgets and anomaly detection at a scope.
@@ -110,25 +98,6 @@ apis:
     question: How do I dismiss a cost alert I've already dealt with?
   phrasing_ops: 3
   slug: microsoft-azure-cost-management-alerts-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Create, read, update and delete cost and reservation-utilization budgets, with their notification thresholds.
-  name: Azure Cost Management Budgets API
-  phrasing_intents:
-  - id: Budgets_List
-    intent: List budgets for a scope
-    question: What budgets are set up on my Azure subscription?
-  - id: Budgets_Get
-    intent: Get a budget by name
-    question: How much is left in a particular budget and what are its thresholds?
-  - id: Budgets_CreateOrUpdate
-    intent: Create or update a budget
-    question: How do I set a monthly spending budget with alert thresholds on a subscription?
-  - id: Budgets_Delete
-    intent: Delete a budget
-    question: How do I remove a budget I no longer need?
-  phrasing_ops: 4
-  slug: microsoft-azure-cost-management-budgets-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: Manage rules that redistribute shared cost between scopes within a billing account.
@@ -197,37 +166,6 @@ apis:
     question: How do I stop applying a markup to a billing profile's costs?
   phrasing_ops: 4
   slug: microsoft-azure-cost-management-markuprules-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: 'The tenant- and scope-level Cost Management surface that is not a managed resource: Query, Forecast, Dimensions, cost details and detailed cost report generation, price sheet downloads, benefit recomm'
-  name: Azure Cost Management Providers API
-  phrasing_intents:
-  - id: BenefitRecommendations_List
-    intent: List savings plan purchase recommendations
-    question: Should I buy an Azure savings plan, and how much commitment is recommended for my subscription?
-  - id: ScheduledActions_CheckNameAvailabilityByScope
-    intent: Check a shared scheduled action name at a scope
-    question: Is a name already taken for a shared scheduled action on my subscription?
-  - id: Dimensions_List
-    intent: List cost dimensions for an Azure scope
-    question: Which dimensions, like resource group or meter category, can I group my Azure costs by?
-  - id: Forecast_Usage
-    intent: Forecast Azure costs for a scope
-    question: What will my Azure subscription spend by the end of the month?
-  - id: GenerateCostDetailsReport_CreateOperation
-    intent: Request a cost details report
-    question: What's the current way to get line-item usage details for my subscription now that the older usage APIs are replaced?
-  - id: GenerateDetailedCostReport_CreateOperation
-    intent: Request a detailed cost report
-    question: Can I request a detailed cost report for one customer under my billing account?
-  - id: Query_Usage
-    intent: Query Azure cost and usage data for a scope
-    question: How much did each resource group cost me last month?
-  - id: Alerts_ListExternal
-    intent: List cost alerts for an external cloud account
-    question: What cost alerts exist for my connected external cloud billing account?
-  phrasing_ops: 28
-  slug: microsoft-azure-cost-management-providers-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: Manage scope-scoped scheduled actions that email a saved view on a recurrence, and run them on demand.
@@ -329,7 +267,82 @@ apis:
     question: How do I delete a personal cost view I no longer use?
   phrasing_ops: 4
   slug: microsoft-azure-cost-management-views-api
-artifact_total: 222
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The CreditSummaries API from Azure Cost Management — 1 operation(s) for creditsummaries.
+  name: Azure Cost Management Credit Summaries API
+  slug: microsoft-azure-cost-management-creditsummaries-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PriceSheet API from Azure Cost Management — 1 operation(s) for pricesheet.
+  name: Azure Cost Management Price Sheet API
+  slug: microsoft-azure-cost-management-pricesheet-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PriceSheetResults API from Azure Cost Management — 1 operation(s) for pricesheetresults.
+  name: Azure Cost Management Price Sheet Results API
+  slug: microsoft-azure-cost-management-pricesheetresults-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Budgets API from Azure Cost Management — 4 operation(s) for budgets.
+  name: Azure Cost Management Budgets API
+  phrasing_intents:
+  - id: Budgets_List
+    intent: List budgets for a scope
+    question: What budgets are set up on my Azure subscription?
+  - id: Budgets_Get
+    intent: Get a budget by name
+    question: How much is left in a particular budget and what are its thresholds?
+  - id: Budgets_CreateOrUpdate
+    intent: Create or update a budget
+    question: How do I set a monthly spending budget with alert thresholds on a subscription?
+  - id: Budgets_Delete
+    intent: Delete a budget
+    question: How do I remove a budget I no longer need?
+  phrasing_ops: 4
+  slug: microsoft-azure-cost-management-budgets-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Cost Management — 2 operation(s) for operations.
+  name: Azure Cost Management Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List available Cost Management operations
+    question: What operations does the Azure Cost Management resource provider support?
+  phrasing_ops: 1
+  slug: microsoft-azure-cost-management-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Providers API from Azure Cost Management — 52 operation(s) for providers.
+  name: Azure Cost Management Providers API
+  phrasing_intents:
+  - id: BenefitRecommendations_List
+    intent: List savings plan purchase recommendations
+    question: Should I buy an Azure savings plan, and how much commitment is recommended for my subscription?
+  - id: ScheduledActions_CheckNameAvailabilityByScope
+    intent: Check a shared scheduled action name at a scope
+    question: Is a name already taken for a shared scheduled action on my subscription?
+  - id: Dimensions_List
+    intent: List cost dimensions for an Azure scope
+    question: Which dimensions, like resource group or meter category, can I group my Azure costs by?
+  - id: Forecast_Usage
+    intent: Forecast Azure costs for a scope
+    question: What will my Azure subscription spend by the end of the month?
+  - id: GenerateCostDetailsReport_CreateOperation
+    intent: Request a cost details report
+    question: What's the current way to get line-item usage details for my subscription now that the older usage APIs are replaced?
+  - id: GenerateDetailedCostReport_CreateOperation
+    intent: Request a detailed cost report
+    question: Can I request a detailed cost report for one customer under my billing account?
+  - id: Query_Usage
+    intent: Query Azure cost and usage data for a scope
+    question: How much did each resource group cost me last month?
+  - id: Alerts_ListExternal
+    intent: List cost alerts for an external cloud account
+    question: What cost alerts exist for my connected external cloud billing account?
+  phrasing_ops: 28
+  slug: microsoft-azure-cost-management-providers-api
+artifact_total: 227
 collections:
 - collection_type: open
   name: Azure Cost Management REST Exports API
@@ -341,6 +354,21 @@ collections:
   name: Azure Cost Management REST API
   slug: open-microsoft-azure-cost-management
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/overlays/microsoft-azure-cost-management-operations-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-cost-management-operations-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/overlays/microsoft-azure-cost-management-budgets-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-cost-management-budgets-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/overlays/microsoft-azure-cost-management-providers-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-cost-management-providers-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-cost-management/rules/microsoft-azure-cost-management-rules.yml
   title: ''
@@ -565,6 +593,36 @@ common:
   title: ''
   type: Examples
   url: examples/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/terms/microsoft-azure-cost-management-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-cost-management-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/deprecation/microsoft-azure-cost-management-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-cost-management-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/compliance/microsoft-azure-cost-management-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-cost-management-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/eligibility/microsoft-azure-cost-management-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-cost-management-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/ai-preferences/microsoft-azure-cost-management-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-cost-management-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-cost-management/data-license/microsoft-azure-cost-management-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-cost-management-data-license.yml
 created: '2026-05-04'
 description: Microsoft Cost Management is the Azure Resource Manager resource provider (Microsoft.CostManagement) for understanding and controlling cloud spend. Its REST API covers multidimensional cost and usage queries, forecasting, budgets and their alert thresholds, saved Cost Analysis views, scheduled actions that email those views, recurring data exports to customer-owned storage, cost allocation and partner markup rules, reservation and savings-plan benefit recommendations, and asynchronous cost detail and price sheet report generation. Exports can emit the FinOps Foundation's FOCUS schema, so Azure cost data lands in the same shape as other clouds. The service is included with Azure at no additional cost; what is rationed is throughput, through a per-tenant Query Processing Unit budget.
 examples:
@@ -1051,7 +1109,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Cost Management Finops
+  name: Azure Cost Management Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-cost-management-finops
@@ -1085,6 +1143,9 @@ json_schemas:
 - name: CostDetailsOperationResults
   property_count: 7
   slug: microsoft-azure-cost-management-cost-details-operation-results
+- name: CreditSummary
+  property_count: 7
+  slug: microsoft-azure-cost-management-credit-summary
 - name: DismissAlertPayload
   property_count: 1
   slug: microsoft-azure-cost-management-dismiss-alert-payload
@@ -1124,6 +1185,9 @@ json_schemas:
 - name: OperationListResult
   property_count: 2
   slug: microsoft-azure-cost-management-operation-list-result
+- name: PriceSheetResult
+  property_count: 7
+  slug: microsoft-azure-cost-management-price-sheet-result
 - name: ResourceList
   property_count: 2
   slug: microsoft-azure-cost-management-resource-list
@@ -1158,59 +1222,76 @@ modified: '2026-09-17'
 name: Azure Cost Management
 nav: Providers
 network: true
-overview: 'Azure Cost Management publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exports API, Operations API, Alerts API, and 12 more. Tagged areas include Cost Management, FinOps, Cloud Cost, Billing, and Budgets.
+overview: 'Azure Cost Management publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Exports API, Alerts API, Cost Allocation Rule Definitions API, and 15 more. Tagged areas include Cost Management, FinOps, Cloud Cost, Billing, and Budgets.
 
 
   The Azure Cost Management catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Cost Management''s developer surface includes authentication, developer portal, pricing, support, documentation, API reference, getting-started guide, and 41 more developer resources.'
+  Azure Cost Management''s developer surface includes authentication, developer portal, pricing, support, documentation, API reference, getting-started guide, and 50 more developer resources.'
 plans:
-- name: Microsoft Azure Cost Management Plans Pricing
+- name: Azure Cost Management Plans Pricing
   plan_count: 1
   slug: microsoft-azure-cost-management-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Microsoft Azure Cost Management Rate Limits
+  name: Azure Cost Management Rate Limits
   slug: microsoft-azure-cost-management-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Azure Cost Management API Rules
-  rule_count: 53
+  rule_count: 58
   severity_counts:
-    error: 41
+    error: 47
     hint: 0
     info: 1
-    warn: 11
+    warn: 10
   slug: microsoft-azure-cost-management-rules
 scopes:
-- name: Microsoft Azure Cost Management Scopes
+- name: Azure Cost Management Scopes
   scope_count: 1
   slug: microsoft-azure-cost-management-scopes
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 73.7
+  composite: 76.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 70.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.24
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 82.8
+    artifact_dirs: 47
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 59.7
+    contract_quality: 64.8
     developer_ergonomics: 73.2
-    discoverability: 75.0
-    operational_transparency: 89.5
-  previous_composite: 69.1
+    discoverability: 91.1
+    operational_transparency: 88.1
+  previous_composite: 76.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1218,7 +1299,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 18
+      total: 41
     mcp: derived
     skills: derived
   regulatory:
@@ -1227,8 +1308,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1236,19 +1317,19 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-azure-cost-management/microsoft-azure-cost-management-2026-06-20T185407.png
 security:
 - kind: authentication
-  name: Microsoft Azure Cost Management Authentication
+  name: Azure Cost Management Authentication
   slug: microsoft-azure-cost-management-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Cost Management Domain Security
+  name: Azure Cost Management Domain Security
   slug: microsoft-azure-cost-management-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Cost Management Vulnerability Disclosure
+  name: Azure Cost Management Vulnerability Disclosure
   slug: microsoft-azure-cost-management-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Cost Management Trust Center
+  name: Azure Cost Management Trust Center
   slug: microsoft-azure-cost-management-trust-center
   summary_line: GDPR
 skill_count: 3

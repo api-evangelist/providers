@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Apex by LeadShark provides a governed LinkedIn MCP server.
@@ -191,10 +195,10 @@ overview: 'Apex by LeadShark is listed with 2 APIs on the [APIs.io](https://apis
 
   Apex by LeadShark''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 13 more developer resources.'
 plans:
-- name: Apex New Plans Pricing
+- name: Apex by LeadShark Plans Pricing
   plan_count: 1
   slug: apex-new-plans-pricing
-random_paper: 13
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,29 +213,46 @@ rules:
     warn: 1
   slug: apex-new-rules
 scopes:
-- name: Apex New Scopes
+- name: Apex by LeadShark Scopes
   scope_count: 0
   slug: apex-new-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 31.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.62
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 21.9
-    discoverability: 57.1
+    contract_quality: 28.9
+    developer_ergonomics: 37.4
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 32.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.6
   provenance:
     conformance: derived
     contracts:
@@ -246,21 +267,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Apex New Authentication
+  name: Apex by LeadShark Authentication
   slug: apex-new-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Apex New Domain Security
+  name: Apex by LeadShark Domain Security
   slug: apex-new-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: apex-new

@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,6 +95,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/workforce-software-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/workforce-software/terms/workforce-software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workforce-software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workforce-software/privacy/workforce-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workforce-software-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workforce-software/eligibility/workforce-software-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workforce-software-eligibility.yml
 created: '2026-07-17'
 description: WorkForce Software, an ADP company since October 2024, makes the WorkForce Suite, an enterprise workforce management platform covering time and attendance, employee scheduling, absence and leave management, labor forecasting, data capture, and payroll compliance for large, complex organizations. The Suite integrates with leading HCM and ERP systems (SAP, Oracle, Workday, ADP) via RESTful APIs, SOAP APIs, and file-based interfaces, with SSO/SLO and MFA support; API and integration documentation is provided to customers through the WorkForce Software community portal rather than a public developer portal.
 image: https://workforcesoftware.com/wp-content/uploads/2025/06/cropped-wf-adp-favicon-1-192x192.webp
@@ -102,13 +121,24 @@ network: true
 overview: 'WorkForce Software is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Workforce Management, Time and Attendance, Scheduling, and Absence Management.
 
 
-  WorkForce Software''s developer surface includes documentation, support, engineering blog, and 9 more developer resources.'
-random_paper: 2
+  WorkForce Software''s developer surface includes documentation, support, engineering blog, and 12 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 14.6
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.92
+      facet: regulatory
+      mean: 18.8
+      score: 12.7
+      weight: 0.15
+    base: 16.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.89
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,13 +146,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.6
+  previous_composite: 15.9
   provenance:
     conformance: first-party
   regulatory:
@@ -130,9 +160,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +171,7 @@ score:
 screenshot: https://apis.io/screenshots/workforce-software/workforce-software-2026-09-02T170931.png
 security:
 - kind: domain-security
-  name: Workforce Software Domain Security
+  name: WorkForce Software Domain Security
   slug: workforce-software-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: workforce-software

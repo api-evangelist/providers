@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API to embed IRS-authorized income-tax preparation and e-filing. Create a Column Tax user, obtain a short-lived authenticated URL to launch the embedded filing UI, list a user's tax returns and j
@@ -177,6 +181,26 @@ common:
   title: ''
   type: Components
   url: components/column-tax-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/column-tax/terms/column-tax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/column-tax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/column-tax/privacy/column-tax-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/column-tax-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/column-tax/eligibility/column-tax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/column-tax-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/column-tax/data-license/column-tax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/column-tax-data-license.yml
 created: '2026-07-17'
 description: Column Tax is an IRS-authorized, API-first tax filing platform that lets banks, brokerages, neobanks, and SMB/freelancer fintech apps embed a full white-label income-tax preparation and e-file experience directly inside their own product. Partners create a Column Tax user via a server-side REST call, receive a short-lived authenticated URL, and launch the Column Tax UI (web loader or native iOS, Android, and React Native SDKs) embedded in their app, while webhooks report each user through the filing lifecycle. Column Tax offers DIY Filing and Expert Review products, is a SOC 2-certified and IRS-authorized e-file provider, and reports outcomes such as higher retention and direct-deposit switching for embedded partners.
 image: https://cdn.prod.website-files.com/6262ffa3aeadc15ee876298b/627bf917c708fc0ec6460fcb_Text_Image.png
@@ -191,27 +215,38 @@ overview: 'Column Tax is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Column Tax catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Column Tax''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, support, engineering blog, and 21 more developer resources.'
-random_paper: 0
+  Column Tax''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, support, engineering blog, and 25 more developer resources.'
+random_paper: 18
 score:
   band: developing
-  composite: 43.0
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 20.4
+      score: 24.4
+      weight: 0.15
+    base: 43.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.47
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 38.0
+    operational_transparency: 23.8
+  previous_composite: 44.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -220,10 +255,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 24.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

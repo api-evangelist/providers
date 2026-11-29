@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Hokkaido University's own Shibboleth/SAML 2.0 identity provider, entityID https://shib-idp01.iic.hokudai.ac.jp/idp/shibboleth, scope hokudai.ac.jp, registered in the GakuNin national academic federati
@@ -164,13 +168,23 @@ common:
   title: ''
   type: ProductPage
   url: https://eprints.lib.hokudai.ac.jp/
+- group: other
+  href: https://artifacts.apis.io/hokkaido/privacy/hokkaido-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hokkaido-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/hokkaido/ai-preferences/hokkaido-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hokkaido-ai-preferences.yml
 created: '2026-06-03'
 description: 'Hokkaido University (北海道大学) is a national research university in Sapporo, Japan, founded in 1876 as Sapporo Agricultural College, a member of Japan''s Designated National University group and ranked #173 in the QS World University Rankings 2025. It operates 12 undergraduate schools, 21 graduate schools and numerous research institutes. Its public programmable footprint is small and honest: the university publishes no developer portal, no API gateway and no documented public REST API — api., data., opendata., developer. and status.hokudai.ac.jp all fail to resolve, and the WordPress REST API on its English site is explicitly disabled. What it does operate, and what this profile is built on, is scholarly identity infrastructure. It runs its own SAML 2.0 / Shibboleth identity provider registered in GakuNin, the Japanese national academic access federation; it holds Handle System prefix 2115 and JaLC DOI prefix 10.14943 for the HUSCAP institutional repository; and it publishes
   crawlable XML sitemaps for both HUSCAP and its main web estate. HUSCAP''s OAI-PMH endpoint is the one real regression: IRDB still harvests the repository by OAI-PMH, but no base URL has been publicly documented since the December 2025 platform migration and eighteen candidate paths were probed unsuccessfully.'
 finops:
 - has_sources: true
   method: derived
-  name: Hokkaido Finops
+  name: Hokkaido University Finops
   primary_unit: ''
   service_category: Education
   slug: hokkaido-finops
@@ -192,21 +206,32 @@ overview: 'Hokkaido University is listed with 10 APIs on the [APIs.io](https://a
   The Hokkaido University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Hokkaido University''s developer surface includes support, authentication, and 18 more developer resources.'
+  Hokkaido University''s developer surface includes support, authentication, and 20 more developer resources.'
 plans:
-- name: Hokkaido Plans Pricing
+- name: Hokkaido University Plans Pricing
   plan_count: 2
   slug: hokkaido-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Hokkaido Rate Limits
+  name: Hokkaido University Rate Limits
   slug: hokkaido-rate-limits
 score:
   band: emerging
-  composite: 20.0
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 21.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.45
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -214,12 +239,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 17.3
+    contract_quality: 20.3
     developer_ergonomics: 26.2
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +252,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 20.0
+  previous_composite: 20.5
   provenance:
     conformance: first-party
   regulatory:
@@ -235,9 +260,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,7 +271,7 @@ score:
 screenshot: https://apis.io/screenshots/hokkaido/hokkaido-2026-06-20T182813.png
 security:
 - kind: domain-security
-  name: Hokkaido Domain Security
+  name: Hokkaido University Domain Security
   slug: hokkaido-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hokkaido

@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Enable API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
@@ -146,6 +150,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://developers.enable.com/privacy-notice
+- group: commercial
+  href: https://artifacts.apis.io/enable-com/terms/enable-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enable-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enable-com/privacy/enable-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enable-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enable-com/compliance/enable-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/enable-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/enable-com/eligibility/enable-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enable-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/enable-com/data-license/enable-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enable-com-data-license.yml
 created: '2026-10-25'
 description: Enable provides AI‑powered rebate and pricing management solutions for enterprises, helping procurement, finance and sales teams automate complex pricing, rebate calculations, and compliance. Their platform integrates with ERP, CRM and e‑commerce systems, offering analytics, AI insights, and a developer hub with REST APIs for data synchronization, reporting, and custom app development. Founded with backing from Insight Partners, Menlo Ventures, Norwest Venture Partners, and Sierra Ventures, Enable serves customers across distribution, health, manufacturing, retail, and food services.
 image: https://www.enable.com/wp-content/uploads/2025/10/light-leak-1.webp
@@ -160,8 +189,8 @@ overview: 'Enable is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Enable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Enable''s developer surface includes getting-started guide, documentation, API reference, support, pricing, and 18 more developer resources.'
-random_paper: 19
+  Enable''s developer surface includes getting-started guide, documentation, API reference, support, pricing, and 23 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -177,23 +206,34 @@ rules:
   slug: enable-com-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 38.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.2
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 20
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 10.5
-    developer_ergonomics: 21.4
-    discoverability: 65.2
-    operational_transparency: 18.4
-  previous_composite: 35.2
+    contract_quality: 12.0
+    developer_ergonomics: 42.9
+    discoverability: 76.8
+    operational_transparency: 23.8
+  previous_composite: 39.2
   provenance:
     conformance: derived
     contracts:
@@ -207,22 +247,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/enable-com/enable-com-2026-11-03T131504.png
 security:
 - kind: domain-security
-  name: Enable Com Domain Security
+  name: Enable Domain Security
   slug: enable-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Enable Com Trust Center
+  name: Enable Trust Center
   slug: enable-com-trust-center
   summary_line: SOC 2, ISO 27001
 slug: enable-com

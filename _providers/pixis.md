@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -127,6 +131,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/pixis-llms.txt
+- group: other
+  href: https://artifacts.apis.io/pixis/privacy/pixis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pixis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pixis/compliance/pixis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pixis-compliance.yml
 created: '2026-07-17'
 description: 'Pixis is an AI-powered advertising and marketing platform for consumer brands, built on proprietary codeless AI infrastructure that plans, creates, and optimizes digital advertising across channels. Its products include Prism (campaign performance optimization and cross-channel analytics), Adroom (generative AI creative production for ad assets), and Visibility (AI-search presence tracking and optimization). Pixis connects directly to marketing and ad platforms such as Google, Meta, and Salesforce to automate media buying, creative generation, and performance optimization from one place. The company is backed by SoftBank Vision Fund, with engineering operations in India. Pixis is an enterprise, demo-led SaaS platform: it publishes end-user product documentation for Prism at prism-docs.pixis.ai but no public developer API, no OpenAPI or other machine-readable API contract, no SDKs, and no pricing. The one machine-readable document it does serve is an OpenID Connect discovery
   document at auth.pixis.ai for application login.'
@@ -139,12 +153,12 @@ network: true
 overview: 'Pixis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Advertising, Marketing, and Artificial Intelligence.
 
 
-  Pixis'' developer surface includes engineering blog, documentation, support, signup flow, authentication, and 13 more developer resources.'
+  Pixis'' developer surface includes engineering blog, documentation, support, signup flow, authentication, and 15 more developer resources.'
 plans:
 - name: Pixis Plans Pricing
   plan_count: 0
   slug: pixis-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Pixis Rate Limits
@@ -157,8 +171,19 @@ scopes:
 score:
   band: emerging
   composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 17.9
+      score: 27.3
+      weight: 0.15
+    base: 20.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.56
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,12 +191,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 21.6
   provenance:
     conformance: first-party
@@ -180,9 +205,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

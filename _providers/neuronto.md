@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,19 +43,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Adoption API from Neuronto ARD Registry — 1 operation(s) for adoption.
   name: Neuronto ARD Registry Adoption API
   slug: neuronto-adoption-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Agents API from Neuronto ARD Registry — 1 operation(s) for agents.
   name: Neuronto ARD Registry Agents API
   slug: neuronto-agents-api
@@ -68,6 +74,7 @@ apis:
   slug: neuronto-audit-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Bench API from Neuronto ARD Registry — 1 operation(s) for bench.
   name: Neuronto ARD Registry Bench API
   slug: neuronto-bench-api
@@ -93,16 +100,19 @@ apis:
   slug: neuronto-explore-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Health API from Neuronto ARD Registry — 1 operation(s) for health.
   name: Neuronto ARD Registry Health API
   slug: neuronto-health-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Insights API from Neuronto ARD Registry — 1 operation(s) for insights.
   name: Neuronto ARD Registry Insights API
   slug: neuronto-insights-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Liveness API from Neuronto ARD Registry — 1 operation(s) for liveness.
   name: Neuronto ARD Registry Liveness API
   slug: neuronto-liveness-api
@@ -113,6 +123,7 @@ apis:
   slug: neuronto-manifest-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Me API from Neuronto ARD Registry — 1 operation(s) for me.
   name: Neuronto ARD Registry Me API
   slug: neuronto-me-api
@@ -128,6 +139,7 @@ apis:
   slug: neuronto-private-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Reliability API from Neuronto ARD Registry — 1 operation(s) for reliability.
   name: Neuronto ARD Registry Reliability API
   slug: neuronto-reliability-api
@@ -138,11 +150,13 @@ apis:
   slug: neuronto-search-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The State Of Mcp API from Neuronto ARD Registry — 1 operation(s) for state of mcp.
   name: Neuronto ARD Registry State Of Mcp API
   slug: neuronto-state-of-mcp-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Stats API from Neuronto ARD Registry — 1 operation(s) for stats.
   name: Neuronto ARD Registry Stats API
   slug: neuronto-stats-api
@@ -163,11 +177,13 @@ apis:
   slug: neuronto-tools-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Usage API from Neuronto ARD Registry — 1 operation(s) for usage.
   name: Neuronto ARD Registry Usage API
   slug: neuronto-usage-api
 - baseURL: https://neuronto.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Web Position API from Neuronto ARD Registry — 1 operation(s) for web position.
   name: Neuronto ARD Registry Web Position API
   slug: neuronto-web-position-api
@@ -281,12 +297,17 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/neuronto
+- group: other
+  href: https://artifacts.apis.io/neuronto/privacy/neuronto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neuronto-privacy-policy.yml
 created: '2026-08-31'
 description: Agentic Resource Discovery (ARD) index. One search covers this index and every other public ARD registry, and results carry the tools each MCP server actually exposes, read from its own tools/list. The index holds 15,412 resources from 6,926 publishers, 14,522 verified to respond, and answers over REST, MCP and A2A with no key and no signup.
 finops:
 - has_sources: true
   method: derived
-  name: Neuronto Finops
+  name: Neuronto ARD Registry Finops
   primary_unit: credit
   service_category: ''
   slug: neuronto-finops
@@ -301,21 +322,21 @@ modified: '2026-09-07'
 name: Neuronto ARD Registry
 nav: Providers
 network: true
-overview: 'Neuronto ARD Registry publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adoption API, Agents API, Analytics API, and 22 more. Tagged areas include Agentic Resource Discovery, ARD, MCP, A2A, and API Discovery.
+overview: 'Neuronto ARD Registry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Adoption API, Agents API, Analytics API, and 22 more. Tagged areas include Agentic Resource Discovery, ARD, MCP, A2A, and API Discovery.
 
 
   The Neuronto ARD Registry catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Neuronto ARD Registry''s developer surface includes CLI, authentication, pricing, engineering blog, getting-started guide, and 18 more developer resources.'
+  Neuronto ARD Registry''s developer surface includes CLI, authentication, pricing, engineering blog, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Neuronto Plans Pricing
+- name: Neuronto ARD Registry Plans Pricing
   plan_count: 7
   slug: neuronto-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Neuronto Rate Limits
+  name: Neuronto ARD Registry Rate Limits
   slug: neuronto-rate-limits
 rules:
 - authorship: generated
@@ -332,9 +353,26 @@ rules:
   slug: neuronto-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 60.5
     catalog_earned_first_party: 24.0
     catalog_gap: 54.5
@@ -342,13 +380,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 43.2
+    contract_quality: 49.1
     developer_ergonomics: 51.8
-    discoverability: 61.7
-    operational_transparency: 34.2
-  previous_composite: 47.8
+    discoverability: 68.3
+    operational_transparency: 33.3
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     contracts:
@@ -363,9 +401,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -373,11 +411,11 @@ score:
 screenshot: https://apis.io/screenshots/neuronto/neuronto-2026-10-11T111533.png
 security:
 - kind: authentication
-  name: Neuronto Authentication
+  name: Neuronto ARD Registry Authentication
   slug: neuronto-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Neuronto Domain Security
+  name: Neuronto ARD Registry Domain Security
   slug: neuronto-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

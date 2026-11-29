@@ -19,19 +19,22 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: unknown
     agentic_access: unknown
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.gatiflow.io
@@ -66,6 +70,7 @@ apis:
   slug: gatiflow-intelligence-api
 - baseURL: https://api.gatiflow.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The public operations of the GatiFlow Intelligence API — the Daily Insights payload (web-app session auth, not an API key; an API key receives 401 there) and the latest Saturday Deep Dive preview (tit
   name: GatiFlow Public API
   phrasing_intents:
@@ -96,13 +101,23 @@ apis:
   baseurl_source: declared
   description: 'Topic signals for AI agents, paid per call in USDC over x402: no account, no API key. The first request returns 402 with the price; the retried, paid request returns the signals.'
   name: GatiFlow Agent API
+  phrasing_intents:
+  - id: agent_signals_api_v1_agent_signals_get
+    intent: Get market and hiring signals for a topic
+    question: What hiring and market signals exist for a given topic?
+  phrasing_ops: 1
   slug: gatiflow-agent-api
-artifact_total: 22
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Gatiflow Webhooks
   slug: gatiflow-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/gatiflow/conformance/gatiflow-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/gatiflow-conformance.yml
 - group: design
   href: https://artifacts.apis.io/gatiflow/rules/gatiflow-rules.yml
   title: ''
@@ -369,19 +384,57 @@ common:
   title: ''
   type: ExitAssistance
   url: https://gatiflow.io/terms#effect-of-termination
+- group: commercial
+  href: https://artifacts.apis.io/gatiflow/terms/gatiflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gatiflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gatiflow/privacy/gatiflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gatiflow-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/gatiflow/deprecation/gatiflow-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/gatiflow-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gatiflow/compliance/gatiflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gatiflow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gatiflow/eligibility/gatiflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gatiflow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gatiflow/ai-preferences/gatiflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gatiflow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gatiflow/data-license/gatiflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gatiflow-data-license.yml
 created: '2026-09-21'
 description: GatiFlow is a market, talent and hiring intelligence product that turns public developer activity into structured signals and serves them as a read-only JSON API. Thirteen public sources — GitHub, StackOverflow, HackerNews, Dev.to, arXiv, OpenReview, npm, PyPI, HuggingFace, Adzuna, Remotive, job boards (Greenhouse and Lever public postings) and SEC EDGAR — are polled on a six-hour cycle; a trend-category signal is published only once two independent sources confirm it or one source repeats it across two collection cycles, confidence is computed from source authority, diversity and persistence rather than raw mention count, and every signal carries its evidence and week-over-week movement. The public GatiFlow Intelligence API exposes seven read-only operations (the current report, snapshot history, a point-in-time snapshot, a CSV/PDF export, the daily insights payload, the latest Deep Dive preview, and per-key usage), authenticated with a gf_-prefixed API key in the X-API-Key
   header, priced across Free, Starter ($49/mo), Pro ($149/mo) and Business ($499/mo) plans.
 finops:
 - has_sources: true
   method: authored
-  name: Gatiflow Finops
+  name: GatiFlow Finops
   primary_unit: subscription
   service_category: Analytics
   slug: gatiflow-finops
   template: false
 image: https://gatiflow.io/favicon.svg
 json_schemas:
+- name: AgentSignals
+  property_count: 9
+  slug: gatiflow-agent-signals
 - name: DailyInsights
   property_count: 9
   slug: gatiflow-daily-insights
@@ -407,27 +460,27 @@ modified: '2026-10-12'
 name: GatiFlow
 nav: Providers
 network: true
-overview: 'GatiFlow publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Intelligence API, Public API, Usage API, and 2 more. Tagged areas include Market Intelligence, Developer Signals, Trends, Hiring, and Open Source.
+overview: 'GatiFlow publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Intelligence API, Public API, Usage API, and 2 more. Tagged areas include Market Intelligence, Developer Signals, Trends, Hiring, and Open Source.
 
 
   The GatiFlow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GatiFlow''s developer surface includes changelog, authentication, getting-started guide, pricing, support, engineering blog, code examples, and 54 more developer resources.'
+  GatiFlow''s developer surface includes changelog, authentication, getting-started guide, pricing, support, engineering blog, code examples, and 62 more developer resources.'
 plans:
-- name: Gatiflow Plans Pricing
+- name: GatiFlow Plans Pricing
   plan_count: 4
   slug: gatiflow-plans-pricing
-- name: Gatiflow Price Estimates
+- name: GatiFlow Price Estimates
   plan_count: 0
   slug: gatiflow-price-estimates
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 8
-  name: Gatiflow Rate Limits
+  name: GatiFlow Rate Limits
   slug: gatiflow-rate-limits
 rules:
-- authorship: unmarked
+- authorship: provider
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -441,40 +494,58 @@ rules:
   slug: gatiflow-rules
 score:
   band: exemplar
-  composite: 80.1
+  composite: 97.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 8.1
+      facet: regulatory
+      mean: 15.1
+      score: 69.1
+      weight: 0.15
+    base: 89.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 97.49
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 108.3
+    artifact_dirs: 47
+    catalog_earned: 110.5
     catalog_earned_first_party: 42.0
-    catalog_gap: 6.8
+    catalog_gap: 4.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.8
+  delta: 0.0
   facets:
-    access_clarity: 73.7
-    contract_governance: 89.8
-    contract_quality: 84.5
-    developer_ergonomics: 46.1
+    access_clarity: 95.7
+    contract_governance: 98.5
+    contract_quality: 89.8
+    developer_ergonomics: 75.5
     discoverability: 91.1
-    operational_transparency: 63.2
-  previous_composite: 94.9
+    operational_transparency: 90.5
+  previous_composite: 97.5
   provenance:
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 5
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 60.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 69.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -482,19 +553,19 @@ score:
 screenshot: https://apis.io/screenshots/gatiflow/gatiflow-2026-10-11T104741.png
 security:
 - kind: authentication
-  name: Gatiflow Authentication
+  name: GatiFlow Authentication
   slug: gatiflow-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Gatiflow Domain Security
+  name: GatiFlow Domain Security
   slug: gatiflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gatiflow Vulnerability Disclosure
+  name: GatiFlow Vulnerability Disclosure
   slug: gatiflow-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Gatiflow Trust Center
+  name: GatiFlow Trust Center
   slug: gatiflow-trust-center
   summary_line: trust center published
 skill_count: 1

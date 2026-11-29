@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.newtqnia.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The News API from NewTqnia | Technology News, AI and Innovation — 2 operation(s) for news.
   name: NewTqnia | Technology News, AI and Innovation News API
   slug: newtqnia-news-api
@@ -183,22 +188,47 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/newtqnia/terms/newtqnia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/newtqnia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/newtqnia/privacy/newtqnia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/newtqnia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/newtqnia/eligibility/newtqnia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/newtqnia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/newtqnia/ai-preferences/newtqnia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/newtqnia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/newtqnia/data-license/newtqnia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/newtqnia-data-license.yml
 created: '2026-08-28'
 description: 'An independent bilingual (English/Arabic) technology newsroom covering artificial intelligence, cybersecurity, developer tools, science, space, robotics, energy and global technology policy. NewTqnia ships a genuinely keyless public REST news API (the Daily Digest, at api.newtqnia.com), an OpenAPI 3.1 contract, a hosted Streamable-HTTP MCP server whose tools/list is anonymously discoverable, an llms.txt, OAuth 2.1 + PKCE discovery documents, an embeddable news widget with a WordPress plugin, and four MIT-licensed first-party SDKs for Python, Node/TypeScript, PHP and Go. Every API response carries its own attribution licence: displaying ''Powered by NewTqnia'' with a visible link and preserving the returned article URLs is a condition of use.'
 examples:
 - key_count: 1
-  name: Newtqnia Error 404
+  name: NewTqnia | Technology News, AI and Innovation Error 404
   slug: newtqnia-error-404
 - key_count: 11
-  name: Newtqnia Getlatestnews 200 Ar
+  name: NewTqnia | Technology News, AI and Innovation Getlatestnews 200 Ar
   slug: newtqnia-getLatestNews-200-ar
 - key_count: 12
-  name: Newtqnia Gettodaysnews 200
+  name: NewTqnia | Technology News, AI and Innovation Gettodaysnews 200
   slug: newtqnia-getTodaysNews-200
 finops:
 - has_sources: true
   method: derived
-  name: Newtqnia Finops
+  name: NewTqnia | Technology News, AI and Innovation Finops
   primary_unit: ''
   service_category: ''
   slug: newtqnia-finops
@@ -219,15 +249,15 @@ overview: 'NewTqnia | Technology News, AI and Innovation publishes 1 API contrac
   The NewTqnia | Technology News, AI and Innovation catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NewTqnia | Technology News, AI and Innovation''s developer surface includes getting-started guide, support, signup flow, authentication, changelog, and 23 more developer resources.'
+  NewTqnia | Technology News, AI and Innovation''s developer surface includes getting-started guide, support, signup flow, authentication, changelog, and 28 more developer resources.'
 plans:
-- name: Newtqnia Plans Pricing
+- name: NewTqnia | Technology News, AI and Innovation Plans Pricing
   plan_count: 3
   slug: newtqnia-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Newtqnia Rate Limits
+  name: NewTqnia | Technology News, AI and Innovation Rate Limits
   slug: newtqnia-rate-limits
 rules:
 - authorship: generated
@@ -243,29 +273,40 @@ rules:
     warn: 1
   slug: newtqnia-rules
 scopes:
-- name: Newtqnia Scopes
+- name: NewTqnia | Technology News, AI and Innovation Scopes
   scope_count: 2
   slug: newtqnia-scopes
   summary_line: 2 scopes · authorization_code
 score:
   band: strong
-  composite: 57.8
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 57.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.95
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 51.7
+    contract_quality: 58.5
     developer_ergonomics: 63.7
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 56.6
+    operational_transparency: 38.1
+  previous_composite: 58.9
   provenance:
     conformance: first-party
     contracts:
@@ -280,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -291,11 +332,11 @@ score:
 screenshot: https://apis.io/screenshots/newtqnia/newtqnia-2026-09-02T150744.png
 security:
 - kind: authentication
-  name: Newtqnia Authentication
+  name: NewTqnia | Technology News, AI and Innovation Authentication
   slug: newtqnia-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Newtqnia Domain Security
+  name: NewTqnia | Technology News, AI and Innovation Domain Security
   slug: newtqnia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

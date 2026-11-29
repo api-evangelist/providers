@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 15
   human_in_the_loop: 1
   name: Amazon Health Dashboard Agentic Access
-  operation_count: 13
+  operation_count: 15
   slug: amazon-health-dashboard-agentic-access
-  summary_line: 13 operations · 13 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 15 operations · 15 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://health.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -58,7 +62,7 @@ apis:
   description: The Health Dashboard Operations API from Amazon Health Dashboard — 2 operation(s) for health dashboard operations.
   name: Amazon Health Dashboard Health Dashboard Operations API
   slug: amazon-health-dashboard-operations-api
-artifact_total: 291
+artifact_total: 297
 collections:
 - collection_type: postman
   name: 'AWS Health APIs and Notifications #X Amz Target=AWSHealth 20160804.DescribeAffectedAccountsForOrganization #X Amz Target=AWSHealth 20160804.DescribeAffectedAccountsForOrganization #X Amz Target=AWSHealth 20160804.DescribeAffectedAccountsForOrganization AP'
@@ -139,6 +143,111 @@ collections:
   name: 'AWS Health APIs and Notifications #X Amz Target=AWSHealth 20160804.DescribeAffectedAccountsForOrganization #X Amz Target=AWSHealth 20160804.DescribeAffectedAccountsForOrganization #X Amz Target=AWSHealth 20160804.EnableHealthServiceAccessForOrganization API'
   slug: open-amazon-health-dashboard-x-amz-target-awshealth-20160804-enablehealthserviceaccessfororganization-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/rules/amazon-health-dashboard-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-health-dashboard-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/rules/amazon-health-dashboard-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-health-dashboard-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/rules/amazon-health-dashboard-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-health-dashboard-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/vocabulary/amazon-health-dashboard-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-health-dashboard-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/data-model/amazon-health-dashboard-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-health-dashboard-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-health-dashboard/cli/amazon-health-dashboard-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-health-dashboard-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/conventions/amazon-health-dashboard-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-health-dashboard-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/errors/amazon-health-dashboard-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-health-dashboard-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-health-dashboard/conformance/amazon-health-dashboard-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-health-dashboard-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-health-dashboard/llms/amazon-health-dashboard-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-health-dashboard-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-health-dashboard/well-known/amazon-health-dashboard-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-health-dashboard-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-health-dashboard/well-known/amazon-health-dashboard-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-health-dashboard-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-health-dashboard/hosts/amazon-health-dashboard-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-health-dashboard-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-health-dashboard/vendors/amazon-health-dashboard-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-health-dashboard-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-health-dashboard/packages/amazon-health-dashboard-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-health-dashboard-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-health-dashboard/packages/amazon-health-dashboard-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-health-dashboard-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: auth
+  href: https://artifacts.apis.io/amazon-health-dashboard/security/amazon-health-dashboard-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-health-dashboard-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-health-dashboard/plans/amazon-health-dashboard-plans-pricing.yml
   title: ''
@@ -236,6 +345,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-health-dashboard-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-health-dashboard/terms/amazon-health-dashboard-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-health-dashboard-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-health-dashboard/privacy/amazon-health-dashboard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-health-dashboard-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-health-dashboard/eligibility/amazon-health-dashboard-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-health-dashboard-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-health-dashboard/ai-preferences/amazon-health-dashboard-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-health-dashboard-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Health Dashboard provides ongoing visibility into the status of your AWS services, and alerts and remediation guidance when AWS is experiencing events that may affect your operations. It delivers personalized information about events that might affect your specific AWS resources and accounts.
 examples:
@@ -393,6 +522,18 @@ integrations:
 - description: Receive health notifications in Slack or Chime via AWS Chatbot.
   name: AWS Chatbot
 json_schemas:
+- name: DescribeEntityAggregatesForOrganizationRequest
+  property_count: 2
+  slug: amazon-health-dashboard-describe-entity-aggregates-for-organization-request
+- name: DescribeEntityAggregatesForOrganizationResponse
+  property_count: 1
+  slug: amazon-health-dashboard-describe-entity-aggregates-for-organization-response
+- name: DescribeServiceLifecycleRequest
+  property_count: 3
+  slug: amazon-health-dashboard-describe-service-lifecycle-request
+- name: DescribeServiceLifecycleResponse
+  property_count: 2
+  slug: amazon-health-dashboard-describe-service-lifecycle-response
 - name: accountId
   property_count: 0
   slug: health-account-id
@@ -998,18 +1139,18 @@ modified: '2026-09-16'
 name: Amazon Health Dashboard
 nav: Providers
 network: true
-overview: 'Amazon Health Dashboard publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: AWS Health APIs And Notifications API and Health Dashboard Operations API. Tagged areas include Amazon Web Services, Health Monitoring, Notification, and Service Status.
+overview: 'Amazon Health Dashboard is listed with 2 APIs on the [APIs.io](https://apis.io/) network: AWS Health APIs And Notifications API and Health Dashboard Operations API. Tagged areas include Amazon Web Services, Health Monitoring, Notification, and Service Status.
 
 
-  The Amazon Health Dashboard catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Health Dashboard catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Health Dashboard''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 15 more developer resources.'
+  Amazon Health Dashboard''s developer surface includes getting-started guide, CLI, signup flow, authentication, developer portal, documentation, support, and 41 more developer resources.'
 plans:
 - name: Amazon Health Dashboard Plans Pricing
   plan_count: 3
   slug: amazon-health-dashboard-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Amazon Health Dashboard Rate Limits
@@ -1027,6 +1168,18 @@ rules:
     warn: 3
   slug: amazon-health-dashboard-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon Health Dashboard API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-health-dashboard-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1039,39 +1192,58 @@ rules:
     warn: 8
   slug: amazon-health-dashboard-spectral-rules
 score:
-  band: strong
-  composite: 60.4
+  band: exemplar
+  composite: 71.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.85
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 72.4
+    artifact_dirs: 42
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.6
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 76.3
-    contract_governance: 27.3
-    contract_quality: 66.1
-    developer_ergonomics: 68.6
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 59.8
+    access_clarity: 87.2
+    contract_governance: 31.8
+    contract_quality: 80.0
+    developer_ergonomics: 82.9
+    discoverability: 76.8
+    operational_transparency: 35.7
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 66.7
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1089,7 +1261,11 @@ security:
 - kind: vulnerability-disclosure
   name: Amazon Health Dashboard Vulnerability Disclosure
   slug: amazon-health-dashboard-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Health Dashboard Trust Center
+  slug: amazon-health-dashboard-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-health-dashboard
 tags:
 - Amazon Web Services

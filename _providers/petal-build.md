@@ -1,0 +1,214 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 2.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Petal Pro provides a sample REST API for user management, demonstrated in the documentation.
+  name: Petal Pro API
+  slug: petal-pro-api
+artifact_total: 3
+common:
+- group: other
+  href: https://artifacts.apis.io/petal-build/vendors/petal-build-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/petal-build-vendors.yml
+- group: commercial
+  href: https://artifacts.apis.io/petal-build/plans/petal-build-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/petal-build-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/petal-build/changelog/petal-build-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/petal-build-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/petal-build/llms/petal-build-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/petal-build-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/petal-build/well-known/petal-build-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/petal-build-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/petal-build/hosts/petal-build-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/petal-build-hosts.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://petal.build/pro/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://petal.build/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://petal.build/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://petal.build/news
+- group: start
+  title: ''
+  type: Login
+  url: https://petal.build/sign-in
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/PetalFramework
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://petal.build/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://petal.build/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.petal.build/
+- group: auth
+  href: https://artifacts.apis.io/petal-build/security/petal-build-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/petal-build-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://petal.build/
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: 401
+    url: https://petal.build/api/mcp
+  - status: 200
+    url: https://petal.build/
+  reason: partner-login
+  state: gated
+created: '2026-11-20'
+description: 'petal-build is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+image: https://petal.build/images/open-graph-1037e56532ba50a1774098e6e1838d9e.png?vsn=d
+layout: provider
+modified: '2026-11-20'
+name: petal-build
+nav: Providers
+network: true
+overview: 'petal-build is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include UI Components, Phoenix Framework, Design Systems, Developer Tools, and Open Source.
+
+
+  petal-build''s developer surface includes changelog, pricing, engineering blog, documentation, and 13 more developer resources.'
+plans:
+- name: petal-build Plans Pricing
+  plan_count: 5
+  slug: petal-build-plans-pricing
+random_paper: 15
+score:
+  band: emerging
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 21.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.14
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 57.1
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: petal-build Domain Security
+  slug: petal-build-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: petal-build
+tags:
+- UI Components
+- Phoenix Framework
+- Design Systems
+- Developer Tools
+- Open Source
+website: https://petal.build/
+---

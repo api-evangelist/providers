@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.1
-  scored_at: '2026-11-06'
+  score: 65.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -654,6 +658,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.commonroom.io/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/common-room/terms/common-room-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/common-room-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/common-room/privacy/common-room-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/common-room-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/common-room/compliance/common-room-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/common-room-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/common-room/ai-preferences/common-room-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/common-room-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/common-room/data-license/common-room-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/common-room-data-license.yml
 created: '2026-06-13'
 description: Common Room is an AI-native go-to-market and buyer-intelligence platform that unifies first-party product, community, social, web and CRM signals into a single identity-resolved view of contacts and organizations. It exposes a v1 Core REST API for ingesting contacts and activity from your own sources, a v2 REST API for reading contacts, organizations, activities, segments, lead scores, custom objects, website visits and Prospector data, a SCIM 2.0 API for provisioning, a webhook surface driven by workflow rules, a hosted OAuth 2.1 MCP server at mcp.commonroom.io for AI clients, and a first-party `cr` CLI for scripted and agent-driven access.
 examples:
@@ -915,13 +944,13 @@ modified: '2026-08-13'
 name: Common Room
 nav: Providers
 network: true
-overview: 'Common Room publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including SCIM API, Activities API, Contacts API, and 20 more. Tagged areas include Community Intelligence, Go-To-Market, Member Signals, GitHub, and Slack.
+overview: 'Common Room publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including SCIM API, Activities API, Contacts API, and 20 more. Tagged areas include Community Intelligence, Go-To-Market, Member Signals, GitHub, and Slack.
 
 
   The Common Room catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Common Room''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, API reference, getting-started guide, and 37 more developer resources.'
+  Common Room''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, API reference, getting-started guide, and 42 more developer resources.'
 plans:
 - name: Common Room Plans Pricing
   plan_count: 3
@@ -929,7 +958,7 @@ plans:
 - name: Common Room Price Estimates
   plan_count: 0
   slug: common-room-price-estimates
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Common Room Rate Limits
@@ -953,9 +982,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: exemplar
-  composite: 67.3
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.34
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 69.3
     catalog_earned_first_party: 12.0
     catalog_gap: 45.8
@@ -963,13 +1009,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 97.9
     contract_governance: 28.0
-    contract_quality: 68.7
+    contract_quality: 70.4
     developer_ergonomics: 66.1
-    discoverability: 80.0
-    operational_transparency: 23.7
-  previous_composite: 67.3
+    discoverability: 90.0
+    operational_transparency: 21.4
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -986,8 +1032,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

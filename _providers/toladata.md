@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for TolaData platform, documented at the Help Center.
@@ -110,6 +114,11 @@ common:
   title: ''
   type: Support
   url: https://www.toladata.com/contact-us/
+- group: other
+  href: https://artifacts.apis.io/toladata/privacy/toladata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toladata-privacy-policy.yml
 coverage:
   checked: '2026-10-21'
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable spec discovery.
@@ -128,31 +137,42 @@ network: true
 overview: 'TolaData is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Non-Profit, Monitoring, Evaluation, and Data Integration.
 
 
-  TolaData''s developer surface includes changelog, documentation, getting-started guide, engineering blog, pricing, support, and 9 more developer resources.'
+  TolaData''s developer surface includes changelog, documentation, getting-started guide, engineering blog, pricing, support, and 10 more developer resources.'
 plans:
-- name: Toladata Plans Pricing
+- name: TolaData Plans Pricing
   plan_count: 11
   slug: toladata-plans-pricing
-random_paper: 2
+random_paper: 10
 score:
   band: emerging
-  composite: 18.7
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 24.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.79
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 61.6
-    operational_transparency: 7.9
-  previous_composite: 26.5
+    developer_ergonomics: 28.6
+    discoverability: 62.5
+    operational_transparency: 14.3
+  previous_composite: 23.8
   provenance:
     mcp: derived
   regulatory:
@@ -160,10 +180,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -171,7 +191,7 @@ score:
 screenshot: https://apis.io/screenshots/toladata/toladata-2026-11-03T144847.png
 security:
 - kind: domain-security
-  name: Toladata Domain Security
+  name: TolaData Domain Security
   slug: toladata-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: toladata

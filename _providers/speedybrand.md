@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -95,6 +99,11 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/speedybrand-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/speedybrand/privacy/speedybrand-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/speedybrand-privacy-policy.yml
 coverage:
   checked: '2026-08-13'
   detail: SpeedyBrand's only programmatic surface is a "Speedy" app inside Zapier exposing a New Blog Post trigger; its own developer surface has decayed away — the help centre at learn.speedybrand.io returns nginx 502 on every path, the former ChatGPT-plugin host api.speedybrand.io completes a TLS handshake but never sends an HTTP response, and the SpeedyBrand/docs GitHub repo is an unmodified Mintlify starter whose openapi.json is Mintlify's sample Plant Store spec.
@@ -122,21 +131,32 @@ network: true
 overview: 'SpeedyBrand is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, SEO, Content Marketing, and Artificial Intelligence.
 
 
-  SpeedyBrand''s developer surface includes pricing, signup flow, engineering blog, and 9 more developer resources.'
+  SpeedyBrand''s developer surface includes pricing, signup flow, engineering blog, and 10 more developer resources.'
 plans:
-- name: Speedybrand Plans Pricing
+- name: SpeedyBrand Plans Pricing
   plan_count: 2
   slug: speedybrand-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Speedybrand Rate Limits
+  name: SpeedyBrand Rate Limits
   slug: speedybrand-rate-limits
 score:
   band: emerging
-  composite: 18.4
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 17.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.23
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -144,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 16.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +188,7 @@ score:
 screenshot: https://apis.io/screenshots/speedybrand/speedybrand-2026-09-02T160405.png
 security:
 - kind: domain-security
-  name: Speedybrand Domain Security
+  name: SpeedyBrand Domain Security
   slug: speedybrand-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: speedybrand

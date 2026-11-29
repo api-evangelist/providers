@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Real-time IP geolocation lookup returning 100+ data fields per IP — country, region and city, latitude/longitude, timezone, currency, connection and ASN details, plus security signals for VPN, proxy a
@@ -196,7 +200,7 @@ description: IPstack is an IP geolocation API from APILayer, an Idera, Inc. bran
 finops:
 - has_sources: true
   method: derived
-  name: Ipstack Finops
+  name: IPstack Finops
   primary_unit: requests
   service_category: ''
   slug: ipstack-finops
@@ -216,27 +220,38 @@ overview: 'IPstack is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   IPstack''s developer surface includes engineering blog, authentication, pricing, signup flow, support, and 25 more developer resources.'
 plans:
-- name: Ipstack Plans Pricing
+- name: IPstack Plans Pricing
   plan_count: 8
   slug: ipstack-plans-pricing
-- name: Ipstack Price Estimates
+- name: IPstack Price Estimates
   plan_count: 0
   slug: ipstack-price-estimates
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Ipstack Rate Limits
+  name: IPstack Rate Limits
   slug: ipstack-rate-limits
 scopes:
-- name: Ipstack Scopes
+- name: IPstack Scopes
   scope_count: 5
   slug: ipstack-scopes
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 47.1
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 40.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.59
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -244,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
-    discoverability: 81.7
-    operational_transparency: 50.0
-  previous_composite: 47.1
+    discoverability: 75.0
+    operational_transparency: 52.4
+  previous_composite: 42.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -259,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -270,11 +285,11 @@ score:
 screenshot: https://apis.io/screenshots/ipstack/ipstack-2026-06-20T183602.png
 security:
 - kind: authentication
-  name: Ipstack Authentication
+  name: IPstack Authentication
   slug: ipstack-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ipstack Domain Security
+  name: IPstack Domain Security
   slug: ipstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ipstack

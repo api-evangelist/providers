@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 2
-  name: Coinrithm Com Agentic Access
+  name: CoinRithm Agentic Access
   operation_count: 86
   slug: coinrithm-com-agentic-access
   summary_line: 86 operations · 13 acting · 2 human-in-the-loop
@@ -92,7 +96,7 @@ apis:
   description: Paper spot orders — place, cancel, and list open orders.
   name: CoinRithm Spot API
   slug: coinrithm-com-spot-api
-artifact_total: 23
+artifact_total: 42
 common:
 - group: agent
   href: https://artifacts.apis.io/coinrithm-com/agentic-access/coinrithm-com-agentic-access.yml
@@ -240,21 +244,78 @@ json_schemas:
 - name: AgentDecisionArtifact
   property_count: 31
   slug: coinrithm-com-agent-decision-artifact
+- name: AgentLedgerExport
+  property_count: 8
+  slug: coinrithm-com-agent-ledger-export
+- name: AgentLedgerResponse
+  property_count: 4
+  slug: coinrithm-com-agent-ledger-response
+- name: AgentTraceMetadata
+  property_count: 5
+  slug: coinrithm-com-agent-trace-metadata
 - name: ArenaContract
   property_count: 6
   slug: coinrithm-com-arena-contract
 - name: ArenaDecision
   property_count: 30
   slug: coinrithm-com-arena-decision
+- name: FuturesCloseRequest
+  property_count: 4
+  slug: coinrithm-com-futures-close-request
+- name: FuturesOpenRequest
+  property_count: 8
+  slug: coinrithm-com-futures-open-request
+- name: FuturesPositionEnvelope
+  property_count: 2
+  slug: coinrithm-com-futures-position-envelope
+- name: FuturesQuoteRequest
+  property_count: 5
+  slug: coinrithm-com-futures-quote-request
+- name: FuturesQuoteResponse
+  property_count: 20
+  slug: coinrithm-com-futures-quote-response
 - name: PmPosition
   property_count: 30
   slug: coinrithm-com-pm-position
 - name: PublicCoinPrice
   property_count: 32
   slug: coinrithm-com-public-coin-price
+- name: PublicCryptoTreasuryResponse
+  property_count: 8
+  slug: coinrithm-com-public-crypto-treasury-response
+- name: PublicInstrumentMarkets
+  property_count: 11
+  slug: coinrithm-com-public-instrument-markets
+- name: PublicLiquidationsResponse
+  property_count: 11
+  slug: coinrithm-com-public-liquidations-response
+- name: PublicNotableLargeTradesResponse
+  property_count: 9
+  slug: coinrithm-com-public-notable-large-trades-response
 - name: PublicPmCalibrationResponse
   property_count: 8
   slug: coinrithm-com-public-pm-calibration-response
+- name: PublicSecFilingsResponse
+  property_count: 8
+  slug: coinrithm-com-public-sec-filings-response
+- name: PublicTradfiReferenceDetail
+  property_count: 16
+  slug: coinrithm-com-public-tradfi-reference-detail
+- name: SpotOrderRequest
+  property_count: 8
+  slug: coinrithm-com-spot-order-request
+- name: SpotOrderResponse
+  property_count: 4
+  slug: coinrithm-com-spot-order-response
+- name: SpotQuoteRequest
+  property_count: 4
+  slug: coinrithm-com-spot-quote-request
+- name: SpotQuoteResponse
+  property_count: 15
+  slug: coinrithm-com-spot-quote-response
+- name: SpotReferenceResponse
+  property_count: 9
+  slug: coinrithm-com-spot-reference-response
 jsonld:
 - class_count: 120
   name: Coinrithm Com Context
@@ -269,14 +330,14 @@ modified: '2026-11-04'
 name: CoinRithm
 nav: Providers
 network: true
-overview: 'CoinRithm publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Futures API, Identity API, Ledger API, and 6 more. Tagged areas include Prediction Markets, Crypto Prices, Paper Trading, Agentic Trading, and Research Service.
+overview: 'CoinRithm publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Futures API, Identity API, Ledger API, and 6 more. Tagged areas include Prediction Markets, Crypto Prices, Paper Trading, Agentic Trading, and Research Service.
 
 
   The CoinRithm catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   CoinRithm''s developer surface includes engineering blog, authentication, and 27 more developer resources.'
-random_paper: 17
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -291,22 +352,41 @@ rules:
     warn: 10
   slug: coinrithm-com-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 64.4
+    contract_quality: 72.6
     developer_ergonomics: 27.9
-    discoverability: 68.3
-    operational_transparency: 10.5
+    discoverability: 88.3
+    operational_transparency: 9.5
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,23 +403,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Coinrithm Com Authentication
+  name: CoinRithm Authentication
   slug: coinrithm-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Coinrithm Com Domain Security
+  name: CoinRithm Domain Security
   slug: coinrithm-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coinrithm Com Vulnerability Disclosure
+  name: CoinRithm Vulnerability Disclosure
   slug: coinrithm-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

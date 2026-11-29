@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 33
+- acting_count: 45
   human_in_the_loop: 1
   name: End Close Agentic Access
-  operation_count: 60
+  operation_count: 79
   slug: end-close-agentic-access
-  summary_line: 60 operations · 33 acting · 1 human-in-the-loop
+  summary_line: 79 operations · 45 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.endclose.com/v1
@@ -271,6 +275,11 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/end-close-agentic-access.yml
+- group: other
+  href: https://artifacts.apis.io/end-close/compliance/end-close-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/end-close-compliance.yml
 created: '2026-07-17'
 description: End Close is an automated reconciliation platform for payments companies and other high-volume transaction businesses. Its REST API connects payment processors, bank accounts, and accounting systems, continuously matches transactions across those sources into reconciliations, surfaces exceptions with full context, and automates their resolution using rules and agents. The v1 API covers data streams, records, reconciliations, matches, rules, stories, exceptions, bank accounts and balances, bulk/async ingestion, and webhooks. Backed by Y Combinator.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/end-close.png
@@ -279,14 +288,14 @@ modified: '2026-07-19'
 name: End Close
 nav: Providers
 network: true
-overview: 'End Close publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Account Balances API, Bank Accounts API, Bulk Requests API, and 12 more. Tagged areas include Company, Reconciliation, Payments, Financial Operations, and Accounting.
+overview: 'End Close publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Bank Account Balances API, Bank Accounts API, Bulk Requests API, and 12 more. Tagged areas include Company, Reconciliation, Payments, Financial Operations, and Accounting.
 
 
   The End Close catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  End Close''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 2
+  End Close''s developer surface includes authentication and 22 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -302,23 +311,40 @@ rules:
   slug: end-close-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.4
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 39.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.97
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 61.0
+    contract_quality: 63.1
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 42.7
+    operational_transparency: 16.7
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,8 +360,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 22.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

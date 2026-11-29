@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 210
   human_in_the_loop: 5
-  name: Nimbusnexus Agentic Access
+  name: NimbusNexus Agentic Access
   operation_count: 350
   slug: nimbusnexus-agentic-access
   summary_line: 350 operations · 210 acting · 5 human-in-the-loop
@@ -331,7 +335,7 @@ apis:
   description: The v1:swift:object_storage API from NimbusNexus — 9 operation(s) for v1:swift:object_storage.
   name: NimbusNexus V1:swift:object Storage API
   slug: nimbusnexus-v1-swift-object-storage-api
-artifact_total: 68
+artifact_total: 69
 common:
 - group: agent
   href: https://artifacts.apis.io/nimbusnexus/agentic-access/nimbusnexus-agentic-access.yml
@@ -485,6 +489,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.nimbusnexus.net/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/nimbusnexus/terms/nimbusnexus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nimbusnexus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nimbusnexus/privacy/nimbusnexus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nimbusnexus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nimbusnexus/eligibility/nimbusnexus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nimbusnexus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nimbusnexus/ai-preferences/nimbusnexus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nimbusnexus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nimbusnexus/data-license/nimbusnexus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nimbusnexus-data-license.yml
 coverage:
   checked: '2026-10-18'
   detail: Documentation pages are rendered JavaScript and no OpenAPI or other contract was found.
@@ -495,6 +524,14 @@ coverage:
   state: unreadable
 created: '2026-10-18'
 description: NimbusNexus provides cloud hosting, webhooks, and test inboxes. It offers virtual machines, managed databases, block and object storage, cold archival storage, and a suite of developer tools like JSON formatter, JWT decoder, and a mosaic editor. The platform includes disposable email inboxes for testing, QR code generators, and business tools. With a focus on API‑first services, NimbusNexus enables developers to build, deploy, and monitor applications via robust, API‑accessible infrastructure.
+finops:
+- has_sources: true
+  method: derived
+  name: NimbusNexus Finops
+  primary_unit: seat
+  service_category: ''
+  slug: nimbusnexus-finops
+  template: false
 image: https://www.nimbusnexus.net/og/base-en-1200x630.png
 jsonld:
 - class_count: 120
@@ -506,18 +543,18 @@ modified: '2026-10-18'
 name: NimbusNexus
 nav: Providers
 network: true
-overview: 'NimbusNexus publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including V1:account:2fa API, V1:account API, V1:account:careers Applications API, and 54 more. Tagged areas include Cloud, Hosting, Webhook, Developer Tools, and Storage.
+overview: 'NimbusNexus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including V1:account:2fa API, V1:account API, V1:account:careers Applications API, and 54 more. Tagged areas include Cloud, Hosting, Webhook, Developer Tools, and Storage.
 
 
   The NimbusNexus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NimbusNexus'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
+  NimbusNexus'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 31 more developer resources.'
 plans:
-- name: Nimbusnexus Plans Pricing
+- name: NimbusNexus Plans Pricing
   plan_count: 7
   slug: nimbusnexus-plans-pricing
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -532,29 +569,46 @@ rules:
     warn: 3
   slug: nimbusnexus-rules
 scopes:
-- name: Nimbusnexus Scopes
+- name: NimbusNexus Scopes
   scope_count: 0
   slug: nimbusnexus-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.0
+  band: strong
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 57.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.22
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 65.8
+    artifact_dirs: 36
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 54.9
-    developer_ergonomics: 37.5
+    contract_quality: 56.7
+    developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 27.6
-  previous_composite: 62.0
+    operational_transparency: 42.9
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -570,21 +624,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/nimbusnexus/nimbusnexus-2026-11-03T140218.png
 security:
 - kind: authentication
-  name: Nimbusnexus Authentication
+  name: NimbusNexus Authentication
   slug: nimbusnexus-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Nimbusnexus Domain Security
+  name: NimbusNexus Domain Security
   slug: nimbusnexus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-11-06'
+  score: 59.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 0
@@ -967,6 +971,31 @@ common:
   title: ''
   type: FinOps
   url: finops/birdeye-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/birdeye/terms/birdeye-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/birdeye-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/birdeye/privacy/birdeye-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/birdeye-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/birdeye/compliance/birdeye-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/birdeye-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/birdeye/eligibility/birdeye-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/birdeye-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/birdeye/ai-preferences/birdeye-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/birdeye-ai-preferences.yml
 created: '2026-06-13'
 description: Birdeye is an AI-powered customer experience and reputation management platform for multi-location brands. Its REST API enables developers to manage online reviews across 200+ sites, send surveys, respond to messages, automate review requests, and track reputation metrics including ratings, sentiment trends, and NPS scores. Integrations cover listings, webchat, appointments, payments, social posting, and customer insights.
 examples:
@@ -1537,18 +1566,18 @@ modified: '2026-10-12'
 name: Birdeye
 nav: Providers
 network: true
-overview: 'Birdeye publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation API, Business API, Business Media API, and 24 more. Tagged areas include Reputation Management, Reviews, Customer Experience, Surveys, and Messaging.
+overview: 'Birdeye publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Aggregation API, Business API, Business Media API, and 24 more. Tagged areas include Reputation Management, Reviews, Customer Experience, Surveys, and Messaging.
 
 
   The Birdeye catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Birdeye''s developer surface includes changelog, API reference, getting-started guide, support, authentication, documentation, engineering blog, and 44 more developer resources.'
+  Birdeye''s developer surface includes changelog, API reference, getting-started guide, support, authentication, documentation, engineering blog, and 49 more developer resources.'
 plans:
 - name: Birdeye Plans Pricing
   plan_count: 0
   slug: birdeye-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Birdeye Rate Limits
@@ -1584,23 +1613,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.5
+  composite: 72.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 64.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.46
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 68.1
     developer_ergonomics: 64.3
-    discoverability: 76.7
-    operational_transparency: 73.7
-  previous_composite: 70.6
+    discoverability: 78.3
+    operational_transparency: 69.0
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1617,8 +1663,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

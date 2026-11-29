@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Intakeq Agentic Access
+  name: IntakeQ Agentic Access
   operation_count: 30
   slug: intakeq-agentic-access
   summary_line: 30 operations · 11 acting
@@ -161,7 +165,7 @@ description: IntakeQ is a HIPAA-compliant practice management platform for healt
 finops:
 - has_sources: true
   method: generated
-  name: Intakeq Finops
+  name: IntakeQ Finops
   primary_unit: ''
   service_category: Practice Management Software
   slug: intakeq-finops
@@ -172,7 +176,7 @@ modified: '2026-10-06'
 name: IntakeQ
 nav: Providers
 network: true
-overview: 'IntakeQ publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Clients API, Files API, and 3 more. Tagged areas include Practice Management, Intake Forms, Scheduling, Health and Wellness, and Electronic Health Records.
+overview: 'IntakeQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Appointments API, Clients API, Files API, and 3 more. Tagged areas include Practice Management, Intake Forms, Scheduling, Health and Wellness, and Electronic Health Records.
 
 
   The IntakeQ catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,13 +184,13 @@ overview: 'IntakeQ publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   IntakeQ''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Intakeq Plans Pricing
+- name: IntakeQ Plans Pricing
   plan_count: 4
   slug: intakeq-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Intakeq Rate Limits
+  name: IntakeQ Rate Limits
   slug: intakeq-rate-limits
 rules:
 - authorship: generated
@@ -203,7 +207,24 @@ rules:
   slug: intakeq-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 12.1
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.72
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -213,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.5
+    contract_quality: 50.7
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.8
+    operational_transparency: 7.1
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -232,9 +253,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -242,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/intakeq/intakeq-2026-07-25T222634.png
 security:
 - kind: authentication
-  name: Intakeq Authentication
+  name: IntakeQ Authentication
   slug: intakeq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Intakeq Domain Security
+  name: IntakeQ Domain Security
   slug: intakeq-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: intakeq

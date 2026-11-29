@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API referenced by the provider's website, but no public machine‑readable specification is available.
@@ -115,6 +119,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.0nmcp.com/privacy
+- group: other
+  href: https://artifacts.apis.io/0nmcp-com/privacy/0nmcp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0nmcp-com-privacy-policy.yml
 coverage:
   checked: '2026-10-31'
   detail: The provider's website is a JavaScript-rendered SPA with no machine‑readable API documentation or spec links.
@@ -134,36 +143,53 @@ network: true
 overview: '0nMCP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, White Label, Agency, CRM, and Integration.
 
 
-  0nMCP''s developer surface includes support, engineering blog, and 13 more developer resources.'
-random_paper: 2
+  0nMCP''s developer surface includes support, engineering blog, and 14 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: 0Nmcp Com Rate Limits
+  name: 0nMCP Rate Limits
   slug: 0nmcp-com-rate-limits
 scopes:
-- name: 0Nmcp Com Scopes
+- name: 0nMCP Scopes
   scope_count: 0
   slug: 0nmcp-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.7
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 16.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.03
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 57.1
-    operational_transparency: 11.8
-  previous_composite: 17.7
+    developer_ergonomics: 14.3
+    discoverability: 64.3
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -172,21 +198,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: 0Nmcp Com Authentication
+  name: 0nMCP Authentication
   slug: 0nmcp-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 0Nmcp Com Domain Security
+  name: 0nMCP Domain Security
   slug: 0nmcp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 0nmcp-com

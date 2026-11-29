@@ -18,28 +18,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Statsd Agentic Access
+  name: StatsD Agentic Access
   operation_count: 10
   slug: statsd-agentic-access
   summary_line: 10 operations · 4 acting
@@ -326,6 +330,16 @@ common:
   title: ''
   type: Backend
   url: https://github.com/markkimsal/statsd-elasticsearch-backend
+- group: commercial
+  href: https://artifacts.apis.io/statsd/terms/statsd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/statsd-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/statsd/data-license/statsd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/statsd-data-license.yml
 created: '2024-01-01'
 description: StatsD is the network daemon and UDP-based line protocol for application metrics, originally written at Etsy and now maintained at github.com/statsd/statsd. A StatsD client emits short text packets — counters, gauges, timers, histograms, sets, and meters — to a daemon that aggregates them in memory and flushes derived series to a backend such as Graphite, InfluxDB, Datadog, CloudWatch, or any of 30+ third-party sinks. The wire format is the canonical contract; dozens of language clients and several alternative servers (DogStatsD, Telegraf, gostatsd, brubeck, statsite, Veneur, bioyino) speak it with small, well-documented dialect extensions for tags, histograms, events, and service checks.
 examples:
@@ -342,31 +356,31 @@ examples:
   name: Dogstatsd Tagged Counter Example
   slug: dogstatsd-tagged-counter-example
 - key_count: 5
-  name: Statsd Admin Stats Example
+  name: StatsD Admin Stats Example
   slug: statsd-admin-stats-example
 - key_count: 3
-  name: Statsd Counter Example
+  name: StatsD Counter Example
   slug: statsd-counter-example
 - key_count: 3
-  name: Statsd Counter Sampled Example
+  name: StatsD Counter Sampled Example
   slug: statsd-counter-sampled-example
 - key_count: 3
-  name: Statsd Gauge Delta Example
+  name: StatsD Gauge Delta Example
   slug: statsd-gauge-delta-example
 - key_count: 3
-  name: Statsd Gauge Example
+  name: StatsD Gauge Example
   slug: statsd-gauge-example
 - key_count: 4
-  name: Statsd Histogram Example
+  name: StatsD Histogram Example
   slug: statsd-histogram-example
 - key_count: 3
-  name: Statsd Multi Metric Packet Example
+  name: StatsD Multi Metric Packet Example
   slug: statsd-multi-metric-packet-example
 - key_count: 3
-  name: Statsd Set Example
+  name: StatsD Set Example
   slug: statsd-set-example
 - key_count: 4
-  name: Statsd Timer Example
+  name: StatsD Timer Example
   slug: statsd-timer-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/statsd.png
 json_schemas:
@@ -383,7 +397,7 @@ json_schemas:
   property_count: 0
   slug: statsd-metric-line
 json_structures:
-- name: Statsd Metric Instance Structure
+- name: StatsD Metric Instance Structure
   property_count: 0
   slug: statsd-metric-instance-structure
 jsonld:
@@ -396,14 +410,14 @@ modified: '2026-05-23'
 name: StatsD
 nav: Providers
 network: true
-overview: 'StatsD publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Wire Protocol, DogStatsD Wire Protocol, Configuration API, and 5 more. Tagged areas include Aggregation, Daemon, DogStatsD, Line Protocol, and Metrics.
+overview: 'StatsD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Wire Protocol, DogStatsD Wire Protocol, Configuration API, and 5 more. Tagged areas include Aggregation, Daemon, DogStatsD, Line Protocol, and Metrics.
 
 
   The StatsD catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  StatsD''s developer surface includes GitHub presence, changelog, and 51 more developer resources.'
-random_paper: 11
+  StatsD''s developer surface includes GitHub presence, changelog, and 53 more developer resources.'
+random_paper: 9
 rules:
 - authorship: unmarked
   effective_rule_count: 48
@@ -442,9 +456,31 @@ rules:
   slug: statsd-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 0.87
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.91
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -452,16 +488,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 58.5
+    contract_quality: 62.7
     developer_ergonomics: 26.2
     discoverability: 51.8
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 27.9
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -475,8 +511,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

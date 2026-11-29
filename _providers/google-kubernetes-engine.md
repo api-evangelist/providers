@@ -15,68 +15,57 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 42.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
-  human_in_the_loop: 0
+- acting_count: 126
+  human_in_the_loop: 2
   name: Google Kubernetes Engine Agentic Access
-  operation_count: 23
+  operation_count: 218
   slug: google-kubernetes-engine-agentic-access
-  summary_line: 23 operations · 18 acting
-api_count: 1
+  summary_line: 218 operations · 126 acting · 2 human-in-the-loop
+api_count: 4
 apis:
-- baseURL: https://container.googleapis.com/v1
-  baseurl_source: spec
-  description: The Clusters API from Google Kubernetes Engine — 1 operation(s) for clusters.
-  name: Google Kubernetes Engine Clusters API
-  slug: google-kubernetes-engine-clusters-api
-- baseURL: https://container.googleapis.com
-  baseurl_source: spec
-  description: The Google Kubernetes Engine API API from Google Kubernetes Engine — 15 operation(s) for google kubernetes engine api.
-  name: Google Kubernetes Engine Google Kubernetes Engine API
-  slug: google-kubernetes-engine-google-kubernetes-engine-api-api
-- baseURL: https://container.googleapis.com
-  baseurl_source: spec
-  description: The Operations API from Google Kubernetes Engine — 1 operation(s) for operations.
-  name: Google Kubernetes Engine Operations API
-  slug: google-kubernetes-engine-operations-api
-- baseURL: https://container.googleapis.com
-  baseurl_source: spec
-  description: The ServerConfig API from Google Kubernetes Engine — 1 operation(s) for serverconfig.
-  name: Google Kubernetes Engine ServerConfig API
-  slug: google-kubernetes-engine-serverconfig-api
 - baseURL: https://container.googleapis.com
   baseurl_source: declared
-  description: The Node Pools API from Google Kubernetes Engine — 1 operation(s) for node pools.
-  name: Google Kubernetes Engine Node Pools API
-  slug: google-kubernetes-engine-node-pools-api
-artifact_total: 21
+  description: The Projects API from Google Kubernetes Engine — 169 operation(s) for projects.
+  name: Google Kubernetes Engine Projects API
+  slug: google-kubernetes-engine-projects-api
+artifact_total: 42
+asyncapis:
+- description: ''
+  name: Google Kubernetes Engine Webhooks
+  slug: google-kubernetes-engine-webhooks
 collections:
 - collection_type: open
   name: Google Kubernetes Engine Clusters API
@@ -97,6 +86,118 @@ collections:
   name: Google Kubernetes Engine API
   slug: open-google-kubernetes-engine
 common:
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/rules/google-kubernetes-engine-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-kubernetes-engine-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/json-ld/google-kubernetes-engine-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-kubernetes-engine-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/vocabulary/google-kubernetes-engine-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-kubernetes-engine-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/asyncapi/google-kubernetes-engine-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/google-kubernetes-engine-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/data-model/google-kubernetes-engine-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-kubernetes-engine-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-kubernetes-engine/cli/google-kubernetes-engine-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-kubernetes-engine-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-kubernetes-engine/changelog/google-kubernetes-engine-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-kubernetes-engine-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/errors/google-kubernetes-engine-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-kubernetes-engine-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-kubernetes-engine/conformance/google-kubernetes-engine-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-kubernetes-engine-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-kubernetes-engine/llms/google-kubernetes-engine-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-kubernetes-engine-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-kubernetes-engine/mcp/google-kubernetes-engine-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-kubernetes-engine-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-kubernetes-engine/mcp/google-kubernetes-engine-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-kubernetes-engine-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/google-kubernetes-engine/well-known/google-kubernetes-engine-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-kubernetes-engine-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-kubernetes-engine/hosts/google-kubernetes-engine-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-kubernetes-engine-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-kubernetes-engine/packages/google-kubernetes-engine-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-kubernetes-engine-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-kubernetes-engine/packages/google-kubernetes-engine-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-kubernetes-engine-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S2117149062:1794455836020999
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloud.google.com/docs/get-started
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.cloud.google.com/release-notes
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/filestore/docs/reference/rest
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/filestore/docs/reference/rest
 - group: commercial
   href: https://artifacts.apis.io/google-kubernetes-engine/plans/google-kubernetes-engine-plans-pricing.yml
   title: ''
@@ -189,79 +290,173 @@ json_schemas:
 - name: Google Kubernetes Engine Cluster
   property_count: 14
   slug: gke-cluster
+- name: BackupPlan
+  property_count: 20
+  slug: google-kubernetes-engine-backup-plan
+- name: Backup
+  property_count: 33
+  slug: google-kubernetes-engine-backup
+- name: BareMetalAdminCluster
+  property_count: 29
+  slug: google-kubernetes-engine-bare-metal-admin-cluster
+- name: BareMetalCluster
+  property_count: 33
+  slug: google-kubernetes-engine-bare-metal-cluster
+- name: Cluster
+  property_count: 87
+  slug: google-kubernetes-engine-cluster
+- name: ListLocationsResponse
+  property_count: 2
+  slug: google-kubernetes-engine-list-locations-response
+- name: ListMembershipFeaturesResponse
+  property_count: 3
+  slug: google-kubernetes-engine-list-membership-features-response
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-kubernetes-engine-list-operations-response
+- name: Location
+  property_count: 5
+  slug: google-kubernetes-engine-location
+- name: MembershipFeature
+  property_count: 8
+  slug: google-kubernetes-engine-membership-feature
+- name: NodePool
+  property_count: 25
+  slug: google-kubernetes-engine-node-pool
+- name: Operation
+  property_count: 15
+  slug: google-kubernetes-engine-operation
+- name: Policy
+  property_count: 4
+  slug: google-kubernetes-engine-policy
+- name: RestorePlan
+  property_count: 13
+  slug: google-kubernetes-engine-restore-plan
+- name: Restore
+  property_count: 20
+  slug: google-kubernetes-engine-restore
+- name: SetLabelsRequest
+  property_count: 6
+  slug: google-kubernetes-engine-set-labels-request
+- name: SetMonitoringServiceRequest
+  property_count: 5
+  slug: google-kubernetes-engine-set-monitoring-service-request
+- name: UpdateNodePoolRequest
+  property_count: 42
+  slug: google-kubernetes-engine-update-node-pool-request
+- name: VmwareAdminCluster
+  property_count: 30
+  slug: google-kubernetes-engine-vmware-admin-cluster
+- name: VmwareCluster
+  property_count: 33
+  slug: google-kubernetes-engine-vmware-cluster
+- name: VmwareNodePool
+  property_count: 15
+  slug: google-kubernetes-engine-vmware-node-pool
+- name: VolumeBackup
+  property_count: 15
+  slug: google-kubernetes-engine-volume-backup
+jsonld:
+- class_count: 120
+  name: Google Kubernetes Engine Context
+  property_count: 422
+  slug: google-kubernetes-engine-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at container.googleapis.com requiring OAuth; 25 tools listed.
+  name: Google Kubernetes Engine MCP server
+  slug: google-kubernetes-engine-mcp-server
 modified: '2026-09-16'
 name: Google Kubernetes Engine
 nav: Providers
 network: true
-overview: 'Google Kubernetes Engine publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Google Kubernetes Engine API, Operations API, and 2 more. Tagged areas include Cloud-Native, Containers, Google Cloud, Kubernetes, and Managed Service.
+overview: 'Google Kubernetes Engine publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Projects API. Tagged areas include Cloud-Native, Containers, Google Cloud, Kubernetes, and Managed Service.
 
 
-  The Google Kubernetes Engine catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Kubernetes Engine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Google Kubernetes Engine''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, support, and 11 more developer resources.'
+  Google Kubernetes Engine''s developer surface includes CLI, changelog, sandbox, getting-started guide, API reference, authentication, documentation, and 34 more developer resources.'
 plans:
 - name: Google Kubernetes Engine Plans Pricing
   plan_count: 3
   slug: google-kubernetes-engine-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Google Kubernetes Engine Rate Limits
   slug: google-kubernetes-engine-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Kubernetes Engine API Rules
-  rule_count: 50
+  rule_count: 64
   severity_counts:
-    error: 48
+    error: 54
     hint: 0
     info: 1
-    warn: 1
+    warn: 9
   slug: google-kubernetes-engine-rules
 scopes:
 - name: Google Kubernetes Engine Scopes
-  scope_count: 1
+  scope_count: 3
   slug: google-kubernetes-engine-scopes
-  summary_line: 1 scope · authorizationCode
+  summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 39.3
+  band: strong
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.76
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.9
+    artifact_dirs: 37
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.1
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
-    contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 40.5
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 39.3
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 74.8
+    developer_ergonomics: 78.6
+    discoverability: 80.0
+    operational_transparency: 57.1
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 12.5
+      total: 8
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -271,7 +466,7 @@ security:
 - kind: authentication
   name: Google Kubernetes Engine Authentication
   slug: google-kubernetes-engine-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Kubernetes Engine Domain Security
   slug: google-kubernetes-engine-domain-security

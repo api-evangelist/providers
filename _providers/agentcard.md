@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 72.3
-  scored_at: '2026-11-06'
+  score: 71.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 14
   human_in_the_loop: 0
   name: Agentcard Agentic Access
-  operation_count: 21
+  operation_count: 22
   slug: agentcard-agentic-access
-  summary_line: 21 operations · 15 acting
+  summary_line: 22 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: https://api.agentcard.sh
@@ -289,11 +293,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/agentcard-connect-and-verify.arazzo.yml
-- group: design
-  href: https://artifacts.apis.io/agentcard/arazzo/agentcard-fund-wallet.arazzo.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentcard/terms/agentcard-terms-of-service.yml
   title: ''
-  type: Arazzo
-  url: arazzo/agentcard-fund-wallet.arazzo.yml
+  type: UsageTerms
+  url: terms/agentcard-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentcard/privacy/agentcard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentcard-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentcard/eligibility/agentcard-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentcard-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentcard/ai-preferences/agentcard-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentcard-ai-preferences.yml
 created: '2026-07-17'
 description: 'Agentcard is a Y Combinator (Summer 2026) startup building card-issuing payments infrastructure for AI agents. It issues virtual Visa cards that are funded with a fixed USD amount and close after their first charge, giving agents scoped, single-use spending power with hard budget limits and no overdraft risk. Access is available three ways over one host: a REST v2 API, a hosted Model Context Protocol (MCP) server, and first-party CLIs. There are two products: Personal (an individual gives their own agent a card, funded via Apple Pay / Google Pay) and Companies ("Connect with Agentcard" — a platform issues cards to many users through OAuth 2.1 + PKCE). The platform covers user connect, identity verification (KYC), wallet funding, withdrawals, virtual card creation, transactions, and merchant shopping (buy) with HMAC-signed webhooks and a sandbox mode split from live by credential.'
 image: https://www.agentcard.sh/favicon.ico
@@ -306,13 +325,13 @@ modified: '2026-07-17'
 name: Agentcard
 nav: Providers
 network: true
-overview: 'Agentcard publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Connect API, Identity verification API, and 2 more. Tagged areas include Company, Payments, Virtual Cards, Card Issuing, and AI Agents.
+overview: 'Agentcard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Connect API, Identity verification API, and 2 more. Tagged areas include Company, Payments, Virtual Cards, Card Issuing, and AI Agents.
 
 
   The Agentcard catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Agentcard''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 34 more developer resources.'
+  Agentcard''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 37 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -329,23 +348,40 @@ rules:
   slug: agentcard-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.34
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 61.4
+    contract_quality: 63.3
     developer_ergonomics: 90.5
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 54.6
+    operational_transparency: 31.0
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +397,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

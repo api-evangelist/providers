@@ -9,38 +9,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 11.0
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Altairworld Com Agentic Access
+  name: Altair AI Agentic Access
   operation_count: 1
   slug: altairworld-com-agentic-access
   summary_line: 1 operation
@@ -134,6 +106,26 @@ common:
   title: ''
   type: Support
   url: https://altairworld.com/enquiry
+- group: commercial
+  href: https://artifacts.apis.io/altairworld-com/terms/altairworld-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altairworld-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altairworld-com/privacy/altairworld-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altairworld-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altairworld-com/eligibility/altairworld-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altairworld-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/altairworld-com/ai-preferences/altairworld-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/altairworld-com-ai-preferences.yml
 created: '2026-11-01'
 description: Altair AI is a financial and AI consulting firm based in the San Francisco Bay Area. They provide market research, AI tool integration, and custom AI workspaces backed by proprietary equity research and market indicators. Their services help teams read markets and deploy AI solutions, offering research agents, indicators, and a workspace platform for AI-driven workflows.
 image: https://altairworld.com/og-image.png
@@ -142,7 +134,7 @@ mcp_servers:
 - description: Remote MCP server at altairworld.com.
   name: Altair AI MCP Server
   slug: altairworld-com-mcp-yml
-modified: '2026-11-01'
+modified: '2026-11-09'
 name: Altair AI
 nav: Providers
 network: true
@@ -152,8 +144,8 @@ overview: 'Altair AI is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Altair AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Altair AI''s developer surface includes documentation, getting-started guide, support, and 15 more developer resources.'
-random_paper: 17
+  Altair AI''s developer surface includes documentation, getting-started guide, support, and 19 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -167,46 +159,9 @@ rules:
     info: 1
     warn: 1
   slug: altairworld-com-rules
-score:
-  band: emerging
-  composite: 14.9
-  coverage:
-    artifact_dirs: 13
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 0.0
-    developer_ergonomics: 24.3
-    discoverability: 65.0
-    operational_transparency: 0.0
-  previous_composite: 21.2
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    mcp: unknown
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Securities & Market Data
-    regime_id: securities_market_data
-    score: 12.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: domain-security
-  name: Altairworld Com Domain Security
+  name: Altair AI Domain Security
   slug: altairworld-com-domain-security
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 1

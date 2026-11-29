@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.goledge.io
@@ -217,6 +221,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ledge/terms/ledge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ledge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ledge/privacy/ledge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ledge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ledge/compliance/ledge-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ledge-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ledge/eligibility/ledge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ledge-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ledge/data-license/ledge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ledge-data-license.yml
 created: '2026-07-17'
 description: 'Ledge is an AI-powered close management, reconciliation and payment-operations platform for finance teams. It centralizes transaction and payment data from a company''s entire stack — banks, payment service providers, ERPs, billing systems, data warehouses and file feeds — and automates the work on top of it: multiway transaction matching, account and payment reconciliation, automated cash application, flux analysis, working papers, and journal entries posted back to the ERP with review and approval built in. Its Agent Studio lets teams build AI agents that execute close-checklist tasks, with human-in-the-loop review, rationale, and a queryable audit trail. Ledge exposes a REST API over its Sources and Transactions data, authorized with OAuth 2.0 client credentials. Founded in 2022, the company raised a $9M seed round led by NEA with participation from Vertex Ventures, FJ Labs and Picus Capital.'
 finops:
@@ -239,12 +268,12 @@ overview: 'Ledge is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Ledge catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ledge''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 27 more developer resources.'
+  Ledge''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 32 more developer resources.'
 plans:
 - name: Ledge Plans Pricing
   plan_count: 3
   slug: ledge-plans-pricing
-random_paper: 9
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -265,9 +294,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.1
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.9
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -275,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 17.2
+    contract_quality: 20.6
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 51.1
+    operational_transparency: 40.5
+  previous_composite: 51.9
   provenance:
     conformance: first-party
     contracts:
@@ -301,8 +347,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -55,21 +59,80 @@ apis:
   baseurl_source: declared
   description: The Albums API from Vimeo — 2 operation(s) for albums.
   name: Vimeo Albums API
+  phrasing_intents:
+  - id: listUserAlbums
+    intent: List a user's albums
+    question: Which albums has a user created?
+  - id: createUserAlbum
+    intent: Create an album for a user
+    question: How do I create a new album for a user?
+  - id: getUserAlbum
+    intent: Get one of a user's albums
+    question: What are the details of a single album?
+  - id: deleteUserAlbum
+    intent: Delete an album
+    question: How do I delete an album?
+  phrasing_ops: 4
   slug: vimeo-albums-api
 - baseURL: https://api.vimeo.com
   baseurl_source: declared
   description: The Channels API from Vimeo — 3 operation(s) for channels.
   name: Vimeo Channels API
+  phrasing_intents:
+  - id: listChannels
+    intent: List channels
+    question: Which channels exist on my Vimeo account?
+  - id: getChannel
+    intent: Get a channel
+    question: How do I view the details of one channel?
+  - id: listChannelVideos
+    intent: List videos in a channel
+    question: Which videos are in a particular channel?
+  phrasing_ops: 3
   slug: vimeo-channels-api
 - baseURL: https://api.vimeo.com
   baseurl_source: declared
   description: The Users API from Vimeo — 2 operation(s) for users.
   name: Vimeo Users API
+  phrasing_intents:
+  - id: getAuthenticatedUser
+    intent: Get the user behind the access token
+    question: Which Vimeo user is my access token signed for?
+  - id: editAuthenticatedUser
+    intent: Edit the user behind the access token
+    question: Can I update my own profile details?
+  - id: getUser
+    intent: Get another Vimeo user
+    question: Can I look up a user by their ID?
+  phrasing_ops: 3
   slug: vimeo-users-api
 - baseURL: https://api.vimeo.com
   baseurl_source: declared
   description: The Videos API from Vimeo — 3 operation(s) for videos.
   name: Vimeo Videos API
+  phrasing_intents:
+  - id: listMyVideos
+    intent: List my videos
+    question: Which videos have I uploaded to Vimeo?
+  - id: uploadVideo
+    intent: Upload a video
+    question: How do I upload a video to my own account?
+  - id: listUserVideos
+    intent: List another user's videos
+    question: Can I list the videos a different user has uploaded?
+  - id: uploadUserVideo
+    intent: Upload a video for another user
+    question: Can I upload a video on behalf of a different user?
+  - id: getVideo
+    intent: Get a video
+    question: How do I look up one video by its ID?
+  - id: editVideo
+    intent: Edit a video
+    question: Can I change the title or description of an existing video?
+  - id: deleteVideo
+    intent: Delete a video
+    question: How do I delete a video from my account?
+  phrasing_ops: 7
   slug: vimeo-videos-api
 artifact_total: 18
 collections:
@@ -166,14 +229,14 @@ modified: '2026-05-30'
 name: Vimeo
 nav: Providers
 network: true
-overview: 'Vimeo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Albums API, Channels API, and 2 more. Tagged areas include Video, Streaming, Video Hosting, Live Streaming, and Media.
+overview: 'Vimeo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Webhooks, Albums API, Channels API, and 2 more. Tagged areas include Video, Streaming, Video Hosting, Live Streaming, and Media.
 
 
   The Vimeo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Vimeo''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 9 more developer resources.'
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -194,9 +257,26 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 38.4
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.04
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -204,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 53.2
+    contract_quality: 54.8
     developer_ergonomics: 45.2
     discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 38.4
+    operational_transparency: 14.3
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -225,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

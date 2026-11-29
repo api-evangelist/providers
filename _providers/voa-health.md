@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://integration.voa.health/v1
-  baseurl_source: declared
+- baseURL: https://api.voa.health
+  baseurl_source: contract
   description: The Authentication API from VOA Health — 1 operation(s) for authentication.
   name: VOA Health Authentication API
   slug: voa-health-authentication-api
@@ -60,6 +64,11 @@ collections:
   name: Voa Integration Identify Authentication RNDS API
   slug: open-voa-health-rnds-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/voa-health/mcp/voa-health-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/voa-health-hosted-mcp.yml
 - group: company
   title: ''
   type: Website
@@ -186,8 +195,8 @@ overview: 'VOA Health publishes 2 API contracts indexed on the [APIs.io](https:/
   The VOA Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VOA Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 17 more developer resources.'
-random_paper: 17
+  VOA Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 18 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -203,9 +212,26 @@ rules:
   slug: voa-health-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 12.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.38
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -213,11 +239,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 14.5
+    contract_quality: 16.8
     developer_ergonomics: 66.1
-    discoverability: 73.2
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -226,7 +252,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 32.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.4
   provenance:
     conformance: first-party
     contracts:
@@ -234,7 +266,7 @@ score:
       derived: 2
       marker_coverage: 100.0
       total: 2
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -245,9 +277,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -255,11 +287,11 @@ score:
 screenshot: https://apis.io/screenshots/voa-health/voa-health-2026-09-02T170203.png
 security:
 - kind: authentication
-  name: Voa Health Authentication
+  name: VOA Health Authentication
   slug: voa-health-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Voa Health Domain Security
+  name: VOA Health Domain Security
   slug: voa-health-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

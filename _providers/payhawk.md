@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful API for programmatic access to Payhawk spend management features including expenses, corporate cards, transactions, employees, custom fields, fund accounts, bank statements, and webhook subscr
@@ -116,6 +120,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/payhawk-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/payhawk/compliance/payhawk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/payhawk-compliance.yml
 created: 2026-06-12
 description: Payhawk is a spend management platform that enables finance teams to issue corporate cards, capture and manage expenses, process invoices, enforce budget controls, and integrate with ERP and accounting systems. The platform serves businesses across Europe, the US, and the UK in over 32 countries. Payhawk exposes a RESTful Developer API at https://api.payhawk.io/api/v3 that allows custom integrations over expenses, transactions, cards, employees, custom fields, fund accounts, and bank statements. The API is authenticated via API key, supports real-time webhooks for event-driven automation, and is rate-limited to 15 requests per second. The API is free to use for all Payhawk account holders, with no separate developer tier required.
 finops:
@@ -137,7 +146,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.payhawk.com over HTTP.
   name: Payhawk MCP Server
   slug: payhawk
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Payhawk
 nav: Providers
 network: true
@@ -147,21 +156,32 @@ overview: 'Payhawk is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Payhawk catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Payhawk''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
+  Payhawk''s developer surface includes documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Payhawk Plans Pricing
   plan_count: 3
   slug: payhawk-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Payhawk Rate Limits
   slug: payhawk-rate-limits
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    base: 25.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.35
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
@@ -169,13 +189,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 28.6
-    discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 24.7
+    discoverability: 75.0
+    operational_transparency: 31.0
+  previous_composite: 26.4
   provenance:
     mcp: first-party
   regulatory:
@@ -184,8 +204,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

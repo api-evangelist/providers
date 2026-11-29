@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Parsable Connected Worker platform
@@ -89,6 +93,26 @@ common:
   title: ''
   type: Website
   url: https://caisoft.com/product/parsable-connected-worker/
+- group: commercial
+  href: https://artifacts.apis.io/caisoft-com/terms/caisoft-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caisoft-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caisoft-com/privacy/caisoft-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caisoft-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caisoft-com/eligibility/caisoft-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caisoft-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/caisoft-com/data-license/caisoft-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/caisoft-com-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Docs pages redirect to captcha challenges preventing access to OpenAPI specs.
@@ -110,27 +134,38 @@ network: true
 overview: 'Parsable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Connected Worker, Artificial Intelligence, and Frontline.
 
 
-  Parsable''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 5
+  Parsable''s developer surface includes support, engineering blog, and 12 more developer resources.'
+random_paper: 17
 score:
-  band: minimal
-  composite: 9.2
+  band: emerging
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 13.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 12.5
+  previous_composite: 13.5
   provenance:
     mcp: derived
   regulatory:
@@ -138,9 +173,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/caisoft-com/caisoft-com-2026-11-03T122943.png
 security:
 - kind: domain-security
-  name: Caisoft Com Domain Security
+  name: Parsable Domain Security
   slug: caisoft-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: caisoft-com

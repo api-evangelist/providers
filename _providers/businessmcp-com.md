@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -39,21 +42,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-11-06'
+  score: 58.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
-  human_in_the_loop: 2
-  name: Businessmcp Com Agentic Access
+  human_in_the_loop: 0
+  name: BusinessMCP Agentic Access
   operation_count: 103
   slug: businessmcp-com-agentic-access
-  summary_line: 103 operations · 69 acting · 2 human-in-the-loop
+  summary_line: 103 operations · 69 acting
 api_count: 2
 apis:
 - baseURL: https://businessmcp.com/api/hub/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The account API from BusinessMCP — 6 operation(s) for account.
   name: BusinessMCP Account API
   slug: businessmcp-com-account-api
@@ -84,6 +89,7 @@ apis:
   slug: businessmcp-com-export-api
 - baseURL: https://businessmcp.com/api/hub/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The free API from BusinessMCP — 3 operation(s) for free.
   name: BusinessMCP Free API
   slug: businessmcp-com-free-api
@@ -94,6 +100,7 @@ apis:
   slug: businessmcp-com-ip-api
 - baseURL: https://businessmcp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Key scope and this document.
   name: BusinessMCP Meta API
   slug: businessmcp-com-meta-api
@@ -124,6 +131,7 @@ apis:
   slug: businessmcp-com-technology-api
 - baseURL: https://businessmcp.com/api/hub/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tools API from BusinessMCP — 1 operation(s) for tools.
   name: BusinessMCP Tools API
   slug: businessmcp-com-tools-api
@@ -147,7 +155,7 @@ apis:
   description: The visibility API from BusinessMCP — 2 operation(s) for visibility.
   name: BusinessMCP Visibility API
   slug: businessmcp-com-visibility-api
-artifact_total: 36
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/businessmcp-com/agentic-access/businessmcp-com-agentic-access.yml
@@ -292,6 +300,31 @@ common:
   title: ''
   type: Website
   url: https://businessmcp.com/
+- group: commercial
+  href: https://artifacts.apis.io/businessmcp-com/terms/businessmcp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/businessmcp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/businessmcp-com/privacy/businessmcp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/businessmcp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/businessmcp-com/compliance/businessmcp-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/businessmcp-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/businessmcp-com/eligibility/businessmcp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/businessmcp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/businessmcp-com/ai-preferences/businessmcp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/businessmcp-com-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -303,6 +336,14 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: BusinessMCP provides an AI-driven marketing and sales automation platform that offers AI SDR, retargeting, A/B testing, and AI business intelligence. The open-source MCP gateway enables businesses to automate marketing and sales processes with intelligent automation, enhancing efficiency and insight across campaigns.
+finops:
+- has_sources: true
+  method: derived
+  name: BusinessMCP Finops
+  primary_unit: seat
+  service_category: ''
+  slug: businessmcp-com-finops
+  template: false
 image: https://businessmcp.com/opengraph-image?802f0f0954d3d6a0
 json_schemas:
 - name: fp_ai_visibility_probe
@@ -336,15 +377,15 @@ modified: '2026-11-03'
 name: BusinessMCP
 nav: Providers
 network: true
-overview: 'BusinessMCP publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assistant API, Companies API, and 16 more. Tagged areas include Company, Artificial Intelligence, Marketing, Sales, and Automation.
+overview: 'BusinessMCP publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Assistant API, Companies API, and 16 more. Tagged areas include Company, Artificial Intelligence, Marketing, Sales, and Automation.
 
 
   The BusinessMCP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BusinessMCP''s developer surface includes support, pricing, documentation, getting-started guide, API reference, authentication, and 25 more developer resources.'
+  BusinessMCP''s developer surface includes support, pricing, documentation, getting-started guide, API reference, authentication, and 30 more developer resources.'
 plans:
-- name: Businessmcp Com Plans Pricing
+- name: BusinessMCP Plans Pricing
   plan_count: 5
   slug: businessmcp-com-plans-pricing
 random_paper: 0
@@ -362,22 +403,47 @@ rules:
     warn: 9
   slug: businessmcp-com-rules
 score:
-  band: developing
-  composite: 48.8
+  band: exemplar
+  composite: 69.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 61.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.18
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.8
+    artifact_dirs: 34
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 64.6
-    developer_ergonomics: 30.4
-    discoverability: 67.0
-    operational_transparency: 5.3
+    contract_quality: 72.3
+    developer_ergonomics: 47.0
+    discoverability: 85.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -397,28 +463,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 61.1
 security:
 - kind: authentication
-  name: Businessmcp Com Authentication
+  name: BusinessMCP Authentication
   slug: businessmcp-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Businessmcp Com Domain Security
+  name: BusinessMCP Domain Security
   slug: businessmcp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Businessmcp Com Vulnerability Disclosure
+  name: BusinessMCP Vulnerability Disclosure
   slug: businessmcp-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Businessmcp Com Trust Center
+  name: BusinessMCP Trust Center
   slug: businessmcp-com-trust-center
   summary_line: PCI DSS, GDPR
 skill_count: 2

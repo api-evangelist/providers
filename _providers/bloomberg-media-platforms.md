@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Access Bloomberg's real-time financial news, market reports, and editorial content through Bloomberg's news data feeds. Available to Bloomberg Terminal subscribers and enterprise data license clients.
@@ -46,8 +50,42 @@ apis:
 - description: Content distribution API for Bloomberg's editorial content including articles, video clips, and multimedia from Bloomberg.com, Bloomberg Businessweek, and other Bloomberg media properties.
   name: Bloomberg Media API
   slug: bloomberg-media-api
-artifact_total: 16
+artifact_total: 17
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-media-platforms/well-known/bloomberg-media-platforms-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-media-platforms-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-media-platforms/well-known/bloomberg-media-platforms-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-media-platforms-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-media-platforms/well-known/bloomberg-media-platforms-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-media-platforms-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-media-platforms/hosts/bloomberg-media-platforms-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-media-platforms-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-media-platforms/vendors/bloomberg-media-platforms-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-media-platforms-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-media-platforms/security/bloomberg-media-platforms-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-media-platforms-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-media-platforms/plans/bloomberg-media-platforms-plans-pricing.yml
   title: ''
@@ -100,6 +138,26 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-media-platforms/terms/bloomberg-media-platforms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-media-platforms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-media-platforms/eligibility/bloomberg-media-platforms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-media-platforms-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-media-platforms/ai-preferences/bloomberg-media-platforms-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-media-platforms-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-media-platforms/data-license/bloomberg-media-platforms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-media-platforms-data-license.yml
 created: '2024-01-01'
 description: Bloomberg Media Platforms encompass Bloomberg's digital news and content distribution channels including Bloomberg.com, Bloomberg Businessweek, Bloomberg Markets, Bloomberg Technology, Bloomberg Opinion, and Bloomberg Quicktake. Bloomberg provides news APIs for distributing financial news, market data updates, and editorial content to institutional clients and media partners.
 features:
@@ -132,43 +190,55 @@ network: true
 overview: 'Bloomberg Media Platforms is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Media, News, Financial News, Digital Media, and Bloomberg.com.
 
 
-  Bloomberg Media Platforms'' developer surface includes developer portal, documentation, support, and 9 more developer resources.'
+  Bloomberg Media Platforms'' developer surface includes developer portal, documentation, support, and 20 more developer resources.'
 plans:
 - name: Bloomberg Media Platforms Plans Pricing
   plan_count: 3
   slug: bloomberg-media-platforms-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Bloomberg Media Platforms Rate Limits
   slug: bloomberg-media-platforms-rate-limits
 score:
   band: emerging
-  composite: 17.4
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 21.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 14
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 17.4
+    discoverability: 67.9
+    operational_transparency: 21.4
+  previous_composite: 20.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,6 +250,10 @@ security:
   name: Bloomberg Media Platforms Domain Security
   slug: bloomberg-media-platforms-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Media Platforms Vulnerability Disclosure
+  slug: bloomberg-media-platforms-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-media-platforms
 tags:
 - Media

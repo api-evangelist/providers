@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ethereum-compatible JSON-RPC endpoint for the 0G Chain mainnet ("Aristotle", chain ID 16661), an AI-focused Layer 1 with sub-second finality. Standard EVM methods (eth_chainId, eth_call, eth_sendRawTr
@@ -307,6 +311,31 @@ common:
   title: ''
   type: Whitepaper
   url: https://cdn.jsdelivr.net/gh/0glabs/0g-doc/static/whitepaper.pdf
+- group: commercial
+  href: https://artifacts.apis.io/0g-labs/terms/0g-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0g-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0g-labs/privacy/0g-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0g-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0g-labs/eligibility/0g-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0g-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/0g-labs/ai-preferences/0g-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/0g-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/0g-labs/data-license/0g-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/0g-labs-data-license.yml
 created: '2026-08-05'
 description: '0G Labs builds 0G (Zero Gravity), a decentralized AI operating system (deAIOS) that packages four modular layers into one stack: 0G Chain, an EVM-compatible Layer 1 with sub-second finality (mainnet "Aristotle", chain ID 16661); 0G Storage, a decentralized storage network for large AI datasets addressed by Merkle root hash and reachable through an indexer service, Go/TypeScript SDKs and a CLI; 0G DA, a data-availability layer using erasure coding and KZG commitments that OP Stack, Arbitrum Nitro and AVS rollups can settle against; and the 0G Compute Network, a decentralized GPU marketplace where every inference provider runs inside a TEE and attests to the model it serves. The developer-facing API is the 0G Compute Router at router-api.0g.ai — an OpenAI- and Anthropic-compatible gateway in front of the whole provider network, with a published OpenAPI 3.0 covering chat completions, the Anthropic messages shape, image generation and edits (sync and async), audio transcription,
   video generation, model and provider catalogs, routing preview, account balance and usage, and API-key management. Authentication splits into billable `sk-` API keys for inference and scope-limited `mk-` management keys for account and key administration.'
@@ -316,14 +345,14 @@ modified: '2026-10-06'
 name: 0G Labs
 nav: Providers
 network: true
-overview: '0G Labs publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Key API, Inference API, and 6 more. Tagged areas include Artificial Intelligence, Inference, LLM, GPU Compute, and Decentralized Compute.
+overview: '0G Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, API Key API, Inference API, and 6 more. Tagged areas include Artificial Intelligence, Inference, LLM, GPU Compute, and Decentralized Compute.
 
 
   The 0G Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  0G Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 38 more developer resources.'
-random_paper: 14
+  0G Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 43 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: 0G Labs Rate Limits
@@ -343,9 +372,26 @@ rules:
   slug: 0g-labs-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.71
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -353,13 +399,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 47.6
+    contract_quality: 54.2
     developer_ergonomics: 85.7
     discoverability: 64.3
-    operational_transparency: 42.1
-  previous_composite: 50.4
+    operational_transparency: 40.5
+  previous_composite: 52.7
   provenance:
     conformance: derived
     contracts:
@@ -374,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

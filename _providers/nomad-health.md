@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,14 +37,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://nomadhealth.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Default namespace
   name: Nomad Health Default API
   slug: nomad-health-default-api
@@ -161,6 +166,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nomad-health-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/nomad-health/terms/nomad-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nomad-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nomad-health/eligibility/nomad-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nomad-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nomad-health/ai-preferences/nomad-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nomad-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nomad-health/data-license/nomad-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nomad-health-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/nomad-health/privacy/nomad-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nomad-health-privacy-policy.yml
 created: '2026-08-04'
 description: Nomad Health operates a digital marketplace for healthcare travel staffing, connecting travel nurses, allied health professionals and other clinicians directly with healthcare facilities across all fifty U.S. states. The two-sided platform lets clinicians search and apply for travel assignments with transparency on pay rate, shift structure and requirements, while facilities post open positions and manage hiring through a cloud-based system; Nomad Navigators support clinicians through credentialing, onboarding and on-assignment needs. Nomad Health holds the Joint Commission Gold Seal of Approval for Travel Nursing Accreditation and reports more than 400,000 registered clinicians across 50-plus specialties spanning nursing, cath lab, laboratory, occupational therapy, physical therapy, radiology, respiratory therapy, sonography, speech language pathology and surgical technology. The company runs no public developer program, but serves a live Swagger 2.0 contract and a Swagger
   UI from its production application host covering job search, applications, credentialing, placements, facilities and messaging.
@@ -170,14 +200,14 @@ modified: '2026-08-04'
 name: Nomad Health
 nav: Providers
 network: true
-overview: 'Nomad Health publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Default API. Tagged areas include Company, Healthcare, Staffing, Job, and Marketplace.
+overview: 'Nomad Health publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Default API. Tagged areas include Company, Healthcare, Staffing, Job, and Marketplace.
 
 
   The Nomad Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nomad Health''s developer surface includes API reference, engineering blog, support, signup flow, authentication, and 19 more developer resources.'
-random_paper: 2
+  Nomad Health''s developer surface includes API reference, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -193,9 +223,26 @@ rules:
   slug: nomad-health-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.97
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -203,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 36.0
+    contract_quality: 39.2
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 33.9
+    operational_transparency: 4.8
+  previous_composite: 36.0
   provenance:
     conformance: derived
     contracts:
@@ -224,9 +271,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

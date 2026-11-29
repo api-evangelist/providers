@@ -75,10 +75,10 @@ created: '2025-01-01'
 description: The Resource Description Framework (RDF) is a W3C standard for representing information about resources on the web. RDF is the foundation for linked data and the semantic web, providing a graph-based data model where statements are expressed as subject-predicate-object triples. It enables interoperability between systems by using IRIs to identify resources and relationships, supporting multiple serialization formats including RDF/XML, Turtle, N-Triples, N-Quads, TriG, and JSON-LD. RDF 1.1 is a W3C Recommendation (2014). RDF 1.2 is a Candidate Recommendation (2026) adding triple terms (RDF-star) and directional language-tagged strings.
 examples:
 - key_count: 1
-  name: Rdf Graph Example
+  name: RDF Graph Example
   slug: rdf-graph-example
 - key_count: 4
-  name: Rdf Triple Example
+  name: RDF Triple Example
   slug: rdf-triple-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rdf.png
 json_schemas:
@@ -92,10 +92,10 @@ json_schemas:
   property_count: 3
   slug: rdf-triple
 json_structures:
-- name: Rdf Graph Structure
+- name: RDF Graph Structure
   property_count: 0
   slug: rdf-graph-structure
-- name: Rdf Triple Structure
+- name: RDF Triple Structure
   property_count: 0
   slug: rdf-triple-structure
 jsonld:

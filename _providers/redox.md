@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Redox's modern FHIR API for exchanging clinical and administrative healthcare data across the Redox network using HL7 FHIR resources and notifications, authenticated with OAuth2.
@@ -306,6 +310,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/redox-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/redox/terms/redox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/redox/privacy/redox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/redox/compliance/redox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/redox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/redox/eligibility/redox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/redox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/redox/ai-preferences/redox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/redox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/redox/data-license/redox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redox-data-license.yml
 created: '2026-07-17'
 description: Redox is a healthcare data interoperability platform, founded in 2014 and headquartered in Madison, Wisconsin, that enables secure, real-time exchange of clinical and administrative data across the healthcare ecosystem. Through a single API and a network of 100+ EHR connections and 12,000+ connected healthcare organizations, Redox lets digital health vendors, providers, payers, EHRs, and life-sciences companies integrate once and reach the entire network. The platform offers a modern FHIR API, the legacy Redox Data Model (Redox Messages) event-based API, and a Platform API for managing organizations, sources, and destinations. Redox is HITRUST r2 and SOC 2 Type 2 certified and HIPAA, GDPR, and CCPA aligned, processing tens of billions of healthcare transactions annually.
 features:
@@ -390,12 +424,12 @@ overview: 'Redox is listed with 5 APIs on the [APIs.io](https://apis.io/) networ
   The Redox catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Redox''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 48 more developer resources.'
+  Redox''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 54 more developer resources.'
 plans:
 - name: Redox Plans Pricing
   plan_count: 1
   slug: redox-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Redox Rate Limits
@@ -407,9 +441,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.0
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.34
+      facet: regulatory
+      mean: 12.1
+      score: 47.7
+      weight: 0.15
+    base: 55.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.89
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 51.0
     catalog_earned_first_party: 16.0
     catalog_gap: 64.0
@@ -417,12 +462,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -430,7 +475,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.0
+  previous_composite: 60.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -448,8 +493,8 @@ score:
     regime: Health
     regime_id: health
     score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
-    idempotency: false
-    mcp_server: false
+    event_surface_described: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 145
-  human_in_the_loop: 6
+- acting_count: 148
+  human_in_the_loop: 5
   name: Oracle Database Agentic Access
-  operation_count: 401
+  operation_count: 407
   slug: oracle-database-agentic-access
-  summary_line: 401 operations · 145 acting · 6 human-in-the-loop
+  summary_line: 407 operations · 148 acting · 5 human-in-the-loop
 api_count: 3
 apis:
 - description: MongoDB-compatible API for Oracle Database.
@@ -96,11 +101,6 @@ apis:
   description: Database tables, views, columns, indexes, and object metadata
   name: Oracle Database Data Dictionary API
   slug: oracle-database-data-dictionary-api
-- baseURL_template: https://database.{region}.oraclecloud.com/20160918
-  baseurl_source: spec_template
-  description: Manage Data Guard associations for high availability
-  name: Oracle Database Data Guard API
-  slug: oracle-database-data-guard-api
 - baseURL_template: https://{host}:{port}/ords
   baseurl_source: spec_template
   description: High-speed data and metadata export/import operations
@@ -161,11 +161,6 @@ apis:
   description: SQL performance analysis, execution plans, and active session history
   name: Oracle Database Performance API
   slug: oracle-database-performance-api
-- baseURL_template: https://database.{region}.oraclecloud.com/20160918
-  baseurl_source: spec_template
-  description: Manage pluggable databases in multitenant architecture
-  name: Oracle Database Pluggable Databases API
-  slug: oracle-database-pluggable-databases-api
 - baseURL_template: https://{host}:{port}/ords/{schema}/soda/{version}
   baseurl_source: spec_template
   description: Query by Example (QBE) and filter operations
@@ -225,7 +220,17 @@ apis:
 - description: The operations from the Vector Database/Vector Tables category.
   name: Oracle Database Vector Database/Vector Tables API
   slug: oracle-database-vector-database-vector-tables-api
-artifact_total: 238
+- baseURL_template: https://database.{region}.oraclecloud.com/20160918
+  baseurl_source: spec_template
+  description: Manage Data Guard associations for high availability
+  name: Oracle Database Data Guard API
+  slug: oracle-database-data-guard-api
+- baseURL_template: https://database.{region}.oraclecloud.com/20160918
+  baseurl_source: spec_template
+  description: Manage pluggable databases in multitenant architecture
+  name: Oracle Database Pluggable Databases API
+  slug: oracle-database-pluggable-databases-api
+artifact_total: 276
 asyncapis:
 - description: Oracle Transactional Event Queues provide Kafka-compatible event streaming and message queuing capabilities built into Oracle Database. TxEventQ enables event-driven architectures with transactional g
   name: Oracle Transactional Event Queues (TxEventQ) API
@@ -385,6 +390,125 @@ collections:
   name: Oracle Database Oracle SODA (Simple Oracle Document Access) REST API
   slug: open-oracle-database-soda
 common:
+- group: design
+  href: https://artifacts.apis.io/oracle-database/rules/oracle-database-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-database-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/rules/oracle-database-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-database-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/rules/oracle-database-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-database-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/vocabulary/oracle-database-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-database-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/oracle-database/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/data-model/oracle-database-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oracle-database-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-database/cli/oracle-database-cli.yml
+  title: ''
+  type: CLI
+  url: cli/oracle-database-cli.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/conventions/oracle-database-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/oracle-database-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/conventions/oracle-database-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/oracle-database-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/oracle-database/security/oracle-database-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/oracle-database-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/lifecycle/oracle-database-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/oracle-database-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/errors/oracle-database-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oracle-database-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-database/conformance/oracle-database-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oracle-database-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-database/mcp/oracle-database-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/oracle-database-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/oracle-database/mcp/oracle-database-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/oracle-database-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-database/hosts/oracle-database-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-database-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-database/integrations/oracle-database-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oracle-database-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-database/vendors/oracle-database-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-database-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-database/packages/oracle-database-packages.yml
+  title: ''
+  type: Packages
+  url: packages/oracle-database-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.oracle.com/security/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.oracle.com/cloud/pricing/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.oracle.com/human-capital-management/taleo/signin/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.oracle.com/health/whats-new/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.oracle.com/iaas/Content/General/Reference/docconventions.htm
 - group: commercial
   href: https://artifacts.apis.io/oracle-database/plans/oracle-database-plans-pricing.yml
   title: ''
@@ -428,11 +552,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/oracle-database-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/oracle-database/scopes/oracle-database-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/oracle-database-scopes.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -440,7 +559,7 @@ common:
 - group: start
   title: ''
   type: Portal
-  url: https://www.oracle.com/database/technologies/appdev.html
+  url: https://www.oracle.com/database/technologies/application-development.html
 - group: docs
   title: ''
   type: Documentation
@@ -448,7 +567,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://www.oracle.com/database/technologies/appdev/quickstartsandtutorials.html
+  url: https://www.oracle.com/database/free/get-started/
 - group: operate
   title: ''
   type: Support
@@ -498,9 +617,30 @@ common:
   type: YouTube
   url: https://www.youtube.com/user/Oracle
 - group: commercial
+  href: https://artifacts.apis.io/oracle-database/terms/oracle-database-terms-of-service.yml
   title: ''
-  type: Pricing
-  url: https://www.oracle.com/database/technologies/oracle-database-pricing.html
+  type: UsageTerms
+  url: terms/oracle-database-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-database/privacy/oracle-database-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-database-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-database/eligibility/oracle-database-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-database-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-database/ai-preferences/oracle-database-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-database-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-database/data-license/oracle-database-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-database-data-license.yml
 created: '2024-01-20'
 description: APIs and interfaces for Oracle Database management, querying, and administration.
 finops:
@@ -534,9 +674,18 @@ json_schemas:
 - name: APEXApplicationRequest
   property_count: 2
   slug: oracle-database-apexapplicationrequest
+- name: APEXApplicationsItem
+  property_count: 11
+  slug: oracle-database-apexapplications-item
+- name: APEXDatasets
+  property_count: 6
+  slug: oracle-database-apexdatasets
 - name: APEXOverview
   property_count: 3
   slug: oracle-database-apexoverview
+- name: APEXUsageStatistics
+  property_count: 6
+  slug: oracle-database-apexusage-statistics
 - name: APEXWorkspace
   property_count: 3
   slug: oracle-database-apexworkspace
@@ -585,6 +734,9 @@ json_schemas:
 - name: CatalogResponse
   property_count: 2
   slug: oracle-database-catalogresponse
+- name: cloud-storage-links
+  property_count: 1
+  slug: oracle-database-cloud-storage-links
 - name: Oracle SODA Collection
   property_count: 3
   slug: oracle-database-collection
@@ -645,6 +797,12 @@ json_schemas:
 - name: CreateRoleRequest
   property_count: 2
   slug: oracle-database-createrolerequest
+- name: DatabasePluggableSnapshotWithFileItem
+  property_count: 11
+  slug: oracle-database-database-pluggable-snapshot-with-file-item
+- name: DatabasePluggableSnapshots
+  property_count: 6
+  slug: oracle-database-database-pluggable-snapshots
 - name: Database
   property_count: 11
   slug: oracle-database-database
@@ -693,6 +851,9 @@ json_schemas:
 - name: DataPumpJobList
   property_count: 1
   slug: oracle-database-datapumpjoblist
+- name: DatasetItem
+  property_count: 10
+  slug: oracle-database-dataset-item
 - name: DbHome
   property_count: 7
   slug: oracle-database-dbhome
@@ -717,6 +878,24 @@ json_schemas:
 - name: DocumentMetadata
   property_count: 4
   slug: oracle-database-documentmetadata
+- name: EnvironmentDatabasesItem
+  property_count: 3
+  slug: oracle-database-environment-databases-item
+- name: EnvironmentDatabases
+  property_count: 6
+  slug: oracle-database-environment-databases
+- name: EnvironmentDbcaJobsItem
+  property_count: 8
+  slug: oracle-database-environment-dbca-jobs-item
+- name: EnvironmentDbcaJobs
+  property_count: 6
+  slug: oracle-database-environment-dbca-jobs
+- name: EnvironmentDbcaTemplates
+  property_count: 2
+  slug: oracle-database-environment-dbca-templates
+- name: EnvironmentHomes
+  property_count: 6
+  slug: oracle-database-environment-homes
 - name: Error
   property_count: 2
   slug: oracle-database-error
@@ -753,6 +932,9 @@ json_schemas:
 - name: InsertResponse
   property_count: 2
   slug: oracle-database-insertresponse
+- name: ItemsCollection
+  property_count: 6
+  slug: oracle-database-items-collection
 - name: JsonPatchOperation
   property_count: 4
   slug: oracle-database-jsonpatchoperation
@@ -762,6 +944,15 @@ json_schemas:
 - name: Link
   property_count: 2
   slug: oracle-database-link
+- name: live-table-feeds
+  property_count: 1
+  slug: oracle-database-live-table-feeds
+- name: ModelItem
+  property_count: 5
+  slug: oracle-database-model-item
+- name: ModelsCollection
+  property_count: 6
+  slug: oracle-database-models-collection
 - name: OAuthClientList
   property_count: 1
   slug: oracle-database-oauthclientlist
@@ -807,6 +998,15 @@ json_schemas:
 - name: RDFNetworkList
   property_count: 1
   slug: oracle-database-rdfnetworklist
+- name: ResourceItem
+  property_count: 1
+  slug: oracle-database-resource-item
+- name: RestClientCollectionItem
+  property_count: 29
+  slug: oracle-database-rest-client-collection-item
+- name: RestClientSecretItem
+  property_count: 5
+  slug: oracle-database-rest-client-secret-item
 - name: RESTHandlerList
   property_count: 1
   slug: oracle-database-resthandlerlist
@@ -867,6 +1067,9 @@ json_schemas:
 - name: StorageInfo
   property_count: 3
   slug: oracle-database-storageinfo
+- name: SummaryItem
+  property_count: 3
+  slug: oracle-database-summary-item
 - name: Oracle Database Table
   property_count: 14
   slug: oracle-database-table
@@ -906,6 +1109,45 @@ json_schemas:
 - name: UserList
   property_count: 1
   slug: oracle-database-userlist
+- name: VecDBJobCollection
+  property_count: 6
+  slug: oracle-database-vec-dbjob-collection
+- name: VecDBJobItem
+  property_count: 7
+  slug: oracle-database-vec-dbjob-item
+- name: VecDBJobLogItem
+  property_count: 8
+  slug: oracle-database-vec-dbjob-log-item
+- name: VecDBSearchItem
+  property_count: 4
+  slug: oracle-database-vec-dbsearch-item
+- name: VecDBTableCollection
+  property_count: 6
+  slug: oracle-database-vec-dbtable-collection
+- name: VecDBTableNoLinks
+  property_count: 14
+  slug: oracle-database-vec-dbtable-no-links
+- name: VecDBVectorVectorCollection
+  property_count: 4
+  slug: oracle-database-vec-dbvector-vector-collection
+- name: VectorDebugFlags
+  property_count: 18
+  slug: oracle-database-vector-debug-flags
+- name: VectorEmbedRequest
+  property_count: 3
+  slug: oracle-database-vector-embed-request
+- name: VectorEmbedResponse
+  property_count: 1
+  slug: oracle-database-vector-embed-response
+- name: VectorIndexParams
+  property_count: 5
+  slug: oracle-database-vector-index-params
+- name: VectorRerankRequest
+  property_count: 5
+  slug: oracle-database-vector-rerank-request
+- name: VectorRerankResponse
+  property_count: 0
+  slug: oracle-database-vector-rerank-response
 - name: WaitClassMetricList
   property_count: 1
   slug: oracle-database-waitclassmetriclist
@@ -922,22 +1164,26 @@ jsonld:
   property_count: 30
   slug: oracle-database-context
 layout: provider
+mcp_servers:
+- description: MCP server; 5 tools listed.
+  name: Oracle SQLcl MCP Server
+  slug: oracle-sqlcl-mcp-server
 modified: '2026-09-16'
 name: Oracle Database
 nav: Providers
 network: true
-overview: 'Oracle Database publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Oracle Transactional Event Queues (TxEventQ), APEX API, Autonomous Databases API, and 39 more. Tagged areas include Cloud, Database, Enterprise, Oracle, and REST API.
+overview: 'Oracle Database publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Oracle Transactional Event Queues (TxEventQ), APEX API, Autonomous Databases API, and 39 more. Tagged areas include Cloud, Database, Enterprise, Oracle, and REST API.
 
 
-  The Oracle Database catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Oracle Database catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Oracle Database''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, developer console, and 20 more developer resources.'
+  Oracle Database''s developer surface includes CLI, pricing, changelog, API reference, authentication, developer portal, documentation, and 48 more developer resources.'
 plans:
 - name: Oracle Database Plans Pricing
   plan_count: 6
   slug: oracle-database-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 4
   name: Oracle Database Rate Limits
@@ -966,46 +1212,78 @@ rules:
     info: 2
     warn: 3
   slug: oracle-database-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Oracle Database API Rules
+  rule_count: 66
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 10
+    warn: 14
+  slug: oracle-database-rules
 scopes:
 - name: Oracle Database Scopes
   scope_count: 0
   slug: oracle-database-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.8
+  band: strong
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 53.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.1
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 55.5
+    artifact_dirs: 45
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.5
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.7
   facets:
-    access_clarity: 42.1
-    contract_governance: 13.6
-    contract_quality: 67.2
-    developer_ergonomics: 53.6
-    discoverability: 44.6
-    operational_transparency: 26.3
-  previous_composite: 49.8
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 69.1
+    developer_ergonomics: 62.5
+    discoverability: 45.0
+    operational_transparency: 54.8
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 35.0
       derived: 0
       marker_coverage: 0.0
       total: 37
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -1019,6 +1297,14 @@ security:
   name: Oracle Database Domain Security
   slug: oracle-database-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Oracle Database Vulnerability Disclosure
+  slug: oracle-database-vulnerability-disclosure
+  summary_line: contact published
+skill_count: 1
+skills:
+- name: oracle-database-autonomous-database-lifecycle
+  slug: oracle-database-autonomous-database-lifecycle
 slug: oracle-database
 tags:
 - Cloud

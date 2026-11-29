@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,24 +38,26 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
-- baseURL: https://otpm-api.aibidia.com
-  baseurl_source: declared
+- baseURL: https://tpai-api.aibidia.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Aibidia TP AI API API from Aibidia — 1 operation(s) for aibidia tp ai api.
   name: Aibidia Aibidia TP AI API
   slug: aibidia-aibidia-tp-ai-api-api
-- baseURL: https://otpm-api.aibidia.com
-  baseurl_source: declared
+- baseURL: https://tpai-api.aibidia.com
+  baseurl_source: contract
   description: The Authorize API from Aibidia — 1 operation(s) for authorize.
   name: Aibidia Authorize API
   slug: aibidia-authorize-api
-- baseURL: https://otpm-api.aibidia.com
-  baseurl_source: declared
+- baseURL: https://tpai-api.aibidia.com
+  baseurl_source: contract
   description: The Create Session API from Aibidia — 1 operation(s) for create session.
   name: Aibidia Create Session API
   slug: aibidia-create-session-api
@@ -66,8 +71,9 @@ apis:
   description: The ExtractTypes API from Aibidia — 1 operation(s) for extracttypes.
   name: Aibidia Extract Types API
   slug: aibidia-extracttypes-api
-- baseURL: https://otpm-api.aibidia.com
-  baseurl_source: declared
+- baseURL: https://tpai-api.aibidia.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Health API from Aibidia — 1 operation(s) for health.
   name: Aibidia Health API
   slug: aibidia-health-api
@@ -212,6 +218,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/aibidia/terms/aibidia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aibidia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aibidia/privacy/aibidia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aibidia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aibidia/eligibility/aibidia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aibidia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aibidia/ai-preferences/aibidia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aibidia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aibidia/data-license/aibidia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aibidia-data-license.yml
 created: '2026-09-13'
 description: 'Aibidia is a Helsinki-based transfer pricing technology company whose cloud platform lets multinational enterprises manage transfer pricing policy, intercompany transaction data, documentation and country-by-country reporting in one place. The platform is delivered as a set of solution modules — TPDoc (documentation), CbCR, OTP Management, Strategic TP Management, Value Chain Analysis, Data Studio, Horizon and TP AI — behind a single Azure AD B2C sign-in at platform.aibidia.com, each backed by its own first-party API service on an aibidia.com subdomain. Aibidia publishes a small deliberately-public integration surface: the Public OTP Management API, which accepts automated multi-level segmentation data injections from a customer''s ERP or finance stack using an X-DATAINGESTION-API-KEY header. There is no open developer portal, no public API reference and no self-serve signup; the platform is sold to enterprise tax teams and the help centre and release notes sit behind client-rendered
   portals.'
@@ -233,18 +264,18 @@ modified: '2026-09-13'
 name: Aibidia
 nav: Providers
 network: true
-overview: 'Aibidia publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aibidia TP AI API, Authorize API, Create Session API, and 3 more. Tagged areas include Company, Transfer Pricing, Tax Technology, Tax Compliance, and Regulatory Reporting.
+overview: 'Aibidia publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Aibidia TP AI API, Authorize API, Create Session API, and 3 more. Tagged areas include Company, Transfer Pricing, Tax Technology, Tax Compliance, and Regulatory Reporting.
 
 
   The Aibidia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aibidia''s developer surface includes documentation, support, API reference, engineering blog, authentication, changelog, and 24 more developer resources.'
+  Aibidia''s developer surface includes documentation, support, API reference, engineering blog, authentication, changelog, and 29 more developer resources.'
 plans:
 - name: Aibidia Plans Pricing
   plan_count: 0
   slug: aibidia-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Aibidia Rate Limits
@@ -264,22 +295,39 @@ rules:
   slug: aibidia-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.31
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 45.3
+    contract_quality: 51.4
     developer_ergonomics: 37.5
     discoverability: 78.6
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -288,7 +336,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 43.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     contracts:
@@ -307,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

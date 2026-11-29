@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Visible.vc providing access to portfolio data, metrics, contacts, and notes.
@@ -135,6 +139,31 @@ common:
   title: ''
   type: Website
   url: https://visible.vc
+- group: commercial
+  href: https://artifacts.apis.io/visible-vc/terms/visible-vc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/visible-vc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/visible-vc/privacy/visible-vc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/visible-vc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/visible-vc/compliance/visible-vc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/visible-vc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/visible-vc/eligibility/visible-vc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/visible-vc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/visible-vc/data-license/visible-vc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/visible-vc-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract found at the API host.
@@ -158,31 +187,42 @@ network: true
 overview: 'Visible.vc is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Venture Capital, Portfolio Management, and Data Analytics.
 
 
-  Visible.vc''s developer surface includes support, pricing, engineering blog, documentation, and 16 more developer resources.'
+  Visible.vc''s developer surface includes support, pricing, engineering blog, documentation, and 21 more developer resources.'
 plans:
-- name: Visible Vc Plans Pricing
+- name: Visible.vc Plans Pricing
   plan_count: 4
   slug: visible-vc-plans-pricing
-random_paper: 4
+random_paper: 24
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 31.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.52
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 31.4
+    developer_ergonomics: 16.7
+    discoverability: 85.0
+    operational_transparency: 23.8
+  previous_composite: 32.5
   provenance:
     mcp: first-party
   regulatory:
@@ -190,10 +230,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -201,11 +241,11 @@ score:
 screenshot: https://apis.io/screenshots/visible-vc/visible-vc-2026-11-03T145851.png
 security:
 - kind: domain-security
-  name: Visible Vc Domain Security
+  name: Visible.vc Domain Security
   slug: visible-vc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Visible Vc Trust Center
+  name: Visible.vc Trust Center
   slug: visible-vc-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: visible-vc

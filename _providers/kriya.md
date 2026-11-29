@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.kriya.co/payments/
@@ -220,6 +224,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kriya-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kriya/terms/kriya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kriya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kriya/privacy/kriya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kriya-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kriya/eligibility/kriya-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kriya-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kriya/data-license/kriya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kriya-data-license.yml
 created: '2026-07-17'
 description: Kriya (Kriya Finance Limited, London) is a UK B2B embedded-finance and working-capital provider that lets merchants offer trade credit to their business buyers. Its products span Embedded PayLater (B2B buy-now-pay-later terms at checkout), Invoice Finance, working capital loans, buyer authentication, offline payments and a Kriya-on-Stripe integration. Kriya publishes two partner-facing REST APIs — the Payments API for buyer registration, risk decisioning, order lifecycle and payment deductions, and the Onboarding API for automating company and KYC checks — alongside a hosted Payments Journey and Onboarding Journey web flow, HMAC-signed webhooks, a dedicated test environment with scenario simulators, and e-commerce plugins for BigCommerce, Magento, nopCommerce, PrestaShop and Salesforce. Kriya was acquired by Allica Bank in October 2025.
 image: https://cdn.kriya.co/images/KriyaPaymentsAPI-API-Integration-Sequence-Flow.png
@@ -228,14 +252,14 @@ modified: '2026-09-16'
 name: Kriya
 nav: Providers
 network: true
-overview: 'Kriya publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyers API, Onboarding API, OnboardingJourney API, and 3 more. Tagged areas include Company, Fintech, Payments, Embedded Finance, and Buy Now Pay Later.
+overview: 'Kriya publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Buyers API, Onboarding API, OnboardingJourney API, and 3 more. Tagged areas include Company, Fintech, Payments, Embedded Finance, and Buy Now Pay Later.
 
 
   The Kriya catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kriya''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 20 more developer resources.'
-random_paper: 16
+  Kriya''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -250,10 +274,27 @@ rules:
     warn: 8
   slug: kriya-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 37.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.11
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -261,12 +302,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 49.8
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -275,7 +316,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.8
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -291,8 +332,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

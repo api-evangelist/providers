@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -54,31 +58,115 @@ apis:
   baseurl_source: declared
   description: Manage access tokens
   name: S2 Dev Access Tokens API
+  phrasing_intents:
+  - id: list_access_tokens
+    intent: List access tokens
+    question: Which access tokens have been issued for my streams?
+  - id: issue_access_token
+    intent: Issue a new access token
+    question: How do I issue a new access token with a limited scope?
+  - id: revoke_access_token
+    intent: Revoke an access token
+    question: How do I revoke an access token I issued?
+  phrasing_ops: 3
   slug: s2-dev-access-tokens-api
 - baseURL: https://a.s2.dev/v1
   baseurl_source: declared
   description: Manage basins
   name: S2 Dev Basins API
+  phrasing_intents:
+  - id: list_basins
+    intent: List storage basins
+    question: Which storage basins exist in my S2 account?
+  - id: create_basin
+    intent: Create a storage basin
+    question: How do I create a new storage basin?
+  - id: get_basin_config
+    intent: Get a storage basin's configuration
+    question: What configuration does a given storage basin have?
+  - id: ensure_basin
+    intent: Ensure a storage basin exists
+    question: How do I make sure a storage basin exists without failing if it already does?
+  - id: delete_basin
+    intent: Delete a storage basin
+    question: How do I delete a storage basin?
+  - id: reconfigure_basin
+    intent: Reconfigure a storage basin
+    question: How do I change a basin's default stream config?
+  phrasing_ops: 6
   slug: s2-dev-basins-api
 - baseURL: https://a.s2.dev/v1
   baseurl_source: declared
   description: Manage locations
   name: S2 Dev Locations API
+  phrasing_intents:
+  - id: list_locations
+    intent: List storage locations
+    question: Which storage locations are available for my streams?
+  - id: get_default_location
+    intent: Get the default storage location
+    question: Which location is the default for my streams?
+  - id: set_default_location
+    intent: Set the default storage location
+    question: How do I make a location the default for my streams?
+  phrasing_ops: 3
   slug: s2-dev-locations-api
 - baseURL: https://a.s2.dev/v1
   baseurl_source: declared
   description: Usage metrics and data.
   name: S2 Dev Metrics API
+  phrasing_intents:
+  - id: account_metrics
+    intent: Get account-level metrics
+    question: How do I see my account's overall metrics?
+  - id: basin_metrics
+    intent: Get metrics for a basin
+    question: What are the metrics for one of my basins?
+  - id: stream_metrics
+    intent: Get metrics for a stream
+    question: How do I see metrics for a single stream?
+  phrasing_ops: 3
   slug: s2-dev-metrics-api
 - baseURL: https://a.s2.dev/v1
   baseurl_source: declared
   description: Manage records
   name: S2 Dev Records API
+  phrasing_intents:
+  - id: read
+    intent: Read records from a stream
+    question: How do I read records from a durable stream?
+  - id: append
+    intent: Append records to a stream
+    question: How do I append records to a durable stream?
+  - id: check_tail
+    intent: Check a stream's tail sequence number
+    question: What is the current tail sequence number of a stream?
+  phrasing_ops: 3
   slug: s2-dev-records-api
 - baseURL: https://a.s2.dev/v1
   baseurl_source: declared
   description: Manage streams
   name: S2 Dev Streams API
+  phrasing_intents:
+  - id: list_streams
+    intent: List durable streams
+    question: Which durable streams exist in my account?
+  - id: create_stream
+    intent: Create a durable stream
+    question: How do I create a durable stream for my data?
+  - id: get_stream_config
+    intent: Get a stream's configuration
+    question: What retention policy and storage class does a stream use?
+  - id: ensure_stream
+    intent: Create or ensure a stream exists
+    question: How do I make sure a stream is created before I write to it?
+  - id: delete_stream
+    intent: Delete a stream
+    question: How do I delete a durable stream?
+  - id: reconfigure_stream
+    intent: Change a stream's settings
+    question: How do I change a stream's retention policy?
+  phrasing_ops: 6
   slug: s2-dev-streams-api
 artifact_total: 25
 collections:
@@ -299,6 +387,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/s2-dev/terms/s2-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/s2-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/s2-dev/privacy/s2-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/s2-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/s2-dev/compliance/s2-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/s2-dev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/s2-dev/eligibility/s2-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/s2-dev-eligibility.yml
 created: '2026-07-17'
 description: S2 ("Stream Store") is the API for unlimited, durable, real-time streams. Where object storage deals with blobs, S2 provides append-able, ordered record streams that can be tailed in real time and replayed from any retained point. Core data-plane operations are append, read, and check-tail; the control plane manages accounts, basins (stream namespaces), streams, scoped access tokens, locations, and metrics. It targets agent session logs, live views and build logs, event sourcing and sync, data feeds, resumable LLM token streaming, and observability. Access is over a REST/JSON + Protobuf HTTP API, an S2S binary protocol over HTTP/2, SSE tailing, first-party TypeScript, Python, Go, and Rust SDKs, a CLI, and a Terraform provider. S2 is a Y Combinator-backed company.
 finops:
@@ -315,13 +423,13 @@ modified: '2026-10-06'
 name: S2 Dev
 nav: Providers
 network: true
-overview: 'S2 Dev publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Basins API, Locations API, and 3 more. Tagged areas include Company, Streaming, Real-Time, Event Streaming, and Durable Storage.
+overview: 'S2 Dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Access Tokens API, Basins API, Locations API, and 3 more. Tagged areas include Company, Streaming, Real-Time, Event Streaming, and Durable Storage.
 
 
   The S2 Dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  S2 Dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
+  S2 Dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
 plans:
 - name: S2 Dev Plans Pricing
   plan_count: 11
@@ -329,7 +437,7 @@ plans:
 - name: S2 Dev Price Estimates
   plan_count: 0
   slug: s2-dev-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: S2 Dev Rate Limits
@@ -349,23 +457,40 @@ rules:
   slug: s2-dev-rules
 score:
   band: exemplar
-  composite: 71.9
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.82
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 55.4
+    contract_quality: 62.6
     developer_ergonomics: 81.5
     discoverability: 73.2
-    operational_transparency: 76.3
-  previous_composite: 70.6
+    operational_transparency: 76.2
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,8 +513,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

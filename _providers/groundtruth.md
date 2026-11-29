@@ -12,39 +12,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 60
   human_in_the_loop: 0
-  name: Groundtruth Agentic Access
-  operation_count: 318
+  name: GroundTruth Agentic Access
+  operation_count: 386
   slug: groundtruth-agentic-access
-  summary_line: 318 operations · 42 acting
+  summary_line: 386 operations · 60 acting
 api_count: 3
 apis:
 - description: Model Context Protocol endpoint served on the GroundTruth developer documentation host. It answers MCP JSON-RPC on /mcp but returns error -32001 "Authorization required" to anonymous initialize and to
@@ -150,7 +155,7 @@ apis:
   description: The POIs API from GroundTruth — 1 operation(s) for pois.
   name: GroundTruth POIs API
   slug: groundtruth-pois-api
-artifact_total: 34
+artifact_total: 35
 collections:
 - collection_type: open
   name: Ads Manager API
@@ -301,9 +306,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/groundtruth-reporting-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/groundtruth/terms/groundtruth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groundtruth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/groundtruth/privacy/groundtruth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/groundtruth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/groundtruth/eligibility/groundtruth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/groundtruth-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/groundtruth/data-license/groundtruth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/groundtruth-data-license.yml
 created: '2026-07-17'
 description: 'GroundTruth is a location-intelligence performance advertising platform (formerly xAd) that helps brands and agencies plan, launch, and measure omnichannel ad campaigns tied to real-world behavior. Its Ads Manager, proprietary Blueprints location-mapping technology, and Dynamic Intent Prediction AI turn visitation, behavioral, and demographic signals into targeting and store-visit and sales attribution across verticals including QSR/restaurants, CPG, auto, retail, healthcare, education, travel, and political. GroundTruth is backed by Emergence Capital and IVP and became part of ZeroToOne.AI in 2026. GroundTruth publishes two public REST API surfaces: the Ads Manager Public API at api-public.groundtruth.com (259 operations across accounts, organizations, tenants, campaigns, ad groups, creatives, audiences, jobs, uploads, search and reporting, with a live OpenAPI 3.1 document and Swagger UI at /docs), and the Groundtruth Reporting API at reporting.groundtruth.com (59 read-only
   demand-reporting operations described by an OpenAPI 3.0.1 document). Both authenticate with the paired X-GT-USER-ID and X-GT-API-KEY headers; credentials are issued on request rather than self-serve.'
+finops:
+- has_sources: true
+  method: derived
+  name: GroundTruth Finops
+  primary_unit: ''
+  service_category: ''
+  slug: groundtruth-finops
+  template: true
 image: https://www.groundtruth.com/wp-content/uploads/2026/06/GroundTruth-Featured-Image.webp
 layout: provider
 mcp_servers:
@@ -314,21 +347,21 @@ modified: '2026-10-06'
 name: GroundTruth
 nav: Providers
 network: true
-overview: 'GroundTruth publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Ad Groups API, Audiences API, and 18 more. Tagged areas include Company, MarTech, Advertising, Location Intelligence, and Marketing.
+overview: 'GroundTruth publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Accounts API, Ad Groups API, Audiences API, and 18 more. Tagged areas include Company, MarTech, Advertising, Location Intelligence, and Marketing.
 
 
   The GroundTruth catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GroundTruth''s developer surface includes documentation, API reference, signup flow, engineering blog, support, getting-started guide, authentication, and 24 more developer resources.'
+  GroundTruth''s developer surface includes documentation, API reference, signup flow, engineering blog, support, getting-started guide, authentication, and 28 more developer resources.'
 plans:
-- name: Groundtruth Plans Pricing
+- name: GroundTruth Plans Pricing
   plan_count: 0
   slug: groundtruth-plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Groundtruth Rate Limits
+  name: GroundTruth Rate Limits
   slug: groundtruth-rate-limits
 rules:
 - authorship: generated
@@ -345,23 +378,40 @@ rules:
   slug: groundtruth-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.78
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 47.7
+    contract_quality: 54.1
     developer_ergonomics: 62.5
     discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 40.3
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -377,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -387,11 +437,11 @@ score:
 screenshot: https://apis.io/screenshots/groundtruth/groundtruth-2026-07-25T220343.png
 security:
 - kind: authentication
-  name: Groundtruth Authentication
+  name: GroundTruth Authentication
   slug: groundtruth-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Groundtruth Domain Security
+  name: GroundTruth Domain Security
   slug: groundtruth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

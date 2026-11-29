@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Mock Service Worker (MSW) is an open-source library for mocking REST, GraphQL, WebSocket, and Server-Sent Events APIs at the network level. It provides setupWorker for browser environments and setupSe
@@ -119,6 +123,11 @@ common:
   title: ''
   type: Blog
   url: https://mswjs.io/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/mock-service-worker/data-license/mock-service-worker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mock-service-worker-data-license.yml
 created: '2025-01-08'
 description: Mock Service Worker (MSW) is an industry-standard, open-source API mocking library for the browser and Node.js. MSW intercepts outgoing requests at the network level using Service Workers in browsers and a request interception algorithm in Node.js, allowing developers to write client-agnostic mocks for HTTP, GraphQL, WebSocket, and Server-Sent Events and reuse them across any framework, tool, or environment for development, testing, and debugging.
 finops:
@@ -154,12 +163,12 @@ overview: 'Mock Service Worker is listed with 1 API on the [APIs.io](https://api
   The Mock Service Worker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mock Service Worker''s developer surface includes documentation, getting-started guide, GitHub presence, code examples, engineering blog, and 12 more developer resources.'
+  Mock Service Worker''s developer surface includes documentation, getting-started guide, GitHub presence, code examples, engineering blog, and 13 more developer resources.'
 plans:
 - name: Mock Service Worker Plans Pricing
   plan_count: 3
   slug: mock-service-worker-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Mock Service Worker Rate Limits
@@ -178,9 +187,20 @@ rules:
   slug: mock-service-worker-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 18.6
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 19.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.25
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
@@ -188,21 +208,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 13.2
+    contract_quality: 15.7
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 18.6
+    operational_transparency: 11.9
+  previous_composite: 18.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

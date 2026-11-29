@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote MCP server offering AI agent tools as documented on the developer portal.
@@ -86,6 +90,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mcp.clear-line-operations.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/clear-line-operations-com/terms/clear-line-operations-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clear-line-operations-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clear-line-operations-com/privacy/clear-line-operations-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clear-line-operations-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clear-line-operations-com/eligibility/clear-line-operations-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clear-line-operations-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clear-line-operations-com/ai-preferences/clear-line-operations-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clear-line-operations-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clear-line-operations-com/data-license/clear-line-operations-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clear-line-operations-com-data-license.yml
 created: '2026-11-03'
 description: Clear Line Operations provides a remote Model Context Protocol (MCP) server offering over 40 AI agent tools, including web search, scraping, crawling, domain and DNS lookup, TLS certificate checks, security header analysis, dark web .onion directory access, currency conversion, QR code generation, and media processing via FFmpeg. The service offers a free trial with no credit card required and flexible day, week, and monthly pricing plans for developers and enterprises.
 layout: provider
@@ -100,25 +129,38 @@ network: true
 overview: 'Clear Line Operations is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, MCP, Tools, and Web.
 
 
-  Clear Line Operations'' developer surface includes documentation, pricing, and 7 more developer resources.'
-random_paper: 17
+  Clear Line Operations'' developer surface includes documentation, pricing, and 12 more developer resources.'
+random_paper: 19
 score:
-  band: minimal
-  composite: 9.5
+  band: emerging
+  composite: 15.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 16.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.54
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 53.3
+    developer_ergonomics: 19.0
+    discoverability: 56.7
     operational_transparency: 0.0
+  previous_composite: 15.5
   provenance:
     mcp: first-party
   regulatory:
@@ -126,16 +168,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Clear Line Operations Com Domain Security
+  name: Clear Line Operations Domain Security
   slug: clear-line-operations-com-domain-security
   summary_line: TLSv1.3
 slug: clear-line-operations-com

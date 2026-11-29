@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 72
-  human_in_the_loop: 10
+- acting_count: 154
+  human_in_the_loop: 9
   name: Cumulocity Agentic Access
-  operation_count: 128
+  operation_count: 278
   slug: cumulocity-agentic-access
-  summary_line: 128 operations · 72 acting · 10 human-in-the-loop
+  summary_line: 278 operations · 154 acting · 9 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
@@ -570,161 +574,543 @@ apis:
   baseurl_source: declared
   description: The alarm API resource returns URIs and URI templates to collections of alarms, so that all alarms or alarms of a specified source device and/or status can be retrieved.
   name: Cumulocity Alarm API
+  phrasing_intents:
+  - id: getAlarmsApiResource
+    intent: Get URIs to alarm collections
+    question: Where are the alarm collections and templates?
+  phrasing_ops: 1
   slug: cumulocity-alarm-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The application API resource returns URIs and URI templates to collections of applications so that all applications with a particular name and all applications owned by particular tenant can be querie
   name: Cumulocity Application API
+  phrasing_intents:
+  - id: getApplicationManagementApiResource
+    intent: Get application management URIs
+    question: Where are the application collections and templates I need for application management?
+  phrasing_ops: 1
   slug: cumulocity-application-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve, create, update and delete application versions.
   name: Cumulocity Application versions API
+  phrasing_intents:
+  - id: getApplicationVersionResource
+    intent: Get one version of an application
+    question: How do I download a specific version of an application?
+  - id: getApplicationVersionCollectionResource
+    intent: List all versions of an application
+    question: Which versions of an application exist in my tenant?
+  - id: postApplicationVersionResource
+    intent: Upload a new application version
+    question: How do I upload a new version of an application?
+  - id: deleteApplicationVersionResource
+    intent: Delete an application version
+    question: How do I remove an old version of an application?
+  - id: putApplicationVersionResource
+    intent: Replace an application version's tags
+    question: How do I change the tags on an existing application version?
+  phrasing_ops: 5
   slug: cumulocity-application-versions-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: It is possible to store, retrieve and delete binaries for events. Each event can have only one binary attached.
   name: Cumulocity Attachments API
+  phrasing_intents:
+  - id: postEventBinaryResource
+    intent: Attach a file to an event
+    question: How do I attach a new file to an event?
+  - id: getEventBinaryResource
+    intent: Download an event's attached file
+    question: How do I download the file attached to an event?
+  - id: putEventBinaryResource
+    intent: Replace an event's attached file
+    question: How do I replace the file already attached to an event?
+  - id: deleteEventBinaryResource
+    intent: Remove an event's attached file
+    question: How do I remove the file attached to an event?
+  phrasing_ops: 4
   slug: cumulocity-attachments-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The audit API resource returns URIs and URI templates to collections of audit records, so that they can be retrieved by criteria such as “all records from a particular user”, or “all records from a pa
   name: Cumulocity Audit API
+  phrasing_intents:
+  - id: getAuditApiResource
+    intent: List audit record collections
+    question: Where can I find audit records?
+  phrasing_ops: 1
   slug: cumulocity-audit-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: An audit log stores events that are security-relevant and should be stored for auditing. For example, an audit log should be generated when a user logs into a gateway. An audit log extends an event th
   name: Cumulocity Audits API
+  phrasing_intents:
+  - id: postAuditRecordCollectionResource
+    intent: Record an audit event
+    question: How do I log an audit event myself?
+  - id: getAuditRecordCollectionResource
+    intent: List audit records
+    question: Who changed what in my tenant and when?
+  - id: getAuditRecordResource
+    intent: Get one audit record
+    question: What exactly happened in a specific audit record?
+  phrasing_ops: 3
   slug: cumulocity-audits-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve the bootstrap user of an application.
   name: Cumulocity Bootstrap user API
+  phrasing_intents:
+  - id: getApplicationUserRepresentation
+    intent: Get a microservice application's bootstrap user
+    question: Which user is a microservice application bootstrapped as?
+  phrasing_ops: 1
   slug: cumulocity-bootstrap-user-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API to create a new CA certificate for tenant in Cumulocity.
   name: Cumulocity Certificate authority API
+  phrasing_intents:
+  - id: postCertificateAuthorityResource
+    intent: Create a tenant certificate authority
+    question: How do I set up a certificate authority for my tenant?
+  - id: postRenewCertificateAuthorityResource
+    intent: Renew a tenant certificate authority
+    question: Can I renew the certificate authority for my tenant?
+  phrasing_ops: 2
   slug: cumulocity-certificate-authority-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: Managed objects can contain collections of references to child devices, additions and assets. > **&#9432; Info:** The Accept header should be provided in all POST requests, otherwise an empty response
   name: Cumulocity Child operations API
+  phrasing_intents:
+  - id: postManagedObjectChildAdditionsResource
+    intent: Add child additions to a managed object
+    question: How do I attach several child additions to a device?
+  - id: getManagedObjectChildAdditionsResource
+    intent: List child additions of a managed object
+    question: Which child additions are attached to a managed object?
+  - id: deleteManagedObjectChildAdditionResourceMultiple
+    intent: Remove child additions from a managed object
+    question: How do I detach several child additions from a device?
+  - id: getManagedObjectChildAdditionResource
+    intent: Get one child addition of a managed object
+    question: What does a single child addition of a managed object contain?
+  - id: deleteManagedObjectChildAdditionResource
+    intent: Remove one child addition from a managed object
+    question: How do I detach a single child addition from a device?
+  - id: postManagedObjectChildAssetsResource
+    intent: Add child assets to a managed object
+    question: How do I attach several child assets to a device?
+  - id: getManagedObjectChildAssetsResource
+    intent: List child assets of a managed object
+    question: Which child assets belong to a managed object?
+  - id: deleteManagedObjectChildAssetResourceMultiple
+    intent: Remove child assets from a managed object
+    question: How do I detach several child assets from a device?
+  phrasing_ops: 15
   slug: cumulocity-child-operations-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve and update the current application and to retrieve its subscribers. It is the authenticated microservice user's application.
   name: Cumulocity Current application API
+  phrasing_intents:
+  - id: getCurrentApplicationResource
+    intent: Get the current application
+    question: What application key and settings does my microservice have?
+  - id: putCurrentApplicationResource
+    intent: Update the current application
+    question: How do I change the description or context path of my microservice's application?
+  - id: putCurrentApplicationResourceAuthType
+    intent: Change the service user's auth method
+    question: How do I force my microservice's service user to use certificates instead of a password?
+  - id: getCurrentApplicationResourceSettings
+    intent: Get the current application settings
+    question: What settings are stored under my microservice's category?
+  - id: getApplicationUserCollectionRepresentation
+    intent: List users subscribed to the current app
+    question: Who is subscribed to my microservice's application?
+  phrasing_ops: 5
   slug: cumulocity-current-application-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The device control API resource returns URIs and URI templates to collections of operations so that they can be retrieved. > **&#9432; Info:** In order to create/retrieve/update an operation for a dev
   name: Cumulocity Device control API
+  phrasing_intents:
+  - id: getDeviceControlApiResource
+    intent: Get device control URIs
+    question: Where are the device control operations exposed?
+  phrasing_ops: 1
   slug: cumulocity-device-control-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: Device enroll API to be used by a device to issue an X509 certificate signed by tenant's [certificate authority](#operation/postBulkNewDeviceRequestCollectionResource). The identifier and enrollment O
   name: Cumulocity Device enrollment API
+  phrasing_intents:
+  - id: postSimpleReEnrollDeviceResource
+    intent: Re-enroll a device with a PSK
+    question: Can a device request a new certificate using its pre-shared key?
+  - id: postWellKnownEstSimplereenroll
+    intent: Re-issue a device certificate
+    question: Can a device re-issue its certificate with an existing JWT?
+  phrasing_ops: 2
   slug: cumulocity-device-enrollment-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve and update device permissions assignments. Device permissions enable users to access and manipulate devices. The device permission structure is **[API:fragment_name:permission]
   name: Cumulocity Device Permissions API
+  phrasing_intents:
+  - id: getDevicePermissionsResource
+    intent: List device permissions assignments
+    question: Who has permissions on a given device?
+  - id: putDevicePermissionsResource
+    intent: Assign users and groups to a device
+    question: How do I give a user or group access to a device?
+  phrasing_ops: 2
   slug: cumulocity-device-permissions-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: Device statistics are collected for each inventory object with at least one measurement, event or alarm. There are no additional checks if the inventory object is marked as device using the `c8y_IsDev
   name: Cumulocity Device statistics API
+  phrasing_intents:
+  - id: getTenantDeviceStatisticsMonthlyCollection
+    intent: Get monthly device statistics for a tenant
+    question: How many devices reported each month in my tenant?
+  - id: getTenantDeviceStatisticsDailyCollection
+    intent: Get daily device statistics for a tenant
+    question: How many devices reported each day in my tenant?
+  phrasing_ops: 2
   slug: cumulocity-device-statistics-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The event API resource returns URIs and URI templates to collections of events, so that all events or events of a specified type and/or source device can be retrieved.
   name: Cumulocity Event API
+  phrasing_intents:
+  - id: getEventsApiResource
+    intent: Get URIs to event collections
+    question: Where are the URIs for event collections?
+  phrasing_ops: 1
   slug: cumulocity-event-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The Feature toggles API API from Cumulocity — 4 operation(s) for feature toggles api.
   name: Cumulocity Feature toggles API
+  phrasing_intents:
+  - id: listCurrentTenantFeatures
+    intent: List feature toggle values for my tenant
+    question: Which feature toggles are currently active for my tenant?
+  - id: getCurrentTenantFeature
+    intent: Get one feature toggle value for my tenant
+    question: Is a specific feature toggle active for my tenant?
+  - id: listTenantFeatureToggleValues
+    intent: List feature toggle overrides across all tenants
+    question: Which tenants have overridden a feature toggle's value?
+  - id: setCurrentTenantFeatureToggleValue
+    intent: Turn a feature toggle on or off for my tenant
+    question: How do I turn a feature toggle on for my own tenant?
+  - id: unsetCurrentTenantFeatureToggleValue
+    intent: Remove my tenant's feature toggle override
+    question: How do I clear my tenant's override of a feature toggle?
+  - id: setGivenTenantFeatureToggleValue
+    intent: Turn a feature on or off for a tenant
+    question: How do I turn a feature on for a single tenant?
+  - id: unsetGivenTenantFeatureToggleValue
+    intent: Remove a tenant-level feature override
+    question: How do I clear my own tenant override on a feature?
+  phrasing_ops: 7
   slug: cumulocity-feature-toggles-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: Cumulocity can associate devices and assets with multiple external identities. For instance, devices can often be identified by the IMEI of their modem, by a micro-controller serial number or by an as
   name: Cumulocity Identity API
+  phrasing_intents:
+  - id: getIdentityApiResource
+    intent: Get identity URIs for external IDs
+    question: Where do I find the URIs for mapping external IDs to internal ones?
+  - id: postIdentitySearch
+    intent: Map external IDs to internal identifiers
+    question: How do I resolve a list of external identifiers to their internal IDs?
+  phrasing_ops: 2
   slug: cumulocity-identity-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The inventory stores all master data related to devices, their configuration and their connections. It also contains all related assets (for example, vehicles, machines, buildings) and their structure
   name: Cumulocity Inventory API
+  phrasing_intents:
+  - id: getInventoryApiResource
+    intent: Get URIs to managed object collections
+    question: Where can I find the URIs for the managed object collections?
+  phrasing_ops: 1
   slug: cumulocity-inventory-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to create, retrieve, update and delete inventory roles. > **&#9432; Info:** The Accept header should be provided in all POST/PUT requests, otherwise an empty response body will be returned
   name: Cumulocity Inventory Roles API
+  phrasing_intents:
+  - id: postInventoryRoleResource
+    intent: Create an inventory role
+    question: How do I create a new role for inventory access?
+  - id: getInventoryRoleResource
+    intent: List inventory roles
+    question: Which inventory roles exist in my tenant?
+  - id: getInventoryRoleResourceId
+    intent: Get an inventory role
+    question: What permissions does a specific inventory role grant?
+  - id: putInventoryRoleResourceId
+    intent: Update an inventory role
+    question: How do I change the permissions of an existing inventory role?
+  - id: deleteInventoryRoleResourceId
+    intent: Delete an inventory role
+    question: How do I remove an inventory role I no longer need?
+  - id: postInventoryAssignmentResource
+    intent: Assign inventory roles to a user
+    question: How do I give a user inventory access?
+  - id: getInventoryAssignmentResource
+    intent: List inventory roles assigned to a user
+    question: Which inventory roles are assigned to a given user?
+  - id: getInventoryAssignmentResourceById
+    intent: Get one inventory role assigned to a user
+    question: What does a specific inventory role assignment to a user grant?
+  phrasing_ops: 10
   slug: cumulocity-inventory-roles-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve the login options configured in the tenant. More detailed information about the parameters and their meaning can be found in [Platform administration > Authentication](https://
   name: Cumulocity Login options API
+  phrasing_intents:
+  - id: postLoginOptionCollectionResource
+    intent: Create a login option for external SSO or basic auth
+    question: How do I add a social login button to my login page?
+  - id: getLoginOptionCollectionResource
+    intent: List login options for the tenant
+    question: Which login options are available for my tenant?
+  - id: getLoginOptionResource
+    intent: Get a login option
+    question: What are the settings of one login option?
+  - id: putLoginOptionResource
+    intent: Update a login option
+    question: How do I change the settings of an existing login option?
+  - id: deleteLoginOptionResource
+    intent: Delete a login option
+    question: How do I remove a login option from my tenant?
+  - id: postAccessMappingResource
+    intent: Create an access mapping for a login option
+    question: How do I map an OAuth2 login option to certain applications?
+  - id: getAccessMappingCollectionResource
+    intent: List access mappings for a login option
+    question: Which access mappings apply to a login option?
+  - id: getAccessMappingResource
+    intent: Get an access mapping
+    question: What does a specific access mapping do?
+  phrasing_ops: 16
   slug: cumulocity-login-options-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to obtain access tokens to the Cumulocity platform in case of OAI-Secure or SSO authentication.
   name: Cumulocity Login tokens API
+  phrasing_intents:
+  - id: postLoginFormCookie
+    intent: Log in and get cookies
+    question: How do I log in to Cumulocity and get an OAI-Secure and XSRF token in cookies?
+  - id: postLoginFormBody
+    intent: Get an access token
+    question: How do I get an OAI-Secure access token for a device or application?
+  - id: postCertificateAccessToken
+    intent: Get a token from a certificate
+    question: Can I get a platform access token by sending my X.509 certificate over HTTPS?
+  phrasing_ops: 3
   slug: cumulocity-login-tokens-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The measurement API resource returns URIs and URI templates to collections of measurements, so that all measurements can be filtered and retrieved. Querying without filters can be slow, hence it is re
   name: Cumulocity Measurement API
+  phrasing_intents:
+  - id: getMeasurementApiResource
+    intent: Get measurement collection URIs
+    question: Where can I find URIs for the measurements collections?
+  phrasing_ops: 1
   slug: cumulocity-measurement-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The notification 2.0 API resource returns URIs and URI templates to collections of notifications, so that all notifications or notifications of a specified context and/or source device can be retrieve
   name: Cumulocity Notification 2.0 API
+  phrasing_intents:
+  - id: getNotificationApiResource
+    intent: Get notification subscription collection URIs
+    question: Where can I find the collection URIs for notification subscriptions?
+  phrasing_ops: 1
   slug: cumulocity-notification-2-0-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve the options configured in the tenant. > **&#9432; Info:** The Accept header should be provided in all POST/PUT requests, otherwise an empty response body will be returned.
   name: Cumulocity Options API
+  phrasing_intents:
+  - id: postOptionCollectionResource
+    intent: Create a tenant option
+    question: How do I store a new configuration option on my tenant?
+  - id: getOptionCollectionResource
+    intent: List all tenant options
+    question: What tenant-wide options are configured on my tenant?
+  - id: getCategoryOptionResource
+    intent: List options in a category
+    question: What options are stored in a particular category?
+  - id: putCategoryOptionResource
+    intent: Update several options in a category
+    question: How do I change multiple options in one category at once?
+  - id: getOptionResource
+    intent: Get one tenant option
+    question: What value is stored for a specific option key?
+  - id: putOptionResource
+    intent: Update one tenant option
+    question: How do I change the value of a single option?
+  - id: deleteOptionResource
+    intent: Delete a tenant option
+    question: How do I remove an option from my tenant?
+  - id: putOptionEditableResource
+    intent: Make a tenant option editable
+    question: How do I allow the tenant owner to edit a locked option?
+  phrasing_ops: 8
   slug: cumulocity-options-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: To discover the URIs of the various interfaces of Cumulocity, a platform interface is provided. This interface aggregates all the underlying API resources.
   name: Cumulocity Platform API
+  phrasing_intents:
+  - id: getPlatformApiResource
+    intent: Get platform object collection URIs
+    question: What URIs and URI templates point to platform object collections?
+  phrasing_ops: 1
   slug: cumulocity-platform-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: '# Real-time operations Real-time notification services of Cumulocity have their own subscription channel name format and URL. The real-time notifications are available for [Alarms](#tag/Alarm-notifica'
   name: Cumulocity Real-time notification API
+  phrasing_intents:
+  - id: postNotificationRealtimeResource
+    intent: Subscribe a client to a realtime channel
+    question: How does a web or mobile client subscribe to a realtime channel over HTTPS?
+  phrasing_ops: 1
   slug: cumulocity-real-time-notification-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods to retrieve the read-only properties predefined in the platform's configuration. For security reasons, a few system options are considered secured, which means the user must have the requi
   name: Cumulocity System options API
+  phrasing_intents:
+  - id: getSystemOptionCollectionResource
+    intent: List all system options
+    question: Which system options are available on my tenant?
+  - id: getSystemOptionResource
+    intent: Get one system option
+    question: How do I read a single system option by category and key?
+  phrasing_ops: 2
   slug: cumulocity-system-options-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The tenant API resource returns URIs and URI templates to collections of tenants, so that all tenants can be filtered and retrieved.
   name: Cumulocity Tenant API
+  phrasing_intents:
+  - id: getTenantsApiResource
+    intent: Get URIs for tenant collections
+    question: Where can I find the URIs for tenant collections?
+  phrasing_ops: 1
   slug: cumulocity-tenant-api-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: References to the tenant subscribed applications. > **&#9432; Info:** The Accept header should be provided in all POST requests, otherwise an empty response body will be returned.
   name: Cumulocity Tenant applications API
+  phrasing_intents:
+  - id: postTenantApplicationReferenceCollectionResource
+    intent: Subscribe a tenant to an application
+    question: How do I subscribe my tenant to a new application?
+  - id: getTenantApplicationReferenceCollectionResource
+    intent: List applications a tenant is subscribed to
+    question: Which applications is my tenant subscribed to?
+  - id: deleteTenantApplicationReferenceResource
+    intent: Unsubscribe a tenant from an application
+    question: How do I remove an application from my tenant's subscription?
+  - id: getTenantApplicationRestrictedRolesResource
+    intent: List roles microservices cannot request
+    question: Which roles are restricted from being requested by microservices?
+  - id: putTenantApplicationRestrictedRolesResource
+    intent: Replace the microservice restricted roles list
+    question: How do I replace the entire list of roles microservices cannot request?
+  - id: postTenantApplicationRestrictedRoleResource
+    intent: Add a role to the microservice restricted roles list
+    question: How do I block a role from being requested by microservices?
+  - id: deleteTenantApplicationRestrictedRoleResource
+    intent: Remove a role from the microservice restricted roles list
+    question: How do I lift a role restriction for microservices?
+  phrasing_ops: 7
   slug: cumulocity-tenant-applications-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: API methods for managing trusted certificates used to establish device connections via MQTT. More detailed information about trusted certificates and their role can be found in [Device management > De
   name: Cumulocity Trusted certificates API
+  phrasing_intents:
+  - id: postTrustedCertificateCollectionResource
+    intent: Add a trusted certificate to a tenant
+    question: How do I add a certificate so devices can connect to my tenant?
+  - id: getTrustedCertificateCollectionResource
+    intent: List trusted certificates for a tenant
+    question: Which trusted certificates are stored in my tenant?
+  - id: postTrustedCertificateCollectionResourceBulk
+    intent: Add several trusted certificates to a tenant
+    question: Can I bulk add trusted certificates to a tenant?
+  - id: getTrustedCertificateResource
+    intent: Get a trusted certificate by fingerprint
+    question: What are the details of one trusted certificate?
+  - id: putTrustedCertificateResource
+    intent: Update a trusted certificate
+    question: Can I change the status of an existing trusted certificate?
+  - id: deleteTrustedCertificateResource
+    intent: Remove a trusted certificate
+    question: What happens to devices when I remove a trusted certificate?
+  - id: postTrustedCertificatePopResource
+    intent: Provide proof of possession for a certificate
+    question: How do I prove I own a certificate I uploaded?
+  - id: postConfirmedTrustedCertificatePopResource
+    intent: Confirm an uploaded certificate
+    question: How do I confirm an uploaded certificate in the management tenant?
+  phrasing_ops: 14
   slug: cumulocity-trusted-certificates-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: Days are counted according to server timezone, so be aware that the tenant usage statistics displaying/filtering may not work correctly when the client is not in the same timezone as the server. Howev
   name: Cumulocity Usage statistics API
+  phrasing_intents:
+  - id: getTenantUsageStatisticsCollectionResource
+    intent: List usage statistics for the current tenant
+    question: How much has my tenant used in total?
+  - id: getSummaryUsageStatistics
+    intent: Get a usage summary for a tenant
+    question: What is the overall usage summary for a tenant?
+  - id: getSummaryAllTenantsUsageStatistics
+    intent: Get a usage summary across all tenants
+    question: What is the total usage across all tenants?
+  - id: postGenerateStatisticsFileRequest
+    intent: Generate a test usage statistics file
+    question: Can I generate a test usage statistics file for a custom date range?
+  - id: getTenantUsageStatisticsFileCollectionResource
+    intent: List usage statistics files
+    question: Which usage statistics files have been generated?
+  - id: getTenantUsageStatisticsFileById
+    intent: Download a usage statistics file
+    question: Can I download a specific usage statistics file?
+  - id: getTenantUsageStatisticsLatestFile
+    intent: Get the latest usage statistics file for a month
+    question: What is the latest usage statistics file for a given month?
+  phrasing_ops: 7
   slug: cumulocity-usage-statistics-api
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
   description: The user API resource returns URIs and URI templates to collections of users, groups, and roles, so that they can be queried.
   name: Cumulocity User API
+  phrasing_intents:
+  - id: getUserApiResource
+    intent: Get user, group and role collection URIs
+    question: Where are the user, group and role collection URIs?
+  phrasing_ops: 1
   slug: cumulocity-user-api-api
 artifact_total: 209
 asyncapis:
@@ -1398,7 +1784,7 @@ modified: '2026-05-25'
 name: Cumulocity
 nav: Providers
 network: true
-overview: 'Cumulocity publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including MQTT and SmartREST API, MQTT Service API, Alarms API, and 59 more. Tagged areas include IoT, Industrial IoT, AIoT, Device Management, and Digital Twin.
+overview: 'Cumulocity publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including MQTT and SmartREST API, MQTT Service API, Alarms API, and 59 more. Tagged areas include IoT, Industrial IoT, AIoT, Device Management, and Digital Twin.
 
 
   The Cumulocity catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1412,7 +1798,7 @@ plans:
 - name: Cumulocity Price Estimates
   plan_count: 0
   slug: cumulocity-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Cumulocity Rate Limits
@@ -1455,23 +1841,40 @@ rules:
   slug: cumulocity-rules
 score:
   band: exemplar
-  composite: 70.9
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.55
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 79.5
     catalog_earned_first_party: 12.0
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 74.5
     contract_governance: 13.6
-    contract_quality: 73.1
+    contract_quality: 74.5
     developer_ergonomics: 63.1
-    discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 71.4
+    discoverability: 80.4
+    operational_transparency: 47.6
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1485,8 +1888,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

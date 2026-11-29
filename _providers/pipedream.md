@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -55,81 +59,290 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Pipedream — 4 operation(s) for accounts.
   name: Pipedream Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List connected accounts in a project
+    question: Which external accounts are connected to my Pipedream project?
+  - id: createAccount
+    intent: Connect an external account to a project
+    question: How do I connect a new Google account to my Pipedream project?
+  - id: retrieveAccount
+    intent: Get a connected account
+    question: What are the details of one connected account?
+  - id: deleteAccount
+    intent: Disconnect an account
+    question: How do I disconnect an account from my project?
+  - id: deleteAccountByApp
+    intent: Disconnect all accounts for an app
+    question: Can I disconnect every account a user connected for one app?
+  - id: deleteUserExternalUser
+    intent: Remove an external user and their accounts
+    question: How do I remove a user and all their connected accounts?
+  phrasing_ops: 6
   slug: pipedream-accounts-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Actions API from Pipedream — 5 operation(s) for actions.
   name: Pipedream Actions API
+  phrasing_intents:
+  - id: listActions
+    intent: List Connect actions in a project
+    question: Which actions are available to build workflows with in my Pipedream project?
+  - id: retrieveAction
+    intent: Get an action's configuration
+    question: What configuration does a specific action in my project expect?
+  - id: configureActionProp
+    intent: Fetch remote options for an action prop
+    question: How do I get the dynamic options for an action's property before configuring it?
+  - id: reloadActionProps
+    intent: Reload an action's prop definitions
+    question: How do I refresh an action's prop definitions after changing its configuration?
+  - id: runAction
+    intent: Run an action with configuration
+    question: How do I execute an action in a workflow with my own settings?
+  phrasing_ops: 5
   slug: pipedream-actions-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The App Categories API from Pipedream — 2 operation(s) for app categories.
   name: Pipedream App Categories API
+  phrasing_intents:
+  - id: listAppCategories
+    intent: List categories for integrated apps
+    question: What categories are available for the apps I can connect to?
+  - id: retrieveAppCategory
+    intent: Get one app category
+    question: What are the details of a specific app category?
+  phrasing_ops: 2
   slug: pipedream-app-categories-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Apps API from Pipedream — 6 operation(s) for apps.
   name: Pipedream Apps API
+  phrasing_intents:
+  - id: listAppCategoriesBase
+    intent: List integrated app categories
+    question: What categories are available for integrated apps?
+  - id: retrieveAppCategoryBase
+    intent: Get an app category
+    question: What are the details of a specific app category?
+  - id: listAppsBase
+    intent: List integrated apps
+    question: Which integrated apps are available to add to workflows?
+  - id: listApps
+    intent: List Connect apps
+    question: What apps can I connect to in Connect?
+  - id: retrieveAppBase
+    intent: Get an integrated app
+    question: What does a specific integrated app offer?
+  - id: retrieveApp
+    intent: Get a Connect app
+    question: What components does a Connect app have?
+  phrasing_ops: 6
   slug: pipedream-apps-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Components API from Pipedream — 4 operation(s) for components.
   name: Pipedream Components API
+  phrasing_intents:
+  - id: listComponents
+    intent: List available Connect components
+    question: Which apps and components are available in my Pipedream project?
+  - id: retrieveComponent
+    intent: Get a Connect component's configuration
+    question: What configuration does a specific component key need?
+  - id: configureComponentProp
+    intent: Fetch remote options for a component prop
+    question: How do I get the dynamic options for a component's input field?
+  - id: reloadComponentProps
+    intent: Reload a component's prop definitions
+    question: How do I refresh a component's prop definitions after changing its settings?
+  phrasing_ops: 4
   slug: pipedream-components-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Deployed Triggers API from Pipedream — 7 operation(s) for deployed triggers.
   name: Pipedream Deployed Triggers API
+  phrasing_intents:
+  - id: listDeployedTriggers
+    intent: List deployed triggers for an external user
+    question: Which deployed triggers have I deployed for a given external user?
+  - id: retrieveDeployedTrigger
+    intent: Get a deployed trigger
+    question: How do I see the configuration of one deployed trigger?
+  - id: updateDeployedTrigger
+    intent: Activate, rename or reconfigure a deployed trigger
+    question: Can I turn a deployed trigger on or off?
+  - id: deleteDeployedTrigger
+    intent: Delete a deployed trigger
+    question: How do I stop receiving events from a deployed trigger by deleting it?
+  - id: listDeployedTriggerEvents
+    intent: List recent events from a deployed trigger
+    question: What events has a deployed trigger emitted recently?
+  - id: listDeployedTriggerWorkflows
+    intent: List workflows connected to a deployed trigger
+    question: Which workflows receive events from a deployed trigger?
+  - id: updateDeployedTriggerWorkflows
+    intent: Connect or disconnect workflows from a deployed trigger
+    question: How do I connect workflows to a deployed trigger so they receive events?
+  - id: listDeployedTriggerWebhooks
+    intent: List webhook URLs for a deployed trigger
+    question: What webhook URLs are configured to receive events from a deployed trigger?
+  phrasing_ops: 11
   slug: pipedream-deployed-triggers-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The File Stash API from Pipedream — 1 operation(s) for file stash.
   name: Pipedream File Stash API
+  phrasing_intents:
+  - id: downloadFileStashFile
+    intent: Download a file from File Stash
+    question: How do I download a file I stored in File Stash?
+  phrasing_ops: 1
   slug: pipedream-file-stash-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The MCP API from Pipedream — 1 operation(s) for mcp.
   name: Pipedream MCP API
+  phrasing_intents:
+  - id: invokeMcp
+    intent: Call an MCP tool or method
+    question: How do I call a tool through the MCP server?
+  phrasing_ops: 1
   slug: pipedream-mcp-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Projects API from Pipedream — 4 operation(s) for projects.
   name: Pipedream Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List Connect projects
+    question: Which Connect projects are available to my workspace?
+  - id: createProject
+    intent: Create a Connect project
+    question: How do I create a new Connect project for my workspace?
+  - id: retrieveProject
+    intent: Get a Connect project
+    question: What are the details of one Connect project?
+  - id: deleteProject
+    intent: Delete a Connect project
+    question: How do I delete a Connect project I no longer need?
+  - id: updateProject
+    intent: Update a Connect project
+    question: Can I rename a Connect project or change its app name?
+  - id: updateProjectLogo
+    intent: Upload a logo for a Connect project
+    question: How do I upload a logo for my Connect project?
+  - id: retrieveProjectInfo
+    intent: Get a Connect project's config and environment
+    question: What configuration and environment details does a Connect project have?
+  phrasing_ops: 7
   slug: pipedream-projects-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Proxy API from Pipedream — 1 operation(s) for proxy.
   name: Pipedream Proxy API
+  phrasing_intents:
+  - id: retrieveProxy
+    intent: Proxy a GET request to an external API
+    question: How do I fetch a record from an external API through my Pipedream Connect account?
+  - id: postProxy
+    intent: Proxy a POST request to an external API
+    question: How do I create a record on an external API through my Connect account?
+  - id: putProxy
+    intent: Proxy a PUT request to an external API
+    question: Can I update a record on an external API through my Connect account?
+  - id: deleteProxy
+    intent: Delete an entry via a proxy
+    question: Can I delete an entry on an external site through a proxy?
+  - id: patchProxy
+    intent: Update an entry via a proxy
+    question: Can I patch an entry on an external site through a proxy?
+  phrasing_ops: 5
   slug: pipedream-proxy-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Tokens API from Pipedream — 2 operation(s) for tokens.
   name: Pipedream Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Create a Connect token for client-side auth
+    question: How do I issue a Connect token for a user on my web app?
+  - id: validateToken
+    intent: Validate a Connect token
+    question: Is a Connect token still valid?
+  phrasing_ops: 2
   slug: pipedream-tokens-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Triggers API from Pipedream — 5 operation(s) for triggers.
   name: Pipedream Triggers API
+  phrasing_intents:
+  - id: listTriggers
+    intent: List triggers in a project
+    question: Which triggers are available in my Pipedream project?
+  - id: retrieveTrigger
+    intent: Get a trigger's configuration
+    question: How do I see the configuration of one trigger in my project?
+  - id: configureTriggerProp
+    intent: Get options for a trigger prop
+    question: What values can I set for a trigger's property?
+  - id: reloadTriggerProps
+    intent: Reload a trigger's prop definitions
+    question: How do I refresh the prop definitions of a trigger?
+  - id: deployTrigger
+    intent: Deploy a trigger to emit events
+    question: How do I start a trigger listening for events?
+  phrasing_ops: 5
   slug: pipedream-triggers-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Usage API from Pipedream — 1 operation(s) for usage.
   name: Pipedream Usage API
+  phrasing_intents:
+  - id: listUsages
+    intent: List Connect usage for a time window
+    question: How many Connect calls did my account make between two timestamps?
+  phrasing_ops: 1
   slug: pipedream-usage-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Users API from Pipedream — 1 operation(s) for users.
   name: Pipedream Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List external users in a project
+    question: Who are the external users connected to my Pipedream project?
+  phrasing_ops: 1
   slug: pipedream-users-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Webhooks API from Pipedream — 2 operation(s) for webhooks.
   name: Pipedream Webhooks API
+  phrasing_intents:
+  - id: retrieveProjectEnvironmentWebhook
+    intent: Get a project environment's webhook URL
+    question: What URL is my project environment's webhook set to?
+  - id: updateProjectEnvironmentWebhook
+    intent: Set a project environment's webhook URL
+    question: How do I point a project environment's webhook at my own server?
+  - id: deleteProjectEnvironmentWebhook
+    intent: Remove a project environment's webhook
+    question: How do I stop a project environment from sending webhooks?
+  - id: regenerateProjectEnvironmentWebhookSigningKey
+    intent: Regenerate a project webhook signing key
+    question: How do I rotate the signing key on a project webhook?
+  phrasing_ops: 4
   slug: pipedream-webhooks-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The OAuth API from Pipedream — 1 operation(s) for oauth.
   name: Pipedream O Auth API
+  phrasing_intents:
+  - id: createOauthToken
+    intent: Exchange credentials for an OAuth access token
+    question: How do I get an access token for the Pipedream API?
+  phrasing_ops: 1
   slug: pipedream-oauth-api
 arazzos:
 - description: List a user's accounts for an app, inspect one, and remove all accounts for that app.
@@ -565,6 +778,11 @@ common:
   title: ''
   type: LlmsText
   url: https://pipedream.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/pipedream/privacy/pipedream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pipedream-privacy-policy.yml
 created: '2026-03-03'
 description: 'Pipedream is a developer-centric integration platform providing three product lines: Workflows (code-level event-driven automation in Node.js/Python/Go/Bash), Connect (an embedded integration toolkit for adding customer-facing integrations and AI agents to applications, with managed OAuth for 3,000+ APIs), and a hosted MCP server exposing 10,000+ tools over JSON-RPC for AI agents. Pipedream announced an acquisition agreement with Workday on 2025-11-19.'
 examples:
@@ -1065,13 +1283,13 @@ modified: '2026-05-22'
 name: Pipedream
 nav: Providers
 network: true
-overview: 'Pipedream publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Actions API, App Categories API, and 13 more. Tagged areas include Pipedream, Pro-Code-API-Composition, Workflows, Connect, and MCP.
+overview: 'Pipedream publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Actions API, App Categories API, and 13 more. Tagged areas include Pipedream, Pro-Code-API-Composition, Workflows, Connect, and MCP.
 
 
   The Pipedream catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pipedream''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 54 more developer resources.'
+  Pipedream''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 55 more developer resources.'
 plans:
 - name: Pipedream Plans Pricing
   plan_count: 5
@@ -1115,23 +1333,40 @@ scopes:
   summary_line: 16 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 67.3
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.01
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.5
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 67.2
+    contract_quality: 73.1
     developer_ergonomics: 75.0
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 58.8
+    operational_transparency: 50.0
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1145,9 +1380,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

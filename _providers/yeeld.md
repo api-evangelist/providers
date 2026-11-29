@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time surcharge calculation API. The caller sends a base transaction amount and payment-method details (card brand and type) and receives the permitted surcharge amount, evaluated against U.S. sta
@@ -128,6 +132,26 @@ common:
   title: ''
   type: Components
   url: components/yeeld-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/yeeld/terms/yeeld-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yeeld-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yeeld/privacy/yeeld-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yeeld-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yeeld/eligibility/yeeld-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yeeld-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/yeeld/data-license/yeeld-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yeeld-data-license.yml
 created: '2025-02-21'
 description: 'Yeeld builds credit-card surcharging infrastructure for merchants and platforms across the United States and Canada, and provides payments consulting and development services. The Yeeld Surcharging API is a real-time rules engine: a caller passes a transaction amount and payment-method details, and Yeeld returns the surcharge that jurisdictional law and Visa, Mastercard, American Express and Discover rules permit, or zero where surcharging is prohibited. Yeeld also ships a Stripe App Marketplace app for Stripe Checkout and Payment Links, and YeeldPay, a no-code branded hosted checkout. Founded by ex-Stripe staff and headquartered in Chicago, Illinois.'
 finops:
@@ -147,12 +171,12 @@ network: true
 overview: 'Yeeld is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Surcharging, Credit Cards, Compliance, and Stripe.
 
 
-  Yeeld''s developer surface includes documentation, getting-started guide, support, pricing, signup flow, engineering blog, and 13 more developer resources.'
+  Yeeld''s developer surface includes documentation, getting-started guide, support, pricing, signup flow, engineering blog, and 17 more developer resources.'
 plans:
 - name: Yeeld Plans Pricing
   plan_count: 0
   slug: yeeld-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Yeeld Rate Limits
@@ -160,8 +184,19 @@ rate_limits:
 score:
   band: thin
   composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 29.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.41
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -169,7 +204,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
@@ -190,9 +225,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,48 +63,55 @@ apis:
 - description: A public JSON API for Carnegie Mellon dining locations, hours and menus, built and run by ScottyLabs, a CMU student organization, at api.cmueats.com. It exists because CMU's own dining surface does no
   name: CMU Eats API (ScottyLabs) — student-operated
   slug: cmu-eats-scottylabs
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://lps.library.cmu.edu
+  baseurl_source: contract
+  conformant_ops: 2
   description: Published articles.
   name: Carnegie Mellon University Articles API
   slug: carnegie-mellon-university-articles-api
 - baseURL: https://api.delphi.cmu.edu/epidata
   baseurl_source: declared
+  conformant_ops: 2
   description: COVIDcast real-time indicator signals across geographies.
   name: Carnegie Mellon University Covidcast API
   slug: carnegie-mellon-university-covidcast-api
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://kb.cert.org
+  baseurl_source: contract
   description: Syndication.
   name: Carnegie Mellon University Feeds API
   slug: carnegie-mellon-university-feeds-api
 - baseURL: https://api.delphi.cmu.edu/epidata
   baseurl_source: declared
+  conformant_ops: 1
   description: US ILINet influenza-like-illness surveillance (CDC FluView).
   name: Carnegie Mellon University Fluview API
   slug: carnegie-mellon-university-fluview-api
 - baseURL: https://api.delphi.cmu.edu/epidata
   baseurl_source: declared
+  conformant_ops: 1
   description: Delphi's own nowcasts and forecasts.
   name: Carnegie Mellon University Forecasts API
   slug: carnegie-mellon-university-forecasts-api
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://lps.library.cmu.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Issues within a journal.
   name: Carnegie Mellon University Issues API
   slug: carnegie-mellon-university-issues-api
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://lps.library.cmu.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: The journals CMU Libraries publishes.
   name: Carnegie Mellon University Journals API
   slug: carnegie-mellon-university-journals-api
 - baseURL: https://api.delphi.cmu.edu/epidata
   baseurl_source: declared
+  conformant_ops: 2
   description: Service metadata and version.
   name: Carnegie Mellon University Meta API
   slug: carnegie-mellon-university-meta-api
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://kb.cert.org
+  baseurl_source: contract
   description: Vulnerability Notes.
   name: Carnegie Mellon University Notes API
   slug: carnegie-mellon-university-notes-api
@@ -109,13 +120,13 @@ apis:
   description: OAI-PMH 2.0 metadata harvesting provider.
   name: Carnegie Mellon University Oai Pmh API
   slug: carnegie-mellon-university-oai-pmh-api
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://lps.library.cmu.edu
+  baseurl_source: contract
   description: Preprint repository objects.
   name: Carnegie Mellon University Preprints API
   slug: carnegie-mellon-university-preprints-api
-- baseURL: https://api.delphi.cmu.edu/epidata
-  baseurl_source: declared
+- baseURL: https://kb.cert.org
+  baseurl_source: contract
   description: Per-vendor coordination status.
   name: Carnegie Mellon University Vendors API
   slug: carnegie-mellon-university-vendors-api
@@ -302,6 +313,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/carnegie-mellon-university/terms/carnegie-mellon-university-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carnegie-mellon-university-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carnegie-mellon-university/privacy/carnegie-mellon-university-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carnegie-mellon-university-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carnegie-mellon-university/eligibility/carnegie-mellon-university-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carnegie-mellon-university-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/carnegie-mellon-university/data-license/carnegie-mellon-university-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carnegie-mellon-university-data-license.yml
 created: '2026-06-03'
 description: 'Carnegie Mellon University is a private research university in Pittsburgh, Pennsylvania, ranked 49th in the QS World University Rankings. It operates no central developer portal, no API gateway and no institution-wide developer program — api.cmu.edu and data.cmu.edu do not exist as developer surfaces — but unlike most of this cohort it does genuinely engineer public APIs, in three unrelated units that share no identifier, envelope or error model. The Delphi research group runs the Delphi Epidata API for real-time epidemiological surveillance; the CERT Coordination Center at the Software Engineering Institute runs the Vulnerability Notes API, the machine-readable record of coordinated vulnerability disclosure; and University Libraries self-hosts the Library Publishing Service, five open-access journals behind a REST API and a conformant OAI-PMH 2.0 provider on CMU''s own hardware. None of the three publishes an OpenAPI, a changelog on the API host, a status page or a deprecation
   policy, and both research APIs return errors with HTTP 200. Everything else that carries CMU''s name is a tenancy: KiltHub is figshare, Canvas is Instructure, and the eleven figshare-derived contracts this profile held until 2026-08-19 were a vendor''s engineering credited to the university.'
@@ -350,18 +381,18 @@ modified: '2026-08-19'
 name: Carnegie Mellon University
 nav: Providers
 network: true
-overview: 'Carnegie Mellon University publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Covidcast API, Feeds API, and 13 more. Tagged areas include University, Higher Education, Education, United States, and Private Research University.
+overview: 'Carnegie Mellon University publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Articles API, Covidcast API, Feeds API, and 13 more. Tagged areas include University, Higher Education, Education, United States, and Private Research University.
 
 
   The Carnegie Mellon University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Carnegie Mellon University''s developer surface includes documentation, API reference, authentication, support, engineering blog, code examples, and 35 more developer resources.'
+  Carnegie Mellon University''s developer surface includes documentation, API reference, authentication, support, engineering blog, code examples, and 39 more developer resources.'
 plans:
 - name: Carnegie Mellon University Plans Pricing
   plan_count: 2
   slug: carnegie-mellon-university-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Carnegie Mellon University Rate Limits
@@ -397,9 +428,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.1
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 35.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.7
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 72.3
     catalog_earned_first_party: 16.0
     catalog_gap: 42.8
@@ -407,12 +449,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 17.4
-    contract_quality: 23.5
+    contract_quality: 25.5
     developer_ergonomics: 35.7
     discoverability: 71.4
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -420,7 +462,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,9 +482,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

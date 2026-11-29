@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Everledger Platform API — marketed as Amplify — is a suite of REST APIs that let organizations access and embed blockchain-backed provenance data in their own systems. Core APIs include the Proven
@@ -130,6 +134,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/everledger-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/everledger/terms/everledger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/everledger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/everledger/privacy/everledger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/everledger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/everledger/eligibility/everledger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/everledger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/everledger/ai-preferences/everledger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/everledger-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/everledger/data-license/everledger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/everledger-data-license.yml
 created: '2026-07-17'
 description: Everledger is a supply-chain transparency company that uses a private, enterprise blockchain plus IoT to create tamper-evident digital identities ("digital twins") for physical assets and to track their provenance from origin to market. Its platform spans diamonds, coloured gemstones, wine and spirits, art, fashion and luxury goods, critical minerals, batteries and insurance. The developer surface is the Everledger Platform API (marketed as "Amplify") — a suite of REST APIs including the Provenance API (a full, media-rich provenance report for any object), the Object API (verify an object's identity against its digital twin) and the Transfer API (reassign ownership of a digital asset on the blockchain when a sale is made) — plus an embeddable Amplify Widget for eCommerce. Access is via the invite-only Everledger Developer Community (EDC). Founded by Leanne Kemp and backed by Bloomberg Beta, the company restructured in 2023 and continues to operate on its core gems, minerals
   and textiles markets.
@@ -142,21 +171,32 @@ network: true
 overview: 'Everledger is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, Provenance, Supply Chain, and Traceability.
 
 
-  Everledger''s developer surface includes documentation, pricing, support, signup flow, changelog, and 14 more developer resources.'
+  Everledger''s developer surface includes documentation, pricing, support, signup flow, changelog, and 19 more developer resources.'
 plans:
 - name: Everledger Plans
   plan_count: 3
   slug: everledger-plans
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Everledger Rate Limits
   slug: everledger-rate-limits
 score:
   band: thin
-  composite: 31.9
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 30.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.65
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -164,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 50.0
-  previous_composite: 31.9
+    operational_transparency: 47.6
+  previous_composite: 31.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

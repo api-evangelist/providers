@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Jev API provides fast decision-making via the Jev model hosted on BeatAPI. It returns choices, scores, and probabilities via POST /v1/systemone.
@@ -107,6 +111,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://jevapi.io/terms/
+- group: other
+  href: https://artifacts.apis.io/jevapi/privacy/jevapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jevapi-privacy-policy.yml
 coverage:
   checked: '2026-10-30'
   detail: The Jev API documentation is a JavaScript‑rendered SPA, so no machine‑readable contract could be fetched.
@@ -123,27 +132,38 @@ modified: '2026-10-30'
 name: JevAPI
 nav: Providers
 network: true
-overview: 'JevAPI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DecisionModel, Software, and DeveloperGuide.
+overview: 'JevAPI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Decision-Model, Software, and Developer Guide.
 
 
-  JevAPI''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 8 more developer resources.'
+  JevAPI''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 9 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 14.6
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 20.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.0
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
+    developer_ergonomics: 47.6
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -152,7 +172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.7
+  previous_composite: 20.0
   provenance:
     mcp: derived
   regulatory:
@@ -160,10 +180,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -171,18 +191,18 @@ score:
 screenshot: https://apis.io/screenshots/jevapi/jevapi-2026-11-03T134140.png
 security:
 - kind: authentication
-  name: Jevapi Authentication
+  name: JevAPI Authentication
   slug: jevapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Jevapi Domain Security
+  name: JevAPI Domain Security
   slug: jevapi-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: jevapi
 tags:
 - Company
-- DecisionModel
+- Decision-Model
 - Software
-- DeveloperGuide
+- Developer Guide
 website: https://jevapi.io
 ---

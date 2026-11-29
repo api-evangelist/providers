@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Agent API for Dollea Salon and Beauty Coworking platform
@@ -45,6 +49,11 @@ apis:
   slug: dollea-agent-api
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/dollea-de/mcp/dollea-de-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/dollea-de-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/dollea-de/authentication/dollea-de-authentication.yml
   title: ''
@@ -90,6 +99,21 @@ common:
   title: ''
   type: Imprint
   url: https://www.dollea.de/legal/imprint/
+- group: commercial
+  href: https://artifacts.apis.io/dollea-de/terms/dollea-de-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dollea-de-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dollea-de/privacy/dollea-de-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dollea-de-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dollea-de/eligibility/dollea-de-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dollea-de-eligibility.yml
 created: '2026-10-30'
 description: Dollea Beauty Studio is a cosmetics and wellness salon located in Munich Haidhausen, Germany. It offers a range of exclusive treatments including manicures, pedicures, eyelash extensions, eyebrow styling, and facial care, focusing on high-quality, personalized services for clients seeking aesthetic enhancements and relaxation. The studio also provides coworking spaces and multilingual support (German, English, Russian).
 image: https://www.dollea.de/static/IMG_7535.webp
@@ -101,25 +125,36 @@ network: true
 overview: 'dollea-de is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Beauty, Salon, Munich, Cosmetics, and Wellness.
 
 
-  dollea-de''s developer surface includes authentication and 9 more developer resources.'
-random_paper: 7
+  dollea-de''s developer surface includes authentication and 13 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 12.5
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 15.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.99
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 67.0
+    discoverability: 70.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -127,18 +162,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.3
+  previous_composite: 16.0
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,11 +182,11 @@ score:
 screenshot: https://apis.io/screenshots/dollea-de/dollea-de-2026-11-03T130916.png
 security:
 - kind: authentication
-  name: Dollea De Authentication
+  name: dollea-de Authentication
   slug: dollea-de-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dollea De Domain Security
+  name: dollea-de Domain Security
   slug: dollea-de-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: dollea-de

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 0
-  name: Chartercaptain Com Agentic Access
+  name: Charter Captain Agentic Access
   operation_count: 88
   slug: chartercaptain-com-agentic-access
   summary_line: 88 operations · 47 acting
@@ -162,7 +166,7 @@ apis:
   description: The Weather API from Charter Captain — 1 operation(s) for weather.
   name: Charter Captain Weather API
   slug: chartercaptain-com-weather-api
-artifact_total: 36
+artifact_total: 59
 common:
 - group: agent
   href: https://artifacts.apis.io/chartercaptain-com/agentic-access/chartercaptain-com-agentic-access.yml
@@ -272,10 +276,36 @@ common:
   title: ''
   type: Website
   url: https://chartercaptain.com/
+- group: commercial
+  href: https://artifacts.apis.io/chartercaptain-com/terms/chartercaptain-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chartercaptain-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chartercaptain-com/privacy/chartercaptain-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chartercaptain-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chartercaptain-com/eligibility/chartercaptain-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chartercaptain-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chartercaptain-com/data-license/chartercaptain-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chartercaptain-com-data-license.yml
 created: '2026-11-03'
 description: Charter Captain operates a marketplace for chartering boats on Lake Michigan, allowing users to browse, filter, and book vessels based on date, passenger capacity, harbor, and rates. The platform connects boat owners with renters, providing a seamless experience for lake outings and private charters.
 image: https://chartercaptain.com/opengraph-image?7835bc6cdcd90061
 json_schemas:
+- name: ApproveExpansionBody
+  property_count: 1
+  slug: chartercaptain-com-approve-expansion-body
+- name: BlobWebhookBody
+  property_count: 1
+  slug: chartercaptain-com-blob-webhook-body
 - name: BoatProfile
   property_count: 16
   slug: chartercaptain-com-boat-profile
@@ -288,12 +318,75 @@ json_schemas:
 - name: Captain
   property_count: 14
   slug: chartercaptain-com-captain
+- name: CoastGuardView
+  property_count: 4
+  slug: chartercaptain-com-coast-guard-view
+- name: ContractTemplate
+  property_count: 8
+  slug: chartercaptain-com-contract-template
 - name: CustomerGigDetail
   property_count: 14
   slug: chartercaptain-com-customer-gig-detail
+- name: DocumentStatus
+  property_count: 3
+  slug: chartercaptain-com-document-status
+- name: EmptyBody
+  property_count: 0
+  slug: chartercaptain-com-empty-body
+- name: Favorite
+  property_count: 5
+  slug: chartercaptain-com-favorite
+- name: Guest
+  property_count: 12
+  slug: chartercaptain-com-guest
+- name: Harbor
+  property_count: 8
+  slug: chartercaptain-com-harbor
 - name: MarketplaceCaptain
   property_count: 9
   slug: chartercaptain-com-marketplace-captain
+- name: NotificationPreferences
+  property_count: 1
+  slug: chartercaptain-com-notification-preferences
+- name: Notification
+  property_count: 5
+  slug: chartercaptain-com-notification
+- name: OfferToCandidateBody
+  property_count: 1
+  slug: chartercaptain-com-offer-to-candidate-body
+- name: PaginationMeta
+  property_count: 3
+  slug: chartercaptain-com-pagination-meta
+- name: PaymentMutationResponse
+  property_count: 1
+  slug: chartercaptain-com-payment-mutation-response
+- name: PushTestResult
+  property_count: 2
+  slug: chartercaptain-com-push-test-result
+- name: SignUploadResponse
+  property_count: 3
+  slug: chartercaptain-com-sign-upload-response
+- name: SignUpload
+  property_count: 4
+  slug: chartercaptain-com-sign-upload
+- name: SignedContract
+  property_count: 8
+  slug: chartercaptain-com-signed-contract
+- name: SubOutOpportunity
+  property_count: 3
+  slug: chartercaptain-com-sub-out-opportunity
+- name: SubOutReferral
+  property_count: 12
+  slug: chartercaptain-com-sub-out-referral
+- name: SubOutShortlistCandidate
+  property_count: 7
+  slug: chartercaptain-com-sub-out-shortlist-candidate
+- name: WaiverTemplate
+  property_count: 8
+  slug: chartercaptain-com-waiver-template
+- name: WeatherForecast
+  property_count: 5
+  slug: chartercaptain-com-weather-forecast
 jsonld:
 - class_count: 67
   name: Chartercaptain Com Context
@@ -308,14 +401,14 @@ modified: '2026-11-03'
 name: Charter Captain
 nav: Providers
 network: true
-overview: 'Charter Captain publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Availability API, Boats API, and 20 more. Tagged areas include Boat, Marketplace, Lake Michigan, Charter, and Travel.
+overview: 'Charter Captain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Auth API, Availability API, Boats API, and 20 more. Tagged areas include Boat, Marketplace, Lake Michigan, Charter, and Travel.
 
 
   The Charter Captain catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Charter Captain''s developer surface includes documentation, engineering blog, API reference, authentication, and 19 more developer resources.'
-random_paper: 21
+  Charter Captain''s developer surface includes documentation, engineering blog, API reference, authentication, and 23 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -330,22 +423,47 @@ rules:
     warn: 14
   slug: chartercaptain-com-rules
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 58.2
-    developer_ergonomics: 23.2
-    discoverability: 65.0
+    contract_quality: 65.2
+    developer_ergonomics: 32.7
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,20 +479,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Chartercaptain Com Authentication
+  name: Charter Captain Authentication
   slug: chartercaptain-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Chartercaptain Com Domain Security
+  name: Charter Captain Domain Security
   slug: chartercaptain-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

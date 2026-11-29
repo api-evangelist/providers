@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -206,6 +210,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/heuritech/terms/heuritech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heuritech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heuritech/privacy/heuritech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heuritech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heuritech/eligibility/heuritech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heuritech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/heuritech/data-license/heuritech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heuritech-data-license.yml
 created: '2026-08-17'
 description: 'Heuritech is a Paris-based artificial-intelligence company (Heuritech SAS, RCS Paris B 794 196 055) founded in 2013 by two machine-learning PhDs, and since December 2024 part of the Luxurynsight group. It applies computer vision and deep-learning demand forecasting to roughly one million social-media posts a day from Instagram, Weibo and TikTok, recognising more than 2,000 fashion attributes — prints, colours, fabrics, shapes and product details — to quantify and predict consumer demand for apparel, footwear and luxury brands up to a year ahead. The product is sold as a SaaS platform and, on the Business and Enterprise plans, as a data API delivering weekly data points per product attribute with up to six years of history and two years of forecast for injection into a customer''s own planning models. That commercial API is entirely sales-gated: Heuritech publishes no developer portal, no API reference, no base URL and no machine-readable specification for it, and access begins
   with a demo request. The only machine-readable surface a member of the public can reach on heuritech.com is the WordPress REST API (wp/v2) that serves the company blog, marketing pages, media library, comments, editorial taxonomy and site search as JSON, alongside a live but OAuth-gated WordPress MCP server advertised through RFC 8414 and RFC 9728 discovery metadata.'
@@ -222,12 +246,12 @@ network: true
 overview: 'Heuritech is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Computer Vision, Machine Learning, and Fashion.
 
 
-  Heuritech''s developer surface includes engineering blog, FAQ, pricing, signup flow, authentication, and 27 more developer resources.'
+  Heuritech''s developer surface includes engineering blog, FAQ, pricing, signup flow, authentication, and 31 more developer resources.'
 plans:
 - name: Heuritech Plans Pricing
   plan_count: 3
   slug: heuritech-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Heuritech Rate Limits
@@ -239,22 +263,33 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 27.2
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 26.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.56
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 20.8
-    discoverability: 57.5
-    operational_transparency: 2.6
+    developer_ergonomics: 25.6
+    discoverability: 58.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,7 +298,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 28.2
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

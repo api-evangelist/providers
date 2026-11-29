@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'These examples use the search API to search the PLOS corpus of scientific articles. These examples are not intended to be a full explanation on the use of Solr. A full Solr query language explanation '
@@ -90,7 +94,7 @@ description: These examples use the search API to search the PLOS corpus of scie
 finops:
 - has_sources: false
   method: generated
-  name: Plos Finops
+  name: PLOS Finops
   primary_unit: request
   service_category: API
   slug: plos-finops
@@ -106,17 +110,28 @@ overview: 'PLOS is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
   PLOS''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
 plans:
-- name: Plos Plans Pricing
+- name: PLOS Plans Pricing
   plan_count: 3
   slug: plos-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Plos Rate Limits
+  name: PLOS Rate Limits
   slug: plos-rate-limits
 score:
   band: minimal
-  composite: 10.1
+  composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.76
+      facet: regulatory
+      mean: 18.4
+      score: 0.0
+      weight: 0.15
+    base: 11.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.06
   coverage:
     artifact_dirs: 8
     catalog_earned: 43.0
@@ -126,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 10.1
+    operational_transparency: 11.9
+  previous_composite: 9.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/plos/plos-2026-06-20T191812.png
 security:
 - kind: domain-security
-  name: Plos Domain Security
+  name: PLOS Domain Security
   slug: plos-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: plos

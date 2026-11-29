@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/raytherapeutics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/raytherapeutics/terms/raytherapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raytherapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raytherapeutics/privacy/raytherapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raytherapeutics-privacy-policy.yml
 created: '2026-07-17'
 description: Ray Therapeutics is a clinical-stage biotechnology company developing optogenetic, gene-based medicines to restore vision in people with blinding degenerative retinal diseases. Its approach reprograms surviving retinal neurons to detect light and transmit visual signals to the brain, independent of the underlying gene mutation. Lead programs include RTX-015 (retinitis pigmentosa and other inherited retinal diseases, Phase 1/2) and RTX-021 (Stargardt disease and geographic atrophy, IND-enabling). The company is a portfolio company of Norwest Venture Partners. Ray Therapeutics operates as a therapeutics developer and does not publish a public developer API, documentation, or developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/raytherapeutics.png
@@ -76,13 +90,24 @@ network: true
 overview: 'Ray Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Therapy, Optogenetics, and Ophthalmology.
 
 
-  Ray Therapeutics'' developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 21
+  Ray Therapeutics'' developer surface includes engineering blog and 7 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 9.3
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 10.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.53
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +115,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +139,7 @@ score:
 screenshot: https://apis.io/screenshots/raytherapeutics/raytherapeutics-2026-09-02T152929.png
 security:
 - kind: domain-security
-  name: Raytherapeutics Domain Security
+  name: Ray Therapeutics Domain Security
   slug: raytherapeutics-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: raytherapeutics

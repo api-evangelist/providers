@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Callrail Agentic Access
+  name: CallRail Agentic Access
   operation_count: 8
   slug: callrail-agentic-access
   summary_line: 8 operations · 2 acting
@@ -58,11 +62,39 @@ apis:
   baseurl_source: declared
   description: The Accounts API from CallRail — 2 operation(s) for accounts.
   name: CallRail Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts
+    question: Which CallRail accounts can my API key access?
+  - id: getAccount
+    intent: Retrieve an account
+    question: What are the details of one account?
+  phrasing_ops: 2
   slug: callrail-accounts-api
 - baseURL: https://api.callrail.com/v3/
   baseurl_source: declared
   description: The Calls API from CallRail — 6 operation(s) for calls, including summary and time series reporting.
   name: CallRail Calls API
+  phrasing_intents:
+  - id: listCalls
+    intent: List calls in an account
+    question: How do I pull all the calls into an account?
+  - id: createCall
+    intent: Make an outbound call
+    question: How do I make an outbound call from a business number?
+  - id: getCall
+    intent: Retrieve a call
+    question: How do I read the details of one call?
+  - id: updateCall
+    intent: Update a call's notes, tags or lead status
+    question: How do I mark a call as spam or change its lead status?
+  - id: getCallSummary
+    intent: Summarize calls by source, keyword or campaign
+    question: How many calls came in from each keyword or campaign?
+  - id: getCallTimeseries
+    intent: Get call counts over time
+    question: How have call volumes trended over time?
+  phrasing_ops: 6
   slug: callrail-calls-api
 artifact_total: 22
 asyncapis:
@@ -252,12 +284,42 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/callrail
+- group: commercial
+  href: https://artifacts.apis.io/callrail/terms/callrail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/callrail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/callrail/privacy/callrail-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/callrail-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/callrail/compliance/callrail-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/callrail-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/callrail/eligibility/callrail-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/callrail-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/callrail/ai-preferences/callrail-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/callrail-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/callrail/data-license/callrail-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/callrail-data-license.yml
 created: '2026-05-11'
 description: CallRail is a call tracking and conversation intelligence platform that attributes phone calls, texts, and form fills to marketing campaigns and applies AI-powered transcription, sentiment, and lead scoring to inbound conversations. The CallRail v3 API is a REST/JSON interface exposing accounts, companies, trackers, calls, texts, form submissions, and integrations. Authentication uses an account API key passed in the HTTP Authorization header against a base URL of https://api.callrail.com/v3/.
 finops:
 - has_sources: true
   method: derived
-  name: Callrail Finops
+  name: CallRail Finops
   primary_unit: api calls
   service_category: ''
   slug: callrail-finops
@@ -272,24 +334,24 @@ modified: '2026-08-14'
 name: CallRail
 nav: Providers
 network: true
-overview: 'CallRail publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Calls API, and 2 more. Tagged areas include Call Tracking, Conversation Intelligence, Marketing Attribution, Lead Tracking, and Telephony.
+overview: 'CallRail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Accounts API, Calls API, and 2 more. Tagged areas include Call Tracking, Conversation Intelligence, Marketing Attribution, Lead Tracking, and Telephony.
 
 
   The CallRail catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CallRail''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 31 more developer resources.'
+  CallRail''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Callrail Plans Pricing
+- name: CallRail Plans Pricing
   plan_count: 8
   slug: callrail-plans-pricing
-- name: Callrail Price Estimates
+- name: CallRail Price Estimates
   plan_count: 0
   slug: callrail-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 6
-  name: Callrail Rate Limits
+  name: CallRail Rate Limits
   slug: callrail-rate-limits
 rules:
 - authorship: generated
@@ -305,10 +367,27 @@ rules:
     warn: 1
   slug: callrail-rules
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.57
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -316,13 +395,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 55.2
+    contract_quality: 57.0
     developer_ergonomics: 47.0
     discoverability: 71.7
-    operational_transparency: 65.8
-  previous_composite: 53.9
+    operational_transparency: 61.9
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -339,8 +418,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -348,19 +427,19 @@ score:
 screenshot: https://apis.io/screenshots/callrail/callrail-2026-06-20T173850.png
 security:
 - kind: authentication
-  name: Callrail Authentication
+  name: CallRail Authentication
   slug: callrail-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Callrail Domain Security
+  name: CallRail Domain Security
   slug: callrail-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Callrail Vulnerability Disclosure
+  name: CallRail Vulnerability Disclosure
   slug: callrail-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Callrail Trust Center
+  name: CallRail Trust Center
   slug: callrail-trust-center
   summary_line: ISO 42001, SOC 2 Type II, HIPAA/HITECH, PCI, GDPR, CCPA
 skill_count: 3

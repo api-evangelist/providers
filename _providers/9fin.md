@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/9fin-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/9fin/terms/9fin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/9fin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/9fin/compliance/9fin-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/9fin-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/9fin/eligibility/9fin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/9fin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/9fin/ai-preferences/9fin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/9fin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/9fin/data-license/9fin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/9fin-data-license.yml
 created: '2026-07-17'
 description: 9fin is an AI-native debt market intelligence and data platform for modern credit teams, covering leveraged finance, private credit, distressed debt, high yield bonds, leveraged loans, CLOs, structured credit, and asset-backed finance. Founded in 2016 and headquartered in London, 9fin unifies deep credit data, covenant and financial analysis, expert news and analysis, and AI-powered workflows (covenant analysis, earnings summaries, comparable analysis) in one interface. It powers credit teams at 350+ leading institutions - investment banks, asset managers, hedge funds, law firms, and advisors - and raised a $170M Series C at a $1.3B valuation. 9fin offers an API and Data Services for clients to access its data under agreement, but publishes no open public developer portal or API specification at this time.
 image: https://9fin.com/apple-touch-icon.png
@@ -111,13 +140,24 @@ network: true
 overview: '9FIN is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fixed Income, Credit Intelligence, and Leveraged Finance.
 
 
-  9FIN''s developer surface includes engineering blog, changelog, signup flow, and 10 more developer resources.'
-random_paper: 14
+  9FIN''s developer surface includes engineering blog, changelog, signup flow, and 15 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 22.3
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 20.6
+      score: 25.9
+      weight: 0.15
+    base: 23.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.07
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,12 +165,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 58.3
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -139,7 +179,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 22.3
+  previous_composite: 24.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -152,9 +192,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +203,11 @@ score:
 screenshot: https://apis.io/screenshots/9fin/9fin-2026-07-25T181341.png
 security:
 - kind: domain-security
-  name: 9Fin Domain Security
+  name: 9FIN Domain Security
   slug: 9fin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: 9Fin Trust Center
+  name: 9FIN Trust Center
   slug: 9fin-trust-center
   summary_line: SOC 2 Type II, NIST CSF, GDPR
 slug: 9fin

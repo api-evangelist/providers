@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 asyncapis:
@@ -148,6 +152,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/coeff
+- group: commercial
+  href: https://artifacts.apis.io/coefficient-works/terms/coefficient-works-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coefficient-works-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coefficient-works/privacy/coefficient-works-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coefficient-works-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coefficient-works/eligibility/coefficient-works-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coefficient-works-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/coefficient-works/data-license/coefficient-works-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coefficient-works-data-license.yml
 created: '2026-07-17'
 description: 'Coefficient Works, Inc. (operating as Coefficient) is a San Mateo, California no-code data platform that connects live business data to Google Sheets and Microsoft Excel. Founded in 2019 by Navneet Loiwal and Tommy Tsai, the company provides point-and-click connectors to 60+ business systems including Salesforce, HubSpot, NetSuite, QuickBooks, Snowflake, MySQL, Stripe, Looker, Tableau and Google Ads, with scheduled two-way sync, spreadsheet-native alerting through Slack and email, live web dashboards, and an AI assistant that builds pivot tables, formulas, charts and data-cleaning steps from natural language. Coefficient is a consumer of other providers'' APIs rather than a producer: as of this enrichment pass it publishes no public developer API, no OpenAPI or AsyncAPI description, no client SDKs, and no developer portal, and its "Connect Any API" feature is a consumer-side HTTP client (GET/POST, bearer token / API key / basic auth, cursor, offset and page-number pagination)
   that writes third-party API responses into a sheet. The one programmatic surface Coefficient serves is an inbound webhook trigger URL, issued per import on the Pro and Enterprise plans, that an external system calls to force an immediate refresh — capped at 12 calls per hour with a five-minute minimum interval. Coefficient states it is SOC 2 compliant and provides the audit report on request. Distribution is through the Google Workspace Marketplace and Microsoft AppSource. The company is backed by Battery Ventures, Foundation Capital and S28 Capital.'
@@ -171,7 +195,7 @@ overview: 'Coefficient Works is profiled on the [APIs.io](https://apis.io/) netw
   The Coefficient Works catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Coefficient Works'' developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, and 18 more developer resources.'
+  Coefficient Works'' developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: Coefficient Works Plans Pricing
   plan_count: 4
@@ -179,16 +203,27 @@ plans:
 - name: Coefficient Works Price Estimates
   plan_count: 0
   slug: coefficient-works-price-estimates
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Coefficient Works Rate Limits
   slug: coefficient-works-rate-limits
 score:
   band: developing
-  composite: 47.0
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 44.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.04
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 50.0
     catalog_earned_first_party: 20.0
     catalog_gap: 65.0
@@ -196,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 31.6
-  previous_composite: 47.0
+    operational_transparency: 31.0
+  previous_composite: 45.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -211,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

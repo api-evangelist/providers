@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Telemetron Ai Agentic Access
+  name: Telemetron Agentic Access
   operation_count: 10
   slug: telemetron-ai-agentic-access
   summary_line: 10 operations · 8 acting
@@ -197,6 +201,26 @@ common:
   title: ''
   type: Website
   url: https://www.telemetron.ai/
+- group: commercial
+  href: https://artifacts.apis.io/telemetron-ai/terms/telemetron-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/telemetron-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/telemetron-ai/privacy/telemetron-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/telemetron-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/telemetron-ai/eligibility/telemetron-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/telemetron-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/telemetron-ai/data-license/telemetron-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/telemetron-ai-data-license.yml
 created: '2026-07-17'
 description: Telemetron is an AI-powered customer support platform for hardware companies, backed by Y Combinator. It connects to IoT devices in real time, correlates device telemetry with customer records, diagnoses issues with AI, and resolves support tickets automatically. Its External API (ext-v1) lets hardware companies sync customers, devices, and ownership mappings into the platform, and an official hosted MCP server exposes org-scoped support tools (case lookup, customer search, device queries) to AI agents.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/telemetron-ai.png
@@ -215,8 +239,8 @@ overview: 'Telemetron is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Telemetron catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Telemetron''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
-random_paper: 14
+  Telemetron''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -232,9 +256,26 @@ rules:
   slug: telemetron-ai-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 30.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.0
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -242,13 +283,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 31.2
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -274,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/telemetron-ai/telemetron-ai-2026-08-17T082304.png
 security:
 - kind: authentication
-  name: Telemetron Ai Authentication
+  name: Telemetron Authentication
   slug: telemetron-ai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Telemetron Ai Domain Security
+  name: Telemetron Domain Security
   slug: telemetron-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

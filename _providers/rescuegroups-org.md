@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Rescuegroups Org Agentic Access
+  name: RescueGroups.org Agentic Access
   operation_count: 12
   slug: rescuegroups-org-agentic-access
   summary_line: 12 operations · 2 acting
@@ -187,12 +191,12 @@ created: '2025-01-07'
 description: RescueGroups.org provides the only updatable HTTP/JSON API for adoptable pet data, offering comprehensive search across animals, organizations, breeds, species, colors, and patterns with geodistance filtering. The API supports both public read-only access via API key and authenticated write access via bearer token, enabling rescue organizations to manage and share pet adoption data in real time.
 examples:
 - key_count: 4
-  name: Rescuegroups Org Search Animals Example
+  name: RescueGroups.org Search Animals Example
   slug: rescuegroups-org-search-animals-example
 finops:
 - has_sources: false
   method: generated
-  name: Rescuegroups Org Finops
+  name: RescueGroups.org Finops
   primary_unit: request
   service_category: API
   slug: rescuegroups-org-finops
@@ -206,7 +210,7 @@ json_schemas:
   property_count: 3
   slug: rescuegroups-org-organization
 json_structures:
-- name: Rescuegroups Org Animal Structure
+- name: RescueGroups.org Animal Structure
   property_count: 0
   slug: rescuegroups-org-animal-structure
 jsonld:
@@ -219,7 +223,7 @@ modified: '2026-05-19'
 name: RescueGroups.org
 nav: Providers
 network: true
-overview: 'RescueGroups.org publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Animals API, Authentication API, Breeds API, and 5 more. Tagged areas include Animals, Pet Adoption, Rescue, and Animal Welfare.
+overview: 'RescueGroups.org publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Animals API, Authentication API, Breeds API, and 5 more. Tagged areas include Animals, Pet Adoption, Rescue, and Animal Welfare.
 
 
   The RescueGroups.org catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -227,13 +231,13 @@ overview: 'RescueGroups.org publishes 8 API contracts indexed on the [APIs.io](h
 
   RescueGroups.org''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Rescuegroups Org Plans Pricing
+- name: RescueGroups.org Plans Pricing
   plan_count: 3
   slug: rescuegroups-org-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Rescuegroups Org Rate Limits
+  name: RescueGroups.org Rate Limits
   slug: rescuegroups-org-rate-limits
 rules:
 - authorship: generated
@@ -260,7 +264,24 @@ rules:
   slug: rescuegroups-org-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.88
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.8
@@ -270,13 +291,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 63.5
+    contract_quality: 71.1
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 32.3
+    operational_transparency: 7.1
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -289,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -299,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/rescuegroups-org/rescuegroups-org-2026-06-20T192931.png
 security:
 - kind: authentication
-  name: Rescuegroups Org Authentication
+  name: RescueGroups.org Authentication
   slug: rescuegroups-org-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Rescuegroups Org Domain Security
+  name: RescueGroups.org Domain Security
   slug: rescuegroups-org-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rescuegroups-org

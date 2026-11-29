@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/snapsheet-llms.txt
+- group: other
+  href: https://artifacts.apis.io/snapsheet/privacy/snapsheet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapsheet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapsheet/compliance/snapsheet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snapsheet-compliance.yml
 created: '2026-07-17'
 description: Snapsheet is a cloud-based property & casualty (P&C) claims management platform for insurance carriers, MGAs, and TPAs. It runs the full claims lifecycle with no-code workflow configuration, intelligent automation, document management, virtual vehicle appraisals, total-loss settlement, integrated claims payments, and analytics. Snapsheet reports serving 170+ customers, including 16 of the top 20 P&C carriers, and processing more than 400 million API calls per month. It exposes open APIs and webhooks to customers and partners for connecting policy, billing, underwriting, and vendor systems, though API access is arranged through its sales and partner channel rather than a public self-serve developer portal.
 image: https://snapsheetclaims.com/favicon.ico
@@ -85,13 +99,24 @@ network: true
 overview: 'Snapsheet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Claims, Claims Management, and Insurtech.
 
 
-  Snapsheet''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 11
+  Snapsheet''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 8.2
+  composite: 9.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.97
+      facet: regulatory
+      mean: 16.6
+      score: 3.5
+      weight: 0.15
+    base: 10.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.02
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +124,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 8.2
+    operational_transparency: 4.8
+  previous_composite: 9.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 8.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

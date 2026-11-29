@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST/JSON management API for the Webroot platform. Authenticate once via OAuth2 at /auth/token, then call /service/api resources with a bearer token to provision and update product licenses, place and
@@ -119,6 +123,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/webroot-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/webroot/terms/webroot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webroot-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/webroot/ai-preferences/webroot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/webroot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/webroot/data-license/webroot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webroot-data-license.yml
 created: '2026-07-17'
 description: Webroot is a cybersecurity company, now part of OpenText Cybersecurity, that provides cloud-based endpoint protection, DNS protection, security awareness training, and the BrightCloud threat intelligence services. Its developer surface is the Webroot Unity API — a REST/JSON platform secured with OAuth2 that lets partners and administrators manage product licenses and orders, query order information, and request endpoint status across the Webroot Global Site Manager (GSM) console. Webroot business and BrightCloud product pages now redirect into OpenText Cybersecurity, and the Unity API documentation remains actively maintained.
 image: https://unityapi.webrootcloudav.com/Docs/Images/ot_favicon.png
@@ -130,13 +149,24 @@ network: true
 overview: 'Webroot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Endpoint Security, Threat Intelligence, and Security.
 
 
-  Webroot''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 11 more developer resources.'
-random_paper: 2
+  Webroot''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 14 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 26.0
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 25.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.82
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -144,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 26.0
+    operational_transparency: 14.3
+  previous_composite: 25.8
   provenance:
     conformance: derived
   regulatory:
@@ -158,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,6 +215,6 @@ tags:
 - Security
 - Antivirus
 - DNS Protection
-- OpenText
+- Open Text
 website: http://www.webroot.com
 ---

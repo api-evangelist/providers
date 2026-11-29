@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Dnsimple Agentic Access
+  name: DNSimple Agentic Access
   operation_count: 18
   slug: dnsimple-agentic-access
   summary_line: 18 operations · 7 acting
@@ -174,7 +178,7 @@ description: DNSimple is a domain management and DNS hosting service that provid
 finops:
 - has_sources: false
   method: generated
-  name: Dnsimple Finops
+  name: DNSimple Finops
   primary_unit: request
   service_category: API
   slug: dnsimple-finops
@@ -193,16 +197,16 @@ overview: 'DNSimple is listed with 7 APIs on the [APIs.io](https://apis.io/) net
 
   DNSimple''s developer surface includes pricing, authentication, engineering blog, and 10 more developer resources.'
 plans:
-- name: Dnsimple Plans Pricing
+- name: DNSimple Plans Pricing
   plan_count: 3
   slug: dnsimple-plans-pricing
-- name: Dnsimple Price Estimates
+- name: DNSimple Price Estimates
   plan_count: 0
   slug: dnsimple-price-estimates
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Dnsimple Rate Limits
+  name: DNSimple Rate Limits
   slug: dnsimple-rate-limits
 rules:
 - authorship: generated
@@ -219,7 +223,24 @@ rules:
   slug: dnsimple-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.82
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.5
@@ -227,15 +248,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 52.0
     developer_ergonomics: 14.3
     discoverability: 60.7
-    operational_transparency: 10.5
-  previous_composite: 29.9
+    operational_transparency: 11.9
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -258,11 +279,11 @@ score:
 screenshot: https://apis.io/screenshots/dnsimple/dnsimple-2026-06-20T180100.png
 security:
 - kind: authentication
-  name: Dnsimple Authentication
+  name: DNSimple Authentication
   slug: dnsimple-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dnsimple Domain Security
+  name: DNSimple Domain Security
   slug: dnsimple-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dnsimple

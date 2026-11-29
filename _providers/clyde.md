@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://api.joinclyde.com
@@ -160,6 +164,26 @@ common:
   title: ''
   type: Pricing
   url: https://joinclyde.com/extended-warranty
+- group: commercial
+  href: https://artifacts.apis.io/clyde/terms/clyde-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clyde-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clyde/privacy/clyde-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clyde-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clyde/eligibility/clyde-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clyde-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clyde/data-license/clyde-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clyde-data-license.yml
 coverage:
   checked: '2026-10-12'
   detail: OpenAPI spec endpoints returned 401 unauthorized and no machine-readable contract was found.
@@ -206,8 +230,8 @@ overview: 'Clyde is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The Clyde catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clyde''s developer surface includes API reference, getting-started guide, documentation, engineering blog, support, pricing, and 14 more developer resources.'
-random_paper: 1
+  Clyde''s developer surface includes API reference, getting-started guide, documentation, engineering blog, support, pricing, and 18 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -222,24 +246,41 @@ rules:
     warn: 1
   slug: clyde-rules
 score:
-  band: emerging
-  composite: 23.9
+  band: thin
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.29
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 25.3
-    developer_ergonomics: 22.6
+    contract_quality: 28.8
+    developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 7.9
-  previous_composite: 33.2
+    operational_transparency: 14.3
+  previous_composite: 34.3
   provenance:
     conformance: derived
     contracts:
@@ -253,10 +294,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

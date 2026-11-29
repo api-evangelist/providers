@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -107,6 +111,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/la-haus-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/la-haus/terms/la-haus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/la-haus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/la-haus/privacy/la-haus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/la-haus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/la-haus/eligibility/la-haus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/la-haus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/la-haus/ai-preferences/la-haus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/la-haus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/la-haus/data-license/la-haus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/la-haus-data-license.yml
 created: '2026-08-04'
 description: 'La Haus is a Latin American proptech company, founded in 2017 and headquartered in Medellín and Bogotá, Colombia, that operates the residential real-estate marketplaces lahaus.com (Colombia) and lahaus.mx (Mexico) together with an in-house brokerage. The platform lists de-duplicated, verified new-construction and resale housing from vetted developers, adds mortgage and down-payment simulators, buyer guides and an AI assistant, and takes buyers through negotiation and closing at no cost to the buyer. It has raised more than $135M in equity plus debt facilities from Kaszek, NFX, Acrew Capital, Greenspring Associates, SoftBank and Bezos Expeditions. La Haus publishes NO public developer portal, API documentation, SDK or machine-readable contract: the consumer sites are server-rendered applications whose /api/* paths are disallowed in robots.txt, and api.lahaus.com is a private AWS API Gateway that answers every anonymous request with MissingAuthenticationToken. Partner/portal
   syndication runs through access-controlled marketing feed integrations (Trovit). This profile therefore records the company''s public web surface and security posture rather than an API surface.'
@@ -119,13 +148,24 @@ network: true
 overview: 'La Haus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, Marketplace, and Housing.
 
 
-  La Haus'' developer surface includes engineering blog, support, tooling, and 13 more developer resources.'
-random_paper: 11
+  La Haus'' developer surface includes engineering blog, support, tooling, and 18 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 11.7
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 20.6
+      score: 13.0
+      weight: 0.15
+    base: 16.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.96
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -133,12 +173,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -147,15 +187,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 11.7
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 13.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

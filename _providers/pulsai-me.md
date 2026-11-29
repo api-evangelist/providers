@@ -1,0 +1,167 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Pulsai provides a hosted MCP platform connecting Garmin and Apple Health data to AI assistants. Documentation is available at the Pulsai Docs site.
+  name: Pulsai API
+  slug: pulsai-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/pulsai-me/llms/pulsai-me-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pulsai-me-llms.txt
+- group: other
+  href: https://artifacts.apis.io/pulsai-me/hosts/pulsai-me-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pulsai-me-hosts.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://pulsai.me/docs/getting-started
+- group: auth
+  href: https://artifacts.apis.io/pulsai-me/security/pulsai-me-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pulsai-me-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pulsai.me/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pulsai.me/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://pulsai.me/#pricing
+- group: operate
+  title: ''
+  type: Support
+  url: https://pulsai.me/#support
+coverage:
+  checked: '2026-11-22'
+  detail: Documentation pages are HTML without a published OpenAPI, AsyncAPI, GraphQL, or MCP spec.
+  evidence:
+  - status: 200
+    url: https://pulsai.me/docs
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-22'
+description: Pulsai provides a hosted MCP (Machine-Callable Procedure) platform that connects Garmin and Apple Health data to AI assistants such as Claude, ChatGPT, Gemini, and Codex. Users can sign in with Google, link their Garmin or Apple Health accounts, and then query their personal training, sleep, and workout metrics via natural language prompts. The service offers free and PRO plans, safety check‑ins, and a free Garmin watchface, all while encrypting tokens at rest and never storing passwords.
+image: https://pulsai.me/og-image.png
+layout: provider
+modified: '2026-11-22'
+name: Pulsai
+nav: Providers
+network: true
+overview: 'Pulsai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Health, Garmin, Apple Health, and MCP.
+
+
+  Pulsai''s developer surface includes getting-started guide, documentation, pricing, support, and 4 more developer resources.'
+random_paper: 25
+score:
+  band: emerging
+  composite: 11.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 13.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.56
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 26.2
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Pulsai Domain Security
+  slug: pulsai-me-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: pulsai-me
+tags:
+- Artificial Intelligence
+- Health
+- Garmin
+- Apple Health
+- MCP
+website: https://pulsai.me/
+---

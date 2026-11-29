@@ -20,113 +20,135 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agencies API from TheSpaceDevs LL2 API — 2 operation(s) for agencies.
   name: TheSpaceDevs LL2 API Agencies API
   slug: thespacedevs-ll2-api-agencies-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agency API from TheSpaceDevs LL2 API — 2 operation(s) for agency.
   name: TheSpaceDevs LL2 API Agency API
   slug: thespacedevs-ll2-api-agency-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Astronaut API from TheSpaceDevs LL2 API — 6 operation(s) for astronaut.
   name: TheSpaceDevs LL2 API Astronaut API
   slug: thespacedevs-ll2-api-astronaut-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Astronauts API from TheSpaceDevs LL2 API — 2 operation(s) for astronauts.
   name: TheSpaceDevs LL2 API Astronauts API
   slug: thespacedevs-ll2-api-astronauts-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Celestial API from TheSpaceDevs LL2 API — 4 operation(s) for celestial.
   name: TheSpaceDevs LL2 API Celestial API
   slug: thespacedevs-ll2-api-celestial-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Closure API from TheSpaceDevs LL2 API — 2 operation(s) for closure.
   name: TheSpaceDevs LL2 API Closure API
   slug: thespacedevs-ll2-api-closure-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Configurations API from TheSpaceDevs LL2 API — 62 operation(s) for configurations.
   name: TheSpaceDevs LL2 API Configurations API
   slug: thespacedevs-ll2-api-configurations-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Countries API from TheSpaceDevs LL2 API — 2 operation(s) for countries.
   name: TheSpaceDevs LL2 API Countries API
   slug: thespacedevs-ll2-api-countries-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Docking API from TheSpaceDevs LL2 API — 4 operation(s) for docking.
   name: TheSpaceDevs LL2 API Docking API
   slug: thespacedevs-ll2-api-docking-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Events API from TheSpaceDevs LL2 API — 10 operation(s) for events.
   name: TheSpaceDevs LL2 API Events API
   slug: thespacedevs-ll2-api-events-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Expeditions API from TheSpaceDevs LL2 API — 2 operation(s) for expeditions.
   name: TheSpaceDevs LL2 API Expeditions API
   slug: thespacedevs-ll2-api-expeditions-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Flights API from TheSpaceDevs LL2 API — 4 operation(s) for flights.
   name: TheSpaceDevs LL2 API Flights API
   slug: thespacedevs-ll2-api-flights-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Landings API from TheSpaceDevs LL2 API — 2 operation(s) for landings.
   name: TheSpaceDevs LL2 API Landings API
   slug: thespacedevs-ll2-api-landings-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Languages API from TheSpaceDevs LL2 API — 2 operation(s) for languages.
   name: TheSpaceDevs LL2 API Languages API
   slug: thespacedevs-ll2-api-languages-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Launch API from TheSpaceDevs LL2 API — 2 operation(s) for launch.
   name: TheSpaceDevs LL2 API Launch API
   slug: thespacedevs-ll2-api-launch-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Launcher API from TheSpaceDevs LL2 API — 6 operation(s) for launcher.
   name: TheSpaceDevs LL2 API Launcher API
   slug: thespacedevs-ll2-api-launcher-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Launchers API from TheSpaceDevs LL2 API — 2 operation(s) for launchers.
   name: TheSpaceDevs LL2 API Launchers API
   slug: thespacedevs-ll2-api-launchers-api
 - baseURL: https://ll.thespacedevs.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Launches API from TheSpaceDevs LL2 API — 6 operation(s) for launches.
   name: TheSpaceDevs LL2 API Launches API
   slug: thespacedevs-ll2-api-launches-api
@@ -399,7 +421,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Thespacedevs Ll2 Api Finops
+  name: TheSpaceDevs LL2 API Finops
   primary_unit: request
   service_category: API
   slug: thespacedevs-ll2-api-finops
@@ -423,7 +445,7 @@ modified: '2026-09-16'
 name: TheSpaceDevs LL2 API
 nav: Providers
 network: true
-overview: 'TheSpaceDevs LL2 API publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agencies API, Agency API, Astronaut API, and 33 more. Tagged areas include Space, Satellite, Launches, Rockets, and Astronauts.
+overview: 'TheSpaceDevs LL2 API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Agencies API, Agency API, Astronaut API, and 33 more. Tagged areas include Space, Satellite, Launches, Rockets, and Astronauts.
 
 
   The TheSpaceDevs LL2 API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -431,13 +453,13 @@ overview: 'TheSpaceDevs LL2 API publishes 36 API contracts indexed on the [APIs.
 
   TheSpaceDevs LL2 API''s developer surface includes documentation, support, and 8 more developer resources.'
 plans:
-- name: Thespacedevs Ll2 Api Plans Pricing
+- name: TheSpaceDevs LL2 API Plans Pricing
   plan_count: 3
   slug: thespacedevs-ll2-api-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Thespacedevs Ll2 Api Rate Limits
+  name: TheSpaceDevs LL2 API Rate Limits
   slug: thespacedevs-ll2-api-rate-limits
 rules:
 - authorship: generated
@@ -464,9 +486,20 @@ rules:
   slug: thespacedevs-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 29.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.46
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 61.2
     catalog_earned_first_party: 0.0
     catalog_gap: 53.9
@@ -474,13 +507,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 53.5
+    contract_quality: 59.5
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 28.3
+    operational_transparency: 11.9
+  previous_composite: 28.5
   provenance:
     contracts:
       callable: 100.0
@@ -492,9 +525,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -503,7 +536,7 @@ score:
 screenshot: https://apis.io/screenshots/thespacedevs-ll2-api/thespacedevs-ll2-api-2026-06-20T195255.png
 security:
 - kind: domain-security
-  name: Thespacedevs Ll2 Api Domain Security
+  name: TheSpaceDevs LL2 API Domain Security
   slug: thespacedevs-ll2-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: thespacedevs-ll2-api

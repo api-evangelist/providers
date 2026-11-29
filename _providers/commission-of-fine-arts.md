@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -114,6 +118,11 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.cfa.gov/rss/blog.xml
+- group: other
+  href: https://artifacts.apis.io/commission-of-fine-arts/privacy/commission-of-fine-arts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/commission-of-fine-arts-privacy-policy.yml
 coverage:
   checked: '2026-09-05'
   detail: The CFA runs one Drupal 10 site whose ~19,500 project records are served only as HTML through a Search API view — /jsonapi, /api, /openapi.json, /data.json and /llms.txt all 404, no api./data./developer. subdomain resolves in DNS, and the agency has no developer portal, SDK or webhook surface of any kind.
@@ -141,21 +150,32 @@ network: true
 overview: 'Commission of Fine Arts is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Architecture, Arts, Design Review, Federal Government, and WashingtonDC.
 
 
-  Commission of Fine Arts'' developer surface includes engineering blog and 16 more developer resources.'
+  Commission of Fine Arts'' developer surface includes engineering blog and 17 more developer resources.'
 plans:
-- name: Commission Of Fine Arts Plans Pricing
+- name: Commission of Fine Arts Plans Pricing
   plan_count: 0
   slug: commission-of-fine-arts-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Commission Of Fine Arts Rate Limits
+  name: Commission of Fine Arts Rate Limits
   slug: commission-of-fine-arts-rate-limits
 score:
   band: minimal
-  composite: 9.1
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.3
+      score: 15.7
+      weight: 0.15
+    base: 9.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.46
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -163,26 +183,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.1
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -191,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/commission-of-fine-arts/commission-of-fine-arts-2026-06-20T174817.png
 security:
 - kind: domain-security
-  name: Commission Of Fine Arts Domain Security
+  name: Commission of Fine Arts Domain Security
   slug: commission-of-fine-arts-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Commission Of Fine Arts Vulnerability Disclosure
+  name: Commission of Fine Arts Vulnerability Disclosure
   slug: commission-of-fine-arts-vulnerability-disclosure
   summary_line: contact published
 slug: commission-of-fine-arts

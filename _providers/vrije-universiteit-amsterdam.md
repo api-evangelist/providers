@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: OAI-PMH 2.0 metadata harvesting interface for the Vrije Universiteit Amsterdam Repository, served from the institution's own domain and administered by the VU University Library (adminEmail pure.ub@vu
@@ -152,6 +156,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/vrije-universiteit-amsterdam/terms/vrije-universiteit-amsterdam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vrije-universiteit-amsterdam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vrije-universiteit-amsterdam/privacy/vrije-universiteit-amsterdam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vrije-universiteit-amsterdam-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/vrije-universiteit-amsterdam/data-license/vrije-universiteit-amsterdam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vrije-universiteit-amsterdam-data-license.yml
 coverage:
   detail: 'Two institution-operated machine-readable surfaces were reached and read in full — the OAI-PMH 2.0 endpoint at research.vu.nl/ws/oai (Identify, ListMetadataFormats, ListSets and a 108KB ListRecords harvest all returned 200) and the signed SAML 2.0 IdP metadata at stsfed.login.vu.nl (200, 116,822 bytes, also present in the SURFconext national feed). Beyond those two, every programmable surface under a vu.nl subdomain is a vendor product VU is a tenant of, and every one of them is credential-gated: the Elsevier Pure REST web service (research.vu.nl/ws/api/524/persons -> 401), Instructure Canvas (canvas.vu.nl/api/v1/accounts -> 401), Semestry MyTimetable (rooster.vu.nl/api/ -> 401) and VU Yoda''s WebDAV endpoint (data.yoda.vu.nl -> 401). The two Yoda public hosts and DataverseNL sit behind an Anubis bot challenge that returns HTTP 200 with a "checking your connection" body rather than content, and research.vu.nl HTML pages sit behind a Cloudflare challenge (403) even though its /ws/
     protocol endpoints are open. No developer portal, no llms.txt, no security.txt and no institution-authored API contract exists at any probed location. This profile is thin because the institution is a buyer, not a producer — not because the surface was unreachable.'
@@ -206,21 +225,32 @@ network: true
 overview: 'Vrije Universiteit Amsterdam is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Netherlands, and Europe.
 
 
-  Vrije Universiteit Amsterdam''s developer surface includes documentation, support, engineering blog, and 18 more developer resources.'
+  Vrije Universiteit Amsterdam''s developer surface includes documentation, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Vrije Universiteit Amsterdam Plans Pricing
   plan_count: 2
   slug: vrije-universiteit-amsterdam-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Vrije Universiteit Amsterdam Rate Limits
   slug: vrije-universiteit-amsterdam-rate-limits
 score:
   band: emerging
-  composite: 21.2
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 21.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.81
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -228,12 +258,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -242,7 +272,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 21.2
+  previous_composite: 21.8
   provenance:
     conformance: first-party
   regulatory:
@@ -250,9 +280,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

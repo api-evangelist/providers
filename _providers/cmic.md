@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cmic Agentic Access
+  name: CMiC Agentic Access
   operation_count: 11
   slug: cmic-agentic-access
   summary_line: 11 operations · 2 acting
@@ -58,31 +62,76 @@ apis:
   baseurl_source: declared
   description: Job cost codes, budgets, and committed costs
   name: CMiC Cost Tracking API
+  phrasing_intents:
+  - id: listCostCodes
+    intent: List cost codes for job costing
+    question: What cost codes are set up for a job?
+  phrasing_ops: 1
   slug: cmic-cost-tracking-api
 - baseURL: https://api.cmic.ca
   baseurl_source: declared
   description: Document management and approvals
   name: CMiC Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List project documents
+    question: Which RFIs, submittals and change orders are on a project?
+  phrasing_ops: 1
   slug: cmic-documents-api
 - baseURL: https://api.cmic.ca
   baseurl_source: declared
   description: Equipment tracking and usage
   name: CMiC Equipment API
+  phrasing_intents:
+  - id: listEquipment
+    intent: List tracked equipment
+    question: What equipment is tracked in CMiC?
+  phrasing_ops: 1
   slug: cmic-equipment-api
 - baseURL: https://api.cmic.ca
   baseurl_source: declared
   description: Job and cost code tracking
   name: CMiC Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List construction jobs
+    question: Which construction jobs do I have access to?
+  - id: getJob
+    intent: Get a construction job's details
+    question: What is the cost summary for a construction job?
+  phrasing_ops: 2
   slug: cmic-jobs-api
 - baseURL: https://api.cmic.ca
   baseurl_source: declared
   description: Construction project management
   name: CMiC Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List construction projects
+    question: Which construction projects do I have access to?
+  - id: createProject
+    intent: Create a construction project
+    question: How do I create a new construction project?
+  - id: getProject
+    intent: Get a construction project
+    question: What are the details of a construction project?
+  - id: updateProject
+    intent: Update a construction project
+    question: How do I change a construction project's end date?
+  phrasing_ops: 4
   slug: cmic-projects-api
 - baseURL: https://api.cmic.ca
   baseurl_source: declared
   description: Subcontractor and vendor management
   name: CMiC Subcontractors API
+  phrasing_intents:
+  - id: listVendors
+    intent: List vendors and subcontractors
+    question: Which subcontractors are set up in CMiC?
+  - id: getVendor
+    intent: Get a vendor or subcontractor
+    question: What are the details of a subcontractor?
+  phrasing_ops: 2
   slug: cmic-subcontractors-api
 artifact_total: 25
 collections:
@@ -204,12 +253,17 @@ common:
   title: ''
   type: Blog
   url: https://cmicglobal.com/resources/
+- group: other
+  href: https://artifacts.apis.io/cmic/privacy/cmic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cmic-privacy-policy.yml
 created: '2026-03-18'
 description: CMiC is a unified construction-industry ERP and project management platform used by general contractors, civil contractors, and heavy/highway builders. CMiC exposes an OAuth 2.0 secured REST API (api.cmic.ca) along with a Power BI connector for accessing project financials, job costing, subcontractor and vendor management, equipment tracking, and document management with application-level security applied across company, job, project, and employee scopes.
 finops:
 - has_sources: false
   method: generated
-  name: Cmic Finops
+  name: CMiC Finops
   primary_unit: request
   service_category: API
   slug: cmic-finops
@@ -228,21 +282,21 @@ modified: '2026-05-19'
 name: CMiC
 nav: Providers
 network: true
-overview: 'CMiC publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cost Tracking API, Documents API, Equipment API, and 4 more. Tagged areas include Construction, ERP, Finance, and Project Management.
+overview: 'CMiC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cost Tracking API, Documents API, Equipment API, and 4 more. Tagged areas include Construction, ERP, Finance, and Project Management.
 
 
   The CMiC catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CMiC''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 16 more developer resources.'
+  CMiC''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 17 more developer resources.'
 plans:
-- name: Cmic Plans Pricing
+- name: CMiC Plans Pricing
   plan_count: 3
   slug: cmic-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Cmic Rate Limits
+  name: CMiC Rate Limits
   slug: cmic-rate-limits
 rules:
 - authorship: generated
@@ -269,15 +323,32 @@ rules:
     warn: 5
   slug: cmic-rules
 scopes:
-- name: Cmic Scopes
+- name: CMiC Scopes
   scope_count: 1
   slug: cmic-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.51
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 56.9
     catalog_earned_first_party: 0.0
     catalog_gap: 58.1
@@ -285,13 +356,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 58.2
+    contract_quality: 65.4
     developer_ergonomics: 53.6
     discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 38.6
+    operational_transparency: 7.1
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -304,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -314,11 +385,11 @@ score:
 screenshot: https://apis.io/screenshots/cmic/cmic-2026-06-20T174629.png
 security:
 - kind: authentication
-  name: Cmic Authentication
+  name: CMiC Authentication
   slug: cmic-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cmic Domain Security
+  name: CMiC Domain Security
   slug: cmic-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cmic

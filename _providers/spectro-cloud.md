@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 748
+- acting_count: 753
   human_in_the_loop: 29
   name: Spectro Cloud Agentic Access
-  operation_count: 1302
+  operation_count: 1341
   slug: spectro-cloud-agentic-access
-  summary_line: 1302 operations · 748 acting · 29 human-in-the-loop
+  summary_line: 1341 operations · 753 acting · 29 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://api.spectrocloud.com
@@ -65,6 +69,7 @@ apis:
   slug: spectro-cloud-audits-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The auth API from Spectro Cloud — 17 operation(s) for auth.
   name: Spectro Cloud Auth API
   slug: spectro-cloud-auth-api
@@ -93,8 +98,8 @@ apis:
   description: The dashboard API from Spectro Cloud — 61 operation(s) for dashboard.
   name: Spectro Cloud Dashboard API
   slug: spectro-cloud-dashboard-api
-- baseURL: https://api.spectrocloud.com
-  baseurl_source: declared
+- baseURL: https://edge-host-ip:5080
+  baseurl_source: contract
   description: The edge-mgmt API from Spectro Cloud — 64 operation(s) for edge-mgmt.
   name: Spectro Cloud Edge Mgmt API
   slug: spectro-cloud-edge-mgmt-api
@@ -163,8 +168,8 @@ apis:
   description: The permissions API from Spectro Cloud — 1 operation(s) for permissions.
   name: Spectro Cloud Permissions API
   slug: spectro-cloud-permissions-api
-- baseURL: https://api.spectrocloud.com
-  baseurl_source: declared
+- baseURL: https://edge-host-ip:5080
+  baseurl_source: contract
   description: The ping API from Spectro Cloud — 1 operation(s) for ping.
   name: Spectro Cloud Ping API
   slug: spectro-cloud-ping-api
@@ -223,8 +228,8 @@ apis:
   description: The tunnel API from Spectro Cloud — 1 operation(s) for tunnel.
   name: Spectro Cloud Tunnel API
   slug: spectro-cloud-tunnel-api
-- baseURL: https://api.spectrocloud.com
-  baseurl_source: declared
+- baseURL: https://edge-host-ip:5080
+  baseurl_source: contract
   description: The users API from Spectro Cloud — 44 operation(s) for users.
   name: Spectro Cloud Users API
   slug: spectro-cloud-users-api
@@ -552,6 +557,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/spectro-cloud-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/spectro-cloud/terms/spectro-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spectro-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spectro-cloud/privacy/spectro-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spectro-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spectro-cloud/compliance/spectro-cloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spectro-cloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spectro-cloud/eligibility/spectro-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spectro-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spectro-cloud/ai-preferences/spectro-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spectro-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spectro-cloud/data-license/spectro-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spectro-cloud-data-license.yml
 created: '2026-07-17'
 description: Spectro Cloud provides Palette, an enterprise platform for managing the full lifecycle of Kubernetes clusters and cloud-native and AI infrastructure across data centers, public clouds, bare metal, and the edge. Palette uses declarative cluster profiles (packs, Helm charts, manifests) for repeatable deployments, unified VM, container, and AI-workload management, and granular governance across distributed and air-gapped environments. Palette VerteX adds FIPS 140 and FedRAMP posture for regulated and public-sector organizations. The Palette API is a large REST surface (1,200+ operations) covering clusters, cluster profiles, cloud accounts, projects, tenants, registries, and edge hosts, with Go/TypeScript SDKs, a Terraform provider, a Crossplane provider, and the Palette CLI for automation.
 image: https://www.spectrocloud.com/favicon.ico
@@ -1067,14 +1102,14 @@ modified: '2026-10-06'
 name: Spectro Cloud
 nav: Providers
 network: true
-overview: 'Spectro Cloud publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activations API, App Profiles API, Audits API, and 39 more. Tagged areas include Company, Infrastructure, Kubernetes, Cloud-Native, and Cluster Management.
+overview: 'Spectro Cloud publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Activations API, App Profiles API, Audits API, and 39 more. Tagged areas include Company, Infrastructure, Kubernetes, Cloud-Native, and Cluster Management.
 
 
   The Spectro Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Spectro Cloud''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 29 more developer resources.'
-random_paper: 4
+  Spectro Cloud''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 35 more developer resources.'
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Spectro Cloud Rate Limits
@@ -1093,10 +1128,27 @@ rules:
     warn: 4
   slug: spectro-cloud-rules
 score:
-  band: strong
-  composite: 65.9
+  band: exemplar
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 8.18
+      facet: upsert
+      mean: 7.06
+      score: 88.9
+      weight: 0.1
+    base: 58.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.83
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 63.5
     catalog_earned_first_party: 8.0
     catalog_gap: 51.5
@@ -1104,13 +1156,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 52.4
+    contract_quality: 57.1
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 47.4
-  previous_composite: 65.9
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1130,9 +1188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

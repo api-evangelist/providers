@@ -19,35 +19,40 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.2
-  scored_at: '2026-11-06'
+  score: 62.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 86
+- acting_count: 88
   human_in_the_loop: 4
   name: X Agentic Access
-  operation_count: 190
+  operation_count: 198
   slug: x-agentic-access
-  summary_line: 190 operations · 86 acting · 4 human-in-the-loop
+  summary_line: 198 operations · 88 acting · 4 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints relating to retrieving, managing Account Activity subscriptions — 5 operation(s) in the X-published contract.
   name: X Account Activity API
   phrasing_intents:
@@ -83,6 +88,7 @@ apis:
   slug: x-account-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints relating to retrieving, managing activity subscriptions — 5 operation(s) in the X-published contract.
   name: X Activity API
   phrasing_intents:
@@ -240,6 +246,7 @@ apis:
   slug: x-community-notes-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints related to keeping X data in your systems compliant — 6 operation(s) in the X-published contract.
   name: X Compliance API
   phrasing_intents:
@@ -265,6 +272,7 @@ apis:
   slug: x-compliance-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints related to streaming connections — 4 operation(s) in the X-published contract.
   name: X Connections API
   phrasing_intents:
@@ -315,6 +323,7 @@ apis:
   slug: x-direct-messages-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Miscellaneous endpoints for general API functionality — 1 operation(s) in the X-published contract.
   name: X General API
   phrasing_intents:
@@ -456,6 +465,7 @@ apis:
   slug: x-spaces-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints related to streaming — 18 operation(s) in the X-published contract.
   name: X Stream API
   phrasing_intents:
@@ -503,6 +513,7 @@ apis:
   slug: x-trends-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints related to retrieving usage — 2 operation(s) in the X-published contract.
   name: X Usage API
   phrasing_intents:
@@ -547,6 +558,7 @@ apis:
   slug: x-users-api
 - baseURL: https://api.x.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints relating to retrieving, managing webhooks and webhook configs — 8 operation(s) in the X-published contract.
   name: X Webhooks API
   phrasing_intents:
@@ -819,6 +831,36 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/xapidevelopers/x-api-public-workspace/collection/34902927-2efc5689-99c6-4ab6-8091-996f35c2fd80
+- group: commercial
+  href: https://artifacts.apis.io/x/terms/x-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/x-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/x/privacy/x-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/x-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/x/deprecation/x-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/x-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/x/eligibility/x-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/x-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/x/ai-preferences/x-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/x-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/x/data-license/x-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/x-data-license.yml
 created: '2025-08-14'
 description: X (formerly Twitter) operates the X Developer Platform, the programmable interface to the public conversation on X. The X API v2 is a 190-operation REST surface covering Posts, Users, Direct Messages, the encrypted Chat API, Lists, Spaces, Media, Communities, Community Notes, Broadcasts, News, Trends, Articles and Bots, plus a substantial real-time layer — filtered stream, firehose and sample volume streams, compliance streams, Account Activity webhooks and the X Activity API. X publishes a machine-readable OpenAPI at api.x.com/2/openapi.json, an llms.txt family, an AGENTS.md, an agentskills.io skill, an A2A agent card and two hosted MCP servers. Access is sold pay-per-usage in prepaid credits rather than by subscription tier, with an Enterprise agreement for volume above the published cap.
 finops:
@@ -839,13 +881,13 @@ modified: '2026-08-28'
 name: X
 nav: Providers
 network: true
-overview: 'X publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Activity API, Account API, Activity API, and 21 more. Tagged areas include Spaces, Conversations, X, Social, and Social Media.
+overview: 'X publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account Activity API, Account API, Activity API, and 21 more. Tagged areas include Spaces, Conversations, X, Social, and Social Media.
 
 
   The X catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  X''s developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 40 more developer resources.'
+  X''s developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 46 more developer resources.'
 plans:
 - name: X Plans Pricing
   plan_count: 7
@@ -853,7 +895,7 @@ plans:
 - name: X Price Estimates
   plan_count: 0
   slug: x-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 17
   name: X Rate Limits
@@ -878,9 +920,26 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.7
+  composite: 75.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 68.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.09
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -888,13 +947,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 57.6
+    contract_quality: 57.8
     developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 74.7
+    operational_transparency: 81.0
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -911,8 +970,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

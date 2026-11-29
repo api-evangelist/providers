@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://{customer-host}:8080/OB-API-REST/v2
@@ -112,6 +116,7 @@ apis:
   slug: diebold-prestaged-transaction-api-api
 - baseURL: https://{customer-host}:8080/OB-API-REST/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The SBP API API from Diebold Nixdorf — 2 operation(s) for sbp api.
   name: Diebold Nixdorf SBP API
   slug: diebold-sbp-api-api
@@ -141,6 +146,11 @@ asyncapis:
   name: Diebold Webhooks
   slug: diebold-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/diebold/capabilities/diebold-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/diebold-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -316,12 +326,37 @@ common:
   title: ''
   type: Contact
   url: https://www.dieboldnixdorf.com/en-us/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/diebold/terms/diebold-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diebold-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diebold/privacy/diebold-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diebold-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diebold/eligibility/diebold-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diebold-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diebold/ai-preferences/diebold-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diebold-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diebold/data-license/diebold-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diebold-data-license.yml
 created: '2026-03-24'
 description: 'Diebold Nixdorf is a global provider of connected commerce technology for the financial and retail industries — ATMs and self-service terminals, retail point-of-sale hardware, the Vynamic software portfolio (Payments, Transaction Middleware, Self-Service, Security, Retail Platform) and the managed services around them. Its integration surface is enterprise and customer-deployed rather than self-serve: eight public OpenAPI definitions for the Vynamic banking stack are published through the company''s SwaggerHub organization, while the Vynamic Retail Platform developer portal sits behind a login and the former developer community no longer resolves. There is no public signup, pricing page or published rate limit, and every specification names a customer-hosted server.'
 finops:
 - has_sources: true
   method: derived
-  name: Diebold Finops
+  name: Diebold Nixdorf Finops
   primary_unit: ''
   service_category: ''
   slug: diebold-finops
@@ -332,15 +367,15 @@ modified: '2026-10-06'
 name: Diebold Nixdorf
 nav: Providers
 network: true
-overview: 'Diebold Nixdorf publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessibility API, Account BC API, Account Information API, and 16 more. Tagged areas include Banking, Retail, ATM, Self-Service, and Point-of-Sale.
+overview: 'Diebold Nixdorf publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accessibility API, Account BC API, Account Information API, and 16 more. Tagged areas include Banking, Retail, ATM, Self-Service, and Point-of-Sale.
 
 
   The Diebold Nixdorf catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Diebold Nixdorf''s developer surface includes engineering blog, authentication, support, sandbox, documentation, API reference, and 31 more developer resources.'
+  Diebold Nixdorf''s developer surface includes engineering blog, authentication, support, sandbox, documentation, API reference, and 37 more developer resources.'
 plans:
-- name: Diebold Plans Pricing
+- name: Diebold Nixdorf Plans Pricing
   plan_count: 0
   slug: diebold-plans-pricing
 press:
@@ -359,10 +394,10 @@ press:
 - date: ''
   title: Diebold Nixdorf taps SeeChange machine learning for self- ...
   url: https://www.kioskmarketplace.com/news/diebold-nixdorf-taps-seechange-machine-learning-for-self-checkout-solutions/
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Diebold Rate Limits
+  name: Diebold Nixdorf Rate Limits
   slug: diebold-rate-limits
 rules:
 - authorship: generated
@@ -379,9 +414,26 @@ rules:
   slug: diebold-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.2
+      facet: regulatory
+      mean: 20.4
+      score: 41.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.85
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -389,13 +441,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 56.3
+    contract_quality: 57.9
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 43.5
+    operational_transparency: 16.7
+  previous_composite: 45.8
   provenance:
     conformance: derived
     contracts:
@@ -415,8 +467,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 41.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -424,15 +476,15 @@ score:
 screenshot: https://apis.io/screenshots/diebold/diebold-2026-06-20T180010.png
 security:
 - kind: authentication
-  name: Diebold Authentication
+  name: Diebold Nixdorf Authentication
   slug: diebold-authentication
   summary_line: http/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Diebold Domain Security
+  name: Diebold Nixdorf Domain Security
   slug: diebold-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Diebold Vulnerability Disclosure
+  name: Diebold Nixdorf Vulnerability Disclosure
   slug: diebold-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

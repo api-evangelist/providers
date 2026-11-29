@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hyundai Developers exposes connected-car data from Bluelink-enrolled vehicles to third-party services over a REST API on prd.kr-ccapi.hyundai.com. Nineteen operations are published across five groups:'
@@ -164,6 +168,31 @@ common:
   title: ''
   type: Newsroom
   url: https://www.hyundainews.com/
+- group: commercial
+  href: https://artifacts.apis.io/hyundai/terms/hyundai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyundai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyundai/privacy/hyundai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyundai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hyundai/eligibility/hyundai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hyundai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hyundai/ai-preferences/hyundai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hyundai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyundai/data-license/hyundai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hyundai-data-license.yml
 created: '2025-02-25'
 description: Hyundai Motor Company is a South Korean multinational automotive manufacturer and, through Hyundai Developers, the operator of a connected-car data platform for third-party developers. The platform exposes the Hyundai integrated account over OAuth 2.0 and serves nineteen documented REST operations covering user profile, vehicle list, connected-service contract dates, odometer, distance-to-empty, EV battery and charging state, and seven warning-light indicators, sourced from vehicles enrolled in Bluelink. Access is governed by a two-stage consent model built around the Korean Personal Information Protection Act — a per-vehicle OAuth consent plus a separate third-party data-provision consent — and a manual commercialization review before any real customer vehicle data is released. The API reference, a public sample-test tier with fixture vehicles, and the developer guide are all readable without an account; data is limited to vehicles in South Korea.
 finops:
@@ -186,21 +215,32 @@ overview: 'Hyundai is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Hyundai catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Hyundai''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, changelog, and 19 more developer resources.'
+  Hyundai''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, changelog, and 24 more developer resources.'
 plans:
 - name: Hyundai Plans Pricing
   plan_count: 0
   slug: hyundai-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Hyundai Rate Limits
   slug: hyundai-rate-limits
 score:
   band: developing
-  composite: 46.9
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 47.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.47
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -208,12 +248,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 45.3
     developer_ergonomics: 61.9
-    discoverability: 74.1
-    operational_transparency: 55.3
+    discoverability: 85.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 46.9
+  previous_composite: 49.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -231,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Managed Post-Quantum Zero Trust API documented at Stringer product docs.
@@ -44,6 +48,11 @@ apis:
   slug: stringer-api
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/getstringer-app/mcp/getstringer-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/getstringer-app-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/getstringer-app/llms/getstringer-app-llms.txt
   title: ''
@@ -97,7 +106,18 @@ overview: getstringer-app is listed with 1 API on the [APIs.io](https://apis.io/
 random_paper: 4
 score:
   band: minimal
-  composite: 4.6
+  composite: 4.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.07
   coverage:
     artifact_dirs: 9
     catalog_earned: 30.0
@@ -111,19 +131,19 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 60.7
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 4.6
+  previous_composite: 4.1
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -132,7 +152,7 @@ score:
 screenshot: https://apis.io/screenshots/getstringer-app/getstringer-app-2026-11-03T132804.png
 security:
 - kind: domain-security
-  name: Getstringer App Domain Security
+  name: getstringer-app Domain Security
   slug: getstringer-app-domain-security
   summary_line: TLSv1.3
 slug: getstringer-app

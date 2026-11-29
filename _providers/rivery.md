@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 2
@@ -118,7 +122,7 @@ apis:
   description: Management of data flows
   name: Rivery Dataflows API
   slug: rivery-dataflows-api
-artifact_total: 31
+artifact_total: 51
 common:
 - group: other
   href: https://artifacts.apis.io/rivery/capabilities/rivery-capability-edges.yml
@@ -235,6 +239,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://rivery.io/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/rivery/terms/rivery-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rivery-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rivery/privacy/rivery-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rivery-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rivery/eligibility/rivery-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rivery-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rivery/data-license/rivery-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rivery-data-license.yml
 created: '2026-10-03'
 description: Rivery provides a cloud ELT (Extract, Load, Transform) platform that enables organizations to integrate, orchestrate, and automate data pipelines across a wide range of sources and destinations. The low‑code solution supports data ingestion, transformation, CDC replication, reverse ETL, and data‑ops management, offering a unified interface for building scalable data workflows. Rivery’s platform is designed for both technical and business users, featuring AI‑assisted pipeline creation, extensive connector library, and robust security controls, positioning it as a comprehensive data integration tool now part of Boomi.
 finops:
@@ -247,21 +271,81 @@ finops:
   template: true
 image: https://rivery.io/wp-content/uploads/2021/07/more_than_an_etl_.jpg
 json_schemas:
+- name: AddConnectionInput
+  property_count: 4
+  slug: rivery-add-connection-input
+- name: AddOrPatchVariablesInput
+  property_count: 1
+  slug: rivery-add-or-patch-variables-input
 - name: AuditEventsResponse
   property_count: 15
   slug: rivery-audit-events-response
+- name: ConnectionPaginationResponse
+  property_count: 8
+  slug: rivery-connection-pagination-response
+- name: ConnectionTypeModel
+  property_count: 4
+  slug: rivery-connection-type-model
+- name: ConnectionTypesPaginationResponse
+  property_count: 6
+  slug: rivery-connection-types-pagination-response
+- name: CreateConnectionLinkInput
+  property_count: 4
+  slug: rivery-create-connection-link-input
+- name: CreateFileResponse
+  property_count: 2
+  slug: rivery-create-file-response
+- name: CreateLogicodeFileInput
+  property_count: 1
+  slug: rivery-create-logicode-file-input
+- name: CreateOrUpdateScimTokenResponse
+  property_count: 3
+  slug: rivery-create-or-update-scim-token-response
+- name: DataSourceTypesResponse
+  property_count: 6
+  slug: rivery-data-source-types-response
+- name: DataframeAddInput
+  property_count: 2
+  slug: rivery-dataframe-add-input
+- name: DataframePaginationResponse
+  property_count: 8
+  slug: rivery-dataframe-pagination-response
+- name: DataframeResponse
+  property_count: 4
+  slug: rivery-dataframe-response
+- name: DataframeUpdateInput
+  property_count: 1
+  slug: rivery-dataframe-update-input
 - name: EnvironmentsFields
   property_count: 16
   slug: rivery-environments-fields
+- name: GetScimTokenStatusResponse
+  property_count: 3
+  slug: rivery-get-scim-token-status-response
+- name: LogicodeScriptFileResponse
+  property_count: 2
+  slug: rivery-logicode-script-file-response
+- name: OperationResponse
+  property_count: 7
+  slug: rivery-operation-response
 - name: RiverActivityRun
   property_count: 21
   slug: rivery-river-activity-run
 - name: RiverVersions
   property_count: 13
   slug: rivery-river-versions
+- name: SourcedMetadataModelResponse
+  property_count: 4
+  slug: rivery-sourced-metadata-model-response
+- name: TargetTypesResponse
+  property_count: 6
+  slug: rivery-target-types-response
 - name: UserModel
   property_count: 20
   slug: rivery-user-model
+- name: VariablesResponse
+  property_count: 1
+  slug: rivery-variables-response
 - name: WriteRiverInput
   property_count: 14
   slug: rivery-write-river-input
@@ -275,18 +359,18 @@ modified: '2026-10-03'
 name: Rivery
 nav: Providers
 network: true
-overview: 'Rivery publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activities API, Audit Events API, and 11 more. Tagged areas include Data Integration, ELT, Cloud, Low-Code, and Boomi.
+overview: 'Rivery publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Activities API, Audit Events API, and 11 more. Tagged areas include Data Integration, ELT, Cloud, Low-Code, and Boomi.
 
 
   The Rivery catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rivery''s developer surface includes authentication, engineering blog, getting-started guide, API reference, documentation, pricing, and 19 more developer resources.'
+  Rivery''s developer surface includes authentication, engineering blog, getting-started guide, API reference, documentation, pricing, and 23 more developer resources.'
 plans:
 - name: Rivery Plans Pricing
   plan_count: 4
   slug: rivery-plans-pricing
-random_paper: 1
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -302,23 +386,40 @@ rules:
   slug: rivery-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 50.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.96
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 65.5
-    developer_ergonomics: 39.9
+    contract_quality: 68.6
+    developer_ergonomics: 54.2
     discoverability: 66.1
-    operational_transparency: 3.9
-  previous_composite: 53.1
+    operational_transparency: 7.1
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,10 +435,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -208,6 +212,36 @@ common:
   title: ''
   type: Website
   url: https://www.ice.com/
+- group: commercial
+  href: https://artifacts.apis.io/intercontinental-exchange/terms/intercontinental-exchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intercontinental-exchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intercontinental-exchange/privacy/intercontinental-exchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intercontinental-exchange-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/intercontinental-exchange/compliance/intercontinental-exchange-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/intercontinental-exchange-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/intercontinental-exchange/eligibility/intercontinental-exchange-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/intercontinental-exchange-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/intercontinental-exchange/ai-preferences/intercontinental-exchange-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/intercontinental-exchange-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/intercontinental-exchange/data-license/intercontinental-exchange-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intercontinental-exchange-data-license.yml
 created: '2026-03-21'
 description: Intercontinental Exchange (ICE) operates global exchanges, clearing houses, and data services for financial and commodity markets, including the New York Stock Exchange (NYSE). ICE provides multiple developer portals including the Developer Center at developer.theice.com for market data APIs, the IDS Portal for real-time data integration, and the ICE Mortgage Technology Developer Portal for lending application development.
 finops:
@@ -224,13 +258,13 @@ modified: '2026-07-22'
 name: Intercontinental Exchange
 nav: Providers
 network: true
-overview: 'Intercontinental Exchange publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including ICE Consolidated Feed API, and 2 more. Tagged areas include Commodities, Financial Exchanges, Market Data, NYSE, and Trading.
+overview: 'Intercontinental Exchange publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including ICE Consolidated Feed API, and 2 more. Tagged areas include Commodities, Financial Exchanges, Market Data, NYSE, and Trading.
 
 
   The Intercontinental Exchange catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Intercontinental Exchange''s developer surface includes authentication, engineering blog, support, developer portal, and 25 more developer resources.'
+  Intercontinental Exchange''s developer surface includes authentication, engineering blog, support, developer portal, and 31 more developer resources.'
 plans:
 - name: Intercontinental Exchange Plans Pricing
   plan_count: 1
@@ -251,7 +285,7 @@ press:
 - date: ''
   title: National Housing Conference and ICE host industry ...
   url: https://nhc.org/press-release/national-housing-conference-and-ice-host-industry-leaders-and-experts-to-explore-technologys-transformative-impact-on-housing-finance/
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Intercontinental Exchange Rate Limits
@@ -271,9 +305,20 @@ rules:
   slug: intercontinental-exchange-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.6
+      score: 27.8
+      weight: 0.15
+    base: 44.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.92
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -281,13 +326,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 50.7
     developer_ergonomics: 48.2
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 43.0
+    operational_transparency: 23.8
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +352,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

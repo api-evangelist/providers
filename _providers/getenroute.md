@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: APIs to configure multiple envoy proxies
@@ -122,6 +126,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.saaras.io/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/getenroute/privacy/getenroute-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getenroute-privacy-policy.yml
 created: '2026-10-20'
 description: Saaras provides cloud‑native API gateway and service‑mesh solutions built on Kubernetes. Their EnRoute Gateway offers high‑performance traffic management, security, observability, and dynamic routing for modern cloud applications. Saaras also delivers Istio‑based subscriptions, FIPS‑validated distributions, and consulting services to help enterprises adopt API management at scale.
 image: https://cdn.prod.website-files.com/64b201b4cb1acb69f6045d61/68b13ed02bbaac65da5244fa_c9ba6b1c2e383134de237d1cfa16205d_opengraph.jpg
@@ -151,8 +160,8 @@ overview: 'Saaras is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The Saaras catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Saaras'' developer surface includes documentation, API reference, engineering blog, and 12 more developer resources.'
-random_paper: 10
+  Saaras'' developer surface includes documentation, API reference, engineering blog, and 13 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -168,23 +177,34 @@ rules:
   slug: getenroute-rules
 score:
   band: emerging
-  composite: 16.3
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 21.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.64
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 19.7
-    contract_quality: 19.0
-    developer_ergonomics: 9.5
+    contract_quality: 21.1
+    developer_ergonomics: 19.0
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 19.9
+    operational_transparency: 4.8
+  previous_composite: 20.6
   provenance:
     conformance: derived
     contracts:
@@ -198,17 +218,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/getenroute/getenroute-2026-11-03T132705.png
 security:
 - kind: domain-security
-  name: Getenroute Domain Security
+  name: Saaras Domain Security
   slug: getenroute-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: getenroute

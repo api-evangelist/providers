@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A remote Model Context Protocol endpoint served from Verto Education's own WordPress installation and advertised through RFC 9728 protected-resource metadata. Access requires an OAuth 2.0 access token
@@ -148,6 +152,26 @@ common:
   title: ''
   type: Packages
   url: packages/verto-education-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/verto-education/terms/verto-education-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verto-education-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/verto-education/privacy/verto-education-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verto-education-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/verto-education/eligibility/verto-education-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/verto-education-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/verto-education/data-license/verto-education-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/verto-education-data-license.yml
 created: '2026-09-02'
 description: 'Verto Education is a US study-abroad provider, founded in 2017, that sells a first year of college taken overseas. Students spend one, two or three semesters in Buenos Aires, Prague, London, Florence or Seville, earn up to 16 US-transferable credits per semester through academic provider the University of New Haven, and transfer into one of 60+ partner colleges, in some cases with guaranteed admission. Verto runs no developer programme and publishes no OpenAPI, documentation portal or SDK. It does, however, serve a real agent surface from its own domain: a remote Model Context Protocol endpoint at /wp-json/mcp/mcp-oauth-server, discoverable through RFC 9728 protected-resource metadata and fronted by an OAuth 2.0 authorization server with PKCE, plus a Yoast-generated llms.txt. The MCP endpoint is live but OAuth-gated - tools/list returns 401 anonymously - so its tool schemas cannot be enumerated without credentials.'
 image: https://vertoeducation.org/wp-content/uploads/VE-website-social-share-photos-HOMEPAGE.png
@@ -163,7 +187,7 @@ network: true
 overview: 'Verto Education is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Higher Education, Study Abroad, and College Admissions.
 
 
-  Verto Education''s developer surface includes engineering blog, support, signup flow, pricing, authentication, and 17 more developer resources.'
+  Verto Education''s developer surface includes engineering blog, support, signup flow, pricing, authentication, and 21 more developer resources.'
 plans:
 - name: Verto Education Plans Pricing
   plan_count: 0
@@ -181,8 +205,19 @@ scopes:
 score:
   band: emerging
   composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 23.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.76
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -190,7 +225,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -205,9 +240,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

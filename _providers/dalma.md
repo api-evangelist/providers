@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://editique.dalma.co/formule_dalma/latest/CGU_dalma_fr.pdf
+- group: commercial
+  href: https://artifacts.apis.io/dalma/terms/dalma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dalma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dalma/privacy/dalma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dalma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dalma/eligibility/dalma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dalma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dalma/ai-preferences/dalma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dalma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dalma/data-license/dalma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dalma-data-license.yml
 created: '2026-07-17'
 description: Dalma is a French insurtech offering pet health insurance for dogs and cats, reimbursing veterinary bills (up to 100%, no deductible, EUR 2,500 annual ceiling) with fast payouts (50% within 30 seconds) and unlimited teleconsultations with veterinarians via its mobile app. Founded in Paris and backed by Northzone, Dalma insures 60,000+ pets across France and has expanded to Germany. It is a direct-to-consumer insurance brand with a member app (app.dalma.co) and a quote/subscription funnel; it publishes no public developer API, OpenAPI definition, SDK, or developer portal at this time.
 image: https://cdn.prod.website-files.com/634915d4d2f3b49c54003f2f/63495fa74a6db349680f164a_dalma.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Dalma is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Insurance, Insurtech, and Pet Insurance.
 
 
-  Dalma''s developer surface includes engineering blog, support, signup flow, and 5 more developer resources.'
-random_paper: 7
+  Dalma''s developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.1
+  composite: 13.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 14.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.32
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -112,15 +152,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 11.1
+  previous_composite: 13.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

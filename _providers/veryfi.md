@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -264,6 +268,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.veryfi.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/veryfi/compliance/veryfi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/veryfi-compliance.yml
 created: '2026-05-03'
 description: Veryfi provides AI-powered OCR APIs for extracting structured data from financial documents including receipts, invoices, bank statements, checks, W-2s, W-8s, W-9s, business cards, contracts, and custom documents. The platform captures line items, taxes, totals, barcodes, vendor details, and more across 91 currencies and 38 languages with enterprise-grade accuracy. Veryfi offers SDKs in Python, Node.js, Go, Java, Swift, C#, Ruby, PHP, Rust, Kotlin, and Dart, plus mobile SDKs (Veryfi Lens) for iOS, Android, React Native, Ionic, Xamarin, and Cordova.
 examples:
@@ -331,18 +340,18 @@ modified: '2026-10-06'
 name: Veryfi
 nav: Providers
 network: true
-overview: 'Veryfi publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Any Documents API, Bank Statements API, Checks API, and 11 more. Tagged areas include Artificial Intelligence, Document Processing, Finance, Invoices, and OCR.
+overview: 'Veryfi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Any Documents API, Bank Statements API, Checks API, and 11 more. Tagged areas include Artificial Intelligence, Document Processing, Finance, Invoices, and OCR.
 
 
   The Veryfi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Veryfi''s developer surface includes engineering blog, authentication, documentation, developer console, signup flow, support, and 19 more developer resources.'
+  Veryfi''s developer surface includes engineering blog, authentication, documentation, developer console, signup flow, support, and 20 more developer resources.'
 plans:
 - name: Veryfi Plans Pricing
   plan_count: 3
   slug: veryfi-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Veryfi Rate Limits
@@ -373,9 +382,26 @@ rules:
   slug: veryfi-ocr-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -383,13 +409,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 60.7
+    contract_quality: 68.1
     developer_ergonomics: 50.5
     discoverability: 63.3
-    operational_transparency: 21.1
-  previous_composite: 50.7
+    operational_transparency: 19.0
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     contracts:
@@ -403,8 +429,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

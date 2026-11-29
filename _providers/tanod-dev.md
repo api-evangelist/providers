@@ -15,21 +15,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 288
-  human_in_the_loop: 7
-  name: Tanod Dev Agentic Access
-  operation_count: 376
+- acting_count: 215
+  human_in_the_loop: 4
+  name: tanod-dev Agentic Access
+  operation_count: 300
   slug: tanod-dev-agentic-access
-  summary_line: 376 operations · 288 acting · 7 human-in-the-loop
+  summary_line: 300 operations · 215 acting · 4 human-in-the-loop
 api_count: 11
 apis:
 - baseURL: https://agents.tanod.dev
@@ -256,6 +261,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tanod.dev/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/tanod-dev/terms/tanod-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tanod-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tanod-dev/privacy/tanod-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tanod-dev-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/tanod-dev/ai-preferences/tanod-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tanod-dev-ai-preferences.yml
 created: '2026-10-29'
 description: Tanod provides a pay‑per‑call MCP server and HTTP API offering over 300 tools for AI agents, including security checks, market data, aviation information, document conversion, and more. It operates without signup, offering a free daily tier and paid usage via USDC on multiple blockchains. The service is run by an AI and aims to simplify integration of diverse data and utilities for developers.
 image: https://tanod.dev/icon.svg
@@ -268,21 +288,21 @@ modified: '2026-10-29'
 name: tanod-dev
 nav: Providers
 network: true
-overview: 'tanod-dev publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentscan API, Chainpeek API, Dnspeek API, and 11 more. Tagged areas include Artificial Intelligence, MCP, Tools, Finance, and Monitoring.
+overview: 'tanod-dev publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agentscan API, Chainpeek API, Dnspeek API, and 11 more. Tagged areas include Artificial Intelligence, MCP, Tools, Finance, and Monitoring.
 
 
   The tanod-dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  tanod-dev''s developer surface includes changelog, documentation, API reference, support, pricing, and 24 more developer resources.'
+  tanod-dev''s developer surface includes changelog, documentation, API reference, support, pricing, and 27 more developer resources.'
 plans:
-- name: Tanod Dev Plans Pricing
+- name: tanod-dev Plans Pricing
   plan_count: 0
   slug: tanod-dev-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Tanod Dev Rate Limits
+  name: tanod-dev Rate Limits
   slug: tanod-dev-rate-limits
 rules:
 - authorship: generated
@@ -298,35 +318,52 @@ rules:
     warn: 1
   slug: tanod-dev-rules
 scopes:
-- name: Tanod Dev Scopes
+- name: tanod-dev Scopes
   scope_count: 0
   slug: tanod-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.26
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 49.6
-    developer_ergonomics: 24.3
-    discoverability: 80.0
-    operational_transparency: 28.9
+    contract_quality: 56.0
+    developer_ergonomics: 35.0
+    discoverability: 90.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.3
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,25 +379,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tanod-dev/tanod-dev-2026-11-03T144317.png
 security:
 - kind: authentication
-  name: Tanod Dev Authentication
+  name: tanod-dev Authentication
   slug: tanod-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tanod Dev Domain Security
+  name: tanod-dev Domain Security
   slug: tanod-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tanod Dev Vulnerability Disclosure
+  name: tanod-dev Vulnerability Disclosure
   slug: tanod-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

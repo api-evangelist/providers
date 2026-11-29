@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Almanac API V1 (private beta) for programmatic workspace management: import files, move files and folders, view workspace users and groups, view and update document properties and access, and access a'
@@ -84,6 +88,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/almanac-leie1-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/almanac-leie1/terms/almanac-leie1-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/almanac-leie1-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/almanac-leie1/privacy/almanac-leie1-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/almanac-leie1-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/almanac-leie1/eligibility/almanac-leie1-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/almanac-leie1-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/almanac-leie1/ai-preferences/almanac-leie1-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/almanac-leie1-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/almanac-leie1/data-license/almanac-leie1-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/almanac-leie1-data-license.yml
 created: '2026-07-17'
 description: Almanac Labs, Inc. (almanac.io) is a San Francisco-based productivity company building an async collaboration platform positioned as "the fastest wiki and workflow tool ever built." Almanac consolidates a team's documents into an organized single source of truth, pairing a modern doc editor with version control, structured review/approval workflows, and reusable templates. Founded in 2017 and backed by General Catalyst, the company also ships the Almanac API (V1, private beta) for programmatic workspace management — importing files, moving files and folders, listing workspace users and groups, reading and updating document properties and access, and managing document and folder metadata. This profile was surfaced as a General Catalyst portfolio lead and enriched from Almanac's public marketing, developer help, changelog, and legal pages.
 image: https://cdn.prod.website-files.com/5f46d1d4db469a4b6dfa3924/64137b08b73b4975427aa399_circle-logo-02.png
@@ -95,13 +124,24 @@ network: true
 overview: 'Almanac Leie1 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Collaboration, Documents, Wiki, and Workflows.
 
 
-  Almanac Leie1''s developer surface includes documentation, API reference, support, pricing, changelog, and 5 more developer resources.'
-random_paper: 2
+  Almanac Leie1''s developer surface includes documentation, API reference, support, pricing, changelog, and 10 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 16.7
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.47
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -109,12 +149,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 17.9
     discoverability: 66.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -128,15 +168,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 16.7
+  previous_composite: 19.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

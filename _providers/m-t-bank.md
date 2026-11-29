@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Institutional payment initiation product listed in M&T's Banking and Treasury API group on the developer portal. Per-product reference is available after Entra login and Azure APIM subscription.
@@ -130,6 +134,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/m-t-bank-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/m-t-bank/terms/m-t-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/m-t-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/m-t-bank/privacy/m-t-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/m-t-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/m-t-bank/eligibility/m-t-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/m-t-bank-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/m-t-bank/ai-preferences/m-t-bank-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/m-t-bank-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/m-t-bank/data-license/m-t-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/m-t-bank-data-license.yml
 created: '2026-07-23'
 description: 'M&T Bank is a US super-regional bank holding company (M&T Bank Corporation, NYSE: MTB) headquartered in Buffalo, New York, operating through its national bank subsidiary Manufacturers and Traders Trust Company. With roughly $200 billion in assets it is one of the twenty largest US commercial banks, serving consumers, businesses, and institutional clients across the eastern United States, and it owns Wilmington Trust, its custody, fund-administration, and wealth arm. Unlike UK/AU open banking there is no single mandated contract in the US, so M&T''s public API posture is split: it runs a real first-party Developer Portal / "API Store" at developer.mtb.com for institutional and wholesale clients (Banking & Treasury plus Wilmington Trust Custody APIs), gated behind Microsoft Entra login and Azure API Management subscription keys with per-product OpenAPI reference available only after authentication. Consumer-permissioned account data is shared through aggregators (Plaid) rather
   than a public first-party consumer API. No public FDX conformance or CFPB Section 1033 data-access API is documented on the portal at review time.'
@@ -142,13 +171,24 @@ network: true
 overview: 'M&T Bank is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Super-Regional Bank, and Treasury Management.
 
 
-  M&T Bank''s developer surface includes documentation, getting-started guide, support, engineering blog, and 10 more developer resources.'
-random_paper: 7
+  M&T Bank''s developer surface includes documentation, getting-started guide, support, engineering blog, and 15 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 11.6
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 15.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.85
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -156,7 +196,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -169,15 +209,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.6
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/m-t-bank/m-t-bank-2026-07-25T225807.png
 security:
 - kind: domain-security
-  name: M T Bank Domain Security
+  name: M&T Bank Domain Security
   slug: m-t-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: m-t-bank

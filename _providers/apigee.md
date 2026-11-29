@@ -25,847 +25,37 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 101
-  human_in_the_loop: 1
+- acting_count: 261
+  human_in_the_loop: 7
   name: Apigee Agentic Access
-  operation_count: 179
+  operation_count: 474
   slug: apigee-agentic-access
-  summary_line: 179 operations · 101 acting · 1 human-in-the-loop
-api_count: 5
+  summary_line: 474 operations · 261 acting · 7 human-in-the-loop
+api_count: 4
 apis:
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Query analytics data and manage data stores
-  name: Apigee Analytics API
-  phrasing_intents:
-  - id: getEnvironmentStats
-    intent: Get traffic and latency stats for an environment
-    question: How much traffic and how many errors did my API proxies see last week?
-  - id: listDatastores
-    intent: List analytics export data stores
-    question: Where can my analytics data be exported to?
-  - id: createDatastore
-    intent: Create an analytics export data store
-    question: How do I set up a destination for exporting Apigee analytics data?
-  phrasing_ops: 3
-  slug: apigee-analytics-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Track API deployment records
-  name: Apigee API Deployments API
-  phrasing_intents:
-  - id: listApiDeployments
-    intent: List deployment records for a registry API
-    question: Where is a given API deployed according to the Apigee Registry?
-  - id: createApiDeployment
-    intent: Record a deployment for a registry API
-    question: How do I record an endpoint URI where a registry API is deployed?
-  - id: getApiDeployment
-    intent: Get a registry API deployment record
-    question: Which spec revision and endpoint does a registry deployment record point to?
-  - id: updateApiDeployment
-    intent: Update a registry API deployment record
-    question: Can I change the endpoint URI on an existing registry deployment?
-  - id: deleteApiDeployment
-    intent: Delete a registry API deployment record
-    question: How do I delete a deployment record from a registry API?
-  - id: rollbackApiDeployment
-    intent: Roll a registry deployment back to a revision
-    question: How do I revert a registry deployment record to an earlier revision?
-  phrasing_ops: 6
-  slug: apigee-api-deployments-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: View and manage discovered API observations
-  name: Apigee API Observations API
-  phrasing_intents:
-  - id: listApiObservations
-    intent: List shadow APIs found by an observation job
-    question: What shadow APIs has my observation job discovered?
-  - id: getApiObservation
-    intent: Get a discovered API observation
-    question: What hostname and server IPs does a discovered shadow API have?
-  - id: batchEditApiObservationTags
-    intent: Tag several discovered APIs at once
-    question: Can I tag many discovered APIs in one call?
-  phrasing_ops: 3
-  slug: apigee-api-observations-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: View discovered API operations
-  name: Apigee API Operations API
-  phrasing_intents:
-  - id: listApiOperations
-    intent: List endpoints found in a discovered API
-    question: Which HTTP methods and paths were detected on a discovered API?
-  - id: getApiOperation
-    intent: Get a discovered API operation
-    question: What traffic statistics exist for one discovered endpoint?
-  phrasing_ops: 2
-  slug: apigee-api-operations-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Bundle APIs into products for consumption
-  name: Apigee API Products API
-  phrasing_intents:
-  - id: listApiProducts
-    intent: List API products in an organization
-    question: What API products are defined in my Apigee organization?
-  - id: createApiProduct
-    intent: Create an API product
-    question: How do I bundle API proxies into a product that developers can subscribe to?
-  - id: getApiProduct
-    intent: Get an API product's configuration
-    question: Which proxies, environments and quota does an API product include?
-  - id: updateApiProduct
-    intent: Update an API product
-    question: Do I need to send the whole API product object to change one setting?
-  - id: deleteApiProduct
-    intent: Delete an API product
-    question: What happens to apps using an API product when I delete it?
-  phrasing_ops: 5
-  slug: apigee-api-products-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Create, deploy, and manage API proxy definitions
-  name: Apigee API Proxies API
-  phrasing_intents:
-  - id: listApiProxies
-    intent: List API proxies in an organization
-    question: What API proxies exist in my Apigee organization?
-  - id: createApiProxy
-    intent: Create an API proxy
-    question: How do I create a new API proxy from a bundle?
-  - id: getApiProxy
-    intent: Get an API proxy and its revisions
-    question: Which revisions exist for one of my API proxies?
-  - id: deleteApiProxy
-    intent: Delete an API proxy
-    question: Must a proxy be undeployed everywhere before I can delete it?
-  - id: patchApiProxy
-    intent: Update an API proxy's labels and metadata
-    question: Can I change the labels on an API proxy without uploading a new bundle?
-  phrasing_ops: 5
-  slug: apigee-api-proxies-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage revisions of API proxies
-  name: Apigee API Proxy Revisions API
-  phrasing_intents:
-  - id: listApiProxyRevisions
-    intent: List revisions of an API proxy
-    question: What revision numbers exist for an API proxy?
-  - id: getApiProxyRevision
-    intent: Get one API proxy revision
-    question: What configuration does a specific proxy revision contain?
-  - id: deleteApiProxyRevision
-    intent: Delete an API proxy revision
-    question: Can I delete a proxy revision that is still deployed?
-  phrasing_ops: 3
-  slug: apigee-api-proxy-revisions-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API specification documents
-  name: Apigee API Specs API
-  phrasing_intents:
-  - id: listApiSpecs
-    intent: List specs for a registry API version
-    question: What spec files are attached to a version of an API in Apigee Registry?
-  - id: createApiSpec
-    intent: Add a spec to a registry API version
-    question: How do I add an OpenAPI file to an API version in the registry?
-  - id: getApiSpec
-    intent: Get a registry spec's metadata
-    question: What metadata does the registry hold for one spec, like its hash and revision?
-  - id: updateApiSpec
-    intent: Update a registry spec
-    question: Will changing a registry spec's contents create a new revision?
-  - id: deleteApiSpec
-    intent: Delete a registry spec and its revisions
-    question: Does deleting a registry spec remove all of its revisions too?
-  - id: getApiSpecContents
-    intent: Download a registry spec's raw contents
-    question: How do I fetch the actual spec file content stored in the registry?
-  - id: rollbackApiSpec
-    intent: Roll a registry spec back to a revision
-    question: How do I revert a registry spec to an earlier revision?
-  phrasing_ops: 7
-  slug: apigee-api-specs-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API version records
-  name: Apigee API Versions API
-  phrasing_intents:
-  - id: listApiVersions
-    intent: List versions of a registry API
-    question: What versions of an API are recorded in the Apigee Registry?
-  - id: createApiVersion
-    intent: Create a registry API version
-    question: How do I add a new version to an API in the registry?
-  - id: getApiVersion
-    intent: Get a registry API version
-    question: What details does the registry hold about one API version?
-  - id: updateApiVersion
-    intent: Update a registry API version
-    question: How do I change the state of a registry API version?
-  - id: deleteApiVersion
-    intent: Delete a registry API version
-    question: Does deleting a registry API version remove its specs too?
-  phrasing_ops: 5
-  slug: apigee-api-versions-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage developer groups and their applications
-  name: Apigee App Groups API
-  phrasing_intents:
-  - id: listAppGroups
-    intent: List app groups in an organization
-    question: What app groups exist in my Apigee organization?
-  - id: createAppGroup
-    intent: Create an app group
-    question: How do I group developers and their apps together in Apigee?
-  - id: getAppGroup
-    intent: Get an app group
-    question: What are the details and status of one app group?
-  - id: updateAppGroup
-    intent: Update an app group
-    question: Do I have to send the full app group object to update it?
-  - id: deleteAppGroup
-    intent: Delete an app group
-    question: How do I remove an app group from my organization?
-  phrasing_ops: 5
-  slug: apigee-app-groups-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage metadata artifacts
-  name: Apigee Artifacts API
-  phrasing_intents:
-  - id: listArtifacts
-    intent: List registry artifacts in a location
-    question: What artifacts are stored at the project level in Apigee Registry?
-  - id: createArtifact
-    intent: Create a registry artifact
-    question: How do I store a new artifact in the registry at the project level?
-  - id: getArtifact
-    intent: Get a registry artifact's metadata
-    question: What size and hash does a registry artifact have?
-  - id: replaceArtifact
-    intent: Replace a registry artifact's contents
-    question: How do I overwrite the contents of an existing registry artifact?
-  - id: deleteArtifact
-    intent: Delete a registry artifact
-    question: How do I remove an artifact from the registry?
-  - id: getArtifactContents
-    intent: Get a registry artifact's raw contents
-    question: How do I download the raw data stored in a registry artifact?
-  phrasing_ops: 6
-  slug: apigee-artifacts-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage custom attributes
-  name: Apigee Attributes API
-  phrasing_intents:
-  - id: listAttributes
-    intent: List custom attributes in API Hub
-    question: What custom attributes are defined in my API Hub?
-  - id: createAttribute
-    intent: Define a custom attribute in API Hub
-    question: How do I add a custom metadata field to API Hub?
-  phrasing_ops: 2
-  slug: apigee-attributes-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage authentication configurations
-  name: Apigee Auth Configs API
-  phrasing_intents:
-  - id: listAuthConfigs
-    intent: List integration auth configs
-    question: Which credentials have my integrations been set up to use?
-  - id: createAuthConfig
-    intent: Create an integration auth config
-    question: How do I store an OAuth token or API key for an integration to use?
-  - id: getAuthConfig
-    intent: Get an integration auth config
-    question: What credential type and state does one auth config have?
-  - id: updateAuthConfig
-    intent: Update an integration auth config
-    question: How do I rotate the credentials in an existing auth config?
-  - id: deleteAuthConfig
-    intent: Delete an integration auth config
-    question: Can I delete an auth config that an active integration version still uses?
-  phrasing_ops: 5
-  slug: apigee-auth-configs-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage SSL/TLS certificates
-  name: Apigee Certificates API
-  phrasing_intents:
-  - id: listCertificates
-    intent: List integration TLS certificates
-    question: Which TLS certificates are available to my integrations?
-  - id: createCertificate
-    intent: Upload a certificate for integrations
-    question: How do I add an SSL certificate for an integration that needs mutual TLS?
-  - id: getCertificate
-    intent: Get an integration certificate
-    question: When does one of my integration certificates expire?
-  - id: updateCertificate
-    intent: Update an integration certificate
-    question: How do I replace the certificate data on an existing integration certificate?
-  - id: deleteCertificate
-    intent: Delete an integration certificate
-    question: Can I delete a certificate that an active integration version still references?
-  phrasing_ops: 5
-  slug: apigee-certificates-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Track API dependencies
-  name: Apigee Dependencies API
-  phrasing_intents:
-  - id: listDependencies
-    intent: List API dependencies in API Hub
-    question: Which APIs depend on each other according to API Hub?
-  - id: createDependency
-    intent: Record a dependency between APIs
-    question: How do I record that one API consumes another in API Hub?
-  - id: getDependency
-    intent: Get an API dependency
-    question: What consumer and supplier does a recorded dependency link?
-  - id: updateDependency
-    intent: Update an API dependency
-    question: Can I change the description of an existing API Hub dependency?
-  - id: deleteDependency
-    intent: Delete an API dependency
-    question: How do I remove a dependency link between two APIs in API Hub?
-  phrasing_ops: 5
-  slug: apigee-dependencies-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API deployments
-  name: Apigee Deployments API
-  phrasing_intents:
-  - id: listDeployments
-    intent: List API Hub deployment records
-    question: Which API deployments are recorded in my API Hub for a region?
-  - id: createDeployment
-    intent: Record a new deployment in API Hub
-    question: How do I track in API Hub where an API version is deployed?
-  - id: getDeployment
-    intent: Get an API Hub deployment record
-    question: What details are stored for one deployment record in API Hub?
-  - id: updateDeployment
-    intent: Update an API Hub deployment record
-    question: Can I change the endpoints listed on an existing API Hub deployment record?
-  - id: deleteDeployment
-    intent: Delete an API Hub deployment record
-    question: How do I remove a stale deployment record from API Hub?
-  - id: deployApiProxyRevision
-    intent: Deploy an API proxy revision to an environment
-    question: How do I deploy an API proxy revision so it starts accepting client requests?
-  - id: undeployApiProxyRevision
-    intent: Undeploy an API proxy revision
-    question: How do I stop an API proxy revision from serving traffic in an environment?
-  - id: listOrganizationDeployments
-    intent: List proxy deployments across an organization
-    question: Which API proxy revisions are deployed in which environments across my Apigee org?
-  phrasing_ops: 8
-  slug: apigee-deployments-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API keys and credentials for developer apps
-  name: Apigee Developer App Keys API
-  phrasing_intents:
-  - id: listDeveloperAppKeys
-    intent: List a developer app's API keys
-    question: What consumer keys and secrets does a developer app have?
-  - id: createDeveloperAppKey
-    intent: Add a custom consumer key to an app
-    question: How do I migrate an existing consumer key and secret into Apigee?
-  - id: getDeveloperAppKey
-    intent: Get a developer app key
-    question: Which API products is a particular consumer key approved for?
-  - id: updateDeveloperAppKey
-    intent: Add API products to an app key
-    question: How do I give an existing app key access to another API product?
-  - id: deleteDeveloperAppKey
-    intent: Delete a developer app key
-    question: Can a consumer key still call APIs after I delete it?
-  phrasing_ops: 5
-  slug: apigee-developer-app-keys-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage applications registered by developers
-  name: Apigee Developer Apps API
-  phrasing_intents:
-  - id: listDeveloperApps
-    intent: List a developer's apps
-    question: What apps has a particular developer registered?
-  - id: createDeveloperApp
-    intent: Register an app for a developer
-    question: How do I create an app for a developer so they get an API key?
-  - id: getDeveloperApp
-    intent: Get a developer app
-    question: Which API keys and products are tied to a developer's app?
-  - id: updateDeveloperApp
-    intent: Update a developer app's attributes
-    question: Does updating a developer app replace all of its attributes?
-  - id: deleteDeveloperApp
-    intent: Delete a developer app
-    question: What happens to the app's API keys when I delete a developer app?
-  phrasing_ops: 5
-  slug: apigee-developer-apps-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage developer accounts and credentials
-  name: Apigee Developers API
-  phrasing_intents:
-  - id: listDevelopers
-    intent: List developers in an organization
-    question: Which developers are registered in my Apigee organization?
-  - id: createDeveloper
-    intent: Register a developer
-    question: How do I register a new API consumer in my organization?
-  - id: getDeveloper
-    intent: Get a developer's profile
-    question: Can I look up a developer by email address?
-  - id: updateDeveloper
-    intent: Update a developer's profile
-    question: Do I need to send the whole developer profile to change one field?
-  - id: deleteDeveloper
-    intent: Delete a developer
-    question: What happens to a developer's apps and keys when I delete them?
-  phrasing_ops: 5
-  slug: apigee-developers-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage runtime execution environments
-  name: Apigee Environments API
-  phrasing_intents:
-  - id: listEnvironments
-    intent: List environments in an organization
-    question: What environments exist in my Apigee organization?
-  - id: createEnvironment
-    intent: Create an environment
-    question: How do I add a new runtime environment like test or prod?
-  - id: getEnvironment
-    intent: Get an environment's profile
-    question: What properties and deployment type does an environment have?
-  - id: updateEnvironment
-    intent: Update an environment
-    question: Must I send the full environment object to change its properties?
-  - id: deleteEnvironment
-    intent: Delete an environment
-    question: Do I have to undeploy all proxies before deleting an environment?
-  phrasing_ops: 5
-  slug: apigee-environments-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: View integration execution results
-  name: Apigee Executions API
-  phrasing_intents:
-  - id: listExecutions
-    intent: List runs of an integration
-    question: Which runs of my integration failed recently?
-  - id: getExecution
-    intent: Get an integration run's details
-    question: What inputs and outputs did a specific integration run have?
-  phrasing_ops: 2
-  slug: apigee-executions-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage external API references
-  name: Apigee External APIs API
-  phrasing_intents:
-  - id: listExternalApis
-    intent: List external API references in API Hub
-    question: Which third-party APIs are referenced in my API Hub?
-  - id: createExternalApi
-    intent: Add an external API reference to API Hub
-    question: How do I record an API we consume but do not own in API Hub?
-  phrasing_ops: 2
-  slug: apigee-external-apis-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage Apigee runtime instances
-  name: Apigee Instances API
-  phrasing_intents:
-  - id: listInstances
-    intent: List Apigee runtime instances
-    question: Which runtime instances does my Apigee organization have?
-  - id: createInstance
-    intent: Provision an Apigee runtime instance
-    question: How do I provision runtime infrastructure for my Apigee organization?
-  - id: getInstance
-    intent: Get an Apigee runtime instance
-    question: What host and port is my Apigee runtime instance listening on?
-  - id: deleteInstance
-    intent: Deprovision an Apigee runtime instance
-    question: How do I tear down an Apigee runtime instance and its infrastructure?
-  - id: postProjectsByProjectIdLocationsByLocationIdInstances
-    intent: Provision an Apigee Registry instance
-    question: How do I set up a Registry instance in a Google Cloud project?
-  - id: getProjectsByProjectIdLocationsByLocationIdInstancesByInstanceId
-    intent: Get an Apigee Registry instance
-    question: What state is my Apigee Registry instance in?
-  - id: deleteProjectsByProjectIdLocationsByLocationIdInstancesByInstanceId
-    intent: Delete an Apigee Registry instance
-    question: How do I remove the Registry instance from a project?
-  phrasing_ops: 7
-  slug: apigee-instances-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage integration versions and publishing
-  name: Apigee Integration Versions API
-  phrasing_intents:
-  - id: listIntegrationVersions
-    intent: List the versions of an integration
-    question: What versions exist for one of my Apigee integrations?
-  - id: createIntegrationVersion
-    intent: Create a new integration version
-    question: How do I save a new version of an integration with its triggers and tasks?
-  - id: getIntegrationVersion
-    intent: Get one integration version's configuration
-    question: Where can I see the full trigger, task and parameter setup of a single integration version?
-  - id: updateIntegrationVersion
-    intent: Edit a draft integration version
-    question: Is it possible to edit an integration version after it has been published?
-  - id: deleteIntegrationVersion
-    intent: Delete an integration version
-    question: Can I delete an integration version that is currently published?
-  - id: publishIntegrationVersion
-    intent: Publish an integration version
-    question: How do I make a draft integration version the active one that runs new executions?
-  - id: unpublishIntegrationVersion
-    intent: Unpublish an integration version
-    question: How do I stop a published integration version from receiving executions?
-  - id: downloadIntegrationVersion
-    intent: Download an integration version bundle
-    question: Can I export an integration version as a JSON file?
-  phrasing_ops: 9
-  slug: apigee-integration-versions-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage and execute integrations
-  name: Apigee Integrations API
-  phrasing_intents:
-  - id: listIntegrations
-    intent: List integrations for a product
-    question: What integrations exist in my Apigee project and region?
-  - id: deleteIntegration
-    intent: Delete an integration
-    question: Can I delete an integration that still has an active version?
-  - id: executeIntegration
-    intent: Run an integration and wait for the result
-    question: How do I run an integration synchronously and get its output?
-  - id: scheduleIntegration
-    intent: Schedule an integration run for later
-    question: Can I schedule an integration to run at a specific time?
-  phrasing_ops: 4
-  slug: apigee-integrations-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage key-value storage maps
-  name: Apigee Key Value Maps API
-  phrasing_intents:
-  - id: listKeyValueMaps
-    intent: List key value maps in an environment
-    question: Which key value maps exist in an environment?
-  - id: createKeyValueMap
-    intent: Create a key value map
-    question: How do I create a store of values policies can read at runtime?
-  - id: deleteKeyValueMap
-    intent: Delete a key value map
-    question: How do I remove a key value map from an environment?
-  phrasing_ops: 3
-  slug: apigee-key-value-maps-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage project locations and search resources
-  name: Apigee Locations API
-  phrasing_intents:
-  - id: searchResources
-    intent: Search API Hub resources
-    question: Can I full-text search across APIs, versions, specs and deployments in API Hub?
-  phrasing_ops: 1
-  slug: apigee-locations-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API observation jobs for shadow API discovery
-  name: Apigee Observation Jobs API
-  phrasing_intents:
-  - id: listObservationJobs
-    intent: List shadow API observation jobs
-    question: Which observation jobs are scanning traffic for shadow APIs in my project?
-  - id: createObservationJob
-    intent: Create a shadow API observation job
-    question: How do I start discovering undocumented APIs from network traffic?
-  - id: getObservationJob
-    intent: Get an observation job's details
-    question: What state is my shadow API observation job in?
-  - id: deleteObservationJob
-    intent: Delete an observation job
-    question: Do I need to disable an observation job before deleting it?
-  - id: enableObservationJob
-    intent: Enable an observation job
-    question: How do I resume shadow API discovery on a disabled job?
-  - id: disableObservationJob
-    intent: Disable an observation job
-    question: How do I pause traffic analysis on an active observation job?
-  phrasing_ops: 6
-  slug: apigee-observation-jobs-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage sources for API observation
-  name: Apigee Observation Sources API
-  phrasing_intents:
-  - id: listObservationSources
-    intent: List traffic observation sources
-    question: Which network infrastructure am I monitoring for API traffic?
-  - id: createObservationSource
-    intent: Create a traffic observation source
-    question: How do I tell Apigee which load balancer traffic to watch for shadow APIs?
-  - id: getObservationSource
-    intent: Get an observation source
-    question: What infrastructure does a specific observation source monitor?
-  - id: deleteObservationSource
-    intent: Delete an observation source
-    question: Can I delete an observation source that an active job still uses?
-  phrasing_ops: 4
-  slug: apigee-observation-sources-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage long-running operations
-  name: Apigee Operations API
-  phrasing_intents:
-  - id: listOperations
-    intent: List long-running operations
-    question: What long-running operations are in progress in my project?
-  - id: getOperation
-    intent: Check a long-running operation's status
-    question: Has my long-running operation finished yet?
-  - id: cancelOperation
-    intent: Cancel a long-running operation
-    question: Can I stop a long-running operation that is still running?
-  phrasing_ops: 3
-  slug: apigee-operations-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage Apigee organizations and their configuration
-  name: Apigee Organizations API
-  phrasing_intents:
-  - id: listOrganizations
-    intent: List my Apigee organizations
-    question: Which Apigee organizations can I access?
-  - id: createOrganization
-    intent: Create an Apigee organization
-    question: How do I set up a new Apigee organization for a Google Cloud project?
-  - id: getOrganization
-    intent: Get an organization's properties
-    question: What subscription type and runtime does my organization use?
-  - id: updateOrganization
-    intent: Update an organization's properties
-    question: Can I change the display name or description of my Apigee org?
-  - id: deleteOrganization
-    intent: Delete an Apigee organization
-    question: What gets removed when I delete an Apigee organization?
-  phrasing_ops: 5
-  slug: apigee-organizations-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: The Projects API from Apigee — 2 operation(s) for projects.
-  name: Apigee Projects API
-  phrasing_intents:
-  - id: listApis
-    intent: List APIs in API Hub
-    question: What APIs are cataloged in API Hub for my project?
-  - id: createApi
-    intent: Register an API in API Hub
-    question: How do I add a new API to the API Hub catalog?
-  - id: getApi
-    intent: Get an API from API Hub
-    question: Who owns a particular API in API Hub?
-  - id: updateApi
-    intent: Update an API in API Hub
-    question: Can I change only the owner of an API in API Hub?
-  - id: deleteApi
-    intent: Delete an API from API Hub
-    question: Does deleting an API from API Hub also delete its versions and specs?
-  phrasing_ops: 5
-  slug: apigee-projects-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage runtime project attachments
-  name: Apigee Runtime Project Attachments API
-  phrasing_intents:
-  - id: listRuntimeProjectAttachments
-    intent: List runtime projects attached to API Hub
-    question: Which Google Cloud projects are attached to my API Hub for discovery?
-  - id: createRuntimeProjectAttachment
-    intent: Attach a runtime project to API Hub
-    question: How do I link another Google Cloud project to API Hub for API discovery?
-  phrasing_ops: 2
-  slug: apigee-runtime-project-attachments-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage Salesforce channels
-  name: Apigee SFDC Channels API
-  phrasing_intents:
-  - id: listSfdcChannels
-    intent: List Salesforce channels on an instance
-    question: Which Salesforce channels are set up on an SFDC instance?
-  - id: createSfdcChannel
-    intent: Create a Salesforce channel
-    question: How do I subscribe an integration to a Salesforce event topic?
-  phrasing_ops: 2
-  slug: apigee-sfdc-channels-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage Salesforce instances
-  name: Apigee SFDC Instances API
-  phrasing_intents:
-  - id: listSfdcInstances
-    intent: List Salesforce instances for integrations
-    question: Which Salesforce orgs are connected to my integrations?
-  - id: createSfdcInstance
-    intent: Connect a Salesforce instance
-    question: How do I connect a Salesforce org to my integrations?
-  - id: getSfdcInstance
-    intent: Get a Salesforce instance configuration
-    question: Which Salesforce org ID does an SFDC instance point to?
-  - id: updateSfdcInstance
-    intent: Update a Salesforce instance configuration
-    question: Can I switch a Salesforce instance to a different auth config?
-  - id: deleteSfdcInstance
-    intent: Delete a Salesforce instance configuration
-    question: How do I disconnect a Salesforce org from integrations?
-  phrasing_ops: 5
-  slug: apigee-sfdc-instances-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage reusable shared flow logic
-  name: Apigee Shared Flows API
-  phrasing_intents:
-  - id: listSharedFlows
-    intent: List shared flows in an organization
-    question: What reusable shared flows exist in my organization?
-  - id: createSharedFlow
-    intent: Import a shared flow bundle
-    question: How do I upload a ZIP bundle as a new shared flow?
-  - id: getSharedFlow
-    intent: Get a shared flow and its revisions
-    question: Which revisions exist for a shared flow?
-  - id: deleteSharedFlow
-    intent: Delete a shared flow
-    question: Must a shared flow be undeployed before it can be deleted?
-  phrasing_ops: 4
-  slug: apigee-shared-flows-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API specifications
-  name: Apigee Specs API
-  phrasing_intents:
-  - id: listApiSpecs
-    intent: List specs for an API Hub version
-    question: What OpenAPI or Protocol Buffer specs are attached to an API version in API Hub?
-  - id: createApiSpec
-    intent: Add a spec to an API Hub version
-    question: How do I attach an OpenAPI document to an API version in API Hub?
-  - id: getApiSpec
-    intent: Get an API Hub spec's metadata
-    question: What spec type and parsing mode does an API Hub spec use?
-  - id: updateApiSpec
-    intent: Update an API Hub spec
-    question: How do I replace the contents of a spec already in API Hub?
-  - id: deleteApiSpec
-    intent: Delete a spec from API Hub
-    question: Is there a way to drop an outdated spec from an API version in API Hub?
-  - id: getApiSpecContents
-    intent: Get the raw contents of an API Hub spec
-    question: How do I download the actual OpenAPI or proto file behind an API Hub spec?
-  - id: lintApiSpec
-    intent: Lint an API Hub spec
-    question: Can API Hub check my spec against style and correctness rules?
-  phrasing_ops: 7
-  slug: apigee-specs-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage integration execution suspensions
-  name: Apigee Suspensions API
-  phrasing_intents:
-  - id: listSuspensions
-    intent: List suspensions on an integration execution
-    question: Which steps of an integration run are paused waiting for approval?
-  - id: liftSuspension
-    intent: Lift a suspension and resume the execution
-    question: How do I let a paused integration run continue?
-  - id: resolveSuspension
-    intent: Resolve a suspension with a final decision
-    question: How do I record an approval decision on a suspended task?
-  phrasing_ops: 3
-  slug: apigee-suspensions-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Configure backend target server endpoints
-  name: Apigee Target Servers API
-  phrasing_intents:
-  - id: listTargetServers
-    intent: List target servers in an environment
-    question: Which backend target servers are defined in an environment?
-  - id: createTargetServer
-    intent: Create a target server
-    question: How do I define a backend host and port that proxies can reference by name?
-  - id: getTargetServer
-    intent: Get a target server
-    question: What host and port is a target server configured with?
-  - id: updateTargetServer
-    intent: Update a target server
-    question: How do I point an existing target server at a new backend host?
-  - id: deleteTargetServer
-    intent: Delete a target server
-    question: How do I remove a backend target server from an environment?
-  phrasing_ops: 5
-  slug: apigee-target-servers-api
-- baseURL: https://apigee.googleapis.com
-  baseurl_source: declared
-  description: Manage API versions
-  name: Apigee Versions API
-  phrasing_intents:
-  - id: listApiVersions
-    intent: List versions of an API in API Hub
-    question: What releases of an API are recorded in API Hub?
-  - id: createApiVersion
-    intent: Create an API version in API Hub
-    question: How do I add a new release of an API to API Hub?
-  - id: getApiVersion
-    intent: Get an API version from API Hub
-    question: What lifecycle state and compliance status does an API Hub version have?
-  - id: updateApiVersion
-    intent: Update an API version in API Hub
-    question: Can I change the lifecycle stage of an API Hub version?
-  - id: deleteApiVersion
-    intent: Delete an API version from API Hub
-    question: Does deleting an API Hub version also remove its specs and operations?
-  phrasing_ops: 5
-  slug: apigee-versions-api
 - description: Apigee is Google Cloud's API management platform enabling organizations to design, secure, publish, analyze, and scale their APIs with advanced analytics, developer portal, and monetization features.
   name: Google Apigee
   slug: google-apigee
@@ -880,26 +70,24 @@ apis:
   slug: google-apigee-analytics-api
 - baseURL: https://apigee.googleapis.com
   baseurl_source: declared
-  description: The Organizations API from Google Apigee — 9 operation(s) for organizations.
-  name: Google Apigee Organizations API
+  description: The Hybrid API from Apigee — 1 operation(s) for hybrid.
+  name: Apigee Hybrid API
   phrasing_intents:
-  - id: listOrganizations
-    intent: List my Apigee organizations
-    question: Which Apigee organizations can I access?
-  - id: createOrganization
-    intent: Create an Apigee organization
-    question: How do I set up a new Apigee organization for a Google Cloud project?
-  - id: getOrganization
-    intent: Get an organization's properties
-    question: What subscription type and runtime does my organization use?
-  - id: updateOrganization
-    intent: Update an organization's properties
-    question: Can I change the display name or description of my Apigee org?
-  - id: deleteOrganization
-    intent: Delete an Apigee organization
-    question: What gets removed when I delete an Apigee organization?
-  phrasing_ops: 5
-  slug: google-apigee-organizations-api
+  - id: apigee.hybrid.issuers.list
+    intent: List trusted issuers for hybrid
+    question: Which service account IDs are trusted by my hybrid services?
+  phrasing_ops: 1
+  slug: apigee-hybrid-api
+- baseURL: https://apigee.googleapis.com
+  baseurl_source: declared
+  description: The Organizations API from Apigee — 214 operation(s) for organizations.
+  name: Apigee Organizations API
+  slug: apigee-organizations-api
+- baseURL: https://apigee.googleapis.com
+  baseurl_source: declared
+  description: The Projects API from Apigee — 62 operation(s) for projects.
+  name: Apigee Projects API
+  slug: apigee-projects-api
 arazzos:
 - description: Create an analytics datastore for export, then query environment statistics for a dimension.
   name: Apigee Set Up Analytics Export and Read Stats
@@ -976,7 +164,7 @@ arazzos:
 - description: Read an API product, then update its quota limits while preserving its existing bindings.
   name: Apigee Update an API Product Quota
   slug: apigee-update-product-quota-workflow
-artifact_total: 264
+artifact_total: 226
 collections:
 - collection_type: postman
   name: Apigee API Hub API
@@ -1594,6 +782,31 @@ common:
   title: ''
   type: LlmsText
   url: https://apigee.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/apigee/terms/apigee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apigee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apigee/privacy/apigee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apigee-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/apigee/deprecation/apigee-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/apigee-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apigee/eligibility/apigee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apigee-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apigee/data-license/apigee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apigee-data-license.yml
 created: '2024-01-01'
 description: Apigee is Google Cloud's native API management platform for building, managing, and securing APIs across any use case, environment, or scale. It provides API proxies, security, rate limiting, quotas, analytics, monetization, and developer portal capabilities.
 examples:
@@ -1999,13 +1212,13 @@ modified: '2026-05-22'
 name: Apigee
 nav: Providers
 network: true
-overview: 'Apigee publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, API Deployments API, API Observations API, and 42 more. Tagged areas include Apigee, Advanced API Security, AI Agents, Analytics, and API Gateway.
+overview: 'Apigee publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Hybrid API, Organizations API, Projects API, and 4 more. Tagged areas include Apigee, Advanced API Security, AI Agents, Analytics, and API Gateway.
 
 
   The Apigee catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Apigee''s developer surface includes CLI, API reference, developer console, Stack Overflow tag, YouTube channel, authentication, documentation, and 96 more developer resources.'
+  Apigee''s developer surface includes CLI, API reference, developer console, Stack Overflow tag, YouTube channel, authentication, documentation, and 101 more developer resources.'
 plans:
 - name: Apigee Plans Pricing
   plan_count: 11
@@ -2013,7 +1226,7 @@ plans:
 - name: Apigee Price Estimates
   plan_count: 0
   slug: apigee-price-estimates
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Apigee Rate Limits
@@ -2031,16 +1244,16 @@ rules:
     warn: 5
   slug: apigee-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 118
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Apigee API Rules
-  rule_count: 77
+  rule_count: 64
   severity_counts:
-    error: 62
+    error: 51
     hint: 0
-    info: 3
-    warn: 12
+    info: 2
+    warn: 11
   slug: apigee-rules
 - authorship: generated
   effective_rule_count: 64
@@ -2061,31 +1274,48 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 65.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.94
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 81.0
+    artifact_dirs: 53
+    catalog_earned: 72.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 67.2
+    contract_quality: 71.4
     developer_ergonomics: 74.4
-    discoverability: 85.7
-    operational_transparency: 52.6
-  previous_composite: 68.4
+    discoverability: 69.6
+    operational_transparency: 54.8
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 40
+      marker_coverage: 6.3
+      total: 48
     mcp: first-party
     skills: derived
   regulatory:
@@ -2094,12 +1324,12 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 11.1
 screenshot: https://apis.io/screenshots/apigee/apigee-2026-06-20T172238.png
 security:
 - kind: authentication

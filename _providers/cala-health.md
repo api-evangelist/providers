@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cala-health-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cala-health/terms/cala-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cala-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cala-health/privacy/cala-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cala-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cala-health/eligibility/cala-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cala-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cala-health/data-license/cala-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cala-health-data-license.yml
 created: '2026-07-17'
 description: Cala Health is a bioelectronic medicine company that develops wearable neuromodulation therapies for chronic disease. Its FDA-cleared Cala kIQ and Cala TRIO systems deliver TAPS (Transcutaneous Afferent Patterned Stimulation) therapy through a wrist-worn device that is physician-prescribed and clinically proven to reduce action hand tremors associated with essential tremor and Parkinson's disease. Patients manage therapy and view results through the MyCala portal, and clinicians access data through the Cala 360 provider portal. Cala Health is a GV (Google Ventures) portfolio company operating in the life-sciences / medical-device sector. This profile currently exposes no public developer API; enrichment has captured the company's public security, privacy, and support surface.
 image: https://calahealth.com/wp-content/uploads/2023/05/cala-logo-registered-black.svg
@@ -89,13 +113,24 @@ network: true
 overview: 'Cala Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Medical Devices, Neuromodulation, and Bioelectronic Medicine.
 
 
-  Cala Health''s developer surface includes support, engineering blog, and 7 more developer resources.'
-random_paper: 20
+  Cala Health''s developer surface includes support, engineering blog, and 11 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 13.7
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 16.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.8
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 13.7
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 16.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

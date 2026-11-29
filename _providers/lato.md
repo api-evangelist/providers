@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -97,6 +101,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lato-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lato/terms/lato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lato/privacy/lato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lato/eligibility/lato-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lato-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lato/ai-preferences/lato-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lato-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lato/data-license/lato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lato-data-license.yml
 created: '2026-07-17'
 description: Lato (LATO Labs) is a San Francisco company building an agent-native research and simulation platform for investors. Its agents source and conduct hundreds of voice interviews with verified domain experts and customers in any language, each returned with a recording, transcript and thematic analysis, then combine those interviews with thousands of documents from public sources and a fund's own proprietary knowledge into a single commercial study. The study becomes a live simulation of the market that analysts can question and run scenarios against to predict where a market is headed. Investors use Lato for commercial due diligence, expert interviews, market sizing, competitive mapping, customer interviews, pricing studies, deal sourcing, inbound screening and portfolio value creation, compressing research that traditionally costs hundreds of thousands of dollars and takes weeks into hours. The product integrates with the tools investment teams already run on, including Outlook,
   SharePoint, Gmail, Google Drive, Slack, Teams, Excel, Affinity, Attio, Harmonic and Granola. Lato was founded by Tymek Staniszewski (CEO) and Tien Chu (CTO), is backed by Y Combinator (Summer 2026), and builds on Anthropic, OpenAI and ElevenLabs. As of this profile Lato publishes no public developer API, documentation or SDKs; the company surface is captured here for discovery and the repository will be re-enriched when a developer program appears.
@@ -113,13 +142,24 @@ network: true
 overview: 'Lato is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Agents, Market Research, and Due Diligence.
 
 
-  Lato''s developer surface includes support and 12 more developer resources.'
-random_paper: 0
+  Lato''s developer surface includes support and 17 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 12.8
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 14.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.87
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,13 +167,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 58.3
-    operational_transparency: 10.5
-  previous_composite: 12.8
+    operational_transparency: 9.5
+  previous_composite: 14.9
   provenance:
     mcp: first-party
   regulatory:
@@ -142,8 +182,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

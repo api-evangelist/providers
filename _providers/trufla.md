@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -157,6 +161,31 @@ common:
   title: ''
   type: Webinars
   url: https://www.trufla.com/resources/webinars/
+- group: commercial
+  href: https://artifacts.apis.io/trufla/terms/trufla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trufla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trufla/privacy/trufla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trufla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trufla/eligibility/trufla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trufla-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trufla/ai-preferences/trufla-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trufla-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trufla/data-license/trufla-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trufla-data-license.yml
 created: '2026-07-25'
 description: 'Trufla Technology is a Calgary, Alberta insurtech that builds digital distribution software for independent property and casualty insurance brokerages, serving 300+ brokerages primarily across Canada with some UK clients. Founded in 2018 by Sherif Gemayel out of Sharp Insurance''s in-house tooling (SharpMobile plus the E-Method digital agency), Trufla sells a broker-channel suite rather than underwriting risk itself: truWeb for broker websites, SEO and digital marketing; truMarket, an insurance CRM with a "Quote Bind Issue" rating workflow, lead management, an app store and a marketplace; truMobile, a customer self-service app and broker portal with policy access, document delivery, claim reporting and a marketplace for auxiliary products such as travel, roadside and pet; DataHub with the Policy KPI Dashboard and AI Retention X-Ray; Trudi, an AI insurance assistant; and PolicyPro, a contracted back-office outsourcing service. Its API posture is entirely partner-gated and inbound.
   Trufla publishes no public developer portal and no self-serve API — developer.trufla.com, developers.trufla.com, docs.trufla.com and api.trufla.com do not resolve (NXDOMAIN), and every OpenAPI, Swagger, GraphQL and API-docs path probed on www.trufla.com returns 404. Integration happens the way it does across the Canadian broker channel: through broker management system connectors (Acturis, Power Broker, Vertafore, Applied Epic/TAM), Salesforce, SEH Systems, telephony, e-signature and payment apps subscribed from the truMarket app store, and through a CSIO implementation step during onboarding. Trufla makes no reference to ACORD, AL3 or IVANS anywhere on its public site; CSIO — Canada''s insurance data-standards body — is the standards seam here, and Trufla''s own terms of service require the brokerage client to supply its own CSIO account and mailbox plus its own insurer contracts and APIs. What Trufla does publish machine-readably sits outside the developer surface entirely: an llms.txt
@@ -170,13 +199,24 @@ network: true
 overview: 'Trufla is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Property and Casualty, Insurtech, and Brokerage.
 
 
-  Trufla''s developer surface includes changelog, engineering blog, support, signup flow, and 23 more developer resources.'
-random_paper: 6
+  Trufla''s developer surface includes changelog, engineering blog, support, signup flow, and 28 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 19.0
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 16.6
+      score: 15.8
+      weight: 0.15
+    base: 19.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.63
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -184,12 +224,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,7 +237,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.0
+  previous_composite: 19.6
   provenance:
     conformance: derived
   regulatory:
@@ -205,9 +245,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

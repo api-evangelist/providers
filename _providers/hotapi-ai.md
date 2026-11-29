@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 14.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Spec-driven reference for every HotAPI gateway endpoint — parameters, schemas, and examples.
@@ -175,6 +179,31 @@ common:
   title: ''
   type: Support
   url: mailto:support@hotapi.ai
+- group: commercial
+  href: https://artifacts.apis.io/hotapi-ai/terms/hotapi-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hotapi-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hotapi-ai/privacy/hotapi-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hotapi-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hotapi-ai/eligibility/hotapi-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hotapi-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hotapi-ai/ai-preferences/hotapi-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hotapi-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hotapi-ai/data-license/hotapi-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hotapi-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: The public documentation is readable HTML but provides no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable specification.
@@ -191,43 +220,60 @@ modified: '2026-10-30'
 name: hotapi-ai
 nav: Providers
 network: true
-overview: 'hotapi-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Nsfw, Chat, Image Generation, and Video Generation.
+overview: 'hotapi-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, NSFW, Chat, Image Generation, and Video Generation.
 
 
-  hotapi-ai''s developer surface includes CLI, authentication, changelog, documentation, pricing, getting-started guide, API reference, and 21 more developer resources.'
+  hotapi-ai''s developer surface includes CLI, authentication, changelog, documentation, pricing, getting-started guide, API reference, and 26 more developer resources.'
 plans:
-- name: Hotapi Ai Plans Pricing
+- name: hotapi-ai Plans Pricing
   plan_count: 1
   slug: hotapi-ai-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Hotapi Ai Rate Limits
+  name: hotapi-ai Rate Limits
   slug: hotapi-ai-rate-limits
 scopes:
-- name: Hotapi Ai Scopes
+- name: hotapi-ai Scopes
   scope_count: 0
   slug: hotapi-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.7
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 41.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.66
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 57.6
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 42.8
+    developer_ergonomics: 77.9
+    discoverability: 73.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.7
   provenance:
     conformance: derived
     mcp: derived
@@ -237,10 +283,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -248,17 +294,17 @@ score:
 screenshot: https://apis.io/screenshots/hotapi-ai/hotapi-ai-2026-11-03T133456.png
 security:
 - kind: authentication
-  name: Hotapi Ai Authentication
+  name: hotapi-ai Authentication
   slug: hotapi-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hotapi Ai Domain Security
+  name: hotapi-ai Domain Security
   slug: hotapi-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hotapi-ai
 tags:
 - Artificial Intelligence
-- Nsfw
+- NSFW
 - Chat
 - Image Generation
 - Video Generation

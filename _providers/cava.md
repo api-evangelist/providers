@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -117,6 +121,26 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/cava-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/cava/terms/cava-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cava-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cava/eligibility/cava-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cava-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cava/ai-preferences/cava-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cava-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cava/data-license/cava-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cava-data-license.yml
 created: '2026-08-02'
 description: 'CAVA Group, Inc. (NYSE: CAVA) is a Washington, D.C.-headquartered Mediterranean fast-casual restaurant company that operates the CAVA brand, serving customizable bowls, pitas, salads and sides built on house-made dips, spreads and dressings. Alongside its restaurants CAVA runs a consumer packaged goods line sold in grocery stores, a digital ordering and delivery channel, a catering business at catering.cava.com, and the CAVA Rewards loyalty program delivered through its iOS and Android apps. The company listed on the New York Stock Exchange in June 2023 and reports an in-house technology program — CavaCore, its data platform, and CAVA Current, a restaurant operating system. CAVA publishes no public developer program, API documentation, or machine-readable API contract; its public machine-readable surface is limited to an RFC 9116 security.txt and a published llms.txt.'
 image: https://cava.com/favicon.ico
@@ -128,13 +152,24 @@ network: true
 overview: 'CAVA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Food and Beverage, Fast Casual, and Hospitality.
 
 
-  CAVA''s developer surface includes support, signup flow, engineering blog, product news, and 14 more developer resources.'
-random_paper: 3
+  CAVA''s developer surface includes support, signup flow, engineering blog, product news, and 18 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.7
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -142,26 +177,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 15.7
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +206,11 @@ score:
 screenshot: https://apis.io/screenshots/cava/cava-2026-08-07T163134.png
 security:
 - kind: domain-security
-  name: Cava Domain Security
+  name: CAVA Domain Security
   slug: cava-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cava Vulnerability Disclosure
+  name: CAVA Vulnerability Disclosure
   slug: cava-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cava

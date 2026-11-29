@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cleerly-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cleerly/terms/cleerly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cleerly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cleerly/privacy/cleerly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cleerly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cleerly/compliance/cleerly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cleerly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cleerly/eligibility/cleerly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cleerly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cleerly/ai-preferences/cleerly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cleerly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cleerly/data-license/cleerly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cleerly-data-license.yml
 created: '2026-07-17'
 description: Cleerly is a digital healthcare company building an AI-powered platform for the diagnosis and management of coronary artery disease (heart disease). Its software analyzes coronary CT angiography (CCTA) imaging to automatically quantify and characterize atherosclerotic plaque, measure stenosis severity, and stage disease, giving physicians a precise, personalized picture of a patient's heart-disease risk. The goal is to move heart-disease care from symptom-based testing toward direct measurement of plaque, reducing unnecessary invasive procedures while improving diagnostic accuracy. Cleerly operates as an enterprise clinical SaaS delivered to health systems, cardiologists, and imaging centers rather than a public developer API program; it publishes a marketing and clinical-evidence site plus a clinician-facing application (Cleerly Labs) and a public trust center. Cleerly is backed by Battery Ventures and Insight Partners.
 image: https://cleerly.com/hubfs/cleerly-ico-gradient.png
@@ -93,13 +127,24 @@ network: true
 overview: 'Cleerly is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health, Cardiology, and Heart Disease.
 
 
-  Cleerly''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 8
+  Cleerly''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 15.2
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 18.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.79
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +152,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 15.2
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

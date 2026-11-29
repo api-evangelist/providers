@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Cornerstone Building Brands website at www.cornerstonebuildingbrands.com: the route index of the site''s content management system, catalogued as one site'
@@ -189,6 +193,31 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://www.cornerstonebuildingbrands.com/privacy-request-form
+- group: commercial
+  href: https://artifacts.apis.io/cornerstone-building-brands/terms/cornerstone-building-brands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cornerstone-building-brands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cornerstone-building-brands/privacy/cornerstone-building-brands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cornerstone-building-brands-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cornerstone-building-brands/eligibility/cornerstone-building-brands-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cornerstone-building-brands-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cornerstone-building-brands/ai-preferences/cornerstone-building-brands-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cornerstone-building-brands-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cornerstone-building-brands/data-license/cornerstone-building-brands-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cornerstone-building-brands-data-license.yml
 created: '2026-04-19'
 description: 'Cornerstone Building Brands, Inc. is a Fortune 1000 manufacturer of exterior building products in North America — vinyl siding and accessories, metal and rainware, fence and railing, windows and entry doors, and metal roofs, walls and buildings — sold under brands including Ply Gem, Simonton and Mastic through dealers, distributors and builders rather than as software. It operates no developer program and publishes no API documentation, SDK or developer portal: the hosts its earlier catalog record named, developer.cornerstonebuildingbrands.com and api.cornerstonebuildingbrands.com, do not resolve. Its machine-readable surface is what the corporate WordPress estate on www.cornerstonebuildingbrands.com exposes — an anonymously readable WordPress REST content API (press releases, industry pages, leadership profiles, pages, media, taxonomies and search) and, notably for a manufacturer, a live remote Model Context Protocol server published through the WordPress MCP Adapter, advertised
   by real RFC 8414 authorization-server metadata and RFC 9728 protected-resource metadata, with tools/list OAuth-gated. The company''s partner-facing integration surface — orders, ASNs, warranty claims — sits behind the Windows & Doors Customer Portal, which signs in with Microsoft Entra ID over an Azure API Management gateway whose developer portal is unpublished.'
@@ -213,12 +242,12 @@ network: true
 overview: 'Cornerstone Building Brands is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Building Products, Construction, Manufacturing, Building Materials, and MCP.
 
 
-  Cornerstone Building Brands'' developer surface includes support, signup flow, authentication, and 28 more developer resources.'
+  Cornerstone Building Brands'' developer surface includes support, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Cornerstone Building Brands Plans Pricing
   plan_count: 0
   slug: cornerstone-building-brands-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Cornerstone Building Brands Rate Limits
@@ -229,24 +258,35 @@ scopes:
   slug: cornerstone-building-brands-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    base: 23.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.48
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.2
-    discoverability: 68.3
+    developer_ergonomics: 28.0
+    discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 25.5
+  previous_composite: 26.5
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -256,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

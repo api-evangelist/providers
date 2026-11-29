@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Unified AI video + image API with X-API-Key authentication; list models, create jobs, poll status, and retrieve media URLs.
@@ -49,7 +52,7 @@ apis:
 - description: 'samautomation-work API as documented publicly: 35 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: samautomation-work API
   slug: samautomation-work-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: operate
   href: https://artifacts.apis.io/samautomation-work/rate-limits/samautomation-work-rate-limits.yml
@@ -179,6 +182,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://samautomation.work/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/samautomation-work/terms/samautomation-work-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/samautomation-work-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/samautomation-work/privacy/samautomation-work-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/samautomation-work-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/samautomation-work/eligibility/samautomation-work-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/samautomation-work-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: API documentation lists a Base URL but no OpenAPI/Swagger/GraphQL spec was found (404 on common spec URLs).
@@ -189,6 +207,14 @@ coverage:
   state: unreadable
 created: '2026-10-31'
 description: SamAutomation provides a JSON-to-video and AI video API that transforms structured JSON payloads into fully rendered MP4 videos. The platform offers mix, simple, and loop video generation, AI-powered video creation, auto-captioning in multiple languages, and a suite of tools for developers to integrate video automation into apps, workflows, and no‑code platforms.
+finops:
+- has_sources: true
+  method: derived
+  name: samautomation-work Finops
+  primary_unit: ''
+  service_category: ''
+  slug: samautomation-work-finops
+  template: true
 image: https://jsontwovideo.s3.eu-west-3.amazonaws.com/blog/images/preview+image.jpg
 json_schemas:
 - name: PostApiAiGenerateRequest
@@ -225,15 +251,15 @@ overview: 'samautomation-work is listed with 2 APIs on the [APIs.io](https://api
   The samautomation-work catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  samautomation-work''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
+  samautomation-work''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Samautomation Work Plans Pricing
+- name: samautomation-work Plans Pricing
   plan_count: 3
   slug: samautomation-work-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Samautomation Work Rate Limits
+  name: samautomation-work Rate Limits
   slug: samautomation-work-rate-limits
 rules:
 - authorship: generated
@@ -249,29 +275,46 @@ rules:
     warn: 1
   slug: samautomation-work-rules
 scopes:
-- name: Samautomation Work Scopes
+- name: samautomation-work Scopes
   scope_count: 0
   slug: samautomation-work-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.6
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 47.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.44
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 39.3
+    contract_quality: 27.4
+    developer_ergonomics: 59.5
     discoverability: 57.1
-    operational_transparency: 42.1
-  previous_composite: 51.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.4
   provenance:
     conformance: derived
     contracts:
@@ -285,10 +328,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -296,11 +339,11 @@ score:
 screenshot: https://apis.io/screenshots/samautomation-work/samautomation-work-2026-11-03T142652.png
 security:
 - kind: authentication
-  name: Samautomation Work Authentication
+  name: samautomation-work Authentication
   slug: samautomation-work-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Samautomation Work Domain Security
+  name: samautomation-work Domain Security
   slug: samautomation-work-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: samautomation-work

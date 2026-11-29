@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Bcb Group Agentic Access
+  name: BCB Group Agentic Access
   operation_count: 24
   slug: bcb-group-agentic-access
   summary_line: 24 operations · 12 acting
@@ -129,6 +133,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/bcb-group-payments-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/bcb-group/terms/bcb-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bcb-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bcb-group/privacy/bcb-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bcb-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bcb-group/eligibility/bcb-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bcb-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bcb-group/ai-preferences/bcb-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bcb-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bcb-group/data-license/bcb-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bcb-group-data-license.yml
 - group: company
   title: ''
   type: Website
@@ -284,14 +313,14 @@ modified: '2026-07-18'
 name: BCB Group
 nav: Providers
 network: true
-overview: 'BCB Group publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Beneficiaries API, and 5 more. Tagged areas include Company, Cryptocurrency, Payments, Banking, and Digital Assets.
+overview: 'BCB Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Authentication API, Beneficiaries API, and 5 more. Tagged areas include Company, Cryptocurrency, Payments, Banking, and Digital Assets.
 
 
   The BCB Group catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BCB Group''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
-random_paper: 9
+  BCB Group''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 32 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -307,23 +336,40 @@ rules:
   slug: bcb-group-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 54.4
+    contract_quality: 55.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 42.8
+    operational_transparency: 26.2
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,8 +386,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -349,15 +395,15 @@ score:
 screenshot: https://apis.io/screenshots/bcb-group/bcb-group-2026-07-25T202502.png
 security:
 - kind: authentication
-  name: Bcb Group Authentication
+  name: BCB Group Authentication
   slug: bcb-group-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Bcb Group Domain Security
+  name: BCB Group Domain Security
   slug: bcb-group-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bcb Group Vulnerability Disclosure
+  name: BCB Group Vulnerability Disclosure
   slug: bcb-group-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

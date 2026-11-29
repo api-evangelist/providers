@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Partner/OEM-gated cloud AI surface behind Second Opinion. When an imaging partner uploads a bitewing, periapical, panoramic, or CBCT radiograph, Pearl's cloud computer-vision service analyzes it and r
@@ -100,15 +104,26 @@ overview: 'Pearl is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
 
   Pearl''s developer surface includes documentation, developer portal, engineering blog, and 4 more developer resources.'
 plans:
-- name: Pearl Dental Plans Pricing
+- name: Pearl Plans Pricing
   plan_count: 0
   slug: pearl-dental-plans-pricing
-random_paper: 9
+random_paper: 13
 score:
   band: minimal
   composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 11.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.43
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -120,17 +135,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 62.5
+    discoverability: 69.6
     operational_transparency: 0.0
   previous_composite: 9.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -139,7 +155,7 @@ score:
 screenshot: https://apis.io/screenshots/pearl-dental/pearl-dental-2026-08-07T191728.png
 security:
 - kind: domain-security
-  name: Pearl Dental Domain Security
+  name: Pearl Domain Security
   slug: pearl-dental-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pearl-dental

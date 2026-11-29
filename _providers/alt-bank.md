@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time consumer credit underwriting / risk-assessment API. Partners POST an underwriting request for a credit-card applicant and receive a Guard Score, risk band and credit-limit decision. The call
@@ -152,14 +156,14 @@ modified: '2026-08-08'
 name: Alt Bank
 nav: Providers
 network: true
-overview: 'Alt Bank publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Underwriting API, and 3 more. Tagged areas include Company, Fintech, Banking, Credit, and Underwriting.
+overview: 'Alt Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Underwriting API, and 3 more. Tagged areas include Company, Fintech, Banking, Credit, and Underwriting.
 
 
   The Alt Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Alt Bank''s developer surface includes documentation, getting-started guide, API reference, support, authentication, sandbox, and 11 more developer resources.'
-random_paper: 10
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -175,9 +179,26 @@ rules:
   slug: alt-bank-rules
 score:
   band: emerging
-  composite: 25.2
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.26
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -190,7 +211,7 @@ score:
     contract_quality: 57.6
     developer_ergonomics: 18.5
     discoverability: 64.3
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -198,7 +219,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 25.2
+  previous_composite: 24.3
   provenance:
     contracts:
       callable: 100.0
@@ -212,9 +233,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

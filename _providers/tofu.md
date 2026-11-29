@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Credit-metered company and people data enrichment. Two entities — company (keyed on domain or LinkedIn URL) and person (keyed on LinkedIn profile URL or business email) — with a structured filter gram
@@ -174,6 +178,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/tofu-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/tofu/terms/tofu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tofu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tofu/privacy/tofu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tofu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tofu/eligibility/tofu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tofu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tofu/ai-preferences/tofu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tofu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tofu/data-license/tofu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tofu-data-license.yml
 created: '2026-07-17'
 description: 'Tofu (tofuhq.com) is an agentic go-to-market platform for B2B revenue teams, running always-on marketing and sales campaigns across email, LinkedIn and landing pages inside a team''s existing GTM stack. Three agents — Research, Create and Launch — scale 1:1 ABM to hundreds of accounts, covering outbound prospecting, lead nurture, event follow-up, sales acceleration, stalled-deal re-engagement and customer expansion, and integrating with Salesforce, HubSpot, Marketo, Outreach and Salesloft. Tofu also ships a public, self-serve developer product: the Enrich API (api.enrich.tofuhq.com), a credit-metered company and people data API covering firmographics, funding, headcount, hiring, web traffic, competitors and verified business emails. It is deliberately agent-first — the documented interface is a first-party CLI (@tofuhq/enrich) driven by a published Agent Skill rather than an SDK, and its two schema endpoints answer unauthenticated. Backed by Index Ventures; Tofu states it is
   SOC 2 certified.'
@@ -194,7 +223,7 @@ network: true
 overview: 'Tofu is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Marketing, Go-To-Market, and Sales.
 
 
-  Tofu''s developer surface includes documentation, engineering blog, signup flow, CLI, authentication, changelog, and 22 more developer resources.'
+  Tofu''s developer surface includes documentation, engineering blog, signup flow, CLI, authentication, changelog, and 27 more developer resources.'
 plans:
 - name: Tofu Plans Pricing
   plan_count: 3
@@ -202,7 +231,7 @@ plans:
 - name: Tofu Price Estimates
   plan_count: 0
   slug: tofu-price-estimates
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Tofu Rate Limits
@@ -215,8 +244,19 @@ scopes:
 score:
   band: developing
   composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 40.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.97
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -224,12 +264,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
-    discoverability: 73.2
-    operational_transparency: 34.2
+    discoverability: 83.9
+    operational_transparency: 33.3
   previous_composite: 43.0
   provenance:
     conformance: first-party
@@ -240,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

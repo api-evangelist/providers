@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.9
-  scored_at: '2026-11-06'
+  score: 59.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -276,6 +280,31 @@ common:
   title: ''
   type: Contact
   url: mailto:support@cello.so
+- group: commercial
+  href: https://artifacts.apis.io/cello/terms/cello-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cello-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cello/privacy/cello-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cello-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cello/eligibility/cello-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cello-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cello/ai-preferences/cello-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cello-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cello/data-license/cello-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cello-data-license.yml
 created: '2026-07-17'
 description: Cello is an all-in-one, AI-powered referral platform for SaaS companies. It lets product teams embed in-product user referrals and run partner/affiliate programs with a few lines of code, then automates attribution, campaigns, notifications, fraud detection, and cross-border payouts. Cello ships an embeddable Referral Component and Attribution JS SDK for web plus native iOS, Android, Flutter, and React Native SDKs, a REST API for tokens, referral-code validation, events, and new-user rewards, a Growth Portal for analytics, and an official hosted MCP server exposing developer and growth-manager tools. Customers include Typeform, Miro, Descript, Pleo, and SmallPDF. Backed by HV Capital.
 finops:
@@ -296,13 +325,13 @@ modified: '2026-10-06'
 name: Cello
 nav: Providers
 network: true
-overview: 'Cello publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, New Users API, Referral Codes API, and 2 more. Tagged areas include Company, Referral Marketing, Affiliate Marketing, Growth, and Software-as-a-Service.
+overview: 'Cello publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Events API, New Users API, Referral Codes API, and 2 more. Tagged areas include Company, Referral Marketing, Affiliate Marketing, Growth, and Software-as-a-Service.
 
 
   The Cello catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cello''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
+  Cello''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
 plans:
 - name: Cello Plans Pricing
   plan_count: 8
@@ -310,7 +339,7 @@ plans:
 - name: Cello Price Estimates
   plan_count: 0
   slug: cello-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Cello Rate Limits
@@ -335,9 +364,26 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 62.2
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.81
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -345,13 +391,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 51.1
+    contract_quality: 57.6
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 62.2
+    operational_transparency: 19.0
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -373,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

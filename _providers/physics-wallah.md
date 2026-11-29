@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/tech-pw
+- group: commercial
+  href: https://artifacts.apis.io/physics-wallah/terms/physics-wallah-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/physics-wallah-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/physics-wallah/privacy/physics-wallah-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/physics-wallah-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/physics-wallah/eligibility/physics-wallah-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/physics-wallah-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/physics-wallah/data-license/physics-wallah-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/physics-wallah-data-license.yml
 created: '2026-07-17'
 description: Physics Wallah (PW) is India's leading affordable education technology platform, offering live and recorded courses, test series, notes, and doubt-solving for competitive exams (IIT JEE, NEET, GATE, UPSC), government job preparation (SSC, Banking, Railways, Defence), school boards (CBSE, ICSE, and regional boards), and professional certifications (CA, CS, CFA, ACCA). Beyond its flagship pw.live learning app it operates PW Skills for professional upskilling, PW Store for books and study material, CuriousJr for younger grades, and 100+ offline Vidyapeeth and Pathshala centres across 175+ cities. Physics Wallah reached unicorn status in 2022 and serves tens of millions of students. It was surfaced in the API Evangelist network as a portfolio company of Lightspeed Venture Partners. Physics Wallah does not publish an official public developer portal or API program; the company's public technology footprint is a set of open-source infrastructure libraries under its tech-pw GitHub
   org.
@@ -85,13 +109,24 @@ network: true
 overview: 'Physics Wallah is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, E-Learning, and Online Courses.
 
 
-  Physics Wallah''s developer surface includes support and 7 more developer resources.'
-random_paper: 9
+  Physics Wallah''s developer surface includes support and 11 more developer resources.'
+random_paper: 19
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 12.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.77
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,12 +134,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -112,15 +147,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 9.6
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

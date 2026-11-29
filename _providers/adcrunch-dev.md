@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 50.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 49
-  human_in_the_loop: 5
-  name: Adcrunch Dev Agentic Access
+- acting_count: 48
+  human_in_the_loop: 0
+  name: AdCrunch Agentic Access
   operation_count: 88
   slug: adcrunch-dev-agentic-access
-  summary_line: 88 operations · 49 acting · 5 human-in-the-loop
+  summary_line: 88 operations · 48 acting
 api_count: 1
 apis:
 - baseURL: https://api.adcrunch.dev
@@ -265,6 +269,31 @@ common:
   title: ''
   type: SignUp
   url: https://sign.adcrunch.dev/login?mode=signup
+- group: commercial
+  href: https://artifacts.apis.io/adcrunch-dev/terms/adcrunch-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adcrunch-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adcrunch-dev/privacy/adcrunch-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adcrunch-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adcrunch-dev/eligibility/adcrunch-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adcrunch-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adcrunch-dev/ai-preferences/adcrunch-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adcrunch-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adcrunch-dev/data-license/adcrunch-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adcrunch-dev-data-license.yml
 created: '2026-10-31'
 description: AdCrunch provides agentic media buying automation for Meta, TikTok, and Google Ads. It offers AI‑driven campaign management with real‑time guardrails, budgeting limits, and detailed activity logs. Users can set rules, monitor performance, and let the platform execute changes across ad accounts without writing code, while maintaining full audit trails and compliance.
 image: https://adcrunch.dev/og.png
@@ -277,18 +306,18 @@ modified: '2026-10-31'
 name: AdCrunch
 nav: Providers
 network: true
-overview: 'AdCrunch publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad groups API, Ads API, Asset groups API, and 17 more. Tagged areas include Advertising, Artificial Intelligence, Marketing, Automation, and Media Buying.
+overview: 'AdCrunch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Ad groups API, Ads API, Asset groups API, and 17 more. Tagged areas include Advertising, Artificial Intelligence, Marketing, Automation, and Media Buying.
 
 
   The AdCrunch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AdCrunch''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, engineering blog, signup flow, and 18 more developer resources.'
+  AdCrunch''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, engineering blog, signup flow, and 23 more developer resources.'
 plans:
-- name: Adcrunch Dev Plans Pricing
+- name: AdCrunch Plans Pricing
   plan_count: 2
   slug: adcrunch-dev-plans-pricing
-random_paper: 4
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -303,24 +332,47 @@ rules:
     warn: 2
   slug: adcrunch-dev-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 50.8
     catalog_earned_first_party: 8.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 52.5
-    developer_ergonomics: 33.9
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 48.1
+    contract_quality: 60.9
+    developer_ergonomics: 54.2
+    discoverability: 85.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,21 +388,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Adcrunch Dev Authentication
+  name: AdCrunch Authentication
   slug: adcrunch-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adcrunch Dev Domain Security
+  name: AdCrunch Domain Security
   slug: adcrunch-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4

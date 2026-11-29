@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -37,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -215,6 +218,31 @@ common:
   title: ''
   type: Website
   url: https://relace.ai
+- group: commercial
+  href: https://artifacts.apis.io/relace/terms/relace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/relace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/relace/privacy/relace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/relace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/relace/eligibility/relace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/relace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/relace/ai-preferences/relace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/relace-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/relace/data-license/relace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/relace-data-license.yml
 created: '2026-07-17'
 description: Relace builds purpose-built AI models and infrastructure for coding agents. Its hosted API exposes fast, specialized models — Instant Apply (relace-apply-3) for merging LLM code edits at over 10k tok/s, a Code Reranker (relace-rank) and code embeddings for semantic codebase retrieval, and Compact for compressing agent traces — alongside Relace Repos, a "GitHub for AI agents" source-control layer with built-in two-stage retrieval and Fast Agentic Search. Authentication is a Bearer API key (rlc- prefix); official Python and TypeScript SDKs and an MCP server are published, and enterprise SOC 2, on-premise, and VPC-isolated deployments are offered. Backed by Matrix Partners and Y Combinator.
 finops:
@@ -235,18 +263,18 @@ modified: '2026-07-21'
 name: Relace
 nav: Providers
 network: true
-overview: 'Relace publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Code API and Repo API. Tagged areas include Company, Artificial Intelligence, Coding Agents, Code Generation, and Developer Tools.
+overview: 'Relace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Code API and Repo API. Tagged areas include Company, Artificial Intelligence, Coding Agents, Code Generation, and Developer Tools.
 
 
   The Relace catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Relace''s developer surface includes documentation, API reference, getting-started guide, quickstart, signup flow, pricing, engineering blog, and 25 more developer resources.'
+  Relace''s developer surface includes documentation, API reference, getting-started guide, quickstart, signup flow, pricing, engineering blog, and 30 more developer resources.'
 plans:
 - name: Relace Plans Pricing
   plan_count: 6
   slug: relace-plans-pricing
-random_paper: 20
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -262,9 +290,26 @@ rules:
   slug: relace-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.98
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -272,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 50.8
+    contract_quality: 56.7
     developer_ergonomics: 68.5
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 55.6
+    operational_transparency: 16.7
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -294,9 +339,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

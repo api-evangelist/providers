@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +110,36 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/zeroeyes_stock/
+- group: commercial
+  href: https://artifacts.apis.io/zeroeyes/terms/zeroeyes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zeroeyes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zeroeyes/privacy/zeroeyes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zeroeyes-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zeroeyes/compliance/zeroeyes-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zeroeyes-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zeroeyes/eligibility/zeroeyes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zeroeyes-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zeroeyes/ai-preferences/zeroeyes-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zeroeyes-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zeroeyes/data-license/zeroeyes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zeroeyes-data-license.yml
 created: '2026-08-02'
 description: ZeroEyes is an AI-powered visual firearm detection company founded in 2018 by former U.S. Navy SEALs and technologists after the Marjory Stoneman Douglas shooting, headquartered in Conshohocken, Pennsylvania. Its computer-vision platform layers onto a customer's existing IP security cameras (any RTSP-capable camera, 720p or better, 2017 or newer) to detect brandished firearms, and every AI detection is human-verified in the 24/7 ZeroEyes Operations Center (ZOC) before an alert carrying imagery, camera location, and a first-responder link is dispatched. The company sells into K-12 and higher education, commercial and industrial facilities, houses of worship, gaming, smart cities and transit, and federal government (ZeroEyes Federal / ZEGS), and complements detection with 3D site mapping and analytics. It holds FedRAMP Moderate authorization, SOC 2 Type 2, ISO/IEC 27001 certification, and a DHS SAFETY Act designation. ZeroEyes publishes no public developer API, OpenAPI definition,
   SDKs, or developer portal; integration is delivered through partner ecosystems (VMS, mass notification, mapping, robotics, RapidSOS, ATAK/iTAK) and camera RTSP streams rather than a self-serve API.
@@ -118,17 +152,28 @@ network: true
 overview: 'ZeroEyes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Physical Security, Artificial Intelligence, and Computer Vision.
 
 
-  ZeroEyes'' developer surface includes support, engineering blog, pricing, and 12 more developer resources.'
+  ZeroEyes'' developer surface includes support, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Zeroeyes Plans Pricing
+- name: ZeroEyes Plans Pricing
   plan_count: 0
   slug: zeroeyes-plans-pricing
-random_paper: 22
+random_paper: 2
 score:
   band: emerging
-  composite: 19.1
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 18.4
+      score: 16.4
+      weight: 0.15
+    base: 20.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.32
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -136,7 +181,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -147,7 +192,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 19.1
+  previous_composite: 20.3
   provenance:
     conformance: first-party
   regulatory:
@@ -155,9 +200,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,11 +211,11 @@ score:
 screenshot: https://apis.io/screenshots/zeroeyes/zeroeyes-2026-09-02T171647.png
 security:
 - kind: domain-security
-  name: Zeroeyes Domain Security
+  name: ZeroEyes Domain Security
   slug: zeroeyes-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Zeroeyes Trust Center
+  name: ZeroEyes Trust Center
   slug: zeroeyes-trust-center
   summary_line: FedRAMP Moderate, SOC 2 Type 2, ISO/IEC 27001:2013, DHS SAFETY Act Designation, BreachBits Cyber Score, EU-U.S. Data Privacy Framework
 slug: zeroeyes

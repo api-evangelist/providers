@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Single JSON API for issuing, receiving, and archiving locally compliant invoices — e-invoicing, PEPPOL exchange, fiscalization, and real-time tax reporting across 30+ countries. Uses a custom IoT conn
@@ -133,6 +137,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ddd-invoices-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ddd-invoices/terms/ddd-invoices-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ddd-invoices-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ddd-invoices/privacy/ddd-invoices-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ddd-invoices-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ddd-invoices/eligibility/ddd-invoices-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ddd-invoices-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ddd-invoices/data-license/ddd-invoices-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ddd-invoices-data-license.yml
 created: '2026-07-17'
 description: DDD Invoices is a unified e-invoicing, fiscalization, and real-time tax reporting compliance platform delivered as a single API. It lets software companies, ERPs, SaaS platforms, e-commerce systems, marketplaces, payment providers, and POS vendors issue, receive, and archive locally compliant invoices across 30+ countries without building country-specific tax integrations. The platform handles B2B and B2G e-invoicing over the PEPPOL network, national real-time reporting and fiscalization mandates, AI-assisted invoice document processing, and long-term compliant archival, exposing it all through one JSON API with test and production connection keys. Backed by 500 Global, it raised a USD 1.3M seed round.
 image: https://dddinvoices.com/og/default.png
@@ -144,13 +168,24 @@ network: true
 overview: 'DDD Invoices is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Invoicing, Fiscalization, Tax Compliance, and Real-Time Reporting.
 
 
-  DDD Invoices'' developer surface includes documentation, API reference, quickstart, pricing, signup flow, engineering blog, support, and 13 more developer resources.'
-random_paper: 9
+  DDD Invoices'' developer surface includes documentation, API reference, quickstart, pricing, signup flow, engineering blog, support, and 17 more developer resources.'
+random_paper: 13
 score:
   band: thin
-  composite: 33.1
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 32.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.41
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -158,13 +193,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 0.0
-  previous_composite: 33.1
+    operational_transparency: 4.8
+  previous_composite: 33.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -177,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,11 +223,11 @@ score:
 screenshot: https://apis.io/screenshots/ddd-invoices/ddd-invoices-2026-07-25T211507.png
 security:
 - kind: authentication
-  name: Ddd Invoices Authentication
+  name: DDD Invoices Authentication
   slug: ddd-invoices-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ddd Invoices Domain Security
+  name: DDD Invoices Domain Security
   slug: ddd-invoices-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ddd-invoices
@@ -202,7 +237,7 @@ tags:
 - Fiscalization
 - Tax Compliance
 - Real-Time Reporting
-- PEPPOL
+- Peppol
 - Invoicing
 website: https://dddinvoices.com
 ---

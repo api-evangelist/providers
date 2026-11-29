@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 7
   human_in_the_loop: 0
   name: Olo Agentic Access
   operation_count: 12
   slug: olo-agentic-access
-  summary_line: 12 operations · 8 acting
+  summary_line: 12 operations · 7 acting
 api_count: 2
 apis:
 - description: The Olo Dispatch API orchestrates direct delivery for restaurants by routing orders to a network of delivery service providers (DSPs) such as DoorDash Drive, Uber Direct, Postmates, and Relay. Dispatc
@@ -337,6 +341,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/olo-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/olo/terms/olo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/olo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/olo/privacy/olo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/olo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/olo/eligibility/olo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/olo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/olo/ai-preferences/olo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/olo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/olo/data-license/olo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/olo-data-license.yml
 created: '2026-05-25'
 description: Olo is a leading on-demand commerce platform powering the digital experience for restaurant brands, serving approximately 750+ enterprise and emerging chains across 90,000+ restaurant locations. The Olo platform combines online ordering, delivery dispatch, marketplace integration (Rails), payments (Olo Pay), guest data (GDP / Marketing), loyalty, and POS connectivity (Omnivore) into a single restaurant commerce stack. Developers and certified Olo Connect partners build against the Ordering API (custom order injection), Rails API (third-party marketplace order delivery), Dispatch API (delivery orchestration), the POS Interface (OloCloud) for direct POS integrations, the Omnivore API (multi-POS abstraction), the Olo Pay SDKs (iOS, Android, Flutter, Digital Wallets), and a webhook surface that fires order, loyalty, gift-card, and tender events. APIs use signature-based request authorization (HMAC) for ordering/rails plus webhook signature validation; sample code is published for
   C#, Java, PHP, Ruby, JavaScript, and Python. Olo (NYSE - OLO) is headquartered in New York City and went public in March 2021.
@@ -459,13 +488,13 @@ modified: '2026-06-03'
 name: Olo
 nav: Providers
 network: true
-overview: 'Olo publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Accounts API, Accruals API, and 12 more. Tagged areas include Food Service, Restaurant, Online Ordering, Delivery, and Point-of-Sale.
+overview: 'Olo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Webhooks, Accounts API, Accruals API, and 12 more. Tagged areas include Food Service, Restaurant, Online Ordering, Delivery, and Point-of-Sale.
 
 
   The Olo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Olo''s developer surface includes authentication, developer portal, signup flow, documentation, support, engineering blog, YouTube channel, and 36 more developer resources.'
+  Olo''s developer surface includes authentication, developer portal, signup flow, documentation, support, engineering blog, YouTube channel, and 41 more developer resources.'
 plans:
 - name: Olo Plans Pricing
   plan_count: 4
@@ -512,10 +541,27 @@ rules:
     warn: 18
   slug: olo-spectral-rules
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
@@ -523,12 +569,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 70.7
+    contract_quality: 75.3
     developer_ergonomics: 56.0
     discoverability: 60.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -536,7 +582,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.7
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     contracts:
@@ -551,8 +597,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

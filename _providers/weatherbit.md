@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,86 +70,171 @@ apis:
   baseurl_source: declared
   description: The 16 Day / Daily Forecast API from Weatherbit — 1 operation(s) for 16 day / daily forecast.
   name: Weatherbit 16 Day / Daily Forecast API
+  phrasing_intents:
+  - id: getForecastDaily
+    intent: Get a 16-day daily forecast for a location
+    question: What will the weather be like in a city over the next 16 days?
+  phrasing_ops: 1
   slug: weatherbit-16-day-daily-forecast-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The 240 Hour / Hourly Forecast API from Weatherbit — 1 operation(s) for 240 hour / hourly forecast.
   name: Weatherbit 240 Hour / Hourly Forecast API
+  phrasing_intents:
+  - id: getForecastHourly
+    intent: Get an hourly weather forecast
+    question: What will the weather be like hour by hour for the next 24 hours?
+  phrasing_ops: 1
   slug: weatherbit-240-hour-hourly-forecast-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The 60 Minute Rain/Snow Nowcast API from Weatherbit — 1 operation(s) for 60 minute rain/snow nowcast.
   name: Weatherbit 60 Minute Rain/Snow Nowcast API
+  phrasing_intents:
+  - id: getForecastMinutely
+    intent: Get a 60-minute precipitation forecast
+    question: Will it rain or snow in the next hour where I am?
+  phrasing_ops: 1
   slug: weatherbit-60-minute-rain-snow-nowcast-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The AgWeather Forecast API from Weatherbit — 1 operation(s) for agweather forecast.
   name: Weatherbit AgWeather Forecast API
+  phrasing_intents:
+  - id: getForecastAgweather
+    intent: Get an agricultural weather forecast
+    question: What weather conditions are forecast for a farm's location over a period?
+  phrasing_ops: 1
   slug: weatherbit-agweather-forecast-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Air Quality Forecast API from Weatherbit — 1 operation(s) for air quality forecast.
   name: Weatherbit Air Quality Forecast API
+  phrasing_intents:
+  - id: getForecastAirquality
+    intent: Get a 72-hour air quality forecast
+    question: What is the air quality forecast for a city over the next 72 hours?
+  phrasing_ops: 1
   slug: weatherbit-air-quality-forecast-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Alerts API from Weatherbit — 1 operation(s) for alerts.
   name: Weatherbit Alerts API
+  phrasing_intents:
+  - id: getAlerts
+    intent: Get severe weather alerts for a location
+    question: What severe weather alerts are issued for a city or postal code?
+  phrasing_ops: 1
   slug: weatherbit-alerts-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Bulk Downloads API from Weatherbit — 1 operation(s) for bulk downloads.
   name: Weatherbit Bulk Downloads API
+  phrasing_intents:
+  - id: getBulkFiles
+    intent: Download a bulk weather dataset
+    question: Can I download a pre-generated CSV.gz file of current weather data?
+  phrasing_ops: 1
   slug: weatherbit-bulk-downloads-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Climate Normals (Averages) API from Weatherbit — 1 operation(s) for climate normals (averages).
   name: Weatherbit Climate Normals (Averages) API
+  phrasing_intents:
+  - id: getNormals
+    intent: Get climate normals for a location
+    question: What is the average temperature for a city over a given period?
+  phrasing_ops: 1
   slug: weatherbit-climate-normals-averages-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Current Air Quality API from Weatherbit — 1 operation(s) for current air quality.
   name: Weatherbit Current Air Quality API
+  phrasing_intents:
+  - id: getCurrentAirquality
+    intent: Get current air quality for a location
+    question: What is the current air quality index for London?
+  phrasing_ops: 1
   slug: weatherbit-current-air-quality-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Current Weather Data API from Weatherbit — 1 operation(s) for current weather data.
   name: Weatherbit Current Weather Data API
+  phrasing_intents:
+  - id: getCurrent
+    intent: Get the current weather for a location
+    question: What is the current temperature and conditions at a given latitude and longitude?
+  phrasing_ops: 1
   slug: weatherbit-current-weather-data-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Daily Historical Weather Data API from Weatherbit — 1 operation(s) for daily historical weather data.
   name: Weatherbit Daily Historical Weather Data API
+  phrasing_intents:
+  - id: getHistoryDaily
+    intent: Get daily historical weather for a location
+    question: What were the daily weather observations for a city last year?
+  phrasing_ops: 1
   slug: weatherbit-daily-historical-weather-data-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Forecast Degree Day API API from Weatherbit — 1 operation(s) for forecast degree day api.
   name: Weatherbit Forecast Degree Day API
+  phrasing_intents:
+  - id: getForecastEnergy
+    intent: Get an energy sector forecast
+    question: Can I get degree days and solar radiation for a wind or solar farm location?
+  phrasing_ops: 1
   slug: weatherbit-forecast-degree-day-api-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Historical AgWeather Data API from Weatherbit — 1 operation(s) for historical agweather data.
   name: Weatherbit Historical AgWeather Data API
+  phrasing_intents:
+  - id: getHistoryAgweather
+    intent: Get historical agricultural weather data
+    question: What historical weather data is available for a farm's location?
+  phrasing_ops: 1
   slug: weatherbit-historical-agweather-data-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Historical Air Quality API from Weatherbit — 1 operation(s) for historical air quality.
   name: Weatherbit Historical Air Quality API
+  phrasing_intents:
+  - id: getHistoryAirquality
+    intent: Get 72 hours of historical air quality
+    question: What were the air quality levels over the last three days in a city?
+  phrasing_ops: 1
   slug: weatherbit-historical-air-quality-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Historical Degree Day API API from Weatherbit — 1 operation(s) for historical degree day api.
   name: Weatherbit Historical Degree Day API
+  phrasing_intents:
+  - id: getHistoryEnergy
+    intent: Get degree-day energy history for a location
+    question: How do I get heating and cooling degree days for a city over a date range?
+  phrasing_ops: 1
   slug: weatherbit-historical-degree-day-api-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Hourly Historical Weather Data API from Weatherbit — 1 operation(s) for hourly historical weather data.
   name: Weatherbit Hourly Historical Weather Data API
+  phrasing_intents:
+  - id: getHistoryHourly
+    intent: Get hourly historical weather for a location
+    question: What were the hourly weather observations at a city last week?
+  phrasing_ops: 1
   slug: weatherbit-hourly-historical-weather-data-api
 - baseURL: https://api.weatherbit.io/v2.0
   baseurl_source: declared
   description: The Sub-Hourly Historical Weather Data API from Weatherbit — 1 operation(s) for sub-hourly historical weather data.
   name: Weatherbit Sub-Hourly Historical Weather Data API
+  phrasing_intents:
+  - id: getHistorySubhourly
+    intent: Get sub-hourly historical weather observations
+    question: Can I get minute-by-minute historical weather observations for a location?
+  phrasing_ops: 1
   slug: weatherbit-sub-hourly-historical-weather-data-api
 artifact_total: 190
 collections:
@@ -201,6 +290,11 @@ collections:
   name: Weatherbit - Interactive Swagger UI Documentation 16 Day / Daily Forecast Sub-Hourly Historical Weather Data API
   slug: open-weatherbit-sub-hourly-historical-weather-data-api
 common:
+- group: other
+  href: https://artifacts.apis.io/weatherbit/capabilities/weatherbit-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/weatherbit-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/weatherbit/rate-limits/weatherbit-rate-limits.yml
   title: ''
@@ -283,6 +377,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/weatherbit-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/weatherbit/terms/weatherbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weatherbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weatherbit/privacy/weatherbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weatherbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weatherbit/eligibility/weatherbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weatherbit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/weatherbit/data-license/weatherbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weatherbit-data-license.yml
 created: 2023/11/20
 description: Weatherbit is a leading provider of weather data and forecasting services. They specialize in delivering accurate and up-to-date weather information to businesses and individuals around the world. Services include real-time current weather, 16-day daily and 240-hour hourly forecasts, historical weather data, severe alerts, air quality monitoring, agricultural weather, energy forecasts, and climate normals. Data is available globally via lat/lon, city name, postal code, and station ID.
 examples:
@@ -708,18 +822,18 @@ modified: '2026-09-16'
 name: Weatherbit
 nav: Providers
 network: true
-overview: 'Weatherbit publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including 16 Day / Daily Forecast API, 240 Hour / Hourly Forecast API, 60 Minute Rain/Snow Nowcast API, and 19 more. Tagged areas include Weather, Forecasting, Historical Data, Air Quality, and Alerts.
+overview: 'Weatherbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including 16 Day / Daily Forecast API, 240 Hour / Hourly Forecast API, 60 Minute Rain/Snow Nowcast API, and 19 more. Tagged areas include Weather, Forecasting, Historical Data, Air Quality, and Alerts.
 
 
   The Weatherbit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Weatherbit''s developer surface includes FAQ, engineering blog, signup flow, and 16 more developer resources.'
+  Weatherbit''s developer surface includes FAQ, engineering blog, signup flow, and 21 more developer resources.'
 plans:
 - name: Weatherbit Plans Pricing
   plan_count: 6
   slug: weatherbit-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 10
   name: Weatherbit Rate Limits
@@ -749,10 +863,21 @@ rules:
     warn: 14
   slug: weatherbit-spectral-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 40.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.63
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -760,13 +885,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 50.8
+    contract_quality: 55.3
     developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 39.1
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     contracts:
@@ -779,9 +904,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

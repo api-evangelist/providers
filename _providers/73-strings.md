@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -54,28 +58,28 @@ apis:
   description: The **Asset Info APIs**, a RESTful service on 73 Strings, provides detailed company insights, enabling efficient portfolio management, investment analysis, and seamless data retrieval across an organi
   name: 73 Strings Asset Info API
   slug: 73-strings-asset-info-api
-- baseURL: https://api-accord-eut-73strings.azure-api.net/assetinfo
-  baseurl_source: declared
+- baseURL: https://api-accord-eut-73strings.azure-api.net/documents
+  baseurl_source: contract
   description: The **Documents APIs**, a RESTful service on 73 Strings, provides a comprehensive information of the uploaded documents affiliated with the company in the funds across an organization in the 73 String
   name: 73 Strings Documents API
   slug: 73-strings-documents-api
-- baseURL: https://api-accord-eut-73strings.azure-api.net/assetinfo
-  baseurl_source: declared
+- baseURL: https://api-accord-eut-73strings.azure-api.net/financial-data
+  baseurl_source: contract
   description: 'The **Financial Data APIs**, a RESTful service on 73 Strings, allows to retrieve comprehensive information of attributes and their values on various cash flow dates in several tags of the Financials, '
   name: 73 Strings Financial Data API
   slug: 73-strings-financial-data-api
-- baseURL: https://api-accord-eut-73strings.azure-api.net/assetinfo
-  baseurl_source: declared
+- baseURL: https://api-accord-eut-73strings.azure-api.net/qualitative-data
+  baseurl_source: contract
   description: The **Qualitative Data APIs**, a RESTful service on the 73 Strings platform, provide structured access to narrative-driven company insights, enabling retrieval of qualitative analysis data such as str
   name: 73 Strings Qualitative Data API
   slug: 73-strings-qualitative-data-api
-- baseURL: https://api-accord-eut-73strings.azure-api.net/assetinfo
-  baseurl_source: declared
+- baseURL: https://api-accord-eut-73strings.azure-api.net/transactions
+  baseurl_source: contract
   description: The <b>Transaction APIs</b> enable external enterprise customers to <b>ingest and retrieve transaction ledger records</b> within the <b>73 Strings platform</b>.<br><br>These APIs are intended for <b>c
   name: 73 Strings Transaction API
   slug: 73-strings-transaction-api-api
-- baseURL: https://api-accord-eut-73strings.azure-api.net/assetinfo
-  baseurl_source: declared
+- baseURL: https://api-accord-eut-73strings.azure-api.net/captable
+  baseurl_source: contract
   description: The **Captable APIs**, a RESTful service on 73 Strings, provides comprehensive capital table data including securities, equity, cash positions, and key financial metrics for entities within an organiz
   name: 73 Strings cap table API
   slug: 73-strings-cap-table-api
@@ -248,6 +252,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/73-strings-transaction-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/73-strings/terms/73-strings-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/73-strings-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/73-strings/privacy/73-strings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/73-strings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/73-strings/compliance/73-strings-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/73-strings-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/73-strings/eligibility/73-strings-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/73-strings-eligibility.yml
 created: '2026-08-05'
 description: 73 Strings is an AI-powered financial technology company serving alternative asset managers in private equity, private credit, venture capital, infrastructure and multi-strategy funds. Its platform digitises the valuation and portfolio-monitoring lifecycle for illiquid assets through three products — 73 Value (audit-ready equity and credit valuations), 73 Monitor (portfolio monitoring and analytics) and 73 Extract (AI extraction of unstructured private-market documents into structured data). 73 Strings exposes a REST API surface through Microsoft Azure API Management developer portals, covering asset information, cap tables, documents, financial data, qualitative data and transaction-ledger ingestion, all authenticated with a subscription key and scoped by organization and user identifiers. The company is headquartered in Paris with offices in London, New York, San Francisco, Singapore, Riyadh, Abu Dhabi, Bengaluru and Hyderabad, and is backed by Blackstone, Goldman Sachs, Hamilton
   Lane, Golub Capital and Broadhaven.
@@ -271,12 +295,12 @@ overview: '73 Strings publishes 6 API contracts indexed on the [APIs.io](https:/
   The 73 Strings catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  73 Strings'' developer surface includes authentication, documentation, API reference, signup flow, support, engineering blog, and 26 more developer resources.'
+  73 Strings'' developer surface includes authentication, documentation, API reference, signup flow, support, engineering blog, and 30 more developer resources.'
 plans:
 - name: 73 Strings Plans
   plan_count: 4
   slug: 73-strings-plans
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: 73 Strings Rate Limits
@@ -295,10 +319,27 @@ rules:
     warn: 13
   slug: 73-strings-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.95
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -306,12 +347,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 49.6
+    contract_quality: 54.0
     developer_ergonomics: 47.0
-    discoverability: 71.4
-    operational_transparency: 34.2
+    discoverability: 78.6
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -320,7 +361,13 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 54.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,9 +383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

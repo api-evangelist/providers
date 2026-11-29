@@ -11,40 +11,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: flavored
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 39
-  human_in_the_loop: 8
+- acting_count: 38
+  human_in_the_loop: 2
   name: Stacklok Agentic Access
-  operation_count: 84
+  operation_count: 82
   slug: stacklok-agentic-access
-  summary_line: 84 operations · 39 acting · 8 human-in-the-loop
+  summary_line: 82 operations · 38 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: The clients API from Stacklok — 5 operation(s) for clients.
@@ -181,14 +185,14 @@ modified: '2026-10-06'
 name: Stacklok
 nav: Providers
 network: true
-overview: 'Stacklok publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Discovery API, Groups API, and 13 more. Tagged areas include Company, Open Source, and A2A.
+overview: 'Stacklok publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Clients API, Discovery API, Groups API, and 13 more. Tagged areas include Company, Open Source, and A2A.
 
 
   The Stacklok catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Stacklok''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 20
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -204,9 +208,26 @@ rules:
   slug: stacklok-rules
 score:
   band: emerging
-  composite: 17.4
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 20.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.71
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 24.5
     catalog_earned_first_party: 0.0
     catalog_gap: 90.5
@@ -216,11 +237,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.4
+    contract_quality: 52.6
     developer_ergonomics: 4.2
     discoverability: 42.9
     operational_transparency: 0.0
-  previous_composite: 17.4
+  previous_composite: 19.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -237,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

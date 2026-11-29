@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -67,6 +71,26 @@ common:
   title: ''
   type: TrustCenter
   url: https://keepfinancial.com/security-and-compliance
+- group: commercial
+  href: https://artifacts.apis.io/keep-financial/terms/keep-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keep-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keep-financial/privacy/keep-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keep-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keep-financial/eligibility/keep-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keep-financial-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/keep-financial/data-license/keep-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keep-financial-data-license.yml
 created: '2026-07-17'
 description: Keep Financial Technologies, Inc. is a compensation technology company that provides a vesting cash bonus platform. Employers deliver upfront cash to employees that is earned (vests) over a customizable time period with a legally enforceable right to repayment, automating signing bonuses, retention bonuses, annual and performance bonuses, spot bonuses, tuition reimbursement, M&A retention packages, and severance. The platform serves compensation, HR, finance, legal, and executive leaders across healthcare, construction, logistics, technology, retail, hospitality, manufacturing, and other industries. Keep Financial was added to the API Evangelist network as an a16z portfolio company; it operates a SaaS web application and does not currently publish a public developer API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/keep-financial.png
@@ -78,13 +102,24 @@ network: true
 overview: 'Keep Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Compensation, and Human Resources.
 
 
-  Keep Financial''s developer surface includes engineering blog, signup flow, support, and 4 more developer resources.'
-random_paper: 7
+  Keep Financial''s developer surface includes engineering blog, signup flow, support, and 8 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 13.7
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.92
+      facet: regulatory
+      mean: 18.8
+      score: 12.7
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.68
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -92,7 +127,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -104,15 +139,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 13.7
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

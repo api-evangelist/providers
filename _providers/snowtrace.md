@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Snowtrace Agentic Access
+  name: Routescan (Snowtrace) Agentic Access
   operation_count: 29
   slug: snowtrace-agentic-access
   summary_line: 29 operations · 1 acting
@@ -80,6 +84,7 @@ apis:
   slug: routescan-nametags-api
 - baseURL: https://api.routescan.io/v2/network/mainnet/evm/{chainId}/etherscan/api
   baseurl_source: declared
+  conformant_ops: 4
   description: Address balance and transaction history endpoints.
   name: Routescan (Snowtrace) Accounts API
   slug: snowtrace-accounts-api
@@ -90,21 +95,25 @@ apis:
   slug: snowtrace-blocks-api
 - baseURL: https://api.routescan.io/v2/network/mainnet/evm/{chainId}/etherscan/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Smart contract ABI, source code, and verification endpoints.
   name: Routescan (Snowtrace) Contracts API
   slug: snowtrace-contracts-api
 - baseURL: https://api.routescan.io/v2/network/mainnet/evm/{chainId}/etherscan/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Smart contract event log query endpoints.
   name: Routescan (Snowtrace) Logs API
   slug: snowtrace-logs-api
 - baseURL: https://api.routescan.io/v2/network/mainnet/evm/{chainId}/etherscan/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Ethereum JSON-RPC compatible proxy endpoints.
   name: Routescan (Snowtrace) Proxy API
   slug: snowtrace-proxy-api
 - baseURL: https://api.routescan.io/v2/network/mainnet/evm/{chainId}/etherscan/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Network statistics including token supply and prices.
   name: Routescan (Snowtrace) Stats API
   slug: snowtrace-stats-api
@@ -254,7 +263,7 @@ modified: '2026-09-16'
 name: Routescan (Snowtrace)
 nav: Providers
 network: true
-overview: 'Routescan (Snowtrace) publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Contracts API, and 14 more. Tagged areas include Blockchain, Explorer, Avalanche, EVM, and Multi-Chain.
+overview: 'Routescan (Snowtrace) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Blocks API, Contracts API, and 14 more. Tagged areas include Blockchain, Explorer, Avalanche, EVM, and Multi-Chain.
 
 
   The Routescan (Snowtrace) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -265,7 +274,7 @@ plans:
 - name: Plans
   plan_count: 6
   slug: plans
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -284,7 +293,24 @@ rules:
   slug: snowtrace-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.9
   coverage:
     artifact_dirs: 15
     catalog_earned: 51.3
@@ -294,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 54.8
+    contract_quality: 61.6
     developer_ergonomics: 31.0
-    discoverability: 60.7
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 33.6
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -313,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -323,11 +349,11 @@ score:
 screenshot: https://apis.io/screenshots/snowtrace/snowtrace-2026-08-17T125325.png
 security:
 - kind: authentication
-  name: Snowtrace Authentication
+  name: Routescan (Snowtrace) Authentication
   slug: snowtrace-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Snowtrace Domain Security
+  name: Routescan (Snowtrace) Domain Security
   slug: snowtrace-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: snowtrace

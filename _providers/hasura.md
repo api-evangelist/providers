@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -405,6 +409,36 @@ common:
   title: ''
   type: LlmsText
   url: https://hasura.io/docs/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hasura/terms/hasura-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hasura-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hasura/privacy/hasura-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hasura-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hasura/compliance/hasura-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hasura-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hasura/eligibility/hasura-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hasura-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hasura/ai-preferences/hasura-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hasura-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hasura/data-license/hasura-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hasura-data-license.yml
 created: '2025-06-10T00:00:00.000Z'
 description: We've spent years perfecting products that make it effortless to access and use data.PromptQL for AIAccurate AI by continuously learning the unique context of your business.
 features:
@@ -434,13 +468,13 @@ modified: '2026-08-03'
 name: Hasura
 nav: Providers
 network: true
-overview: 'Hasura publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including GraphQL API, Healthz API, Metadata API, and 9 more. Tagged areas include Data Access, GraphQL, and Real-Time.
+overview: 'Hasura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including GraphQL API, Healthz API, Metadata API, and 9 more. Tagged areas include Data Access, GraphQL, and Real-Time.
 
 
   The Hasura catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hasura''s developer surface includes authentication, getting-started guide, CLI, support, FAQ, engineering blog, pricing, and 52 more developer resources.'
+  Hasura''s developer surface includes authentication, getting-started guide, CLI, support, FAQ, engineering blog, pricing, and 58 more developer resources.'
 plans:
 - name: Hasura Plans Pricing
   plan_count: 4
@@ -465,9 +499,26 @@ rules:
   slug: hasura-asyncapi-spectral-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.35
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 30
     catalog_earned: 43.8
     catalog_earned_first_party: 12.0
     catalog_gap: 71.3
@@ -475,13 +526,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 11.4
-    contract_quality: 53.1
+    contract_quality: 54.7
     developer_ergonomics: 56.0
     discoverability: 46.7
-    operational_transparency: 55.3
-  previous_composite: 57.7
+    operational_transparency: 54.8
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     contracts:
@@ -495,8 +546,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

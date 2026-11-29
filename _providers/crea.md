@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Crea Agentic Access
+  name: CREA (REALTOR.ca) Agentic Access
   operation_count: 38
   slug: crea-agentic-access
   summary_line: 38 operations · 2 acting
@@ -316,6 +320,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/canadian-real-estate-association
+- group: commercial
+  href: https://artifacts.apis.io/crea/terms/crea-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crea-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crea/eligibility/crea-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crea-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crea/ai-preferences/crea-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crea-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crea/data-license/crea-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crea-data-license.yml
 created: '2026-07-26'
 description: 'The Canadian Real Estate Association (CREA) is the national industry body for Canadian residential real estate, representing roughly 160,000 REALTORS through some 60 member boards and associations, owning the MLS and REALTOR trademarks in Canada, and operating REALTOR.ca - the country''s single national consumer listing portal. Where the United States fragments into roughly 500 independently governed MLSs, Canada consolidates: CREA runs the REALTOR.ca Data Distribution Facility (DDF), one national syndication seam that collects listing content from member boards'' MLS Systems and redistributes it to member websites, franchisor pools, and a network of Real Estate Advertising Websites. That makes CREA simultaneously the standards-setter (it writes the DDF Policy and Rules that boards must adopt and enforce), the operator of the pipe, and the gatekeeper of the data. Its API posture is unusually good for an industry body and still firmly gated. Three real machine-readable contracts
   are downloadable anonymously - an OpenAPI 3.0.4 document for the DDF Web API served from ddfapi.realtor.ca/swagger/v1/swagger.json and embedded in the public Redoc site at ddfapi-docs.realtor.ca, an OpenAPI 3.0.1 document for the REALTOR.ca Board API at boardapi-docs.realtor.ca, and a full OpenID Connect discovery document at identity.crea.ca. The DDF Web API is an OData v4 surface normalized to the RESO Data Dictionary and described by CREA as built on the RESO Web API specification, but CREA is RESO-aligned rather than RESO-certified - it does not appear in RESO''s public certification directory of 578 organizations, where the only Canadian entries are individual boards such as the Toronto Regional Real Estate Board and Greater Vancouver REALTORS, none of them Certified Current. Nothing is self-serve. There is no signup, no sandbox and no free tier; client_id and client_secret are, in CREA''s own words, provided by CREA. A REALTOR must opt in through the DDF Dashboard on CREA''s member
@@ -326,14 +350,14 @@ modified: '2026-10-06'
 name: CREA (REALTOR.ca)
 nav: Providers
 network: true
-overview: 'CREA (REALTOR.ca) publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Destination API, Lead API, Member API, and 3 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and IDX.
+overview: 'CREA (REALTOR.ca) publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Destination API, Lead API, Member API, and 3 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and IDX.
 
 
   The CREA (REALTOR.ca) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CREA (REALTOR.ca)''s developer surface includes engineering blog, authentication, changelog, getting-started guide, documentation, support, and 42 more developer resources.'
-random_paper: 3
+  CREA (REALTOR.ca)''s developer surface includes engineering blog, authentication, changelog, getting-started guide, documentation, support, and 46 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -348,28 +372,45 @@ rules:
     warn: 1
   slug: crea-rules
 scopes:
-- name: Crea Scopes
+- name: CREA (REALTOR.ca) Scopes
   scope_count: 5
   slug: crea-scopes
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 46.9
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 48.2
+    contract_quality: 54.9
     developer_ergonomics: 50.6
     discoverability: 89.3
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -377,7 +418,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.1
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -394,8 +435,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -403,15 +444,15 @@ score:
 screenshot: https://apis.io/screenshots/crea/crea-2026-08-07T163831.png
 security:
 - kind: authentication
-  name: Crea Authentication
+  name: CREA (REALTOR.ca) Authentication
   slug: crea-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Crea Domain Security
+  name: CREA (REALTOR.ca) Domain Security
   slug: crea-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crea Vulnerability Disclosure
+  name: CREA (REALTOR.ca) Vulnerability Disclosure
   slug: crea-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 5

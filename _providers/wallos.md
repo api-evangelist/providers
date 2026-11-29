@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://demo.wallosapp.com
@@ -79,12 +83,23 @@ name: Wallos
 nav: Providers
 network: true
 overview: Wallos is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Subscription, Finance, Open Source, and Tracker.
-random_paper: 10
+random_paper: 8
 score:
   band: emerging
-  composite: 13.8
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 15.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.9
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -94,7 +109,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 32.9
+    contract_quality: 36.7
     developer_ergonomics: 0.0
     discoverability: 57.1
     operational_transparency: 0.0
@@ -104,7 +119,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.8
+  previous_composite: 13.9
   provenance:
     conformance: derived
     contracts:
@@ -118,9 +133,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

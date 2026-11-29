@@ -22,55 +22,59 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 158
-  human_in_the_loop: 120
+- acting_count: 153
+  human_in_the_loop: 2
   name: Loadsmart Agentic Access
   operation_count: 290
   slug: loadsmart-agentic-access
-  summary_line: 290 operations · 158 acting · 120 human-in-the-loop
+  summary_line: 290 operations · 153 acting · 2 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Appointments API from Loadsmart — 10 operation(s) for appointments.
   name: Loadsmart Appointments API
   slug: loadsmart-appointments-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Asset Container API from Loadsmart — 5 operation(s) for asset container.
   name: Loadsmart Asset Container API
   slug: loadsmart-asset-container-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Asset Visit API from Loadsmart — 10 operation(s) for asset visit.
   name: Loadsmart Asset Visit API
   slug: loadsmart-asset-visit-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Audit Log API from Loadsmart — 1 operation(s) for audit log.
   name: Loadsmart Audit Log API
   slug: loadsmart-audit-log-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Authentication API from Loadsmart — 4 operation(s) for authentication.
   name: Loadsmart Authentication API
   slug: loadsmart-authentication-api
@@ -79,8 +83,8 @@ apis:
   description: This API allows third parties to create, list, retrieve and accept bids.
   name: Loadsmart Bids API
   slug: loadsmart-bids-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The BOL API from Loadsmart — 3 operation(s) for bol.
   name: Loadsmart BOL API
   slug: loadsmart-bol-api
@@ -94,63 +98,64 @@ apis:
   description: This API allows partners to request integration for Carriers and also manage Carrier's information. The usage of this API is detailed at https://developer.loadsmart.com/carrier-integrations/how-tos/ho
   name: Loadsmart Carrier API
   slug: loadsmart-carrier-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Carrier Companies API from Loadsmart — 2 operation(s) for carrier companies.
   name: Loadsmart Carrier Companies API
   slug: loadsmart-carrier-companies-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Carrier Users API from Loadsmart — 8 operation(s) for carrier users.
   name: Loadsmart Carrier Users API
   slug: loadsmart-carrier-users-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: Data entities store the actual values submitted through Forms. Each form submission creates multiple Data records - one for each Form Field with a value. These records maintain the relationship betwee
   name: Loadsmart Custom Forms - Data API
   slug: loadsmart-custom-forms-data-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: 'Fields are global definitions that specify fundamental attributes like data type (text, number, dropdown, etc.), validation rules, and base properties. Fields are organization-wide resources that can '
   name: Loadsmart Custom Forms - Fields API
   slug: loadsmart-custom-forms-fields-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: Flows define the sequence and logic of form presentation. Each Flow must have a primary "fromForm" and may optionally include a secondary "formTo" that appears after the first form is completed. Flows
   name: Loadsmart Custom Forms - Flows API
   slug: loadsmart-custom-forms-flows-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: Form Fields are instances of global Field definitions within a specific Form. While Fields define the data type and general properties, Form Fields customize these instances with form-specific attribu
   name: Loadsmart Custom Forms - Form Fields API
   slug: loadsmart-custom-forms-form-fields-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: 'Forms are collections of form fields that represent a complete data entry interface. Each Form belongs to a Flow and captures related data points in a structured way. Forms provide the user interface '
   name: Loadsmart Custom Forms - Forms API
   slug: loadsmart-custom-forms-forms-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: Triggers are event listeners that activate on specific API or UI events. Each Trigger is associated with exactly one Flow. When a Trigger fires, it initiates its associated Flow, which in turn present
   name: Loadsmart Custom Forms - Triggers API
   slug: loadsmart-custom-forms-triggers-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Docks API from Loadsmart — 8 operation(s) for docks.
   name: Loadsmart Docks API
   slug: loadsmart-docks-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Documents API from Loadsmart — 2 operation(s) for documents.
   name: Loadsmart Documents API
   slug: loadsmart-documents-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Gates API from Loadsmart — 1 operation(s) for gates.
   name: Loadsmart Gates API
   slug: loadsmart-gates-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The General API from Loadsmart — 3 operation(s) for general.
   name: Loadsmart General API
   slug: loadsmart-general-api
@@ -159,13 +164,13 @@ apis:
   description: 'This API allows third parties to search and accept available Offers. ## Webhook events There are few webhook events that can be triggered related to Load Offers API. The following example refers to th'
   name: Loadsmart Load Offers API
   slug: loadsmart-load-offers-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Load Type Groups API from Loadsmart — 2 operation(s) for load type groups.
   name: Loadsmart Load Type Groups API
   slug: loadsmart-load-type-groups-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Load Types API from Loadsmart — 4 operation(s) for load types.
   name: Loadsmart Load Types API
   slug: loadsmart-load-types-api
@@ -174,18 +179,18 @@ apis:
   description: This endpoint will be the entrypoint for our integrations. It will receive loads.
   name: Loadsmart Loads API
   slug: loadsmart-loads-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Metrics API from Loadsmart — 23 operation(s) for metrics.
   name: Loadsmart Metrics API
   slug: loadsmart-metrics-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Observations API from Loadsmart — 3 operation(s) for observations.
   name: Loadsmart Observations API
   slug: loadsmart-observations-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Orgs API from Loadsmart — 5 operation(s) for orgs.
   name: Loadsmart Orgs API
   slug: loadsmart-orgs-api
@@ -199,13 +204,13 @@ apis:
   description: Provides information about routing
   name: Loadsmart Routes API
   slug: loadsmart-routes-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The SAML API from Loadsmart — 5 operation(s) for saml.
   name: Loadsmart SAML API
   slug: loadsmart-saml-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Settings Metadata API from Loadsmart — 3 operation(s) for settings metadata.
   name: Loadsmart Settings Metadata API
   slug: loadsmart-settings-metadata-api
@@ -239,28 +244,28 @@ apis:
   description: Manage shippers. A shipper is a company that creates and manages loads on Loadsmart platform.
   name: Loadsmart Shippers API
   slug: loadsmart-shippers-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Storage API from Loadsmart — 2 operation(s) for storage.
   name: Loadsmart Storage API
   slug: loadsmart-storage-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Unit Limiter API from Loadsmart — 5 operation(s) for unit limiter.
   name: Loadsmart Unit Limiter API
   slug: loadsmart-unit-limiter-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Users API from Loadsmart — 6 operation(s) for users.
   name: Loadsmart Users API
   slug: loadsmart-users-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Warehouse Groups API from Loadsmart — 2 operation(s) for warehouse groups.
   name: Loadsmart Warehouse Groups API
   slug: loadsmart-warehouse-groups-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The Warehouses API from Loadsmart — 4 operation(s) for warehouses.
   name: Loadsmart Warehouses API
   slug: loadsmart-warehouses-api
@@ -269,23 +274,23 @@ apis:
   description: Webhooks allow you to receive certain events from Loadsmart. When one of those events is triggered, we'll send an HTTP POST request to the webhook's configured URL(s). This URL(s) should be sent to Lo
   name: Loadsmart Webhooks API
   slug: loadsmart-webhooks-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The YMS - Spot API from Loadsmart — 8 operation(s) for yms - spot.
   name: Loadsmart YMS - Spot API
   slug: loadsmart-yms-spot-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The YMS - Spot Area API from Loadsmart — 2 operation(s) for yms - spot area.
   name: Loadsmart YMS - Spot Area API
   slug: loadsmart-yms-spot-area-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The YMS - Spot Assignment API from Loadsmart — 4 operation(s) for yms - spot assignment.
   name: Loadsmart YMS - Spot Assignment API
   slug: loadsmart-yms-spot-assignment-api
-- baseURL: https://api.loadsmart.com
-  baseurl_source: declared
+- baseURL: https://neutron.opendock.com
+  baseurl_source: contract
   description: The YMS - Yard View API from Loadsmart — 4 operation(s) for yms - yard view.
   name: Loadsmart YMS - Yard View API
   slug: loadsmart-yms-yard-view-api
@@ -683,6 +688,11 @@ common:
   title: ''
   type: FinOps
   url: finops/loadsmart-finops.yml
+- group: other
+  href: https://artifacts.apis.io/loadsmart/privacy/loadsmart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loadsmart-privacy-policy.yml
 created: '2026-05-25'
 description: Loadsmart is a digital freight technology company and 4PL that connects shippers, carriers, warehouses, and dock operations on a single platform. Founded in 2014 by Felipe Capella and Ricardo Salgado and headquartered in Chicago (with significant New York presence), Loadsmart raised more than $346M from investors including BlackRock, SoftBank Latin America Fund, Maersk Growth, TFI International, CSX, Ports America, and Connor Capital, reaching a reported $1.3B valuation. The platform spans full and partial truckload, less-than-truckload, drayage, expedited, flatbed (via Flatbed Messenger), and multimodal freight, plus the ShipperGuide TMS for procurement, planning, and execution; CarrierGuide TMS and a carrier loadboard with factoring; Opendock for dock appointment scheduling and the Nova warehouse API; and NavTrac for yard management and computer-vision gate/yard visibility. FreightIntel AI provides machine-learning powered freight recommendations across the suite. Loadsmart
   exposes a public Developer Portal with two production OpenAPI surfaces — the ShipperGuide API (api.loadsmart.com, JWT/RS256 authentication, with quote, book, tender, track, and webhook lanes) and the Opendock Nova / Neutron API (neutron.opendock.com, JWT bearer authentication) — and ships a Postman collection plus partner integrations with Oracle Transportation Management, MercuryGate, Blue Yonder, SAP, NetSuite, and other TMS/ERP platforms.
@@ -1076,18 +1086,18 @@ modified: '2026-05-25'
 name: Loadsmart
 nav: Providers
 network: true
-overview: 'Loadsmart publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Asset Container API, Asset Visit API, and 45 more. Tagged areas include Freight, Logistics, Transportation, Supply Chain, and Digital Freight.
+overview: 'Loadsmart publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Appointments API, Asset Container API, Asset Visit API, and 45 more. Tagged areas include Freight, Logistics, Transportation, Supply Chain, and Digital Freight.
 
 
   The Loadsmart catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Loadsmart''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, YouTube channel, and 48 more developer resources.'
+  Loadsmart''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, YouTube channel, and 49 more developer resources.'
 plans:
 - name: Loadsmart Plans Pricing
   plan_count: 6
   slug: loadsmart-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Loadsmart Rate Limits
@@ -1106,23 +1116,40 @@ rules:
     warn: 2
   slug: loadsmart-rules
 score:
-  band: developing
-  composite: 53.0
+  band: strong
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 17.9
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.94
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 73.8
     catalog_earned_first_party: 0.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 69.6
-    developer_ergonomics: 54.2
+    contract_quality: 68.9
+    developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 44.7
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1130,14 +1157,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 29.2
+      marker_coverage: 0.0
       total: 48
     mcp: first-party
     skills: derived
@@ -1146,10 +1179,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
@@ -1189,6 +1222,6 @@ tags:
 - Yard Management
 - Warehouse
 - 4PL
-- FreightTech
+- Freight Tech
 website: https://loadsmart.com
 ---

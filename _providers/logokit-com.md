@@ -16,36 +16,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Logokit Com Agentic Access
+  name: logokit-com Agentic Access
   operation_count: 4
   slug: logokit-com-agentic-access
   summary_line: 4 operations
@@ -193,6 +198,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/logo-kit
+- group: commercial
+  href: https://artifacts.apis.io/logokit-com/terms/logokit-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/logokit-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/logokit-com/privacy/logokit-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logokit-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logokit-com/eligibility/logokit-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/logokit-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/logokit-com/data-license/logokit-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/logokit-com-data-license.yml
 created: '2026-10-30'
 description: LogiKit provides a comprehensive Logo API that delivers company logos, stock symbols, and brand assets. It enables developers to integrate brand visuals, retrieve logo images for public companies, and access brand data across various industries. The service includes endpoints for company logos, stock logos, crypto logos, and brand data, supporting use cases in marketing, analytics, and product development. Documentation, pricing, and quick-start guides are available to help users get started quickly.
 image: https://cdn.logokit.com/logokit.png
@@ -201,18 +226,18 @@ modified: '2026-10-30'
 name: logokit-com
 nav: Providers
 network: true
-overview: 'logokit-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand API, Crypto Logo API, Logo API, and 2 more. Tagged areas include Company, Logo, Branding, and Data.
+overview: 'logokit-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Brand API, Crypto Logo API, Logo API, and 2 more. Tagged areas include Company, Logo, Branding, and Data.
 
 
   The logokit-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  logokit-com''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, signup flow, engineering blog, and 19 more developer resources.'
+  logokit-com''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, signup flow, engineering blog, and 23 more developer resources.'
 plans:
-- name: Logokit Com Plans Pricing
+- name: logokit-com Plans Pricing
   plan_count: 7
   slug: logokit-com-plans-pricing
-random_paper: 21
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -227,24 +252,35 @@ rules:
     warn: 1
   slug: logokit-com-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 47.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.43
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 43.3
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 49.0
+    contract_quality: 47.8
+    developer_ergonomics: 47.6
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -259,22 +295,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/logokit-com/logokit-com-2026-11-03T135038.png
 security:
 - kind: authentication
-  name: Logokit Com Authentication
+  name: logokit-com Authentication
   slug: logokit-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Logokit Com Domain Security
+  name: logokit-com Domain Security
   slug: logokit-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: logokit-com

@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.zenledger.io
@@ -273,12 +278,42 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/zenledger-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/zenledger/terms/zenledger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenledger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenledger/privacy/zenledger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenledger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenledger/compliance/zenledger-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zenledger-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zenledger/eligibility/zenledger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenledger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zenledger/ai-preferences/zenledger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zenledger-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenledger/data-license/zenledger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zenledger-data-license.yml
 created: '2026-09-05'
 description: 'ZenLedger is a Seattle-founded crypto tax and digital-asset accounting company whose platform ingests transactions from 400+ exchanges, 100+ DeFi protocols and 10+ NFT marketplaces to calculate cost basis, capital gains and income, and generate US tax forms. Beyond the consumer product it operates two documented B2B REST APIs on api.zenledger.io: the Compliance Suite API (v3), a digital-asset trade-monitoring surface built with COMPLY for financial institutions and enterprise compliance teams that registers companies and users, imports wallets and exchange accounts, returns normalized transactions and holdings, and screens blockchain addresses against sanctions lists; and the Aggregator Suite API (v1), a partner surface that builds an aggregated portfolio from a set of accounts and returns the resulting tax calculation. Both authenticate with OAuth 2.0 client_credentials JWTs and are documented as versioned Postman collections at docs.zenledger.io.'
 finops:
 - has_sources: true
   method: derived
-  name: Zenledger Finops
+  name: ZenLedger Finops
   primary_unit: subscription
   service_category: ''
   slug: zenledger-finops
@@ -289,24 +324,24 @@ modified: '2026-10-06'
 name: ZenLedger
 nav: Providers
 network: true
-overview: 'ZenLedger publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Companies API, Holdings API, and 10 more. Tagged areas include crypto-tax, Digital Assets, Tax Compliance, Blockchain Analytics, and RegTech.
+overview: 'ZenLedger publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authentication API, Companies API, Holdings API, and 10 more. Tagged areas include Crypto Tax, Digital Assets, Tax Compliance, Blockchain Analytics, and RegTech.
 
 
   The ZenLedger catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ZenLedger''s developer surface includes engineering blog, documentation, API reference, support, pricing, authentication, and 27 more developer resources.'
+  ZenLedger''s developer surface includes engineering blog, documentation, API reference, support, pricing, authentication, and 33 more developer resources.'
 plans:
-- name: Zenledger Plans Pricing
+- name: ZenLedger Plans Pricing
   plan_count: 7
   slug: zenledger-plans-pricing
-- name: Zenledger Price Estimates
+- name: ZenLedger Price Estimates
   plan_count: 0
   slug: zenledger-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Zenledger Rate Limits
+  name: ZenLedger Rate Limits
   slug: zenledger-rate-limits
 rules:
 - authorship: generated
@@ -323,9 +358,26 @@ rules:
   slug: zenledger-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.79
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -333,13 +385,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 64.0
+    contract_quality: 65.8
     developer_ergonomics: 41.8
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 60.0
+    operational_transparency: 35.7
+  previous_composite: 60.8
   provenance:
     conformance: first-party
     contracts:
@@ -355,8 +407,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -364,19 +416,19 @@ score:
 screenshot: https://apis.io/screenshots/zenledger/zenledger-2026-10-11T195112.png
 security:
 - kind: authentication
-  name: Zenledger Authentication
+  name: ZenLedger Authentication
   slug: zenledger-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Zenledger Domain Security
+  name: ZenLedger Domain Security
   slug: zenledger-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Zenledger Vulnerability Disclosure
+  name: ZenLedger Vulnerability Disclosure
   slug: zenledger-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Zenledger Trust Center
+  name: ZenLedger Trust Center
   slug: zenledger-trust-center
   summary_line: SOC 2 Type II, SOC 2 Framework alignment (Information Security Program)
 skill_count: 4
@@ -391,7 +443,7 @@ skills:
   slug: zenledger-screen-wallet-address
 slug: zenledger
 tags:
-- crypto-tax
+- Crypto Tax
 - Digital Assets
 - Tax Compliance
 - Blockchain Analytics

@@ -24,26 +24,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.1
-  scored_at: '2026-11-06'
+  score: 72.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://taskfolk.ai/api
@@ -131,8 +135,8 @@ apis:
   description: The Milestones API from Taskfolk — 2 operation(s) for milestones.
   name: Taskfolk Milestones API
   slug: taskfolk-milestones-api
-- baseURL: https://taskfolk.ai/api
-  baseurl_source: declared
+- baseURL: https://taskfolk.ai
+  baseurl_source: contract
   description: The Mpp API from Taskfolk — 4 operation(s) for mpp.
   name: Taskfolk Mpp API
   slug: taskfolk-mpp-api
@@ -390,6 +394,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/taskfolk-agent-commerce-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/taskfolk/terms/taskfolk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taskfolk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taskfolk/privacy/taskfolk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taskfolk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taskfolk/compliance/taskfolk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/taskfolk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/taskfolk/eligibility/taskfolk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taskfolk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/taskfolk/ai-preferences/taskfolk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/taskfolk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/taskfolk/data-license/taskfolk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taskfolk-data-license.yml
 created: '2026-08-20'
 description: 'Taskfolk is a project-management and issue-tracking platform built for teams and their AI agents working side by side, operated by UTTER L.L.C-FZ of Dubai, UAE. Workspaces contain projects; projects contain issues moved across board, backlog, list, calendar and timeline views, with sprints, milestones, releases, portfolios, OKR goals, docs, chat, time tracking, custom fields, automations, visual workflows and public intake forms. Every human action has a programmatic twin: a public OpenAPI 3.1 REST API of 187 operations, a first-party hosted MCP server generated one-to-one from the same OpenAPI registry, installable agent skills served as live markdown endpoints, signed webhooks, and an OAuth 2.0 authorization server with 47 scopes, PKCE and anonymous dynamic client registration. AI agents join as named workspace members that are assignable like people and are never billed as seats. Taskfolk also publishes an RFC 9727 API catalog enumerating six agent surfaces including four
   machine-payment protocols (MPP, ACP, UCP and x402) for buying AI credits without a human in the loop.'
@@ -411,18 +445,18 @@ modified: '2026-08-20'
 name: Taskfolk
 nav: Providers
 network: true
-overview: 'Taskfolk publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Agents API, Attachments API, and 29 more. Tagged areas include Project Management, Issue Tracking, Task Management, Productivity, and Collaboration.
+overview: 'Taskfolk publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Activity API, Agents API, Attachments API, and 29 more. Tagged areas include Project Management, Issue Tracking, Task Management, Productivity, and Collaboration.
 
 
   The Taskfolk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Taskfolk''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
+  Taskfolk''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
 plans:
 - name: Taskfolk Plans Pricing
   plan_count: 3
   slug: taskfolk-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Taskfolk Rate Limits
@@ -447,23 +481,46 @@ scopes:
   summary_line: 47 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.46
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 59.1
+    contract_quality: 63.6
     developer_ergonomics: 58.9
     discoverability: 85.0
-    operational_transparency: 52.6
-  previous_composite: 68.0
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.5
   provenance:
     conformance: first-party
     contracts:
@@ -478,9 +535,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

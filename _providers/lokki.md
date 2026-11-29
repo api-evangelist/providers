@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://prod.api.eu-west-3.lokki.rent
@@ -683,6 +687,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/lokki/privacy/lokki-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lokki-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lokki/deprecation/lokki-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lokki-deprecation-policy.yml
 created: '2026-08-17'
 description: Lokki is a Grenoble, France rental-management SaaS (getlokki.com) used by 2,500+ equipment rental businesses across bikes, e-bikes, scooters, cars, ski, climbing, surf, paddle, canoe/kayak, boats, event gear, groundskeeping equipment and tooling, paired with the lokki.rent consumer rental marketplace. Lokki publishes a partner-facing read-only REST API — the Lokki External API, seven operations on https://prod.api.eu-west-3.lokki.rent covering stores (rental providers), store items with date-range pricing and stock, and the verticale/category taxonomy — documented on a Mintlify docs host at docs.getlokki.com with an OpenAPI 3.1 specification, llms.txt, an A2A agent card, a provider-authored Agent Skill and an anonymous documentation MCP server. Authentication is an environment-scoped API key in the x-api-key header (lokki_sk_test_ for staging, lokki_sk_live_ for production) issued by a Lokki representative under a partnership agreement, with scopes at domain, action and route
   level. The same production host also serves an unauthenticated NestJS Swagger document for the 896-operation internal Dashboard / Online Store API. Lokki has raised roughly €6.3M, led by blisce with Racine2 (Serena + makesense), 50 Partners Impact, FJ Labs and Silence VC.
@@ -704,18 +718,18 @@ modified: '2026-08-17'
 name: Lokki
 nav: Providers
 network: true
-overview: 'Lokki publishes 97 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Log API, Admin API, Ahrefs API, and 94 more. Tagged areas include Company, Climate Tech, Circular Economy, Rentals, and Equipment Rental.
+overview: 'Lokki publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Action Log API, Admin API, Ahrefs API, and 94 more. Tagged areas include Company, Climate Tech, Circular Economy, Rentals, and Equipment Rental.
 
 
   The Lokki catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lokki''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, engineering blog, pricing, and 27 more developer resources.'
+  Lokki''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Lokki Plans Pricing
   plan_count: 0
   slug: lokki-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Lokki Rate Limits
@@ -735,9 +749,26 @@ rules:
   slug: lokki-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.76
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -745,12 +776,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 42.7
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 47.4
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -759,7 +790,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 51.4
+  previous_composite: 49.8
   provenance:
     conformance: derived
     contracts:
@@ -778,9 +809,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

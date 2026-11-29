@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 175
-  human_in_the_loop: 3
+- acting_count: 227
+  human_in_the_loop: 4
   name: Scalar Agentic Access
-  operation_count: 224
+  operation_count: 301
   slug: scalar-agentic-access
-  summary_line: 224 operations · 175 acting · 3 human-in-the-loop
+  summary_line: 301 operations · 227 acting · 4 human-in-the-loop
 api_count: 2
 apis:
 - description: Scalar API References renders modern, interactive API documentation from OpenAPI and Swagger specifications. Features include multiple themes, custom styling, dark mode, mobile responsiveness, built-i
@@ -74,112 +78,548 @@ apis:
   baseurl_source: spec
   description: The access-groups API from Scalar — 5 operation(s) for access-groups.
   name: Scalar Access Groups API
+  phrasing_intents:
+  - id: getv1AccessGroupsSlug
+    intent: Get an access group by slug
+    question: How do I look up an access group when I know its slug?
+  - id: postv1AccessGroups
+    intent: Create an access group
+    question: How do I create a new access group?
+  - id: getV1AccessGroups
+    intent: List access groups
+    question: Which access groups exist for my team?
+  - id: deletev1AccessGroupsUid
+    intent: Delete an access group
+    question: How do I delete an access group?
+  - id: patchv1AccessGroupsUid
+    intent: Update an access group
+    question: How do I rename an access group?
+  - id: postv1AccessGroupsUidEmails
+    intent: Add an email to an access group
+    question: How do I add an email address to an access group?
+  - id: deletev1AccessGroupsUidEmails
+    intent: Remove an email from an access group
+    question: How do I remove an email from an access group?
+  - id: postv1AccessGroupsUidDomains
+    intent: Add a domain to an access group
+    question: How do I let everyone at a company domain into an access group?
+  phrasing_ops: 9
   slug: scalar-access-groups-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The analytics API from Scalar — 4 operation(s) for analytics.
   name: Scalar Analytics API
+  phrasing_intents:
+  - id: getanalyticsProjectsProjectUidOverview
+    intent: Get a docs project's analytics overview
+    question: What are the KPI totals and timeseries for my docs project?
+  - id: getanalyticsProjectsProjectUidPages
+    intent: List a docs project's most viewed pages
+    question: Which pages on my docs site get the most views?
+  - id: getanalyticsProjectsProjectUidReferrers
+    intent: List a docs project's top referrers
+    question: Where are visitors to my docs site coming from?
+  - id: getanalyticsProjectsProjectUidConsumers
+    intent: Break down a docs project's visitors by type
+    question: What share of my docs traffic comes from bots versus llms?
+  phrasing_ops: 4
   slug: scalar-analytics-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The api-docs API from Scalar — 13 operation(s) for api-docs.
   name: Scalar API Docs API
+  phrasing_intents:
+  - id: postmanagedDocAccessGroup
+    intent: Add an access group to a managed doc
+    question: How do I grant a team group access to a managed API document?
+  - id: deletemanagedDocAccessGroup
+    intent: Remove an access group from a managed doc
+    question: How do I revoke a team group's access to a managed API document?
+  - id: postmanagedDocAvailable
+    intent: Check if a managed doc slug is available
+    question: Is a registry slug still available for a new managed API document?
+  - id: getmanagedDocNamespace
+    intent: List managed documents in a namespace
+    question: What managed API documents exist in a given namespace?
+  - id: postmanagedDocNamespace
+    intent: Create a managed API document
+    question: How do I create a new managed API document in a namespace?
+  - id: patchmanagedDocNamespaceSlug
+    intent: Update metadata on a managed API document
+    question: How do I rename a managed API document or change its ruleset?
+  - id: deletemanagedDocNamespaceSlug
+    intent: Delete a managed API document and all its versions
+    question: How do I delete a managed API document and every version of it?
+  - id: getmanagedDocNamespaceSlug
+    intent: Get a managed API document
+    question: What is the current version and ruleset of a managed API document?
+  phrasing_ops: 26
   slug: scalar-api-docs-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The auth API from Scalar — 27 operation(s) for auth.
   name: Scalar Auth API
+  phrasing_intents:
+  - id: getme
+    intent: Get my own user profile
+    question: How do I see my own user profile?
+  - id: postloginEmail
+    intent: Log in with email and password
+    question: How do I sign in to my Scalar account with an email and password?
+  - id: postloginEmailSignup
+    intent: Register a new account with email and password
+    question: How do I sign up for a new Scalar account with an email and password?
+  - id: postloginEmailOtp
+    intent: Send an email verification code
+    question: How do I get a one-time code sent to my email for login?
+  - id: postloginEmailOtpVerify
+    intent: Verify an email verification code
+    question: How do I confirm the one-time code I received by email?
+  - id: postloginRefresh
+    intent: Refresh an access token
+    question: How do I get a new access token using my refresh token?
+  - id: postloginExchange
+    intent: Exchange a short-lived URL token for tokens
+    question: How do I turn a short-lived URL token into access and refresh tokens?
+  - id: postloginGetExchange
+    intent: Get an exchange token for another domain
+    question: How do I get a token I can redirect a user to a different domain with?
+  phrasing_ops: 30
   slug: scalar-auth-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The docs API from Scalar — 6 operation(s) for docs.
   name: Scalar Docs API
+  phrasing_intents:
+  - id: postdocsVersion
+    intent: Create a new docs version
+    question: How do I publish a new version of my documentation?
+  - id: postdocsCreateProject
+    intent: Create a WYSIWYG docs project
+    question: How do I start a new documentation project with a guide and reference?
+  - id: deletedocsDeleteProject
+    intent: Delete a docs project
+    question: How do I delete a documentation project?
+  - id: postdocsDuplicate
+    intent: Duplicate a docs page
+    question: How do I copy a page into a different version of my docs?
+  - id: postprojectUpdate
+    intent: Update a docs project
+    question: How do I change the theme or privacy of a docs project?
+  - id: postdocsProjectChangePrivacy
+    intent: Switch a docs project between private and public
+    question: Can I flip a documentation project from public to private and back again?
+  phrasing_ops: 6
   slug: scalar-docs-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The Docs Projects API from Scalar — 9 operation(s) for docs projects.
   name: Scalar Docs Projects API
+  phrasing_intents:
+  - id: postdocsProjectsCreate
+    intent: Create a unified docs project
+    question: How do I create a unified docs project backed by GitHub or Bitbucket?
+  - id: deletedocsProjectsDelete
+    intent: Delete a unified docs project
+    question: How do I delete a docs project and tear down its deploys and cached builds?
+  - id: getdocsProjectsSlug
+    intent: Get a unified docs project by slug
+    question: How do I look up a docs project by its slug?
+  - id: postdocsProjectsUpdateRepoSettings
+    intent: Update a docs project's tracked branch and config path
+    question: How do I change which branch a docs project tracks?
+  - id: postdocsProjectsProjectUidLinkGithub
+    intent: Convert a Forgejo docs project to GitHub
+    question: How do I move a Forgejo-backed docs project to GitHub?
+  - id: postdocsProjectsProjectUidUnlinkGithub
+    intent: Convert a GitHub-backed docs project to Forgejo
+    question: Is it possible to stop hosting my docs project on GitHub and go back to Forgejo?
+  - id: postdocsProjectsProjectUidLinkBitbucket
+    intent: Link a Bitbucket repo to a docs project
+    question: How do I take the content from a Forgejo docs project and push it into a Bitbucket repo?
+  - id: postdocsProjectsProjectUidUnlinkBitbucket
+    intent: Convert a Bitbucket-backed docs project to Forgejo
+    question: Can I get my Bitbucket-backed docs project back as a Forgejo project?
+  phrasing_ops: 14
   slug: scalar-docs-projects-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The Forgejo API from Scalar — 1 operation(s) for forgejo.
   name: Scalar Forgejo API
+  phrasing_intents:
+  - id: getforgejoGitCredentials
+    intent: Get Forgejo git credentials
+    question: What git credentials does Forgejo use for the authenticated user?
+  phrasing_ops: 1
   slug: scalar-forgejo-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The github API from Scalar — 16 operation(s) for github.
   name: Scalar Github API
+  phrasing_intents:
+  - id: getgithubAuthorize
+    intent: Save a GitHub token for a user
+    question: How do I save a GitHub OAuth code so I can query a user's repos?
+  - id: getgithubLinkInitiate
+    intent: Start linking a GitHub account
+    question: How do I start the GitHub authorization flow for a user?
+  - id: getgithubRepos
+    intent: List repos a user can link
+    question: Which repositories can I link to a project?
+  - id: getgithubReposId
+    intent: Get a GitHub repository's info
+    question: What are the details of a specific GitHub repository?
+  - id: postgithubLinkRepo
+    intent: Link a GitHub repo to a project
+    question: How do I link an existing GitHub repository to a project?
+  - id: getgithubDocsProjectUidCommits
+    intent: List commits on a docs project's repo
+    question: How do I see the commit history of a docs project's GitHub repo?
+  - id: getgithubDocsProjectUidBranches
+    intent: List branches of a docs project's repo
+    question: Which branches exist on a docs project's GitHub repo?
+  - id: postgithubDocsProjectUidPullRequest
+    intent: Open a PR on a docs project's repo
+    question: How do I open a pull request on a docs project's GitHub repo?
+  phrasing_ops: 19
   slug: scalar-github-api
 - description: The Internal API from Scalar — 1 operation(s) for internal.
   name: Scalar Internal API
+  phrasing_intents:
+  - id: postinternalSdkAuthorizeGithub
+    intent: Get a GitHub token for an SDK repository
+    question: How do I get a GitHub token for a linked SDK repository?
+  phrasing_ops: 1
   slug: scalar-internal-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The login-portals API from Scalar — 3 operation(s) for login-portals.
   name: Scalar Login Portals API
+  phrasing_intents:
+  - id: getloginPortalsSlug
+    intent: Get a login portal
+    question: How do I look up one login portal by its slug?
+  - id: getloginPortals
+    intent: List login portals
+    question: Which login portals exist for my team?
+  - id: postloginPortals
+    intent: Create a login portal
+    question: How do I create a new login portal for my team?
+  - id: deleteloginPortals
+    intent: Delete a login portal
+    question: How do I delete one login portal by its slug?
+  - id: postloginPortalsUpdate
+    intent: Update a login portal's metadata
+    question: Can I rename an existing login portal?
+  phrasing_ops: 5
   slug: scalar-login-portals-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The payment API from Scalar — 6 operation(s) for payment.
   name: Scalar Payment API
+  phrasing_intents:
+  - id: poststripe
+    intent: Handle Stripe webhooks
+    question: How do I process a Stripe webhook event through Scalar?
+  - id: postpaymentStart
+    intent: Start a checkout or redirect to billing portal
+    question: How do I send a customer to the Stripe checkout for a plan?
+  - id: postpaymentBillingStart
+    intent: Start a billing management session
+    question: How do I open a Stripe management session for a team's billing?
+  - id: postinternalBillingSyncSubscription
+    intent: Sync a team's billable resources with Stripe
+    question: How do I sync a team's billable resources with Stripe?
+  - id: postinternalBillingIncrementAgentMessages
+    intent: Increment a team's agent message usage
+    question: How do I bill a team for the messages their agents sent?
+  - id: postinternalBillingIncrementAgentTokens
+    intent: Increment a team's agent token usage
+    question: How do I bill a team for the tokens their agents used?
+  phrasing_ops: 6
   slug: scalar-payment-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The publish API from Scalar — 11 operation(s) for publish.
   name: Scalar Publish API
+  phrasing_intents:
+  - id: postpublishDnsCheck
+    intent: Check DNS records for a subdomain
+    question: How do I validate the DNS records for a subdomain before publishing?
+  - id: deleteunpublish
+    intent: Remove the active deploy without deleting cached assets
+    question: How do I remove the current live deploy but keep the cached assets?
+  - id: deletepublish
+    intent: Delete a publish record and its cached assets
+    question: How do I delete a published site record and its cached assets?
+  - id: postpubsubPublishDeleted
+    intent: Delete a cached build from the GCP bucket
+    question: How do I remove a cached build from the GCP bucket?
+  - id: postpublishRedeploy
+    intent: Redeploy a previous publish
+    question: How do I redeploy an earlier publish instead of a new one?
+  - id: deletepublishBulk
+    intent: Bulk delete non-deployed publish records
+    question: How do I bulk delete all non-deployed publish records?
+  - id: postpublishCancel
+    intent: Cancel an in-flight publish
+    question: How do I cancel a publish that hasn't gone live yet?
+  - id: getpublishLogsPublishUid
+    intent: Get logs for a CLI publish
+    question: How do I check the logs for a CLI publish?
+  phrasing_ops: 11
   slug: scalar-publish-api
 - description: The pubsub API from Scalar — 7 operation(s) for pubsub.
   name: Scalar Pubsub API
+  phrasing_intents:
+  - id: postpubsubSdkBuildComplete
+    intent: Report a successful SDK build
+    question: How do I tell Scalar that an SDK generation build succeeded?
+  - id: postpubsubSdkBuildFailed
+    intent: Report a failed SDK build
+    question: What do I send when an SDK generation build fails?
+  - id: postpubsubApiVersionCreatedCreateSdkVersion
+    intent: Create an SDK version when an API version is created
+    question: How do I generate an SDK version when a new API version is released?
+  - id: postpubsubSdkVersionCreated
+    intent: Report a new SDK version
+    question: How do I notify Scalar that a new SDK version was created?
+  - id: postpubsubSdkRepositoryLinked
+    intent: Link a repository to an SDK
+    question: How do I connect a Git repository to an SDK?
+  - id: postpubsubSdkGitComplete
+    intent: Report a successful SDK git sync
+    question: How do I confirm an SDK git sync succeeded?
+  - id: postpubsubSdkGitFailed
+    intent: Report a failed SDK git sync
+    question: What do I send when an SDK git sync fails?
+  phrasing_ops: 7
   slug: scalar-pubsub-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The rules API from Scalar — 6 operation(s) for rules.
   name: Scalar Rules API
+  phrasing_intents:
+  - id: getrulesetsNamespaceSlug
+    intent: Get a ruleset by namespace and slug
+    question: How do I read the document behind a ruleset with a namespace and slug?
+  - id: patchrulesetsNamespaceSlug
+    intent: Update a ruleset's metadata
+    question: How do I rename a ruleset or mark it private?
+  - id: deleterulesetsNamespaceSlug
+    intent: Delete a ruleset
+    question: How do I delete a ruleset by its namespace and slug?
+  - id: getrulesetsGetByIdUid
+    intent: Get a rule set document
+    question: How do I load the rule document for a given uid?
+  - id: getrulesetsNamespace
+    intent: List all rulesets in a namespace
+    question: Which rulesets exist in a given namespace?
+  - id: postrulesetsNamespace
+    intent: Create a ruleset in a namespace
+    question: How do I create a new rule in a namespace?
+  - id: postrulesetsUpload
+    intent: Update a ruleset's content
+    question: How do I replace the content of an existing ruleset?
+  - id: postrulesAccessGroup
+    intent: Grant an access group to a ruleset
+    question: How do I give a group access to a ruleset?
+  phrasing_ops: 10
   slug: scalar-rules-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The schemas API from Scalar — 7 operation(s) for schemas.
   name: Scalar Schemas API
+  phrasing_intents:
+  - id: postschemasCheckSlug
+    intent: Check if a schema slug is available
+    question: Is the slug I want for a schema still free?
+  - id: postschemasAccessGroup
+    intent: Add an access group to a schema
+    question: How do I grant a team access to a managed schema?
+  - id: deleteschemasAccessGroup
+    intent: Remove an access group from a schema
+    question: How do I revoke a team's access to a managed schema?
+  - id: getschemasNamespace
+    intent: List schemas in a namespace
+    question: What schemas exist in a namespace?
+  - id: postschemasNamespace
+    intent: Create a managed schema
+    question: How do I create a new managed schema?
+  - id: patchschemasNamespaceSlug
+    intent: Update a schema's metadata
+    question: How do I rename a managed schema or change its description?
+  - id: deleteschemasNamespaceSlug
+    intent: Delete a schema and all its versions
+    question: How do I delete a managed schema and every version of it?
+  - id: getschemasNamespaceSlugVersionSemver
+    intent: Get a schema version's document
+    question: What does a particular version of a schema contain?
+  phrasing_ops: 12
   slug: scalar-schemas-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The share API from Scalar — 1 operation(s) for share.
   name: Scalar Share API
+  phrasing_intents:
+  - id: postshareUploadNamespace
+    intent: Upload a document to the share namespace
+    question: How do I upload a document to the share namespace?
+  phrasing_ops: 1
   slug: scalar-share-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The signup API from Scalar — 1 operation(s) for signup.
   name: Scalar Signup API
+  phrasing_intents:
+  - id: postsignupData
+    intent: Save signup documents
+    question: How do I save the documents a user uploaded during signup?
+  phrasing_ops: 1
   slug: scalar-signup-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The team API from Scalar — 36 operation(s) for team.
   name: Scalar Team API
+  phrasing_intents:
+  - id: getmeTeams
+    intent: List teams I belong to
+    question: Which teams am I a member of?
+  - id: postteamSlug
+    intent: Update a team's slug
+    question: How do I change a team's URL slug?
+  - id: postteamSlugAvailable
+    intent: Check if a team slug is free
+    question: Is a team slug already taken?
+  - id: postteamCreate
+    intent: Create a new team
+    question: How do I create a new team?
+  - id: postteamInvite
+    intent: Invite a member to a team
+    question: How do I add a new person to my team?
+  - id: deleteteamInvite
+    intent: Cancel a team invite
+    question: How do I withdraw an invitation I sent to a team?
+  - id: patchteamInvite
+    intent: Resend a team invite
+    question: How do I resend an invitation to someone on my team?
+  - id: getteamAcceptInvite
+    intent: Accept a team invite
+    question: How do I join a team from an invitation email?
+  phrasing_ops: 45
   slug: scalar-team-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The themes API from Scalar — 4 operation(s) for themes.
   name: Scalar Themes API
+  phrasing_intents:
+  - id: getthemesSlug
+    intent: Get a theme by slug
+    question: How do I fetch the document behind a theme slug?
+  - id: patchthemesSlug
+    intent: Update a theme's metadata
+    question: Can I rename a theme without touching its document?
+  - id: putthemesSlug
+    intent: Replace a theme document
+    question: Can I overwrite a theme's entire document?
+  - id: deletethemesSlug
+    intent: Delete a theme
+    question: How do I delete a theme?
+  - id: getthemes
+    intent: List all team themes
+    question: Which themes does my team have?
+  - id: postthemes
+    intent: Create a theme
+    question: How do I create a new theme for my team?
+  - id: postpubsubThemeUpdated
+    intent: Publish a theme update
+    question: How do I publish that a theme was updated?
+  - id: postpubsubThemeDeleted
+    intent: Publish a theme deletion
+    question: How do I publish that a theme was deleted?
+  phrasing_ops: 8
   slug: scalar-themes-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The utility API from Scalar — 3 operation(s) for utility.
   name: Scalar Utility API
+  phrasing_intents:
+  - id: postfeedback
+    intent: Submit app feedback
+    question: How do I send feedback about the app?
+  - id: postsignupData
+    intent: Save signup documents
+    question: How do I save the documents a user uploaded during signup?
+  - id: postwaitlist
+    intent: Join the waitlist
+    question: How do I sign up for the waitlist?
+  phrasing_ops: 3
   slug: scalar-utility-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The vcs API from Scalar — 6 operation(s) for vcs.
   name: Scalar VCS API
+  phrasing_intents:
+  - id: getvcsBitbucketAuthorize
+    intent: Exchange a Bitbucket OAuth code for a token
+    question: How do I save a Bitbucket OAuth code to my user record?
+  - id: getvcsBitbucketLinkInitiate
+    intent: Start linking a Bitbucket account
+    question: How do I get the Bitbucket authorize URL for linking?
+  - id: getvcsBitbucketWorkspaces
+    intent: List Bitbucket workspaces I can write to
+    question: Which Bitbucket workspaces can I write to?
+  - id: getvcsBitbucketDocsProjectUidBranches
+    intent: List branches of a Bitbucket DocsProject repo
+    question: What branches exist on the Bitbucket repo backing a DocsProject?
+  - id: postvcsBitbucketDisconnectAccount
+    intent: Disconnect my Bitbucket account
+    question: How do I unlink my Bitbucket account and lose its tokens?
+  - id: postvcsGithubDisconnectAccount
+    intent: Disconnect my GitHub account
+    question: How do I unlink my GitHub account?
+  phrasing_ops: 6
   slug: scalar-vcs-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The waitlist API from Scalar — 1 operation(s) for waitlist.
   name: Scalar Waitlist API
+  phrasing_intents:
+  - id: postwaitlist
+    intent: Join the waitlist for products
+    question: How do I get on the waitlist for Scalar products?
+  phrasing_ops: 1
   slug: scalar-waitlist-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The workspace API from Scalar — 6 operation(s) for workspace.
   name: Scalar Workspace API
+  phrasing_intents:
+  - id: postworkspacesNamespace
+    intent: Create a team workspace
+    question: How do I create a new workspace for my team?
+  - id: patchworkspacesNamespaceSlug
+    intent: Update a team workspace's metadata
+    question: How do I rename an existing workspace?
+  - id: deleteworkspacesNamespaceSlug
+    intent: Delete a team workspace
+    question: How do I delete a workspace my team no longer uses?
+  - id: postworkspacesNamespaceSlugVersion
+    intent: Create or update a workspace JSON version
+    question: How do I save a new version of a workspace's JSON?
+  - id: postworkspacesNamespaceSlugAccessGroup
+    intent: Add an access group to a workspace
+    question: How do I grant an access group permission to a workspace?
+  - id: deleteworkspacesNamespaceSlugAccessGroup
+    intent: Remove an access group from a workspace
+    question: How do I revoke an access group's permission on a workspace?
+  - id: getworkspacesNamespaceSlugAvailable
+    intent: Check if a workspace namespace and slug are available
+    question: Is a workspace slug still free to use?
+  - id: deleteworkspacesNamespaceSlugVersionVersion
+    intent: Delete a workspace version
+    question: How do I delete an old version of a workspace?
+  phrasing_ops: 8
   slug: scalar-workspace-api
 - description: Open-source (MIT) renderer that turns an OpenAPI/Swagger or AsyncAPI document into an interactive API reference with a built-in request-testing panel and multi-language code samples. Embeds from a sin
   name: Scalar API Reference
@@ -201,31 +641,163 @@ apis:
   baseurl_source: spec
   description: The sdks API from Scalar — 18 operation(s) for sdks.
   name: Scalar SDKS API
+  phrasing_intents:
+  - id: postv1SdksSync
+    intent: Trigger a git sync for an SDK build
+    question: How do I kick off a git sync to rebuild an SDK?
+  - id: postv1Sdks
+    intent: Generate an SDK from an API registry
+    question: How do I generate a client SDK from an API registry?
+  - id: getV1Sdks
+    intent: List the team's SDKs
+    question: Which SDKs has my team generated?
+  - id: postv1SdksVersion
+    intent: Create a new version of an SDK
+    question: How do I release a new version of an existing SDK?
+  - id: deleteV1SdksVersion
+    intent: Delete an SDK version
+    question: How do I delete an old version of an SDK?
+  - id: patchv1SdksUid
+    intent: Update an SDK
+    question: How do I rename an SDK or change its namespace?
+  - id: deletev1SdksUid
+    intent: Delete an SDK
+    question: How do I delete an entire SDK?
+  - id: getV1SdksUid
+    intent: Get an SDK by UID
+    question: What are the details of one SDK?
+  phrasing_ops: 31
   slug: scalar-sdks-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The mcp-servers API from Scalar — 5 operation(s) for mcp-servers.
   name: Scalar MCP Servers API
+  phrasing_intents:
+  - id: postV1McpServers
+    intent: Create an MCP server
+    question: How do I create an MCP server with its own identity and agent?
+  - id: postV1McpServersInstant
+    intent: Create an MCP server with one API document
+    question: Can I create an MCP server and install it with one API document in a single call?
+  - id: patchV1McpServersUid
+    intent: Rename or relabel an MCP server
+    question: Can I rename an MCP server after it's created?
+  - id: deleteV1McpServersUid
+    intent: Delete an MCP server
+    question: How do I delete an MCP server by its UID?
+  - id: putV1McpServersUidDomain
+    intent: Claim a custom domain for an MCP server
+    question: How do I claim a custom domain for my MCP server?
+  - id: deleteV1McpServersUidDomain
+    intent: Release a custom domain from an MCP server
+    question: How do I free up a custom domain I no longer use on an MCP server?
+  - id: postV1McpServersUidDomainCheck
+    intent: Check a custom domain's DNS and certificate
+    question: How do I verify that my custom domain's DNS and certificate are correct?
+  phrasing_ops: 7
   slug: scalar-mcp-servers-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The OAuth API from Scalar — 7 operation(s) for oauth.
   name: Scalar OAuth API
+  phrasing_intents:
+  - id: postOauthRequests
+    intent: Start an OAuth authorization request
+    question: How do I begin an OAuth flow for a client?
+  - id: getOauthRequestsUid
+    intent: Read a pending OAuth request
+    question: What scopes is a pending OAuth request asking for?
+  - id: postOauthRequestsUidDecision
+    intent: Approve or deny an OAuth request
+    question: How do I approve a client's OAuth request?
+  - id: postOauthToken
+    intent: Exchange a code or rotate a refresh token
+    question: How do I exchange an authorization code for an access token?
+  - id: postOauthRevoke
+    intent: Revoke a refresh token
+    question: How do I revoke a refresh token?
+  - id: postTeamsOauthClients
+    intent: Register an OAuth app for the team
+    question: How do I register a new OAuth app for my team?
+  - id: getTeamsOauthClients
+    intent: List OAuth apps registered to the team
+    question: Which OAuth apps has my team registered?
+  - id: deleteTeamsOauthClientsUid
+    intent: Delete an OAuth app and revoke its grants
+    question: How do I delete an OAuth app and revoke all user grants?
+  phrasing_ops: 8
   slug: scalar-oauth-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The registry-git API from Scalar — 11 operation(s) for registry-git.
   name: Scalar Registry Git API
+  phrasing_intents:
+  - id: patchRegistryGitAssetNamespaceSlugConfig
+    intent: Change a registry resource's git publish settings
+    question: How do I make a registry resource publish automatically when its git branch is pushed to?
+  - id: getRegistryGitAssetNamespaceSlugHistory
+    intent: Get raw git history of a registry resource
+    question: What git commits have been made to a registry resource over time?
+  - id: getRegistryGitAssetNamespaceSlugPublishes
+    intent: List a registry resource's git publishes
+    question: Which git commits have been published to a registry resource?
+  - id: getRegistryGitAssetNamespaceSlugSource
+    intent: Get a registry resource's authoring source
+    question: Where is the authoring source of a registry resource, with its linked repo resolved?
+  - id: getRegistryGitAssetNamespaceSlugBranches
+    intent: List branches of a registry resource's repo
+    question: Which branches exist in the linked repository of a registry resource?
+  - id: postRegistryGitAssetNamespaceSlugBranches
+    intent: Create a branch on a registry resource's repo
+    question: How do I create a new branch in the linked repository of a registry resource?
+  - id: getRegistryGitAssetNamespaceSlugFile
+    intent: Read a registry resource's canonical file
+    question: What does the canonical file of a registry resource contain at a given commit?
+  - id: postRegistryGitAssetNamespaceSlugPublish
+    intent: Publish a registry resource from a git commit
+    question: How do I publish a registry resource from a specific git commit?
+  phrasing_ops: 12
   slug: scalar-registry-git-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: The user-info-hooks API from Scalar — 2 operation(s) for user-info-hooks.
   name: Scalar User Info Hooks API
+  phrasing_intents:
+  - id: getDocsProjectUidUserInfoHook
+    intent: Check personalization status for a docs project
+    question: Is personalization enabled for a docs project?
+  - id: postDocsProjectUserInfoHookRotateSecret
+    intent: Rotate the user info hook signing secret
+    question: How do I rotate the user info hook signing secret for a docs project?
+  phrasing_ops: 2
   slug: scalar-user-info-hooks-api
 - baseURL: https://api.scalar.com/core
   baseurl_source: spec
   description: Register endpoints for platform events, and inspect what was delivered to them.
   name: Scalar Webhooks API
+  phrasing_intents:
+  - id: postV1Webhooks
+    intent: Subscribe a URL to receive events
+    question: How do I get webhook events delivered to my server?
+  - id: patchV1WebhooksUid
+    intent: Update a webhook subscription
+    question: How do I change the URL a webhook posts to?
+  - id: deleteV1WebhooksUid
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending events?
+  - id: postV1WebhooksUidSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  - id: getV1WebhooksDeliveryCounts
+    intent: Count successful webhook deliveries
+    question: Which of my webhooks have delivered successfully?
+  - id: getV1WebhooksUidDeliveries
+    intent: List a webhook's delivery attempts
+    question: Did my webhook deliver recently?
+  - id: postV1WebhooksUidTest
+    intent: Send a test event to a webhook
+    question: How do I check that a webhook is working?
+  phrasing_ops: 7
   slug: scalar-webhooks-api
 artifact_total: 137
 asyncapis:
@@ -556,6 +1128,36 @@ common:
   title: ''
   type: Documentation
   url: https://guides.scalar.com
+- group: commercial
+  href: https://artifacts.apis.io/scalar/terms/scalar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scalar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scalar/privacy/scalar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scalar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scalar/compliance/scalar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scalar-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scalar/eligibility/scalar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scalar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scalar/ai-preferences/scalar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scalar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scalar/data-license/scalar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scalar-data-license.yml
 created: '2025-01-08'
 description: Scalar is an open-source API platform built around the OpenAPI standard. It provides API documentation (API References), an offline-first API client, a centralized API registry for managing OpenAPI documents, JSON schemas and Spectral rules, and automated SDK generation for TypeScript, Python, Go, PHP, Java, and Ruby. Used by teams at SmartBear, Microsoft ASP.NET, and 30+ framework ecosystems including Express, FastAPI, NestJS, and Spring Boot. The platform has 14.9k GitHub stars and is MIT licensed. Scalar is backed by a strong open-source community and positions itself as the modern, open alternative to Swagger UI and Postman.
 examples:
@@ -755,7 +1357,7 @@ overview: 'Scalar publishes 2 API contracts indexed on the [APIs.io](https://api
   The Scalar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Scalar''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 47 more developer resources.'
+  Scalar''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 53 more developer resources.'
 plans:
 - name: Scalar Plans Pricing
   plan_count: 6
@@ -806,23 +1408,40 @@ rules:
   slug: scalar-scalar-spectral-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 77.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.98
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 49
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 74.8
-    developer_ergonomics: 64.9
-    discoverability: 67.5
-    operational_transparency: 47.4
-  previous_composite: 76.6
+    contract_quality: 77.2
+    developer_ergonomics: 73.2
+    discoverability: 78.3
+    operational_transparency: 57.1
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -842,10 +1461,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

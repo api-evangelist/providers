@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
-  name: Circle Community Agentic Access
+  name: Circle Agentic Access
   operation_count: 69
   slug: circle-community-agentic-access
   summary_line: 69 operations · 38 acting
@@ -57,36 +61,197 @@ apis:
   baseurl_source: declared
   description: Course sections, lessons, and progress.
   name: Circle Admin - Courses API
+  phrasing_intents:
+  - id: getApiAdminV2CourseSections
+    intent: List course sections
+    question: What sections make up a course?
+  - id: postApiAdminV2CourseSections
+    intent: Create a course section
+    question: How do I add a new section to a course?
+  - id: getApiAdminV2CourseLessons
+    intent: List course lessons
+    question: Which lessons are in a course?
+  - id: postApiAdminV2CourseLessons
+    intent: Create a course lesson
+    question: How do I add a lesson to a course?
+  - id: getApiAdminV2CourseLessonsById
+    intent: Get a course lesson
+    question: What is the title and content of one lesson?
+  - id: patchApiAdminV2CourseLessonsById
+    intent: Update a course lesson
+    question: How do I edit the title or content of a lesson?
+  - id: deleteApiAdminV2CourseLessonsById
+    intent: Delete a course lesson
+    question: How do I remove a lesson from a course?
+  - id: putApiAdminV2CourseLessonProgress
+    intent: Set a member's course progress
+    question: How do I mark a member's progress on a course lesson?
+  phrasing_ops: 8
   slug: circle-community-admin-courses-api
 - baseURL: https://app.circle.so/api/admin/v2
   baseurl_source: declared
   description: Events and event attendees.
   name: Circle Admin - Events API
+  phrasing_intents:
+  - id: getApiAdminV2Events
+    intent: List events
+    question: What events have been created in my Circle community?
+  - id: postApiAdminV2Events
+    intent: Create an event
+    question: How do I create a new event for my community?
+  - id: getApiAdminV2EventsById
+    intent: Retrieve an event
+    question: How do I look up one event by its ID?
+  - id: putApiAdminV2EventsById
+    intent: Update an event
+    question: How do I edit an existing event?
+  - id: deleteApiAdminV2EventsById
+    intent: Delete an event
+    question: How do I delete an event I no longer need?
+  - id: getApiAdminV2EventAttendees
+    intent: List event attendees
+    question: Who is signed up for my events?
+  - id: postApiAdminV2EventAttendees
+    intent: Add an event attendee
+    question: How do I add someone to an event?
+  - id: deleteApiAdminV2EventAttendees
+    intent: Remove an event attendee
+    question: How do I remove someone from an event?
+  phrasing_ops: 8
   slug: circle-community-admin-events-api
 - baseURL: https://app.circle.so/api/admin/v2
   baseurl_source: declared
   description: Admin-authenticated community member management.
   name: Circle Admin - Members API
+  phrasing_intents:
+  - id: getApiAdminV2CommunityMembers
+    intent: List community members
+    question: Who are the members of my Circle community?
+  - id: postApiAdminV2CommunityMembers
+    intent: Invite or create a community member
+    question: How do I invite a new member to my community?
+  - id: getApiAdminV2CommunityMembersSearch
+    intent: Search community members
+    question: Can I search members by name or email?
+  - id: getApiAdminV2CommunityMembersById
+    intent: Retrieve a community member
+    question: What are the details of one community member?
+  - id: putApiAdminV2CommunityMembersById
+    intent: Update a community member
+    question: Can I change a member's profile details?
+  - id: deleteApiAdminV2CommunityMembersById
+    intent: Delete a community member
+    question: How do I remove a member from my community?
+  - id: putApiAdminV2CommunityMembersByIdBanMember
+    intent: Ban a community member
+    question: How do I ban a member from the community?
+  - id: getApiAdminV2MemberTags
+    intent: List member tags
+    question: What tags are used on members?
+  phrasing_ops: 12
   slug: circle-community-admin-members-api
 - baseURL: https://app.circle.so/api/admin/v2
   baseurl_source: declared
   description: Posts, comments, and topics.
   name: Circle Admin - Posts API
+  phrasing_intents:
+  - id: getApiAdminV2Posts
+    intent: List posts
+    question: Which posts are published on my Circle site?
+  - id: postApiAdminV2Posts
+    intent: Create a post
+    question: How do I create a new post for my members?
+  - id: getApiAdminV2PostsById
+    intent: Retrieve a post
+    question: How do I fetch one post by its ID?
+  - id: putApiAdminV2PostsById
+    intent: Update or move a post
+    question: Can I edit an existing post?
+  - id: deleteApiAdminV2PostsById
+    intent: Delete a post
+    question: How do I delete a post?
+  - id: getApiAdminV2PostsByPostIdSummary
+    intent: Get an AI summary of a post
+    question: Can Circle generate a short summary of a long post?
+  - id: getApiAdminV2Comments
+    intent: List all comments
+    question: Which comments have been posted in the community?
+  - id: postApiAdminV2Comments
+    intent: Create a comment
+    question: How do I add a comment to a post?
+  phrasing_ops: 12
   slug: circle-community-admin-posts-api
 - baseURL: https://app.circle.so/api/admin/v2
   baseurl_source: declared
   description: Spaces, space groups, and their memberships.
   name: Circle Admin - Spaces API
+  phrasing_intents:
+  - id: getApiAdminV2Spaces
+    intent: List spaces
+    question: Which spaces exist in my Circle admin?
+  - id: postApiAdminV2Spaces
+    intent: Create a space
+    question: How do I create a new space?
+  - id: getApiAdminV2SpacesById
+    intent: Retrieve a space
+    question: How do I look up one space by ID?
+  - id: putApiAdminV2SpacesById
+    intent: Update a space
+    question: Can I rename or edit an existing space?
+  - id: deleteApiAdminV2SpacesById
+    intent: Delete a space
+    question: How do I delete a space?
+  - id: getApiAdminV2SpaceGroups
+    intent: List space groups
+    question: Which space groups are set up?
+  - id: postApiAdminV2SpaceGroups
+    intent: Create a space group
+    question: How do I create a space group?
+  - id: getApiAdminV2SpaceMembers
+    intent: List space members
+    question: Who are the members of my spaces?
+  phrasing_ops: 10
   slug: circle-community-admin-spaces-api
 - baseURL: https://app.circle.so/api/admin/v2
   baseurl_source: declared
   description: Member JWT token exchange for the Headless Member API.
   name: Circle Headless - Auth API
+  phrasing_intents:
+  - id: postApiV1HeadlessAuthToken
+    intent: Exchange a headless auth token for a member JWT
+    question: How do I turn a headless auth token into a member access token?
+  phrasing_ops: 1
   slug: circle-community-headless-auth-api
 - baseURL: https://app.circle.so/api/admin/v2
   baseurl_source: declared
   description: Member-authenticated experience endpoints.
   name: Circle Headless - Member API
+  phrasing_intents:
+  - id: getApiHeadlessV1Home
+    intent: Get the member home feed
+    question: What's on my Circle member home feed?
+  - id: getApiHeadlessV1Spaces
+    intent: List spaces visible to the member
+    question: Which Circle spaces can I see?
+  - id: postApiHeadlessV1SpacesByIdJoin
+    intent: Join a Circle space
+    question: How do I join a Circle space?
+  - id: getApiHeadlessV1SpacesBySpaceIdPosts
+    intent: List posts in a space
+    question: What posts are in a Circle space?
+  - id: postApiHeadlessV1SpacesBySpaceIdPosts
+    intent: Create a post in a space
+    question: How do I post in a Circle space?
+  - id: getApiHeadlessV1PostsByPostIdComments
+    intent: List comments on a post
+    question: What comments have been left on a post?
+  - id: postApiHeadlessV1PostsByPostIdComments
+    intent: Comment on a post
+    question: How do I reply to a post?
+  - id: postApiHeadlessV1PostsByPostIdUserLikes
+    intent: Like a post
+    question: How do I like a post?
+  phrasing_ops: 18
   slug: circle-community-headless-member-api
 artifact_total: 25
 asyncapis:
@@ -180,7 +345,7 @@ description: 'Circle (circle.so) is an all-in-one community platform for creator
 finops:
 - has_sources: true
   method: generated
-  name: Circle Community Finops
+  name: Circle Finops
   primary_unit: ''
   service_category: Community and Collaboration
   slug: circle-community-finops
@@ -195,7 +360,7 @@ modified: '2026-10-06'
 name: Circle
 nav: Providers
 network: true
-overview: 'Circle publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Realtime WebSocket API, Admin - Courses API, Admin - Events API, and 5 more. Tagged areas include Community, Creators, Courses, Membership, and Event.
+overview: 'Circle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Realtime WebSocket API, Admin - Courses API, Admin - Events API, and 5 more. Tagged areas include Community, Creators, Courses, Membership, and Event.
 
 
   The Circle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -203,13 +368,13 @@ overview: 'Circle publishes 8 API contracts indexed on the [APIs.io](https://api
 
   Circle''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Circle Community Plans Pricing
+- name: Circle Plans Pricing
   plan_count: 4
   slug: circle-community-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Circle Community Rate Limits
+  name: Circle Rate Limits
   slug: circle-community-rate-limits
 rules:
 - authorship: generated
@@ -226,9 +391,26 @@ rules:
   slug: circle-community-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.48
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -236,13 +418,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
     contract_quality: 56.3
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 30.1
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +438,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -266,11 +448,11 @@ score:
 screenshot: https://apis.io/screenshots/circle-community/circle-community-2026-07-25T205412.png
 security:
 - kind: authentication
-  name: Circle Community Authentication
+  name: Circle Authentication
   slug: circle-community-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Circle Community Domain Security
+  name: Circle Domain Security
   slug: circle-community-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: circle-community

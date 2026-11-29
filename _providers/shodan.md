@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -55,76 +59,264 @@ apis:
   baseurl_source: declared
   description: Account, profile, and API plan information.
   name: Shodan Account API
+  phrasing_intents:
+  - id: getAccountProfile
+    intent: Get my Shodan account profile
+    question: What account details are on file for my API key?
+  - id: getApiInfo
+    intent: Check my API plan and credits
+    question: How many API query and scan credits do I have left?
+  phrasing_ops: 2
   slug: shodan-account-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Enterprise bulk data exports.
   name: Shodan Bulk Data API
+  phrasing_intents:
+  - id: listBulkDatasets
+    intent: List bulk data sets
+    question: Which bulk data sets are available to my account?
+  - id: listBulkDatasetFiles
+    intent: List files in a bulk data set
+    question: What files are in a bulk data set?
+  phrasing_ops: 2
   slug: shodan-bulk-data-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://cvedb.shodan.io
+  baseurl_source: contract
   description: The CPE API from Shodan — 1 operation(s) for cpe.
   name: Shodan CPE API
+  phrasing_intents:
+  - id: searchCpes
+    intent: Search CPEs for a product
+    question: What CPE 2.3 entries match a product name?
+  phrasing_ops: 1
   slug: shodan-cpe-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://cvedb.shodan.io
+  baseurl_source: contract
+  conformant_ops: 0
   description: The CVE API from Shodan — 2 operation(s) for cve.
   name: Shodan CVE API
+  phrasing_intents:
+  - id: getCve
+    intent: Get a CVE's details
+    question: What is the CVSS score and description of a CVE?
+  - id: searchCves
+    intent: Search the CVE catalog
+    question: Which known-exploited vulnerabilities affect a specific product?
+  phrasing_ops: 2
   slug: shodan-cve-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Browse and search saved Shodan queries.
   name: Shodan Directory API
+  phrasing_intents:
+  - id: listSavedQueries
+    intent: Browse the saved queries directory
+    question: Which saved queries have other users shared in the Shodan community?
+  - id: searchSavedQueries
+    intent: Search the saved queries directory
+    question: How do I find saved queries that match a particular search term?
+  - id: listSavedQueryTags
+    intent: List popular saved query tags
+    question: What tags are most commonly used on saved queries?
+  phrasing_ops: 3
   slug: shodan-directory-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Forward, reverse, and domain DNS lookups.
   name: Shodan DNS API
+  phrasing_intents:
+  - id: getDomainDns
+    intent: Look up DNS records for a domain
+    question: What subdomains and DNS records are known for a domain?
+  - id: resolveHostnames
+    intent: Resolve hostnames to IP addresses
+    question: How do I find the IP addresses behind a list of hostnames?
+  - id: reverseDnsLookup
+    intent: Look up hostnames for IP addresses
+    question: Which hostnames resolve to a given IP address?
+  phrasing_ops: 3
   slug: shodan-dns-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://internetdb.shodan.io
+  baseurl_source: contract
   description: The InternetDB API from Shodan — 1 operation(s) for internetdb.
   name: Shodan InternetDB API
+  phrasing_intents:
+  - id: getInternetDbHost
+    intent: Look up an IP's ports, CPEs and CVEs
+    question: Which open ports and known CVEs does a given IP have?
+  phrasing_ops: 1
   slug: shodan-internetdb-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Create and manage alerts on monitored IP ranges.
   name: Shodan Network Alerts API
+  phrasing_intents:
+  - id: createAlert
+    intent: Create a network alert on IP ranges
+    question: How do I get an alert when Shodan finds a new device in a range I own?
+  - id: listAlerts
+    intent: List my network alerts
+    question: Which network alerts have I created?
+  - id: getAlert
+    intent: Get a network alert
+    question: What filters does a particular network alert use?
+  - id: updateAlert
+    intent: Change a network alert's IP ranges or name
+    question: Can I add another IP range to an existing network alert?
+  - id: deleteAlert
+    intent: Delete a network alert
+    question: How do I stop getting alerts for an IP range I no longer own?
+  - id: listAlertTriggers
+    intent: List the triggers a network alert can use
+    question: Which triggers can I turn on for a network alert?
+  - id: enableAlertTrigger
+    intent: Turn on a trigger on a network alert
+    question: How do I start getting notified when a new device appears in an alert range?
+  - id: disableAlertTrigger
+    intent: Turn off a trigger on a network alert
+    question: How do I stop a network alert from watching for a particular trigger?
+  phrasing_ops: 8
   slug: shodan-network-alerts-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Manage notification providers used by alerts.
   name: Shodan Notifiers API
+  phrasing_intents:
+  - id: listNotifiers
+    intent: List my alert notifiers
+    question: Which alert notifiers have I set up?
+  - id: createNotifier
+    intent: Create an alert notifier
+    question: How do I get alerts sent to my email or Slack when a new vulnerability is found?
+  - id: listNotifierProviders
+    intent: List notification provider types
+    question: Which notification providers can I use for alerts?
+  - id: getNotifier
+    intent: Get an alert notifier
+    question: How do I see the configuration of one of my notifiers?
+  - id: updateNotifier
+    intent: Update an alert notifier
+    question: How do I change the provider or args of an existing notifier?
+  - id: deleteNotifier
+    intent: Delete an alert notifier
+    question: How do I stop getting alerts by removing a notifier?
+  phrasing_ops: 6
   slug: shodan-notifiers-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Request crawls of specific IPs, netblocks, or the entire Internet.
   name: Shodan On-Demand Scanning API
+  phrasing_intents:
+  - id: listPorts
+    intent: List ports Shodan crawls
+    question: Which ports does Shodan crawl on the Internet?
+  - id: listProtocols
+    intent: List protocols for on-demand scans
+    question: Which protocols can I use in an on-demand scan?
+  - id: createScan
+    intent: Crawl an IP or netblock
+    question: How do I get Shodan to crawl a specific IP or CIDR range?
+  - id: createInternetScan
+    intent: Scan the Internet for a port
+    question: Can I scan the whole Internet for a single port?
+  - id: listScans
+    intent: List on-demand scans
+    question: Which on-demand scans have I submitted?
+  - id: getScan
+    intent: Check an on-demand scan's status
+    question: Has my on-demand scan finished yet?
+  phrasing_ops: 6
   slug: shodan-on-demand-scanning-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Enterprise organization management.
   name: Shodan Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization's details
+    question: Which organization is my API key part of?
+  - id: addOrganizationMember
+    intent: Add a user to my organization
+    question: How do I add a colleague to my organization?
+  - id: removeOrganizationMember
+    intent: Remove a user from my organization
+    question: How do I remove someone from my organization?
+  phrasing_ops: 3
   slug: shodan-organization-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Search and lookup endpoints for indexed devices.
   name: Shodan Search Methods API
+  phrasing_intents:
+  - id: getHost
+    intent: Get information about a host
+    question: What services are running on a given IP address?
+  - id: getHostCount
+    intent: Count how many hosts match a search
+    question: How many hosts match a particular search query?
+  - id: searchHosts
+    intent: Search the Shodan Internet database
+    question: How do I find devices on the Internet that match a search?
+  - id: listSearchFacets
+    intent: List facets for summarizing searches
+    question: Which facets can I use to summarize search results?
+  - id: listSearchFilters
+    intent: List filters for searching
+    question: What filters can I use when searching Shodan?
+  - id: tokenizeSearchQuery
+    intent: Break a search query into tokens
+    question: How do I see which filters and tokens make up a search query?
+  phrasing_ops: 6
   slug: shodan-search-methods-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://stream.shodan.io
+  baseurl_source: contract
   description: The Streaming API from Shodan — 5 operation(s) for streaming.
   name: Shodan Streaming API
+  phrasing_intents:
+  - id: streamBanners
+    intent: Stream every banner Shodan collects
+    question: How do I get every banner Shodan sees in real time?
+  - id: streamBannersByAsn
+    intent: Stream banners for an ASN
+    question: How do I stream banners from a specific autonomous system?
+  - id: streamBannersByCountry
+    intent: Stream banners for a country
+    question: How do I stream banners from a particular country?
+  - id: streamBannersByPort
+    intent: Stream banners for a port
+    question: How do I stream banners on a specific port?
+  - id: streamBannersByVuln
+    intent: Stream banners for a vulnerability
+    question: How do I stream banners that match a CVE?
+  phrasing_ops: 5
   slug: shodan-streaming-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://trends.shodan.io
+  baseurl_source: contract
   description: The Trends API from Shodan — 1 operation(s) for trends.
   name: Shodan Trends API
+  phrasing_intents:
+  - id: searchTrends
+    intent: Search historical trends
+    question: How many devices matched a search query each month over the last year?
+  phrasing_ops: 1
   slug: shodan-trends-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Helper endpoints for HTTP headers and IP detection.
   name: Shodan Utility API
+  phrasing_intents:
+  - id: getHttpHeaders
+    intent: See the HTTP headers Shodan sees
+    question: What HTTP headers does Shodan see when I request a page?
+  - id: getMyIp
+    intent: Find the IP my request comes from
+    question: Which IP address does Shodan see as my client IP?
+  phrasing_ops: 2
   slug: shodan-utility-api
 arazzos:
 - description: Pull the account profile, API plan limits, and the client's own IP.
@@ -752,7 +944,7 @@ modified: '2026-05-30'
 name: Shodan
 nav: Providers
 network: true
-overview: 'Shodan publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Bulk Data API, CPE API, and 12 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
+overview: 'Shodan publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Bulk Data API, CPE API, and 12 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
 
 
   The Shodan catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -809,28 +1001,51 @@ rules:
   slug: shodan-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.36
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 74.0
+    contract_quality: 75.8
     developer_ergonomics: 85.7
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     contracts:
@@ -843,9 +1058,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -1,0 +1,283 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Search and sync job postings collected from employers' own job sources, with company records.
+  name: Jobs API
+  slug: jobs-api
+artifact_total: 6
+common:
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://headcountlabs.com/docs/api-reference/
+- group: commercial
+  href: https://artifacts.apis.io/headcountlabs-com/plans/headcountlabs-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/headcountlabs-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/headcountlabs-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/headcountlabs-com/cli/headcountlabs-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/headcountlabs-com-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/headcountlabs-com/changelog/headcountlabs-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/headcountlabs-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/headcountlabs-com/conventions/headcountlabs-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/headcountlabs-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/headcountlabs-com/authentication/headcountlabs-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/headcountlabs-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/headcountlabs-com/conformance/headcountlabs-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/headcountlabs-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/headcountlabs-com/llms/headcountlabs-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/headcountlabs-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/headcountlabs-com/well-known/headcountlabs-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/headcountlabs-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/headcountlabs-com/well-known/headcountlabs-com-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/headcountlabs-com-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/headcountlabs-com/well-known/headcountlabs-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/headcountlabs-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/headcountlabs-com/hosts/headcountlabs-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/headcountlabs-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/headcountlabs-com/vendors/headcountlabs-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/headcountlabs-com-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://headcountlabs.com/status/
+- group: auth
+  title: ''
+  type: Security
+  url: https://headcountlabs.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://headcountlabs.com/privacy/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://headcountlabs.com/changelog/
+- group: start
+  title: ''
+  type: Login
+  url: https://api.headcountlabs.com/data/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.headcountlabs.com</code
+- group: auth
+  href: https://artifacts.apis.io/headcountlabs-com/security/headcountlabs-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/headcountlabs-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/headcountlabs-com/security/headcountlabs-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/headcountlabs-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://headcountlabs.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://headcountlabs.com/docs/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://headcountlabs.com/docs/getting-started/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://headcountlabs.com/pricing/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://headcountlabs.com/terms/
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: null
+    url: https://headcountlabs.com/openapi
+  - status: null
+    url: https://api.headcountlabs.com/openapi
+  - status: 401
+    url: https://api.headcountlabs.com/mcp
+  - status: 200
+    url: https://headcountlabs.com/
+  reason: partner-login
+  state: gated
+created: '2026-11-11'
+description: Headcount Labs provides a Jobs API and MCP server offering access to over 9 million open job listings, with 100,000 records available for free each month. The service aggregates and cleans job data from company career pages, enabling search, analysis, and reuse via a robust API. It aims to unlock the world’s job market for developers and analysts, delivering high-quality, up-to-date job information.
+image: https://headcountlabs.com/og-image.png
+layout: provider
+modified: '2026-11-11'
+name: Headcount Labs
+nav: Providers
+network: true
+overview: 'Headcount Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Job, Data, Recruiting, and Employment.
+
+
+  Headcount Labs'' developer surface includes API reference, CLI, changelog, authentication, documentation, getting-started guide, pricing, and 20 more developer resources.'
+plans:
+- name: Headcount Labs Plans Pricing
+  plan_count: 2
+  slug: headcountlabs-com-plans-pricing
+random_paper: 21
+score:
+  band: thin
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 18.8
+      score: 30.4
+      weight: 0.15
+    base: 36.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.09
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 53.2
+    contract_governance: 4.5
+    contract_quality: 0.0
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.1
+  provenance:
+    conformance: derived
+    mcp: unknown
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: weak_tags
+    regime: Employment & Payroll
+    regime_id: employment_payroll
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Headcount Labs Authentication
+  slug: headcountlabs-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Headcount Labs Domain Security
+  slug: headcountlabs-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Headcount Labs Vulnerability Disclosure
+  slug: headcountlabs-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: getting-started
+  slug: headcountlabs-com-getting-started
+slug: headcountlabs-com
+tags:
+- Job
+- Data
+- Recruiting
+- Employment
+website: https://headcountlabs.com/
+---

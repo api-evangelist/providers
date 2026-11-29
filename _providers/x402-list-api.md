@@ -17,21 +17,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://x402-list.com/api/v1
@@ -52,41 +57,49 @@ apis:
   slug: x402-list-api-assess-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Change events detected on the live x402 wire: payTo rotations, price moves, and schema changes'
   name: x402 List API Changes API
   slug: x402-list-api-changes-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Access monitoring check logs - the raw heartbeat of the x402 ecosystem
   name: x402 List API Checks API
   slug: x402-list-api-checks-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Independently on-chain-verified USDC settlement volume per x402 facilitator (multi-chain)
   name: x402 List API Facilitators API
   slug: x402-list-api-facilitators-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Rank the best x402 service(s) for a need (the public HTTP recommender)
   name: x402 List API Recommender API
   slug: x402-list-api-recommender-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Reference data: supported networks, categories, and service tags'
   name: x402 List API Reference API
   slug: x402-list-api-reference-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 8
   description: Browse and query x402 services, their endpoints, uptime, and pricing
   name: x402 List API Services API
   slug: x402-list-api-services-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Aggregate statistics about the x402 ecosystem
   name: x402 List API Stats API
   slug: x402-list-api-stats-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Get a quick health overview of all monitored services
   name: x402 List API Status API
   slug: x402-list-api-status-api
@@ -205,12 +218,22 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/mcccsm/x402-list-mcp
+- group: commercial
+  href: https://artifacts.apis.io/x402-list-api/terms/x402-list-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/x402-list-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/x402-list-api/privacy/x402-list-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/x402-list-api-privacy-policy.yml
 created: '2026-09-02'
 description: An open, machine-readable, live-monitored directory of services that accept x402 protocol payments (HTTP 402 Payment Required). Self-described as agent-first, it exposes service listings, uptime metrics, pricing, facilitator settlement data, and rankings as JSON for autonomous agents, aggregators, and integrations.
 finops:
 - has_sources: true
   method: derived
-  name: X402 List Api Finops
+  name: x402 List API Finops
   primary_unit: submission
   service_category: ''
   slug: x402-list-api-finops
@@ -225,21 +248,21 @@ modified: '2026-10-06'
 name: x402 List API
 nav: Providers
 network: true
-overview: 'x402 List API publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assess API, Changes API, Checks API, and 8 more. Tagged areas include x402, Cryptocurrency, 402, Agentic Payments, and API Directory.
+overview: 'x402 List API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Assess API, Changes API, Checks API, and 8 more. Tagged areas include x402, Cryptocurrency, 402, Agentic Payments, and API Directory.
 
 
   The x402 List API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  x402 List API''s developer surface includes engineering blog, support, and 21 more developer resources.'
+  x402 List API''s developer surface includes engineering blog, support, and 23 more developer resources.'
 plans:
-- name: X402 List Api Plans Pricing
+- name: x402 List API Plans Pricing
   plan_count: 6
   slug: x402-list-api-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: X402 List Api Rate Limits
+  name: x402 List API Rate Limits
   slug: x402-list-api-rate-limits
 rules:
 - authorship: unmarked
@@ -256,23 +279,40 @@ rules:
   slug: x402-list-api-spectral
 score:
   band: strong
-  composite: 59.9
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.73
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 63.8
     catalog_earned_first_party: 20.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 66.0
     contract_governance: 15.9
-    contract_quality: 56.5
+    contract_quality: 64.4
     developer_ergonomics: 58.9
-    discoverability: 85.0
-    operational_transparency: 68.4
-  previous_composite: 58.5
+    discoverability: 91.7
+    operational_transparency: 61.9
+  previous_composite: 60.7
   provenance:
     conformance: derived
     contracts:
@@ -288,8 +328,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -297,15 +337,15 @@ score:
 screenshot: https://apis.io/screenshots/x402-list-api/x402-list-api-2026-10-11T194809.png
 security:
 - kind: authentication
-  name: X402 List Api Authentication
+  name: x402 List API Authentication
   slug: x402-list-api-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: X402 List Api Domain Security
+  name: x402 List API Domain Security
   slug: x402-list-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: X402 List Api Vulnerability Disclosure
+  name: x402 List API Vulnerability Disclosure
   slug: x402-list-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

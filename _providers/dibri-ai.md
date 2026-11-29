@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://dibri.ai/api/v1
@@ -50,7 +54,7 @@ apis:
   description: 'Dibri REST API: POST /api/v1/agent/query sends one question with an agent bearer token and returns an answer built only from the vault''s approved documents, with sources, a 0-100 confidence score, or '
   name: Dibri API
   slug: dibri-ai-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: operate
   href: https://artifacts.apis.io/dibri-ai/rate-limits/dibri-ai-rate-limits.yml
@@ -195,8 +199,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dibri.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/dibri-ai/terms/dibri-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dibri-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dibri-ai/privacy/dibri-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dibri-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dibri-ai/eligibility/dibri-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dibri-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dibri-ai/ai-preferences/dibri-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dibri-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dibri-ai/data-license/dibri-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dibri-ai-data-license.yml
 created: '2026-11-05'
 description: 'Dibri (styled DIBRI), operated by Exhort Technologies LLC, a Wisconsin limited liability company, offers verified knowledge for AI agents: a source of truth an AI support agent checks before it answers. Answers are built only from documents the organization approved, returned with sources and a 0-100 confidence score, or as a clear refusal the agent can hand to a human. It is delivered through a REST API (POST /api/v1/agent/query with an agent bearer token) and an MCP server, plus a website widget, hosted agent pages and a team app, with 100 free answers a month.'
+finops:
+- has_sources: true
+  method: derived
+  name: Dibri Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dibri-ai-finops
+  template: false
 json_schemas:
 - name: PostApiV1AgentQueryRequest
   property_count: 1
@@ -221,15 +258,15 @@ overview: 'Dibri is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Dibri catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dibri''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, signup flow, and 24 more developer resources.'
+  Dibri''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, signup flow, and 29 more developer resources.'
 plans:
-- name: Dibri Ai Plans Pricing
+- name: Dibri Plans Pricing
   plan_count: 5
   slug: dibri-ai-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 4
-  name: Dibri Ai Rate Limits
+  name: Dibri Rate Limits
   slug: dibri-ai-rate-limits
 rules:
 - authorship: generated
@@ -246,21 +283,40 @@ rules:
   slug: dibri-ai-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 46.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.39
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 75.2
+    artifact_dirs: 35
+    catalog_earned: 78.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 39.9
+    catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 19.0
+    contract_quality: 21.2
     developer_ergonomics: 56.5
-    discoverability: 61.7
-    operational_transparency: 31.6
+    discoverability: 65.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.1
   provenance:
     conformance: derived
     contracts:
@@ -275,20 +331,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dibri Ai Authentication
+  name: Dibri Authentication
   slug: dibri-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Dibri Ai Domain Security
+  name: Dibri Domain Security
   slug: dibri-ai-domain-security
   summary_line: TLSv1.3
 skill_count: 2

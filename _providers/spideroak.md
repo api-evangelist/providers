@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 6.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Aranya Client API is the library interface an application uses to talk to the Aranya daemon. It covers team creation, device onboarding and removal, role and permission management (including custo
@@ -194,12 +198,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/spideroak-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/spideroak/terms/spideroak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spideroak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spideroak/privacy/spideroak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spideroak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spideroak/compliance/spideroak-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spideroak-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spideroak/eligibility/spideroak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spideroak-eligibility.yml
 created: '2026-08-29'
 description: 'SpiderOak (SpiderOak, Inc. / SpiderOak Mission Systems) builds zero-trust access governance and secure data exchange software for defense, aerospace and commercial operators working in contested, disconnected, degraded, intermittent and low-bandwidth (DDIL) environments. Its developer surface is Aranya, the open-source access-governance and secure-data-exchange platform that also powers the commercial OrbitSecure product: a Rust client library, a long-running daemon, a domain-specific policy language with its own compiler and virtual machine, and Aranya Fast Channels (AFC) for buffer-based encryption without a transport. Aranya ships a public C API (a cbindgen-generated header with 111 public functions) and a Rust API published as 31 crates on crates.io, with documentation, specifications and a 57-term glossary on the Aranya Project docs site. SpiderOak also operates the legacy SpiderOak ONE no-knowledge encrypted backup product and Tactical Edge Cyber Services (TECS) consulting.'
 finops:
 - has_sources: true
   method: derived
-  name: Spideroak Finops
+  name: SpiderOak Finops
   primary_unit: ''
   service_category: ''
   slug: spideroak-finops
@@ -213,21 +237,32 @@ network: true
 overview: 'SpiderOak is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Zero Trust, Encryption, and Access Control.
 
 
-  SpiderOak''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  SpiderOak''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Spideroak Plans Pricing
+- name: SpiderOak Plans Pricing
   plan_count: 2
   slug: spideroak-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Spideroak Rate Limits
+  name: SpiderOak Rate Limits
   slug: spideroak-rate-limits
 score:
   band: developing
-  composite: 44.8
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 41.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.93
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 45.0
     catalog_earned_first_party: 13.0
     catalog_gap: 70.0
@@ -235,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 33.3
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 44.8
+    operational_transparency: 28.6
+  previous_composite: 44.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -257,8 +292,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -267,15 +302,15 @@ score:
 screenshot: https://apis.io/screenshots/spideroak/spideroak-2026-09-02T160426.png
 security:
 - kind: authentication
-  name: Spideroak Authentication
+  name: SpiderOak Authentication
   slug: spideroak-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Spideroak Domain Security
+  name: SpiderOak Domain Security
   slug: spideroak-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Spideroak Vulnerability Disclosure
+  name: SpiderOak Vulnerability Disclosure
   slug: spideroak-vulnerability-disclosure
   summary_line: Hackerone
 slug: spideroak

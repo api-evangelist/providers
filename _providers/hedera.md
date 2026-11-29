@@ -24,35 +24,40 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-06'
+  score: 59.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 1
   human_in_the_loop: 0
   name: Hedera Agentic Access
   operation_count: 48
   slug: hedera-agentic-access
-  summary_line: 48 operations · 2 acting
+  summary_line: 48 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The accounts object represents the information associated with an account entity and returns a list of account information.The accounts list endpoint is cached and not updated as frequently as the acc
   name: Hedera Accounts API
   slug: hedera-accounts-api
@@ -63,31 +68,37 @@ apis:
   slug: hedera-airdrops-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The balance object represents the balance of accounts on the Hedera network.
   name: Hedera Balances API
   slug: hedera-balances-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The blocks API from Hedera — 2 operation(s) for blocks.
   name: Hedera Blocks API
   slug: hedera-blocks-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The contracts objects represents the information associated with contract entities.The contracts list endpoint is cached and not updated as frequently as the contract lookup by a specific ID endpoint.
   name: Hedera Contracts API
   slug: hedera-contracts-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The network API from Hedera — 6 operation(s) for network.
   name: Hedera Network API
   slug: hedera-network-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The schedules object represents the information associated with a schedule entity.The schedules list endpoints is cached and not updated as frequently as the schedule lookup by a specific ID endpoint.
   name: Hedera Schedules API
   slug: hedera-schedules-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The tokens object represents the information associated with a token entity and returns a list of token information.The tokens list endpoint is cached and not updated as frequently as the token lookup
   name: Hedera Tokens API
   slug: hedera-tokens-api
@@ -98,6 +109,7 @@ apis:
   slug: hedera-topics-api
 - baseURL: https://mainnet.mirrornode.hedera.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The transaction object represents the transactions processed on the Hedera network.
   name: Hedera Transactions API
   slug: hedera-transactions-api
@@ -235,6 +247,26 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/hedera-dev/hedera-skills
+- group: commercial
+  href: https://artifacts.apis.io/hedera/terms/hedera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hedera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hedera/privacy/hedera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hedera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hedera/eligibility/hedera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hedera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hedera/data-license/hedera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hedera-data-license.yml
 created: '2026-06-13'
 description: Hedera is an enterprise-grade public distributed ledger platform built for the digital economy and governed by a council of leading global institutions. The Hedera Mirror Node REST API provides read-only access to historical network data including transactions, accounts, tokens, NFTs, smart contracts, consensus topics, blocks, schedules, and network-level information. The public API requires no authentication and supports mainnet, testnet, and previewnet environments.
 examples:
@@ -833,18 +865,18 @@ modified: '2026-07-12'
 name: Hedera
 nav: Providers
 network: true
-overview: 'Hedera publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Airdrops API, Balances API, and 7 more. Tagged areas include Hedera, Distributed Ledger, Blockchain, DLT, and Hashgraph.
+overview: 'Hedera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Airdrops API, Balances API, and 7 more. Tagged areas include Hedera, Distributed Ledger, Blockchain, DLT, and Hashgraph.
 
 
   The Hedera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hedera''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, status page, YouTube channel, and 18 more developer resources.'
+  Hedera''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, status page, YouTube channel, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Rate Limits
@@ -863,23 +895,40 @@ rules:
   slug: hedera-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 51.2
+    contract_quality: 60.7
     developer_ergonomics: 32.6
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 33.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     contracts:
@@ -893,9 +942,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.benchmarkminerals.com/v2
@@ -265,6 +269,31 @@ common:
   title: Subscription Plans
   type: Pricing
   url: https://www.benchmarkminerals.com/plans
+- group: commercial
+  href: https://artifacts.apis.io/benchmark-minerals/terms/benchmark-minerals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benchmark-minerals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benchmark-minerals/privacy/benchmark-minerals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benchmark-minerals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/benchmark-minerals/eligibility/benchmark-minerals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/benchmark-minerals-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/benchmark-minerals/ai-preferences/benchmark-minerals-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/benchmark-minerals-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/benchmark-minerals/data-license/benchmark-minerals-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benchmark-minerals-data-license.yml
 created: '2025-03-01'
 description: Benchmark Mineral Intelligence is the world's leading market intelligence and price reporting agency for the lithium-ion battery supply chain and energy transition materials. The company provides mine-to-grid supply chain data, price assessments, forecasts, and databases covering lithium, nickel, cobalt, graphite, batteries, electric vehicles, rare earths, and permanent magnets. Benchmark's proprietary price assessment methodologies are assured to Type 2 IOSCO standards. API access is available to subscribers for programmatic integration of price data, supply chain data, and market intelligence into business systems and analytics platforms.
 features:
@@ -303,18 +332,18 @@ modified: '2026-09-04'
 name: Benchmark Minerals
 nav: Providers
 network: true
-overview: 'Benchmark Minerals publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anodes API, Black Mass API, Cathodes API, and 11 more. Tagged areas include Batteries, Cobalt, Critical Minerals, Electric Vehicles, and Energy Transition.
+overview: 'Benchmark Minerals publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Anodes API, Black Mass API, Cathodes API, and 11 more. Tagged areas include Batteries, Cobalt, Critical Minerals, Electric Vehicles, and Energy Transition.
 
 
   The Benchmark Minerals catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Benchmark Minerals'' developer surface includes authentication, sandbox, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
+  Benchmark Minerals'' developer surface includes authentication, sandbox, documentation, API reference, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
 - name: Benchmark Minerals Plans Pricing
   plan_count: 3
   slug: benchmark-minerals-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Benchmark Minerals Rate Limits
@@ -339,23 +368,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.5
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 49.6
+    contract_quality: 56.9
     developer_ergonomics: 54.2
     discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 50.3
+    operational_transparency: 4.8
+  previous_composite: 51.4
   provenance:
     conformance: first-party
     contracts:
@@ -370,9 +416,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

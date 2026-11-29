@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An authorization-gated Model Context Protocol server operated by eSentire on its own API host. Every path under https://api.esentire.com/mcp/ answers 401 UNAUTHORIZED with an RFC 9728 challenge (`WWW-
@@ -173,6 +177,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/esentire-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/esentire/terms/esentire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/esentire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/esentire/privacy/esentire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/esentire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/esentire/compliance/esentire-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/esentire-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/esentire/eligibility/esentire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/esentire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/esentire/ai-preferences/esentire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/esentire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/esentire/data-license/esentire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/esentire-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: api.esentire.com fronts an Okta-issued OAuth MCP server and API that answer 403/401 anonymously, with no public OpenAPI, developer portal or reference; only the OAuth metadata and the www.esentire.com llms.txt are readable.
@@ -200,45 +234,56 @@ network: true
 overview: 'eSentire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Managed Detection and Response, and Threat Intelligence.
 
 
-  eSentire''s developer surface includes documentation, engineering blog, signup flow, and 24 more developer resources.'
+  eSentire''s developer surface includes documentation, engineering blog, signup flow, and 30 more developer resources.'
 plans:
-- name: Esentire Plans Pricing
+- name: eSentire Plans Pricing
   plan_count: 0
   slug: esentire-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Esentire Rate Limits
+  name: eSentire Rate Limits
   slug: esentire-rate-limits
 scopes:
-- name: Esentire Scopes
+- name: eSentire Scopes
   scope_count: 3
   slug: esentire-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 27.8
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 28.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.23
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 76.7
-    operational_transparency: 21.1
+    developer_ergonomics: 23.8
+    discoverability: 78.3
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 29.0
+  previous_composite: 31.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,19 +303,19 @@ score:
 screenshot: https://apis.io/screenshots/esentire/esentire-2026-09-02T145421.png
 security:
 - kind: authentication
-  name: Esentire Authentication
+  name: eSentire Authentication
   slug: esentire-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Esentire Domain Security
+  name: eSentire Domain Security
   slug: esentire-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Esentire Vulnerability Disclosure
+  name: eSentire Vulnerability Disclosure
   slug: esentire-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Esentire Trust Center
+  name: eSentire Trust Center
   slug: esentire-trust-center
   summary_line: SOC 2 Type II, ISO/IEC 27001:2022, ISO/IEC 27001:2013, PCI DSS 4.0.1, HIPAA, GDPR, CCPA, PIPEDA, DORA (EU Digital Operational Resilience Act), CIS Controls v8.1, Shared Assessments SIG
 slug: esentire

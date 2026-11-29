@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AI Habitat simulation framework for embodied AI research, including Habitat-Sim (high-performance 3D simulator) and Habitat-Lab (modular training library). Supports navigation, manipulation, and human
@@ -217,28 +221,28 @@ created: '2025-02-17'
 description: AI Habitat is an open-source simulation platform from Meta AI Research for embodied AI research. It provides high-performance 3D simulated environments for training and evaluating AI agents on navigation, manipulation, and human-robot collaboration tasks. Habitat-Sim delivers 10,000+ FPS simulation and Habitat-Lab provides a modular library for defining tasks, training agents, and running benchmarks.
 examples:
 - key_count: 5
-  name: Ai Habitat Agent Config Example
+  name: AI Habitat Agent Config Example
   slug: ai-habitat-agent-config-example
 - key_count: 4
-  name: Ai Habitat Agent Observation Example
+  name: AI Habitat Agent Observation Example
   slug: ai-habitat-agent-observation-example
 - key_count: 6
-  name: Ai Habitat Episode Example
+  name: AI Habitat Episode Example
   slug: ai-habitat-episode-example
 - key_count: 2
-  name: Ai Habitat Navigation Goal Example
+  name: AI Habitat Navigation Goal Example
   slug: ai-habitat-navigation-goal-example
 - key_count: 5
-  name: Ai Habitat Observation Example
+  name: AI Habitat Observation Example
   slug: ai-habitat-observation-example
 - key_count: 6
-  name: Ai Habitat Sensor Spec Example
+  name: AI Habitat Sensor Spec Example
   slug: ai-habitat-sensor-spec-example
 - key_count: 7
-  name: Ai Habitat Simulator Config Example
+  name: AI Habitat Simulator Config Example
   slug: ai-habitat-simulator-config-example
 - key_count: 5
-  name: Ai Habitat Task Config Example
+  name: AI Habitat Task Config Example
   slug: ai-habitat-task-config-example
 features:
 - description: Habitat-Sim achieves 10,000+ FPS on a single GPU and 8,000+ steps/second for robot simulation, enabling fast RL training.
@@ -264,7 +268,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Ai Habitat Finops
+  name: AI Habitat Finops
   primary_unit: request
   service_category: API
   slug: ai-habitat-finops
@@ -309,28 +313,28 @@ json_schemas:
   property_count: 5
   slug: ai-habitat-task-config
 json_structures:
-- name: Ai Habitat Agent Config Structure
+- name: AI Habitat Agent Config Structure
   property_count: 5
   slug: ai-habitat-agent-config-structure
-- name: Ai Habitat Agent Observation Structure
+- name: AI Habitat Agent Observation Structure
   property_count: 4
   slug: ai-habitat-agent-observation-structure
-- name: Ai Habitat Episode Structure
+- name: AI Habitat Episode Structure
   property_count: 6
   slug: ai-habitat-episode-structure
-- name: Ai Habitat Navigation Goal Structure
+- name: AI Habitat Navigation Goal Structure
   property_count: 2
   slug: ai-habitat-navigation-goal-structure
-- name: Ai Habitat Observation Structure
+- name: AI Habitat Observation Structure
   property_count: 5
   slug: ai-habitat-observation-structure
-- name: Ai Habitat Sensor Spec Structure
+- name: AI Habitat Sensor Spec Structure
   property_count: 6
   slug: ai-habitat-sensor-spec-structure
-- name: Ai Habitat Simulator Config Structure
+- name: AI Habitat Simulator Config Structure
   property_count: 7
   slug: ai-habitat-simulator-config-structure
-- name: Ai Habitat Task Config Structure
+- name: AI Habitat Task Config Structure
   property_count: 5
   slug: ai-habitat-task-config-structure
 jsonld:
@@ -351,13 +355,13 @@ overview: 'AI Habitat is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   AI Habitat''s developer surface includes documentation, developer portal, tooling, changelog, CLI, sandbox, API reference, and 29 more developer resources.'
 plans:
-- name: Ai Habitat Plans Pricing
+- name: AI Habitat Plans Pricing
   plan_count: 0
   slug: ai-habitat-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Ai Habitat Rate Limits
+  name: AI Habitat Rate Limits
   slug: ai-habitat-rate-limits
 rules:
 - authorship: generated
@@ -373,7 +377,18 @@ rules:
   slug: ai-habitat-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    base: 33.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.09
   coverage:
     artifact_dirs: 22
     catalog_earned: 50.8
@@ -385,11 +400,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 73.8
     discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 32.9
+    operational_transparency: 35.7
+  previous_composite: 33.1
   provenance:
     conformance: first-party
   regulatory:
@@ -398,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -408,11 +423,11 @@ score:
 screenshot: https://apis.io/screenshots/ai-habitat/ai-habitat-2026-06-20T170703.png
 security:
 - kind: domain-security
-  name: Ai Habitat Domain Security
+  name: AI Habitat Domain Security
   slug: ai-habitat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ai Habitat Vulnerability Disclosure
+  name: AI Habitat Vulnerability Disclosure
   slug: ai-habitat-vulnerability-disclosure
   summary_line: disclosure policy published
 slug: ai-habitat

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: LG ThinQ provides smart home and IoT services integrating LG appliances and devices.
@@ -84,10 +88,21 @@ name: LG ThinQ
 nav: Providers
 network: true
 overview: LG ThinQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Smart Home, IoT, Consumer Electronics, and Artificial Intelligence.
-random_paper: 19
+random_paper: 5
 score:
   band: minimal
-  composite: 4.6
+  composite: 3.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.81
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -103,7 +118,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 4.6
+  previous_composite: 3.8
   provenance:
     mcp: derived
   regulatory:
@@ -111,9 +126,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -122,7 +137,7 @@ score:
 screenshot: https://apis.io/screenshots/lg-electronics/lg-electronics-2026-11-03T134838.png
 security:
 - kind: domain-security
-  name: Lg Electronics Domain Security
+  name: LG ThinQ Domain Security
   slug: lg-electronics-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: lg-electronics

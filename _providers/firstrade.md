@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
+- acting_count: 235
+  human_in_the_loop: 9
   name: Firstrade Agentic Access
-  operation_count: 24
+  operation_count: 350
   slug: firstrade-agentic-access
-  summary_line: 24 operations · 10 acting
+  summary_line: 350 operations · 235 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - description: 'Access to Firstrade account data is available through the Plaid financial data aggregation platform. Plaid supports four product categories for Firstrade: Assets (consolidated balance summaries and as'
@@ -152,6 +156,21 @@ common:
   title: ''
   type: PlaidIntegration
   url: https://plaid.com/institutions/firstrade/
+- group: commercial
+  href: https://artifacts.apis.io/firstrade/terms/firstrade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/firstrade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/firstrade/privacy/firstrade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/firstrade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/firstrade/eligibility/firstrade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/firstrade-eligibility.yml
 created: '2026-06-13'
 description: Firstrade Securities is a commission-free online brokerage offering trading in stocks, ETFs, options, mutual funds, and fixed income securities with no account minimums and no inactivity fees. Firstrade does not publish an official public REST API; programmatic account access is available through the Plaid financial data aggregator, which supports account balance retrieval, transaction history, investment holdings, and asset reports for Firstrade accounts. Community-developed unofficial Python SDKs also exist for session- based automation but are not affiliated with or endorsed by Firstrade.
 finops:
@@ -168,18 +187,18 @@ modified: '2026-06-13'
 name: Firstrade
 nav: Providers
 network: true
-overview: 'Firstrade publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Plaid API, and 1 more. Tagged areas include Brokerage, Commission-Free Trading, Stocks, ETFs, and Options.
+overview: 'Firstrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Plaid API, and 1 more. Tagged areas include Brokerage, Commission-Free Trading, Stocks, ETFs, and Options.
 
 
   The Firstrade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Firstrade''s developer surface includes authentication, pricing, and 15 more developer resources.'
+  Firstrade''s developer surface includes authentication, pricing, and 18 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -199,23 +218,40 @@ rules:
   slug: firstrade-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 20.4
+      score: 14.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 36.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.67
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 52.8
+    contract_quality: 57.5
     developer_ergonomics: 28.6
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 37.3
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
@@ -228,9 +264,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 18.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

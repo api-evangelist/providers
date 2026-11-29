@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 9
 asyncapis:
@@ -194,6 +198,36 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@rox-agent/videos
+- group: commercial
+  href: https://artifacts.apis.io/rox/terms/rox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rox/privacy/rox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rox/compliance/rox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rox/eligibility/rox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rox/ai-preferences/rox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rox/data-license/rox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rox-data-license.yml
 created: '2026-07-17'
 description: Rox is an AI-native revenue operating system for enterprise sales teams, built around an Agent Swarm layer that turns unified revenue context into autonomous go-to-market action. The platform automates pipeline generation, account research, prospecting and outreach, meeting briefings, deal management and forecasting, running these revenue workflows "on autopilot" across a company's book of business. Rox unifies structured and unstructured revenue data through a warehouse-native data fabric and connector hub, integrating with Salesforce, HubSpot, Gmail, Microsoft Outlook and Graph, Slack, Zoom, Snowflake, Databricks and BigQuery, then applies workflow- specific agents (research, outreach, deal, meet, monitor) governed by a unified permissions engine. Founded in San Francisco by Ishan Mukherjee and backed by Sequoia, GV, General Catalyst and 40+ angels, Rox surfaced in the API Evangelist network as a portfolio company and is profiled here as a product/company profile — it publishes
   extensive product and engineering documentation, a security trust center and a weekly changelog, but no public REST API, OpenAPI, GraphQL schema or MCP server at the time of enrichment. The one externally callable HTTP surface Rox documents is an inbound Agent Workflow webhook endpoint that an outside system POSTs JSON to in order to trigger a workflow; its extensibility program, App Studio, is a sales-gated private beta.
@@ -217,7 +251,7 @@ overview: 'Rox is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
   The Rox catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Rox''s developer surface includes documentation, engineering blog, pricing, signup flow, support, changelog, getting-started guide, and 27 more developer resources.'
+  Rox''s developer surface includes documentation, engineering blog, pricing, signup flow, support, changelog, getting-started guide, and 33 more developer resources.'
 plans:
 - name: Rox Plans Pricing
   plan_count: 3
@@ -225,16 +259,27 @@ plans:
 - name: Rox Price Estimates
   plan_count: 0
   slug: rox-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Rox Rate Limits
   slug: rox-rate-limits
 score:
   band: developing
-  composite: 46.8
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 46.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.08
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -242,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 81.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 38.1
     discoverability: 48.2
-    operational_transparency: 44.7
-  previous_composite: 46.8
+    operational_transparency: 47.6
+  previous_composite: 48.1
   provenance:
     conformance: first-party
   regulatory:
@@ -257,8 +302,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

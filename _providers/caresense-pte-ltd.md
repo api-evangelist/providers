@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,21 @@ common:
   title: ''
   type: Application
   url: https://web.caresense.ai/app
+- group: commercial
+  href: https://artifacts.apis.io/caresense-pte-ltd/terms/caresense-pte-ltd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caresense-pte-ltd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caresense-pte-ltd/eligibility/caresense-pte-ltd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caresense-pte-ltd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/caresense-pte-ltd/ai-preferences/caresense-pte-ltd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/caresense-pte-ltd-ai-preferences.yml
 created: '2026-07-17'
 description: 'CareSense Pte. Ltd. (CareSense.ai) is a Singapore-based preventive digital health company building AI-powered health coaching. Its flagship product is Mandy, a 24/7 AI health coach delivered over chat and voice, paired with the CareSense.ai app — a personal health dashboard covering nutrition, exercise, sleep and stress — and integrated health services including blood testing and telemedicine. The company sells both to individuals and to enterprise teams as a workplace wellbeing programme. CareSense was incorporated in Singapore on 14 June 2024 (UEN 202424008M), registered at 160 Robinson Road #14-04, and was founded by Lucas Ngoo, co-founder of Carousell, and Julian Koo, founder of the home-care platform Jaga-Me. As of this enrichment pass CareSense publishes no public API, developer portal, API documentation or SDKs; its technology surface is consumer and enterprise applications fronted by a Vanta-hosted trust center.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/caresense-pte-ltd.png
@@ -102,13 +121,24 @@ network: true
 overview: 'Caresense is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Digital Health, Artificial Intelligence, and Health Coaching.
 
 
-  Caresense''s developer surface includes support, signup flow, and 10 more developer resources.'
-random_paper: 16
+  Caresense''s developer surface includes support, signup flow, and 13 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 12.7
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 12.1
+      score: 6.6
+      weight: 0.15
+    base: 13.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.48
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,7 +146,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -129,15 +159,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 12.7
+  previous_composite: 12.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,11 +177,11 @@ score:
 screenshot: https://apis.io/screenshots/caresense-pte-ltd/caresense-pte-ltd-2026-07-25T204555.png
 security:
 - kind: domain-security
-  name: Caresense Pte Ltd Domain Security
+  name: Caresense Domain Security
   slug: caresense-pte-ltd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Caresense Pte Ltd Trust Center
+  name: Caresense Trust Center
   slug: caresense-pte-ltd-trust-center
   summary_line: trust center published
 slug: caresense-pte-ltd

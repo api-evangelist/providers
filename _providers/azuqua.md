@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -202,14 +206,14 @@ modified: '2026-07-18'
 name: Azuqua
 nav: Providers
 network: true
-overview: 'Azuqua publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Connectors API, and 5 more. Tagged areas include Company, Integration, iPaaS, Workflow Automation, and Integration Platform.
+overview: 'Azuqua publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Accounts API, Connectors API, and 5 more. Tagged areas include Company, Integration, iPaaS, Workflow Automation, and Integration Platform.
 
 
   The Azuqua catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Azuqua''s developer surface includes authentication, documentation, API reference, changelog, and 18 more developer resources.'
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -227,7 +231,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
     catalog_gap: 82.3
@@ -265,8 +269,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

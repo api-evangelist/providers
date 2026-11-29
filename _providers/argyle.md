@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 2
@@ -935,7 +939,7 @@ modified: '2026-06-13'
 name: Argyle
 nav: Providers
 network: true
-overview: 'Argyle publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Deposit Destinations API, Employer Search API, and 24 more. Tagged areas include Employment Data, Payroll, Income Verification, Gig Economy, and Financial Data.
+overview: 'Argyle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Accounts API, Deposit Destinations API, Employer Search API, and 24 more. Tagged areas include Employment Data, Payroll, Income Verification, Gig Economy, and Financial Data.
 
 
   The Argyle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -965,9 +969,26 @@ rules:
   slug: argyle-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.55
+      facet: regulatory
+      mean: 18.8
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 38.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.34
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 60.2
     catalog_earned_first_party: 0.0
     catalog_gap: 54.9
@@ -975,13 +996,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 62.3
+    contract_quality: 62.4
     developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 60.5
-  previous_composite: 42.8
+    discoverability: 73.2
+    operational_transparency: 59.5
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     contracts:
@@ -995,8 +1016,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -180,6 +184,16 @@ common:
   title: ''
   type: Blog
   url: https://orkes.io/blog/
+- group: commercial
+  href: https://artifacts.apis.io/conductor/terms/conductor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conductor-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/conductor/data-license/conductor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/conductor-data-license.yml
 created: '2025-01-08'
 description: Conductor allows you to build a complex application using simple and granular tasks that do not need to be aware of or keep track of the state of your application's execution flow. Conductor keeps track of the state, calls tasks in the right order (sequentially or in parallel, as defined by you), retry calls if needed, handle failure scenarios gracefully, and outputs the final result.
 examples:
@@ -377,18 +391,18 @@ modified: '2026-09-16'
 name: Conductor
 nav: Providers
 network: true
-overview: 'Conductor publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Event API, Metadata - Task API, and 3 more. Tagged areas include Automation, Orchestration, States, Task, and Workflows.
+overview: 'Conductor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Admin API, Event API, Metadata - Task API, and 3 more. Tagged areas include Automation, Orchestration, States, Task, and Workflows.
 
 
   The Conductor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Conductor''s developer surface includes engineering blog and 16 more developer resources.'
+  Conductor''s developer surface includes engineering blog and 18 more developer resources.'
 plans:
 - name: Conductor Plans Pricing
   plan_count: 3
   slug: conductor-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Conductor Rate Limits
@@ -431,9 +445,31 @@ rules:
   slug: conductor-spectral-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.35
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.54
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -441,16 +477,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 69.3
+    contract_quality: 71.9
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 40.5
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -464,8 +500,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

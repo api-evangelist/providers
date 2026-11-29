@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 15
   human_in_the_loop: 0
-  name: Glide Apps Agentic Access
-  operation_count: 12
+  name: Glide Agentic Access
+  operation_count: 27
   slug: glide-apps-agentic-access
-  summary_line: 12 operations · 7 acting
+  summary_line: 27 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://api.glideapps.com
@@ -153,12 +157,17 @@ common:
   title: ''
   type: Blog
   url: https://www.glideapps.com/blog
+- group: other
+  href: https://artifacts.apis.io/glide-apps/compliance/glide-apps-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/glide-apps-compliance.yml
 created: '2026-06-20'
 description: Glide is a no-code platform for building custom business apps from your data. The Glide REST API (v2) lets you programmatically work with Glide Big Tables - creating tables, listing and paginating rows, adding, updating, and deleting rows, staging large batches with stashes, and querying tables with SQL - using a Bearer API token.
 finops:
 - has_sources: true
   method: generated
-  name: Glide Apps Finops
+  name: Glide Finops
   primary_unit: ''
   service_category: Application Development and No-Code
   slug: glide-apps-finops
@@ -169,21 +178,21 @@ modified: '2026-06-20'
 name: Glide
 nav: Providers
 network: true
-overview: 'Glide publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Stashes API, Tables API, Apps API, and 2 more. Tagged areas include No-Code, App Builder, Tables, Big Tables, and Data.
+overview: 'Glide publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Stashes API, Tables API, Apps API, and 2 more. Tagged areas include No-Code, App Builder, Tables, Big Tables, and Data.
 
 
   The Glide catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Glide''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Glide''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Glide Apps Plans Pricing
+- name: Glide Plans Pricing
   plan_count: 5
   slug: glide-apps-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 4
-  name: Glide Apps Rate Limits
+  name: Glide Rate Limits
   slug: glide-apps-rate-limits
 rules:
 - authorship: generated
@@ -200,23 +209,40 @@ rules:
   slug: glide-apps-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.99
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 49.7
+    contract_quality: 54.4
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 37.2
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -229,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -239,15 +265,15 @@ score:
 screenshot: https://apis.io/screenshots/glide-apps/glide-apps-2026-06-20T181910.png
 security:
 - kind: authentication
-  name: Glide Apps Authentication
+  name: Glide Authentication
   slug: glide-apps-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Glide Apps Domain Security
+  name: Glide Domain Security
   slug: glide-apps-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Glide Apps Trust Center
+  name: Glide Trust Center
   slug: glide-apps-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
 slug: glide-apps

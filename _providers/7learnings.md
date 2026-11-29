@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -199,6 +203,16 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/7learnings-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/7learnings/privacy/7learnings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/7learnings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/7learnings/compliance/7learnings-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/7learnings-compliance.yml
 created: '2026-09-05'
 description: '7Learnings GmbH is a Berlin- and New York-based retail AI company, founded in 2019 by Felix Hoffmann, Eiko van Hettinga and Martin Nowak, whose platform applies predictive pricing and demand forecasting to B2C retail. Machine-learning models forecast the sales, revenue and profit impact of every candidate price, and the platform pushes optimized price, promotion, performance-marketing and ordering decisions back into the retailer''s commerce stack. It ships as single-tenant SaaS on Google Cloud with a published data-integration contract rather than a public REST API: input arrives over BigQuery, Snowflake, Fabric, GCS, S3, Azure Blob, SFTP/FTPS/HTTPS or vendor connectors, and output is written back to commercetools, Tradebyte, Plentymarkets, Shopify, Scayle or Salesforce Commerce Cloud. It raised a EUR 10M+ Series B led by Acton Capital in May 2025 and is SOC 2 Type II and ISO/IEC 27001:2022 certified.'
 image: https://7learnings.com/wp-content/uploads/2024/02/7learnings-logo-dark.svg
@@ -214,12 +228,12 @@ network: true
 overview: '7Learnings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, Pricing, Price Optimization, and Predictive Pricing.
 
 
-  7Learnings'' developer surface includes documentation, engineering blog, support, signup flow, changelog, authentication, and 29 more developer resources.'
+  7Learnings'' developer surface includes documentation, engineering blog, support, signup flow, changelog, authentication, and 31 more developer resources.'
 plans:
 - name: 7Learnings Plans Pricing
   plan_count: 0
   slug: 7learnings-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: 7Learnings Rate Limits
@@ -231,9 +245,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: thin
-  composite: 30.4
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    base: 27.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 32.0
     catalog_earned_first_party: 5.0
     catalog_gap: 83.0
@@ -241,12 +266,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 33.3
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 52.5
-    operational_transparency: 28.9
+    discoverability: 53.3
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -257,7 +282,7 @@ score:
     - dach
     - europe
     - north-america
-  previous_composite: 30.4
+  previous_composite: 30.9
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -271,8 +296,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

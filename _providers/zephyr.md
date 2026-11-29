@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Zephyr kernel C API exposes scheduling, threading, synchronization, memory management, and timer services for real-time embedded applications. It is the foundation that device drivers and applicat
@@ -169,12 +173,22 @@ common:
   title: ''
   type: Resources
   url: vocabulary/zephyr-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/zephyr/terms/zephyr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zephyr-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/zephyr/data-license/zephyr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zephyr-data-license.yml
 created: '2026-03-16'
 description: The Zephyr Project is a Linux Foundation project that delivers a small, scalable, secure, and open-source real-time operating system (RTOS) for resource-constrained embedded devices. Zephyr supports 1000+ boards across ARM Cortex, RISC-V, ARC, x86, Xtensa, and other architectures, ships with a C kernel, device drivers, networking stacks (BLE, Wi-Fi, Thread, Matter), security subsystems, and is supported by a meta-tool (west), an SDK (sdk-ng), and a broad ecosystem of training partners and commercial silicon and module vendors.
 finops:
 - has_sources: false
   method: generated
-  name: Zephyr Finops
+  name: Zephyr Project Finops
   primary_unit: request
   service_category: API
   slug: zephyr-finops
@@ -196,21 +210,37 @@ overview: 'Zephyr Project is listed with 3 APIs on the [APIs.io](https://apis.io
   The Zephyr Project catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Zephyr Project''s developer surface includes developer portal, documentation, API reference, getting-started guide, CLI, engineering blog, release notes, and 21 more developer resources.'
+  Zephyr Project''s developer surface includes developer portal, documentation, API reference, getting-started guide, CLI, engineering blog, release notes, and 23 more developer resources.'
 plans:
-- name: Zephyr Plans Pricing
+- name: Zephyr Project Plans Pricing
   plan_count: 3
   slug: zephyr-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Zephyr Rate Limits
+  name: Zephyr Project Rate Limits
   slug: zephyr-rate-limits
 score:
   band: thin
-  composite: 35.7
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: base
+      contribution: 3.33
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 31.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.44
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
@@ -218,24 +248,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 36.2
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 54.8
-    discoverability: 62.5
-    operational_transparency: 28.9
+    discoverability: 69.6
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 35.7
+  previous_composite: 35.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -244,7 +275,7 @@ score:
 screenshot: https://apis.io/screenshots/zephyr/zephyr-2026-06-20T201826.png
 security:
 - kind: domain-security
-  name: Zephyr Domain Security
+  name: Zephyr Project Domain Security
   slug: zephyr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zephyr

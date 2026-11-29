@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -354,6 +358,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getkard.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/kard/privacy/kard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kard-privacy-policy.yml
 created: '2026-07-17'
 description: Kard is an independent commerce media network and card-linked-offers (CLO) rewards platform. Its Rewards API lets fintechs, banks, and card issuers enroll cardholders, submit transactions for closed-loop offer matching, surface personalized offers and redemption locations, run attributions and placements, and receive earned-reward webhook notifications — powering embedded loyalty and cashback programs without building the matching infrastructure. Marketers use the same network to reach 47M+ cardholders with performance-based, transaction-driven offers.
 image: https://cdn.prod.website-files.com/6501e86bc5fd522771731f1e/6900e3183a88a4d43e5f8952_Preview-image.png
@@ -366,14 +375,14 @@ modified: '2026-07-19'
 name: Kard
 nav: Providers
 network: true
-overview: 'Kard publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributions API, Files API, notifications > Notifications API, and 14 more. Tagged areas include Company, Rewards, Card-Linked Offers, Loyalty, and Fintech.
+overview: 'Kard publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Attributions API, Files API, notifications > Notifications API, and 14 more. Tagged areas include Company, Rewards, Card-Linked Offers, Loyalty, and Fintech.
 
 
   The Kard catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kard''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, engineering blog, support, and 29 more developer resources.'
-random_paper: 10
+  Kard''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, engineering blog, support, and 30 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -394,23 +403,40 @@ scopes:
   summary_line: 13 scopes · clientCredentials
 score:
   band: developing
-  composite: 52.4
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 19.5
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 57.0
+    contract_quality: 58.8
     developer_ergonomics: 70.8
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 52.2
+    operational_transparency: 47.6
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,8 +453,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

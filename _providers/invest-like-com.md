@@ -1,0 +1,248 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 6.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Invest Like provides AI‑powered stock analysis and portfolio insights via a public API. The API surface is documented on the website but no machine‑readable contract (OpenAPI/GraphQL/etc.) is publicly
+  name: Invest Like API
+  slug: invest-like-api
+artifact_total: 6
+common:
+- group: commercial
+  href: https://artifacts.apis.io/invest-like-com/plans/invest-like-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/invest-like-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/invest-like-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://invest-like.com/security
+- group: agent
+  href: https://artifacts.apis.io/invest-like-com/llms/invest-like-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/invest-like-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/invest-like-com/mcp/invest-like-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/invest-like-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/invest-like-com/well-known/invest-like-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/invest-like-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/invest-like-com/well-known/invest-like-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/invest-like-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/invest-like-com/hosts/invest-like-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/invest-like-com-hosts.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://invest-like.com/status/
+- group: auth
+  title: ''
+  type: Security
+  url: https://invest-like.com/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://invest-like.com/press/
+- group: start
+  title: ''
+  type: Login
+  url: https://invest-like.com/login/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://invest-like.com/stocks/team/halal/
+- group: auth
+  href: https://artifacts.apis.io/invest-like-com/security/invest-like-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/invest-like-com-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/invest-like-com/security/invest-like-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/invest-like-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/invest-like-com/security/invest-like-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/invest-like-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://invest-like.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://invest-like.com/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://invest-like.com/blog/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://invest-like.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://invest-like.com/privacy/
+coverage:
+  checked: '2026-11-12'
+  detail: The provider's website offers API documentation but no publicly accessible OpenAPI, GraphQL, or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://invest-like.com/pricing/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-12'
+description: Invest Like provides AI-powered stock analysis and portfolio insights, offering plain-language explanations of business fundamentals, financial metrics, and investment risks for thousands of public companies. Users can ask natural language questions, view watchlists, and receive detailed reports on profitability, growth, and valuation, all powered by proprietary data aggregation and machine learning models.
+image: https://invest-like.com/opengraph-image/
+layout: provider
+mcp_servers:
+- description: Remote MCP server at invest-like.com.
+  name: Invest Like MCP Server
+  slug: invest-like-com-mcp-yml
+modified: '2026-11-12'
+name: Invest Like
+nav: Providers
+network: true
+overview: 'Invest Like is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Artificial Intelligence, Stock Analysis, Portfolio, and Investment.
+
+
+  Invest Like''s developer surface includes pricing, engineering blog, and 19 more developer resources.'
+plans:
+- name: Invest Like Plans Pricing
+  plan_count: 2
+  slug: invest-like-com-plans-pricing
+random_paper: 13
+score:
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 26.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.19
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 66.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 8.8
+    discoverability: 80.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.2
+  provenance:
+    mcp: first-party
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Invest Like Domain Security
+  slug: invest-like-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Invest Like Vulnerability Disclosure
+  slug: invest-like-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Invest Like Trust Center
+  slug: invest-like-com-trust-center
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+slug: invest-like-com
+tags:
+- Finance
+- Artificial Intelligence
+- Stock Analysis
+- Portfolio
+- Investment
+website: https://invest-like.com/
+---

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 53.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://openapi.n3xt.io
@@ -75,6 +79,7 @@ apis:
   slug: n3xt-programmable-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The System API from N3XT — 2 operation(s) for system.
   name: N3XT System API
   slug: n3xt-system-api
@@ -176,6 +181,11 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/n3xt/overview
+- group: other
+  href: https://artifacts.apis.io/n3xt/compliance/n3xt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/n3xt-compliance.yml
 - group: company
   title: ''
   type: Website
@@ -329,14 +339,14 @@ modified: '2026-07-20'
 name: N3XT
 nav: Providers
 network: true
-overview: 'N3XT publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Approvals API, Businesses API, Contacts API, and 8 more. Tagged areas include Company, Cryptocurrency, Banking, Payments, and Stablecoins.
+overview: 'N3XT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Approvals API, Businesses API, Contacts API, and 8 more. Tagged areas include Company, Cryptocurrency, Banking, Payments, and Stablecoins.
 
 
   The N3XT catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  N3XT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
-random_paper: 13
+  N3XT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 117
@@ -351,15 +361,32 @@ rules:
     warn: 12
   slug: n3xt-rules
 scopes:
-- name: N3Xt Scopes
+- name: N3XT Scopes
   scope_count: 8
   slug: n3xt-scopes
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 47.3
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 20.4
+      score: 38.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.45
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -367,13 +394,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 51.4
+    contract_quality: 56.0
     developer_ergonomics: 67.3
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 47.3
+    operational_transparency: 11.9
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
@@ -389,8 +416,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 38.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -398,19 +425,19 @@ score:
 screenshot: https://apis.io/screenshots/n3xt/n3xt-2026-08-07T184554.png
 security:
 - kind: authentication
-  name: N3Xt Authentication
+  name: N3XT Authentication
   slug: n3xt-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: N3Xt Domain Security
+  name: N3XT Domain Security
   slug: n3xt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: N3Xt Vulnerability Disclosure
+  name: N3XT Vulnerability Disclosure
   slug: n3xt-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: N3Xt Trust Center
+  name: N3XT Trust Center
   slug: n3xt-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 2

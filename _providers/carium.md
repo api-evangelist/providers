@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://api.carium.com
@@ -74,7 +78,7 @@ apis:
   description: The Showboat API from Carium — 1 operation(s) for showboat.
   name: Carium Showboat API
   slug: carium-showboat-api
-artifact_total: 17
+artifact_total: 19
 asyncapis:
 - description: ''
   name: Carium Webhooks
@@ -193,6 +197,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.go.carium.com/virtual-care-platform
+- group: commercial
+  href: https://artifacts.apis.io/carium/terms/carium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carium/eligibility/carium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carium/ai-preferences/carium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carium/data-license/carium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carium-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -218,6 +242,12 @@ json_schemas:
 - name: GetLachesisV1TimeseriesResponse
   property_count: 5
   slug: carium-get-lachesis-v1-timeseries-response
+- name: GetOverlordV1PathwaySpecsResponse
+  property_count: 3
+  slug: carium-get-overlord-v1-pathway-specs-response
+- name: GetOverlordV1PathwaySpecsResponse2
+  property_count: 8
+  slug: carium-get-overlord-v1-pathway-specs-response2
 - name: PostCaredbV1OrgAppointmentsRequest
   property_count: 13
   slug: carium-post-caredb-v1-org-appointments-request
@@ -246,7 +276,7 @@ overview: 'Carium is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
   The Carium catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Carium''s developer surface includes CLI, engineering blog, documentation, support, API reference, getting-started guide, and 19 more developer resources.'
+  Carium''s developer surface includes CLI, engineering blog, documentation, support, API reference, getting-started guide, and 23 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -262,24 +292,41 @@ rules:
     warn: 1
   slug: carium-rules
 score:
-  band: thin
-  composite: 31.4
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.74
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 35.3
-    developer_ergonomics: 29.8
-    discoverability: 79.5
-    operational_transparency: 26.3
-  previous_composite: 41.0
+    contract_quality: 36.5
+    developer_ergonomics: 52.4
+    discoverability: 91.1
+    operational_transparency: 31.0
+  previous_composite: 42.7
   provenance:
     conformance: derived
     contracts:
@@ -293,10 +340,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

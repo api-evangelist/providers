@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.workwelltech.com
@@ -103,6 +107,11 @@ common:
   title: ''
   type: Login
   url: https://v2.trackmytime.com/login/login.aspx
+- group: other
+  href: https://artifacts.apis.io/workwell-technologies/privacy/workwell-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workwell-technologies-privacy-policy.yml
 created: '2026-07-17'
 description: Workwell Technologies, Inc. is a Carlsbad, California workforce management company backed by Battery Ventures, best known for its uAttend cloud-connected time and attendance platform and uPunch punch clocks. uAttend pairs biometric time clocks (fingerprint, facial recognition, RFID, voice control) with cloud software for time tracking, scheduling, overtime alerts, and optional payroll processing for small businesses. The WorkWell Technologies API exposes employee, timecard, and punch data from uAttend accounts over HTTPS with API-key authentication, supporting payroll and HRIS integrations.
 image: https://uattend.com/wp-content/uploads/2019/07/uAttendLogo-01.svg
@@ -111,14 +120,14 @@ modified: '2026-07-21'
 name: Workwell Technologies
 nav: Providers
 network: true
-overview: 'Workwell Technologies publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Punch Reports API, Timecards API, and Users API. Tagged areas include Company, Workforce Management, Time Tracking, Attendance, and Payroll.
+overview: 'Workwell Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Punch Reports API, Timecards API, and Users API. Tagged areas include Company, Workforce Management, Time Tracking, Attendance, and Payroll.
 
 
   The Workwell Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workwell Technologies'' developer surface includes documentation, API reference, support, engineering blog, and 5 more developer resources.'
-random_paper: 8
+  Workwell Technologies'' developer surface includes documentation, API reference, support, engineering blog, and 6 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -134,23 +143,40 @@ rules:
   slug: workwell-technologies-rules
 score:
   band: emerging
-  composite: 16.3
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.54
+      facet: regulatory
+      mean: 18.8
+      score: 1.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.13
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 15.0
+    contract_quality: 16.3
     developer_ergonomics: 22.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 14.8
+  previous_composite: 18.1
   provenance:
     contracts:
       callable: 100.0
@@ -164,8 +190,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 1.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -95,6 +99,31 @@ common:
   title: ''
   type: Website
   url: https://cleanvector.ai/
+- group: commercial
+  href: https://artifacts.apis.io/cleanvector-ai/terms/cleanvector-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cleanvector-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cleanvector-ai/privacy/cleanvector-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cleanvector-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cleanvector-ai/eligibility/cleanvector-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cleanvector-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cleanvector-ai/ai-preferences/cleanvector-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cleanvector-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cleanvector-ai/data-license/cleanvector-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cleanvector-ai-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Pricing page is HTML with tool listings but no machine-readable API spec.
@@ -118,29 +147,42 @@ network: true
 overview: 'CleanVector is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI vector generator, SVG editor, logo generator, mascot generator, and Image Conversion.
 
 
-  CleanVector''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+  CleanVector''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Cleanvector Ai Plans Pricing
+- name: CleanVector Plans Pricing
   plan_count: 4
   slug: cleanvector-ai-plans-pricing
-random_paper: 5
+random_paper: 17
 score:
   band: emerging
-  composite: 14.2
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.71
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 34.0
     catalog_earned_first_party: 12.0
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 40.0
+    developer_ergonomics: 2.4
+    discoverability: 50.0
     operational_transparency: 0.0
+  previous_composite: 19.7
   provenance:
     mcp: first-party
   regulatory:
@@ -148,16 +190,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cleanvector Ai Domain Security
+  name: CleanVector Domain Security
   slug: cleanvector-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cleanvector-ai

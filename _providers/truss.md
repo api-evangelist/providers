@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -120,6 +124,31 @@ common:
   title: ''
   type: Website
   url: https://trusspayments.com
+- group: commercial
+  href: https://artifacts.apis.io/truss/terms/truss-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truss-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truss/privacy/truss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truss-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truss/compliance/truss-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/truss-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/truss/eligibility/truss-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truss-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/truss/data-license/truss-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/truss-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -138,37 +167,48 @@ network: true
 overview: 'Truss is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Banking, Construction, Payments, and Fintech.
 
 
-  Truss'' developer surface includes sandbox, authentication, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 1
+  Truss'' developer surface includes sandbox, authentication, engineering blog, getting-started guide, documentation, and 17 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Truss Rate Limits
   slug: truss-rate-limits
 score:
-  band: emerging
-  composite: 20.8
+  band: thin
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 20.4
+      score: 19.7
+      weight: 0.15
+    base: 29.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.4
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 62.5
-    operational_transparency: 36.8
+    developer_ergonomics: 42.9
+    discoverability: 66.1
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.6
+  previous_composite: 29.4
   provenance:
     mcp: unknown
   regulatory:
@@ -176,10 +216,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 14.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

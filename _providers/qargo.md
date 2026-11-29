@@ -13,32 +13,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 7
@@ -377,6 +382,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.qargo.com/privacy-notice/
+- group: other
+  href: https://artifacts.apis.io/qargo/privacy/qargo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qargo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qargo/eligibility/qargo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qargo-eligibility.yml
 created: '2026-07-17'
 description: Qargo is an intelligent transport management platform (TMS) for road carriers, freight forwarders and 3PLs, using AI to automate operational and administrative work across planning, execution, tracking and accounting. Qargo publishes a public Qargo TMS API (OpenAPI 3.1, v1.2.0, base https://api.qargo.com) exposing tenant-level integration and operational endpoints for orders, trips, companies, resources, documents, tasks and accounting, plus inbound and outbound webhooks and separate Subcontractor and Customer APIs. Service-to-service authentication uses OAuth2 client-credentials (JWT); webhooks use HTTP Basic. Qargo is a Balderton Capital portfolio company.
 finops:
@@ -397,18 +412,18 @@ modified: '2026-07-20'
 name: Qargo
 nav: Providers
 network: true
-overview: 'Qargo publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including API / Accounting API, API / Authentication API, API / Company API, and 19 more. Tagged areas include Company, Transport Management, Logistics, Supply Chain, and Freight.
+overview: 'Qargo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including API / Accounting API, API / Authentication API, API / Company API, and 19 more. Tagged areas include Company, Transport Management, Logistics, Supply Chain, and Freight.
 
 
   The Qargo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Qargo''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 24 more developer resources.'
+  Qargo''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Qargo Plans Pricing
   plan_count: 1
   slug: qargo-plans-pricing
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -424,23 +439,40 @@ rules:
   slug: qargo-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.16
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 60.9
+    contract_quality: 63.1
     developer_ergonomics: 60.1
     discoverability: 71.7
-    operational_transparency: 31.6
-  previous_composite: 54.1
+    operational_transparency: 28.6
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,9 +488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

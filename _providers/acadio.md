@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Acadio LMS platform surface. Acadio operates an API gateway at api.acadio.com (its own status page lists an "API — Acadio API Services" component) and documents integration entry points in its kno
@@ -164,6 +169,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/acadio/terms/acadio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acadio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acadio/privacy/acadio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acadio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acadio/eligibility/acadio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acadio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/acadio/data-license/acadio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acadio-data-license.yml
 created: '2026-09-06'
 description: 'Acadio is a professional-education technology company that builds and operates Acadio LMS, a white-label, cloud-hosted learning management system purpose-built for continuing education, exam prep and certification training. The platform runs branded student and admin portals on acadio.com subdomains, handles course authoring, SCORM 1.2/2004 import, assessments, credits, certificates and regulator reporting, and is sold as a flat per-learner, per-month subscription. Acadio also sells its own FINRA securities licensing exam prep courses (SIE, Series 6, Series 7, Series 63) direct to learners through a Shopify storefront at acadio.com. Its public integration surface is documented in a knowledge base rather than an API reference: JWT single sign-on, Google OAuth 2.0, and an HMAC-signed webhook bus with nineteen topics, plus native connectors for Shopify, WooCommerce, BigCommerce, Zoom, ProctorFree and ChatGPT. The storefront additionally exposes a live, unauthenticated Universal
   Commerce Protocol MCP endpoint for agent-driven purchasing.'
@@ -183,12 +208,12 @@ overview: 'Acadio is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Acadio catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Acadio''s developer surface includes engineering blog, documentation, support, authentication, and 20 more developer resources.'
+  Acadio''s developer surface includes engineering blog, documentation, support, authentication, and 24 more developer resources.'
 plans:
 - name: Acadio Plans Pricing
   plan_count: 0
   slug: acadio-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Acadio Rate Limits
@@ -200,9 +225,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 36.5
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 36.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.88
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -210,13 +246,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 30.4
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 36.5
+    operational_transparency: 21.4
+  previous_composite: 37.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -226,9 +262,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -340,6 +344,36 @@ common:
   title: ''
   type: FinOps
   url: finops/weave-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/weave/terms/weave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weave/privacy/weave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weave/compliance/weave-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/weave-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/weave/eligibility/weave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/weave/ai-preferences/weave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/weave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/weave/data-license/weave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weave-data-license.yml
 created: '2026-07-17'
 description: 'Weave (Weave Communications, Inc., NYSE: WEAV) is an all-in-one customer communication and payments platform built for small and medium healthcare and services businesses — dental, optometry, veterinary, medical, and beyond. Weave brings together a cloud phone system (VoIP), two-way text messaging, appointment scheduling and reminders, online reviews, forms, and integrated payments so practices can automate front-office work, keep schedules full, get paid faster, and collect more reviews. For developers, Weave runs a Developer Platform at dp.getweave.com backed by an OpenID Connect / OAuth 2.0 authorization server (api.weaveconnect.com) that lets partners build apps and integrations against Weave data and events. A Y Combinator company (W14), Weave is HIPAA compliant and maintains ISO 27001 and SOC 2 Type 2 attestations.'
 finops:
@@ -356,13 +390,13 @@ modified: '2026-10-06'
 name: Weave
 nav: Providers
 network: true
-overview: 'Weave publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Events API, Forms API, and 6 more. Tagged areas include Company, Communications, Messaging, Payments, and Healthcare.
+overview: 'Weave publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contacts API, Events API, Forms API, and 6 more. Tagged areas include Company, Communications, Messaging, Payments, and Healthcare.
 
 
   The Weave catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weave''s developer surface includes documentation, signup flow, pricing, support, engineering blog, authentication, and 42 more developer resources.'
+  Weave''s developer surface includes documentation, signup flow, pricing, support, engineering blog, authentication, and 48 more developer resources.'
 plans:
 - name: Weave Plans Pricing
   plan_count: 4
@@ -370,7 +404,7 @@ plans:
 - name: Weave Price Estimates
   plan_count: 0
   slug: weave-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Weave Rate Limits
@@ -395,9 +429,26 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 58.3
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.4
+      facet: regulatory
+      mean: 12.1
+      score: 41.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.2
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -407,11 +458,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 48.0
+    contract_quality: 52.3
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 58.3
+    operational_transparency: 35.7
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -430,8 +481,8 @@ score:
     regime: Health
     regime_id: health
     score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

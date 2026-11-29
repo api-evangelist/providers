@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for Promethium's agentic data platform — tenant-scoped OAuth2 authentication, datamap search and creation, bulk metadata import, audit logs, and federated SQL execution via the Trino Stream U
@@ -127,6 +131,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/promethium/terms/promethium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/promethium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/promethium/privacy/promethium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/promethium-privacy-policy.yml
 created: '2026-07-17'
 description: Promethium is an open agentic data platform that gives analysts, business users, and AI agents trusted access to all enterprise data through a single governed layer without moving, copying, or consolidating data. Its AI Insights Fabric combines a zero-copy federated Universal Query Engine (Trino) across cloud warehouses, relational databases, SaaS apps and on-prem systems, an Insights Context Graph that assembles business definitions and semantic models, and a Trust Harness that validates answers before delivery. Promethium exposes governed data to any agent, copilot, or application through a single MCP server or REST API, with its Mantra engine powering plain-English agentic analytics. Backed by Insight Partners; led by CEO Prat Moghe.
 image: https://promethium.ai/wp-content/themes/promethium/assets/images/src/favicon.png
@@ -138,13 +152,24 @@ network: true
 overview: 'Promethium is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Fabric, Agentic Analytics, Semantic Layer, and Enterprise Data.
 
 
-  Promethium''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 12 more developer resources.'
-random_paper: 18
+  Promethium''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 14 more developer resources.'
+random_paper: 6
 score:
   band: thin
-  composite: 30.3
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.73
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -157,8 +182,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.3
+    operational_transparency: 4.8
+  previous_composite: 29.7
   provenance:
     conformance: derived
     mcp: derived
@@ -168,9 +193,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The logging facade providing a feature-rich Java interface for application logging. Applications code against this stable API while delegating to a backing implementation such as Log4j Core.
@@ -122,7 +126,7 @@ description: Apache Log4j is a versatile, industrial-grade Java logging framewor
 finops:
 - has_sources: false
   method: generated
-  name: Log4J Finops
+  name: Apache Log4j Finops
   primary_unit: request
   service_category: API
   slug: log4j-finops
@@ -138,17 +142,28 @@ overview: 'Apache Log4j is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
   Apache Log4j''s developer surface includes documentation, getting-started guide, release notes, and 13 more developer resources.'
 plans:
-- name: Log4J Plans Pricing
+- name: Apache Log4j Plans Pricing
   plan_count: 3
   slug: log4j-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Log4J Rate Limits
+  name: Apache Log4j Rate Limits
   slug: log4j-rate-limits
 score:
   band: emerging
-  composite: 17.2
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 17.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.36
   coverage:
     artifact_dirs: 6
     catalog_earned: 38.0
@@ -158,21 +173,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 17.2
+    operational_transparency: 35.7
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,11 +197,11 @@ score:
 screenshot: https://apis.io/screenshots/log4j/log4j-2026-06-20T184648.png
 security:
 - kind: domain-security
-  name: Log4J Domain Security
+  name: Apache Log4j Domain Security
   slug: log4j-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Log4J Vulnerability Disclosure
+  name: Apache Log4j Vulnerability Disclosure
   slug: log4j-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: log4j

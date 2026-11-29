@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/noda-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/noda/terms/noda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noda/privacy/noda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/noda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/noda/eligibility/noda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noda-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/noda/data-license/noda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/noda-data-license.yml
 created: '2026-07-17'
 description: Noda (formerly Infogrid) is an agentic AI platform for commercial real estate building operations. It functions as an always-on AI virtual building engineer that connects to a portfolio's building management systems (BMS), IoT, weather, and utility data, continuously detects faults and energy waste, identifies root causes, generates quantified savings recommendations, and executes authorized setpoint and load adjustments — tying every action to measured, audit-ready ROI. The platform processes 100M+ data points daily and reports 15-25% annual energy reduction across deployed assets. Trusted by owners and operators of 400M+ square feet including Hilton, JLL, CBRE, Macerich, Cousins, DivcoWest and Salesforce. ISO 27001 certified and hosted on AWS in the United States. Backed by Northzone. Noda exposes no public developer API; onboarding is enterprise/demo-based.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/noda.png
@@ -96,13 +120,24 @@ network: true
 overview: 'Noda is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, AI Agents, Building Operations, and Commercial Real Estate.
 
 
-  Noda''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 10
+  Noda''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 16.3
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 13.2
+      score: 14.8
+      weight: 0.15
+    base: 17.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.8
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,13 +145,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.3
+  previous_composite: 17.8
   provenance:
     conformance: first-party
   regulatory:
@@ -124,9 +159,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

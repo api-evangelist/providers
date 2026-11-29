@@ -16,11 +16,6 @@ common:
   title: ''
   type: Compliance
   url: https://www.delfina.com/security
-- group: agent
-  href: https://artifacts.apis.io/delfina/well-known/delfina-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/delfina-well-known.yml
 - group: start
   title: ''
   type: Login
@@ -109,6 +104,31 @@ common:
   title: ''
   type: PartnerWithUs
   url: https://www.delfina.com/partner-with-us
+- group: commercial
+  href: https://artifacts.apis.io/delfina/terms/delfina-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delfina-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/delfina/privacy/delfina-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/delfina-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/delfina/compliance/delfina-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/delfina-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/delfina/eligibility/delfina-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/delfina-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/delfina/data-license/delfina-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delfina-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Delfina Care operates a private B2B pregnancy-care platform for health plans, employers, and provider partners; the public site publishes company, security, legal, and partnership information but no developer portal, API reference, OpenAPI document, MCP server, or other machine-readable API surface. The real website (https://www.delfina.com) was resolved from the NasdaqPrivateMarket harvest listing via the preflight dossier (resolved_website.verified=true; page title "Delfina - Intelligent pregnancy care for all") and every pointer below was probed and returned 200.
@@ -144,8 +164,8 @@ network: true
 overview: 'Delfina is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Maternal Health, Pregnancy Care, Digital Health, Remote Patient Monitoring, and Telehealth.
 
 
-  Delfina''s developer surface includes engineering blog and 22 more developer resources.'
-random_paper: 3
+  Delfina''s developer surface includes engineering blog and 26 more developer resources.'
+random_paper: 21
 screenshot: https://apis.io/screenshots/delfina/delfina-2026-11-03T130458.png
 security:
 - kind: domain-security

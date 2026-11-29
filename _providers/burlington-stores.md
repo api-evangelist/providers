@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Burlington''s consumer storefront: shopping, store locator, gift cards, loyalty and credit card servicing. No public API is published behind it. Every /.well-known/ path, /openapi.json and /llms.txt on'
@@ -105,6 +109,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/burlington-stores-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/burlington-stores/terms/burlington-stores-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/burlington-stores-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/burlington-stores/privacy/burlington-stores-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/burlington-stores-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/burlington-stores/eligibility/burlington-stores-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/burlington-stores-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/burlington-stores/ai-preferences/burlington-stores-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/burlington-stores-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/burlington-stores/data-license/burlington-stores-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/burlington-stores-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Burlington runs no developer program at all — every /.well-known/ path, /openapi.json and /llms.txt on www.burlington.com returns HTTP 200 carrying the site's Next.js shell titled '404 Not Found | Burlington' (a control path that cannot exist returns the same body), and vendors.burlington.com and edi.coat.com return honest 404s for all of them; the only documented machine-to-machine surface is ASC X12 4010 EDI, whose seventeen implementation guides ARE public at burlington.com/vendors/edi but which is batch interchange behind an invite-only Gateway login, not an API.
@@ -142,7 +171,7 @@ network: true
 overview: 'Burlington Stores is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Retail, Company, E-Commerce, Apparel, and Home Decor.
 
 
-  Burlington Stores'' developer surface includes support and 11 more developer resources.'
+  Burlington Stores'' developer surface includes support and 16 more developer resources.'
 plans:
 - name: Burlington Stores Plans Pricing
   plan_count: 0
@@ -163,30 +192,41 @@ press:
 - date: ''
   title: AI Data Scientist
   url: https://burlingtonstores.jobs/edgewater-park-nj/ai-data-scientist/082546BFFE0B470D9805F15D5CE0AE3C/job/
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Burlington Stores Rate Limits
   slug: burlington-stores-rate-limits
 score:
   band: emerging
-  composite: 16.2
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.49
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 8.0
+  previous_composite: 17.5
   provenance:
     conformance: first-party
   regulatory:
@@ -194,10 +234,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

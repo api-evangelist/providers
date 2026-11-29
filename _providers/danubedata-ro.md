@@ -22,30 +22,34 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Danube Data API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Danube Data API
   slug: danubedata-ro-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Danubedata Ro Webhooks
@@ -209,6 +213,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: DanubeData provides managed EU cloud infrastructure, offering virtual machines, managed databases, in‑memory caches, object storage and serverless containers to developers and businesses. The platform includes a CLI, Terraform and Pulumi providers, and a managed Kubernetes control plane, all hosted in German GDPR‑compliant data centres.
+finops:
+- has_sources: true
+  method: derived
+  name: Danube Data Finops
+  primary_unit: ''
+  service_category: ''
+  slug: danubedata-ro-finops
+  template: true
 image: https://danubedata.ro/images/danubedata_logo.png
 json_schemas:
 - name: GetApiV1StorageBucketsResponse
@@ -247,13 +259,13 @@ overview: 'Danube Data is listed with 1 API on the [APIs.io](https://apis.io/) n
 
   Danube Data''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, getting-started guide, and 25 more developer resources.'
 plans:
-- name: Danubedata Ro Plans Pricing
+- name: Danube Data Plans Pricing
   plan_count: 29
   slug: danubedata-ro-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 12
-  name: Danubedata Ro Rate Limits
+  name: Danube Data Rate Limits
   slug: danubedata-ro-rate-limits
 rules:
 - authorship: generated
@@ -270,21 +282,40 @@ rules:
   slug: danubedata-ro-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 49.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.19
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 32.8
+    contract_quality: 33.2
     developer_ergonomics: 47.6
-    discoverability: 57.1
-    operational_transparency: 81.6
+    discoverability: 75.0
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
     conformance: derived
     contracts:
@@ -299,23 +330,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Danubedata Ro Authentication
+  name: Danube Data Authentication
   slug: danubedata-ro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Danubedata Ro Domain Security
+  name: Danube Data Domain Security
   slug: danubedata-ro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Danubedata Ro Vulnerability Disclosure
+  name: Danube Data Vulnerability Disclosure
   slug: danubedata-ro-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: danubedata-ro

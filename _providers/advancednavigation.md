@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HTTP/JSON API for Advanced Navigation's Kinematica cloud GNSS/INS post-processing kinematic (PPK) service. Eleven documented calls let a customer application create a data set, upload primary and seco
@@ -168,12 +172,32 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/advancednavigation-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/advancednavigation/terms/advancednavigation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advancednavigation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advancednavigation/privacy/advancednavigation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advancednavigation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advancednavigation/eligibility/advancednavigation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advancednavigation-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/advancednavigation/data-license/advancednavigation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advancednavigation-data-license.yml
 created: '2026-09-09'
 description: Advanced Navigation is an Australian navigation and robotics manufacturer (Sydney, NSW) building inertial navigation systems (INS), IMU/AHRS, GNSS compasses, acoustic/USBL subsea positioning and underwater robotics for air, land, sea and space — the Boreas FOG and Certus MEMS GNSS/INS families, Motus, GNSS Compass, Subsonus USBL, Subsonus Tag and the Hydrus micro-AUV, plus the Chimera laser velocity sensor and Air Data Unit aiding accessories. Its devices speak the proprietary binary Advanced Navigation Packet Protocol (ANPP), documented in per-product reference manuals and implemented by first-party C SDKs, a Python SDK on PyPI and ROS 1 / ROS 2 drivers. Its one public web API is the Kinematica API — an HTTP/JSON interface to the Kinematica cloud GNSS/INS post-processing (PPK) service, documented as a versioned PDF reference manual rather than a machine-readable specification.
 finops:
 - has_sources: true
   method: derived
-  name: Advancednavigation Finops
+  name: Advanced Navigation Finops
   primary_unit: minute of data processed
   service_category: ''
   slug: advancednavigation-finops
@@ -187,24 +211,35 @@ network: true
 overview: 'Advanced Navigation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Navigation, Inertial Navigation, GNSS, and Positioning.
 
 
-  Advanced Navigation''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
+  Advanced Navigation''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
 plans:
-- name: Advancednavigation Plans Pricing
+- name: Advanced Navigation Plans Pricing
   plan_count: 3
   slug: advancednavigation-plans-pricing
-- name: Advancednavigation Price Estimates
+- name: Advanced Navigation Price Estimates
   plan_count: 0
   slug: advancednavigation-price-estimates
 random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Advancednavigation Rate Limits
+  name: Advanced Navigation Rate Limits
   slug: advancednavigation-rate-limits
 score:
   band: developing
-  composite: 43.9
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 41.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.09
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -212,18 +247,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 43.9
+  previous_composite: 42.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -232,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +278,11 @@ score:
 screenshot: https://apis.io/screenshots/advancednavigation/advancednavigation-2026-10-11T092854.png
 security:
 - kind: authentication
-  name: Advancednavigation Authentication
+  name: Advanced Navigation Authentication
   slug: advancednavigation-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Advancednavigation Domain Security
+  name: Advanced Navigation Domain Security
   slug: advancednavigation-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: advancednavigation

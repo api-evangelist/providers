@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.2
-  scored_at: '2026-11-06'
+  score: 60.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
+- acting_count: 20
   human_in_the_loop: 1
-  name: Scrunch Ai Agentic Access
-  operation_count: 39
+  name: Scrunch AI Agentic Access
+  operation_count: 44
   slug: scrunch-ai-agentic-access
-  summary_line: 39 operations · 18 acting · 1 human-in-the-loop
+  summary_line: 44 operations · 20 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.scrunchai.com/v1
@@ -351,13 +355,43 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://scrunch.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/scrunch-ai/terms/scrunch-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scrunch-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scrunch-ai/privacy/scrunch-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scrunch-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scrunch-ai/compliance/scrunch-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scrunch-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scrunch-ai/eligibility/scrunch-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scrunch-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scrunch-ai/ai-preferences/scrunch-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scrunch-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scrunch-ai/data-license/scrunch-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scrunch-ai-data-license.yml
 created: '2026-07-17'
 description: 'Scrunch AI (scrunch.com) is an AI customer experience platform for AI search visibility and optimization - often called Answer Engine Optimization (AEO/GEO). It monitors and optimizes how a brand shows up across AI assistants and answer engines (ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews, Copilot): tracking brand presence, position, sentiment, citations, and competitor share of voice; measuring AI bot and agent crawl traffic; auditing pages for AI search readiness; and running an Optimize-and-Deploy pipeline that audits, optimizes, and publishes machine-readable page versions through its Agent Experience Platform (AXP). Scrunch exposes a REST Data API (api.scrunchai.com/v1, Bearer API keys with query/configure/create-brand scopes), a hosted MCP server ("Scrunchie") for Claude, ChatGPT, Cursor and other clients, and Looker Studio / Data Studio connectors. The Data API also exposes a Signals surface - a nightly detection sweep of statistically-tested level changes
   and trends, with stable signal fingerprints and team reactions. Backed by Homebrew and Mayfield; acquired by Sitecore in June 2026 and operating as a standalone platform.'
 finops:
 - has_sources: true
   method: derived
-  name: Scrunch Ai Finops
+  name: Scrunch AI Finops
   primary_unit: subscription
   service_category: ''
   slug: scrunch-ai-finops
@@ -372,24 +406,24 @@ modified: '2026-08-13'
 name: Scrunch AI
 nav: Providers
 network: true
-overview: 'Scrunch AI publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Traffic API, AI Referrals API, Axp Render API, and 10 more. Tagged areas include Company, Artificial Intelligence, AI Search, Answer Engine Optimization, and Generative Engine Optimization.
+overview: 'Scrunch AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agent Traffic API, AI Referrals API, Axp Render API, and 10 more. Tagged areas include Company, Artificial Intelligence, AI Search, Answer Engine Optimization, and Generative Engine Optimization.
 
 
   The Scrunch AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Scrunch AI''s developer surface includes documentation, API reference, getting-started guide, authentication, code examples, engineering blog, support, and 33 more developer resources.'
+  Scrunch AI''s developer surface includes documentation, API reference, getting-started guide, authentication, code examples, engineering blog, support, and 39 more developer resources.'
 plans:
-- name: Scrunch Ai Plans Pricing
+- name: Scrunch AI Plans Pricing
   plan_count: 2
   slug: scrunch-ai-plans-pricing
-- name: Scrunch Ai Price Estimates
+- name: Scrunch AI Price Estimates
   plan_count: 0
   slug: scrunch-ai-price-estimates
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Scrunch Ai Rate Limits
+  name: Scrunch AI Rate Limits
   slug: scrunch-ai-rate-limits
 rules:
 - authorship: generated
@@ -405,15 +439,32 @@ rules:
     warn: 16
   slug: scrunch-ai-rules
 scopes:
-- name: Scrunch Ai Scopes
+- name: Scrunch AI Scopes
   scope_count: 3
   slug: scrunch-ai-scopes
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 62.5
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.36
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -421,13 +472,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 63.3
+    contract_quality: 65.1
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 62.5
+    operational_transparency: 31.0
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -443,9 +494,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -453,15 +504,15 @@ score:
 screenshot: https://apis.io/screenshots/scrunch-ai/scrunch-ai-2026-08-17T081741.png
 security:
 - kind: authentication
-  name: Scrunch Ai Authentication
+  name: Scrunch AI Authentication
   slug: scrunch-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Scrunch Ai Domain Security
+  name: Scrunch AI Domain Security
   slug: scrunch-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Scrunch Ai Trust Center
+  name: Scrunch AI Trust Center
   slug: scrunch-ai-trust-center
   summary_line: SOC 2 Type II
 skill_count: 5

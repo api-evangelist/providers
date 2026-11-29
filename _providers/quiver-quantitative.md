@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -54,6 +58,7 @@ apis:
   slug: quiver-quantitative-beta-api
 - baseURL: https://api.quiverquant.com
   baseurl_source: declared
+  conformant_ops: 1
   description: tier 1 endpoint
   name: Quiver Quantitative Tier 1 API
   slug: quiver-quantitative-tier-1-api
@@ -149,6 +154,31 @@ common:
   title: ''
   type: Documentation
   url: https://api.quiverquant.com/docs/
+- group: commercial
+  href: https://artifacts.apis.io/quiver-quantitative/terms/quiver-quantitative-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quiver-quantitative-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quiver-quantitative/privacy/quiver-quantitative-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quiver-quantitative-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quiver-quantitative/eligibility/quiver-quantitative-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quiver-quantitative-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quiver-quantitative/ai-preferences/quiver-quantitative-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quiver-quantitative-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/quiver-quantitative/data-license/quiver-quantitative-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quiver-quantitative-data-license.yml
 created: '2026-09-21'
 description: Quiver Quantitative provides comprehensive political and financial data APIs, delivering real‑time and historical datasets on congressional trading, insider transactions, lobbying, government contracts, election fundraising, and market‑moving events. Users can query datasets on politicians, stocks, bills, and economic indicators, with subscription plans for analysts, journalists, and fintech developers.
 image: https://www.quiverquant.com/static/images/site_preview.png
@@ -157,14 +187,14 @@ modified: '2026-09-21'
 name: Quiver Quantitative
 nav: Providers
 network: true
-overview: 'Quiver Quantitative publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Beta API, Tier 1 API, Tier 2 API, and 1 more. Tagged areas include Company, Data, Finance, Politics, and Alternative Data.
+overview: 'Quiver Quantitative publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Beta API, Tier 1 API, Tier 2 API, and 1 more. Tagged areas include Company, Data, Finance, Politics, and Alternative Data.
 
 
   The Quiver Quantitative catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Quiver Quantitative''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, signup flow, and 12 more developer resources.'
-random_paper: 8
+  Quiver Quantitative''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, signup flow, and 17 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -180,23 +210,40 @@ rules:
   slug: quiver-quantitative-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 45.3
-    developer_ergonomics: 29.2
-    discoverability: 74.1
+    contract_quality: 49.3
+    developer_ergonomics: 32.7
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 36.3
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -212,10 +259,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

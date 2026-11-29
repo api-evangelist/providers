@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -55,6 +59,17 @@ apis:
   baseurl_source: spec
   description: 'The Split Admin API is a REST API that enables programmatic management of workspaces (projects), environments, traffic types, attributes, users, groups, API keys, and change requests within the Split '
   name: Split Admin API
+  phrasing_intents:
+  - id: ping
+    intent: Ping the Split Evaluator service
+    question: Is the Split Evaluator service up and running?
+  - id: getVersion
+    intent: Get the Split Evaluator version
+    question: Which version of the Split Evaluator service is deployed?
+  - id: healthCheck
+    intent: Check the Split Evaluator health
+    question: Is the Split Evaluator connected to Split servers and ready to evaluate?
+  phrasing_ops: 3
   slug: split-admin-api
 - description: The Split JavaScript SDK provides client-side integration for feature flag evaluation in browser-based applications. It handles real-time feature flag synchronization, treatment evaluation, event trac
   name: Split JavaScript SDK
@@ -75,21 +90,89 @@ apis:
   baseurl_source: spec
   description: Endpoints for evaluating feature flags and retrieving treatment values for given keys and feature flag names.
   name: Split Evaluation API
+  phrasing_intents:
+  - id: getTreatment
+    intent: Get one flag's treatment for a user
+    question: How do I check what treatment a single feature flag returns for a user?
+  - id: getTreatmentWithAttributes
+    intent: Get one flag's treatment with attributes in the body
+    question: How do I pass large or complex attributes when evaluating one flag?
+  - id: getTreatments
+    intent: Get treatments for several flags at once
+    question: Can I evaluate multiple feature flags for a user in one request?
+  - id: getTreatmentsWithAttributes
+    intent: Evaluate several feature flags for a user
+    question: How do I check which feature flag values a logged-in user gets?
+  - id: getAllTreatments
+    intent: Get all flag values for a user session
+    question: How can I fetch every feature flag value a user has in one call?
+  - id: getAllTreatmentsWithAttributes
+    intent: Evaluate all flags with attributes for a user
+    question: Can I pass attributes and get every flag value at once?
+  phrasing_ops: 6
   slug: split-evaluation-api
 - baseURL: http://localhost:7548
   baseurl_source: spec
   description: Endpoints for tracking custom events used in experimentation and metrics measurement.
   name: Split Events API
+  phrasing_intents:
+  - id: trackEvent
+    intent: Record a custom event with query properties
+    question: How do I record a custom event like a purchase or click for a user?
+  - id: trackEventWithProperties
+    intent: Track a custom event with properties
+    question: Can I record a custom event with custom properties for a customer?
+  phrasing_ops: 2
   slug: split-events-api
 - baseURL: https://api.split.io/internal/api/v2
   baseurl_source: spec
   description: Manage feature flag definitions in specific environments, including targeting rules, treatments, percentage rollouts, and default treatments.
   name: Split Feature Flag Definitions API
+  phrasing_intents:
+  - id: getFeatureFlagDefinition
+    intent: Get a feature flag's definition in an environment
+    question: What treatments and targeting rules does a feature flag have in production?
+  - id: createFeatureFlagDefinition
+    intent: Create a feature flag definition in an environment
+    question: How do I activate a feature flag in production with a baseline treatment?
+  - id: updateFeatureFlagDefinition
+    intent: Update a feature flag definition in an environment
+    question: Can I change the default treatment of a flag in production?
+  - id: deleteFeatureFlagDefinition
+    intent: Delete a feature flag definition from an environment
+    question: How do I deactivate a feature flag in one environment?
+  - id: listFeatureFlagDefinitionsInEnvironment
+    intent: List feature flag definitions in an environment
+    question: Which feature flags are defined in a given environment?
+  - id: killFeatureFlag
+    intent: Kill a feature flag in an environment
+    question: How do I turn off a feature flag in production immediately?
+  - id: restoreFeatureFlag
+    intent: Restore a killed feature flag in an environment
+    question: How do I bring a killed feature flag back to life?
+  phrasing_ops: 7
   slug: split-feature-flag-definitions-api
 - baseURL: https://api.split.io/internal/api/v2
   baseurl_source: spec
   description: Create, retrieve, update, and delete feature flags (splits) within workspaces. Feature flags represent the toggles used to control feature rollouts.
   name: Split Feature Flags API
+  phrasing_intents:
+  - id: listFeatureFlags
+    intent: List feature flags in a workspace
+    question: Which feature flags exist in my Split workspace?
+  - id: createFeatureFlag
+    intent: Create a feature flag in a traffic type
+    question: How do I create a new feature flag for a traffic type?
+  - id: getFeatureFlag
+    intent: Get a feature flag's metadata
+    question: What traffic type and creation time does a feature flag have?
+  - id: updateFeatureFlag
+    intent: Update a feature flag's description or tags
+    question: Can I rename a feature flag's description or tags?
+  - id: deleteFeatureFlag
+    intent: Delete a feature flag from a workspace
+    question: How do I delete a feature flag from a workspace?
+  phrasing_ops: 5
   slug: split-feature-flags-api
 artifact_total: 121
 collections:
@@ -512,7 +595,7 @@ modified: '2026-05-19'
 name: Split
 nav: Providers
 network: true
-overview: 'Split publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Evaluation API, Events API, and 7 more. Tagged areas include Experimentation, Feature Flags, Feature Management, Rollouts, and SDK.
+overview: 'Split publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Admin API, Evaluation API, Events API, and 7 more. Tagged areas include Experimentation, Feature Flags, Feature Management, Rollouts, and SDK.
 
 
   The Split catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -523,7 +606,7 @@ plans:
 - name: Split Plans Pricing
   plan_count: 3
   slug: split-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Split Rate Limits
@@ -554,9 +637,26 @@ rules:
   slug: split-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.59
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -564,13 +664,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 53.6
+    contract_quality: 60.4
     developer_ergonomics: 34.5
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 36.5
+    operational_transparency: 11.9
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     contracts:
@@ -583,9 +683,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

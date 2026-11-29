@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://partner-api.sensehq.com/v1
@@ -253,6 +257,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sense-talent-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sense-talent-labs/terms/sense-talent-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sense-talent-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sense-talent-labs/privacy/sense-talent-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sense-talent-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sense-talent-labs/compliance/sense-talent-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sense-talent-labs-compliance.yml
 created: '2026-08-26'
 description: Sense Talent Labs, operating as Sense (sensehq.com), is an AI-powered talent engagement and recruiting automation platform founded in 2016 and used by staffing firms and enterprise talent-acquisition teams. The product suite spans recruiting automation, a talent CRM, campaigns and journeys, candidate scoring and matching, an AI recruiter and chatbot, SMS/WhatsApp messaging, interview scheduling and referrals. Sense publishes a public partner-facing REST API — the Sense API — documented as an OpenAPI 3.0.2 definition at developer.sensehq.com, which synchronizes applicant-tracking-system data (candidates, job orders, placements, submissions, companies, client contacts, internal users, appointments, certifications and leads) into the Sense platform to drive workflow automation. A companion Write-back API specification defines the event payloads Sense pushes back out to a customer or ATS endpoint.
 finops:
@@ -269,13 +288,13 @@ modified: '2026-08-26'
 name: Sense Talent Labs
 nav: Providers
 network: true
-overview: 'Sense Talent Labs publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointment API, Authentication API, Candidate API, and 8 more. Tagged areas include Human Resources, Recruiting, Talent Acquisition, Staffing, and Applicant Tracking.
+overview: 'Sense Talent Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Appointment API, Authentication API, Candidate API, and 8 more. Tagged areas include Human Resources, Recruiting, Talent Acquisition, Staffing, and Applicant Tracking.
 
 
   The Sense Talent Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sense Talent Labs'' developer surface includes documentation, API reference, engineering blog, support, pricing, changelog, authentication, and 25 more developer resources.'
+  Sense Talent Labs'' developer surface includes documentation, API reference, engineering blog, support, pricing, changelog, authentication, and 28 more developer resources.'
 plans:
 - name: Sense Talent Labs Plans Pricing
   plan_count: 6
@@ -283,7 +302,7 @@ plans:
 - name: Sense Talent Labs Price Estimates
   plan_count: 0
   slug: sense-talent-labs-price-estimates
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Sense Talent Labs Rate Limits
@@ -308,9 +327,26 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 65.7
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.45
+      facet: regulatory
+      mean: 18.8
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.13
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -318,13 +354,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 58.3
+    contract_quality: 63.1
     developer_ergonomics: 47.0
     discoverability: 66.1
-    operational_transparency: 81.6
-  previous_composite: 65.7
+    operational_transparency: 73.8
+  previous_composite: 65.1
   provenance:
     conformance: derived
     contracts:
@@ -340,8 +376,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

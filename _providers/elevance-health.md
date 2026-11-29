@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,6 +69,7 @@ apis:
   slug: elevance-health-claims-api
 - baseURL: https://patient360.anthem.com/P360Member/api/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The Conformance API from Elevance Health — 1 operation(s) for conformance.
   name: Elevance Health Conformance API
   slug: elevance-health-conformance-api
@@ -260,6 +265,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.elevancehealth.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/elevance-health/terms/elevance-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elevance-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elevance-health/privacy/elevance-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elevance-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elevance-health/eligibility/elevance-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elevance-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elevance-health/ai-preferences/elevance-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elevance-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elevance-health/data-license/elevance-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elevance-health-data-license.yml
 created: '2026-03-21'
 description: 'Elevance Health (formerly Anthem) is a Fortune 500 health benefits company serving members through Blue Cross and Blue Shield affiliated health plans across multiple states, offering medical, pharmacy, dental, vision and specialty insurance. Its entire public API surface is HL7 FHIR, published to satisfy the CMS Interoperability and Patient Access Final Rule: a member-consented Patient Access API (FHIR R4, CARIN Blue Button, SMART on FHIR), a read-only Provider Directory API (Da Vinci PDEX Plan Net) whose CapabilityStatement is readable with no credentials, a Formulary API (Da Vinci PDEX US Drug Formulary), and a legacy Patient360 FHIR DSTU2 endpoint running CareEvolution HIEBus. There is no OpenAPI, no SDK and no pricing — the contracts are the FHIR CapabilityStatements the servers publish about themselves. Elevance has committed in its own endpoint support document to shipping Payer-to-Payer, Prior Authorization and Provider Access APIs by 1 January 2027 under CMS-0057-F;
   none of the three exists today.'
@@ -277,18 +307,18 @@ modified: '2026-09-07'
 name: Elevance Health
 nav: Providers
 network: true
-overview: 'Elevance Health publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Claims API, Conformance API, Coverage API, and 5 more. Tagged areas include Fortune 500, Healthcare, Health Insurance, FHIR, and Interoperability.
+overview: 'Elevance Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Claims API, Conformance API, Coverage API, and 5 more. Tagged areas include Fortune 500, Healthcare, Health Insurance, FHIR, and Interoperability.
 
 
   The Elevance Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elevance Health''s developer surface includes getting-started guide, signup flow, support, engineering blog, developer portal, authentication, documentation, and 27 more developer resources.'
+  Elevance Health''s developer surface includes getting-started guide, signup flow, support, engineering blog, developer portal, authentication, documentation, and 32 more developer resources.'
 plans:
 - name: Elevance Health Plans Pricing
   plan_count: 0
   slug: elevance-health-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Elevance Health Rate Limits
@@ -313,9 +343,20 @@ scopes:
   summary_line: 272 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 45.9
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.75
+      facet: regulatory
+      mean: 12.1
+      score: 43.8
+      weight: 0.15
+    base: 44.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -323,13 +364,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 33.0
     contract_governance: 31.8
-    contract_quality: 51.3
+    contract_quality: 57.1
     developer_ergonomics: 51.8
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 45.9
+    operational_transparency: 19.0
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -353,9 +394,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 48.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

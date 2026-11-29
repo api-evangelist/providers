@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: RYSE's Universal Commerce Protocol (UCP) shopping service, exposed over MCP at https://www.helloryse.com/api/ucp/mcp. Anonymous tools/list returns 13 tools with full JSON Schema input contracts coveri
@@ -178,6 +182,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ryse/terms/ryse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ryse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ryse/privacy/ryse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ryse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ryse/eligibility/ryse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ryse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ryse/ai-preferences/ryse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ryse-ai-preferences.yml
 created: '2026-08-26'
 description: 'RYSE (legal name RYSE USA Inc.) is a consumer IoT and smart-home hardware company that retrofits existing window coverings with motorization. Its product line — SmartShade, SmartShade + BatteryPack, SmartCurtain, SmartBridge and SmartButton — motorizes shades, blinds and curtains a household already owns, and pairs them to Amazon Alexa, Google Home and Apple HomeKit through the SmartBridge add-on, plus a first-party Homey Pro app. RYSE publishes no traditional developer program: there is no developer portal, no OpenAPI, no GitHub organization and no device or cloud API for the shade hardware itself. What RYSE does publish, on its own helloryse.com hosts, is a substantial agent-commerce surface: an llms.txt and agents.md, a Universal Commerce Protocol (UCP) discovery document at /.well-known/ucp, and three live, anonymously-introspectable MCP servers covering catalog search, cart, checkout and customer order status.'
 image: https://cdn.shopify.com/s/files/1/0514/7980/6112/t/6/assets/RYSE_Logo.svg
@@ -193,26 +217,37 @@ network: true
 overview: 'RYSE is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Smart Home, IoT, Consumer Electronics, Home Automation, and Window Coverings.
 
 
-  RYSE''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 20 more developer resources.'
+  RYSE''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
 plans:
-- name: Ryse Plans Pricing
+- name: RYSE Plans Pricing
   plan_count: 0
   slug: ryse-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Ryse Rate Limits
+  name: RYSE Rate Limits
   slug: ryse-rate-limits
 scopes:
-- name: Ryse Scopes
+- name: RYSE Scopes
   scope_count: 4
   slug: ryse-scopes
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 29.1
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 26.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -220,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 80.0
-    operational_transparency: 7.9
-  previous_composite: 29.1
+    operational_transparency: 7.1
+  previous_composite: 29.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -236,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -247,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/ryse/ryse-2026-09-02T154237.png
 security:
 - kind: authentication
-  name: Ryse Authentication
+  name: RYSE Authentication
   slug: ryse-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Ryse Domain Security
+  name: RYSE Domain Security
   slug: ryse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

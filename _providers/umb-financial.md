@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: UMB's partner-facing open-banking and Banking-as-a-Service REST API program, documented across five areas — Risk & Compliance (retrieve questions required for new customer applications), Customer (onb
@@ -98,6 +102,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/umb-financial-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/umb-financial/terms/umb-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/umb-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/umb-financial/eligibility/umb-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/umb-financial-eligibility.yml
 created: '2026-07-23'
 description: UMB Bank, National Association is the primary banking subsidiary of UMB Financial Corporation (Nasdaq ticker UMBF), a Kansas City, Missouri financial services holding company. UMB is a commercial bank operating under a national (federal) bank charter supervised by the Office of the Comptroller of the Currency (OCC), with roughly $70 billion in assets following its 2025 acquisition of Heartland Financial and branches across the central United States. It offers personal, commercial, and institutional banking, including asset servicing, corporate trust, and healthcare (HSA) services. UMB runs a partner-facing open-banking and Banking-as-a-Service (BaaS) program through its Institutional & Fintech Banking group, exposing REST APIs across risk & compliance, customer onboarding, accounts, information (statements/check images), and cash management. Access is partner-gated through a consultation and contracting process — there is no public self-serve developer portal, no publicly downloadable
   OpenAPI/Swagger specification, and no published FDX or CFPB 1033 posture. Consumer-permissioned account data is reached primarily through the Plaid aggregator rather than a first-party public API.
@@ -110,13 +124,24 @@ network: true
 overview: 'UMB Bank is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Open Finance, and Banking as a Service.
 
 
-  UMB Bank''s developer surface includes engineering blog, documentation, support, getting-started guide, and 9 more developer resources.'
-random_paper: 6
+  UMB Bank''s developer surface includes engineering blog, documentation, support, getting-started guide, and 11 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 16.3
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 18.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.84
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -124,7 +149,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
@@ -137,15 +162,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.3
+  previous_composite: 16.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +180,7 @@ score:
 screenshot: https://apis.io/screenshots/umb-financial/umb-financial-2026-09-02T164809.png
 security:
 - kind: domain-security
-  name: Umb Financial Domain Security
+  name: UMB Bank Domain Security
   slug: umb-financial-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: umb-financial

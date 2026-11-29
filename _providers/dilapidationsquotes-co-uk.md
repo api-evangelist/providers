@@ -11,38 +11,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Dilapidationsquotes Co Uk Agentic Access
+  name: Dilapidations Quotes Agentic Access
   operation_count: 5
   slug: dilapidationsquotes-co-uk-agentic-access
   summary_line: 5 operations · 4 acting
@@ -55,6 +27,7 @@ apis:
   slug: dilapidationsquotes-co-uk-enquiry-api
 - baseURL: https://dilapidationsquotes.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Dilapidations Quotes — 1 operation(s) for mcp.
   name: Dilapidations Quotes MCP API
   slug: dilapidationsquotes-co-uk-mcp-api
@@ -170,6 +143,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dilapidationsquotes.co.uk/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/dilapidationsquotes-co-uk/terms/dilapidationsquotes-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dilapidationsquotes-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dilapidationsquotes-co-uk/privacy/dilapidationsquotes-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dilapidationsquotes-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dilapidationsquotes-co-uk/eligibility/dilapidationsquotes-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dilapidationsquotes-co-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dilapidationsquotes-co-uk/ai-preferences/dilapidationsquotes-co-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dilapidationsquotes-co-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dilapidationsquotes-co-uk/data-license/dilapidationsquotes-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dilapidationsquotes-co-uk-data-license.yml
 created: '2026-11-05'
 description: Dilapidations Quotes (dilapidationsquotes.co.uk) is a UK information site operated by Ellul Solutions Ltd (14 Warfield Crescent, Waterlooville, England) covering commercial-lease dilapidations in England and Wales. It explains what a usable dilapidation quote must specify (item-by-item pricing against the schedule, alterations separated, stated assumptions), how the Landlord and Tenant Act 1927 s.18(1) cap on damages affects a quote, who to instruct (surveyor, valuer or contractor) and when a quote is a budget versus evidence. It offers an on-page quote request form, citable datasets on dilapidations law and fees, and an llms.txt index. It is not a firm of surveyors or solicitors and gives no legal advice. Listed in the MCP registry harvest.
 image: https://dilapidationsquotes.co.uk/og.png
@@ -178,25 +176,25 @@ mcp_servers:
 - description: The site's own remote MCP server (JSON-RPC 2.0 over Streamable HTTP, stateless, JSON responses), served from dilapidationsquotes.co.uk. Exposes three enquiry tools; submit_enquiry is a two-step enquir
   name: Dilapidations Quotes MCP Server
   slug: dilapidations-quotes-mcp-server
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: Dilapidations Quotes
 nav: Providers
 network: true
-overview: 'Dilapidations Quotes publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API and MCP API. Tagged areas include Company, Dilapidations, Commercial Property, Property Law, and Surveying.
+overview: 'Dilapidations Quotes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Enquiry API and MCP API. Tagged areas include Company, Dilapidations, Commercial Property, Property Law, and Surveying.
 
 
   The Dilapidations Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dilapidations Quotes'' developer surface includes authentication, support, and 21 more developer resources.'
+  Dilapidations Quotes'' developer surface includes authentication, support, and 26 more developer resources.'
 plans:
-- name: Dilapidationsquotes Co Uk Plans Pricing
+- name: Dilapidations Quotes Plans Pricing
   plan_count: 0
   slug: dilapidationsquotes-co-uk-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Dilapidationsquotes Co Uk Rate Limits
+  name: Dilapidations Quotes Rate Limits
   slug: dilapidationsquotes-co-uk-rate-limits
 rules:
 - authorship: generated
@@ -211,56 +209,17 @@ rules:
     info: 4
     warn: 1
   slug: dilapidationsquotes-co-uk-rules
-score:
-  band: thin
-  composite: 32.6
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 21.1
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 18.5
-    discoverability: 65.0
-    operational_transparency: 10.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Dilapidationsquotes Co Uk Authentication
+  name: Dilapidations Quotes Authentication
   slug: dilapidationsquotes-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dilapidationsquotes Co Uk Domain Security
+  name: Dilapidations Quotes Domain Security
   slug: dilapidationsquotes-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dilapidationsquotes Co Uk Vulnerability Disclosure
+  name: Dilapidations Quotes Vulnerability Disclosure
   slug: dilapidationsquotes-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

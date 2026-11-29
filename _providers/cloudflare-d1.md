@@ -22,26 +22,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -55,6 +59,32 @@ apis:
   baseurl_source: declared
   description: The D1 API from Cloudflare D1 — 8 operation(s) for d1.
   name: Cloudflare D1 D1 API
+  phrasing_intents:
+  - id: d1-list-databases
+    intent: List D1 databases in an account
+    question: Which D1 databases exist in my account?
+  - id: d1-create-database
+    intent: Create a D1 database
+    question: How do I create a new D1 database?
+  - id: d1-delete-database
+    intent: Delete a D1 database
+    question: How do I delete a D1 database?
+  - id: d1-get-database
+    intent: Get a D1 database
+    question: What are the details of one D1 database?
+  - id: d1-update-partial-database
+    intent: Partially update a D1 database
+    question: Can I change only the read replication of a D1 database?
+  - id: d1-update-database
+    intent: Replace a D1 database's read replication
+    question: How do I change a D1 database's read replication settings?
+  - id: d1-export-database
+    intent: Export a D1 database as SQL
+    question: How do I export my D1 database to SQL?
+  - id: d1-import-database
+    intent: Import SQL into a D1 database
+    question: How do I load an SQL file into my D1 database?
+  phrasing_ops: 12
   slug: cloudflare-d1-d1-api
 artifact_total: 46
 collections:
@@ -299,10 +329,27 @@ rules:
     warn: 4
   slug: cloudflare-d1-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.49
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -310,13 +357,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 57.9
+    contract_quality: 65.3
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 39.2
+    discoverability: 73.2
+    operational_transparency: 50.0
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     contracts:
@@ -330,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

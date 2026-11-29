@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 14.3
-  scored_at: '2026-11-06'
+  score: 11.2
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: 'The Boeing Aircraft Models API provides model characteristics of commercial and business aviation aircraft including ICAO/IATA codes, engine specifications, wingspan, weight, and height. Data sourced '
@@ -137,6 +141,11 @@ common:
   title: ''
   type: Blog
   url: https://developer.boeing.com/category/whats-new/
+- group: other
+  href: https://artifacts.apis.io/boeing/privacy/boeing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boeing-privacy-policy.yml
 coverage:
   checked: '2026-10-20'
   detail: Boeing Developer Tools (developer.boeing.com, Jeppesen aviation data APIs) publishes no OpenAPI, AsyncAPI or GraphQL contract on any probed host, and the portal stalled every fetch strategy including a headless browser from this run (TLS connects, no response).
@@ -168,7 +177,7 @@ network: true
 overview: 'Boeing is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Aviation, Airplanes, Aerospace, Flights, and Aeronautical.
 
 
-  Boeing''s developer surface includes developer portal, engineering blog, and 13 more developer resources.'
+  Boeing''s developer surface includes developer portal, engineering blog, and 14 more developer resources.'
 plans:
 - name: Boeing Plans Pricing
   plan_count: 1
@@ -196,9 +205,20 @@ rate_limits:
   slug: boeing-rate-limits
 score:
   band: emerging
-  composite: 13.6
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 13.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.19
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -206,26 +226,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 15.5
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 13.6
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

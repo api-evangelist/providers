@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Public, keyless JSON API behind the Carolina Digital Repository, UNC Libraries' institutional repository for digitized special collections, theses, dissertations and research output. GET /services/api
@@ -181,13 +185,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-north-carolina-at-chapel-hill/privacy/university-of-north-carolina-at-chapel-hill-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-north-carolina-at-chapel-hill-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of North Carolina at Chapel Hill is a public research university in Chapel Hill, North Carolina, a member of the Association of American Universities and the flagship of the seventeen-campus University of North Carolina System. It operates no central developer portal, no API gateway, and publishes no OpenAPI of its own — but it does run several genuinely institution-engineered machine-readable surfaces. The strongest is the Carolina Digital Repository services API at dcr.lib.unc.edu, including IIIF Presentation 3.0 and Image 3.0 endpoints, served by box-c, a repository application UNC Libraries writes and maintains in the open on GitHub. Alongside it are two Blacklight JSON search APIs on UNC''s own hardware (the TRLN Discovery library catalog and the Wilson Library finding aids), an OAI-PMH 2.0 archive on UNC Dataverse advertising DataCite metadata, and UNC''s own Shibboleth/InCommon SAML 2.0 metadata. The rest of the programmable footprint is tenant relationships
   rather than UNC engineering: the UNC Dataverse native REST API is the Dataverse product''s contract, the course-catalog search API is Leepfrog CourseLeaf''s, the GIS open-data hub is Esri ArcGIS Hub''s, and the Digital Collections search at dc.lib.unc.edu is OCLC CONTENTdm. The Facilities SPOTS REST API is institution-operated but its documentation is entirely Onyen-gated and could not be read.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of North Carolina At Chapel Hill Finops
+  name: University of North Carolina at Chapel Hill Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-north-carolina-at-chapel-hill-finops
@@ -201,21 +210,32 @@ network: true
 overview: 'University of North Carolina at Chapel Hill is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Public Research University, and United States.
 
 
-  University of North Carolina at Chapel Hill''s developer surface includes documentation, authentication, support, engineering blog, and 22 more developer resources.'
+  University of North Carolina at Chapel Hill''s developer surface includes documentation, authentication, support, engineering blog, and 23 more developer resources.'
 plans:
-- name: University Of North Carolina At Chapel Hill Plans Pricing
+- name: University of North Carolina at Chapel Hill Plans Pricing
   plan_count: 2
   slug: university-of-north-carolina-at-chapel-hill-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: University Of North Carolina At Chapel Hill Rate Limits
+  name: University of North Carolina at Chapel Hill Rate Limits
   slug: university-of-north-carolina-at-chapel-hill-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 18.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.68
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -223,12 +243,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 23.8
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -236,7 +256,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.3
+  previous_composite: 18.7
   provenance:
     conformance: first-party
   regulatory:
@@ -244,9 +264,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -255,7 +275,7 @@ score:
 screenshot: https://apis.io/screenshots/university-of-north-carolina-at-chapel-hill/university-of-north-carolina-at-chapel-hill-2026-06-20T200208.png
 security:
 - kind: domain-security
-  name: University Of North Carolina At Chapel Hill Domain Security
+  name: University of North Carolina at Chapel Hill Domain Security
   slug: university-of-north-carolina-at-chapel-hill-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-north-carolina-at-chapel-hill

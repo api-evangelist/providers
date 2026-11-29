@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: flavored
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Inworld Agentic Access
+  name: Inworld AI Agentic Access
   operation_count: 19
   slug: inworld-agentic-access
   summary_line: 19 operations · 13 acting
@@ -185,12 +189,17 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.inworld.ai/llms.txt
+- group: other
+  href: https://artifacts.apis.io/inworld/compliance/inworld-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inworld-compliance.yml
 created: '2026-05-08'
 description: Inworld AI provides voice and conversational AI building blocks for games and interactive media. Public APIs cover Text-to-Speech, Speech-to-Text, a Realtime speech-to-speech API, and an LLM Router that fronts 220+ third-party models with unified billing.
 finops:
 - has_sources: true
   method: generated
-  name: Inworld Finops
+  name: Inworld AI Finops
   primary_unit: ''
   service_category: AI
   slug: inworld-finops
@@ -201,21 +210,21 @@ modified: '2026-10-06'
 name: Inworld AI
 nav: Providers
 network: true
-overview: 'Inworld AI publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Models API, Realtime API, Router API, and 7 more. Tagged areas include Artificial Intelligence, Voice, Characters, Games, and Conversational AI.
+overview: 'Inworld AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Models API, Realtime API, Router API, and 7 more. Tagged areas include Artificial Intelligence, Voice, Characters, Games, and Conversational AI.
 
 
   The Inworld AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Inworld AI''s developer surface includes engineering blog, authentication, documentation, and 12 more developer resources.'
+  Inworld AI''s developer surface includes engineering blog, authentication, documentation, and 13 more developer resources.'
 plans:
-- name: Inworld Plans Pricing
+- name: Inworld AI Plans Pricing
   plan_count: 5
   slug: inworld-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Inworld Rate Limits
+  name: Inworld AI Rate Limits
   slug: inworld-rate-limits
 rules:
 - authorship: generated
@@ -232,9 +241,26 @@ rules:
   slug: inworld-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.22
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -242,13 +268,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 48.4
+    contract_quality: 55.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 31.4
+    operational_transparency: 11.9
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -261,9 +287,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -271,15 +297,15 @@ score:
 screenshot: https://apis.io/screenshots/inworld/inworld-2026-06-20T183534.png
 security:
 - kind: authentication
-  name: Inworld Authentication
+  name: Inworld AI Authentication
   slug: inworld-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Inworld Domain Security
+  name: Inworld AI Domain Security
   slug: inworld-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Inworld Trust Center
+  name: Inworld AI Trust Center
   slug: inworld-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: inworld

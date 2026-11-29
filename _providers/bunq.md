@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 235
   human_in_the_loop: 0
-  name: Bunq Agentic Access
-  operation_count: 28
+  name: bunq Agentic Access
+  operation_count: 480
   slug: bunq-agentic-access
-  summary_line: 28 operations · 11 acting
+  summary_line: 480 operations · 235 acting
 api_count: 1
 apis:
 - baseURL: https://api.bunq.com/v1
@@ -278,6 +282,7 @@ apis:
   slug: bunq-generated-cvc2-api
 - baseURL: https://api.bunq.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The health-check API from bunq — 1 operation(s) for health-check.
   name: bunq Health Check API
   slug: bunq-health-check-api
@@ -733,12 +738,17 @@ common:
   title: ''
   type: BlogRSS
   url: https://medium.com/feed/bunq-developers-corner
+- group: other
+  href: https://artifacts.apis.io/bunq/eligibility/bunq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bunq-eligibility.yml
 created: '2023-11-13'
 description: bunq is a European (Dutch) neobank offering personal and business accounts across the EU. Its Public API is a REST API over HTTPS (https://api.bunq.com/v1, sandbox https://public-api.sandbox.bunq.com/v1) that lets account holders and licensed third parties read accounts, initiate SEPA and internal payments, send and answer payment requests, manage cards, export statements, upload attachments, and subscribe to event callbacks. bunq uses a distinctive multi-step handshake - installation (register an RSA public key), device-server, then session-server - after which requests are RSA-signed with X-Bunq-Client-Signature and authenticated with a session token in X-Bunq-Client-Authentication.
 finops:
 - has_sources: true
   method: generated
-  name: Bunq Finops
+  name: bunq Finops
   primary_unit: ''
   service_category: Banking / Fintech
   slug: bunq-finops
@@ -749,21 +759,21 @@ modified: '2026-07-12'
 name: bunq
 nav: Providers
 network: true
-overview: 'bunq publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachment API, Card API, Customer Statement API, and 110 more. Tagged areas include Banking, Neobank, Payments, Account, and SEPA.
+overview: 'bunq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Attachment API, Card API, Customer Statement API, and 110 more. Tagged areas include Banking, Neobank, Payments, Account, and SEPA.
 
 
   The bunq catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  bunq''s developer surface includes authentication, documentation, sandbox, pricing, engineering blog, and 14 more developer resources.'
+  bunq''s developer surface includes authentication, documentation, sandbox, pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Bunq Plans Pricing
+- name: bunq Plans Pricing
   plan_count: 7
   slug: bunq-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 6
-  name: Bunq Rate Limits
+  name: bunq Rate Limits
   slug: bunq-rate-limits
 rules:
 - authorship: generated
@@ -779,23 +789,40 @@ rules:
     warn: 5
   slug: bunq-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.02
+      facet: regulatory
+      mean: 20.4
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.34
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 52.2
+    contract_quality: 56.8
     developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 36.8
+    discoverability: 73.2
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -804,7 +831,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 37.1
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -818,8 +845,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -827,15 +854,15 @@ score:
 screenshot: https://apis.io/screenshots/bunq/bunq-2026-06-20T173803.png
 security:
 - kind: authentication
-  name: Bunq Authentication
+  name: bunq Authentication
   slug: bunq-authentication
   summary_line: apiKey/signature · 3 schemes
 - kind: domain-security
-  name: Bunq Domain Security
+  name: bunq Domain Security
   slug: bunq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bunq Vulnerability Disclosure
+  name: bunq Vulnerability Disclosure
   slug: bunq-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bunq

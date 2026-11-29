@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Customer support API for MCP servers, providing ticket, reply, feedback and CSAT endpoints.
@@ -105,6 +109,26 @@ common:
   title: ''
   type: Pricing
   url: https://canhelpto.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/canhelpto-com/terms/canhelpto-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canhelpto-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canhelpto-com/privacy/canhelpto-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canhelpto-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canhelpto-com/eligibility/canhelpto-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canhelpto-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canhelpto-com/ai-preferences/canhelpto-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canhelpto-com-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -126,29 +150,42 @@ network: true
 overview: 'canhelpto is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Customer Service, AI Integration, MCP Server, Help Desk, and Automation.
 
 
-  canhelpto''s developer surface includes API reference, pricing, and 11 more developer resources.'
+  canhelpto''s developer surface includes API reference, pricing, and 15 more developer resources.'
 plans:
-- name: Canhelpto Com Plans Pricing
+- name: canhelpto Plans Pricing
   plan_count: 2
   slug: canhelpto-com-plans-pricing
-random_paper: 2
+random_paper: 22
 score:
   band: emerging
-  composite: 17.7
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.51
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 5.4
-    discoverability: 62.5
+    developer_ergonomics: 8.9
+    discoverability: 69.6
     operational_transparency: 0.0
+  previous_composite: 22.5
   provenance:
     conformance: first-party
     mcp: unknown
@@ -162,16 +199,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Canhelpto Com Domain Security
+  name: canhelpto Domain Security
   slug: canhelpto-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

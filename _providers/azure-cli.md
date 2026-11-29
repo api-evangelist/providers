@@ -1,12 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - security
   trial: false
   try_now: false
@@ -17,27 +17,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Azure CLI is the official cross-platform command-line tool for managing Microsoft Azure resources and services from the terminal.
@@ -45,16 +49,71 @@ apis:
   slug: azure-cli
 artifact_total: 24
 common:
-- group: commercial
-  href: https://artifacts.apis.io/azure-cli/plans/azure-cli-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-cli/well-known/azure-cli-well-known.yml
   title: ''
-  type: Plans
-  url: plans/azure-cli-plans-pricing.yml
+  type: WellKnown
+  url: well-known/azure-cli-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/azure-cli/cli/azure-cli-cli.yml
+  title: ''
+  type: CLI
+  url: cli/azure-cli-cli.yml
 - group: operate
-  href: https://artifacts.apis.io/azure-cli/rate-limits/azure-cli-rate-limits.yml
   title: ''
-  type: RateLimits
-  url: rate-limits/azure-cli-rate-limits.yml
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/cli/azure/azure-cli-support-lifecycle
+- group: design
+  href: https://artifacts.apis.io/azure-cli/lifecycle/azure-cli-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/azure-cli-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-cli/llms/azure-cli-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/azure-cli-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/azure-cli/well-known/azure-cli-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/azure-cli-www-security.txt
+- group: other
+  href: https://artifacts.apis.io/azure-cli/hosts/azure-cli-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/azure-cli-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/azure-cli/vendors/azure-cli-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/azure-cli-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/azure-cli/packages/azure-cli-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/azure-cli-packages.yml
+- group: build
+  href: https://artifacts.apis.io/azure-cli/packages/azure-cli-packages.yml
+  title: ''
+  type: Packages
+  url: packages/azure-cli-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.microsoft.com/en-us
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.microsoft.com/privacy?icid=DSM_Footer_Company_Privacy
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Azure
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.microsoft.com/en-us
 - group: commercial
   href: https://artifacts.apis.io/azure-cli/finops/azure-cli-finops.yml
   title: ''
@@ -110,6 +169,18 @@ common:
   title: ''
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/cli/azure/get-started-with-azure-cli
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://learn.microsoft.com/en-us/cli/azure/reference-index
+- group: other
+  title: ''
+  type: Installation
+  url: https://learn.microsoft.com/en-us/cli/azure/install-azure-cli
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli
 - group: operate
   title: ''
   type: ChangeLog
@@ -118,8 +189,18 @@ common:
   title: ''
   type: Blog
   url: https://azure.microsoft.com/en-us/blog/feed/atom/
+- group: commercial
+  href: https://artifacts.apis.io/azure-cli/terms/azure-cli-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/azure-cli-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/azure-cli/data-license/azure-cli-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/azure-cli-data-license.yml
 created: '2026-03-25'
-description: Azure CLI is the official cross-platform command-line tool for managing Microsoft Azure resources and services from the terminal.
+description: Azure CLI (az) is Microsoft's official, open-source (MIT) cross-platform command-line tool for creating and managing Microsoft Azure resources from the terminal. It is a Python application published on PyPI (azure-cli, azure-cli-core) with monthly releases, a documented STS support lifecycle and an extension model; it is a client of Azure Resource Manager and publishes no HTTP API of its own.
 features:
 - description: Runs on Windows, macOS, and Linux with identical command syntax.
   name: Cross-Platform Support
@@ -140,7 +221,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Azure Cli Finops
+  name: Azure CLI Finops
   primary_unit: request
   service_category: API
   slug: azure-cli-finops
@@ -158,53 +239,70 @@ integrations:
 - description: Integrated terminal support and Azure CLI extension for Visual Studio Code.
   name: VS Code
 layout: provider
-modified: '2026-04-19'
+modified: '2026-11-12'
 name: Azure CLI
 nav: Providers
 network: true
-overview: 'Azure CLI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Provider CLI and Command Line Interface.
+overview: 'Azure CLI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Provider CLI, Command Line Interface, Microsoft Azure, Microsoft, and Open Source.
 
 
-  Azure CLI''s developer surface includes documentation, getting-started guide, changelog, engineering blog, and 13 more developer resources.'
+  Azure CLI''s developer surface includes CLI, support, documentation, getting-started guide, API reference, authentication, changelog, and 27 more developer resources.'
 plans:
-- name: Azure Cli Plans Pricing
-  plan_count: 3
+- name: Azure CLI Plans Pricing
+  plan_count: 0
   slug: azure-cli-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
-- limit_count: 5
-  name: Azure Cli Rate Limits
+- limit_count: 0
+  name: Azure CLI Rate Limits
   slug: azure-cli-rate-limits
 score:
-  band: emerging
-  composite: 24.0
+  band: thin
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    - against: base
+      contribution: 7.06
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 29.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.44
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 28.0
+    artifact_dirs: 19
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 87.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 46.4
-    operational_transparency: 39.5
+    developer_ergonomics: 71.4
+    discoverability: 75.0
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 24.0
+  previous_composite: 37.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,17 +311,22 @@ score:
 screenshot: https://apis.io/screenshots/azure-cli/azure-cli-2026-06-20T172838.png
 security:
 - kind: domain-security
-  name: Azure Cli Domain Security
+  name: Azure CLI Domain Security
   slug: azure-cli-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Azure Cli Vulnerability Disclosure
+  name: Azure CLI Vulnerability Disclosure
   slug: azure-cli-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: azure-cli
 tags:
 - Cloud Provider CLI
 - Command Line Interface
+- Microsoft Azure
+- Microsoft
+- Open Source
+- Python
+- DevOps
 use_cases:
 - description: Provision Azure resources like VMs, storage accounts, and databases from the command line.
   name: Resource Provisioning

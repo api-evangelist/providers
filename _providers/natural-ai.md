@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.0
-  scored_at: '2026-11-06'
+  score: 69.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 6
-  name: Natural Ai Agentic Access
+  name: Natural AI Agentic Access
   operation_count: 76
   slug: natural-ai-agentic-access
   summary_line: 76 operations · 43 acting · 6 human-in-the-loop
@@ -54,76 +58,322 @@ apis:
   baseurl_source: declared
   description: Agent key management
   name: Natural AI Agent Keys API
+  phrasing_intents:
+  - id: agentKeys.list
+    intent: List agent keys
+    question: Which agent keys exist for my agent?
+  - id: agentKeys.create
+    intent: Create an agent key
+    question: How do I create a new agent key for my agent?
+  - id: agentKeys.revoke
+    intent: Revoke an agent key
+    question: Can I revoke an agent key without replacing it?
+  - id: agentKeys.rotate
+    intent: Rotate an agent key
+    question: How do I rotate an agent key to get a replacement?
+  phrasing_ops: 4
   slug: natural-ai-agent-keys-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Agent management
   name: Natural AI Agents API
+  phrasing_intents:
+  - id: agents.create
+    intent: Create an agent
+    question: How do I create a new agent?
+  - id: agents.list
+    intent: List agents
+    question: Which agents have I created?
+  - id: agents.get
+    intent: Get an agent
+    question: What are the details of one agent?
+  - id: agents.update
+    intent: Update an agent
+    question: Can I rename an agent's handle?
+  - id: agents.remove
+    intent: Delete an agent
+    question: How do I delete an agent and revoke its authorizations?
+  phrasing_ops: 5
   slug: natural-ai-agents-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: API key management
   name: Natural AI API Keys API
+  phrasing_intents:
+  - id: apiKeys.list
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: apiKeys.create
+    intent: Create an API key
+    question: How do I generate a new API key for my agent?
+  - id: apiKeys.get
+    intent: Get an API key
+    question: What are the details of a specific API key?
+  - id: apiKeys.revoke
+    intent: Revoke an API key
+    question: How do I revoke an API key I no longer trust?
+  phrasing_ops: 4
   slug: natural-ai-api-keys-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Approval review
   name: Natural AI Approvals API
+  phrasing_intents:
+  - id: approvals.list
+    intent: List pending payment approvals
+    question: Which payments or transfers are waiting for my agent's approval?
+  - id: approvals.get
+    intent: Get one approval
+    question: What is the status of a specific approval?
+  - id: approvals.approve
+    intent: Approve a payment or transfer
+    question: How does my agent approve a payment that needs review?
+  - id: approvals.deny
+    intent: Deny a payment or transfer
+    question: How does my agent decline a payment under review?
+  phrasing_ops: 4
   slug: natural-ai-approvals-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Customer management
   name: Natural AI Customers API
+  phrasing_intents:
+  - id: customers.list
+    intent: List customers who authorized an agent
+    question: Which customers have authorized my agent to act for them?
+  - id: customers.get
+    intent: Get a customer who authorized an agent
+    question: What details are stored for a customer who authorized my agent?
+  - id: customers.listInvitations
+    intent: List pending customer invitations
+    question: Which customer invitations are still pending?
+  - id: customers.createInvitations
+    intent: Invite customers to connect with an agent
+    question: How do I invite new customers to connect with my agent?
+  - id: customers.revokeInvitation
+    intent: Revoke a pending customer invitation
+    question: Can I cancel a customer invitation that hasn't been accepted yet?
+  - id: customers.revokeAgent
+    intent: Remove an agent's access to a customer
+    question: How do I stop an agent from acting on a customer's behalf?
+  phrasing_ops: 6
   slug: natural-ai-customers-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Webhook event log
   name: Natural AI Events API
+  phrasing_intents:
+  - id: events.list
+    intent: List events
+    question: What events has a party created?
+  - id: events.get
+    intent: Get an event
+    question: What happened in a particular event?
+  phrasing_ops: 2
   slug: natural-ai-events-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Linked external bank accounts
   name: Natural AI External Accounts API
+  phrasing_intents:
+  - id: externalAccounts.createFromProcessorToken
+    intent: Link a bank account with a Plaid token
+    question: How do I connect a customer's bank account to my agent using a Plaid processor token?
+  - id: externalAccounts.list
+    intent: List linked external accounts
+    question: Which bank accounts are linked to my agent?
+  - id: externalAccounts.get
+    intent: Get a linked external account
+    question: What is the status of one linked bank account?
+  - id: externalAccounts.remove
+    intent: Remove a linked external account
+    question: How do I unlink a bank account from my agent?
+  phrasing_ops: 4
   slug: natural-ai-external-accounts-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Party invitation management
   name: Natural AI Invitations API
+  phrasing_intents:
+  - id: invitations.create
+    intent: Invite people to a party
+    question: How do I invite someone to join a party?
+  - id: invitations.list
+    intent: List party invitations
+    question: Who has been invited to a party?
+  - id: invitations.revoke
+    intent: Revoke a pending party invitation
+    question: Can I cancel an invitation that hasn't been accepted yet?
+  phrasing_ops: 3
   slug: natural-ai-invitations-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Party and organization management
   name: Natural AI Parties API
+  phrasing_intents:
+  - id: parties.get
+    intent: Get my party
+    question: What is my current party?
+  - id: parties.update
+    intent: Update my party
+    question: How do I update my own party?
+  - id: parties.listMembers
+    intent: List members of my party
+    question: Who are the active members of my party?
+  - id: parties.getCompliance
+    intent: Check a party's compliance status
+    question: Is a given party compliant?
+  - id: parties.setHandle
+    intent: Set or rename my party's handle
+    question: How do I set a handle for my party?
+  - id: parties.getLimits
+    intent: Get my party's approval limits
+    question: What approval limits does my party have?
+  - id: parties.setLimits
+    intent: Set my party's approval limits
+    question: How do I set approval limits on my party?
+  - id: parties.disableLimits
+    intent: Remove all approval limits from my party
+    question: How do I remove every approval limit from my party?
+  phrasing_ops: 9
   slug: natural-ai-parties-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Payment management
   name: Natural AI Payments API
+  phrasing_intents:
+  - id: payments.create
+    intent: Send a payment
+    question: How do I send money to a recipient?
+  - id: payments.list
+    intent: List sent payments
+    question: Which payments have I sent to a particular party?
+  - id: payments.get
+    intent: Get a sent payment
+    question: What is the status of a payment I sent?
+  - id: payments.cancel
+    intent: Cancel a pending payment
+    question: Can I cancel a payment before the recipient claims it?
+  phrasing_ops: 4
   slug: natural-ai-payments-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Transaction activity and history
   name: Natural AI Transactions API
+  phrasing_intents:
+  - id: transactions.list
+    intent: List transactions
+    question: Which transactions have been processed for a customer?
+  - id: transactions.get
+    intent: Get a transaction
+    question: What are the details of one transaction?
+  phrasing_ops: 2
   slug: natural-ai-transactions-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Deposits and withdrawals
   name: Natural AI Transfers API
+  phrasing_intents:
+  - id: transfers.initiateDeposit
+    intent: Move money from a bank into a wallet
+    question: How do I move money from my linked bank into a wallet?
+  - id: transfers.initiateWithdrawal
+    intent: Withdraw funds from a wallet
+    question: How do I move money from a wallet to a linked bank account?
+  - id: transfers.initiateInternal
+    intent: Move money between two wallets
+    question: How do I move funds from one wallet to another?
+  - id: transfers.list
+    intent: List transfers
+    question: What transfers have been made?
+  - id: transfers.get
+    intent: Get a transfer
+    question: What is the status of a specific transfer?
+  phrasing_ops: 5
   slug: natural-ai-transfers-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Wallet management
   name: Natural AI Wallets API
+  phrasing_intents:
+  - id: wallets.list
+    intent: List wallets
+    question: Which wallets does a party have?
+  - id: wallets.create
+    intent: Create a standard wallet
+    question: How do I create a new wallet?
+  - id: wallets.get
+    intent: Get a wallet
+    question: What are the details of one wallet?
+  - id: wallets.update
+    intent: Update a wallet's metadata
+    question: Can I rename or relabel a wallet?
+  - id: wallets.setDefault
+    intent: Make a wallet the default
+    question: How do I make a wallet the default for a party?
+  - id: wallets.freeze
+    intent: Freeze a wallet
+    question: Can I freeze a wallet so no payments go in?
+  - id: wallets.unfreeze
+    intent: Unfreeze a frozen wallet
+    question: Can I unlock a wallet I froze?
+  - id: wallets.attachAgent
+    intent: Grant an agent access to a wallet
+    question: How do I let an agent send payments from a wallet?
+  phrasing_ops: 11
   slug: natural-ai-wallets-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Webhook endpoint management
   name: Natural AI Webhooks API
+  phrasing_intents:
+  - id: webhooks.create
+    intent: Create a webhook endpoint
+    question: How do I register a new webhook endpoint for my agent?
+  - id: webhooks.list
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: webhooks.get
+    intent: Get a webhook endpoint
+    question: What URL and signing secret does a specific webhook have?
+  - id: webhooks.update
+    intent: Update a webhook endpoint
+    question: How do I change the URL of an existing webhook?
+  - id: webhooks.remove
+    intent: Delete a webhook endpoint
+    question: How do I remove a webhook endpoint I no longer need?
+  - id: webhooks.rotateSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret of a webhook?
+  phrasing_ops: 6
   slug: natural-ai-webhooks-api
 - baseURL: https://api.natural.com
   baseurl_source: declared
   description: Payment request management
   name: Natural AI Payment Requests API
+  phrasing_intents:
+  - id: paymentRequests.create
+    intent: Send a payment request
+    question: How do I ask a customer for a payment?
+  - id: paymentRequests.list
+    intent: List outgoing payment requests
+    question: Which payment requests have I sent out?
+  - id: paymentRequests.listIncoming
+    intent: List incoming payment requests
+    question: What payment requests have been sent to me?
+  - id: paymentRequests.get
+    intent: Get a payment request
+    question: What are the details of a specific payment request?
+  - id: paymentRequests.fulfill
+    intent: Pay a payment request
+    question: How do I pay an invoice a customer sent me?
+  - id: paymentRequests.decline
+    intent: Decline an incoming payment request
+    question: How do I refuse an invoice a customer sent me?
+  - id: paymentRequests.cancel
+    intent: Cancel an outgoing payment request
+    question: How do I cancel a payment request I sent?
+  phrasing_ops: 7
   slug: natural-ai-payment-requests-api
 artifact_total: 57
 asyncapis:
@@ -406,12 +656,37 @@ common:
   title: ''
   type: Blog
   url: https://www.natural.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/natural-ai/terms/natural-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/natural-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/natural-ai/privacy/natural-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/natural-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/natural-ai/eligibility/natural-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/natural-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/natural-ai/ai-preferences/natural-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/natural-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/natural-ai/data-license/natural-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/natural-ai-data-license.yml
 created: '2026-07-17'
 description: 'Natural (natural.com) is the agentic payments platform: one API for AI agents, apps, and businesses to send, receive, and manage money. Agents get FDIC-insured wallets, credit lines, and the ability to pay or request funds by email, phone, @handle, party, or agent ID, plus card issuing, merchant acceptance, and PCI-compliant voice payments. The REST API (api.natural.com, Bearer auth, JSON:API envelope) is complemented by first-party Python and TypeScript SDKs, a `natural` CLI, and a hosted Model Context Protocol server at mcp.natural.com exposing 24 intent-shaped tools with OAuth 2.1 + PKCE. Natural was surfaced as a portfolio company of Forerunner Ventures and enriched into the API Evangelist network.'
 finops:
 - has_sources: true
   method: derived
-  name: Natural Ai Finops
+  name: Natural AI Finops
   primary_unit: transaction
   service_category: ''
   slug: natural-ai-finops
@@ -426,24 +701,24 @@ modified: '2026-07-20'
 name: Natural AI
 nav: Providers
 network: true
-overview: 'Natural AI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Keys API, Agents API, API Keys API, and 12 more. Tagged areas include Company, Artificial Intelligence, Payments, Agents, and Fintech.
+overview: 'Natural AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agent Keys API, Agents API, API Keys API, and 12 more. Tagged areas include Company, Artificial Intelligence, Payments, Agents, and Fintech.
 
 
   The Natural AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Natural AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, CLI, changelog, and 33 more developer resources.'
+  Natural AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, CLI, changelog, and 38 more developer resources.'
 plans:
-- name: Natural Ai Plans Pricing
+- name: Natural AI Plans Pricing
   plan_count: 12
   slug: natural-ai-plans-pricing
-- name: Natural Ai Price Estimates
+- name: Natural AI Price Estimates
   plan_count: 0
   slug: natural-ai-price-estimates
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Natural Ai Rate Limits
+  name: Natural AI Rate Limits
   slug: natural-ai-rate-limits
 rules:
 - authorship: generated
@@ -459,15 +734,32 @@ rules:
     warn: 2
   slug: natural-ai-rules
 scopes:
-- name: Natural Ai Scopes
+- name: Natural AI Scopes
   scope_count: 0
   slug: natural-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.3
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.32
+      facet: regulatory
+      mean: 19.5
+      score: 35.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.55
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -475,13 +767,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 58.9
+    contract_quality: 63.7
     developer_ergonomics: 75.0
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 68.3
+    operational_transparency: 52.4
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -497,9 +789,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -507,11 +799,11 @@ score:
 screenshot: https://apis.io/screenshots/natural-ai/natural-ai-2026-08-07T184702.png
 security:
 - kind: authentication
-  name: Natural Ai Authentication
+  name: Natural AI Authentication
   slug: natural-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Natural Ai Domain Security
+  name: Natural AI Domain Security
   slug: natural-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

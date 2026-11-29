@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Drillster REST API (v2.1.1) lets developers integrate Drillster's adaptive learning and training platform into external applications. Roughly 180 documented endpoints and 200 response objects cove
@@ -197,6 +201,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/drillster-bv
+- group: commercial
+  href: https://artifacts.apis.io/drillster/terms/drillster-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/drillster-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/drillster/privacy/drillster-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drillster-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/drillster/deprecation/drillster-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/drillster-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drillster/eligibility/drillster-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/drillster-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/drillster/ai-preferences/drillster-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/drillster-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/drillster/data-license/drillster-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/drillster-data-license.yml
 created: '2025-02-17'
 description: Drillster is a Utrecht-based adaptive learning platform for corporate and vocational training, built on repetition-based drills that schedule practice at the moment a learner is about to forget. Customers in aviation, healthcare, financial services, energy, railway and construction use it to keep safety- and compliance-critical knowledge reliable year-round. For developers, Drillster publishes a documented REST API (version 2.1.1, JSON over HTTPS, OAuth 2.0 with a JWT-bearer service-account grant) covering user provisioning, group and membership management, catalogs, drills, tests, objectives and results reporting; an outbound event notification service with seven webhook event types and a seven-day retry contract; an embeddable widget family with a JavaScript loader; and standards-based LMS integration through LTI 1.0/1.3, SCORM 1.2 and OpenID Connect single sign-on.
 finops:
@@ -219,7 +253,7 @@ overview: 'Drillster is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Drillster catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Drillster''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, signup flow, support, and 26 more developer resources.'
+  Drillster''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, signup flow, support, and 32 more developer resources.'
 plans:
 - name: Drillster Plans Pricing
   plan_count: 2
@@ -227,7 +261,7 @@ plans:
 - name: Drillster Price Estimates
   plan_count: 0
   slug: drillster-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Drillster Rate Limits
@@ -239,9 +273,20 @@ scopes:
   summary_line: 1 scope · authorizationCode/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: developing
-  composite: 52.4
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    base: 49.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.17
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -249,12 +294,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,7 +308,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 52.4
+  previous_composite: 53.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -273,8 +318,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

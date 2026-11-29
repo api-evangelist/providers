@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Developer API for Devart services as described in the documentation.
@@ -97,6 +101,21 @@ common:
   title: ''
   type: Documentation
   url: https://docs.devart.com/
+- group: commercial
+  href: https://artifacts.apis.io/devart/terms/devart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/devart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/devart/eligibility/devart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/devart-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/devart/data-license/devart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/devart-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: Docs site returns a JavaScript shell, preventing machine‑readable extraction of an OpenAPI spec.
@@ -116,27 +135,38 @@ network: true
 overview: 'Devart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Database, Developer Tools, Data Connectivity, and Software.
 
 
-  Devart''s developer surface includes support, engineering blog, documentation, and 9 more developer resources.'
+  Devart''s developer surface includes support, engineering blog, documentation, and 12 more developer resources.'
 random_paper: 22
 score:
   band: emerging
-  composite: 11.3
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 16.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.52
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 16.7
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 16.7
+    operational_transparency: 14.3
+  previous_composite: 16.5
   provenance:
     mcp: derived
   regulatory:
@@ -144,10 +174,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

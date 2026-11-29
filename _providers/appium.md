@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -106,7 +110,7 @@ apis:
   description: WebDriver session lifecycle management
   name: Appium Sessions API
   slug: appium-sessions-api
-artifact_total: 79
+artifact_total: 83
 collections:
 - collection_type: open
   name: Appium Server Actions API
@@ -262,6 +266,16 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/appium/skills
+- group: commercial
+  href: https://artifacts.apis.io/appium/terms/appium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appium-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/appium/data-license/appium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appium-data-license.yml
 created: '2024-01-15'
 description: Appium is an open-source test automation framework governed by the OpenJS Foundation, designed to facilitate UI automation of many app platforms including mobile (iOS, Android), browser (Chrome, Firefox, Safari), desktop (macOS, Windows), and TV (Roku, tvOS, Android TV). It implements the W3C WebDriver protocol and provides an extensible ecosystem of drivers, clients, and plugins.
 examples:
@@ -323,6 +337,12 @@ integrations:
 - description: Distributed test execution grid compatible with Appium sessions
   name: Selenium Grid
 json_schemas:
+- name: ArrayValueResponse
+  property_count: 1
+  slug: appium-array-value-response
+- name: EmptyValueResponse
+  property_count: 1
+  slug: appium-empty-value-response
 - name: ActionSequence
   property_count: 4
   slug: appium-server-action-sequence
@@ -341,6 +361,12 @@ json_schemas:
 - name: SessionInfo
   property_count: 2
   slug: appium-server-session-info
+- name: SettingsResponse
+  property_count: 1
+  slug: appium-settings-response
+- name: StringValueResponse
+  property_count: 1
+  slug: appium-string-value-response
 json_structures:
 - name: Appium Server Action Sequence Structure
   property_count: 4
@@ -380,12 +406,12 @@ overview: 'Appium is listed with 13 APIs on the [APIs.io](https://apis.io/) netw
   The Appium catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Appium''s developer surface includes getting-started guide, documentation, support, Stack Overflow tag, YouTube channel, changelog, tooling, and 22 more developer resources.'
+  Appium''s developer surface includes getting-started guide, documentation, support, Stack Overflow tag, YouTube channel, changelog, tooling, and 24 more developer resources.'
 plans:
 - name: Appium Plans Pricing
   plan_count: 1
   slug: appium-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Appium Rate Limits
@@ -416,9 +442,31 @@ rules:
   slug: appium-spectral-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 3.09
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.97
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -426,16 +474,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 25.4
+    contract_quality: 29.1
     developer_ergonomics: 57.6
     discoverability: 68.3
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 34.1
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -448,9 +496,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

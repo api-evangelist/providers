@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,29 +40,34 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://status.order.co/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The individual services Order.co reports health for.
   name: Order.co Components API
   slug: orderco-components-api
 - baseURL: https://status.order.co/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Open and historical incidents with their dated updates.
   name: Order.co Incidents API
   slug: orderco-incidents-api
 - baseURL: https://status.order.co/api/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: Scheduled maintenance windows.
   name: Order.co Maintenance API
   slug: orderco-maintenance-api
 - baseURL: https://status.order.co/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The rollup status indicator for the whole page.
   name: Order.co Status API
   slug: orderco-status-api
@@ -219,42 +227,62 @@ common:
   title: ''
   type: Demo
   url: https://www.order.co/demo/
+- group: commercial
+  href: https://artifacts.apis.io/orderco/terms/orderco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orderco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orderco/privacy/orderco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orderco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orderco/eligibility/orderco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orderco-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/orderco/data-license/orderco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orderco-data-license.yml
 created: '2026-08-04'
 description: 'Order.co (founded 2016 in New York as Negotiatus, rebranded to Order.co in 2021) is a procurement and finance-automation platform for mid-market and enterprise buyers: guided purchasing across a managed vendor catalog, purchase-order and approval workflow, accounts- payable automation, spend management and virtual cards, sold into multi-location operators in property management, hospitality, healthcare, retail, fitness, coworking, early childhood education, wellness, technology and nonprofit. The product connects to QuickBooks Online, NetSuite, Sage Intacct and Workday over API, and supports SSO through Okta and Ping Identity. Order.co publishes no developer portal, no API reference and no machine-readable specification for any of that - the procurement API is disclosed only to customers, and vendors receive API or EDI credentials during onboarding. What it does publish anonymously are two real, self-describing surfaces on its own hosts - the WordPress REST API behind www.order.co
   (blog, customer and vendor stories, ebooks, webinars, tools, 873 FAQ records, and the first-party industry and use-case taxonomies) and the Atlassian Statuspage v2 API on status.order.co - plus an llms.txt and a companion page written for language models.'
 examples:
 - key_count: 16
-  name: Orderco Content Discovery
+  name: Order.co Content Discovery
   slug: orderco-content-discovery
 - key_count: 6
-  name: Orderco Content Taxonomies
+  name: Order.co Content Taxonomies
   slug: orderco-content-taxonomies
 - key_count: 19
-  name: Orderco Content Types
+  name: Order.co Content Types
   slug: orderco-content-types
 - key_count: 2
-  name: Orderco Status Components
+  name: Order.co Status Components
   slug: orderco-status-components
 - key_count: 2
-  name: Orderco Status Incidents Unresolved
+  name: Order.co Status Incidents Unresolved
   slug: orderco-status-incidents-unresolved
 - key_count: 2
-  name: Orderco Status Incidents
+  name: Order.co Status Incidents
   slug: orderco-status-incidents
 - key_count: 2
-  name: Orderco Status Scheduled Maintenances Active
+  name: Order.co Status Scheduled Maintenances Active
   slug: orderco-status-scheduled-maintenances-active
 - key_count: 2
-  name: Orderco Status Scheduled Maintenances Upcoming
+  name: Order.co Status Scheduled Maintenances Upcoming
   slug: orderco-status-scheduled-maintenances-upcoming
 - key_count: 2
-  name: Orderco Status Scheduled Maintenances
+  name: Order.co Status Scheduled Maintenances
   slug: orderco-status-scheduled-maintenances
 - key_count: 2
-  name: Orderco Status Status
+  name: Order.co Status Status
   slug: orderco-status-status
 - key_count: 5
-  name: Orderco Status Summary
+  name: Order.co Status Summary
   slug: orderco-status-summary
 image: https://www.order.co/wp-content/themes/order/assets/img/logos/order.svg
 layout: provider
@@ -262,14 +290,14 @@ modified: '2026-08-04'
 name: Order.co
 nav: Providers
 network: true
-overview: 'Order.co publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Components API, Incidents API, Maintenance API, and 2 more. Tagged areas include Company, Procurement, Spend Management, Accounts Payable, and Purchasing.
+overview: 'Order.co publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Components API, Incidents API, Maintenance API, and 2 more. Tagged areas include Company, Procurement, Spend Management, Accounts Payable, and Purchasing.
 
 
   The Order.co catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Order.co''s developer surface includes authentication, code examples, engineering blog, and 21 more developer resources.'
-random_paper: 6
+  Order.co''s developer surface includes authentication, code examples, engineering blog, and 25 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -285,22 +313,33 @@ rules:
   slug: orderco-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 34.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.06
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 60.9
     contract_governance: 18.2
-    contract_quality: 15.8
-    developer_ergonomics: 28.0
-    discoverability: 65.2
-    operational_transparency: 18.4
+    contract_quality: 17.8
+    developer_ergonomics: 32.7
+    discoverability: 66.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -308,7 +347,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.4
+  previous_composite: 34.1
   provenance:
     conformance: derived
     contracts:
@@ -322,9 +361,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -333,11 +372,11 @@ score:
 screenshot: https://apis.io/screenshots/orderco/orderco-2026-08-07T190910.png
 security:
 - kind: authentication
-  name: Orderco Authentication
+  name: Order.co Authentication
   slug: orderco-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Orderco Domain Security
+  name: Order.co Domain Security
   slug: orderco-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

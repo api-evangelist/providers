@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -67,36 +71,137 @@ apis:
   baseurl_source: spec_template
   description: Manage OIDC, SAML, and API applications
   name: Zitadel Applications API
+  phrasing_intents:
+  - id: createOidcApp
+    intent: Create an OIDC application
+    question: How do I register a web app that uses OpenID Connect?
+  - id: createApiApp
+    intent: Create an API application
+    question: How do I create a machine-to-machine API app?
+  - id: listApps
+    intent: List applications in a project
+    question: Which applications exist in my project?
+  - id: getAppById
+    intent: Get an application's configuration
+    question: What redirect URIs and grant types does a given app have?
+  - id: removeApp
+    intent: Delete an application
+    question: How do I remove an OIDC or API app from a project?
+  phrasing_ops: 5
   slug: zitadel-applications-api
 - baseURL_template: https://{instance}.zitadel.cloud
   baseurl_source: spec_template
   description: Manage external identity provider configurations
   name: Zitadel Identity Providers API
+  phrasing_intents:
+  - id: listIdps
+    intent: List configured identity providers
+    question: Which external identity providers are configured for my organization?
+  phrasing_ops: 1
   slug: zitadel-identity-providers-api
 - baseURL_template: https://{instance}.zitadel.cloud
   baseurl_source: spec_template
   description: Manage organizations and organizational domains
   name: Zitadel Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: Search organizations I can access
+    question: Which organizations can I search for in Zitadel?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: getMyOrg
+    intent: Get the organization I'm signed in to
+    question: Which organization is my current context?
+  - id: listOrgMembers
+    intent: List members and roles in my organization
+    question: Who are the members of my organization and what roles do they have?
+  - id: addOrgMember
+    intent: Add a user as an organization member
+    question: How do I add a user to my organization?
+  phrasing_ops: 5
   slug: zitadel-organizations-api
 - baseURL_template: https://{instance}.zitadel.cloud
   baseurl_source: spec_template
   description: Manage login, password, and notification policies
   name: Zitadel Policies API
+  phrasing_intents:
+  - id: getLoginPolicy
+    intent: Get the login policy
+    question: What authentication methods are allowed for my organization?
+  - id: updateLoginPolicy
+    intent: Update the login policy
+    question: How do I disable password registration?
+  - id: getPasswordLockoutPolicy
+    intent: Get the password lockout policy
+    question: How many failed attempts lock out a password?
+  phrasing_ops: 3
   slug: zitadel-policies-api
 - baseURL_template: https://{instance}.zitadel.cloud
   baseurl_source: spec_template
   description: Manage projects and project grants
   name: Zitadel Projects API
+  phrasing_intents:
+  - id: createProject
+    intent: Create a project
+    question: How do I group applications and roles into a project?
+  - id: listProjects
+    intent: Search projects
+    question: Which projects exist in my organization?
+  - id: getProjectById
+    intent: Get a project
+    question: What are the settings of one project?
+  - id: updateProject
+    intent: Update a project
+    question: How do I rename a project?
+  - id: removeProject
+    intent: Delete a project
+    question: How do I permanently delete a project?
+  phrasing_ops: 5
   slug: zitadel-projects-api
 - baseURL_template: https://{instance}.zitadel.cloud
   baseurl_source: spec_template
   description: Manage project roles and role grants
   name: Zitadel Roles API
+  phrasing_intents:
+  - id: createProjectRole
+    intent: Create a role in a project
+    question: How do I create a new role for a project?
+  - id: listProjectRoles
+    intent: List roles in a project
+    question: What roles are defined in my project?
+  phrasing_ops: 2
   slug: zitadel-roles-api
 - baseURL_template: https://{instance}.zitadel.cloud
   baseurl_source: spec_template
   description: Manage human and machine users
   name: Zitadel Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: Search users in the organization
+    question: How do I find users in my Zitadel organization by email or name?
+  - id: createHumanUser
+    intent: Create a human user
+    question: How do I add a real person as a user with an email and password?
+  - id: createMachineUser
+    intent: Create a machine user
+    question: How do I create a service account for my application?
+  - id: getUserById
+    intent: Get a user's profile
+    question: How do I look up a user's profile by ID?
+  - id: removeUser
+    intent: Delete a user permanently
+    question: How do I permanently remove a user from my organization?
+  - id: deactivateUser
+    intent: Deactivate a user account
+    question: How do I stop a user from logging in without deleting them?
+  - id: reactivateUser
+    intent: Reactivate a deactivated user
+    question: How do I bring a deactivated user back online?
+  - id: lockUser
+    intent: Lock a user account
+    question: How do I lock a user account after suspicious activity?
+  phrasing_ops: 11
   slug: zitadel-users-api
 artifact_total: 101
 collections:
@@ -281,6 +386,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/zitadel-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/zitadel/terms/zitadel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zitadel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zitadel/privacy/zitadel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zitadel-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/zitadel/data-license/zitadel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zitadel-data-license.yml
 created: '2026-03-25'
 description: Zitadel is an open source identity infrastructure platform providing secure authentication and user management with built-in support for OAuth 2.0, OpenID Connect, SAML 2.0, SCIM, FIDO2, and passkeys. It offers multi-tenancy, fine-grained authorization, and a comprehensive management API for building and operating identity-first applications. Available as cloud-hosted and self-hosted deployments.
 examples:
@@ -475,13 +595,13 @@ modified: '2026-09-16'
 name: Zitadel
 nav: Providers
 network: true
-overview: 'Zitadel publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Identity Providers API, Organizations API, and 8 more. Tagged areas include Authentication, Authorization, Identity and Access Management, Open Source, and OAuth.
+overview: 'Zitadel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Applications API, Identity Providers API, Organizations API, and 8 more. Tagged areas include Authentication, Authorization, Identity and Access Management, Open Source, and OAuth.
 
 
   The Zitadel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zitadel''s developer surface includes authentication, engineering blog, documentation, tooling, signup flow, pricing, and 25 more developer resources.'
+  Zitadel''s developer surface includes authentication, engineering blog, documentation, tooling, signup flow, pricing, and 28 more developer resources.'
 plans:
 - name: Zitadel Plans Pricing
   plan_count: 3
@@ -489,7 +609,7 @@ plans:
 - name: Zitadel Price Estimates
   plan_count: 0
   slug: zitadel-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Zitadel Rate Limits
@@ -520,9 +640,26 @@ rules:
   slug: zitadel-spectral
 score:
   band: strong
-  composite: 55.3
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.09
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
@@ -530,13 +667,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 27.3
-    contract_quality: 68.1
+    contract_quality: 76.1
     developer_ergonomics: 32.1
     discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 55.3
+    operational_transparency: 33.3
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     contracts:
@@ -550,8 +687,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

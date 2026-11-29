@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -353,6 +357,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fermyon.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/fermyon/terms/fermyon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fermyon-terms-of-service.yml
 created: '2025-02-08'
 description: Fermyon Wasm Functions is a multi-tenant, hosted, globally distributed engine for serverless functions running on Akamai Cloud, the most distributed cloud network. Fermyon is the company behind the Spin Framework and SpinKube, providing tools and runtimes for building and operating WebAssembly-based serverless applications.
 finops:
@@ -369,13 +378,13 @@ modified: '2026-09-09'
 name: Fermyon
 nav: Providers
 network: true
-overview: 'Fermyon publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Apps API, Auth Tokens API, and 12 more. Tagged areas include Compute, Functions, WebAssembly, Serverless, and Edge Computing.
+overview: 'Fermyon publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Apps API, Auth Tokens API, and 12 more. Tagged areas include Compute, Functions, WebAssembly, Serverless, and Edge Computing.
 
 
   The Fermyon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fermyon''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, CLI, changelog, and 32 more developer resources.'
+  Fermyon''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, CLI, changelog, and 33 more developer resources.'
 plans:
 - name: Fermyon Plans Pricing
   plan_count: 3
@@ -383,7 +392,7 @@ plans:
 - name: Fermyon Price Estimates
   plan_count: 0
   slug: fermyon-price-estimates
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 15
   name: Fermyon Rate Limits
@@ -403,23 +412,40 @@ rules:
   slug: fermyon-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.54
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 46.4
+    contract_quality: 50.5
     developer_ergonomics: 74.4
-    discoverability: 64.3
-    operational_transparency: 60.5
-  previous_composite: 55.5
+    discoverability: 75.0
+    operational_transparency: 57.1
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,8 +462,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

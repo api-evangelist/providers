@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'Schema.org is a collaborative, community-driven vocabulary for structured data on the internet. It provides a collection of shared vocabularies that webmasters and developers can use to mark up pages '
@@ -173,19 +177,29 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/schema-org-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/schema-org/terms/schema-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/schema-org-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/schema-org/data-license/schema-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/schema-org-data-license.yml
 created: '2026-05-02'
 description: Schema.org is a collaborative, community-driven project that creates and maintains a shared vocabulary for structured data on the web. Founded by Google, Microsoft, Yahoo, and Yandex in 2011, it provides types and properties that developers and webmasters use to annotate content in formats like JSON-LD, RDFa, and Microdata, enabling search engines and applications to better understand web content. The vocabulary currently consists of 800+ Types, 1500+ Properties, and covers domains including commerce, healthcare, organizations, events, creative works, and more. The Schema.org WebAPI type provides a standardized vocabulary for describing APIs in structured data.
 examples:
 - key_count: 3
-  name: Schema Org Product Example
+  name: Schema.org Product Example
   slug: schema-org-product-example
 - key_count: 3
-  name: Schema Org Web Api Example
+  name: Schema.org Web Api Example
   slug: schema-org-web-api-example
 finops:
 - has_sources: false
   method: generated
-  name: Schema Org Finops
+  name: Schema.org Finops
   primary_unit: request
   service_category: API
   slug: schema-org-finops
@@ -313,124 +327,124 @@ json_schemas:
   property_count: 11
   slug: schema-org-web-site
 json_structures:
-- name: Schema Org Action
+- name: Schema.org Action
   property_count: 17
   slug: schema-org-action
-- name: Schema Org Aggregate Rating
+- name: Schema.org Aggregate Rating
   property_count: 8
   slug: schema-org-aggregate-rating
-- name: Schema Org Article
+- name: Schema.org Article
   property_count: 26
   slug: schema-org-article
-- name: Schema Org Blog Posting
+- name: Schema.org Blog Posting
   property_count: 19
   slug: schema-org-blog-posting
-- name: Schema Org Book
+- name: Schema.org Book
   property_count: 21
   slug: schema-org-book
-- name: Schema Org Breadcrumb List
+- name: Schema.org Breadcrumb List
   property_count: 6
   slug: schema-org-breadcrumb-list
-- name: Schema Org Contact Point
+- name: Schema.org Contact Point
   property_count: 13
   slug: schema-org-contact-point
-- name: Schema Org Course
+- name: Schema.org Course
   property_count: 23
   slug: schema-org-course
-- name: Schema Org Creative Work
+- name: Schema.org Creative Work
   property_count: 39
   slug: schema-org-creative-work
-- name: Schema Org Drug
+- name: Schema.org Drug
   property_count: 30
   slug: schema-org-drug
-- name: Schema Org Event
+- name: Schema.org Event
   property_count: 30
   slug: schema-org-event
-- name: Schema Org Faq Page
+- name: Schema.org Faq Page
   property_count: 12
   slug: schema-org-faq-page
-- name: Schema Org Geo Coordinates
+- name: Schema.org Geo Coordinates
   property_count: 8
   slug: schema-org-geo-coordinates
-- name: Schema Org How To
+- name: Schema.org How To
   property_count: 18
   slug: schema-org-how-to
-- name: Schema Org Image Object
+- name: Schema.org Image Object
   property_count: 22
   slug: schema-org-image-object
-- name: Schema Org Invoice
+- name: Schema.org Invoice
   property_count: 18
   slug: schema-org-invoice
-- name: Schema Org Item List
+- name: Schema.org Item List
   property_count: 8
   slug: schema-org-item-list
-- name: Schema Org Job Posting
+- name: Schema.org Job Posting
   property_count: 25
   slug: schema-org-job-posting
-- name: Schema Org Local Business
+- name: Schema.org Local Business
   property_count: 29
   slug: schema-org-local-business
-- name: Schema Org Media Object
+- name: Schema.org Media Object
   property_count: 20
   slug: schema-org-media-object
-- name: Schema Org Medical Condition
+- name: Schema.org Medical Condition
   property_count: 21
   slug: schema-org-medical-condition
-- name: Schema Org Medical Procedure
+- name: Schema.org Medical Procedure
   property_count: 17
   slug: schema-org-medical-procedure
-- name: Schema Org Offer
+- name: Schema.org Offer
   property_count: 30
   slug: schema-org-offer
-- name: Schema Org Order
+- name: Schema.org Order
   property_count: 22
   slug: schema-org-order
-- name: Schema Org Organization
+- name: Schema.org Organization
   property_count: 33
   slug: schema-org-organization
-- name: Schema Org Person
+- name: Schema.org Person
   property_count: 31
   slug: schema-org-person
-- name: Schema Org Place
+- name: Schema.org Place
   property_count: 26
   slug: schema-org-place
-- name: Schema Org Postal Address
+- name: Schema.org Postal Address
   property_count: 15
   slug: schema-org-postal-address
-- name: Schema Org Product
+- name: Schema.org Product
   property_count: 35
   slug: schema-org-product
-- name: Schema Org Property Value
+- name: Schema.org Property Value
   property_count: 11
   slug: schema-org-property-value
-- name: Schema Org Quantitative Value
+- name: Schema.org Quantitative Value
   property_count: 9
   slug: schema-org-quantitative-value
-- name: Schema Org Review
+- name: Schema.org Review
   property_count: 15
   slug: schema-org-review
-- name: Schema Org Search Action
+- name: Schema.org Search Action
   property_count: 9
   slug: schema-org-search-action
-- name: Schema Org Service
+- name: Schema.org Service
   property_count: 20
   slug: schema-org-service
-- name: Schema Org Software Application
+- name: Schema.org Software Application
   property_count: 30
   slug: schema-org-software-application
-- name: Schema Org Thing
+- name: Schema.org Thing
   property_count: 13
   slug: schema-org-thing
-- name: Schema Org Video Object
+- name: Schema.org Video Object
   property_count: 27
   slug: schema-org-video-object
-- name: Schema Org Web Api
+- name: Schema.org Web Api
   property_count: 12
   slug: schema-org-web-api
-- name: Schema Org Web Page
+- name: Schema.org Web Page
   property_count: 21
   slug: schema-org-web-page
-- name: Schema Org Web Site
+- name: Schema.org Web Site
   property_count: 11
   slug: schema-org-web-site
 jsonld:
@@ -449,15 +463,15 @@ overview: 'Schema.org is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Schema.org catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Schema.org''s developer surface includes documentation, engineering blog, support, getting-started guide, changelog, and 20 more developer resources.'
+  Schema.org''s developer surface includes documentation, engineering blog, support, getting-started guide, changelog, and 22 more developer resources.'
 plans:
-- name: Schema Org Plans Pricing
+- name: Schema.org Plans Pricing
   plan_count: 0
   slug: schema-org-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Schema Org Rate Limits
+  name: Schema.org Rate Limits
   slug: schema-org-rate-limits
 rules:
 - authorship: generated
@@ -484,9 +498,25 @@ rules:
   slug: schema-org-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: base
+      contribution: -0.58
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 30.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
@@ -494,16 +524,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 41.7
-    contract_quality: 13.9
+    contract_quality: 16.5
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 28.8
+  previous_composite: 29.3
   provenance:
     conformance: first-party
   regulatory:
@@ -511,9 +541,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -522,7 +552,7 @@ score:
 screenshot: https://apis.io/screenshots/schema-org/schema-org-2026-06-20T193515.png
 security:
 - kind: domain-security
-  name: Schema Org Domain Security
+  name: Schema.org Domain Security
   slug: schema-org-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: schema-org

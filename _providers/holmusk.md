@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -141,6 +145,36 @@ common:
   title: ''
   type: Compliance
   url: https://policy.holmusk.com/
+- group: commercial
+  href: https://artifacts.apis.io/holmusk/terms/holmusk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/holmusk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/holmusk/privacy/holmusk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/holmusk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/holmusk/compliance/holmusk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/holmusk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/holmusk/eligibility/holmusk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/holmusk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/holmusk/ai-preferences/holmusk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/holmusk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/holmusk/data-license/holmusk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/holmusk-data-license.yml
 coverage:
   checked: '2026-08-22'
   detail: 'Holmusk ships NeuroBlu as a hosted analytics product for research teams and markets no API at all: neither holmusk.com nor neuroblu.ai contains the word API outside blog prose, /developers 404s on both, there is no self-serve signup (every call to action is a "Request a demo" form), and the only machine-facing host, app.neuroblu.ai, answers every path including /openapi.json and /.well-known/agent-card.json with the same 827-byte React shell whose one XHR path (/api/rwe/...) is the application''s own authenticated internal layer, not an integration surface.'
@@ -169,21 +203,32 @@ network: true
 overview: 'Holmusk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Real-World Evidence, Behavioral Health, and Mental Health.
 
 
-  Holmusk''s developer surface includes changelog, support, engineering blog, and 19 more developer resources.'
+  Holmusk''s developer surface includes changelog, support, engineering blog, and 25 more developer resources.'
 plans:
 - name: Holmusk Plans Pricing
   plan_count: 0
   slug: holmusk-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Holmusk Rate Limits
   slug: holmusk-rate-limits
 score:
   band: emerging
-  composite: 21.9
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 23.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.13
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -191,18 +236,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 21.9
+  previous_composite: 25.1
   provenance:
     conformance: first-party
   regulatory:
@@ -211,8 +256,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

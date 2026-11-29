@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/editas-medicine-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/editas-medicine/terms/editas-medicine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/editas-medicine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/editas-medicine/privacy/editas-medicine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/editas-medicine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/editas-medicine/eligibility/editas-medicine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/editas-medicine-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/editas-medicine/data-license/editas-medicine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/editas-medicine-data-license.yml
 created: '2026-07-17'
 description: Editas Medicine is a clinical-stage genome editing company headquartered in Cambridge, Massachusetts, developing durable, precision CRISPR-based gene editing medicines for people with serious diseases. The company works across in vivo and ex vivo approaches and holds foundational CRISPR/Cas9 and Cas12a intellectual property, advancing a pipeline that has included programs in sickle cell disease, beta-thalassemia and inherited retinal disorders. Editas Medicine trades on Nasdaq under the ticker EDIT and was surfaced in the API Evangelist network as a portfolio company of GV (Google Ventures). As a life-sciences research and therapeutics organization it publishes a corporate and investor-relations web presence rather than a public developer API, so this profile captures its identity, web properties, and probed domain-security posture.
 image: https://www.editasmedicine.com/wp-content/themes/sage/dist/images/logo-editas-gray_f449d648.svg
@@ -76,13 +100,24 @@ network: true
 overview: 'Editas Medicine is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Gene Editing, and CRISPR.
 
 
-  Editas Medicine''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 21
+  Editas Medicine''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 1
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.11
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 6.0
@@ -103,15 +138,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.1
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

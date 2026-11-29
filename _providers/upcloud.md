@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 260
   human_in_the_loop: 8
-  name: Upcloud Agentic Access
+  name: UpCloud Agentic Access
   operation_count: 487
   slug: upcloud-agentic-access
   summary_line: 487 operations · 260 acting · 8 human-in-the-loop
@@ -349,12 +354,37 @@ common:
   title: ''
   type: TermsOfService
   url: https://upcloud.com/terms-of-service/
+- group: commercial
+  href: https://artifacts.apis.io/upcloud/terms/upcloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upcloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upcloud/privacy/upcloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upcloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upcloud/eligibility/upcloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upcloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upcloud/ai-preferences/upcloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upcloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upcloud/data-license/upcloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upcloud-data-license.yml
 created: '2026-10-13'
 description: UpCloud is a Finnish cloud infrastructure provider offering cloud servers, block and object storage, managed databases, managed Kubernetes (UKS), load balancers and private networking from data centres in Europe, North America, Asia and Australia. Its public REST API (version 1.3, api.upcloud.com) is documented at developers.upcloud.com with a published OpenAPI 3.1 contract, and is backed by official Go, Python and PHP clients, the upctl CLI and a Terraform provider.
 finops:
 - has_sources: true
   method: derived
-  name: Upcloud Finops
+  name: UpCloud Finops
   primary_unit: hour
   service_category: ''
   slug: upcloud-finops
@@ -369,21 +399,21 @@ modified: '2026-10-13'
 name: UpCloud
 nav: Providers
 network: true
-overview: 'UpCloud publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Tokens API, Audit Logs API, and 26 more. Tagged areas include Company, Cloud, Infrastructure, Object Storage, and Kubernetes.
+overview: 'UpCloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Account API, Account Tokens API, Audit Logs API, and 26 more. Tagged areas include Company, Cloud, Infrastructure, Object Storage, and Kubernetes.
 
 
   The UpCloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UpCloud''s developer surface includes CLI, authentication, engineering blog, changelog, documentation, getting-started guide, pricing, and 26 more developer resources.'
+  UpCloud''s developer surface includes CLI, authentication, engineering blog, changelog, documentation, getting-started guide, pricing, and 31 more developer resources.'
 plans:
-- name: Upcloud Plans Pricing
+- name: UpCloud Plans Pricing
   plan_count: 22
   slug: upcloud-plans-pricing
-- name: Upcloud Price Estimates
+- name: UpCloud Price Estimates
   plan_count: 0
   slug: upcloud-price-estimates
-random_paper: 20
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -398,36 +428,53 @@ rules:
     warn: 2
   slug: upcloud-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.45
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 67.8
-    developer_ergonomics: 45.2
-    discoverability: 69.6
-    operational_transparency: 28.9
+    contract_quality: 72.1
+    developer_ergonomics: 64.3
+    discoverability: 80.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - finland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.7
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 29
     mcp: derived
   regulatory:
@@ -435,21 +482,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/upcloud/upcloud-2026-11-03T145458.png
 security:
 - kind: authentication
-  name: Upcloud Authentication
+  name: UpCloud Authentication
   slug: upcloud-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Upcloud Domain Security
+  name: UpCloud Domain Security
   slug: upcloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: upcloud

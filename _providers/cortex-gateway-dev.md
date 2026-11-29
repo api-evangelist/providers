@@ -1,0 +1,322 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - scopes
+  - rate-limits
+  - security
+  - sandbox
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: documented
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 30.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: 'Hosted demo of the open-source Cortex Gateway, a single OAuth 2.1-protected MCP server (Streamable HTTP; MCP 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26 per the provider''s SEP-2127 server card) '
+  name: Cortex Gateway MCP Server
+  slug: cortex-gateway-mcp-server
+artifact_total: 8
+common:
+- group: operate
+  href: https://artifacts.apis.io/cortex-gateway-dev/rate-limits/cortex-gateway-dev-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/cortex-gateway-dev-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/cortex-gateway-dev/changelog/cortex-gateway-dev-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cortex-gateway-dev-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-gateway-dev/conventions/cortex-gateway-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cortex-gateway-dev-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/cortex-gateway-dev/sandbox/cortex-gateway-dev-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/cortex-gateway-dev-sandbox.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/wellknownmcp/cortex-gateway/blob/main/docs/security.md
+- group: auth
+  href: https://artifacts.apis.io/cortex-gateway-dev/authentication/cortex-gateway-dev-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cortex-gateway-dev-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/cortex-gateway-dev/scopes/cortex-gateway-dev-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/cortex-gateway-dev-scopes.yml
+- group: operate
+  href: https://artifacts.apis.io/cortex-gateway-dev/lifecycle/cortex-gateway-dev-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/cortex-gateway-dev-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-gateway-dev/lifecycle/cortex-gateway-dev-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/cortex-gateway-dev-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-gateway-dev/errors/cortex-gateway-dev-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cortex-gateway-dev-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-gateway-dev/conformance/cortex-gateway-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cortex-gateway-dev-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cortex-gateway-dev/llms/cortex-gateway-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cortex-gateway-dev-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/cortex-gateway-dev/mcp/cortex-gateway-dev-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cortex-gateway-dev-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/cortex-gateway-dev/well-known/cortex-gateway-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cortex-gateway-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cortex-gateway-dev/well-known/cortex-gateway-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cortex-gateway-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cortex-gateway-dev/hosts/cortex-gateway-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cortex-gateway-dev-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cortex-gateway-dev/integrations/cortex-gateway-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cortex-gateway-dev-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cortex-gateway-dev/vendors/cortex-gateway-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cortex-gateway-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cortex-gateway-dev/packages/cortex-gateway-dev-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cortex-gateway-dev-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cortex-gateway-dev/packages/cortex-gateway-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cortex-gateway-dev-packages.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cortex-gateway.dev/
+- group: auth
+  href: https://artifacts.apis.io/cortex-gateway-dev/security/cortex-gateway-dev-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/cortex-gateway-dev-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/cortex-gateway-dev/security/cortex-gateway-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cortex-gateway-dev-domain-security.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://github.com/wellknownmcp/cortex-gateway/tree/main/docs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://cortex-gateway.dev/connect/claude-ai/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/wellknownmcp
+- group: build
+  title: ''
+  type: GitHubRepository
+  url: https://github.com/wellknownmcp/cortex-gateway
+- group: operate
+  title: ''
+  type: Support
+  url: https://github.com/wellknownmcp/cortex-gateway/issues
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cortex-gateway.dev/privacy/
+- group: commercial
+  title: ''
+  type: License
+  url: https://github.com/wellknownmcp/cortex-gateway/blob/main/LICENSE
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://cortex-gateway.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cortex-gateway-dev/terms/cortex-gateway-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cortex-gateway-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cortex-gateway-dev/privacy/cortex-gateway-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cortex-gateway-dev-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cortex-gateway-dev/data-license/cortex-gateway-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cortex-gateway-dev-data-license.yml
+created: '2026-11-04'
+description: Cortex Gateway is an open-source (MIT), self-hosted MCP gateway published by the WellKnownMCP GitHub organization. It exposes one OAuth 2.1-protected, spec-compliant MCP server (Streamable HTTP; MCP 2026-07-28, 2025-11-25 and 2025-06-18, checked against the MCP conformance suite) in front of many plain-HTTP backends, propagating the real user identity so each app's native per-user permissions apply. Native third-party MCP servers federate through a proxy adapter with a per-user encrypted token vault. It ships as a Docker image on GHCR with a hosted demo at mcp.cortex-gateway.dev. It is not affiliated with Palo Alto Networks Cortex, CNCF Cortex or Cortex.io.
+image: https://cortex-gateway.dev/assets/og.png
+layout: provider
+mcp_servers:
+- description: 'Hosted demo instance of the open-source (MIT) Cortex Gateway, a federated MCP gateway that runs one OAuth 2.1-protected Streamable HTTP MCP server in front of N plain-HTTP backends and propagates the '
+  name: Cortex Gateway MCP Server (hosted demo)
+  slug: cortex-gateway-mcp-server-hosted-demo
+modified: '2026-11-04'
+name: Cortex Gateway
+nav: Providers
+network: true
+overview: 'Cortex Gateway is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, MCP Gateway, Open Source, and OAuth 2.1.
+
+
+  Cortex Gateway''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, support, and 28 more developer resources.'
+plans:
+- name: Cortex Gateway Plans Pricing
+  plan_count: 0
+  slug: cortex-gateway-dev-plans-pricing
+random_paper: 4
+rate_limits:
+- limit_count: 2
+  name: Cortex Gateway Rate Limits
+  slug: cortex-gateway-dev-rate-limits
+scopes:
+- name: Cortex Gateway Scopes
+  scope_count: 3
+  slug: cortex-gateway-dev-scopes
+  summary_line: 3 scopes
+score:
+  band: thin
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    base: 32.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.29
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 45.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 70.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 19.1
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 52.4
+    discoverability: 85.0
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
+  provenance:
+    conformance: first-party
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Cortex Gateway Authentication
+  slug: cortex-gateway-dev-authentication
+  summary_line: 3 schemes
+- kind: domain-security
+  name: Cortex Gateway Domain Security
+  slug: cortex-gateway-dev-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Cortex Gateway Vulnerability Disclosure
+  slug: cortex-gateway-dev-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: cortex-gateway-dev
+tags:
+- Company
+- MCP
+- MCP Gateway
+- Open Source
+- OAuth 2.1
+- AI Agents
+- Identity
+- Authorization
+- Self-Hosted
+website: https://cortex-gateway.dev/
+---

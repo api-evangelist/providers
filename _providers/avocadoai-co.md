@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.avocadoai.co/api/v1
@@ -47,7 +52,7 @@ apis:
   description: 'HTTP endpoints behind the Avocado MCP server and CLI: MCP, OAuth discovery, API keys and generation. Not a public developer API.'
   name: Avocado AI API
   slug: avocado-ai-api
-artifact_total: 7
+artifact_total: 8
 common:
 - group: operate
   href: https://artifacts.apis.io/avocadoai-co/rate-limits/avocadoai-co-rate-limits.yml
@@ -159,6 +164,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.avocadoai.co/knowledge-base/getting-started-with-super-agent
+- group: commercial
+  href: https://artifacts.apis.io/avocadoai-co/terms/avocadoai-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avocadoai-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avocadoai-co/privacy/avocadoai-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avocadoai-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avocadoai-co/eligibility/avocadoai-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avocadoai-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avocadoai-co/ai-preferences/avocadoai-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avocadoai-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avocadoai-co/data-license/avocadoai-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avocadoai-co-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -174,6 +204,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Avocado AI is a creative AI workspace for ecommerce brands, especially wellness, skincare, protein, supplements, and other DTC categories, that helps teams ship on‑brand product ads without a creative bottleneck. Studio is where you make images, videos, UGC and audio yourself. Flows and Director mode chain prompt, image, video, music, and voice nodes into repeatable campaigns and full commercials on an infinite canvas. Super Agent turns a product photo or one‑line brief into statics, videos, and UGC ads, then drafts captions and can schedule and publish approved posts. Models include GPT Image 2.5, Nano Banana 2, Seedance 2.5, Kling 3.0, Veo 3.1, and Fish Audio S2 Pro for voiceovers. Generations include full commercial rights, and you can connect your own agent, such as Claude, Codex or Cursor, through the Avocado MCP server or CLI.
+finops:
+- has_sources: true
+  method: derived
+  name: Avocado AI Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: avocadoai-co-finops
+  template: false
 image: https://www.avocadoai.co/_next/image?url=%2Fbrand%2Favocado%2Flogo%2Favocado-logo-light.png&w=1200&q=75
 layout: provider
 mcp_servers:
@@ -187,40 +225,57 @@ network: true
 overview: 'Avocado AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Creative, E-Commerce, Image Generation, and Video Generation.
 
 
-  Avocado AI''s developer surface includes CLI, authentication, documentation, pricing, support, engineering blog, getting-started guide, and 17 more developer resources.'
+  Avocado AI''s developer surface includes CLI, authentication, documentation, pricing, support, engineering blog, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Avocadoai Co Plans Pricing
+- name: Avocado AI Plans Pricing
   plan_count: 5
   slug: avocadoai-co-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Avocadoai Co Rate Limits
+  name: Avocado AI Rate Limits
   slug: avocadoai-co-rate-limits
 scopes:
-- name: Avocadoai Co Scopes
+- name: Avocado AI Scopes
   scope_count: 0
   slug: avocadoai-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.8
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 51.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.67
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.3
+    artifact_dirs: 36
+    catalog_earned: 61.3
     catalog_earned_first_party: 20.0
-    catalog_gap: 56.8
+    catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 33.7
-    developer_ergonomics: 40.5
-    discoverability: 65.8
-    operational_transparency: 21.1
-  previous_composite: 48.8
+    contract_quality: 40.2
+    developer_ergonomics: 54.8
+    discoverability: 86.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -229,21 +284,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Avocadoai Co Authentication
+  name: Avocado AI Authentication
   slug: avocadoai-co-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Avocadoai Co Domain Security
+  name: Avocado AI Domain Security
   slug: avocadoai-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: avocadoai-co

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documented at the support site, but no machine‑readable contract found.
@@ -125,6 +129,31 @@ common:
   title: ''
   type: Trust
   url: https://www.aurasell.ai/trust
+- group: commercial
+  href: https://artifacts.apis.io/aurasell/terms/aurasell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aurasell-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aurasell/privacy/aurasell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aurasell-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aurasell/compliance/aurasell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aurasell-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aurasell/eligibility/aurasell-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aurasell-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aurasell/ai-preferences/aurasell-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aurasell-ai-preferences.yml
 coverage:
   checked: 2026-09-26
   detail: Support site renders docs via JavaScript, no OpenAPI spec discovered.
@@ -144,31 +173,42 @@ network: true
 overview: 'Aurasell is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Sales, CRM, and Platform.
 
 
-  Aurasell''s developer surface includes support, changelog, engineering blog, pricing, and 14 more developer resources.'
+  Aurasell''s developer surface includes support, changelog, engineering blog, pricing, and 19 more developer resources.'
 plans:
 - name: Aurasell Plans Pricing
   plan_count: 1
   slug: aurasell-plans-pricing
-random_paper: 17
+random_paper: 25
 score:
-  band: emerging
-  composite: 19.0
+  band: thin
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 28.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.66
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 27.3
+    developer_ergonomics: 7.1
+    discoverability: 75.0
+    operational_transparency: 38.1
+  previous_composite: 28.7
   provenance:
     mcp: unknown
   regulatory:
@@ -176,10 +216,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

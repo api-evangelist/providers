@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 59
-  human_in_the_loop: 15
+- acting_count: 60
+  human_in_the_loop: 3
   name: Lemonway Agentic Access
-  operation_count: 87
+  operation_count: 88
   slug: lemonway-agentic-access
-  summary_line: 87 operations · 59 acting · 15 human-in-the-loop
+  summary_line: 88 operations · 60 acting · 3 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://api.lemonway.com
@@ -163,8 +167,13 @@ apis:
   description: The Refunds API from Lemonway — 2 operation(s) for refunds.
   name: Lemonway Refunds API
   slug: lemonway-refunds-api
-artifact_total: 45
+artifact_total: 99
 common:
+- group: other
+  href: https://artifacts.apis.io/lemonway/capabilities/lemonway-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lemonway-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lemonway/agentic-access/lemonway-agentic-access.yml
   title: ''
@@ -327,12 +336,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lemonway.png
 json_schemas:
+- name: AccountBalanceOutput
+  property_count: 3
+  slug: lemonway-account-balance-output
+- name: AccountDetailsBatchInput
+  property_count: 1
+  slug: lemonway-account-details-batch-input
+- name: AccountDocumentsOutput
+  property_count: 2
+  slug: lemonway-account-documents-output
+- name: AccountIbansOutput
+  property_count: 2
+  slug: lemonway-account-ibans-output
+- name: AccountMandatsOutput
+  property_count: 2
+  slug: lemonway-account-mandats-output
 - name: CreateAccountResponse
   property_count: 3
   slug: lemonway-create-account-response
 - name: CreateBnplPaymentInput
   property_count: 14
   slug: lemonway-create-bnpl-payment-input
+- name: CreateIBANInput
+  property_count: 4
+  slug: lemonway-create-ibaninput
+- name: CreateIBANOutput
+  property_count: 11
+  slug: lemonway-create-ibanoutput
 - name: CreateIndividualAccountRequest
   property_count: 4
   slug: lemonway-create-individual-account-request
@@ -348,18 +378,159 @@ json_schemas:
 - name: CreateProfileRequest
   property_count: 4
   slug: lemonway-create-profile-request
+- name: DisableIBANInput
+  property_count: 1
+  slug: lemonway-disable-ibaninput
+- name: DisableIBANOutput
+  property_count: 3
+  slug: lemonway-disable-ibanoutput
+- name: EnrolmentInitInput
+  property_count: 6
+  slug: lemonway-enrolment-init-input
 - name: GetAccountResponse
   property_count: 12
   slug: lemonway-get-account-response
+- name: GetChargebacksOutput
+  property_count: 3
+  slug: lemonway-get-chargebacks-output
+- name: GetMoneyInBanksOutput
+  property_count: 2
+  slug: lemonway-get-money-in-banks-output
+- name: GetMoneyInChequeDetailsOutput
+  property_count: 3
+  slug: lemonway-get-money-in-cheque-details-output
+- name: GetMoneyInIBANDetailsOutput
+  property_count: 3
+  slug: lemonway-get-money-in-ibandetails-output
+- name: GetMoneyInSddOutput
+  property_count: 3
+  slug: lemonway-get-money-in-sdd-output
+- name: GetPaymentDetailsOutput
+  property_count: 3
+  slug: lemonway-get-payment-details-output
+- name: GetVibanCountOutput
+  property_count: 6
+  slug: lemonway-get-viban-count-output
+- name: InitApmTransactionInput
+  property_count: 6
+  slug: lemonway-init-apm-transaction-input
+- name: InitApmTransactionOutput
+  property_count: 3
+  slug: lemonway-init-apm-transaction-output
+- name: InitPayPalTransactionInput
+  property_count: 6
+  slug: lemonway-init-pay-pal-transaction-input
+- name: InitPayPalTransactionOutput
+  property_count: 4
+  slug: lemonway-init-pay-pal-transaction-output
+- name: MandateGetDocumentOutput
+  property_count: 3
+  slug: lemonway-mandate-get-document-output
+- name: MoneyInChequeInitInput
+  property_count: 14
+  slug: lemonway-money-in-cheque-init-input
+- name: MoneyInChequeInitOutput
+  property_count: 2
+  slug: lemonway-money-in-cheque-init-output
+- name: MoneyInMbwayInitInput
+  property_count: 8
+  slug: lemonway-money-in-mbway-init-input
+- name: MoneyInMobilePayInitInput
+  property_count: 7
+  slug: lemonway-money-in-mobile-pay-init-input
+- name: MoneyInMultibancoInitInput
+  property_count: 9
+  slug: lemonway-money-in-multibanco-init-input
+- name: MoneyInOutput
+  property_count: 2
+  slug: lemonway-money-in-output
+- name: MoneyInPayTrailInitInput
+  property_count: 7
+  slug: lemonway-money-in-pay-trail-init-input
+- name: MoneyInPayshopInitInput
+  property_count: 7
+  slug: lemonway-money-in-payshop-init-input
+- name: MoneyInSddInitInput
+  property_count: 8
+  slug: lemonway-money-in-sdd-init-input
+- name: MoneyInTransferInitInput
+  property_count: 12
+  slug: lemonway-money-in-transfer-init-input
+- name: MoneyInTransferInitOutput
+  property_count: 3
+  slug: lemonway-money-in-transfer-init-output
+- name: MoneyInTrustlyInitInput
+  property_count: 10
+  slug: lemonway-money-in-trustly-init-input
 - name: MoneyInWebInitInput
   property_count: 18
   slug: lemonway-money-in-web-init-input
+- name: MoneyOutInput
+  property_count: 7
+  slug: lemonway-money-out-input
+- name: RefundMoneyInCreateInput
+  property_count: 4
+  slug: lemonway-refund-money-in-create-input
+- name: RefundMoneyInInput
+  property_count: 2
+  slug: lemonway-refund-money-in-input
+- name: RefundMoneyInOutput
+  property_count: 2
+  slug: lemonway-refund-money-in-output
+- name: RegisterIBANExtendedInput
+  property_count: 14
+  slug: lemonway-register-ibanextended-input
+- name: RegisterIBANExtendedOutput
+  property_count: 3
+  slug: lemonway-register-ibanextended-output
+- name: RegisterIBANInput
+  property_count: 7
+  slug: lemonway-register-ibaninput
+- name: RegisterIBANOutput
+  property_count: 3
+  slug: lemonway-register-ibanoutput
 - name: RegisterIndividualAccountInput
   property_count: 15
   slug: lemonway-register-individual-account-input
 - name: RegisterLegalAccountInput
   property_count: 16
   slug: lemonway-register-legal-account-input
+- name: RegisterSddMandateInput
+  property_count: 14
+  slug: lemonway-register-sdd-mandate-input
+- name: SendPaymentInput
+  property_count: 8
+  slug: lemonway-send-payment-input
+- name: SendPaymentOutput
+  property_count: 2
+  slug: lemonway-send-payment-output
+- name: SignDocumentInitInput
+  property_count: 4
+  slug: lemonway-sign-document-init-input
+- name: SignDocumentInitOutput
+  property_count: 2
+  slug: lemonway-sign-document-init-output
+- name: UnregisterSddMandateInput
+  property_count: 1
+  slug: lemonway-unregister-sdd-mandate-input
+- name: UpdateAccountStatusInput
+  property_count: 1
+  slug: lemonway-update-account-status-input
+- name: UpdateAccountStatusOutput
+  property_count: 2
+  slug: lemonway-update-account-status-output
+- name: UpdateIndividualAccountDetailsInput
+  property_count: 12
+  slug: lemonway-update-individual-account-details-input
+- name: UpdateIndividualAccountDetailsOutput
+  property_count: 2
+  slug: lemonway-update-individual-account-details-output
+- name: UpdateLegalAccountDetailsInput
+  property_count: 13
+  slug: lemonway-update-legal-account-details-input
+- name: UpdateLegalAccountDetailsOutput
+  property_count: 2
+  slug: lemonway-update-legal-account-details-output
 - name: UploadDocumentInput
   property_count: 4
   slug: lemonway-upload-document-input
@@ -373,13 +544,13 @@ modified: '2026-06-13'
 name: Lemonway
 nav: Providers
 network: true
-overview: 'Lemonway publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Onboarding API, Accounts | Admin API, Accounts API, and 20 more. Tagged areas include Payments, Marketplace, IBAN, KYC, and Wallets.
+overview: 'Lemonway publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Onboarding API, Accounts | Admin API, Accounts API, and 20 more. Tagged areas include Payments, Marketplace, IBAN, KYC, and Wallets.
 
 
   The Lemonway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lemonway''s developer surface includes authentication, documentation, pricing, status page, changelog, support, engineering blog, and 26 more developer resources.'
+  Lemonway''s developer surface includes authentication, documentation, pricing, status page, changelog, support, engineering blog, and 27 more developer resources.'
 plans:
 - name: Lemonway Price Estimates
   plan_count: 0
@@ -387,7 +558,7 @@ plans:
 - name: Plans
   plan_count: 14
   slug: plans
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -407,28 +578,45 @@ rules:
   slug: lemonway-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 61.7
-    developer_ergonomics: 45.2
-    discoverability: 79.5
-    operational_transparency: 39.5
+    contract_quality: 67.4
+    developer_ergonomics: 50.0
+    discoverability: 80.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 46.7
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,8 +632,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

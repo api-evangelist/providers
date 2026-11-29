@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Quodd Agentic Access
+  name: QUODD Agentic Access
   operation_count: 8
   slug: quodd-agentic-access
   summary_line: 8 operations · 2 acting
@@ -213,12 +217,32 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.quodd.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/quodd/terms/quodd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quodd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quodd/privacy/quodd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quodd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quodd/eligibility/quodd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quodd-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/quodd/data-license/quodd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quodd-data-license.yml
 created: '2026-07-11'
 description: QUODD is a cloud-native market data provider delivering real-time, delayed, historical, end-of-day, and point-in-time pricing, plus reference data, a security master, fundamentals, estimates, corporate actions, ESG, and news across global equities, ETFs, options, fixed income, FX, funds, and indices. The QUODD Developer Platform (developer.quodd.com) exposes market data through REST and gRPC snapshot APIs, token-based authentication, and cloud delivery options - Cloud APIs, Cloud Streaming, Cloud Alerts, Cloud Search, and Cloud Files. QUODD advertises more than 250 billion data points across 150-plus global exchanges. Developer documentation is public, but production access is gated behind trial or firm credentials and enterprise contact-sales agreements; exact REST base URLs and full endpoint paths are not published openly.
 finops:
 - has_sources: true
   method: generated
-  name: Quodd Finops
+  name: QUODD Finops
   primary_unit: ''
   service_category: Market Data and Financial Information
   slug: quodd-finops
@@ -229,21 +253,21 @@ modified: '2026-10-06'
 name: QUODD
 nav: Providers
 network: true
-overview: 'QUODD publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Snap API, Batch Snaps API, Options Snaps API, and 7 more. Tagged areas include Market Data, Real-Time Data, Financial Data, Streaming, and Historical Data.
+overview: 'QUODD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Snap API, Batch Snaps API, Options Snaps API, and 7 more. Tagged areas include Market Data, Real-Time Data, Financial Data, Streaming, and Historical Data.
 
 
   The QUODD catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  QUODD''s developer surface includes authentication, documentation, support, engineering blog, and 20 more developer resources.'
+  QUODD''s developer surface includes authentication, documentation, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Quodd Plans Pricing
+- name: QUODD Plans Pricing
   plan_count: 2
   slug: quodd-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Quodd Rate Limits
+  name: QUODD Rate Limits
   slug: quodd-rate-limits
 rules:
 - authorship: generated
@@ -259,10 +283,27 @@ rules:
     warn: 1
   slug: quodd-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.47
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -270,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 48.4
+    contract_quality: 52.7
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 37.8
+    operational_transparency: 7.1
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +333,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/quodd/quodd-2026-07-22T202600.png
 security:
 - kind: authentication
-  name: Quodd Authentication
+  name: QUODD Authentication
   slug: quodd-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Quodd Domain Security
+  name: QUODD Domain Security
   slug: quodd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

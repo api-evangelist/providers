@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/efex-ventu-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/efex-ventu/terms/efex-ventu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/efex-ventu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/efex-ventu/eligibility/efex-ventu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/efex-ventu-eligibility.yml
 created: '2026-07-17'
 description: EFEX (efex.com, formerly efexpay.com) is a cross-border payments and treasury fintech serving businesses across the Americas. It enables international transfers to 140+ countries, bulk and mass payouts for payroll and multi-beneficiary disbursement, multi-currency business accounts (USD, MXN, EUR, GBP, CAD, JPY), international collections in local currency across 24+ countries, and FX and currency management for treasury optimization. Headquartered in Palo Alto, California with operations across Mexico (Mexico City, Monterrey, Tijuana, Queretaro, Guadalajara) and Colombia, EFEX is authorized by Mexico's CNBV as a money transmitter (registration 22469) and regulated by FinCEN in the United States. Backed by 500 Global. As of this profile the company exposes a business web/app product but no public developer API, developer portal, or API documentation.
 image: https://efex.com/favicon.svg
@@ -84,13 +98,24 @@ network: true
 overview: 'EFEX (Ventu) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Cross-Border Payments, Foreign Exchange, and Fintech.
 
 
-  EFEX (Ventu)''s developer surface includes support, YouTube channel, and 6 more developer resources.'
-random_paper: 23
+  EFEX (Ventu)''s developer surface includes support, YouTube channel, and 8 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 5.0
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 9.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.26
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +123,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -113,15 +138,16 @@ score:
     regions:
     - latin-america
     - north-america
-  previous_composite: 5.0
+  previous_composite: 6.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -130,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/efex-ventu/efex-ventu-2026-07-25T212927.png
 security:
 - kind: domain-security
-  name: Efex Ventu Domain Security
+  name: EFEX (Ventu) Domain Security
   slug: efex-ventu-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: efex-ventu

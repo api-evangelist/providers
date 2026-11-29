@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Home Assistant REST API provides endpoints under /api/ for reading states, calling services, firing events, and rendering templates.
@@ -161,6 +165,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/home-assistant
+- group: commercial
+  href: https://artifacts.apis.io/home-assistant/terms/home-assistant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/home-assistant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/home-assistant/privacy/home-assistant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/home-assistant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/home-assistant/eligibility/home-assistant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/home-assistant-eligibility.yml
 created: '2026-10-27'
 description: Home Assistant is an open-source home automation platform developed by the Open Home Foundation. It enables local control and privacy‑first integration of thousands of smart devices, offering a web UI, mobile apps, voice assistants, and extensive automation capabilities. The community‑driven project provides extensive documentation, a vibrant forum, and regular releases, positioning it as a leading solution for DIY smart homes.
 image: https://www.home-assistant.io/images/default-social.png
@@ -172,31 +191,42 @@ network: true
 overview: 'Home Assistant is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Home Automation, Open Source, IoT, Community, and Non-Profit.
 
 
-  Home Assistant''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, engineering blog, and 19 more developer resources.'
-random_paper: 16
+  Home Assistant''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, engineering blog, and 22 more developer resources.'
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Home Assistant Rate Limits
   slug: home-assistant-rate-limits
 score:
-  band: emerging
-  composite: 22.2
+  band: thin
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 32.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.54
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 41.7
-    discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 32.8
+    developer_ergonomics: 64.3
+    discoverability: 83.9
+    operational_transparency: 47.6
+  previous_composite: 34.5
   provenance:
     mcp: derived
   regulatory:
@@ -204,10 +234,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

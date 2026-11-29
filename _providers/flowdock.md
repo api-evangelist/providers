@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Flowdock Agentic Access
+  name: Flowdock (Discontinued) Agentic Access
   operation_count: 54
   slug: flowdock-agentic-access
   summary_line: 54 operations · 27 acting
@@ -122,7 +126,7 @@ apis:
   description: User accounts that may belong to multiple organizations and flows.
   name: Flowdock (Discontinued) Users API
   slug: flowdock-users-api
-artifact_total: 58
+artifact_total: 59
 asyncapis:
 - description: 'Historical streaming surface for CA Flowdock. Long-lived HTTP connection that emitted real-time message events from one or more flows. Two content types were supported: a newline-delimited JSON stream'
   name: Flowdock Streaming API
@@ -177,6 +181,56 @@ collections:
   name: Flowdock Push Authentication Users API
   slug: open-flowdock-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/flowdock/rules/flowdock-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flowdock-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flowdock/rules/flowdock-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flowdock-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flowdock/rules/flowdock-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flowdock-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flowdock/data-model/flowdock-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flowdock-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/flowdock/security/flowdock-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/flowdock-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/flowdock/errors/flowdock-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flowdock-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/flowdock/conformance/flowdock-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flowdock-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/flowdock/hosts/flowdock-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flowdock-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/flowdock/vendors/flowdock-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flowdock-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/flowdock/packages/flowdock-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flowdock-packages.yml
 - group: other
   href: https://artifacts.apis.io/flowdock/capabilities/flowdock-capability-edges.yml
   title: ''
@@ -278,10 +332,6 @@ common:
   type: SDKs
   url: https://github.com/flowdock/hubot-flowdock
 - group: build
-  title: Clojure (clj-flowdock)
-  type: SDKs
-  url: https://github.com/RallySoftware/clj-flowdock
-- group: build
   title: Erlang (eflowdock)
   type: SDKs
   url: https://github.com/0xAX/eflowdock
@@ -310,10 +360,6 @@ common:
   type: SDKs
   url: https://github.com/flim/PHPFlow
 - group: build
-  title: Python (python-flowdock)
-  type: SDKs
-  url: https://bitbucket.org/j00bar/python-flowdock
-- group: build
   title: Python (PyFlowdock)
   type: SDKs
   url: https://github.com/Aeron/PyFlowdock
@@ -329,29 +375,41 @@ common:
   title: Perl (p5-Flowdock)
   type: SDKs
   url: https://github.com/samvtran/p5-Flowdock
+coverage:
+  checked: '2026-11-25'
+  detail: Flowdock's hosted service and every public API (REST, Push, Streaming, SCIM) were shut down by Broadcom on 2023-08-15; www.flowdock.com and api.flowdock.com no longer answer, and only the archived flowdock/api-docs GitHub repo survives.
+  evidence:
+  - status: 0
+    url: https://www.flowdock.com
+  - status: 0
+    url: https://api.flowdock.com/
+  - status: 200
+    url: https://github.com/flowdock/api-docs
+  reason: defunct
+  state: none
 created: '2026-05-22'
 description: CA Flowdock was a team chat and shared team-inbox product originally founded as Flowdock in Helsinki / Tampere, Finland (Nodeta Oy spin-off, ~2010), acquired by CA Technologies in 2013, and operated under Broadcom after Broadcom's 2018 acquisition of CA. The hosted service and all public APIs (REST, Push, Streaming, SCIM) were discontinued on August 15, 2023. Broadcom's sunset notice directed customers to Microsoft Teams or Slack as successor products. This profile is an archival record assembled from the public api-docs repository and archived snapshots of the developer portal.
 examples:
 - key_count: 3
-  name: Flowdock Chat Push Request
+  name: Flowdock (Discontinued) Chat Push Request
   slug: flowdock-chat-push-request
 - key_count: 5
-  name: Flowdock Invitation Response
+  name: Flowdock (Discontinued) Invitation Response
   slug: flowdock-invitation-response
 - key_count: 11
-  name: Flowdock Message Event Stream
+  name: Flowdock (Discontinued) Message Event Stream
   slug: flowdock-message-event-stream
 - key_count: 6
-  name: Flowdock Private Conversation Response
+  name: Flowdock (Discontinued) Private Conversation Response
   slug: flowdock-private-conversation-response
 - key_count: 1
-  name: Flowdock Scim User Response
+  name: Flowdock (Discontinued) Scim User Response
   slug: flowdock-scim-user-response
 - key_count: 3
-  name: Flowdock Send Message Request
+  name: Flowdock (Discontinued) Send Message Request
   slug: flowdock-send-message-request
 - key_count: 5
-  name: Flowdock Team Inbox Push Request
+  name: Flowdock (Discontinued) Team Inbox Push Request
   slug: flowdock-team-inbox-push-request
 image: https://raw.githubusercontent.com/api-evangelist/flowdock/main/icon.png
 json_schemas:
@@ -367,6 +425,9 @@ json_schemas:
 - name: Flowdock Organization
   property_count: 9
   slug: flowdock-organization
+- name: ScimUser
+  property_count: 7
+  slug: flowdock-scim-user
 - name: Flowdock Source
   property_count: 8
   slug: flowdock-source
@@ -377,13 +438,13 @@ json_schemas:
   property_count: 7
   slug: flowdock-user
 json_structures:
-- name: Flowdock Flow Structure
+- name: Flowdock (Discontinued) Flow Structure
   property_count: 0
   slug: flowdock-flow-structure
-- name: Flowdock Message Structure
+- name: Flowdock (Discontinued) Message Structure
   property_count: 0
   slug: flowdock-message-structure
-- name: Flowdock Organization Structure
+- name: Flowdock (Discontinued) Organization Structure
   property_count: 0
   slug: flowdock-organization-structure
 jsonld:
@@ -396,14 +457,14 @@ modified: '2026-08-21'
 name: Flowdock (Discontinued)
 nav: Providers
 network: true
-overview: 'Flowdock (Discontinued) publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Flowdock Streaming API, Flowdock SCIM Provisioning API, Authentication API, and 12 more. Tagged areas include Team Chat, Team Inbox, Collaboration, Real-Time Messaging, and Integration.
+overview: 'Flowdock (Discontinued) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Flowdock Streaming API, Flowdock SCIM Provisioning API, Authentication API, and 12 more. Tagged areas include Team Chat, Team Inbox, Collaboration, Real-Time Messaging, and Integration.
 
 
   The Flowdock (Discontinued) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Flowdock (Discontinued)''s developer surface includes authentication, developer portal, documentation, engineering blog, GitHub presence, and 31 more developer resources.'
-random_paper: 17
+  Flowdock (Discontinued)''s developer surface includes authentication, developer portal, documentation, engineering blog, GitHub presence, and 39 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 32
@@ -441,7 +502,7 @@ rules:
     warn: 5
   slug: flowdock-rules
 scopes:
-- name: Flowdock Scopes
+- name: Flowdock (Discontinued) Scopes
   scope_count: 3
   slug: flowdock-scopes
   summary_line: 3 scopes · authorizationCode
@@ -449,10 +510,10 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 60.0
+    artifact_dirs: 28
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
@@ -467,19 +528,21 @@ score:
   previous_composite: 0.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -487,15 +550,15 @@ score:
 screenshot: https://apis.io/screenshots/flowdock/flowdock-2026-06-20T181333.png
 security:
 - kind: authentication
-  name: Flowdock Authentication
+  name: Flowdock (Discontinued) Authentication
   slug: flowdock-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Flowdock Domain Security
+  name: Flowdock (Discontinued) Domain Security
   slug: flowdock-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Flowdock Vulnerability Disclosure
+  name: Flowdock (Discontinued) Vulnerability Disclosure
   slug: flowdock-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: flowdock
@@ -506,5 +569,6 @@ tags:
 - Real-Time Messaging
 - Integration
 - Discontinued
+- Defunct
 website: https://web.archive.org/web/2022/https://www.flowdock.com/
 ---

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +95,36 @@ common:
   title: ''
   type: Security
   url: https://www.pave.com/company/security-and-privacy
+- group: commercial
+  href: https://artifacts.apis.io/pave/terms/pave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pave/privacy/pave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pave/compliance/pave-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pave-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pave/eligibility/pave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pave/ai-preferences/pave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pave/data-license/pave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pave-data-license.yml
 created: '2026-07-17'
 description: Pave is an AI-native compensation management platform that helps organizations make data-driven pay decisions. It combines real-time market benchmarking (compensation data sourced from 9,000+ companies), automated market pricing and salary-range building, merit-cycle and compensation-planning workflows, an employee-facing total rewards portal, and visual offer letters into one system. Pave connects to HRIS, ATS, equity-management, and performance-management systems to create a single source of truth for an organization's compensation ecosystem. Pave does not currently publish a public developer API or developer portal; its integration surface is inbound connectors to systems of record.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pave.png
@@ -102,13 +136,24 @@ network: true
 overview: 'Pave is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compensation, Human Resources, Compensation Benchmarking, and Market Data.
 
 
-  Pave''s developer surface includes pricing, support, engineering blog, and 9 more developer resources.'
-random_paper: 20
+  Pave''s developer surface includes pricing, support, engineering blog, and 15 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 17.5
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.21
+      facet: regulatory
+      mean: 20.6
+      score: 28.7
+      weight: 0.15
+    base: 19.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.89
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 17.5
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 20.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

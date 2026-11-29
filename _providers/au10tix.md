@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://eus-api.au10tixservices.com
@@ -118,7 +122,7 @@ description: AU10TIX is an identity verification and document authentication pro
 finops:
 - has_sources: true
   method: generated
-  name: Au10Tix Finops
+  name: AU10TIX Finops
   primary_unit: ''
   service_category: Identity and Fraud
   slug: au10tix-finops
@@ -129,24 +133,35 @@ modified: '2026-06-25'
 name: AU10TIX
 nav: Providers
 network: true
-overview: 'AU10TIX publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Identity Verification API, Document Authentication API, Face Comparison & Liveness API, and 2 more. Tagged areas include Identity Verification, Document Authentication, KYC, Biometrics, and Fraud Prevention.
+overview: 'AU10TIX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Identity Verification API, Document Authentication API, Face Comparison & Liveness API, and 2 more. Tagged areas include Identity Verification, Document Authentication, KYC, Biometrics, and Fraud Prevention.
 
 
   AU10TIX''s developer surface includes authentication, documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Au10Tix Plans Pricing
+- name: AU10TIX Plans Pricing
   plan_count: 1
   slug: au10tix-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Au10Tix Rate Limits
+  name: AU10TIX Rate Limits
   slug: au10tix-rate-limits
 score:
   band: emerging
-  composite: 21.3
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 17.9
+      score: 5.7
+      weight: 0.15
+    base: 23.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.86
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
@@ -154,21 +169,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 35.2
+    contract_quality: 39.3
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 21.3
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 21.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,11 +193,11 @@ score:
 screenshot: https://apis.io/screenshots/au10tix/au10tix-2026-07-25T201647.png
 security:
 - kind: authentication
-  name: Au10Tix Authentication
+  name: AU10TIX Authentication
   slug: au10tix-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Au10Tix Domain Security
+  name: AU10TIX Domain Security
   slug: au10tix-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: au10tix

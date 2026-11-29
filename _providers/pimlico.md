@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Unified ERC-4337 JSON-RPC endpoint exposing both the Pimlico bundler (eth_sendUserOperation, eth_estimateUserOperationGas, eth_getUserOperationReceipt, pimlico_getUserOperationGasPrice, pimlico_getUse
@@ -73,6 +77,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.pimlico.io/pricing
+- group: commercial
+  href: https://artifacts.apis.io/pimlico/terms/pimlico-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pimlico-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pimlico/privacy/pimlico-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pimlico-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pimlico/eligibility/pimlico-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pimlico-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pimlico/data-license/pimlico-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pimlico-data-license.yml
 - group: company
   title: ''
   type: Website
@@ -258,21 +282,32 @@ network: true
 overview: 'Pimlico is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Account Abstraction, ERC-4337, Blockchain, and Ethereum.
 
 
-  Pimlico''s developer surface includes pricing, documentation, API reference, quickstart, support, signup flow, authentication, and 33 more developer resources.'
+  Pimlico''s developer surface includes pricing, documentation, API reference, quickstart, support, signup flow, authentication, and 37 more developer resources.'
 plans:
 - name: Pimlico Plans
   plan_count: 2
   slug: pimlico-plans
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Pimlico Rate Limits
   slug: pimlico-rate-limits
 score:
   band: developing
-  composite: 43.8
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    base: 42.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.09
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -280,13 +315,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 43.8
+    operational_transparency: 52.4
+  previous_composite: 44.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -297,8 +332,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

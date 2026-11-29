@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Sk Telecom Agentic Access
+  name: SK Telecom Agentic Access
   operation_count: 55
   slug: sk-telecom-agentic-access
   summary_line: 55 operations · 20 acting
@@ -77,88 +81,88 @@ apis:
 - description: Quantum random number generation security chip and solution from SK Telecom, listed in the Authentication/Security category of the SK open API portal. Listed as a product rather than a documented REST
   name: SK Telecom QRNG
   slug: sk-telecom-qrng-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/residence
+  baseurl_source: contract
   description: The Apartment API from SK Telecom — 1 operation(s) for apartment.
   name: SK Telecom Apartment API
   slug: sk-telecom-apartment-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/place
+  baseurl_source: contract
   description: The Area Info API from SK Telecom — 1 operation(s) for area info.
   name: SK Telecom Area Info API
   slug: sk-telecom-area-info-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/api/ovs
+  baseurl_source: contract
   description: The Company API from SK Telecom — 4 operation(s) for company.
   name: SK Telecom Company API
   slug: sk-telecom-company-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/place
+  baseurl_source: contract
   description: The Congestion API from SK Telecom — 6 operation(s) for congestion.
   name: SK Telecom Congestion API
   slug: sk-telecom-congestion-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/nugufacecan
+  baseurl_source: contract
   description: The Detect API from SK Telecom — 1 operation(s) for detect.
   name: SK Telecom Detect API
   slug: sk-telecom-detect-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/api/ovs
+  baseurl_source: contract
   description: The Device API from SK Telecom — 2 operation(s) for device.
   name: SK Telecom Device API
   slug: sk-telecom-device-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/nugufacecan
+  baseurl_source: contract
   description: The Face API from SK Telecom — 2 operation(s) for face.
   name: SK Telecom Face API
   slug: sk-telecom-face-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/sigmeta
+  baseurl_source: contract
   description: The Golf Swing Analyzer API from SK Telecom — 3 operation(s) for golf swing analyzer.
   name: SK Telecom Golf Swing Analyzer API
   slug: sk-telecom-golf-swing-analyzer-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/nugufacecan
+  baseurl_source: contract
   description: The Group API from SK Telecom — 2 operation(s) for group.
   name: SK Telecom Group API
   slug: sk-telecom-group-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/nugufacecan
+  baseurl_source: contract
   description: The Landmark API from SK Telecom — 1 operation(s) for landmark.
   name: SK Telecom Landmark API
   slug: sk-telecom-landmark-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/sigmeta
+  baseurl_source: contract
   description: The License Plate Recognizer API from SK Telecom — 1 operation(s) for license plate recognizer.
   name: SK Telecom License Plate Recognizer API
   slug: sk-telecom-license-plate-recognizer-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/residence
+  baseurl_source: contract
   description: The Life style API from SK Telecom — 1 operation(s) for life style.
   name: SK Telecom Life style API
   slug: sk-telecom-life-style-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/api/ovs
+  baseurl_source: contract
   description: The Message API from SK Telecom — 1 operation(s) for message.
   name: SK Telecom Message API
   slug: sk-telecom-message-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/place
+  baseurl_source: contract
   description: The Place API from SK Telecom — 2 operation(s) for place.
   name: SK Telecom Place API
   slug: sk-telecom-place-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/sigmeta
+  baseurl_source: contract
   description: The Pose Estimation API from SK Telecom — 3 operation(s) for pose estimation.
   name: SK Telecom Pose Estimation API
   slug: sk-telecom-pose-estimation-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/nugufacecan
+  baseurl_source: contract
   description: The Recognize API from SK Telecom — 1 operation(s) for recognize.
   name: SK Telecom Recognize API
   slug: sk-telecom-recognize-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/residence
+  baseurl_source: contract
   description: The Resident API from SK Telecom — 3 operation(s) for resident.
   name: SK Telecom Resident API
   slug: sk-telecom-resident-api
@@ -167,13 +171,13 @@ apis:
   description: The Segmentation API from SK Telecom — 1 operation(s) for segmentation.
   name: SK Telecom Segmentation API
   slug: sk-telecom-segmentation-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/api/ovs
+  baseurl_source: contract
   description: The Statistics API from SK Telecom — 3 operation(s) for statistics.
   name: SK Telecom Statistics API
   slug: sk-telecom-statistics-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/nugufacecan
+  baseurl_source: contract
   description: The Subject API from SK Telecom — 2 operation(s) for subject.
   name: SK Telecom Subject API
   slug: sk-telecom-subject-api
@@ -182,8 +186,8 @@ apis:
   description: The Tts API from SK Telecom — 1 operation(s) for tts.
   name: SK Telecom Tts API
   slug: sk-telecom-tts-api
-- baseURL: https://apis.openapi.sk.com/axtts
-  baseurl_source: declared
+- baseURL: https://apis.openapi.sk.com/puzzle/place
+  baseurl_source: contract
   description: The Visit API from SK Telecom — 7 operation(s) for visit.
   name: SK Telecom Visit API
   slug: sk-telecom-visit-api
@@ -451,6 +455,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/sk-telecom/privacy/sk-telecom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sk-telecom-privacy-policy.yml
 created: '2026-07-25'
 description: 'SK Telecom Co., Ltd. is South Korea''s largest mobile network operator, headquartered at SK T-Tower in Jung-gu, Seoul, and the telecom arm of SK Group. It runs the country''s largest 5G and LTE network, sells fixed broadband and IPTV through subsidiary SK Broadband, operates the T world retail and care channel, and has repositioned itself as an "AI company" around its A.X sovereign Korean LLM family, the NUGU voice assistant, and the A. (A dot) assistant. Its position in the telecom value chain is that of a facilities-based incumbent carrier: it owns the radio access network, spectrum, SIM base, and identity rails that the rest of the Korean digital economy authenticates against. Its API posture is split in an unusual way. SK Telecom does run a genuine, self-serve public developer portal — SK open API at openapi.sk.com, operated by SK Telecom Co., Ltd. — but what it publishes there is AI, big-data and mobility product APIs (speech synthesis, face recognition, congestion and
   floating-population analytics, video analysis), not network APIs. The legacy T developers subdomains developer.sktelecom.com and developers.sktelecom.com both resolve in DNS to 211.188.149.18 and refuse connections on port 443 — a dead developer programme with dangling hostnames. On the network-API side SK Telecom is a named CAMARA participant and appears in the CAMARA landscape as an operator, has an organisation page in GSMA''s Open Gateway directory, signed a domestic MoU with KT and LG Uplus in October 2024 to standardise six network APIs through Korea''s TTA, endorsed the Bridge Alliance API Exchange, and signed an MoU with Aduna through subsidiary SK telink in September 2025 — but no CAMARA endpoint (Number Verification, SIM Swap, KYC Match, Quality on Demand) is callable from any SK Telecom-operated developer portal. Developers who want SK Telecom network capability reach it through aggregators — Bridge Alliance BAEx on Singtel''s Paragon platform, surfaced through Nokia''s Network
@@ -465,17 +474,17 @@ modified: '2026-10-06'
 name: SK Telecom
 nav: Providers
 network: true
-overview: 'SK Telecom publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apartment API, Area Info API, Company API, and 29 more. Tagged areas include Telecommunications, South Korea, Mobile Network Operator, Network APIs, and CAMARA.
+overview: 'SK Telecom publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Apartment API, Area Info API, Company API, and 29 more. Tagged areas include Telecommunications, South Korea, Mobile Network Operator, Network APIs, and CAMARA.
 
 
   The SK Telecom catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SK Telecom''s developer surface includes authentication, signup flow, support, FAQ, engineering blog, documentation, changelog, and 45 more developer resources.'
-random_paper: 4
+  SK Telecom''s developer surface includes authentication, signup flow, support, FAQ, engineering blog, documentation, changelog, and 46 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Sk Telecom Rate Limits
+  name: SK Telecom Rate Limits
   slug: sk-telecom-rate-limits
 rules:
 - authorship: generated
@@ -492,22 +501,39 @@ rules:
   slug: sk-telecom-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 20.4
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.44
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 49.3
+    contract_quality: 55.7
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -515,7 +541,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 43.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -531,9 +563,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -541,11 +573,11 @@ score:
 screenshot: https://apis.io/screenshots/sk-telecom/sk-telecom-2026-08-17T081910.png
 security:
 - kind: authentication
-  name: Sk Telecom Authentication
+  name: SK Telecom Authentication
   slug: sk-telecom-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Sk Telecom Domain Security
+  name: SK Telecom Domain Security
   slug: sk-telecom-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

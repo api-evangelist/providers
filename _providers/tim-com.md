@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: CAMARA-aligned API that returns the timestamp of the last SIM swap (or whether a swap occurred within a caller-supplied window) for a given TIM mobile number. Used by banks and fintechs as a signal ag
@@ -154,10 +158,21 @@ overview: 'TIM is listed with 6 APIs on the [APIs.io](https://apis.io/) network.
 
 
   TIM''s developer surface includes developer portal, documentation, YouTube channel, and 17 more developer resources.'
-random_paper: 22
+random_paper: 18
 score:
   band: minimal
-  composite: 9.9
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.4
+      score: 10.0
+      weight: 0.15
+    base: 11.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.73
   coverage:
     artifact_dirs: 3
     catalog_earned: 35.0
@@ -172,7 +187,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,15 +198,16 @@ score:
     - europe
     - italy-southern-europe
     - latin-america
-  previous_composite: 9.9
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +216,11 @@ score:
 screenshot: https://apis.io/screenshots/tim-com/tim-com-2026-06-20T195400.png
 security:
 - kind: domain-security
-  name: Tim Com Domain Security
+  name: TIM Domain Security
   slug: tim-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tim Com Vulnerability Disclosure
+  name: TIM Vulnerability Disclosure
   slug: tim-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tim-com

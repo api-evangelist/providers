@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: UK Police data
@@ -66,10 +70,21 @@ name: UK Police
 nav: Providers
 network: true
 overview: UK Police is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security and Public APIs.
-random_paper: 17
+random_paper: 21
 score:
   band: minimal
-  composite: 5.2
+  composite: 3.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.57
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -83,7 +98,7 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 46.4
+    discoverability: 39.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -91,15 +106,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 5.2
+  previous_composite: 3.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +124,7 @@ score:
 screenshot: https://apis.io/screenshots/uk-police/uk-police-2026-06-20T200001.png
 security:
 - kind: domain-security
-  name: Uk Police Domain Security
+  name: UK Police Domain Security
   slug: uk-police-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: uk-police

@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The University's own Shibboleth 3.x Identity Provider, entityID https://webauth.soton.ac.uk/shibboleth, asserting shibmd:Scope soton.ac.uk. Its entity descriptor is published both by the IdP itself an
@@ -60,13 +64,13 @@ apis:
   description: DCAT catalogue of the datasets the service publishes.
   name: University of Southampton Catalogue API
   slug: university-of-southampton-catalogue-api
-- baseURL: https://data.southampton.ac.uk/
-  baseurl_source: declared
+- baseURL: https://eprints.soton.ac.uk/rest
+  baseurl_source: contract
   description: Enumeration of the repository's exposed datasets.
   name: University of Southampton Datasets API
   slug: university-of-southampton-datasets-api
-- baseURL: https://data.southampton.ac.uk/
-  baseurl_source: declared
+- baseURL: https://eprints.soton.ac.uk/rest
+  baseurl_source: contract
   description: Individual repository records.
   name: University of Southampton Eprints API
   slug: university-of-southampton-eprints-api
@@ -212,6 +216,16 @@ common:
   title: ''
   type: x-json-ld
   url: json-ld/university-of-southampton-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/university-of-southampton/privacy/university-of-southampton-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-southampton-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-southampton/ai-preferences/university-of-southampton-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-southampton-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Southampton is a public research university in Southampton, United Kingdom, a founding member of the Russell Group and one of the few institutions in this cohort whose programmable footprint is genuinely its own engineering rather than a supplier''s contract running under its name. Four institution-operated surfaces were found and verified by live probe on 2026-08-30. The University of Southampton Open Data Service at data.southampton.ac.uk, with persistent identifiers under id.southampton.ac.uk, publishes twenty-two datasets of campus, building, organisational, catalogue, transport and facilities data as five-star linked data under the Open Government Licence, reachable by content negotiation in Turtle, RDF/XML and N-Triples and by bulk dump per dataset. It is institution-built on tooling Southampton wrote, and it covers the campus-life and timetable classes that universities operate and almost never publish. The University runs its own Shibboleth 3.x SAML
   2.0 Identity Provider, entityID https://webauth.soton.ac.uk/shibboleth, scope soton.ac.uk, registered in the Jisc UK Access Management Federation and reachable through eduGAIN. ePrints Soton, the institutional research repository, exposes a live open OAI-PMH 2.0 interface offering eight metadata formats including RIOXX v2.0, plus a read REST interface over the EPrints data model; the platform is EPrints 3.3.15, software developed at Southampton itself, so uniquely in this cohort neither the host nor the repository software belongs to a vendor. The University is a DataCite member in its own right with 6,735 DOIs minted under its own prefix 10.5258, and a Crossref member under prefix 10.22493. Two further surfaces are real but tenant-operated and are recorded as relationships without holding the supplier''s specification: the Elsevier Pure CRIS tenancy at pure.soton.ac.uk, which is now the system of record for research deposit and whose public web services are switched off, and the Figshare
@@ -219,7 +233,7 @@ description: 'The University of Southampton is a public research university in S
 finops:
 - has_sources: true
   method: derived
-  name: University Of Southampton Finops
+  name: University of Southampton Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-southampton-finops
@@ -235,21 +249,21 @@ modified: '2026-08-30'
 name: University of Southampton
 nav: Providers
 network: true
-overview: 'University of Southampton publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalogue API, Datasets API, Eprints API, and 5 more. Tagged areas include University, Higher Education, Education, Russell Group, and United Kingdom.
+overview: 'University of Southampton publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Catalogue API, Datasets API, Eprints API, and 5 more. Tagged areas include University, Higher Education, Education, Russell Group, and United Kingdom.
 
 
   The University of Southampton catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Southampton''s developer surface includes documentation, support, engineering blog, authentication, and 25 more developer resources.'
+  University of Southampton''s developer surface includes documentation, support, engineering blog, authentication, and 27 more developer resources.'
 plans:
-- name: University Of Southampton Plans Pricing
+- name: University of Southampton Plans Pricing
   plan_count: 3
   slug: university-of-southampton-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: University Of Southampton Rate Limits
+  name: University of Southampton Rate Limits
   slug: university-of-southampton-rate-limits
 rules:
 - authorship: derived
@@ -264,15 +278,26 @@ rules:
     warn: 0
   slug: university-of-southampton-rules
 scopes:
-- name: University Of Southampton Scopes
+- name: University of Southampton Scopes
   scope_count: 0
   slug: university-of-southampton-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.6
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 33.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.53
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 73.3
     catalog_earned_first_party: 24.0
     catalog_gap: 41.8
@@ -280,12 +305,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 3.8
-    contract_quality: 19.9
+    contract_quality: 22.4
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -294,7 +319,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 35.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.5
   provenance:
     conformance: first-party
     contracts:
@@ -307,9 +338,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -318,11 +349,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-southampton/university-of-southampton-2026-06-20T200226.png
 security:
 - kind: authentication
-  name: University Of Southampton Authentication
+  name: University of Southampton Authentication
   slug: university-of-southampton-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Southampton Domain Security
+  name: University of Southampton Domain Security
   slug: university-of-southampton-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-southampton

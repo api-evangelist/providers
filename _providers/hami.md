@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The HAMi WebUI backend API. Four gRPC services — Card, Node, Container and Monitor — expose cluster accelerator inventory, node inventory, GPU-consuming workloads and Prometheus-backed range/instant/s
@@ -54,6 +58,7 @@ apis:
   slug: hami-robots-txt-api
 - baseURL: http://{hami-webui-host}:8000
   baseurl_source: declared
+  conformant_ops: 1
   description: The .well Known API from HAMi — 3 operation(s) for .well known.
   name: HAMi .well Known API
   slug: hami-well-known-api
@@ -202,7 +207,7 @@ description: 'HAMi (Heterogeneous AI Computing Virtualization Middleware) is a C
 finops:
 - has_sources: true
   method: derived
-  name: Hami Finops
+  name: HAMi Finops
   primary_unit: ''
   service_category: ''
   slug: hami-finops
@@ -213,7 +218,7 @@ modified: '2026-09-12'
 name: HAMi
 nav: Providers
 network: true
-overview: 'HAMi publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Robots.txt API, .well Known API, and 1 more. Tagged areas include AI Computing, CNCF, GPU Virtualization, Kubernetes, and GPU Sharing.
+overview: 'HAMi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Robots.txt API, .well Known API, and 1 more. Tagged areas include AI Computing, CNCF, GPU Virtualization, Kubernetes, and GPU Sharing.
 
 
   The HAMi catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -221,13 +226,13 @@ overview: 'HAMi publishes 3 API contracts indexed on the [APIs.io](https://apis.
 
   HAMi''s developer surface includes documentation, engineering blog, getting-started guide, support, changelog, authentication, and 24 more developer resources.'
 plans:
-- name: Hami Plans Pricing
+- name: HAMi Plans Pricing
   plan_count: 0
   slug: hami-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Hami Rate Limits
+  name: HAMi Rate Limits
   slug: hami-rate-limits
 rules:
 - authorship: generated
@@ -244,23 +249,34 @@ rules:
   slug: hami-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 43.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 42.9
+    contract_quality: 48.9
     developer_ergonomics: 57.1
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 42.5
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 45.9
   provenance:
     conformance: first-party
     contracts:
@@ -276,8 +292,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,15 +302,15 @@ score:
 screenshot: https://apis.io/screenshots/hami/hami-2026-06-20T182500.png
 security:
 - kind: authentication
-  name: Hami Authentication
+  name: HAMi Authentication
   slug: hami-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hami Domain Security
+  name: HAMi Domain Security
   slug: hami-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Hami Vulnerability Disclosure
+  name: HAMi Vulnerability Disclosure
   slug: hami-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

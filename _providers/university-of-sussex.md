@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The university's own Shibboleth IdP, publishing signed SAML 2.0 metadata as a machine-readable EntityDescriptor. entityID https://idp.sussex.ac.uk/shibboleth, shibmd:Scope sussex.ac.uk, IDPSSODescript
@@ -162,6 +166,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-sussex/privacy/university-of-sussex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-sussex-privacy-policy.yml
 coverage:
   detail: 'Sussex operates exactly one machine-readable contract of its own — the Shibboleth SAML 2.0 identity-provider metadata at idp.sussex.ac.uk, whose host CNAMEs to a Sussex-run Azure instance (uos-idp-shib-prod.uksouth.cloudapp.azure.com), not to a vendor. Every other programmable surface reachable under a Sussex name is a vendor platform on a Sussex-branded hostname: okta.sussex.ac.uk CNAMEs to sussexac.customdomains.okta.com, canvas.sussex.ac.uk to universityofsussex-vanity.instructure.com, sussex.figshare.com to figshare.com, and library discovery is an Ex Libris Primo view (44SUS_INST). There is no developer portal, no institution-authored OpenAPI, no open-data portal (data.sussex.ac.uk and api.sussex.ac.uk do not resolve), and the GitHub organization has zero public repositories. One probe was blocked rather than answered: sussex.figshare.com returns an AWS WAF challenge (HTTP 202, x-amzn-waf-action: challenge, empty body) to every request including ?verb=Identify, so the Figshare
     tenant''s OAI-PMH endpoint could not be confirmed either way. This profile previously carried ten OpenAPIs and thirty-eight artifacts derived from them; all ten were Figshare''s generic v2 contract with an empty servers block, shipped identically by eleven other institutions, and have been removed.'
@@ -196,7 +205,7 @@ description: 'The University of Sussex is a research-intensive public university
 finops:
 - has_sources: true
   method: generated
-  name: University Of Sussex Finops
+  name: University of Sussex Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-sussex-finops
@@ -210,26 +219,37 @@ network: true
 overview: 'University of Sussex is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
 
 
-  University of Sussex''s developer surface includes documentation, support, engineering blog, authentication, and 20 more developer resources.'
+  University of Sussex''s developer surface includes documentation, support, engineering blog, authentication, and 21 more developer resources.'
 plans:
-- name: University Of Sussex Plans Pricing
+- name: University of Sussex Plans Pricing
   plan_count: 2
   slug: university-of-sussex-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: University Of Sussex Rate Limits
+  name: University of Sussex Rate Limits
   slug: university-of-sussex-rate-limits
 scopes:
-- name: University Of Sussex Scopes
+- name: University of Sussex Scopes
   scope_count: 7
   slug: university-of-sussex-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.4
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 20.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.13
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -237,12 +257,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 35.7
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -251,7 +271,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 21.4
+  previous_composite: 21.1
   provenance:
     conformance: first-party
   regulatory:
@@ -259,9 +279,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -270,11 +290,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-sussex/university-of-sussex-2026-06-20T200307.png
 security:
 - kind: authentication
-  name: University Of Sussex Authentication
+  name: University of Sussex Authentication
   slug: university-of-sussex-authentication
   summary_line: saml2/oidc/oauth2 · 3 schemes
 - kind: domain-security
-  name: University Of Sussex Domain Security
+  name: University of Sussex Domain Security
   slug: university-of-sussex-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: university-of-sussex

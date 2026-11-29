@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -58,51 +62,158 @@ apis:
   baseurl_source: declared
   description: The Background Check API from Paylocity — 2 operation(s) for background check.
   name: Paylocity Background Check API
+  phrasing_intents:
+  - id: listScreeningPackages
+    intent: List background check screening packages
+    question: Which background check screening packages can I offer?
+  - id: createBackgroundCheckSubscription
+    intent: Subscribe to background check webhook events
+    question: How do I get webhook notifications when a background check order is placed?
+  - id: deleteBackgroundCheckSubscription
+    intent: Unsubscribe from background check webhook events
+    question: How do I stop receiving background check webhook notifications?
+  phrasing_ops: 3
   slug: paylocity-background-check-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Company API from Paylocity — 2 operation(s) for company.
   name: Paylocity Company API
+  phrasing_intents:
+  - id: listCompanyCodes
+    intent: List a company's codes
+    question: What codes are defined for my company?
+  - id: getCompanyOpenApi
+    intent: Get a company's OpenAPI document
+    question: Where do I get the OpenAPI document for my company?
+  phrasing_ops: 2
   slug: paylocity-company-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Deductions API from Paylocity — 1 operation(s) for deductions.
   name: Paylocity Deductions API
+  phrasing_intents:
+  - id: listDeductions
+    intent: List an employee's deductions
+    question: What deductions are taken from an employee's paycheck?
+  - id: upsertDeduction
+    intent: Create or update an employee deduction
+    question: How do I add a new deduction for an employee?
+  phrasing_ops: 2
   slug: paylocity-deductions-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Earnings API from Paylocity — 2 operation(s) for earnings.
   name: Paylocity Earnings API
+  phrasing_intents:
+  - id: listEarnings
+    intent: List an employee's earnings
+    question: What earnings have been recorded for an employee?
+  - id: upsertEarning
+    intent: Record or update an employee earning
+    question: How do I record a bonus or overtime payment for an employee?
+  - id: getEarning
+    intent: Get one earning entry
+    question: What amount was paid for a specific earning code on a given date?
+  - id: deleteEarning
+    intent: Delete an earning entry
+    question: How do I remove a mistaken earnings entry?
+  phrasing_ops: 4
   slug: paylocity-earnings-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Employees API from Paylocity — 3 operation(s) for employees.
   name: Paylocity Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees in a company
+    question: Which employees are on the books at my company?
+  - id: addEmployee
+    intent: Add a new employee
+    question: How do I add a new hire to the company?
+  - id: getEmployee
+    intent: Get an employee's record
+    question: What details are stored for one employee?
+  - id: updateEmployee
+    intent: Update an employee's record
+    question: How do I correct an employee's address or phone number?
+  - id: onboardEmployee
+    intent: Onboard an employee
+    question: How do I start the onboarding process for a new hire?
+  phrasing_ops: 5
   slug: paylocity-employees-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The LMS API from Paylocity — 1 operation(s) for lms.
   name: Paylocity LMS API
+  phrasing_intents:
+  - id: listLmsContents
+    intent: List learning management system content
+    question: What learning content is available in our learning management system?
+  - id: createLmsContent
+    intent: Create learning management system content
+    question: How do I add a new training module to the learning management system?
+  phrasing_ops: 2
   slug: paylocity-lms-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Payroll API from Paylocity — 3 operation(s) for payroll.
   name: Paylocity Payroll API
+  phrasing_intents:
+  - id: createPayrollBatch
+    intent: Import a payroll batch
+    question: How do I import a batch of payroll entries?
+  - id: getPayrollBatchStatus
+    intent: Check a payroll batch's status
+    question: Has my payroll batch finished processing?
+  - id: listPayStatements
+    intent: List an employee's pay statements
+    question: Where can I see an employee's past pay statements?
+  phrasing_ops: 3
   slug: paylocity-payroll-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Scheduling API from Paylocity — 3 operation(s) for scheduling.
   name: Paylocity Scheduling API
+  phrasing_intents:
+  - id: listShifts
+    intent: List all shifts in a company
+    question: What shifts are scheduled across my company?
+  - id: listEmployeeShifts
+    intent: List one employee's shifts
+    question: What shifts is a specific employee scheduled for?
+  - id: listOpenShifts
+    intent: List open shifts
+    question: Which shifts are still open to fill?
+  phrasing_ops: 3
   slug: paylocity-scheduling-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Taxes API from Paylocity — 2 operation(s) for taxes.
   name: Paylocity Taxes API
+  phrasing_intents:
+  - id: listLocalTaxes
+    intent: List an employee's local taxes
+    question: What local taxes are on file for an employee?
+  - id: addLocalTax
+    intent: Add a local tax to an employee
+    question: How do I add a city or county tax for an employee?
+  - id: upsertPrimaryStateTax
+    intent: Set or update an employee's primary state tax
+    question: How do I set the primary state tax for an employee?
+  phrasing_ops: 3
   slug: paylocity-taxes-api
 - baseURL: https://api.paylocity.com/api
   baseurl_source: declared
   description: The Time API from Paylocity — 2 operation(s) for time.
   name: Paylocity Time API
+  phrasing_intents:
+  - id: createPunchDetails
+    intent: Submit a batch of punch details
+    question: How do I submit a batch of employee punches from my timekeeping system?
+  - id: getEmployeePunchDetails
+    intent: Get an employee's punch details
+    question: What punches has a specific employee recorded?
+  phrasing_ops: 2
   slug: paylocity-time-api
 artifact_total: 29
 collections:
@@ -230,14 +341,14 @@ modified: '2026-05-11'
 name: Paylocity
 nav: Providers
 network: true
-overview: 'Paylocity publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Background Check API, Company API, Deductions API, and 8 more. Tagged areas include Human Resources, Payroll, HCM, Benefits, and Workforce Management.
+overview: 'Paylocity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Background Check API, Company API, Deductions API, and 8 more. Tagged areas include Human Resources, Payroll, HCM, Benefits, and Workforce Management.
 
 
   The Paylocity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Paylocity''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 11 more developer resources.'
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -258,23 +369,40 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 31.4
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 18.8
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 31.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.83
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 48.7
     developer_ergonomics: 28.6
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 32.1
+    operational_transparency: 14.3
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     contracts:
@@ -289,8 +417,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

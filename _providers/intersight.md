@@ -14,40 +14,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1557
+  human_in_the_loop: 24
+  name: Cisco Intersight Agentic Access
+  operation_count: 3963
+  slug: intersight-agentic-access
+  summary_line: 3963 operations · 1557 acting · 24 human-in-the-loop
 api_count: 11
 apis:
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The aaa API from Cisco Intersight — 6 operation(s) for aaa.
-  name: Cisco Intersight Aaa API
-  slug: intersight-aaa-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The access API from Cisco Intersight — 6 operation(s) for access.
@@ -70,11 +77,6 @@ apis:
   slug: intersight-appliance-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The asset API from Cisco Intersight — 31 operation(s) for asset.
-  name: Cisco Intersight Asset API
-  slug: intersight-asset-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
   description: The auditd API from Cisco Intersight — 2 operation(s) for auditd.
   name: Cisco Intersight Auditd API
   slug: intersight-auditd-api
@@ -93,11 +95,6 @@ apis:
   description: The bulk API from Cisco Intersight — 16 operation(s) for bulk.
   name: Cisco Intersight Bulk API
   slug: intersight-bulk-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The capability API from Cisco Intersight — 116 operation(s) for capability.
-  name: Cisco Intersight Capability API
-  slug: intersight-capability-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The catalystsdwan API from Cisco Intersight — 16 operation(s) for catalystsdwan.
@@ -175,11 +172,6 @@ apis:
   slug: intersight-energy-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The equipment API from Cisco Intersight — 78 operation(s) for equipment.
-  name: Cisco Intersight Equipment API
-  slug: intersight-equipment-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
   description: The ether API from Cisco Intersight — 12 operation(s) for ether.
   name: Cisco Intersight Ether API
   slug: intersight-ether-api
@@ -208,11 +200,6 @@ apis:
   description: The fcpool API from Cisco Intersight — 12 operation(s) for fcpool.
   name: Cisco Intersight Fcpool API
   slug: intersight-fcpool-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The feedback API from Cisco Intersight — 2 operation(s) for feedback.
-  name: Cisco Intersight Feedback API
-  slug: intersight-feedback-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The firmware API from Cisco Intersight — 64 operation(s) for firmware.
@@ -255,11 +242,6 @@ apis:
   slug: intersight-iaas-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The iam API from Cisco Intersight — 118 operation(s) for iam.
-  name: Cisco Intersight Iam API
-  slug: intersight-iam-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
   description: The inventory API from Cisco Intersight — 9 operation(s) for inventory.
   name: Cisco Intersight Inventory API
   slug: intersight-inventory-api
@@ -285,11 +267,6 @@ apis:
   slug: intersight-kvm-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The license API from Cisco Intersight — 30 operation(s) for license.
-  name: Cisco Intersight License API
-  slug: intersight-license-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
   description: The ls API from Cisco Intersight — 2 operation(s) for ls.
   name: Cisco Intersight Ls API
   slug: intersight-ls-api
@@ -313,11 +290,6 @@ apis:
   description: The meraki API from Cisco Intersight — 10 operation(s) for meraki.
   name: Cisco Intersight Meraki API
   slug: intersight-meraki-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The meta API from Cisco Intersight — 2 operation(s) for meta.
-  name: Cisco Intersight Meta API
-  slug: intersight-meta-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The metrics API from Cisco Intersight — 6 operation(s) for metrics.
@@ -355,24 +327,9 @@ apis:
   slug: intersight-niatelemetry-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The notification API from Cisco Intersight — 2 operation(s) for notification.
-  name: Cisco Intersight Notification API
-  slug: intersight-notification-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
   description: The ntp API from Cisco Intersight — 6 operation(s) for ntp.
   name: Cisco Intersight Ntp API
   slug: intersight-ntp-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The oprs API from Cisco Intersight — 4 operation(s) for oprs.
-  name: Cisco Intersight Oprs API
-  slug: intersight-oprs-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The organization API from Cisco Intersight — 2 operation(s) for organization.
-  name: Cisco Intersight Organization API
-  slug: intersight-organization-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The os API from Cisco Intersight — 17 operation(s) for os.
@@ -418,11 +375,6 @@ apis:
   description: The recovery API from Cisco Intersight — 14 operation(s) for recovery.
   name: Cisco Intersight Recovery API
   slug: intersight-recovery-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
-  description: The resource API from Cisco Intersight — 16 operation(s) for resource.
-  name: Cisco Intersight Resource API
-  slug: intersight-resource-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The resourcepool API from Cisco Intersight — 18 operation(s) for resourcepool.
@@ -515,11 +467,6 @@ apis:
   slug: intersight-tam-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The task API from Cisco Intersight — 16 operation(s) for task.
-  name: Cisco Intersight Task API
-  slug: intersight-task-api
-- baseURL_template: https://{server}
-  baseurl_source: spec_template
   description: The techsupportmanagement API from Cisco Intersight — 10 operation(s) for techsupportmanagement.
   name: Cisco Intersight Techsupportmanagement API
   slug: intersight-techsupportmanagement-api
@@ -600,9 +547,19 @@ apis:
   slug: intersight-workload-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
-  description: The oauth API from Cisco Intersight — 4 operation(s) for oauth.
-  name: Cisco Intersight OAUTH API
-  slug: intersight-oauth-api
+  description: The aaa API from Cisco Intersight — 6 operation(s) for aaa.
+  name: Cisco Intersight Aaa API
+  slug: intersight-aaa-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Asset API from Cisco Intersight — 31 operation(s) for asset.
+  name: Cisco Intersight Asset API
+  slug: intersight-asset-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Capability API from Cisco Intersight — 116 operation(s) for capability.
+  name: Cisco Intersight Capability API
+  slug: intersight-capability-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The certificate management API from Cisco Intersight — 4 operation(s) for certificate management.
@@ -610,9 +567,44 @@ apis:
   slug: intersight-certificate-management-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
+  description: The Equipment API from Cisco Intersight — 78 operation(s) for equipment.
+  name: Cisco Intersight Equipment API
+  slug: intersight-equipment-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Feedback API from Cisco Intersight — 2 operation(s) for feedback.
+  name: Cisco Intersight Feedback API
+  slug: intersight-feedback-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The IAM API from Cisco Intersight — 118 operation(s) for iam.
+  name: Cisco Intersight IAM API
+  slug: intersight-iam-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
   description: The IP Pool API from Cisco Intersight — 16 operation(s) for ip pool.
   name: Cisco Intersight IP Pool API
   slug: intersight-ip-pool-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The License API from Cisco Intersight — 30 operation(s) for license.
+  name: Cisco Intersight License API
+  slug: intersight-license-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Meta API from Cisco Intersight — 2 operation(s) for meta.
+  name: Cisco Intersight Meta API
+  slug: intersight-meta-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Notification API from Cisco Intersight — 2 operation(s) for notification.
+  name: Cisco Intersight Notification API
+  slug: intersight-notification-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The OAuth API from Cisco Intersight — 4 operation(s) for oauth.
+  name: Cisco Intersight OAuth API
+  slug: intersight-oauth-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
   description: The On Prem API from Cisco Intersight — 8 operation(s) for on prem.
@@ -625,10 +617,30 @@ apis:
   slug: intersight-open-api-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
+  description: The oprs API from Cisco Intersight — 4 operation(s) for oprs.
+  name: Cisco Intersight Oprs API
+  slug: intersight-oprs-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Organization API from Cisco Intersight — 2 operation(s) for organization.
+  name: Cisco Intersight Organization API
+  slug: intersight-organization-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
   description: The Partner Integration API from Cisco Intersight — 18 operation(s) for partner integration.
   name: Cisco Intersight Partner Integration API
   slug: intersight-partner-integration-api
-artifact_total: 132
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Resource API from Cisco Intersight — 16 operation(s) for resource.
+  name: Cisco Intersight Resource API
+  slug: intersight-resource-api
+- baseURL_template: https://{server}
+  baseurl_source: spec_template
+  description: The Task API from Cisco Intersight — 16 operation(s) for task.
+  name: Cisco Intersight Task API
+  slug: intersight-task-api
+artifact_total: 426
 common:
 - group: company
   title: ''
@@ -869,32 +881,914 @@ description: 'Cisco Intersight is Cisco''s SaaS operations platform for UCS serv
 finops:
 - has_sources: true
   method: derived
-  name: Intersight Finops
+  name: Cisco Intersight Finops
   primary_unit: ''
   service_category: ''
   slug: intersight-finops
   template: true
 image: https://cdn.intersight.com/components/ucs-an-common/1.0.11-20260717085249663/images/social/socialMediaPreviewImage1024.png
+json_schemas:
+- name: aaa.AuditRecord.Response
+  property_count: 0
+  slug: intersight-aaa-audit-record-response
+- name: Aaa:Audit Record
+  property_count: 36
+  slug: intersight-aaa-audit-record
+- name: aaa.RetentionConfig.Response
+  property_count: 0
+  slug: intersight-aaa-retention-config-response
+- name: Aaa:Retention Config
+  property_count: 16
+  slug: intersight-aaa-retention-config
+- name: aaa.RetentionPolicy.Response
+  property_count: 0
+  slug: intersight-aaa-retention-policy-response
+- name: Audit Log Retention Policy
+  property_count: 19
+  slug: intersight-aaa-retention-policy
+- name: access.IpAddress.Response
+  property_count: 0
+  slug: intersight-access-ip-address-response
+- name: IP Address Lease Information
+  property_count: 9
+  slug: intersight-access-ip-address
+- name: access.PolicyInventory.Response
+  property_count: 0
+  slug: intersight-access-policy-inventory-response
+- name: Access Policy
+  property_count: 10
+  slug: intersight-access-policy-inventory
+- name: access.Policy.Response
+  property_count: 0
+  slug: intersight-access-policy-response
+- name: Access Policy
+  property_count: 11
+  slug: intersight-access-policy
+- name: Adapter:Ext Eth Interface
+  property_count: 17
+  slug: intersight-adapter-ext-eth-interface
+- name: Adapter:Host Eth Interface
+  property_count: 31
+  slug: intersight-adapter-host-eth-interface
+- name: Adapter:Host Fc Interface
+  property_count: 32
+  slug: intersight-adapter-host-fc-interface
+- name: Adapter:Host Iscsi Interface
+  property_count: 24
+  slug: intersight-adapter-host-iscsi-interface
+- name: Adapter:Unit Expander
+  property_count: 16
+  slug: intersight-adapter-unit-expander
+- name: Adapter:Unit
+  property_count: 36
+  slug: intersight-adapter-unit
+- name: apiproxy.AllowList.Response
+  property_count: 0
+  slug: intersight-apiproxy-allow-list-response
+- name: Apiproxy:Allow List
+  property_count: 17
+  slug: intersight-apiproxy-allow-list
+- name: Appliance:Device Claim
+  property_count: 30
+  slug: intersight-appliance-device-claim
+- name: Appliance:Device State
+  property_count: 36
+  slug: intersight-appliance-device-state
+- name: Appliance:Image Bundle
+  property_count: 40
+  slug: intersight-appliance-image-bundle
+- name: Appliance:Node Op Status
+  property_count: 30
+  slug: intersight-appliance-node-op-status
+- name: Appliance:System Info
+  property_count: 26
+  slug: intersight-appliance-system-info
+- name: Appliance:Upgrade
+  property_count: 43
+  slug: intersight-appliance-upgrade
+- name: Asset:Deployment Device
+  property_count: 31
+  slug: intersight-asset-deployment-device
+- name: Asset:Deployment
+  property_count: 27
+  slug: intersight-asset-deployment
+- name: Asset:Device Contract Information
+  property_count: 45
+  slug: intersight-asset-device-contract-information
+- name: Asset:Device Contract Notification
+  property_count: 42
+  slug: intersight-asset-device-contract-notification
+- name: Asset:Device Registration
+  property_count: 49
+  slug: intersight-asset-device-registration
+- name: Asset:Target
+  property_count: 40
+  slug: intersight-asset-target
+- name: auditd.Policy.Response
+  property_count: 0
+  slug: intersight-auditd-policy-response
+- name: AuditD Policy
+  property_count: 22
+  slug: intersight-auditd-policy
+- name: Bios:Boot Mode
+  property_count: 10
+  slug: intersight-bios-boot-mode
+- name: BIOS
+  property_count: 478
+  slug: intersight-bios-policy
+- name: Bios:System Boot Order
+  property_count: 17
+  slug: intersight-bios-system-boot-order
+- name: Bios:Token Settings
+  property_count: 12
+  slug: intersight-bios-token-settings
+- name: Bios:Unit
+  property_count: 20
+  slug: intersight-bios-unit
+- name: Bios:Vf Select Memory Ras Configuration
+  property_count: 11
+  slug: intersight-bios-vf-select-memory-ras-configuration
+- name: Boot:Device Boot Mode
+  property_count: 10
+  slug: intersight-boot-device-boot-mode
+- name: Boot:Device Boot Security
+  property_count: 9
+  slug: intersight-boot-device-boot-security
+- name: Boot:Iscsi Device
+  property_count: 19
+  slug: intersight-boot-iscsi-device
+- name: Boot:Pch Storage Device
+  property_count: 19
+  slug: intersight-boot-pch-storage-device
+- name: Boot Order
+  property_count: 8
+  slug: intersight-boot-precision-policy
+- name: Boot:Vmedia Device
+  property_count: 19
+  slug: intersight-boot-vmedia-device
+- name: Bulk:Export
+  property_count: 40
+  slug: intersight-bulk-export
+- name: Bulk:Exported Item
+  property_count: 31
+  slug: intersight-bulk-exported-item
+- name: Bulk:Mo Deep Cloner
+  property_count: 23
+  slug: intersight-bulk-mo-deep-cloner
+- name: Bulk:Request
+  property_count: 35
+  slug: intersight-bulk-request
+- name: Bulk:Result
+  property_count: 29
+  slug: intersight-bulk-result
+- name: Bulk:Sub Request Obj
+  property_count: 30
+  slug: intersight-bulk-sub-request-obj
+- name: Capability:Actions Meta Data
+  property_count: 11
+  slug: intersight-capability-actions-meta-data
+- name: Capability:Adapter Unit Descriptor
+  property_count: 25
+  slug: intersight-capability-adapter-unit-descriptor
+- name: Capability:Server Actions Meta
+  property_count: 6
+  slug: intersight-capability-server-actions-meta
+- name: Capability:Storage Controllers Meta Data
+  property_count: 11
+  slug: intersight-capability-storage-controllers-meta-data
+- name: Capability:Switch Capability
+  property_count: 45
+  slug: intersight-capability-switch-capability
+- name: Catalystsdwan:Interface
+  property_count: 18
+  slug: intersight-catalystsdwan-interface
+- name: Catalystsdwan:Physical Port
+  property_count: 23
+  slug: intersight-catalystsdwan-physical-port
+- name: Catalystsdwan:Port Channel
+  property_count: 16
+  slug: intersight-catalystsdwan-port-channel
+- name: Catalystsdwan:Vedge Device
+  property_count: 15
+  slug: intersight-catalystsdwan-vedge-device
+- name: Catalystsdwan:Vlan
+  property_count: 11
+  slug: intersight-catalystsdwan-vlan
+- name: Catalystsdwan:Wan Edge Device
+  property_count: 29
+  slug: intersight-catalystsdwan-wan-edge-device
+- name: Chassis:Config Change Detail
+  property_count: 4
+  slug: intersight-chassis-config-change-detail
+- name: Chassis:Config Import
+  property_count: 9
+  slug: intersight-chassis-config-import
+- name: Chassis:Config Result Entry
+  property_count: 3
+  slug: intersight-chassis-config-result-entry
+- name: IOM Profile
+  property_count: 8
+  slug: intersight-chassis-iom-profile
+- name: Chassis Profile
+  property_count: 18
+  slug: intersight-chassis-profile
+- name: Chassis Profile Template
+  property_count: 7
+  slug: intersight-chassis-profile-template
+- name: cli.CliPolicy.Response
+  property_count: 0
+  slug: intersight-cli-cli-policy-response
+- name: Cli:Cli Policy
+  property_count: 17
+  slug: intersight-cli-cli-policy
+- name: Cloud:Collect Inventory
+  property_count: 17
+  slug: intersight-cloud-collect-inventory
+- name: cloud.TfcAgentpool.Response
+  property_count: 0
+  slug: intersight-cloud-tfc-agentpool-response
+- name: Cloud:Tfc Agentpool
+  property_count: 20
+  slug: intersight-cloud-tfc-agentpool
+- name: cloud.TfcOrganization.Response
+  property_count: 0
+  slug: intersight-cloud-tfc-organization-response
+- name: Cloud:Tfc Organization
+  property_count: 24
+  slug: intersight-cloud-tfc-organization
+- name: Cloud:Tfc Workspace
+  property_count: 23
+  slug: intersight-cloud-tfc-workspace
+- name: comm.HttpProxyPolicy.Response
+  property_count: 0
+  slug: intersight-comm-http-proxy-policy-response
+- name: HTTP Proxy
+  property_count: 9
+  slug: intersight-comm-http-proxy-policy
+- name: comm.TagDefinition.Response
+  property_count: 0
+  slug: intersight-comm-tag-definition-response
+- name: Comm:Tag Definition
+  property_count: 11
+  slug: intersight-comm-tag-definition
+- name: Compute:Blade
+  property_count: 98
+  slug: intersight-compute-blade
+- name: Compute:Board
+  property_count: 34
+  slug: intersight-compute-board
+- name: PhysicalSummary
+  property_count: 65
+  slug: intersight-compute-physical-summary
+- name: Compute:Rack Unit
+  property_count: 104
+  slug: intersight-compute-rack-unit
+- name: Compute:Server Power Parameters
+  property_count: 13
+  slug: intersight-compute-server-power-parameters
+- name: Server Settings
+  property_count: 32
+  slug: intersight-compute-server-setting
+- name: Cond:Alarm
+  property_count: 43
+  slug: intersight-cond-alarm
+- name: Alarm Suppression
+  property_count: 26
+  slug: intersight-cond-alarm-suppression
+- name: Cond:Custom Hcl Baseline
+  property_count: 31
+  slug: intersight-cond-custom-hcl-baseline
+- name: Cond:Custom Hcl Status
+  property_count: 33
+  slug: intersight-cond-custom-hcl-status
+- name: Cond:Hcl Status Detail
+  property_count: 32
+  slug: intersight-cond-hcl-status-detail
+- name: Cond:Hcl Status
+  property_count: 39
+  slug: intersight-cond-hcl-status
+- name: connectorpack.ConnectorPackUpgrade.Response
+  property_count: 0
+  slug: intersight-connectorpack-connector-pack-upgrade-response
+- name: Connectorpack:Connector Pack Upgrade
+  property_count: 5
+  slug: intersight-connectorpack-connector-pack-upgrade
+- name: connectorpack.UpgradeImpact.Response
+  property_count: 0
+  slug: intersight-connectorpack-upgrade-impact-response
+- name: Connectorpack:Upgrade Impact
+  property_count: 6
+  slug: intersight-connectorpack-upgrade-impact
+- name: console.ConsoleConfig.Response
+  property_count: 0
+  slug: intersight-console-console-config-response
+- name: Console:Console Config
+  property_count: 8
+  slug: intersight-console-console-config
+- name: Convergedinfra:Adapter Compliance Details
+  property_count: 14
+  slug: intersight-convergedinfra-adapter-compliance-details
+- name: Convergedinfra:Pod Compliance Info
+  property_count: 7
+  slug: intersight-convergedinfra-pod-compliance-info
+- name: Convergedinfra:Pod
+  property_count: 12
+  slug: intersight-convergedinfra-pod
+- name: Convergedinfra:Server Compliance Details
+  property_count: 15
+  slug: intersight-convergedinfra-server-compliance-details
+- name: Convergedinfra:Storage Compliance Details
+  property_count: 12
+  slug: intersight-convergedinfra-storage-compliance-details
+- name: Convergedinfra:Switch Compliance Details
+  property_count: 11
+  slug: intersight-convergedinfra-switch-compliance-details
+- name: coremanagement.CoreFile.Response
+  property_count: 0
+  slug: intersight-coremanagement-core-file-response
+- name: Coremanagement:Core File
+  property_count: 28
+  slug: intersight-coremanagement-core-file
+- name: coremanagement.Download.Response
+  property_count: 0
+  slug: intersight-coremanagement-download-response
+- name: Coremanagement:Download
+  property_count: 16
+  slug: intersight-coremanagement-download
+- name: crd.CustomResource.Response
+  property_count: 0
+  slug: intersight-crd-custom-resource-response
+- name: Crd:Custom Resource
+  property_count: 12
+  slug: intersight-crd-custom-resource
+- name: CsvFile
+  property_count: 0
+  slug: intersight-csv-file
+- name: deviceconnector.Policy.Response
+  property_count: 0
+  slug: intersight-deviceconnector-policy-response
+- name: Device Connector
+  property_count: 5
+  slug: intersight-deviceconnector-policy
+- name: Dnac:Fabric Site
+  property_count: 8
+  slug: intersight-dnac-fabric-site
+- name: Energy:Daily Metrics
+  property_count: 0
+  slug: intersight-energy-daily-metrics
+- name: Energy:Metrics
+  property_count: 0
+  slug: intersight-energy-metrics
+- name: Equipment:Chassis
+  property_count: 50
+  slug: intersight-equipment-chassis
+- name: Equipment:Enclosure Element
+  property_count: 24
+  slug: intersight-equipment-enclosure-element
+- name: Equipment:Expander Module
+  property_count: 23
+  slug: intersight-equipment-expander-module
+- name: Equipment:Fan Module
+  property_count: 29
+  slug: intersight-equipment-fan-module
+- name: Equipment:Fan
+  property_count: 26
+  slug: intersight-equipment-fan
+- name: Equipment:Psu
+  property_count: 32
+  slug: intersight-equipment-psu
+- name: Ether:Host Port
+  property_count: 31
+  slug: intersight-ether-host-port
+- name: Ether:Inter Switch Port
+  property_count: 24
+  slug: intersight-ether-inter-switch-port
+- name: Ether:Lan Port
+  property_count: 8
+  slug: intersight-ether-lan-port
+- name: Ether:Network Port
+  property_count: 14
+  slug: intersight-ether-network-port
+- name: Ether:Physical Port
+  property_count: 36
+  slug: intersight-ether-physical-port
+- name: Ether:Port Channel
+  property_count: 27
+  slug: intersight-ether-port-channel
+- name: ExcelFile
+  property_count: 0
+  slug: intersight-excel-file
+- name: externalsite.Authorization.Response
+  property_count: 0
+  slug: intersight-externalsite-authorization-response
+- name: Externalsite:Authorization
+  property_count: 21
+  slug: intersight-externalsite-authorization
+- name: MACsec
+  property_count: 13
+  slug: intersight-fabric-mac-sec-policy
+- name: Fabric:Net Flow Exporter
+  property_count: 14
+  slug: intersight-fabric-net-flow-exporter
+- name: Switch Cluster Profile
+  property_count: 20
+  slug: intersight-fabric-switch-cluster-profile
+- name: Switch Cluster Profile Template
+  property_count: 11
+  slug: intersight-fabric-switch-cluster-profile-template
+- name: Switch Control
+  property_count: 18
+  slug: intersight-fabric-switch-control-policy
+- name: Switch Profile
+  property_count: 19
+  slug: intersight-fabric-switch-profile
+- name: fault.Instance.Response
+  property_count: 0
+  slug: intersight-fault-instance-response
+- name: Fault:Instance
+  property_count: 24
+  slug: intersight-fault-instance
+- name: fc.Neighbor.Response
+  property_count: 0
+  slug: intersight-fc-neighbor-response
+- name: Fc:Neighbor
+  property_count: 12
+  slug: intersight-fc-neighbor
+- name: fc.PhysicalPort.Response
+  property_count: 0
+  slug: intersight-fc-physical-port-response
+- name: Fc:Physical Port
+  property_count: 29
+  slug: intersight-fc-physical-port
+- name: fc.PortChannel.Response
+  property_count: 0
+  slug: intersight-fc-port-channel-response
+- name: Fc:Port Channel
+  property_count: 19
+  slug: intersight-fc-port-channel
+- name: Fcpool:Fc Block
+  property_count: 5
+  slug: intersight-fcpool-fc-block
+- name: Fcpool:Lease
+  property_count: 10
+  slug: intersight-fcpool-lease
+- name: Fcpool:Pool Member
+  property_count: 8
+  slug: intersight-fcpool-pool-member
+- name: Fcpool:Pool
+  property_count: 7
+  slug: intersight-fcpool-pool
+- name: Fcpool:Reservation
+  property_count: 9
+  slug: intersight-fcpool-reservation
+- name: Fcpool:Universe
+  property_count: 3
+  slug: intersight-fcpool-universe
+- name: Feedback:Feedback Post
+  property_count: 17
+  slug: intersight-feedback-feedback-post
+- name: Firmware:Firmware Summary
+  property_count: 9
+  slug: intersight-firmware-firmware-summary
+- name: Firmware:Running Firmware
+  property_count: 21
+  slug: intersight-firmware-running-firmware
+- name: Firmware:Switch Upgrade
+  property_count: 20
+  slug: intersight-firmware-switch-upgrade
+- name: Firmware:Upgrade Impact
+  property_count: 17
+  slug: intersight-firmware-upgrade-impact
+- name: Firmware:Upgrade
+  property_count: 18
+  slug: intersight-firmware-upgrade
+- name: Firmware:Upgrade Status
+  property_count: 17
+  slug: intersight-firmware-upgrade-status
+- name: fmc.DeviceHaPair.Response
+  property_count: 0
+  slug: intersight-fmc-device-ha-pair-response
+- name: Fmc:Device Ha Pair
+  property_count: 6
+  slug: intersight-fmc-device-ha-pair
+- name: Fmc:Device
+  property_count: 6
+  slug: intersight-fmc-device
+- name: Fmc:Domain
+  property_count: 5
+  slug: intersight-fmc-domain
+- name: fmc.PhysicalInterface.Response
+  property_count: 0
+  slug: intersight-fmc-physical-interface-response
+- name: Fmc:Physical Interface
+  property_count: 7
+  slug: intersight-fmc-physical-interface
+- name: forecast.Catalog.Response
+  property_count: 0
+  slug: intersight-forecast-catalog-response
+- name: Forecast:Catalog
+  property_count: 5
+  slug: intersight-forecast-catalog
+- name: forecast.Definition.Response
+  property_count: 0
+  slug: intersight-forecast-definition-response
+- name: Forecast:Definition
+  property_count: 9
+  slug: intersight-forecast-definition
+- name: forecast.Instance.Response
+  property_count: 0
+  slug: intersight-forecast-instance-response
+- name: Forecast:Instance
+  property_count: 15
+  slug: intersight-forecast-instance
+- name: Graphics:Card
+  property_count: 43
+  slug: intersight-graphics-card
+- name: Graphics:Controller
+  property_count: 18
+  slug: intersight-graphics-controller
+- name: Hci:Ahv Vm
+  property_count: 58
+  slug: intersight-hci-ahv-vm
+- name: Hci:Cluster
+  property_count: 73
+  slug: intersight-hci-cluster
+- name: Hci:Disk
+  property_count: 54
+  slug: intersight-hci-disk
+- name: Hci:Node
+  property_count: 76
+  slug: intersight-hci-node
+- name: Hci:Storage Container
+  property_count: 44
+  slug: intersight-hci-storage-container
+- name: Hci:Virtual Gpu
+  property_count: 36
+  slug: intersight-hci-virtual-gpu
+- name: Hcl:Compatibility Status
+  property_count: 17
+  slug: intersight-hcl-compatibility-status
+- name: Hcl:Data Import Log
+  property_count: 23
+  slug: intersight-hcl-data-import-log
+- name: Hcl:Exempted Catalog
+  property_count: 26
+  slug: intersight-hcl-exempted-catalog
+- name: Hyperflex Software Compatibility Information
+  property_count: 24
+  slug: intersight-hcl-hyperflex-software-compatibility-info
+- name: Hardware Catalog Information for HyperFlex Server
+  property_count: 22
+  slug: intersight-hcl-server-hw-catalog-info
+- name: Hcl:Supported Driver Name
+  property_count: 18
+  slug: intersight-hcl-supported-driver-name
+- name: HyperFlex Cluster Profile
+  property_count: 37
+  slug: intersight-hyperflex-cluster-profile
+- name: Hyperflex:Cluster
+  property_count: 46
+  slug: intersight-hyperflex-cluster
+- name: Hyperflex:Drive
+  property_count: 20
+  slug: intersight-hyperflex-drive
+- name: Hyperflex:Node
+  property_count: 26
+  slug: intersight-hyperflex-node
+- name: Hyperflex:Storage Container
+  property_count: 20
+  slug: intersight-hyperflex-storage-container
+- name: DNS, NTP and Timezone
+  property_count: 8
+  slug: intersight-hyperflex-sys-config-policy
+- name: Iaas:Connector Pack
+  property_count: 9
+  slug: intersight-iaas-connector-pack
+- name: Iaas:Device Status
+  property_count: 14
+  slug: intersight-iaas-device-status
+- name: Iaas:Diagnostic Messages
+  property_count: 11
+  slug: intersight-iaas-diagnostic-messages
+- name: Iaas:Service Request
+  property_count: 12
+  slug: intersight-iaas-service-request
+- name: Iaas:Ucsd Info
+  property_count: 20
+  slug: intersight-iaas-ucsd-info
+- name: Iaas:Ucsd Managed Infra
+  property_count: 14
+  slug: intersight-iaas-ucsd-managed-infra
+- name: Iam:Account
+  property_count: 32
+  slug: intersight-iam-account
+- name: Iam:Api Key
+  property_count: 30
+  slug: intersight-iam-api-key
+- name: App Registration
+  property_count: 44
+  slug: intersight-iam-app-registration
+- name: Iam:End Point Privilege
+  property_count: 19
+  slug: intersight-iam-end-point-privilege
+- name: Iam:End Point Role
+  property_count: 21
+  slug: intersight-iam-end-point-role
+- name: User
+  property_count: 36
+  slug: intersight-iam-user
+- name: Inventory:Device Info
+  property_count: 11
+  slug: intersight-inventory-device-info
+- name: Inventory:Dn Mo Binding
+  property_count: 6
+  slug: intersight-inventory-dn-mo-binding
+- name: inventory.GenericInventoryHolder.Response
+  property_count: 0
+  slug: intersight-inventory-generic-inventory-holder-response
+- name: Inventory:Generic Inventory Holder
+  property_count: 11
+  slug: intersight-inventory-generic-inventory-holder
+- name: Inventory:Generic Inventory
+  property_count: 11
+  slug: intersight-inventory-generic-inventory
+- name: Inventory:Request
+  property_count: 4
+  slug: intersight-inventory-request
+- name: ipmioverlan.PolicyInventory.Response
+  property_count: 0
+  slug: intersight-ipmioverlan-policy-inventory-response
+- name: IPMI Over LAN
+  property_count: 7
+  slug: intersight-ipmioverlan-policy-inventory
+- name: ipmioverlan.Policy.Response
+  property_count: 0
+  slug: intersight-ipmioverlan-policy-response
+- name: IPMI Over LAN
+  property_count: 8
+  slug: intersight-ipmioverlan-policy
+- name: Iqnpool:Block
+  property_count: 6
+  slug: intersight-iqnpool-block
+- name: Iqnpool:Lease
+  property_count: 12
+  slug: intersight-iqnpool-lease
+- name: Iqnpool:Pool Member
+  property_count: 11
+  slug: intersight-iqnpool-pool-member
+- name: Iqnpool:Pool
+  property_count: 7
+  slug: intersight-iqnpool-pool
+- name: Iqnpool:Reservation
+  property_count: 11
+  slug: intersight-iqnpool-reservation
+- name: Iqnpool:Universe
+  property_count: 3
+  slug: intersight-iqnpool-universe
+- name: iwotenant.MaintenanceNotification.Response
+  property_count: 0
+  slug: intersight-iwotenant-maintenance-notification-response
+- name: Iwotenant:Maintenance Notification
+  property_count: 22
+  slug: intersight-iwotenant-maintenance-notification
+- name: Iwotenant:Migrate
+  property_count: 19
+  slug: intersight-iwotenant-migrate
+- name: iwotenant.TenantCustomization.Response
+  property_count: 0
+  slug: intersight-iwotenant-tenant-customization-response
+- name: Iwotenant:Tenant Customization
+  property_count: 23
+  slug: intersight-iwotenant-tenant-customization
+- name: Iwotenant:Tenant Status
+  property_count: 19
+  slug: intersight-iwotenant-tenant-status
+- name: Virtual KVM
+  property_count: 9
+  slug: intersight-kvm-policy-inventory
+- name: Virtual KVM
+  property_count: 10
+  slug: intersight-kvm-policy
+- name: Kvm:Session
+  property_count: 10
+  slug: intersight-kvm-session
+- name: Kvm:Tunnel
+  property_count: 5
+  slug: intersight-kvm-tunnel
+- name: kvm.TunneledKvmPolicy.Response
+  property_count: 0
+  slug: intersight-kvm-tunneled-kvm-policy-response
+- name: Kvm:Tunneled Kvm Policy
+  property_count: 5
+  slug: intersight-kvm-tunneled-kvm-policy
+- name: License:Account License Data
+  property_count: 57
+  slug: intersight-license-account-license-data
+- name: License:License Info
+  property_count: 35
+  slug: intersight-license-license-info
+- name: ls.ServiceProfile.Response
+  property_count: 0
+  slug: intersight-ls-service-profile-response
+- name: Ls:Service Profile
+  property_count: 13
+  slug: intersight-ls-service-profile
+- name: Macpool:Id Block
+  property_count: 5
+  slug: intersight-macpool-id-block
+- name: Macpool:Lease
+  property_count: 9
+  slug: intersight-macpool-lease
+- name: Macpool:Pool Member
+  property_count: 8
+  slug: intersight-macpool-pool-member
+- name: Macpool:Pool
+  property_count: 6
+  slug: intersight-macpool-pool
+- name: Macpool:Reservation
+  property_count: 9
+  slug: intersight-macpool-reservation
+- name: Macpool:Universe
+  property_count: 3
+  slug: intersight-macpool-universe
+- name: management.Controller.Response
+  property_count: 0
+  slug: intersight-management-controller-response
+- name: Management:Controller
+  property_count: 25
+  slug: intersight-management-controller
+- name: management.Entity.Response
+  property_count: 0
+  slug: intersight-management-entity-response
+- name: Management:Entity
+  property_count: 13
+  slug: intersight-management-entity
+- name: management.Interface.Response
+  property_count: 0
+  slug: intersight-management-interface-response
+- name: Management:Interface
+  property_count: 24
+  slug: intersight-management-interface
+- name: Memory:Array
+  property_count: 26
+  slug: intersight-memory-array
+- name: Memory:Persistent Memory Config Result
+  property_count: 13
+  slug: intersight-memory-persistent-memory-config-result
+- name: Memory:Persistent Memory Configuration
+  property_count: 17
+  slug: intersight-memory-persistent-memory-configuration
+- name: Persistent Memory
+  property_count: 9
+  slug: intersight-memory-persistent-memory-policy
+- name: Memory:Persistent Memory Region
+  property_count: 18
+  slug: intersight-memory-persistent-memory-region
+- name: Memory:Persistent Memory Unit
+  property_count: 48
+  slug: intersight-memory-persistent-memory-unit
+- name: Meraki:Device
+  property_count: 7
+  slug: intersight-meraki-device
+- name: Meraki:Network
+  property_count: 9
+  slug: intersight-meraki-network
+- name: meraki.Organization.Response
+  property_count: 0
+  slug: intersight-meraki-organization-response
+- name: Meraki:Organization
+  property_count: 5
+  slug: intersight-meraki-organization
+- name: Meraki:Port Profile
+  property_count: 5
+  slug: intersight-meraki-port-profile
+- name: Meraki:Tag
+  property_count: 7
+  slug: intersight-meraki-tag
+- name: meta.Definition.Response
+  property_count: 0
+  slug: intersight-meta-definition-response
+- name: Meta:Definition
+  property_count: 33
+  slug: intersight-meta-definition
+- name: metrics.Configuration.Response
+  property_count: 0
+  slug: intersight-metrics-configuration-response
+- name: Metrics:Configuration
+  property_count: 21
+  slug: intersight-metrics-configuration
+- name: metrics.MetricsExploration.Response
+  property_count: 0
+  slug: intersight-metrics-metrics-exploration-response
+- name: Metrics:Metrics Exploration
+  property_count: 24
+  slug: intersight-metrics-metrics-exploration
+- name: metrics.ResourceConfiguration.Response
+  property_count: 0
+  slug: intersight-metrics-resource-configuration-response
+- name: Metrics:Resource Configuration
+  property_count: 18
+  slug: intersight-metrics-resource-configuration
+- name: Mgmt:Config Backup Instance
+  property_count: 34
+  slug: intersight-mgmt-config-backup-instance
+- name: Mgmt:Config Backup Operation
+  property_count: 36
+  slug: intersight-mgmt-config-backup-operation
+- name: Mgmt:Config Category Summary
+  property_count: 20
+  slug: intersight-mgmt-config-category-summary
+- name: Mgmt:Config Restore Operation
+  property_count: 33
+  slug: intersight-mgmt-config-restore-operation
+- name: Mgmt:Org Backup Operation
+  property_count: 22
+  slug: intersight-mgmt-org-backup-operation
+- name: Mgmt:Org Restore Operation
+  property_count: 23
+  slug: intersight-mgmt-org-restore-operation
+- name: monitoring.HealthStatus.Response
+  property_count: 0
+  slug: intersight-monitoring-health-status-response
+- name: Monitoring:Health Status
+  property_count: 20
+  slug: intersight-monitoring-health-status
+- name: Network:Element
+  property_count: 109
+  slug: intersight-network-element
+- name: ElementSummary
+  property_count: 89
+  slug: intersight-network-element-summary
+- name: Network:Interface List
+  property_count: 21
+  slug: intersight-network-interface-list
+- name: Network:Secure Router
+  property_count: 25
+  slug: intersight-network-secure-router
+- name: Network:Vethernet
+  property_count: 15
+  slug: intersight-network-vethernet
+- name: Network:Vfc
+  property_count: 15
+  slug: intersight-network-vfc
+- name: networkconfig.PolicyInventory.Response
+  property_count: 0
+  slug: intersight-networkconfig-policy-inventory-response
+- name: Network Connectivity
+  property_count: 12
+  slug: intersight-networkconfig-policy-inventory
+- name: networkconfig.Policy.Response
+  property_count: 0
+  slug: intersight-networkconfig-policy-response
+- name: Network Connectivity
+  property_count: 14
+  slug: intersight-networkconfig-policy
+- name: Niaapi:Nia Metadata
+  property_count: 7
+  slug: intersight-niaapi-nia-metadata
+- name: Niaapi:Nib Metadata
+  property_count: 7
+  slug: intersight-niaapi-nib-metadata
+- name: Niaapi:Puv Script Downloader
+  property_count: 4
+  slug: intersight-niaapi-puv-script-downloader
+- name: Niaapi:Sn Validator Metadata
+  property_count: 5
+  slug: intersight-niaapi-sn-validator-metadata
+- name: Niaapi:Upgrade Assist File
+  property_count: 4
+  slug: intersight-niaapi-upgrade-assist-file
+- name: Niaapi:Version Regex
+  property_count: 5
+  slug: intersight-niaapi-version-regex
+- name: PatchDocument
+  property_count: 4
+  slug: intersight-patch-document
+jsonld:
+- class_count: 33
+  name: Intersight Context
+  property_count: 76
+  slug: intersight-context
 layout: provider
 modified: '2026-09-16'
 name: Cisco Intersight
 nav: Providers
 network: true
-overview: 'Cisco Intersight publishes 117 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aaa API, Access API, Adapter API, and 114 more. Tagged areas include Infrastructure, Cloud Operations, Data Center, Compute, and Networking.
+overview: 'Cisco Intersight publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 117 APIs, including Access API, Adapter API, Apiproxy API, and 114 more. Tagged areas include Infrastructure, Cloud Operations, Data Center, Compute, and Networking.
 
 
-  The Cisco Intersight catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Cisco Intersight catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Cisco Intersight''s developer surface includes developer portal, documentation, API reference, changelog, pricing, sandbox, authentication, and 43 more developer resources.'
 plans:
-- name: Intersight Plans Pricing
+- name: Cisco Intersight Plans Pricing
   plan_count: 2
   slug: intersight-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Intersight Rate Limits
+  name: Cisco Intersight Rate Limits
   slug: intersight-rate-limits
 rules:
 - authorship: generated
@@ -910,30 +1804,48 @@ rules:
     warn: 9
   slug: intersight-rules
 scopes:
-- name: Intersight Scopes
+- name: Cisco Intersight Scopes
   scope_count: 3317
   slug: intersight-scopes
   summary_line: 3317 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 63.2
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.28
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 47.5
+    artifact_dirs: 37
+    catalog_earned: 58.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 67.5
+    catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.9
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 54.3
+    contract_quality: 63.2
     developer_ergonomics: 75.6
     discoverability: 69.6
-    operational_transparency: 52.6
-  previous_composite: 61.9
+    operational_transparency: 50.0
+  previous_composite: 60.4
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -948,8 +1860,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -957,19 +1869,19 @@ score:
 screenshot: https://apis.io/screenshots/intersight/intersight-2026-09-02T145914.png
 security:
 - kind: authentication
-  name: Intersight Authentication
+  name: Cisco Intersight Authentication
   slug: intersight-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Intersight Domain Security
+  name: Cisco Intersight Domain Security
   slug: intersight-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Intersight Vulnerability Disclosure
+  name: Cisco Intersight Vulnerability Disclosure
   slug: intersight-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Intersight Trust Center
+  name: Cisco Intersight Trust Center
   slug: intersight-trust-center
   summary_line: trust center published
 skill_count: 6

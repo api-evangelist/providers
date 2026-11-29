@@ -22,30 +22,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Wandb Agentic Access
+  name: Weights and Biases Agentic Access
   operation_count: 29
   slug: wandb-agentic-access
   summary_line: 29 operations · 27 acting
@@ -104,6 +108,7 @@ apis:
   slug: wandb-refs-api
 - baseURL: https://api.wandb.ai/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service API from Weights and Biases — 2 operation(s) for service.
   name: Weights and Biases Service API
   slug: wandb-service-api
@@ -250,12 +255,22 @@ common:
   title: ''
   type: Blog
   url: https://wandb.ai/fully-connected
+- group: commercial
+  href: https://artifacts.apis.io/wandb/terms/wandb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wandb-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/wandb/data-license/wandb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wandb-data-license.yml
 created: '2026-05-23'
 description: 'Weights and Biases (W&B) is an MLOps and AI developer platform covering the full lifecycle of model and LLM application development. W&B Models provides experiment tracking, hyperparameter sweeps, artifacts, model registry, and reports. W&B Weave provides LLM tracing, evaluation, cost tracking, guardrails, and prompt/playground tooling for production AI applications. Three CoreWeave- powered serverless capabilities sit alongside the core platform: Serverless Inference (OpenAI-compatible API for open-source foundation models), Serverless RL (post-training with ART/RULER), and Serverless Sandboxes (isolated code execution). The platform exposes a Python SDK, a public REST API, and a GraphQL API at api.wandb.ai, with CLI tooling and webhook integrations. W&B was acquired by CoreWeave in 2025.'
 finops:
 - has_sources: false
   method: generated
-  name: Wandb Finops
+  name: Weights and Biases Finops
   primary_unit: ''
   service_category: API
   slug: wandb-finops
@@ -274,21 +289,21 @@ modified: '2026-05-23'
 name: Weights and Biases
 nav: Providers
 network: true
-overview: 'Weights and Biases publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Costs API, Feedback API, and 13 more. Tagged areas include MLOps, Experiment Tracking, LLM Observability, Model Registry, and AI Platform.
+overview: 'Weights and Biases publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Calls API, Costs API, Feedback API, and 13 more. Tagged areas include MLOps, Experiment Tracking, LLM Observability, Model Registry, and AI Platform.
 
 
   The Weights and Biases catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weights and Biases'' developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 18 more developer resources.'
+  Weights and Biases'' developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Wandb Plans Pricing
+- name: Weights and Biases Plans Pricing
   plan_count: 1
   slug: wandb-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Wandb Rate Limits
+  name: Weights and Biases Rate Limits
   slug: wandb-rate-limits
 rules:
 - authorship: generated
@@ -304,10 +319,32 @@ rules:
     warn: 4
   slug: wandb-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: base
+      contribution: 4.99
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.72
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -315,16 +352,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 54.0
     developer_ergonomics: 21.4
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 37.9
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -339,8 +376,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -348,15 +385,15 @@ score:
 screenshot: https://apis.io/screenshots/wandb/wandb-2026-06-20T201222.png
 security:
 - kind: authentication
-  name: Wandb Authentication
+  name: Weights and Biases Authentication
   slug: wandb-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wandb Domain Security
+  name: Weights and Biases Domain Security
   slug: wandb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Wandb Vulnerability Disclosure
+  name: Weights and Biases Vulnerability Disclosure
   slug: wandb-vulnerability-disclosure
   summary_line: no policy recorded
 slug: wandb

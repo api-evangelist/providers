@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 1.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: BracketView provides a privacy‑first online JSON workspace with features like viewing, formatting, validating, querying, diffing, and schema generation via a web app.
@@ -131,6 +135,16 @@ common:
   title: ''
   type: Support
   url: https://bracketview.in/contact
+- group: commercial
+  href: https://artifacts.apis.io/bracketview/terms/bracketview-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bracketview-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bracketview/privacy/bracketview-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bracketview-privacy-policy.yml
 coverage:
   checked: '2026-10-16'
   detail: BracketView's public site provides documentation but no machine‑readable OpenAPI, GraphQL, AsyncAPI, or other contract.
@@ -152,31 +166,42 @@ network: true
 overview: 'BracketView is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include JSON, Workspace, Formatter, Viewer, and Privacy.
 
 
-  BracketView''s developer surface includes changelog, pricing, engineering blog, support, and 15 more developer resources.'
+  BracketView''s developer surface includes changelog, pricing, engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Bracketview Plans Pricing
+- name: BracketView Plans Pricing
   plan_count: 2
   slug: bracketview-plans-pricing
-random_paper: 23
+random_paper: 5
 score:
   band: emerging
-  composite: 16.8
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 23.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.85
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 64.3
-    operational_transparency: 17.1
-  previous_composite: 24.4
+    developer_ergonomics: 7.1
+    discoverability: 75.0
+    operational_transparency: 31.0
+  previous_composite: 23.8
   provenance:
     mcp: derived
   regulatory:
@@ -184,10 +209,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -195,11 +220,11 @@ score:
 screenshot: https://apis.io/screenshots/bracketview/bracketview-2026-11-03T122423.png
 security:
 - kind: domain-security
-  name: Bracketview Domain Security
+  name: BracketView Domain Security
   slug: bracketview-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bracketview Vulnerability Disclosure
+  name: BracketView Vulnerability Disclosure
   slug: bracketview-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bracketview

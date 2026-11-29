@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.4
-  scored_at: '2026-11-06'
+  score: 71.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Bergsonne Allgaeu De Agentic Access
+  name: Hotel Bergsonne Allgäu Agentic Access
   operation_count: 6
   slug: bergsonne-allgaeu-de-agentic-access
   summary_line: 6 operations · 1 acting
@@ -84,6 +88,11 @@ apis:
   slug: bergsonne-allgaeu-de-price-quote-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/bergsonne-allgaeu-de/capabilities/bergsonne-allgaeu-de-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bergsonne-allgaeu-de-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bergsonne-allgaeu-de/agentic-access/bergsonne-allgaeu-de-agentic-access.yml
   title: ''
@@ -217,6 +226,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bergsonne-allgaeu.de/datenschutz
+- group: other
+  href: https://artifacts.apis.io/bergsonne-allgaeu-de/privacy/bergsonne-allgaeu-de-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bergsonne-allgaeu-de-privacy-policy.yml
 created: '2026-11-02'
 description: Hotel Bergsonne Allgäu is a smart retreat located on the Imberg plateau in Sonthofen, Germany. Offering modern Alpine atmosphere, the hotel provides rooms for workations, solo trips, couples, and pet‑friendly vacations. Guests enjoy direct booking discounts, spacious rooms with wooden details, a lounge, and easy access to the surrounding Alpine landscape. The property emphasizes freedom, tranquility, and a blend of tradition with contemporary comfort.
 image: https://bergsonne-allgaeu.de/cdn-cgi/image/format=auto,quality=65,width=1920/images/hero/hero-summer.jpg
@@ -234,14 +248,14 @@ modified: '2026-11-02'
 name: Hotel Bergsonne Allgäu
 nav: Providers
 network: true
-overview: 'Hotel Bergsonne Allgäu publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Bookings API, Fact Sheet API, and 3 more. Tagged areas include Hotels, Hospitality, Travel, Germany, and Allgäu.
+overview: 'Hotel Bergsonne Allgäu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Availability API, Bookings API, Fact Sheet API, and 3 more. Tagged areas include Hotels, Hospitality, Travel, Germany, and Allgäu.
 
 
   The Hotel Bergsonne Allgäu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hotel Bergsonne Allgäu''s developer surface includes sandbox, authentication, API reference, documentation, support, engineering blog, and 22 more developer resources.'
-random_paper: 17
+  Hotel Bergsonne Allgäu''s developer surface includes sandbox, authentication, API reference, documentation, support, engineering blog, and 24 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -256,26 +270,44 @@ rules:
     warn: 1
   slug: bergsonne-allgaeu-de-rules
 scopes:
-- name: Bergsonne Allgaeu De Scopes
+- name: Hotel Bergsonne Allgäu Scopes
   scope_count: 3
   slug: bergsonne-allgaeu-de-scopes
   summary_line: 3 scopes
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.77
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 35.6
-    contract_quality: 54.4
-    developer_ergonomics: 32.7
-    discoverability: 65.0
+    contract_quality: 62.1
+    developer_ergonomics: 44.6
+    discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -285,6 +317,7 @@ score:
     regions:
     - dach
     - europe
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -300,20 +333,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bergsonne Allgaeu De Authentication
+  name: Hotel Bergsonne Allgäu Authentication
   slug: bergsonne-allgaeu-de-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bergsonne Allgaeu De Domain Security
+  name: Hotel Bergsonne Allgäu Domain Security
   slug: bergsonne-allgaeu-de-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

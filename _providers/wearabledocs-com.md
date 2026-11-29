@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-06'
+  score: 17.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wearabledocs Com Agentic Access
+  name: wearabledocs-com Agentic Access
   operation_count: 8
   slug: wearabledocs-com-agentic-access
   summary_line: 8 operations
@@ -172,6 +176,31 @@ common:
   title: ''
   type: Documentation
   url: https://wearabledocs.com/about
+- group: commercial
+  href: https://artifacts.apis.io/wearabledocs-com/terms/wearabledocs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wearabledocs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wearabledocs-com/privacy/wearabledocs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wearabledocs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wearabledocs-com/compliance/wearabledocs-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wearabledocs-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wearabledocs-com/eligibility/wearabledocs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wearabledocs-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wearabledocs-com/data-license/wearabledocs-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wearabledocs-com-data-license.yml
 created: '2026-10-31'
 description: WearableDocs provides a digital platform for emergency medical directives and health refusals, allowing individuals to store and share signed documents that emergency responders can access instantly via QR codes. The service offers secure storage, encryption, and real-time alerts, targeting patients, families, and healthcare providers who need reliable, portable medical consent documentation.
 image: https://wearabledocs.com/images/card-front.jpg
@@ -190,12 +219,12 @@ overview: 'wearabledocs-com is listed with 1 API on the [APIs.io](https://apis.i
   The wearabledocs-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  wearabledocs-com''s developer surface includes getting-started guide, pricing, support, documentation, and 22 more developer resources.'
+  wearabledocs-com''s developer surface includes getting-started guide, pricing, support, documentation, and 27 more developer resources.'
 plans:
-- name: Wearabledocs Com Plans Pricing
+- name: wearabledocs-com Plans Pricing
   plan_count: 2
   slug: wearabledocs-com-plans-pricing
-random_paper: 16
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -210,24 +239,41 @@ rules:
     warn: 1
   slug: wearabledocs-com-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 35.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.09
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 65.0
-    operational_transparency: 5.3
-  previous_composite: 35.4
+    developer_ergonomics: 26.2
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -237,25 +283,25 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Wearabledocs Com Domain Security
+  name: wearabledocs-com Domain Security
   slug: wearabledocs-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Wearabledocs Com Vulnerability Disclosure
+  name: wearabledocs-com Vulnerability Disclosure
   slug: wearabledocs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Wearabledocs Com Trust Center
+  name: wearabledocs-com Trust Center
   slug: wearabledocs-com-trust-center
   summary_line: SOC 2, PCI DSS
 slug: wearabledocs-com

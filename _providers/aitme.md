@@ -19,7 +19,7 @@ name: Aitme
 nav: Providers
 network: true
 overview: Aitme is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Tech, Robotics, Automation, and Food Technology.
-random_paper: 0
+random_paper: 8
 slug: aitme
 tags:
 - Company

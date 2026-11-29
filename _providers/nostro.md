@@ -4,6 +4,6 @@ layout: provider
 name: nostro
 nav: Providers
 network: true
-random_paper: 5
+random_paper: 1
 slug: nostro
 ---

@@ -1,20 +1,16 @@
 ---
 access_model:
-  confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
+  confidence: high
+  label: Free · Anonymous, no signup (open grid data only)
+  onboarding: self-serve
+  pricing: free
   public: true
   source:
-  - authentication
-  - security
+  - documentation
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,28 +19,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Atco Agentic Access
+  name: ATCO Agentic Access
   operation_count: 5
   slug: atco-agentic-access
   summary_line: 5 operations
@@ -196,6 +196,21 @@ common:
   title: ''
   type: Regulator
   url: https://www.aeso.ca/
+- group: commercial
+  href: https://artifacts.apis.io/atco/terms/atco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atco/eligibility/atco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atco-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/atco/data-license/atco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atco-data-license.yml
 created: '2026-07-27'
 description: 'ATCO Ltd. (TSX: ACO.X) is a Calgary, Alberta diversified global corporation and the controlling shareholder of Canadian Utilities Limited, through which it runs the regulated energy businesses that make it one of western Canada''s largest utility groups. It sits across several tiers of the value chain at once: ATCO Electric owns and operates electricity transmission and distribution across Alberta, ATCO Gas and ATCO Pipelines distribute and transmit natural gas in the province, ATCO EnPower builds storage, renewables and hydrogen assets, ATCO Australia operates gas distribution infrastructure in Western Australia, and ATCO Energy is a competitive retailer selling electricity, natural gas and home services to Alberta customers. Its API posture is the mirror image of the Ontario utilities: no consumer energy data mandate reaches it at all. Alberta has no Green Button regulation, ATCO is not on the Green Button Alliance member list, and it does not appear in the public Australian
   CDR energy data holder register — so there is no consumer data API, and a customer''s usage and billing data lives only behind the My Account login on a Salesforce commerce portal. What ATCO does publish, unmandated and without any signup at all, is real open grid data: ATCO Electric''s DER hosting capacity map is served from a public, anonymously queryable Esri ArcGIS REST feature service carrying 880,623 feeder segment features, linked directly from ATCO Electric''s own micro-generation and grid-connection pages. Open grid data, closed consumer data, no developer portal, and no OpenAPI anywhere on the estate.'
@@ -211,8 +226,8 @@ overview: 'ATCO is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The ATCO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ATCO''s developer surface includes authentication, support, product news, and 24 more developer resources.'
-random_paper: 15
+  ATCO''s developer surface includes authentication, support, product news, and 27 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -228,21 +243,32 @@ rules:
   slug: atco-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 13.2
+      score: 22.1
+      weight: 0.15
+    base: 31.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.25
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 52.2
     contract_governance: 18.2
-    contract_quality: 16.0
+    contract_quality: 19.1
     developer_ergonomics: 35.1
-    discoverability: 74.1
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -251,7 +277,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.2
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,9 +293,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -278,11 +304,11 @@ score:
 screenshot: https://apis.io/screenshots/atco/atco-2026-08-07T161823.png
 security:
 - kind: authentication
-  name: Atco Authentication
+  name: ATCO Authentication
   slug: atco-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Atco Domain Security
+  name: ATCO Domain Security
   slug: atco-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

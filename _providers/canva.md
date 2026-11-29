@@ -26,32 +26,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.4
-  scored_at: '2026-11-06'
+  score: 74.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 33
+- acting_count: 36
   human_in_the_loop: 1
   name: Canva Agentic Access
-  operation_count: 81
+  operation_count: 87
   slug: canva-agentic-access
-  summary_line: 81 operations · 33 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 87 operations · 36 acting · 1 human-in-the-loop
+api_count: 3
 apis:
 - description: Build apps that extend Canva's editor with custom functionality, content, and integrations.
   name: Canva Apps SDK
@@ -62,138 +66,10 @@ apis:
 - description: Enables embedding Canva design capabilities directly into websites and applications through HTML and JavaScript APIs for creating and editing designs.
   name: Canva Button API
   slug: canva-button-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Upload and manage image and video assets
-  name: Canva Assets API
-  phrasing_intents:
-  - id: getAsset
-    intent: Get an asset's details
-    question: What is the import status and owner of one of my assets?
-  - id: deleteAsset
-    intent: Delete an asset
-    question: Can I delete an image I uploaded to my Canva account?
-  - id: createAssetUploadJob
-    intent: Upload an image or video asset
-    question: How do I upload an image or video to my Canva account?
-  - id: getAssetUploadJob
-    intent: Check an asset upload job
-    question: Is my image upload done, and what asset did it create?
-  phrasing_ops: 4
-  slug: canva-assets-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Create designs from brand templates using autofill data
-  name: Canva Autofills API
-  phrasing_intents:
-  - id: createDesignAutofillJob
-    intent: Autofill a brand template with data
-    question: How do I create a design by filling a brand template with text, images or chart data?
-  - id: getDesignAutofillJob
-    intent: Get an autofill job's result
-    question: Is my template autofill finished?
-  phrasing_ops: 2
-  slug: canva-autofills-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: List and retrieve brand templates and their datasets
-  name: Canva Brand Templates API
-  phrasing_intents:
-  - id: listBrandTemplates
-    intent: List brand templates
-    question: What brand templates can I use in my Canva account?
-  - id: getBrandTemplate
-    intent: Get a brand template
-    question: How do I get the metadata for one brand template?
-  - id: getBrandTemplateDataset
-    intent: Get a brand template's dataset
-    question: Which fields can I autofill in a brand template?
-  phrasing_ops: 3
-  slug: canva-brand-templates-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Create and manage comments on designs
-  name: Canva Comments API
-  phrasing_intents:
-  - id: createComment
-    intent: Add a top-level comment to a design
-    question: How do I leave a new comment on a Canva design?
-  - id: createReply
-    intent: Reply to an existing comment
-    question: How do I reply to an existing comment on a design?
-  phrasing_ops: 2
-  slug: canva-comments-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Create, retrieve, and list designs
-  name: Canva Designs API
-  phrasing_intents:
-  - id: listDesigns
-    intent: List designs I can access
-    question: What designs can I access in Canva?
-  - id: createDesign
-    intent: Create a design
-    question: How do I create a new doc, whiteboard or presentation?
-  - id: getDesign
-    intent: Get a design
-    question: How many pages does a design have and when was it updated?
-  phrasing_ops: 3
-  slug: canva-designs-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Export designs to PDF, PNG, JPG, GIF, PPTX, and MP4
-  name: Canva Exports API
-  phrasing_intents:
-  - id: createDesignExportJob
-    intent: Export a design
-    question: Can I export a design as MP4, GIF or PPTX?
-  - id: getDesignExportJob
-    intent: Get an export job
-    question: Has my export finished, and where are the files?
-  phrasing_ops: 2
-  slug: canva-exports-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Retrieve folders and list folder contents
-  name: Canva Folders API
-  phrasing_intents:
-  - id: getFolder
-    intent: Get a folder
-    question: How do I get a folder's name and thumbnail?
-  - id: listFolderItems
-    intent: List items in a folder
-    question: What is inside one of my Canva folders?
-  - id: moveFolderItem
-    intent: Move an item into a folder
-    question: How do I move a design, image or folder into a specific folder?
-  phrasing_ops: 3
-  slug: canva-folders-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Resize designs to different dimensions or preset types
-  name: Canva Resizes API
-  phrasing_intents:
-  - id: createDesignResizeJob
-    intent: Resize a design
-    question: Can I resize a design to custom dimensions without changing the original?
-  - id: getDesignResizeJob
-    intent: Get a resize job's result
-    question: Is my resize job done?
-  phrasing_ops: 2
-  slug: canva-resizes-api
-- baseURL: https://api.canva.com
-  baseurl_source: declared
-  description: Retrieve information about the authenticated user
-  name: Canva Users API
-  phrasing_intents:
-  - id: getUsersMe
-    intent: Get the current user
-    question: Who is the currently authenticated Canva user?
-  phrasing_ops: 1
-  slug: canva-users-api
 - baseURL: https://api.canva.com/rest/v1
   baseurl_source: declared
-  description: The umbrella Canva Connect REST API as Canva publishes it — 59 operations across designs, assets, folders, brand templates, autofills, exports, resizes, imports, merges, comments, analytics, users, OA
+  conformant_ops: 1
+  description: The umbrella Canva Connect REST API as Canva publishes it — 67 operations across designs, assets, folders, brand templates, autofills, exports, resizes, imports, merges, comments, analytics, users, OA
   name: Canva Connect API
   phrasing_intents:
   - id: getSigningPublicKeys
@@ -204,9 +80,6 @@ apis:
 - description: SCIM 2.0 API for automating provisioning and deprovisioning of Canva user accounts and groups. Canva states it implements the SCIM v2 specification (RFC 7644). Available to Canva Enterprise single tea
   name: Canva SCIM API
   slug: canva-scim-api
-- description: Partner-gated REST API for print order fulfilment. Uniquely bidirectional — Canva acts as the API CLIENT when sending orders to a print partner, and as the API SERVER when the partner sends order stat
-  name: Canva Print API
-  slug: canva-print-api
 - baseURL: https://api.canva.com
   baseurl_source: declared
   description: The analytics API from Canva — 5 operation(s) for analytics.
@@ -490,18 +363,221 @@ apis:
   baseurl_source: declared
   description: The design_generation API from Canva — 2 operation(s) for design_generation.
   name: Canva Design Generation API
+  phrasing_intents:
+  - id: createDesignGenerationJobV2
+    intent: Generate a design from a text brief
+    question: How do I generate a presentation or document from a text prompt?
+  - id: getDesignGenerationJobV2
+    intent: Check a design generation job
+    question: Has my generated design finished?
+  phrasing_ops: 2
   slug: canva-design-generation-api
 - baseURL: https://api.canva.com/rest
   baseurl_source: declared
   description: The image_generation API from Canva — 2 operation(s) for image_generation.
   name: Canva Image Generation API
+  phrasing_intents:
+  - id: createImageGenerationJob
+    intent: Generate an image from a prompt
+    question: How do I generate an image from a plain-text prompt?
+  - id: getImageGenerationJob
+    intent: Get a generated image
+    question: Where do I get the image after a generation job completes?
+  phrasing_ops: 2
   slug: canva-image-generation-api
 - baseURL: https://api.canva.com/rest
   baseurl_source: declared
   description: The image_transformation API from Canva — 2 operation(s) for image_transformation.
   name: Canva Image Transformation API
+  phrasing_intents:
+  - id: createImageTransformationJob
+    intent: Apply transformations to an image asset
+    question: How do I resize or crop an image asset in Canva?
+  - id: getImageTransformationJob
+    intent: Get the result of an image transformation job
+    question: Has my image transformation job finished?
+  phrasing_ops: 2
   slug: canva-image-transformation-api
-artifact_total: 262
+- baseURL: https://api.canva.com/print
+  baseurl_source: declared
+  description: The api_specification API from Canva — 1 operation(s) for api_specification.
+  name: Canva API Specification API
+  phrasing_intents:
+  - id: getApiSpecification
+    intent: Get the OpenAPI contract for a Print API version
+    question: Where do I download the machine-readable OpenAPI contract for the Canva Print API?
+  phrasing_ops: 1
+  slug: canva-api-specification-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The audit_event API from Canva — 1 operation(s) for audit_event.
+  name: Canva Audit Event API
+  phrasing_intents:
+  - id: listAuditEvents
+    intent: List audit events
+    question: Who changed what in our Canva account recently?
+  phrasing_ops: 1
+  slug: canva-audit-event-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The group API from Canva — 2 operation(s) for group.
+  name: Canva Group API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups in a team
+    question: Which groups exist in my Canva team?
+  - id: createGroup
+    intent: Create a group in a team
+    question: How do I create a new group for a team?
+  - id: deleteGroup
+    intent: Delete a group from a team
+    question: How do I delete a group from a team?
+  - id: getGroup
+    intent: Get a group in a team
+    question: What are the details of one group in a team?
+  - id: updateGroup
+    intent: Update a group in a team
+    question: Can I rename an existing group?
+  phrasing_ops: 5
+  slug: canva-group-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The group_member API from Canva — 3 operation(s) for group_member.
+  name: Canva Group Member API
+  phrasing_intents:
+  - id: listUserGroupMemberships
+    intent: List a user's group memberships
+    question: Which groups does a user belong to across my organization?
+  - id: listGroupMembers
+    intent: List members of a group
+    question: Who are the members of a group?
+  - id: createGroupMember
+    intent: Add a user to a group
+    question: How do I add a user to a group?
+  - id: deleteGroupMember
+    intent: Remove a user from a group
+    question: How do I take a user out of a group?
+  - id: getGroupMember
+    intent: Get a group member
+    question: What role does a user have in a group?
+  - id: updateGroupMember
+    intent: Change a group member's role
+    question: How do I promote a user to admin in a group?
+  phrasing_ops: 6
+  slug: canva-group-member-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The invitation API from Canva — 3 operation(s) for invitation.
+  name: Canva Invitation API
+  phrasing_intents:
+  - id: listTeamInvitations
+    intent: List pending team invitations
+    question: Which team members are still waiting on an invitation to join?
+  - id: createTeamInvitation
+    intent: Invite someone to a team
+    question: How do I invite a new person to my team by email?
+  - id: findTeamInvitation
+    intent: Find a pending team invitation
+    question: Is there still a pending invitation for a given email address?
+  - id: cancelTeamInvitation
+    intent: Cancel a pending team invitation
+    question: How do I revoke an invitation so it can no longer be accepted?
+  phrasing_ops: 4
+  slug: canva-invitation-api
+- baseURL: https://api.canva.com/print
+  baseurl_source: declared
+  description: The key API from Canva — 1 operation(s) for key.
+  name: Canva Key API
+  phrasing_intents:
+  - id: getPrintKeys
+    intent: Get the JWKS for verifying Print API requests
+    question: Which public keys do I use to verify requests from the Canva Print API?
+  phrasing_ops: 1
+  slug: canva-key-api
+- baseURL: https://api.canva.com/print
+  baseurl_source: declared
+  description: The order_cost API from Canva — 1 operation(s) for order_cost.
+  name: Canva Order Cost API
+  phrasing_intents:
+  - id: orderCostSummaryEvent
+    intent: Send a cost summary for a shipped print order
+    question: How do I tell Canva the tax and handling costs of an order I shipped?
+  phrasing_ops: 1
+  slug: canva-order-cost-api
+- baseURL: https://api.canva.com/print
+  baseurl_source: declared
+  description: The order_event API from Canva — 3 operation(s) for order_event.
+  name: Canva Order Event API
+  phrasing_intents:
+  - id: orderProductionEvent
+    intent: Notify Canva of a production update
+    question: How do I tell Canva a print order is in production?
+  - id: orderErrorEvent
+    intent: Notify Canva of an order error
+    question: How do I report a problem with a print order?
+  - id: orderShipmentEvent
+    intent: Notify Canva of an order shipment
+    question: How do I tell Canva an order has shipped?
+  phrasing_ops: 3
+  slug: canva-order-event-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The organization API from Canva — 1 operation(s) for organization.
+  name: Canva Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization's metadata
+    question: What details can I pull about my organization?
+  phrasing_ops: 1
+  slug: canva-organization-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The team API from Canva — 2 operation(s) for team.
+  name: Canva Team API
+  phrasing_intents:
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I delete a team and its content?
+  - id: getTeam
+    intent: Get a team's metadata
+    question: What details are stored for a team in my organization?
+  - id: updateTeam
+    intent: Rename a team or set its SAML ID
+    question: Can I change a team's name?
+  - id: listTeams
+    intent: List teams
+    question: Which teams exist in my organization?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team?
+  phrasing_ops: 5
+  slug: canva-team-api
+- baseURL: https://api.canva.com/admin
+  baseurl_source: declared
+  description: The team_member API from Canva — 3 operation(s) for team_member.
+  name: Canva Team Member API
+  phrasing_intents:
+  - id: listUserTeamMemberships
+    intent: List the teams a user belongs to
+    question: Which teams does a given user belong to across my organization?
+  - id: listTeamMembers
+    intent: List the members of a team
+    question: Who are the members of a particular team?
+  - id: createTeamMember
+    intent: Add a user to a team
+    question: How do I add a user to a team?
+  - id: deleteTeamMember
+    intent: Remove a user from a team
+    question: How do I remove a user from a team?
+  - id: getTeamMember
+    intent: Get a team member's role
+    question: What role does a specific user hold in a team?
+  - id: updateTeamMember
+    intent: Change a team member's role
+    question: Can I change a team member's role?
+  phrasing_ops: 6
+  slug: canva-team-member-api
+artifact_total: 350
 asyncapis:
 - description: ''
   name: Canva Webhooks
@@ -565,6 +641,61 @@ collections:
   name: Canva Connect Assets Users API
   slug: open-canva-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/canva/rules/canva-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/canva-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/canva/rules/canva-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/canva-rules.yml
+- group: design
+  href: https://artifacts.apis.io/canva/rules/canva-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/canva-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/canva/json-ld/canva-connect-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/canva-connect-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/canva/vocabulary/canva-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/canva-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/canva/conventions/canva-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/canva-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/canva/llms/canva-connect-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/canva-connect-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/canva/llms/canva-apps-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/canva-apps-llms.txt
+- group: other
+  href: https://artifacts.apis.io/canva/hosts/canva-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/canva-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/canva/integrations/canva-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/canva-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/canva/vendors/canva-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/canva-vendors.yml
 - group: other
   href: https://artifacts.apis.io/canva/capabilities/canva-capability-edges.yml
   title: ''
@@ -573,7 +704,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://canva.dev
+  url: https://www.canva.com/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -616,14 +747,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://www.canva.com/developers/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://www.canva.com/developers/docs/authentication/
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.canva.com/developers/support/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -632,14 +755,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.canva.com/policies/privacy-policy/
-- group: docs
-  title: Community
-  type: Documentation
-  url: https://community.canva.com/developers
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.canva.com/newsroom/developers/
 - group: operate
   title: ''
   type: StatusPage
@@ -873,6 +988,51 @@ common:
   title: ''
   type: Documentation
   url: https://www.canva.dev/docs/print/
+- group: commercial
+  href: https://artifacts.apis.io/canva/terms/canva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canva/privacy/canva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canva/eligibility/canva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canva/ai-preferences/canva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/canva/data-license/canva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canva-data-license.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://canva-external.atlassian.net/servicedesk/customer/portal/2/group/2
+- group: operate
+  title: ''
+  type: Community
+  url: https://community.canva.dev/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.canva.com/signup/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.canva.dev/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.canva.dev/docs/apps/rest-apis/
 created: '2024-01-01'
 description: 'Canva is the visual design platform used by hundreds of millions of people, and it exposes four distinct developer surfaces: the Connect APIs (a REST API for creating, autofilling, exporting, resizing, importing and commenting on designs from another application), the Apps SDK (React apps that run inside the Canva editor), the SCIM and Audit Logs APIs for enterprise identity and compliance, and the partner-gated Print API. Canva publishes its own OpenAPI description, a dated changelog, per-product llms.txt indexes, a hosted MCP server and a public set of Agent Skills.'
 examples:
@@ -1250,9 +1410,267 @@ json_schemas:
 - name: UsersMeResponse
   property_count: 0
   slug: canva-connect-users-me-response
+- name: CreateAssetUploadJobResponse
+  property_count: 1
+  slug: canva-create-asset-upload-job-response
+- name: CreateCommentRequest
+  property_count: 3
+  slug: canva-create-comment-request
+- name: CreateDesignAutofillJobRequest
+  property_count: 0
+  slug: canva-create-design-autofill-job-request
+- name: CreateDesignAutofillJobResponse
+  property_count: 1
+  slug: canva-create-design-autofill-job-response
+- name: CreateDesignExportJobRequest
+  property_count: 2
+  slug: canva-create-design-export-job-request
+- name: CreateDesignExportJobResponse
+  property_count: 1
+  slug: canva-create-design-export-job-response
+- name: CreateDesignGenerationJobRequestV2
+  property_count: 3
+  slug: canva-create-design-generation-job-request-v2
+- name: CreateDesignGenerationJobResponseV2
+  property_count: 2
+  slug: canva-create-design-generation-job-response-v2
+- name: CreateDesignImportJobResponse
+  property_count: 1
+  slug: canva-create-design-import-job-response
+- name: CreateDesignMergeJobRequest
+  property_count: 0
+  slug: canva-create-design-merge-job-request
+- name: CreateDesignMergeJobResponse
+  property_count: 1
+  slug: canva-create-design-merge-job-response
+- name: CreateDesignRequest
+  property_count: 0
+  slug: canva-create-design-request
+- name: CreateDesignResizeJobRequest
+  property_count: 2
+  slug: canva-create-design-resize-job-request
+- name: CreateDesignResizeJobResponse
+  property_count: 1
+  slug: canva-create-design-resize-job-response
+- name: CreateFolderRequest
+  property_count: 2
+  slug: canva-create-folder-request
+- name: CreateImageGenerationJobRequest
+  property_count: 5
+  slug: canva-create-image-generation-job-request
+- name: CreateImageGenerationJobResponse
+  property_count: 2
+  slug: canva-create-image-generation-job-response
+- name: CreateImageToDesignImportJobRequest
+  property_count: 2
+  slug: canva-create-image-to-design-import-job-request
+- name: CreateImageToDesignImportJobResponse
+  property_count: 1
+  slug: canva-create-image-to-design-import-job-response
+- name: CreateImageTransformationJobRequest
+  property_count: 3
+  slug: canva-create-image-transformation-job-request
+- name: CreateImageTransformationJobResponse
+  property_count: 1
+  slug: canva-create-image-transformation-job-response
+- name: CreatePrintPartnerDesignExportJobRequest
+  property_count: 4
+  slug: canva-create-print-partner-design-export-job-request
+- name: CreatePrintPartnerDesignExportJobResponse
+  property_count: 1
+  slug: canva-create-print-partner-design-export-job-response
+- name: CreatePrintPartnerDesignRequest
+  property_count: 5
+  slug: canva-create-print-partner-design-request
+- name: CreateReplyV2Request
+  property_count: 1
+  slug: canva-create-reply-v2-request
+- name: CreateThreadRequest
+  property_count: 2
+  slug: canva-create-thread-request
+- name: CreateUrlAssetUploadJobRequest
+  property_count: 2
+  slug: canva-create-url-asset-upload-job-request
+- name: CreateUrlAssetUploadJobResponse
+  property_count: 1
+  slug: canva-create-url-asset-upload-job-response
+- name: CreateUrlImportJobRequest
+  property_count: 3
+  slug: canva-create-url-import-job-request
+- name: CreateUrlImportJobResponse
+  property_count: 1
+  slug: canva-create-url-import-job-response
+- name: CreateUserRequest
+  property_count: 7
+  slug: canva-create-user-request
 - name: Canva Connect API Core Models
   property_count: 0
   slug: canva-design
+- name: ExchangeAccessTokenRequest
+  property_count: 0
+  slug: canva-exchange-access-token-request
+- name: ExchangeAccessTokenResponse
+  property_count: 5
+  slug: canva-exchange-access-token-response
+- name: GetAppJwksResponse
+  property_count: 1
+  slug: canva-get-app-jwks-response
+- name: GetAssetUploadJobResponse
+  property_count: 1
+  slug: canva-get-asset-upload-job-response
+- name: GetBrandTemplateDatasetResponse
+  property_count: 1
+  slug: canva-get-brand-template-dataset-response
+- name: GetBrandTemplateResponse
+  property_count: 1
+  slug: canva-get-brand-template-response
+- name: GetDesignAnalyticsLinksResponse
+  property_count: 2
+  slug: canva-get-design-analytics-links-response
+- name: GetDesignAnalyticsPageViewsRequest
+  property_count: 4
+  slug: canva-get-design-analytics-page-views-request
+- name: GetDesignAnalyticsPageViewsResponse
+  property_count: 2
+  slug: canva-get-design-analytics-page-views-response
+- name: GetDesignAnalyticsResponse
+  property_count: 4
+  slug: canva-get-design-analytics-response
+- name: GetDesignAnalyticsViewersResponse
+  property_count: 2
+  slug: canva-get-design-analytics-viewers-response
+- name: GetDesignAnalyticsViewsOverTimeResponse
+  property_count: 2
+  slug: canva-get-design-analytics-views-over-time-response
+- name: GetDesignAutofillJobResponse
+  property_count: 1
+  slug: canva-get-design-autofill-job-response
+- name: GetDesignDatasetResponse
+  property_count: 1
+  slug: canva-get-design-dataset-response
+- name: GetDesignExportFormatsResponse
+  property_count: 1
+  slug: canva-get-design-export-formats-response
+- name: GetDesignExportJobResponse
+  property_count: 1
+  slug: canva-get-design-export-job-response
+- name: GetDesignGenerationJobResponseV2
+  property_count: 2
+  slug: canva-get-design-generation-job-response-v2
+- name: GetDesignMergeJobResponse
+  property_count: 1
+  slug: canva-get-design-merge-job-response
+- name: GetDesignPagesResponse
+  property_count: 1
+  slug: canva-get-design-pages-response
+- name: GetDesignResizeJobResponse
+  property_count: 1
+  slug: canva-get-design-resize-job-response
+- name: GetImageGenerationJobResponse
+  property_count: 1
+  slug: canva-get-image-generation-job-response
+- name: GetImageToDesignImportJobResponse
+  property_count: 1
+  slug: canva-get-image-to-design-import-job-response
+- name: GetImageTransformationJobResponse
+  property_count: 1
+  slug: canva-get-image-transformation-job-response
+- name: GetListDesignResponse
+  property_count: 2
+  slug: canva-get-list-design-response
+- name: GetPrintKeysResponse
+  property_count: 1
+  slug: canva-get-print-keys-response
+- name: GetReplyResponse
+  property_count: 1
+  slug: canva-get-reply-response
+- name: GetSigningPublicKeysResponse
+  property_count: 1
+  slug: canva-get-signing-public-keys-response
+- name: GetThreadResponse
+  property_count: 2
+  slug: canva-get-thread-response
+- name: GetUrlAssetUploadJobResponse
+  property_count: 1
+  slug: canva-get-url-asset-upload-job-response
+- name: GetUserCapabilitiesResponse
+  property_count: 1
+  slug: canva-get-user-capabilities-response
+- name: IntrospectTokenRequest
+  property_count: 3
+  slug: canva-introspect-token-request
+- name: IntrospectTokenResponse
+  property_count: 8
+  slug: canva-introspect-token-response
+- name: JsonWebKeySet
+  property_count: 1
+  slug: canva-json-web-key-set
+- name: ListAuditEventsResponse
+  property_count: 2
+  slug: canva-list-audit-events-response
+- name: ListBrandTemplatesResponse
+  property_count: 2
+  slug: canva-list-brand-templates-response
+- name: ListFolderItemsResponse
+  property_count: 2
+  slug: canva-list-folder-items-response
+- name: ListGroupMembersResponse
+  property_count: 2
+  slug: canva-list-group-members-response
+- name: ListRepliesResponse
+  property_count: 2
+  slug: canva-list-replies-response
+- name: ListTeamInvitationsResponse
+  property_count: 2
+  slug: canva-list-team-invitations-response
+- name: ListTeamMembersResponse
+  property_count: 2
+  slug: canva-list-team-members-response
+- name: MoveFolderItemRequest
+  property_count: 2
+  slug: canva-move-folder-item-request
+- name: OrderCostSummaryEvent
+  property_count: 8
+  slug: canva-order-cost-summary-event
+- name: OrderErrorEvent
+  property_count: 3
+  slug: canva-order-error-event
+- name: OrderProductionEvent
+  property_count: 3
+  slug: canva-order-production-event
+- name: OrderShipmentEvent
+  property_count: 3
+  slug: canva-order-shipment-event
+- name: PublishBrandTemplateRequest
+  property_count: 1
+  slug: canva-publish-brand-template-request
+- name: PublishBrandTemplateResponse
+  property_count: 1
+  slug: canva-publish-brand-template-response
+- name: RevokeTokensRequest
+  property_count: 3
+  slug: canva-revoke-tokens-request
+- name: RevokeTokensResponse
+  property_count: 0
+  slug: canva-revoke-tokens-response
+- name: UpdateAssetRequest
+  property_count: 2
+  slug: canva-update-asset-request
+- name: UpdateFolderRequest
+  property_count: 1
+  slug: canva-update-folder-request
+- name: UpdateUserRequest
+  property_count: 3
+  slug: canva-update-user-request
+- name: UserInfoResponse
+  property_count: 6
+  slug: canva-user-info-response
+- name: UserProfileResponse
+  property_count: 1
+  slug: canva-user-profile-response
+- name: UsersMeResponse
+  property_count: 1
+  slug: canva-users-me-response
 json_structures:
 - name: Canva Connect Asset Response Structure
   property_count: 0
@@ -1433,17 +1851,17 @@ mcp_servers:
 - description: 'Canva ships TWO distinct MCP surfaces and they are not interchangeable. (1) A hosted, remote MCP server at https://mcp.canva.com/mcp — the "Canva AI Connector" — which an MCP client POSTs to directly '
   name: Canva MCP Server
   slug: canva-mcp-yml
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Canva
 nav: Providers
 network: true
-overview: 'Canva publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Autofills API, Brand Templates API, and 30 more. Tagged areas include Application, Automation, Brand Management, Collaboration, and Design.
+overview: 'Canva publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Connect API, Analytics API, App API, and 31 more. Tagged areas include Application, Automation, Brand Management, Collaboration, and Design.
 
 
-  The Canva catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
+  The Canva catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Canva''s developer surface includes authentication, support, documentation, engineering blog, changelog, legal docs, FAQ, and 62 more developer resources.'
+  Canva''s developer surface includes authentication, documentation, changelog, engineering blog, legal docs, FAQ, CLI, and 79 more developer resources.'
 plans:
 - name: Canva Plans Pricing
   plan_count: 4
@@ -1451,9 +1869,9 @@ plans:
 - name: Canva Price Estimates
   plan_count: 0
   slug: canva-price-estimates
-random_paper: 17
+random_paper: 1
 rate_limits:
-- limit_count: 0
+- limit_count: 88
   name: Canva Rate Limits
   slug: canva-rate-limits
 rules:
@@ -1469,6 +1887,18 @@ rules:
     warn: 5
   slug: canva-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Canva API Rules
+  rule_count: 71
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 2
+    warn: 20
+  slug: canva-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -1482,27 +1912,44 @@ rules:
   slug: canva-spectral-rules
 scopes:
 - name: Canva Scopes
-  scope_count: 18
+  scope_count: 26
   slug: canva-scopes
-  summary_line: 18 scopes · authorizationCode
+  summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.9
+  composite: 83.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 78.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.03
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 69.9
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.1
+    artifact_dirs: 51
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 86.8
-    contract_governance: 31.8
-    contract_quality: 76.1
+    access_clarity: 95.7
+    contract_governance: 45.5
+    contract_quality: 73.7
     developer_ergonomics: 79.8
-    discoverability: 81.7
-    operational_transparency: 60.5
+    discoverability: 80.0
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1510,7 +1957,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 80.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 83.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1518,7 +1971,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 41
+      total: 43
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1527,12 +1980,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/canva/canva-2026-06-20T173931.png
 security:
 - kind: authentication
@@ -1542,7 +1995,7 @@ security:
 - kind: domain-security
   name: Canva Domain Security
   slug: canva-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Canva Vulnerability Disclosure
   slug: canva-vulnerability-disclosure
@@ -1591,5 +2044,5 @@ use_cases:
   name: Brand Consistency
 - description: Create and export social media graphics in multiple formats and sizes for cross-platform publishing.
   name: Social Media Publishing
-website: https://canva.dev
+website: https://www.canva.com/
 ---

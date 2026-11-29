@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The GraphQL endpoint that powers the MODIVO storefront and mobile applications, exposed at https://modivo.pl/graphql with introspection left open to anonymous callers. The schema carries 770 types, 11
@@ -52,8 +56,8 @@ apis:
   description: Interface which provides product renders information for products.
   name: MODIVO Catalog Product Render List V1 API
   slug: modivo-catalogproductrenderlistv1-api
-- baseURL: https://modivo.pl/rest/all
-  baseurl_source: declared
+- baseURL: https://eobuwie.com.pl/rest/all
+  baseurl_source: contract
   description: The chatbotOrderRestApiOrderRestApiServiceV1 API from MODIVO — 2 operation(s) for chatbotorderrestapiorderrestapiservicev1.
   name: MODIVO Chatbot Order Rest API Order Rest API Service V1 API
   slug: modivo-chatbotorderrestapiorderrestapiservicev1-api
@@ -92,13 +96,13 @@ apis:
   description: Interface HttpServiceInterface
   name: MODIVO Eob JWT HTTP Service V1 API
   slug: modivo-eobjwthttpservicev1-api
-- baseURL: https://modivo.pl/rest/all
-  baseurl_source: declared
+- baseURL: https://eobuwie.com.pl/rest/all
+  baseurl_source: contract
   description: The eobMyReturnsWebhookWebhookV1 API from MODIVO — 1 operation(s) for eobmyreturnswebhookwebhookv1.
   name: MODIVO Eob My Returns Webhook V1 API
   slug: modivo-eobmyreturnswebhookwebhookv1-api
-- baseURL: https://modivo.pl/rest/all
-  baseurl_source: declared
+- baseURL: https://eobuwie.com.pl/rest/all
+  baseurl_source: contract
   description: The eobPlaceOrderOrderManagementV1 API from MODIVO — 1 operation(s) for eobplaceorderordermanagementv1.
   name: MODIVO Eob Place Order Management V1 API
   slug: modivo-eobplaceorderordermanagementv1-api
@@ -363,13 +367,33 @@ common:
   title: ''
   type: DomainSecurity
   url: security/modivo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/modivo/terms/modivo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modivo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modivo/privacy/modivo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modivo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modivo/eligibility/modivo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modivo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/modivo/ai-preferences/modivo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/modivo-ai-preferences.yml
 created: '2026-07-17'
 description: 'MODIVO is a Polish multibrand fashion and lifestyle retailer that operates one of the largest fashion e-commerce platforms in Central and Eastern Europe, selling clothing, footwear, accessories, beauty and home products from more than a thousand brands across Poland, the Czech Republic, Slovakia, Romania, Hungary, Ukraine, the Baltics and Western Europe. MODIVO S.A. is the listed parent of the former CCC Group (renamed MODIVO S.A. in February 2026) and the group behind the eobuwie.pl, CCC, HalfPrice, worldbox and DeeZee retail brands; the MODIVO storefront company itself is the former eobuwie.pl S.A., a consumer-technology investment of SoftBank Vision Fund. MODIVO does not run a developer portal, but its storefront is an Adobe Commerce (Magento 2.4) deployment that serves two live, publicly readable machine contracts from its own domain: a self-describing Swagger 2.0 REST schema at https://modivo.pl/rest/all/schema?services=all and an openly introspectable GraphQL endpoint
   at https://modivo.pl/graphql. Third-party sellers integrate through a Mirakl-hosted marketplace tenant, and brands buy sponsored placements through MODIVO Ads, the group''s retail-media platform spanning MODIVO and eobuwie.'
 finops:
 - has_sources: true
   method: derived
-  name: Modivo Finops
+  name: MODIVO Finops
   primary_unit: ''
   service_category: ''
   slug: modivo-finops
@@ -380,21 +404,21 @@ modified: '2026-09-16'
 name: MODIVO
 nav: Providers
 network: true
-overview: 'MODIVO publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog Product Render List V1 API, Chatbot Order Rest API Order Rest API Service V1 API, Checkout Guest Payment Information Management V1 API, and 34 more. Tagged areas include Company, Consumer, Fashion, E-Commerce, and Retail.
+overview: 'MODIVO publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Catalog Product Render List V1 API, Chatbot Order Rest API Order Rest API Service V1 API, Checkout Guest Payment Information Management V1 API, and 34 more. Tagged areas include Company, Consumer, Fashion, E-Commerce, and Retail.
 
 
   The MODIVO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MODIVO''s developer surface includes support, signup flow, engineering blog, authentication, and 24 more developer resources.'
+  MODIVO''s developer surface includes support, signup flow, engineering blog, authentication, and 28 more developer resources.'
 plans:
-- name: Modivo Plans Pricing
+- name: MODIVO Plans Pricing
   plan_count: 0
   slug: modivo-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Modivo Rate Limits
+  name: MODIVO Rate Limits
   slug: modivo-rate-limits
 rules:
 - authorship: generated
@@ -411,9 +435,26 @@ rules:
   slug: modivo-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 41.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.85
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -421,12 +462,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 58.4
     developer_ergonomics: 37.5
     discoverability: 78.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -435,7 +476,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 42.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.8
   provenance:
     conformance: derived
     contracts:
@@ -450,9 +497,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -460,11 +507,11 @@ score:
 screenshot: https://apis.io/screenshots/modivo/modivo-2026-08-07T184029.png
 security:
 - kind: authentication
-  name: Modivo Authentication
+  name: MODIVO Authentication
   slug: modivo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Modivo Domain Security
+  name: MODIVO Domain Security
   slug: modivo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

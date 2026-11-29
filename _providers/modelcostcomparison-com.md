@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Modelcostcomparison Com Agentic Access
+  name: Model Cost Comparison Agentic Access
   operation_count: 8
   slug: modelcostcomparison-com-agentic-access
   summary_line: 8 operations · 2 acting
@@ -50,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://modelcostcomparison.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ai Benchmarks Snapshot.json API from Model Cost Comparison — 1 operation(s) for ai benchmarks snapshot.json.
   name: Model Cost Comparison Ai Benchmarks Snapshot.json API
   slug: modelcostcomparison-com-ai-benchmarks-snapshot-json-api
 - baseURL: https://modelcostcomparison.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ai Provider Pricing Validated.json API from Model Cost Comparison — 1 operation(s) for ai provider pricing validated.json.
   name: Model Cost Comparison Ai Provider Pricing Validated.json API
   slug: modelcostcomparison-com-ai-provider-pricing-validated-json-api
@@ -75,6 +81,7 @@ apis:
   slug: modelcostcomparison-com-mcc-model-advisor-api
 - baseURL: https://modelcostcomparison.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Model Cost Comparison API API from Model Cost Comparison — 1 operation(s) for model cost comparison api.
   name: Model Cost Comparison Model Cost Comparison API
   slug: modelcostcomparison-com-model-cost-comparison-api-api
@@ -203,6 +210,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Lazige
+- group: other
+  href: https://artifacts.apis.io/modelcostcomparison-com/privacy/modelcostcomparison-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modelcostcomparison-com-privacy-policy.yml
 created: '2026-10-31'
 description: 'Model Cost Comparison (modelcostcomparison.com): compare 61 reviewed API offers across 11 providers. Free calculator for OpenAI, Anthropic, Claude, Gemini, Mistral, and more — cache-aware token pricing, updated Monday 19th October 2026.'
 image: https://modelcostcomparison.com/og-image-mcc.png
@@ -220,21 +232,21 @@ modified: '2026-10-31'
 name: Model Cost Comparison
 nav: Providers
 network: true
-overview: 'Model Cost Comparison publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ai Benchmarks Snapshot.json API, Ai Provider Pricing Validated.json API, Cron API, and 4 more. Tagged areas include Artificial Intelligence, Cost Comparison, LLM, Pricing, and Calculator.
+overview: 'Model Cost Comparison publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Ai Benchmarks Snapshot.json API, Ai Provider Pricing Validated.json API, Cron API, and 4 more. Tagged areas include Artificial Intelligence, Cost Comparison, LLM, Pricing, and Calculator.
 
 
   The Model Cost Comparison catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Model Cost Comparison''s developer surface includes CLI, sandbox, authentication, documentation, API reference, getting-started guide, and 19 more developer resources.'
+  Model Cost Comparison''s developer surface includes CLI, sandbox, authentication, documentation, API reference, getting-started guide, and 20 more developer resources.'
 plans:
-- name: Modelcostcomparison Com Plans Pricing
+- name: Model Cost Comparison Plans Pricing
   plan_count: 0
   slug: modelcostcomparison-com-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Modelcostcomparison Com Rate Limits
+  name: Model Cost Comparison Rate Limits
   slug: modelcostcomparison-com-rate-limits
 rules:
 - authorship: generated
@@ -250,29 +262,46 @@ rules:
     warn: 1
   slug: modelcostcomparison-com-rules
 scopes:
-- name: Modelcostcomparison Com Scopes
+- name: Model Cost Comparison Scopes
   scope_count: 0
   slug: modelcostcomparison-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.19
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 55.0
-    developer_ergonomics: 51.7
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 42.9
+    contract_quality: 61.9
+    developer_ergonomics: 70.7
+    discoverability: 83.9
+    operational_transparency: 11.9
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,22 +317,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/modelcostcomparison-com/modelcostcomparison-com-2026-11-03T135739.png
 security:
 - kind: authentication
-  name: Modelcostcomparison Com Authentication
+  name: Model Cost Comparison Authentication
   slug: modelcostcomparison-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Modelcostcomparison Com Domain Security
+  name: Model Cost Comparison Domain Security
   slug: modelcostcomparison-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

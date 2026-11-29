@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -40,88 +43,303 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 34
+- acting_count: 58
   human_in_the_loop: 1
-  name: Listmonk Agentic Access
-  operation_count: 53
+  name: listmonk Agentic Access
+  operation_count: 96
   slug: listmonk-agentic-access
-  summary_line: 53 operations · 34 acting · 1 human-in-the-loop
+  summary_line: 96 operations · 58 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Bounces API from listmonk — 2 operation(s) for bounces.
   name: listmonk Bounces API
+  phrasing_intents:
+  - id: getBounces
+    intent: List bounced emails
+    question: Which emails bounced in a campaign?
+  - id: deleteBounces
+    intent: Delete bounce records
+    question: How do I clear all bounce records?
+  - id: getBounceById
+    intent: Get a bounce record
+    question: What happened to a specific bounced email?
+  - id: deleteBounceById
+    intent: Delete a bounce record
+    question: How do I remove one bounce record?
+  - id: deleteBounce
+    intent: Delete a single bounce record
+    question: Can I delete one bounce record by its bounce id?
+  phrasing_ops: 5
   slug: listmonk-bounces-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Campaigns API from listmonk — 8 operation(s) for campaigns.
   name: listmonk Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List email campaigns
+    question: Which email campaigns have I sent?
+  - id: createCampaign
+    intent: Create an email campaign
+    question: How do I create a new email campaign?
+  - id: deleteCampaigns
+    intent: Delete several campaigns at once
+    question: Can I delete multiple campaigns in one request?
+  - id: getCampaignById
+    intent: Get one email campaign
+    question: What are the details of a specific campaign?
+  - id: updateCampaignById
+    intent: Update an email campaign
+    question: Can I change the subject or lists of an existing campaign?
+  - id: deleteCampaignById
+    intent: Delete one email campaign
+    question: How do I delete a single campaign?
+  - id: getRunningCampaignStats
+    intent: Get stats for running campaigns
+    question: What are the open and click stats for campaigns I'm currently sending?
+  - id: getCampaignAnalytics
+    intent: Get campaign view, link or bounce counts
+    question: How many times were the links in my campaign clicked?
+  phrasing_ops: 22
   slug: listmonk-campaigns-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Import API from listmonk — 2 operation(s) for import.
   name: listmonk Import API
+  phrasing_intents:
+  - id: getImportSubscribers
+    intent: Check the status of a subscriber import
+    question: Has my bulk subscriber import finished?
+  - id: importSubscribers
+    intent: Import subscribers from a ZIP of CSV files
+    question: How do I bulk import subscribers from a ZIP file of CSVs?
+  - id: stopImportSubscribers
+    intent: Stop a running subscriber import
+    question: How do I stop a subscriber import that is still running?
+  - id: getImportSubscriberLogs
+    intent: Get logs from a running subscriber import
+    question: Where can I see the logs of a subscriber import in progress?
+  phrasing_ops: 4
   slug: listmonk-import-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Lists API from listmonk — 3 operation(s) for lists.
   name: listmonk Lists API
+  phrasing_intents:
+  - id: getLists
+    intent: List mailing lists
+    question: Which mailing lists exist in my Listmonk instance?
+  - id: createList
+    intent: Create a mailing list
+    question: How do I create a new mailing list?
+  - id: deleteLists
+    intent: Delete several mailing lists by ID
+    question: Can I delete multiple mailing lists at once by their IDs?
+  - id: getListById
+    intent: Get a mailing list
+    question: How do I look up one mailing list by ID?
+  - id: updateListById
+    intent: Update a mailing list
+    question: How do I rename an existing mailing list?
+  - id: deleteListById
+    intent: Delete a mailing list
+    question: How do I delete a single mailing list?
+  - id: getPublicLists
+    intent: List public subscription lists
+    question: Which mailing lists can I show on a public subscription form?
+  phrasing_ops: 7
   slug: listmonk-lists-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Media API from listmonk — 2 operation(s) for media.
   name: listmonk Media API
+  phrasing_intents:
+  - id: getMedia
+    intent: List uploaded media files
+    question: Which media files have I uploaded to Listmonk?
+  - id: uploadMedia
+    intent: Upload a media file
+    question: How do I upload an image or video to Listmonk?
+  - id: getMediaById
+    intent: Get an uploaded media file
+    question: How do I fetch one uploaded media file by its ID?
+  - id: deleteMediaById
+    intent: Delete an uploaded media file
+    question: How do I delete a media file I uploaded?
+  - id: getMediaFile
+    intent: Download an uploaded media file
+    question: How do I download the actual file behind an uploaded media record?
+  - id: deleteMedia
+    intent: Delete an uploaded media file
+    question: How do I remove an image or file I uploaded to Listmonk?
+  phrasing_ops: 6
   slug: listmonk-media-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Subscribers API from listmonk — 10 operation(s) for subscribers.
   name: listmonk Subscribers API
+  phrasing_intents:
+  - id: getSubscribers
+    intent: List subscribers
+    question: How do I get all the subscribers in my Listmonk list?
+  - id: createSubscriber
+    intent: Add a new subscriber
+    question: How do I add a new person to my newsletter list?
+  - id: deleteSubscriberByList
+    intent: Delete subscribers by ID
+    question: How do I remove a subscriber from a list by their ID?
+  - id: getSubscriberById
+    intent: Get a subscriber by ID
+    question: What are the details of a single subscriber?
+  - id: updateSubscriberById
+    intent: Update a subscriber by ID
+    question: How do I change a subscriber's email or status?
+  - id: deleteSubscriberById
+    intent: Delete a subscriber by ID
+    question: How do I delete one subscriber from all lists?
+  - id: manageSubscriberLists
+    intent: Add or remove subscribers from lists
+    question: How do I add a batch of subscribers to a list?
+  - id: manageSubscriberListById
+    intent: Add or remove subscribers from a list
+    question: How do I add several subscribers to a list at once by the list's ID?
+  phrasing_ops: 23
   slug: listmonk-subscribers-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Templates API from listmonk — 5 operation(s) for templates.
   name: listmonk Templates API
+  phrasing_intents:
+  - id: getTemplates
+    intent: List email templates
+    question: What templates are available in my Listmonk instance?
+  - id: createTemplate
+    intent: Create an email template
+    question: How do I create a new email template?
+  - id: getTemplateById
+    intent: Get an email template by id
+    question: How do I fetch one template by its id?
+  - id: updateTemplateById
+    intent: Update an email template by id
+    question: How do I change the subject line of an existing template?
+  - id: deleteTemplateById
+    intent: Delete an email template by id
+    question: How do I delete a template I no longer use?
+  - id: previewTemplate
+    intent: Preview a template's HTML
+    question: How do I see what a template will look like before saving it?
+  - id: previewTemplateById
+    intent: Preview a template by id
+    question: How do I see the rendered HTML of a template I already have?
+  - id: setDefaultTemplateById
+    intent: Set a template as the default
+    question: How do I make a template the default template?
+  phrasing_ops: 13
   slug: listmonk-templates-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: The Transactional API from listmonk — 1 operation(s) for transactional.
   name: listmonk Transactional API
+  phrasing_intents:
+  - id: transactWithSubscriber
+    intent: Send a transactional message to a subscriber
+    question: How do I send a one-off email to a subscriber through Listmonk?
+  phrasing_ops: 1
   slug: listmonk-transactional-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: Admin API
   name: listmonk Admin API
+  phrasing_intents:
+  - id: reloadApp
+    intent: Restart the Listmonk app
+    question: How do I restart the Listmonk app without redeploying?
+  phrasing_ops: 1
   slug: listmonk-admin-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: Logs API
   name: listmonk Logs API
+  phrasing_intents:
+  - id: getLogs
+    intent: Read the log buffer
+    question: What is in the log buffer?
+  phrasing_ops: 1
   slug: listmonk-logs-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: Maintenance API
   name: listmonk Maintenance API
+  phrasing_intents:
+  - id: deleteGCSubscribers
+    intent: Delete orphaned or blocklisted subscribers
+    question: How do I clean up subscribers that were orphaned or blocklisted?
+  - id: deleteCampaignAnalyticsByType
+    intent: Delete campaign analytics
+    question: How do I clean up old campaign analytics?
+  - id: deleteUnconfirmedSubscriptions
+    intent: Delete unconfirmed subscriptions
+    question: How do I remove subscriptions that never confirmed?
+  phrasing_ops: 3
   slug: listmonk-maintenance-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: Misc API
   name: listmonk Miscellaneous API
+  phrasing_intents:
+  - id: getHealthCheck
+    intent: Check the server health
+    question: Is the listmonk server up and responding?
+  - id: getServerConfig
+    intent: Get the server configuration
+    question: What general server configuration does listmonk use?
+  - id: getI18nLang
+    intent: Get a language pack for the UI
+    question: Can I fetch the JSON language pack for a given language code?
+  - id: getDashboardCharts
+    intent: Get chart data for the dashboard
+    question: What data points does the dashboard use to render its charts?
+  - id: getDashboardCounts
+    intent: Get dashboard stats counts
+    question: How many subscribers, campaigns and other counts does the dashboard show?
+  phrasing_ops: 5
   slug: listmonk-miscellaneous-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: Listmonk Public API
   name: listmonk Public API
+  phrasing_intents:
+  - id: getPublicLists
+    intent: List public subscriber lists
+    question: Which lists can I subscribe to from the public API?
+  - id: handlePublicSubscription
+    intent: Subscribe an email to public lists
+    question: How do I subscribe an email to public lists over the public API?
+  phrasing_ops: 2
   slug: listmonk-public-api
 - baseURL: https://{listmonk_host}/api
   baseurl_source: declared
   description: Settings API
   name: listmonk Settings API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get the application settings
+    question: What site name, logo and from email are set in listmonk?
+  - id: updateSettings
+    intent: Update the application settings
+    question: How do I change the site name or from email?
+  - id: testSMTPSettings
+    intent: Test SMTP settings
+    question: How do I check that my SMTP server settings work before sending emails?
+  phrasing_ops: 3
   slug: listmonk-settings-api
 artifact_total: 37
 asyncapis:
@@ -330,7 +548,7 @@ description: listmonk is a free and open-source, self-hosted newsletter and mail
 finops:
 - has_sources: true
   method: derived
-  name: Listmonk Finops
+  name: listmonk Finops
   primary_unit: ''
   service_category: ''
   slug: listmonk-finops
@@ -341,7 +559,7 @@ modified: '2026-08-13'
 name: listmonk
 nav: Providers
 network: true
-overview: 'listmonk publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bounces API, Campaigns API, Import API, and 11 more. Tagged areas include Email, Newsletters, Mailing List, Marketing, and Transactional Email.
+overview: 'listmonk publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Bounces API, Campaigns API, Import API, and 11 more. Tagged areas include Email, Newsletters, Mailing List, Marketing, and Transactional Email.
 
 
   The listmonk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -349,13 +567,13 @@ overview: 'listmonk publishes 14 API contracts indexed on the [APIs.io](https://
 
   listmonk''s developer surface includes authentication, documentation, changelog, CLI, sandbox, API reference, getting-started guide, and 29 more developer resources.'
 plans:
-- name: Listmonk Plans Pricing
+- name: listmonk Plans Pricing
   plan_count: 1
   slug: listmonk-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Listmonk Rate Limits
+  name: listmonk Rate Limits
   slug: listmonk-rate-limits
 rules:
 - authorship: generated
@@ -372,9 +590,26 @@ rules:
   slug: listmonk-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.4
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.82
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -382,13 +617,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 48.4
     developer_ergonomics: 70.8
     discoverability: 65.0
-    operational_transparency: 68.4
-  previous_composite: 47.2
+    operational_transparency: 64.3
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,8 +640,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -414,15 +649,15 @@ score:
 screenshot: https://apis.io/screenshots/listmonk/listmonk-2026-07-25T225325.png
 security:
 - kind: authentication
-  name: Listmonk Authentication
+  name: listmonk Authentication
   slug: listmonk-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Listmonk Domain Security
+  name: listmonk Domain Security
   slug: listmonk-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Listmonk Vulnerability Disclosure
+  name: listmonk Vulnerability Disclosure
   slug: listmonk-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 5

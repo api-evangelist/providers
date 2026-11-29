@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'OAuth-protected Demovela REST API at https://demovela.com/v1, documented on the n8n integration page: six operations (GET /v1/account, GET /v1/templates, GET /v1/videos, GET /v1/videos/:videoId, GET /'
@@ -164,6 +168,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://demovela.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/demovela-com/privacy/demovela-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demovela-com-privacy-policy.yml
 created: '2026-11-05'
 description: 'Demovela is an AI product demo and marketing video maker: from a public HTTPS website URL it generates a launch film, product overview and vertical ad, with optional product recordings or uploads and edits refined through chat. Pricing is credit-based (one credit per finished second; Starter $19, Studio $49, Agency $99 one-time packs, first watermarked film free). It offers an n8n integration node using OAuth sign-in and an OAuth-gated MCP endpoint at demovela.com/mcp for connected MCP apps.'
 image: https://demovela.com/media/social-card.png
@@ -179,38 +188,57 @@ network: true
 overview: 'Demovela is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Video, Product Demos, Marketing Video, and Video Generation.
 
 
-  Demovela''s developer surface includes authentication, documentation, pricing, engineering blog, and 20 more developer resources.'
+  Demovela''s developer surface includes authentication, documentation, pricing, engineering blog, and 21 more developer resources.'
 plans:
-- name: Demovela Com Plans Pricing
+- name: Demovela Plans Pricing
   plan_count: 4
   slug: demovela-com-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Demovela Com Rate Limits
+  name: Demovela Rate Limits
   slug: demovela-com-rate-limits
 scopes:
-- name: Demovela Com Scopes
+- name: Demovela Scopes
   scope_count: 3
   slug: demovela-com-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 34.0
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 17.9
+      score: 28.4
+      weight: 0.15
+    base: 28.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 31.0
-    discoverability: 71.7
-    operational_transparency: 5.3
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,20 +247,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Demovela Com Authentication
+  name: Demovela Authentication
   slug: demovela-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Demovela Com Domain Security
+  name: Demovela Domain Security
   slug: demovela-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: demovela-com

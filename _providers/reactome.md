@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -283,6 +287,16 @@ common:
   title: ''
   type: About
   url: https://reactome.org/about
+- group: commercial
+  href: https://artifacts.apis.io/reactome/terms/reactome-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reactome-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/reactome/data-license/reactome-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reactome-data-license.yml
 created: '2026-06-13'
 description: Reactome is a free, open-source, curated, and peer-reviewed biological pathway database. It provides comprehensive pathway data covering human biology and orthologous reactions for over 14 non-human species including mouse, rat, yeast, and fruit fly. The platform exposes two primary REST APIs — the Content Service for querying pathway data, molecular interactions, species comparisons, and reaction network visualization, and the Analysis Service for pathway enrichment analysis of gene and protein identifier lists. Both APIs are freely accessible without authentication, fully documented with OpenAPI (Swagger), and cross-referenced with major biological databases including NCBI, Ensembl, UniProt, KEGG, ChEBI, PubMed, and Gene Ontology. Data is authored by expert biologist researchers and maintained by Reactome editorial staff.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reactome.png
@@ -510,14 +524,14 @@ modified: '2026-06-13'
 name: Reactome
 nav: Providers
 network: true
-overview: 'Reactome publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Database API, Discover API, Diseases API, and 20 more. Tagged areas include Biological Pathways, Bioinformatics, Life Sciences, Pathway Analysis, and Gene Enrichment.
+overview: 'Reactome publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Database API, Discover API, Diseases API, and 20 more. Tagged areas include Biological Pathways, Bioinformatics, Life Sciences, Pathway Analysis, and Gene Enrichment.
 
 
   The Reactome catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Reactome''s developer surface includes documentation, FAQ, GitHub presence, engineering blog, and 8 more developer resources.'
-random_paper: 8
+  Reactome''s developer surface includes documentation, FAQ, GitHub presence, engineering blog, and 10 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -532,9 +546,26 @@ rules:
   slug: reactome-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 12.1
+      score: 3.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.43
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 48.3
     catalog_earned_first_party: 0.0
     catalog_gap: 66.8
@@ -542,13 +573,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 45.4
+    contract_quality: 49.6
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 22.9
+    operational_transparency: 4.8
+  previous_composite: 24.4
   provenance:
     agentic_access: derived
     contracts:
@@ -561,9 +592,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The agent-callable commerce surface of the PBS Biotech online store. Implemented by Shopify on the company's own shoppbsbiotech.com host and advertised by the store's own /llms.txt, /agents.md and /ro
@@ -159,6 +163,11 @@ common:
   title: ''
   type: Compliance
   url: conformance/pbs-biotech-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pbs-biotech/privacy/pbs-biotech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pbs-biotech-privacy-policy.yml
 created: '2026-08-26'
 description: 'PBS Biotech, Inc. is a Camarillo, California manufacturer of single-use Vertical-Wheel bioreactor systems for cell and gene therapy manufacturing, scaling from 0.1 L benchtop vessels (PBS-Mini 0.1, PBS-Mini 0.5, MiniPRO) through 3 L, 15 L and 80 L production systems (PBS-3, PBS-15, PBS-80), together with single-use vessels, perfusion consumables, process development (CDO) services, field service and service plans. The company is a hardware and consumables business, not a software vendor: it publishes no developer program, no REST/GraphQL API and no machine-readable contract for its bioreactor control software, whose releases are documented only as versioned PDF release notes. Its one genuinely machine-callable, agent-facing surface is its own online store at shoppbsbiotech.com, a Shopify-hosted storefront that serves an llms.txt/agents.md agent instruction document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and an anonymous MCP endpoint at /api/ucp/mcp
   exposing 13 catalog, cart, checkout and order tools for agent-driven purchase of PBS Biotech consumables.'
@@ -175,26 +184,37 @@ network: true
 overview: 'PBS Biotech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Bioprocessing, and Cell Therapy.
 
 
-  PBS Biotech''s developer surface includes support, pricing, authentication, changelog, and 20 more developer resources.'
+  PBS Biotech''s developer surface includes support, pricing, authentication, changelog, and 21 more developer resources.'
 plans:
-- name: Pbs Biotech Plans Pricing
+- name: PBS Biotech Plans Pricing
   plan_count: 0
   slug: pbs-biotech-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Pbs Biotech Rate Limits
+  name: PBS Biotech Rate Limits
   slug: pbs-biotech-rate-limits
 scopes:
-- name: Pbs Biotech Scopes
+- name: PBS Biotech Scopes
   scope_count: 4
   slug: pbs-biotech-scopes
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 29.4
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 25.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.65
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -202,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 29.4
+    operational_transparency: 14.3
+  previous_composite: 28.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -218,9 +238,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -229,11 +249,11 @@ score:
 screenshot: https://apis.io/screenshots/pbs-biotech/pbs-biotech-2026-09-02T150924.png
 security:
 - kind: authentication
-  name: Pbs Biotech Authentication
+  name: PBS Biotech Authentication
   slug: pbs-biotech-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Pbs Biotech Domain Security
+  name: PBS Biotech Domain Security
   slug: pbs-biotech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

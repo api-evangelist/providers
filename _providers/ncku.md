@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: NCKU's institutional open data portal, a CKAN 2.0 deployment on NCKU's own host publishing 108 datasets from the university and its affiliated units — student enrolment and geographic distribution sta
@@ -119,13 +123,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ncku/terms/ncku-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ncku-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ncku/eligibility/ncku-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ncku-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ncku/data-license/ncku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ncku-data-license.yml
 created: '2026-06-03'
 description: 'National Cheng Kung University (NCKU, 國立成功大學) is a public research university in Tainan, Taiwan, founded in 1931 and the second-largest comprehensive university in the country. Its programmable footprint is narrow and almost entirely accounted for by one surface: the NCKU Open Data Platform at data.ncku.edu.tw, a CKAN 2.0 deployment NCKU runs on its own host and its own domain, carrying 108 datasets and two NCKU-authored CKAN extensions (nckumetadata, nckutemplatehelper), released under Taiwan''s Open Government Data License v1. Its Action API answers anonymous callers with valid JSON and is the only endpoint in this profile that returns machine-readable institutional data without credentials. Everything else is either a vendor tenancy or barely reachable. Library discovery is Ex Libris Primo VE under an NCKU tenant view (886NCKU_INST) and is recorded as a relationship, not as NCKU''s engineering — no Ex Libris contract is saved here. The NCKU institutional repository (NCKUR)
   at nckur.lib.ncku.edu.tw is NCKU''s own DSpace, confirmed live and self-identifying as "Powered By DSPACE, MIT" Version 7.0 during one of only three responsive windows in roughly thirty probes on 2026-09-01 — the host refuses TCP the rest of the time. No OAI-PMH or REST interface survived probing: /oai/request?verb=Identify returns a genuine 404 and every other candidate path fell inside a refusal window, so the 2026-06 profile''s DSpace REST and OAI-PMH claims stay unverified. NCKU''s Shibboleth identity provider resolves in DNS at idp.ncku.edu.tw but its ports do not answer from outside Taiwan, and Taiwan has no federation in eduGAIN, so the IdP is named as an unverified lead rather than credited as a surface. NCKU registers no DOI prefix with either DataCite or Crossref. There is no central developer portal, no API key program and no institution-authored OpenAPI anywhere on the ncku.edu.tw estate.'
 finops:
 - has_sources: true
   method: derived
-  name: Ncku Finops
+  name: National Cheng Kung University Finops
   primary_unit: ''
   service_category: Education
   slug: ncku-finops
@@ -146,19 +165,30 @@ overview: 'National Cheng Kung University is listed with 4 APIs on the [APIs.io]
 
   The National Cheng Kung University catalog on APIs.io includes 1 JSON-LD context.'
 plans:
-- name: Ncku Plans Pricing
+- name: National Cheng Kung University Plans Pricing
   plan_count: 2
   slug: ncku-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Ncku Rate Limits
+  name: National Cheng Kung University Rate Limits
   slug: ncku-rate-limits
 score:
   band: emerging
-  composite: 14.0
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.72
+      facet: regulatory
+      mean: 18.4
+      score: 6.9
+      weight: 0.15
+    base: 16.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.26
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -166,12 +196,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 9.5
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -179,15 +209,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 14.0
+  previous_composite: 15.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/ncku/ncku-2026-06-20T190150.png
 security:
 - kind: domain-security
-  name: Ncku Domain Security
+  name: National Cheng Kung University Domain Security
   slug: ncku-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ncku

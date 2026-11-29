@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -61,9 +65,7 @@ apis:
 - description: Enables programmatic management and automation of equities, futures, and options trading through the Bloomberg Execution Management System.
   name: Bloomberg EMSX API
   slug: bloomberg-emsx-api
-- baseURL: tcp://localhost:8194
-  baseurl_source: spec
-  description: The Bloomberg Open API (BLPAPI) Core — the foundational service-oriented, socket-based API used by the Desktop API, Server API (SAPI), B-PIPE, and Bloomberg Platform products. Provides Request/Respons
+- description: The Bloomberg Open API (BLPAPI) Core — the foundational service-oriented, socket-based API used by the Desktop API, Server API (SAPI), B-PIPE, and Bloomberg Platform products. Provides Request/Respons
   name: Bloomberg BLPAPI Core
   slug: bloomberg-blpapi-core
 - description: 'BLPAPI is Bloomberg''s core programming interface for the Bloomberg Terminal Desktop API, Server API (SAPI), B-PIPE, and Platform products. It exposes a unified asynchronous session/event/subscription '
@@ -78,7 +80,7 @@ apis:
 - description: 'Bloomberg''s flagship subscription product — a desktop application delivering real-time market data, news, analytics, trading, messaging, and research to financial professionals globally. The Terminal '
   name: Bloomberg Terminal
   slug: bloomberg-terminal
-artifact_total: 80
+artifact_total: 81
 asyncapis:
 - description: Event surface of the Bloomberg Open API (BLPAPI) Subscription paradigm. Clients call Session.subscribe(SubscriptionList) over a BLPAPI SDK session (Desktop API localhost:8194 or SAPI/B-PIPE host); str
   name: Bloomberg BLPAPI Market Data Subscriptions
@@ -148,6 +150,41 @@ collections:
   name: Bloomberg BLPAPI Core
   slug: open-blpapi-core
 common:
+- group: design
+  href: https://artifacts.apis.io/bloomberg/rules/bloomberg-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg/rules/bloomberg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg/rules/bloomberg-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg/vocabulary/bloomberg-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bloomberg-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg/hosts/bloomberg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg/integrations/bloomberg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bloomberg-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg/vendors/bloomberg-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-vendors.yml
 - group: other
   href: https://artifacts.apis.io/bloomberg/capabilities/bloomberg-capability-edges.yml
   title: ''
@@ -268,16 +305,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/bloomberg-security.txt
-- group: agent
-  href: https://artifacts.apis.io/bloomberg/mcp/bloomberg-mcp.yml
-  title: ''
-  type: X-MCPServerCandidate
-  url: mcp/bloomberg-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/bloomberg/llms/bloomberg-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/bloomberg-llms.txt
 - group: design
   href: https://artifacts.apis.io/bloomberg/conformance/bloomberg-conformance.yml
   title: ''
@@ -318,16 +345,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/bloomberg-data-model.yml
-- group: docs
-  href: https://artifacts.apis.io/bloomberg/asyncapi/bloomberg-market-data-asyncapi.yml
-  title: ''
-  type: AsyncAPI
-  url: asyncapi/bloomberg-market-data-asyncapi.yml
-- group: agent
-  href: https://artifacts.apis.io/bloomberg/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: other
   title: ''
   type: Subsidiary
@@ -472,6 +489,26 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/second-measure/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg/terms/bloomberg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg/eligibility/bloomberg-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg/ai-preferences/bloomberg-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg/data-license/bloomberg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-data-license.yml
 created: '2024-01-20'
 description: Bloomberg delivers business and markets news, data, analysis, and video to the world, featuring stories from Businessweek and Bloomberg News. Bloomberg provides a suite of developer APIs including BLPAPI, Server API, and the Hypermedia API for programmatic access to market data, analytics, and enterprise services.
 examples:
@@ -582,13 +619,13 @@ modified: '2026-09-16'
 name: Bloomberg
 nav: Providers
 network: true
-overview: 'Bloomberg publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including BLPAPI Core, and 8 more. Tagged areas include Analytics, Business Intelligence, Data License, Enterprise, and Execution Management.
+overview: 'Bloomberg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs. Tagged areas include Analytics, Business Intelligence, Data License, Enterprise, and Execution Management.
 
 
-  The Bloomberg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
+  The Bloomberg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Bloomberg''s developer surface includes developer portal, documentation, getting-started guide, support, API reference, engineering blog, authentication, and 68 more developer resources.'
+  Bloomberg''s developer surface includes developer portal, documentation, getting-started guide, support, API reference, engineering blog, authentication, and 75 more developer resources.'
 plans:
 - name: Bloomberg Plans Pricing
   plan_count: 2
@@ -611,6 +648,18 @@ rules:
     warn: 4
   slug: bloomberg-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 88
+  extends:
+  - spectral:oas
+  name: Bloomberg API Rules
+  rule_count: 47
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bloomberg-rules
+- authorship: generated
   effective_rule_count: 51
   extends:
   - spectral:oas
@@ -629,23 +678,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode/refreshToken
 score:
   band: strong
-  composite: 54.8
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.97
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 45.5
-    contract_quality: 61.1
-    developer_ergonomics: 67.3
+    contract_quality: 61.0
+    developer_ergonomics: 65.5
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 54.8
+    operational_transparency: 35.7
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -662,8 +728,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

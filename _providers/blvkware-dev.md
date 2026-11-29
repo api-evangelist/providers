@@ -11,37 +11,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Blvkware Dev Agentic Access
+  name: BlvkWare Agentic Access
   operation_count: 10
   slug: blvkware-dev-agentic-access
   summary_line: 10 operations · 3 acting
@@ -59,6 +64,7 @@ apis:
   slug: blvkware-dev-corpus-api
 - baseURL: https://api.blvkware.dev/hallux/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Coverage, methodology and our own numbers.
   name: BlvkWare Meta API
   slug: blvkware-dev-meta-api
@@ -163,6 +169,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://blvkware.dev/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/blvkware-dev/terms/blvkware-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blvkware-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blvkware-dev/privacy/blvkware-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blvkware-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blvkware-dev/eligibility/blvkware-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blvkware-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blvkware-dev/ai-preferences/blvkware-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blvkware-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blvkware-dev/data-license/blvkware-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blvkware-dev-data-license.yml
 created: '2026-11-02'
 description: BlvkWare designs AI agents that do real work and sells each as a downloadable kit. The kits include the agent's instructions, tool definitions for OpenAI, Anthropic and MCP formats, workflows, record schemas, autonomy policies, and acceptance tests, all generated from the buyer's answers. Pricing starts at $79 for a single‑job kit and $199 for a full‑function kit.
 image: https://blvkware.dev/assets/og/home.png
@@ -189,18 +220,18 @@ modified: '2026-11-02'
 name: BlvkWare
 nav: Providers
 network: true
-overview: 'BlvkWare publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check API, Corpus API, Meta API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Kit, Automation, and Marketplace.
+overview: 'BlvkWare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Check API, Corpus API, Meta API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Kit, Automation, and Marketplace.
 
 
   The BlvkWare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BlvkWare''s developer surface includes documentation, pricing, and 18 more developer resources.'
+  BlvkWare''s developer surface includes documentation, pricing, and 23 more developer resources.'
 plans:
-- name: Blvkware Dev Plans Pricing
+- name: BlvkWare Plans Pricing
   plan_count: 7
   slug: blvkware-dev-plans-pricing
-random_paper: 2
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -215,22 +246,47 @@ rules:
     warn: 1
   slug: blvkware-dev-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 59.4
-    developer_ergonomics: 6.5
-    discoverability: 66.1
-    operational_transparency: 2.6
+    contract_quality: 70.0
+    developer_ergonomics: 11.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -246,16 +302,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Blvkware Dev Domain Security
+  name: BlvkWare Domain Security
   slug: blvkware-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 19
 apis:
 - description: Official Anomalo MCP (Model Context Protocol) server, published by Anomalo as a Google Gemini CLI extension under the Apache-2.0 license. Runs locally over stdio against a customer's own Anomalo insta
@@ -280,6 +284,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/anomalo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/anomalo/terms/anomalo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anomalo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anomalo/privacy/anomalo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anomalo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anomalo/eligibility/anomalo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anomalo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anomalo/ai-preferences/anomalo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anomalo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anomalo/data-license/anomalo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anomalo-data-license.yml
 created: '2026-07-31'
 description: Anomalo is an AI-powered data quality and data observability platform that automatically detects, alerts on, triages and helps resolve data issues before they reach analytics, reporting or AI models. It connects directly to cloud data warehouses and lakehouses — Snowflake, Databricks, BigQuery, Redshift, Amazon S3 and others — profiles the tables it monitors, and applies unsupervised machine learning to surface anomalies without requiring engineers to hand-author rules or maintain thresholds, alongside declaratively configured validation checks. The platform covers structured, semi-structured and unstructured data, performs root-cause analysis on failed checks, tracks table lineage, and routes alerts to Slack, Microsoft Teams, Jira, ServiceNow, PagerDuty and email. Anomalo exposes a REST Public API (`/api/public/v1/`) for warehouse connection, table configuration, check authoring and execution, check-run results, labels, lineage edges, users, API keys and access-group administration,
   plus a first-party Python client and CLI, an Apache Airflow provider, and an official MCP server shipped as a Google Gemini CLI extension. Anomalo is deployed per-tenant, with API documentation gated to customers; the company holds SOC 2 Type 2 and ISO 27001 attestations.
@@ -299,8 +328,8 @@ overview: 'Anomalo is listed with 19 APIs on the [APIs.io](https://apis.io/) net
   The Anomalo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Anomalo''s developer surface includes documentation, support, engineering blog, signup flow, CLI, authentication, changelog, and 23 more developer resources.'
-random_paper: 23
+  Anomalo''s developer surface includes documentation, support, engineering blog, signup flow, CLI, authentication, changelog, and 28 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -321,9 +350,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.2
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.56
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -331,13 +377,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 15.4
+    contract_quality: 18.3
     developer_ergonomics: 44.6
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 37.2
+    operational_transparency: 19.0
+  previous_composite: 38.6
   provenance:
     conformance: derived
     contracts:
@@ -352,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

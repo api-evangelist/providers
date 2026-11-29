@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,38 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
+- acting_count: 22
+  human_in_the_loop: 1
   name: Amazon Amplify Agentic Access
-  operation_count: 18
+  operation_count: 37
   slug: amazon-amplify-agentic-access
-  summary_line: 18 operations · 10 acting
-api_count: 1
+  summary_line: 37 operations · 22 acting · 1 human-in-the-loop
+api_count: 8
 apis:
 - baseURL: https://amplify.amazonaws.com
   baseurl_source: declared
@@ -88,12 +93,101 @@ apis:
   description: The Amplify Webhooks API from Amazon Amplify — 2 operation(s) for amplify webhooks.
   name: Amazon Amplify Amplify Webhooks API
   slug: amazon-amplify-webhooks-api
-artifact_total: 63
+artifact_total: 109
 collections:
 - collection_type: open
   name: Amazon Amplify REST Apps API
   slug: open-amazon-amplify-apps-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-amplify/finops/amazon-amplify-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-amplify-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-amplify/rate-limits/amazon-amplify-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-amplify-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-amplify/rules/amazon-amplify-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-amplify-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-amplify/rules/amazon-amplify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-amplify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-amplify/rules/amazon-amplify-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-amplify-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-amplify/vocabulary/amazon-amplify-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-amplify-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-amplify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-amplify/data-model/amazon-amplify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-amplify-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-amplify/cli/amazon-amplify-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-amplify-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-amplify/changelog/amazon-amplify-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-amplify-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-amplify/conventions/amazon-amplify-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-amplify-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/amplify/latest/userguide/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: other
+  href: https://artifacts.apis.io/amazon-amplify/hosts/amazon-amplify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-amplify-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-amplify/vendors/amazon-amplify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-amplify-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-amplify/plans/amazon-amplify-plans-pricing.yml
   title: ''
@@ -247,6 +341,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-amplify-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-amplify/terms/amazon-amplify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-amplify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-amplify/compliance/amazon-amplify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-amplify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-amplify/eligibility/amazon-amplify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-amplify-eligibility.yml
 created: '2024-01-15'
 description: AWS Amplify is a set of tools and services for building secure, scalable full-stack applications powered by AWS. It provides frontend and mobile developers with a complete workflow for building, deploying, and hosting cloud-powered applications.
 examples:
@@ -316,6 +425,27 @@ json_schemas:
 - name: Branch
   property_count: 6
   slug: amazon-amplify-branch
+- name: CreateBackendEnvironmentRequest
+  property_count: 4
+  slug: amazon-amplify-create-backend-environment-request
+- name: CreateBackendEnvironmentResult
+  property_count: 1
+  slug: amazon-amplify-create-backend-environment-result
+- name: CreateBranchRequest
+  property_count: 21
+  slug: amazon-amplify-create-branch-request
+- name: CreateDeploymentRequest
+  property_count: 3
+  slug: amazon-amplify-create-deployment-request
+- name: CreateDeploymentResult
+  property_count: 3
+  slug: amazon-amplify-create-deployment-result
+- name: CreateDomainAssociationRequest
+  property_count: 7
+  slug: amazon-amplify-create-domain-association-request
+- name: CreateWebhookRequest
+  property_count: 3
+  slug: amazon-amplify-create-webhook-request
 - name: CreateAppRequest
   property_count: 5
   slug: amazon-amplify-createapprequest
@@ -328,15 +458,120 @@ json_schemas:
 - name: CreateDomainAssociationRequest
   property_count: 2
   slug: amazon-amplify-createdomainassociationrequest
+- name: DeleteBackendEnvironmentRequest
+  property_count: 2
+  slug: amazon-amplify-delete-backend-environment-request
+- name: DeleteBranchRequest
+  property_count: 2
+  slug: amazon-amplify-delete-branch-request
+- name: DeleteDomainAssociationRequest
+  property_count: 2
+  slug: amazon-amplify-delete-domain-association-request
+- name: DeleteJobRequest
+  property_count: 3
+  slug: amazon-amplify-delete-job-request
+- name: DeleteJobResult
+  property_count: 1
+  slug: amazon-amplify-delete-job-result
+- name: DeleteWebhookRequest
+  property_count: 1
+  slug: amazon-amplify-delete-webhook-request
+- name: GenerateAccessLogsRequest
+  property_count: 4
+  slug: amazon-amplify-generate-access-logs-request
+- name: GetBackendEnvironmentRequest
+  property_count: 2
+  slug: amazon-amplify-get-backend-environment-request
+- name: GetBranchRequest
+  property_count: 2
+  slug: amazon-amplify-get-branch-request
+- name: GetDomainAssociationRequest
+  property_count: 2
+  slug: amazon-amplify-get-domain-association-request
+- name: GetJobRequest
+  property_count: 3
+  slug: amazon-amplify-get-job-request
+- name: GetWebhookRequest
+  property_count: 1
+  slug: amazon-amplify-get-webhook-request
 - name: GetAppResult
   property_count: 1
   slug: amazon-amplify-getappresult
+- name: ListArtifactsRequest
+  property_count: 5
+  slug: amazon-amplify-list-artifacts-request
+- name: ListArtifactsResult
+  property_count: 2
+  slug: amazon-amplify-list-artifacts-result
+- name: ListBackendEnvironmentsRequest
+  property_count: 4
+  slug: amazon-amplify-list-backend-environments-request
+- name: ListBackendEnvironmentsResult
+  property_count: 2
+  slug: amazon-amplify-list-backend-environments-result
+- name: ListBranchesRequest
+  property_count: 3
+  slug: amazon-amplify-list-branches-request
+- name: ListBranchesResult
+  property_count: 2
+  slug: amazon-amplify-list-branches-result
+- name: ListDomainAssociationsRequest
+  property_count: 3
+  slug: amazon-amplify-list-domain-associations-request
+- name: ListDomainAssociationsResult
+  property_count: 2
+  slug: amazon-amplify-list-domain-associations-result
+- name: ListJobsRequest
+  property_count: 4
+  slug: amazon-amplify-list-jobs-request
+- name: ListJobsResult
+  property_count: 2
+  slug: amazon-amplify-list-jobs-result
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-amplify-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-amplify-list-tags-for-resource-response
+- name: ListWebhooksRequest
+  property_count: 3
+  slug: amazon-amplify-list-webhooks-request
+- name: ListWebhooksResult
+  property_count: 2
+  slug: amazon-amplify-list-webhooks-result
 - name: ListAppsResult
   property_count: 2
   slug: amazon-amplify-listappsresult
 - name: ProductionBranch
   property_count: 3
   slug: amazon-amplify-productionbranch
+- name: StartDeploymentRequest
+  property_count: 5
+  slug: amazon-amplify-start-deployment-request
+- name: StartJobRequest
+  property_count: 8
+  slug: amazon-amplify-start-job-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-amplify-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-amplify-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-amplify-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-amplify-untag-resource-response
+- name: UpdateBranchRequest
+  property_count: 20
+  slug: amazon-amplify-update-branch-request
+- name: UpdateDomainAssociationRequest
+  property_count: 7
+  slug: amazon-amplify-update-domain-association-request
+- name: UpdateWebhookRequest
+  property_count: 3
+  slug: amazon-amplify-update-webhook-request
 - name: UpdateAppRequest
   property_count: 2
   slug: amazon-amplify-updateapprequest
@@ -381,13 +616,13 @@ modified: '2026-06-20'
 name: Amazon Amplify
 nav: Providers
 network: true
-overview: 'Amazon Amplify publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Amplify Backendenvironments API, Amplify Branches API, and 5 more. Tagged areas include Amazon Web Services, Frontend, Full-Stack, Hosting, and Mobile Development.
+overview: 'Amazon Amplify is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Apps API, Amplify Backendenvironments API, Amplify Branches API, and 5 more. Tagged areas include Amazon Web Services, Frontend, Full-Stack, Hosting, and Mobile Development.
 
 
-  The Amazon Amplify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Amplify catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Amplify''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 27 more developer resources.'
+  Amazon Amplify''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 49 more developer resources.'
 plans:
 - name: Amazon Amplify Plans Pricing
   plan_count: 9
@@ -395,7 +630,11 @@ plans:
 - name: Amazon Amplify Price Estimates
   plan_count: 0
   slug: amazon-amplify-price-estimates
-random_paper: 5
+random_paper: 15
+rate_limits:
+- limit_count: 10
+  name: Amazon Amplify Rate Limits
+  slug: amazon-amplify-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -409,6 +648,18 @@ rules:
     warn: 3
   slug: amazon-amplify-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Amplify API Rules
+  rule_count: 59
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-amplify-rules
+- authorship: generated
   effective_rule_count: 55
   extends:
   - spectral:oas
@@ -421,41 +672,59 @@ rules:
     warn: 7
   slug: amazon-amplify-spectral-rules
 score:
-  band: strong
-  composite: 62.8
+  band: exemplar
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.98
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 78.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    artifact_dirs: 47
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 74.1
-    developer_ergonomics: 53.6
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 61.4
+    contract_quality: 81.6
+    developer_ergonomics: 74.4
+    discoverability: 80.4
+    operational_transparency: 78.6
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 8
+      marker_coverage: 80.0
+      total: 10
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -478,6 +747,12 @@ security:
   name: Amazon Amplify Trust Center
   slug: amazon-amplify-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: amazon-amplify-deploy-branch
+  slug: amazon-amplify-deploy-branch
+- name: amazon-amplify-manual-deploy
+  slug: amazon-amplify-manual-deploy
 slug: amazon-amplify
 tags:
 - Amazon Web Services

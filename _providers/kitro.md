@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -113,6 +117,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kitro-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/kitro/privacy/kitro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kitro-privacy-policy.yml
 created: '2026-07-17'
 description: KITRO is a Swiss company founded in 2017 in Zurich that helps professional kitchens measure and reduce food waste through AI-powered automation. Its KITRO TARE device pairs an IoT scale with a camera and computer vision to automatically identify, weigh and categorize discarded food with no change to kitchen workflow, feeding a cloud analytics dashboard that surfaces waste trends by time, item and station, compares performance across properties, and exports reports for sustainability and EU food-waste compliance reporting. KITRO serves hotel groups and resorts, hospitals and care homes, corporate canteens, universities and schools, and river and ocean cruise operators in 20+ countries, with customers including Marriott, Hyatt, TUI BLUE, Pestana, 25hours Hotels and Sydney Opera Bar. KITRO publishes no public developer API, SDKs or developer portal — the only customer-facing software surface is the authenticated dashboard at my.kitro.ch — but it does publish an llms.txt agent-readable
   company description at www.kitro.ch/llms.txt.
@@ -125,17 +134,28 @@ network: true
 overview: 'KITRO is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food Waste, Sustainability, Hospitality, and Food Service.
 
 
-  KITRO''s developer surface includes pricing, engineering blog, support, and 14 more developer resources.'
+  KITRO''s developer surface includes pricing, engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Kitro Plans Pricing
+- name: KITRO Plans Pricing
   plan_count: 2
   slug: kitro-plans-pricing
-random_paper: 1
+random_paper: 7
 score:
   band: emerging
-  composite: 15.8
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.02
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -143,7 +163,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -157,15 +177,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 15.8
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/kitro/kitro-2026-07-25T223912.png
 security:
 - kind: domain-security
-  name: Kitro Domain Security
+  name: KITRO Domain Security
   slug: kitro-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: kitro

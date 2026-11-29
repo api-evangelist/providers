@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cleanup Pictures Agentic Access
+  name: Cleanup.pictures Agentic Access
   operation_count: 1
   slug: cleanup-pictures-agentic-access
   summary_line: 1 operation · 1 acting
@@ -123,7 +127,7 @@ description: Cleanup.pictures provides AI-powered photo cleanup, object and wate
 finops:
 - has_sources: true
   method: generated
-  name: Cleanup Pictures Finops
+  name: Cleanup.pictures Finops
   primary_unit: ''
   service_category: AI
   slug: cleanup-pictures-finops
@@ -134,7 +138,7 @@ modified: '2026-10-06'
 name: Cleanup.pictures
 nav: Providers
 network: true
-overview: 'Cleanup.pictures publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cleanup API, and 1 more. Tagged areas include Artificial Intelligence, Image Editing, Object Removal, Inpainting, and Visual.
+overview: 'Cleanup.pictures publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Cleanup API, and 1 more. Tagged areas include Artificial Intelligence, Image Editing, Object Removal, Inpainting, and Visual.
 
 
   The Cleanup.pictures catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -142,13 +146,13 @@ overview: 'Cleanup.pictures publishes 2 API contracts indexed on the [APIs.io](h
 
   Cleanup.pictures'' developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Cleanup Pictures Plans Pricing
+- name: Cleanup.pictures Plans Pricing
   plan_count: 3
   slug: cleanup-pictures-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Cleanup Pictures Rate Limits
+  name: Cleanup.pictures Rate Limits
   slug: cleanup-pictures-rate-limits
 rules:
 - authorship: generated
@@ -165,7 +169,24 @@ rules:
   slug: cleanup-pictures-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.71
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -175,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 32.9
+    operational_transparency: 11.9
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -194,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -204,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/cleanup-pictures/cleanup-pictures-2026-06-20T174452.png
 security:
 - kind: authentication
-  name: Cleanup Pictures Authentication
+  name: Cleanup.pictures Authentication
   slug: cleanup-pictures-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cleanup Pictures Domain Security
+  name: Cleanup.pictures Domain Security
   slug: cleanup-pictures-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cleanup-pictures

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,11 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.distillsync.com/docs/empezar/
+- group: other
+  href: https://artifacts.apis.io/distillsync/privacy/distillsync-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/distillsync-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -120,31 +129,42 @@ network: true
 overview: 'Distillsync is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, ERP, E-Commerce, and Automation.
 
 
-  Distillsync''s developer surface includes documentation, pricing, signup flow, engineering blog, getting-started guide, and 9 more developer resources.'
+  Distillsync''s developer surface includes documentation, pricing, signup flow, engineering blog, getting-started guide, and 10 more developer resources.'
 plans:
 - name: Distillsync Plans Pricing
   plan_count: 1
   slug: distillsync-plans-pricing
-random_paper: 2
+random_paper: 6
 score:
   band: emerging
-  composite: 16.3
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 21.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.19
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 33.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 23.3
+  previous_composite: 21.2
   provenance:
     mcp: derived
   regulatory:
@@ -152,10 +172,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

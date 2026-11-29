@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
+- acting_count: 52
   human_in_the_loop: 0
   name: Zai Agentic Access
-  operation_count: 128
+  operation_count: 127
   slug: zai-agentic-access
-  summary_line: 128 operations · 54 acting
+  summary_line: 127 operations · 52 acting
 api_count: 4
 apis:
 - baseURL: https://secure.api.promisepay.com
@@ -417,6 +421,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AssemblyPayments
+- group: commercial
+  href: https://artifacts.apis.io/zai/terms/zai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zai/privacy/zai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zai/compliance/zai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zai-compliance.yml
 created: '2026-07-24'
 description: 'Zai (hellozai.com, formerly Assembly Payments / Assembly) is an Australian payments and Payments-as-a-Service provider headquartered in Melbourne. Zai gives platforms, marketplaces and vertical software companies a programmable way to onboard users, hold funds in managed wallet accounts, collect pay-ins (card, direct debit, BPAY, PayID), and disburse pay-outs across many parties in a single transaction flow. It is API-first: the Assembly API exposes wallet accounts, users, items, transactions, bank accounts, card accounts, fees, callbacks and batch disbursements, layered with Australia''s New Payments Platform rails through dedicated Virtual Accounts / PayID and PayTo APIs, plus an Asynchronous API for long-running operations. Authentication is OAuth2 client-credentials (bearer tokens on PayTo), with a Live and Pre-live (sandbox) environment, webhooks with signature verification, and a developer dashboard. Positioned as the embedded-payments and marketplace-money-movement layer
   for the Australian market and platforms operating there.'
@@ -434,13 +453,13 @@ modified: '2026-10-06'
 name: Zai
 nav: Providers
 network: true
-overview: 'Zai publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Authentication API, Bank Accounts API, and 23 more. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Marketplace Payments.
+overview: 'Zai publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Addresses API, Authentication API, Bank Accounts API, and 23 more. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Marketplace Payments.
 
 
   The Zai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zai''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, support, and 38 more developer resources.'
+  Zai''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, support, and 41 more developer resources.'
 plans:
 - name: Zai Plans Pricing
   plan_count: 3
@@ -473,22 +492,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 64.0
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.44
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 64.5
+    contract_quality: 59.2
     developer_ergonomics: 68.5
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -496,14 +532,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 59.6
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 96.2
+      marker_coverage: 0.0
       total: 26
     mcp: derived
     skills: derived
@@ -512,9 +548,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 46.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.4
-  scored_at: '2026-11-06'
+  score: 64.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Axiorank Com Agentic Access
+  name: AxioRank Agentic Access
   operation_count: 22
   slug: axiorank-com-agentic-access
   summary_line: 22 operations · 7 acting
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://app.axiorank.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Audit API from AxioRank — 8 operation(s) for audit.
   name: AxioRank Audit API
   slug: axiorank-com-audit-api
@@ -59,6 +64,7 @@ apis:
   slug: axiorank-com-gateway-api
 - baseURL: https://app.axiorank.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from AxioRank — 1 operation(s) for health.
   name: AxioRank Health API
   slug: axiorank-com-health-api
@@ -69,15 +75,17 @@ apis:
   slug: axiorank-com-mcp-api
 - baseURL: https://app.axiorank.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Protocols API from AxioRank — 1 operation(s) for protocols.
   name: AxioRank Protocols API
   slug: axiorank-com-protocols-api
 - baseURL: https://app.axiorank.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tools Log API from AxioRank — 5 operation(s) for tools log.
   name: AxioRank Tools Log API
   slug: axiorank-com-tools-log-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/axiorank-com/agentic-access/axiorank-com-agentic-access.yml
@@ -253,6 +261,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://axiorank.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/axiorank-com/terms/axiorank-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axiorank-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axiorank-com/privacy/axiorank-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axiorank-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axiorank-com/compliance/axiorank-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/axiorank-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/axiorank-com/eligibility/axiorank-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axiorank-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/axiorank-com/data-license/axiorank-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/axiorank-com-data-license.yml
 created: '2026-11-02'
 description: AxioRank provides a security gateway for AI agents, enforcing short‑lived identities, default‑deny policies, and signed audit trails for every tool call. It sits between agents and MCP servers, APIs, and databases, scoring risk and recording actions in under 100 ms. The platform helps prevent credential leaks, injection attacks, and other autonomous threats while offering developers a transparent, policy‑driven control layer.
 image: https://axiorank.com/opengraph-image-pwu6ef?98697fa840ca7f61
@@ -260,6 +293,9 @@ json_schemas:
 - name: CardVerifyResponse
   property_count: 10
   slug: axiorank-com-card-verify-response
+- name: HealthResponse
+  property_count: 3
+  slug: axiorank-com-health-response
 - name: InboundVerifyRequest
   property_count: 18
   slug: axiorank-com-inbound-verify-request
@@ -285,14 +321,14 @@ modified: '2026-11-02'
 name: AxioRank
 nav: Providers
 network: true
-overview: 'AxioRank publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Gateway API, Health API, and 3 more. Tagged areas include Artificial Intelligence, Security, Gateways, Zero Trust, and Agents.
+overview: 'AxioRank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audit API, Gateway API, Health API, and 3 more. Tagged areas include Artificial Intelligence, Security, Gateways, Zero Trust, and Agents.
 
 
   The AxioRank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AxioRank''s developer surface includes changelog, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 31 more developer resources.'
-random_paper: 1
+  AxioRank''s developer surface includes changelog, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 36 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -307,24 +343,47 @@ rules:
     warn: 7
   slug: axiorank-com-rules
 score:
-  band: developing
-  composite: 45.0
+  band: strong
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.35
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 61.8
-    developer_ergonomics: 48.1
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 57.7
+    contract_quality: 69.3
+    developer_ergonomics: 70.7
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,29 +399,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Axiorank Com Authentication
+  name: AxioRank Authentication
   slug: axiorank-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Axiorank Com Domain Security
+  name: AxioRank Domain Security
   slug: axiorank-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Axiorank Com Vulnerability Disclosure
+  name: AxioRank Vulnerability Disclosure
   slug: axiorank-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Axiorank Com Trust Center
+  name: AxioRank Trust Center
   slug: axiorank-com-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 5

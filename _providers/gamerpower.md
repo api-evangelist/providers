@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Gamerpower Agentic Access
+  name: GamerPower Agentic Access
   operation_count: 4
   slug: gamerpower-agentic-access
   summary_line: 4 operations
@@ -57,11 +61,13 @@ apis:
   slug: gamerpower-filter-api
 - baseURL: https://www.gamerpower.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: List and look up live game giveaways, beta keys, DLC drops, and loot offers.
   name: GamerPower Giveaways API
   slug: gamerpower-giveaways-api
 - baseURL: https://www.gamerpower.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Aggregate live giveaway counts and USD value estimation.
   name: GamerPower Worth API
   slug: gamerpower-worth-api
@@ -141,13 +147,13 @@ created: '2026-05-28'
 description: GamerPower is a free, no-authentication REST API that aggregates live game giveaways across PC, console, mobile, VR, and DRM-free platforms — tracking free games, beta keys, DLC drops, and in-game loot offers from Steam, Epic Games Store, GOG, Ubisoft Connect, EA Origin, itch.io, Battle.net, PlayStation, Xbox, Switch, Android, iOS, and VR storefronts. Multi-value platform/type filtering, date/value/popularity sorting, and aggregate USD worth estimation are exposed.
 examples:
 - key_count: 16
-  name: Gamerpower Giveaway Example
+  name: GamerPower Giveaway Example
   slug: gamerpower-giveaway-example
 - key_count: 2
-  name: Gamerpower Status Envelope Example
+  name: GamerPower Status Envelope Example
   slug: gamerpower-status-envelope-example
 - key_count: 2
-  name: Gamerpower Worth Estimation Example
+  name: GamerPower Worth Estimation Example
   slug: gamerpower-worth-estimation-example
 - key_count: 2
   name: Get Worth
@@ -155,7 +161,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Gamerpower Finops
+  name: GamerPower Finops
   primary_unit: request
   service_category: API
   slug: gamerpower-finops
@@ -175,13 +181,13 @@ json_schemas:
   property_count: 2
   slug: gamerpower-worth-estimation
 json_structures:
-- name: Gamerpower Giveaway Structure
+- name: GamerPower Giveaway Structure
   property_count: 16
   slug: gamerpower-giveaway-structure
-- name: Gamerpower Status Envelope Structure
+- name: GamerPower Status Envelope Structure
   property_count: 2
   slug: gamerpower-status-envelope-structure
-- name: Gamerpower Worth Estimation Structure
+- name: GamerPower Worth Estimation Structure
   property_count: 2
   slug: gamerpower-worth-estimation-structure
 jsonld:
@@ -206,13 +212,13 @@ overview: 'GamerPower is listed with 3 APIs on the [APIs.io](https://apis.io/) n
 
   GamerPower''s developer surface includes documentation, code examples, and 11 more developer resources.'
 plans:
-- name: Gamerpower Plans Pricing
+- name: GamerPower Plans Pricing
   plan_count: 2
   slug: gamerpower-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Gamerpower Rate Limits
+  name: GamerPower Rate Limits
   slug: gamerpower-rate-limits
 rules:
 - authorship: generated
@@ -240,7 +246,18 @@ rules:
   slug: gamerpower-rules
 score:
   band: emerging
-  composite: 24.4
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 24.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.46
   coverage:
     artifact_dirs: 19
     catalog_earned: 70.0
@@ -250,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 27.8
+    contract_quality: 31.7
     developer_ergonomics: 21.4
-    discoverability: 78.6
-    operational_transparency: 5.3
-  previous_composite: 24.4
+    discoverability: 71.4
+    operational_transparency: 4.8
+  previous_composite: 23.5
   provenance:
     agentic_access: derived
     contracts:
@@ -269,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -280,7 +297,7 @@ score:
 screenshot: https://apis.io/screenshots/gamerpower/gamerpower-2026-06-20T181638.png
 security:
 - kind: domain-security
-  name: Gamerpower Domain Security
+  name: GamerPower Domain Security
   slug: gamerpower-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: gamerpower

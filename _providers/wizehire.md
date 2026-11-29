@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Wizehire Agentic Access
+  name: WizeHire Agentic Access
   operation_count: 5
   slug: wizehire-agentic-access
   summary_line: 5 operations · 2 acting
@@ -220,12 +224,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/wizehire/terms/wizehire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wizehire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wizehire/eligibility/wizehire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wizehire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wizehire/ai-preferences/wizehire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wizehire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wizehire/data-license/wizehire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wizehire-data-license.yml
 created: '2026-09-04'
 description: Wizehire is a Houston, Texas hiring platform for small and mid-size businesses that combines an applicant tracking system with AI candidate matching (Talent Match), an AI recruiting assistant delivered as a Chrome extension (Scout), DISC+ personality and skills assessments, candidate texting, interview scheduling, expert human hiring coaches, and employee onboarding. Job posts syndicate to 100+ boards including Indeed, LinkedIn and ZipRecruiter, and the platform connects to HRIS, payroll, background-check and e-signature systems — ADP Workforce Now, RUN Powered by ADP, Ceridian Dayforce, Gusto, Paychex, Paycor, Paylocity, UKG, QuickBooks, Checkr and Dropbox Sign — plus Zapier and real-estate CRMs via a customer-issued API key. Wizehire serves real estate, insurance, dental, legal, automotive and hospitality operators, and publishes an NYC Local Law 144 AEDT bias audit for its automated employment decision tooling.
 finops:
 - has_sources: true
   method: derived
-  name: Wizehire Finops
+  name: WizeHire Finops
   primary_unit: additional job
   service_category: ''
   slug: wizehire-finops
@@ -240,24 +264,24 @@ modified: '2026-09-16'
 name: WizeHire
 nav: Providers
 network: true
-overview: 'WizeHire publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Candidates API, Health API, and 1 more. Tagged areas include Hiring, Recruiting, Applicant Tracking, Human Resources, and Talent Assessment.
+overview: 'WizeHire publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent API, Candidates API, Health API, and 1 more. Tagged areas include Hiring, Recruiting, Applicant Tracking, Human Resources, and Talent Assessment.
 
 
   The WizeHire catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  WizeHire''s developer surface includes documentation, support, engineering blog, pricing, signup flow, API reference, getting-started guide, and 25 more developer resources.'
+  WizeHire''s developer surface includes documentation, support, engineering blog, pricing, signup flow, API reference, getting-started guide, and 29 more developer resources.'
 plans:
-- name: Wizehire Plans Pricing
+- name: WizeHire Plans Pricing
   plan_count: 6
   slug: wizehire-plans-pricing
-- name: Wizehire Price Estimates
+- name: WizeHire Price Estimates
   plan_count: 0
   slug: wizehire-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Wizehire Rate Limits
+  name: WizeHire Rate Limits
   slug: wizehire-rate-limits
 rules:
 - authorship: generated
@@ -273,10 +297,27 @@ rules:
     warn: 1
   slug: wizehire-rules
 score:
-  band: strong
-  composite: 54.5
+  band: developing
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 18.8
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.86
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -284,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 50.0
+    contract_quality: 51.8
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 54.5
+    operational_transparency: 14.3
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,9 +353,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -322,11 +363,11 @@ score:
 screenshot: https://apis.io/screenshots/wizehire/wizehire-2026-10-11T194741.png
 security:
 - kind: authentication
-  name: Wizehire Authentication
+  name: WizeHire Authentication
   slug: wizehire-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wizehire Domain Security
+  name: WizeHire Domain Security
   slug: wizehire-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

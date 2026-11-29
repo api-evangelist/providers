@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.baseoperationsenterprise.com/
@@ -257,6 +261,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/base-operations-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/base-operations/terms/base-operations-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/base-operations-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/base-operations/privacy/base-operations-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/base-operations-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/base-operations/eligibility/base-operations-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/base-operations-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/base-operations/ai-preferences/base-operations-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/base-operations-ai-preferences.yml
 created: '2026-07-17'
 description: Base Operations provides street-level threat intelligence for corporate, government, and law-enforcement security teams. Its platform validates crime, violence, unrest, and sUAS-incursion data from 25,000+ OSINT sources across 5,000+ global cities (99% of the US) and distills it into BaseScore, a transparent 0-100 risk metric comparable at country, city, district, and sub-mile (0.1 mile) granularity. The Customer API exposes BaseScore ratings, threat summaries, time-series trends, forecasting, change analysis, and saved locations over a REST interface authenticated with an X-API-KEY header, returning JSON so teams can integrate standardized risk scores directly into their own risk models, travel-security, event-security, and site-selection workflows.
 finops:
@@ -273,18 +297,18 @@ modified: '2026-07-18'
 name: Base Operations
 nav: Providers
 network: true
-overview: 'Base Operations publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Base Score API, Change Detection API, and 9 more. Tagged areas include Company, Threat Intelligence, Security, Risk Management, and Physical Security.
+overview: 'Base Operations publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Analytics API, Base Score API, Change Detection API, and 9 more. Tagged areas include Company, Threat Intelligence, Security, Risk Management, and Physical Security.
 
 
   The Base Operations catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Base Operations'' developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+  Base Operations'' developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, authentication, and 23 more developer resources.'
 plans:
 - name: Base Operations Plans Pricing
   plan_count: 3
   slug: base-operations-plans-pricing
-random_paper: 12
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -301,8 +325,25 @@ rules:
 score:
   band: developing
   composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -310,12 +351,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 51.3
+    contract_quality: 56.1
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 50.3
   provenance:
     conformance: derived
@@ -331,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

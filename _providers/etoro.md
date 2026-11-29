@@ -18,16 +18,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 69
-  human_in_the_loop: 0
-  name: Etoro Agentic Access
-  operation_count: 146
+- acting_count: 89
+  human_in_the_loop: 3
+  name: eToro Agentic Access
+  operation_count: 192
   slug: etoro-agentic-access
-  summary_line: 146 operations · 69 acting
+  summary_line: 192 operations · 89 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - description: Provides REST endpoints for executing and managing trades on eToro for both real and demo (paper trading) accounts. Supports creating market and limit orders, canceling pending orders, closing open po
@@ -273,6 +277,11 @@ collections:
   name: Deprecated eToro Public API operations Agent Portfolios Watchlists API
   slug: open-etoro-watchlists-api
 common:
+- group: other
+  href: https://artifacts.apis.io/etoro/capabilities/etoro-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/etoro-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -1356,18 +1365,18 @@ modified: '2026-06-13'
 name: eToro
 nav: Providers
 network: true
-overview: 'eToro publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Portfolios API, Balances API, Cash Accounts API, and 31 more. Tagged areas include Social Trading, Copy Trading, Investing, Market Data, and Portfolio Management.
+overview: 'eToro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Agent Portfolios API, Balances API, Cash Accounts API, and 31 more. Tagged areas include Social Trading, Copy Trading, Investing, Market Data, and Portfolio Management.
 
 
   The eToro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  eToro''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, and 13 more developer resources.'
+  eToro''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, and 14 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -1386,23 +1395,40 @@ rules:
   slug: etoro-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 23.5
-    contract_quality: 52.4
+    contract_quality: 57.1
     developer_ergonomics: 33.3
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 29.5
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1416,9 +1442,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1426,7 +1452,7 @@ score:
 screenshot: https://apis.io/screenshots/etoro/etoro-2026-06-20T180841.png
 security:
 - kind: domain-security
-  name: Etoro Domain Security
+  name: eToro Domain Security
   slug: etoro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: etoro

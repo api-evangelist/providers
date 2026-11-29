@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.pixiebrix.com/api/
@@ -103,6 +107,7 @@ apis:
   slug: pixiebrix-groups-api
 - baseURL: https://app.pixiebrix.com/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The health API from PixieBrix — 1 operation(s) for health.
   name: PixieBrix Health API
   slug: pixiebrix-health-api
@@ -123,11 +128,13 @@ apis:
   slug: pixiebrix-magic-link-api
 - baseURL: https://app.pixiebrix.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The marketplace API from PixieBrix — 3 operation(s) for marketplace.
   name: PixieBrix Marketplace API
   slug: pixiebrix-marketplace-api
 - baseURL: https://app.pixiebrix.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The me API from PixieBrix — 7 operation(s) for me.
   name: PixieBrix Me API
   slug: pixiebrix-me-api
@@ -168,11 +175,13 @@ apis:
   slug: pixiebrix-proxy-api
 - baseURL: https://app.pixiebrix.com/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The registry API from PixieBrix — 2 operation(s) for registry.
   name: PixieBrix Registry API
   slug: pixiebrix-registry-api
 - baseURL: https://app.pixiebrix.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The services API from PixieBrix — 3 operation(s) for services.
   name: PixieBrix Services API
   slug: pixiebrix-services-api
@@ -353,12 +362,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixiebrix/terms/pixiebrix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pixiebrix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pixiebrix/privacy/pixiebrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pixiebrix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pixiebrix/compliance/pixiebrix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pixiebrix-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pixiebrix/eligibility/pixiebrix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pixiebrix-eligibility.yml
 created: '2026-08-26'
 description: PixieBrix is a browser-based platform for customer care and enterprise operations teams that layers automation, AI assistance, integrations and real-time policy enforcement onto the web applications a team already uses, deployed as a lightweight browser extension and companion web app rather than an endpoint agent. Teams build "mods" from a library of prebuilt "bricks" — DOM readers, UI components, HTTP request bricks, AI/LLM bricks and data connectors — and administrators govern them centrally through activity policies, deployments, groups and audit trails. The public PixieBrix Developer API is a token-authenticated REST surface at https://app.pixiebrix.com/api/ covering team management, package/registry publishing, deployments, databases, activity policy and health checks, described by a published OpenAPI 3.0.2 specification.
 finops:
 - has_sources: true
   method: derived
-  name: Pixiebrix Finops
+  name: PixieBrix Finops
   primary_unit: user/month
   service_category: ''
   slug: pixiebrix-finops
@@ -369,24 +398,24 @@ modified: '2026-10-06'
 name: PixieBrix
 nav: Providers
 network: true
-overview: 'PixieBrix publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Audit API, Bricks API, and 28 more. Tagged areas include Company, Browser Extension, Low-Code, Automation, and Artificial Intelligence.
+overview: 'PixieBrix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Activity API, Audit API, Bricks API, and 28 more. Tagged areas include Company, Browser Extension, Low-Code, Automation, and Artificial Intelligence.
 
 
   The PixieBrix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PixieBrix''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, pricing, and 27 more developer resources.'
+  PixieBrix''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, pricing, and 31 more developer resources.'
 plans:
-- name: Pixiebrix Plans Pricing
+- name: PixieBrix Plans Pricing
   plan_count: 14
   slug: pixiebrix-plans-pricing
-- name: Pixiebrix Price Estimates
+- name: PixieBrix Price Estimates
   plan_count: 0
   slug: pixiebrix-price-estimates
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Pixiebrix Rate Limits
+  name: PixieBrix Rate Limits
   slug: pixiebrix-rate-limits
 rules:
 - authorship: generated
@@ -404,22 +433,39 @@ rules:
 score:
   band: exemplar
   composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 63.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.64
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 49.2
+    contract_quality: 53.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 65.5
+    operational_transparency: 69.0
+  previous_composite: 66.6
   provenance:
     conformance: first-party
     contracts:
@@ -435,8 +481,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -444,19 +490,19 @@ score:
 screenshot: https://apis.io/screenshots/pixiebrix/pixiebrix-2026-09-02T151345.png
 security:
 - kind: authentication
-  name: Pixiebrix Authentication
+  name: PixieBrix Authentication
   slug: pixiebrix-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pixiebrix Domain Security
+  name: PixieBrix Domain Security
   slug: pixiebrix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pixiebrix Vulnerability Disclosure
+  name: PixieBrix Vulnerability Disclosure
   slug: pixiebrix-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Pixiebrix Trust Center
+  name: PixieBrix Trust Center
   slug: pixiebrix-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 skill_count: 4

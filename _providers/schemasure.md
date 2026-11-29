@@ -22,18 +22,21 @@ agent_readiness:
   dimensions:
     agent_card: conformant
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,14 +44,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 43.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 6
+  human_in_the_loop: 0
+  name: SchemaSure Agentic Access
+  operation_count: 7
+  slug: schemasure-agentic-access
+  summary_line: 7 operations · 6 acting
+api_count: 4
 apis:
 - baseURL: https://schemasure.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Health API from SchemaSure — 1 operation(s) for health.
   name: SchemaSure Health API
   slug: schemasure-health-api
@@ -67,8 +79,73 @@ apis:
   description: The Primary x402 V2 API API from SchemaSure — 1 operation(s) for primary x402 v2 api.
   name: SchemaSure Primary x402 V2 API
   slug: schemasure-primary-x402-v2-api-api
-artifact_total: 15
+- baseURL: https://chrono.schemasure.com
+  baseurl_source: declared
+  description: The Business Time API from SchemaSure — 1 operation(s) for business time.
+  name: SchemaSure Business Time API
+  slug: schemasure-business-time-api
+- baseURL: https://chainstate.schemasure.com
+  baseurl_source: declared
+  description: The Chain API from SchemaSure — 1 operation(s) for chain.
+  name: SchemaSure Chain API
+  slug: schemasure-chain-api
+- baseURL: https://allowance.schemasure.com
+  baseurl_source: declared
+  description: The Guard API from SchemaSure — 1 operation(s) for guard.
+  name: SchemaSure Guard API
+  slug: schemasure-guard-api
+artifact_total: 23
 common:
+- group: operate
+  href: https://artifacts.apis.io/schemasure/lifecycle/schemasure-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/schemasure-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/schemasure/agentic-access/schemasure-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/schemasure-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/schemasure/finops/schemasure-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/schemasure-finops.yml
+- group: design
+  href: https://artifacts.apis.io/schemasure/rules/schemasure-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/schemasure-rules.yml
+- group: design
+  href: https://artifacts.apis.io/schemasure/json-ld/schemasure-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/schemasure-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/schemasure/vocabulary/schemasure-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/schemasure-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/schemasure/a2a/schemasure-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/schemasure-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/schemasure/hosts/schemasure-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/schemasure-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/schemasure/integrations/schemasure-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/schemasure-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/schemasure/vendors/schemasure-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/schemasure-vendors.yml
 - group: other
   href: https://artifacts.apis.io/schemasure/overlays/schemasure-openapi-overlay.yaml
   title: ''
@@ -183,17 +260,47 @@ common:
   title: ''
   type: Support
   url: mailto:support@schemasure.com
+- group: commercial
+  href: https://artifacts.apis.io/schemasure/terms/schemasure-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/schemasure-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/schemasure/privacy/schemasure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/schemasure-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/schemasure/eligibility/schemasure-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/schemasure-eligibility.yml
 created: '2026-07-19'
 description: Structured data extraction API that converts unstructured text or HTML into JSON guaranteed to validate against a caller-supplied JSON Schema, or returns a typed error at no charge. Access is gated by x402 pay-per-call micropayments (USDC on Base), with no accounts or API keys.
 finops:
 - has_sources: true
   method: derived
-  name: Schemasure Finops
+  name: SchemaSure Finops
   primary_unit: successful extraction
   service_category: ''
   slug: schemasure-finops
   template: false
 image: https://schemasure.com/icon.svg
+json_schemas:
+- name: ExtractRequest
+  property_count: 4
+  slug: schemasure-extract-request
+- name: ExtractSuccess
+  property_count: 2
+  slug: schemasure-extract-success
+- name: ImageExtractRequest
+  property_count: 3
+  slug: schemasure-image-extract-request
+jsonld:
+- class_count: 4
+  name: Schemasure Context
+  property_count: 7
+  slug: schemasure-context
 layout: provider
 mcp_servers:
 - description: First-party MCP client, local-stdio only (npx -y @noamjose/schemasure); no hosted endpoint — /mcp probed 404 on 2026-09-03.
@@ -203,64 +310,82 @@ modified: '2026-09-03'
 name: SchemaSure
 nav: Providers
 network: true
-overview: 'SchemaSure publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Image extraction · x402 V2 API, Legacy V1 evaluation API, and 1 more. Tagged areas include Structured Data Extraction, text-to-JSON, JSON Schema, Document Parsing, and Data Cleaning.
+overview: 'SchemaSure publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Health API, Image extraction · x402 V2 API, Legacy V1 evaluation API, and 4 more. Tagged areas include Structured Data Extraction, text-to-JSON, JSON Schema, Document Parsing, and Data Cleaning.
 
 
-  The SchemaSure catalog on APIs.io includes 1 Spectral governance ruleset.
+  The SchemaSure catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SchemaSure''s developer surface includes authentication, sandbox, pricing, support, and 20 more developer resources.'
+  SchemaSure''s developer surface includes authentication, sandbox, pricing, support, and 33 more developer resources.'
 plans:
-- name: Schemasure Plans Pricing
+- name: SchemaSure Plans Pricing
   plan_count: 2
   slug: schemasure-plans-pricing
-- name: Schemasure Price Estimates
+- name: SchemaSure Price Estimates
   plan_count: 0
   slug: schemasure-price-estimates
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Schemasure Rate Limits
+  name: SchemaSure Rate Limits
   slug: schemasure-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 89
   extends:
   - spectral:oas
   name: SchemaSure API Rules
-  rule_count: 44
+  rule_count: 48
   severity_counts:
-    error: 41
+    error: 42
     hint: 0
-    info: 1
-    warn: 2
+    info: 5
+    warn: 1
   slug: schemasure-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.53
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 47.5
+    artifact_dirs: 38
+    catalog_earned: 65.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 67.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 18.2
-    contract_quality: 52.7
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 65.0
     developer_ergonomics: 42.3
-    discoverability: 70.0
-    operational_transparency: 10.5
-  previous_composite: 44.5
+    discoverability: 75.0
+    operational_transparency: 16.7
+  previous_composite: 50.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 4
+      marker_coverage: 0.0
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -269,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -278,15 +403,15 @@ score:
 screenshot: https://apis.io/screenshots/schemasure/schemasure-2026-09-02T154524.png
 security:
 - kind: authentication
-  name: Schemasure Authentication
+  name: SchemaSure Authentication
   slug: schemasure-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Schemasure Domain Security
+  name: SchemaSure Domain Security
   slug: schemasure-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Schemasure Vulnerability Disclosure
+  name: SchemaSure Vulnerability Disclosure
   slug: schemasure-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -304,7 +429,7 @@ tags:
 - Data Cleaning
 - LLM Tooling
 - AI Agents
-- x402-micropayments
+- x402 Micropayments
 - Agent-Native
 - A2A
 - MCP

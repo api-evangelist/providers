@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Boncourant Fr Agentic Access
+  name: Boncourant Agentic Access
   operation_count: 6
   slug: boncourant-fr-agentic-access
-  summary_line: 6 operations · 4 acting
+  summary_line: 6 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://boncourant.fr
@@ -53,6 +57,7 @@ apis:
   slug: boncourant-fr-audit-api
 - baseURL: https://boncourant.fr
   baseurl_source: declared
+  conformant_ops: 1
   description: The Commissions API from Boncourant — 1 operation(s) for commissions.
   name: Boncourant Commissions API
   slug: boncourant-fr-commissions-api
@@ -68,6 +73,7 @@ apis:
   slug: boncourant-fr-simulate-api
 - baseURL: https://boncourant.fr
   baseurl_source: declared
+  conformant_ops: 1
   description: The Trv Gap API from Boncourant — 1 operation(s) for trv gap.
   name: Boncourant Trv Gap API
   slug: boncourant-fr-trv-gap-api
@@ -139,11 +145,11 @@ modified: '2026-11-02'
 name: Boncourant
 nav: Providers
 network: true
-overview: 'Boncourant publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Commissions API, MCP API, and 2 more. Tagged areas include Electricity, Audit, Optimization, France, and Independent.
+overview: 'Boncourant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Audit API, Commissions API, MCP API, and 2 more. Tagged areas include Electricity, Audit, Optimization, France, and Independent.
 
 
   The Boncourant catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 0
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -159,20 +165,38 @@ rules:
   slug: boncourant-fr-rules
 score:
   band: emerging
-  composite: 19.5
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.95
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 40.0
+    contract_quality: 45.6
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -182,6 +206,7 @@ score:
     regions:
     - europe
     - france-iberia
+  previous_composite: 21.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -196,16 +221,16 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Boncourant Fr Domain Security
+  name: Boncourant Domain Security
   slug: boncourant-fr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: boncourant-fr

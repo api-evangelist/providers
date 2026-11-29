@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cfsoft Us Agentic Access
-  operation_count: 13
+  name: cfsoft-us Agentic Access
+  operation_count: 5
   slug: cfsoft-us-agentic-access
-  summary_line: 13 operations · 1 acting
+  summary_line: 5 operations · 1 acting
 api_count: 1
 apis:
 - description: Pay-per-call lookup over federal enforcement actions, regulatory notices, SEC filings and court records.
@@ -65,6 +69,7 @@ apis:
   slug: cfsoft-us-check-api
 - baseURL: https://exclusions.cfsoft.us
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from cfsoft-us — 1 operation(s) for health.
   name: cfsoft-us Health API
   slug: cfsoft-us-health-api
@@ -75,6 +80,7 @@ apis:
   slug: cfsoft-us-report-api
 - baseURL: https://exclusions.cfsoft.us
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from cfsoft-us — 1 operation(s) for .well known.
   name: cfsoft-us .well Known API
   slug: cfsoft-us-well-known-api
@@ -156,18 +162,18 @@ modified: '2026-10-29'
 name: cfsoft-us
 nav: Providers
 network: true
-overview: 'cfsoft-us publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Check API, Health API, and 4 more. Tagged areas include Company, Artificial Intelligence, Finance, and Legal.
+overview: 'cfsoft-us publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Batch API, Check API, Health API, and 4 more. Tagged areas include Company, Artificial Intelligence, Finance, and Legal.
 
 
   The cfsoft-us catalog on APIs.io includes 1 Spectral governance ruleset.'
 plans:
-- name: Cfsoft Us Plans Pricing
+- name: cfsoft-us Plans Pricing
   plan_count: 2
   slug: cfsoft-us-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Cfsoft Us Rate Limits
+  name: cfsoft-us Rate Limits
   slug: cfsoft-us-rate-limits
 rules:
 - authorship: generated
@@ -184,7 +190,24 @@ rules:
   slug: cfsoft-us-rules
 score:
   band: emerging
-  composite: 23.2
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.04
   coverage:
     artifact_dirs: 19
     catalog_earned: 43.8
@@ -192,11 +215,11 @@ score:
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 15.9
-    contract_quality: 42.5
+    contract_quality: 48.3
     developer_ergonomics: 6.4
     discoverability: 66.7
     operational_transparency: 0.0
@@ -206,7 +229,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.1
+  previous_composite: 23.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -222,9 +245,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -232,7 +255,7 @@ score:
 screenshot: https://apis.io/screenshots/cfsoft-us/cfsoft-us-2026-11-03T123739.png
 security:
 - kind: domain-security
-  name: Cfsoft Us Domain Security
+  name: cfsoft-us Domain Security
   slug: cfsoft-us-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cfsoft-us

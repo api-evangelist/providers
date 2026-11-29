@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Bored Agentic Access
+  name: Bored API Agentic Access
   operation_count: 14
   slug: bored-agentic-access
   summary_line: 14 operations · 1 acting
@@ -48,16 +52,19 @@ api_count: 2
 apis:
 - baseURL: https://bored-api.appbrewery.com
   baseurl_source: declared
+  conformant_ops: 4
   description: Random and filtered activity suggestions.
   name: Bored API Activities API
   slug: bored-activities-api
 - baseURL: https://www.boredapi.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Random or keyed factual snippets (v2 only).
   name: Bored API Facts API
   slug: bored-facts-api
 - baseURL: https://www.boredapi.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Random or keyed riddles with difficulty filter (v2 only).
   name: Bored API Riddles API
   slug: bored-riddles-api
@@ -68,6 +75,7 @@ apis:
   slug: bored-suggestions-api
 - baseURL: https://www.boredapi.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Random or keyed website recommendations (v2 only).
   name: Bored API Websites API
   slug: bored-websites-api
@@ -164,38 +172,48 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/bored-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/bored/terms/bored-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bored-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bored/data-license/bored-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bored-data-license.yml
 created: '2026-05-28'
 description: The Bored API is a free, open-source, no-authentication public API that serves suggestions for things to do when you are bored. The canonical reference implementation is an MEVN (MongoDB / Express / Vue / Node) project maintained by Drew Thoennes at github.com/drewthoennes/Bored-API (MIT licensed). The historically hosted instance at https://www.boredapi.com/ has been intermittently or fully unreachable since June 2024 (originally hosted on Heroku); a community fork maintained by The App Brewery at https://bored-api.appbrewery.com remains actively available for students and consumers. This profile documents the v1 surface (legacy activities-only), the v2 surface (activities + facts + riddles + websites + suggestions), and the App Brewery community mirror, so the API contract is preserved as a historical, self-hostable artifact.
 examples:
 - key_count: 2
-  name: Bored Api Get Activity By Key V2 Example
+  name: Bored API Api Get Activity By Key V2 Example
   slug: bored-api-get-activity-by-key-v2-example
 - key_count: 2
-  name: Bored Api Get Random Activity V1 Example
+  name: Bored API Api Get Random Activity V1 Example
   slug: bored-api-get-random-activity-v1-example
 - key_count: 2
-  name: Bored Api Get Random Activity V1 Filtered Example
+  name: Bored API Api Get Random Activity V1 Filtered Example
   slug: bored-api-get-random-activity-v1-filtered-example
 - key_count: 2
-  name: Bored Api Get Random Activity V2 Example
+  name: Bored API Api Get Random Activity V2 Example
   slug: bored-api-get-random-activity-v2-example
 - key_count: 2
-  name: Bored Api Get Random Fact Example
+  name: Bored API Api Get Random Fact Example
   slug: bored-api-get-random-fact-example
 - key_count: 2
-  name: Bored Api Get Random Riddle Example
+  name: Bored API Api Get Random Riddle Example
   slug: bored-api-get-random-riddle-example
 - key_count: 2
-  name: Bored Api Get Random Website Example
+  name: Bored API Api Get Random Website Example
   slug: bored-api-get-random-website-example
 - key_count: 2
-  name: Bored Api Submit Suggestion Example
+  name: Bored API Api Submit Suggestion Example
   slug: bored-api-submit-suggestion-example
 - key_count: 2
-  name: Bored Appbrewery Filter Example
+  name: Bored API Appbrewery Filter Example
   slug: bored-appbrewery-filter-example
 - key_count: 2
-  name: Bored Appbrewery Get Random Example
+  name: Bored API Appbrewery Get Random Example
   slug: bored-appbrewery-get-random-example
 features:
 - description: No API key, no auth, no signup required.
@@ -240,19 +258,19 @@ json_schemas:
   property_count: 3
   slug: bored-website
 json_structures:
-- name: Bored Activity V1 Structure
+- name: Bored API Activity V1 Structure
   property_count: 7
   slug: bored-activity-v1-structure
-- name: Bored Activity V2 Structure
+- name: Bored API Activity V2 Structure
   property_count: 9
   slug: bored-activity-v2-structure
-- name: Bored Fact Structure
+- name: Bored API Fact Structure
   property_count: 3
   slug: bored-fact-structure
-- name: Bored Riddle Structure
+- name: Bored API Riddle Structure
   property_count: 5
   slug: bored-riddle-structure
-- name: Bored Website Structure
+- name: Bored API Website Structure
   property_count: 3
   slug: bored-website-structure
 jsonld:
@@ -265,14 +283,14 @@ modified: '2026-05-30'
 name: Bored API
 nav: Providers
 network: true
-overview: 'Bored API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Facts API, Riddles API, and 2 more. Tagged areas include Activities, Boredom, Community, Development, and Discovery.
+overview: 'Bored API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Activities API, Facts API, Riddles API, and 2 more. Tagged areas include Activities, Boredom, Community, Development, and Discovery.
 
 
   The Bored API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bored API''s developer surface includes developer portal, GitHub presence, documentation, and 13 more developer resources.'
-random_paper: 20
+  Bored API''s developer surface includes developer portal, GitHub presence, documentation, and 15 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -299,9 +317,26 @@ rules:
   slug: bored-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.02
+      facet: regulatory
+      mean: 18.4
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.25
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -309,13 +344,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 56.8
+    contract_quality: 63.8
     developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 29.2
+    operational_transparency: 4.8
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -328,9 +363,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,7 +373,7 @@ score:
 screenshot: https://apis.io/screenshots/bored/bored-2026-06-20T173607.png
 security:
 - kind: domain-security
-  name: Bored Domain Security
+  name: Bored API Domain Security
   slug: bored-domain-security
   summary_line: TLSv1.3
 slug: bored

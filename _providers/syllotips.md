@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -59,6 +63,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.iubenda.com/privacy-policy/36175819
+- group: commercial
+  href: https://artifacts.apis.io/syllotips/terms/syllotips-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/syllotips-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/syllotips/privacy/syllotips-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/syllotips-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/syllotips/eligibility/syllotips-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/syllotips-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/syllotips/ai-preferences/syllotips-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/syllotips-ai-preferences.yml
 created: '2026-07-17'
 description: SylloTips is an enterprise AI platform, founded in Italy and backed by Techstars, that adds a continuous-improvement and reliability layer on top of RAG chatbots and planning agents. It captures a company's undocumented, expert knowledge through human-in-the-loop validation, turns validated expert answers into governed, reusable memory, and monitors AI agents for silent failures — confidently wrong answers, outdated citations, and unadmitted knowledge gaps — routing issues to the right experts. The platform is optimized for Microsoft 365, Azure, and enterprise identity, ships native connectors to existing tools and data systems, and integrates with 200+ apps via Zapier, AWS, and Pabbly Connect. SylloTips publishes no public developer API, OpenAPI specification, or developer portal; integration is delivered through those connectors and its Microsoft 365 / Teams application rather than a self-serve API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/syllotips.png
@@ -70,13 +94,24 @@ network: true
 overview: 'SylloTips is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Knowledge Management, Enterprise AI, and AI Agents.
 
 
-  SylloTips'' developer surface includes engineering blog, signup flow, and 3 more developer resources.'
-random_paper: 3
+  SylloTips'' developer surface includes engineering blog, signup flow, and 7 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 11.0
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.93
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -84,11 +119,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -96,15 +131,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 11.0
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -119,7 +155,7 @@ tags:
 - Enterprise AI
 - AI Agents
 - RAG
-- Human-in-the-Loop
+- Human-in-the-loop
 - Microsoft 365
 - IT Support
 - Customer Experience

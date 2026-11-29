@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -93,6 +97,31 @@ common:
   title: ''
   type: SignUp
   url: https://my.call-ruby.com/
+- group: commercial
+  href: https://artifacts.apis.io/ruby-receptionists/terms/ruby-receptionists-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ruby-receptionists-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ruby-receptionists/privacy/ruby-receptionists-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ruby-receptionists-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ruby-receptionists/eligibility/ruby-receptionists-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ruby-receptionists-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ruby-receptionists/ai-preferences/ruby-receptionists-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ruby-receptionists-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ruby-receptionists/data-license/ruby-receptionists-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ruby-receptionists-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Ruby Receptionists provides virtual receptionist services and does not expose a public API.
@@ -109,15 +138,15 @@ modified: '2026-10-28'
 name: Ruby Receptionists
 nav: Providers
 network: true
-overview: 'Ruby Receptionists is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Virtual Receptionist, Live Chat, 24-7-support, Small Business, and Call Answering.
+overview: 'Ruby Receptionists is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Virtual Receptionist, Live Chat, 24 7 Support, Small Business, and Call Answering.
 
 
-  Ruby Receptionists'' developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, and 7 more developer resources.'
+  Ruby Receptionists'' developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, and 12 more developer resources.'
 plans:
 - name: Ruby Receptionists Plans Pricing
   plan_count: 0
   slug: ruby-receptionists-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Ruby Receptionists Rate Limits
@@ -129,20 +158,31 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.8
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 18.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 19.0
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -151,7 +191,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.7
+  previous_composite: 20.1
   provenance:
     conformance: unknown
   regulatory:
@@ -159,10 +199,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -181,7 +221,7 @@ slug: ruby-receptionists
 tags:
 - Virtual Receptionist
 - Live Chat
-- 24-7-support
+- 24 7 Support
 - Small Business
 - Call Answering
 website: https://ruby.com/

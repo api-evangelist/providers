@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -85,6 +89,32 @@ apis:
   baseurl_source: declared
   description: Customer (organization) facing APIs
   name: Fasten Health Bridge API
+  phrasing_intents:
+  - id: getBridgeCatalog
+    intent: Look up supported healthcare institutions
+    question: Which healthcare institutions can I connect to through Fasten Connect?
+  - id: getBridgeCatalogExport
+    intent: Download the full Fasten Connect catalog
+    question: Where can I get every brand, portal and endpoint Fasten Connect supports in one download?
+  - id: postBridgeCatalogSearch
+    intent: Search supported healthcare institutions
+    question: How do I search supported institutions by name?
+  - id: getBridgeOrg
+    intent: Get information about my organization
+    question: What information is stored about my organization in Fasten Connect?
+  - id: getBridgeOrgConnectionByOrgConnectionId
+    intent: Check an organization connection
+    question: Is a patient's connection to their healthcare provider still active?
+  - id: postBridgeVaultConnectionRevoke
+    intent: Revoke TEFCA synthetic patient connections
+    question: How do I clear a TEFCA synthetic test patient's connections?
+  - id: getBridgeConnect
+    intent: Start a patient portal connection
+    question: How does a patient connect to their healthcare provider's portal?
+  - id: getBridgeReconnect
+    intent: Reconnect an existing patient authorization
+    question: How do I reconnect a patient whose authorization expired?
+  phrasing_ops: 12
   slug: fasten-health-bridge-api
 artifact_total: 22
 asyncapis:
@@ -329,6 +359,31 @@ common:
   title: ''
   type: Contact
   url: mailto:support@fastenhealth.com
+- group: commercial
+  href: https://artifacts.apis.io/fasten-health/terms/fasten-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fasten-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fasten-health/privacy/fasten-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fasten-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fasten-health/compliance/fasten-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fasten-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fasten-health/eligibility/fasten-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fasten-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fasten-health/data-license/fasten-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fasten-health-data-license.yml
 created: '2026-05-25'
 description: Fasten Health is a healthcare data interoperability company offering a unified medical record platform that gives patients and developers access to clinical data across the U.S. healthcare system. Fasten began as an open-source project — Fasten OnPrem, a self-hosted personal/family electronic medical record manager that ingests FHIR Bundles and is distributed under GPL-3.0 with 2.7k+ GitHub stars. The team then productized the connectivity layer as Fasten Connect, a commercial REST + FHIR API and Stitch client SDK suite that lets developers retrieve clinical records from 50,000+ healthcare systems and 60,000+ organizations including Epic, Cerner, MyChart, Kaiser Permanente, HCA, Ascension, Humana, and Medicare. Founded by engineers who lived through the fragmentation of health data firsthand and based in New York City, Fasten ships GPL/MIT/Apache 2.0 open source repos alongside the hosted Fasten Connect platform.
 finops:
@@ -345,18 +400,18 @@ modified: '2026-08-14'
 name: Fasten Health
 nav: Providers
 network: true
-overview: 'Fasten Health publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bridge API, and 10 more. Tagged areas include Healthcare, FHIR, Personal Health Record, Electronic Medical Record, and Health Data Interoperability.
+overview: 'Fasten Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Bridge API, and 10 more. Tagged areas include Healthcare, FHIR, Personal Health Record, Electronic Medical Record, and Health Data Interoperability.
 
 
   The Fasten Health catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fasten Health''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, signup flow, pricing, and 46 more developer resources.'
+  Fasten Health''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, signup flow, pricing, and 51 more developer resources.'
 plans:
 - name: Fasten Health Plans Pricing
   plan_count: 1
   slug: fasten-health-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Fasten Health Rate Limits
@@ -381,9 +436,26 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 62.0
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.69
+      facet: regulatory
+      mean: 12.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.98
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
@@ -391,18 +463,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 58.9
+    contract_quality: 58.7
     developer_ergonomics: 78.6
     discoverability: 64.3
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.0
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -418,9 +490,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

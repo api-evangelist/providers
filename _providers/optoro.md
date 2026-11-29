@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -49,8 +53,8 @@ agentic_access:
   summary_line: 32 operations · 23 acting
 api_count: 17
 apis:
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://catalogs.optiturn.com
+  baseurl_source: contract
   description: The Catalog Entry Updates API from Optoro — 1 operation(s) for catalog entry updates.
   name: Optoro Catalog Entry Updates API
   slug: optoro-catalog-entry-updates-api
@@ -84,8 +88,8 @@ apis:
   description: The External Bin Changes API from Optoro — 2 operation(s) for external bin changes.
   name: Optoro External Bin Changes API
   slug: optoro-external-bin-changes-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://facilities.optiturn.com
+  baseurl_source: contract
   description: The Facilities API from Optoro — 1 operation(s) for facilities.
   name: Optoro Facilities API
   slug: optoro-facilities-api
@@ -94,8 +98,8 @@ apis:
   description: The Final Dispositions API from Optoro — 1 operation(s) for final dispositions.
   name: Optoro Final Dispositions API
   slug: optoro-final-dispositions-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://orders.optiturn.com
+  baseurl_source: contract
   description: The Forward Orders API from Optoro — 1 operation(s) for forward orders.
   name: Optoro Forward Orders API
   slug: optoro-forward-orders-api
@@ -104,13 +108,13 @@ apis:
   description: The Inventory Receipt API from Optoro — 1 operation(s) for inventory receipt.
   name: Optoro Inventory Receipt API
   slug: optoro-inventory-receipt-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://drop-ship.optiturn.com
+  baseurl_source: contract
   description: The Listings API from Optoro — 2 operation(s) for listings.
   name: Optoro Listings API
   slug: optoro-listings-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://drop-ship.optiturn.com
+  baseurl_source: contract
   description: The Orders API from Optoro — 3 operation(s) for orders.
   name: Optoro Orders API
   slug: optoro-orders-api
@@ -129,8 +133,8 @@ apis:
   description: The Rmas API from Optoro — 1 operation(s) for rmas.
   name: Optoro Rmas API
   slug: optoro-rmas-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://drop-ship.optiturn.com
+  baseurl_source: contract
   description: The Shipments API from Optoro — 3 operation(s) for shipments.
   name: Optoro Shipments API
   slug: optoro-shipments-api
@@ -139,13 +143,13 @@ apis:
   description: The Sku API from Optoro — 1 operation(s) for sku.
   name: Optoro Sku API
   slug: optoro-sku-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://rtv.optiturn.com
+  baseurl_source: contract
   description: The Vendor Updates API from Optoro — 1 operation(s) for vendor updates.
   name: Optoro Vendor Updates API
   slug: optoro-vendor-updates-api
-- baseURL: https://auth.optiturn.com
-  baseurl_source: declared
+- baseURL: https://asn.optiturn.com
+  baseurl_source: contract
   description: The Asns API from Optoro — 2 operation(s) for asns.
   name: Optoro Asns API
   slug: optoro-asns-api
@@ -392,7 +396,7 @@ modified: '2026-08-26'
 name: Optoro
 nav: Providers
 network: true
-overview: 'Optoro publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog Entry Updates API, Dispositions API, Drop Shipment Cancellation API, and 18 more. Tagged areas include Returns Management, Reverse Logistics, Retail, Supply Chain, and E-Commerce.
+overview: 'Optoro publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Catalog Entry Updates API, Dispositions API, Drop Shipment Cancellation API, and 18 more. Tagged areas include Returns Management, Reverse Logistics, Retail, Supply Chain, and E-Commerce.
 
 
   The Optoro catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -403,7 +407,7 @@ plans:
 - name: Optoro Plans Pricing
   plan_count: 0
   slug: optoro-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Optoro Rate Limits
@@ -428,28 +432,51 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 63.6
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.43
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 57.2
+    contract_quality: 57.3
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -466,8 +493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

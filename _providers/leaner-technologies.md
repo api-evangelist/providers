@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,6 +112,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/leaner-technologies-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/leaner-technologies/privacy/leaner-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leaner-technologies-privacy-policy.yml
 created: '2026-07-17'
 description: 'Leaner Technologies (株式会社Leaner Technologies) is a Tokyo-based B2B SaaS company founded on February 22, 2019 by CEO Yusuke Ohira, operating under the mission "調達のスタンダードを刷新し続ける" (continuously renew the standard of procurement). It builds the "Leaner" (リーナー) cloud suite for corporate procurement and purchasing departments: Leaner購買 (purchasing), a purchase-to-pay system covering quotation, approval workflow, ordering, receiving and payment; Leaner sourcing, a quotation and sourcing workspace; Leaner Connect, an SRM supplier-relationship platform; plus procurement BPO and consulting services. The platform aggregates supplier and EC catalogs (including Amazon Business and MonotaRO) into cross-catalog search, and applies AI to classify purchasing data for indirect-spend visibility and cost optimization. The company holds ISMS ISO/IEC 27001:2013 / JIS Q 27001:2014 certification (registration JP21/080659, February 2021). Leaner publishes no public developer portal, API reference,
   or client SDKs as of this enrichment pass — its integration surface is delivered through partner catalog connections rather than a self-serve API program.'
@@ -120,13 +129,24 @@ network: true
 overview: 'Leaner Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Procurement, Purchasing, and Spend Management.
 
 
-  Leaner Technologies'' developer surface includes engineering blog, product news, pricing, and 13 more developer resources.'
-random_paper: 16
+  Leaner Technologies'' developer surface includes engineering blog, product news, pricing, and 14 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 11.5
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 12.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.15
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,12 +154,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
-    operational_transparency: 13.2
+    discoverability: 57.1
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -147,7 +167,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 11.5
+  previous_composite: 12.1
   provenance:
     conformance: first-party
   regulatory:
@@ -156,8 +176,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

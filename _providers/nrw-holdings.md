@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@NRW-Holdings
+- group: other
+  href: https://artifacts.apis.io/nrw-holdings/privacy/nrw-holdings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nrw-holdings-privacy-policy.yml
 created: '2026-10-22'
 description: NRW Holdings is an ASX-listed diversified products and services group that began in Western Australia in 1994. Its businesses (NRW Civil & Mining, Golding, Fredon, Primero, Action Drill & Blast, RCR Mining Technologies, DIAB Engineering, AES Equipment Solutions and OFI) deliver engineering, manufacturing, construction, operations and maintenance services across civil, mining services, mineral processing plants, materials handling, electrical & instrumentation, HVAC and building systems. Its website publishes no public developer API, documentation or developer portal.
 image: https://nrw.com.au/wp-content/uploads/2025/09/Bulk-Earthworks-NRW.jpg
@@ -110,33 +119,44 @@ network: true
 overview: 'NRW Holdings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Mining Services, Civil Engineering, and Engineering.
 
 
-  NRW Holdings'' developer surface includes support, YouTube channel, and 12 more developer resources.'
+  NRW Holdings'' developer surface includes support, YouTube channel, and 13 more developer resources.'
 plans:
-- name: Nrw Holdings Plans Pricing
+- name: NRW Holdings Plans Pricing
   plan_count: 0
   slug: nrw-holdings-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Nrw Holdings Rate Limits
+  name: NRW Holdings Rate Limits
   slug: nrw-holdings-rate-limits
 score:
   band: minimal
-  composite: 6.2
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 8.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.73
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
+    developer_ergonomics: 4.8
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -151,7 +171,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 8.2
+  previous_composite: 7.7
   provenance:
     mcp: unknown
   regulatory:
@@ -159,9 +179,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,7 +190,7 @@ score:
 screenshot: https://apis.io/screenshots/nrw-holdings/nrw-holdings-2026-11-03T140337.png
 security:
 - kind: domain-security
-  name: Nrw Holdings Domain Security
+  name: NRW Holdings Domain Security
   slug: nrw-holdings-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: nrw-holdings

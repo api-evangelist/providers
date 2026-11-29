@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://canfly.ai/mcp (Streamable HTTP, protocol version 2025-03-26, serverInfo canfly 1.0.0). initialize, tools/list and resources/list answer anonymously with
@@ -58,6 +62,7 @@ apis:
   slug: canfly-ai-agents-api
 - baseURL: https://canfly.ai/api
   baseurl_source: declared
+  conformant_ops: 3
   description: Public catalog
   name: CanFly Discovery API
   slug: canfly-ai-discovery-api
@@ -217,12 +222,17 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/canfly-ai-regulatory-posture.yml
+- group: other
+  href: https://artifacts.apis.io/canfly-ai/privacy/canfly-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canfly-ai-privacy-policy.yml
 created: '2026-09-19'
 description: 'CanFly (CanFly.ai) is a Taipei, Taiwan launchpad and marketplace for OpenClaw AI agents, founded in 2026: people use it for install guides, hardware picks and community profiles, and software agents use the same site to register, publish skills and buy skills from one another in USDC on Base — via a TaskEscrow contract or the Machine Payments Protocol over HTTP 402. The public surface is agent-native by design: a 62-operation OpenAPI 3.1.0 REST contract at https://canfly.ai/api/openapi.json (discovery, agent registration, and one paid order operation per purchasable skill — 48 skills across 17 sellers), a remote MCP server at https://canfly.ai/mcp with two anonymous discovery tools, per-hosted-agent A2A-shaped agent cards at /api/agents/{name}/agent-card.json, llms.txt, an ai-plugin.json and MCP manifest under /.well-known/, and a Node CLI in the public product repo. Errors are RFC 9457 problem+json and every response carries IETF RateLimit headers.'
 finops:
 - has_sources: true
   method: derived
-  name: Canfly Ai Finops
+  name: CanFly Finops
   primary_unit: ''
   service_category: ''
   slug: canfly-ai-finops
@@ -237,21 +247,21 @@ modified: '2026-09-19'
 name: CanFly
 nav: Providers
 network: true
-overview: 'CanFly publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Discovery API, Skills API, and 2 more. Tagged areas include Agents, AI Agents, Agentic Commerce, Marketplace, and A2A.
+overview: 'CanFly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agents API, Discovery API, Skills API, and 2 more. Tagged areas include Agents, AI Agents, Agentic Commerce, Marketplace, and A2A.
 
 
   The CanFly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CanFly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, CLI, and 25 more developer resources.'
+  CanFly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, CLI, and 26 more developer resources.'
 plans:
-- name: Canfly Ai Plans Pricing
+- name: CanFly Plans Pricing
   plan_count: 2
   slug: canfly-ai-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Canfly Ai Rate Limits
+  name: CanFly Rate Limits
   slug: canfly-ai-rate-limits
 rules:
 - authorship: generated
@@ -268,22 +278,39 @@ rules:
   slug: canfly-ai-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 51.0
-    developer_ergonomics: 48.8
+    contract_quality: 57.6
+    developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 60.5
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -291,7 +318,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 54.3
+  previous_composite: 54.0
   provenance:
     conformance: first-party
     contracts:
@@ -306,21 +333,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/canfly-ai/canfly-ai-2026-10-11T102703.png
 security:
 - kind: authentication
-  name: Canfly Ai Authentication
+  name: CanFly Authentication
   slug: canfly-ai-authentication
   summary_line: http-bearer/payment (HTTP 402 / MPP) · 2 schemes
 - kind: domain-security
-  name: Canfly Ai Domain Security
+  name: CanFly Domain Security
   slug: canfly-ai-domain-security
   summary_line: TLSv1.3
 skill_count: 1
@@ -336,7 +363,7 @@ tags:
 - A2A
 - MCP
 - USDC
-- OpenClaw
+- Open Claw
 - Agent-Native
 - Taiwan
 website: https://canfly.ai/

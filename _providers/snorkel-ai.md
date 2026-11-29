@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Snorkel Flow Python SDK (snorkelflow) drives the platform programmatically, connecting to a customer's Snorkel Flow instance via SnorkelFlowContext and an API key. The snorkelflow.client module wr
@@ -247,6 +251,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UC6MQ2p8gZFYdTLEV8cysE6Q
+- group: commercial
+  href: https://artifacts.apis.io/snorkel-ai/terms/snorkel-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snorkel-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snorkel-ai/privacy/snorkel-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snorkel-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snorkel-ai/eligibility/snorkel-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snorkel-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/snorkel-ai/data-license/snorkel-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snorkel-ai-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Snorkel says its SDK wraps a per-instance REST API, but it publishes no OpenAPI or other contract and documents only one HTTP endpoint (GET /audit-logs) verbatim, so the only contract is generated from that page.
@@ -266,7 +290,7 @@ description: Snorkel AI is a data-development / AI data platform built on the op
 finops:
 - has_sources: true
   method: generated
-  name: Snorkel Ai Finops
+  name: Snorkel AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: snorkel-ai-finops
@@ -277,21 +301,21 @@ modified: '2026-10-27'
 name: Snorkel AI
 nav: Providers
 network: true
-overview: 'Snorkel AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Snorkel Platform REST API, and 4 more. Tagged areas include Artificial Intelligence, Data Development, Programmatic Labeling, Weak Supervision, and Evaluation.
+overview: 'Snorkel AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Snorkel Platform REST API, and 4 more. Tagged areas include Artificial Intelligence, Data Development, Programmatic Labeling, Weak Supervision, and Evaluation.
 
 
   The Snorkel AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Snorkel AI''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, release notes, YouTube channel, and 33 more developer resources.'
+  Snorkel AI''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, release notes, YouTube channel, and 37 more developer resources.'
 plans:
-- name: Snorkel Ai Plans Pricing
+- name: Snorkel AI Plans Pricing
   plan_count: 0
   slug: snorkel-ai-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Snorkel Ai Rate Limits
+  name: Snorkel AI Rate Limits
   slug: snorkel-ai-rate-limits
 rules:
 - authorship: generated
@@ -307,24 +331,35 @@ rules:
     warn: 1
   slug: snorkel-ai-rules
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 36.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.63
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 11.1
-    developer_ergonomics: 48.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 37.2
+    contract_quality: 12.6
+    developer_ergonomics: 51.8
+    discoverability: 76.8
+    operational_transparency: 35.7
+  previous_composite: 39.6
   provenance:
     conformance: derived
     contracts:
@@ -339,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -350,19 +385,19 @@ score:
 screenshot: https://apis.io/screenshots/snorkel-ai/snorkel-ai-2026-09-02T160025.png
 security:
 - kind: authentication
-  name: Snorkel Ai Authentication
+  name: Snorkel AI Authentication
   slug: snorkel-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Snorkel Ai Domain Security
+  name: Snorkel AI Domain Security
   slug: snorkel-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Snorkel Ai Vulnerability Disclosure
+  name: Snorkel AI Vulnerability Disclosure
   slug: snorkel-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Snorkel Ai Trust Center
+  name: Snorkel AI Trust Center
   slug: snorkel-ai-trust-center
   summary_line: SOC 2, HIPAA
 skill_count: 1

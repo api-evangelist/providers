@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Provider-published Model Context Protocol server ("governance-hub") distributed as the npm package @credoai/governance-hub-mcp and run over stdio via npx. Grounds the Credo AI Claude Code Agent Skills
@@ -172,11 +176,6 @@ apis:
   slug: credo-ai-triggers-and-actions-api
 - baseURL: https://api.credo.ai/api/v2/{tenant}
   baseurl_source: declared
-  description: The use_case API from Credo AI — 1 operation(s) for use_case.
-  name: Credo AI Use Case API
-  slug: credo-ai-use-case-api
-- baseURL: https://api.credo.ai/api/v2/{tenant}
-  baseurl_source: declared
   description: Operations related to controls for a specific use case
   name: Credo AI Use Case Controls API
   slug: credo-ai-use-case-controls-api
@@ -245,17 +244,7 @@ apis:
   description: The relationship_types API from Credo AI — 2 operation(s) for relationship_types.
   name: Credo AI Relationship Types API
   slug: credo-ai-relationship-types-api
-- baseURL: https://api.credo.ai
-  baseurl_source: declared
-  description: The Audit Logs API from Credoai — 4 operation(s) for audit logs.
-  name: Credoai Audit Logs API
-  slug: credoai-audit-logs-api
-- baseURL: https://api.credo.ai
-  baseurl_source: declared
-  description: The Shadow AI API from Credoai — 6 operation(s) for shadow ai.
-  name: Credoai Shadow AI API
-  slug: credoai-shadow-ai-api
-artifact_total: 71
+artifact_total: 128
 collections:
 - collection_type: open
   name: Credo AI API
@@ -400,19 +389,219 @@ common:
   title: ''
   type: Blog
   url: https://www.credo.ai/blog/write-extend-export
+- group: commercial
+  href: https://artifacts.apis.io/credo-ai/terms/credo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/credo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/credo-ai/privacy/credo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/credo-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/credo-ai/compliance/credo-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/credo-ai-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/credo-ai/data-license/credo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/credo-ai-data-license.yml
 created: '2026-08-11'
 description: Credo AI is an enterprise AI governance, risk, and compliance platform used to discover, register, risk-classify, and continuously govern every AI model, application, agent, and third-party AI vendor an organization runs. The platform pairs an AI Registry (use cases, models, vendors, agents, shadow-AI discovery) with a policy engine that turns regulatory frameworks — the EU AI Act, NIST AI RMF, ISO/IEC 42001, NYC Local Law 144, Colorado SB21-169, OMB M-25 — into machine-enforced policy packs, controls, questionnaires, risk scenarios, and audit-ready evidence artifacts. Programmatic access is delivered through a multi-tenant JSON:API REST surface at api.credo.ai (300 operations across use cases, models, vendors, questionnaires, policy packs, policy controls, risks, tasks, teams, users, triggers, and Shadow AI), a first-party Python SDK (pycredoai) and TypeScript SDK (@credo-ai/sdk), and a published Claude Code plugin marketplace of eleven AI-governance Agent Skills backed by
   a gated Governance Intelligence Pro MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: Credo Ai Finops
+  name: Credo AI Finops
   primary_unit: ''
   service_category: ''
   slug: credo-ai-finops
   template: true
 image: https://cdn.prod.website-files.com/649d808ba8385965c74d94df/6a27d15ec3da571348386f01_OPENGRAPGH-light.png
 json_schemas:
+- name: AlertResponse
+  property_count: 2
+  slug: credo-ai-alert-response
+- name: AlertsResponse
+  property_count: 1
+  slug: credo-ai-alerts-response
+- name: Audit Log Filter Options Response
+  property_count: 2
+  slug: credo-ai-audit-log-filter-options-response
+- name: Audit Log Response
+  property_count: 1
+  slug: credo-ai-audit-log-response
+- name: Audit Logs Response
+  property_count: 2
+  slug: credo-ai-audit-logs-response
+- name: CommentThreadCreateRequest
+  property_count: 1
+  slug: credo-ai-comment-thread-create-request
+- name: CommentThreadsResponse
+  property_count: 2
+  slug: credo-ai-comment-threads-response
+- name: CustomFieldCreateRequest
+  property_count: 1
+  slug: credo-ai-custom-field-create-request
+- name: CustomFieldResponse
+  property_count: 2
+  slug: credo-ai-custom-field-response
+- name: CustomFieldUpdateRequest
+  property_count: 1
+  slug: credo-ai-custom-field-update-request
+- name: DomainCreateRequest
+  property_count: 1
+  slug: credo-ai-domain-create-request
+- name: DomainResponse
+  property_count: 2
+  slug: credo-ai-domain-response
+- name: EntityControlCookbookResponse
+  property_count: 2
+  slug: credo-ai-entity-control-cookbook-response
+- name: EntityControlEvidenceCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-control-evidence-create-request
+- name: EntityControlFileCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-control-file-create-request
+- name: EntityControlFilesResponse
+  property_count: 2
+  slug: credo-ai-entity-control-files-response
+- name: EntityControlTaskCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-control-task-create-request
+- name: EntityControlUpdateRequest
+  property_count: 1
+  slug: credo-ai-entity-control-update-request
+- name: EntityControlsAssignmentRequest
+  property_count: 2
+  slug: credo-ai-entity-controls-assignment-request
+- name: EntityFileCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-file-create-request
+- name: EntityFilesResponse
+  property_count: 2
+  slug: credo-ai-entity-files-response
+- name: EntityPolicyPackCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-policy-pack-create-request
+- name: EntityPolicyPackResponse
+  property_count: 2
+  slug: credo-ai-entity-policy-pack-response
+- name: EntityPolicyPackUpdateRequest
+  property_count: 1
+  slug: credo-ai-entity-policy-pack-update-request
+- name: EntityPolicyPacksResponse
+  property_count: 1
+  slug: credo-ai-entity-policy-packs-response
+- name: EntityReportAttestationRequestResponse
+  property_count: 2
+  slug: credo-ai-entity-report-attestation-request-response
+- name: EntityReportCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-report-create-request
+- name: EntityRiskClassificationResponse
+  property_count: 2
+  slug: credo-ai-entity-risk-classification-response
+- name: EntityRiskScenarioControlsResponse
+  property_count: 1
+  slug: credo-ai-entity-risk-scenario-controls-response
+- name: EntityRiskScenarioCreateRequest
+  property_count: 1
+  slug: credo-ai-entity-risk-scenario-create-request
+- name: EntityRiskScenarioResponse
+  property_count: 2
+  slug: credo-ai-entity-risk-scenario-response
+- name: EntityRiskScenarioUpdateRequest
+  property_count: 1
+  slug: credo-ai-entity-risk-scenario-update-request
+- name: EntityRiskScenariosResponse
+  property_count: 1
+  slug: credo-ai-entity-risk-scenarios-response
+- name: EntitySectionsAssignmentRequest
+  property_count: 2
+  slug: credo-ai-entity-sections-assignment-request
+- name: EntityTypesResponse
+  property_count: 2
+  slug: credo-ai-entity-types-response
+- name: EntityVersionsResponse
+  property_count: 2
+  slug: credo-ai-entity-versions-response
+- name: EvidenceResponse
+  property_count: 2
+  slug: credo-ai-evidence-response
+- name: EvidenceTypeResponse
+  property_count: 2
+  slug: credo-ai-evidence-type-response
+- name: EvidencesResponse
+  property_count: 1
+  slug: credo-ai-evidences-response
+- name: IntegrationCreateRequest
+  property_count: 1
+  slug: credo-ai-integration-create-request
+- name: IntegrationResponse
+  property_count: 2
+  slug: credo-ai-integration-response
+- name: IntegrationUpdateRequest
+  property_count: 1
+  slug: credo-ai-integration-update-request
+- name: IntegrationsResponse
+  property_count: 1
+  slug: credo-ai-integrations-response
+- name: ModelCreateRequest
+  property_count: 1
+  slug: credo-ai-model-create-request
+- name: ModelEvidenceCreateRequest
+  property_count: 1
+  slug: credo-ai-model-evidence-create-request
+- name: ModelUpdateRequest
+  property_count: 1
+  slug: credo-ai-model-update-request
+- name: ModelVendorLinksResponse
+  property_count: 2
+  slug: credo-ai-model-vendor-links-response
+- name: ModelsPageResponse
+  property_count: 2
+  slug: credo-ai-models-page-response
+- name: PolicyControlVersionCreateRequest
+  property_count: 1
+  slug: credo-ai-policy-control-version-create-request
+- name: PolicyControlVersionResponse
+  property_count: 2
+  slug: credo-ai-policy-control-version-response
+- name: PolicyControlVersionUpdateRequest
+  property_count: 1
+  slug: credo-ai-policy-control-version-update-request
+- name: TaskResource
+  property_count: 4
+  slug: credo-ai-task-resource
+- name: TasksResponse
+  property_count: 1
+  slug: credo-ai-tasks-response
+- name: TenantInfoResponse
+  property_count: 2
+  slug: credo-ai-tenant-info-response
+- name: TenantInfoUpdateRequest
+  property_count: 1
+  slug: credo-ai-tenant-info-update-request
+- name: UseCaseCommentResponse
+  property_count: 2
+  slug: credo-ai-use-case-comment-response
+- name: UseCaseCommentThreadCreateRequest
+  property_count: 1
+  slug: credo-ai-use-case-comment-thread-create-request
+- name: UseCaseCommentThreadResponse
+  property_count: 2
+  slug: credo-ai-use-case-comment-thread-response
+- name: UseCaseCommentThreadsResponse
+  property_count: 2
+  slug: credo-ai-use-case-comment-threads-response
+- name: UseCasesResponse
+  property_count: 2
+  slug: credo-ai-use-cases-response
 - name: AIEventBulkCreateRequest
   property_count: 2
   slug: credoai-aievent-bulk-create-request
@@ -440,21 +629,21 @@ modified: '2026-08-11'
 name: Credo AI
 nav: Providers
 network: true
-overview: 'Credo AI publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Audit Logs API, Comment Threads API, and 40 more. Tagged areas include Company, AI Governance, ai-risk-management, Responsible AI, and Compliance.
+overview: 'Credo AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Alerts API, Audit Logs API, Comment Threads API, and 37 more. Tagged areas include Company, AI Governance, AI Risk Management, Responsible AI, and Compliance.
 
 
   The Credo AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Credo AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 23 more developer resources.'
+  Credo AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 27 more developer resources.'
 plans:
-- name: Credo Ai Plans Pricing
+- name: Credo AI Plans Pricing
   plan_count: 0
   slug: credo-ai-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Credo Ai Rate Limits
+  name: Credo AI Rate Limits
   slug: credo-ai-rate-limits
 rules:
 - authorship: generated
@@ -471,35 +660,52 @@ rules:
   slug: credo-ai-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.37
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 41.5
+    artifact_dirs: 38
+    catalog_earned: 50.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 53.7
+    contract_quality: 66.2
     developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.4
+  previous_composite: 58.4
   provenance:
     conformance: first-party
     contracts:
       callable: 5.1
       derived: 0
-      marker_coverage: 48.1
-      total: 79
+      marker_coverage: 32.2
+      total: 118
     mcp: first-party
     skills: first-party
   regulatory:
@@ -508,28 +714,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 0.0
 screenshot: https://apis.io/screenshots/credo-ai/credo-ai-2026-08-17T080838.png
 security:
 - kind: authentication
-  name: Credo Ai Authentication
+  name: Credo AI Authentication
   slug: credo-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Credo Ai Domain Security
+  name: Credo AI Domain Security
   slug: credo-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Credo Ai Vulnerability Disclosure
+  name: Credo AI Vulnerability Disclosure
   slug: credo-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Credo Ai Trust Center
+  name: Credo AI Trust Center
   slug: credo-ai-trust-center
   summary_line: SOC 2 Type II
 skill_count: 11
@@ -560,7 +766,7 @@ slug: credo-ai
 tags:
 - Company
 - AI Governance
-- ai-risk-management
+- AI Risk Management
 - Responsible AI
 - Compliance
 - RegTech

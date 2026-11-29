@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Open Payments Agentic Access
+  name: CMS Open Payments Agentic Access
   operation_count: 8
   slug: open-payments-agentic-access
   summary_line: 8 operations
@@ -68,11 +72,13 @@ apis:
   slug: open-payments-download-api
 - baseURL: https://openpaymentsdata.cms.gov/api/1
   baseurl_source: declared
+  conformant_ops: 1
   description: DCAT-US dataset catalog and metadata.
   name: CMS Open Payments Metastore API
   slug: open-payments-metastore-api
 - baseURL: https://openpaymentsdata.cms.gov/api/1
   baseurl_source: declared
+  conformant_ops: 1
   description: Full-text and faceted dataset discovery.
   name: CMS Open Payments Search API
   slug: open-payments-search-api
@@ -144,7 +150,7 @@ description: CMS Open Payments is the U.S. federal transparency program (run by 
 finops:
 - has_sources: true
   method: generated
-  name: Open Payments Finops
+  name: CMS Open Payments Finops
   primary_unit: ''
   service_category: Government Open Data
   slug: open-payments-finops
@@ -155,7 +161,7 @@ modified: '2026-07-11'
 name: CMS Open Payments
 nav: Providers
 network: true
-overview: 'CMS Open Payments publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datastore Query API, Datastore SQL API, Download API, and 2 more. Tagged areas include Government Data, Healthcare, Open Data, Transparency, and Payments.
+overview: 'CMS Open Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Datastore Query API, Datastore SQL API, Download API, and 2 more. Tagged areas include Government Data, Healthcare, Open Data, Transparency, and Payments.
 
 
   The CMS Open Payments catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -163,13 +169,13 @@ overview: 'CMS Open Payments publishes 5 API contracts indexed on the [APIs.io](
 
   CMS Open Payments'' developer surface includes authentication, documentation, signup flow, and 6 more developer resources.'
 plans:
-- name: Open Payments Plans Pricing
+- name: CMS Open Payments Plans Pricing
   plan_count: 1
   slug: open-payments-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Open Payments Rate Limits
+  name: CMS Open Payments Rate Limits
   slug: open-payments-rate-limits
 rules:
 - authorship: generated
@@ -187,6 +193,17 @@ rules:
 score:
   band: thin
   composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 13.3
+      score: 5.9
+      weight: 0.15
+    base: 30.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.72
   coverage:
     artifact_dirs: 13
     catalog_earned: 46.5
@@ -196,12 +213,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 44.4
+    contract_quality: 48.4
     developer_ergonomics: 32.9
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 29.7
   provenance:
     agentic_access: derived
@@ -215,21 +232,22 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/open-payments/open-payments-2026-08-07T190513.png
 security:
 - kind: authentication
-  name: Open Payments Authentication
+  name: CMS Open Payments Authentication
   slug: open-payments-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Open Payments Domain Security
+  name: CMS Open Payments Domain Security
   slug: open-payments-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: open-payments

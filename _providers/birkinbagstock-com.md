@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Birkinbagstock Com Agentic Access
+  name: birkinbagstock-com Agentic Access
   operation_count: 20
   slug: birkinbagstock-com-agentic-access
   summary_line: 20 operations
@@ -48,66 +52,79 @@ api_count: 1
 apis:
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Alternatives API from birkinbagstock-com — 2 operation(s) for alternatives.
   name: birkinbagstock-com Alternatives API
   slug: birkinbagstock-com-alternatives-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auction Results API from birkinbagstock-com — 1 operation(s) for auction results.
   name: birkinbagstock-com Auction Results API
   slug: birkinbagstock-com-auction-results-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auctions API from birkinbagstock-com — 1 operation(s) for auctions.
   name: birkinbagstock-com Auctions API
   slug: birkinbagstock-com-auctions-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Buy API from birkinbagstock-com — 1 operation(s) for buy.
   name: birkinbagstock-com Buy API
   slug: birkinbagstock-com-buy-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Data API from birkinbagstock-com — 6 operation(s) for data.
   name: birkinbagstock-com Data API
   slug: birkinbagstock-com-data-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Freshness API from birkinbagstock-com — 1 operation(s) for freshness.
   name: birkinbagstock-com Freshness API
   slug: birkinbagstock-com-freshness-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Inventory API from birkinbagstock-com — 1 operation(s) for inventory.
   name: birkinbagstock-com Inventory API
   slug: birkinbagstock-com-inventory-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Listing API from birkinbagstock-com — 2 operation(s) for listing.
   name: birkinbagstock-com Listing API
   slug: birkinbagstock-com-listing-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Merchants API from birkinbagstock-com — 1 operation(s) for merchants.
   name: birkinbagstock-com Merchants API
   slug: birkinbagstock-com-merchants-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The News API from birkinbagstock-com — 1 operation(s) for news.
   name: birkinbagstock-com News API
   slug: birkinbagstock-com-news-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Recommend API from birkinbagstock-com — 1 operation(s) for recommend.
   name: birkinbagstock-com Recommend API
   slug: birkinbagstock-com-recommend-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Services API from birkinbagstock-com — 1 operation(s) for services.
   name: birkinbagstock-com Services API
   slug: birkinbagstock-com-services-api
 - baseURL: https://birkinbagstock.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from birkinbagstock-com — 1 operation(s) for .well known.
   name: birkinbagstock-com .well Known API
   slug: birkinbagstock-com-well-known-api
@@ -194,6 +211,16 @@ common:
   title: ''
   type: Website
   url: https://birkinbagstock.com/
+- group: commercial
+  href: https://artifacts.apis.io/birkinbagstock-com/terms/birkinbagstock-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/birkinbagstock-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/birkinbagstock-com/privacy/birkinbagstock-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/birkinbagstock-com-privacy-policy.yml
 created: '2026-11-02'
 description: BirkinBagStock operates an online marketplace that lists authenticated new and pre‑owned Hermès Birkin bags from 143 luxury resellers. It provides tools such as AI‑powered search, price guides, market reports, and a direct seller‑to‑buyer listing service for owners to sell their bags. The site targets collectors and buyers seeking verified Birkin inventory and market data.
 image: https://birkinbagstock.com/og/home.png
@@ -206,14 +233,14 @@ modified: '2026-11-02'
 name: birkinbagstock-com
 nav: Providers
 network: true
-overview: 'birkinbagstock-com publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alternatives API, Auction Results API, Auctions API, and 10 more. Tagged areas include Luxury Resale, Marketplace, Authentication, Price Index, and Bag Marketplace.
+overview: 'birkinbagstock-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Alternatives API, Auction Results API, Auctions API, and 10 more. Tagged areas include Luxury Resale, Marketplace, Authentication, Price Index, and Bag Marketplace.
 
 
   The birkinbagstock-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  birkinbagstock-com''s developer surface includes pricing, engineering blog, getting-started guide, API reference, and 14 more developer resources.'
-random_paper: 1
+  birkinbagstock-com''s developer surface includes pricing, engineering blog, getting-started guide, API reference, and 16 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -228,22 +255,35 @@ rules:
     warn: 2
   slug: birkinbagstock-com-rules
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 33.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.59
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 38.9
-    developer_ergonomics: 15.5
-    discoverability: 65.8
+    contract_quality: 44.4
+    developer_ergonomics: 31.0
+    discoverability: 76.7
     operational_transparency: 0.0
+  previous_composite: 33.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -258,16 +298,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Birkinbagstock Com Domain Security
+  name: birkinbagstock-com Domain Security
   slug: birkinbagstock-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: birkinbagstock-com

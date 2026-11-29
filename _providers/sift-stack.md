@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The gRPC contract that is Sift's primary API — 51 services and 330 RPCs defined across 66 proto3 files published under MIT in the sift-stack/sift monorepo, including the bidirectional streaming ingest
@@ -438,6 +442,26 @@ common:
   title: ''
   type: Plans
   url: plans/sift-stack-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/sift-stack/terms/sift-stack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sift-stack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sift-stack/privacy/sift-stack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sift-stack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sift-stack/eligibility/sift-stack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sift-stack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sift-stack/ai-preferences/sift-stack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sift-stack-ai-preferences.yml
 created: '2026-08-27'
 description: 'Sift (siftstack.com) is a unified observability platform for mission-critical hardware — the telemetry layer for rockets, aircraft, robots, energy systems and autonomous vehicles. Founded by former SpaceX engineers Austin Spiegel and Karthik Gollapudi and headquartered in Marina del Rey, California, Sift ingests, stores and analyzes high-rate, high-cardinality sensor data, then layers automated rule-based anomaly detection, run-to-run comparison and certification-ready reporting on top of it. The product surface is unusually complete for a company this size: a 343-operation REST API transcoded from 330 gRPC RPCs across 66 MIT-licensed .proto files, first-party Python, Rust, Go, C++ and LabVIEW clients, a sift-cli binary, outbound HMAC-signed webhooks, and a Grafana datasource. It is also one of the more agent-ready providers in the catalog — it publishes an A2A agent card, an Agent Skill, llms.txt on two hosts, an anonymous remote MCP documentation server, and a second MCP
   server that ships inside the CLI and talks to a customer''s own Sift environment. Deployment spans SaaS, private cloud, on-premises, airgapped and AWS GovCloud, backed by SOC 2 Type II, NIST SP 800-171 and ITAR compliance.'
@@ -459,18 +483,18 @@ modified: '2026-08-27'
 name: Sift Stack
 nav: Providers
 network: true
-overview: 'Sift Stack publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotation Log Service API, Annotation Service API, Asset Service API, and 44 more. Tagged areas include Observability, Telemetry, Aerospace, Defense, and Robotics.
+overview: 'Sift Stack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Annotation Log Service API, Annotation Service API, Asset Service API, and 44 more. Tagged areas include Observability, Telemetry, Aerospace, Defense, and Robotics.
 
 
   The Sift Stack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sift Stack''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, FAQ, and 28 more developer resources.'
+  Sift Stack''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, FAQ, and 32 more developer resources.'
 plans:
 - name: Sift Stack Plans Pricing
   plan_count: 0
   slug: sift-stack-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Sift Stack Rate Limits
@@ -490,22 +514,39 @@ rules:
   slug: sift-stack-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 56.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.59
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 13.6
     contract_quality: 60.5
     developer_ergonomics: 73.1
     discoverability: 75.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -513,7 +554,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.0
+  previous_composite: 60.6
   provenance:
     conformance: first-party
     contracts:
@@ -529,8 +570,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -577,7 +618,6 @@ tags:
 - Energy
 - Autonomous Vehicles
 - Machine Data
-- Agent Ready
 - A2A
 website: https://www.siftstack.com/
 ---

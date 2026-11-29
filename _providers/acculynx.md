@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
-  name: Acculynx Agentic Access
+  name: AccuLynx Agentic Access
   operation_count: 127
   slug: acculynx-agentic-access
   summary_line: 127 operations · 38 acting
@@ -53,76 +57,299 @@ apis:
   baseurl_source: declared
   description: The accuLynxCommon API from AccuLynx — 5 operation(s) for acculynxcommon.
   name: AccuLynx Accu Lynx Common API
+  phrasing_intents:
+  - id: getAccuLynxUnitsOfMeasure
+    intent: List units of measure
+    question: What units of measure does AccuLynx support for product weights and sizes?
+  - id: getAccuLynxCountries
+    intent: List supported countries
+    question: Which countries does AccuLynx support?
+  - id: getAccuLynxCountry
+    intent: Get a supported country
+    question: What states are in a particular country?
+  - id: getAccuLynxStates
+    intent: List states in a country
+    question: What states are available in a given country?
+  - id: getAccuLynxState
+    intent: Get a state in a country
+    question: Can I look up one state by its ID within a country?
+  phrasing_ops: 5
   slug: acculynx-acculynxcommon-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage company calendars and their appointments.
   name: AccuLynx Calendar API
+  phrasing_intents:
+  - id: getCalendars
+    intent: List a location's calendars
+    question: Which calendars are set up for my location?
+  - id: getAppointments
+    intent: List appointments on a calendar
+    question: What appointments are scheduled on a calendar between two dates?
+  - id: getAppointmentById
+    intent: Get one appointment's details
+    question: What are the details of a single appointment on a calendar?
+  phrasing_ops: 3
   slug: acculynx-calendar-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage company-level configuration, including job file settings, lead sources, workflow milestones, account types, and payment methods.
   name: AccuLynx Company API
+  phrasing_intents:
+  - id: getCompanySettings
+    intent: Get company settings
+    question: What settings are configured for my company location?
+  - id: getCompanySettingsCustomFields
+    intent: List custom field definitions
+    question: What custom fields are defined for contacts and jobs?
+  - id: getCompanyDocumentFolders
+    intent: List document folders
+    question: What document folders are set up for the company?
+  - id: getInsuranceCompanies
+    intent: List insurance companies
+    question: Which insurance companies are configured for the company?
+  - id: getCompanySettingsJobSettingsJobCategories
+    intent: List job categories
+    question: What job categories are defined for the company?
+  - id: getPhotoVideoTags
+    intent: List photo and video tags
+    question: What photo and video tags are available?
+  - id: getCompanySettingsJobSettingsTradeTypes
+    intent: List trade types
+    question: What trade types are configured for the company?
+  - id: getCompanySettingsJobSettingsWorkTypes
+    intent: List work types
+    question: What work types are defined for the company?
+  phrasing_ops: 17
   slug: acculynx-company-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage contacts and their associated phone numbers, email addresses, notes, logs, and job relationships.
   name: AccuLynx Contacts API
+  phrasing_intents:
+  - id: getContacts
+    intent: List contacts
+    question: How do I list all the contacts in my company?
+  - id: postContacts
+    intent: Create a contact
+    question: How do I add a new contact with a company name and job title?
+  - id: getContactTypes
+    intent: List contact types
+    question: What contact types are available for my company?
+  - id: postContactSearch
+    intent: Search contacts by name and date range
+    question: How do I find contacts created between two dates?
+  - id: getContact
+    intent: Get a contact by ID
+    question: How do I look up one contact's details by ID?
+  - id: getContactCustomFields
+    intent: List a contact's custom fields
+    question: How do I see all the custom fields set on a contact?
+  - id: PutContactCustomFields
+    intent: Update many custom fields on a contact
+    question: How do I update several custom field values on a contact at once?
+  - id: getContactCustomFieldById
+    intent: Get one custom field on a contact
+    question: How do I read a single custom field value for a contact?
+  phrasing_ops: 18
   slug: acculynx-contacts-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Verify API availability and connectivity.
   name: AccuLynx Diagnostics API
+  phrasing_intents:
+  - id: getPing
+    intent: Check that the API server is responsive
+    question: Is the AccuLynx API server up and responding right now?
+  phrasing_ops: 1
   slug: acculynx-diagnostics-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage estimates and their sections and line items.
   name: AccuLynx Estimates API
+  phrasing_intents:
+  - id: getEstimates
+    intent: List estimates for the current location
+    question: What estimates have been created at my current location?
+  - id: getEstimateById
+    intent: Get one estimate
+    question: How do I pull up a single estimate by its ID?
+  - id: getEstimateSections
+    intent: List sections of an estimate
+    question: What sections make up a given estimate?
+  - id: getEstimateSectionById
+    intent: Get one section of an estimate
+    question: How do I read a single section of an estimate?
+  - id: getEstimateSectionItems
+    intent: List items in an estimate section
+    question: What line items are in a particular section of an estimate?
+  - id: getEstimateSectionItem
+    intent: Get one item in an estimate section
+    question: How do I read a single line item inside an estimate section?
+  phrasing_ops: 6
   slug: acculynx-estimates-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage financial records, worksheets, worksheet items, and amendments for a job.
   name: AccuLynx Financials API
+  phrasing_intents:
+  - id: getFinancialsByFinancialId
+    intent: Get a financial record
+    question: Can I fetch a financial record with its worksheet and amendments?
+  - id: getWorksheetAmendmentsById
+    intent: List amendments on a financial
+    question: Which amendments have been made to a financial record?
+  - id: getWorksheetAmendmentById
+    intent: Get one financial amendment
+    question: Can I read a single amendment on a financial record?
+  - id: getWorksheetById
+    intent: Get a financial's worksheet
+    question: Can I pull the worksheet for a financial record?
+  - id: postWorksheetSectionItem
+    intent: Add an item to a financial worksheet
+    question: How do I add a line item to a worksheet?
+  phrasing_ops: 5
   slug: acculynx-financials-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage invoice records.
   name: AccuLynx Invoices API
+  phrasing_intents:
+  - id: getInvoiceById
+    intent: Get an invoice
+    question: Can I fetch one invoice by its ID?
+  phrasing_ops: 1
   slug: acculynx-invoices-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage jobs and their associated data, including address, contacts, custom fields, financials, history, insurance, measurements, messages, milestones, payments, and representatives.
   name: AccuLynx Jobs API
+  phrasing_intents:
+  - id: getJobs
+    intent: List jobs
+    question: How do I list all jobs in a date range?
+  - id: createJob
+    intent: Create a new job
+    question: How do I create a new job from a contact?
+  - id: getJobExternalReferences
+    intent: Get external references for a job
+    question: How do I find the project a job is linked to in an external system?
+  - id: postCreateJobExternalReference
+    intent: Link a job to an external project
+    question: How do I link an AccuLynx job to a project in another system?
+  - id: searchJobs
+    intent: Search jobs by text or location
+    question: How do I find jobs that mention a keyword?
+  - id: getJob
+    intent: Get a job's details
+    question: How do I view the details of one job?
+  - id: getAccountingIntegrationsSyncChangesForJob
+    intent: Check a job's accounting sync status
+    question: Has the accounting integration synced changes for this job?
+  - id: putJobLocationAddress
+    intent: Update a job's address
+    question: How do I update the address on a job?
+  phrasing_ops: 52
   slug: acculynx-jobs-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage lead records and their history.
   name: AccuLynx Leads API
+  phrasing_intents:
+  - id: getLeadHistory
+    intent: Get the action history for a lead
+    question: What has happened to a lead over time?
+  phrasing_ops: 1
   slug: acculynx-leads-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage scheduled report instances and their recipients.
   name: AccuLynx Reports API
+  phrasing_intents:
+  - id: getReportsByInstanceInstanceRunsByScheduleId
+    intent: List runs of a scheduled report
+    question: How do I see every time a scheduled report has run?
+  - id: getReportLatestInstance
+    intent: Get the latest run of a scheduled report
+    question: What was the most recent result of a scheduled report?
+  - id: getReportByInstanceId
+    intent: Get a scheduled report run
+    question: How do I fetch one specific run of a scheduled report?
+  - id: getReportsRecipientsByInstanceId
+    intent: List recipients of a scheduled report run
+    question: Who received a scheduled report run?
+  - id: getReportInstaceRecipientById
+    intent: Get one recipient of a scheduled report run
+    question: How do I look up a single recipient of a scheduled report run?
+  phrasing_ops: 5
   slug: acculynx-reports-api
 - baseURL: https://api.acculynx.com/webhooks/v2
   baseurl_source: declared
   description: Subscription related endpoints
   name: AccuLynx Subscriptions API
+  phrasing_intents:
+  - id: getSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up for my company?
+  - id: postSubscription
+    intent: Create a webhook subscription
+    question: How do I get webhook events sent to my server when a customer is added?
+  - id: getSubscription
+    intent: Get a webhook subscription
+    question: What topics and status does a specific webhook subscription have?
+  - id: updateSubscription
+    intent: Update a webhook subscription
+    question: Can I change the technical contact email on an existing webhook subscription?
+  - id: deleteSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop webhook events from being sent to a URL I no longer use?
+  - id: postSendTestEvent
+    intent: Send a test event to a webhook
+    question: How can I check that my webhook endpoint is receiving events?
+  phrasing_ops: 6
   slug: acculynx-subscriptions-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage insurance supplement claims and their associated items and notations.
   name: AccuLynx Supplements API
+  phrasing_intents:
+  - id: getFinancialsSupplementsForCompany
+    intent: List supplements for a job
+    question: Which supplements were added to a job?
+  - id: getSupplementById
+    intent: Get a supplement
+    question: What is in a particular supplement?
+  - id: getFinancialsSupplementItemCollection
+    intent: List items in a supplement
+    question: What items make up a supplement?
+  - id: getFinancialsSupplementNotationCollection
+    intent: List notations on a supplement
+    question: What notes are on a supplement?
+  phrasing_ops: 4
   slug: acculynx-supplements-api
 - baseURL: https://api.acculynx.com/webhooks/v2
   baseurl_source: declared
   description: Topics related endpoints
   name: AccuLynx Topics API
+  phrasing_intents:
+  - id: getTopics
+    intent: List webhook topics
+    question: Which webhook topics can I subscribe to?
+  phrasing_ops: 1
   slug: acculynx-topics-api
 - baseURL: https://api.acculynx.com/api/v2
   baseurl_source: declared
   description: Manage user accounts within the company.
   name: AccuLynx Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List company users
+    question: Who are the users in my company?
+  - id: getUser
+    intent: Get a company user
+    question: What are the details of one user?
+  phrasing_ops: 2
   slug: acculynx-users-api
 - baseURL: https://api.acculynx.com/webhooks/v2
   baseurl_source: declared
@@ -283,6 +510,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://acculynx.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/acculynx/privacy/acculynx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acculynx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acculynx/compliance/acculynx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/acculynx-compliance.yml
 coverage:
   checked: '2026-10-28'
   detail: The provider’s website offers only HTML pages without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -479,21 +716,21 @@ modified: '2026-10-28'
 name: AccuLynx
 nav: Providers
 network: true
-overview: 'AccuLynx publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accu Lynx Common API, Calendar API, Company API, and 13 more. Tagged areas include Company, Roofing, CRM, Software-as-a-Service, and Construction.
+overview: 'AccuLynx publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accu Lynx Common API, Calendar API, Company API, and 13 more. Tagged areas include Company, Roofing, CRM, Software-as-a-Service, and Construction.
 
 
   The AccuLynx catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AccuLynx''s developer surface includes changelog, API reference, documentation, authentication, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
+  AccuLynx''s developer surface includes changelog, API reference, documentation, authentication, getting-started guide, pricing, engineering blog, and 27 more developer resources.'
 plans:
-- name: Acculynx Plans Pricing
+- name: AccuLynx Plans Pricing
   plan_count: 0
   slug: acculynx-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Acculynx Rate Limits
+  name: AccuLynx Rate Limits
   slug: acculynx-rate-limits
 rules:
 - authorship: generated
@@ -510,29 +747,46 @@ rules:
   slug: acculynx-rules
 score:
   band: strong
-  composite: 54.6
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.64
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 83.3
-    developer_ergonomics: 38.7
-    discoverability: 64.3
-    operational_transparency: 68.4
+    contract_quality: 85.8
+    developer_ergonomics: 56.5
+    discoverability: 75.0
+    operational_transparency: 78.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.7
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -548,21 +802,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0
 screenshot: https://apis.io/screenshots/acculynx/acculynx-2026-11-03T120202.png
 security:
 - kind: authentication
-  name: Acculynx Authentication
+  name: AccuLynx Authentication
   slug: acculynx-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Acculynx Domain Security
+  name: AccuLynx Domain Security
   slug: acculynx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

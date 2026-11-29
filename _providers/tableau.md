@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: verified
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 50.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -89,68 +93,298 @@ apis:
   baseurl_source: declared
   description: Sign in and sign out of Tableau Server or Tableau Cloud. You must sign in to obtain an authentication token before calling other methods.
   name: Tableau Authentication API
+  phrasing_intents:
+  - id: signIn
+    intent: Sign in to a site
+    question: How do I get an authentication token for a site on Tableau Server?
+  - id: signOut
+    intent: Sign out of the current session
+    question: How do I invalidate my current authentication token?
+  - id: switchSite
+    intent: Switch to another site on the same server
+    question: How do I switch to a different site without logging in again?
+  phrasing_ops: 3
   slug: tableau-authentication-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Publish, query, update, delete, and download data sources. Data sources define the connection to data and can be shared across multiple workbooks.
   name: Tableau Data Sources API
+  phrasing_intents:
+  - id: queryDataSources
+    intent: List published data sources on a site
+    question: Which published data sources live on my Tableau site?
+  - id: queryDataSource
+    intent: Get a published data source
+    question: What are the details of one published data source?
+  - id: updateDataSource
+    intent: Change a data source's owner, project or certification
+    question: How do I reassign a published data source to a different owner or project?
+  - id: deleteDataSource
+    intent: Delete a published data source
+    question: How do I delete a published data source from a site?
+  - id: downloadDataSource
+    intent: Download a published data source as a .tdsx file
+    question: How do I download a published data source to my computer?
+  - id: queryDataSourceConnections
+    intent: List a data source's data connections
+    question: Which databases or files does a published data source connect to?
+  - id: getDataSourceRevisions
+    intent: List a data source's revisions
+    question: What revisions exist for a published data source?
+  - id: queryDataSourceTags
+    intent: List tags on a data source
+    question: Which tags are applied to a published data source?
+  phrasing_ops: 11
   slug: tableau-data-sources-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Add and remove content items from a user's list of favorites, including workbooks, views, data sources, projects, and flows.
   name: Tableau Favorites API
+  phrasing_intents:
+  - id: getFavorites
+    intent: List a user's favorites
+    question: Which workbooks, views and data sources has a user starred?
+  - id: addFavorites
+    intent: Add items to a user's favorites
+    question: How do I star a workbook or view for a user?
+  phrasing_ops: 2
   slug: tableau-favorites-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Create, update, delete, and query groups. Groups are collections of users that simplify permission management.
   name: Tableau Groups API
+  phrasing_intents:
+  - id: queryGroups
+    intent: List groups on a site
+    question: Which groups exist on my Tableau site?
+  - id: createGroup
+    intent: Create a group on a site
+    question: How do I create a new group for site members?
+  - id: updateGroup
+    intent: Rename or reconfigure a group
+    question: Can I rename an existing group?
+  - id: deleteGroup
+    intent: Delete a group from a site
+    question: How do I remove a group from my site?
+  - id: getGroupMembers
+    intent: List users in a group
+    question: Who are the members of a particular group?
+  - id: addUserToGroup
+    intent: Add a user to a group
+    question: How do I add a user to a group?
+  - id: removeUserFromGroup
+    intent: Remove a user from a group
+    question: How do I take a user out of a group?
+  phrasing_ops: 7
   slug: tableau-groups-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Query and cancel background jobs on a site, including extract refreshes, subscriptions, and flow runs.
   name: Tableau Jobs API
+  phrasing_intents:
+  - id: queryJobs
+    intent: List active background jobs on a site
+    question: Which background jobs are still running on my site?
+  - id: queryJob
+    intent: Get status of one background job
+    question: Has a particular background job finished?
+  - id: cancelJob
+    intent: Cancel a background job
+    question: Can I stop a long-running background job?
+  phrasing_ops: 3
   slug: tableau-jobs-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Query and set permissions on content items including workbooks, data sources, projects, views, and flows.
   name: Tableau Permissions API
+  phrasing_intents:
+  - id: queryWorkbookPermissions
+    intent: List a workbook's permissions
+    question: Who has access to a particular workbook?
+  - id: addWorkbookPermissions
+    intent: Set permissions on a workbook
+    question: How do I give a user or group access to a workbook?
+  - id: queryDataSourcePermissions
+    intent: List a data source's permissions
+    question: Who has access to a data source?
+  - id: addDataSourcePermissions
+    intent: Set permissions on a data source
+    question: How do I give a user or group access to a data source?
+  - id: queryDefaultWorkbookPermissions
+    intent: Get a project's default workbook permissions
+    question: What permissions do new workbooks in a project get by default?
+  phrasing_ops: 5
   slug: tableau-permissions-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Create, update, delete, and query projects. Projects are containers for organizing workbooks, data sources, and other content on a site.
   name: Tableau Projects API
+  phrasing_intents:
+  - id: queryProjects
+    intent: List projects on a site
+    question: What projects exist on my site?
+  - id: createProject
+    intent: Create a project on a site
+    question: How do I create a new project on a site?
+  - id: updateProject
+    intent: Rename or reorganize a project
+    question: Can I rename a project or change its description?
+  - id: deleteProject
+    intent: Delete a project and its contents
+    question: What happens to the workbooks and data sources inside a project when I delete it?
+  - id: queryDefaultWorkbookPermissions
+    intent: Get default workbook permissions for a project
+    question: What default permissions apply to workbooks in a project?
+  phrasing_ops: 5
   slug: tableau-projects-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Create, update, delete, and query schedules for extract refreshes and subscriptions on Tableau Server.
   name: Tableau Schedules API
+  phrasing_intents:
+  - id: querySchedules
+    intent: List extract refresh and subscription schedules
+    question: Which extract refresh and subscription schedules exist on my server?
+  phrasing_ops: 1
   slug: tableau-schedules-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Manage sites on Tableau Server. A site is a collection of users, groups, projects, workbooks, data sources, and other resources.
   name: Tableau Sites API
+  phrasing_intents:
+  - id: querySites
+    intent: List sites on the server
+    question: Which sites exist on my Tableau Server?
+  - id: createSite
+    intent: Create a site
+    question: How do I create a new site on Tableau Server?
+  - id: querySite
+    intent: Get a site's details
+    question: What are the settings of a specific site?
+  - id: updateSite
+    intent: Update a site's settings
+    question: How do I rename a site or change its URL namespace?
+  - id: deleteSite
+    intent: Delete a site
+    question: What happens to content when I delete a site?
+  phrasing_ops: 5
   slug: tableau-sites-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Create, update, delete, and query subscriptions. Subscriptions deliver snapshots of views to users on a schedule.
   name: Tableau Subscriptions API
+  phrasing_intents:
+  - id: querySubscriptions
+    intent: List subscriptions on a site
+    question: Which email subscriptions are set up on my Tableau site?
+  - id: createSubscription
+    intent: Subscribe a user to a view or workbook
+    question: How do I email a workbook or view to a user on a schedule?
+  - id: querySubscription
+    intent: Get a subscription
+    question: What schedule and recipient does a specific subscription use?
+  - id: updateSubscription
+    intent: Change a subscription's schedule or content
+    question: How do I change the schedule of an existing subscription?
+  - id: deleteSubscription
+    intent: Delete a subscription
+    question: How do I stop a scheduled subscription?
+  phrasing_ops: 5
   slug: tableau-subscriptions-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Add, update, remove, and query users on a site. Users are individuals who can sign in to Tableau Server or Tableau Cloud.
   name: Tableau Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users on a site
+    question: Who are the users on my Tableau site?
+  - id: addUserToSite
+    intent: Add an existing user to a site
+    question: How do I add a user who already exists to a site?
+  - id: queryUser
+    intent: Get a user on a site
+    question: What are the details of a user on my site?
+  - id: updateUser
+    intent: Update a user on a site
+    question: How do I change a user's name or email on a site?
+  - id: removeUserFromSite
+    intent: Remove a user from a site
+    question: How do I remove a user from a site?
+  - id: queryWorkbooksForUser
+    intent: List workbooks a user owns or can view
+    question: Which workbooks does a particular user own or have read access to?
+  - id: getGroupMembers
+    intent: List members of a group
+    question: Who are the members of a group on my site?
+  - id: addUserToGroup
+    intent: Add a user to a group
+    question: How do I add a user to a group?
+  phrasing_ops: 9
   slug: tableau-users-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Query views and download view images or data. Views are the individual sheets, dashboards, or stories within a workbook.
   name: Tableau Views API
+  phrasing_intents:
+  - id: queryViewsForWorkbook
+    intent: List views in a workbook
+    question: Which worksheets are in a particular workbook?
+  - id: queryViewsForSite
+    intent: List views across a site
+    question: What views exist across my whole site?
+  - id: queryViewById
+    intent: Get a view's details
+    question: Who owns a specific view and which project is it in?
+  - id: queryViewImage
+    intent: Render a view as a PNG image
+    question: Can I get a PNG screenshot of a view at a given resolution?
+  - id: queryViewData
+    intent: Extract the data behind a view
+    question: How do I download the underlying data a Tableau view is built on?
+  - id: queryViewPDF
+    intent: Render a view as a PDF
+    question: Can I print a view as a PDF?
+  - id: queryViewPreviewImage
+    intent: Get a view's thumbnail
+    question: What does a view's thumbnail look like?
+  - id: getRecommendationsForViews
+    intent: Get views recommended for a user
+    question: Which views does Tableau recommend for a user based on their history?
+  phrasing_ops: 8
   slug: tableau-views-api
 - baseURL: https://[server]/api/[api-version]
   baseurl_source: declared
   description: Publish, query, update, delete, and download workbooks. Workbooks contain one or more views (sheets, dashboards, or stories) and can connect to one or more data sources.
   name: Tableau Workbooks API
+  phrasing_intents:
+  - id: queryWorkbooksForSite
+    intent: List workbooks on a site
+    question: Which workbooks exist on my Tableau site?
+  - id: queryWorkbook
+    intent: Get a workbook's details
+    question: What views and tags does a particular workbook have?
+  - id: updateWorkbook
+    intent: Change a workbook's owner or project
+    question: How do I move a workbook to a different project?
+  - id: deleteWorkbook
+    intent: Delete a workbook and its views
+    question: What happens to a workbook's views when I delete it?
+  - id: queryWorkbookConnections
+    intent: List a workbook's data connections
+    question: Which data sources does a workbook connect to?
+  - id: downloadWorkbook
+    intent: Download a workbook as .twb or .twbx
+    question: How do I download a workbook to edit it locally?
+  - id: queryWorkbookPreviewImage
+    intent: Get a workbook's thumbnail
+    question: Can I get a thumbnail image of a workbook?
+  - id: queryViewsForWorkbook
+    intent: List the views in a workbook
+    question: What views are in a workbook?
+  phrasing_ops: 16
   slug: tableau-workbooks-api
-artifact_total: 377
+artifact_total: 378
 collections:
 - collection_type: postman
   name: Tableau REST Authentication API
@@ -234,6 +468,86 @@ collections:
   name: Tableau REST Authentication Workbooks API
   slug: open-tableau-workbooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tableau/rules/tableau-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tableau-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/rules/tableau-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tableau-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/rules/tableau-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tableau-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/json-ld/tableau-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tableau-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tableau/vocabulary/tableau-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tableau-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/data-model/tableau-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tableau-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/conventions/tableau-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tableau-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/lifecycle/tableau-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/tableau-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/errors/tableau-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tableau-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/errors/tableau-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tableau-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tableau/conformance/tableau-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tableau-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tableau/overlays/tableau-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tableau-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tableau/llms/tableau-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tableau-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tableau/well-known/tableau-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tableau-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/tableau/integrations/tableau-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tableau-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/tableau/packages/tableau-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tableau-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/tableau/plans/tableau-plans-pricing.yml
   title: ''
@@ -1302,25 +1616,25 @@ mcp_servers:
 - description: ''
   name: MCP Server
   slug: mcp-server
-- description: Remote MCP server at mcp.tableau.com over HTTP.
+- description: Remote MCP server at mcp.tableau.com over HTTP requiring OAuth.
   name: Tableau MCP Server
   slug: tableau
 modified: '2026-09-16'
 name: Tableau
 nav: Providers
 network: true
-overview: 'Tableau publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Data Sources API, Favorites API, and 22 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Visualization, and Tableau.
+overview: 'Tableau publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Authentication API, Data Sources API, Favorites API, and 22 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Visualization, and Tableau.
 
 
-  The Tableau catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Tableau catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Tableau''s developer surface includes authentication, engineering blog, support, release notes, signup flow, documentation, Stack Overflow tag, and 23 more developer resources.'
+  Tableau''s developer surface includes authentication, engineering blog, support, release notes, signup flow, documentation, Stack Overflow tag, and 39 more developer resources.'
 plans:
 - name: Tableau Plans Pricing
   plan_count: 4
   slug: tableau-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Tableau Rate Limits
@@ -1338,6 +1652,18 @@ rules:
     warn: 4
   slug: tableau-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Tableau API Rules
+  rule_count: 71
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 2
+    warn: 8
+  slug: tableau-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1351,25 +1677,43 @@ rules:
   slug: tableau-spectral-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.94
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 58.9
+    artifact_dirs: 38
+    catalog_earned: 63.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.1
+    catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
-    access_clarity: 43.4
-    contract_governance: 13.6
-    contract_quality: 68.9
+    access_clarity: 40.4
+    contract_governance: 31.8
+    contract_quality: 76.2
     developer_ergonomics: 65.5
     discoverability: 66.7
-    operational_transparency: 26.3
-  previous_composite: 51.4
+    operational_transparency: 26.2
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
@@ -1381,9 +1725,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

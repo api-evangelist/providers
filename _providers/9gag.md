@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,26 @@ common:
   title: ''
   type: Security
   url: https://9gag.com/.well-known/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/9gag/terms/9gag-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/9gag-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/9gag/privacy/9gag-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/9gag-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/9gag/eligibility/9gag-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/9gag-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/9gag/data-license/9gag-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/9gag-data-license.yml
 created: '2026-07-17'
 description: 9GAG is a Hong Kong-based global entertainment platform founded in 2008 with the mission to "make the world happier." It is one of the largest meme and user-generated humor communities on the internet, distributing funny images, GIFs, and videos across its website and iOS/Android apps to an audience of 150-200 million people and billions of monthly video views. 9GAG operates consumer-facing products (the 9GAG feed, 9GAG Pro subscription, and related community features) rather than a public developer API program; it was surfaced in the API Evangelist network as a venture-backed company (500 Global, Y Combinator, Freestyle Capital, True Ventures, First Round Capital, Greycroft) and has been enriched with its real public web, policy, and security surfaces. No official public API or developer portal is published as of this enrichment; the community libraries that exist are unofficial and reverse-engineered.
 image: https://images-cdn.9gag.com/img/9gag-og.png
@@ -95,13 +119,24 @@ network: true
 overview: '9GAG is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Entertainment, Social Media, Memes, and Content.
 
 
-  9GAG''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 0
+  9GAG''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 11.8
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 13.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.22
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -109,26 +144,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 5.3
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 11.8
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,11 +173,11 @@ score:
 screenshot: https://apis.io/screenshots/9gag/9gag-2026-07-25T181315.png
 security:
 - kind: domain-security
-  name: 9Gag Domain Security
+  name: 9GAG Domain Security
   slug: 9gag-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 9Gag Vulnerability Disclosure
+  name: 9GAG Vulnerability Disclosure
   slug: 9gag-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: 9gag

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -164,6 +168,11 @@ common:
   title: ''
   type: Blog
   url: https://fumadocs.dev/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/fumadocs/data-license/fumadocs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fumadocs-data-license.yml
 created: '2026-03-18'
 description: Fumadocs is a modern documentation framework built on Next.js for building developer documentation sites. It provides a complete set of composable packages for content loading, navigation tree generation, full-text search, UI components, and interactive API reference generation from OpenAPI specifications.
 finops:
@@ -198,18 +207,18 @@ modified: '2026-05-19'
 name: Fumadocs
 nav: Providers
 network: true
-overview: 'Fumadocs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Proxy API, Search API, and 1 more. Tagged areas include Documentation, Framework, Next.js, and React.
+overview: 'Fumadocs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Proxy API, Search API, and 1 more. Tagged areas include Documentation, Framework, Next.js, and React.
 
 
   The Fumadocs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fumadocs'' developer surface includes documentation, GitHub presence, engineering blog, and 17 more developer resources.'
+  Fumadocs'' developer surface includes documentation, GitHub presence, engineering blog, and 18 more developer resources.'
 plans:
 - name: Fumadocs Plans Pricing
   plan_count: 1
   slug: fumadocs-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Fumadocs Rate Limits
@@ -228,9 +237,26 @@ rules:
   slug: fumadocs-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.8
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.05
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 44.7
     catalog_earned_first_party: 0.0
     catalog_gap: 70.4
@@ -238,13 +264,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.3
+    contract_quality: 62.7
     developer_ergonomics: 11.9
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 22.8
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 25.0
   provenance:
     agentic_access: derived
     contracts:
@@ -257,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,11 +40,12 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 46.2
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: The GraphQL surface of the Aerones Operations Hub, served at /graphql with anonymous introspection enabled and the full SDL published as text/plain at /api/graphql-schema. 1,524 types, 339 Query field
   name: Aerones Operations Hub GraphQL API
@@ -1188,6 +1192,36 @@ common:
   title: ''
   type: Packages
   url: packages/aerones-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerones/terms/aerones-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aerones-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aerones/privacy/aerones-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aerones-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aerones/compliance/aerones-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aerones-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aerones/eligibility/aerones-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aerones-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aerones/ai-preferences/aerones-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aerones-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerones/data-license/aerones-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aerones-data-license.yml
 created: '2026-09-10'
 description: Aerones is a Latvian robotics company that performs wind turbine blade inspection, cleaning, coating, leading-edge repair and lightning-protection testing with cable-suspended robots and autonomous drones, operating onshore and offshore for owners and OEMs including NextEra, GE, Vestas, Enel and Siemens Gamesa. Its software side is the Operations Hub — a Django Ninja backend behind portal.aerones.com that publishes an unauthenticated OpenAPI 3.1.0 description (760 paths, 1,114 operations, 1,377 schemas) alongside a companion GraphQL schema (339 queries, 325 mutations, 4 subscriptions), covering turbines, blades, anomalies, robot sets, work orders, dispatch, projects, inspections and accounting. Authentication is Keycloak OIDC on sso.aerones.com (realm "aerones", client "operations-hub"). The contract is public; the data behind it is customer- and staff-gated, and Aerones publishes no developer program, SDKs, pricing or partner API documentation.
 finops:
@@ -1208,18 +1242,18 @@ modified: '2026-09-10'
 name: Aerones
 nav: Providers
 network: true
-overview: 'Aerones publishes 207 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Accounting.billing Statements API, Accounting.netsuite Departments API, and 204 more. Tagged areas include Company, Wind Energy, Renewable Energy, Robotics, and Drones.
+overview: 'Aerones publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 207 APIs, including Accounting API, Accounting.billing Statements API, Accounting.netsuite Departments API, and 204 more. Tagged areas include Company, Wind Energy, Renewable Energy, Robotics, and Drones.
 
 
   The Aerones catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aerones'' developer surface includes API reference, support, engineering blog, authentication, and 19 more developer resources.'
+  Aerones'' developer surface includes API reference, support, engineering blog, authentication, and 25 more developer resources.'
 plans:
 - name: Aerones Plans Pricing
   plan_count: 0
   slug: aerones-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Aerones Rate Limits
@@ -1243,20 +1277,37 @@ scopes:
   slug: aerones-scopes
   summary_line: 12 scopes · authorizationCode/clientCredentials/deviceCode
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 42.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.66
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 58.0
+    contract_quality: 59.7
     developer_ergonomics: 28.0
     discoverability: 73.2
     operational_transparency: 0.0
@@ -1265,13 +1316,19 @@ score:
     countries:
     - latvia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.7
   provenance:
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 3.0
       total: 398
     mcp: derived
     skills: derived
@@ -1280,9 +1337,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

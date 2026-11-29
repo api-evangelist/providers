@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://prod-merchant-service.hoolah.co/merchant
@@ -248,13 +252,28 @@ common:
   title: ''
   type: DomainSecurity
   url: security/shopback-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/shopback/terms/shopback-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shopback-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shopback/privacy/shopback-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shopback-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shopback/eligibility/shopback-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shopback-eligibility.yml
 created: '2026-08-02'
 description: ShopBack is a Singapore-headquartered shopping, rewards and payments platform founded in 2014, operating across 13 markets in Asia-Pacific, Europe and the United States with more than 20 million members and 20,000 merchant partners. Alongside its consumer cashback and discovery app, ShopBack runs a merchant-facing payments business — ShopBack Pay and ShopBack PayLater — and publishes a public developer hub at docs.shopback.com covering two REST APIs. The Online Payments API (v2.0, also called the Online Bespoke API) handles merchant login, order initiation, order status, refunds, and a tokenized-payments surface for account linking, pre-authorization hold/capture/void, immediate charge and cashback-balance lookup. The In-Store Payments API (v1.4) covers merchant-presented and customer-presented QR ordering, order status, refunds, cancellations, and a payment-notification webhook for point-of-sale and customer-facing app checkout. Both are HMAC- or JWT-authenticated over HTTPS/TLS
   1.2+, support an X-ShopBack-Idempotent-Id idempotency header, and ship e-commerce plugins for Shopify, WooCommerce, Magento, PrestaShop, EasyStore and Salesforce Commerce Cloud.
 finops:
 - has_sources: true
   method: derived
-  name: Shopback Finops
+  name: ShopBack Finops
   primary_unit: ''
   service_category: ''
   slug: shopback-finops
@@ -265,18 +284,18 @@ modified: '2026-08-02'
 name: ShopBack
 nav: Providers
 network: true
-overview: 'ShopBack publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Linking API, Authentication API, Notification API, and 2 more. Tagged areas include Company, Payments, Cashback, Rewards, and Loyalty.
+overview: 'ShopBack publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account Linking API, Authentication API, Notification API, and 2 more. Tagged areas include Company, Payments, Cashback, Rewards, and Loyalty.
 
 
   The ShopBack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ShopBack''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  ShopBack''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Shopback Plans Pricing
+- name: ShopBack Plans Pricing
   plan_count: 0
   slug: shopback-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -292,22 +311,39 @@ rules:
   slug: shopback-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.72
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 58.8
+    contract_quality: 61.2
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -315,7 +351,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 45.7
+  previous_composite: 51.7
   provenance:
     conformance: derived
     contracts:
@@ -330,21 +366,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/shopback/shopback-2026-08-17T081837.png
 security:
 - kind: authentication
-  name: Shopback Authentication
+  name: ShopBack Authentication
   slug: shopback-authentication
   summary_line: http/hmac/apiKey · 3 schemes
 - kind: domain-security
-  name: Shopback Domain Security
+  name: ShopBack Domain Security
   slug: shopback-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

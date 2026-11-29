@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/sycamore-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/sycamore/terms/sycamore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sycamore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sycamore/privacy/sycamore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sycamore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sycamore/eligibility/sycamore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sycamore-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sycamore/ai-preferences/sycamore-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sycamore-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sycamore/data-license/sycamore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sycamore-data-license.yml
 created: '2026-07-17'
 description: Sycamore (Sycamore Labs, Inc.) is a Palo Alto, California company building a "trusted agent operating system for the enterprise" — a platform for large organizations to build, deploy, and orchestrate autonomous AI agents across their existing systems with enterprise-grade security, human oversight, and organizational intelligence that compounds over time. Its stated pillars are a progressive trust system where agents earn autonomy through demonstrated reliability, adaptive system generation from natural language, continuous learning from outcomes, and collective multi-agent coordination. The company emerged from stealth in March 2026 with a $65M seed round led by Coatue and Lightspeed. As of this profile Sycamore is pre-product with no public developer API, SDK, or documentation surface; this repo captures its public company identity, security posture, and machine-readable llms.txt.
 image: https://sycamore.so/apple-touch-icon.png
@@ -102,13 +131,24 @@ network: true
 overview: 'Sycamore is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Operating System, and Enterprise Software.
 
 
-  Sycamore''s developer surface includes engineering blog and 11 more developer resources.'
-random_paper: 3
+  Sycamore''s developer surface includes engineering blog and 16 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 16.4
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 16.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.91
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 16.4
+    operational_transparency: 23.8
+  previous_composite: 17.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

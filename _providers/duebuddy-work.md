@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
-  name: Duebuddy Work Agentic Access
+  name: DueBuddy Agentic Access
   operation_count: 74
   slug: duebuddy-work-agentic-access
   summary_line: 74 operations · 29 acting · 1 human-in-the-loop
@@ -113,7 +117,7 @@ apis:
 - description: The Track API from DueBuddy — 1 operation(s) for track.
   name: DueBuddy Track API
   slug: duebuddy-work-track-api
-artifact_total: 35
+artifact_total: 39
 common:
 - group: agent
   href: https://artifacts.apis.io/duebuddy-work/agentic-access/duebuddy-work-agentic-access.yml
@@ -235,8 +239,22 @@ common:
   url: https://duebuddy.work/
 created: '2026-11-06'
 description: DueBuddy provides AI-powered invoice OCR and data extraction for Russian businesses, converting PDFs, photos, XML and QR invoices into structured data ready for 1C, DATEV, Excel and other accounting systems. The service offers tiered plans with free trial, supports multiple languages, and includes features like payment reminders and country-specific compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: DueBuddy Finops
+  primary_unit: seat
+  service_category: ''
+  slug: duebuddy-work-finops
+  template: false
 image: https://duebuddy.work/assets/og-image.png
 json_schemas:
+- name: Body_api_parse_v1_parse_post
+  property_count: 2
+  slug: duebuddy-work-body-api-parse-v1-parse-post
+- name: Body_parse_upload_api_v1_parse_upload_post
+  property_count: 3
+  slug: duebuddy-work-body-parse-upload-api-v1-parse-upload-post
 - name: DatevExportIn
   property_count: 6
   slug: duebuddy-work-datev-export-in
@@ -252,6 +270,9 @@ json_schemas:
 - name: PlanOut
   property_count: 10
   slug: duebuddy-work-plan-out
+- name: ReviewIn
+  property_count: 3
+  slug: duebuddy-work-review-in
 - name: VolumeIn
   property_count: 4
   slug: duebuddy-work-volume-in
@@ -269,7 +290,7 @@ modified: '2026-11-06'
 name: DueBuddy
 nav: Providers
 network: true
-overview: 'DueBuddy publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, API Subscription API, Auth API, and 19 more. Tagged areas include Finance, OCR, Invoicing, and Software-as-a-Service.
+overview: 'DueBuddy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Analytics API, API Subscription API, Auth API, and 19 more. Tagged areas include Finance, OCR, Invoicing, and Software-as-a-Service.
 
 
   The DueBuddy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -277,10 +298,10 @@ overview: 'DueBuddy publishes 22 API contracts indexed on the [APIs.io](https://
 
   DueBuddy''s developer surface includes pricing, documentation, changelog, engineering blog, API reference, and 21 more developer resources.'
 plans:
-- name: Duebuddy Work Plans Pricing
+- name: DueBuddy Plans Pricing
   plan_count: 5
   slug: duebuddy-work-plans-pricing
-random_paper: 6
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -296,21 +317,46 @@ rules:
   slug: duebuddy-work-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.89
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 64.8
+    artifact_dirs: 25
+    catalog_earned: 67.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 51.5
+    contract_quality: 58.1
     developer_ergonomics: 28.6
-    discoverability: 48.3
-    operational_transparency: 42.1
+    discoverability: 58.3
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,19 +376,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Duebuddy Work Domain Security
+  name: DueBuddy Domain Security
   slug: duebuddy-work-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Duebuddy Work Trust Center
+  name: DueBuddy Trust Center
   slug: duebuddy-work-trust-center
   summary_line: SOC 2, GDPR
 slug: duebuddy-work

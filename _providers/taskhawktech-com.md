@@ -21,34 +21,45 @@ agent_readiness:
   dimensions:
     agent_card: near-conformant
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 52.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 16
+  human_in_the_loop: 1
+  name: TaskHawk Systems Agentic Access
+  operation_count: 27
+  slug: taskhawktech-com-agentic-access
+  summary_line: 27 operations · 16 acting · 1 human-in-the-loop
+api_count: 2
 apis:
-- description: Hosted Streamable HTTP MCP server (protocol 2025-03-26, FastMCP, server version 0.4.1) at https://governance.taskhawktech.com/mcp/ exposing 9 tools (verify, attest, bind, verify-outcome, bundle, healt
-  name: Kevros MCP Server
-  slug: kevros-mcp-server
+- description: Submit a versioned opaque envelope through an enrolled private integration. The public contract carries only body and schema; enrollment is required.
+  name: TaskHawk Opaque Event Interface
+  slug: taskhawk-opaque-event-interface
 - baseURL: https://governance.taskhawktech.com
   baseurl_source: declared
   description: Payment surface discovery for clients before attempting a paid call. 1. `GET /payment/health` - rail challenge and configuration status. 2. `GET /payment/quote?endpoint=/path` - per-endpoint price acr
@@ -77,6 +88,14 @@ apis:
     question: Which payment rails are enabled right now, and why are any disabled?
   phrasing_ops: 7
   slug: taskhawktech-com-billing-api
+- description: The Events API from TaskHawk Systems — 1 operation(s) for events.
+  name: TaskHawk Systems Events API
+  phrasing_intents:
+  - id: submitOpaqueEvent
+    intent: Submit an opaque event envelope
+    question: How do I send an opaque event envelope to TaskHawk?
+  phrasing_ops: 1
+  slug: taskhawktech-com-events-api
 - baseURL: https://governance.taskhawktech.com
   baseurl_source: declared
   description: 'Public governance operations: verify, attest, bind, verify-outcome, and bundle. Successful operations return endpoint-specific evidence; provenance-capable operations append audit records.'
@@ -162,17 +181,171 @@ apis:
     question: How do I get a trial API key without a credit card or email?
   phrasing_ops: 1
   slug: taskhawktech-com-signup-api
-artifact_total: 18
+artifact_total: 21
 common:
-- group: other
-  href: https://artifacts.apis.io/taskhawktech-com/capabilities/taskhawktech-com-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/taskhawktech-com/agentic-access/taskhawktech-com-agentic-access.yml
   title: ''
-  type: CapabilityMap
-  url: capabilities/taskhawktech-com-capability-edges.yml
+  type: AgenticAccess
+  url: agentic-access/taskhawktech-com-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/taskhawktech-com/rate-limits/taskhawktech-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/taskhawktech-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/taskhawktech-com/plans/taskhawktech-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/taskhawktech-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/rules/taskhawktech-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/taskhawktech-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/json-ld/taskhawktech-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/taskhawktech-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/vocabulary/taskhawktech-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/taskhawktech-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/taskhawktech-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/data-model/taskhawktech-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/taskhawktech-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/taskhawktech-com/changelog/taskhawktech-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/taskhawktech-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/conventions/taskhawktech-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/taskhawktech-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/conventions/taskhawktech-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/taskhawktech-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/taskhawktech-com/authentication/taskhawktech-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/taskhawktech-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/taskhawktech-com/scopes/taskhawktech-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/taskhawktech-com-scopes.yml
+- group: operate
+  href: https://artifacts.apis.io/taskhawktech-com/lifecycle/taskhawktech-com-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/taskhawktech-com-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://governance.taskhawktech.com/status
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/lifecycle/taskhawktech-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/taskhawktech-com-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/errors/taskhawktech-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/taskhawktech-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/taskhawktech-com/conformance/taskhawktech-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/taskhawktech-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/taskhawktech-com/overlays/taskhawktech-com-billing-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/taskhawktech-com-billing-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/taskhawktech-com/llms/taskhawktech-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/taskhawktech-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/taskhawktech-com/llms/taskhawktech-com-governance-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/taskhawktech-com-governance-llms.txt
+- group: other
+  href: https://artifacts.apis.io/taskhawktech-com/a2a/taskhawktech-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/taskhawktech-com-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/taskhawktech-com/mcp/taskhawktech-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/taskhawktech-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/taskhawktech-com/mcp/taskhawktech-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/taskhawktech-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/taskhawktech-com/well-known/taskhawktech-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/taskhawktech-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/taskhawktech-com/well-known/taskhawktech-com-governance-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/taskhawktech-com-governance-security.txt
+- group: agent
+  href: https://artifacts.apis.io/taskhawktech-com/well-known/taskhawktech-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/taskhawktech-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/taskhawktech-com/hosts/taskhawktech-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/taskhawktech-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/taskhawktech-com/integrations/taskhawktech-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/taskhawktech-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/taskhawktech-com/vendors/taskhawktech-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/taskhawktech-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/taskhawktech-com/packages/taskhawktech-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/taskhawktech-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/taskhawktech-com/packages/taskhawktech-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/taskhawktech-com-packages.yml
 - group: company
   title: ''
-  type: Website
-  url: https://taskhawktech.com/
+  type: Newsroom
+  url: https://taskhawktech.com/newsroom
 - group: auth
   href: https://artifacts.apis.io/taskhawktech-com/security/taskhawktech-com-vulnerability-disclosure.yml
   title: ''
@@ -183,27 +356,22 @@ common:
   title: ''
   type: DomainSecurity
   url: security/taskhawktech-com-domain-security.yml
-- group: auth
-  href: https://artifacts.apis.io/taskhawktech-com/authentication/taskhawktech-com-authentication.yml
+- group: company
   title: ''
-  type: Authentication
-  url: authentication/taskhawktech-com-authentication.yml
+  type: Website
+  url: https://taskhawktech.com/
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://governance.taskhawktech.com/api
+  url: https://taskhawktech.com/platform
 - group: docs
   title: ''
   type: Documentation
-  url: https://governance.taskhawktech.com/api
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://governance.taskhawktech.com/openapi.json
+  url: https://taskhawktech.com/platform
 - group: start
   title: ''
   type: GettingStarted
-  url: https://governance.taskhawktech.com/for-agents.txt
+  url: https://taskhawktech.com/platform
 - group: operate
   title: ''
   type: Support
@@ -212,10 +380,6 @@ common:
   title: ''
   type: Pricing
   url: https://taskhawktech.com/pricing
-- group: start
-  title: ''
-  type: SignUp
-  url: https://governance.taskhawktech.com/signup
 - group: commercial
   title: ''
   type: TermsOfService
@@ -226,10 +390,6 @@ common:
   url: https://taskhawktech.com/legal/privacy
 - group: operate
   title: ''
-  type: StatusPage
-  url: https://governance.taskhawktech.com/status
-- group: operate
-  title: ''
   type: ChangeLog
   url: https://taskhawktech.com/changelog
 - group: build
@@ -237,163 +397,94 @@ common:
   type: GitHubOrganization
   url: https://github.com/taskhawk-systems
 - group: agent
-  href: https://artifacts.apis.io/taskhawktech-com/llms/taskhawktech-com-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/taskhawktech-com-llms.txt
-- group: agent
   title: ''
   type: LLMsTxt
   url: https://taskhawktech.com/llms.txt
-- group: agent
-  href: https://artifacts.apis.io/taskhawktech-com/mcp/taskhawktech-com-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/taskhawktech-com-mcp.yml
-- group: other
-  href: https://artifacts.apis.io/taskhawktech-com/a2a/taskhawktech-com-a2a.yml
-  title: ''
-  type: AgentCard
-  url: a2a/taskhawktech-com-a2a.yml
-- group: agent
-  href: https://artifacts.apis.io/taskhawktech-com/well-known/taskhawktech-com-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/taskhawktech-com-well-known.yml
-- group: auth
-  href: https://artifacts.apis.io/taskhawktech-com/well-known/taskhawktech-com-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/taskhawktech-com-security.txt
-- group: build
-  href: https://artifacts.apis.io/taskhawktech-com/packages/taskhawktech-com-packages.yml
-  title: ''
-  type: Packages
-  url: packages/taskhawktech-com-packages.yml
-- group: build
-  href: https://artifacts.apis.io/taskhawktech-com/packages/taskhawktech-com-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/taskhawktech-com-packages.yml
-- group: design
-  href: https://artifacts.apis.io/taskhawktech-com/conformance/taskhawktech-com-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/taskhawktech-com-conformance.yml
-- group: auth
-  href: https://artifacts.apis.io/taskhawktech-com/conformance/taskhawktech-com-conformance.yml
-  title: ''
-  type: Compliance
-  url: conformance/taskhawktech-com-conformance.yml
-- group: design
-  href: https://artifacts.apis.io/taskhawktech-com/errors/taskhawktech-com-problem-types.yml
-  title: ''
-  type: ErrorCatalog
-  url: errors/taskhawktech-com-problem-types.yml
-- group: design
-  href: https://artifacts.apis.io/taskhawktech-com/lifecycle/taskhawktech-com-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/taskhawktech-com-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/taskhawktech-com/scopes/taskhawktech-com-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/taskhawktech-com-scopes.yml
-- group: design
-  href: https://artifacts.apis.io/taskhawktech-com/conventions/taskhawktech-com-conventions.yml
-  title: ''
-  type: Conventions
-  url: conventions/taskhawktech-com-conventions.yml
-- group: design
-  href: https://artifacts.apis.io/taskhawktech-com/conventions/taskhawktech-com-conventions.yml
-  title: ''
-  type: Idempotency
-  url: conventions/taskhawktech-com-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/taskhawktech-com/changelog/taskhawktech-com-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/taskhawktech-com-changelog.yml
-- group: design
-  href: https://artifacts.apis.io/taskhawktech-com/data-model/taskhawktech-com-data-model.yml
-  title: ''
-  type: DataModel
-  url: data-model/taskhawktech-com-data-model.yml
-- group: commercial
-  href: https://artifacts.apis.io/taskhawktech-com/plans/taskhawktech-com-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/taskhawktech-com-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/taskhawktech-com/rate-limits/taskhawktech-com-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/taskhawktech-com-rate-limits.yml
-- group: agent
-  href: https://artifacts.apis.io/taskhawktech-com/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: auth
-  href: https://artifacts.apis.io/taskhawktech-com/security/taskhawktech-com-vulnerability-disclosure.yml
-  title: ''
-  type: Security
-  url: security/taskhawktech-com-vulnerability-disclosure.yml
 - group: other
   title: ''
   type: DataSubjectRequest
   url: https://taskhawktech.com/legal/privacy
-- group: build
-  href: https://artifacts.apis.io/taskhawktech-com/mcp/taskhawktech-com-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/taskhawktech-com-tool-crosswalk.yml
 - group: other
-  href: https://artifacts.apis.io/taskhawktech-com/overlays/taskhawktech-com-openapi-overlay.yaml
   title: ''
-  type: Overlay
-  url: overlays/taskhawktech-com-openapi-overlay.yaml
+  type: APIsJSON
+  url: https://taskhawktech.com/apis.json
+- group: other
+  title: ''
+  type: X-APICatalog
+  url: https://taskhawktech.com/.well-known/api-catalog
+- group: auth
+  title: ''
+  type: SecurityPolicy
+  url: https://taskhawktech.com/legal/security
+- group: operate
+  title: ''
+  type: Contact
+  url: https://taskhawktech.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/taskhawktech-com/terms/taskhawktech-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taskhawktech-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taskhawktech-com/privacy/taskhawktech-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taskhawktech-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taskhawktech-com/eligibility/taskhawktech-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taskhawktech-com-eligibility.yml
 - group: docs
-  href: https://artifacts.apis.io/taskhawktech-com/openapi/taskhawktech-com-openapi.yml
+  href: https://artifacts.apis.io/taskhawktech-com/ai-preferences/taskhawktech-com-ai-preferences.yml
   title: ''
-  type: OpenAPI
-  url: openapi/taskhawktech-com-openapi.yml
+  type: AIPreferences
+  url: ai-preferences/taskhawktech-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/taskhawktech-com/data-license/taskhawktech-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taskhawktech-com-data-license.yml
 created: '2026-09-19'
-description: 'TaskHawk Systems, LLC (Charlottesville, Virginia) builds operational verification infrastructure for autonomous AI and software systems. Its commercial product, Kevros, is a verified release and evidence gateway: before an agent spends, deploys, sends or actuates, it POSTs the proposed action to the Kevros Governance API and receives a signed ALLOW, CONSTRAIN or DENY decision with a release token, recorded in a hash-chained, post-quantum-signed provenance ledger. The gateway at governance.taskhawktech.com publishes an OpenAPI 3.1 contract (23 operations: verify, attest, bind, verify-outcome, bundle, prompt-injection shield scan, media hash attestation, MPP payment sessions), a hosted Streamable HTTP MCP server with 9 tools, an A2A agent card, RFC 8414 authorization-server metadata, and per-call machine payment discovery over x402 (USDC on Base), L402 (Lightning) and MPP (Stripe) rails with a 1,000-call trial allowance via POST /signup.'
+description: TaskHawk Systems, LLC (Charlottesville, Virginia) develops runtime authorization and enforcement for AI agents, software and autonomous systems. Their flagship product, Kevros, binds authority to intended actions, enforces decisions at the point of use, and provides verifiable evidence of outcomes. The platform supports independent HALT control, post‑quantum cryptography, formal verification, and machine‑payment protocols (x402, L402). Public integration uses a versioned opaque envelope requiring enrollment, with documentation and schemas available online. More information can be found at https://taskhawktech.com/.
 finops:
 - has_sources: true
   method: derived
-  name: Taskhawktech Com Finops
+  name: TaskHawk Systems Finops
   primary_unit: subscription
   service_category: ''
   slug: taskhawktech-com-finops
   template: false
 image: https://taskhawktech.com/assets/brand/wordmark-light.svg
+jsonld:
+- class_count: 39
+  name: Taskhawktech Com Context
+  property_count: 172
+  slug: taskhawktech-com-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at governance.taskhawktech.com over streamable HTTP requiring an API key; 9 tools listed.
   name: TaskHawk Systems MCP Server
   slug: kevros-governance-api
-modified: '2026-09-19'
+modified: '2026-11-08'
 name: TaskHawk Systems
 nav: Providers
 network: true
-overview: 'TaskHawk Systems publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Governance API, Media API, and 3 more. Tagged areas include AI Governance, Agent Security, Runtime Enforcement, Policy Enforcement, and Provenance.
+overview: 'TaskHawk Systems publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including TaskHawk Opaque Event Interface, Billing API, Events API, and 4 more. Tagged areas include AI Governance, Agent Security, Runtime Enforcement, Policy Enforcement, and Provenance.
 
 
-  The TaskHawk Systems catalog on APIs.io includes 1 Spectral governance ruleset.
+  The TaskHawk Systems catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TaskHawk Systems'' developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 35 more developer resources.'
+  TaskHawk Systems'' developer surface includes changelog, authentication, documentation, getting-started guide, support, pricing, and 50 more developer resources.'
 plans:
-- name: Taskhawktech Com Plans Pricing
+- name: TaskHawk Systems Plans Pricing
   plan_count: 4
   slug: taskhawktech-com-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Taskhawktech Com Rate Limits
+  name: TaskHawk Systems Rate Limits
   slug: taskhawktech-com-rate-limits
 rules:
 - authorship: generated
@@ -409,36 +500,54 @@ rules:
     warn: 4
   slug: taskhawktech-com-rules
 scopes:
-- name: Taskhawktech Com Scopes
+- name: TaskHawk Systems Scopes
   scope_count: 7
   slug: taskhawktech-com-scopes
   summary_line: 7 scopes
 score:
-  band: strong
-  composite: 62.3
+  band: exemplar
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 13.3
+      score: 44.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.61
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 68.5
+    artifact_dirs: 42
+    catalog_earned: 81.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 33.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 69.7
-    contract_governance: 31.8
-    contract_quality: 55.3
-    developer_ergonomics: 42.3
-    discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 72.6
+    access_clarity: 72.3
+    contract_governance: 35.6
+    contract_quality: 67.8
+    developer_ergonomics: 56.5
+    discoverability: 85.0
+    operational_transparency: 78.6
+  previous_composite: 69.6
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 71.4
       derived: 0
-      marker_coverage: 100.0
-      total: 5
+      marker_coverage: 0.0
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -446,32 +555,32 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 44.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/taskhawktech-com/taskhawktech-com-2026-10-11T130651.png
 security:
 - kind: authentication
-  name: Taskhawktech Com Authentication
+  name: TaskHawk Systems Authentication
   slug: taskhawktech-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Taskhawktech Com Domain Security
+  name: TaskHawk Systems Domain Security
   slug: taskhawktech-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Taskhawktech Com Vulnerability Disclosure
+  name: TaskHawk Systems Vulnerability Disclosure
   slug: taskhawktech-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Bind an intent, verify its outcome, export the evidence
+- name: bind-an-intent-verify-its-outcome-export-the-evidence
   slug: taskhawktech-com-bind-intent-and-audit
-- name: Issue and verify a media authority certificate
+- name: issue-and-verify-a-media-authority-certificate
   slug: taskhawktech-com-media-attest-and-verify
 - name: Verify an action before executing it
   slug: taskhawktech-com-verify-before-act

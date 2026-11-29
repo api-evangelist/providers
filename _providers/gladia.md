@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 10
+- acting_count: 11
+  human_in_the_loop: 0
   name: Gladia Agentic Access
-  operation_count: 21
+  operation_count: 22
   slug: gladia-agentic-access
-  summary_line: 21 operations · 10 acting · 10 human-in-the-loop
-api_count: 2
+  summary_line: 22 operations · 11 acting
+api_count: 1
 apis:
 - description: WebSocket API for real-time live audio transcription with sub-second latency, supporting multi-language detection, live speaker diarization, and streaming audio intelligence. Individual sessions are c
   name: Gladia Live (Real-time) API
@@ -86,8 +90,9 @@ apis:
   description: The Transcription V2 API from Gladia — 3 operation(s) for transcription v2.
   name: Gladia Transcription V2 API
   slug: gladia-transcription-v2-api
-- baseURL: wss://api.gladia.io/
+- baseURL: https://api.gladia.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Open Router API from Gladia — 1 operation(s) for open router.
   name: Gladia Open Router API
   slug: gladia-open-router-api
@@ -267,6 +272,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/gladia-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/gladia/compliance/gladia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gladia-compliance.yml
 created: 2026-06-12
 description: Gladia is an AI audio infrastructure platform that offers speech-to-text transcription via both REST and WebSocket APIs, supporting asynchronous pre-recorded audio processing and real-time live transcription. The platform provides speaker diarization, automatic language detection across 100+ languages, word-level timestamps, and audio intelligence features powered by large language models. Authentication uses an API key passed via the x-gladia-key HTTP header against the base URL https://api.gladia.io/v2/. Gladia offers a free tier with 10 hours per month, metered paid plans starting at $0.61/hour for async and $0.75/hour for real-time, and custom enterprise pricing with zero data retention and SLA guarantees.
 examples:
@@ -313,17 +323,17 @@ jsonld:
   property_count: 30
   slug: gladia-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Gladia
 nav: Providers
 network: true
-overview: 'Gladia publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Live (Real-time) API, AudioToText API, File Management API, and 6 more. Tagged areas include Speech-to-Text, Transcription, Audio Intelligence, Real-Time, and Speaker Diarization.
+overview: 'Gladia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Live (Real-time) API, AudioToText API, File Management API, and 6 more. Tagged areas include Speech-to-Text, Transcription, Audio Intelligence, Real-Time, and Speaker Diarization.
 
 
   The Gladia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gladia''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 22 more developer resources.'
+  Gladia''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 23 more developer resources.'
 plans:
 - name: Gladia Plans Pricing
   plan_count: 8
@@ -331,7 +341,7 @@ plans:
 - name: Gladia Price Estimates
   plan_count: 0
   slug: gladia-price-estimates
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 8
   name: Gladia Rate Limits
@@ -350,29 +360,52 @@ rules:
   slug: gladia-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 64.8
+    contract_quality: 60.0
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 49.6
+    discoverability: 73.2
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.4
+      marker_coverage: 0.0
       total: 18
   regulatory:
     applies: true
@@ -380,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

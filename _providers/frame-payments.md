@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Frame REST API for payments, payouts, accounts, KYC/identity, disputes, subscriptions, invoices, and usage-based billing. Bearer secret-key auth over HTTPS; page-based pagination; HMAC-SHA256 sign
@@ -184,6 +188,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/frame-payments/terms/frame-payments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/frame-payments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/frame-payments/eligibility/frame-payments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/frame-payments-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/frame-payments/ai-preferences/frame-payments-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/frame-payments-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/frame-payments/data-license/frame-payments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/frame-payments-data-license.yml
 created: '2026-07-17'
 description: Frame Payments is a payments and compliance platform ("operating system") for high-compliance and high-risk merchants across regulated verticals including travel, crypto, telemedicine, gaming, gambling, the creator economy, and AI businesses. The frameOS platform unifies payments, payouts, KYC/KYB, identity verification, fraud detection (Sonar), geocompliance, disputes, subscriptions, and usage-based billing behind one REST API at api.framepayments.com/v1. Frame ships backend SDKs (Node, PHP, Ruby), mobile SDKs (iOS, Android, React Native), the Frame.js browser SDK with embeddable elements, a sandbox-only CLI, and HMAC-signed webhooks. Backed by Techstars.
 finops:
@@ -206,7 +230,7 @@ overview: 'Frame Payments is listed with 1 API on the [APIs.io](https://apis.io/
   The Frame Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Frame Payments'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
+  Frame Payments'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Frame Payments Plans Pricing
   plan_count: 8
@@ -214,12 +238,23 @@ plans:
 - name: Frame Payments Price Estimates
   plan_count: 0
   slug: frame-payments-price-estimates
-random_paper: 9
+random_paper: 19
 score:
   band: strong
-  composite: 56.9
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 19.5
+      score: 29.5
+      weight: 0.15
+    base: 53.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.18
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -227,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 85.7
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 56.9
+    operational_transparency: 11.9
+  previous_composite: 55.2
   provenance:
     conformance: first-party
     skills: first-party
@@ -242,9 +277,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 34.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,6 +102,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/ivix-ai
+- group: commercial
+  href: https://artifacts.apis.io/ivix/terms/ivix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ivix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ivix/privacy/ivix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ivix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ivix/compliance/ivix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ivix-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ivix/eligibility/ivix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ivix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ivix/data-license/ivix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ivix-data-license.yml
 created: '2026-07-17'
 description: IVIX is an AI-powered financial-intelligence platform that analyzes publicly available data at scale to surface hidden and unreported business activity, helping government tax authorities and law-enforcement agencies combat the shadow economy, tax evasion, and financial crime. The platform ingests open and third-party data to detect non-compliant businesses, quantify unreported revenue (including short-term rentals and crypto markets), and map illicit networks for enforcement teams. IVIX is a closed, government-facing product — it is sold and deployed with authorities rather than exposed as a public self-serve API — and it is ISO/IEC 27001:2022 certified for information security. Backed by Insight Partners; headquartered in New York with former IRS Commissioner Charles Rettig on its board of advisors.
 image: https://cdn.prod.website-files.com/62718f9c6a2917932893207b/62ab75cacc9f58a4238382c4_ivix-og-image.jpg
@@ -109,13 +138,24 @@ network: true
 overview: 'IVIX is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, Tax, Compliance, and Financial Crime.
 
 
-  IVIX''s developer surface includes engineering blog, support, signup flow, and 11 more developer resources.'
-random_paper: 16
+  IVIX''s developer surface includes engineering blog, support, signup flow, and 16 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 13.3
+      score: 16.4
+      weight: 0.15
+    base: 18.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.29
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,11 +163,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -136,7 +176,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.2
+  previous_composite: 19.3
   provenance:
     conformance: first-party
   regulatory:
@@ -144,9 +184,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/ivix/ivix-2026-07-25T223019.png
 security:
 - kind: domain-security
-  name: Ivix Domain Security
+  name: IVIX Domain Security
   slug: ivix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ivix

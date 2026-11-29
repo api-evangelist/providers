@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Sugar REST API is hosted on each Sugar deployment at https://<site_url>/rest/v{version}/ (v10 through v11.27). SugarCloud instances are hosted on Sugar's own sugarondemand.com domain, so a cloud t
@@ -210,13 +214,43 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sugarcrm-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sugarcrm/terms/sugarcrm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sugarcrm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sugarcrm/privacy/sugarcrm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sugarcrm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sugarcrm/compliance/sugarcrm-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sugarcrm-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sugarcrm/eligibility/sugarcrm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sugarcrm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sugarcrm/ai-preferences/sugarcrm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sugarcrm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sugarcrm/data-license/sugarcrm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sugarcrm-data-license.yml
 created: '2026-07-17'
 description: SugarCRM — rebranded as SugarAI in April 2026, with www.sugarcrm.com now redirecting to www.sugarai.com — is a B2B sales CRM platform serving 4,000+ customers and over one million users across 120+ countries. Its product suite spans Sugar Sell (sales automation), Sugar Serve (customer service), Sugar Market (marketing automation), and sales-i (sales intelligence from ERP data), with an emphasis on domain-specific AI that surfaces opportunities and recommends next actions and native integration with 180+ ERP systems. Sugar exposes a REST API on every deployment at https://<site_url>/rest/v{version}/ (v10 through v11.27 as of the 26.1 Developer Guide), authenticated with two-legged OAuth 2.0 and returning JSON. The API covers CRM modules (Accounts, Contacts, Leads, Opportunities, Cases and more) with offset pagination, a /{module}/filter query surface, and role-based access control. Outbound events are delivered as Web Logic Hooks through the instance job queue. Official client
   libraries include the JavaScript Ventana connector and the PHP REST SDK. There is no public OpenAPI — the endpoint reference is served per instance at /rest/v{version}/help.
 finops:
 - has_sources: true
   method: derived
-  name: Sugarcrm Finops
+  name: SugarCRM Finops
   primary_unit: user
   service_category: ''
   slug: sugarcrm-finops
@@ -233,38 +267,49 @@ overview: 'SugarCRM is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The SugarCRM catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  SugarCRM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  SugarCRM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Sugarcrm Plans Pricing
+- name: SugarCRM Plans Pricing
   plan_count: 6
   slug: sugarcrm-plans-pricing
-- name: Sugarcrm Price Estimates
+- name: SugarCRM Price Estimates
   plan_count: 0
   slug: sugarcrm-price-estimates
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Sugarcrm Rate Limits
+  name: SugarCRM Rate Limits
   slug: sugarcrm-rate-limits
 score:
   band: exemplar
-  composite: 67.6
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 63.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.97
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 66.6
+    operational_transparency: 69.0
+  previous_composite: 67.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -280,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -290,19 +335,19 @@ score:
 screenshot: https://apis.io/screenshots/sugarcrm/sugarcrm-2026-08-17T080426.png
 security:
 - kind: authentication
-  name: Sugarcrm Authentication
+  name: SugarCRM Authentication
   slug: sugarcrm-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Sugarcrm Domain Security
+  name: SugarCRM Domain Security
   slug: sugarcrm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sugarcrm Vulnerability Disclosure
+  name: SugarCRM Vulnerability Disclosure
   slug: sugarcrm-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Sugarcrm Trust Center
+  name: SugarCRM Trust Center
   slug: sugarcrm-trust-center
   summary_line: ISO/IEC 27001, SOC 2 Type II, CSA STAR, EcoVadis
 slug: sugarcrm

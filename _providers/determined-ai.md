@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Determined Ai Agentic Access
+  name: Determined AI Agentic Access
   operation_count: 10
   slug: determined-ai-agentic-access
   summary_line: 10 operations · 2 acting
@@ -181,7 +185,7 @@ description: Determined helps deep learning teams train models more quickly, eas
 finops:
 - has_sources: false
   method: generated
-  name: Determined Ai Finops
+  name: Determined AI Finops
   primary_unit: request
   service_category: API
   slug: determined-ai-finops
@@ -192,7 +196,7 @@ modified: '2026-05-19'
 name: Determined AI
 nav: Providers
 network: true
-overview: 'Determined AI publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Checkpoints API, Cluster API, and 5 more. Tagged areas include Artificial Intelligence, Deep Learning, Machine Learning, and MLOps.
+overview: 'Determined AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Checkpoints API, Cluster API, and 5 more. Tagged areas include Artificial Intelligence, Deep Learning, Machine Learning, and MLOps.
 
 
   The Determined AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -200,13 +204,13 @@ overview: 'Determined AI publishes 8 API contracts indexed on the [APIs.io](http
 
   Determined AI''s developer surface includes authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Determined Ai Plans Pricing
+- name: Determined AI Plans Pricing
   plan_count: 3
   slug: determined-ai-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Determined Ai Rate Limits
+  name: Determined AI Rate Limits
   slug: determined-ai-rate-limits
 rules:
 - authorship: generated
@@ -224,6 +228,23 @@ rules:
 score:
   band: emerging
   composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.83
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.5
@@ -233,12 +254,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 41.0
+    contract_quality: 44.7
     developer_ergonomics: 22.6
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 22.8
   provenance:
     agentic_access: derived
@@ -252,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -262,11 +283,11 @@ score:
 screenshot: https://apis.io/screenshots/determined-ai/determined-ai-2026-07-25T211812.png
 security:
 - kind: authentication
-  name: Determined Ai Authentication
+  name: Determined AI Authentication
   slug: determined-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Determined Ai Domain Security
+  name: Determined AI Domain Security
   slug: determined-ai-domain-security
   summary_line: DMARC
 slug: determined-ai

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: A microservice API providing search access to SBA.gov content including lenders, articles, documents, and personnel. The lenders endpoint constructs queries to the AWS CloudSearch domain for lenders.
@@ -123,7 +127,7 @@ description: The U.S. Small Business Administration provides REST APIs for acces
 finops:
 - has_sources: false
   method: generated
-  name: Sba Finops
+  name: Small Business Administration (SBA) Finops
   primary_unit: ''
   service_category: ''
   slug: sba-finops
@@ -147,17 +151,28 @@ overview: 'Small Business Administration (SBA) is listed with 5 APIs on the [API
 
   Small Business Administration (SBA)''s developer surface includes engineering blog, documentation, pricing, and 11 more developer resources.'
 plans:
-- name: Sba Plans Pricing
+- name: Small Business Administration (SBA) Plans Pricing
   plan_count: 3
   slug: sba-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Sba Rate Limits
+  name: Small Business Administration (SBA) Rate Limits
   slug: sba-rate-limits
 score:
   band: emerging
-  composite: 19.2
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 19.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.09
   coverage:
     artifact_dirs: 10
     catalog_earned: 54.0
@@ -167,21 +182,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 19.2
+    operational_transparency: 19.0
+  previous_composite: 18.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,7 +206,7 @@ score:
 screenshot: https://apis.io/screenshots/sba/sba-2026-06-20T193446.png
 security:
 - kind: domain-security
-  name: Sba Domain Security
+  name: Small Business Administration (SBA) Domain Security
   slug: sba-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: sba

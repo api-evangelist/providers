@@ -21,66 +21,76 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 86
+- acting_count: 85
   human_in_the_loop: 0
-  name: Programmes Net Agentic Access
+  name: programmes-net Agentic Access
   operation_count: 174
   slug: programmes-net-agentic-access
-  summary_line: 174 operations · 86 acting
+  summary_line: 174 operations · 85 acting
 api_count: 3
 apis:
 - baseURL: https://programmes.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Converters API from programmes-net — 29 operation(s) for converters.
   name: programmes-net Converters API
   slug: programmes-net-converters-api
 - baseURL: https://programmes.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Cryptography & Hashing API from programmes-net — 12 operation(s) for cryptography & hashing.
   name: programmes-net Cryptography & Hashing API
   slug: programmes-net-cryptography-hashing-api
 - baseURL: https://programmes.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Encoders & Decoders API from programmes-net — 13 operation(s) for encoders & decoders.
   name: programmes-net Encoders & Decoders API
   slug: programmes-net-encoders-decoders-api
 - baseURL: https://programmes.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Formatters & Validators API from programmes-net — 8 operation(s) for formatters & validators.
   name: programmes-net Formatters & Validators API
   slug: programmes-net-formatters-validators-api
 - baseURL: https://programmes.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Text Tools API from programmes-net — 11 operation(s) for text tools.
   name: programmes-net Text Tools API
   slug: programmes-net-text-tools-api
 - baseURL: https://programmes.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Web Tools API from programmes-net — 14 operation(s) for web tools.
   name: programmes-net Web Tools API
   slug: programmes-net-web-tools-api
-artifact_total: 21
+artifact_total: 39
 common:
 - group: agent
   href: https://artifacts.apis.io/programmes-net/agentic-access/programmes-net-agentic-access.yml
@@ -196,19 +206,78 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://programmes.net/privacy
+- group: other
+  href: https://artifacts.apis.io/programmes-net/privacy/programmes-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/programmes-net-privacy-policy.yml
 created: '2026-10-31'
 description: programmes.net is a free developer tools and reference site offering 96 in‑browser tools, over 2,158 answer‑first reference pages, a terminal interface, a public REST API and an MCP server for AI agents. It provides utilities for JSON, JWT, base64, hashing, UUID, cron, regex, and many other tasks, all free and without requiring sign‑up or API keys. The site also offers markdown versions of reference pages, a sitemap, llms.txt for language models, and an OpenAPI 3.1 specification at /api/openapi.json.
 image: https://programmes.net/logo.png
 json_schemas:
+- name: base-n.encode
+  property_count: 3
+  slug: programmes-net-base-n-encode
+- name: compress.compress
+  property_count: 3
+  slug: programmes-net-compress-compress
+- name: compress.decompress
+  property_count: 3
+  slug: programmes-net-compress-decompress
+- name: date-calc.add
+  property_count: 3
+  slug: programmes-net-date-calc-add
+- name: date-calc.elapsed
+  property_count: 3
+  slug: programmes-net-date-calc-elapsed
+- name: env-json.to-env
+  property_count: 3
+  slug: programmes-net-env-json-to-env
+- name: html-entity.encode
+  property_count: 3
+  slug: programmes-net-html-entity-encode
+- name: html.format
+  property_count: 3
+  slug: programmes-net-html-format
+- name: html-markdown.convert
+  property_count: 3
+  slug: programmes-net-html-markdown-convert
+- name: id-decoder.decode
+  property_count: 3
+  slug: programmes-net-id-decoder-decode
+- name: json-csv.json-to-csv
+  property_count: 3
+  slug: programmes-net-json-csv-json-to-csv
+- name: json-schema-validator.validate
+  property_count: 3
+  slug: programmes-net-json-schema-validator-validate
+- name: jsonc.format
+  property_count: 3
+  slug: programmes-net-jsonc-format
 - name: lorem.generate
   property_count: 3
   slug: programmes-net-lorem-generate
+- name: luhn.validate
+  property_count: 3
+  slug: programmes-net-luhn-validate
 - name: password.generate
   property_count: 3
   slug: programmes-net-password-generate
 - name: robots-txt.build
   property_count: 3
   slug: programmes-net-robots-txt-build
+- name: saml-decoder.decode
+  property_count: 3
+  slug: programmes-net-saml-decoder-decode
+- name: semver.bump
+  property_count: 3
+  slug: programmes-net-semver-bump
+- name: semver.satisfies
+  property_count: 3
+  slug: programmes-net-semver-satisfies
+- name: sql.beautify
+  property_count: 3
+  slug: programmes-net-sql-beautify
 - name: text-cleanup.clean
   property_count: 3
   slug: programmes-net-text-cleanup-clean
@@ -232,14 +301,14 @@ modified: '2026-10-31'
 name: programmes-net
 nav: Providers
 network: true
-overview: 'programmes-net publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Converters API, Cryptography & Hashing API, Encoders & Decoders API, and 3 more. Tagged areas include Company, Developer Tools, OpenAPI, and MCP.
+overview: 'programmes-net publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Converters API, Cryptography & Hashing API, Encoders & Decoders API, and 3 more. Tagged areas include Company, Developer Tools, OpenAPI, and MCP.
 
 
   The programmes-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  programmes-net''s developer surface includes documentation, getting-started guide, API reference, support, and 20 more developer resources.'
-random_paper: 17
+  programmes-net''s developer surface includes documentation, getting-started guide, API reference, support, and 21 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -254,29 +323,52 @@ rules:
     warn: 1
   slug: programmes-net-rules
 scopes:
-- name: Programmes Net Scopes
+- name: programmes-net Scopes
   scope_count: 0
   slug: programmes-net-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 23.1
-    discoverability: 61.7
-    operational_transparency: 10.5
-  previous_composite: 38.1
+    contract_quality: 66.1
+    developer_ergonomics: 39.8
+    discoverability: 81.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,26 +384,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/programmes-net/programmes-net-2026-11-03T141533.png
 security:
 - kind: authentication
-  name: Programmes Net Authentication
+  name: programmes-net Authentication
   slug: programmes-net-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Programmes Net Domain Security
+  name: programmes-net Domain Security
   slug: programmes-net-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Programmes Net Vulnerability Disclosure
+  name: programmes-net Vulnerability Disclosure
   slug: programmes-net-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -13,36 +13,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 52.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Veritahire Com Agentic Access
+  name: veritahire-com Agentic Access
   operation_count: 13
   slug: veritahire-com-agentic-access
   summary_line: 13 operations · 2 acting
@@ -60,6 +65,7 @@ apis:
   slug: veritahire-com-employer-profile-api
 - baseURL: https://veritahire.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Free, no key API from veritahire-com — 8 operation(s) for free, no key.
   name: veritahire-com Free, no key API
   slug: veritahire-com-free-no-key-api
@@ -189,6 +195,26 @@ common:
   title: ''
   type: APIReference
   url: https://veritahire.com/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/veritahire-com/terms/veritahire-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veritahire-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veritahire-com/privacy/veritahire-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veritahire-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veritahire-com/eligibility/veritahire-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veritahire-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/veritahire-com/ai-preferences/veritahire-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/veritahire-com-ai-preferences.yml
 created: '2026-10-30'
 description: VeritaHire provides a job search platform that connects job seekers with employers, offering real-time job listings, hiring signals, and data APIs. The service includes an API for accessing job data, pricing information, and hiring analytics, supporting integration for staffing firms and AI assistants. It emphasizes verified open daily job feeds and transparent pricing for API access.
 json_schemas:
@@ -215,18 +241,18 @@ modified: '2026-10-30'
 name: veritahire-com
 nav: Providers
 network: true
-overview: 'veritahire-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Employer profile API, Free, no key API, and 3 more. Tagged areas include Company, Job, Hiring, and Data.
+overview: 'veritahire-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Employer profile API, Free, no key API, and 3 more. Tagged areas include Company, Job, Hiring, and Data.
 
 
   The veritahire-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  veritahire-com''s developer surface includes authentication, documentation, API reference, and 20 more developer resources.'
+  veritahire-com''s developer surface includes authentication, documentation, API reference, and 24 more developer resources.'
 plans:
-- name: Veritahire Com Plans Pricing
+- name: veritahire-com Plans Pricing
   plan_count: 3
   slug: veritahire-com-plans-pricing
-random_paper: 23
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -241,21 +267,38 @@ rules:
     warn: 2
   slug: veritahire-com-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.33
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 67.8
+    artifact_dirs: 27
+    catalog_earned: 64.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 61.3
-    developer_ergonomics: 26.8
+    contract_quality: 66.0
+    developer_ergonomics: 39.9
     discoverability: 63.3
     operational_transparency: 0.0
   needs_work:
@@ -280,21 +323,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/veritahire-com/veritahire-com-2026-11-03T145719.png
 security:
 - kind: authentication
-  name: Veritahire Com Authentication
+  name: veritahire-com Authentication
   slug: veritahire-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Veritahire Com Domain Security
+  name: veritahire-com Domain Security
   slug: veritahire-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://developers.balad.tech/
@@ -249,14 +253,14 @@ modified: '2026-10-06'
 name: BALAD
 nav: Providers
 network: true
-overview: 'BALAD publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CORP APIs/Authentication API, CORP APIs/Core/Balance API, CORP APIs/Core/Exchange rate API, and 4 more. Tagged areas include Company, Payments, Remittances, Cross-Border Payments, and Fintech.
+overview: 'BALAD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CORP APIs/Authentication API, CORP APIs/Core/Balance API, CORP APIs/Core/Exchange rate API, and 4 more. Tagged areas include Company, Payments, Remittances, Cross-Border Payments, and Fintech.
 
 
   The BALAD catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   BALAD''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -271,15 +275,32 @@ rules:
     warn: 2
   slug: balad-corp-rules
 scopes:
-- name: Balad Corp Scopes
+- name: BALAD Scopes
   scope_count: 0
   slug: balad-corp-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.8
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.4
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.0
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -292,7 +313,7 @@ score:
     contract_quality: 53.2
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +323,7 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 36.8
+  previous_composite: 36.0
   provenance:
     conformance: derived
     contracts:
@@ -317,9 +338,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -327,11 +348,11 @@ score:
 screenshot: https://apis.io/screenshots/balad-corp/balad-corp-2026-07-25T202259.png
 security:
 - kind: authentication
-  name: Balad Corp Authentication
+  name: BALAD Authentication
   slug: balad-corp-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Balad Corp Domain Security
+  name: BALAD Domain Security
   slug: balad-corp-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2

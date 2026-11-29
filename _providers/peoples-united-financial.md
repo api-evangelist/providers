@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -55,12 +59,12 @@ created: 2026-05-22
 description: Defunct U.S. regional bank holding company, headquartered in Bridgeport, Connecticut. Acquired by M&T Bank Corporation in an all-stock deal valued at approximately $7.6 billion. The acquisition was announced February 22, 2021 and closed April 2, 2022. People's United operated roughly 403 branches at close and was fully integrated into M&T Bank by Q3 2022. The People's United brand has been retired; peoples.com now 301-redirects to mtb.com. No public developer program, OpenAPI definitions, SDKs, GitHub organization, or documented APIs existed at any point during its operating history.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/peoples-united-financial.png
 layout: provider
-modified: 2026-05-23
+modified: '2026-05-23'
 name: People's United Financial
 nav: Providers
 network: true
 overview: People's United Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Regional Bank, Defunct, Acquired, and Financial Services.
-random_paper: 8
+random_paper: 14
 score:
   band: minimal
   composite: 0.0
@@ -94,14 +98,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

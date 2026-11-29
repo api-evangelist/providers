@@ -1,0 +1,190 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Financial education API providing calculators and tools as documented
+  name: Obsidian Metrics API
+  slug: obsidian-metrics-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/obsidian-metrics-com/plans/obsidian-metrics-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/obsidian-metrics-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/obsidian-metrics-com/llms/obsidian-metrics-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/obsidian-metrics-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/obsidian-metrics-com/hosts/obsidian-metrics-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/obsidian-metrics-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/obsidian-metrics-com/vendors/obsidian-metrics-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/obsidian-metrics-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://obsidian-metrics.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://obsidian-metrics.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://obsidian-metrics.com/pricing
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://obsidian-metrics.com/guides
+- group: company
+  title: ''
+  type: Blog
+  url: https://obsidian-metrics.com/blog
+- group: auth
+  href: https://artifacts.apis.io/obsidian-metrics-com/security/obsidian-metrics-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/obsidian-metrics-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://obsidian-metrics.com/
+coverage:
+  checked: '2026-11-19'
+  detail: Documentation pages exist but no machine‑readable OpenAPI/AsyncAPI/GraphQL contract was found.
+  evidence:
+  - status: 200
+    url: https://obsidian-metrics.com/guides
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: Obsidian Metrics provides AI‑powered financial education tools and calculators for a changing job market. Their platform offers free resources such as Tephra (long‑term memory for AI), Onyx (a conversational company assistant), and over 30 calculators covering budgeting, investing, retirement, and more. The site emphasizes educational content only, not financial advice, and aims to help users understand money, AI, and financial planning through open‑source tools and community resources.
+image: https://obsidian-metrics.com/og-default.png
+layout: provider
+modified: '2026-11-19'
+name: Obsidian Metrics
+nav: Providers
+network: true
+overview: 'Obsidian Metrics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Artificial Intelligence, Education, Tools, and Open Source.
+
+
+  Obsidian Metrics'' developer surface includes pricing, documentation, engineering blog, and 8 more developer resources.'
+plans:
+- name: Obsidian Metrics Plans Pricing
+  plan_count: 6
+  slug: obsidian-metrics-com-plans-pricing
+random_paper: 7
+score:
+  band: emerging
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.66
+      facet: regulatory
+      mean: 18.4
+      score: 7.3
+      weight: 0.15
+    base: 19.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.37
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.4
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Obsidian Metrics Domain Security
+  slug: obsidian-metrics-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: obsidian-metrics-com
+tags:
+- Fintech
+- Artificial Intelligence
+- Education
+- Tools
+- Open Source
+website: https://obsidian-metrics.com/
+---

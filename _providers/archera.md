@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 3
@@ -272,6 +276,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.archera.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/archera/terms/archera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archera/privacy/archera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archera/compliance/archera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/archera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/archera/eligibility/archera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/archera/data-license/archera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archera-data-license.yml
 created: '2026-07-17'
 description: Archera is a cloud financial operations (FinOps) platform that helps organizations reduce cloud spend by 20-30% through intelligent commitment management and insured, short-term cloud commitments across AWS, Azure, and Google Cloud. Its Guaranteed Commitments (Guaranteed Savings Plans, Guaranteed Reserved Instances, and Guaranteed Committed Use Discounts) provide flexible terms as short as 30 days with risk protection for unused capacity. The Archera Public API exposes commitment plans, commitments, exchanges, metrics, resources, orgs, and uploads over a REST v1 interface authenticated with an API key or OAuth 2.0 (Authorization Code + PKCE), and Archera operates a hosted remote MCP server so AI assistants can query cloud cost data and optimization recommendations directly. A Partner API supports onboarding customers and creating marketplace offers via AWS CPPO, Microsoft MPO, and Google MCPO.
 finops:
@@ -292,18 +321,18 @@ modified: '2026-10-06'
 name: Archera
 nav: Providers
 network: true
-overview: 'Archera publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commitment Plans API, Commitments API, Exchanges API, and 7 more. Tagged areas include Company, Developer Tools, FinOps, Cloud Cost Management, and Cloud Commitments.
+overview: 'Archera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Commitment Plans API, Commitments API, Exchanges API, and 7 more. Tagged areas include Company, Developer Tools, FinOps, Cloud Cost Management, and Cloud Commitments.
 
 
   The Archera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Archera''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 24 more developer resources.'
+  Archera''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 29 more developer resources.'
 plans:
 - name: Archera Plans Pricing
   plan_count: 2
   slug: archera-plans-pricing
-random_paper: 6
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -324,9 +353,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 51.7
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -334,13 +380,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 40.1
+    contract_quality: 50.3
     developer_ergonomics: 54.2
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 51.7
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -356,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.4
-  scored_at: '2026-11-06'
+  score: 7.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -73,22 +77,33 @@ nav: Providers
 network: true
 overview: apolloproject-cloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
 plans:
-- name: Apolloproject Cloud Plans Pricing
+- name: apolloproject-cloud Plans Pricing
   plan_count: 0
   slug: apolloproject-cloud-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Apolloproject Cloud Rate Limits
+  name: apolloproject-cloud Rate Limits
   slug: apolloproject-cloud-rate-limits
 scopes:
-- name: Apolloproject Cloud Scopes
+- name: apolloproject-cloud Scopes
   scope_count: 0
   slug: apolloproject-cloud-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 2.8
+  composite: 2.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 3.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.38
   coverage:
     artifact_dirs: 20
     catalog_earned: 15.0
@@ -102,9 +117,15 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 31.7
     operational_transparency: 0.0
-  previous_composite: 2.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: no_resolvable_host
+  previous_composite: 2.4
   provenance:
     conformance: unknown
     mcp: first-party
@@ -113,9 +134,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -123,11 +144,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Apolloproject Cloud Authentication
+  name: apolloproject-cloud Authentication
   slug: apolloproject-cloud-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Apolloproject Cloud Domain Security
+  name: apolloproject-cloud Domain Security
   slug: apolloproject-cloud-domain-security
   summary_line: TLSv1.3
 slug: apolloproject-cloud

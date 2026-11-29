@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Cyberinsurancecost Co Uk Agentic Access
+  name: Cyber Insurance Cost Agentic Access
   operation_count: 5
   slug: cyberinsurancecost-co-uk-agentic-access
   summary_line: 5 operations · 4 acting
@@ -171,18 +143,18 @@ mcp_servers:
 - description: Remote MCP server at cyberinsurancecost.co.uk.
   name: Cyber Insurance Cost MCP Server
   slug: cyberinsurancecost-co-uk-mcp-yml
-modified: '2026-11-04'
+modified: '2026-11-09'
 name: Cyber Insurance Cost
 nav: Providers
 network: true
-overview: 'Cyber Insurance Cost publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API and MCP API. Tagged areas include Cyber Insurance, UK Small Business, Insurance, Risk Management, and Data.
+overview: 'Cyber Insurance Cost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Enquiry API and MCP API. Tagged areas include Cyber Insurance, UK Small Business, Insurance, Risk Management, and Data.
 
 
   The Cyber Insurance Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Cyber Insurance Cost''s developer surface includes authentication, support, engineering blog, and 19 more developer resources.'
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -196,56 +168,17 @@ rules:
     info: 4
     warn: 1
   slug: cyberinsurancecost-co-uk-rules
-score:
-  band: thin
-  composite: 31.5
-  coverage:
-    artifact_dirs: 18
-    catalog_earned: 37.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 77.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 21.1
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 20.8
-    discoverability: 56.7
-    operational_transparency: 10.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Insurance
-    regime_id: insurance
-    score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Cyberinsurancecost Co Uk Authentication
+  name: Cyber Insurance Cost Authentication
   slug: cyberinsurancecost-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cyberinsurancecost Co Uk Domain Security
+  name: Cyber Insurance Cost Domain Security
   slug: cyberinsurancecost-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cyberinsurancecost Co Uk Vulnerability Disclosure
+  name: Cyber Insurance Cost Vulnerability Disclosure
   slug: cyberinsurancecost-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Tellius backend REST and WebSocket API. Authenticate against /api/auth/login for a JWT (or a cookie session), then call the Insights APIs (list, delete, notifications), the Search APIs (a WebSocke
@@ -199,6 +203,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tellius-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tellius/terms/tellius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tellius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tellius/privacy/tellius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tellius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tellius/eligibility/tellius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tellius-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tellius/data-license/tellius-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tellius-data-license.yml
 created: '2026-08-30'
 description: 'Tellius is an agentic analytics platform that deploys AI agents ("Kaiya") on governed enterprise data to automate root cause analysis, variance decomposition and insight delivery across structured and unstructured sources. It sits above the data warehouse (Snowflake, Databricks, BigQuery, Redshift) without moving data, and exposes its analytics engine to developers three ways: a REST + WebSocket platform API (login/JWT, Search, Insights and ML prediction endpoints), an iFrame + postMessage embedding surface for Vizpads, Search, Kaiya and Feeds, and a hosted MCP server that any MCP client can call over streamable HTTP with OAuth. Because Tellius ships as a per-customer Kubernetes deployment, every API base URL and MCP endpoint is tenant-specific rather than a single shared public host. Founded by Ajay Khanna; SOC 2 Type II certified; 5x Gartner Magic Quadrant Visionary for Analytics and BI Platforms (2022-2026).'
 finops:
@@ -225,12 +249,12 @@ overview: 'Tellius is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Tellius catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tellius'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Tellius'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Tellius Plans Pricing
   plan_count: 2
   slug: tellius-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Tellius Rate Limits
@@ -242,9 +266,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.9
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 47.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -252,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 58.9
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 50.9
+    operational_transparency: 19.0
+  previous_composite: 49.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -268,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/oasis-security-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/oasis-security/terms/oasis-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oasis-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oasis-security/privacy/oasis-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oasis-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oasis-security/eligibility/oasis-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oasis-security-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/oasis-security/data-license/oasis-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oasis-security-data-license.yml
 created: '2026-07-17'
 description: Oasis Security is an enterprise Non-Human Identity Management (NHIM) and agentic access management platform that discovers, governs, and secures non-human identities — service accounts, API keys, secrets, certificates, and AI agents — across cloud and on-premises environments. The platform focuses on understanding access intent rather than static roles, enabling enterprises to adopt AI and automation securely at scale. Oasis targets enterprise security teams through a sales-led (demo-request) motion rather than a self-service developer product, and does not publish a public API, OpenAPI specification, or developer portal; its product documentation is a login-gated knowledge base.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oasis-security.png
@@ -96,13 +120,24 @@ network: true
 overview: 'Oasis Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Non-Human Identity, Identity and Access Management, and AI Agents.
 
 
-  Oasis Security''s developer surface includes documentation, engineering blog, support, and 7 more developer resources.'
-random_paper: 12
+  Oasis Security''s developer surface includes documentation, engineering blog, support, and 11 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 15.8
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 17.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.38
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,13 +145,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 15.8
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 17.4
   provenance:
     conformance: first-party
   regulatory:
@@ -124,9 +159,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

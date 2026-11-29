@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.consequential.io
@@ -49,7 +53,7 @@ apis:
   description: 'Consequential API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Consequential API
   slug: consequential-io-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/consequential-io/plans/consequential-io-plans-pricing.yml
@@ -170,6 +174,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: Consequential provides an AI‑powered revenue intelligence layer for eCommerce brands running ads at scale. It unifies paid media, store, and pixel data to surface leaks, attribute revenue, and recommend actions, promising $10K+ recoverable revenue in the first week or no charge. The platform serves D2C brands, agencies, and operators, backed by alumni from PayPal, eBay, and Target, handling over $15B GMV.
+finops:
+- has_sources: true
+  method: derived
+  name: Consequential Finops
+  primary_unit: seat
+  service_category: ''
+  slug: consequential-io-finops
+  template: false
 image: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0ed465d4-46c2-4dfd-a114-5e2e0209497d/id-preview-0c315b68--7cf336c6-7ef8-418f-a45b-e283331c5706.lovable.app-1781104814105.png
 json_schemas:
 - name: GetPartnerDataAcquisitionViewResponse
@@ -206,10 +218,10 @@ overview: 'Consequential is listed with 1 API on the [APIs.io](https://apis.io/)
 
   Consequential''s developer surface includes authentication, signup flow, changelog, getting-started guide, documentation, API reference, pricing, and 17 more developer resources.'
 plans:
-- name: Consequential Io Plans Pricing
+- name: Consequential Plans Pricing
   plan_count: 4
   slug: consequential-io-plans-pricing
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -225,21 +237,40 @@ rules:
   slug: consequential-io-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 41.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.83
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 71.8
+    artifact_dirs: 23
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 22.8
+    contract_quality: 25.4
     developer_ergonomics: 42.9
-    discoverability: 65.0
-    operational_transparency: 15.8
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     conformance: derived
     contracts:
@@ -253,20 +284,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Consequential Io Authentication
+  name: Consequential Authentication
   slug: consequential-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Consequential Io Domain Security
+  name: Consequential Domain Security
   slug: consequential-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: consequential-io

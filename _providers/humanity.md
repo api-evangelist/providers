@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 120
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Humanity Agentic Access
   operation_count: 212
   slug: humanity-agentic-access
-  summary_line: 212 operations · 120 acting · 3 human-in-the-loop
+  summary_line: 212 operations · 120 acting
 api_count: 4
 apis:
 - description: The Humanity HVII Public API is a REST API for workforce management — employees, positions, locations, shifts, shift swaps and trades, timeclocks, leaves, messages, training, tasks (master/shift/emplo
@@ -66,21 +70,25 @@ apis:
   slug: humanity-breakrules-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Companies API from Humanity — 2 operation(s) for companies.
   name: Humanity Companies API
   slug: humanity-companies-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Company API from Humanity — 4 operation(s) for company.
   name: Humanity Company API
   slug: humanity-company-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Customfields API from Humanity — 2 operation(s) for customfields.
   name: Humanity Customfields API
   slug: humanity-customfields-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dashboard API from Humanity — 1 operation(s) for dashboard.
   name: Humanity Dashboard API
   slug: humanity-dashboard-api
@@ -106,11 +114,13 @@ apis:
   slug: humanity-employee-tasks-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Employees API from Humanity — 25 operation(s) for employees.
   name: Humanity Employees API
   slug: humanity-employees-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Forecast API from Humanity — 15 operation(s) for forecast.
   name: Humanity Forecast API
   slug: humanity-forecast-api
@@ -126,16 +136,19 @@ apis:
   slug: humanity-labour-forecasting-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Leave Types API from Humanity — 3 operation(s) for leave types.
   name: Humanity Leave Types API
   slug: humanity-leave-types-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Leaves API from Humanity — 4 operation(s) for leaves.
   name: Humanity Leaves API
   slug: humanity-leaves-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Locations API from Humanity — 2 operation(s) for locations.
   name: Humanity Locations API
   slug: humanity-locations-api
@@ -146,11 +159,13 @@ apis:
   slug: humanity-master-tasks-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Me API from Humanity — 1 operation(s) for me.
   name: Humanity Me API
   slug: humanity-me-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Messages API from Humanity — 6 operation(s) for messages.
   name: Humanity Messages API
   slug: humanity-messages-api
@@ -166,26 +181,31 @@ apis:
   slug: humanity-new-endpoint-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Notes API from Humanity — 2 operation(s) for notes.
   name: Humanity Notes API
   slug: humanity-notes-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Payroll API from Humanity — 3 operation(s) for payroll.
   name: Humanity Payroll API
   slug: humanity-payroll-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Positions API from Humanity — 3 operation(s) for positions.
   name: Humanity Positions API
   slug: humanity-positions-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Preclockins API from Humanity — 1 operation(s) for preclockins.
   name: Humanity Preclockins API
   slug: humanity-preclockins-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Reports API from Humanity — 6 operation(s) for reports.
   name: Humanity Reports API
   slug: humanity-reports-api
@@ -196,11 +216,13 @@ apis:
   slug: humanity-sales-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Shifts API from Humanity — 8 operation(s) for shifts.
   name: Humanity Shifts API
   slug: humanity-shifts-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Skills API from Humanity — 3 operation(s) for skills.
   name: Humanity Skills API
   slug: humanity-skills-api
@@ -221,6 +243,7 @@ apis:
   slug: humanity-timeclock-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Timeclocks API from Humanity — 9 operation(s) for timeclocks.
   name: Humanity Timeclocks API
   slug: humanity-timeclocks-api
@@ -236,6 +259,7 @@ apis:
   slug: humanity-trades-api
 - baseURL: https://www.humanity.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Trainings API from Humanity — 9 operation(s) for trainings.
   name: Humanity Trainings API
   slug: humanity-trainings-api
@@ -369,7 +393,7 @@ modified: '2026-07-19'
 name: Humanity
 nav: Providers
 network: true
-overview: 'Humanity publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availabilities API, Breakrules API, Companies API, and 35 more. Tagged areas include Company, Workforce Management, Employee Scheduling, Shift Planning, and Time Tracking.
+overview: 'Humanity publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Availabilities API, Breakrules API, Companies API, and 35 more. Tagged areas include Company, Workforce Management, Employee Scheduling, Shift Planning, and Time Tracking.
 
 
   The Humanity catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -380,7 +404,7 @@ plans:
 - name: Humanity Plans Pricing
   plan_count: 3
   slug: humanity-plans-pricing
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -396,23 +420,40 @@ rules:
   slug: humanity-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.85
+      facet: regulatory
+      mean: 18.8
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 54.0
+    contract_quality: 61.0
     developer_ergonomics: 53.6
     discoverability: 78.6
-    operational_transparency: 5.3
-  previous_composite: 50.8
+    operational_transparency: 9.5
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -428,8 +469,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

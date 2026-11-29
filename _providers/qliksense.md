@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 api_count: 78
 apis:
 - description: JSON-RPC WebSocket API for interacting with the Qlik Associative Engine, creating and manipulating apps, and building visualizations.
@@ -3257,6 +3261,26 @@ common:
   title: ''
   type: FinOps
   url: finops/qliksense-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/qliksense/terms/qliksense-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qliksense-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qliksense/privacy/qliksense-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qliksense-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qliksense/eligibility/qliksense-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qliksense-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qliksense/ai-preferences/qliksense-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qliksense-ai-preferences.yml
 created: '2024-01-15'
 description: 'Qlik Sense and Qlik Cloud from Qlik Parent, Inc. — a business intelligence, data integration and AI analytics platform. Qlik publishes one of the broadest machine-readable API surfaces in the analytics market: 78 OpenAPI 3.0.0 documents covering 681 REST operations, 29 AsyncAPI 3.0.0 event documents carrying CloudEvents 1.0 payloads, an OpenRPC 1.0.0 document for the QIX Associative Engine WebSocket API, 39 JSON Schemas for Qlik Talend Cloud declarative pipelines, and a proto3 gRPC contract for the engine''s Server-Side Extension protocol. It also ships a generally-available remote MCP server at <tenant>/api/ai/mcp and maintains a public Agent Skills hub. Every API is tenant-scoped to https://{tenant}.{region}.qlikcloud.com and authenticated with an API key, an OAuth 2.0 token or a signed JWT.'
 features:
@@ -3275,7 +3299,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Qliksense Finops
+  name: Qlik Sense Finops
   primary_unit: 10 users, billed annually
   service_category: ''
   slug: qliksense-finops
@@ -3421,24 +3445,24 @@ modified: '2026-09-15'
 name: Qlik Sense
 nav: Providers
 network: true
-overview: 'Qlik Sense publishes 135 API contracts indexed on the [APIs.io](https://apis.io/) network, including Qlik Cloud System Events, Qlik MCP Server, alerting actions API, and 132 more. Tagged areas include Agents, Analytics, Artificial Intelligence, Business Intelligence, and Cloud.
+overview: 'Qlik Sense publishes 78 API contracts, indexed on the [APIs.io](https://apis.io/) network as 135 APIs, including Qlik Cloud System Events, Qlik MCP Server, alerting actions API, and 132 more. Tagged areas include Agents, Analytics, Artificial Intelligence, Business Intelligence, and Cloud.
 
 
   The Qlik Sense catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Qlik Sense''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, support, engineering blog, and 123 more developer resources.'
+  Qlik Sense''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, support, engineering blog, and 127 more developer resources.'
 plans:
-- name: Qliksense Plans Pricing
+- name: Qlik Sense Plans Pricing
   plan_count: 4
   slug: qliksense-plans-pricing
-- name: Qliksense Price Estimates
+- name: Qlik Sense Price Estimates
   plan_count: 0
   slug: qliksense-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 3
-  name: Qliksense Rate Limits
+  name: Qlik Sense Rate Limits
   slug: qliksense-rate-limits
 rules:
 - authorship: generated
@@ -3454,15 +3478,32 @@ rules:
     warn: 17
   slug: qliksense-rules
 scopes:
-- name: Qliksense Scopes
+- name: Qlik Sense Scopes
   scope_count: 225
   slug: qliksense-scopes
   summary_line: 225 scopes
 score:
   band: exemplar
-  composite: 74.2
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.47
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
@@ -3470,18 +3511,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 51.6
+    contract_quality: 54.0
     developer_ergonomics: 78.6
-    discoverability: 58.3
-    operational_transparency: 84.2
+    discoverability: 65.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.2
+  previous_composite: 73.5
   provenance:
     conformance: derived
     contracts:
@@ -3497,8 +3538,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3506,19 +3547,19 @@ score:
 screenshot: https://apis.io/screenshots/qliksense/qliksense-2026-06-20T192343.png
 security:
 - kind: authentication
-  name: Qliksense Authentication
+  name: Qlik Sense Authentication
   slug: qliksense-authentication
   summary_line: 8 schemes
 - kind: domain-security
-  name: Qliksense Domain Security
+  name: Qlik Sense Domain Security
   slug: qliksense-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Qliksense Vulnerability Disclosure
+  name: Qlik Sense Vulnerability Disclosure
   slug: qliksense-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Qliksense Trust Center
+  name: Qlik Sense Trust Center
   slug: qliksense-trust-center
   summary_line: qlik, qlik_cloud_government, talend_cloud
 skill_count: 5

@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 asyncapis:
@@ -121,6 +125,11 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/vita-mojo-international-epos-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/vita-mojo-international/privacy/vita-mojo-international-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vita-mojo-international-privacy-policy.yml
 created: '2026-07-17'
 description: Vita Mojo International is a London-based hospitality technology company behind VMOS, an end-to-end order management system for quick-service restaurants that unifies point of sale, self-service kiosks, digital ordering, click-and-collect, kitchen management, menu management, loyalty, and data analytics (including the Scout AI analyst). Launched in 2015 and backed by Battery Ventures, Vita Mojo powers 3,100+ locations for brands such as Subway, GAIL's, LEON, Honest Burgers, and YO!, primarily in the UK and Netherlands. Its integration surface is partner-oriented, with a partner-gated Reporting API, an EPOS Connector that delivers VMOS orders via webhooks in supported formats, and a catalog of technology partner integrations; first-party JavaScript libraries are published publicly on npm under the @vita-mojo scope.
 image: https://avatars.githubusercontent.com/u/48916872?v=4
@@ -135,13 +144,24 @@ overview: 'Vita Mojo International is profiled on the [APIs.io](https://apis.io/
   The Vita Mojo International catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Vita Mojo International''s developer surface includes documentation, support, engineering blog, pricing, and 13 more developer resources.'
-random_paper: 11
+  Vita Mojo International''s developer surface includes documentation, support, engineering blog, pricing, and 14 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 29.1
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 30.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.22
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -149,12 +169,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 23.8
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -163,7 +183,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 29.1
+  previous_composite: 29.2
   provenance:
     conformance: first-party
   regulatory:
@@ -175,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

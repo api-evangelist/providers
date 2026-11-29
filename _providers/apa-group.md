@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -95,6 +99,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@insideAPA
+- group: commercial
+  href: https://artifacts.apis.io/apa-group/terms/apa-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apa-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apa-group/privacy/apa-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apa-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apa-group/eligibility/apa-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apa-group-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apa-group/data-license/apa-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apa-group-data-license.yml
 created: '2026-10-21'
 description: APA Group is an Australian Securities Exchange (ASX) listed energy infrastructure business that owns and operates a portfolio of more than $20 billion in assets. It delivers around half of Australia's domestic gas through a 15,000-kilometre network of gas pipelines, alongside gas transmission, processing, compression and storage assets, and generates electricity from gas-powered and renewable assets while owning and operating battery storage and electricity transmission infrastructure. APA does not publish a public developer portal or API documentation on apa.com.au; it was surfaced via the australia-apidays-2026 harvest.
 image: https://admin.apa.com.au/media/u1scurta/websiteteaserimage.jpg?width=1200&height=630&mode=crop&quality=80&format=jpg
@@ -106,25 +130,36 @@ network: true
 overview: 'APA Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Energy Infrastructure, Gas Pipelines, and Electricity Transmission.
 
 
-  APA Group''s developer surface includes signup flow, YouTube channel, and 11 more developer resources.'
-random_paper: 20
+  APA Group''s developer surface includes signup flow, YouTube channel, and 15 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 8.3
+  band: emerging
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 13.2
+      score: 11.5
+      weight: 0.15
+    base: 13.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.83
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -139,7 +174,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.3
+  previous_composite: 12.8
   provenance:
     mcp: derived
   regulatory:
@@ -147,9 +182,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +193,7 @@ score:
 screenshot: https://apis.io/screenshots/apa-group/apa-group-2026-11-03T120916.png
 security:
 - kind: domain-security
-  name: Apa Group Domain Security
+  name: APA Group Domain Security
   slug: apa-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: apa-group

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,6 +77,11 @@ collections:
   name: The Open Movie Database API
   slug: open-the-open-movie-database
 common:
+- group: other
+  href: https://artifacts.apis.io/the-open-movie-database/capabilities/the-open-movie-database-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/the-open-movie-database-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/the-open-movie-database/plans/the-open-movie-database-plans-pricing.yml
   title: ''
@@ -127,6 +136,26 @@ common:
   title: ''
   type: Website
   url: http://www.omdbapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/the-open-movie-database/terms/the-open-movie-database-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-open-movie-database-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-open-movie-database/eligibility/the-open-movie-database-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-open-movie-database-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-open-movie-database/ai-preferences/the-open-movie-database-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-open-movie-database-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-open-movie-database/data-license/the-open-movie-database-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-open-movie-database-data-license.yml
 created: '2025-03-01'
 description: The OMDb API is a RESTful web service to obtain movie, series, and episode information. All content and images on the site are contributed and maintained by users. Access movie and TV metadata including title, year, genre, director, cast, plot, ratings, and IMDb data. Search by title or look up by IMDb ID. Requires a free API key obtained at omdbapi.com/apikey.aspx.
 examples:
@@ -160,18 +189,18 @@ modified: '2026-05-19'
 name: The Open Movie Database
 nav: Providers
 network: true
-overview: 'The Open Movie Database publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Movies API and Search API. Tagged areas include Entertainment, Movies, Television, IMDb, and Metadata.
+overview: 'The Open Movie Database publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Movies API and Search API. Tagged areas include Entertainment, Movies, Television, IMDb, and Metadata.
 
 
   The The Open Movie Database catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Open Movie Database''s developer surface includes authentication, documentation, signup flow, and 9 more developer resources.'
+  The Open Movie Database''s developer surface includes authentication, documentation, signup flow, and 14 more developer resources.'
 plans:
 - name: The Open Movie Database Plans Pricing
   plan_count: 3
   slug: the-open-movie-database-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: The Open Movie Database Rate Limits
@@ -201,9 +230,20 @@ rules:
   slug: the-open-movie-database-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 39.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 64.2
     catalog_earned_first_party: 0.0
     catalog_gap: 50.9
@@ -211,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 23.5
-    contract_quality: 61.7
+    contract_quality: 67.2
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 37.6
+    operational_transparency: 11.9
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -230,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

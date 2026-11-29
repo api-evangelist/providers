@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Itau Unibanco Agentic Access
-  operation_count: 17
+  name: Itaú Unibanco Agentic Access
+  operation_count: 19
   slug: itau-unibanco-agentic-access
-  summary_line: 17 operations
+  summary_line: 19 operations
 api_count: 16
 apis:
 - description: 'Itaú''s corporate API catalog on Itaú for Developers: Pix receipts and payments, payment initiation, payroll-deductible credit (consignado), credit recovery, collateral lookup, treasury bank cash suppl'
@@ -92,8 +96,13 @@ apis:
   description: The Unarranged Account Overdraft API from Itaú Unibanco — 2 operation(s) for unarranged account overdraft.
   name: Itaú Unibanco Unarranged Account Overdraft API
   slug: itau-unibanco-unarranged-account-overdraft-api
-artifact_total: 38
+artifact_total: 39
 common:
+- group: other
+  href: https://artifacts.apis.io/itau-unibanco/capabilities/itau-unibanco-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/itau-unibanco-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/itau-unibanco/agentic-access/itau-unibanco-agentic-access.yml
   title: ''
@@ -236,8 +245,41 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/itau
+- group: commercial
+  href: https://artifacts.apis.io/itau-unibanco/terms/itau-unibanco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/itau-unibanco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/itau-unibanco/privacy/itau-unibanco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/itau-unibanco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/itau-unibanco/eligibility/itau-unibanco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/itau-unibanco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/itau-unibanco/ai-preferences/itau-unibanco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/itau-unibanco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/itau-unibanco/data-license/itau-unibanco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/itau-unibanco-data-license.yml
 created: '2026-10-18'
 description: Itaú Unibanco Holding S.A. (CNPJ 60.872.504/0001-23, São Paulo, Brazil) is Brazil's largest private bank, describing itself as the largest bank in Latin America. Through its developer portal, Itaú for Developers (devportal.itau.com.br), it offers companies APIs for Pix receipts and payments, payment initiation, payroll-deductible credit (consignado), credit recovery, collateral lookup, treasury bank cash supply, third-party fund custody, foreign exchange and trade, plus Open Finance and managed file transfer, with a sandbox environment, self-registration and getting-started guides covering credentials and dynamic certificates.
+finops:
+- has_sources: true
+  method: derived
+  name: Itaú Unibanco Finops
+  primary_unit: ''
+  service_category: ''
+  slug: itau-unibanco-finops
+  template: true
 image: https://avatars.githubusercontent.com/u/74078611?v=4
 json_schemas:
 - name: BusinessCreditCardResponse
@@ -301,21 +343,21 @@ modified: '2026-10-18'
 name: Itaú Unibanco
 nav: Providers
 network: true
-overview: 'Itaú Unibanco publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Channels API, Credit Cards API, and 6 more. Tagged areas include Company, Banking, Financial Services, Payments, and Pix.
+overview: 'Itaú Unibanco publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Channels API, Credit Cards API, and 6 more. Tagged areas include Company, Banking, Financial Services, Payments, and Pix.
 
 
   The Itaú Unibanco catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Itaú Unibanco''s developer surface includes sandbox, authentication, documentation, getting-started guide, support, signup flow, YouTube channel, and 24 more developer resources.'
+  Itaú Unibanco''s developer surface includes sandbox, authentication, documentation, getting-started guide, support, signup flow, YouTube channel, and 30 more developer resources.'
 plans:
-- name: Itau Unibanco Plans Pricing
+- name: Itaú Unibanco Plans Pricing
   plan_count: 0
   slug: itau-unibanco-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Itau Unibanco Rate Limits
+  name: Itaú Unibanco Rate Limits
   slug: itau-unibanco-rate-limits
 rules:
 - authorship: generated
@@ -331,28 +373,39 @@ rules:
     warn: 1
   slug: itau-unibanco-rules
 scopes:
-- name: Itau Unibanco Scopes
+- name: Itaú Unibanco Scopes
   scope_count: 0
   slug: itau-unibanco-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.4
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    base: 49.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.11
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 43
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 59.5
-    developer_ergonomics: 38.7
+    contract_quality: 64.8
+    developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -366,7 +419,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.2
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,10 +435,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -393,11 +446,11 @@ score:
 screenshot: https://apis.io/screenshots/itau-unibanco/itau-unibanco-2026-11-03T134052.png
 security:
 - kind: authentication
-  name: Itau Unibanco Authentication
+  name: Itaú Unibanco Authentication
   slug: itau-unibanco-authentication
   summary_line: apiKey/oauth2/mtls · 2 schemes
 - kind: domain-security
-  name: Itau Unibanco Domain Security
+  name: Itaú Unibanco Domain Security
   slug: itau-unibanco-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

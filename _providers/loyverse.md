@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -54,76 +58,202 @@ apis:
   baseurl_source: declared
   description: Merchandising categories for items.
   name: Loyverse Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List product categories
+    question: What product categories are set up in my store?
+  - id: createOrUpdateCategory
+    intent: Create or update a product category
+    question: How do I add a new product category?
+  - id: getCategory
+    intent: Get a product category
+    question: What are the details of one product category?
+  - id: deleteCategory
+    intent: Delete a product category
+    question: How do I remove a product category?
+  phrasing_ops: 4
   slug: loyverse-categories-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Customer directory and loyalty program.
   name: Loyverse Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: How do I get the loyalty members in my store?
+  - id: createOrUpdateCustomer
+    intent: Create or update a customer
+    question: How do I add a new customer to the loyalty program?
+  - id: getCustomer
+    intent: Get a customer
+    question: What details are stored for one loyalty member?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from the loyalty program?
+  phrasing_ops: 4
   slug: loyverse-customers-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Discount definitions applied at the POS.
   name: Loyverse Discounts API
+  phrasing_intents:
+  - id: listDiscounts
+    intent: List discounts
+    question: What discounts are set up in my Loyverse account?
+  phrasing_ops: 1
   slug: loyverse-discounts-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Employees who operate the POS.
   name: Loyverse Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Which employees are set up in my Loyverse account?
+  - id: createOrUpdateEmployee
+    intent: Create or update an employee
+    question: How do I add a new employee to a store?
+  - id: getEmployee
+    intent: Get an employee
+    question: What are the details of one employee?
+  - id: deleteEmployee
+    intent: Delete an employee
+    question: How do I remove an employee from my account?
+  phrasing_ops: 4
   slug: loyverse-employees-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Stock levels per variant and store.
   name: Loyverse Inventory API
+  phrasing_intents:
+  - id: getInventoryLevels
+    intent: Get stock on hand per variant and store
+    question: How many units of each variant do I have in stock across stores?
+  - id: updateInventoryLevels
+    intent: Set stock counts for variants at stores
+    question: How do I adjust the stock count for a variant at a store?
+  phrasing_ops: 2
   slug: loyverse-inventory-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Product catalog items, variants, SKUs, and pricing.
   name: Loyverse Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List catalog items
+    question: What items are in my store's catalog?
+  - id: createOrUpdateItem
+    intent: Create or update an item
+    question: How do I add a new item to the catalog?
+  - id: getItem
+    intent: Get an item
+    question: What are the details of a specific item?
+  - id: deleteItem
+    intent: Delete an item
+    question: How do I remove an item from the catalog?
+  phrasing_ops: 4
   slug: loyverse-items-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Merchant account information.
   name: Loyverse Merchants API
+  phrasing_intents:
+  - id: listMerchants
+    intent: Get my merchant account details
+    question: What are the details of my merchant account?
+  phrasing_ops: 1
   slug: loyverse-merchants-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Item modifiers and options.
   name: Loyverse Modifiers API
+  phrasing_intents:
+  - id: listModifiers
+    intent: List modifiers
+    question: What modifiers are set up in my Loyverse store?
+  phrasing_ops: 1
   slug: loyverse-modifiers-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Configured payment types.
   name: Loyverse Payment Types API
+  phrasing_intents:
+  - id: listPaymentTypes
+    intent: List payment types
+    question: What payment types are available for my store?
+  - id: getPaymentType
+    intent: Get a payment type
+    question: How do I look up one payment type by its ID?
+  phrasing_ops: 2
   slug: loyverse-payment-types-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Registered POS devices per store.
   name: Loyverse POS Devices API
+  phrasing_intents:
+  - id: listPosDevices
+    intent: List point-of-sale devices
+    question: Which POS devices are connected to my account?
+  phrasing_ops: 1
   slug: loyverse-pos-devices-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Sales receipts with line items, payments, taxes, and refunds.
   name: Loyverse Receipts API
+  phrasing_intents:
+  - id: listReceipts
+    intent: List sales receipts
+    question: Which receipts were sold in a store last month?
+  - id: createReceipt
+    intent: Create a sales receipt
+    question: How do I push an external order into Loyverse as a sale?
+  - id: getReceipt
+    intent: Get a sales receipt
+    question: What line items and payments are on a receipt?
+  phrasing_ops: 3
   slug: loyverse-receipts-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Cash register shifts.
   name: Loyverse Shifts API
+  phrasing_intents:
+  - id: listShifts
+    intent: List cash drawer shifts
+    question: What shifts have been opened on my till?
+  phrasing_ops: 1
   slug: loyverse-shifts-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Merchant stores (locations).
   name: Loyverse Stores API
+  phrasing_intents:
+  - id: listStores
+    intent: List stores
+    question: Which stores do I have access to?
+  - id: getStore
+    intent: Get a store
+    question: What are the details of one store?
+  phrasing_ops: 2
   slug: loyverse-stores-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Suppliers for inventory and purchasing.
   name: Loyverse Suppliers API
+  phrasing_intents:
+  - id: listSuppliers
+    intent: List suppliers
+    question: Who are my suppliers?
+  phrasing_ops: 1
   slug: loyverse-suppliers-api
 - baseURL: https://api.loyverse.com/v1.0
   baseurl_source: declared
   description: Tax definitions applied to items.
   name: Loyverse Taxes API
+  phrasing_intents:
+  - id: listTaxes
+    intent: List taxes
+    question: What tax rates are set up in my Loyverse account?
+  phrasing_ops: 1
   slug: loyverse-taxes-api
 artifact_total: 37
 collections:
@@ -250,7 +380,7 @@ modified: '2026-07-11'
 name: Loyverse
 nav: Providers
 network: true
-overview: 'Loyverse publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Customers API, Discounts API, and 12 more. Tagged areas include Point-of-Sale, Retail, Inventory, Cafe and Restaurant, and Loyalty.
+overview: 'Loyverse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Categories API, Customers API, Discounts API, and 12 more. Tagged areas include Point-of-Sale, Retail, Inventory, Cafe and Restaurant, and Loyalty.
 
 
   The Loyverse catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -261,7 +391,7 @@ plans:
 - name: Loyverse Plans Pricing
   plan_count: 4
   slug: loyverse-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Loyverse Rate Limits
@@ -281,9 +411,26 @@ rules:
   slug: loyverse-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 31.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.66
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -291,13 +438,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.8
+    contract_quality: 50.9
     developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.3
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -311,8 +458,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

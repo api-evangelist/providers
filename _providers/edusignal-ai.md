@@ -1,0 +1,177 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Public API providing access to K‑12 school district profiles and education data.
+  name: EduSignal API
+  slug: edusignal-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/edusignal-ai/well-known/edusignal-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/edusignal-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/edusignal-ai/hosts/edusignal-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/edusignal-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/edusignal-ai/vendors/edusignal-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/edusignal-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://edusignal.ai/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://edusignal.ai/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://edusignal.ai/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://edusignal.ai/login
+- group: auth
+  href: https://artifacts.apis.io/edusignal-ai/security/edusignal-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/edusignal-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://edusignal.ai/
+coverage:
+  checked: '2026-11-06'
+  detail: No OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL files were found on the provider's domain.
+  evidence:
+  - status: 404
+    url: https://edusignal.ai/openapi.json
+  - status: 404
+    url: https://edusignal.ai/api/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-06'
+description: EduSignal provides free access to comprehensive K‑12 school district profiles for all 13,000+ districts across 50 states. It aggregates publicly available education data—enrollment, demographics, test scores, and financial information—into a single, well‑designed interface with AI‑generated plain‑English summaries. The side‑project, built by a small volunteer team, aims to simplify public education data access for parents, journalists, researchers, and anyone interested in school district information.
+layout: provider
+modified: '2026-11-06'
+name: EduSignal
+nav: Providers
+network: true
+overview: 'EduSignal is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Data, K-12, Open Data, and Community.
+
+
+  EduSignal''s developer surface includes support and 8 more developer resources.'
+random_paper: 7
+score:
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 18.4
+      score: 13.7
+      weight: 0.15
+    base: 11.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.16
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 4.8
+    discoverability: 53.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.2
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: EduSignal Domain Security
+  slug: edusignal-ai-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: edusignal-ai
+tags:
+- Education
+- Data
+- K-12
+- Open Data
+- Community
+website: https://edusignal.ai/
+---

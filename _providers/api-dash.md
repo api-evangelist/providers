@@ -16,37 +16,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Api Dash Agentic Access
+  name: API Dash Agentic Access
   operation_count: 57
   slug: api-dash-agentic-access
   summary_line: 57 operations · 15 acting
@@ -280,6 +284,21 @@ common:
   title: ''
   type: GettingStarted
   url: https://github.com/foss42/apidash/blob/main/INSTALLATION.md
+- group: commercial
+  href: https://artifacts.apis.io/api-dash/terms/api-dash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api-dash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/api-dash/privacy/api-dash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/api-dash-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/api-dash/data-license/api-dash-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/api-dash-data-license.yml
 created: '2026-03-25'
 description: API Dash is a beautiful AI-powered open-source cross-platform API client built with Flutter, available on Desktop (macOS, Windows, Linux) and Mobile. It provides HTTP and GraphQL request creation, response visualization, folder and collection organization, code generation for multiple languages, and support for 40+ MIME types including image, audio, and PDF preview. Developed by the foss42 organization, API Dash is a lightweight alternative to Postman and Insomnia with an active open source community.
 features:
@@ -298,7 +317,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Api Dash Finops
+  name: API Dash Finops
   primary_unit: ''
   service_category: ''
   slug: api-dash-finops
@@ -322,21 +341,21 @@ modified: '2026-10-06'
 name: API Dash
 nav: Providers
 network: true
-overview: 'API Dash publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Dash APIs API, Case Conversion API, Country Data API, and 7 more. Tagged areas include API Client, Open Source, Flutter, Desktop, and Mobile.
+overview: 'API Dash publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including API Dash APIs API, Case Conversion API, Country Data API, and 7 more. Tagged areas include API Client, Open Source, Flutter, Desktop, and Mobile.
 
 
   The API Dash catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  API Dash''s developer surface includes engineering blog, authentication, documentation, support, changelog, sandbox, API reference, and 32 more developer resources.'
+  API Dash''s developer surface includes engineering blog, authentication, documentation, support, changelog, sandbox, API reference, and 35 more developer resources.'
 plans:
-- name: Api Dash Plans Pricing
+- name: API Dash Plans Pricing
   plan_count: 0
   slug: api-dash-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Api Dash Rate Limits
+  name: API Dash Rate Limits
   slug: api-dash-rate-limits
 rules:
 - authorship: generated
@@ -352,32 +371,54 @@ rules:
     warn: 4
   slug: api-dash-rules
 scopes:
-- name: Api Dash Scopes
+- name: API Dash Scopes
   scope_count: 0
   slug: api-dash-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.0
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: base
+      contribution: 5.97
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 37.0
+    contract_quality: 42.7
     developer_ergonomics: 58.9
     discoverability: 63.3
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 46.1
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,8 +435,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -403,15 +444,15 @@ score:
 screenshot: https://apis.io/screenshots/api-dash/api-dash-2026-06-20T172202.png
 security:
 - kind: authentication
-  name: Api Dash Authentication
+  name: API Dash Authentication
   slug: api-dash-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Api Dash Domain Security
+  name: API Dash Domain Security
   slug: api-dash-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Api Dash Vulnerability Disclosure
+  name: API Dash Vulnerability Disclosure
   slug: api-dash-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

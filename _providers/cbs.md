@@ -18,16 +18,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The CBS Sports Fantasy Platform REST API, version 3.0. Opened to third-party developers in January 2012 so apps could read league, team, player, draft, transaction and scoring data out of CBS Sports f
@@ -185,6 +189,31 @@ common:
   title: ''
   type: Blog
   url: https://www.cbsnews.com/latest/rss/main
+- group: commercial
+  href: https://artifacts.apis.io/cbs/terms/cbs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cbs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cbs/privacy/cbs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cbs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cbs/eligibility/cbs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cbs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cbs/ai-preferences/cbs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cbs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cbs/data-license/cbs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cbs-data-license.yml
 created: '2026-03-23'
 description: 'CBS is the flagship broadcast television network of Paramount (Paramount Skydance Corporation, formerly Paramount Global), covering CBS Entertainment, CBS News, CBS Sports and the CBS owned-and-operated stations, and feeding Paramount+. CBS publishes no developer portal and no OpenAPI, AsyncAPI or GraphQL contract. Two first-party machine-readable surfaces are nonetheless live and anonymously reachable and are catalogued here: the legacy CBS Sports Fantasy REST API at api.cbssports.com/fantasy (v3.0, opened to third-party developers in 2012 and still returning HTTP 200 in September 2026, though its portal at developer.cbssports.com is now NXDOMAIN and its host serves Disallow to every robot), and the CBS News RSS feeds at cbsnews.com/latest/rss. Partner, syndication, advertising (EyeQ / Conduit) and distribution APIs stay private with no public contract.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cbs.png
@@ -196,9 +225,9 @@ network: true
 overview: 'CBS (Paramount Global) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Broadcasting, CBS News, CBS Sports, Entertainment, and Media.
 
 
-  CBS (Paramount Global)''s developer surface includes authentication, support, signup flow, engineering blog, and 27 more developer resources.'
+  CBS (Paramount Global)''s developer surface includes authentication, support, signup flow, engineering blog, and 32 more developer resources.'
 plans:
-- name: Cbs Plans Pricing
+- name: CBS (Paramount Global) Plans Pricing
   plan_count: 0
   slug: cbs-plans-pricing
 press:
@@ -220,13 +249,24 @@ press:
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Cbs Rate Limits
+  name: CBS (Paramount Global) Rate Limits
   slug: cbs-rate-limits
 score:
   band: emerging
-  composite: 23.2
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 23.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.36
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -234,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 67.0
-    operational_transparency: 2.6
-  previous_composite: 23.2
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 24.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -249,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -260,11 +300,11 @@ score:
 screenshot: https://apis.io/screenshots/cbs/cbs-2026-06-20T174059.png
 security:
 - kind: authentication
-  name: Cbs Authentication
+  name: CBS (Paramount Global) Authentication
   slug: cbs-authentication
   summary_line: oauth2/openIdConnect/token · 2 schemes
 - kind: domain-security
-  name: Cbs Domain Security
+  name: CBS (Paramount Global) Domain Security
   slug: cbs-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cbs

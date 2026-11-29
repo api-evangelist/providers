@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Delilah's REST legislative data API (service "delilah-api") serving bills, roll-call votes, legislators, committees, hearings, sessions, statutes and 2026 election data for all 50 states, D.C. and Con
@@ -154,6 +158,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/delilah-technology-group/
+- group: commercial
+  href: https://artifacts.apis.io/delilahusa-com/terms/delilahusa-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delilahusa-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/delilahusa-com/privacy/delilahusa-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/delilahusa-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/delilahusa-com/eligibility/delilahusa-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/delilahusa-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/delilahusa-com/ai-preferences/delilahusa-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/delilahusa-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/delilahusa-com/data-license/delilahusa-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delilahusa-com-data-license.yml
 created: '2026-11-05'
 description: Delilah (Delilah Tech, Inc.) is an AI-for-legislation platform that lets people search, track and understand every bill, vote and legislator in all 50 US states, D.C. and Congress, in plain English with links to the official record. It offers a free Citizen App for iPhone and Android, Ask Delilah AI, Delilah Pro (a research and briefing platform for policy teams), an Incentives database of grants and tax credits written into law, and Delilah for Claude, a free, read-only remote MCP connector that answers questions from the legislative record.
 image: https://delilahusa.com/icon.png
@@ -169,33 +198,52 @@ network: true
 overview: 'Delilah is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legislation, Government, Civic Technology, and Artificial Intelligence.
 
 
-  Delilah''s developer surface includes authentication, documentation, pricing, support, and 19 more developer resources.'
+  Delilah''s developer surface includes authentication, documentation, pricing, support, and 24 more developer resources.'
 plans:
-- name: Delilahusa Com Plans Pricing
+- name: Delilah Plans Pricing
   plan_count: 1
   slug: delilahusa-com-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Delilahusa Com Rate Limits
+  name: Delilah Rate Limits
   slug: delilahusa-com-rate-limits
 score:
   band: thin
-  composite: 30.1
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 28.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.79
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
-    discoverability: 68.3
-    operational_transparency: 21.1
+    discoverability: 78.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.8
   provenance:
     mcp: first-party
   regulatory:
@@ -203,20 +251,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Delilahusa Com Authentication
+  name: Delilah Authentication
   slug: delilahusa-com-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Delilahusa Com Domain Security
+  name: Delilah Domain Security
   slug: delilahusa-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: delilahusa-com

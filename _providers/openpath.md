@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 295
   human_in_the_loop: 4
@@ -874,14 +878,14 @@ modified: '2026-10-06'
 name: Openpath
 nav: Providers
 network: true
-overview: 'Openpath publishes 89 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Billable Features API, Identities API, and 86 more. Tagged areas include Company, Security, Access Control, Physical Security, and Identity.
+overview: 'Openpath publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 89 APIs, including Auth API, Billable Features API, Identities API, and 86 more. Tagged areas include Company, Security, Access Control, Physical Security, and Identity.
 
 
   The Openpath catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Openpath''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 17 more developer resources.'
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -902,23 +906,40 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 39.7
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 35.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.73
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 48.3
+    contract_quality: 52.6
     developer_ergonomics: 54.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 34.7
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -934,10 +955,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

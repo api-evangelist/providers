@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The CKAN Action API exposes the full Data.gov catalog programmatically. It provides read access to packages (datasets), resources (file/URL distributions), organizations (publishers — federal agencies
@@ -126,6 +130,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://data.gov/privacy-policy/#data-policy
+- group: commercial
+  href: https://artifacts.apis.io/data-gov/terms/data-gov-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/data-gov-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/data-gov/privacy/data-gov-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/data-gov-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/data-gov/eligibility/data-gov-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/data-gov-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/data-gov/data-license/data-gov-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/data-gov-data-license.yml
 created: '2026-05-25'
 description: Data.gov is the United States federal government's open data catalog, operated by the General Services Administration (GSA) Technology Transformation Services. It indexes over 300,000 datasets, tools, and resources from federal, state, local, and tribal governments, as well as universities and non-profits. The catalog runs on CKAN 2.11 and exposes the standard CKAN Action API at catalog.data.gov/api/3/action for programmatic discovery and retrieval of datasets, organizations, groups, tags, and resources. Data.gov also publishes the federal Project Open Data (POD) schema (data.json) catalog endpoint at /data.json on every federal agency site, which Data.gov harvests into the central catalog. Related properties include inventory.data.gov (publisher-facing CKAN inventory), resources.data.gov (open data policy resources), and the api.data.gov shared API gateway used by 25+ federal agencies for 450+ APIs.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/data-gov.png
@@ -137,13 +161,24 @@ network: true
 overview: 'Data.gov is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Open Data, Catalog, CKAN, and Datasets.
 
 
-  Data.gov''s developer surface includes GitHub presence, developer portal, documentation, engineering blog, privacy policy, and 13 more developer resources.'
-random_paper: 19
+  Data.gov''s developer surface includes GitHub presence, developer portal, documentation, engineering blog, privacy policy, and 17 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 19.3
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 13.3
+      score: 13.7
+      weight: 0.15
+    base: 21.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.52
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 40.4
     catalog_earned_first_party: 0.0
     catalog_gap: 74.6
@@ -151,21 +186,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 26.2
     discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 19.3
+    operational_transparency: 14.3
+  previous_composite: 21.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,7 +210,7 @@ score:
 screenshot: https://apis.io/screenshots/data-gov/data-gov-2026-06-20T175527.png
 security:
 - kind: domain-security
-  name: Data Gov Domain Security
+  name: Data.gov Domain Security
   slug: data-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: data-gov

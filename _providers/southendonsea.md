@@ -15,37 +15,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://southendonsea.city/
   baseurl_source: spec
+  conformant_ops: 2
   description: Current and archived source-linked city observations
   name: SouthendOnSea.city Southend Now API
   slug: southendonsea-southend-now-api
@@ -129,11 +134,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://southendonsea.city/privacy
+- group: commercial
+  href: https://artifacts.apis.io/southendonsea/terms/southendonsea-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/southendonsea-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/southendonsea/privacy/southendonsea-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/southendonsea-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/southendonsea/eligibility/southendonsea-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/southendonsea-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/southendonsea/ai-preferences/southendonsea-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/southendonsea-ai-preferences.yml
 created: '2026-08-23'
 description: 'SouthendOnSea.city is an independent local information and community-participation platform for Southend-on-Sea, Essex, covering local news, community propositions and public voting, city information and the Southend Science Exhibition. Its public data API — Southend Now — serves unauthenticated, source-linked current and historical observations for the area: weather, designated bathing waters, marine conditions, modelled air quality and flood alerts. Three operations return the current snapshot, a JSON history and a CSV history, refreshed on a 1,800-second interval, with source licensing and attribution preserved in the payload. The platform is independent and unofficial and states plainly that it is not operated by Southend-on-Sea City Council, Essex Police or any election authority.'
 examples:
 - key_count: 9
-  name: Southendonsea Now Example
+  name: SouthendOnSea.city Now Example
   slug: southendonsea-now-example
 image: https://southendonsea.city/southend-city-email-brand.png
 layout: provider
@@ -151,15 +176,15 @@ overview: 'SouthendOnSea.city publishes 1 API contract indexed on the [APIs.io](
   The SouthendOnSea.city catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SouthendOnSea.city''s developer surface includes authentication, support, documentation, and 14 more developer resources.'
+  SouthendOnSea.city''s developer surface includes authentication, support, documentation, and 18 more developer resources.'
 plans:
-- name: Southendonsea Plans Pricing
+- name: SouthendOnSea.city Plans Pricing
   plan_count: 0
   slug: southendonsea-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Southendonsea Rate Limits
+  name: SouthendOnSea.city Rate Limits
   slug: southendonsea-rate-limits
 rules:
 - authorship: generated
@@ -176,23 +201,34 @@ rules:
   slug: southendonsea-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 35.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 47.6
+    contract_quality: 53.1
     developer_ergonomics: 35.1
-    discoverability: 64.3
+    discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 32.3
+  previous_composite: 36.4
   provenance:
     conformance: derived
     contracts:
@@ -207,9 +243,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,11 +254,11 @@ score:
 screenshot: https://apis.io/screenshots/southendonsea/southendonsea-2026-09-02T160255.png
 security:
 - kind: authentication
-  name: Southendonsea Authentication
+  name: SouthendOnSea.city Authentication
   slug: southendonsea-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Southendonsea Domain Security
+  name: SouthendOnSea.city Domain Security
   slug: southendonsea-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,6 +62,23 @@ apis:
   baseurl_source: declared
   description: The Amber API from Amber Electric — 5 operation(s) for amber.
   name: Amber Electric Amber API
+  phrasing_intents:
+  - id: getCurrentRenewables
+    intent: Get the current renewables percentage
+    question: What percentage of the grid is powered by renewables right now?
+  - id: getSites
+    intent: List sites linked to my account
+    question: Which sites are linked to my Amber account?
+  - id: getPrices
+    intent: Get electricity prices for a site
+    question: What are the electricity prices for my site over a date range?
+  - id: getCurrentPrices
+    intent: Get the current electricity price
+    question: What is the electricity price right now?
+  - id: getUsage
+    intent: Get electricity usage for a site
+    question: How much electricity has my site used over a date range?
+  phrasing_ops: 5
   slug: amber-electric-amber-api
 artifact_total: 24
 collections:
@@ -280,6 +301,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/amberelectric/
+- group: commercial
+  href: https://artifacts.apis.io/amber-electric/terms/amber-electric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amber-electric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amber-electric/privacy/amber-electric-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amber-electric-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amber-electric/eligibility/amber-electric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amber-electric-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amber-electric/data-license/amber-electric-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amber-electric-data-license.yml
 created: '2026-07-27'
 description: 'Amber Electric is an Australian electricity retailer (ABN 98623603805) that sells wholesale National Electricity Market pricing straight through to residential customers on a flat monthly membership, rather than marking energy up, and automates home batteries, solar exports and EV charging against those half-hourly prices. It sits at the retail end of the Australian energy value chain, between AEMO''s wholesale market and the household meter. Its API posture is unusually honest and unusually split. Amber publishes a real, verbatim OpenAPI 3.0.0 contract for a REST API at https://api.amber.com.au/v1 covering sites, prices, forecasts and usage, but the token that unlocks it is generated inside the logged-in customer app at https://app.amber.com.au/developers, so the API is customer-account-required rather than self-serve — a developer who is not an Amber customer cannot obtain a key. One endpoint is the exception: the spec explicitly declares `security: []` on GET /state/{state}/renewables/current,
   and that grid renewables-percentage feed really does answer anonymously for NSW, VIC, QLD and SA, so open market data and gated consumer data live inside the same contract. Separately, Amber is a designated Consumer Data Right energy data holder that is genuinely live, not merely designated: it is listed on the ACCC CDR Register with a working public base URI at https://public.cdr.amber.com.au, whose CDS discovery endpoints and anonymously-served OpenID Connect configuration advertise the full Consumer Data Standards energy scope set behind private_key_jwt and CDR accreditation.'
@@ -327,13 +368,13 @@ modified: '2026-10-21'
 name: Amber Electric
 nav: Providers
 network: true
-overview: 'Amber Electric publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amber API, and 1 more. Tagged areas include Energy, Australia, Electricity, Utilities, and Consumer Data Right.
+overview: 'Amber Electric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Amber API, and 1 more. Tagged areas include Energy, Australia, Electricity, Utilities, and Consumer Data Right.
 
 
   The Amber Electric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amber Electric''s developer surface includes getting-started guide, engineering blog, authentication, code examples, documentation, API reference, support, and 40 more developer resources.'
+  Amber Electric''s developer surface includes getting-started guide, engineering blog, authentication, code examples, documentation, API reference, support, and 44 more developer resources.'
 plans:
 - name: Amber Electric Plans Pricing
   plan_count: 1
@@ -341,7 +382,7 @@ plans:
 - name: Amber Electric Price Estimates
   plan_count: 0
   slug: amber-electric-price-estimates
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Amber Electric Rate Limits
@@ -365,23 +406,34 @@ scopes:
   slug: amber-electric-scopes
   summary_line: 16 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 59.9
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.05
+      facet: regulatory
+      mean: 13.2
+      score: 40.2
+      weight: 0.15
+    base: 62.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.72
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 44
     catalog_earned: 81.8
     catalog_earned_first_party: 16.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 70.3
-    developer_ergonomics: 58.9
+    contract_quality: 76.6
+    developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -389,7 +441,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 66.3
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -405,10 +457,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

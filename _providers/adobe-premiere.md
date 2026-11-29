@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Adobe Premiere Agentic Access
+  name: Adobe Premiere Pro Agentic Access
   operation_count: 28
   slug: adobe-premiere-agentic-access
   summary_line: 28 operations · 16 acting
@@ -55,35 +59,74 @@ apis:
 - description: Adobe Premiere Pro extension APIs using UXP (Unified Extensibility Platform) and CEP (Common Extensibility Platform) for building plugins and panels that automate video editing workflows, add custom e
   name: Adobe Premiere Pro API
   slug: adobe-premiere-pro-api
-- baseURL: https://cc-libraries.adobe.io
-  baseurl_source: declared
-  description: Manage library elements (colors, graphics, fonts, etc.)
-  name: Adobe Premiere Pro Elements API
-  slug: adobe-premiere-elements-api
-- baseURL: https://cc-libraries.adobe.io
-  baseurl_source: declared
-  description: Manage Creative Cloud Libraries
-  name: Adobe Premiere Pro Libraries API
-  slug: adobe-premiere-libraries-api
-- baseURL: https://cc-libraries.adobe.io
-  baseurl_source: declared
-  description: Manage element representations and renditions
-  name: Adobe Premiere Pro Representations API
-  slug: adobe-premiere-representations-api
 - baseURL: https://developer.adobe.com/premiere-pro/uxp/
   baseurl_source: declared
   description: App-facing APIs for Adobe CC Libraries.
   name: Adobe Premiere Pro Library Service API
+  phrasing_intents:
+  - id: getLibraries
+    intent: List my CC Libraries
+    question: Which Creative Cloud Libraries do I have access to?
+  - id: createLibraries
+    intent: Create a library
+    question: How do I create a new Creative Cloud Library?
+  - id: getLibrary
+    intent: Get a library
+    question: What are the details of one Creative Cloud Library?
+  - id: headLibrary
+    intent: Check a library exists
+    question: Can I check whether a Creative Cloud Library exists without downloading it?
+  - id: deleteLibrary
+    intent: Delete a library
+    question: How do I permanently delete a Creative Cloud Library?
+  - id: patchLibrary
+    intent: Apply several changes to a library
+    question: Can I rename a library and change its description in one request?
+  - id: unArchiveLibraryElements
+    intent: Restore archived library elements
+    question: How do I bring back elements I archived from a library?
+  - id: deleteLibraryElements
+    intent: Permanently delete archived library elements
+    question: How do I permanently remove several archived elements from a library?
+  phrasing_ops: 19
   slug: adobe-premiere-library-service-api
 - baseURL: https://developer.adobe.com/premiere-pro/uxp/
   baseurl_source: declared
   description: App-facing APIs specifically for Adobe CC Library Bookmarks.
   name: Adobe Premiere Pro Library Service - Bookmarks API
+  phrasing_intents:
+  - id: getBookmarks
+    intent: List my library bookmarks
+    question: Which library items have I bookmarked?
+  - id: addLibraryBookmarks
+    intent: Bookmark library items
+    question: How do I bookmark a library item for quick access?
+  - id: putLibraryBookmark
+    intent: Update a library bookmark
+    question: Can I rename or edit an existing library bookmark?
+  - id: removeLibraryBookmark
+    intent: Remove a library bookmark
+    question: How do I unbookmark an item?
+  phrasing_ops: 4
   slug: adobe-premiere-library-service-bookmarks-api
 - baseURL: https://developer.adobe.com/premiere-pro/uxp/
   baseurl_source: declared
   description: App-facing APIs specifically for Adobe CC Public Libraries.
   name: Adobe Premiere Pro Library Service - Public API
+  phrasing_intents:
+  - id: getPublicLibrary
+    intent: Get a public library
+    question: Can I fetch the details of a public library by its ID?
+  - id: headPublicLibrary
+    intent: Check a public library exists
+    question: Can I check a public library exists without downloading its data?
+  - id: getPublicLibraryElements
+    intent: List elements in a public library
+    question: Which elements are in a public library?
+  - id: getPublicLibraryElement
+    intent: Get an element from a public library
+    question: Can I fetch one element from a public library?
+  phrasing_ops: 4
   slug: adobe-premiere-library-service-public-api
 arazzos:
 - description: Create a library, add an element to it, then read the element back.
@@ -107,7 +150,7 @@ arazzos:
 - description: Read a library, update its name, then read it back to confirm the change.
   name: Adobe Premiere Rename and Verify Creative Cloud Library
   slug: adobe-premiere-rename-and-verify-library-workflow
-artifact_total: 78
+artifact_total: 89
 asyncapis:
 - description: ''
   name: Adobe Premiere Libraries Webhooks
@@ -435,7 +478,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Adobe Premiere Finops
+  name: Adobe Premiere Pro Finops
   primary_unit: ''
   service_category: ''
   slug: adobe-premiere-finops
@@ -457,6 +500,48 @@ integrations:
 - description: Cross-cloud file sharing and collaboration for media asset management.
   name: Iconik
 json_schemas:
+- name: AsyncResponsePayload
+  property_count: 2
+  slug: adobe-premiere-async-response-payload
+- name: BookmarksPayload
+  property_count: 1
+  slug: adobe-premiere-bookmarks-payload
+- name: DbLibraryBookmarks
+  property_count: 2
+  slug: adobe-premiere-db-library-bookmarks
+- name: DbLibraryElementData
+  property_count: 18
+  slug: adobe-premiere-db-library-element-data
+- name: DbLibraryInfo
+  property_count: 31
+  slug: adobe-premiere-db-library-info
+- name: ElementListPayload
+  property_count: 3
+  slug: adobe-premiere-element-list-payload
+- name: LibraryElementsInfo
+  property_count: 4
+  slug: adobe-premiere-library-elements-info
+- name: LibraryInput
+  property_count: 1
+  slug: adobe-premiere-library-input
+- name: LibraryList
+  property_count: 4
+  slug: adobe-premiere-library-list
+- name: Library
+  property_count: 6
+  slug: adobe-premiere-library
+- name: PostLibraryElementsPayload
+  property_count: 9
+  slug: adobe-premiere-post-library-elements-payload
+- name: Representation
+  property_count: 3
+  slug: adobe-premiere-representation
+- name: USSSearchPayload
+  property_count: 20
+  slug: adobe-premiere-usssearch-payload
+- name: USSSearchResponse
+  property_count: 3
+  slug: adobe-premiere-usssearch-response
 - name: ElementInput
   property_count: 2
   slug: creative-cloud-libraries-element-input
@@ -516,7 +601,7 @@ modified: '2026-04-19'
 name: Adobe Premiere Pro
 nav: Providers
 network: true
-overview: 'Adobe Premiere Pro publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Elements API, Libraries API, Representations API, and 4 more. Tagged areas include Adobe, Automation, Creative Cloud, Media, and Premiere Pro.
+overview: 'Adobe Premiere Pro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Library Service API, Library Service - Bookmarks API, Library Service - Public API, and 1 more. Tagged areas include Adobe, Automation, Creative Cloud, Media, and Premiere Pro.
 
 
   The Adobe Premiere Pro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -524,13 +609,13 @@ overview: 'Adobe Premiere Pro publishes 7 API contracts indexed on the [APIs.io]
 
   Adobe Premiere Pro''s developer surface includes authentication, developer portal, documentation, engineering blog, support, developer console, YouTube channel, and 49 more developer resources.'
 plans:
-- name: Adobe Premiere Plans Pricing
+- name: Adobe Premiere Pro Plans Pricing
   plan_count: 0
   slug: adobe-premiere-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Adobe Premiere Rate Limits
+  name: Adobe Premiere Pro Rate Limits
   slug: adobe-premiere-rate-limits
 rules:
 - authorship: generated
@@ -557,41 +642,64 @@ rules:
     warn: 17
   slug: adobe-premiere-spectral-rules
 scopes:
-- name: Adobe Premiere Scopes
+- name: Adobe Premiere Pro Scopes
   scope_count: 4
   slug: adobe-premiere-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.0
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.63
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 40
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 45.5
-    contract_quality: 67.6
-    developer_ergonomics: 74.4
-    discoverability: 66.1
-    operational_transparency: 52.6
+    contract_quality: 65.3
+    developer_ergonomics: 77.5
+    discoverability: 83.9
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
+      marker_coverage: 0.0
       total: 10
     mcp: derived
     skills: derived
@@ -601,8 +709,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -610,15 +718,15 @@ score:
 screenshot: https://apis.io/screenshots/adobe-premiere/adobe-premiere-2026-06-20T165010.png
 security:
 - kind: authentication
-  name: Adobe Premiere Authentication
+  name: Adobe Premiere Pro Authentication
   slug: adobe-premiere-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Adobe Premiere Domain Security
+  name: Adobe Premiere Pro Domain Security
   slug: adobe-premiere-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Adobe Premiere Vulnerability Disclosure
+  name: Adobe Premiere Pro Vulnerability Disclosure
   slug: adobe-premiere-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/doczen-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/doczen/terms/doczen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doczen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doczen/privacy/doczen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doczen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doczen/compliance/doczen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/doczen-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/doczen/eligibility/doczen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doczen-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doczen/ai-preferences/doczen-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doczen-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doczen/data-license/doczen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doczen-data-license.yml
 created: '2026-07-17'
 description: Doczen is an enterprise AI transformation platform that connects business signals to actionable outcomes, helping large organizations adopt AI in days rather than months. The product uses AI agents to interview employees and aggregate signals from communication and productivity tools to surface operational issues, then ranks the resulting opportunities by financial impact, ROI, feasibility, and urgency. It guides implementation through buy-vs-build decisions and vendor recommendations, and runs a continuous monitoring loop that tracks progress and measures business impact. Doczen targets enterprises across financial services, healthcare, manufacturing, energy, technology, and transportation and logistics, and integrates with hundreds of tools. It advertises an enterprise security and compliance posture (ISO 27001, SOC 2, GDPR, EU AI Act) via a Vanta-hosted trust center. Doczen is backed by Seedcamp and was added to the API Evangelist network from the Seedcamp portfolio; it currently
   exposes no public developer API.
@@ -91,13 +125,24 @@ network: true
 overview: 'Doczen is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Transformation, Enterprise Software, and Software-as-a-Service.
 
 
-  Doczen''s developer surface includes engineering blog and 8 more developer resources.'
+  Doczen''s developer surface includes engineering blog and 14 more developer resources.'
 random_paper: 19
 score:
   band: minimal
-  composite: 4.1
+  composite: 7.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 9.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.1
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -105,21 +150,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 4.1
+  previous_composite: 7.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

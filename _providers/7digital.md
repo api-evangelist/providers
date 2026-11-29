@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
-  human_in_the_loop: 1
-  name: 7Digital Agentic Access
+  human_in_the_loop: 0
+  name: 7digital Agentic Access
   operation_count: 107
   slug: 7digital-agentic-access
-  summary_line: 107 operations · 24 acting · 1 human-in-the-loop
+  summary_line: 107 operations · 24 acting
 api_count: 23
 apis:
 - baseURL: https://api.7digital.com/1.2
@@ -63,13 +67,13 @@ apis:
   description: Resolve catalogue entities (artist, release) from 7digital web URLs.
   name: 7digital Catalogue API
   slug: 7digital-catalogue-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Bulk media transfer for content delivery / catalogue ingestion partners.
   name: 7digital Content Delivery API
   slug: 7digital-content-delivery-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Download a previously purchased track or release (ZIP or single-file).
   name: 7digital Download Purchases API
   slug: 7digital-download-purchases-api
@@ -78,18 +82,18 @@ apis:
   description: List 7digital editorial features, banners, and curated content slots.
   name: 7digital Editorial API
   slug: 7digital-editorial-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Lean-back, ruleset-governed (DMCA, GVL) radio listening sessions.
   name: 7digital Interactive Radio API
   slug: 7digital-interactive-radio-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Stream / preview / subscription play reporting required for licensor royalty calculations.
   name: 7digital Logging API
   slug: 7digital-logging-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Authorise, list, and inspect devices registered for offline subscription playback.
   name: 7digital Offline Devices API
   slug: 7digital-offline-devices-api
@@ -98,8 +102,8 @@ apis:
   description: Payment metadata — supported card types and voucher details.
   name: 7digital Payment API
   slug: 7digital-payment-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Partner-level playlist management — create, list, update and add tracks.
   name: 7digital Playlists API
   slug: 7digital-playlists-api
@@ -108,18 +112,18 @@ apis:
   description: Browse, search, recommend, and chart 7digital releases (albums, singles, EPs).
   name: 7digital Releases API
   slug: 7digital-releases-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Log sales, log refunds, and manage a user's locker of purchased content.
   name: 7digital Sales API
   slug: 7digital-sales-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: HLS and HTTP Progressive streaming for previews, catalogue, locker and subscriber playback.
   name: 7digital Streaming API
   slug: 7digital-streaming-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Notify the platform of subscription state — required for royalty + entitlement.
   name: 7digital Subscriptions API
   slug: 7digital-subscriptions-api
@@ -148,8 +152,8 @@ apis:
   description: Per-user account operations — locker, purchases, payment cards, subscriptions, signup.
   name: 7digital User API
   slug: 7digital-user-api
-- baseURL: https://api.7digital.com/1.2
-  baseurl_source: declared
+- baseURL: https://api.7digital.com
+  baseurl_source: contract
   description: Create and manage user accounts on the partner's behalf.
   name: 7digital User Management API
   slug: 7digital-user-management-api
@@ -644,7 +648,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: 7Digital Finops
+  name: 7digital Finops
   primary_unit: ''
   service_category: Music Licensing + Streaming Infrastructure
   slug: 7digital-finops
@@ -1073,13 +1077,13 @@ overview: '7digital is listed with 23 APIs on the [APIs.io](https://apis.io/) ne
 
   7digital''s developer surface includes authentication, documentation, getting-started guide, API reference, changelog, FAQ, support, and 19 more developer resources.'
 plans:
-- name: 7Digital Plans Pricing
+- name: 7digital Plans Pricing
   plan_count: 1
   slug: 7digital-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 7
-  name: 7Digital Rate Limits
+  name: 7digital Rate Limits
   slug: 7digital-rate-limits
 rules:
 - authorship: generated
@@ -1106,24 +1110,47 @@ rules:
     warn: 15
   slug: 7digital-rules
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 70.4
     catalog_earned_first_party: 0.0
     catalog_gap: 44.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 27.4
+    contract_quality: 31.7
     developer_ergonomics: 66.7
-    discoverability: 78.6
-    operational_transparency: 42.1
-  previous_composite: 32.1
+    discoverability: 71.4
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1136,21 +1163,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/7digital/7digital-2026-06-20T162807.png
 security:
 - kind: authentication
-  name: 7Digital Authentication
+  name: 7digital Authentication
   slug: 7digital-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: 7Digital Domain Security
+  name: 7digital Domain Security
   slug: 7digital-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 7digital

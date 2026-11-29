@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Reasonblocks Agentic Access
+  name: ReasonBlocks Agentic Access
   operation_count: 47
   slug: reasonblocks-agentic-access
   summary_line: 47 operations · 22 acting
@@ -234,14 +238,14 @@ modified: '2026-07-21'
 name: ReasonBlocks
 nav: Providers
 network: true
-overview: 'ReasonBlocks publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Codebase Findings API, Health API, and 6 more. Tagged areas include Company, AI Agents, Agent Observability, LLM, and Developer Tools.
+overview: 'ReasonBlocks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Billing API, Codebase Findings API, Health API, and 6 more. Tagged areas include Company, AI Agents, Agent Observability, LLM, and Developer Tools.
 
 
   The ReasonBlocks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   ReasonBlocks'' developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, and 17 more developer resources.'
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -257,23 +261,40 @@ rules:
   slug: reasonblocks-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.58
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.6
+    contract_quality: 55.1
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 34.4
+    operational_transparency: 11.9
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -299,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/reasonblocks/reasonblocks-2026-09-02T153021.png
 security:
 - kind: authentication
-  name: Reasonblocks Authentication
+  name: ReasonBlocks Authentication
   slug: reasonblocks-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Reasonblocks Domain Security
+  name: ReasonBlocks Domain Security
   slug: reasonblocks-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

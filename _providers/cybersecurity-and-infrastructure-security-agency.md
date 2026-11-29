@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cybersecurity And Infrastructure Security Agency Agentic Access
+  name: Cybersecurity and Infrastructure Security Agency Agentic Access
   operation_count: 3
   slug: cybersecurity-and-infrastructure-security-agency-agentic-access
   summary_line: 3 operations
@@ -55,11 +59,13 @@ apis:
   slug: advisories
 - baseURL: https://raw.githubusercontent.com/cisagov/kev-data/develop
   baseurl_source: declared
+  conformant_ops: 1
   description: Known Exploited Vulnerabilities catalog feed
   name: Cybersecurity and Infrastructure Security Agency KEV API
   slug: cybersecurity-and-infrastructure-security-agency-kev-api
 - baseURL: https://raw.githubusercontent.com/cisagov/kev-data/develop
   baseurl_source: declared
+  conformant_ops: 0
   description: JSON Schema for the KEV catalog
   name: Cybersecurity and Infrastructure Security Agency Schema API
   slug: cybersecurity-and-infrastructure-security-agency-schema-api
@@ -178,12 +184,17 @@ common:
   title: ''
   type: Blog
   url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+- group: other
+  href: https://artifacts.apis.io/cybersecurity-and-infrastructure-security-agency/privacy/cybersecurity-and-infrastructure-security-agency-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cybersecurity-and-infrastructure-security-agency-privacy-policy.yml
 created: '2024-12-03'
 description: The Cybersecurity and Infrastructure Security Agency (CISA) is the United States federal civilian cybersecurity agency, part of the Department of Homeland Security. CISA reduces cybersecurity and physical security risk for the nation, coordinates federal civilian cyber defense, and partners with state, local, tribal, and territorial governments and the private sector. CISA publishes a number of public, unauthenticated machine-readable feeds, including the Known Exploited Vulnerabilities (KEV) catalog (mandatorily remediated by federal civilian agencies under Binding Operational Directive 22-01), Cybersecurity Advisories, and Common Security Advisory Framework (CSAF) advisories. CISA also operates an Automated Indicator Sharing (AIS) TAXII 2.1 server that delivers STIX cyber threat indicators to vetted partners under a Terms of Use and Interconnection Agreement.
 finops:
 - has_sources: false
   method: generated
-  name: Cybersecurity And Infrastructure Security Agency Finops
+  name: Cybersecurity and Infrastructure Security Agency Finops
   primary_unit: request
   service_category: API
   slug: cybersecurity-and-infrastructure-security-agency-finops
@@ -203,21 +214,21 @@ modified: '2026-05-19'
 name: Cybersecurity and Infrastructure Security Agency
 nav: Providers
 network: true
-overview: 'Cybersecurity and Infrastructure Security Agency publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including KEV API, Schema API, and 2 more. Tagged areas include Advisories, AIS, Binding Operational Directive, CSAF, and CVE.
+overview: 'Cybersecurity and Infrastructure Security Agency publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including KEV API, Schema API, and 2 more. Tagged areas include Advisories, AIS, Binding Operational Directive, CSAF, and CVE.
 
 
   The Cybersecurity and Infrastructure Security Agency catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cybersecurity and Infrastructure Security Agency''s developer surface includes engineering blog and 22 more developer resources.'
+  Cybersecurity and Infrastructure Security Agency''s developer surface includes engineering blog and 23 more developer resources.'
 plans:
-- name: Cybersecurity And Infrastructure Security Agency Plans Pricing
+- name: Cybersecurity and Infrastructure Security Agency Plans Pricing
   plan_count: 3
   slug: cybersecurity-and-infrastructure-security-agency-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Cybersecurity And Infrastructure Security Agency Rate Limits
+  name: Cybersecurity and Infrastructure Security Agency Rate Limits
   slug: cybersecurity-and-infrastructure-security-agency-rate-limits
 rules:
 - authorship: unmarked
@@ -245,9 +256,20 @@ rules:
   slug: cybersecurity-and-infrastructure-security-agency-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 13.3
+      score: 20.6
+      weight: 0.15
+    base: 32.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.54
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
@@ -255,18 +277,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 52.6
+    contract_quality: 57.9
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.0
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -280,8 +302,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -290,11 +312,11 @@ score:
 screenshot: https://apis.io/screenshots/cybersecurity-and-infrastructure-security-agency/cybersecurity-and-infrastructure-security-agency-2026-06-20T175408.png
 security:
 - kind: domain-security
-  name: Cybersecurity And Infrastructure Security Agency Domain Security
+  name: Cybersecurity and Infrastructure Security Agency Domain Security
   slug: cybersecurity-and-infrastructure-security-agency-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cybersecurity And Infrastructure Security Agency Vulnerability Disclosure
+  name: Cybersecurity and Infrastructure Security Agency Vulnerability Disclosure
   slug: cybersecurity-and-infrastructure-security-agency-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cybersecurity-and-infrastructure-security-agency

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Cardtonic Gift Card Developer API enables merchants and platforms to integrate gift card services into their websites, mobile apps, and point-of-sale systems. The API exposes a catalog of more tha
@@ -211,6 +215,26 @@ common:
   title: ''
   type: FinOps
   url: finops/cardtonic-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/cardtonic/terms/cardtonic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cardtonic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cardtonic/privacy/cardtonic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardtonic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cardtonic/eligibility/cardtonic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cardtonic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cardtonic/ai-preferences/cardtonic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cardtonic-ai-preferences.yml
 created: '2025-02-08'
 description: Cardtonic is an Africa-focused fintech platform, operated by The Tonic Technologies, that lets users trade gift cards (sell unused cards for cash and buy over 14,000 local and international gift cards), issue virtual dollar cards, pay bills (airtime, data, electricity, TV, betting), purchase eSIMs in 140+ countries, and shop for gadgets through its Just Gadgets storefront. Cardtonic supports Naira and Cedi settlement for users in Nigeria and Ghana, carries a PCI DSS certification badge, and is registered with the Nigeria Data Protection Commission (NDPC) as a Data Controller of Major Importance under the Nigeria Data Protection Act 2023. For businesses, Cardtonic advertises a Gift Card Developer API (waitlist-only, no published contract) and separately publishes a real OpenAPI 3.0.1 contract for its Business API - business signup, login, 2FA, BVN and corporate KYC, and API-key issuance - through an Apidog-hosted documentation site at docs.cardtonic.com, against the base https://api.cardtonic.com/v1.
 finops:
@@ -231,13 +255,13 @@ modified: '2026-09-05'
 name: Cardtonic
 nav: Providers
 network: true
-overview: 'Cardtonic publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, User API, and 3 more. Tagged areas include Africa, Bill Payments, eSIM, Finance, and Fintech.
+overview: 'Cardtonic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Auth API, User API, and 3 more. Tagged areas include Africa, Bill Payments, eSIM, Finance, and Fintech.
 
 
   The Cardtonic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cardtonic''s developer surface includes documentation, API reference, signup flow, engineering blog, support, and 27 more developer resources.'
+  Cardtonic''s developer surface includes documentation, API reference, signup flow, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Cardtonic Plans Pricing
   plan_count: 1
@@ -262,22 +286,39 @@ rules:
   slug: cardtonic-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.52
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 16.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 39.5
+    contract_quality: 43.0
     developer_ergonomics: 54.2
     discoverability: 64.3
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -286,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 49.6
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     contracts:
@@ -301,9 +342,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

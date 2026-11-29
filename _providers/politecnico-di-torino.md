@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 44
+- acting_count: 30
   human_in_the_loop: 0
-  name: Politecnico Di Torino Agentic Access
-  operation_count: 132
+  name: Politecnico di Torino Agentic Access
+  operation_count: 91
   slug: politecnico-di-torino-agentic-access
-  summary_line: 132 operations · 44 acting
+  summary_line: 91 operations · 30 acting
 api_count: 3
 apis:
 - description: Politecnico di Torino's official React Native mobile applications for students and faculty, open-sourced under EUPL-1.2 in the verified @polito GitHub organisation. They are the reference consumers of
@@ -117,6 +121,7 @@ apis:
   slug: politecnico-di-torino-people-api
 - baseURL: https://app.didattica.polito.it/api
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Places resources of the Polito Faculty API, split per tag from openapi/_original/. Operated by Politecnico di Torino on app.didattica.polito.it; the contract is authored by the university in TypeSpec '
   name: Politecnico di Torino Places API
   slug: politecnico-di-torino-places-api
@@ -322,24 +327,29 @@ common:
   title: ''
   type: CourseCatalog
   url: https://mypoli.polito.it/dotnet/ws_anagrafe/search_teachings.ashx?_lang=en&q=ingegneria
+- group: other
+  href: https://artifacts.apis.io/politecnico-di-torino/privacy/politecnico-di-torino-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/politecnico-di-torino-privacy-policy.yml
 created: '2026-06-03'
 description: 'Politecnico di Torino (PoliTO) is Italy''s oldest technical university, founded in Turin in 1859, with roughly 38,000 students across engineering, architecture and design. Unusually for this cohort, its programmable footprint is genuinely its own rather than a vendor''s: the university publishes the OpenAPI definition of the REST API behind its official student and faculty mobile applications in the verified @polito GitHub organisation (polito/api-spec, authored in TypeSpec and emitted as two client contracts, Polito Faculty API and Polito Students API), and the React Native apps that consume it are open-sourced under EUPL-1.2 in polito/rn-apps and polito/students-app. That API runs on the university''s own host, app.didattica.polito.it, and covers announcements, authentication with MFA, room and slot bookings, courses, lectures, news, people, places, exams, grades, degree offering, job offers, surveys, support tickets and the European Student Card. It is not a self-service
   developer programme: the production base path returns 403 to an anonymous caller, every operation is bearer authenticated against a PoliTO account, and no key can be requested by an outsider. Two further institution-operated machine-readable surfaces exist and are recorded here for the first time — a Shibboleth SAML 2.0 identity provider registered in IDEM GARR and eduGAIN since 2020, and an OAI-PMH 2.0 harvesting service over the IRIS research repository, the latter a CINECA tenant deployment rather than PoliTO engineering. A fourth institution-operated surface was found on 2026-08-30 and is the only one an outsider can actually call: four keyless JSON web services behind the polito.it site search — staff, departments and teachings at mypoli.polito.it/dotnet/ws_anagrafe and a campus room locator at legacyprod.polito.it — all returning HTTP 200 and real data with no credential, on hosts inside the university''s own GARR address space. They are undocumented and unversioned, PoliTO does
   not present them as a developer product, and the OpenAPI held here is derived from probing rather than published. The university also runs HPC@PoliTO, an academic computing service managed in-house, whose allocation process is entirely by email with no programmatic surface. The institutional open-data portal publishes downloadable datasets only, with no API behind it, and there is no data.polito.it or api.polito.it host in service.'
 examples:
 - key_count: 5
-  name: Politecnico Di Torino Getannouncements Example
+  name: Politecnico di Torino Getannouncements Example
   slug: politecnico-di-torino-getAnnouncements-example
 - key_count: 5
-  name: Politecnico Di Torino Getexams Example
+  name: Politecnico di Torino Getexams Example
   slug: politecnico-di-torino-getExams-example
 - key_count: 5
-  name: Politecnico Di Torino Getstudent Example
+  name: Politecnico di Torino Getstudent Example
   slug: politecnico-di-torino-getStudent-example
 finops:
 - has_sources: true
   method: generated
-  name: Politecnico Di Torino Finops
+  name: Politecnico di Torino Finops
   primary_unit: ''
   service_category: Education
   slug: politecnico-di-torino-finops
@@ -359,10 +369,10 @@ json_schemas:
   property_count: 20
   slug: politecnico-di-torino-student
 json_structures:
-- name: Politecnico Di Torino Exam Structure
+- name: Politecnico di Torino Exam Structure
   property_count: 17
   slug: politecnico-di-torino-exam-structure
-- name: Politecnico Di Torino Student Structure
+- name: Politecnico di Torino Student Structure
   property_count: 20
   slug: politecnico-di-torino-student-structure
 jsonld:
@@ -375,21 +385,21 @@ modified: '2026-10-06'
 name: Politecnico di Torino
 nav: Providers
 network: true
-overview: 'Politecnico di Torino publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Announcements API, Auth API, Bookings API, and 18 more. Tagged areas include Education, Higher Education, University, Technical University, and Italy.
+overview: 'Politecnico di Torino publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Announcements API, Auth API, Bookings API, and 18 more. Tagged areas include Education, Higher Education, University, Technical University, and Italy.
 
 
   The Politecnico di Torino catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Politecnico di Torino''s developer surface includes authentication, GitHub presence, documentation, status page, and 26 more developer resources.'
+  Politecnico di Torino''s developer surface includes authentication, GitHub presence, documentation, status page, and 27 more developer resources.'
 plans:
-- name: Politecnico Di Torino Plans Pricing
+- name: Politecnico di Torino Plans Pricing
   plan_count: 2
   slug: politecnico-di-torino-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Politecnico Di Torino Rate Limits
+  name: Politecnico di Torino Rate Limits
   slug: politecnico-di-torino-rate-limits
 rules:
 - authorship: generated
@@ -416,23 +426,45 @@ rules:
     warn: 4
   slug: politecnico-di-torino-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: base
+      contribution: 5.03
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 51.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.1
+    contract_quality: 59.3
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,7 +476,7 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 37.9
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -459,8 +491,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -468,11 +500,11 @@ score:
 screenshot: https://apis.io/screenshots/politecnico-di-torino/politecnico-di-torino-2026-06-20T191855.png
 security:
 - kind: authentication
-  name: Politecnico Di Torino Authentication
+  name: Politecnico di Torino Authentication
   slug: politecnico-di-torino-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Politecnico Di Torino Domain Security
+  name: Politecnico di Torino Domain Security
   slug: politecnico-di-torino-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: politecnico-di-torino

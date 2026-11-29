@@ -6,6 +6,8 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -19,31 +21,76 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for creating and managing CloudShell environments — browser-based terminal sessions for AWS resource management.
   name: Amazon CloudShell API
   slug: amazon-cloudshell-api
-artifact_total: 18
+artifact_total: 20
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon-cloudshell/rate-limits/amazon-cloudshell-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-cloudshell-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloudshell/plans/amazon-cloudshell-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-cloudshell-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudshell/rules/amazon-cloudshell-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloudshell-spectral-rules.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/cloudshell/latest/userguide/cloudshell-AL2023-migration.md
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudshell/hosts/amazon-cloudshell-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-cloudshell-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudshell/vendors/amazon-cloudshell-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-cloudshell-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html
 - group: auth
   href: https://artifacts.apis.io/amazon-cloudshell/security/amazon-cloudshell-trust-center.yml
   title: ''
@@ -144,11 +191,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/amazon-cloudshell-well-known.yml
-- group: build
-  href: https://artifacts.apis.io/amazon-cloudshell/packages/amazon-cloudshell-packages.yml
-  title: ''
-  type: Packages
-  url: packages/amazon-cloudshell-packages.yml
 - group: agent
   href: https://artifacts.apis.io/amazon-cloudshell/mcp/amazon-cloudshell-mcp.yml
   title: ''
@@ -164,6 +206,33 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-cloudshell-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloudshell/terms/amazon-cloudshell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-cloudshell-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudshell/compliance/amazon-cloudshell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-cloudshell-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudshell/eligibility/amazon-cloudshell-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-cloudshell-eligibility.yml
+coverage:
+  checked: '2026-11-11'
+  detail: AWS CloudShell is a console-only terminal with no public API contract -- AWS publishes no Smithy model for it in aws/api-models-aws, no SDK client, and its CLI reference page 404s, while the control-plane host denies anonymous calls.
+  evidence:
+  - status: 403
+    url: https://cloudshell.us-east-1.amazonaws.com/
+  - status: 404
+    url: https://docs.aws.amazon.com/cli/latest/reference/cloudshell/
+  - status: 200
+    url: https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html
+  reason: no-developer-program
+  state: none
 created: '2026-03-16'
 description: AWS CloudShell is a browser-based terminal that enables users to manage and explore AWS resources directly from the AWS Management Console. Pre-authenticated, pre-installed with AWS CLI and dev tools, with 1 GB of persistent storage per region.
 features:
@@ -188,18 +257,26 @@ integrations:
 - description: Upload files to and download files from S3 using CloudShell.
   name: Amazon S3
 layout: provider
-modified: '2026-06-20'
+modified: '2026-11-11'
 name: Amazon CloudShell
 nav: Providers
 network: true
-overview: 'Amazon CloudShell is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Amazon Web Services, CloudShell, Terminal, CLI, and Browser-Based.
+overview: 'Amazon CloudShell is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Amazon Web Services, Cloud Shell, Terminal, CLI, and Browser-Based.
 
 
   The Amazon CloudShell catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Amazon CloudShell''s developer surface includes developer portal, documentation, support, engineering blog, developer console, signup flow, YouTube channel, and 20 more developer resources.'
-random_paper: 10
+  Amazon CloudShell''s developer surface includes getting-started guide, developer portal, documentation, support, engineering blog, developer console, signup flow, and 31 more developer resources.'
+plans:
+- name: Amazon CloudShell Plans Pricing
+  plan_count: 1
+  slug: amazon-cloudshell-plans-pricing
+random_paper: 20
+rate_limits:
+- limit_count: 5
+  name: Amazon CloudShell Rate Limits
+  slug: amazon-cloudshell-rate-limits
 rules:
 - authorship: unmarked
   effective_rule_count: 19
@@ -213,24 +290,35 @@ rules:
     warn: 6
   slug: amazon-cloudshell-spectral-rules
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 41.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.34
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 44.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 70.3
+    artifact_dirs: 20
+    catalog_earned: 64.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 76.6
     contract_governance: 28.0
     contract_quality: 0.0
-    developer_ergonomics: 40.5
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 35.9
+    developer_ergonomics: 33.3
+    discoverability: 75.0
+    operational_transparency: 64.3
+  previous_composite: 43.3
   provenance:
     conformance: derived
     mcp: derived
@@ -240,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -250,21 +338,21 @@ score:
 screenshot: https://apis.io/screenshots/amazon-cloudshell/amazon-cloudshell-2026-07-25T195948.png
 security:
 - kind: domain-security
-  name: Amazon Cloudshell Domain Security
+  name: Amazon CloudShell Domain Security
   slug: amazon-cloudshell-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Cloudshell Vulnerability Disclosure
+  name: Amazon CloudShell Vulnerability Disclosure
   slug: amazon-cloudshell-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Cloudshell Trust Center
+  name: Amazon CloudShell Trust Center
   slug: amazon-cloudshell-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-cloudshell
 tags:
 - Amazon Web Services
-- CloudShell
+- Cloud Shell
 - Terminal
 - CLI
 - Browser-Based

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Authenticated REST surface behind the Forcelink mobile field-service ERP, served from the vendor-hosted za2.forcelink.net tenant alongside the Forcelink web login and the Forcelink Android/iOS apps. E
@@ -123,6 +127,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/acumensoftware-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/acumensoftware/terms/acumensoftware-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acumensoftware-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acumensoftware/privacy/acumensoftware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acumensoftware-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acumensoftware/eligibility/acumensoftware-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acumensoftware-eligibility.yml
 created: '2026-09-06'
 description: Acumen Software is a Johannesburg, South Africa software company founded in 2006 that builds highly configurable mobile SaaS for work, workforce and asset management. Its flagship product Forcelink is a mobile field-service ERP covering work management, workforce scheduling, asset and materials management, fleet, project, facilities, CRM and outage management (Powerlink) for power and water utilities, telecoms, transport, healthcare, forestry, mining, roads, waste, local government and municipal councils. A second product line, My Smart City, is a citizen-engagement platform that lets residents log municipal service faults, book vetted service providers, submit self-meter readings and pay municipal accounts, running on the same Forcelink back end. Both products are delivered as hosted multi-tenant web and mobile apps; the underlying REST surfaces are authenticated tenant APIs with no public developer program or published contract.
 image: https://static.wixstatic.com/media/f3eb90_393c3a2fe853418ba367c5553bf6f8cc~mv2.png
@@ -138,21 +157,32 @@ network: true
 overview: 'Acumen Software is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Field Service Management, Workforce Management, Asset Management, ERP, and Smart Cities.
 
 
-  Acumen Software''s developer surface includes engineering blog, support, and 14 more developer resources.'
+  Acumen Software''s developer surface includes engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Acumensoftware Plans Pricing
+- name: Acumen Software Plans Pricing
   plan_count: 0
   slug: acumensoftware-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Acumensoftware Rate Limits
+  name: Acumen Software Rate Limits
   slug: acumensoftware-rate-limits
 score:
   band: emerging
-  composite: 19.7
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 13.2
+      score: 14.8
+      weight: 0.15
+    base: 20.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.78
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -160,7 +190,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -173,7 +203,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 19.7
+  previous_composite: 20.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -182,9 +212,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -193,7 +223,7 @@ score:
 screenshot: https://apis.io/screenshots/acumensoftware/acumensoftware-2026-10-11T092729.png
 security:
 - kind: domain-security
-  name: Acumensoftware Domain Security
+  name: Acumen Software Domain Security
   slug: acumensoftware-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: acumensoftware

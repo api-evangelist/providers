@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -101,6 +105,31 @@ common:
   title: ''
   type: Website
   url: https://onuniverse.com/
+- group: commercial
+  href: https://artifacts.apis.io/onuniverse-com/terms/onuniverse-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onuniverse-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onuniverse-com/privacy/onuniverse-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onuniverse-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onuniverse-com/eligibility/onuniverse-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onuniverse-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/onuniverse-com/ai-preferences/onuniverse-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/onuniverse-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/onuniverse-com/data-license/onuniverse-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onuniverse-com-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -121,37 +150,48 @@ network: true
 overview: 'Universe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Website Builder, No-Code, E-Commerce, Templates, and Analytics.
 
 
-  Universe''s developer surface includes support, pricing, engineering blog, documentation, and 10 more developer resources.'
+  Universe''s developer surface includes support, pricing, engineering blog, documentation, and 15 more developer resources.'
 plans:
-- name: Onuniverse Com Plans Pricing
+- name: Universe Plans Pricing
   plan_count: 4
   slug: onuniverse-com-plans-pricing
-random_paper: 2
+random_paper: 10
 score:
   band: emerging
-  composite: 18.3
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 26.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.02
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.9
+  previous_composite: 26.0
   provenance:
     mcp: unknown
   regulatory:
@@ -159,10 +199,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,7 +210,7 @@ score:
 screenshot: https://apis.io/screenshots/onuniverse-com/onuniverse-com-2026-11-03T140613.png
 security:
 - kind: domain-security
-  name: Onuniverse Com Domain Security
+  name: Universe Domain Security
   slug: onuniverse-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: onuniverse-com

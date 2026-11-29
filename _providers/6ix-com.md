@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,6 +96,11 @@ common:
   title: ''
   type: APIReference
   url: https://6ix.com/api
+- group: other
+  href: https://artifacts.apis.io/6ix-com/privacy/6ix-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/6ix-com-privacy-policy.yml
 coverage:
   checked: '2026-10-31'
   detail: API reference endpoint returns only a welcome JSON with no OpenAPI or other contract discovered.
@@ -111,27 +120,44 @@ network: true
 overview: '6ix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Data, Investor Relations, and News.
 
 
-  6ix''s developer surface includes engineering blog, pricing, support, API reference, and 8 more developer resources.'
+  6ix''s developer surface includes engineering blog, pricing, support, API reference, and 9 more developer resources.'
 random_paper: 19
 score:
-  band: minimal
-  composite: 8.7
+  band: emerging
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.44
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 49.1
+    developer_ergonomics: 14.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 14.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.4
   provenance:
     mcp: unknown
   regulatory:
@@ -139,17 +165,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: 6Ix Com Domain Security
+  name: 6ix Domain Security
   slug: 6ix-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 6ix-com

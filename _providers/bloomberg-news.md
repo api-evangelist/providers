@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Provides access to real-time and historical market data including stocks, bonds, commodities, and currencies through the Bloomberg Terminal and enterprise data feeds.
@@ -55,8 +59,52 @@ apis:
 - description: Core Bloomberg API providing a unified programming interface for Desktop API, Server API, B-PIPE, and Platform products. Available as SDKs for C++, C# (.NET), Java, and Python.
   name: Bloomberg BLPAPI
   slug: blpapi
-artifact_total: 29
+artifact_total: 30
 common:
+- group: design
+  href: https://artifacts.apis.io/bloomberg-news/rules/bloomberg-news-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-news-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-news/json-ld/bloomberg-news-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-news-context.jsonld
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-news/well-known/bloomberg-news-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-news-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-news/well-known/bloomberg-news-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-news-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-news/well-known/bloomberg-news-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-news-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-news/hosts/bloomberg-news-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-news-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-news/vendors/bloomberg-news-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-news-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-news/security/bloomberg-news-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-news-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-news/plans/bloomberg-news-plans-pricing.yml
   title: ''
@@ -125,6 +173,21 @@ common:
   title: ''
   type: Login
   url: https://bba.bloomberg.net/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-news/terms/bloomberg-news-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-news-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-news/eligibility/bloomberg-news-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-news-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-news/data-license/bloomberg-news-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-news-data-license.yml
 created: '2024-01-01'
 description: Bloomberg News is a leading global provider of financial news, data, and analysis, delivering breaking news and insights on markets, economics, politics, and business. Bloomberg provides APIs through the Bloomberg Professional Services platform including BLPAPI, Server API, Data License, and market data services.
 features:
@@ -183,12 +246,12 @@ overview: 'Bloomberg News is listed with 5 APIs on the [APIs.io](https://apis.io
   The Bloomberg News catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bloomberg News'' developer surface includes developer portal, documentation, support, engineering blog, and 12 more developer resources.'
+  Bloomberg News'' developer surface includes developer portal, documentation, support, engineering blog, and 24 more developer resources.'
 plans:
 - name: Bloomberg News Plans Pricing
   plan_count: 3
   slug: bloomberg-news-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Bloomberg News Rate Limits
@@ -207,31 +270,43 @@ rules:
   slug: bloomberg-news-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    base: 36.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.15
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 17
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
-    access_clarity: 46.1
+    access_clarity: 51.1
     contract_governance: 9.8
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 57.1
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 33.3
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 36.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,6 +318,10 @@ security:
   name: Bloomberg News Domain Security
   slug: bloomberg-news-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg News Vulnerability Disclosure
+  slug: bloomberg-news-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-news
 tags:
 - Analytics

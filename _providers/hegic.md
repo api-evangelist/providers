@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,13 +64,13 @@ apis:
 - description: Hegic's core options protocol is implemented as smart contracts on Arbitrum One. Developers can interact directly with the contracts using standard JSON-RPC calls, including querying option positions,
   name: Hegic Smart Contracts (Arbitrum)
   slug: hegic-smart-contracts-arbitrum
-- baseURL: https://api.llama.fi
-  baseurl_source: declared
+- baseURL: https://api.arbiscan.io/api
+  baseurl_source: contract
   description: Account and holder information
   name: Hegic Accounts API
   slug: hegic-accounts-api
-- baseURL: https://api.llama.fi
-  baseurl_source: declared
+- baseURL: https://api.arbiscan.io/api
+  baseurl_source: contract
   description: Smart contract interactions and ABI
   name: Hegic Contracts API
   slug: hegic-contracts-api
@@ -77,6 +81,7 @@ apis:
   slug: hegic-fees-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
+  conformant_ops: 0
   description: Options DEX volume and analytics
   name: Hegic Options API
   slug: hegic-options-api
@@ -85,13 +90,15 @@ apis:
   description: Token price data
   name: Hegic Prices API
   slug: hegic-prices-api
-- baseURL: https://api.llama.fi
-  baseurl_source: declared
+- baseURL: https://api.arbiscan.io/api
+  baseurl_source: contract
+  conformant_ops: 1
   description: ERC-20 token data for HEGIC token on Arbitrum
   name: Hegic Tokens API
   slug: hegic-tokens-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
+  conformant_ops: 1
   description: Total Value Locked data for Hegic and other protocols
   name: Hegic TVL API
   slug: hegic-tvl-api
@@ -205,7 +212,7 @@ modified: '2026-06-14'
 name: Hegic
 nav: Providers
 network: true
-overview: 'Hegic publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Contracts API, Fees API, and 7 more. Tagged areas include DeFi, Options Trading, Onchain, Arbitrum, and Ethereum.
+overview: 'Hegic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Contracts API, Fees API, and 7 more. Tagged areas include DeFi, Options Trading, Onchain, Arbitrum, and Ethereum.
 
 
   The Hegic catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -216,7 +223,7 @@ plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -236,9 +243,20 @@ rules:
   slug: hegic-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 20.6
+      score: 14.8
+      weight: 0.15
+    base: 32.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.88
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -246,13 +264,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 47.5
+    contract_quality: 51.2
     developer_ergonomics: 40.5
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 32.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     contracts:
@@ -265,9 +289,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -12,40 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
-  human_in_the_loop: 17
-  name: Credilinqai Agentic Access
+- acting_count: 16
+  human_in_the_loop: 0
+  name: Credilinq.ai Agentic Access
   operation_count: 31
   slug: credilinqai-agentic-access
-  summary_line: 31 operations · 17 acting · 17 human-in-the-loop
+  summary_line: 31 operations · 16 acting
 api_count: 1
 apis:
 - baseURL: https://api.credilinq.ai
@@ -70,6 +74,7 @@ apis:
   slug: credilinqai-loans-api
 - baseURL: https://api.credilinq.ai
   baseurl_source: declared
+  conformant_ops: 3
   description: The Miscellaneous API from Credilinq.ai — 4 operation(s) for miscellaneous.
   name: Credilinq.ai Miscellaneous API
   slug: credilinqai-miscellaneous-api
@@ -281,6 +286,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/credilinqai-create-and-disburse-loan.yml
+- group: commercial
+  href: https://artifacts.apis.io/credilinqai/terms/credilinqai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/credilinqai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/credilinqai/privacy/credilinqai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/credilinqai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/credilinqai/eligibility/credilinqai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/credilinqai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/credilinqai/ai-preferences/credilinqai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/credilinqai-ai-preferences.yml
 created: '2026-07-17'
 description: 'CrediLinq is a Singapore-founded embedded-finance and B2B lending fintech that lets platforms and marketplaces offer white-labeled credit to their business customers. Its API-first "Credit as a Service" powers two products: B2B PayLater (buy-now-pay-later for buyers) and GMV Financing (working-capital advances for sellers), with AI/data-driven credit underwriting, automated onboarding and KYC, credit-line management, loan drawdowns, repayments and reconciliation, and partner reporting. The CrediLinq REST API (OpenAPI 3.0, Auth0 client-credentials bearer auth, sandbox/staging/production environments, HMAC-signed webhooks) is documented at docs.credilinq.ai.'
 image: https://credilinq.ai/wp-content/uploads/2025/08/Layer_1-1.svg
@@ -289,14 +314,14 @@ modified: '2026-10-06'
 name: Credilinq.ai
 nav: Providers
 network: true
-overview: 'Credilinq.ai publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Customers API, KYC API, and 5 more. Tagged areas include Company, Fintech, Embedded Finance, Lending, and Buy Now Pay Later.
+overview: 'Credilinq.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Customers API, KYC API, and 5 more. Tagged areas include Company, Fintech, Embedded Finance, Lending, and Buy Now Pay Later.
 
 
   The Credilinq.ai catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Credilinq.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, changelog, and 26 more developer resources.'
-random_paper: 5
+  Credilinq.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, changelog, and 30 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -312,23 +337,40 @@ rules:
   slug: credilinqai-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.21
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 55.9
+    contract_quality: 57.2
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 42.0
+    operational_transparency: 14.3
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,9 +386,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -354,11 +396,11 @@ score:
 screenshot: https://apis.io/screenshots/credilinqai/credilinqai-2026-07-25T210714.png
 security:
 - kind: authentication
-  name: Credilinqai Authentication
+  name: Credilinq.ai Authentication
   slug: credilinqai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Credilinqai Domain Security
+  name: Credilinq.ai Domain Security
   slug: credilinqai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

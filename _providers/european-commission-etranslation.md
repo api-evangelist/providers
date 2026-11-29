@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Use the European Commission’s free, secure AI-based translation and language tools to translate, generate and improve content in multiple languages.
@@ -112,10 +116,21 @@ overview: 'European Commission eTranslation is listed with 1 API on the [APIs.io
 
 
   European Commission eTranslation''s developer surface includes documentation, getting-started guide, support, and 8 more developer resources.'
-random_paper: 6
+random_paper: 14
 score:
   band: emerging
-  composite: 11.6
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 16.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.16
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -123,12 +138,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 35.7
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -142,7 +157,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.8
+  previous_composite: 16.2
   provenance:
     mcp: derived
   regulatory:
@@ -150,10 +165,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -161,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/european-commission-etranslation/european-commission-etranslation-2026-11-03T131639.png
 security:
 - kind: domain-security
-  name: European Commission Etranslation Domain Security
+  name: European Commission eTranslation Domain Security
   slug: european-commission-etranslation-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: european-commission-etranslation

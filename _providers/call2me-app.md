@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 167
+- acting_count: 166
   human_in_the_loop: 7
-  name: Call2Me App Agentic Access
+  name: Call2Me Agentic Access
   operation_count: 285
   slug: call2me-app-agentic-access
-  summary_line: 285 operations · 167 acting · 7 human-in-the-loop
+  summary_line: 285 operations · 166 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.call2me.app
@@ -102,6 +106,7 @@ apis:
   slug: call2me-app-demo-api
 - baseURL: https://api.call2me.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Demo Numbers API from Call2Me — 5 operation(s) for demo numbers.
   name: Call2Me Demo Numbers API
   slug: call2me-app-demo-numbers-api
@@ -117,11 +122,13 @@ apis:
   slug: call2me-app-events-api
 - baseURL: https://api.call2me.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Exchange Rate API from Call2Me — 1 operation(s) for exchange rate.
   name: Call2Me Exchange Rate API
   slug: call2me-app-exchange-rate-api
 - baseURL: https://api.call2me.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Extensions API from Call2Me — 17 operation(s) for extensions.
   name: Call2Me Extensions API
   slug: call2me-app-extensions-api
@@ -132,6 +139,7 @@ apis:
   slug: call2me-app-functions-api
 - baseURL: https://api.call2me.app
   baseurl_source: declared
+  conformant_ops: 1
   description: API health and status endpoints — useful for monitors and load balancers.
   name: Call2Me Health API
   slug: call2me-app-health-api
@@ -187,6 +195,7 @@ apis:
   slug: call2me-app-phone-provisioning-api
 - baseURL: https://api.call2me.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pricing API from Call2Me — 1 operation(s) for pricing.
   name: Call2Me Pricing API
   slug: call2me-app-pricing-api
@@ -265,12 +274,17 @@ apis:
   description: Embeddable chat/voice widgets you can drop into a website. Each widget is bound to an agent and produces a `<script>` snippet plus optional domain allow-list.
   name: Call2Me Widgets API
   slug: call2me-app-widgets-api
-artifact_total: 59
+artifact_total: 120
 asyncapis:
 - description: ''
   name: Call2Me App Webhooks
   slug: call2me-app-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/call2me-app/capabilities/call2me-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/call2me-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/call2me-app/agentic-access/call2me-app-agentic-access.yml
   title: ''
@@ -414,28 +428,236 @@ common:
   title: ''
   type: Pricing
   url: https://call2me.app/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/call2me-app/terms/call2me-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/call2me-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/call2me-app/privacy/call2me-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/call2me-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/call2me-app/eligibility/call2me-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/call2me-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/call2me-app/data-license/call2me-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/call2me-app-data-license.yml
 created: '2026-11-03'
 description: Call2Me provides a live AI interpreter and voice agents for phone calls, enabling real‑time translation and automated call handling. Users can start for free, paying as low as $0.25 per minute. The platform supports bidirectional communication, multiple languages, and 24/7 availability, targeting businesses, legal, and healthcare sectors.
+finops:
+- has_sources: true
+  method: derived
+  name: Call2Me Finops
+  primary_unit: ''
+  service_category: ''
+  slug: call2me-app-finops
+  template: true
 image: https://call2me.app/opengraph-image?ef6f54b3bb7daaa2
 json_schemas:
+- name: AcceptInviteRequest
+  property_count: 3
+  slug: call2me-app-accept-invite-request
 - name: Agent
   property_count: 41
   slug: call2me-app-agent
+- name: APIKeyInfo
+  property_count: 10
+  slug: call2me-app-apikey-info
+- name: APIKeyResponse
+  property_count: 9
+  slug: call2me-app-apikey-response
+- name: AskRequest
+  property_count: 3
+  slug: call2me-app-ask-request
+- name: AuthResponse
+  property_count: 5
+  slug: call2me-app-auth-response
+- name: Body_speech_to_text_v1_audio_stt_post
+  property_count: 3
+  slug: call2me-app-body-speech-to-text-v1-audio-stt-post
 - name: Call
   property_count: 18
   slug: call2me-app-call
 - name: CreateCallRequest
   property_count: 7
   slug: call2me-app-call2me-core-models-call-create-call-request
+- name: CallbackNotifyRequest
+  property_count: 7
+  slug: call2me-app-callback-notify-request
+- name: ChatSession
+  property_count: 15
+  slug: call2me-app-chat-session
+- name: ContactRequest
+  property_count: 5
+  slug: call2me-app-contact-request
+- name: ContactResponse
+  property_count: 2
+  slug: call2me-app-contact-response
+- name: CopilotSession
+  property_count: 7
+  slug: call2me-app-copilot-session
 - name: CreateAgentRequest
   property_count: 35
   slug: call2me-app-create-agent-request
+- name: CreateAPIKeyRequest
+  property_count: 5
+  slug: call2me-app-create-apikey-request
+- name: CreateKnowledgeBaseRequest
+  property_count: 5
+  slug: call2me-app-create-knowledge-base-request
+- name: DemoCallRequest
+  property_count: 4
+  slug: call2me-app-demo-call-request
+- name: DemoCallResponse
+  property_count: 3
+  slug: call2me-app-demo-call-response
+- name: DispatchRequest
+  property_count: 2
+  slug: call2me-app-dispatch-request
+- name: EligibilityResponse
+  property_count: 5
+  slug: call2me-app-eligibility-response
+- name: EndRequest
+  property_count: 3
+  slug: call2me-app-end-request
+- name: ExecuteFunctionRequest
+  property_count: 5
+  slug: call2me-app-execute-function-request
+- name: ExecuteFunctionResponse
+  property_count: 4
+  slug: call2me-app-execute-function-response
+- name: HealthResponse
+  property_count: 5
+  slug: call2me-app-health-response
+- name: HeartbeatRequest
+  property_count: 3
+  slug: call2me-app-heartbeat-request
+- name: IncomingEvent
+  property_count: 8
+  slug: call2me-app-incoming-event
+- name: InternalScheduleRequest
+  property_count: 7
+  slug: call2me-app-internal-schedule-request
+- name: InterpreterCreate
+  property_count: 7
+  slug: call2me-app-interpreter-create
+- name: InterpreterResponse
+  property_count: 14
+  slug: call2me-app-interpreter-response
+- name: InterpreterUpdate
+  property_count: 9
+  slug: call2me-app-interpreter-update
+- name: InviteInfoResponse
+  property_count: 5
+  slug: call2me-app-invite-info-response
+- name: JoinRequest
+  property_count: 7
+  slug: call2me-app-join-request
+- name: KnowledgeBase
+  property_count: 10
+  slug: call2me-app-knowledge-base
+- name: MessageRequest
+  property_count: 1
+  slug: call2me-app-message-request
+- name: MessageResponse
+  property_count: 1
+  slug: call2me-app-message-response
+- name: MintTokenRequest
+  property_count: 3
+  slug: call2me-app-mint-token-request
+- name: PoolStatusResponse
+  property_count: 4
+  slug: call2me-app-pool-status-response
+- name: QuickLoginRequest
+  property_count: 3
+  slug: call2me-app-quick-login-request
+- name: QuickLoginResponse
+  property_count: 4
+  slug: call2me-app-quick-login-response
+- name: RateResponse
+  property_count: 7
+  slug: call2me-app-rate-response
+- name: ReportUsageRequest
+  property_count: 18
+  slug: call2me-app-report-usage-request
+- name: ReservationInfo
+  property_count: 8
+  slug: call2me-app-reservation-info
+- name: ReserveRequest
+  property_count: 1
+  slug: call2me-app-reserve-request
+- name: SessionStartRequest
+  property_count: 4
+  slug: call2me-app-session-start-request
+- name: SignupRequest
+  property_count: 4
+  slug: call2me-app-signup-request
+- name: CreateCallRequest
+  property_count: 10
+  slug: call2me-app-src-routers-internal-create-call-request
+- name: UsageStats
+  property_count: 6
+  slug: call2me-app-src-routers-v1-api-keys-usage-stats
+- name: CreateSessionRequest
+  property_count: 4
+  slug: call2me-app-src-routers-v1-chats-create-session-request
+- name: SendMessageRequest
+  property_count: 3
+  slug: call2me-app-src-routers-v1-chats-send-message-request
+- name: SessionList
+  property_count: 4
+  slug: call2me-app-src-routers-v1-chats-session-list
+- name: SessionWithMessages
+  property_count: 16
+  slug: call2me-app-src-routers-v1-chats-session-with-messages
+- name: CreateSessionRequest
+  property_count: 1
+  slug: call2me-app-src-routers-v1-copilot-create-session-request
+- name: SendMessageRequest
+  property_count: 2
+  slug: call2me-app-src-routers-v1-copilot-send-message-request
+- name: SessionList
+  property_count: 2
+  slug: call2me-app-src-routers-v1-copilot-session-list
+- name: SessionWithMessages
+  property_count: 8
+  slug: call2me-app-src-routers-v1-copilot-session-with-messages
+- name: StartRequest
+  property_count: 5
+  slug: call2me-app-src-routers-v1-extensions-start-request
+- name: ApplyRequest
+  property_count: 1
+  slug: call2me-app-src-routers-v1-wizard-apply-request
+- name: StartRequest
+  property_count: 2
+  slug: call2me-app-src-routers-v1-wizard-start-request
+- name: StartCallRequest
+  property_count: 2
+  slug: call2me-app-start-call-request
+- name: SummarizeRequest
+  property_count: 6
+  slug: call2me-app-summarize-request
+- name: TTSRequest
+  property_count: 4
+  slug: call2me-app-ttsrequest
 - name: UpdateAgentRequest
   property_count: 36
   slug: call2me-app-update-agent-request
+- name: UpdateCallRequest
+  property_count: 9
+  slug: call2me-app-update-call-request
 - name: UserProfile
   property_count: 20
   slug: call2me-app-user-profile
+- name: WebConfigUpdate
+  property_count: 2
+  slug: call2me-app-web-config-update
 jsonld:
 - class_count: 120
   name: Call2Me App Context
@@ -446,21 +668,21 @@ modified: '2026-11-03'
 name: Call2Me
 nav: Providers
 network: true
-overview: 'Call2Me publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Wizard API, Agents API, API Keys API, and 40 more. Tagged areas include Company, Artificial Intelligence, Voice, Interpreter, and Real-Time.
+overview: 'Call2Me publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Agent Wizard API, Agents API, API Keys API, and 40 more. Tagged areas include Company, Artificial Intelligence, Voice, Interpreter, and Real-Time.
 
 
   The Call2Me catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Call2Me''s developer surface includes authentication, signup flow, engineering blog, getting-started guide, API reference, documentation, pricing, and 24 more developer resources.'
+  Call2Me''s developer surface includes authentication, signup flow, engineering blog, getting-started guide, API reference, documentation, pricing, and 29 more developer resources.'
 plans:
-- name: Call2Me App Plans Pricing
+- name: Call2Me Plans Pricing
   plan_count: 4
   slug: call2me-app-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Call2Me App Rate Limits
+  name: Call2Me Rate Limits
   slug: call2me-app-rate-limits
 rules:
 - authorship: generated
@@ -476,22 +698,47 @@ rules:
     warn: 9
   slug: call2me-app-rules
 score:
-  band: developing
-  composite: 51.1
+  band: strong
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 19.5
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 36
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 70.7
-    developer_ergonomics: 41.0
-    discoverability: 66.1
-    operational_transparency: 36.8
+    contract_quality: 73.3
+    developer_ergonomics: 56.4
+    discoverability: 83.9
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -507,24 +754,24 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Call2Me App Authentication
+  name: Call2Me Authentication
   slug: call2me-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Call2Me App Domain Security
+  name: Call2Me Domain Security
   slug: call2me-app-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Call2Me App Vulnerability Disclosure
+  name: Call2Me Vulnerability Disclosure
   slug: call2me-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

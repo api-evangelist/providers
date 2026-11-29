@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Parcelperform Agentic Access
+  name: Parcel Perform Agentic Access
   operation_count: 13
   slug: parcelperform-agentic-access
   summary_line: 13 operations · 7 acting
@@ -175,7 +179,7 @@ description: Parcel Perform is a Singapore-headquartered Data & Delivery Experie
 finops:
 - has_sources: true
   method: generated
-  name: Parcelperform Finops
+  name: Parcel Perform Finops
   primary_unit: ''
   service_category: Logistics and Delivery Experience
   slug: parcelperform-finops
@@ -186,7 +190,7 @@ modified: '2026-10-06'
 name: Parcel Perform
 nav: Providers
 network: true
-overview: 'Parcel Perform publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Authentication API, Couriers API, and 4 more. Tagged areas include Logistics, Shipment Tracking, Post-Purchase, Delivery Experience, and Returns.
+overview: 'Parcel Perform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analytics API, Authentication API, Couriers API, and 4 more. Tagged areas include Logistics, Shipment Tracking, Post-Purchase, Delivery Experience, and Returns.
 
 
   The Parcel Perform catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -194,13 +198,13 @@ overview: 'Parcel Perform publishes 7 API contracts indexed on the [APIs.io](htt
 
   Parcel Perform''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Parcelperform Plans Pricing
+- name: Parcel Perform Plans Pricing
   plan_count: 1
   slug: parcelperform-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Parcelperform Rate Limits
+  name: Parcel Perform Rate Limits
   slug: parcelperform-rate-limits
 rules:
 - authorship: generated
@@ -217,7 +221,24 @@ rules:
   slug: parcelperform-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.36
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -227,18 +248,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.7
+    contract_quality: 55.6
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 21.1
+    discoverability: 73.2
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 30.6
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -252,8 +273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,15 +282,15 @@ score:
 screenshot: https://apis.io/screenshots/parcelperform/parcelperform-2026-08-07T191537.png
 security:
 - kind: authentication
-  name: Parcelperform Authentication
+  name: Parcel Perform Authentication
   slug: parcelperform-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Parcelperform Domain Security
+  name: Parcel Perform Domain Security
   slug: parcelperform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Parcelperform Vulnerability Disclosure
+  name: Parcel Perform Vulnerability Disclosure
   slug: parcelperform-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: parcelperform

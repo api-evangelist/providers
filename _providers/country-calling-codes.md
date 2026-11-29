@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.countrycalling.codes
   baseurl_source: spec
+  conformant_ops: 1
   description: The Calling codes API from Country Calling Codes — 2 operation(s) for calling codes.
   name: Country Calling Codes Calling codes API
   slug: country-calling-codes-calling-codes-api
@@ -58,16 +63,23 @@ apis:
   slug: country-calling-codes-phone-formatting-api
 - baseURL: https://www.countrycalling.codes
   baseurl_source: spec
+  conformant_ops: 2
   description: The Phone workflows API from Country Calling Codes — 9 operation(s) for phone workflows.
   name: Country Calling Codes Phone workflows API
   slug: country-calling-codes-phone-workflows-api
 - baseURL: https://www.countrycalling.codes
   baseurl_source: spec
+  conformant_ops: 1
   description: The Service API from Country Calling Codes — 1 operation(s) for service.
   name: Country Calling Codes Service API
   slug: country-calling-codes-service-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/country-calling-codes/capabilities/country-calling-codes-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/country-calling-codes-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/country-calling-codes/plans/country-calling-codes-plans-pricing.yml
   title: ''
@@ -138,6 +150,11 @@ common:
   title: ''
   type: Support
   url: https://www.countrycalling.codes/contact
+- group: other
+  href: https://artifacts.apis.io/country-calling-codes/privacy/country-calling-codes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/country-calling-codes-privacy-policy.yml
 created: '2026-09-08'
 description: Public read-only reference API for ITU E.164 country calling codes, phone number formatting, batch normalization, comparison, dialing guidance, input rules, and calling windows. Ships a REST API, hosted MCP server, llms.txt, and agent skill manifest simultaneously. No authentication required.
 image: https://www.countrycalling.codes/opengraph-image
@@ -150,18 +167,18 @@ modified: '2026-09-09'
 name: Country Calling Codes
 nav: Providers
 network: true
-overview: 'Country Calling Codes publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calling codes API, Phone formatting API, Phone workflows API, and 1 more. Tagged areas include Data, Reference, Telecommunications, Phone, and OpenAPI.
+overview: 'Country Calling Codes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Calling codes API, Phone formatting API, Phone workflows API, and 1 more. Tagged areas include Data, Reference, Telecommunications, Phone, and OpenAPI.
 
 
   The Country Calling Codes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Country Calling Codes'' developer surface includes support and 14 more developer resources.'
+  Country Calling Codes'' developer surface includes support and 16 more developer resources.'
 plans:
 - name: Country Calling Codes Plans Pricing
   plan_count: 1
   slug: country-calling-codes-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Country Calling Codes Rate Limits
@@ -180,24 +197,41 @@ rules:
     warn: 4
   slug: country-calling-codes-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.32
+      facet: regulatory
+      mean: 20.4
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.44
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 51.7
+    contract_quality: 59.3
     developer_ergonomics: 40.5
     discoverability: 66.7
-    operational_transparency: 26.3
-  previous_composite: 37.9
+    operational_transparency: 23.8
+  previous_composite: 40.4
   provenance:
     conformance: derived
     contracts:
@@ -213,8 +247,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,30 +24,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-11-06'
+  score: 66.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
-  name: Usecommune Agentic Access
+  name: Commune Agentic Access
   operation_count: 63
   slug: usecommune-agentic-access
   summary_line: 63 operations · 19 acting · 1 human-in-the-loop
@@ -90,6 +94,7 @@ apis:
   slug: usecommune-newsletters-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The API''s own machinery rather than any newsletter''s data: the readiness probe, what a credential has left of its rate limit budgets, what its newsletter''s plan allows, and the newsletter''s API keys. '
   name: Commune Platform API
   slug: usecommune-platform-api
@@ -143,7 +148,7 @@ apis:
   description: A creator's own domain pointed at their Commune site, so their community lives at their address rather than at ours. The same prove you own this hostname flow as Senders, pointed at the site rather th
   name: Commune Website domains API
   slug: usecommune-website-domains-api
-artifact_total: 40
+artifact_total: 42
 asyncapis:
 - description: ''
   name: Usecommune Webhooks
@@ -347,12 +352,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/usecommune-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/usecommune/terms/usecommune-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usecommune-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/usecommune/privacy/usecommune-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usecommune-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usecommune/eligibility/usecommune-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/usecommune-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/usecommune/ai-preferences/usecommune-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/usecommune-ai-preferences.yml
 created: '2026-10-07'
 description: 'Commune turns newsletters into communities: each newsletter has an archive of articles and every article carries a threaded chat, with engagement insights, subscriber analytics, growth tracking and superfan identification on top. The Commune API (63 operations, 23 webhook topics, contract version 2026-08-26) exposes newsletters, articles, threads, messages, subscribers, tags, senders, domains, metrics, sends and event delivery over a cursor-paginated REST surface at api.usecommune.com, authenticated with bearer API keys or OAuth 2.1 (PKCE, dynamic client registration, RFC 9728 protected-resource metadata), versioned by a Commune-Version date header, with a required Idempotency-Key on every write and a hosted MCP server at api.usecommune.com/mcp.'
 finops:
 - has_sources: true
   method: derived
-  name: Usecommune Finops
+  name: Commune Finops
   primary_unit: subscription
   service_category: ''
   slug: usecommune-finops
@@ -371,12 +396,18 @@ json_schemas:
 - name: DeliveryAttempt
   property_count: 13
   slug: usecommune-delivery-attempt
+- name: Me
+  property_count: 8
+  slug: usecommune-me
 - name: NewsletterStats
   property_count: 8
   slug: usecommune-newsletter-stats
 - name: Send
   property_count: 10
   slug: usecommune-send
+- name: User
+  property_count: 5
+  slug: usecommune-user
 jsonld:
 - class_count: 107
   name: Usecommune Context
@@ -391,24 +422,24 @@ modified: '2026-10-07'
 name: Commune
 nav: Providers
 network: true
-overview: 'Commune publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Engagement API, Event delivery API, and 15 more. Tagged areas include Newsletters, Email, Community, Publishing, and Creator Economy.
+overview: 'Commune publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Articles API, Engagement API, Event delivery API, and 15 more. Tagged areas include Newsletters, Email, Community, Publishing, and Creator Economy.
 
 
   The Commune catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Commune''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 35 more developer resources.'
+  Commune''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 39 more developer resources.'
 plans:
-- name: Usecommune Plans Pricing
+- name: Commune Plans Pricing
   plan_count: 3
   slug: usecommune-plans-pricing
-- name: Usecommune Price Estimates
+- name: Commune Price Estimates
   plan_count: 0
   slug: usecommune-price-estimates
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Usecommune Rate Limits
+  name: Commune Rate Limits
   slug: usecommune-rate-limits
 rules:
 - authorship: generated
@@ -424,29 +455,46 @@ rules:
     warn: 11
   slug: usecommune-rules
 scopes:
-- name: Usecommune Scopes
+- name: Commune Scopes
   scope_count: 14
   slug: usecommune-scopes
   summary_line: 14 scopes · authorizationCode
 score:
-  band: strong
-  composite: 57.3
+  band: exemplar
+  composite: 67.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.34
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 75.2
-    developer_ergonomics: 37.5
-    discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 65.8
+    contract_quality: 78.0
+    developer_ergonomics: 56.5
+    discoverability: 85.0
+    operational_transparency: 59.5
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -462,21 +510,21 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 31.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/usecommune/usecommune-2026-10-11T131538.png
 security:
 - kind: authentication
-  name: Usecommune Authentication
+  name: Commune Authentication
   slug: usecommune-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Usecommune Domain Security
+  name: Commune Domain Security
   slug: usecommune-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

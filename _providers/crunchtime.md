@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
+- acting_count: 53
   human_in_the_loop: 0
   name: Crunchtime Agentic Access
   operation_count: 168
   slug: crunchtime-agentic-access
-  summary_line: 168 operations · 54 acting
+  summary_line: 168 operations · 53 acting
 api_count: 4
 apis:
 - description: The Crunchtime Inventory & Labor API is a REST/JSON web-services API for integrating restaurant back-office data with the Crunchtime platform. It exposes 150+ operations organized by functional area —
@@ -236,7 +240,7 @@ apis:
   description: The Vendor Service is used to create/review records of all Vendors that can be used to record expenses in Crunchtime. Typically, a third-party system is the system of record for Vendors and vendor dat
   name: Crunchtime Vendor Service API
   slug: crunchtime-vendor-service-api
-artifact_total: 53
+artifact_total: 113
 common:
 - group: other
   href: https://artifacts.apis.io/crunchtime/capabilities/crunchtime-capability-edges.yml
@@ -384,6 +388,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/crunchtime-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/crunchtime/terms/crunchtime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crunchtime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crunchtime/privacy/crunchtime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crunchtime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crunchtime/compliance/crunchtime-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/crunchtime-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/crunchtime/eligibility/crunchtime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crunchtime-eligibility.yml
 created: '2026-07-17'
 description: Crunchtime (CrunchTime! Information Systems) is an AI-powered restaurant operations management platform used by 850+ multi-unit restaurant brands across 150,000+ locations to run inventory and food-cost control, labor and scheduling, operations execution (tasks, audits, temperature and food-prep labeling), kitchen display (KDS), guest/host-stand management, learning & development, and operational intelligence (Crunchtime Insights and Data Streaming). For integrators, Crunchtime publishes the Inventory & Labor developer hub — a REST/JSON API of 150+ operations (employees, locations, budgets, recipes, purchase orders, inventory counts, schedules, sales/menu-mix and more) served from the net-chef.com web services, authenticated with per-environment API tokens plus a site name and application user. The company merged with QSR Automations to cover the full restaurant food lifecycle and is a Battery Ventures portfolio company.
 image: https://www.crunchtime.com/hubfs/2026-Crunchtime-Suite-ftr_@2x.jpg
@@ -394,21 +418,201 @@ json_schemas:
 - name: ApplicationUserDetails
   property_count: 13
   slug: crunchtime-application-user-details
+- name: BudgetBatchResponseDto
+  property_count: 3
+  slug: crunchtime-budget-batch-response-dto
+- name: BudgetDetailsList
+  property_count: 2
+  slug: crunchtime-budget-details-list
+- name: BudgetDetails
+  property_count: 2
+  slug: crunchtime-budget-details
+- name: CategoryBatchResponseDto
+  property_count: 3
+  slug: crunchtime-category-batch-response-dto
+- name: CategoryDetailsGet
+  property_count: 1
+  slug: crunchtime-category-details-get
+- name: CategoryDetailsList
+  property_count: 2
+  slug: crunchtime-category-details-list
+- name: CesAuthenticationResult
+  property_count: 1
+  slug: crunchtime-ces-authentication-result
+- name: CheckMenuMixBatchResponseDto
+  property_count: 3
+  slug: crunchtime-check-menu-mix-batch-response-dto
+- name: CheckMenuMixDetailsGet
+  property_count: 3
+  slug: crunchtime-check-menu-mix-details-get
+- name: CheckMenuMixDetailsList
+  property_count: 2
+  slug: crunchtime-check-menu-mix-details-list
+- name: CommissaryOrderBatchResponseDto
+  property_count: 3
+  slug: crunchtime-commissary-order-batch-response-dto
+- name: CommissaryOrderDetails
+  property_count: 2
+  slug: crunchtime-commissary-order-details
+- name: CompanyProductEnhancedAutoGenerateDetails
+  property_count: 2
+  slug: crunchtime-company-product-enhanced-auto-generate-details
+- name: CompanyProductEnhancedBatchResponseDto
+  property_count: 3
+  slug: crunchtime-company-product-enhanced-batch-response-dto
+- name: CompanyProductEnhancedDetailsGet
+  property_count: 7
+  slug: crunchtime-company-product-enhanced-details-get
+- name: Company Product Enhanced Details
+  property_count: 7
+  slug: crunchtime-company-product-enhanced-details
+- name: ConfirmReceiptStandardBatchResponseDto
+  property_count: 3
+  slug: crunchtime-confirm-receipt-standard-batch-response-dto
+- name: ConfirmReceiptStandardDetailsList
+  property_count: 1
+  slug: crunchtime-confirm-receipt-standard-details-list
+- name: ConfirmReceiptStandardDetailsRes
+  property_count: 1
+  slug: crunchtime-confirm-receipt-standard-details-res
+- name: CurrencyRatioBatchResponseDto
+  property_count: 3
+  slug: crunchtime-currency-ratio-batch-response-dto
+- name: CurrencyRatioDetailsList
+  property_count: 2
+  slug: crunchtime-currency-ratio-details-list-2
+- name: CurrencyRatioDetailsList
+  property_count: 2
+  slug: crunchtime-currency-ratio-details-list
+- name: CurrencyRatioDetails
+  property_count: 1
+  slug: crunchtime-currency-ratio-details
+- name: CustomerBatchResponseDto
+  property_count: 3
+  slug: crunchtime-customer-batch-response-dto
+- name: CustomerDetailsList
+  property_count: 2
+  slug: crunchtime-customer-details-list
+- name: CustomerDetailsRes
+  property_count: 1
+  slug: crunchtime-customer-details-res
+- name: CustomerOrderAutoGenerateDetails
+  property_count: 1
+  slug: crunchtime-customer-order-auto-generate-details
+- name: CustomerOrderEnhancedBatchResponseDto
+  property_count: 3
+  slug: crunchtime-customer-order-enhanced-batch-response-dto
+- name: CustomerOrderEnhancedDetailsGet
+  property_count: 2
+  slug: crunchtime-customer-order-enhanced-details-get
+- name: CustomerOrderEnhancedDetailsList
+  property_count: 2
+  slug: crunchtime-customer-order-enhanced-details-list
 - name: DailyPrepDto
   property_count: 16
   slug: crunchtime-daily-prep-dto
+- name: ElectronicInvoiceDetailsList
+  property_count: 2
+  slug: crunchtime-electronic-invoice-details-list
 - name: EmployeeGet
   property_count: 129
   slug: crunchtime-employee-get
 - name: GeneralLedgerDto
   property_count: 13
   slug: crunchtime-general-ledger-dto
+- name: GetHierarchyV1DetailsResponse
+  property_count: 4
+  slug: crunchtime-get-hierarchy-v1-details-response
+- name: GetHierarchyV2DetailsResponse
+  property_count: 4
+  slug: crunchtime-get-hierarchy-v2-details-response
+- name: HierarchyV1DetailsList
+  property_count: 1
+  slug: crunchtime-hierarchy-v1-details-list
+- name: HierarchyV1Type
+  property_count: 1
+  slug: crunchtime-hierarchy-v1-type
+- name: HierarchyV2DetailsList
+  property_count: 1
+  slug: crunchtime-hierarchy-v2-details-list
+- name: HierarchyV2Type
+  property_count: 1
+  slug: crunchtime-hierarchy-v2-type
+- name: InventoryLocationTransfersBatchResponseDto
+  property_count: 3
+  slug: crunchtime-inventory-location-transfers-batch-response-dto
+- name: InventoryLocationTransfersDetails
+  property_count: 2
+  slug: crunchtime-inventory-location-transfers-details
+- name: InventoryValueAdjustmentDetailsGet
+  property_count: 2
+  slug: crunchtime-inventory-value-adjustment-details-get
+- name: InventoryValueAdjustmentDetailsList
+  property_count: 2
+  slug: crunchtime-inventory-value-adjustment-details-list
 - name: LocationDetailsGet
   property_count: 12
   slug: crunchtime-location-details-get
+- name: LocationProductPricingBatchResponseDto
+  property_count: 3
+  slug: crunchtime-location-product-pricing-batch-response-dto
+- name: LocationProductPricingDetailsList
+  property_count: 2
+  slug: crunchtime-location-product-pricing-details-list
+- name: LocationProductPricingDetails
+  property_count: 3
+  slug: crunchtime-location-product-pricing-details
+- name: NutritionBatchResponseDto
+  property_count: 3
+  slug: crunchtime-nutrition-batch-response-dto
+- name: NutritionDetailsList
+  property_count: 2
+  slug: crunchtime-nutrition-details-list
+- name: PackageTypeDetailsGet
+  property_count: 1
+  slug: crunchtime-package-type-details-get
+- name: PackageTypeV2BatchResponseDto
+  property_count: 3
+  slug: crunchtime-package-type-v2-batch-response-dto
+- name: PackageTypeV2DetailsList
+  property_count: 2
+  slug: crunchtime-package-type-v2-details-list
+- name: PbiAttachmentBatchResponseDto
+  property_count: 3
+  slug: crunchtime-pbi-attachment-batch-response-dto
+- name: PbiBatchResponseDto
+  property_count: 3
+  slug: crunchtime-pbi-batch-response-dto
+- name: PbiDetailsGet
+  property_count: 2
+  slug: crunchtime-pbi-details-get
+- name: PbiDetailsList
+  property_count: 2
+  slug: crunchtime-pbi-details-list
+- name: PhysicalInventoryStandardBatchResponseDto
+  property_count: 3
+  slug: crunchtime-physical-inventory-standard-batch-response-dto
+- name: PhysicalInventoryStandardDetailsList
+  property_count: 2
+  slug: crunchtime-physical-inventory-standard-details-list
+- name: ProjectedConsumptionBatchResponseDto
+  property_count: 3
+  slug: crunchtime-projected-consumption-batch-response-dto
+- name: ProjectedConsumptionDetailsList
+  property_count: 2
+  slug: crunchtime-projected-consumption-details-list
+- name: ProjectedConsumptionDetails
+  property_count: 2
+  slug: crunchtime-projected-consumption-details
 - name: PurchaseOrderHeaderDto
   property_count: 89
   slug: crunchtime-purchase-order-header-dto
+- name: recipeEnhancedDetailsGet
+  property_count: 8
+  slug: crunchtime-recipe-enhanced-details-get
+- name: RecipeEnhancedDetailsList
+  property_count: 10
+  slug: crunchtime-recipe-enhanced-details-list
 - name: ScheduledBatchExportFiles
   property_count: 9
   slug: crunchtime-scheduled-batch-export-files
@@ -425,14 +629,14 @@ modified: '2026-07-18'
 name: Crunchtime
 nav: Providers
 network: true
-overview: 'Crunchtime publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application User Service API, Authentication Service API, Budget Service API, and 35 more. Tagged areas include Company, Restaurant Operations, Inventory, Labor & Scheduling, and Food Cost.
+overview: 'Crunchtime publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Application User Service API, Authentication Service API, Budget Service API, and 35 more. Tagged areas include Company, Restaurant Operations, Inventory, Labor & Scheduling, and Food Cost.
 
 
   The Crunchtime catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Crunchtime''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
-random_paper: 18
+  Crunchtime''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Crunchtime Rate Limits
@@ -452,23 +656,40 @@ rules:
   slug: crunchtime-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.07
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 67.0
+    contract_quality: 74.1
     developer_ergonomics: 57.1
-    discoverability: 79.5
-    operational_transparency: 73.7
-  previous_composite: 59.6
+    discoverability: 80.4
+    operational_transparency: 73.8
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -484,8 +705,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

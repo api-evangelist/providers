@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,8 +52,8 @@ agentic_access:
   summary_line: 12 operations
 api_count: 2
 apis:
-- baseURL: https://api.yo.xyz
-  baseurl_source: declared
+- baseURL: https://risk.yo.xyz
+  baseurl_source: contract
   description: The Agent API from Exponential — 4 operation(s) for agent.
   name: Exponential Agent API
   slug: exponential-agent-api
@@ -63,8 +67,8 @@ apis:
   description: The Performance API from Exponential — 1 operation(s) for performance.
   name: Exponential Performance API
   slug: exponential-performance-api
-- baseURL: https://api.yo.xyz
-  baseurl_source: declared
+- baseURL: https://risk.yo.xyz
+  baseurl_source: contract
   description: The Public API from Exponential — 1 operation(s) for public.
   name: Exponential Public API
   slug: exponential-public-api
@@ -254,14 +258,14 @@ modified: '2026-07-19'
 name: Exponential
 nav: Providers
 network: true
-overview: 'Exponential publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, History API, Performance API, and 2 more. Tagged areas include Company, DeFi, Decentralized Finance, Yield, and Yield Optimizer.
+overview: 'Exponential publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent API, History API, Performance API, and 2 more. Tagged areas include Company, DeFi, Decentralized Finance, Yield, and Yield Optimizer.
 
 
   The Exponential catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Exponential''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, CLI, authentication, and 22 more developer resources.'
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -277,9 +281,20 @@ rules:
   slug: exponential-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 39.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.05
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -287,13 +302,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 38.6
+    contract_quality: 42.0
     developer_ergonomics: 73.8
     discoverability: 71.7
-    operational_transparency: 13.2
-  previous_composite: 39.5
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -310,8 +331,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Public API documented at the Meni.ge developer portal. Provides endpoints for POS, inventory, CRM, hospitality, e‑commerce and AI‑enhanced operations.
@@ -49,6 +53,11 @@ apis:
   slug: meni-ge-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/meni-ge/mcp/meni-ge-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/meni-ge-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/meni-ge/plans/meni-ge-plans-pricing.yml
   title: ''
@@ -162,6 +171,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://meni.ge/privacy
+- group: commercial
+  href: https://artifacts.apis.io/meni-ge/terms/meni-ge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meni-ge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meni-ge/privacy/meni-ge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meni-ge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meni-ge/eligibility/meni-ge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meni-ge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/meni-ge/ai-preferences/meni-ge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/meni-ge-ai-preferences.yml
 coverage:
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable spec discovery.
   evidence:
@@ -182,18 +211,18 @@ modified: '2026-10-30'
 name: meni-ge
 nav: Providers
 network: true
-overview: 'meni-ge publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Point-of-Sale, Inventory, CRM, and Hospitality.
+overview: 'meni-ge publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Point-of-Sale, Inventory, CRM, and Hospitality.
 
 
   The meni-ge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  meni-ge''s developer surface includes authentication, support, changelog, documentation, API reference, getting-started guide, engineering blog, and 18 more developer resources.'
+  meni-ge''s developer surface includes authentication, support, changelog, documentation, API reference, getting-started guide, engineering blog, and 23 more developer resources.'
 plans:
-- name: Meni Ge Plans Pricing
+- name: meni-ge Plans Pricing
   plan_count: 4
   slug: meni-ge-plans-pricing
-random_paper: 2
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -208,53 +237,70 @@ rules:
     warn: 1
   slug: meni-ge-rules
 score:
-  band: thin
-  composite: 32.4
+  band: developing
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.4
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 16.9
-    developer_ergonomics: 29.8
-    discoverability: 69.6
-    operational_transparency: 13.2
+    contract_quality: 17.5
+    developer_ergonomics: 47.6
+    discoverability: 71.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.7
+  previous_composite: 42.4
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/meni-ge/meni-ge-2026-11-03T135452.png
 security:
 - kind: authentication
-  name: Meni Ge Authentication
+  name: meni-ge Authentication
   slug: meni-ge-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Meni Ge Domain Security
+  name: meni-ge Domain Security
   slug: meni-ge-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: meni-ge

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,36 @@ common:
   title: ''
   type: Website
   url: https://www.compscience.com/
+- group: commercial
+  href: https://artifacts.apis.io/compscience/terms/compscience-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/compscience-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/compscience/privacy/compscience-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/compscience-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/compscience/compliance/compscience-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/compscience-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/compscience/eligibility/compscience-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/compscience-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/compscience/ai-preferences/compscience-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/compscience-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/compscience/data-license/compscience-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/compscience-data-license.yml
 coverage:
   checked: '2026-10-10'
   detail: All attempts to fetch OpenAPI specs from api.compscience.com returned 403 Forbidden, and no machine‑readable contract was found on the portal site.
@@ -103,27 +137,38 @@ network: true
 overview: 'CompScience is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Workers Compensation, Safety Analytics, AI-powered Safety, Risk Management, and Insurance Brokers.
 
 
-  CompScience''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 9
+  CompScience''s developer surface includes engineering blog and 15 more developer resources.'
+random_paper: 17
 score:
-  band: minimal
-  composite: 9.5
+  band: emerging
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 16.6
+      score: 11.4
+      weight: 0.15
+    base: 15.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.19
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 56.3
+    developer_ergonomics: 2.4
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 13.6
+  previous_composite: 15.2
   provenance:
     mcp: derived
   regulatory:
@@ -131,9 +176,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/compscience/compscience-2026-11-03T125025.png
 security:
 - kind: domain-security
-  name: Compscience Domain Security
+  name: CompScience Domain Security
   slug: compscience-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Compscience Trust Center
+  name: CompScience Trust Center
   slug: compscience-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: compscience

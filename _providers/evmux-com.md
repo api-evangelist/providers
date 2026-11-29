@@ -1,0 +1,207 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 14.8
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/evmux-com/plans/evmux-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/evmux-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/evmux-com/llms/evmux-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/evmux-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/evmux-com/well-known/evmux-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/evmux-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/evmux-com/hosts/evmux-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/evmux-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/evmux-com/vendors/evmux-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/evmux-com-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.evmux.com/press
+- group: start
+  title: ''
+  type: Login
+  url: https://console.evmux.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.evmux.com/help/concepts/whats-new/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.evmux.com/help/reference/
+- group: auth
+  href: https://artifacts.apis.io/evmux-com/security/evmux-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/evmux-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.evmux.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.evmux.com/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.evmux.com/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.evmux.com/tou.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.evmux.com/PrivacyPolicy.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.evmux.com/help/
+coverage:
+  checked: '2026-11-07'
+  detail: Documentation pages are HTML without a downloadable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://www.evmux.com/help/reference/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-07'
+description: Evmux is a live stream studio that guarantees a smooth & hassle-free experience for all your viewers. Start streaming with confidence in your live events today. It offers multi‑streaming to platforms like Facebook and YouTube, a web‑based studio, and tools for creators to produce professional live events without expensive equipment.
+image: https://www.evmux.com/img/social_logo.jpg
+layout: provider
+modified: '2026-11-07'
+name: Evmux
+nav: Providers
+network: true
+overview: 'Evmux is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Live Streaming, Video, Software-as-a-Service, Media, and Production.
+
+
+  Evmux''s developer surface includes changelog, API reference, pricing, engineering blog, support, and 11 more developer resources.'
+plans:
+- name: Evmux Plans Pricing
+  plan_count: 3
+  slug: evmux-com-plans-pricing
+random_paper: 19
+score:
+  band: emerging
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 22.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.56
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 14.3
+    discoverability: 57.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.6
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Evmux Domain Security
+  slug: evmux-com-domain-security
+  summary_line: TLSv1.2 · DMARC
+slug: evmux-com
+tags:
+- Live Streaming
+- Video
+- Software-as-a-Service
+- Media
+- Production
+website: https://www.evmux.com/
+---

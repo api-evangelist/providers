@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 3
-  name: Rigetti And Co Agentic Access
+  name: Rigetti & Co Agentic Access
   operation_count: 52
   slug: rigetti-and-co-agentic-access
   summary_line: 52 operations · 16 acting · 3 human-in-the-loop
@@ -59,6 +63,7 @@ apis:
   slug: rigetti-and-co-authentication-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Check for the latest SDK versions.
   name: Rigetti & Co Client Applications API
   slug: rigetti-and-co-clientapplications-api
@@ -74,6 +79,7 @@ apis:
   slug: rigetti-and-co-engagements-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Quantum Processor is the heart of the Rigetti services.
   name: Rigetti & Co Quantum Processors API
   slug: rigetti-and-co-quantumprocessors-api
@@ -84,6 +90,7 @@ apis:
   slug: rigetti-and-co-reservations-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rigetti QCS API API from Rigetti & Co — 2 operation(s) for rigetti qcs api.
   name: Rigetti & Co Rigetti QCS API
   slug: rigetti-and-co-rigetti-qcs-api-api
@@ -254,6 +261,11 @@ common:
   title: ''
   type: Website
   url: https://www.rigetti.com
+- group: other
+  href: https://artifacts.apis.io/rigetti-and-co/privacy/rigetti-and-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rigetti-and-co-privacy-policy.yml
 created: '2026-07-17'
 description: Rigetti Computing (Rigetti & Co) is a full-stack quantum computing company that builds superconducting quantum processors and delivers access to them through Quantum Cloud Services (QCS). The QCS HTTP API is an OpenAPI 3.0.2 REST/RPC interface (aligned with Google API Improvement Proposals) for discovering quantum processors and their instruction set architectures, reserving execution time, opening execution engagements against endpoints, and managing accounts and billing. Quantum programs are built and run with the pyQuil and qcs-sdk Python/Rust SDKs, while low-latency job execution, readout, and translation run over a companion gRPC surface. Authentication is OAuth2 (Okta) bearer JWT. Surfaced as an a16z portfolio company and enriched by the API Evangelist pipeline from Rigetti's published OpenAPI, gRPC protos, client packages, and QCS documentation.
 image: https://docs.rigetti.com/img/rigetti.png
@@ -262,14 +274,14 @@ modified: '2026-09-16'
 name: Rigetti & Co
 nav: Providers
 network: true
-overview: 'Rigetti & Co publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authentication API, Client Applications API, and 6 more. Tagged areas include Company, Quantum Computing, Quantum, Infrastructure, and Developers.
+overview: 'Rigetti & Co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Authentication API, Client Applications API, and 6 more. Tagged areas include Company, Quantum Computing, Quantum, Infrastructure, and Developers.
 
 
   The Rigetti & Co catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rigetti & Co''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 22 more developer resources.'
-random_paper: 23
+  Rigetti & Co''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 23 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -286,8 +298,25 @@ rules:
 score:
   band: thin
   composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -295,12 +324,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 50.3
+    contract_quality: 55.0
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 38.5
   provenance:
     agentic_access: derived
@@ -317,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -327,11 +356,11 @@ score:
 screenshot: https://apis.io/screenshots/rigetti-and-co/rigetti-and-co-2026-08-17T081558.png
 security:
 - kind: authentication
-  name: Rigetti And Co Authentication
+  name: Rigetti & Co Authentication
   slug: rigetti-and-co-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Rigetti And Co Domain Security
+  name: Rigetti & Co Domain Security
   slug: rigetti-and-co-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

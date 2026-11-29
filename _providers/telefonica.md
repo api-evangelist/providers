@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Telefonica Agentic Access
+  name: Telefónica Agentic Access
   operation_count: 11
   slug: telefonica-agentic-access
   summary_line: 11 operations · 6 acting
@@ -215,21 +219,21 @@ created: '2025-03-01'
 description: Telefónica is one of the world's leading telecommunications companies, operating in Europe and Latin America. Through its Open Gateway initiative, Telefónica exposes standardized network capabilities as APIs following the CAMARA (Cloud and Edge for Mobile Access and Real-time Execution) open standards developed by the GSMA. The Open Gateway APIs enable developers and enterprises to build applications leveraging Telefónica's network infrastructure for authentication, fraud prevention, location services, quality of service, and device management. APIs are available in Spain, Germany, Brazil, and the United Kingdom through the Telefónica Open Gateway sandbox and partner program.
 examples:
 - key_count: 2
-  name: Telefonica Kyc Match Example
+  name: Telefónica Kyc Match Example
   slug: telefonica-kyc-match-example
 - key_count: 2
-  name: Telefonica Location Verification Example
+  name: Telefónica Location Verification Example
   slug: telefonica-location-verification-example
 - key_count: 2
-  name: Telefonica Number Verification Example
+  name: Telefónica Number Verification Example
   slug: telefonica-number-verification-example
 - key_count: 2
-  name: Telefonica Sim Swap Check Example
+  name: Telefónica Sim Swap Check Example
   slug: telefonica-sim-swap-check-example
 finops:
 - has_sources: true
   method: generated
-  name: Telefonica Finops
+  name: Telefónica Finops
   primary_unit: ''
   service_category: Telecommunications / Network APIs
   slug: telefonica-finops
@@ -285,10 +289,10 @@ json_schemas:
   property_count: 1
   slug: telefonica-simswapcheckresponse
 json_structures:
-- name: Telefonica Device Structure
+- name: Telefónica Device Structure
   property_count: 0
   slug: telefonica-device-structure
-- name: Telefonica Structure
+- name: Telefónica Structure
   property_count: 0
   slug: telefonica-structure
 jsonld:
@@ -301,7 +305,7 @@ modified: '2026-05-19'
 name: Telefónica
 nav: Providers
 network: true
-overview: 'Telefónica publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Device Roaming API, KYC Match API, Location Verification API, and 7 more. Tagged areas include Telecommunications, Mobile Network, CAMARA, Open Gateway, and Authentication.
+overview: 'Telefónica publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Device Roaming API, KYC Match API, Location Verification API, and 7 more. Tagged areas include Telecommunications, Mobile Network, CAMARA, Open Gateway, and Authentication.
 
 
   The Telefónica catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -309,13 +313,13 @@ overview: 'Telefónica publishes 10 API contracts indexed on the [APIs.io](https
 
   Telefónica''s developer surface includes authentication, documentation, GitHub presence, signup flow, engineering blog, and 13 more developer resources.'
 plans:
-- name: Telefonica Plans Pricing
+- name: Telefónica Plans Pricing
   plan_count: 2
   slug: telefonica-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Telefonica Rate Limits
+  name: Telefónica Rate Limits
   slug: telefonica-rate-limits
 rules:
 - authorship: generated
@@ -343,7 +347,24 @@ rules:
   slug: telefonica-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
     artifact_dirs: 22
     catalog_earned: 60.5
@@ -353,13 +374,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 62.6
+    contract_quality: 68.6
     developer_ergonomics: 33.3
     discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 34.3
+    operational_transparency: 9.5
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -372,9 +393,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +403,11 @@ score:
 screenshot: https://apis.io/screenshots/telefonica/telefonica-2026-06-20T195129.png
 security:
 - kind: authentication
-  name: Telefonica Authentication
+  name: Telefónica Authentication
   slug: telefonica-authentication
   summary_line: openIdConnect · 1 scheme
 - kind: domain-security
-  name: Telefonica Domain Security
+  name: Telefónica Domain Security
   slug: telefonica-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: telefonica

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Window Sticker Vin Api Agentic Access
+  name: Window Sticker VIN API Agentic Access
   operation_count: 4
   slug: window-sticker-vin-api-agentic-access
   summary_line: 4 operations
@@ -181,6 +185,31 @@ common:
   title: ''
   type: Plans
   url: plans/window-sticker-vin-api-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/window-sticker-vin-api/terms/window-sticker-vin-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/window-sticker-vin-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/window-sticker-vin-api/privacy/window-sticker-vin-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/window-sticker-vin-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/window-sticker-vin-api/eligibility/window-sticker-vin-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/window-sticker-vin-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/window-sticker-vin-api/ai-preferences/window-sticker-vin-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/window-sticker-vin-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/window-sticker-vin-api/data-license/window-sticker-vin-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/window-sticker-vin-api-data-license.yml
 created: '2026-09-19'
 description: A free, keyless VIN-lookup service that returns the original factory window sticker (Monroney label) PDF plus an NHTSA vPIC specification decode for any 17-character US VIN. Serves decoded vehicle specs, EPA fuel economy, crash ratings, and recalls over an open, CORS-enabled JSON API with no registration, no API key and no paid tiers. Factory PDFs are available for 20 makes (Ford, Lincoln, the GM and Stellantis brands, Subaru, Kia, Hyundai, Genesis, Toyota and Lexus from model year 2025, and Nissan and Infiniti as Nissan's copy stamped "Unofficial Copy"); every other make still returns a full specification decode. A remote MCP server at https://windowsticker.org/mcp exposes the same lookup to agents.
 image: https://windowsticker.org/og.png
@@ -202,21 +231,21 @@ modified: '2026-10-03'
 name: Window Sticker VIN API
 nav: Providers
 network: true
-overview: 'Window Sticker VIN API publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Sticker API and Vin API. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Monroney, and Window sticker.
+overview: 'Window Sticker VIN API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Sticker API and Vin API. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Monroney, and Window sticker.
 
 
   The Window Sticker VIN API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Window Sticker VIN API''s developer surface includes documentation, API reference, authentication, and 22 more developer resources.'
+  Window Sticker VIN API''s developer surface includes documentation, API reference, authentication, and 27 more developer resources.'
 plans:
-- name: Window Sticker Vin Api Plans Pricing
+- name: Window Sticker VIN API Plans Pricing
   plan_count: 0
   slug: window-sticker-vin-api-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Window Sticker Vin Api Rate Limits
+  name: Window Sticker VIN API Rate Limits
   slug: window-sticker-vin-api-rate-limits
 rules:
 - authorship: generated
@@ -232,24 +261,35 @@ rules:
     warn: 1
   slug: window-sticker-vin-api-rules
 score:
-  band: thin
-  composite: 31.3
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 39.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 45.2
     catalog_earned_first_party: 0.0
     catalog_gap: 69.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 55.4
-    developer_ergonomics: 22.0
-    discoverability: 61.7
-    operational_transparency: 7.9
-  previous_composite: 35.5
+    contract_quality: 62.5
+    developer_ergonomics: 30.4
+    discoverability: 71.7
+    operational_transparency: 14.3
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -265,9 +305,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -276,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/window-sticker-vin-api/window-sticker-vin-api-2026-10-11T194432.png
 security:
 - kind: authentication
-  name: Window Sticker Vin Api Authentication
+  name: Window Sticker VIN API Authentication
   slug: window-sticker-vin-api-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Window Sticker Vin Api Domain Security
+  name: Window Sticker VIN API Domain Security
   slug: window-sticker-vin-api-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

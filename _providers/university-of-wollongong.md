@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: The University of Wollongong's own SAML 2.0 Identity Provider. Its EntityDescriptor is served publicly and unauthenticated at https://idp.uow.edu.au/idp/shibboleth (HTTP 200, application/xml, 4,358 by
@@ -171,6 +175,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-wollongong/terms/university-of-wollongong-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-wollongong-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-wollongong/privacy/university-of-wollongong-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-wollongong-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-wollongong/ai-preferences/university-of-wollongong-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-wollongong-ai-preferences.yml
 coverage:
   checked: '2026-09-01'
   detail: UOW publishes no API specification and no developer portal, and every callable interface it operates itself is credential-gated. The AWS API Gateway behind the UOW Handbook answers every anonymous path with HTTP 403 "Missing Authentication Token"; the Symplectic Discovery /api mount on scholars.uow.edu.au answers HTTP 403 "Access denied"; and api.uow.edu.au resolves in DNS to a MuleSoft CloudHub endpoint (v4fkkn.aus-s1.cloudhub.io) whose TCP 443 and 80 both time out from the public internet, so an institution API gateway exists but is not publicly reachable. What is public and machine-readable is the SAML 2.0 metadata for UOW's own Shibboleth IdP (HTTP 200, application/xml) plus its DataCite, Crossref and ROR registry records. Research Online and UOW Scholars are Figshare and Symplectic tenancies and their contracts belong to those vendors; ro.uow.edu.au additionally sits behind an AWS WAF challenge (HTTP 202) that blocks anonymous probing of any path, including OAI-PMH.
@@ -207,7 +226,7 @@ description: 'The University of Wollongong (UOW) is a public research university
 finops:
 - has_sources: true
   method: derived
-  name: University Of Wollongong Finops
+  name: University of Wollongong Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-wollongong-finops
@@ -229,21 +248,32 @@ overview: 'University of Wollongong is listed with 8 APIs on the [APIs.io](https
   The University of Wollongong catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Wollongong''s developer surface includes documentation, support, status page, engineering blog, authentication, and 19 more developer resources.'
+  University of Wollongong''s developer surface includes documentation, support, status page, engineering blog, authentication, and 22 more developer resources.'
 plans:
-- name: University Of Wollongong Plans Pricing
+- name: University of Wollongong Plans Pricing
   plan_count: 2
   slug: university-of-wollongong-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: University Of Wollongong Rate Limits
+  name: University of Wollongong Rate Limits
   slug: university-of-wollongong-rate-limits
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 25.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.18
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -251,12 +281,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +294,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 26.1
+  previous_composite: 27.2
   provenance:
     conformance: first-party
   regulatory:
@@ -272,9 +302,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -283,11 +313,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-wollongong/university-of-wollongong-2026-06-20T200355.png
 security:
 - kind: authentication
-  name: University Of Wollongong Authentication
+  name: University of Wollongong Authentication
   slug: university-of-wollongong-authentication
   summary_line: saml2 · 1 scheme
 - kind: domain-security
-  name: University Of Wollongong Domain Security
+  name: University of Wollongong Domain Security
   slug: university-of-wollongong-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-wollongong

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -104,10 +108,21 @@ overview: 'BociMed is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   BociMed''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 3
+random_paper: 21
 score:
   band: minimal
-  composite: 4.8
+  composite: 4.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 5.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.06
   coverage:
     artifact_dirs: 4
     catalog_earned: 25.0
@@ -130,15 +145,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 4.8
+  previous_composite: 4.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,7 +163,7 @@ score:
 screenshot: https://apis.io/screenshots/bocimed/bocimed-2026-09-02T144932.png
 security:
 - kind: domain-security
-  name: Bocimed Domain Security
+  name: BociMed Domain Security
   slug: bocimed-domain-security
   summary_line: no transport/DNS hardening detected
 slug: bocimed

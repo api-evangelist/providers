@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 94
   human_in_the_loop: 1
@@ -138,7 +142,7 @@ apis:
   description: The Workflows API from Popp — 20 operation(s) for workflows.
   name: Popp Workflows API
   slug: popp-workflows-api
-artifact_total: 31
+artifact_total: 91
 asyncapis:
 - description: ''
   name: Popp Webhooks
@@ -265,28 +269,233 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/popp-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/popp/terms/popp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/popp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/popp/privacy/popp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/popp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/popp/eligibility/popp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/popp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/popp/ai-preferences/popp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/popp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/popp/data-license/popp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/popp-data-license.yml
 created: '2026-07-17'
 description: Popp (Popp AI) is an API-first conversation engine for staffing and recruitment firms. It automates high-volume candidate interactions — screening tens of thousands of applicants, collecting and validating right-to-work and certification documents, running AI candidate analysis, auto-scheduling interviews with calendar sync, and re-qualifying dormant candidate databases — through a drag-and-drop workflow builder and a REST API. The platform exposes conversations, campaigns, documents, analysis, scheduling, and multi-step workflows over https://api.joinpopp.com/v1 with API-key authentication, SHA256-signed webhooks across four event categories, and a published remote MCP server for agent access. Backed by Techstars.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/popp.png
 json_schemas:
+- name: Analysis
+  property_count: 17
+  slug: popp-analysis
+- name: BulkCreateConversationsInput
+  property_count: 5
+  slug: popp-bulk-create-conversations-input
+- name: BulkCreateConversationsResponse
+  property_count: 5
+  slug: popp-bulk-create-conversations-response
+- name: CandidateListMembersRequest
+  property_count: 2
+  slug: popp-candidate-list-members-request
+- name: CandidateList
+  property_count: 8
+  slug: popp-candidate-list
+- name: CandidateListWithMembers
+  property_count: 10
+  slug: popp-candidate-list-with-members
+- name: Conversation
+  property_count: 25
+  slug: popp-conversation
+- name: CreateAnalysisCandidateInput
+  property_count: 10
+  slug: popp-create-analysis-candidate-input
+- name: CreateAnalysisInput
+  property_count: 4
+  slug: popp-create-analysis-input
 - name: CreateCampaignRequest
   property_count: 27
   slug: popp-create-campaign-request
+- name: CreateCandidateListRequest
+  property_count: 4
+  slug: popp-create-candidate-list-request
+- name: CreateCandidateRequest
+  property_count: 20
+  slug: popp-create-candidate-request
+- name: CreateCandidateResponse
+  property_count: 4
+  slug: popp-create-candidate-response
+- name: CreateConversationInput
+  property_count: 14
+  slug: popp-create-conversation-input
+- name: CreateCustomFieldRequest
+  property_count: 6
+  slug: popp-create-custom-field-request
+- name: CreateDocumentCredentialRequest
+  property_count: 3
+  slug: popp-create-document-credential-request
+- name: CreateDocumentTypeRequest
+  property_count: 5
+  slug: popp-create-document-type-request
 - name: CreateMeetingTemplateInput
   property_count: 16
   slug: popp-create-meeting-template-input
+- name: CreateOrganizationConfigRequest
+  property_count: 9
+  slug: popp-create-organization-config-request
 - name: CreateSchedulingConversationInput
   property_count: 12
   slug: popp-create-scheduling-conversation-input
+- name: CreateUserRequest
+  property_count: 5
+  slug: popp-create-user-request
+- name: CreateWebhookRequest
+  property_count: 3
+  slug: popp-create-webhook-request
+- name: CreateWebhookResponse
+  property_count: 5
+  slug: popp-create-webhook-response
+- name: CustomField
+  property_count: 10
+  slug: popp-custom-field
+- name: DocumentCredential
+  property_count: 4
+  slug: popp-document-credential
+- name: DocumentType
+  property_count: 11
+  slug: popp-document-type
+- name: GetCandidateResponse
+  property_count: 2
+  slug: popp-get-candidate-response
+- name: ListAgentsResponse
+  property_count: 1
+  slug: popp-list-agents-response
+- name: ListAnalysesResponse
+  property_count: 2
+  slug: popp-list-analyses-response
 - name: ListAtsJobsResponse
   property_count: 2
   slug: popp-list-ats-jobs-response
 - name: List Campaigns Response
   property_count: 2
   slug: popp-list-campaigns-response
+- name: ListCandidateListsResponse
+  property_count: 2
+  slug: popp-list-candidate-lists-response
+- name: ListCandidateNotesResponse
+  property_count: 3
+  slug: popp-list-candidate-notes-response
+- name: ListConversationMessagesResponse
+  property_count: 2
+  slug: popp-list-conversation-messages-response
+- name: ListConversationsResponse
+  property_count: 2
+  slug: popp-list-conversations-response
+- name: ListCustomFieldsResponse
+  property_count: 2
+  slug: popp-list-custom-fields-response
+- name: ListDocumentCredentialsResponse
+  property_count: 2
+  slug: popp-list-document-credentials-response
+- name: ListDocumentTypesResponse
+  property_count: 2
+  slug: popp-list-document-types-response
+- name: ListOrganizationsResponse
+  property_count: 2
+  slug: popp-list-organizations-response
+- name: ListTagsResponse
+  property_count: 2
+  slug: popp-list-tags-response
+- name: ListTemplatesResponse
+  property_count: 2
+  slug: popp-list-templates-response
+- name: ListUsersResponse
+  property_count: 2
+  slug: popp-list-users-response
+- name: ListWebhookEventsResponse
+  property_count: 1
+  slug: popp-list-webhook-events-response
+- name: ListWebhooksResponse
+  property_count: 1
+  slug: popp-list-webhooks-response
+- name: ListWorkflowAnalysisApplicationHistoryResponse
+  property_count: 2
+  slug: popp-list-workflow-analysis-application-history-response
+- name: OrganizationConfig
+  property_count: 9
+  slug: popp-organization-config
+- name: OrganizationSummary
+  property_count: 5
+  slug: popp-organization-summary
+- name: ProcessDocumentRequest
+  property_count: 5
+  slug: popp-process-document-request
+- name: ProcessDocumentResponse
+  property_count: 4
+  slug: popp-process-document-response
+- name: ReactivateUserRequest
+  property_count: 2
+  slug: popp-reactivate-user-request
+- name: StartWorkflowRunsResponse
+  property_count: 5
+  slug: popp-start-workflow-runs-response
+- name: UpdateAnalysisInput
+  property_count: 3
+  slug: popp-update-analysis-input
+- name: UpdateCandidateListRequest
+  property_count: 4
+  slug: popp-update-candidate-list-request
+- name: UpdateCandidateRequest
+  property_count: 17
+  slug: popp-update-candidate-request
+- name: UpdateCandidateResponse
+  property_count: 2
+  slug: popp-update-candidate-response
+- name: UpdateCustomFieldRequest
+  property_count: 4
+  slug: popp-update-custom-field-request
+- name: UpdateDocumentCredentialRequest
+  property_count: 3
+  slug: popp-update-document-credential-request
+- name: UpdateDocumentTypeRequest
+  property_count: 5
+  slug: popp-update-document-type-request
 - name: UpdateMeetingTemplateInput
   property_count: 16
   slug: popp-update-meeting-template-input
+- name: UpdateOrganizationConfigRequest
+  property_count: 9
+  slug: popp-update-organization-config-request
+- name: UpdateOrganizationRequest
+  property_count: 2
+  slug: popp-update-organization-request
+- name: UpdateRequirementsInput
+  property_count: 1
+  slug: popp-update-requirements-input
+- name: UpdateUserRequest
+  property_count: 3
+  slug: popp-update-user-request
+- name: UpdateWebhookRequest
+  property_count: 3
+  slug: popp-update-webhook-request
+- name: User
+  property_count: 5
+  slug: popp-user
+- name: Webhook
+  property_count: 7
+  slug: popp-webhook
 jsonld:
 - class_count: 120
   name: Popp Context
@@ -301,14 +510,14 @@ modified: '2026-07-20'
 name: Popp
 nav: Providers
 network: true
-overview: 'Popp publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Analysis API, ATS API, and 15 more. Tagged areas include Company, Recruiting, Staffing, Hiring, and Conversational AI.
+overview: 'Popp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Agents API, Analysis API, ATS API, and 15 more. Tagged areas include Company, Recruiting, Staffing, Hiring, and Conversational AI.
 
 
   The Popp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Popp''s developer surface includes support, documentation, API reference, getting-started guide, signup flow, authentication, and 20 more developer resources.'
-random_paper: 15
+  Popp''s developer surface includes support, documentation, API reference, getting-started guide, signup flow, authentication, and 25 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -324,23 +533,40 @@ rules:
   slug: popp-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 7.07
+      facet: upsert
+      mean: 7.06
+      score: 77.8
+      weight: 0.1
+    base: 45.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.13
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 79.1
-    developer_ergonomics: 42.9
+    contract_quality: 79.2
+    developer_ergonomics: 45.2
     discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 47.7
+    operational_transparency: 7.1
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,9 +581,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

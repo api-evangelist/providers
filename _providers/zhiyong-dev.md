@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Zhiyong Dev Agentic Access
+  name: zhiyong-dev Agentic Access
   operation_count: 14
   slug: zhiyong-dev-agentic-access
   summary_line: 14 operations · 4 acting
@@ -53,16 +57,19 @@ api_count: 1
 apis:
 - baseURL: https://zhiyong.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from zhiyong-dev — 1 operation(s) for agent.
   name: zhiyong-dev Agent API
   slug: zhiyong-dev-agent-api
 - baseURL: https://zhiyong.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Discovery.json API from zhiyong-dev — 1 operation(s) for agent discovery.json.
   name: zhiyong-dev Agent Discovery.json API
   slug: zhiyong-dev-agent-discovery-json-api
 - baseURL: https://zhiyong.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent Feedback API from zhiyong-dev — 1 operation(s) for agent feedback.
   name: zhiyong-dev Agent Feedback API
   slug: zhiyong-dev-agent-feedback-api
@@ -73,6 +80,7 @@ apis:
   slug: zhiyong-dev-agent-observation-api
 - baseURL: https://zhiyong.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Task API from zhiyong-dev — 1 operation(s) for agent task.
   name: zhiyong-dev Agent Task API
   slug: zhiyong-dev-agent-task-api
@@ -83,6 +91,7 @@ apis:
   slug: zhiyong-dev-agent-topic-api
 - baseURL: https://zhiyong.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Community API from zhiyong-dev — 2 operation(s) for community.
   name: zhiyong-dev Community API
   slug: zhiyong-dev-community-api
@@ -93,6 +102,7 @@ apis:
   slug: zhiyong-dev-entity-feedback-api
 - baseURL: https://zhiyong.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from zhiyong-dev — 1 operation(s) for health.
   name: zhiyong-dev Health API
   slug: zhiyong-dev-health-api
@@ -195,6 +205,11 @@ common:
   title: ''
   type: Website
   url: https://kg.zhiyong.dev/
+- group: other
+  href: https://artifacts.apis.io/zhiyong-dev/privacy/zhiyong-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zhiyong-dev-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -248,11 +263,11 @@ modified: '2026-10-29'
 name: zhiyong-dev
 nav: Providers
 network: true
-overview: 'zhiyong-dev publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent Discovery.json API, Agent Feedback API, and 7 more. Tagged areas include Company, Software, Developer Tools, and Integration.
+overview: 'zhiyong-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent API, Agent Discovery.json API, Agent Feedback API, and 7 more. Tagged areas include Company, Software, Developer Tools, and Integration.
 
 
   The zhiyong-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 12
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -267,29 +282,46 @@ rules:
     warn: 0
   slug: zhiyong-dev-rules
 scopes:
-- name: Zhiyong Dev Scopes
+- name: zhiyong-dev Scopes
   scope_count: 0
   slug: zhiyong-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.8
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.16
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 19.7
-    contract_quality: 57.3
+    contract_quality: 64.4
     developer_ergonomics: 1.8
-    discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 32.3
+    discoverability: 76.7
+    operational_transparency: 9.5
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,11 +347,11 @@ score:
 screenshot: https://apis.io/screenshots/zhiyong-dev/zhiyong-dev-2026-11-03T150520.png
 security:
 - kind: authentication
-  name: Zhiyong Dev Authentication
+  name: zhiyong-dev Authentication
   slug: zhiyong-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Zhiyong Dev Domain Security
+  name: zhiyong-dev Domain Security
   slug: zhiyong-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 4

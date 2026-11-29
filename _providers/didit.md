@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,18 +43,19 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.2
-  scored_at: '2026-11-06'
+  score: 70.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 95
-  human_in_the_loop: 1
+- acting_count: 149
+  human_in_the_loop: 2
   name: Didit Agentic Access
-  operation_count: 142
+  operation_count: 235
   slug: didit-agentic-access
-  summary_line: 142 operations · 95 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 235 operations · 149 acting · 2 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://verification.didit.me
   baseurl_source: declared
@@ -110,6 +114,7 @@ apis:
   slug: didit-standalone-apis-api
 - baseURL: https://verification.didit.me
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Didit — 1 operation(s) for system.
   name: Didit System API
   slug: didit-system-api
@@ -304,10 +309,10 @@ common:
   type: StatusPage
   url: https://status.didit.me
 - group: docs
-  href: https://artifacts.apis.io/didit/openapi/_original/didit-openapi-original.json
+  href: https://artifacts.apis.io/didit/openapi/_original/didit-openapi.json
   title: ''
   type: OpenAPI
-  url: openapi/_original/didit-openapi-original.json
+  url: openapi/_original/didit-openapi.json
 - group: auth
   href: https://artifacts.apis.io/didit/authentication/didit-authentication.yml
   title: ''
@@ -412,6 +417,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/didit-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/didit/terms/didit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/didit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/didit/privacy/didit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/didit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/didit/compliance/didit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/didit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/didit/eligibility/didit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/didit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/didit/ai-preferences/didit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/didit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/didit/data-license/didit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/didit-data-license.yml
 created: '2026-07-17'
 description: Didit is a developer-first identity verification and fraud-prevention platform that exposes one unified API for KYC (ID verification, passive/active liveness, face match and search, age estimation, proof of address, NFC), KYB business verification (registry, UBO/ownership, officers, entity AML), AML sanctions/PEP screening, transaction monitoring (KYT), crypto wallet screening, and FATF/EU Travel Rule. It spans 220+ countries, 14,000+ document types and 50+ languages with sub-two-second inference, pay-per-call pricing from $0.30 and a 500-verification monthly free tier. The v3 REST API authenticates with an x-api-key header, ships Web/iOS/Android/React Native/Flutter SDKs, HMAC-signed webhooks, a live hosted MCP server, and Agent Skills. Backed by Y Combinator and Robinhood Ventures.
 finops:
@@ -432,13 +467,13 @@ modified: '2026-07-18'
 name: Didit
 nav: Providers
 network: true
-overview: 'Didit publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Businesses API, Case Blueprints API, and 24 more. Tagged areas include Identity, Identity Verification, KYC, KYB, and AML.
+overview: 'Didit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Billing API, Businesses API, Case Blueprints API, and 24 more. Tagged areas include Identity, Identity Verification, KYC, KYB, and AML.
 
 
   The Didit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Didit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Didit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Didit Plans Pricing
   plan_count: 3
@@ -446,7 +481,7 @@ plans:
 - name: Didit Price Estimates
   plan_count: 0
   slug: didit-price-estimates
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -467,9 +502,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.2
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.26
+      facet: regulatory
+      mean: 17.9
+      score: 39.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 63.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.08
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -477,18 +529,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 51.6
+    contract_quality: 51.9
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -512,9 +570,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 45.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -18,118 +18,122 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for the AEBDelivery
   name: AEB Delivery API
   slug: aeb-aeb-delivery-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: API for the billing of services
   name: AEB Billing API
   slug: aeb-billing-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: REST API for billing scenarios
   name: AEB Billing Scenario API
   slug: aeb-billingscenario-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2broker/rest
+  baseurl_source: contract
   description: Business facade for auditing of BrokerInstructions.
   name: AEB BIS Audit BF Bean API
   slug: aeb-bisauditbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2broker/rest
+  baseurl_source: contract
   description: Business facade for handling BrokerInstructions.
   name: AEB BISBF Bean API
   slug: aeb-bisbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: The API for BSM Carrier operations
   name: AEB BSM Carrier API
   slug: aeb-bsm-carrier-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for BSM International Customs operations
   name: AEB BSM International Customs API
   slug: aeb-bsm-international-customs-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for synchronizing data asynchronous from an engine to a client system
   name: AEB BSM Sync API
   slug: aeb-bsm-sync-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1routing/rest
+  baseurl_source: contract
   description: Rest API for carriers
   name: AEB Carrier API
   slug: aeb-carrier-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1cai/rest
+  baseurl_source: contract
   description: Rest API for carrier definitions
   name: AEB Carrier Definition API
   slug: aeb-carrierdefinition-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1cai/rest
+  baseurl_source: contract
   description: Rest API for carrier descriptions
   name: AEB Carrier Description API
   slug: aeb-carrierdescription-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://xnsg.dc.aeb.com/demo1ces/rest
+  baseurl_source: contract
   description: Carrier event service related business facade methods. Supports methods for shipments, events and configuration.
   name: AEB Carrier Event Service BF Bean API
   slug: aeb-carriereventservicebfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1cai/rest
+  baseurl_source: contract
   description: Rest API for carrier setups
   name: AEB Carrier Setup API
   slug: aeb-carriersetup-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2cl/rest
+  baseurl_source: contract
   description: API for classification proposals.
   name: AEB Classification Proposal BF Bean API
   slug: aeb-classificationproposalbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Rest API for companies
   name: AEB Companies API
   slug: aeb-companies-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: API for the compliance foundation.
   name: AEB Compliance Foundation API
   slug: aeb-compliance-foundation-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: API for restricted party list screening
   name: AEB Compliance Screening API
   slug: aeb-compliance-screening-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: Get URLs to various parts of the Compliance Screening application.
   name: AEB Compliance Screening Applications API
   slug: aeb-compliance-screening-applications-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: Internal API for compliance screening
   name: AEB Compliance Screening Internal API
   slug: aeb-compliance-screening-internal-api
@@ -138,13 +142,13 @@ apis:
   description: Consignment profiles API
   name: AEB Consignment profiles API
   slug: aeb-consignment-profiles-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for the XNSGFoundation
   name: AEB Core BF Bean API
   slug: aeb-corebfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2cim/rest
+  baseurl_source: contract
   description: REST endpoint for Customs Inventory Management
   name: AEB Customs Inventory Management API
   slug: aeb-customs-inventory-management-api
@@ -158,13 +162,13 @@ apis:
   description: Business facade for transit processes
   name: AEB Customs Transit BF Bean API
   slug: aeb-customstransitbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: DataFeedBFBean
   name: AEB Data Feed BF Bean API
   slug: aeb-datafeedbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: The API with all about declaration of origin
   name: AEB Declaration of Origin API
   slug: aeb-declaration-of-origin-api
@@ -173,33 +177,33 @@ apis:
   description: Document extractions API
   name: AEB Document extractions API
   slug: aeb-document-extractions-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1docs/rest
+  baseurl_source: contract
   description: REST API for the Document Service
   name: AEB Document Service API
   slug: aeb-documentservice-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1docs/rest
+  baseurl_source: contract
   description: REST API for the Document Service master data maintenance
   name: AEB Document Service Master Data API
   slug: aeb-documentservice-masterdata-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for export control
   name: AEB Export Control API
   slug: aeb-export-control-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: Get URLs to various parts of the Export Controls application.
   name: AEB Export Control Applications API
   slug: aeb-export-control-applications-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: Internal API for export control
   name: AEB Export Control Internal API
   slug: aeb-export-control-internal-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for sending telemetry data from a third party system.
   name: AEB External Telemetry BF Bean API
   slug: aeb-externaltelemetrybfbean-api
@@ -208,18 +212,18 @@ apis:
   description: Interface overview for Finance data API for Switzerland
   name: AEB Finance Data CHBF Bean API
   slug: aeb-financedatachbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Business facade for the XNSGFoundation UI API
   name: AEB Foundation AF Bean API
   slug: aeb-foundationafbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: REST endpoint for FoundationBF
   name: AEB Foundation BF Bean API
   slug: aeb-foundationbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2cl/rest
+  baseurl_source: contract
   description: API for the foreign trade material classification (version 2.0)
   name: AEB FT Material Classification20 BF Bean API
   slug: aeb-ftmaterialclassification20bfbean-api
@@ -228,8 +232,8 @@ apis:
   description: API to open views that support this generic interface.
   name: AEB Generic AF Bean API
   slug: aeb-genericafbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Interface overview for Customs Management
   name: AEB International Customs API
   slug: aeb-international-customs-api-api
@@ -243,108 +247,108 @@ apis:
   description: Interface overview for Customs Management
   name: AEB International Customs BF Bean API
   slug: aeb-internationalcustomsbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: API for handling external invoices
   name: AEB Invoices API
   slug: aeb-invoices-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: API for License Management
   name: AEB License Management API
   slug: aeb-license-management-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Business facade for LIS, version 2.0
   name: AEB LISBF20 Bean API
   slug: aeb-lisbf20bean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Authentication handler for the XNSGFoundation
   name: AEB Logon API
   slug: aeb-logon-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2cl/rest
+  baseurl_source: contract
   description: API for maintaining and requesting classification master data.
   name: AEB Material BF Bean API
   slug: aeb-materialbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2cl/rest
+  baseurl_source: contract
   description: API for requesting settings regarding materials.
   name: AEB Material Configuration BF Bean API
   slug: aeb-materialconfigurationbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: The API with all about Origin and Preferences
   name: AEB O&P API
   slug: aeb-o-p-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: The API with all about Origin and Preferences UIs
   name: AEB O&P UI API
   slug: aeb-o-p-ui-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://xnsg.dc.aeb.com/demo1ces/rest
+  baseurl_source: contract
   description: PushApi for carrier events.
   name: AEB Push API Rest Endpoint API
   slug: aeb-pushapirestendpoint-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: API for handling rates
   name: AEB Rates API
   slug: aeb-rates-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Remote Administration tools use this methods. The main player are the Identity Access Manager (IAM) and the Installation Repository (IR).
   name: AEB Remote Admin BF Bean API
   slug: aeb-remoteadminbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: API for Risk Assessment
   name: AEB Risk Assessment API
   slug: aeb-risk-assessment-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test4ce/rest
+  baseurl_source: contract
   description: Get URLs to various parts of the Risk Assessment application.
   name: AEB Risk Assessment Applications API
   slug: aeb-risk-assessment-applications-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for the handling of routing tasks
   name: AEB Routing API
   slug: aeb-routing-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: All SAP® specific APIs to interact with the BSM.
   name: AEB SAP® API
   slug: aeb-sap-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: REST API for services
   name: AEB Service API
   slug: aeb-service-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: REST API for settlements
   name: AEB Settlement API
   slug: aeb-settlement-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1billing/rest
+  baseurl_source: contract
   description: REST API for settlementitems
   name: AEB Settlement Item API
   slug: aeb-settlementitem-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1cai/rest
+  baseurl_source: contract
   description: Rest API to get shipment objectives
   name: AEB Shipment Objectives API
   slug: aeb-shipmentobjectives-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for the CarrierEngine service
   name: AEB Shipping API
   slug: aeb-shipping-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: API for synchronizing data asynchronous from an engine to a client system.
   name: AEB Sync BF Bean API
   slug: aeb-syncbfbean-api
@@ -358,18 +362,18 @@ apis:
   description: API for fee calculation using the tariff content solution
   name: AEB Tariff Content Fee Calculation BF Bean API
   slug: aeb-tariffcontentfeecalculationbfbean-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/demo1cai/rest
+  baseurl_source: contract
   description: Rest API for terms of deliveries
   name: AEB Terms Of Delivery API
   slug: aeb-termsofdelivery-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: Connection handler for the Workstation Service Agent
   name: AEB Workstation Service Agent API
   slug: aeb-workstationserviceagent-api
-- baseURL: https://rz3.aeb.de/test2ici/rest
-  baseurl_source: declared
+- baseURL: https://rz3.aeb.de/test2bsm/rest
+  baseurl_source: contract
   description: All Haufe x360 specific APIs to interact with the BSM.
   name: AEB X360 API
   slug: aeb-x360-api
@@ -475,14 +479,14 @@ modified: '2026-09-16'
 name: AEB
 nav: Providers
 network: true
-overview: 'AEB publishes 67 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery API, Billing API, Billing Scenario API, and 64 more. Tagged areas include Logistics, Supply Chain, Germany, Customs, and Trade Compliance.
+overview: 'AEB publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Delivery API, Billing API, Billing Scenario API, and 64 more. Tagged areas include Logistics, Supply Chain, Germany, Customs, and Trade Compliance.
 
 
   The AEB catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   AEB''s developer surface includes documentation, changelog, engineering blog, pricing, and 10 more developer resources.'
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -498,22 +502,39 @@ rules:
   slug: aeb-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.43
+      facet: regulatory
+      mean: 20.4
+      score: 4.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 33.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.74
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 48.6
+    contract_quality: 54.2
     developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 10.5
+    discoverability: 78.6
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -522,7 +543,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 32.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.7
   provenance:
     contracts:
       callable: 100.0
@@ -535,8 +562,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 4.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

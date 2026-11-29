@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 asyncapis:
@@ -141,6 +145,31 @@ common:
   title: ''
   type: Website
   url: https://www.breezeway.io
+- group: commercial
+  href: https://artifacts.apis.io/breezeway/terms/breezeway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/breezeway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/breezeway/privacy/breezeway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/breezeway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/breezeway/eligibility/breezeway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/breezeway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/breezeway/ai-preferences/breezeway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/breezeway-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/breezeway/data-license/breezeway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/breezeway-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -175,7 +204,7 @@ overview: 'Breezeway is profiled on the [APIs.io](https://apis.io/) network. Tag
   The Breezeway catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Breezeway''s developer surface includes authentication, support, changelog, engineering blog, API reference, getting-started guide, documentation, and 14 more developer resources.'
+  Breezeway''s developer surface includes authentication, support, changelog, engineering blog, API reference, getting-started guide, documentation, and 19 more developer resources.'
 plans:
 - name: Breezeway Plans Pricing
   plan_count: 6
@@ -183,26 +212,37 @@ plans:
 - name: Breezeway Price Estimates
   plan_count: 0
   slug: breezeway-price-estimates
-random_paper: 14
+random_paper: 12
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 42.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.33
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 36.9
-    discoverability: 52.7
-    operational_transparency: 26.3
-  previous_composite: 41.7
+    developer_ergonomics: 54.8
+    discoverability: 64.3
+    operational_transparency: 31.0
+  previous_composite: 43.3
   provenance:
     mcp: unknown
   regulatory:
@@ -210,10 +250,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

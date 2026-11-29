@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GitHub CLI (gh) is GitHub's official, free and open source (MIT) command-line tool that brings pull requests, issues, Actions runs and workflows, releases, codespaces, gists, projects, Copilot and raw
@@ -45,11 +49,6 @@ apis:
   slug: github-cli
 artifact_total: 7
 common:
-- group: auth
-  href: https://artifacts.apis.io/github-cli/well-known/github-cli-subscriptions-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/github-cli-subscriptions-security.txt
 - group: auth
   href: https://artifacts.apis.io/github-cli/well-known/github-cli-security.txt
   title: ''
@@ -128,7 +127,7 @@ common:
 - group: operate
   title: ''
   type: StatusPage
-  url: https://subscriptions.statuspage.io/slack_authentication/kickoff?page_code=kctbh9vrtdwd
+  url: https://www.githubstatus.com/
 - group: operate
   title: ''
   type: Roadmap
@@ -207,23 +206,32 @@ common:
   title: ''
   type: Blog
   url: https://github.blog/
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: 403
-    url: https://www.githubstatus.com/mcp
-  - status: 200
-    url: https://www.githubstatus.com/
-  - status: 200
-    url: https://cli.github.com
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/github-cli/terms/github-cli-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/github-cli-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/github-cli/eligibility/github-cli-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/github-cli-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/github-cli/ai-preferences/github-cli-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/github-cli-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/github-cli/data-license/github-cli-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/github-cli-data-license.yml
 created: '2026-03-25'
 description: GitHub CLI (gh) is GitHub's official, free and open source (MIT) command-line tool that brings pull requests, issues, Actions runs and workflows, releases, codespaces, gists, projects, Copilot and raw REST/GraphQL calls (gh api) to the terminal. It ships for macOS, Windows and Linux via Homebrew, WinGet, apt, dnf, zypper and release binaries, and is extensible with gh extensions.
 finops:
 - has_sources: false
   method: generated
-  name: Github Cli Finops
+  name: GitHub CLI Finops
   primary_unit: request
   service_category: API
   slug: github-cli-finops
@@ -240,15 +248,15 @@ overview: 'GitHub CLI is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The GitHub CLI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GitHub CLI''s developer surface includes CLI, pricing, documentation, changelog, API reference, getting-started guide, support, and 29 more developer resources.'
+  GitHub CLI''s developer surface includes CLI, pricing, documentation, changelog, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
-- name: Github Cli Plans Pricing
+- name: GitHub CLI Plans Pricing
   plan_count: 1
   slug: github-cli-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Github Cli Rate Limits
+  name: GitHub CLI Rate Limits
   slug: github-cli-rate-limits
 rules:
 - authorship: unmarked
@@ -263,33 +271,45 @@ rules:
     warn: 0
   slug: github-cli-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 40.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.26
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 23.5
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 0.0
-    contract_quality: 0.0
+    contract_quality: 28.6
     developer_ergonomics: 50.0
     discoverability: 66.1
-    operational_transparency: 50.0
-  previous_composite: 10.8
+    operational_transparency: 47.6
+  previous_composite: 41.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -297,11 +317,11 @@ score:
 screenshot: https://apis.io/screenshots/github-cli/github-cli-2026-06-20T181836.png
 security:
 - kind: domain-security
-  name: Github Cli Domain Security
+  name: GitHub CLI Domain Security
   slug: github-cli-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Github Cli Vulnerability Disclosure
+  name: GitHub CLI Vulnerability Disclosure
   slug: github-cli-vulnerability-disclosure
   summary_line: Hackerone
 slug: github-cli

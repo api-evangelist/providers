@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://demo.buk.cl/api/v1/chile
@@ -799,6 +803,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/buk/privacy/buk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buk-privacy-policy.yml
 created: '2026-08-08'
 description: 'Buk (Buk SpA, Santiago, Chile) is a Latin American HR and payroll platform — "software de gestión de personas" — covering payroll and settlement calculation, employee records, contracts and digital signature, time and attendance, absence and vacation management, benefits and salary advances, recruitment, onboarding, training and performance. Founded in 2017 and bootstrapped for its first five years, it raised a $50M Series A led by Greenoaks and SoftBank in 2021 and a further $50M Series B in 2024, and now operates country editions for Chile, Peru, Mexico, Colombia and Brazil. Its API posture is unusual for the region and unusually good in one specific way: every customer tenant serves a complete, unauthenticated, machine-readable Swagger 2.0 contract for the Buk Data Access API at https://{tenant}.buk.cl/api/{country}/{language}/api_docs — 151 paths and 206 operations, in five country variants and three languages — behind a Swagger UI at /apidocs, alongside a documented webhook
   catalog. Two further contracts for Buk Asistencia (attendance) and its vendor-agnostic biometric clocking ingestion endpoint are published publicly on SwaggerHub under the BUKASISTENCIA account. What is missing is the developer-program scaffolding around those contracts: there is no developer portal, no first-party SDK, no CLI, no Postman workspace, no status page, no sandbox, no /.well-known/ surface, no MCP server, no operationId on any of 206 operations, and no documented rate limit or 429 response. The contract is public; the program around it is not built yet.'
@@ -816,13 +825,13 @@ modified: '2026-08-08'
 name: Buk
 nav: Providers
 network: true
-overview: 'Buk publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences requests API, Accounting Structures API, Applicant API, and 60 more. Tagged areas include Human Resources, Payroll, Time and Attendance, Benefits, and Recruiting.
+overview: 'Buk publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Absences requests API, Accounting Structures API, Applicant API, and 60 more. Tagged areas include Human Resources, Payroll, Time and Attendance, Benefits, and Recruiting.
 
 
   The Buk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Buk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 43 more developer resources.'
+  Buk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 44 more developer resources.'
 plans:
 - name: Buk Plans Pricing
   plan_count: 3
@@ -843,9 +852,26 @@ rules:
   slug: buk-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 18.8
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.17
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -853,12 +879,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 53.7
+    contract_quality: 53.8
     developer_ergonomics: 49.4
     discoverability: 78.6
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -866,7 +892,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 61.1
+  previous_composite: 57.2
   provenance:
     conformance: first-party
     contracts:
@@ -881,9 +907,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

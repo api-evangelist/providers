@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: System REST API providing clinical graph endpoints
@@ -143,6 +147,31 @@ common:
   title: ''
   type: Website
   url: https://system.com
+- group: commercial
+  href: https://artifacts.apis.io/system/terms/system-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/system-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/system/privacy/system-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/system-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/system/eligibility/system-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/system-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/system/ai-preferences/system-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/system-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/system/data-license/system-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/system-data-license.yml
 created: '2026-10-24'
 description: System provides a platform that models the world as an interconnected system, delivering structured clinical knowledge, ontologies, and a graph‑based API to support diagnostic accuracy, clinical decision‑making, and population health risk management for healthcare organizations and researchers.
 image: https://cdn.prod.website-files.com/66e9dff32a2060cb9fa715a8/69a865335351c82eb8750ffc_system_opengraph.png
@@ -175,14 +204,14 @@ modified: '2026-10-24'
 name: System
 nav: Providers
 network: true
-overview: 'System publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API API, and 1 more. Tagged areas include Healthcare, Population Health, Knowledge Graph, API Platform, and Public Benefit Corporation.
+overview: 'System publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including REST API API, and 1 more. Tagged areas include Healthcare, Population Health, Knowledge Graph, API Platform, and Public Benefit Corporation.
 
 
   The System catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  System''s developer surface includes changelog, authentication, engineering blog, getting-started guide, API reference, and 15 more developer resources.'
-random_paper: 5
+  System''s developer surface includes changelog, authentication, engineering blog, getting-started guide, API reference, and 20 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -197,30 +226,47 @@ rules:
     warn: 1
   slug: system-rules
 score:
-  band: thin
-  composite: 31.3
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.81
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 22.6
-    discoverability: 74.1
-    operational_transparency: 15.8
+    contract_quality: 60.3
+    developer_ergonomics: 33.3
+    discoverability: 75.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.7
+  previous_composite: 39.8
   provenance:
     conformance: derived
     mcp: derived
@@ -229,10 +275,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

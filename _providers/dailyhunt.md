@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -261,6 +265,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dailyhunt-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/dailyhunt/terms/dailyhunt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dailyhunt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dailyhunt/privacy/dailyhunt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dailyhunt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dailyhunt/eligibility/dailyhunt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dailyhunt-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dailyhunt/data-license/dailyhunt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dailyhunt-data-license.yml
 created: '2026-08-04'
 description: 'Dailyhunt is India''s largest local-language content and news aggregation platform, operated by VerSe Innovation (Bengaluru). It aggregates news, video, and short-form "DailyShare" cards from more than 600 publisher partners across fourteen Indian languages and distributes them through its own apps, mobile web and PWA, and — for approved partners — through a signed Content Syndication API that pushes the same catalogue into partner apps, OEM device home screens and browsers. Alongside syndication, Dailyhunt runs an advertising stack: the Dailyhunt Direct self-serve ad platform, a JavaScript Tracker SDK (with a Google Tag Manager path) for down-funnel conversion tracking on advertiser sites, and an E-Commerce Shopping Catalog API for vendors to batch-upload product feeds. VerSe Innovation also operates the Josh short-video app. API access is partner-gated: keys, secrets and partner codes are provisioned during onboarding rather than self-service, and the production feed host
   is not publicly resolvable.'
@@ -270,14 +294,14 @@ modified: '2026-08-04'
 name: Dailyhunt
 nav: Providers
 network: true
-overview: 'Dailyhunt publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Channels API, Content Fetch API, and 5 more. Tagged areas include Company, News, Media, Content Syndication, and Content.
+overview: 'Dailyhunt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Catalog API, Channels API, Content Fetch API, and 5 more. Tagged areas include Company, News, Media, Content Syndication, and Content.
 
 
   The Dailyhunt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dailyhunt''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
-random_paper: 18
+  Dailyhunt''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 28 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -293,9 +317,26 @@ rules:
   slug: dailyhunt-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.25
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -303,12 +344,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 13.9
+    contract_quality: 15.7
     developer_ergonomics: 70.8
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -316,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 36.4
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

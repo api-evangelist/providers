@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-06'
+  score: 64.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 118
-  human_in_the_loop: 8
-  name: Luckpanda App Agentic Access
+  human_in_the_loop: 6
+  name: LuckPanda Agentic Access
   operation_count: 210
   slug: luckpanda-app-agentic-access
-  summary_line: 210 operations · 118 acting · 8 human-in-the-loop
+  summary_line: 210 operations · 118 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://luckpanda.app/api/v1
@@ -153,7 +157,7 @@ apis:
   description: The Workspace API from LuckPanda — 2 operation(s) for workspace.
   name: LuckPanda Workspace API
   slug: luckpanda-app-workspace-api
-artifact_total: 38
+artifact_total: 45
 common:
 - group: other
   href: https://artifacts.apis.io/luckpanda-app/capabilities/luckpanda-app-capability-edges.yml
@@ -322,8 +326,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://luckpanda.app/privacy
+- group: commercial
+  href: https://artifacts.apis.io/luckpanda-app/terms/luckpanda-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/luckpanda-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/luckpanda-app/privacy/luckpanda-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luckpanda-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/luckpanda-app/eligibility/luckpanda-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/luckpanda-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/luckpanda-app/ai-preferences/luckpanda-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/luckpanda-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/luckpanda-app/data-license/luckpanda-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/luckpanda-app-data-license.yml
 created: '2026-10-28'
 description: LuckPanda provides a unified workspace for sales, CRM, purchasing, inventory, finance and compliance, enabling small businesses to manage invoicing, inventory, accounts and regulatory requirements across borders. The platform offers modular tools, a free starter plan, API and MCP keys for developers, and is built by Vynara.
+finops:
+- has_sources: true
+  method: derived
+  name: LuckPanda Finops
+  primary_unit: ''
+  service_category: ''
+  slug: luckpanda-app-finops
+  template: true
 image: https://luckpanda.app/icon-512.png
 json_schemas:
 - name: ApiKeyInput
@@ -332,6 +369,12 @@ json_schemas:
 - name: CreateInvoiceRequest
   property_count: 28
   slug: luckpanda-app-create-invoice-request
+- name: CreateLegalEntityCommand
+  property_count: 12
+  slug: luckpanda-app-create-legal-entity-command
+- name: CreatePartyCommand
+  property_count: 20
+  slug: luckpanda-app-create-party-command
 - name: Document
   property_count: 11
   slug: luckpanda-app-document
@@ -341,6 +384,18 @@ json_schemas:
 - name: RecordPaymentReceipt
   property_count: 14
   slug: luckpanda-app-record-payment-receipt
+- name: ToolInput
+  property_count: 0
+  slug: luckpanda-app-tool-input
+- name: UpdateLegalEntityCommand
+  property_count: 14
+  slug: luckpanda-app-update-legal-entity-command
+- name: UpdatePartyCommand
+  property_count: 21
+  slug: luckpanda-app-update-party-command
+- name: UpsertPartyCommand
+  property_count: 19
+  slug: luckpanda-app-upsert-party-command
 - name: WebhookDelivery
   property_count: 11
   slug: luckpanda-app-webhook-delivery
@@ -358,21 +413,21 @@ modified: '2026-10-28'
 name: LuckPanda
 nav: Providers
 network: true
-overview: 'LuckPanda publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, API keys API, Approvals API, and 18 more. Tagged areas include Company, Business Management, CRM, Accounting, and Inventory.
+overview: 'LuckPanda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Access API, API keys API, Approvals API, and 18 more. Tagged areas include Company, Business Management, CRM, Accounting, and Inventory.
 
 
   The LuckPanda catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LuckPanda''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, engineering blog, pricing, and 29 more developer resources.'
+  LuckPanda''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, engineering blog, pricing, and 34 more developer resources.'
 plans:
-- name: Luckpanda App Plans Pricing
+- name: LuckPanda Plans Pricing
   plan_count: 10
   slug: luckpanda-app-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Luckpanda App Rate Limits
+  name: LuckPanda Rate Limits
   slug: luckpanda-app-rate-limits
 rules:
 - authorship: generated
@@ -388,30 +443,47 @@ rules:
     warn: 3
   slug: luckpanda-app-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 56.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.58
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 58.8
-    developer_ergonomics: 38.6
-    discoverability: 75.8
-    operational_transparency: 13.2
+    contract_quality: 66.0
+    developer_ergonomics: 58.8
+    discoverability: 76.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.8
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,21 +499,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/luckpanda-app/luckpanda-app-2026-11-03T135109.png
 security:
 - kind: authentication
-  name: Luckpanda App Authentication
+  name: LuckPanda Authentication
   slug: luckpanda-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Luckpanda App Domain Security
+  name: LuckPanda Domain Security
   slug: luckpanda-app-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

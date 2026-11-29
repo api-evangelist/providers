@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 48.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tickwire Io Agentic Access
+  name: Tickwire Agentic Access
   operation_count: 1
   slug: tickwire-io-agentic-access
   summary_line: 1 operation
@@ -52,12 +56,17 @@ apis:
 - description: Tickwire API providing MetaTrader 4/5 REST endpoints and terminal operations.
   name: Tickwire API
   slug: tickwire-api
-artifact_total: 8
+artifact_total: 9
 asyncapis:
 - description: ''
   name: Tickwire Io Webhooks
   slug: tickwire-io-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/tickwire-io/mcp/tickwire-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tickwire-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/tickwire-io/agentic-access/tickwire-io-agentic-access.yml
   title: ''
@@ -212,26 +221,59 @@ common:
   title: ''
   type: Support
   url: https://app.tickwire.io/login
+- group: commercial
+  href: https://artifacts.apis.io/tickwire-io/terms/tickwire-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tickwire-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tickwire-io/privacy/tickwire-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tickwire-io-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/tickwire-io/deprecation/tickwire-io-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/tickwire-io-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tickwire-io/eligibility/tickwire-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tickwire-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tickwire-io/ai-preferences/tickwire-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tickwire-io-ai-preferences.yml
 created: '2026-10-26'
 description: Tickwire provides a hosted MetaTrader 4 and 5 API, offering real MT4/MT5 terminals per account with REST, WebSocket, and an MCP server for AI agents. It includes idempotent order handling, per‑account health checks, signed webhooks, and a free sandbox. Pricing starts at $12 per account per month with a 7‑day trial.
+finops:
+- has_sources: true
+  method: derived
+  name: Tickwire Finops
+  primary_unit: seat
+  service_category: ''
+  slug: tickwire-io-finops
+  template: false
 image: https://tickwire.io/og.png
 layout: provider
 modified: '2026-10-26'
 name: Tickwire
 nav: Providers
 network: true
-overview: 'Tickwire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Trading, and MetaTrader.
+overview: 'Tickwire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Trading, and Meta Trader.
 
 
   The Tickwire catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tickwire''s developer surface includes CLI, changelog, authentication, signup flow, API reference, documentation, getting-started guide, and 27 more developer resources.'
+  Tickwire''s developer surface includes CLI, changelog, authentication, signup flow, API reference, documentation, getting-started guide, and 33 more developer resources.'
 plans:
-- name: Tickwire Io Plans Pricing
+- name: Tickwire Plans Pricing
   plan_count: 3
   slug: tickwire-io-plans-pricing
-random_paper: 23
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -246,43 +288,54 @@ rules:
     warn: 1
   slug: tickwire-io-rules
 score:
-  band: developing
-  composite: 45.6
+  band: strong
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.9
+      facet: regulatory
+      mean: 20.6
+      score: 33.3
+      weight: 0.15
+    base: 58.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.97
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 49.8
+    artifact_dirs: 32
+    catalog_earned: 52.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.8
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 22.0
     contract_quality: 39.0
-    developer_ergonomics: 41.7
-    discoverability: 64.3
-    operational_transparency: 32.9
+    developer_ergonomics: 64.3
+    discoverability: 66.7
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.4
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -290,22 +343,22 @@ score:
 screenshot: https://apis.io/screenshots/tickwire-io/tickwire-io-2026-11-03T144740.png
 security:
 - kind: authentication
-  name: Tickwire Io Authentication
+  name: Tickwire Authentication
   slug: tickwire-io-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Tickwire Io Domain Security
+  name: Tickwire Domain Security
   slug: tickwire-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tickwire Io Trust Center
+  name: Tickwire Trust Center
   slug: tickwire-io-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: tickwire-io
 tags:
 - Company
 - Finance
 - Trading
-- MetaTrader
+- Meta Trader
 website: https://tickwire.io
 ---

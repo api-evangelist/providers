@@ -15,37 +15,42 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Sinch Verify Agentic Access
+  name: Sinch Verification API Agentic Access
   operation_count: 6
   slug: sinch-verify-agentic-access
   summary_line: 6 operations · 3 acting
@@ -148,7 +153,7 @@ description: 'The Sinch Verification API (Sinch Verify) is a dedicated phone num
 finops:
 - has_sources: true
   method: generated
-  name: Sinch Verify Finops
+  name: Sinch Verification API Finops
   primary_unit: ''
   service_category: Identity and Verification
   slug: sinch-verify-finops
@@ -159,7 +164,7 @@ modified: '2026-10-06'
 name: Sinch Verification API
 nav: Providers
 network: true
-overview: 'Sinch Verification API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Report Verification API, Start Verification API, and Verification Status API. Tagged areas include Number Verification, Phone Verification, OTP, 2FA, and CPaaS.
+overview: 'Sinch Verification API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Report Verification API, Start Verification API, and Verification Status API. Tagged areas include Number Verification, Phone Verification, OTP, 2FA, and CPaaS.
 
 
   The Sinch Verification API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -167,13 +172,13 @@ overview: 'Sinch Verification API publishes 3 API contracts indexed on the [APIs
 
   Sinch Verification API''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, and 9 more developer resources.'
 plans:
-- name: Sinch Verify Plans Pricing
+- name: Sinch Verification API Plans Pricing
   plan_count: 3
   slug: sinch-verify-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Sinch Verify Rate Limits
+  name: Sinch Verification API Rate Limits
   slug: sinch-verify-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +195,24 @@ rules:
   slug: sinch-verify-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.14
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -200,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 41.7
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.6
+    operational_transparency: 7.1
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -219,9 +241,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -229,11 +251,11 @@ score:
 screenshot: https://apis.io/screenshots/sinch-verify/sinch-verify-2026-09-02T155607.png
 security:
 - kind: authentication
-  name: Sinch Verify Authentication
+  name: Sinch Verification API Authentication
   slug: sinch-verify-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Sinch Verify Domain Security
+  name: Sinch Verification API Domain Security
   slug: sinch-verify-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sinch-verify

@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -130,6 +134,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/pgvector/terms/pgvector-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pgvector-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/pgvector/data-license/pgvector-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pgvector-data-license.yml
 created: '2026-08-27'
 description: 'pgvector is an open-source PostgreSQL extension for vector similarity search, created and maintained by Andrew Kane. It adds vector, halfvec and sparsevec data types, six distance operators (L2, inner product, cosine, L1, Hamming, Jaccard) and two approximate-nearest-neighbour index access methods (HNSW and IVFFlat) to a Postgres server, so embeddings live beside the rest of an application''s data with full ACID semantics, JOINs, point-in-time recovery and existing backup and replication tooling. It is not a service and exposes no HTTP API: the interface is SQL, the contract is the extension''s own installation DDL, and consumers reach it through an ordinary Postgres driver. The project also publishes first-party client libraries for seventeen languages, which handle vector encoding for each language''s Postgres driver.'
 image: https://avatars.githubusercontent.com/u/98363230?v=4
@@ -141,17 +155,28 @@ network: true
 overview: 'pgvector is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Vector Search, Database, Open Source, and PostgreSQL.
 
 
-  pgvector''s developer surface includes documentation, API reference, getting-started guide, support, changelog, and 15 more developer resources.'
+  pgvector''s developer surface includes documentation, API reference, getting-started guide, support, changelog, and 17 more developer resources.'
 plans:
-- name: Pgvector Plans Pricing
+- name: pgvector Plans Pricing
   plan_count: 0
   slug: pgvector-plans-pricing
-random_paper: 10
+random_paper: 16
 score:
   band: emerging
-  composite: 14.6
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 18.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.7
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 42.3
-    discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 14.6
+    discoverability: 55.4
+    operational_transparency: 19.0
+  previous_composite: 16.7
   provenance:
     conformance: derived
     mcp: derived
@@ -176,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

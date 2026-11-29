@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Real-time GNSS corrections delivered as continuously-open NTRIP streams. A client opens an HTTP GET against a regional caster mountpoint with HTTP Basic credentials issued per device, and the caster w
@@ -218,6 +222,31 @@ common:
   title: ''
   type: Specification
   url: spec/swift-navigation-sbp-spec.yml
+- group: commercial
+  href: https://artifacts.apis.io/swift-navigation/terms/swift-navigation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swift-navigation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/swift-navigation/privacy/swift-navigation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/swift-navigation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/swift-navigation/eligibility/swift-navigation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/swift-navigation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/swift-navigation/ai-preferences/swift-navigation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/swift-navigation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/swift-navigation/data-license/swift-navigation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swift-navigation-data-license.yml
 created: '2026-08-29'
 description: Swift Navigation builds precise positioning technology for mass-market applications — automotive ADAS and autonomy, mobile handsets, robotics, drones, micromobility, fleet and asset tracking, GIS and construction. Its flagship service, Skylark, is a cloud-based GNSS corrections service that streams RTCM 3.x corrections over NTRIP from regional casters in North America, Europe and Asia Pacific, correcting satellite clock, orbit and atmospheric errors to take positioning from several metres to a few centimetres. Skylark ships in three variants — Nx RTK (network RTK on virtual reference stations), Cx (PPP-RTK, continent-wide, ISO 26262:2018 certified by UL Solutions) and Dx (differential code corrections for handsets and IoT). Swift also publishes the Swift Binary Protocol (SBP), the open, machine-readable wire protocol for its Piksi and Duro GNSS receivers and its Starling positioning engine, along with generated client libraries in six languages, and it publishes the complete
   gRPC contract for its Sora location time-series service on the Buf Schema Registry.
@@ -915,12 +944,12 @@ overview: 'Swift Navigation is listed with 4 APIs on the [APIs.io](https://apis.
   The Swift Navigation catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Swift Navigation''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 27 more developer resources.'
+  Swift Navigation''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 32 more developer resources.'
 plans:
 - name: Swift Navigation Plans Pricing
   plan_count: 0
   slug: swift-navigation-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Swift Navigation Rate Limits
@@ -932,23 +961,34 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 41.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.81
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 45.4
     catalog_earned_first_party: 5.0
     catalog_gap: 69.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 25.5
     contract_governance: 33.3
     contract_quality: 52.3
     developer_ergonomics: 50.6
     discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 40.6
+    operational_transparency: 26.2
+  previous_composite: 43.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -958,9 +998,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

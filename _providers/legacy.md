@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -103,6 +107,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/givelegacy
+- group: other
+  href: https://artifacts.apis.io/legacy/privacy/legacy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/legacy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/legacy/compliance/legacy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/legacy-compliance.yml
 created: '2026-07-17'
 description: Legacy is a United States direct-to-consumer male fertility company offering at-home sperm testing and sperm cryopreservation without a clinic visit. Customers order a collection kit online, provide a sample at home, and return it by free overnight shipping to Legacy's CLIA-certified, CLEP-approved laboratory, where results appear in a private client dashboard within 48 hours of receipt. Services span basic, standard, and advanced semen analysis (count, concentration, motility, morphology, and Halosperm sperm DNA fragmentation), STI testing, multi-year sperm storage bundles, and male fertility supplements. Legacy serves people trying to conceive and those preserving fertility ahead of a vasectomy, testosterone therapy, gender-affirming care, cancer treatment, or military deployment, and is in-network with selected insurers and employer fertility benefit programs. Legacy publishes no public developer API; its notable machine-readable surface is a first-party llms.txt written
   for AI answer engines.
@@ -115,13 +129,24 @@ network: true
 overview: 'Legacy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Fertility, Male Fertility, and Diagnostics.
 
 
-  Legacy''s developer surface includes engineering blog, support, pricing, and 12 more developer resources.'
+  Legacy''s developer surface includes engineering blog, support, pricing, and 14 more developer resources.'
 random_paper: 5
 score:
   band: emerging
-  composite: 18.4
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 18.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.11
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,13 +154,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 18.1
   provenance:
     conformance: first-party
   regulatory:
@@ -143,9 +168,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

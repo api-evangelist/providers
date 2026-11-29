@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 130
+- acting_count: 129
   human_in_the_loop: 2
   name: Agicap Agentic Access
   operation_count: 235
   slug: agicap-agentic-access
-  summary_line: 235 operations · 130 acting · 2 human-in-the-loop
+  summary_line: 235 operations · 129 acting · 2 human-in-the-loop
 api_count: 19
 apis:
 - baseURL: https://api.agicap.com
@@ -798,6 +802,16 @@ common:
   title: ''
   type: Website
   url: https://agicap.com/
+- group: other
+  href: https://artifacts.apis.io/agicap/privacy/agicap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agicap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agicap/compliance/agicap-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agicap-compliance.yml
 created: '2026-07-17'
 description: 'Agicap is a European cash-flow and liquidity management platform headquartered in Lyon, France, backed by Partech and other investors. Its software helps businesses forecast cash flow, manage accounts payable and receivable, run and secure payments, connect banking data, control spend, and handle e-invoicing. Agicap exposes a substantial Public API at api.agicap.com: 19 REST APIs spanning Treasury bank journals, Business Documents (invoices, credit notes), Payments and beneficiaries, Banking documents, Accounts Receivable clients, Suppliers, Financing & Investments, Pre-accounting, E-Invoicing, and an Events/Webhooks API. Authentication is OAuth2 client-credentials via an IdentityServer authorization server (myaccount.agicap.com), errors follow RFC 9457 problem+json, and the company publishes a trust center (SOC 2, ISO 27001), a bug-bounty program, and a status page.'
 finops:
@@ -814,18 +828,18 @@ modified: '2026-07-17'
 name: Agicap
 nav: Providers
 network: true
-overview: 'Agicap publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account reports API, Accrued interests API, Analytical Plan API, and 49 more. Tagged areas include Company, Cash Management, Treasury, Payments, and Banking.
+overview: 'Agicap publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Account reports API, Accrued interests API, Analytical Plan API, and 49 more. Tagged areas include Company, Cash Management, Treasury, Payments, and Banking.
 
 
   The Agicap catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Agicap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 30 more developer resources.'
+  Agicap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 32 more developer resources.'
 plans:
 - name: Agicap Plans Pricing
   plan_count: 0
   slug: agicap-plans-pricing
-random_paper: 13
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -846,9 +860,26 @@ scopes:
   summary_line: 5 scopes · clientCredentials/implicit
 score:
   band: developing
-  composite: 51.9
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 20.4
+      score: 46.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 44.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.36
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -856,12 +887,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 56.2
+    contract_quality: 56.3
     developer_ergonomics: 25.6
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -870,7 +901,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 51.9
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -887,8 +918,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 46.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: true
   try_now: true
@@ -18,19 +19,22 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,25 +42,61 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
-  human_in_the_loop: 1
-  name: Amazon Private Ca Agentic Access
-  operation_count: 23
+- acting_count: 33
+  human_in_the_loop: 4
+  name: Amazon Private CA Agentic Access
+  operation_count: 55
   slug: amazon-private-ca-agentic-access
-  summary_line: 23 operations · 16 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 55 operations · 33 acting · 4 human-in-the-loop
+api_count: 8
 apis:
-- baseURL: https://acm-pca.amazonaws.com
+- baseURL: https://acm-pca.{region}.amazonaws.com
   baseurl_source: declared
   description: The AWS Certificate Manager Private Certificate Authority API from Amazon Private CA — 23 operation(s) for aws certificate manager private certificate authority.
   name: Amazon Private CA AWS Certificate Manager Private Certificate Authority API
   slug: amazon-private-ca-aws-certificate-manager-private-certificate-authority-api
-artifact_total: 282
+- baseURL: https://pca-connector-ad.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Accesscontrolentries API from Amazon Private CA — 2 operation(s) for private ca accesscontrolentries.
+  name: Amazon Private CA Private Ca Accesscontrolentries API
+  slug: amazon-private-ca-accesscontrolentries-api
+- baseURL: https://pca-connector-ad.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Connectors API from Amazon Private CA — 2 operation(s) for private ca connectors.
+  name: Amazon Private CA Private Ca Connectors API
+  slug: amazon-private-ca-connectors-api
+- baseURL: https://pca-connector-ad.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Directoryregistrations API from Amazon Private CA — 2 operation(s) for private ca directoryregistrations.
+  name: Amazon Private CA Private Ca Directoryregistrations API
+  slug: amazon-private-ca-directoryregistrations-api
+- baseURL: https://pca-connector-scep.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Operations API from Amazon Private CA — 5 operation(s) for private ca operations.
+  name: Amazon Private CA Private Ca Operations API
+  slug: amazon-private-ca-operations-api
+- baseURL: https://pca-connector-ad.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Serviceprincipalnames API from Amazon Private CA — 2 operation(s) for private ca serviceprincipalnames.
+  name: Amazon Private CA Private Ca Serviceprincipalnames API
+  slug: amazon-private-ca-serviceprincipalnames-api
+- baseURL: https://pca-connector-ad.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Tags API from Amazon Private CA — 1 operation(s) for private ca tags.
+  name: Amazon Private CA Private Ca Tags API
+  slug: amazon-private-ca-tags-api
+- baseURL: https://pca-connector-ad.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Private Ca Templates API from Amazon Private CA — 2 operation(s) for private ca templates.
+  name: Amazon Private CA Private Ca Templates API
+  slug: amazon-private-ca-templates-api
+artifact_total: 332
 collections:
 - collection_type: postman
   name: 'AWS Certificate Manager Private Certificate Authority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority API'
@@ -197,6 +237,130 @@ collections:
   name: 'AWS Certificate Manager Private Certificate Authority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority #X Amz Target=ACMPrivateCA.UpdateCertificateAuthority API'
   slug: open-amazon-private-ca-x-amz-target-acmprivateca-updatecertificateauthority-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/rules/amazon-private-ca-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-private-ca-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/rules/amazon-private-ca-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-private-ca-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/rules/amazon-private-ca-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-private-ca-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/vocabulary/amazon-private-ca-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-private-ca-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-private-ca/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/data-model/amazon-private-ca-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-private-ca-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-private-ca/cli/amazon-private-ca-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-private-ca-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/conventions/amazon-private-ca-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-private-ca-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/conventions/amazon-private-ca-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-private-ca-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/lifecycle/amazon-private-ca-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-private-ca-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/errors/amazon-private-ca-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-private-ca-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/errors/amazon-private-ca-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-private-ca-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-private-ca/conformance/amazon-private-ca-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-private-ca-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-private-ca/llms/amazon-private-ca-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-private-ca-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-private-ca/well-known/amazon-private-ca-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-private-ca-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-private-ca/well-known/amazon-private-ca-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-private-ca-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-private-ca/hosts/amazon-private-ca-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-private-ca-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-private-ca/vendors/amazon-private-ca-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-private-ca-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-private-ca/packages/amazon-private-ca-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-private-ca-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-private-ca/packages/amazon-private-ca-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-private-ca-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/acm-pca/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-private-ca/plans/amazon-private-ca-plans-pricing.yml
   title: ''
@@ -270,10 +434,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/security/tag/aws-certificate-manager-private-ca/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -1360,185 +1520,215 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-private-ca-validity-example.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-private-ca/terms/amazon-private-ca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-private-ca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-private-ca/privacy/amazon-private-ca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-private-ca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-private-ca/compliance/amazon-private-ca-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-private-ca-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-private-ca/eligibility/amazon-private-ca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-private-ca-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-private-ca/ai-preferences/amazon-private-ca-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-private-ca-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-private-ca/data-license/amazon-private-ca-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-private-ca-data-license.yml
 created: '2026-03-16'
 description: AWS Private Certificate Authority (AWS Private CA) is a highly available, fully managed private CA service that helps you easily and securely manage the lifecycle of your private certificates. It allows you to create private CA hierarchies and issue X.509 certificates for your internal resources including TLS certificates for microservices, IoT devices, and user authentication.
 examples:
 - key_count: 2
-  name: Amazon Private Ca Access Description Example
+  name: Amazon Private CA Access Description Example
   slug: amazon-private-ca-access-description-example
 - key_count: 2
-  name: Amazon Private Ca Access Method Example
+  name: Amazon Private CA Access Method Example
   slug: amazon-private-ca-access-method-example
 - key_count: 2
-  name: Amazon Private Ca Api Passthrough Example
+  name: Amazon Private CA Api Passthrough Example
   slug: amazon-private-ca-api-passthrough-example
 - key_count: 15
-  name: Amazon Private Ca Asn1Subject Example
+  name: Amazon Private CA Asn1Subject Example
   slug: amazon-private-ca-asn1subject-example
 - key_count: 4
-  name: Amazon Private Ca Certificate Authority Configuration Example
+  name: Amazon Private CA Certificate Authority Configuration Example
   slug: amazon-private-ca-certificate-authority-configuration-example
 - key_count: 15
-  name: Amazon Private Ca Certificate Authority Example
+  name: Amazon Private CA Certificate Authority Example
   slug: amazon-private-ca-certificate-authority-example
 - key_count: 3
-  name: Amazon Private Ca Create Certificate Authority Audit Report Request Example
+  name: Amazon Private CA Create Certificate Authority Audit Report Request Example
   slug: amazon-private-ca-create-certificate-authority-audit-report-request-example
 - key_count: 2
-  name: Amazon Private Ca Create Certificate Authority Audit Report Response Example
+  name: Amazon Private CA Create Certificate Authority Audit Report Response Example
   slug: amazon-private-ca-create-certificate-authority-audit-report-response-example
 - key_count: 7
-  name: Amazon Private Ca Create Certificate Authority Request Example
+  name: Amazon Private CA Create Certificate Authority Request Example
   slug: amazon-private-ca-create-certificate-authority-request-example
 - key_count: 1
-  name: Amazon Private Ca Create Certificate Authority Response Example
+  name: Amazon Private CA Create Certificate Authority Response Example
   slug: amazon-private-ca-create-certificate-authority-response-example
 - key_count: 4
-  name: Amazon Private Ca Create Permission Request Example
+  name: Amazon Private CA Create Permission Request Example
   slug: amazon-private-ca-create-permission-request-example
 - key_count: 5
-  name: Amazon Private Ca Crl Configuration Example
+  name: Amazon Private CA Crl Configuration Example
   slug: amazon-private-ca-crl-configuration-example
 - key_count: 2
-  name: Amazon Private Ca Csr Extensions Example
+  name: Amazon Private CA Csr Extensions Example
   slug: amazon-private-ca-csr-extensions-example
 - key_count: 2
-  name: Amazon Private Ca Custom Attribute Example
+  name: Amazon Private CA Custom Attribute Example
   slug: amazon-private-ca-custom-attribute-example
 - key_count: 3
-  name: Amazon Private Ca Custom Extension Example
+  name: Amazon Private CA Custom Extension Example
   slug: amazon-private-ca-custom-extension-example
 - key_count: 2
-  name: Amazon Private Ca Delete Certificate Authority Request Example
+  name: Amazon Private CA Delete Certificate Authority Request Example
   slug: amazon-private-ca-delete-certificate-authority-request-example
 - key_count: 3
-  name: Amazon Private Ca Delete Permission Request Example
+  name: Amazon Private CA Delete Permission Request Example
   slug: amazon-private-ca-delete-permission-request-example
 - key_count: 1
-  name: Amazon Private Ca Delete Policy Request Example
+  name: Amazon Private CA Delete Policy Request Example
   slug: amazon-private-ca-delete-policy-request-example
 - key_count: 2
-  name: Amazon Private Ca Describe Certificate Authority Audit Report Request Example
+  name: Amazon Private CA Describe Certificate Authority Audit Report Request Example
   slug: amazon-private-ca-describe-certificate-authority-audit-report-request-example
 - key_count: 4
-  name: Amazon Private Ca Describe Certificate Authority Audit Report Response Example
+  name: Amazon Private CA Describe Certificate Authority Audit Report Response Example
   slug: amazon-private-ca-describe-certificate-authority-audit-report-response-example
 - key_count: 1
-  name: Amazon Private Ca Describe Certificate Authority Request Example
+  name: Amazon Private CA Describe Certificate Authority Request Example
   slug: amazon-private-ca-describe-certificate-authority-request-example
 - key_count: 1
-  name: Amazon Private Ca Describe Certificate Authority Response Example
+  name: Amazon Private CA Describe Certificate Authority Response Example
   slug: amazon-private-ca-describe-certificate-authority-response-example
 - key_count: 2
-  name: Amazon Private Ca Edi Party Name Example
+  name: Amazon Private CA Edi Party Name Example
   slug: amazon-private-ca-edi-party-name-example
 - key_count: 2
-  name: Amazon Private Ca Extended Key Usage Example
+  name: Amazon Private CA Extended Key Usage Example
   slug: amazon-private-ca-extended-key-usage-example
 - key_count: 5
-  name: Amazon Private Ca Extensions Example
+  name: Amazon Private CA Extensions Example
   slug: amazon-private-ca-extensions-example
 - key_count: 8
-  name: Amazon Private Ca General Name Example
+  name: Amazon Private CA General Name Example
   slug: amazon-private-ca-general-name-example
 - key_count: 1
-  name: Amazon Private Ca Get Certificate Authority Certificate Request Example
+  name: Amazon Private CA Get Certificate Authority Certificate Request Example
   slug: amazon-private-ca-get-certificate-authority-certificate-request-example
 - key_count: 2
-  name: Amazon Private Ca Get Certificate Authority Certificate Response Example
+  name: Amazon Private CA Get Certificate Authority Certificate Response Example
   slug: amazon-private-ca-get-certificate-authority-certificate-response-example
 - key_count: 1
-  name: Amazon Private Ca Get Certificate Authority Csr Request Example
+  name: Amazon Private CA Get Certificate Authority Csr Request Example
   slug: amazon-private-ca-get-certificate-authority-csr-request-example
 - key_count: 1
-  name: Amazon Private Ca Get Certificate Authority Csr Response Example
+  name: Amazon Private CA Get Certificate Authority Csr Response Example
   slug: amazon-private-ca-get-certificate-authority-csr-response-example
 - key_count: 2
-  name: Amazon Private Ca Get Certificate Request Example
+  name: Amazon Private CA Get Certificate Request Example
   slug: amazon-private-ca-get-certificate-request-example
 - key_count: 2
-  name: Amazon Private Ca Get Certificate Response Example
+  name: Amazon Private CA Get Certificate Response Example
   slug: amazon-private-ca-get-certificate-response-example
 - key_count: 1
-  name: Amazon Private Ca Get Policy Request Example
+  name: Amazon Private CA Get Policy Request Example
   slug: amazon-private-ca-get-policy-request-example
 - key_count: 1
-  name: Amazon Private Ca Get Policy Response Example
+  name: Amazon Private CA Get Policy Response Example
   slug: amazon-private-ca-get-policy-response-example
 - key_count: 3
-  name: Amazon Private Ca Import Certificate Authority Certificate Request Example
+  name: Amazon Private CA Import Certificate Authority Certificate Request Example
   slug: amazon-private-ca-import-certificate-authority-certificate-request-example
 - key_count: 8
-  name: Amazon Private Ca Issue Certificate Request Example
+  name: Amazon Private CA Issue Certificate Request Example
   slug: amazon-private-ca-issue-certificate-request-example
 - key_count: 1
-  name: Amazon Private Ca Issue Certificate Response Example
+  name: Amazon Private CA Issue Certificate Response Example
   slug: amazon-private-ca-issue-certificate-response-example
 - key_count: 9
-  name: Amazon Private Ca Key Usage Example
+  name: Amazon Private CA Key Usage Example
   slug: amazon-private-ca-key-usage-example
 - key_count: 3
-  name: Amazon Private Ca List Certificate Authorities Request Example
+  name: Amazon Private CA List Certificate Authorities Request Example
   slug: amazon-private-ca-list-certificate-authorities-request-example
 - key_count: 2
-  name: Amazon Private Ca List Certificate Authorities Response Example
+  name: Amazon Private CA List Certificate Authorities Response Example
   slug: amazon-private-ca-list-certificate-authorities-response-example
 - key_count: 3
-  name: Amazon Private Ca List Permissions Request Example
+  name: Amazon Private CA List Permissions Request Example
   slug: amazon-private-ca-list-permissions-request-example
 - key_count: 2
-  name: Amazon Private Ca List Permissions Response Example
+  name: Amazon Private CA List Permissions Response Example
   slug: amazon-private-ca-list-permissions-response-example
 - key_count: 3
-  name: Amazon Private Ca List Tags Request Example
+  name: Amazon Private CA List Tags Request Example
   slug: amazon-private-ca-list-tags-request-example
 - key_count: 2
-  name: Amazon Private Ca List Tags Response Example
+  name: Amazon Private CA List Tags Response Example
   slug: amazon-private-ca-list-tags-response-example
 - key_count: 2
-  name: Amazon Private Ca Ocsp Configuration Example
+  name: Amazon Private CA Ocsp Configuration Example
   slug: amazon-private-ca-ocsp-configuration-example
 - key_count: 2
-  name: Amazon Private Ca Other Name Example
+  name: Amazon Private CA Other Name Example
   slug: amazon-private-ca-other-name-example
 - key_count: 6
-  name: Amazon Private Ca Permission Example
+  name: Amazon Private CA Permission Example
   slug: amazon-private-ca-permission-example
 - key_count: 2
-  name: Amazon Private Ca Policy Information Example
+  name: Amazon Private CA Policy Information Example
   slug: amazon-private-ca-policy-information-example
 - key_count: 2
-  name: Amazon Private Ca Policy Qualifier Info Example
+  name: Amazon Private CA Policy Qualifier Info Example
   slug: amazon-private-ca-policy-qualifier-info-example
 - key_count: 2
-  name: Amazon Private Ca Put Policy Request Example
+  name: Amazon Private CA Put Policy Request Example
   slug: amazon-private-ca-put-policy-request-example
 - key_count: 1
-  name: Amazon Private Ca Qualifier Example
+  name: Amazon Private CA Qualifier Example
   slug: amazon-private-ca-qualifier-example
 - key_count: 1
-  name: Amazon Private Ca Restore Certificate Authority Request Example
+  name: Amazon Private CA Restore Certificate Authority Request Example
   slug: amazon-private-ca-restore-certificate-authority-request-example
 - key_count: 2
-  name: Amazon Private Ca Revocation Configuration Example
+  name: Amazon Private CA Revocation Configuration Example
   slug: amazon-private-ca-revocation-configuration-example
 - key_count: 3
-  name: Amazon Private Ca Revoke Certificate Request Example
+  name: Amazon Private CA Revoke Certificate Request Example
   slug: amazon-private-ca-revoke-certificate-request-example
 - key_count: 2
-  name: Amazon Private Ca Tag Certificate Authority Request Example
+  name: Amazon Private CA Tag Certificate Authority Request Example
   slug: amazon-private-ca-tag-certificate-authority-request-example
 - key_count: 2
-  name: Amazon Private Ca Tag Example
+  name: Amazon Private CA Tag Example
   slug: amazon-private-ca-tag-example
 - key_count: 2
-  name: Amazon Private Ca Untag Certificate Authority Request Example
+  name: Amazon Private CA Untag Certificate Authority Request Example
   slug: amazon-private-ca-untag-certificate-authority-request-example
 - key_count: 3
-  name: Amazon Private Ca Update Certificate Authority Request Example
+  name: Amazon Private CA Update Certificate Authority Request Example
   slug: amazon-private-ca-update-certificate-authority-request-example
 - key_count: 2
-  name: Amazon Private Ca Validity Example
+  name: Amazon Private CA Validity Example
   slug: amazon-private-ca-validity-example
 features:
 - description: Create root and subordinate CA hierarchies for complete control over your PKI infrastructure.
@@ -1560,7 +1750,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Private Ca Finops
+  name: Amazon Private CA Finops
   primary_unit: certificate
   service_category: ''
   slug: amazon-private-ca-finops
@@ -1618,9 +1808,33 @@ json_schemas:
 - name: CreateCertificateAuthorityResponse
   property_count: 1
   slug: amazon-private-ca-create-certificate-authority-response
+- name: CreateChallengeRequest
+  property_count: 3
+  slug: amazon-private-ca-create-challenge-request
+- name: CreateConnectorRequest
+  property_count: 5
+  slug: amazon-private-ca-create-connector-request
+- name: CreateConnectorResponse
+  property_count: 1
+  slug: amazon-private-ca-create-connector-response
+- name: CreateDirectoryRegistrationRequest
+  property_count: 3
+  slug: amazon-private-ca-create-directory-registration-request
+- name: CreateDirectoryRegistrationResponse
+  property_count: 1
+  slug: amazon-private-ca-create-directory-registration-response
 - name: CreatePermissionRequest
   property_count: 4
   slug: amazon-private-ca-create-permission-request
+- name: CreateServicePrincipalNameRequest
+  property_count: 3
+  slug: amazon-private-ca-create-service-principal-name-request
+- name: CreateTemplateGroupAccessControlEntryRequest
+  property_count: 5
+  slug: amazon-private-ca-create-template-group-access-control-entry-request
+- name: CreateTemplateRequest
+  property_count: 5
+  slug: amazon-private-ca-create-template-request
 - name: CrlConfiguration
   property_count: 5
   slug: amazon-private-ca-crl-configuration
@@ -1636,12 +1850,30 @@ json_schemas:
 - name: DeleteCertificateAuthorityRequest
   property_count: 2
   slug: amazon-private-ca-delete-certificate-authority-request
+- name: DeleteChallengeRequest
+  property_count: 1
+  slug: amazon-private-ca-delete-challenge-request
+- name: DeleteConnectorRequest
+  property_count: 1
+  slug: amazon-private-ca-delete-connector-request
+- name: DeleteDirectoryRegistrationRequest
+  property_count: 1
+  slug: amazon-private-ca-delete-directory-registration-request
 - name: DeletePermissionRequest
   property_count: 3
   slug: amazon-private-ca-delete-permission-request
 - name: DeletePolicyRequest
   property_count: 1
   slug: amazon-private-ca-delete-policy-request
+- name: DeleteServicePrincipalNameRequest
+  property_count: 2
+  slug: amazon-private-ca-delete-service-principal-name-request
+- name: DeleteTemplateGroupAccessControlEntryRequest
+  property_count: 2
+  slug: amazon-private-ca-delete-template-group-access-control-entry-request
+- name: DeleteTemplateRequest
+  property_count: 1
+  slug: amazon-private-ca-delete-template-request
 - name: DescribeCertificateAuthorityAuditReportRequest
   property_count: 2
   slug: amazon-private-ca-describe-certificate-authority-audit-report-request
@@ -1690,12 +1922,36 @@ json_schemas:
 - name: GetCertificateResponse
   property_count: 2
   slug: amazon-private-ca-get-certificate-response
+- name: GetChallengeMetadataRequest
+  property_count: 1
+  slug: amazon-private-ca-get-challenge-metadata-request
+- name: GetChallengePasswordRequest
+  property_count: 1
+  slug: amazon-private-ca-get-challenge-password-request
+- name: GetConnectorRequest
+  property_count: 1
+  slug: amazon-private-ca-get-connector-request
+- name: GetDirectoryRegistrationRequest
+  property_count: 1
+  slug: amazon-private-ca-get-directory-registration-request
 - name: GetPolicyRequest
   property_count: 1
   slug: amazon-private-ca-get-policy-request
 - name: GetPolicyResponse
   property_count: 1
   slug: amazon-private-ca-get-policy-response
+- name: GetServicePrincipalNameRequest
+  property_count: 2
+  slug: amazon-private-ca-get-service-principal-name-request
+- name: GetServicePrincipalNameResponse
+  property_count: 1
+  slug: amazon-private-ca-get-service-principal-name-response
+- name: GetTemplateGroupAccessControlEntryRequest
+  property_count: 2
+  slug: amazon-private-ca-get-template-group-access-control-entry-request
+- name: GetTemplateRequest
+  property_count: 1
+  slug: amazon-private-ca-get-template-request
 - name: ImportCertificateAuthorityCertificateRequest
   property_count: 3
   slug: amazon-private-ca-import-certificate-authority-certificate-request
@@ -1720,18 +1976,60 @@ json_schemas:
 - name: ListCertificateAuthoritiesResponse
   property_count: 2
   slug: amazon-private-ca-list-certificate-authorities-response
+- name: ListChallengeMetadataRequest
+  property_count: 3
+  slug: amazon-private-ca-list-challenge-metadata-request
+- name: ListChallengeMetadataResponse
+  property_count: 2
+  slug: amazon-private-ca-list-challenge-metadata-response
+- name: ListConnectorsRequest
+  property_count: 2
+  slug: amazon-private-ca-list-connectors-request
+- name: ListConnectorsResponse
+  property_count: 2
+  slug: amazon-private-ca-list-connectors-response
+- name: ListDirectoryRegistrationsRequest
+  property_count: 2
+  slug: amazon-private-ca-list-directory-registrations-request
+- name: ListDirectoryRegistrationsResponse
+  property_count: 2
+  slug: amazon-private-ca-list-directory-registrations-response
 - name: ListPermissionsRequest
   property_count: 3
   slug: amazon-private-ca-list-permissions-request
 - name: ListPermissionsResponse
   property_count: 2
   slug: amazon-private-ca-list-permissions-response
+- name: ListServicePrincipalNamesRequest
+  property_count: 3
+  slug: amazon-private-ca-list-service-principal-names-request
+- name: ListServicePrincipalNamesResponse
+  property_count: 2
+  slug: amazon-private-ca-list-service-principal-names-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-private-ca-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-private-ca-list-tags-for-resource-response
 - name: ListTagsRequest
   property_count: 3
   slug: amazon-private-ca-list-tags-request
 - name: ListTagsResponse
   property_count: 2
   slug: amazon-private-ca-list-tags-response
+- name: ListTemplateGroupAccessControlEntriesRequest
+  property_count: 3
+  slug: amazon-private-ca-list-template-group-access-control-entries-request
+- name: ListTemplateGroupAccessControlEntriesResponse
+  property_count: 2
+  slug: amazon-private-ca-list-template-group-access-control-entries-response
+- name: ListTemplatesRequest
+  property_count: 3
+  slug: amazon-private-ca-list-templates-request
+- name: ListTemplatesResponse
+  property_count: 2
+  slug: amazon-private-ca-list-templates-response
 - name: OcspConfiguration
   property_count: 2
   slug: amazon-private-ca-ocsp-configuration
@@ -1780,15 +2078,27 @@ json_schemas:
 - name: TagCertificateAuthorityRequest
   property_count: 2
   slug: amazon-private-ca-tag-certificate-authority-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-private-ca-tag-resource-request
 - name: Tag
   property_count: 2
   slug: amazon-private-ca-tag
 - name: UntagCertificateAuthorityRequest
   property_count: 2
   slug: amazon-private-ca-untag-certificate-authority-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-private-ca-untag-resource-request
 - name: UpdateCertificateAuthorityRequest
   property_count: 3
   slug: amazon-private-ca-update-certificate-authority-request
+- name: UpdateTemplateGroupAccessControlEntryRequest
+  property_count: 4
+  slug: amazon-private-ca-update-template-group-access-control-entry-request
+- name: UpdateTemplateRequest
+  property_count: 3
+  slug: amazon-private-ca-update-template-request
 - name: ValidityPeriodType
   property_count: 0
   slug: amazon-private-ca-validity-period-type
@@ -1796,232 +2106,232 @@ json_schemas:
   property_count: 2
   slug: amazon-private-ca-validity
 json_structures:
-- name: Amazon Private Ca Access Description Structure
+- name: Amazon Private CA Access Description Structure
   property_count: 2
   slug: amazon-private-ca-access-description-structure
-- name: Amazon Private Ca Access Method Structure
+- name: Amazon Private CA Access Method Structure
   property_count: 2
   slug: amazon-private-ca-access-method-structure
-- name: Amazon Private Ca Access Method Type Structure
+- name: Amazon Private CA Access Method Type Structure
   property_count: 0
   slug: amazon-private-ca-access-method-type-structure
-- name: Amazon Private Ca Action Type Structure
+- name: Amazon Private CA Action Type Structure
   property_count: 0
   slug: amazon-private-ca-action-type-structure
-- name: Amazon Private Ca Api Passthrough Structure
+- name: Amazon Private CA Api Passthrough Structure
   property_count: 2
   slug: amazon-private-ca-api-passthrough-structure
-- name: Amazon Private Ca Asn1Subject Structure
+- name: Amazon Private CA Asn1Subject Structure
   property_count: 15
   slug: amazon-private-ca-asn1subject-structure
-- name: Amazon Private Ca Audit Report Response Format Structure
+- name: Amazon Private CA Audit Report Response Format Structure
   property_count: 0
   slug: amazon-private-ca-audit-report-response-format-structure
-- name: Amazon Private Ca Audit Report Status Structure
+- name: Amazon Private CA Audit Report Status Structure
   property_count: 0
   slug: amazon-private-ca-audit-report-status-structure
-- name: Amazon Private Ca Certificate Authority Configuration Structure
+- name: Amazon Private CA Certificate Authority Configuration Structure
   property_count: 4
   slug: amazon-private-ca-certificate-authority-configuration-structure
-- name: Amazon Private Ca Certificate Authority Status Structure
+- name: Amazon Private CA Certificate Authority Status Structure
   property_count: 0
   slug: amazon-private-ca-certificate-authority-status-structure
-- name: Amazon Private Ca Certificate Authority Structure
+- name: Amazon Private CA Certificate Authority Structure
   property_count: 15
   slug: amazon-private-ca-certificate-authority-structure
-- name: Amazon Private Ca Certificate Authority Type Structure
+- name: Amazon Private CA Certificate Authority Type Structure
   property_count: 0
   slug: amazon-private-ca-certificate-authority-type-structure
-- name: Amazon Private Ca Certificate Authority Usage Mode Structure
+- name: Amazon Private CA Certificate Authority Usage Mode Structure
   property_count: 0
   slug: amazon-private-ca-certificate-authority-usage-mode-structure
-- name: Amazon Private Ca Create Certificate Authority Audit Report Request Structure
+- name: Amazon Private CA Create Certificate Authority Audit Report Request Structure
   property_count: 3
   slug: amazon-private-ca-create-certificate-authority-audit-report-request-structure
-- name: Amazon Private Ca Create Certificate Authority Audit Report Response Structure
+- name: Amazon Private CA Create Certificate Authority Audit Report Response Structure
   property_count: 2
   slug: amazon-private-ca-create-certificate-authority-audit-report-response-structure
-- name: Amazon Private Ca Create Certificate Authority Request Structure
+- name: Amazon Private CA Create Certificate Authority Request Structure
   property_count: 7
   slug: amazon-private-ca-create-certificate-authority-request-structure
-- name: Amazon Private Ca Create Certificate Authority Response Structure
+- name: Amazon Private CA Create Certificate Authority Response Structure
   property_count: 1
   slug: amazon-private-ca-create-certificate-authority-response-structure
-- name: Amazon Private Ca Create Permission Request Structure
+- name: Amazon Private CA Create Permission Request Structure
   property_count: 4
   slug: amazon-private-ca-create-permission-request-structure
-- name: Amazon Private Ca Crl Configuration Structure
+- name: Amazon Private CA Crl Configuration Structure
   property_count: 5
   slug: amazon-private-ca-crl-configuration-structure
-- name: Amazon Private Ca Csr Extensions Structure
+- name: Amazon Private CA Csr Extensions Structure
   property_count: 2
   slug: amazon-private-ca-csr-extensions-structure
-- name: Amazon Private Ca Custom Attribute Structure
+- name: Amazon Private CA Custom Attribute Structure
   property_count: 2
   slug: amazon-private-ca-custom-attribute-structure
-- name: Amazon Private Ca Custom Extension Structure
+- name: Amazon Private CA Custom Extension Structure
   property_count: 3
   slug: amazon-private-ca-custom-extension-structure
-- name: Amazon Private Ca Delete Certificate Authority Request Structure
+- name: Amazon Private CA Delete Certificate Authority Request Structure
   property_count: 2
   slug: amazon-private-ca-delete-certificate-authority-request-structure
-- name: Amazon Private Ca Delete Permission Request Structure
+- name: Amazon Private CA Delete Permission Request Structure
   property_count: 3
   slug: amazon-private-ca-delete-permission-request-structure
-- name: Amazon Private Ca Delete Policy Request Structure
+- name: Amazon Private CA Delete Policy Request Structure
   property_count: 1
   slug: amazon-private-ca-delete-policy-request-structure
-- name: Amazon Private Ca Describe Certificate Authority Audit Report Request Structure
+- name: Amazon Private CA Describe Certificate Authority Audit Report Request Structure
   property_count: 2
   slug: amazon-private-ca-describe-certificate-authority-audit-report-request-structure
-- name: Amazon Private Ca Describe Certificate Authority Audit Report Response Structure
+- name: Amazon Private CA Describe Certificate Authority Audit Report Response Structure
   property_count: 4
   slug: amazon-private-ca-describe-certificate-authority-audit-report-response-structure
-- name: Amazon Private Ca Describe Certificate Authority Request Structure
+- name: Amazon Private CA Describe Certificate Authority Request Structure
   property_count: 1
   slug: amazon-private-ca-describe-certificate-authority-request-structure
-- name: Amazon Private Ca Describe Certificate Authority Response Structure
+- name: Amazon Private CA Describe Certificate Authority Response Structure
   property_count: 1
   slug: amazon-private-ca-describe-certificate-authority-response-structure
-- name: Amazon Private Ca Edi Party Name Structure
+- name: Amazon Private CA Edi Party Name Structure
   property_count: 2
   slug: amazon-private-ca-edi-party-name-structure
-- name: Amazon Private Ca Extended Key Usage Structure
+- name: Amazon Private CA Extended Key Usage Structure
   property_count: 2
   slug: amazon-private-ca-extended-key-usage-structure
-- name: Amazon Private Ca Extended Key Usage Type Structure
+- name: Amazon Private CA Extended Key Usage Type Structure
   property_count: 0
   slug: amazon-private-ca-extended-key-usage-type-structure
-- name: Amazon Private Ca Extensions Structure
+- name: Amazon Private CA Extensions Structure
   property_count: 5
   slug: amazon-private-ca-extensions-structure
-- name: Amazon Private Ca Failure Reason Structure
+- name: Amazon Private CA Failure Reason Structure
   property_count: 0
   slug: amazon-private-ca-failure-reason-structure
-- name: Amazon Private Ca General Name Structure
+- name: Amazon Private CA General Name Structure
   property_count: 8
   slug: amazon-private-ca-general-name-structure
-- name: Amazon Private Ca Get Certificate Authority Certificate Request Structure
+- name: Amazon Private CA Get Certificate Authority Certificate Request Structure
   property_count: 1
   slug: amazon-private-ca-get-certificate-authority-certificate-request-structure
-- name: Amazon Private Ca Get Certificate Authority Certificate Response Structure
+- name: Amazon Private CA Get Certificate Authority Certificate Response Structure
   property_count: 2
   slug: amazon-private-ca-get-certificate-authority-certificate-response-structure
-- name: Amazon Private Ca Get Certificate Authority Csr Request Structure
+- name: Amazon Private CA Get Certificate Authority Csr Request Structure
   property_count: 1
   slug: amazon-private-ca-get-certificate-authority-csr-request-structure
-- name: Amazon Private Ca Get Certificate Authority Csr Response Structure
+- name: Amazon Private CA Get Certificate Authority Csr Response Structure
   property_count: 1
   slug: amazon-private-ca-get-certificate-authority-csr-response-structure
-- name: Amazon Private Ca Get Certificate Request Structure
+- name: Amazon Private CA Get Certificate Request Structure
   property_count: 2
   slug: amazon-private-ca-get-certificate-request-structure
-- name: Amazon Private Ca Get Certificate Response Structure
+- name: Amazon Private CA Get Certificate Response Structure
   property_count: 2
   slug: amazon-private-ca-get-certificate-response-structure
-- name: Amazon Private Ca Get Policy Request Structure
+- name: Amazon Private CA Get Policy Request Structure
   property_count: 1
   slug: amazon-private-ca-get-policy-request-structure
-- name: Amazon Private Ca Get Policy Response Structure
+- name: Amazon Private CA Get Policy Response Structure
   property_count: 1
   slug: amazon-private-ca-get-policy-response-structure
-- name: Amazon Private Ca Import Certificate Authority Certificate Request Structure
+- name: Amazon Private CA Import Certificate Authority Certificate Request Structure
   property_count: 3
   slug: amazon-private-ca-import-certificate-authority-certificate-request-structure
-- name: Amazon Private Ca Issue Certificate Request Structure
+- name: Amazon Private CA Issue Certificate Request Structure
   property_count: 8
   slug: amazon-private-ca-issue-certificate-request-structure
-- name: Amazon Private Ca Issue Certificate Response Structure
+- name: Amazon Private CA Issue Certificate Response Structure
   property_count: 1
   slug: amazon-private-ca-issue-certificate-response-structure
-- name: Amazon Private Ca Key Algorithm Structure
+- name: Amazon Private CA Key Algorithm Structure
   property_count: 0
   slug: amazon-private-ca-key-algorithm-structure
-- name: Amazon Private Ca Key Storage Security Standard Structure
+- name: Amazon Private CA Key Storage Security Standard Structure
   property_count: 0
   slug: amazon-private-ca-key-storage-security-standard-structure
-- name: Amazon Private Ca Key Usage Structure
+- name: Amazon Private CA Key Usage Structure
   property_count: 9
   slug: amazon-private-ca-key-usage-structure
-- name: Amazon Private Ca List Certificate Authorities Request Structure
+- name: Amazon Private CA List Certificate Authorities Request Structure
   property_count: 3
   slug: amazon-private-ca-list-certificate-authorities-request-structure
-- name: Amazon Private Ca List Certificate Authorities Response Structure
+- name: Amazon Private CA List Certificate Authorities Response Structure
   property_count: 2
   slug: amazon-private-ca-list-certificate-authorities-response-structure
-- name: Amazon Private Ca List Permissions Request Structure
+- name: Amazon Private CA List Permissions Request Structure
   property_count: 3
   slug: amazon-private-ca-list-permissions-request-structure
-- name: Amazon Private Ca List Permissions Response Structure
+- name: Amazon Private CA List Permissions Response Structure
   property_count: 2
   slug: amazon-private-ca-list-permissions-response-structure
-- name: Amazon Private Ca List Tags Request Structure
+- name: Amazon Private CA List Tags Request Structure
   property_count: 3
   slug: amazon-private-ca-list-tags-request-structure
-- name: Amazon Private Ca List Tags Response Structure
+- name: Amazon Private CA List Tags Response Structure
   property_count: 2
   slug: amazon-private-ca-list-tags-response-structure
-- name: Amazon Private Ca Ocsp Configuration Structure
+- name: Amazon Private CA Ocsp Configuration Structure
   property_count: 2
   slug: amazon-private-ca-ocsp-configuration-structure
-- name: Amazon Private Ca Other Name Structure
+- name: Amazon Private CA Other Name Structure
   property_count: 2
   slug: amazon-private-ca-other-name-structure
-- name: Amazon Private Ca Permission Structure
+- name: Amazon Private CA Permission Structure
   property_count: 6
   slug: amazon-private-ca-permission-structure
-- name: Amazon Private Ca Policy Information Structure
+- name: Amazon Private CA Policy Information Structure
   property_count: 2
   slug: amazon-private-ca-policy-information-structure
-- name: Amazon Private Ca Policy Qualifier Id Structure
+- name: Amazon Private CA Policy Qualifier Id Structure
   property_count: 0
   slug: amazon-private-ca-policy-qualifier-id-structure
-- name: Amazon Private Ca Policy Qualifier Info Structure
+- name: Amazon Private CA Policy Qualifier Info Structure
   property_count: 2
   slug: amazon-private-ca-policy-qualifier-info-structure
-- name: Amazon Private Ca Put Policy Request Structure
+- name: Amazon Private CA Put Policy Request Structure
   property_count: 2
   slug: amazon-private-ca-put-policy-request-structure
-- name: Amazon Private Ca Qualifier Structure
+- name: Amazon Private CA Qualifier Structure
   property_count: 1
   slug: amazon-private-ca-qualifier-structure
-- name: Amazon Private Ca Resource Owner Structure
+- name: Amazon Private CA Resource Owner Structure
   property_count: 0
   slug: amazon-private-ca-resource-owner-structure
-- name: Amazon Private Ca Restore Certificate Authority Request Structure
+- name: Amazon Private CA Restore Certificate Authority Request Structure
   property_count: 1
   slug: amazon-private-ca-restore-certificate-authority-request-structure
-- name: Amazon Private Ca Revocation Configuration Structure
+- name: Amazon Private CA Revocation Configuration Structure
   property_count: 2
   slug: amazon-private-ca-revocation-configuration-structure
-- name: Amazon Private Ca Revocation Reason Structure
+- name: Amazon Private CA Revocation Reason Structure
   property_count: 0
   slug: amazon-private-ca-revocation-reason-structure
-- name: Amazon Private Ca Revoke Certificate Request Structure
+- name: Amazon Private CA Revoke Certificate Request Structure
   property_count: 3
   slug: amazon-private-ca-revoke-certificate-request-structure
-- name: Amazon Private Ca S3Object Acl Structure
+- name: Amazon Private CA S3Object Acl Structure
   property_count: 0
   slug: amazon-private-ca-s3object-acl-structure
-- name: Amazon Private Ca Signing Algorithm Structure
+- name: Amazon Private CA Signing Algorithm Structure
   property_count: 0
   slug: amazon-private-ca-signing-algorithm-structure
-- name: Amazon Private Ca Tag Certificate Authority Request Structure
+- name: Amazon Private CA Tag Certificate Authority Request Structure
   property_count: 2
   slug: amazon-private-ca-tag-certificate-authority-request-structure
-- name: Amazon Private Ca Tag Structure
+- name: Amazon Private CA Tag Structure
   property_count: 2
   slug: amazon-private-ca-tag-structure
-- name: Amazon Private Ca Untag Certificate Authority Request Structure
+- name: Amazon Private CA Untag Certificate Authority Request Structure
   property_count: 2
   slug: amazon-private-ca-untag-certificate-authority-request-structure
-- name: Amazon Private Ca Update Certificate Authority Request Structure
+- name: Amazon Private CA Update Certificate Authority Request Structure
   property_count: 3
   slug: amazon-private-ca-update-certificate-authority-request-structure
-- name: Amazon Private Ca Validity Period Type Structure
+- name: Amazon Private CA Validity Period Type Structure
   property_count: 0
   slug: amazon-private-ca-validity-period-type-structure
-- name: Amazon Private Ca Validity Structure
+- name: Amazon Private CA Validity Structure
   property_count: 2
   slug: amazon-private-ca-validity-structure
 jsonld:
@@ -2034,21 +2344,21 @@ modified: '2026-09-16'
 name: Amazon Private CA
 nav: Providers
 network: true
-overview: 'Amazon Private CA publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: AWS Certificate Manager Private Certificate Authority API. Tagged areas include Amazon Web Services, Certificate Authority, Certificates, PKI, and Security.
+overview: 'Amazon Private CA is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including AWS Certificate Manager Private Certificate Authority API, Private Ca Accesscontrolentries API, Private Ca Connectors API, and 5 more. Tagged areas include Amazon Web Services, Certificate Authority, Certificates, PKI, and Security.
 
 
-  The Amazon Private CA catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Private CA catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Private CA''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 228 more developer resources.'
+  Amazon Private CA''s developer surface includes CLI, signup flow, API reference, getting-started guide, authentication, developer portal, documentation, and 259 more developer resources.'
 plans:
-- name: Amazon Private Ca Plans Pricing
+- name: Amazon Private CA Plans Pricing
   plan_count: 10
   slug: amazon-private-ca-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
-- limit_count: 5
-  name: Amazon Private Ca Rate Limits
+- limit_count: 32
+  name: Amazon Private CA Rate Limits
   slug: amazon-private-ca-rate-limits
 rules:
 - authorship: generated
@@ -2063,6 +2373,18 @@ rules:
     warn: 4
   slug: amazon-private-ca-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Private CA API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-private-ca-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -2075,44 +2397,64 @@ rules:
     warn: 10
   slug: amazon-private-ca-spectral-rules
 score:
-  band: strong
-  composite: 62.9
+  band: exemplar
+  composite: 80.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 78.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.36
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 48
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 62.9
-    developer_ergonomics: 59.0
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 84.9
+    developer_ergonomics: 82.3
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.9
+  previous_composite: 80.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 88.9
+      total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2120,21 +2462,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-private-ca/amazon-private-ca-2026-06-20T171803.png
 security:
 - kind: authentication
-  name: Amazon Private Ca Authentication
+  name: Amazon Private CA Authentication
   slug: amazon-private-ca-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Private Ca Domain Security
+  name: Amazon Private CA Domain Security
   slug: amazon-private-ca-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Private Ca Vulnerability Disclosure
+  name: Amazon Private CA Vulnerability Disclosure
   slug: amazon-private-ca-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Private Ca Trust Center
+  name: Amazon Private CA Trust Center
   slug: amazon-private-ca-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: delete-and-restore-ca
+  slug: amazon-private-ca-delete-and-restore-ca
+- name: issue-private-certificate
+  slug: amazon-private-ca-issue-private-certificate
 slug: amazon-private-ca
 tags:
 - Amazon Web Services

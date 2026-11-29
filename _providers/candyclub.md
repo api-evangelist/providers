@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-facing commerce surface for the CandyClub Shopify storefront: a Universal Commerce Protocol (UCP) MCP endpoint plus read-only storefront browsing, governed by an llms.txt agent guide and Shopify'
@@ -105,6 +109,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://candyclub.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/candyclub/terms/candyclub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/candyclub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/candyclub/privacy/candyclub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/candyclub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/candyclub/eligibility/candyclub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/candyclub-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/candyclub/data-license/candyclub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/candyclub-data-license.yml
 created: '2026-07-17'
 description: 'CandyClub is a premium candy and confectionery brand founded in 2015, best known for its direct-to-consumer candy subscription boxes and its wholesale program that supplies curated specialty candies to boutique shops, hotels, resorts, and national retailers. The candyclub.com storefront runs on Shopify and is agent-commerce ready: it publishes an llms.txt agent guide, Shopify Customer Account OpenID Connect authentication, and a Universal Commerce Protocol (UCP) MCP endpoint that lets AI shopping agents search the catalog, build carts, apply discounts, and complete buyer-approved checkouts. CandyClub was added to the API Evangelist network as a 500 Global portfolio company; this profile is enriched from its public storefront, well-known discovery documents, and UCP/agent surface.'
 image: https://candyclub.com/cdn/shop/files/cc_logo.webp?v=1767705737&width=300
@@ -120,18 +144,29 @@ network: true
 overview: 'CandyClub is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Candy, Confectionery, E-Commerce, and Subscription.
 
 
-  CandyClub''s developer surface includes engineering blog, authentication, and 11 more developer resources.'
+  CandyClub''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
 random_paper: 13
 scopes:
-- name: Candyclub Scopes
+- name: CandyClub Scopes
   scope_count: 4
   slug: candyclub-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 18.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.7
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -139,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 18.0
+  previous_composite: 19.7
   provenance:
     mcp: platform-generated
   regulatory:
@@ -153,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/candyclub/candyclub-2026-08-07T162931.png
 security:
 - kind: authentication
-  name: Candyclub Authentication
+  name: CandyClub Authentication
   slug: candyclub-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Candyclub Domain Security
+  name: CandyClub Domain Security
   slug: candyclub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: candyclub

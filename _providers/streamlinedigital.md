@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,6 +96,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://streamlinedigital.tech/websitetermsofuse
+- group: commercial
+  href: https://artifacts.apis.io/streamlinedigital/terms/streamlinedigital-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/streamlinedigital-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/streamlinedigital/privacy/streamlinedigital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/streamlinedigital-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/streamlinedigital/eligibility/streamlinedigital-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/streamlinedigital-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/streamlinedigital/data-license/streamlinedigital-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/streamlinedigital-data-license.yml
 created: '2026-10-21'
 description: Streamline Digital provides digital transformation consulting and integration services, helping enterprises streamline operations, connect disparate software systems, and adopt AI-ready solutions. Their platform offers strategic guidance, system architecture, and implementation support to accelerate growth and improve efficiency across businesses.
 image: https://assets.cdn.filesafe.space/iwQMlpSziGSFpEjwxWal/media/68efb386629b059c45083a33.png
@@ -103,24 +127,35 @@ network: true
 overview: 'Streamline Digital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Transformation, Consulting, and Integration.
 
 
-  Streamline Digital''s developer surface includes pricing, documentation, engineering blog, support, and 8 more developer resources.'
-random_paper: 10
+  Streamline Digital''s developer surface includes pricing, documentation, engineering blog, support, and 12 more developer resources.'
+random_paper: 16
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 16.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.62
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 26.2
     discoverability: 39.3
     operational_transparency: 0.0
   needs_work:
@@ -129,7 +164,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.1
+  previous_composite: 16.6
   provenance:
     mcp: unknown
   regulatory:
@@ -137,10 +172,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -148,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/streamlinedigital/streamlinedigital-2026-11-03T143917.png
 security:
 - kind: domain-security
-  name: Streamlinedigital Domain Security
+  name: Streamline Digital Domain Security
   slug: streamlinedigital-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: streamlinedigital

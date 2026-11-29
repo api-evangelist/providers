@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.carmd.com/
@@ -163,7 +167,7 @@ description: 'CarMD specializes in automotive diagnostics and insights, selling 
 finops:
 - has_sources: false
   method: generated
-  name: Carmd Finops
+  name: CarMD Finops
   primary_unit: request
   service_category: API
   slug: carmd-finops
@@ -183,22 +187,33 @@ overview: 'CarMD is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
 
   CarMD''s developer surface includes engineering blog, support, authentication, and 17 more developer resources.'
 plans:
-- name: Carmd Plans Pricing
+- name: CarMD Plans Pricing
   plan_count: 0
   slug: carmd-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Carmd Rate Limits
+  name: CarMD Rate Limits
   slug: carmd-rate-limits
 scopes:
-- name: Carmd Scopes
+- name: CarMD Scopes
   scope_count: 4
   slug: carmd-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.92
   coverage:
     artifact_dirs: 23
     catalog_earned: 48.0
@@ -208,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 10.4
+    contract_quality: 11.9
     developer_ergonomics: 30.4
     discoverability: 80.0
-    operational_transparency: 21.1
-  previous_composite: 26.5
+    operational_transparency: 19.0
+  previous_composite: 24.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -224,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/carmd/carmd-2026-06-20T174011.png
 security:
 - kind: authentication
-  name: Carmd Authentication
+  name: CarMD Authentication
   slug: carmd-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Carmd Domain Security
+  name: CarMD Domain Security
   slug: carmd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

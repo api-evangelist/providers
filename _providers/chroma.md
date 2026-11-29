@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 18
   human_in_the_loop: 1
   name: Chroma Agentic Access
-  operation_count: 25
+  operation_count: 39
   slug: chroma-agentic-access
-  summary_line: 25 operations · 11 acting · 1 human-in-the-loop
+  summary_line: 39 operations · 18 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: The Chroma Python Client is a first-party SDK for interacting with both self-hosted Chroma servers and Chroma Cloud. It provides a simple, developer-friendly interface with a core API of just four fun
@@ -59,36 +63,152 @@ apis:
   baseurl_source: declared
   description: System-level endpoints for health checks, version information, and server diagnostics.
   name: Chroma System API
+  phrasing_intents:
+  - id: healthcheck
+    intent: Check the service health
+    question: Is the Chroma service up right now?
+  - id: heartbeat
+    intent: Get a nanosecond timestamp
+    question: What is the current nanosecond timestamp from the service?
+  - id: pre_flight_checks
+    intent: Run basic readiness checks
+    question: Are the basic readiness checks passing before I connect?
+  - id: reset
+    intent: Reset the database
+    question: How do I reset the Chroma database?
+  - id: version
+    intent: Get the server version
+    question: Which version of the server am I connected to?
+  phrasing_ops: 5
   slug: chroma-system-api
 - baseURL: https://api.trychroma.com
   baseurl_source: declared
   description: The Authentication API from Chroma — 1 operation(s) for authentication.
   name: Chroma Authentication API
+  phrasing_intents:
+  - id: get_user_identity
+    intent: Get the current user's identity
+    question: Which user am I logged in as?
+  phrasing_ops: 1
   slug: chroma-authentication-api
 - baseURL: https://api.trychroma.com
   baseurl_source: declared
   description: The Collection API from Chroma — 7 operation(s) for collection.
   name: Chroma Collection API
+  phrasing_intents:
+  - id: get_collection_by_crn
+    intent: Look up a collection by CRN
+    question: How do I resolve a Chroma Resource Name to a collection?
+  - id: list_collections
+    intent: List collections in a database
+    question: Which collections exist in my Chroma database?
+  - id: create_collection
+    intent: Create a collection in a database
+    question: How do I create a new collection in a Chroma database?
+  - id: get_collection_by_id
+    intent: Look up a collection by UUID
+    question: How do I fetch a collection using its UUID?
+  - id: get_collection
+    intent: Get a vector collection
+    question: How do I look up a Chroma collection by ID?
+  - id: update_collection
+    intent: Rename or update a collection's metadata
+    question: How do I rename an existing collection?
+  - id: delete_collection
+    intent: Delete a collection
+    question: How do I delete a collection from a database?
+  - id: fork_collection
+    intent: Fork an existing collection
+    question: How do I create a fork of an existing collection?
+  phrasing_ops: 10
   slug: chroma-collection-api
 - baseURL: https://api.trychroma.com
   baseurl_source: declared
   description: The Database API from Chroma — 3 operation(s) for database.
   name: Chroma Database API
+  phrasing_intents:
+  - id: list_databases
+    intent: List a tenant's databases
+    question: Which databases exist for my tenant?
+  - id: create_database
+    intent: Create a database for a tenant
+    question: How do I create a new database for my tenant?
+  - id: get_database_by_id
+    intent: Get a database by ID
+    question: Can I fetch a database using its ID?
+  - id: get_database
+    intent: Get a database
+    question: Can I look up a Chroma database by name?
+  - id: delete_database
+    intent: Delete a database by name
+    question: How do I delete a database by name?
+  phrasing_ops: 5
   slug: chroma-database-api
 - baseURL: https://api.trychroma.com
   baseurl_source: declared
   description: The Function API from Chroma — 4 operation(s) for function.
   name: Chroma Function API
+  phrasing_intents:
+  - id: add_attached_function_input
+    intent: Add an input collection to an async attached function
+    question: How do I feed another collection into an async attached function?
+  - id: detach_function
+    intent: Detach an async attached function from a collection
+    question: How do I stop an async attached function from running on a collection?
+  - id: attach_function
+    intent: Attach a function to a collection
+    question: How do I attach a function to a collection so it runs on new data?
+  - id: get_attached_function
+    intent: Get an attached function on a collection
+    question: Which function is attached to a collection and what does it output?
+  phrasing_ops: 4
   slug: chroma-function-api
 - baseURL: https://api.trychroma.com
   baseurl_source: declared
   description: The Record API from Chroma — 11 operation(s) for record.
   name: Chroma Record API
+  phrasing_intents:
+  - id: collection_add
+    intent: Add records to a collection
+    question: How do I add new documents and embeddings to a collection?
+  - id: collection_conditional_commit
+    intent: Commit buffered writes to a collection
+    question: How do I commit buffered writes to a collection using its read token?
+  - id: collection_conditional_get
+    intent: Get records with a read token
+    question: How do I read records from a collection and get its OCC read token?
+  - id: collection_count
+    intent: Count records in a collection
+    question: How many records are in a collection?
+  - id: collection_delete
+    intent: Delete records from a collection
+    question: How do I delete records from a collection by ID?
+  - id: collection_get
+    intent: Fetch records from a collection by ID or filter
+    question: How do I pull specific records out of a Chroma collection by their IDs or a metadata filter?
+  - id: indexing_status
+    intent: Check a collection's indexing status
+    question: Is a collection's index built yet?
+  - id: collection_query
+    intent: Query a collection with vector search
+    question: How do I find records in a collection by vector embedding?
+  phrasing_ops: 11
   slug: chroma-record-api
 - baseURL: https://api.trychroma.com
   baseurl_source: declared
   description: The Tenant API from Chroma — 2 operation(s) for tenant.
   name: Chroma Tenant API
+  phrasing_intents:
+  - id: create_tenant
+    intent: Create a tenant
+    question: How do I create a new tenant in Chroma?
+  - id: get_tenant
+    intent: Get a tenant
+    question: How do I look up a tenant by name?
+  - id: update_tenant
+    intent: Rename a tenant
+    question: How do I rename an existing tenant?
+  phrasing_ops: 3
   slug: chroma-tenant-api
 artifact_total: 55
 collections:
@@ -283,6 +403,26 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.trychroma.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/chroma/terms/chroma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chroma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chroma/privacy/chroma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chroma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chroma/compliance/chroma-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chroma-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/chroma/data-license/chroma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chroma-data-license.yml
 created: '2025-03-07'
 description: Chroma (Chroma DB) is an open-source AI-native embedding database designed to make it easy to build LLM applications by providing storage, retrieval, and management for vector embeddings, full-text search, regex search, and multi-modal retrieval (text, image, audio). Distributed under the Apache 2.0 license, Chroma can be self-hosted (single-node Python or distributed Rust-based deployment) or consumed via Chroma Cloud, a managed serverless vector database service offering usage-based pricing. Chroma is the open-source data infrastructure for AI agents and RAG (Retrieval-Augmented Generation) applications, with first-party SDKs for Python and JavaScript/TypeScript and integrations with leading embedding providers (OpenAI, Cohere, Hugging Face, sentence-transformers).
 features:
@@ -326,13 +466,13 @@ modified: '2026-05-19'
 name: Chroma
 nav: Providers
 network: true
-overview: 'Chroma publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including System API, Authentication API, Collection API, and 6 more. Tagged areas include Artificial Intelligence, AI-native, Apache 2.0, Cloud, and Embeddings.
+overview: 'Chroma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including System API, Authentication API, Collection API, and 6 more. Tagged areas include Artificial Intelligence, AI-native, Apache 2.0, Cloud, and Embeddings.
 
 
   The Chroma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chroma''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 26 more developer resources.'
+  Chroma''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 30 more developer resources.'
 plans:
 - name: Chroma Plans Pricing
   plan_count: 9
@@ -356,23 +496,40 @@ rules:
   slug: chroma-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 17.9
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 52.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.9
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 57.3
     catalog_earned_first_party: 12.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 80.9
     contract_governance: 9.8
-    contract_quality: 53.5
+    contract_quality: 60.3
     developer_ergonomics: 46.4
     discoverability: 66.7
-    operational_transparency: 36.8
-  previous_composite: 57.9
+    operational_transparency: 33.3
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     contracts:
@@ -387,8 +544,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

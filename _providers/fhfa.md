@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: The FHFA House Price Index (HPI) is a comprehensive, publicly available dataset measuring changes in single-family home values across all 50 states and over 400 American cities, with data extending ba
@@ -176,12 +180,27 @@ common:
   title: ''
   type: FinOps
   url: finops/fhfa-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/fhfa/terms/fhfa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fhfa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fhfa/privacy/fhfa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fhfa-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/fhfa/data-license/fhfa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fhfa-data-license.yml
 created: '2026-06-13'
 description: The Federal Housing Finance Agency (FHFA) is an independent federal regulator established in 2008 that supervises Fannie Mae, Freddie Mac, and the Federal Home Loan Bank System. FHFA provides publicly accessible data APIs and datasets covering house price indexes (FHFA HPI), mortgage market surveys, conforming loan limits, National Mortgage Database (NMDB) aggregate statistics, Public Use Databases (PUDB) for Fannie Mae and Freddie Mac, Uniform Appraisal Dataset (UAD) statistics, and GSE performance and duty-to-serve data. Data is available in CSV, JSON, XML, and Excel formats with open public access under FHFA's API Terms of Service.
 finops:
 - has_sources: false
   method: generated
-  name: Fhfa Finops
+  name: Federal Housing Finance Agency (FHFA) Finops
   primary_unit: ''
   service_category: API
   slug: fhfa-finops
@@ -207,21 +226,32 @@ overview: 'Federal Housing Finance Agency (FHFA) is listed with 7 APIs on the [A
   The Federal Housing Finance Agency (FHFA) catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Federal Housing Finance Agency (FHFA)''s developer surface includes support, code examples, documentation, engineering blog, and 20 more developer resources.'
+  Federal Housing Finance Agency (FHFA)''s developer surface includes support, code examples, documentation, engineering blog, and 23 more developer resources.'
 plans:
-- name: Fhfa Plans Pricing
+- name: Federal Housing Finance Agency (FHFA) Plans Pricing
   plan_count: 1
   slug: fhfa-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Fhfa Rate Limits
+  name: Federal Housing Finance Agency (FHFA) Rate Limits
   slug: fhfa-rate-limits
 score:
   band: thin
-  composite: 28.0
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    base: 28.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.91
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 51.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -229,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 23.2
+    contract_quality: 27.6
     developer_ergonomics: 16.7
     discoverability: 69.6
-    operational_transparency: 21.1
-  previous_composite: 28.0
+    operational_transparency: 19.0
+  previous_composite: 29.9
   provenance:
     conformance: first-party
   regulatory:
@@ -244,8 +274,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/fhfa/fhfa-2026-06-20T181144.png
 security:
 - kind: domain-security
-  name: Fhfa Domain Security
+  name: Federal Housing Finance Agency (FHFA) Domain Security
   slug: fhfa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Fhfa Vulnerability Disclosure
+  name: Federal Housing Finance Agency (FHFA) Vulnerability Disclosure
   slug: fhfa-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: fhfa

@@ -13,21 +13,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Bilinc Cloud provides a RESTful API for verifiable memory operations, as documented in the Cloud API reference.
@@ -198,6 +203,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/rearclabs/workspace/bilinc/overview
+- group: commercial
+  href: https://artifacts.apis.io/bilinc-space/terms/bilinc-space-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bilinc-space-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bilinc-space/privacy/bilinc-space-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bilinc-space-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bilinc-space/eligibility/bilinc-space-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bilinc-space-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bilinc-space/data-license/bilinc-space-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bilinc-space-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Docs provide API reference but no OpenAPI/AsyncAPI/GraphQL spec is published.
@@ -244,12 +269,12 @@ overview: 'Bilinc is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Bilinc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bilinc''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  Bilinc''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Bilinc Space Plans Pricing
+- name: Bilinc Plans Pricing
   plan_count: 5
   slug: bilinc-space-plans-pricing
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -264,22 +289,41 @@ rules:
     warn: 1
   slug: bilinc-space-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 49.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 39.3
-    discoverability: 57.1
-    operational_transparency: 18.4
+    contract_quality: 27.4
+    developer_ergonomics: 59.5
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.0
   provenance:
     conformance: derived
     contracts:
@@ -293,24 +337,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Bilinc Space Authentication
+  name: Bilinc Authentication
   slug: bilinc-space-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bilinc Space Domain Security
+  name: Bilinc Domain Security
   slug: bilinc-space-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bilinc Space Vulnerability Disclosure
+  name: Bilinc Vulnerability Disclosure
   slug: bilinc-space-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bilinc-space

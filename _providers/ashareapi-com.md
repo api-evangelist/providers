@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Ashareapi Com Agentic Access
+  name: ashareapi-com Agentic Access
   operation_count: 97
   slug: ashareapi-com-agentic-access
   summary_line: 97 operations · 7 acting
@@ -67,7 +71,7 @@ apis:
   description: The pro API from ashareapi-com — 84 operation(s) for pro.
   name: ashareapi-com Pro API
   slug: ashareapi-com-pro-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/ashareapi-com/agentic-access/ashareapi-com-agentic-access.yml
@@ -196,8 +200,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://ashareapi.com/docs/
+- group: commercial
+  href: https://artifacts.apis.io/ashareapi-com/terms/ashareapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ashareapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ashareapi-com/eligibility/ashareapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ashareapi-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ashareapi-com/data-license/ashareapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ashareapi-com-data-license.yml
 created: '2026-10-30'
 description: AshareAPI provides free and paid endpoints for Chinese stock market data, covering real-time quotes, K-line charts, market overviews, financial statements, and more. Users can access a set of free endpoints without registration, while full access requires an API key obtainable via the pricing page. The service offers MCP integration for AI agents, detailed documentation, and a status page showing data source health. It targets developers building financial analysis, trading bots, and data-driven applications in China.
+finops:
+- has_sources: true
+  method: derived
+  name: ashareapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ashareapi-com-finops
+  template: true
 image: https://ashareapi.com/og-image.png
 jsonld:
 - class_count: 2
@@ -213,21 +240,21 @@ modified: '2026-10-30'
 name: ashareapi-com
 nav: Providers
 network: true
-overview: 'ashareapi-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Free API, Market Kline API, and Pro API. Tagged areas include Company, Finance, Stock Market, Data API, and China.
+overview: 'ashareapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Free API, Market Kline API, and Pro API. Tagged areas include Company, Finance, Stock Market, Data API, and China.
 
 
   The ashareapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ashareapi-com''s developer surface includes authentication, documentation, pricing, support, API reference, getting-started guide, and 21 more developer resources.'
+  ashareapi-com''s developer surface includes authentication, documentation, pricing, support, API reference, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Ashareapi Com Plans Pricing
+- name: ashareapi-com Plans Pricing
   plan_count: 4
   slug: ashareapi-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Ashareapi Com Rate Limits
+  name: ashareapi-com Rate Limits
   slug: ashareapi-com-rate-limits
 rules:
 - authorship: generated
@@ -243,28 +270,45 @@ rules:
     warn: 2
   slug: ashareapi-com-rules
 scopes:
-- name: Ashareapi Com Scopes
+- name: ashareapi-com Scopes
   scope_count: 0
   slug: ashareapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.5
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.44
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 43.2
-    developer_ergonomics: 46.9
-    discoverability: 65.0
-    operational_transparency: 21.1
+    contract_quality: 49.0
+    developer_ergonomics: 68.3
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +316,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 49.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,22 +338,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ashareapi-com/ashareapi-com-2026-11-03T121156.png
 security:
 - kind: authentication
-  name: Ashareapi Com Authentication
+  name: ashareapi-com Authentication
   slug: ashareapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ashareapi Com Domain Security
+  name: ashareapi-com Domain Security
   slug: ashareapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

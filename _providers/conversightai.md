@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -130,6 +134,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/conversightai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/conversightai/privacy/conversightai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conversightai-privacy-policy.yml
 created: '2026-07-17'
 description: ConverSight.ai is an agentic decision-intelligence platform for supply chain, giving manufacturing, distribution, and retail organizations AI agents that automate routine planning, procurement, and optimization decisions. Its patented Athena AI engine sits on a Data Workbench, a UniVerse knowledge layer, and a workflow engine, and ships ready-to-deploy agents (Demand Planner, Supply Planner, Production Planner, Procurement, Inventory Optimizer, Supply Assurance, Supplier Scorecard, S&OP Coordinator) across four intelligence levels from conversational assistant to autonomous AI employee. Pre-built connectors and open APIs let it run alongside SAP, Acumatica, Sage, NetSuite, Microsoft Dynamics, Snowflake, QuickBooks, Kinaxis, Fishbowl, and Katana, and the company is a Techstars-backed venture serving 1,500+ supply chain organizations under SOC 2 Type II, ISO 27001, and GDPR compliance.
 image: https://conversight.ai/wp-content/uploads/2025/07/ConverSight.ai-Logo-Dark-1.webp
@@ -141,17 +150,28 @@ network: true
 overview: 'ConverSight.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Supply Chain, Decision Intelligence, and AI Agents.
 
 
-  ConverSight.ai''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, changelog, and 14 more developer resources.'
+  ConverSight.ai''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, changelog, and 15 more developer resources.'
 plans:
-- name: Conversightai Plans Pricing
+- name: ConverSight.ai Plans Pricing
   plan_count: 3
   slug: conversightai-plans-pricing
-random_paper: 6
+random_paper: 20
 score:
-  band: thin
-  composite: 30.0
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 26.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.78
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -159,13 +179,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 30.0
+    operational_transparency: 14.3
+  previous_composite: 25.8
   provenance:
     conformance: first-party
   regulatory:
@@ -177,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,7 +208,7 @@ score:
 screenshot: https://apis.io/screenshots/conversightai/conversightai-2026-07-25T210348.png
 security:
 - kind: domain-security
-  name: Conversightai Domain Security
+  name: ConverSight.ai Domain Security
   slug: conversightai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: conversightai

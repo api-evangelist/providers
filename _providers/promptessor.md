@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public REST API for PrompTessor prompt workflows, usage, history, presets, library, uploads and webhooks.
@@ -192,6 +196,31 @@ common:
   title: ''
   type: Support
   url: https://promptessor.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/promptessor/terms/promptessor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/promptessor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/promptessor/privacy/promptessor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/promptessor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/promptessor/eligibility/promptessor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/promptessor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/promptessor/ai-preferences/promptessor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/promptessor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/promptessor/data-license/promptessor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/promptessor-data-license.yml
 created: '2026-10-18'
 description: PrompTessor provides an AI prompt generation, optimization, and library platform. It offers tools to create, analyze, refine, and reverse‑engineer prompts for various AI models, supporting text, image, video, and code prompts. Users can organize prompts in a workspace, integrate with popular AI services, and access a marketplace of prompt templates. The platform includes documentation, pricing plans, and community resources for developers and prompt engineers.
 image: https://promptessor.com/OG-LandingPage.png
@@ -211,8 +240,8 @@ overview: 'PrompTessor publishes 1 API contract indexed on the [APIs.io](https:/
   The PrompTessor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  PrompTessor''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, engineering blog, pricing, and 23 more developer resources.'
-random_paper: 6
+  PrompTessor''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, engineering blog, pricing, and 28 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -227,24 +256,41 @@ rules:
     warn: 4
   slug: promptessor-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.7
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 31.5
+    contract_quality: 53.2
+    developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 49.4
+    operational_transparency: 28.6
+  previous_composite: 46.7
   provenance:
     conformance: derived
     mcp: unknown
@@ -254,21 +300,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/promptessor/promptessor-2026-11-03T141557.png
 security:
 - kind: authentication
-  name: Promptessor Authentication
+  name: PrompTessor Authentication
   slug: promptessor-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Promptessor Domain Security
+  name: PrompTessor Domain Security
   slug: promptessor-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -56,21 +60,66 @@ apis:
   baseurl_source: declared
   description: Operations about user avatars
   name: Gravatar Avatars API
+  phrasing_intents:
+  - id: getAvatars
+    intent: List my avatars
+    question: Which Gravatar images do I have uploaded?
+  - id: uploadAvatar
+    intent: Upload an avatar image
+    question: How do I upload a new profile picture?
+  - id: deleteAvatar
+    intent: Delete an avatar
+    question: Can I remove an old avatar?
+  - id: updateAvatar
+    intent: Update an avatar's rating or alt text
+    question: Can I change the rating or alt text of an avatar?
+  - id: setEmailAvatar
+    intent: Set an avatar for an email
+    question: How do I make a specific image my avatar for an email?
+  phrasing_ops: 5
   slug: gravatar-avatars-api
 - baseURL: https://0.gravatar.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Experimental operations that might be subject to change. Use with caution.
   name: Gravatar Experimental API
+  phrasing_intents:
+  - id: searchProfilesByVerifiedAccount
+    intent: Find profiles with a verified account
+    question: How do I find the Gravatar profile of someone who verified their GitHub account?
+  - id: getVerifiedAccountServices
+    intent: List services that can be verified
+    question: Which third-party services can be used to verify a Gravatar profile?
+  phrasing_ops: 2
   slug: gravatar-experimental-api
 - baseURL: https://0.gravatar.com
   baseurl_source: declared
   description: Operations about user profiles
   name: Gravatar Profiles API
+  phrasing_intents:
+  - id: getProfileById
+    intent: Look up a profile by identifier
+    question: How do I get the profile for an email hash?
+  - id: getProfile
+    intent: Get my own profile
+    question: What profile information is available for the user I'm authenticated as?
+  - id: updateProfile
+    intent: Update my own profile
+    question: How do I change my display name or job title?
+  - id: associatedEmail
+    intent: Check an email against my account
+    question: Is a given email hash linked to my account?
+  phrasing_ops: 4
   slug: gravatar-profiles-api
 - baseURL: https://0.gravatar.com
   baseurl_source: declared
   description: Operations about QR codes
   name: Gravatar Qr Code API
+  phrasing_intents:
+  - id: getQrCodeBySha256Hash
+    intent: Get a QR code for a Gravatar profile
+    question: Can I generate a scannable QR code for a user's Gravatar profile?
+  phrasing_ops: 1
   slug: gravatar-qr-code-api
 artifact_total: 40
 collections:
@@ -182,6 +231,21 @@ common:
   title: ''
   type: Blog
   url: https://blog.gravatar.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/gravatar/terms/gravatar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gravatar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gravatar/eligibility/gravatar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gravatar-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/gravatar/data-license/gravatar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gravatar-data-license.yml
 created: '2026-06-13'
 description: Gravatar (Globally Recognized Avatar) is a service that provides universally recognized avatars and rich identity profiles tied to email addresses via SHA256 hash. Developers can fetch user avatars, profile information, verified social accounts, and identity data using a REST API with API key or OAuth authentication. The service offers both a public avatar CDN (no auth required) and a REST API (v3) for profiles, avatar management, QR codes, and verified account lookups.
 examples:
@@ -274,18 +338,18 @@ modified: '2026-06-13'
 name: Gravatar
 nav: Providers
 network: true
-overview: 'Gravatar publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Avatars API, Experimental API, Profiles API, and 1 more. Tagged areas include Avatars, Identity, Profiles, Social, and Image.
+overview: 'Gravatar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Avatars API, Experimental API, Profiles API, and 1 more. Tagged areas include Avatars, Identity, Profiles, Social, and Image.
 
 
   The Gravatar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gravatar''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, status page, engineering blog, and 15 more developer resources.'
+  Gravatar''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, status page, engineering blog, and 18 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Rate Limits
@@ -309,23 +373,40 @@ scopes:
   summary_line: 3 scopes · implicit
 score:
   band: developing
-  composite: 39.8
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.23
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 9.8
-    contract_quality: 60.4
+    contract_quality: 68.7
     developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 38.5
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     contracts:
@@ -338,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

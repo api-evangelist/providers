@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,11 +38,12 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 33.2
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
@@ -133,6 +137,7 @@ apis:
   slug: mesh-tokennetworkpairs-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Wallets API from Mesh — 2 operation(s) for wallets.
   name: Mesh Wallets API
   slug: mesh-wallets-api
@@ -317,6 +322,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mesh/terms/mesh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mesh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mesh/privacy/mesh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mesh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mesh/compliance/mesh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mesh-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mesh/eligibility/mesh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mesh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mesh/ai-preferences/mesh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mesh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mesh/data-license/mesh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mesh-data-license.yml
 created: '2026-07-17'
 description: Mesh is the first global crypto payments network, connecting hundreds of exchanges, wallets, and financial platforms into a single, unified infrastructure layer so businesses can let users pay, get paid, deposit, and transfer digital assets from any wallet on any chain. The Mesh Connect Integration API lets developers programmatically generate Link tokens for Mesh's hosted connection UX, initiate managed crypto transfers (deposit, payment, onramp, withdrawal), read holdings, balances, and transaction history across connected exchange and self-custody accounts, verify wallet ownership, and receive HMAC-signed transfer-status webhooks. Mesh handles credential validation, MFA, OAuth, and per-integration error handling on the developer's behalf. Formerly Front Finance. SOC 2 Type II certified. Backed by Anthemis and General Catalyst.
 image: https://cdn.prod.website-files.com/656cc624086b77872a31a084/68d8116f8f0a10f661523cea_Favicon_new.png
@@ -325,14 +360,14 @@ modified: '2026-09-16'
 name: Mesh
 nav: Providers
 network: true
-overview: 'Mesh publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Balance API, BrokerAccountDetail API, and 16 more. Tagged areas include Company, Cryptocurrency, Payments, Digital Assets, and Financial Services.
+overview: 'Mesh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Assets API, Balance API, BrokerAccountDetail API, and 16 more. Tagged areas include Company, Cryptocurrency, Payments, Digital Assets, and Financial Services.
 
 
   The Mesh catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mesh''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, changelog, sandbox, and 25 more developer resources.'
-random_paper: 21
+  Mesh''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, changelog, sandbox, and 31 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -347,10 +382,27 @@ rules:
     warn: 6
   slug: mesh-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.37
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -358,13 +410,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 56.9
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 54.1
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.4
   provenance:
     conformance: first-party
     contracts:
@@ -379,9 +437,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

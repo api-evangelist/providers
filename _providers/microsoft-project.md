@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -64,66 +68,278 @@ apis:
   baseurl_source: declared
   description: Manage resource assignments to tasks
   name: Microsoft Project Assignments API
+  phrasing_intents:
+  - id: listProjectAssignments
+    intent: List published assignments on a project
+    question: Which resources are assigned to tasks on a published project?
+  - id: listDraftAssignments
+    intent: List draft assignments on a project
+    question: What assignments are still in the draft for a project?
+  - id: createDraftAssignment
+    intent: Assign a resource to a task in a project draft
+    question: How do I assign a resource to a task before a project is published?
+  - id: deleteDraftAssignment
+    intent: Delete an assignment from a project draft
+    question: How do I remove a resource assignment from a project draft?
+  - id: listEnterpriseResourceAssignments
+    intent: List assignments for an enterprise resource
+    question: Which projects is a given enterprise resource assigned to?
+  phrasing_ops: 5
   slug: microsoft-project-assignments-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage enterprise calendars
   name: Microsoft Project Calendars API
+  phrasing_intents:
+  - id: listCalendars
+    intent: List enterprise calendars
+    question: What enterprise calendars are defined in Project Server?
+  - id: createCalendar
+    intent: Create an enterprise calendar
+    question: How do I add a new enterprise calendar for resources?
+  - id: getCalendar
+    intent: Get an enterprise calendar
+    question: How do I look up one enterprise calendar by ID?
+  - id: deleteCalendar
+    intent: Delete an enterprise calendar
+    question: How do I remove an enterprise calendar?
+  phrasing_ops: 4
   slug: microsoft-project-calendars-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage enterprise custom field definitions
   name: Microsoft Project Custom Fields API
+  phrasing_intents:
+  - id: listCustomFields
+    intent: List enterprise custom fields
+    question: What custom fields are defined in Project Online?
+  - id: createCustomField
+    intent: Create an enterprise custom field
+    question: How do I add a custom field to projects in Project Online?
+  - id: getCustomField
+    intent: Get an enterprise custom field
+    question: How do I look up one custom field definition by ID?
+  - id: deleteCustomField
+    intent: Delete an enterprise custom field
+    question: How do I remove a custom field definition?
+  phrasing_ops: 4
   slug: microsoft-project-custom-fields-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage enterprise project type configurations
   name: Microsoft Project Enterprise Project Types API
+  phrasing_intents:
+  - id: listEnterpriseProjectTypes
+    intent: List enterprise project types
+    question: What enterprise project types are configured in Project Server?
+  - id: createEnterpriseProjectType
+    intent: Create an enterprise project type
+    question: How do I define a new enterprise project type?
+  - id: getEnterpriseProjectType
+    intent: Get an enterprise project type
+    question: What settings does one enterprise project type have?
+  - id: deleteEnterpriseProjectType
+    intent: Delete an enterprise project type
+    question: How do I remove an enterprise project type?
+  phrasing_ops: 4
   slug: microsoft-project-enterprise-project-types-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage event handler subscriptions
   name: Microsoft Project Event Handlers API
+  phrasing_intents:
+  - id: listEventHandlers
+    intent: List event handlers
+    question: Which event handlers are registered in Project Server?
+  - id: createEventHandler
+    intent: Register an event handler
+    question: How do I register a custom event handler for a Project Server event?
+  - id: getEventHandler
+    intent: Get an event handler
+    question: What event handler is registered with a given GUID?
+  - id: deleteEventHandler
+    intent: Delete an event handler
+    question: How do I unregister an event handler from Project Server?
+  phrasing_ops: 4
   slug: microsoft-project-event-handlers-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage lookup table definitions and entries
   name: Microsoft Project Lookup Tables API
+  phrasing_intents:
+  - id: listLookupTables
+    intent: List lookup tables
+    question: What lookup tables are defined in Project Online?
+  - id: createLookupTable
+    intent: Create a lookup table
+    question: How do I create a new lookup table for custom fields?
+  - id: getLookupTable
+    intent: Get a lookup table
+    question: What entries does a particular lookup table contain?
+  - id: deleteLookupTable
+    intent: Delete a lookup table
+    question: How do I delete a lookup table I no longer use?
+  - id: listLookupTableEntries
+    intent: List entries in a lookup table
+    question: What values are in a given lookup table?
+  - id: createLookupTableEntry
+    intent: Add an entry to a lookup table
+    question: How do I add a new value to an existing lookup table?
+  phrasing_ops: 6
   slug: microsoft-project-lookup-tables-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage workflow phases
   name: Microsoft Project Phases API
+  phrasing_intents:
+  - id: listPhases
+    intent: List workflow phases
+    question: What workflow phases exist in my Project Online project?
+  - id: createPhase
+    intent: Create a workflow phase
+    question: How do I add a new phase to a project's workflow?
+  - id: getPhase
+    intent: Get a workflow phase
+    question: What are the details of one workflow phase?
+  - id: deletePhase
+    intent: Delete a workflow phase
+    question: How do I remove a phase from a project's workflow?
+  phrasing_ops: 4
   slug: microsoft-project-phases-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage projects and project lifecycle operations
   name: Microsoft Project Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects in Project Online
+    question: Which projects can I see in Project Online?
+  - id: createProject
+    intent: Create a new project
+    question: How do I create a new project in Project Online?
+  - id: getProject
+    intent: Get a project by ID
+    question: What are the details of a specific project?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  - id: checkOutProject
+    intent: Check out a project for editing
+    question: How do I check out a project so I can edit it?
+  - id: checkInProject
+    intent: Check in a project draft
+    question: Can I check in a project draft when I'm done editing?
+  - id: publishProject
+    intent: Publish a project draft
+    question: How do I publish a project draft so others can see it?
+  - id: submitProjectToWorkflow
+    intent: Submit a project to workflow
+    question: How do I submit a project to its workflow?
+  phrasing_ops: 9
   slug: microsoft-project-projects-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage enterprise resources and project resources
   name: Microsoft Project Resources API
+  phrasing_intents:
+  - id: listDraftProjectResources
+    intent: List resources in a project draft
+    question: Which resources are in the draft of my project?
+  - id: addDraftProjectResource
+    intent: Add a resource to a project draft
+    question: How do I add an existing resource to a project draft?
+  - id: listProjectResources
+    intent: List resources assigned to a project
+    question: Which resources are assigned to a given project in Project Online?
+  - id: listEnterpriseResources
+    intent: List all enterprise resources
+    question: Who are all the enterprise resources in Project Online?
+  - id: createEnterpriseResource
+    intent: Create an enterprise resource
+    question: How do I add a new resource to the enterprise resource pool?
+  phrasing_ops: 5
   slug: microsoft-project-resources-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage workflow stages
   name: Microsoft Project Stages API
+  phrasing_intents:
+  - id: listStages
+    intent: List workflow stages
+    question: What workflow stages exist in my Project Online project?
+  - id: createStage
+    intent: Create a workflow stage
+    question: How do I add a new stage to a workflow phase?
+  - id: getStage
+    intent: Get a workflow stage
+    question: What are the details of one workflow stage?
+  - id: deleteStage
+    intent: Delete a workflow stage
+    question: How do I remove a stage from a workflow phase?
+  phrasing_ops: 4
   slug: microsoft-project-stages-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage project tasks and subtasks
   name: Microsoft Project Tasks API
+  phrasing_intents:
+  - id: listProjectTasks
+    intent: List published tasks in a project
+    question: What tasks are published in a Project Online project?
+  - id: getProjectTask
+    intent: Get a published task in a project
+    question: How do I look up one task by its ID in a project?
+  - id: listDraftTasks
+    intent: List draft tasks in a project
+    question: What tasks are in the draft of a project?
+  - id: createDraftTask
+    intent: Create a draft task in a project
+    question: How do I add a new task to a project draft?
+  - id: deleteDraftTask
+    intent: Delete a draft task from a project
+    question: How do I remove a task from a project draft?
+  - id: updateDraftTask
+    intent: Update a draft task in a project
+    question: How do I change the percent complete of a draft task?
+  - id: listDraftTaskLinks
+    intent: List draft task dependencies in a project
+    question: What task dependencies are in the draft of a project?
+  - id: createDraftTaskLink
+    intent: Create a draft task dependency link
+    question: How do I link two tasks as predecessor and successor in the draft?
+  phrasing_ops: 8
   slug: microsoft-project-tasks-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage timesheet periods, lines, and work entries
   name: Microsoft Project Timesheets API
+  phrasing_intents:
+  - id: listTimeSheetPeriods
+    intent: List timesheet periods
+    question: Which timesheet periods are available for timesheet entry?
+  - id: getTimeSheet
+    intent: Get a timesheet for a period
+    question: How do I open my timesheet for a specific period?
+  - id: listTimeSheetLines
+    intent: List lines in a timesheet
+    question: What hours have I entered in a timesheet period?
+  - id: createTimeSheetLine
+    intent: Add an hour line to a timesheet
+    question: How do I add a day of hours to my timesheet?
+  - id: submitTimeSheetForApproval
+    intent: Submit a timesheet for approval
+    question: How do I send my timesheet to my manager for approval?
+  phrasing_ops: 5
   slug: microsoft-project-timesheets-api
 - baseURL: https://{tenant}.sharepoint.com/sites/pwa/_api/ProjectServer
   baseurl_source: declared
   description: Manage workflow activities
   name: Microsoft Project Workflow Activities API
+  phrasing_intents:
+  - id: listWorkflowActivities
+    intent: List workflow activities
+    question: What workflow activities are defined for my project server?
+  phrasing_ops: 1
   slug: microsoft-project-workflow-activities-api
 - description: REST API for accessing and managing Project Online data, including projects, tasks, resources, and assignments.
   name: Microsoft Project Online API
@@ -140,7 +356,7 @@ apis:
 - description: Client-side object model for programmatically interacting with Microsoft Project desktop applications.
   name: Microsoft Project Desktop CSOM API
   slug: microsoft-project-desktop-csom-api
-artifact_total: 112
+artifact_total: 130
 collections:
 - collection_type: postman
   name: Microsoft Project Online REST Assignments API
@@ -221,6 +437,20 @@ collections:
   name: Microsoft Project Online REST Assignments Workflow Activities API
   slug: open-microsoft-project-workflow-activities-api
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-project/capabilities/microsoft-project-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microsoft-project-capability-edges.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/lifecycle/products/project-online
+- group: design
+  href: https://artifacts.apis.io/microsoft-project/lifecycle/microsoft-project-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-project-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-project/rules/microsoft-project-spectral-rules.yml
   title: ''
@@ -453,6 +683,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-project-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-project/terms/microsoft-project-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-project-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-project/privacy/microsoft-project-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-project-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-project/eligibility/microsoft-project-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-project-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-project/ai-preferences/microsoft-project-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-project-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-project/data-license/microsoft-project-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-project-data-license.yml
 created: '2024-01-15'
 description: Microsoft Project is a project management software product developed by Microsoft. It provides tools for developing plans, assigning resources to tasks, tracking progress, managing budgets, and analyzing workloads. Microsoft Project offers REST APIs via SharePoint/Project Online, a Client-Side Object Model (CSOM), OData reporting feeds, and JavaScript APIs for building add-ins and integrations.
 examples:
@@ -533,6 +788,60 @@ integrations:
 - description: Export and import project data to Excel for custom analysis, reporting, and data manipulation.
   name: Excel
 json_schemas:
+- name: EnterpriseProjectTypeCollection
+  property_count: 1
+  slug: microsoft-project-enterprise-project-type-collection
+- name: EnterpriseProjectTypeCreate
+  property_count: 2
+  slug: microsoft-project-enterprise-project-type-create
+- name: EnterpriseProjectType
+  property_count: 5
+  slug: microsoft-project-enterprise-project-type
+- name: EventHandlerCollection
+  property_count: 1
+  slug: microsoft-project-event-handler-collection
+- name: EventHandlerCreate
+  property_count: 5
+  slug: microsoft-project-event-handler-create
+- name: EventHandler
+  property_count: 6
+  slug: microsoft-project-event-handler
+- name: LookupTableCollection
+  property_count: 1
+  slug: microsoft-project-lookup-table-collection
+- name: LookupTableCreate
+  property_count: 2
+  slug: microsoft-project-lookup-table-create
+- name: LookupTableEntryCollection
+  property_count: 1
+  slug: microsoft-project-lookup-table-entry-collection
+- name: LookupTableEntryCreate
+  property_count: 2
+  slug: microsoft-project-lookup-table-entry-create
+- name: LookupTable
+  property_count: 4
+  slug: microsoft-project-lookup-table
+- name: PhaseCollection
+  property_count: 1
+  slug: microsoft-project-phase-collection
+- name: PhaseCreate
+  property_count: 2
+  slug: microsoft-project-phase-create
+- name: Phase
+  property_count: 3
+  slug: microsoft-project-phase
+- name: StageCollection
+  property_count: 1
+  slug: microsoft-project-stage-collection
+- name: StageCreate
+  property_count: 3
+  slug: microsoft-project-stage-create
+- name: Stage
+  property_count: 4
+  slug: microsoft-project-stage
+- name: WorkflowActivityCollection
+  property_count: 1
+  slug: microsoft-project-workflow-activity-collection
 - name: Assignment
   property_count: 10
   slug: rest-api-assignment
@@ -596,12 +905,12 @@ overview: 'Microsoft Project is listed with 21 APIs on the [APIs.io](https://api
   The Microsoft Project catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Project''s developer surface includes documentation, changelog, authentication, developer portal, engineering blog, pricing, support, and 45 more developer resources.'
+  Microsoft Project''s developer surface includes documentation, changelog, authentication, developer portal, engineering blog, pricing, support, and 53 more developer resources.'
 plans:
 - name: Microsoft Project Plans Pricing
   plan_count: 6
   slug: microsoft-project-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Microsoft Project Rate Limits
@@ -648,24 +957,41 @@ scopes:
   slug: microsoft-project-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.34
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 78.0
     catalog_earned_first_party: 0.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.6
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 30.4
+    contract_quality: 34.7
     developer_ergonomics: 65.5
-    discoverability: 80.4
-    operational_transparency: 44.7
-  previous_composite: 47.1
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -681,9 +1007,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

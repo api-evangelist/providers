@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 9.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -125,14 +129,25 @@ press:
 - date: ''
   title: THOMSON REUTERS - EDITED TRANSCRIPT - Q4 2019 ...
   url: https://www.genesco.com/static-files/15de29ce-baad-457f-8d34-000574ea17fe
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Genesco Rate Limits
   slug: genesco-rate-limits
 score:
   band: minimal
-  composite: 7.1
+  composite: 6.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 7.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.19
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -148,7 +163,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 7.1
+  previous_composite: 6.2
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -157,9 +172,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

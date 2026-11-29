@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://supermodel.ai/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/irreverent-labs/terms/irreverent-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/irreverent-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/irreverent-labs/privacy/irreverent-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/irreverent-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/irreverent-labs/eligibility/irreverent-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/irreverent-labs-eligibility.yml
 created: '2026-07-17'
 description: Irreverent Labs is a Bellevue, Washington startup founded in 2021 and backed by Andreessen Horowitz (a16z), Samsung Next, and Michael Ovitz. The company began by building MechaFightClub, a web3 gaming property, then pivoted to generative AI, developing video foundation models intended to let creators, game studios, and developers produce short-form video from natural-language prompts. Its current public product is Supermodel (supermodel.ai), an autonomous on-chain trading agent that watches top Hyperliquid wallets, scores their track records, and fuses crowd, technical, and prediction-market signals into trades. The company has publicly signaled intent to ship a developer API for its video generation models, but no public API, developer portal, OpenAPI, or SDK has been released as of this profile.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/irreverent-labs.png
@@ -66,12 +85,23 @@ name: Irreverent Labs
 nav: Providers
 network: true
 overview: Irreverent Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Foundation Models.
-random_paper: 21
+random_paper: 23
 score:
   band: minimal
-  composite: 7.8
+  composite: 8.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.06
+      facet: regulatory
+      mean: 20.6
+      score: 6.9
+      weight: 0.15
+    base: 10.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.31
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -79,21 +109,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.8
+  previous_composite: 8.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 12.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

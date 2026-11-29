@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Dataquoll Io Agentic Access
+  name: DataQuoll Agentic Access
   operation_count: 29
   slug: dataquoll-io-agentic-access
   summary_line: 29 operations · 2 acting
@@ -104,7 +108,7 @@ apis:
   description: 'Official documents from the publisher registry: media releases, news, alerts and notices, versioned and kept after the publisher deletes them. South Australia Police and Tasmania Police first.'
   name: DataQuoll Publications API
   slug: dataquoll-io-publications-api
-artifact_total: 25
+artifact_total: 35
 common:
 - group: agent
   href: https://artifacts.apis.io/dataquoll-io/agentic-access/dataquoll-io-agentic-access.yml
@@ -270,8 +274,34 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: DataQuoll is a data platform that aggregates scattered Australian public emergency and hazard data, normalises it into a consistent schema, and publishes it via a REST API. It covers incidents like fires, floods, storms, rescues, hazmat events, and disaster declarations, with historical archives back to 1840. The service provides live counts, maps, and industry calendars, enabling developers to integrate clean, machine‑readable data quickly for dashboards, automation, models, or products.
+finops:
+- has_sources: true
+  method: derived
+  name: DataQuoll Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dataquoll-io-finops
+  template: false
 image: https://dataquoll.io/opengraph-image-12o0cb?59ddfaada03d40e0
 json_schemas:
+- name: CalendarDay
+  property_count: 11
+  slug: dataquoll-io-calendar-day
+- name: CalendarDiscrepancy
+  property_count: 2
+  slug: dataquoll-io-calendar-discrepancy
+- name: CalendarEdition
+  property_count: 8
+  slug: dataquoll-io-calendar-edition
+- name: CalendarVerdict
+  property_count: 10
+  slug: dataquoll-io-calendar-verdict
+- name: DeclarationDetail
+  property_count: 18
+  slug: dataquoll-io-declaration-detail
+- name: DeclarationList
+  property_count: 7
+  slug: dataquoll-io-declaration-list
 - name: EventFeature
   property_count: 4
   slug: dataquoll-io-event-feature
@@ -287,6 +317,15 @@ json_schemas:
 - name: IncidentFeature
   property_count: 4
   slug: dataquoll-io-incident-feature
+- name: PointDeclarationResult
+  property_count: 11
+  slug: dataquoll-io-point-declaration-result
+- name: PointLookupRequest
+  property_count: 5
+  slug: dataquoll-io-point-lookup-request
+- name: PostcodeDeclarationResult
+  property_count: 11
+  slug: dataquoll-io-postcode-declaration-result
 - name: Publication
   property_count: 16
   slug: dataquoll-io-publication
@@ -300,7 +339,7 @@ modified: '2026-11-05'
 name: DataQuoll
 nav: Providers
 network: true
-overview: 'DataQuoll publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Calendars API, Declarations API, and 8 more. Tagged areas include Company, Data, Emergency, Australia, and Public Data.
+overview: 'DataQuoll publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Addresses API, Calendars API, Declarations API, and 8 more. Tagged areas include Company, Data, Emergency, Australia, and Public Data.
 
 
   The DataQuoll catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -308,10 +347,10 @@ overview: 'DataQuoll publishes 11 API contracts indexed on the [APIs.io](https:/
 
   DataQuoll''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
 plans:
-- name: Dataquoll Io Plans Pricing
+- name: DataQuoll Plans Pricing
   plan_count: 10
   slug: dataquoll-io-plans-pricing
-random_paper: 4
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -327,21 +366,53 @@ rules:
   slug: dataquoll-io-rules
 score:
   band: strong
-  composite: 58.0
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.21
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 74.8
+    artifact_dirs: 27
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 61.5
+    contract_quality: 70.1
     developer_ergonomics: 56.4
-    discoverability: 67.9
-    operational_transparency: 31.6
+    discoverability: 85.7
+    operational_transparency: 28.6
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - australia
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - anz
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,23 +429,23 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dataquoll Io Authentication
+  name: DataQuoll Authentication
   slug: dataquoll-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dataquoll Io Domain Security
+  name: DataQuoll Domain Security
   slug: dataquoll-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Dataquoll Io Vulnerability Disclosure
+  name: DataQuoll Vulnerability Disclosure
   slug: dataquoll-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

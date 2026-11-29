@@ -15,33 +15,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: FBS's proprietary REST API over Flexmls MLS content. Documented services include Listings (plus photos, documents, floor plans, videos, virtual tours, open houses, rooms, units, history and rules), Co
@@ -235,6 +240,31 @@ common:
   title: ''
   type: Certification
   url: https://services.reso.org/orgs?showStats=true&showEndorsements=true
+- group: commercial
+  href: https://artifacts.apis.io/spark-platform/terms/spark-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spark-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spark-platform/privacy/spark-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spark-platform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spark-platform/eligibility/spark-platform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spark-platform-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spark-platform/ai-preferences/spark-platform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spark-platform-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spark-platform/data-license/spark-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spark-platform-data-license.yml
 created: '2026-07-26'
 description: 'Spark Platform is the MLS data platform built by FBS, a 100% employee-owned company in Fargo, North Dakota that has served the US Multiple Listing Service industry for over 30 years and operates the Flexmls MLS system for more than 120 MLS organizations. Spark sits in the distribution layer of US residential real estate: it takes MLS content out of Flexmls and exposes it to third-party developers through two documented interfaces — the proprietary Spark API (https://sparkapi.com/v1, SparkQL filtering, listings, contacts, saved searches, market statistics, portals/VOW accounts) and a RESO Web API implementation at the /Reso/OData endpoint (https://replication.sparkapi.com/Version/3/Reso/OData/) serving Property, Member, Office, Media, OpenHouse, Room, Unit, GreenVerification, PowerProduction and Lookup resources against the RESO Data Dictionary. FBS is a RESO Certified technology provider (Unique Organization Identifier T00000052, status "Certified Current") and appears as the
   certifying provider on RESO Web API Core 2.0.0 and Data Dictionary 1.7 / 2.0 endorsements for 138 MLS organizations plus one commercial board in the public RESO organizations feed; FBS itself additionally holds RESO webhooks 1.0.0 and RESO Common Format 2.0 endorsements. The API posture must be stated honestly: the documentation is genuinely public and unusually complete, developer registration is a free public form, and the endpoints are live — but they are not open. Every probed data endpoint, including the OData $metadata document, returns HTTP 401 "Invalid API key and/or request signed improperly" anonymously. Real data requires a Developer Agreement with FBS, an MLS-approved data plan purchased through the Spark Datamart under an IDX, VOW or Private role, and a per-MLS fee. Certification here is real and verifiable; reachability is licensed. Home market is the United States.'
@@ -258,7 +288,7 @@ overview: 'Spark Platform is listed with 3 APIs on the [APIs.io](https://apis.io
   The Spark Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Spark Platform''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 31 more developer resources.'
+  Spark Platform''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 36 more developer resources.'
 plans:
 - name: Spark Platform Plans Pricing
   plan_count: 1
@@ -266,7 +296,7 @@ plans:
 - name: Spark Platform Price Estimates
   plan_count: 0
   slug: spark-platform-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Spark Platform Rate Limits
@@ -278,9 +308,20 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.6
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 56.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.34
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 63.0
     catalog_earned_first_party: 20.0
     catalog_gap: 52.0
@@ -288,12 +329,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 45.3
     developer_ergonomics: 69.0
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -301,7 +342,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.6
+  previous_composite: 59.3
   provenance:
     conformance: first-party
   regulatory:
@@ -309,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

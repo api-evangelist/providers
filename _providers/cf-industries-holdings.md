@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'CF Industries exchanges orders, shipments, and invoices with distributors, rail carriers, and industrial customers through traditional EDI transactions and private B2B integrations rather than public '
@@ -105,12 +109,17 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cfindustries.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/cf-industries-holdings/privacy/cf-industries-holdings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cf-industries-holdings-privacy-policy.yml
 created: '2026-03-23'
 description: CF Industries Holdings is a Fortune 500 American manufacturer and distributor of nitrogen-based fertilizers (ammonia, urea, ammonium nitrate, UAN) and clean-energy products serving agricultural and industrial customers worldwide. CF operates one of the largest global ammonia production networks and is scaling clean (blue and green) ammonia for low-carbon energy. CF does not publish a public developer API program; programmatic data access is limited to investor-relations SEC filings feeds, press/news RSS, and partner EDI/B2B integrations with agricultural distributors, rail, terminal, and industrial customers.
 finops:
 - has_sources: true
   method: generated
-  name: Cf Industries Holdings Finops
+  name: CF Industries Holdings Finops
   primary_unit: ''
   service_category: Manufacturing / Fertilizer
   slug: cf-industries-holdings-finops
@@ -123,7 +132,7 @@ nav: Providers
 network: true
 overview: CF Industries Holdings is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Agriculture, Ammonia, Chemicals, Clean Energy, and Fertilizer.
 plans:
-- name: Cf Industries Holdings Plans Pricing
+- name: CF Industries Holdings Plans Pricing
   plan_count: 1
   slug: cf-industries-holdings-plans-pricing
 press:
@@ -142,16 +151,27 @@ press:
 - date: ''
   title: CF Industries and NextEra Energy Resources announce a ...
   url: https://www.prnewswire.com/news-releases/cf-industries-and-nextera-energy-resources-announce-a-memorandum-of-understanding-for-a-green-hydrogen-project-in-oklahoma-to-support-decarbonization-of-the-agriculture-supply-chain-301806063.html
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Cf Industries Holdings Rate Limits
+  name: CF Industries Holdings Rate Limits
   slug: cf-industries-holdings-rate-limits
 score:
   band: minimal
-  composite: 8.9
+  composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 13.2
+      score: 3.3
+      weight: 0.15
+    base: 9.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.43
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -159,26 +179,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 58.0
-    operational_transparency: 5.3
+    discoverability: 58.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 8.9
+  previous_composite: 8.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,7 +208,7 @@ score:
 screenshot: https://apis.io/screenshots/cf-industries-holdings/cf-industries-holdings-2026-06-20T174146.png
 security:
 - kind: domain-security
-  name: Cf Industries Holdings Domain Security
+  name: CF Industries Holdings Domain Security
   slug: cf-industries-holdings-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: cf-industries-holdings

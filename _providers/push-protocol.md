@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 13.5
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: JavaScript/TypeScript SDK (@pushchain/core) for the Push Chain Universal Layer 1 blockchain. Exposes PushChain.initialize(signer, {network}) for client setup, pushChainClient.universal.sendTransaction
@@ -127,6 +131,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://push.org/privacy
+- group: commercial
+  href: https://artifacts.apis.io/push-protocol/terms/push-protocol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/push-protocol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/push-protocol/privacy/push-protocol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/push-protocol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/push-protocol/eligibility/push-protocol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/push-protocol-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/push-protocol/ai-preferences/push-protocol-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/push-protocol-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/push-protocol/data-license/push-protocol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/push-protocol-data-license.yml
 description: Push Protocol (formerly EPNS) is a Web3 communication and Layer 1 blockchain protocol that enables universal applications deployable once and accessible from any chain. Push Chain is the first true Universal Layer 1 blockchain offering 100% EVM compatibility, 4.2k TPS, 1-second native block time, and instant finality. The platform provides a JavaScript/TypeScript SDK (@pushchain/core) that wraps universal signing, cross-chain transaction routing, multichain execution, message signing, smart contract helpers, and utility functions. Developers can send universal transactions from Ethereum, Solana, BNB Chain, Base, and Arbitrum to Push Chain via a single SDK call, with fee abstraction allowing gas payment in any supported token (ETH, SOL, USDC, USDT). Push Chain also offers a testnet faucet (faucet.push.org) delivering 1 PC per address per 6 hours, and a UI Kit for React-based wallet and signer abstraction.
 finops:
 - has_sources: true
@@ -142,28 +171,39 @@ mcp_servers:
 - description: Remote MCP server at mcp.push.org over HTTP; 4 tools listed.
   name: Push Protocol MCP Server
   slug: push-protocol
-modified: 2026-06-13 00:00:00+00:00
+modified: '2026-06-13'
 name: Push Protocol
 nav: Providers
 network: true
 overview: 'Push Protocol is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Web3, Blockchain, Layer 1, Universal Apps, and Cross-Chain.
 
 
-  Push Protocol''s developer surface includes developer portal, documentation, getting-started guide, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
+  Push Protocol''s developer surface includes developer portal, documentation, getting-started guide, pricing, GitHub presence, engineering blog, and 16 more developer resources.'
 plans:
 - name: Push Protocol Plans
   plan_count: 1
   slug: push-protocol-plans
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Push Protocol Rate Limits
   slug: push-protocol-rate-limits
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 25.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.07
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
@@ -171,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 23.0
+    discoverability: 71.7
+    operational_transparency: 7.1
+  previous_composite: 24.1
   provenance:
     mcp: first-party
   regulatory:
@@ -185,9 +225,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

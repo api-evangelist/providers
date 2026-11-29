@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kismet-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kismet/terms/kismet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kismet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kismet/privacy/kismet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kismet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kismet/eligibility/kismet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kismet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kismet/ai-preferences/kismet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kismet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kismet/data-license/kismet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kismet-data-license.yml
 created: '2026-07-17'
 description: Kismet is an Australian digital-health marketplace that connects people with disability — primarily National Disability Insurance Scheme (NDIS) participants — to verified, available service providers across occupational therapy, speech therapy, physiotherapy, support coordination and plan management. The platform pairs a searchable provider marketplace and care index with a Concierge AI matching service that builds a shortlist of suitable, available providers within 48 hours, alongside budget-tracking and plan-management tools for participants. Kismet is backed by Prosus Ventures and ships consumer iOS and Android apps. This profile was added to the API Evangelist network as a portfolio-lead stub; no public developer API, documentation, or SDK surface was found during enrichment.
 image: https://www.kismet.healthcare/static/favicon/icon-512.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Kismet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Disability, and NDIS.
 
 
-  Kismet''s developer surface includes engineering blog, pricing, signup flow, support, and 4 more developer resources.'
-random_paper: 5
+  Kismet''s developer surface includes engineering blog, pricing, signup flow, support, and 9 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 15.0
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 16.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.59
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -111,15 +151,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 15.0
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

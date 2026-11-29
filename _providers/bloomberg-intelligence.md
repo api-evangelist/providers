@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The core Bloomberg API providing real-time market data, reference data, historical data, and intraday tick data. SDKs available for C++, Java, Python, C#/.NET, and Perl. Connects to Bloomberg Terminal
@@ -55,8 +59,52 @@ apis:
 - description: Access to Bloomberg Intelligence research reports, analyst insights, industry analysis, and company research across equities, credit, government, and ESG.
   name: Bloomberg Intelligence Research API
   slug: research-api
-artifact_total: 32
+artifact_total: 33
 common:
+- group: design
+  href: https://artifacts.apis.io/bloomberg-intelligence/rules/bloomberg-intelligence-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-intelligence-spectral-rules.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-intelligence/well-known/bloomberg-intelligence-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-intelligence-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-intelligence/well-known/bloomberg-intelligence-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-intelligence-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-intelligence/well-known/bloomberg-intelligence-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-intelligence-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-intelligence/hosts/bloomberg-intelligence-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-intelligence-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-intelligence/vendors/bloomberg-intelligence-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-intelligence-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-intelligence/packages/bloomberg-intelligence-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-intelligence-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-intelligence/security/bloomberg-intelligence-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-intelligence-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-intelligence/plans/bloomberg-intelligence-plans-pricing.yml
   title: ''
@@ -137,6 +185,40 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-intelligence/terms/bloomberg-intelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-intelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-intelligence/eligibility/bloomberg-intelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-intelligence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-intelligence/ai-preferences/bloomberg-intelligence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-intelligence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-intelligence/data-license/bloomberg-intelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-intelligence-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Bloomberg Intelligence has no API of its own; its content is reached only through the parent's entitled BLPAPI/B-PIPE/Data License products, developer.bloomberg.com renders only a login link, and the www.bloomberg.com product pages answer our browser with a "Are you a robot?" 403.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 403
+    url: https://api.bloomberg.com/intelligence
+  - status: 403
+    url: https://www.bloomberg.com/professional/solution/bloomberg-intelligence/
+  - status: 200
+    url: https://bloomberg.github.io/blpapi-docs/
+  reason: sales-gate
+  state: gated
 created: '2024-01-01'
 description: Bloomberg Intelligence provides research, data, and analytics on companies, industries, credit, government, litigation, and ESG. The Bloomberg developer platform offers BLPAPI (Bloomberg Open API) for real-time and reference data, BQL (Bloomberg Query Language) for flexible data queries, Data License for enterprise data delivery, and Server API / B-PIPE for high-performance data distribution.
 features:
@@ -180,12 +262,12 @@ overview: 'Bloomberg Intelligence is listed with 5 APIs on the [APIs.io](https:/
   The Bloomberg Intelligence catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bloomberg Intelligence''s developer surface includes developer portal, documentation, getting-started guide, support, and 15 more developer resources.'
+  Bloomberg Intelligence''s developer surface includes developer portal, documentation, getting-started guide, support, and 28 more developer resources.'
 plans:
 - name: Bloomberg Intelligence Plans Pricing
   plan_count: 3
   slug: bloomberg-intelligence-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Bloomberg Intelligence Rate Limits
@@ -203,32 +285,45 @@ rules:
     warn: 2
   slug: bloomberg-intelligence-spectral-rules
 score:
-  band: emerging
-  composite: 22.8
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 26.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.01
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 18
     catalog_earned: 44.3
     catalog_earned_first_party: 0.0
     catalog_gap: 70.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 9.8
     contract_quality: 0.0
     developer_ergonomics: 42.9
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 22.8
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 26.3
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -240,6 +335,10 @@ security:
   name: Bloomberg Intelligence Domain Security
   slug: bloomberg-intelligence-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Intelligence Vulnerability Disclosure
+  slug: bloomberg-intelligence-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-intelligence
 solutions:
 - description: Professional terminal with integrated BLPAPI for desktop application development.

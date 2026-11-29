@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -196,6 +200,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/stacks-ai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/stacks-ai/terms/stacks-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stacks-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stacks-ai/privacy/stacks-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stacks-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stacks-ai/compliance/stacks-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stacks-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stacks-ai/eligibility/stacks-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stacks-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stacks-ai/ai-preferences/stacks-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stacks-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stacks-ai/data-license/stacks-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stacks-ai-data-license.yml
 created: '2026-07-17'
 description: StackAI (Stack AI, Inc.) is an enterprise AI agent platform that lets teams build, deploy, and govern no-code agentic workflows at scale. Its visual Workflow Builder chains LLMs, knowledge bases, connections, and logic nodes into production agents that can be deployed as a REST API, chat assistant, form, or batch job. The public StackAI API runs deployed flows, manages Knowledge Bases and their file resources (upload, index, sync, cursor-paginated listing), and reads flow-run analytics. The platform targets regulated industries with SOC 2 Type II and ISO 27001 certifications, RBAC/SCIM governance, and multi-tenant, VPC, and on-premise deployment options. Backed by Lightspeed Venture Partners.
 finops:
@@ -212,18 +246,18 @@ modified: '2026-07-21'
 name: Stacks Ai
 nav: Providers
 network: true
-overview: 'Stacks Ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Knowledge Base Resources API, Knowledge Base Sync API, and 2 more. Tagged areas include Company, Artificial Intelligence, Agents, LLM, and No-Code.
+overview: 'Stacks Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Analytics API, Knowledge Base Resources API, Knowledge Base Sync API, and 2 more. Tagged areas include Company, Artificial Intelligence, Agents, LLM, and No-Code.
 
 
   The Stacks Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Stacks Ai''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 17 more developer resources.'
+  Stacks Ai''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 23 more developer resources.'
 plans:
 - name: Stacks Ai Plans Pricing
   plan_count: 2
   slug: stacks-ai-plans-pricing
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -243,10 +277,27 @@ scopes:
   slug: stacks-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.06
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -254,13 +305,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 49.2
+    contract_quality: 55.6
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 53.8
+    operational_transparency: 16.7
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,9 +327,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

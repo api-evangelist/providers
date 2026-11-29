@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -427,7 +431,7 @@ modified: '2026-10-06'
 name: Brickwork
 nav: Providers
 network: true
-overview: 'Brickwork publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Appointments API, Admin Company Users API, Admin Customer Appointments API, and 30 more. Tagged areas include Company, Consumer, Retail, Omnichannel, and Store Locator.
+overview: 'Brickwork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Admin Appointments API, Admin Company Users API, Admin Customer Appointments API, and 30 more. Tagged areas include Company, Consumer, Retail, Omnichannel, and Store Locator.
 
 
   The Brickwork catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -438,7 +442,7 @@ plans:
 - name: Brickwork Plans Pricing
   plan_count: 0
   slug: brickwork-plans-pricing
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -454,23 +458,40 @@ rules:
   slug: brickwork-rules
 score:
   band: thin
-  composite: 38.2
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 47.9
+    contract_quality: 52.2
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 37.0
+    operational_transparency: 4.8
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -486,9 +507,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

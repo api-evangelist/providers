@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.datadoghq.com
@@ -464,12 +468,32 @@ common:
   title: ''
   type: Rules
   url: rules/datadog-apm-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/datadog-apm/terms/datadog-apm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datadog-apm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datadog-apm/privacy/datadog-apm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datadog-apm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datadog-apm/eligibility/datadog-apm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datadog-apm-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/datadog-apm/data-license/datadog-apm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datadog-apm-data-license.yml
 created: '2026-03-26'
 description: Datadog APM provides end-to-end distributed tracing, continuous profiling, and real-time performance monitoring for applications and microservices. It automatically instruments applications to provide deep visibility into request traces, latency, and error rates across distributed systems.
 finops:
 - has_sources: true
   method: derived
-  name: Datadog Apm Finops
+  name: Datadog APM Finops
   primary_unit: host
   service_category: ''
   slug: datadog-apm-finops
@@ -489,24 +513,24 @@ modified: '2026-09-16'
 name: Datadog APM
 nav: Providers
 network: true
-overview: 'Datadog APM publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spans API, Spans Metrics API, and 6 more. Tagged areas include APM, Distributed Tracing, Microservices, Observability, and Performance Monitoring.
+overview: 'Datadog APM publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Spans API, Spans Metrics API, and 6 more. Tagged areas include APM, Distributed Tracing, Microservices, Observability, and Performance Monitoring.
 
 
   The Datadog APM catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Datadog APM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
+  Datadog APM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 54 more developer resources.'
 plans:
-- name: Datadog Apm Plans Pricing
+- name: Datadog APM Plans Pricing
   plan_count: 15
   slug: datadog-apm-plans-pricing
-- name: Datadog Apm Price Estimates
+- name: Datadog APM Price Estimates
   plan_count: 0
   slug: datadog-apm-price-estimates
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: Datadog Apm Rate Limits
+  name: Datadog APM Rate Limits
   slug: datadog-apm-rate-limits
 rules:
 - authorship: generated
@@ -533,15 +557,32 @@ rules:
     warn: 4
   slug: datadog-apm-rules
 scopes:
-- name: Datadog Apm Scopes
+- name: Datadog APM Scopes
   scope_count: 96
   slug: datadog-apm-scopes
   summary_line: 96 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 82.0
+  composite: 81.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 75.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.08
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 78.0
     catalog_earned_first_party: 24.0
     catalog_gap: 37.0
@@ -549,18 +590,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 64.2
+    contract_quality: 64.5
     developer_ergonomics: 80.2
-    discoverability: 75.0
-    operational_transparency: 84.2
+    discoverability: 85.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.0
+  previous_composite: 81.1
   provenance:
     conformance: first-party
     contracts:
@@ -576,8 +617,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -585,19 +626,19 @@ score:
 screenshot: https://apis.io/screenshots/datadog-apm/datadog-apm-2026-06-20T175636.png
 security:
 - kind: authentication
-  name: Datadog Apm Authentication
+  name: Datadog APM Authentication
   slug: datadog-apm-authentication
   summary_line: apiKey/http/oauth2 · 6 schemes
 - kind: domain-security
-  name: Datadog Apm Domain Security
+  name: Datadog APM Domain Security
   slug: datadog-apm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Datadog Apm Vulnerability Disclosure
+  name: Datadog APM Vulnerability Disclosure
   slug: datadog-apm-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Datadog Apm Trust Center
+  name: Datadog APM Trust Center
   slug: datadog-apm-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 7

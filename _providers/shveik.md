@@ -25,35 +25,40 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 72
+- acting_count: 136
   human_in_the_loop: 0
   name: Shveik Agentic Access
-  operation_count: 77
+  operation_count: 147
   slug: shveik-agentic-access
-  summary_line: 77 operations · 72 acting
-api_count: 10
+  summary_line: 147 operations · 136 acting
+api_count: 13
 apis:
 - baseURL: https://agdata.shveik.dev/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Free, unpaid API metadata.
   name: shveik Discovery API
   slug: shveik-discovery-api
@@ -62,8 +67,28 @@ apis:
   description: Synchronous data retrieval; each request completes in the HTTP response.
   name: shveik Scraping API
   slug: shveik-scraping-api
-artifact_total: 17
+- baseURL: https://agdata.shveik.dev/v1
+  baseurl_source: declared
+  description: Browser session purchases and authenticated operations
+  name: Shveik Browser API
+  slug: shveik-browser-api
+artifact_total: 20
 common:
+- group: auth
+  href: https://artifacts.apis.io/shveik/well-known/shveik-agosint-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/shveik-agosint-security.txt
+- group: auth
+  href: https://artifacts.apis.io/shveik/well-known/shveik-agbrowser-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/shveik-agbrowser-security.txt
+- group: other
+  href: https://artifacts.apis.io/shveik/vendors/shveik-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shveik-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/shveik/finops/shveik-finops.yml
   title: ''
@@ -129,6 +154,18 @@ common:
   title: ''
   type: MCPServer
   url: https://agpay.shveik.dev/mcp
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://agbrowser.shveik.dev/mcp
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://agosint.shveik.dev/mcp
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://github.com/shveik-dev/agent-kit
 - group: operate
   href: https://artifacts.apis.io/shveik/rate-limits/shveik-rate-limits.yml
   title: ''
@@ -246,8 +283,26 @@ common:
   title: ''
   type: APIReference
   url: https://agdata.shveik.dev/docs
+- group: commercial
+  href: https://artifacts.apis.io/shveik/terms/shveik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shveik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shveik/privacy/shveik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shveik-privacy-policy.yml
+coverage:
+  checked: '2026-11-09'
+  detail: agmail.shveik.dev does not provide an OpenAPI spec despite having documentation.
+  evidence:
+  - status: 0
+    url: https://agmail.shveik.dev/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-10-09'
-description: Shveik crafts quality software with a focus on simplicity and functionality. It specializes in web development, desktop development, solution architecture, consulting, and AI & Machine Learning. The company operates five pay-per-call APIs for AI agents, billed in stablecoins via x402 and MPP, requiring no account or subscription. The APIs include agdata for web data extraction (Markdown, screenshots, transcripts, maps, social data), agproxy for residential proxy packs, agvps for monthly Linux servers, agmail for hourly email inboxes with OTP extraction, and agpay for escrow-style holds between agents. All APIs provide OpenAPI 3.1 contracts and remote MCP servers.
+description: Shveik (operator https://shveik.dev) crafts quality software and runs a family of pay-per-call APIs for AI agents, billed in stablecoins via x402 and MPP on Base, with no account or subscription. Products include agdata (web data extraction), agproxy (residential proxy packs), agvps (monthly Linux servers), agmail (hourly email inboxes with OTP extraction), agpay (escrow-style holds between agents), agbrowser (hosted browser sessions for AI agents -- navigate, interact, read pages and take screenshots; sessions bought via x402 or MPP, browser operations use private session credentials) and agosint (company and domain due diligence from official registers, LEI, VAT, sanctions lists and domain records). Each product publishes an OpenAPI 3.1 contract and a remote MCP server.
 finops:
 - has_sources: true
   method: derived
@@ -268,80 +323,103 @@ jsonld:
 layout: provider
 mcp_servers:
 - description: ''
-  name: shveik MCP Server
+  name: Shveik MCP Server
   slug: mcp
 - description: ''
-  name: shveik MCP Server
+  name: Shveik MCP Server
   slug: mcp-2
 - description: ''
-  name: shveik MCP Server
+  name: Shveik MCP Server
   slug: mcp-3
 - description: ''
-  name: shveik MCP Server
+  name: Shveik MCP Server
   slug: mcp-4
 - description: ''
-  name: shveik MCP Server
+  name: Shveik MCP Server
   slug: mcp-5
-modified: '2026-10-09'
-name: shveik
+- description: ''
+  name: dev.shveik/agbrowser
+  slug: dev-shveik-agbrowser
+- description: ''
+  name: Shveik MCP Server
+  slug: mcp-6
+modified: '2026-11-09'
+name: Shveik
 nav: Providers
 network: true
-overview: 'shveik publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Discovery API and Scraping API. Tagged areas include Company, AI Agents, x402, Web Scraping, and Proxies.
+overview: 'Shveik publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Discovery API, Scraping API, and Browser API. Tagged areas include Company, AI Agents, x402, Web Scraping, and Proxies.
 
 
-  The shveik catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Shveik catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  shveik''s developer surface includes authentication, documentation, pricing, support, engineering blog, API reference, and 33 more developer resources.'
+  Shveik''s developer surface includes authentication, documentation, pricing, support, engineering blog, API reference, and 41 more developer resources.'
 plans:
 - name: Shveik Plans Pricing
   plan_count: 1
   slug: shveik-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Shveik Rate Limits
   slug: shveik-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 57
+  effective_rule_count: 102
   extends:
   - spectral:oas
-  name: shveik API Rules
-  rule_count: 16
+  name: Shveik API Rules
+  rule_count: 61
   severity_counts:
-    error: 14
+    error: 57
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: shveik-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.8
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 70.2
     catalog_earned_first_party: 16.0
     catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 57.0
-    developer_ergonomics: 25.6
-    discoverability: 76.7
-    operational_transparency: 31.6
-  previous_composite: 46.7
+    contract_quality: 60.2
+    developer_ergonomics: 37.5
+    discoverability: 86.7
+    operational_transparency: 28.6
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 66.7
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 0.0
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -349,10 +427,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

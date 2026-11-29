@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://events.userlens.io
@@ -173,6 +177,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/userlens/terms/userlens-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/userlens-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/userlens/privacy/userlens-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/userlens-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/userlens/eligibility/userlens-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/userlens-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/userlens/ai-preferences/userlens-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/userlens-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/userlens/data-license/userlens-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/userlens-data-license.yml
 created: '2026-07-17'
 description: Userlens is an AI-native customer success platform for B2B SaaS that deploys LLM-powered agents to monitor every customer account, predict churn from actual product usage, and surface expansion opportunities. It ingests product analytics, CRM data, and business context for AI health scores, account-level analytics, and proactive alerts, and exposes a Write-Code-authenticated Events API (identify, group, track, and batched SDK event forwarding) plus JavaScript SDKs for instrumentation. Founded in 2025 (Y Combinator Spring 2026 batch), based in San Francisco and Helsinki.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/userlens.png
@@ -191,8 +220,8 @@ overview: 'Userlens publishes 1 API contract indexed on the [APIs.io](https://ap
   The Userlens catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Userlens'' developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, authentication, and 21 more developer resources.'
-random_paper: 17
+  Userlens'' developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, authentication, and 26 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -208,9 +237,26 @@ rules:
   slug: userlens-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -218,12 +264,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 14.8
+    contract_quality: 16.7
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,7 +277,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.8
+  previous_composite: 38.3
   provenance:
     conformance: first-party
     contracts:
@@ -246,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

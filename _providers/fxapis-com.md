@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 7
-  name: Fxapis Com Agentic Access
+  name: fxapis-com Agentic Access
   operation_count: 100
   slug: fxapis-com-agentic-access
   summary_line: 100 operations · 51 acting · 7 human-in-the-loop
@@ -81,6 +85,7 @@ apis:
   slug: fxapis-com-events-api
 - baseURL: https://api.fxapis.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Liveness and readiness. No key required.
   name: fxapis-com Health API
   slug: fxapis-com-health-api
@@ -129,12 +134,17 @@ apis:
   description: 'The workspace a credential belongs to: its plan, and whether trading is switched off.'
   name: fxapis-com Workspace API
   slug: fxapis-com-workspace-api
-artifact_total: 22
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Fxapis Com Webhooks
   slug: fxapis-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/fxapis-com/capabilities/fxapis-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fxapis-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fxapis-com/agentic-access/fxapis-com-agentic-access.yml
   title: ''
@@ -282,6 +292,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/FXapis
+- group: commercial
+  href: https://artifacts.apis.io/fxapis-com/terms/fxapis-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fxapis-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fxapis-com/privacy/fxapis-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fxapis-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fxapis-com/eligibility/fxapis-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fxapis-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fxapis-com/ai-preferences/fxapis-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fxapis-com-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -295,24 +325,32 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Fxapis provides a cloud-hosted MetaTrader 5 (MT5) API that enables developers to connect, trade, and manage multiple MT5 broker accounts via a single RESTful interface. The platform offers scoped API keys, idempotent order execution, multi‑account batch trading, and comprehensive SDKs in TypeScript and Python. It targets fintech developers, signal providers, copy‑trading services, and prop‑firms seeking fast, reliable access to MT5 brokerage functionality without managing terminals or VPS infrastructure. Fxapis also supplies open‑source client libraries, example projects, and a hosted MCP server for AI agent integration.
+finops:
+- has_sources: true
+  method: derived
+  name: fxapis-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: fxapis-com-finops
+  template: false
 image: https://fxapis.com/opengraph-image
 layout: provider
 modified: '2026-10-30'
 name: fxapis-com
 nav: Providers
 network: true
-overview: 'fxapis-com publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Alerts API, API keys API, and 13 more. Tagged areas include Company, Fintech, Trading, MT5, and Cloud.
+overview: 'fxapis-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Alerts API, API keys API, and 13 more. Tagged areas include Company, Fintech, Trading, MT5, and Cloud.
 
 
   The fxapis-com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  fxapis-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
+  fxapis-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Fxapis Com Plans Pricing
+- name: fxapis-com Plans Pricing
   plan_count: 4
   slug: fxapis-com-plans-pricing
-random_paper: 7
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -327,24 +365,47 @@ rules:
     warn: 9
   slug: fxapis-com-rules
 score:
-  band: developing
-  composite: 47.7
+  band: strong
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.68
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 54.8
+    artifact_dirs: 36
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 59.2
+    contract_quality: 61.9
+    developer_ergonomics: 59.5
+    discoverability: 73.2
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -359,22 +420,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/fxapis-com/fxapis-com-2026-11-03T132411.png
 security:
 - kind: authentication
-  name: Fxapis Com Authentication
+  name: fxapis-com Authentication
   slug: fxapis-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fxapis Com Domain Security
+  name: fxapis-com Domain Security
   slug: fxapis-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fxapis-com

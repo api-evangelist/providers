@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Managed ClickHouse-based columnar cloud database (AWS us-east-1) pre-loaded with two petabytes of AlgoSeek historical and near-real-time market data, queried with full SQL. Programmatic access is docu
@@ -470,12 +474,32 @@ common:
   title: ''
   type: GettingStarted
   url: https://algoseek-connector.readthedocs.io/en/latest/algoseek_connector/tutorials.html
+- group: commercial
+  href: https://artifacts.apis.io/algoseek/terms/algoseek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/algoseek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/algoseek/privacy/algoseek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/algoseek-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/algoseek/ai-preferences/algoseek-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/algoseek-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/algoseek/data-license/algoseek-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/algoseek-data-license.yml
 created: '2026-07-21'
 description: AlgoSeek, LLC is a New York-based financial market data vendor (spun off from a trading fund) selling historical intraday US market data - equities, ETFs, equity options with Greeks and IV, futures, futures options, and reference data (security masters, adjustment factors, IPOs, index components) - plus real-time feeds. Delivery is data-platform-first rather than API-first, through S3 flat-file buckets, the ArdaDB managed ClickHouse cloud database queried via the open-source algoseek-connector Python library, ultra-low-latency real-time feeds via colocated MultiCast/TCP, and a REST Metadata Services API with a public OpenAPI/Swagger surface. Sales-led commercially, with a customer console at console.algoseek.com.
 finops:
 - has_sources: true
   method: derived
-  name: Algoseek Finops
+  name: AlgoSeek Finops
   primary_unit: feed
   service_category: ''
   slug: algoseek-finops
@@ -486,21 +510,21 @@ modified: '2026-10-06'
 name: AlgoSeek
 nav: Providers
 network: true
-overview: 'AlgoSeek publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWSAccount API, AWSResourceType API, BucketGroup API, and 31 more. Tagged areas include Finance, Market Data, Stocks, Options, and Futures.
+overview: 'AlgoSeek publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including AWSAccount API, AWSResourceType API, BucketGroup API, and 31 more. Tagged areas include Finance, Market Data, Stocks, Options, and Futures.
 
 
   The AlgoSeek catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AlgoSeek''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, support, changelog, and 28 more developer resources.'
+  AlgoSeek''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, support, changelog, and 32 more developer resources.'
 plans:
-- name: Algoseek Plans Pricing
+- name: AlgoSeek Plans Pricing
   plan_count: 23
   slug: algoseek-plans-pricing
-- name: Algoseek Price Estimates
+- name: AlgoSeek Price Estimates
   plan_count: 0
   slug: algoseek-price-estimates
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -516,22 +540,39 @@ rules:
   slug: algoseek-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.48
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 52.5
+    contract_quality: 57.1
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -539,7 +580,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.6
+  previous_composite: 51.5
   provenance:
     conformance: derived
     contracts:
@@ -554,9 +595,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -564,11 +605,11 @@ score:
 screenshot: https://apis.io/screenshots/algoseek/algoseek-2026-07-22T202132.png
 security:
 - kind: authentication
-  name: Algoseek Authentication
+  name: AlgoSeek Authentication
   slug: algoseek-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Algoseek Domain Security
+  name: AlgoSeek Domain Security
   slug: algoseek-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

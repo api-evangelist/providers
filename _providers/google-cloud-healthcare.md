@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,43 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 2
@@ -49,7 +55,7 @@ agentic_access:
   operation_count: 149
   slug: google-cloud-healthcare-agentic-access
   summary_line: 149 operations · 91 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 6
 apis:
 - description: The Cloud Healthcare FHIR API provides a fully managed implementation of the HL7 FHIR standard (supporting DSTU2, STU3, and R4 versions) for storing and querying clinical and administrative healthcare
   name: Cloud Healthcare FHIR API
@@ -71,7 +77,7 @@ apis:
   description: The projects API from Google Cloud Healthcare — 111 operation(s) for projects.
   name: Google Cloud Healthcare Projects API
   slug: google-cloud-healthcare-projects-api
-artifact_total: 171
+artifact_total: 181
 collections:
 - collection_type: postman
   name: Cloud Healthcare projects API
@@ -80,6 +86,116 @@ collections:
   name: Cloud Healthcare projects API
   slug: open-google-cloud-healthcare-projects-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794455782391696
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/healthcare-api/docs/store-healthcare-data-rest
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-healthcare/rate-limits/google-cloud-healthcare-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/google-cloud-healthcare-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/rules/google-cloud-healthcare-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-healthcare-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/rules/google-cloud-healthcare-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-healthcare-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/json-ld/google-cloud-healthcare-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-healthcare-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/vocabulary/google-cloud-healthcare-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-healthcare-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-healthcare/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/data-model/google-cloud-healthcare-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-healthcare-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-healthcare/cli/google-cloud-healthcare-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-healthcare-cli.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/conventions/google-cloud-healthcare-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-healthcare-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/lifecycle/google-cloud-healthcare-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-healthcare-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/errors/google-cloud-healthcare-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-healthcare-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-healthcare/conformance/google-cloud-healthcare-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-healthcare-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-healthcare/llms/google-cloud-healthcare-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-healthcare-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-healthcare/well-known/google-cloud-healthcare-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-healthcare-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-healthcare/well-known/google-cloud-healthcare-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-healthcare-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-healthcare/hosts/google-cloud-healthcare-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-healthcare-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-healthcare/packages/google-cloud-healthcare-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-healthcare-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-healthcare/packages/google-cloud-healthcare-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-healthcare-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cloud.google.com/healthcare-api/docs
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-healthcare/plans/google-cloud-healthcare-plans-pricing.yml
   title: ''
@@ -152,10 +268,6 @@ common:
   title: ''
   type: CLI
   url: https://cloud.google.com/sdk/gcloud/reference/healthcare
-- group: build
-  title: ''
-  type: SDKs
-  url: https://cloud.google.com/healthcare-api/docs/reference/libraries
 - group: operate
   title: ''
   type: Support
@@ -164,10 +276,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com
-- group: auth
-  title: ''
-  type: Compliance
-  url: https://cloud.google.com/healthcare-api/docs/concepts/hipaa
 - group: operate
   title: ''
   type: RateLimits
@@ -648,28 +756,51 @@ json_schemas:
 - name: VersionSource
   property_count: 2
   slug: VersionSource
+- name: ApplyAdminConsentsRequest
+  property_count: 2
+  slug: google-cloud-healthcare-apply-admin-consents-request
+- name: Consent
+  property_count: 10
+  slug: google-cloud-healthcare-consent
+- name: ExportMessagesRequest
+  property_count: 5
+  slug: google-cloud-healthcare-export-messages-request
+- name: FhirStore
+  property_count: 14
+  slug: google-cloud-healthcare-fhir-store
+- name: Message
+  property_count: 10
+  slug: google-cloud-healthcare-message
+- name: Policy
+  property_count: 4
+  slug: google-cloud-healthcare-policy
+jsonld:
+- class_count: 120
+  name: Google Cloud Healthcare Context
+  property_count: 236
+  slug: google-cloud-healthcare-context
 layout: provider
 modified: '2026-06-13'
 name: Google Cloud Healthcare
 nav: Providers
 network: true
-overview: 'Google Cloud Healthcare publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Projects API, and 5 more. Tagged areas include Healthcare, FHIR, HL7v2, DICOM, and Medical Imaging.
+overview: 'Google Cloud Healthcare is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Projects API, and 5 more. Tagged areas include Healthcare, FHIR, HL7v2, DICOM, and Medical Imaging.
 
 
-  The Google Cloud Healthcare catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Healthcare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Healthcare''s developer surface includes authentication, getting-started guide, pricing, developer console, CLI, support, release notes, and 15 more developer resources.'
+  Google Cloud Healthcare''s developer surface includes CLI, documentation, authentication, getting-started guide, pricing, developer console, support, and 36 more developer resources.'
 plans:
 - name: Google Cloud Healthcare Plans Pricing
-  plan_count: 27
+  plan_count: 26
   slug: google-cloud-healthcare-plans-pricing
 - name: Google Cloud Healthcare Price Estimates
   plan_count: 0
   slug: google-cloud-healthcare-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
-- limit_count: 13
+- limit_count: 8
   name: Google Cloud Healthcare Rate Limits
   slug: google-cloud-healthcare-rate-limits
 rules:
@@ -684,45 +815,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-healthcare-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Healthcare API Rules
+  rule_count: 64
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 8
+  slug: google-cloud-healthcare-rules
 scopes:
 - name: Google Cloud Healthcare Scopes
   scope_count: 2
   slug: google-cloud-healthcare-scopes
-  summary_line: 2 scopes · implicit/authorizationCode
+  summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 49.8
+  band: exemplar
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 66.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.73
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 58.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 56.8
+    artifact_dirs: 41
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 9.8
-    contract_quality: 47.1
-    developer_ergonomics: 53.6
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 49.8
+    access_clarity: 59.6
+    contract_governance: 35.6
+    contract_quality: 78.4
+    developer_ergonomics: 64.9
+    discoverability: 89.3
+    operational_transparency: 71.4
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 33.3
+      total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -732,7 +895,7 @@ security:
 - kind: authentication
   name: Google Cloud Healthcare Authentication
   slug: google-cloud-healthcare-authentication
-  summary_line: oauth2 · 2 schemes
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Healthcare Domain Security
   slug: google-cloud-healthcare-domain-security
@@ -741,6 +904,12 @@ security:
   name: Google Cloud Healthcare Vulnerability Disclosure
   slug: google-cloud-healthcare-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: fhir-search
+  slug: google-cloud-healthcare-fhir-search
+- name: hl7v2-ingest
+  slug: google-cloud-healthcare-hl7v2-ingest
 slug: google-cloud-healthcare
 tags:
 - Healthcare

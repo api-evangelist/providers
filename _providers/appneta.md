@@ -9,7 +9,6 @@ access_model:
   - authentication
   - rate-limits
   - security
-  - '{''url'': ''https://www.appneta.com/'', ''status'': 301, ''note'': ''declared website redirects to https://www.broadcom.com/products/software/network-management/appneta — a different registrable domain (appneta.com -> broadcom.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,11 +38,12 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 27.5
+  scored_at: '2026-11-28'
+api_count: 3
 apis:
 - description: RESTful API for AppNeta Performance Manager, covering monitoring policies and policy groups, web paths, web applications (locations, targets, user flows), monitoring points, alarm connectors (v4), and
   name: AppNeta Performance Manager API
@@ -48,12 +51,67 @@ apis:
 - description: Token-authenticated REST API for the AppNeta SaaS platform. v4 (Intelligent Alarms) and v3 (Classic) expose monitoring data, monitoring policies, Monitoring Point provisioning, web-application and net
   name: AppNeta REST API
   slug: appneta-rest-api
-artifact_total: 8
+- baseURL: https://<application-cluster>.pm.appneta.com
+  baseurl_source: declared
+  description: 'AppNeta API as documented publicly: 85 operations. Contract generated from the documentation by API Evangelist (2026-11-25); not the provider''s own document.'
+  name: AppNeta API
+  slug: appneta-api
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Appneta Event Integration Webhooks
   slug: appneta-event-integration-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/appneta/finops/appneta-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/appneta-finops.yml
+- group: design
+  href: https://artifacts.apis.io/appneta/rules/appneta-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appneta-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appneta/json-ld/appneta-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/appneta-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/appneta/vocabulary/appneta-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/appneta-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/appneta/data-model/appneta-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/appneta-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/appneta/conformance/appneta-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/appneta-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/appneta/hosts/appneta-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/appneta-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/appneta/integrations/appneta-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/appneta-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/appneta/vendors/appneta-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/appneta-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/appneta/packages/appneta-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/appneta-packages.yml
 - group: company
   title: ''
   type: Blog
@@ -169,71 +227,122 @@ common:
   title: ''
   type: Plans
   url: plans/appneta-plans-pricing.yml
-- group: agent
-  href: https://artifacts.apis.io/appneta/llms/appneta-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/appneta-llms.txt
 created: '2026-07-17'
 description: AppNeta is a network performance monitoring (NPM) platform for the distributed, cloud-connected enterprise, now delivered as a Broadcom product under its IT Operations Management / Network Management portfolio. AppNeta Performance Manager continuously measures network paths, delivery quality, usage, and end-user application experience across SaaS, cloud, and internet paths using a combination of active (synthetic) and passive monitoring from distributed monitoring points. It exposes a RESTful API (v3 for AppNeta Classic and v4 for AppNeta with Intelligent Alarms) for programmatic access to monitoring policies, web paths, web applications, alarm connectors, and event/observer integrations, authenticated with API access tokens. As of February 2026 the API interface and documentation were upgraded from Swagger to OpenAPI 3.0. AppNeta was originally an independent, Battery Ventures-backed company before joining Broadcom.
 finops:
 - has_sources: true
   method: derived
-  name: Appneta Finops
+  name: AppNeta Finops
   primary_unit: ''
   service_category: ''
   slug: appneta-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/appneta.png
+json_schemas:
+- name: GetV3ObserverResponse
+  property_count: 10
+  slug: appneta-get-v3-observer-response
+- name: PostInterfaceRequest
+  property_count: 16
+  slug: appneta-post-interface-request
+- name: PostV3ObserverRequest
+  property_count: 9
+  slug: appneta-post-v3-observer-request
+- name: PostV3ObserverResponse
+  property_count: 10
+  slug: appneta-post-v3-observer-response
+- name: PutAccessControlAclRequest
+  property_count: 8
+  slug: appneta-put-access-control-acl-request
+- name: PutV4ConnectorAlarmIdRequest
+  property_count: 7
+  slug: appneta-put-v4-connector-alarm-id-request
+jsonld:
+- class_count: 35
+  name: Appneta Context
+  property_count: 47
+  slug: appneta-context
 layout: provider
 modified: '2026-10-06'
 name: AppNeta
 nav: Providers
 network: true
-overview: 'AppNeta is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Network Monitoring, Network Performance Monitoring, Observability, and Application Performance Monitoring.
+overview: 'AppNeta is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Network Monitoring, Network Performance Monitoring, Observability, and Application Performance Monitoring.
 
 
-  The AppNeta catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The AppNeta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AppNeta''s developer surface includes engineering blog, documentation, API reference, authentication, support, getting-started guide, changelog, and 20 more developer resources.'
+  AppNeta''s developer surface includes engineering blog, documentation, API reference, authentication, support, getting-started guide, changelog, and 29 more developer resources.'
 plans:
-- name: Appneta Plans Pricing
+- name: AppNeta Plans Pricing
   plan_count: 0
   slug: appneta-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 10
-  name: Appneta Rate Limits
+  name: AppNeta Rate Limits
   slug: appneta-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: AppNeta API Rules
+  rule_count: 45
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 4
+  slug: appneta-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 43.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.46
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 49.0
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.2
   facets:
-    access_clarity: 21.1
-    contract_governance: 0.0
-    contract_quality: 39.0
-    developer_ergonomics: 57.1
-    discoverability: 66.1
-    operational_transparency: 73.7
-  previous_composite: 42.3
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 35.7
+    developer_ergonomics: 64.3
+    discoverability: 71.4
+    operational_transparency: 69.0
+  previous_composite: 36.3
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -241,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/appneta/appneta-2026-07-25T200818.png
 security:
 - kind: authentication
-  name: Appneta Authentication
+  name: AppNeta Authentication
   slug: appneta-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Appneta Domain Security
+  name: AppNeta Domain Security
   slug: appneta-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: appneta

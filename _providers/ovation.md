@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -147,6 +151,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ovation-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ovation/terms/ovation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ovation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ovation/privacy/ovation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ovation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ovation/compliance/ovation-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ovation-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ovation/eligibility/ovation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ovation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ovation/ai-preferences/ovation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ovation-ai-preferences.yml
 created: '2026-06-02'
 description: 'Ovation is an AI-first guest experience and feedback platform for restaurants, founded by Zack Oates and voted the #1 guest feedback platform in a RestaurantOwner.com survey. It uses a frictionless, SMS-based two-question survey to capture real-time guest sentiment on- and off-premise, then applies AI to categorize feedback across 35+ restaurant-specific topics, surface operational insights, generate guest-recovery responses, manage online reviews, and run text marketing campaigns. Ovation connects to 50+ POS, online ordering, and loyalty systems, including Olo, to source guest interactions. These are pre-built partner integrations. Ovation does operate an API — its Summer 2025 release announced API User Management, "easily create, edit, and remove users via API", and the API host api.ovationup.com is live — but no public API reference, OpenAPI definition, developer portal, or SDK is published anywhere, and anonymous calls to that host are refused. Where integration is technical
   it is inbound and partner-driven: for example, Ovation receives Olo webhook events (OrderPlaced, OrderClosed, OrderCancelled, GuestOptIn, UserOptOut, and similar) authenticated with a shared secret, and the connection is configured directly through the partner''s customer success and developer teams rather than via a self-serve Ovation API. Integration access is arranged directly with the company.'
@@ -162,21 +191,32 @@ overview: 'Ovation is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Ovation catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ovation''s developer surface includes documentation, signup flow, pricing, support, engineering blog, changelog, and 17 more developer resources.'
+  Ovation''s developer surface includes documentation, signup flow, pricing, support, engineering blog, changelog, and 22 more developer resources.'
 plans:
 - name: Ovation Plans Pricing
   plan_count: 0
   slug: ovation-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Ovation Rate Limits
   slug: ovation-rate-limits
 score:
   band: thin
-  composite: 36.0
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 36.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.52
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -184,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 36.0
+    operational_transparency: 26.2
+  previous_composite: 36.5
   provenance:
     conformance: first-party
   regulatory:
@@ -206,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

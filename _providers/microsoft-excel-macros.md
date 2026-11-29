@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Core API for interacting with Excel objects, workbooks, worksheets, ranges, and cells through VBA automation.
@@ -49,8 +53,72 @@ apis:
 - description: Component Object Model interface for automating Excel from external applications.
   name: Excel COM Automation API
   slug: com-automation
-artifact_total: 8
+artifact_total: 9
 common:
+- group: company
+  title: ''
+  type: Blog
+  url: https://techcommunity.microsoft.com/category/azure/blog/azurenetworkingblog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: agent
+  href: https://artifacts.apis.io/microsoft-excel-macros/llms/microsoft-excel-macros-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-excel-macros-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-excel-macros/well-known/microsoft-excel-macros-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-excel-macros-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-excel-macros/well-known/microsoft-excel-macros-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-excel-macros-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-excel-macros/hosts/microsoft-excel-macros-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-excel-macros-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-excel-macros/vendors/microsoft-excel-macros-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-excel-macros-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-excel-macros/packages/microsoft-excel-macros-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/microsoft-excel-macros-packages.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-excel-macros/packages/microsoft-excel-macros-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-excel-macros-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
+- group: auth
+  href: https://artifacts.apis.io/microsoft-excel-macros/security/microsoft-excel-macros-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-excel-macros-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-excel-macros/plans/microsoft-excel-macros-plans-pricing.yml
   title: ''
@@ -112,6 +180,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/OfficeDev
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-excel-macros/terms/microsoft-excel-macros-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-excel-macros-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-excel-macros/compliance/microsoft-excel-macros-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-excel-macros-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-excel-macros/eligibility/microsoft-excel-macros-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-excel-macros-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-excel-macros/ai-preferences/microsoft-excel-macros-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-excel-macros-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-excel-macros/data-license/microsoft-excel-macros-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-excel-macros-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: Excel VBA/COM automation is an in-process desktop object model with no network API; the only web surface is the Office.js add-in library served from appsforoffice.microsoft.com, and no OpenAPI, MCP or agent card exists on learn.microsoft.com or developer.microsoft.com.
+  evidence:
+  - status: 200
+    url: https://appsforoffice.microsoft.com/lib/1/hosted/office.js
+  - status: 200
+    url: https://learn.microsoft.com/en-us/office/vba/api/overview/excel
+  reason: no-developer-program
+  state: none
 created: '2024-01-01'
 description: A collection of APIs and resources for working with Microsoft Excel Macros, VBA automation, and Excel extensibility including the Office JavaScript API and COM automation.
 finops:
@@ -131,21 +234,32 @@ network: true
 overview: 'Microsoft Excel Macros is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automation, Excel, Macros, Microsoft, and Office.
 
 
-  Microsoft Excel Macros'' developer surface includes developer portal, documentation, authentication, support, and 10 more developer resources.'
+  Microsoft Excel Macros'' developer surface includes engineering blog, getting-started guide, changelog, developer portal, documentation, authentication, support, and 26 more developer resources.'
 plans:
 - name: Microsoft Excel Macros Plans Pricing
   plan_count: 3
   slug: microsoft-excel-macros-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Microsoft Excel Macros Rate Limits
   slug: microsoft-excel-macros-rate-limits
 score:
   band: thin
-  composite: 27.4
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 35.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.27
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 18
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -153,21 +267,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 54.8
-    discoverability: 53.6
-    operational_transparency: 28.9
-  previous_composite: 27.4
+    developer_ergonomics: 64.3
+    discoverability: 73.2
+    operational_transparency: 42.9
+  previous_composite: 38.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,6 +298,10 @@ security:
   name: Microsoft Excel Macros Vulnerability Disclosure
   slug: microsoft-excel-macros-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Microsoft Excel Macros Trust Center
+  slug: microsoft-excel-macros-trust-center
+  summary_line: GDPR
 slug: microsoft-excel-macros
 tags:
 - Automation

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -55,21 +59,62 @@ apis:
   baseurl_source: declared
   description: The Assignment API from Shipday — 2 operation(s) for assignment.
   name: Shipday Assignment API
+  phrasing_intents:
+  - id: assignOrderToCarrier
+    intent: Assign an order to a driver
+    question: How do I assign a delivery order to a specific driver?
+  - id: unassignOrder
+    intent: Unassign an order from a driver
+    question: How do I take a driver off an order?
+  phrasing_ops: 2
   slug: shipday-assignment-api
 - baseURL: https://api.shipday.com
   baseurl_source: declared
   description: The Drivers API from Shipday — 2 operation(s) for drivers.
   name: Shipday Drivers API
+  phrasing_intents:
+  - id: retrieveCarriers
+    intent: List the account's drivers
+    question: Which drivers are on my account?
+  - id: addCarrier
+    intent: Add a driver to the account
+    question: How do I add a new driver to my account?
+  - id: deleteCarrier
+    intent: Remove a driver from the account
+    question: How do I remove a driver from my account?
+  phrasing_ops: 3
   slug: shipday-drivers-api
 - baseURL: https://api.shipday.com
   baseurl_source: declared
   description: The On-Demand Delivery API from Shipday — 2 operation(s) for on-demand delivery.
   name: Shipday On-Demand Delivery API
+  phrasing_intents:
+  - id: checkOnDemandAvailability
+    intent: Check on-demand delivery availability
+    question: Which third-party delivery providers can deliver my order and how much will it cost?
+  - id: assignOnDemand
+    intent: Assign an order to an on-demand provider
+    question: How do I send an order to a third-party delivery provider like Uber or DoorDash?
+  phrasing_ops: 2
   slug: shipday-on-demand-delivery-api
 - baseURL: https://api.shipday.com
   baseurl_source: declared
   description: The Orders API from Shipday — 3 operation(s) for orders.
   name: Shipday Orders API
+  phrasing_intents:
+  - id: retrieveActiveOrders
+    intent: List active delivery orders
+    question: Which delivery orders are still active on my account?
+  - id: insertOrder
+    intent: Place a delivery order
+    question: How do I place a new delivery order for a restaurant?
+  - id: editOrder
+    intent: Edit an existing order
+    question: Can I change the delivery address on an order I already placed?
+  - id: deleteOrder
+    intent: Delete an order
+    question: How do I cancel an order I placed by mistake?
+  phrasing_ops: 4
   slug: shipday-orders-api
 artifact_total: 16
 collections:
@@ -160,7 +205,7 @@ modified: '2026-06-21'
 name: Shipday
 nav: Providers
 network: true
-overview: 'Shipday publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignment API, Drivers API, On-Demand Delivery API, and 1 more. Tagged areas include Delivery, Logistics, Last Mile Delivery, Local Delivery, and Dispatch.
+overview: 'Shipday publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Assignment API, Drivers API, On-Demand Delivery API, and 1 more. Tagged areas include Delivery, Logistics, Last Mile Delivery, Local Delivery, and Dispatch.
 
 
   The Shipday catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -171,7 +216,7 @@ plans:
 - name: Shipday Plans Pricing
   plan_count: 5
   slug: shipday-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Shipday Rate Limits
@@ -191,23 +236,40 @@ rules:
   slug: shipday-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.93
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.2
+    contract_quality: 52.5
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 26.5
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -220,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

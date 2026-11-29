@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: USC's production single sign-on identity provider, operated by USC Information Technology Services on USC's own host, publishing its SAML 2.0 metadata unauthenticated. GET https://shibboleth.usc.edu/i
@@ -202,13 +206,18 @@ common:
   title: ''
   type: BlogRSS
   url: blogs/blogs.json
+- group: other
+  href: https://artifacts.apis.io/usc/privacy/usc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usc-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Southern California is a private research university in Los Angeles, ranked #59 in the QS World University Rankings 2025. USC operates no central developer portal, publishes no OpenAPI, AsyncAPI or apis.json anywhere on its public surface, and issues no self-service API keys — www.usc.edu serves neither llms.txt nor .well-known/security.txt, and api.usc.edu is a default IIS Windows Server placeholder page last modified in 2019, not an API. What USC does operate, verified live on 2026-08-30, is three genuinely institutional machine surfaces: a Shibboleth SAML 2.0 identity provider whose metadata is published unauthenticated at shibboleth.usc.edu and registered with InCommon as urn:mace:incommon:usc.edu; a DataCite direct membership under its own name that carries eleven repositories and 1.5 million minted DOIs; and the FaceBase craniofacial data hub, whose keyless ERMrest REST API is built and run by USC''s own Information Sciences Institute on ISI''s Apache-2.0
   DERIVA stack. Everything else that looks like a USC API is a vendor''s contract running under USC''s name and is recorded here as a tenant relationship, never as USC''s engineering: Figshare, Ex Libris Primo/Alma, Orange Logic Cortex and Instructure Canvas. The Schedule of Classes Web Services API that this profile previously led with is gone — web-app.usc.edu no longer resolves at all.'
 finops:
 - has_sources: true
   method: derived
-  name: Usc Finops
+  name: University of Southern California Finops
   primary_unit: ''
   service_category: Education
   slug: usc-finops
@@ -230,21 +239,32 @@ overview: 'University of Southern California is listed with 8 APIs on the [APIs.
   The University of Southern California catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Southern California''s developer surface includes documentation, API reference, support, GitHub presence, engineering blog, and 27 more developer resources.'
+  University of Southern California''s developer surface includes documentation, API reference, support, GitHub presence, engineering blog, and 28 more developer resources.'
 plans:
-- name: Usc Plans Pricing
+- name: University of Southern California Plans Pricing
   plan_count: 2
   slug: usc-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Usc Rate Limits
+  name: University of Southern California Rate Limits
   slug: usc-rate-limits
 score:
   band: emerging
-  composite: 21.6
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 18.4
+      score: 16.7
+      weight: 0.15
+    base: 22.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.77
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -252,12 +272,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 23.8
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -265,7 +285,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.6
+  previous_composite: 21.8
   provenance:
     conformance: first-party
   regulatory:
@@ -273,9 +293,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -284,7 +304,7 @@ score:
 screenshot: https://apis.io/screenshots/usc/usc-2026-06-20T200656.png
 security:
 - kind: domain-security
-  name: Usc Domain Security
+  name: University of Southern California Domain Security
   slug: usc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: usc

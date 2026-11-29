@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: derived
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -55,96 +59,365 @@ apis:
   baseurl_source: declared
   description: Endpoints to manage store onboarding and status
   name: Otter Account Pairing Endpoints API
+  phrasing_intents:
+  - id: upsertStorelinkEventResultEndpoint
+    intent: Confirm a store's onboarding result
+    question: Did the partner successfully create my store from the onboarding webhook?
+  - id: updateStoreStatusEndpoint
+    intent: Change a store's status
+    question: Can I suspend a store that already onboarded?
+  phrasing_ops: 2
   slug: otter-account-pairing-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to handle token management.
   name: Otter Auth Endpoints API
+  phrasing_intents:
+  - id: requestToken
+    intent: Request an access token
+    question: How do I get an access token for the Otter API?
+  - id: oauth2Authorize
+    intent: Start the OAuth 2.0 authorization flow
+    question: Where do I send a user to authorize my app?
+  phrasing_ops: 2
   slug: otter-auth-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints for callback management.
   name: Otter Callback Endpoints API
+  phrasing_intents:
+  - id: publishError
+    intent: Report a webhook callback error
+    question: How do I tell Otter a webhook callback failed?
+  phrasing_ops: 1
   slug: otter-callback-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to manage delivery.
   name: Otter Delivery Endpoints API
+  phrasing_intents:
+  - id: updateDeliveryStatus
+    intent: Update a delivery's status and details
+    question: How do I update the status of a delivery and set its estimated pickup and delivery times?
+  - id: requestDeliveryQuoteCallback
+    intent: Report a delivery quote result
+    question: How do I send a delivery quote back to Otter after a store requests one?
+  - id: acceptDeliveryCallback
+    intent: Notify that a delivery was accepted
+    question: How do I confirm a delivery was accepted by the courier?
+  - id: cancelDeliveryCallback
+    intent: Notify that a delivery was canceled
+    question: How do I tell Otter a delivery was canceled?
+  - id: deliveryCallbackError
+    intent: Publish a delivery callback error
+    question: How do I report an error that happened while processing a delivery webhook?
+  - id: updateDeliveryRequestCallback
+    intent: Notify a change to a delivery request
+    question: How do I send an update to a delivery request after it was placed?
+  phrasing_ops: 6
   slug: otter-delivery-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to get orders directly.
   name: Otter Direct Orders Endpoints API
+  phrasing_intents:
+  - id: eaterOrderHistory
+    intent: List an eater's order history
+    question: What orders has a particular eater placed?
+  phrasing_ops: 1
   slug: otter-direct-orders-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to handle financial data.
   name: Otter Finance Endpoints API
+  phrasing_intents:
+  - id: postFinancialTransactions
+    intent: Post financial transactions for an order
+    question: How do I record a payment or refund for an order?
+  - id: postFinancialInvoice
+    intent: Post a financial invoice
+    question: How do I submit a financial invoice with payouts and transactions?
+  phrasing_ops: 2
   slug: otter-finance-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to interact with product inventory.
   name: Otter Inventory Endpoints API
+  phrasing_intents:
+  - id: listInventorySummaries
+    intent: List inventory summaries
+    question: What is the current stock summary across my inventory?
+  - id: listInventoryShipments
+    intent: List inventory shipments
+    question: Which shipments have been sent for my inventory?
+  - id: createShipment
+    intent: Ship inventory line items
+    question: How do I ship inventory to a customer?
+  phrasing_ops: 3
   slug: otter-inventory-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to manage loyalty.
   name: Otter Manager Loyalty Endpoints API
+  phrasing_intents:
+  - id: getEnrollmentConfig
+    intent: Get a loyalty program's enrollment config
+    question: What enrollment settings does a loyalty program use?
+  - id: getUser
+    intent: Get a loyalty program user
+    question: How do I look up a loyalty program member by ID?
+  - id: createUser
+    intent: Create a loyalty program user
+    question: How do I add a new member to a loyalty program?
+  - id: searchUsers
+    intent: Search loyalty program users
+    question: How do I find loyalty program members by a keyword?
+  - id: computeApplicableRewards
+    intent: List rewards a user can redeem
+    question: Which rewards can a loyalty user redeem?
+  - id: simulateRewards
+    intent: Preview rewards before applying them
+    question: How do I show what happens before applying selected rewards?
+  - id: redeemAndAccumulateRewards
+    intent: Redeem and accumulate rewards
+    question: How do I redeem a user's rewards and earn new ones?
+  - id: refundRewards
+    intent: Refund rewards from an order
+    question: How do I refund rewards that were applied to a returned order?
+  phrasing_ops: 8
   slug: otter-manager-loyalty-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints for applications managing menus related data and operations.
   name: Otter Manager Menu Endpoints API
+  phrasing_intents:
+  - id: getMenu
+    intent: Get a store's menu
+    question: What does my store's menu look like right now?
+  - id: getAsyncJobStatus
+    intent: Check an async menu job
+    question: Has my long-running menu update job finished?
+  - id: managerGetMenuPublishTargets
+    intent: List where a store's menu can be published
+    question: Which targets can a store's menu be published to?
+  - id: managerPublishMenu
+    intent: Publish a store's menu to targets
+    question: How do I push a store's menu to its targets?
+  - id: menuSync
+    intent: Sync a store's menu with the POS
+    question: How do I sync my store's menu with the point-of-sale?
+  - id: managerSuspendMenuEntities
+    intent: Suspend menu items for a store
+    question: How do I temporarily take menu items off a store's menu?
+  - id: managerUnsuspendMenuEntities
+    intent: Restore suspended menu items
+    question: How do I bring suspended menu items back?
+  - id: managerBootstrap
+    intent: Bootstrap a store's menu from a template
+    question: How do I load a store's menu from a template?
+  phrasing_ops: 8
   slug: otter-manager-menu-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints for applications managing order related data and operations.
   name: Otter Manager Order Endpoints API
+  phrasing_intents:
+  - id: orderCreated
+    intent: Notify that an order was created
+    question: How do I send an order-created notification to the manager?
+  - id: managerGetOrderFeed
+    intent: List orders for a store
+    question: What orders have come in at my store today?
+  - id: getManagerOrder
+    intent: Get an order with manager details
+    question: What does a manager see when they open an order?
+  - id: requestOrderConfirmation
+    intent: Request confirmation of an order
+    question: How do I confirm an order so it can be prepared?
+  - id: requestOrderCancelation
+    intent: Request cancellation of an order
+    question: How do I cancel an order that hasn't been prepared yet?
+  - id: markAsReadyToPickup
+    intent: Mark an order as ready for pickup
+    question: How do I mark an order as ready to pick up?
+  - id: createPackagingOrderComponent
+    intent: Create a packaging component for an order
+    question: How do I add a packaging component to an order?
+  - id: markAsFulfilled
+    intent: Mark an order as fulfilled
+    question: How do I mark an order as fulfilled?
+  phrasing_ops: 11
   slug: otter-manager-order-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints for applications managing storefront related data and operations.
   name: Otter Manager Storefront Endpoints API
+  phrasing_intents:
+  - id: pauseStorefronts
+    intent: Pause a store's storefronts
+    question: How do I temporarily close a store's storefronts?
+  - id: unpauseStorefronts
+    intent: Unpause a store's storefronts
+    question: How do I reopen storefronts after a pause?
+  - id: getPauseRequestStatus
+    intent: Check a storefront pause request
+    question: Has my storefront pause request been processed?
+  - id: getUnpauseRequestStatus
+    intent: Check a storefront unpause request
+    question: Has my storefront unpause request been processed?
+  phrasing_ops: 4
   slug: otter-manager-storefront-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: The Market Intel Endpoints API from Otter — 1 operation(s) for market intel endpoints.
   name: Otter Market Intel Endpoints API
+  phrasing_intents:
+  - id: postDiscoverStoresResult
+    intent: Notify discovered stores and rankings
+    question: How do I report stores found at geolocations?
+  phrasing_ops: 1
   slug: otter-market-intel-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to manage menus.
   name: Otter Menus Endpoints API
+  phrasing_intents:
+  - id: upsertMenu
+    intent: Upsert a store's menu
+    question: How do I create or update a store's menu categories, modifier groups and items?
+  - id: menuPublishCallback
+    intent: Report a menu publish event
+    question: How do I confirm that a menu was published successfully?
+  - id: menuSendCallback
+    intent: Notify the result of a send menu event
+    question: Did my send menu callback succeed after the store received the menu?
+  - id: menuUpsertHours
+    intent: Notify the result of an upsert hours menu event
+    question: Did my upsert hours callback succeed after the store received the hours update?
+  - id: posMenuSync
+    intent: Synchronize the store menu with the POS
+    question: How do I sync a store's menu with its connected point of sale?
+  - id: updateMenuEntitiesAvailabilitiesCallback
+    intent: Report a bulk menu availability update
+    question: How do I confirm that many menu items' availabilities were updated?
+  phrasing_ops: 6
   slug: otter-menus-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to manage orders for a store.
   name: Otter Orders Endpoints API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a new order for a store
+    question: How do I create a new order for a store?
+  - id: updateOrder
+    intent: Update an existing order
+    question: Can I change the items or delivery info on an order that already exists?
+  - id: updateOrderStatus
+    intent: Change an order's status
+    question: How do I mark an order as fulfilled or canceled?
+  - id: updateOrderCustomerPayment
+    intent: Record a customer payment on an order
+    question: Can I record a customer's payment on an order?
+  - id: updateOrderDeliveryInfo
+    intent: Update an order's delivery details
+    question: Can I set or change the delivery address on an order?
+  - id: uploadPastOrders
+    intent: Upload past orders
+    question: How do I import orders that were placed before I connected to Otter?
+  phrasing_ops: 6
   slug: otter-orders-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to interact with with organizations/brands/stores and with integration connections.
   name: Otter Organization Endpoints API
+  phrasing_intents:
+  - id: organizationGetOrganization
+    intent: Get my organization
+    question: Which organization does my user account manage?
+  - id: organizationGetBrand
+    intent: Get one brand of my organization
+    question: How do I look up a single brand by its ID?
+  - id: organizationListBrands
+    intent: List brands in my organization
+    question: Which brands belong to the organization I manage?
+  - id: organizationGetStore
+    intent: Get one store of a brand
+    question: How do I fetch a single store under a brand?
+  - id: organizationListStores
+    intent: List stores of a brand
+    question: Which stores does a given brand have?
+  - id: organizationGetConnection
+    intent: Get a store's partner connection
+    question: How do I see which partner application a store is connected to?
+  - id: organizationCreateConnection
+    intent: Connect a partner app to a store
+    question: How do I connect a partner application to a store?
+  - id: organizationDeleteConnection
+    intent: Disconnect a partner app from a store
+    question: How do I disconnect a partner application from a store?
+  phrasing_ops: 8
   slug: otter-organization-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to ping and test system authentication.
   name: Otter Ping Endpoints API
+  phrasing_intents:
+  - id: ping
+    intent: Ping the Otter system
+    question: Is the Otter system up right now?
+  phrasing_ops: 1
   slug: otter-ping-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to reports generation operations
   name: Otter Reports Endpoints API
+  phrasing_intents:
+  - id: getReportStatus
+    intent: Check a report job's status
+    question: Has my report job finished?
+  - id: generateReportMulti
+    intent: Request a report for several stores
+    question: Can I generate a report for multiple stores at once?
+  phrasing_ops: 2
   slug: otter-reports-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints for review operations
   name: Otter Reviews Endpoints API
+  phrasing_intents:
+  - id: reviewReply
+    intent: Reply to a customer review
+    question: How do I reply to a review left on my store?
+  phrasing_ops: 1
   slug: otter-reviews-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
   description: Endpoints to manage storefront state
   name: Otter Storefront Endpoints API
+  phrasing_intents:
+  - id: postStoreAvailabilityChange
+    intent: Notify when a store opens or closes
+    question: How does a store notify Otter that it is now open or closed?
+  - id: postStoreHoursConfigurationChange
+    intent: Notify a store's hours configuration change
+    question: How do I tell Otter that a store's hours have changed?
+  - id: postPauseStoreEventResult
+    intent: Notify the result of a store pause request
+    question: How do I tell Otter whether a store pause request was accepted?
+  - id: postUnpauseStoreEventResult
+    intent: Notify the result of a store unpause request
+    question: How do I confirm a store has been unpause request?
+  - id: postEaterSideStoreAvailabilityChange
+    intent: Notify store availability from the eater side
+    question: How does the eater side report a store's availability?
+  - id: postEaterSideStoreHoursConfigurationChange
+    intent: Notify store hours from the eater side
+    question: How does the eater side report a store's hours?
+  - id: postGetStoreDetailsResult
+    intent: Notify updated store details from market intel
+    question: How does market intel send updated store details?
+  phrasing_ops: 7
   slug: otter-storefront-endpoints-api
 - baseURL: https://{public-api-url}
   baseurl_source: declared
@@ -246,6 +519,11 @@ collections:
   name: Public Account Pairing Endpoints Storefront Endpoints API
   slug: open-otter-storefront-endpoints-api
 common:
+- group: other
+  href: https://artifacts.apis.io/otter/capabilities/otter-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/otter-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -3185,12 +3463,12 @@ overview: 'Otter is listed with 27 APIs on the [APIs.io](https://apis.io/) netwo
   The Otter catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Otter''s developer surface includes authentication, documentation, support, engineering blog, pricing, and 15 more developer resources.'
+  Otter''s developer surface includes authentication, documentation, support, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Otter Plans Pricing
   plan_count: 4
   slug: otter-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 6
   name: Otter Rate Limits
@@ -3225,9 +3503,26 @@ scopes:
   summary_line: 31 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 33.7
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 25.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.97
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 71.4
     catalog_earned_first_party: 0.0
     catalog_gap: 43.6
@@ -3235,13 +3530,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 27.9
+    contract_quality: 29.3
     developer_ergonomics: 7.1
     discoverability: 71.4
-    operational_transparency: 31.6
-  previous_composite: 33.7
+    operational_transparency: 28.6
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     contracts:
@@ -3255,8 +3550,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

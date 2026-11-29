@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 141
-  human_in_the_loop: 25
-  name: Softsync Ai Agentic Access
+- acting_count: 136
+  human_in_the_loop: 8
+  name: SoftSync AI Agentic Access
   operation_count: 224
   slug: softsync-ai-agentic-access
-  summary_line: 224 operations · 141 acting · 25 human-in-the-loop
+  summary_line: 224 operations · 136 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.softsync.ai
@@ -193,7 +197,7 @@ apis:
   description: The Workspaces API from SoftSync AI — 5 operation(s) for workspaces.
   name: SoftSync AI Workspaces API
   slug: softsync-ai-workspaces-api
-artifact_total: 46
+artifact_total: 107
 common:
 - group: agent
   href: https://artifacts.apis.io/softsync-ai/agentic-access/softsync-ai-agentic-access.yml
@@ -317,6 +321,36 @@ common:
   title: ''
   type: Documentation
   url: https://api.softsync.ai/openapi/softsync/docs
+- group: commercial
+  href: https://artifacts.apis.io/softsync-ai/terms/softsync-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/softsync-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/softsync-ai/privacy/softsync-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/softsync-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/softsync-ai/compliance/softsync-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/softsync-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/softsync-ai/eligibility/softsync-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/softsync-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/softsync-ai/ai-preferences/softsync-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/softsync-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/softsync-ai/data-license/softsync-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/softsync-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -328,26 +362,214 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: SoftSync AI provides an all‑in‑one CRM platform enhanced with AI assistants that automate lead capture, email outreach, meeting notes, and workflow automation. Targeted at startups and small teams, it offers tiered pricing, API access, and integrations with Claude or ChatGPT via MCP, delivering a unified business software experience.
+finops:
+- has_sources: true
+  method: derived
+  name: SoftSync AI Finops
+  primary_unit: seat
+  service_category: ''
+  slug: softsync-ai-finops
+  template: false
 image: https://softsync.ai/assets/img/og-image-en.png
 json_schemas:
+- name: AddUploadsDto
+  property_count: 2
+  slug: softsync-ai-add-uploads-dto
+- name: ApiKeyResponseDto
+  property_count: 7
+  slug: softsync-ai-api-key-response-dto
+- name: AttachmentDto
+  property_count: 8
+  slug: softsync-ai-attachment-dto
+- name: CalendarEventCancelledDto
+  property_count: 1
+  slug: softsync-ai-calendar-event-cancelled-dto
+- name: CalendarEventDto
+  property_count: 12
+  slug: softsync-ai-calendar-event-dto
+- name: CancelMeetingRegistrationDto
+  property_count: 1
+  slug: softsync-ai-cancel-meeting-registration-dto
+- name: CreateApiKeyDto
+  property_count: 2
+  slug: softsync-ai-create-api-key-dto
+- name: CreateApiKeyResponseDto
+  property_count: 8
+  slug: softsync-ai-create-api-key-response-dto
+- name: CreateCalendarEventDto
+  property_count: 9
+  slug: softsync-ai-create-calendar-event-dto
+- name: CreateDocumentTemplateDto
+  property_count: 7
+  slug: softsync-ai-create-document-template-dto
+- name: CreateEmailTemplateDto
+  property_count: 6
+  slug: softsync-ai-create-email-template-dto
+- name: CreateFormDto
+  property_count: 6
+  slug: softsync-ai-create-form-dto
+- name: CreateGroupDto
+  property_count: 6
+  slug: softsync-ai-create-group-dto
 - name: CreateMeetingTypeDto
   property_count: 21
   slug: softsync-ai-create-meeting-type-dto
+- name: CreateNoteDto
+  property_count: 5
+  slug: softsync-ai-create-note-dto
+- name: CreatePublicMeetingBookingDto
+  property_count: 5
+  slug: softsync-ai-create-public-meeting-booking-dto
+- name: CreateViewDto
+  property_count: 7
+  slug: softsync-ai-create-view-dto
+- name: DeleteCalendarEventDto
+  property_count: 2
+  slug: softsync-ai-delete-calendar-event-dto
+- name: DocumentDto
+  property_count: 8
+  slug: softsync-ai-document-dto
+- name: DocumentValuesDto
+  property_count: 2
+  slug: softsync-ai-document-values-dto
+- name: EmailCampaignDto
+  property_count: 4
+  slug: softsync-ai-email-campaign-dto
+- name: EmailTemplateDto
+  property_count: 7
+  slug: softsync-ai-email-template-dto
 - name: EnrichInput
   property_count: 21
   slug: softsync-ai-enrich-input
+- name: FieldSequenceDto
+  property_count: 3
+  slug: softsync-ai-field-sequence-dto
+- name: FileItemDto
+  property_count: 12
+  slug: softsync-ai-file-item-dto
+- name: FormulaCheckDto
+  property_count: 3
+  slug: softsync-ai-formula-check-dto
+- name: FormulaCheckResult
+  property_count: 6
+  slug: softsync-ai-formula-check-result
+- name: GenerateDocumentDto
+  property_count: 1
+  slug: softsync-ai-generate-document-dto
+- name: GroupMemberDto
+  property_count: 8
+  slug: softsync-ai-group-member-dto
+- name: GroupWithViewsDto
+  property_count: 10
+  slug: softsync-ai-group-with-views-dto
+- name: IntegrationDto
+  property_count: 7
+  slug: softsync-ai-integration-dto
+- name: JsonTable
+  property_count: 12
+  slug: softsync-ai-json-table
+- name: MailboxCalendarDto
+  property_count: 6
+  slug: softsync-ai-mailbox-calendar-dto
+- name: McpSkillDto
+  property_count: 5
+  slug: softsync-ai-mcp-skill-dto
+- name: McpSkillReferenceContentDto
+  property_count: 1
+  slug: softsync-ai-mcp-skill-reference-content-dto
+- name: McpSkillsResponseDto
+  property_count: 1
+  slug: softsync-ai-mcp-skills-response-dto
+- name: MeetingBookingDto
+  property_count: 18
+  slug: softsync-ai-meeting-booking-dto
+- name: MeetingSlotDto
+  property_count: 5
+  slug: softsync-ai-meeting-slot-dto
+- name: MessageDataDto
+  property_count: 13
+  slug: softsync-ai-message-data-dto
 - name: MessageLinkStatsQueryDto
   property_count: 17
   slug: softsync-ai-message-link-stats-query-dto
+- name: OAuthAuthorizeDto
+  property_count: 9
+  slug: softsync-ai-oauth-authorize-dto
+- name: OAuthExchangeDto
+  property_count: 6
+  slug: softsync-ai-oauth-exchange-dto
+- name: OAuthTokenResponseDto
+  property_count: 5
+  slug: softsync-ai-oauth-token-response-dto
+- name: PortalDefinition
+  property_count: 6
+  slug: softsync-ai-portal-definition
+- name: PortalPageKindInfo
+  property_count: 2
+  slug: softsync-ai-portal-page-kind-info
+- name: Portal
+  property_count: 10
+  slug: softsync-ai-portal
+- name: PreviewDocumentDto
+  property_count: 3
+  slug: softsync-ai-preview-document-dto
+- name: PublicWorkflowSummaryDto
+  property_count: 7
+  slug: softsync-ai-public-workflow-summary-dto
 - name: QueryMessagesDto
   property_count: 19
   slug: softsync-ai-query-messages-dto
+- name: RecordDocumentDto
+  property_count: 15
+  slug: softsync-ai-record-document-dto
+- name: RunPublicWorkflowResponseDto
+  property_count: 5
+  slug: softsync-ai-run-public-workflow-response-dto
+- name: SaveDocumentTemplateDto
+  property_count: 5
+  slug: softsync-ai-save-document-template-dto
+- name: SaveSigningFieldsDto
+  property_count: 1
+  slug: softsync-ai-save-signing-fields-dto
 - name: SemanticSearchDto
   property_count: 16
   slug: softsync-ai-semantic-search-dto
+- name: SendEmailCampaignDto
+  property_count: 6
+  slug: softsync-ai-send-email-campaign-dto
+- name: SendEmailDto
+  property_count: 3
+  slug: softsync-ai-send-email-dto
+- name: SigningFieldRulesDto
+  property_count: 3
+  slug: softsync-ai-signing-field-rules-dto
+- name: TableCompileResult
+  property_count: 5
+  slug: softsync-ai-table-compile-result
+- name: TransformResult
+  property_count: 4
+  slug: softsync-ai-transform-result
+- name: UpdateCalendarEventDto
+  property_count: 9
+  slug: softsync-ai-update-calendar-event-dto
+- name: UpdateEmailTemplateDto
+  property_count: 5
+  slug: softsync-ai-update-email-template-dto
+- name: UpdateFormDto
+  property_count: 5
+  slug: softsync-ai-update-form-dto
+- name: UpdateGroupDto
+  property_count: 6
+  slug: softsync-ai-update-group-dto
 - name: UpdateMeetingTypeDto
   property_count: 22
   slug: softsync-ai-update-meeting-type-dto
+- name: UpdateNoteDto
+  property_count: 2
+  slug: softsync-ai-update-note-dto
+- name: ViewDetailsDto
+  property_count: 11
+  slug: softsync-ai-view-details-dto
 jsonld:
 - class_count: 120
   name: Softsync Ai Context
@@ -358,18 +580,18 @@ modified: '2026-11-03'
 name: SoftSync AI
 nav: Providers
 network: true
-overview: 'SoftSync AI publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Booking pages API, Calendar API, and 26 more. Tagged areas include Company, CRM, Artificial Intelligence, Software-as-a-Service, and Business Software.
+overview: 'SoftSync AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including API Keys API, Booking pages API, Calendar API, and 26 more. Tagged areas include Company, CRM, Artificial Intelligence, Software-as-a-Service, and Business Software.
 
 
   The SoftSync AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SoftSync AI''s developer surface includes authentication, pricing, changelog, getting-started guide, documentation, and 21 more developer resources.'
+  SoftSync AI''s developer surface includes authentication, pricing, changelog, getting-started guide, documentation, and 27 more developer resources.'
 plans:
-- name: Softsync Ai Plans Pricing
+- name: SoftSync AI Plans Pricing
   plan_count: 3
   slug: softsync-ai-plans-pricing
-random_paper: 8
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -384,22 +606,47 @@ rules:
     warn: 9
   slug: softsync-ai-rules
 score:
-  band: developing
-  composite: 43.0
+  band: strong
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 52.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.42
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 35
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 53.8
-    developer_ergonomics: 24.4
-    discoverability: 66.1
-    operational_transparency: 7.9
+    contract_quality: 55.5
+    developer_ergonomics: 35.1
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,24 +668,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Softsync Ai Authentication
+  name: SoftSync AI Authentication
   slug: softsync-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Softsync Ai Domain Security
+  name: SoftSync AI Domain Security
   slug: softsync-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Softsync Ai Trust Center
+  name: SoftSync AI Trust Center
   slug: softsync-ai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 4

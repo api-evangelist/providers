@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 159
-  human_in_the_loop: 3
+- acting_count: 255
+  human_in_the_loop: 4
   name: Fireblocks Agentic Access
-  operation_count: 303
+  operation_count: 513
   slug: fireblocks-agentic-access
-  summary_line: 303 operations · 159 acting · 3 human-in-the-loop
+  summary_line: 513 operations · 255 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.fireblocks.io/v1
@@ -971,7 +975,7 @@ modified: '2026-09-16'
 name: Fireblocks
 nav: Providers
 network: true
-overview: 'Fireblocks publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Vaults API, Transactions API, Tokenization API, and 59 more. Tagged areas include Digital Assets, Custody, Vault, Transaction, and Tokenization.
+overview: 'Fireblocks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Vaults API, Transactions API, Tokenization API, and 59 more. Tagged areas include Digital Assets, Custody, Vault, Transaction, and Tokenization.
 
 
   The Fireblocks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -985,7 +989,7 @@ plans:
 - name: Fireblocks Price Estimates
   plan_count: 0
   slug: fireblocks-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Fireblocks Rate Limits
@@ -1016,28 +1020,45 @@ rules:
   slug: fireblocks-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 62.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.06
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 82.4
     catalog_earned_first_party: 26.0
     catalog_gap: 32.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 55.3
     contract_governance: 54.5
-    contract_quality: 65.6
+    contract_quality: 72.4
     developer_ergonomics: 70.2
     discoverability: 75.0
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.5
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1050,9 +1071,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

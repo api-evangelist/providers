@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outdoor-voices-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/outdoor-voices/terms/outdoor-voices-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outdoor-voices-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outdoor-voices/privacy/outdoor-voices-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outdoor-voices-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outdoor-voices/eligibility/outdoor-voices-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outdoor-voices-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/outdoor-voices/ai-preferences/outdoor-voices-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/outdoor-voices-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/outdoor-voices/data-license/outdoor-voices-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/outdoor-voices-data-license.yml
 created: '2026-07-17'
 description: 'Outdoor Voices is an Austin-founded direct-to-consumer activewear and athletic apparel brand designing clothing for everyday recreation — running, hiking, studio workouts, and rest days — for women and men. The company sells exclusively through its own Shopify-hosted e-commerce storefront and retail presence rather than a public developer platform. It was surfaced as a portfolio company of GV and added to the API Evangelist network. An enrichment pass found no first-party public API, SDK, webhook, or developer surface: the site runs on Shopify commerce infrastructure with only consumer-facing help, privacy, and terms pages.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/outdoor-voices.png
@@ -70,12 +99,23 @@ name: Outdoor Voices
 nav: Providers
 network: true
 overview: Outdoor Voices is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Activewear.
-random_paper: 10
+random_paper: 18
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.78
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -83,21 +123,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

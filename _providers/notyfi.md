@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 3
@@ -217,14 +221,14 @@ modified: '2026-10-06'
 name: Notyfi
 nav: Providers
 network: true
-overview: 'Notyfi publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Billing API, Keys API, and 2 more. Tagged areas include Company, Notification, Monitoring, Webhook, and Real-Time.
+overview: 'Notyfi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Billing API, Keys API, and 2 more. Tagged areas include Company, Notification, Monitoring, Webhook, and Real-Time.
 
 
   The Notyfi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Notyfi''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, authentication, and 18 more developer resources.'
-random_paper: 17
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -241,8 +245,25 @@ rules:
 score:
   band: thin
   composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -252,10 +273,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 58.2
     developer_ergonomics: 16.1
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 26.8
   provenance:
     agentic_access: derived
@@ -272,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

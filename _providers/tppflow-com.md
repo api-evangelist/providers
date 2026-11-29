@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tppflow Com Agentic Access
+  name: tppflow-com Agentic Access
   operation_count: 16
   slug: tppflow-com-agentic-access
   summary_line: 16 operations
@@ -76,8 +80,13 @@ apis:
 - description: The warn API from tppflow-com — 2 operation(s) for warn.
   name: tppflow-com Warn API
   slug: tppflow-com-warn-api
-artifact_total: 20
+artifact_total: 23
 common:
+- group: agent
+  href: https://artifacts.apis.io/tppflow-com/mcp/tppflow-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tppflow-com-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/tppflow-com/overlays/tppflow-com-openapi-overlay.yaml
   title: ''
@@ -159,6 +168,9 @@ json_schemas:
 - name: FccLicense
   property_count: 7
   slug: tppflow-com-fcc-license
+- name: NoticesResponse
+  property_count: 3
+  slug: tppflow-com-notices-response
 - name: NppesProvider
   property_count: 8
   slug: tppflow-com-nppes-provider
@@ -168,6 +180,12 @@ json_schemas:
 - name: Shortage
   property_count: 6
   slug: tppflow-com-shortage
+- name: StatsResponse
+  property_count: 2
+  slug: tppflow-com-transmuter-modules-warn-api-stats-response
+- name: Wait
+  property_count: 5
+  slug: tppflow-com-wait
 - name: WellboresResponse
   property_count: 7
   slug: tppflow-com-wellbores-response
@@ -181,11 +199,11 @@ modified: '2026-10-30'
 name: tppflow-com
 nav: Providers
 network: true
-overview: 'tppflow-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cbp API, Faa API, Fcc API, and 7 more. Tagged areas include Company, Data, and Analytics.
+overview: 'tppflow-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cbp API, Faa API, Fcc API, and 7 more. Tagged areas include Company, Data, and Analytics.
 
 
   The tppflow-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -201,21 +219,32 @@ rules:
   slug: tppflow-com-rules
 score:
   band: emerging
-  composite: 20.2
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 22.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.29
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 52.1
+    contract_quality: 58.7
     developer_ergonomics: 0.0
-    discoverability: 51.8
+    discoverability: 55.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -223,7 +252,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.1
+  previous_composite: 21.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -232,15 +261,15 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 10
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -249,7 +278,7 @@ score:
 screenshot: https://apis.io/screenshots/tppflow-com/tppflow-com-2026-11-03T144936.png
 security:
 - kind: domain-security
-  name: Tppflow Com Domain Security
+  name: tppflow-com Domain Security
   slug: tppflow-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: tppflow-com

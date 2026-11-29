@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -136,6 +140,26 @@ common:
   title: ''
   type: Accessibility
   url: https://www.aerwave.com/accessibility-statement
+- group: commercial
+  href: https://artifacts.apis.io/aerwave/terms/aerwave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aerwave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aerwave/privacy/aerwave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aerwave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aerwave/eligibility/aerwave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aerwave-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerwave/data-license/aerwave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aerwave-data-license.yml
 coverage:
   checked: '2026-09-12'
   detail: 'Aerwave sells managed Wi-Fi as an operated service, not as a developer product: aerwave.com is a Wix marketing site with no developer, API or documentation link anywhere in its navigation or sitemap, the only two application hosts are Blazor WebAssembly apps for resident registration and the resident portal, and api/docs/developer/portal subdomains on aerwave.com all return NXDOMAIN.'
@@ -169,21 +193,32 @@ network: true
 overview: 'Aerwave is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Managed WiFi, Multifamily, Real Estate, and Telecommunications.
 
 
-  Aerwave''s developer surface includes engineering blog, support, signup flow, and 19 more developer resources.'
+  Aerwave''s developer surface includes engineering blog, support, signup flow, and 23 more developer resources.'
 plans:
 - name: Aerwave Plans Pricing
   plan_count: 0
   slug: aerwave-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Aerwave Rate Limits
   slug: aerwave-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 20.4
+      score: 10.8
+      weight: 0.15
+    base: 17.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.24
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -191,13 +226,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 59.2
+    discoverability: 60.0
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 16.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -206,9 +241,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

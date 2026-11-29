@@ -1,0 +1,310 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 54.0
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: OutageDeck Agentic Access
+  operation_count: 10
+  slug: outagedeck-com-agentic-access
+  summary_line: 10 operations
+api_count: 1
+apis:
+- description: Read-only JSON API for cloud and SaaS provider status, services, and incident history.
+  name: OutageDeck Public API
+  slug: outagedeck-public-api
+- baseURL: https://outagedeck.com
+  baseurl_source: declared
+  description: Embeddable SVG status badges.
+  name: OutageDeck Badges API
+  slug: outagedeck-com-badges-api
+- baseURL: https://outagedeck.com
+  baseurl_source: declared
+  description: Incident archive and timelines.
+  name: OutageDeck Incidents API
+  slug: outagedeck-com-incidents-api
+- baseURL: https://outagedeck.com
+  baseurl_source: declared
+  description: Operational health.
+  name: OutageDeck Monitoring API
+  slug: outagedeck-com-monitoring-api
+- baseURL: https://outagedeck.com
+  baseurl_source: declared
+  description: Provider directory and detail.
+  name: OutageDeck Providers API
+  slug: outagedeck-com-providers-api
+- baseURL: https://outagedeck.com
+  baseurl_source: declared
+  description: Service-level status.
+  name: OutageDeck Services API
+  slug: outagedeck-com-services-api
+- baseURL: https://outagedeck.com
+  baseurl_source: declared
+  description: Platform-wide overview.
+  name: OutageDeck Status API
+  slug: outagedeck-com-status-api
+artifact_total: 13
+common:
+- group: agent
+  href: https://artifacts.apis.io/outagedeck-com/agentic-access/outagedeck-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/outagedeck-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/outagedeck-com/plans/outagedeck-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/outagedeck-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/outagedeck-com/rules/outagedeck-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/outagedeck-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/outagedeck-com/vocabulary/outagedeck-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/outagedeck-com-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/outagedeck-com/cli/outagedeck-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/outagedeck-com-cli.yml
+- group: auth
+  href: https://artifacts.apis.io/outagedeck-com/authentication/outagedeck-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/outagedeck-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/outagedeck-com/errors/outagedeck-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/outagedeck-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/outagedeck-com/conformance/outagedeck-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/outagedeck-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/outagedeck-com/llms/outagedeck-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/outagedeck-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/outagedeck-com/well-known/outagedeck-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/outagedeck-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/outagedeck-com/hosts/outagedeck-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/outagedeck-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/outagedeck-com/vendors/outagedeck-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/outagedeck-com-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://outagedeck.com/status
+- group: auth
+  title: ''
+  type: Security
+  url: https://outagedeck.com/security
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/outagedeck
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://github.com/outagedeck/cli/releases/latest
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://outagedeck.com/developers/alerts
+- group: auth
+  href: https://artifacts.apis.io/outagedeck-com/security/outagedeck-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/outagedeck-com-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/outagedeck-com/security/outagedeck-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/outagedeck-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://outagedeck.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://outagedeck.com/developers/api
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://outagedeck.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://outagedeck.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://outagedeck.com/privacy
+created: '2026-11-20'
+description: OutageDeck provides live status monitoring for cloud services and SaaS providers, aggregating outage alerts, incident history, and uptime data from official feeds. Users can access real‑time status updates via a public JSON API, enabling integration into dashboards, incident response tools, and notification systems. The platform tracks major providers such as AWS, GitHub, OpenAI, and many others, offering a centralized view of service health across the cloud ecosystem.
+image: https://outagedeck.com/opengraph-image
+layout: provider
+modified: '2026-11-20'
+name: OutageDeck
+nav: Providers
+network: true
+overview: 'OutageDeck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Badges API, Incidents API, Monitoring API, and 4 more. Tagged areas include Cloud Status, incident tracking, Alerts, and Developer Tools.
+
+
+  The OutageDeck catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  OutageDeck''s developer surface includes CLI, authentication, changelog, getting-started guide, documentation, pricing, and 18 more developer resources.'
+plans:
+- name: OutageDeck Plans Pricing
+  plan_count: 4
+  slug: outagedeck-com-plans-pricing
+random_paper: 12
+rules:
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: OutageDeck API Rules
+  rule_count: 50
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 3
+    warn: 1
+  slug: outagedeck-com-rules
+score:
+  band: developing
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 48.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.47
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 49.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 65.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 57.4
+    contract_governance: 22.0
+    contract_quality: 56.4
+    developer_ergonomics: 40.5
+    discoverability: 64.3
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.5
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 6
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: authentication
+  name: OutageDeck Authentication
+  slug: outagedeck-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: OutageDeck Domain Security
+  slug: outagedeck-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: OutageDeck Trust Center
+  slug: outagedeck-com-trust-center
+  summary_line: trust center published
+slug: outagedeck-com
+tags:
+- Cloud Status
+- incident tracking
+- Alerts
+- Developer Tools
+website: https://outagedeck.com/
+---

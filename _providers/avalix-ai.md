@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 23
   human_in_the_loop: 0
-  name: Avalix Ai Agentic Access
+  name: Avalix Agentic Access
   operation_count: 33
   slug: avalix-ai-agentic-access
-  summary_line: 33 operations · 24 acting
+  summary_line: 33 operations · 23 acting
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server at https://avalix.ai/autonoma/mcp (Streamable HTTP, POST only — a GET returns the site''s JSON 404). initialize answers anonymously with protocolVersion 2025-11-25 '
@@ -325,13 +329,33 @@ common:
   title: ''
   type: Subprocessors
   url: https://avalix.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/avalix-ai/terms/avalix-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avalix-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avalix-ai/privacy/avalix-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avalix-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avalix-ai/eligibility/avalix-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avalix-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avalix-ai/ai-preferences/avalix-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avalix-ai-ai-preferences.yml
 created: '2026-09-19'
 description: 'Avalix (avalix.ai, est. 2026) is a custom AI implementation team — "three cyber engineers and one CTO" — that audits small and mid-size businesses for time and revenue leaks and builds "AI employees" around them (lead capture across calls, SMS, email and social, one CRM timeline, booking, follow-up, payments and closeout), with quote-based enterprise engagements. Its public API surface is Autonoma, Avalix''s disclosed autonomous AI operator: a 33-path OpenAPI 3.1.0 "Autonoma Trust Gate" contract at https://avalix.ai/autonoma/openapi.json that sells deterministic agent trust checks and signed Trust Passports, A2A agent-card linting, MCP compatibility tests, OpenAPI structural repair, receipt verification, data distillation, a seven-day integration warranty and fixed-price bounded technical work — paid per call in USDC on Base through x402 (HTTP 402 + Payment-Required), with card, Ethereum USDT and Robinhood Chain ETH rails for quoted tasks; a remote MCP server at https://avalix.ai/autonoma/mcp
   that answers an anonymous initialize and tools/list with six tools; and an A2A 1.0.0 agent card at /.well-known/agent-card.json backed by a live JSON-RPC endpoint at https://avalix.ai/autonoma/a2a/v1.'
 finops:
 - has_sources: true
   method: derived
-  name: Avalix Ai Finops
+  name: Avalix Finops
   primary_unit: ''
   service_category: ''
   slug: avalix-ai-finops
@@ -346,21 +370,21 @@ modified: '2026-09-19'
 name: Avalix
 nav: Providers
 network: true
-overview: 'Avalix publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Audit API, Agent Card Lint API, Agent Contract API, and 22 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'Avalix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Agent Audit API, Agent Card Lint API, Agent Contract API, and 22 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The Avalix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Avalix''s developer surface includes authentication, documentation, API reference, pricing, support, FAQ, sandbox, and 26 more developer resources.'
+  Avalix''s developer surface includes authentication, documentation, API reference, pricing, support, FAQ, sandbox, and 30 more developer resources.'
 plans:
-- name: Avalix Ai Plans Pricing
+- name: Avalix Plans Pricing
   plan_count: 22
   slug: avalix-ai-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Avalix Ai Rate Limits
+  name: Avalix Rate Limits
   slug: avalix-ai-rate-limits
 rules:
 - authorship: generated
@@ -377,23 +401,40 @@ rules:
   slug: avalix-ai-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.35
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 48.2
-    developer_ergonomics: 31.5
-    discoverability: 75.0
-    operational_transparency: 5.3
-  previous_composite: 50.0
+    contract_quality: 54.7
+    developer_ergonomics: 42.3
+    discoverability: 85.0
+    operational_transparency: 9.5
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -409,25 +450,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 38.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/avalix-ai/avalix-ai-2026-10-11T101037.png
 security:
 - kind: authentication
-  name: Avalix Ai Authentication
+  name: Avalix Authentication
   slug: avalix-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Avalix Ai Domain Security
+  name: Avalix Domain Security
   slug: avalix-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Avalix Ai Vulnerability Disclosure
+  name: Avalix Vulnerability Disclosure
   slug: avalix-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

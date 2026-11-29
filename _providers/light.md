@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 5
@@ -403,6 +407,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/light/terms/light-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/light-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/light/privacy/light-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/light-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/light/compliance/light-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/light-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/light/eligibility/light-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/light-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/light/data-license/light-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/light-data-license.yml
 created: '2026-07-17'
 description: Light is an agentic accounting and financial-operations platform positioned as an alternative to traditional ERPs and fragmented finance stacks. It combines a multi-entity general ledger and consolidation engine with accounts payable, accounts receivable, spend management and corporate cards, contracts and subscription billing, purchase orders and expense reimbursement. The Light API is a REST API over HTTPS returning camelCase JSON, covering 183 operations across 28 resource groups — invoice payables and receivables, credit notes, customer credits, journal entries, ledger accounts, bank accounts and transactions, cards and card transactions, contracts, purchase orders, products, vendors, customers and users. Authentication is either an API key sent as HTTP Basic or an OAuth 2.0 access token, access is governed by the same roles as user accounts, and writes on 14 operations accept an X-Idempotency-Key header. Light also publishes a live Model Context Protocol server over its
   documentation and markets a Claude MCP integration against the live ledger.
@@ -416,14 +445,14 @@ modified: '2026-07-19'
 name: Light
 nav: Providers
 network: true
-overview: 'Light publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, v1 - Accounting Documents API, v1 - Attachments API, and 25 more. Tagged areas include Accounting, Finance, ERP, Accounts Payable, and Accounts Receivable.
+overview: 'Light publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Authorization API, v1 - Accounting Documents API, v1 - Attachments API, and 25 more. Tagged areas include Accounting, Finance, ERP, Accounts Payable, and Accounts Receivable.
 
 
   The Light catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Light''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 21 more developer resources.'
-random_paper: 8
+  Light''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Light Rate Limits
@@ -443,9 +472,26 @@ rules:
   slug: light-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.69
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -453,13 +499,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 39.7
+    contract_quality: 44.7
     developer_ergonomics: 58.9
     discoverability: 71.7
-    operational_transparency: 21.1
-  previous_composite: 48.0
+    operational_transparency: 19.0
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -475,9 +521,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

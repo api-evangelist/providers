@@ -1,0 +1,212 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 12.7
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Developer Integration documentation for HomeVisto property verification API.
+  name: HomeVisto API
+  slug: homevisto-api
+- description: 'HomeVisto API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-11); not the provider''s own document.'
+  name: HomeVisto API
+  slug: homevisto-com-api
+artifact_total: 4
+common:
+- group: design
+  href: https://artifacts.apis.io/homevisto-com/rules/homevisto-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/homevisto-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/homevisto-com/vocabulary/homevisto-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/homevisto-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/homevisto-com/conformance/homevisto-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/homevisto-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/homevisto-com/hosts/homevisto-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/homevisto-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/homevisto-com/vendors/homevisto-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/homevisto-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://homevisto.com/legal/terms
+- group: start
+  title: ''
+  type: SignUp
+  url: https://homevisto.com/register?role=scout
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://homevisto.com/legal/privacy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://homevisto.com/docs
+- group: auth
+  href: https://artifacts.apis.io/homevisto-com/security/homevisto-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/homevisto-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://homevisto.com/
+coverage:
+  checked: '2026-11-11'
+  detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://homevisto.com/Docs/integration
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-11'
+description: HomeVisto is a live property verification marketplace that connects property seekers with local scouts for verified video tours. It offers remote property inspections, rental verification, and real‑estate scouting through on‑demand video missions, enabling gig‑economy scouts to provide authentic visual evidence of properties worldwide. Founded in 2024, the platform supports multiple languages and aims to streamline property due‑diligence for buyers, renters, and agents.
+image: https://homevisto.com/og-image.png
+layout: provider
+modified: '2026-11-11'
+name: HomeVisto
+nav: Providers
+network: true
+overview: 'HomeVisto is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Property Verification, Marketplace, Gig Economy, and Remote Inspection.
+
+
+  The HomeVisto catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  HomeVisto''s developer surface includes signup flow, documentation, and 9 more developer resources.'
+random_paper: 2
+rules:
+- authorship: generated
+  effective_rule_count: 70
+  extends:
+  - spectral:oas
+  name: HomeVisto API Rules
+  rule_count: 29
+  severity_counts:
+    error: 27
+    hint: 0
+    info: 1
+    warn: 1
+  slug: homevisto-com-rules
+score:
+  band: emerging
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 18.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.41
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 37.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 77.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 11.9
+    developer_ergonomics: 9.5
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.4
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: HomeVisto Domain Security
+  slug: homevisto-com-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: homevisto-com
+tags:
+- Real Estate
+- Property Verification
+- Marketplace
+- Gig Economy
+- Remote Inspection
+- Company
+website: https://homevisto.com/
+---

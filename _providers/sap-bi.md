@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Sap Bi Agentic Access
+  name: SAP Business Intelligence Agentic Access
   operation_count: 69
   slug: sap-bi-agentic-access
   summary_line: 69 operations · 22 acting
@@ -378,19 +382,44 @@ common:
   title: ''
   type: Blog
   url: https://news.sap.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/sap-bi/terms/sap-bi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sap-bi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bi/privacy/sap-bi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-bi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bi/eligibility/sap-bi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sap-bi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sap-bi/ai-preferences/sap-bi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sap-bi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sap-bi/data-license/sap-bi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sap-bi-data-license.yml
 created: '2024'
 description: Collection of APIs for SAP Business Intelligence (BI) platform, including analytics, reporting, and data visualization services.
 examples:
 - key_count: 2
-  name: Sap Bi List Spaces Example
+  name: SAP Business Intelligence List Spaces Example
   slug: sap-bi-list-spaces-example
 - key_count: 2
-  name: Sap Bi List Stories Example
+  name: SAP Business Intelligence List Stories Example
   slug: sap-bi-list-stories-example
 finops:
 - has_sources: true
   method: generated
-  name: Sap Bi Finops
+  name: SAP Business Intelligence Finops
   primary_unit: ''
   service_category: Business Intelligence / Analytics
   slug: sap-bi-finops
@@ -619,13 +648,13 @@ json_schemas:
   property_count: 4
   slug: sap-bi-widget
 json_structures:
-- name: Sap Bi Space Structure
+- name: SAP Business Intelligence Space Structure
   property_count: 0
   slug: sap-bi-space-structure
-- name: Sap Bi Story Structure
+- name: SAP Business Intelligence Story Structure
   property_count: 0
   slug: sap-bi-story-structure
-- name: Sap Bi Structure
+- name: SAP Business Intelligence Structure
   property_count: 0
   slug: sap-bi-structure
 jsonld:
@@ -638,21 +667,21 @@ modified: '2026-09-16'
 name: SAP Business Intelligence
 nav: Providers
 network: true
-overview: 'SAP Business Intelligence publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Connections API, Data Import API, and 20 more. Tagged areas include Analytics, Business Intelligence, Data Visualization, Reporting, and SAP.
+overview: 'SAP Business Intelligence publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Catalog API, Connections API, Data Import API, and 20 more. Tagged areas include Analytics, Business Intelligence, Data Visualization, Reporting, and SAP.
 
 
   The SAP Business Intelligence catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SAP Business Intelligence''s developer surface includes authentication, developer portal, support, engineering blog, and 26 more developer resources.'
+  SAP Business Intelligence''s developer surface includes authentication, developer portal, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Sap Bi Plans Pricing
+- name: SAP Business Intelligence Plans Pricing
   plan_count: 1
   slug: sap-bi-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Sap Bi Rate Limits
+  name: SAP Business Intelligence Rate Limits
   slug: sap-bi-rate-limits
 rules:
 - authorship: generated
@@ -679,15 +708,32 @@ rules:
     warn: 6
   slug: sap-bi-rules
 scopes:
-- name: Sap Bi Scopes
+- name: SAP Business Intelligence Scopes
   scope_count: 0
   slug: sap-bi-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 51.0
     catalog_earned_first_party: 0.0
     catalog_gap: 64.0
@@ -695,13 +741,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 57.5
+    contract_quality: 64.6
     developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 41.6
+    discoverability: 58.9
+    operational_transparency: 19.0
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     contracts:
@@ -715,8 +761,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -724,15 +770,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-bi/sap-bi-2026-06-20T193416.png
 security:
 - kind: authentication
-  name: Sap Bi Authentication
+  name: SAP Business Intelligence Authentication
   slug: sap-bi-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Sap Bi Domain Security
+  name: SAP Business Intelligence Domain Security
   slug: sap-bi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Bi Vulnerability Disclosure
+  name: SAP Business Intelligence Vulnerability Disclosure
   slug: sap-bi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-bi

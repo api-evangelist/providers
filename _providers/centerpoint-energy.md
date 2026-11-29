@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Customer-authorized access to CenterPoint Energy interval usage, daily register reads, monthly billing reads, meter and premise attributes and on-demand reads, through the Smart Meter Texas (SMT) Data
@@ -164,12 +168,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/centerpoint-energy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/centerpoint-energy/terms/centerpoint-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centerpoint-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centerpoint-energy/privacy/centerpoint-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centerpoint-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centerpoint-energy/eligibility/centerpoint-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centerpoint-energy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/centerpoint-energy/ai-preferences/centerpoint-energy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/centerpoint-energy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/centerpoint-energy/data-license/centerpoint-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centerpoint-energy-data-license.yml
 created: '2026-03-21'
 description: 'CenterPoint Energy is a domestic energy delivery company providing electric transmission and distribution, natural gas distribution and energy services to residential, commercial and industrial customers across Texas, Indiana, Minnesota, Ohio and Louisiana. Its machine-readable surfaces are B2B and regulator-driven rather than a public developer program: CenterPoint Energy Houston Electric is one of four Texas Transmission and Distribution Service Providers that jointly own and fund Smart Meter Texas, whose REST/SOAP interface at services.smartmetertexas.net serves 15-minute interval reads, daily register reads, monthly billing reads and NAESB ESPI Green Button exports to customer-authorized third parties over mutual TLS. CenterPoint also runs a Competitive Retailers Information Portal and publishes the TxSET (ANSI X12 EDI) transaction standards and SAC04 invoice codes retailers integrate against.'
 finops:
 - has_sources: true
   method: generated
-  name: Centerpoint Energy Finops
+  name: CenterPoint Energy Finops
   primary_unit: ''
   service_category: Utility (Energy + Gas)
   slug: centerpoint-energy-finops
@@ -183,9 +212,9 @@ network: true
 overview: 'CenterPoint Energy is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include EDI, ERCOT, Electricity, Energy, and Fortune 500.
 
 
-  CenterPoint Energy''s developer surface includes support, engineering blog, pricing, documentation, developer portal, tooling, authentication, and 18 more developer resources.'
+  CenterPoint Energy''s developer surface includes support, engineering blog, pricing, documentation, developer portal, tooling, authentication, and 23 more developer resources.'
 plans:
-- name: Centerpoint Energy Plans Pricing
+- name: CenterPoint Energy Plans Pricing
   plan_count: 2
   slug: centerpoint-energy-plans-pricing
 press:
@@ -207,13 +236,24 @@ press:
 random_paper: 18
 rate_limits:
 - limit_count: 3
-  name: Centerpoint Energy Rate Limits
+  name: CenterPoint Energy Rate Limits
   slug: centerpoint-energy-rate-limits
 score:
   band: thin
   composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 35.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.96
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -221,12 +261,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   previous_composite: 36.0
   provenance:
     conformance: first-party
@@ -235,9 +275,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,11 +286,11 @@ score:
 screenshot: https://apis.io/screenshots/centerpoint-energy/centerpoint-energy-2026-06-20T174124.png
 security:
 - kind: authentication
-  name: Centerpoint Energy Smt Authentication
+  name: CenterPoint Energy Smt Authentication
   slug: centerpoint-energy-smt-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Centerpoint Energy Domain Security
+  name: CenterPoint Energy Domain Security
   slug: centerpoint-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: centerpoint-energy

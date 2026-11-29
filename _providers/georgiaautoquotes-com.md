@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
-  name: Georgiaautoquotes Com Agentic Access
+  name: georgiaautoquotes-com Agentic Access
   operation_count: 15
   slug: georgiaautoquotes-com-agentic-access
   summary_line: 15 operations · 6 acting · 1 human-in-the-loop
@@ -53,6 +57,7 @@ apis:
   slug: georgiaautoquotes-com-agency-api
 - baseURL: https://georgiaautoquotes.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Benchmark API from georgiaautoquotes-com — 1 operation(s) for benchmark.
   name: georgiaautoquotes-com Benchmark API
   slug: georgiaautoquotes-com-benchmark-api
@@ -88,6 +93,7 @@ apis:
   slug: georgiaautoquotes-com-join-api
 - baseURL: https://georgiaautoquotes.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Prices API from georgiaautoquotes-com — 1 operation(s) for prices.
   name: georgiaautoquotes-com Prices API
   slug: georgiaautoquotes-com-prices-api
@@ -103,6 +109,7 @@ apis:
   slug: georgiaautoquotes-com-quotes-api
 - baseURL: https://georgiaautoquotes.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Terms API from georgiaautoquotes-com — 1 operation(s) for terms.
   name: georgiaautoquotes-com Terms API
   slug: georgiaautoquotes-com-terms-api
@@ -118,6 +125,16 @@ apis:
   slug: georgiaautoquotes-com-top-up-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/georgiaautoquotes-com/capabilities/georgiaautoquotes-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/georgiaautoquotes-com-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/georgiaautoquotes-com/mcp/georgiaautoquotes-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/georgiaautoquotes-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/georgiaautoquotes-com/agentic-access/georgiaautoquotes-com-agentic-access.yml
   title: ''
@@ -205,6 +222,26 @@ common:
   title: ''
   type: Postman
   url: https://georgiaautoquotes.com/.well-known/mcp.json
+- group: commercial
+  href: https://artifacts.apis.io/georgiaautoquotes-com/terms/georgiaautoquotes-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/georgiaautoquotes-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/georgiaautoquotes-com/privacy/georgiaautoquotes-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/georgiaautoquotes-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/georgiaautoquotes-com/eligibility/georgiaautoquotes-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/georgiaautoquotes-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/georgiaautoquotes-com/ai-preferences/georgiaautoquotes-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/georgiaautoquotes-com-ai-preferences.yml
 created: '2026-10-30'
 description: Georgia Auto Quotes provides auto insurance quote comparisons for drivers in Georgia. The service aggregates price estimates from licensed agents without requiring phone numbers, offering transparent pricing based on vehicle details, ZIP code, driver age, and coverage preferences. Users can request quotes, receive up to four agent contacts, and control data removal via a simple opt-out. The platform is powered by TheChattyAI's CoverIntent brand and integrates with AI assistants for seamless quote retrieval.
 layout: provider
@@ -212,14 +249,14 @@ modified: '2026-10-30'
 name: georgiaautoquotes-com
 nav: Providers
 network: true
-overview: 'georgiaautoquotes-com publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agency API, Benchmark API, Consent Record API, and 11 more. Tagged areas include Company, Insurance, AutoQuotes, Georgia, and AI Integration.
+overview: 'georgiaautoquotes-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agency API, Benchmark API, Consent Record API, and 11 more. Tagged areas include Company, Insurance, Auto Quotes, Georgia, and AI Integration.
 
 
   The georgiaautoquotes-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  georgiaautoquotes-com''s developer surface includes API reference, getting-started guide, support, pricing, and 15 more developer resources.'
-random_paper: 4
+  georgiaautoquotes-com''s developer surface includes API reference, getting-started guide, support, pricing, and 21 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -234,24 +271,41 @@ rules:
     warn: 1
   slug: georgiaautoquotes-com-rules
 score:
-  band: emerging
-  composite: 23.6
+  band: thin
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 16.6
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.34
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 40.7
-    developer_ergonomics: 16.1
-    discoverability: 60.7
+    contract_quality: 46.3
+    developer_ergonomics: 30.4
+    discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 30.1
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -260,24 +314,24 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 14
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/georgiaautoquotes-com/georgiaautoquotes-com-2026-11-03T132619.png
 security:
 - kind: domain-security
-  name: Georgiaautoquotes Com Domain Security
+  name: georgiaautoquotes-com Domain Security
   slug: georgiaautoquotes-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1
@@ -288,7 +342,7 @@ slug: georgiaautoquotes-com
 tags:
 - Company
 - Insurance
-- AutoQuotes
+- Auto Quotes
 - Georgia
 - AI Integration
 website: https://georgiaautoquotes.com/

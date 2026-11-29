@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The public oEmbed 1.0 provider endpoint for STN Video (formerly SendtoNews), Minute Media's online video platform. A GET with a URL-encoded `url` naming an embed.sendtonews.com resource that carries a
@@ -151,6 +155,31 @@ common:
   title: ''
   type: Careers
   url: https://www.minutemedia.com/company/careers
+- group: commercial
+  href: https://artifacts.apis.io/minute-media/terms/minute-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/minute-media-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/minute-media/privacy/minute-media-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/minute-media-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/minute-media/eligibility/minute-media-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/minute-media-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/minute-media/ai-preferences/minute-media-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/minute-media-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/minute-media/data-license/minute-media-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/minute-media-data-license.yml
 created: '2026-07-17'
 description: 'Minute Media is a global technology, media, and advertising company that builds and operates digital sports and entertainment content brands while licensing publishing and monetization technology to third parties. Its owned-and-operated properties include Sports Illustrated, The Players'' Tribune, 90min, Mental Floss, FanSided, The Big Lead, and DBLTAP, reaching a reported 200+ million monthly users. On the technology side it offers the STN Online Video Platform (OVP) for video publishing and monetization, a Minute Media SSP for programmatic advertising, and ad-management solutions for publishers. Minute Media was surfaced as a portfolio company of Battery Ventures and added to the API Evangelist network for enrichment. The company publishes no developer portal, no API reference and no machine-readable API definition, but two real API surfaces are live and were verified by probe: a public oEmbed 1.0 endpoint at embed.sendtonews.com that any publisher can call unauthenticated,
   and a credential-gated STN Video Publisher API at api.sendtonews.com/api/v1 whose only public client is Minute Media''s own WordPress plugin. Both hosts still carry the pre-acquisition SendtoNews brand two renames later.'
@@ -163,21 +192,32 @@ network: true
 overview: 'Minute Media is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Sports, Advertising, and Video.
 
 
-  Minute Media''s developer surface includes authentication, documentation, support, engineering blog, signup flow, and 18 more developer resources.'
+  Minute Media''s developer surface includes authentication, documentation, support, engineering blog, signup flow, and 23 more developer resources.'
 plans:
 - name: Minute Media Plans Pricing
   plan_count: 0
   slug: minute-media-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Minute Media Rate Limits
   slug: minute-media-rate-limits
 score:
   band: emerging
-  composite: 21.8
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 22.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.1
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -185,13 +225,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 21.8
+    operational_transparency: 4.8
+  previous_composite: 23.1
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

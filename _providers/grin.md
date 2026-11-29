@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: GRIN's bi-directional REST API lets a brand's own software communicate with GRIN to synchronize creators, content, programs, and reporting data. Reference documentation is published on Stoplight at ap
@@ -188,6 +192,36 @@ common:
   title: ''
   type: Packages
   url: packages/grin-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/grin/terms/grin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grin/privacy/grin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grin/compliance/grin-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/grin-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/grin/eligibility/grin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grin/ai-preferences/grin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grin/data-license/grin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grin-data-license.yml
 created: '2026-07-17'
 description: GRIN is a creator management and influencer marketing platform for consumer and eCommerce brands, operating in the creator economy. Brands use GRIN to discover creators, manage relationships and content, run affiliate and ambassador programs, handle creator payments, track performance, and measure ROI at scale. The product line includes GRIN Classic, a manual creator and affiliate management platform, and Gia, an AI assistant that automates affiliate program management. GRIN exposes a bi-directional REST API (documented on Stoplight at api.grin.co) so a brand's own software can synchronize creators, content, and program data with GRIN, alongside native integrations for Shopify, Klaviyo, PayPal, Slack, and other commerce tools.
 finops:
@@ -211,7 +245,7 @@ network: true
 overview: 'Grin is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Influencer Marketing, Creator Economy, Creator Management, and Affiliate Marketing.
 
 
-  Grin''s developer surface includes API reference, documentation, support, engineering blog, signup flow, pricing, authentication, and 23 more developer resources.'
+  Grin''s developer surface includes API reference, documentation, support, engineering blog, signup flow, pricing, authentication, and 29 more developer resources.'
 plans:
 - name: Grin Plans Pricing
   plan_count: 5
@@ -219,7 +253,7 @@ plans:
 - name: Grin Price Estimates
   plan_count: 0
   slug: grin-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Grin Rate Limits
@@ -231,9 +265,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 46.6
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 41.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -246,8 +291,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 46.6
+    operational_transparency: 23.8
+  previous_composite: 46.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -257,8 +302,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

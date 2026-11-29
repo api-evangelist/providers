@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.0
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 1
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/engineeringleaders-io/mcp/engineeringleaders-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/engineeringleaders-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/engineeringleaders-io/llms/engineeringleaders-io-llms.txt
   title: ''
@@ -90,6 +99,21 @@ common:
   title: ''
   type: Website
   url: https://engineeringleaders.io/
+- group: commercial
+  href: https://artifacts.apis.io/engineeringleaders-io/terms/engineeringleaders-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/engineeringleaders-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/engineeringleaders-io/privacy/engineeringleaders-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/engineeringleaders-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/engineeringleaders-io/eligibility/engineeringleaders-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/engineeringleaders-io-eligibility.yml
 coverage:
   checked: '2026-10-30'
   detail: The provider's website offers community features but no public developer program or API documentation.
@@ -109,43 +133,54 @@ network: true
 overview: 'engineeringleaders-io publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Community, Leadership, Event, and Membership.
 
 
-  engineeringleaders-io''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 0
+  engineeringleaders-io''s developer surface includes engineering blog and 14 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 12.3
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.46
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 56.5
     contract_governance: 0.0
-    contract_quality: 6.0
-    developer_ergonomics: 1.2
-    discoverability: 56.3
+    contract_quality: 7.1
+    developer_ergonomics: 2.4
+    discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 18.9
+  previous_composite: 19.5
   provenance:
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -153,7 +188,7 @@ score:
 screenshot: https://apis.io/screenshots/engineeringleaders-io/engineeringleaders-io-2026-11-03T131527.png
 security:
 - kind: domain-security
-  name: Engineeringleaders Io Domain Security
+  name: engineeringleaders-io Domain Security
   slug: engineeringleaders-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: engineeringleaders-io

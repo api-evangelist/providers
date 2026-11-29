@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +79,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/umony-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/umony/privacy/umony-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/umony-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/umony/compliance/umony-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/umony-compliance.yml
 created: '2026-07-17'
 description: Umony is a London-based communications compliance platform, founded in 2017 and backed by Seedcamp, that captures, records, and archives employee voice calls, SMS, WhatsApp, and Microsoft Teams conversations at the telecom-network level for banks and other regulated financial institutions. Its platform spans the Umony App (BYOD softphone), Umony Mobile (eSIM carrier-level capture), and Umony Archive with AI risk scoring, and the company holds BSI-certified ISO 27001:2022, ISO 42001:2023, and ISO 22301:2019 certifications. Umony publishes no public developer API surface today.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/umony.png
@@ -86,13 +100,24 @@ network: true
 overview: 'Umony is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compliance, Communications, Call Recording, and Archiving.
 
 
-  Umony''s developer surface includes support and 7 more developer resources.'
-random_paper: 16
+  Umony''s developer surface includes support and 9 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 13.0
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 13.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.15
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -114,7 +139,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 13.0
+  previous_composite: 13.2
   provenance:
     conformance: first-party
   regulatory:
@@ -122,9 +147,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

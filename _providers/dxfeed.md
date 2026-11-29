@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 119
-  human_in_the_loop: 119
-  name: Dxfeed Agentic Access
+  human_in_the_loop: 0
+  name: dxFeed Agentic Access
   operation_count: 269
   slug: dxfeed-agentic-access
-  summary_line: 269 operations · 119 acting · 119 human-in-the-loop
+  summary_line: 269 operations · 119 acting
 api_count: 1
 apis:
 - description: REST service over the core dxFeed API with /events (snapshot), /eventSource (Server-Sent Events stream), /addSubscription, and /removeSubscription resources across 20+ market event types (Quote, Trade
@@ -230,6 +234,11 @@ collections:
   name: dxFeed Fundamentals API
   slug: open-dxfeed-fundamentals
 common:
+- group: other
+  href: https://artifacts.apis.io/dxfeed/capabilities/dxfeed-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dxfeed-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -365,6 +374,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dxfeed.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/dxfeed/terms/dxfeed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dxfeed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dxfeed/privacy/dxfeed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dxfeed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dxfeed/compliance/dxfeed-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dxfeed-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dxfeed/eligibility/dxfeed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dxfeed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dxfeed/ai-preferences/dxfeed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dxfeed-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dxfeed/data-license/dxfeed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dxfeed-data-license.yml
 created: '2026-07-21'
 description: dxFeed is a market data distributor and subsidiary of Devexperts, headquartered in Munich, delivering real-time, delayed, historical, and on-demand financial market data across equities, ETFs, futures, options, indices, FX, fixed income, and crypto (3.5M instruments, ~200,000 simultaneous streaming clients), plus reference data (instrument profiles, corporate actions, trading schedules), Morningstar-sourced fundamentals, options analytics, and news feeds. Delivery is developer-documented but sales-gated - production credentials (endpoint URLs, login, password) arrive via onboarding after contacting sales - across a REST web service with Server-Sent Events streaming, the dxLink WebSocket protocol (public AsyncAPI spec and live demo endpoint), a binary QD protocol over TCP, FIX, file-based historical/tick data extraction, and Java/C++/.NET/Swift/Go/JavaScript/Python client libraries.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dxfeed.png
@@ -373,13 +412,13 @@ modified: '2026-10-06'
 name: dxFeed
 nav: Providers
 network: true
-overview: 'dxFeed publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including dxLink WebSocket API, Alpha Beta Controller API, Asset Classification Controller API, and 33 more. Tagged areas include Finance, Market Data, Real-Time, Historical Data, and Stocks.
+overview: 'dxFeed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including dxLink WebSocket API, Alpha Beta Controller API, Asset Classification Controller API, and 33 more. Tagged areas include Finance, Market Data, Real-Time, Historical Data, and Stocks.
 
 
   The dxFeed catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  dxFeed''s developer surface includes engineering blog, authentication, sandbox, getting-started guide, API reference, developer portal, documentation, and 23 more developer resources.'
+  dxFeed''s developer surface includes engineering blog, authentication, sandbox, getting-started guide, API reference, developer portal, documentation, and 30 more developer resources.'
 random_paper: 0
 rules:
 - authorship: generated
@@ -396,9 +435,26 @@ rules:
   slug: dxfeed-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.6
+      score: 27.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.91
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -406,12 +462,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 49.9
+    contract_quality: 51.5
     developer_ergonomics: 73.2
-    discoverability: 57.1
-    operational_transparency: 2.6
+    discoverability: 64.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -420,7 +476,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 43.9
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,9 +492,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -446,15 +502,15 @@ score:
 screenshot: https://apis.io/screenshots/dxfeed/dxfeed-2026-07-22T202337.png
 security:
 - kind: authentication
-  name: Dxfeed Authentication
+  name: dxFeed Authentication
   slug: dxfeed-authentication
   summary_line: http-basic (login/password credentials)/dxLink AUTH token (protocol message) · 3 schemes
 - kind: domain-security
-  name: Dxfeed Domain Security
+  name: dxFeed Domain Security
   slug: dxfeed-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Dxfeed Trust Center
+  name: dxFeed Trust Center
   slug: dxfeed-trust-center
   summary_line: SOC 2
 skill_count: 2

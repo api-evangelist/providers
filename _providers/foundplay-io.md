@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,21 +40,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
-  human_in_the_loop: 0
-  name: Foundplay Io Agentic Access
-  operation_count: 1
+- acting_count: 89
+  human_in_the_loop: 1
+  name: foundplay-io Agentic Access
+  operation_count: 130
   slug: foundplay-io-agentic-access
-  summary_line: 1 operation
+  summary_line: 130 operations · 89 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://foundplay.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Games API from foundplay-io — 1 operation(s) for games.
   name: foundplay-io Games API
   slug: foundplay-io-games-api
@@ -126,6 +131,31 @@ common:
   title: ''
   type: Blog
   url: https://foundplay.io/drops/feed.xml
+- group: commercial
+  href: https://artifacts.apis.io/foundplay-io/terms/foundplay-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foundplay-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foundplay-io/privacy/foundplay-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/foundplay-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/foundplay-io/eligibility/foundplay-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/foundplay-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/foundplay-io/ai-preferences/foundplay-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/foundplay-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/foundplay-io/data-license/foundplay-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/foundplay-io-data-license.yml
 created: '2026-10-30'
 description: Foundplay is a platform that aggregates free browser games, including indie and AI‑generated titles. It offers a catalog of over 2,300 games that can be played directly in the browser without downloads. New games are added twice daily, and the site provides an RSS feed for drops. The service is accessible via web at foundplay.io.
 image: https://foundplay.io/opengraph-image.jpg?v=2
@@ -162,21 +192,21 @@ modified: '2026-10-30'
 name: foundplay-io
 nav: Providers
 network: true
-overview: 'foundplay-io publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Games API. Tagged areas include Games, Browser, Indie, AI-Generated, and Free.
+overview: 'foundplay-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Games API. Tagged areas include Games, Browser, Indie, AI-generated, and Free.
 
 
   The foundplay-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  foundplay-io''s developer surface includes sandbox, engineering blog, and 13 more developer resources.'
+  foundplay-io''s developer surface includes sandbox, engineering blog, and 18 more developer resources.'
 plans:
-- name: Foundplay Io Plans Pricing
+- name: foundplay-io Plans Pricing
   plan_count: 0
   slug: foundplay-io-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Foundplay Io Rate Limits
+  name: foundplay-io Rate Limits
   slug: foundplay-io-rate-limits
 rules:
 - authorship: generated
@@ -193,23 +223,40 @@ rules:
   slug: foundplay-io-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.91
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 51.7
-    developer_ergonomics: 11.2
+    contract_quality: 58.3
+    developer_ergonomics: 16.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 31.8
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -225,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -235,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/foundplay-io/foundplay-io-2026-11-03T132308.png
 security:
 - kind: authentication
-  name: Foundplay Io Authentication
+  name: foundplay-io Authentication
   slug: foundplay-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Foundplay Io Domain Security
+  name: foundplay-io Domain Security
   slug: foundplay-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
@@ -257,7 +304,7 @@ tags:
 - Games
 - Browser
 - Indie
-- AI-Generated
+- AI-generated
 - Free
 website: https://foundplay.io/
 ---

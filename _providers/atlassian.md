@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1290
-  human_in_the_loop: 26
+- acting_count: 567
+  human_in_the_loop: 10
   name: Atlassian Agentic Access
-  operation_count: 2550
+  operation_count: 1121
   slug: atlassian-agentic-access
-  summary_line: 2550 operations · 1290 acting · 26 human-in-the-loop
+  summary_line: 1121 operations · 567 acting · 10 human-in-the-loop
 api_count: 124
 apis:
 - description: The Atlassian Jira Software Backlog API enables managing backlog items within Jira Software boards.
@@ -202,6 +206,7 @@ apis:
   slug: atlassian-addon-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Analytics API from Atlassian — 2 operation(s) for analytics.
   name: Atlassian Analytics API
   phrasing_intents:
@@ -295,6 +300,7 @@ apis:
   slug: atlassian-application-roles-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 3
   description: The Audit API from Atlassian — 4 operation(s) for audit.
   name: Atlassian Audit API
   phrasing_intents:
@@ -468,6 +474,7 @@ apis:
   slug: atlassian-commits-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 3
   description: The Content API from Atlassian — 26 operation(s) for content.
   name: Atlassian Content API
   phrasing_intents:
@@ -499,6 +506,7 @@ apis:
   slug: atlassian-content-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content - Attachments API from Atlassian — 4 operation(s) for content - attachments.
   name: Atlassian Content - Attachments API
   phrasing_intents:
@@ -540,6 +548,7 @@ apis:
   slug: atlassian-content-body-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Content - Children and Descendants API from Atlassian — 7 operation(s) for content - children and descendants.
   name: Atlassian Content - Children and Descendants API
   phrasing_intents:
@@ -568,6 +577,7 @@ apis:
   slug: atlassian-content-children-and-descendants-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content Comments API from Atlassian — 1 operation(s) for content comments.
   name: Atlassian Content Comments API
   phrasing_intents:
@@ -578,6 +588,7 @@ apis:
   slug: atlassian-content-comments-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content Labels API from Atlassian — 2 operation(s) for content labels.
   name: Atlassian Content Labels API
   phrasing_intents:
@@ -623,6 +634,7 @@ apis:
   slug: atlassian-content-permissions-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content Properties API from Atlassian — 2 operation(s) for content properties.
   name: Atlassian Content Properties API
   phrasing_intents:
@@ -648,6 +660,7 @@ apis:
   slug: atlassian-content-properties-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content Restrictions API from Atlassian — 6 operation(s) for content restrictions.
   name: Atlassian Content Restrictions API
   phrasing_intents:
@@ -679,6 +692,7 @@ apis:
   slug: atlassian-content-restrictions-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content States API from Atlassian — 8 operation(s) for content states.
   name: Atlassian Content States API
   phrasing_intents:
@@ -710,6 +724,7 @@ apis:
   slug: atlassian-content-states-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Content Versions API from Atlassian — 2 operation(s) for content versions.
   name: Atlassian Content Versions API
   phrasing_intents:
@@ -729,6 +744,7 @@ apis:
   slug: atlassian-content-versions-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 3
   description: The Content Watches API from Atlassian — 6 operation(s) for content watches.
   name: Atlassian Content Watches API
   phrasing_intents:
@@ -760,6 +776,7 @@ apis:
   slug: atlassian-content-watches-api
 - baseURL: https://your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Dashboards API from Atlassian — 10 operation(s) for dashboards.
   name: Atlassian Dashboards API
   phrasing_intents:
@@ -936,6 +953,7 @@ apis:
   slug: atlassian-filter-sharing-api
 - baseURL: https://your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Filters API from Atlassian — 8 operation(s) for filters.
   name: Atlassian Filters API
   phrasing_intents:
@@ -977,6 +995,7 @@ apis:
   slug: atlassian-group-and-user-picker-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Group API from Atlassian — 10 operation(s) for group.
   name: Atlassian Group API
   phrasing_intents:
@@ -1039,6 +1058,7 @@ apis:
   slug: atlassian-groups-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Inline Tasks API from Atlassian — 2 operation(s) for inline tasks.
   name: Atlassian Inline Tasks API
   phrasing_intents:
@@ -1055,6 +1075,7 @@ apis:
   slug: atlassian-inline-tasks-api
 - baseURL: https://your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Issue Attachments API from Atlassian — 7 operation(s) for issue attachments.
   name: Atlassian Issue Attachments API
   phrasing_intents:
@@ -1274,6 +1295,7 @@ apis:
   slug: atlassian-issue-field-configurations-api
 - baseURL: https://your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Issue Fields API from Atlassian — 8 operation(s) for issue fields.
   name: Atlassian Issue Fields API
   phrasing_intents:
@@ -1305,6 +1327,7 @@ apis:
   slug: atlassian-issue-fields-api
 - baseURL: https://your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 0
   description: The Issue Link Types API from Atlassian — 2 operation(s) for issue link types.
   name: Atlassian Issue Link Types API
   phrasing_intents:
@@ -1505,6 +1528,7 @@ apis:
   slug: atlassian-issue-resolutions-api
 - baseURL: https://your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Issue Search API from Atlassian — 4 operation(s) for issue search.
   name: Atlassian Issue Search API
   phrasing_intents:
@@ -1936,6 +1960,7 @@ apis:
   slug: atlassian-license-metrics-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Long-Running Task API from Atlassian — 2 operation(s) for long-running task.
   name: Atlassian Long-Running Task API
   phrasing_intents:
@@ -2713,6 +2738,7 @@ apis:
   slug: atlassian-service-registry-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Settings API from Atlassian — 5 operation(s) for settings.
   name: Atlassian Settings API
   phrasing_intents:
@@ -2788,6 +2814,7 @@ apis:
   slug: atlassian-source-repositories-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Space API from Atlassian — 5 operation(s) for space.
   name: Atlassian Space API
   phrasing_intents:
@@ -2930,6 +2957,7 @@ apis:
   slug: atlassian-tasks-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 2
   description: The Template API from Atlassian — 4 operation(s) for template.
   name: Atlassian Template API
   phrasing_intents:
@@ -2955,6 +2983,7 @@ apis:
   slug: atlassian-template-api
 - baseURL: //your-domain.atlassian.net
   baseurl_source: spec
+  conformant_ops: 1
   description: The Themes API from Atlassian — 4 operation(s) for themes.
   name: Atlassian Themes API
   phrasing_intents:
@@ -3364,16 +3393,70 @@ apis:
   baseurl_source: spec
   description: The GPG resource allows you to manage GPG keys.
   name: Atlassian GPG API
+  phrasing_intents:
+  - id: getUsersBySelectedUserGpgKeys
+    intent: List a user's GPG keys
+    question: Which GPG public keys are on a user's Bitbucket account?
+  - id: postUsersBySelectedUserGpgKeys
+    intent: Add a GPG public key to a user
+    question: How do I add a new GPG public key to a user's account?
+  - id: deleteUsersBySelectedUserGpgKeysByFingerprint
+    intent: Delete a GPG key from a user
+    question: How do I remove a GPG public key from a user's account?
+  - id: getUsersBySelectedUserGpgKeysByFingerprint
+    intent: Get one GPG key by fingerprint
+    question: How do I look up a single GPG key on a user's account by fingerprint?
+  phrasing_ops: 4
   slug: atlassian-gpg-api
 - baseURL: https://api.bitbucket.org/2.0
   baseurl_source: spec
   description: Code insights provides reports, annotations, and metrics to help you and your team improve code quality in pull requests throughout the code review process. Some of the available code insights are sta
   name: Atlassian Reports API
+  phrasing_intents:
+  - id: getReportsForCommit
+    intent: List reports attached to a commit
+    question: Which security or quality reports are attached to a commit?
+  - id: createOrUpdateReport
+    intent: Create or update a report on a commit
+    question: How do I attach a security scan report to a commit?
+  - id: getReport
+    intent: Get a report attached to a commit
+    question: What title and details does a specific report on a commit have?
+  - id: deleteReport
+    intent: Delete a report from a commit
+    question: Can I remove a report from a commit?
+  - id: getAnnotationsForReport
+    intent: List annotations on a report
+    question: Which lines of code does a report highlight?
+  - id: bulkCreateOrUpdateAnnotations
+    intent: Upload many annotations to a report
+    question: How do I bulk upload findings like vulnerabilities to a report?
+  - id: getAnnotation
+    intent: Get one annotation on a report
+    question: What severity and summary does a specific report annotation have?
+  - id: createOrUpdateAnnotation
+    intent: Create or update one annotation on a report
+    question: How do I mark a line of code as a vulnerability in a report?
+  phrasing_ops: 9
   slug: atlassian-reports-api
 - baseURL: https://api.bitbucket.org/2.0
   baseurl_source: spec
   description: Browse the source code in the repository and create new commits by uploading.
   name: Atlassian Source API
+  phrasing_intents:
+  - id: getRepositoriesByWorkspaceByRepoSlugFilehistoryByCommitByPath
+    intent: List commits that touched a file
+    question: Which commits changed a particular file in my repo?
+  - id: getRepositoriesByWorkspaceByRepoSlugSrc
+    intent: Open the root of the main branch
+    question: How do I browse the root of my main branch?
+  - id: postRepositoriesByWorkspaceByRepoSlugSrc
+    intent: Upload a file to create a commit
+    question: How do I upload a file to create a new commit?
+  - id: getRepositoriesByWorkspaceByRepoSlugSrcByCommitByPath
+    intent: Get a file or directory at a revision
+    question: How do I read a file's contents at a specific commit?
+  phrasing_ops: 4
   slug: atlassian-source-api
 - baseURL: https://api.bitbucket.org/2.0
   baseurl_source: spec
@@ -3458,7 +3541,7 @@ arazzos:
 - description: Read an existing issue, comment on it, then transition it to a triaged status.
   name: Atlassian Jira Triage Issue
   slug: atlassian-triage-issue-workflow
-artifact_total: 3511
+artifact_total: 3564
 asyncapis:
 - description: ''
   name: Atlassian Webhooks
@@ -5130,6 +5213,36 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/atlassian/forge-skills
+- group: commercial
+  href: https://artifacts.apis.io/atlassian/terms/atlassian-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atlassian-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atlassian/privacy/atlassian-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atlassian-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atlassian/compliance/atlassian-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/atlassian-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/atlassian/eligibility/atlassian-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atlassian-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atlassian/ai-preferences/atlassian-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atlassian-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atlassian/data-license/atlassian-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atlassian-data-license.yml
 created: '2024-04-14'
 description: Atlassian is a software company that develops collaboration, productivity, and project management tools to help teams work more efficiently. Its products are designed to enhance teamwork, streamline workflows, and support project tracking across a wide range of industries.
 examples:
@@ -8075,6 +8188,12 @@ json_schemas:
   slug: atlassian-affectedobject
 - name: AnnouncementBannerConfiguration
   property_count: 5
+  slug: atlassian-announcement-banner-configuration
+- name: AnnouncementBannerConfigurationUpdate
+  property_count: 4
+  slug: atlassian-announcement-banner-configuration-update
+- name: AnnouncementBannerConfiguration
+  property_count: 5
   slug: atlassian-announcementbannerconfiguration
 - name: AnnouncementBannerConfigurationUpdate
   property_count: 4
@@ -8085,6 +8204,9 @@ json_schemas:
 - name: Application Property
   property_count: 1
   slug: atlassian-application-property
+- name: ApplicationRole
+  property_count: 14
+  slug: atlassian-application-role
 - name: Application
   property_count: 2
   slug: atlassian-application
@@ -8118,6 +8240,9 @@ json_schemas:
 - name: AsyncId
   property_count: 1
   slug: atlassian-asyncid
+- name: AttachmentPropertiesUpdateBody
+  property_count: 8
+  slug: atlassian-attachment-properties-update-body
 - name: Attachment
   property_count: 9
   slug: atlassian-attachment
@@ -8148,6 +8273,18 @@ json_schemas:
 - name: AttachmentUpdate
   property_count: 6
   slug: atlassian-attachmentupdate
+- name: AuditRecordArray
+  property_count: 5
+  slug: atlassian-audit-record-array
+- name: AuditRecordCreate
+  property_count: 10
+  slug: atlassian-audit-record-create
+- name: AuditRecord
+  property_count: 11
+  slug: atlassian-audit-record
+- name: AuditRecords
+  property_count: 4
+  slug: atlassian-audit-records
 - name: AuditRecord
   property_count: 11
   slug: atlassian-auditrecord
@@ -9012,6 +9149,9 @@ json_schemas:
 - name: Breadcrumb
   property_count: 3
   slug: atlassian-breadcrumb
+- name: BulkEditShareableEntityRequest
+  property_count: 5
+  slug: atlassian-bulk-edit-shareable-entity-request
 - name: BulkChangeOwnerDetails
   property_count: 2
   slug: atlassian-bulkchangeownerdetails
@@ -9510,6 +9650,9 @@ json_schemas:
 - name: UserWatch
   property_count: 1
   slug: atlassian-confluence-user-user-watch
+- name: ConnectCustomFieldValues
+  property_count: 1
+  slug: atlassian-connect-custom-field-values
 - name: ConnectCustomFieldValue
   property_count: 8
   slug: atlassian-connectcustomfieldvalue
@@ -9546,9 +9689,54 @@ json_schemas:
 - name: ContainerSummary
   property_count: 2
   slug: atlassian-containersummary
+- name: ContentArray
+  property_count: 5
+  slug: atlassian-content-array
+- name: ContentBlueprintDraft
+  property_count: 6
+  slug: atlassian-content-blueprint-draft
+- name: ContentChildren
+  property_count: 5
+  slug: atlassian-content-children
+- name: ContentCreate
+  property_count: 8
+  slug: atlassian-content-create
+- name: ContentHistory
+  property_count: 11
+  slug: atlassian-content-history
+- name: ContentPermissionRequest
+  property_count: 2
+  slug: atlassian-content-permission-request
+- name: ContentPropertyArray
+  property_count: 5
+  slug: atlassian-content-property-array
+- name: ContentPropertyCreateNoKey
+  property_count: 1
+  slug: atlassian-content-property-create-no-key
+- name: ContentPropertyCreate
+  property_count: 2
+  slug: atlassian-content-property-create
+- name: ContentProperty
+  property_count: 6
+  slug: atlassian-content-property
+- name: ContentPropertyUpdate
+  property_count: 2
+  slug: atlassian-content-property-update
+- name: ContentRestrictionAddOrUpdateArray
+  property_count: 0
+  slug: atlassian-content-restriction-add-or-update-array
+- name: ContentRestrictionArray
+  property_count: 6
+  slug: atlassian-content-restriction-array
+- name: ContentRestriction
+  property_count: 5
+  slug: atlassian-content-restriction
 - name: Content
   property_count: 20
   slug: atlassian-content
+- name: ContentUpdate
+  property_count: 6
+  slug: atlassian-content-update
 - name: ContentArray
   property_count: 5
   slug: atlassian-contentarray
@@ -9675,6 +9863,12 @@ json_schemas:
 - name: ConvertedJQLQueries
   property_count: 2
   slug: atlassian-convertedjqlqueries
+- name: CopyPageHierarchyRequest
+  property_count: 8
+  slug: atlassian-copy-page-hierarchy-request
+- name: CopyPageRequest
+  property_count: 8
+  slug: atlassian-copy-page-request
 - name: CopyPageHierarchyRequest
   property_count: 8
   slug: atlassian-copypagehierarchyrequest
@@ -9876,6 +10070,12 @@ json_schemas:
 - name: CustomFieldValueUpdateDetails
   property_count: 1
   slug: atlassian-customfieldvalueupdatedetails
+- name: DashboardGadget
+  property_count: 6
+  slug: atlassian-dashboard-gadget
+- name: DashboardGadgetSettings
+  property_count: 6
+  slug: atlassian-dashboard-gadget-settings
 - name: Dashboard
   property_count: 14
   slug: atlassian-dashboard
@@ -9897,6 +10097,9 @@ json_schemas:
 - name: DashboardGadgetUpdateRequest
   property_count: 3
   slug: atlassian-dashboardgadgetupdaterequest
+- name: DataClassificationLevelsBean
+  property_count: 1
+  slug: atlassian-data-classification-levels-bean
 - name: DataClassificationLevelsBean
   property_count: 1
   slug: atlassian-dataclassificationlevelsbean
@@ -10014,6 +10217,12 @@ json_schemas:
 - name: EmbeddedContent
   property_count: 3
   slug: atlassian-embeddedcontent
+- name: EntityPropertyDetails
+  property_count: 3
+  slug: atlassian-entity-property-details
+- name: EntityProperty
+  property_count: 2
+  slug: atlassian-entity-property
 - name: EntityProperty
   property_count: 2
   slug: atlassian-entityproperty
@@ -10149,6 +10358,9 @@ json_schemas:
 - name: FunctionReferenceData
   property_count: 5
   slug: atlassian-functionreferencedata
+- name: GenericLinks
+  property_count: 0
+  slug: atlassian-generic-links
 - name: GenericAccountId
   property_count: 0
   slug: atlassian-genericaccountid
@@ -10557,6 +10769,15 @@ json_schemas:
 - name: KeywordOperand
   property_count: 1
   slug: atlassian-keywordoperand
+- name: LabelArray
+  property_count: 5
+  slug: atlassian-label-array
+- name: LabelCreateArray
+  property_count: 0
+  slug: atlassian-label-create-array
+- name: LabelCreate
+  property_count: 2
+  slug: atlassian-label-create
 - name: Label
   property_count: 4
   slug: atlassian-label
@@ -10647,6 +10868,9 @@ json_schemas:
 - name: Locale
   property_count: 1
   slug: atlassian-locale
+- name: LongTask
+  property_count: 3
+  slug: atlassian-long-task
 - name: LongTask
   property_count: 3
   slug: atlassian-longtask
@@ -10752,6 +10976,9 @@ json_schemas:
 - name: OldToNewSecurityLevelMappingsBean
   property_count: 2
   slug: atlassian-oldtonewsecuritylevelmappingsbean
+- name: OperationMessage
+  property_count: 2
+  slug: atlassian-operation-message
 - name: OperationCheckResult
   property_count: 2
   slug: atlassian-operationcheckresult
@@ -10776,6 +11003,9 @@ json_schemas:
 - name: OrgRoleAssignmentRequest
   property_count: 1
   slug: atlassian-orgroleassignmentrequest
+- name: PageBeanDashboard
+  property_count: 7
+  slug: atlassian-page-bean-dashboard
 - name: Page
   property_count: 5
   slug: atlassian-page
@@ -11138,6 +11368,9 @@ json_schemas:
   slug: atlassian-participant
 - name: PermissionCheckResponse
   property_count: 3
+  slug: atlassian-permission-check-response
+- name: PermissionCheckResponse
+  property_count: 3
   slug: atlassian-permissioncheckresponse
 - name: PermissionDetails
   property_count: 2
@@ -11364,6 +11597,9 @@ json_schemas:
 - name: project_branching_model
   property_count: 3
   slug: atlassian-project-branching-model
+- name: ProjectDataPolicies
+  property_count: 1
+  slug: atlassian-project-data-policies
 - name: project_deploy_key
   property_count: 8
   slug: atlassian-project-deploy-key
@@ -11472,6 +11708,9 @@ json_schemas:
 - name: ProjectWithDataPolicy
   property_count: 2
   slug: atlassian-projectwithdatapolicy
+- name: PropertyKeys
+  property_count: 1
+  slug: atlassian-property-keys
 - name: PropertyKey
   property_count: 2
   slug: atlassian-propertykey
@@ -11580,6 +11819,9 @@ json_schemas:
 - name: RestrictedPermission
   property_count: 2
   slug: atlassian-restrictedpermission
+- name: RetentionPeriod
+  property_count: 2
+  slug: atlassian-retention-period
 - name: RetentionPeriod
   property_count: 2
   slug: atlassian-retentionperiod
@@ -11760,6 +12002,9 @@ json_schemas:
 - name: Space
   property_count: 17
   slug: atlassian-space
+- name: SpaceWatchArray
+  property_count: 5
+  slug: atlassian-space-watch-array
 - name: SpaceArray
   property_count: 5
   slug: atlassian-spacearray
@@ -11873,6 +12118,9 @@ json_schemas:
   slug: atlassian-stg-west-report
 - name: StreamingResponseBody
   property_count: 0
+  slug: atlassian-streaming-response-body
+- name: StreamingResponseBody
+  property_count: 0
   slug: atlassian-streamingresponsebody
 - name: StringList
   property_count: 0
@@ -11886,6 +12134,9 @@ json_schemas:
 - name: SuperBatchWebResources
   property_count: 4
   slug: atlassian-superbatchwebresources
+- name: SystemAvatars
+  property_count: 1
+  slug: atlassian-system-avatars
 - name: SystemAvatars
   property_count: 1
   slug: atlassian-systemavatars
@@ -12021,6 +12272,9 @@ json_schemas:
 - name: User
   property_count: 10
   slug: atlassian-user
+- name: UserWatch
+  property_count: 1
+  slug: atlassian-user-watch
 - name: UserAnonymous
   property_count: 7
   slug: atlassian-useranonymous
@@ -12090,6 +12344,12 @@ json_schemas:
 - name: ValueOperand
   property_count: 2
   slug: atlassian-valueoperand
+- name: VersionArray
+  property_count: 5
+  slug: atlassian-version-array
+- name: VersionRestore
+  property_count: 2
+  slug: atlassian-version-restore
 - name: version
   property_count: 3
   slug: atlassian-version
@@ -12129,6 +12389,9 @@ json_schemas:
 - name: WarningCollection
   property_count: 1
   slug: atlassian-warningcollection
+- name: WatchArray
+  property_count: 5
+  slug: atlassian-watch-array
 - name: Watch
   property_count: 3
   slug: atlassian-watch
@@ -12159,6 +12422,12 @@ json_schemas:
 - name: WebResourceDependencies
   property_count: 6
   slug: atlassian-webresourcedependencies
+- name: WorkflowRulesSearchDetails
+  property_count: 3
+  slug: atlassian-workflow-rules-search-details
+- name: WorkflowRulesSearch
+  property_count: 3
+  slug: atlassian-workflow-rules-search
 - name: Workflow
   property_count: 11
   slug: atlassian-workflow
@@ -12339,6 +12608,9 @@ json_schemas:
 - name: WorkManagementNavigationInfo
   property_count: 1
   slug: atlassian-workmanagementnavigationinfo
+- name: WorkspaceDataPolicy
+  property_count: 1
+  slug: atlassian-workspace-data-policy
 - name: workspace_membership
   property_count: 3
   slug: atlassian-workspace-membership
@@ -13665,13 +13937,13 @@ modified: '2026-05-19'
 name: Atlassian
 nav: Providers
 network: true
-overview: 'Atlassian publishes 186 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addon API, Analytics API, Announcement Banner API, and 183 more. Tagged areas include Code, Collaboration, Platform, Productivity, and Software Development.
+overview: 'Atlassian publishes 124 API contracts, indexed on the [APIs.io](https://apis.io/) network as 186 APIs, including Addon API, Analytics API, Announcement Banner API, and 183 more. Tagged areas include Code, Collaboration, Platform, Productivity, and Software Development.
 
 
   The Atlassian catalog on APIs.io includes 1 event-driven AsyncAPI specification, 22 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Atlassian''s developer surface includes pricing, documentation, authentication, developer portal, getting-started guide, changelog, support, and 67 more developer resources.'
+  Atlassian''s developer surface includes pricing, documentation, authentication, developer portal, getting-started guide, changelog, support, and 73 more developer resources.'
 plans:
 - name: Atlassian Plans Pricing
   plan_count: 4
@@ -13679,7 +13951,7 @@ plans:
 - name: Atlassian Price Estimates
   plan_count: 0
   slug: atlassian-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Atlassian Rate Limits
@@ -13727,22 +13999,39 @@ scopes:
   summary_line: 288 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.9
+  composite: 79.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 66.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.79
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 79.0
+    artifact_dirs: 47
+    catalog_earned: 70.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 73.3
+    contract_quality: 67.4
     developer_ergonomics: 64.9
-    discoverability: 70.5
-    operational_transparency: 60.5
+    discoverability: 82.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -13750,7 +14039,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 79.9
+  previous_composite: 79.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -13767,8 +14056,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

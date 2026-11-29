@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/worldover-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/worldover/terms/worldover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worldover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/worldover/compliance/worldover-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/worldover-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/worldover/eligibility/worldover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/worldover-eligibility.yml
 created: '2026-07-17'
 description: Worldover is the AI operating system for chemicals and cosmetics companies, replacing fragmented ERP, PLM, QMS, LIMS, and regulatory tools with one AI-orchestrated system custom-built around each team's workflows. Powered by Willow, its chemical and regulatory intelligence engine, it runs AI agents for demand planning, regulatory monitoring, quality, formulation R&D, supply chain, SDS authoring, and PLM updates. Headquartered in London and backed by Index Ventures, Chalfen, and EF, Worldover serves beauty brands, manufacturers, ingredient providers, distributors, and pharma and supplements companies. No public developer API is published.
 image: https://worldover.io/webclip.png
@@ -99,21 +118,32 @@ network: true
 overview: 'Worldover is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Applications, Cosmetics, Chemicals, and Regulatory Compliance.
 
 
-  Worldover''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 12
+  Worldover''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 12.4
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    base: 14.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.51
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -127,15 +157,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 9.7
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

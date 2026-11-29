@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 14.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The footway.com storefront''s agent-facing commerce surface. Built on Shopify, it implements the Universal Commerce Protocol (UCP) for agent-driven commerce: a UCP merchant profile at /.well-known/ucp '
@@ -127,6 +131,11 @@ common:
   title: ''
   type: Blog
   url: https://about.footway.com
+- group: commercial
+  href: https://artifacts.apis.io/footway/terms/footway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/footway-terms-of-service.yml
 created: '2026-07-17'
 description: 'Footway is a Nordic, data-driven e-commerce group (Nasdaq First North Growth Market, Stockholm) that operates the Footway footwear-and-fashion marketplace across roughly 24 European markets, carrying around 800 brands for more than two million customers, alongside its Operations-as-a-Service ("ECOM IN A BOX") merchant infrastructure at footwayplus.com / oaas.footway.com and a merchant portal at merchant.footwayplus.com. The consumer storefront at footway.com runs on Shopify and exposes an agent-native commerce surface: an llms.txt / agents.md agent guide, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a UCP MCP endpoint for buyer-approved agent checkout, and Shopify Customer Account OpenID Connect / OAuth 2.0 authentication.'
 image: https://footway.com/cdn/shop/files/Namnlos_presentation_4_245a932a-42a0-441f-bdd5-b609ade84b97.svg?v=1744815789
@@ -142,26 +151,37 @@ network: true
 overview: 'Footway is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, E-Commerce, Marketplace, and Retail.
 
 
-  Footway''s developer surface includes engineering blog, documentation, authentication, support, signup flow, and 13 more developer resources.'
-random_paper: 9
+  Footway''s developer surface includes engineering blog, documentation, authentication, support, signup flow, and 14 more developer resources.'
+random_paper: 23
 scopes:
 - name: Footway Scopes
   scope_count: 4
   slug: footway-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: thin
-  composite: 27.4
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 24.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.04
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 39.9
@@ -173,7 +193,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 26.9
+  previous_composite: 26.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -183,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

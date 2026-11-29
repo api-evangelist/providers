@@ -1,0 +1,196 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: documented
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 7.1
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: 'Remote MCP server (io.coachsync/coachsync-mcp, streamable HTTP) offering barbell strength training tools for AI assistants: warmup calculator, plate loader and novice linear progression generator. Its'
+  name: CoachSync MCP Server
+  slug: coachsync-mcp
+artifact_total: 10
+common:
+- group: commercial
+  href: https://artifacts.apis.io/coachsync-io/plans/coachsync-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/coachsync-io-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/coachsync-io/hosts/coachsync-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coachsync-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/coachsync-io/vendors/coachsync-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coachsync-io-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/coachsync-io/security/coachsync-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/coachsync-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://coachsync.io/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://coachsync.io/#pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://app.coachsync.io
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.coachsync.io/sign_up/new
+created: '2026-11-04'
+description: 'CoachSync is strength-coaching software built by a gym owner and strength coach for coaches who program barbell training. It lets coaches program workouts on a calendar, track lifts and strength progression, review client form videos, and message clients in one place, with plans at $29/month (up to 5 clients) and $59/month (unlimited clients) and a 14-day free trial. CoachSync also publishes an MCP server (io.coachsync/coachsync-mcp) in the official MCP Registry, offering barbell strength training tools for AI assistants: warmup, plate loading and linear progression.'
+examples:
+- key_count: 3
+  name: CoachSync Mcp Initialize
+  slug: coachsync-io-mcp-initialize
+- key_count: 3
+  name: CoachSync Mcp Tools List
+  slug: coachsync-io-mcp-tools-list
+image: https://coachsync.io/og-image.jpg
+json_schemas:
+- name: novice_lp_generator
+  property_count: 8
+  slug: coachsync-io-novice-lp-generator-input
+- name: plate_loader
+  property_count: 4
+  slug: coachsync-io-plate-loader-input
+- name: warmup_calculator
+  property_count: 4
+  slug: coachsync-io-warmup-calculator-input
+layout: provider
+mcp_servers:
+- description: ''
+  name: CoachSync MCP Server
+  slug: mcp
+modified: '2026-11-04'
+name: CoachSync
+nav: Providers
+network: true
+overview: 'CoachSync is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Coaching, Fitness, Strength Training, and Workout Programming.
+
+
+  CoachSync''s developer surface includes pricing, signup flow, and 6 more developer resources.'
+plans:
+- name: CoachSync Plans Pricing
+  plan_count: 2
+  slug: coachsync-io-plans-pricing
+random_paper: 20
+rate_limits:
+- limit_count: 0
+  name: CoachSync Rate Limits
+  slug: coachsync-io-rate-limits
+score:
+  band: emerging
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 19.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.33
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 54.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 61.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 36.2
+    contract_governance: 0.0
+    contract_quality: 22.1
+    developer_ergonomics: 0.0
+    discoverability: 68.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.3
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: CoachSync Domain Security
+  slug: coachsync-io-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: coachsync-io
+tags:
+- Company
+- Coaching
+- Fitness
+- Strength Training
+- Workout Programming
+- Software-as-a-Service
+- MCP
+website: https://coachsync.io/
+---

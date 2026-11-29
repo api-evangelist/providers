@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.tynker.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/tynker/terms/tynker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tynker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tynker/privacy/tynker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tynker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tynker/eligibility/tynker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tynker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tynker/ai-preferences/tynker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tynker-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tynker/data-license/tynker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tynker-data-license.yml
 created: '2026-07-17'
 description: Tynker is a coding platform for kids and teens ages 5-18 that makes it fun to learn programming through game-based, interactive courses, with students starting in visual block-based coding and progressing to real-world languages like Python and JavaScript. The platform powers the creativity of over 100 million students and serves thousands of schools and educators worldwide, spanning home plans for parents, K-12 school curriculum, Hour of Code activities, and Minecraft modding. Tynker is a 500 Global and Felicis portfolio company, now part of CodeHS, and publishes no public developer API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tynker.png
@@ -94,13 +123,24 @@ network: true
 overview: 'Tynker is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Coding, and Kids.
 
 
-  Tynker''s developer surface includes engineering blog, support, pricing, signup flow, and 6 more developer resources.'
-random_paper: 21
+  Tynker''s developer surface includes engineering blog, support, pricing, signup flow, and 11 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 15.2
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 17.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.59
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.2
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

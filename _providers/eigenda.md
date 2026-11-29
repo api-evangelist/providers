@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.2
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: gRPC API exposed by the EigenDA Disperser. Rollups submit raw blobs to DisperseBlob, then poll GetBlobStatus until the blob is confirmed and dispersed across the operator set. v2 adds GetBlobCommitmen
@@ -190,6 +194,16 @@ common:
   title: ''
   type: License
   url: https://github.com/Layr-Labs/eigenda/blob/master/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/eigenda/terms/eigenda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eigenda-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/eigenda/data-license/eigenda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eigenda-data-license.yml
 created: '2026-05-24'
 description: EigenDA is a secure, high-throughput, decentralized data availability (DA) service built on top of Ethereum using EigenLayer restaking primitives. Developed by Eigen Labs and operated as the flagship product of EigenCloud, EigenDA accepts blobs of rollup data from rollup sequencers, erasure-codes them, distributes the chunks across a network of EigenLayer-restaked operators, and produces aggregate BLS signatures that anchor data availability on Ethereum L1. The service is positioned as a hyperscale DA layer for rollups, advertising 1 GB/s of design throughput and is secured by 4M+ ETH restaked through EigenLayer with validators that include Coinbase, Google, Nethermind, and Puffer. EigenDA is consumed today by rollups and chains including Celo, MegaETH, and Aevo, with integrations available for Arbitrum Orbit, OP Stack, Nitro, and the Sovereign SDK. The protocol exposes a gRPC API surface across a Disperser (blob ingest and status), Relays (blob and chunk retrieval), Retriever
   (reconstructive retrieval), Churner (operator registration), and Validator/Node endpoints. v2 of the protocol introduces a payment vault and the GetPaymentState RPC on the Disperser, replacing per-account static throughput reservations with a programmatic payments surface. The reference implementation is open source in Go (with a Rust client and SDKs in Rust and TypeScript), licensed Apache-2.0 / MIT, and developed in the open on GitHub.
@@ -202,13 +216,24 @@ network: true
 overview: 'EigenDA is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Blockchain, Data Availability, Ethereum, Restaking, and EigenLayer.
 
 
-  EigenDA''s developer surface includes developer portal, documentation, engineering blog, tooling, code examples, support, and 27 more developer resources.'
-random_paper: 21
+  EigenDA''s developer surface includes developer portal, documentation, engineering blog, tooling, code examples, support, and 29 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 18.6
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 21.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.16
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 6
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -216,21 +241,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 41.7
     discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 18.6
+    operational_transparency: 28.6
+  previous_composite: 20.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -239,7 +265,7 @@ score:
 screenshot: https://apis.io/screenshots/eigenda/eigenda-2026-06-20T180522.png
 security:
 - kind: domain-security
-  name: Eigenda Domain Security
+  name: EigenDA Domain Security
   slug: eigenda-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: eigenda

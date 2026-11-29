@@ -21,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 2
-  name: Chronary Ai Agentic Access
+  name: Chronary Agentic Access
   operation_count: 106
   slug: chronary-ai-agentic-access
   summary_line: 106 operations · 60 acting · 2 human-in-the-loop
@@ -145,6 +149,7 @@ apis:
   slug: chronary-ai-ical-subscriptions-api
 - baseURL: https://api.chronary.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Plans API from Chronary — 1 operation(s) for plans.
   name: Chronary Plans API
   slug: chronary-ai-plans-api
@@ -155,11 +160,13 @@ apis:
   slug: chronary-ai-scheduling-api
 - baseURL: https://api.chronary.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Chronary — 1 operation(s) for system.
   name: Chronary System API
   slug: chronary-ai-system-api
 - baseURL: https://api.chronary.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Terms API from Chronary — 3 operation(s) for terms.
   name: Chronary Terms API
   slug: chronary-ai-terms-api
@@ -170,6 +177,7 @@ apis:
   slug: chronary-ai-usage-api
 - baseURL: https://api.chronary.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Waitlist API from Chronary — 4 operation(s) for waitlist.
   name: Chronary Waitlist API
   slug: chronary-ai-waitlist-api
@@ -178,7 +186,7 @@ apis:
   description: The Webhooks API from Chronary — 3 operation(s) for webhooks.
   name: Chronary Webhooks API
   slug: chronary-ai-webhooks-api
-artifact_total: 41
+artifact_total: 42
 asyncapis:
 - description: ''
   name: Chronary Ai Webhooks
@@ -361,8 +369,46 @@ common:
   title: ''
   type: Website
   url: https://chronary.ai/
+- group: commercial
+  href: https://artifacts.apis.io/chronary-ai/terms/chronary-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chronary-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chronary-ai/privacy/chronary-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chronary-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chronary-ai/compliance/chronary-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chronary-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chronary-ai/eligibility/chronary-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chronary-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chronary-ai/ai-preferences/chronary-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chronary-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chronary-ai/data-license/chronary-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chronary-ai-data-license.yml
 created: '2026-11-03'
 description: Chronary provides calendar infrastructure for AI agents, offering a REST API and MCP server to create calendars, schedule events, query availability, and integrate with human calendar apps. It includes free tier access, SDKs for multiple languages, and webhook notifications for real-time updates.
+finops:
+- has_sources: true
+  method: derived
+  name: Chronary Finops
+  primary_unit: seat
+  service_category: ''
+  slug: chronary-ai-finops
+  template: false
 image: https://chronary.ai/og-image.png
 jsonld:
 - class_count: 109
@@ -378,21 +424,21 @@ modified: '2026-11-03'
 name: Chronary
 nav: Providers
 network: true
-overview: 'Chronary publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account claim API, Agent Auth API, and 23 more. Tagged areas include Calendar, Scheduling, AI Agents, Webhook, and Integration.
+overview: 'Chronary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account API, Account claim API, Agent Auth API, and 23 more. Tagged areas include Calendar, Scheduling, AI Agents, Webhook, and Integration.
 
 
   The Chronary catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Chronary''s developer surface includes CLI, changelog, authentication, signup flow, engineering blog, pricing, getting-started guide, and 31 more developer resources.'
+  Chronary''s developer surface includes CLI, changelog, authentication, signup flow, engineering blog, pricing, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Chronary Ai Plans Pricing
+- name: Chronary Plans Pricing
   plan_count: 3
   slug: chronary-ai-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 3
-  name: Chronary Ai Rate Limits
+  name: Chronary Rate Limits
   slug: chronary-ai-rate-limits
 rules:
 - authorship: generated
@@ -408,22 +454,47 @@ rules:
     warn: 10
   slug: chronary-ai-rules
 score:
-  band: strong
-  composite: 56.7
+  band: exemplar
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.71
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 77.8
+    artifact_dirs: 39
+    catalog_earned: 80.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 100.0
     contract_governance: 22.0
-    contract_quality: 65.6
-    developer_ergonomics: 43.5
-    discoverability: 65.0
-    operational_transparency: 55.3
+    contract_quality: 72.0
+    developer_ergonomics: 58.9
+    discoverability: 75.0
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -439,28 +510,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Chronary Ai Authentication
+  name: Chronary Authentication
   slug: chronary-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Chronary Ai Domain Security
+  name: Chronary Domain Security
   slug: chronary-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Chronary Ai Vulnerability Disclosure
+  name: Chronary Vulnerability Disclosure
   slug: chronary-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Chronary Ai Trust Center
+  name: Chronary Trust Center
   slug: chronary-ai-trust-center
   summary_line: HIPAA, GDPR
 skill_count: 4

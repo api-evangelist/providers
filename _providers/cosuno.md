@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -132,8 +136,13 @@ apis:
   description: The Work Categories API from Cosuno — 1 operation(s) for work categories.
   name: Cosuno Work Categories API
   slug: cosuno-work-categories-api
-artifact_total: 32
+artifact_total: 65
 common:
+- group: other
+  href: https://artifacts.apis.io/cosuno/capabilities/cosuno-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cosuno-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/cosuno/vendors/cosuno-vendors.yml
   title: ''
@@ -232,21 +241,120 @@ json_schemas:
 - name: BidPackageResponse
   property_count: 23
   slug: cosuno-bid-package-response
+- name: CostAnalysisResponse
+  property_count: 4
+  slug: cosuno-cost-analysis-response
+- name: CostEstimationResponse
+  property_count: 0
+  slug: cosuno-cost-estimation-response
+- name: CreateCustomCatalogInput
+  property_count: 2
+  slug: cosuno-create-custom-catalog-input
+- name: CreateFileTreeFolderInput
+  property_count: 1
+  slug: cosuno-create-file-tree-folder-input
+- name: CreateInvitedUserInput
+  property_count: 3
+  slug: cosuno-create-invited-user-input
+- name: CreateReviewRequestsInput
+  property_count: 4
+  slug: cosuno-create-review-requests-input
+- name: CreateReviewRequestsResponse
+  property_count: 2
+  slug: cosuno-create-review-requests-response
 - name: CreateSubcontractorInput
   property_count: 25
   slug: cosuno-create-subcontractor-input
+- name: CurrentUserResponse
+  property_count: 9
+  slug: cosuno-current-user-response
+- name: CustomCatalogWithGroupsResponse
+  property_count: 4
+  slug: cosuno-custom-catalog-with-groups-response
+- name: CustomCatalogsResponse
+  property_count: 2
+  slug: cosuno-custom-catalogs-response
+- name: CustomFieldCreateRequest
+  property_count: 0
+  slug: cosuno-custom-field-create-request
+- name: CustomFieldResponseWithPosition
+  property_count: 1
+  slug: cosuno-custom-field-response-with-position
+- name: CustomFieldResponseWithoutPosition
+  property_count: 0
+  slug: cosuno-custom-field-response-without-position
+- name: CustomFieldUpdateRequest
+  property_count: 3
+  slug: cosuno-custom-field-update-request
+- name: DocumentResponse
+  property_count: 6
+  slug: cosuno-document-response
+- name: FileTreeItemResponse
+  property_count: 0
+  slug: cosuno-file-tree-item-response
+- name: OfficeResponse
+  property_count: 3
+  slug: cosuno-office-response
+- name: OptionalCustomFieldCreateRequest
+  property_count: 0
+  slug: cosuno-optional-custom-field-create-request
+- name: OptionalCustomFieldResponseWithPosition
+  property_count: 1
+  slug: cosuno-optional-custom-field-response-with-position
+- name: OptionalCustomFieldResponseWithoutPosition
+  property_count: 0
+  slug: cosuno-optional-custom-field-response-without-position
+- name: OptionalCustomFieldUpdateRequest
+  property_count: 2
+  slug: cosuno-optional-custom-field-update-request
 - name: ProjectResponse
   property_count: 22
   slug: cosuno-project-response
+- name: ReviewRequestResponse
+  property_count: 12
+  slug: cosuno-review-request-response
+- name: ReviewResponse
+  property_count: 7
+  slug: cosuno-review-response
 - name: SubcontractorResponse
   property_count: 29
   slug: cosuno-subcontractor-response
+- name: SubmittedBidResponse
+  property_count: 18
+  slug: cosuno-submitted-bid-response
+- name: UpdateCustomCatalogInput
+  property_count: 3
+  slug: cosuno-update-custom-catalog-input
+- name: UpdateFileTreeItemInput
+  property_count: 2
+  slug: cosuno-update-file-tree-item-input
 - name: UpdateSubcontractorInput
   property_count: 25
   slug: cosuno-update-subcontractor-input
+- name: UpdateUserInput
+  property_count: 4
+  slug: cosuno-update-user-input
 - name: UpsertSubcontractorInput
   property_count: 27
   slug: cosuno-upsert-subcontractor-input
+- name: UserCustomTypeResponse
+  property_count: 2
+  slug: cosuno-user-custom-type-response
+- name: UserResponse
+  property_count: 7
+  slug: cosuno-user-response
+- name: WebhookConfigurationInput
+  property_count: 1
+  slug: cosuno-webhook-configuration-input
+- name: WebhookConfigurationResponse
+  property_count: 3
+  slug: cosuno-webhook-configuration-response
+- name: WebhookConfigurationsResponse
+  property_count: 2
+  slug: cosuno-webhook-configurations-response
+- name: WorkCategoryResponse
+  property_count: 4
+  slug: cosuno-work-category-response
 jsonld:
 - class_count: 120
   name: Cosuno Context
@@ -257,14 +365,14 @@ modified: '2026-10-11'
 name: Cosuno
 nav: Providers
 network: true
-overview: 'Cosuno publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Awarded Bids API, Bid Package Custom Fields API, Bid Packages API, and 14 more. Tagged areas include Construction, Marketplace, Artificial Intelligence, Tendering, and Germany.
+overview: 'Cosuno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Awarded Bids API, Bid Package Custom Fields API, Bid Packages API, and 14 more. Tagged areas include Construction, Marketplace, Artificial Intelligence, Tendering, and Germany.
 
 
   The Cosuno catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cosuno''s developer surface includes documentation, authentication, and 17 more developer resources.'
-random_paper: 15
+  Cosuno''s developer surface includes documentation, authentication, and 18 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -279,23 +387,40 @@ rules:
     warn: 0
   slug: cosuno-rules
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 36.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 19.7
-    contract_quality: 66.5
-    developer_ergonomics: 18.5
-    discoverability: 74.1
-    operational_transparency: 10.5
+    contract_quality: 72.4
+    developer_ergonomics: 23.2
+    discoverability: 85.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +429,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 37.3
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CyberConnect is CyberCube's API layer for integrating its cyber risk models, analytics and signals into a customer's own systems. CyberCube advertises API capabilities across catastrophe risk manageme
@@ -99,6 +103,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cybercube-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybercube/terms/cybercube-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cybercube-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cybercube/privacy/cybercube-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cybercube-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cybercube/compliance/cybercube-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cybercube-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cybercube/eligibility/cybercube-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cybercube-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cybercube/ai-preferences/cybercube-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cybercube-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybercube/data-license/cybercube-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cybercube-data-license.yml
 coverage:
   checked: '2026-08-11'
   detail: CyberCube's Atlas documentation portal ships a SwaggerUI/apidom OpenAPI renderer in its JS bundle but serves every anonymous request the same 2,259-byte login shell, and the production API host api.cybcube.com answers unauthenticated calls with an AWS API Gateway MissingAuthenticationTokenException — the specification exists, only its distribution is closed.
@@ -125,21 +159,32 @@ network: true
 overview: 'CyberCube is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cyber Risk, Insurance, Analytics, and Risk Modeling.
 
 
-  CyberCube''s developer surface includes support and 11 more developer resources.'
+  CyberCube''s developer surface includes support and 17 more developer resources.'
 plans:
-- name: Cybercube Plans Pricing
+- name: CyberCube Plans Pricing
   plan_count: 0
   slug: cybercube-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Cybercube Rate Limits
+  name: CyberCube Rate Limits
   slug: cybercube-rate-limits
 score:
   band: emerging
-  composite: 17.5
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 16.6
+      score: 15.8
+      weight: 0.15
+    base: 20.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.27
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -147,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 17.5
+  previous_composite: 20.3
   provenance:
     conformance: first-party
   regulatory:
@@ -161,9 +206,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +217,7 @@ score:
 screenshot: https://apis.io/screenshots/cybercube/cybercube-2026-09-02T145213.png
 security:
 - kind: domain-security
-  name: Cybercube Domain Security
+  name: CyberCube Domain Security
   slug: cybercube-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cybercube

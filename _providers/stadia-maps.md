@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.stadiamaps.com
@@ -290,7 +294,7 @@ modified: '2026-05-19'
 name: Stadia Maps
 nav: Providers
 network: true
-overview: 'Stadia Maps publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributes API, Autocomplete API, Geospatial API, and 8 more. Tagged areas include Mapping, Maps, Geocoding, Routing, and Navigation.
+overview: 'Stadia Maps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Attributes API, Autocomplete API, Geospatial API, and 8 more. Tagged areas include Mapping, Maps, Geocoding, Routing, and Navigation.
 
 
   The Stadia Maps catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -304,7 +308,7 @@ plans:
 - name: Stadia Maps Price Estimates
   plan_count: 0
   slug: stadia-maps-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Stadia Maps Rate Limits
@@ -335,9 +339,26 @@ rules:
   slug: stadia-maps-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.21
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
@@ -345,13 +366,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 59.0
+    contract_quality: 66.9
     developer_ergonomics: 48.8
     discoverability: 71.7
-    operational_transparency: 13.2
-  previous_composite: 46.2
+    operational_transparency: 11.9
+  previous_composite: 45.2
   provenance:
     contracts:
       callable: 100.0
@@ -363,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

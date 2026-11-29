@@ -1,0 +1,224 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: SendShort provides AI‑powered short‑video generation APIs as described in its developer portal.
+  name: SendShort API
+  slug: sendshort-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/sendshort-ai/plans/sendshort-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/sendshort-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/sendshort-ai/conformance/sendshort-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sendshort-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sendshort-ai/llms/sendshort-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sendshort-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sendshort-ai/well-known/sendshort-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sendshort-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sendshort-ai/hosts/sendshort-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sendshort-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sendshort-ai/vendors/sendshort-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sendshort-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sendshort-ai/packages/sendshort-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/sendshort-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/sendshort-ai/packages/sendshort-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sendshort-ai-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sendshort.ai/terms-of-service/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.sendshort.ai/en/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://roadmap.sendshort.ai/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sendshort.ai/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://sendshort.ai/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sendshort.ai/news/capcut-ban/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.sendshort.ai/en/home
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.sendshort.ai/
+- group: auth
+  href: https://artifacts.apis.io/sendshort-ai/security/sendshort-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sendshort-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://sendshort.ai/
+coverage:
+  checked: '2026-11-24'
+  detail: No OpenAPI or other machine‑readable contract was found on the provider's hosts.
+  evidence:
+  - status: 404
+    url: https://sendshort.ai/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-24'
+description: SendShort is an AI‑powered platform that automatically creates short‑form video content for social media. Users can upload long videos or scripts and the service generates viral‑ready clips with captions, subtitles in over 100 languages, AI‑generated voice‑overs, and automated publishing to TikTok, YouTube and other channels. It offers tools like AI agents, automated caption styles, faceless video generation, and a scheduling system, targeting creators, agencies and marketers looking to scale short‑video production efficiently.
+image: https://sendshort.ai/wp-content/uploads/2025/04/Opengraph-SendShort-1.jpg
+layout: provider
+modified: '2026-11-24'
+name: SendShort
+nav: Providers
+network: true
+overview: 'SendShort is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Video Editing, Artificial Intelligence, Short‑Form Content, Social Media, and Translation.
+
+
+  SendShort''s developer surface includes support, pricing, documentation, and 15 more developer resources.'
+plans:
+- name: SendShort Plans Pricing
+  plan_count: 6
+  slug: sendshort-ai-plans-pricing
+random_paper: 11
+score:
+  band: emerging
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.34
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 31.0
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: SendShort Domain Security
+  slug: sendshort-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: sendshort-ai
+tags:
+- Video Editing
+- Artificial Intelligence
+- Short‑Form Content
+- Social Media
+- Translation
+website: https://sendshort.ai/
+---

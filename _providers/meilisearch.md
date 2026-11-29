@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -55,36 +59,149 @@ apis:
   baseurl_source: declared
   description: The Documents API from Meilisearch — 3 operation(s) for documents.
   name: Meilisearch Documents API
+  phrasing_intents:
+  - id: getIndexesByIndexUidDocuments
+    intent: List documents in an index
+    question: What documents are in a Meilisearch index?
+  - id: postIndexesByIndexUidDocuments
+    intent: Add or replace documents in an index
+    question: How do I replace all documents in an index with a POST?
+  - id: putIndexesByIndexUidDocuments
+    intent: Add or update documents in an index
+    question: How do I add new documents to an index?
+  - id: deleteIndexesByIndexUidDocuments
+    intent: Delete all documents in an index
+    question: How do I clear every document out of an index?
+  - id: getIndexesByIndexUidDocumentsByDocumentId
+    intent: Get a document from an index
+    question: How do I fetch one document by its ID from an index?
+  - id: deleteIndexesByIndexUidDocumentsByDocumentId
+    intent: Delete a document from an index
+    question: How do I remove one document from an index?
+  - id: postIndexesByIndexUidDocumentsDeleteBatch
+    intent: Delete documents from an index in bulk
+    question: How do I delete many documents from an index at once?
+  phrasing_ops: 7
   slug: meilisearch-documents-api
 - baseURL: https://localhost:7700
   baseurl_source: declared
   description: The Health API from Meilisearch — 3 operation(s) for health.
   name: Meilisearch Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the Meilisearch instance health
+    question: Is my Meilisearch instance up and responding?
+  - id: getVersion
+    intent: Get the Meilisearch version
+    question: Which version of Meilisearch is running?
+  - id: getStats
+    intent: Get global statistics across all indexes
+    question: What are the total number of documents and indexes across the whole Meilisearch instance?
+  phrasing_ops: 3
   slug: meilisearch-health-api
 - baseURL: https://localhost:7700
   baseurl_source: declared
   description: The Indexes API from Meilisearch — 4 operation(s) for indexes.
   name: Meilisearch Indexes API
+  phrasing_intents:
+  - id: getIndexes
+    intent: List all indexes
+    question: Which indexes exist in my Meilisearch instance?
+  - id: postIndexes
+    intent: Create an index
+    question: How do I create a new index to store my documents?
+  - id: getIndexesByIndexUid
+    intent: Get an index
+    question: What are the settings of a specific index?
+  - id: patchIndexesByIndexUid
+    intent: Update an index
+    question: How do I change an existing index's settings?
+  - id: deleteIndexesByIndexUid
+    intent: Delete an index
+    question: How do I delete an index I no longer need?
+  - id: getIndexesByIndexUidStats
+    intent: Get statistics for one index
+    question: How many documents and bytes does a particular Meilisearch index have?
+  - id: postSwapIndexes
+    intent: Swap two indexes
+    question: How do I swap two indexes so the new one takes the old one's name?
+  phrasing_ops: 7
   slug: meilisearch-indexes-api
 - baseURL: https://localhost:7700
   baseurl_source: declared
   description: The Keys API from Meilisearch — 2 operation(s) for keys.
   name: Meilisearch Keys API
+  phrasing_intents:
+  - id: getKeys
+    intent: List API keys
+    question: Which API keys have been issued in my Meilisearch instance?
+  - id: postKeys
+    intent: Create an API key
+    question: How do I create a new API key for a search client?
+  - id: getKeysByKeyOrUid
+    intent: Get an API key
+    question: What permissions does a specific search key have?
+  - id: patchKeysByKeyOrUid
+    intent: Update an API key
+    question: Can I rotate the secret of an existing search key?
+  - id: deleteKeysByKeyOrUid
+    intent: Delete an API key
+    question: How do I revoke a leaked search key?
+  phrasing_ops: 5
   slug: meilisearch-keys-api
 - baseURL: https://localhost:7700
   baseurl_source: declared
   description: The Search API from Meilisearch — 3 operation(s) for search.
   name: Meilisearch Search API
+  phrasing_intents:
+  - id: getIndexesByIndexUidSearch
+    intent: Search an index with a GET request
+    question: How do I search an index with a simple GET request?
+  - id: postIndexesByIndexUidSearch
+    intent: Search an index with a POST request
+    question: Can I send a search query body to an index?
+  - id: postMultiSearch
+    intent: Search across several indexes at once
+    question: Can I search multiple indexes in one request?
+  - id: postIndexesByIndexUidSimilar
+    intent: Find documents similar to a document
+    question: How do I find documents similar to a given document?
+  phrasing_ops: 4
   slug: meilisearch-search-api
 - baseURL: https://localhost:7700
   baseurl_source: declared
   description: The Settings API from Meilisearch — 1 operation(s) for settings.
   name: Meilisearch Settings API
+  phrasing_intents:
+  - id: getIndexesByIndexUidSettings
+    intent: Get an index's settings
+    question: What are the current settings of an index?
+  - id: patchIndexesByIndexUidSettings
+    intent: Update an index's settings
+    question: How do I change the settings of an index?
+  - id: deleteIndexesByIndexUidSettings
+    intent: Reset an index's settings to defaults
+    question: How do I reset an index's settings to their defaults?
+  phrasing_ops: 3
   slug: meilisearch-settings-api
 - baseURL: https://localhost:7700
   baseurl_source: declared
   description: The Tasks API from Meilisearch — 4 operation(s) for tasks.
   name: Meilisearch Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List indexing tasks
+    question: Which indexing tasks are still running on my Meilisearch index?
+  - id: getTasksByTaskUid
+    intent: Get one indexing task
+    question: Has a specific indexing task finished yet?
+  - id: postTasksCancel
+    intent: Cancel running indexing tasks
+    question: How do I stop indexing tasks that are taking too long?
+  - id: postTasksDelete
+    intent: Delete finished indexing tasks
+    question: Can I clean up old indexing tasks from the task history?
+  phrasing_ops: 4
   slug: meilisearch-tasks-api
 artifact_total: 43
 collections:
@@ -205,6 +322,11 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/meilisearch/meilisearch/blob/9d3365c81607e17ec9df1473f97d5dc9109bb1c4/crates/openapi-generator/.spectral.yaml
+- group: other
+  href: https://artifacts.apis.io/meilisearch/compliance/meilisearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/meilisearch-compliance.yml
 created: '2025-02-08'
 description: Meilisearch is an open source, lightning-fast search engine API that brings AI-powered hybrid search to sites and applications. It provides a RESTful API for indexing, searching, and managing documents, with SDKs available for all major languages and frameworks.
 features:
@@ -242,13 +364,13 @@ modified: '2026-05-19'
 name: Meilisearch
 nav: Providers
 network: true
-overview: 'Meilisearch publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Health API, Indexes API, and 5 more. Tagged areas include AI Search, Full-Text Search, Hybrid Search, Open Source, and Search.
+overview: 'Meilisearch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Documents API, Health API, Indexes API, and 5 more. Tagged areas include AI Search, Full-Text Search, Hybrid Search, Open Source, and Search.
 
 
   The Meilisearch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Meilisearch''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, changelog, and 14 more developer resources.'
+  Meilisearch''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, changelog, and 15 more developer resources.'
 plans:
 - name: Meilisearch Plans Pricing
   plan_count: 4
@@ -256,7 +378,7 @@ plans:
 - name: Meilisearch Price Estimates
   plan_count: 0
   slug: meilisearch-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Meilisearch Rate Limits
@@ -276,9 +398,26 @@ rules:
   slug: meilisearch-meilisearch-spectral-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.02
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 55.0
     catalog_earned_first_party: 17.0
     catalog_gap: 60.0
@@ -286,13 +425,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 61.7
     contract_governance: 15.2
-    contract_quality: 47.4
-    developer_ergonomics: 61.9
-    discoverability: 56.7
-    operational_transparency: 36.8
-  previous_composite: 52.0
+    contract_quality: 53.6
+    developer_ergonomics: 64.3
+    discoverability: 63.3
+    operational_transparency: 35.7
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     contracts:
@@ -306,8 +445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

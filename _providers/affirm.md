@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -58,46 +62,163 @@ apis:
   baseurl_source: declared
   description: Read transactions, settlements, and disputes.
   name: Affirm Transactions API
+  phrasing_intents:
+  - id: captureDirectTransaction
+    intent: Capture an authorized transaction
+    question: How do I capture a customer's authorized Affirm transaction?
+  - id: voidDirectTransaction
+    intent: Void an authorized transaction
+    question: How do I release the hold on a customer's credit for a cancelled order?
+  - id: refundDirectTransaction
+    intent: Refund a captured transaction
+    question: How do I refund a customer's captured transaction?
+  - id: listTransactions
+    intent: List a merchant's transactions
+    question: Which transactions does Affirm have for my merchant?
+  - id: authorizeTransaction
+    intent: Authorize a transaction from a checkout token
+    question: How do I turn a customer's checkout token into an authorized transaction?
+  - id: readTransaction
+    intent: Get a transaction's details
+    question: What is the current status and amounts of a transaction?
+  - id: updateTransaction
+    intent: Update a transaction's order ID
+    question: How do I change the merchant order ID on an existing transaction?
+  phrasing_ops: 7
   slug: affirm-transactions-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Server-side operations for authorizing Affirm transactions after a customer completes the checkout flow and a checkout token is returned.
   name: Affirm Authorization API
+  phrasing_intents:
+  - id: authorizeDirectTransaction
+    intent: Authorize a checkout token server-side
+    question: How does the server side complete the Direct API flow after the browser returns a checkout token?
+  - id: uploadFile
+    intent: Upload a file for dispute evidence
+    question: How do I upload a receipt or photo as dispute evidence?
+  - id: downloadFile
+    intent: Download a dispute evidence file
+    question: How do I retrieve a file I uploaded for a dispute?
+  phrasing_ops: 3
   slug: affirm-authorization-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Operations for managing virtual card numbers (VCN) issued via the Affirm Lite integration pattern.
   name: Affirm Cards API
+  phrasing_intents:
+  - id: readCard
+    intent: Get a virtual card's details
+    question: What card number, expiration and CVV does a virtual card have?
+  - id: cancelCard
+    intent: Cancel a virtual card
+    question: How do I stop a virtual card from being charged?
+  - id: finalizeCard
+    intent: Finalize a virtual card
+    question: How do I set the final purchase amount on a virtual card?
+  phrasing_ops: 3
   slug: affirm-cards-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and resending Affirm checkout sessions.
   name: Affirm Checkouts API
+  phrasing_intents:
+  - id: storeCheckout
+    intent: Store a checkout for the browser checkout flow
+    question: How do I create a checkout token for the browser-based Affirm checkout?
+  - id: directCheckout
+    intent: Create and authorize a checkout in one call
+    question: Can I create a checkout and authorize the transaction in a single server call?
+  - id: readCheckout
+    intent: Get a checkout's details by token
+    question: What are the totals and status of a checkout I already created?
+  - id: updateCheckout
+    intent: Update an existing checkout
+    question: Can I change the shipping amount on a checkout after it's created?
+  - id: resendCheckout
+    intent: Resend the checkout link to the customer
+    question: How do I send the customer a new checkout link by email?
+  phrasing_ops: 5
   slug: affirm-checkouts-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Operations for listing, retrieving, contesting, and closing payment disputes initiated by customers.
   name: Affirm Disputes API
+  phrasing_intents:
+  - id: listDisputes
+    intent: List payment disputes
+    question: Which of my customer disputes are still open?
+  - id: getDispute
+    intent: Get a dispute
+    question: What is the reason code and status of one dispute?
+  - id: closeDispute
+    intent: Concede a dispute
+    question: How do I concede a dispute and return the money?
+  - id: submitDisputeEvidence
+    intent: Submit evidence to contest a dispute
+    question: How do I fight a customer's chargeback?
+  phrasing_ops: 4
   slug: affirm-disputes-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Operations for retrieving dynamic promotional messaging and financing term information to display on merchant web pages.
   name: Affirm Promos API
+  phrasing_intents:
+  - id: getPromo
+    intent: Get promotional financing messaging for a price
+    question: How do I show "as low as $10 a month" financing text for a $500 item?
+  phrasing_ops: 1
   slug: affirm-promos-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Operations for listing settlement events and summaries that track disbursement activity.
   name: Affirm Settlement Events API
+  phrasing_intents:
+  - id: listSettlementEvents
+    intent: List individual settlement disbursement line items
+    question: Which Affirm disbursement line items were paid out to my merchant account?
+  - id: listSettlementEventSummaries
+    intent: List settlement batches by disbursement date
+    question: What batches of Affirm disbursements have been sent to me?
+  phrasing_ops: 2
   slug: affirm-settlement-events-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Operations for listing transaction event records associated with transaction lifecycle changes.
   name: Affirm Transaction Events API
+  phrasing_intents:
+  - id: listTransactionEvents
+    intent: List transaction lifecycle events
+    question: What has happened to each of my Affirm transactions over time?
+  phrasing_ops: 1
   slug: affirm-transaction-events-api
 - baseURL: https://api.affirm.com
   baseurl_source: declared
   description: Post-authorization transaction management operations including capture, void, and refund.
   name: Affirm Transactions API
+  phrasing_intents:
+  - id: captureDirectTransaction
+    intent: Capture an authorized transaction
+    question: How do I capture a customer's authorized Affirm transaction?
+  - id: voidDirectTransaction
+    intent: Void an authorized transaction
+    question: How do I release the hold on a customer's credit for a cancelled order?
+  - id: refundDirectTransaction
+    intent: Refund a captured transaction
+    question: How do I refund a customer's captured transaction?
+  - id: listTransactions
+    intent: List a merchant's transactions
+    question: Which transactions does Affirm have for my merchant?
+  - id: authorizeTransaction
+    intent: Authorize a transaction from a checkout token
+    question: How do I turn a customer's checkout token into an authorized transaction?
+  - id: readTransaction
+    intent: Get a transaction's details
+    question: What is the current status and amounts of a transaction?
+  - id: updateTransaction
+    intent: Update a transaction's order ID
+    question: How do I change the merchant order ID on an existing transaction?
+  phrasing_ops: 7
   slug: affirm-transactions-api
 artifact_total: 122
 asyncapis:
@@ -496,7 +617,7 @@ modified: '2026-05-08'
 name: Affirm
 nav: Providers
 network: true
-overview: 'Affirm publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Transactions API, Authorization API, Cards API, and 8 more. Tagged areas include Fintech, Buy Now Pay Later, Lending, Payments, and Consumer.
+overview: 'Affirm publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Transactions API, Authorization API, Cards API, and 8 more. Tagged areas include Fintech, Buy Now Pay Later, Lending, Payments, and Consumer.
 
 
   The Affirm catalog on APIs.io includes 1 event-driven AsyncAPI specification, 6 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -550,23 +671,40 @@ rules:
   slug: affirm-spectral-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 19.5
+      score: 14.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 68.7
+    contract_quality: 70.6
     developer_ergonomics: 21.4
     discoverability: 69.6
-    operational_transparency: 23.7
-  previous_composite: 33.0
+    operational_transparency: 23.8
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -579,9 +717,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

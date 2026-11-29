@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Codewords Agentic Access
+  name: Agemo Agentic Access
   operation_count: 3
   slug: codewords-agentic-access
   summary_line: 3 operations · 2 acting
@@ -94,11 +98,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/codewords-llms.txt
-- group: auth
-  href: https://artifacts.apis.io/codewords/well-known/codewords-chatgpt-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/codewords-chatgpt-security.txt
 - group: agent
   href: https://artifacts.apis.io/codewords/well-known/codewords-well-known.yml
   title: ''
@@ -159,12 +158,32 @@ common:
   title: ''
   type: Support
   url: https://www.codewords.ai/support
+- group: commercial
+  href: https://artifacts.apis.io/codewords/terms/codewords-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codewords-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codewords/privacy/codewords-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codewords-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/codewords/eligibility/codewords-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/codewords-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/codewords/data-license/codewords-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codewords-data-license.yml
 created: '2026-10-16'
 description: Agemo, operating under the brand CodeWords, provides AI‑driven workflow automation that lets users describe processes in natural language and instantly generate live WhatsApp and other tool integrations. The platform offers a visual UI, templates, and a marketplace of agents powered by Claude, ChatGPT, or Cursor, targeting businesses seeking to streamline repetitive tasks without building code. It emphasizes ease of use, rapid deployment, and extensibility through a growing ecosystem of connectors and custom agents.
 finops:
 - has_sources: true
   method: derived
-  name: Codewords Finops
+  name: Agemo Finops
   primary_unit: seat
   service_category: ''
   slug: codewords-finops
@@ -181,15 +200,15 @@ overview: 'Agemo publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Agemo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agemo''s developer surface includes changelog, API reference, documentation, engineering blog, pricing, support, and 17 more developer resources.'
+  Agemo''s developer surface includes changelog, API reference, documentation, engineering blog, pricing, support, and 20 more developer resources.'
 plans:
-- name: Codewords Plans Pricing
+- name: Agemo Plans Pricing
   plan_count: 3
   slug: codewords-plans-pricing
-- name: Codewords Price Estimates
+- name: Agemo Price Estimates
   plan_count: 0
   slug: codewords-price-estimates
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -204,24 +223,41 @@ rules:
     warn: 1
   slug: codewords-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.18
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 45.9
-    developer_ergonomics: 11.9
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 45.1
+    contract_quality: 52.0
+    developer_ergonomics: 23.8
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -236,17 +272,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/codewords/codewords-2026-11-03T124731.png
 security:
 - kind: domain-security
-  name: Codewords Domain Security
+  name: Agemo Domain Security
   slug: codewords-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: codewords

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api{client_id}.crowdtwist.com/v2
@@ -192,7 +196,7 @@ description: CrowdTwist is a customer loyalty and engagement platform founded in
 finops:
 - has_sources: true
   method: derived
-  name: Crowdtwist Finops
+  name: CrowdTwist Finops
   primary_unit: ''
   service_category: ''
   slug: crowdtwist-finops
@@ -211,33 +215,44 @@ overview: 'CrowdTwist is listed with 2 APIs on the [APIs.io](https://apis.io/) n
 
   CrowdTwist''s developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, changelog, and 20 more developer resources.'
 plans:
-- name: Crowdtwist Plans Pricing
+- name: CrowdTwist Plans Pricing
   plan_count: 5
   slug: crowdtwist-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Crowdtwist Rate Limits
+  name: CrowdTwist Rate Limits
   slug: crowdtwist-rate-limits
 score:
   band: developing
-  composite: 53.5
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 48.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.15
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 66.2
     discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 54.6
+    operational_transparency: 50.0
+  previous_composite: 51.2
   provenance:
     conformance: derived
     mcp: derived
@@ -247,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -257,19 +272,19 @@ score:
 screenshot: https://apis.io/screenshots/crowdtwist/crowdtwist-2026-07-25T210811.png
 security:
 - kind: authentication
-  name: Crowdtwist Authentication
+  name: CrowdTwist Authentication
   slug: crowdtwist-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Crowdtwist Domain Security
+  name: CrowdTwist Domain Security
   slug: crowdtwist-domain-security
   summary_line: TLSv1.2 · HSTS
 - kind: vulnerability-disclosure
-  name: Crowdtwist Vulnerability Disclosure
+  name: CrowdTwist Vulnerability Disclosure
   slug: crowdtwist-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Crowdtwist Trust Center
+  name: CrowdTwist Trust Center
   slug: crowdtwist-trust-center
   summary_line: trust center published
 slug: crowdtwist

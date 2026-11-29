@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Cobee Agentic Access
+  name: Cobee by Pluxee Agentic Access
   operation_count: 21
   slug: cobee-agentic-access
   summary_line: 21 operations · 12 acting
@@ -196,12 +200,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cobee-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cobee/terms/cobee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cobee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cobee/privacy/cobee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cobee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cobee/compliance/cobee-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cobee-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cobee/eligibility/cobee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cobee-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cobee/data-license/cobee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cobee-data-license.yml
 created: '2026-07-17'
 description: Cobee is a Madrid-based flexible employee benefits and compensation platform, acquired by Pluxee (Sodexo group) in 2024. It lets companies manage a modular multi-benefit program (meal, transport, training, health and life insurance, wellbeing and employee discounts) from a single dashboard, delivered to employees through a Cobee VISA card and mobile app. Cobee exposes a REST Public API (v3, OpenAPI 3.0.1) for HR and payroll integrations, covering companies, employees, benefit models, payroll cycles, and benefit consumptions, with OAuth 2.0 client-credentials (Auth0-issued JWT) auth and a separate staging sandbox. The Public API is currently available to Spanish customers, with credentials issued by the customer's Customer Success Manager.
 finops:
 - has_sources: true
   method: derived
-  name: Cobee Finops
+  name: Cobee by Pluxee Finops
   primary_unit: ''
   service_category: ''
   slug: cobee-finops
@@ -212,18 +241,18 @@ modified: '2026-10-06'
 name: Cobee by Pluxee
 nav: Providers
 network: true
-overview: 'Cobee by Pluxee publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Companies API and OAUTH API. Tagged areas include Company, Employee Benefits, Compensation, Human Resources, and Payroll.
+overview: 'Cobee by Pluxee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Companies API and OAUTH API. Tagged areas include Company, Employee Benefits, Compensation, Human Resources, and Payroll.
 
 
   The Cobee by Pluxee catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cobee by Pluxee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, authentication, and 21 more developer resources.'
+  Cobee by Pluxee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, authentication, and 26 more developer resources.'
 plans:
-- name: Cobee Plans Pricing
+- name: Cobee by Pluxee Plans Pricing
   plan_count: 3
   slug: cobee-plans-pricing
-random_paper: 6
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -240,8 +269,25 @@ rules:
 score:
   band: developing
   composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 18.8
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.6
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -249,9 +295,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 47.4
+    contract_quality: 51.7
     developer_ergonomics: 66.1
     discoverability: 73.2
     operational_transparency: 0.0
@@ -279,9 +325,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -289,15 +335,15 @@ score:
 screenshot: https://apis.io/screenshots/cobee/cobee-2026-07-25T205844.png
 security:
 - kind: authentication
-  name: Cobee Authentication
+  name: Cobee by Pluxee Authentication
   slug: cobee-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Cobee Domain Security
+  name: Cobee by Pluxee Domain Security
   slug: cobee-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Cobee Trust Center
+  name: Cobee by Pluxee Trust Center
   slug: cobee-trust-center
   summary_line: trust center published
 skill_count: 3

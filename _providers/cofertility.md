@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cofertility-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cofertility/terms/cofertility-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cofertility-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cofertility/privacy/cofertility-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cofertility-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cofertility/eligibility/cofertility-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cofertility-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cofertility/ai-preferences/cofertility-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cofertility-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cofertility/data-license/cofertility-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cofertility-data-license.yml
 created: '2026-07-17'
 description: Cofertility is a human-centered fertility and family-building platform built around an egg-sharing model. Through its Split program, women can freeze their eggs at no cost when they donate half of the retrieved eggs to another family who cannot otherwise conceive; its Keep program offers self-funded egg freezing at a discount where members retain all of their eggs. On the family-building side, Cofertility matches intended parents (including LGBTQ+ families and single parents) with fresh and frozen egg donors, working with 225+ clinic partners nationwide and a donor community spanning 270+ ethnicities. Founded by Lauren Makler, the company operates a consumer web platform (match.cofertility.com) plus an extensive fertility education library. It is a consumer health company with no public developer API or programmatic surface at this time; this profile captures its public web properties and posture.
 image: https://www.cofertility.com/wp-content/uploads/2025/12/cofertility-website-image-2x-scaled.jpg
@@ -97,13 +126,24 @@ network: true
 overview: 'Cofertility is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fertility, Health, and Femtech.
 
 
-  Cofertility''s developer surface includes engineering blog, pricing, signup flow, support, and 7 more developer resources.'
-random_paper: 22
+  Cofertility''s developer surface includes engineering blog, pricing, signup flow, support, and 12 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 14.4
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.17
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,21 +151,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.4
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

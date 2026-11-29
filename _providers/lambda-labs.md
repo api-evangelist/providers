@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
-  name: Lambda Labs Agentic Access
+  name: Lambda Agentic Access
   operation_count: 37
   slug: lambda-labs-agentic-access
   summary_line: 37 operations · 21 acting · 1 human-in-the-loop
@@ -253,6 +257,31 @@ common:
   title: ''
   type: GPUs
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/lambda-labs/terms/lambda-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lambda-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/privacy/lambda-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lambda-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/eligibility/lambda-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lambda-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lambda-labs/ai-preferences/lambda-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lambda-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lambda-labs/data-license/lambda-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lambda-labs-data-license.yml
 created: '2026-05-23'
 description: Lambda (formerly Lambda Labs) is a GPU cloud provider offering on-demand NVIDIA GPU instances, 1-Click Clusters of 16-2,000+ interconnected H100 and B200 GPUs, long-term reserved Hyperplane capacity, filesystems, firewalls, and SSH key management. Lambda Cloud is accessed via a REST control-plane API, the web console, and SDKs/CLI tooling.
 features:
@@ -269,7 +298,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Lambda Labs Finops
+  name: Lambda Finops
   primary_unit: gpu per hour
   service_category: ''
   slug: lambda-labs-finops
@@ -287,21 +316,21 @@ modified: '2026-05-29'
 name: Lambda
 nav: Providers
 network: true
-overview: 'Lambda publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inference API, Audit Events API, Fabric API, and 10 more. Tagged areas include Artificial Intelligence, Cloud, Cluster, Compute, and GPU.
+overview: 'Lambda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Inference API, Audit Events API, Fabric API, and 10 more. Tagged areas include Artificial Intelligence, Cloud, Cluster, Compute, and GPU.
 
 
   The Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lambda''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 17 more developer resources.'
+  Lambda''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 22 more developer resources.'
 plans:
-- name: Lambda Labs Plans Pricing
+- name: Lambda Plans Pricing
   plan_count: 16
   slug: lambda-labs-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Lambda Labs Rate Limits
+  name: Lambda Rate Limits
   slug: lambda-labs-rate-limits
 rules:
 - authorship: generated
@@ -318,9 +347,26 @@ rules:
   slug: lambda-labs-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.61
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
@@ -328,13 +374,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 11.4
-    contract_quality: 58.1
+    contract_quality: 59.7
     developer_ergonomics: 46.4
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 51.6
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     contracts:
@@ -348,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,19 +403,19 @@ score:
 screenshot: https://apis.io/screenshots/lambda-labs/lambda-labs-2026-06-20T184251.png
 security:
 - kind: authentication
-  name: Lambda Labs Authentication
+  name: Lambda Authentication
   slug: lambda-labs-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Lambda Labs Domain Security
+  name: Lambda Domain Security
   slug: lambda-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lambda Labs Vulnerability Disclosure
+  name: Lambda Vulnerability Disclosure
   slug: lambda-labs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Lambda Labs Trust Center
+  name: Lambda Trust Center
   slug: lambda-labs-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017
 slug: lambda-labs

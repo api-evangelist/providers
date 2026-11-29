@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API reference for BuyNearby platform
@@ -84,6 +88,31 @@ common:
   title: ''
   type: Website
   url: https://buynearby.store/
+- group: commercial
+  href: https://artifacts.apis.io/buynearby-store/terms/buynearby-store-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buynearby-store-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buynearby-store/privacy/buynearby-store-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buynearby-store-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buynearby-store/eligibility/buynearby-store-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buynearby-store-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buynearby-store/ai-preferences/buynearby-store-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buynearby-store-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buynearby-store/data-license/buynearby-store-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buynearby-store-data-license.yml
 coverage:
   detail: No OpenAPI, AsyncAPI, GraphQL, or gRPC spec discovered despite public API reference page.
   evidence:
@@ -114,25 +143,51 @@ network: true
 overview: 'BuyNearby is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Delivery, Grocery, Calgary, and Marketplace.
 
 
-  BuyNearby''s developer surface includes signup flow, engineering blog, and 7 more developer resources.'
+  BuyNearby''s developer surface includes signup flow, engineering blog, and 12 more developer resources.'
 random_paper: 19
 score:
-  band: minimal
-  composite: 9.5
+  band: emerging
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 15.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.22
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 57.1
+    developer_ergonomics: 2.4
+    discoverability: 64.3
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.2
   provenance:
     mcp: derived
   regulatory:
@@ -140,16 +195,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Buynearby Store Domain Security
+  name: BuyNearby Domain Security
   slug: buynearby-store-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: buynearby-store

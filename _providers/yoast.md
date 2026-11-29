@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,31 +27,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
-  human_in_the_loop: 7
+  human_in_the_loop: 0
   name: Yoast Agentic Access
   operation_count: 23
   slug: yoast-agentic-access
-  summary_line: 23 operations · 7 acting · 7 human-in-the-loop
+  summary_line: 23 operations · 7 acting
 api_count: 3
 apis:
 - description: The Yoast Surfaces API provides a PHP interface for retrieving SEO metadata programmatically within WordPress. It exposes the YoastSEO() surface with methods to get metadata for the current page, a sp
@@ -66,46 +71,133 @@ apis:
   baseurl_source: declared
   description: WordPress page SEO metadata via WP REST API
   name: Yoast Pages API
+  phrasing_intents:
+  - id: listPagesWithSeo
+    intent: List pages with SEO metadata
+    question: Which pages on my WordPress site have Yoast SEO metadata?
+  - id: getPageWithSeo
+    intent: Get one page's SEO metadata
+    question: What SEO meta tags and JSON-LD does a specific page have?
+  phrasing_ops: 2
   slug: yoast-pages-api
 - baseURL: https://{your-site}/wp-json
   baseurl_source: declared
   description: WordPress post SEO metadata via WP REST API
   name: Yoast Posts API
+  phrasing_intents:
+  - id: listPostsWithSeo
+    intent: List posts with SEO metadata
+    question: Which posts on my site have Yoast SEO metadata attached?
+  - id: getPostWithSeo
+    intent: Get one post with SEO metadata
+    question: What SEO head and structured data does a specific post have?
+  phrasing_ops: 2
   slug: yoast-posts-api
 - baseURL: https://{your-site}/wp-json
   baseurl_source: declared
   description: Retrieve SEO metadata for any URL
   name: Yoast SEO Head API
+  phrasing_intents:
+  - id: getSeoHead
+    intent: Get SEO metadata for a URL
+    question: What meta tags, canonical URL and Open Graph data does a page have?
+  phrasing_ops: 1
   slug: yoast-seo-head-api
 - baseURL: https://{your-site}/wp-json
   baseurl_source: declared
   description: Yoast SEO registers its content-analysis results as WordPress Abilities (the Abilities API introduced in WordPress 6.9), making them discoverable and executable over the WordPress REST API by AI agent
   name: Yoast SEO Abilities API
+  phrasing_intents:
+  - id: listAbilities
+    intent: List the abilities registered on the site
+    question: Which abilities are registered on my WordPress site?
+  - id: runGetSeoScores
+    intent: Get SEO scores for recently modified posts
+    question: What is the SEO score of my most recently published posts?
+  - id: runGetReadabilityScores
+    intent: Get readability scores for recently modified posts
+    question: How readable are my most recently published posts?
+  - id: runGetInclusiveLanguageScores
+    intent: Get inclusive language scores for recently modified posts
+    question: Are the words in my most recently published posts inclusive?
+  phrasing_ops: 4
   slug: yoast-abilities-api
 - baseURL: https://{your-site}
   baseurl_source: declared
   description: Provisioner account self-service
   name: Yoast Provisioning Account API
+  phrasing_intents:
+  - id: provisioningAccountControllerRegenerateToken
+    intent: Generate a new provisioner Basic Auth password
+    question: How do I rotate the Basic Auth password my provisioner account uses?
+  phrasing_ops: 1
   slug: yoast-provisioning-account-api
 - baseURL: https://{your-site}
   baseurl_source: declared
   description: Current product versions and download URLs for a product code
   name: Yoast Provisioning Downloads API
+  phrasing_intents:
+  - id: provisioningDownloadsControllerCurrentVersion
+    intent: Get the latest plugin version for a product
+    question: What is the latest version of the product my customers get?
+  - id: provisioningDownloadsControllerCurrentVersionV2
+    intent: Get version and download URLs for a product
+    question: Where can I download the latest version of a product?
+  - id: provisioningDownloadsControllerCurrentZip
+    intent: Redirect to the latest zip of a product
+    question: How do I get a customer to download the newest version zip?
+  phrasing_ops: 3
   slug: yoast-provisioning-downloads-api
 - baseURL: https://{your-site}
   baseurl_source: declared
   description: Customer-level operations, including scheduled GDPR delete
   name: Yoast Provisioning Users API
+  phrasing_intents:
+  - id: provisioningUsersControllerScheduleDelete
+    intent: Schedule a customer for GDPR delete
+    question: How do I schedule a customer for GDPR deletion?
+  phrasing_ops: 1
   slug: yoast-provisioning-users-api
 - baseURL: https://{your-site}
   baseurl_source: declared
   description: Aggregated Schema.org output for a WordPress site
   name: Yoast Schema Aggregator API
+  phrasing_intents:
+  - id: getAggregatedSchema
+    intent: Get aggregated schema for a post type
+    question: How do I get all the Schema.org data for every page on my site in one JSON-L bundle?
+  - id: getAggregatedSchemaPage
+    intent: Get one page of aggregated schema
+    question: Can I fetch just one page of the aggregated schema for a post type?
+  - id: getSchemaMap
+    intent: Get the XML schemamap of schema endpoints
+    question: Where is the XML schemamap that lists every aggregated schema endpoint on my site?
+  phrasing_ops: 3
   slug: yoast-schema-aggregator-api
 - baseURL: https://{your-site}
   baseurl_source: declared
   description: Create, read and manage provisioned Yoast subscriptions
   name: Yoast Subscription Provisioning API
+  phrasing_intents:
+  - id: subscriptionProvisioningControllerCreate
+    intent: Create a customer subscription
+    question: How do I provision a Yoast subscription for a customer?
+  - id: subscriptionProvisioningControllerGetOne
+    intent: Get a provisioned subscription
+    question: What is the status of a subscription I provisioned?
+  - id: subscriptionProvisioningControllerRenewSubscription
+    intent: Renew a provisioned subscription
+    question: How do I renew a subscription for another period?
+  - id: subscriptionProvisioningControllerCancelSubscription
+    intent: Cancel a provisioned subscription
+    question: How do I cancel a customer's subscription early?
+  - id: subscriptionProvisioningControllerRefundSubscription
+    intent: Refund a provisioned subscription
+    question: How do I refund a customer's subscription?
+  - id: subscriptionProvisioningControllerSetSiteForSubscription
+    intent: Link a subscription to a site
+    question: How do I link a subscription to a customer's website?
+  phrasing_ops: 6
   slug: yoast-subscription-provisioning-api
 artifact_total: 35
 collections:
@@ -389,6 +481,31 @@ common:
   title: ''
   type: Examples
   url: examples/yoast-rest-get-post-seo-example.json
+- group: commercial
+  href: https://artifacts.apis.io/yoast/terms/yoast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yoast-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/yoast/deprecation/yoast-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/yoast-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yoast/eligibility/yoast-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yoast-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yoast/ai-preferences/yoast-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yoast-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yoast/data-license/yoast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yoast-data-license.yml
 created: '2025-01-14'
 description: 'Yoast is the maker of the world''s most popular WordPress SEO plugin, active on over 13 million sites, and is part of Newfold Digital. Yoast provides developer APIs for integrating SEO metadata, structured data (Schema.org), meta tags, sitemaps, and SEO analysis into headless WordPress sites and third-party platforms. Most of that surface ships as plugin code and runs on the customer''s own WordPress install: the Yoast REST API (/wp-json/yoast/v1/get_head plus yoast_head_json on WP posts and pages), the Schema Aggregator API that emits a site''s whole Schema.org graph as JSON-L, the Surfaces, Metadata and Schema PHP APIs, and — since Yoast SEO 27.5 — three read-only WordPress Abilities that hand SEO, readability and inclusive-language scores to AI agents. Yoast additionally operates one hosted API of its own, the MyYoast Provisioning (Subscription) API at my.yoast.com, a partner-gated Basic Auth surface for resellers, backed by an OpenID Connect issuer with dynamic client registration,
   PKCE and DPoP. Key products include Yoast SEO Free, Yoast SEO Premium, Yoast SEO for Shopify, WooCommerce SEO, Local SEO, Video SEO, and News SEO.'
@@ -426,18 +543,18 @@ modified: '2026-08-13'
 name: Yoast
 nav: Providers
 network: true
-overview: 'Yoast publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pages API, Posts API, SEO Head API, and 9 more. Tagged areas include SEO, WordPress, Content Optimization, Schema, and Metadata.
+overview: 'Yoast publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Pages API, Posts API, SEO Head API, and 9 more. Tagged areas include SEO, WordPress, Content Optimization, Schema, and Metadata.
 
 
   The Yoast catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Yoast''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 51 more developer resources.'
+  Yoast''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 56 more developer resources.'
 plans:
 - name: Yoast Plans Pricing
   plan_count: 2
   slug: yoast-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Yoast Rate Limits
@@ -473,9 +590,26 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: strong
-  composite: 62.9
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.61
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 68.0
     catalog_earned_first_party: 8.0
     catalog_gap: 47.0
@@ -483,13 +617,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 45.5
-    contract_quality: 58.0
+    contract_quality: 63.3
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 62.9
+    operational_transparency: 54.8
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -506,8 +640,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

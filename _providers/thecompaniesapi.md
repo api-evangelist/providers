@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Thecompaniesapi Agentic Access
+  name: The Companies API Agentic Access
   operation_count: 46
   slug: thecompaniesapi-agentic-access
   summary_line: 46 operations · 13 acting
@@ -55,21 +59,25 @@ apis:
   slug: thecompaniesapi-actions-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The analytics API from The Companies API — 2 operation(s) for analytics.
   name: The Companies API Analytics API
   slug: thecompaniesapi-analytics-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The companies API from The Companies API — 13 operation(s) for companies.
   name: The Companies API Companies API
   slug: thecompaniesapi-companies-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The industries API from The Companies API — 2 operation(s) for industries.
   name: The Companies API Industries API
   slug: thecompaniesapi-industries-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The job-titles API from The Companies API — 1 operation(s) for job-titles.
   name: The Companies API Job Titles API
   slug: thecompaniesapi-job-titles-api
@@ -80,6 +88,7 @@ apis:
   slug: thecompaniesapi-lists-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The locations API from The Companies API — 5 operation(s) for locations.
   name: The Companies API Locations API
   slug: thecompaniesapi-locations-api
@@ -95,6 +104,7 @@ apis:
   slug: thecompaniesapi-teams-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The technologies API from The Companies API — 1 operation(s) for technologies.
   name: The Companies API Technologies API
   slug: thecompaniesapi-technologies-api
@@ -105,6 +115,7 @@ apis:
   slug: thecompaniesapi-users-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The utilities API from The Companies API — 2 operation(s) for utilities.
   name: The Companies API Utilities API
   slug: thecompaniesapi-utilities-api
@@ -309,12 +320,37 @@ common:
   title: ''
   type: Collection
   url: collections/thecompaniesapi.opencollection.json
+- group: commercial
+  href: https://artifacts.apis.io/thecompaniesapi/terms/thecompaniesapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thecompaniesapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thecompaniesapi/privacy/thecompaniesapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thecompaniesapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thecompaniesapi/eligibility/thecompaniesapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thecompaniesapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thecompaniesapi/ai-preferences/thecompaniesapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thecompaniesapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thecompaniesapi/data-license/thecompaniesapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thecompaniesapi-data-license.yml
 created: '2026-07-11'
 description: The Companies API is a company data and enrichment platform offering programmatic access to firmographic, technographic, and web-intelligence data on 50M+ companies. Its REST API (base https://api.thecompaniesapi.com, all resources under /v2) covers company search and segmentation, company enrichment by domain, email, or social profile, similar-company lookup, industry and technology reference data, location reference data, saved lists, and asynchronous bulk actions. Requests are authenticated with an API token passed in the Authorization header, billing is credit-based, and the full OpenAPI 3.1 description is published at /v2/openapi.
 finops:
 - has_sources: true
   method: derived
-  name: Thecompaniesapi Finops
+  name: The Companies API Finops
   primary_unit: credits
   service_category: ''
   slug: thecompaniesapi-finops
@@ -325,24 +361,24 @@ modified: '2026-08-14'
 name: The Companies API
 nav: Providers
 network: true
-overview: 'The Companies API publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Analytics API, Companies API, and 9 more. Tagged areas include Company Data, Data Enrichment, Firmographics, Web Intelligence, and B2B Data.
+overview: 'The Companies API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Actions API, Analytics API, Companies API, and 9 more. Tagged areas include Company Data, Data Enrichment, Firmographics, Web Intelligence, and B2B Data.
 
 
   The The Companies API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  The Companies API''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
+  The Companies API''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, pricing, and 32 more developer resources.'
 plans:
-- name: Thecompaniesapi Plans Pricing
+- name: The Companies API Plans Pricing
   plan_count: 3
   slug: thecompaniesapi-plans-pricing
-- name: Thecompaniesapi Price Estimates
+- name: The Companies API Price Estimates
   plan_count: 0
   slug: thecompaniesapi-price-estimates
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Thecompaniesapi Rate Limits
+  name: The Companies API Rate Limits
   slug: thecompaniesapi-rate-limits
 rules:
 - authorship: generated
@@ -360,8 +396,25 @@ rules:
 score:
   band: exemplar
   composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 64.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.72
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -369,12 +422,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 60.5
+    contract_quality: 62.3
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 78.9
+    operational_transparency: 73.8
   previous_composite: 67.7
   provenance:
     agentic_access: derived
@@ -391,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -401,11 +454,11 @@ score:
 screenshot: https://apis.io/screenshots/thecompaniesapi/thecompaniesapi-2026-08-17T080431.png
 security:
 - kind: authentication
-  name: Thecompaniesapi Authentication
+  name: The Companies API Authentication
   slug: thecompaniesapi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Thecompaniesapi Domain Security
+  name: The Companies API Domain Security
   slug: thecompaniesapi-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

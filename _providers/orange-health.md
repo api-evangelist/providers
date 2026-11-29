@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://partner-api.orangehealth.in
@@ -150,6 +154,21 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/orange-health-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/orange-health/terms/orange-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orange-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orange-health/privacy/orange-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orange-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orange-health/eligibility/orange-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orange-health-eligibility.yml
 created: '2026-07-17'
 description: Orange Health Labs is an Indian at-home diagnostics laboratory serving Bengaluru, Delhi, Gurgaon, Noida and Hyderabad, offering 60-minute home sample collection and test results within about six hours. Its Partner API (documented on Apiary as the "Partner API Public Order Flow") lets healthcare partners, employers and apps check location serviceability and slots, create home-collection, lab-drop-off and health-camp orders, track order status, reschedule, cancel and add on tests, and pull structured investigation-level test results. Order lifecycle transitions (order.created through order.completed / order.cancelled) are delivered as HMAC-SHA256 signed webhooks. Authentication is an api_key request header.
 image: https://d1wi3p9y2i20go.cloudfront.net/website/homepage/dweb/hero-section/hero-new.webp
@@ -158,14 +177,14 @@ modified: '2026-07-20'
 name: Orange Health
 nav: Providers
 network: true
-overview: 'Orange Health publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Orders API, Results API, Serviceability API, and 1 more. Tagged areas include Company, Mobile, Healthcare, Diagnostics, and Lab Testing.
+overview: 'Orange Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Orders API, Results API, Serviceability API, and 1 more. Tagged areas include Company, Mobile, Healthcare, Diagnostics, and Lab Testing.
 
 
   The Orange Health catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Orange Health''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 15
+  Orange Health''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 14 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -181,9 +200,26 @@ rules:
   slug: orange-health-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.59
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -191,12 +227,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 22.2
+    contract_quality: 23.1
     developer_ergonomics: 29.2
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 23.5
+  previous_composite: 25.6
   provenance:
     conformance: derived
     contracts:
@@ -220,8 +256,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

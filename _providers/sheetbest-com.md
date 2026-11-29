@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.sheetbest.com
@@ -144,6 +148,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/sheetbest/
+- group: other
+  href: https://artifacts.apis.io/sheetbest-com/privacy/sheetbest-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sheetbest-com-privacy-policy.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation is public but no OpenAPI or other machine-readable contract was found despite probing known locations.
@@ -180,12 +189,12 @@ overview: 'sheetbest-com is listed with 1 API on the [APIs.io](https://apis.io/)
   The sheetbest-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sheetbest-com''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
+  sheetbest-com''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, and 17 more developer resources.'
 plans:
-- name: Sheetbest Com Plans Pricing
+- name: sheetbest-com Plans Pricing
   plan_count: 5
   slug: sheetbest-com-plans-pricing
-random_paper: 11
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -201,23 +210,40 @@ rules:
   slug: sheetbest-com-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 36.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.24
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 21.8
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 39.2
+    contract_quality: 23.9
+    developer_ergonomics: 35.7
+    discoverability: 71.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.2
   provenance:
     conformance: derived
     contracts:
@@ -231,10 +257,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -242,11 +268,11 @@ score:
 screenshot: https://apis.io/screenshots/sheetbest-com/sheetbest-com-2026-11-03T143114.png
 security:
 - kind: authentication
-  name: Sheetbest Com Authentication
+  name: sheetbest-com Authentication
   slug: sheetbest-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sheetbest Com Domain Security
+  name: sheetbest-com Domain Security
   slug: sheetbest-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sheetbest-com

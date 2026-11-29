@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://equityzen.com/company/adjucor
+- group: other
+  href: https://artifacts.apis.io/adjucor/privacy/adjucor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adjucor-privacy-policy.yml
 coverage:
   checked: '2026-09-07'
   detail: 'AdjuCor GmbH builds an implantable cardiac support device (reBEAT) in Munich and sells hardware to heart teams, not software to developers: its entire public surface is a seven-page WordPress marketing site (home, technology, team, news, contact, privacy policy) with no developer, docs, portal, API or integration link anywhere in the nav, footer or page source, and that WordPress router answers every non-page path — including a random control path — with the same 2,679-byte "WordPress > Error" page under HTTP 500, so /openapi.json, /swagger.json, /api-docs, /llms.txt, /wp-json/, /?rest_route=/ and every /.well-known/ path are all hard misses; api., docs., developer., developers., portal., app., data. and connect..adjucor.com do not resolve in DNS at all, there is no adjucor GitHub organization (404) and no package named adjucor on npm or PyPI. The one subdomain that does resolve, cloud.adjucor.com, is a login-walled self-hosted Nextcloud 25.0.3 appliance — third-party software
@@ -123,13 +132,24 @@ network: true
 overview: 'AdjuCor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Healthcare, Cardiology, and Heart Failure.
 
 
-  AdjuCor''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 0
+  AdjuCor''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 7.7
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 8.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.45
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -137,7 +157,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -151,15 +171,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 7.7
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -168,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/adjucor/adjucor-2026-10-11T092809.png
 security:
 - kind: domain-security
-  name: Adjucor Domain Security
+  name: AdjuCor Domain Security
   slug: adjucor-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: adjucor

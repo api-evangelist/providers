@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time campground availability data at the campsite level across all public campgrounds Campflare tracks. Developers can query current and upcoming availability, inspect amenities (hookups, facilit
@@ -128,6 +132,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/campflare-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/campflare/terms/campflare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/campflare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/campflare/privacy/campflare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/campflare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/campflare/eligibility/campflare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/campflare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/campflare/ai-preferences/campflare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/campflare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/campflare/data-license/campflare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/campflare-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Campflare's only developer page states "The Campflare API is temporarily invite only. Please reach out to contact@campflare.com for access" and stands in for a reference — there is no operation list, no schema and no machine-readable contract behind it, so every spec probe against campflare.com and the live API host api.campflare.com missed.
@@ -161,7 +190,7 @@ network: true
 overview: 'Campflare is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Campgrounds, Outdoor, Recreation, Availability, and Alerts.
 
 
-  Campflare''s developer surface includes pricing, documentation, FAQ, support, and 15 more developer resources.'
+  Campflare''s developer surface includes pricing, documentation, FAQ, support, and 20 more developer resources.'
 plans:
 - name: Campflare Plans Pricing
   plan_count: 2
@@ -172,10 +201,21 @@ rate_limits:
   name: Campflare Rate Limits
   slug: campflare-rate-limits
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 28.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.7
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -183,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 26.1
+    operational_transparency: 23.8
+  previous_composite: 27.7
   provenance:
     mcp: first-party
   regulatory:
@@ -197,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

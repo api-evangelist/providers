@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Manage charging stations and charge points (EVSE) - registration, status, health, and availability - within the EV Connect charge point management platform. Endpoints and base URL are not publicly doc
@@ -114,7 +118,7 @@ description: EV Connect is an EV charging network and charge-station management 
 finops:
 - has_sources: true
   method: generated
-  name: Ev Connect Finops
+  name: EV Connect Finops
   primary_unit: ''
   service_category: EV Charging and Energy Management
   slug: ev-connect-finops
@@ -125,24 +129,35 @@ modified: '2026-06-21'
 name: EV Connect
 nav: Providers
 network: true
-overview: 'EV Connect publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Stations / Charge Points API, Sessions API, Connectors API, and 3 more. Tagged areas include EV Charging, Charge Point Management, CPMS, Mobility, and Energy.
+overview: 'EV Connect publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Stations / Charge Points API, Sessions API, Connectors API, and 3 more. Tagged areas include EV Charging, Charge Point Management, CPMS, Mobility, and Energy.
 
 
   EV Connect''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Ev Connect Plans Pricing
+- name: EV Connect Plans Pricing
   plan_count: 1
   slug: ev-connect-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Ev Connect Rate Limits
+  name: EV Connect Rate Limits
   slug: ev-connect-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 13.2
+      score: 9.8
+      weight: 0.15
+    base: 21.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.79
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -150,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 29.7
+    contract_quality: 33.2
     developer_ergonomics: 16.2
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 19.3
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 20.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +189,11 @@ score:
 screenshot: https://apis.io/screenshots/ev-connect/ev-connect-2026-07-25T213703.png
 security:
 - kind: domain-security
-  name: Ev Connect Domain Security
+  name: EV Connect Domain Security
   slug: ev-connect-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ev Connect Vulnerability Disclosure
+  name: EV Connect Vulnerability Disclosure
   slug: ev-connect-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ev-connect

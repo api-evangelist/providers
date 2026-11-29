@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HKUST's Azure API Management tenant, operated by the IT Services Office. The gateway is live and callable at hkust.azure-api.net and returns the Azure APIM 401 "missing subscription key" on the two pr
@@ -58,21 +62,25 @@ apis:
   slug: open-data-platform
 - baseURL: https://pathadvisor.ust.hk/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Campus buildings.
   name: Hong Kong University of Science and Technology Buildings API
   slug: hkust-buildings-api
 - baseURL: https://pathadvisor.ust.hk/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Floor plans and their map calibration.
   name: Hong Kong University of Science and Technology Floors API
   slug: hkust-floors-api
 - baseURL: https://pathadvisor.ust.hk/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Named map features with GeoJSON footprints.
   name: Hong Kong University of Science and Technology Nodes API
   slug: hkust-nodes-api
 - baseURL: https://pathadvisor.ust.hk/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Point-of-interest categories.
   name: Hong Kong University of Science and Technology Tags API
   slug: hkust-tags-api
@@ -189,13 +197,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/hkust/privacy/hkust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hkust-privacy-policy.yml
 created: '2026-06-03'
 description: 'The Hong Kong University of Science and Technology (HKUST) is a public research university in Clear Water Bay, Hong Kong SAR. Its programmable footprint is real but small and mostly closed. One API on an HKUST host is public and keyless: the Path Advisor campus wayfinding API at pathadvisor.ust.hk, which serves buildings, calibrated floor plans, point-of-interest categories and named map nodes with GeoJSON footprints, CORS-open and with no key. Beyond it, the IT Services Office runs an Azure API Management gateway and portal — live and callable at hkust.azure-api.net, but every product needs an ITSO account, a subscription request and human approval, and the catalog cannot be enumerated anonymously. DataSpace@HKUST is a Dataverse 6.1 instance HKUST self-hosts on its own domain and network, serving 151 published datasets over the upstream Dataverse Native API; its OAI-PMH provider is switched off. The institution''s most substantial machine-readable assets are not developer
   APIs at all: a Shibboleth SAML identity provider published into eduGAIN through the Hong Kong Access Federation, and HKUST Library''s Crossref membership under DOI prefix 10.14711, with 14,453 registered records. HKUST publishes no OpenAPI, no changelog, no status page and no security.txt for any of it. A previously catalogued API base URL of api.ust.hk does not exist — HKUST''s own authoritative nameservers return NXDOMAIN for that hostname — and has been removed.'
 finops:
 - has_sources: true
   method: generated
-  name: Hkust Finops
+  name: Hong Kong University of Science and Technology Finops
   primary_unit: ''
   service_category: Education
   slug: hkust-finops
@@ -230,21 +243,21 @@ modified: '2026-08-30'
 name: Hong Kong University of Science and Technology
 nav: Providers
 network: true
-overview: 'Hong Kong University of Science and Technology publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buildings API, Floors API, Nodes API, and 6 more. Tagged areas include University, Higher Education, Education, Research, and Hong Kong.
+overview: 'Hong Kong University of Science and Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Buildings API, Floors API, Nodes API, and 6 more. Tagged areas include University, Higher Education, Education, Research, and Hong Kong.
 
 
   The Hong Kong University of Science and Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hong Kong University of Science and Technology''s developer surface includes documentation, API reference, support, authentication, and 21 more developer resources.'
+  Hong Kong University of Science and Technology''s developer surface includes documentation, API reference, support, authentication, and 22 more developer resources.'
 plans:
-- name: Hkust Plans Pricing
+- name: Hong Kong University of Science and Technology Plans Pricing
   plan_count: 2
   slug: hkust-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 3
-  name: Hkust Rate Limits
+  name: Hong Kong University of Science and Technology Rate Limits
   slug: hkust-rate-limits
 rules:
 - authorship: derived
@@ -259,28 +272,39 @@ rules:
     warn: 0
   slug: hkust-path-advisor-rules
 scopes:
-- name: Hkust Scopes
+- name: Hong Kong University of Science and Technology Scopes
   scope_count: 0
   slug: hkust-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.2
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 40.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 56.8
     catalog_earned_first_party: 12.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 3.8
-    contract_quality: 59.2
+    contract_quality: 64.3
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -288,7 +312,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 40.0
+  previous_composite: 41.0
   provenance:
     conformance: first-party
     contracts:
@@ -301,9 +325,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -312,11 +336,11 @@ score:
 screenshot: https://apis.io/screenshots/hkust/hkust-2026-06-20T182813.png
 security:
 - kind: authentication
-  name: Hkust Authentication
+  name: Hong Kong University of Science and Technology Authentication
   slug: hkust-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hkust Domain Security
+  name: Hong Kong University of Science and Technology Domain Security
   slug: hkust-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hkust

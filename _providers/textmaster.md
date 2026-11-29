@@ -15,22 +15,24 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: true
+    consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.textmaster.com
@@ -61,6 +64,7 @@ apis:
   slug: textmaster-authors-api
 - baseURL: https://api.textmaster.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Categories API from TextMaster — 1 operation(s) for categories.
   name: TextMaster Categories API
   slug: textmaster-categories-api
@@ -76,6 +80,7 @@ apis:
   slug: textmaster-documents-api
 - baseURL: https://api.textmaster.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Expertises API from TextMaster — 3 operation(s) for expertises.
   name: TextMaster Expertises API
   slug: textmaster-expertises-api
@@ -91,11 +96,13 @@ apis:
   slug: textmaster-invoices-api
 - baseURL: https://api.textmaster.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Languages API from TextMaster — 1 operation(s) for languages.
   name: TextMaster Languages API
   slug: textmaster-languages-api
 - baseURL: https://api.textmaster.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Locales API from TextMaster — 1 operation(s) for locales.
   name: TextMaster Locales API
   slug: textmaster-locales-api
@@ -275,7 +282,7 @@ description: TextMaster is a French professional translation, proofreading and c
 finops:
 - has_sources: true
   method: derived
-  name: Textmaster Finops
+  name: TextMaster Finops
   primary_unit: ''
   service_category: ''
   slug: textmaster-finops
@@ -286,7 +293,7 @@ modified: '2026-08-17'
 name: TextMaster
 nav: Providers
 network: true
-overview: 'TextMaster publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abilities API, API Templates API, Authors API, and 17 more. Tagged areas include Company, Translation, Localization, Language Services, and Copywriting.
+overview: 'TextMaster publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Abilities API, API Templates API, Authors API, and 17 more. Tagged areas include Company, Translation, Localization, Language Services, and Copywriting.
 
 
   The TextMaster catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -294,13 +301,13 @@ overview: 'TextMaster publishes 20 API contracts indexed on the [APIs.io](https:
 
   TextMaster''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, and 22 more developer resources.'
 plans:
-- name: Textmaster Plans Pricing
+- name: TextMaster Plans Pricing
   plan_count: 0
   slug: textmaster-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Textmaster Rate Limits
+  name: TextMaster Rate Limits
   slug: textmaster-rate-limits
 rules:
 - authorship: generated
@@ -316,15 +323,32 @@ rules:
     warn: 8
   slug: textmaster-rules
 scopes:
-- name: Textmaster Scopes
+- name: TextMaster Scopes
   scope_count: 22
   slug: textmaster-scopes
   summary_line: 22 scopes · authorizationCode
 score:
   band: developing
-  composite: 51.5
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.46
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -332,18 +356,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 14.9
     contract_governance: 31.8
     contract_quality: 53.2
     developer_ergonomics: 75.6
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 51.5
+  previous_composite: 49.5
   provenance:
     conformance: first-party
     contracts:
@@ -359,8 +383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -368,15 +392,15 @@ score:
 screenshot: https://apis.io/screenshots/textmaster/textmaster-2026-09-02T163300.png
 security:
 - kind: authentication
-  name: Textmaster Authentication
+  name: TextMaster Authentication
   slug: textmaster-authentication
   summary_line: oauth2/custom-signature · 2 schemes
 - kind: domain-security
-  name: Textmaster Domain Security
+  name: TextMaster Domain Security
   slug: textmaster-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Textmaster Vulnerability Disclosure
+  name: TextMaster Vulnerability Disclosure
   slug: textmaster-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4

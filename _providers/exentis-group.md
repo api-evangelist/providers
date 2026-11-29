@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -206,6 +210,26 @@ common:
   title: ''
   type: Examples
   url: examples/exentis-group-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/exentis-group/terms/exentis-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exentis-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exentis-group/privacy/exentis-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exentis-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exentis-group/compliance/exentis-group-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exentis-group-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/exentis-group/data-license/exentis-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exentis-group-data-license.yml
 created: '2026-08-12'
 description: 'Exentis Group AG is a Swiss industrial technology company headquartered at Im Stetterfeld 2 in Stetten (canton Aargau), near Zurich, with facilities and subsidiaries in Switzerland, Germany and the United States. It develops and sells the Exentis 3D Screen Printing platform — an additive manufacturing technology that builds parts layer by layer at room temperature through screen printing followed by sintering, with no lasers, no support structures and no rework, reaching wall thicknesses and cavities down to roughly 70 micrometres and producing undercuts and closed cavities. The company positions the platform for industrial series production rather than prototyping: a single production system is marketed as capable of millions of components per year, and in pharmaceuticals the process is used to mass-produce tablets with adjustable, controlled drug-release profiles. Its named market segments are pharma, new energy and ultra-fine industrial structures, in metals, technical ceramics
   and polymers, alongside cleanroom and bioprinting configurations. Exentis holds ISO 9001:2015 certification for its Stetten head office and all German locations, and in Q4 2024 reported roughly USD 22 million in orders for nine production systems shipping to United States customers. It is a manufacturing-equipment vendor, not a software company: it publishes no developer portal, no product API, no SDKs, no pricing and no status page. The only machine-readable API surface on its public host is the WordPress REST API behind www.exentis-group.com, which serves the press room, blog, corporate pages, media library, taxonomies, site search and Polylang language configuration as JSON, read-only without credentials — plus an MCP server endpoint mounted by the WordPress MCP adapter, which is present but returns 401 to anonymous callers.'
@@ -219,36 +243,47 @@ modified: '2026-10-06'
 name: Exentis Group
 nav: Providers
 network: true
-overview: 'Exentis Group publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D Printing, Industrial Manufacturing, Advanced Materials, and Technical Ceramics.
+overview: 'Exentis Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, 3D Printing, Industrial Manufacturing, Advanced Materials, and Technical Ceramics.
 
 
-  Exentis Group''s developer surface includes engineering blog, product news, support, YouTube channel, authentication, code examples, and 28 more developer resources.'
+  Exentis Group''s developer surface includes engineering blog, product news, support, YouTube channel, authentication, code examples, and 32 more developer resources.'
 plans:
 - name: Exentis Group Plans Pricing
   plan_count: 0
   slug: exentis-group-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Exentis Group Rate Limits
   slug: exentis-group-rate-limits
 score:
   band: emerging
-  composite: 21.5
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.2
+      score: 19.7
+      weight: 0.15
+    base: 23.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
-    discoverability: 67.5
+    contract_quality: 7.8
+    developer_ergonomics: 30.4
+    discoverability: 68.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -258,7 +293,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 22.5
+  previous_composite: 24.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -269,9 +304,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

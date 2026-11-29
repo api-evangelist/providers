@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The open source Renovate CLI is a Node.js application distributed via npm and as Docker images on Docker Hub and GitHub Container Registry. It can be run locally, in CI, or as a long-lived self-hosted
@@ -294,14 +298,25 @@ modified: '2026-09-16'
 name: Renovate
 nav: Providers
 network: true
-overview: 'Renovate is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include DependencyUpdates, Developer Tools, Bots, Automation, and Software Supply Chain.
+overview: 'Renovate is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Dependency Updates, Developer Tools, Bots, Automation, and Software Supply Chain.
 
 
   Renovate''s developer surface includes developer portal, documentation, getting-started guide, signup flow, changelog, support, tooling, and 43 more developer resources.'
-random_paper: 14
+random_paper: 16
 score:
   band: thin
-  composite: 28.2
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 27.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.47
   coverage:
     artifact_dirs: 6
     catalog_earned: 40.4
@@ -311,21 +326,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 0.0
-    contract_quality: 13.7
+    contract_quality: 16.3
     developer_ergonomics: 40.5
     discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 28.2
+    operational_transparency: 28.6
+  previous_composite: 27.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -334,16 +350,16 @@ score:
 screenshot: https://apis.io/screenshots/renovate-bot/renovate-bot-2026-06-20T192849.png
 security:
 - kind: domain-security
-  name: Renovate Bot Domain Security
+  name: Renovate Domain Security
   slug: renovate-bot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Renovate Bot Trust Center
+  name: Renovate Trust Center
   slug: renovate-bot-trust-center
   summary_line: trust center published
 slug: renovate-bot
 tags:
-- DependencyUpdates
+- Dependency Updates
 - Developer Tools
 - Bots
 - Automation

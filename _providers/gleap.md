@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 125
+- acting_count: 124
   human_in_the_loop: 0
   name: Gleap Agentic Access
   operation_count: 231
   slug: gleap-agentic-access
-  summary_line: 231 operations · 125 acting
+  summary_line: 231 operations · 124 acting
 api_count: 1
 apis:
 - baseURL: https://api.gleap.io
@@ -210,6 +214,7 @@ apis:
   slug: gleap-user-api
 - baseURL: https://api.gleap.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The AI Models API from Gleap — 1 operation(s) for ai models.
   name: Gleap AI Models API
   slug: gleap-ai-models-api
@@ -502,7 +507,7 @@ modified: '2026-06-13'
 name: Gleap
 nav: Providers
 network: true
-overview: 'Gleap publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI content API, Code API, ContactMemory API, and 30 more. Tagged areas include Customer Feedback, Bug Reporting, In-App Support, Feature Requests, and Roadmaps.
+overview: 'Gleap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including AI content API, Code API, ContactMemory API, and 30 more. Tagged areas include Customer Feedback, Bug Reporting, In-App Support, Feature Requests, and Roadmaps.
 
 
   The Gleap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -516,7 +521,7 @@ plans:
 - name: Gleap Price Estimates
   plan_count: 0
   slug: gleap-price-estimates
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Gleap Rate Limits
@@ -535,9 +540,26 @@ rules:
   slug: gleap-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 41.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 65.3
     catalog_earned_first_party: 12.0
     catalog_gap: 49.8
@@ -545,13 +567,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 56.2
+    contract_quality: 66.5
     developer_ergonomics: 28.6
-    discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 45.8
+    discoverability: 75.0
+    operational_transparency: 21.4
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     contracts:
@@ -565,9 +587,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

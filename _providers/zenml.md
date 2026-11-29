@@ -19,30 +19,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Zenml Agentic Access
+  name: ZenML Agentic Access
   operation_count: 25
   slug: zenml-agentic-access
   summary_line: 25 operations · 7 acting
@@ -419,22 +423,47 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.zenml.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/zenml/terms/zenml-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenml-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenml/privacy/zenml-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenml-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenml/eligibility/zenml-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenml-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zenml/ai-preferences/zenml-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zenml-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenml/data-license/zenml-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zenml-data-license.yml
 created: '2025-02-08'
 description: ZenML is an open-source MLOps and LLMOps framework that unifies machine learning and generative AI workflows through a single orchestration, versioning, and governance layer. It provides a Python SDK, CLI, REST API, and server for managing pipelines, stacks, artifacts, models, and deployments across any infrastructure backend, with 60+ integrations spanning orchestrators, ML frameworks, GenAI tools, cloud storage, and experiment tracking platforms.
 examples:
 - key_count: 2
-  name: Zenml Create Stack Example
+  name: ZenML Create Stack Example
   slug: zenml-create-stack-example
 - key_count: 2
-  name: Zenml Get Pipeline Run Example
+  name: ZenML Get Pipeline Run Example
   slug: zenml-get-pipeline-run-example
 - key_count: 2
-  name: Zenml List Pipelines Example
+  name: ZenML List Pipelines Example
   slug: zenml-list-pipelines-example
 finops:
 - has_sources: true
   method: derived
-  name: Zenml Finops
+  name: ZenML Finops
   primary_unit: ''
   service_category: ''
   slug: zenml-finops
@@ -457,10 +486,10 @@ json_schemas:
   property_count: 6
   slug: zenml-stack
 json_structures:
-- name: Zenml Pipeline Run Structure
+- name: ZenML Pipeline Run Structure
   property_count: 7
   slug: zenml-pipeline-run-structure
-- name: Zenml Pipeline Structure
+- name: ZenML Pipeline Structure
   property_count: 8
   slug: zenml-pipeline-structure
 jsonld:
@@ -480,21 +509,21 @@ modified: '2026-05-19'
 name: ZenML
 nav: Providers
 network: true
-overview: 'ZenML publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Auth API, Deployments API, and 11 more. Tagged areas include Artificial Intelligence, Machine Learning, MLOps, LLMOps, and Pipelines.
+overview: 'ZenML publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Artifacts API, Auth API, Deployments API, and 11 more. Tagged areas include Artificial Intelligence, Machine Learning, MLOps, LLMOps, and Pipelines.
 
 
   The ZenML catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ZenML''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, pricing, engineering blog, and 42 more developer resources.'
+  ZenML''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, pricing, engineering blog, and 47 more developer resources.'
 plans:
-- name: Zenml Plans Pricing
+- name: ZenML Plans Pricing
   plan_count: 1
   slug: zenml-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Zenml Rate Limits
+  name: ZenML Rate Limits
   slug: zenml-rate-limits
 rules:
 - authorship: generated
@@ -522,9 +551,31 @@ rules:
   slug: zenml-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: base
+      contribution: 4.5
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.94
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 8.0
     catalog_gap: 50.5
@@ -532,16 +583,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 13.6
-    contract_quality: 56.2
+    contract_quality: 61.2
     developer_ergonomics: 67.1
     discoverability: 66.7
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 58.6
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     contracts:
@@ -556,8 +607,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -565,11 +616,11 @@ score:
 screenshot: https://apis.io/screenshots/zenml/zenml-2026-06-20T201813.png
 security:
 - kind: authentication
-  name: Zenml Authentication
+  name: ZenML Authentication
   slug: zenml-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Zenml Domain Security
+  name: ZenML Domain Security
   slug: zenml-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zenml

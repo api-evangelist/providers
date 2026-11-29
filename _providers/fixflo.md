@@ -16,7 +16,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 0
@@ -372,6 +375,36 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/Fixflo
+- group: commercial
+  href: https://artifacts.apis.io/fixflo/terms/fixflo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fixflo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fixflo/privacy/fixflo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fixflo-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/fixflo/deprecation/fixflo-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fixflo-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fixflo/eligibility/fixflo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fixflo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fixflo/ai-preferences/fixflo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fixflo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fixflo/data-license/fixflo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fixflo-data-license.yml
 created: '2026-07-26'
 description: Fixflo (a trading name of Tactile Limited, London, United Kingdom, acquired by Aareon in 2021) is a UK repairs, maintenance and compliance management platform for lettings agents, block managers and commercial property managers. Occupiers report issues through a guided fault tree, and Fixflo routes the work to contractors, tracks jobs, service programmes, warranties and invoices, and syncs the resulting records back into the agency CRM. It sits in the post-tenancy operations layer of the UK property value chain rather than the listings layer — the UK has no MLS and no RESO, so there is no industry-mandated machine-readable listing contract here and Fixflo makes no RESO claim. Its API posture is unusually open for the sector in one respect and closed in another. A genuinely public Stoplight developer portal at api-docs.fixflo.com publishes a complete OpenAPI 3.0 description of the v2 API (135 paths, 164 operations, 25 resource tags) that anyone can read and download without logging
   in, but actually calling it is licensed. Every use of the API is subject to the signed Fixflo Application Developer and API Licence Agreement, keys are issued by support after a review of the use case, and the runtime base URL is the customer's own per-tenant subdomain. Read the contract freely; sign an agreement to use it.
@@ -389,13 +422,13 @@ modified: '2026-10-06'
 name: Fixflo
 nav: Providers
 network: true
-overview: 'Fixflo publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agency API, Agent API, Asset API, and 21 more. Tagged areas include Real Estate, United Kingdom, Property Management, PropTech, and Repairs and Maintenance.
+overview: 'Fixflo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agency API, Agent API, Asset API, and 21 more. Tagged areas include Real Estate, United Kingdom, Property Management, PropTech, and Repairs and Maintenance.
 
 
   The Fixflo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fixflo''s developer surface includes authentication, sandbox, documentation, getting-started guide, API reference, engineering blog, support, and 35 more developer resources.'
+  Fixflo''s developer surface includes authentication, sandbox, documentation, getting-started guide, API reference, engineering blog, support, and 41 more developer resources.'
 plans:
 - name: Fixflo Plans Pricing
   plan_count: 5
@@ -403,7 +436,7 @@ plans:
 - name: Fixflo Price Estimates
   plan_count: 0
   slug: fixflo-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Fixflo Rate Limits
@@ -428,9 +461,26 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 52.7
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.29
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -438,12 +488,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 53.6
+    contract_quality: 53.5
     developer_ergonomics: 32.7
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -452,7 +502,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 52.7
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -468,9 +518,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

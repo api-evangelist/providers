@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The ActionIQ Profile API provides real-time access to customer identities, attributes, and audience membership within milliseconds. It powers inbound decisioning use cases such as web personalization '
@@ -160,7 +164,7 @@ description: ActionIQ is an enterprise customer data platform (CDP) that provide
 finops:
 - has_sources: false
   method: generated
-  name: Actioniq Finops
+  name: ActionIQ Finops
   primary_unit: ''
   service_category: ''
   slug: actioniq-finops
@@ -184,17 +188,28 @@ overview: 'ActionIQ is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
   ActionIQ''s developer surface includes documentation, engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Actioniq Plans Pricing
+- name: ActionIQ Plans Pricing
   plan_count: 1
   slug: actioniq-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Actioniq Rate Limits
+  name: ActionIQ Rate Limits
   slug: actioniq-rate-limits
 score:
   band: thin
-  composite: 29.1
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 24.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.98
   coverage:
     artifact_dirs: 15
     catalog_earned: 50.0
@@ -202,15 +217,15 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 10.7
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 28.9
+    operational_transparency: 14.3
+  previous_composite: 27.0
   provenance:
     conformance: first-party
   regulatory:
@@ -219,8 +234,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -229,15 +244,15 @@ score:
 screenshot: https://apis.io/screenshots/actioniq/actioniq-2026-06-20T164035.png
 security:
 - kind: domain-security
-  name: Actioniq Domain Security
+  name: ActionIQ Domain Security
   slug: actioniq-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Actioniq Vulnerability Disclosure
+  name: ActionIQ Vulnerability Disclosure
   slug: actioniq-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Actioniq Trust Center
+  name: ActionIQ Trust Center
   slug: actioniq-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001:2022, ISO/IEC 27701:2019, ISO/IEC 27017:2015, ISO/IEC 27018:2019, PCI DSS v4.0.1, HIPAA, GDPR, NIST CSF, CASA Tier 2, EU AI Act, FIPS 140-2, FIPS 140-3
 slug: actioniq

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -52,31 +56,109 @@ apis:
   baseurl_source: declared
   description: Generate summaries, chapters, sentiment, and entity analysis from transcripts.
   name: Sonix AI Analysis API
+  phrasing_intents:
+  - id: createSummarization
+    intent: Run AI analysis on a transcript
+    question: Can I get a summary, chapters and sentiment analysis of a transcript?
+  - id: getSummarization
+    intent: Get an AI analysis result
+    question: Has my AI analysis job finished?
+  phrasing_ops: 2
   slug: sonix-ai-analysis-api
 - baseURL: https://api.sonix.ai/v1
   baseurl_source: declared
   description: Export transcripts as subtitles, captions, documents, and media burn-ins.
   name: Sonix Exports API
+  phrasing_intents:
+  - id: createMediaExport
+    intent: Export media as MP3, WAV or MP4
+    question: How do I get a plain audio or video file of my media without the transcript?
+  - id: getMediaExport
+    intent: Check a media export job
+    question: Has my media export finished and where do I download it?
+  - id: getTranscriptSrt
+    intent: Export a transcript as SRT
+    question: Can I download the transcript as an SRT subtitle file?
+  - id: getTranscriptVtt
+    intent: Export a transcript as WebVTT
+    question: Is there a WebVTT caption file of my transcript?
+  - id: getTranscriptJson
+    intent: Export a transcript as JSON
+    question: Can I get the transcript with word-level timings and confidence scores as JSON?
+  - id: splitTranscript
+    intent: Split a transcript into subtitles
+    question: How do I split a long transcript into shorter subtitle lines?
+  - id: createVideoBurnIn
+    intent: Burn subtitles into a video
+    question: Can I get a video with the transcript burned into the picture?
+  - id: getVideoBurnIn
+    intent: Check a video burn-in job
+    question: Has my burned-in video finished and where do I download it?
+  phrasing_ops: 8
   slug: sonix-exports-api
 - baseURL: https://api.sonix.ai/v1
   baseurl_source: declared
   description: Organize media into folders.
   name: Sonix Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List transcription folders
+    question: Which folders do I have to organize my media?
+  - id: createFolder
+    intent: Create a folder for media
+    question: How do I create a folder to organize my audio and video files?
+  - id: updateFolder
+    intent: Rename a folder
+    question: Can I rename an existing folder?
+  phrasing_ops: 3
   slug: sonix-folders-api
 - baseURL: https://api.sonix.ai/v1
   baseurl_source: declared
   description: Upload and manage audio and video media files for transcription.
   name: Sonix Media API
+  phrasing_intents:
+  - id: listMedia
+    intent: List media files for transcription
+    question: Which audio and video files have I uploaded for transcription?
+  - id: createMedia
+    intent: Upload audio or video for transcription
+    question: How do I upload a local audio file so Sonix can transcribe it?
+  - id: getMedia
+    intent: Check a media file's transcription status
+    question: Has my uploaded audio file finished being transcribed yet?
+  - id: updateMedia
+    intent: Rename or relabel a media file
+    question: Can I rename an audio file I already uploaded?
+  - id: deleteMedia
+    intent: Permanently delete a media file and transcript
+    question: How do I permanently remove an audio file and its transcript?
+  phrasing_ops: 5
   slug: sonix-media-api
 - baseURL: https://api.sonix.ai/v1
   baseurl_source: declared
   description: Retrieve and edit transcripts produced from media.
   name: Sonix Transcripts API
+  phrasing_intents:
+  - id: getTranscript
+    intent: Get a media file's transcript
+    question: How do I get the plain text transcript of a media file?
+  - id: updateTranscript
+    intent: Edit a media file's transcript
+    question: Can I correct the transcript of a media file after it's processed?
+  phrasing_ops: 2
   slug: sonix-transcripts-api
 - baseURL: https://api.sonix.ai/v1
   baseurl_source: declared
   description: Translate a completed transcript into another language.
   name: Sonix Translations API
+  phrasing_intents:
+  - id: createTranslation
+    intent: Translate a transcript into another language
+    question: How do I translate a completed transcript into Spanish?
+  - id: getTranslation
+    intent: Check a translation's status
+    question: Has the translation of my media into French finished?
+  phrasing_ops: 2
   slug: sonix-translations-api
 artifact_total: 20
 collections:
@@ -172,7 +254,7 @@ modified: '2026-07-11'
 name: Sonix
 nav: Providers
 network: true
-overview: 'Sonix publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Analysis API, Exports API, Folders API, and 3 more. Tagged areas include Audio Transcription, Transcription, Speech-to-Text, Subtitles, and Captions.
+overview: 'Sonix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Analysis API, Exports API, Folders API, and 3 more. Tagged areas include Audio Transcription, Transcription, Speech-to-Text, Subtitles, and Captions.
 
 
   The Sonix catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -183,7 +265,7 @@ plans:
 - name: Sonix Plans Pricing
   plan_count: 8
   slug: sonix-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: Sonix Rate Limits
@@ -203,23 +285,40 @@ rules:
   slug: sonix-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 53.6
+    contract_quality: 58.4
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 35.6
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
@@ -234,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

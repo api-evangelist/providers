@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Amazon Freertos Agentic Access
+  name: Amazon FreeRTOS Agentic Access
   operation_count: 11
   slug: amazon-freertos-agentic-access
   summary_line: 11 operations · 6 acting
@@ -124,7 +128,7 @@ arazzos:
 - description: Read a FreeRTOS software configuration, update its metadata, and confirm the change.
   name: Amazon FreeRTOS Update Software Configuration
   slug: amazon-freertos-update-software-configuration-workflow
-artifact_total: 54
+artifact_total: 55
 collections:
 - collection_type: postman
   name: Amazon FreeRTOS Management API
@@ -142,6 +146,107 @@ collections:
   name: Amazon FreeRTOS Management API
   slug: open-amazon-freertos
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/rules/amazon-freertos-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-freertos-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/rules/amazon-freertos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-freertos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/rules/amazon-freertos-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-freertos-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/vocabulary/amazon-freertos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-freertos-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/data-model/amazon-freertos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-freertos-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/conventions/amazon-freertos-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-freertos-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/lifecycle/amazon-freertos-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-freertos-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/errors/amazon-freertos-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-freertos-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-freertos/conformance/amazon-freertos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-freertos-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-freertos/overlays/amazon-freertos-ota-updates-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-freertos-ota-updates-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/amazon-freertos/llms/amazon-freertos-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-freertos-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-freertos/well-known/amazon-freertos-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-freertos-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-freertos/well-known/amazon-freertos-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-freertos-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-freertos/hosts/amazon-freertos-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-freertos-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-freertos/vendors/amazon-freertos-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-freertos-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-freertos/packages/amazon-freertos-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-freertos-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-freertos/packages/amazon-freertos-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-freertos-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-freertos/plans/amazon-freertos-plans-pricing.yml
   title: ''
@@ -311,23 +416,38 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-freertos-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-freertos/terms/amazon-freertos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-freertos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-freertos/eligibility/amazon-freertos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-freertos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-freertos/ai-preferences/amazon-freertos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-freertos-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon FreeRTOS is an open source, real-time operating system for microcontrollers that makes it easy to program, deploy, secure, connect, and manage small, low-power edge devices. It extends the FreeRTOS kernel with libraries for secure connectivity, over-the-air updates, and more.
 examples:
 - key_count: 5
-  name: Amazon Freertos Device Example
+  name: Amazon FreeRTOS Device Example
   slug: amazon-freertos-device-example
 - key_count: 5
-  name: Amazon Freertos Ota File Example
+  name: Amazon FreeRTOS Ota File Example
   slug: amazon-freertos-ota-file-example
 - key_count: 10
-  name: Amazon Freertos Ota Update Example
+  name: Amazon FreeRTOS Ota Update Example
   slug: amazon-freertos-ota-update-example
 - key_count: 9
-  name: Amazon Freertos Software Configuration Example
+  name: Amazon FreeRTOS Software Configuration Example
   slug: amazon-freertos-software-configuration-example
 - key_count: 2
-  name: Amazon Freertos Tag Example
+  name: Amazon FreeRTOS Tag Example
   slug: amazon-freertos-tag-example
 features:
 - description: Open-source real-time operating system kernel with preemptive multitasking for microcontrollers.
@@ -347,7 +467,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Freertos Finops
+  name: Amazon FreeRTOS Finops
   primary_unit: annual subscription per lts version
   service_category: ''
   slug: amazon-freertos-finops
@@ -370,19 +490,19 @@ json_schemas:
   property_count: 2
   slug: amazon-freertos-tag
 json_structures:
-- name: Amazon Freertos Device Structure
+- name: Amazon FreeRTOS Device Structure
   property_count: 0
   slug: amazon-freertos-device-structure
-- name: Amazon Freertos Ota File Structure
+- name: Amazon FreeRTOS Ota File Structure
   property_count: 0
   slug: amazon-freertos-ota-file-structure
-- name: Amazon Freertos Ota Update Structure
+- name: Amazon FreeRTOS Ota Update Structure
   property_count: 0
   slug: amazon-freertos-ota-update-structure
-- name: Amazon Freertos Software Configuration Structure
+- name: Amazon FreeRTOS Software Configuration Structure
   property_count: 0
   slug: amazon-freertos-software-configuration-structure
-- name: Amazon Freertos Tag Structure
+- name: Amazon FreeRTOS Tag Structure
   property_count: 0
   slug: amazon-freertos-tag-structure
 jsonld:
@@ -395,24 +515,24 @@ modified: '2026-05-19'
 name: Amazon FreeRTOS
 nav: Providers
 network: true
-overview: 'Amazon FreeRTOS publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: OTA Updates API, Software Configurations API, and Tags API. Tagged areas include Amazon Web Services, Embedded Systems, IoT, Microcontrollers, and RTOS.
+overview: 'Amazon FreeRTOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: OTA Updates API, Software Configurations API, and Tags API. Tagged areas include Amazon Web Services, Embedded Systems, IoT, Microcontrollers, and RTOS.
 
 
-  The Amazon FreeRTOS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon FreeRTOS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon FreeRTOS''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 31 more developer resources.'
+  Amazon FreeRTOS''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 55 more developer resources.'
 plans:
-- name: Amazon Freertos Plans Pricing
+- name: Amazon FreeRTOS Plans Pricing
   plan_count: 3
   slug: amazon-freertos-plans-pricing
-- name: Amazon Freertos Price Estimates
+- name: Amazon FreeRTOS Price Estimates
   plan_count: 0
   slug: amazon-freertos-price-estimates
 random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Amazon Freertos Rate Limits
+  name: Amazon FreeRTOS Rate Limits
   slug: amazon-freertos-rate-limits
 rules:
 - authorship: generated
@@ -427,6 +547,18 @@ rules:
     warn: 3
   slug: amazon-freertos-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Amazon FreeRTOS API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-freertos-rules
+- authorship: generated
   effective_rule_count: 76
   extends:
   - spectral:oas
@@ -440,22 +572,44 @@ rules:
   slug: amazon-freertos-spectral-rules
 score:
   band: exemplar
-  composite: 72.4
+  composite: 77.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: 2.81
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 42
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 74.1
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 52.6
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 82.6
+    developer_ergonomics: 72.6
+    discoverability: 85.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -464,22 +618,24 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 71.6
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -487,19 +643,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-freertos/amazon-freertos-2026-06-20T171652.png
 security:
 - kind: authentication
-  name: Amazon Freertos Authentication
+  name: Amazon FreeRTOS Authentication
   slug: amazon-freertos-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Freertos Domain Security
+  name: Amazon FreeRTOS Domain Security
   slug: amazon-freertos-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Freertos Vulnerability Disclosure
+  name: Amazon FreeRTOS Vulnerability Disclosure
   slug: amazon-freertos-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Freertos Trust Center
+  name: Amazon FreeRTOS Trust Center
   slug: amazon-freertos-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-freertos

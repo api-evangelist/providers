@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Veradigm FHIR R4 API provides RESTful access to clinical, demographic, and facility data using the HL7 FHIR R4 standard. It supports 28 FHIR resources including Patient, Condition, Observation, Me
@@ -203,6 +207,26 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/veradigm/refs/heads/main/finops/allscripts-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/veradigm/terms/veradigm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veradigm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veradigm/privacy/veradigm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veradigm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veradigm/eligibility/veradigm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veradigm-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/veradigm/data-license/veradigm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veradigm-data-license.yml
 created: '2026-06-13'
 description: Allscripts, now operating as Veradigm, is a healthcare IT company providing REST and FHIR APIs for EHR data exchange, clinical workflows, patient portal, and practice management integrations. The Veradigm Developer Program (formerly Allscripts Developer Program) offers FHIR R4 APIs covering 28 clinical resources as well as a Unity API for clinical, scheduling, demographic, and practice management functions across Allscripts EHR products.
 finops:
@@ -230,21 +254,21 @@ overview: 'Veradigm (Allscripts) is listed with 3 APIs on the [APIs.io](https://
   The Veradigm (Allscripts) catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Veradigm (Allscripts)''s developer surface includes authentication, sandbox, signup flow, engineering blog, and 28 more developer resources.'
+  Veradigm (Allscripts)''s developer surface includes authentication, sandbox, signup flow, engineering blog, and 32 more developer resources.'
 plans:
 - name: Unity Api Plans
   plan_count: 3
   slug: unity-api-plans
-- name: Veradigm Fhir Plans
+- name: Veradigm (Allscripts) Fhir Plans
   plan_count: 6
   slug: veradigm-fhir-plans
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Unity Api Rate Limits
   slug: unity-api-rate-limits
 - limit_count: 0
-  name: Veradigm Fhir Rate Limits
+  name: Veradigm (Allscripts) Fhir Rate Limits
   slug: veradigm-fhir-rate-limits
 scopes:
 - name: Allscripts Scopes
@@ -253,23 +277,34 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.4
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    base: 47.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.46
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 60.0
     catalog_earned_first_party: 12.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 40.9
+    contract_quality: 46.9
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 49.8
+    operational_transparency: 11.9
+  previous_composite: 50.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -279,9 +314,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,86 +59,219 @@ apis:
   baseurl_source: declared
   description: The Alert Groups API from Chameleon — 2 operation(s) for alert groups.
   name: Chameleon Alert Groups API
+  phrasing_intents:
+  - id: listAlertGroups
+    intent: List alert groups
+    question: Which alert groups exist in my account?
+  - id: getAlertGroup
+    intent: Retrieve an alert group
+    question: How do I look up one alert group by ID?
+  phrasing_ops: 2
   slug: chameleon-alert-groups-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Companies API from Chameleon — 2 operation(s) for companies.
   name: Chameleon Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies
+    question: Which companies have used my product?
+  - id: getCompany
+    intent: Retrieve a company
+    question: How do I look up one company by ID?
+  phrasing_ops: 2
   slug: chameleon-companies-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Deliveries API from Chameleon — 2 operation(s) for deliveries.
   name: Chameleon Deliveries API
+  phrasing_intents:
+  - id: listDeliveries
+    intent: List experience deliveries
+    question: Which in-app experiences have been delivered to users?
+  - id: getDelivery
+    intent: Retrieve an experience delivery
+    question: How do I look up one delivered experience?
+  phrasing_ops: 2
   slug: chameleon-deliveries-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Domains API from Chameleon — 2 operation(s) for domains.
   name: Chameleon Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List domains and environments
+    question: Which domains and environments are configured for my account?
+  - id: getDomain
+    intent: Retrieve a domain
+    question: How do I look up one domain by its ID?
+  phrasing_ops: 2
   slug: chameleon-domains-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Imports API from Chameleon — 2 operation(s) for imports.
   name: Chameleon Imports API
+  phrasing_intents:
+  - id: listImports
+    intent: List data imports
+    question: Which data imports have I run in Chameleon?
+  - id: getImport
+    intent: Get a data import
+    question: How do I check the status of one data import?
+  phrasing_ops: 2
   slug: chameleon-imports-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Interactions API from Chameleon — 2 operation(s) for interactions.
   name: Chameleon Interactions API
+  phrasing_intents:
+  - id: listInteractions
+    intent: List tour interactions
+    question: Which users have interacted with my tours?
+  - id: getInteraction
+    intent: Retrieve a tour interaction
+    question: How do I look up one tour interaction by its ID?
+  phrasing_ops: 2
   slug: chameleon-interactions-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Launchers API from Chameleon — 2 operation(s) for launchers.
   name: Chameleon Launchers API
+  phrasing_intents:
+  - id: listLaunchers
+    intent: List in-app launchers
+    question: Which in-app launchers are configured for my product?
+  - id: getLauncher
+    intent: Retrieve an in-app launcher
+    question: How do I fetch one in-app launcher by ID?
+  phrasing_ops: 2
   slug: chameleon-launchers-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Limit Groups API from Chameleon — 2 operation(s) for limit groups.
   name: Chameleon Limit Groups API
+  phrasing_intents:
+  - id: listLimitGroups
+    intent: List rate limit groups
+    question: Which rate limit groups are configured for my account?
+  - id: getLimitGroup
+    intent: Get a rate limit group
+    question: How do I view one rate limit group?
+  phrasing_ops: 2
   slug: chameleon-limit-groups-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Microsurveys API from Chameleon — 2 operation(s) for microsurveys.
   name: Chameleon Microsurveys API
+  phrasing_intents:
+  - id: listSurveys
+    intent: List microsurveys
+    question: Which microsurveys are set up in my product?
+  - id: getSurvey
+    intent: Retrieve a microsurvey
+    question: What are the settings of one specific survey?
+  phrasing_ops: 2
   slug: chameleon-microsurveys-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Profiles API from Chameleon — 2 operation(s) for profiles.
   name: Chameleon Profiles API
+  phrasing_intents:
+  - id: listProfiles
+    intent: List user profiles
+    question: Which users have profiles in my Chameleon account?
+  - id: getProfile
+    intent: Retrieve a user profile
+    question: How do I look up one user's profile by ID?
+  phrasing_ops: 2
   slug: chameleon-profiles-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Properties API from Chameleon — 2 operation(s) for properties.
   name: Chameleon Properties API
+  phrasing_intents:
+  - id: listProperties
+    intent: List data properties
+    question: What data properties are defined in my Chameleon account?
+  - id: getProperty
+    intent: Get a data property
+    question: How do I look up one data property by its ID?
+  phrasing_ops: 2
   slug: chameleon-properties-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Responses API from Chameleon — 1 operation(s) for responses.
   name: Chameleon Responses API
+  phrasing_intents:
+  - id: listResponses
+    intent: List microsurvey responses
+    question: What responses have users given to my microsurveys?
+  phrasing_ops: 1
   slug: chameleon-responses-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Segments API from Chameleon — 2 operation(s) for segments.
   name: Chameleon Segments API
+  phrasing_intents:
+  - id: listSegments
+    intent: List user segments
+    question: Which user segments are defined in my Chameleon account?
+  - id: getSegment
+    intent: Retrieve a user segment
+    question: How do I look up one user segment by id?
+  phrasing_ops: 2
   slug: chameleon-segments-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Tags API from Chameleon — 2 operation(s) for tags.
   name: Chameleon Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags
+    question: What tags are available for my product?
+  - id: getTag
+    intent: Retrieve a tag
+    question: How do I look up one tag by id?
+  phrasing_ops: 2
   slug: chameleon-tags-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Tooltips API from Chameleon — 2 operation(s) for tooltips.
   name: Chameleon Tooltips API
+  phrasing_intents:
+  - id: listTooltips
+    intent: List in-app tooltips
+    question: Which tooltips are set up in my product?
+  - id: getTooltip
+    intent: Get one in-app tooltip
+    question: How do I view a single tooltip's settings?
+  phrasing_ops: 2
   slug: chameleon-tooltips-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Tours API from Chameleon — 2 operation(s) for tours.
   name: Chameleon Tours API
+  phrasing_intents:
+  - id: listTours
+    intent: List in-app tours
+    question: Which tours are set up in my product?
+  - id: getTour
+    intent: Get an in-app tour
+    question: What steps and settings does a specific tour have?
+  phrasing_ops: 2
   slug: chameleon-tours-api
 - baseURL: https://api.chameleon.io/v3
   baseurl_source: declared
   description: The Webhooks API from Chameleon — 2 operation(s) for webhooks.
   name: Chameleon Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my Chameleon account?
+  - id: getWebhook
+    intent: Retrieve a webhook
+    question: How do I look up one webhook by its ID?
+  phrasing_ops: 2
   slug: chameleon-webhooks-api
 artifact_total: 45
 collections:
@@ -290,7 +427,7 @@ modified: '2026-08-08'
 name: Chameleon
 nav: Providers
 network: true
-overview: 'Chameleon publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Groups API, Companies API, Deliveries API, and 15 more. Tagged areas include Product, In-App Guidance, Onboarding, Surveys, and Analytics.
+overview: 'Chameleon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Alert Groups API, Companies API, Deliveries API, and 15 more. Tagged areas include Product, In-App Guidance, Onboarding, Surveys, and Analytics.
 
 
   The Chameleon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -321,9 +458,20 @@ rules:
   slug: chameleon-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 31.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -331,13 +479,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 50.7
+    contract_quality: 57.3
     developer_ergonomics: 11.9
     discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 32.3
+    operational_transparency: 23.8
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
     contracts:
@@ -350,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

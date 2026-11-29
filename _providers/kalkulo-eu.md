@@ -1,0 +1,239 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Free country‑specific financial calculators for salary, tax, VAT, loans, property and leave across 22 markets.
+  name: Kalkulo Calculators API
+  slug: calculators
+artifact_total: 4
+common:
+- group: auth
+  href: https://artifacts.apis.io/kalkulo-eu/security/kalkulo-eu-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/kalkulo-eu-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/kalkulo-eu/llms/kalkulo-eu-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kalkulo-eu-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/kalkulo-eu/mcp/kalkulo-eu-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kalkulo-eu-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/kalkulo-eu/well-known/kalkulo-eu-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/kalkulo-eu-security.txt
+- group: agent
+  href: https://artifacts.apis.io/kalkulo-eu/well-known/kalkulo-eu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kalkulo-eu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kalkulo-eu/hosts/kalkulo-eu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kalkulo-eu-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kalkulo-eu/vendors/kalkulo-eu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kalkulo-eu-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://kalkulo.eu/en/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kalkulo.eu/en/privacy/
+- group: auth
+  href: https://artifacts.apis.io/kalkulo-eu/security/kalkulo-eu-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/kalkulo-eu-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/kalkulo-eu/security/kalkulo-eu-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kalkulo-eu-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kalkulo.eu/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://kalkulo.eu/en/
+- group: company
+  title: ''
+  type: About
+  url: https://kalkulo.eu/en/about/
+- group: other
+  title: ''
+  type: Methodology
+  url: https://kalkulo.eu/en/methodology/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://kalkulo.eu/en/contact/
+- group: auth
+  href: https://artifacts.apis.io/kalkulo-eu/security/kalkulo-eu-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/kalkulo-eu-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/kalkulo-eu/security/kalkulo-eu-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kalkulo-eu-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kalkulo.eu/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://kalkulo.eu/en/
+- group: company
+  title: ''
+  type: About
+  url: https://kalkulo.eu/en/about/
+- group: other
+  title: ''
+  type: Methodology
+  url: https://kalkulo.eu/en/methodology/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://kalkulo.eu/en/contact/
+created: '2026-11-13'
+description: Kalkulo provides free, country‑specific financial calculators covering salary, tax, VAT, loans, property and leave across 22 European markets. The platform offers over 288 calculators without signup, helping users compute take‑home pay, tax liabilities, mortgage costs and more, with up‑to‑date local rules as of 2026.
+image: https://kalkulo.eu/social-preview.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at kalkulo.eu.
+  name: Kalkulo MCP Server
+  slug: kalkulo-eu-mcp-yml
+modified: '2026-11-13'
+name: Kalkulo
+nav: Providers
+network: true
+overview: 'Kalkulo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Calculators, Salary, Tax, and VAT.
+
+
+  Kalkulo''s developer surface includes documentation and 22 more developer resources.'
+random_paper: 4
+score:
+  band: emerging
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 14.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.88
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.9
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Kalkulo Domain Security
+  slug: kalkulo-eu-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Kalkulo Vulnerability Disclosure
+  slug: kalkulo-eu-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: kalkulo-eu
+tags:
+- Finance
+- Calculators
+- Salary
+- Tax
+- VAT
+website: https://kalkulo.eu/
+---

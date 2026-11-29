@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -114,6 +118,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/securian-financial-group-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/securian-financial-group/terms/securian-financial-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/securian-financial-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/securian-financial-group/privacy/securian-financial-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/securian-financial-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/securian-financial-group/eligibility/securian-financial-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/securian-financial-group-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/securian-financial-group/data-license/securian-financial-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/securian-financial-group-data-license.yml
 created: '2026-04-07'
 description: Securian Financial Group is a Minnesota-based mutual holding company providing life insurance, annuities, retirement plan solutions, investment management, group and workplace benefits, and credit-union and bank insurance programs to individuals, employers and financial institutions. Securian runs production API infrastructure — a Kong gateway at api.securian.com and AWS API Gateway hosts at api.connect.securian.com and api.lifebenefits.com — and markets API integrations through Securian Platform Connect (group benefits, aligned to LIMRA LDEx EOIS and BEM) and FlexTech (embedded payment protection for digital lenders), but publishes no developer portal, no API contract and no SDK. Its only anonymously readable machine-readable document is the OpenID Connect / OAuth 2.0 discovery metadata served by its PingFederate authorization server at sso.securian.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/securian-financial-group.png
@@ -125,7 +149,7 @@ network: true
 overview: 'Securian Financial Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 1000, Financial Services, Insurance, Life Insurance, and Annuities.
 
 
-  Securian Financial Group''s developer surface includes engineering blog, support, authentication, and 13 more developer resources.'
+  Securian Financial Group''s developer surface includes engineering blog, support, authentication, and 17 more developer resources.'
 plans:
 - name: Securian Financial Group Plans Pricing
   plan_count: 0
@@ -146,7 +170,7 @@ press:
 - date: ''
   title: Securian Financial Group
   url: https://www.cuinsight.com/companies/securian-financial-group/
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Securian Financial Group Rate Limits
@@ -158,9 +182,20 @@ scopes:
   summary_line: 7 scopes
 score:
   band: emerging
-  composite: 16.6
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 15.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.55
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -168,7 +203,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -181,7 +216,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.6
+  previous_composite: 17.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -190,9 +225,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

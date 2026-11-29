@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: API documented at Capillary Documentation hub
@@ -182,7 +186,7 @@ overview: 'Capillary Technologies is listed with 5 APIs on the [APIs.io](https:/
 
 
   Capillary Technologies'' developer surface includes sandbox, authentication, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Capillary Technologies Rate Limits
@@ -202,23 +206,40 @@ rules:
   slug: capillary-technologies-rules
 score:
   band: emerging
-  composite: 23.1
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.21
   coverage:
     artifact_dirs: 18
-    catalog_earned: 60.8
+    catalog_earned: 57.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 54.3
+    catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 21.5
-    developer_ergonomics: 29.8
+    contract_quality: 22.1
+    developer_ergonomics: 40.5
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 25.2
+    operational_transparency: 19.0
+  previous_composite: 24.2
   provenance:
     conformance: derived
     contracts:
@@ -232,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

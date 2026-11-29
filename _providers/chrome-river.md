@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.emburse.com/v1
@@ -88,6 +92,7 @@ apis:
   slug: chrome-river-members-api
 - baseURL: https://api.emburse.com/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: The Merchant Categories API from Chrome River — 1 operation(s) for merchant categories.
   name: Chrome River Merchant Categories API
   slug: chrome-river-merchant-categories-api
@@ -116,7 +121,7 @@ apis:
   description: The Transactions API from Chrome River — 2 operation(s) for transactions.
   name: Chrome River Transactions API
   slug: chrome-river-transactions-api
-artifact_total: 34
+artifact_total: 41
 common:
 - group: commercial
   href: https://artifacts.apis.io/chrome-river/plans/chrome-river-plans-pricing.yml
@@ -263,24 +268,45 @@ finops:
   template: false
 image: https://cdn.sanity.io/images/l5mo20ew/production/426919841ea68610738e9779779d780ee71f3dd0-138x24.svg
 json_schemas:
+- name: Answer
+  property_count: 1
+  slug: chrome-river-answer
 - name: APIAccount
   property_count: 13
   slug: chrome-river-apiaccount
+- name: APIAllowance
+  property_count: 14
+  slug: chrome-river-apiallowance
 - name: APICard
   property_count: 22
   slug: chrome-river-apicard
 - name: APICompany
   property_count: 9
   slug: chrome-river-apicompany
+- name: APIMember
+  property_count: 11
+  slug: chrome-river-apimember
 - name: APIRequisition
   property_count: 23
   slug: chrome-river-apirequisition
+- name: APISharedLink
+  property_count: 10
+  slug: chrome-river-apishared-link
+- name: APIShippingAddress
+  property_count: 10
+  slug: chrome-river-apishipping-address
 - name: APIStatementLine
   property_count: 16
   slug: chrome-river-apistatement-line
 - name: APITransaction
   property_count: 28
   slug: chrome-river-apitransaction
+- name: RevokeToken
+  property_count: 4
+  slug: chrome-river-revoke-token
+- name: _Segment
+  property_count: 7
+  slug: chrome-river-segment
 jsonld:
 - class_count: 14
   name: Chrome River Context
@@ -291,7 +317,7 @@ modified: '2026-10-08'
 name: Chrome River
 nav: Providers
 network: true
-overview: 'Chrome River publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Allowances API, Cards API, and 12 more. Tagged areas include Finance, Expense Management, Software-as-a-Service, Enterprise, and Travel.
+overview: 'Chrome River publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Allowances API, Cards API, and 12 more. Tagged areas include Finance, Expense Management, Software-as-a-Service, Enterprise, and Travel.
 
 
   The Chrome River catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -305,7 +331,7 @@ plans:
 - name: Chrome River Price Estimates
   plan_count: 0
   slug: chrome-river-price-estimates
-random_paper: 11
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -321,23 +347,40 @@ rules:
   slug: chrome-river-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 25.6
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 51.2
+    contract_quality: 67.7
+    developer_ergonomics: 30.4
+    discoverability: 78.6
+    operational_transparency: 14.3
+  previous_composite: 50.3
   provenance:
     conformance: derived
     contracts:
@@ -352,10 +395,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

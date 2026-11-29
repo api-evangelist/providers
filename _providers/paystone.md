@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -259,6 +263,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Paystone
+- group: commercial
+  href: https://artifacts.apis.io/paystone/terms/paystone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paystone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paystone/privacy/paystone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paystone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paystone/eligibility/paystone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paystone-eligibility.yml
 created: '2026-07-24'
 description: 'Paystone is a Canadian payment processing and customer-engagement company headquartered in London, Ontario, positioning itself as one of the country''s largest bank-independent payment processors. It sells card-present terminals, online checkout and hosted payment pages, virtual terminals, invoicing, and recurring billing to Canadian small and mid-sized businesses, and layers loyalty, gift-card, and reputation-marketing products on top of the payment rails. Paystone owns DataCandy, a long-standing Canadian gift-card and loyalty platform, and it is DataCandy that carries Paystone''s public, self-serve, documented API surface: a live API Platform (Hydra/JSON-LD) REST API at api.paystone.com covering merchants, clients, contacts, gift/loyalty/ prepaid/promo account types, transactions, member and balance portals, and webhooks, authenticated with JWT bearer tokens and documented through an interactive Swagger UI. Paystone''s core card-acquiring and payment-gateway processing is
   delivered as a merchant product rather than a publicly self-serve developer API, so the honest developer story here is the DataCandy gift-and-loyalty platform API, not a public payments/acquiring API.'
@@ -276,13 +295,13 @@ modified: '2026-10-06'
 name: Paystone
 nav: Providers
 network: true
-overview: 'Paystone publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance Portal API, Client Management API, Contact API, and 11 more. Tagged areas include Payments, Canada, Payment Processing, Acquiring, and Gift Cards.
+overview: 'Paystone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Balance Portal API, Client Management API, Contact API, and 11 more. Tagged areas include Payments, Canada, Payment Processing, Acquiring, and Gift Cards.
 
 
   The Paystone catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Paystone''s developer surface includes engineering blog, authentication, documentation, API reference, pricing, signup flow, and 24 more developer resources.'
+  Paystone''s developer surface includes engineering blog, authentication, documentation, API reference, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Paystone Plans Pricing
   plan_count: 6
@@ -290,7 +309,7 @@ plans:
 - name: Paystone Price Estimates
   plan_count: 0
   slug: paystone-price-estimates
-random_paper: 19
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -306,9 +325,26 @@ rules:
   slug: paystone-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.16
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -316,12 +352,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 58.7
+    contract_quality: 60.5
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +367,7 @@ score:
     - europe
     - north-america
     - united-kingdom-ireland
-  previous_composite: 52.5
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +383,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

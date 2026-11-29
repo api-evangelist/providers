@@ -76,15 +76,15 @@ created: '2025-01-01'
 description: Simple Mail Transfer Protocol (SMTP) is the foundational internet standard for transmitting electronic mail across networks. Defined in RFC 5321 (October 2008), SMTP uses a command-response model over TCP port 25 (or 587 for submission, 465 for SMTPS). It defines commands including EHLO, MAIL FROM, RCPT TO, and DATA, along with a comprehensive set of response codes. SMTP works in conjunction with RFC 5322 (Internet Message Format) which defines the structure of email messages.
 examples:
 - key_count: 4
-  name: Smtp Message Example
+  name: SMTP Message Example
   slug: smtp-message-example
 - key_count: 5
-  name: Smtp Session Example
+  name: SMTP Session Example
   slug: smtp-session-example
 finops:
 - has_sources: false
   method: generated
-  name: Smtp Finops
+  name: SMTP Finops
   primary_unit: request
   service_category: API
   slug: smtp-finops
@@ -98,7 +98,7 @@ json_schemas:
   property_count: 7
   slug: smtp-session
 json_structures:
-- name: Smtp Message Structure
+- name: SMTP Message Structure
   property_count: 0
   slug: smtp-message-structure
 jsonld:
@@ -116,13 +116,13 @@ overview: 'SMTP is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
   The SMTP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Smtp Plans Pricing
+- name: SMTP Plans Pricing
   plan_count: 3
   slug: smtp-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Smtp Rate Limits
+  name: SMTP Rate Limits
   slug: smtp-rate-limits
 rules:
 - authorship: generated
@@ -139,7 +139,7 @@ rules:
 screenshot: https://apis.io/screenshots/smtp/smtp-2026-06-20T194059.png
 security:
 - kind: domain-security
-  name: Smtp Domain Security
+  name: SMTP Domain Security
   slug: smtp-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: smtp

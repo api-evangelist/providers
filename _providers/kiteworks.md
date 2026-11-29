@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 207
   human_in_the_loop: 5
@@ -564,6 +568,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kiteworks-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kiteworks/terms/kiteworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kiteworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kiteworks/privacy/kiteworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kiteworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kiteworks/compliance/kiteworks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kiteworks-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/kiteworks/data-license/kiteworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kiteworks-data-license.yml
 created: '2026-07-17'
 description: Kiteworks operates a Private Data Network (PDN) that unifies secure email, secure file sharing, secure web forms, managed file transfer (MFT), and SFTP behind a single hardened virtual appliance with a common governance, encryption, and audit layer. The platform targets regulated industries — government, defense, healthcare, financial services, legal, manufacturing, and higher education — where sensitive content leaving the organization must be tracked and provably compliant with regimes such as CMMC 2.0, FedRAMP, HIPAA, GDPR, and NIST 800-171. Kiteworks exposes its platform through a versioned REST API (currently v28) covering files, folders, mail, web forms, users, admin, SCIM provisioning, and search across roughly 400 endpoints, plus a PubSub webhook service for real-time event delivery and an Apache-2.0 licensed Model Context Protocol (MCP) server that lets AI assistants operate on Kiteworks content under OAuth 2.1. The company was formerly known as Accellion.
 finops:
@@ -584,18 +608,18 @@ modified: '2026-07-19'
 name: Kiteworks
 nav: Providers
 network: true
-overview: 'Kiteworks publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Admin API, Advanced Forms API, and 38 more. Tagged areas include Company, Secure File Sharing, Managed File Transfer, Secure Email, and Data Governance.
+overview: 'Kiteworks publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Activities API, Admin API, Advanced Forms API, and 38 more. Tagged areas include Company, Secure File Sharing, Managed File Transfer, Secure Email, and Data Governance.
 
 
   The Kiteworks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kiteworks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Kiteworks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Kiteworks Plans Pricing
   plan_count: 2
   slug: kiteworks-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Kiteworks Rate Limits
@@ -620,9 +644,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 67.1
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.59
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
@@ -630,18 +671,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 56.1
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.1
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -658,8 +699,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

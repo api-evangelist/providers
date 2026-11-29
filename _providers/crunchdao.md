@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 144
+- acting_count: 139
   human_in_the_loop: 2
-  name: Crunchdao Agentic Access
+  name: CrunchDAO Agentic Access
   operation_count: 358
   slug: crunchdao-agentic-access
-  summary_line: 358 operations · 144 acting · 2 human-in-the-loop
+  summary_line: 358 operations · 139 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.hub.crunchdao.com
@@ -59,6 +63,7 @@ apis:
   slug: crunchdao-auth-api-key-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The auth API from CrunchDAO — 6 operation(s) for auth.
   name: CrunchDAO Auth API
   slug: crunchdao-auth-api
@@ -79,11 +84,13 @@ apis:
   slug: crunchdao-bounty-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The broadcast API from CrunchDAO — 2 operation(s) for broadcast.
   name: CrunchDAO Broadcast API
   slug: crunchdao-broadcast-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The calendar API from CrunchDAO — 2 operation(s) for calendar.
   name: CrunchDAO Calendar API
   slug: crunchdao-calendar-api
@@ -104,6 +111,7 @@ apis:
   slug: crunchdao-chart-definition-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The competition API from CrunchDAO — 5 operation(s) for competition.
   name: CrunchDAO Competition API
   slug: crunchdao-competition-api
@@ -124,6 +132,7 @@ apis:
   slug: crunchdao-connection-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The country API from CrunchDAO — 4 operation(s) for country.
   name: CrunchDAO Country API
   slug: crunchdao-country-api
@@ -139,6 +148,7 @@ apis:
   slug: crunchdao-crunch-target-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The currency API from CrunchDAO — 1 operation(s) for currency.
   name: CrunchDAO Currency API
   slug: crunchdao-currency-api
@@ -189,6 +199,7 @@ apis:
   slug: crunchdao-legal-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The library API from CrunchDAO — 5 operation(s) for library.
   name: CrunchDAO Library API
   slug: crunchdao-library-api
@@ -209,6 +220,7 @@ apis:
   slug: crunchdao-model-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The news API from CrunchDAO — 5 operation(s) for news.
   name: CrunchDAO News API
   slug: crunchdao-news-api
@@ -219,6 +231,7 @@ apis:
   slug: crunchdao-onboard-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The organizer API from CrunchDAO — 4 operation(s) for organizer.
   name: CrunchDAO Organizer API
   slug: crunchdao-organizer-api
@@ -234,6 +247,7 @@ apis:
   slug: crunchdao-out-of-sample-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The payout API from CrunchDAO — 9 operation(s) for payout.
   name: CrunchDAO Payout API
   slug: crunchdao-payout-api
@@ -259,6 +273,7 @@ apis:
   slug: crunchdao-prediction-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The problem API from CrunchDAO — 3 operation(s) for problem.
   name: CrunchDAO Problem API
   slug: crunchdao-problem-api
@@ -309,6 +324,7 @@ apis:
   slug: crunchdao-runtime-definition-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The season API from CrunchDAO — 3 operation(s) for season.
   name: CrunchDAO Season API
   slug: crunchdao-season-api
@@ -319,6 +335,7 @@ apis:
   slug: crunchdao-season-slice-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The security-credentials API from CrunchDAO — 4 operation(s) for security-credentials.
   name: CrunchDAO Security Credentials API
   slug: crunchdao-security-credentials-api
@@ -359,6 +376,7 @@ apis:
   slug: crunchdao-todo-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The transparency API from CrunchDAO — 1 operation(s) for transparency.
   name: CrunchDAO Transparency API
   slug: crunchdao-transparency-api
@@ -369,6 +387,7 @@ apis:
   slug: crunchdao-upload-api
 - baseURL: https://api.hub.crunchdao.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The user API from CrunchDAO — 7 operation(s) for user.
   name: CrunchDAO User API
   slug: crunchdao-user-api
@@ -611,11 +630,6 @@ collections:
   slug: open-crunchdao-zzz-webhook-api
 common:
 - group: other
-  href: https://artifacts.apis.io/crunchdao/capabilities/crunchdao-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/crunchdao-capability-edges.yml
-- group: other
   href: https://artifacts.apis.io/crunchdao/overlays/crunchdao-tournament-overlay.yaml
   title: ''
   type: Overlay
@@ -713,6 +727,31 @@ common:
   title: ''
   type: Website
   url: https://crunchdao.com
+- group: commercial
+  href: https://artifacts.apis.io/crunchdao/terms/crunchdao-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crunchdao-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crunchdao/privacy/crunchdao-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crunchdao-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crunchdao/eligibility/crunchdao-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crunchdao-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crunchdao/ai-preferences/crunchdao-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crunchdao-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crunchdao/data-license/crunchdao-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crunchdao-data-license.yml
 created: '2026-07-17'
 description: CrunchDAO is a collective-intelligence platform that crowdsources machine-learning models from a global community of data scientists and PhDs to solve forecasting, classification, anomaly-detection and causal-discovery problems across finance, crypto and life sciences. Participants join real-time and structured competitions (Numinous, Falcon, Synth, DataCrunch, ADIA Lab, Broad Institute) on Crunch Hub, submit models with the official crunch-cli, and earn rewards. The Tournament API (api.hub.crunchdao.com) exposes competitions, rounds, phases, leaderboards, projects, submissions and predictions as a versioned REST API secured with API keys and bearer access tokens.
 image: https://crunchdao.com/favicon.ico
@@ -721,13 +760,13 @@ modified: '2026-07-18'
 name: CrunchDAO
 nav: Providers
 network: true
-overview: 'CrunchDAO publishes 70 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, auth:api-key API, Auth API, and 67 more. Tagged areas include Company, Web3, Machine Learning, Data Science, and Competitions.
+overview: 'CrunchDAO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 70 APIs, including Activity API, auth:api-key API, Auth API, and 67 more. Tagged areas include Company, Web3, Machine Learning, Data Science, and Competitions.
 
 
   The CrunchDAO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CrunchDAO''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, support, and 16 more developer resources.'
+  CrunchDAO''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, support, and 20 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -744,9 +783,26 @@ rules:
   slug: crunchdao-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.05
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -754,13 +810,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 41.4
+    contract_quality: 47.1
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 43.7
+    operational_transparency: 19.0
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -776,9 +832,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -786,11 +842,11 @@ score:
 screenshot: https://apis.io/screenshots/crunchdao/crunchdao-2026-07-25T210819.png
 security:
 - kind: authentication
-  name: Crunchdao Authentication
+  name: CrunchDAO Authentication
   slug: crunchdao-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Crunchdao Domain Security
+  name: CrunchDAO Domain Security
   slug: crunchdao-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

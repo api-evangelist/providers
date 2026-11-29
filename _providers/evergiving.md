@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.evergiving.com
@@ -149,6 +153,11 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/evergiving/workspace/evergiving-api
+- group: other
+  href: https://artifacts.apis.io/evergiving/compliance/evergiving-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/evergiving-compliance.yml
 coverage:
   checked: '2026-10-27'
   detail: The Evergiving developer site provides HTML documentation but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files are publicly accessible.
@@ -197,12 +206,12 @@ overview: 'EverGiving is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The EverGiving catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EverGiving''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
+  EverGiving''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Evergiving Plans Pricing
+- name: EverGiving Plans Pricing
   plan_count: 10
   slug: evergiving-plans-pricing
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -217,24 +226,35 @@ rules:
     warn: 1
   slug: evergiving-rules
 score:
-  band: thin
-  composite: 33.3
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 41.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 24.8
-    developer_ergonomics: 25.0
+    contract_quality: 27.6
+    developer_ergonomics: 50.0
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 44.8
+    operational_transparency: 9.5
+  previous_composite: 43.0
   provenance:
     conformance: first-party
     contracts:
@@ -248,21 +268,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/evergiving/evergiving-2026-11-03T131653.png
 security:
 - kind: domain-security
-  name: Evergiving Domain Security
+  name: EverGiving Domain Security
   slug: evergiving-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Evergiving Trust Center
+  name: EverGiving Trust Center
   slug: evergiving-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
 slug: evergiving

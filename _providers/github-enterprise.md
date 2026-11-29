@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
@@ -26,32 +27,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
-  name: Github Enterprise Agentic Access
-  operation_count: 17
+- acting_count: 778
+  human_in_the_loop: 39
+  name: GitHub Enterprise Agentic Access
+  operation_count: 1592
   slug: github-enterprise-agentic-access
-  summary_line: 17 operations · 5 acting
-api_count: 2
+  summary_line: 1592 operations · 778 acting · 39 human-in-the-loop
+api_count: 3
 apis:
 - description: The GitHub Enterprise Cloud GraphQL API at https://api.github.com/graphql (GitHub Enterprise Server serves it at https://{hostname}/api/graphql). The public schema SDL is published by GitHub at docs.g
   name: GitHub Enterprise Cloud GraphQL API
@@ -86,11 +91,13 @@ apis:
   slug: github-enterprise-scim-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Users API from GitHub Enterprise — 2 operation(s) for users.
   name: GitHub Enterprise Users API
   slug: github-enterprise-users-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Activity APIs provide access to notifications, subscriptions, and timelines.
   name: GitHub Enterprise Activity API
   slug: github-enterprise-activity-api
@@ -151,6 +158,7 @@ apis:
   slug: github-enterprise-code-security-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Insight into codes of conduct for your communities.
   name: GitHub Enterprise Codes Of Conduct API
   slug: github-enterprise-codes-of-conduct-api
@@ -186,6 +194,7 @@ apis:
   slug: github-enterprise-dependency-graph-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: List emojis available to use on GitHub.
   name: GitHub Enterprise Emojis API
   slug: github-enterprise-emojis-api
@@ -206,6 +215,7 @@ apis:
   slug: github-enterprise-enterprise-teams-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: View, modify your gists.
   name: GitHub Enterprise Gists API
   slug: github-enterprise-gists-api
@@ -216,6 +226,7 @@ apis:
   slug: github-enterprise-git-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: View gitignore templates
   name: GitHub Enterprise Gitignore API
   slug: github-enterprise-gitignore-api
@@ -231,6 +242,7 @@ apis:
   slug: github-enterprise-interactions-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: View various OSS licenses.
   name: GitHub Enterprise Licenses API
   slug: github-enterprise-licenses-api
@@ -246,6 +258,7 @@ apis:
   slug: github-enterprise-merge-queue-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints that give information about the API.
   name: GitHub Enterprise Meta API
   slug: github-enterprise-meta-api
@@ -261,6 +274,7 @@ apis:
   slug: github-enterprise-oidc-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Interact with organizations.
   name: GitHub Enterprise Orgs API
   slug: github-enterprise-orgs-api
@@ -286,6 +300,7 @@ apis:
   slug: github-enterprise-pulls-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Check your current rate limit status.
   name: GitHub Enterprise Rate Limit API
   slug: github-enterprise-rate-limit-api
@@ -296,6 +311,7 @@ apis:
   slug: github-enterprise-reactions-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Interact with GitHub Repos.
   name: GitHub Enterprise Repos API
   slug: github-enterprise-repos-api
@@ -311,6 +327,7 @@ apis:
   slug: github-enterprise-secret-scanning-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage security advisories.
   name: GitHub Enterprise Security Advisories API
   slug: github-enterprise-security-advisories-api
@@ -324,22 +341,7 @@ apis:
   description: Interact with GitHub Teams.
   name: GitHub Enterprise Teams API
   slug: github-enterprise-teams-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Organizations API from GitHub Enterprise — 1 operation(s) for organizations.
-  name: GitHub Enterprise Organizations API
-  slug: github-enterprise-organizations-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Pull Requests API from GitHub Enterprise — 1 operation(s) for pull requests.
-  name: GitHub Enterprise Pull Requests API
-  slug: github-enterprise-pull-requests-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Repositories API from GitHub Enterprise — 2 operation(s) for repositories.
-  name: GitHub Enterprise Repositories API
-  slug: github-enterprise-repositories-api
-artifact_total: 91
+artifact_total: 99
 asyncapis:
 - description: ''
   name: Github Enterprise Webhooks
@@ -376,6 +378,21 @@ collections:
   name: GitHub Enterprise Cloud REST API
   slug: open-github-enterprise
 common:
+- group: operate
+  href: https://artifacts.apis.io/github-enterprise/changelog/github-enterprise-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/github-enterprise-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/github-enterprise/scopes/github-enterprise-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/github-enterprise-scopes.yml
+- group: other
+  href: https://artifacts.apis.io/github-enterprise/overlays/github-enterprise-activity-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/github-enterprise-activity-api-certification-overlay.yaml
 - group: operate
   href: https://artifacts.apis.io/github-enterprise/rate-limits/github-enterprise-rate-limits.yml
   title: ''
@@ -524,6 +541,14 @@ common:
   url: https://github.blog/feed/
 created: '2026-05-11'
 description: 'GitHub Enterprise is GitHub''s offering for organizations that need advanced security, compliance, identity, and scale on top of the GitHub platform. It ships in two flavors: GitHub Enterprise Cloud, a hosted multi-tenant service on api.github.com with enterprise-managed users and SAML SSO; and GitHub Enterprise Server (GHES), a self-hosted appliance with the same REST and GraphQL APIs served from a customer''s domain at /api/v3 and /api/graphql. Both expose the full GitHub REST API for repositories, issues, pull requests, actions, packages, advanced security, audit log, SCIM, and admin operations, authenticated with personal access tokens or GitHub App tokens.'
+finops:
+- has_sources: true
+  method: derived
+  name: GitHub Enterprise Finops
+  primary_unit: seat
+  service_category: ''
+  slug: github-enterprise-finops
+  template: false
 graphqls:
 - description: Hosted GitHub Enterprise Cloud REST API. Provides full access to repositories, issues, pull requests, GitHub Actions, packages, code scanning, secret scanning, Dependabot, audit log, SCIM provisioning
   name: GitHub Enterprise GraphQL API
@@ -533,9 +558,18 @@ json_schemas:
 - name: App Permissions
   property_count: 60
   slug: github-enterprise-app-permissions
+- name: audit-log-event
+  property_count: 43
+  slug: github-enterprise-audit-log-event
 - name: CodeScanningAlert
   property_count: 4
   slug: github-enterprise-code-scanning-alert
+- name: Enterprise Security Analysis Settings
+  property_count: 8
+  slug: github-enterprise-enterprise-security-analysis-settings
+- name: Enterprise Token Inventory Item
+  property_count: 30
+  slug: github-enterprise-enterprise-token-inventory-item
 - name: Full Repository
   property_count: 105
   slug: github-enterprise-full-repository
@@ -551,12 +585,30 @@ json_schemas:
 - name: Organization
   property_count: 6
   slug: github-enterprise-organization
+- name: OSV Vulnerability
+  property_count: 11
+  slug: github-enterprise-osv-vulnerability
 - name: PullRequest
   property_count: 8
   slug: github-enterprise-pull-request
+- name: Push rule bypass request
+  property_count: 15
+  slug: github-enterprise-push-rule-bypass-request
 - name: Repository
   property_count: 98
   slug: github-enterprise-repository
+- name: scim-enterprise-group-list
+  property_count: 5
+  slug: github-enterprise-scim-enterprise-group-list
+- name: SCIM User List
+  property_count: 5
+  slug: github-enterprise-scim-user-list
+- name: SCIM /Users
+  property_count: 14
+  slug: github-enterprise-scim-user
+- name: Server Statistics Proxy Endpoint
+  property_count: 0
+  slug: github-enterprise-server-statistics
 - name: Team Repository
   property_count: 89
   slug: github-enterprise-team-repository
@@ -583,54 +635,76 @@ modified: '2026-11-05'
 name: GitHub Enterprise
 nav: Providers
 network: true
-overview: 'GitHub Enterprise publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Code Scanning API, Admin API, and 55 more. Tagged areas include Version Control, DevOps, CI/CD, Code Hosting, and Enterprise.
+overview: 'GitHub Enterprise publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Actions API, Code Scanning API, Admin API, and 52 more. Tagged areas include Version Control, DevOps, CI/CD, Code Hosting, and Enterprise.
 
 
   The GitHub Enterprise catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GitHub Enterprise''s developer surface includes CLI, authentication, documentation, pricing, signup flow, engineering blog, and 25 more developer resources.'
+  GitHub Enterprise''s developer surface includes changelog, CLI, authentication, documentation, pricing, signup flow, engineering blog, and 27 more developer resources.'
 plans:
-- name: Github Enterprise Plans Pricing
+- name: GitHub Enterprise Plans Pricing
   plan_count: 3
   slug: github-enterprise-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 10
-  name: Github Enterprise Rate Limits
+  name: GitHub Enterprise Rate Limits
   slug: github-enterprise-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 113
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: GitHub Enterprise API Rules
-  rule_count: 72
+  rule_count: 64
   severity_counts:
-    error: 45
+    error: 41
     hint: 0
-    info: 7
-    warn: 20
+    info: 4
+    warn: 19
   slug: github-enterprise-rules
+scopes:
+- name: GitHub Enterprise Scopes
+  scope_count: 20
+  slug: github-enterprise-scopes
+  summary_line: 20 scopes
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 64.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 57.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.19
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 86.8
+    artifact_dirs: 40
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 25.7
+  delta: 1.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 75.2
+    contract_quality: 76.0
     developer_ergonomics: 38.1
-    discoverability: 71.7
-    operational_transparency: 65.8
-  previous_composite: 27.6
+    discoverability: 80.0
+    operational_transparency: 73.8
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -638,28 +712,28 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 56
+      total: 112
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/github-enterprise/github-enterprise-2026-06-20T181846.png
 security:
 - kind: authentication
-  name: Github Enterprise Authentication
+  name: GitHub Enterprise Authentication
   slug: github-enterprise-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Github Enterprise Domain Security
+  name: GitHub Enterprise Domain Security
   slug: github-enterprise-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: github-enterprise

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: High-throughput read/stream API over the Injective chain and exchange data, exposed via gRPC, gRPC-web, and REST plus a Chain Stream WebSocket. Provides accounts, auctions, spot and derivative markets
@@ -179,6 +183,21 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://injective.com/dev
+- group: commercial
+  href: https://artifacts.apis.io/injective/terms/injective-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/injective-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/injective/privacy/injective-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/injective-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/injective/eligibility/injective-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/injective-eligibility.yml
 created: '2026-07-17'
 description: Injective is a Layer 1 blockchain purpose-built for Web3 finance, enabling users, institutions, and AI agents to trade, tokenize, and transact on-chain with native financial primitives including an on-chain central-limit order book, derivatives (perpetuals, expiry and pre-launch futures, options), spot markets, real-world-asset tokenization, stablecoins, and near-zero-fee payments with instant finality. Developers integrate through the Injective Chain LCD/REST API, a high-throughput Indexer API (gRPC, gRPC-web, and REST), a Chain Stream WebSocket for real-time market and account events, first-party SDKs in TypeScript, Python, Go, Rust, and CosmWasm, the injectived CLI, an official Model Context Protocol (MCP) server, and a suite of packaged Agent Skills for AI-driven trading and integration.
 image: https://github.com/InjectiveLabs.png
@@ -197,27 +216,38 @@ overview: 'Injective is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Injective catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Injective''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, changelog, and 20 more developer resources.'
-random_paper: 1
+  Injective''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, changelog, and 23 more developer resources.'
+random_paper: 25
 score:
   band: developing
-  composite: 41.4
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 43.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.83
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 81.0
+    developer_ergonomics: 85.7
     discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 40.8
+    operational_transparency: 26.2
+  previous_composite: 42.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -227,9 +257,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

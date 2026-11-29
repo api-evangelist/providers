@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Jefferson Health Agentic Access
-  operation_count: 21
+  operation_count: 19
   slug: jefferson-health-agentic-access
-  summary_line: 21 operations
+  summary_line: 19 operations
 api_count: 1
 apis:
 - description: The legacy Thomas Jefferson University Hospital DSTU2 FHIR endpoint listed in Epic's public R4 endpoint registry under the organization "Jefferson Health". It remains available for backward compatibil
@@ -63,46 +67,55 @@ apis:
   slug: myjeffersonhealth-mychart
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The technical details of an endpoint that can be used for electronic services.
   name: Jefferson Health Endpoint API
   slug: jefferson-health-endpoint-api
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Details and position information for a physical place.
   name: Jefferson Health Location API
   slug: jefferson-health-location-api
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
+  conformant_ops: 0
   description: A formally or informally recognized grouping of people or organizations.
   name: Jefferson Health Organization API
   slug: jefferson-health-organization-api
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
+  conformant_ops: 0
   description: A person who is directly or indirectly involved in the provisioning of healthcare.
   name: Jefferson Health Practitioner API
   slug: jefferson-health-practitioner-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
+  conformant_ops: 0
   description: The OrganizationAffiliation FHIR resource type
   name: Jefferson Health Organization Affiliation API
   slug: jefferson-health-organizationaffiliation-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
+  conformant_ops: 0
   description: Server-level operations
   name: Jefferson Health System Level Operations API
   slug: jefferson-health-system-level-operations-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
+  conformant_ops: 0
   description: The HealthcareService FHIR resource type
   name: Jefferson Health Healthcare Service API
   slug: jefferson-health-healthcare-service-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
+  conformant_ops: 0
   description: The InsurancePlan FHIR resource type
   name: Jefferson Health Insurance Plan API
   slug: jefferson-health-insurance-plan-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
+  conformant_ops: 0
   description: The PractitionerRole FHIR resource type
   name: Jefferson Health Practitioner Role API
   slug: jefferson-health-practitioner-role-api
@@ -414,6 +427,21 @@ common:
   title: ''
   type: Compliance
   url: https://www.jeffersonhealth.org/about-us/corporate-compliance
+- group: commercial
+  href: https://artifacts.apis.io/jefferson-health/terms/jefferson-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jefferson-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jefferson-health/privacy/jefferson-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jefferson-health-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/jefferson-health/data-license/jefferson-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jefferson-health-data-license.yml
 created: '2026-05-23'
 description: Jefferson Health is a multi-state nonprofit academic health system based in Philadelphia, Pennsylvania, operating more than 30 hospitals and over 700 care sites across eastern Pennsylvania and southern New Jersey as the clinical arm of the broader Jefferson enterprise that also includes Thomas Jefferson University and Jefferson Health Plans (formerly Health Partners Plans). Its patient-facing electronic health record runs on Epic and is branded as MyJeffersonHealth / MyChart, with a CMS-mandated HL7 FHIR R4 API published at fhir.jefferson.edu/FHIRProxy/api/FHIR/R4 that exposes USCDI-aligned clinical resources to third-party patient-access applications via SMART on FHIR and OAuth 2.0. Jefferson Health Plans separately exposes CARIN-aligned Patient Access and Da Vinci Plan-Net Provider Directory FHIR APIs powered by Smile CDR for its insurance members and the public.
 examples:
@@ -474,18 +502,18 @@ modified: '2026-08-15'
 name: Jefferson Health
 nav: Providers
 network: true
-overview: 'Jefferson Health publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Endpoint API, Location API, Organization API, and 9 more. Tagged areas include Academic Medical Center, CARIN Blue Button, CMS Interoperability, Cures Act, and Da Vinci Plan-Net.
+overview: 'Jefferson Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Endpoint API, Location API, Organization API, and 9 more. Tagged areas include Academic Medical Center, CARIN Blue Button, CMS Interoperability, Cures Act, and Da Vinci Plan-Net.
 
 
   The Jefferson Health catalog on APIs.io includes 1 JSON-LD context and 4 Spectral governance rulesets.
 
 
-  Jefferson Health''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, product news, and 48 more developer resources.'
+  Jefferson Health''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, product news, and 51 more developer resources.'
 plans:
 - name: Jefferson Health Plans Pricing
   plan_count: 4
   slug: jefferson-health-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Jefferson Health Rate Limits
@@ -546,21 +574,32 @@ scopes:
 score:
   band: strong
   composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    base: 54.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.52
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 58.4
+    contract_quality: 63.0
     developer_ergonomics: 58.9
-    discoverability: 74.1
-    operational_transparency: 10.5
+    discoverability: 75.0
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -568,7 +607,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.2
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -584,9 +623,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -624,7 +663,7 @@ tags:
 - HL7
 - Healthcare
 - Hospital System
-- MyChart
+- My Chart
 - OAuth
 - Patient Access
 - Provider Directory

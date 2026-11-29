@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -115,6 +119,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/airvine-llms.txt
+- group: other
+  href: https://artifacts.apis.io/airvine/privacy/airvine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airvine-privacy-policy.yml
 coverage:
   checked: '2026-09-19'
   detail: The public WaveTunnel user manual lists an "Open API" and SNMP management interface and the WaveCore configuration guide describes a per-device RESTAPI Authentication Key, but both refer readers to separate "API/SNMP documents" that are absent from the public Technical Documentation page, whose only other document channel is the partner portal login at partner.airvine.com; airvine.com/api, /docs and /openapi.json all 404 and no developer, docs or api subdomain resolves.
@@ -148,13 +157,24 @@ network: true
 overview: 'Airvine is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wireless Networking, Networking Hardware, Telecommunications, and Millimeter Wave.
 
 
-  Airvine''s developer surface includes documentation, support, engineering blog, release notes, and 14 more developer resources.'
-random_paper: 6
+  Airvine''s developer surface includes documentation, support, engineering blog, release notes, and 15 more developer resources.'
+random_paper: 22
 score:
-  band: emerging
-  composite: 11.3
+  band: minimal
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.56
+      facet: regulatory
+      mean: 20.4
+      score: 3.3
+      weight: 0.15
+    base: 13.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.9
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -162,21 +182,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 56.3
-    operational_transparency: 15.8
-  previous_composite: 11.3
+    discoverability: 57.1
+    operational_transparency: 14.3
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

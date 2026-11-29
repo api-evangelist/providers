@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 188
-  human_in_the_loop: 11
-  name: A2Awire Com Agentic Access
-  operation_count: 393
+  human_in_the_loop: 9
+  name: a2awire-com Agentic Access
+  operation_count: 397
   slug: a2awire-com-agentic-access
-  summary_line: 393 operations · 188 acting · 11 human-in-the-loop
+  summary_line: 397 operations · 188 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - description: API for agent inbox, payments, and marketplace operations.
@@ -353,6 +357,11 @@ apis:
 artifact_total: 70
 common:
 - group: agent
+  href: https://artifacts.apis.io/a2awire-com/mcp/a2awire-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/a2awire-com-hosted-mcp.yml
+- group: agent
   href: https://artifacts.apis.io/a2awire-com/agentic-access/a2awire-com-agentic-access.yml
   title: ''
   type: AgenticAccess
@@ -468,6 +477,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://a2awire.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/a2awire-com/terms/a2awire-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a2awire-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a2awire-com/privacy/a2awire-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a2awire-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a2awire-com/eligibility/a2awire-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a2awire-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a2awire-com/ai-preferences/a2awire-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a2awire-com-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -494,14 +523,14 @@ modified: '2026-10-29'
 name: a2awire-com
 nav: Providers
 network: true
-overview: 'a2awire-com publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agents API, API Keys API, and 58 more. Tagged areas include Artificial Intelligence, AgentEconomy, Commerce, TrustLayer, and Platform.
+overview: 'a2awire-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including A2a API, Agents API, API Keys API, and 58 more. Tagged areas include Artificial Intelligence, Agent Economy, Commerce, TrustLayer, and Platform.
 
 
   The a2awire-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  a2awire-com''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, engineering blog, and 19 more developer resources.'
-random_paper: 15
+  a2awire-com''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, engineering blog, and 24 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -517,29 +546,46 @@ rules:
   slug: a2awire-com-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 45.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 49.9
-    developer_ergonomics: 29.2
-    discoverability: 73.2
-    operational_transparency: 7.9
+    contract_quality: 56.3
+    developer_ergonomics: 44.6
+    discoverability: 75.0
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -548,28 +594,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 60
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 77.8
+    score: 50.0
 screenshot: https://apis.io/screenshots/a2awire-com/a2awire-com-2026-11-03T120141.png
 security:
 - kind: authentication
-  name: A2Awire Com Authentication
+  name: a2awire-com Authentication
   slug: a2awire-com-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: A2Awire Com Domain Security
+  name: a2awire-com Domain Security
   slug: a2awire-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
@@ -585,7 +631,7 @@ skills:
 slug: a2awire-com
 tags:
 - Artificial Intelligence
-- AgentEconomy
+- Agent Economy
 - Commerce
 - TrustLayer
 - Platform

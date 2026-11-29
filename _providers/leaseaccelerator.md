@@ -18,26 +18,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
@@ -270,12 +274,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/leaseaccelerator/compliance/leaseaccelerator-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/leaseaccelerator-compliance.yml
 created: '2026-07-17'
 description: LeaseAccelerator is an enterprise lease lifecycle automation platform for equipment and real estate leases, now part of insightsoftware. It combines lease accounting, lease administration, and asset lifecycle intelligence in a single purpose-built platform, automating compliance with ASC 842, IFRS 16, and GASB 87 through a full lease sub-ledger that protects the general ledger, automated classification and booking, roll-forward analytics with drill-down transparency, and deep ERP integrations. The platform exposes a SAML2-secured API that combines REST-addressed operations with XML Remote Procedure Call payloads, covering portfolio and deal import, asset and event recording, master and reference data synchronization, disbursements and FX rates, report generation and retrieval, search across deals, assets and contacts, and Single Sign-On user provisioning.
 finops:
 - has_sources: true
   method: derived
-  name: Leaseaccelerator Finops
+  name: LeaseAccelerator Finops
   primary_unit: ''
   service_category: ''
   slug: leaseaccelerator-finops
@@ -286,18 +295,18 @@ modified: '2026-07-19'
 name: LeaseAccelerator
 nav: Providers
 network: true
-overview: 'LeaseAccelerator publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Events API, Financials API, and 6 more. Tagged areas include Company, Lease Accounting, Lease Administration, Financial Reporting, and Enterprise Software.
+overview: 'LeaseAccelerator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Documents API, Events API, Financials API, and 6 more. Tagged areas include Company, Lease Accounting, Lease Administration, Financial Reporting, and Enterprise Software.
 
 
   The LeaseAccelerator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LeaseAccelerator''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  LeaseAccelerator''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Leaseaccelerator Plans Pricing
+- name: LeaseAccelerator Plans Pricing
   plan_count: 0
   slug: leaseaccelerator-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -313,9 +322,26 @@ rules:
   slug: leaseaccelerator-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.74
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -323,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 49.7
+    contract_quality: 56.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 51.7
+    operational_transparency: 35.7
+  previous_composite: 50.7
   provenance:
     conformance: first-party
     contracts:
@@ -350,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -360,15 +386,15 @@ score:
 screenshot: https://apis.io/screenshots/leaseaccelerator/leaseaccelerator-2026-07-25T224805.png
 security:
 - kind: authentication
-  name: Leaseaccelerator Authentication
+  name: LeaseAccelerator Authentication
   slug: leaseaccelerator-authentication
   summary_line: saml2/session-token · 1 scheme
 - kind: domain-security
-  name: Leaseaccelerator Domain Security
+  name: LeaseAccelerator Domain Security
   slug: leaseaccelerator-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Leaseaccelerator Trust Center
+  name: LeaseAccelerator Trust Center
   slug: leaseaccelerator-trust-center
   summary_line: SOC 2 Type 2, SOC 1 Type 2, ISO 27001, ISO 9001
 skill_count: 4

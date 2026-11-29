@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Unified in-process library API (fetchTicker, fetchOrderBook, createOrder, fetchBalance, etc.) across 100+ exchanges. Not an HTTP service; exchange REST/WebSocket endpoints belong to each exchange.
@@ -147,10 +151,21 @@ overview: 'CCXT is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   CCXT''s developer surface includes support, getting-started guide, documentation, SDKs, CLI, changelog, and 12 more developer resources.'
-random_paper: 2
+random_paper: 18
 score:
   band: emerging
-  composite: 14.9
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 20.6
+      score: 5.6
+      weight: 0.15
+    base: 23.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.87
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -158,24 +173,25 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
-    discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 20.2
+    developer_ergonomics: 59.5
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 20.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 5.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -183,7 +199,7 @@ score:
 screenshot: https://apis.io/screenshots/ccxt/ccxt-2026-11-03T123544.png
 security:
 - kind: domain-security
-  name: Ccxt Domain Security
+  name: CCXT Domain Security
   slug: ccxt-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ccxt

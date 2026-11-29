@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 56.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 287
   human_in_the_loop: 0
-  name: Assetlab Ca Agentic Access
+  name: AssetLab Agentic Access
   operation_count: 501
   slug: assetlab-ca-agentic-access
   summary_line: 501 operations · 287 acting
@@ -548,7 +552,7 @@ apis:
   description: The Floor Plans API from AssetLab — 6 operation(s) for floor plans.
   name: AssetLab Floor Plans API
   slug: assetlab-ca-floor-plans-api
-artifact_total: 117
+artifact_total: 177
 asyncapis:
 - description: ''
   name: Assetlab Ca Webhooks
@@ -723,19 +727,226 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://assetlab.ca/privacy
+- group: commercial
+  href: https://artifacts.apis.io/assetlab-ca/terms/assetlab-ca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/assetlab-ca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/assetlab-ca/privacy/assetlab-ca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/assetlab-ca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/assetlab-ca/compliance/assetlab-ca-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/assetlab-ca-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/assetlab-ca/eligibility/assetlab-ca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/assetlab-ca-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/assetlab-ca/ai-preferences/assetlab-ca-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/assetlab-ca-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/assetlab-ca/data-license/assetlab-ca-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/assetlab-ca-data-license.yml
 created: '2026-11-01'
 description: AssetLab is a Vancouver‑based CMMS and asset management platform that unifies computer‑maintenance‑management, capital planning, and operational workflows into a single Canadian SaaS solution. Built by an asset manager who experienced spreadsheet chaos, AssetLab provides condition scoring, risk rating, and financial tracking for facilities ranging from rooftop units to underground sewer mains. The platform enables teams to view the same numbers for both operational and funding perspectives, reducing manual data copying and improving maintenance scheduling, budgeting, and compliance.
 image: https://assetlab.ca/api/og?title=CMMS%20%26%20Asset%20Management%20Platform&sub=Work%20orders%2C%20preventive%20maintenance%2C%20and%2020-year%20capital%20planning%20-%20built%20in%20Canada.
 json_schemas:
+- name: AssetBettermentCreate
+  property_count: 9
+  slug: assetlab-ca-asset-betterment-create
+- name: AssetBetterment
+  property_count: 13
+  slug: assetlab-ca-asset-betterment
+- name: AssetBettermentUpdate
+  property_count: 4
+  slug: assetlab-ca-asset-betterment-update
+- name: AssetCommentCreate
+  property_count: 2
+  slug: assetlab-ca-asset-comment-create
+- name: AssetComment
+  property_count: 7
+  slug: assetlab-ca-asset-comment
+- name: AssetCommentUpdate
+  property_count: 1
+  slug: assetlab-ca-asset-comment-update
+- name: AssetConditionAssessmentCreate
+  property_count: 9
+  slug: assetlab-ca-asset-condition-assessment-create
+- name: AssetConditionAssessment
+  property_count: 15
+  slug: assetlab-ca-asset-condition-assessment
+- name: AssetConditionAssessmentUpdate
+  property_count: 8
+  slug: assetlab-ca-asset-condition-assessment-update
+- name: AssetCostCreate
+  property_count: 13
+  slug: assetlab-ca-asset-cost-create
+- name: AssetCost
+  property_count: 21
+  slug: assetlab-ca-asset-cost
+- name: AssetCostUpdate
+  property_count: 12
+  slug: assetlab-ca-asset-cost-update
 - name: AssetCreate
   property_count: 39
   slug: assetlab-ca-asset-create
+- name: AssetDocumentCreate
+  property_count: 8
+  slug: assetlab-ca-asset-document-create
+- name: AssetDocument
+  property_count: 11
+  slug: assetlab-ca-asset-document
+- name: AssetDocumentUpdate
+  property_count: 8
+  slug: assetlab-ca-asset-document-update
+- name: AssetLifecycleEventCreate
+  property_count: 18
+  slug: assetlab-ca-asset-lifecycle-event-create
+- name: AssetLifecycleEvent
+  property_count: 22
+  slug: assetlab-ca-asset-lifecycle-event
+- name: AssetLifecycleEventUpdate
+  property_count: 18
+  slug: assetlab-ca-asset-lifecycle-event-update
+- name: AssetReplacementPlanCreate
+  property_count: 9
+  slug: assetlab-ca-asset-replacement-plan-create
+- name: AssetReplacementPlan
+  property_count: 13
+  slug: assetlab-ca-asset-replacement-plan
+- name: AssetReplacementPlanUpdate
+  property_count: 7
+  slug: assetlab-ca-asset-replacement-plan-update
+- name: AssetRiskHistory
+  property_count: 13
+  slug: assetlab-ca-asset-risk-history
 - name: Asset
   property_count: 53
   slug: assetlab-ca-asset
+- name: AssetStatusCreate
+  property_count: 4
+  slug: assetlab-ca-asset-status-create
+- name: AssetStatus
+  property_count: 8
+  slug: assetlab-ca-asset-status
+- name: AssetStatusUpdate
+  property_count: 4
+  slug: assetlab-ca-asset-status-update
+- name: AssetTypeCreate
+  property_count: 3
+  slug: assetlab-ca-asset-type-create
+- name: AssetTypeGroupCreate
+  property_count: 3
+  slug: assetlab-ca-asset-type-group-create
+- name: AssetTypeGroup
+  property_count: 6
+  slug: assetlab-ca-asset-type-group
+- name: AssetTypeGroupUpdate
+  property_count: 3
+  slug: assetlab-ca-asset-type-group-update
+- name: AssetType
+  property_count: 7
+  slug: assetlab-ca-asset-type
+- name: AssetTypeUpdate
+  property_count: 3
+  slug: assetlab-ca-asset-type-update
 - name: AssetUpdate
   property_count: 39
   slug: assetlab-ca-asset-update
+- name: AttachmentCreate
+  property_count: 10
+  slug: assetlab-ca-attachment-create
+- name: Attachment
+  property_count: 12
+  slug: assetlab-ca-attachment
+- name: AttachmentUpdate
+  property_count: 10
+  slug: assetlab-ca-attachment-update
+- name: BudgetCreate
+  property_count: 7
+  slug: assetlab-ca-budget-create
+- name: Budget
+  property_count: 12
+  slug: assetlab-ca-budget
+- name: BudgetUpdate
+  property_count: 7
+  slug: assetlab-ca-budget-update
+- name: BuildingCreate
+  property_count: 9
+  slug: assetlab-ca-building-create
+- name: Building
+  property_count: 14
+  slug: assetlab-ca-building
+- name: BuildingTypeCreate
+  property_count: 2
+  slug: assetlab-ca-building-type-create
+- name: BuildingType
+  property_count: 5
+  slug: assetlab-ca-building-type
+- name: BuildingTypeUpdate
+  property_count: 2
+  slug: assetlab-ca-building-type-update
+- name: BuildingUpdate
+  property_count: 9
+  slug: assetlab-ca-building-update
+- name: BulkResponse
+  property_count: 2
+  slug: assetlab-ca-bulk-response
+- name: ChangeOrderCreate
+  property_count: 9
+  slug: assetlab-ca-change-order-create
+- name: ChangeOrder
+  property_count: 15
+  slug: assetlab-ca-change-order
+- name: ChangeOrderUpdate
+  property_count: 9
+  slug: assetlab-ca-change-order-update
+- name: ComplianceItemCreate
+  property_count: 6
+  slug: assetlab-ca-compliance-item-create
+- name: ComplianceItem
+  property_count: 10
+  slug: assetlab-ca-compliance-item
+- name: ComplianceItemUpdate
+  property_count: 6
+  slug: assetlab-ca-compliance-item-update
+- name: CompliancePmScheduleCreate
+  property_count: 4
+  slug: assetlab-ca-compliance-pm-schedule-create
+- name: CompliancePmSchedule
+  property_count: 6
+  slug: assetlab-ca-compliance-pm-schedule
+- name: CompliancePmScheduleUpdate
+  property_count: 2
+  slug: assetlab-ca-compliance-pm-schedule-update
+- name: ComplianceRecordCreate
+  property_count: 7
+  slug: assetlab-ca-compliance-record-create
+- name: ComplianceRecord
+  property_count: 9
+  slug: assetlab-ca-compliance-record
+- name: ComplianceRecordUpdate
+  property_count: 4
+  slug: assetlab-ca-compliance-record-update
+- name: ContractDocumentCreate
+  property_count: 6
+  slug: assetlab-ca-contract-document-create
+- name: ContractDocument
+  property_count: 8
+  slug: assetlab-ca-contract-document
+- name: ContractDocumentUpdate
+  property_count: 6
+  slug: assetlab-ca-contract-document-update
 - name: InfrastructureAssetCreate
   property_count: 56
   slug: assetlab-ca-infrastructure-asset-create
@@ -745,6 +956,9 @@ json_schemas:
 - name: InfrastructureAssetUpdate
   property_count: 54
   slug: assetlab-ca-infrastructure-asset-update
+- name: Pagination
+  property_count: 4
+  slug: assetlab-ca-pagination
 jsonld:
 - class_count: 120
   name: Assetlab Ca Context
@@ -759,14 +973,14 @@ modified: '2026-11-01'
 name: AssetLab
 nav: Providers
 network: true
-overview: 'AssetLab publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Betterments API, Asset Comments API, Asset Condition Assessments API, and 97 more. Tagged areas include CMMS, Asset Management, Facilities, Canada, and Software-as-a-Service.
+overview: 'AssetLab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including Asset Betterments API, Asset Comments API, Asset Condition Assessments API, and 97 more. Tagged areas include CMMS, Asset Management, Facilities, Canada, and Software-as-a-Service.
 
 
   The AssetLab catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AssetLab''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
-random_paper: 8
+  AssetLab''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -781,28 +995,45 @@ rules:
     warn: 13
   slug: assetlab-ca-rules
 scopes:
-- name: Assetlab Ca Scopes
+- name: AssetLab Scopes
   scope_count: 0
   slug: assetlab-ca-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.8
+  band: exemplar
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 64.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.26
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 72.9
-    developer_ergonomics: 41.0
-    discoverability: 65.8
-    operational_transparency: 28.9
+    contract_quality: 80.4
+    developer_ergonomics: 63.6
+    discoverability: 86.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -810,7 +1041,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 63.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -826,29 +1063,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Assetlab Ca Authentication
+  name: AssetLab Authentication
   slug: assetlab-ca-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Assetlab Ca Domain Security
+  name: AssetLab Domain Security
   slug: assetlab-ca-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Assetlab Ca Vulnerability Disclosure
+  name: AssetLab Vulnerability Disclosure
   slug: assetlab-ca-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Assetlab Ca Trust Center
+  name: AssetLab Trust Center
   slug: assetlab-ca-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 1

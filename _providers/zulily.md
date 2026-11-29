@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Zulily's agent-facing commerce API implementing the Universal Commerce Protocol (UCP) over a JSON-RPC MCP endpoint — search the catalog, build a cart, and run a buyer-approved checkout.
@@ -105,6 +109,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.zulily.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/zulily/terms/zulily-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zulily-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zulily/privacy/zulily-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zulily-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zulily/eligibility/zulily-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zulily-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zulily/ai-preferences/zulily-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zulily-ai-preferences.yml
 created: '2026-07-17'
 description: 'Zulily is an online retailer of daily deals on apparel, home, toys, and lifestyle goods. After its 2023 shutdown the brand was acquired and relaunched as a Shopify-hosted store. The relaunched storefront is agent-native: it implements the Universal Commerce Protocol (UCP) with a JSON-RPC MCP shopping endpoint, exposes OpenID Connect / OAuth 2.0 authentication via the Shopify Customer Account API (including a customer-account-mcp-api scope), and publishes an llms.txt / agents.md describing how AI shopping agents can discover products and run buyer-approved checkouts. This profile was surfaced as an a16z / Trinity Ventures portfolio company and enriched from Zulily''s real public agent-commerce surface.'
 image: https://www.zulily.com/favicon.ico
@@ -120,8 +144,8 @@ network: true
 overview: 'Zulily is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Shopping, and Commerce.
 
 
-  Zulily''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 9
+  Zulily''s developer surface includes authentication and 15 more developer resources.'
+random_paper: 5
 scopes:
 - name: Zulily Scopes
   scope_count: 4
@@ -129,9 +153,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.1
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 20.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.56
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -139,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 21.1
+    operational_transparency: 9.5
+  previous_composite: 23.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -155,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -108,6 +112,36 @@ common:
   title: ''
   type: Conformance
   url: conformance/allstacks-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/allstacks/terms/allstacks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allstacks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allstacks/privacy/allstacks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allstacks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allstacks/compliance/allstacks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allstacks-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/allstacks/eligibility/allstacks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allstacks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allstacks/ai-preferences/allstacks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allstacks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allstacks/data-license/allstacks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allstacks-data-license.yml
 created: '2026-07-17'
 description: Allstacks is an agentic platform for product and software development that helps engineering organizations plan, manage, measure, and optimize how software gets built. It unifies data from development tools (issue trackers, source control, CI/CD) into Software Engineering Intelligence to surface delivery risk and measure AI impact, a Product Studio for grounding requirements in code and customer feedback, and Software Cost Capitalization to automate R&D capitalization reporting without timesheets. Allstacks was surfaced as a Techstars portfolio company and added to the API Evangelist network; this profile is enriched from the company's public surface.
 image: https://cdn.prod.website-files.com/6a1d6f717b914dbee6bc1efd/6a44c1bc640214868b702ba8_AS-opengraph-1-v1_Hero.png
@@ -119,8 +153,8 @@ network: true
 overview: 'Allstacks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software Engineering Intelligence, Value Stream Management, Developer Productivity, and DevOps.
 
 
-  Allstacks'' developer surface includes engineering blog, pricing, signup flow, authentication, and 11 more developer resources.'
-random_paper: 2
+  Allstacks'' developer surface includes engineering blog, pricing, signup flow, authentication, and 17 more developer resources.'
+random_paper: 0
 scopes:
 - name: Allstacks Scopes
   scope_count: 1
@@ -128,9 +162,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 26.9
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    base: 24.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.33
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 26.9
+    operational_transparency: 9.5
+  previous_composite: 28.3
   provenance:
     conformance: first-party
   regulatory:
@@ -157,8 +202,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

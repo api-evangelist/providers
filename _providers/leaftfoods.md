@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The agent-facing commerce API for the Leaft Foods storefront. The store implements the Universal Commerce Protocol (ucp.dev) natively through Shopify, exposing a UCP merchant profile at /.well-known/u
@@ -87,6 +91,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/leaftfoods-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/leaftfoods/terms/leaftfoods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leaftfoods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leaftfoods/privacy/leaftfoods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leaftfoods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leaftfoods/eligibility/leaftfoods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leaftfoods-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leaftfoods/ai-preferences/leaftfoods-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leaftfoods-ai-preferences.yml
 created: '2026-07-17'
 description: Leaft Foods is a New Zealand food-technology company, founded in 2019 by John Penno and Maury Leyland Penno and headquartered in Rolleston in the Selwyn district near Christchurch, that extracts Rubisco — the protein that drives photosynthesis and the most abundant protein on Earth — from green leafy crops such as lucerne. Its proprietary platform turns leaves into a neutral-tasting, highly digestible protein sold as the Leaft Blade consumer beverage, as a Rubisco protein isolate ingredient for food manufacturers, and as an Alfalfa Protein Concentrate for pet nutrition. The company raised a US$15M Series A led by Khosla Ventures. Its digital surface is a Shopify storefront that publishes a real agent-facing commerce API — a Universal Commerce Protocol (UCP) discovery document, an MCP endpoint for catalog, cart and checkout, an llms.txt / agents.md agent instruction set, and OpenID Connect discovery for customer accounts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/leaftfoods.png
@@ -105,18 +129,29 @@ network: true
 overview: 'Leaft Foods is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, AgTech, Alternative Protein, and Ingredients.
 
 
-  Leaft Foods'' developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 7
+  Leaft Foods'' developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 23
 scopes:
-- name: Leaftfoods Scopes
+- name: Leaft Foods Scopes
   scope_count: 4
   slug: leaftfoods-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.51
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -124,7 +159,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -137,7 +172,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 25.2
+  previous_composite: 25.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -147,9 +182,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,11 +193,11 @@ score:
 screenshot: https://apis.io/screenshots/leaftfoods/leaftfoods-2026-08-07T171513.png
 security:
 - kind: authentication
-  name: Leaftfoods Authentication
+  name: Leaft Foods Authentication
   slug: leaftfoods-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Leaftfoods Domain Security
+  name: Leaft Foods Domain Security
   slug: leaftfoods-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

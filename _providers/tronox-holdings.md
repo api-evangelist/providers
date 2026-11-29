@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An authenticated Model Context Protocol (MCP) endpoint served from Tronox's own corporate WordPress host, found by probe on 2026-09-17 rather than by documentation. Anonymous discovery works end to en
@@ -146,6 +150,26 @@ common:
   title: ''
   type: FinOps
   url: finops/tronox-holdings-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/tronox-holdings/terms/tronox-holdings-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tronox-holdings-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tronox-holdings/privacy/tronox-holdings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tronox-holdings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tronox-holdings/eligibility/tronox-holdings-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tronox-holdings-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tronox-holdings/data-license/tronox-holdings-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tronox-holdings-data-license.yml
 created: '2026-04-19'
 description: Tronox Holdings plc is a vertically integrated producer of titanium dioxide (TiO2) pigment, mineral sands (titanium feedstock and zircon) and titanium chemicals, a Fortune 1000 chemicals and mining company operating mines and plants on three continents. It runs no developer program and publishes no product API, SDK or machine-readable contract; supplier transactions run on the third-party Coupa Supplier Portal and customer supply is contracted directly. The one protocol surface on a Tronox host is an OAuth-gated MCP endpoint served by the WordPress MCP Adapter on the corporate site, recorded here as a probed platform surface rather than a Tronox business API.
 finops:
@@ -169,7 +193,7 @@ network: true
 overview: 'Tronox Holdings is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Titanium Dioxide, Chemicals, Mining, Mineral Sands, and Zircon.
 
 
-  Tronox Holdings'' developer surface includes engineering blog, YouTube channel, authentication, and 18 more developer resources.'
+  Tronox Holdings'' developer surface includes engineering blog, YouTube channel, authentication, and 22 more developer resources.'
 plans:
 - name: Tronox Holdings Plans Pricing
   plan_count: 1
@@ -186,9 +210,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 25.9
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -196,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 25.9
+    operational_transparency: 19.0
+  previous_composite: 25.7
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -211,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

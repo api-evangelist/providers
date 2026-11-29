@@ -15,41 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: mostly
-    pagination_ratio: false
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 35
-  human_in_the_loop: 0
-  name: Aws Api Gateway Agentic Access
-  operation_count: 65
+- acting_count: 87
+  human_in_the_loop: 2
+  name: Amazon API Gateway Agentic Access
+  operation_count: 152
   slug: aws-api-gateway-agentic-access
-  summary_line: 65 operations · 35 acting
-api_count: 13
+  summary_line: 152 operations · 87 acting · 2 human-in-the-loop
+api_count: 39
 apis:
 - description: The API Gateway Portals control plane (introduced November 19, 2025) lets you create branded developer portals that catalog REST APIs. A portal contains PortalProducts (logical groupings of REST APIs)
   name: Amazon API Gateway Portals
@@ -58,117 +62,41 @@ apis:
   baseurl_source: declared
   description: Manage authorizers
   name: Amazon API Gateway Authorizers API
-  phrasing_intents:
-  - id: getAuthorizers
-    intent: List an API's authorizers
-    question: What authorizers protect my HTTP or WebSocket API?
-  - id: createAuthorizer
-    intent: Add an authorizer to an API
-    question: How do I protect my HTTP API with a JWT authorizer?
-  phrasing_ops: 2
   slug: aws-api-gateway-authorizers-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage and message active WebSocket connections
   name: Amazon API Gateway Connections API
-  phrasing_intents:
-  - id: getConnection
-    intent: Look up a WebSocket connection
-    question: How do I check whether a WebSocket client is still connected?
-  - id: postToConnection
-    intent: Send a message to a WebSocket client
-    question: How do I push a message from my backend to a connected WebSocket client?
-  - id: deleteConnection
-    intent: Disconnect a WebSocket client
-    question: How do I force a WebSocket client to disconnect?
-  phrasing_ops: 3
   slug: aws-api-gateway-connections-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage API deployments
   name: Amazon API Gateway Deployments API
-  phrasing_intents:
-  - id: getDeployments
-    intent: List a REST API's deployments
-    question: What deployments have been made of my REST API?
-  - id: createDeployment
-    intent: Deploy a REST API to a stage
-    question: How do I deploy my REST API so changes go live?
-  - id: getV2ApisByApiIdDeployments
-    intent: List an HTTP or WebSocket API's deployments
-    question: What deployments exist for my HTTP or WebSocket API?
-  - id: postV2ApisByApiIdDeployments
-    intent: Deploy an HTTP or WebSocket API
-    question: How do I deploy my WebSocket API?
-  phrasing_ops: 4
   slug: aws-api-gateway-deployments-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage backend integrations
   name: Amazon API Gateway Integrations API
-  phrasing_intents:
-  - id: getIntegrations
-    intent: List an API's backend integrations
-    question: What backends are my HTTP or WebSocket API routes integrated with?
-  - id: createIntegration
-    intent: Connect an API to a backend
-    question: How do I connect my HTTP API to a Lambda function or HTTP backend?
-  phrasing_ops: 2
   slug: aws-api-gateway-integrations-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage HTTP methods on resources
   name: Amazon API Gateway Methods API
-  phrasing_intents:
-  - id: getMethod
-    intent: Get a method on a resource
-    question: How is the GET method on one of my REST API resources configured?
-  - id: putMethod
-    intent: Add an HTTP method to a resource
-    question: How do I add a POST method to a resource in my REST API?
-  - id: deleteMethod
-    intent: Remove a method from a resource
-    question: How do I remove the DELETE method from a resource?
-  phrasing_ops: 3
   slug: aws-api-gateway-methods-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage resources within a REST API
   name: Amazon API Gateway Resources API
-  phrasing_intents:
-  - id: getResources
-    intent: List a REST API's resource paths
-    question: What resource paths are defined in my REST API?
-  phrasing_ops: 1
   slug: aws-api-gateway-resources-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage routes within an API
   name: Amazon API Gateway Routes API
-  phrasing_intents:
-  - id: getRoutes
-    intent: List an API's routes
-    question: What routes are defined on my HTTP or WebSocket API?
-  - id: createRoute
-    intent: Add a route to an API
-    question: How do I add a route like GET /items to my HTTP API?
-  phrasing_ops: 2
   slug: aws-api-gateway-routes-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage deployment stages
   name: Amazon API Gateway Stages API
-  phrasing_intents:
-  - id: getStages
-    intent: List a REST API's stages
-    question: What stages, like dev and prod, does my REST API have?
-  - id: getV2ApisByApiIdStages
-    intent: List an HTTP or WebSocket API's stages
-    question: Which stages exist on my HTTP or WebSocket API?
-  - id: createStage
-    intent: Create a stage for an HTTP or WebSocket API
-    question: How do I add a new stage to my HTTP API?
-  phrasing_ops: 3
   slug: aws-api-gateway-stages-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
@@ -186,213 +114,444 @@ apis:
   description: Operations for managing API keys
   name: Amazon API Gateway API Keys API
   phrasing_intents:
-  - id: GetApiKeys
-    intent: List API keys
-    question: What API keys exist in my API Gateway account?
   - id: CreateApiKey
     intent: Create an API key
     question: How do I issue a new API key for a client of my API?
-  - id: GetApiKey
-    intent: Look up one API key
-    question: How do I see the details of one specific API key?
-  - id: UpdateApiKey
-    intent: Change an existing API key
-    question: Can I disable an existing API key without deleting it?
-  - id: DeleteApiKey
-    intent: Delete an API key
-    question: How do I permanently remove an API key that is no longer needed?
-  phrasing_ops: 5
+  - id: GetApiKeys
+    intent: List API keys
+    question: What API keys exist in my API Gateway account?
+  phrasing_ops: 2
   slug: aws-api-gateway-api-keys-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing base path mappings
   name: Amazon API Gateway Base Path Mappings API
-  phrasing_intents:
-  - id: GetBasePathMappings
-    intent: List a custom domain's base path mappings
-    question: Which APIs and stages are mapped under my custom domain?
-  - id: CreateBasePathMapping
-    intent: Map a REST API to a custom domain path
-    question: How do I serve my REST API under a path like /v1 on my custom domain?
-  phrasing_ops: 2
   slug: aws-api-gateway-base-path-mappings-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing API documentation
   name: Amazon API Gateway Documentation API
-  phrasing_intents:
-  - id: GetDocumentationParts
-    intent: List a REST API's documentation parts
-    question: What documentation has been written for my REST API's methods and resources?
-  - id: CreateDocumentationPart
-    intent: Add documentation to part of a REST API
-    question: How do I add a description to a specific method or resource of my REST API?
-  - id: GetDocumentationVersions
-    intent: List documentation snapshots
-    question: Which documentation versions have I published for a REST API?
-  - id: CreateDocumentationVersion
-    intent: Snapshot a REST API's documentation
-    question: How do I freeze the current docs of my REST API as a version?
-  phrasing_ops: 4
   slug: aws-api-gateway-documentation-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing custom domain names
   name: Amazon API Gateway Domain Names API
   phrasing_intents:
-  - id: GetDomainNames
-    intent: List custom domain names
-    question: Which custom domains are set up in my API Gateway account?
   - id: CreateDomainName
     intent: Set up a custom domain name
     question: How do I serve my API from my own domain like api.example.com?
-  - id: GetDomainName
-    intent: Get one custom domain name
-    question: How do I check the configuration of a specific custom domain?
-  - id: UpdateDomainName
-    intent: Change a custom domain's settings
-    question: Can I swap the certificate on an existing custom domain?
-  - id: DeleteDomainName
-    intent: Delete a custom domain name
-    question: How do I remove a custom domain I no longer use for my API?
-  phrasing_ops: 5
+  - id: GetDomainNames
+    intent: List custom domain names
+    question: Which custom domains are set up in my API Gateway account?
+  phrasing_ops: 2
   slug: aws-api-gateway-domain-names-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing gateway responses
   name: Amazon API Gateway Gateway Responses API
-  phrasing_intents:
-  - id: GetGatewayResponses
-    intent: List a REST API's gateway responses
-    question: What error responses does API Gateway return for my REST API?
-  - id: GetGatewayResponse
-    intent: Get one gateway response type
-    question: How is a particular gateway error, like an expired token, currently configured?
-  - id: PutGatewayResponse
-    intent: Customize a gateway response
-    question: Can I change the body API Gateway returns when a request is unauthorized?
-  phrasing_ops: 3
   slug: aws-api-gateway-gateway-responses-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing API data models
   name: Amazon API Gateway Models API
-  phrasing_intents:
-  - id: GetModels
-    intent: List a REST API's models
-    question: What data models are defined on my REST API?
-  - id: CreateModel
-    intent: Add a data model to a REST API
-    question: How do I define a JSON schema model for request or response bodies?
-  - id: GetModel
-    intent: Get one model's schema
-    question: How do I read the schema of a specific model?
-  - id: UpdateModel
-    intent: Change an existing model
-    question: How do I change the schema of a model that already exists?
-  - id: DeleteModel
-    intent: Delete a model
-    question: How do I remove a model I no longer use from my REST API?
-  phrasing_ops: 5
   slug: aws-api-gateway-models-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing request validators
   name: Amazon API Gateway Request Validators API
-  phrasing_intents:
-  - id: GetRequestValidators
-    intent: List a REST API's request validators
-    question: What request validators are defined on my REST API?
-  - id: CreateRequestValidator
-    intent: Add a request validator
-    question: How do I make API Gateway reject requests with an invalid body?
-  phrasing_ops: 2
   slug: aws-api-gateway-request-validators-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing usage plans and throttling
   name: Amazon API Gateway Usage Plans API
   phrasing_intents:
-  - id: GetUsagePlans
-    intent: List usage plans
-    question: What usage plans have I set up for my APIs?
   - id: CreateUsagePlan
     intent: Create a usage plan
     question: How do I set throttling and quota limits for my API consumers?
-  - id: GetUsagePlan
-    intent: Get one usage plan
-    question: How do I see the limits configured on a specific usage plan?
-  - id: UpdateUsagePlan
-    intent: Change a usage plan's limits
-    question: Can I raise the quota on an existing usage plan?
-  - id: DeleteUsagePlan
-    intent: Delete a usage plan
-    question: How do I remove a usage plan I no longer offer?
-  phrasing_ops: 5
+  - id: GetUsagePlans
+    intent: List usage plans
+    question: What usage plans have I set up for my APIs?
+  phrasing_ops: 2
   slug: aws-api-gateway-usage-plans-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: The Apis API from Amazon API Gateway — 2 operation(s) for apis.
   name: Amazon API Gateway APIS API
   phrasing_intents:
-  - id: getApis
-    intent: List HTTP and WebSocket APIs
-    question: What HTTP and WebSocket APIs do I have in API Gateway?
-  - id: createApi
+  - id: CreateApi
     intent: Create an HTTP or WebSocket API
     question: How do I create a new WebSocket API?
-  - id: getApi
-    intent: Get one HTTP or WebSocket API
-    question: How do I look up the details of a single HTTP or WebSocket API?
-  - id: deleteApi
-    intent: Delete an HTTP or WebSocket API
-    question: How do I delete an HTTP or WebSocket API?
-  phrasing_ops: 4
+  - id: GetApis
+    intent: List HTTP and WebSocket APIs
+    question: What HTTP and WebSocket APIs do I have in API Gateway?
+  phrasing_ops: 2
   slug: aws-api-gateway-apis-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing REST APIs
   name: Amazon API Gateway REST APIs API
   phrasing_intents:
-  - id: GetRestApis
-    intent: List REST APIs
-    question: What REST APIs do I have in API Gateway?
   - id: CreateRestApi
     intent: Create a REST API
     question: How do I create a new REST API in API Gateway?
-  - id: GetRestApi
-    intent: Get one REST API
-    question: How do I look up the settings of a specific REST API?
-  - id: UpdateRestApi
-    intent: Change a REST API's settings
-    question: How do I rename an existing REST API or change its description?
-  - id: DeleteRestApi
-    intent: Delete a REST API
-    question: How do I delete a REST API completely?
-  phrasing_ops: 5
+  - id: GetRestApis
+    intent: List REST APIs
+    question: What REST APIs do I have in API Gateway?
+  phrasing_ops: 2
   slug: aws-api-gateway-rest-apis-api
 - baseURL: https://apigateway.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing VPC links
   name: Amazon API Gateway Vpclinks API
   phrasing_intents:
-  - id: GetVpcLinks
-    intent: List VPC links
-    question: What VPC links connect my APIs to private resources?
   - id: CreateVpcLink
     intent: Create a VPC link
     question: How do I connect API Gateway to a private load balancer in my VPC?
-  - id: GetVpcLink
-    intent: Get one VPC link
-    question: How do I check the status of a specific VPC link?
-  - id: UpdateVpcLink
-    intent: Change a VPC link
-    question: Can I rename an existing VPC link?
-  - id: DeleteVpcLink
-    intent: Delete a VPC link
-    question: How do I remove a VPC link I no longer need?
-  phrasing_ops: 5
+  - id: GetVpcLinks
+    intent: List VPC links
+    question: What VPC links connect my APIs to private resources?
+  phrasing_ops: 2
   slug: aws-api-gateway-vpclinks-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Apimappings API from Amazon API Gateway — 2 operation(s) for api gateway apimappings.
+  name: Amazon API Gateway Api Gateway Apimappings API
+  phrasing_intents:
+  - id: CreateApiMapping
+    intent: Map a custom domain key to an API stage
+    question: How do I point a custom domain name to an API stage?
+  - id: GetApiMappings
+    intent: List API mappings for a domain
+    question: Which API is mapped to each key on my custom domain?
+  - id: DeleteApiMapping
+    intent: Remove a custom domain API mapping
+    question: How do I stop a custom domain key from routing to an API?
+  - id: GetApiMapping
+    intent: Get one API mapping
+    question: What API and stage does a particular domain mapping point to?
+  - id: UpdateApiMapping
+    intent: Change an API mapping's API or stage
+    question: Can I point an existing domain mapping at a different API stage?
+  phrasing_ops: 5
+  slug: aws-api-gateway-apimappings-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Cache API from Amazon API Gateway — 3 operation(s) for api gateway cache.
+  name: Amazon API Gateway Api Gateway Cache API
+  phrasing_intents:
+  - id: FlushStageAuthorizersCache
+    intent: Flush authorizer cache on a REST stage
+    question: How do I clear the cached authorizer responses for a REST API stage?
+  - id: FlushStageCache
+    intent: Flush a stage's cache
+    question: How do I clear cached stage responses?
+  - id: ResetAuthorizersCache
+    intent: Reset authorizer cache on an HTTP stage
+    question: How do I reset the authorizer cache for an HTTP API stage?
+  phrasing_ops: 3
+  slug: aws-api-gateway-cache-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Clientcertificates API from Amazon API Gateway — 2 operation(s) for api gateway clientcertificates.
+  name: Amazon API Gateway Api Gateway Clientcertificates API
+  phrasing_intents:
+  - id: DeleteClientCertificate
+    intent: Delete a client certificate
+    question: How do I remove a client certificate from API Gateway?
+  - id: GetClientCertificate
+    intent: Get a client certificate
+    question: How do I look up the details of a client certificate by its ID?
+  - id: UpdateClientCertificate
+    intent: Update a client certificate
+    question: How do I change the description of an existing client certificate?
+  - id: GenerateClientCertificate
+    intent: Create a client certificate
+    question: How do I generate a new client certificate for an API?
+  - id: GetClientCertificates
+    intent: List client certificates
+    question: Which client certificates are registered in my API Gateway?
+  phrasing_ops: 5
+  slug: aws-api-gateway-clientcertificates-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Domainnameaccessassociations API from Amazon API Gateway — 2 operation(s) for api gateway domainnameaccessassociations.
+  name: Amazon API Gateway Api Gateway Domainnameaccessassociations API
+  phrasing_intents:
+  - id: CreateDomainNameAccessAssociation
+    intent: Grant access to a private custom domain
+    question: How do I let another account access my private custom domain?
+  - id: GetDomainNameAccessAssociations
+    intent: List domain name access associations
+    question: Which accounts have access to my private custom domain?
+  - id: DeleteDomainNameAccessAssociation
+    intent: Revoke a domain access association
+    question: Can I revoke an account's access to my private custom domain?
+  phrasing_ops: 3
+  slug: aws-api-gateway-domainnameaccessassociations-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Integrationresponses API from Amazon API Gateway — 2 operation(s) for api gateway integrationresponses.
+  name: Amazon API Gateway Api Gateway Integrationresponses API
+  phrasing_intents:
+  - id: CreateIntegrationResponse
+    intent: Add a response mapping to an integration
+    question: How do I map a backend response to a method response for an HTTP integration?
+  - id: GetIntegrationResponses
+    intent: List an integration's response mappings
+    question: Which response mappings are set up on an HTTP integration?
+  - id: DeleteIntegrationResponse
+    intent: Remove a response mapping from an integration
+    question: How do I remove a response mapping from an HTTP integration?
+  - id: GetIntegrationResponse
+    intent: Get one integration response
+    question: What response mapping does a specific integration response ID have?
+  - id: UpdateIntegrationResponse
+    intent: Update a response mapping on an integration
+    question: Can I change the response template on an existing integration response?
+  phrasing_ops: 5
+  slug: aws-api-gateway-integrationresponses-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Keys API from Amazon API Gateway — 2 operation(s) for api gateway keys.
+  name: Amazon API Gateway Api Gateway Keys API
+  phrasing_intents:
+  - id: CreateUsagePlanKey
+    intent: Add an API key to a usage plan
+    question: How do I attach an existing API key to a usage plan?
+  - id: GetUsagePlanKeys
+    intent: List API keys on a usage plan
+    question: Which API keys are attached to a usage plan?
+  - id: DeleteUsagePlanKey
+    intent: Remove an API key from a usage plan
+    question: How do I remove an API key from a usage plan?
+  - id: GetUsagePlanKey
+    intent: Get one API key on a usage plan
+    question: What type is a specific key on a usage plan?
+  phrasing_ops: 4
+  slug: aws-api-gateway-keys-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Operations API from Amazon API Gateway — 17 operation(s) for api gateway operations.
+  name: Amazon API Gateway Api Gateway Operations API
+  phrasing_intents:
+  - id: GetAccount
+    intent: Get the current API Gateway account
+    question: What are the details of my current API Gateway account?
+  - id: UpdateAccount
+    intent: Update the current API Gateway account
+    question: How do I change the settings on my current API Gateway account?
+  - id: GetExport
+    intent: Export a REST API stage as OpenAPI or Swagger
+    question: How do I export a deployed REST API stage as OpenAPI 3.0?
+  - id: ExportApi
+    intent: Export a v2 HTTP API as OpenAPI
+    question: How do I export an HTTP API as OpenAPI 3.0?
+  - id: GetModelTemplate
+    intent: Generate a model mapping template
+    question: How do I generate an example mapping template for a model in a REST API?
+  - id: GetSdk
+    intent: Generate a client SDK for a REST API stage
+    question: How do I generate a client SDK for a REST API stage?
+  - id: GetSdkType
+    intent: Get a supported SDK type
+    question: What details are available for one SDK type?
+  - id: GetSdkTypes
+    intent: List supported SDK types
+    question: Which programming languages can I generate client SDKs for?
+  phrasing_ops: 19
+  slug: aws-api-gateway-operations-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Portalproducts API from Amazon API Gateway — 2 operation(s) for api gateway portalproducts.
+  name: Amazon API Gateway Api Gateway Portalproducts API
+  phrasing_intents:
+  - id: CreatePortalProduct
+    intent: Create a product for the developer portal
+    question: How do I add a new product to the developer portal?
+  - id: ListPortalProducts
+    intent: List products in the developer portal
+    question: Which products are available in the developer portal?
+  - id: DeletePortalProduct
+    intent: Delete a portal product
+    question: How do I remove a product from the developer portal?
+  - id: GetPortalProduct
+    intent: Get a portal product
+    question: What is the display name and description of a portal product?
+  - id: UpdatePortalProduct
+    intent: Update a portal product
+    question: Can I rename a product already in the developer portal?
+  phrasing_ops: 5
+  slug: aws-api-gateway-portalproducts-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Portals API from Amazon API Gateway — 2 operation(s) for api gateway portals.
+  name: Amazon API Gateway Api Gateway Portals API
+  phrasing_intents:
+  - id: CreatePortal
+    intent: Create a developer portal
+    question: How do I launch a new developer portal?
+  - id: ListPortals
+    intent: List developer portals
+    question: Which developer portals exist in my account?
+  - id: DeletePortal
+    intent: Delete a developer portal
+    question: How do I delete a portal I no longer need?
+  - id: GetPortal
+    intent: Get a developer portal
+    question: What are the details of one portal?
+  - id: UpdatePortal
+    intent: Update a developer portal
+    question: Can I change the logo or included products of an existing portal?
+  phrasing_ops: 5
+  slug: aws-api-gateway-portals-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Productpages API from Amazon API Gateway — 2 operation(s) for api gateway productpages.
+  name: Amazon API Gateway Api Gateway Productpages API
+  phrasing_intents:
+  - id: CreateProductPage
+    intent: Add a page to a product portal
+    question: How do I add a new page to a product portal?
+  - id: ListProductPages
+    intent: List a portal product's product pages
+    question: What pages are on a product portal?
+  - id: DeleteProductPage
+    intent: Delete a product page from a portal product
+    question: How do I remove a page from a product portal?
+  - id: GetProductPage
+    intent: Get one product page of a portal product
+    question: What does a specific product page on a portal contain?
+  - id: UpdateProductPage
+    intent: Update a product page of a portal product
+    question: Can I change the content of an existing product page?
+  phrasing_ops: 5
+  slug: aws-api-gateway-productpages-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Productrestendpointpages API from Amazon API Gateway — 2 operation(s) for api gateway productrestendpointpages.
+  name: Amazon API Gateway Api Gateway Productrestendpointpages API
+  phrasing_intents:
+  - id: CreateProductRestEndpointPage
+    intent: Add a REST endpoint page to a portal product
+    question: How do I add a REST endpoint page to an API Portal product?
+  - id: ListProductRestEndpointPages
+    intent: List REST endpoint pages of a portal product
+    question: Which REST endpoint pages are in my API Portal product?
+  - id: DeleteProductRestEndpointPage
+    intent: Delete a REST endpoint page from a portal product
+    question: How do I remove a REST endpoint page from an API Portal product?
+  - id: GetProductRestEndpointPage
+    intent: Get a REST endpoint page of a portal product
+    question: What does one REST endpoint page of my portal product contain?
+  - id: UpdateProductRestEndpointPage
+    intent: Update a REST endpoint page of a portal product
+    question: Can I change the display content of a portal REST endpoint page?
+  phrasing_ops: 5
+  slug: aws-api-gateway-productrestendpointpages-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Responses API from Amazon API Gateway — 1 operation(s) for api gateway responses.
+  name: Amazon API Gateway Api Gateway Responses API
+  phrasing_intents:
+  - id: DeleteMethodResponse
+    intent: Delete a method's response settings
+    question: How do I remove a response parameter from a method's status code?
+  - id: GetMethodResponse
+    intent: Get a method's response settings
+    question: How do I see the response parameters and models set on a method's status code?
+  - id: PutMethodResponse
+    intent: Set a method's response parameters and models
+    question: How do I tell API Gateway which headers a method should return for a status code?
+  - id: UpdateMethodResponse
+    intent: Patch a method's response settings
+    question: How do I change just one response parameter on a method without resending the rest?
+  phrasing_ops: 4
+  slug: aws-api-gateway-responses-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Routeresponses API from Amazon API Gateway — 2 operation(s) for api gateway routeresponses.
+  name: Amazon API Gateway Api Gateway Routeresponses API
+  phrasing_intents:
+  - id: CreateRouteResponse
+    intent: Add a route response
+    question: How do I add a response to a route?
+  - id: GetRouteResponses
+    intent: List route responses for a route
+    question: What route responses are configured on a route?
+  - id: DeleteRouteResponse
+    intent: Delete a route response
+    question: How do I remove a route response?
+  - id: GetRouteResponse
+    intent: Get one route response
+    question: What models and parameters does a specific route response have?
+  - id: UpdateRouteResponse
+    intent: Update a route response
+    question: Can I change the models on an existing route response?
+  phrasing_ops: 5
+  slug: aws-api-gateway-routeresponses-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Routingrules API from Amazon API Gateway — 2 operation(s) for api gateway routingrules.
+  name: Amazon API Gateway Api Gateway Routingrules API
+  phrasing_intents:
+  - id: CreateRoutingRule
+    intent: Create a routing rule on a custom domain
+    question: How do I route traffic to a backend based on headers or base paths?
+  - id: ListRoutingRules
+    intent: List routing rules on a custom domain
+    question: Which routing rules are set up on my custom domain name?
+  - id: DeleteRoutingRule
+    intent: Delete a routing rule from a custom domain
+    question: How do I remove a routing rule from my custom domain?
+  - id: GetRoutingRule
+    intent: Get a routing rule on a custom domain
+    question: What conditions and actions does one routing rule have?
+  - id: PutRoutingRule
+    intent: Update a routing rule on a custom domain
+    question: How do I change the conditions of an existing routing rule?
+  phrasing_ops: 5
+  slug: aws-api-gateway-routingrules-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Sharingpolicy API from Amazon API Gateway — 1 operation(s) for api gateway sharingpolicy.
+  name: Amazon API Gateway Api Gateway Sharingpolicy API
+  phrasing_intents:
+  - id: DeletePortalProductSharingPolicy
+    intent: Remove a portal product's sharing policy
+    question: Can I remove the sharing policy from a portal product?
+  - id: GetPortalProductSharingPolicy
+    intent: Get a portal product's sharing policy
+    question: Who is currently allowed to share this API portal product?
+  - id: PutPortalProductSharingPolicy
+    intent: Update a portal product's sharing policy
+    question: How do I change who can share a portal product?
+  phrasing_ops: 3
+  slug: aws-api-gateway-sharingpolicy-api
+- baseURL: https://apigateway.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Api Gateway Tags API from Amazon API Gateway — 2 operation(s) for api gateway tags.
+  name: Amazon API Gateway Api Gateway Tags API
+  phrasing_intents:
+  - id: GetTags
+    intent: List tags on an API Gateway resource
+    question: Which tags are attached to a given API Gateway stage or deployment?
+  - id: TagResource
+    intent: Add or update tags on a resource
+    question: How do I add a tag to an API Gateway stage?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from an API Gateway stage?
+  - id: GetTags
+    intent: List tag resources for a resource
+    question: What tag resources exist for a given API Gateway resource?
+  - id: TagResource
+    intent: Create a tag resource for a resource
+    question: How do I create a tag resource for an API Gateway stage?
+  - id: UntagResource
+    intent: Delete a tag resource
+    question: How do I delete a tag resource from an API Gateway stage?
+  phrasing_ops: 6
+  slug: aws-api-gateway-tags-api
 arazzos:
 - description: Verify a REST API exists, attach a method to one of its resources, and publish a fresh deployment.
   name: AWS API Gateway Add a Method and Redeploy
@@ -430,7 +589,7 @@ arazzos:
 - description: Create an HTTP API, attach an authorizer, and add a route that uses it.
   name: AWS API Gateway Secure an HTTP API with an Authorizer
   slug: aws-api-gateway-secure-http-api-authorizer-workflow
-artifact_total: 256
+artifact_total: 388
 asyncapis:
 - description: Amazon API Gateway WebSocket APIs enable real-time two-way communication between clients and backend services. Clients connect via WebSocket protocol and exchange messages through routes that map to L
   name: Amazon API Gateway WebSocket API
@@ -494,6 +653,288 @@ collections:
   name: Amazon API Gateway V2 (HTTP and WebSocket)
   slug: open-aws-api-gateway-v2
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: operate
+  href: https://artifacts.apis.io/aws-api-gateway/rate-limits/aws-api-gateway-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/aws-api-gateway-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/rules/aws-api-gateway-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-api-gateway-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/rules/aws-api-gateway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-api-gateway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/rules/aws-api-gateway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-api-gateway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/rules/aws-api-gateway-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-api-gateway-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-stages-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-stages-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-stage-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-stage-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-routes-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-routes-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-route-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-route-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-integrations-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-integrations-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-integration-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-integration-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-deployments-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-deployments-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-deployment-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-deployment-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-create-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-create-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-authorizers-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-authorizers-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-authorizer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-authorizer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-apis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-apis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v2-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v2-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-usage-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-usage-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-throttle-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-throttle-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-stages-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-stages-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-stage-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-stage-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-resources-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-resources-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-resource-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-resource-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-quota-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-quota-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-put-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-put-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-method-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-method-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-endpoint-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-endpoint-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-deployments-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-deployments-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-deployment-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-deployment-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-create-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-create-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-v1-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-v1-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-management-identity-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-management-identity-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-management-connection-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-management-connection-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/json-ld/aws-api-gateway-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-api-gateway-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/vocabulary/aws-api-gateway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aws-api-gateway-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-api-gateway/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/data-model/aws-api-gateway-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aws-api-gateway-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/aws-api-gateway/cli/aws-api-gateway-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aws-api-gateway-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/aws-api-gateway/changelog/aws-api-gateway-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/aws-api-gateway-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/conventions/aws-api-gateway-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/aws-api-gateway-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/lifecycle/aws-api-gateway-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/aws-api-gateway-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/errors/aws-api-gateway-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aws-api-gateway-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aws-api-gateway/conformance/aws-api-gateway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aws-api-gateway-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aws-api-gateway/overlays/aws-api-gateway-api-keys-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/aws-api-gateway-api-keys-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/aws-api-gateway/llms/aws-api-gateway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aws-api-gateway-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-api-gateway/mcp/aws-api-gateway-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/aws-api-gateway-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/aws-api-gateway/well-known/aws-api-gateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-api-gateway-security.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-api-gateway/well-known/aws-api-gateway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aws-api-gateway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aws-api-gateway/hosts/aws-api-gateway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aws-api-gateway-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aws-api-gateway/integrations/aws-api-gateway-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aws-api-gateway-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aws-api-gateway/vendors/aws-api-gateway-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aws-api-gateway-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aws-api-gateway/packages/aws-api-gateway-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aws-api-gateway-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/aws-api-gateway/capabilities/aws-api-gateway-capability-edges.yml
   title: ''
@@ -649,10 +1090,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/compute/category/compute/amazon-api-gateway/
 - group: start
   title: ''
   type: Console
@@ -702,6 +1139,21 @@ common:
   title: ''
   type: FinOps
   url: finops/aws-api-gateway-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/aws-api-gateway/terms/aws-api-gateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aws-api-gateway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aws-api-gateway/compliance/aws-api-gateway-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aws-api-gateway-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aws-api-gateway/eligibility/aws-api-gateway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aws-api-gateway-eligibility.yml
 created: '2026-03-27'
 description: Amazon API Gateway is a fully managed service that makes it easy to create, publish, maintain, monitor, and secure APIs at any scale. It acts as the front door for applications to access backend services, supporting REST APIs, HTTP APIs, and WebSocket APIs with built-in traffic management, authorization, monitoring, and API version management. API Gateway integrates natively with AWS Lambda, CloudWatch, CloudFront, IAM, and Cognito, and (as of December 2025) can expose REST APIs as MCP-compatible tools for Amazon Bedrock AgentCore Gateway for agent-driven API consumption.
 examples:
@@ -870,7 +1322,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Aws Api Gateway Finops
+  name: Amazon API Gateway Finops
   primary_unit: million requests
   service_category: ''
   slug: aws-api-gateway-finops
@@ -892,6 +1344,339 @@ json_schemas:
 - name: ApiStage
   property_count: 3
   slug: amazon-api-gateway-apistage
+- name: ApigatewayTagResourceRequest
+  property_count: 2
+  slug: aws-api-gateway-apigateway-tag-resource-request
+- name: ApigatewayUntagResourceRequest
+  property_count: 2
+  slug: aws-api-gateway-apigateway-untag-resource-request
+- name: ApigatewayUpdateIntegrationResponseRequest
+  property_count: 8
+  slug: aws-api-gateway-apigateway-update-integration-response-request
+- name: Authorizer
+  property_count: 4
+  slug: aws-api-gateway-authorizer
+- name: Authorizers
+  property_count: 1
+  slug: aws-api-gateway-authorizers
+- name: ClientCertificate
+  property_count: 6
+  slug: aws-api-gateway-client-certificate
+- name: ClientCertificates
+  property_count: 2
+  slug: aws-api-gateway-client-certificates
+- name: Connection
+  property_count: 3
+  slug: aws-api-gateway-connection
+- name: CreateApiMappingRequest
+  property_count: 4
+  slug: aws-api-gateway-create-api-mapping-request
+- name: CreateApiMappingResponse
+  property_count: 4
+  slug: aws-api-gateway-create-api-mapping-response
+- name: CreateAuthorizerRequest
+  property_count: 4
+  slug: aws-api-gateway-create-authorizer-request
+- name: CreateDeploymentRequest_2
+  property_count: 2
+  slug: aws-api-gateway-create-deployment-request-2
+- name: CreateDeploymentRequest
+  property_count: 2
+  slug: aws-api-gateway-create-deployment-request
+- name: CreateDomainNameAccessAssociationRequest
+  property_count: 4
+  slug: aws-api-gateway-create-domain-name-access-association-request
+- name: CreateIntegrationRequest
+  property_count: 3
+  slug: aws-api-gateway-create-integration-request
+- name: CreateIntegrationResponseRequest
+  property_count: 7
+  slug: aws-api-gateway-create-integration-response-request
+- name: CreateIntegrationResponseResponse
+  property_count: 6
+  slug: aws-api-gateway-create-integration-response-response
+- name: CreatePortalProductRequest
+  property_count: 3
+  slug: aws-api-gateway-create-portal-product-request
+- name: CreatePortalProductResponse
+  property_count: 7
+  slug: aws-api-gateway-create-portal-product-response
+- name: CreatePortalRequest
+  property_count: 7
+  slug: aws-api-gateway-create-portal-request
+- name: CreatePortalResponse
+  property_count: 13
+  slug: aws-api-gateway-create-portal-response
+- name: CreateProductPageResponse
+  property_count: 4
+  slug: aws-api-gateway-create-product-page-response
+- name: CreateProductRestEndpointPageResponse
+  property_count: 8
+  slug: aws-api-gateway-create-product-rest-endpoint-page-response
+- name: CreateRouteRequest
+  property_count: 3
+  slug: aws-api-gateway-create-route-request
+- name: CreateRouteResponseRequest
+  property_count: 6
+  slug: aws-api-gateway-create-route-response-request
+- name: CreateRouteResponseResponse
+  property_count: 5
+  slug: aws-api-gateway-create-route-response-response
+- name: CreateRoutingRuleRequest
+  property_count: 5
+  slug: aws-api-gateway-create-routing-rule-request
+- name: CreateRoutingRuleResponse
+  property_count: 5
+  slug: aws-api-gateway-create-routing-rule-response
+- name: CreateStageRequest
+  property_count: 3
+  slug: aws-api-gateway-create-stage-request
+- name: CreateUsagePlanKeyRequest
+  property_count: 3
+  slug: aws-api-gateway-create-usage-plan-key-request
+- name: DeleteDomainNameAccessAssociationRequest
+  property_count: 1
+  slug: aws-api-gateway-delete-domain-name-access-association-request
+- name: DeleteMethodResponseRequest
+  property_count: 4
+  slug: aws-api-gateway-delete-method-response-request
+- name: DeletePortalProductSharingPolicyRequest
+  property_count: 1
+  slug: aws-api-gateway-delete-portal-product-sharing-policy-request
+- name: DeleteUsagePlanKeyRequest
+  property_count: 2
+  slug: aws-api-gateway-delete-usage-plan-key-request
+- name: Deployment_2
+  property_count: 4
+  slug: aws-api-gateway-deployment-2
+- name: Deployment
+  property_count: 3
+  slug: aws-api-gateway-deployment
+- name: Deployments_2
+  property_count: 1
+  slug: aws-api-gateway-deployments-2
+- name: Deployments
+  property_count: 1
+  slug: aws-api-gateway-deployments
+- name: DomainNameAccessAssociation
+  property_count: 5
+  slug: aws-api-gateway-domain-name-access-association
+- name: DomainNameAccessAssociations
+  property_count: 2
+  slug: aws-api-gateway-domain-name-access-associations
+- name: ExportApiRequest
+  property_count: 6
+  slug: aws-api-gateway-export-api-request
+- name: FlushStageAuthorizersCacheRequest
+  property_count: 2
+  slug: aws-api-gateway-flush-stage-authorizers-cache-request
+- name: FlushStageCacheRequest
+  property_count: 2
+  slug: aws-api-gateway-flush-stage-cache-request
+- name: GenerateClientCertificateRequest
+  property_count: 2
+  slug: aws-api-gateway-generate-client-certificate-request
+- name: GetApiMappingResponse
+  property_count: 4
+  slug: aws-api-gateway-get-api-mapping-response
+- name: GetApiMappingsRequest
+  property_count: 3
+  slug: aws-api-gateway-get-api-mappings-request
+- name: GetClientCertificateRequest
+  property_count: 1
+  slug: aws-api-gateway-get-client-certificate-request
+- name: GetClientCertificatesRequest
+  property_count: 2
+  slug: aws-api-gateway-get-client-certificates-request
+- name: GetDomainNameAccessAssociationsRequest
+  property_count: 3
+  slug: aws-api-gateway-get-domain-name-access-associations-request
+- name: GetExportRequest
+  property_count: 5
+  slug: aws-api-gateway-get-export-request
+- name: GetIntegrationResponseResponse
+  property_count: 6
+  slug: aws-api-gateway-get-integration-response-response
+- name: GetIntegrationResponsesRequest
+  property_count: 4
+  slug: aws-api-gateway-get-integration-responses-request
+- name: GetMethodResponseRequest
+  property_count: 4
+  slug: aws-api-gateway-get-method-response-request
+- name: GetPortalProductResponse
+  property_count: 7
+  slug: aws-api-gateway-get-portal-product-response
+- name: GetPortalProductSharingPolicyRequest
+  property_count: 1
+  slug: aws-api-gateway-get-portal-product-sharing-policy-request
+- name: GetPortalProductSharingPolicyResponse
+  property_count: 2
+  slug: aws-api-gateway-get-portal-product-sharing-policy-response
+- name: GetPortalResponse
+  property_count: 14
+  slug: aws-api-gateway-get-portal-response
+- name: GetProductPageRequest
+  property_count: 3
+  slug: aws-api-gateway-get-product-page-request
+- name: GetProductPageResponse
+  property_count: 4
+  slug: aws-api-gateway-get-product-page-response
+- name: GetProductRestEndpointPageResponse
+  property_count: 9
+  slug: aws-api-gateway-get-product-rest-endpoint-page-response
+- name: GetRouteResponseResponse
+  property_count: 5
+  slug: aws-api-gateway-get-route-response-response
+- name: GetRouteResponsesRequest
+  property_count: 4
+  slug: aws-api-gateway-get-route-responses-request
+- name: GetRoutingRuleResponse
+  property_count: 5
+  slug: aws-api-gateway-get-routing-rule-response
+- name: GetSdkRequest
+  property_count: 4
+  slug: aws-api-gateway-get-sdk-request
+- name: GetTagsRequest
+  property_count: 3
+  slug: aws-api-gateway-get-tags-request
+- name: GetUsagePlanKeyRequest
+  property_count: 2
+  slug: aws-api-gateway-get-usage-plan-key-request
+- name: GetUsagePlanKeysRequest
+  property_count: 4
+  slug: aws-api-gateway-get-usage-plan-keys-request
+- name: GetUsageRequest
+  property_count: 6
+  slug: aws-api-gateway-get-usage-request
+- name: Integration
+  property_count: 4
+  slug: aws-api-gateway-integration
+- name: Integrations
+  property_count: 1
+  slug: aws-api-gateway-integrations
+- name: ListPortalProductsRequest
+  property_count: 3
+  slug: aws-api-gateway-list-portal-products-request
+- name: ListPortalsResponse
+  property_count: 2
+  slug: aws-api-gateway-list-portals-response
+- name: ListProductPagesRequest
+  property_count: 4
+  slug: aws-api-gateway-list-product-pages-request
+- name: ListProductPagesResponse
+  property_count: 2
+  slug: aws-api-gateway-list-product-pages-response
+- name: ListProductRestEndpointPagesRequest
+  property_count: 4
+  slug: aws-api-gateway-list-product-rest-endpoint-pages-request
+- name: ListRoutingRulesRequest
+  property_count: 4
+  slug: aws-api-gateway-list-routing-rules-request
+- name: MethodResponse
+  property_count: 3
+  slug: aws-api-gateway-method-response
+- name: Method
+  property_count: 3
+  slug: aws-api-gateway-method
+- name: PutMethodRequest
+  property_count: 2
+  slug: aws-api-gateway-put-method-request
+- name: PutMethodResponseRequest
+  property_count: 6
+  slug: aws-api-gateway-put-method-response-request
+- name: PutPortalProductSharingPolicyRequest
+  property_count: 2
+  slug: aws-api-gateway-put-portal-product-sharing-policy-request
+- name: PutPortalProductSharingPolicyResponse
+  property_count: 0
+  slug: aws-api-gateway-put-portal-product-sharing-policy-response
+- name: PutRoutingRuleRequest
+  property_count: 6
+  slug: aws-api-gateway-put-routing-rule-request
+- name: PutRoutingRuleResponse
+  property_count: 5
+  slug: aws-api-gateway-put-routing-rule-response
+- name: ResetAuthorizersCacheRequest
+  property_count: 2
+  slug: aws-api-gateway-reset-authorizers-cache-request
+- name: Resources
+  property_count: 1
+  slug: aws-api-gateway-resources
+- name: Route
+  property_count: 4
+  slug: aws-api-gateway-route
+- name: Routes
+  property_count: 1
+  slug: aws-api-gateway-routes
+- name: Stage_2
+  property_count: 4
+  slug: aws-api-gateway-stage-2
+- name: Stages_2
+  property_count: 1
+  slug: aws-api-gateway-stages-2
+- name: Stages
+  property_count: 1
+  slug: aws-api-gateway-stages
+- name: TagResourceRequest
+  property_count: 2
+  slug: aws-api-gateway-tag-resource-request
+- name: Tags
+  property_count: 1
+  slug: aws-api-gateway-tags
+- name: UntagResourceRequest
+  property_count: 2
+  slug: aws-api-gateway-untag-resource-request
+- name: UpdateApiMappingRequest
+  property_count: 5
+  slug: aws-api-gateway-update-api-mapping-request
+- name: UpdateApiMappingResponse
+  property_count: 4
+  slug: aws-api-gateway-update-api-mapping-response
+- name: UpdateClientCertificateRequest
+  property_count: 2
+  slug: aws-api-gateway-update-client-certificate-request
+- name: UpdateIntegrationResponseResponse
+  property_count: 6
+  slug: aws-api-gateway-update-integration-response-response
+- name: UpdateMethodResponseRequest
+  property_count: 5
+  slug: aws-api-gateway-update-method-response-request
+- name: UpdatePortalProductRequest
+  property_count: 4
+  slug: aws-api-gateway-update-portal-product-request
+- name: UpdatePortalProductResponse
+  property_count: 7
+  slug: aws-api-gateway-update-portal-product-response
+- name: UpdatePortalRequest
+  property_count: 7
+  slug: aws-api-gateway-update-portal-request
+- name: UpdatePortalResponse
+  property_count: 14
+  slug: aws-api-gateway-update-portal-response
+- name: UpdateProductPageResponse
+  property_count: 4
+  slug: aws-api-gateway-update-product-page-response
+- name: UpdateProductRestEndpointPageResponse
+  property_count: 8
+  slug: aws-api-gateway-update-product-rest-endpoint-page-response
+- name: UpdateRouteResponseRequest
+  property_count: 7
+  slug: aws-api-gateway-update-route-response-request
+- name: UpdateRouteResponseResponse
+  property_count: 5
+  slug: aws-api-gateway-update-route-response-response
+- name: UpdateUsageRequest
+  property_count: 3
+  slug: aws-api-gateway-update-usage-request
+- name: UsagePlanKey
+  property_count: 4
+  slug: aws-api-gateway-usage-plan-key
+- name: UsagePlanKeys
+  property_count: 2
+  slug: aws-api-gateway-usage-plan-keys
+- name: Usage
+  property_count: 5
+  slug: aws-api-gateway-usage
 - name: Connection
   property_count: 3
   slug: management-connection
@@ -1153,6 +1938,10 @@ jsonld:
   name: Amazon Api Gateway Context
   property_count: 13
   slug: amazon-api-gateway-context
+- class_count: 120
+  name: Aws Api Gateway Context
+  property_count: 142
+  slug: aws-api-gateway-context
 - class_count: 1
   name: Aws Api Gateway Management Connection Context
   property_count: 5
@@ -1274,28 +2063,32 @@ jsonld:
   property_count: 1
   slug: aws-api-gateway-v2-stages-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Amazon API Gateway MCP
+  slug: amazon-api-gateway-mcp
 modified: '2026-09-16'
 name: Amazon API Gateway
 nav: Providers
 network: true
-overview: 'Amazon API Gateway publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizers API, Connections API, Deployments API, and 20 more. Tagged areas include API Gateway, Amazon Web Services, Cloud, REST, and HTTP.
+overview: 'Amazon API Gateway is listed with 39 APIs on the [APIs.io](https://apis.io/) network, including Authorizers API, Connections API, Deployments API, and 36 more. Tagged areas include API Gateway, Amazon Web Services, Cloud, REST, and HTTP.
 
 
-  The Amazon API Gateway catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 31 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Amazon API Gateway catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 32 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Amazon API Gateway''s developer surface includes API reference, signup flow, authentication, documentation, getting-started guide, pricing, CLI, and 39 more developer resources.'
+  Amazon API Gateway''s developer surface includes CLI, changelog, signup flow, API reference, authentication, documentation, getting-started guide, and 98 more developer resources.'
 plans:
-- name: Aws Api Gateway Plans Pricing
+- name: Amazon API Gateway Plans Pricing
   plan_count: 6
   slug: aws-api-gateway-plans-pricing
-- name: Aws Api Gateway Price Estimates
+- name: Amazon API Gateway Price Estimates
   plan_count: 0
   slug: aws-api-gateway-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 12
-  name: Aws Api Gateway Rate Limits
+  name: Amazon API Gateway Rate Limits
   slug: aws-api-gateway-rate-limits
 rules:
 - authorship: generated
@@ -1322,6 +2115,18 @@ rules:
     warn: 3
   slug: aws-api-gateway-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon API Gateway API Rules
+  rule_count: 59
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 4
+  slug: aws-api-gateway-rules
+- authorship: generated
   effective_rule_count: 81
   extends:
   - spectral:oas
@@ -1335,65 +2140,91 @@ rules:
   slug: aws-api-gateway-spectral-rules
 score:
   band: exemplar
-  composite: 76.0
+  composite: 76.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.39
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 51
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 100.0
-    contract_governance: 27.3
-    contract_quality: 79.6
-    developer_ergonomics: 67.9
-    discoverability: 78.6
-    operational_transparency: 52.6
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 83.1
+    developer_ergonomics: 79.2
+    discoverability: 88.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.4
+  previous_composite: 76.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 45.7
-      total: 35
+      marker_coverage: 72.9
+      total: 48
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 0.0
 screenshot: https://apis.io/screenshots/aws-api-gateway/aws-api-gateway-2026-06-20T172738.png
 security:
 - kind: authentication
-  name: Aws Api Gateway Authentication
+  name: Amazon API Gateway Authentication
   slug: aws-api-gateway-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aws Api Gateway Domain Security
+  name: Amazon API Gateway Domain Security
   slug: aws-api-gateway-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aws Api Gateway Vulnerability Disclosure
+  name: Amazon API Gateway Vulnerability Disclosure
   slug: aws-api-gateway-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aws Api Gateway Trust Center
+  name: Amazon API Gateway Trust Center
   slug: aws-api-gateway-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: deploy-rest-api
+  slug: aws-api-gateway-deploy-rest-api
+- name: meter-api-keys
+  slug: aws-api-gateway-meter-api-keys
 slug: aws-api-gateway
 tags:
 - API Gateway
@@ -1404,7 +2235,7 @@ tags:
 - WebSocket
 - Serverless
 - MCP
-- AgentCore
+- Agent Core
 - Developer Portal
 - Developer Tools
 - Real-Time

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Kizik's Universal Commerce Protocol surface, exposed over MCP at https://kizik.com/api/ucp/mcp. An unauthenticated tools/list returns thirteen tools covering catalog search and lookup, cart create/upd
@@ -141,6 +145,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kizik.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/kizik/terms/kizik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kizik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kizik/privacy/kizik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kizik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kizik/eligibility/kizik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kizik-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kizik/ai-preferences/kizik-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kizik-ai-preferences.yml
 created: '2026-08-23'
 description: 'Kizik is the hands-free footwear company founded in Alpine, Utah, built on the patented Cage and Inner Cage step-in technology that lets a wearer put on a shoe without bending down, tying, or using their hands. Kizik sells direct-to-consumer at kizik.com across men''s, women''s and kids'' lines, and licenses its hands-free technology to other footwear brands. Kizik has no traditional developer program, but it operates a real, publicly reachable agent commerce surface: its Shopify storefront serves an agent instruction document at /agents.md and /llms.txt, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and an unauthenticated MCP endpoint at /api/ucp/mcp exposing thirteen catalog, cart, checkout and order tools with full JSON Schema inputs. Customer identity is OpenID Connect, discoverable at /.well-known/openid-configuration.'
 image: https://kizik.com/cdn/shop/files/social-image-athens-2-soft-chambray.jpg?v=1738684971&width=2048
@@ -156,12 +180,12 @@ network: true
 overview: 'Kizik is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Footwear, and Consumer Goods.
 
 
-  Kizik''s developer surface includes documentation, engineering blog, support, signup flow, and 16 more developer resources.'
+  Kizik''s developer surface includes documentation, engineering blog, support, signup flow, and 20 more developer resources.'
 plans:
 - name: Kizik Plans Pricing
   plan_count: 0
   slug: kizik-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Kizik Rate Limits
@@ -173,9 +197,20 @@ scopes:
   summary_line: 4 scopes · authorization_code
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.01
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -183,13 +218,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 24.7
+  previous_composite: 25.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -199,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

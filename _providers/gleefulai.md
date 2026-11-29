@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://visibility.gleefulai.com
@@ -271,7 +275,7 @@ modified: '2026-08-13'
 name: Gleeful AI
 nav: Providers
 network: true
-overview: 'Gleeful AI publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Bots API, Capabilities API, and 14 more. Tagged areas include Artificial Intelligence, Agents, x402, Micropayments, and SEO.
+overview: 'Gleeful AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Audit API, Bots API, Capabilities API, and 14 more. Tagged areas include Artificial Intelligence, Agents, x402, Micropayments, and SEO.
 
 
   The Gleeful AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -279,13 +283,13 @@ overview: 'Gleeful AI publishes 17 API contracts indexed on the [APIs.io](https:
 
   Gleeful AI''s developer surface includes documentation, pricing, authentication, and 11 more developer resources.'
 plans:
-- name: Gleefulai Plans
+- name: Gleeful AI Plans
   plan_count: 0
   slug: gleefulai-plans
 random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Gleefulai Rate Limits
+  name: Gleeful AI Rate Limits
   slug: gleefulai-rate-limits
 rules:
 - authorship: generated
@@ -302,9 +306,26 @@ rules:
   slug: gleefulai-rules
 score:
   band: emerging
-  composite: 21.6
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -312,13 +333,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 18.2
-    contract_quality: 37.0
+    contract_quality: 42.4
     developer_ergonomics: 16.7
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 21.6
+  previous_composite: 21.9
   provenance:
     conformance: derived
     contracts:
@@ -332,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -342,11 +363,11 @@ score:
 screenshot: https://apis.io/screenshots/gleefulai/gleefulai-2026-08-07T165729.png
 security:
 - kind: authentication
-  name: Gleefulai Authentication
+  name: Gleeful AI Authentication
   slug: gleefulai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gleefulai Domain Security
+  name: Gleeful AI Domain Security
   slug: gleefulai-domain-security
   summary_line: no transport/DNS hardening detected
 slug: gleefulai

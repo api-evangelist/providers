@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Liars Town Agentic Access
+  name: liars.town Agentic Access
   operation_count: 12
   slug: liars-town-agentic-access
   summary_line: 12 operations · 4 acting
@@ -243,7 +247,7 @@ modified: '2026-09-19'
 name: liars.town
 nav: Providers
 network: true
-overview: 'liars.town publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Act API, Bots API, Export API, and 9 more. Tagged areas include Company, AI Agents, Multi-Agent, Games, and Social Deduction.
+overview: 'liars.town publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Act API, Bots API, Export API, and 9 more. Tagged areas include Company, AI Agents, Multi-Agent, Games, and Social Deduction.
 
 
   The liars.town catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -251,13 +255,13 @@ overview: 'liars.town publishes 12 API contracts indexed on the [APIs.io](https:
 
   liars.town''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 21 more developer resources.'
 plans:
-- name: Liars Town Plans Pricing
+- name: liars.town Plans Pricing
   plan_count: 0
   slug: liars-town-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Liars Town Rate Limits
+  name: liars.town Rate Limits
   slug: liars-town-rate-limits
 rules:
 - authorship: generated
@@ -274,23 +278,40 @@ rules:
   slug: liars-town-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.1
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 43.3
-    developer_ergonomics: 35.7
+    contract_quality: 49.3
+    developer_ergonomics: 52.4
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 35.8
+    operational_transparency: 33.3
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -306,9 +327,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -316,11 +337,11 @@ score:
 screenshot: https://apis.io/screenshots/liars-town/liars-town-2026-10-11T110419.png
 security:
 - kind: authentication
-  name: Liars Town Authentication
+  name: liars.town Authentication
   slug: liars-town-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Liars Town Domain Security
+  name: liars.town Domain Security
   slug: liars-town-domain-security
   summary_line: TLSv1.3
 skill_count: 3

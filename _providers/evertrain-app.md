@@ -1,0 +1,218 @@
+---
+access_model:
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
+  pricing: free
+  public: true
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: true
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 2.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Internal API used by Evertrain web app for waitlist and other functions (e.g., POST /api/waitlist). Not publicly documented.
+  name: Evertrain API
+  slug: evertrain-api
+artifact_total: 6
+common:
+- group: commercial
+  href: https://artifacts.apis.io/evertrain-app/plans/evertrain-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/evertrain-app-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/evertrain-app/llms/evertrain-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/evertrain-app-llms.txt
+- group: other
+  href: https://artifacts.apis.io/evertrain-app/hosts/evertrain-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/evertrain-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/evertrain-app/vendors/evertrain-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/evertrain-app-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/evertrain-app/security/evertrain-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/evertrain-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://evertrain.app/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://evertrain.app/privacy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://evertrain.app/terms/
+- group: commercial
+  href: https://artifacts.apis.io/evertrain-app/terms/evertrain-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evertrain-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evertrain-app/privacy/evertrain-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evertrain-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evertrain-app/eligibility/evertrain-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evertrain-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/evertrain-app/ai-preferences/evertrain-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/evertrain-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/evertrain-app/data-license/evertrain-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evertrain-app-data-license.yml
+coverage:
+  checked: '2026-11-07'
+  detail: API endpoints like POST /api/waitlist exist but are undocumented and require POST, making the API gated behind authentication.
+  evidence:
+  - status: 405
+    url: https://evertrain.app/api/waitlist
+  reason: auth-required
+  state: gated
+created: '2026-11-07'
+description: Evertrain provides a platform that lets users bring their own AI models to coach personal fitness and health. The app captures detailed workout data—including sets, reps, RIR, sleep, mood, and cardio—allowing the AI to generate personalized training programs, track progress, and explain its reasoning. Users can connect large language models such as Claude or ChatGPT, and the system logs every change with a transparent feed. Evertrain emphasizes privacy, giving users control over data and token access, and offers tools for injury prevention, preference learning, and performance optimization.
+image: https://evertrain.app/favicon.svg
+layout: provider
+modified: '2026-11-07'
+name: Evertrain
+nav: Providers
+network: true
+overview: Evertrain is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Fitness, Health, and Training.
+plans:
+- name: Evertrain Plans Pricing
+  plan_count: 2
+  slug: evertrain-app-plans-pricing
+random_paper: 16
+rate_limits:
+- limit_count: 0
+  name: Evertrain Rate Limits
+  slug: evertrain-app-rate-limits
+scopes:
+- name: Evertrain Scopes
+  scope_count: 0
+  slug: evertrain-app-scopes
+  summary_line: OAuth 2.0 · no documented scopes
+score:
+  band: emerging
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 12.1
+      score: 18.4
+      weight: 0.15
+    base: 17.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.05
+  coverage:
+    artifact_dirs: 26
+    catalog_earned: 45.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 70.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 48.9
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 73.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.0
+  provenance:
+    conformance: unknown
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 18.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Evertrain Authentication
+  slug: evertrain-app-authentication
+  summary_line: 0 schemes
+- kind: domain-security
+  name: Evertrain Domain Security
+  slug: evertrain-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: evertrain-app
+tags:
+- Company
+- Artificial Intelligence
+- Fitness
+- Health
+- Training
+website: https://evertrain.app/
+---

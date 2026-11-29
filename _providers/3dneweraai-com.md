@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for 3D New Era AI platform, documented at the developer docs.
@@ -106,6 +110,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://3dneweraai.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/3dneweraai-com/terms/3dneweraai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/3dneweraai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/3dneweraai-com/privacy/3dneweraai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3dneweraai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/3dneweraai-com/eligibility/3dneweraai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/3dneweraai-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/3dneweraai-com/data-license/3dneweraai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/3dneweraai-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Docs are rendered client‑side JavaScript, no machine‑readable spec was found.
@@ -129,31 +153,48 @@ network: true
 overview: '3D New Era AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Architecture, Interior Design, Open Source, and Multi-Modal.
 
 
-  3D New Era AI''s developer surface includes changelog, documentation, API reference, pricing, and 10 more developer resources.'
+  3D New Era AI''s developer surface includes changelog, documentation, API reference, pricing, and 14 more developer resources.'
 plans:
-- name: 3Dneweraai Com Plans Pricing
+- name: 3D New Era AI Plans Pricing
   plan_count: 0
   slug: 3dneweraai-com-plans-pricing
-random_paper: 15
+random_paper: 7
 score:
   band: emerging
-  composite: 11.1
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    base: 19.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.91
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 57.5
-    operational_transparency: 7.9
-  previous_composite: 17.6
+    developer_ergonomics: 16.7
+    discoverability: 68.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.9
   provenance:
     mcp: first-party
   regulatory:
@@ -161,17 +202,17 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: 3Dneweraai Com Domain Security
+  name: 3D New Era AI Domain Security
   slug: 3dneweraai-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: 3dneweraai-com

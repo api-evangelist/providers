@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Iress Sourcing APIs bring the UK mortgage and protection sourcing data behind The Exchange, Xplan Mortgage and Trigold directly into a CRM, platform or website. Access is arranged with Iress; no publi
@@ -187,6 +191,21 @@ common:
   title: ''
   type: Contact
   url: https://www.iress.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/iress/terms/iress-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iress-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iress/privacy/iress-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iress-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/iress/data-license/iress-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iress-data-license.yml
 created: '2025-02-12'
 description: Iress is a technology company providing software to the financial services industry, used by more than 10,000 businesses and 500,000 users. Its products span financial advice (Xplan and Xplan Integrations), trading and market data (Iress Pro, Viewpoint, FIX, order and institutional trading systems, real-time market data from 100+ markets), investment management, and UK mortgage and protection sourcing (The Exchange, Xplan Mortgage, Trigold), whose Sourcing APIs let platforms integrate Iress sourcing data. Iress sold its QuantHouse business (QuantFeed market data API) to BAHA Tech Holding AG, and the former QuantFeed page on iress.com now returns 404.
 finops:
@@ -206,35 +225,46 @@ network: true
 overview: 'Iress is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Data, Market Data, Trading, Wealth Management, and Financial Advice.
 
 
-  Iress'' developer surface includes authentication, documentation, engineering blog, support, legal docs, and 25 more developer resources.'
+  Iress'' developer surface includes authentication, documentation, engineering blog, support, legal docs, and 28 more developer resources.'
 plans:
 - name: Iress Plans Pricing
   plan_count: 0
   slug: iress-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Iress Rate Limits
   slug: iress-rate-limits
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 33.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 28.6
-    discoverability: 70.5
-    operational_transparency: 2.6
-  previous_composite: 30.8
+    contract_quality: 28.6
+    developer_ergonomics: 35.7
+    discoverability: 71.4
+    operational_transparency: 4.8
+  previous_composite: 33.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -243,9 +273,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

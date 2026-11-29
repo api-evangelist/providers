@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Western's institutional identity provider, publishing machine-readable SAML 2.0 metadata through the Canadian Access Federation. entityID https://shibidp.uwo.ca/idp/shibboleth, mdui:DisplayName "Unive
@@ -172,7 +176,7 @@ description: 'Western University is a public research university in London, Onta
 finops:
 - has_sources: true
   method: generated
-  name: Western Finops
+  name: Western University Finops
   primary_unit: ''
   service_category: Education
   slug: western-finops
@@ -196,17 +200,28 @@ overview: 'Western University is listed with 6 APIs on the [APIs.io](https://api
 
   Western University''s developer surface includes documentation, support, engineering blog, authentication, code examples, and 18 more developer resources.'
 plans:
-- name: Western Plans Pricing
+- name: Western University Plans Pricing
   plan_count: 2
   slug: western-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Western Rate Limits
+  name: Western University Rate Limits
   slug: western-rate-limits
 score:
   band: emerging
-  composite: 23.8
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 18.4
+      score: 22.5
+      weight: 0.15
+    base: 22.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.16
   coverage:
     artifact_dirs: 12
     catalog_earned: 47.0
@@ -216,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 20.4
+    contract_quality: 23.9
     developer_ergonomics: 35.7
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -229,7 +244,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.8
+  previous_composite: 23.2
   provenance:
     conformance: first-party
   regulatory:
@@ -237,9 +252,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/western/western-2026-06-20T201359.png
 security:
 - kind: authentication
-  name: Western Authentication
+  name: Western University Authentication
   slug: western-authentication
   summary_line: saml2/cas/oauth2/oidc · 4 schemes
 - kind: domain-security
-  name: Western Domain Security
+  name: Western University Domain Security
   slug: western-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: western

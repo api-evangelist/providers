@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: On-appliance REST API exposed by every SC//HyperCore (HC3) clustered node for automating virtual machines, virtual disks, networks, snapshots, snapshot schedules, replication, node and cluster operati
@@ -274,6 +278,16 @@ common:
   title: ''
   type: WellKnown
   url: well-known/scale-computing-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/scale-computing/privacy/scale-computing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scale-computing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scale-computing/compliance/scale-computing-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scale-computing-compliance.yml
 created: '2026-08-26'
 description: 'Scale Computing builds SC//Platform, an edge-computing and hyperconverged infrastructure stack made up of SC//HyperCore (a self-healing KVM-based virtualization and storage OS that runs on clustered appliance nodes) and SC//Fleet Manager (a cloud console that monitors, updates and orchestrates thousands of distributed HyperCore clusters, VMs and containerized edge applications from one place). The programmable surface is split the same way: SC//HyperCore exposes an on-appliance REST API at /rest/v1 on each clustered node for VM, disk, network, snapshot and replication automation, while SC//Fleet Manager exposes a public, API-key-authenticated cloud REST API at api.scalecomputing.com for fleet-wide clusters, virtual machines, conditions, metrics, organization activity and API-key management. Scale Computing also ships and maintains a first-party Ansible collection and Terraform provider for HyperCore, publishes REST API example scripts on GitHub, and defines a JSON Schema for
   Fleet Manager application manifests used by its edge application lifecycle management feature.'
@@ -287,18 +301,18 @@ modified: '2026-08-26'
 name: Scale Computing
 nav: Providers
 network: true
-overview: 'Scale Computing publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Clusters API, Conditions API, and 15 more. Tagged areas include Edge Computing, Hyperconverged Infrastructure, Virtualization, Infrastructure Management, and Fleet Management.
+overview: 'Scale Computing publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including API Keys API, Clusters API, Conditions API, and 15 more. Tagged areas include Edge Computing, Hyperconverged Infrastructure, Virtualization, Infrastructure Management, and Fleet Management.
 
 
   The Scale Computing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Scale Computing''s developer surface includes documentation, API reference, support, engineering blog, pricing, authentication, and 25 more developer resources.'
+  Scale Computing''s developer surface includes documentation, API reference, support, engineering blog, pricing, authentication, and 27 more developer resources.'
 plans:
 - name: Scale Computing Plans Pricing
   plan_count: 0
   slug: scale-computing-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Scale Computing Rate Limits
@@ -317,24 +331,41 @@ rules:
     warn: 9
   slug: scale-computing-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.27
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 41.2
+    contract_quality: 45.0
     developer_ergonomics: 54.2
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 38.3
+    operational_transparency: 4.8
+  previous_composite: 40.3
   provenance:
     conformance: derived
     contracts:
@@ -349,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

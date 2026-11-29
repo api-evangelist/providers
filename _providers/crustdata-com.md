@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Real-time B2B data API for AI agents providing firmographic data.
@@ -220,13 +224,13 @@ overview: 'Crustdata is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
   Crustdata''s developer surface includes CLI, changelog, pricing, engineering blog, documentation, and 20 more developer resources.'
 plans:
-- name: Crustdata Com Plans Pricing
+- name: Crustdata Plans Pricing
   plan_count: 2
   slug: crustdata-com-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Crustdata Com Rate Limits
+  name: Crustdata Rate Limits
   slug: crustdata-com-rate-limits
 rules:
 - authorship: generated
@@ -243,21 +247,40 @@ rules:
   slug: crustdata-com-rules
 score:
   band: thin
-  composite: 38.6
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 35.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.89
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 25.7
+    contract_quality: 26.2
     developer_ergonomics: 19.0
-    discoverability: 56.7
-    operational_transparency: 44.7
+    discoverability: 66.7
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.9
   provenance:
     conformance: derived
     contracts:
@@ -271,16 +294,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Crustdata Com Domain Security
+  name: Crustdata Domain Security
   slug: crustdata-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: crustdata-com

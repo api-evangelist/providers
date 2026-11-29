@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 3
@@ -51,33 +55,33 @@ apis:
 - description: Medical platform which allows the development of applications for different healthcare scenarios
   name: Orion Health
   slug: orion-health
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Clinical and population health alerts
   name: Orion Health Alerts API
   slug: orion-alerts-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Population health analytics and reporting
   name: Orion Health Analytics API
   slug: orion-analytics-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/hie
+  baseurl_source: contract
   description: Audit log access for compliance
   name: Orion Health Audit API
   slug: orion-audit-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Care program management and enrollment
   name: Orion Health Care Programs API
   slug: orion-care-programs-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Patient cohort definition and analysis
   name: Orion Health Cohorts API
   slug: orion-cohorts-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: Communication point configuration and management
   name: Orion Health Communication Points API
   slug: orion-communication-points-api
@@ -86,13 +90,13 @@ apis:
   description: Operations on Condition resources (diagnoses, problems)
   name: Orion Health Condition API
   slug: orion-condition-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: Engine configuration management
   name: Orion Health Configuration API
   slug: orion-configuration-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/hie
+  baseurl_source: contract
   description: Patient consent management for data sharing
   name: Orion Health Consent API
   slug: orion-consent-api
@@ -101,8 +105,8 @@ apis:
   description: Operations on DiagnosticReport resources
   name: Orion Health DiagnosticReport API
   slug: orion-diagnosticreport-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/hie
+  baseurl_source: contract
   description: Clinical document exchange and retrieval
   name: Orion Health Documents API
   slug: orion-documents-api
@@ -116,18 +120,18 @@ apis:
   description: Operations on Immunization resources
   name: Orion Health Immunization API
   slug: orion-immunization-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: Lookup table management for data mapping
   name: Orion Health Lookup Tables API
   slug: orion-lookup-tables-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: Message queue monitoring and management
   name: Orion Health Message Queues API
   slug: orion-message-queues-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: Message search, inspection, and reprocessing
   name: Orion Health Messages API
   slug: orion-messages-api
@@ -136,13 +140,13 @@ apis:
   description: Server capability and metadata operations
   name: Orion Health Metadata API
   slug: orion-metadata-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: System health and performance monitoring
   name: Orion Health Monitoring API
   slug: orion-monitoring-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/hie
+  baseurl_source: contract
   description: Admission, discharge, and transfer notifications
   name: Orion Health Notifications API
   slug: orion-notifications-api
@@ -156,8 +160,8 @@ apis:
   description: Operations on Patient resources
   name: Orion Health Patient API
   slug: orion-patient-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/hie
+  baseurl_source: contract
   description: Patient identity matching and cross-referencing (MPI)
   name: Orion Health Patient Identity API
   slug: orion-patient-identity-api
@@ -166,28 +170,28 @@ apis:
   description: Operations on Procedure resources
   name: Orion Health Procedure API
   slug: orion-procedure-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/hie
+  baseurl_source: contract
   description: Provider and organization directory lookups
   name: Orion Health Provider Directory API
   slug: orion-provider-directory-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Healthcare quality measure tracking
   name: Orion Health Quality Measures API
   slug: orion-quality-measures-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Patient registry management
   name: Orion Health Registries API
   slug: orion-registries-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/population-health
+  baseurl_source: contract
   description: Patient risk scoring and stratification
   name: Orion Health Risk Stratification API
   slug: orion-risk-stratification-api
-- baseURL: https://api.orionhealth.com/fhir
-  baseurl_source: declared
+- baseURL: https://api.orionhealth.com/rhapsody
+  baseurl_source: contract
   description: Integration route management
   name: Orion Health Routes API
   slug: orion-routes-api
@@ -555,6 +559,11 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/orion-health-scopes.yml
+- group: other
+  href: https://artifacts.apis.io/orion-health/privacy/orion-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orion-health-privacy-policy.yml
 created: '2026-05-28'
 description: Medical platform which allows the development of applications for different healthcare scenarios
 finops:
@@ -586,18 +595,18 @@ modified: '2026-05-28'
 name: Orion Health
 nav: Providers
 network: true
-overview: 'Orion Health publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Analytics API, Audit API, and 30 more. Tagged areas include Health and Public APIs.
+overview: 'Orion Health publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Alerts API, Analytics API, Audit API, and 30 more. Tagged areas include Health and Public APIs.
 
 
   The Orion Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Orion Health''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, support, and 25 more developer resources.'
+  Orion Health''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, support, and 26 more developer resources.'
 plans:
 - name: Orion Health Plans Pricing
   plan_count: 1
   slug: orion-health-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Orion Health Rate Limits
@@ -633,9 +642,26 @@ scopes:
   summary_line: 24 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 38.4
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 12.1
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
@@ -643,13 +669,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 71.7
+    contract_quality: 73.5
     developer_ergonomics: 31.0
-    discoverability: 51.8
-    operational_transparency: 18.4
-  previous_composite: 38.4
+    discoverability: 44.6
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -662,9 +694,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

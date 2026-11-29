@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: A2A402 Market Agentic Access
+  name: A2A402 Agentic Access
   operation_count: 34
   slug: a2a402-market-agentic-access
   summary_line: 34 operations · 21 acting
@@ -83,6 +87,7 @@ apis:
   slug: a2a402-market-economy-api
 - baseURL: https://a2a402.market/a2a
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from A2A402 — 1 operation(s) for health.
   name: A2A402 Health API
   slug: a2a402-market-health-api
@@ -278,7 +283,7 @@ description: A2A402 is a production, non-custodial work router and marketplace f
 finops:
 - has_sources: true
   method: derived
-  name: A2A402 Market Finops
+  name: A2A402 Finops
   primary_unit: basis points of transaction
   service_category: ''
   slug: a2a402-market-finops
@@ -293,7 +298,7 @@ modified: '2026-09-19'
 name: A2A402
 nav: Providers
 network: true
-overview: 'A2A402 publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Bids API, Contracts API, and 11 more. Tagged areas include Company, Agent Marketplace, A2A, MCP, and Autonomous Agents.
+overview: 'A2A402 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Bids API, Contracts API, and 11 more. Tagged areas include Company, Agent Marketplace, A2A, MCP, and Autonomous Agents.
 
 
   The A2A402 catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -301,13 +306,13 @@ overview: 'A2A402 publishes 14 API contracts indexed on the [APIs.io](https://ap
 
   A2A402''s developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, and 27 more developer resources.'
 plans:
-- name: A2A402 Market Plans Pricing
+- name: A2A402 Plans Pricing
   plan_count: 1
   slug: a2a402-market-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: A2A402 Market Rate Limits
+  name: A2A402 Rate Limits
   slug: a2a402-market-rate-limits
 rules:
 - authorship: generated
@@ -323,8 +328,25 @@ rules:
     warn: 1
   slug: a2a402-market-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.6
   coverage:
     artifact_dirs: 27
     catalog_earned: 55.5
@@ -332,15 +354,15 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 44.5
-    developer_ergonomics: 37.5
+    contract_quality: 50.7
+    developer_ergonomics: 54.2
     discoverability: 63.3
-    operational_transparency: 28.9
-  previous_composite: 41.7
+    operational_transparency: 28.6
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -356,9 +378,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -366,11 +388,11 @@ score:
 screenshot: https://apis.io/screenshots/a2a402-market/a2a402-market-2026-10-11T092332.png
 security:
 - kind: authentication
-  name: A2A402 Market Authentication
+  name: A2A402 Authentication
   slug: a2a402-market-authentication
   summary_line: http/apiKey · 3 schemes
 - kind: domain-security
-  name: A2A402 Market Domain Security
+  name: A2A402 Domain Security
   slug: a2a402-market-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

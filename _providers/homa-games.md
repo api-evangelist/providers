@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -104,6 +108,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/homa-games-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/homa-games/terms/homa-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/homa-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/homa-games/privacy/homa-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/homa-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/homa-games/eligibility/homa-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/homa-games-eligibility.yml
 created: '2026-07-17'
 description: Homa Games is a global mobile game developer and publisher headquartered in Paris, France, and backed by Northzone. Through its Homa Lab platform the company pairs data-driven tooling with creative expertise to help studios build commercially successful hyper-casual and hybrid-casual games, having worked with more than 1,000 studios to ship 80+ titles that have surpassed one billion downloads. Its developer surface centers on the Homa SDK (Homa Belly), a no-code Unity meta-SDK that bundles user consent, analytics, ad mediation, attribution and A/B ("N-testing") tooling, alongside Homa Lab modules for market watching, ideation, creative testing, analytics and the Homa Academy. Added to the API Evangelist network as a Northzone portfolio company and enriched here with its published developer-surface link properties and a domain-security profile; Homa exposes an SDK and developer platform rather than a public REST API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/homa-games.png
@@ -115,13 +134,24 @@ network: true
 overview: 'Homa Games is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Gaming, Mobile Games, and Game Development.
 
 
-  Homa Games'' developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, and 10 more developer resources.'
-random_paper: 7
+  Homa Games'' developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 19.3
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 19.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.71
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,12 +159,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -143,15 +173,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 19.3
+  previous_composite: 18.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

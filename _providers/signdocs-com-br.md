@@ -16,8 +16,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 64
+- acting_count: 32
   human_in_the_loop: 0
-  name: Signdocs Com Br Agentic Access
-  operation_count: 104
+  name: signdocs-com-br Agentic Access
+  operation_count: 52
   slug: signdocs-com-br-agentic-access
-  summary_line: 104 operations · 64 acting
+  summary_line: 52 operations · 32 acting
 api_count: 1
 apis:
 - baseURL: https://api.signdocs.com.br
@@ -75,6 +78,7 @@ apis:
   slug: signdocs-com-br-evidence-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
+  conformant_ops: 2
   description: Verificação de disponibilidade e histórico de saúde da API.
   name: signdocs-com-br Health API
   slug: signdocs-com-br-health-api
@@ -123,7 +127,7 @@ apis:
   description: Operações em grupos de documentos com múltiplos signatários.
   name: signdocs-com-br Document Groups API
   slug: signdocs-com-br-document-groups-api
-artifact_total: 33
+artifact_total: 62
 asyncapis:
 - description: ''
   name: Signdocs Com Br Webhooks
@@ -289,15 +293,102 @@ json_schemas:
 - name: AdvanceSessionResponse
   property_count: 18
   slug: signdocs-com-br-advance-session-response
+- name: CancelTransactionResponse
+  property_count: 3
+  slug: signdocs-com-br-cancel-transaction-response
+- name: CombinedStampResponse
+  property_count: 4
+  slug: signdocs-com-br-combined-stamp-response
+- name: CompleteSigningRequest
+  property_count: 2
+  slug: signdocs-com-br-complete-signing-request
+- name: ConfirmDocumentResponse
+  property_count: 4
+  slug: signdocs-com-br-confirm-document-response
 - name: CreateSigningSessionRequest
   property_count: 14
   slug: signdocs-com-br-create-signing-session-request
+- name: CreateTransactionRequest
+  property_count: 12
+  slug: signdocs-com-br-create-transaction-request
+- name: CreateTransactionResponse
+  property_count: 9
+  slug: signdocs-com-br-create-transaction-response
+- name: DocumentDownloadResponse
+  property_count: 7
+  slug: signdocs-com-br-document-download-response
+- name: DocumentUploadRequest
+  property_count: 2
+  slug: signdocs-com-br-document-upload-request
+- name: DocumentUploadResponse
+  property_count: 5
+  slug: signdocs-com-br-document-upload-response
+- name: EnrollmentRequest
+  property_count: 4
+  slug: signdocs-com-br-enrollment-request
+- name: EnrollmentResponse
+  property_count: 14
+  slug: signdocs-com-br-enrollment-response
+- name: EnrollmentStatusResponse
+  property_count: 11
+  slug: signdocs-com-br-enrollment-status-response
 - name: EnvelopeVerificationResponse
   property_count: 13
   slug: signdocs-com-br-envelope-verification-response
+- name: EvidenceResponse
+  property_count: 6
+  slug: signdocs-com-br-evidence-response
+- name: FinalizeResponse
+  property_count: 5
+  slug: signdocs-com-br-finalize-response
+- name: HealthHistoryResponse
+  property_count: 7
+  slug: signdocs-com-br-health-history-response
+- name: HealthResponse
+  property_count: 5
+  slug: signdocs-com-br-health-response
+- name: PrepareSigningRequest
+  property_count: 1
+  slug: signdocs-com-br-prepare-signing-request
+- name: PrepareSigningResponse
+  property_count: 4
+  slug: signdocs-com-br-prepare-signing-response
+- name: PresignRequest
+  property_count: 2
+  slug: signdocs-com-br-presign-request
+- name: PresignResponse
+  property_count: 6
+  slug: signdocs-com-br-presign-response
+- name: RegisterWebhookRequest
+  property_count: 2
+  slug: signdocs-com-br-register-webhook-request
+- name: RegisterWebhookResponse
+  property_count: 6
+  slug: signdocs-com-br-register-webhook-response
+- name: SigningCompleteResponse
+  property_count: 3
+  slug: signdocs-com-br-signing-complete-response
 - name: StepCompleteRequest
   property_count: 14
   slug: signdocs-com-br-step-complete-request
+- name: TokenRequest
+  property_count: 6
+  slug: signdocs-com-br-token-request
+- name: TokenResponse
+  property_count: 4
+  slug: signdocs-com-br-token-response
+- name: TransactionDetailResponse
+  property_count: 16
+  slug: signdocs-com-br-transaction-detail-response
+- name: TransactionListResponse
+  property_count: 3
+  slug: signdocs-com-br-transaction-list-response
+- name: WebhookListResponse
+  property_count: 2
+  slug: signdocs-com-br-webhook-list-response
+- name: WebhookTestResponse
+  property_count: 2
+  slug: signdocs-com-br-webhook-test-response
 jsonld:
 - class_count: 89
   name: Signdocs Com Br Context
@@ -308,17 +399,17 @@ modified: '2026-10-31'
 name: signdocs-com-br
 nav: Providers
 network: true
-overview: 'signdocs-com-br publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documents API, Envelopes API, and 11 more. Tagged areas include Company, Digital Signature, Brazil, and Document Management.
+overview: 'signdocs-com-br publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authentication API, Documents API, Envelopes API, and 11 more. Tagged areas include Company, Digital Signature, Brazil, and Document Management.
 
 
   The signdocs-com-br catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   signdocs-com-br''s developer surface includes sandbox, authentication, getting-started guide, API reference, and 27 more developer resources.'
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Signdocs Com Br Rate Limits
+  name: signdocs-com-br Rate Limits
   slug: signdocs-com-br-rate-limits
 rules:
 - authorship: generated
@@ -335,22 +426,39 @@ rules:
   slug: signdocs-com-br-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.01
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 73.5
-    developer_ergonomics: 42.3
-    discoverability: 53.6
-    operational_transparency: 44.7
+    contract_quality: 77.6
+    developer_ergonomics: 56.5
+    discoverability: 71.4
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -358,7 +466,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 47.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,25 +489,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/signdocs-com-br/signdocs-com-br-2026-11-03T143206.png
 security:
 - kind: authentication
-  name: Signdocs Com Br Authentication
+  name: signdocs-com-br Authentication
   slug: signdocs-com-br-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Signdocs Com Br Domain Security
+  name: signdocs-com-br Domain Security
   slug: signdocs-com-br-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Signdocs Com Br Vulnerability Disclosure
+  name: signdocs-com-br Vulnerability Disclosure
   slug: signdocs-com-br-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

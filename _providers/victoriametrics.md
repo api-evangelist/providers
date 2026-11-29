@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Victoriametrics Agentic Access
+  name: VictoriaMetrics Agentic Access
   operation_count: 25
   slug: victoriametrics-agentic-access
   summary_line: 25 operations · 12 acting
@@ -182,7 +186,7 @@ description: VictoriaMetrics is a fast open-source time-series database and moni
 finops:
 - has_sources: true
   method: generated
-  name: Victoriametrics Finops
+  name: VictoriaMetrics Finops
   primary_unit: ingestion-rate / active-series
   service_category: Observability / Time-Series
   slug: victoriametrics-finops
@@ -193,7 +197,7 @@ modified: '2026-05-08'
 name: VictoriaMetrics
 nav: Providers
 network: true
-overview: 'VictoriaMetrics publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Export API, Import API, and 6 more. Tagged areas include Database, Time Series, Monitoring, Open Source, and Prometheus.
+overview: 'VictoriaMetrics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Admin API, Export API, Import API, and 6 more. Tagged areas include Database, Time Series, Monitoring, Open Source, and Prometheus.
 
 
   The VictoriaMetrics catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -201,13 +205,13 @@ overview: 'VictoriaMetrics publishes 9 API contracts indexed on the [APIs.io](ht
 
   VictoriaMetrics'' developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 10 more developer resources.'
 plans:
-- name: Victoriametrics Plans Pricing
+- name: VictoriaMetrics Plans Pricing
   plan_count: 4
   slug: victoriametrics-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Victoriametrics Rate Limits
+  name: VictoriaMetrics Rate Limits
   slug: victoriametrics-rate-limits
 rules:
 - authorship: generated
@@ -224,7 +228,24 @@ rules:
   slug: victoriametrics-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.65
   coverage:
     artifact_dirs: 17
     catalog_earned: 50.5
@@ -234,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 40.4
+    contract_quality: 46.0
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 32.6
+    operational_transparency: 21.4
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -254,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -263,15 +284,15 @@ score:
 screenshot: https://apis.io/screenshots/victoriametrics/victoriametrics-2026-06-20T201019.png
 security:
 - kind: authentication
-  name: Victoriametrics Authentication
+  name: VictoriaMetrics Authentication
   slug: victoriametrics-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Victoriametrics Domain Security
+  name: VictoriaMetrics Domain Security
   slug: victoriametrics-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Victoriametrics Vulnerability Disclosure
+  name: VictoriaMetrics Vulnerability Disclosure
   slug: victoriametrics-vulnerability-disclosure
   summary_line: no policy recorded
 slug: victoriametrics

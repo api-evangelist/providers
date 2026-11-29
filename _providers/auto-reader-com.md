@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
-  name: Auto Reader Com Agentic Access
+  name: Auto Reader Agentic Access
   operation_count: 32
   slug: auto-reader-com-agentic-access
   summary_line: 32 operations · 26 acting
@@ -102,6 +106,7 @@ apis:
   slug: auto-reader-com-glossary-api
 - baseURL: https://api.auto-reader.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Auto Reader — 2 operation(s) for health.
   name: Auto Reader Health API
   slug: auto-reader-com-health-api
@@ -236,6 +241,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://auto-reader.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/auto-reader-com/terms/auto-reader-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auto-reader-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auto-reader-com/privacy/auto-reader-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auto-reader-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auto-reader-com/eligibility/auto-reader-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auto-reader-com-eligibility.yml
 created: '2026-11-02'
 description: Auto Reader provides a mobile app that turns books, manga, and PDFs into spoken audio using on-device lifelike voices. The service works offline, ensuring privacy, and offers free basic features with premium options for higher quality voices and additional formats. It supports multiple languages and integrates with popular e‑book libraries, delivering a hands‑free reading experience for commuters, visually impaired users, and anyone who prefers listening to reading.
 image: https://auto-reader.com/assets/og-cover.png
@@ -249,14 +269,14 @@ modified: '2026-11-02'
 name: Auto Reader
 nav: Providers
 network: true
-overview: 'Auto Reader publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ask API, Book API, Correct API, and 17 more. Tagged areas include Mobile, Accessibility, Audio, eBook, and Offline.
+overview: 'Auto Reader publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Ask API, Book API, Correct API, and 17 more. Tagged areas include Mobile, Accessibility, Audio, E‑book, and Offline.
 
 
   The Auto Reader catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Auto Reader''s developer surface includes authentication, documentation, API reference, pricing, and 15 more developer resources.'
-random_paper: 13
+  Auto Reader''s developer surface includes authentication, documentation, API reference, pricing, and 18 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -272,23 +292,46 @@ rules:
   slug: auto-reader-com-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.94
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 28.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 55.9
-    developer_ergonomics: 22.0
-    discoverability: 66.1
+    contract_quality: 62.8
+    developer_ergonomics: 30.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 3.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,21 +347,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Auto Reader Com Authentication
+  name: Auto Reader Authentication
   slug: auto-reader-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Auto Reader Com Domain Security
+  name: Auto Reader Domain Security
   slug: auto-reader-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1
@@ -330,7 +372,7 @@ tags:
 - Mobile
 - Accessibility
 - Audio
-- eBook
+- E‑book
 - Offline
 website: https://auto-reader.com/
 ---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 9
   human_in_the_loop: 0
-  name: Tenderapi Fr Agentic Access
+  name: tenderapi-fr Agentic Access
   operation_count: 23
   slug: tenderapi-fr-agentic-access
-  summary_line: 23 operations · 11 acting
+  summary_line: 23 operations · 9 acting
 api_count: 1
 apis:
 - description: The auth API from tenderapi-fr — 3 operation(s) for auth.
@@ -71,7 +75,7 @@ apis:
 - description: Search tender notices. **Available on all tiers** (free, pro).
   name: tenderapi-fr Tenders API
   slug: tenderapi-fr-tenders-api
-artifact_total: 24
+artifact_total: 30
 common:
 - group: agent
   href: https://artifacts.apis.io/tenderapi-fr/agentic-access/tenderapi-fr-agentic-access.yml
@@ -180,6 +184,11 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://tenderapi.fr/docs
+- group: other
+  href: https://artifacts.apis.io/tenderapi-fr/privacy/tenderapi-fr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenderapi-fr-privacy-policy.yml
 created: '2026-10-31'
 description: TenderAPI provides a unified API for French public procurement data from BOAMP and European TED data. It enables developers to search tenders, retrieve award outcomes, and analyze winner patterns across France and the EU. The service offers endpoints for tenders, awards, profiles, keys, billing, health checks, and more, with API key authentication. Documentation and OpenAPI spec are publicly available.
 image: https://tenderapi.fr/
@@ -187,9 +196,21 @@ json_schemas:
 - name: AwardOut
   property_count: 26
   slug: tenderapi-fr-award-out
+- name: CheckoutOut
+  property_count: 2
+  slug: tenderapi-fr-checkout-out
+- name: CheckoutRequest
+  property_count: 3
+  slug: tenderapi-fr-checkout-request
+- name: LoginIn
+  property_count: 1
+  slug: tenderapi-fr-login-in
 - name: MeOut
   property_count: 15
   slug: tenderapi-fr-me-out
+- name: PortalOut
+  property_count: 1
+  slug: tenderapi-fr-portal-out
 - name: ProfileCreate
   property_count: 16
   slug: tenderapi-fr-profile-create
@@ -199,6 +220,12 @@ json_schemas:
 - name: ProfilePreviewIn
   property_count: 16
   slug: tenderapi-fr-profile-preview-in
+- name: RenewalListOut
+  property_count: 11
+  slug: tenderapi-fr-renewal-list-out
+- name: StartRequest
+  property_count: 2
+  slug: tenderapi-fr-start-request
 - name: TenderOut
   property_count: 28
   slug: tenderapi-fr-tender-out
@@ -216,21 +243,21 @@ modified: '2026-10-31'
 name: tenderapi-fr
 nav: Providers
 network: true
-overview: 'tenderapi-fr publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Awards API, Billing API, and 5 more. Tagged areas include Company, Procurement, Public Data, France, and Europe.
+overview: 'tenderapi-fr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Auth API, Awards API, Billing API, and 5 more. Tagged areas include Company, Procurement, Public Data, France, and Europe.
 
 
   The tenderapi-fr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tenderapi-fr''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
+  tenderapi-fr''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 19 more developer resources.'
 plans:
-- name: Tenderapi Fr Plans Pricing
+- name: tenderapi-fr Plans Pricing
   plan_count: 0
   slug: tenderapi-fr-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Tenderapi Fr Rate Limits
+  name: tenderapi-fr Rate Limits
   slug: tenderapi-fr-rate-limits
 rules:
 - authorship: generated
@@ -246,28 +273,45 @@ rules:
     warn: 1
   slug: tenderapi-fr-rules
 scopes:
-- name: Tenderapi Fr Scopes
+- name: tenderapi-fr Scopes
   scope_count: 0
   slug: tenderapi-fr-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.3
+  band: developing
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.33
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 54.9
-    developer_ergonomics: 32.7
-    discoverability: 56.7
-    operational_transparency: 2.6
+    contract_quality: 63.2
+    developer_ergonomics: 51.8
+    discoverability: 66.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +320,13 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 39.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,22 +342,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/tenderapi-fr/tenderapi-fr-2026-11-03T144437.png
 security:
 - kind: authentication
-  name: Tenderapi Fr Authentication
+  name: tenderapi-fr Authentication
   slug: tenderapi-fr-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tenderapi Fr Domain Security
+  name: tenderapi-fr Domain Security
   slug: tenderapi-fr-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

@@ -12,37 +12,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 57.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tickfeed Pro Agentic Access
+  name: tickfeed-pro Agentic Access
   operation_count: 22
   slug: tickfeed-pro-agentic-access
   summary_line: 22 operations
@@ -57,7 +61,7 @@ apis:
 - description: The system API from tickfeed-pro — 3 operation(s) for system.
   name: tickfeed-pro System API
   slug: tickfeed-pro-system-api
-artifact_total: 22
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/tickfeed-pro/agentic-access/tickfeed-pro-agentic-access.yml
@@ -211,8 +215,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/TickFeedAPI
+- group: commercial
+  href: https://artifacts.apis.io/tickfeed-pro/terms/tickfeed-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tickfeed-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tickfeed-pro/privacy/tickfeed-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tickfeed-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tickfeed-pro/eligibility/tickfeed-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tickfeed-pro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tickfeed-pro/ai-preferences/tickfeed-pro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tickfeed-pro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tickfeed-pro/data-license/tickfeed-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tickfeed-pro-data-license.yml
 created: '2026-10-31'
 description: TickFeed provides real‑time and historical market data for gold, silver and 60 forex pairs via a REST API and an MCP server for AI assistants. Developers can access live bid/ask prices, OHLC candles, market hours, and symbol lists. The service offers a pay‑as‑you‑go pricing model with free credits for new accounts, detailed documentation, and a status page. It is operated by a sole trader in the United Kingdom.
+finops:
+- has_sources: true
+  method: derived
+  name: tickfeed-pro Finops
+  primary_unit: ''
+  service_category: ''
+  slug: tickfeed-pro-finops
+  template: true
 image: https://tickfeed.pro/static/brand/logo-512.png
 json_schemas:
 - name: CandlesResponse
@@ -247,21 +284,21 @@ modified: '2026-10-31'
 name: tickfeed-pro
 nav: Providers
 network: true
-overview: 'tickfeed-pro publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API, market data API, and System API. Tagged areas include Company, Finance, Market Data, Foreign Exchange, and Gold.
+overview: 'tickfeed-pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, market data API, and System API. Tagged areas include Company, Finance, Market Data, Foreign Exchange, and Gold.
 
 
   The tickfeed-pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tickfeed-pro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 26 more developer resources.'
+  tickfeed-pro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Tickfeed Pro Plans Pricing
+- name: tickfeed-pro Plans Pricing
   plan_count: 1
   slug: tickfeed-pro-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Tickfeed Pro Rate Limits
+  name: tickfeed-pro Rate Limits
   slug: tickfeed-pro-rate-limits
 rules:
 - authorship: generated
@@ -277,29 +314,46 @@ rules:
     warn: 0
   slug: tickfeed-pro-rules
 scopes:
-- name: Tickfeed Pro Scopes
+- name: tickfeed-pro Scopes
   scope_count: 0
   slug: tickfeed-pro-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.4
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    base: 59.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.6
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 65.0
     catalog_earned_first_party: 8.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 33.3
-    contract_quality: 56.9
-    developer_ergonomics: 44.5
-    discoverability: 56.7
-    operational_transparency: 23.7
-  previous_composite: 59.7
+    contract_quality: 63.9
+    developer_ergonomics: 63.6
+    discoverability: 66.7
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -315,26 +369,26 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 39.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/tickfeed-pro/tickfeed-pro-2026-11-03T144743.png
 security:
 - kind: authentication
-  name: Tickfeed Pro Authentication
+  name: tickfeed-pro Authentication
   slug: tickfeed-pro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tickfeed Pro Domain Security
+  name: tickfeed-pro Domain Security
   slug: tickfeed-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tickfeed Pro Vulnerability Disclosure
+  name: tickfeed-pro Vulnerability Disclosure
   slug: tickfeed-pro-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

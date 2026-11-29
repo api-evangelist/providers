@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Apache Openwhisk Agentic Access
+  name: Apache OpenWhisk Agentic Access
   operation_count: 24
   slug: apache-openwhisk-agentic-access
   summary_line: 24 operations · 11 acting
@@ -168,58 +172,58 @@ created: '2026-03-16'
 description: Apache OpenWhisk is an open-source serverless cloud platform that executes functions in response to events at any scale. It supports multiple programming languages and provides a rich programming model for creating serverless APIs and event-driven applications.
 examples:
 - key_count: 9
-  name: Apache Openwhisk Action Example
+  name: Apache OpenWhisk Action Example
   slug: apache-openwhisk-action-example
 - key_count: 4
-  name: Apache Openwhisk Action Exec Example
+  name: Apache OpenWhisk Action Exec Example
   slug: apache-openwhisk-action-exec-example
 - key_count: 3
-  name: Apache Openwhisk Action Limits Example
+  name: Apache OpenWhisk Action Limits Example
   slug: apache-openwhisk-action-limits-example
 - key_count: 4
-  name: Apache Openwhisk Action Request Example
+  name: Apache OpenWhisk Action Request Example
   slug: apache-openwhisk-action-request-example
 - key_count: 11
-  name: Apache Openwhisk Activation Example
+  name: Apache OpenWhisk Activation Example
   slug: apache-openwhisk-activation-example
 - key_count: 1
-  name: Apache Openwhisk Activation Ref Example
+  name: Apache OpenWhisk Activation Ref Example
   slug: apache-openwhisk-activation-ref-example
 - key_count: 4
-  name: Apache Openwhisk Activation Response Example
+  name: Apache OpenWhisk Activation Response Example
   slug: apache-openwhisk-activation-response-example
 - key_count: 5
-  name: Apache Openwhisk Activation Summary Example
+  name: Apache OpenWhisk Activation Summary Example
   slug: apache-openwhisk-activation-summary-example
 - key_count: 2
-  name: Apache Openwhisk Entity Ref Example
+  name: Apache OpenWhisk Entity Ref Example
   slug: apache-openwhisk-entity-ref-example
 - key_count: 2
-  name: Apache Openwhisk Key Value Example
+  name: Apache OpenWhisk Key Value Example
   slug: apache-openwhisk-key-value-example
 - key_count: 3
-  name: Apache Openwhisk Namespace Entities Example
+  name: Apache OpenWhisk Namespace Entities Example
   slug: apache-openwhisk-namespace-entities-example
 - key_count: 3
-  name: Apache Openwhisk Namespace Limits Example
+  name: Apache OpenWhisk Namespace Limits Example
   slug: apache-openwhisk-namespace-limits-example
 - key_count: 9
-  name: Apache Openwhisk Package Example
+  name: Apache OpenWhisk Package Example
   slug: apache-openwhisk-package-example
 - key_count: 2
-  name: Apache Openwhisk Package Request Example
+  name: Apache OpenWhisk Package Request Example
   slug: apache-openwhisk-package-request-example
 - key_count: 7
-  name: Apache Openwhisk Rule Example
+  name: Apache OpenWhisk Rule Example
   slug: apache-openwhisk-rule-example
 - key_count: 2
-  name: Apache Openwhisk Rule Request Example
+  name: Apache OpenWhisk Rule Request Example
   slug: apache-openwhisk-rule-request-example
 - key_count: 7
-  name: Apache Openwhisk Trigger Example
+  name: Apache OpenWhisk Trigger Example
   slug: apache-openwhisk-trigger-example
 - key_count: 2
-  name: Apache Openwhisk Trigger Request Example
+  name: Apache OpenWhisk Trigger Request Example
   slug: apache-openwhisk-trigger-request-example
 features:
 - description: Execute stateless functions in response to events without managing infrastructure
@@ -239,7 +243,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Openwhisk Finops
+  name: Apache OpenWhisk Finops
   primary_unit: request
   service_category: API
   slug: apache-openwhisk-finops
@@ -314,58 +318,58 @@ json_schemas:
   property_count: 7
   slug: apache-openwhisk-trigger
 json_structures:
-- name: Apache Openwhisk Action Exec Structure
+- name: Apache OpenWhisk Action Exec Structure
   property_count: 4
   slug: apache-openwhisk-action-exec-structure
-- name: Apache Openwhisk Action Limits Structure
+- name: Apache OpenWhisk Action Limits Structure
   property_count: 3
   slug: apache-openwhisk-action-limits-structure
-- name: Apache Openwhisk Action Request Structure
+- name: Apache OpenWhisk Action Request Structure
   property_count: 4
   slug: apache-openwhisk-action-request-structure
-- name: Apache Openwhisk Action Structure
+- name: Apache OpenWhisk Action Structure
   property_count: 9
   slug: apache-openwhisk-action-structure
-- name: Apache Openwhisk Activation Ref Structure
+- name: Apache OpenWhisk Activation Ref Structure
   property_count: 1
   slug: apache-openwhisk-activation-ref-structure
-- name: Apache Openwhisk Activation Response Structure
+- name: Apache OpenWhisk Activation Response Structure
   property_count: 4
   slug: apache-openwhisk-activation-response-structure
-- name: Apache Openwhisk Activation Structure
+- name: Apache OpenWhisk Activation Structure
   property_count: 11
   slug: apache-openwhisk-activation-structure
-- name: Apache Openwhisk Activation Summary Structure
+- name: Apache OpenWhisk Activation Summary Structure
   property_count: 5
   slug: apache-openwhisk-activation-summary-structure
-- name: Apache Openwhisk Entity Ref Structure
+- name: Apache OpenWhisk Entity Ref Structure
   property_count: 2
   slug: apache-openwhisk-entity-ref-structure
-- name: Apache Openwhisk Key Value Structure
+- name: Apache OpenWhisk Key Value Structure
   property_count: 2
   slug: apache-openwhisk-key-value-structure
-- name: Apache Openwhisk Namespace Entities Structure
+- name: Apache OpenWhisk Namespace Entities Structure
   property_count: 3
   slug: apache-openwhisk-namespace-entities-structure
-- name: Apache Openwhisk Namespace Limits Structure
+- name: Apache OpenWhisk Namespace Limits Structure
   property_count: 3
   slug: apache-openwhisk-namespace-limits-structure
-- name: Apache Openwhisk Package Request Structure
+- name: Apache OpenWhisk Package Request Structure
   property_count: 2
   slug: apache-openwhisk-package-request-structure
-- name: Apache Openwhisk Package Structure
+- name: Apache OpenWhisk Package Structure
   property_count: 9
   slug: apache-openwhisk-package-structure
-- name: Apache Openwhisk Rule Request Structure
+- name: Apache OpenWhisk Rule Request Structure
   property_count: 2
   slug: apache-openwhisk-rule-request-structure
-- name: Apache Openwhisk Rule Structure
+- name: Apache OpenWhisk Rule Structure
   property_count: 7
   slug: apache-openwhisk-rule-structure
-- name: Apache Openwhisk Trigger Request Structure
+- name: Apache OpenWhisk Trigger Request Structure
   property_count: 2
   slug: apache-openwhisk-trigger-request-structure
-- name: Apache Openwhisk Trigger Structure
+- name: Apache OpenWhisk Trigger Structure
   property_count: 7
   slug: apache-openwhisk-trigger-structure
 jsonld:
@@ -386,13 +390,13 @@ overview: 'Apache OpenWhisk is listed with 6 APIs on the [APIs.io](https://apis.
 
   Apache OpenWhisk''s developer surface includes authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Apache Openwhisk Plans Pricing
+- name: Apache OpenWhisk Plans Pricing
   plan_count: 3
   slug: apache-openwhisk-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Apache Openwhisk Rate Limits
+  name: Apache OpenWhisk Rate Limits
   slug: apache-openwhisk-rate-limits
 rules:
 - authorship: generated
@@ -420,7 +424,24 @@ rules:
   slug: apache-openwhisk-spectral-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 23.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.7
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.0
@@ -430,13 +451,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 20.5
+    contract_quality: 24.4
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 27.0
+    operational_transparency: 21.4
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -450,8 +471,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -459,15 +480,15 @@ score:
 screenshot: https://apis.io/screenshots/apache-openwhisk/apache-openwhisk-2026-06-20T172129.png
 security:
 - kind: authentication
-  name: Apache Openwhisk Authentication
+  name: Apache OpenWhisk Authentication
   slug: apache-openwhisk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Apache Openwhisk Domain Security
+  name: Apache OpenWhisk Domain Security
   slug: apache-openwhisk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Openwhisk Vulnerability Disclosure
+  name: Apache OpenWhisk Vulnerability Disclosure
   slug: apache-openwhisk-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-openwhisk

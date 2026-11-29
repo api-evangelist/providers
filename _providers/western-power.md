@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,28 +54,31 @@ apis:
 - description: Western Power's network asset and capacity spatial data — distribution and transmission overhead powerlines, underground cables, poles, pillars, pits, transformers, enclosures, substations, streetligh
   name: Western Power Public Secure Services (SLIP)
   slug: western-power-public-secure-services-slip
-- baseURL: https://www.westernpower.com.au/api/corp/outage
-  baseurl_source: declared
+- baseURL: https://www.westernpower.com.au/api
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Content API from Western Power — 2 operation(s) for content.
   name: Western Power Content API
   slug: western-power-content-api
-- baseURL: https://www.westernpower.com.au/api/corp/outage
-  baseurl_source: declared
+- baseURL: https://services2.arcgis.com/tBLxde4cxSlNUxsM/ArcGIS/rest/services/WP_Outage_Prod/FeatureServer
+  baseurl_source: contract
   description: The Metadata API from Western Power — 2 operation(s) for metadata.
   name: Western Power Metadata API
   slug: western-power-metadata-api
 - baseURL: https://www.westernpower.com.au/api/corp/outage
   baseurl_source: declared
+  conformant_ops: 1
   description: Live planned and unplanned outage data for the South West Interconnected System.
   name: Western Power Outages API
   slug: western-power-outages-api
-- baseURL: https://www.westernpower.com.au/api/corp/outage
-  baseurl_source: declared
+- baseURL: https://services2.arcgis.com/tBLxde4cxSlNUxsM/ArcGIS/rest/services/WP_Outage_Prod/FeatureServer
+  baseurl_source: contract
   description: The Query API from Western Power — 1 operation(s) for query.
   name: Western Power Query API
   slug: western-power-query-api
-- baseURL: https://www.westernpower.com.au/api/corp/outage
-  baseurl_source: declared
+- baseURL: https://www.westernpower.com.au/api
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Search API from Western Power — 1 operation(s) for search.
   name: Western Power Search API
   slug: western-power-search-api
@@ -233,6 +240,16 @@ common:
   title: ''
   type: Portal
   url: https://www.mywpprojects.westernpower.com.au/
+- group: commercial
+  href: https://artifacts.apis.io/western-power/terms/western-power-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/western-power-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/western-power/data-license/western-power-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/western-power-data-license.yml
 created: '2026-07-27'
 description: Western Power is the Western Australian state-owned statutory corporation that owns and operates the electricity transmission and distribution network — the poles, wires, substations and streetlights — across the South West Interconnected System (SWIS), from Kalbarri in the north to Albany in the south and east to Kalgoorlie, across more than 103,000 km of powerlines, 825,788 poles and towers, 276,000 streetlights and 154 transmission substations. It is a regulated network distributor (DNO/DSO), not a retailer and not a generator; Synergy is the SWIS retailer for residential and small-business customers and AEMO operates the WA Wholesale Electricity Market. Its API posture is honestly minimal — there is no developer portal, no published API program, no developer documentation and no published OpenAPI anywhere on westernpower.com.au (developer./api./docs./data. subdomains all fail to resolve; /developers, /docs and /openapi.json all return 404). It is nonetheless not API-less.
   Three anonymous machine-readable surfaces were verified on 2026-07-27 — an undocumented first-party JSON API at westernpower.com.au/api/corp/outage/* that backs the public outage tracker and returns every current and upcoming outage, one outage with hazard flags and update history, and a per-suburb rollup; an Esri ArcGIS Online feature service serving the same outages as polygons with SQL, spatial and statistical query; and the corporate site's own search, news and vacancy endpoints. All are internal endpoints of Western Power's web applications — robots.txt disallows /api/ — with no reference, no terms of use, no versioning, no SLA and no support channel. Consumer energy data is real but not programmatic — a third party must register a business with Western Power and collect verifiable customer consent, after which up to two years of interval and accumulated metering data is delivered by email or a web portal, never an API. Australia's Consumer Data Right, the mandate that forced identical
@@ -256,14 +273,14 @@ modified: '2026-07-27'
 name: Western Power
 nav: Providers
 network: true
-overview: 'Western Power publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content API, Metadata API, Outages API, and 3 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Grid.
+overview: 'Western Power publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Content API, Metadata API, Outages API, and 3 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Grid.
 
 
   The Western Power catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Western Power''s developer surface includes authentication, support, engineering blog, documentation, developer portal, and 27 more developer resources.'
-random_paper: 10
+  Western Power''s developer surface includes authentication, support, engineering blog, documentation, developer portal, and 29 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -279,9 +296,20 @@ rules:
   slug: western-power-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.2
+      facet: regulatory
+      mean: 13.2
+      score: 27.9
+      weight: 0.15
+    base: 29.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.88
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -289,12 +317,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 15.0
+    contract_quality: 16.9
     developer_ergonomics: 39.9
     discoverability: 78.6
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +330,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 32.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,9 +352,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

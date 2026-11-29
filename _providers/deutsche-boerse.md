@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,80 +20,280 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Constructed historical order books for the T7 trading venues of Deutsche Börse Group (Eurex, Xetra) with nanosecond granularity, accessed over REST with bearer-token authentication.
   name: A7 Analytics Platform - Order Book API
+  phrasing_intents:
+  - id: getOrderbookT7
+    intent: Get a T7 order book
+    question: Can I pull the full order book for a listed security on a T7 market?
+  - id: getOrderbookCME
+    intent: Get CME order books for a time window
+    question: Can I get the CME MDP order book for a futures contract at a specific nanosecond timestamp?
+  phrasing_ops: 2
   slug: a7-order-book-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Un-normalized, genuine historical order-by-order market data from the T7 Enhanced Order Book Interface (EOBI) feed for Eurex and Xetra.
   name: A7 Analytics Platform - Market Data API (EOBI)
+  phrasing_intents:
+  - id: getMarketIds
+    intent: List available markets
+    question: Which markets does the EOBi feed cover?
+  - id: getAvailableDates
+    intent: List trading days for a market
+    question: Which trading days are available for a market?
+  - id: getMarketSegmentIds
+    intent: List products for a market and day
+    question: What products traded on a given day in a market?
+  - id: getSecurityIds
+    intent: List instruments for a product
+    question: Which instruments traded in a product on a day?
+  - id: getTransactTimes
+    intent: List transaction times for an instrument
+    question: What transaction times are available for an instrument?
+  - id: getApplSeqNums
+    intent: List application sequence numbers for a time
+    question: Which application sequence numbers were sent at a given transaction time?
+  - id: getMsgSeqNums
+    intent: List message sequence numbers for a time and app seq
+    question: Which messages were sent at a transaction time for an application sequence?
+  - id: getMessageDetails
+    intent: Get the details of one message
+    question: What does a specific message contain?
+  phrasing_ops: 8
   slug: a7-market-data-eobi-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Historical CME Group market data from the MDP feed served through the A7 Analytics Platform REST API.
   name: A7 Analytics Platform - CME Market Data API (MDP)
+  phrasing_intents:
+  - id: getExchanges
+    intent: List exchanges available for MDP
+    question: Which exchanges can I get MDP data for?
+  - id: getAvailableDates
+    intent: List trading days for an exchange
+    question: Which trading days are available for a given exchange?
+  - id: getAssets
+    intent: List assets traded on an exchange on a day
+    question: What assets traded on an exchange on a specific day?
+  - id: getSecurityIds
+    intent: List securities for an asset on a day
+    question: Which securities are available for an asset on a trading day?
+  phrasing_ops: 4
   slug: a7-cme-market-data-mdp-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Reference data for T7 venues (markets, market segments, securities) from the Reference Data Interface, version 2 of the A7 reference data API.
   name: A7 Analytics Platform - Reference Data API (RDI) v2
+  phrasing_intents:
+  - id: getMarkets
+    intent: List all markets
+    question: Which markets does the reference data API support?
+  - id: getDates
+    intent: List trading days for a market
+    question: What trading days are available for a market?
+  - id: getMarketSegments
+    intent: List market segments for a day
+    question: Which market segments traded on a given day?
+  - id: getMarketSegmentOverview
+    intent: Get product snapshot details for segments
+    question: What product snapshot (BU) messages were sent for each market segment?
+  - id: getSecurities
+    intent: List securities in a segment
+    question: Which securities traded in a market segment?
+  - id: getMarketSegmentDetails
+    intent: Get all messages for a segment
+    question: What messages were sent for a market segment?
+  - id: getMessages
+    intent: List message sequence numbers for a security
+    question: Which message sequence numbers exist for a security?
+  - id: getSecurityDetails
+    intent: Get messages for a security
+    question: What messages were sent for a security?
+  phrasing_ops: 9
   slug: a7-reference-data-rdi-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: CME Group security-definition reference data served through the A7 Analytics Platform REST API.
   name: A7 Analytics Platform - CME Reference Data API (SD)
+  phrasing_intents:
+  - id: getExchanges
+    intent: List exchanges with reference data
+    question: Which exchanges offer reference data?
+  - id: getAvailableDates
+    intent: List trading days for an exchange
+    question: Which trading days are available for a given exchange?
+  - id: getAssets
+    intent: List assets for an exchange on a date
+    question: What assets traded on an exchange on a given day?
+  - id: getSecurities
+    intent: List securities for an asset on a date
+    question: Which securities trade in a given asset class on a date?
+  - id: getAllSecurities
+    intent: Get all details for securities in an asset
+    question: Can I get every field for all securities in an asset at once?
+  - id: getSecurityDetails
+    intent: Get details for one security
+    question: What are the details of a specific security?
+  phrasing_ops: 6
   slug: a7-cme-reference-data-sd-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Create, update, delete, and run custom algos over historical order book data and retrieve their results - a high-performance framework for custom analytics on A7.
   name: A7 Analytics Platform - Algo Management API
+  phrasing_intents:
+  - id: getOwners
+    intent: List algo owners I can access
+    question: Which algo owners can I see?
+  - id: getAlgos
+    intent: List algos for an owner
+    question: What algos does a customer have?
+  - id: getAlgoMetadata
+    intent: Get an algo's configuration
+    question: What parameters does a specific algo use?
+  - id: addAlgo
+    intent: Create or update an algo
+    question: How do I create a new algo?
+  - id: deleteAlgo
+    intent: Delete an algo
+    question: Can I delete an algo I no longer use?
+  - id: getAlgoCode
+    intent: Download an algo's source code
+    question: Can I download the source code of an algo?
+  - id: runAlgo
+    intent: Run an algo on a market
+    question: How do I run an algo on a specific security?
+  phrasing_ops: 7
   slug: a7-algo-management-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Manage customer datasets on the A7 Analytics Platform (versions 1 and 2 of the Dataset API).
   name: A7 Analytics Platform - Dataset API
+  phrasing_intents:
+  - id: getOwners
+    intent: List the owners of datasets I can access
+    question: Which dataset owners do I have access to?
+  - id: getAvailableDatasets
+    intent: List datasets assigned to an owner
+    question: What datasets does a particular owner have assigned?
+  - id: getDatasetSpecs
+    intent: Get the schema of an owner's dataset
+    question: What columns and types does a dataset have?
+  - id: deleteDataset
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
+  - id: getDatasetResults
+    intent: Query an owner's dataset
+    question: Can I filter and sort an owner's dataset results?
+  - id: getDatasetByProvider
+    intent: List datasets from one provider
+    question: Which datasets does a single provider publish?
+  - id: getDatasetByProviderByDataset
+    intent: Get a dataset's schema
+    question: What does the schema of a dataset look like?
+  - id: getDatasetResultsForDate
+    intent: Query a provider's dataset for a date
+    question: Can I get a provider's dataset results for a specific date?
+  phrasing_ops: 10
   slug: a7-dataset-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Off-the-shelf market data insights and analytics derived from A7 granular historical order book data.
   name: A7 Analytics Platform - Market Data Insights API
+  phrasing_intents:
+  - id: queryInsights
+    intent: Query latency insights for a trigger and target
+    question: How delayed is a message from a trigger product to a target product?
+  phrasing_ops: 1
   slug: a7-market-data-insights-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Option analytics computed on the A7 Analytics Platform for Eurex-traded options.
   name: A7 Analytics Platform - Option Analytics API
+  phrasing_intents:
+  - id: getOPT
+    intent: Get live option prices for a symbol
+    question: What are the live bid, ask and fair value prices for an option on a stock?
+  - id: getOPTmat
+    intent: Get live option prices for one maturity
+    question: What are the live option prices for a specific maturity of a stock?
+  phrasing_ops: 2
   slug: a7-option-analytics-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Management of precalculated analytics runs on the A7 Analytics Platform.
   name: A7 Analytics Platform - Precalc API
+  phrasing_intents:
+  - id: getOwners
+    intent: List owners I can access precalc for
+    question: Which precalc owners can I access?
+  - id: getPrecalcJobs
+    intent: List precalc jobs for an owner
+    question: What precalc jobs exist for a given owner?
+  - id: getPrecalcDef
+    intent: Get the definition of a precalc job
+    question: What parameters does a specific precalc job require?
+  - id: addPrecalcData
+    intent: Create a precalc job
+    question: How do I create a new precalc job?
+  - id: delPrecalcData
+    intent: Delete a precalc job
+    question: How do I delete a precalc job?
+  - id: activatePrecalc
+    intent: Activate a precalc job
+    question: How do I activate a precalc job?
+  - id: deactivatePrecalc
+    intent: Deactivate a precalc job
+    question: How do I pause a precalc job without deleting it?
+  - id: getPrecalcData
+    intent: List dates with tasks for a precalc job
+    question: On which dates are tasks available for a precalc job?
+  phrasing_ops: 11
   slug: a7-precalc-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
   description: Simulate Xetra auctions against historical order book data on the A7 Analytics Platform.
   name: A7 Analytics Platform - Auction Simulation API
+  phrasing_intents:
+  - id: getAuctions
+    intent: List auction types for a security
+    question: What auction types are available for a security on a given day?
+  - id: getAuctionsBySymbol
+    intent: List auction types by trading symbol
+    question: Which auction types exist for a security when I know its trading symbol?
+  - id: getAuction
+    intent: Get auction historical data and simulate an outcome
+    question: Can I see the historical data for an auction and simulate what happens with an extra order?
+  - id: getAuctionBySymbol
+    intent: Get an auction's result or simulated outcome
+    question: What did an auction for a given stock produce?
+  phrasing_ops: 4
   slug: a7-auction-simulation-api
 - description: Free GraphQL API for Eurex T7 reference data (products, contracts, instrument attributes) in machine- and human-readable JSON, offered with a shared rate-limited public API key or a dedicated key from
   name: Eurex T7 Reference Data API
@@ -328,6 +528,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.deutsche-boerse.com/dbg-en/meta/disclaimer
+- group: commercial
+  href: https://artifacts.apis.io/deutsche-boerse/terms/deutsche-boerse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deutsche-boerse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deutsche-boerse/privacy/deutsche-boerse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deutsche-boerse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deutsche-boerse/eligibility/deutsche-boerse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deutsche-boerse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/deutsche-boerse/data-license/deutsche-boerse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deutsche-boerse-data-license.yml
 created: '2026-07-21'
 description: Deutsche Börse AG is the Frankfurt-based, publicly listed (FWB DB1) exchange organization behind the Frankfurt Stock Exchange and Xetra cash market, the Eurex derivatives exchange, EEX, 360T, Clearstream post-trade services, and the ISS STOXX index and analytics business. Its Market Data + Services arm sells real-time, historical, and reference market data, delivered through a self-serve Group API platform (developer.deutsche-boerse.com, API-key gated REST and GraphQL), the A7 Analytics Platform cloud REST API for nanosecond order-by-order Eurex/Xetra/EEX/CME history, a Cloud Stream WebSocket feed, licensed low-latency feeds, and the Datashop for commercial data purchases.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/deutsche-boerse.png
@@ -336,14 +556,14 @@ modified: '2026-07-22'
 name: Deutsche Börse
 nav: Providers
 network: true
-overview: 'Deutsche Börse publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including A7 Analytics Platform - Order Book API, A7 Analytics Platform - Market Data API (EOBI), A7 Analytics Platform - CME Market Data API (MDP), and 10 more. Tagged areas include Finance, Market Data, Stocks, Derivatives, and Trading.
+overview: 'Deutsche Börse publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including A7 Analytics Platform - Order Book API, A7 Analytics Platform - Market Data API (EOBI), A7 Analytics Platform - CME Market Data API (MDP), and 10 more. Tagged areas include Finance, Market Data, Stocks, Derivatives, and Trading.
 
 
   The Deutsche Börse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Deutsche Börse''s developer surface includes changelog, API reference, getting-started guide, support, authentication, developer portal, documentation, and 29 more developer resources.'
-random_paper: 2
+  Deutsche Börse''s developer surface includes changelog, API reference, getting-started guide, support, authentication, developer portal, documentation, and 33 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -359,9 +579,26 @@ rules:
   slug: deutsche-boerse-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.29
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -369,12 +606,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 57.0
+    contract_quality: 58.5
     developer_ergonomics: 66.1
     discoverability: 71.4
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -383,7 +620,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 51.1
+  previous_composite: 53.3
   provenance:
     conformance: derived
     contracts:
@@ -398,9 +635,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,15 +645,15 @@ score:
 screenshot: https://apis.io/screenshots/deutsche-boerse/deutsche-boerse-2026-07-22T202326.png
 security:
 - kind: authentication
-  name: Deutsche Boerse Authentication
+  name: Deutsche Börse Authentication
   slug: deutsche-boerse-authentication
   summary_line: http/apiKey · 3 schemes
 - kind: domain-security
-  name: Deutsche Boerse Domain Security
+  name: Deutsche Börse Domain Security
   slug: deutsche-boerse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Deutsche Boerse Vulnerability Disclosure
+  name: Deutsche Börse Vulnerability Disclosure
   slug: deutsche-boerse-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

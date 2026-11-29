@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,62 +11,144 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 45
   human_in_the_loop: 0
-  name: Google Cloud Pubsub Agentic Access
-  operation_count: 13
+  name: Google Cloud Pub/Sub Agentic Access
+  operation_count: 74
   slug: google-cloud-pubsub-agentic-access
-  summary_line: 13 operations · 8 acting
-api_count: 1
+  summary_line: 74 operations · 45 acting
+api_count: 4
 apis:
+- baseURL: https://pubsublite.googleapis.com
+  baseurl_source: declared
+  description: The Admin API from Google Cloud Pub/Sub — 13 operation(s) for admin.
+  name: Google Cloud Pub/Sub Admin API
+  phrasing_intents:
+  - id: pubsublite.admin.projects.locations.operations.delete
+    intent: Delete a Pub/Sub Lite admin operation
+    question: Can I clear an old admin operation record from a location?
+  - id: pubsublite.admin.projects.locations.operations.get
+    intent: Get a Pub/Sub Lite admin operation
+    question: How do I check the status of a long-running Pub/Sub Lite admin operation?
+  - id: pubsublite.admin.projects.locations.operations.list
+    intent: List admin operations in a location
+    question: Which long-running admin operations are in progress in a location?
+  - id: pubsublite.admin.projects.locations.operations.cancel
+    intent: Cancel a Pub/Sub Lite admin operation
+    question: Can I cancel a long-running admin operation that is still running?
+  - id: pubsublite.admin.projects.locations.subscriptions.create
+    intent: Create a subscription in a location
+    question: How do I create a subscription to a topic in a location?
+  - id: pubsublite.admin.projects.locations.subscriptions.list
+    intent: List subscriptions in a location
+    question: Which subscriptions exist in a Pub/Sub Lite location?
+  - id: pubsublite.admin.projects.locations.subscriptions.delete
+    intent: Delete a subscription in a location
+    question: How do I delete a subscription from a location?
+  - id: pubsublite.admin.projects.locations.subscriptions.get
+    intent: Get a subscription in a location
+    question: What topic and delivery config does a subscription use in a location?
+  phrasing_ops: 23
+  slug: google-cloud-pubsub-admin-api
+- baseURL: https://pubsublite.googleapis.com
+  baseurl_source: declared
+  description: The Cursor API from Google Cloud Pub/Sub — 2 operation(s) for cursor.
+  name: Google Cloud Pub/Sub Cursor API
+  phrasing_intents:
+  - id: pubsublite.cursor.projects.locations.subscriptions.commitCursor
+    intent: Commit a subscription cursor
+    question: How do I commit a cursor so a subscription picks up where it left off?
+  - id: pubsublite.cursor.projects.locations.subscriptions.cursors.list
+    intent: List committed cursors for a subscription
+    question: What cursor positions have been committed for my subscription?
+  phrasing_ops: 2
+  slug: google-cloud-pubsub-cursor-api
 - baseURL: https://pubsub.googleapis.com
   baseurl_source: declared
-  description: Operations for managing Pub/Sub schemas
-  name: Google Cloud Pub/Sub Schemas API
-  slug: google-cloud-pubsub-schemas-api
-- baseURL: https://pubsub.googleapis.com
+  description: The Projects API from Google Cloud Pub/Sub — 35 operation(s) for projects.
+  name: Google Cloud Pub/Sub Projects API
+  phrasing_intents:
+  - id: pubsub.projects.snapshots.create
+    intent: Create a snapshot of a subscription
+    question: How do I take a snapshot of a subscription's backlog at a point in time?
+  - id: pubsub.projects.snapshots.delete
+    intent: Delete a snapshot
+    question: How do I delete a snapshot I no longer need?
+  - id: pubsub.projects.snapshots.patch
+    intent: Update a snapshot
+    question: Can I change the labels on an existing snapshot?
+  - id: pubsub.projects.snapshots.get
+    intent: Get a snapshot
+    question: What topic and subscription backlog does a snapshot capture?
+  - id: pubsub.projects.snapshots.testIamPermissions
+    intent: Check IAM permissions on a snapshot
+    question: Which IAM permissions does my account have on a snapshot?
+  - id: pubsub.projects.snapshots.getIamPolicy
+    intent: Get the IAM policy of a snapshot
+    question: What access control policy is set on a snapshot?
+  - id: pubsub.projects.snapshots.list
+    intent: List snapshots in a project
+    question: Which snapshots exist in my project?
+  - id: pubsub.projects.snapshots.setIamPolicy
+    intent: Set the IAM policy of a snapshot
+    question: How do I replace the access policy on a snapshot?
+  phrasing_ops: 46
+  slug: google-cloud-pubsub-projects-api
+- baseURL: https://pubsublite.googleapis.com
   baseurl_source: declared
-  description: Operations for managing Pub/Sub subscriptions
-  name: Google Cloud Pub/Sub Subscriptions API
-  slug: google-cloud-pubsub-subscriptions-api
-- baseURL: https://pubsub.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing Pub/Sub topics
-  name: Google Cloud Pub/Sub Topics API
-  slug: google-cloud-pubsub-topics-api
-artifact_total: 20
+  description: The TopicStats API from Google Cloud Pub/Sub — 3 operation(s) for topicstats.
+  name: Google Cloud Pub/Sub Topic Stats API
+  phrasing_intents:
+  - id: pubsublite.topicStats.projects.locations.topics.computeHeadCursor
+    intent: Get the head cursor of a topic partition
+    question: What is the latest offset in a Pub/Sub Lite topic partition?
+  - id: pubsublite.topicStats.projects.locations.topics.computeTimeCursor
+    intent: Find the cursor for a publish or event time
+    question: How do I seek a Pub/Sub Lite topic partition to a specific publish time?
+  - id: pubsublite.topicStats.projects.locations.topics.computeMessageStats
+    intent: Compute message stats for a partition range
+    question: What is the message count and byte size for a range of messages in a partition?
+  phrasing_ops: 3
+  slug: google-cloud-pubsub-topicstats-api
+artifact_total: 43
 asyncapis:
 - description: Google Cloud Pub/Sub is a fully managed, real-time messaging service for sending and receiving messages between independent applications. This AsyncAPI document describes Pub/Sub's event-driven surfac
   name: Google Cloud Pub/Sub Messaging Surface
@@ -85,6 +167,147 @@ collections:
   name: Google Cloud Pub/Sub API
   slug: open-google-cloud-pubsub
 common:
+- group: build
+  href: https://artifacts.apis.io/google-cloud-pubsub/integrations/google-cloud-pubsub-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-cloud-pubsub-integration-edges.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/rules/google-cloud-pubsub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-pubsub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/rules/google-cloud-pubsub-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-pubsub-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/rules/google-cloud-pubsub-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-pubsub-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/vocabulary/google-cloud-pubsub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-pubsub-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-pubsub/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/data-model/google-cloud-pubsub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-pubsub-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-pubsub/cli/google-cloud-pubsub-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-pubsub-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-pubsub/changelog/google-cloud-pubsub-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-pubsub-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/conventions/google-cloud-pubsub-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-pubsub-conventions.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com/
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/lifecycle/google-cloud-pubsub-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-pubsub-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/errors/google-cloud-pubsub-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-pubsub-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/errors/google-cloud-pubsub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-pubsub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-pubsub/conformance/google-cloud-pubsub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-pubsub-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-pubsub/llms/google-cloud-pubsub-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-pubsub-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-pubsub/mcp/google-cloud-pubsub-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-pubsub-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-pubsub/mcp/google-cloud-pubsub-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-pubsub-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-pubsub/well-known/google-cloud-pubsub-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-pubsub-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-pubsub/hosts/google-cloud-pubsub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-pubsub-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-pubsub/packages/google-cloud-pubsub-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-pubsub-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-pubsub/packages/google-cloud-pubsub-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-pubsub-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S556671407:1794453684119184
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.google.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cloud.google.com/pubsub/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cloud.google.com/pubsub/docs/reference/rest
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://cloud.google.com/pubsub/docs/release-notes
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-pubsub/plans/google-cloud-pubsub-plans-pricing.yml
   title: ''
@@ -103,7 +326,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/pubsub
 - group: agent
   href: https://artifacts.apis.io/google-cloud-pubsub/agentic-access/google-cloud-pubsub-agentic-access.yml
   title: ''
@@ -151,13 +374,67 @@ description: Google Cloud Pub/Sub is a fully managed, real-time messaging servic
 finops:
 - has_sources: false
   method: generated
-  name: Google Cloud Pubsub Finops
+  name: Google Cloud Pub/Sub Finops
   primary_unit: request
   service_category: API
   slug: google-cloud-pubsub-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-pubsub.png
 json_schemas:
+- name: CommitCursorRequest
+  property_count: 2
+  slug: google-cloud-pubsub-commit-cursor-request
+- name: CommitCursorResponse
+  property_count: 0
+  slug: google-cloud-pubsub-commit-cursor-response
+- name: ComputeHeadCursorRequest
+  property_count: 1
+  slug: google-cloud-pubsub-compute-head-cursor-request
+- name: ComputeHeadCursorResponse
+  property_count: 1
+  slug: google-cloud-pubsub-compute-head-cursor-response
+- name: ComputeMessageStatsRequest
+  property_count: 3
+  slug: google-cloud-pubsub-compute-message-stats-request
+- name: ComputeMessageStatsResponse
+  property_count: 4
+  slug: google-cloud-pubsub-compute-message-stats-response
+- name: ComputeTimeCursorRequest
+  property_count: 2
+  slug: google-cloud-pubsub-compute-time-cursor-request
+- name: ComputeTimeCursorResponse
+  property_count: 1
+  slug: google-cloud-pubsub-compute-time-cursor-response
+- name: CreateSnapshotRequest
+  property_count: 3
+  slug: google-cloud-pubsub-create-snapshot-request
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-cloud-pubsub-list-operations-response
+- name: ListPartitionCursorsResponse
+  property_count: 2
+  slug: google-cloud-pubsub-list-partition-cursors-response
+- name: Operation
+  property_count: 5
+  slug: google-cloud-pubsub-operation
+- name: Policy
+  property_count: 3
+  slug: google-cloud-pubsub-policy
+- name: Reservation
+  property_count: 2
+  slug: google-cloud-pubsub-reservation
+- name: Schema
+  property_count: 6
+  slug: google-cloud-pubsub-schema
+- name: SeekSubscriptionRequest
+  property_count: 2
+  slug: google-cloud-pubsub-seek-subscription-request
+- name: Snapshot
+  property_count: 4
+  slug: google-cloud-pubsub-snapshot
+- name: Subscription
+  property_count: 22
+  slug: google-cloud-pubsub-subscription
 - name: Google Cloud Pub/Sub Topic
   property_count: 7
   slug: google-cloud-pubsub-topic
@@ -167,25 +444,29 @@ jsonld:
   property_count: 1
   slug: google-cloud-pubsub-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at pubsub.googleapis.com requiring OAuth; 15 tools listed.
+  name: Google Cloud Pub/Sub remote MCP server
+  slug: google-cloud-pub-sub-remote-mcp-server
 modified: '2026-05-30'
 name: Google Cloud Pub/Sub
 nav: Providers
 network: true
-overview: 'Google Cloud Pub/Sub publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Schemas API, Subscriptions API, and Topics API. Tagged areas include Event-Driven, Google Cloud, Messaging, and Pub/Sub.
+overview: 'Google Cloud Pub/Sub publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Cursor API, Projects API, and 1 more. Tagged areas include Event-Driven, Google Cloud, Messaging, and Pub/Sub.
 
 
-  The Google Cloud Pub/Sub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Google Cloud Pub/Sub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Google Cloud Pub/Sub''s developer surface includes authentication, getting-started guide, pricing, and 10 more developer resources.'
+  Google Cloud Pub/Sub''s developer surface includes CLI, changelog, sandbox, documentation, API reference, authentication, getting-started guide, and 36 more developer resources.'
 plans:
-- name: Google Cloud Pubsub Plans Pricing
+- name: Google Cloud Pub/Sub Plans Pricing
   plan_count: 3
   slug: google-cloud-pubsub-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
-- limit_count: 5
-  name: Google Cloud Pubsub Rate Limits
+- limit_count: 10
+  name: Google Cloud Pub/Sub Rate Limits
   slug: google-cloud-pubsub-rate-limits
 rules:
 - authorship: generated
@@ -211,45 +492,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-pubsub-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Pub/Sub API Rules
+  rule_count: 64
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 6
+  slug: google-cloud-pubsub-rules
 scopes:
-- name: Google Cloud Pubsub Scopes
+- name: Google Cloud Pub/Sub Scopes
   scope_count: 2
   slug: google-cloud-pubsub-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.7
+  band: strong
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.57
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 55.9
-    catalog_earned_first_party: 0.0
-    catalog_gap: 59.1
+    artifact_dirs: 38
+    catalog_earned: 81.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 65.4
-    developer_ergonomics: 33.3
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 38.7
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 74.9
+    developer_ergonomics: 73.2
+    discoverability: 71.7
+    operational_transparency: 71.4
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 50.0
+      total: 8
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -257,22 +570,28 @@ score:
 screenshot: https://apis.io/screenshots/google-cloud-pubsub/google-cloud-pubsub-2026-06-20T182128.png
 security:
 - kind: authentication
-  name: Google Cloud Pubsub Authentication
+  name: Google Cloud Pub/Sub Authentication
   slug: google-cloud-pubsub-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Google Cloud Pubsub Domain Security
+  name: Google Cloud Pub/Sub Domain Security
   slug: google-cloud-pubsub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Cloud Pubsub Vulnerability Disclosure
+  name: Google Cloud Pub/Sub Vulnerability Disclosure
   slug: google-cloud-pubsub-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: publish-messages
+  slug: google-cloud-pubsub-publish-messages
+- name: pull-and-acknowledge
+  slug: google-cloud-pubsub-pull-and-acknowledge
 slug: google-cloud-pubsub
 tags:
 - Event-Driven
 - Google Cloud
 - Messaging
 - Pub/Sub
-website: https://www.google.com/
+website: https://cloud.google.com/pubsub
 ---

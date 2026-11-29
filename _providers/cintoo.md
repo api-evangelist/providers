@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -78,6 +82,7 @@ apis:
   slug: cintoo-export-scene-api
 - baseURL: https://aec.cintoo.com/api/2/
   baseurl_source: declared
+  conformant_ops: 1
   description: The File API from Cintoo — 7 operation(s) for file.
   name: Cintoo File API
   slug: cintoo-file-api
@@ -108,11 +113,13 @@ apis:
   slug: cintoo-members-api
 - baseURL: https://aec.cintoo.com/api/2/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Permissions API from Cintoo — 1 operation(s) for permissions.
   name: Cintoo Permissions API
   slug: cintoo-permissions-api
 - baseURL: https://aec.cintoo.com/api/2/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Project API from Cintoo — 5 operation(s) for project.
   name: Cintoo Project API
   slug: cintoo-project-api
@@ -334,6 +341,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cintoo/terms/cintoo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cintoo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cintoo/privacy/cintoo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cintoo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cintoo/eligibility/cintoo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cintoo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cintoo/ai-preferences/cintoo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cintoo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cintoo/data-license/cintoo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cintoo-data-license.yml
 created: '2026-07-17'
 description: Cintoo is a cloud-based reality-capture and digital-twin platform that transforms 3D laser-scan point-cloud data into high-fidelity, streamable 3D meshes hosted in the cloud. Teams across AEC (architecture, engineering, construction), BIM, GIS, and asset management use Cintoo Cloud to store, visualize, classify, annotate, measure, and share reality-capture data, and to run scan-to-BIM and digital-twin workflows. The Cintoo Open API 2.0.0 (OpenAPI 3.0.3, currently beta) exposes 100 operations across accounts, subscriptions, users, groups, roles, projects, work zones, files, annotations, crops, measurements, tags, share links, and integrations (Autodesk, Konekt), secured with OAuth2 authorization-code and JWT Bearer tokens. Cintoo was surfaced as a portfolio company of Partech and enriched from its public developer surface by the API Evangelist pipeline.
 image: https://cintoo.com/hubfs/Cintoo/images/cintoo-logo.svg
@@ -342,14 +374,14 @@ modified: '2026-10-06'
 name: Cintoo
 nav: Providers
 network: true
-overview: 'Cintoo publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Annotation API, Autodesk API, and 18 more. Tagged areas include Company, Infrastructure Saas, Reality Capture, Digital Twin, and Point Cloud.
+overview: 'Cintoo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Annotation API, Autodesk API, and 18 more. Tagged areas include Company, Infrastructure Saas, Reality Capture, Digital Twin, and Point Cloud.
 
 
   The Cintoo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cintoo''s developer surface includes documentation, support, engineering blog, authentication, sandbox, CLI, and 18 more developer resources.'
-random_paper: 4
+  Cintoo''s developer surface includes documentation, support, engineering blog, authentication, sandbox, CLI, and 23 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -370,23 +402,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.3
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.44
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 62.5
     developer_ergonomics: 73.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 42.9
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

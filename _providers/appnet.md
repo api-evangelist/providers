@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The App.net Stream API — a RESTful, OAuth 2.0-secured social API covering posts, users, follows, channels/messages, files, filters, and a real-time streaming surface. Responses use a uniform {data, me
@@ -115,6 +119,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/appnet-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/appnet/terms/appnet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appnet-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/appnet/data-license/appnet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appnet-data-license.yml
 created: '2026-07-17'
 description: 'App.net (ADN) was a paid, ad-free real-time social networking and microblogging platform launched in 2012 by Dalton Caldwell''s Mixed Media Labs after a public crowdfunding campaign. It was explicitly developer-first: the App.net Stream API exposed posts, users, follows, files, channels, private messaging, filters and a real-time streaming/subscription surface, all governed by OAuth 2.0 bearer tokens and a consistent data/meta response envelope. Third-party clients (Alpha, and many community apps) were built entirely on the public API. App.net announced in 2016 that it would not renew and the service was shut down on 2017-03-14; the live API hosts (api.app.net, developers.app.net) no longer resolve and the app.net domain is now operated by an unrelated apps directory. The API documentation (appdotnet/api-spec), terms of service, and official SDKs remain publicly preserved on the appdotnet GitHub organization, which is the basis for this profile.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/appnet.png
@@ -126,14 +140,14 @@ network: true
 overview: 'App.net is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Social, Microblogging, Messaging, and Real-Time.
 
 
-  App.net''s developer surface includes documentation, authentication, and 12 more developer resources.'
-random_paper: 0
+  App.net''s developer surface includes documentation, authentication, and 14 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Appnet Rate Limits
+  name: App.net Rate Limits
   slug: appnet-rate-limits
 scopes:
-- name: Appnet Scopes
+- name: App.net Scopes
   scope_count: 9
   slug: appnet-scopes
   summary_line: 9 scopes · authorizationCode/implicit/password
@@ -141,7 +155,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -165,8 +179,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/appnet/appnet-2026-07-25T200825.png
 security:
 - kind: authentication
-  name: Appnet Authentication
+  name: App.net Authentication
   slug: appnet-authentication
   summary_line: oauth2 · 1 scheme
 slug: appnet

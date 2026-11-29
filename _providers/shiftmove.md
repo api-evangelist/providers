@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -243,6 +247,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/shiftmove/terms/shiftmove-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shiftmove-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shiftmove/privacy/shiftmove-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shiftmove-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shiftmove/eligibility/shiftmove-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shiftmove-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shiftmove/data-license/shiftmove-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shiftmove-data-license.yml
 created: '2026-07-17'
 description: Shiftmove GmbH is a Berlin-based European fleet management software company backed by Battery Ventures, operating the Vimcar, Fleet, Avrios, Optimum and Océan brands and managing 730,000+ vehicles for 25,000+ fleet customers. Its developer surface is the Avrios Fleet-API, a Swagger 2.0 REST API (base URL https://api.avrios.com) that syncs fleet data — vehicles, drivers, driver/vehicle assignments, license plates, vehicle financing, usages, invoices, organizations and custom fields — with the Avrios/Shiftmove platform. The API uses HTTP Basic authentication, is rate limited to 300 requests per minute, exposes 40 operations across ten resource groups, follows semantic versioning, and returns page-number paginated responses.
 image: https://www.shiftmove.com/
@@ -251,14 +275,14 @@ modified: '2026-07-21'
 name: Shiftmove
 nav: Providers
 network: true
-overview: 'Shiftmove publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Custom fields API, Driver assignments API, Drivers API, and 7 more. Tagged areas include Company, Fleet Management, Mobility, Automotive, and Telematics.
+overview: 'Shiftmove publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Custom fields API, Driver assignments API, Drivers API, and 7 more. Tagged areas include Company, Fleet Management, Mobility, Automotive, and Telematics.
 
 
   The Shiftmove catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Shiftmove''s developer surface includes documentation, API reference, support, signup flow, authentication, changelog, and 18 more developer resources.'
-random_paper: 21
+  Shiftmove''s developer surface includes documentation, API reference, support, signup flow, authentication, changelog, and 22 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Shiftmove Rate Limits
@@ -278,22 +302,39 @@ rules:
   slug: shiftmove-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.68
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 47.0
+    contract_quality: 51.2
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +343,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 46.2
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

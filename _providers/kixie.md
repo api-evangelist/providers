@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The primary Kixie automation surface. A single POST endpoint on the apig.kixie.com gateway that dispatches on an `eventname` discriminator in the JSON body — `call` (place an outbound call through an '
@@ -204,6 +208,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kixie-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kixie/terms/kixie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kixie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kixie/privacy/kixie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kixie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kixie/eligibility/kixie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kixie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kixie/ai-preferences/kixie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kixie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kixie/data-license/kixie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kixie-data-license.yml
 created: '2026-08-12'
 description: 'Kixie is a Los Angeles based sales-engagement and revenue-communications platform built around PowerCall, a multi-line power dialer, business phone service and SMS/MMS product that plugs bi-directionally into HubSpot, Salesforce, Pipedrive, Zoho and GoHighLevel. Its public developer surface is a small, event-oriented HTTP API served from the apig.kixie.com gateway: a single POST /app/event endpoint that dispatches on an eventname discriminator to place calls, send SMS and Team SMS, add and remove contacts from PowerLists, push numbers into and out of calling queues and cadences; a webhook management API for creating, listing, updating and deleting the eight documented event webhooks; and an agent-status lookup. Authentication is a single account scoped API key plus a Business ID, and the platform publishes a documented daily usage cap of 10,000 API calls per account. Kixie publishes no OpenAPI, AsyncAPI or GraphQL contract and ships no first-party client SDKs; the reference
   is human-readable HTML on developer.kixie.com and in the Zendesk help center.'
@@ -227,35 +256,46 @@ overview: 'Kixie is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Kixie catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Kixie''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Kixie''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Kixie Plans Pricing
   plan_count: 3
   slug: kixie-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Kixie Rate Limits
   slug: kixie-rate-limits
 score:
   band: strong
-  composite: 59.7
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.31
+      facet: regulatory
+      mean: 20.4
+      score: 35.8
+      weight: 0.15
+    base: 57.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.57
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 59.5
-    discoverability: 71.4
-    operational_transparency: 73.7
-  previous_composite: 57.6
+    discoverability: 78.6
+    operational_transparency: 69.0
+  previous_composite: 59.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -265,8 +305,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

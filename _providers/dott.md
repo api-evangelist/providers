@@ -11,37 +11,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 50.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://gbfs.api.ridedott.com/public/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Auto-discovery of available feeds and cities
   name: Dott Discovery API
   slug: dott-discovery-api
@@ -196,6 +201,26 @@ common:
   title: ''
   type: Blog
   url: https://ridedott.com/feed
+- group: commercial
+  href: https://artifacts.apis.io/dott/terms/dott-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dott-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dott/privacy/dott-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dott-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dott/eligibility/dott-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dott-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dott/data-license/dott-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dott-data-license.yml
 created: '2026-07-17'
 description: 'Dott is a European shared micromobility operator running fleets of electric scooters and e-bikes across 250+ cities in Europe and the Middle East. Formed from the 2024 merger of Dott and TIER (the TIER brand was retired into the Dott app that year), the company is headquartered in Amsterdam, Berlin and Paris. For developers and mobility-data partners, Dott publishes its fleet data through the open GBFS 2.3 standard: real-time vehicle locations, vehicle types, per-city pricing plans, geofencing zones and station data are served from gbfs.api.ridedott.com, with an authenticated partner variant carrying stable (non-rotating) vehicle IDs. Originally added to the API Evangelist network as a SoftBank Vision Fund portfolio lead, enriched from its live public developer surface.'
 examples:
@@ -220,14 +245,14 @@ modified: '2026-07-18'
 name: Dott
 nav: Providers
 network: true
-overview: 'Dott publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Stations API, System API, and 3 more. Tagged areas include Company, Transportation, Micromobility, Mobility, and E-Scooter.
+overview: 'Dott publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Discovery API, Stations API, System API, and 3 more. Tagged areas include Company, Transportation, Micromobility, Mobility, and E-Scooter.
 
 
   The Dott catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dott''s developer surface includes documentation, API reference, getting-started guide, engineering blog, code examples, authentication, and 18 more developer resources.'
-random_paper: 11
+  Dott''s developer surface includes documentation, API reference, getting-started guide, engineering blog, code examples, authentication, and 22 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -243,9 +268,20 @@ rules:
   slug: dott-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 45.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.51
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -253,12 +289,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 60.9
     contract_governance: 31.8
-    contract_quality: 45.1
+    contract_quality: 50.6
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -267,7 +303,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 45.0
+  previous_composite: 46.5
   provenance:
     conformance: first-party
     contracts:
@@ -282,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

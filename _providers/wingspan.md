@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 92
   human_in_the_loop: 0
@@ -54,76 +58,385 @@ apis:
   baseurl_source: declared
   description: Includes endpoints for managing 1099 forms.
   name: Wingspan 1099 Operations API
+  phrasing_intents:
+  - id: getForm1099PDF
+    intent: Download a contractor's 1099 PDF
+    question: Where can I download a contractor's 1099 for last year?
+  - id: getFormW9PDF
+    intent: Download a contractor's W-9 PDF
+    question: Can I download the W-9 a contractor submitted?
+  - id: calculate1099Amounts
+    intent: Calculate a contractor's 1099 amounts
+    question: How much will go on a contractor's 1099 this year?
+  - id: remail1099Form
+    intent: Re-mail a contractor's 1099
+    question: A contractor moved — can I mail their 1099 to a new address?
+  - id: markUndelivered1099Form
+    intent: Mark a mailed 1099 as undelivered
+    question: What do I do when a mailed 1099 comes back returned?
+  - id: listCalculation1099Batches
+    intent: List bulk 1099 calculation batches
+    question: Which bulk 1099 calculation runs have I created?
+  - id: createCalculation1099Batch
+    intent: Start a bulk 1099 calculation batch
+    question: How do I calculate 1099s for all my contractors at once?
+  - id: getCalculation1099Batch
+    intent: Get a bulk 1099 calculation batch
+    question: What's the status of my 1099 calculation batch?
+  phrasing_ops: 22
   slug: wingspan-1099-operations-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: These endpoints cater to fetching, storing, and managing documents related to electronic signatures, including retrieval of signing URLs and saving e-signed documents.
   name: Wingspan Banking Management API
+  phrasing_intents:
+  - id: listBankStatements
+    intent: List my bank statements
+    question: Which monthly bank statements are available on my account?
+  - id: getBankStatement
+    intent: Get a bank statement
+    question: What's in one specific bank statement?
+  - id: downloadBankStatementAsPDF
+    intent: Download a bank statement PDF
+    question: How do I download a bank statement as a PDF for my accountant?
+  - id: getApplicationLink
+    intent: Get a clearing account application link
+    question: How does a member apply for a clearing bank account?
+  - id: getBankingInstitution
+    intent: Look up a bank by routing number
+    question: Which bank does a routing number belong to?
+  - id: listDebitCards
+    intent: List a member's payout debit cards
+    question: Which debit cards can a member receive payouts to?
+  - id: createDebitCard
+    intent: Add a payout debit card
+    question: How do I add a debit card to receive instant payouts?
+  - id: getDebitCard
+    intent: Get a payout debit card
+    question: What's on file for one of a member's payout cards?
+  phrasing_ops: 11
   slug: wingspan-banking-management-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: This category includes endpoints for managing bulk operations like bulk payables, bulk invoices, and bulk collaborator management.
   name: Wingspan Bulk Operations API
+  phrasing_intents:
+  - id: listPayableBatches
+    intent: List bulk payable import batches
+    question: Which bulk payable batches have I created so far?
+  - id: createPayableBatch
+    intent: Start a bulk payable import batch
+    question: How do I import a lot of contractor payables at once?
+  - id: getPayableBatch
+    intent: Get a bulk payable batch
+    question: What is the status of one specific bulk payable batch?
+  - id: updatePayableBatch
+    intent: Update a bulk payable batch's status or labels
+    question: How do I mark a bulk payable batch ready to process?
+  - id: deletePayableBatch
+    intent: Delete a bulk payable batch
+    question: Can I throw away a bulk payable batch I no longer need?
+  - id: listPayableBatchItems
+    intent: List the payables in a bulk batch
+    question: Which payables are inside a given bulk payable batch?
+  - id: createPayableBatchItem
+    intent: Add a payable to a bulk batch
+    question: How do I add one contractor payment to a bulk payable batch?
+  - id: getPayableBatchItem
+    intent: Get a bulk payable batch's import summary
+    question: How did my bulk payable import go — how many rows succeeded or failed?
+  phrasing_ops: 35
   slug: wingspan-bulk-operations-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Encompasses endpoints for banking-related operations such as managing bank cards, statements, instant payouts, and banking institutions..
   name: Wingspan Client Management API
+  phrasing_intents:
+  - id: listMemberClientAssociations
+    intent: List my client relationships
+    question: Which clients am I connected to as a member?
+  - id: establishMemberClientAssociation
+    intent: Link a member to a client
+    question: How do I connect with a new client so I can invoice them?
+  - id: getMemberClientAssociation
+    intent: Get a member-client relationship
+    question: What's on file for one of my client relationships?
+  - id: updateMemberClientAssociation
+    intent: Update a member-client relationship
+    question: Can I change the billing email on a client relationship?
+  - id: deleteMemberClientAssociation
+    intent: Remove a member-client relationship
+    question: How do I disconnect from a client?
+  - id: createClientDeduction
+    intent: Create a client deduction
+    question: As a client, how do I deduct an amount from what I pay a member?
+  - id: listClientDeductions
+    intent: List client deductions
+    question: Which deductions has a client set up?
+  - id: getClientDeduction
+    intent: Get a client deduction
+    question: What are the terms of a client deduction?
+  phrasing_ops: 12
   slug: wingspan-client-management-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: This category includes endpoints that manage relationships and interactions with collaborators. This includes collaborator settings, and various operations related to collaborators.
   name: Wingspan Collaborator Management API
+  phrasing_intents:
+  - id: createDeductionCollaborator
+    intent: Add a deduction to a contractor's pay
+    question: How do I withhold a fixed amount from a contractor's future payments?
+  - id: listDeductionCollaborators
+    intent: List contractor deductions
+    question: Which deductions are set up against my contractors' pay?
+  - id: getDeductionCollaborator
+    intent: Get a contractor deduction
+    question: What are the terms of one collaborator deduction?
+  - id: updateDeductionCollaborator
+    intent: Edit a contractor deduction
+    question: Can I change the amount on an existing collaborator deduction?
+  - id: deleteDeductionCollaborator
+    intent: Delete a contractor deduction
+    question: How do I stop deducting from a contractor's pay?
+  - id: getEventAssociatedCollaborator
+    intent: List a contractor's activity events
+    question: What has happened on a contractor's account recently?
+  - id: getCollaborator
+    intent: Get a contractor's record
+    question: What's on file for a particular contractor?
+  - id: updateCollaborator
+    intent: Update a contractor's details
+    question: How do I update a contractor's W-9 information?
+  phrasing_ops: 17
   slug: wingspan-collaborator-management-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Focuses on endpoints for managing custom fields related to payments and collaborators.
   name: Wingspan Custom Field Management API
+  phrasing_intents:
+  - id: createCustomField
+    intent: Create a custom field
+    question: How do I add a custom field like a cost center to payables?
+  - id: listCustomFields
+    intent: List custom fields
+    question: Which custom fields have I defined for payments?
+  - id: getCustomField
+    intent: Get a custom field
+    question: What type and key does a custom field have?
+  - id: updateCustomField
+    intent: Edit a custom field
+    question: Can I rename a custom field?
+  - id: deleteCustomField
+    intent: Delete a custom field
+    question: How do I permanently delete a custom field?
+  phrasing_ops: 5
   slug: wingspan-custom-field-management-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Deprecated Endpoints.
   name: Wingspan Deprecated API
+  phrasing_intents:
+  - id: getInstantPayoutInformation
+    intent: Get instant payout setup (deprecated)
+    question: What's my current instant payout configuration on the legacy endpoint?
+  - id: deleteInstantPayoutInformation
+    intent: Remove instant payout setup (deprecated)
+    question: How do I turn off instant payouts on the legacy endpoint?
+  - id: updateInstantPayoutInformation
+    intent: Set up instant payout (deprecated)
+    question: How did the old instant payout setup take an external account token?
+  - id: createCustomDataCollaboratorMember
+    intent: Create a legacy collaborator custom data field
+    question: How were custom fields created under the old additional-data endpoint?
+  - id: listCustomDataCollaboratorMembers
+    intent: List legacy collaborator custom data fields
+    question: Which additional-data fields exist in the old collaborator settings?
+  - id: getCustomDataCollaboratorMember
+    intent: Get a legacy collaborator custom data field
+    question: Can I look up one legacy additional-data field?
+  - id: updateCustomDataCollaboratorMember
+    intent: Edit a legacy collaborator custom data field
+    question: Can I rename a legacy additional-data field?
+  - id: deleteCustomDataCollaboratorMember
+    intent: Delete a legacy collaborator custom data field
+    question: Can I remove an old additional-data field?
+  phrasing_ops: 8
   slug: wingspan-deprecated-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Focuses on endpoints for managing eligibility requirements and custom fields related to payments.
   name: Wingspan Document Signing and Eligibility API
+  phrasing_intents:
+  - id: establishEligibilityRequirement
+    intent: Create a contractor eligibility requirement
+    question: How do I require contractors to sign a document template?
+  - id: listEligibilityRequirements
+    intent: List contractor eligibility requirements
+    question: What must contractors complete before they can work with me?
+  - id: getEligibilityRequirement
+    intent: Get a contractor eligibility requirement
+    question: What does a particular eligibility requirement involve?
+  - id: updateEligibilityRequirement
+    intent: Edit a contractor eligibility requirement
+    question: How do I swap the document template on an eligibility requirement?
+  - id: deleteEligibilityRequirement
+    intent: Delete a contractor eligibility requirement
+    question: Can I drop an onboarding requirement I no longer need?
+  - id: createPaymentEligibilityRequirement
+    intent: Add a payment eligibility rule
+    question: How do I block payments until a contractor field has a certain value?
+  - id: listPaymentEligibilityRequirements
+    intent: List payment eligibility rules
+    question: Which conditions must be met before a contractor can be paid?
+  - id: getPaymentEligibilityRequirement
+    intent: Get a payment eligibility rule
+    question: What does one payment eligibility rule check?
+  phrasing_ops: 14
   slug: wingspan-document-signing-and-eligibility-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: 'Covers endpoints related to invoice creation, retrieval, and management. This includes both member and client invoices, along with specific actions like sending invoices by email and managing invoice '
   name: Wingspan Invoice Management API
+  phrasing_intents:
+  - id: getMemberInvoices
+    intent: List my invoices as a member
+    question: Which invoices have I sent to my clients?
+  - id: createInvoice
+    intent: Create an invoice for a client
+    question: How do I bill a client for work I did?
+  - id: getInvoice
+    intent: Get one of my invoices
+    question: What are the details of one invoice I sent?
+  - id: updateInvoice
+    intent: Edit one of my invoices
+    question: How do I change the due date on an invoice I already sent?
+  - id: deleteInvoice
+    intent: Delete one of my invoices
+    question: Can I delete an invoice I created by mistake?
+  - id: listGeneratedInvoices
+    intent: List invoices I owe as a client
+    question: Which invoices have contractors sent me to pay?
+  - id: createGeneratedInvoice
+    intent: Create an invoice on a client's behalf
+    question: Can a client generate an invoice for a contractor to get paid?
+  - id: getGeneratedInvoice
+    intent: Get an invoice addressed to me as a client
+    question: What does a bill from my contractor contain?
+  phrasing_ops: 24
   slug: wingspan-invoice-management-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Endpoint that provides a comprehensive list of available Merchant Category Codes.
   name: Wingspan Merchant Category Codes API
+  phrasing_intents:
+  - id: getMerchantCategoryCodes
+    intent: List merchant category codes
+    question: Which merchant category codes are available?
+  phrasing_ops: 1
   slug: wingspan-merchant-category-codes-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Endpoints dealing with payables, including creating, listing, updating, and deleting payables. It also includes summary endpoints and immediate payroll payables.
   name: Wingspan Payables Management API
+  phrasing_intents:
+  - id: listSummaryPayables
+    intent: Summarize all payables
+    question: How much do I owe contractors in total right now?
+  - id: getApprovedPayables
+    intent: List approved payables ready to pay
+    question: Which approved payables will go out in the next immediate payroll?
+  - id: listPayables
+    intent: List a client's payables
+    question: Which payables do I have as a client?
+  - id: createPayable
+    intent: Create a payable to pay a contractor
+    question: How do I set up a payment to a contractor?
+  - id: getPayable
+    intent: Get a payable
+    question: What's the status of a specific contractor payable?
+  - id: updatePayable
+    intent: Update a payable
+    question: How do I change the due date on a contractor payable?
+  - id: deletePayable
+    intent: Delete a payable
+    question: How do I cancel a payable before it's paid?
+  - id: executeApprovedPayrollTransaction
+    intent: Pay all approved payables now
+    question: How do I pay out every approved payable at once?
+  phrasing_ops: 8
   slug: wingspan-payables-management-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Covers endpoints that manage payout settings and related configurations.
   name: Wingspan Payroll Settings API
+  phrasing_intents:
+  - id: getPayrollSetting
+    intent: Get payroll settings
+    question: What payroll schedule and funding source am I using?
+  - id: updatePayrollSetting
+    intent: Update payroll settings
+    question: How do I change how often payroll runs?
+  phrasing_ops: 2
   slug: wingspan-payroll-settings-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Includes endpoints for generating various reports and analytics, such as payables reports, collaborators reports, and aging reports.
   name: Wingspan Reporting and Analytics API
+  phrasing_intents:
+  - id: listDetailedInformationCollaborators
+    intent: Report on all contractors
+    question: Can I pull a detailed report on all my contractors?
+  - id: getSummarizedReport
+    intent: Summarize payables by contractor
+    question: How much is owed to each contractor?
+  - id: getPayrollDetailedReport
+    intent: Report payables in a payroll run
+    question: What was paid in a specific payroll run?
+  - id: listAgingReportPayables
+    intent: Run the payables aging report
+    question: Which payables have been outstanding the longest?
+  - id: listAgingReportLineItems
+    intent: Run the line-item aging report
+    question: Which individual line items have been open too long?
+  phrasing_ops: 5
   slug: wingspan-reporting-and-analytics-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Covers endpoints that manage service statuses and related configurations.
   name: Wingspan Service Settings API
+  phrasing_intents:
+  - id: getServiceStatus
+    intent: Check payments service status
+    question: Is the payments service up right now?
+  phrasing_ops: 1
   slug: wingspan-service-settings-api
 - baseURL: https://api.wingspan.app
   baseurl_source: declared
   description: Operations related to Wingspan Wallet
   name: Wingspan Wallet API
+  phrasing_intents:
+  - id: listStoredWingspanWalletCards
+    intent: List my Wingspan Wallet cards
+    question: Which Wingspan Wallet cards do I have?
+  - id: createStoredWingspanWalletCard
+    intent: Issue a Wingspan Wallet card
+    question: How do I get a new Wingspan Wallet card?
+  - id: getStoredWingspanWalletCard
+    intent: Get a Wingspan Wallet card
+    question: What's the status of one of my wallet cards?
+  - id: updateStoredWingspanWalletCard
+    intent: Freeze or change a wallet card's status
+    question: Can I freeze my wallet card if I lose it?
+  - id: deleteStoredWingspanWalletCard
+    intent: Delete a Wingspan Wallet card
+    question: How do I get rid of a wallet card I don't use?
+  - id: requestCardAuthentication
+    intent: Send a wallet card verification code
+    question: How do I get a verification code to see my full card details?
+  - id: validateReceiveToken
+    intent: Verify a wallet card code to get a token
+    question: What do I do with the verification code I received for my card?
+  phrasing_ops: 7
   slug: wingspan-wingspan-wallet-api
 artifact_total: 58
 asyncapis:
@@ -391,6 +704,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/wingspan/terms/wingspan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wingspan-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wingspan/privacy/wingspan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wingspan-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wingspan/compliance/wingspan-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wingspan-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wingspan/eligibility/wingspan-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wingspan-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wingspan/ai-preferences/wingspan-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wingspan-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wingspan/data-license/wingspan-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wingspan-data-license.yml
 created: '2026-07-17'
 description: Wingspan is a contractor payments and payroll platform built for the independent workforce, giving enterprises a single system to onboard 1099 contractors, collect W-9 and compliance documents, run approval-based payroll, pay collaborators by ACH or instant payout, and file 1099 tax forms. Its REST Payments API (OpenAPI 3.1) covers payables, invoicing, collaborators and groups, payable/invoice/1099 batches, deductions, eligibility requirements, custom fields, reporting, and webhooks, with embeddable onboarding and payout-settings UIs.
 finops:
@@ -407,13 +750,13 @@ modified: '2026-09-16'
 name: Wingspan
 nav: Providers
 network: true
-overview: 'Wingspan publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including 1099 Operations API, Banking Management API, Bulk Operations API, and 12 more. Tagged areas include Company, Payments, Payroll, Contractors, and Invoicing.
+overview: 'Wingspan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including 1099 Operations API, Banking Management API, Bulk Operations API, and 12 more. Tagged areas include Company, Payments, Payroll, Contractors, and Invoicing.
 
 
   The Wingspan catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Wingspan''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 30 more developer resources.'
+  Wingspan''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 36 more developer resources.'
 plans:
 - name: Wingspan Plans Pricing
   plan_count: 7
@@ -421,7 +764,7 @@ plans:
 - name: Wingspan Price Estimates
   plan_count: 0
   slug: wingspan-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Wingspan Rate Limits
@@ -441,23 +784,40 @@ rules:
   slug: wingspan-rules
 score:
   band: exemplar
-  composite: 67.5
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 64.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.13
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 58.8
+    contract_quality: 60.6
     developer_ergonomics: 62.5
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 66.0
+    operational_transparency: 45.2
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -477,9 +837,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

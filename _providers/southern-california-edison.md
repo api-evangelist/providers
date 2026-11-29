@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SCE's Customer Data Access (CDA) platform, through which a customer can authorize a registered third party to receive their electric usage and billing data. SCE states on its public third-party page t
@@ -186,6 +190,21 @@ common:
   title: ''
   type: JsonSchema
   url: json-schema/southern-california-edison-drpep-layers-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/southern-california-edison/terms/southern-california-edison-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/southern-california-edison-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/southern-california-edison/privacy/southern-california-edison-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/southern-california-edison-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/southern-california-edison/eligibility/southern-california-edison-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/southern-california-edison-eligibility.yml
 created: '2026-07-27'
 description: Southern California Edison (SCE) is the regulated electric utility subsidiary of Edison International, delivering power to roughly 15 million people across a 50,000 square-mile service territory in central, coastal, and southern California. In the United States energy value chain SCE sits at the distribution and retail layer as an investor-owned utility (IOU) regulated by the California Public Utilities Commission, operating the meters, the distribution grid, and the customer of record relationship that every downstream energy-data platform, DER aggregator, demand response provider, and solar installer ultimately depends on. Its API posture splits cleanly in two. Consumer data is mandated but closed to the open web - SCE runs Green Button Connect My Data through its Customer Data Access platform under CPUC tariff Rule 26 (Advice 3087-E, Decision 14-05-016), and states publicly that third parties need OAuth 2.0 and bulk API capability consistent with the NAESB ESPI standard,
   but publishes no developer portal, no base URI, no OpenAPI, and no sandbox - a third party must register with a Taxpayer Identification Number, accept terms, and pass a machine-to-machine connectivity test before any endpoint is disclosed. Grid data is genuinely open - SCE's Distribution Resources Plan External Portal (DRPEP) serves Integration Capacity Analysis, distribution circuit, PSPS, fire map, and load growth layers over an anonymous, unauthenticated ArcGIS REST service catalog that any developer can query today without a key.
@@ -199,14 +218,14 @@ modified: '2026-10-06'
 name: Southern California Edison
 nav: Providers
 network: true
-overview: 'Southern California Edison publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including DRPEP Portal API, Feature Services API, Query API, and 2 more. Tagged areas include Energy, United States, Utilities, Electricity, and Smart Metering.
+overview: 'Southern California Edison publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including DRPEP Portal API, Feature Services API, Query API, and 2 more. Tagged areas include Energy, United States, Utilities, Electricity, and Smart Metering.
 
 
   The Southern California Edison catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Southern California Edison''s developer surface includes developer portal, signup flow, documentation, support, authentication, and 20 more developer resources.'
-random_paper: 4
+  Southern California Edison''s developer surface includes developer portal, signup flow, documentation, support, authentication, and 23 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -222,9 +241,20 @@ rules:
   slug: southern-california-edison-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    base: 28.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -232,11 +262,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 13.1
+    contract_quality: 14.8
     developer_ergonomics: 44.6
-    discoverability: 58.0
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -245,7 +275,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.7
+  previous_composite: 30.3
   provenance:
     conformance: derived
     contracts:
@@ -259,9 +289,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

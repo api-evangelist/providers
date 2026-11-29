@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The copa command line interface used to patch container images. The core subcommand `copa patch` accepts an image reference and an optional vulnerability report and produces a new tagged image with OS
@@ -105,12 +109,22 @@ common:
   title: ''
   type: Community
   url: https://github.com/project-copacetic/copacetic/blob/main/CONTRIBUTING.md
+- group: commercial
+  href: https://artifacts.apis.io/copa/terms/copa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/copa-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/copa/data-license/copa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/copa-data-license.yml
 created: '2025-01-01'
 description: Project Copacetic (Copa) is an open source command line tool that patches container images directly using BuildKit, without requiring a full image rebuild. Copa parses vulnerability scan reports from Trivy and other scanners, applies the corresponding OS package updates via the appropriate package manager (apt, apk, dnf, tdnf, yum, zypper), and produces a new container image with a patched layer. Copa supports multi-platform images, distroless images, and custom scanner plugins through the Vulnerability Exchange (VEX) and pluggable scanner interface.
 finops:
 - has_sources: false
   method: generated
-  name: Copa Finops
+  name: Copa (Project Copacetic) Finops
   primary_unit: request
   service_category: API
   slug: copa-finops
@@ -121,24 +135,35 @@ modified: '2026-04-28'
 name: Copa (Project Copacetic)
 nav: Providers
 network: true
-overview: 'Copa (Project Copacetic) is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include BuildKit, CLI, CNCF Sandbox, Container Patching, and Containers.
+overview: 'Copa (Project Copacetic) is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Build Kit, CLI, CNCF Sandbox, Container Patching, and Containers.
 
 
-  Copa (Project Copacetic)''s developer surface includes documentation, changelog, and 11 more developer resources.'
+  Copa (Project Copacetic)''s developer surface includes documentation, changelog, and 13 more developer resources.'
 plans:
-- name: Copa Plans Pricing
+- name: Copa (Project Copacetic) Plans Pricing
   plan_count: 3
   slug: copa-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Copa Rate Limits
+  name: Copa (Project Copacetic) Rate Limits
   slug: copa-rate-limits
 score:
   band: emerging
-  composite: 15.0
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 17.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.35
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -146,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 15.0
+    operational_transparency: 35.7
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/copa/copa-2026-06-20T175009.png
 slug: copa
 tags:
-- BuildKit
+- Build Kit
 - CLI
 - CNCF Sandbox
 - Container Patching

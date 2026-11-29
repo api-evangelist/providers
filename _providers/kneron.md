@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -162,6 +166,21 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/kneron_stock/
+- group: commercial
+  href: https://artifacts.apis.io/kneron/terms/kneron-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kneron-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kneron/privacy/kneron-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kneron-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kneron/eligibility/kneron-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kneron-eligibility.yml
 created: '2026-08-04'
 description: 'Kneron is a full-stack edge AI company founded in October 2015 by Albert Liu and headquartered in San Diego, California, with operations in Taipei. It designs its own reconfigurable neural processing unit (NPU) architecture and ships it as edge AI system-on-chip silicon — the KL520, KL720, KL630, KL730, KL830 and KL1140 lines — together with the software needed to run models on that silicon: the Kneron PLUS (KP) inference SDK for C, C++ and Python, per-device firmware SDKs, and a model toolchain of ONNX converter, compiler, quantizer, evaluator and simulator distributed as the kneron/toolchain container. Products built on the stack include the KNEO Pi single-board computer and its developer community, the KNEO marketplace of edge AI applications, the KNEO 300/330 private edge GPT servers and the KneoEdge line of on-premise LLM and VLM appliances aimed at healthcare, finance and government buyers who need air-gapped inference. Kneron has raised roughly $190M from Horizons Ventures,
   Alibaba Entrepreneurs Fund, Qualcomm, Sequoia Capital, CDIB, Foxconn and Himax. Kneron publishes no public HTTP API: contract discovery across www.kneron.com, doc.kneron.com, kneo.kneron.com and kneoedge.kneron.com found no OpenAPI, Swagger, GraphQL, AsyncAPI, MCP or A2A surface, and no /.well-known/ documents. Its programmable surface is the on-device KP API plus toolchain CLIs, and its one machine-readable agent-facing artifact is a published llms.txt at kneoedge.kneron.com describing the on-premise LLM appliance line.'
@@ -174,13 +193,24 @@ network: true
 overview: 'Kneron is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Edge AI, Semiconductors, and Neural Processing Unit.
 
 
-  Kneron''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, signup flow, and 22 more developer resources.'
-random_paper: 5
+  Kneron''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, signup flow, and 25 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 22.9
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 25.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.55
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -188,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -201,15 +231,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.9
+  previous_composite: 24.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

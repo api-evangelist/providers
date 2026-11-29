@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/junomedical
+- group: commercial
+  href: https://artifacts.apis.io/junomedical/terms/junomedical-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/junomedical-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/junomedical/eligibility/junomedical-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/junomedical-eligibility.yml
 created: '2026-07-17'
 description: Junomedical (now Qunomedical) is a Berlin-based digital health company founded in 2015 by Dr. Sophie Chung that connects patients with professionally-vetted doctors and clinics for high-quality medical treatments at home and abroad. The consumer platform (qunomedical.com) offers free assessments, price matching, 24/7 patient support, and personalized treatment matching across specialties including plastic surgery, hair transplants, dentistry, oncology, orthopedics, reproductive medicine, and weight-loss surgery, serving roughly 10,000 patients a month. The company also builds Qunosuite, a patient-relationship-management (PRM) SaaS for healthcare providers. This profile was surfaced as a 500 Global portfolio company and added to the API Evangelist network; the company operates a consumer marketplace and a provider SaaS but publishes no public developer API, OpenAPI specification, or SDKs at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/junomedical.png
@@ -84,13 +98,24 @@ network: true
 overview: 'Junomedical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Digital Health, and Medical Travel.
 
 
-  Junomedical''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 11
+  Junomedical''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 19
 score:
   band: minimal
-  composite: 10.6
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.67
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,12 +123,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -112,15 +137,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 10.6
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.9
-  scored_at: '2026-11-06'
+  score: 6.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -161,6 +165,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gel-data-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gel-data/terms/gel-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gel-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gel-data/privacy/gel-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gel-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gel-data/eligibility/gel-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gel-data-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gel-data/ai-preferences/gel-data-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gel-data-ai-preferences.yml
 created: '2026-07-17'
 description: Gel Data (formerly EdgeDB Inc.) builds Gel, an open-source graph-relational database that supercharges PostgreSQL with a modern object-oriented data model, the EdgeQL query language (with full SQL and GraphQL support), a built-in migration and branching system, integrated authentication (OAuth, email/password, magic links, passkeys/WebAuthn), and GenAI features (automatic embeddings, RAG, and vector search). It ships official client libraries for TypeScript/JavaScript, Python, Go, Rust, .NET, Dart, and Elixir, a first-party CLI, a built-in admin UI, an EdgeQL-over-HTTP and GraphQL endpoint, an Auth HTTP API with webhooks, and an official MCP server for AI coding agents. In late 2025 the company was acquired by Vercel and the managed Gel Cloud is being wound down, but the database remains fully open source under the geldata GitHub organization.
 image: https://avatars.githubusercontent.com/u/14262913?v=4
@@ -176,17 +200,28 @@ network: true
 overview: 'Gel Data is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Database, PostgreSQL, and Graph Database.
 
 
-  Gel Data''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 20 more developer resources.'
+  Gel Data''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
 plans:
 - name: Gel Data Plans Pricing
   plan_count: 3
   slug: gel-data-plans-pricing
-random_paper: 23
+random_paper: 13
 score:
   band: thin
-  composite: 39.2
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 38.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.46
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -194,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 55.0
-    operational_transparency: 26.3
-  previous_composite: 39.2
+    operational_transparency: 26.2
+  previous_composite: 38.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -209,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

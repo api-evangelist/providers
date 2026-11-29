@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Isbusinessemail Agentic Access
+  name: isBusinessEmail Agentic Access
   operation_count: 6
   slug: isbusinessemail-agentic-access
   summary_line: 6 operations · 3 acting
@@ -61,6 +65,7 @@ apis:
   slug: isbusinessemail-feedback-api
 - baseURL: https://api.isbusinessemail.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from isBusinessEmail — 1 operation(s) for health.
   name: isBusinessEmail Health API
   slug: isbusinessemail-health-api
@@ -209,6 +214,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://isbusinessemail.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/isbusinessemail/terms/isbusinessemail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/isbusinessemail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/isbusinessemail/privacy/isbusinessemail-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/isbusinessemail-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/isbusinessemail/eligibility/isbusinessemail-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/isbusinessemail-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/isbusinessemail/ai-preferences/isbusinessemail-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/isbusinessemail-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/isbusinessemail/data-license/isbusinessemail-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/isbusinessemail-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -237,17 +267,17 @@ modified: '2026-10-05'
 name: isBusinessEmail
 nav: Providers
 network: true
-overview: 'isBusinessEmail publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check API, Feedback API, Health API, and 1 more. Tagged areas include Company, Email Verification, BusinessTools, and EU-hosted.
+overview: 'isBusinessEmail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Check API, Feedback API, Health API, and 1 more. Tagged areas include Company, Email Verification, Business Tools, and EU-hosted.
 
 
   The isBusinessEmail catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  isBusinessEmail''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
-random_paper: 8
+  isBusinessEmail''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Isbusinessemail Rate Limits
+  name: isBusinessEmail Rate Limits
   slug: isbusinessemail-rate-limits
 rules:
 - authorship: generated
@@ -263,24 +293,41 @@ rules:
     warn: 1
   slug: isbusinessemail-rules
 score:
-  band: developing
-  composite: 40.1
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 59.2
     catalog_earned_first_party: 8.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 50.0
-  previous_composite: 50.4
+    contract_quality: 65.3
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 69.0
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,32 +342,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/isbusinessemail/isbusinessemail-2026-11-03T134042.png
 security:
 - kind: authentication
-  name: Isbusinessemail Authentication
+  name: isBusinessEmail Authentication
   slug: isbusinessemail-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Isbusinessemail Domain Security
+  name: isBusinessEmail Domain Security
   slug: isbusinessemail-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Isbusinessemail Vulnerability Disclosure
+  name: isBusinessEmail Vulnerability Disclosure
   slug: isbusinessemail-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: isbusinessemail
 tags:
 - Company
 - Email Verification
-- BusinessTools
+- Business Tools
 - EU-hosted
 website: https://isbusinessemail.com
 ---

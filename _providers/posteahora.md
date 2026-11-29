@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Key-authenticated REST gateway over the same publishing pipeline as the PosteAhora web app.
@@ -199,12 +203,37 @@ common:
   title: ''
   type: Changelog
   url: https://posteahora.com/changelog
+- group: commercial
+  href: https://artifacts.apis.io/posteahora/terms/posteahora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/posteahora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/posteahora/privacy/posteahora-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/posteahora-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/posteahora/eligibility/posteahora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/posteahora-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/posteahora/ai-preferences/posteahora-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/posteahora-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/posteahora/data-license/posteahora-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/posteahora-data-license.yml
 created: '2026-09-27'
 description: PosteAhora provides an AI‑driven social media automation platform that lets creators and businesses schedule, cross‑post, and analyze content across multiple networks via a single dashboard. It offers an MCP (Model Context Protocol) server enabling Claude, ChatGPT, Perplexity, Cursor and other AI agents to plan, write, schedule and publish posts automatically. Plans start at $24/month for up to 5 channels, with unlimited posts and API/MCP access.
 finops:
 - has_sources: true
   method: derived
-  name: Posteahora Finops
+  name: PosteAhora Finops
   primary_unit: seat
   service_category: ''
   slug: posteahora-finops
@@ -239,21 +268,21 @@ modified: '2026-10-06'
 name: PosteAhora
 nav: Providers
 network: true
-overview: 'PosteAhora publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, Ideas API, and 3 more. Tagged areas include Company, Social Media, AI Automation, Marketing, and Software-as-a-Service.
+overview: 'PosteAhora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Analytics API, Ideas API, and 3 more. Tagged areas include Company, Social Media, AI Automation, Marketing, and Software-as-a-Service.
 
 
   The PosteAhora catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PosteAhora''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, engineering blog, pricing, and 21 more developer resources.'
+  PosteAhora''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Posteahora Plans Pricing
+- name: PosteAhora Plans Pricing
   plan_count: 4
   slug: posteahora-plans-pricing
-- name: Posteahora Price Estimates
+- name: PosteAhora Price Estimates
   plan_count: 0
   slug: posteahora-price-estimates
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -268,24 +297,41 @@ rules:
     warn: 1
   slug: posteahora-rules
 score:
-  band: developing
-  composite: 50.2
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.89
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 71.1
-    developer_ergonomics: 34.5
+    contract_quality: 79.7
+    developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 56.4
+    operational_transparency: 23.8
+  previous_composite: 58.9
   provenance:
     conformance: first-party
     contracts:
@@ -305,21 +351,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/posteahora/posteahora-2026-10-11T112726.png
 security:
 - kind: authentication
-  name: Posteahora Authentication
+  name: PosteAhora Authentication
   slug: posteahora-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Posteahora Domain Security
+  name: PosteAhora Domain Security
   slug: posteahora-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: posteahora

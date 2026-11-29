@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 40
+- acting_count: 41
   human_in_the_loop: 2
   name: Amazon Macie Agentic Access
-  operation_count: 79
+  operation_count: 81
   slug: amazon-macie-agentic-access
-  summary_line: 79 operations · 40 acting · 2 human-in-the-loop
-api_count: 2
+  summary_line: 81 operations · 41 acting · 2 human-in-the-loop
+api_count: 22
 apis:
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
@@ -158,7 +163,7 @@ apis:
   description: The Data Sources API from Amazon Macie — 3 operation(s) for data sources.
   name: Amazon Macie Data Sources API
   slug: amazon-macie-data-sources-api
-artifact_total: 1361
+artifact_total: 1366
 collections:
 - collection_type: postman
   name: Amazon Macie 2 Admin#adminAccountId API
@@ -308,6 +313,112 @@ collections:
   name: Amazon Macie API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/conventions/amazon-macie-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-macie-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/conventions/amazon-macie-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-macie-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/rules/amazon-macie-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-macie-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/rules/amazon-macie-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-macie-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/rules/amazon-macie-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-macie-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/vocabulary/amazon-macie-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-macie-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/data-model/amazon-macie-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-macie-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-macie/cli/amazon-macie-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-macie-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-macie/changelog/amazon-macie-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-macie-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/errors/amazon-macie-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-macie-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/conformance/amazon-macie-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-macie-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-macie/llms/amazon-macie-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-macie-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-macie/well-known/amazon-macie-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-macie-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-macie/well-known/amazon-macie-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-macie-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/hosts/amazon-macie-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-macie-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/vendors/amazon-macie-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-macie-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-macie/packages/amazon-macie-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-macie-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-macie/packages/amazon-macie-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-macie-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -423,6 +534,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-macie-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-macie/terms/amazon-macie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-macie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/privacy/amazon-macie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-macie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/compliance/amazon-macie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-macie-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-macie/ai-preferences/amazon-macie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-macie-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Macie is a data security service that discovers sensitive data by using machine learning and pattern matching, provides visibility into data security risks, and enables automated protection against those risks. Macie automates the discovery of sensitive data, such as personally identifiable information (PII) and financial data, to provide you with a better understanding of the data that your organization stores in Amazon S3.
 examples:
@@ -1933,6 +2064,12 @@ json_schemas:
 - name: BatchGetCustomDataIdentifiersResponse
   property_count: 2
   slug: amazon-macie-batch-get-custom-data-identifiers-response
+- name: BatchUpdateAutomatedDiscoveryAccountsRequest
+  property_count: 1
+  slug: amazon-macie-batch-update-automated-discovery-accounts-request
+- name: BatchUpdateAutomatedDiscoveryAccountsResponse
+  property_count: 1
+  slug: amazon-macie-batch-update-automated-discovery-accounts-response
 - name: BlockPublicAccess
   property_count: 4
   slug: amazon-macie-block-public-access
@@ -2458,6 +2595,12 @@ json_schemas:
 - name: ListAllowListsResponse
   property_count: 2
   slug: amazon-macie-list-allow-lists-response
+- name: ListAutomatedDiscoveryAccountsRequest
+  property_count: 3
+  slug: amazon-macie-list-automated-discovery-accounts-request
+- name: ListAutomatedDiscoveryAccountsResponse
+  property_count: 2
+  slug: amazon-macie-list-automated-discovery-accounts-response
 - name: ListClassificationJobsRequest
   property_count: 4
   slug: amazon-macie-list-classification-jobs-request
@@ -4260,13 +4403,13 @@ modified: '2026-09-16'
 name: Amazon Macie
 nav: Providers
 network: true
-overview: 'Amazon Macie publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Administrator API, Allow Lists API, and 19 more. Tagged areas include Amazon Web Services, Data Security, Sensitive Data, Privacy, and Compliance.
+overview: 'Amazon Macie is listed with 22 APIs on the [APIs.io](https://apis.io/) network, including Admin API, Administrator API, Allow Lists API, and 19 more. Tagged areas include Amazon Web Services, Data Security, Sensitive Data, Privacy, and Compliance.
 
 
-  The Amazon Macie catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Macie catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Macie''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon Macie''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 45 more developer resources.'
 plans:
 - name: Amazon Macie Plans Pricing
   plan_count: 4
@@ -4274,9 +4417,9 @@ plans:
 - name: Amazon Macie Price Estimates
   plan_count: 0
   slug: amazon-macie-price-estimates
-random_paper: 2
+random_paper: 6
 rate_limits:
-- limit_count: 5
+- limit_count: 6
   name: Amazon Macie Rate Limits
   slug: amazon-macie-rate-limits
 rules:
@@ -4292,6 +4435,18 @@ rules:
     warn: 3
   slug: amazon-macie-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Macie API Rules
+  rule_count: 61
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-macie-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -4304,44 +4459,63 @@ rules:
     warn: 11
   slug: amazon-macie-spectral-rules
 score:
-  band: strong
-  composite: 60.8
+  band: exemplar
+  composite: 78.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.25
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    artifact_dirs: 44
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 61.7
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 81.8
+    developer_ergonomics: 72.6
+    discoverability: 91.1
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.4
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 22
+      marker_coverage: 91.7
+      total: 24
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An unauthenticated, read-only JSON endpoint published on Immunefi's own domain that returns the complete catalog of bug bounty programs listed on the platform. Each record carries the project name and
@@ -139,6 +143,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/immunefi-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/immunefi/terms/immunefi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/immunefi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/immunefi/privacy/immunefi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/immunefi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/immunefi/eligibility/immunefi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/immunefi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/immunefi/ai-preferences/immunefi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/immunefi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/immunefi/data-license/immunefi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/immunefi-data-license.yml
 created: '2026-08-23'
 description: Immunefi is a crowdsourced web3 security platform that operates the largest onchain bug bounty ecosystem, connecting security researchers with blockchain protocols and rewarding them for responsibly disclosed vulnerabilities. Alongside bug bounties it runs audit competitions and attackathons, PR reviews, Safe Harbor agreements, onchain monitoring, and Magnus, a unified security command center. Immunefi authors and versions the Immunefi Vulnerability Severity Classification System, the severity taxonomy most web3 bounty programs are written against. Its only public machine-readable surface is an unauthenticated JSON endpoint at immunefi.com/public-api/bounties.json that returns the full catalog of live bug bounty programs, including assets in scope, reward tables by severity, impacts, ecosystems and program metadata.
 examples:
@@ -157,21 +186,32 @@ overview: 'Immunefi is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Immunefi catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Immunefi''s developer surface includes engineering blog, support, signup flow, and 16 more developer resources.'
+  Immunefi''s developer surface includes engineering blog, support, signup flow, and 21 more developer resources.'
 plans:
 - name: Immunefi Plans Pricing
   plan_count: 0
   slug: immunefi-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Immunefi Rate Limits
   slug: immunefi-rate-limits
 score:
   band: thin
-  composite: 34.2
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 33.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -179,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 45.3
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 34.2
+    operational_transparency: 21.4
+  previous_composite: 35.9
   provenance:
     conformance: derived
     mcp: derived
@@ -195,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

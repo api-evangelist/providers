@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 15
 common:
@@ -266,6 +270,21 @@ common:
   title: ''
   type: SignUp
   url: https://my.schrodinger.com/request-account
+- group: commercial
+  href: https://artifacts.apis.io/schrodinger/terms/schrodinger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/schrodinger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/schrodinger/privacy/schrodinger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/schrodinger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/schrodinger/eligibility/schrodinger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/schrodinger-eligibility.yml
 coverage:
   checked: '2026-10-20'
   detail: Schrödinger publishes no HTTP API or contract; its developer surface is the Python API bundled with the licensed Suite, and access starts at a my.schrodinger.com account request.
@@ -303,26 +322,37 @@ network: true
 overview: 'Schrödinger is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Drug Discovery, Computational Chemistry, Molecular Simulation, Physics-Based Modeling, and Free Energy Perturbation.
 
 
-  Schrödinger''s developer surface includes developer portal, documentation, support, training material, tooling, engineering blog, signup flow, and 48 more developer resources.'
-random_paper: 0
+  Schrödinger''s developer surface includes developer portal, documentation, support, training material, tooling, engineering blog, signup flow, and 51 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 16.9
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 22.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.95
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
-    discoverability: 50.0
-    operational_transparency: 13.2
+    discoverability: 62.5
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -330,15 +360,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.8
+  previous_composite: 23.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -347,7 +378,7 @@ score:
 screenshot: https://apis.io/screenshots/schrodinger/schrodinger-2026-06-20T193532.png
 security:
 - kind: domain-security
-  name: Schrodinger Domain Security
+  name: Schrödinger Domain Security
   slug: schrodinger-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: schrodinger
@@ -366,7 +397,7 @@ tags:
 - Life Sciences
 - Pharmaceuticals
 - Maestro
-- LiveDesign
+- Live Design
 - PyMOL
 - Python API
 - KNIME

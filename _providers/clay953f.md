@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Clay953F Agentic Access
+  name: Clay953f Agentic Access
   operation_count: 16
   slug: clay953f-agentic-access
   summary_line: 16 operations · 7 acting
@@ -271,6 +275,36 @@ common:
   title: ''
   type: Website
   url: https://www.clay.com
+- group: commercial
+  href: https://artifacts.apis.io/clay953f/terms/clay953f-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clay953f-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clay953f/privacy/clay953f-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clay953f-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clay953f/compliance/clay953f-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clay953f-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clay953f/eligibility/clay953f-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clay953f-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clay953f/ai-preferences/clay953f-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clay953f-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clay953f/data-license/clay953f-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clay953f-data-license.yml
 coverage:
   checked: '2026-10-08'
   detail: Developers portal returns HTML pages rendered via JavaScript, no OpenAPI or other machine‑readable spec was found.
@@ -284,7 +318,7 @@ description: Clay is a data infrastructure platform that aggregates over 150 pre
 finops:
 - has_sources: true
   method: derived
-  name: Clay953F Finops
+  name: Clay953f Finops
   primary_unit: seat
   service_category: ''
   slug: clay953f-finops
@@ -352,21 +386,21 @@ modified: '2026-10-08'
 name: Clay953f
 nav: Providers
 network: true
-overview: 'Clay953f publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credits API, Me API, Routines API, and 4 more. Tagged areas include Data Marketplace, CRM Enrichment, and AI Agents.
+overview: 'Clay953f publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Credits API, Me API, Routines API, and 4 more. Tagged areas include Data Marketplace, CRM Enrichment, and AI Agents.
 
 
   The Clay953f catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clay953f''s developer surface includes documentation, changelog, authentication, sandbox, pricing, engineering blog, getting-started guide, and 33 more developer resources.'
+  Clay953f''s developer surface includes documentation, changelog, authentication, sandbox, pricing, engineering blog, getting-started guide, and 39 more developer resources.'
 plans:
-- name: Clay953F Plans Pricing
+- name: Clay953f Plans Pricing
   plan_count: 3
   slug: clay953f-plans-pricing
-- name: Clay953F Price Estimates
+- name: Clay953f Price Estimates
   plan_count: 0
   slug: clay953f-price-estimates
-random_paper: 16
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -382,23 +416,40 @@ rules:
   slug: clay953f-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.17
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 63.0
-    developer_ergonomics: 44.6
-    discoverability: 56.3
-    operational_transparency: 38.2
-  previous_composite: 54.6
+    contract_quality: 67.8
+    developer_ergonomics: 51.8
+    discoverability: 67.9
+    operational_transparency: 45.2
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -420,9 +471,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -430,15 +481,15 @@ score:
 screenshot: https://apis.io/screenshots/clay953f/clay953f-2026-11-03T124324.png
 security:
 - kind: authentication
-  name: Clay953F Authentication
+  name: Clay953f Authentication
   slug: clay953f-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Clay953F Domain Security
+  name: Clay953f Domain Security
   slug: clay953f-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Clay953F Vulnerability Disclosure
+  name: Clay953f Vulnerability Disclosure
   slug: clay953f-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

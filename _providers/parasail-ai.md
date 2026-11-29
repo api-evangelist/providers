@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Parasail Ai Agentic Access
+  name: Parasail Agentic Access
   operation_count: 20
   slug: parasail-ai-agentic-access
   summary_line: 20 operations · 12 acting
@@ -61,8 +65,8 @@ apis:
   description: Legacy text completions for prompt-only LLM workloads.
   name: Parasail Completions API
   slug: parasail-ai-completions-api
-- baseURL: https://api.parasail.io/v1
-  baseurl_source: declared
+- baseURL: https://api.parasail.io/api/v1
+  baseurl_source: contract
   description: Manage dedicated GPU deployments for custom and reserved-capacity inference.
   name: Parasail Deployments API
   slug: parasail-ai-deployments-api
@@ -238,6 +242,31 @@ common:
   title: ''
   type: FinOps
   url: finops/parasail-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/parasail-ai/terms/parasail-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parasail-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parasail-ai/privacy/parasail-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parasail-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parasail-ai/eligibility/parasail-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parasail-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parasail-ai/ai-preferences/parasail-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parasail-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parasail-ai/data-license/parasail-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parasail-ai-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Parasail is an AI Supercloud — a pay-per-token GPU inference platform aimed at AI startups and developers. Parasail orchestrates rented GPU capacity across 40+ data centers in 15+ countries to serve open-weight LLMs, vision/multimodal models, embedding models, and TTS/STT models on a serverless, dedicated, or batch basis. The platform exposes OpenAI-compatible /v1 endpoints for chat completions, completions, embeddings, batch, and models, plus a control-plane /api/v1 for managing dedicated GPU deployments of any Hugging Face or custom model. Parasail serves 500B+ tokens per day and is positioned as up to 30x cheaper than legacy cloud providers, with no quotas, no rate-limit penalties, and no long-term contracts. Co-founded by Mike Henry (ex-Mythic) and Tim Harris (ex-Swift Navigation); raised a $32M Series A in April 2026 (Touring Capital and Kindred Ventures) bringing total funding to $42M.
 examples:
@@ -298,18 +327,18 @@ modified: '2026-05-25'
 name: Parasail
 nav: Providers
 network: true
-overview: 'Parasail publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Completions API, Deployments API, and 4 more. Tagged areas include Artificial Intelligence, GPU, Inference, LLM, and Open Source Models.
+overview: 'Parasail publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Batch API, Completions API, Deployments API, and 4 more. Tagged areas include Artificial Intelligence, GPU, Inference, LLM, and Open Source Models.
 
 
   The Parasail catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Parasail''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, code examples, and 21 more developer resources.'
+  Parasail''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, code examples, and 26 more developer resources.'
 plans:
 - name: Parasail Plans Pricing
   plan_count: 7
   slug: parasail-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Parasail Rate Limits
@@ -340,9 +369,26 @@ rules:
   slug: parasail-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.12
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 67.5
     catalog_earned_first_party: 0.0
     catalog_gap: 47.5
@@ -350,13 +396,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 67.6
+    contract_quality: 77.1
     developer_ergonomics: 45.2
     discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 43.9
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     contracts:
@@ -369,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -379,11 +431,11 @@ score:
 screenshot: https://apis.io/screenshots/parasail-ai/parasail-ai-2026-06-20T191400.png
 security:
 - kind: authentication
-  name: Parasail Ai Authentication
+  name: Parasail Authentication
   slug: parasail-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Parasail Ai Domain Security
+  name: Parasail Domain Security
   slug: parasail-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: parasail-ai

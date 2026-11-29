@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -107,6 +111,21 @@ common:
   title: ''
   type: Website
   url: https://sentisum.com
+- group: commercial
+  href: https://artifacts.apis.io/asksenti/terms/asksenti-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/asksenti-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/asksenti/privacy/asksenti-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asksenti-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asksenti/compliance/asksenti-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/asksenti-compliance.yml
 created: '2026-07-17'
 description: AskSenti (SentiSum) is an AI-native customer experience (CX) intelligence platform that reads every customer conversation across support, survey, and social channels through its "Kyo" AI engine, identifies what is breaking and why, quantifies the dollar impact, and flags churn before it costs revenue. It ships three agents — an Early Warning Agent for real-time anomaly detection, an Insights Agent for root-cause analysis and dollar-impact quantification, and a Quality Agent for conversation scoring and CSAT prediction — over Unified Signals that consolidate the voice of the customer. Delivered as hosted SaaS with 100+ inbound integrations (Zendesk, Freshdesk, Intercom, Salesforce, and more); it is SOC 2 Type 2 and GDPR compliant. Backed by 500 Global. No public developer API is published today.
 image: https://cdn.prod.website-files.com/5ec6a200fe35e26d96b4cb04/68f0d75f98b7319de2d6b373_og-sentisum.png
@@ -118,17 +137,28 @@ network: true
 overview: 'AskSenti is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, CX Intelligence, Customer Experience, Voice of Customer, and Sentiment Analysis.
 
 
-  AskSenti''s developer surface includes changelog, engineering blog, pricing, signup flow, support, and 10 more developer resources.'
+  AskSenti''s developer surface includes changelog, engineering blog, pricing, signup flow, support, and 13 more developer resources.'
 plans:
-- name: Asksenti Plans Pricing
+- name: AskSenti Plans Pricing
   plan_count: 6
   slug: asksenti-plans-pricing
-random_paper: 2
+random_paper: 8
 score:
   band: thin
-  composite: 32.0
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 29.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.68
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -136,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 32.0
+    operational_transparency: 23.8
+  previous_composite: 30.7
   provenance:
     conformance: first-party
   regulatory:
@@ -155,8 +185,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,11 +195,11 @@ score:
 screenshot: https://apis.io/screenshots/asksenti/asksenti-2026-07-25T201426.png
 security:
 - kind: domain-security
-  name: Asksenti Domain Security
+  name: AskSenti Domain Security
   slug: asksenti-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Asksenti Trust Center
+  name: AskSenti Trust Center
   slug: asksenti-trust-center
   summary_line: SOC 2
 slug: asksenti

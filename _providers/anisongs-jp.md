@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Anisongs Jp Agentic Access
+  name: Anisongs Agentic Access
   operation_count: 5
   slug: anisongs-jp-agentic-access
   summary_line: 5 operations · 2 acting
@@ -153,6 +157,31 @@ common:
   title: ''
   type: Blog
   url: https://anisongs.jp/news/
+- group: commercial
+  href: https://artifacts.apis.io/anisongs-jp/terms/anisongs-jp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anisongs-jp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anisongs-jp/privacy/anisongs-jp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anisongs-jp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anisongs-jp/eligibility/anisongs-jp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anisongs-jp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anisongs-jp/ai-preferences/anisongs-jp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anisongs-jp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anisongs-jp/data-license/anisongs-jp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anisongs-jp-data-license.yml
 created: '2026-11-01'
 description: Anisongs is a comprehensive anime song database that aggregates information on works, tracks, and artists. It contains over 5,548 works and 15,145 songs, offering playlists, news, and detailed metadata for anime music fans. The service is available via its website and mobile applications for iOS and Android, providing searchable access to the full catalog.
 image: https://anisongs.jp/ogp-default.png
@@ -170,21 +199,21 @@ modified: '2026-11-01'
 name: Anisongs
 nav: Providers
 network: true
-overview: 'Anisongs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check Purity API, Create Playlist API, Get Artist API, and 2 more. Tagged areas include Anime, Music, Database, Japanese, and Entertainment.
+overview: 'Anisongs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Check Purity API, Create Playlist API, Get Artist API, and 2 more. Tagged areas include Anime, Music, Database, Japanese, and Entertainment.
 
 
   The Anisongs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anisongs'' developer surface includes engineering blog and 15 more developer resources.'
+  Anisongs'' developer surface includes engineering blog and 20 more developer resources.'
 plans:
-- name: Anisongs Jp Plans Pricing
+- name: Anisongs Plans Pricing
   plan_count: 0
   slug: anisongs-jp-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Anisongs Jp Rate Limits
+  name: Anisongs Rate Limits
   slug: anisongs-jp-rate-limits
 rules:
 - authorship: generated
@@ -200,29 +229,52 @@ rules:
     warn: 1
   slug: anisongs-jp-rules
 scopes:
-- name: Anisongs Jp Scopes
+- name: Anisongs Scopes
   scope_count: 0
   slug: anisongs-jp-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.1
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.33
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 7.6
-    discoverability: 67.0
+    contract_quality: 57.9
+    developer_ergonomics: 8.8
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 31.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -238,21 +290,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Anisongs Jp Authentication
+  name: Anisongs Authentication
   slug: anisongs-jp-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Anisongs Jp Domain Security
+  name: Anisongs Domain Security
   slug: anisongs-jp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -71,6 +75,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kareinn.com/wp-content/uploads/2020/07/KareInn-Privacy-Policy-2019.pdf
+- group: commercial
+  href: https://artifacts.apis.io/kareinn/terms/kareinn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kareinn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kareinn/privacy/kareinn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kareinn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kareinn/eligibility/kareinn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kareinn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kareinn/ai-preferences/kareinn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kareinn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kareinn/data-license/kareinn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kareinn-data-license.yml
 created: '2026-07-17'
 description: KareInn is a UK-based digital care management and care-home planning software provider whose cloud platform helps residential and nursing care providers streamline operations, evidence CQC compliance, and improve resident care. The product suite spans a care-management dashboard with occupancy and management reporting, a customizable care-plan builder, clinical policy and procedure workflows, care-delivery task assignment and monitoring, pre-admissions and occupancy pipeline management, event and incident tracking, and a resident and family engagement portal. KareInn integrates with partner systems including Civica/Coldharbour income processing, Camscope electronic medication management, and Ally Cares acoustic monitoring, and is positioned as an NHS assured supplier. This profile was added to the API Evangelist network as a Seedcamp portfolio lead; KareInn does not currently publish a public developer API, developer portal, OpenAPI definition, SDKs, or a machine-readable discovery
   surface — the artifacts below capture its public product, commercial, and policy pages only.
@@ -83,13 +112,24 @@ network: true
 overview: 'KareInn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Care Homes, Digital Care Planning, Care Management, and Health.
 
 
-  KareInn''s developer surface includes engineering blog, pricing, signup flow, support, and 4 more developer resources.'
-random_paper: 0
+  KareInn''s developer surface includes engineering blog, pricing, signup flow, support, and 9 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 14.3
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 16.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.59
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -97,7 +137,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -117,15 +157,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 14.3
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

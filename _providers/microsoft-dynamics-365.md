@@ -13,10 +13,12 @@ access_model:
   - authentication
   - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,24 +27,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -83,96 +89,308 @@ apis:
   baseurl_source: declared
   description: Business that represents a customer or potential customer. The company that is billed in business transactions.
   name: Microsoft Dynamics 365 Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts
+    question: How do I list all customer accounts in Dynamics 365?
+  - id: createAccount
+    intent: Create an account
+    question: How do I add a new customer account?
+  - id: getAccount
+    intent: Retrieve an account
+    question: How do I look up one account by its ID?
+  - id: updateAccount
+    intent: Update an account
+    question: How do I change an existing account's details?
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I delete a customer account?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-accounts-api
 - baseURL: https://[org].api.crm.dynamics.com/api/data/v9.2
   baseurl_source: declared
   description: Person with whom a business unit has a relationship, such as a customer, supplier, or colleague.
   name: Microsoft Dynamics 365 Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I list all contacts in Dynamics 365?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new person to my contacts?
+  - id: getContact
+    intent: Retrieve a contact
+    question: How do I look up one contact by ID?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change an existing contact's details?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from my system?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-contacts-api
 - baseURL: https://[org].api.crm.dynamics.com/api/data/v9.2
   baseurl_source: declared
   description: Potential revenue-generating event or sale to an account that needs to be tracked through the sales process to completion.
   name: Microsoft Dynamics 365 Opportunities API
+  phrasing_intents:
+  - id: listOpportunities
+    intent: List sales opportunities
+    question: Which sales opportunities are in my pipeline?
+  - id: createOpportunity
+    intent: Create a sales opportunity
+    question: How do I add a new opportunity to the pipeline?
+  - id: getOpportunity
+    intent: Retrieve a sales opportunity
+    question: What are the details of one opportunity?
+  - id: updateOpportunity
+    intent: Update a sales opportunity
+    question: Can I change the estimated close date of an opportunity?
+  - id: deleteOpportunity
+    intent: Delete a sales opportunity
+    question: How do I remove an opportunity from the pipeline?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-opportunities-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Activities API from Microsoft Dynamics 365 — 1 operation(s) for activities.
   name: Microsoft Dynamics 365 Activities API
+  phrasing_intents:
+  - id: listActivities
+    intent: List activity records
+    question: What activities have been logged in Dynamics 365?
+  phrasing_ops: 1
   slug: microsoft-dynamics-365-activities-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Cases API from Microsoft Dynamics 365 — 1 operation(s) for cases.
   name: Microsoft Dynamics 365 Cases API
+  phrasing_intents:
+  - id: listCases
+    intent: List cases
+    question: How do I list all customer service cases?
+  - id: createCase
+    intent: Create a case
+    question: How do I create a new service case?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-cases-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Companies API from Microsoft Dynamics 365 — 1 operation(s) for companies.
   name: Microsoft Dynamics 365 Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies in the tenant
+    question: Which companies exist in my Business Central tenant?
+  phrasing_ops: 1
   slug: microsoft-dynamics-365-companies-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Customers API from Microsoft Dynamics 365 — 3 operation(s) for customers.
   name: Microsoft Dynamics 365 Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers in a company
+    question: Which customers are set up in a particular company?
+  - id: createCustomer
+    intent: Create a customer in a company
+    question: How do I add a new customer to a company?
+  - id: getCustomer
+    intent: Get a customer in a company
+    question: What are the details of one customer in a company?
+  - id: updateCustomer
+    intent: Update a customer in a company
+    question: How do I change a customer's address or email in a company?
+  - id: deleteCustomer
+    intent: Delete a customer in a company
+    question: How do I remove a customer from a company?
+  - id: getCustomers
+    intent: List all customers across companies
+    question: Can I list customers across every legal entity at once?
+  - id: postCustomers
+    intent: Create a customer in the whole system
+    question: How do I create a customer in the entire system without picking a company?
+  phrasing_ops: 7
   slug: microsoft-dynamics-365-customers-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Employees API from Microsoft Dynamics 365 — 1 operation(s) for employees.
   name: Microsoft Dynamics 365 Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees in a company
+    question: Who are the employees in my company?
+  - id: createEmployee
+    intent: Create an employee record
+    question: How do I add a new employee to Business Central?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-employees-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The General Ledger API from Microsoft Dynamics 365 — 2 operation(s) for general ledger.
   name: Microsoft Dynamics 365 General Ledger API
+  phrasing_intents:
+  - id: listGeneralLedgerEntries
+    intent: List general ledger entries
+    question: How do I pull the ledger entries for a company?
+  - id: listGeneralJournalAccountEntries
+    intent: List general journal entries
+    question: How do I pull the general ledger journal entries I posted?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-general-ledger-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Human Resources API from Microsoft Dynamics 365 — 1 operation(s) for human resources.
   name: Microsoft Dynamics 365 Human Resources API
+  phrasing_intents:
+  - id: listWorkers
+    intent: List employees
+    question: How do I get the employee records in Dynamics 365 Human Resources?
+  phrasing_ops: 1
   slug: microsoft-dynamics-365-human-resources-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Items API from Microsoft Dynamics 365 — 1 operation(s) for items.
   name: Microsoft Dynamics 365 Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List inventory items
+    question: What inventory items are set up in Business Central?
+  - id: createItem
+    intent: Create an inventory item
+    question: How do I add a new product to inventory?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-items-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Journals API from Microsoft Dynamics 365 — 1 operation(s) for journals.
   name: Microsoft Dynamics 365 Journals API
+  phrasing_intents:
+  - id: listJournals
+    intent: List journals in a company
+    question: What journals exist in my company?
+  - id: createJournal
+    intent: Create a journal
+    question: How do I create a new journal?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-journals-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Leads API from Microsoft Dynamics 365 — 2 operation(s) for leads.
   name: Microsoft Dynamics 365 Leads API
+  phrasing_intents:
+  - id: listLeads
+    intent: List leads
+    question: Which leads have I captured so far?
+  - id: createLead
+    intent: Create a lead
+    question: How do I add a new lead from a web form?
+  - id: getLead
+    intent: Get a lead
+    question: What is the status of one lead?
+  - id: updateLead
+    intent: Update a lead
+    question: How do I change a lead's status after a call?
+  - id: deleteLead
+    intent: Delete a lead
+    question: How do I remove a lead I captured by mistake?
+  phrasing_ops: 5
   slug: microsoft-dynamics-365-leads-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Products API from Microsoft Dynamics 365 — 1 operation(s) for products.
   name: Microsoft Dynamics 365 Products API
+  phrasing_intents:
+  - id: listReleasedProducts
+    intent: List released products
+    question: Which products have been released to the warehouse?
+  - id: createReleasedProduct
+    intent: Create a released product
+    question: How do I release a new product for sale?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-products-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Purchase Invoices API from Microsoft Dynamics 365 — 1 operation(s) for purchase invoices.
   name: Microsoft Dynamics 365 Purchase Invoices API
+  phrasing_intents:
+  - id: listPurchaseInvoices
+    intent: List purchase invoices
+    question: Which purchase invoices have I recorded in Business Central?
+  - id: createPurchaseInvoice
+    intent: Create a purchase invoice
+    question: How do I post a new purchase invoice for a vendor?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-purchase-invoices-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Purchase Orders API from Microsoft Dynamics 365 — 2 operation(s) for purchase orders.
   name: Microsoft Dynamics 365 Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders for a company
+    question: What purchase orders has my company placed?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I create a purchase order for a vendor?
+  - id: listPurchaseOrderHeaders
+    intent: List purchase order headers across companies
+    question: Can I list purchase order headers across all legal entities?
+  - id: createPurchaseOrderHeader
+    intent: Create a purchase order header
+    question: Can I create a purchase order and set its status when it is created?
+  phrasing_ops: 4
   slug: microsoft-dynamics-365-purchase-orders-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Sales Invoices API from Microsoft Dynamics 365 — 1 operation(s) for sales invoices.
   name: Microsoft Dynamics 365 Sales Invoices API
+  phrasing_intents:
+  - id: listSalesInvoices
+    intent: List sales invoices
+    question: Which sales invoices have been issued to a customer?
+  - id: createSalesInvoice
+    intent: Create a sales invoice
+    question: How do I post a new sales invoice for a customer?
+  phrasing_ops: 2
   slug: microsoft-dynamics-365-sales-invoices-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Sales Orders API from Microsoft Dynamics 365 — 2 operation(s) for sales orders.
   name: Microsoft Dynamics 365 Sales Orders API
+  phrasing_intents:
+  - id: listSalesOrders
+    intent: List a company's sales orders
+    question: What sales orders have been created in a company?
+  - id: createSalesOrder
+    intent: Create a sales order
+    question: How do I create a new sales order for a customer?
+  - id: listSalesOrderHeaders
+    intent: List sales order headers
+    question: Which sales order headers exist across all legal entities?
+  - id: createSalesOrderHeader
+    intent: Create a sales order header
+    question: How do I create a sales order header for a customer?
+  phrasing_ops: 4
   slug: microsoft-dynamics-365-sales-orders-api
 - baseURL: https://[org].operations.dynamics.com/data
   baseurl_source: declared
   description: The Vendors API from Microsoft Dynamics 365 — 2 operation(s) for vendors.
   name: Microsoft Dynamics 365 Vendors API
+  phrasing_intents:
+  - id: listVendors
+    intent: List vendors in a company
+    question: Which vendors are set up in a particular company?
+  - id: createVendor
+    intent: Create a vendor in a company
+    question: How do I add a new vendor to a company?
+  - id: getVendors
+    intent: List vendors across all companies
+    question: Can I list vendors across every legal entity at once?
+  - id: postVendors
+    intent: Create a vendor in the cross-company vendors collection
+    question: How do I create a vendor in the cross-company vendors collection?
+  phrasing_ops: 4
   slug: microsoft-dynamics-365-vendors-api
 artifact_total: 71
 collections:
@@ -198,6 +416,20 @@ collections:
   name: Microsoft Dynamics 365 Dataverse Web Accounts Opportunities API
   slug: open-microsoft-dynamics-365-opportunities-api
 common:
+- group: start
+  href: https://artifacts.apis.io/microsoft-dynamics-365/sandbox/microsoft-dynamics-365-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/microsoft-dynamics-365-sandbox.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/lifecycle/policies/modern
+- group: design
+  href: https://artifacts.apis.io/microsoft-dynamics-365/lifecycle/microsoft-dynamics-365-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-dynamics-365-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-dynamics-365/rules/microsoft-dynamics-365-rules.yml
   title: ''
@@ -421,6 +653,16 @@ common:
   title: ''
   type: Blog
   url: https://www.microsoft.com/en-us/dynamics-365/blog/feed/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-dynamics-365/terms/microsoft-dynamics-365-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-dynamics-365-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-dynamics-365/compliance/microsoft-dynamics-365-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-dynamics-365-compliance.yml
 created: '2025-01-20'
 description: Microsoft Dynamics 365 is a cloud-based suite of business applications that unify CRM and ERP capabilities to help organizations manage sales, marketing, customer service, finance, operations, and commerce.
 finops:
@@ -515,18 +757,18 @@ modified: '2026-05-19'
 name: Microsoft Dynamics 365
 nav: Providers
 network: true
-overview: 'Microsoft Dynamics 365 publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Contacts API, Opportunities API, and 25 more. Tagged areas include Business Applications, Cloud, CRM, Enterprise, and ERP.
+overview: 'Microsoft Dynamics 365 publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Accounts API, Contacts API, Opportunities API, and 25 more. Tagged areas include Business Applications, Cloud, CRM, Enterprise, and ERP.
 
 
   The Microsoft Dynamics 365 catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Microsoft Dynamics 365''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, developer portal, support, and 42 more developer resources.'
+  Microsoft Dynamics 365''s developer surface includes sandbox, CLI, changelog, getting-started guide, documentation, authentication, developer portal, and 47 more developer resources.'
 plans:
 - name: Microsoft Dynamics 365 Plans Pricing
   plan_count: 19
   slug: microsoft-dynamics-365-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Microsoft Dynamics 365 Rate Limits
@@ -561,24 +803,41 @@ scopes:
   slug: microsoft-dynamics-365-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 63.9
+  band: exemplar
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.91
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.5
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 62.5
-    discoverability: 78.3
-    operational_transparency: 76.3
-  previous_composite: 49.4
+    contract_quality: 68.7
+    developer_ergonomics: 76.8
+    discoverability: 85.0
+    operational_transparency: 78.6
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -595,9 +854,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Outscale Agentic Access
+  name: 3DS OUTSCALE Agentic Access
   operation_count: 28
   slug: outscale-agentic-access
   summary_line: 28 operations · 7 acting
@@ -72,7 +76,7 @@ apis:
   description: The Templates API from 3DS OUTSCALE — 5 operation(s) for templates.
   name: 3DS OUTSCALE Templates API
   slug: outscale-templates-api
-artifact_total: 19
+artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/outscale/capabilities/outscale-capability-edges.yml
@@ -178,6 +182,9 @@ json_schemas:
 - name: ClusterUpdate
   property_count: 11
   slug: outscale-cluster-update
+- name: IPResponse
+  property_count: 2
+  slug: outscale-ipresponse
 - name: ProjectInput
   property_count: 7
   slug: outscale-project-input
@@ -187,6 +194,9 @@ json_schemas:
 - name: PublicIpsResponse
   property_count: 2
   slug: outscale-public-ips-response
+- name: QuotasResponse
+  property_count: 2
+  slug: outscale-quotas-quota-schema-quotas-response
 jsonld:
 - class_count: 70
   name: Outscale Context
@@ -197,14 +207,14 @@ modified: '2026-10-28'
 name: 3DS OUTSCALE
 nav: Providers
 network: true
-overview: '3DS OUTSCALE publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, My Ip API, Projects API, and 2 more. Tagged areas include Cloud, Infrastructure-as-a-Service, Compute, Storage, and Networking.
+overview: '3DS OUTSCALE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Clusters API, My Ip API, Projects API, and 2 more. Tagged areas include Cloud, Infrastructure-as-a-Service, Compute, Storage, and Networking.
 
 
   The 3DS OUTSCALE catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   3DS OUTSCALE''s developer surface includes authentication, documentation, API reference, and 16 more developer resources.'
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -219,29 +229,46 @@ rules:
     warn: 1
   slug: outscale-rules
 scopes:
-- name: Outscale Scopes
+- name: 3DS OUTSCALE Scopes
   scope_count: 0
   slug: outscale-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.9
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.39
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 66.0
-    developer_ergonomics: 33.8
+    contract_quality: 71.9
+    developer_ergonomics: 42.1
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 35.9
+    operational_transparency: 4.8
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -267,11 +294,11 @@ score:
 screenshot: https://apis.io/screenshots/outscale/outscale-2026-11-03T140817.png
 security:
 - kind: authentication
-  name: Outscale Authentication
+  name: 3DS OUTSCALE Authentication
   slug: outscale-authentication
   summary_line: apiKey/http · 6 schemes
 - kind: domain-security
-  name: Outscale Domain Security
+  name: 3DS OUTSCALE Domain Security
   slug: outscale-domain-security
   summary_line: TLSv1.2 · DMARC
 skill_count: 2

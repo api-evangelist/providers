@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 3
@@ -921,6 +925,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/temenos-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/temenos/terms/temenos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/temenos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/temenos/privacy/temenos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/temenos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/temenos/eligibility/temenos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/temenos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/temenos/ai-preferences/temenos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/temenos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/temenos/data-license/temenos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/temenos-data-license.yml
 created: '2024'
 description: APIs for Temenos banking and financial services platform, providing cloud-native, cloud-agnostic, API-first banking solutions including core banking, digital banking, payments, wealth management, financial crime mitigation, and more.
 examples:
@@ -981,18 +1010,18 @@ modified: '2026-05-19'
 name: Temenos
 nav: Providers
 network: true
-overview: 'Temenos publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Accounts Arrangement Details API, Alert Management API, and 58 more. Tagged areas include Banking, Cloud Banking, Core Banking, Digital Banking, and Financial Services.
+overview: 'Temenos publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Accounts API, Accounts Arrangement Details API, Alert Management API, and 58 more. Tagged areas include Banking, Cloud Banking, Core Banking, Digital Banking, and Financial Services.
 
 
   The Temenos catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Temenos'' developer surface includes authentication, developer portal, getting-started guide, support, sandbox, engineering blog, signup flow, and 54 more developer resources.'
+  Temenos'' developer surface includes authentication, developer portal, getting-started guide, support, sandbox, engineering blog, signup flow, and 59 more developer resources.'
 plans:
 - name: Temenos Plans Pricing
   plan_count: 1
   slug: temenos-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Temenos Rate Limits
@@ -1039,10 +1068,27 @@ scopes:
   slug: temenos-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.3
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.67
+      facet: regulatory
+      mean: 20.4
+      score: 31.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.8
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -1050,13 +1096,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 62.6
+    contract_quality: 64.4
     developer_ergonomics: 60.7
     discoverability: 89.3
-    operational_transparency: 31.6
-  previous_composite: 52.3
+    operational_transparency: 31.0
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     contracts:
@@ -1069,9 +1115,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

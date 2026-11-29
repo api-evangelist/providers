@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -423,6 +427,31 @@ common:
   title: ''
   type: BlogRSS
   url: https://sprucehealth.com/whats-new/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/spruce-health/terms/spruce-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spruce-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spruce-health/privacy/spruce-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spruce-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spruce-health/eligibility/spruce-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spruce-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spruce-health/ai-preferences/spruce-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spruce-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spruce-health/data-license/spruce-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spruce-health-data-license.yml
 created: '2026-07-10'
 description: 'Spruce Health is a HIPAA-compliant healthcare communication platform that unifies phone, SMS, secure messaging, video, e-fax, team chat, mobile payments and VoIP phone lines into one system for medical practices, with AI-enabled voicemail transcription, summarization and call routing. Every eligible organization receives a signed HIPAA Business Associate Agreement as part of the terms of service, and since July 2026 that BAA also carries formal Qualified Service Organization support for 42 CFR Part 2. Spruce is SOC 2 Type II audited annually. The Spruce Public API is a RESTful, Bearer-token interface at https://api.sprucehealth.com/v1 spanning 47 operations across contacts, conversations, conversation items, internal endpoints and phone lines, media, organization members and teams, saved and scheduled messages, AI transcriptions, and webhook endpoint management. It ships a real OpenAPI 3.0 definition, a first-class s-idempotency-key on every mutating request, four rate-limit
   response headers across a 60-second and a 24-hour window, and 15 HMAC-signed webhook event types. API access is gated twice: it is part of the Communicator plan, and an organization must additionally contact Spruce Support to have API access enabled before an administrator can generate a token.'
@@ -444,13 +473,13 @@ modified: '2026-08-15'
 name: Spruce Health
 nav: Providers
 network: true
-overview: 'Spruce Health publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact Fields API, Contact Tags API, Contacts API, and 12 more. Tagged areas include Healthcare, HIPAA, Communications, Secure Messaging, and Telehealth.
+overview: 'Spruce Health publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Contact Fields API, Contact Tags API, Contacts API, and 12 more. Tagged areas include Healthcare, HIPAA, Communications, Secure Messaging, and Telehealth.
 
 
   The Spruce Health catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spruce Health''s developer surface includes authentication, documentation, signup flow, changelog, API reference, getting-started guide, support, and 45 more developer resources.'
+  Spruce Health''s developer surface includes authentication, documentation, signup flow, changelog, API reference, getting-started guide, support, and 50 more developer resources.'
 plans:
 - name: Spruce Health Plans Pricing
   plan_count: 3
@@ -458,7 +487,7 @@ plans:
 - name: Spruce Health Price Estimates
   plan_count: 0
   slug: spruce-health-price-estimates
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Spruce Health Rate Limits
@@ -477,24 +506,41 @@ rules:
     warn: 9
   slug: spruce-health-rules
 score:
-  band: exemplar
-  composite: 66.5
+  band: strong
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 60.0
     developer_ergonomics: 60.1
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 63.4
+    operational_transparency: 69.0
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -510,9 +556,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

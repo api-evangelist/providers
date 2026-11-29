@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 3
-  name: Stability Ai Agentic Access
+  name: Stability AI Agentic Access
   operation_count: 20
   slug: stability-ai-agentic-access
   summary_line: 20 operations · 18 acting · 3 human-in-the-loop
@@ -367,11 +371,36 @@ common:
   title: ''
   type: SpectralRules
   url: rules/stability-ai-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/stability-ai/terms/stability-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stability-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stability-ai/privacy/stability-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stability-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stability-ai/eligibility/stability-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stability-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stability-ai/ai-preferences/stability-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stability-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stability-ai/data-license/stability-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stability-ai-data-license.yml
 created: '2026-03-20'
 description: Stability AI is an AI company that develops open-source generative AI models for image, audio, video, and language, including the Stable Diffusion family of image generation models. The Stability AI developer platform provides REST APIs for text-to-image generation, image editing, image upscaling, image structure control, video generation, and 3D asset creation. All APIs are accessible at api.stability.ai using bearer token authentication.
 examples:
 - key_count: 3
-  name: Stability Ai Generate Image Core Example
+  name: Stability AI Generate Image Core Example
   slug: stability-ai-generate-image-core-example
 features:
 - 'API Membership $20/mo: 6,000 credits ($60 worth) included'
@@ -393,7 +422,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Stability Ai Finops
+  name: Stability AI Finops
   primary_unit: credits
   service_category: ''
   slug: stability-ai-finops
@@ -482,10 +511,10 @@ json_schemas:
   property_count: 3
   slug: stability-ai-videogenerationresponse
 json_structures:
-- name: Stability Ai Image Generation Structure
+- name: Stability AI Image Generation Structure
   property_count: 2
   slug: stability-ai-image-generation-structure
-- name: Stability Ai Structure
+- name: Stability AI Structure
   property_count: 0
   slug: stability-ai-structure
 jsonld:
@@ -498,21 +527,21 @@ modified: '2026-05-19'
 name: Stability AI
 nav: Providers
 network: true
-overview: 'Stability AI publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Generation API, Conservative Upscale API, Creative Upscale API, and 15 more. Tagged areas include 3D Generation, Artificial Intelligence, Generative AI, Image Generation, and Image Editing.
+overview: 'Stability AI publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including 3D Generation API, Conservative Upscale API, Creative Upscale API, and 15 more. Tagged areas include 3D Generation, Artificial Intelligence, Generative AI, Image Generation, and Image Editing.
 
 
   The Stability AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Stability AI''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 17 more developer resources.'
+  Stability AI''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 22 more developer resources.'
 plans:
-- name: Stability Ai Plans Pricing
+- name: Stability AI Plans Pricing
   plan_count: 13
   slug: stability-ai-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Stability Ai Rate Limits
+  name: Stability AI Rate Limits
   slug: stability-ai-rate-limits
 rules:
 - authorship: generated
@@ -540,23 +569,40 @@ rules:
   slug: stability-ai-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 54.8
+    contract_quality: 61.7
     developer_ergonomics: 34.5
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 44.5
+    operational_transparency: 11.9
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     contracts:
@@ -569,9 +615,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -579,11 +625,11 @@ score:
 screenshot: https://apis.io/screenshots/stability-ai/stability-ai-2026-06-20T194438.png
 security:
 - kind: authentication
-  name: Stability Ai Authentication
+  name: Stability AI Authentication
   slug: stability-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stability Ai Domain Security
+  name: Stability AI Domain Security
   slug: stability-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: stability-ai

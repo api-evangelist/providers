@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Sigma Aldrich Agentic Access
+  name: Sigma-Aldrich Agentic Access
   operation_count: 6
   slug: sigma-aldrich-agentic-access
   summary_line: 6 operations
@@ -150,12 +154,12 @@ created: '2025-01-01'
 description: Sigma-Aldrich was a leading life science and high technology company whose biochemical and organic chemical products, kits, and services are used in scientific research, including genomics, proteomics, and drug discovery. Acquired by Merck KGaA in 2015, Sigma-Aldrich now operates as part of MilliporeSigma in North America and Merck in other regions, continuing to provide the world's largest catalog of research chemicals, biochemicals, laboratory equipment, and life science products to researchers globally.
 examples:
 - key_count: 2
-  name: Sigma Aldrich Search Products Example
+  name: Sigma-Aldrich Search Products Example
   slug: sigma-aldrich-search-products-example
 finops:
 - has_sources: true
   method: generated
-  name: Sigma Aldrich Finops
+  name: Sigma-Aldrich Finops
   primary_unit: ''
   service_category: Life Science Procurement
   slug: sigma-aldrich-finops
@@ -166,7 +170,7 @@ json_schemas:
   property_count: 15
   slug: sigma-aldrich-product
 json_structures:
-- name: Sigma Aldrich Product Structure
+- name: Sigma-Aldrich Product Structure
   property_count: 0
   slug: sigma-aldrich-product-structure
 jsonld:
@@ -179,7 +183,7 @@ modified: '2026-05-19'
 name: Sigma-Aldrich
 nav: Providers
 network: true
-overview: 'Sigma-Aldrich publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pricing and Availability API, Products API, Safety Data Sheets API, and 3 more. Tagged areas include Life Sciences, Chemistry, Biochemistry, Laboratory, and Research.
+overview: 'Sigma-Aldrich publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Pricing and Availability API, Products API, Safety Data Sheets API, and 3 more. Tagged areas include Life Sciences, Chemistry, Biochemistry, Laboratory, and Research.
 
 
   The Sigma-Aldrich catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -187,7 +191,7 @@ overview: 'Sigma-Aldrich publishes 6 API contracts indexed on the [APIs.io](http
 
   Sigma-Aldrich''s developer surface includes authentication and 11 more developer resources.'
 plans:
-- name: Sigma Aldrich Plans Pricing
+- name: Sigma-Aldrich Plans Pricing
   plan_count: 1
   slug: sigma-aldrich-plans-pricing
 press:
@@ -206,10 +210,10 @@ press:
 - date: ''
   title: Sigma-Aldrich® and The Scripps Research Institute ...
   url: https://www.fiercebiotech.com/research/sigma-aldrich%C2%AE-and-scripps-research-institute-partner-to-accelerate-commercialization-of
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Sigma Aldrich Rate Limits
+  name: Sigma-Aldrich Rate Limits
   slug: sigma-aldrich-rate-limits
 rules:
 - authorship: generated
@@ -237,7 +241,18 @@ rules:
   slug: sigma-aldrich-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    base: 33.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.12
   coverage:
     artifact_dirs: 21
     catalog_earned: 58.4
@@ -247,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 60.5
+    contract_quality: 67.9
     developer_ergonomics: 31.0
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 32.2
+    operational_transparency: 4.8
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +281,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -277,11 +292,11 @@ score:
 screenshot: https://apis.io/screenshots/sigma-aldrich/sigma-aldrich-2026-06-20T193909.png
 security:
 - kind: authentication
-  name: Sigma Aldrich Authentication
+  name: Sigma-Aldrich Authentication
   slug: sigma-aldrich-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sigma Aldrich Domain Security
+  name: Sigma-Aldrich Domain Security
   slug: sigma-aldrich-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sigma-aldrich

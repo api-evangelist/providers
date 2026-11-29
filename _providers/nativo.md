@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Nativo API V3 is the platform REST API for the Nativo advertising platform. It exposes CRUD trafficking resources (advertisers, campaigns, budgets, ads, creatives, placements, targeting parameters
@@ -196,6 +200,31 @@ common:
   title: ''
   type: Security
   url: security/nativo-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/nativo/terms/nativo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nativo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nativo/privacy/nativo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nativo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nativo/eligibility/nativo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nativo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nativo/ai-preferences/nativo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nativo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nativo/data-license/nativo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nativo-data-license.yml
 created: '2026-08-26'
 description: Nativo is a native advertising and content-distribution technology company (El Segundo, California) that runs a native ad exchange and licenses a white-label ad server used by publishers to sell and serve sponsored content, native display, native video and story ad formats across a network of more than 20,000 apps and sites. Its platform spans an SSP, a curation marketplace, a self-serve buying console, a SaaS ad renderer, and the SPARC and Brand Rank products. Nativo was acquired by Life360 and the acquisition closed on 5 January 2026; the corporate site now resolves to ads.life360.com ("Life360 Ads featuring Nativo"), while the developer surface remains on nativo.com hosts. The public developer surface is a REST Nativo API V3 at api.nativo.com/v3 covering advertisers, campaigns, budgets, ads, creatives, placements, targeting and six reporting resources; a BETA Ad Serving API on jadserve.postrelease.com; and first-party mobile ad SDKs for iOS, Android and React Native.
 finops:
@@ -215,35 +244,46 @@ network: true
 overview: 'Nativo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, AdTech, Native Advertising, and Programmatic Advertising.
 
 
-  Nativo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
+  Nativo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Nativo Plans Pricing
   plan_count: 0
   slug: nativo-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Nativo Rate Limits
   slug: nativo-rate-limits
 score:
   band: developing
-  composite: 46.4
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.51
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 43.6
+    operational_transparency: 69.0
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

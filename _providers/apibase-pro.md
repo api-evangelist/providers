@@ -24,33 +24,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 52.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1032
+- acting_count: 1024
   human_in_the_loop: 7
-  name: Apibase Pro Agentic Access
+  name: APIbase Agentic Access
   operation_count: 1385
   slug: apibase-pro-agentic-access
-  summary_line: 1385 operations · 1032 acting · 7 human-in-the-loop
+  summary_line: 1385 operations · 1024 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://apibase.pro
@@ -58,7 +62,7 @@ apis:
   description: The Tools API from APIbase — 1385 operation(s) for tools.
   name: APIbase Tools API
   slug: apibase-pro-tools-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: agent
   href: https://artifacts.apis.io/apibase-pro/agentic-access/apibase-pro-agentic-access.yml
@@ -199,8 +203,41 @@ common:
   title: ''
   type: SignUp
   url: https://apibase.pro/onboard
+- group: commercial
+  href: https://artifacts.apis.io/apibase-pro/terms/apibase-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apibase-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apibase-pro/privacy/apibase-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apibase-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apibase-pro/eligibility/apibase-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apibase-pro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apibase-pro/ai-preferences/apibase-pro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apibase-pro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apibase-pro/data-license/apibase-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apibase-pro-data-license.yml
 created: '2026-11-01'
 description: 'APIbase.pro is an MCP gateway: one endpoint that gives AI agents access to a catalog of third‑party API tools, with pay‑per‑call pricing. The Integrator lets online stores accept payments from AI agents. Some pages on this site, in particular the guides, are written and reviewed with the help of AI. Facts about APIbase itself (fees, minimum order, payment rails, prices) are not written by the AI: they are inserted from the live product data and checked automatically before a page is published. Editorial responsibility for all content rests with the Operator.'
+finops:
+- has_sources: true
+  method: derived
+  name: APIbase Finops
+  primary_unit: ''
+  service_category: ''
+  slug: apibase-pro-finops
+  template: true
 image: https://apibase.pro/og-image.png?v=20260928
 jsonld:
 - class_count: 1
@@ -218,15 +255,15 @@ overview: 'APIbase publishes 1 API contract indexed on the [APIs.io](https://api
   The APIbase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIbase''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, signup flow, and 23 more developer resources.'
+  APIbase''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, signup flow, and 28 more developer resources.'
 plans:
-- name: Apibase Pro Plans Pricing
+- name: APIbase Plans Pricing
   plan_count: 3
   slug: apibase-pro-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Apibase Pro Rate Limits
+  name: APIbase Rate Limits
   slug: apibase-pro-rate-limits
 rules:
 - authorship: generated
@@ -242,29 +279,52 @@ rules:
     warn: 1
   slug: apibase-pro-rules
 scopes:
-- name: Apibase Pro Scopes
+- name: APIbase Scopes
   scope_count: 0
   slug: apibase-pro-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.8
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 19.5
+      score: 34.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 46.9
-    developer_ergonomics: 29.0
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 54.9
+    contract_quality: 53.0
+    developer_ergonomics: 39.8
+    discoverability: 75.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -280,25 +340,24 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Apibase Pro Authentication
+  name: APIbase Authentication
   slug: apibase-pro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apibase Pro Domain Security
+  name: APIbase Domain Security
   slug: apibase-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Apibase Pro Vulnerability Disclosure
+  name: APIbase Vulnerability Disclosure
   slug: apibase-pro-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

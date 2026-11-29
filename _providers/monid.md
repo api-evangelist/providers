@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 56.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 3
+- acting_count: 14
+  human_in_the_loop: 4
   name: Monid Agentic Access
-  operation_count: 33
+  operation_count: 49
   slug: monid-agentic-access
-  summary_line: 33 operations · 7 acting · 3 human-in-the-loop
+  summary_line: 49 operations · 14 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.monid.ai
@@ -82,6 +86,7 @@ apis:
   slug: monid-inspect-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
+  conformant_ops: 4
   description: The Public Registry API from Monid — 5 operation(s) for public registry.
   name: Monid Public Registry API
   slug: monid-public-registry-api
@@ -289,6 +294,31 @@ common:
   title: ''
   type: Support
   url: https://discord.gg/rQzztcgJV8
+- group: commercial
+  href: https://artifacts.apis.io/monid/terms/monid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monid/privacy/monid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monid/eligibility/monid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/monid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/monid/ai-preferences/monid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/monid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/monid/data-license/monid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monid-data-license.yml
 created: '2026-07-23'
 description: Monid is a San Francisco-based data-access and agent-tool integration platform that gives developers and AI agents on-demand, pay-per-use access to hundreds of web data endpoints and 1,300+ tools across 13+ providers (Semrush, Apollo, ElevenLabs, web scrapers, and more) through a single integration. Agents discover, inspect, compare, and execute tools at runtime and pay only for actual usage, with a unified balance and no per-tool API key management or subscriptions. Monid exposes its catalog through four connection methods — an MCP (Model Context Protocol) server for Claude and other AI assistants, a Skill integration for Claude Code and Cursor, a CLI for shell access, and an HTTP API for programmatic integration — with OAuth, proxy, and master API key options for embedded use.
 finops:
@@ -438,18 +468,18 @@ modified: '2026-10-07'
 name: Monid
 nav: Providers
 network: true
-overview: 'Monid publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Auth API, Controls API, and 9 more. Tagged areas include Company, Agents, MCP, Tools, and Data.
+overview: 'Monid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Keys API, Auth API, Controls API, and 9 more. Tagged areas include Company, Agents, MCP, Tools, and Data.
 
 
   The Monid catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Monid''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, signup flow, and 31 more developer resources.'
+  Monid''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, signup flow, and 36 more developer resources.'
 plans:
 - name: Monid Plans Pricing
   plan_count: 1
   slug: monid-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Monid Rate Limits
@@ -473,23 +503,40 @@ scopes:
   slug: monid-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.5
+  band: strong
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.29
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 69.1
-    developer_ergonomics: 65.5
-    discoverability: 75.8
-    operational_transparency: 10.5
+    contract_quality: 80.5
+    developer_ergonomics: 71.4
+    discoverability: 76.7
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -497,7 +544,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.2
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -513,9 +560,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

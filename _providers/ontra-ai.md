@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -97,6 +101,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/ontra-ai-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/ontra-ai/terms/ontra-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ontra-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ontra-ai/privacy/ontra-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ontra-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ontra-ai/compliance/ontra-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ontra-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ontra-ai/eligibility/ontra-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ontra-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ontra-ai/data-license/ontra-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ontra-ai-data-license.yml
 created: '2026-07-17'
 description: Ontra is an AI-powered contract automation and digital execution platform for private markets. It automates routine legal and compliance workflows for investment firms, investment banks, and law firms, including contract negotiation, entity management (Atlas), in-house negotiation (Accord), automated due-diligence questionnaires (DDQ), investor obligation management (Insight for Funds), structured credit data (Insight for Credit), and reverse KYC services. The platform combines a global network of legal professionals with proprietary AI to summarize, search, compare, and surface data from legal documents, and exposes a read-only MCP server for real-time access to Atlas entity data. Ontra serves more than 1,000 firms including Blackstone, Bain Capital, AllianceBernstein, and Battery Ventures.
 image: https://www.ontra.ai/favicon.ico
@@ -112,17 +141,28 @@ network: true
 overview: 'Ontra AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal Tech, Contract Automation, Private Markets, and Entity Management.
 
 
-  Ontra AI''s developer surface includes pricing, engineering blog, support, signup flow, and 9 more developer resources.'
+  Ontra AI''s developer surface includes pricing, engineering blog, support, signup flow, and 14 more developer resources.'
 plans:
-- name: Ontra Ai Plans Pricing
+- name: Ontra AI Plans Pricing
   plan_count: 9
   slug: ontra-ai-plans-pricing
-random_paper: 3
+random_paper: 15
 score:
   band: thin
-  composite: 28.2
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 27.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.27
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -130,13 +170,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 51.7
     operational_transparency: 0.0
-  previous_composite: 28.2
+  previous_composite: 27.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -151,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +202,11 @@ score:
 screenshot: https://apis.io/screenshots/ontra-ai/ontra-ai-2026-08-07T190426.png
 security:
 - kind: domain-security
-  name: Ontra Ai Domain Security
+  name: Ontra AI Domain Security
   slug: ontra-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ontra Ai Trust Center
+  name: Ontra AI Trust Center
   slug: ontra-ai-trust-center
   summary_line: SOC 2 Type 2 (all 5 trust services criteria), ISO 27001:2022, ISO 42001, GDPR, CCPA
 slug: ontra-ai

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Alphabotpro Cloud Agentic Access
+  name: AlphaBotPro Agentic Access
   operation_count: 16
   slug: alphabotpro-cloud-agentic-access
   summary_line: 16 operations · 4 acting
@@ -61,11 +65,13 @@ apis:
   slug: alphabotpro-cloud-ea-api
 - baseURL: https://mcp.alphabotpro.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The Expert Advisors API from AlphaBotPro — 1 operation(s) for expert advisors.
   name: AlphaBotPro Expert Advisors API
   slug: alphabotpro-cloud-expert-advisors-api
 - baseURL: https://mcp.alphabotpro.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mcp API from AlphaBotPro — 1 operation(s) for mcp.
   name: AlphaBotPro MCP API
   slug: alphabotpro-cloud-mcp-api
@@ -174,6 +180,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://alphabotpro.cloud/pages/privacy
+- group: commercial
+  href: https://artifacts.apis.io/alphabotpro-cloud/terms/alphabotpro-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alphabotpro-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alphabotpro-cloud/privacy/alphabotpro-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alphabotpro-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alphabotpro-cloud/eligibility/alphabotpro-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alphabotpro-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alphabotpro-cloud/ai-preferences/alphabotpro-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alphabotpro-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alphabotpro-cloud/data-license/alphabotpro-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alphabotpro-cloud-data-license.yml
 created: '2026-11-01'
 description: AlphaBotPro provides automated MT5 trading robots, VIP signal services, and risk‑control tools for prop‑firm traders. The platform offers free trials, AI‑driven market analysis, and a suite of bots that integrate with MetaTrader 5, helping users automate strategies, manage risk, and access premium trading signals across forex and commodities.
 image: https://alphabotpro.cloud/og-image.png
@@ -186,18 +217,18 @@ modified: '2026-11-01'
 name: AlphaBotPro
 nav: Providers
 network: true
-overview: 'AlphaBotPro publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout API, Ea API, Expert Advisors API, and 4 more. Tagged areas include Company, Trading, Automation, Signals, and MT5.
+overview: 'AlphaBotPro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Checkout API, Ea API, Expert Advisors API, and 4 more. Tagged areas include Company, Trading, Automation, Signals, and MT5.
 
 
   The AlphaBotPro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AlphaBotPro''s developer surface includes signup flow, documentation, authentication, engineering blog, pricing, and 14 more developer resources.'
+  AlphaBotPro''s developer surface includes signup flow, documentation, authentication, engineering blog, pricing, and 19 more developer resources.'
 plans:
-- name: Alphabotpro Cloud Plans Pricing
+- name: AlphaBotPro Plans Pricing
   plan_count: 7
   slug: alphabotpro-cloud-plans-pricing
-random_paper: 8
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -212,24 +243,47 @@ rules:
     warn: 0
   slug: alphabotpro-cloud-rules
 score:
-  band: thin
-  composite: 36.0
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.38
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 23
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 15.9
-    contract_quality: 50.4
-    developer_ergonomics: 17.9
-    discoverability: 65.0
+    contract_quality: 56.9
+    developer_ergonomics: 23.8
+    discoverability: 85.0
     operational_transparency: 0.0
-  previous_composite: 42.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -244,21 +298,20 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Alphabotpro Cloud Authentication
+  name: AlphaBotPro Authentication
   slug: alphabotpro-cloud-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Alphabotpro Cloud Domain Security
+  name: AlphaBotPro Domain Security
   slug: alphabotpro-cloud-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: alphabotpro-cloud
@@ -268,6 +321,6 @@ tags:
 - Automation
 - Signals
 - MT5
-- PropFirm
+- Prop Firm
 website: https://alphabotpro.cloud/
 ---

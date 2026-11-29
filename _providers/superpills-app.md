@@ -1,0 +1,251 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 32.4
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: API for posting to social media via Superpills, documented at the developer portal.
+  name: Superpills API
+  slug: superpills-api
+- baseURL: https://superpills.app
+  baseurl_source: declared
+  description: Superpills API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-26); not the provider's own document.
+  name: Superpills API
+  slug: superpills-app-api
+artifact_total: 11
+common:
+- group: design
+  href: https://artifacts.apis.io/superpills-app/rules/superpills-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/superpills-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/superpills-app/json-ld/superpills-app-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/superpills-app-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/superpills-app/vocabulary/superpills-app-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/superpills-app-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/superpills-app/data-model/superpills-app-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/superpills-app-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/superpills-app/conformance/superpills-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/superpills-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/superpills-app/llms/superpills-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/superpills-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/superpills-app/well-known/superpills-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/superpills-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/superpills-app/hosts/superpills-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/superpills-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/superpills-app/vendors/superpills-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/superpills-app-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://superpills.app/support
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://superpills.app/developers
+- group: auth
+  href: https://artifacts.apis.io/superpills-app/security/superpills-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/superpills-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://superpills.app/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://superpills.app/mcp
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://superpills.app/terms?lang=en
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://superpills.app/privacy?lang=en
+coverage:
+  checked: '2026-11-26'
+  detail: Developer portal provides documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://superpills.app/developers
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-26'
+description: Superpills provides AI-driven social media posting automation, allowing users to schedule and publish content across multiple platforms such as TikTok, Instagram, Facebook, LinkedIn, Threads, X, and Pinterest. The service integrates with popular AI assistants like ChatGPT, Claude, Gemini, and others, enabling AI-generated posts that are reviewed before publishing. It offers analytics on post performance, pricing plans for individuals and teams, and a developer-friendly API for custom integrations.
+json_schemas:
+- name: PostApiV1ChannelsRequest
+  property_count: 4
+  slug: superpills-app-post-api-v1-channels-request
+- name: PostApiV1ScheduleRequest
+  property_count: 4
+  slug: superpills-app-post-api-v1-schedule-request
+- name: PostApiV1TiktokDraftsRequest
+  property_count: 4
+  slug: superpills-app-post-api-v1-tiktok-drafts-request
+- name: PostCancelPostRequest
+  property_count: 1
+  slug: superpills-app-post-cancel-post-request
+- name: PostScheduleRequest
+  property_count: 5
+  slug: superpills-app-post-schedule-request
+- name: PostUploadsResponse
+  property_count: 1
+  slug: superpills-app-post-uploads-response
+jsonld:
+- class_count: 16
+  name: Superpills App Context
+  property_count: 16
+  slug: superpills-app-context
+layout: provider
+modified: '2026-11-26'
+name: Superpills
+nav: Providers
+network: true
+overview: 'Superpills is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Social Media, Automation, and Analytics.
+
+
+  The Superpills catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Superpills'' developer surface includes support, documentation, and 14 more developer resources.'
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 88
+  extends:
+  - spectral:oas
+  name: Superpills API Rules
+  rule_count: 47
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 1
+  slug: superpills-app-rules
+score:
+  band: emerging
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 24.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.43
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 55.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 59.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 28.9
+    developer_ergonomics: 23.8
+    discoverability: 60.7
+    operational_transparency: 0.0
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Superpills Domain Security
+  slug: superpills-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: superpills-app
+tags:
+- Company
+- Artificial Intelligence
+- Social Media
+- Automation
+- Analytics
+website: https://superpills.app/
+---

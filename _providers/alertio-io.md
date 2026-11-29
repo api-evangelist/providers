@@ -15,37 +15,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Alertio Io Agentic Access
+  name: Alertio Agentic Access
   operation_count: 20
   slug: alertio-io-agentic-access
   summary_line: 20 operations
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Aave Position API from Alertio — 1 operation(s) for aave position.
   name: Alertio Aave Position API
   slug: alertio-io-aave-position-api
@@ -68,86 +73,103 @@ apis:
   slug: alertio-io-aave-v4-markets-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Aevo Markets API from Alertio — 1 operation(s) for aevo markets.
   name: Alertio Aevo Markets API
   slug: alertio-io-aevo-markets-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Bridges API from Alertio — 1 operation(s) for bridges.
   name: Alertio Bridges API
   slug: alertio-io-bridges-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Collateral API from Alertio — 1 operation(s) for collateral.
   name: Alertio Collateral API
   slug: alertio-io-collateral-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Curve API from Alertio — 1 operation(s) for curve.
   name: Alertio Curve API
   slug: alertio-io-curve-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Funding API from Alertio — 1 operation(s) for funding.
   name: Alertio Funding API
   slug: alertio-io-funding-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Funding Board API from Alertio — 1 operation(s) for funding board.
   name: Alertio Funding Board API
   slug: alertio-io-funding-board-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Gas API from Alertio — 1 operation(s) for gas.
   name: Alertio Gas API
   slug: alertio-io-gas-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Kamino Utilization API from Alertio — 1 operation(s) for kamino utilization.
   name: Alertio Kamino Utilization API
   slug: alertio-io-kamino-utilization-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Morpho Markets API from Alertio — 1 operation(s) for morpho markets.
   name: Alertio Morpho Markets API
   slug: alertio-io-morpho-markets-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Morpho Vaults API from Alertio — 1 operation(s) for morpho vaults.
   name: Alertio Morpho Vaults API
   slug: alertio-io-morpho-vaults-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Oi API from Alertio — 1 operation(s) for oi.
   name: Alertio Oi API
   slug: alertio-io-oi-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pacifica Markets API from Alertio — 1 operation(s) for pacifica markets.
   name: Alertio Pacifica Markets API
   slug: alertio-io-pacifica-markets-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Perps API from Alertio — 1 operation(s) for perps.
   name: Alertio Perps API
   slug: alertio-io-perps-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Prices API from Alertio — 1 operation(s) for prices.
   name: Alertio Prices API
   slug: alertio-io-prices-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Spark Markets API from Alertio — 1 operation(s) for spark markets.
   name: Alertio Spark Markets API
   slug: alertio-io-spark-markets-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stablecoins API from Alertio — 1 operation(s) for stablecoins.
   name: Alertio Stablecoins API
   slug: alertio-io-stablecoins-api
 - baseURL: https://www.alertio.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Utilization API from Alertio — 1 operation(s) for utilization.
   name: Alertio Utilization API
   slug: alertio-io-utilization-api
@@ -241,6 +263,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/alertio
+- group: commercial
+  href: https://artifacts.apis.io/alertio-io/terms/alertio-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alertio-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alertio-io/privacy/alertio-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alertio-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alertio-io/eligibility/alertio-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alertio-io-eligibility.yml
 created: '2026-11-01'
 description: Alertio provides real‑time DeFi risk monitoring and alerts across major protocols such as Aave, Morpho, Hyperliquid, Solana and TON. Users receive notifications for liquidation risk, funding rates, stablecoin depegs, utilization spikes and other market events via Telegram, email or webhook. Founded December 2025 and publicly launched April 2026, the service targets DeFi traders, lenders and protocol participants who need timely risk signals.
 image: https://www.alertio.io/alertio_logo_indigo.svg
@@ -253,21 +290,21 @@ modified: '2026-11-01'
 name: Alertio
 nav: Providers
 network: true
-overview: 'Alertio publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aave Position API, Aave Reserves API, Aave V4 Markets API, and 17 more. Tagged areas include DeFi, Alerts, Risk Monitoring, Real-Time, and Cryptocurrency.
+overview: 'Alertio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Aave Position API, Aave Reserves API, Aave V4 Markets API, and 17 more. Tagged areas include DeFi, Alerts, Risk Monitoring, Real-Time, and Cryptocurrency.
 
 
   The Alertio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alertio''s developer surface includes pricing, documentation, API reference, and 16 more developer resources.'
+  Alertio''s developer surface includes pricing, documentation, API reference, and 19 more developer resources.'
 plans:
-- name: Alertio Io Plans Pricing
+- name: Alertio Plans Pricing
   plan_count: 5
   slug: alertio-io-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Alertio Io Rate Limits
+  name: Alertio Rate Limits
   slug: alertio-io-rate-limits
 rules:
 - authorship: generated
@@ -283,29 +320,46 @@ rules:
     warn: 1
   slug: alertio-io-rules
 scopes:
-- name: Alertio Io Scopes
+- name: Alertio Scopes
   scope_count: 0
   slug: alertio-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 40.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.85
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 47.1
-    developer_ergonomics: 14.8
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 40.4
+    contract_quality: 53.9
+    developer_ergonomics: 23.1
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,21 +375,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Alertio Io Authentication
+  name: Alertio Authentication
   slug: alertio-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Alertio Io Domain Security
+  name: Alertio Domain Security
   slug: alertio-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: alertio-io

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 90
-  human_in_the_loop: 13
-  name: Calc Engineer Agentic Access
+- acting_count: 77
+  human_in_the_loop: 1
+  name: calc.engineer Agentic Access
   operation_count: 181
   slug: calc-engineer-agentic-access
-  summary_line: 181 operations · 90 acting · 13 human-in-the-loop
+  summary_line: 181 operations · 77 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://calc.engineer
@@ -53,6 +57,7 @@ apis:
   slug: calc-engineer-auth-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The catalog API from calc.engineer — 1 operation(s) for catalog.
   name: calc.engineer Catalog API
   slug: calc-engineer-catalog-api
@@ -63,31 +68,37 @@ apis:
   slug: calc-engineer-docs-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The general API from calc.engineer — 23 operation(s) for general.
   name: calc.engineer General API
   slug: calc-engineer-general-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The homelab API from calc.engineer — 13 operation(s) for homelab.
   name: calc.engineer Homelab API
   slug: calc-engineer-homelab-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The mesh API from calc.engineer — 10 operation(s) for mesh.
   name: calc.engineer Mesh API
   slug: calc-engineer-mesh-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The pcb API from calc.engineer — 14 operation(s) for pcb.
   name: calc.engineer Pcb API
   slug: calc-engineer-pcb-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The power API from calc.engineer — 15 operation(s) for power.
   name: calc.engineer Power API
   slug: calc-engineer-power-api
 - baseURL: https://calc.engineer
   baseurl_source: declared
+  conformant_ops: 0
   description: The rf API from calc.engineer — 13 operation(s) for rf.
   name: calc.engineer Rf API
   slug: calc-engineer-rf-api
@@ -159,14 +170,14 @@ modified: '2026-11-03'
 name: calc.engineer
 nav: Providers
 network: true
-overview: 'calc.engineer publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Catalog API, Docs API, and 6 more. Tagged areas include Company, Engineering, Simulation, and Calculator.
+overview: 'calc.engineer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, Catalog API, Docs API, and 6 more. Tagged areas include Company, Engineering, Simulation, and Calculator.
 
 
   The calc.engineer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   calc.engineer''s developer surface includes API reference and 11 more developer resources.'
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -182,21 +193,46 @@ rules:
   slug: calc-engineer-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.96
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 43.5
-    developer_ergonomics: 5.4
-    discoverability: 57.1
+    contract_quality: 49.4
+    developer_ergonomics: 8.9
+    discoverability: 64.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -212,16 +248,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Calc Engineer Domain Security
+  name: calc.engineer Domain Security
   slug: calc-engineer-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

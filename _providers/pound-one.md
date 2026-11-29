@@ -1,0 +1,225 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 17.8
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Public API for pound.one providing historical UK financial calculations.
+  name: pound.one API
+  slug: poundone-api
+- description: 'pound.one API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-11-21); not the provider''s own document.'
+  name: pound.one API
+  slug: pound-one-api
+artifact_total: 5
+common:
+- group: design
+  href: https://artifacts.apis.io/pound-one/rules/pound-one-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pound-one-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pound-one/vocabulary/pound-one-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pound-one-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/pound-one/conformance/pound-one-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pound-one-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/pound-one/llms/pound-one-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pound-one-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pound-one/mcp/pound-one-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/pound-one-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/pound-one/hosts/pound-one-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pound-one-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pound-one/vendors/pound-one-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pound-one-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/pound-one/security/pound-one-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pound-one-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pound.one/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pound.one/mcp/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pound.one/api
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://pound.one/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pound.one/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://pound.one/support
+coverage:
+  checked: '2026-11-21'
+  detail: MCP documentation at https://pound.one/mcp/docs is a JavaScript‑rendered HTML page with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://pound.one/mcp/docs
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-21'
+description: pound.one provides a web-based calculator and API for exploring the historical value of the British pound, inflation, income, spending, mortgages and investment returns. It uses official UK data sources such as the Retail Prices Index, Consumer Price Index, ONS wage data, Nationwide house prices and HMRC tax information to show what money was worth in different years and how it could have grown. The service offers a free API and MCP plugin without requiring authentication, and includes privacy and support pages.
+image: https://pound.one/card.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at pound.one.
+  name: pound.one MCP Server
+  slug: pound-one-mcp-yml
+modified: '2026-11-21'
+name: pound.one
+nav: Providers
+network: true
+overview: 'pound.one is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Calculator, and Inflation.
+
+
+  The pound.one catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  pound.one''s developer surface includes documentation, API reference, support, and 11 more developer resources.'
+random_paper: 7
+rules:
+- authorship: generated
+  effective_rule_count: 68
+  extends:
+  - spectral:oas
+  name: pound.one API Rules
+  rule_count: 27
+  severity_counts:
+    error: 25
+    hint: 0
+    info: 1
+    warn: 1
+  slug: pound-one-rules
+score:
+  band: emerging
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 18.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.47
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 32.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 82.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 10.7
+    developer_ergonomics: 21.4
+    discoverability: 58.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: pound.one Domain Security
+  slug: pound-one-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: pound-one
+tags:
+- Company
+- Finance
+- Calculator
+- Inflation
+website: https://pound.one/
+---

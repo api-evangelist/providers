@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -293,6 +297,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/shell-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/shell/privacy/shell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shell-privacy-policy.yml
 created: '2025-03-01'
 description: Royal Dutch Shell plc is a global energy company operating across oil, gas, renewable energy, lubricants, aviation fuel, and mobility sectors. The Shell Developer Portal provides APIs for B2B mobility card management, loyalty programs, lubricants ordering, aviation fuel reselling, and fleet management. SDKs are available in Java, .NET, TypeScript, PHP, Python, and Ruby.
 examples:
@@ -419,18 +428,18 @@ modified: '2026-05-19'
 name: Shell
 nav: Providers
 network: true
-overview: 'Shell publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Cards API, Catalogue API, and 9 more. Tagged areas include Aviation, EV Charging, Energy, Fleet Management, and Fuel.
+overview: 'Shell publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, Cards API, Catalogue API, and 9 more. Tagged areas include Aviation, EV Charging, Energy, Fleet Management, and Fuel.
 
 
   The Shell catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Shell''s developer surface includes authentication, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  Shell''s developer surface includes authentication, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Shell Plans Pricing
   plan_count: 1
   slug: shell-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Shell Rate Limits
@@ -466,9 +475,26 @@ scopes:
   summary_line: 9 scopes · clientCredentials
 score:
   band: developing
-  composite: 49.4
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.05
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -476,13 +502,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 62.8
+    contract_quality: 70.3
     developer_ergonomics: 51.2
     discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 49.4
+    operational_transparency: 23.8
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     contracts:
@@ -495,9 +521,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -54,36 +58,140 @@ apis:
   baseurl_source: declared
   description: Medical API consolidated FHIR data.
   name: Metriport Consolidated API
+  phrasing_intents:
+  - id: startConsolidatedQuery
+    intent: Start a patient's consolidated data query
+    question: How do I pull a patient's consolidated FHIR data bundle?
+  - id: getConsolidatedQueryStatus
+    intent: Check a patient's consolidated data query
+    question: Has my consolidated data query for a patient finished?
+  - id: countConsolidatedData
+    intent: Count a patient's consolidated data
+    question: How many consolidated FHIR resources does a patient have?
+  phrasing_ops: 3
   slug: metriport-consolidated-api
 - baseURL: https://api.metriport.com/medical/v1
   baseurl_source: declared
   description: Devices API normalized health data.
   name: Metriport Devices Data API
+  phrasing_intents:
+  - id: getActivity
+    intent: Get a user's activity data for a day
+    question: How many steps did a patient take on a given day?
+  - id: getBiometrics
+    intent: Get a user's biometrics for a day
+    question: What was a patient's heart rate and blood pressure on a given day?
+  - id: getBody
+    intent: Get a user's body data
+    question: What is a patient's weight and body fat on a given day?
+  - id: getNutrition
+    intent: Get a user's nutrition data for a day
+    question: What did this patient eat in a day of nutrition data?
+  - id: getSleep
+    intent: Get a user's sleep data for a day
+    question: How much sleep did this patient get in a day?
+  phrasing_ops: 5
   slug: metriport-devices-data-api
 - baseURL: https://api.metriport.com/medical/v1
   baseurl_source: declared
   description: Medical API clinical document query and retrieval.
   name: Metriport Document API
+  phrasing_intents:
+  - id: startDocumentQuery
+    intent: Start a clinical document query
+    question: How do I pull a patient's clinical documents from the HIE networks?
+  - id: getDocumentQueryStatus
+    intent: Check a clinical document query
+    question: Has the clinical document query for a patient finished?
+  - id: listDocuments
+    intent: List a patient's clinical documents
+    question: Which clinical documents have been retrieved for a patient?
+  - id: getDocumentUrl
+    intent: Get a download link for a document
+    question: How do I download a specific clinical document file?
+  phrasing_ops: 4
   slug: metriport-document-api
 - baseURL: https://api.metriport.com/medical/v1
   baseurl_source: declared
   description: Medical API facility management.
   name: Metriport Facility API
+  phrasing_intents:
+  - id: createFacility
+    intent: Create a healthcare facility
+    question: How do I add a new clinic or hospital to my organization?
+  - id: listFacilities
+    intent: List healthcare facilities
+    question: Which healthcare facilities are registered under my organization?
+  - id: getFacility
+    intent: Get a healthcare facility
+    question: What are the details of one facility?
+  - id: updateFacility
+    intent: Update a healthcare facility
+    question: How do I correct a facility's address or NPI?
+  - id: deleteFacility
+    intent: Delete a healthcare facility
+    question: How do I remove a facility we no longer use?
+  phrasing_ops: 5
   slug: metriport-facility-api
 - baseURL: https://api.metriport.com/medical/v1
   baseurl_source: declared
   description: Medical API patient management.
   name: Metriport Patient API
+  phrasing_intents:
+  - id: createPatient
+    intent: Create a patient record
+    question: How do I add a new patient to Metriport for a facility?
+  - id: listPatients
+    intent: List patients at a facility
+    question: Which patients are receiving care at a given facility?
+  - id: getPatient
+    intent: Get a patient record
+    question: What demographics are stored for a patient?
+  - id: updatePatient
+    intent: Update a patient's demographics
+    question: How do I correct a patient's name or date of birth?
+  - id: deletePatient
+    intent: Delete a patient record
+    question: How do I remove a patient from a facility?
+  - id: matchPatient
+    intent: Find an existing patient by demographics
+    question: Is there already a patient with these demographics before I create one?
+  phrasing_ops: 6
   slug: metriport-patient-api
 - baseURL: https://api.metriport.com/medical/v1
   baseurl_source: declared
   description: Account settings and webhooks.
   name: Metriport Settings API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get account webhook settings
+    question: What webhook URL is configured for my account?
+  - id: updateSettings
+    intent: Update the account webhook URL
+    question: How do I change the webhook URL on my account?
+  - id: getWebhookStatus
+    intent: Check webhook delivery status
+    question: Have my webhook requests been delivered?
+  - id: retryWebhookRequests
+    intent: Retry failed webhook requests
+    question: How do I resend webhook requests that failed?
+  phrasing_ops: 4
   slug: metriport-settings-api
 - baseURL: https://api.metriport.com/medical/v1
   baseurl_source: declared
   description: Devices API user and connect management.
   name: Metriport User API
+  phrasing_intents:
+  - id: createDevicesUser
+    intent: Create a user for wearables and mHealth data
+    question: How do I create a Metriport user so I can connect a patient's wearables?
+  - id: getConnectToken
+    intent: Get a widget session token for a user
+    question: How does a patient start linking their wearables to a user?
+  - id: revokeUserAccess
+    intent: Revoke a connected provider's access
+    question: How do I disconnect a patient's health data from one provider?
+  phrasing_ops: 3
   slug: metriport-user-api
 arazzos:
 - description: Register a patient, start a consolidated FHIR R4 query for the requested resources, poll until conversion completes, then count the consolidated data.
@@ -352,6 +460,31 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/metriport/metriport
+- group: commercial
+  href: https://artifacts.apis.io/metriport/terms/metriport-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metriport-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metriport/privacy/metriport-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metriport-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metriport/eligibility/metriport-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metriport-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metriport/ai-preferences/metriport-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metriport-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metriport/data-license/metriport-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metriport-data-license.yml
 created: '2026-06-21'
 description: Metriport is an open-source, universal API for healthcare data. The Medical API exchanges patient medical records across the CommonWell and Carequality networks and returns consolidated FHIR R4 data, while the Devices API hydrates activity, biometrics, nutrition, and sleep data from consumer wearables and mHealth apps. Companies can use the hosted Metriport cloud or self-host the open-source code to avoid vendor lock-in.
 finops:
@@ -408,18 +541,18 @@ modified: '2026-08-14'
 name: Metriport
 nav: Providers
 network: true
-overview: 'Metriport publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consolidated API, Devices Data API, Document API, and 4 more. Tagged areas include Healthcare, Medical Records, FHIR, Health Data, and Wearables.
+overview: 'Metriport publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Consolidated API, Devices Data API, Document API, and 4 more. Tagged areas include Healthcare, Medical Records, FHIR, Health Data, and Wearables.
 
 
   The Metriport catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Metriport''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, API reference, support, and 40 more developer resources.'
+  Metriport''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, API reference, support, and 45 more developer resources.'
 plans:
 - name: Metriport Plans Pricing
   plan_count: 0
   slug: metriport-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 10
   name: Metriport Rate Limits
@@ -439,23 +572,40 @@ rules:
   slug: metriport-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.74
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 47
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 35.6
     contract_quality: 69.9
     developer_ergonomics: 71.4
-    discoverability: 75.8
-    operational_transparency: 60.5
-  previous_composite: 64.0
+    discoverability: 76.7
+    operational_transparency: 61.9
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -476,8 +626,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

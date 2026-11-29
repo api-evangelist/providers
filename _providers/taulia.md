@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The buyer-side integration API described in the SAP Taulia Description of Software Services. It carries the accounts-payable object set — supplier master, business unit, purchase orders, invoices, pay
@@ -171,6 +175,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/taulia-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/taulia/terms/taulia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taulia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taulia/privacy/taulia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taulia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taulia/eligibility/taulia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taulia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/taulia/data-license/taulia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taulia-data-license.yml
 created: '2026-08-29'
 description: 'SAP Taulia is a working-capital and cash-flow acceleration platform for enterprises, their suppliers and their funding partners. Acquired by SAP in 2022 and now operated as SAP Taulia, it runs supply chain finance, dynamic discounting, ERP-embedded virtual cards, receivables finance, inventory finance, supplier self-service and supplier information management across SAP and non-SAP ERP estates. Its programmatic surface is an enterprise integration estate rather than a public developer platform: a Taulia Buyer API and Taulia Supplier API described in the Description of Software Services, an XMLRPC interface monitored per region on the public status page, a Taulia Connector supporting SFTP, AS2 and HTTP with EDI, cXML and XML payloads, and ERP add-ons for SAP, SAP Integration Suite managed gateway and Oracle EBS. No OpenAPI, AsyncAPI, GraphQL SDL, WSDL, Postman collection or SDK is published anywhere, and API credentials are provisioned during onboarding rather than through self-service.'
 image: https://taulia.com/wp-content/uploads/2025/04/android-chrome-512x512-1-300x300.png
@@ -182,7 +206,7 @@ network: true
 overview: 'Taulia is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Working Capital, Supply Chain Finance, Dynamic Discounting, and Accounts Payable.
 
 
-  Taulia''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, authentication, and 21 more developer resources.'
+  Taulia''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, authentication, and 25 more developer resources.'
 plans:
 - name: Taulia Plans Pricing
   plan_count: 0
@@ -194,9 +218,20 @@ rate_limits:
   slug: taulia-rate-limits
 score:
   band: thin
-  composite: 31.5
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    base: 31.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.54
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -204,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 64.3
-    operational_transparency: 44.7
-  previous_composite: 31.5
+    operational_transparency: 42.9
+  previous_composite: 33.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -220,8 +255,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

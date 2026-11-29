@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Avahit Com Agentic Access
+  name: Avahit Agentic Access
   operation_count: 2
   slug: avahit-com-agentic-access
   summary_line: 2 operations
@@ -52,6 +56,7 @@ api_count: 1
 apis:
 - baseURL: https://avahit.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from Avahit — 1 operation(s) for catalog.
   name: Avahit Catalog API
   slug: avahit-com-catalog-api
@@ -171,6 +176,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://avahit.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/avahit-com/terms/avahit-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avahit-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avahit-com/privacy/avahit-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avahit-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avahit-com/eligibility/avahit-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avahit-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avahit-com/ai-preferences/avahit-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avahit-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avahit-com/data-license/avahit-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avahit-com-data-license.yml
 created: '2026-11-02'
 description: Avahit is an affiliate-driven e‑commerce platform that curates Amazon product listings by category and brand. It helps shoppers discover items across beauty, fashion, home, tech and more, providing direct links to Amazon for current pricing and availability. The site also offers trend reports, such as Black Friday discount analyses, and participates in affiliate programs like Awin, earning commissions without influencing rankings.
 image: https://avahit.com/opengraph-image
@@ -192,11 +222,11 @@ modified: '2026-11-02'
 name: Avahit
 nav: Providers
 network: true
-overview: 'Avahit publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Catalog API and Lookup API. Tagged areas include Affiliates, E-Commerce, Shopping, Amazon, and Product Discovery.
+overview: 'Avahit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Catalog API and Lookup API. Tagged areas include Affiliates, E-Commerce, Shopping, Amazon, and Product Discovery.
 
 
   The Avahit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 17
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -211,29 +241,46 @@ rules:
     warn: 1
   slug: avahit-com-rules
 scopes:
-- name: Avahit Com Scopes
+- name: Avahit Scopes
   scope_count: 0
   slug: avahit-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 41.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.9
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.9
-    catalog_max: 115.0
+    catalog_gap: 43.9
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 65.2
     contract_governance: 22.0
-    contract_quality: 50.1
+    contract_quality: 56.6
     developer_ergonomics: 6.4
-    discoverability: 65.8
-    operational_transparency: 5.3
-  previous_composite: 34.2
+    discoverability: 86.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -249,25 +296,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Avahit Com Authentication
+  name: Avahit Authentication
   slug: avahit-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Avahit Com Domain Security
+  name: Avahit Domain Security
   slug: avahit-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Avahit Com Vulnerability Disclosure
+  name: Avahit Vulnerability Disclosure
   slug: avahit-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

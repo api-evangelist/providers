@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for generating and accessing 3D assets such as textures, decals, HDRIs, and models.
@@ -136,6 +140,21 @@ common:
   title: ''
   type: Support
   url: https://3dtexel.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/3dtexel-com/terms/3dtexel-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/3dtexel-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/3dtexel-com/privacy/3dtexel-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3dtexel-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/3dtexel-com/data-license/3dtexel-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/3dtexel-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The developer portal returns HTML pages without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -176,18 +195,18 @@ modified: '2026-10-31'
 name: 3DTexel
 nav: Providers
 network: true
-overview: '3DTexel publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including public API API, and 2 more. Tagged areas include Company, Artificial Intelligence, 3D Assets, Textures, and Game Development.
+overview: '3DTexel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including public API API, and 2 more. Tagged areas include Company, Artificial Intelligence, 3D Assets, Textures, and Game Development.
 
 
   The 3DTexel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  3DTexel''s developer surface includes documentation, pricing, support, and 15 more developer resources.'
+  3DTexel''s developer surface includes documentation, pricing, support, and 18 more developer resources.'
 plans:
-- name: 3Dtexel Com Plans Pricing
+- name: 3DTexel Plans Pricing
   plan_count: 7
   slug: 3dtexel-com-plans-pricing
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -203,23 +222,40 @@ rules:
   slug: 3dtexel-com-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 33.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.6
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 24.1
-    developer_ergonomics: 7.1
-    discoverability: 57.1
+    contract_quality: 26.8
+    developer_ergonomics: 14.3
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 32.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.6
   provenance:
     conformance: derived
     contracts:
@@ -233,17 +269,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: 3Dtexel Com Domain Security
+  name: 3DTexel Domain Security
   slug: 3dtexel-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: 3dtexel-com

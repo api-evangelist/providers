@@ -4,6 +4,6 @@ layout: provider
 name: scala
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 22
 slug: scala
 ---

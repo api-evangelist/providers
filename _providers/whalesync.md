@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.whalesync.com/v1
@@ -47,12 +51,17 @@ apis:
   description: 'Whalesync API as documented publicly: 45 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
   name: Whalesync API
   slug: whalesync-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Whalesync Webhooks
   slug: whalesync-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/whalesync/mcp/whalesync-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/whalesync-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/whalesync/rate-limits/whalesync-rate-limits.yml
   title: ''
@@ -162,6 +171,31 @@ common:
   title: ''
   type: Website
   url: https://whalesync.com/
+- group: commercial
+  href: https://artifacts.apis.io/whalesync/terms/whalesync-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/whalesync-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/whalesync/privacy/whalesync-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whalesync-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whalesync/eligibility/whalesync-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/whalesync-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/whalesync/ai-preferences/whalesync-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/whalesync-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/whalesync/data-license/whalesync-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whalesync-data-license.yml
 coverage:
   checked: '2026-10-26'
   detail: The developer portal provides documentation but no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL files were found.
@@ -172,6 +206,14 @@ coverage:
   state: unreadable
 created: '2026-10-25'
 description: Whalesync provides a two-way data synchronization platform that connects popular SaaS applications such as Google Sheets, Notion, Airtable, Webflow, HubSpot, and many more. Users can automate bidirectional data flows without code, enabling seamless integration, real-time updates, and unified data management across tools. The service offers a visual interface, pre-built connectors, and a developer-friendly API for custom workflows, supporting both no‑code and programmatic use cases.
+finops:
+- has_sources: true
+  method: derived
+  name: Whalesync Finops
+  primary_unit: seat
+  service_category: ''
+  slug: whalesync-finops
+  template: false
 image: https://www-static.whalesync.com/theme/generic-og.png
 json_schemas:
 - name: GetLiveExportLiveExportsIdScheduleResponse
@@ -208,12 +250,12 @@ overview: 'Whalesync is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Whalesync catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Whalesync''s developer surface includes pricing, changelog, engineering blog, API reference, getting-started guide, documentation, and 18 more developer resources.'
+  Whalesync''s developer surface includes pricing, changelog, engineering blog, API reference, getting-started guide, documentation, and 24 more developer resources.'
 plans:
 - name: Whalesync Plans Pricing
   plan_count: 3
   slug: whalesync-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Whalesync Rate Limits
@@ -233,23 +275,34 @@ rules:
   slug: whalesync-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 47.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.1
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 82.8
+    artifact_dirs: 34
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 40.4
-    developer_ergonomics: 15.5
-    discoverability: 74.1
-    operational_transparency: 36.8
-  previous_composite: 50.4
+    contract_quality: 36.8
+    developer_ergonomics: 31.0
+    discoverability: 76.7
+    operational_transparency: 40.5
+  previous_composite: 46.8
   provenance:
     conformance: derived
     contracts:
@@ -257,19 +310,20 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/whalesync/whalesync-2026-11-03T150140.png
 security:
 - kind: domain-security

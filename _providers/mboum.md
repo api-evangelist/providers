@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST/JSON API for stock and options market data: quotes, history, options chains, unusual options activity, financials, analyst ratings, SEC filings, insider trades, calendar events, technical indicat'
@@ -139,6 +143,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mboum.com/pages/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/mboum/terms/mboum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mboum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mboum/privacy/mboum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mboum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mboum/eligibility/mboum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mboum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mboum/ai-preferences/mboum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mboum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mboum/data-license/mboum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mboum-data-license.yml
 created: '2026-09-20'
 description: Stock and options market data REST API providing intraday and end-of-day data including quotes, options chains, technical indicators, SEC filings, insider trades, earnings, dividends, and screeners.
 layout: provider
@@ -146,47 +175,59 @@ modified: '2026-09-20'
 name: Mboum
 nav: Providers
 network: true
-overview: 'Mboum is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Stocks, Stock Market, Options, options market, and Trading.
+overview: 'Mboum is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Stocks, Stock Market, Options, Trading, and Quotes.
 
 
-  Mboum''s developer surface includes authentication, documentation, API reference, pricing, signup flow, engineering blog, support, and 13 more developer resources.'
+  Mboum''s developer surface includes authentication, documentation, API reference, pricing, signup flow, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Mboum Plans Pricing
   plan_count: 4
   slug: mboum-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Mboum Rate Limits
   slug: mboum-rate-limits
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 20.6
+      score: 18.5
+      weight: 0.15
+    base: 30.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.15
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 47.0
     catalog_earned_first_party: 20.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 35.7
     discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 31.2
+    operational_transparency: 19.0
+  previous_composite: 30.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,7 +247,6 @@ tags:
 - Stocks
 - Stock Market
 - Options
-- options market
 - Trading
 - Quotes
 - Market Data

@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.6waves.com/tos
+- group: commercial
+  href: https://artifacts.apis.io/6-waves/terms/6-waves-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/6-waves-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/6-waves/privacy/6-waves-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/6-waves-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/6-waves/eligibility/6-waves-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/6-waves-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/6-waves/data-license/6-waves-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/6-waves-data-license.yml
 created: '2026-07-17'
 description: 6waves is a global mobile game publisher founded in 2008 and headquartered in Hong Kong, with offices in China, Japan, and the United States. The company partners with independent game developers around the world to publish, localize, and operate social and mobile games, offering culturalization, product guidance, live operations, marketing, platform relationships, customer service and community management, technical support, quality assurance, and VIP management. 6waves is recognized as a pioneer of top-grossing mobile game publishing, particularly in the Japanese market, and is a portfolio company of Insight Partners.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/6-waves.png
@@ -66,12 +90,23 @@ name: 6 Waves
 nav: Providers
 network: true
 overview: 6 Waves is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Games, Mobile Games, and Game Publishing.
-random_paper: 1
+random_paper: 25
 score:
   band: minimal
-  composite: 8.8
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.41
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -79,26 +114,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 8.8
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

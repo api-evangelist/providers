@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app-integration.rocksolid.network/api
@@ -70,6 +74,11 @@ collections:
   name: RockSolid Allocations Vaults API
   slug: open-rocksolid-vaults-api
 common:
+- group: other
+  href: https://artifacts.apis.io/rocksolid/capabilities/rocksolid-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rocksolid-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -169,6 +178,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/rocksolid/terms/rocksolid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rocksolid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rocksolid/eligibility/rocksolid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rocksolid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rocksolid/ai-preferences/rocksolid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rocksolid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rocksolid/data-license/rocksolid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rocksolid-data-license.yml
 created: '2026-07-17'
 description: RockSolid (rocksolid.network) is a DeFi platform offering actively managed, institutional-grade liquid vaults. It lets institutions, protocols and projects launch tailored, white-label vault products that give their communities streamlined access to higher yields and DeFi strategies typically reserved for large investors, sourcing yield from protocols such as Uniswap, Aave, Morpho and Yearn. Vaults are built on the ERC-7540 Asynchronous Tokenized Vault standard (Lagoon Finance implementation) and are audited. RockSolid publishes a public, read-only REST Vaults API that exposes vault metadata, curators, rewards, latest performance (NAV, APR/APY, TVL), strategy allocation snapshots by period, and calculated APR/TVL — plus smart-contract integration docs for on-chain deposit/redeem. Added to the API Evangelist network as a portfolio company of Kindred Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rocksolid.png
@@ -177,14 +206,14 @@ modified: '2026-10-06'
 name: RockSolid
 nav: Providers
 network: true
-overview: 'RockSolid publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Allocations API, Performance API, and Vaults API. Tagged areas include Company, DeFi, Decentralized Finance, Liquid Vaults, and Yield.
+overview: 'RockSolid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Allocations API, Performance API, and Vaults API. Tagged areas include Company, DeFi, Decentralized Finance, Liquid Vaults, and Yield.
 
 
   The RockSolid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RockSolid''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 15 more developer resources.'
-random_paper: 10
+  RockSolid''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -200,9 +229,20 @@ rules:
   slug: rocksolid-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 41.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.91
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -210,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 48.4
+    contract_quality: 56.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 39.3
+    operational_transparency: 4.8
+  previous_composite: 41.9
   provenance:
     conformance: derived
     contracts:
@@ -231,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/rocksolid/rocksolid-2026-09-02T154045.png
 security:
 - kind: authentication
-  name: Rocksolid Authentication
+  name: RockSolid Authentication
   slug: rocksolid-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Rocksolid Domain Security
+  name: RockSolid Domain Security
   slug: rocksolid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

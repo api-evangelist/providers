@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Documented, versioned REST API (/api/v1/*) for checking IPs, retrieving blacklist feeds and report history, and submitting abuse reports. Uses X-Secret-Token header authentication with role-based rate
@@ -185,6 +189,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sniffcat-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sniffcat/terms/sniffcat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sniffcat-terms-of-service.yml
 created: '2026-08-19'
 description: 'SniffCat is a privacy-focused IP abuse database and OSINT threat-intelligence platform built by Polish developer Sefinek, positioned as a community-moderated AbuseIPDB alternative. Sysadmins, hosting providers, ISPs and security researchers report malicious IP addresses against a published 27-term abuse-category vocabulary, and consume the resulting reputation data through a free, versioned REST API at api.sniffcat.com: abuse-confidence lookups, per-IP report history, and score-ordered blocklist feeds in JSON or plain text for direct firewall ingestion. Entitlement is role-based rather than paid, with published daily quotas per operation and trust levels that weight how much each reporter moves an IP''s score. The platform is in Early Access / open beta and publishes no machine-readable contract.'
 image: https://sniffcat.com/images/og-preview.jpg
@@ -193,24 +202,35 @@ modified: '2026-08-19'
 name: SniffCat
 nav: Providers
 network: true
-overview: 'SniffCat is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Threat Intelligence, IP Reputation, abuse-database, Cybersecurity, and OSINT.
+overview: 'SniffCat is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Threat Intelligence, IP Reputation, Abuse Database, Cybersecurity, and OSINT.
 
 
-  SniffCat''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 23 more developer resources.'
+  SniffCat''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 24 more developer resources.'
 plans:
-- name: Sniffcat Plans Pricing
+- name: SniffCat Plans Pricing
   plan_count: 0
   slug: sniffcat-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 11
-  name: Sniffcat Rate Limits
+  name: SniffCat Rate Limits
   slug: sniffcat-rate-limits
 score:
   band: thin
-  composite: 36.1
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 34.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 54.0
     catalog_earned_first_party: 17.0
     catalog_gap: 61.0
@@ -218,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 19.7
     contract_quality: 0.0
     developer_ergonomics: 69.0
     discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 36.1
+    operational_transparency: 54.8
+  previous_composite: 36.3
   provenance:
     conformance: derived
     mcp: derived
@@ -234,8 +254,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -244,29 +264,29 @@ score:
 screenshot: https://apis.io/screenshots/sniffcat/sniffcat-2026-09-02T160014.png
 security:
 - kind: authentication
-  name: Sniffcat Authentication
+  name: SniffCat Authentication
   slug: sniffcat-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sniffcat Domain Security
+  name: SniffCat Domain Security
   slug: sniffcat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Sniffcat Vulnerability Disclosure
+  name: SniffCat Vulnerability Disclosure
   slug: sniffcat-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sniffcat
 tags:
 - Threat Intelligence
 - IP Reputation
-- abuse-database
+- Abuse Database
 - Cybersecurity
 - OSINT
 - Network Security
-- sysadmin-tools
+- Sysadmin Tools
 - Blacklist
-- abuse-reporting
-- ip-blocklist
+- Abuse Reporting
+- IP Blocklist
 - IP Intelligence
 - Threat Feeds
 website: https://www.sniffcat.com/

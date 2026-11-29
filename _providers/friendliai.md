@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 1
-  name: Friendliai Agentic Access
+  name: FriendliAI Agentic Access
   operation_count: 84
   slug: friendliai-agentic-access
   summary_line: 84 operations · 66 acting · 1 human-in-the-loop
@@ -191,6 +195,7 @@ apis:
   slug: friendliai-serverless-messages-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Serverless.Model API from FriendliAI — 2 operation(s) for serverless.model.
   name: FriendliAI Serverless.Model API
   slug: friendliai-serverless-model-api
@@ -496,12 +501,47 @@ common:
   title: ''
   type: Website
   url: https://friendli.ai/
+- group: commercial
+  href: https://artifacts.apis.io/friendliai/terms/friendliai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/friendliai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/friendliai/privacy/friendliai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/friendliai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/friendliai/deprecation/friendliai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/friendliai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/friendliai/compliance/friendliai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/friendliai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/friendliai/eligibility/friendliai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/friendliai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/friendliai/ai-preferences/friendliai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/friendliai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/friendliai/data-license/friendliai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/friendliai-data-license.yml
 created: '2026-07-17'
 description: 'FriendliAI is an AI inference cloud that runs generative AI models fast, affordably, and reliably at scale. Its Friendli Suite spans three products: Model APIs (serverless, pay-per-token access to popular open-weight LLMs and multimodal models), Dedicated Endpoints (any open-source or custom model on dedicated GPUs with autoscaling, versioning, multi-LoRA and speculative decoding), and Friendli Container (self-hosted inference with gRPC, quantization and policy search). The API is OpenAI-compatible, so existing OpenAI applications migrate by changing the base URL and API key, with support for chat completions, tool calling, structured outputs, reasoning, audio transcription, embeddings and image generation. FriendliAI is a portfolio company of Sierra Ventures.'
 finops:
 - has_sources: true
   method: derived
-  name: Friendliai Finops
+  name: FriendliAI Finops
   primary_unit: 1m tokens
   service_category: ''
   slug: friendliai-finops
@@ -512,21 +552,21 @@ modified: '2026-07-19'
 name: FriendliAI
 nav: Providers
 network: true
-overview: 'FriendliAI publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Container.Audio API, Container.Chat API, Container.Classification API, and 30 more. Tagged areas include Company, Infrastructure, Artificial Intelligence, Machine Learning, and LLM.
+overview: 'FriendliAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Container.Audio API, Container.Chat API, Container.Classification API, and 30 more. Tagged areas include Company, Infrastructure, Artificial Intelligence, Machine Learning, and LLM.
 
 
   The FriendliAI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FriendliAI''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 31 more developer resources.'
+  FriendliAI''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 38 more developer resources.'
 plans:
-- name: Friendliai Plans Pricing
+- name: FriendliAI Plans Pricing
   plan_count: 15
   slug: friendliai-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Friendliai Rate Limits
+  name: FriendliAI Rate Limits
   slug: friendliai-rate-limits
 rules:
 - authorship: generated
@@ -543,23 +583,40 @@ rules:
   slug: friendliai-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.99
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 43
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 57.5
-    developer_ergonomics: 67.3
+    contract_quality: 64.9
+    developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 55.9
+    operational_transparency: 42.9
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -575,9 +632,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -585,15 +642,15 @@ score:
 screenshot: https://apis.io/screenshots/friendliai/friendliai-2026-07-25T215224.png
 security:
 - kind: authentication
-  name: Friendliai Authentication
+  name: FriendliAI Authentication
   slug: friendliai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Friendliai Domain Security
+  name: FriendliAI Domain Security
   slug: friendliai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Friendliai Trust Center
+  name: FriendliAI Trust Center
   slug: friendliai-trust-center
   summary_line: trust center published
 skill_count: 3

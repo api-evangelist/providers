@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 16.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -69,6 +73,11 @@ apis:
   baseurl_source: declared
   description: The Info API from Hyperliquid — 1 operation(s) for info.
   name: Hyperliquid Info API
+  phrasing_intents:
+  - id: postInfo
+    intent: Query exchange and user info
+    question: What are my open orders on Hyperliquid?
+  phrasing_ops: 1
   slug: hyperliquid-info-api
 artifact_total: 16
 asyncapis:
@@ -83,6 +92,11 @@ collections:
   name: Hyperliquid Info API
   slug: open-hyperliquid
 common:
+- group: other
+  href: https://artifacts.apis.io/hyperliquid/capabilities/hyperliquid-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hyperliquid-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/hyperliquid/plans/hyperliquid-plans-pricing.yml
   title: ''
@@ -172,18 +186,18 @@ modified: '2026-05-29'
 name: Hyperliquid
 nav: Providers
 network: true
-overview: 'Hyperliquid publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket API, Info API, and 5 more. Tagged areas include DeFi, Perpetuals, Decentralized Exchange, Layer 1, and Trading.
+overview: 'Hyperliquid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including WebSocket API, Info API, and 5 more. Tagged areas include DeFi, Perpetuals, Decentralized Exchange, Layer 1, and Trading.
 
 
   The Hyperliquid catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hyperliquid''s developer surface includes documentation, GitHub presence, and 15 more developer resources.'
+  Hyperliquid''s developer surface includes documentation, GitHub presence, and 16 more developer resources.'
 plans:
 - name: Hyperliquid Plans Pricing
   plan_count: 1
   slug: hyperliquid-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Hyperliquid Rate Limits
@@ -203,9 +217,31 @@ rules:
   slug: hyperliquid-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.43
+      facet: regulatory
+      mean: 20.6
+      score: 11.1
+      weight: 0.15
+    - against: base
+      contribution: 2.97
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.12
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 44.8
     catalog_earned_first_party: 0.0
     catalog_gap: 70.3
@@ -213,16 +249,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 11.4
-    contract_quality: 55.4
+    contract_quality: 57.0
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 31.3
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -236,8 +272,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

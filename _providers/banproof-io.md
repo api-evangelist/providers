@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -109,6 +113,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://banproof.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/banproof-io/terms/banproof-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/banproof-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/banproof-io/privacy/banproof-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/banproof-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/banproof-io/eligibility/banproof-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/banproof-io-eligibility.yml
 coverage:
   checked: '2026-11-02'
   detail: BanProof AI provides a script audit service and does not expose a public API.
@@ -132,36 +151,53 @@ network: true
 overview: 'BanProof AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Compliance, TikTok, Amazon, Affiliates, and Artificial Intelligence.
 
 
-  BanProof AI''s developer surface includes engineering blog, pricing, support, and 12 more developer resources.'
-random_paper: 12
+  BanProof AI''s developer surface includes engineering blog, pricing, support, and 15 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Banproof Io Rate Limits
+  name: BanProof AI Rate Limits
   slug: banproof-io-rate-limits
 scopes:
-- name: Banproof Io Scopes
+- name: BanProof AI Scopes
   scope_count: 0
   slug: banproof-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 16.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.56
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 48.3
-    operational_transparency: 5.3
-  previous_composite: 15.8
+    developer_ergonomics: 7.1
+    discoverability: 68.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.6
   provenance:
     conformance: unknown
     mcp: first-party
@@ -170,25 +206,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Banproof Io Authentication
+  name: BanProof AI Authentication
   slug: banproof-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Banproof Io Domain Security
+  name: BanProof AI Domain Security
   slug: banproof-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Banproof Io Vulnerability Disclosure
+  name: BanProof AI Vulnerability Disclosure
   slug: banproof-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: banproof-io
@@ -199,6 +235,6 @@ tags:
 - Affiliates
 - Artificial Intelligence
 - Video
-- ScriptAudit
+- Script Audit
 website: https://banproof.io/
 ---

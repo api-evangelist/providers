@@ -12,40 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
-  human_in_the_loop: 4
-  name: Cudo Compute Agentic Access
-  operation_count: 49
+- acting_count: 66
+  human_in_the_loop: 5
+  name: CUDO Compute Agentic Access
+  operation_count: 122
   slug: cudo-compute-agentic-access
-  summary_line: 49 operations · 22 acting · 4 human-in-the-loop
+  summary_line: 122 operations · 66 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://rest.compute.cudo.org
@@ -75,6 +79,7 @@ apis:
   slug: cudo-compute-ssh-keys-api
 - baseURL: https://rest.compute.cudo.org
   baseurl_source: declared
+  conformant_ops: 2
   description: The Virtual Machines API from CUDO Compute — 10 operation(s) for virtual machines.
   name: CUDO Compute Virtual Machines API
   slug: cudo-compute-virtual-machines-api
@@ -85,11 +90,13 @@ apis:
   slug: cudo-compute-api-keys-api
 - baseURL: https://rest.compute.cudo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Clusters are high-performance computing environments that can be used to run large-scale parallel and distributed applications. Related guide: [Clusters](https://www.cudocompute.com/docs/clusters)'
   name: CUDO Compute Clusters API
   slug: cudo-compute-clusters-api
 - baseURL: https://rest.compute.cudo.org
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Bare-metal machines are dedicated physical servers for high-performance computing, offering full control and isolation from other users. Related guide: [Bare metal](https://www.cudocompute.com/docs/ba'
   name: CUDO Compute Machines API
   slug: cudo-compute-machines-api
@@ -212,7 +219,7 @@ description: CUDO Compute is a global GPU and cloud compute platform and marketp
 finops:
 - has_sources: true
   method: generated
-  name: Cudo Compute Finops
+  name: CUDO Compute Finops
   primary_unit: ''
   service_category: Compute
   slug: cudo-compute-finops
@@ -223,7 +230,7 @@ modified: '2026-10-06'
 name: CUDO Compute
 nav: Providers
 network: true
-overview: 'CUDO Compute publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Disks API, Images API, and 11 more. Tagged areas include GPU, Cloud Compute, Infrastructure, Virtual Machines, and Marketplace.
+overview: 'CUDO Compute publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Billing API, Disks API, Images API, and 11 more. Tagged areas include GPU, Cloud Compute, Infrastructure, Virtual Machines, and Marketplace.
 
 
   The CUDO Compute catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -231,13 +238,13 @@ overview: 'CUDO Compute publishes 14 API contracts indexed on the [APIs.io](http
 
   CUDO Compute''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Cudo Compute Plans Pricing
+- name: CUDO Compute Plans Pricing
   plan_count: 3
   slug: cudo-compute-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Cudo Compute Rate Limits
+  name: CUDO Compute Rate Limits
   slug: cudo-compute-rate-limits
 rules:
 - authorship: generated
@@ -254,23 +261,40 @@ rules:
   slug: cudo-compute-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 54.8
+    contract_quality: 65.3
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.3
+    operational_transparency: 11.9
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -283,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -293,11 +317,11 @@ score:
 screenshot: https://apis.io/screenshots/cudo-compute/cudo-compute-2026-07-25T210908.png
 security:
 - kind: authentication
-  name: Cudo Compute Authentication
+  name: CUDO Compute Authentication
   slug: cudo-compute-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cudo Compute Domain Security
+  name: CUDO Compute Domain Security
   slug: cudo-compute-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cudo-compute

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
+- acting_count: 27
   human_in_the_loop: 0
   name: Alkemics Agentic Access
-  operation_count: 48
+  operation_count: 44
   slug: alkemics-agentic-access
-  summary_line: 48 operations · 28 acting
+  summary_line: 44 operations · 27 acting
 api_count: 22
 apis:
 - baseURL: https://apis.supplierxm.salsify.com/rfp/public/
@@ -90,6 +94,7 @@ apis:
   slug: alkemics-messages-api
 - baseURL: https://apis.supplierxm.salsify.com/auth
   baseurl_source: spec
+  conformant_ops: 0
   description: The Organization API from Alkemics — 1 operation(s) for organization.
   name: Alkemics Organization API
   slug: alkemics-organization-api
@@ -160,6 +165,11 @@ apis:
   slug: alkemics-webhooks-events-api
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/alkemics/capabilities/alkemics-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/alkemics-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/alkemics/agentic-access/alkemics-agentic-access.yml
   title: ''
@@ -245,11 +255,6 @@ common:
   title: ''
   type: Packages
   url: packages/alkemics-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/alkemics/llms/alkemics-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/alkemics-llms.txt
 - group: build
   title: ''
   type: GitHubOrganization
@@ -266,6 +271,11 @@ common:
   title: ''
   type: Company
   url: https://www.salsify.com/
+- group: other
+  href: https://artifacts.apis.io/alkemics/privacy/alkemics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alkemics-privacy-policy.yml
 coverage:
   checked: '2026-08-17'
   detail: Alkemics was fully absorbed by Salsify in October 2020 — alkemics.com and docs.alkemics.com now answer only HTTP 301 to salsify.com and docs.supplierxm.salsify.com, and api.alkemics.com returns NXDOMAIN, so there is no Alkemics-owned host left to serve a contract.
@@ -296,8 +306,8 @@ overview: 'Alkemics publishes 22 API contracts indexed on the [APIs.io](https://
   The Alkemics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alkemics'' developer surface includes support, engineering blog, authentication, documentation, and 19 more developer resources.'
-random_paper: 1
+  Alkemics'' developer surface includes support, engineering blog, authentication, documentation, and 20 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -317,29 +327,46 @@ scopes:
   slug: alkemics-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.0
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.06
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 56.3
-    developer_ergonomics: 33.3
-    discoverability: 54.5
-    operational_transparency: 13.2
+    contract_quality: 63.5
+    developer_ergonomics: 35.7
+    discoverability: 55.4
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 37.9
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

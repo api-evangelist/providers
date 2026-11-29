@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Programmatic control over a Mudrex futures trading account. Transfer funds between the spot and futures wallets (USDT and INR), list tradeable instruments and contract specifications, get and set leve
@@ -193,6 +197,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mudrex-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mudrex/terms/mudrex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mudrex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mudrex/privacy/mudrex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mudrex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mudrex/compliance/mudrex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mudrex-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mudrex/eligibility/mudrex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mudrex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mudrex/ai-preferences/mudrex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mudrex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mudrex/data-license/mudrex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mudrex-data-license.yml
 created: '2026-08-04'
 description: Mudrex is a US-headquartered, Bengaluru-based crypto investment and trading platform founded in 2018 and registered with India's Financial Intelligence Unit (FIU-IND). It serves retail and pro traders with spot trading, curated Coin Sets, and USDT- and INR-margined perpetual futures. Its developer surface is the Mudrex Futures API — a REST trading API under https://trade.mudrex.com/fapi/v1 covering wallet transfers, asset discovery, leverage and margin type, order create/amend/cancel, position management with stop-loss/take-profit, liquidation pricing and fee history — plus a public, unauthenticated market-data surface (historical price and mark-price klines over REST, live kline/mark-kline/ticker streams over WebSocket) and an officially hosted MCP server at https://mudrex.com/mcp that exposes 20 trading tools to AI agents. Authentication is a single X-Authentication API-key header issued after KYC and TOTP two-factor enrollment. An official Python SDK ships on PyPI as mudrex-sdk.
 image: https://mudrex.com/favicon.ico
@@ -211,30 +245,41 @@ overview: 'Mudrex is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Mudrex catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mudrex''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
-random_paper: 13
+  Mudrex''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 13
   name: Mudrex Rate Limits
   slug: mudrex-rate-limits
 score:
   band: developing
-  composite: 44.9
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 20.6
+      score: 20.4
+      weight: 0.15
+    base: 47.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 63.7
     discoverability: 80.0
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -242,7 +287,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 42.1
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,8 +298,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 108
-  human_in_the_loop: 4
+- acting_count: 53
+  human_in_the_loop: 2
   name: Versapay Agentic Access
-  operation_count: 212
+  operation_count: 106
   slug: versapay-agentic-access
-  summary_line: 212 operations · 108 acting · 4 human-in-the-loop
+  summary_line: 106 operations · 53 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://secure.versapay.com
@@ -142,6 +146,7 @@ apis:
   slug: versapay-orders-api
 - baseURL: https://secure.versapay.com
   baseurl_source: declared
+  conformant_ops: 1
   description: For convenience purposes only, Versapay can supply third party reference data to its partners and users. This data can be used to implement client-side tooling (e.g., fraud mitigation services), but i
   name: Versapay Reference Data API
   slug: versapay-reference-data-api
@@ -326,6 +331,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/versapay
+- group: commercial
+  href: https://artifacts.apis.io/versapay/terms/versapay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/versapay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/versapay/privacy/versapay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/versapay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/versapay/eligibility/versapay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/versapay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/versapay/ai-preferences/versapay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/versapay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/versapay/data-license/versapay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/versapay-data-license.yml
 created: '2026-07-24'
 description: 'Versapay is a Toronto, Canada based B2B payments company focused on accounts receivable (AR) automation and integrated payment acceptance for suppliers and their buyers. Its "Collaborative AR" platform combines electronic invoicing, customer collaboration, cash application, and embedded payment processing so businesses can invoice, get paid, and reconcile inside one workflow, with ERP-adjacent integrations for order-to-cash. Versapay serves the North American mid-market and enterprise segment and, unlike consumer money-movement players in Canada''s Interac-dominated market, sits in the API-native B2B acquiring and AR/AP money-movement layer. Its API posture is genuinely public and honest: developers.versapay.com hosts a Redocly-rendered reference for a broad REST platform API (onboarding, wallets, orders, order transactions, gift cards, card-present EMV, settlement reporting, autopay, customers, invoices, divisions, notifications, and webhooks) plus a separate hosted-iframe
   Ecommerce API for PCI-reduced payment sessions. Authentication is HTTPS Basic access authentication using an API Token and Key issued from the account console, with a UAT sandbox alongside production and a documented webhook event model.'
@@ -335,14 +365,14 @@ modified: '2026-07-24'
 name: Versapay
 nav: Providers
 network: true
-overview: 'Versapay publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Authentication API, Autopay API, and 19 more. Tagged areas include Payments, Canada, Accounts Receivable, AR Automation, and Order-to-Cash.
+overview: 'Versapay publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Agreements API, Authentication API, Autopay API, and 19 more. Tagged areas include Payments, Canada, Accounts Receivable, AR Automation, and Order-to-Cash.
 
 
   The Versapay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Versapay''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, signup flow, and 27 more developer resources.'
-random_paper: 11
+  Versapay''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, signup flow, and 32 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -363,9 +393,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/password
 score:
   band: strong
-  composite: 55.2
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.51
+      facet: regulatory
+      mean: 19.5
+      score: 42.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 49.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.24
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -373,12 +420,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 54.4
+    contract_quality: 55.2
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -386,7 +433,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.2
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -403,8 +450,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 42.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Schema-driven object API for building clinical applications on Medable: custom objects and typed properties, querying and aggregation, server-side scripting, accounts, connections, notifications, and '
@@ -191,6 +195,31 @@ common:
   title: ''
   type: FAQ
   url: https://www.medable.com/resources/faq
+- group: commercial
+  href: https://artifacts.apis.io/medable/terms/medable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medable/privacy/medable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medable/eligibility/medable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/medable/ai-preferences/medable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/medable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/medable/data-license/medable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medable-data-license.yml
 created: '2026-07-17'
 description: Medable operates a clinical trial technology platform for decentralized and hybrid trials, combining eCOA/ePRO data capture, electronic consent, televisit, and a suite of agentic-AI products (Agent Studio, CRA Agent, PI Summary Review, Digital Data Flow agent) for life-sciences sponsors and CROs. Its developer surface is the Cortex API — a schema-driven object platform (custom objects and properties, querying, aggregation, and server-side scripting) addressed over REST at api.<env>.medable.com/<org_code>/v2/, with session-based and request-signature authentication, an mdctl developer CLI, and an iOS/Swift SDK. Backed by Obvious Ventures and Sapphire Ventures.
 finops:
@@ -210,21 +239,32 @@ network: true
 overview: 'Medable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Health, Clinical Trials, Life Sciences, and eCOA.
 
 
-  Medable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
+  Medable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Medable Plans Pricing
   plan_count: 0
   slug: medable-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 12
   name: Medable Rate Limits
   slug: medable-rate-limits
 score:
   band: developing
-  composite: 43.9
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 43.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -232,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 43.9
+    operational_transparency: 61.9
+  previous_composite: 44.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -247,9 +287,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

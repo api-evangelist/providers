@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: API reference for Apono's privileged access management platform.
@@ -99,7 +103,7 @@ overview: 'Apono is listed with 5 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Apono''s developer surface includes engineering blog and 2 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -115,9 +119,20 @@ rules:
   slug: apono-rules
 score:
   band: emerging
-  composite: 12.4
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 15.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.81
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 57.5
@@ -127,11 +142,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 10.7
+    contract_quality: 13.1
     developer_ergonomics: 2.4
-    discoverability: 67.9
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 12.4
+  previous_composite: 12.8
   provenance:
     conformance: first-party
     contracts:
@@ -145,9 +160,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

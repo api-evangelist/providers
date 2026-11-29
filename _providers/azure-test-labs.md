@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
-  name: Azure Test Labs Agentic Access
+  name: Azure DevTest Labs Agentic Access
   operation_count: 132
   slug: azure-test-labs-agentic-access
   summary_line: 132 operations · 87 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -118,11 +122,6 @@ apis:
   slug: azure-test-labs-policies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The ProviderOperations API from Azure DevTest Labs — 1 operation(s) for provideroperations.
-  name: Azure DevTest Labs ProviderOperations API
-  slug: azure-test-labs-provideroperations-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
   description: The Schedules API from Azure DevTest Labs — 4 operation(s) for schedules.
   name: Azure DevTest Labs Schedules API
   slug: azure-test-labs-schedules-api
@@ -158,6 +157,11 @@ apis:
   slug: azure-test-labs-virtualmachineschedules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
+  description: The Subscriptions API from Azure DevTest Labs — 1 operation(s) for subscriptions.
+  name: Azure DevTest Labs Subscriptions API
+  slug: azure-test-labs-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
   description: The Notification Channels API from Azure DevTest Labs — 3 operation(s) for notification channels.
   name: Azure DevTest Labs Notification Channels API
   slug: azure-test-labs-notification-channels-api
@@ -176,7 +180,7 @@ apis:
   description: The Virtual Networks API from Azure DevTest Labs — 2 operation(s) for virtual networks.
   name: Azure DevTest Labs Virtual Networks API
   slug: azure-test-labs-virtual-networks-api
-artifact_total: 229
+artifact_total: 230
 collections:
 - collection_type: postman
   name: DevTestLabsClient ArmTemplates API
@@ -329,6 +333,32 @@ collections:
   name: DevTestLabsClient ArmTemplates VirtualNetworks API
   slug: open-azure-test-labs-virtualnetworks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/azure-test-labs/llms/azure-test-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/azure-test-labs-llms.txt
+- group: auth
+  title: ''
+  type: Security
+  url: https://techcommunity.microsoft.com/tag/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://azure.microsoft.com/en-us/pricing/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/community
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
+- group: auth
+  href: https://artifacts.apis.io/azure-test-labs/security/azure-test-labs-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/azure-test-labs-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -473,99 +503,99 @@ created: '2024-01-01'
 description: Azure DevTest Labs enables developers to efficiently self-manage virtual machines and PaaS resources without waiting for approvals. DevTest Labs creates labs consisting of pre-configured bases or Azure Resource Manager templates for development and testing purposes.
 examples:
 - key_count: 0
-  name: Azure Test Labs Applicable Schedule Example
+  name: Azure DevTest Labs Applicable Schedule Example
   slug: azure-test-labs-applicable-schedule-example
 - key_count: 0
-  name: Azure Test Labs Applicable Schedule Fragment Example
+  name: Azure DevTest Labs Applicable Schedule Fragment Example
   slug: azure-test-labs-applicable-schedule-fragment-example
 - key_count: 0
-  name: Azure Test Labs Applicable Schedule Properties Example
+  name: Azure DevTest Labs Applicable Schedule Properties Example
   slug: azure-test-labs-applicable-schedule-properties-example
 - key_count: 0
-  name: Azure Test Labs Applicable Schedule Properties Fragment Example
+  name: Azure DevTest Labs Applicable Schedule Properties Fragment Example
   slug: azure-test-labs-applicable-schedule-properties-fragment-example
 - key_count: 1
-  name: Azure Test Labs Apply Artifacts Request Example
+  name: Azure DevTest Labs Apply Artifacts Request Example
   slug: azure-test-labs-apply-artifacts-request-example
 - key_count: 0
-  name: Azure Test Labs Arm Template Example
+  name: Azure DevTest Labs Arm Template Example
   slug: azure-test-labs-arm-template-example
 - key_count: 2
-  name: Azure Test Labs Arm Template Info Example
+  name: Azure DevTest Labs Arm Template Info Example
   slug: azure-test-labs-arm-template-info-example
 - key_count: 2
-  name: Azure Test Labs Arm Template List Example
+  name: Azure DevTest Labs Arm Template List Example
   slug: azure-test-labs-arm-template-list-example
 - key_count: 2
-  name: Azure Test Labs Arm Template Parameter Properties Example
+  name: Azure DevTest Labs Arm Template Parameter Properties Example
   slug: azure-test-labs-arm-template-parameter-properties-example
 - key_count: 2
-  name: Azure Test Labs Arm Template Parameter Properties Fragment Example
+  name: Azure DevTest Labs Arm Template Parameter Properties Fragment Example
   slug: azure-test-labs-arm-template-parameter-properties-fragment-example
 - key_count: 8
-  name: Azure Test Labs Arm Template Properties Example
+  name: Azure DevTest Labs Arm Template Properties Example
   slug: azure-test-labs-arm-template-properties-example
 - key_count: 3
-  name: Azure Test Labs Artifact Deployment Status Properties Example
+  name: Azure DevTest Labs Artifact Deployment Status Properties Example
   slug: azure-test-labs-artifact-deployment-status-properties-example
 - key_count: 3
-  name: Azure Test Labs Artifact Deployment Status Properties Fragment Example
+  name: Azure DevTest Labs Artifact Deployment Status Properties Fragment Example
   slug: azure-test-labs-artifact-deployment-status-properties-fragment-example
 - key_count: 0
-  name: Azure Test Labs Artifact Example
+  name: Azure DevTest Labs Artifact Example
   slug: azure-test-labs-artifact-example
 - key_count: 7
-  name: Azure Test Labs Artifact Install Properties Example
+  name: Azure DevTest Labs Artifact Install Properties Example
   slug: azure-test-labs-artifact-install-properties-example
 - key_count: 7
-  name: Azure Test Labs Artifact Install Properties Fragment Example
+  name: Azure DevTest Labs Artifact Install Properties Fragment Example
   slug: azure-test-labs-artifact-install-properties-fragment-example
 - key_count: 2
-  name: Azure Test Labs Artifact List Example
+  name: Azure DevTest Labs Artifact List Example
   slug: azure-test-labs-artifact-list-example
 - key_count: 2
-  name: Azure Test Labs Artifact Parameter Properties Example
+  name: Azure DevTest Labs Artifact Parameter Properties Example
   slug: azure-test-labs-artifact-parameter-properties-example
 - key_count: 2
-  name: Azure Test Labs Artifact Parameter Properties Fragment Example
+  name: Azure DevTest Labs Artifact Parameter Properties Fragment Example
   slug: azure-test-labs-artifact-parameter-properties-fragment-example
 - key_count: 8
-  name: Azure Test Labs Artifact Properties Example
+  name: Azure DevTest Labs Artifact Properties Example
   slug: azure-test-labs-artifact-properties-example
 - key_count: 0
-  name: Azure Test Labs Artifact Source Example
+  name: Azure DevTest Labs Artifact Source Example
   slug: azure-test-labs-artifact-source-example
 - key_count: 0
-  name: Azure Test Labs Artifact Source Fragment Example
+  name: Azure DevTest Labs Artifact Source Fragment Example
   slug: azure-test-labs-artifact-source-fragment-example
 - key_count: 2
-  name: Azure Test Labs Artifact Source List Example
+  name: Azure DevTest Labs Artifact Source List Example
   slug: azure-test-labs-artifact-source-list-example
 - key_count: 11
-  name: Azure Test Labs Artifact Source Properties Example
+  name: Azure DevTest Labs Artifact Source Properties Example
   slug: azure-test-labs-artifact-source-properties-example
 - key_count: 8
-  name: Azure Test Labs Artifact Source Properties Fragment Example
+  name: Azure DevTest Labs Artifact Source Properties Fragment Example
   slug: azure-test-labs-artifact-source-properties-fragment-example
 - key_count: 1
-  name: Azure Test Labs Attach Disk Properties Example
+  name: Azure DevTest Labs Attach Disk Properties Example
   slug: azure-test-labs-attach-disk-properties-example
 - key_count: 3
-  name: Azure Test Labs Attach New Data Disk Options Example
+  name: Azure DevTest Labs Attach New Data Disk Options Example
   slug: azure-test-labs-attach-new-data-disk-options-example
 - key_count: 3
-  name: Azure Test Labs Attach New Data Disk Options Fragment Example
+  name: Azure DevTest Labs Attach New Data Disk Options Fragment Example
   slug: azure-test-labs-attach-new-data-disk-options-fragment-example
 - key_count: 1
-  name: Azure Test Labs Bulk Creation Parameters Example
+  name: Azure DevTest Labs Bulk Creation Parameters Example
   slug: azure-test-labs-bulk-creation-parameters-example
 - key_count: 1
-  name: Azure Test Labs Bulk Creation Parameters Fragment Example
+  name: Azure DevTest Labs Bulk Creation Parameters Fragment Example
   slug: azure-test-labs-bulk-creation-parameters-fragment-example
 finops:
 - has_sources: false
   method: generated
-  name: Azure Test Labs Finops
+  name: Azure DevTest Labs Finops
   primary_unit: request
   service_category: API
   slug: azure-test-labs-finops
@@ -822,94 +852,94 @@ json_schemas:
   property_count: 6
   slug: azure-test-labs-virtual-network
 json_structures:
-- name: Azure Test Labs Applicable Schedule Fragment Structure
+- name: Azure DevTest Labs Applicable Schedule Fragment Structure
   property_count: 1
   slug: azure-test-labs-applicable-schedule-fragment-structure
-- name: Azure Test Labs Applicable Schedule Properties Fragment Structure
+- name: Azure DevTest Labs Applicable Schedule Properties Fragment Structure
   property_count: 2
   slug: azure-test-labs-applicable-schedule-properties-fragment-structure
-- name: Azure Test Labs Applicable Schedule Properties Structure
+- name: Azure DevTest Labs Applicable Schedule Properties Structure
   property_count: 2
   slug: azure-test-labs-applicable-schedule-properties-structure
-- name: Azure Test Labs Applicable Schedule Structure
+- name: Azure DevTest Labs Applicable Schedule Structure
   property_count: 1
   slug: azure-test-labs-applicable-schedule-structure
-- name: Azure Test Labs Apply Artifacts Request Structure
+- name: Azure DevTest Labs Apply Artifacts Request Structure
   property_count: 1
   slug: azure-test-labs-apply-artifacts-request-structure
-- name: Azure Test Labs Arm Template Info Structure
+- name: Azure DevTest Labs Arm Template Info Structure
   property_count: 2
   slug: azure-test-labs-arm-template-info-structure
-- name: Azure Test Labs Arm Template List Structure
+- name: Azure DevTest Labs Arm Template List Structure
   property_count: 2
   slug: azure-test-labs-arm-template-list-structure
-- name: Azure Test Labs Arm Template Parameter Properties Fragment Structure
+- name: Azure DevTest Labs Arm Template Parameter Properties Fragment Structure
   property_count: 2
   slug: azure-test-labs-arm-template-parameter-properties-fragment-structure
-- name: Azure Test Labs Arm Template Parameter Properties Structure
+- name: Azure DevTest Labs Arm Template Parameter Properties Structure
   property_count: 2
   slug: azure-test-labs-arm-template-parameter-properties-structure
-- name: Azure Test Labs Arm Template Properties Structure
+- name: Azure DevTest Labs Arm Template Properties Structure
   property_count: 8
   slug: azure-test-labs-arm-template-properties-structure
-- name: Azure Test Labs Arm Template Structure
+- name: Azure DevTest Labs Arm Template Structure
   property_count: 1
   slug: azure-test-labs-arm-template-structure
-- name: Azure Test Labs Artifact Deployment Status Properties Fragment Structure
+- name: Azure DevTest Labs Artifact Deployment Status Properties Fragment Structure
   property_count: 3
   slug: azure-test-labs-artifact-deployment-status-properties-fragment-structure
-- name: Azure Test Labs Artifact Deployment Status Properties Structure
+- name: Azure DevTest Labs Artifact Deployment Status Properties Structure
   property_count: 3
   slug: azure-test-labs-artifact-deployment-status-properties-structure
-- name: Azure Test Labs Artifact Install Properties Fragment Structure
+- name: Azure DevTest Labs Artifact Install Properties Fragment Structure
   property_count: 7
   slug: azure-test-labs-artifact-install-properties-fragment-structure
-- name: Azure Test Labs Artifact Install Properties Structure
+- name: Azure DevTest Labs Artifact Install Properties Structure
   property_count: 7
   slug: azure-test-labs-artifact-install-properties-structure
-- name: Azure Test Labs Artifact List Structure
+- name: Azure DevTest Labs Artifact List Structure
   property_count: 2
   slug: azure-test-labs-artifact-list-structure
-- name: Azure Test Labs Artifact Parameter Properties Fragment Structure
+- name: Azure DevTest Labs Artifact Parameter Properties Fragment Structure
   property_count: 2
   slug: azure-test-labs-artifact-parameter-properties-fragment-structure
-- name: Azure Test Labs Artifact Parameter Properties Structure
+- name: Azure DevTest Labs Artifact Parameter Properties Structure
   property_count: 2
   slug: azure-test-labs-artifact-parameter-properties-structure
-- name: Azure Test Labs Artifact Properties Structure
+- name: Azure DevTest Labs Artifact Properties Structure
   property_count: 8
   slug: azure-test-labs-artifact-properties-structure
-- name: Azure Test Labs Artifact Source Fragment Structure
+- name: Azure DevTest Labs Artifact Source Fragment Structure
   property_count: 1
   slug: azure-test-labs-artifact-source-fragment-structure
-- name: Azure Test Labs Artifact Source List Structure
+- name: Azure DevTest Labs Artifact Source List Structure
   property_count: 2
   slug: azure-test-labs-artifact-source-list-structure
-- name: Azure Test Labs Artifact Source Properties Fragment Structure
+- name: Azure DevTest Labs Artifact Source Properties Fragment Structure
   property_count: 8
   slug: azure-test-labs-artifact-source-properties-fragment-structure
-- name: Azure Test Labs Artifact Source Properties Structure
+- name: Azure DevTest Labs Artifact Source Properties Structure
   property_count: 11
   slug: azure-test-labs-artifact-source-properties-structure
-- name: Azure Test Labs Artifact Source Structure
+- name: Azure DevTest Labs Artifact Source Structure
   property_count: 1
   slug: azure-test-labs-artifact-source-structure
-- name: Azure Test Labs Artifact Structure
+- name: Azure DevTest Labs Artifact Structure
   property_count: 1
   slug: azure-test-labs-artifact-structure
-- name: Azure Test Labs Attach Disk Properties Structure
+- name: Azure DevTest Labs Attach Disk Properties Structure
   property_count: 1
   slug: azure-test-labs-attach-disk-properties-structure
-- name: Azure Test Labs Attach New Data Disk Options Fragment Structure
+- name: Azure DevTest Labs Attach New Data Disk Options Fragment Structure
   property_count: 3
   slug: azure-test-labs-attach-new-data-disk-options-fragment-structure
-- name: Azure Test Labs Attach New Data Disk Options Structure
+- name: Azure DevTest Labs Attach New Data Disk Options Structure
   property_count: 3
   slug: azure-test-labs-attach-new-data-disk-options-structure
-- name: Azure Test Labs Bulk Creation Parameters Fragment Structure
+- name: Azure DevTest Labs Bulk Creation Parameters Fragment Structure
   property_count: 1
   slug: azure-test-labs-bulk-creation-parameters-fragment-structure
-- name: Azure Test Labs Bulk Creation Parameters Structure
+- name: Azure DevTest Labs Bulk Creation Parameters Structure
   property_count: 1
   slug: azure-test-labs-bulk-creation-parameters-structure
 jsonld:
@@ -922,21 +952,21 @@ modified: '2026-09-16'
 name: Azure DevTest Labs
 nav: Providers
 network: true
-overview: 'Azure DevTest Labs publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including ArmTemplates API, Artifacts API, ArtifactSources API, and 22 more. Tagged areas include Microsoft Azure, Development, Infrastructure, Labs, and Testing.
+overview: 'Azure DevTest Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including ArmTemplates API, Artifacts API, ArtifactSources API, and 22 more. Tagged areas include Microsoft Azure, Development, Infrastructure, Labs, and Testing.
 
 
   The Azure DevTest Labs catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Azure DevTest Labs'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 24 more developer resources.'
+  Azure DevTest Labs'' developer surface includes pricing, changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, and 29 more developer resources.'
 plans:
-- name: Azure Test Labs Plans Pricing
+- name: Azure DevTest Labs Plans Pricing
   plan_count: 3
   slug: azure-test-labs-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Azure Test Labs Rate Limits
+  name: Azure DevTest Labs Rate Limits
   slug: azure-test-labs-rate-limits
 rules:
 - authorship: generated
@@ -951,13 +981,13 @@ rules:
     warn: 3
   slug: azure-test-labs-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Azure DevTest Labs API Rules
-  rule_count: 55
+  rule_count: 58
   severity_counts:
-    error: 49
+    error: 52
     hint: 0
     info: 2
     warn: 4
@@ -975,46 +1005,63 @@ rules:
     warn: 8
   slug: azure-test-labs-spectral-rules
 scopes:
-- name: Azure Test Labs Scopes
+- name: Azure DevTest Labs Scopes
   scope_count: 1
   slug: azure-test-labs-scopes
   summary_line: 1 scope · implicit
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.31
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 63.7
+    contract_quality: 61.4
     developer_ergonomics: 58.3
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 47.2
+    operational_transparency: 50.0
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 25
+      marker_coverage: 1.9
+      total: 53
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1022,13 +1069,17 @@ score:
 screenshot: https://apis.io/screenshots/azure-test-labs/azure-test-labs-2026-06-20T172912.png
 security:
 - kind: authentication
-  name: Azure Test Labs Authentication
+  name: Azure DevTest Labs Authentication
   slug: azure-test-labs-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Azure Test Labs Domain Security
+  name: Azure DevTest Labs Domain Security
   slug: azure-test-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Azure DevTest Labs Vulnerability Disclosure
+  slug: azure-test-labs-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: azure-test-labs
 tags:
 - Microsoft Azure

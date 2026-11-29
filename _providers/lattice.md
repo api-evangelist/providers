@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,56 +59,165 @@ apis:
   baseurl_source: declared
   description: Retrieve competencies
   name: Lattice Competencies API
+  phrasing_intents:
+  - id: getCompetency
+    intent: Get a competency
+    question: How do I look up one competency by its ID?
+  phrasing_ops: 1
   slug: lattice-competencies-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Manage and retrieve department records
   name: Lattice Departments API
+  phrasing_intents:
+  - id: listDepartments
+    intent: List departments
+    question: What departments exist in our company?
+  - id: getDepartment
+    intent: Get a department
+    question: How do I look up one department by ID?
+  phrasing_ops: 2
   slug: lattice-departments-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Retrieve continuous feedback
   name: Lattice Feedbacks API
+  phrasing_intents:
+  - id: listFeedbacks
+    intent: List continuous feedback
+    question: What continuous feedback have people left on me?
+  - id: getFeedback
+    intent: Get a continuous feedback item
+    question: Can I read one feedback item by its ID?
+  phrasing_ops: 2
   slug: lattice-feedbacks-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Create and retrieve goal progress updates
   name: Lattice Goal Updates API
+  phrasing_intents:
+  - id: getGoalUpdates
+    intent: List progress updates on a goal
+    question: How do I see the progress updates a team member has posted on a goal?
+  - id: createGoalUpdate
+    intent: Post a progress update on a goal
+    question: How do I record progress on a goal?
+  - id: getAllGoalUpdates
+    intent: List progress updates across all goals
+    question: Can I see every progress update across all goals in one list?
+  phrasing_ops: 3
   slug: lattice-goal-updates-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Create, read, and update goals and OKRs
   name: Lattice Goals API
+  phrasing_intents:
+  - id: listGoals
+    intent: List goals
+    question: Which goals exist in Lattice?
+  - id: createGoal
+    intent: Create a goal
+    question: How do I create a new goal for a team?
+  - id: getGoal
+    intent: Get a goal
+    question: What are the details of a specific goal?
+  - id: updateGoal
+    intent: Update a goal
+    question: How do I change a goal's due date or owners?
+  - id: listUserGoals
+    intent: List a user's goals
+    question: What goals does a particular employee have?
+  phrasing_ops: 5
   slug: lattice-goals-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Retrieve information about the authenticated user
   name: Lattice Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the user behind my API token
+    question: Which user does my current API token belong to?
+  phrasing_ops: 1
   slug: lattice-me-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Manage performance review cycles
   name: Lattice Review Cycles API
+  phrasing_intents:
+  - id: listReviewCycles
+    intent: List performance review cycles
+    question: Which performance review cycles exist in Lattice?
+  - id: getReviewCycle
+    intent: Get a performance review cycle
+    question: How do I look up one review cycle by ID?
+  phrasing_ops: 2
   slug: lattice-review-cycles-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Manage reviewees within a review cycle
   name: Lattice Reviewees API
+  phrasing_intents:
+  - id: listReviewCycleReviewees
+    intent: List reviewees in a review cycle
+    question: Who is on a given review cycle?
+  phrasing_ops: 1
   slug: lattice-reviewees-api
-- baseURL: https://api.latticehq.com/v1
-  baseurl_source: declared
+- baseURL: https://api.latticehq.com/v2
+  baseurl_source: contract
   description: Create, update, and submit performance reviews (v2)
   name: Lattice Reviews API
+  phrasing_intents:
+  - id: createDraftReview
+    intent: Save draft responses for a review
+    question: How do I save answers for a review before submitting it?
+  - id: submitReview
+    intent: Submit a drafted review
+    question: How do I submit a review that's still in draft?
+  - id: updateDraftReview
+    intent: Update a draft review
+    question: Can I change answers on a review that's still a draft?
+  - id: listReviewCycleReviews
+    intent: List reviews in a review cycle
+    question: Which reviews are part of a given review cycle?
+  - id: listRevieweeReviews
+    intent: List reviews for a reviewee
+    question: What reviews has a particular employee received?
+  phrasing_ops: 5
   slug: lattice-reviews-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Retrieve tags used across goals and feedback
   name: Lattice Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List all tags
+    question: What tags are defined in my Lattice instance?
+  - id: getTag
+    intent: Get a tag by ID
+    question: How do I look up one tag by its ID?
+  phrasing_ops: 2
   slug: lattice-tags-api
 - baseURL: https://api.latticehq.com/v1
   baseurl_source: declared
   description: Manage and retrieve user records
   name: Lattice Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the talent system
+    question: Who are the active users in our talent system?
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up one user's profile by ID?
+  - id: listUserDirectReports
+    intent: List a user's direct reports
+    question: Who reports directly to a given user?
+  - id: listUserTasks
+    intent: List tasks assigned to a user
+    question: What tasks are assigned to a specific user?
+  - id: listUserCustomAttributes
+    intent: List custom attributes for a user
+    question: What custom attribute values are set on a user?
+  phrasing_ops: 5
   slug: lattice-users-api
 artifact_total: 34
 collections:
@@ -282,11 +395,11 @@ jsonld:
   property_count: 28
   slug: lattice-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Lattice
 nav: Providers
 network: true
-overview: 'Lattice publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Competencies API, Departments API, Feedbacks API, and 8 more. Tagged areas include Human Resources, People Management, Performance Management, OKRs, and Goals.
+overview: 'Lattice publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Competencies API, Departments API, Feedbacks API, and 8 more. Tagged areas include Human Resources, People Management, Performance Management, OKRs, and Goals.
 
 
   The Lattice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -297,7 +410,7 @@ plans:
 - name: Lattice Plans Pricing
   plan_count: 6
   slug: lattice-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Lattice Rate Limits
@@ -317,22 +430,45 @@ rules:
 score:
   band: thin
   composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.47
+      facet: regulatory
+      mean: 18.8
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 23.5
-    contract_quality: 62.2
+    contract_quality: 67.7
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 36.0
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -345,9 +481,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

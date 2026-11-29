@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 14
@@ -51,21 +55,104 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Tesla — 1 operation(s) for authentication.
   name: Tesla Authentication API
+  phrasing_intents:
+  - id: CreateOauthToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Tesla API?
+  phrasing_ops: 1
   slug: tesla-authentication-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: The Media Control API from Tesla — 8 operation(s) for media control.
   name: Tesla Media Control API
+  phrasing_intents:
+  - id: MediaTogglePlayback
+    intent: Pause or play media
+    question: How do I pause or resume the music in my Tesla?
+  - id: MediaNextTrack
+    intent: Skip to the next track
+    question: How do I skip to the next song in the car?
+  - id: MediaPrevTrack
+    intent: Go back to the previous track
+    question: How do I go back to the previous song in the car?
+  - id: MediaNextFavorite
+    intent: Play the next favorite
+    question: How do I play the next saved favorite in the car?
+  - id: MediaPrevFavorite
+    intent: Play the previous favorite
+    question: How do I play the previous saved favorite in the car?
+  - id: MediaVolumeUp
+    intent: Turn up the car's volume
+    question: How do I increase the volume in my Tesla?
+  - id: MediaVolumeDown
+    intent: Turn down the car's volume
+    question: How do I lower the volume in my Tesla?
+  - id: MediaAdjustVolume
+    intent: Set the car's volume level
+    question: How do I set the car's media volume to a specific level?
+  phrasing_ops: 8
   slug: tesla-media-control-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: The Vehicle Commands API from Tesla — 45 operation(s) for vehicle commands.
   name: Tesla Vehicle Commands API
+  phrasing_intents:
+  - id: WakeUpVehicle
+    intent: Wake up the car from sleep
+    question: How do I wake up a Tesla that's in sleep mode?
+  - id: WakeUpVehicleCommand
+    intent: Wake up the car using the command endpoint
+    question: Is there a command endpoint that wakes up the car?
+  - id: ToggleValetMode
+    intent: Turn valet mode on or off
+    question: How do I enable valet mode so valets can't use Bluetooth or Wifi?
+  - id: ResetValetPin
+    intent: Reset the valet PIN
+    question: How do I clear the valet PIN if I forgot it?
+  - id: OpenChargePort
+    intent: Open the charge port
+    question: How do I open the charge port to plug in?
+  - id: CloseChargePort
+    intent: Close the charge port
+    question: How do I close the charge port door after charging?
+  - id: SendStandardChargeLimit
+    intent: Set charge limit to standard (90%)
+    question: How do I set the charge limit back to standard instead of max range?
+  - id: SetMaxChargeLimit
+    intent: Set charge limit to max range (100%)
+    question: How do I charge the car to 100% for a long trip?
+  phrasing_ops: 45
   slug: tesla-vehicle-commands-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: The Vehicles API from Tesla — 11 operation(s) for vehicles.
   name: Tesla Vehicles API
+  phrasing_intents:
+  - id: GetVehicles
+    intent: List my vehicles
+    question: Which Tesla vehicles do I own, including ones still in transit?
+  - id: GetVehicle
+    intent: Get a vehicle
+    question: What are the details of one specific car I own?
+  - id: GetVehicleMobileEnabled
+    intent: Check mobile access for a car
+    question: Is mobile access enabled for one of my vehicles?
+  - id: GetVehicleChargeState
+    intent: Get a car's battery charge state
+    question: What is the current charge level of one of my vehicles?
+  - id: GetVehicleClimateState
+    intent: Get a car's climate and temperature
+    question: What is the inside temperature of one of my vehicles?
+  - id: GetVehicleDriveState
+    intent: Get a car's driving and position state
+    question: Where is one of my vehicles currently parked?
+  - id: GetVehilceGuiSettings
+    intent: Get a car's GUI settings
+    question: What unit format and range display does one of my vehicles use?
+  - id: GetVehicleState
+    intent: Get a car's physical state
+    question: Which doors are open on one of my vehicles?
+  phrasing_ops: 11
   slug: tesla-vehicles-api
 artifact_total: 20
 collections:
@@ -205,7 +292,7 @@ modified: '2026-05-19'
 name: Tesla
 nav: Providers
 network: true
-overview: 'Tesla publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Media Control API, Vehicle Commands API, and 1 more. Tagged areas include Automobiles, Cars, Vehicles, Electric Vehicles, and Energy.
+overview: 'Tesla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Media Control API, Vehicle Commands API, and 1 more. Tagged areas include Automobiles, Cars, Vehicles, Electric Vehicles, and Energy.
 
 
   The Tesla catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -216,7 +303,7 @@ plans:
 - name: Tesla Plans Pricing
   plan_count: 3
   slug: tesla-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Tesla Rate Limits
@@ -247,9 +334,31 @@ rules:
   slug: tesla-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.85
+      facet: regulatory
+      mean: 13.2
+      score: 18.9
+      weight: 0.15
+    - against: base
+      contribution: -1.13
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -257,12 +366,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.5
+    contract_quality: 52.9
     developer_ergonomics: 42.9
-    discoverability: 76.8
-    operational_transparency: 39.5
+    discoverability: 69.6
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +380,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 35.5
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -285,8 +394,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 18.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

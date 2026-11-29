@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Td Synnex Agentic Access
+  name: TD SYNNEX Agentic Access
   operation_count: 34
   slug: td-synnex-agentic-access
   summary_line: 34 operations · 14 acting
@@ -221,15 +225,15 @@ created: '2026-03-24'
 description: TD SYNNEX is one of the world's largest IT distributors and solutions aggregators, serving over 150,000 resellers, retailers, and other customers in more than 100 countries. The company provides technology distribution, integration, and solutions services. TD SYNNEX offers the StreamOne Ion platform with REST APIs that enable partners to manage cloud subscriptions, customers, orders, and billing through a unified interface supporting multiple cloud vendors. Named NVIDIA EMEA Distributor of the Year 2026.
 examples:
 - key_count: 2
-  name: Td Synnex Create Customer Example
+  name: TD SYNNEX Create Customer Example
   slug: td-synnex-create-customer-example
 - key_count: 2
-  name: Td Synnex Create Order Example
+  name: TD SYNNEX Create Order Example
   slug: td-synnex-create-order-example
 finops:
 - has_sources: true
   method: generated
-  name: Td Synnex Finops
+  name: TD SYNNEX Finops
   primary_unit: ''
   service_category: Technology Distribution
   slug: td-synnex-finops
@@ -243,7 +247,7 @@ json_schemas:
   property_count: 9
   slug: td-synnex-order
 json_structures:
-- name: Td Synnex Customer Structure
+- name: TD SYNNEX Customer Structure
   property_count: 0
   slug: td-synnex-customer-structure
 jsonld:
@@ -256,7 +260,7 @@ modified: '2026-05-19'
 name: TD SYNNEX
 nav: Providers
 network: true
-overview: 'TD SYNNEX publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Cart Items API, Carts API, and 7 more. Tagged areas include Technology Distribution, IT Distribution, Cloud, Reseller, and StreamOne.
+overview: 'TD SYNNEX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Cart Items API, Carts API, and 7 more. Tagged areas include Technology Distribution, IT Distribution, Cloud, Reseller, and Stream One.
 
 
   The TD SYNNEX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -264,13 +268,13 @@ overview: 'TD SYNNEX publishes 10 API contracts indexed on the [APIs.io](https:/
 
   TD SYNNEX''s developer surface includes authentication, documentation, developer portal, and 15 more developer resources.'
 plans:
-- name: Td Synnex Plans Pricing
+- name: TD SYNNEX Plans Pricing
   plan_count: 1
   slug: td-synnex-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Td Synnex Rate Limits
+  name: TD SYNNEX Rate Limits
   slug: td-synnex-rate-limits
 rules:
 - authorship: generated
@@ -297,13 +301,30 @@ rules:
     warn: 9
   slug: td-synnex-rules
 scopes:
-- name: Td Synnex Scopes
+- name: TD SYNNEX Scopes
   scope_count: 2
   slug: td-synnex-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: thin
-  composite: 32.8
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.01
   coverage:
     artifact_dirs: 22
     catalog_earned: 58.0
@@ -313,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 56.0
+    contract_quality: 61.3
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 32.8
+    operational_transparency: 4.8
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     contracts:
@@ -332,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -342,11 +363,11 @@ score:
 screenshot: https://apis.io/screenshots/td-synnex/td-synnex-2026-06-20T194950.png
 security:
 - kind: authentication
-  name: Td Synnex Authentication
+  name: TD SYNNEX Authentication
   slug: td-synnex-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Td Synnex Domain Security
+  name: TD SYNNEX Domain Security
   slug: td-synnex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: td-synnex
@@ -355,7 +376,7 @@ tags:
 - IT Distribution
 - Cloud
 - Reseller
-- StreamOne
+- Stream One
 - Fortune 100
 - B2B
 website: https://www.tdsynnex.com/na/us/

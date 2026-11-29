@@ -26,7 +26,7 @@ name: Labrys Biologics
 nav: Providers
 network: true
 overview: Labrys Biologics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Therapeutics.
-random_paper: 21
+random_paper: 15
 security:
 - kind: domain-security
   name: Labrys Biologics Domain Security

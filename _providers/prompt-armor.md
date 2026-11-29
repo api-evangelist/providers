@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Prompt Armor Agentic Access
+  name: PromptArmor Agentic Access
   operation_count: 3
   slug: prompt-armor-agentic-access
   summary_line: 3 operations · 3 acting
@@ -134,7 +138,7 @@ description: PromptArmor (YC W24) is an LLM application security platform that d
 finops:
 - has_sources: true
   method: generated
-  name: Prompt Armor Finops
+  name: PromptArmor Finops
   primary_unit: ''
   service_category: Security
   slug: prompt-armor-finops
@@ -145,7 +149,7 @@ modified: '2026-06-20'
 name: PromptArmor
 nav: Providers
 network: true
-overview: 'PromptArmor publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Analyze API and Content Check API. Tagged areas include Artificial Intelligence, LLM, Security, Prompt Injection, and Threat Detection.
+overview: 'PromptArmor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Analyze API and Content Check API. Tagged areas include Artificial Intelligence, LLM, Security, Prompt Injection, and Threat Detection.
 
 
   The PromptArmor catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -153,13 +157,13 @@ overview: 'PromptArmor publishes 2 API contracts indexed on the [APIs.io](https:
 
   PromptArmor''s developer surface includes pricing, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Prompt Armor Plans Pricing
+- name: PromptArmor Plans Pricing
   plan_count: 2
   slug: prompt-armor-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Prompt Armor Rate Limits
+  name: PromptArmor Rate Limits
   slug: prompt-armor-rate-limits
 rules:
 - authorship: generated
@@ -176,7 +180,24 @@ rules:
   slug: prompt-armor-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.36
   coverage:
     artifact_dirs: 14
     catalog_earned: 51.5
@@ -184,15 +205,15 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 32.9
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -206,8 +227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -215,15 +236,15 @@ score:
 screenshot: https://apis.io/screenshots/prompt-armor/prompt-armor-2026-06-20T192253.png
 security:
 - kind: authentication
-  name: Prompt Armor Authentication
+  name: PromptArmor Authentication
   slug: prompt-armor-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Prompt Armor Domain Security
+  name: PromptArmor Domain Security
   slug: prompt-armor-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Prompt Armor Vulnerability Disclosure
+  name: PromptArmor Vulnerability Disclosure
   slug: prompt-armor-vulnerability-disclosure
   summary_line: no policy recorded
 slug: prompt-armor

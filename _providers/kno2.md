@@ -15,33 +15,38 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -269,6 +274,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/kno2-process-inbound-message.md
+- group: commercial
+  href: https://artifacts.apis.io/kno2/terms/kno2-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kno2-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kno2/privacy/kno2-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kno2-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kno2/eligibility/kno2-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kno2-eligibility.yml
 created: '2026-07-12'
 description: Kno2 provides Interoperability as a Service for healthcare - a single Communication API to SEND, RECEIVE, and FIND patient information across the healthcare ecosystem. One connection reaches Direct Secure Messaging, clinical document exchange, HL7 FHIR resources, HL7 V2.x, cloud fax, and national record location and retrieval through Kno2's private network, Carequality, eHealth Exchange, and TEFCA (Kno2 is a federally designated QHIN). API access is partner/enterprise gated - integrators are provisioned a per-subscription tenant host with OAuth2 client-credentials keys and an IP allowlist; a staging sandbox is available through the Kno2 Developer Program.
 finops:
@@ -285,18 +305,18 @@ modified: '2026-08-14'
 name: Kno2
 nav: Providers
 network: true
-overview: 'Kno2 publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Authentication API, Directory API, and 4 more. Tagged areas include Interoperability, Clinical Records, Health Information Exchange, Direct Secure Messaging, and FHIR.
+overview: 'Kno2 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Attachments API, Authentication API, Directory API, and 4 more. Tagged areas include Interoperability, Clinical Records, Health Information Exchange, Direct Secure Messaging, and FHIR.
 
 
   The Kno2 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kno2''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, and 30 more developer resources.'
+  Kno2''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, and 33 more developer resources.'
 plans:
 - name: Kno2 Plans Pricing
   plan_count: 2
   slug: kno2-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Kno2 Rate Limits
@@ -316,23 +336,40 @@ rules:
   slug: kno2-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.06
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 28.7
     contract_governance: 18.2
-    contract_quality: 50.9
+    contract_quality: 56.4
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 37.8
+    operational_transparency: 26.2
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +389,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

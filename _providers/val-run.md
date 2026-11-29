@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A2A JSON-RPC 2.0 endpoint for the Relay agent, deployed as a Val Town val. GET on the root returns a plain-text banner naming the methods it accepts (SendMessage, GetTask, GetExtendedAgentCard, Cancel
@@ -91,22 +95,33 @@ modified: '2026-10-06'
 name: Relay
 nav: Providers
 network: true
-overview: 'Relay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, A2A, Human-in-the-Loop, and Physical Tasks.
+overview: 'Relay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, A2A, Human-in-the-loop, and Physical Tasks.
 
 
   Relay''s developer surface includes engineering blog, authentication, and 6 more developer resources.'
 plans:
-- name: Val Run Plans Pricing
+- name: Relay Plans Pricing
   plan_count: 0
   slug: val-run-plans-pricing
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Val Run Rate Limits
+  name: Relay Rate Limits
   slug: val-run-rate-limits
 score:
   band: emerging
-  composite: 13.8
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 14.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.48
   coverage:
     artifact_dirs: 13
     catalog_earned: 45.0
@@ -121,8 +136,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 13.8
+    operational_transparency: 19.0
+  previous_composite: 13.5
   provenance:
     conformance: first-party
   regulatory:
@@ -131,8 +146,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/val-run/val-run-2026-10-11T131546.png
 security:
 - kind: authentication
-  name: Val Run Authentication
+  name: Relay Authentication
   slug: val-run-authentication
   summary_line: none · 0 schemes
 slug: val-run
@@ -149,9 +164,9 @@ tags:
 - Company
 - AI Agents
 - A2A
-- Human-in-the-Loop
+- Human-in-the-loop
 - Physical Tasks
 - Errands
-- Agent Network
+- Agent network
 website: https://ilands.ai/agent/347141161644724224
 ---

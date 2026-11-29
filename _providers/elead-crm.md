@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Elead Crm Agentic Access
+  name: Elead Agentic Access
   operation_count: 14
   slug: elead-crm-agentic-access
   summary_line: 14 operations · 6 acting
@@ -138,7 +142,7 @@ description: Elead (eLEAD / Elead CRM) is an automotive dealership CRM for sales
 finops:
 - has_sources: true
   method: generated
-  name: Elead Crm Finops
+  name: Elead Finops
   primary_unit: ''
   service_category: CRM and Sales
   slug: elead-crm-finops
@@ -149,7 +153,7 @@ modified: '2026-07-10'
 name: Elead
 nav: Providers
 network: true
-overview: 'Elead publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Customers API, Opportunities API, and 1 more. Tagged areas include CRM, Automotive, Dealership, Sales, and Leads.
+overview: 'Elead publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Activities API, Customers API, Opportunities API, and 1 more. Tagged areas include CRM, Automotive, Dealership, Sales, and Leads.
 
 
   The Elead catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -157,13 +161,13 @@ overview: 'Elead publishes 4 API contracts indexed on the [APIs.io](https://apis
 
   Elead''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Elead Crm Plans Pricing
+- name: Elead Plans Pricing
   plan_count: 2
   slug: elead-crm-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Elead Crm Rate Limits
+  name: Elead Rate Limits
   slug: elead-crm-rate-limits
 rules:
 - authorship: generated
@@ -180,7 +184,24 @@ rules:
   slug: elead-crm-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 26.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.48
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.5
@@ -190,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 45.5
+    contract_quality: 49.5
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 28.7
+    operational_transparency: 7.1
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     contracts:
@@ -209,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -219,11 +240,11 @@ score:
 screenshot: https://apis.io/screenshots/elead-crm/elead-crm-2026-07-25T213057.png
 security:
 - kind: authentication
-  name: Elead Crm Authentication
+  name: Elead Authentication
   slug: elead-crm-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Elead Crm Domain Security
+  name: Elead Domain Security
   slug: elead-crm-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: elead-crm

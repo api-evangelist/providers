@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The public OpenID Connect / OAuth 2.0 identity surface that fronts the LightForce Doctor Portal. Published as a live OIDC discovery document at id.lightforceortho.com/.well-known/openid-configuration,
@@ -122,6 +126,31 @@ common:
   title: ''
   type: Packages
   url: packages/lightforce-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightforce/terms/lightforce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightforce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightforce/privacy/lightforce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightforce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightforce/compliance/lightforce-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightforce-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightforce/eligibility/lightforce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightforce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightforce/data-license/lightforce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightforce-data-license.yml
 created: '2026-07-17'
 description: 'LightForce Orthodontics, Inc. is a Boston-area medical device and digital manufacturing company that produces "generative braces" — fully customized, 3D-printed orthodontic brackets and indirect bonding trays generated from each patient''s own tooth anatomy and the treating orthodontist''s digital treatment plan. Doctors submit intraoral scans and treatment plans through the LightForce Doctor Portal, LightForce designs and 3D-prints patient-specific LightBracket ceramic and metal appliances, and ships custom IDB trays back to the practice. The company operates as a HIPAA-covered digital workflow: no public developer API or developer portal is published, but the Doctor Portal is fronted by a public OpenID Connect identity surface at id.lightforceortho.com. Backed by Matrix Partners, Kleiner Perkins, and others.'
 image: https://cdn.prod.website-files.com/69aec45d4fb611242f119860/69e28a19a4f73f9aaab7e1f9_fav-lightforce%20256.png
@@ -133,18 +162,29 @@ network: true
 overview: 'Lightforce is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Orthodontics, Dentistry, and Medical Devices.
 
 
-  Lightforce''s developer surface includes support, engineering blog, signup flow, authentication, and 13 more developer resources.'
-random_paper: 7
+  Lightforce''s developer surface includes support, engineering blog, signup flow, authentication, and 18 more developer resources.'
+random_paper: 23
 scopes:
 - name: Lightforce Scopes
   scope_count: 14
   slug: lightforce-scopes
   summary_line: 14 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 24.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.13
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -152,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 25.8
+    operational_transparency: 4.8
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +210,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

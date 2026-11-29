@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Read-only HTTP API returning the latest stETH staking APR and a 7-day simple moving average APR. Used by integrators, dashboards, and DeFi protocols to display Lido's current annualized yield. The Lid
@@ -364,14 +368,14 @@ modified: '2026-05-24'
 name: Lido
 nav: Providers
 network: true
-overview: 'Lido publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including APR for Eth and stEth API, Estimate API, NFT API, and 9 more. Tagged areas include Liquid Staking, Ethereum, Staking, DeFi, and stETH.
+overview: 'Lido publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including APR for Eth and stEth API, Estimate API, NFT API, and 9 more. Tagged areas include Liquid Staking, Ethereum, Staking, DeFi, and stETH.
 
 
   The Lido catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Lido''s developer surface includes documentation, developer portal, engineering blog, CLI, tooling, YouTube channel, and 54 more developer resources.'
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -387,9 +391,25 @@ rules:
   slug: lido-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: -0.98
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 34.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.29
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
@@ -399,14 +419,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 39.9
+    contract_quality: 49.8
     developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 28.9
+    discoverability: 69.6
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 30.5
+  previous_composite: 33.3
   provenance:
     contracts:
       callable: 0.0
@@ -419,8 +439,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

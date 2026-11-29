@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -178,6 +182,16 @@ common:
   title: ''
   type: Blog
   url: https://qase.io/blog/
+- group: commercial
+  href: https://artifacts.apis.io/qase/terms/qase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qase-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/qase/data-license/qase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qase-data-license.yml
 created: '2026-07-11'
 description: Qase is a cloud test management platform (TestOps) for QA and engineering teams to author test cases, organize them into suites and plans, launch and complete test runs, publish automated results from CI pipelines, and track defects. The Qase TestOps API v1 is a token-authenticated REST API at https://api.qase.io/v1 covering Projects, Test Cases, Suites, Test Runs, Test Results, Defects, and Plans, with a machine-readable OpenAPI specification published on GitHub (qase-tms/specs) and pre-generated clients for PHP, Python, JavaScript/TypeScript, Java, and Go. Automation reporters use the bulk results endpoint to publish test run results directly from CI.
 finops:
@@ -194,18 +208,18 @@ modified: '2026-07-11'
 name: Qase
 nav: Providers
 network: true
-overview: 'Qase publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cases API, Defects API, Plans API, and 4 more. Tagged areas include Test Runs, Test Management, Test Cases, QA, and Testing.
+overview: 'Qase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cases API, Defects API, Plans API, and 4 more. Tagged areas include Test Runs, Test Management, Test Cases, QA, and Testing.
 
 
   The Qase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qase''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Qase''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
 plans:
 - name: Qase Plans Pricing
   plan_count: 4
   slug: qase-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Qase Rate Limits
@@ -225,26 +239,48 @@ rules:
   slug: qase-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: -1.93
+      facet: open_source
+      score: 15.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.29
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 52.0
+    contract_quality: 59.3
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
+    discoverability: 73.2
+    operational_transparency: 11.9
   open_source:
     applies: true
     score: 15.0
-  previous_composite: 25.5
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -258,8 +294,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -277,7 +313,7 @@ tags:
 - Test Cases
 - QA
 - Testing
-- TestOps
+- Test Ops
 - Test Results
 - Defects
 - Quality Assurance

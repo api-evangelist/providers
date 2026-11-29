@@ -15,40 +15,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 12
   human_in_the_loop: 0
   name: Bloomberg Buyside Enterprise Solutions Agentic Access
   operation_count: 40
   slug: bloomberg-buyside-enterprise-solutions-agentic-access
-  summary_line: 40 operations · 14 acting
+  summary_line: 40 operations · 12 acting
 api_count: 4
 apis:
 - description: Programmatic access to Bloomberg's financial data including reference data, historical pricing, corporate actions, and market data for portfolio management and analytics.
@@ -167,7 +171,7 @@ apis:
   description: Yield curve construction and management
   name: Bloomberg Buyside Enterprise Solutions Yield Curves API
   slug: bloomberg-buyside-enterprise-solutions-yield-curves-api
-artifact_total: 62
+artifact_total: 106
 collections:
 - collection_type: open
   name: Bloomberg Buyside Enterprise Solutions Bloomberg Analytics API
@@ -248,6 +252,75 @@ collections:
   name: Bloomberg Buyside Enterprise Solutions Bloomberg Portfolio API
   slug: open-bloomberg-buyside-portfolio
 common:
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/rules/bloomberg-buyside-enterprise-solutions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-buyside-enterprise-solutions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/rules/bloomberg-buyside-enterprise-solutions-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-buyside-enterprise-solutions-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/json-ld/bloomberg-buyside-enterprise-solutions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-buyside-enterprise-solutions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/json-ld/bloomberg-buyside-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-buyside-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/vocabulary/bloomberg-buyside-enterprise-solutions-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bloomberg-buyside-enterprise-solutions-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/data-model/bloomberg-buyside-enterprise-solutions-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bloomberg-buyside-enterprise-solutions-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/errors/bloomberg-buyside-enterprise-solutions-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bloomberg-buyside-enterprise-solutions-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/conformance/bloomberg-buyside-enterprise-solutions-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bloomberg-buyside-enterprise-solutions-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/well-known/bloomberg-buyside-enterprise-solutions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-buyside-enterprise-solutions-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/well-known/bloomberg-buyside-enterprise-solutions-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-buyside-enterprise-solutions-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/well-known/bloomberg-buyside-enterprise-solutions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-buyside-enterprise-solutions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/hosts/bloomberg-buyside-enterprise-solutions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-buyside-enterprise-solutions-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/vendors/bloomberg-buyside-enterprise-solutions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-buyside-enterprise-solutions-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/plans/bloomberg-buyside-enterprise-solutions-plans-pricing.yml
   title: ''
@@ -312,6 +385,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bloomberg.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/terms/bloomberg-buyside-enterprise-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-buyside-enterprise-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/eligibility/bloomberg-buyside-enterprise-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-buyside-enterprise-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/ai-preferences/bloomberg-buyside-enterprise-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-buyside-enterprise-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-buyside-enterprise-solutions/data-license/bloomberg-buyside-enterprise-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-buyside-enterprise-solutions-data-license.yml
 created: '2024-01-01'
 description: Bloomberg's enterprise solutions for buy-side firms including asset managers, hedge funds, and institutional investors, providing integrated workflows, data management, portfolio analytics, and trading capabilities.
 finops:
@@ -324,6 +417,132 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bloomberg-buyside-enterprise-solutions.png
 json_schemas:
+- name: AllocationRequest
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-allocation-request
+- name: AllocationResponse
+  property_count: 11
+  slug: bloomberg-buyside-enterprise-solutions-allocation-response
+- name: AmendOrderRequest
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-amend-order-request
+- name: AttributionResponse
+  property_count: 7
+  slug: bloomberg-buyside-enterprise-solutions-attribution-response
+- name: Benchmark
+  property_count: 6
+  slug: bloomberg-buyside-enterprise-solutions-benchmark
+- name: BlotterResponse
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-blotter-response
+- name: Broker
+  property_count: 7
+  slug: bloomberg-buyside-enterprise-solutions-broker
+- name: CashflowResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-cashflow-response
+- name: ComplianceResponse
+  property_count: 4
+  slug: bloomberg-buyside-enterprise-solutions-compliance-response
+- name: ComplianceRule
+  property_count: 7
+  slug: bloomberg-buyside-enterprise-solutions-compliance-rule
+- name: CorporateActionsRequest
+  property_count: 4
+  slug: bloomberg-buyside-enterprise-solutions-corporate-actions-request
+- name: CorporateActionsResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-corporate-actions-response
+- name: CreateOrderRequest
+  property_count: 13
+  slug: bloomberg-buyside-enterprise-solutions-create-order-request
+- name: CreatePortfolioRequest
+  property_count: 7
+  slug: bloomberg-buyside-enterprise-solutions-create-portfolio-request
+- name: DerivativePricingRequest
+  property_count: 7
+  slug: bloomberg-buyside-enterprise-solutions-derivative-pricing-request
+- name: DerivativePricingResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-derivative-pricing-response
+- name: Execution
+  property_count: 14
+  slug: bloomberg-buyside-enterprise-solutions-execution
+- name: FieldSearchResponse
+  property_count: 2
+  slug: bloomberg-buyside-enterprise-solutions-field-search-response
+- name: FixedIncomeRequest
+  property_count: 4
+  slug: bloomberg-buyside-enterprise-solutions-fixed-income-request
+- name: FixedIncomeResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-fixed-income-response
+- name: GreeksResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-greeks-response
+- name: HistoricalDataRequest
+  property_count: 9
+  slug: bloomberg-buyside-enterprise-solutions-historical-data-request
+- name: HistoricalDataResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-historical-data-response
+- name: Holding
+  property_count: 12
+  slug: bloomberg-buyside-enterprise-solutions-holding
+- name: MarketDataRequest
+  property_count: 2
+  slug: bloomberg-buyside-enterprise-solutions-market-data-request
+- name: MarketDataResponse
+  property_count: 2
+  slug: bloomberg-buyside-enterprise-solutions-market-data-response
+- name: Order
+  property_count: 21
+  slug: bloomberg-buyside-enterprise-solutions-order
+- name: PerformanceResponse
+  property_count: 11
+  slug: bloomberg-buyside-enterprise-solutions-performance-response
+- name: Portfolio
+  property_count: 13
+  slug: bloomberg-buyside-enterprise-solutions-portfolio
+- name: ReferenceDataRequest
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-reference-data-request
+- name: ReferenceDataResponse
+  property_count: 1
+  slug: bloomberg-buyside-enterprise-solutions-reference-data-response
+- name: RiskResponse
+  property_count: 10
+  slug: bloomberg-buyside-enterprise-solutions-risk-response
+- name: ScenarioRequest
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-scenario-request
+- name: ScenarioResponse
+  property_count: 6
+  slug: bloomberg-buyside-enterprise-solutions-scenario-response
+- name: SecuritySearchResponse
+  property_count: 2
+  slug: bloomberg-buyside-enterprise-solutions-security-search-response
+- name: StressScenario
+  property_count: 6
+  slug: bloomberg-buyside-enterprise-solutions-stress-scenario
+- name: StressTestRequest
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-stress-test-request
+- name: StressTestResponse
+  property_count: 3
+  slug: bloomberg-buyside-enterprise-solutions-stress-test-response
+- name: UpdateHoldingsRequest
+  property_count: 2
+  slug: bloomberg-buyside-enterprise-solutions-update-holdings-request
+- name: UpdatePortfolioRequest
+  property_count: 5
+  slug: bloomberg-buyside-enterprise-solutions-update-portfolio-request
+- name: YieldCurveData
+  property_count: 6
+  slug: bloomberg-buyside-enterprise-solutions-yield-curve-data
+- name: YieldCurveSummary
+  property_count: 5
+  slug: bloomberg-buyside-enterprise-solutions-yield-curve-summary
 - name: Bloomberg Buyside Order
   property_count: 23
   slug: bloomberg-buyside-order
@@ -338,23 +557,27 @@ jsonld:
   name: Bloomberg Buyside Context
   property_count: 9
   slug: bloomberg-buyside-context
+- class_count: 52
+  name: Bloomberg Buyside Enterprise Solutions Context
+  property_count: 140
+  slug: bloomberg-buyside-enterprise-solutions-context
 layout: provider
 modified: '2026-09-16'
 name: Bloomberg Buyside Enterprise Solutions
 nav: Providers
 network: true
-overview: 'Bloomberg Buyside Enterprise Solutions publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allocations API, Benchmarks API, Blotters API, and 21 more. Tagged areas include Analytics, Asset Management, Buy-Side, Enterprise Solutions, and Financial Services.
+overview: 'Bloomberg Buyside Enterprise Solutions publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Allocations API, Benchmarks API, Blotters API, and 21 more. Tagged areas include Analytics, Asset Management, Buy-Side, Financial Services, and Market Data.
 
 
-  The Bloomberg Buyside Enterprise Solutions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Bloomberg Buyside Enterprise Solutions catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Bloomberg Buyside Enterprise Solutions'' developer surface includes authentication, getting-started guide, support, and 11 more developer resources.'
+  Bloomberg Buyside Enterprise Solutions'' developer surface includes authentication, getting-started guide, support, and 29 more developer resources.'
 plans:
 - name: Bloomberg Buyside Enterprise Solutions Plans Pricing
   plan_count: 3
   slug: bloomberg-buyside-enterprise-solutions-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Bloomberg Buyside Enterprise Solutions Rate Limits
@@ -371,40 +594,71 @@ rules:
     info: 2
     warn: 4
   slug: bloomberg-buyside-enterprise-solutions-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Bloomberg Buyside Enterprise Solutions API Rules
+  rule_count: 66
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 6
+  slug: bloomberg-buyside-enterprise-solutions-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.4
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 49.3
+    artifact_dirs: 29
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.8
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.7
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 55.9
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 74.0
     developer_ergonomics: 38.1
-    discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 38.5
+    discoverability: 73.2
+    operational_transparency: 16.7
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 22
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -428,7 +682,6 @@ tags:
 - Analytics
 - Asset Management
 - Buy-Side
-- Enterprise Solutions
 - Financial Services
 - Market Data
 - Portfolio Management

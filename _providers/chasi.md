@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -125,6 +129,36 @@ common:
   title: ''
   type: iOSApp
   url: https://apps.apple.com/us/app/chasi-ai/id6761392628
+- group: commercial
+  href: https://artifacts.apis.io/chasi/terms/chasi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chasi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chasi/privacy/chasi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chasi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chasi/compliance/chasi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chasi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chasi/eligibility/chasi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chasi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chasi/ai-preferences/chasi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chasi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chasi/data-license/chasi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chasi-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: 'Chasi ships real software — a Clerk-authenticated tenant app at app.chasi.ai, an iOS app (v1.6.0, 2026-07-27) and a Rootly status page — but runs no developer program: every spec path 404s on chasi.ai, api.chasi.ai and mcp.chasi.ai do not resolve (and chasi.ai has no wildcard DNS), the Chasi-AI GitHub org has 0 public repos, and the only docs-shaped subdomain, docs.chasi.ai, is mispointed at Cap''s (cap.so) documentation — its OpenAPI self-identifies as "Cap HTTP API", so it was rejected under the ownership check and nothing was derived from it.'
@@ -155,16 +189,27 @@ plans:
 - name: Chasi Plans Pricing
   plan_count: 0
   slug: chasi-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Chasi Rate Limits
   slug: chasi-rate-limits
 score:
   band: emerging
-  composite: 14.0
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 15.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.01
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -172,13 +217,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 14.0
+    operational_transparency: 19.0
+  previous_composite: 16.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -187,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,7 +249,7 @@ security:
 - kind: trust-center
   name: Chasi Trust Center
   slug: chasi-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 slug: chasi
 tags:
 - Company

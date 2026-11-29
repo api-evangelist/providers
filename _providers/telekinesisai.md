@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -106,6 +110,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/telekinesisai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/telekinesisai/terms/telekinesisai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/telekinesisai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/telekinesisai/privacy/telekinesisai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/telekinesisai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/telekinesisai/eligibility/telekinesisai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/telekinesisai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/telekinesisai/ai-preferences/telekinesisai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/telekinesisai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/telekinesisai/data-license/telekinesisai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/telekinesisai-data-license.yml
 created: '2026-07-17'
 description: Telekinesis is a Physical AI company building a unified Python SDK and large-scale "skill library" for industrial robotics and computer vision. Its composable skills span perception (2D/3D detection, segmentation, 6D pose estimation, point clouds), planning, control, reinforcement learning, and Vision-Language-Model agents that orchestrate complete robotics systems. Developers install the official telekinesis-ai SDK from PyPI, authenticate with an API key from platform.telekinesis.ai, and run skills either cloud-hosted or on-premise. The stack includes BabyROS (a lightweight ROS-style pub/sub middleware on Zenoh), a Data Engine for synthetic dataset generation, and NVIDIA Isaac Sim integration for simulation-to-real transfer. Telekinesis targets high-mix manufacturing use cases such as assembly, machine tending, bin picking, CNC loading, and inspection, and is a Techstars portfolio company.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/telekinesisai.png
@@ -117,13 +146,24 @@ network: true
 overview: 'Telekinesis.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Computer Vision, Physical AI, and Industrial Automation.
 
 
-  Telekinesis.ai''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, and 9 more developer resources.'
-random_paper: 18
+  Telekinesis.ai''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, and 14 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 22.9
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 24.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.56
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.9
+    operational_transparency: 4.8
+  previous_composite: 24.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,11 +195,11 @@ score:
 screenshot: https://apis.io/screenshots/telekinesisai/telekinesisai-2026-09-02T162738.png
 security:
 - kind: authentication
-  name: Telekinesisai Authentication
+  name: Telekinesis.ai Authentication
   slug: telekinesisai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Telekinesisai Domain Security
+  name: Telekinesis.ai Domain Security
   slug: telekinesisai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: telekinesisai

@@ -19,6 +19,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -27,13 +28,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -41,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'Admission authority for the suite — an A2A agent (6 skills) that runs holder-binding (DID-auth), intake and gap analysis for a candidate agent and issues a Witness-sealed admission credential against '
@@ -55,8 +60,8 @@ apis:
   description: The Agents API from Verified Digital Agents (VDA) — 2 operation(s) for agents.
   name: Verified Digital Agents (VDA) Agents API
   slug: getvda-ai-agents-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://acp.getvda.ai
+  baseurl_source: contract
   description: The Bundles API from Verified Digital Agents (VDA) — 2 operation(s) for bundles.
   name: Verified Digital Agents (VDA) Bundles API
   slug: getvda-ai-bundles-api
@@ -70,13 +75,13 @@ apis:
   description: The Copilot Studio.yaml API from Verified Digital Agents (VDA) — 1 operation(s) for copilot studio.yaml.
   name: Verified Digital Agents (VDA) Copilot Studio.yaml API
   slug: getvda-ai-copilot-studio-yaml-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://acp.getvda.ai
+  baseurl_source: contract
   description: The Environments API from Verified Digital Agents (VDA) — 6 operation(s) for environments.
   name: Verified Digital Agents (VDA) Environments API
   slug: getvda-ai-environments-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://hitl.getvda.ai
+  baseurl_source: contract
   description: The Genesis API from Verified Digital Agents (VDA) — 1 operation(s) for genesis.
   name: Verified Digital Agents (VDA) Genesis API
   slug: getvda-ai-genesis-api
@@ -95,13 +100,14 @@ apis:
   description: The Health API from Verified Digital Agents (VDA) — 1 operation(s) for health.
   name: Verified Digital Agents (VDA) Health API
   slug: getvda-ai-health-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://acp.getvda.ai
+  baseurl_source: contract
   description: The Healthz API from Verified Digital Agents (VDA) — 1 operation(s) for healthz.
   name: Verified Digital Agents (VDA) Healthz API
   slug: getvda-ai-healthz-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://hitl.getvda.ai
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Livez API from Verified Digital Agents (VDA) — 1 operation(s) for livez.
   name: Verified Digital Agents (VDA) Livez API
   slug: getvda-ai-livez-api
@@ -110,8 +116,8 @@ apis:
   description: The Llms.txt API from Verified Digital Agents (VDA) — 1 operation(s) for llms.txt.
   name: Verified Digital Agents (VDA) Llms.txt API
   slug: getvda-ai-llms-txt-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://hitl.getvda.ai
+  baseurl_source: contract
   description: The Mcp API from Verified Digital Agents (VDA) — 1 operation(s) for mcp.
   name: Verified Digital Agents (VDA) MCP API
   slug: getvda-ai-mcp-api
@@ -125,13 +131,15 @@ apis:
   description: The Mcp Metered API from Verified Digital Agents (VDA) — 1 operation(s) for mcp metered.
   name: Verified Digital Agents (VDA) Mcp Metered API
   slug: getvda-ai-mcp-metered-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://hitl.getvda.ai
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Openapi.json API from Verified Digital Agents (VDA) — 1 operation(s) for openapi.json.
   name: Verified Digital Agents (VDA) Openapi.json API
   slug: getvda-ai-openapi-json-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://acp.getvda.ai
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Readyz API from Verified Digital Agents (VDA) — 1 operation(s) for readyz.
   name: Verified Digital Agents (VDA) Readyz API
   slug: getvda-ai-readyz-api
@@ -160,8 +168,8 @@ apis:
   description: The Solutions API from Verified Digital Agents (VDA) — 3 operation(s) for solutions.
   name: Verified Digital Agents (VDA) Solutions API
   slug: getvda-ai-solutions-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://hitl.getvda.ai
+  baseurl_source: contract
   description: The Tools API from Verified Digital Agents (VDA) — 10 operation(s) for tools.
   name: Verified Digital Agents (VDA) Tools API
   slug: getvda-ai-tools-api
@@ -170,13 +178,15 @@ apis:
   description: The Verify API from Verified Digital Agents (VDA) — 1 operation(s) for verify.
   name: Verified Digital Agents (VDA) Verify API
   slug: getvda-ai-verify-api
-- baseURL: https://witness.getvda.ai
-  baseurl_source: declared
+- baseURL: https://acp.getvda.ai
+  baseurl_source: contract
+  conformant_ops: 0
   description: The .well Known API from Verified Digital Agents (VDA) — 6 operation(s) for .well known.
   name: Verified Digital Agents (VDA) .well Known API
   slug: getvda-ai-well-known-api
 - baseURL: https://witness.getvda.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Witness API from Verified Digital Agents (VDA) — 23 operation(s) for witness.
   name: Verified Digital Agents (VDA) Witness API
   slug: getvda-ai-witness-api
@@ -392,7 +402,7 @@ description: 'Verified Digital Agents (VDA, getvda.ai) sells governance for AI a
 finops:
 - has_sources: true
   method: derived
-  name: Getvda Ai Finops
+  name: Verified Digital Agents (VDA) Finops
   primary_unit: seals
   service_category: ''
   slug: getvda-ai-finops
@@ -416,7 +426,7 @@ modified: '2026-10-06'
 name: Verified Digital Agents (VDA)
 nav: Providers
 network: true
-overview: 'Verified Digital Agents (VDA) publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Bundles API, C2MD Edge API, and 24 more. Tagged areas include Company, AI Agents, AI Governance, Compliance, and Audit Trail.
+overview: 'Verified Digital Agents (VDA) publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Agents API, Bundles API, C2MD Edge API, and 24 more. Tagged areas include Company, AI Agents, AI Governance, Compliance, and Audit Trail.
 
 
   The Verified Digital Agents (VDA) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -424,16 +434,16 @@ overview: 'Verified Digital Agents (VDA) publishes 27 API contracts indexed on t
 
   Verified Digital Agents (VDA)''s developer surface includes engineering blog, documentation, getting-started guide, authentication, sandbox, pricing, and 38 more developer resources.'
 plans:
-- name: Getvda Ai Plans Pricing
+- name: Verified Digital Agents (VDA) Plans Pricing
   plan_count: 2
   slug: getvda-ai-plans-pricing
-- name: Getvda Ai Price Estimates
+- name: Verified Digital Agents (VDA) Price Estimates
   plan_count: 0
   slug: getvda-ai-price-estimates
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 7
-  name: Getvda Ai Rate Limits
+  name: Verified Digital Agents (VDA) Rate Limits
   slug: getvda-ai-rate-limits
 rules:
 - authorship: generated
@@ -449,29 +459,52 @@ rules:
     warn: 7
   slug: getvda-ai-rules
 scopes:
-- name: Getvda Ai Scopes
+- name: Verified Digital Agents (VDA) Scopes
   scope_count: 6
   slug: getvda-ai-scopes
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 47.0
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.63
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 40.8
-    developer_ergonomics: 55.4
+    contract_quality: 46.5
+    developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 47.3
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.6
   provenance:
     conformance: first-party
     contracts:
@@ -486,9 +519,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -496,11 +529,11 @@ score:
 screenshot: https://apis.io/screenshots/getvda-ai/getvda-ai-2026-10-11T104901.png
 security:
 - kind: authentication
-  name: Getvda Ai Authentication
+  name: Verified Digital Agents (VDA) Authentication
   slug: getvda-ai-authentication
   summary_line: http/oauth2/x402-payment · 7 schemes
 - kind: domain-security
-  name: Getvda Ai Domain Security
+  name: Verified Digital Agents (VDA) Domain Security
   slug: getvda-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4
@@ -525,6 +558,6 @@ tags:
 - MCP
 - x402
 - EU AI Act
-- Human-in-the-Loop
+- Human-in-the-loop
 website: https://getvda.ai/
 ---

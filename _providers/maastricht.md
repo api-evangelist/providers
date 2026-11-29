@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Maastricht University runs its own identity provider on login.maastrichtuniversity.nl and publishes two machine-readable discovery documents without authentication: an OpenID Connect configuration (is'
@@ -211,17 +215,37 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/maastricht/terms/maastricht-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maastricht-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maastricht/privacy/maastricht-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maastricht-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/maastricht/ai-preferences/maastricht-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maastricht-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/maastricht/data-license/maastricht-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maastricht-data-license.yml
 created: '2026-06-03'
 description: 'Maastricht University (UM) is a public research university in Maastricht, Netherlands, founded in 1976 and known internationally for its Problem-Based Learning model. Measured honestly, UM operates no API programme: there is no developer portal, no api.maastrichtuniversity.nl, no status page, no published versioning or deprecation policy, and no first-party OpenAPI anywhere on its estate. What it does operate is a small set of standards-based surfaces on its own domain — a live, keyless OAI-PMH 2.0 harvesting endpoint at cris.maastrichtuniversity.nl serving 798,420 records across six metadata profiles including OpenAIRE CERIF 1.2 with resolvable ORCID iDs; a self-hosted GitLab whose REST API answers unauthenticated project queries; and its own ADFS identity provider publishing both OpenID Connect discovery and signed SAML 2.0 federation metadata, with its entity carried in SURFconext and thereby eduGAIN. Everything else that looks like a Maastricht API is a purchase: research
   data lives in a collection inside the shared national DataverseNL installation, the CRIS is Elsevier Pure, the LMS is Instructure Canvas, and library discovery is OCLC WorldCat. Those are recorded here as tenant relationships, not as Maastricht''s engineering.'
 examples:
 - key_count: 26
-  name: Maastricht Adfs Openid Configuration Example
+  name: Maastricht University Adfs Openid Configuration Example
   slug: maastricht-adfs-openid-configuration-example
 finops:
 - has_sources: true
   method: generated
-  name: Maastricht Finops
+  name: Maastricht University Finops
   primary_unit: ''
   service_category: Education
   slug: maastricht-finops
@@ -238,15 +262,15 @@ overview: 'Maastricht University publishes 1 API contract indexed on the [APIs.i
   The Maastricht University catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Maastricht University''s developer surface includes GitHub presence, authentication, support, engineering blog, and 27 more developer resources.'
+  Maastricht University''s developer surface includes GitHub presence, authentication, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Maastricht Plans Pricing
+- name: Maastricht University Plans Pricing
   plan_count: 2
   slug: maastricht-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Maastricht Rate Limits
+  name: Maastricht University Rate Limits
   slug: maastricht-rate-limits
 rules:
 - authorship: generated
@@ -262,15 +286,26 @@ rules:
     warn: 1
   slug: maastricht-rules
 scopes:
-- name: Maastricht Scopes
+- name: Maastricht University Scopes
   scope_count: 10
   slug: maastricht-scopes
   summary_line: 10 scopes
 score:
   band: thin
-  composite: 29.2
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    base: 28.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.42
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
@@ -278,12 +313,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 14.3
+    contract_quality: 16.7
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -292,7 +327,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 29.2
+  previous_composite: 31.4
   provenance:
     conformance: first-party
     contracts:
@@ -306,8 +341,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -316,15 +351,15 @@ score:
 screenshot: https://apis.io/screenshots/maastricht/maastricht-2026-06-20T184821.png
 security:
 - kind: authentication
-  name: Maastricht Authentication
+  name: Maastricht University Authentication
   slug: maastricht-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Maastricht Domain Security
+  name: Maastricht University Domain Security
   slug: maastricht-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Maastricht Vulnerability Disclosure
+  name: Maastricht University Vulnerability Disclosure
   slug: maastricht-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: maastricht

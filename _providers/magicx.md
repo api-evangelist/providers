@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Framework-agnostic HTTP API behind the AI Autocomplete SDKs. A single POST /api/suggest endpoint drives keystroke-by-keystroke guided autocomplete over a placeholder-based query model, with a POST /ap
@@ -145,6 +149,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/magicx/terms/magicx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/magicx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/magicx/privacy/magicx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/magicx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/magicx/eligibility/magicx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/magicx-eligibility.yml
 created: '2026-07-17'
 description: MagicX Inc. builds software that lets people take actions instantly from any text box. Its flagship developer product, AI Autocomplete, is a drop-in SDK and HTTP API that turns a blank input into instant intent — guiding users on what to type with roughly 200ms suggestions, delivered as native SDKs for React, Angular, Vanilla JS and Swift or a framework-agnostic HTTP API. Auth uses public, secret, and short-lived access-token keys, and pricing is usage-based per prediction with a SOC 2 enterprise tier. MagicX also ships Hero Assistant, a consumer AI assistant. The company is backed by Forerunner Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/magicx.png
@@ -156,17 +175,28 @@ network: true
 overview: 'MagicX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Autocomplete, Developer Tools, and SDK.
 
 
-  MagicX''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, and 17 more developer resources.'
+  MagicX''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, and 20 more developer resources.'
 plans:
-- name: Magicx Plans Pricing
+- name: MagicX Plans Pricing
   plan_count: 2
   slug: magicx-plans-pricing
 random_paper: 9
 score:
   band: thin
-  composite: 38.6
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 37.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.35
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -174,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 69.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 38.6
+  previous_composite: 38.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -190,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +231,11 @@ score:
 screenshot: https://apis.io/screenshots/magicx/magicx-2026-07-25T225856.png
 security:
 - kind: authentication
-  name: Magicx Authentication
+  name: MagicX Authentication
   slug: magicx-authentication
   summary_line: http · 3 schemes
 - kind: domain-security
-  name: Magicx Domain Security
+  name: MagicX Domain Security
   slug: magicx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: magicx

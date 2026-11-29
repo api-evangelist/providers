@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: d ACCOUNT Connect (dアカウント・コネクト) is DOCOMO's carrier identity service for businesses, offering OpenID Connect based social login backed by network line authentication and device biometrics against roug
@@ -152,6 +156,16 @@ common:
   title: ''
   type: PressReleases
   url: https://www.docomo.ne.jp/info/news_release/
+- group: commercial
+  href: https://artifacts.apis.io/ntt-docomo/terms/ntt-docomo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ntt-docomo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ntt-docomo/privacy/ntt-docomo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ntt-docomo-privacy-policy.yml
 created: '2026-07-25'
 description: 'NTT DOCOMO, Inc. is Japan''s largest mobile network operator and a wholly owned subsidiary of Nippon Telegraph and Telephone (NTT), serving roughly 90 million mobile subscriptions in its home market of Japan across the docomo, ahamo and irumo brands, alongside the d ACCOUNT identity, d POINT loyalty, d Payment wallet and Lemino media franchises. In the telecom value chain DOCOMO is a facilities-based incumbent carrier — it owns the 5G radio, core and subscriber identity — but it does not sell that capability to developers directly. Its API posture is partner-gated and sales-led: the first-party "docomo Developer support" programme launched in 2013 was shut down on 31 March 2021 and its host no longer resolves, no developer, developers, docs, api or opengateway subdomain exists on docomo.ne.jp, and the only surviving public developer page documents handset and content technical information rather than any HTTP API. DOCOMO''s network APIs reach developers only through aggregation:
   the company participates in the GSMA Open Gateway initiative and signed a distribution partnership with Aduna, the Ericsson-and-carrier joint venture, on 29 January 2026 to expose CAMARA Number Verification and SIM Swap for international markets — a commitment announced in press releases, with nothing callable published first-party as of this profile. Enterprise and wholesale API traffic is redirected to sibling company NTT DOCOMO BUSINESS on a separate domain.'
@@ -164,13 +178,24 @@ network: true
 overview: 'NTT Docomo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, Japan, Mobile Network Operator, Network APIs, and CAMARA.
 
 
-  NTT Docomo''s developer surface includes authentication, documentation, support, pricing, signup flow, engineering blog, and 17 more developer resources.'
-random_paper: 20
+  NTT Docomo''s developer surface includes authentication, documentation, support, pricing, signup flow, engineering blog, and 19 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 28.3
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.8
+      weight: 0.15
+    base: 27.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.86
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -182,8 +207,8 @@ score:
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 41.7
-    discoverability: 67.0
-    operational_transparency: 10.5
+    discoverability: 67.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -191,7 +216,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 28.3
+  previous_composite: 27.9
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +224,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,11 +235,11 @@ score:
 screenshot: https://apis.io/screenshots/ntt-docomo/ntt-docomo-2026-08-07T185711.png
 security:
 - kind: authentication
-  name: Ntt Docomo Authentication
+  name: NTT Docomo Authentication
   slug: ntt-docomo-authentication
   summary_line: openIdConnect · 1 scheme
 - kind: domain-security
-  name: Ntt Docomo Domain Security
+  name: NTT Docomo Domain Security
   slug: ntt-docomo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ntt-docomo

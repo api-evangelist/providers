@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 6
@@ -74,8 +78,8 @@ apis:
   description: Artifact endpoints - search, retrieve, mirror
   name: Anaconda Artifacts API
   slug: anaconda-artifacts-api
-- baseURL: https://api.anaconda.cloud/api
-  baseurl_source: declared
+- baseURL: https://anaconda.com
+  baseurl_source: contract
   description: The Audit Logs API from Anaconda — 5 operation(s) for audit logs.
   name: Anaconda Audit Logs API
   slug: anaconda-audit-logs-api
@@ -124,8 +128,8 @@ apis:
   description: The Models API from Anaconda — 5 operation(s) for models.
   name: Anaconda Models API
   slug: anaconda-models-api
-- baseURL: https://api.anaconda.cloud/api
-  baseurl_source: declared
+- baseURL: https://anaconda.com
+  baseurl_source: contract
   description: The organizations API from Anaconda — 9 operation(s) for organizations.
   name: Anaconda Organizations API
   slug: anaconda-organizations-api
@@ -468,6 +472,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/anaconda-desktop-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/anaconda/terms/anaconda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anaconda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anaconda/compliance/anaconda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anaconda-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anaconda/eligibility/anaconda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anaconda-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anaconda/ai-preferences/anaconda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anaconda-ai-preferences.yml
 created: '2026-08-02'
 description: Anaconda, Inc. is the Austin, Texas company behind the Anaconda Distribution of Python and R, the conda package manager ecosystem, and the anaconda.org package repository — the default supply chain for open-source data science and AI packages. Its commercial Anaconda Platform (formerly Anaconda Cloud / Anaconda Server) adds a curated, security-scanned package repository with CVE metadata, private channels, mirroring, organization and seat management, audit logging, an on-premises repository server, Anaconda Desktop and AI Navigator for running local models and vector databases, and Agent Studio. Anaconda publishes machine-readable OpenAPI for the Anaconda Server repository API, the Organization Management API, the Audit Logs API, and the local Desktop and AI Navigator APIs, ships first-party Python client libraries and a plugin-based `anaconda` CLI, and operates conda-aware MCP servers for AI coding agents.
 finops:
@@ -488,13 +512,13 @@ modified: '2026-09-16'
 name: Anaconda
 nav: Providers
 network: true
-overview: 'Anaconda publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI Navigator API, Artifacts API, and 21 more. Tagged areas include Company, Data Science, Machine Learning, Artificial Intelligence, and Package Management.
+overview: 'Anaconda publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account API, AI Navigator API, Artifacts API, and 21 more. Tagged areas include Company, Data Science, Machine Learning, Artificial Intelligence, and Package Management.
 
 
   The Anaconda catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Anaconda''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 42 more developer resources.'
+  Anaconda''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 46 more developer resources.'
 plans:
 - name: Anaconda Plans Pricing
   plan_count: 17
@@ -502,7 +526,7 @@ plans:
 - name: Anaconda Price Estimates
   plan_count: 0
   slug: anaconda-price-estimates
-random_paper: 5
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -523,28 +547,51 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials/deviceCode/password/refreshToken
 score:
   band: strong
-  composite: 64.3
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.73
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 61.0
+    contract_quality: 62.5
     developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -561,8 +608,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

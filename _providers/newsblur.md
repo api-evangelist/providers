@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.newsblur.com
@@ -48,6 +52,7 @@ apis:
   slug: newsblur-authentication-api
 - baseURL: https://www.newsblur.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Intelligence training classifiers.
   name: NewsBlur Classifiers API
   slug: newsblur-classifiers-api
@@ -58,6 +63,7 @@ apis:
   slug: newsblur-feed-management-api
 - baseURL: https://www.newsblur.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Feed subscription, search and metadata.
   name: NewsBlur Feeds API
   slug: newsblur-feeds-api
@@ -68,11 +74,13 @@ apis:
   slug: newsblur-import-export-api
 - baseURL: https://www.newsblur.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Blurblogs, sharing, following and comments.
   name: NewsBlur Social API
   slug: newsblur-social-api
 - baseURL: https://www.newsblur.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Reading, marking and starring stories.
   name: NewsBlur Stories API
   slug: newsblur-stories-api
@@ -100,6 +108,11 @@ collections:
   name: NewsBlur authentication stories API
   slug: open-newsblur-stories-api
 common:
+- group: other
+  href: https://artifacts.apis.io/newsblur/capabilities/newsblur-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/newsblur-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -205,6 +218,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/newsblur/terms/newsblur-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/newsblur-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/newsblur/privacy/newsblur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/newsblur-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/newsblur/eligibility/newsblur-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/newsblur-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/newsblur/ai-preferences/newsblur-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/newsblur-ai-preferences.yml
 created: '2026-07-17'
 description: NewsBlur is a personal news reader that brings people together to talk about the world. It is an RSS/Atom feed aggregator with training-based intelligence (hide or highlight stories per feed), original-site and original-text views, saved (starred) stories, folders, OPML import/export, and a social layer of shareable "blurblogs" with following, comments and likes. NewsBlur is open source (MIT, github.com/samuelclay/NewsBlur), runs native iOS, macOS and Android apps, and exposes a documented HTTP API plus an official hosted Model Context Protocol (MCP) server at newsblur.com/mcp for AI agents. This profile captures NewsBlur's public API surface for the API Evangelist network.
 image: https://www.newsblur.com/media/img/logo_512.png
@@ -217,14 +250,14 @@ modified: '2026-07-20'
 name: NewsBlur
 nav: Providers
 network: true
-overview: 'NewsBlur publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Classifiers API, Feed Management API, and 4 more. Tagged areas include Company, RSS, News, Feed Reader, and Aggregator.
+overview: 'NewsBlur publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Classifiers API, Feed Management API, and 4 more. Tagged areas include Company, RSS, News, Feed Reader, and Aggregator.
 
 
   The NewsBlur catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NewsBlur''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 17 more developer resources.'
-random_paper: 18
+  NewsBlur''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 22 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -240,9 +273,26 @@ rules:
   slug: newsblur-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.03
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -250,13 +300,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 45.7
+    contract_quality: 51.7
     developer_ergonomics: 47.0
     discoverability: 60.0
-    operational_transparency: 2.6
-  previous_composite: 36.9
+    operational_transparency: 4.8
+  previous_composite: 39.0
   provenance:
     conformance: derived
     contracts:
@@ -271,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -281,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/newsblur/newsblur-2026-08-07T185129.png
 security:
 - kind: authentication
-  name: Newsblur Authentication
+  name: NewsBlur Authentication
   slug: newsblur-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Newsblur Domain Security
+  name: NewsBlur Domain Security
   slug: newsblur-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

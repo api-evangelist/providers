@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 16.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The agent-facing commerce surface Centric Brands operates across eight of its owned-brand direct-to-consumer storefronts (Hudson Jeans, Joe's Jeans, Favorite Daughter, Buffalo David Bitton, Avirex, He
@@ -190,6 +194,26 @@ common:
   title: ''
   type: NotableAbsences
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/centric-brands/terms/centric-brands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centric-brands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centric-brands/privacy/centric-brands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centric-brands-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centric-brands/eligibility/centric-brands-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centric-brands-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centric-brands/data-license/centric-brands-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centric-brands-data-license.yml
 created: '2026-05-23'
 description: 'Centric Brands LLC is a New York-headquartered global lifestyle brand management and product-development platform formed in October 2018 when Differential Brands Group (NASDAQ: DFBG) acquired Global Brands Group''s $1.2B North American licensing business. The company designs, sources, markets, and distributes apparel, accessories, footwear, beauty, and entertainment-licensed products across men''s, women''s, kids'', accessories, and entertainment segments. Its mission is "to be a leading global apparel & accessories company with a portfolio of iconic licensed and owned brands that delight retailers and consumers of all ages." Centric filed for Chapter 11 bankruptcy on May 18, 2020 and emerged in October 2020 under control of secured creditors led by Blackstone''s GSO Capital Partners, Ares Management, and HPS Investment Partners. The company is led by CEO Jason Rabin (since 2018) and operates ~20 global offices across New York (HQ), Los Angeles, Greensboro, Montreal, London,
   Amsterdam, Hong Kong, and multiple cities in China, Bangladesh, Cambodia, India, and Vietnam. Owned brands include Hudson Jeans, Buffalo Jeans, Robert Graham, Joe''s Jeans, Hervé Léger, Favorite Daughter, and AllSaints; licensed apparel brands include Calvin Klein, Tommy Hilfiger, Nautica, Spyder, IZOD, Van Heusen, Kate Spade New York, Coach, Michael Kors, Frye, Timberland, Lucky Brand, Juicy Couture, Under Armour, and Off-White; the entertainment licensing portfolio spans 70+ properties including Disney, Marvel, Warner Bros., DC, Nintendo, Hasbro, Mattel, Nickelodeon, Netflix, Pokémon, Sanrio, Paw Patrol, and the NFL/MLB/NBA/NHL via Sports & Entertainment Licensing. Centric Brands operates "11 end-to-end Ecommerce sites," a 3D design and art studio in Greensboro, and a New York City photo/video studio. Centric Brands runs no corporate developer program - no portal, no API reference, no OpenAPI/AsyncAPI, no SDKs, and no first-party public source (github.com/centric-brands has zero public
@@ -257,12 +281,12 @@ network: true
 overview: 'Centric Brands is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Apparel, Accessories, Footwear, Beauty, and Kids.
 
 
-  Centric Brands'' developer surface includes authentication, developer portal, engineering blog, and 25 more developer resources.'
+  Centric Brands'' developer surface includes authentication, developer portal, engineering blog, and 29 more developer resources.'
 plans:
 - name: Centric Brands Plans Pricing
   plan_count: 0
   slug: centric-brands-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Centric Brands Rate Limits
@@ -274,9 +298,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.35
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -284,12 +319,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 93.3
-    operational_transparency: 2.6
+    discoverability: 88.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -297,7 +332,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.7
+  previous_composite: 24.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -306,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-11-06'
+  score: 59.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 2
-  name: Gmi Cloud Agentic Access
-  operation_count: 95
+  name: GMI Cloud Agentic Access
+  operation_count: 96
   slug: gmi-cloud-agentic-access
-  summary_line: 95 operations · 60 acting · 2 human-in-the-loop
+  summary_line: 96 operations · 60 acting · 2 human-in-the-loop
 api_count: 3
 apis:
 - description: OpenAI-compatible inference endpoints (GET /v1/models, POST /v1/chat/completions) plus video inference; no machine-readable contract published.
@@ -74,6 +78,7 @@ apis:
   slug: gmi-cloud-firewalls-api
 - baseURL: https://console.gmicloud.ai/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The idcs API from GMI Cloud — 1 operation(s) for idcs.
   name: GMI Cloud Idcs API
   slug: gmi-cloud-idcs-api
@@ -142,7 +147,7 @@ apis:
   description: The vpcs API from GMI Cloud — 2 operation(s) for vpcs.
   name: GMI Cloud Vpcs API
   slug: gmi-cloud-vpcs-api
-artifact_total: 46
+artifact_total: 57
 common:
 - group: commercial
   href: https://artifacts.apis.io/gmi-cloud/plans/gmi-cloud-plans-pricing.yml
@@ -303,7 +308,7 @@ description: GMI Cloud is a GPU cloud and AI inference provider offering the Inf
 finops:
 - has_sources: true
   method: derived
-  name: Gmi Cloud Finops
+  name: GMI Cloud Finops
   primary_unit: gpu-hour
   service_category: ''
   slug: gmi-cloud-finops
@@ -346,24 +351,57 @@ json_schemas:
 - name: elasticIPResp
   property_count: 11
   slug: gmi-cloud-elastic-ipresp
+- name: emailVerificationRequest
+  property_count: 1
+  slug: gmi-cloud-email-verification-request
+- name: emailVerificationResponse
+  property_count: 2
+  slug: gmi-cloud-email-verification-response
 - name: exchangeAuthorizationCodeRequest
   property_count: 2
   slug: gmi-cloud-exchange-authorization-code-request
 - name: FirewallResp
   property_count: 10
   slug: gmi-cloud-firewall-resp
+- name: idcName
+  property_count: 0
+  slug: gmi-cloud-idc-name
+- name: ImageResp
+  property_count: 15
+  slug: gmi-cloud-image-resp
+- name: listIDCsResponse
+  property_count: 1
+  slug: gmi-cloud-list-idcs-response
+- name: passwordResetRequest
+  property_count: 1
+  slug: gmi-cloud-password-reset-request
+- name: resendEmailVerificationCodeResponse
+  property_count: 1
+  slug: gmi-cloud-resend-email-verification-code-response
 - name: SandboxExecResultResponse
   property_count: 11
   slug: gmi-cloud-sandbox-exec-result-response
+- name: SandboxFileEntry
+  property_count: 3
+  slug: gmi-cloud-sandbox-file-entry
 - name: SetSandboxControlTimeoutResponse
   property_count: 2
   slug: gmi-cloud-set-sandbox-control-timeout-response
+- name: templateResp
+  property_count: 8
+  slug: gmi-cloud-template-resp
+- name: template
+  property_count: 5
+  slug: gmi-cloud-template
 - name: updatePasswordRequest
   property_count: 4
   slug: gmi-cloud-update-password-request
 - name: UpdateTemplateRequest
   property_count: 3
   slug: gmi-cloud-update-template-request
+- name: vpc
+  property_count: 6
+  slug: gmi-cloud-vpc
 jsonld:
 - class_count: 120
   name: Gmi Cloud Context
@@ -378,7 +416,7 @@ modified: '2026-10-13'
 name: GMI Cloud
 nav: Providers
 network: true
-overview: 'GMI Cloud publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Baremetals API, Containers API, Elastic Ips API, and 16 more. Tagged areas include Company, Artificial Intelligence, Inference, GPU Cloud, and LLM.
+overview: 'GMI Cloud publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Baremetals API, Containers API, Elastic Ips API, and 16 more. Tagged areas include Company, Artificial Intelligence, Inference, GPU Cloud, and LLM.
 
 
   The GMI Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -386,13 +424,13 @@ overview: 'GMI Cloud publishes 19 API contracts indexed on the [APIs.io](https:/
 
   GMI Cloud''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Gmi Cloud Plans Pricing
+- name: GMI Cloud Plans Pricing
   plan_count: 5
   slug: gmi-cloud-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Gmi Cloud Rate Limits
+  name: GMI Cloud Rate Limits
   slug: gmi-cloud-rate-limits
 rules:
 - authorship: generated
@@ -408,31 +446,48 @@ rules:
     warn: 4
   slug: gmi-cloud-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.31
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 70.8
-    developer_ergonomics: 39.3
+    contract_quality: 72.8
+    developer_ergonomics: 59.5
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 61.0
+    operational_transparency: 33.3
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 18
     mcp: first-party
   regulatory:
@@ -440,21 +495,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/gmi-cloud/gmi-cloud-2026-11-03T132852.png
 security:
 - kind: authentication
-  name: Gmi Cloud Authentication
+  name: GMI Cloud Authentication
   slug: gmi-cloud-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Gmi Cloud Domain Security
+  name: GMI Cloud Domain Security
   slug: gmi-cloud-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: gmi-cloud

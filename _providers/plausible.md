@@ -14,33 +14,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -54,41 +58,111 @@ apis:
   baseurl_source: declared
   description: The CustomProps API from Plausible — 2 operation(s) for customprops.
   name: Plausible CustomProps API
+  phrasing_intents:
+  - id: listCustomProps
+    intent: List custom properties
+    question: What custom properties are defined for my site?
+  - id: createCustomProp
+    intent: Create a custom property
+    question: How do I add a custom property to track user data?
+  - id: deleteCustomProp
+    intent: Delete a custom property
+    question: How do I remove a custom property I no longer track?
+  phrasing_ops: 3
   slug: plausible-customprops-api
 - baseURL: https://plausible.io/api
   baseurl_source: declared
   description: Submit pageviews and custom events.
   name: Plausible Events API
+  phrasing_intents:
+  - id: recordEvent
+    intent: Record a pageview or custom event
+    question: How do I send a pageview from a server or bot?
+  phrasing_ops: 1
   slug: plausible-events-api
 - baseURL: https://plausible.io/api/v1
   baseurl_source: declared
   description: The Goals API from Plausible — 2 operation(s) for goals.
   name: Plausible Goals API
+  phrasing_intents:
+  - id: listGoals
+    intent: List a site's goals
+    question: What goals are set up on my site?
+  - id: upsertGoal
+    intent: Create or find a goal
+    question: How do I add a goal that fires when a user lands on a page?
+  - id: deleteGoal
+    intent: Delete a goal
+    question: How do I remove a goal I no longer track?
+  phrasing_ops: 3
   slug: plausible-goals-api
 - baseURL: https://plausible.io/api/v1
   baseurl_source: declared
   description: The Guests API from Plausible — 2 operation(s) for guests.
   name: Plausible Guests API
+  phrasing_intents:
+  - id: listGuests
+    intent: List site guests and invitations
+    question: Who has been invited to my site?
+  - id: upsertGuest
+    intent: Invite or manage a guest
+    question: How do I invite a teammate to my site?
+  - id: deleteGuest
+    intent: Remove a guest or invitation
+    question: How do I revoke a guest invitation?
+  phrasing_ops: 3
   slug: plausible-guests-api
 - baseURL: https://plausible.io/api/v2
   baseurl_source: declared
   description: Run analytics queries against site data.
   name: Plausible Query API
+  phrasing_intents:
+  - id: runQuery
+    intent: Run a query against site analytics
+    question: How do I get a site's pageviews and visits for a date range?
+  phrasing_ops: 1
   slug: plausible-query-api
 - baseURL: https://plausible.io/api/v1
   baseurl_source: declared
   description: The Sites API from Plausible — 2 operation(s) for sites.
   name: Plausible Sites API
+  phrasing_intents:
+  - id: listSites
+    intent: List my Plausible sites
+    question: Which websites are connected to my Plausible account?
+  - id: createSite
+    intent: Add a new site
+    question: How do I add a new website to my account?
+  - id: getSite
+    intent: Get a site
+    question: What timezone and tracker settings does one of my sites have?
+  - id: updateSite
+    intent: Update a site
+    question: Can I change the domain or tracker script of an existing site?
+  - id: deleteSite
+    intent: Delete a site
+    question: How do I remove a site from my account?
+  phrasing_ops: 5
   slug: plausible-sites-api
 - baseURL: https://plausible.io/api/v1
   baseurl_source: declared
   description: The Teams API from Plausible — 1 operation(s) for teams.
   name: Plausible Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in my account
+    question: Which teams exist in my Plausible account?
+  phrasing_ops: 1
   slug: plausible-teams-api
 - baseURL: https://plausible.io/api/v1
   baseurl_source: declared
   description: The Shared Links API from Plausible — 1 operation(s) for shared links.
   name: Plausible Shared Links API
+  phrasing_intents:
+  - id: upsertSharedLink
+    intent: Create or find a shared link
+    question: How do I create a shared link to a report?
+  phrasing_ops: 1
   slug: plausible-shared-links-api
 artifact_total: 31
 collections:
@@ -365,6 +439,31 @@ common:
   title: ''
   type: DataPolicy
   url: https://plausible.io/data-policy
+- group: commercial
+  href: https://artifacts.apis.io/plausible/terms/plausible-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plausible-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plausible/privacy/plausible-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plausible-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plausible/compliance/plausible-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/plausible-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/plausible/eligibility/plausible-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plausible-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/plausible/data-license/plausible-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plausible-data-license.yml
 created: '2026-03-26'
 description: Plausible is an open source, privacy-friendly web analytics platform designed as a lightweight alternative to Google Analytics. It provides essential website traffic metrics without using cookies or collecting personal data, making it compliant with GDPR, CCPA, and other privacy regulations out of the box. It can be self-hosted or used as a cloud service.
 finops:
@@ -381,18 +480,18 @@ modified: '2026-08-13'
 name: Plausible
 nav: Providers
 network: true
-overview: 'Plausible publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including CustomProps API, Events API, Goals API, and 5 more. Tagged areas include Analytics, Cookie-Free, Event Tracking, GDPR, and Goal Conversions.
+overview: 'Plausible publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including CustomProps API, Events API, Goals API, and 5 more. Tagged areas include Analytics, Cookie-Free, Event Tracking, GDPR, and Goal Conversions.
 
 
   The Plausible catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Plausible''s developer surface includes changelog, sandbox, API reference, authentication, documentation, getting-started guide, engineering blog, and 47 more developer resources.'
+  Plausible''s developer surface includes changelog, sandbox, API reference, authentication, documentation, getting-started guide, engineering blog, and 52 more developer resources.'
 plans:
 - name: Plausible Plans Pricing
   plan_count: 4
   slug: plausible-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Plausible Rate Limits
@@ -411,10 +510,27 @@ rules:
     warn: 1
   slug: plausible-rules
 score:
-  band: strong
-  composite: 63.4
+  band: exemplar
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.52
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -422,18 +538,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 48.5
-    developer_ergonomics: 69.6
+    contract_quality: 53.5
+    developer_ergonomics: 73.2
     discoverability: 71.4
-    operational_transparency: 81.6
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - estonia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.4
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -456,8 +572,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://backend.openenvoy.io/public/api/v1
@@ -136,12 +140,37 @@ common:
   title: ''
   type: Plans
   url: plans/openenvoy-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/openenvoy/terms/openenvoy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openenvoy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openenvoy/privacy/openenvoy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openenvoy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openenvoy/eligibility/openenvoy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openenvoy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openenvoy/ai-preferences/openenvoy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openenvoy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openenvoy/data-license/openenvoy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openenvoy-data-license.yml
 created: '2026-08-26'
 description: OpenEnvoy is an AI-native financial operations platform for enterprise and mid-market finance teams, automating accounts payable, accounts receivable, invoice processing and cash application end to end. The platform ingests invoices from any format, extracts and GL-codes the data without OCR templates, and reconciles each invoice against purchase orders, contracts, rate sheets and receipts to catch duplicates, fraud and supplier overbilling before payment. OpenEnvoy publishes a public RESTful API covering job (invoice) creation, document upload, matching status and user/role administration, documented as a public Postman collection at apidocs.openenvoy.io with a Swagger 2.0 definition served from the API host itself. It integrates with SAP, Oracle, NetSuite, Microsoft Dynamics and QuickBooks Online.
 finops:
 - has_sources: true
   method: derived
-  name: Openenvoy Finops
+  name: OpenEnvoy Finops
   primary_unit: ''
   service_category: ''
   slug: openenvoy-finops
@@ -158,15 +187,15 @@ overview: 'OpenEnvoy publishes 1 API contract indexed on the [APIs.io](https://a
   The OpenEnvoy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenEnvoy''s developer surface includes documentation, API reference, support, engineering blog, pricing, getting-started guide, changelog, and 13 more developer resources.'
+  OpenEnvoy''s developer surface includes documentation, API reference, support, engineering blog, pricing, getting-started guide, changelog, and 18 more developer resources.'
 plans:
-- name: Openenvoy Plans Pricing
+- name: OpenEnvoy Plans Pricing
   plan_count: 4
   slug: openenvoy-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Openenvoy Rate Limits
+  name: OpenEnvoy Rate Limits
   slug: openenvoy-rate-limits
 rules:
 - authorship: generated
@@ -183,9 +212,26 @@ rules:
   slug: openenvoy-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.52
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -193,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 53.7
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 49.8
+    operational_transparency: 33.3
+  previous_composite: 50.5
   provenance:
     conformance: derived
     contracts:
@@ -214,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -224,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/openenvoy/openenvoy-2026-09-02T150855.png
 security:
 - kind: authentication
-  name: Openenvoy Authentication
+  name: OpenEnvoy Authentication
   slug: openenvoy-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Openenvoy Domain Security
+  name: OpenEnvoy Domain Security
   slug: openenvoy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

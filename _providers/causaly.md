@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Computational access to Causaly's biomedical knowledge graph — 500 million relationships across biomedical concepts (targets, diseases, biomarkers, organ systems) with directional cause-and-effect rel
@@ -96,6 +100,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/causaly-llms.txt
+- group: other
+  href: https://artifacts.apis.io/causaly/privacy/causaly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/causaly-privacy-policy.yml
 created: '2026-07-17'
 description: Causaly is an agentic AI platform for life sciences R&D, helping pharmaceutical and biotech organizations accelerate drug discovery, target identification, biomarker research, disease pathophysiology analysis, indication expansion, competitive intelligence, and clinical evidence validation. The platform is built on a high-precision biomedical knowledge graph of roughly 500 million facts and 70 million directional relationships across ~5 million biomedical concepts and 150+ ontology categories, paired with a Scientific Information Retrieval System (SIRS) that filters hallucinations. Causaly exposes this graph programmatically through its Bio Graph API (API-token access plus R/Python client libraries), alongside agentic research, Bio Graph, and Pipeline Graph products.
 image: https://cdn.prod.website-files.com/66a8e5ccd2c6460e01d4d385/6718e08fb0203d34b9693190_causaly-logo-footer.svg
@@ -107,13 +116,24 @@ network: true
 overview: 'Causaly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Life Sciences, Biomedical, and Drug Discovery.
 
 
-  Causaly''s developer surface includes engineering blog, support, signup flow, authentication, and 8 more developer resources.'
-random_paper: 10
+  Causaly''s developer surface includes engineering blog, support, signup flow, authentication, and 9 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 19.9
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 12.1
+      score: 14.0
+      weight: 0.15
+    base: 18.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.8
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -121,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 19.9
+    operational_transparency: 4.8
+  previous_composite: 18.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

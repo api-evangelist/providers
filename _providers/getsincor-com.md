@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A2A 1.0.1 agent surface over JSON-RPC 2.0 exposing sixteen skills. Discover via the agent card, quote a skill (price, fee split, free-quota state, input/output JSON Schema) without side effects, then '
@@ -195,17 +199,28 @@ overview: 'SINCOR is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
   SINCOR''s developer surface includes authentication, changelog, pricing, sandbox, signup flow, and 24 more developer resources.'
 plans:
-- name: Getsincor Com Plans Pricing
+- name: SINCOR Plans Pricing
   plan_count: 3
   slug: getsincor-com-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Getsincor Com Rate Limits
+  name: SINCOR Rate Limits
   slug: getsincor-com-rate-limits
 score:
   band: thin
-  composite: 29.3
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    base: 34.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.56
   coverage:
     artifact_dirs: 19
     catalog_earned: 49.0
@@ -213,15 +228,15 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 42.9
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 37.4
+    developer_ergonomics: 59.5
+    discoverability: 73.2
+    operational_transparency: 33.3
+  previous_composite: 35.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -231,24 +246,24 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Getsincor Com Authentication
+  name: SINCOR Authentication
   slug: getsincor-com-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Getsincor Com Domain Security
+  name: SINCOR Domain Security
   slug: getsincor-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Getsincor Com Vulnerability Disclosure
+  name: SINCOR Vulnerability Disclosure
   slug: getsincor-com-vulnerability-disclosure
   summary_line: Hackerone
 slug: getsincor-com

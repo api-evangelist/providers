@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only OData v3 service that supplies product and brand data to Conagra's consumer brand websites. The service document at /odata advertises six entity sets; two of them resolve — Products (2,267 r
@@ -128,6 +132,31 @@ common:
   title: ''
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Conagra_Brands
+- group: commercial
+  href: https://artifacts.apis.io/conagra-brands/terms/conagra-brands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conagra-brands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/conagra-brands/privacy/conagra-brands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conagra-brands-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/conagra-brands/eligibility/conagra-brands-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/conagra-brands-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/conagra-brands/ai-preferences/conagra-brands-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/conagra-brands-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/conagra-brands/data-license/conagra-brands-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/conagra-brands-data-license.yml
 created: '2026-03-21'
 description: 'Conagra Brands is a leading North American branded consumer packaged goods (CPG) food company headquartered in Chicago, Illinois. Its portfolio of iconic frozen, refrigerated, and shelf-stable brands includes Marie Callender''s, Healthy Choice, Slim Jim, Reddi-wip, Hunt''s, Banquet, Birds Eye, Duncan Hines, and Orville Redenbacher''s. Conagra runs no developer program: there is no developer portal, no API documentation, no SDKs, no sign-up and no terms of use for API access, and both of its GitHub organizations are empty. It does, however, operate one public, undocumented API — the Brand Sites API at brands-api.conagrafoods.com, a read-only OData v3 service that backs its consumer brand websites and answers anonymous requests for 2,267 products and its brand codes. Partner integrations for foodservice, retail and supplier programs remain managed through direct B2B agreements rather than a public developer surface.'
 examples:
@@ -146,21 +175,32 @@ network: true
 overview: 'Conagra Brands is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Branded Foods, Consumer Packaged Goods, Food Service, Fortune 500, and Frozen Foods.
 
 
-  Conagra Brands'' developer surface includes support, engineering blog, and 17 more developer resources.'
+  Conagra Brands'' developer surface includes support, engineering blog, and 22 more developer resources.'
 plans:
 - name: Conagra Brands Plans Pricing
   plan_count: 0
   slug: conagra-brands-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Conagra Brands Rate Limits
   slug: conagra-brands-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.25
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -168,12 +208,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 19.0
-    discoverability: 67.0
-    operational_transparency: 2.6
+    discoverability: 67.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -181,7 +221,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.3
+  previous_composite: 22.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -190,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

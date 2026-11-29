@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -94,6 +98,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/lightelligence-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightelligence/terms/lightelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightelligence/privacy/lightelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightelligence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightelligence/eligibility/lightelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightelligence-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightelligence/data-license/lightelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightelligence-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: Lightelligence sells optoelectronic hardware (PCIe accelerator cards, optical switches) with no hosted API at all, and the one developer program it did run has been taken down — the lightelligence-sdk PyPI package, its Read the Docs reference and the Lightelligence/SDKDocs repository all 404 while the company's own public SDKExamples repo still tells users to install them.
@@ -122,21 +146,32 @@ network: true
 overview: 'Lightelligence is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Optical Computing, Photonics, Semiconductors, and AI Infrastructure.
 
 
-  Lightelligence''s developer surface includes engineering blog, support, and 10 more developer resources.'
+  Lightelligence''s developer surface includes engineering blog, support, and 14 more developer resources.'
 plans:
 - name: Lightelligence Plans Pricing
   plan_count: 0
   slug: lightelligence-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Lightelligence Rate Limits
   slug: lightelligence-rate-limits
 score:
   band: emerging
-  composite: 11.3
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.45
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,21 +179,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 11.3
+    operational_transparency: 4.8
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

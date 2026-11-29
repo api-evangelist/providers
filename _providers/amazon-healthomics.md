@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,132 +25,485 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 43
+- acting_count: 72
   human_in_the_loop: 0
-  name: Amazon Healthomics Agentic Access
-  operation_count: 72
+  name: Amazon HealthOmics Agentic Access
+  operation_count: 119
   slug: amazon-healthomics-agentic-access
-  summary_line: 72 operations · 43 acting
-api_count: 1
+  summary_line: 119 operations · 72 acting
+api_count: 20
 apis:
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Import API from Amazon HealthOmics — 6 operation(s) for import.
   name: Amazon HealthOmics Import API
+  phrasing_intents:
+  - id: StartAnnotationImportJob
+    intent: Import variant annotations into a store
+    question: How do I load variant annotations into an annotation store?
+  - id: GetAnnotationImportJob
+    intent: Get an annotation import job
+    question: Has my annotation import job finished?
+  - id: CancelAnnotationImportJob
+    intent: Cancel an annotation import job
+    question: How do I stop an annotation import that is still running?
+  - id: ListAnnotationImportJobs
+    intent: List annotation import jobs
+    question: Which annotation import jobs have I run?
+  - id: StartVariantImportJob
+    intent: Import variant data into a store
+    question: How do I load variant data into a variant store?
+  - id: GetVariantImportJob
+    intent: Get a variant import job
+    question: Has my variant import job finished?
+  - id: CancelVariantImportJob
+    intent: Cancel a variant import job
+    question: How do I stop a variant import that is still running?
+  - id: ListVariantImportJobs
+    intent: List variant import jobs
+    question: Which variant import jobs have I run?
+  phrasing_ops: 8
   slug: amazon-healthomics-import-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Referencestore API from Amazon HealthOmics — 9 operation(s) for referencestore.
   name: Amazon HealthOmics Referencestore API
+  phrasing_intents:
+  - id: CreateReferenceStore
+    intent: Create a reference genome store
+    question: How do I create a store to hold reference genomes for my Omics project?
+  - id: GetReferenceStore
+    intent: Get a reference genome store
+    question: What is the status of a reference store I created?
+  - id: DeleteReferenceStore
+    intent: Delete a reference genome store
+    question: How do I delete a reference store that still has genomes in it?
+  - id: ListReferenceStores
+    intent: List reference genome stores
+    question: Which reference stores exist in my account?
+  - id: GetReferenceImportJob
+    intent: Check a reference import job
+    question: Has my reference genome import finished?
+  - id: StartReferenceImportJob
+    intent: Import a reference genome from S3
+    question: How do I import a FASTA reference genome from an S3 bucket into a reference store?
+  - id: ListReferenceImportJobs
+    intent: List reference import jobs
+    question: What reference import jobs have run in a reference store?
+  - id: GetReference
+    intent: Download parts of a reference genome
+    question: How do I download a part of a reference genome file?
+  phrasing_ops: 11
   slug: amazon-healthomics-referencestore-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Referencestores API from Amazon HealthOmics — 1 operation(s) for referencestores.
   name: Amazon HealthOmics Referencestores API
+  phrasing_intents:
+  - id: ListReferenceStores
+    intent: List reference stores
+    question: Which reference stores are linked to my account?
+  phrasing_ops: 1
   slug: amazon-healthomics-referencestores-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Run API from Amazon HealthOmics — 5 operation(s) for run.
   name: Amazon HealthOmics Run API
+  phrasing_intents:
+  - id: ListRunsInBatch
+    intent: List runs within a run batch
+    question: Which individual runs belong to a specific run batch?
+  - id: StartRun
+    intent: Start a workflow run
+    question: How do I start a new workflow run?
+  - id: ListRuns
+    intent: List workflow runs
+    question: What runs have I started in HealthOmics?
+  - id: GetRun
+    intent: Get a run's details
+    question: What is the status of a specific run?
+  - id: DeleteRun
+    intent: Delete a run
+    question: Can I delete a run that has already completed or failed?
+  - id: CancelRun
+    intent: Cancel a running run
+    question: How do I stop a run that is still in progress?
+  - id: GetRunTask
+    intent: Get a run task's details
+    question: What is the status of one specific task within a run?
+  - id: ListRunTasks
+    intent: List the tasks of a run
+    question: Which tasks in my run have failed?
+  phrasing_ops: 8
   slug: amazon-healthomics-run-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Sequencestore API from Amazon HealthOmics — 21 operation(s) for sequencestore.
   name: Amazon HealthOmics Sequencestore API
+  phrasing_intents:
+  - id: GetReadSetImportJob
+    intent: Get a read set import job
+    question: Has my read set import job finished?
+  - id: StartReadSetImportJob
+    intent: Import read sets into a sequence store
+    question: How do I import FASTQ files into a sequence store?
+  - id: ListReadSetImportJobs
+    intent: List read set import jobs
+    question: Which read set import jobs are running in my sequence store?
+  - id: GetReadSetMetadata
+    intent: Get read set metadata
+    question: What are the metadata fields of a read set?
+  - id: AbortMultipartReadSetUpload
+    intent: Abort a multipart read set upload
+    question: How do I stop a multipart read set upload?
+  - id: CompleteMultipartReadSetUpload
+    intent: Complete a multipart read set upload
+    question: How do I finish a multipart read set upload after uploading all parts?
+  - id: CreateMultipartReadSetUpload
+    intent: Start a multipart read set upload
+    question: How do I upload a large read set in parts?
+  - id: GetReadSetActivationJob
+    intent: Get a read set activation job
+    question: Has my read set activation job finished?
+  phrasing_ops: 22
   slug: amazon-healthomics-sequencestore-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Sequencestores API from Amazon HealthOmics — 1 operation(s) for sequencestores.
   name: Amazon HealthOmics Sequencestores API
+  phrasing_intents:
+  - id: CreateSequenceStore
+    intent: Create a sequence store for read sets
+    question: How do I create a sequence store to hold FASTQ or BAM files?
+  - id: GetSequenceStore
+    intent: Get a sequence store's metadata
+    question: What reference genome and metadata does a sequence store have?
+  - id: UpdateSequenceStore
+    intent: Update a sequence store
+    question: Can I change the description of an existing sequence store?
+  - id: DeleteSequenceStore
+    intent: Delete a sequence store
+    question: How do I delete a sequence store that still has read sets?
+  - id: ListSequenceStores
+    intent: List sequence stores
+    question: Which sequence stores exist in my account?
+  phrasing_ops: 5
   slug: amazon-healthomics-sequencestores-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon HealthOmics — 2 operation(s) for tags.
   name: Amazon HealthOmics Tags API
+  phrasing_intents:
+  - id: TagResource
+    intent: Tag an Omics resource
+    question: How do I add tags to an Omics workflow or reference?
+  - id: UntagResource
+    intent: Remove tags from an Omics resource
+    question: How do I remove a tag from an Omics workflow or reference?
+  - id: ListTagsForResource
+    intent: List tags on an Omics resource
+    question: Which tags are attached to an Omics workflow or reference?
+  phrasing_ops: 3
   slug: amazon-healthomics-tags-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Workflow API from Amazon HealthOmics — 2 operation(s) for workflow.
   name: Amazon HealthOmics Workflow API
+  phrasing_intents:
+  - id: CreateWorkflow
+    intent: Create a private workflow
+    question: How do I create a private workflow from a WDL or Nextflow definition?
+  - id: ListWorkflows
+    intent: List workflows
+    question: Which workflows have I created in HealthOmics?
+  - id: GetWorkflow
+    intent: Get a workflow's details
+    question: What are the details of a specific workflow?
+  - id: UpdateWorkflow
+    intent: Update a workflow's details
+    question: How do I change the default storage type of an existing workflow?
+  - id: DeleteWorkflow
+    intent: Delete a workflow
+    question: How do I delete a workflow I no longer need?
+  phrasing_ops: 5
   slug: amazon-healthomics-workflow-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics Configuration API from Amazon HealthOmics — 2 operation(s) for healthomics configuration.
   name: Amazon HealthOmics Healthomics Configuration API
+  phrasing_intents:
+  - id: CreateConfiguration
+    intent: Create an Omics configuration
+    question: How do I create a configuration for my Omics workflows?
+  - id: ListConfigurations
+    intent: List Omics configurations
+    question: Which Omics configurations exist in my account?
+  - id: GetConfiguration
+    intent: Get an Omics configuration
+    question: What run configurations does a named Omics configuration have?
+  - id: DeleteConfiguration
+    intent: Delete an Omics configuration
+    question: How do I delete an Omics configuration?
+  phrasing_ops: 4
   slug: amazon-healthomics-configuration-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics Operations API from Amazon HealthOmics — 3 operation(s) for healthomics operations.
   name: Amazon HealthOmics Healthomics Operations API
+  phrasing_intents:
+  - id: DeleteAnnotationStoreVersions
+    intent: Delete versions of an annotation store
+    question: How do I remove old versions from an annotation store?
+  - id: ListAnnotationStoreVersions
+    intent: List versions of an annotation store
+    question: What versions exist in an annotation store?
+  - id: ListShares
+    intent: List resource shares
+    question: Which resources have been shared with my account?
+  phrasing_ops: 3
   slug: amazon-healthomics-operations-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics Runbatch API from Amazon HealthOmics — 4 operation(s) for healthomics runbatch.
   name: Amazon HealthOmics Healthomics Runbatch API
+  phrasing_intents:
+  - id: CancelRunBatch
+    intent: Cancel all runs in a workflow batch
+    question: How do I stop every workflow run in a batch that hasn't started yet?
+  - id: DeleteRunBatch
+    intent: Delete the workflow runs inside a batch
+    question: How do I remove the individual workflow runs from a batch?
+  - id: StartRunBatch
+    intent: Start a batch of workflow runs
+    question: How do I group many workflow runs into one batch?
+  - id: ListBatch
+    intent: List workflow run batches
+    question: Which workflow batches have I started in Omics?
+  - id: GetBatch
+    intent: Get a workflow run batch's status
+    question: What is the current status of a workflow batch?
+  - id: DeleteBatch
+    intent: Delete a workflow run batch's metadata
+    question: How do I clean up the metadata of a finished workflow batch?
+  phrasing_ops: 6
   slug: amazon-healthomics-runbatch-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics Runcache API from Amazon HealthOmics — 2 operation(s) for healthomics runcache.
   name: Amazon HealthOmics Healthomics Runcache API
+  phrasing_intents:
+  - id: CreateRunCache
+    intent: Create a run cache
+    question: How do I cache outputs from private runs so they can be reused?
+  - id: ListRunCaches
+    intent: List run caches
+    question: Which run caches have I created for call caching?
+  - id: GetRunCache
+    intent: Get a run cache
+    question: What S3 location and behavior does a run cache use?
+  - id: UpdateRunCache
+    intent: Update a run cache
+    question: Can I change the default cache behavior of a run cache?
+  - id: DeleteRunCache
+    intent: Delete a run cache
+    question: Does deleting a run cache also delete the cached data in S3?
+  phrasing_ops: 5
   slug: amazon-healthomics-runcache-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics S3Accesspolicy API from Amazon HealthOmics — 1 operation(s) for healthomics s3accesspolicy.
   name: Amazon HealthOmics Healthomics S3Accesspolicy API
+  phrasing_intents:
+  - id: DeleteS3AccessPolicy
+    intent: Delete an S3 access policy from a store
+    question: How do I remove the S3 access policy from a store?
+  - id: GetS3AccessPolicy
+    intent: Get an S3 access policy on a store
+    question: What does the S3 access policy on my store look like?
+  - id: PutS3AccessPolicy
+    intent: Add an S3 access policy to a store
+    question: How do I attach an access policy to an Omics store?
+  phrasing_ops: 3
   slug: amazon-healthomics-s3accesspolicy-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics Share API from Amazon HealthOmics — 2 operation(s) for healthomics share.
   name: Amazon HealthOmics Healthomics Share API
+  phrasing_intents:
+  - id: CreateShare
+    intent: Share a HealthOmics resource cross-account
+    question: How do I share a variant store with a user in another account?
+  - id: GetShare
+    intent: Get a cross-account share's metadata
+    question: What is the status of a share I offered or accepted?
+  - id: AcceptShare
+    intent: Accept a shared resource offer
+    question: How do I accept an offer to access a shared variant store?
+  - id: DeleteShare
+    intent: Delete a cross-account share
+    question: How do I revoke a shared resource from a subscriber?
+  - id: ListShares
+    intent: List cross-account shares for an account
+    question: Which HealthOmics resources have been shared with my account?
+  phrasing_ops: 5
   slug: amazon-healthomics-share-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Healthomics Version API from Amazon HealthOmics — 4 operation(s) for healthomics version.
   name: Amazon HealthOmics Healthomics Version API
+  phrasing_intents:
+  - id: DeleteAnnotationStoreVersions
+    intent: Delete versions of an annotation store
+    question: Can I delete several versions of an annotation store at once?
+  - id: CreateAnnotationStoreVersion
+    intent: Create a version of an annotation store
+    question: How do I create a new version of an annotation store from an existing one?
+  - id: GetAnnotationStoreVersion
+    intent: Get an annotation store version's metadata
+    question: What metadata is recorded for a specific version of an annotation store?
+  - id: UpdateAnnotationStoreVersion
+    intent: Update an annotation store version's description
+    question: How do I change the description of an existing annotation store version?
+  - id: ListAnnotationStoreVersions
+    intent: List an annotation store's versions
+    question: Which versions exist for a given annotation store?
+  - id: CreateWorkflowVersion
+    intent: Create a version of a workflow
+    question: How do I create a new version of a workflow from a ZIP file or S3 definition?
+  - id: ListWorkflowVersions
+    intent: List versions of a workflow
+    question: What versions of a workflow are available to me?
+  - id: GetWorkflowVersion
+    intent: Get a workflow version's details
+    question: What configuration and storage settings does a specific workflow version have?
+  phrasing_ops: 10
   slug: amazon-healthomics-version-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Annotation Store API from Amazon HealthOmics — 2 operation(s) for annotation store.
   name: Amazon HealthOmics Annotation Store API
+  phrasing_intents:
+  - id: CreateAnnotationStore
+    intent: Create an annotation store
+    question: How do I create a store to hold variant annotations?
+  - id: GetAnnotationStore
+    intent: Get an annotation store
+    question: What format and options does an annotation store use?
+  - id: UpdateAnnotationStore
+    intent: Update an annotation store
+    question: Can I change the description of an existing annotation store?
+  - id: DeleteAnnotationStore
+    intent: Delete an annotation store
+    question: How do I delete an annotation store?
+  phrasing_ops: 4
   slug: amazon-healthomics-annotation-store-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Annotation Stores API from Amazon HealthOmics — 1 operation(s) for annotation stores.
   name: Amazon HealthOmics Annotation Stores API
+  phrasing_intents:
+  - id: CreateAnnotationStore
+    intent: Create an annotation store
+    question: How do I create a store to hold annotation files?
+  - id: GetAnnotationStore
+    intent: Get an annotation store
+    question: What format and size is an annotation store?
+  - id: UpdateAnnotationStore
+    intent: Update an annotation store
+    question: Can I change the description of an existing annotation store?
+  - id: DeleteAnnotationStore
+    intent: Delete an annotation store
+    question: How do I delete an annotation store?
+  - id: ListAnnotationStores
+    intent: List annotation stores
+    question: Which annotation stores do I have?
+  phrasing_ops: 5
   slug: amazon-healthomics-annotation-stores-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Run Group API from Amazon HealthOmics — 2 operation(s) for run group.
   name: Amazon HealthOmics Run Group API
+  phrasing_intents:
+  - id: CreateRunGroup
+    intent: Create a run group
+    question: How do I cap the number of concurrent runs for my workflows?
+  - id: ListRunGroups
+    intent: List run groups
+    question: Which run groups have I created for my workflows?
+  - id: GetRunGroup
+    intent: Get a run group
+    question: What are the settings of one run group?
+  - id: UpdateRunGroup
+    intent: Update a run group
+    question: Can I raise the maximum run time of an existing run group?
+  - id: DeleteRunGroup
+    intent: Delete a run group
+    question: How do I delete a run group I no longer need?
+  phrasing_ops: 5
   slug: amazon-healthomics-run-group-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Variant Store API from Amazon HealthOmics — 2 operation(s) for variant store.
   name: Amazon HealthOmics Variant Store API
+  phrasing_intents:
+  - id: CreateVariantStore
+    intent: Create a variant store
+    question: How do I create a variant store to hold genomic variant data?
+  - id: GetVariantStore
+    intent: Get a variant store
+    question: What is the status of my variant store?
+  - id: UpdateVariantStore
+    intent: Update a variant store
+    question: Can I change the description of an existing variant store?
+  - id: DeleteVariantStore
+    intent: Delete a variant store
+    question: How do I delete a variant store?
+  phrasing_ops: 4
   slug: amazon-healthomics-variant-store-api
 - baseURL: https://omics.amazonaws.com
   baseurl_source: declared
   description: The Variant Stores API from Amazon HealthOmics — 1 operation(s) for variant stores.
   name: Amazon HealthOmics Variant Stores API
+  phrasing_intents:
+  - id: CreateVariantStore
+    intent: Create a variant store
+    question: How do I create a variant store for storing genomic variant data?
+  - id: GetVariantStore
+    intent: Get a variant store
+    question: What reference and status does a variant store have?
+  - id: UpdateVariantStore
+    intent: Update a variant store
+    question: How do I change the description of an existing variant store?
+  - id: DeleteVariantStore
+    intent: Delete a variant store
+    question: How do I delete a variant store?
+  - id: ListVariantStores
+    intent: List variant stores
+    question: Which variant stores exist in my account?
+  phrasing_ops: 5
   slug: amazon-healthomics-variant-stores-api
 arazzos:
 - description: Start a read set activation job in a sequence store and poll it to completion.
@@ -182,7 +536,7 @@ arazzos:
 - description: Create a run group, start a run inside it, and poll the run to completion.
   name: Amazon HealthOmics Run a Workflow in a Run Group
   slug: amazon-healthomics-run-workflow-in-group-workflow
-artifact_total: 1197
+artifact_total: 1299
 collections:
 - collection_type: postman
   name: Amazon Omics AnnotationStore API
@@ -266,6 +620,100 @@ collections:
   name: Amazon Omics AnnotationStore Workflow API
   slug: open-amazon-healthomics-workflow-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/rules/amazon-healthomics-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-healthomics-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/rules/amazon-healthomics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-healthomics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/rules/amazon-healthomics-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-healthomics-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/vocabulary/amazon-healthomics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-healthomics-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/data-model/amazon-healthomics-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-healthomics-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/errors/amazon-healthomics-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-healthomics-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthomics/conformance/amazon-healthomics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-healthomics-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-healthomics/llms/amazon-healthomics-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-healthomics-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-healthomics/mcp/amazon-healthomics-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-healthomics-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-healthomics/well-known/amazon-healthomics-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-healthomics-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-healthomics/well-known/amazon-healthomics-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-healthomics-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthomics/hosts/amazon-healthomics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-healthomics-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthomics/vendors/amazon-healthomics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-healthomics-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-healthomics/packages/amazon-healthomics-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-healthomics-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/2026/07/healthomics-tokyo-ohio/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-healthomics/plans/amazon-healthomics-plans-pricing.yml
   title: ''
@@ -384,10 +832,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/industries/healthcare/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -426,6 +870,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-healthomics-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-healthomics/terms/amazon-healthomics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-healthomics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthomics/privacy/amazon-healthomics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-healthomics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthomics/compliance/amazon-healthomics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-healthomics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthomics/eligibility/amazon-healthomics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-healthomics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-healthomics/ai-preferences/amazon-healthomics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-healthomics-ai-preferences.yml
 created: '2026-03-16'
 description: AWS HealthOmics is a purpose-built service for healthcare and life sciences organizations that helps store, query, and analyze genomic, transcriptomic, and other omics data to generate insights and accelerate scientific discoveries and improve healthcare.
 examples:
@@ -1041,13 +1510,313 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Healthomics Finops
+  name: Amazon HealthOmics Finops
   primary_unit: instance-hour
   service_category: ''
   slug: amazon-healthomics-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-healthomics.png
 json_schemas:
+- name: AcceptShareRequest
+  property_count: 1
+  slug: amazon-healthomics-accept-share-request
+- name: CancelRunBatchRequest
+  property_count: 1
+  slug: amazon-healthomics-cancel-run-batch-request
+- name: CreateAnnotationStoreRequest
+  property_count: 8
+  slug: amazon-healthomics-create-annotation-store-request
+- name: CreateAnnotationStoreResponse
+  property_count: 8
+  slug: amazon-healthomics-create-annotation-store-response
+- name: CreateAnnotationStoreVersionResponse
+  property_count: 7
+  slug: amazon-healthomics-create-annotation-store-version-response
+- name: CreateConfigurationRequest
+  property_count: 5
+  slug: amazon-healthomics-create-configuration-request
+- name: CreateConfigurationResponse
+  property_count: 8
+  slug: amazon-healthomics-create-configuration-response
+- name: CreateReferenceStoreRequest
+  property_count: 5
+  slug: amazon-healthomics-create-reference-store-request
+- name: CreateReferenceStoreResponse
+  property_count: 6
+  slug: amazon-healthomics-create-reference-store-response
+- name: CreateRunCacheRequest
+  property_count: 7
+  slug: amazon-healthomics-create-run-cache-request
+- name: CreateRunCacheResponse
+  property_count: 4
+  slug: amazon-healthomics-create-run-cache-response
+- name: CreateRunGroupRequest
+  property_count: 7
+  slug: amazon-healthomics-create-run-group-request
+- name: CreateRunGroupResponse
+  property_count: 3
+  slug: amazon-healthomics-create-run-group-response
+- name: CreateSequenceStoreRequest
+  property_count: 9
+  slug: amazon-healthomics-create-sequence-store-request
+- name: CreateSequenceStoreResponse
+  property_count: 12
+  slug: amazon-healthomics-create-sequence-store-response
+- name: CreateShareRequest
+  property_count: 3
+  slug: amazon-healthomics-create-share-request
+- name: CreateShareResponse
+  property_count: 3
+  slug: amazon-healthomics-create-share-response
+- name: CreateVariantStoreRequest
+  property_count: 5
+  slug: amazon-healthomics-create-variant-store-request
+- name: CreateVariantStoreResponse
+  property_count: 5
+  slug: amazon-healthomics-create-variant-store-response
+- name: CreateWorkflowRequest
+  property_count: 20
+  slug: amazon-healthomics-create-workflow-request
+- name: CreateWorkflowResponse
+  property_count: 5
+  slug: amazon-healthomics-create-workflow-response
+- name: CreateWorkflowVersionRequest
+  property_count: 21
+  slug: amazon-healthomics-create-workflow-version-request
+- name: DeleteAnnotationStoreRequest
+  property_count: 2
+  slug: amazon-healthomics-delete-annotation-store-request
+- name: DeleteAnnotationStoreVersionsRequest
+  property_count: 3
+  slug: amazon-healthomics-delete-annotation-store-versions-request
+- name: DeleteAnnotationStoreVersionsResponse
+  property_count: 1
+  slug: amazon-healthomics-delete-annotation-store-versions-response
+- name: DeleteS3AccessPolicyRequest
+  property_count: 1
+  slug: amazon-healthomics-delete-s3-access-policy-request
+- name: DeleteS3AccessPolicyResponse
+  property_count: 0
+  slug: amazon-healthomics-delete-s3-access-policy-response
+- name: DeleteShareRequest
+  property_count: 1
+  slug: amazon-healthomics-delete-share-request
+- name: DeleteVariantStoreRequest
+  property_count: 2
+  slug: amazon-healthomics-delete-variant-store-request
+- name: GetAnnotationImportResponse
+  property_count: 13
+  slug: amazon-healthomics-get-annotation-import-response
+- name: GetAnnotationStoreResponse
+  property_count: 15
+  slug: amazon-healthomics-get-annotation-store-response
+- name: GetAnnotationStoreVersionResponse
+  property_count: 13
+  slug: amazon-healthomics-get-annotation-store-version-response
+- name: GetBatchResponse
+  property_count: 15
+  slug: amazon-healthomics-get-batch-response
+- name: GetConfigurationRequest
+  property_count: 1
+  slug: amazon-healthomics-get-configuration-request
+- name: GetConfigurationResponse
+  property_count: 8
+  slug: amazon-healthomics-get-configuration-response
+- name: GetReferenceImportJobResponse
+  property_count: 8
+  slug: amazon-healthomics-get-reference-import-job-response
+- name: GetReferenceMetadataResponse
+  property_count: 12
+  slug: amazon-healthomics-get-reference-metadata-response
+- name: GetRunCacheResponse
+  property_count: 10
+  slug: amazon-healthomics-get-run-cache-response
+- name: GetRunGroupResponse
+  property_count: 9
+  slug: amazon-healthomics-get-run-group-response
+- name: GetRunResponse
+  property_count: 43
+  slug: amazon-healthomics-get-run-response
+- name: GetRunTaskResponse
+  property_count: 17
+  slug: amazon-healthomics-get-run-task-response
+- name: GetS3AccessPolicyRequest
+  property_count: 1
+  slug: amazon-healthomics-get-s3-access-policy-request
+- name: GetS3AccessPolicyResponse
+  property_count: 5
+  slug: amazon-healthomics-get-s3-access-policy-response
+- name: GetSequenceStoreResponse
+  property_count: 13
+  slug: amazon-healthomics-get-sequence-store-response
+- name: GetVariantImportResponse
+  property_count: 11
+  slug: amazon-healthomics-get-variant-import-response
+- name: GetVariantStoreResponse
+  property_count: 12
+  slug: amazon-healthomics-get-variant-store-response
+- name: GetWorkflowRequest
+  property_count: 4
+  slug: amazon-healthomics-get-workflow-request
+- name: GetWorkflowResponse
+  property_count: 25
+  slug: amazon-healthomics-get-workflow-response
+- name: GetWorkflowVersionResponse
+  property_count: 26
+  slug: amazon-healthomics-get-workflow-version-response
+- name: ListAnnotationImportJobsRequest
+  property_count: 4
+  slug: amazon-healthomics-list-annotation-import-jobs-request
+- name: ListAnnotationStoreVersionsRequest
+  property_count: 4
+  slug: amazon-healthomics-list-annotation-store-versions-request
+- name: ListAnnotationStoreVersionsResponse
+  property_count: 2
+  slug: amazon-healthomics-list-annotation-store-versions-response
+- name: ListAnnotationStoresRequest
+  property_count: 4
+  slug: amazon-healthomics-list-annotation-stores-request
+- name: ListAnnotationStoresResponse
+  property_count: 2
+  slug: amazon-healthomics-list-annotation-stores-response
+- name: ListBatchRequest
+  property_count: 5
+  slug: amazon-healthomics-list-batch-request
+- name: ListBatchResponse
+  property_count: 2
+  slug: amazon-healthomics-list-batch-response
+- name: ListConfigurationsRequest
+  property_count: 2
+  slug: amazon-healthomics-list-configurations-request
+- name: ListConfigurationsResponse
+  property_count: 2
+  slug: amazon-healthomics-list-configurations-response
+- name: ListReferenceStoresRequest
+  property_count: 3
+  slug: amazon-healthomics-list-reference-stores-request
+- name: ListReferenceStoresResponse
+  property_count: 2
+  slug: amazon-healthomics-list-reference-stores-response
+- name: ListReferencesRequest
+  property_count: 4
+  slug: amazon-healthomics-list-references-request
+- name: ListRunCachesRequest
+  property_count: 2
+  slug: amazon-healthomics-list-run-caches-request
+- name: ListRunCachesResponse
+  property_count: 2
+  slug: amazon-healthomics-list-run-caches-response
+- name: ListRunGroupsRequest
+  property_count: 3
+  slug: amazon-healthomics-list-run-groups-request
+- name: ListRunGroupsResponse
+  property_count: 2
+  slug: amazon-healthomics-list-run-groups-response
+- name: ListRunsInBatchRequest
+  property_count: 6
+  slug: amazon-healthomics-list-runs-in-batch-request
+- name: ListRunsRequest
+  property_count: 6
+  slug: amazon-healthomics-list-runs-request
+- name: ListSequenceStoresRequest
+  property_count: 3
+  slug: amazon-healthomics-list-sequence-stores-request
+- name: ListSharesRequest
+  property_count: 4
+  slug: amazon-healthomics-list-shares-request
+- name: ListSharesResponse
+  property_count: 2
+  slug: amazon-healthomics-list-shares-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-healthomics-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-healthomics-list-tags-for-resource-response
+- name: ListVariantImportJobsRequest
+  property_count: 4
+  slug: amazon-healthomics-list-variant-import-jobs-request
+- name: ListVariantStoresRequest
+  property_count: 4
+  slug: amazon-healthomics-list-variant-stores-request
+- name: ListVariantStoresResponse
+  property_count: 2
+  slug: amazon-healthomics-list-variant-stores-response
+- name: ListWorkflowsRequest
+  property_count: 4
+  slug: amazon-healthomics-list-workflows-request
+- name: PutS3AccessPolicyRequest
+  property_count: 2
+  slug: amazon-healthomics-put-s3-access-policy-request
+- name: PutS3AccessPolicyResponse
+  property_count: 3
+  slug: amazon-healthomics-put-s3-access-policy-response
+- name: StartAnnotationImportRequest
+  property_count: 7
+  slug: amazon-healthomics-start-annotation-import-request
+- name: StartReferenceImportJobRequest
+  property_count: 4
+  slug: amazon-healthomics-start-reference-import-job-request
+- name: StartRunBatchRequest
+  property_count: 5
+  slug: amazon-healthomics-start-run-batch-request
+- name: StartRunBatchResponse
+  property_count: 5
+  slug: amazon-healthomics-start-run-batch-response
+- name: StartRunRequest
+  property_count: 24
+  slug: amazon-healthomics-start-run-request
+- name: StartRunResponse
+  property_count: 8
+  slug: amazon-healthomics-start-run-response
+- name: StartVariantImportRequest
+  property_count: 5
+  slug: amazon-healthomics-start-variant-import-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-healthomics-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-healthomics-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-healthomics-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-healthomics-untag-resource-response
+- name: UpdateAnnotationStoreRequest
+  property_count: 2
+  slug: amazon-healthomics-update-annotation-store-request
+- name: UpdateAnnotationStoreResponse
+  property_count: 9
+  slug: amazon-healthomics-update-annotation-store-response
+- name: UpdateAnnotationStoreVersionResponse
+  property_count: 8
+  slug: amazon-healthomics-update-annotation-store-version-response
+- name: UpdateRunCacheRequest
+  property_count: 4
+  slug: amazon-healthomics-update-run-cache-request
+- name: UpdateRunGroupRequest
+  property_count: 6
+  slug: amazon-healthomics-update-run-group-request
+- name: UpdateSequenceStoreRequest
+  property_count: 7
+  slug: amazon-healthomics-update-sequence-store-request
+- name: UpdateSequenceStoreResponse
+  property_count: 13
+  slug: amazon-healthomics-update-sequence-store-response
+- name: UpdateVariantStoreRequest
+  property_count: 2
+  slug: amazon-healthomics-update-variant-store-request
+- name: UpdateVariantStoreResponse
+  property_count: 7
+  slug: amazon-healthomics-update-variant-store-response
+- name: UpdateWorkflowRequest
+  property_count: 6
+  slug: amazon-healthomics-update-workflow-request
+- name: UpdateWorkflowVersionRequest
+  property_count: 6
+  slug: amazon-healthomics-update-workflow-version-request
 - name: AbortMultipartReadSetUploadRequest
   property_count: 0
   slug: healthomics-abort-multipart-read-set-upload-request
@@ -3809,28 +4578,32 @@ jsonld:
   property_count: 0
   slug: amazon-healthomics-context
 layout: provider
+mcp_servers:
+- description: MCP server; 57 tools listed.
+  name: AWS HealthOmics MCP Server
+  slug: aws-healthomics-mcp-server
 modified: '2026-09-16'
 name: Amazon HealthOmics
 nav: Providers
 network: true
-overview: 'Amazon HealthOmics publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Import API, Referencestore API, Referencestores API, and 17 more. Tagged areas include Amazon Web Services, Bioinformatics, Genomics, Healthcare, and Life Sciences.
+overview: 'Amazon HealthOmics is listed with 20 APIs on the [APIs.io](https://apis.io/) network, including Import API, Referencestore API, Referencestores API, and 17 more. Tagged areas include Amazon Web Services, Bioinformatics, Genomics, Healthcare, and Life Sciences.
 
 
-  The Amazon HealthOmics catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon HealthOmics catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon HealthOmics'' developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 28 more developer resources.'
+  Amazon HealthOmics'' developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 52 more developer resources.'
 plans:
-- name: Amazon Healthomics Plans Pricing
+- name: Amazon HealthOmics Plans Pricing
   plan_count: 11
   slug: amazon-healthomics-plans-pricing
-- name: Amazon Healthomics Price Estimates
+- name: Amazon HealthOmics Price Estimates
   plan_count: 0
   slug: amazon-healthomics-price-estimates
-random_paper: 12
+random_paper: 14
 rate_limits:
-- limit_count: 5
-  name: Amazon Healthomics Rate Limits
+- limit_count: 28
+  name: Amazon HealthOmics Rate Limits
   slug: amazon-healthomics-rate-limits
 rules:
 - authorship: generated
@@ -3845,6 +4618,18 @@ rules:
     warn: 3
   slug: amazon-healthomics-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon HealthOmics API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-healthomics-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3857,44 +4642,63 @@ rules:
     warn: 8
   slug: amazon-healthomics-spectral-rules
 score:
-  band: strong
-  composite: 65.4
+  band: exemplar
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 75.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.04
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.6
+    artifact_dirs: 43
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 65.8
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 82.5
     developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    discoverability: 88.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.1
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 35.0
-      total: 20
+      marker_coverage: 95.2
+      total: 21
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3902,19 +4706,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-healthomics/amazon-healthomics-2026-07-25T200010.png
 security:
 - kind: authentication
-  name: Amazon Healthomics Authentication
+  name: Amazon HealthOmics Authentication
   slug: amazon-healthomics-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Healthomics Domain Security
+  name: Amazon HealthOmics Domain Security
   slug: amazon-healthomics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Healthomics Vulnerability Disclosure
+  name: Amazon HealthOmics Vulnerability Disclosure
   slug: amazon-healthomics-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Healthomics Trust Center
+  name: Amazon HealthOmics Trust Center
   slug: amazon-healthomics-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-healthomics

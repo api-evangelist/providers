@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -76,6 +80,21 @@ common:
   title: ''
   type: Documentation
   url: https://info.subito.it/
+- group: commercial
+  href: https://artifacts.apis.io/subito/terms/subito-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/subito-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/subito/eligibility/subito-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/subito-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/subito/ai-preferences/subito-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/subito-ai-preferences.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation pages (e.g., https://www.subito.it/api-docs) return a service-unavailable HTML page, and no OpenAPI/AsyncAPI/GraphQL spec is publicly available.
@@ -95,29 +114,40 @@ network: true
 overview: 'Subito.it is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Marketplace, Classifieds, E-Commerce, Italy, and Recommerce.
 
 
-  Subito.it''s developer surface includes support, documentation, and 6 more developer resources.'
-random_paper: 14
+  Subito.it''s developer surface includes support, documentation, and 9 more developer resources.'
+random_paper: 12
 scopes:
-- name: Subito Scopes
+- name: Subito.it Scopes
   scope_count: 0
   slug: subito-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 9.0
+  band: emerging
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 12.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.16
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 14.3
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -143,9 +173,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,11 +184,11 @@ score:
 screenshot: https://apis.io/screenshots/subito/subito-2026-11-03T143945.png
 security:
 - kind: authentication
-  name: Subito Authentication
+  name: Subito.it Authentication
   slug: subito-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Subito Domain Security
+  name: Subito.it Domain Security
   slug: subito-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: subito

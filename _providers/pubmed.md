@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Pubmed Agentic Access
+  name: PubMed Agentic Access
   operation_count: 9
   slug: pubmed-agentic-access
   summary_line: 9 operations · 1 acting
@@ -67,31 +71,70 @@ apis:
   baseurl_source: declared
   description: Operations for managing sets of records on the Entrez History server
   name: PubMed History API
+  phrasing_intents:
+  - id: EPost
+    intent: Save UIDs to the Entrez History server
+    question: How do I save a batch of PubMed IDs so I can fetch them later?
+  phrasing_ops: 1
   slug: pubmed-history-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
   description: Operations for retrieving database metadata and information
   name: PubMed Info API
+  phrasing_intents:
+  - id: EInfo
+    intent: Get information about an Entrez database
+    question: What fields and links does a particular Entrez database support?
+  phrasing_ops: 1
   slug: pubmed-info-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
   description: Operations for finding linked records between databases
   name: PubMed Links API
+  phrasing_intents:
+  - id: ELink
+    intent: Find records linked to PubMed IDs
+    question: How do I find articles that cite a given PubMed ID?
+  phrasing_ops: 1
   slug: pubmed-links-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
   description: Operations for retrieving records from Entrez databases
   name: PubMed Retrieval API
+  phrasing_intents:
+  - id: EFetch
+    intent: Retrieve full records from Entrez
+    question: How do I fetch full PubMed records for a list of UIDs?
+  phrasing_ops: 1
   slug: pubmed-retrieval-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
   description: Operations for searching Entrez databases
   name: PubMed Search API
+  phrasing_intents:
+  - id: ESearch
+    intent: Search a PubMed database and get UIDs
+    question: How do I search PubMed for articles matching a keyword?
+  - id: ESpell
+    intent: Get spelling suggestions for a search term
+    question: Can Entrez suggest the correct spelling for a misspelled PubMed search term?
+  - id: EGQuery
+    intent: Search all Entrez databases at once
+    question: How many results would a search return across every Entrez database?
+  - id: ECitMatch
+    intent: Match citation strings to PubMed IDs
+    question: How do I find the PubMed ID for a citation when I have the journal, year and pages?
+  phrasing_ops: 4
   slug: pubmed-search-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
   description: Operations for retrieving document summaries
   name: PubMed Summary API
+  phrasing_intents:
+  - id: ESummary
+    intent: Get summaries for PubMed records
+    question: Can I fetch short summaries for a list of PubMed records by their IDs?
+  phrasing_ops: 1
   slug: pubmed-summary-api
 artifact_total: 31
 collections:
@@ -114,6 +157,11 @@ collections:
   name: NCBI Entrez E-utilities History Summary API
   slug: open-pubmed-summary-api
 common:
+- group: other
+  href: https://artifacts.apis.io/pubmed/capabilities/pubmed-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pubmed-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/pubmed/plans/entrez-eutils.yml
   title: ''
@@ -193,13 +241,13 @@ modified: '2026-06-13'
 name: PubMed
 nav: Providers
 network: true
-overview: 'PubMed publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including History API, Info API, Links API, and 7 more. Tagged areas include Biomedical, Life Sciences, Research, Literature, and Citations.
+overview: 'PubMed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including History API, Info API, Links API, and 7 more. Tagged areas include Biomedical, Life Sciences, Research, Literature, and Citations.
 
 
   The PubMed catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  PubMed''s developer surface includes authentication, engineering blog, and 5 more developer resources.'
+  PubMed''s developer surface includes authentication, engineering blog, and 6 more developer resources.'
 plans:
 - name: Entrez Eutils
   plan_count: 2
@@ -222,10 +270,27 @@ rules:
     warn: 4
   slug: pubmed-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.13
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
@@ -233,13 +298,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 51.2
+    contract_quality: 59.8
     developer_ergonomics: 23.8
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 25.9
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     contracts:
@@ -252,9 +317,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -262,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/pubmed/pubmed-2026-06-20T192246.png
 security:
 - kind: authentication
-  name: Pubmed Authentication
+  name: PubMed Authentication
   slug: pubmed-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pubmed Domain Security
+  name: PubMed Domain Security
   slug: pubmed-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: pubmed

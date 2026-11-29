@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zend-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/zend/privacy/zend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zend-privacy-policy.yml
 created: '2026-07-17'
 description: Zend is the enterprise PHP platform business of Perforce Software, providing production-grade PHP runtimes, tooling, and long-term support for mission-critical applications. Its portfolio spans ZendPHP (a hardened, enterprise-supported PHP runtime with LTS builds for end-of-life PHP versions), ZendHQ (PHP application observability and monitoring), Zend Server, Zend Studio, and Zend Guard, along with migration, modernization, performance auditing, and Black Belt support services for Laravel, Symfony, CodeIgniter, and CakePHP teams. Zend ships product tooling and a documentation surface rather than a public REST API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zend.png
@@ -101,13 +110,24 @@ network: true
 overview: 'Zend is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, PHP, Developer Tools, and Runtime.
 
 
-  Zend''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 7 more developer resources.'
-random_paper: 1
+  Zend''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 8 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 17.9
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.49
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,21 +135,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 17.9
+    operational_transparency: 4.8
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

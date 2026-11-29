@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The Tailor Platform control plane. A single tailor.v1.OperatorService with 254 RPCs covering organizations, folders, teams, access grants, IP restrictions, workspaces, applications and every platform '
@@ -240,6 +244,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tailor-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tailor/terms/tailor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tailor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tailor/privacy/tailor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tailor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tailor/compliance/tailor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tailor-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/tailor/data-license/tailor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tailor-data-license.yml
 created: '2026-08-29'
 description: Tailor Technologies builds Tailor Platform, a headless, API-first ERP for retail, e-commerce and manufacturing operators. Its control plane is exposed as a single 254-RPC ConnectRPC service published as Protocol Buffers, and every application built on it gets an automatically generated GraphQL API over TailorDB with resolvers, pipelines, executors, workflows, an auth service and an OpenAI-compatible AI Gateway. The company ships a TypeScript SDK, a CLI, a Terraform provider, a React application framework (AppShell) and a first-party MCP server, and publishes llms.txt on both its marketing and documentation hosts. Tailor is a Y Combinator (S22) company and has raised $37M through Series A.
 finops:
@@ -266,12 +290,12 @@ overview: 'Tailor is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Tailor catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tailor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 31 more developer resources.'
+  Tailor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 35 more developer resources.'
 plans:
 - name: Tailor Plans Pricing
   plan_count: 0
   slug: tailor-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Tailor Rate Limits
@@ -283,9 +307,20 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 54.9
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 53.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.36
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -293,13 +328,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 85.7
     discoverability: 76.7
-    operational_transparency: 65.8
-  previous_composite: 54.9
+    operational_transparency: 61.9
+  previous_composite: 56.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -310,8 +345,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

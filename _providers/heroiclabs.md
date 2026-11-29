@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -36,23 +39,50 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 247
+- acting_count: 241
   human_in_the_loop: 5
-  name: Heroiclabs Agentic Access
+  name: Heroic Labs Agentic Access
   operation_count: 310
   slug: heroiclabs-agentic-access
-  summary_line: 310 operations · 247 acting · 5 human-in-the-loop
+  summary_line: 310 operations · 241 acting · 5 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://127.0.0.1:7350
   baseurl_source: declared
   description: The Nakama API is the core REST and WebSocket API for Heroic Labs' open-source game backend server. It provides endpoints for user authentication (social, device, email, and custom), account managemen
   name: Nakama API
+  phrasing_intents:
+  - id: Nakama_Healthcheck
+    intent: Check the Nakama server health
+    question: Is the Nakama server up and responding?
+  - id: Nakama_GetAccount
+    intent: Get the current user's account
+    question: What username and display name does the signed-in user have?
+  - id: Nakama_DeleteAccount
+    intent: Delete the current user's account
+    question: How do I permanently delete my Nakama account?
+  - id: Nakama_UpdateAccount
+    intent: Update the current user's account
+    question: How do I change my display name or avatar on Nakama?
+  - id: Nakama_AuthenticateApple
+    intent: Sign in or register with Apple ID
+    question: How do I log in to Nakama with my Apple ID?
+  - id: Nakama_AuthenticateCustom
+    intent: Sign in or register with a custom ID
+    question: How do I log in to Nakama with my own custom user ID?
+  - id: Nakama_AuthenticateDevice
+    intent: Sign in or register with a device ID
+    question: How do I log in to Nakama using my device's identifier?
+  - id: Nakama_AuthenticateEmail
+    intent: Sign in or register with email and password
+    question: How do I log in to Nakama with my email and password?
+  phrasing_ops: 87
   slug: nakama-api
 - description: The Satori API is Heroic Labs' LiveOps platform API enabling game developers to manage live operations including feature flags, A/B experiments, audiences, and scheduled events without redeploying gam
   name: Satori API
@@ -61,6 +91,32 @@ apis:
   baseurl_source: declared
   description: The Console API from Heroic Labs — 73 operation(s) for console.
   name: Heroic Labs Console API
+  phrasing_intents:
+  - id: ListAccounts
+    intent: List user accounts
+    question: How do I find all the player accounts in the console?
+  - id: DeleteAccounts
+    intent: Delete all user accounts
+    question: How do I wipe every player account from the console at once?
+  - id: ImportAccountFull
+    intent: Import a full account export
+    question: How do I restore a player account from a full export file?
+  - id: ListAccountNotes
+    intent: List notes on an account
+    question: What notes have been written on a player's account?
+  - id: AddAccountNote
+    intent: Add a note to an account
+    question: How do I leave a note on a player's account?
+  - id: DeleteAccountNote
+    intent: Delete a note from an account
+    question: How do I remove a note from a player's account?
+  - id: GetWalletLedger
+    intent: Get a player's wallet transaction history
+    question: What has a player spent or earned in their wallet?
+  - id: GetAccount
+    intent: Get detailed information about one account
+    question: What are the full details of a single player account?
+  phrasing_ops: 92
   slug: heroiclabs-console-api
 - baseURL: https://127.0.0.1:7350
   baseurl_source: declared
@@ -291,28 +347,58 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/heroiclabs/terms/heroiclabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heroiclabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heroiclabs/privacy/heroiclabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heroiclabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heroiclabs/compliance/heroiclabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/heroiclabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/heroiclabs/eligibility/heroiclabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heroiclabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/heroiclabs/ai-preferences/heroiclabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/heroiclabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/heroiclabs/data-license/heroiclabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heroiclabs-data-license.yml
 created: '2026-06-12'
 description: Heroic Labs is the company behind Nakama, a leading open-source game backend server providing a comprehensive REST, WebSocket, and gRPC API for building scalable multiplayer and social games. The platform delivers essential backend services including real-time matchmaking, leaderboards, tournaments, chat, friend systems, and presence tracking. Nakama exposes its functionality via RESTful HTTP endpoints, real-time WebSocket connections, and gRPC, with server runtime support for custom logic in Go, TypeScript, and Lua. Heroic Labs also offers Heroic Cloud as a fully managed deployment platform and Satori as a LiveOps product for feature flags, A/B experiments, and live events.
 examples:
 - key_count: 3
-  name: Heroiclabs Authenticate Email Example
+  name: Heroic Labs Authenticate Email Example
   slug: heroiclabs-authenticate-email-example
 - key_count: 3
-  name: Heroiclabs Create Match Example
+  name: Heroic Labs Create Match Example
   slug: heroiclabs-create-match-example
 - key_count: 3
-  name: Heroiclabs List Leaderboard Records Example
+  name: Heroic Labs List Leaderboard Records Example
   slug: heroiclabs-list-leaderboard-records-example
 - key_count: 3
-  name: Heroiclabs Send Event Example
+  name: Heroic Labs Send Event Example
   slug: heroiclabs-send-event-example
 - key_count: 3
-  name: Heroiclabs Write Storage Object Example
+  name: Heroic Labs Write Storage Object Example
   slug: heroiclabs-write-storage-object-example
 finops:
 - has_sources: true
   method: derived
-  name: Heroiclabs Finops
+  name: Heroic Labs Finops
   primary_unit: subscription
   service_category: ''
   slug: heroiclabs-finops
@@ -365,18 +451,18 @@ overview: 'Heroic Labs publishes 4 API contracts indexed on the [APIs.io](https:
   The Heroic Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Heroic Labs'' developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 39 more developer resources.'
+  Heroic Labs'' developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 45 more developer resources.'
 plans:
-- name: Heroiclabs Plans Pricing
+- name: Heroic Labs Plans Pricing
   plan_count: 4
   slug: heroiclabs-plans-pricing
-- name: Heroiclabs Price Estimates
+- name: Heroic Labs Price Estimates
   plan_count: 0
   slug: heroiclabs-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 6
-  name: Heroiclabs Rate Limits
+  name: Heroic Labs Rate Limits
   slug: heroiclabs-rate-limits
 rules:
 - authorship: generated
@@ -392,9 +478,31 @@ rules:
   slug: heroiclabs-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.9
+      facet: regulatory
+      mean: 15.1
+      score: 21.1
+      weight: 0.15
+    - against: base
+      contribution: -3.79
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 62.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.2
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
@@ -402,16 +510,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 79.8
     contract_governance: 41.7
     contract_quality: 54.7
     developer_ergonomics: 80.4
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 64.5
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -431,9 +539,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -441,11 +549,11 @@ score:
 screenshot: https://apis.io/screenshots/heroiclabs/heroiclabs-2026-07-25T221028.png
 security:
 - kind: authentication
-  name: Heroiclabs Authentication
+  name: Heroic Labs Authentication
   slug: heroiclabs-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Heroiclabs Domain Security
+  name: Heroic Labs Domain Security
   slug: heroiclabs-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3

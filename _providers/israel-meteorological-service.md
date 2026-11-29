@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -72,19 +76,30 @@ name: IMS
 nav: Providers
 network: true
 overview: IMS is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Meteorology, Weather, Israel, Government, and Public Service.
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Israel Meteorological Service Rate Limits
+  name: IMS Rate Limits
   slug: israel-meteorological-service-rate-limits
 scopes:
-- name: Israel Meteorological Service Scopes
+- name: IMS Scopes
   scope_count: 0
   slug: israel-meteorological-service-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 5.2
+  composite: 4.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 13.3
+      score: 9.8
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.3
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.0
@@ -114,7 +129,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.2
+  previous_composite: 4.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -123,9 +138,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -134,11 +149,11 @@ score:
 screenshot: https://apis.io/screenshots/israel-meteorological-service/israel-meteorological-service-2026-11-03T134117.png
 security:
 - kind: authentication
-  name: Israel Meteorological Service Authentication
+  name: IMS Authentication
   slug: israel-meteorological-service-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Israel Meteorological Service Domain Security
+  name: IMS Domain Security
   slug: israel-meteorological-service-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 slug: israel-meteorological-service

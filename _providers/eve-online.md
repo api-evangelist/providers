@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
-  name: Eve Online Agentic Access
+  name: EVE Online Agentic Access
   operation_count: 411
   slug: eve-online-agentic-access
   summary_line: 411 operations · 64 acting
@@ -64,6 +68,7 @@ apis:
   slug: eve-online-game
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 0
   description: The Alliance API from EVE Online — 8 operation(s) for alliance.
   name: EVE Online Alliance API
   slug: eve-online-alliance-api
@@ -99,16 +104,19 @@ apis:
   slug: eve-online-contracts-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 0
   description: The Corporation API from EVE Online — 44 operation(s) for corporation.
   name: EVE Online Corporation API
   slug: eve-online-corporation-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dogma API from EVE Online — 10 operation(s) for dogma.
   name: EVE Online Dogma API
   slug: eve-online-dogma-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 6
   description: The Faction Warfare API from EVE Online — 16 operation(s) for faction warfare.
   name: EVE Online Faction Warfare API
   slug: eve-online-faction-warfare-api
@@ -124,16 +132,19 @@ apis:
   slug: eve-online-fleets-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 1
   description: The Incursions API from EVE Online — 2 operation(s) for incursions.
   name: EVE Online Incursions API
   slug: eve-online-incursions-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 2
   description: The Industry API from EVE Online — 16 operation(s) for industry.
   name: EVE Online Industry API
   slug: eve-online-industry-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 1
   description: The Insurance API from EVE Online — 2 operation(s) for insurance.
   name: EVE Online Insurance API
   slug: eve-online-insurance-api
@@ -159,6 +170,7 @@ apis:
   slug: eve-online-mail-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 1
   description: The Market API from EVE Online — 22 operation(s) for market.
   name: EVE Online Market API
   slug: eve-online-market-api
@@ -184,11 +196,13 @@ apis:
   slug: eve-online-skills-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 3
   description: The Sovereignty API from EVE Online — 6 operation(s) for sovereignty.
   name: EVE Online Sovereignty API
   slug: eve-online-sovereignty-api
 - baseURL: https://esi.evetech.net/latest
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from EVE Online — 2 operation(s) for status.
   name: EVE Online Status API
   slug: eve-online-status-api
@@ -561,6 +575,16 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: commercial
+  href: https://artifacts.apis.io/eve-online/terms/eve-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eve-online-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/eve-online/data-license/eve-online-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eve-online-data-license.yml
 created: '2026-05-28'
 description: EVE Online is a massively multiplayer online (MMO) space game published by CCP Games. The EVE Online third-party developer ecosystem is built around the EVE Swagger Interface (ESI), a RESTful HTTP API hosted at esi.evetech.net that exposes the game state for capsuleers to read and write programmatically, the EVE Single Sign-On (SSO) OAuth 2.0 service hosted at login.eveonline.com for delegated authorization with per-scope consent, the Image Server hosted at images.evetech.net for character portraits, corporation logos and item renders, and the Static Data Export (SDE) for the bulk universe, type, and dogma data that does not change between server downtimes.
 features:
@@ -639,64 +663,64 @@ json_schemas:
   property_count: 10
   slug: eve-online-war
 json_structures:
-- name: Eve Online Alliance Structure
+- name: EVE Online Alliance Structure
   property_count: 7
   slug: eve-online-alliance-structure
-- name: Eve Online Asset Structure
+- name: EVE Online Asset Structure
   property_count: 8
   slug: eve-online-asset-structure
-- name: Eve Online Character Structure
+- name: EVE Online Character Structure
   property_count: 11
   slug: eve-online-character-structure
-- name: Eve Online Contract Structure
+- name: EVE Online Contract Structure
   property_count: 22
   slug: eve-online-contract-structure
-- name: Eve Online Corporation Structure
+- name: EVE Online Corporation Structure
   property_count: 14
   slug: eve-online-corporation-structure
-- name: Eve Online Fleet Member Structure
+- name: EVE Online Fleet Member Structure
   property_count: 10
   slug: eve-online-fleet-member-structure
-- name: Eve Online Industry Job Structure
+- name: EVE Online Industry Job Structure
   property_count: 22
   slug: eve-online-industry-job-structure
-- name: Eve Online Killmail Structure
+- name: EVE Online Killmail Structure
   property_count: 7
   slug: eve-online-killmail-structure
-- name: Eve Online Mail Header Structure
+- name: EVE Online Mail Header Structure
   property_count: 7
   slug: eve-online-mail-header-structure
-- name: Eve Online Market Order Structure
+- name: EVE Online Market Order Structure
   property_count: 12
   slug: eve-online-market-order-structure
-- name: Eve Online Region Structure
+- name: EVE Online Region Structure
   property_count: 4
   slug: eve-online-region-structure
-- name: Eve Online Skill Queue Structure
+- name: EVE Online Skill Queue Structure
   property_count: 8
   slug: eve-online-skill-queue-structure
-- name: Eve Online Sovereignty System Structure
+- name: EVE Online Sovereignty System Structure
   property_count: 4
   slug: eve-online-sovereignty-system-structure
-- name: Eve Online Station Structure
+- name: EVE Online Station Structure
   property_count: 12
   slug: eve-online-station-structure
-- name: Eve Online Status Structure
+- name: EVE Online Status Structure
   property_count: 4
   slug: eve-online-status-structure
-- name: Eve Online Structure Structure
+- name: EVE Online Structure Structure
   property_count: 5
   slug: eve-online-structure-structure
-- name: Eve Online System Structure
+- name: EVE Online System Structure
   property_count: 10
   slug: eve-online-system-structure
-- name: Eve Online Type Structure
+- name: EVE Online Type Structure
   property_count: 16
   slug: eve-online-type-structure
-- name: Eve Online Wallet Journal Structure
+- name: EVE Online Wallet Journal Structure
   property_count: 13
   slug: eve-online-wallet-journal-structure
-- name: Eve Online War Structure
+- name: EVE Online War Structure
   property_count: 10
   slug: eve-online-war-structure
 jsonld:
@@ -709,14 +733,14 @@ modified: '2026-05-30'
 name: EVE Online
 nav: Providers
 network: true
-overview: 'EVE Online publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alliance API, Assets API, Calendar API, and 31 more. Tagged areas include Authentication, Authorization, Gaming, Image, and MMO.
+overview: 'EVE Online publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Alliance API, Assets API, Calendar API, and 31 more. Tagged areas include Authentication, Authorization, Gaming, Image, and MMO.
 
 
   The EVE Online catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  EVE Online''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, tooling, and 43 more developer resources.'
-random_paper: 2
+  EVE Online''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, tooling, and 45 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -742,15 +766,32 @@ rules:
     warn: 16
   slug: eve-online-rules
 scopes:
-- name: Eve Online Scopes
+- name: EVE Online Scopes
   scope_count: 63
   slug: eve-online-scopes
   summary_line: 63 scopes · implicit
 score:
   band: developing
-  composite: 45.4
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -758,13 +799,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 13.6
     contract_quality: 55.8
-    developer_ergonomics: 64.3
-    discoverability: 62.5
-    operational_transparency: 47.4
-  previous_composite: 45.4
+    developer_ergonomics: 61.9
+    discoverability: 69.6
+    operational_transparency: 42.9
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
@@ -778,8 +819,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -787,15 +828,15 @@ score:
 screenshot: https://apis.io/screenshots/eve-online/eve-online-2026-06-20T180855.png
 security:
 - kind: authentication
-  name: Eve Online Authentication
+  name: EVE Online Authentication
   slug: eve-online-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Eve Online Domain Security
+  name: EVE Online Domain Security
   slug: eve-online-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Eve Online Vulnerability Disclosure
+  name: EVE Online Vulnerability Disclosure
   slug: eve-online-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: eve-online

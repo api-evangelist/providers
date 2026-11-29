@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -67,46 +71,118 @@ apis:
   baseurl_source: declared
   description: Account management endpoints for configuring account settings, managing capabilities, and account lifecycle operations.
   name: Signal Accounts API
+  phrasing_intents:
+  - id: getAccountIdentity
+    intent: Get my own account identity
+    question: Which phone number and account UUID belong to the user I'm signed in as?
+  - id: setAccountAttributes
+    intent: Update my account attributes
+    question: How do I turn on fetches-messages so my device pulls messages over WebSocket?
+  - id: confirmUsernameHash
+    intent: Confirm a username hash
+    question: How do I claim a username hash for my account?
+  - id: lookupUsernameHash
+    intent: Look up an account by username hash
+    question: How do I find the account UUID behind a username hash?
+  - id: changeNumber
+    intent: Change my phone number
+    question: How do I change the phone number on my Signal account?
+  phrasing_ops: 5
   slug: signal-accounts-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Attachment handling endpoints for uploading and downloading media files associated with messages.
   name: Signal Attachments API
+  phrasing_intents:
+  - id: getAttachmentUploadForm
+    intent: Get a form for uploading an attachment
+    question: How do I upload a photo or file to Signal from my own server?
+  phrasing_ops: 1
   slug: signal-attachments-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Certificate endpoints for retrieving delivery certificates used in sealed sender message delivery.
   name: Signal Certificates API
+  phrasing_intents:
+  - id: getDeliveryCertificate
+    intent: Get the sealed sender delivery certificate
+    question: Where do I get the delivery certificate for sealed sender message delivery?
+  phrasing_ops: 1
   slug: signal-certificates-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Device management endpoints for linking, unlinking, and managing devices associated with a Signal account.
   name: Signal Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List devices linked to my account
+    question: Which devices are currently linked to my Signal account?
+  - id: linkDevice
+    intent: Link a new device to my account
+    question: How do I link a new phone or tablet to my Signal account?
+  - id: removeDevice
+    intent: Unlink a device from my account
+    question: How do I unlink a phone or tablet from my Signal account?
+  phrasing_ops: 3
   slug: signal-devices-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Pre-key bundle management endpoints for uploading and retrieving public key material used in the Signal Protocol key exchange.
   name: Signal Keys API
+  phrasing_intents:
+  - id: getPreKeyCount
+    intent: Count pre-keys on the server
+    question: How many pre-keys does my device have stored on the server?
+  - id: setKeys
+    intent: Upload pre-keys and signed pre-keys
+    question: How do I upload fresh pre-keys so others can message me?
+  - id: getDeviceKeys
+    intent: Get a pre-key bundle for a device
+    question: How do I get the pre-key bundle for another device on my account?
+  phrasing_ops: 3
   slug: signal-keys-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Message sending and receiving endpoints for delivering encrypted messages between Signal users.
   name: Signal Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send an encrypted message to a user
+    question: How do I send an encrypted message to someone's Signal account?
+  phrasing_ops: 1
   slug: signal-messages-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Profile management endpoints for setting and retrieving user profile information including names, avatars, and capabilities.
   name: Signal Profiles API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get a user's profile
+    question: What profile name and avatar does a contact have?
+  - id: setProfile
+    intent: Set my profile name, about text and avatar
+    question: How do I change my profile name and about text?
+  phrasing_ops: 2
   slug: signal-profiles-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Account registration endpoints for creating new Signal accounts via phone number verification.
   name: Signal Registration API
+  phrasing_intents:
+  - id: registerAccount
+    intent: Register a new Signal account
+    question: How do I register a new Signal account with a phone number?
+  phrasing_ops: 1
   slug: signal-registration-api
 - baseURL: https://chat.signal.org
   baseurl_source: declared
   description: Sticker pack management endpoints for uploading and retrieving sticker packs.
   name: Signal Stickers API
+  phrasing_intents:
+  - id: getStickerPackUploadForm
+    intent: Get a sticker pack upload form
+    question: How do I get a pre-signed upload form for a sticker pack?
+  phrasing_ops: 1
   slug: signal-stickers-api
 artifact_total: 40
 asyncapis:
@@ -145,6 +221,11 @@ collections:
   name: Signal Server Accounts Stickers API
   slug: open-signal-stickers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/signal/capabilities/signal-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/signal-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/signal/plans/signal-plans-pricing.yml
   title: ''
@@ -212,6 +293,31 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/signalapp
+- group: commercial
+  href: https://artifacts.apis.io/signal/terms/signal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signal/privacy/signal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/signal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/signal/eligibility/signal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/signal/ai-preferences/signal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/signal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/signal/data-license/signal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signal-data-license.yml
 created: '2026-03-20'
 description: Signal is a privacy-focused messaging platform that provides end-to-end encrypted communication through open-source applications on mobile and desktop. Their developer ecosystem centers around the open-source Signal Protocol, client SDKs, and server infrastructure, enabling developers to study, audit, and integrate secure messaging capabilities. The Signal Protocol is the most widely deployed end-to-end encryption protocol in the world, used by Signal, WhatsApp, Google Messages, and other platforms.
 examples:
@@ -248,13 +354,13 @@ modified: '2026-05-19'
 name: Signal
 nav: Providers
 network: true
-overview: 'Signal publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Attachments API, Certificates API, and 11 more. Tagged areas include Encryption, Messaging, Security, Cryptography, and Open Source.
+overview: 'Signal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Attachments API, Certificates API, and 11 more. Tagged areas include Encryption, Messaging, Security, Cryptography, and Open Source.
 
 
   The Signal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Signal''s developer surface includes authentication, documentation, engineering blog, support, GitHub presence, and 10 more developer resources.'
+  Signal''s developer surface includes authentication, documentation, engineering blog, support, GitHub presence, and 16 more developer resources.'
 plans:
 - name: Signal Plans Pricing
   plan_count: 1
@@ -302,9 +408,26 @@ rules:
   slug: signal-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.61
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 58.4
     catalog_earned_first_party: 0.0
     catalog_gap: 56.6
@@ -312,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 68.6
+    contract_quality: 70.4
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 41.4
+    operational_transparency: 19.0
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     contracts:
@@ -332,8 +455,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

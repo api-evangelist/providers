@@ -15,7 +15,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +40,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 122
+- acting_count: 119
   human_in_the_loop: 1
-  name: Autobrr Agentic Access
+  name: autobrr Agentic Access
   operation_count: 214
   slug: autobrr-agentic-access
-  summary_line: 214 operations · 122 acting · 1 human-in-the-loop
+  summary_line: 214 operations · 119 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: http://localhost:7476
@@ -304,14 +307,14 @@ modified: '2026-10-28'
 name: autobrr
 nav: Providers
 network: true
-overview: 'autobrr publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, ARR Integrations API, Authentication API, and 22 more. Tagged areas include Torrent, Automation, Open Source, Self-Hosted, and Media.
+overview: 'autobrr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including API Keys API, ARR Integrations API, Authentication API, and 22 more. Tagged areas include Torrent, Automation, Open Source, Self-Hosted, and Media.
 
 
   The autobrr catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   autobrr''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 15 more developer resources.'
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -327,29 +330,46 @@ rules:
   slug: autobrr-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 36.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 35.7
+    contract_quality: 60.5
+    developer_ergonomics: 52.4
     discoverability: 51.8
-    operational_transparency: 18.4
+    operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.6
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -374,11 +394,11 @@ score:
 screenshot: https://apis.io/screenshots/autobrr/autobrr-2026-11-03T121359.png
 security:
 - kind: authentication
-  name: Autobrr Authentication
+  name: autobrr Authentication
   slug: autobrr-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Autobrr Domain Security
+  name: autobrr Domain Security
   slug: autobrr-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: autobrr

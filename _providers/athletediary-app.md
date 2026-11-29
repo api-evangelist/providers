@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -78,6 +82,11 @@ common:
   title: ''
   type: Documentation
   url: https://athletediary.app/en/guides
+- group: other
+  href: https://artifacts.apis.io/athletediary-app/privacy/athletediary-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/athletediary-app-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: Public documentation exists but no machine‑readable OpenAPI, GraphQL, or AsyncAPI spec is published.
@@ -101,32 +110,49 @@ network: true
 overview: 'Athlete Diary is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fitness, Health, Artificial Intelligence, Telegram, and iOS.
 
 
-  Athlete Diary''s developer surface includes documentation and 7 more developer resources.'
-random_paper: 14
+  Athlete Diary''s developer surface includes documentation and 8 more developer resources.'
+random_paper: 8
 scopes:
-- name: Athletediary App Scopes
+- name: Athlete Diary Scopes
   scope_count: 0
   slug: athletediary-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 8.5
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.17
+      facet: regulatory
+      mean: 12.1
+      score: 19.9
+      weight: 0.15
+    base: 10.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.46
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 48.3
+    developer_ergonomics: 9.5
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 10.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.5
   provenance:
     conformance: unknown
     mcp: first-party
@@ -135,9 +161,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +171,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Athletediary App Authentication
+  name: Athlete Diary Authentication
   slug: athletediary-app-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Athletediary App Domain Security
+  name: Athlete Diary Domain Security
   slug: athletediary-app-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: athletediary-app

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN API for Consip Open Data, ~16 datasets.
@@ -44,6 +48,14 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://dati.consip.it/note-legali
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://dati.consip.it/privacy
 - group: auth
   href: https://artifacts.apis.io/dati-consip-it/security/dati-consip-it-domain-security.yml
   title: ''
@@ -82,7 +94,7 @@ description: Consip Open Data is a government agency open-data portal for Italy 
 finops:
 - has_sources: false
   method: generated
-  name: Dati Consip It Finops
+  name: Consip Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: dati-consip-it-finops
@@ -96,19 +108,30 @@ network: true
 overview: 'Consip Open Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  Consip Open Data''s developer surface includes documentation and 6 more developer resources.'
+  Consip Open Data''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: Dati Consip It Plans Pricing
+- name: Consip Open Data Plans Pricing
   plan_count: 0
   slug: dati-consip-it-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Dati Consip It Rate Limits
+  name: Consip Open Data Rate Limits
   slug: dati-consip-it-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 10.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 13.3
+      score: 7.8
+      weight: 0.15
+    base: 11.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.19
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -118,7 +141,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
@@ -132,15 +155,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 6.5
+  previous_composite: 10.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/dati-consip-it/dati-consip-it-2026-06-20T175659.png
 security:
 - kind: domain-security
-  name: Dati Consip It Domain Security
+  name: Consip Open Data Domain Security
   slug: dati-consip-it-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dati-consip-it

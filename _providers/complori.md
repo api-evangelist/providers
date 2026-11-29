@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://app.complori.com/datenschutz/
+- group: commercial
+  href: https://artifacts.apis.io/complori/terms/complori-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/complori-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/complori/privacy/complori-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/complori-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/complori/eligibility/complori-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/complori-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/complori/data-license/complori-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/complori-data-license.yml
 created: '2026-07-17'
 description: Complori is a Berlin, Germany based online education company that teaches children and young people to code through live, small-group video classes led by qualified coaches in a protected digital space. Its programs span programming with Minecraft, Python, JavaScript game development, app development, and financial literacy, backed by a learning platform with challenges and exercises, a mobile learning app, completion certificates, flexible family-friendly scheduling, and holiday camps. Complori operates a B2C consumer education service (with parents as the decision-makers) rather than a developer-facing API product, and runs an education scholarship program to broaden access across socioeconomic backgrounds. Backed by Speedinvest.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/complori.png
@@ -84,13 +108,24 @@ network: true
 overview: 'Complori is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, E-Learning, and Coding.
 
 
-  Complori''s developer surface includes pricing, signup flow, support, engineering blog, and 4 more developer resources.'
-random_paper: 5
+  Complori''s developer surface includes pricing, signup flow, support, engineering blog, and 8 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 14.5
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.15
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,11 +133,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -112,15 +147,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 14.5
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

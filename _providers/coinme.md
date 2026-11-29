@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -532,6 +537,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/coinme-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/coinme/terms/coinme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinme/privacy/coinme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coinme/eligibility/coinme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinme-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coinme/ai-preferences/coinme-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coinme-ai-preferences.yml
 created: '2026-07-17'
 description: 'Coinme is a Seattle-based regulated cryptocurrency company that offers Crypto-as-a-Service (CaaS): modular API infrastructure that lets platforms embed crypto without building it from scratch. Its Crypto-as-a-Service API covers KYC/AML customer and business onboarding, executable and informational buy/sell quotes, buy/sell and sell-all transactions, custodial and external-wallet sends, crypto asset balances, cash on/off-ramp via barcode order templates at physical locations, transaction history and limits, supported chains, and location licensing. It ships an embeddable Widget, a PCI-scope-reducing Vault SDK for secure card capture, and a Risk Engine SDK for real-time fraud signals, plus HMAC-signed webhook notifications. Coinme is backed by Pantera Capital.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/coinme.png
@@ -540,13 +565,13 @@ modified: '2026-10-06'
 name: Coinme
 nav: Providers
 network: true
-overview: 'Coinme publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including AuthLinkResult API, Authorize API, Businessonboarding API, and 25 more. Tagged areas include Company, Cryptocurrency, Payments, Bitcoin, and Wallets.
+overview: 'Coinme publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including AuthLinkResult API, Authorize API, Businessonboarding API, and 25 more. Tagged areas include Company, Cryptocurrency, Payments, Bitcoin, and Wallets.
 
 
   The Coinme catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coinme''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
+  Coinme''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 33 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -568,22 +593,39 @@ scopes:
   summary_line: 3 scopes · authorization_code/refresh_token/client_credentials/device_code
 score:
   band: strong
-  composite: 55.0
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.87
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 50.0
     contract_governance: 31.8
-    contract_quality: 58.2
+    contract_quality: 60.0
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -591,7 +633,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.1
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -607,9 +649,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 42.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

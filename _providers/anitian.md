@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The HTTP API behind the Anitian SecureCloud and FedFlex console at securecloud.anitian.com. Anitian documents (in its FedRAMP 20x pilot README) that "an API is available for auditors to download evide
@@ -124,6 +128,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/anitian-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/anitian/terms/anitian-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anitian-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anitian/privacy/anitian-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anitian-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anitian/eligibility/anitian-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anitian-eligibility.yml
 coverage:
   checked: '2026-08-06'
   detail: Anitian's own FedRAMP 20x README says an API exists for auditors to download evidence, but the SecureCloud/FedFlex console at securecloud.anitian.com answers HTTP 307 to /auth/signin for every path including /openapi.json and /api-docs — only /api/health and the NextAuth /api/auth/* endpoints respond anonymously — and the FedFlex copilot API at copilot.anitian.com is a WebSocket-only AWS API Gateway whose $connect route returns 401, so no contract is reachable without a tenant or auditor account.
@@ -151,27 +170,38 @@ network: true
 overview: 'Anitian is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Compliance, Cloud, and Governance.
 
 
-  Anitian''s developer surface includes engineering blog, support, signup flow, pricing, authentication, and 12 more developer resources.'
-random_paper: 20
+  Anitian''s developer surface includes engineering blog, support, signup flow, pricing, authentication, and 15 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 25.3
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 13.3
+      score: 23.5
+      weight: 0.15
+    base: 23.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.04
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 47.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 24.0
+    operational_transparency: 4.8
+  previous_composite: 25.0
   provenance:
     conformance: first-party
   regulatory:
@@ -179,9 +209,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

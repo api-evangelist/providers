@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
-  name: Fastcrawl Net Agentic Access
+  name: fastcrawl-net Agentic Access
   operation_count: 38
   slug: fastcrawl-net-agentic-access
   summary_line: 38 operations · 26 acting
@@ -74,6 +78,7 @@ apis:
   slug: fastcrawl-net-extract-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from fastcrawl-net — 1 operation(s) for health.
   name: fastcrawl-net Health API
   slug: fastcrawl-net-health-api
@@ -132,7 +137,7 @@ apis:
   description: The Webhooks API from fastcrawl-net — 2 operation(s) for webhooks.
   name: fastcrawl-net Webhooks API
   slug: fastcrawl-net-webhooks-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/fastcrawl-net/agentic-access/fastcrawl-net-agentic-access.yml
@@ -254,29 +259,52 @@ common:
   title: ''
   type: SignUp
   url: https://fastcrawl.net/app
+- group: commercial
+  href: https://artifacts.apis.io/fastcrawl-net/terms/fastcrawl-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fastcrawl-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fastcrawl-net/privacy/fastcrawl-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fastcrawl-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fastcrawl-net/eligibility/fastcrawl-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fastcrawl-net-eligibility.yml
 created: '2026-10-30'
 description: Fastcrawl provides a powerful web scraping API designed for AI agents and developers. It renders any page, including JavaScript-heavy sites, and returns clean, LLM‑ready markdown or structured JSON. The service offers both REST and MCP endpoints with a single API key, featuring endpoints for scraping, searching, screenshot capture, PDF extraction, and content transformation. Pricing starts at $5 per month, making it a cost‑effective alternative to Firecrawl. Fastcrawl emphasizes fast, reliable extraction with built‑in error handling, rate‑limit awareness, and no charge for failed calls. The platform aims to simplify data acquisition for AI training, automation, and content aggregation workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: fastcrawl-net Finops
+  primary_unit: ''
+  service_category: ''
+  slug: fastcrawl-net-finops
+  template: true
 image: https://fastcrawl.net/og.png
 layout: provider
 modified: '2026-10-30'
 name: fastcrawl-net
 nav: Providers
 network: true
-overview: 'fastcrawl-net publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Crawl API, Email API, and 13 more. Tagged areas include Web Scraping, Artificial Intelligence, Content Extraction, REST API, and MCP.
+overview: 'fastcrawl-net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Batch API, Crawl API, Email API, and 13 more. Tagged areas include Web Scraping, Artificial Intelligence, Content Extraction, REST API, and MCP.
 
 
   The fastcrawl-net catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fastcrawl-net''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 19 more developer resources.'
+  fastcrawl-net''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Fastcrawl Net Plans Pricing
+- name: fastcrawl-net Plans Pricing
   plan_count: 2
   slug: fastcrawl-net-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Fastcrawl Net Rate Limits
+  name: fastcrawl-net Rate Limits
   slug: fastcrawl-net-rate-limits
 rules:
 - authorship: generated
@@ -293,23 +321,46 @@ rules:
   slug: fastcrawl-net-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 42.8
-    developer_ergonomics: 41.0
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 49.9
+    contract_quality: 48.6
+    developer_ergonomics: 56.4
+    discoverability: 73.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,22 +376,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/fastcrawl-net/fastcrawl-net-2026-11-03T131900.png
 security:
 - kind: authentication
-  name: Fastcrawl Net Authentication
+  name: fastcrawl-net Authentication
   slug: fastcrawl-net-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fastcrawl Net Domain Security
+  name: fastcrawl-net Domain Security
   slug: fastcrawl-net-domain-security
   summary_line: TLSv1.3
 skill_count: 1

@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.3
-  scored_at: '2026-11-06'
+  score: 66.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Webscraping Ai Agentic Access
+  name: WebScraping.AI Agentic Access
   operation_count: 7
   slug: webscraping-ai-agentic-access
   summary_line: 7 operations
@@ -276,12 +280,32 @@ common:
   title: ''
   type: OpenAPI
   url: https://webscraping.ai/openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/webscraping-ai/terms/webscraping-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webscraping-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webscraping-ai/privacy/webscraping-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webscraping-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webscraping-ai/eligibility/webscraping-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webscraping-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/webscraping-ai/ai-preferences/webscraping-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/webscraping-ai-ai-preferences.yml
 created: '2026-05-28'
 description: WebScraping.AI is a web scraping API that returns the rendered HTML, visible text, CSS-selected fragments, or LLM-extracted structured data of any URL, so callers do not have to operate their own scraping infrastructure. The service handles headless Chromium JavaScript rendering, rotating datacenter, residential and stealth proxies, CAPTCHA solving and geotargeting. Seven read-only GET operations on api.webscraping.ai are documented in a published OpenAPI 3.1.0 specification, authenticated with an api_key query parameter, metered in credits and bounded by a per-plan ceiling on concurrent requests. The same capabilities are reachable as a hosted OAuth-protected MCP server for AI assistants, an HTTP proxy front-end for existing scraping tools, an official CLI that ships an installable agent skill, and first-party SDKs for Python, JavaScript, PHP, Ruby, Go, Java and .NET.
 finops:
 - has_sources: true
   method: derived
-  name: Webscraping Ai Finops
+  name: WebScraping.AI Finops
   primary_unit: credit
   service_category: ''
   slug: webscraping-ai-finops
@@ -296,24 +320,24 @@ modified: '2026-08-09'
 name: WebScraping.AI
 nav: Providers
 network: true
-overview: 'WebScraping.AI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI API, HTML API, and 3 more. Tagged areas include Web Scraping, Data Extraction, Proxies, Artificial Intelligence, and Browser Automation.
+overview: 'WebScraping.AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, AI API, HTML API, and 3 more. Tagged areas include Web Scraping, Data Extraction, Proxies, Artificial Intelligence, and Browser Automation.
 
 
   The WebScraping.AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  WebScraping.AI''s developer surface includes authentication, CLI, sandbox, documentation, API reference, getting-started guide, developer console, and 33 more developer resources.'
+  WebScraping.AI''s developer surface includes authentication, CLI, sandbox, documentation, API reference, getting-started guide, developer console, and 37 more developer resources.'
 plans:
-- name: Webscraping Ai Plans
+- name: WebScraping.AI Plans
   plan_count: 5
   slug: webscraping-ai-plans
-- name: Webscraping Ai Price Estimates
+- name: WebScraping.AI Price Estimates
   plan_count: 0
   slug: webscraping-ai-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Webscraping Ai Rate Limits
+  name: WebScraping.AI Rate Limits
   slug: webscraping-ai-rate-limits
 rules:
 - authorship: generated
@@ -331,8 +355,19 @@ rules:
 score:
   band: strong
   composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 62.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.49
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -340,12 +375,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   previous_composite: 62.5
   provenance:
     agentic_access: derived
@@ -362,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -373,11 +408,11 @@ score:
 screenshot: https://apis.io/screenshots/webscraping-ai/webscraping-ai-2026-06-20T201335.png
 security:
 - kind: authentication
-  name: Webscraping Ai Authentication
+  name: WebScraping.AI Authentication
   slug: webscraping-ai-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Webscraping Ai Domain Security
+  name: WebScraping.AI Domain Security
   slug: webscraping-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

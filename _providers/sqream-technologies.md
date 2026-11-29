@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -148,6 +152,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sqream-technologies-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sqream-technologies/privacy/sqream-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sqream-technologies-privacy-policy.yml
 created: '2026-08-29'
 description: 'SQream Technologies is an Israeli data and analytics company, founded in 2010 in Tel Aviv, that builds SQreamDB — a GPU-accelerated, SQL-compliant analytics database for petabyte-scale workloads on NVIDIA hardware — alongside AISQream for AI/ML pipelines and Panoply, the no-code cloud data warehouse it acquired in 2021. SQream''s programmatic surface is a database surface rather than an HTTP one: it is reached through first-party client drivers (Python DB-API `pysqream`, JDBC, ODBC, Node.js, .NET, SQLAlchemy dialects, Spark and Trino connectors, and an Apache Airflow provider) speaking SQream''s own wire protocol, plus a set of command-line programs. SQream publishes no public REST/HTTP API, OpenAPI, AsyncAPI or GraphQL contract; its customers are enterprises in financial services, telecommunications, retail, manufacturing, healthcare and ad-tech running self-managed or cloud-deployed clusters.'
 image: https://sqream.com/wp-content/uploads/2022/09/cropped-sqream_favicon-192x192.png
@@ -159,21 +168,32 @@ network: true
 overview: 'SQream Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Database, Data Warehouse, Analytics, and GPU.
 
 
-  SQream Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 16 more developer resources.'
+  SQream Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 17 more developer resources.'
 plans:
-- name: Sqream Technologies Plans Pricing
+- name: SQream Technologies Plans Pricing
   plan_count: 0
   slug: sqream-technologies-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Sqream Technologies Rate Limits
+  name: SQream Technologies Rate Limits
   slug: sqream-technologies-rate-limits
 score:
   band: thin
   composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 27.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.77
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -181,12 +201,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 48.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,8 +224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,15 +234,15 @@ score:
 screenshot: https://apis.io/screenshots/sqream-technologies/sqream-technologies-2026-09-02T160648.png
 security:
 - kind: authentication
-  name: Sqream Technologies Authentication
+  name: SQream Technologies Authentication
   slug: sqream-technologies-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Sqream Technologies Domain Security
+  name: SQream Technologies Domain Security
   slug: sqream-technologies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sqream Technologies Vulnerability Disclosure
+  name: SQream Technologies Vulnerability Disclosure
   slug: sqream-technologies-vulnerability-disclosure
   summary_line: Hackerone
 slug: sqream-technologies

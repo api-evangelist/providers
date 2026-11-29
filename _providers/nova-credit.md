@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Unified REST API surface across Nova Credit's products (Credit Passport v4, Cash Atlas v2, Income Navigator v2, Eligibility Compass v1). Server-side clients authenticate with HTTP Basic to mint a shor
@@ -159,6 +163,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/nova-credit-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/nova-credit/terms/nova-credit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nova-credit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nova-credit/privacy/nova-credit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nova-credit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nova-credit/eligibility/nova-credit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nova-credit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nova-credit/data-license/nova-credit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nova-credit-data-license.yml
 created: '2026-07-17'
 description: Nova Credit is a fintech consumer-credit-data platform that gives lenders and financial institutions a single API to access unified consumer credit data from more than 26 sources — international credit bureaus, bank-transaction aggregators, payroll systems, and automated document data. Its products (Credit Passport, Cash Atlas, Income Navigator, and Eligibility Compass) let institutions underwrite qualified newcomers and thin-file applicants with translated international credit history, run cashflow-based underwriting from bank data, automate income verification with fraud detection, and speed income/asset verification for affordable housing. The developer platform exposes REST APIs over api.novacredit.com with a dedicated sandbox host, HTTP Basic to short-lived Bearer authentication, JWE-encrypted report payloads, hosted NovaConnect consent webviews, webhooks, SCIM and SSO.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nova-credit.png
@@ -173,13 +197,24 @@ overview: 'Nova Credit is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Nova Credit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Nova Credit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 17 more developer resources.'
-random_paper: 12
+  Nova Credit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 21 more developer resources.'
+random_paper: 24
 score:
   band: developing
-  composite: 39.3
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 39.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.14
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -187,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 39.3
+    operational_transparency: 11.9
+  previous_composite: 40.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -202,9 +237,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

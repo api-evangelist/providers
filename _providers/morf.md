@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Morf's REST API and webhook surface for building healthcare automation workflows. Webhooks from source applications are ingested at api.morf.healthcare/webhooks/ and processed into events that trigger
@@ -166,6 +170,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/morf-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/morf/terms/morf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/morf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/morf/privacy/morf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/morf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/morf/compliance/morf-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/morf-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/morf/eligibility/morf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/morf-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/morf/data-license/morf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/morf-data-license.yml
 created: '2026-07-17'
 description: Morf is a HIPAA-compliant healthcare automation and integration platform that connects EHRs, CRMs, payment systems, and communication tools so digital health teams can eliminate manual work and put patient outreach on autopilot. Workflows are triggered by inbound webhooks from source applications (Healthie, Elation, Medplum, Feathery, athenahealth, Cerbo, DrChrono, Hint Health, and dozens more), which Morf processes into events that fan out to actions across 30+ connected applications. The platform exposes a REST API at api.morf.healthcare secured with API keys and OAuth 2.0 / OpenID Connect (auth.morf.health), a webhook ingestion surface, an integration/action catalog of 170+ pre-built actions, and Flo AI, a no-code workflow co-pilot.
 finops:
@@ -188,7 +217,7 @@ overview: 'Morf is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Morf catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Morf''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 19 more developer resources.'
+  Morf''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
 plans:
 - name: Morf Plans Pricing
   plan_count: 6
@@ -196,7 +225,7 @@ plans:
 - name: Morf Price Estimates
   plan_count: 0
   slug: morf-price-estimates
-random_paper: 4
+random_paper: 20
 scopes:
 - name: Morf Scopes
   scope_count: 6
@@ -204,9 +233,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.4
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 44.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -214,13 +254,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 48.4
+    operational_transparency: 11.9
+  previous_composite: 47.0
   provenance:
     conformance: first-party
   regulatory:
@@ -232,9 +272,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

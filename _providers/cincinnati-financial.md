@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -151,6 +155,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.cinfin.com/legal/api-terms-conditions-acceptance
+- group: commercial
+  href: https://artifacts.apis.io/cincinnati-financial/terms/cincinnati-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cincinnati-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cincinnati-financial/eligibility/cincinnati-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cincinnati-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cincinnati-financial/ai-preferences/cincinnati-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cincinnati-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cincinnati-financial/data-license/cincinnati-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cincinnati-financial-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Cincinnati Insurance does run an API program — it publishes an API Terms and Conditions Agreement licensing "the Cincinnati Insurance APIs" and charges no fee for them — but the only public page in its 231-URL sitemap that touches the program is an acceptance form that collects name, email, title and organization behind a reCAPTCHA and answers "We'll be in contact with you shortly"; the per-API "API Policy" documentation the agreement incorporates by reference nine times is never published, and no OpenAPI, reference, base URL or auth scheme is reachable anonymously on any cinfin.com host.
@@ -178,7 +202,7 @@ network: true
 overview: 'Cincinnati Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Auto Insurance, Business Insurance, Financial Services, Home Insurance, and Independent Agency.
 
 
-  Cincinnati Financial''s developer surface includes support, FAQ, engineering blog, signup flow, and 20 more developer resources.'
+  Cincinnati Financial''s developer surface includes support, FAQ, engineering blog, signup flow, and 24 more developer resources.'
 plans:
 - name: Cincinnati Financial Plans Pricing
   plan_count: 0
@@ -199,16 +223,27 @@ press:
 - date: ''
   title: News Releases
   url: https://investors.cinfin.com/2026-01-30-Cincinnati-Financial-Corporation-Increases-Regular-Quarterly-Cash-Dividend
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Cincinnati Financial Rate Limits
   slug: cincinnati-financial-rate-limits
 score:
   band: emerging
-  composite: 14.8
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 16.6
+      score: 21.9
+      weight: 0.15
+    base: 15.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.19
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -216,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 14.8
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 16.2
   provenance:
     conformance: first-party
   regulatory:
@@ -231,8 +266,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

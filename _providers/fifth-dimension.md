@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,6 +102,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/5dai/
+- group: commercial
+  href: https://artifacts.apis.io/fifth-dimension/terms/fifth-dimension-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fifth-dimension-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fifth-dimension/privacy/fifth-dimension-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fifth-dimension-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fifth-dimension/compliance/fifth-dimension-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fifth-dimension-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fifth-dimension/eligibility/fifth-dimension-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fifth-dimension-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fifth-dimension/ai-preferences/fifth-dimension-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fifth-dimension-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fifth-dimension/data-license/fifth-dimension-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fifth-dimension-data-license.yml
 created: '2026-07-17'
 description: Fifth Dimension AI is a London-based decision intelligence platform for real-assets investors and asset managers. Its AI co-worker, Ellie, automates document-heavy real estate workflows — deal screening, underwriting, due diligence, and lease and investment analysis — by reading email bodies and PDF attachments and returning transparent, sourced, auditable reasoning rather than black-box answers. Founded in 2023 by Johnny Morris and Dr. Kate Jarvis, the platform integrates with existing property management, CRM, data room, and financial systems and preserves each fund's institutional knowledge and investment criteria. The company is backed by HV Capital, Seedcamp, Speedinvest and Anthemis, and raised a $26M Series A in 2026.
 image: https://www.fifthdimensionai.com/wp-content/themes/bravestar/images/cover.png
@@ -109,17 +143,28 @@ network: true
 overview: 'Fifth Dimension is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Real Estate, PropTech, and Decision Intelligence.
 
 
-  Fifth Dimension''s developer surface includes engineering blog, pricing, support, and 10 more developer resources.'
+  Fifth Dimension''s developer surface includes engineering blog, pricing, support, and 16 more developer resources.'
 plans:
 - name: Fifth Dimension Plans Pricing
   plan_count: 2
   slug: fifth-dimension-plans-pricing
-random_paper: 4
+random_paper: 6
 score:
   band: emerging
-  composite: 23.4
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    base: 24.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.82
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -127,7 +172,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -141,7 +186,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.4
+  previous_composite: 23.8
   provenance:
     conformance: first-party
   regulatory:
@@ -153,9 +198,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

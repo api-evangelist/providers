@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Bigid Agentic Access
+  name: BigID Agentic Access
   operation_count: 27
   slug: bigid-agentic-access
   summary_line: 27 operations · 9 acting
@@ -330,20 +334,45 @@ common:
   title: ''
   type: FinOps
   url: finops/bigid-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/bigid/terms/bigid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bigid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bigid/compliance/bigid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bigid-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bigid/eligibility/bigid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bigid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bigid/ai-preferences/bigid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bigid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bigid/data-license/bigid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bigid-data-license.yml
 created: '2026-05-25'
 description: BigID is a New York City-headquartered data security platform that combines Data Security Posture Management (DSPM), Data Loss Prevention (DLP), access governance, AI security & governance (AISPM), privacy automation, and a unified Data & AI Catalog. Founded in 2016 by Dimitri Sirota and Nimrod Vax, BigID exposes every action available in its UI through a REST API rooted at /api/v1 — covering data sources, scans, catalog, cluster analysis, DSPM cases, and DSARs — plus an App Framework for building custom apps, a connector framework (Java and REST) for new data sources, and an MCP surface for AI agents.
 examples:
 - key_count: 2
-  name: Bigid Create Dsar Report Example
+  name: BigID Create Dsar Report Example
   slug: bigid-create-dsar-report-example
 - key_count: 2
-  name: Bigid Create Session Example
+  name: BigID Create Session Example
   slug: bigid-create-session-example
 - key_count: 2
-  name: Bigid List Data Sources Example
+  name: BigID List Data Sources Example
   slug: bigid-list-data-sources-example
 - key_count: 2
-  name: Bigid List Posture Cases Example
+  name: BigID List Posture Cases Example
   slug: bigid-list-posture-cases-example
 features:
 - description: Continuous risk detection across cloud, on-prem, and SaaS data with severity-based remediation workflows.
@@ -369,7 +398,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Bigid Finops
+  name: BigID Finops
   primary_unit: subscription
   service_category: Security
   slug: bigid-finops
@@ -428,21 +457,21 @@ modified: '2026-05-25'
 name: BigID
 nav: Providers
 network: true
-overview: 'BigID publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Data Sources API, Scans API, and 7 more. Tagged areas include Data Security, DSPM, DLP, Privacy, and AI Security.
+overview: 'BigID publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Data Sources API, Scans API, and 7 more. Tagged areas include Data Security, DSPM, DLP, Privacy, and AI Security.
 
 
   The BigID catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  BigID''s developer surface includes authentication, getting-started guide, API reference, documentation, code examples, developer portal, engineering blog, and 30 more developer resources.'
+  BigID''s developer surface includes authentication, getting-started guide, API reference, documentation, code examples, developer portal, engineering blog, and 35 more developer resources.'
 plans:
-- name: Bigid Plans Pricing
+- name: BigID Plans Pricing
   plan_count: 4
   slug: bigid-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Bigid Rate Limits
+  name: BigID Rate Limits
   slug: bigid-rate-limits
 rules:
 - authorship: generated
@@ -469,10 +498,27 @@ rules:
     warn: 4
   slug: bigid-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
@@ -480,12 +526,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 60.9
+    contract_quality: 66.3
     developer_ergonomics: 60.7
-    discoverability: 65.0
-    operational_transparency: 15.8
+    discoverability: 71.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -493,7 +539,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.0
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     contracts:
@@ -508,8 +554,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -517,19 +563,19 @@ score:
 screenshot: https://apis.io/screenshots/bigid/bigid-2026-06-20T173239.png
 security:
 - kind: authentication
-  name: Bigid Authentication
+  name: BigID Authentication
   slug: bigid-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bigid Domain Security
+  name: BigID Domain Security
   slug: bigid-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bigid Vulnerability Disclosure
+  name: BigID Vulnerability Disclosure
   slug: bigid-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Bigid Trust Center
+  name: BigID Trust Center
   slug: bigid-trust-center
   summary_line: PCI DSS, HIPAA, GDPR
 slug: bigid

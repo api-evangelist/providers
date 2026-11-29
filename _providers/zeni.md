@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -116,6 +120,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zeni-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/zeni/terms/zeni-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zeni-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zeni/privacy/zeni-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zeni-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zeni/compliance/zeni-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zeni-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zeni/eligibility/zeni-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zeni-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zeni/ai-preferences/zeni-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zeni-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zeni/data-license/zeni-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zeni-data-license.yml
 created: '2026-07-17'
 description: Zeni is an AI-powered bookkeeping and finance platform for startups and growing businesses, combining machine-learning automation with a dedicated human finance team. It connects to bank accounts, credit cards, payment platforms, and accounting systems to automatically capture and categorize transactions, reconcile accounts, and produce real-time financial dashboards and reports. Alongside AI bookkeeping, Zeni offers bill pay, employee reimbursements, business checking accounts and credit cards, payroll, tax accounting, and fractional CFO services. Zeni also ships a hosted, read-only MCP (Model Context Protocol) server that lets AI assistants such as Claude, OpenAI Codex, and Google Antigravity securely read a company's live Zeni financials via OAuth. The company reports managing more than $20B in transactions annually.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zeni.png
@@ -131,13 +165,24 @@ network: true
 overview: 'Zeni is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Bookkeeping, Accounting, and Financial Operations.
 
 
-  Zeni''s developer surface includes documentation, pricing, engineering blog, signup flow, authentication, and 12 more developer resources.'
-random_paper: 6
+  Zeni''s developer surface includes documentation, pricing, engineering blog, signup flow, authentication, and 18 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 28.4
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 27.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.77
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -145,13 +190,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 58.3
-    operational_transparency: 10.5
-  previous_composite: 28.4
+    operational_transparency: 9.5
+  previous_composite: 29.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -161,8 +206,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

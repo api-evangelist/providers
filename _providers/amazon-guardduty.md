@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,44 +9,49 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 39
+- acting_count: 58
   human_in_the_loop: 2
-  name: Amazon Guardduty Agentic Access
-  operation_count: 67
+  name: Amazon GuardDuty Agentic Access
+  operation_count: 103
   slug: amazon-guardduty-agentic-access
-  summary_line: 67 operations · 39 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 103 operations · 58 acting · 2 human-in-the-loop
+api_count: 20
 apis:
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
@@ -148,7 +153,7 @@ apis:
   description: The Guardduty Trustedentityset API from Amazon GuardDuty — 2 operation(s) for guardduty trustedentityset.
   name: Amazon GuardDuty Guardduty Trustedentityset API
   slug: amazon-guardduty-trustedentityset-api
-artifact_total: 1237
+artifact_total: 1335
 collections:
 - collection_type: postman
   name: Amazon GuardDuty Admin API
@@ -178,6 +183,140 @@ collections:
   name: Amazon GuardDuty
   slug: open-amazon-guardduty
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/rules/amazon-guardduty-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-guardduty-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/rules/amazon-guardduty-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-guardduty-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/rules/amazon-guardduty-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-guardduty-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/vocabulary/amazon-guardduty-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-guardduty-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-guardduty/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/data-model/amazon-guardduty-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-guardduty-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-guardduty/cli/amazon-guardduty-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-guardduty-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-guardduty/changelog/amazon-guardduty-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-guardduty-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/conventions/amazon-guardduty-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-guardduty-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/conventions/amazon-guardduty-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-guardduty-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-guardduty/lifecycle/amazon-guardduty-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-guardduty-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/lifecycle/amazon-guardduty-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-guardduty-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/errors/amazon-guardduty-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-guardduty-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/errors/amazon-guardduty-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-guardduty-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/conformance/amazon-guardduty-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-guardduty-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-guardduty/llms/amazon-guardduty-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-guardduty-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-guardduty/well-known/amazon-guardduty-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-guardduty-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-guardduty/well-known/amazon-guardduty-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-guardduty-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-guardduty/hosts/amazon-guardduty-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-guardduty-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-guardduty/vendors/amazon-guardduty-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-guardduty-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-guardduty/packages/amazon-guardduty-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-guardduty-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-guardduty/packages/amazon-guardduty-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-guardduty-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/2023/04/amazon-guardduty-aws-lambda/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -289,11 +428,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-guardduty-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-guardduty/terms/amazon-guardduty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-guardduty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-guardduty/compliance/amazon-guardduty-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-guardduty-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-guardduty/ai-preferences/amazon-guardduty-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-guardduty-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon GuardDuty is an intelligent threat detection service that continuously monitors your AWS accounts, workloads, and data for malicious activity. It uses machine learning, anomaly detection, and integrated threat intelligence to identify and prioritize potential threats to your AWS environment.
 examples:
 - key_count: 6
-  name: Amazon Guardduty Example
+  name: Amazon GuardDuty Example
   slug: amazon-guardduty-example
 - key_count: 2
   name: Guardduty Accept Administrator Invitation Request Example
@@ -1217,7 +1371,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Guardduty Finops
+  name: Amazon GuardDuty Finops
   primary_unit: vcpu
   service_category: ''
   slug: amazon-guardduty-finops
@@ -1235,9 +1389,294 @@ integrations:
 - description: Combine with Macie for comprehensive data security and threat detection.
   name: Amazon Macie
 json_schemas:
+- name: AcceptAdministratorInvitationRequest
+  property_count: 3
+  slug: amazon-guardduty-accept-administrator-invitation-request
+- name: AcceptAdministratorInvitationResponse
+  property_count: 0
+  slug: amazon-guardduty-accept-administrator-invitation-response
+- name: AcceptInvitationRequest
+  property_count: 3
+  slug: amazon-guardduty-accept-invitation-request
+- name: AcceptInvitationResponse
+  property_count: 0
+  slug: amazon-guardduty-accept-invitation-response
+- name: ArchiveFindingsRequest
+  property_count: 2
+  slug: amazon-guardduty-archive-findings-request
+- name: CreateCustomDetectionRuleAssociationRequest
+  property_count: 4
+  slug: amazon-guardduty-create-custom-detection-rule-association-request
+- name: CreateCustomDetectionRuleOrgConfigurationRequest
+  property_count: 5
+  slug: amazon-guardduty-create-custom-detection-rule-org-configuration-request
+- name: CreateFilterRequest
+  property_count: 8
+  slug: amazon-guardduty-create-filter-request
+- name: CreateInvestigationRequest
+  property_count: 3
+  slug: amazon-guardduty-create-investigation-request
+- name: CreateInvestigationResponse
+  property_count: 1
+  slug: amazon-guardduty-create-investigation-response
+- name: CreateIPSetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-ipset-request
+- name: CreateMalwareProtectionPlanRequest
+  property_count: 5
+  slug: amazon-guardduty-create-malware-protection-plan-request
+- name: CreateMembersRequest
+  property_count: 2
+  slug: amazon-guardduty-create-members-request
+- name: CreatePublishingDestinationRequest
+  property_count: 5
+  slug: amazon-guardduty-create-publishing-destination-request
+- name: CreateThreatEntitySetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-threat-entity-set-request
+- name: CreateThreatIntelSetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-threat-intel-set-request
+- name: CreateTrustedEntitySetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-trusted-entity-set-request
+- name: DeleteCustomDetectionRuleAssociationRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-custom-detection-rule-association-request
+- name: DeleteCustomDetectionRuleAssociationResponse
+  property_count: 0
+  slug: amazon-guardduty-delete-custom-detection-rule-association-response
+- name: DeleteFilterRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-filter-request
+- name: DeleteIPSetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-ipset-request
+- name: DeleteMalwareProtectionPlanRequest
+  property_count: 1
+  slug: amazon-guardduty-delete-malware-protection-plan-request
+- name: DeleteThreatEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-threat-entity-set-request
+- name: DeleteThreatIntelSetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-threat-intel-set-request
+- name: DeleteTrustedEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-trusted-entity-set-request
+- name: DescribeMalwareScansRequest
+  property_count: 5
+  slug: amazon-guardduty-describe-malware-scans-request
+- name: DescribeMalwareScansResponse
+  property_count: 2
+  slug: amazon-guardduty-describe-malware-scans-response
+- name: DescribePublishingDestinationRequest
+  property_count: 2
+  slug: amazon-guardduty-describe-publishing-destination-request
+- name: DescribePublishingDestinationResponse
+  property_count: 6
+  slug: amazon-guardduty-describe-publishing-destination-response
+- name: DisassociateFromAdministratorAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-disassociate-from-administrator-account-request
+- name: DisassociateFromAdministratorAccountResponse
+  property_count: 0
+  slug: amazon-guardduty-disassociate-from-administrator-account-response
+- name: DisassociateFromMasterAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-disassociate-from-master-account-request
+- name: DisassociateFromMasterAccountResponse
+  property_count: 0
+  slug: amazon-guardduty-disassociate-from-master-account-response
+- name: GetAdministratorAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-get-administrator-account-request
+- name: GetAdministratorAccountResponse
+  property_count: 1
+  slug: amazon-guardduty-get-administrator-account-response
+- name: GetCoverageStatisticsRequest
+  property_count: 3
+  slug: amazon-guardduty-get-coverage-statistics-request
+- name: GetCustomDetectionRuleAssociationRequest
+  property_count: 2
+  slug: amazon-guardduty-get-custom-detection-rule-association-request
+- name: GetCustomDetectionRuleAssociationResponse
+  property_count: 2
+  slug: amazon-guardduty-get-custom-detection-rule-association-response
+- name: GetFilterRequest
+  property_count: 2
+  slug: amazon-guardduty-get-filter-request
+- name: GetFilterResponse
+  property_count: 9
+  slug: amazon-guardduty-get-filter-response
+- name: GetFindingsRequest
+  property_count: 3
+  slug: amazon-guardduty-get-findings-request
+- name: GetFindingsStatisticsRequest
+  property_count: 6
+  slug: amazon-guardduty-get-findings-statistics-request
+- name: GetInvestigationRequest
+  property_count: 2
+  slug: amazon-guardduty-get-investigation-request
+- name: GetInvestigationResponse
+  property_count: 1
+  slug: amazon-guardduty-get-investigation-response
+- name: GetIPSetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-ipset-request
+- name: GetIPSetResponse
+  property_count: 6
+  slug: amazon-guardduty-get-ipset-response
+- name: GetMalwareProtectionPlanResponse
+  property_count: 8
+  slug: amazon-guardduty-get-malware-protection-plan-response
+- name: GetMalwareScanResponse
+  property_count: 17
+  slug: amazon-guardduty-get-malware-scan-response
+- name: GetMasterAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-get-master-account-request
+- name: GetMasterAccountResponse
+  property_count: 1
+  slug: amazon-guardduty-get-master-account-response
+- name: GetMemberDetectorsResponse
+  property_count: 2
+  slug: amazon-guardduty-get-member-detectors-response
+- name: GetRemainingFreeTrialDaysRequest
+  property_count: 2
+  slug: amazon-guardduty-get-remaining-free-trial-days-request
+- name: GetThreatEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-threat-entity-set-request
+- name: GetThreatEntitySetResponse
+  property_count: 9
+  slug: amazon-guardduty-get-threat-entity-set-response
+- name: GetThreatIntelSetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-threat-intel-set-request
+- name: GetThreatIntelSetResponse
+  property_count: 6
+  slug: amazon-guardduty-get-threat-intel-set-response
+- name: GetTrustedEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-trusted-entity-set-request
+- name: GetTrustedEntitySetResponse
+  property_count: 9
+  slug: amazon-guardduty-get-trusted-entity-set-response
+- name: GetUsageStatisticsRequest
+  property_count: 6
+  slug: amazon-guardduty-get-usage-statistics-request
+- name: InviteMembersRequest
+  property_count: 4
+  slug: amazon-guardduty-invite-members-request
+- name: ListCoverageRequest
+  property_count: 5
+  slug: amazon-guardduty-list-coverage-request
+- name: ListCustomDetectionRuleAssociationsRequest
+  property_count: 4
+  slug: amazon-guardduty-list-custom-detection-rule-associations-request
+- name: ListCustomDetectionRuleOrgConfigurationsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-custom-detection-rule-org-configurations-request
+- name: ListCustomDetectionRulesRequest
+  property_count: 3
+  slug: amazon-guardduty-list-custom-detection-rules-request
+- name: ListFiltersRequest
+  property_count: 3
+  slug: amazon-guardduty-list-filters-request
+- name: ListFindingsRequest
+  property_count: 5
+  slug: amazon-guardduty-list-findings-request
+- name: ListInvestigationsRequest
+  property_count: 4
+  slug: amazon-guardduty-list-investigations-request
+- name: ListInvestigationsResponse
+  property_count: 2
+  slug: amazon-guardduty-list-investigations-response
+- name: ListIPSetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-ipsets-request
+- name: ListMalwareProtectionPlansRequest
+  property_count: 1
+  slug: amazon-guardduty-list-malware-protection-plans-request
+- name: ListMalwareProtectionPlansResponse
+  property_count: 2
+  slug: amazon-guardduty-list-malware-protection-plans-response
+- name: ListMalwareScansRequest
+  property_count: 4
+  slug: amazon-guardduty-list-malware-scans-request
+- name: ListMalwareScansResponse
+  property_count: 2
+  slug: amazon-guardduty-list-malware-scans-response
+- name: ListMembersRequest
+  property_count: 4
+  slug: amazon-guardduty-list-members-request
+- name: ListPublishingDestinationsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-publishing-destinations-request
+- name: ListPublishingDestinationsResponse
+  property_count: 2
+  slug: amazon-guardduty-list-publishing-destinations-response
+- name: ListThreatEntitySetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-threat-entity-sets-request
+- name: ListThreatIntelSetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-threat-intel-sets-request
+- name: ListTrustedEntitySetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-trusted-entity-sets-request
 - name: Amazon GuardDuty Finding
   property_count: 12
   slug: amazon-guardduty
+- name: StartMalwareScanRequest
+  property_count: 3
+  slug: amazon-guardduty-start-malware-scan-request
+- name: StartMonitoringMembersRequest
+  property_count: 2
+  slug: amazon-guardduty-start-monitoring-members-request
+- name: UnarchiveFindingsRequest
+  property_count: 2
+  slug: amazon-guardduty-unarchive-findings-request
+- name: UpdateCustomDetectionRuleAssociationRequest
+  property_count: 3
+  slug: amazon-guardduty-update-custom-detection-rule-association-request
+- name: UpdateCustomDetectionRuleAssociationResponse
+  property_count: 0
+  slug: amazon-guardduty-update-custom-detection-rule-association-response
+- name: UpdateCustomDetectionRuleOrgConfigurationRequest
+  property_count: 4
+  slug: amazon-guardduty-update-custom-detection-rule-org-configuration-request
+- name: UpdateFilterRequest
+  property_count: 6
+  slug: amazon-guardduty-update-filter-request
+- name: UpdateFindingsFeedbackRequest
+  property_count: 4
+  slug: amazon-guardduty-update-findings-feedback-request
+- name: UpdateIPSetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-ipset-request
+- name: UpdateMalwareProtectionPlanRequest
+  property_count: 4
+  slug: amazon-guardduty-update-malware-protection-plan-request
+- name: UpdateMalwareScanSettingsRequest
+  property_count: 3
+  slug: amazon-guardduty-update-malware-scan-settings-request
+- name: UpdateMemberDetectorsRequest
+  property_count: 4
+  slug: amazon-guardduty-update-member-detectors-request
+- name: UpdatePublishingDestinationRequest
+  property_count: 3
+  slug: amazon-guardduty-update-publishing-destination-request
+- name: UpdateThreatEntitySetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-threat-entity-set-request
+- name: UpdateThreatIntelSetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-threat-intel-set-request
+- name: UpdateTrustedEntitySetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-trusted-entity-set-request
 - name: AcceptAdministratorInvitationRequest
   property_count: 2
   slug: guardduty-accept-administrator-invitation-request
@@ -2553,7 +2992,7 @@ json_schemas:
   property_count: 3
   slug: guardduty-vpc-config
 json_structures:
-- name: Amazon Guardduty Structure
+- name: Amazon GuardDuty Structure
   property_count: 12
   slug: amazon-guardduty-structure
 - name: Guardduty Accept Administrator Invitation Request Structure
@@ -3880,21 +4319,21 @@ modified: '2026-09-16'
 name: Amazon GuardDuty
 nav: Providers
 network: true
-overview: 'Amazon GuardDuty publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Detector API, Invitation API, and 17 more. Tagged areas include Anomaly Detection, Amazon Web Services, Compliance, Machine Learning, and Monitoring.
+overview: 'Amazon GuardDuty is listed with 20 APIs on the [APIs.io](https://apis.io/) network, including Admin API, Detector API, Invitation API, and 17 more. Tagged areas include Anomaly Detection, Amazon Web Services, Compliance, Machine Learning, and Monitoring.
 
 
-  The Amazon GuardDuty catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon GuardDuty catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon GuardDuty''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 18 more developer resources.'
+  Amazon GuardDuty''s developer surface includes CLI, changelog, signup flow, getting-started guide, pricing, authentication, developer portal, and 49 more developer resources.'
 plans:
-- name: Amazon Guardduty Plans Pricing
+- name: Amazon GuardDuty Plans Pricing
   plan_count: 13
   slug: amazon-guardduty-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Amazon Guardduty Rate Limits
+  name: Amazon GuardDuty Rate Limits
   slug: amazon-guardduty-rate-limits
 rules:
 - authorship: generated
@@ -3909,6 +4348,18 @@ rules:
     warn: 4
   slug: amazon-guardduty-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon GuardDuty API Rules
+  rule_count: 58
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-guardduty-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3921,44 +4372,64 @@ rules:
     warn: 9
   slug: amazon-guardduty-spectral-rules
 score:
-  band: strong
-  composite: 64.5
+  band: exemplar
+  composite: 76.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.71
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.2
+    artifact_dirs: 46
+    catalog_earned: 83.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.9
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 17.4
-    contract_quality: 70.4
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 22.0
+    contract_quality: 84.0
+    developer_ergonomics: 81.5
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.4
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 20
+      marker_coverage: 95.2
+      total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3966,21 +4437,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-guardduty/amazon-guardduty-2026-06-20T171659.png
 security:
 - kind: authentication
-  name: Amazon Guardduty Authentication
+  name: Amazon GuardDuty Authentication
   slug: amazon-guardduty-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Guardduty Domain Security
+  name: Amazon GuardDuty Domain Security
   slug: amazon-guardduty-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Guardduty Vulnerability Disclosure
+  name: Amazon GuardDuty Vulnerability Disclosure
   slug: amazon-guardduty-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Guardduty Trust Center
+  name: Amazon GuardDuty Trust Center
   slug: amazon-guardduty-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: test-with-sample-findings
+  slug: amazon-guardduty-test-with-sample-findings
+- name: triage-findings
+  slug: amazon-guardduty-triage-findings
 slug: amazon-guardduty
 tags:
 - Anomaly Detection

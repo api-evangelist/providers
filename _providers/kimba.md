@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -105,6 +109,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kimba-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kimba/terms/kimba-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kimba-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kimba/privacy/kimba-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kimba-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kimba/eligibility/kimba-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kimba-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kimba/data-license/kimba-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kimba-data-license.yml
 created: '2026-07-17'
 description: Kimba is an AI-powered sleep technology company building a bedside device that uses personalized scent therapy to improve sleep quality. The device reads biometric data from wearables (Oura, WHOOP, Apple Watch, Garmin), monitors sleep architecture, breathing, movement and disturbances, and releases natural, water-based scent formulations at precise moments in the sleep cycle to enhance rest, reduce nighttime disruptions and support cognitive performance. Kimba is a Techstars-backed direct-to-consumer hardware and subscription brand whose online store runs on Shopify; it exposes an agent-facing commerce surface via the Universal Commerce Protocol (UCP), a hosted MCP endpoint, and Shopify Customer Account API (OIDC) authentication rather than a traditional developer API.
 image: https://cdn.shopify.com/s/files/1/0767/5949/8890/files/black_logo.svg
@@ -120,8 +144,8 @@ network: true
 overview: 'Kimba is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sleep Technology, Consumer Hardware, Health and Wellness, and Artificial Intelligence.
 
 
-  Kimba''s developer surface includes engineering blog, support, signup flow, authentication, and 10 more developer resources.'
-random_paper: 12
+  Kimba''s developer surface includes engineering blog, support, signup flow, authentication, and 14 more developer resources.'
+random_paper: 22
 scopes:
 - name: Kimba Scopes
   scope_count: 4
@@ -129,9 +153,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 18.7
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.61
+      facet: regulatory
+      mean: 12.1
+      score: 22.8
+      weight: 0.15
+    base: 17.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.32
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -139,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 18.7
+  previous_composite: 19.3
   provenance:
     mcp: platform-generated
   regulatory:
@@ -153,9 +188,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

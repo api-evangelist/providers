@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -94,6 +98,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/haven-energy-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/haven-energy/terms/haven-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/haven-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/haven-energy/privacy/haven-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/haven-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/haven-energy/eligibility/haven-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/haven-energy-eligibility.yml
 coverage:
   checked: '2026-08-22'
   detail: Haven Energy is a direct-to-consumer home battery and VPP operator whose entire product is a quote-to-install funnel plus utility program enrollment; contract discovery found no developer subdomain at all (api., developer., docs., portal. and app.havenenergy.com have no DNS record), every spec and well-known path 404s on the apex, and the only "partner" program on the site is a channel program for local electrical contractors, not an API integration program.
@@ -121,21 +140,32 @@ network: true
 overview: 'Haven Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Energy Storage, Solar, Virtual Power Plant, and Distributed Energy Resources.
 
 
-  Haven Energy''s developer surface includes engineering blog, support, and 10 more developer resources.'
+  Haven Energy''s developer surface includes engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Haven Energy Plans Pricing
   plan_count: 0
   slug: haven-energy-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Haven Energy Rate Limits
   slug: haven-energy-rate-limits
 score:
   band: emerging
-  composite: 12.6
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 13.2
+      score: 11.5
+      weight: 0.15
+    base: 14.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -143,21 +173,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 12.6
+  previous_composite: 14.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

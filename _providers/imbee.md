@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,6 +103,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/imbee-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/imbee/terms/imbee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imbee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imbee/privacy/imbee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imbee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/imbee/eligibility/imbee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imbee-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/imbee/data-license/imbee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/imbee-data-license.yml
 created: '2026-07-17'
 description: imBee is an AI-powered business omnichannel messaging platform headquartered in Hong Kong that unifies customer conversations across WhatsApp, Instagram, Facebook Messenger, WeChat, LINE, and SMS into a single enterprise-grade inbox. The platform layers team assignment, tagging, marketing broadcast, chatbot and workflow automation, 300+ pre-built integrations (Shopify, HubSpot, Salesforce, Stripe, Okta SSO), and generative-AI tools (AiskBee knowledge assistant and an autonomous AI Agent) on top of the official WhatsApp Business Platform APIs. imBee is ISO 27001 certified with message-level data masking, role-based access, and audit logging, and serves 10,000+ enterprises across 60+ industries in Asia-Pacific with particular strength in Financial Services, Healthcare, Hospitality, Logistics, Property Management, and Retail. Founded in 2019, imBee raised US$5M in Series A funding led by DCM Ventures in 2022.
 image: https://cdn.prod.website-files.com/64019a7138ed08f49f069442/64e8175e99fed816cc62423f_imbee_main_logo.png
@@ -110,13 +134,24 @@ network: true
 overview: 'imbee is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Messaging, Omnichannel, and WhatsApp Business.
 
 
-  imbee''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, and 8 more developer resources.'
-random_paper: 10
+  imbee''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, and 12 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 22.5
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 17.9
+      score: 17.6
+      weight: 0.15
+    base: 21.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.38
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,7 +159,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
@@ -135,7 +170,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 22.5
+  previous_composite: 21.4
   provenance:
     conformance: first-party
   regulatory:
@@ -143,9 +178,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/imbee/imbee-2026-07-25T222122.png
 security:
 - kind: domain-security
-  name: Imbee Domain Security
+  name: imbee Domain Security
   slug: imbee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: imbee

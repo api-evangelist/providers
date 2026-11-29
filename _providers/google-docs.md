@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -58,6 +62,17 @@ apis:
   baseurl_source: declared
   description: Operations on Google Docs documents
   name: Google Docs Documents API
+  phrasing_intents:
+  - id: docs.documents.get
+    intent: Get a document's content
+    question: How do I read the text of a Google Doc by its ID?
+  - id: docs.documents.create
+    intent: Create a blank document
+    question: How do I create a new blank Google Doc from scratch?
+  - id: docs.documents.batchUpdate
+    intent: Apply several changes to a document
+    question: How do I insert text, replace text and add a table in one request?
+  phrasing_ops: 3
   slug: google-docs-documents-api
 artifact_total: 405
 collections:
@@ -71,6 +86,14 @@ collections:
   name: Google Docs Documents API
   slug: open-google-docs-documents-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
 - group: design
   href: https://artifacts.apis.io/google-docs/rules/google-docs-spectral-rules.yml
   title: ''
@@ -161,14 +184,6 @@ common:
   title: ''
   type: Packages
   url: packages/google-docs-packages.yml
-- group: auth
-  title: ''
-  type: Security
-  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://play.google.com/console/about/
 - group: start
   title: ''
   type: Login
@@ -267,6 +282,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/google-docs-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/google-docs/terms/google-docs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-docs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-docs/privacy/google-docs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-docs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-docs/eligibility/google-docs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-docs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-docs/data-license/google-docs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-docs-data-license.yml
 created: '2024-01-01'
 description: API for creating, reading, and editing Google Docs documents.
 examples:
@@ -1433,18 +1468,18 @@ modified: '2026-05-19'
 name: Google Docs
 nav: Providers
 network: true
-overview: 'Google Docs publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Documents API. Tagged areas include Collaboration, Documents, Google Workspace, Productivity, and Word Processing.
+overview: 'Google Docs is listed with 1 API on the [APIs.io](https://apis.io/) network: Documents API. Tagged areas include Collaboration, Documents, Google Workspace, Productivity, and Word Processing.
 
 
   The Google Docs catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Docs'' developer surface includes sandbox, documentation, authentication, developer portal, getting-started guide, engineering blog, and 36 more developer resources.'
+  Google Docs'' developer surface includes sandbox, documentation, authentication, developer portal, getting-started guide, engineering blog, and 40 more developer resources.'
 plans:
 - name: Google Docs Plans Pricing
   plan_count: 1
   slug: google-docs-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Google Docs Rate Limits
@@ -1462,16 +1497,16 @@ rules:
     warn: 4
   slug: google-docs-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 114
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Google Docs API Rules
-  rule_count: 73
+  rule_count: 60
   severity_counts:
-    error: 70
+    error: 58
     hint: 0
     info: 1
-    warn: 2
+    warn: 1
   slug: google-docs-rules
 - authorship: generated
   effective_rule_count: 56
@@ -1492,36 +1527,53 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.0
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.2
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 47
     catalog_earned: 78.0
     catalog_earned_first_party: 20.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 70.0
+    contract_quality: 81.0
     developer_ergonomics: 69.6
-    discoverability: 56.7
-    operational_transparency: 76.3
+    discoverability: 76.7
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.5
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -1530,9 +1582,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'CardMind API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-11-03); not the provider''s own document.'
@@ -160,6 +163,31 @@ common:
   title: ''
   type: Login
   url: https://www.cardmind.app/auth/signin
+- group: commercial
+  href: https://artifacts.apis.io/cardmind-app/terms/cardmind-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cardmind-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cardmind-app/privacy/cardmind-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardmind-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cardmind-app/eligibility/cardmind-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cardmind-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cardmind-app/ai-preferences/cardmind-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cardmind-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cardmind-app/data-license/cardmind-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cardmind-app-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Provider documentation is publicly accessible but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract could be found.
@@ -205,15 +233,15 @@ overview: 'CardMind is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The CardMind catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CardMind''s developer surface includes authentication, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 16 more developer resources.'
+  CardMind''s developer surface includes authentication, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 21 more developer resources.'
 plans:
-- name: Cardmind App Plans Pricing
+- name: CardMind Plans Pricing
   plan_count: 4
   slug: cardmind-app-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Cardmind App Rate Limits
+  name: CardMind Rate Limits
   slug: cardmind-app-rate-limits
 rules:
 - authorship: generated
@@ -229,22 +257,35 @@ rules:
     warn: 2
   slug: cardmind-app-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 42.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.1
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 75.8
     catalog_earned_first_party: 20.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 32.5
-    developer_ergonomics: 25.0
+    contract_quality: 32.9
+    developer_ergonomics: 38.1
     discoverability: 53.6
-    operational_transparency: 28.9
+    operational_transparency: 26.2
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -258,20 +299,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Cardmind App Authentication
+  name: CardMind Authentication
   slug: cardmind-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cardmind App Domain Security
+  name: CardMind Domain Security
   slug: cardmind-app-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cardmind-app

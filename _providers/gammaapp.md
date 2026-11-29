@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Gamma Public API generates presentations, documents, websites, and social posts from text. Everything runs asynchronously: create a generation, poll for status, and retrieve the result (gammaUrl, '
@@ -176,6 +180,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gammaapp-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gammaapp/terms/gammaapp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gammaapp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gammaapp/privacy/gammaapp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gammaapp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gammaapp/compliance/gammaapp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gammaapp-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gammaapp/eligibility/gammaapp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gammaapp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gammaapp/ai-preferences/gammaapp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gammaapp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gammaapp/data-license/gammaapp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gammaapp-data-license.yml
 created: '2026-07-17'
 description: Gamma (Gamma Tech, Inc.) is an AI-powered platform for generating polished presentations, documents, websites, and social media posts from text prompts. Its public REST API (base https://public-api.gamma.app/v1.0) lets developers programmatically create gammas from scratch or from an existing template, poll asynchronous generation jobs, export to PDF/PPTX/PNG, manage themes and folders, retrieve document- and card-level analytics, and archive or delete documents. Gamma also runs an official hosted Model Context Protocol (MCP) server at mcp.gamma.app secured with OAuth 2.0 and Dynamic Client Registration that powers its ChatGPT and Claude connectors, alongside native Zapier, Make, and n8n integrations. API key access requires a Pro, Ultra, Teams, or Business plan and uses credit-based billing.
 image: https://github.com/gamma-app.png
@@ -191,18 +225,29 @@ network: true
 overview: 'Gamma.app is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Presentations, Documents, and Content Generation.
 
 
-  Gamma.app''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
-random_paper: 20
+  Gamma.app''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 28 more developer resources.'
+random_paper: 4
 scopes:
-- name: Gammaapp Scopes
+- name: Gamma.app Scopes
   scope_count: 2
   slug: gammaapp-scopes
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 36.6
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 37.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.39
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -210,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 36.6
+    operational_transparency: 38.1
+  previous_composite: 38.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -231,9 +276,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,15 +287,15 @@ score:
 screenshot: https://apis.io/screenshots/gammaapp/gammaapp-2026-07-25T215431.png
 security:
 - kind: authentication
-  name: Gammaapp Authentication
+  name: Gamma.app Authentication
   slug: gammaapp-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Gammaapp Domain Security
+  name: Gamma.app Domain Security
   slug: gammaapp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Gammaapp Trust Center
+  name: Gamma.app Trust Center
   slug: gammaapp-trust-center
   summary_line: SOC 2 Type II, ISO 27001, GDPR, HIPAA, PCI DSS, CSA STAR Level 1
 slug: gammaapp

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,36 @@ common:
   title: ''
   type: Blog
   url: https://www.naluri.life/community
+- group: commercial
+  href: https://artifacts.apis.io/naluri/terms/naluri-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/naluri-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/naluri/privacy/naluri-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/naluri-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/naluri/compliance/naluri-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/naluri-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/naluri/eligibility/naluri-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/naluri-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/naluri/ai-preferences/naluri-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/naluri-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/naluri/data-license/naluri-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/naluri-data-license.yml
 created: '2026-07-17'
 description: Naluri is a digital health and corporate wellness platform operating across Southeast Asia. It delivers Employee Assistance Programmes, chronic disease management (mental health, obesity, diabetes, hypertension, and cholesterol), health coaching and consultations, performance workshops, and Mental Health First Aid training for employers, insurers, and individuals. The company reports serving over one million members and 200-plus companies, and states it is certified for HIPAA, GDPR, and ISO/IEC 27001. No public developer portal, API documentation, or API surface is published as of this enrichment pass.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/naluri.png
@@ -93,13 +127,24 @@ network: true
 overview: 'Naluri is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Digital Health, and Wellness.
 
 
-  Naluri''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 3
+  Naluri''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 14.0
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 16.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.74
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +152,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.0
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

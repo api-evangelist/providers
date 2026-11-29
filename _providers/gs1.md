@@ -9,7 +9,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -18,24 +18,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'GS1 AISBL''s own live, unauthenticated GS1-Conformant Resolver, implementing the GS1-Conformant Resolver Standard 1.2.0. It takes a GS1 Digital Link URI built from a GS1 identification key and returns '
@@ -166,6 +170,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/gs1
+- group: commercial
+  href: https://artifacts.apis.io/gs1/terms/gs1-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gs1-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/gs1/data-license/gs1-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gs1-data-license.yml
 created: '2026-07-30'
 description: 'GS1 (GS1 AISBL) is the not-for-profit, neutral standards body headquartered at Avenue Louise 523, 1050 Brussels, Belgium, that maintains the identification keys and data standards the rest of the supply chain hangs its transactions on — GTIN, GLN, SSCC, GINC and GSIN, the barcode and EPC/RFID capture standards, EPCIS and the Core Business Vocabulary for supply chain visibility events, GS1 Digital Link, and EANCOM, GS1''s own subset of UN/EDIFACT. GS1 does not run a commercial logistics service; it sits underneath every party in the chain, defining the identifiers a shipper, forwarder, carrier, terminal, customs authority and last-mile network all quote at each other. Its API posture is unusually open for a standards body: the full standards library is downloadable free as PDF from ref.gs1.org with no login, EPCIS 2.0.1 ships a normative OpenAPI 3.0.3 REST binding plus JSON Schema, XSD, WSDL, SHACL and JSON-LD ontologies, and GS1 AISBL itself operates a live, unauthenticated
   GS1-Conformant Resolver at id.gs1.org. What is gated is the other half — issuing GS1 identifiers and querying the Verified by GS1 registry are federated to national GS1 Member Organisations and sold under paid membership or a commercial API subscription, not offered self-serve by the Global Office.'
@@ -193,14 +207,14 @@ modified: '2026-07-30'
 name: GS1
 nav: Providers
 network: true
-overview: 'GS1 publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capture API, Discovery API, Events API, and 4 more. Tagged areas include Logistics, Supply Chain, Belgium, Standards, and Track and Trace.
+overview: 'GS1 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Capture API, Discovery API, Events API, and 4 more. Tagged areas include Logistics, Supply Chain, Belgium, Standards, and Track and Trace.
 
 
   The GS1 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GS1''s developer surface includes documentation, tooling, and 20 more developer resources.'
-random_paper: 3
+  GS1''s developer surface includes documentation, tooling, and 22 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -216,9 +230,26 @@ rules:
   slug: gs1-rules
 score:
   band: emerging
-  composite: 22.1
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.48
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -226,12 +257,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 50.2
+    contract_quality: 56.1
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +271,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 22.1
+  previous_composite: 25.5
   provenance:
     contracts:
       callable: 0.0
@@ -252,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

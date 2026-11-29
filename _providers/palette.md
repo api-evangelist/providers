@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -121,6 +125,26 @@ common:
   title: ''
   type: Plans
   url: plans/palette-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/palette/terms/palette-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/palette-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/palette/compliance/palette-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/palette-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/palette/eligibility/palette-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/palette-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/palette/data-license/palette-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/palette-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Palette's only documentation host, doc.palettehq.com, historically 302'd to https://app.palettehq.com/#/login — the reference required an active tenant — and it now returns CloudFront 502 "Failed to contact the origin" on every path, while the API host api.palettehq.com is a dangling CNAME to an NXDOMAIN Elastic Beanstalk environment, so the API that Palette monitors as a component on its own status page has no reachable reference at all.
@@ -144,12 +168,12 @@ network: true
 overview: 'Palette is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Sales Compensation, Commission Management, and Revenue Operations.
 
 
-  Palette''s developer surface includes documentation, pricing, engineering blog, support, and 14 more developer resources.'
+  Palette''s developer surface includes documentation, pricing, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Palette Plans Pricing
   plan_count: 3
   slug: palette-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Palette Rate Limits
@@ -157,8 +181,19 @@ rate_limits:
 score:
   band: thin
   composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 26.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.06
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -166,12 +201,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 67.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 48.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   previous_composite: 28.1
   provenance:
     conformance: first-party
@@ -185,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

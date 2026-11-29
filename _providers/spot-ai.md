@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -47,7 +51,7 @@ agentic_access:
   summary_line: 43 operations · 22 acting
 - acting_count: 24
   human_in_the_loop: 0
-  name: Spot Ai Agentic Access
+  name: Spot AI Agentic Access
   operation_count: 48
   slug: spot-ai-agentic-access
   summary_line: 48 operations · 24 acting
@@ -315,12 +319,32 @@ common:
   title: ''
   type: Overlay
   url: overlays/spot-devices-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/spot-ai/terms/spot-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spot-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spot-ai/compliance/spot-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spot-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spot-ai/eligibility/spot-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spot-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/spot-ai/data-license/spot-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spot-ai-data-license.yml
 created: '2026-07-17'
 description: 'Spot AI is a physical-security video-AI platform that turns surveillance cameras into AI agents which monitor spaces 24/7, detect suspicious activity, and trigger automated responses across retail, manufacturing, construction, healthcare, and education. The Spot AI Developer API is a JSON REST API on https://dev-api.spot.ai/ (bearer API-key auth) with three surfaces: Devices (locations, appliances, cameras, live/VOD embeds, historical footage, zones, shared searches, audio playback), Intelligence (people/vehicle counting, idle/presence analytics, and License Plate Recognition interest lists), and Spot Connect (a beta integrations platform that links external business events to camera footage via integrations, devices, event types, and events, with signed RSA256 webhooks for real-time delivery).'
 finops:
 - has_sources: true
   method: derived
-  name: Spot Ai Finops
+  name: Spot AI Finops
   primary_unit: ''
   service_category: ''
   slug: spot-ai-finops
@@ -331,18 +355,18 @@ modified: '2026-07-21'
 name: Spot AI
 nav: Providers
 network: true
-overview: 'Spot AI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Appliances API, Audio API, and 12 more. Tagged areas include Company, Video, Physical Security, Surveillance, and Computer Vision.
+overview: 'Spot AI publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Analytics API, Appliances API, Audio API, and 12 more. Tagged areas include Company, Video, Physical Security, Surveillance, and Computer Vision.
 
 
   The Spot AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spot AI''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+  Spot AI''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Spot Ai Plans Pricing
+- name: Spot AI Plans Pricing
   plan_count: 0
   slug: spot-ai-plans-pricing
-random_paper: 5
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -358,23 +382,40 @@ rules:
   slug: spot-ai-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 58.7
+    contract_quality: 58.8
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 21.1
-  previous_composite: 47.7
+    operational_transparency: 21.4
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -395,8 +436,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

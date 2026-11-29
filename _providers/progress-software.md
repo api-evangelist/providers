@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 48.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 298
   human_in_the_loop: 12
@@ -59,8 +63,8 @@ apis:
 - description: Sitefinity CMS exposes its content as OData v4 web services under a configurable service route (by default /api/default) on the customer's own Sitefinity instance. The headless API serves content type
   name: Sitefinity CMS Headless OData Services
   slug: progress-software-sitefinity-odata
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The AdHocTransferSettings API from Progress Software — 1 operation(s) for adhoctransfersettings.
   name: Progress Software Ad Hoc Transfer Settings API
   phrasing_intents:
@@ -69,8 +73,8 @@ apis:
     question: How long do ad hoc transfer packages last before they expire?
   phrasing_ops: 1
   slug: progress-software-adhoctransfersettings-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The AppearanceSettings API from Progress Software — 1 operation(s) for appearancesettings.
   name: Progress Software Appearance Settings API
   phrasing_intents:
@@ -92,8 +96,8 @@ apis:
     question: How do I record the time services telemetry was last sent?
   phrasing_ops: 2
   slug: progress-software-applicationsservice-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Authentication API from Progress Software — 5 operation(s) for authentication.
   name: Progress Software Authentication API
   phrasing_intents:
@@ -224,8 +228,8 @@ apis:
     question: How many of my infra nodes run each platform?
   phrasing_ops: 25
   slug: progress-software-configmgmt-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Contacts API from Progress Software — 2 operation(s) for contacts.
   name: Progress Software Contacts API
   phrasing_intents:
@@ -243,8 +247,8 @@ apis:
     question: How do I fix the email address on an existing contact?
   phrasing_ops: 4
   slug: progress-software-contacts-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The Credential API from Progress Software — 7 operation(s) for credential.
   name: Progress Software Credential API
   phrasing_intents:
@@ -349,8 +353,8 @@ apis:
     question: What overall version of Chef Automate is installed?
   phrasing_ops: 2
   slug: progress-software-deployment-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The Device API from Progress Software — 39 operation(s) for device.
   name: Progress Software Device API
   phrasing_intents:
@@ -380,8 +384,8 @@ apis:
     question: How do I take a device out of a static device group?
   phrasing_ops: 63
   slug: progress-software-device-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The DeviceGroupReport API from Progress Software — 12 operation(s) for devicegroupreport.
   name: Progress Software Device Group Report API
   phrasing_intents:
@@ -411,8 +415,8 @@ apis:
     question: Which devices in a group are short on memory?
   phrasing_ops: 12
   slug: progress-software-devicegroupreport-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The DeviceReport API from Progress Software — 11 operation(s) for devicereport.
   name: Progress Software Device Report API
   phrasing_intents:
@@ -442,8 +446,8 @@ apis:
     question: How much RAM is a device using?
   phrasing_ops: 11
   slug: progress-software-devicereport-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The DeviceRole API from Progress Software — 14 operation(s) for devicerole.
   name: Progress Software Device Role API
   phrasing_intents:
@@ -473,8 +477,8 @@ apis:
     question: What roles are assigned to every device across the system?
   phrasing_ops: 16
   slug: progress-software-devicerole-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The DeviceScan API from Progress Software — 4 operation(s) for devicescan.
   name: Progress Software Device Scan API
   phrasing_intents:
@@ -492,8 +496,8 @@ apis:
     question: What device scans are in progress right now?
   phrasing_ops: 4
   slug: progress-software-devicescan-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The Error API from Progress Software — 1 operation(s) for error.
   name: Progress Software Error API
   phrasing_intents:
@@ -521,8 +525,8 @@ apis:
     question: What data drives the event timeline graphic above the event feed?
   phrasing_ops: 4
   slug: progress-software-eventfeedservice-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Files API from Progress Software — 9 operation(s) for files.
   name: Progress Software Files API
   phrasing_intents:
@@ -552,8 +556,8 @@ apis:
     question: How do I find every *.csv file under a folder path using wildcards?
   phrasing_ops: 12
   slug: progress-software-files-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The FolderContent API from Progress Software — 6 operation(s) for foldercontent.
   name: Progress Software Folder Content API
   phrasing_intents:
@@ -583,8 +587,8 @@ apis:
     question: How do I upload a file to a MOVEit folder?
   phrasing_ops: 9
   slug: progress-software-foldercontent-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Folders API from Progress Software — 11 operation(s) for folders.
   name: Progress Software Folders API
   phrasing_intents:
@@ -627,8 +631,8 @@ apis:
     question: Which version of the gateway is running?
   phrasing_ops: 2
   slug: progress-software-gateway-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Groups API from Progress Software — 3 operation(s) for groups.
   name: Progress Software Groups API
   phrasing_intents:
@@ -731,8 +735,8 @@ apis:
     question: What's the status of my current license?
   phrasing_ops: 3
   slug: progress-software-license-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Logs API from Progress Software — 2 operation(s) for logs.
   name: Progress Software Logs API
   phrasing_intents:
@@ -744,8 +748,8 @@ apis:
     question: Who downloaded a particular file from MOVEit Transfer last week?
   phrasing_ops: 2
   slug: progress-software-logs-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Mailboxes API from Progress Software — 6 operation(s) for mailboxes.
   name: Progress Software Mailboxes API
   phrasing_intents:
@@ -775,8 +779,8 @@ apis:
     question: How do I permanently empty my trash?
   phrasing_ops: 8
   slug: progress-software-mailboxes-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The MiscellaneousSettings API from Progress Software — 1 operation(s) for miscellaneoussettings.
   name: Progress Software Miscellaneous Settings API
   phrasing_intents:
@@ -785,8 +789,8 @@ apis:
     question: How long are MOVEit Transfer audit logs kept, and can I change it?
   phrasing_ops: 1
   slug: progress-software-miscellaneoussettings-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The Monitor API from Progress Software — 7 operation(s) for monitor.
   name: Progress Software Monitor API
   phrasing_intents:
@@ -906,8 +910,8 @@ apis:
     question: Can I check that a webhook URL works before using it in a rule?
   phrasing_ops: 7
   slug: progress-software-notifications-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Organizations API from Progress Software — 7 operation(s) for organizations.
   name: Progress Software Organizations API
   phrasing_intents:
@@ -937,8 +941,8 @@ apis:
     question: How do I rename an organization or change its short name?
   phrasing_ops: 8
   slug: progress-software-organizations-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Packages API from Progress Software — 7 operation(s) for packages.
   name: Progress Software Packages API
   phrasing_intents:
@@ -999,8 +1003,8 @@ apis:
     question: How do I grant a new team access by adding it to an existing policy?
   phrasing_ops: 10
   slug: progress-software-policies-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The Pollers API from Progress Software — 3 operation(s) for pollers.
   name: Progress Software Pollers API
   phrasing_intents:
@@ -1024,8 +1028,8 @@ apis:
     question: Is there a way to ensure a poller with a given name exists without creating a duplicate?
   phrasing_ops: 6
   slug: progress-software-pollers-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://10.40.67.158:9644
+  baseurl_source: contract
   description: The Product API from Progress Software — 5 operation(s) for product.
   name: Progress Software Product API
   phrasing_intents:
@@ -1096,8 +1100,8 @@ apis:
     question: What happens to policies and resources when I delete a project?
   phrasing_ops: 5
   slug: progress-software-projects-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The PublicOrganizationInfo API from Progress Software — 1 operation(s) for publicorganizationinfo.
   name: Progress Software Public Organization Info API
   phrasing_intents:
@@ -1147,8 +1151,8 @@ apis:
     question: What report download requests have I placed?
   phrasing_ops: 1
   slug: progress-software-reportmanagerservice-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The Reports API from Progress Software — 3 operation(s) for reports.
   name: Progress Software Reports API
   phrasing_intents:
@@ -1382,8 +1386,8 @@ apis:
     question: Can I permanently delete a token and remove it from policies?
   phrasing_ops: 5
   slug: progress-software-tokens-api
-- baseURL: https://automate.chef.io
-  baseurl_source: declared
+- baseURL: https://127.0.0.1
+  baseurl_source: contract
   description: The TransferStatus API from Progress Software — 1 operation(s) for transferstatus.
   name: Progress Software Transfer Status API
   phrasing_intents:
@@ -1821,6 +1825,41 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/progress-software-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/progress-software/terms/progress-software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/progress-software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/progress-software/privacy/progress-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/progress-software-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/progress-software/deprecation/progress-software-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/progress-software-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/progress-software/compliance/progress-software-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/progress-software-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/progress-software/eligibility/progress-software-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/progress-software-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/progress-software/ai-preferences/progress-software-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/progress-software-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/progress-software/data-license/progress-software-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/progress-software-data-license.yml
 created: '2026-09-13'
 description: 'Progress Software Corporation (NASDAQ: PRGS) is a Burlington, Massachusetts enterprise software company that builds and acquires infrastructure and digital-experience products. Its portfolio spans application development and data (OpenEdge, MarkLogic, Semaphore, DataDirect, Corticon, Nuclia agentic RAG), digital experience (Sitefinity CMS, Sitefinity Insight), developer tooling and UI components (Telerik, Kendo UI, Fiddler, Test Studio), secure file transfer and collaboration (MOVEit, ShareFile), infrastructure automation and monitoring (Chef, WhatsUp Gold, Flowmon, LoadMaster by Kemp). Most of its API surface is shipped inside self-hosted products — MOVEit Transfer, WhatsUp Gold and Chef Automate each publish a full Swagger 2.0 contract against the customer''s own installation — alongside SaaS surfaces such as the ShareFile OData API and Sitefinity''s headless OData services.'
 finops:
@@ -2027,13 +2066,13 @@ modified: '2026-09-16'
 name: Progress Software
 nav: Providers
 network: true
-overview: 'Progress Software publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Hoc Transfer Settings API, Appearance Settings API, Applications Service API, and 63 more. Tagged areas include Company, Enterprise Software, Managed File Transfer, Infrastructure Automation, and Network Monitoring.
+overview: 'Progress Software publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Ad Hoc Transfer Settings API, Appearance Settings API, Applications Service API, and 63 more. Tagged areas include Company, Enterprise Software, Managed File Transfer, Infrastructure Automation, and Network Monitoring.
 
 
   The Progress Software catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Progress Software''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 52 more developer resources.'
+  Progress Software''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 59 more developer resources.'
 plans:
 - name: Progress Software Plans Pricing
   plan_count: 24
@@ -2041,7 +2080,7 @@ plans:
 - name: Progress Software Price Estimates
   plan_count: 0
   slug: progress-software-price-estimates
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Progress Software Rate Limits
@@ -2066,28 +2105,51 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 78.1
+  composite: 78.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 69.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.61
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 48
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 64.3
+    contract_quality: 64.5
     developer_ergonomics: 80.4
     discoverability: 78.3
-    operational_transparency: 60.5
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 78.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2104,9 +2166,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

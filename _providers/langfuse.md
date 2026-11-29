@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,160 +41,650 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 46
+- acting_count: 66
   human_in_the_loop: 0
   name: Langfuse Agentic Access
-  operation_count: 96
+  operation_count: 130
   slug: langfuse-agentic-access
-  summary_line: 96 operations · 46 acting
+  summary_line: 130 operations · 66 acting
 api_count: 1
 apis:
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The BlobStorageIntegrations API from Langfuse — 2 operation(s) for blobstorageintegrations.
   name: Langfuse BlobStorageIntegrations API
+  phrasing_intents:
+  - id: blobStorageIntegrations_getBlobStorageIntegrations
+    intent: List blob storage integrations
+    question: Which blob storage integrations are configured for my organization?
+  - id: blobStorageIntegrations_upsertBlobStorageIntegration
+    intent: Configure a blob storage integration
+    question: How do I export my Langfuse data to an S3 bucket?
+  - id: blobStorageIntegrations_getBlobStorageIntegrationStatus
+    intent: Check a blob storage integration's sync status
+    question: Is my blob storage integration currently syncing?
+  - id: blobStorageIntegrations_deleteBlobStorageIntegration
+    intent: Delete a blob storage integration
+    question: How do I remove a blob storage integration I no longer use?
+  phrasing_ops: 4
   slug: langfuse-blobstorageintegrations-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Comments API from Langfuse — 2 operation(s) for comments.
   name: Langfuse Comments API
+  phrasing_intents:
+  - id: comments_create
+    intent: Comment on a trace, observation, session or prompt
+    question: Can I leave a comment on a trace?
+  - id: comments_get
+    intent: List comments on traces, observations, sessions or prompts
+    question: Can I see all the comments left on a trace?
+  - id: comments_get-by-id
+    intent: Get one comment
+    question: Can I fetch a single comment by its ID?
+  phrasing_ops: 3
   slug: langfuse-comments-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The DatasetItems API from Langfuse — 2 operation(s) for datasetitems.
   name: Langfuse DatasetItems API
+  phrasing_intents:
+  - id: datasetItems_create
+    intent: Add an item to a dataset
+    question: How do I add a prompt and expected output to a dataset?
+  - id: datasetItems_list
+    intent: List items in a dataset
+    question: What items are in a dataset?
+  - id: datasetItems_get
+    intent: Get a dataset item
+    question: What input and expected output does a dataset item have?
+  - id: datasetItems_delete
+    intent: Delete a dataset item
+    question: How do I remove a dataset item and its runs?
+  phrasing_ops: 4
   slug: langfuse-datasetitems-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The DatasetRunItems API from Langfuse — 1 operation(s) for datasetrunitems.
   name: Langfuse DatasetRunItems API
+  phrasing_intents:
+  - id: datasetRunItems_create
+    intent: Score an item in a dataset run
+    question: How do I record that a model scored an item in a dataset run?
+  - id: datasetRunItems_list
+    intent: List items of a dataset run
+    question: How do I see the items a dataset run scored?
+  phrasing_ops: 2
   slug: langfuse-datasetrunitems-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Datasets API from Langfuse — 4 operation(s) for datasets.
   name: Langfuse Datasets API
+  phrasing_intents:
+  - id: datasets_list
+    intent: List evaluation datasets
+    question: Which evaluation datasets exist in my Langfuse project?
+  - id: datasets_create
+    intent: Create an evaluation dataset
+    question: How do I create a new dataset for evaluating prompts?
+  - id: datasets_get
+    intent: Get an evaluation dataset
+    question: What are the details of one dataset?
+  - id: datasets_getRun
+    intent: Get a dataset run and its items
+    question: How do I see the items a dataset run produced?
+  - id: datasets_deleteRun
+    intent: Delete a dataset run
+    question: Can I delete a dataset run and its items?
+  - id: datasets_getRuns
+    intent: List a dataset's runs
+    question: Which runs have been run on a dataset?
+  phrasing_ops: 6
   slug: langfuse-datasets-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Health API from Langfuse — 1 operation(s) for health.
   name: Langfuse Health API
+  phrasing_intents:
+  - id: health_health
+    intent: Check API and database health
+    question: Is the Langfuse API up?
+  phrasing_ops: 1
   slug: langfuse-health-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Ingestion API from Langfuse — 1 operation(s) for ingestion.
   name: Langfuse Ingestion API
+  phrasing_intents:
+  - id: ingestion_batch
+    intent: Ingest a batch of tracing events
+    question: How do I send a batch of trace events to Langfuse for observability?
+  phrasing_ops: 1
   slug: langfuse-ingestion-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The LegacyMetricsV1 API from Langfuse — 1 operation(s) for legacymetricsv1.
   name: Langfuse LegacyMetricsV1 API
+  phrasing_intents:
+  - id: legacy_metricsV1_metrics
+    intent: Query legacy metrics
+    question: Can I still run a legacy metrics query against my project?
+  phrasing_ops: 1
   slug: langfuse-legacymetricsv1-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The LegacyObservationsV1 API from Langfuse — 2 operation(s) for legacyobservationsv1.
   name: Langfuse LegacyObservationsV1 API
+  phrasing_intents:
+  - id: legacy_observationsV1_get
+    intent: Get a legacy observation
+    question: How do I fetch a single event, span or generation by its observation ID?
+  - id: legacy_observationsV1_getMany
+    intent: List legacy observations
+    question: Which events, spans or generations were logged in a trace?
+  phrasing_ops: 2
   slug: langfuse-legacyobservationsv1-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The LegacyScoreV1 API from Langfuse — 2 operation(s) for legacyscorev1.
   name: Langfuse LegacyScoreV1 API
+  phrasing_intents:
+  - id: legacy_scoreV1_create
+    intent: Score a trace or session
+    question: How do I score a trace or session with a value?
+  - id: legacy_scoreV1_delete
+    intent: Delete a score
+    question: How do I delete a score I added by mistake?
+  phrasing_ops: 2
   slug: langfuse-legacyscorev1-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The LlmConnections API from Langfuse — 2 operation(s) for llmconnections.
   name: Langfuse LlmConnections API
+  phrasing_intents:
+  - id: llmConnections_list
+    intent: List LLM connections
+    question: Which LLM connections are configured in my Langfuse project?
+  - id: llmConnections_upsert
+    intent: Create or update an LLM connection
+    question: How do I connect my own LLM gateway to Langfuse?
+  - id: llmConnections_delete
+    intent: Delete an LLM connection
+    question: What happens to evaluators when I delete an LLM connection?
+  phrasing_ops: 3
   slug: langfuse-llmconnections-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Media API from Langfuse — 2 operation(s) for media.
   name: Langfuse Media API
+  phrasing_intents:
+  - id: media_get
+    intent: Get a media record
+    question: How do I fetch a media record by its ID?
+  - id: media_patch
+    intent: Update a media record's upload details
+    question: How do I record that a media file was uploaded?
+  - id: media_getUploadUrl
+    intent: Get a presigned upload URL for media
+    question: How do I upload a media file for a trace or observation?
+  phrasing_ops: 3
   slug: langfuse-media-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Metrics API from Langfuse — 1 operation(s) for metrics.
   name: Langfuse Metrics API
+  phrasing_intents:
+  - id: metrics_metrics
+    intent: Query Langfuse metrics
+    question: How do I pull observation-level metrics from Langfuse?
+  phrasing_ops: 1
   slug: langfuse-metrics-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Models API from Langfuse — 2 operation(s) for models.
   name: Langfuse Models API
+  phrasing_intents:
+  - id: models_create
+    intent: Create a model
+    question: How do I add a custom model definition?
+  - id: models_list
+    intent: List models
+    question: Which models are available for my project?
+  - id: models_get
+    intent: Get a model
+    question: How do I look up one model definition?
+  - id: models_delete
+    intent: Delete a model
+    question: How do I delete a custom model?
+  phrasing_ops: 4
   slug: langfuse-models-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Observations API from Langfuse — 1 operation(s) for observations.
   name: Langfuse Observations API
+  phrasing_intents:
+  - id: observations_getMany
+    intent: List observations in a trace
+    question: How do I see all the steps a trace took?
+  phrasing_ops: 1
   slug: langfuse-observations-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Organizations API from Langfuse — 4 operation(s) for organizations.
   name: Langfuse Organizations API
+  phrasing_intents:
+  - id: organizations_getOrganizationMemberships
+    intent: List members of my organization
+    question: Who are the members of the organization my API key belongs to?
+  - id: organizations_updateOrganizationMembership
+    intent: Add or change an organization member
+    question: How do I add a new member to my organization?
+  - id: organizations_deleteOrganizationMembership
+    intent: Remove an organization member
+    question: How do I remove someone from my organization?
+  - id: organizations_getProjectMemberships
+    intent: List members of a project
+    question: Who has access to a particular project?
+  - id: organizations_updateProjectMembership
+    intent: Add or change a project member
+    question: How do I add a user to a project?
+  - id: organizations_deleteProjectMembership
+    intent: Remove a project member
+    question: How do I remove someone from a project?
+  - id: organizations_getOrganizationProjects
+    intent: List my organization's projects
+    question: What projects exist in my organization?
+  - id: organizations_getOrganizationApiKeys
+    intent: List my organization's API keys
+    question: Which API keys does my organization have?
+  phrasing_ops: 8
   slug: langfuse-organizations-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Projects API from Langfuse — 4 operation(s) for projects.
   name: Langfuse Projects API
+  phrasing_intents:
+  - id: projects_get
+    intent: List projects accessible to my key
+    question: Which Langfuse projects can my current API key access?
+  - id: projects_create
+    intent: Create a new project
+    question: How do I create a new Langfuse project?
+  - id: projects_update
+    intent: Update a project's name or retention
+    question: Can I rename an existing project?
+  - id: projects_delete
+    intent: Delete a project
+    question: How do I delete a Langfuse project?
+  - id: projects_getApiKeys
+    intent: List a project's API keys
+    question: What API keys exist for my project?
+  - id: projects_createApiKey
+    intent: Create an API key for a project
+    question: How do I generate a new API key for a project?
+  - id: projects_deleteApiKey
+    intent: Revoke a project API key
+    question: How do I revoke a project's API key?
+  phrasing_ops: 7
   slug: langfuse-projects-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Prompts API from Langfuse — 2 operation(s) for prompts.
   name: Langfuse Prompts API
+  phrasing_intents:
+  - id: prompts_get
+    intent: Get a prompt version
+    question: How do I fetch a specific version of a prompt by name?
+  - id: prompts_delete
+    intent: Delete prompt versions
+    question: How do I delete a prompt's production version?
+  - id: prompts_list
+    intent: List prompt versions
+    question: Which prompt versions exist in my project?
+  - id: prompts_create
+    intent: Create a new prompt version
+    question: How do I add a new version to an existing prompt?
+  phrasing_ops: 4
   slug: langfuse-prompts-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The PromptVersion API from Langfuse — 1 operation(s) for promptversion.
   name: Langfuse PromptVersion API
+  phrasing_intents:
+  - id: promptVersion_update
+    intent: Update labels on a prompt version
+    question: Can I change the labels on a specific version of a prompt?
+  phrasing_ops: 1
   slug: langfuse-promptversion-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Scim API from Langfuse — 5 operation(s) for scim.
   name: Langfuse Scim API
+  phrasing_intents:
+  - id: scim_getServiceProviderConfig
+    intent: Get the SCIM service provider configuration
+    question: What SCIM capabilities does Langfuse support?
+  - id: scim_getResourceTypes
+    intent: List SCIM resource types
+    question: Which resource types does SCIM support, like users or groups?
+  - id: scim_getSchemas
+    intent: List SCIM schemas
+    question: What attribute schemas exist for provisioning users?
+  - id: scim_listUsers
+    intent: List users provisioned via SCIM
+    question: Which users have been provisioned through SCIM?
+  - id: scim_createUser
+    intent: Provision a user via SCIM
+    question: How do I provision a new user through SCIM?
+  - id: scim_getUser
+    intent: Get a SCIM-provisioned user
+    question: What details are stored for a SCIM-provisioned user?
+  - id: scim_deleteUser
+    intent: Remove a SCIM-provisioned user
+    question: How do I deprovision a user from the organization?
+  phrasing_ops: 7
   slug: langfuse-scim-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The ScoreConfigs API from Langfuse — 2 operation(s) for scoreconfigs.
   name: Langfuse ScoreConfigs API
+  phrasing_intents:
+  - id: scoreConfigs_create
+    intent: Create a score configuration
+    question: How do I define a new score config with categories?
+  - id: scoreConfigs_get
+    intent: List score configurations
+    question: What score configurations are defined for my project?
+  - id: scoreConfigs_get-by-id
+    intent: Get a score configuration
+    question: What categories and range does one score config have?
+  - id: scoreConfigs_update
+    intent: Update a score configuration
+    question: Can I archive a score config I no longer use?
+  phrasing_ops: 4
   slug: langfuse-scoreconfigs-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Scores API from Langfuse — 2 operation(s) for scores.
   name: Langfuse Scores API
+  phrasing_intents:
+  - id: scores_get-many
+    intent: List scores across traces and sessions
+    question: How do I pull back all the scores a trace received?
+  - id: scores_get-by-id
+    intent: Get one score
+    question: How do I look up a single score by its ID?
+  phrasing_ops: 2
   slug: langfuse-scores-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Sessions API from Langfuse — 2 operation(s) for sessions.
   name: Langfuse Sessions API
+  phrasing_intents:
+  - id: sessions_list
+    intent: List sessions
+    question: How do I list all sessions in a project?
+  - id: sessions_get
+    intent: Get a session
+    question: How do I fetch one session by its ID?
+  phrasing_ops: 2
   slug: langfuse-sessions-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Trace API from Langfuse — 2 operation(s) for trace.
   name: Langfuse Trace API
+  phrasing_intents:
+  - id: trace_get
+    intent: Get a trace
+    question: How do I fetch one trace by its ID?
+  - id: trace_delete
+    intent: Delete a trace
+    question: How do I delete a single trace?
+  - id: trace_list
+    intent: List traces
+    question: How do I list all traces for a user?
+  - id: trace_deleteMultiple
+    intent: Delete several traces at once
+    question: How do I delete many traces in one request?
+  phrasing_ops: 4
   slug: langfuse-trace-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The UnstableEvaluationRules API from Langfuse — 2 operation(s) for unstableevaluationrules.
   name: Langfuse UnstableEvaluationRules API
+  phrasing_intents:
+  - id: unstable_evaluationRules_create
+    intent: Create an evaluation rule
+    question: How do I start evaluating observations or experiments automatically?
+  - id: unstable_evaluationRules_list
+    intent: List evaluation rules in the project
+    question: Which evaluation rules are set up in my project?
+  - id: unstable_evaluationRules_get
+    intent: Get an evaluation rule
+    question: What evaluator and mapping does a specific evaluation rule use?
+  - id: unstable_evaluationRules_update
+    intent: Update an evaluation rule
+    question: Can I change which evaluator an existing rule uses?
+  - id: unstable_evaluationRules_delete
+    intent: Delete an evaluation rule
+    question: How do I stop live evaluation for a rule without deleting the evaluator?
+  phrasing_ops: 5
   slug: langfuse-unstableevaluationrules-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The UnstableEvaluators API from Langfuse — 2 operation(s) for unstableevaluators.
   name: Langfuse UnstableEvaluators API
+  phrasing_intents:
+  - id: unstable_evaluators_create
+    intent: Create an evaluator for scoring data
+    question: How do I define how Langfuse scores my data?
+  - id: unstable_evaluators_list
+    intent: List evaluators available to my project
+    question: Which evaluators can I use to score my data?
+  - id: unstable_evaluators_get
+    intent: Get one evaluator's prompt and settings
+    question: What prompt and model does a specific evaluator use?
+  phrasing_ops: 3
   slug: langfuse-unstableevaluators-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The EvaluationRules API from Langfuse — 2 operation(s) for evaluationrules.
+  name: Langfuse Evaluation Rules API
+  phrasing_intents:
+  - id: evaluationRules_create
+    intent: Create an evaluation rule
+    question: How do I start evaluating incoming observations against my evaluators?
+  - id: evaluationRules_list
+    intent: List evaluation rules
+    question: Which evaluation rules are set up for my observability data?
+  - id: evaluationRules_get
+    intent: Get an evaluation rule
+    question: What filter and evaluators does a specific evaluation rule use?
+  - id: evaluationRules_update
+    intent: Update an evaluation rule
+    question: Can I change the filter on an existing evaluation rule?
+  - id: evaluationRules_delete
+    intent: Delete an evaluation rule
+    question: How do I remove an evaluation rule without deleting its evaluators or scores?
+  phrasing_ops: 5
+  slug: langfuse-evaluationrules-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The Evaluators API from Langfuse — 3 operation(s) for evaluators.
+  name: Langfuse Evaluators API
+  phrasing_intents:
+  - id: evaluators_create
+    intent: Create an evaluator
+    question: How do I define how Langfuse scores data?
+  - id: evaluators_list
+    intent: List evaluators in a project
+    question: Which evaluators exist in my Langfuse project?
+  - id: evaluators_get
+    intent: Get an evaluator
+    question: What definition and rules does a specific evaluator have?
+  - id: evaluators_update
+    intent: Update an evaluator
+    question: How do I change an existing evaluator's definition?
+  - id: evaluators_delete
+    intent: Delete an evaluator
+    question: Can I delete an evaluator and all its versions?
+  - id: evaluators_listVersions
+    intent: List an evaluator's version history
+    question: What versions has an evaluator had?
+  phrasing_ops: 6
+  slug: langfuse-evaluators-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The Experiments API from Langfuse — 2 operation(s) for experiments.
+  name: Langfuse Experiments API
+  phrasing_intents:
+  - id: experiments_list
+    intent: List experiments
+    question: Which experiments have been run in my project?
+  - id: experiments_listItems
+    intent: List experiment items
+    question: What inputs and outputs did each experiment item produce?
+  phrasing_ops: 2
+  slug: langfuse-experiments-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The Feedback API from Langfuse — 1 operation(s) for feedback.
+  name: Langfuse Feedback API
+  phrasing_intents:
+  - id: feedback_submit
+    intent: Submit user feedback about Langfuse
+    question: How do I report a bug or suggest an improvement for a Langfuse skill or tool?
+  phrasing_ops: 1
+  slug: langfuse-feedback-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The UnstableDashboards API from Langfuse — 4 operation(s) for unstabledashboards.
+  name: Langfuse Unstable Dashboards API
+  phrasing_intents:
+  - id: unstable_dashboards_list
+    intent: List dashboards in a project
+    question: Which dashboards exist in my Langfuse project?
+  - id: unstable_dashboards_create
+    intent: Create a dashboard
+    question: How do I create a new dashboard?
+  - id: unstable_dashboards_get
+    intent: Get a dashboard
+    question: What are the name and definition of a dashboard?
+  - id: unstable_dashboards_update
+    intent: Update a dashboard
+    question: Can I rename or change the filters of an existing dashboard?
+  - id: unstable_dashboards_delete
+    intent: Delete a dashboard
+    question: How do I delete a dashboard?
+  - id: unstable_dashboards_addPlacement
+    intent: Add a tile to a dashboard
+    question: How do I add a widget tile to a Langfuse dashboard grid?
+  - id: unstable_dashboards_updatePlacement
+    intent: Move or resize a dashboard tile
+    question: Can I move a widget tile to a different position on a dashboard?
+  - id: unstable_dashboards_deletePlacement
+    intent: Remove a tile from a dashboard
+    question: How do I remove a widget tile from a dashboard without deleting the widget?
+  phrasing_ops: 8
+  slug: langfuse-unstabledashboards-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The UnstableDashboardWidgets API from Langfuse — 2 operation(s) for unstabledashboardwidgets.
+  name: Langfuse Unstable Dashboard Widgets API
+  phrasing_intents:
+  - id: unstable_dashboardWidgets_list
+    intent: List dashboard widgets
+    question: Which charts are defined as dashboard widgets in my project?
+  - id: unstable_dashboardWidgets_create
+    intent: Create a dashboard widget
+    question: How do I create a standalone chart widget for a dashboard?
+  - id: unstable_dashboardWidgets_get
+    intent: Get a dashboard widget
+    question: What view and metrics does a particular widget use?
+  - id: unstable_dashboardWidgets_update
+    intent: Update a dashboard widget
+    question: Can I change the chart type of an existing widget?
+  - id: unstable_dashboardWidgets_delete
+    intent: Delete a dashboard widget
+    question: How do I remove a widget I no longer use?
+  phrasing_ops: 5
+  slug: langfuse-unstabledashboardwidgets-api
+- baseURL: https://cloud.langfuse.com/api/public
+  baseurl_source: declared
+  description: The UnstableSkills API from Langfuse — 4 operation(s) for unstableskills.
+  name: Langfuse Unstable Skills API
+  phrasing_intents:
+  - id: unstable_skills_list
+    intent: List skills with metadata and timestamps
+    question: Which skills have a given tag?
+  - id: unstable_skills_createVersion
+    intent: Create a new skill version
+    question: How do I upload a new version of a skill?
+  - id: unstable_skills_get
+    intent: Get a skill's metadata and files
+    question: What does a skill contain, and which version is in production?
+  - id: unstable_skills_update
+    intent: Replace a skill's shared tags
+    question: How do I change the tags on every version of a skill?
+  - id: unstable_skills_getFileContents
+    intent: Read skill file contents by hash
+    question: How do I read the text of skill files from their SHA-256 hashes?
+  - id: unstable_skills_setLabels
+    intent: Move labels between skill versions
+    question: How do I promote a skill version to production by moving its label?
+  - id: unstable_skills_deleteVersion
+    intent: Delete an immutable skill version
+    question: How do I delete an old version of a skill?
+  phrasing_ops: 7
+  slug: langfuse-unstableskills-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Annotation Queues API from Langfuse — 5 operation(s) for annotation queues.
   name: Langfuse Annotation Queues API
+  phrasing_intents:
+  - id: annotationQueues_listQueues
+    intent: List annotation queues
+    question: Which annotation queues exist in my project?
+  - id: annotationQueues_createQueue
+    intent: Create an annotation queue
+    question: How do I create a new queue for annotators to review?
+  - id: annotationQueues_getQueue
+    intent: Get an annotation queue
+    question: What are the details of one annotation queue?
+  - id: annotationQueues_listQueueItems
+    intent: List items in an annotation queue
+    question: What items are waiting in an annotation queue?
+  - id: annotationQueues_createQueueItem
+    intent: Add an item to an annotation queue
+    question: How do I add a model output to an annotation queue?
+  - id: annotationQueues_getQueueItem
+    intent: Get an item from an annotation queue
+    question: What is the current status of one annotation item?
+  - id: annotationQueues_updateQueueItem
+    intent: Update an annotation queue item
+    question: Can I change the status of an item in an annotation queue?
+  - id: annotationQueues_deleteQueueItem
+    intent: Remove an item from an annotation queue
+    question: How do I take an item out of an annotation queue?
+  phrasing_ops: 10
   slug: langfuse-annotation-queues-api
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
   description: The Open Telemetry API from Langfuse — 1 operation(s) for open telemetry.
   name: Langfuse Open Telemetry API
+  phrasing_intents:
+  - id: opentelemetry_exportTraces
+    intent: Ingest OpenTelemetry traces
+    question: How do I send OpenTelemetry traces to Langfuse for observability?
+  phrasing_ops: 1
   slug: langfuse-open-telemetry-api
-artifact_total: 67
+artifact_total: 74
 collections:
 - collection_type: open
   name: langfuse AnnotationQueues API
@@ -358,6 +851,11 @@ common:
   title: ''
   type: LlmsText
   url: https://api.reference.langfuse.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/langfuse/compliance/langfuse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/langfuse-compliance.yml
 created: '2026-05-08'
 description: Langfuse is an open-source LLM engineering platform offering tracing, evaluations, prompt management, datasets, and metrics. The Langfuse API supports both self-hosted and multi-region cloud deployments (US, EU, Japan, HIPAA-compliant US) and integrates with LangChain, LlamaIndex, OpenTelemetry, and any LLM stack.
 finops:
@@ -378,18 +876,18 @@ modified: '2026-10-06'
 name: Langfuse
 nav: Providers
 network: true
-overview: 'Langfuse publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including BlobStorageIntegrations API, Comments API, DatasetItems API, and 25 more. Tagged areas include Artificial Intelligence, LLM, Observability, Open Source, and Evaluation.
+overview: 'Langfuse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including BlobStorageIntegrations API, Comments API, DatasetItems API, and 32 more. Tagged areas include Artificial Intelligence, LLM, Observability, Open Source, and Evaluation.
 
 
   The Langfuse catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Langfuse''s developer surface includes engineering blog, authentication, documentation, API reference, pricing, GitHub presence, and 11 more developer resources.'
+  Langfuse''s developer surface includes engineering blog, authentication, documentation, API reference, pricing, GitHub presence, and 12 more developer resources.'
 plans:
 - name: Langfuse Plans Pricing
   plan_count: 5
   slug: langfuse-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Langfuse Rate Limits
@@ -409,29 +907,52 @@ rules:
   slug: langfuse-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.06
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 49.4
+    contract_quality: 51.6
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 36.4
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 43.8
+      marker_coverage: 0.0
       total: 64
     mcp: first-party
   regulatory:
@@ -440,8 +961,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

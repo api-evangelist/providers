@@ -23,32 +23,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 20
   human_in_the_loop: 0
-  name: Globaldatabase Com Agentic Access
-  operation_count: 23
+  name: Global Database Agentic Access
+  operation_count: 33
   slug: globaldatabase-com-agentic-access
-  summary_line: 23 operations · 14 acting
-api_count: 3
+  summary_line: 33 operations · 20 acting
+api_count: 1
 apis:
 - description: 'Token-authenticated REST API over the company-intelligence core: company search and lookup (overview, autocomplete, enrichment by website / LinkedIn / email), company details, financials (by id or tic'
   name: Global Database API (v2)
@@ -126,7 +130,12 @@ apis:
   description: The .well Known API from Global Database — 1 operation(s) for .well known.
   name: Global Database .well Known API
   slug: globaldatabase-com-well-known-api
-artifact_total: 29
+- baseURL: https://api.globaldatabase.com/v2/
+  baseurl_source: declared
+  description: The Osb API from Global Database — 5 operation(s) for osb.
+  name: Global Database Osb API
+  slug: globaldatabase-com-osb-api
+artifact_total: 30
 asyncapis:
 - description: ''
   name: Globaldatabase Com Companies Webhooks
@@ -353,12 +362,32 @@ common:
   title: ''
   type: About
   url: https://www.globaldatabase.com/about
+- group: commercial
+  href: https://artifacts.apis.io/globaldatabase-com/terms/globaldatabase-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/globaldatabase-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/globaldatabase-com/privacy/globaldatabase-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/globaldatabase-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/globaldatabase-com/eligibility/globaldatabase-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/globaldatabase-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/globaldatabase-com/ai-preferences/globaldatabase-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/globaldatabase-com-ai-preferences.yml
 created: '2026-09-19'
 description: Global Database (GLOBAL DATA INTELLIGENCE Ltd, UK) is a B2B company-intelligence provider that sources company records directly from 400+ official government registries across 200+ countries — 600M+ company profiles with registry data, officers and shareholders, UBO and group structure, up to 20 years of filed financials, credit reports, bank-account (Verification of Payee) checks, firmographics, contacts and web-technology insights. It is delivered through a token-authenticated v2 REST API with signed change webhooks, an SSE-streamed natural-language query endpoint (Regis), a hosted OAuth 2.1 MCP server with 23 read-only tools and three provider-published Agent Skills, an n8n node, bulk data feeds and CRM connectors.
 finops:
 - has_sources: true
   method: derived
-  name: Globaldatabase Com Finops
+  name: Global Database Finops
   primary_unit: ''
   service_category: ''
   slug: globaldatabase-com-finops
@@ -373,21 +402,21 @@ modified: '2026-09-19'
 name: Global Database
 nav: Providers
 network: true
-overview: 'Global Database publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Company By Linkedin API, Company By Url API, and 13 more. Tagged areas include Company, Company Data, KYB, Compliance, and Business Verification.
+overview: 'Global Database publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Autocomplete API, Company By Linkedin API, Company By Url API, and 14 more. Tagged areas include Company, Company Data, KYB, Compliance, and Business Verification.
 
 
   The Global Database catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Global Database''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, signup flow, and 42 more developer resources.'
+  Global Database''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, signup flow, and 46 more developer resources.'
 plans:
-- name: Globaldatabase Com Plans Pricing
+- name: Global Database Plans Pricing
   plan_count: 0
   slug: globaldatabase-com-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Globaldatabase Com Rate Limits
+  name: Global Database Rate Limits
   slug: globaldatabase-com-rate-limits
 rules:
 - authorship: generated
@@ -403,28 +432,45 @@ rules:
     warn: 1
   slug: globaldatabase-com-rules
 scopes:
-- name: Globaldatabase Com Scopes
+- name: Global Database Scopes
   scope_count: 0
   slug: globaldatabase-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.5
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.06
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 44.5
+    artifact_dirs: 38
+    catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 45.2
-    developer_ergonomics: 41.7
-    discoverability: 80.8
-    operational_transparency: 10.5
+    contract_quality: 47.6
+    developer_ergonomics: 64.3
+    discoverability: 76.7
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -433,14 +479,20 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 52.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 3.3
       derived: 0
-      marker_coverage: 50.0
+      marker_coverage: 0.0
       total: 30
     mcp: first-party
     skills: first-party
@@ -453,21 +505,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/globaldatabase-com/globaldatabase-com-2026-10-11T104933.png
 security:
 - kind: authentication
-  name: Globaldatabase Com Authentication
+  name: Global Database Authentication
   slug: globaldatabase-com-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Globaldatabase Com Domain Security
+  name: Global Database Domain Security
   slug: globaldatabase-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

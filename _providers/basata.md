@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/basata-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/basata/terms/basata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basata/privacy/basata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/basata/eligibility/basata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basata-eligibility.yml
 created: '2026-07-17'
 description: Basata is a Phoenix-based healthcare AI company building the operational layer for American medical practices. Its AI agents automate back-office administrative work — processing patient referrals, answering phone calls 24/7, and managing faxes and patient communications — while integrating with existing EHR systems so clinical staff can focus on patient care instead of paperwork. Founded in 2024 by Kaled Alhanafi (CEO, formerly Lyft and Cruise), Chetan Patel (co-founder and president, formerly Medtronic), and Vivin Paliath (co-founder and CTO), Basata raised a $21M Series A led by Basis Set Ventures with Cowboy Ventures and PHX Ventures participating (~$24.5M total). The platform is marketed as fully HIPAA-compliant and the company publishes a SOC 2 attestation. Basata does not currently expose a public developer API or documentation surface; this profile captures its public identity and web properties.
 image: https://cdn.prod.website-files.com/67e26595de77ed632a136c2f/683ee6393be8213ea585d88b_9fdb9694391b29f651b119379c6eb5be_Momkai_Basata_OG_Image.jpg
@@ -97,13 +116,24 @@ network: true
 overview: 'Basata is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, AI Agents, and Health IT.
 
 
-  Basata''s developer surface includes engineering blog, signup flow, and 9 more developer resources.'
-random_paper: 20
+  Basata''s developer surface includes engineering blog, signup flow, and 12 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 16.7
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    base: 16.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.59
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,7 +141,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -124,7 +154,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.7
+  previous_composite: 16.6
   provenance:
     conformance: first-party
   regulatory:
@@ -136,9 +166,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

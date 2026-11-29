@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
-  name: Fastdol Agentic Access
+  name: FastDOL Agentic Access
   operation_count: 48
   slug: fastdol-agentic-access
   summary_line: 48 operations · 17 acting · 2 human-in-the-loop
@@ -289,73 +293,73 @@ created: '2026-05-16'
 description: Federal workplace enforcement records on 2.3M US employers across 16 federal agencies — OSHA, WHD, MSHA, EPA ECHO, NLRB, FMCSA, OFLC, BLS SOII, SAM.gov, CMS, USAspending, CPSC, NHTSA, SEC, and the UVA Corporate Prosecution Registry — exposed as a single normalized JSON API. Query inspections, violations, penalties, wage theft cases, severe injury reports, federal contract awards, and recalls.
 examples:
 - key_count: 6
-  name: Fastdol Batch Lookup Item Example
+  name: FastDOL Batch Lookup Item Example
   slug: fastdol-batch-lookup-item-example
 - key_count: 1
-  name: Fastdol Batch Lookup Request Example
+  name: FastDOL Batch Lookup Request Example
   slug: fastdol-batch-lookup-request-example
 - key_count: 1
-  name: Fastdol Batch Lookup V1 Employers Batch Post Request Example
+  name: FastDOL Batch Lookup V1 Employers Batch Post Request Example
   slug: fastdol-batch-lookup-v1-employers-batch-post-request-example
 - key_count: 1
-  name: Fastdol Body Upload Csv V1 Employers Upload Csv Post Example
+  name: FastDOL Body Upload Csv V1 Employers Upload Csv Post Example
   slug: fastdol-body-upload-csv-v1-employers-upload-csv-post-example
 - key_count: 5
-  name: Fastdol Create Export V1 Export Post Request Example
+  name: FastDOL Create Export V1 Export Post Request Example
   slug: fastdol-create-export-v1-export-post-request-example
 - key_count: 2
-  name: Fastdol Create Key Dashboard Keys Post Request Example
+  name: FastDOL Create Key Dashboard Keys Post Request Example
   slug: fastdol-create-key-dashboard-keys-post-request-example
 - key_count: 2
-  name: Fastdol Create Key Request Example
+  name: FastDOL Create Key Request Example
   slug: fastdol-create-key-request-example
 - key_count: 2
-  name: Fastdol Delete Account Dashboard Account Delete Request Example
+  name: FastDOL Delete Account Dashboard Account Delete Request Example
   slug: fastdol-delete-account-dashboard-account-delete-request-example
 - key_count: 2
-  name: Fastdol Delete Account Request Example
+  name: FastDOL Delete Account Request Example
   slug: fastdol-delete-account-request-example
 - key_count: 17
-  name: Fastdol Export Filters Example
+  name: FastDOL Export Filters Example
   slug: fastdol-export-filters-example
 - key_count: 5
-  name: Fastdol Export Request Example
+  name: FastDOL Export Request Example
   slug: fastdol-export-request-example
 - key_count: 3
-  name: Fastdol Feedback Request Example
+  name: FastDOL Feedback Request Example
   slug: fastdol-feedback-request-example
 - key_count: 1
-  name: Fastdol Forgot Password Auth Forgot Password Post Request Example
+  name: FastDOL Forgot Password Auth Forgot Password Post Request Example
   slug: fastdol-forgot-password-auth-forgot-password-post-request-example
 - key_count: 1
-  name: Fastdol Forgot Password Request Example
+  name: FastDOL Forgot Password Request Example
   slug: fastdol-forgot-password-request-example
 - key_count: 2
-  name: Fastdol Login Auth Login Post Request Example
+  name: FastDOL Login Auth Login Post Request Example
   slug: fastdol-login-auth-login-post-request-example
 - key_count: 2
-  name: Fastdol Login Request Example
+  name: FastDOL Login Request Example
   slug: fastdol-login-request-example
 - key_count: 2
-  name: Fastdol Reset Password Auth Reset Password Post Request Example
+  name: FastDOL Reset Password Auth Reset Password Post Request Example
   slug: fastdol-reset-password-auth-reset-password-post-request-example
 - key_count: 2
-  name: Fastdol Reset Password Request Example
+  name: FastDOL Reset Password Request Example
   slug: fastdol-reset-password-request-example
 - key_count: 3
-  name: Fastdol Signup Auth Signup Post Request Example
+  name: FastDOL Signup Auth Signup Post Request Example
   slug: fastdol-signup-auth-signup-post-request-example
 - key_count: 3
-  name: Fastdol Signup Request Example
+  name: FastDOL Signup Request Example
   slug: fastdol-signup-request-example
 - key_count: 3
-  name: Fastdol Submit Feedback V1 Employers Employer Id Feedback Post Request Example
+  name: FastDOL Submit Feedback V1 Employers Employer Id Feedback Post Request Example
   slug: fastdol-submit-feedback-v1-employers-employer-id-feedback-post-request-example
 - key_count: 1
-  name: Fastdol Verify Email Auth Verify Post Request Example
+  name: FastDOL Verify Email Auth Verify Post Request Example
   slug: fastdol-verify-email-auth-verify-post-request-example
 - key_count: 1
-  name: Fastdol Verify Email Request Example
+  name: FastDOL Verify Email Request Example
   slug: fastdol-verify-email-request-example
 features:
 - description: Fuzzy search across 2.3M US employers by name, EIN, ZIP, state, or NAICS code with risk-ranked results.
@@ -395,7 +399,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Fastdol Finops
+  name: FastDOL Finops
   primary_unit: ''
   service_category: Public Records / Compliance Data
   slug: fastdol-finops
@@ -479,43 +483,43 @@ json_schemas:
   property_count: 1
   slug: fastdol-verify-email-request
 json_structures:
-- name: Fastdol Batch Lookup Item Structure
+- name: FastDOL Batch Lookup Item Structure
   property_count: 6
   slug: fastdol-batch-lookup-item-structure
-- name: Fastdol Batch Lookup Request Structure
+- name: FastDOL Batch Lookup Request Structure
   property_count: 1
   slug: fastdol-batch-lookup-request-structure
-- name: Fastdol Body Upload Csv V1 Employers Upload Csv Post Structure
+- name: FastDOL Body Upload Csv V1 Employers Upload Csv Post Structure
   property_count: 1
   slug: fastdol-body-upload-csv-v1-employers-upload-csv-post-structure
-- name: Fastdol Create Key Request Structure
+- name: FastDOL Create Key Request Structure
   property_count: 2
   slug: fastdol-create-key-request-structure
-- name: Fastdol Delete Account Request Structure
+- name: FastDOL Delete Account Request Structure
   property_count: 2
   slug: fastdol-delete-account-request-structure
-- name: Fastdol Export Filters Structure
+- name: FastDOL Export Filters Structure
   property_count: 17
   slug: fastdol-export-filters-structure
-- name: Fastdol Export Request Structure
+- name: FastDOL Export Request Structure
   property_count: 5
   slug: fastdol-export-request-structure
-- name: Fastdol Feedback Request Structure
+- name: FastDOL Feedback Request Structure
   property_count: 3
   slug: fastdol-feedback-request-structure
-- name: Fastdol Forgot Password Request Structure
+- name: FastDOL Forgot Password Request Structure
   property_count: 1
   slug: fastdol-forgot-password-request-structure
-- name: Fastdol Login Request Structure
+- name: FastDOL Login Request Structure
   property_count: 2
   slug: fastdol-login-request-structure
-- name: Fastdol Reset Password Request Structure
+- name: FastDOL Reset Password Request Structure
   property_count: 2
   slug: fastdol-reset-password-request-structure
-- name: Fastdol Signup Request Structure
+- name: FastDOL Signup Request Structure
   property_count: 3
   slug: fastdol-signup-request-structure
-- name: Fastdol Verify Email Request Structure
+- name: FastDOL Verify Email Request Structure
   property_count: 1
   slug: fastdol-verify-email-request-structure
 jsonld:
@@ -528,7 +532,7 @@ modified: '2026-05-19'
 name: FastDOL
 nav: Providers
 network: true
-overview: 'FastDOL publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Dashboard API, Employers API, and 8 more. Tagged areas include OSHA, Compliance, Workplace Safety, Public Records, and Federal Enforcement.
+overview: 'FastDOL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Dashboard API, Employers API, and 8 more. Tagged areas include OSHA, Compliance, Workplace Safety, Public Records, and Federal Enforcement.
 
 
   The FastDOL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -536,13 +540,13 @@ overview: 'FastDOL publishes 11 API contracts indexed on the [APIs.io](https://a
 
   FastDOL''s developer surface includes documentation, API reference, sandbox, signup flow, pricing, engineering blog, support, and 19 more developer resources.'
 plans:
-- name: Fastdol Plans Pricing
+- name: FastDOL Plans Pricing
   plan_count: 2
   slug: fastdol-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 10
-  name: Fastdol Rate Limits
+  name: FastDOL Rate Limits
   slug: fastdol-rate-limits
 rules:
 - authorship: generated
@@ -570,7 +574,24 @@ rules:
   slug: fastdol-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.7
   coverage:
     artifact_dirs: 18
     catalog_earned: 67.4
@@ -580,13 +601,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 27.3
-    contract_quality: 61.9
+    contract_quality: 67.4
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.3
+    operational_transparency: 7.1
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -599,9 +620,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -609,7 +630,7 @@ score:
 screenshot: https://apis.io/screenshots/fastdol/fastdol-2026-06-20T181047.png
 security:
 - kind: domain-security
-  name: Fastdol Domain Security
+  name: FastDOL Domain Security
   slug: fastdol-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fastdol

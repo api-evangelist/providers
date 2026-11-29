@@ -1,9 +1,12 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
@@ -12,24 +15,27 @@ access_model:
   - security
   - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 137
+  human_in_the_loop: 2
+  name: Splunk Observability Cloud Agentic Access
+  operation_count: 242
+  slug: splunk-observability-agentic-access
+  summary_line: 242 operations · 137 acting · 2 human-in-the-loop
 api_count: 48
 apis:
 - description: Hosted Model Context Protocol server for Splunk Observability Cloud, using the streamable HTTP transport. Twelve tools across metrics/SignalFlow, APM and alerting. Authenticated with X-SF-REALM and X-
@@ -281,12 +295,12 @@ apis:
   description: The Teams API from Splunk Observability Cloud — 4 operation(s) for teams.
   name: Splunk Observability Cloud Teams API
   slug: splunk-observability-teams-api
-- baseURL: https://region-pdx10.api.scs.splunk.com/system/mcp-gateway/v1/
+- baseURL: https://api.{REALM}.observability.splunkcloud.com/v2
   baseurl_source: declared
   description: The SLOs API from Splunk Observability Cloud — 4 operation(s) for slos.
-  name: Splunk Observability Cloud SL Os API
+  name: Splunk Observability Cloud SLOs API
   slug: splunk-observability-slos-api
-artifact_total: 66
+artifact_total: 67
 asyncapis:
 - description: The SignalFlow streaming analytics service. A client opens a WebSocket connection, authenticates with a session token within 5 seconds, then starts computations on named channels and receives control,
   name: Splunk Observability Cloud — SignalFlow streaming
@@ -295,6 +309,46 @@ asyncapis:
   name: Splunk Observability Webhooks
   slug: splunk-observability-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/splunk-observability/agentic-access/splunk-observability-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/splunk-observability-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/splunk-observability/finops/splunk-observability-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/splunk-observability-finops.yml
+- group: design
+  href: https://artifacts.apis.io/splunk-observability/rules/splunk-observability-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/splunk-observability-rules.yml
+- group: design
+  href: https://artifacts.apis.io/splunk-observability/vocabulary/splunk-observability-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/splunk-observability-vocabulary.yml
+- group: start
+  href: https://artifacts.apis.io/splunk-observability/sandbox/splunk-observability-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/splunk-observability-sandbox.yml
+- group: other
+  href: https://artifacts.apis.io/splunk-observability/hosts/splunk-observability-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/splunk-observability-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/splunk-observability/integrations/splunk-observability-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/splunk-observability-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/splunk-observability/vendors/splunk-observability-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/splunk-observability-vendors.yml
 - group: other
   href: https://artifacts.apis.io/splunk-observability/overlays/splunk-observability-apm-service-topology-overlay.yaml
   title: ''
@@ -714,11 +768,6 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/splunk-observability-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/splunk-observability/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: docs
   href: https://artifacts.apis.io/splunk-observability/asyncapi/splunk-observability-signalflow-asyncapi.yml
   title: ''
@@ -729,11 +778,6 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/splunk-observability-webhooks.yml
-- group: agent
-  href: https://artifacts.apis.io/splunk-observability/llms/splunk-observability-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/splunk-observability-llms.txt
 - group: operate
   title: ''
   type: HelpCenter
@@ -742,12 +786,17 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/signalfx
+- group: other
+  href: https://artifacts.apis.io/splunk-observability/compliance/splunk-observability-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/splunk-observability-compliance.yml
 created: '2026-08-19'
 description: 'Splunk Observability Cloud is the observability platform Splunk built on SignalFx and now runs as part of Cisco: infrastructure monitoring, APM, real user monitoring, synthetics, Log Observer and incident response over OpenTelemetry-native ingest. Its control plane is the largest API surface Splunk operates — 48 OpenAPI documents and 242 operations covering charts, dashboards, detectors, incidents and muting rules, metrics and dimension metadata, SignalFlow, SLOs, org and session tokens, teams, integrations and twenty distinct Synthetics services — alongside a SignalFlow WebSocket/SSE streaming interface and a hosted MCP server for agents. Authentication is a single X-SF-TOKEN header, the realm is part of the hostname, and Splunk publishes no downloadable spec file: the contract is embedded in its own reference pages.'
 finops:
 - has_sources: true
   method: derived
-  name: Splunk Observability Finops
+  name: Splunk Observability Cloud Finops
   primary_unit: host
   service_category: ''
   slug: splunk-observability-finops
@@ -762,24 +811,24 @@ modified: '2026-08-19'
 name: Splunk Observability Cloud
 nav: Providers
 network: true
-overview: 'Splunk Observability Cloud publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including APM service topology API, APM visibility filters API, Automated archival API, and 46 more. Tagged areas include Observability, APM, Monitoring, Telemetry, and OpenTelemetry.
+overview: 'Splunk Observability Cloud publishes 48 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including APM service topology API, APM visibility filters API, Automated archival API, and 46 more. Tagged areas include Observability, APM, Monitoring, Telemetry, and OpenTelemetry.
 
 
   The Splunk Observability Cloud catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Splunk Observability Cloud''s developer surface includes developer portal, documentation, API reference, getting-started guide, pricing, signup flow, support, and 87 more developer resources.'
+  Splunk Observability Cloud''s developer surface includes sandbox, developer portal, documentation, API reference, getting-started guide, pricing, signup flow, and 94 more developer resources.'
 plans:
-- name: Splunk Observability Plans Pricing
-  plan_count: 13
+- name: Splunk Observability Cloud Plans Pricing
+  plan_count: 9
   slug: splunk-observability-plans-pricing
-- name: Splunk Observability Price Estimates
+- name: Splunk Observability Cloud Price Estimates
   plan_count: 0
   slug: splunk-observability-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Splunk Observability Rate Limits
+  name: Splunk Observability Cloud Rate Limits
   slug: splunk-observability-rate-limits
 rules:
 - authorship: generated
@@ -796,29 +845,47 @@ rules:
   slug: splunk-observability-rules
 score:
   band: exemplar
-  composite: 69.5
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 61.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.36
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 67.5
+    artifact_dirs: 38
+    catalog_earned: 68.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
-    access_clarity: 100.0
-    contract_governance: 31.8
+    access_clarity: 85.1
+    contract_governance: 35.6
     contract_quality: 24.9
-    developer_ergonomics: 73.2
+    developer_ergonomics: 78.6
     discoverability: 80.0
-    operational_transparency: 81.6
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.5
+  previous_composite: 65.8
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 97.9
@@ -833,8 +900,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -842,19 +909,19 @@ score:
 screenshot: https://apis.io/screenshots/splunk-observability/splunk-observability-2026-09-02T160527.png
 security:
 - kind: authentication
-  name: Splunk Observability Authentication
+  name: Splunk Observability Cloud Authentication
   slug: splunk-observability-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Splunk Observability Domain Security
+  name: Splunk Observability Cloud Domain Security
   slug: splunk-observability-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Splunk Observability Vulnerability Disclosure
+  name: Splunk Observability Cloud Vulnerability Disclosure
   slug: splunk-observability-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Splunk Observability Trust Center
+  name: Splunk Observability Cloud Trust Center
   slug: splunk-observability-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 5
@@ -884,7 +951,7 @@ tags:
 - Incident Response
 - Dashboards
 - Logging
-- SignalFlow
+- Signal Flow
 - MCP
 - Real-Time
 - Incident Management

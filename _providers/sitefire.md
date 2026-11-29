@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://sitefire.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Book Demo API from Sitefire — 2 operation(s) for book demo.
   name: Sitefire Book Demo API
   slug: sitefire-book-demo-api
@@ -201,6 +206,36 @@ common:
   title: ''
   type: ContentSignal
   url: well-known/sitefire-robots.txt
+- group: commercial
+  href: https://artifacts.apis.io/sitefire/terms/sitefire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sitefire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sitefire/privacy/sitefire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sitefire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sitefire/compliance/sitefire-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sitefire-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sitefire/eligibility/sitefire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sitefire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sitefire/ai-preferences/sitefire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sitefire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sitefire/data-license/sitefire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sitefire-data-license.yml
 created: '2026-07-17'
 description: Sitefire is a Generative Engine Optimization (GEO) platform — the marketing suite for the agentic web and a self-described System of Record for AI visibility. It monitors how AI models (ChatGPT, Gemini, Perplexity, DeepSeek, Google AI Mode and AI Overviews) mention and cite a brand across tracked topics, diagnoses why content is or isn't cited using its 4C content classification, and generates actionable briefings plus AI-optimized articles that publish directly to CMS platforms such as Webflow and Framer. Sitefire connects to analytics (GA4, Cloudflare, AWS CloudFront) to measure AI referral and crawler traffic, and exposes its data and content workflows to AI agents through an official hosted MCP server (Spark) and a published Agent Skills bundle. A small public, unauthenticated REST API books product demos. Sitefire is a Y Combinator (W2026) company.
 finops:
@@ -227,7 +262,7 @@ overview: 'Sitefire publishes 1 API contract indexed on the [APIs.io](https://ap
   The Sitefire catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sitefire''s developer surface includes changelog, documentation, quickstart, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
+  Sitefire''s developer surface includes changelog, documentation, quickstart, engineering blog, pricing, signup flow, support, and 30 more developer resources.'
 plans:
 - name: Sitefire Plans Pricing
   plan_count: 3
@@ -235,7 +270,7 @@ plans:
 - name: Sitefire Price Estimates
   plan_count: 0
   slug: sitefire-price-estimates
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 8
   name: Sitefire Rate Limits
@@ -260,9 +295,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.8
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.98
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -270,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 45.9
+    contract_quality: 53.3
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 56.8
+    operational_transparency: 47.6
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

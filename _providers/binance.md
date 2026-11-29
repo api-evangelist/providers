@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -61,135 +65,496 @@ apis:
   description: 'Binance Spot WebSocket Streams deliver real-time market data updates via persistent WebSocket connections. Developers can subscribe to individual symbol ticker streams, aggregate trade streams, kline '
   name: Binance Spot WebSocket Streams
   slug: spot-websocket-streams
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://dapi.binance.com
+  baseurl_source: contract
   description: Account endpoints for COIN-M futures positions and balances.
   name: Binance Account API
+  phrasing_intents:
+  - id: getAccountInfo
+    intent: Get COIN-M futures account info
+    question: What are my current COIN-M futures account balances and margin level?
+  - id: getBalance
+    intent: Get COIN-M futures account balance
+    question: How much money is in my COIN-M futures account?
+  - id: getPositionRisk
+    intent: Get COIN-M futures position risk
+    question: What is my unrealized PnL and margin used on COIN-M futures positions?
+  - id: changeLeverage
+    intent: Change COIN-M futures leverage
+    question: How do I increase my leverage on a COIN-M futures contract?
+  - id: getPosition
+    intent: Get options position information
+    question: What are my current options positions and PnL?
+  - id: getEapiV1Account
+    intent: Get options account information
+    question: What is my current options account balance and margin level?
+  - id: getMarginAccountInfo
+    intent: Get cross margin account details
+    question: What are the balances and margin level of my cross margin account?
+  - id: marginTransfer
+    intent: Transfer between spot and cross margin
+    question: How do I move funds from my spot account into cross margin?
+  phrasing_ops: 24
   slug: binance-account-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Asset balance and information endpoints.
   name: Binance Assets API
+  phrasing_intents:
+  - id: getAllCoinsInfo
+    intent: List all coins with network and fee details
+    question: Which coins can I deposit to and withdraw from Binance Wallet?
+  - id: dustTransfer
+    intent: Convert small asset balances to BNB
+    question: Can I turn my leftover small balances into BNB?
+  - id: getAssetDividend
+    intent: Get asset dividend history
+    question: How much dividend have I received on a given asset?
+  - id: userUniversalTransfer
+    intent: Transfer assets between Binance accounts
+    question: Can I move funds from spot to margin or futures?
+  - id: getUserUniversalTransferHistory
+    intent: List universal transfer history
+    question: What has been transferred between my spot, margin and futures wallets?
+  phrasing_ops: 5
   slug: binance-assets-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Auto-invest plan management and query endpoints.
   name: Binance Auto-Invest API
+  phrasing_intents:
+  - id: getTargetAssetList
+    intent: List target assets for auto-invest
+    question: Which cryptocurrencies can I auto-invest into?
+  - id: getSourceAssetList
+    intent: List source assets for auto-invest
+    question: Which wallet balances can fund an auto-invest plan?
+  - id: createPlan
+    intent: Create an auto-invest plan
+    question: How do I set up recurring buys of a cryptocurrency?
+  - id: editPlan
+    intent: Edit an auto-invest plan
+    question: Can I change the amount or cycle of an existing auto-invest plan?
+  - id: listPlans
+    intent: List my auto-invest plans
+    question: What auto-invest plans have I set up?
+  - id: getSubscriptionHistory
+    intent: Get auto-invest transaction history
+    question: Did my auto-invest plan actually buy the cryptocurrency?
+  phrasing_ops: 6
   slug: binance-auto-invest-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Endpoints for borrowing and repaying margin assets.
   name: Binance Borrow/Repay API
+  phrasing_intents:
+  - id: getBorrowRepayRecords
+    intent: List margin borrow and repay history
+    question: How do I see my margin borrow and repay history?
+  phrasing_ops: 1
   slug: binance-borrow-repay-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Cryptocurrency conversion quote and trade endpoints.
   name: Binance Convert API
+  phrasing_intents:
+  - id: getExchangeInfo
+    intent: List convertible token pairs
+    question: Which tokens can I convert between on Binance Convert?
+  - id: sendQuoteRequest
+    intent: Request a quote to convert
+    question: How much will I get if I convert a certain amount of crypto?
+  - id: acceptQuote
+    intent: Accept a conversion quote
+    question: How do I turn a quote into an actual conversion?
+  - id: getOrderStatus
+    intent: Check a conversion order's status
+    question: Has my conversion order gone through?
+  - id: getTradeFlow
+    intent: Get conversion trade history
+    question: What conversions have I done recently?
+  phrasing_ops: 5
   slug: binance-convert-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Copy trading position and portfolio management endpoints.
   name: Binance Copy Trading API
+  phrasing_intents:
+  - id: getUserStatus
+    intent: Get my copy trading status
+    question: Am I currently in copy trading mode?
+  - id: getLeadSymbols
+    intent: Get symbols available for lead trading
+    question: Which futures symbols can I copy-trade?
+  phrasing_ops: 2
   slug: binance-copy-trading-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Loan borrowing, repayment, and query endpoints.
   name: Binance Crypto Loan API
+  phrasing_intents:
+  - id: flexibleBorrow
+    intent: Borrow assets with a flexible crypto loan
+    question: How do I borrow USDT by pledging BTC as collateral?
+  - id: flexibleRepay
+    intent: Repay a flexible crypto loan
+    question: How do I repay a flexible loan I took out?
+  - id: flexibleAdjustLtv
+    intent: Add or remove collateral to change LTV
+    question: How do I lower my loan-to-value ratio by adding collateral?
+  - id: getFlexibleLoanOrders
+    intent: List ongoing flexible crypto loans
+    question: Which flexible crypto loans am I currently holding?
+  - id: getLoanableAssets
+    intent: List assets I can borrow with a flexible loan
+    question: What assets are available to borrow on a flexible crypto loan?
+  - id: getCollateralAssets
+    intent: List collateral assets for flexible loans
+    question: Which cryptocurrencies can I use as collateral for a flexible loan?
+  phrasing_ops: 6
   slug: binance-crypto-loan-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Deposit-related endpoints for addresses and history.
   name: Binance Deposits API
+  phrasing_intents:
+  - id: getDepositHistory
+    intent: List deposit history
+    question: How do I see all deposits made to my wallet?
+  - id: getDepositAddress
+    intent: Get a deposit address
+    question: How do I get a deposit address for a coin?
+  phrasing_ops: 2
   slug: binance-deposits-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Fiat deposit, withdrawal, and payment history endpoints.
   name: Binance Fiat API
+  phrasing_intents:
+  - id: getFiatDepositWithdrawHistory
+    intent: List fiat deposit and withdrawal history
+    question: How do I see my fiat deposits and withdrawals?
+  - id: getFiatPaymentsHistory
+    intent: List fiat-to-crypto and crypto-to-fiat payments
+    question: What fiat payments have I made to buy or sell crypto?
+  phrasing_ops: 2
   slug: binance-fiat-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Flexible savings products that allow instant redemption.
   name: Binance Flexible Products API
+  phrasing_intents:
+  - id: listFlexibleProducts
+    intent: List Simple Earn flexible products
+    question: Which flexible savings products are available to earn interest on?
+  - id: subscribeFlexibleProduct
+    intent: Subscribe to a flexible earn product
+    question: How do I start earning interest on a flexible product?
+  - id: redeemFlexibleProduct
+    intent: Redeem from a flexible earn product
+    question: How do I withdraw my funds from a flexible product?
+  - id: getFlexiblePosition
+    intent: Get my flexible earn position
+    question: How much of a flexible product do I hold?
+  phrasing_ops: 4
   slug: binance-flexible-products-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Futures algorithmic trading endpoints.
   name: Binance Futures Algo API
+  phrasing_intents:
+  - id: createFuturesVpOrder
+    intent: Place a futures volume participation order
+    question: How do I buy a large futures position without moving the market?
+  - id: createFuturesTwapOrder
+    intent: Place a futures TWAP order
+    question: Can I spread a large futures order over time to reduce slippage?
+  phrasing_ops: 2
   slug: binance-futures-algo-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: General endpoints for connectivity testing and exchange information.
   name: Binance General API
+  phrasing_intents:
+  - id: testConnectivity
+    intent: Test API connectivity
+    question: Is the Binance API up and reachable right now?
+  - id: getServerTime
+    intent: Get the exchange server time
+    question: What is the current server time on Binance?
+  - id: getExchangeInfo
+    intent: Get exchange trading rules and symbols
+    question: Which trading pairs are available and what are their price and lot size limits?
+  phrasing_ops: 3
   slug: binance-general-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Gift card creation, redemption, and verification endpoints.
   name: Binance Gift Card API
+  phrasing_intents:
+  - id: createGiftCard
+    intent: Create a Binance gift card
+    question: How do I create a Binance gift card with a specific amount?
+  - id: redeemGiftCard
+    intent: Redeem a Binance gift card
+    question: How do I redeem a Binance gift card by its code?
+  - id: verifyGiftCard
+    intent: Verify a Binance gift card
+    question: Is a Binance gift card still valid?
+  - id: buyGiftCard
+    intent: Buy a gift card paid with another token
+    question: Can I buy a gift card in one token but pay for it with another?
+  phrasing_ops: 4
   slug: binance-gift-card-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Locked savings products with fixed-term commitments.
   name: Binance Locked Products API
+  phrasing_intents:
+  - id: listLockedProducts
+    intent: List Simple Earn locked products
+    question: Which locked Simple Earn products are available to invest in?
+  - id: subscribeLockedProduct
+    intent: Subscribe to a Simple Earn locked product
+    question: How do I invest in a locked Simple Earn product?
+  phrasing_ops: 2
   slug: binance-locked-products-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://dapi.binance.com
+  baseurl_source: contract
   description: Public market data endpoints for COIN-M futures.
   name: Binance Market Data API
+  phrasing_intents:
+  - id: testConnectivity
+    intent: Test COIN-M futures API connectivity
+    question: Is the COIN-M futures API up and responding?
+  - id: getServerTime
+    intent: Get the COIN-M futures server time
+    question: What is the current server time on the COIN-M futures API?
+  - id: getExchangeInfo
+    intent: Get COIN-M futures trading rules and symbols
+    question: What trading rules apply to COIN-M futures?
+  - id: getOrderBook
+    intent: Get the COIN-M futures order book
+    question: What are the current bids and asks for a COIN-M futures contract?
+  - id: getRecentTrades
+    intent: Get recent COIN-M futures trades
+    question: What trades have happened on a COIN-M futures contract recently?
+  - id: getKlines
+    intent: Get COIN-M futures candlestick data
+    question: Can I get candlestick data for a COIN-M futures contract?
+  - id: getMarkPrice
+    intent: Get COIN-M futures mark price and funding rate
+    question: What is the mark price and funding rate for a COIN-M futures contract?
+  - id: getFundingRateHistory
+    intent: Get COIN-M futures funding rate history
+    question: What has the funding rate been for a COIN-M futures contract over time?
+  phrasing_ops: 41
   slug: binance-market-data-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Mining algorithms, coin info, worker stats, and earnings endpoints.
   name: Binance Mining API
+  phrasing_intents:
+  - id: getAlgorithmList
+    intent: List mining algorithms
+    question: Which mining algorithms does Binance Pool support?
+  - id: getCoinList
+    intent: List coins available for mining
+    question: Which coins can I mine on Binance Pool?
+  - id: getWorkerDetail
+    intent: Get a single miner's hashrate and status
+    question: What is the hashrate and status of one specific miner?
+  - id: getWorkerList
+    intent: List a mining account's miners
+    question: Which miners are in my mining account?
+  - id: getEarningsList
+    intent: Get mining earnings and revenue
+    question: How much have I earned mining over a date range?
+  - id: getStatistics
+    intent: Get a mining account's hashrate statistics
+    question: What is my mining account's hashrate and status?
+  phrasing_ops: 6
   slug: binance-mining-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: NFT transaction history, deposit, withdrawal, and asset endpoints.
   name: Binance NFT API
+  phrasing_intents:
+  - id: getTransactionHistory
+    intent: List NFT transactions
+    question: What NFTs have I bought, sold or traded?
+  - id: getDepositHistory
+    intent: List NFT deposit history
+    question: Which NFTs have I deposited into Binance?
+  - id: getWithdrawHistory
+    intent: List NFT withdrawal history
+    question: Which NFTs have I withdrawn from Binance?
+  - id: getNftAssets
+    intent: List NFTs I own
+    question: What NFTs do I currently hold?
+  phrasing_ops: 4
   slug: binance-nft-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://bpay.binanceapi.com
+  baseurl_source: contract
   description: Payment order management endpoints for creating, querying, and closing orders.
   name: Binance Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a Binance Pay order
+    question: How do I create a Binance Pay order for a customer?
+  - id: queryOrder
+    intent: Query a Binance Pay order
+    question: Has a customer paid for a Binance Pay order?
+  - id: closeOrder
+    intent: Close an unpaid Binance Pay order
+    question: How do I cancel a Binance Pay order that hasn't been paid?
+  phrasing_ops: 3
   slug: binance-orders-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://bpay.binanceapi.com
+  baseurl_source: contract
   description: Batch payout and transfer endpoints.
   name: Binance Payouts API
+  phrasing_intents:
+  - id: batchPayout
+    intent: Send a batch payout to many recipients
+    question: How do I pay out to a list of Binance IDs or emails in one batch?
+  phrasing_ops: 1
   slug: binance-payouts-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://bpay.binanceapi.com
+  baseurl_source: contract
   description: Refund processing endpoints.
   name: Binance Refunds API
+  phrasing_intents:
+  - id: refundOrder
+    intent: Refund a paid order
+    question: How do I refund a customer's paid order?
+  phrasing_ops: 1
   slug: binance-refunds-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Spot algorithmic trading endpoints.
   name: Binance Spot Algo API
+  phrasing_intents:
+  - id: createSpotTwapOrder
+    intent: Place a time-weighted average price order
+    question: How do I buy a large quantity of a coin over time to reduce market impact?
+  - id: cancelSpotAlgoOrder
+    intent: Cancel a spot algo order
+    question: Can I cancel an algo order that is still running?
+  - id: getSpotOpenAlgoOrders
+    intent: List open spot algo orders
+    question: Which spot algo orders are still open?
+  - id: getSpotHistoricalAlgoOrders
+    intent: List historical spot algo orders
+    question: What spot algo orders have I placed in the past?
+  phrasing_ops: 4
   slug: binance-spot-algo-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Endpoints for querying and transferring sub-account assets.
   name: Binance Sub-Account Assets API
+  phrasing_intents:
+  - id: getSubAccountAssets
+    intent: Get a sub-account's assets
+    question: What balances does a sub-account hold?
+  - id: universalTransfer
+    intent: Transfer assets between sub-accounts
+    question: How do I move funds from my master account to a sub-account?
+  - id: getUniversalTransferHistory
+    intent: Query universal transfers between sub-accounts
+    question: Did funds move between my sub-accounts?
+  phrasing_ops: 3
   slug: binance-sub-account-assets-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Endpoints for creating and managing sub-accounts.
   name: Binance Sub-Account Management API
+  phrasing_intents:
+  - id: getSubAccountList
+    intent: List sub-accounts
+    question: Which sub-accounts exist under my master account?
+  - id: createVirtualSubAccount
+    intent: Create a virtual sub-account
+    question: How do I create a virtual sub-account for a trading desk?
+  - id: getSubAccountStatus
+    intent: Check a sub-account's margin and futures status
+    question: Is margin trading enabled on a particular sub-account?
+  phrasing_ops: 3
   slug: binance-sub-account-management-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://dapi.binance.com
+  baseurl_source: contract
   description: Trading endpoints for COIN-M futures orders.
   name: Binance Trading API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place a COIN-M futures order
+    question: How do I open a long or short futures position on COIN-M?
+  - id: getOrder
+    intent: Check a COIN-M futures order
+    question: Is my COIN-M futures order filled yet?
+  - id: cancelOrder
+    intent: Cancel a COIN-M futures order
+    question: Can I cancel a futures order that hasn't filled?
+  - id: getOpenOrders
+    intent: List open COIN-M futures orders
+    question: Which futures positions am I still open on?
+  - id: postEapiV1Order
+    intent: Place an options order
+    question: How do I buy or sell an option contract?
+  - id: getEapiV1Order
+    intent: Check an options order
+    question: Has my options order been filled?
+  - id: deleteEapiV1Order
+    intent: Cancel an options order
+    question: Can I cancel an options order before it fills?
+  - id: getEapiV1OpenOrders
+    intent: List open options orders
+    question: Which options positions am I still open on?
+  phrasing_ops: 29
   slug: binance-trading-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
+- baseURL: https://dapi.binance.com
+  baseurl_source: contract
   description: User data stream listen key management for COIN-M futures.
   name: Binance User Data Stream API
+  phrasing_intents:
+  - id: createListenKey
+    intent: Start a COIN-M futures user data stream
+    question: How do I start a user data stream for COIN-M futures?
+  - id: keepAliveListenKey
+    intent: Keep a COIN-M futures user data stream alive
+    question: How do I keep my COIN-M futures user data stream from timing out?
+  - id: closeListenKey
+    intent: Close a COIN-M futures user data stream
+    question: How do I close my COIN-M futures user data stream?
+  - id: postEapiV1ListenKey
+    intent: Start an options user data stream
+    question: How do I start a user data stream for options?
+  - id: putEapiV1ListenKey
+    intent: Keep an options user data stream alive
+    question: How do I keep my options user data stream alive?
+  - id: deleteEapiV1ListenKey
+    intent: Close an options user data stream
+    question: How do I close my options user data stream?
+  - id: postPapiV1ListenKey
+    intent: Start a portfolio margin user data stream
+    question: How do I start a user data stream for portfolio margin?
+  - id: putPapiV1ListenKey
+    intent: Keep a portfolio margin user data stream alive
+    question: How do I keep my portfolio margin user data stream alive?
+  phrasing_ops: 15
   slug: binance-user-data-stream-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Withdrawal endpoints for initiating and tracking withdrawals.
   name: Binance Withdrawals API
+  phrasing_intents:
+  - id: withdraw
+    intent: Withdraw cryptocurrency
+    question: How do I withdraw crypto from my Binance wallet?
+  - id: getWithdrawHistory
+    intent: Check withdrawal history
+    question: Has my withdrawal been approved yet?
+  phrasing_ops: 2
   slug: binance-withdrawals-api
 artifact_total: 146
 asyncapis:
@@ -336,6 +701,11 @@ collections:
   name: Binance Algo Trading Account Withdrawals API
   slug: open-binance-withdrawals-api
 common:
+- group: other
+  href: https://artifacts.apis.io/binance/capabilities/binance-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/binance-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/binance/plans/binance-plans-pricing.yml
   title: ''
@@ -542,18 +912,18 @@ modified: '2026-09-16'
 name: Binance
 nav: Providers
 network: true
-overview: 'Binance publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spot WebSocket API, Spot WebSocket Streams, Account API, and 25 more. Tagged areas include Cryptocurrency, Exchange, Trading, Blockchain, and Finance.
+overview: 'Binance publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Spot WebSocket API, Spot WebSocket Streams, Account API, and 25 more. Tagged areas include Cryptocurrency, Exchange, Trading, Blockchain, and Finance.
 
 
   The Binance catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Binance''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 12 more developer resources.'
+  Binance''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 13 more developer resources.'
 plans:
 - name: Binance Plans Pricing
   plan_count: 4
   slug: binance-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Binance Rate Limits
@@ -595,10 +965,27 @@ rules:
     warn: 19
   slug: binance-spectral-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 20.6
+      score: 26.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -606,13 +993,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 57.1
+    contract_quality: 58.8
     developer_ergonomics: 49.3
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 39.1
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -626,8 +1019,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 26.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

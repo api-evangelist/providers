@@ -4,6 +4,6 @@ layout: provider
 name: knowledge
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 24
 slug: knowledge
 ---

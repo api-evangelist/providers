@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Publicly reachable GraphQL endpoint served by the Craft CMS instance behind level.co. Introspection is enabled anonymously, but the published public schema scope is deliberately narrow — a `ping` quer
@@ -157,6 +161,26 @@ common:
   title: ''
   type: Conventions
   url: conventions/level-home-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/level-home/terms/level-home-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/level-home-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/level-home/eligibility/level-home-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/level-home-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/level-home/ai-preferences/level-home-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/level-home-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/level-home/data-license/level-home-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/level-home-data-license.yml
 created: '2026-08-04'
 description: Level Home is the Redwood City, California maker of the "invisible" Level smart lock family — Level Lock, Level Lock Pro, Level Bolt and Level Keypad — which hide the motor, radios and battery inside a standard-looking deadbolt. The locks speak Bluetooth LE, Thread and Matter, and work with Apple Home (including Apple Home Key), Google Home, Amazon Alexa and SmartThings rather than through a published third-party developer API. In September 2024 ASSA ABLOY acquired the Level Lock hardware business, brand and IP, which continues to operate as Level at level.co; the remaining Level Home, Inc. entity — the Level M multifamily software business, which also absorbed Dwelo — renamed itself Ambient Property Technologies and now sells smart access, apartment automation and building intelligence to multifamily owners with integrations into RealPage, Yardi, Entrata, ResMan and ButterflyMX. Level publishes no developer portal, no OpenAPI and no partner API documentation; the only publicly
   reachable machine-readable contracts are the Craft CMS GraphQL content endpoint behind level.co/api and the mobile application backend at api.level.co, which is undocumented and account-gated. Third-party developer access to Level devices is brokered by Seam, and local control is available through Matter/Thread.
@@ -169,13 +193,24 @@ network: true
 overview: 'Level Home is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Smart Lock, Smart Home, Home Automation, IoT, and Access Control.
 
 
-  Level Home''s developer surface includes documentation, support, engineering blog, pricing, signup flow, legal docs, and 19 more developer resources.'
-random_paper: 22
+  Level Home''s developer surface includes documentation, support, engineering blog, pricing, signup flow, legal docs, and 23 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 29.9
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.05
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -183,13 +218,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 16.7
-    discoverability: 74.1
-    operational_transparency: 2.6
-  previous_composite: 29.9
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 31.1
   provenance:
     conformance: derived
   regulatory:
@@ -197,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,7 +260,7 @@ tags:
 - Matter
 - Threads
 - Bluetooth LE
-- apple-home-key
+- Apple Home Key
 - Consumer Hardware
 - Multifamily
 - PropTech

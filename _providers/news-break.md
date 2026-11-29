@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -88,8 +92,8 @@ apis:
   description: Synchronous and saved custom performance reports.
   name: News Break Report API
   slug: news-break-report-api
-- baseURL: https://business.newsbreak.com/business-api/v1
-  baseurl_source: declared
+- baseURL: https://msp-platform.newsbreak.com
+  baseurl_source: contract
   description: Aggregated monetization performance reporting for MSP organizations and apps.
   name: News Break Reporting API
   slug: news-break-reporting-api
@@ -256,6 +260,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/news-break-pause-and-report.yml
+- group: commercial
+  href: https://artifacts.apis.io/news-break/terms/news-break-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/news-break-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/news-break/privacy/news-break-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/news-break-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/news-break/eligibility/news-break-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/news-break-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/news-break/ai-preferences/news-break-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/news-break-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/news-break/data-license/news-break-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/news-break-data-license.yml
 created: '2026-08-01'
 description: 'NewsBreak is the leading local news and information platform in the United States, operated by Particle Media, Inc., a Delaware corporation founded in Silicon Valley in 2015 and launched as a mobile app in 2016. Its AI-powered platform serves more than 40 million Americans a month with local news, alerts, crime maps, weather, events and community content, connecting local users, local content creators and local businesses at scale. NewsBreak exposes two developer surfaces. The NewsBreak Advertising API (NewsBreak API for Business) lets technology companies, direct advertisers and agencies programmatically manage the NewsBreak Ads Manager: organizations and ad accounts, ad-account user roles, campaigns, ad sets with budget, bidding, inventory platforms and audience targeting, ads and creative asset upload, account spending caps, conversion tracking events, and multidimensional performance reporting. The NewsBreak MSP Monetization Reporting API serves the supply side, returning
   impressions, revenue, publisher net revenue and eCPM for publishers and monetization partners. NewsBreak also publishes an llms.txt that scopes AI access to its verified local-business content surface.'
@@ -265,14 +294,14 @@ modified: '2026-10-06'
 name: News Break
 nav: Providers
 network: true
-overview: 'News Break publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Billing API, Ad Account API, Ad API, and 6 more. Tagged areas include Company, Advertising, AdTech, News, and Media.
+overview: 'News Break publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account Billing API, Ad Account API, Ad API, and 6 more. Tagged areas include Company, Advertising, AdTech, News, and Media.
 
 
   The News Break catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  News Break''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
-random_paper: 23
+  News Break''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 9
   name: News Break Rate Limits
@@ -292,9 +321,26 @@ rules:
   slug: news-break-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.0
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -302,13 +348,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 52.5
+    contract_quality: 59.2
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 48.1
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

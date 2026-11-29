@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/crossoverhealth-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossoverhealth/terms/crossoverhealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crossoverhealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crossoverhealth/privacy/crossoverhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crossoverhealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crossoverhealth/eligibility/crossoverhealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crossoverhealth-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossoverhealth/data-license/crossoverhealth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crossoverhealth-data-license.yml
 created: '2026-07-17'
 description: Crossover Health is an advanced primary care provider that delivers integrated, team-based healthcare for employers and their members through its proprietary Care Platform. Its services span primary care, physical medicine, mental health, health coaching, care navigation, and occupational medicine, delivered through on-site and near-site health centers and a 50-state virtual provider network. Crossover Health is a portfolio company of Norwest Venture Partners and is tracked in the API Evangelist network as a company profile; no public developer API, developer portal, or machine-readable specification has been found on its web properties.
 image: https://crossoverhealth.com/wp-content/uploads/2024/04/Crossover-healthcare-service.webp
@@ -80,13 +104,24 @@ network: true
 overview: 'Crossoverhealth is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Primary Care, Digital Health, and Telehealth.
 
 
-  Crossoverhealth''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 20
+  Crossoverhealth''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 11.6
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +129,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.6
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

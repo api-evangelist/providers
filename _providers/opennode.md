@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Opennode Agentic Access
+  name: OpenNode Agentic Access
   operation_count: 14
   slug: opennode-agentic-access
   summary_line: 14 operations · 4 acting
@@ -91,6 +95,7 @@ apis:
   slug: opennode-charges-api
 - baseURL: https://api.opennode.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Bitcoin exchange rates and supported currencies
   name: OpenNode Rates API
   slug: opennode-rates-api
@@ -130,6 +135,11 @@ collections:
   name: OpenNode Account Withdrawals API
   slug: open-opennode-withdrawals-api
 common:
+- group: other
+  href: https://artifacts.apis.io/opennode/capabilities/opennode-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/opennode-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/opennode/agentic-access/opennode-agentic-access.yml
   title: ''
@@ -226,7 +236,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Opennode Finops
+  name: OpenNode Finops
   primary_unit: ''
   service_category: ''
   slug: opennode-finops
@@ -249,21 +259,21 @@ modified: '2026-06-13'
 name: OpenNode
 nav: Providers
 network: true
-overview: 'OpenNode publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charges API, Withdrawals API, Refunds API, and 10 more. Tagged areas include Bitcoin, Lightning Network, Payments, Payment Processing, and Cryptocurrency.
+overview: 'OpenNode publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Charges API, Withdrawals API, Refunds API, and 10 more. Tagged areas include Bitcoin, Lightning Network, Payments, Payment Processing, and Cryptocurrency.
 
 
   The OpenNode catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenNode''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, GitHub presence, and 11 more developer resources.'
+  OpenNode''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, GitHub presence, and 12 more developer resources.'
 plans:
-- name: Opennode Plans Pricing
+- name: OpenNode Plans Pricing
   plan_count: 3
   slug: opennode-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Opennode Rate Limits
+  name: OpenNode Rate Limits
   slug: opennode-rate-limits
 rules:
 - authorship: generated
@@ -279,23 +289,40 @@ rules:
   slug: opennode-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.98
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 59.3
+    contract_quality: 62.5
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 32.9
-  previous_composite: 33.7
+    operational_transparency: 29.8
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -308,9 +335,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -318,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/opennode/opennode-2026-06-20T191018.png
 security:
 - kind: authentication
-  name: Opennode Authentication
+  name: OpenNode Authentication
   slug: opennode-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Opennode Domain Security
+  name: OpenNode Domain Security
   slug: opennode-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: opennode

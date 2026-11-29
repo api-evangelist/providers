@@ -4,6 +4,6 @@ layout: provider
 name: accessibility-standards
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 1
 slug: accessibility-standards
 ---

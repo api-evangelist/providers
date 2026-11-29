@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - baseURL: https://api.getblueshift.com
@@ -101,7 +104,7 @@ apis:
   description: The Live API from Blueshiftlabs — 1 operation(s) for live.
   name: Blueshiftlabs Live API
   slug: blueshiftlabs-live-api
-artifact_total: 26
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Blueshiftlabs Webhooks
@@ -241,18 +244,42 @@ finops:
   template: false
 image: https://blueshift.com/wp-content/uploads/2025/10/web-featured-image.webp
 json_schemas:
+- name: DeleteApiV1CustomerGroupGroupidResponse
+  property_count: 2
+  slug: blueshiftlabs-delete-api-v1-customer-group-groupid-response
+- name: DeleteApiV1CustomerGroupGroupidUserUseruuidResponse
+  property_count: 4
+  slug: blueshiftlabs-delete-api-v1-customer-group-groupid-user-useruuid-response
 - name: GetApiV1CustomUserListsIdCustomuserlistidResponse
   property_count: 18
   slug: blueshiftlabs-get-api-v1-custom-user-lists-id-customuserlistid-response
+- name: GetApiV1CustomersUuidResponse
+  property_count: 1
+  slug: blueshiftlabs-get-api-v1-customers-uuid-response
+- name: GetApiV1EmailsValidateResponse
+  property_count: 1
+  slug: blueshiftlabs-get-api-v1-emails-validate-response
+- name: GetApiV1V1IdListResponse
+  property_count: 1
+  slug: blueshiftlabs-get-api-v1-v1-id-list-response
 - name: GetApiV2CampaignsJsonResponse
   property_count: 15
   slug: blueshiftlabs-get-api-v2-campaigns-json-response
+- name: PostApiV1CampaignsExecuteRequest
+  property_count: 2
+  slug: blueshiftlabs-post-api-v1-campaigns-execute-request
+- name: PostApiV1EmailsBulkValidateResponse
+  property_count: 1
+  slug: blueshiftlabs-post-api-v1-emails-bulk-validate-response
 - name: PostApiV1EventSummaryJsonResponse
   property_count: 5
   slug: blueshiftlabs-post-api-v1-event-summary-json-response
 - name: PostApiV1InterestsAlertRequest
   property_count: 4
   slug: blueshiftlabs-post-api-v1-interests-alert-request
+- name: PostApiV1LiveActivityLiveactivityidResponse
+  property_count: 3
+  slug: blueshiftlabs-post-api-v1-live-activity-liveactivityid-response
 - name: PostApiV1V1IdRequest
   property_count: 1
   slug: blueshiftlabs-post-api-v1-v1-id-request
@@ -283,7 +310,7 @@ plans:
 - name: Blueshiftlabs Price Estimates
   plan_count: 0
   slug: blueshiftlabs-price-estimates
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -299,23 +326,40 @@ rules:
   slug: blueshiftlabs-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.17
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 33.1
-    developer_ergonomics: 26.2
-    discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 46.2
+    contract_quality: 34.1
+    developer_ergonomics: 35.7
+    discoverability: 89.3
+    operational_transparency: 31.0
+  previous_composite: 44.2
   provenance:
     conformance: derived
     contracts:
@@ -329,10 +373,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

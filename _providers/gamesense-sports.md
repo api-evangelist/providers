@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,14 +100,25 @@ modified: '2026-10-06'
 name: gameSense Sports
 nav: Providers
 network: true
-overview: 'gameSense Sports is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, SportsTech, Baseball, and Softball.
+overview: 'gameSense Sports is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Sports Tech, Baseball, and Softball.
 
 
   gameSense Sports'' developer surface includes engineering blog, getting-started guide, pricing, signup flow, support, and 6 more developer resources.'
-random_paper: 0
+random_paper: 16
 score:
   band: minimal
-  composite: 5.5
+  composite: 4.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 6.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.64
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -119,15 +134,16 @@ score:
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 5.5
+  previous_composite: 4.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -136,14 +152,14 @@ score:
 screenshot: https://apis.io/screenshots/gamesense-sports/gamesense-sports-2026-07-25T215418.png
 security:
 - kind: domain-security
-  name: Gamesense Sports Domain Security
+  name: gameSense Sports Domain Security
   slug: gamesense-sports-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: gamesense-sports
 tags:
 - Company
 - Sports
-- SportsTech
+- Sports Tech
 - Baseball
 - Softball
 - Athlete Training

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Vinaudit Agentic Access
+  name: VINaudit Agentic Access
   operation_count: 10
   slug: vinaudit-agentic-access
   summary_line: 10 operations · 1 acting
@@ -61,6 +65,7 @@ apis:
   slug: vinaudit-vehicle-image-api
 - baseURL: https://api.vinaudit.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Getownershipcost.php API from VINaudit — 1 operation(s) for getownershipcost.php.
   name: VINaudit Getownershipcost.php API
   slug: vinaudit-getownershipcost-php-api
@@ -71,6 +76,7 @@ apis:
   slug: vinaudit-pullreport-api
 - baseURL: https://api.vinaudit.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Query API from VINaudit — 1 operation(s) for query.
   name: VINaudit Query API
   slug: vinaudit-query-api
@@ -86,11 +92,13 @@ apis:
   slug: vinaudit-selections-api
 - baseURL: https://api.vinaudit.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Specifications API from VINaudit — 1 operation(s) for specifications.
   name: VINaudit Specifications API
   slug: vinaudit-specifications-api
 - baseURL: https://specifications.vinaudit.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Market Value API from VINaudit — 1 operation(s) for market value.
   name: VINaudit Market Value API
   slug: vinaudit-market-value-api
@@ -179,18 +187,18 @@ created: '2026-06-13'
 description: Vehicle history and VIN decoding REST API for accessing accident records, title information, mileage history, ownership records, and NHTSA recall data for any US vehicle. VINaudit is an NMVTIS-approved data provider offering vehicle history, specifications, market value, ownership cost, and vehicle image APIs.
 examples:
 - key_count: 3
-  name: Vinaudit Market Value Example
+  name: VINaudit Market Value Example
   slug: vinaudit-market-value-example
 - key_count: 3
-  name: Vinaudit Query Vin Example
+  name: VINaudit Query Vin Example
   slug: vinaudit-query-vin-example
 - key_count: 3
-  name: Vinaudit Vehicle Specifications Example
+  name: VINaudit Vehicle Specifications Example
   slug: vinaudit-vehicle-specifications-example
 finops:
 - has_sources: false
   method: generated
-  name: Vinaudit Finops
+  name: VINaudit Finops
   primary_unit: ''
   service_category: ''
   slug: vinaudit-finops
@@ -219,7 +227,7 @@ modified: '2026-06-13'
 name: VINaudit
 nav: Providers
 network: true
-overview: 'VINaudit publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Getownershipcost.php API, Pullreport API, Query API, and 8 more. Tagged areas include Vehicle History, VIN Decoding, Automotive, NMVTIS, and Vehicle Specifications.
+overview: 'VINaudit publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Getownershipcost.php API, Pullreport API, Query API, and 8 more. Tagged areas include Vehicle History, VIN Decoding, Automotive, NMVTIS, and Vehicle Specifications.
 
 
   The VINaudit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -227,13 +235,13 @@ overview: 'VINaudit publishes 11 API contracts indexed on the [APIs.io](https://
 
   VINaudit''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Vinaudit Plans Pricing
+- name: VINaudit Plans Pricing
   plan_count: 4
   slug: vinaudit-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Vinaudit Rate Limits
+  name: VINaudit Rate Limits
   slug: vinaudit-rate-limits
 rules:
 - authorship: generated
@@ -250,8 +258,25 @@ rules:
 score:
   band: emerging
   composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.19
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
@@ -259,12 +284,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 50.2
+    contract_quality: 55.6
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   previous_composite: 25.2
   provenance:
     agentic_access: derived
@@ -278,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -288,7 +313,7 @@ score:
 screenshot: https://apis.io/screenshots/vinaudit/vinaudit-2026-06-20T201030.png
 security:
 - kind: domain-security
-  name: Vinaudit Domain Security
+  name: VINaudit Domain Security
   slug: vinaudit-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: vinaudit

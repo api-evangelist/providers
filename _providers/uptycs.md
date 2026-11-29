@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Per-customer JSON REST API over each Uptycs stack covering alerts and alert rules, events and event rules, assets and asset groups/tags, ad-hoc and saved SQL (osquery) queries, threat indicators/sourc
@@ -135,6 +139,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/uptycs-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/uptycs/terms/uptycs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uptycs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uptycs/privacy/uptycs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uptycs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uptycs/compliance/uptycs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/uptycs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/uptycs/eligibility/uptycs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uptycs-eligibility.yml
 created: '2026-07-17'
 description: Uptycs is a unified cloud-native application protection platform (CNAPP) and extended detection and response (XDR) company. Built on osquery — which its founders helped commercialize at scale — the Uptycs platform streams structured telemetry from endpoints, cloud workloads, containers, and Kubernetes into a SQL-queryable security data lake, powering CSPM, CWPP, CIEM, vulnerability management, compliance, threat hunting, and detection and response from a single console. Each customer runs on a dedicated stack ({stack}.uptycs.io) whose JSON REST API covers alerts, events, assets, ad-hoc SQL queries, threat intelligence, lookup tables, and users. Uptycs is backed by investors including Norwest Venture Partners and Sapphire Ventures and maintains active SOC 2 Type II compliance.
 image: https://www.uptycs.com/hubfs/About%20Us%20Page%20SPI-2.png
@@ -146,13 +170,24 @@ network: true
 overview: 'Uptycs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security, Cybersecurity, CNAPP, XDR, and Cloud Security.
 
 
-  Uptycs'' developer surface includes pricing, support, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 8
+  Uptycs'' developer surface includes pricing, support, engineering blog, authentication, and 20 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 29.4
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 27.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.75
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -160,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 29.4
+    operational_transparency: 14.3
+  previous_composite: 30.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -180,8 +215,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

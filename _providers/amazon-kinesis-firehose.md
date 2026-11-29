@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,50 +16,91 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
-  name: Amazon Kinesis Firehose Agentic Access
-  operation_count: 7
+- acting_count: 10
+  human_in_the_loop: 1
+  name: Amazon Kinesis Data Firehose Agentic Access
+  operation_count: 12
   slug: amazon-kinesis-firehose-agentic-access
-  summary_line: 7 operations · 5 acting
-api_count: 1
+  summary_line: 12 operations · 10 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://firehose.amazonaws.com
   baseurl_source: declared
   description: Firehose delivery stream management
   name: Amazon Kinesis Data Firehose Delivery Streams API
+  phrasing_intents:
+  - id: CreateDeliveryStream
+    intent: Create a Firehose delivery stream
+    question: How do I create a Kinesis Firehose stream to load data into S3?
+  - id: DeleteDeliveryStream
+    intent: Delete a Firehose delivery stream
+    question: How do I delete a Firehose stream I no longer need?
+  - id: DescribeDeliveryStream
+    intent: Describe a Firehose delivery stream
+    question: Is my Firehose stream active yet?
+  - id: ListDeliveryStreams
+    intent: List Firehose delivery streams
+    question: Which Firehose streams do I have?
+  - id: TagDeliveryStream
+    intent: Tag a Firehose delivery stream
+    question: How do I tag a Firehose stream for cost allocation?
+  - id: UntagDeliveryStream
+    intent: Untag a Firehose delivery stream
+    question: How do I remove tags from a Firehose stream?
+  - id: PutRecord
+    intent: Write one record to a Firehose stream
+    question: How do I send a single record into a Firehose stream?
+  - id: PutRecordBatch
+    intent: Write many records to a Firehose stream
+    question: How do I send a batch of records into a Firehose stream at once?
+  phrasing_ops: 9
   slug: amazon-kinesis-firehose-delivery-streams-api
 - baseURL: https://firehose.amazonaws.com
   baseurl_source: declared
   description: The Kinesis Firehose Operations API from Amazon Kinesis Data Firehose — 3 operation(s) for kinesis firehose operations.
   name: Amazon Kinesis Data Firehose Kinesis Firehose Operations API
+  phrasing_intents:
+  - id: ListTagsForDeliveryStream
+    intent: List tags on a delivery stream
+    question: Which tags are attached to my Firehose delivery stream?
+  - id: StartDeliveryStreamEncryption
+    intent: Enable server-side encryption on a stream
+    question: How do I turn on server-side encryption for a delivery stream?
+  - id: StopDeliveryStreamEncryption
+    intent: Disable server-side encryption on a stream
+    question: Can I stop server-side encryption on a delivery stream?
+  phrasing_ops: 3
   slug: amazon-kinesis-firehose-operations-api
-artifact_total: 33
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Amazon Kinesis Data Firehose Delivery Streams API
@@ -70,6 +112,121 @@ collections:
   name: Amazon Kinesis Data Firehose API
   slug: open-amazon-kinesis-firehose
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/rules/amazon-kinesis-firehose-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-kinesis-firehose-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/rules/amazon-kinesis-firehose-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-kinesis-firehose-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/rules/amazon-kinesis-firehose-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-kinesis-firehose-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/vocabulary/amazon-kinesis-firehose-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-kinesis-firehose-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/data-model/amazon-kinesis-firehose-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-kinesis-firehose-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/cli/amazon-kinesis-firehose-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-kinesis-firehose-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/conventions/amazon-kinesis-firehose-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-kinesis-firehose-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/lifecycle/amazon-kinesis-firehose-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-kinesis-firehose-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/errors/amazon-kinesis-firehose-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-kinesis-firehose-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/conformance/amazon-kinesis-firehose-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-kinesis-firehose-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/llms/amazon-kinesis-firehose-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-kinesis-firehose-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/well-known/amazon-kinesis-firehose-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-kinesis-firehose-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/well-known/amazon-kinesis-firehose-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-kinesis-firehose-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/hosts/amazon-kinesis-firehose-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-kinesis-firehose-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/integrations/amazon-kinesis-firehose-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-kinesis-firehose-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/vendors/amazon-kinesis-firehose-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-kinesis-firehose-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/packages/amazon-kinesis-firehose-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-kinesis-firehose-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/packages/amazon-kinesis-firehose-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-kinesis-firehose-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/firehose/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-kinesis-firehose/plans/amazon-kinesis-firehose-plans-pricing.yml
   title: ''
@@ -176,11 +333,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-kinesis-firehose-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/terms/amazon-kinesis-firehose-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-kinesis-firehose-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/privacy/amazon-kinesis-firehose-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-kinesis-firehose-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-firehose/compliance/amazon-kinesis-firehose-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-kinesis-firehose-compliance.yml
 created: '2024-01-15'
 description: Amazon Kinesis Data Firehose is the easiest way to reliably load streaming data into data lakes, data stores, and analytics services. It can capture, transform, and deliver streaming data to Amazon S3, Amazon Redshift, Amazon OpenSearch Service, Splunk, and any custom HTTP endpoint. It is a fully managed service that automatically scales to match the throughput of your data and requires no ongoing administration.
 examples:
 - key_count: 6
-  name: Amazon Kinesis Firehose Delivery Stream Example
+  name: Amazon Kinesis Data Firehose Delivery Stream Example
   slug: amazon-kinesis-firehose-delivery-stream-example
 features:
 - description: Fully managed service that automatically scales to match data throughput with no ongoing administration.
@@ -196,7 +368,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Kinesis Firehose Finops
+  name: Amazon Kinesis Data Firehose Finops
   primary_unit: gb ingested
   service_category: ''
   slug: amazon-kinesis-firehose-finops
@@ -217,8 +389,26 @@ json_schemas:
 - name: DeliveryStream
   property_count: 6
   slug: amazon-kinesis-firehose-delivery-stream
+- name: ListTagsForDeliveryStreamInput
+  property_count: 3
+  slug: amazon-kinesis-firehose-list-tags-for-delivery-stream-input
+- name: ListTagsForDeliveryStreamOutput
+  property_count: 2
+  slug: amazon-kinesis-firehose-list-tags-for-delivery-stream-output
+- name: StartDeliveryStreamEncryptionInput
+  property_count: 2
+  slug: amazon-kinesis-firehose-start-delivery-stream-encryption-input
+- name: StartDeliveryStreamEncryptionOutput
+  property_count: 0
+  slug: amazon-kinesis-firehose-start-delivery-stream-encryption-output
+- name: StopDeliveryStreamEncryptionInput
+  property_count: 1
+  slug: amazon-kinesis-firehose-stop-delivery-stream-encryption-input
+- name: StopDeliveryStreamEncryptionOutput
+  property_count: 0
+  slug: amazon-kinesis-firehose-stop-delivery-stream-encryption-output
 json_structures:
-- name: Amazon Kinesis Firehose Delivery Stream Structure
+- name: Amazon Kinesis Data Firehose Delivery Stream Structure
   property_count: 6
   slug: amazon-kinesis-firehose-delivery-stream-structure
 jsonld:
@@ -231,21 +421,21 @@ modified: '2026-09-16'
 name: Amazon Kinesis Data Firehose
 nav: Providers
 network: true
-overview: 'Amazon Kinesis Data Firehose publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Delivery Streams API and Kinesis Firehose Operations API. Tagged areas include Analytics, Amazon Web Services, Data Delivery, and Streaming.
+overview: 'Amazon Kinesis Data Firehose is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Delivery Streams API and Kinesis Firehose Operations API. Tagged areas include Analytics, Amazon Web Services, Data Delivery, and Streaming.
 
 
-  The Amazon Kinesis Data Firehose catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Kinesis Data Firehose catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Kinesis Data Firehose''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, and 18 more developer resources.'
+  Amazon Kinesis Data Firehose''s developer surface includes CLI, pricing, getting-started guide, authentication, developer portal, documentation, support, and 44 more developer resources.'
 plans:
-- name: Amazon Kinesis Firehose Plans Pricing
+- name: Amazon Kinesis Data Firehose Plans Pricing
   plan_count: 13
   slug: amazon-kinesis-firehose-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
-- limit_count: 5
-  name: Amazon Kinesis Firehose Rate Limits
+- limit_count: 6
+  name: Amazon Kinesis Data Firehose Rate Limits
   slug: amazon-kinesis-firehose-rate-limits
 rules:
 - authorship: generated
@@ -260,6 +450,18 @@ rules:
     warn: 3
   slug: amazon-kinesis-firehose-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Kinesis Data Firehose API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-kinesis-firehose-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -272,39 +474,59 @@ rules:
     warn: 14
   slug: amazon-kinesis-firehose-spectral-rules
 score:
-  band: strong
-  composite: 61.7
+  band: exemplar
+  composite: 74.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 70.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.17
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.6
+    artifact_dirs: 45
+    catalog_earned: 82.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 62.0
-    developer_ergonomics: 56.0
-    discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 61.3
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 74.8
+    developer_ergonomics: 72.0
+    discoverability: 76.8
+    operational_transparency: 57.1
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 66.7
+      total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,21 +534,29 @@ score:
 screenshot: https://apis.io/screenshots/amazon-kinesis-firehose/amazon-kinesis-firehose-2026-06-20T171717.png
 security:
 - kind: authentication
-  name: Amazon Kinesis Firehose Authentication
+  name: Amazon Kinesis Data Firehose Authentication
   slug: amazon-kinesis-firehose-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Kinesis Firehose Domain Security
+  name: Amazon Kinesis Data Firehose Domain Security
   slug: amazon-kinesis-firehose-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Kinesis Firehose Vulnerability Disclosure
+  name: Amazon Kinesis Data Firehose Vulnerability Disclosure
   slug: amazon-kinesis-firehose-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Kinesis Firehose Trust Center
+  name: Amazon Kinesis Data Firehose Trust Center
   slug: amazon-kinesis-firehose-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 3
+skills:
+- name: amazon-kinesis-firehose-create-delivery-stream
+  slug: amazon-kinesis-firehose-create-delivery-stream
+- name: amazon-kinesis-firehose-manage-encryption
+  slug: amazon-kinesis-firehose-manage-encryption
+- name: amazon-kinesis-firehose-put-records
+  slug: amazon-kinesis-firehose-put-records
 slug: amazon-kinesis-firehose
 tags:
 - Analytics

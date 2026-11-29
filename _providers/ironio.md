@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: IronMQ is a high-performance hosted message queue that lets you pass messages and events between processes and systems. The v3 REST API supports pull and push queues, subscribers, message reservations
@@ -180,12 +184,32 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ironio-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ironio/terms/ironio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ironio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ironio/privacy/ironio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ironio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ironio/eligibility/ironio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ironio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ironio/data-license/ironio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ironio-data-license.yml
 created: '2026-07-17'
 description: Iron.io provides hosted serverless infrastructure for background processing and asynchronous messaging. Its flagship products are IronMQ, a high-performance hosted message queue for passing messages and events between processes and systems with support for push queues, subscribers, and long-polling; IronWorker, a container-based, multi-language, work-on-demand platform for running background jobs and scheduled tasks at scale; and IronCache, a hosted key/value store. All services share a single REST/HTTP API authenticated with per-project OAuth tokens obtained from the Iron.io HUD, and a broad set of official client libraries across Go, Ruby, Python, PHP, Java, Node.js, .NET, and Rust.
 finops:
 - has_sources: true
   method: derived
-  name: Ironio Finops
+  name: Iron.io Finops
   primary_unit: subscription
   service_category: ''
   slug: ironio-finops
@@ -202,20 +226,31 @@ overview: 'Iron.io is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Iron.io catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Iron.io''s developer surface includes documentation, getting-started guide, engineering blog, support, pricing, signup flow, CLI, and 21 more developer resources.'
+  Iron.io''s developer surface includes documentation, getting-started guide, engineering blog, support, pricing, signup flow, CLI, and 25 more developer resources.'
 plans:
-- name: Ironio Plans Pricing
+- name: Iron.io Plans Pricing
   plan_count: 4
   slug: ironio-plans-pricing
-- name: Ironio Price Estimates
+- name: Iron.io Price Estimates
   plan_count: 0
   slug: ironio-price-estimates
-random_paper: 8
+random_paper: 6
 score:
-  band: strong
-  composite: 55.4
+  band: developing
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 52.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.52
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -223,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 69.0
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 55.4
+    operational_transparency: 26.2
+  previous_composite: 53.5
   provenance:
     conformance: derived
     mcp: derived
@@ -238,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -249,15 +284,15 @@ score:
 screenshot: https://apis.io/screenshots/ironio/ironio-2026-07-25T222916.png
 security:
 - kind: authentication
-  name: Ironio Authentication
+  name: Iron.io Authentication
   slug: ironio-authentication
   summary_line: oauth2-token · 2 schemes
 - kind: domain-security
-  name: Ironio Domain Security
+  name: Iron.io Domain Security
   slug: ironio-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Ironio Trust Center
+  name: Iron.io Trust Center
   slug: ironio-trust-center
   summary_line: trust center published
 slug: ironio

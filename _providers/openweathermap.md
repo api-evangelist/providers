@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,88 +41,246 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Openweathermap Agentic Access
-  operation_count: 42
+  name: OpenWeatherMap Agentic Access
+  operation_count: 44
   slug: openweathermap-agentic-access
-  summary_line: 42 operations · 9 acting
+  summary_line: 44 operations · 9 acting
 api_count: 12
 apis:
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://history.openweathermap.org/data/2.5/history
+  baseurl_source: contract
   description: Accumulated temperature and precipitation totals for agriculture.
   name: OpenWeatherMap Accumulated Parameters API
+  phrasing_intents:
+  - id: getAccumulatedTemperature
+    intent: Accumulate daily mean temperatures over a time window
+    question: How many degree-days above a threshold accumulated at a location over a period?
+  - id: getAccumulatedPrecipitation
+    intent: Accumulate precipitation over a time window
+    question: How much rain fell at a location over a time window?
+  phrasing_ops: 2
   slug: openweathermap-accumulated-parameters-api
 - baseURL: https://api.openweathermap.org/data/2.5
   baseurl_source: declared
   description: Current, forecast, and historical air pollution data with AQI.
   name: OpenWeatherMap Air Pollution API
+  phrasing_intents:
+  - id: getCurrentAirPollution
+    intent: Get current air pollution for a location
+    question: What is the current air quality index and pollutant levels at a given latitude and longitude?
+  - id: getAirPollutionForecast
+    intent: Get the next 5 days of air pollution forecast
+    question: What does the air pollution forecast look like for the next five days at a location?
+  - id: getAirPollutionHistory
+    intent: Get historical air pollution data
+    question: What were the air pollution levels at a location in the past?
+  phrasing_ops: 3
   slug: openweathermap-air-pollution-api
 - baseURL: https://api.openweathermap.org/data/2.5
   baseurl_source: declared
   description: Current weather data for any geographic coordinates worldwide.
   name: OpenWeatherMap Current Weather API
+  phrasing_intents:
+  - id: getCurrentWeather
+    intent: Get current weather for a coordinate
+    question: What is the current temperature and wind at a given latitude and longitude?
+  phrasing_ops: 1
   slug: openweathermap-current-weather-api
 - baseURL: https://api.openweathermap.org/data/2.5
   baseurl_source: declared
   description: Weather forecasts at multiple granularities and time horizons.
   name: OpenWeatherMap Forecast API
+  phrasing_intents:
+  - id: getForecastFiveDay
+    intent: Get a 5-day 3-hour forecast
+    question: Can I get 3-hourly weather for a location over the next 5 days?
+  - id: getForecastHourly
+    intent: Get a 4-day hourly forecast
+    question: Can I get hourly weather for a location over the next 4 days?
+  - id: getForecastDaily
+    intent: Get a 16-day daily forecast
+    question: Can I get daily high and low temperatures for a location over 16 days?
+  - id: getForecastClimate
+    intent: Get a 30-day climatic forecast
+    question: Can I get a 30-day climatic forecast for a location?
+  phrasing_ops: 4
   slug: openweathermap-forecast-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org/geo/1.0
+  baseurl_source: contract
   description: Direct and reverse geocoding between location names and coordinates.
   name: OpenWeatherMap Geocoding API
+  phrasing_intents:
+  - id: getDirectGeocoding
+    intent: Geocode a city name to coordinates
+    question: How do I get latitude and longitude for a city name?
+  - id: getZipGeocoding
+    intent: Geocode a zip code to coordinates
+    question: What are the coordinates of a US zip code?
+  - id: getReverseGeocoding
+    intent: Get place names from coordinates
+    question: How do I find the city name for a latitude and longitude?
+  phrasing_ops: 3
   slug: openweathermap-geocoding-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://history.openweathermap.org/data/2.5
+  baseurl_source: contract
   description: Historical weather records by coordinate with hourly granularity.
   name: OpenWeatherMap History API
+  phrasing_intents:
+  - id: getHistoricalWeatherCity
+    intent: Get hourly historical weather for a location
+    question: How do I pull hourly weather history for a city from a past date?
+  phrasing_ops: 1
   slug: openweathermap-history-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org/data/3.0
+  baseurl_source: contract
   description: Submit and retrieve aggregated weather station measurements.
   name: OpenWeatherMap Measurements API
+  phrasing_intents:
+  - id: getMeasurements
+    intent: Get aggregated measurements from a station
+    question: How do I pull minute, hour or day readings from my weather station?
+  - id: postMeasurements
+    intent: Submit measurements from a weather station
+    question: How do I send weather readings from a personal weather station?
+  phrasing_ops: 2
   slug: openweathermap-measurements-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org/data/4.0/onecall
+  baseurl_source: contract
   description: Unified timeline API with current, forecast, and historical weather plus alerts.
   name: OpenWeatherMap One Call API
+  phrasing_intents:
+  - id: getOneCallCurrent
+    intent: Get current weather for a location
+    question: What is the current temperature and wind at a given latitude and longitude?
+  - id: getOneCallTimelineOneMinute
+    intent: Get minute-by-minute precipitation forecast
+    question: Can I get a minute-by-minute precipitation forecast for the next hour?
+  - id: getOneCallTimelineFifteenMinute
+    intent: Get 15-minute weather timeline
+    question: Can I get weather forecasts every 15 minutes for the next 20 hours?
+  - id: getOneCallTimelineHour
+    intent: Get hourly weather history and forecast
+    question: Can I get hourly weather data going back 47 years and forecasting the next 48 hours?
+  - id: getOneCallTimelineDay
+    intent: Get daily weather aggregates
+    question: Can I get daily weather summaries with moon phase and sunrise/sunset?
+  - id: getOneCallAlert
+    intent: Get a weather alert
+    question: Can I look up the details of one weather alert by its ID?
+  - id: getOneCall
+    intent: Get current and forecast weather for a location
+    question: Can I get current weather, hourly forecast and daily forecast for a place in one call?
+  - id: getOneCallTimemachine
+    intent: Get historical weather for a timestamp
+    question: Can I pull historical weather for a location at a specific past time?
+  phrasing_ops: 8
   slug: openweathermap-one-call-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org
+  baseurl_source: contract
   description: Route weather, road surface state, and alerts for a track of waypoints.
   name: OpenWeatherMap Road Risk API
+  phrasing_intents:
+  - id: postRoadRisk
+    intent: Get weather and road risk for a track
+    question: How do I get road surface state and weather for a sequence of GPS waypoints?
+  phrasing_ops: 1
   slug: openweathermap-road-risk-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org/energy/2.0
+  baseurl_source: contract
   description: Solar irradiance values for clear and cloudy sky models.
   name: OpenWeatherMap Solar Irradiance API
+  phrasing_intents:
+  - id: getSolarIrradianceIntervalData
+    intent: Get solar irradiance for a date
+    question: How much solar irradiance did a location get on a given day?
+  phrasing_ops: 1
   slug: openweathermap-solar-irradiance-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org/energy/2.0
+  baseurl_source: contract
   description: Manage modeled locations and solar panel configurations and retrieve power output.
   name: OpenWeatherMap Solar Panels API
+  phrasing_intents:
+  - id: listSolarLocations
+    intent: List modeled solar locations
+    question: Which locations have solar irradiance models configured for us?
+  - id: createSolarLocation
+    intent: Create a modeled solar location
+    question: How do I add a new modeled location for solar energy?
+  - id: getSolarLocation
+    intent: Retrieve a modeled solar location
+    question: What coordinates and type does a modeled location have?
+  - id: deleteSolarLocation
+    intent: Delete a modeled solar location
+    question: How do I remove a modeled solar location?
+  - id: listSolarPanels
+    intent: List solar panels at a location
+    question: Which solar panels are installed at a modeled location?
+  - id: createSolarPanel
+    intent: Add a solar panel to a location
+    question: How do I add a solar panel with a specific tilt and azimuth?
+  - id: getSolarPanel
+    intent: Retrieve a solar panel
+    question: What are the configuration settings of one solar panel?
+  - id: deleteSolarPanel
+    intent: Delete a solar panel
+    question: How do I remove a solar panel from a location?
+  phrasing_ops: 9
   slug: openweathermap-solar-panels-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://api.openweathermap.org/data/3.0
+  baseurl_source: contract
   description: Register, retrieve, update, and delete personal weather stations.
   name: OpenWeatherMap Stations API
+  phrasing_intents:
+  - id: listStations
+    intent: List my weather stations
+    question: Which weather stations have I registered?
+  - id: createStation
+    intent: Register a weather station
+    question: How do I register my own weather station?
+  - id: getStation
+    intent: Get a weather station
+    question: What are the details of one weather station?
+  - id: updateStation
+    intent: Update a weather station
+    question: Can I change the name or location of an existing station?
+  - id: deleteStation
+    intent: Delete a weather station
+    question: How do I remove a weather station I no longer use?
+  phrasing_ops: 5
   slug: openweathermap-stations-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://history.openweathermap.org/data/2.5
+  baseurl_source: contract
   description: Long-term statistical weather aggregates for any global location.
   name: OpenWeatherMap Statistical Weather API
+  phrasing_intents:
+  - id: getStatisticalAggregatedYear
+    intent: Get yearly weather statistics for a location
+    question: What were the average temperatures and wind speeds for every day of the year at a location?
+  - id: getStatisticalAggregatedMonth
+    intent: Get monthly weather statistics for a location
+    question: What were the average temperature and precipitation for a month at a location?
+  - id: getStatisticalAggregatedDay
+    intent: Get daily weather stats for a day
+    question: What was the average temperature for a specific day last year?
+  phrasing_ops: 3
   slug: openweathermap-statistical-weather-api
-- baseURL: https://api.openweathermap.org/data/2.5
-  baseurl_source: declared
+- baseURL: https://tile.openweathermap.org
+  baseurl_source: contract
   description: Weather layer tile service for map overlays.
   name: OpenWeatherMap Weather Maps API
+  phrasing_intents:
+  - id: getWeatherMapTile
+    intent: Get a weather map tile
+    question: How do I get a cloud or wind map tile for a Leaflet map?
+  phrasing_ops: 1
   slug: openweathermap-weather-maps-api
 arazzos:
 - description: Geocode a city name, then fetch current air pollution and its hourly forecast.
@@ -263,6 +424,16 @@ collections:
   name: OpenWeatherMap Weather Stations API
   slug: open-openweathermap-weather-stations
 common:
+- group: other
+  href: https://artifacts.apis.io/openweathermap/capabilities/openweathermap-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/openweathermap-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/openweathermap/mcp/openweathermap-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/openweathermap-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/openweathermap/finops/openweathermap-finops.yml
   title: ''
@@ -487,6 +658,11 @@ common:
   title: ''
   type: Documentation
   url: https://openweathermap.org/technology
+- group: other
+  href: https://artifacts.apis.io/openweathermap/privacy/openweathermap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openweathermap-privacy-policy.yml
 created: '2026-05-28'
 description: OpenWeather (operating openweathermap.org) is a global weather data platform delivering current weather, multi-horizon forecasts, historical archives, climate statistics, air pollution, solar irradiance, road risk, geocoding, and weather map tiles. Data is sourced from satellites, weather models, radars, and a worldwide network of weather stations, served through REST APIs across a freemium, multi-tier, and pay-per-call commercial model.
 examples:
@@ -550,7 +726,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Openweathermap Finops
+  name: OpenWeatherMap Finops
   primary_unit: location
   service_category: ''
   slug: openweathermap-finops
@@ -590,13 +766,13 @@ json_schemas:
   property_count: 9
   slug: openweathermap-station
 json_structures:
-- name: Openweathermap Air Pollution Structure
+- name: OpenWeatherMap Air Pollution Structure
   property_count: 0
   slug: openweathermap-air-pollution-structure
-- name: Openweathermap Current Weather Structure
+- name: OpenWeatherMap Current Weather Structure
   property_count: 0
   slug: openweathermap-current-weather-structure
-- name: Openweathermap Geocoding Structure
+- name: OpenWeatherMap Geocoding Structure
   property_count: 0
   slug: openweathermap-geocoding-structure
 jsonld:
@@ -609,24 +785,24 @@ modified: '2026-06-20'
 name: OpenWeatherMap
 nav: Providers
 network: true
-overview: 'OpenWeatherMap publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accumulated Parameters API, Air Pollution API, Current Weather API, and 11 more. Tagged areas include Weather, Forecast, Climate, Air Pollution, and Air Quality.
+overview: 'OpenWeatherMap publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accumulated Parameters API, Air Pollution API, Current Weather API, and 11 more. Tagged areas include Weather, Forecast, Climate, Air Pollution, and Air Quality.
 
 
   The OpenWeatherMap catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenWeatherMap''s developer surface includes authentication, getting-started guide, API reference, signup flow, developer console, pricing, engineering blog, and 40 more developer resources.'
+  OpenWeatherMap''s developer surface includes authentication, getting-started guide, API reference, signup flow, developer console, pricing, engineering blog, and 43 more developer resources.'
 plans:
-- name: Openweathermap Plans Pricing
+- name: OpenWeatherMap Plans Pricing
   plan_count: 15
   slug: openweathermap-plans-pricing
-- name: Openweathermap Price Estimates
+- name: OpenWeatherMap Price Estimates
   plan_count: 0
   slug: openweathermap-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 12
-  name: Openweathermap Rate Limits
+  name: OpenWeatherMap Rate Limits
   slug: openweathermap-rate-limits
 rules:
 - authorship: generated
@@ -654,9 +830,26 @@ rules:
   slug: openweathermap-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.49
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
@@ -664,13 +857,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 68.8
+    contract_quality: 77.0
     developer_ergonomics: 65.5
-    discoverability: 85.7
-    operational_transparency: 10.5
-  previous_composite: 60.4
+    discoverability: 80.0
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -679,15 +878,15 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 14
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -695,11 +894,11 @@ score:
 screenshot: https://apis.io/screenshots/openweathermap/openweathermap-2026-06-20T191055.png
 security:
 - kind: authentication
-  name: Openweathermap Authentication
+  name: OpenWeatherMap Authentication
   slug: openweathermap-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openweathermap Domain Security
+  name: OpenWeatherMap Domain Security
   slug: openweathermap-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: openweathermap

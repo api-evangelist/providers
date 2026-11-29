@@ -63,7 +63,7 @@ overview: 'Compose is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Compose''s developer surface includes CLI and 8 more developer resources.'
-random_paper: 14
+random_paper: 4
 screenshot: https://apis.io/screenshots/compose/compose-2026-07-25T210212.png
 slug: compose
 tags:

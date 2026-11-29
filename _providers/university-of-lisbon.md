@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAI-PMH 2.0 metadata harvesting interface over the DSpace 7.6.1 institutional open-access repository. Operating since November 2002; 100,245 items; twelve metadata formats including oai_dc, marcxml, m
@@ -77,6 +81,7 @@ apis:
   slug: crossref-membership
 - baseURL: https://fenix.tecnico.ulisboa.pt/api/fenix/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Parking, canteen and shuttle information.
   name: University of Lisbon Campus Life API
   slug: university-of-lisbon-campus-life-api
@@ -92,11 +97,13 @@ apis:
   slug: university-of-lisbon-degrees-api
 - baseURL: https://fenix.tecnico.ulisboa.pt/api/fenix/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Serialized FenixEdu domain model.
   name: University of Lisbon Domain Model API
   slug: university-of-lisbon-domain-model-api
 - baseURL: https://fenix.tecnico.ulisboa.pt/api/fenix/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Institution-level metadata, contacts and academic calendar.
   name: University of Lisbon Institution API
   slug: university-of-lisbon-institution-api
@@ -107,11 +114,17 @@ apis:
   slug: university-of-lisbon-person-api
 - baseURL: https://fenix.tecnico.ulisboa.pt/api/fenix/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Campuses, buildings, floors and rooms, including blueprints.
   name: University of Lisbon Spaces API
   slug: university-of-lisbon-spaces-api
 artifact_total: 38
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-lisbon/capabilities/university-of-lisbon-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-lisbon-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -252,6 +265,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-lisbon/terms/university-of-lisbon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-lisbon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-lisbon/privacy/university-of-lisbon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-lisbon-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-lisbon/data-license/university-of-lisbon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-lisbon-data-license.yml
 created: '2026-06-03'
 description: 'The University of Lisbon (Universidade de Lisboa, ULisboa) is Portugal''s largest public university — 18 schools plus the National Museum of Natural History and Science — and it is a federation of buyers rather than a producer of APIs. It runs no central developer portal, publishes no OpenAPI of its own, and has no open data portal: data.ulisboa.pt and dados.ulisboa.pt do not resolve, and the institution has no organization on the national portal dados.gov.pt. What it does operate, on its own infrastructure, is a small but real set of standards-based surfaces: the FenixEdu academic API at Instituto Superior Tecnico — institution-authored open-source software serving degrees, courses, campus spaces, blueprints, parking and a 1.2 MB serialized domain model anonymously, with Bennu OAuth 2.0 in front of person-scoped data; two independent OAI-PMH 2.0 endpoints, one over a 100,245-item DSpace 7.6.1 repository running since 2002 and one over the Koha union library catalog; and a
   SAML 2.0 identity provider published into the national RCTSaai federation and onward to eduGAIN, alongside a second IdP for Instituto Superior Tecnico that asserts SIRTFI. The institution also authors an open-source Erasmus Without Paper node on GitHub, which is its most substantive piece of public API engineering. Everything else is someone else''s contract running under its name — most importantly researchportal.ulisboa.pt, which looks institutional and CNAMEs to ulisbon.elsevierpure.com; its own OAI-PMH Identify calls it a "Pure OAI Repository" and its Pure Web Service OpenAPI is behind an API key. Its Erasmus Without Paper node is hosted by another university entirely. Both are recorded here as tenancies, with the vendor contract deliberately left out of this repository.'
@@ -286,7 +314,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: University Of Lisbon Finops
+  name: University of Lisbon Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-lisbon-finops
@@ -316,21 +344,21 @@ modified: '2026-09-01'
 name: University of Lisbon
 nav: Providers
 network: true
-overview: 'University of Lisbon publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campus Life API, Courses API, Degrees API, and 14 more. Tagged areas include University, Higher Education, Education, Portugal, and Europe.
+overview: 'University of Lisbon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Campus Life API, Courses API, Degrees API, and 14 more. Tagged areas include University, Higher Education, Education, Portugal, and Europe.
 
 
   The University of Lisbon catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  University of Lisbon''s developer surface includes documentation, API reference, support, code examples, authentication, and 26 more developer resources.'
+  University of Lisbon''s developer surface includes documentation, API reference, support, code examples, authentication, and 30 more developer resources.'
 plans:
-- name: University Of Lisbon Plans Pricing
+- name: University of Lisbon Plans Pricing
   plan_count: 2
   slug: university-of-lisbon-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: University Of Lisbon Rate Limits
+  name: University of Lisbon Rate Limits
   slug: university-of-lisbon-rate-limits
 rules:
 - authorship: derived
@@ -346,28 +374,45 @@ rules:
     warn: 1
   slug: university-of-lisbon-rules
 scopes:
-- name: University Of Lisbon Scopes
+- name: University of Lisbon Scopes
   scope_count: 0
   slug: university-of-lisbon-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.5
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 15.2
-    contract_quality: 55.9
+    contract_quality: 64.0
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -376,7 +421,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 35.9
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     contracts:
@@ -389,9 +434,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -399,11 +444,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-lisbon/university-of-lisbon-2026-06-20T200201.png
 security:
 - kind: authentication
-  name: University Of Lisbon Authentication
+  name: University of Lisbon Authentication
   slug: university-of-lisbon-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Lisbon Domain Security
+  name: University of Lisbon Domain Security
   slug: university-of-lisbon-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-lisbon

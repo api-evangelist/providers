@@ -22,33 +22,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 218
+- acting_count: 243
   human_in_the_loop: 5
   name: Antfly Agentic Access
-  operation_count: 338
+  operation_count: 366
   slug: antfly-agentic-access
-  summary_line: 338 operations · 218 acting · 5 human-in-the-loop
+  summary_line: 366 operations · 243 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.antfly.io
@@ -151,7 +155,7 @@ apis:
   description: Operations related to API key management
   name: Antfly API Key API
   slug: antfly-api-key-api
-artifact_total: 39
+artifact_total: 100
 asyncapis:
 - description: ''
   name: Antfly Webhooks
@@ -296,13 +300,157 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://antfly.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/antfly/terms/antfly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antfly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antfly/privacy/antfly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antfly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/antfly/eligibility/antfly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/antfly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/antfly/ai-preferences/antfly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/antfly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/antfly/data-license/antfly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/antfly-data-license.yml
 created: '2026-10-29'
 description: Antfly provides a self‑learning retrieval engine for AI agents, enabling hybrid search over user‑owned data sources such as PostgreSQL, S3, and file systems. It offers built‑in vector embeddings, reranking, multimodal support (text, images, audio, video), and a knowledge graph, all running locally or in the Antfly Cloud. The platform is open‑source, free for self‑hosted use, and includes managed growth and enterprise plans with RBAC, SSO, autoscaling, and unlimited queries.
+finops:
+- has_sources: true
+  method: derived
+  name: Antfly Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: antfly-finops
+  template: false
 image: https://antfly.io/af-logo.svg
 json_schemas:
+- name: AuthSubject
+  property_count: 2
+  slug: antfly-auth-subject
+- name: BatchRequest
+  property_count: 4
+  slug: antfly-batch-request
+- name: ChatGPTAccounts
+  property_count: 1
+  slug: antfly-chat-gptaccounts
+- name: ChatGPTAuthorize
+  property_count: 1
+  slug: antfly-chat-gptauthorize
+- name: ChatGPTBegin
+  property_count: 3
+  slug: antfly-chat-gptbegin
+- name: ChatGPTDisconnect
+  property_count: 1
+  slug: antfly-chat-gptdisconnect
+- name: ChatGPTOutcome
+  property_count: 3
+  slug: antfly-chat-gptoutcome
+- name: ClusterBackupRequest
+  property_count: 5
+  slug: antfly-cluster-backup-request
+- name: ClusterRestoreRequest
+  property_count: 5
+  slug: antfly-cluster-restore-request
+- name: ClusterStatus
+  property_count: 9
+  slug: antfly-cluster-status
+- name: ClusterTopology
+  property_count: 10
+  slug: antfly-cluster-topology
+- name: CreateIndexRequest
+  property_count: 0
+  slug: antfly-create-index-request
+- name: CreateTableRequest
+  property_count: 7
+  slug: antfly-create-table-request
+- name: CreatedIndex
+  property_count: 0
+  slug: antfly-created-index
+- name: DecisionRequest
+  property_count: 0
+  slug: antfly-decision-request
+- name: DocumentArtifactManifest
+  property_count: 29
+  slug: antfly-document-artifact-manifest
+- name: DocumentArtifactReprocessJob
+  property_count: 22
+  slug: antfly-document-artifact-reprocess-job
+- name: DropExtensionRequest
+  property_count: 2
+  slug: antfly-drop-extension-request
+- name: DropExtensionResponse
+  property_count: 2
+  slug: antfly-drop-extension-response
+- name: EnrichmentConfig
+  property_count: 20
+  slug: antfly-enrichment-config
+- name: EntityConsumerProgressPage
+  property_count: 6
+  slug: antfly-entity-consumer-progress-page
+- name: EntityCurationResult
+  property_count: 8
+  slug: antfly-entity-curation-result
+- name: ExtensionMember
+  property_count: 9
+  slug: antfly-extension-member
+- name: IndexMaintenanceRequest
+  property_count: 3
+  slug: antfly-index-maintenance-request
+- name: IndexStatus
+  property_count: 3
+  slug: antfly-index-status
+- name: InferenceDecideResponse
+  property_count: 6
+  slug: antfly-inference-decide-response
+- name: InferenceDocumentJobRequest
+  property_count: 2
+  slug: antfly-inference-document-job-request
+- name: InferenceDocumentJob
+  property_count: 8
+  slug: antfly-inference-document-job
 - name: InferenceGenerateRequest
   property_count: 33
   slug: antfly-inference-generate-request
+- name: InferenceModelInstanceList
+  property_count: 2
+  slug: antfly-inference-model-instance-list
+- name: InferenceModelInstanceLoadRequest
+  property_count: 2
+  slug: antfly-inference-model-instance-load-request
+- name: InferenceModelInstance
+  property_count: 11
+  slug: antfly-inference-model-instance
+- name: InferenceModelInstanceUnloadResponse
+  property_count: 1
+  slug: antfly-inference-model-instance-unload-response
+- name: InferencePredictRequest
+  property_count: 2
+  slug: antfly-inference-predict-request
+- name: InferencePredictResponse
+  property_count: 3
+  slug: antfly-inference-predict-response
+- name: InferencePredictorsResponse
+  property_count: 3
+  slug: antfly-inference-predictors-response
+- name: InstallExtensionRequest
+  property_count: 5
+  slug: antfly-install-extension-request
+- name: InstalledExtension
+  property_count: 9
+  slug: antfly-installed-extension
 - name: MemoryInspection
   property_count: 2
   slug: antfly-memory-inspection
@@ -318,6 +466,12 @@ json_schemas:
 - name: MemoryRelationshipProposal
   property_count: 15
   slug: antfly-memory-relationship-proposal
+- name: PackageManifest
+  property_count: 15
+  slug: antfly-package-manifest
+- name: Permission
+  property_count: 4
+  slug: antfly-permission
 - name: PostAiV1ChatCompletionsRequest
   property_count: 33
   slug: antfly-post-ai-v1-chat-completions-request
@@ -336,6 +490,69 @@ json_schemas:
 - name: PostGenerateContextCheckpointRequest
   property_count: 28
   slug: antfly-post-generate-context-checkpoint-request
+- name: QueryBuilderRequest
+  property_count: 14
+  slug: antfly-query-builder-request
+- name: QueryBuilderResult
+  property_count: 17
+  slug: antfly-query-builder-result
+- name: RelationalRowQueryRequest
+  property_count: 10
+  slug: antfly-relational-row-query-request
+- name: ResearchAgentRequest
+  property_count: 17
+  slug: antfly-research-agent-request
+- name: ResolverMergeRequest
+  property_count: 8
+  slug: antfly-resolver-merge-request
+- name: ResolverNamespaceRequest
+  property_count: 8
+  slug: antfly-resolver-namespace-request
+- name: ResolverSummary
+  property_count: 12
+  slug: antfly-resolver-summary
+- name: ResolverSuppressionRequest
+  property_count: 8
+  slug: antfly-resolver-suppression-request
+- name: RestoreJob
+  property_count: 17
+  slug: antfly-restore-job
+- name: RetrievalAgentRequest
+  property_count: 19
+  slug: antfly-retrieval-agent-request
+- name: RetrievalAgentResult
+  property_count: 24
+  slug: antfly-retrieval-agent-result
+- name: RoleAssignment
+  property_count: 1
+  slug: antfly-role-assignment
+- name: RowFilterEntry
+  property_count: 3
+  slug: antfly-row-filter-entry
+- name: SecretEntry
+  property_count: 8
+  slug: antfly-secret-entry
+- name: StatefulQueryRequest
+  property_count: 45
+  slug: antfly-stateful-query-request
+- name: SuccessMessage
+  property_count: 1
+  slug: antfly-success-message
+- name: TableArtifactEnrichmentList
+  property_count: 2
+  slug: antfly-table-artifact-enrichment-list
+- name: TableRepairJob
+  property_count: 20
+  slug: antfly-table-repair-job
+- name: TableSchema
+  property_count: 16
+  slug: antfly-table-schema
+- name: Table
+  property_count: 9
+  slug: antfly-table
+- name: UpdateExtensionRequest
+  property_count: 2
+  slug: antfly-update-extension-request
 jsonld:
 - class_count: 120
   name: Antfly Context
@@ -346,18 +563,18 @@ modified: '2026-10-29'
 name: Antfly
 nav: Providers
 network: true
-overview: 'Antfly publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Cluster Management API, Data Operations API, and 17 more. Tagged areas include Artificial Intelligence, Search, Retrieval, Vectors, and Hybrid.
+overview: 'Antfly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AI API, Cluster Management API, Data Operations API, and 17 more. Tagged areas include Artificial Intelligence, Search, Retrieval, Vectors, and Hybrid.
 
 
   The Antfly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Antfly''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
+  Antfly''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Antfly Plans Pricing
   plan_count: 3
   slug: antfly-plans-pricing
-random_paper: 6
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -373,23 +590,40 @@ rules:
   slug: antfly-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.36
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 74.8
+    artifact_dirs: 37
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 41.0
-    discoverability: 67.0
-    operational_transparency: 18.4
-  previous_composite: 51.5
+    contract_quality: 52.2
+    developer_ergonomics: 56.4
+    discoverability: 67.9
+    operational_transparency: 26.2
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,10 +639,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

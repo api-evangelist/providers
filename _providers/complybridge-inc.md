@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/complybridge-inc-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/complybridge-inc/terms/complybridge-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/complybridge-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/complybridge-inc/privacy/complybridge-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/complybridge-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/complybridge-inc/compliance/complybridge-inc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/complybridge-inc-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/complybridge-inc/ai-preferences/complybridge-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/complybridge-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/complybridge-inc/data-license/complybridge-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/complybridge-inc-data-license.yml
 created: '2026-07-17'
 description: 'ComplyBridge is a compliance operating system for regulated financial services firms operating in the European Economic Area — banks and credit institutions, electronic money institutions, crypto-asset service providers, payment institutions, and investment firms. The SaaS platform automates the operational compliance workload that would otherwise sit with an outside law firm or an in-house compliance team: wizard-driven license and authorisation packs (License Builder), regulatory policy generation (Policy Studio), a natural-language regulatory Copilot, obligation tracking and audit logs (Compliance Dashboard), repository scanning against the rulebook (Code Compliance), KYB intake and a director/officer/UBO Data Room, and an EU Whistleblower Directive channel (Confide). Coverage spans MiCA, PSD2/PSD3, EMD2/EMD3, MiFID II, DORA, GDPR, and the AML/CFT framework (AMLD5/6, AMLR/AMLA). Surfaced as a portfolio company of 500 Global and enriched into the API Evangelist network.'
 image: https://complybridge.xyz/favicon.ico
@@ -94,13 +123,24 @@ network: true
 overview: 'ComplyBridge is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compliance, RegTech, Financial Services, and MiCA.
 
 
-  ComplyBridge''s developer surface includes signup flow, support, and 8 more developer resources.'
-random_paper: 8
+  ComplyBridge''s developer surface includes signup flow, support, and 13 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 20.4
+      score: 10.2
+      weight: 0.15
+    base: 17.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.45
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,11 +172,11 @@ score:
 screenshot: https://apis.io/screenshots/complybridge-inc/complybridge-inc-2026-07-25T210203.png
 security:
 - kind: domain-security
-  name: Complybridge Inc Domain Security
+  name: ComplyBridge Domain Security
   slug: complybridge-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Complybridge Inc Trust Center
+  name: ComplyBridge Trust Center
   slug: complybridge-inc-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: complybridge-inc

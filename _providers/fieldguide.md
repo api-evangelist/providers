@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -120,6 +124,7 @@ apis:
   slug: fieldguide-webhooks-api
 - baseURL: https://api.fieldguide.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Scopes API from Fieldguide — 1 operation(s) for scopes.
   name: Fieldguide Scopes API
   slug: fieldguide-scopes-api
@@ -321,6 +326,36 @@ common:
   title: ''
   type: DataModel
   url: data-model/fieldguide-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/fieldguide/terms/fieldguide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fieldguide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fieldguide/privacy/fieldguide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fieldguide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fieldguide/compliance/fieldguide-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fieldguide-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fieldguide/eligibility/fieldguide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fieldguide-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fieldguide/ai-preferences/fieldguide-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fieldguide-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fieldguide/data-license/fieldguide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fieldguide-data-license.yml
 created: '2026-07-17'
 description: Fieldguide is an AI-native platform for audit and advisory firms, providing professional-grade "Field Agents" that plan, execute, and document engagement work end-to-end across financial audit, SOC audits, IT audit, risk advisory, tax, cybersecurity, and regulatory compliance engagements. The platform pairs engagement management, document management, insights and analytics, and a client hub with an open REST API (api.fieldguide.io) that exposes companies, engagements, requests, sheets, files, comments, milestones, users, insights, and webhook subscriptions. Fieldguide is used by half of the top 100 firms, is SOC 2 Type 2 and ISO/IEC 42001 certified, and is backed by 8VC and Bessemer Venture Partners.
 finops:
@@ -337,18 +372,18 @@ modified: '2026-09-16'
 name: Fieldguide
 nav: Providers
 network: true
-overview: 'Fieldguide publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Companies API, Controls API, and 13 more. Tagged areas include Company, Audit, Advisory, Accounting, and Compliance.
+overview: 'Fieldguide publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Comments API, Companies API, Controls API, and 13 more. Tagged areas include Company, Audit, Advisory, Accounting, and Compliance.
 
 
   The Fieldguide catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fieldguide''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, signup flow, and 24 more developer resources.'
+  Fieldguide''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Fieldguide Plans Pricing
   plan_count: 0
   slug: fieldguide-plans-pricing
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -369,9 +404,26 @@ scopes:
   summary_line: 21 scopes
 score:
   band: developing
-  composite: 47.1
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -379,13 +431,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 56.0
+    contract_quality: 55.3
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 47.1
+    operational_transparency: 28.6
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -401,9 +453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

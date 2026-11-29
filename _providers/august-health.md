@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -158,7 +162,7 @@ apis:
   description: The Webhooks (v1) API from August Health — 1 operation(s) for webhooks (v1).
   name: August Health Webhooks (v1) API
   slug: august-health-webhooks-v1-api
-artifact_total: 40
+artifact_total: 75
 asyncapis:
 - description: Event surface for the August Health EHR platform. Consumers subscribe via the webhooks application portal and receive HTTP POST callbacks. Each delivery carries the envelope { eventType, eventId, even
   name: August Health Webhooks
@@ -334,28 +338,158 @@ common:
   title: ''
   type: DomainSecurity
   url: security/august-health-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/august-health/terms/august-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/august-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/august-health/privacy/august-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/august-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/august-health/compliance/august-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/august-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/august-health/eligibility/august-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/august-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/august-health/data-license/august-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/august-health-data-license.yml
 created: '2026-07-17'
 description: August Health is an AI-enabled electronic health record (EHR) platform purpose-built for senior living and eldercare communities, spanning Move-Ins, EHR, eMAR, Care Track, Billing & Payments, and Insights. It publishes a RESTful v1 API and a developer portal (developer.augusthealth.com) that lets integration partners read and write resident, clinical, medication, billing, and census data, plus a webhook event surface for resident-lifecycle and billing events. Auth is bearer-JWT with named permissions; the platform is SOC 2 (AICPA) and HIPAA certified. August Health is backed by General Catalyst and Matrix Partners.
 image: https://files.readme.io/1aa624066285820f9957c79e0fe44d8330186bc54681b372c14ed43fc2b25b60-small-AugustHealth_-_PrimaryLogoMark_-_RGB_-_FullColorAlt.png
 json_schemas:
+- name: com.august.api.integrations.models.admission_agreements.v1.AdmissionAgreement
+  property_count: 7
+  slug: august-health-com-august-api-integrations-models-admission-agreements-v1-admission-agreement
+- name: com.august.api.integrations.models.admissions.v1.GetAdmissionHistoryResponse
+  property_count: 2
+  slug: august-health-com-august-api-integrations-models-admissions-v1-get-admission-history-response
+- name: com.august.api.integrations.models.assessments.v1.Assessment
+  property_count: 9
+  slug: august-health-com-august-api-integrations-models-assessments-v1-assessment
+- name: com.august.api.integrations.models.bed_assignments.v1.ListBedAssignmentsResponse
+  property_count: 2
+  slug: august-health-com-august-api-integrations-models-bed-assignments-v1-list-bed-assignments-response
+- name: com.august.api.integrations.models.billing_callback.v1.RecordDepositRequest
+  property_count: 6
+  slug: august-health-com-august-api-integrations-models-billing-callback-v1-record-deposit-request
+- name: com.august.api.integrations.models.billing_callback.v1.RecordDepositResponse
+  property_count: 3
+  slug: august-health-com-august-api-integrations-models-billing-callback-v1-record-deposit-response
+- name: com.august.api.integrations.models.billing_summary.v1.ExternalBillingSummary
+  property_count: 11
+  slug: august-health-com-august-api-integrations-models-billing-summary-v1-external-billing-summary
+- name: com.august.api.integrations.models.billing_transactions.v1.ExternalBillingTransaction
+  property_count: 26
+  slug: august-health-com-august-api-integrations-models-billing-transactions-v1-external-billing-transaction
 - name: com.august.api.integrations.models.care.v1.RoutineAdministration
   property_count: 21
   slug: august-health-com-august-api-integrations-models-care-v1-routine-administration
 - name: com.august.api.integrations.models.census.v1.CensusPerson
   property_count: 24
   slug: august-health-com-august-api-integrations-models-census-v1-census-person
+- name: com.august.api.integrations.models.common.ApiResponseMetadata
+  property_count: 3
+  slug: august-health-com-august-api-integrations-models-common-api-response-metadata
+- name: com.august.api.integrations.models.contacts.v1.Contact
+  property_count: 9
+  slug: august-health-com-august-api-integrations-models-contacts-v1-contact
+- name: com.august.api.integrations.models.contacts.v1.CreateContactRequest
+  property_count: 7
+  slug: august-health-com-august-api-integrations-models-contacts-v1-create-contact-request
+- name: com.august.api.integrations.models.facilities.v1.Facility
+  property_count: 2
+  slug: august-health-com-august-api-integrations-models-facilities-v1-facility
+- name: com.august.api.integrations.models.immunizations.v1.Immunization
+  property_count: 10
+  slug: august-health-com-august-api-integrations-models-immunizations-v1-immunization
+- name: com.august.api.integrations.models.incidents.v1.CreateIncidentOrNoteRequest.CreateIncidentRequest
+  property_count: 6
+  slug: august-health-com-august-api-integrations-models-incidents-v1-create-incident-or-note-request-create-incident-request
+- name: com.august.api.integrations.models.incidents.v1.CreateIncidentOrNoteRequest.CreateNoteRequest
+  property_count: 6
+  slug: august-health-com-august-api-integrations-models-incidents-v1-create-incident-or-note-request-create-note-request
+- name: com.august.api.integrations.models.incidents.v1.IncidentOrNote
+  property_count: 9
+  slug: august-health-com-august-api-integrations-models-incidents-v1-incident-or-note
+- name: com.august.api.integrations.models.incidents.v1.PatchIncidentOrNoteRequest.PatchIncidentRequest
+  property_count: 6
+  slug: august-health-com-august-api-integrations-models-incidents-v1-patch-incident-or-note-request-patch-incident-request
+- name: com.august.api.integrations.models.incidents.v1.PatchIncidentOrNoteRequest.PatchNoteRequest
+  property_count: 6
+  slug: august-health-com-august-api-integrations-models-incidents-v1-patch-incident-or-note-request-patch-note-request
+- name: com.august.api.integrations.models.med_passes.v1.MedPass
+  property_count: 4
+  slug: august-health-com-august-api-integrations-models-med-passes-v1-med-pass
 - name: com.august.api.integrations.models.medication_administrations.v1.MedicationAdministration
   property_count: 20
   slug: august-health-com-august-api-integrations-models-medication-administrations-v1-medication-administration
 - name: com.august.api.integrations.models.medication_orders.v1.MedicationOrder
   property_count: 21
   slug: august-health-com-august-api-integrations-models-medication-orders-v1-medication-order
+- name: com.august.api.integrations.models.organizations.v1.Organization
+  property_count: 2
+  slug: august-health-com-august-api-integrations-models-organizations-v1-organization
 - name: com.august.api.integrations.models.people.v1.CreatePersonRequest
   property_count: 27
   slug: august-health-com-august-api-integrations-models-people-v1-create-person-request
 - name: com.august.api.integrations.models.people.v1.Person
   property_count: 41
   slug: august-health-com-august-api-integrations-models-people-v1-person
+- name: com.august.api.integrations.models.rooms.v1.Room
+  property_count: 8
+  slug: august-health-com-august-api-integrations-models-rooms-v1-room
+- name: com.august.api.integrations.models.shifts.v1.Shift
+  property_count: 4
+  slug: august-health-com-august-api-integrations-models-shifts-v1-shift
+- name: com.august.api.integrations.models.statements.v1.StatementSearchResult
+  property_count: 8
+  slug: august-health-com-august-api-integrations-models-statements-v1-statement-search-result
+- name: com.august.api.integrations.models.tasks.v1.Task
+  property_count: 14
+  slug: august-health-com-august-api-integrations-models-tasks-v1-task
+- name: com.august.api.integrations.models.tokens.v1.CreateTokenRequest.CreateTokenWithRefreshCredentials
+  property_count: 1
+  slug: august-health-com-august-api-integrations-models-tokens-v1-create-token-request-create-token-with-refresh-credentials
+- name: com.august.api.integrations.models.tokens.v1.CreateTokenRequest.CreateTokenWithUserCredentials
+  property_count: 1
+  slug: august-health-com-august-api-integrations-models-tokens-v1-create-token-request-create-token-with-user-credentials
+- name: com.august.api.integrations.models.tokens.v1.CreateTokenResponse
+  property_count: 4
+  slug: august-health-com-august-api-integrations-models-tokens-v1-create-token-response
+- name: com.august.api.integrations.models.users.v1.ListUsersResponseItem
+  property_count: 5
+  slug: august-health-com-august-api-integrations-models-users-v1-list-users-response-item
+- name: com.august.api.integrations.models.visitor_logs.v1.CreateVisitorLogRequest
+  property_count: 8
+  slug: august-health-com-august-api-integrations-models-visitor-logs-v1-create-visitor-log-request
+- name: com.august.api.integrations.models.visitor_logs.v1.VisitorLogResponse
+  property_count: 10
+  slug: august-health-com-august-api-integrations-models-visitor-logs-v1-visitor-log-response
+- name: com.august.api.integrations.models.vitals.v1.CreateVitalRequest
+  property_count: 2
+  slug: august-health-com-august-api-integrations-models-vitals-v1-create-vital-request
+- name: com.august.api.integrations.models.vitals.v1.PatchVitalRequest
+  property_count: 2
+  slug: august-health-com-august-api-integrations-models-vitals-v1-patch-vital-request
+- name: com.august.api.integrations.models.vitals.v1.VitalResponse
+  property_count: 4
+  slug: august-health-com-august-api-integrations-models-vitals-v1-vital-response
+- name: com.august.api.integrations.models.webhooks.v1.CreateWebhookPortalAccessResponse
+  property_count: 1
+  slug: august-health-com-august-api-integrations-models-webhooks-v1-create-webhook-portal-access-response
+- name: com.august.api.integrations.models.webhooks.v1.CreateWebhooksPortalUrlRequest
+  property_count: 1
+  slug: august-health-com-august-api-integrations-models-webhooks-v1-create-webhooks-portal-url-request
 jsonld:
 - class_count: 120
   name: August Health Context
@@ -366,14 +500,14 @@ modified: '2026-07-18'
 name: August Health
 nav: Providers
 network: true
-overview: 'August Health publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admission Agreements (v1) API, Assessments (v1) API, Billing (v1) API, and 19 more. Tagged areas include Company, Healthcare, Electronic Health Records, Senior Living, and Elder Care.
+overview: 'August Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Admission Agreements (v1) API, Assessments (v1) API, Billing (v1) API, and 19 more. Tagged areas include Company, Healthcare, Electronic Health Records, Senior Living, and Elder Care.
 
 
   The August Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  August Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 31 more developer resources.'
-random_paper: 20
+  August Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 36 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: August Health Rate Limits
@@ -393,23 +527,40 @@ rules:
   slug: august-health-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 58.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.46
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 74.6
+    contract_quality: 77.1
     developer_ergonomics: 58.9
-    discoverability: 74.1
-    operational_transparency: 47.4
-  previous_composite: 53.6
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -429,10 +580,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

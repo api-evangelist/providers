@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: Website
   url: https://withcherry.com/
+- group: commercial
+  href: https://artifacts.apis.io/cherry/terms/cherry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cherry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cherry/privacy/cherry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cherry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cherry/eligibility/cherry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cherry-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cherry/data-license/cherry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cherry-data-license.yml
 created: '2026-07-17'
 description: Cherry is a fintech platform providing point-of-sale patient financing for healthcare and elective-services providers across dental, medical aesthetics, plastic surgery, dermatology, veterinary, and other verticals. Rather than lending directly, Cherry facilitates consumer payment plans through partner lenders, offering Pay-in-4 and longer-term monthly plans (0-35.99% APR), a 60-second application with no hard credit check, upfront provider payout within 2-3 business days, and card-processing services. Cherry states it serves over 60,000 healthcare providers with an approximately 90% approval rate. Cherry is a portfolio company of DCM Ventures. Cherry does not publish a public developer API, developer portal, or OpenAPI at this time; this profile captures its public identity and security posture.
 image: https://cdn.prod.website-files.com/681bf1d6f7dea459fe255c59/68252146834983973a92051f_cherry-logo-primary.svg
@@ -93,13 +117,24 @@ network: true
 overview: 'Cherry is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, Financing, and Point-of-Sale.
 
 
-  Cherry''s developer surface includes support, engineering blog, signup flow, and 7 more developer resources.'
-random_paper: 5
+  Cherry''s developer surface includes support, engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 13.7
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 13.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.96
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 13.7
+    operational_transparency: 9.5
+  previous_composite: 14.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

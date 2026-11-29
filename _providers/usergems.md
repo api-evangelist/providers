@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-06'
+  score: 61.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Usergems Agentic Access
+  name: UserGems Agentic Access
   operation_count: 5
   slug: usergems-agentic-access
   summary_line: 5 operations · 5 acting
@@ -357,18 +361,28 @@ common:
   title: ''
   type: FinOps
   url: finops/usergems-finops.yml
+- group: other
+  href: https://artifacts.apis.io/usergems/privacy/usergems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usergems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usergems/compliance/usergems-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/usergems-compliance.yml
 created: '2026-05-25'
 description: UserGems is a San Francisco-based sales intelligence platform that tracks champion job changes and surfaces buying signals so sales and marketing teams can prioritize outbound and ABM motions. The platform packages 30+ native signals (job changes, contact-level intent, M&A, hiring, web visits), Gem-E AI agents for prospect list building and email personalization, and custom AI scoring trained on 600+ closed-won patterns. UserGems exposes a public REST API at api.usergems.com/v1 that lets customers programmatically add and remove contacts to track for job changes, add and remove target accounts, and honor data-subject deletion requests. That API is deliberately write-only — there are no read or GET endpoints — authenticates with a single company-wide X-Api-Key header, is capped at 20 requests per second with one record per request, and acknowledges enqueueing rather than completion. UserGems also ships a hosted remote MCP server at app.usergems.com/mcp/usergems, in gated early
   access as of August 2026, that lets agents in Claude or ChatGPT search accounts and prospects, pull signal and score history, run research, draft Gem-E messages, and build and run campaigns including CRM writes, sequence enrollment and ad-audience sync — authorized with OAuth 2.0, dynamic client registration, PKCE S256 and a single mcp:use scope. Native integrations include Salesforce, HubSpot, Microsoft Dynamics, Outreach, Salesloft, Gong Engage, Marketo, LinkedIn Ads, Meta Ads, and Google Ads.
 examples:
 - key_count: 6
-  name: Usergems Add Account Example
+  name: UserGems Add Account Example
   slug: usergems-add-account-example
 - key_count: 8
-  name: Usergems Add Contact Example
+  name: UserGems Add Contact Example
   slug: usergems-add-contact-example
 - key_count: 1
-  name: Usergems Privacy Delete Example
+  name: UserGems Privacy Delete Example
   slug: usergems-privacy-delete-example
 features:
 - Gem-E AI agents for prospect list building and email personalization
@@ -388,7 +402,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Usergems Finops
+  name: UserGems Finops
   primary_unit: subscription
   service_category: ''
   slug: usergems-finops
@@ -440,24 +454,24 @@ modified: '2026-08-13'
 name: UserGems
 nav: Providers
 network: true
-overview: 'UserGems publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Contacts API, Privacy API, and 1 more. Tagged areas include Sales Intelligence, Outbound, Account Based Marketing, Champion Tracking, and Job Changes.
+overview: 'UserGems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Accounts API, Contacts API, Privacy API, and 1 more. Tagged areas include Sales Intelligence, Outbound, Account Based Marketing, Champion Tracking, and Job Changes.
 
 
   The UserGems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  UserGems'' developer surface includes authentication, API reference, getting-started guide, developer portal, documentation, signup flow, pricing, and 47 more developer resources.'
+  UserGems'' developer surface includes authentication, API reference, getting-started guide, developer portal, documentation, signup flow, pricing, and 49 more developer resources.'
 plans:
-- name: Usergems Plans Pricing
+- name: UserGems Plans Pricing
   plan_count: 6
   slug: usergems-plans-pricing
-- name: Usergems Price Estimates
+- name: UserGems Price Estimates
   plan_count: 0
   slug: usergems-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Usergems Rate Limits
+  name: UserGems Rate Limits
   slug: usergems-rate-limits
 rules:
 - authorship: generated
@@ -485,15 +499,32 @@ rules:
     warn: 2
   slug: usergems-rules
 scopes:
-- name: Usergems Scopes
+- name: UserGems Scopes
   scope_count: 1
   slug: usergems-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 72.3
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.29
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 82.5
     catalog_earned_first_party: 24.0
     catalog_gap: 32.5
@@ -501,12 +532,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 73.3
+    contract_quality: 75.1
     developer_ergonomics: 60.1
     discoverability: 75.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -514,7 +545,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 72.3
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -531,8 +562,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -540,19 +571,19 @@ score:
 screenshot: https://apis.io/screenshots/usergems/usergems-2026-06-20T200715.png
 security:
 - kind: authentication
-  name: Usergems Authentication
+  name: UserGems Authentication
   slug: usergems-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Usergems Domain Security
+  name: UserGems Domain Security
   slug: usergems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Usergems Vulnerability Disclosure
+  name: UserGems Vulnerability Disclosure
   slug: usergems-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Usergems Trust Center
+  name: UserGems Trust Center
   slug: usergems-trust-center
   summary_line: SOC 2 Type II, GDPR, CCPA, EU AI Act (limited risk)
 skill_count: 3

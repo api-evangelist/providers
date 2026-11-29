@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Control Plane API manages clusters (create / modify / suspend), users, roles, backups, alerts, metrics, and billing. Authentication is Bearer with a Zilliz API key.
@@ -50,16 +54,49 @@ apis:
   baseurl_source: declared
   description: 'Control plane: cloud and region discovery.'
   name: Zilliz Cloud Providers API
+  phrasing_intents:
+  - id: listClouds
+    intent: List supported cloud providers and regions
+    question: Which cloud providers and regions can I deploy a Zilliz cluster into?
+  phrasing_ops: 1
   slug: zilliz-cloud-providers-api
 - baseURL: https://api.cloud.zilliz.com/v2
   baseurl_source: declared
   description: 'Control plane: cluster lifecycle management.'
   name: Zilliz Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List clusters
+    question: Which Zilliz clusters do I have in my project?
+  - id: createServerlessCluster
+    intent: Create a serverless cluster
+    question: How do I create a serverless cluster?
+  - id: createDedicatedCluster
+    intent: Create a dedicated cluster
+    question: How do I create a dedicated cluster?
+  - id: describeCluster
+    intent: Describe a cluster
+    question: What is the status of a specific cluster?
+  - id: dropCluster
+    intent: Delete a cluster
+    question: How do I delete a cluster?
+  - id: suspendCluster
+    intent: Suspend a cluster
+    question: How do I suspend a cluster to save costs?
+  - id: resumeCluster
+    intent: Resume a suspended cluster
+    question: How do I resume a suspended cluster?
+  phrasing_ops: 7
   slug: zilliz-clusters-api
 - baseURL: https://api.cloud.zilliz.com/v2
   baseurl_source: declared
   description: 'Data plane: vector collection operations.'
   name: Zilliz Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List vector collections in a cluster
+    question: Which vector collections exist in my Zilliz Cloud cluster?
+  phrasing_ops: 1
   slug: zilliz-collections-api
 artifact_total: 14
 collections:
@@ -135,6 +172,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.zilliz.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/zilliz/compliance/zilliz-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zilliz-compliance.yml
 created: '2026-05-08'
 description: Zilliz Cloud is the managed vector database service built by the Milvus maintainers. It exposes a Control Plane API for cluster management and a Data Plane API for vector operations. Offers Serverless, Dedicated, and BYOC plans.
 finops:
@@ -151,18 +193,18 @@ modified: '2026-10-06'
 name: Zilliz
 nav: Providers
 network: true
-overview: 'Zilliz publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cloud Providers API, Clusters API, Collections API, and 2 more. Tagged areas include Vector Search, Artificial Intelligence, Cloud, Milvus, and Managed.
+overview: 'Zilliz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Cloud Providers API, Clusters API, Collections API, and 2 more. Tagged areas include Vector Search, Artificial Intelligence, Cloud, Milvus, and Managed.
 
 
   The Zilliz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zilliz''s developer surface includes engineering blog, developer portal, pricing, and 11 more developer resources.'
+  Zilliz''s developer surface includes engineering blog, developer portal, pricing, and 12 more developer resources.'
 plans:
 - name: Zilliz Plans Pricing
   plan_count: 1
   slug: zilliz-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Zilliz Rate Limits
@@ -182,9 +224,26 @@ rules:
   slug: zilliz-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.23
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -192,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 46.5
+    contract_quality: 52.7
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 32.4
+    operational_transparency: 9.5
+  previous_composite: 33.2
   provenance:
     contracts:
       callable: 100.0
@@ -210,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

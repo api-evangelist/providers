@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -161,6 +165,36 @@ common:
   title: ''
   type: Forge
   url: https://forgeglobal.com/glytec_stock/
+- group: commercial
+  href: https://artifacts.apis.io/glytec/terms/glytec-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glytec-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glytec/privacy/glytec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glytec-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/glytec/deprecation/glytec-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/glytec-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glytec/compliance/glytec-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/glytec-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/glytec/eligibility/glytec-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glytec-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/glytec/data-license/glytec-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glytec-data-license.yml
 created: '2026-08-04'
 description: 'Glytec is a healthcare software company, founded in 2006, that builds GlytecOne — a cloud-based enterprise glycemic and insulin management platform used by 400+ hospitals and health systems in the United States. Its core product, Glucommander, is an FDA-cleared Class II Software as a Medical Device that computes personalized IV and subcutaneous insulin dosing recommendations for adult and pediatric (ages 2-17) patients from real-time and historical glucose data and returns them into the clinician''s workflow for review. The platform also includes Command Center, performance insights and analytics, population health, and CMS/eCQM reporting for the CMS816 severe hypoglycemia and CMS871 severe hyperglycemia hospital harm measures. Glytec publishes no public developer API or machine-readable specification: integration is delivered under contract as bi-directional HL7 interfaces plus single sign-on clinical decision support into Epic, Oracle Health (Cerner) and MEDITECH, with a
   Glucommander listing in the Epic Showroom. The platform is maintained in compliance with HIPAA and is HITRUST CSF certified.'
@@ -173,13 +207,24 @@ network: true
 overview: 'Glytec is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health IT, Clinical Decision Support, and Diabetes.
 
 
-  Glytec''s developer surface includes support, FAQ, engineering blog, and 26 more developer resources.'
-random_paper: 0
+  Glytec''s developer surface includes support, FAQ, engineering blog, and 32 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 21.7
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 12.1
+      score: 25.0
+      weight: 0.15
+    base: 22.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.46
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -187,13 +232,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 21.7
+    discoverability: 58.9
+    operational_transparency: 11.9
+  previous_composite: 24.5
   provenance:
     conformance: first-party
   regulatory:
@@ -205,9 +250,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -231,7 +276,7 @@ tags:
 - Clinical Decision Support
 - Diabetes
 - Insulin Management
-- glycemic-management
+- Glycemic Management
 - Hospitals
 - EHR Integration
 - HL7

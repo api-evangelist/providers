@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 56
   human_in_the_loop: 3
-  name: Allquiet Agentic Access
-  operation_count: 34
+  name: All Quiet Agentic Access
+  operation_count: 138
   slug: allquiet-agentic-access
-  summary_line: 34 operations · 21 acting · 3 human-in-the-loop
+  summary_line: 138 operations · 56 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://allquiet.app/api/public/v1
@@ -397,12 +401,17 @@ common:
   title: ''
   type: Blog
   url: https://allquiet.app/blog/feed.xml
+- group: other
+  href: https://artifacts.apis.io/allquiet/compliance/allquiet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allquiet-compliance.yml
 created: '2026-06-21'
 description: All Quiet is a lean, SRE-first incident management and on-call alerting platform for engineering teams. Its Public REST API (US and EU regions, API-key authenticated) lets teams programmatically create and manage incidents, configure inbound and outbound integrations, manage teams and escalation schedules, and read who is on call.
 finops:
 - has_sources: true
   method: generated
-  name: Allquiet Finops
+  name: All Quiet Finops
   primary_unit: ''
   service_category: Management and Governance
   slug: allquiet-finops
@@ -413,21 +422,21 @@ modified: '2026-06-21'
 name: All Quiet
 nav: Providers
 network: true
-overview: 'All Quiet publishes 53 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Log Resource Search API, Auth Resource API, Inbound Integration Maintenance Window Resource API, and 50 more. Tagged areas include Incident Management, On-Call, Alerting, Incident Response, and DevOps.
+overview: 'All Quiet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 53 APIs, including Audit Log Resource Search API, Auth Resource API, Inbound Integration Maintenance Window Resource API, and 50 more. Tagged areas include Incident Management, On-Call, Alerting, Incident Response, and DevOps.
 
 
   The All Quiet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  All Quiet''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  All Quiet''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Allquiet Plans Pricing
+- name: All Quiet Plans Pricing
   plan_count: 4
   slug: allquiet-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Allquiet Rate Limits
+  name: All Quiet Rate Limits
   slug: allquiet-rate-limits
 rules:
 - authorship: generated
@@ -444,23 +453,40 @@ rules:
   slug: allquiet-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.9
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -473,9 +499,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -483,15 +509,15 @@ score:
 screenshot: https://apis.io/screenshots/allquiet/allquiet-2026-07-25T195712.png
 security:
 - kind: authentication
-  name: Allquiet Authentication
+  name: All Quiet Authentication
   slug: allquiet-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Allquiet Domain Security
+  name: All Quiet Domain Security
   slug: allquiet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Allquiet Trust Center
+  name: All Quiet Trust Center
   slug: allquiet-trust-center
   summary_line: ISO 27001, GDPR
 slug: allquiet

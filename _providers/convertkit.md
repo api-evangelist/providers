@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,21 +41,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.4
-  scored_at: '2026-11-06'
+  score: 66.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 39
+- acting_count: 40
   human_in_the_loop: 0
-  name: Convertkit Agentic Access
-  operation_count: 72
+  name: Kit Agentic Access
+  operation_count: 77
   slug: convertkit-agentic-access
-  summary_line: 72 operations · 39 acting
+  summary_line: 77 operations · 40 acting
 api_count: 2
 apis:
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Accounts API from Kit — 5 operation(s) for accounts.
   name: Kit Accounts API
   phrasing_intents:
@@ -76,8 +80,8 @@ apis:
     question: How many subscribers did I gain and lose over the last 90 days?
   phrasing_ops: 6
   slug: convertkit-accounts-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Broadcasts API from Kit — 5 operation(s) for broadcasts.
   name: Kit Broadcasts API
   phrasing_intents:
@@ -107,8 +111,8 @@ apis:
     question: How do I change the subject or content of a broadcast I already drafted?
   phrasing_ops: 8
   slug: convertkit-broadcasts-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Custom Fields API from Kit — 4 operation(s) for custom fields.
   name: Kit Custom Fields API
   phrasing_intents:
@@ -132,8 +136,8 @@ apis:
     question: Can I rename an existing custom field without losing subscriber data?
   phrasing_ops: 6
   slug: convertkit-custom-fields-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Email Templates API from Kit — 1 operation(s) for email templates.
   name: Kit Email Templates API
   phrasing_intents:
@@ -142,8 +146,8 @@ apis:
     question: Which email templates are available on my account?
   phrasing_ops: 1
   slug: convertkit-email-templates-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Forms API from Kit — 4 operation(s) for forms.
   name: Kit Forms API
   phrasing_intents:
@@ -164,8 +168,8 @@ apis:
     question: Can I add a subscriber to a form when I only have their subscriber id?
   phrasing_ops: 5
   slug: convertkit-forms-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Posts API from Kit — 2 operation(s) for posts.
   name: Kit Posts API
   phrasing_intents:
@@ -177,8 +181,8 @@ apis:
     question: How do I fetch one specific newsletter post by its id?
   phrasing_ops: 2
   slug: convertkit-posts-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Purchases API from Kit — 2 operation(s) for purchases.
   name: Kit Purchases API
   phrasing_intents:
@@ -193,8 +197,8 @@ apis:
     question: Can I look up the details of one specific purchase?
   phrasing_ops: 3
   slug: convertkit-purchases-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Segments API from Kit — 1 operation(s) for segments.
   name: Kit Segments API
   phrasing_intents:
@@ -203,8 +207,8 @@ apis:
     question: Which subscriber segments have I set up?
   phrasing_ops: 1
   slug: convertkit-segments-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Sequence Emails API from Kit — 2 operation(s) for sequence emails.
   name: Kit Sequence Emails API
   phrasing_intents:
@@ -225,8 +229,8 @@ apis:
     question: How do I publish a draft email inside a sequence?
   phrasing_ops: 5
   slug: convertkit-sequence-emails-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Sequences API from Kit — 4 operation(s) for sequences.
   name: Kit Sequences API
   phrasing_intents:
@@ -256,8 +260,8 @@ apis:
     question: Can I enroll a subscriber in a sequence using their subscriber id instead of email?
   phrasing_ops: 8
   slug: convertkit-sequences-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Snippets API from Kit — 2 operation(s) for snippets.
   name: Kit Snippets API
   phrasing_intents:
@@ -275,8 +279,8 @@ apis:
     question: How do I change the text of an existing snippet?
   phrasing_ops: 4
   slug: convertkit-snippets-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Subscribers API from Kit — 7 operation(s) for subscribers.
   name: Kit Subscribers API
   phrasing_intents:
@@ -306,8 +310,8 @@ apis:
     question: How engaged is a specific subscriber with my emails?
   phrasing_ops: 9
   slug: convertkit-subscribers-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Tags API from Kit — 6 operation(s) for tags.
   name: Kit Tags API
   phrasing_intents:
@@ -337,8 +341,8 @@ apis:
     question: Who has a particular tag applied?
   phrasing_ops: 11
   slug: convertkit-tags-api
-- baseURL: https://api.kit.com/v4
-  baseurl_source: declared
+- baseURL: https://api.kit.com
+  baseurl_source: contract
   description: The Webhooks API from Kit — 2 operation(s) for webhooks.
   name: Kit Webhooks API
   phrasing_intents:
@@ -1069,6 +1073,41 @@ common:
   title: ''
   type: Contact
   url: mailto:help@kit.com
+- group: commercial
+  href: https://artifacts.apis.io/convertkit/terms/convertkit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/convertkit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/convertkit/privacy/convertkit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/convertkit-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/convertkit/deprecation/convertkit-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/convertkit-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/convertkit/compliance/convertkit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/convertkit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/convertkit/eligibility/convertkit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/convertkit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/convertkit/ai-preferences/convertkit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/convertkit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/convertkit/data-license/convertkit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/convertkit-data-license.yml
 created: '2026-06-13'
 description: Kit (formerly ConvertKit) is a creator email marketing platform whose REST API v4 covers subscribers, tags, custom fields, forms and landing pages, sequences, broadcasts, snippets, posts, purchases, segments and webhooks across 72 operations on https://api.kit.com/v4. It authenticates with an X-Kit-Api-Key header for personal automation or OAuth 2.0 (PKCE, dynamic client registration, rotating single-use refresh tokens) for apps published to the Kit App Store, and uses cursor-based pagination, an OAuth-only bulk namespace with async callbacks, and eventually-consistent list reads. Kit also runs two remote MCP servers - an OAuth-gated one that acts on a creator's account and an anonymous read-only documentation server - publishes an A2A agent card and an Agent Skill from its developer docs host, and ships llms.txt. Its only first-party API client is a PHP SDK.
 examples:
@@ -1291,7 +1330,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Convertkit Finops
+  name: Kit Finops
   primary_unit: ''
   service_category: ''
   slug: convertkit-finops
@@ -1627,21 +1666,21 @@ modified: '2026-08-13'
 name: Kit
 nav: Providers
 network: true
-overview: 'Kit publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Broadcasts API, Custom Fields API, and 13 more. Tagged areas include Email Marketing, Creator Economy, Subscribers, Automation, and Newsletters.
+overview: 'Kit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Broadcasts API, Custom Fields API, and 13 more. Tagged areas include Email Marketing, Creator Economy, Subscribers, Automation, and Newsletters.
 
 
   The Kit catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Kit''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 125 more developer resources.'
+  Kit''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 132 more developer resources.'
 plans:
-- name: Convertkit Plans Pricing
+- name: Kit Plans Pricing
   plan_count: 3
   slug: convertkit-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 3
-  name: Convertkit Rate Limits
+  name: Kit Rate Limits
   slug: convertkit-rate-limits
 rules:
 - authorship: generated
@@ -1668,29 +1707,52 @@ rules:
     warn: 2
   slug: convertkit-rules
 scopes:
-- name: Convertkit Scopes
+- name: Kit Scopes
   scope_count: 3
   slug: convertkit-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.6
+  composite: 81.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 77.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.14
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 50
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 76.4
+    contract_quality: 79.4
     developer_ergonomics: 71.4
-    discoverability: 75.8
-    operational_transparency: 92.1
-  previous_composite: 79.7
+    discoverability: 76.7
+    operational_transparency: 95.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 81.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1707,8 +1769,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1716,19 +1778,19 @@ score:
 screenshot: https://apis.io/screenshots/convertkit/convertkit-2026-06-20T175000.png
 security:
 - kind: authentication
-  name: Convertkit Authentication
+  name: Kit Authentication
   slug: convertkit-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Convertkit Domain Security
+  name: Kit Domain Security
   slug: convertkit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Convertkit Vulnerability Disclosure
+  name: Kit Vulnerability Disclosure
   slug: convertkit-vulnerability-disclosure
   summary_line: Bugcrowd
 - kind: trust-center
-  name: Convertkit Trust Center
+  name: Kit Trust Center
   slug: convertkit-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27018, GDPR
 skill_count: 5

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for institutional custody (Taurus-PROTECT) and tokenization / digital asset issuance (Taurus-CAPITAL). Bearer + HMAC request signing, versioned under /api/rest/v1/, cursor-based pagination, g
@@ -170,6 +174,11 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/taurus_hq
+- group: other
+  href: https://artifacts.apis.io/taurus/compliance/taurus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/taurus-compliance.yml
 created: '2026-07-17'
 description: 'Taurus SA (Taurus HQ) is a Geneva-based digital asset infrastructure provider for banks and financial institutions. Its platform spans four institutional products exposed through APIs: Taurus-PROTECT (bank-grade custody of cryptocurrencies, digital assets, and private keys secured in FIPS 140-2 Level 3 HSMs), Taurus-CAPITAL (issuance and lifecycle management of tokenized securities and digital assets), Taurus-EXPLORER (blockchain node and indexing services across dozens of protocols), and Taurus-PRIME (institutional trading connectivity with deep liquidity via REST and FIX). The Taurus-PROTECT REST API (versioned /api/rest/v1/) uses bearer plus HMAC request signing, cursor-based pagination, and governance rules enforced by digital signatures, with first-party Java, Go, Python, and TypeScript SDKs, OIDC/SAML SSO, and SCIM provisioning.'
 image: https://taurushq.com/img/brand@2x.png
@@ -184,26 +193,37 @@ overview: 'Taurus is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Taurus catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Taurus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 20 more developer resources.'
-random_paper: 4
+  Taurus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 21 more developer resources.'
+random_paper: 0
 score:
   band: developing
-  composite: 39.5
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.9
+      facet: regulatory
+      mean: 20.6
+      score: 33.3
+      weight: 0.15
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.78
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 78.6
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -212,7 +232,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 33.1
+  previous_composite: 39.8
   provenance:
     conformance: first-party
   regulatory:
@@ -221,9 +241,9 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

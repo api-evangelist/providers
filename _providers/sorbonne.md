@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Sorbonne University's federated login, published as a signed SAML 2.0 EntityDescriptor at https://auth.id.sorbonne-universite.fr/saml/metadata (HTTP 200, application/xml, 11,704 bytes). Declares HTTP-
@@ -144,6 +148,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/sorbonne/terms/sorbonne-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sorbonne-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sorbonne/privacy/sorbonne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sorbonne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sorbonne/eligibility/sorbonne-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sorbonne-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sorbonne/data-license/sorbonne-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sorbonne-data-license.yml
 created: '2026-06-03'
 description: 'Sorbonne University (Sorbonne Universite) is a public research university in Paris, France, formed in 2018 from the merger of Paris-Sorbonne and Pierre et Marie Curie universities, serving roughly 53,000 students across faculties of Arts & Humanities, Health Sciences, and Science & Engineering. It operates no central developer portal, no open-data portal, and no institution-operated REST API, and this profile says so rather than padding the gap. What it does operate, and self-publish, is a complete machine-readable SAML 2.0 identity federation contract. The identity provider at auth.id.sorbonne-universite.fr serves a signed EntityDescriptor at a dereferenceable entityID, is registered in the RENATER federation with the REFEDS Research & Scholarship entity category and a SIRTFI assurance certification, and reaches the world through eduGAIN. Operator was settled by IP ownership rather than hostname: it CNAMEs to llng.sorbonne-universite.fr and resolves into FR-UPMC-NET, the university''s
   own RIPE allocation at 4 Place Jussieu, behind an organization-validated GEANT TCS certificate issued to O=SORBONNE UNIVERSITE, running self-hosted LemonLDAP::NG. Three further RENATER service providers — including the 4EU+ virtual campus platform and a federated-wifi portal — sit on the university''s own production estate. SAML is therefore Sorbonne''s only institution-operated education-regime conformance, and Shibboleth is deliberately not claimed: the stack is LemonLDAP::NG and SimpleSAMLphp, not Shibboleth. Everything else that looks like a Sorbonne API is a national or commercial platform on which the university holds an account, and is recorded here as a tenant relationship rather than as a Sorbonne contract: the HAL open archive and its OAI-PMH and Solr search endpoints are CCSD''s (CNRS), the sorbonne-univ research-data collection runs on Recherche Data Gouv''s Dataverse with DOIs minted under Recherche Data Gouv''s DataCite account, and library discovery is Ex Libris Primo/Alma.
@@ -151,7 +175,7 @@ description: 'Sorbonne University (Sorbonne Universite) is a public research uni
 finops:
 - has_sources: true
   method: generated
-  name: Sorbonne Finops
+  name: Sorbonne University Finops
   primary_unit: ''
   service_category: Education
   slug: sorbonne-finops
@@ -173,21 +197,32 @@ overview: 'Sorbonne University is listed with 5 APIs on the [APIs.io](https://ap
   The Sorbonne University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Sorbonne University''s developer surface includes support, engineering blog, GitHub presence, and 17 more developer resources.'
+  Sorbonne University''s developer surface includes support, engineering blog, GitHub presence, and 21 more developer resources.'
 plans:
-- name: Sorbonne Plans Pricing
+- name: Sorbonne University Plans Pricing
   plan_count: 2
   slug: sorbonne-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Sorbonne Rate Limits
+  name: Sorbonne University Rate Limits
   slug: sorbonne-rate-limits
 score:
   band: emerging
-  composite: 21.6
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 23.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.96
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -195,12 +230,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 0.0
-    contract_quality: 18.0
+    contract_quality: 21.2
     developer_ergonomics: 16.7
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -209,7 +244,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 21.6
+  previous_composite: 23.0
   provenance:
     conformance: first-party
   regulatory:
@@ -217,9 +252,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -228,7 +263,7 @@ score:
 screenshot: https://apis.io/screenshots/sorbonne/sorbonne-2026-06-20T194214.png
 security:
 - kind: domain-security
-  name: Sorbonne Domain Security
+  name: Sorbonne University Domain Security
   slug: sorbonne-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: sorbonne

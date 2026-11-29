@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -161,7 +165,7 @@ modified: '2026-05-19'
 name: National Renewable Energy Laboratory
 nav: Providers
 network: true
-overview: 'National Renewable Energy Laboratory publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alt Fuel Stations API, Pvwatts API, Solar API, and 5 more. Tagged areas include Energy, Renewable Energy, Federal Government, Climate, and Research.
+overview: 'National Renewable Energy Laboratory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Alt Fuel Stations API, Pvwatts API, Solar API, and 5 more. Tagged areas include Energy, Renewable Energy, Federal Government, Climate, and Research.
 
 
   The National Renewable Energy Laboratory catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -172,7 +176,7 @@ plans:
 - name: National Renewable Energy Laboratory Plans Pricing
   plan_count: 2
   slug: national-renewable-energy-laboratory-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: National Renewable Energy Laboratory Rate Limits
@@ -192,7 +196,18 @@ rules:
   slug: national-renewable-energy-laboratory-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 13.2
+      score: 4.9
+      weight: 0.15
+    base: 29.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.19
   coverage:
     artifact_dirs: 13
     catalog_earned: 46.5
@@ -202,18 +217,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 41.9
+    contract_quality: 45.7
     developer_ergonomics: 26.2
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.8
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     contracts:
@@ -227,8 +242,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

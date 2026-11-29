@@ -1,55 +1,56 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 16
   human_in_the_loop: 0
   name: Google Blogger Agentic Access
-  operation_count: 16
+  operation_count: 33
   slug: google-blogger-agentic-access
-  summary_line: 16 operations · 6 acting
-api_count: 1
+  summary_line: 33 operations · 16 acting
+api_count: 8
 apis:
 - baseURL: https://www.googleapis.com/blogger/v3
   baseurl_source: declared
@@ -61,7 +62,37 @@ apis:
   description: The Users API from Google Blogger — 2 operation(s) for users.
   name: Google Blogger Users API
   slug: google-blogger-users-api
-artifact_total: 16
+- baseURL: https://blogger.googleapis.com
+  baseurl_source: declared
+  description: The Comments API from Google Blogger — 6 operation(s) for comments.
+  name: Google Blogger Comments API
+  slug: google-blogger-comments-api
+- baseURL: https://blogger.googleapis.com
+  baseurl_source: declared
+  description: The Pages API from Google Blogger — 4 operation(s) for pages.
+  name: Google Blogger Pages API
+  slug: google-blogger-pages-api
+- baseURL: https://blogger.googleapis.com
+  baseurl_source: declared
+  description: The Posts API from Google Blogger — 6 operation(s) for posts.
+  name: Google Blogger Posts API
+  slug: google-blogger-posts-api
+- baseURL: https://blogger.googleapis.com
+  baseurl_source: declared
+  description: The Blogger Blog User Infos API from Google Blogger — 1 operation(s) for blogger blog user infos.
+  name: Google Blogger Blogger Blog User Infos API
+  slug: google-blogger-blog-user-infos-api
+- baseURL: https://blogger.googleapis.com
+  baseurl_source: declared
+  description: The Blogger Page Views API from Google Blogger — 1 operation(s) for blogger page views.
+  name: Google Blogger Blogger Page Views API
+  slug: google-blogger-page-views-api
+- baseURL: https://blogger.googleapis.com
+  baseurl_source: declared
+  description: The Blogger Post User Infos API from Google Blogger — 2 operation(s) for blogger post user infos.
+  name: Google Blogger Blogger Post User Infos API
+  slug: google-blogger-post-user-infos-api
+artifact_total: 24
 collections:
 - collection_type: open
   name: Google Blogger API
@@ -73,16 +104,101 @@ collections:
   name: Google Blogger Blogs Users API
   slug: open-google-blogger-users-api
 common:
-- group: commercial
-  href: https://artifacts.apis.io/google-blogger/plans/google-blogger-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/conventions/google-blogger-conventions.yml
   title: ''
-  type: Plans
-  url: plans/google-blogger-plans-pricing.yml
+  type: Conventions
+  url: conventions/google-blogger-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/google-blogger/llms/google-blogger-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-blogger-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-blogger/well-known/google-blogger-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-blogger-security.txt
+- group: design
+  href: https://artifacts.apis.io/google-blogger/rules/google-blogger-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-blogger-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/rules/google-blogger-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-blogger-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/json-ld/google-blogger-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-blogger-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-blogger/vocabulary/google-blogger-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-blogger-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/data-model/google-blogger-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-blogger-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/lifecycle/google-blogger-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-blogger-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/errors/google-blogger-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-blogger-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-blogger/conformance/google-blogger-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-blogger-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-blogger/well-known/google-blogger-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-blogger-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-blogger/hosts/google-blogger-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-blogger-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-blogger/packages/google-blogger-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-blogger-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-blogger/packages/google-blogger-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-blogger-packages.yml
 - group: operate
-  href: https://artifacts.apis.io/google-blogger/rate-limits/google-blogger-rate-limits.yml
   title: ''
-  type: RateLimits
-  url: rate-limits/google-blogger-rate-limits.yml
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S86639944:1794444120844644
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.googleblog.com/
 - group: commercial
   href: https://artifacts.apis.io/google-blogger/finops/google-blogger-finops.yml
   title: ''
@@ -92,6 +208,22 @@ common:
   title: ''
   type: Website
   url: https://www.google.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/blogger
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.google.com/blogger/docs/3.0/reference
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developers.google.com/blogger/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
 - group: agent
   href: https://artifacts.apis.io/google-blogger/agentic-access/google-blogger-agentic-access.yml
   title: ''
@@ -125,10 +257,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://developers.google.com/blogger/docs/3.0/getting_started
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://developers.google.com/blogger/docs/3.0/using
 - group: design
   href: https://artifacts.apis.io/google-blogger/json-ld/blogger.jsonld
   title: ''
@@ -154,25 +282,29 @@ jsonld:
   name: Blogger Context
   property_count: 3
   slug: blogger
+- class_count: 19
+  name: Google Blogger Context
+  property_count: 44
+  slug: google-blogger-context
 layout: provider
 modified: '2026-05-19'
 name: Google Blogger
 nav: Providers
 network: true
-overview: 'Google Blogger publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Blogs API and Users API. Tagged areas include Blogging, CMS, Comments, Google, and Pages.
+overview: 'Google Blogger is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Blogs API, Users API, Comments API, and 5 more. Tagged areas include Blogging, CMS, Comments, Google, and Pages.
 
 
-  The Google Blogger catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Blogger catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Blogger''s developer surface includes authentication, getting-started guide, pricing, and 10 more developer resources.'
+  Google Blogger''s developer surface includes support, sandbox, documentation, API reference, authentication, getting-started guide, and 28 more developer resources.'
 plans:
 - name: Google Blogger Plans Pricing
-  plan_count: 3
+  plan_count: 0
   slug: google-blogger-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
-- limit_count: 5
+- limit_count: 0
   name: Google Blogger Rate Limits
   slug: google-blogger-rate-limits
 rules:
@@ -187,45 +319,76 @@ rules:
     info: 2
     warn: 3
   slug: google-blogger-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Google Blogger API Rules
+  rule_count: 59
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-blogger-rules
 scopes:
 - name: Google Blogger Scopes
   scope_count: 2
   slug: google-blogger-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 34.8
+  band: developing
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.88
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 59.7
+    artifact_dirs: 32
+    catalog_earned: 62.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.4
+    catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 57.2
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 34.8
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 74.7
+    developer_ergonomics: 69.0
+    discoverability: 89.3
+    operational_transparency: 9.5
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 91.7
+      total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

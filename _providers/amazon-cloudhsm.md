@@ -6,6 +6,8 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,30 +16,41 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
-api_count: 6
+  score: 34.4
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 28
+  human_in_the_loop: 0
+  name: Amazon CloudHSM Agentic Access
+  operation_count: 36
+  slug: amazon-cloudhsm-agentic-access
+  summary_line: 36 operations · 28 acting
+api_count: 9
 apis:
 - description: API for creating and managing CloudHSM clusters and HSM instances for dedicated hardware-based cryptographic key management.
   name: Amazon CloudHSM API
@@ -67,8 +80,94 @@ apis:
   description: The Cloudhsm Tag API from Amazon CloudHSM — 3 operation(s) for cloudhsm tag.
   name: Amazon CloudHSM Cloudhsm Tag API
   slug: amazon-cloudhsm-tag-api
-artifact_total: 25
+- baseURL: https://cloudhsm.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Cloudhsm Backup API from Amazon CloudHSM — 3 operation(s) for cloudhsm backup.
+  name: Amazon CloudHSM Cloudhsm Backup API
+  slug: amazon-cloudhsm-backup-api
+- baseURL: https://cloudhsm.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Cloudhsm Cluster API from Amazon CloudHSM — 4 operation(s) for cloudhsm cluster.
+  name: Amazon CloudHSM Cloudhsm Cluster API
+  slug: amazon-cloudhsm-cluster-api
+- baseURL: https://cloudhsm.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Cloudhsm Resource Policy API from Amazon CloudHSM — 3 operation(s) for cloudhsm resource policy.
+  name: Amazon CloudHSM Cloudhsm Resource Policy API
+  slug: amazon-cloudhsm-resource-policy-api
+artifact_total: 81
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-cloudhsm/agentic-access/amazon-cloudhsm-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/amazon-cloudhsm-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-cloudhsm/rate-limits/amazon-cloudhsm-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-cloudhsm-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudhsm/rules/amazon-cloudhsm-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloudhsm-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudhsm/rules/amazon-cloudhsm-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloudhsm-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudhsm/json-ld/amazon-cloudhsm-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-cloudhsm-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudhsm/vocabulary/amazon-cloudhsm-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-cloudhsm-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudhsm/data-model/amazon-cloudhsm-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-cloudhsm-data-model.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudhsm/hosts/amazon-cloudhsm-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-cloudhsm-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudhsm/vendors/amazon-cloudhsm-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-cloudhsm-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cloudhsm/packages/amazon-cloudhsm-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-cloudhsm-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: auth
+  href: https://artifacts.apis.io/amazon-cloudhsm/authentication/amazon-cloudhsm-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-cloudhsm-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amazon-cloudhsm/capabilities/amazon-cloudhsm-capability-edges.yml
   title: ''
@@ -199,6 +298,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-cloudhsm-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloudhsm/terms/amazon-cloudhsm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-cloudhsm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudhsm/privacy/amazon-cloudhsm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-cloudhsm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudhsm/compliance/amazon-cloudhsm-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-cloudhsm-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudhsm/eligibility/amazon-cloudhsm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-cloudhsm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-cloudhsm/ai-preferences/amazon-cloudhsm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-cloudhsm-ai-preferences.yml
 created: '2026-03-16'
 description: AWS CloudHSM is a cloud-based hardware security module (HSM) that enables you to manage cryptographic keys on dedicated FIPS 140-2 Level 3 validated, single-tenant HSM instances running within your own VPC for regulatory compliance and data security.
 features:
@@ -224,20 +348,186 @@ integrations:
   name: AWS IAM
 - description: Audit HSM management API calls via CloudTrail.
   name: AWS CloudTrail
+json_schemas:
+- name: AddTagsToResourceRequest
+  property_count: 2
+  slug: amazon-cloudhsm-add-tags-to-resource-request
+- name: CopyBackupToRegionRequest
+  property_count: 3
+  slug: amazon-cloudhsm-copy-backup-to-region-request
+- name: CreateClusterRequest
+  property_count: 7
+  slug: amazon-cloudhsm-create-cluster-request
+- name: CreateClusterResponse
+  property_count: 1
+  slug: amazon-cloudhsm-create-cluster-response
+- name: CreateHsmRequest
+  property_count: 8
+  slug: amazon-cloudhsm-create-hsm-request
+- name: CreateLunaClientRequest
+  property_count: 2
+  slug: amazon-cloudhsm-create-luna-client-request
+- name: DeleteBackupRequest
+  property_count: 1
+  slug: amazon-cloudhsm-delete-backup-request
+- name: DeleteBackupResponse
+  property_count: 1
+  slug: amazon-cloudhsm-delete-backup-response
+- name: DeleteClusterRequest
+  property_count: 1
+  slug: amazon-cloudhsm-delete-cluster-request
+- name: DeleteHapgRequest
+  property_count: 1
+  slug: amazon-cloudhsm-delete-hapg-request
+- name: DeleteResourcePolicyRequest
+  property_count: 1
+  slug: amazon-cloudhsm-delete-resource-policy-request
+- name: DeleteResourcePolicyResponse
+  property_count: 2
+  slug: amazon-cloudhsm-delete-resource-policy-response
+- name: DescribeBackupsRequest
+  property_count: 5
+  slug: amazon-cloudhsm-describe-backups-request
+- name: DescribeBackupsResponse
+  property_count: 2
+  slug: amazon-cloudhsm-describe-backups-response
+- name: DescribeClustersRequest
+  property_count: 3
+  slug: amazon-cloudhsm-describe-clusters-request
+- name: DescribeClustersResponse
+  property_count: 2
+  slug: amazon-cloudhsm-describe-clusters-response
+- name: DescribeHapgRequest
+  property_count: 1
+  slug: amazon-cloudhsm-describe-hapg-request
+- name: DescribeHapgResponse
+  property_count: 9
+  slug: amazon-cloudhsm-describe-hapg-response
+- name: DescribeHsmRequest
+  property_count: 2
+  slug: amazon-cloudhsm-describe-hsm-request
+- name: DescribeHsmResponse
+  property_count: 21
+  slug: amazon-cloudhsm-describe-hsm-response
+- name: DescribeLunaClientRequest
+  property_count: 2
+  slug: amazon-cloudhsm-describe-luna-client-request
+- name: DescribeLunaClientResponse
+  property_count: 5
+  slug: amazon-cloudhsm-describe-luna-client-response
+- name: GetConfigRequest
+  property_count: 3
+  slug: amazon-cloudhsm-get-config-request
+- name: GetResourcePolicyRequest
+  property_count: 1
+  slug: amazon-cloudhsm-get-resource-policy-request
+- name: GetResourcePolicyResponse
+  property_count: 1
+  slug: amazon-cloudhsm-get-resource-policy-response
+- name: InitializeClusterRequest
+  property_count: 3
+  slug: amazon-cloudhsm-initialize-cluster-request
+- name: InitializeClusterResponse
+  property_count: 2
+  slug: amazon-cloudhsm-initialize-cluster-response
+- name: ListHapgsRequest
+  property_count: 1
+  slug: amazon-cloudhsm-list-hapgs-request
+- name: ListHapgsResponse
+  property_count: 2
+  slug: amazon-cloudhsm-list-hapgs-response
+- name: ListHsmsRequest
+  property_count: 1
+  slug: amazon-cloudhsm-list-hsms-request
+- name: ListHsmsResponse
+  property_count: 2
+  slug: amazon-cloudhsm-list-hsms-response
+- name: ListLunaClientsRequest
+  property_count: 1
+  slug: amazon-cloudhsm-list-luna-clients-request
+- name: ListLunaClientsResponse
+  property_count: 2
+  slug: amazon-cloudhsm-list-luna-clients-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-cloudhsm-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-cloudhsm-list-tags-for-resource-response
+- name: ListTagsRequest
+  property_count: 3
+  slug: amazon-cloudhsm-list-tags-request
+- name: ListTagsResponse
+  property_count: 2
+  slug: amazon-cloudhsm-list-tags-response
+- name: ModifyBackupAttributesRequest
+  property_count: 2
+  slug: amazon-cloudhsm-modify-backup-attributes-request
+- name: ModifyClusterRequest
+  property_count: 3
+  slug: amazon-cloudhsm-modify-cluster-request
+- name: ModifyHapgRequest
+  property_count: 3
+  slug: amazon-cloudhsm-modify-hapg-request
+- name: ModifyHsmRequest
+  property_count: 6
+  slug: amazon-cloudhsm-modify-hsm-request
+- name: ModifyLunaClientRequest
+  property_count: 2
+  slug: amazon-cloudhsm-modify-luna-client-request
+- name: PutResourcePolicyRequest
+  property_count: 2
+  slug: amazon-cloudhsm-put-resource-policy-request
+- name: PutResourcePolicyResponse
+  property_count: 2
+  slug: amazon-cloudhsm-put-resource-policy-response
+- name: RemoveTagsFromResourceRequest
+  property_count: 2
+  slug: amazon-cloudhsm-remove-tags-from-resource-request
+- name: RestoreBackupRequest
+  property_count: 1
+  slug: amazon-cloudhsm-restore-backup-request
+- name: RestoreBackupResponse
+  property_count: 1
+  slug: amazon-cloudhsm-restore-backup-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-cloudhsm-untag-resource-request
+jsonld:
+- class_count: 79
+  name: Amazon Cloudhsm Context
+  property_count: 97
+  slug: amazon-cloudhsm-context
 layout: provider
 modified: '2026-06-20'
 name: Amazon CloudHSM
 nav: Providers
 network: true
-overview: 'Amazon CloudHSM is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Cloudhsm Hapg API, Cloudhsm Hsm API, Cloudhsm Luna Client API, and 3 more. Tagged areas include Amazon Web Services, CloudHSM, Security, Cryptography, and HSM.
+overview: 'Amazon CloudHSM is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Cloudhsm Hapg API, Cloudhsm Hsm API, Cloudhsm Luna Client API, and 6 more. Tagged areas include Amazon Web Services, CloudHSM, Security, Cryptography, and HSM.
 
 
-  The Amazon CloudHSM catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Amazon CloudHSM catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon CloudHSM''s developer surface includes developer portal, documentation, support, engineering blog, developer console, signup flow, YouTube channel, and 22 more developer resources.'
-random_paper: 18
+  Amazon CloudHSM''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 42 more developer resources.'
+random_paper: 20
+rate_limits:
+- limit_count: 5
+  name: Amazon CloudHSM Rate Limits
+  slug: amazon-cloudhsm-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon CloudHSM API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-cloudhsm-rules
 - authorship: unmarked
   effective_rule_count: 19
   extends: []
@@ -250,56 +540,78 @@ rules:
     warn: 6
   slug: amazon-cloudhsm-spectral-rules
 score:
-  band: strong
-  composite: 58.0
+  band: exemplar
+  composite: 74.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 69.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.61
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 67.3
+    artifact_dirs: 36
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 28.0
-    contract_quality: 59.2
-    developer_ergonomics: 59.5
-    discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 56.5
+    access_clarity: 66.0
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 78.6
+    discoverability: 80.4
+    operational_transparency: 64.3
+  previous_composite: 74.6
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 5
+      total: 8
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/amazon-cloudhsm/amazon-cloudhsm-2026-07-25T195946.png
 security:
+- kind: authentication
+  name: Amazon CloudHSM Authentication
+  slug: amazon-cloudhsm-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Cloudhsm Domain Security
+  name: Amazon CloudHSM Domain Security
   slug: amazon-cloudhsm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Cloudhsm Vulnerability Disclosure
+  name: Amazon CloudHSM Vulnerability Disclosure
   slug: amazon-cloudhsm-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Cloudhsm Trust Center
+  name: Amazon CloudHSM Trust Center
   slug: amazon-cloudhsm-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-cloudhsm

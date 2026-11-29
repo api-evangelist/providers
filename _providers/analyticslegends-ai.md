@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 6.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MCP (Model Context Protocol) server at https://analyticslegends.ai/mcp providing tools for SAP AI & analytics firm directory.
@@ -125,6 +129,31 @@ common:
   title: ''
   type: Pricing
   url: https://analyticslegends.ai/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/analyticslegends-ai/terms/analyticslegends-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/analyticslegends-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/analyticslegends-ai/privacy/analyticslegends-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/analyticslegends-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/analyticslegends-ai/eligibility/analyticslegends-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/analyticslegends-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/analyticslegends-ai/ai-preferences/analyticslegends-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/analyticslegends-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/analyticslegends-ai/data-license/analyticslegends-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/analyticslegends-ai-data-license.yml
 created: '2026-11-01'
 description: Analytics Legends provides an AI‑driven platform for SAP analytics experts, delivering verified missions, market signals, and learning assets in a daily workflow. The service aggregates SAP analytics postings, offers a curated knowledge base, and supports consultants with benchmarks, directories, and freelance opportunities, all without affiliation to SAP.
 image: https://analyticslegends.ai/og-card.png?v=1-84-0
@@ -143,40 +172,57 @@ network: true
 overview: 'Analytics Legends is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Analytics, SAP, Artificial Intelligence, Data, and Platform.
 
 
-  Analytics Legends'' developer surface includes documentation, engineering blog, API reference, pricing, and 13 more developer resources.'
+  Analytics Legends'' developer surface includes documentation, engineering blog, API reference, pricing, and 18 more developer resources.'
 plans:
-- name: Analyticslegends Ai Plans Pricing
+- name: Analytics Legends Plans Pricing
   plan_count: 4
   slug: analyticslegends-ai-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Analyticslegends Ai Rate Limits
+  name: Analytics Legends Rate Limits
   slug: analyticslegends-ai-rate-limits
 scopes:
-- name: Analyticslegends Ai Scopes
+- name: Analytics Legends Scopes
   scope_count: 0
   slug: analyticslegends-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 27.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.19
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 26.8
+    developer_ergonomics: 19.0
+    discoverability: 85.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.2
   provenance:
     conformance: unknown
     mcp: first-party
@@ -185,25 +231,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Analyticslegends Ai Authentication
+  name: Analytics Legends Authentication
   slug: analyticslegends-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Analyticslegends Ai Domain Security
+  name: Analytics Legends Domain Security
   slug: analyticslegends-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Analyticslegends Ai Vulnerability Disclosure
+  name: Analytics Legends Vulnerability Disclosure
   slug: analyticslegends-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: analyticslegends-ai

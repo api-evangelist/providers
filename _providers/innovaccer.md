@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -162,6 +166,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/innovaccer-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/innovaccer/terms/innovaccer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/innovaccer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/innovaccer/privacy/innovaccer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/innovaccer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/innovaccer/eligibility/innovaccer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/innovaccer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/innovaccer/data-license/innovaccer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/innovaccer-data-license.yml
 created: '2026-07-17'
 description: Innovaccer is a healthcare AI cloud company whose FHIR-enabled Data Activation Platform unifies fragmented patient and clinical data across EHRs, claims, and other sources into a longitudinal record that powers population health, care management, analytics, and agentic healthcare applications. The company is HITRUST CSF certified and publishes open-source developer surfaces including the Masala Design System (a React component library) and the Healthcare Model Context Protocol (HMCP), an OAuth 2.0 / SMART on FHIR protocol for healthcare AI agents. Its core platform API is offered to customers and partners through the Innovaccer developer portal (Nucleus / Datashop Engine).
 image: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/69aea95986351ab53056a0e0_Meta%20image%20(2).png
@@ -177,12 +201,12 @@ network: true
 overview: 'Innovaccer is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Data, FHIR, and Interoperability.
 
 
-  Innovaccer''s developer surface includes documentation, engineering blog, support, authentication, changelog, and 21 more developer resources.'
+  Innovaccer''s developer surface includes documentation, engineering blog, support, authentication, changelog, and 25 more developer resources.'
 plans:
 - name: Innovaccer Plans Pricing
   plan_count: 0
   slug: innovaccer-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Innovaccer Rate Limits
@@ -194,9 +218,20 @@ scopes:
   summary_line: 9 scopes
 score:
   band: thin
-  composite: 30.5
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.58
+      facet: regulatory
+      mean: 12.1
+      score: 49.3
+      weight: 0.15
+    base: 26.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -204,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 55.0
-    operational_transparency: 28.9
-  previous_composite: 30.5
+    operational_transparency: 28.6
+  previous_composite: 32.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -224,8 +259,8 @@ score:
     regime: Health
     regime_id: health
     score: 49.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

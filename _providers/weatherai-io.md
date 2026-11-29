@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.weatherai.io
@@ -51,7 +55,7 @@ apis:
   description: weatherAI.io Decision API provides weather-based decision making with verdict, score, optimal time windows, and risk assessments.
   name: Decision API
   slug: decision-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: docs
   title: ''
@@ -173,6 +177,31 @@ common:
   title: ''
   type: Website
   url: https://weatherai.io/
+- group: commercial
+  href: https://artifacts.apis.io/weatherai-io/terms/weatherai-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weatherai-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weatherai-io/privacy/weatherai-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weatherai-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weatherai-io/eligibility/weatherai-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weatherai-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/weatherai-io/ai-preferences/weatherai-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/weatherai-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/weatherai-io/data-license/weatherai-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weatherai-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -186,6 +215,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: weatherAI.io provides a decision‑making weather API that returns a single verdict, a confidence score, optimal time windows and risk assessments for a wide range of outdoor activities such as hiking, construction, agriculture, drone flights and events. By supplying location, date and activity type, developers and AI agents receive concise guidance on whether to proceed, the best hours to act, and any weather‑related constraints. The service includes a free tier of 1,000 calls per month, detailed documentation, an MCP server for AI integration, and industry‑specific packs.
+finops:
+- has_sources: true
+  method: derived
+  name: weatherAI.io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: weatherai-io-finops
+  template: true
 image: https://www.weatherai.io/img/og-image.png
 json_schemas:
 - name: AlertInput
@@ -222,15 +259,15 @@ overview: 'weatherAI.io publishes 1 API contract indexed on the [APIs.io](https:
   The weatherAI.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  weatherAI.io''s developer surface includes documentation, changelog, authentication, support, sandbox, pricing, and 20 more developer resources.'
+  weatherAI.io''s developer surface includes documentation, changelog, authentication, support, sandbox, pricing, and 25 more developer resources.'
 plans:
-- name: Weatherai Io Plans Pricing
+- name: weatherAI.io Plans Pricing
   plan_count: 6
   slug: weatherai-io-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Weatherai Io Rate Limits
+  name: weatherAI.io Rate Limits
   slug: weatherai-io-rate-limits
 rules:
 - authorship: generated
@@ -246,29 +283,52 @@ rules:
     warn: 2
   slug: weatherai-io-rules
 scopes:
-- name: Weatherai Io Scopes
+- name: weatherAI.io Scopes
   scope_count: 0
   slug: weatherai-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.4
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 68.8
     catalog_earned_first_party: 20.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 47.9
-    developer_ergonomics: 22.6
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 52.5
+    contract_quality: 53.5
+    developer_ergonomics: 33.3
+    discoverability: 64.3
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
     conformance: derived
     contracts:
@@ -282,21 +342,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Weatherai Io Authentication
+  name: weatherAI.io Authentication
   slug: weatherai-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Weatherai Io Domain Security
+  name: weatherAI.io Domain Security
   slug: weatherai-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -413,6 +417,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.ramp.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ramp/terms/ramp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ramp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ramp/privacy/ramp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ramp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ramp/eligibility/ramp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ramp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ramp/ai-preferences/ramp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ramp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ramp/data-license/ramp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ramp-data-license.yml
 created: '2025-02-17'
 description: Ramp is a finance automation platform that combines corporate cards, expense management, accounts payable, vendor management, and accounting integrations into a single product. The Ramp Developer API enables developers to access and manage Ramp account data, build applications for the Ramp App Center reaching over 25,000 Ramp customers, and automate financial workflows by integrating Ramp into existing systems.
 examples:
@@ -468,13 +497,13 @@ modified: '2026-05-30'
 name: Ramp
 nav: Providers
 network: true
-overview: 'Ramp publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Audit Logs API, Bills API, and 8 more. Tagged areas include Finance, Spend Management, Corporate Cards, Expense Management, and Accounts Payable.
+overview: 'Ramp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Audit Logs API, Bills API, and 8 more. Tagged areas include Finance, Spend Management, Corporate Cards, Expense Management, and Accounts Payable.
 
 
   The Ramp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Ramp''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 38 more developer resources.'
+  Ramp''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 43 more developer resources.'
 plans:
 - name: Ramp Plans Pricing
   plan_count: 3
@@ -482,7 +511,7 @@ plans:
 - name: Ramp Price Estimates
   plan_count: 0
   slug: ramp-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Ramp Rate Limits
@@ -530,9 +559,20 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.9
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    base: 50.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.73
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -540,13 +580,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 27.3
-    contract_quality: 67.8
+    contract_quality: 69.6
     developer_ergonomics: 3.6
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 53.9
+    operational_transparency: 28.6
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     contracts:
@@ -561,8 +601,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

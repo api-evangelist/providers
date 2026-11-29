@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: MCP endpoint providing tool list and other services
@@ -173,10 +177,10 @@ overview: 'AgentAtlas is listed with 2 APIs on the [APIs.io](https://apis.io/) n
 
   AgentAtlas'' developer surface includes changelog, authentication, pricing, documentation, getting-started guide, and 14 more developer resources.'
 plans:
-- name: Agentatlas Dev Plans Pricing
+- name: AgentAtlas Plans Pricing
   plan_count: 23
   slug: agentatlas-dev-plans-pricing
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -192,23 +196,34 @@ rules:
   slug: agentatlas-dev-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    base: 33.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.78
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 55.2
     catalog_earned_first_party: 12.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 27.4
-    discoverability: 48.2
-    operational_transparency: 21.1
-  previous_composite: 35.0
+    contract_quality: 19.7
+    developer_ergonomics: 42.9
+    discoverability: 55.4
+    operational_transparency: 23.8
+  previous_composite: 33.8
   provenance:
     conformance: derived
     contracts:
@@ -222,20 +237,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentatlas Dev Authentication
+  name: AgentAtlas Authentication
   slug: agentatlas-dev-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Agentatlas Dev Domain Security
+  name: AgentAtlas Domain Security
   slug: agentatlas-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agentatlas-dev

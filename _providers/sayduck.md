@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: In-page JavaScript API exposed by the embedded Sayduck 3D viewer/configurator Web Component. Accessed via DOM CustomEvents (sayduck.api-ready) once the viewer loads, with namespaces for variants, conf
@@ -130,6 +134,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sayduck-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sayduck/terms/sayduck-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sayduck-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sayduck/privacy/sayduck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sayduck-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/sayduck/data-license/sayduck-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sayduck-data-license.yml
 created: '2026-07-17'
 description: Sayduck is a 3D product visualization platform for ecommerce that turns static product pages into interactive shopping experiences. Brands upload 3D assets to a self-service platform and embed them as interactive 3D configurators, WebAR (view-in-your-space) experiences, and virtual product photography. The public integration surface is a browser-native Web Component (`<sayduck-viewer>`) with an in-page JavaScript API driven by DOM CustomEvents; the platform is backed by a GraphQL API internally. Founded in 2012 by Niklas Slotte, part of Goodbye Kansas Group 2019-2023, and independent since 2024 via The Optical Foundry.
 image: https://static.wixstatic.com/media/f4f00a_7c822c9db9194c5793d6d732ab9250f7~mv2.png
@@ -141,13 +160,24 @@ network: true
 overview: 'SayDuck is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D, Augmented Reality, E-Commerce, and Product Visualization.
 
 
-  SayDuck''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 13 more developer resources.'
-random_paper: 12
+  SayDuck''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 16 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 26.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.98
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,21 +185,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 24.9
+    operational_transparency: 19.0
+  previous_composite: 25.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -178,7 +209,7 @@ score:
 screenshot: https://apis.io/screenshots/sayduck/sayduck-2026-09-02T154455.png
 security:
 - kind: domain-security
-  name: Sayduck Domain Security
+  name: SayDuck Domain Security
   slug: sayduck-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sayduck

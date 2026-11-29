@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 188
   human_in_the_loop: 3
-  name: Activecampaign Agentic Access
+  name: ActiveCampaign Agentic Access
   operation_count: 368
   slug: activecampaign-agentic-access
   summary_line: 368 operations · 188 acting · 3 human-in-the-loop
@@ -1259,7 +1263,7 @@ arazzos:
 - description: Apply a tag to an existing contact then enroll it in an automation.
   name: ActiveCampaign Tag a Contact and Enroll in Automation
   slug: activecampaign-tag-contact-and-enroll-automation-workflow
-artifact_total: 274
+artifact_total: 279
 asyncapis:
 - description: AsyncAPI description of ActiveCampaign's outbound webhook surface. When a webhook is configured (via the dashboard or the REST API at POST /api/3/webhooks), ActiveCampaign delivers events as HTTP POST
   name: ActiveCampaign Webhooks
@@ -1389,6 +1393,11 @@ collections:
   name: WhatsApp API
   slug: open-activecampaign-whatsapp-api
 common:
+- group: other
+  href: https://artifacts.apis.io/activecampaign/capabilities/activecampaign-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/activecampaign-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/rules/activecampaign-spectral-rules.yml
   title: ''
@@ -1844,62 +1853,92 @@ common:
   title: ''
   type: Documentation
   url: https://developers.activecampaign.com/reference/overview
+- group: commercial
+  href: https://artifacts.apis.io/activecampaign/terms/activecampaign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/activecampaign-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/activecampaign/privacy/activecampaign-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/activecampaign-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/activecampaign/compliance/activecampaign-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/activecampaign-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/activecampaign/eligibility/activecampaign-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/activecampaign-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/activecampaign/ai-preferences/activecampaign-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/activecampaign-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/activecampaign/data-license/activecampaign-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/activecampaign-data-license.yml
 created: '2025-02-17'
 description: 'ActiveCampaign is a marketing automation and customer experience platform used by more than 180,000 businesses for email marketing, marketing automation, CRM and sales automation. Its developer surface is unusually broad: nine published OpenAPI documents discoverable through a real RFC 9727 /.well-known/api-catalog, covering the v3 REST API, SMS Broadcast, WhatsApp messaging, Segments V2 and asynchronous segment matching, a reseller Partners API, trackcmp event ingest and a surviving v2 operation. It also ships an Ecommerce GraphQL API, an outbound webhook surface, a first-party remote MCP server with a published tool index, an A2A agent card, and an MIT-licensed Claude plugin of first-party Agent Skills. Authentication is a single unscoped Api-Token header; the base URL is per account.'
 examples:
 - key_count: 3
-  name: Activecampaign Sms Ai Broadcast Request Example
+  name: ActiveCampaign Sms Ai Broadcast Request Example
   slug: activecampaign-sms-ai-broadcast-request-example
 - key_count: 1
-  name: Activecampaign Sms Ai Broadcast Response Example
+  name: ActiveCampaign Sms Ai Broadcast Response Example
   slug: activecampaign-sms-ai-broadcast-response-example
 - key_count: 3
-  name: Activecampaign Sms Ai Broadcast Status Example
+  name: ActiveCampaign Sms Ai Broadcast Status Example
   slug: activecampaign-sms-ai-broadcast-status-example
 - key_count: 4
-  name: Activecampaign Sms Ai Broadcast Update Request Example
+  name: ActiveCampaign Sms Ai Broadcast Update Request Example
   slug: activecampaign-sms-ai-broadcast-update-request-example
 - key_count: 13
-  name: Activecampaign Sms Broadcast Create Request Example
+  name: ActiveCampaign Sms Broadcast Create Request Example
   slug: activecampaign-sms-broadcast-create-request-example
 - key_count: 3
-  name: Activecampaign Sms Broadcast List Example
+  name: ActiveCampaign Sms Broadcast List Example
   slug: activecampaign-sms-broadcast-list-example
 - key_count: 2
-  name: Activecampaign Sms Broadcast List Response Example
+  name: ActiveCampaign Sms Broadcast List Response Example
   slug: activecampaign-sms-broadcast-list-response-example
 - key_count: 2
-  name: Activecampaign Sms Broadcast Lists Response Example
+  name: ActiveCampaign Sms Broadcast Lists Response Example
   slug: activecampaign-sms-broadcast-lists-response-example
 - key_count: 25
-  name: Activecampaign Sms Broadcast Message Example
+  name: ActiveCampaign Sms Broadcast Message Example
   slug: activecampaign-sms-broadcast-message-example
 - key_count: 7
-  name: Activecampaign Sms Broadcast Metrics Example
+  name: ActiveCampaign Sms Broadcast Metrics Example
   slug: activecampaign-sms-broadcast-metrics-example
 - key_count: 1
-  name: Activecampaign Sms Broadcast Metrics Response Example
+  name: ActiveCampaign Sms Broadcast Metrics Response Example
   slug: activecampaign-sms-broadcast-metrics-response-example
 - key_count: 14
-  name: Activecampaign Sms Broadcast Update Request Example
+  name: ActiveCampaign Sms Broadcast Update Request Example
   slug: activecampaign-sms-broadcast-update-request-example
 - key_count: 1
-  name: Activecampaign Sms Credits Response Example
+  name: ActiveCampaign Sms Credits Response Example
   slug: activecampaign-sms-credits-response-example
 - key_count: 3
-  name: Activecampaign Sms Failure Detail Example
+  name: ActiveCampaign Sms Failure Detail Example
   slug: activecampaign-sms-failure-detail-example
 - key_count: 1
-  name: Activecampaign Sms Failure Details Response Example
+  name: ActiveCampaign Sms Failure Details Response Example
   slug: activecampaign-sms-failure-details-response-example
 - key_count: 9
-  name: Activecampaign Sms Recipient Example
+  name: ActiveCampaign Sms Recipient Example
   slug: activecampaign-sms-recipient-example
 - key_count: 2
-  name: Activecampaign Sms Recipients Response Example
+  name: ActiveCampaign Sms Recipients Response Example
   slug: activecampaign-sms-recipients-response-example
 - key_count: 1
-  name: Activecampaign Sms Snapshot Response Example
+  name: ActiveCampaign Sms Snapshot Response Example
   slug: activecampaign-sms-snapshot-response-example
 features:
 - description: Create and send conversion-focused email campaigns with personalization and segmentation.
@@ -1929,7 +1968,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Activecampaign Finops
+  name: ActiveCampaign Finops
   primary_unit: subscription
   service_category: ''
   slug: activecampaign-finops
@@ -1998,6 +2037,9 @@ json_schemas:
 - name: DocumentDownloadUrlResponse
   property_count: 2
   slug: activecampaign-document-download-url-response
+- name: FailureDetailsResponse
+  property_count: 1
+  slug: activecampaign-failure-details-response
 - name: FlowExecutionContactReadDetail
   property_count: 13
   slug: activecampaign-flow-execution-contact-read-detail
@@ -2037,6 +2079,9 @@ json_schemas:
 - name: PaginatedFlowExecutionListList
   property_count: 4
   slug: activecampaign-paginated-flow-execution-list-list
+- name: PaginatedWhatsAppTemplateSimpleReadList
+  property_count: 4
+  slug: activecampaign-paginated-whats-app-template-simple-read-list
 - name: PatchedConversationEdit
   property_count: 9
   slug: activecampaign-patched-conversation-edit
@@ -2154,59 +2199,68 @@ json_schemas:
 - name: UpsertPipelineSyncRequest
   property_count: 2
   slug: activecampaign-upsert-pipeline-sync-request
+- name: WhatsAppTemplateRead
+  property_count: 11
+  slug: activecampaign-whats-app-template-read
+- name: WhatsAppTemplateSendPublicResponse
+  property_count: 2
+  slug: activecampaign-whats-app-template-send-public-response
+- name: WhatsAppTemplateSend
+  property_count: 2
+  slug: activecampaign-whats-app-template-send
 json_structures:
-- name: Activecampaign Sms Ai Broadcast Request Structure
+- name: ActiveCampaign Sms Ai Broadcast Request Structure
   property_count: 3
   slug: activecampaign-sms-ai-broadcast-request-structure
-- name: Activecampaign Sms Ai Broadcast Response Structure
+- name: ActiveCampaign Sms Ai Broadcast Response Structure
   property_count: 1
   slug: activecampaign-sms-ai-broadcast-response-structure
-- name: Activecampaign Sms Ai Broadcast Status Structure
+- name: ActiveCampaign Sms Ai Broadcast Status Structure
   property_count: 3
   slug: activecampaign-sms-ai-broadcast-status-structure
-- name: Activecampaign Sms Ai Broadcast Update Request Structure
+- name: ActiveCampaign Sms Ai Broadcast Update Request Structure
   property_count: 4
   slug: activecampaign-sms-ai-broadcast-update-request-structure
-- name: Activecampaign Sms Broadcast Create Request Structure
+- name: ActiveCampaign Sms Broadcast Create Request Structure
   property_count: 13
   slug: activecampaign-sms-broadcast-create-request-structure
-- name: Activecampaign Sms Broadcast List Response Structure
+- name: ActiveCampaign Sms Broadcast List Response Structure
   property_count: 2
   slug: activecampaign-sms-broadcast-list-response-structure
-- name: Activecampaign Sms Broadcast List Structure
+- name: ActiveCampaign Sms Broadcast List Structure
   property_count: 3
   slug: activecampaign-sms-broadcast-list-structure
-- name: Activecampaign Sms Broadcast Lists Response Structure
+- name: ActiveCampaign Sms Broadcast Lists Response Structure
   property_count: 2
   slug: activecampaign-sms-broadcast-lists-response-structure
-- name: Activecampaign Sms Broadcast Message Structure
+- name: ActiveCampaign Sms Broadcast Message Structure
   property_count: 25
   slug: activecampaign-sms-broadcast-message-structure
-- name: Activecampaign Sms Broadcast Metrics Response Structure
+- name: ActiveCampaign Sms Broadcast Metrics Response Structure
   property_count: 1
   slug: activecampaign-sms-broadcast-metrics-response-structure
-- name: Activecampaign Sms Broadcast Metrics Structure
+- name: ActiveCampaign Sms Broadcast Metrics Structure
   property_count: 7
   slug: activecampaign-sms-broadcast-metrics-structure
-- name: Activecampaign Sms Broadcast Update Request Structure
+- name: ActiveCampaign Sms Broadcast Update Request Structure
   property_count: 14
   slug: activecampaign-sms-broadcast-update-request-structure
-- name: Activecampaign Sms Credits Response Structure
+- name: ActiveCampaign Sms Credits Response Structure
   property_count: 1
   slug: activecampaign-sms-credits-response-structure
-- name: Activecampaign Sms Failure Detail Structure
+- name: ActiveCampaign Sms Failure Detail Structure
   property_count: 3
   slug: activecampaign-sms-failure-detail-structure
-- name: Activecampaign Sms Failure Details Response Structure
+- name: ActiveCampaign Sms Failure Details Response Structure
   property_count: 1
   slug: activecampaign-sms-failure-details-response-structure
-- name: Activecampaign Sms Recipient Structure
+- name: ActiveCampaign Sms Recipient Structure
   property_count: 9
   slug: activecampaign-sms-recipient-structure
-- name: Activecampaign Sms Recipients Response Structure
+- name: ActiveCampaign Sms Recipients Response Structure
   property_count: 2
   slug: activecampaign-sms-recipients-response-structure
-- name: Activecampaign Sms Snapshot Response Structure
+- name: ActiveCampaign Sms Snapshot Response Structure
   property_count: 1
   slug: activecampaign-sms-snapshot-response-structure
 jsonld:
@@ -2227,24 +2281,24 @@ modified: '2026-08-13'
 name: ActiveCampaign
 nav: Providers
 network: true
-overview: 'ActiveCampaign publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Addresses API, AI API, and 52 more. Tagged areas include Marketing Automation, Email Marketing, CRM, Sales Automation, and Customer Experience.
+overview: 'ActiveCampaign publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Accounts API, Addresses API, AI API, and 52 more. Tagged areas include Marketing Automation, Email Marketing, CRM, Sales Automation, and Customer Experience.
 
 
   The ActiveCampaign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  ActiveCampaign''s developer surface includes documentation, support, signup flow, authentication, developer portal, getting-started guide, pricing, and 90 more developer resources.'
+  ActiveCampaign''s developer surface includes documentation, support, signup flow, authentication, developer portal, getting-started guide, pricing, and 97 more developer resources.'
 plans:
-- name: Activecampaign Plans Pricing
+- name: ActiveCampaign Plans Pricing
   plan_count: 4
   slug: activecampaign-plans-pricing
-- name: Activecampaign Price Estimates
+- name: ActiveCampaign Price Estimates
   plan_count: 0
   slug: activecampaign-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Activecampaign Rate Limits
+  name: ActiveCampaign Rate Limits
   slug: activecampaign-rate-limits
 rules:
 - authorship: generated
@@ -2295,28 +2349,45 @@ rules:
   slug: activecampaign-spectral-rules
 score:
   band: exemplar
-  composite: 82.0
+  composite: 81.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 73.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.14
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 50
     catalog_earned: 92.0
     catalog_earned_first_party: 20.0
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 57.6
+    contract_quality: 57.7
     developer_ergonomics: 90.5
-    discoverability: 84.2
-    operational_transparency: 76.3
+    discoverability: 85.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.2
+  previous_composite: 81.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2339,8 +2410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2348,19 +2419,19 @@ score:
 screenshot: https://apis.io/screenshots/activecampaign/activecampaign-2026-06-20T164212.png
 security:
 - kind: authentication
-  name: Activecampaign Authentication
+  name: ActiveCampaign Authentication
   slug: activecampaign-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Activecampaign Domain Security
+  name: ActiveCampaign Domain Security
   slug: activecampaign-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Activecampaign Vulnerability Disclosure
+  name: ActiveCampaign Vulnerability Disclosure
   slug: activecampaign-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Activecampaign Trust Center
+  name: ActiveCampaign Trust Center
   slug: activecampaign-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 6

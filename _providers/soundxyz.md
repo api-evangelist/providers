@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/soundxyz-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/soundxyz/data-license/soundxyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/soundxyz-data-license.yml
 created: '2026-07-17'
 description: 'Sound.xyz was a web3 music platform and suite of on-chain tools that let artists release music as digital collectibles and host listening parties for new releases, building direct economic relationships with their communities. The consumer platform went offline on 2026-01-16 (with a successor project, Vault.fm), but Sound.xyz''s first-party developer surface remains publicly published: the open-source Sound protocol (a permissionless Solidity smart-contract framework for music collectibles) and the official @soundxyz npm SDK ecosystem (@soundxyz/sdk, sdk-viem, legacy-sdk) for on-chain development, alongside GraphQL and caching infrastructure libraries. Added to the API Evangelist network as an a16z portfolio company; this profile now reflects the enrichment pipeline''s findings.'
 image: https://avatars.githubusercontent.com/u/87795154?s=200&v=4
@@ -94,13 +103,29 @@ network: true
 overview: 'Sound.xyz is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Music, Web3, Blockchain, and NFT.
 
 
-  Sound.xyz''s developer surface includes documentation and 9 more developer resources.'
-random_paper: 4
+  Sound.xyz''s developer surface includes documentation and 10 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 9.8
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 1.49
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 10.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.32
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,24 +133,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 2.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 48.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 9.8
+  previous_composite: 9.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -134,7 +160,7 @@ score:
 screenshot: https://apis.io/screenshots/soundxyz/soundxyz-2026-09-02T160244.png
 security:
 - kind: domain-security
-  name: Soundxyz Domain Security
+  name: Sound.xyz Domain Security
   slug: soundxyz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: soundxyz

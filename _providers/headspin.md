@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HeadSpin's v0 REST API for authentication, real-device management, capture sessions, app (APK/IPA) instrumentation, biometrics, and audio/video capture. Authenticates with a HeadSpin API token as an H
@@ -139,6 +143,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/headspin-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/headspin/terms/headspin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/headspin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/headspin/privacy/headspin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/headspin-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/headspin/data-license/headspin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/headspin-data-license.yml
 created: '2026-07-17'
 description: HeadSpin is a real-device digital-experience, functional, and performance testing platform for mobile, web, and OTT applications. Teams test, monitor, and optimize app behavior on real devices and real SIMs across 60+ locations in 50+ countries, running manual and automated tests through frameworks such as Appium and Selenium while capturing 130+ performance KPIs across app, device, browser, audio-video, and network layers. HeadSpin exposes a v0 REST API (Bearer API-token auth) for authentication, device management, capture sessions, app instrumentation, biometrics, and audio/video capture, plus an official `hs` command-line interface and a family of open-source Appium drivers for Roku, LG WebOS, and Samsung Tizen TV.
 image: https://cdn.prod.website-files.com/619e15d781b212391a206fb2/67c6baa984aae71625255247_home-headspin.jpg
@@ -150,13 +169,24 @@ network: true
 overview: 'HeadSpin is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Testing, Mobile, Performance, and Real Device Testing.
 
 
-  HeadSpin''s developer surface includes documentation, API reference, engineering blog, pricing, authentication, CLI, and 15 more developer resources.'
-random_paper: 4
+  HeadSpin''s developer surface includes documentation, API reference, engineering blog, pricing, authentication, CLI, and 18 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 23.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.09
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,13 +194,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 23.0
+    operational_transparency: 4.8
+  previous_composite: 24.1
   provenance:
     conformance: derived
     mcp: derived
@@ -179,9 +209,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,11 +220,11 @@ score:
 screenshot: https://apis.io/screenshots/headspin/headspin-2026-07-25T220825.png
 security:
 - kind: authentication
-  name: Headspin Authentication
+  name: HeadSpin Authentication
   slug: headspin-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Headspin Domain Security
+  name: HeadSpin Domain Security
   slug: headspin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: headspin

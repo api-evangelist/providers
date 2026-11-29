@@ -21,36 +21,40 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: Build, train, and deploy YOLO models via the Ultralytics Platform REST API.
   name: Ultralytics Platform API
   slug: ultralytics-platform-api
-- baseURL: https://platform.ultralytics.com
-  baseurl_source: declared
+- baseURL: https://ultralytics.com
+  baseurl_source: contract
   description: The Assets API from Ultralytics — 1 operation(s) for assets.
   name: Ultralytics Assets API
   slug: ultralytics-assets-api
-- baseURL: https://platform.ultralytics.com
-  baseurl_source: declared
+- baseURL: https://ultralytics.com
+  baseurl_source: contract
   description: The Ultralytics API from Ultralytics — 1 operation(s) for ultralytics.
   name: Ultralytics Ultralytics API
   slug: ultralytics-ultralytics-api
@@ -86,6 +90,7 @@ apis:
   slug: ultralytics-storage-integrations-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Launch YOLO training on cloud GPUs (RTX 4090, A100, H100) and monitor progress in real time. See Cloud Training documentation.
   name: Ultralytics Training API
   slug: ultralytics-training-api
@@ -225,6 +230,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.ultralytics.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ultralytics/terms/ultralytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ultralytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ultralytics/privacy/ultralytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ultralytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ultralytics/compliance/ultralytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ultralytics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ultralytics/eligibility/ultralytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ultralytics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ultralytics/ai-preferences/ultralytics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ultralytics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ultralytics/data-license/ultralytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ultralytics-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -254,7 +289,7 @@ overview: 'Ultralytics is listed with 11 APIs on the [APIs.io](https://apis.io/)
   The Ultralytics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ultralytics'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  Ultralytics'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
 plans:
 - name: Ultralytics Plans Pricing
   plan_count: 3
@@ -262,7 +297,7 @@ plans:
 - name: Ultralytics Price Estimates
   plan_count: 0
   slug: ultralytics-price-estimates
-random_paper: 16
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -277,24 +312,47 @@ rules:
     warn: 1
   slug: ultralytics-rules
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 59.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 40.8
-    developer_ergonomics: 36.9
-    discoverability: 79.5
-    operational_transparency: 18.4
-  previous_composite: 63.6
+    contract_quality: 49.4
+    developer_ergonomics: 54.8
+    discoverability: 80.4
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.3
   provenance:
     conformance: first-party
     contracts:
@@ -316,10 +374,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
-  name: Klisten Co Kr Agentic Access
+  name: klisten-co-kr Agentic Access
   operation_count: 46
   slug: klisten-co-kr-agentic-access
   summary_line: 46 operations · 26 acting · 2 human-in-the-loop
@@ -100,6 +104,7 @@ apis:
   slug: klisten-co-kr-metermcp-api
 - baseURL: https://api.klisten.co.kr
   baseurl_source: declared
+  conformant_ops: 1
   description: The Modelroute API from klisten-co-kr — 3 operation(s) for modelroute.
   name: klisten-co-kr Modelroute API
   slug: klisten-co-kr-modelroute-api
@@ -128,8 +133,13 @@ apis:
   description: The Webhooks API from klisten-co-kr — 1 operation(s) for webhooks.
   name: klisten-co-kr Webhooks API
   slug: klisten-co-kr-webhooks-api
-artifact_total: 32
+artifact_total: 52
 common:
+- group: agent
+  href: https://artifacts.apis.io/klisten-co-kr/mcp/klisten-co-kr-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/klisten-co-kr-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/klisten-co-kr/agentic-access/klisten-co-kr-agentic-access.yml
   title: ''
@@ -237,6 +247,26 @@ common:
   title: ''
   type: SignUp
   url: https://klisten.co.kr/app
+- group: commercial
+  href: https://artifacts.apis.io/klisten-co-kr/terms/klisten-co-kr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klisten-co-kr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klisten-co-kr/privacy/klisten-co-kr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klisten-co-kr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klisten-co-kr/eligibility/klisten-co-kr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klisten-co-kr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/klisten-co-kr/ai-preferences/klisten-co-kr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/klisten-co-kr-ai-preferences.yml
 created: '2026-10-29'
 description: KlistenAI builds tools for AI agent and MCP teams. It offers the ToolGuard policy checks platform that provides prepaid API access for policy checks at $0.001 each and scans at $0.05 each, with no required monthly subscription and a minimum top‑up of $5. Users can sign in with Google, register services and policies, and manage spending limits before paid API use. The platform supports integration with agent and gateway teams, offering optional integration support and detailed documentation.
 image: https://tools.cafe/b/light.svg
@@ -244,12 +274,60 @@ json_schemas:
 - name: AccountOverview
   property_count: 11
   slug: klisten-co-kr-account-overview
+- name: ActionCheckRequest
+  property_count: 2
+  slug: klisten-co-kr-action-check-request
+- name: ActionCheckResult
+  property_count: 4
+  slug: klisten-co-kr-action-check-result
+- name: Attestation
+  property_count: 4
+  slug: klisten-co-kr-attestation
 - name: Catalog
   property_count: 9
   slug: klisten-co-kr-catalog
+- name: CheckoutApproval
+  property_count: 2
+  slug: klisten-co-kr-checkout-approval
+- name: CheckoutConfig
+  property_count: 6
+  slug: klisten-co-kr-checkout-config
+- name: CheckoutCreate
+  property_count: 1
+  slug: klisten-co-kr-checkout-create
+- name: CheckoutEmpty
+  property_count: 0
+  slug: klisten-co-kr-checkout-empty
+- name: CheckoutTopup
+  property_count: 7
+  slug: klisten-co-kr-checkout-topup
+- name: ClearGateRequest
+  property_count: 2
+  slug: klisten-co-kr-clear-gate-request
+- name: ClearGateResult
+  property_count: 0
+  slug: klisten-co-kr-clear-gate-result
 - name: CredentialActivityVerified
   property_count: 4
   slug: klisten-co-kr-credential-activity-verified
+- name: EscrowDraftRequest
+  property_count: 11
+  slug: klisten-co-kr-escrow-draft-request
+- name: EscrowDraft
+  property_count: 8
+  slug: klisten-co-kr-escrow-draft
+- name: GateRequest
+  property_count: 5
+  slug: klisten-co-kr-gate-request
+- name: GateResponse
+  property_count: 17
+  slug: klisten-co-kr-gate-response
+- name: Health
+  property_count: 2
+  slug: klisten-co-kr-health
+- name: MeterUsage
+  property_count: 10
+  slug: klisten-co-kr-meter-usage
 - name: ModelRouteDecision
   property_count: 7
   slug: klisten-co-kr-model-route-decision
@@ -262,6 +340,18 @@ json_schemas:
 - name: ToolRankTool
   property_count: 20
   slug: klisten-co-kr-tool-rank-tool
+- name: Trust
+  property_count: 10
+  slug: klisten-co-kr-trust
+- name: WatchCreated
+  property_count: 8
+  slug: klisten-co-kr-watch-created
+- name: WatchDetail
+  property_count: 12
+  slug: klisten-co-kr-watch-detail
+- name: WatchRequest
+  property_count: 3
+  slug: klisten-co-kr-watch-request
 jsonld:
 - class_count: 50
   name: Klisten Co Kr Context
@@ -272,21 +362,21 @@ modified: '2026-10-29'
 name: klisten-co-kr
 nav: Providers
 network: true
-overview: 'klisten-co-kr publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Actioncheck API, Agentescrow API, and 13 more. Tagged areas include Artificial Intelligence, ToolGuard, MCP, Policy, and Prepaid.
+overview: 'klisten-co-kr publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Actioncheck API, Agentescrow API, and 13 more. Tagged areas include Artificial Intelligence, Tool Guard, MCP, Policy, and Prepaid.
 
 
   The klisten-co-kr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  klisten-co-kr''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 17 more developer resources.'
+  klisten-co-kr''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: Klisten Co Kr Plans Pricing
+- name: klisten-co-kr Plans Pricing
   plan_count: 0
   slug: klisten-co-kr-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Klisten Co Kr Rate Limits
+  name: klisten-co-kr Rate Limits
   slug: klisten-co-kr-rate-limits
 rules:
 - authorship: generated
@@ -302,27 +392,44 @@ rules:
     warn: 4
   slug: klisten-co-kr-rules
 scopes:
-- name: Klisten Co Kr Scopes
+- name: klisten-co-kr Scopes
   scope_count: 0
   slug: klisten-co-kr-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.2
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 56.2
-    developer_ergonomics: 28.0
-    discoverability: 66.1
+    contract_quality: 58.0
+    developer_ergonomics: 42.3
+    discoverability: 68.3
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -330,7 +437,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.5
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,28 +446,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 16
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/klisten-co-kr/klisten-co-kr-2026-11-03T134443.png
 security:
 - kind: authentication
-  name: Klisten Co Kr Authentication
+  name: klisten-co-kr Authentication
   slug: klisten-co-kr-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Klisten Co Kr Domain Security
+  name: klisten-co-kr Domain Security
   slug: klisten-co-kr-domain-security
   summary_line: TLSv1.3
 skill_count: 1
@@ -370,7 +477,7 @@ skills:
 slug: klisten-co-kr
 tags:
 - Artificial Intelligence
-- ToolGuard
+- Tool Guard
 - MCP
 - Policy
 - Prepaid

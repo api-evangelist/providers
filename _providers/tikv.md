@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Tikv Agentic Access
+  name: TiKV Agentic Access
   operation_count: 10
   slug: tikv-agentic-access
   summary_line: 10 operations · 3 acting
@@ -219,19 +223,29 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/tikv/client-go
+- group: commercial
+  href: https://artifacts.apis.io/tikv/terms/tikv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tikv-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/tikv/data-license/tikv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tikv-data-license.yml
 created: '2025-01-01'
 description: TiKV is a CNCF-graduated distributed transactional key-value database built in Rust with Raft consensus. Originally created to complement TiDB, it provides horizontal scalability, strong consistency, and high availability with ACID transaction support. Client APIs are available for Java, Rust, Python, Go, and C++. An HTTP management API provides status, configuration, and monitoring endpoints.
 examples:
 - key_count: 2
-  name: Tikv Getregionbyid Example
+  name: TiKV Getregionbyid Example
   slug: tikv-getRegionById-example
 - key_count: 2
-  name: Tikv Getstatus Example
+  name: TiKV Getstatus Example
   slug: tikv-getStatus-example
 finops:
 - has_sources: true
   method: generated
-  name: Tikv Finops
+  name: TiKV Finops
   primary_unit: ''
   service_category: Database
   slug: tikv-finops
@@ -242,7 +256,7 @@ json_schemas:
   property_count: 10
   slug: tikv-region
 json_structures:
-- name: Tikv Region Structure
+- name: TiKV Region Structure
   property_count: 0
   slug: tikv-region-structure
 jsonld:
@@ -255,21 +269,21 @@ modified: '2026-05-19'
 name: TiKV
 nav: Providers
 network: true
-overview: 'TiKV publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration API, Debug API, Metrics API, and 5 more. Tagged areas include ACID, CNCF, Database, Distributed Systems, and Key-Value Store.
+overview: 'TiKV publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Configuration API, Debug API, Metrics API, and 5 more. Tagged areas include ACID, CNCF, Database, Distributed Systems, and Key-Value Store.
 
 
   The TiKV catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TiKV''s developer surface includes documentation, getting-started guide, engineering blog, and 25 more developer resources.'
+  TiKV''s developer surface includes documentation, getting-started guide, engineering blog, and 27 more developer resources.'
 plans:
-- name: Tikv Plans Pricing
+- name: TiKV Plans Pricing
   plan_count: 1
   slug: tikv-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Tikv Rate Limits
+  name: TiKV Rate Limits
   slug: tikv-rate-limits
 rules:
 - authorship: generated
@@ -296,10 +310,32 @@ rules:
     warn: 2
   slug: tikv-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.42
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.85
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -307,16 +343,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 45.7
-    developer_ergonomics: 42.9
+    contract_quality: 51.8
+    developer_ergonomics: 45.2
     discoverability: 57.1
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 38.2
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -330,8 +366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -339,7 +375,7 @@ score:
 screenshot: https://apis.io/screenshots/tikv/tikv-2026-06-20T195351.png
 security:
 - kind: domain-security
-  name: Tikv Domain Security
+  name: TiKV Domain Security
   slug: tikv-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: tikv

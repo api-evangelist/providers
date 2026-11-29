@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.trend.io
@@ -84,6 +88,7 @@ apis:
   slug: trend-content-api
 - baseURL: https://api.trend.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Creator API from Trend — 22 operation(s) for creator.
   name: Trend Creator API
   slug: trend-creator-api
@@ -99,6 +104,7 @@ apis:
   slug: trend-creator-portfolio-api
 - baseURL: https://api.trend.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Creator Profiles API from Trend — 6 operation(s) for creator profiles.
   name: Trend Creator Profiles API
   slug: trend-creator-profiles-api
@@ -124,6 +130,7 @@ apis:
   slug: trend-partnership-api
 - baseURL: https://api.trend.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Payment API from Trend — 6 operation(s) for payment.
   name: Trend Payment API
   slug: trend-payment-api
@@ -142,7 +149,7 @@ apis:
   description: The Upload API from Trend — 2 operation(s) for upload.
   name: Trend Upload API
   slug: trend-upload-api
-artifact_total: 30
+artifact_total: 31
 collections:
 - collection_type: open
   name: Trend API - 1.28.31
@@ -263,27 +270,60 @@ common:
   title: ''
   type: DomainSecurity
   url: security/trend-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/trend/terms/trend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trend/privacy/trend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trend/eligibility/trend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trend-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trend/ai-preferences/trend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trend-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trend/data-license/trend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trend-data-license.yml
 created: '2026-07-17'
 description: Trend (branded "Trend by soona") is a user-generated content (UGC) platform that connects brands with a network of vetted independent creators to produce custom photo and video content — product and lifestyle photography, testimonial, unboxing, and product-in-action videos — optimized for TikTok, Instagram, Facebook, YouTube, and Amazon. Brands post a creative brief, hire creators from a network of 3,700+, and receive full licensing and distribution rights to the delivered content. Pricing is credit-based with no subscriptions or contracts. Trend is part of soona.co. It was surfaced as a 500 Global portfolio company and added to the API Evangelist network. Trend publishes no developer program or developer portal, but the platform's own NestJS backend at api.trend.io serves a public, machine-readable OpenAPI 3.0 document at /docs-json covering 124 operations across brands, campaigns, creators, partnerships, content submission, messaging, shipments, AI image generation, and Stripe
   credit purchases. The Swagger UI at /docs is password-protected; the specification behind it is not.
+finops:
+- has_sources: true
+  method: derived
+  name: Trend Finops
+  primary_unit: ''
+  service_category: ''
+  slug: trend-finops
+  template: true
 image: https://cdn.prod.website-files.com/62c13e3f6b73683c91c0df7c/649ae4e9626c096bdb7ca6ca_trend-by-soona-black.svg
 layout: provider
 modified: '2026-09-16'
 name: Trend
 nav: Providers
 network: true
-overview: 'Trend publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Auth API, Basic Authentication (AI) API, and 17 more. Tagged areas include Company, User Generated Content, Creator Economy, Content Marketing, and Video Production.
+overview: 'Trend publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AI API, Auth API, Basic Authentication (AI) API, and 17 more. Tagged areas include Company, User Generated Content, Creator Economy, Content Marketing, and Video Production.
 
 
   The Trend catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Trend''s developer surface includes pricing, signup flow, support, engineering blog, API reference, authentication, and 19 more developer resources.'
+  Trend''s developer surface includes pricing, signup flow, support, engineering blog, API reference, authentication, and 24 more developer resources.'
 plans:
 - name: Trend Plans Pricing
   plan_count: 4
   slug: trend-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Trend Rate Limits
@@ -303,9 +343,26 @@ rules:
   slug: trend-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.91
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -313,13 +370,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 39.1
+    contract_quality: 42.6
     developer_ergonomics: 28.0
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 39.5
+    operational_transparency: 4.8
+  previous_composite: 39.9
   provenance:
     conformance: derived
     contracts:
@@ -334,9 +391,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

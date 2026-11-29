@@ -11,38 +11,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
-  name: Audivo Dev Agentic Access
+  name: audivo-dev Agentic Access
   operation_count: 36
   slug: audivo-dev-agentic-access
   summary_line: 36 operations · 17 acting · 2 human-in-the-loop
@@ -103,7 +106,7 @@ apis:
   description: Audio the caller puts in Audivo's bucket and names as a source (ADR-0031).
   name: audivo-dev Uploads API
   slug: audivo-dev-uploads-api
-artifact_total: 27
+artifact_total: 43
 common:
 - group: agent
   href: https://artifacts.apis.io/audivo-dev/agentic-access/audivo-dev-agentic-access.yml
@@ -231,25 +234,98 @@ common:
   title: ''
   type: TermsOfService
   url: https://audivo.dev/terms
+- group: commercial
+  href: https://artifacts.apis.io/audivo-dev/terms/audivo-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/audivo-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/audivo-dev/privacy/audivo-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audivo-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/audivo-dev/eligibility/audivo-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/audivo-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/audivo-dev/ai-preferences/audivo-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/audivo-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/audivo-dev/data-license/audivo-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/audivo-dev-data-license.yml
 created: '2026-10-30'
 description: Audivo provides a podcast transcript API that transforms public podcast episodes into structured, timed text in multiple formats such as JSON, SRT, VTT, and Markdown. The service offers a clear pricing model with free credits on signup, supports various input methods like RSS feeds and episode IDs, and includes features like caching, quoting, and rate limits. Audivo aims to simplify integration of podcast content for developers building searchable or analytical applications.
 image: https://audivo.dev/opengraph-image?94d944e67a07dad7
 json_schemas:
+- name: ApiKeyCreateRequest
+  property_count: 2
+  slug: audivo-dev-api-key-create-request
+- name: ApiKeyCreateResponse
+  property_count: 7
+  slug: audivo-dev-api-key-create-response
+- name: ApiKeysListResponse
+  property_count: 1
+  slug: audivo-dev-api-keys-list-response
 - name: AutoRechargeResponse
   property_count: 7
   slug: audivo-dev-auto-recharge-response
+- name: ChartResponse
+  property_count: 5
+  slug: audivo-dev-chart-response
+- name: ConnectedAppsListResponse
+  property_count: 1
+  slug: audivo-dev-connected-apps-list-response
+- name: CreateUploadRequest
+  property_count: 5
+  slug: audivo-dev-create-upload-request
+- name: DataDeletionReceipt
+  property_count: 3
+  slug: audivo-dev-data-deletion-receipt
+- name: DataExportResponse
+  property_count: 2
+  slug: audivo-dev-data-export-response
+- name: EpisodesListResponse
+  property_count: 2
+  slug: audivo-dev-episodes-list-response
 - name: JobGroupResponse
   property_count: 13
   slug: audivo-dev-job-group-response
 - name: JobStatus
   property_count: 17
   slug: audivo-dev-job-status
+- name: OAuthDecisionRequest
+  property_count: 1
+  slug: audivo-dev-oauth-decision-request
+- name: OAuthDecision
+  property_count: 2
+  slug: audivo-dev-oauth-decision
+- name: OAuthRequestView
+  property_count: 6
+  slug: audivo-dev-oauth-request-view
 - name: QuoteResponse
   property_count: 14
   slug: audivo-dev-quote-response
+- name: ResolveResult
+  property_count: 6
+  slug: audivo-dev-resolve-result
+- name: SessionResponse
+  property_count: 3
+  slug: audivo-dev-session-response
+- name: ShowSearchResponse
+  property_count: 3
+  slug: audivo-dev-show-search-response
 - name: TranscriptRead
   property_count: 9
   slug: audivo-dev-transcript-read
+- name: UploadCreated
+  property_count: 9
+  slug: audivo-dev-upload-created
 - name: UsageResponse
   property_count: 10
   slug: audivo-dev-usage-response
@@ -263,14 +339,14 @@ modified: '2026-10-30'
 name: audivo-dev
 nav: Providers
 network: true
-overview: 'audivo-dev publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Billing API, and 8 more. Tagged areas include Company, Podcasts, Transcripts, and Audio.
+overview: 'audivo-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, API Keys API, Billing API, and 8 more. Tagged areas include Company, Podcasts, Transcripts, and Audio.
 
 
   The audivo-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  audivo-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
-random_paper: 4
+  audivo-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -285,24 +361,47 @@ rules:
     warn: 7
   slug: audivo-dev-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 47.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 66.5
-    developer_ergonomics: 30.4
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 45.6
+    contract_quality: 74.5
+    developer_ergonomics: 47.0
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,22 +417,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/audivo-dev/audivo-dev-2026-11-03T121316.png
 security:
 - kind: authentication
-  name: Audivo Dev Authentication
+  name: audivo-dev Authentication
   slug: audivo-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Audivo Dev Domain Security
+  name: audivo-dev Domain Security
   slug: audivo-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 5

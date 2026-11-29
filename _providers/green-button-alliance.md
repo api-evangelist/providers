@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -69,23 +73,23 @@ apis:
   description: Batch data transfer endpoints
   name: Green Button Alliance Batch API
   slug: green-button-alliance-batch-api
-- baseURL: https://sandbox.greenbuttonalliance.org:8443/DataCustodian
-  baseurl_source: declared
+- baseURL: https://authorization.greenbuttonalliance.org
+  baseurl_source: contract
   description: Integration with OpenESPI DataCustodian
   name: Green Button Alliance DataCustodian Integration API
   slug: green-button-alliance-datacustodian-integration-api
-- baseURL: https://sandbox.greenbuttonalliance.org:8443/DataCustodian
-  baseurl_source: declared
+- baseURL: https://authorization.greenbuttonalliance.org
+  baseurl_source: contract
   description: Manage OAuth2 client registrations
   name: Green Button Alliance OAuth2 Client Management API
   slug: green-button-alliance-oauth2-client-management-api
-- baseURL: https://sandbox.greenbuttonalliance.org:8443/DataCustodian
-  baseurl_source: declared
+- baseURL: https://authorization.greenbuttonalliance.org
+  baseurl_source: contract
   description: Standard OAuth2 endpoints
   name: Green Button Alliance OAuth2 Standard API
   slug: green-button-alliance-oauth2-standard-api
-- baseURL: https://sandbox.greenbuttonalliance.org:8443/DataCustodian
-  baseurl_source: declared
+- baseURL: https://authorization.greenbuttonalliance.org
+  baseurl_source: contract
   description: OpenID Connect endpoints
   name: Green Button Alliance OIDC API
   slug: green-button-alliance-oidc-api
@@ -355,6 +359,31 @@ common:
   title: ''
   type: Archive
   url: https://archive.greenbuttondata.org/
+- group: commercial
+  href: https://artifacts.apis.io/green-button-alliance/terms/green-button-alliance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/green-button-alliance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/green-button-alliance/privacy/green-button-alliance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/green-button-alliance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/green-button-alliance/eligibility/green-button-alliance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/green-button-alliance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/green-button-alliance/ai-preferences/green-button-alliance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/green-button-alliance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/green-button-alliance/data-license/green-button-alliance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/green-button-alliance-data-license.yml
 created: '2026-07-27'
 description: 'The Green Button Alliance (GBA) is the non-profit that stewards, tests and certifies the Green Button standard — the NAESB REQ.21 Energy Services Provider Interface (ESPI) profile for utility customer electricity, natural gas and water usage data, in its Download My Data (DMD) and Connect My Data (CMD) forms. Incorporated in North Carolina and headquartered at PO Box 268, Jamison, Pennsylvania, it was formed after the 2012 White House / U.S. Department of Energy / NIST call to action and is the industry''s only source of Green Button certification (Data Custodian DMD $3,000, CMD $3,200, membership not required), alongside a free public Directory Services listing of utilities, third-party apps and platform providers. GBA sits in the standards-and-certification layer of the United States energy value chain, above the investor-owned utilities and the energy-data platforms (UtilityAPI, Con Edison and Enbridge Gas are sponsor members) that actually move consumer data. Its API posture
   is contracts without a service: three real OpenAPI 3.x definitions - the CMD ESPI resource server, the ApplicationInformation registration resource, and the OpenESPI OAuth 2.0 / OIDC authorization server - are published free under Apache 2.0 on GitHub, but the normative ESPI v4.0 standard itself must be purchased from NAESB, GBA operates no production consumer-data or market-data API of its own, and its ESPI sandbox at sandbox.greenbuttonalliance.org:8443 is offline pending a replacement platform expected 2026Q3. Green Button in the United States is voluntary — there is no federal mandate — with obligation arriving only through state action and, outside the US, Ontario''s O. Reg. 633/21.'
@@ -385,18 +414,18 @@ modified: '2026-07-27'
 name: Green Button Alliance
 nav: Providers
 network: true
-overview: 'Green Button Alliance publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Information API, Authorization API, Batch API, and 6 more. Tagged areas include Energy, United States, Utilities, Electricity, and Gas.
+overview: 'Green Button Alliance publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Application Information API, Authorization API, Batch API, and 6 more. Tagged areas include Energy, United States, Utilities, Electricity, and Gas.
 
 
   The Green Button Alliance catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Green Button Alliance''s developer surface includes authentication, code examples, sandbox, support, pricing, signup flow, documentation, and 48 more developer resources.'
+  Green Button Alliance''s developer surface includes authentication, code examples, sandbox, support, pricing, signup flow, documentation, and 53 more developer resources.'
 plans:
 - name: Green Button Alliance Plans Pricing
   plan_count: 3
   slug: green-button-alliance-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Green Button Alliance Rate Limits
@@ -421,22 +450,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.1
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.91
+      facet: regulatory
+      mean: 13.2
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.04
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 17.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 47.0
-    contract_quality: 58.7
+    contract_quality: 59.3
     developer_ergonomics: 54.2
     discoverability: 71.4
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,7 +490,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -461,8 +513,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

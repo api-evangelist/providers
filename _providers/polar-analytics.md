@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Hosted Model Context Protocol server that doubles as Polar's HTTP API surface; invoke tools at POST https://api.polaranalytics.com/mcp/tool/<tool_name> with a Bearer API key. Exposes 8 tools for gener
@@ -147,6 +151,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.polaranalytics.com/policy
+- group: commercial
+  href: https://artifacts.apis.io/polar-analytics/terms/polar-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/polar-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/polar-analytics/privacy/polar-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/polar-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/polar-analytics/eligibility/polar-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/polar-analytics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/polar-analytics/ai-preferences/polar-analytics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/polar-analytics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/polar-analytics/data-license/polar-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/polar-analytics-data-license.yml
 created: '2026-07-17'
 description: Polar Analytics is an all-in-one data analytics and AI platform purpose-built for Shopify-based ecommerce and DTC brands. It consolidates data from 45+ sources into a dedicated Snowflake warehouse, ships 400+ pre-built ecommerce metrics with a semantic layer, and adds a first-party pixel with lifetime ID, incrementality testing, Klaviyo audience enrichment, and advertising conversion signals for Meta and Google. Its AI layer includes agents for data analysis, media buying, email marketing, and inventory planning, all exposed to LLM clients through the hosted Polar Headless MCP server at api.polaranalytics.com/mcp with Bearer API-key and OAuth 2.0 access. Backed by point-nine.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/polar-analytics.png
@@ -162,13 +191,24 @@ network: true
 overview: 'Polar Analytics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, E-Commerce, Shopify, and Business Intelligence.
 
 
-  Polar Analytics'' developer surface includes authentication, documentation, support, pricing, engineering blog, and 17 more developer resources.'
-random_paper: 19
+  Polar Analytics'' developer surface includes authentication, documentation, support, pricing, engineering blog, and 22 more developer resources.'
+random_paper: 21
 score:
   band: thin
-  composite: 32.4
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 32.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -176,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 44.6
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 32.4
+    operational_transparency: 19.0
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -196,9 +236,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

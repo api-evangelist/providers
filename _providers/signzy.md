@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,38 +39,65 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 6
   human_in_the_loop: 0
   name: Signzy Agentic Access
   operation_count: 6
   slug: signzy-agentic-access
-  summary_line: 6 operations · 5 acting
+  summary_line: 6 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://api.signzy.app
   baseurl_source: declared
   description: The Authentication API from Signzy — 2 operation(s) for authentication.
   name: Signzy Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Get an access token for the API
+    question: How do I get a short-lived access token to call the Signzy API?
+  - id: logout
+    intent: Invalidate the current access token
+    question: How do I log out and invalidate my current access token?
+  phrasing_ops: 2
   slug: signzy-authentication-api
 - baseURL: https://api.signzy.app
   baseurl_source: declared
   description: The Banking API from Signzy — 1 operation(s) for banking.
   name: Signzy Banking API
+  phrasing_intents:
+  - id: getPassbookOtp
+    intent: Trigger an OTP for a bank passbook verification
+    question: How do I start a bank passbook verification by sending an OTP?
+  phrasing_ops: 1
   slug: signzy-banking-api
 - baseURL: https://api.signzy.app
   baseurl_source: declared
   description: The Identity (India) API from Signzy — 2 operation(s) for identity (india).
   name: Signzy Identity (India) API
+  phrasing_intents:
+  - id: verifyAadhaar
+    intent: Verify an Indian Aadhaar number
+    question: Can I validate an Indian Aadhaar number and get masked demographic details back?
+  - id: verifyPan
+    intent: Verify an Indian PAN number
+    question: Can I check a PAN card number against the income-tax database?
+  phrasing_ops: 2
   slug: signzy-identity-india-api
 - baseURL: https://api.signzy.app
   baseurl_source: declared
   description: The Identity (US) API from Signzy — 1 operation(s) for identity (us).
   name: Signzy Identity (US) API
+  phrasing_intents:
+  - id: usDocumentIntelligenceAdvance
+    intent: Read and authenticate a US ID image
+    question: Can I read a US driver's license image and check its authenticity?
+  phrasing_ops: 1
   slug: signzy-identity-us-api
 artifact_total: 24
 collections:
@@ -272,6 +302,36 @@ common:
   title: ''
   type: Postman
   url: collections/signzy.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/signzy/terms/signzy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signzy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signzy/privacy/signzy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/signzy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/signzy/compliance/signzy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/signzy-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/signzy/eligibility/signzy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signzy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/signzy/ai-preferences/signzy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/signzy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/signzy/data-license/signzy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signzy-data-license.yml
 created: '2026-07-17'
 description: Signzy is a global identity verification, KYC, KYB and AML compliance platform founded in Bengaluru, India in 2015. Its API marketplace exposes 240+ bespoke verification building blocks - document OCR, liveness and face match, deepfake detection, Aadhaar/PAN and other India checks, US ID and business verification, AML/sanctions/PEP screening, bank verification, Video KYC and Aadhaar eSign - behind a single token-authenticated REST API across India, the US, the Middle East and APAC.
 finops:
@@ -288,18 +348,18 @@ modified: '2026-07-17'
 name: Signzy
 nav: Providers
 network: true
-overview: 'Signzy publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Banking API, Identity (India) API, and 1 more. Tagged areas include Identity Verification, KYC, KYB, AML, and Onboarding.
+overview: 'Signzy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Banking API, Identity (India) API, and 1 more. Tagged areas include Identity Verification, KYC, KYB, AML, and Onboarding.
 
 
   The Signzy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Signzy''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 31 more developer resources.'
+  Signzy''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 37 more developer resources.'
 plans:
 - name: Signzy Plans Pricing
   plan_count: 2
   slug: signzy-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Signzy Rate Limits
@@ -319,9 +379,26 @@ rules:
   slug: signzy-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.62
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -329,13 +406,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 49.3
+    contract_quality: 53.7
     developer_ergonomics: 62.5
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 54.3
+    operational_transparency: 33.3
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

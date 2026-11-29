@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 3
@@ -50,18 +54,8 @@ agentic_access:
   operation_count: 41
   slug: microsoft-azure-cache-for-redis-agentic-access
   summary_line: 41 operations · 22 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Operations operations
-  name: microsoft-azure-cache-for-redis Operations API
-  phrasing_intents:
-  - id: Operations_List
-    intent: List the Microsoft.Cache provider's operations
-    question: What management operations does the Azure Cache for Redis resource provider support?
-  phrasing_ops: 1
-  slug: microsoft-azure-cache-for-redis-operations-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The LinkedServer API from Microsoft Azure Cache For Redis — 2 operation(s) for linkedserver.
@@ -188,22 +182,39 @@ apis:
     question: How do I wipe every key from my Redis cache at once?
   phrasing_ops: 14
   slug: microsoft-azure-cache-for-redis-redisresources-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Subscriptions API from Microsoft Azure Cache For Redis — 2 operation(s) for subscriptions.
-  name: Microsoft Azure Cache For Redis Subscriptions API
-  phrasing_intents:
-  - id: Redis_CheckNameAvailability
-    intent: Check whether a cache name is available
-    question: Is a particular Redis cache name still free to use?
-  - id: AsyncOperationStatus_Get
-    intent: Check the status of a long-running operation
-    question: How do I find out whether a long-running cache operation has finished?
-  phrasing_ops: 2
-  slug: microsoft-azure-cache-for-redis-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoint Connections API from Microsoft Azure Cache For Redis — 2 operation(s) for private endpoint connections.
+  description: The AccessPolicyAssignments API from Microsoft Azure Cache For Redis — 2 operation(s) for accesspolicyassignments.
+  name: Microsoft Azure Cache For Redis Access Policy Assignments API
+  slug: microsoft-azure-cache-for-redis-accesspolicyassignments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Clusters API from Microsoft Azure Cache For Redis — 6 operation(s) for clusters.
+  name: Microsoft Azure Cache For Redis Clusters API
+  slug: microsoft-azure-cache-for-redis-clusters-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Databases API from Microsoft Azure Cache For Redis — 10 operation(s) for databases.
+  name: Microsoft Azure Cache For Redis Databases API
+  slug: microsoft-azure-cache-for-redis-databases-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Migrations API from Microsoft Azure Cache For Redis — 5 operation(s) for migrations.
+  name: Microsoft Azure Cache For Redis Migrations API
+  slug: microsoft-azure-cache-for-redis-migrations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Microsoft Azure Cache For Redis — 1 operation(s) for operations.
+  name: Microsoft Azure Cache For Redis Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List the Microsoft.Cache provider's operations
+    question: What management operations does the Azure Cache for Redis resource provider support?
+  phrasing_ops: 1
+  slug: microsoft-azure-cache-for-redis-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Microsoft Azure Cache For Redis — 4 operation(s) for private endpoint connections.
   name: Microsoft Azure Cache For Redis Private Endpoint Connections API
   phrasing_intents:
   - id: PrivateEndpointConnections_List
@@ -220,7 +231,20 @@ apis:
     question: How do I remove a private endpoint connection from my Redis cache?
   phrasing_ops: 4
   slug: microsoft-azure-cache-for-redis-private-endpoint-connections-api
-artifact_total: 97
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Microsoft Azure Cache For Redis — 3 operation(s) for subscriptions.
+  name: Microsoft Azure Cache For Redis Subscriptions API
+  phrasing_intents:
+  - id: Redis_CheckNameAvailability
+    intent: Check whether a cache name is available
+    question: Is a particular Redis cache name still free to use?
+  - id: AsyncOperationStatus_Get
+    intent: Check the status of a long-running operation
+    question: How do I find out whether a long-running cache operation has finished?
+  phrasing_ops: 2
+  slug: microsoft-azure-cache-for-redis-subscriptions-api
+artifact_total: 119
 asyncapis:
 - description: The four events Azure Cache for Redis publishes to Azure Event Grid. Derived by API Evangelist from Microsoft's published event catalog and payload samples at https://learn.microsoft.com/en-us/azure/e
   name: Azure Cache for Redis — Event Grid events
@@ -239,6 +263,16 @@ collections:
   name: Azure Cache for Redis REST API
   slug: open-microsoft-azure-cache-for-redis
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/overlays/microsoft-azure-cache-for-redis-operations-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-cache-for-redis-operations-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/overlays/microsoft-azure-cache-for-redis-subscriptions-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-cache-for-redis-subscriptions-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/rules/microsoft-azure-cache-for-redis-rules.yml
   title: ''
@@ -479,6 +513,31 @@ common:
   title: ''
   type: Examples
   url: examples/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/terms/microsoft-azure-cache-for-redis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-cache-for-redis-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/deprecation/microsoft-azure-cache-for-redis-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-cache-for-redis-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/eligibility/microsoft-azure-cache-for-redis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-cache-for-redis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/ai-preferences/microsoft-azure-cache-for-redis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-cache-for-redis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-cache-for-redis/data-license/microsoft-azure-cache-for-redis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-cache-for-redis-data-license.yml
 created: '2026-03-13'
 description: 'Azure Cache for Redis is Microsoft''s managed in-memory data store built on the open-source Redis software, used to put a low-latency cache, session store or message broker in front of a slower backing store. This record covers the management (control-plane) REST API — the Microsoft.Cache/redis resource provider on Azure Resource Manager — which creates, scales, secures, backs up and deletes caches across the Basic, Standard, Premium, Enterprise and Enterprise Flash tiers. The Redis data plane itself is plain Redis, spoken with an ordinary Redis client and not described by an OpenAPI. Microsoft announced in October 2025 that every Azure Cache for Redis SKU is retiring: Enterprise and Enterprise Flash on 2027-03-31, Basic, Standard and Premium on 2028-09-30, with Azure Managed Redis as the successor.'
 examples:
@@ -630,15 +689,63 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-azure-cache-for-redis.png
 json_schemas:
+- name: AccessKeys
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-access-keys
+- name: AccessPolicyAssignmentList
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-access-policy-assignment-list
+- name: AccessPolicyAssignment
+  property_count: 5
+  slug: microsoft-azure-cache-for-redis-access-policy-assignment
 - name: CheckNameAvailabilityParameters
   property_count: 2
   slug: microsoft-azure-cache-for-redis-check-name-availability-parameters
+- name: ClusterList
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-cluster-list
+- name: Cluster
+  property_count: 11
+  slug: microsoft-azure-cache-for-redis-cluster
+- name: ClusterUpdate
+  property_count: 4
+  slug: microsoft-azure-cache-for-redis-cluster-update
+- name: DatabaseList
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-database-list
+- name: Database
+  property_count: 5
+  slug: microsoft-azure-cache-for-redis-database
 - name: ExportRDBParameters
   property_count: 5
   slug: microsoft-azure-cache-for-redis-export-rdbparameters
+- name: FlushParameters
+  property_count: 1
+  slug: microsoft-azure-cache-for-redis-flush-parameters
+- name: ForceLinkParameters
+  property_count: 1
+  slug: microsoft-azure-cache-for-redis-force-link-parameters
+- name: ForceUnlinkParameters
+  property_count: 1
+  slug: microsoft-azure-cache-for-redis-force-unlink-parameters
 - name: ImportRDBParameters
   property_count: 4
   slug: microsoft-azure-cache-for-redis-import-rdbparameters
+- name: MigrationList
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-migration-list
+- name: Migration
+  property_count: 5
+  slug: microsoft-azure-cache-for-redis-migration
+- name: MigrationUndoRequest
+  property_count: 1
+  slug: microsoft-azure-cache-for-redis-migration-undo-request
+- name: MigrationValidationRequest
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-migration-validation-request
+- name: MigrationValidationResponse
+  property_count: 3
+  slug: microsoft-azure-cache-for-redis-migration-validation-response
 - name: OperationListResult
   property_count: 2
   slug: microsoft-azure-cache-for-redis-operation-list-result
@@ -648,6 +755,9 @@ json_schemas:
 - name: PrivateEndpointConnectionListResult
   property_count: 2
   slug: microsoft-azure-cache-for-redis-private-endpoint-connection-list-result
+- name: PrivateLinkResourceListResult
+  property_count: 2
+  slug: microsoft-azure-cache-for-redis-private-link-resource-list-result
 - name: RedisCacheAccessPolicyAssignmentList
   property_count: 2
   slug: microsoft-azure-cache-for-redis-redis-cache-access-policy-assignment-list
@@ -693,6 +803,9 @@ json_schemas:
 - name: RedisUpdateParameters
   property_count: 3
   slug: microsoft-azure-cache-for-redis-redis-update-parameters
+- name: SkuDetailsList
+  property_count: 1
+  slug: microsoft-azure-cache-for-redis-sku-details-list
 jsonld:
 - class_count: 59
   name: Microsoft Azure Cache For Redis Context
@@ -707,34 +820,34 @@ modified: '2026-09-17'
 name: Microsoft Azure Cache For Redis
 nav: Providers
 network: true
-overview: 'Microsoft Azure Cache For Redis publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including microsoft-azure-cache-for-redis Operations API, Linked Server API, Redis Cache Access Policies API, and 6 more. Tagged areas include Microsoft Azure, Cache, Cloud Infrastructure, Datastore, and In-Memory Database.
+overview: 'Microsoft Azure Cache For Redis publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Linked Server API, Redis Cache Access Policies API, Redis Cache Access Policy Assignments API, and 10 more. Tagged areas include Microsoft Azure, Cache, Cloud Infrastructure, Datastore, and In-Memory Database.
 
 
   The Microsoft Azure Cache For Redis catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Microsoft Azure Cache For Redis'' developer surface includes authentication, developer portal, pricing, support, engineering blog, documentation, API reference, and 44 more developer resources.'
+  Microsoft Azure Cache For Redis'' developer surface includes authentication, developer portal, pricing, support, engineering blog, documentation, API reference, and 51 more developer resources.'
 plans:
 - name: Microsoft Azure Cache For Redis Plans Pricing
   plan_count: 0
   slug: microsoft-azure-cache-for-redis-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 7
   name: Microsoft Azure Cache For Redis Rate Limits
   slug: microsoft-azure-cache-for-redis-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Microsoft Azure Cache For Redis API Rules
-  rule_count: 55
+  rule_count: 59
   severity_counts:
-    error: 47
+    error: 49
     hint: 0
-    info: 4
-    warn: 4
+    info: 1
+    warn: 9
   slug: microsoft-azure-cache-for-redis-rules
 scopes:
 - name: Microsoft Azure Cache For Redis Scopes
@@ -743,23 +856,40 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 72.8
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 68.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.04
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 74.8
+    artifact_dirs: 46
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 66.0
+    contract_quality: 66.4
     developer_ergonomics: 73.2
-    discoverability: 73.3
-    operational_transparency: 92.1
-  previous_composite: 68.9
+    discoverability: 88.3
+    operational_transparency: 90.5
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -767,7 +897,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 29
     mcp: first-party
     skills: derived
   regulatory:
@@ -776,8 +906,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

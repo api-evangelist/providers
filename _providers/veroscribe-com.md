@@ -1,0 +1,215 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/veroscribe-com/plans/veroscribe-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/veroscribe-com-plans-pricing.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.veroscribe.com/
+- group: agent
+  href: https://artifacts.apis.io/veroscribe-com/llms/veroscribe-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/veroscribe-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/veroscribe-com/well-known/veroscribe-com-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/veroscribe-com-docs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/veroscribe-com/well-known/veroscribe-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/veroscribe-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/veroscribe-com/hosts/veroscribe-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/veroscribe-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/veroscribe-com/vendors/veroscribe-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/veroscribe-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.veroscribe.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.veroscribe.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.veroscribe.com/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.veroscribe.com/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.veroscribe.com/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.veroscribe.com/
+- group: auth
+  href: https://artifacts.apis.io/veroscribe-com/security/veroscribe-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/veroscribe-com-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/veroscribe-com/security/veroscribe-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/veroscribe-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.veroscribe.com/
+coverage:
+  checked: '2026-11-17'
+  detail: Documentation pages are JavaScript‑rendered and return no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 404
+    url: https://docs.veroscribe.com/openapi.json
+  - status: 404
+    url: https://api.veroscribe.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-16'
+description: Vero provides an AI‑powered medical scribe and clinical documentation platform that assists clinicians in real‑time note‑taking, coding, form generation, and evidence‑based decision support. Leveraging over 27 million medical articles, Vero delivers contextual guidance, automated charting, and secure HIPAA‑compliant workflows across desktop, iOS, and Android applications. The platform is used by major health systems such as Cleveland Clinic, Harvard Medical School, and Johns Hopkins, offering tools for patient encounters, billing, and clinical research.
+image: https://www.veroscribe.com/openGraphImage.png
+layout: provider
+modified: '2026-11-16'
+name: Vero
+nav: Providers
+network: true
+overview: 'Vero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Medical, Scribe, Clinical Documentation, and Healthcare.
+
+
+  Vero''s developer surface includes pricing, changelog, engineering blog, documentation, and 12 more developer resources.'
+plans:
+- name: Vero Plans Pricing
+  plan_count: 3
+  slug: veroscribe-com-plans-pricing
+random_paper: 10
+score:
+  band: emerging
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 12.1
+      score: 14.0
+      weight: 0.15
+    base: 24.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.13
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 63.8
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 66.1
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.1
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 14.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Vero Domain Security
+  slug: veroscribe-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Vero Trust Center
+  slug: veroscribe-com-trust-center
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+slug: veroscribe-com
+tags:
+- Artificial Intelligence
+- Medical
+- Scribe
+- Clinical Documentation
+- Healthcare
+website: https://www.veroscribe.com/
+---

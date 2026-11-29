@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 186
-  human_in_the_loop: 9
-  name: Africanmarketos Com Agentic Access
+- acting_count: 185
+  human_in_the_loop: 4
+  name: africanmarketos-com Agentic Access
   operation_count: 264
   slug: africanmarketos-com-agentic-access
-  summary_line: 264 operations · 186 acting · 9 human-in-the-loop
+  summary_line: 264 operations · 185 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://africanmarketos.com
@@ -93,11 +97,13 @@ apis:
   slug: africanmarketos-com-auth-check-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authority Chain API from africanmarketos-com — 2 operation(s) for authority chain.
   name: africanmarketos-com Authority Chain API
   slug: africanmarketos-com-authority-chain-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authority Conformance API from africanmarketos-com — 4 operation(s) for authority conformance.
   name: africanmarketos-com Authority Conformance API
   slug: africanmarketos-com-authority-conformance-api
@@ -183,6 +189,7 @@ apis:
   slug: africanmarketos-com-calibration-review-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Capabilities API from africanmarketos-com — 1 operation(s) for capabilities.
   name: africanmarketos-com Capabilities API
   slug: africanmarketos-com-capabilities-api
@@ -383,6 +390,7 @@ apis:
   slug: africanmarketos-com-evidence-completeness-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Evidence Guide API from africanmarketos-com — 1 operation(s) for evidence guide.
   name: africanmarketos-com Evidence Guide API
   slug: africanmarketos-com-evidence-guide-api
@@ -453,6 +461,7 @@ apis:
   slug: africanmarketos-com-export-jobs-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Field Contract API from africanmarketos-com — 1 operation(s) for field contract.
   name: africanmarketos-com Field Contract API
   slug: africanmarketos-com-field-contract-api
@@ -478,6 +487,7 @@ apis:
   slug: africanmarketos-com-financial-report-layer-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The First Call API from africanmarketos-com — 1 operation(s) for first call.
   name: africanmarketos-com First Call API
   slug: africanmarketos-com-first-call-api
@@ -543,6 +553,7 @@ apis:
   slug: africanmarketos-com-intervention-playbook-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Key Ceremony API from africanmarketos-com — 3 operation(s) for key ceremony.
   name: africanmarketos-com Key Ceremony API
   slug: africanmarketos-com-key-ceremony-api
@@ -613,6 +624,7 @@ apis:
   slug: africanmarketos-com-moat-assessment-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Model Card API from africanmarketos-com — 1 operation(s) for model card.
   name: africanmarketos-com Model Card API
   slug: africanmarketos-com-model-card-api
@@ -643,6 +655,7 @@ apis:
   slug: africanmarketos-com-next-best-action-api
 - baseURL: https://africanmarketos.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ontology API from africanmarketos-com — 1 operation(s) for ontology.
   name: africanmarketos-com Ontology API
   slug: africanmarketos-com-ontology-api
@@ -991,7 +1004,7 @@ apis:
   description: The Workflow Templates API from africanmarketos-com — 1 operation(s) for workflow templates.
   name: africanmarketos-com Workflow Templates API
   slug: africanmarketos-com-workflow-templates-api
-artifact_total: 202
+artifact_total: 236
 common:
 - group: start
   title: ''
@@ -1131,18 +1144,120 @@ json_schemas:
 - name: AuthorityConformanceResponse
   property_count: 22
   slug: africanmarketos-com-authority-conformance-response
+- name: AuthorityReceiptVerificationResponse
+  property_count: 12
+  slug: africanmarketos-com-authority-receipt-verification-response
+- name: CalibrationReadinessResponse
+  property_count: 8
+  slug: africanmarketos-com-calibration-readiness-response
+- name: CapabilitiesResponse
+  property_count: 5
+  slug: africanmarketos-com-capabilities-response
+- name: CascadeRunResponse
+  property_count: 16
+  slug: africanmarketos-com-cascade-run-response
+- name: CorrectionLogResponse
+  property_count: 8
+  slug: africanmarketos-com-correction-log-response
 - name: DecisionCheckRequest
   property_count: 51
   slug: africanmarketos-com-decision-check-request
+- name: DecisionSnapshotResponse
+  property_count: 21
+  slug: africanmarketos-com-decision-snapshot-response
 - name: DecisionSupportResponse
   property_count: 51
   slug: africanmarketos-com-decision-support-response
+- name: EntityTimelineResponse
+  property_count: 6
+  slug: africanmarketos-com-entity-timeline-response
+- name: EvidenceAuditResponse
+  property_count: 13
+  slug: africanmarketos-com-evidence-audit-response
 - name: EvidenceItem
   property_count: 53
   slug: africanmarketos-com-evidence-item
+- name: EvidenceOntologyResponse
+  property_count: 9
+  slug: africanmarketos-com-evidence-ontology-response
+- name: EvidenceReviewResponse
+  property_count: 20
+  slug: africanmarketos-com-evidence-review-response
+- name: ExportJobResponse
+  property_count: 21
+  slug: africanmarketos-com-export-job-response
+- name: FirstCallResponse
+  property_count: 22
+  slug: africanmarketos-com-first-call-response
+- name: GovernanceAuditResponse
+  property_count: 9
+  slug: africanmarketos-com-governance-audit-response
+- name: IntegrationInventoryResponse
+  property_count: 11
+  slug: africanmarketos-com-integration-inventory-response
+- name: IntegrationRetirementResponse
+  property_count: 15
+  slug: africanmarketos-com-integration-retirement-response
+- name: KeyCeremonyContract
+  property_count: 10
+  slug: africanmarketos-com-key-ceremony-contract
+- name: KeyCeremonyResponse
+  property_count: 26
+  slug: africanmarketos-com-key-ceremony-response
+- name: KeyCeremonyStatus
+  property_count: 7
+  slug: africanmarketos-com-key-ceremony-status
+- name: MarketProfileResponse
+  property_count: 8
+  slug: africanmarketos-com-market-profile-response
+- name: NumericEvidenceAuditItem
+  property_count: 2
+  slug: africanmarketos-com-numeric-evidence-audit-item
+- name: ProjectMemoryResponse
+  property_count: 2
+  slug: africanmarketos-com-project-memory-response
 - name: ReviewCaseResponse
   property_count: 19
   slug: africanmarketos-com-review-case-response
+- name: ReviewSandboxContract
+  property_count: 6
+  slug: africanmarketos-com-review-sandbox-contract
+- name: ReviewSandboxResponse
+  property_count: 13
+  slug: africanmarketos-com-review-sandbox-response
+- name: ReviewerAttestationContract
+  property_count: 5
+  slug: africanmarketos-com-reviewer-attestation-contract
+- name: ReviewerAttestationResponse
+  property_count: 7
+  slug: africanmarketos-com-reviewer-attestation-response
+- name: RuntimeSchedulerResponse
+  property_count: 11
+  slug: africanmarketos-com-runtime-scheduler-response
+- name: SchemaDiffRequest
+  property_count: 1
+  slug: africanmarketos-com-schema-diff-request
+- name: TelemetrySourceMetadata
+  property_count: 12
+  slug: africanmarketos-com-telemetry-source-metadata
+- name: UtilityMarketScope
+  property_count: 12
+  slug: africanmarketos-com-utility-market-scope
+- name: UtilityScoreInput
+  property_count: 18
+  slug: africanmarketos-com-utility-score-input
+- name: UtilitySubject
+  property_count: 8
+  slug: africanmarketos-com-utility-subject
+- name: VerdictDeltaRequest
+  property_count: 7
+  slug: africanmarketos-com-verdict-delta-request
+- name: WatchlistRequest
+  property_count: 11
+  slug: africanmarketos-com-watchlist-request
+- name: WatchlistResponse
+  property_count: 8
+  slug: africanmarketos-com-watchlist-response
 jsonld:
 - class_count: 86
   name: Africanmarketos Com Context
@@ -1157,7 +1272,7 @@ modified: '2026-10-30'
 name: africanmarketos-com
 nav: Providers
 network: true
-overview: 'africanmarketos-com publishes 188 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Room API, Admin API, Adoption Onboarding API, and 185 more. Tagged areas include Company, Market Intelligence, AI Agents, and African Markets.
+overview: 'africanmarketos-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 188 APIs, including Action Room API, Admin API, Adoption Onboarding API, and 185 more. Tagged areas include Company, Market Intelligence, AI Agents, and African Markets.
 
 
   The africanmarketos-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1165,10 +1280,10 @@ overview: 'africanmarketos-com publishes 188 API contracts indexed on the [APIs.
 
   africanmarketos-com''s developer surface includes getting-started guide, authentication, sandbox, pricing, API reference, and 22 more developer resources.'
 plans:
-- name: Africanmarketos Com Plans Pricing
+- name: africanmarketos-com Plans Pricing
   plan_count: 2
   slug: africanmarketos-com-plans-pricing
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -1183,24 +1298,41 @@ rules:
     warn: 6
   slug: africanmarketos-com-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.62
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 62.8
-    developer_ergonomics: 25.0
-    discoverability: 53.3
-    operational_transparency: 5.3
-  previous_composite: 40.9
+    contract_quality: 68.3
+    developer_ergonomics: 38.1
+    discoverability: 73.3
+    operational_transparency: 9.5
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1216,25 +1348,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 screenshot: https://apis.io/screenshots/africanmarketos-com/africanmarketos-com-2026-11-03T120334.png
 security:
 - kind: authentication
-  name: Africanmarketos Com Authentication
+  name: africanmarketos-com Authentication
   slug: africanmarketos-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Africanmarketos Com Domain Security
+  name: africanmarketos-com Domain Security
   slug: africanmarketos-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Africanmarketos Com Vulnerability Disclosure
+  name: africanmarketos-com Vulnerability Disclosure
   slug: africanmarketos-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: africanmarketos-com

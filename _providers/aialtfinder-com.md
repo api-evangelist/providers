@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Aialtfinder Com Agentic Access
+  name: AI Alt Finder Agentic Access
   operation_count: 63
   slug: aialtfinder-com-agentic-access
   summary_line: 63 operations · 4 acting
@@ -54,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from AI Alt Finder — 1 operation(s) for a2a.
   name: AI Alt Finder A2a API
   slug: aialtfinder-com-a2a-api
@@ -89,6 +94,7 @@ apis:
   slug: aialtfinder-com-api-llms-txt-api
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ask API from AI Alt Finder — 1 operation(s) for ask.
   name: AI Alt Finder Ask API
   slug: aialtfinder-com-ask-api
@@ -119,6 +125,7 @@ apis:
   slug: aialtfinder-com-docs-llms-txt-api
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Feeds API from AI Alt Finder — 2 operation(s) for feeds.
   name: AI Alt Finder Feeds API
   slug: aialtfinder-com-feeds-api
@@ -139,6 +146,7 @@ apis:
   slug: aialtfinder-com-listing-cover-api
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Listings API from AI Alt Finder — 2 operation(s) for listings.
   name: AI Alt Finder Listings API
   slug: aialtfinder-com-listings-api
@@ -179,6 +187,7 @@ apis:
   slug: aialtfinder-com-mcp-llms-txt-api
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Me API from AI Alt Finder — 1 operation(s) for me.
   name: AI Alt Finder Me API
   slug: aialtfinder-com-me-api
@@ -189,6 +198,7 @@ apis:
   slug: aialtfinder-com-og-api
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from AI Alt Finder — 1 operation(s) for openapi.json.
   name: AI Alt Finder Openapi.json API
   slug: aialtfinder-com-openapi-json-api
@@ -209,6 +219,7 @@ apis:
   slug: aialtfinder-com-schemamap-xml-api
 - baseURL: https://aialtfinder.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Server.json API from AI Alt Finder — 1 operation(s) for server.json.
   name: AI Alt Finder Server.json API
   slug: aialtfinder-com-server-json-api
@@ -242,7 +253,7 @@ apis:
   description: The .well Known API from AI Alt Finder — 15 operation(s) for .well known.
   name: AI Alt Finder .well Known API
   slug: aialtfinder-com-well-known-api
-artifact_total: 52
+artifact_total: 53
 common:
 - group: agent
   href: https://artifacts.apis.io/aialtfinder-com/agentic-access/aialtfinder-com-agentic-access.yml
@@ -379,8 +390,41 @@ common:
   title: ''
   type: Login
   url: https://aialtfinder.com/login
+- group: commercial
+  href: https://artifacts.apis.io/aialtfinder-com/terms/aialtfinder-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aialtfinder-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aialtfinder-com/privacy/aialtfinder-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aialtfinder-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aialtfinder-com/eligibility/aialtfinder-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aialtfinder-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aialtfinder-com/ai-preferences/aialtfinder-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aialtfinder-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aialtfinder-com/data-license/aialtfinder-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aialtfinder-com-data-license.yml
 created: '2026-11-01'
 description: AI Alt Finder is a community‑driven directory that lists live, working alternatives to popular AI tools across twelve categories. Each listing includes real‑time launch dates and Stripe‑verified revenue where available. Operated by Ellelion LLC in Wyoming, the platform allows users to submit tools, vote, and view detailed information. The site provides open API access via OpenAPI spec and llms.txt for integration.
+finops:
+- has_sources: true
+  method: derived
+  name: AI Alt Finder Finops
+  primary_unit: ''
+  service_category: ''
+  slug: aialtfinder-com-finops
+  template: true
 image: https://aialtfinder.com/favicon.svg
 json_schemas:
 - name: ListingPage
@@ -406,21 +450,21 @@ modified: '2026-11-01'
 name: AI Alt Finder
 nav: Providers
 network: true
-overview: 'AI Alt Finder publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agent API, Agent Instructions.md API, and 35 more. Tagged areas include Artificial Intelligence, Directory, Alternatives, Community, and Tools.
+overview: 'AI Alt Finder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including A2a API, Agent API, Agent Instructions.md API, and 35 more. Tagged areas include Artificial Intelligence, Directory, Alternatives, Community, and Tools.
 
 
   The AI Alt Finder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Alt Finder''s developer surface includes documentation, authentication, API reference, pricing, engineering blog, support, signup flow, and 22 more developer resources.'
+  AI Alt Finder''s developer surface includes documentation, authentication, API reference, pricing, engineering blog, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Aialtfinder Com Plans Pricing
+- name: AI Alt Finder Plans Pricing
   plan_count: 5
   slug: aialtfinder-com-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Aialtfinder Com Rate Limits
+  name: AI Alt Finder Rate Limits
   slug: aialtfinder-com-rate-limits
 rules:
 - authorship: generated
@@ -436,29 +480,52 @@ rules:
     warn: 1
   slug: aialtfinder-com-rules
 scopes:
-- name: Aialtfinder Com Scopes
+- name: AI Alt Finder Scopes
   scope_count: 2
   slug: aialtfinder-com-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.7
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.64
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.8
+    artifact_dirs: 37
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 54.9
-    developer_ergonomics: 30.2
-    discoverability: 65.0
+    contract_quality: 59.1
+    developer_ergonomics: 42.1
+    discoverability: 85.0
     operational_transparency: 0.0
-  previous_composite: 49.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,21 +541,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aialtfinder Com Authentication
+  name: AI Alt Finder Authentication
   slug: aialtfinder-com-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Aialtfinder Com Domain Security
+  name: AI Alt Finder Domain Security
   slug: aialtfinder-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

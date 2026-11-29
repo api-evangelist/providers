@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 2
-  name: Streem Com Agentic Access
+  name: Greply Agentic Access
   operation_count: 90
   slug: streem-com-agentic-access
   summary_line: 90 operations · 51 acting · 2 human-in-the-loop
@@ -77,7 +81,7 @@ apis:
   description: The webhooks API from Greply — 5 operation(s) for webhooks.
   name: Greply Webhooks API
   slug: streem-com-webhooks-api
-artifact_total: 22
+artifact_total: 36
 asyncapis:
 - description: ''
   name: Streem Com Webhooks
@@ -206,18 +210,60 @@ created: '2026-10-21'
 description: Greply, operating under the Streem brand, provides a platform that aggregates and analyzes streaming data for businesses, delivering real‑time insights and automated decision‑making via a robust API. It integrates multiple data sources, offers customizable dashboards, and focuses on scalability, security, and ease of integration. Backed by 500 Global, Greply aims to simplify complex data workflows for enterprises across various industries.
 image: https://2qz9b4rx.media.zesty.site/20-FD-0425_-_RUSH_FTDR_website_open_graph_image_FINAL.jpg?width=1200&height=630&fit=crop
 json_schemas:
+- name: streem.api.AcceptExternalAudioRequest
+  property_count: 3
+  slug: streem-com-streem-api-accept-external-audio-request
+- name: streem.api.AcceptExternalAudioResponse
+  property_count: 1
+  slug: streem-com-streem-api-accept-external-audio-response
 - name: streem.api.CreateCompanyRoomOutcomeConfigRequest
   property_count: 4
   slug: streem-com-streem-api-create-company-room-outcome-config-request
+- name: streem.api.CreateCompanyUserRequest
+  property_count: 5
+  slug: streem-com-streem-api-create-company-user-request
+- name: streem.api.CreateCompanyUserResponse
+  property_count: 1
+  slug: streem-com-streem-api-create-company-user-response
 - name: streem.api.CreateGroupReservationRequest
   property_count: 11
   slug: streem-com-streem-api-create-group-reservation-request
+- name: streem.api.CreateRoomShareTokenRequest
+  property_count: 2
+  slug: streem-com-streem-api-create-room-share-token-request
 - name: streem.api.CreateWebhookRequest
   property_count: 7
   slug: streem-com-streem-api-create-webhook-request
+- name: streem.api.GetUserByExternalUserIdResponse
+  property_count: 2
+  slug: streem-com-streem-api-get-user-by-external-user-id-response
 - name: streem.api.ListGroupAvailabilityRequest
   property_count: 5
   slug: streem-com-streem-api-list-group-availability-request
+- name: streem.api.ListRoomsResponse
+  property_count: 3
+  slug: streem-com-streem-api-list-rooms-response
+- name: streem.api.RunImageDetectorRequest
+  property_count: 2
+  slug: streem-com-streem-api-run-image-detector-request
+- name: streem.api.RunImageDetectorResponse
+  property_count: 1
+  slug: streem-com-streem-api-run-image-detector-response
+- name: streem.api.UpdateRoomNoteRequest
+  property_count: 2
+  slug: streem-com-streem-api-update-room-note-request
+- name: streem.api.UpdateStreemshotNoteRequest
+  property_count: 2
+  slug: streem-com-streem-api-update-streemshot-note-request
+- name: streem.api.UpdateUserAvailabilityRequest
+  property_count: 1
+  slug: streem-com-streem-api-update-user-availability-request
+- name: streem.api.UpdateUserAvailabilityResponse
+  property_count: 1
+  slug: streem-com-streem-api-update-user-availability-response
+- name: streem.api.UpdateUserRequest
+  property_count: 5
+  slug: streem-com-streem-api-update-user-request
 - name: streem.api.UpdateWebhookRequest
   property_count: 7
   slug: streem-com-streem-api-update-webhook-request
@@ -234,14 +280,14 @@ modified: '2026-10-21'
 name: Greply
 nav: Providers
 network: true
-overview: 'Greply publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Groups API, Images API, and 3 more. Tagged areas include Company, Data Analytics, Real-Time, API Platform, and Streaming.
+overview: 'Greply publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Companies API, Groups API, Images API, and 3 more. Tagged areas include Company, Data Analytics, Real-Time, API Platform, and Streaming.
 
 
   The Greply catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Greply''s developer surface includes API reference, getting-started guide, documentation, authentication, and 21 more developer resources.'
-random_paper: 12
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -257,29 +303,46 @@ rules:
   slug: streem-com-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.09
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 35.6
     contract_quality: 79.8
-    developer_ergonomics: 35.1
-    discoverability: 73.2
-    operational_transparency: 21.1
+    developer_ergonomics: 49.4
+    discoverability: 83.9
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.3
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -299,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -309,11 +372,11 @@ score:
 screenshot: https://apis.io/screenshots/streem-com/streem-com-2026-11-03T143922.png
 security:
 - kind: authentication
-  name: Streem Com Authentication
+  name: Greply Authentication
   slug: streem-com-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Streem Com Domain Security
+  name: Greply Domain Security
   slug: streem-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

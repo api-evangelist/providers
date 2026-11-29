@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sea-machines.com
@@ -106,7 +110,7 @@ description: Sea Machines Robotics builds autonomous command-and-control systems
 finops:
 - has_sources: true
   method: generated
-  name: Sea Machines Finops
+  name: Sea Machines Robotics Finops
   primary_unit: ''
   service_category: Marine Autonomy and Robotics
   slug: sea-machines-finops
@@ -117,24 +121,35 @@ modified: '2026-06-20'
 name: Sea Machines Robotics
 nav: Providers
 network: true
-overview: 'Sea Machines Robotics publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including SMLink Streaming-API, SMLink Control-API, and 3 more. Tagged areas include Marine, Autonomy, Robotics, Maritime, and Computer Vision.
+overview: 'Sea Machines Robotics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including SMLink Streaming-API, SMLink Control-API, and 3 more. Tagged areas include Marine, Autonomy, Robotics, Maritime, and Computer Vision.
 
 
   Sea Machines Robotics'' developer surface includes documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Sea Machines Plans Pricing
+- name: Sea Machines Robotics Plans Pricing
   plan_count: 1
   slug: sea-machines-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Sea Machines Rate Limits
+  name: Sea Machines Robotics Rate Limits
   slug: sea-machines-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 18.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.26
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -142,21 +157,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 32.1
+    contract_quality: 35.8
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 16.4
+    operational_transparency: 4.8
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,7 +181,7 @@ score:
 screenshot: https://apis.io/screenshots/sea-machines/sea-machines-2026-06-20T193612.png
 security:
 - kind: domain-security
-  name: Sea Machines Domain Security
+  name: Sea Machines Robotics Domain Security
   slug: sea-machines-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sea-machines

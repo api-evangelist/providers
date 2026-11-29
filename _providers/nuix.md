@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 128
   human_in_the_loop: 0
   name: Nuix Agentic Access
-  operation_count: 34
+  operation_count: 241
   slug: nuix-agentic-access
-  summary_line: 34 operations · 17 acting
+  summary_line: 241 operations · 128 acting
 api_count: 2
 apis:
 - description: GraphQL-based API for querying and managing discovery data within Nuix Discover, supporting queries and mutations for document review, production sets, and legal analytics workflows.
@@ -168,7 +172,7 @@ apis:
   description: The System API from Nuix — 10 operation(s) for system.
   name: Nuix System API
   slug: nuix-system-api
-artifact_total: 419
+artifact_total: 455
 collections:
 - collection_type: open
   name: NUIX ECC REST API Command Reference Case API
@@ -467,6 +471,31 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/nuix/refs/heads/main/finops/nuix-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/nuix/terms/nuix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nuix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nuix/privacy/nuix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nuix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nuix/eligibility/nuix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nuix-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nuix/ai-preferences/nuix-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nuix-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nuix/data-license/nuix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nuix-data-license.yml
 created: '2026-06-13'
 description: Nuix is a provider of investigative analytics and intelligence software that delivers data privacy, fraud and investigations, and legal eDiscovery solutions (Nuix Neo, Nuix Workstation, Nuix Discover, Nuix Adaptive Security). Developers integrate through the Nuix Engine SDK documented at developer.nuix.com, the GraphQL-based Nuix Discover Connect API, and the self-hosted Nuix Adaptive Security REST API for endpoint collection, cases, jobs and targets.
 examples:
@@ -729,8 +758,8 @@ examples:
   name: Nuix Rest V1 Cases Caseid Productionsets Post Simple Production Set
   slug: nuix-rest-v1-cases-caseId-productionSets-post-Simple-Production-Set
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Nuix Finops
   primary_unit: ''
   service_category: ''
@@ -742,27 +771,78 @@ graphqls:
   slug: nuix-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nuix.png
 json_schemas:
+- name: AboutResponse
+  property_count: 5
+  slug: nuix-about-response
+- name: AboutResponseV1
+  property_count: 12
+  slug: nuix-about-response-v1
+- name: AsyncFunctionResponse
+  property_count: 2
+  slug: nuix-async-function-response
 - name: AsyncFunctionStatusObject
   property_count: 26
   slug: nuix-async-function-status-object
 - name: AsyncFunctionStatus
   property_count: 26
   slug: nuix-async-function-status
+- name: AuditStatus
+  property_count: 4
+  slug: nuix-audit-status
+- name: AuthenticationRequest
+  property_count: 4
+  slug: nuix-authentication-request
+- name: AuthenticationResponse
+  property_count: 6
+  slug: nuix-authentication-response
+- name: BatchLoadDetailsResponse
+  property_count: 10
+  slug: nuix-batch-load-details-response
 - name: BulkApplyItemTagListRequest
   property_count: 13
   slug: nuix-bulk-apply-item-tag-list-request
+- name: BulkIngestionRequest
+  property_count: 11
+  slug: nuix-bulk-ingestion-request
 - name: BulkProductionSetWithProfilesRequest
   property_count: 16
   slug: nuix-bulk-production-set-with-profiles-request
 - name: BulkSearcherRequest
   property_count: 20
   slug: nuix-bulk-searcher-request
+- name: CaseDeleteResponse
+  property_count: 4
+  slug: nuix-case-delete-response
+- name: CaseDigest
+  property_count: 16
+  slug: nuix-case-digest
+- name: CaseHistoryEventResponse
+  property_count: 9
+  slug: nuix-case-history-event-response
+- name: CaseMetadataField
+  property_count: 2
+  slug: nuix-case-metadata-field
+- name: CaseResponse
+  property_count: 22
+  slug: nuix-case-response
+- name: ClusterRunResponse
+  property_count: 6
+  slug: nuix-cluster-run-response
+- name: ClusterThirdPartyDependency
+  property_count: 2
+  slug: nuix-cluster-third-party-dependency
 - name: Computer
   property_count: 13
   slug: nuix-computer
+- name: ConfigurationChangeResponse
+  property_count: 2
+  slug: nuix-configuration-change-response
 - name: createCaseRequest
   property_count: 2
   slug: nuix-create-case-request
+- name: CreateCaseSubsetRequest
+  property_count: 15
+  slug: nuix-create-case-subset-request
 - name: createConfigurationRequest
   property_count: 5
   slug: nuix-create-configuration-request
@@ -931,6 +1011,15 @@ json_schemas:
 - name: TaskToCreate
   property_count: 13
   slug: nuix-ecc-tasktocreate
+- name: FileUploadResponse
+  property_count: 1
+  slug: nuix-file-upload-response
+- name: GenericResponse
+  property_count: 1
+  slug: nuix-generic-response
+- name: ItemsShinglesRequest
+  property_count: 4
+  slug: nuix-items-shingles-request
 - name: jobActionRequest
   property_count: 1
   slug: nuix-job-action-request
@@ -958,6 +1047,9 @@ json_schemas:
 - name: launchCaseCollectionResponse
   property_count: 2
   slug: nuix-launch-case-collection-response
+- name: LicenseDescription
+  property_count: 16
+  slug: nuix-license-description
 - name: licenseResponse
   property_count: 3
   slug: nuix-license-response
@@ -994,6 +1086,15 @@ json_schemas:
 - name: modifyGroupRequest
   property_count: 5
   slug: nuix-modify-group-request
+- name: NuixItemKindResponse
+  property_count: 2
+  slug: nuix-nuix-item-kind-response
+- name: NuixItemTypeResponse
+  property_count: 5
+  slug: nuix-nuix-item-type-response
+- name: OcrTemplateDetails
+  property_count: 21
+  slug: nuix-ocr-template-details
 - name: AboutResponse
   property_count: 5
   slug: nuix-rest-aboutresponse
@@ -1582,15 +1683,51 @@ json_schemas:
 - name: WordCountsResponse
   property_count: 2
   slug: nuix-rest-wordcountsresponse
+- name: SearchHitResponse
+  property_count: 3
+  slug: nuix-search-hit-response
+- name: SearchMacroStructuredResponse
+  property_count: 2
+  slug: nuix-search-macro-structured-response
 - name: SearchNativeRequest
   property_count: 25
   slug: nuix-search-native-request
+- name: SingleContainerIngestionRequestIngestibleCenteraCluster
+  property_count: 11
+  slug: nuix-single-container-ingestion-request-ingestible-centera-cluster
+- name: SingleContainerIngestionRequestIngestibleEnterpriseVault
+  property_count: 11
+  slug: nuix-single-container-ingestion-request-ingestible-enterprise-vault
+- name: SingleContainerIngestionRequestIngestibleExchangeMailbox
+  property_count: 11
+  slug: nuix-single-container-ingestion-request-ingestible-exchange-mailbox
+- name: SingleContainerIngestionRequestIngestibleMicrosoft365
+  property_count: 11
+  slug: nuix-single-container-ingestion-request-ingestible-microsoft365
+- name: SingleContainerIngestionRequestIngestibleSplitFileList
+  property_count: 11
+  slug: nuix-single-container-ingestion-request-ingestible-split-file-list
 - name: standardResponse
   property_count: 3
   slug: nuix-standard-response
 - name: systemInfoResponse
   property_count: 7
   slug: nuix-system-info-response
+- name: SystemPropertyResponse
+  property_count: 3
+  slug: nuix-system-property-response
+- name: ThirdPartyDependencyResponse
+  property_count: 5
+  slug: nuix-third-party-dependency-response
+- name: UserScriptRequest
+  property_count: 9
+  slug: nuix-user-script-request
+- name: UserScriptRequestV2
+  property_count: 8
+  slug: nuix-user-script-request-v2
+- name: WordCountsRequest
+  property_count: 10
+  slug: nuix-word-counts-request
 jsonld:
 - class_count: 26
   name: Nuix Context
@@ -1601,18 +1738,18 @@ modified: '2026-10-21'
 name: Nuix
 nav: Providers
 network: true
-overview: 'Nuix publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Case API, Collection and Survey API, Collection Configuration API, and 21 more. Tagged areas include Forensics, eDiscovery, Investigations, Compliance, and Data Processing.
+overview: 'Nuix publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Case API, Collection and Survey API, Collection Configuration API, and 21 more. Tagged areas include Forensics, eDiscovery, Investigations, Compliance, and Data Processing.
 
 
   The Nuix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Nuix''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, API reference, engineering blog, and 51 more developer resources.'
+  Nuix''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, API reference, engineering blog, and 56 more developer resources.'
 plans:
 - name: Nuix Plans Pricing
   plan_count: 1
   slug: nuix-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Nuix Rate Limits
@@ -1647,29 +1784,46 @@ scopes:
   slug: nuix-scopes
   summary_line: 5 scopes
 score:
-  band: strong
-  composite: 59.6
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.59
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 75.8
     catalog_earned_first_party: 16.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 59.8
-    developer_ergonomics: 60.1
-    discoverability: 74.1
-    operational_transparency: 57.9
+    contract_quality: 65.1
+    developer_ergonomics: 67.3
+    discoverability: 85.7
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.1
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1685,10 +1839,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

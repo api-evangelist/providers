@@ -12,40 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 59
   human_in_the_loop: 0
   name: Aurora Solar Agentic Access
-  operation_count: 37
+  operation_count: 122
   slug: aurora-solar-agentic-access
-  summary_line: 37 operations · 15 acting
+  summary_line: 122 operations · 59 acting
 api_count: 1
 apis:
 - baseURL: https://api.aurorasolar.com
@@ -298,7 +303,7 @@ modified: '2026-10-06'
 name: Aurora Solar
 nav: Providers
 network: true
-overview: 'Aurora Solar publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Consumption Profiles API, Designs API, and 26 more. Tagged areas include Solar, Solar Design, PV, Proposals, and Cleantech.
+overview: 'Aurora Solar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Agreements API, Consumption Profiles API, Designs API, and 26 more. Tagged areas include Solar, Solar Design, PV, Proposals, and Cleantech.
 
 
   The Aurora Solar catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -309,7 +314,7 @@ plans:
 - name: Aurora Solar Plans Pricing
   plan_count: 5
   slug: aurora-solar-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Aurora Solar Rate Limits
@@ -329,23 +334,40 @@ rules:
   slug: aurora-solar-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 13.2
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.48
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 57.0
+    contract_quality: 60.5
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.0
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -358,9 +380,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

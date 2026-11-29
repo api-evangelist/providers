@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -422,7 +426,7 @@ modified: '2026-09-13'
 name: Cox Automotive
 nav: Providers
 network: true
-overview: 'Cox Automotive publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apply Configuration API, Body Styles API, Consumer Ratings API, and 29 more. Tagged areas include Cox Automotive, Automotive, Vehicle Data, Vehicle Valuations, and Auctions.
+overview: 'Cox Automotive publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Apply Configuration API, Body Styles API, Consumer Ratings API, and 29 more. Tagged areas include Cox Automotive, Automotive, Vehicle Data, Vehicle Valuations, and Auctions.
 
 
   The Cox Automotive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -433,7 +437,7 @@ plans:
 - name: Cox Automotive Plans Pricing
   plan_count: 0
   slug: cox-automotive-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Cox Automotive Rate Limits
@@ -458,9 +462,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.2
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.65
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -468,13 +489,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 17.0
     contract_governance: 31.8
     contract_quality: 47.8
     developer_ergonomics: 70.8
     discoverability: 71.4
-    operational_transparency: 57.9
-  previous_composite: 53.2
+    operational_transparency: 54.8
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -491,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

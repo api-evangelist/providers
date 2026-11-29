@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -117,10 +121,21 @@ press:
 - date: ''
   title: Vulcan Materials 2026 proxy details CEO shift, pay - VMC
   url: https://www.stocktitan.net/sec-filings/VMC/def-14a-vulcan-materials-co-definitive-proxy-statement-4382cb092fff.html
-random_paper: 0
+random_paper: 18
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 11.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.28
   coverage:
     artifact_dirs: 8
     catalog_earned: 39.5
@@ -132,10 +147,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 50.0
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -143,15 +158,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.9
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,11 +176,11 @@ score:
 screenshot: https://apis.io/screenshots/vulcan-materials/vulcan-materials-2026-10-11T193325.png
 security:
 - kind: domain-security
-  name: Vulcan Materials Domain Security
+  name: Vulcan Materials Company Domain Security
   slug: vulcan-materials-domain-security
   summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
-  name: Vulcan Materials Vulnerability Disclosure
+  name: Vulcan Materials Company Vulnerability Disclosure
   slug: vulcan-materials-vulnerability-disclosure
   summary_line: no policy recorded
 slug: vulcan-materials

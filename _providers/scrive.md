@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 5
@@ -56,41 +60,172 @@ apis:
   baseurl_source: declared
   description: The Access Control API from Scrive — 7 operation(s) for access control.
   name: Scrive Access Control API
+  phrasing_intents:
+  - id: createUserGroup
+    intent: Create a user group
+    question: How do I create a group of users who can share access to documents?
+  - id: getUserGroup
+    intent: Get a user group
+    question: What are the details of a user group I created?
+  - id: listGroupUsers
+    intent: List members of a user group
+    question: Who belongs to a particular user group?
+  - id: listAccessRoles
+    intent: List a user's access roles
+    question: Which access roles does a given user have?
+  - id: grantAccessRole
+    intent: Grant an access role to a user
+    question: How do I give a user a new access role?
+  - id: deleteAccessRole
+    intent: Revoke an access role from a user
+    question: How do I take away an access role from a user?
+  - id: createFolder
+    intent: Create a folder
+    question: How do I create a folder to organize documents?
+  - id: getFolder
+    intent: View a folder
+    question: What are the details of a folder I created?
+  phrasing_ops: 9
   slug: scrive-access-control-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
   description: The Attachments API from Scrive — 9 operation(s) for attachments.
   name: Scrive Attachments API
+  phrasing_intents:
+  - id: setAttachments
+    intent: Attach author files to a document
+    question: How do I attach files to a document so the author can see them?
+  - id: setFileToSignatory
+    intent: Attach a file to a signatory
+    question: How do I give one signatory a file to review before signing?
+  - id: getMainFile
+    intent: Download a document's main file
+    question: How do I download the main document file?
+  - id: getZip
+    intent: Download all document files as a ZIP
+    question: How do I download every file attached to a document in one ZIP?
+  - id: listAttachments
+    intent: List reusable attachments
+    question: What reusable attachments have I uploaded?
+  - id: newAttachment
+    intent: Create a reusable attachment
+    question: How do I upload a file so I can reuse it on many documents?
+  - id: downloadAttachment
+    intent: Download a reusable attachment
+    question: How do I download an attachment I uploaded?
+  - id: shareAttachment
+    intent: Share or unshare a reusable attachment
+    question: How do I share an attachment with someone?
+  phrasing_ops: 9
   slug: scrive-attachments-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
   description: The Callbacks API from Scrive — 1 operation(s) for callbacks.
   name: Scrive Callbacks API
+  phrasing_intents:
+  - id: triggerCallback
+    intent: Trigger a manual callback for a document
+    question: Can I force a callback to my webhook URL for a document?
+  phrasing_ops: 1
   slug: scrive-callbacks-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
   description: The Documents API from Scrive — 13 operation(s) for documents.
   name: Scrive Documents API
+  phrasing_intents:
+  - id: newDocument
+    intent: Create a new e-sign document
+    question: How do I create a new e-sign document from a file?
+  - id: updateDocument
+    intent: Update an existing e-sign document
+    question: Can I change the text or layout of a document after creating it?
+  - id: setFile
+    intent: Set the main file of an e-sign document
+    question: How do I replace the main file of an e-sign document?
+  - id: appendFile
+    intent: Append a PDF to an e-sign document
+    question: Can I add another page to an e-sign document after it's created?
+  - id: startDocument
+    intent: Start the signing process
+    question: How do I kick off the signing process for a document?
+  - id: getDocument
+    intent: Retrieve an e-sign document
+    question: How do I view the full e-sign document?
+  - id: getByShortId
+    intent: Retrieve an e-sign document by short ID
+    question: Can I find a document using its short ID?
+  - id: listDocuments
+    intent: List e-sign documents
+    question: Which e-sign documents do I have?
+  phrasing_ops: 13
   slug: scrive-documents-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
   description: The e-ID Authentication API from Scrive — 3 operation(s) for e-id authentication.
   name: Scrive e-ID Authentication API
+  phrasing_intents:
+  - id: setAuthToView
+    intent: Require an e-ID method to view a document
+    question: How do I make a signatory prove identity before viewing a document?
+  - id: setAuthToSign
+    intent: Require an e-ID method to sign
+    question: Can I require a Nordic bank ID so the signer must authenticate with it?
+  - id: setAuthToViewArchived
+    intent: Require an e-ID method to view archived
+    question: Can I require a signatory to authenticate before viewing an archived copy?
+  phrasing_ops: 3
   slug: scrive-e-id-authentication-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Monitor API from Scrive — 1 operation(s) for monitor.
   name: Scrive Monitor API
+  phrasing_intents:
+  - id: monitorStatus
+    intent: Check the monitor service status
+    question: Is the document monitor service up and responding?
+  phrasing_ops: 1
   slug: scrive-monitor-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
   description: The Signing API from Scrive — 7 operation(s) for signing.
   name: Scrive Signing API
+  phrasing_intents:
+  - id: remind
+    intent: Remind signatories to sign a document
+    question: How do I nudge signatories who haven't signed yet?
+  - id: forward
+    intent: Forward a signed document to someone
+    question: Can I forward a signed document to a colleague?
+  - id: restart
+    intent: Restart a document from the beginning
+    question: How do I start a document over from the beginning?
+  - id: resend
+    intent: Resend a signatory's invitation
+    question: A signatory lost their invitation email, can I resend it?
+  - id: getQrCode
+    intent: Get a sign-link QR code for a signatory
+    question: Can I generate a QR code so a signatory can sign on their phone?
+  - id: signingData
+    intent: Get signing data for a signatory
+    question: What signing data does a signatory need to complete a document?
+  - id: changeMobile
+    intent: Change a signatory's mobile number
+    question: A signatory changed their phone number, can I update it?
+  phrasing_ops: 7
   slug: scrive-signing-api
 - baseURL: https://scrive.com/api/v2
   baseurl_source: declared
   description: The Templates API from Scrive — 2 operation(s) for templates.
   name: Scrive Templates API
+  phrasing_intents:
+  - id: newFromTemplate
+    intent: Create a document from a template
+    question: How do I create a new document from a template?
+  - id: cloneDocument
+    intent: Clone an existing document
+    question: Can I make a copy of an existing document?
+  phrasing_ops: 2
   slug: scrive-templates-api
 artifact_total: 26
 collections:
@@ -202,7 +337,7 @@ modified: '2026-07-03'
 name: Scrive
 nav: Providers
 network: true
-overview: 'Scrive publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control API, Attachments API, Callbacks API, and 5 more. Tagged areas include E-Signature, Digital Identity, eID, BankID, and MitID.
+overview: 'Scrive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Access Control API, Attachments API, Callbacks API, and 5 more. Tagged areas include E-Signature, Digital Identity, eID, BankID, and MitID.
 
 
   The Scrive catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -213,7 +348,7 @@ plans:
 - name: Scrive Plans Pricing
   plan_count: 4
   slug: scrive-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Scrive Rate Limits
@@ -238,9 +373,26 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.9
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.58
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -248,19 +400,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 44.5
+    contract_quality: 48.5
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 7.9
+    discoverability: 75.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 28.9
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

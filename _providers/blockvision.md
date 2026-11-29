@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Blockvision Agentic Access
+  name: BlockVision Agentic Access
   operation_count: 36
   slug: blockvision-agentic-access
   summary_line: 36 operations
@@ -197,12 +201,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/blockvision-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/blockvision/terms/blockvision-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blockvision-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blockvision/privacy/blockvision-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blockvision-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blockvision/eligibility/blockvision-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blockvision-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blockvision/ai-preferences/blockvision-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blockvision-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blockvision/data-license/blockvision-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blockvision-data-license.yml
 created: '2026-07-17'
 description: BlockVision is a Web3 data infrastructure provider offering multi-chain node, indexing, and on-chain data-retrieval APIs for developers building decentralized applications. Its stack includes an Indexing API service (real-time account, coin/token, NFT, DeFi, DEX-market and smart-contract data across Sui, Monad, Ethereum, Arbitrum, BNB Chain, Optimism and Polygon), an RPC Node service (AceNode) with geo-distributed low-latency and archive access, a gRPC endpoint for Sui, and Explorer-as-a-Service (branded block explorers such as SuiVision and BBScan). Requests to the Data API (api.blockvision.org, versioned under /v2) are authenticated with an x-api-key header and metered in Compute Units. Originally added to the API Evangelist network as a portfolio company of Qiming, this profile has been enriched from BlockVision's public developer surface.
 finops:
 - has_sources: true
   method: derived
-  name: Blockvision Finops
+  name: BlockVision Finops
   primary_unit: ''
   service_category: ''
   slug: blockvision-finops
@@ -219,12 +248,12 @@ overview: 'BlockVision publishes 2 API contracts indexed on the [APIs.io](https:
   The BlockVision catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BlockVision''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  BlockVision''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Blockvision Plans Pricing
+- name: BlockVision Plans Pricing
   plan_count: 0
   slug: blockvision-plans-pricing
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -240,23 +269,34 @@ rules:
   slug: blockvision-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 45.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.63
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 56.6
+    contract_quality: 63.9
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 39.4
+    operational_transparency: 11.9
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -282,11 +322,11 @@ score:
 screenshot: https://apis.io/screenshots/blockvision/blockvision-2026-07-25T203400.png
 security:
 - kind: authentication
-  name: Blockvision Authentication
+  name: BlockVision Authentication
   slug: blockvision-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Blockvision Domain Security
+  name: BlockVision Domain Security
   slug: blockvision-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: blockvision

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -89,10 +93,21 @@ name: BRGM
 nav: Providers
 network: true
 overview: BRGM is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Geology, Earth Science, Public Service, and France.
-random_paper: 16
+random_paper: 8
 score:
   band: minimal
-  composite: 5.3
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 6.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.28
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -106,8 +121,8 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 44.6
-    operational_transparency: 10.5
+    discoverability: 55.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -122,7 +137,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.3
+  previous_composite: 6.3
   provenance:
     mcp: unknown
   regulatory:
@@ -131,8 +146,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,11 +156,11 @@ score:
 screenshot: https://apis.io/screenshots/brgm/brgm-2026-11-03T122556.png
 security:
 - kind: domain-security
-  name: Brgm Domain Security
+  name: BRGM Domain Security
   slug: brgm-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
-  name: Brgm Vulnerability Disclosure
+  name: BRGM Vulnerability Disclosure
   slug: brgm-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: brgm

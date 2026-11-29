@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Open Brewery Db Agentic Access
+  name: Open Brewery DB Agentic Access
   operation_count: 6
   slug: open-brewery-db-agentic-access
   summary_line: 6 operations
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://api.openbrewerydb.org/v1
   baseurl_source: spec
+  conformant_ops: 5
   description: Brewery listing, retrieval, search, autocomplete, and metadata operations.
   name: Open Brewery DB Breweries API
   slug: open-brewery-db-breweries-api
@@ -123,7 +128,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Open Brewery Db Finops
+  name: Open Brewery DB Finops
   primary_unit: request
   service_category: API
   slug: open-brewery-db-finops
@@ -162,13 +167,13 @@ overview: 'Open Brewery DB publishes 1 API contract indexed on the [APIs.io](htt
 
   Open Brewery DB''s developer surface includes documentation, engineering blog, pricing, and 8 more developer resources.'
 plans:
-- name: Open Brewery Db Plans Pricing
+- name: Open Brewery DB Plans Pricing
   plan_count: 1
   slug: open-brewery-db-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Open Brewery Db Rate Limits
+  name: Open Brewery DB Rate Limits
   slug: open-brewery-db-rate-limits
 rules:
 - authorship: generated
@@ -183,8 +188,19 @@ rules:
     warn: 4
   slug: open-brewery-db-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 28.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.71
   coverage:
     artifact_dirs: 18
     catalog_earned: 45.3
@@ -194,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 52.6
+    contract_quality: 59.3
     developer_ergonomics: 11.9
-    discoverability: 60.0
-    operational_transparency: 2.6
-  previous_composite: 25.6
+    discoverability: 66.7
+    operational_transparency: 4.8
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,7 +241,7 @@ score:
 screenshot: https://apis.io/screenshots/open-brewery-db/open-brewery-db-2026-06-20T190730.png
 security:
 - kind: domain-security
-  name: Open Brewery Db Domain Security
+  name: Open Brewery DB Domain Security
   slug: open-brewery-db-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: open-brewery-db

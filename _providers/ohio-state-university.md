@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN 2.10.10 open data portal operated by Ohio State's Center for Human Resource Research. The full CKAN Action API is public for read (status_show, package_list, package_show, datastore search) and c
@@ -76,11 +80,13 @@ apis:
   slug: ror
 - baseURL: https://content.osu.edu/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Course and section search against the Student Information System term data.
   name: Ohio State University Classes API
   slug: ohio-state-university-classes-api
 - baseURL: https://content.osu.edu/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Public campus events feed.
   name: Ohio State University Events API
   slug: ohio-state-university-events-api
@@ -169,6 +175,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/ohio-state-university/privacy/ohio-state-university-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ohio-state-university-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/ohio-state-university/ai-preferences/ohio-state-university-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ohio-state-university-ai-preferences.yml
 created: '2026-06-03'
 description: 'The Ohio State University is a large public land-grant research university in Columbus, Ohio, United States. It operates no central developer portal and publishes no OpenAPI, no API key programme and no developer documentation for any of its surfaces. What it does operate, verified live on 2026-09-01, is a small set of genuinely institution-run programmable surfaces: an unauthenticated JSON class-search and campus-events API at content.osu.edu/v2 that identifies itself as "OSU Mobile API v2" and backs the public class search at classes.osu.edu; a CKAN 2.10.10 open data portal at data.chrr.ohio-state.edu run by the Center for Human Resource Research, which mints its own DataCite DOIs under prefix 10.82271; and an institution-wide Shibboleth SAML 2.0 Identity Provider published in the InCommon Federation under entityID urn:mace:incommon:osu.edu with REFEDS Research and Scholarship and SIRTFI assurance. Everything else that looks like an Ohio State API is a vendor platform running
   under an Ohio State name: the Knowledge Bank repository is DSpace hosted by Atmire, library discovery is Ex Libris Primo, and the LMS is Instructure Canvas. Those tenancies are recorded here as relationships, not as Ohio State contracts.'
@@ -210,13 +226,13 @@ modified: '2026-09-01'
 name: Ohio State University
 nav: Providers
 network: true
-overview: 'Ohio State University publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Classes API, Events API, and 10 more. Tagged areas include University, Higher Education, Education, United States, and Public Research University.
+overview: 'Ohio State University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Classes API, Events API, and 10 more. Tagged areas include University, Higher Education, Education, United States, and Public Research University.
 
 
   The Ohio State University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ohio State University''s developer surface includes engineering blog, authentication, and 17 more developer resources.'
+  Ohio State University''s developer surface includes engineering blog, authentication, and 19 more developer resources.'
 plans:
 - name: Ohio State University Plans Pricing
   plan_count: 2
@@ -241,9 +257,20 @@ rules:
   slug: ohio-state-university-rules
 score:
   band: emerging
-  composite: 22.1
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 23.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -251,12 +278,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 22.1
+    contract_quality: 24.5
     developer_ergonomics: 23.8
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +291,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.1
+  previous_composite: 22.7
   provenance:
     conformance: first-party
     contracts:
@@ -277,9 +304,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

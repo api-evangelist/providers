@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: A remote Model Context Protocol endpoint published on aeternity.com and advertised through RFC 9728 protected-resource metadata and RFC 8414 authorization-server metadata. The endpoint is OAuth 2.1 ga
@@ -52,31 +56,37 @@ apis:
   slug: aeternity-mcp-server
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 6
   description: The Accounts API from Aeternity — 7 operation(s) for accounts.
   name: Aeternity Accounts API
   slug: aeternity-accounts-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 3
   description: The Aex141 API from Aeternity — 7 operation(s) for aex141.
   name: Aeternity Aex141 API
   slug: aeternity-aex141-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 2
   description: The Aex9 API from Aeternity — 6 operation(s) for aex9.
   name: Aeternity Aex9 API
   slug: aeternity-aex9-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Channels API from Aeternity — 2 operation(s) for channels.
   name: Aeternity Channels API
   slug: aeternity-channels-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Contracts API from Aeternity — 3 operation(s) for contracts.
   name: Aeternity Contracts API
   slug: aeternity-contracts-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 2
   description: The Dex API from Aeternity — 2 operation(s) for dex.
   name: Aeternity Dex API
   slug: aeternity-dex-api
@@ -97,6 +107,7 @@ apis:
   slug: aeternity-internal-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Key Blocks API from Aeternity — 3 operation(s) for key blocks.
   name: Aeternity Key Blocks API
   slug: aeternity-key-blocks-api
@@ -107,31 +118,37 @@ apis:
   slug: aeternity-micro-blocks-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Names API from Aeternity — 9 operation(s) for names.
   name: Aeternity Names API
   slug: aeternity-names-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Oracles API from Aeternity — 5 operation(s) for oracles.
   name: Aeternity Oracles API
   slug: aeternity-oracles-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 14
   description: The Stats API from Aeternity — 15 operation(s) for stats.
   name: Aeternity Stats API
   slug: aeternity-stats-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from Aeternity — 1 operation(s) for status.
   name: Aeternity Status API
   slug: aeternity-status-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Transactions API from Aeternity — 5 operation(s) for transactions.
   name: Aeternity Transactions API
   slug: aeternity-transactions-api
 - baseURL: https://mainnet.aeternity.io/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Transfers API from Aeternity — 1 operation(s) for transfers.
   name: Aeternity Transfers API
   slug: aeternity-transfers-api
@@ -300,6 +317,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/aeternity-middleware-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/aeternity/privacy/aeternity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeternity-privacy-policy.yml
 created: '2026-09-12'
 description: 'æternity is an open-source layer-1 blockchain platform, launched in 2018 and stewarded by the Aeternity Foundation, whose protocol ships two public, unauthenticated HTTP APIs: the æternity node API (OpenAPI 3.0, 79 operations across chain, transaction, account, contract, oracle, naming-system, state-channel and node-operator surfaces) and the æternity Middleware (ae_mdw) API (OpenAPI 3.0, 76 REST operations plus an open GraphQL endpoint with 85 query fields and a WebSocket subscription stream). The platform adds the Sophia smart-contract language, the FATE virtual machine, state channels, protocol-native oracles, the æternity Naming System (AENS) and Hyperchains, and is consumed through first-party JavaScript/TypeScript, CLI and calldata SDKs published to npm, plus the æScan explorer, ÆStudio IDE and Superhero wallet/DEX.'
 finops:
@@ -320,18 +342,18 @@ modified: '2026-09-12'
 name: Aeternity
 nav: Providers
 network: true
-overview: 'Aeternity publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Aex141 API, Aex9 API, and 15 more. Tagged areas include Blockchain, Layer 1, Smart Contracts, Cryptocurrency, and Web3.
+overview: 'Aeternity publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Aex141 API, Aex9 API, and 15 more. Tagged areas include Blockchain, Layer 1, Smart Contracts, Cryptocurrency, and Web3.
 
 
   The Aeternity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aeternity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, CLI, and 27 more developer resources.'
+  Aeternity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, CLI, and 28 more developer resources.'
 plans:
 - name: Aeternity Plans Pricing
   plan_count: 0
   slug: aeternity-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: Aeternity Rate Limits
@@ -355,10 +377,27 @@ scopes:
   slug: aeternity-scopes
   summary_line: 1 scope · authorization_code
 score:
-  band: strong
-  composite: 55.0
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -366,13 +405,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 57.0
     developer_ergonomics: 80.4
     discoverability: 80.0
-    operational_transparency: 65.8
-  previous_composite: 55.0
+    operational_transparency: 61.9
+  previous_composite: 54.1
   provenance:
     conformance: derived
     contracts:
@@ -387,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

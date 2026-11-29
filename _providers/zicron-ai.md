@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/zicron-ai/mcp/zicron-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/zicron-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/zicron-ai/plans/zicron-ai-plans-pricing.yml
   title: ''
@@ -95,15 +104,26 @@ network: true
 overview: 'zicron-ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Productivity, Knowledge Management, and Software-as-a-Service.
 
 
-  zicron-ai''s developer surface includes engineering blog, pricing, and 8 more developer resources.'
+  zicron-ai''s developer surface includes engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Zicron Ai Plans Pricing
+- name: zicron-ai Plans Pricing
   plan_count: 1
   slug: zicron-ai-plans-pricing
-random_paper: 20
+random_paper: 24
 score:
   band: emerging
-  composite: 11.5
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.0
   coverage:
     artifact_dirs: 10
     catalog_earned: 35.0
@@ -111,13 +131,13 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 48.2
+    developer_ergonomics: 2.4
+    discoverability: 51.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -125,17 +145,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.5
+  previous_composite: 13.0
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,7 +163,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Zicron Ai Domain Security
+  name: zicron-ai Domain Security
   slug: zicron-ai-domain-security
   summary_line: DMARC
 slug: zicron-ai

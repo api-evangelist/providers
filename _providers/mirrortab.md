@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Mirrortab Agentic Access
+  name: MirrorTab Agentic Access
   operation_count: 3
   slug: mirrortab-agentic-access
   summary_line: 3 operations · 3 acting
@@ -135,6 +139,11 @@ common:
   title: ''
   type: Authentication
   url: authentication/mirrortab-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/mirrortab/privacy/mirrortab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mirrortab-privacy-policy.yml
 created: '2026-07-17'
 description: MirrorTab is a cybersecurity company that stops automated attacks against web applications and APIs by serving the application through an isolated, server-side rendered browser session so the DOM, code, and data are never exposed to the end browser. Rather than detecting bots, it removes the surface they operate on, blocking credential stuffing, agentic-AI automation, man-in-the-browser attacks, malicious extensions, XSS, formjacking, clickjacking, and CSRF without endpoint agents or application code changes. MirrorTab is edge-driven and integrates alongside existing CDNs, WAFs, and fraud platforms. Founded by the CTO and co-founder of Honey (acquired by PayPal), the company also publishes a public v1 REST API to programmatically create, list, and remove MirrorTab browser sessions.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mirrortab.png
@@ -149,8 +158,8 @@ overview: 'MirrorTab publishes 1 API contract indexed on the [APIs.io](https://a
   The MirrorTab catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MirrorTab''s developer surface includes engineering blog, documentation, API reference, authentication, and 13 more developer resources.'
-random_paper: 18
+  MirrorTab''s developer surface includes engineering blog, documentation, API reference, authentication, and 14 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -166,9 +175,26 @@ rules:
   slug: mirrortab-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.14
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -176,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 47.1
+    contract_quality: 53.1
     developer_ergonomics: 32.7
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 34.4
+    operational_transparency: 4.8
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -198,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -208,11 +234,11 @@ score:
 screenshot: https://apis.io/screenshots/mirrortab/mirrortab-2026-08-07T183736.png
 security:
 - kind: authentication
-  name: Mirrortab Authentication
+  name: MirrorTab Authentication
   slug: mirrortab-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Mirrortab Domain Security
+  name: MirrorTab Domain Security
   slug: mirrortab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

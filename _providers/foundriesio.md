@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: FoundriesFactory is a SaaS platform for Linux IoT and Edge device management, providing tools for building, testing, deploying, and maintaining secure devices.
@@ -91,11 +95,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/foundriesio-foundriesio-security.txt
-- group: auth
-  href: https://artifacts.apis.io/foundriesio/well-known/foundriesio-api-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/foundriesio-api-security.txt
 - group: agent
   href: https://artifacts.apis.io/foundriesio/well-known/foundriesio-well-known.yml
   title: ''
@@ -168,6 +167,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/foundriesio
+- group: commercial
+  href: https://artifacts.apis.io/foundriesio/terms/foundriesio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foundriesio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foundriesio/privacy/foundriesio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/foundriesio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/foundriesio/eligibility/foundriesio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/foundriesio-eligibility.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation exists but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec is published.
@@ -205,15 +219,15 @@ overview: 'Foundries.io is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Foundries.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Foundries.io''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
+  Foundries.io''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
-- name: Foundriesio Plans Pricing
+- name: Foundries.io Plans Pricing
   plan_count: 0
   slug: foundriesio-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Foundriesio Rate Limits
+  name: Foundries.io Rate Limits
   slug: foundriesio-rate-limits
 rules:
 - authorship: generated
@@ -229,35 +243,46 @@ rules:
     warn: 1
   slug: foundriesio-rules
 scopes:
-- name: Foundriesio Scopes
+- name: Foundries.io Scopes
   scope_count: 0
   slug: foundriesio-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 26.8
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 37.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.41
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 25.0
-    discoverability: 65.2
-    operational_transparency: 28.9
+    contract_quality: 21.1
+    developer_ergonomics: 42.9
+    discoverability: 76.8
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.8
+  previous_composite: 39.4
   provenance:
     conformance: derived
     contracts:
@@ -271,21 +296,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/foundriesio/foundriesio-2026-11-03T132313.png
 security:
 - kind: authentication
-  name: Foundriesio Authentication
+  name: Foundries.io Authentication
   slug: foundriesio-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Foundriesio Domain Security
+  name: Foundries.io Domain Security
   slug: foundriesio-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: foundriesio

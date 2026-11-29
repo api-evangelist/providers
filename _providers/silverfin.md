@@ -22,27 +22,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 1
@@ -190,7 +194,7 @@ apis:
   description: The Workflows API from Silverfin — 7 operation(s) for workflows.
   name: Silverfin Workflows API
   slug: silverfin-workflows-api
-artifact_total: 50
+artifact_total: 51
 asyncapis:
 - description: ''
   name: Silverfin Webhooks
@@ -386,6 +390,9 @@ json_schemas:
 - name: SyncReference
   property_count: 0
   slug: silverfin-sync-reference
+- name: WebhookEvent
+  property_count: 0
+  slug: silverfin-webhook-event
 jsonld:
 - class_count: 27
   name: Silverfin Context
@@ -396,14 +403,14 @@ modified: '2026-07-21'
 name: Silverfin
 nav: Providers
 network: true
-overview: 'Silverfin publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Mapping Lists API, Accountancy Synchronisation Entities API, Accounts API, and 25 more. Tagged areas include Company, Business Applications, Accounting, Financial Close, and Bookkeeping.
+overview: 'Silverfin publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account Mapping Lists API, Accountancy Synchronisation Entities API, Accounts API, and 25 more. Tagged areas include Company, Business Applications, Accounting, Financial Close, and Bookkeeping.
 
 
   The Silverfin catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Silverfin''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, CLI, support, and 25 more developer resources.'
-random_paper: 18
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -424,22 +431,39 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.4
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 47.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.31
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 74.3
     developer_ergonomics: 63.7
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -448,7 +472,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 45.7
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -464,9 +488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

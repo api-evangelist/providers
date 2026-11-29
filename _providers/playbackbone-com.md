@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,6 +97,31 @@ common:
   title: ''
   type: Website
   url: https://playbackbone.com/
+- group: commercial
+  href: https://artifacts.apis.io/playbackbone-com/terms/playbackbone-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/playbackbone-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/playbackbone-com/privacy/playbackbone-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/playbackbone-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/playbackbone-com/eligibility/playbackbone-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/playbackbone-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/playbackbone-com/ai-preferences/playbackbone-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/playbackbone-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/playbackbone-com/data-license/playbackbone-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/playbackbone-com-data-license.yml
 created: '2026-10-22'
 description: Backbone sells handheld gaming controllers and devices, such as the Backbone Pro and Backbone One, along with the Backbone App that lets gamers play mobile, console, and PC games on their phones or stream from cloud services. The products target gamers who want portable, low‑latency control for services like Xbox Cloud Gaming, PlayStation Remote Play, Steam Link, Apple Arcade, and NVIDIA GeForce NOW.
 image: http:///backbone.com/cdn/shop/files/og-preview_e29fc957-c09b-47d4-8a14-9f39c2f06e07.jpg?v=1628717523
@@ -104,41 +133,53 @@ network: true
 overview: 'Backbone is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming Controllers, Mobile Gaming, Cloud Gaming, Console Accessories, and Gaming App.
 
 
-  Backbone''s developer surface includes getting-started guide, documentation, and 10 more developer resources.'
-random_paper: 15
+  Backbone''s developer surface includes getting-started guide, documentation, and 15 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 11.1
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 17.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.4
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 56.3
-    operational_transparency: 5.3
+    developer_ergonomics: 21.4
+    discoverability: 57.1
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.7
+  previous_composite: 17.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,7 +188,7 @@ score:
 screenshot: https://apis.io/screenshots/playbackbone-com/playbackbone-com-2026-11-03T141316.png
 security:
 - kind: domain-security
-  name: Playbackbone Com Domain Security
+  name: Backbone Domain Security
   slug: playbackbone-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: playbackbone-com

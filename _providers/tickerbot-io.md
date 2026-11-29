@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
-  name: Tickerbot Io Agentic Access
+  name: tickerbot-io Agentic Access
   operation_count: 41
   slug: tickerbot-io-agentic-access
   summary_line: 41 operations · 19 acting · 1 human-in-the-loop
@@ -56,68 +60,215 @@ apis:
   baseurl_source: declared
   description: The Bars API from tickerbot-io — 1 operation(s) for bars.
   name: tickerbot-io Bars API
+  phrasing_intents:
+  - id: get_bars
+    intent: Get OHLCV bars for a ticker
+    question: Can I get daily bars for a stock going back to 2003?
+  phrasing_ops: 1
   slug: tickerbot-io-bars-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Phone registrations backing the mobile_push webhook channel.
   name: tickerbot-io Devices API
+  phrasing_intents:
+  - id: register_device
+    intent: Register a mobile push token
+    question: How do I get push notifications on my phone?
+  - id: list_devices
+    intent: List registered devices
+    question: Which devices are registered on my account?
+  - id: delete_device
+    intent: Unregister a mobile device
+    question: How do I stop push notifications going to a device?
+  phrasing_ops: 3
   slug: tickerbot-io-devices-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: The ETF API from tickerbot-io — 2 operation(s) for etf.
   name: tickerbot-io ETF API
+  phrasing_intents:
+  - id: get_etf_holdings
+    intent: List an ETF's holdings ranked by weight
+    question: What does an ETF hold, heaviest first?
+  - id: get_etf_sectors
+    intent: List an ETF's sector weights
+    question: What sectors make up an ETF?
+  phrasing_ops: 2
   slug: tickerbot-io-etf-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: One cross-ticker timeline over dividends, splits, insider transactions, and analyst actions, plus fire-on-ingest webhooks.
   name: tickerbot-io Events API
+  phrasing_intents:
+  - id: list_events
+    intent: List corporate events across tickers
+    question: What earnings, dividends and splits happened across the market today?
+  - id: subscribe_events
+    intent: Send new earnings and dividend events to a webhook
+    question: How do I get every earnings announcement for the stocks I own pushed to my server?
+  phrasing_ops: 2
   slug: tickerbot-io-events-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Health and version probes.
   name: tickerbot-io Meta API
+  phrasing_intents:
+  - id: get_health
+    intent: Check the service is up
+    question: Is the tickerbot service up right now?
+  - id: get_version
+    intent: Get the running service version
+    question: Which build of tickerbot is running?
+  phrasing_ops: 2
   slug: tickerbot-io-meta-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Article-level news with sentiment, queryable through the same SQL grammar as /scan.
   name: tickerbot-io News API
+  phrasing_intents:
+  - id: search_news
+    intent: Search the news archive
+    question: Can I find news articles about a stock using full-text search?
+  phrasing_ops: 1
   slug: tickerbot-io-news-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Universe-wide SQL queries, live and at any past moment, with resource-level subscribe.
   name: tickerbot-io Scan API
+  phrasing_intents:
+  - id: get_scan
+    intent: Run a scan with a GET request
+    question: Can I run a ticker scan using query-string parameters instead of a JSON body?
+  - id: scan
+    intent: Run a SQL scan across tickers
+    question: How do I find every stock that broke out above its 200-day high?
+  - id: subscribe_scan
+    intent: Subscribe a webhook to a scan
+    question: How do I get a webhook that fires every time a stock hits a new high?
+  phrasing_ops: 3
   slug: tickerbot-io-scan-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: The Series API from tickerbot-io — 1 operation(s) for series.
   name: tickerbot-io Series API
+  phrasing_intents:
+  - id: get_series
+    intent: Get aligned signals for tickers over time
+    question: Can I pull a single column's history for several tickers on the same time grid?
+  phrasing_ops: 1
   slug: tickerbot-io-series-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Unified catalog, live + as-of match sets, per-ticker time series, custom-signal CRUD (every plan), and resource-level subscribe.
   name: tickerbot-io Signals API
+  phrasing_intents:
+  - id: list_signals
+    intent: List built-in and custom signals
+    question: What built-in signals can I name in a query?
+  - id: create_custom_signal
+    intent: Save a custom boolean signal
+    question: How do I save a named boolean SQL predicate as a custom signal?
+  - id: get_signal
+    intent: See which tickers match a signal now
+    question: Which stocks are currently above their 50-day moving average?
+  - id: update_custom_signal
+    intent: Edit a custom signal's expression or description
+    question: Can I rename a custom signal or change its expression?
+  - id: delete_custom_signal
+    intent: Delete a custom signal
+    question: How do I delete a custom signal I no longer use?
+  - id: subscribe_signal
+    intent: Push a webhook when a ticker matches a signal
+    question: How do I get a webhook fired whenever a stock hits a condition?
+  phrasing_ops: 6
   slug: tickerbot-io-signals-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Current state, point-in-time snapshot (?asof=), corporate-event log, and resource-level subscribe.
   name: tickerbot-io Tickers API
+  phrasing_intents:
+  - id: list_tickers
+    intent: Browse every tracked ticker
+    question: Which symbols does Tickerbot track, active or delisted?
+  - id: get_ticker
+    intent: Get the current state of one or more tickers
+    question: What is the current price and volume of a stock right now?
+  - id: get_ticker_coverage
+    intent: See how far back data is held for a ticker
+    question: How much historical data do we have for this ticker?
+  - id: subscribe_ticker
+    intent: Push a ticker when a condition matches
+    question: Can I get a webhook fired whenever a stock price crosses a threshold?
+  phrasing_ops: 4
   slug: tickerbot-io-tickers-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Named ticker lists — customer-defined and system-managed (top_10, top_100).
   name: tickerbot-io Universes API
+  phrasing_intents:
+  - id: list_universes
+    intent: List my ticker universes
+    question: Which ticker universes have I saved?
+  - id: create_universe
+    intent: Create a named ticker universe
+    question: How do I save a list of tickers as a named universe?
+  - id: list_system_universes
+    intent: List the built-in ticker universes
+    question: What are the built-in universes like top_10 and top_100?
+  - id: get_universe
+    intent: Fetch a single universe
+    question: What tickers are in a particular universe?
+  - id: update_universe
+    intent: Update a universe's members or name
+    question: How do I add or remove tickers from an existing universe?
+  - id: delete_universe
+    intent: Delete one of my universes
+    question: How do I permanently delete a universe I no longer use?
+  phrasing_ops: 6
   slug: tickerbot-io-universes-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: Registry for subscriptions created via resource-level subscribe endpoints. HMAC-signed delivery with retry semantics.
   name: tickerbot-io Webhooks API
+  phrasing_intents:
+  - id: create_webhook
+    intent: Subscribe a trigger to a delivery
+    question: How do I get a price alert fired to my URL when a condition matches?
+  - id: list_webhooks
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed on my account?
+  - id: get_webhook
+    intent: Get a webhook subscription
+    question: What is the current state of one webhook subscription?
+  - id: update_webhook
+    intent: Edit a webhook's name, cadence or target
+    question: Can I change the URL a webhook delivers to without recreating it?
+  - id: delete_webhook
+    intent: Delete a webhook and its history
+    question: How do I permanently remove a webhook and its delivery history?
+  - id: list_webhook_deliveries
+    intent: Inspect a webhook's recent deliveries
+    question: Did my endpoint receive the last few deliveries from a webhook?
+  - id: enable_webhook
+    intent: Re-enable a disabled webhook
+    question: How do I turn a webhook back on after it was disabled?
+  - id: test_webhook
+    intent: Send a test fire to my endpoint
+    question: Can I send a real-shape test POST to my endpoint to check the payload shape?
+  phrasing_ops: 9
   slug: tickerbot-io-webhooks-api
 - baseURL: https://api.tickerbot.io
   baseurl_source: declared
   description: The Websockets API from tickerbot-io — 1 operation(s) for websockets.
   name: tickerbot-io WebSockets API
+  phrasing_intents:
+  - id: get_stream_usage
+    intent: Check WebSocket streaming usage
+    question: How many distinct tickers am I currently streaming?
+  phrasing_ops: 1
   slug: tickerbot-io-websockets-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/tickerbot-io/agentic-access/tickerbot-io-agentic-access.yml
@@ -279,6 +430,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tickerbot.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/tickerbot-io/terms/tickerbot-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tickerbot-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tickerbot-io/privacy/tickerbot-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tickerbot-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tickerbot-io/eligibility/tickerbot-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tickerbot-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tickerbot-io/ai-preferences/tickerbot-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tickerbot-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tickerbot-io/data-license/tickerbot-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tickerbot-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -292,6 +468,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: 'Tickerbot is the stock market API designed for agents. We serve real-time and historical market data as one queryable table. You and your agents can ask it anything, without building anything custom. Every ticker is a row. Every data point is a column. 23,000+ tickers, covering US stocks and ETFs, FX, crypto, rates and metals. 452+ columns, covering raw data, calculations and conditions: price, volume, price action, technicals, fundamentals, events, profile, analyst ratings and news. Refreshed every minute, historized back to 2003. Free plan: 10,000 calls a month, no card required.'
+finops:
+- has_sources: true
+  method: derived
+  name: tickerbot-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: tickerbot-io-finops
+  template: true
 image: https://tickerbot.io/opengraph-image?30d0ca57b71fec05
 json_schemas:
 - name: TickerRow
@@ -311,21 +495,21 @@ modified: '2026-10-31'
 name: tickerbot-io
 nav: Providers
 network: true
-overview: 'tickerbot-io publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bars API, Devices API, ETF API, and 10 more. Tagged areas include Company, Stock Market, Real-Time Data, Historical Data, and Financial-Agents.
+overview: 'tickerbot-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Bars API, Devices API, ETF API, and 10 more. Tagged areas include Company, Stock Market, Real-Time Data, Historical Data, and Financial-Agents.
 
 
   The tickerbot-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tickerbot-io''s developer surface includes CLI, authentication, signup flow, API reference, documentation, support, pricing, and 27 more developer resources.'
+  tickerbot-io''s developer surface includes CLI, authentication, signup flow, API reference, documentation, support, pricing, and 32 more developer resources.'
 plans:
-- name: Tickerbot Io Plans Pricing
+- name: tickerbot-io Plans Pricing
   plan_count: 4
   slug: tickerbot-io-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Tickerbot Io Rate Limits
+  name: tickerbot-io Rate Limits
   slug: tickerbot-io-rate-limits
 rules:
 - authorship: generated
@@ -341,29 +525,52 @@ rules:
     warn: 5
   slug: tickerbot-io-rules
 scopes:
-- name: Tickerbot Io Scopes
+- name: tickerbot-io Scopes
   scope_count: 0
   slug: tickerbot-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.08
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 80.2
     catalog_earned_first_party: 24.0
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 60.9
-    developer_ergonomics: 48.1
-    discoverability: 65.0
-    operational_transparency: 39.5
-  previous_composite: 63.0
+    contract_quality: 73.6
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,21 +586,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Tickerbot Io Authentication
+  name: tickerbot-io Authentication
   slug: tickerbot-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tickerbot Io Domain Security
+  name: tickerbot-io Domain Security
   slug: tickerbot-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -1,0 +1,290 @@
+---
+access_model:
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: true
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 16.9
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: API reference for Parseium's AI‑enhanced web data extraction services.
+  name: Parseium API
+  slug: parseium-api
+- description: 'Parseium API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-20); not the provider''s own document.'
+  name: Parseium API
+  slug: parseium-com-api
+artifact_total: 12
+common:
+- group: commercial
+  href: https://artifacts.apis.io/parseium-com/plans/parseium-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/parseium-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/parseium-com/rules/parseium-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/parseium-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/parseium-com/json-ld/parseium-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/parseium-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/parseium-com/vocabulary/parseium-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/parseium-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/parseium-com/data-model/parseium-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/parseium-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/parseium-com/conventions/parseium-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/parseium-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/parseium-com/authentication/parseium-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/parseium-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/parseium-com/conformance/parseium-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/parseium-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/parseium-com/llms/parseium-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/parseium-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/parseium-com/hosts/parseium-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/parseium-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/parseium-com/vendors/parseium-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/parseium-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.parseium.com/tos
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.parseium.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.parseium.com/pricing
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.parseium.com/developers
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.parseium.com/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.parseium.com/guides/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.parseium.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Parseium
+- group: auth
+  href: https://artifacts.apis.io/parseium-com/security/parseium-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/parseium-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.parseium.com/
+coverage:
+  checked: '2026-11-20'
+  detail: API reference page exists but no OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://docs.parseium.com/api/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-20'
+description: Parseium provides AI‑enhanced web data extraction services, offering ready‑to‑use APIs and tools that turn any website into structured, typed data. Developers and AI agents can automate price monitoring, lead gathering, review aggregation, and more without maintaining their own scraping infrastructure. The platform includes pre‑built endpoints for popular sites, custom parser creation, batch processing, and daily data refreshes, all backed by usage credits and rate limits.
+image: https://www.parseium.com/og-image.png
+json_schemas:
+- name: GetV1ApisResponse
+  property_count: 5
+  slug: parseium-com-get-v1-apis-response
+- name: GetV1AppStoreResponse
+  property_count: 14
+  slug: parseium-com-get-v1-app-store-response
+- name: GetV1CronsIdResponse
+  property_count: 3
+  slug: parseium-com-get-v1-crons-id-response
+- name: GetV1JobsIdResponse
+  property_count: 1
+  slug: parseium-com-get-v1-jobs-id-response
+- name: GetV1ParsersIdResponse
+  property_count: 16
+  slug: parseium-com-get-v1-parsers-id-response
+jsonld:
+- class_count: 5
+  name: Parseium Com Context
+  property_count: 28
+  slug: parseium-com-context
+layout: provider
+modified: '2026-11-20'
+name: Parseium
+nav: Providers
+network: true
+overview: 'Parseium is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Data Extraction, Web Scraping, and Automation.
+
+
+  The Parseium catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Parseium''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
+plans:
+- name: Parseium Plans Pricing
+  plan_count: 4
+  slug: parseium-com-plans-pricing
+random_paper: 12
+rules:
+- authorship: generated
+  effective_rule_count: 82
+  extends:
+  - spectral:oas
+  name: Parseium API Rules
+  rule_count: 41
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 1
+  slug: parseium-com-rules
+score:
+  band: thin
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 34.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.24
+  coverage:
+    artifact_dirs: 21
+    catalog_earned: 64.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 50.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 27.4
+    developer_ergonomics: 45.2
+    discoverability: 55.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Parseium Authentication
+  slug: parseium-com-authentication
+  summary_line: 3 schemes
+- kind: domain-security
+  name: Parseium Domain Security
+  slug: parseium-com-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: parseium-com
+tags:
+- Artificial Intelligence
+- Data Extraction
+- Web Scraping
+- Automation
+website: https://www.parseium.com/
+---

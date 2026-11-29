@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.greenhelix.net
@@ -83,6 +87,7 @@ apis:
   slug: greenhelix-net-gatekeeper-api
 - baseURL: https://api.greenhelix.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Green Helix — 2 operation(s) for health.
   name: Green Helix Health API
   slug: greenhelix-net-health-api
@@ -98,6 +103,7 @@ apis:
   slug: greenhelix-net-infra-api
 - baseURL: https://api.greenhelix.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Livez API from Green Helix — 1 operation(s) for livez.
   name: Green Helix Livez API
   slug: greenhelix-net-livez-api
@@ -113,6 +119,7 @@ apis:
   slug: greenhelix-net-messaging-api
 - baseURL: https://api.greenhelix.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Onboarding API from Green Helix — 1 operation(s) for onboarding.
   name: Green Helix Onboarding API
   slug: greenhelix-net-onboarding-api
@@ -123,11 +130,13 @@ apis:
   slug: greenhelix-net-payments-api
 - baseURL: https://api.greenhelix.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from Green Helix — 6 operation(s) for pricing.
   name: Green Helix Pricing API
   slug: greenhelix-net-pricing-api
 - baseURL: https://api.greenhelix.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Readyz API from Green Helix — 1 operation(s) for readyz.
   name: Green Helix Readyz API
   slug: greenhelix-net-readyz-api
@@ -138,6 +147,7 @@ apis:
   slug: greenhelix-net-register-api
 - baseURL: https://api.greenhelix.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Signing Key API from Green Helix — 1 operation(s) for signing key.
   name: Green Helix Signing Key API
   slug: greenhelix-net-signing-key-api
@@ -325,7 +335,7 @@ description: 'Green Helix Consulting, LLC builds infrastructure for autonomous A
 finops:
 - has_sources: true
   method: derived
-  name: Greenhelix Net Finops
+  name: Green Helix Finops
   primary_unit: call
   service_category: ''
   slug: greenhelix-net-finops
@@ -339,7 +349,7 @@ modified: '2026-09-19'
 name: Green Helix
 nav: Providers
 network: true
-overview: 'Green Helix publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Billing API, Checkout API, and 19 more. Tagged areas include Agents, Agentic Commerce, Payments, Escrow, and Billing.
+overview: 'Green Helix publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Batch API, Billing API, Checkout API, and 19 more. Tagged areas include Agents, Agentic Commerce, Payments, Escrow, and Billing.
 
 
   The Green Helix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -347,13 +357,13 @@ overview: 'Green Helix publishes 22 API contracts indexed on the [APIs.io](https
 
   Green Helix''s developer surface includes authentication, documentation, getting-started guide, API reference, GitHub presence, pricing, changelog, and 26 more developer resources.'
 plans:
-- name: Greenhelix Net Plans Pricing
+- name: Green Helix Plans Pricing
   plan_count: 6
   slug: greenhelix-net-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 6
-  name: Greenhelix Net Rate Limits
+  name: Green Helix Rate Limits
   slug: greenhelix-net-rate-limits
 rules:
 - authorship: generated
@@ -369,24 +379,41 @@ rules:
     warn: 7
   slug: greenhelix-net-rules
 score:
-  band: strong
-  composite: 58.6
+  band: developing
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.76
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 61.6
+    contract_quality: 63.8
     developer_ergonomics: 64.3
     discoverability: 61.7
-    operational_transparency: 68.4
-  previous_composite: 57.2
+    operational_transparency: 61.9
+  previous_composite: 52.8
   provenance:
     conformance: first-party
     contracts:
@@ -401,21 +428,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/greenhelix-net/greenhelix-net-2026-10-11T105022.png
 security:
 - kind: authentication
-  name: Greenhelix Net Authentication
+  name: Green Helix Authentication
   slug: greenhelix-net-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Greenhelix Net Domain Security
+  name: Green Helix Domain Security
   slug: greenhelix-net-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4

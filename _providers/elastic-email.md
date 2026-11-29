@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Elastic Email REST API for sending emails, managing contacts, campaigns, and more.
@@ -221,6 +225,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://elasticemail.com/resources/usage-policies/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/elastic-email/terms/elastic-email-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elastic-email-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-email/privacy/elastic-email-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elastic-email-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-email/eligibility/elastic-email-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elastic-email-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elastic-email/ai-preferences/elastic-email-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elastic-email-ai-preferences.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -278,7 +302,7 @@ overview: 'Elastic Email is listed with 5 APIs on the [APIs.io](https://apis.io/
   The Elastic Email catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Elastic Email''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Elastic Email''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Elastic Email Plans Pricing
   plan_count: 1
@@ -286,7 +310,7 @@ plans:
 - name: Elastic Email Price Estimates
   plan_count: 0
   slug: elastic-email-price-estimates
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Elastic Email Rate Limits
@@ -306,23 +330,40 @@ rules:
   slug: elastic-email-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.98
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 79.8
     catalog_earned_first_party: 16.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 32.3
-    developer_ergonomics: 29.8
-    discoverability: 71.7
-    operational_transparency: 40.8
-  previous_composite: 51.7
+    contract_quality: 33.6
+    developer_ergonomics: 52.4
+    discoverability: 81.7
+    operational_transparency: 54.8
+  previous_composite: 52.0
   provenance:
     conformance: derived
     contracts:
@@ -336,10 +377,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

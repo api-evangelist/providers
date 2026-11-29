@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -51,6 +55,9 @@ agentic_access:
   summary_line: 9 operations · 4 acting
 api_count: 1
 apis:
+- description: Google-managed remote MCP server for Google SecOps (Chronicle) exposing 74 tools for cases, alerts, rules, feeds, parsers, UDM search, data tables and investigations; OAuth via Google Application Defa
+  name: Google SecOps Remote MCP Server
+  slug: google-secops-remote-mcp-server
 - baseURL: https://chronicle.googleapis.com
   baseurl_source: declared
   description: Operations for managing security alerts
@@ -71,7 +78,7 @@ apis:
   description: Operations for managing detection rules
   name: Google Cloud Chronicle Rules API
   slug: google-cloud-chronicle-rules-api
-artifact_total: 24
+artifact_total: 27
 collections:
 - collection_type: postman
   name: Google Cloud Chronicle Alerts API
@@ -101,6 +108,87 @@ collections:
   name: Google Cloud Chronicle Alerts Rules API
   slug: open-google-cloud-chronicle-rules-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-469134422:1794446615117389
+- group: design
+  href: https://artifacts.apis.io/google-cloud-chronicle/rules/google-cloud-chronicle-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-chronicle-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-chronicle/rules/google-cloud-chronicle-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-chronicle-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-chronicle/vocabulary/google-cloud-chronicle-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-chronicle-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-chronicle/data-model/google-cloud-chronicle-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-chronicle-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-chronicle/changelog/google-cloud-chronicle-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-chronicle-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-chronicle/conformance/google-cloud-chronicle-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-chronicle-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-chronicle/llms/google-cloud-chronicle-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-chronicle-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-chronicle/mcp/google-cloud-chronicle-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-chronicle-tool-crosswalk.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-chronicle/well-known/google-cloud-chronicle-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-chronicle-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-chronicle/well-known/google-cloud-chronicle-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-chronicle-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-chronicle/hosts/google-cloud-chronicle-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-chronicle-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-chronicle/packages/google-cloud-chronicle-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-chronicle-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-chronicle/packages/google-cloud-chronicle-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-chronicle-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloud.google.com/chronicle/docs/yara-l/getting-started
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-chronicle/plans/google-cloud-chronicle-plans-pricing.yml
   title: ''
@@ -166,10 +254,6 @@ common:
   title: ''
   type: Portal
   url: https://cloud.google.com/chronicle
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://cloud.google.com/chronicle/docs/get-started
 - group: docs
   title: ''
   type: Documentation
@@ -203,6 +287,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-chronicle-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-chronicle/terms/google-cloud-chronicle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-chronicle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-chronicle/eligibility/google-cloud-chronicle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-chronicle-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-chronicle/data-license/google-cloud-chronicle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-chronicle-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Chronicle is a cloud-native security information and event management (SIEM) platform that enables enterprises to store, search, and analyze massive volumes of security telemetry data. Built on Google infrastructure, Chronicle provides sub-second search across petabytes of security data, threat detection using rules and intelligence, and investigation tools for security operations teams.
 finops:
@@ -224,22 +323,26 @@ jsonld:
   property_count: 4
   slug: google-cloud-chronicle-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at chronicle.us.rep.googleapis.com requiring OAuth; 74 tools listed.
+  name: Google SecOps (Chronicle) MCP servers
+  slug: google-secops-chronicle-mcp-servers
 modified: '2026-05-19'
 name: Google Cloud Chronicle
 nav: Providers
 network: true
-overview: 'Google Cloud Chronicle publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Feeds API, ReferenceLists API, and 1 more. Tagged areas include Incident Response, Log Management, Security Analytics, Security Operations, and SIEM.
+overview: 'Google Cloud Chronicle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Alerts API, Feeds API, ReferenceLists API, and 2 more. Tagged areas include Incident Response, Log Management, Security Analytics, Security Operations, and SIEM.
 
 
-  The Google Cloud Chronicle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Chronicle catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Chronicle''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 17 more developer resources.'
+  Google Cloud Chronicle''s developer surface includes sandbox, changelog, getting-started guide, authentication, developer portal, documentation, pricing, and 35 more developer resources.'
 plans:
 - name: Google Cloud Chronicle Plans Pricing
   plan_count: 3
   slug: google-cloud-chronicle-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Google Cloud Chronicle Rate Limits
@@ -256,45 +359,76 @@ rules:
     info: 2
     warn: 4
   slug: google-cloud-chronicle-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Google Cloud Chronicle API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-chronicle-rules
 scopes:
 - name: Google Cloud Chronicle Scopes
   scope_count: 1
   slug: google-cloud-chronicle-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 42.8
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.21
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 56.7
+    artifact_dirs: 36
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 42.8
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 63.0
+    developer_ergonomics: 51.2
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

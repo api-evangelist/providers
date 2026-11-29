@@ -15,37 +15,42 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Backrow Ai Agentic Access
+  name: Backrow Agentic Access
   operation_count: 43
   slug: backrow-ai-agentic-access
   summary_line: 43 operations · 18 acting
@@ -78,6 +83,7 @@ apis:
   slug: backrow-ai-flashcards-api
 - baseURL: https://uizwtuigelbjcosusqgq.supabase.co/functions/v1/api-v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The health API from Backrow — 1 operation(s) for health.
   name: Backrow Health API
   slug: backrow-ai-health-api
@@ -108,6 +114,7 @@ apis:
   slug: backrow-ai-paths-api
 - baseURL: https://uizwtuigelbjcosusqgq.supabase.co/functions/v1/api-v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The pricing API from Backrow — 1 operation(s) for pricing.
   name: Backrow Pricing API
   slug: backrow-ai-pricing-api
@@ -265,6 +272,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/backrow-ai/workspace
+- group: commercial
+  href: https://artifacts.apis.io/backrow-ai/terms/backrow-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backrow-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backrow-ai/privacy/backrow-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backrow-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backrow-ai/eligibility/backrow-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backrow-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/backrow-ai/ai-preferences/backrow-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/backrow-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/backrow-ai/data-license/backrow-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backrow-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -282,18 +314,18 @@ modified: '2026-11-02'
 name: Backrow
 nav: Providers
 network: true
-overview: 'Backrow publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Credit Transactions API, Diaries API, and 15 more. Tagged areas include Artificial Intelligence, Productivity, Education, Knowledge Management, and Software-as-a-Service.
+overview: 'Backrow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Chat API, Credit Transactions API, Diaries API, and 15 more. Tagged areas include Artificial Intelligence, Productivity, Education, Knowledge Management, and Software-as-a-Service.
 
 
   The Backrow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Backrow''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+  Backrow''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Backrow Ai Plans Pricing
+- name: Backrow Plans Pricing
   plan_count: 5
   slug: backrow-ai-plans-pricing
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -308,29 +340,52 @@ rules:
     warn: 2
   slug: backrow-ai-rules
 scopes:
-- name: Backrow Ai Scopes
+- name: Backrow Scopes
   scope_count: 0
   slug: backrow-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.01
+      facet: regulatory
+      mean: 18.4
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.57
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 44.7
-    developer_ergonomics: 25.5
-    discoverability: 67.0
-    operational_transparency: 5.3
-  previous_composite: 48.1
+    contract_quality: 50.7
+    developer_ergonomics: 44.5
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,25 +401,24 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Backrow Ai Authentication
+  name: Backrow Authentication
   slug: backrow-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Backrow Ai Domain Security
+  name: Backrow Domain Security
   slug: backrow-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Backrow Ai Vulnerability Disclosure
+  name: Backrow Vulnerability Disclosure
   slug: backrow-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

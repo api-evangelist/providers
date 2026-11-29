@@ -20,25 +20,29 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://api.allmodels.io
@@ -63,6 +67,7 @@ apis:
   slug: allmodels-el-api
 - baseURL: https://api.allmodels.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Allmodels — 1 operation(s) for health.
   name: Allmodels Health API
   slug: allmodels-health-api
@@ -171,6 +176,31 @@ common:
   title: ''
   type: Documentation
   url: https://allmodels.io/docs
+- group: commercial
+  href: https://artifacts.apis.io/allmodels/terms/allmodels-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allmodels-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allmodels/privacy/allmodels-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allmodels-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allmodels/eligibility/allmodels-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allmodels-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allmodels/ai-preferences/allmodels-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allmodels-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allmodels/data-license/allmodels-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allmodels-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -226,7 +256,7 @@ overview: 'Allmodels is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The Allmodels catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Allmodels'' developer surface includes authentication, sandbox, pricing, API reference, documentation, and 15 more developer resources.'
+  Allmodels'' developer surface includes authentication, sandbox, pricing, API reference, documentation, and 20 more developer resources.'
 plans:
 - name: Allmodels Plans Pricing
   plan_count: 2
@@ -247,23 +277,40 @@ rules:
   slug: allmodels-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.84
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 25.8
-    developer_ergonomics: 23.8
+    contract_quality: 29.3
+    developer_ergonomics: 35.7
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 34.9
+  previous_composite: 35.8
   provenance:
     conformance: derived
     contracts:
@@ -277,10 +324,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

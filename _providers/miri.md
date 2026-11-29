@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Server-side Miri API (API-key authenticated) plus the React Native Component SDK for embedding Miri's chat, goal-tracking, measurement, and admin surfaces, with configurable webhooks. Currently in alp
@@ -117,6 +121,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/miri-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/miri/terms/miri-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/miri-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/miri/privacy/miri-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/miri-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/miri/eligibility/miri-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/miri-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/miri/ai-preferences/miri-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/miri-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/miri/data-license/miri-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/miri-data-license.yml
 created: '2026-07-17'
 description: Miri (Miri AI) is an AI-powered health and wellness engagement platform based in Oakland, California, that helps digital health, telehealth, GLP-1 and medical weight-loss, lab-diagnostics, and supplement companies increase patient retention and lifetime value. Miri sits between clinical touchpoints as a daily AI companion — logging meals via text or photo, tracking goals and body measurements, and running coach check-ins — while a behavioral-intelligence layer surfaces at-risk users and revenue opportunities. Developers embed Miri through a React Native Component SDK and a server-side, API-key-authenticated API with configurable webhooks for events such as meal logging, goal completion, profile updates, coach interactions, and push notifications. The developer program is currently in alpha.
 image: https://cdn.prod.website-files.com/694f2f5f5d150634df22024d/69969307b5f2e9ea4dedb518_Group%209725.png
@@ -131,13 +160,24 @@ overview: 'Miri is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Miri catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Miri''s developer surface includes documentation, developer portal, support, authentication, and 11 more developer resources.'
-random_paper: 1
+  Miri''s developer surface includes documentation, developer portal, support, authentication, and 16 more developer resources.'
+random_paper: 17
 score:
   band: thin
-  composite: 31.3
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 12.1
+      score: 10.3
+      weight: 0.15
+    base: 32.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.68
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -145,12 +185,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -158,15 +198,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.3
+  previous_composite: 32.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

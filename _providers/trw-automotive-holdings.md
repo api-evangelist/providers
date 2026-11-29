@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -94,10 +98,21 @@ press:
 - date: ''
   title: TRW Automotive Selects Sherlock Automated Design Analysis ...
   url: https://ai-online.com/2011/09/trw-automotive-selects-sherlock-automated-design-analysis-software-from-dfr-solutions/
-random_paper: 20
+random_paper: 4
 score:
   band: minimal
-  composite: 6.9
+  composite: 6.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 6.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.04
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -111,17 +126,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 6.9
+    discoverability: 48.2
+    operational_transparency: 9.5
+  previous_composite: 6.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -130,11 +146,11 @@ score:
 screenshot: https://apis.io/screenshots/trw-automotive-holdings/trw-automotive-holdings-2026-06-20T195812.png
 security:
 - kind: domain-security
-  name: Trw Automotive Holdings Domain Security
+  name: TRW Automotive Holdings Domain Security
   slug: trw-automotive-holdings-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Trw Automotive Holdings Vulnerability Disclosure
+  name: TRW Automotive Holdings Vulnerability Disclosure
   slug: trw-automotive-holdings-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: trw-automotive-holdings

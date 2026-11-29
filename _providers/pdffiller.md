@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Pdffiller Agentic Access
+  name: PDFfiller Agentic Access
   operation_count: 73
   slug: pdffiller-agentic-access
   summary_line: 73 operations · 28 acting
@@ -218,18 +222,18 @@ created: '2026-06-13'
 description: PDFfiller is an online PDF editing and e-signature platform that provides a REST API for filling, editing, signing, converting, and managing PDF documents programmatically. The API enables developers to embed PDF editing, form-building, signature request workflows, and document management capabilities into their own applications. It is part of the airSlate family of products and supports OAuth 2.0 authentication with a base URL of https://api.pdffiller.com/v2/.
 examples:
 - key_count: 4
-  name: Pdffiller Create Fillable Form Example
+  name: PDFfiller Create Fillable Form Example
   slug: pdffiller-create-fillable-form-example
 - key_count: 4
-  name: Pdffiller Create Signature Request Example
+  name: PDFfiller Create Signature Request Example
   slug: pdffiller-create-signature-request-example
 - key_count: 4
-  name: Pdffiller Oauth Token Example
+  name: PDFfiller Oauth Token Example
   slug: pdffiller-oauth-token-example
 finops:
 - has_sources: false
   method: generated
-  name: Pdffiller Finops
+  name: PDFfiller Finops
   primary_unit: ''
   service_category: ''
   slug: pdffiller-finops
@@ -255,7 +259,7 @@ modified: '2026-06-13'
 name: PDFfiller
 nav: Providers
 network: true
-overview: 'PDFfiller publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Auth API, Callbacks API, and 8 more. Tagged areas include PDF, E-Signature, Document Management, Form Builder, and PDF Editing.
+overview: 'PDFfiller publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Applications API, Auth API, Callbacks API, and 8 more. Tagged areas include PDF, E-Signature, Document Management, Form Builder, and PDF Editing.
 
 
   The PDFfiller catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -263,13 +267,13 @@ overview: 'PDFfiller publishes 11 API contracts indexed on the [APIs.io](https:/
 
   PDFfiller''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Pdffiller Plans Pricing
+- name: PDFfiller Plans Pricing
   plan_count: 3
   slug: pdffiller-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Pdffiller Rate Limits
+  name: PDFfiller Rate Limits
   slug: pdffiller-rate-limits
 rules:
 - authorship: generated
@@ -284,13 +288,30 @@ rules:
     warn: 4
   slug: pdffiller-jsonschema-spectral-rules
 scopes:
-- name: Pdffiller Scopes
+- name: PDFfiller Scopes
   scope_count: 2
   slug: pdffiller-scopes
   summary_line: 2 scopes · password/clientCredentials
 score:
   band: thin
-  composite: 33.7
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.07
   coverage:
     artifact_dirs: 21
     catalog_earned: 51.3
@@ -300,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 57.3
+    contract_quality: 62.6
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 33.7
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -319,9 +340,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/pdffiller/pdffiller-2026-06-20T191529.png
 security:
 - kind: authentication
-  name: Pdffiller Authentication
+  name: PDFfiller Authentication
   slug: pdffiller-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Pdffiller Domain Security
+  name: PDFfiller Domain Security
   slug: pdffiller-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pdffiller

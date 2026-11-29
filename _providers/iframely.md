@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -138,6 +142,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://iframely.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/iframely/terms/iframely-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iframely-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iframely/privacy/iframely-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iframely-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iframely/compliance/iframely-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/iframely-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/iframely/eligibility/iframely-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iframely-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/iframely/ai-preferences/iframely-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/iframely-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/iframely/data-license/iframely-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iframely-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -157,31 +191,42 @@ network: true
 overview: 'Iframely is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Embed, Media, URLs, and Content.
 
 
-  Iframely''s developer surface includes signup flow, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
+  Iframely''s developer surface includes signup flow, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Iframely Plans Pricing
   plan_count: 5
   slug: iframely-plans-pricing
-random_paper: 17
+random_paper: 25
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 35.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.44
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 34.0
     catalog_earned_first_party: 12.0
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
+    developer_ergonomics: 42.9
     discoverability: 46.4
-    operational_transparency: 13.2
-  previous_composite: 37.4
+    operational_transparency: 23.8
+  previous_composite: 36.4
   provenance:
     mcp: unknown
   regulatory:
@@ -189,10 +234,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

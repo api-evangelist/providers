@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -426,7 +430,7 @@ modified: '2026-09-16'
 name: Tensor
 nav: Providers
 network: true
-overview: 'Tensor publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket API, Bids API, Collections API, and 6 more. Tagged areas include NFT, Marketplace, Solana, Blockchain, and Web3.
+overview: 'Tensor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including WebSocket API, Bids API, Collections API, and 6 more. Tagged areas include NFT, Marketplace, Solana, Blockchain, and Web3.
 
 
   The Tensor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -437,7 +441,7 @@ plans:
 - name: Tensor Plans Pricing
   plan_count: 2
   slug: tensor-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Tensor Rate Limits
@@ -480,23 +484,40 @@ rules:
   slug: tensor-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.42
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 63.5
     catalog_earned_first_party: 0.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 66.4
+    contract_quality: 71.0
     developer_ergonomics: 66.7
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 42.0
+    operational_transparency: 11.9
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     contracts:
@@ -509,9 +530,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

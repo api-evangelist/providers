@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
-  name: Alviere Agentic Access
+  name: ALVIERE Agentic Access
   operation_count: 75
   slug: alviere-agentic-access
   summary_line: 75 operations · 53 acting
@@ -103,6 +107,11 @@ apis:
   slug: alviere-treasury-management-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/alviere/capabilities/alviere-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/alviere-capability-edges.yml
 - group: docs
   title: ''
   type: Documentation
@@ -203,6 +212,11 @@ common:
   title: ''
   type: Contact
   url: https://alviere.com/get-started
+- group: other
+  href: https://artifacts.apis.io/alviere/privacy/alviere-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alviere-privacy-policy.yml
 created: '2026-10-19'
 description: Alviere provides a full‑stack embedded finance platform that enables businesses to integrate banking, payments, and credit services directly into their products. The company offers APIs for account creation, transaction processing, compliance, and reporting, targeting fintechs and enterprises seeking seamless financial infrastructure.
 image: https://alviere.com/imgs/og-default.jpg
@@ -211,14 +225,14 @@ modified: '2026-10-19'
 name: ALVIERE
 nav: Providers
 network: true
-overview: 'ALVIERE publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Wallet API, Accounts API, Authentication API, and 7 more. Tagged areas include Company, Fintech, Embedded Finance, and Banking.
+overview: 'ALVIERE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account Wallet API, Accounts API, Authentication API, and 7 more. Tagged areas include Company, Fintech, Embedded Finance, and Banking.
 
 
   The ALVIERE catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ALVIERE''s developer surface includes documentation, changelog, authentication, support, API reference, engineering blog, and 16 more developer resources.'
-random_paper: 0
+  ALVIERE''s developer surface includes documentation, changelog, authentication, support, API reference, engineering blog, and 18 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -234,23 +248,40 @@ rules:
   slug: alviere-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 20.4
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 36.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.92
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 50.2
-    developer_ergonomics: 23.8
-    discoverability: 65.2
-    operational_transparency: 10.5
-  previous_composite: 35.3
+    contract_quality: 54.6
+    developer_ergonomics: 35.7
+    discoverability: 76.8
+    operational_transparency: 19.0
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -265,21 +296,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/alviere/alviere-2026-11-03T120750.png
 security:
 - kind: authentication
-  name: Alviere Authentication
+  name: ALVIERE Authentication
   slug: alviere-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Alviere Domain Security
+  name: ALVIERE Domain Security
   slug: alviere-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: alviere

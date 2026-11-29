@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A quick and easy way for partners to offer Lemonade homeowners, condo, and renters insurance to their users. Supports quoting, policy creation, and payment, either through the Maya bot drop-in or via '
@@ -114,6 +118,31 @@ common:
   title: ''
   type: LlmsText
   url: https://www.lemonade.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lemonade/terms/lemonade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemonade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemonade/privacy/lemonade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemonade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemonade/eligibility/lemonade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemonade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lemonade/ai-preferences/lemonade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lemonade-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemonade/data-license/lemonade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemonade-data-license.yml
 created: '2024-07-02'
 description: Lemonade, Inc. is an American insurance company. The company offers renters, homeowners, car, pet, and term life insurance in the United States, as well as contents and liability policies in Germany and the Netherlands and renters insurance in France. The Lemonade Insurance API allows partners to embed insurance quoting, policy creation, and payment flows for homeowners, condo, and renters policies into their own websites and apps.
 finops:
@@ -133,21 +162,32 @@ network: true
 overview: 'Lemonade is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Renters Insurance, Home Insurance, Embedded Insurance, and Property and Casualty.
 
 
-  Lemonade''s developer surface includes documentation, engineering blog, FAQ, GitHub presence, and 12 more developer resources.'
+  Lemonade''s developer surface includes documentation, engineering blog, FAQ, GitHub presence, and 17 more developer resources.'
 plans:
 - name: Lemonade Plans Pricing
   plan_count: 3
   slug: lemonade-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Lemonade Rate Limits
   slug: lemonade-rate-limits
 score:
   band: emerging
-  composite: 19.7
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    base: 21.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.29
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -155,26 +195,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 64.3
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 19.7
+  previous_composite: 21.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

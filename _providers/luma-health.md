@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 0
@@ -518,6 +522,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/luma-health
+- group: commercial
+  href: https://artifacts.apis.io/luma-health/terms/luma-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/luma-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/luma-health/privacy/luma-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luma-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/luma-health/compliance/luma-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/luma-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/luma-health/eligibility/luma-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/luma-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/luma-health/ai-preferences/luma-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/luma-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/luma-health/data-license/luma-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/luma-health-data-license.yml
 created: '2026-07-24'
 description: Luma Health is a United States patient-engagement (Patient Success) platform for healthcare provider organizations, headquartered in San Francisco, California. Its operational AI platform automates the patient journey - self-service scheduling and appointment management, referral and waitlist management, intake and digital forms, omnichannel two-way messaging and broadcast, appointment reminders and recalls, insurance eligibility verification, payments and billing, and a conversational AI assistant (Navigator / lumabot) - and integrates bidirectionally with the major EHRs (Epic, Oracle Health/Cerner, MEDITECH, eClinicalWorks, athenahealth, NextGen, Greenway, Nextech). Luma exposes a documented public REST API (Rest-Service v2.0.0, OpenAPI 3.0.0) at https://api.lumahealth.io/api/v2, secured with OAuth2 client-credentials that issue JWT bearer tokens. The developer-facing surface is a REST API rather than an HL7 FHIR server; FHIR/HL7 interoperability with EHRs happens inside Luma's
   integration layer, not as a public FHIR endpoint.
@@ -535,18 +569,18 @@ modified: '2026-10-06'
 name: Luma Health
 nav: Providers
 network: true
-overview: 'Luma Health publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Assistant Actions API, Assistant Instances API, and 55 more. Tagged areas include Healthcare, United States, Patient Engagement, Scheduling, and Referrals.
+overview: 'Luma Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Appointments API, Assistant Actions API, Assistant Instances API, and 55 more. Tagged areas include Healthcare, United States, Patient Engagement, Scheduling, and Referrals.
 
 
   The Luma Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Luma Health''s developer surface includes authentication, documentation, API reference, engineering blog, and 35 more developer resources.'
+  Luma Health''s developer surface includes authentication, documentation, API reference, engineering blog, and 41 more developer resources.'
 plans:
 - name: Luma Health Plans Pricing
   plan_count: 0
   slug: luma-health-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Luma Health Rate Limits
@@ -565,23 +599,40 @@ rules:
     warn: 19
   slug: luma-health-rules
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 47.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.87
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 54.7
+    contract_quality: 59.6
     developer_ergonomics: 36.3
-    discoverability: 74.1
-    operational_transparency: 28.9
+    discoverability: 75.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -589,7 +640,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.1
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -610,8 +661,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

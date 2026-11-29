@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for Portal de Dados Abertos – Prefeitura de Belo Horizonte, a consistent JSON-over-HTTP interface over a catalog of 588 datasets. Standard actions include package_search, package_show,
@@ -83,7 +87,7 @@ description: Portal de Dados Abertos – Prefeitura de Belo Horizonte is a open 
 finops:
 - has_sources: true
   method: generated
-  name: Dados Pbh Gov Br Finops
+  name: Portal de Dados Abertos – Prefeitura de Belo Horizonte Finops
   primary_unit: ''
   service_category: Open Data
   slug: dados-pbh-gov-br-finops
@@ -99,17 +103,28 @@ overview: 'Portal de Dados Abertos – Prefeitura de Belo Horizonte is listed wi
 
   Portal de Dados Abertos – Prefeitura de Belo Horizonte''s developer surface includes documentation and 6 more developer resources.'
 plans:
-- name: Dados Pbh Gov Br Plans Pricing
+- name: Portal de Dados Abertos – Prefeitura de Belo Horizonte Plans Pricing
   plan_count: 1
   slug: dados-pbh-gov-br-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Dados Pbh Gov Br Rate Limits
+  name: Portal de Dados Abertos – Prefeitura de Belo Horizonte Rate Limits
   slug: dados-pbh-gov-br-rate-limits
 score:
   band: minimal
-  composite: 9.1
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 9.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.0
   coverage:
     artifact_dirs: 6
     catalog_earned: 41.0
@@ -119,12 +134,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,15 +147,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 9.1
+  previous_composite: 8.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/dados-pbh-gov-br/dados-pbh-gov-br-2026-06-20T175429.png
 security:
 - kind: domain-security
-  name: Dados Pbh Gov Br Domain Security
+  name: Portal de Dados Abertos – Prefeitura de Belo Horizonte Domain Security
   slug: dados-pbh-gov-br-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dados-pbh-gov-br

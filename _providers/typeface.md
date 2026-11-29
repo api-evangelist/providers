@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -349,6 +353,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.typeface.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/typeface/terms/typeface-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/typeface-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/typeface/privacy/typeface-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/typeface-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/typeface/compliance/typeface-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/typeface-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/typeface/eligibility/typeface-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/typeface-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/typeface/ai-preferences/typeface-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/typeface-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/typeface/data-license/typeface-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/typeface-data-license.yml
 created: '2026-07-17'
 description: Typeface is an enterprise marketing AI platform that orchestrates AI agents, brand intelligence, and workflows to create personalized, on-brand campaigns at scale. Its developer platform exposes REST APIs (bearer JWT via application credentials) for identity discovery, teams, projects, brand kits, audiences, layouts, assets, tags, content workflows, document search, and asynchronous batch content generation, plus outbound/inbound webhooks, a hosted MCP server with OAuth 2.1, an A2A agent surface, SCIM 2.0 provisioning, and 30+ marketing-stack connectors.
 finops:
@@ -369,18 +403,18 @@ modified: '2026-08-13'
 name: Typeface
 nav: Providers
 network: true
-overview: 'Typeface publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audiences API, Authentication API, Basic Services API, and 12 more. Tagged areas include Company, Artificial Intelligence, Content Generation, Marketing, and Agents.
+overview: 'Typeface publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Audiences API, Authentication API, Basic Services API, and 12 more. Tagged areas include Company, Artificial Intelligence, Content Generation, Marketing, and Agents.
 
 
   The Typeface catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Typeface''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 31 more developer resources.'
+  Typeface''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 37 more developer resources.'
 plans:
 - name: Typeface Plans Pricing
   plan_count: 0
   slug: typeface-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Typeface Rate Limits
@@ -405,23 +439,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.4
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 17.9
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.16
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 54.0
     developer_ergonomics: 61.3
     discoverability: 80.0
-    operational_transparency: 65.8
-  previous_composite: 52.6
+    operational_transparency: 59.5
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -438,8 +489,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

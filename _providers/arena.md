@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Arena''s REST Platform API (V3) for programmatically managing engagement resources — Liveblog, Live Chat, Analytics, Account, Stream, Users, Moderation, Polls, and Q&A — mirroring the Arena Dashboard. '
@@ -141,6 +145,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/arena-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/arena/terms/arena-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arena-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arena/privacy/arena-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arena-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arena/eligibility/arena-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arena-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arena/data-license/arena-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arena-data-license.yml
 created: '2026-07-17'
 description: Arena is an AI-powered audience engagement platform that lets publishers, media companies, and brands build first-party communities directly on their own websites and apps. Its products include Live Chat, Live Blog, Comments, Polls, and Q&A, plus moderation, analytics, and monetization tooling designed to increase traffic, boost engagement, generate leads, and monetize audiences. Developers integrate through the Arena Platform API (V3) and official JavaScript, Android, and iOS SDKs, authenticating with a site API key or a JWT that also powers Single Sign-On for Live Chat and Live Blog. Arena is a developer-tools / audience-engagement company backed by CRV, Felicis, Lightspeed Venture Partners, and Techstars.
 image: https://dashboard-sandbox.arena.im/js/imgs/arena-logo-purple.png
@@ -155,13 +179,24 @@ overview: 'Arena is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Arena catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Arena''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 14 more developer resources.'
-random_paper: 15
+  Arena''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 18 more developer resources.'
+random_paper: 25
 score:
   band: thin
-  composite: 38.5
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 38.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.67
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -169,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 38.5
+    operational_transparency: 11.9
+  previous_composite: 38.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

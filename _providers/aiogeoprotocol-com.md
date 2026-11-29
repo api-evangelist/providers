@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Aiogeoprotocol Com Agentic Access
+  name: AIO.GEO Protocol Agentic Access
   operation_count: 5
   slug: aiogeoprotocol-com-agentic-access
   summary_line: 5 operations · 3 acting
@@ -54,15 +58,17 @@ api_count: 1
 apis:
 - baseURL: https://www.aiogeoprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Plane A structural readiness
   name: AIO.GEO Protocol Audit API
   slug: aiogeoprotocol-com-audit-api
 - baseURL: https://www.aiogeoprotocol.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Agency dual-engine executive brief
   name: AIO.GEO Protocol Brief API
   slug: aiogeoprotocol-com-brief-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: agent
   href: https://artifacts.apis.io/aiogeoprotocol-com/agentic-access/aiogeoprotocol-com-agentic-access.yml
@@ -195,8 +201,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/DigitalCurrensy
+- group: commercial
+  href: https://artifacts.apis.io/aiogeoprotocol-com/terms/aiogeoprotocol-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiogeoprotocol-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiogeoprotocol-com/privacy/aiogeoprotocol-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiogeoprotocol-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aiogeoprotocol-com/eligibility/aiogeoprotocol-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiogeoprotocol-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aiogeoprotocol-com/ai-preferences/aiogeoprotocol-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aiogeoprotocol-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiogeoprotocol-com/data-license/aiogeoprotocol-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiogeoprotocol-com-data-license.yml
 created: '2026-11-01'
 description: AIO.GEO Protocol provides a measurement layer for AI search readiness, evaluating structural DOM semantics, JSON‑LD schema graphs, and crawler access policies. It offers deterministic audits, remediation fix packs, and cryptographic proof receipts to prove what large language models see on a website. The platform includes a CLI, multi‑tenant agency workspace, and public tools for developers to assess and improve AI visibility.
+finops:
+- has_sources: true
+  method: derived
+  name: AIO.GEO Protocol Finops
+  primary_unit: ''
+  service_category: ''
+  slug: aiogeoprotocol-com-finops
+  template: true
 image: https://aiogeoprotocol.com/brand/aio-geo-og-1200.png
 json_schemas:
 - name: FirstHtmlPin
@@ -216,15 +255,15 @@ modified: '2026-11-01'
 name: AIO.GEO Protocol
 nav: Providers
 network: true
-overview: 'AIO.GEO Protocol publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Audit API and Brief API. Tagged areas include Company, Artificial Intelligence, Search, Audit, and Measurements.
+overview: 'AIO.GEO Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Audit API and Brief API. Tagged areas include Company, Artificial Intelligence, Search, Audit, and Measurements.
 
 
   The AIO.GEO Protocol catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIO.GEO Protocol''s developer surface includes CLI, authentication, documentation, API reference, pricing, and 23 more developer resources.'
+  AIO.GEO Protocol''s developer surface includes CLI, authentication, documentation, API reference, pricing, and 28 more developer resources.'
 plans:
-- name: Aiogeoprotocol Com Plans Pricing
+- name: AIO.GEO Protocol Plans Pricing
   plan_count: 4
   slug: aiogeoprotocol-com-plans-pricing
 random_paper: 2
@@ -243,23 +282,46 @@ rules:
   slug: aiogeoprotocol-com-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.75
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 35
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 29.2
-    discoverability: 65.8
-    operational_transparency: 2.6
-  previous_composite: 48.5
+    contract_quality: 65.5
+    developer_ergonomics: 37.5
+    discoverability: 86.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,21 +337,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aiogeoprotocol Com Authentication
+  name: AIO.GEO Protocol Authentication
   slug: aiogeoprotocol-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aiogeoprotocol Com Domain Security
+  name: AIO.GEO Protocol Domain Security
   slug: aiogeoprotocol-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

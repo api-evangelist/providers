@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: CampaignStack API provides endpoints for managing campaigns, leads, and workflows as documented.
@@ -49,6 +53,7 @@ apis:
   slug: campaignstack-api
 - baseURL: https://mcp.campaignstack.io
   baseurl_source: declared
+  conformant_ops: 0
   description: 'CampaignStack API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: CampaignStack API
   slug: campaignstack-io-api
@@ -182,6 +187,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.campaignstack.io/getting-started/introduction/
+- group: commercial
+  href: https://artifacts.apis.io/campaignstack-io/terms/campaignstack-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/campaignstack-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/campaignstack-io/privacy/campaignstack-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/campaignstack-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/campaignstack-io/eligibility/campaignstack-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/campaignstack-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/campaignstack-io/ai-preferences/campaignstack-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/campaignstack-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/campaignstack-io/data-license/campaignstack-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/campaignstack-io-data-license.yml
 created: '2026-11-04'
 description: CampaignStack provides a safety product for LinkedIn outreach, offering AI‑driven lead generation, intent detection, and automated meeting booking. It aggregates signals from LinkedIn, Apollo, Clay and CSV sources, scores leads in real time, and automates outreach workflows with content drafting, scheduling, and inbox management. The platform targets lead‑gen agencies, founders, sales operators, and consultants, offering a free tier for one LinkedIn account and paid plans for larger teams.
 image: https://campaignstack.io/images/og-image.png
@@ -199,18 +229,18 @@ modified: '2026-11-04'
 name: CampaignStack
 nav: Providers
 network: true
-overview: 'CampaignStack is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Outbound outreach, LinkedIn sourcing, and B2B SaaS.
+overview: 'CampaignStack is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Outbound Outreach, LinkedIn sourcing, and B2B SaaS.
 
 
   The CampaignStack catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CampaignStack''s developer surface includes changelog, authentication, documentation, pricing, support, engineering blog, getting-started guide, and 21 more developer resources.'
+  CampaignStack''s developer surface includes changelog, authentication, documentation, pricing, support, engineering blog, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Campaignstack Io Plans Pricing
+- name: CampaignStack Plans Pricing
   plan_count: 3
   slug: campaignstack-io-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -225,22 +255,35 @@ rules:
     warn: 1
   slug: campaignstack-io-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.54
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 19.3
-    developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 13.2
+    contract_quality: 21.2
+    developer_ergonomics: 40.5
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 47.5
   provenance:
     conformance: derived
     contracts:
@@ -254,33 +297,34 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Campaignstack Io Authentication
+  name: CampaignStack Authentication
   slug: campaignstack-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Campaignstack Io Domain Security
+  name: CampaignStack Domain Security
   slug: campaignstack-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Campaignstack Io Vulnerability Disclosure
+  name: CampaignStack Vulnerability Disclosure
   slug: campaignstack-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Campaignstack Io Trust Center
+  name: CampaignStack Trust Center
   slug: campaignstack-io-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 slug: campaignstack-io
 tags:
-- Outbound outreach
+- Outbound Outreach
 - LinkedIn sourcing
 - B2B SaaS
 website: https://campaignstack.io/

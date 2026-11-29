@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Payfit Agentic Access
+  name: PayFit Agentic Access
   operation_count: 17
   slug: payfit-agentic-access
   summary_line: 17 operations · 3 acting
@@ -57,36 +61,101 @@ apis:
   baseurl_source: declared
   description: The Absences API from PayFit — 1 operation(s) for absences.
   name: PayFit Absences API
+  phrasing_intents:
+  - id: listAbsences
+    intent: List absences taken by employees
+    question: Which employees took absences this month?
+  phrasing_ops: 1
   slug: payfit-absences-api
 - baseURL: https://partner-api.payfit.com
   baseurl_source: declared
   description: The Collaborators API from PayFit — 2 operation(s) for collaborators.
   name: PayFit Collaborators API
+  phrasing_intents:
+  - id: listCollaborators
+    intent: List employees
+    question: Who are the employees in my company?
+  - id: createCollaborator
+    intent: Add an employee
+    question: How do I add a new employee?
+  - id: getCollaborator
+    intent: Get an employee
+    question: What details are stored for one employee?
+  phrasing_ops: 3
   slug: payfit-collaborators-api
 - baseURL: https://partner-api.payfit.com
   baseurl_source: declared
   description: The Company API from PayFit — 4 operation(s) for company.
   name: PayFit Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get company information
+    question: What are the legal and contact details of my company in PayFit?
+  - id: getCompanyAccounting
+    intent: Get company accounting data
+    question: What accounting data is available for my company?
+  - id: getCompanyPayrollStatus
+    intent: Get the company's payroll status
+    question: Is the company's payroll ready to run?
+  - id: getCompanyPaymentFile
+    intent: Download the company payment file
+    question: Where do I download the file of payments made to employees?
+  phrasing_ops: 4
   slug: payfit-company-api
 - baseURL: https://partner-api.payfit.com
   baseurl_source: declared
   description: The Contracts API from PayFit — 2 operation(s) for contracts.
   name: PayFit Contracts API
+  phrasing_intents:
+  - id: listContracts
+    intent: List contracts
+    question: Which contracts exist in my PayFit account?
+  - id: createContract
+    intent: Create a contract (France only)
+    question: How do I create a new contract for an employee?
+  - id: getContract
+    intent: Get a contract by id
+    question: How do I fetch one contract by its id?
+  phrasing_ops: 3
   slug: payfit-contracts-api
 - baseURL: https://partner-api.payfit.com
   baseurl_source: declared
   description: The Documents API from PayFit — 1 operation(s) for documents.
   name: PayFit Documents API
+  phrasing_intents:
+  - id: getDocument
+    intent: Get a company document
+    question: How do I download a payslip or contract document from a company?
+  phrasing_ops: 1
   slug: payfit-documents-api
 - baseURL: https://partner-api.payfit.com
   baseurl_source: declared
   description: The Insurance API from PayFit — 3 operation(s) for insurance.
   name: PayFit Insurance API
+  phrasing_intents:
+  - id: listHealthInsuranceContracts
+    intent: List health insurance contracts
+    question: Which health insurance contracts does my company offer employees?
+  - id: updateHealthInsuranceAffiliation
+    intent: Change an employee's health insurance contract
+    question: Can I switch an employee to a different health insurance contract?
+  - id: listProvidentFundContracts
+    intent: List provident fund contracts
+    question: What provident fund contracts does the company have?
+  phrasing_ops: 3
   slug: payfit-insurance-api
 - baseURL: https://partner-api.payfit.com
   baseurl_source: declared
   description: The Payslips API from PayFit — 2 operation(s) for payslips.
   name: PayFit Payslips API
+  phrasing_intents:
+  - id: listCollaboratorPayslips
+    intent: List a collaborator's payslips
+    question: What payslips has a particular employee received?
+  - id: getCollaboratorPayslip
+    intent: Get one collaborator payslip
+    question: Can I fetch a single payslip for an employee?
+  phrasing_ops: 2
   slug: payfit-payslips-api
 artifact_total: 23
 collections:
@@ -177,6 +246,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.payfit.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/payfit/compliance/payfit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/payfit-compliance.yml
 created: '2026-05-11'
 description: 'PayFit is a cloud-based payroll and HR platform serving small and mid-sized businesses in France, the United Kingdom, Spain, Germany, and Italy with automated payroll, expense management, leave and time tracking, and employee self-service. The platform handles country-specific payroll calculations, tax filings, and social declarations alongside core HR workflows. PayFit exposes two REST APIs: a Customer API authenticated via private API keys for direct company-data access, and a Partner API using OAuth 2.0 for integration developers building marketplace solutions.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/payfit.png
@@ -185,14 +259,14 @@ modified: '2026-10-06'
 name: PayFit
 nav: Providers
 network: true
-overview: 'PayFit publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences API, Collaborators API, Company API, and 6 more. Tagged areas include Payroll, Human Resources, Europe Payroll, Time and Attendance, and Employee Management.
+overview: 'PayFit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Absences API, Collaborators API, Company API, and 6 more. Tagged areas include Payroll, Human Resources, Europe Payroll, Time and Attendance, and Employee Management.
 
 
   The PayFit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PayFit''s developer surface includes engineering blog, authentication, documentation, pricing, signup flow, and 9 more developer resources.'
-random_paper: 5
+  PayFit''s developer surface includes engineering blog, authentication, documentation, pricing, signup flow, and 10 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -208,23 +282,40 @@ rules:
   slug: payfit-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.55
+      facet: regulatory
+      mean: 18.8
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.17
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 44.7
+    contract_quality: 46.5
     developer_ergonomics: 13.1
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 29.0
+    operational_transparency: 14.3
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     contracts:
@@ -238,8 +329,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -247,19 +338,19 @@ score:
 screenshot: https://apis.io/screenshots/payfit/payfit-2026-06-20T191458.png
 security:
 - kind: authentication
-  name: Payfit Authentication
+  name: PayFit Authentication
   slug: payfit-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Payfit Domain Security
+  name: PayFit Domain Security
   slug: payfit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Payfit Vulnerability Disclosure
+  name: PayFit Vulnerability Disclosure
   slug: payfit-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Payfit Trust Center
+  name: PayFit Trust Center
   slug: payfit-trust-center
   summary_line: ISO 27001
 slug: payfit

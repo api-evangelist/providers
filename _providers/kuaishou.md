@@ -1,22 +1,24 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
-  public: true
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
+  public: false
   source:
+  - plans
   - authentication
   - scopes
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,25 +27,29 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 40.5
+  scored_at: '2026-11-28'
+api_count: 4
 apis:
 - description: The Kuaishou Open Platform (快手开放平台) exposes a JSON HTTP API for third-party applications, mini programs and merchant tools built on Kuaishou. Access is granted through a standard OAuth 2.0 authorizati
   name: Kuaishou Open Platform API
@@ -54,8 +60,48 @@ apis:
 - description: Kling AI (可灵) is Kuaishou Technology's generative video and image platform, launched in June 2024 and, by the company's own account, responsible for over 600 million generated videos and 30,000+ enter
   name: Kling AI API
   slug: kling-ai
-artifact_total: 10
+- baseURL: https://open.kuaishou.com
+  baseurl_source: declared
+  description: Kuaishou API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-27); not the provider's own document.
+  name: Kuaishou API
+  slug: kuaishou-api
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/kuaishou/rules/kuaishou-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kuaishou-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kuaishou/json-ld/kuaishou-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kuaishou-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kuaishou/vocabulary/kuaishou-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kuaishou-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/kuaishou/data-model/kuaishou-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kuaishou-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/kuaishou/hosts/kuaishou-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kuaishou-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kuaishou/integrations/kuaishou-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kuaishou-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kuaishou/vendors/kuaishou-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kuaishou-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/kuaishou/security/kuaishou-domain-security.yml
   title: ''
@@ -120,11 +166,6 @@ common:
   type: SDKs
   url: packages/kuaishou-packages.yml
 - group: agent
-  href: https://artifacts.apis.io/kuaishou/llms/kuaishou-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/kuaishou-llms.txt
-- group: agent
   href: https://artifacts.apis.io/kuaishou/well-known/kuaishou-well-known.yml
   title: ''
   type: WellKnown
@@ -134,16 +175,16 @@ common:
   title: ''
   type: MCPServer
   url: mcp/kuaishou-kling-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/kuaishou/mcp/kuaishou-kling-cn-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kuaishou-kling-cn-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/kuaishou/scopes/kuaishou-scopes.yml
   title: ''
   type: OAuthScopes
   url: scopes/kuaishou-scopes.yml
-- group: agent
-  href: https://artifacts.apis.io/kuaishou/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/kuaishou/cli/kuaishou-cli.yml
   title: ''
@@ -194,55 +235,101 @@ common:
   title: ''
   type: Blog
   url: https://kling.ai/blog
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 302
+    url: https://www.kuaishou.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Kuaishou Technology (快手) is a Beijing-based short-video and live-streaming platform operating Kuaishou in mainland China and Kwai internationally, spanning short video, live commerce, local services and online marketing. Its developer surface is split across two public properties: the Kuaishou Open Platform (open.kuaishou.com), which exposes an OAuth 2.0 authorization-code flow and a JSON Open API for third-party apps, mini programs and merchant integrations; and Kwai for Business (developers.kwai.com), the international marketing/advertising API used by advertisers and measurement partners. A third and markedly more open surface is Kling AI (kling.ai), Kuaishou''s generative video and image platform, which ships an asynchronous REST API, an official CLI, a hosted MCP server with published OAuth scopes, and the only llms.txt Kuaishou serves anywhere. Kuaishou also publishes open source under the Kwai GitHub organization. The Open Platform console and the Kwai for Business portal
   are JavaScript single-page applications, largely Chinese-language and gated behind developer registration, but the mini-program documentation subtree at open.kuaishou.com/docs is server-rendered and publicly readable, so this profile records endpoints and pages verified by live HTTP probe or read from that subtree.'
 image: https://s2-11031.kwimgs.com/kos/nlav11031/assets/favicon.ico
+json_schemas:
+- name: PostOauth2MpCode2SessionResponse
+  property_count: 3
+  slug: kuaishou-post-oauth2-mp-code2-session-response
+jsonld:
+- class_count: 1
+  name: Kuaishou Context
+  property_count: 3
+  slug: kuaishou-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server over streamable HTTP; 8 tools listed.
+- description: Official Kling AI hosted MCP service, Global region (kling.ai). OAuth sign-in with a Global Kling account; generation consumes that account's credits. Accounts, authorizations, credits and task IDs ar
   name: Kling AI MCP Server
   slug: kling-ai-mcp-server
-modified: '2026-08-12'
+- description: Official Kling AI hosted MCP service, China region (klingai.com). OAuth sign-in with a China Kling account; generation consumes that account's credits. Accounts, authorizations, credits and task IDs a
+  name: Kling AI MCP Server (China)
+  slug: kling-ai-mcp-server-china
+modified: '2026-11-27'
 name: Kuaishou
 nav: Providers
 network: true
-overview: 'Kuaishou is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Social, Video, and Short Video.
+overview: 'Kuaishou is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Social, Video, and Short Video.
 
 
-  Kuaishou''s developer surface includes support, authentication, CLI, changelog, documentation, API reference, getting-started guide, and 23 more developer resources.'
+  The Kuaishou catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Kuaishou''s developer surface includes support, authentication, CLI, changelog, documentation, API reference, getting-started guide, and 29 more developer resources.'
 plans:
 - name: Kuaishou Plans Pricing
-  plan_count: 0
+  plan_count: 9
   slug: kuaishou-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
-- limit_count: 0
+- limit_count: 2
   name: Kuaishou Rate Limits
   slug: kuaishou-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Kuaishou API Rules
+  rule_count: 45
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 1
+    warn: 1
+  slug: kuaishou-rules
 scopes:
 - name: Kuaishou Scopes
-  scope_count: 0
+  scope_count: 3
   slug: kuaishou-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 3 scopes
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 45.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.67
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 40.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 75.0
+    artifact_dirs: 31
+    catalog_earned: 76.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 14.2
   facets:
-    access_clarity: 31.6
-    contract_governance: 4.5
-    contract_quality: 0.0
-    developer_ergonomics: 73.2
-    discoverability: 76.7
-    operational_transparency: 18.4
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 21.2
+    developer_ergonomics: 71.4
+    discoverability: 80.0
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -250,9 +337,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 29.6
+  previous_composite: 32.5
   provenance:
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -260,10 +352,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -273,11 +365,11 @@ security:
 - kind: authentication
   name: Kuaishou Authentication
   slug: kuaishou-authentication
-  summary_line: 0 schemes
+  summary_line: 6 schemes
 - kind: domain-security
   name: Kuaishou Domain Security
   slug: kuaishou-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.2 · DMARC
 skill_count: 1
 skills:
 - name: kling-generate-and-poll

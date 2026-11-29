@@ -25,26 +25,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 61.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -1033,6 +1037,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/klaviyo
+- group: commercial
+  href: https://artifacts.apis.io/klaviyo/terms/klaviyo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klaviyo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klaviyo/privacy/klaviyo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klaviyo-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/klaviyo/deprecation/klaviyo-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/klaviyo-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klaviyo/compliance/klaviyo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/klaviyo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/klaviyo/eligibility/klaviyo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klaviyo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/klaviyo/ai-preferences/klaviyo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/klaviyo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/klaviyo/data-license/klaviyo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klaviyo-data-license.yml
 created: '2024-11-07T00:00:00.000Z'
 description: Klaviyo is a marketing automation and customer data platform built for ecommerce. Build custom integrations to bring data into Klaviyo to create personalized experiences across email, SMS, mobile push, and more. The Klaviyo API exposes profiles, events, lists, segments, campaigns, flows, catalogs, coupons, metrics, reviews, templates, webhooks, and reporting endpoints for building rich integrations and data pipelines.
 features:
@@ -4657,13 +4696,13 @@ modified: '2026-08-13'
 name: Klaviyo
 nav: Providers
 network: true
-overview: 'Klaviyo publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Campaigns API, Catalogs API, and 20 more. Tagged areas include Marketing, Email, SMS, Customer Data, and E-Commerce.
+overview: 'Klaviyo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Accounts API, Campaigns API, Catalogs API, and 20 more. Tagged areas include Marketing, Email, SMS, Customer Data, and E-Commerce.
 
 
   The Klaviyo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Klaviyo''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, pricing, and 47 more developer resources.'
+  Klaviyo''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, pricing, and 54 more developer resources.'
 plans:
 - name: Klaviyo Plans Pricing
   plan_count: 2
@@ -4671,7 +4710,7 @@ plans:
 - name: Klaviyo Price Estimates
   plan_count: 0
   slug: klaviyo-price-estimates
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 11
   name: Klaviyo Rate Limits
@@ -4707,28 +4746,45 @@ scopes:
   summary_line: 46 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.6
+  composite: 78.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 69.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.36
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 48
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 61.7
+    contract_quality: 62.8
     developer_ergonomics: 67.9
     discoverability: 75.0
-    operational_transparency: 92.1
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.6
+  previous_composite: 78.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4751,8 +4807,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

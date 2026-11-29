@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 1
+- acting_count: 6
+  human_in_the_loop: 0
   name: Ziina Agentic Access
-  operation_count: 8
+  operation_count: 11
   slug: ziina-agentic-access
-  summary_line: 8 operations · 5 acting · 1 human-in-the-loop
+  summary_line: 11 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://api-v2.ziina.com/api
@@ -86,6 +90,7 @@ apis:
   slug: ziina-webhook-api
 - baseURL: https://api-v2.ziina.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Service status.
   name: Ziina Health Check API
   slug: ziina-health-check-api
@@ -341,6 +346,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ziina.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ziina/terms/ziina-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ziina-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ziina/privacy/ziina-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ziina-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ziina/compliance/ziina-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ziina-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ziina/eligibility/ziina-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ziina-eligibility.yml
 created: '2026-07-17'
 description: Ziina is a Dubai-based (UAE) fintech offering an instant money and payments platform for consumers and businesses. Its REST API lets developers create hosted and embedded payment intents, issue refunds, run peer transfers between Ziina accounts, and register webhooks. Amounts are in the currency's minor unit (fils for AED), auth is HTTP bearer (JWT) via OAuth 2.0 scopes, and settlement is in AED with multi-currency acceptance.
 finops:
@@ -357,18 +382,18 @@ modified: '2026-07-17'
 name: Ziina
 nav: Providers
 network: true
-overview: 'Ziina publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Log API, PaymentIntent API, and 4 more. Tagged areas include Payments, Fintech, United Arab Emirates, MENA, and Money Transfer.
+overview: 'Ziina publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Log API, PaymentIntent API, and 4 more. Tagged areas include Payments, Fintech, United Arab Emirates, MENA, and Money Transfer.
 
 
   The Ziina catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ziina''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, API reference, support, and 35 more developer resources.'
+  Ziina''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, API reference, support, and 39 more developer resources.'
 plans:
 - name: Ziina Plans Pricing
   plan_count: 3
   slug: ziina-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Ziina Rate Limits
@@ -393,22 +418,39 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 56.7
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.31
+      facet: regulatory
+      mean: 19.5
+      score: 48.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.08
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 52.3
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -417,7 +459,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 55.6
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,8 +476,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 48.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

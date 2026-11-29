@@ -20,16 +20,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The partner-facing Flix API, published through the Flix Developer Portal. Documentation covers API references, getting-started guides, changelogs and example Postman collections for Flix distribution '
@@ -136,6 +140,31 @@ common:
   title: ''
   type: Security
   url: https://global.flixbus.com/responsible-disclosure
+- group: commercial
+  href: https://artifacts.apis.io/flixbus/terms/flixbus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flixbus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flixbus/privacy/flixbus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flixbus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flixbus/eligibility/flixbus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flixbus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flixbus/ai-preferences/flixbus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flixbus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flixbus/data-license/flixbus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flixbus-data-license.yml
 created: '2026-08-04'
 description: 'FlixBus is the long-distance coach brand of Flix SE (formerly FlixMobility), a Munich-headquartered mobility provider that also operates FlixTrain in Europe and Greyhound in North America. Flix runs an asset-light model: it owns the brand, network planning, pricing, distribution and technology while regional bus partners operate the vehicles. Its technology surface is split in two. A partner-facing Flix API is published through the Flix Developer Portal at developer.api.flixbus.com — a Redocly-based catalogue of API references, getting-started guides, changelogs and downloadable Postman collections — but the portal is gated behind Microsoft Entra ID (Azure AD) sign-in and the underlying gateway at global.api.flixbus.com rejects anonymous requests, so no machine-readable OpenAPI is reachable without a distribution-partner agreement (requested via online-distribution@flixbus.com). Publicly and anonymously, Flix does publish schedule data as first-party GTFS Schedule feeds for
   Europe, the United States and Great Britain from gtfs.gis.flix.tech, refreshed regularly and licensed ODbL-1.0 through national open-data portals.'
@@ -148,13 +177,24 @@ network: true
 overview: 'FlixBus is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Transportation, Travel, Mobility, and Bus.
 
 
-  FlixBus'' developer surface includes authentication, documentation, signup flow, support, engineering blog, and 14 more developer resources.'
-random_paper: 21
+  FlixBus'' developer surface includes authentication, documentation, signup flow, support, engineering blog, and 19 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 23.7
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 22.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.54
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -162,19 +202,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - dach
     - europe
-  previous_composite: 23.7
+  previous_composite: 25.5
   provenance:
     conformance: first-party
   regulatory:
@@ -183,8 +223,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -193,15 +233,15 @@ score:
 screenshot: https://apis.io/screenshots/flixbus/flixbus-2026-08-07T165346.png
 security:
 - kind: authentication
-  name: Flixbus Authentication
+  name: FlixBus Authentication
   slug: flixbus-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Flixbus Domain Security
+  name: FlixBus Domain Security
   slug: flixbus-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Flixbus Vulnerability Disclosure
+  name: FlixBus Vulnerability Disclosure
   slug: flixbus-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: flixbus

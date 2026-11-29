@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JSON API for stock market and financial news data with filtering capabilities by ticker, date, sector, topic, and sentiment analysis.
@@ -139,17 +143,28 @@ overview: 'StockNewsAPI is listed with 1 API on the [APIs.io](https://apis.io/) 
 
   StockNewsAPI''s developer surface includes authentication, documentation, pricing, code examples, FAQ, signup flow, and 12 more developer resources.'
 plans:
-- name: Stocknewsapi Plans Pricing
+- name: StockNewsAPI Plans Pricing
   plan_count: 3
   slug: stocknewsapi-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Stocknewsapi Rate Limits
+  name: StockNewsAPI Rate Limits
   slug: stocknewsapi-rate-limits
 score:
   band: thin
-  composite: 27.1
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.43
+      facet: regulatory
+      mean: 20.6
+      score: 11.1
+      weight: 0.15
+    base: 30.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.79
   coverage:
     artifact_dirs: 13
     catalog_earned: 59.0
@@ -157,15 +172,15 @@ score:
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 21.4
+    contract_quality: 7.8
+    developer_ergonomics: 26.2
     discoverability: 69.6
-    operational_transparency: 47.4
-  previous_composite: 31.5
+    operational_transparency: 54.8
+  previous_composite: 28.8
   provenance:
     mcp: first-party
   regulatory:
@@ -173,9 +188,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/stocknewsapi/stocknewsapi-2026-10-11T130413.png
 security:
 - kind: authentication
-  name: Stocknewsapi Authentication
+  name: StockNewsAPI Authentication
   slug: stocknewsapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Stocknewsapi Domain Security
+  name: StockNewsAPI Domain Security
   slug: stocknewsapi-domain-security
   summary_line: TLSv1.2
 slug: stocknewsapi

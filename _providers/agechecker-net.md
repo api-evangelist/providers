@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Agechecker Net Agentic Access
+  name: AgeChecker.Net Agentic Access
   operation_count: 4
   slug: agechecker-net-agentic-access
   summary_line: 4 operations · 2 acting
@@ -194,6 +198,31 @@ common:
   title: ''
   type: LlmsText
   url: https://agechecker.net/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/agechecker-net/terms/agechecker-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agechecker-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agechecker-net/privacy/agechecker-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agechecker-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agechecker-net/eligibility/agechecker-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agechecker-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agechecker-net/ai-preferences/agechecker-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agechecker-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agechecker-net/data-license/agechecker-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agechecker-net-data-license.yml
 created: '2025-01-07'
 description: AgeChecker.Net provides age verification API services for e-commerce businesses selling age-restricted products such as alcohol, tobacco, cannabis, and firearms. The API enables seamless background verification for most customers and guided photo ID verification for those who cannot be automatically verified.
 examples:
@@ -215,7 +244,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Agechecker Net Finops
+  name: AgeChecker.Net Finops
   primary_unit: accepted verification
   service_category: ''
   slug: agechecker-net-finops
@@ -263,24 +292,24 @@ modified: '2026-10-06'
 name: AgeChecker.Net
 nav: Providers
 network: true
-overview: 'AgeChecker.Net publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Sessions API, Verification API, and Webhooks API. Tagged areas include Age Verification, Identity, Compliance, Regulatory, and E-Commerce.
+overview: 'AgeChecker.Net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Sessions API, Verification API, and Webhooks API. Tagged areas include Age Verification, Identity, Compliance, Regulatory, and E-Commerce.
 
 
   The AgeChecker.Net catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AgeChecker.Net''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, code examples, and 20 more developer resources.'
+  AgeChecker.Net''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, code examples, and 25 more developer resources.'
 plans:
-- name: Agechecker Net Plans Pricing
+- name: AgeChecker.Net Plans Pricing
   plan_count: 1
   slug: agechecker-net-plans-pricing
-- name: Agechecker Net Price Estimates
+- name: AgeChecker.Net Price Estimates
   plan_count: 0
   slug: agechecker-net-price-estimates
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Agechecker Net Rate Limits
+  name: AgeChecker.Net Rate Limits
   slug: agechecker-net-rate-limits
 rules:
 - authorship: generated
@@ -308,9 +337,26 @@ rules:
   slug: agechecker-net-spectral-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.4
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 71.0
     catalog_earned_first_party: 8.0
     catalog_gap: 44.0
@@ -318,13 +364,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 63.3
+    contract_quality: 70.9
     developer_ergonomics: 46.4
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 47.4
+    operational_transparency: 7.1
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     contracts:
@@ -337,9 +383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -347,11 +393,11 @@ score:
 screenshot: https://apis.io/screenshots/agechecker-net/agechecker-net-2026-06-20T165819.png
 security:
 - kind: authentication
-  name: Agechecker Net Authentication
+  name: AgeChecker.Net Authentication
   slug: agechecker-net-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Agechecker Net Domain Security
+  name: AgeChecker.Net Domain Security
   slug: agechecker-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agechecker-net

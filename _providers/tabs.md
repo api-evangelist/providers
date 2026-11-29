@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.9
-  scored_at: '2026-11-06'
+  score: 58.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://integrators.prod.api.tabsplatform.com
@@ -94,6 +98,7 @@ apis:
   slug: tabs-events-api
 - baseURL: https://integrators.prod.api.tabsplatform.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Tabs — 3 operation(s) for health.
   name: Tabs Health API
   slug: tabs-health-api
@@ -160,18 +165,18 @@ apis:
 - description: REST API for the Tabs revenue automation platform that exposes the core data model of customers, contracts, items, revenue categories, obligations, invoices, payments, and usage events. The API lets f
   name: Tabs Platform API
   slug: tabs-platform-api
-- baseURL: https://integrators.prod.api.tabsplatform.com
-  baseurl_source: declared
+- baseURL: https://api.tabsplatform.com
+  baseurl_source: contract
   description: The System API from Tabs — 1 operation(s) for system.
   name: Tabs System API
   slug: tabs-system-api
-- baseURL: https://integrators.prod.api.tabsplatform.com
-  baseurl_source: declared
+- baseURL: https://api.tabsplatform.com
+  baseurl_source: contract
   description: The Event Types API from Tabs — 2 operation(s) for event types.
   name: Tabs Event Types API
   slug: tabs-event-types-api
-- baseURL: https://integrators.prod.api.tabsplatform.com
-  baseurl_source: declared
+- baseURL: https://api.tabsplatform.com
+  baseurl_source: contract
   description: The Usage Events API from Tabs — 2 operation(s) for usage events.
   name: Tabs Usage Events API
   slug: tabs-usage-events-api
@@ -405,6 +410,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.tabs.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/tabs/terms/tabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tabs/privacy/tabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tabs/compliance/tabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tabs/eligibility/tabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tabs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tabs/data-license/tabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tabs-data-license.yml
 created: '2026-07-17'
 description: Tabs is an AI-native revenue automation platform for B2B companies that streamlines the entire contract-to-cash lifecycle — contract ingestion, billing generation, invoicing, collections, cash application, ASC 606 revenue recognition, and reporting. Its Universal (External) API v3 exposes the underlying revenue data model of customers, contracts, obligations, billing terms, performance obligations, invoices, payments, credit memos, products, commitments, and renewals, while a dedicated Usage API (Beta) ingests high-throughput usage events with strong idempotency. Tabs also operates an official read-only MCP server over its "Commercial Graph" so AI agents can query live billing, revenue, and contract data. Backed by Lightspeed Venture Partners and General Catalyst ($91M+ raised through its 2025 Series B), Tabs integrates with QuickBooks, NetSuite, Sage Intacct, Salesforce, HubSpot, Stripe, Plaid, Anrok, and Avalara.
 finops:
@@ -425,13 +455,13 @@ modified: '2026-07-21'
 name: Tabs
 nav: Providers
 network: true
-overview: 'Tabs publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing Terms API, Categories API, Classes (QBO only) API, and 24 more. Tagged areas include Billing, Revenue Automation, Accounts Receivable, Revenue Recognition, and Usage-Based Billing.
+overview: 'Tabs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Billing Terms API, Categories API, Classes (QBO only) API, and 24 more. Tagged areas include Billing, Revenue Automation, Accounts Receivable, Revenue Recognition, and Usage-Based Billing.
 
 
   The Tabs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tabs'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 28 more developer resources.'
+  Tabs'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Tabs Plans Pricing
   plan_count: 4
@@ -439,7 +469,7 @@ plans:
 - name: Tabs Price Estimates
   plan_count: 0
   slug: tabs-price-estimates
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Tabs Rate Limits
@@ -459,23 +489,46 @@ rules:
   slug: tabs-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.32
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 97.9
     contract_governance: 18.2
-    contract_quality: 45.7
+    contract_quality: 50.3
     developer_ergonomics: 58.9
     discoverability: 66.7
-    operational_transparency: 39.5
-  previous_composite: 60.3
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.3
   provenance:
     conformance: derived
     contracts:
@@ -490,9 +543,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

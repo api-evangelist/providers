@@ -16,40 +16,113 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: CryptoKeyhole Agentic Access
+  operation_count: 35
+  slug: cryptokeyhole-agentic-access
+  summary_line: 35 operations · 3 acting
 api_count: 1
 apis:
-- description: Provides on‑chain and market data endpoints for developers to retrieve blockchain statistics, transaction volumes, and price information.
-  name: CryptoKeyhole API
-  slug: cryptokeyhole-api
-artifact_total: 6
+- baseURL: https://cryptokeyhole.com/api/v1
+  baseurl_source: declared
+  description: Chart data, the catalogue and downloads
+  name: CryptoKeyhole Charts API
+  slug: cryptokeyhole-charts-api
+- baseURL: https://cryptokeyhole.com/api/v1
+  baseurl_source: declared
+  description: The Fear & Greed Index
+  name: CryptoKeyhole Indices API
+  slug: cryptokeyhole-indices-api
+- baseURL: https://cryptokeyhole.com/api/v1
+  baseurl_source: declared
+  description: Perpetual futures screener and funding carry
+  name: CryptoKeyhole Markets API
+  slug: cryptokeyhole-markets-api
+- baseURL: https://cryptokeyhole.com/api/v1
+  baseurl_source: declared
+  description: Status and the MCP server
+  name: CryptoKeyhole Platform API
+  slug: cryptokeyhole-platform-api
+- baseURL: https://cryptokeyhole.com/api/v1
+  baseurl_source: declared
+  description: Data behind the free calculators
+  name: CryptoKeyhole Tools API
+  slug: cryptokeyhole-tools-api
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/cryptokeyhole/agentic-access/cryptokeyhole-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/cryptokeyhole-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/cryptokeyhole/rules/cryptokeyhole-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cryptokeyhole-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cryptokeyhole/json-ld/cryptokeyhole-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cryptokeyhole-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cryptokeyhole/vocabulary/cryptokeyhole-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cryptokeyhole-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cryptokeyhole/data-model/cryptokeyhole-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cryptokeyhole-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/cryptokeyhole/authentication/cryptokeyhole-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cryptokeyhole-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/cryptokeyhole/errors/cryptokeyhole-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cryptokeyhole-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cryptokeyhole/conformance/cryptokeyhole-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cryptokeyhole-conformance.yml
 - group: operate
   href: https://artifacts.apis.io/cryptokeyhole/rate-limits/cryptokeyhole-rate-limits.yml
   title: ''
@@ -84,10 +157,6 @@ common:
   title: ''
   type: Website
   url: https://cryptokeyhole.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://cryptokeyhole.com/about/
 - group: commercial
   title: ''
   type: Pricing
@@ -108,83 +177,177 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/cryptokeyhole
-coverage:
-  checked: '2026-10-30'
-  detail: The site is a JavaScript‑rendered SPA with no machine‑readable API specification publicly available.
-  evidence:
-  - status: 200
-    url: https://cryptokeyhole.com
-  reason: js-rendered-docs
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/cryptokeyhole/terms/cryptokeyhole-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cryptokeyhole-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cryptokeyhole/privacy/cryptokeyhole-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cryptokeyhole-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cryptokeyhole/eligibility/cryptokeyhole-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cryptokeyhole-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cryptokeyhole/data-license/cryptokeyhole-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cryptokeyhole-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cryptokeyhole.com/data-access/
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://cryptokeyhole.com/api/v1/mcp
+- group: docs
+  title: ''
+  type: MCPDocumentation
+  url: https://cryptokeyhole.com/mcp/
+- group: company
+  title: ''
+  type: About
+  url: https://cryptokeyhole.com/about/
 created: '2026-10-30'
-description: CryptoKeyhole provides on‑chain and market data visualizations for Bitcoin, Ethereum and over 60 other cryptocurrencies. The platform runs its own full nodes, aggregates blockchain metrics and market prices, and offers real‑time charts, historical data, and API endpoints for developers to retrieve blockchain statistics, transaction volumes, and price information. By combining on‑chain analytics with market data, CryptoKeyhole enables traders, researchers, and applications to gain insight into cryptocurrency performance.
+description: CryptoKeyhole is an independent crypto analytics studio providing on-chain and market data for Bitcoin, Ethereum and a growing list of coins. Data is sourced from full nodes and aggregated market prices, and is offered via charts, a REST API (OpenAPI 3.0.3) and a read‑only MCP server. The free tier requires no API key and offers CC BY 4.0 licensed data, while paid plans provide higher rate limits and additional endpoints. The company is based in the UK and can be contacted at hello@cryptokeyhole.com. Its mission is to deliver transparent, reliable crypto market insights to developers and analysts.
 image: https://cryptokeyhole.com/assets/brand/cryptokeyhole-logo-1980d65a5c1f.png
+json_schemas:
+- name: Assets
+  property_count: 1
+  slug: cryptokeyhole-assets
+- name: Catalog
+  property_count: 2
+  slug: cryptokeyhole-catalog
+- name: Closes
+  property_count: 5
+  slug: cryptokeyhole-closes
+- name: Series
+  property_count: 11
+  slug: cryptokeyhole-series
+jsonld:
+- class_count: 8
+  name: Cryptokeyhole Context
+  property_count: 37
+  slug: cryptokeyhole-context
 layout: provider
-modified: '2026-10-30'
+mcp_servers:
+- description: ''
+  name: CryptoKeyhole MCP Server
+  slug: mcp
+modified: '2026-11-11'
 name: CryptoKeyhole
 nav: Providers
 network: true
-overview: 'CryptoKeyhole is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cryptocurrency, Blockchain, Analytics, Data, and Charts.
+overview: 'CryptoKeyhole publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Charts API, Indices API, Markets API, and 2 more. Tagged areas include Cryptocurrency, Blockchain, Analytics, Data, and Charts.
 
 
-  CryptoKeyhole''s developer surface includes documentation, pricing, support, and 10 more developer resources.'
+  The CryptoKeyhole catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  CryptoKeyhole''s developer surface includes authentication, pricing, support, documentation, and 24 more developer resources.'
 plans:
-- name: Cryptokeyhole Plans Pricing
+- name: CryptoKeyhole Plans Pricing
   plan_count: 7
   slug: cryptokeyhole-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
-- limit_count: 1
-  name: Cryptokeyhole Rate Limits
+- limit_count: 4
+  name: CryptoKeyhole Rate Limits
   slug: cryptokeyhole-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: CryptoKeyhole API Rules
+  rule_count: 67
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 3
+    warn: 8
+  slug: cryptokeyhole-rules
 scopes:
-- name: Cryptokeyhole Scopes
+- name: CryptoKeyhole Scopes
   scope_count: 0
   slug: cryptokeyhole-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 20.4
+  band: developing
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.36
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 52.0
-    catalog_earned_first_party: 20.0
-    catalog_gap: 63.0
+    artifact_dirs: 35
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 25.9
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 70.4
+    developer_ergonomics: 26.2
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.4
   provenance:
-    conformance: unknown
-    mcp: derived
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 5
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/cryptokeyhole/cryptokeyhole-2026-11-03T125713.png
 security:
 - kind: authentication
-  name: Cryptokeyhole Authentication
+  name: CryptoKeyhole Authentication
   slug: cryptokeyhole-authentication
-  summary_line: 0 schemes
+  summary_line: 1 scheme
 - kind: domain-security
-  name: Cryptokeyhole Domain Security
+  name: CryptoKeyhole Domain Security
   slug: cryptokeyhole-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cryptokeyhole

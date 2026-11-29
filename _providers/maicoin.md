@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time streaming service for MAX Exchange. Public channels cover order book (book), trade, ticker, kline, market_status and m-wallet pool_quota; private channels stream order snapshots/updates, tra
@@ -63,6 +67,7 @@ apis:
   slug: maicoin-order-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Public endpoints
   name: MaiCoin Public API
   slug: maicoin-public-api
@@ -248,12 +253,37 @@ common:
   title: ''
   type: MCPCandidate
   url: mcp/maicoin-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/maicoin/terms/maicoin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maicoin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maicoin/privacy/maicoin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maicoin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maicoin/eligibility/maicoin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maicoin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/maicoin/ai-preferences/maicoin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maicoin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/maicoin/data-license/maicoin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maicoin-data-license.yml
 created: '2026-08-25'
 description: MaiCoin is a Taiwan-based digital asset group that operates MAX (MaiCoin Assets eXchange), a regulated cryptocurrency exchange offering spot trading, margin borrowing (m-wallet), staking, and fiat TWD on/off-ramps. MAX publishes a public V3 RESTful trading API with 54 operations spanning public market data (markets, tickers, order book depth, k-line, public trades), order management, trade history, wallet and account balances, deposits and withdrawals, internal transfers, currency conversion, and margin loan/repayment/liquidation. A companion WebSocket streaming service delivers real-time order book, ticker, k-line, trade, market status and private order/trade/account events. Authentication uses HMAC-SHA256 request signing over a base64 payload with X-MAX-ACCESSKEY, X-MAX-PAYLOAD and X-MAX-SIGNATURE headers.
 finops:
 - has_sources: true
   method: derived
-  name: Maicoin Finops
+  name: MaiCoin Finops
   primary_unit: ''
   service_category: ''
   slug: maicoin-finops
@@ -264,21 +294,21 @@ modified: '2026-10-06'
 name: MaiCoin
 nav: Providers
 network: true
-overview: 'MaiCoin publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Convert API, Order API, Public API, and 6 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Exchange, and Trading.
+overview: 'MaiCoin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Convert API, Order API, Public API, and 6 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Exchange, and Trading.
 
 
   The MaiCoin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MaiCoin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  MaiCoin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Maicoin Plans Pricing
+- name: MaiCoin Plans Pricing
   plan_count: 10
   slug: maicoin-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 6
-  name: Maicoin Rate Limits
+  name: MaiCoin Rate Limits
   slug: maicoin-rate-limits
 rules:
 - authorship: generated
@@ -295,9 +325,26 @@ rules:
   slug: maicoin-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.09
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -305,12 +352,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 51.4
+    contract_quality: 57.3
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,7 +365,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 59.9
+  previous_composite: 60.1
   provenance:
     conformance: derived
     contracts:
@@ -333,9 +380,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -343,11 +390,11 @@ score:
 screenshot: https://apis.io/screenshots/maicoin/maicoin-2026-09-02T150513.png
 security:
 - kind: authentication
-  name: Maicoin Authentication
+  name: MaiCoin Authentication
   slug: maicoin-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Maicoin Domain Security
+  name: MaiCoin Domain Security
   slug: maicoin-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

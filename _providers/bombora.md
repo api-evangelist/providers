@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
-- baseURL: https://api.bombora.com/intent/v1
-  baseurl_source: declared
+- baseURL: https://api.bombora.com/reference/v1
+  baseurl_source: contract
   description: 'Streams Bombora''s Company Surge intent signals — account-level scores against 18,000+ B2B intent topics — derived from the Bombora Data Cooperative. Subscribers pull weekly Surge scores for monitored '
   name: Bombora Intent API
   slug: bombora-intent-api
@@ -116,13 +120,13 @@ apis:
   description: The Suspend API from Bombora — 1 operation(s) for suspend.
   name: Bombora Suspend API
   slug: bombora-suspend-api
-- baseURL: https://api.bombora.com/intent/v1
-  baseurl_source: declared
+- baseURL: https://api.bombora.com
+  baseurl_source: contract
   description: The Oauth API from Bombora — 1 operation(s) for oauth.
   name: Bombora OAUTH API
   slug: bombora-oauth-api
-- baseURL: https://api.bombora.com/intent/v1
-  baseurl_source: declared
+- baseURL: https://api.bombora.com/account-list/v1
+  baseurl_source: contract
   description: The account lists API from Bombora — 2 operation(s) for account lists.
   name: Bombora account lists API
   slug: bombora-account-lists-api
@@ -362,6 +366,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bombora.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/bombora/terms/bombora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bombora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bombora/privacy/bombora-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bombora-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/bombora/deprecation/bombora-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bombora-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bombora/eligibility/bombora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bombora-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bombora/ai-preferences/bombora-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bombora-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bombora/data-license/bombora-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bombora-data-license.yml
 created: '2026-05-25'
 description: 'Bombora is a New York-based B2B data company that provides intent data and identity solutions used by marketing, sales, and ad-tech teams to identify in-market accounts and personalize outreach. Its flagship product, Company Surge, aggregates anonymous content-consumption signals from a cooperative of more than 5,000 B2B publishers and scores accounts against 18,000+ B2B intent topics to surface organizations actively researching specific products, services, and categories. Beyond Company Surge, Bombora offers Identity and Enrichment for first-party visitor resolution, Digital Audiences for activation across DSPs and walled gardens, Campaign Measurement for B2B attribution, and an Insights Suite that combines intent, visitor, and engagement signals. Bombora runs an Apigee Integrated Developer Portal at developer.bombora.com that publishes six OpenAPI 3.0 documents anonymously — Intent, Reference, Account List, Digital Audience Builder, Webhooks, and Authentication — covering
   54 operations on api.bombora.com, all secured with OAuth 2.0 client credentials exchanged for a bearer JWT at POST /oauth/token. A separate legacy partner Company Surge API (v4) runs on sentry.bombora.com with HTTP Basic auth and a documented 60 calls-per-minute-per-endpoint limit. Credentials are not self-service: the portal is SAML-only and restricted to existing Bombora customers, the Intent and Digital Audience products require manual per-application approval, and no pricing is published — commercial access is sold via annual contracts. Bombora integrates broadly with the B2B revenue stack, including Salesforce, HubSpot, LinkedIn, 6sense, Demandbase, Apollo, ZoomInfo, Dun and Bradstreet, Snowflake, and Adobe Experience Platform, and is profiled here for its role as the dominant supplier of cooperative-sourced B2B intent data.'
@@ -383,18 +417,18 @@ modified: '2026-08-13'
 name: Bombora
 nav: Providers
 network: true
-overview: 'Bombora publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Intent API, Accounts API, Activate API, and 14 more. Tagged areas include Intent Data, B2B Intent, Company Surge, Account Based Marketing, and Sales Intelligence.
+overview: 'Bombora publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Intent API, Accounts API, Activate API, and 14 more. Tagged areas include Intent Data, B2B Intent, Company Surge, Account Based Marketing, and Sales Intelligence.
 
 
   The Bombora catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bombora''s developer surface includes authentication, privacy policy, YouTube channel, engineering blog, changelog, documentation, API reference, and 40 more developer resources.'
+  Bombora''s developer surface includes authentication, privacy policy, YouTube channel, engineering blog, changelog, documentation, API reference, and 46 more developer resources.'
 plans:
 - name: Bombora Plans Pricing
   plan_count: 0
   slug: bombora-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Bombora Rate Limits
@@ -414,9 +448,26 @@ rules:
   slug: bombora-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 43.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -424,12 +475,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 57.3
+    contract_quality: 57.5
     developer_ergonomics: 30.4
     discoverability: 80.0
-    operational_transparency: 47.4
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -437,7 +488,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.2
   provenance:
     conformance: derived
     contracts:
@@ -452,9 +509,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

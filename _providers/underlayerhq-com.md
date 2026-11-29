@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for Underlayer's embedded training platform.
@@ -171,6 +175,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Underlayerhq
+- group: commercial
+  href: https://artifacts.apis.io/underlayerhq-com/terms/underlayerhq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/underlayerhq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/underlayerhq-com/privacy/underlayerhq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/underlayerhq-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/underlayerhq-com/eligibility/underlayerhq-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/underlayerhq-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/underlayerhq-com/ai-preferences/underlayerhq-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/underlayerhq-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/underlayerhq-com/data-license/underlayerhq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/underlayerhq-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The provider's public API reference page lists the base URL but no machine‑readable OpenAPI, AsyncAPI, GraphQL, or other spec is published.
@@ -217,12 +246,12 @@ overview: 'underlayerhq-com is listed with 2 APIs on the [APIs.io](https://apis.
   The underlayerhq-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  underlayerhq-com''s developer surface includes sandbox, documentation, API reference, getting-started guide, pricing, signup flow, and 21 more developer resources.'
+  underlayerhq-com''s developer surface includes sandbox, documentation, API reference, getting-started guide, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Underlayerhq Com Plans Pricing
+- name: underlayerhq-com Plans Pricing
   plan_count: 3
   slug: underlayerhq-com-plans-pricing
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -237,24 +266,41 @@ rules:
     warn: 2
   slug: underlayerhq-com-rules
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.15
+      facet: regulatory
+      mean: 18.4
+      score: 32.7
+      weight: 0.15
+    base: 44.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.56
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.6
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 17.9
-    discoverability: 57.1
-    operational_transparency: 11.8
-  previous_composite: 45.8
+    contract_quality: 25.9
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.6
   provenance:
     conformance: derived
     contracts:
@@ -268,10 +314,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -279,15 +325,15 @@ score:
 screenshot: https://apis.io/screenshots/underlayerhq-com/underlayerhq-com-2026-11-03T145413.png
 security:
 - kind: domain-security
-  name: Underlayerhq Com Domain Security
+  name: underlayerhq-com Domain Security
   slug: underlayerhq-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Underlayerhq Com Vulnerability Disclosure
+  name: underlayerhq-com Vulnerability Disclosure
   slug: underlayerhq-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Underlayerhq Com Trust Center
+  name: underlayerhq-com Trust Center
   slug: underlayerhq-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: underlayerhq-com

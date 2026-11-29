@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: PixelDrive bulk image generation API as described on the docs page.
@@ -126,6 +130,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://pixeldrive.pro/terms
+- group: commercial
+  href: https://artifacts.apis.io/pixeldrive-pro/terms/pixeldrive-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pixeldrive-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pixeldrive-pro/privacy/pixeldrive-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pixeldrive-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pixeldrive-pro/eligibility/pixeldrive-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pixeldrive-pro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixeldrive-pro/data-license/pixeldrive-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pixeldrive-pro-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other contract found on documented API hosts.
@@ -148,35 +172,52 @@ overview: 'PixelDrive is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The PixelDrive catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  PixelDrive''s developer surface includes authentication, changelog, documentation, pricing, support, engineering blog, and 11 more developer resources.'
+  PixelDrive''s developer surface includes authentication, changelog, documentation, pricing, support, engineering blog, and 15 more developer resources.'
 plans:
-- name: Pixeldrive Pro Plans Pricing
+- name: PixelDrive Plans Pricing
   plan_count: 5
   slug: pixeldrive-pro-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Pixeldrive Pro Rate Limits
+  name: PixelDrive Rate Limits
   slug: pixeldrive-pro-rate-limits
 score:
-  band: thin
-  composite: 34.8
+  band: developing
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 17.9
+      score: 13.7
+      weight: 0.15
+    base: 43.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.45
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 47.0
     catalog_earned_first_party: 20.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 25.0
-    discoverability: 48.2
-    operational_transparency: 36.8
-  previous_composite: 44.4
+    developer_ergonomics: 38.1
+    discoverability: 55.4
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.4
   provenance:
     mcp: unknown
   regulatory:
@@ -184,10 +225,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -195,11 +236,11 @@ score:
 screenshot: https://apis.io/screenshots/pixeldrive-pro/pixeldrive-pro-2026-11-03T141245.png
 security:
 - kind: authentication
-  name: Pixeldrive Pro Authentication
+  name: PixelDrive Authentication
   slug: pixeldrive-pro-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pixeldrive Pro Domain Security
+  name: PixelDrive Domain Security
   slug: pixeldrive-pro-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: pixeldrive-pro

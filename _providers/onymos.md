@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Asynchronous document-image enhancement REST API. POST /api/enhance accepts a base64-encoded image plus a preset (document, auto-crop, photo or watermark) and returns a result_url immediately; GET /ap
@@ -138,6 +142,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/onymos-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/onymos/terms/onymos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onymos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onymos/privacy/onymos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onymos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onymos/compliance/onymos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onymos-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onymos/eligibility/onymos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onymos-eligibility.yml
 created: '2026-08-26'
 description: 'Onymos is a Menlo Park, California software company that sells "Features-as-a-Service" (FaaS) — pre-built, pro-code application components that enterprise engineering teams drop into their own web, mobile and IoT apps instead of building commodity functionality from scratch. The catalog spans Access (social/OAuth 2.0 login), Biometrics, Chat, Contacts, DataStore, DeepLink, Location/geofencing, Media, Notification, Payments, Share, and a document-intelligence family — DocEnhance (image enhancement and OCR pre-processing), DocID (client-side document classification) and DocKnow (intelligent document processing). Onymos is built on a "No-Data Architecture": the software runs inside the customer''s own cloud or on-premises environment and Onymos never stores, sees, or accesses customer data, and customers may license the source code outright. Developers consume the features through JavaScript/TypeScript SDK objects (OnymosAccess, OnymosChat, OnymosUtil, OnymosPayment, OnymosDocID
   and siblings) across React, Angular, Ionic, Cordova, React Native, Flutter, Swift, Kotlin, Java, Python and Go. DocEnhance additionally exposes a documented asynchronous REST surface. Onymos states it is SOC 2 certified and HIPAA compliant, and it concentrates on healthcare, life sciences and laboratory workflows.'
@@ -150,21 +174,32 @@ network: true
 overview: 'Onymos is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Features as a Service, SDK, Application Development, Mobile, and Document Processing.
 
 
-  Onymos'' developer surface includes API reference, documentation, support, engineering blog, authentication, and 15 more developer resources.'
+  Onymos'' developer surface includes API reference, documentation, support, engineering blog, authentication, and 19 more developer resources.'
 plans:
 - name: Onymos Plans Pricing
   plan_count: 0
   slug: onymos-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Onymos Rate Limits
   slug: onymos-rate-limits
 score:
   band: emerging
-  composite: 24.8
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 24.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -172,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 24.8
+  previous_composite: 25.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -187,9 +222,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -208,7 +243,7 @@ security:
 - kind: trust-center
   name: Onymos Trust Center
   slug: onymos-trust-center
-  summary_line: SOC 2, HIPAA
+  summary_line: HIPAA
 slug: onymos
 tags:
 - Features as a Service

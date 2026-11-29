@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Archstone Dev Agentic Access
+  name: Archstone Agentic Access
   operation_count: 5
   slug: archstone-dev-agentic-access
   summary_line: 5 operations · 1 acting
@@ -53,16 +57,19 @@ api_count: 1
 apis:
 - baseURL: https://console.archstone.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Capabilities API from Archstone — 1 operation(s) for capabilities.
   name: Archstone Capabilities API
   slug: archstone-dev-capabilities-api
 - baseURL: https://console.archstone.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: The Listings API from Archstone — 2 operation(s) for listings.
   name: Archstone Listings API
   slug: archstone-dev-listings-api
 - baseURL: https://console.archstone.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pricing API from Archstone — 1 operation(s) for pricing.
   name: Archstone Pricing API
   slug: archstone-dev-pricing-api
@@ -71,7 +78,7 @@ apis:
   description: The Verify Openapi API from Archstone — 1 operation(s) for verify openapi.
   name: Archstone Verify Openapi API
   slug: archstone-dev-verify-openapi-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/archstone-dev/agentic-access/archstone-dev-agentic-access.yml
@@ -189,8 +196,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/NousVigil
+- group: commercial
+  href: https://artifacts.apis.io/archstone-dev/terms/archstone-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archstone-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archstone-dev/privacy/archstone-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archstone-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archstone-dev/eligibility/archstone-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archstone-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/archstone-dev/ai-preferences/archstone-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/archstone-dev-ai-preferences.yml
 created: '2026-11-01'
 description: Archstone provides a no-code connector that lets businesses expose their prices, catalog and opening hours to AI assistants such as Claude and ChatGPT. By describing their offering once in plain language, companies get a ready-made integration that AI assistants can query in real time, without building custom code. Archstone handles data privacy, passes information unchanged to the assistant, and offers a free console with paid plans for larger businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: Archstone Finops
+  primary_unit: ''
+  service_category: ''
+  slug: archstone-dev-finops
+  template: true
 image: https://archstone.dev/og-image.png
 json_schemas:
 - name: Capabilities
@@ -218,21 +253,21 @@ modified: '2026-11-01'
 name: Archstone
 nav: Providers
 network: true
-overview: 'Archstone publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Listings API, Pricing API, and 1 more. Tagged areas include Artificial Intelligence, Connector, No-Code, Pricing, and Business.
+overview: 'Archstone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Capabilities API, Listings API, Pricing API, and 1 more. Tagged areas include Artificial Intelligence, Connector, No-Code, Pricing, and Business.
 
 
   The Archstone catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Archstone''s developer surface includes API reference, documentation, pricing, signup flow, and 21 more developer resources.'
+  Archstone''s developer surface includes API reference, documentation, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Archstone Dev Plans Pricing
+- name: Archstone Plans Pricing
   plan_count: 4
   slug: archstone-dev-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Archstone Dev Rate Limits
+  name: Archstone Rate Limits
   slug: archstone-dev-rate-limits
 rules:
 - authorship: generated
@@ -248,29 +283,52 @@ rules:
     warn: 1
   slug: archstone-dev-rules
 scopes:
-- name: Archstone Dev Scopes
+- name: Archstone Scopes
   scope_count: 0
   slug: archstone-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.7
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 26.7
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 49.4
+    contract_quality: 65.5
+    developer_ergonomics: 39.8
+    discoverability: 80.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,21 +344,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Archstone Dev Authentication
+  name: Archstone Authentication
   slug: archstone-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Archstone Dev Domain Security
+  name: Archstone Domain Security
   slug: archstone-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Mycase Agentic Access
+  name: MyCase Agentic Access
   operation_count: 8
   slug: mycase-agentic-access
   summary_line: 8 operations · 3 acting
@@ -54,36 +58,74 @@ apis:
   baseurl_source: spec
   description: Configured case stages for the firm.
   name: MyCase Case Stages API
+  phrasing_intents:
+  - id: getCaseStages
+    intent: List case stages
+    question: What case stages are available to my firm?
+  phrasing_ops: 1
   slug: mycase-case-stages-api
 - baseURL: https://api.mycase.com
   baseurl_source: spec
   description: Cases (matters) for the firm, and case-scoped sub-resources.
   name: MyCase Cases API
+  phrasing_intents:
+  - id: getCasesForClient
+    intent: List a client's cases
+    question: What cases are open for a client?
+  phrasing_ops: 1
   slug: mycase-cases-api
 - baseURL: https://api.mycase.com
   baseurl_source: spec
   description: Companies visible to the authorized user.
   name: MyCase Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List the firm's companies
+    question: Which firm companies can I see?
+  phrasing_ops: 1
   slug: mycase-companies-api
 - baseURL: https://api.mycase.com
   baseurl_source: spec
   description: People and client relationships associated with cases.
   name: MyCase Contacts API
+  phrasing_intents:
+  - id: createClientRelationshipForCase
+    intent: Add a client to a case
+    question: How do I add a client to a case?
+  phrasing_ops: 1
   slug: mycase-contacts-api
 - baseURL: https://api.mycase.com
   baseurl_source: spec
   description: Documents and document folders associated with a case.
   name: MyCase Documents API
+  phrasing_intents:
+  - id: createDocumentForCase
+    intent: Upload a document to a case
+    question: How do I upload a file to a case?
+  - id: getCaseDocumentsFolder
+    intent: Get a case's documents folder
+    question: Where are the documents for a case stored?
+  phrasing_ops: 2
   slug: mycase-documents-api
 - baseURL: https://api.mycase.com
   baseurl_source: spec
   description: Calendar events on the firm calendar.
   name: MyCase Events API
+  phrasing_intents:
+  - id: updateEvent
+    intent: Update a calendar event
+    question: How do I move a hearing to a new time?
+  phrasing_ops: 1
   slug: mycase-events-api
 - baseURL: https://api.mycase.com
   baseurl_source: spec
   description: The authorized firm of the current API user.
   name: MyCase Firm API
+  phrasing_intents:
+  - id: getFirm
+    intent: Get the firm of the current user
+    question: Which firm does the current API user belong to?
+  phrasing_ops: 1
   slug: mycase-firm-api
 artifact_total: 21
 collections:
@@ -263,7 +305,7 @@ modified: '2026-05-25'
 name: MyCase
 nav: Providers
 network: true
-overview: 'MyCase publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Case Stages API, Cases API, Companies API, and 5 more. Tagged areas include Billing, Calendaring, Case Management, Client Portal, and Document Management.
+overview: 'MyCase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Case Stages API, Cases API, Companies API, and 5 more. Tagged areas include Billing, Calendaring, Case Management, Client Portal, and Document Management.
 
 
   The MyCase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -286,9 +328,26 @@ rules:
   slug: mycase-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.97
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -296,13 +355,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 11.4
-    contract_quality: 53.6
+    contract_quality: 58.4
     developer_ergonomics: 45.2
-    discoverability: 58.0
-    operational_transparency: 5.3
-  previous_composite: 35.0
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -316,8 +375,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -325,11 +384,11 @@ score:
 screenshot: https://apis.io/screenshots/mycase/mycase-2026-08-17T083502.png
 security:
 - kind: authentication
-  name: Mycase Authentication
+  name: MyCase Authentication
   slug: mycase-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Mycase Domain Security
+  name: MyCase Domain Security
   slug: mycase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mycase

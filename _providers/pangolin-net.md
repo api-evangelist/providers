@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 208
   human_in_the_loop: 5
-  name: Pangolin Net Agentic Access
+  name: Pangolin (Fossorial) Agentic Access
   operation_count: 344
   slug: pangolin-net-agentic-access
   summary_line: 344 operations · 208 acting · 5 human-in-the-loop
@@ -363,6 +367,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pangolin.net/privacy
+- group: commercial
+  href: https://artifacts.apis.io/pangolin-net/terms/pangolin-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pangolin-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pangolin-net/privacy/pangolin-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pangolin-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pangolin-net/compliance/pangolin-net-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pangolin-net-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pangolin-net/eligibility/pangolin-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pangolin-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pangolin-net/ai-preferences/pangolin-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pangolin-net-ai-preferences.yml
 created: '2026-10-28'
 description: Pangolin (Fossorial) provides an open‑source Secure Access Service Edge (SASE) platform delivering secure connectivity for applications, infrastructure, and AI workloads. Built on a commitment to open source and community, it offers zero‑trust access, self‑hosted deployment, AI gateway, identity‑aware proxy, and modern security controls, aiming to replace traditional VPNs and reverse proxies.
 image: https://pangolin.net/icons/logo-light.svg
@@ -375,21 +404,21 @@ modified: '2026-10-28'
 name: Pangolin (Fossorial)
 nav: Providers
 network: true
-overview: 'Pangolin (Fossorial) publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token API, AI Budget API, AI Model API, and 33 more. Tagged areas include Open Source, Networking, Security, SASE, and AI Gateway.
+overview: 'Pangolin (Fossorial) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Access Token API, AI Budget API, AI Model API, and 33 more. Tagged areas include Open Source, Networking, Security, SASE, and AI Gateway.
 
 
   The Pangolin (Fossorial) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pangolin (Fossorial)''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
+  Pangolin (Fossorial)''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Pangolin Net Plans Pricing
+- name: Pangolin (Fossorial) Plans Pricing
   plan_count: 0
   slug: pangolin-net-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Pangolin Net Rate Limits
+  name: Pangolin (Fossorial) Rate Limits
   slug: pangolin-net-rate-limits
 rules:
 - authorship: generated
@@ -405,35 +434,52 @@ rules:
     warn: 2
   slug: pangolin-net-rules
 scopes:
-- name: Pangolin Net Scopes
+- name: Pangolin (Fossorial) Scopes
   scope_count: 0
   slug: pangolin-net-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.78
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 42.3
-    developer_ergonomics: 29.0
+    contract_quality: 46.0
+    developer_ergonomics: 51.7
     discoverability: 75.0
-    operational_transparency: 15.8
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.7
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,25 +495,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/pangolin-net/pangolin-net-2026-11-03T140915.png
 security:
 - kind: authentication
-  name: Pangolin Net Authentication
+  name: Pangolin (Fossorial) Authentication
   slug: pangolin-net-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Pangolin Net Domain Security
+  name: Pangolin (Fossorial) Domain Security
   slug: pangolin-net-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Pangolin Net Trust Center
+  name: Pangolin (Fossorial) Trust Center
   slug: pangolin-net-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 1

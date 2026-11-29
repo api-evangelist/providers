@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Viglink Agentic Access
+  name: VigLink (Sovrn Commerce) Agentic Access
   operation_count: 16
   slug: viglink-agentic-access
   summary_line: 16 operations · 1 acting
@@ -324,7 +328,7 @@ description: VigLink pioneered automatic affiliate link monetization for publish
 finops:
 - has_sources: true
   method: derived
-  name: Viglink Finops
+  name: VigLink (Sovrn Commerce) Finops
   primary_unit: ''
   service_category: ''
   slug: viglink-finops
@@ -347,13 +351,13 @@ overview: 'VigLink (Sovrn Commerce) publishes 8 API contracts indexed on the [AP
 
   VigLink (Sovrn Commerce)''s developer surface includes pricing, authentication, sandbox, documentation, API reference, getting-started guide, support, and 36 more developer resources.'
 plans:
-- name: Viglink Plans Pricing
+- name: VigLink (Sovrn Commerce) Plans Pricing
   plan_count: 1
   slug: viglink-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Viglink Rate Limits
+  name: VigLink (Sovrn Commerce) Rate Limits
   slug: viglink-rate-limits
 rules:
 - authorship: generated
@@ -370,28 +374,45 @@ rules:
   slug: viglink-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.0
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 50.1
+    contract_quality: 55.0
     developer_ergonomics: 73.2
     discoverability: 80.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.2
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,8 +435,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -423,19 +444,19 @@ score:
 screenshot: https://apis.io/screenshots/viglink/viglink-2026-08-17T082748.png
 security:
 - kind: authentication
-  name: Viglink Authentication
+  name: VigLink (Sovrn Commerce) Authentication
   slug: viglink-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Viglink Domain Security
+  name: VigLink (Sovrn Commerce) Domain Security
   slug: viglink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Viglink Vulnerability Disclosure
+  name: VigLink (Sovrn Commerce) Vulnerability Disclosure
   slug: viglink-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Viglink Trust Center
+  name: VigLink (Sovrn Commerce) Trust Center
   slug: viglink-trust-center
   summary_line: TAG Platinum
 skill_count: 2

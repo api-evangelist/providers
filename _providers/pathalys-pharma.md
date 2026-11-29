@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 7.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Pathalys Pharma website at pathalys.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate '
@@ -156,6 +160,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/pathalys-pharma/terms/pathalys-pharma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pathalys-pharma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pathalys-pharma/privacy/pathalys-pharma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pathalys-pharma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pathalys-pharma/eligibility/pathalys-pharma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pathalys-pharma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pathalys-pharma/ai-preferences/pathalys-pharma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pathalys-pharma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pathalys-pharma/data-license/pathalys-pharma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pathalys-pharma-data-license.yml
 created: '2026-08-26'
 description: Pathalys Pharma, Inc. is a private, late-stage clinical biopharmaceutical company headquartered at 4000 Center at North Hills Street, Raleigh, North Carolina, in the Research Triangle Park region. It was created with initial funding from Catalys Pacific and the DaVita Venture Group to be a multi-asset biopharmaceutical company focused on the needs of patients with end-stage kidney disease, and it develops advanced therapeutics addressing unmet needs in the management of late-stage chronic kidney disease (CKD). Its lead asset is upacicalcet, a novel non-peptide calcimimetic delivered intravenously by pre-filled syringe at the end of a hemodialysis session for the treatment of secondary hyperparathyroidism (SHPT) in patients with end-stage kidney disease on hemodialysis; it is an investigational product candidate in the United States, subject to FDA review. Pathalys raised $150 million in secured product financing and equity led by Abingworth in January 2023 alongside a development
   collaboration with Launch Therapeutics to run the pivotal PATH Phase 3 program, and closed an oversubscribed $105 million Series B in August 2024 to fund NDA submission and pre-commercialization. Pathalys runs no developer program and publishes no product API; the only machine-readable surface it exposes is the anonymously readable WordPress REST content API behind pathalys.com, which serves the corporate site, the news and scientific-updates stream, and the media library.
@@ -168,21 +197,32 @@ network: true
 overview: 'Pathalys Pharma is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Pharmaceuticals, Biotechnology, Nephrology, and Chronic Kidney Disease.
 
 
-  Pathalys Pharma''s developer surface includes product news, engineering blog, support, documentation, authentication, and 19 more developer resources.'
+  Pathalys Pharma''s developer surface includes product news, engineering blog, support, documentation, authentication, and 24 more developer resources.'
 plans:
 - name: Pathalys Pharma Plans Pricing
   plan_count: 0
   slug: pathalys-pharma-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Pathalys Pharma Rate Limits
   slug: pathalys-pharma-rate-limits
 score:
   band: emerging
-  composite: 18.6
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 19.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.02
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -190,13 +230,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 18.6
+  previous_composite: 20.0
   provenance:
     conformance: derived
     mcp: derived
@@ -206,9 +246,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,6 +281,6 @@ tags:
 - Chronic Kidney Disease
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://pathalys.com/
 ---

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://ps.pndsn.com
@@ -116,7 +120,7 @@ description: PubNub is a realtime communication platform supporting pub/sub, pre
 finops:
 - has_sources: true
   method: generated
-  name: Pubnub Finops
+  name: PubNub Finops
   primary_unit: ''
   service_category: Realtime Infrastructure
   slug: pubnub-finops
@@ -139,13 +143,13 @@ overview: 'PubNub is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
   PubNub''s developer surface includes developer portal, documentation, pricing, GitHub presence, engineering blog, and 8 more developer resources.'
 plans:
-- name: Pubnub Plans Pricing
+- name: PubNub Plans Pricing
   plan_count: 6
   slug: pubnub-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Pubnub Rate Limits
+  name: PubNub Rate Limits
   slug: pubnub-rate-limits
 rules:
 - authorship: generated
@@ -162,7 +166,18 @@ rules:
   slug: pubnub-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 31.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.87
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -172,13 +187,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
     contract_quality: 40.6
     developer_ergonomics: 27.9
-    discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 31.1
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 29.9
   provenance:
     mcp: first-party
   regulatory:
@@ -186,9 +201,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,7 +212,7 @@ score:
 screenshot: https://apis.io/screenshots/pubnub/pubnub-2026-06-20T192250.png
 security:
 - kind: domain-security
-  name: Pubnub Domain Security
+  name: PubNub Domain Security
   slug: pubnub-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 22

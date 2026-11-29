@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'REST API for the Epsilon3 operations platform, organized into roughly twenty API families: Builds (work orders, parts, inventory, purchase and sale orders, vendors, tooling, shipments), Chat, Commandi'
@@ -209,6 +213,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/epsilon3-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/epsilon3/terms/epsilon3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/epsilon3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/epsilon3/privacy/epsilon3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/epsilon3-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/epsilon3/compliance/epsilon3-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/epsilon3-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/epsilon3/eligibility/epsilon3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/epsilon3-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/epsilon3/ai-preferences/epsilon3-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/epsilon3-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/epsilon3/data-license/epsilon3-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/epsilon3-data-license.yml
 created: '2026-08-12'
 description: Epsilon3 is a US-based operations software provider whose platform turns static procedures into live, executable, auditable workflows for high-reliability teams in space, defense, aerospace manufacturing, and energy. The product spans procedure authoring and execution (runs), work orders, parts and inventory, purchase and sale orders, tooling and maintenance, shipments, project schedules, issues, test and requirements management, skills, and telemetry/commanding. Its developer surface is a per-workspace API-key REST API at api.epsilon3.io/v1 documented across roughly twenty API families and 200-plus endpoints, a SocketIO and webhook realtime interface for commanding, external data, notifications and telemetry streaming, and a hosted read-only Model Context Protocol server at mcp.epsilon3.io fronted by OAuth 2.1 with dynamic client registration and fifteen published scopes. Customers include NASA, Blue Origin, Redwire, Axiom Space and AeroVironment; deployment options span multi-tenant
   cloud, UK and EU regions, on-premises, and FedRAMP High on AWS GovCloud.
@@ -236,7 +270,7 @@ overview: 'Epsilon3 is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Epsilon3 catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Epsilon3''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Epsilon3''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Epsilon3 Plans Pricing
   plan_count: 3
@@ -244,7 +278,7 @@ plans:
 - name: Epsilon3 Price Estimates
   plan_count: 0
   slug: epsilon3-price-estimates
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Epsilon3 Rate Limits
@@ -256,9 +290,20 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.9
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 57.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.55
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -266,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 53.6
     discoverability: 80.0
-    operational_transparency: 78.9
-  previous_composite: 61.9
+    operational_transparency: 71.4
+  previous_composite: 60.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -281,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sms.cresclab.com/api
@@ -226,6 +230,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/crescendo-lab-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/crescendo-lab/terms/crescendo-lab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crescendo-lab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crescendo-lab/privacy/crescendo-lab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crescendo-lab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crescendo-lab/eligibility/crescendo-lab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crescendo-lab-eligibility.yml
 created: '2026-07-17'
 description: Crescendo Lab is a Taiwan-based, Asia-leading AI omnichannel customer communication software company (cresclab.com) serving 800+ global brands, and a LINE Biz-Solutions Gold Partner. Its platform spans MAAC (AI marketing automation), CAAC (conversational applications), and DAAC (data intelligence) across LINE, WhatsApp, SMS, email, and social channels. Its developer-facing surface is MAAC Go (sms.cresclab.com) — a self-serve, NCC-compliant Taiwan SMS API with a published OpenAPI spec, first-party Node/Python SDKs, a CLI, an official MCP server, and delivery webhooks. Surfaced as a 500 Global portfolio company and enriched into the API Evangelist network.
 finops:
@@ -246,13 +265,13 @@ modified: '2026-10-06'
 name: Crescendo Lab
 nav: Providers
 network: true
-overview: 'Crescendo Lab publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Broadcast API, Contacts API, SMS API, and 2 more. Tagged areas include Company, SMS, Messaging, Marketing Automation, and Customer Engagement.
+overview: 'Crescendo Lab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Broadcast API, Contacts API, SMS API, and 2 more. Tagged areas include Company, SMS, Messaging, Marketing Automation, and Customer Engagement.
 
 
   The Crescendo Lab catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Crescendo Lab''s developer surface includes documentation, engineering blog, pricing, signup flow, CLI, API reference, getting-started guide, and 23 more developer resources.'
+  Crescendo Lab''s developer surface includes documentation, engineering blog, pricing, signup flow, CLI, API reference, getting-started guide, and 26 more developer resources.'
 plans:
 - name: Crescendo Lab Plans Pricing
   plan_count: 8
@@ -260,7 +279,7 @@ plans:
 - name: Crescendo Lab Price Estimates
   plan_count: 0
   slug: crescendo-lab-price-estimates
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Crescendo Lab Rate Limits
@@ -280,22 +299,39 @@ rules:
   slug: crescendo-lab-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.56
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 54.7
+    contract_quality: 55.0
     developer_ergonomics: 80.4
     discoverability: 71.7
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +339,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 58.5
+  previous_composite: 57.6
   provenance:
     conformance: derived
     contracts:
@@ -318,9 +354,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

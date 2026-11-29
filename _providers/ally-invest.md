@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
   name: Ally Invest Agentic Access
-  operation_count: 28
+  operation_count: 29
   slug: ally-invest-agentic-access
-  summary_line: 28 operations · 7 acting
+  summary_line: 29 operations · 6 acting
 api_count: 1
 apis:
 - description: The Ally Invest Streaming API delivers real-time market quotes via a persistent HTTP streaming connection. Clients subscribe to one or more ticker symbols and receive continuous quote updates as marke
@@ -105,6 +109,11 @@ collections:
   name: Ally Invest Accounts Watchlists API
   slug: open-ally-invest-watchlists-api
 common:
+- group: other
+  href: https://artifacts.apis.io/ally-invest/capabilities/ally-invest-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ally-invest-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -204,6 +213,26 @@ common:
   title: ''
   type: FinOps
   url: finops/ally-invest-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/ally-invest/terms/ally-invest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ally-invest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ally-invest/eligibility/ally-invest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ally-invest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ally-invest/ai-preferences/ally-invest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ally-invest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ally-invest/data-license/ally-invest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ally-invest-data-license.yml
 created: '2026-06-13'
 description: Ally Invest is an online brokerage platform offering commission-free self-directed trading of US stocks, ETFs, and options with no account minimums. The platform provides REST APIs (originally developed from the TradeKing acquisition) for managing self-directed investment accounts, placing trades, accessing streaming real-time market data, retrieving account balances and holdings, managing watchlists, and querying market quotes and news. Authentication uses OAuth 1.0 with consumer and token credentials. Responses are available in JSON and XML formats.
 examples:
@@ -263,18 +292,18 @@ modified: '2026-10-06'
 name: Ally Invest
 nav: Providers
 network: true
-overview: 'Ally Invest publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Market Data API, Member API, and 4 more. Tagged areas include Brokerage, Investing, Trading, Finance, and Stocks.
+overview: 'Ally Invest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, Market Data API, Member API, and 4 more. Tagged areas include Brokerage, Investing, Trading, Finance, and Stocks.
 
 
   The Ally Invest catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ally Invest''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, pricing, and 17 more developer resources.'
+  Ally Invest''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, pricing, and 22 more developer resources.'
 plans:
 - name: Ally Invest Plans Pricing
   plan_count: 1
   slug: ally-invest-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Ally Invest Rate Limits
@@ -293,9 +322,26 @@ rules:
   slug: ally-invest-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.6
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -303,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 58.9
+    contract_quality: 64.2
     developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 40.8
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     contracts:
@@ -322,9 +368,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

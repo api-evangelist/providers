@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,14 +43,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The ADL 1.4 TEMPLATE API from EHRbase — 3 operation(s) for adl 1.4 template.
   name: EHRbase ADL 1.4 TEMPLATE API
   slug: ehrbase-adl-1-4-template-api
@@ -78,6 +83,7 @@ apis:
   slug: ehrbase-admin-ehr-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The Admin - Heartbeat API from EHRbase — 1 operation(s) for admin - heartbeat.
   name: EHRbase Admin - Heartbeat API
   slug: ehrbase-admin-heartbeat-api
@@ -123,16 +129,19 @@ apis:
   slug: ehrbase-query-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: Heartbeat, Version info, Status
   name: EHRbase Status API
   slug: ehrbase-status-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The STORED_QUERY API from EHRbase — 3 operation(s) for stored_query.
   name: EHRbase STORED QUERY API
   slug: ehrbase-stored-query-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The TEMPLATE API from EHRbase — 3 operation(s) for template.
   name: EHRbase TEMPLATE API
   slug: ehrbase-template-api
@@ -152,6 +161,11 @@ asyncapis:
   name: Ehrbase Event Trigger Webhooks
   slug: ehrbase-event-trigger-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/ehrbase/capabilities/ehrbase-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ehrbase-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/ehrbase/overlays/ehrbase-openehr-rest-overlay.yaml
   title: ''
@@ -331,12 +345,22 @@ common:
   title: ''
   type: Security
   url: security/ehrbase-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/ehrbase/privacy/ehrbase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ehrbase-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ehrbase/data-license/ehrbase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ehrbase-data-license.yml
 created: '2026-09-02'
 description: EHRbase is an open source openEHR Clinical Data Repository (CDR) - a standards-based backend for storing, versioning and querying structured clinical data. It implements the official openEHR REST API (ITS-REST 1.0.2) against openEHR Reference Model 1.1.0, is queried with the Archetype Query Language (AQL), and adds Simplified Data Template projections (flat and structured JSON web templates) that make deeply nested openEHR compositions practical to write against. It is Apache-2.0 software each organization self-hosts - no vendor API host, no signup, no metering - maintained by vitagroup AG with the openEHR community, with a commercial distribution (HIP EHRbase) adding multi-tenancy, IHE ATNA audit logging, AQL event triggers, Saga-pattern transaction compensation and SLAs. A public credential-free sandbox at sandkiste.ehrbase.org serves its live OpenAPI 3.1.0 contract of 63 operations.
 finops:
 - has_sources: true
   method: derived
-  name: Ehrbase Finops
+  name: EHRbase Finops
   primary_unit: ''
   service_category: ''
   slug: ehrbase-finops
@@ -351,21 +375,21 @@ modified: '2026-09-02'
 name: EHRbase
 nav: Providers
 network: true
-overview: 'EHRbase publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADL 1.4 TEMPLATE API, ADL 2 TEMPLATE API, Admin - Composition API, and 17 more. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and Clinical Data.
+overview: 'EHRbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including ADL 1.4 TEMPLATE API, ADL 2 TEMPLATE API, Admin - Composition API, and 17 more. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and Clinical Data.
 
 
   The EHRbase catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EHRbase''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 31 more developer resources.'
+  EHRbase''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 34 more developer resources.'
 plans:
-- name: Ehrbase Plans Pricing
+- name: EHRbase Plans Pricing
   plan_count: 2
   slug: ehrbase-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Ehrbase Rate Limits
+  name: EHRbase Rate Limits
   slug: ehrbase-rate-limits
 rules:
 - authorship: generated
@@ -382,9 +406,26 @@ rules:
   slug: ehrbase-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 12.1
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.0
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -392,13 +433,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 50.2
+    contract_quality: 52.0
     developer_ergonomics: 80.4
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 52.7
+    operational_transparency: 42.9
+  previous_composite: 53.0
   provenance:
     conformance: first-party
     contracts:
@@ -414,8 +455,8 @@ score:
     regime: Health
     regime_id: health
     score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -423,15 +464,15 @@ score:
 screenshot: https://apis.io/screenshots/ehrbase/ehrbase-2026-10-11T104059.png
 security:
 - kind: authentication
-  name: Ehrbase Authentication
+  name: EHRbase Authentication
   slug: ehrbase-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ehrbase Domain Security
+  name: EHRbase Domain Security
   slug: ehrbase-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Ehrbase Vulnerability Disclosure
+  name: EHRbase Vulnerability Disclosure
   slug: ehrbase-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rain-financial-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rain-financial/terms/rain-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rain-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rain-financial/privacy/rain-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rain-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rain-financial/eligibility/rain-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rain-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rain-financial/ai-preferences/rain-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rain-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rain-financial/data-license/rain-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rain-financial-data-license.yml
 created: '2026-07-17'
 description: Rain is a Middle East and North Africa (MENA) cryptocurrency exchange and digital-asset platform, operated through Rain Financial Inc. and its Bahrain entity Rain Management W.L.L. Founded in 2017 by Abdullah Almoaiqel, AJ Nelson, Joseph Dallago, and Yehia Badawy, Rain became the first crypto-asset company accepted into the Central Bank of Bahrain (CBB) regulatory sandbox and, in 2019, the first CBB-licensed crypto-asset service provider in the region. Rain Trading Limited later received approval from Abu Dhabi Global Market's Financial Services Regulatory Authority (FSRA) to expand across the UAE. Rain lets retail and institutional customers buy, sell, store, and manage Bitcoin, Ethereum, and other cryptocurrencies against multiple fiat currencies, with a Rain Pro offering for advanced traders and the majority of customer assets held in multi-signature cold storage. The company raised seed, Series A, and a $110M Series B (Paradigm, Kleiner Perkins), and is a portfolio company
   of 500 Global.
@@ -98,13 +127,24 @@ network: true
 overview: 'Rain Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Digital Assets, and Bitcoin.
 
 
-  Rain Financial''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
-random_paper: 12
+  Rain Financial''s developer surface includes engineering blog, support, signup flow, and 13 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 14.0
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 20.6
+      score: 13.0
+      weight: 0.15
+    base: 17.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.2
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,12 +152,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 15.8
+    discoverability: 55.4
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -126,15 +166,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 14.0
+  previous_composite: 16.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 13.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

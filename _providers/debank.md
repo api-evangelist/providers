@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Debank Agentic Access
+  name: DeBank Agentic Access
   operation_count: 42
   slug: debank-agentic-access
   summary_line: 42 operations · 4 acting
@@ -228,6 +232,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/debank/terms/debank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/debank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/debank/eligibility/debank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/debank-eligibility.yml
 created: '2026-08-12'
 description: DeBank is a Web3 portfolio tracker and DeFi data platform operated by DeBank Global Pte. Ltd. (Singapore) that indexes wallet balances, protocol positions, NFTs, token prices and transaction history across a large set of EVM and non-EVM chains. Its developer arm, DeBank Cloud, exposes that data core as the DeBank OpenAPI (a Swagger 2.0 contract at pro-openapi.debank.com covering chain, protocol, pool, token, user-portfolio and wallet transaction-simulation endpoints), as DeBank Connect (an OAuth 2.0 authorization-code sign-in that lets a dApp read an authorizing user's base, on-chain and social data), and as an Official Account messaging API for reaching on-chain users through DeBank Hi. Access is metered in prepaid "units" bought from the DeBank Cloud dashboard, keyed by an AccessKey header, with a 14-day free trial and a documented 100 requests/second ceiling on the Pro plan.
 image: https://static-assets.debank.com/files/e8aeedfa-2679-429e-ad80-b469f5ca96c2.png
@@ -236,21 +250,21 @@ modified: '2026-10-06'
 name: DeBank
 nav: Providers
 network: true
-overview: 'DeBank publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, App Protocol API, Chain API, and 8 more. Tagged areas include Web3, DeFi, Blockchain, Cryptocurrency, and Portfolio Tracking.
+overview: 'DeBank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, App Protocol API, Chain API, and 8 more. Tagged areas include Web3, DeFi, Blockchain, Cryptocurrency, and Portfolio Tracking.
 
 
   The DeBank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DeBank''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 19 more developer resources.'
+  DeBank''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 21 more developer resources.'
 plans:
-- name: Debank Plans Pricing
+- name: DeBank Plans Pricing
   plan_count: 0
   slug: debank-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Debank Rate Limits
+  name: DeBank Rate Limits
   slug: debank-rate-limits
 rules:
 - authorship: generated
@@ -266,29 +280,46 @@ rules:
     warn: 3
   slug: debank-rules
 scopes:
-- name: Debank Scopes
+- name: DeBank Scopes
   scope_count: 3
   slug: debank-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.0
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 43.3
+    contract_quality: 48.2
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 36.9
+    operational_transparency: 38.1
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,9 +335,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -314,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/debank/debank-2026-08-17T080851.png
 security:
 - kind: authentication
-  name: Debank Authentication
+  name: DeBank Authentication
   slug: debank-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Debank Domain Security
+  name: DeBank Domain Security
   slug: debank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
@@ -338,7 +369,7 @@ tags:
 - Portfolio Tracking
 - On-Chain Data
 - Wallets
-- token-data
+- Token Data
 - NFT
 - Ethereum
 - OAuth

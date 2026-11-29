@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,71 +42,228 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Business Details API from Mamo — 2 operation(s) for business details.
   name: Mamo Business Details API
+  phrasing_intents:
+  - id: getFinances
+    intent: Check my Mamo account balances
+    question: What are the current balances across my Mamo business accounts?
+  - id: getMe
+    intent: Get my business profile info
+    question: Which business details does Mamo hold for my company?
+  phrasing_ops: 2
   slug: mamo-business-details-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Cards API from Mamo — 5 operation(s) for cards.
   name: Mamo Cards API
+  phrasing_intents:
+  - id: getPartnerCardsIdentifierTransactionsTransactionIdentifier
+    intent: Get one partner card transaction
+    question: Can I see the full details of a single purchase made on a partner card?
+  - id: getPartnerCardsIdentifierTransactions
+    intent: List a partner card's transactions
+    question: How do I see every purchase made with one partner card?
+  - id: getPartnerCardsIdentifier
+    intent: Get a partner card's details
+    question: What is the status and limit of a specific partner card?
+  - id: patchPartnerCardsIdentifier
+    intent: Change a partner card's spend limit
+    question: Can I raise or lower the amount limit on an active partner card?
+  - id: getPartnerCards
+    intent: List my partner cards
+    question: Which partner cards has my business issued?
+  - id: postPartnerCards
+    intent: Issue a virtual partner card
+    question: How do I issue a virtual card with a spending limit for a booking?
+  - id: patchPartnerCardsIdentifierCancel
+    intent: Cancel a partner card
+    question: How do I stop a partner card from being used for any more transactions?
+  phrasing_ops: 7
   slug: mamo-cards-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Expenses API from Mamo — 1 operation(s) for expenses.
   name: Mamo Expenses API
+  phrasing_intents:
+  - id: patchExpensesExpenseid
+    intent: Update an expense
+    question: Can I change the description or invoice number on an expense?
+  phrasing_ops: 1
   slug: mamo-expenses-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Getting Started API from Mamo — 1 operation(s) for getting started.
   name: Mamo Getting Started API
+  phrasing_intents:
+  - id: get
+    intent: Run the quick-start check
+    question: What is the quickest call to confirm my Mamo API setup works?
+  phrasing_ops: 1
   slug: mamo-getting-started-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Invoices API from Mamo — 1 operation(s) for invoices.
   name: Mamo Invoices API
+  phrasing_intents:
+  - id: postInvoices
+    intent: Create and email an invoice
+    question: How do I send an invoice to a customer by email with Mamo?
+  phrasing_ops: 1
   slug: mamo-invoices-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Payment Links API from Mamo — 2 operation(s) for payment links.
   name: Mamo Payment Links API
+  phrasing_intents:
+  - id: deleteLinksLinkid
+    intent: Delete a payment link
+    question: How do I remove a payment link I no longer want customers to use?
+  - id: getLinksLinkid
+    intent: Get a payment link's details
+    question: What are the settings of one specific payment link?
+  - id: patchLinksLinkid
+    intent: Edit an existing payment link
+    question: Can I change the amount or deactivate a payment link I already created?
+  - id: getLinks
+    intent: List my payment links
+    question: Which payment links has my business created?
+  - id: postLinks
+    intent: Create a payment link
+    question: How do I create a link customers can pay me through?
+  phrasing_ops: 5
   slug: mamo-payment-links-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Payouts API from Mamo — 2 operation(s) for payouts.
   name: Mamo Payouts API
+  phrasing_intents:
+  - id: getDisbursementsDisbursementid
+    intent: Get a disbursement's status
+    question: Did a specific payout go through?
+  - id: postDisbursements
+    intent: Send payouts in bulk
+    question: Can I pay out to several recipients in one request?
+  phrasing_ops: 2
   slug: mamo-payouts-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Receipts API from Mamo — 2 operation(s) for receipts.
   name: Mamo Receipts API
+  phrasing_intents:
+  - id: getExpensesReceiptsIdentifier
+    intent: Get an expense receipt
+    question: Can I see the details of one expense receipt?
+  - id: getExpensesReceipts
+    intent: List expense receipts
+    question: Which expense receipts has my business collected?
+  phrasing_ops: 2
   slug: mamo-receipts-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Recipients API from Mamo — 2 operation(s) for recipients.
   name: Mamo Recipients API
+  phrasing_intents:
+  - id: deleteAccountsRecipientsRecipientidentifier
+    intent: Delete a payout recipient
+    question: How do I remove a recipient I no longer pay?
+  - id: getAccountsRecipientsRecipientidentifier
+    intent: Get a payout recipient
+    question: What bank details are stored for one of my recipients?
+  - id: patchAccountsRecipientsRecipientidentifier
+    intent: Update a payout recipient
+    question: Can I change the bank account or email on an existing recipient?
+  - id: getAccountsRecipients
+    intent: List payout recipients
+    question: Who are all the recipients saved on my business?
+  - id: postAccountsRecipients
+    intent: Add a payout recipient
+    question: How do I add a new person or business I want to pay?
+  phrasing_ops: 5
   slug: mamo-recipients-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Subscriptions API from Mamo — 6 operation(s) for subscriptions.
   name: Mamo Subscriptions API
+  phrasing_intents:
+  - id: deleteSubscriptionsSubscriptionidSubscribersSubscriberid
+    intent: Unsubscribe a customer from a plan
+    question: How do I take one subscriber off a subscription?
+  - id: deleteSubscriptionsSubscriptionid
+    intent: Cancel a subscription plan
+    question: How do I cancel an entire subscription plan I created?
+  - id: getSubscriptionsSubscriptionidPayments
+    intent: List a subscription's payments
+    question: Which payments have been collected on a subscription?
+  - id: getSubscriptionsSubscriptionidSubscribers
+    intent: List a subscription's subscribers
+    question: Who is subscribed to one of my plans?
+  - id: patchSubscriptionsSubscriptionidSubscribersSubscriberidChangeCustomerSubscription
+    intent: Move a subscriber to another plan
+    question: Can I upgrade a subscriber to a different plan without them paying again?
+  - id: postSubscriptions
+    intent: Create a subscription billing schedule
+    question: How do I set up a recurring billing schedule?
+  phrasing_ops: 6
   slug: mamo-subscriptions-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Transactions API from Mamo — 7 operation(s) for transactions.
   name: Mamo Transactions API
+  phrasing_intents:
+  - id: getCardsTransactionsTransactionid
+    intent: Get a card transaction
+    question: Can I see details of one card transaction?
+  - id: getCardsTransactions
+    intent: List card transactions
+    question: Which purchases have been made on my business cards?
+  - id: getChargesChargeid
+    intent: Get a payment charge
+    question: Did a customer's payment succeed?
+  - id: getCharges
+    intent: List incoming payments
+    question: Which payments has my business received?
+  - id: postCharges
+    intent: Charge a saved card
+    question: How do I charge a customer's saved card without them present?
+  - id: postChargesChargeidCaptures
+    intent: Capture an on-hold payment
+    question: How do I collect money from a charge that's on hold?
+  - id: postChargesChargeidRefunds
+    intent: Refund a payment
+    question: How do I give a customer their money back?
+  - id: postChargesChargeidReverses
+    intent: Release an on-hold payment
+    question: How do I release a hold instead of capturing it?
+  phrasing_ops: 8
   slug: mamo-transactions-api
 - baseURL: https://business.mamopay.com/manage_api/v1
   baseurl_source: declared
   description: The Webhooks API from Mamo — 2 operation(s) for webhooks.
   name: Mamo Webhooks API
+  phrasing_intents:
+  - id: deleteWebhooksWebhookid
+    intent: Delete a webhook
+    question: How do I stop receiving payment notifications at an endpoint?
+  - id: patchWebhooksWebhookid
+    intent: Update a webhook
+    question: Can I change the URL or events of a webhook I already registered?
+  - id: getWebhooks
+    intent: List my webhooks
+    question: Which webhook endpoints are registered for my business?
+  - id: postWebhooks
+    intent: Register a webhook
+    question: How do I get notified when a payment or subscription payment status changes?
+  phrasing_ops: 4
   slug: mamo-webhooks-api
 artifact_total: 47
 asyncapis:
@@ -324,6 +484,26 @@ common:
   title: ''
   type: Compliance
   url: https://www.mamopay.com/security
+- group: commercial
+  href: https://artifacts.apis.io/mamo/terms/mamo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mamo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mamo/privacy/mamo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mamo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mamo/compliance/mamo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mamo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mamo/eligibility/mamo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mamo-eligibility.yml
 created: '2026-07-17'
 description: Mamo is a UAE-based fintech platform (Mamo Pay / Mamo Business) offering integrated payment solutions for businesses across the Gulf. Its products include hosted payment links and checkout, subscriptions and recurring billing, merchant-initiated charges with saved cards, refunds/captures/holds, invoicing, global payouts and disbursements to recipients, virtual and physical corporate cards with expense management, and partner cards for instant payouts. The Mamo Business API is a REST/JSON API hosted on readme.io that lets merchants automate payment link generation, charges, subscriptions, disbursements, recipients, card transactions, expenses, and webhooks. The platform serves 4,000+ businesses and has processed over AED 12 billion in total payment volume.
 finops:
@@ -340,18 +520,18 @@ modified: '2026-07-20'
 name: Mamo
 nav: Providers
 network: true
-overview: 'Mamo publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Details API, Cards API, Expenses API, and 9 more. Tagged areas include Company, Payments, Fintech, Payment Links, and Subscription.
+overview: 'Mamo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Business Details API, Cards API, Expenses API, and 9 more. Tagged areas include Company, Payments, Fintech, Payment Links, and Subscription.
 
 
   The Mamo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mamo''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 25 more developer resources.'
+  Mamo''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Mamo Plans Pricing
   plan_count: 6
   slug: mamo-plans-pricing
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -367,22 +547,39 @@ rules:
   slug: mamo-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 68.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.51
+      facet: regulatory
+      mean: 19.5
+      score: 42.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 62.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 63.0
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -391,7 +588,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 63.4
+  previous_composite: 68.2
   provenance:
     conformance: first-party
     contracts:
@@ -407,9 +604,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 42.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

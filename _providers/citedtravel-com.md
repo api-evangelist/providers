@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Citedtravel Com Agentic Access
+  name: CitedTravel Agentic Access
   operation_count: 14
   slug: citedtravel-com-agentic-access
   summary_line: 14 operations · 4 acting
@@ -68,10 +73,11 @@ apis:
   slug: citedtravel-com-facts-api
 - baseURL: https://citedtravel.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The meta API from CitedTravel — 6 operation(s) for meta.
   name: CitedTravel Meta API
   slug: citedtravel-com-meta-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/citedtravel-com/agentic-access/citedtravel-com-agentic-access.yml
@@ -191,8 +197,41 @@ common:
   title: ''
   type: Website
   url: https://citedtravel.com/
+- group: commercial
+  href: https://artifacts.apis.io/citedtravel-com/terms/citedtravel-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citedtravel-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citedtravel-com/privacy/citedtravel-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citedtravel-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citedtravel-com/eligibility/citedtravel-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citedtravel-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citedtravel-com/ai-preferences/citedtravel-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citedtravel-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/citedtravel-com/data-license/citedtravel-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/citedtravel-com-data-license.yml
 created: '2026-11-03'
 description: CitedTravel provides travelers with factual, sourced, and dated information about travel essentials such as currency, driving side, public holidays, plugs, emergency numbers, and tipping for nearly every country. The data is verified against public sources and includes timestamps, enabling developers and agencies to build reliable travel applications. The service offers a free tier and paid plans for higher usage, with clear pricing and usage limits.
+finops:
+- has_sources: true
+  method: derived
+  name: CitedTravel Finops
+  primary_unit: ''
+  service_category: ''
+  slug: citedtravel-com-finops
+  template: true
 image: https://citedtravel.com/og.png
 json_schemas:
 - name: CategoryResponse
@@ -218,18 +257,18 @@ modified: '2026-11-03'
 name: CitedTravel
 nav: Providers
 network: true
-overview: 'CitedTravel publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Entry API, Facts API, and 1 more. Tagged areas include Travel, Data, TravelFacts, and Open Data.
+overview: 'CitedTravel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Billing API, Entry API, Facts API, and 1 more. Tagged areas include Travel, Data, Travel Facts, and Open Data.
 
 
   The CitedTravel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CitedTravel''s developer surface includes support, pricing, API reference, authentication, and 21 more developer resources.'
+  CitedTravel''s developer surface includes support, pricing, API reference, authentication, and 26 more developer resources.'
 plans:
-- name: Citedtravel Com Plans Pricing
+- name: CitedTravel Plans Pricing
   plan_count: 4
   slug: citedtravel-com-plans-pricing
-random_paper: 3
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -245,21 +284,46 @@ rules:
   slug: citedtravel-com-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.41
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 66.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 61.8
-    developer_ergonomics: 19.6
-    discoverability: 56.7
-    operational_transparency: 5.3
+    contract_quality: 68.2
+    developer_ergonomics: 25.6
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -279,24 +343,24 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Citedtravel Com Authentication
+  name: CitedTravel Authentication
   slug: citedtravel-com-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Citedtravel Com Domain Security
+  name: CitedTravel Domain Security
   slug: citedtravel-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Citedtravel Com Vulnerability Disclosure
+  name: CitedTravel Vulnerability Disclosure
   slug: citedtravel-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -309,7 +373,7 @@ slug: citedtravel-com
 tags:
 - Travel
 - Data
-- TravelFacts
+- Travel Facts
 - Open Data
 website: https://citedtravel.com/
 ---

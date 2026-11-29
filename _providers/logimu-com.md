@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Logimu Com Agentic Access
+  name: logimu-com Agentic Access
   operation_count: 4
   slug: logimu-com-agentic-access
   summary_line: 4 operations · 1 acting
@@ -49,16 +53,19 @@ api_count: 1
 apis:
 - baseURL: https://llmlatency.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coding Agents.json API from logimu-com — 1 operation(s) for coding agents.json.
   name: logimu-com Coding Agents.json API
   slug: logimu-com-coding-agents-json-api
 - baseURL: https://llmlatency.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Deprecations.json API from logimu-com — 1 operation(s) for deprecations.json.
   name: logimu-com Deprecations.json API
   slug: logimu-com-deprecations-json-api
 - baseURL: https://llmlatency.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Rankings.json API from logimu-com — 1 operation(s) for rankings.json.
   name: logimu-com Rankings.json API
   slug: logimu-com-rankings-json-api
@@ -141,6 +148,31 @@ common:
   title: ''
   type: Website
   url: https://logimu.com/
+- group: commercial
+  href: https://artifacts.apis.io/logimu-com/terms/logimu-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/logimu-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/logimu-com/privacy/logimu-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logimu-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logimu-com/eligibility/logimu-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/logimu-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/logimu-com/ai-preferences/logimu-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/logimu-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/logimu-com/data-license/logimu-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/logimu-com-data-license.yml
 created: '2026-10-30'
 description: Logimu provides an Amazon and Walmart product data and search API, enabling developers to retrieve product details, pricing, rankings, seller offers, and search results from both marketplaces. The service supports REST endpoints and an MCP connector, targeting e‑commerce businesses for price monitoring, repricing, product research, brand protection, and analytics. It offers documentation, pricing plans, FAQs, and contact options, positioning itself as a comprehensive solution for integrating marketplace data into AI applications and business workflows.
 image: https://www.logimu.com/og/home.png
@@ -149,18 +181,18 @@ modified: '2026-10-30'
 name: logimu-com
 nav: Providers
 network: true
-overview: 'logimu-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coding Agents.json API, Deprecations.json API, Rankings.json API, and 1 more. Tagged areas include Company, E-Commerce, Data API, Amazon, and Walmart.
+overview: 'logimu-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Coding Agents.json API, Deprecations.json API, Rankings.json API, and 1 more. Tagged areas include Company, E-Commerce, Data API, Amazon, and Walmart.
 
 
   The logimu-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  logimu-com''s developer surface includes support, pricing, documentation, API reference, and 12 more developer resources.'
+  logimu-com''s developer surface includes support, pricing, documentation, API reference, and 17 more developer resources.'
 plans:
-- name: Logimu Com Plans Pricing
+- name: logimu-com Plans Pricing
   plan_count: 1
   slug: logimu-com-plans-pricing
-random_paper: 9
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -176,23 +208,40 @@ rules:
   slug: logimu-com-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.4
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 39.2
-    developer_ergonomics: 10.7
-    discoverability: 66.1
+    contract_quality: 44.7
+    developer_ergonomics: 21.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 37.4
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -207,18 +256,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/logimu-com/logimu-com-2026-11-03T135029.png
 security:
 - kind: domain-security
-  name: Logimu Com Domain Security
+  name: logimu-com Domain Security
   slug: logimu-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: logimu-com

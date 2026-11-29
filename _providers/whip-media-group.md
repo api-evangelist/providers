@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +79,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/whip-media-group-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/whip-media-group/privacy/whip-media-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whip-media-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whip-media-group/compliance/whip-media-group-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/whip-media-group-compliance.yml
 created: '2026-07-17'
 description: Whip Media is a SaaS company powering the global media and entertainment industry through its AI-native Helix platform, which connects content licensors and licensees across the rights-to-royalties value chain. Helix spans supply-chain modules for licensees (avails management, contract management, royalties processing) and distribution modules for licensors (asset order management, performance tracking, revenue recognition), plus AI-powered Title Management for metadata enrichment and standardization. Customers include NBCU, Warner Bros. Discovery, Paramount, Sony, and Lionsgate. The company publishes an SEO llms.txt and reports SOC 1 and SOC 2 Type II audits for a sixth consecutive year, but does not expose a public developer portal or documented API. Added to the API Evangelist network as a portfolio company of IVP.
 image: https://whipmedia.com/wp-content/uploads/2025/08/cropped-icon-favicon-wm.png
@@ -86,13 +100,24 @@ network: true
 overview: 'Whip Media Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Entertainment, Content Licensing, and Software-as-a-Service.
 
 
-  Whip Media Group''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 15
+  Whip Media Group''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 13.5
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.61
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,13 +125,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 13.5
+  previous_composite: 13.6
   provenance:
     conformance: first-party
   regulatory:
@@ -114,9 +139,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

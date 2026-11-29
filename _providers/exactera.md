@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -99,6 +103,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/exactera-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/exactera/terms/exactera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exactera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exactera/privacy/exactera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exactera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exactera/compliance/exactera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exactera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/exactera/eligibility/exactera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exactera-eligibility.yml
 created: '2026-07-17'
 description: Exactera is a corporate tax technology and advisory company that pairs AI-powered software with expert tax professionals to help multinational corporations manage the full corporate tax lifecycle. Its SaaS platform and services span transfer pricing compliance and benchmarking, R&D tax credits, fixed-asset depreciation, indirect (sales and use) tax advisory, tax provision, and the RoyaltyStat royalty-rate and transfer-pricing data platform. Exactera automates documentation, benchmarking studies, and regulatory reporting so tax and finance teams can reduce audit exposure and meet global compliance requirements. Backed by Insight Partners, the company serves enterprise tax departments and advisory firms worldwide.
 image: https://exactera.com/wp-content/uploads/2023/05/OG_image.jpg
@@ -110,36 +134,53 @@ network: true
 overview: 'Exactera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tax, Tax Technology, Transfer Pricing, and Tax Compliance.
 
 
-  Exactera''s developer surface includes pricing, engineering blog, support, YouTube channel, and 10 more developer resources.'
-random_paper: 5
+  Exactera''s developer surface includes pricing, engineering blog, support, YouTube channel, and 14 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 17.4
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 19.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.51
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.9
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - global
+  previous_composite: 18.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

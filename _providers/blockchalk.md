@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: http://blockchalk.com/api
@@ -107,7 +111,7 @@ overview: 'BlockChalk publishes 1 API contract indexed on the [APIs.io](https://
 
 
   BlockChalk''s developer surface includes documentation, API reference, and 6 more developer resources.'
-random_paper: 6
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -125,7 +129,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -153,9 +157,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,11 +168,11 @@ score:
 screenshot: https://apis.io/screenshots/blockchalk/blockchalk-2026-07-25T203346.png
 security:
 - kind: authentication
-  name: Blockchalk Authentication
+  name: BlockChalk Authentication
   slug: blockchalk-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Blockchalk Domain Security
+  name: BlockChalk Domain Security
   slug: blockchalk-domain-security
   summary_line: HSTS
 slug: blockchalk

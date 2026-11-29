@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -193,6 +197,36 @@ common:
   title: ''
   type: Website
   url: https://cirrusidentity.com
+- group: commercial
+  href: https://artifacts.apis.io/cirrus-identity/terms/cirrus-identity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cirrus-identity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cirrus-identity/privacy/cirrus-identity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cirrus-identity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cirrus-identity/compliance/cirrus-identity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cirrus-identity-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cirrus-identity/eligibility/cirrus-identity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cirrus-identity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cirrus-identity/ai-preferences/cirrus-identity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cirrus-identity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cirrus-identity/data-license/cirrus-identity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cirrus-identity-data-license.yml
 created: '2026-07-17'
 description: Cirrus Identity provides managed identity and access management for higher education, connecting modern identity providers, federations, and legacy systems to standardize authentication across campus environments without replacing existing infrastructure. Its products include Cirrus Bridge (multilateral SAML & CAS for Entra ID, Okta, and Duo SSO), External User Sign-In, Trusted Federation & Affiliates Sign-In, a Slate applicant sign-in extension, and an Admin Console with event logs. Cirrus also publishes a REST Log API for programmatically retrieving authentication and service event logs, and maintains a suite of open-source SimpleSAMLphp modules on GitHub and Packagist.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cirrus-identity.png
@@ -207,7 +241,7 @@ overview: 'Cirrus Identity publishes 1 API contract indexed on the [APIs.io](htt
   The Cirrus Identity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cirrus Identity''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
+  Cirrus Identity''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 30 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -224,9 +258,20 @@ rules:
   slug: cirrus-identity-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 18.4
+      score: 35.3
+      weight: 0.15
+    base: 47.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.85
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -234,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 50.2
+    contract_quality: 56.7
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 46.2
+    operational_transparency: 14.3
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,8 +302,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

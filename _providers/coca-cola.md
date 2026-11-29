@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Internal API platform built on MuleSoft Anypoint that exposes reusable experience, process, and system APIs across The Coca-Cola Company''s bottling, marketing, ecommerce, and supply-chain operations. '
@@ -122,6 +126,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.coca-cola.com/us/en/legal/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/coca-cola/terms/coca-cola-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coca-cola-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coca-cola/eligibility/coca-cola-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coca-cola-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coca-cola/ai-preferences/coca-cola-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coca-cola-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coca-cola/data-license/coca-cola-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coca-cola-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: The only public developer program Coca-Cola ever ran, developer.cokecce.com, is a dead Mashery tenant that now answers "Unrecognized domain" while its gateway api.cokecce.com returns 596 "Service Not Found"; the company's two live API surfaces — an internal MuleSoft platform and a partner-gated Azure APIM hub for bottler agents documented in its own GitHub org — publish no contract, no reference and no key request path for anyone outside the bottling system.
@@ -141,7 +165,7 @@ description: The Coca-Cola Company is the world's largest non-alcoholic beverage
 finops:
 - has_sources: true
   method: generated
-  name: Coca Cola Finops
+  name: The Coca-Cola Company Finops
   primary_unit: ''
   service_category: Consumer Goods Manufacturing
   slug: coca-cola-finops
@@ -155,9 +179,9 @@ network: true
 overview: 'The Coca-Cola Company is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Beverages, Beverage Manufacturer, Consumer Goods, Distribution, and Retail.
 
 
-  The Coca-Cola Company''s developer surface includes support and 16 more developer resources.'
+  The Coca-Cola Company''s developer surface includes support and 20 more developer resources.'
 plans:
-- name: Coca Cola Plans Pricing
+- name: The Coca-Cola Company Plans Pricing
   plan_count: 0
   slug: coca-cola-plans-pricing
 press:
@@ -185,16 +209,27 @@ press:
 - date: ''
   title: Coca-Cola Refreshes Givers of the Season, Embraces AI- ...
   url: https://www.coca-colacompany.com/media-center/coca-cola-refreshes-givers-of-the-season-embraces-ai-powered-storytelling-in-global-holiday-campaign
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Coca Cola Rate Limits
+  name: The Coca-Cola Company Rate Limits
   slug: coca-cola-rate-limits
 score:
   band: emerging
-  composite: 13.0
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.82
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -202,13 +237,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 58.0
-    operational_transparency: 2.6
-  previous_composite: 13.0
+    discoverability: 58.9
+    operational_transparency: 4.8
+  previous_composite: 13.8
   provenance:
     mcp: first-party
   regulatory:
@@ -216,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -227,7 +262,7 @@ score:
 screenshot: https://apis.io/screenshots/coca-cola/coca-cola-2026-06-20T174646.png
 security:
 - kind: domain-security
-  name: Coca Cola Domain Security
+  name: The Coca-Cola Company Domain Security
   slug: coca-cola-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: coca-cola

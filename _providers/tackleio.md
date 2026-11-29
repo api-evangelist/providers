@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - baseURL: https://api.tackle.io
@@ -48,18 +52,18 @@ apis:
   description: Operations for API Authentication
   name: Tackle.io Authentication API
   slug: tackleio-authentication-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://contracts.tackle.io
+  baseurl_source: contract
   description: The Contracts API from Tackle.io — 2 operation(s) for contracts.
   name: Tackle.io Contracts API
   slug: tackleio-contracts-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.offers.tackle.io
+  baseurl_source: contract
   description: Microsoft marketplace currency and conversion helpers.
   name: Tackle.io Currencies API
   slug: tackleio-currencies-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.cosell.tackle.io
+  baseurl_source: contract
   description: 'Look up customer accounts in Microsoft Partner Center before creating a referral. Use these endpoints to determine `customerProfile.ids` and the `dealSensitivity` value (`USFed` vs `None`) you should '
   name: Tackle.io Customers API
   slug: tackleio-customers-api
@@ -68,18 +72,18 @@ apis:
   description: The Disbursements API from Tackle.io — 1 operation(s) for disbursements.
   name: Tackle.io Disbursements API
   slug: tackleio-disbursements-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://scim.tackle.io
+  baseurl_source: contract
   description: Legacy entitlements endpoint - returns flat role objects
   name: Tackle.io Entitlements API
   slug: tackleio-entitlements-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://scim.tackle.io
+  baseurl_source: contract
   description: SCIM 2.0 Groups endpoint - returns full Group resources (RFC 7643 §4.2)
   name: Tackle.io Groups API
   slug: tackleio-groups-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://aws.cosell.tackle.io
+  baseurl_source: contract
   description: Create (test-environment-only), read, update, and list co-sell invitations — AWS-led requests to partner with you on a specific opportunity. Use the update operation to accept or reject an invitation,
   name: Tackle.io Invitations API
   slug: tackleio-invitations-api
@@ -88,8 +92,8 @@ apis:
   description: The Invoices API from Tackle.io — 1 operation(s) for invoices.
   name: Tackle.io Invoices API
   slug: tackleio-invoices-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://aws.offers.tackle.io/api
+  baseurl_source: contract
   description: AWS Marketplace context endpoints used to assemble offers and amendments.
   name: Tackle.io Marketplace API
   slug: tackleio-marketplace-api
@@ -98,38 +102,38 @@ apis:
   description: The Metering API from Tackle.io — 2 operation(s) for metering.
   name: Tackle.io Metering API
   slug: tackleio-metering-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.offers.tackle.io
+  baseurl_source: contract
   description: Buyer instruction notification operations.
   name: Tackle.io Notifications API
   slug: tackleio-notifications-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://aws.cosell.tackle.io
+  baseurl_source: contract
   description: 'Create, read, update, and list co-sell opportunities — the partner- originated (Outbound / Partner Referral) and AWS-originated (Inbound / AWS Referral) deals tracked in AWS Partner Central. Includes '
   name: Tackle.io Opportunities API
   slug: tackleio-opportunities-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.cosell.tackle.io
+  baseurl_source: contract
   description: Look up partner organizations in Microsoft Partner Center. Use the returned `organizationId` when adding a non-Microsoft partner via `inviteContexts`.
   name: Tackle.io Partners API
   slug: tackleio-partners-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.offers.tackle.io
+  baseurl_source: contract
   description: Private offer lifecycle actions such as archive, cancel, and sync.
   name: Tackle.io Private Offer Actions API
   slug: tackleio-private-offer-actions-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://aws.offers.tackle.io/api
+  baseurl_source: contract
   description: AWS private-offer lifecycle (create, read, update, cancel, push to marketplace).
   name: Tackle.io Private Offers API
   slug: tackleio-private-offers-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.offers.tackle.io
+  baseurl_source: contract
   description: Microsoft product and plan detail lookup.
   name: Tackle.io Products API
   slug: tackleio-products-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://msft.cosell.tackle.io
+  baseurl_source: contract
   description: Create, read, update, and list events on Microsoft Partner Center co-sell referrals (both outbound and inbound).
   name: Tackle.io Referrals API
   slug: tackleio-referrals-api
@@ -138,23 +142,23 @@ apis:
   description: Operations for Order Registrations
   name: Tackle.io Registrations API
   slug: tackleio-registrations-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://prospect.tackle.io
+  baseurl_source: contract
   description: Score domains and search scored accounts.
   name: Tackle.io Scores API
   slug: tackleio-scores-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://scim.tackle.io
+  baseurl_source: contract
   description: Service provider configuration and capabilities
   name: Tackle.io Service Provider API
   slug: tackleio-service-provider-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://gcp.cosell.tackle.io
+  baseurl_source: contract
   description: Vendor-level reference data, including the picklist endpoint that supplies the acceptable values for opportunity fields.
   name: Tackle.io Settings API
   slug: tackleio-settings-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://aws.cosell.tackle.io
+  baseurl_source: contract
   description: List the co-sell solutions registered with AWS Partner Central for your account. Solution identifiers are referenced by `solutions` on opportunities.
   name: Tackle.io Solutions API
   slug: tackleio-solutions-api
@@ -163,13 +167,14 @@ apis:
   description: Operations for Subscriptions
   name: Tackle.io Subscriptions API
   slug: tackleio-subscriptions-api
-- baseURL: https://api.tackle.io
-  baseurl_source: declared
+- baseURL: https://scim.tackle.io
+  baseurl_source: contract
   description: User management operations
   name: Tackle.io Users API
   slug: tackleio-users-api
 - baseURL: https://api.tackle.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations for API Versions
   name: Tackle.io Version API
   slug: tackleio-version-api
@@ -409,6 +414,31 @@ common:
   title: ''
   type: Website
   url: https://tackle.io
+- group: commercial
+  href: https://artifacts.apis.io/tackleio/terms/tackleio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tackleio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tackleio/privacy/tackleio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tackleio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tackleio/eligibility/tackleio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tackleio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tackleio/ai-preferences/tackleio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tackleio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tackleio/data-license/tackleio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tackleio-data-license.yml
 created: '2026-07-17'
 description: 'Tackle.io is the Cloud Marketplace and Co-Sell platform that helps software vendors list, sell, co-sell, and meter through the AWS, Microsoft Azure, and Google Cloud marketplaces. The Tackle developer surface spans nine services: a core Platform API (authentication, webhooks, metering/usage records, products, subscriptions, disbursements, invoices, registrations), a Prospect buyer-signal scoring API, Co-Sell APIs for AWS Partner Central, Microsoft Partner Center, and Google Cloud, Private Offer APIs for the AWS and Microsoft marketplaces, a public Contracts API, and a SCIM 2.0 user-provisioning API. Authentication is OAuth 2.0 client-credentials (machine-to-machine) issuing short-lived JWT bearer tokens gated by fine-grained RBAC permissions.'
 image: https://files.readme.io/f0c77fe-tackle-logo-light_1.png
@@ -421,14 +451,14 @@ modified: '2026-07-21'
 name: Tackle.io
 nav: Providers
 network: true
-overview: 'Tackle.io publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Contracts API, Currencies API, and 24 more. Tagged areas include Company, Cloud, Cloud Marketplace, Co-Sell, and AWS Marketplace.
+overview: 'Tackle.io publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Authentication API, Contracts API, Currencies API, and 24 more. Tagged areas include Company, Cloud, Cloud Marketplace, Co-Sell, and AWS Marketplace.
 
 
   The Tackle.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tackle.io''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, support, and 23 more developer resources.'
-random_paper: 4
+  Tackle.io''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, support, and 28 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -443,29 +473,52 @@ rules:
     warn: 17
   slug: tackleio-rules
 scopes:
-- name: Tackleio Scopes
+- name: Tackle.io Scopes
   scope_count: 0
   slug: tackleio-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.8
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 54.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.23
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 64.8
+    contract_quality: 66.0
     developer_ergonomics: 66.1
     discoverability: 76.7
-    operational_transparency: 47.4
-  previous_composite: 58.7
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.2
   provenance:
     conformance: derived
     contracts:
@@ -480,9 +533,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -490,15 +543,15 @@ score:
 screenshot: https://apis.io/screenshots/tackleio/tackleio-2026-08-17T082241.png
 security:
 - kind: authentication
-  name: Tackleio Authentication
+  name: Tackle.io Authentication
   slug: tackleio-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Tackleio Domain Security
+  name: Tackle.io Domain Security
   slug: tackleio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tackleio Trust Center
+  name: Tackle.io Trust Center
   slug: tackleio-trust-center
   summary_line: SOC 2
 skill_count: 3

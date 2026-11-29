@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,31 +52,66 @@ api_count: 2
 apis:
 - baseURL: https://api.brightsky.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Alerts API from Bright Sky — 1 operation(s) for alerts.
   name: Bright Sky Alerts API
+  phrasing_intents:
+  - id: getAlerts
+    intent: List weather alerts for a location
+    question: What weather warnings are in effect for a city or postcode?
+  phrasing_ops: 1
   slug: bright-sky-alerts-api
 - baseURL: https://api.brightsky.dev
   baseurl_source: declared
   description: The Current Weather API from Bright Sky — 1 operation(s) for current weather.
   name: Bright Sky Current Weather API
+  phrasing_intents:
+  - id: getCurrentWeather
+    intent: Get current weather for a location
+    question: What is the current weather at a given latitude and longitude?
+  phrasing_ops: 1
   slug: bright-sky-current-weather-api
 - baseURL: https://api.brightsky.dev
   baseurl_source: declared
   description: The Internals API from Bright Sky — 2 operation(s) for internals.
   name: Bright Sky Internals API
+  phrasing_intents:
+  - id: getSources
+    intent: Find weather stations near a location
+    question: Which weather stations are closest to a given latitude and longitude?
+  - id: getSynop
+    intent: Get ten-minute SYNOP weather observations
+    question: Can I pull SYNOP observations for a weather station over a time range?
+  phrasing_ops: 2
   slug: bright-sky-internals-api
 - baseURL: https://api.brightsky.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Radar API from Bright Sky — 1 operation(s) for radar.
   name: Bright Sky Radar API
+  phrasing_intents:
+  - id: getRadar
+    intent: Get radar rainfall data
+    question: How much rain is falling on Germany right now?
+  phrasing_ops: 1
   slug: bright-sky-radar-api
 - baseURL: https://api.brightsky.dev
   baseurl_source: declared
   description: The Weather API from Bright Sky — 1 operation(s) for weather.
   name: Bright Sky Weather API
+  phrasing_intents:
+  - id: getWeather
+    intent: Get hourly weather for a location
+    question: What is the weather forecast for my city for the next 24 hours?
+  phrasing_ops: 1
   slug: bright-sky-weather-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/bright-sky/capabilities/bright-sky-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bright-sky-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bright-sky/agentic-access/bright-sky-agentic-access.yml
   title: ''
@@ -166,14 +205,14 @@ modified: '2026-10-28'
 name: Bright Sky
 nav: Providers
 network: true
-overview: 'Bright Sky publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Current Weather API, Internals API, and 2 more. Tagged areas include Company, Weather, Open Data, and JSON.
+overview: 'Bright Sky publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Alerts API, Current Weather API, Internals API, and 2 more. Tagged areas include Company, Weather, Open Data, and JSON.
 
 
   The Bright Sky catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bright Sky''s developer surface includes documentation, API reference, getting-started guide, and 14 more developer resources.'
-random_paper: 20
+  Bright Sky''s developer surface includes documentation, API reference, getting-started guide, and 15 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -189,20 +228,31 @@ rules:
   slug: bright-sky-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 32.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 21.4
+    contract_quality: 66.1
+    developer_ergonomics: 35.7
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -211,7 +261,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.9
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -226,9 +276,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

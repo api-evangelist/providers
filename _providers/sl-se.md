@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public transport data APIs for Stockholm (schedules, stops, routes).
@@ -84,10 +88,21 @@ name: SL Storstockholms Lokaltrafik
 nav: Providers
 network: true
 overview: SL Storstockholms Lokaltrafik is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Transport, Public Transit, Sweden, Stockholm, and Open Data.
-random_paper: 4
+random_paper: 16
 score:
   band: minimal
-  composite: 6.9
+  composite: 6.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 13.3
+      score: 11.8
+      weight: 0.15
+    base: 6.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.72
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -102,7 +117,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -111,7 +126,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 6.9
+  previous_composite: 6.7
   provenance:
     mcp: derived
   regulatory:
@@ -120,8 +135,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -130,11 +145,11 @@ score:
 screenshot: https://apis.io/screenshots/sl-se/sl-se-2026-11-03T143323.png
 security:
 - kind: domain-security
-  name: Sl Se Domain Security
+  name: SL Storstockholms Lokaltrafik Domain Security
   slug: sl-se-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sl Se Vulnerability Disclosure
+  name: SL Storstockholms Lokaltrafik Vulnerability Disclosure
   slug: sl-se-vulnerability-disclosure
   summary_line: no policy recorded
 slug: sl-se

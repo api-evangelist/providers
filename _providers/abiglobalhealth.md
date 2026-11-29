@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Partner REST API for managing user accounts, subscriptions, text consultations, form-based prescriptions, Health Navigator AI conversations and outbound webhooks. Resource-oriented URLs, JSON response
@@ -176,6 +180,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/abiglobalhealth-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/abiglobalhealth/privacy/abiglobalhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abiglobalhealth-privacy-policy.yml
 created: '2026-09-06'
 description: Abi Global Health is an AI-native healthcare navigation, virtual care orchestration and clinical cost management platform founded in Dublin, Ireland in 2016. Abi sells to health insurers, employee benefits providers, TPAs, assistance companies, digital health organisations, pharmaceutical companies and public health programmes rather than direct to consumers, and delivers text, voice and video consultations, mental-health screening, form-based prescriptions and the Abi Navigator AI triage assistant through chat apps, an embeddable widget, a web app and a partner REST API. The Abi API (documented at docs.abi.ai, base https://client-api.abi.ai with Hong Kong and mainland-China regional bases) covers users, subscriptions, consultations, prescriptions, Health Navigator conversations and outbound webhooks, and is gated behind a partner account and an issued API key.
 image: https://www.abiglobalhealth.com/hubfs/AbiLogoMark_314x262px_RGB.png
@@ -190,21 +199,32 @@ overview: 'Abi Global Health is listed with 1 API on the [APIs.io](https://apis.
   The Abi Global Health catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Abi Global Health''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, sandbox, and 20 more developer resources.'
+  Abi Global Health''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, sandbox, and 21 more developer resources.'
 plans:
-- name: Abiglobalhealth Plans Pricing
+- name: Abi Global Health Plans Pricing
   plan_count: 0
   slug: abiglobalhealth-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Abiglobalhealth Rate Limits
+  name: Abi Global Health Rate Limits
   slug: abiglobalhealth-rate-limits
 score:
   band: thin
-  composite: 37.1
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.05
+      facet: regulatory
+      mean: 12.1
+      score: 19.1
+      weight: 0.15
+    base: 35.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 42.0
     catalog_earned_first_party: 5.0
     catalog_gap: 73.0
@@ -212,12 +232,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 33.3
     contract_quality: 39.0
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,7 +246,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.1
+  previous_composite: 36.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -235,9 +255,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/abiglobalhealth/abiglobalhealth-2026-10-11T092413.png
 security:
 - kind: authentication
-  name: Abiglobalhealth Authentication
+  name: Abi Global Health Authentication
   slug: abiglobalhealth-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Abiglobalhealth Domain Security
+  name: Abi Global Health Domain Security
   slug: abiglobalhealth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: abiglobalhealth

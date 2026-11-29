@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: http://localhost:9000
@@ -122,14 +126,14 @@ modified: '2026-10-06'
 name: Zipline Ai
 nav: Providers
 network: true
-overview: 'Zipline Ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fetch API, Health API, Schema API, and 1 more. Tagged areas include Company.
+overview: 'Zipline Ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fetch API, Health API, Schema API, and 1 more. Tagged areas include Company.
 
 
   The Zipline Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Zipline Ai''s developer surface includes engineering blog, authentication, and 6 more developer resources.'
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -145,9 +149,26 @@ rules:
   slug: zipline-ai-rules
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.59
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 26.5
     catalog_earned_first_party: 0.0
     catalog_gap: 88.5
@@ -157,11 +178,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 36.1
+    contract_quality: 40.0
     developer_ergonomics: 16.1
     discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 19.5
+  previous_composite: 19.6
   provenance:
     conformance: first-party
     contracts:
@@ -176,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

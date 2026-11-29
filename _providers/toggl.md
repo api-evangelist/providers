@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Toggl Agentic Access
+  name: Toggl Track Agentic Access
   operation_count: 10
   slug: toggl-agentic-access
   summary_line: 10 operations · 4 acting · 1 human-in-the-loop
@@ -60,16 +64,52 @@ apis:
   baseurl_source: declared
   description: The Me API from Toggl Track — 1 operation(s) for me.
   name: Toggl Track Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my own user profile
+    question: Which user am I authenticated as in Toggl Track?
+  phrasing_ops: 1
   slug: toggl-me-api
 - baseURL: https://api.track.toggl.com/api/v9
   baseurl_source: declared
   description: The Reports API from Toggl Track — 3 operation(s) for reports.
   name: Toggl Track Reports API
+  phrasing_intents:
+  - id: weeklyReport
+    intent: Get a weekly report
+    question: How do I pull a weekly timesheet report for a workspace?
+  - id: summaryReport
+    intent: Get a summary report
+    question: Can I get a summary of time entries across a workspace?
+  - id: detailedReport
+    intent: Get a detailed report
+    question: How do I get a detailed breakdown of time entries?
+  phrasing_ops: 3
   slug: toggl-reports-api
 - baseURL: https://api.track.toggl.com/api/v9
   baseurl_source: declared
   description: The Time Entries API from Toggl Track — 5 operation(s) for time entries.
   name: Toggl Track Time Entries API
+  phrasing_intents:
+  - id: listMyTimeEntries
+    intent: List my time entries
+    question: How do I see all the time entries I've tracked?
+  - id: getCurrentTimeEntry
+    intent: Get my current time entry
+    question: What time entry is running right now?
+  - id: createTimeEntry
+    intent: Start a time entry
+    question: How do I start tracking time on a task?
+  - id: updateTimeEntry
+    intent: Update a time entry
+    question: How do I edit an existing time entry?
+  - id: deleteTimeEntry
+    intent: Delete a time entry
+    question: How do I delete a time entry I tracked by mistake?
+  - id: stopTimeEntry
+    intent: Stop a running time entry
+    question: How do I stop a time entry that is still running?
+  phrasing_ops: 6
   slug: toggl-time-entries-api
 artifact_total: 14
 collections:
@@ -157,14 +197,14 @@ modified: '2026-05-11'
 name: Toggl Track
 nav: Providers
 network: true
-overview: 'Toggl Track publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Me API, Reports API, Time Entries API, and 3 more. Tagged areas include Time Tracking, Productivity, Project Management, Billing, and Reporting.
+overview: 'Toggl Track publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Me API, Reports API, Time Entries API, and 3 more. Tagged areas include Time Tracking, Productivity, Project Management, Billing, and Reporting.
 
 
   The Toggl Track catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Toggl Track''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, and 9 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -180,9 +220,26 @@ rules:
   slug: toggl-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.31
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -190,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 51.3
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 33.2
+    operational_transparency: 19.0
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -209,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -219,11 +276,11 @@ score:
 screenshot: https://apis.io/screenshots/toggl/toggl-2026-06-20T195434.png
 security:
 - kind: authentication
-  name: Toggl Authentication
+  name: Toggl Track Authentication
   slug: toggl-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Toggl Domain Security
+  name: Toggl Track Domain Security
   slug: toggl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: toggl

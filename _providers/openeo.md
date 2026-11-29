@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
-  human_in_the_loop: 1
-  name: Openeo Agentic Access
-  operation_count: 51
+- acting_count: 24
+  human_in_the_loop: 2
+  name: openEO Agentic Access
+  operation_count: 66
   slug: openeo-agentic-access
-  summary_line: 51 operations · 20 acting · 1 human-in-the-loop
+  summary_line: 66 operations · 24 acting · 2 human-in-the-loop
 api_count: 4
 apis:
 - baseURL_template: https://openeo.example/api/{version}
@@ -102,7 +106,7 @@ apis:
   description: Management of User Workspaces
   name: openEO Workspaces API
   slug: openeo-workspaces-api
-artifact_total: 42
+artifact_total: 47
 common:
 - group: agent
   href: https://artifacts.apis.io/openeo/agentic-access/openeo-agentic-access.yml
@@ -316,9 +320,21 @@ json_schemas:
 - name: Create workspace
   property_count: 3
   slug: openeo-create-workspace
+- name: Workspace File
+  property_count: 3
+  slug: openeo-file
 - name: JSON Schema
   property_count: 10
   slug: openeo-json-schema
+- name: Link
+  property_count: 4
+  slug: openeo-link
+- name: links_pagination
+  property_count: 0
+  slug: openeo-links-pagination
+- name: max_storage_quota
+  property_count: 0
+  slug: openeo-max-storage-quota
 - name: order_id
   property_count: 0
   slug: openeo-order-id
@@ -340,6 +356,9 @@ json_schemas:
 - name: Resource Parameter
   property_count: 14
   slug: openeo-resource-parameter
+- name: storage_quota_free
+  property_count: 0
+  slug: openeo-storage-quota-free
 - name: workspace_description
   property_count: 0
   slug: openeo-workspace-description
@@ -362,7 +381,7 @@ modified: '2026-10-09'
 name: openEO
 nav: Providers
 network: true
-overview: 'openEO publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Batch Jobs API, Capabilities API, and 8 more. Tagged areas include Company, Earth Observation, Geospatial, Remote Sensing, and Cloud Processing.
+overview: 'openEO publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account Management API, Batch Jobs API, Capabilities API, and 8 more. Tagged areas include Company, Earth Observation, Geospatial, Remote Sensing, and Cloud Processing.
 
 
   The openEO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -370,13 +389,13 @@ overview: 'openEO publishes 11 API contracts indexed on the [APIs.io](https://ap
 
   openEO''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, support, and 36 more developer resources.'
 plans:
-- name: Openeo Plans Pricing
+- name: openEO Plans Pricing
   plan_count: 0
   slug: openeo-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Openeo Rate Limits
+  name: openEO Rate Limits
   slug: openeo-rate-limits
 rules:
 - authorship: provider
@@ -405,30 +424,47 @@ rules:
   slug: openeo-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 49.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.94
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
-    contract_quality: 71.0
-    developer_ergonomics: 44.6
-    discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 47.7
+    contract_quality: 73.7
+    developer_ergonomics: 73.2
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 72.7
+      marker_coverage: 0.0
       total: 11
     mcp: derived
     skills: derived
@@ -438,20 +474,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/openeo/openeo-2026-10-11T112048.png
 security:
 - kind: authentication
-  name: Openeo Authentication
+  name: openEO Authentication
   slug: openeo-authentication
   summary_line: http/unknown · 3 schemes
 - kind: domain-security
-  name: Openeo Domain Security
+  name: openEO Domain Security
   slug: openeo-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 7

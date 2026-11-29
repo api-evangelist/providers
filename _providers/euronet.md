@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 25
   human_in_the_loop: 0
-  name: Euronet Agentic Access
-  operation_count: 65
+  name: Euronet Worldwide Agentic Access
+  operation_count: 70
   slug: euronet-agentic-access
-  summary_line: 65 operations · 27 acting
-api_count: 6
+  summary_line: 70 operations · 25 acting
+api_count: 5
 apis:
 - description: Dandelion by Euronet — a real-time, ISO 20022-compliant cross-border payments network exposed through a single customizable API reaching 190+ countries, ~6 billion bank accounts and mobile wallets, an
   name: Dandelion Cross-Border Payments API
@@ -68,11 +72,6 @@ apis:
   slug: euronet-budget-category-api
 - baseURL: https://xecdapi.xe.com/v1
   baseurl_source: declared
-  description: The Conversions API from Euronet Worldwide — 2 operation(s) for conversions.
-  name: Euronet Worldwide Conversions API
-  slug: euronet-conversions-api
-- baseURL: https://xecdapi.xe.com/v1
-  baseurl_source: declared
   description: The Currency Information API from Euronet Worldwide — 1 operation(s) for currency information.
   name: Euronet Worldwide Currency Information API
   slug: euronet-currency-information-api
@@ -88,11 +87,6 @@ apis:
   slug: euronet-friend-api
 - baseURL: https://xecdapi.xe.com/v1
   baseurl_source: declared
-  description: The Historic Rates API from Euronet Worldwide — 2 operation(s) for historic rates.
-  name: Euronet Worldwide Historic Rates API
-  slug: euronet-historic-rates-api
-- baseURL: https://xecdapi.xe.com/v1
-  baseurl_source: declared
   description: The Invitation API from Euronet Worldwide — 2 operation(s) for invitation.
   name: Euronet Worldwide Invitation API
   slug: euronet-invitation-api
@@ -101,11 +95,6 @@ apis:
   description: The Invoice API from Euronet Worldwide — 1 operation(s) for invoice.
   name: Euronet Worldwide Invoice API
   slug: euronet-invoice-api
-- baseURL: https://xecdapi.xe.com/v1
-  baseurl_source: declared
-  description: The Monthly Averages API from Euronet Worldwide — 1 operation(s) for monthly averages.
-  name: Euronet Worldwide Monthly Averages API
-  slug: euronet-monthly-averages-api
 - baseURL: https://xecdapi.xe.com/v1
   baseurl_source: declared
   description: The Payments API from Euronet Worldwide — 3 operation(s) for payments.
@@ -128,19 +117,9 @@ apis:
   slug: euronet-purposesofpayment-api
 - baseURL: https://xecdapi.xe.com/v1
   baseurl_source: declared
-  description: The Quote API from Euronet Worldwide — 3 operation(s) for quote.
-  name: Euronet Worldwide Quote API
-  slug: euronet-quote-api
-- baseURL: https://xecdapi.xe.com/v1
-  baseurl_source: declared
   description: The Recipient API from Euronet Worldwide — 3 operation(s) for recipient.
   name: Euronet Worldwide Recipient API
   slug: euronet-recipient-api
-- baseURL: https://xecdapi.xe.com/v1
-  baseurl_source: declared
-  description: The Stats API from Euronet Worldwide — 1 operation(s) for stats.
-  name: Euronet Worldwide Stats API
-  slug: euronet-stats-api
 - baseURL: https://xecdapi.xe.com/v1
   baseurl_source: declared
   description: The Terms API from Euronet Worldwide — 1 operation(s) for terms.
@@ -156,11 +135,6 @@ apis:
   description: The TradeableCurrency API from Euronet Worldwide — 1 operation(s) for tradeablecurrency.
   name: Euronet Worldwide Tradeable Currency API
   slug: euronet-tradeablecurrency-api
-- baseURL: https://xecdapi.xe.com/v1
-  baseurl_source: declared
-  description: The Transaction API from Euronet Worldwide — 2 operation(s) for transaction.
-  name: Euronet Worldwide Transaction API
-  slug: euronet-transaction-api
 - baseURL: https://xecdapi.xe.com/v1
   baseurl_source: declared
   description: The Trip API from Euronet Worldwide — 3 operation(s) for trip.
@@ -196,7 +170,17 @@ apis:
   description: The Mid-market Rates API from Euronet Worldwide — 6 operation(s) for mid-market rates.
   name: Euronet Worldwide Mid-market Rates API
   slug: euronet-mid-market-rates-api
-artifact_total: 42
+- baseURL: https://xecdapi.xe.com/v1
+  baseurl_source: declared
+  description: The Quote API from Euronet Worldwide — 3 operation(s) for quote.
+  name: Euronet Worldwide Quote API
+  slug: euronet-quote-api
+- baseURL: https://xecdapi.xe.com/v1
+  baseurl_source: declared
+  description: The Transaction API from Euronet Worldwide — 2 operation(s) for transaction.
+  name: Euronet Worldwide Transaction API
+  slug: euronet-transaction-api
+artifact_total: 38
 collections:
 - collection_type: open
   name: XE Currency Data API
@@ -214,6 +198,11 @@ collections:
   name: XETA
   slug: open-xeta-api
 common:
+- group: other
+  href: https://artifacts.apis.io/euronet/capabilities/euronet-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/euronet-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -351,6 +340,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/euronet-worldwide
+- group: other
+  href: https://artifacts.apis.io/euronet/privacy/euronet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/euronet-privacy-policy.yml
 created: '2026-07-24'
 description: 'Euronet Worldwide (NASDAQ: EEFT) is a US-based (Leawood, Kansas) global payments and financial technology company operating across three segments: Payments Infrastructure (EFT/ATM networks, transaction processing, merchant acquiring, and the REN payments software from Euronet Software Solutions); epay (prepaid and digital-media distribution across 60+ countries); and Money Transfer, home to its Ria, Xe, and Dandelion brands. The company processes roughly 20 billion transactions a year across 200 countries and territories. Its most API-native surface sits in the Money Transfer segment: the Xe brand publishes several developer APIs on SwaggerHub (Currency Data, Payments, Mass Payments, Tradable Rates, and XETA), and Dandelion operates a real-time, ISO 20022-compliant cross-border payments developer portal. As a US company in a market with no single payments mandate, Euronet exposes a fragmented but genuine set of self-serve (Xe Currency Data free trial) and partner-onboarded
   (Payments, Dandelion) developer surfaces rather than one unified platform API.'
@@ -360,17 +354,17 @@ modified: '2026-10-06'
 name: Euronet Worldwide
 nav: Providers
 network: true
-overview: 'Euronet Worldwide publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Information API, Budget Category API, and 27 more. Tagged areas include Payments, United States, Payment Processing, Cross-Border, and Money Transfer.
+overview: 'Euronet Worldwide publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account API, Account Information API, Budget Category API, and 23 more. Tagged areas include Payments, United States, Payment Processing, Cross-Border, and Money Transfer.
 
 
   The Euronet Worldwide catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Euronet Worldwide''s developer surface includes authentication, API reference, pricing, engineering blog, documentation, signup flow, and 24 more developer resources.'
-random_paper: 2
+  Euronet Worldwide''s developer surface includes authentication, API reference, pricing, engineering blog, documentation, signup flow, and 26 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Euronet Rate Limits
+  name: Euronet Worldwide Rate Limits
   slug: euronet-rate-limits
 rules:
 - authorship: generated
@@ -387,22 +381,39 @@ rules:
   slug: euronet-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 47.4
+    contract_quality: 51.5
     developer_ergonomics: 45.8
-    discoverability: 62.5
-    operational_transparency: 15.8
+    discoverability: 69.6
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -410,15 +421,21 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 48.6
+      callable: 41.9
       derived: 0
       marker_coverage: 0.0
-      total: 35
+      total: 31
     mcp: derived
     skills: derived
   regulatory:
@@ -426,9 +443,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -436,11 +453,11 @@ score:
 screenshot: https://apis.io/screenshots/euronet/euronet-2026-07-25T213700.png
 security:
 - kind: authentication
-  name: Euronet Authentication
+  name: Euronet Worldwide Authentication
   slug: euronet-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Euronet Domain Security
+  name: Euronet Worldwide Domain Security
   slug: euronet-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

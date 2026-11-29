@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 10
-  name: Cj Affiliate Agentic Access
+  name: CJ Affiliate Agentic Access
   operation_count: 24
   slug: cj-affiliate-agentic-access
   summary_line: 24 operations · 10 human-in-the-loop
@@ -290,13 +294,33 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/cj-affiliate-ads-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/cj-affiliate/terms/cj-affiliate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cj-affiliate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cj-affiliate/eligibility/cj-affiliate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cj-affiliate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cj-affiliate/ai-preferences/cj-affiliate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cj-affiliate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cj-affiliate/data-license/cj-affiliate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cj-affiliate-data-license.yml
 created: '2026-07-05'
 description: CJ Affiliate (formerly Commission Junction) is one of the largest affiliate marketing networks, connecting publishers with thousands of advertiser programs. Its current developer platform is three GraphQL APIs - Commission Detail at commissions.api.cj.com for near-real-time commission and transaction data, Product Search / Ads at ads.api.cj.com for product discovery, product feeds and catalog writes, and Advertiser Tracking at tracking.api.cj.com for submitting, restating and cancelling orders. Alongside them CJ still documents a family of classic XML REST APIs - Link Search, Advertiser Lookup, Publisher Lookup, the Automated Offer Feed and a deprecated Commission Detail - plus two JSON click-tracking APIs, the Click Events API and the Publisher Tracking API. Everything authenticates with a single long-lived personal access token minted by hand in the CJ developer portal; there is no OAuth, no scopes and no programmatic token issuance. GraphQL introspection is open and unauthenticated
   on all three endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Cj Affiliate Finops
+  name: CJ Affiliate Finops
   primary_unit: ''
   service_category: ''
   slug: cj-affiliate-finops
@@ -311,21 +335,21 @@ modified: '2026-08-13'
 name: CJ Affiliate
 nav: Providers
 network: true
-overview: 'CJ Affiliate publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including CJ Commission Detail API, CJ Product Search API, Advertiser Lookup API, and 6 more. Tagged areas include Affiliate Marketing, Affiliate Network, Commissions, Product Search, and Publishers.
+overview: 'CJ Affiliate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including CJ Commission Detail API, CJ Product Search API, Advertiser Lookup API, and 6 more. Tagged areas include Affiliate Marketing, Affiliate Network, Commissions, Product Search, and Publishers.
 
 
   The CJ Affiliate catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CJ Affiliate''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 29 more developer resources.'
+  CJ Affiliate''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 33 more developer resources.'
 plans:
-- name: Cj Affiliate Plans Pricing
+- name: CJ Affiliate Plans Pricing
   plan_count: 2
   slug: cj-affiliate-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 6
-  name: Cj Affiliate Rate Limits
+  name: CJ Affiliate Rate Limits
   slug: cj-affiliate-rate-limits
 rules:
 - authorship: generated
@@ -342,9 +366,26 @@ rules:
   slug: cj-affiliate-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.87
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -354,11 +395,11 @@ score:
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 62.9
+    contract_quality: 67.0
     developer_ergonomics: 17.3
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 47.2
+    operational_transparency: 35.7
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -374,9 +415,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -384,11 +425,11 @@ score:
 screenshot: https://apis.io/screenshots/cj-affiliate/cj-affiliate-2026-07-25T205448.png
 security:
 - kind: authentication
-  name: Cj Affiliate Authentication
+  name: CJ Affiliate Authentication
   slug: cj-affiliate-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cj Affiliate Domain Security
+  name: CJ Affiliate Domain Security
   slug: cj-affiliate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

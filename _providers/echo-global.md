@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Echo Global Agentic Access
+  name: Echo Global Logistics Agentic Access
   operation_count: 14
   slug: echo-global-agentic-access
   summary_line: 14 operations · 5 acting
@@ -55,6 +59,7 @@ apis:
   slug: echo-global-documents-api
 - baseURL: https://api.echo.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The health API from Echo Global Logistics — 1 operation(s) for health.
   name: Echo Global Logistics Health API
   slug: echo-global-health-api
@@ -224,7 +229,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Echo Global Finops
+  name: Echo Global Logistics Finops
   primary_unit: ''
   service_category: ''
   slug: echo-global-finops
@@ -250,7 +255,7 @@ modified: '2026-06-13'
 name: Echo Global Logistics
 nav: Providers
 network: true
-overview: 'Echo Global Logistics publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Health API, Ping API, and 10 more. Tagged areas include Freight, Logistics, Shipping, LTL, and Truckload.
+overview: 'Echo Global Logistics publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Documents API, Health API, Ping API, and 10 more. Tagged areas include Freight, Logistics, Shipping, LTL, and Truckload.
 
 
   The Echo Global Logistics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -258,13 +263,13 @@ overview: 'Echo Global Logistics publishes 13 API contracts indexed on the [APIs
 
   Echo Global Logistics'' developer surface includes authentication, documentation, engineering blog, pricing, developer portal, API reference, and 11 more developer resources.'
 plans:
-- name: Echo Global Plans Pricing
+- name: Echo Global Logistics Plans Pricing
   plan_count: 3
   slug: echo-global-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Echo Global Rate Limits
+  name: Echo Global Logistics Rate Limits
   slug: echo-global-rate-limits
 rules:
 - authorship: generated
@@ -280,7 +285,24 @@ rules:
   slug: echo-global-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.27
   coverage:
     artifact_dirs: 19
     catalog_earned: 52.3
@@ -290,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 55.3
+    contract_quality: 60.0
     developer_ergonomics: 36.9
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 35.5
+    operational_transparency: 21.4
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -310,8 +332,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,15 +341,15 @@ score:
 screenshot: https://apis.io/screenshots/echo-global/echo-global-2026-06-20T180419.png
 security:
 - kind: authentication
-  name: Echo Global Authentication
+  name: Echo Global Logistics Authentication
   slug: echo-global-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Echo Global Domain Security
+  name: Echo Global Logistics Domain Security
   slug: echo-global-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Echo Global Vulnerability Disclosure
+  name: Echo Global Logistics Vulnerability Disclosure
   slug: echo-global-vulnerability-disclosure
   summary_line: no policy recorded
 slug: echo-global

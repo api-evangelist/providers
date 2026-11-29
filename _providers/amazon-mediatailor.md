@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,95 +16,99 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 32
   human_in_the_loop: 1
-  name: Amazon Mediatailor Agentic Access
-  operation_count: 44
+  name: Amazon MediaTailor Agentic Access
+  operation_count: 57
   slug: amazon-mediatailor-agentic-access
-  summary_line: 44 operations · 27 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 57 operations · 32 acting · 1 human-in-the-loop
+api_count: 11
 apis:
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Channel API from Amazon MediaTailor — 6 operation(s) for channel.
   name: Amazon MediaTailor Channel API
   slug: amazon-mediatailor-channel-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Channels API from Amazon MediaTailor — 1 operation(s) for channels.
   name: Amazon MediaTailor Channels API
   slug: amazon-mediatailor-channels-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MediaTailor — 2 operation(s) for tags.
   name: Amazon MediaTailor Tags API
   slug: amazon-mediatailor-tags-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Alerts API from Amazon MediaTailor — 1 operation(s) for alerts.
   name: Amazon MediaTailor Alerts API
   slug: amazon-mediatailor-alerts-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediatailor Function API from Amazon MediaTailor — 1 operation(s) for mediatailor function.
   name: Amazon MediaTailor Mediatailor Function API
   slug: amazon-mediatailor-function-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Configure Logs API from Amazon MediaTailor — 2 operation(s) for configure logs.
   name: Amazon MediaTailor Configure Logs API
   slug: amazon-mediatailor-configure-logs-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Playback Configuration API from Amazon MediaTailor — 2 operation(s) for playback configuration.
   name: Amazon MediaTailor Playback Configuration API
   slug: amazon-mediatailor-playback-configuration-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Playback Configurations API from Amazon MediaTailor — 1 operation(s) for playback configurations.
   name: Amazon MediaTailor Playback Configurations API
   slug: amazon-mediatailor-playback-configurations-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Prefetch Schedule API from Amazon MediaTailor — 2 operation(s) for prefetch schedule.
   name: Amazon MediaTailor Prefetch Schedule API
   slug: amazon-mediatailor-prefetch-schedule-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Source Location API from Amazon MediaTailor — 5 operation(s) for source location.
   name: Amazon MediaTailor Source Location API
   slug: amazon-mediatailor-source-location-api
-- baseURL: http://api.mediatailor.{region}.amazonaws.com
+- baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Source Locations API from Amazon MediaTailor — 1 operation(s) for source locations.
   name: Amazon MediaTailor Source Locations API
   slug: amazon-mediatailor-source-locations-api
-artifact_total: 511
+artifact_total: 574
 collections:
 - collection_type: postman
   name: AWS MediaTailor Alerts#resourceArn API
@@ -166,6 +171,141 @@ collections:
   name: AWS MediaTailor Alerts#resourceArn Tags API
   slug: open-amazon-mediatailor-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/rules/amazon-mediatailor-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediatailor-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/rules/amazon-mediatailor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediatailor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/rules/amazon-mediatailor-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediatailor-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/json-ld/amazon-mediatailor-mediatailor-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediatailor-mediatailor-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/json-ld/amazon-mediatailor-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediatailor-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/vocabulary/amazon-mediatailor-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mediatailor-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediatailor/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/data-model/amazon-mediatailor-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mediatailor-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediatailor/cli/amazon-mediatailor-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-mediatailor-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-mediatailor/changelog/amazon-mediatailor-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-mediatailor-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/conventions/amazon-mediatailor-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mediatailor-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/lifecycle/amazon-mediatailor-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-mediatailor-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/errors/amazon-mediatailor-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mediatailor-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/errors/amazon-mediatailor-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mediatailor-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediatailor/conformance/amazon-mediatailor-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mediatailor-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediatailor/llms/amazon-mediatailor-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mediatailor-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediatailor/mcp/amazon-mediatailor-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-mediatailor-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-mediatailor/well-known/amazon-mediatailor-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mediatailor-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediatailor/well-known/amazon-mediatailor-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mediatailor-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediatailor/hosts/amazon-mediatailor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mediatailor-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediatailor/vendors/amazon-mediatailor-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mediatailor-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediatailor/packages/amazon-mediatailor-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-mediatailor-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediatailor/packages/amazon-mediatailor-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-mediatailor-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-mediatailor/plans/amazon-mediatailor-plans-pricing.yml
   title: ''
@@ -273,6 +413,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mediatailor-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mediatailor/terms/amazon-mediatailor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mediatailor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediatailor/privacy/amazon-mediatailor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-mediatailor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediatailor/eligibility/amazon-mediatailor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-mediatailor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-mediatailor/ai-preferences/amazon-mediatailor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-mediatailor-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Elemental MediaTailor is a channel assembly and personalized ad-insertion service that enables you to monetize your video content with server-side targeted advertising while maintaining broadcast-quality.
 examples:
@@ -746,7 +906,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Mediatailor Finops
+  name: Amazon MediaTailor Finops
   primary_unit: minute
   service_category: ''
   slug: amazon-mediatailor-finops
@@ -762,6 +922,180 @@ integrations:
 - description: Monitor ad insertion metrics and playback session data.
   name: Amazon CloudWatch
 json_schemas:
+- name: ConfigureLogsForChannelRequest
+  property_count: 2
+  slug: amazon-mediatailor-configure-logs-for-channel-request
+- name: ConfigureLogsForChannelResponse
+  property_count: 2
+  slug: amazon-mediatailor-configure-logs-for-channel-response
+- name: ConfigureLogsForPlaybackConfigurationRequest
+  property_count: 5
+  slug: amazon-mediatailor-configure-logs-for-playback-configuration-request
+- name: ConfigureLogsForPlaybackConfigurationResponse
+  property_count: 5
+  slug: amazon-mediatailor-configure-logs-for-playback-configuration-response
+- name: CreateChannelRequest
+  property_count: 8
+  slug: amazon-mediatailor-create-channel-request
+- name: CreateChannelResponse
+  property_count: 12
+  slug: amazon-mediatailor-create-channel-response
+- name: CreateLiveSourceRequest
+  property_count: 4
+  slug: amazon-mediatailor-create-live-source-request
+- name: CreateLiveSourceResponse
+  property_count: 7
+  slug: amazon-mediatailor-create-live-source-response
+- name: CreatePrefetchScheduleRequest
+  property_count: 8
+  slug: amazon-mediatailor-create-prefetch-schedule-request
+- name: CreatePrefetchScheduleResponse
+  property_count: 9
+  slug: amazon-mediatailor-create-prefetch-schedule-response
+- name: CreateProgramResponse
+  property_count: 13
+  slug: amazon-mediatailor-create-program-response
+- name: CreateSourceLocationRequest
+  property_count: 6
+  slug: amazon-mediatailor-create-source-location-request
+- name: CreateSourceLocationResponse
+  property_count: 9
+  slug: amazon-mediatailor-create-source-location-response
+- name: CreateVodSourceRequest
+  property_count: 4
+  slug: amazon-mediatailor-create-vod-source-request
+- name: CreateVodSourceResponse
+  property_count: 7
+  slug: amazon-mediatailor-create-vod-source-response
+- name: DeleteFunctionRequest
+  property_count: 1
+  slug: amazon-mediatailor-delete-function-request
+- name: DescribeChannelResponse
+  property_count: 13
+  slug: amazon-mediatailor-describe-channel-response
+- name: DescribeLiveSourceResponse
+  property_count: 7
+  slug: amazon-mediatailor-describe-live-source-response
+- name: DescribeProgramResponse
+  property_count: 13
+  slug: amazon-mediatailor-describe-program-response
+- name: DescribeSourceLocationResponse
+  property_count: 9
+  slug: amazon-mediatailor-describe-source-location-response
+- name: DescribeVodSourceResponse
+  property_count: 8
+  slug: amazon-mediatailor-describe-vod-source-response
+- name: GetFunctionResponse
+  property_count: 11
+  slug: amazon-mediatailor-get-function-response
+- name: GetPlaybackConfigurationRequest
+  property_count: 1
+  slug: amazon-mediatailor-get-playback-configuration-request
+- name: GetPlaybackConfigurationResponse
+  property_count: 29
+  slug: amazon-mediatailor-get-playback-configuration-response
+- name: GetPrefetchScheduleRequest
+  property_count: 2
+  slug: amazon-mediatailor-get-prefetch-schedule-request
+- name: GetPrefetchScheduleResponse
+  property_count: 9
+  slug: amazon-mediatailor-get-prefetch-schedule-response
+- name: ListAlertsRequest
+  property_count: 3
+  slug: amazon-mediatailor-list-alerts-request
+- name: ListAlertsResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-alerts-response
+- name: ListChannelsRequest
+  property_count: 2
+  slug: amazon-mediatailor-list-channels-request
+- name: ListFunctionsRequest
+  property_count: 2
+  slug: amazon-mediatailor-list-functions-request
+- name: ListFunctionsResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-functions-response
+- name: ListLiveSourcesRequest
+  property_count: 3
+  slug: amazon-mediatailor-list-live-sources-request
+- name: ListLiveSourcesResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-live-sources-response
+- name: ListPlaybackConfigurationsRequest
+  property_count: 2
+  slug: amazon-mediatailor-list-playback-configurations-request
+- name: ListPlaybackConfigurationsResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-playback-configurations-response
+- name: ListPrefetchSchedulesRequest
+  property_count: 5
+  slug: amazon-mediatailor-list-prefetch-schedules-request
+- name: ListPrefetchSchedulesResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-prefetch-schedules-response
+- name: ListSourceLocationsRequest
+  property_count: 2
+  slug: amazon-mediatailor-list-source-locations-request
+- name: ListSourceLocationsResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-source-locations-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-mediatailor-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-mediatailor-list-tags-for-resource-response
+- name: ListVodSourcesRequest
+  property_count: 3
+  slug: amazon-mediatailor-list-vod-sources-request
+- name: ListVodSourcesResponse
+  property_count: 2
+  slug: amazon-mediatailor-list-vod-sources-response
+- name: PutFunctionRequest
+  property_count: 10
+  slug: amazon-mediatailor-put-function-request
+- name: PutFunctionResponse
+  property_count: 11
+  slug: amazon-mediatailor-put-function-response
+- name: PutPlaybackConfigurationRequest
+  property_count: 22
+  slug: amazon-mediatailor-put-playback-configuration-request
+- name: PutPlaybackConfigurationResponse
+  property_count: 29
+  slug: amazon-mediatailor-put-playback-configuration-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-mediatailor-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-mediatailor-untag-resource-request
+- name: UpdateChannelRequest
+  property_count: 5
+  slug: amazon-mediatailor-update-channel-request
+- name: UpdateChannelResponse
+  property_count: 12
+  slug: amazon-mediatailor-update-channel-response
+- name: UpdateLiveSourceRequest
+  property_count: 3
+  slug: amazon-mediatailor-update-live-source-request
+- name: UpdateLiveSourceResponse
+  property_count: 7
+  slug: amazon-mediatailor-update-live-source-response
+- name: UpdateProgramResponse
+  property_count: 13
+  slug: amazon-mediatailor-update-program-response
+- name: UpdateSourceLocationRequest
+  property_count: 5
+  slug: amazon-mediatailor-update-source-location-request
+- name: UpdateSourceLocationResponse
+  property_count: 9
+  slug: amazon-mediatailor-update-source-location-response
+- name: UpdateVodSourceRequest
+  property_count: 3
+  slug: amazon-mediatailor-update-vod-source-request
+- name: UpdateVodSourceResponse
+  property_count: 7
+  slug: amazon-mediatailor-update-vod-source-response
 - name: AccessConfiguration
   property_count: 2
   slug: mediatailor-api-access-configuration
@@ -1676,30 +2010,38 @@ json_structures:
   property_count: 7
   slug: mediatailor-api-vod-source-structure
 jsonld:
+- class_count: 120
+  name: Amazon Mediatailor Context
+  property_count: 162
+  slug: amazon-mediatailor-context
 - class_count: 154
   name: Amazon Mediatailor Mediatailor Api Context
   property_count: 116
   slug: amazon-mediatailor-mediatailor-api-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at aws-mcp.us-east-1.api.aws.
+  name: AWS MCP Server (covers Amazon MediaTailor)
+  slug: aws-mcp-server-covers-amazon-mediatailor
 modified: '2026-09-16'
 name: Amazon MediaTailor
 nav: Providers
 network: true
-overview: 'Amazon MediaTailor publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channel API, Channels API, Tags API, and 8 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
+overview: 'Amazon MediaTailor is listed with 11 APIs on the [APIs.io](https://apis.io/) network, including Channel API, Channels API, Tags API, and 8 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
 
 
-  The Amazon MediaTailor catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MediaTailor catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaTailor''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MediaTailor''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 49 more developer resources.'
 plans:
-- name: Amazon Mediatailor Plans Pricing
+- name: Amazon MediaTailor Plans Pricing
   plan_count: 10
   slug: amazon-mediatailor-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
-- limit_count: 5
-  name: Amazon Mediatailor Rate Limits
+- limit_count: 4
+  name: Amazon MediaTailor Rate Limits
   slug: amazon-mediatailor-rate-limits
 rules:
 - authorship: generated
@@ -1714,6 +2056,18 @@ rules:
     warn: 4
   slug: amazon-mediatailor-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Amazon MediaTailor API Rules
+  rule_count: 57
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-mediatailor-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -1726,39 +2080,59 @@ rules:
     warn: 11
   slug: amazon-mediatailor-spectral-rules
 score:
-  band: strong
-  composite: 61.0
+  band: exemplar
+  composite: 76.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.78
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    artifact_dirs: 47
+    catalog_earned: 91.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 59.4
-    developer_ergonomics: 58.3
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 60.4
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 77.7
+    developer_ergonomics: 74.4
+    discoverability: 83.3
+    operational_transparency: 71.4
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 9.1
-      total: 11
+      marker_coverage: 91.7
+      total: 12
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1766,21 +2140,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-mediatailor/amazon-mediatailor-2026-06-20T171741.png
 security:
 - kind: authentication
-  name: Amazon Mediatailor Authentication
+  name: Amazon MediaTailor Authentication
   slug: amazon-mediatailor-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Mediatailor Domain Security
+  name: Amazon MediaTailor Domain Security
   slug: amazon-mediatailor-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Mediatailor Vulnerability Disclosure
+  name: Amazon MediaTailor Vulnerability Disclosure
   slug: amazon-mediatailor-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Mediatailor Trust Center
+  name: Amazon MediaTailor Trust Center
   slug: amazon-mediatailor-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: ad-insertion-setup
+  slug: amazon-mediatailor-ad-insertion-setup
+- name: channel-assembly
+  slug: amazon-mediatailor-channel-assembly
 slug: amazon-mediatailor
 tags:
 - Amazon Web Services

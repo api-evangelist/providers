@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
-  human_in_the_loop: 4
-  name: Uplika Com Agentic Access
+  human_in_the_loop: 2
+  name: Uplika Agentic Access
   operation_count: 101
   slug: uplika-com-agentic-access
-  summary_line: 101 operations · 56 acting · 4 human-in-the-loop
+  summary_line: 101 operations · 56 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: Publish to social channels via MCP as documented.
@@ -78,6 +82,7 @@ apis:
   slug: uplika-com-media-api
 - baseURL: https://api.uplika.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Platforms API from Uplika — 1 operation(s) for platforms.
   name: Uplika Platforms API
   slug: uplika-com-platforms-api
@@ -93,6 +98,7 @@ apis:
   slug: uplika-com-replies-and-insights-api
 - baseURL: https://api.uplika.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Troubleshooting and FAQ API from Uplika — 1 operation(s) for troubleshooting and faq.
   name: Uplika Troubleshooting and FAQ API
   slug: uplika-com-troubleshooting-and-faq-api
@@ -215,6 +221,26 @@ common:
   title: ''
   type: Website
   url: https://uplika.com/
+- group: commercial
+  href: https://artifacts.apis.io/uplika-com/terms/uplika-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uplika-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uplika-com/privacy/uplika-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uplika-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uplika-com/eligibility/uplika-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uplika-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uplika-com/ai-preferences/uplika-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uplika-com-ai-preferences.yml
 created: '2026-10-31'
 description: Uplika provides a social media MCP (Multi-Channel Publishing) server and API that enables AI agents to post content across multiple platforms such as Threads, Instagram, YouTube, Facebook, Telegram, and Naver Blog. The service offers a unified interface for agents to manage posting rules, media constraints, and retries, with a free tier allowing up to 20 posts per month. It includes documentation, pricing details, and a blog for updates, aiming to simplify cross‑platform publishing for AI‑driven workflows.
 image: https://uplika.com/og/og-en.png
@@ -232,21 +258,21 @@ modified: '2026-10-31'
 name: Uplika
 nav: Providers
 network: true
-overview: 'Uplika publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Connecting channels API, Errors API, and 7 more. Tagged areas include Social Media, AI Agents, Multi-Channel Publishing, Automation, and Marketing.
+overview: 'Uplika publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Automations API, Connecting channels API, Errors API, and 7 more. Tagged areas include Social Media, AI Agents, Multi-Channel Publishing, Automation, and Marketing.
 
 
   The Uplika catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Uplika''s developer surface includes documentation, engineering blog, getting-started guide, API reference, authentication, and 20 more developer resources.'
+  Uplika''s developer surface includes documentation, engineering blog, getting-started guide, API reference, authentication, and 24 more developer resources.'
 plans:
-- name: Uplika Com Plans Pricing
+- name: Uplika Plans Pricing
   plan_count: 0
   slug: uplika-com-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Uplika Com Rate Limits
+  name: Uplika Rate Limits
   slug: uplika-com-rate-limits
 rules:
 - authorship: generated
@@ -262,29 +288,52 @@ rules:
     warn: 1
   slug: uplika-com-rules
 scopes:
-- name: Uplika Com Scopes
+- name: Uplika Scopes
   scope_count: 0
   slug: uplika-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.8
+  band: developing
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 40.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 45.7
-    developer_ergonomics: 27.4
-    discoverability: 65.0
+    contract_quality: 52.9
+    developer_ergonomics: 42.9
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 38.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,21 +349,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Uplika Com Authentication
+  name: Uplika Authentication
   slug: uplika-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Uplika Com Domain Security
+  name: Uplika Domain Security
   slug: uplika-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

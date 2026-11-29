@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.1
-  scored_at: '2026-11-06'
+  score: 6.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -138,6 +142,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/onfabric-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/onfabric/terms/onfabric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onfabric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onfabric/privacy/onfabric-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onfabric-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onfabric/compliance/onfabric-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onfabric-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onfabric/eligibility/onfabric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onfabric-eligibility.yml
 created: '2026-07-17'
 description: OnFabric (Fabric) builds portable consumer context for the AI internet, letting people bring their full digital self into their favourite LLMs so agents become truly personal assistants instead of generic chatbots. Its open-source context-use tool converts personal data exports (ChatGPT, Claude, Instagram, Google, Netflix, Airbnb) into a local, searchable memory store and enriches OpenAI-compatible traffic through a local proxy, while the hosted Fabric product exposes that personal context to ChatGPT, Claude and Gemini via a Model Context Protocol server. OnFabric is a Silicon Valley consumer-data startup backed by Forerunner Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/onfabric.png
@@ -150,16 +174,27 @@ modified: '2026-10-06'
 name: OnFabric
 nav: Providers
 network: true
-overview: 'OnFabric is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Personal Context, and Memory.
+overview: 'OnFabric is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Personal-Context, and Memory.
 
 
-  OnFabric''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, CLI, changelog, and 15 more developer resources.'
-random_paper: 20
+  OnFabric''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, CLI, changelog, and 19 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 29.1
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 29.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.03
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -167,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 43.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 55.0
-    operational_transparency: 18.4
-  previous_composite: 29.1
+    operational_transparency: 19.0
+  previous_composite: 30.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -187,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,7 +233,7 @@ score:
 screenshot: https://apis.io/screenshots/onfabric/onfabric-2026-08-07T190350.png
 security:
 - kind: domain-security
-  name: Onfabric Domain Security
+  name: OnFabric Domain Security
   slug: onfabric-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
@@ -210,7 +245,7 @@ tags:
 - Company
 - Artificial Intelligence
 - AI Agents
-- Personal Context
+- Personal-Context
 - Memory
 - MCP
 - Developer Tools

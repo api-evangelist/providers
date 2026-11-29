@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -256,6 +260,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nexar-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexar/terms/nexar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nexar/privacy/nexar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nexar/eligibility/nexar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nexar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nexar/ai-preferences/nexar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nexar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexar/data-license/nexar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexar-data-license.yml
 created: '2026-08-26'
 description: 'Nexar is a physical-AI infrastructure company that operates one of the largest real-world video driving datasets — over 1.2 billion miles of driving captured each year by more than 350,000 connected dashcams — and turns it into training data, collision-prediction models and real-time road intelligence for autonomous-vehicle, ADAS, mapping and smart-city programs. Its developer-facing surface is the CityStream™ family of REST APIs, published as four OpenAPI 3.0.1 contracts on the Nexar Developers Portal: VirtualCam (anonymized road frames), Live Feed (real-time detections), Work Zones (curated construction-zone detections, served as WZDx and GeoJSON) and Road Inventory (curated traffic-sign and road-asset detections). All four run on a single gRPC-gateway backed host and are authorized with a bearer access token minted through Nexar''s Okta authorization server. Nexar also publishes the open-source BADAS collision-prediction model on PyPI and the `nap` platform CLI through its
   own Homebrew tap.'
@@ -269,18 +298,18 @@ modified: '2026-08-26'
 name: Nexar
 nav: Providers
 network: true
-overview: 'Nexar publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including CityStream™ Live Feed API V4 API, Get a collection of road signs API, Get a collection of work zones API, and 3 more. Tagged areas include Company, Mapping, Geospatial, Transportation, and Computer Vision.
+overview: 'Nexar publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including CityStream™ Live Feed API V4 API, Get a collection of road signs API, Get a collection of work zones API, and 3 more. Tagged areas include Company, Mapping, Geospatial, Transportation, and Computer Vision.
 
 
   The Nexar catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nexar''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, CLI, and 30 more developer resources.'
+  Nexar''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, CLI, and 35 more developer resources.'
 plans:
 - name: Nexar Plans Pricing
   plan_count: 0
   slug: nexar-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Nexar Rate Limits
@@ -304,10 +333,27 @@ scopes:
   slug: nexar-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.78
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -315,13 +361,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 52.3
+    contract_quality: 59.3
     developer_ergonomics: 28.0
     discoverability: 80.0
-    operational_transparency: 15.8
-  previous_composite: 39.1
+    operational_transparency: 16.7
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -338,8 +384,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

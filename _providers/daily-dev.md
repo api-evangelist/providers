@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 3
-  name: Daily Dev Agentic Access
+  name: daily-dev Agentic Access
   operation_count: 83
   slug: daily-dev-agentic-access
   summary_line: 83 operations · 48 acting · 3 human-in-the-loop
@@ -120,7 +124,7 @@ apis:
   description: The tags API from daily-dev — 1 operation(s) for tags.
   name: daily-dev Tags API
   slug: daily-dev-tags-api
-artifact_total: 31
+artifact_total: 46
 common:
 - group: agent
   href: https://artifacts.apis.io/daily-dev/agentic-access/daily-dev-agentic-access.yml
@@ -280,6 +284,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/dailydotdev
+- group: commercial
+  href: https://artifacts.apis.io/daily-dev/terms/daily-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daily-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daily-dev/privacy/daily-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daily-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daily-dev/eligibility/daily-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daily-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/daily-dev/ai-preferences/daily-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/daily-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/daily-dev/data-license/daily-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/daily-dev-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -293,26 +322,76 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: daily.dev is a free, personalized developer news aggregator that curates daily updates from trusted sources across software development, AI coding tools, and web development. It offers a community-driven platform where developers can discover articles, tutorials, and resources tailored to their interests, fostering continuous learning and staying up‑to‑date with industry trends.
+finops:
+- has_sources: true
+  method: derived
+  name: daily-dev Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: daily-dev-finops
+  template: false
 image: https://daily.dev/og-image.png?v=a830cdf1
 json_schemas:
 - name: ProfileUpdated
   property_count: 16
   slug: daily-dev-def-12
+- name: Tool
+  property_count: 3
+  slug: daily-dev-def-14
+- name: StackItem
+  property_count: 8
+  slug: daily-dev-def-15
+- name: SuccessResponse
+  property_count: 1
+  slug: daily-dev-def-16
+- name: FeedPost
+  property_count: 15
+  slug: daily-dev-def-18
 - name: FeedPostExplain
   property_count: 11
   slug: daily-dev-def-19
+- name: CustomFeed
+  property_count: 5
+  slug: daily-dev-def-2
 - name: PostDetail
   property_count: 18
   slug: daily-dev-def-21
+- name: Pagination
+  property_count: 2
+  slug: daily-dev-def-22
 - name: PluginSummary
   property_count: 11
   slug: daily-dev-def-25
 - name: PluginDetail
   property_count: 12
   slug: daily-dev-def-26
+- name: Tag
+  property_count: 1
+  slug: daily-dev-def-28
+- name: SourceSummary
+  property_count: 5
+  slug: daily-dev-def-29
+- name: FeedAdvancedSettings
+  property_count: 2
+  slug: daily-dev-def-3
+- name: BookmarkList
+  property_count: 4
+  slug: daily-dev-def-30
+- name: BookmarkedPost
+  property_count: 16
+  slug: daily-dev-def-31
+- name: FeedSettings
+  property_count: 7
+  slug: daily-dev-def-4
 - name: UserExperience
   property_count: 21
   slug: daily-dev-def-40
+- name: Notification
+  property_count: 12
+  slug: daily-dev-def-7
+- name: UnreadCount
+  property_count: 1
+  slug: daily-dev-def-8
 jsonld:
 - class_count: 40
   name: Daily Dev Context
@@ -327,21 +406,21 @@ modified: '2026-10-30'
 name: daily-dev
 nav: Providers
 network: true
-overview: 'daily-dev publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookmarks API, Custom Feeds API, Experiences API, and 11 more. Tagged areas include Company, Developer Tools, NewsAggregator, Artificial Intelligence, and Community.
+overview: 'daily-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Bookmarks API, Custom Feeds API, Experiences API, and 11 more. Tagged areas include Company, Developer Tools, News Aggregator, Artificial Intelligence, and Community.
 
 
   The daily-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  daily-dev''s developer surface includes CLI, authentication, engineering blog, documentation, getting-started guide, pricing, API reference, and 27 more developer resources.'
+  daily-dev''s developer surface includes CLI, authentication, engineering blog, documentation, getting-started guide, pricing, API reference, and 32 more developer resources.'
 plans:
-- name: Daily Dev Plans Pricing
+- name: daily-dev Plans Pricing
   plan_count: 1
   slug: daily-dev-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Daily Dev Rate Limits
+  name: daily-dev Rate Limits
   slug: daily-dev-rate-limits
 rules:
 - authorship: generated
@@ -357,29 +436,52 @@ rules:
     warn: 3
   slug: daily-dev-rules
 scopes:
-- name: Daily Dev Scopes
+- name: daily-dev Scopes
   scope_count: 0
   slug: daily-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.0
+  band: strong
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.26
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 78.8
+    artifact_dirs: 44
+    catalog_earned: 81.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 36.3
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 1.3
   facets:
-    access_clarity: 50.0
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 59.7
-    developer_ergonomics: 45.7
-    discoverability: 65.8
-    operational_transparency: 28.9
-  previous_composite: 57.9
+    contract_quality: 66.9
+    developer_ergonomics: 66.0
+    discoverability: 86.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,22 +497,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/daily-dev/daily-dev-2026-11-03T130014.png
 security:
 - kind: authentication
-  name: Daily Dev Authentication
+  name: daily-dev Authentication
   slug: daily-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Daily Dev Domain Security
+  name: daily-dev Domain Security
   slug: daily-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -423,7 +524,7 @@ slug: daily-dev
 tags:
 - Company
 - Developer Tools
-- NewsAggregator
+- News Aggregator
 - Artificial Intelligence
 - Community
 website: https://daily.dev/

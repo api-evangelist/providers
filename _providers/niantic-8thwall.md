@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -126,10 +130,21 @@ overview: '8th Wall is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   8th Wall''s developer surface includes documentation, getting-started guide, GitHub presence, engineering blog, and 14 more developer resources.'
-random_paper: 7
+random_paper: 13
 score:
   band: minimal
-  composite: 9.8
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 11.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.9
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -144,16 +159,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 9.8
+    operational_transparency: 4.8
+  previous_composite: 8.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +178,7 @@ score:
 screenshot: https://apis.io/screenshots/niantic-8thwall/niantic-8thwall-2026-06-20T190318.png
 security:
 - kind: domain-security
-  name: Niantic 8Thwall Domain Security
+  name: 8th Wall Domain Security
   slug: niantic-8thwall-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: niantic-8thwall

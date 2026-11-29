@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dopay.com/en/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/dopay/terms/dopay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dopay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dopay/privacy/dopay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dopay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dopay/eligibility/dopay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dopay-eligibility.yml
 created: '2026-07-17'
 description: dopay is a digital payroll platform operating in Egypt that lets employers register employees and disburse salaries in minutes through a single system, including permanent, temporary, and seasonal workers across construction, agriculture, hospitality, retail, healthcare, education, and manufacturing. Supervised by a bank and regulated by the Central Bank of Egypt, dopay digitizes cash-based wage payments and pairs core Salary Disbursement with an Early Pay earned-wage-access product that lets employees withdraw part of their salary before payday. Originally a Techstars-backed fintech focused on banking the unbanked, dopay is added to the API Evangelist network as a company profile; it publishes a business web app and login but no public developer API, portal, or documentation at this time.
 image: https://dopay-web-site-cdn-media.s3.me-central-1.amazonaws.com/wp-content/uploads/2025/10/1759840436_499_5804_logoprimary_dopay.png
@@ -84,13 +103,24 @@ network: true
 overview: 'dopay is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payroll, Payments, Fintech, and Earned Wage Access.
 
 
-  dopay''s developer surface includes engineering blog, signup flow, support, and 5 more developer resources.'
-random_paper: 13
+  dopay''s developer surface includes engineering blog, signup flow, support, and 8 more developer resources.'
+random_paper: 21
 score:
   band: emerging
   composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 13.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.04
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +128,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -114,14 +144,15 @@ score:
     - mena
     - north-africa
   previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -130,7 +161,7 @@ score:
 screenshot: https://apis.io/screenshots/dopay/dopay-2026-07-25T212309.png
 security:
 - kind: domain-security
-  name: Dopay Domain Security
+  name: dopay Domain Security
   slug: dopay-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: dopay

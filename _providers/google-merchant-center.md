@@ -15,68 +15,66 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
+- acting_count: 73
+  human_in_the_loop: 1
   name: Google Merchant Center Agentic Access
-  operation_count: 7
+  operation_count: 133
   slug: google-merchant-center-agentic-access
-  summary_line: 7 operations · 3 acting
-api_count: 1
+  summary_line: 133 operations · 73 acting · 1 human-in-the-loop
+api_count: 16
 apis:
-- baseURL: https://merchantapi.googleapis.com
+- baseURL: https://manufacturers.googleapis.com
   baseurl_source: declared
-  description: The Accounts API from Google Merchant Center — 1 operation(s) for accounts.
+  description: The Accounts API from Google Merchant Center — 90 operation(s) for accounts.
   name: Google Merchant Center Accounts API
   slug: google-merchant-center-accounts-api
 - baseURL: https://merchantapi.googleapis.com
   baseurl_source: declared
-  description: The Inventories API from Google Merchant Center — 1 operation(s) for inventories.
-  name: Google Merchant Center Inventories API
-  slug: google-merchant-center-inventories-api
+  description: The Issueresolution API from Google Merchant Center — 3 operation(s) for issueresolution.
+  name: Google Merchant Center Issueresolution API
+  slug: google-merchant-center-issueresolution-api
 - baseURL: https://merchantapi.googleapis.com
   baseurl_source: declared
-  description: The Products API from Google Merchant Center — 2 operation(s) for products.
-  name: Google Merchant Center Products API
-  slug: google-merchant-center-products-api
-- baseURL: https://merchantapi.googleapis.com
-  baseurl_source: declared
-  description: The Promotions API from Google Merchant Center — 1 operation(s) for promotions.
-  name: Google Merchant Center Promotions API
-  slug: google-merchant-center-promotions-api
-- baseURL: https://merchantapi.googleapis.com
-  baseurl_source: declared
-  description: The Reports API from Google Merchant Center — 1 operation(s) for reports.
-  name: Google Merchant Center Reports API
-  slug: google-merchant-center-reports-api
-artifact_total: 26
+  description: The TermsOfService API from Google Merchant Center — 3 operation(s) for termsofservice.
+  name: Google Merchant Center Terms Of Service API
+  slug: google-merchant-center-termsofservice-api
+artifact_total: 27
+asyncapis:
+- description: ''
+  name: Google Merchant Center Webhooks
+  slug: google-merchant-center-webhooks
 collections:
 - collection_type: postman
   name: Google Merchant Center Google Merchant Accounts API
@@ -112,6 +110,117 @@ collections:
   name: Google Merchant Center Google Merchant API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/rules/google-merchant-center-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-merchant-center-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/rules/google-merchant-center-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-merchant-center-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/rules/google-merchant-center-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-merchant-center-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/json-ld/google-merchant-center-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-merchant-center-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/vocabulary/google-merchant-center-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-merchant-center-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/asyncapi/google-merchant-center-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/google-merchant-center-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/data-model/google-merchant-center-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-merchant-center-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-merchant-center/changelog/google-merchant-center-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-merchant-center-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/conventions/google-merchant-center-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-merchant-center-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.google.com/merchant/api/guides/compatibility/overview
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/lifecycle/google-merchant-center-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-merchant-center-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/errors/google-merchant-center-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-merchant-center-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-merchant-center/conformance/google-merchant-center-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-merchant-center-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-merchant-center/llms/google-merchant-center-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-merchant-center-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-merchant-center/well-known/google-merchant-center-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-merchant-center-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-merchant-center/well-known/google-merchant-center-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-merchant-center-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-merchant-center/hosts/google-merchant-center-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-merchant-center-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-merchant-center/integrations/google-merchant-center-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-merchant-center-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-merchant-center/packages/google-merchant-center-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-merchant-center-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-merchant-center/packages/google-merchant-center-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-merchant-center-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S338447395:1794453669556197
 - group: commercial
   href: https://artifacts.apis.io/google-merchant-center/plans/google-merchant-center-plans-pricing.yml
   title: ''
@@ -181,10 +290,6 @@ common:
   title: ''
   type: Documentation
   url: https://developers.google.com/merchant/api
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://developers.google.com/merchant/api/guides/authentication
 - group: commercial
   title: ''
   type: Pricing
@@ -201,15 +306,26 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://developers.google.com/shopping-content/guides/support
 - group: design
   href: https://artifacts.apis.io/google-merchant-center/json-ld/json-ld.yml
   title: ''
   type: JSONLD
   url: json-ld/json-ld.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-merchant-center/terms/google-merchant-center-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-merchant-center-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-merchant-center/eligibility/google-merchant-center-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-merchant-center-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-merchant-center/data-license/google-merchant-center-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-merchant-center-data-license.yml
 created: '2026-03-13'
 description: The Google Merchant API enables programmatic management of Merchant Center accounts including product data, inventories, promotions, reports, conversions, and order tracking. It replaces the Content API for Shopping and provides access to manage product feeds, local and regional inventory, and shopping campaign data.
 finops:
@@ -221,23 +337,28 @@ finops:
   slug: google-merchant-center-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-merchant-center.png
+jsonld:
+- class_count: 120
+  name: Google Merchant Center Context
+  property_count: 358
+  slug: google-merchant-center-context
 layout: provider
 modified: '2026-05-19'
 name: Google Merchant Center
 nav: Providers
 network: true
-overview: 'Google Merchant Center publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Inventories API, Products API, and 2 more. Tagged areas include E-Commerce, Google Shopping, Inventory, Merchant Center, and Product.
+overview: 'Google Merchant Center publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Accounts API, Issueresolution API, and Terms Of Service API. Tagged areas include E-Commerce, Google Shopping, Inventory, Merchant Center, and Product.
 
 
-  The Google Merchant Center catalog on APIs.io includes 2 Spectral governance rulesets.
+  The Google Merchant Center catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Google Merchant Center''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Merchant Center''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 39 more developer resources.'
 plans:
 - name: Google Merchant Center Plans Pricing
   plan_count: 1
   slug: google-merchant-center-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Google Merchant Center Rate Limits
@@ -254,6 +375,18 @@ rules:
     info: 2
     warn: 3
   slug: google-merchant-center-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Google Merchant Center API Rules
+  rule_count: 65
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 8
+  slug: google-merchant-center-rules
 - authorship: generated
   effective_rule_count: 58
   extends:
@@ -272,43 +405,61 @@ scopes:
   slug: google-merchant-center-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 44.3
+  band: strong
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 60.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.92
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 57.9
+    artifact_dirs: 42
+    catalog_earned: 73.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 57.1
+    catalog_gap: 41.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
-    contract_governance: 13.6
-    contract_quality: 52.7
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 44.3
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 74.5
+    developer_ergonomics: 46.4
+    discoverability: 89.3
+    operational_transparency: 64.3
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 50.0
+      total: 12
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 38.9
 screenshot: https://apis.io/screenshots/google-merchant-center/google-merchant-center-2026-06-20T182216.png
 security:
 - kind: authentication

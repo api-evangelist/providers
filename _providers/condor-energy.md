@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,11 @@ common:
   title: ''
   type: Legal
   url: https://www.condor.energy/legal
+- group: other
+  href: https://artifacts.apis.io/condor-energy/privacy/condor-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/condor-energy-privacy-policy.yml
 created: '2026-07-17'
 description: Condor Energy is an AI-powered energy management operating system for enterprise energy procurement, built for industrial companies, retailers, and data center operators who buy electricity at scale. The platform aggregates consumption data, PPAs, solar, batteries, and live market data into real-time dashboards; models load against market dynamics to execute hedging strategies and produce board-ready price-risk reporting; and analyzes granular load data to find flexibility opportunities and evaluate ROI on solar, battery, EV-charging, and hybrid investments. Founded in 2026 by former electricity traders and energy physicists, the Paris-based company is a Y Combinator Winter 2026 company. No public API, developer portal, or SDK is published as of this profile.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/condor-energy.png
@@ -95,13 +104,24 @@ network: true
 overview: 'Condor Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Energy Procurement, Energy Management, and Sustainability.
 
 
-  Condor Energy''s developer surface includes legal docs and 9 more developer resources.'
-random_paper: 20
+  Condor Energy''s developer surface includes legal docs and 10 more developer resources.'
+random_paper: 14
 score:
   band: minimal
-  composite: 8.8
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 10.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.99
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -109,27 +129,28 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - france-iberia
-  previous_composite: 8.8
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

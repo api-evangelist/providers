@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,69 +41,126 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Exchangerate Api Agentic Access
-  operation_count: 9
+  name: ExchangeRate-API Agentic Access
+  operation_count: 17
   slug: exchangerate-api-agentic-access
-  summary_line: 9 operations
+  summary_line: 17 operations
 api_count: 4
 apis:
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Pair conversion enriched with target currency locale, name, symbol, and flag (Business / Volume plans only).
   name: ExchangeRate-API Enriched Data API
+  phrasing_intents:
+  - id: getEnrichedPair
+    intent: Get an exchange rate with target currency metadata
+    question: What is the exchange rate from EUR to GBP, along with the currency name and symbol?
+  phrasing_ops: 1
   slug: exchangerate-api-enriched-data-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Historical exchange rates for a specific date back to 1990 (Pro / Business / Volume plans only).
   name: ExchangeRate-API Historical Rates API
+  phrasing_intents:
+  - id: getHistoricalRates
+    intent: Get historical exchange rates for a date
+    question: What were the exchange rates for USD on 2023-12-25?
+  - id: getHistoricalRatesWithAmount
+    intent: Convert an amount using historical rates
+    question: How much was 100 USD worth in other currencies on a past date?
+  phrasing_ops: 2
   slug: exchangerate-api-historical-rates-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Standard endpoint returning latest exchange rates from a base currency to all supported currencies.
   name: ExchangeRate-API Latest Rates API
+  phrasing_intents:
+  - id: getLatestRates
+    intent: Get latest exchange rates from a base currency
+    question: What are today's exchange rates starting from US dollars?
+  phrasing_ops: 1
   slug: exchangerate-api-latest-rates-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Free no-key endpoint with once-daily rates and attribution requirement.
   name: ExchangeRate-API Open Access API
+  phrasing_intents:
+  - id: getOpenAccessLatest
+    intent: Get latest exchange rates via Open Access
+    question: Can I get the latest exchange rates for a base currency without an API key?
+  phrasing_ops: 1
   slug: exchangerate-api-open-access-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Direct currency-to-currency exchange rate and optional amount conversion.
   name: ExchangeRate-API Pair Conversion API
+  phrasing_intents:
+  - id: getPairConversion
+    intent: Get the exchange rate between two currencies
+    question: What is the current exchange rate from USD to EUR?
+  - id: getPairConversionWithAmount
+    intent: Convert an amount from one currency to another
+    question: How many euros is 100 US dollars right now?
+  phrasing_ops: 2
   slug: exchangerate-api-pair-conversion-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Inspect the remaining request quota for the API key.
   name: ExchangeRate-API Quota API
+  phrasing_intents:
+  - id: getQuota
+    intent: Check my API request quota
+    question: How many API requests do I have left this billing window?
+  phrasing_ops: 1
   slug: exchangerate-api-quota-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: List of all supported ISO 4217 currency codes with their full names.
   name: ExchangeRate-API Supported Codes API
+  phrasing_intents:
+  - id: getSupportedCodes
+    intent: List all supported currency codes
+    question: Which ISO 4217 currency codes does ExchangeRate-API support?
+  phrasing_ops: 1
   slug: exchangerate-api-supported-codes-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: API quota and account information
   name: ExchangeRate-API Account API
+  phrasing_intents:
+  - id: getQuota
+    intent: Check my remaining API request quota
+    question: How many API requests do I have left this billing period?
+  phrasing_ops: 1
   slug: exchangerate-api-account-api
 - baseURL: https://v6.exchangerate-api.com/v6
   baseurl_source: declared
   description: Supported currency codes and metadata
   name: ExchangeRate-API Currencies API
+  phrasing_intents:
+  - id: getSupportedCodes
+    intent: List all supported currency codes
+    question: Which ISO 4217 codes does ExchangeRate-API support?
+  phrasing_ops: 1
   slug: exchangerate-api-currencies-api
-- baseURL: https://v6.exchangerate-api.com/v6
+- baseURL: https://api.exchangerate-api.com/v4
   baseurl_source: declared
-  description: Real-time and historical currency exchange rate endpoints
-  name: ExchangeRate-API Exchange Rates API
-  slug: exchangerate-api-exchange-rates-api
+  description: The Latest API from ExchangeRate-API — 1 operation(s) for latest.
+  name: ExchangeRate-API Latest API
+  phrasing_intents:
+  - id: getLatestByBaseCurrency
+    intent: Get the latest exchange rates for a base currency
+    question: What are the latest exchange rates against the US dollar?
+  phrasing_ops: 1
+  slug: exchangerate-api-latest-api
 arazzos:
 - description: Discover supported currencies, pull latest rates, then convert a specific pair.
   name: ExchangeRate-API Codes to Conversion
@@ -310,38 +370,53 @@ common:
   title: Community ExchangeRate MCP Server
   type: MCPServer
   url: https://lobehub.com/mcp/mazezen-mcp-exchange-rate
+- group: commercial
+  href: https://artifacts.apis.io/exchangerate-api/terms/exchangerate-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exchangerate-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exchangerate-api/eligibility/exchangerate-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exchangerate-api-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/exchangerate-api/data-license/exchangerate-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exchangerate-api-data-license.yml
 created: '2026-05-28'
 description: ExchangeRate-API is a currency exchange rates API providing authoritative daily and intraday foreign exchange rates for 161 currencies. The v6 surface includes Latest, Pair, Enriched, Historical, Supported Codes, and Quota endpoints, plus a no-API-key Open Access endpoint at open.er-api.com that requires attribution.
 examples:
 - key_count: 4
-  name: Exchangerate Api Error Example
+  name: ExchangeRate-API Error Example
   slug: exchangerate-api-error-example
 - key_count: 2
-  name: Exchangerate Api Get Enriched Pair Example
+  name: ExchangeRate-API Get Enriched Pair Example
   slug: exchangerate-api-get-enriched-pair-example
 - key_count: 2
-  name: Exchangerate Api Get Historical Rates Example
+  name: ExchangeRate-API Get Historical Rates Example
   slug: exchangerate-api-get-historical-rates-example
 - key_count: 2
-  name: Exchangerate Api Get Historical Rates With Amount Example
+  name: ExchangeRate-API Get Historical Rates With Amount Example
   slug: exchangerate-api-get-historical-rates-with-amount-example
 - key_count: 2
-  name: Exchangerate Api Get Latest Rates Example
+  name: ExchangeRate-API Get Latest Rates Example
   slug: exchangerate-api-get-latest-rates-example
 - key_count: 2
-  name: Exchangerate Api Get Open Access Latest Example
+  name: ExchangeRate-API Get Open Access Latest Example
   slug: exchangerate-api-get-open-access-latest-example
 - key_count: 2
-  name: Exchangerate Api Get Pair Conversion Example
+  name: ExchangeRate-API Get Pair Conversion Example
   slug: exchangerate-api-get-pair-conversion-example
 - key_count: 2
-  name: Exchangerate Api Get Pair Conversion With Amount Example
+  name: ExchangeRate-API Get Pair Conversion With Amount Example
   slug: exchangerate-api-get-pair-conversion-with-amount-example
 - key_count: 2
-  name: Exchangerate Api Get Quota Example
+  name: ExchangeRate-API Get Quota Example
   slug: exchangerate-api-get-quota-example
 - key_count: 2
-  name: Exchangerate Api Get Supported Codes Example
+  name: ExchangeRate-API Get Supported Codes Example
   slug: exchangerate-api-get-supported-codes-example
 features:
 - description: Get latest exchange rates from a base currency to all 161 supported currencies.
@@ -363,7 +438,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Exchangerate Api Finops
+  name: ExchangeRate-API Finops
   primary_unit: subscription
   service_category: ''
   slug: exchangerate-api-finops
@@ -416,28 +491,28 @@ json_schemas:
   property_count: 0
   slug: exchangerate
 json_structures:
-- name: Exchangerate Api Enriched Structure
+- name: ExchangeRate-API Enriched Structure
   property_count: 11
   slug: exchangerate-api-enriched-structure
-- name: Exchangerate Api Error Structure
+- name: ExchangeRate-API Error Structure
   property_count: 4
   slug: exchangerate-api-error-structure
-- name: Exchangerate Api Historical Structure
+- name: ExchangeRate-API Historical Structure
   property_count: 10
   slug: exchangerate-api-historical-structure
-- name: Exchangerate Api Latest Rates Structure
+- name: ExchangeRate-API Latest Rates Structure
   property_count: 9
   slug: exchangerate-api-latest-rates-structure
-- name: Exchangerate Api Open Access Structure
+- name: ExchangeRate-API Open Access Structure
   property_count: 11
   slug: exchangerate-api-open-access-structure
-- name: Exchangerate Api Pair Structure
+- name: ExchangeRate-API Pair Structure
   property_count: 11
   slug: exchangerate-api-pair-structure
-- name: Exchangerate Api Quota Structure
+- name: ExchangeRate-API Quota Structure
   property_count: 6
   slug: exchangerate-api-quota-structure
-- name: Exchangerate Api Supported Codes Structure
+- name: ExchangeRate-API Supported Codes Structure
   property_count: 4
   slug: exchangerate-api-supported-codes-structure
 jsonld:
@@ -458,27 +533,27 @@ modified: '2026-05-29'
 name: ExchangeRate-API
 nav: Providers
 network: true
-overview: 'ExchangeRate-API publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enriched Data API, Historical Rates API, Latest Rates API, and 7 more. Tagged areas include Foreign Exchange, Financial Data, Currency Conversion, and Public APIs.
+overview: 'ExchangeRate-API publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Enriched Data API, Historical Rates API, Latest Rates API, and 7 more. Tagged areas include Foreign Exchange, Financial Data, Currency Conversion, and Public APIs.
 
 
   The ExchangeRate-API catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  ExchangeRate-API''s developer surface includes authentication, documentation, API reference, code examples, pricing, signup flow, support, and 28 more developer resources.'
+  ExchangeRate-API''s developer surface includes authentication, documentation, API reference, code examples, pricing, signup flow, support, and 31 more developer resources.'
 plans:
-- name: Exchangerate Api Plans Pricing
+- name: ExchangeRate-API Plans Pricing
   plan_count: 6
   slug: exchangerate-api-plans-pricing
-- name: Exchangerate Api Price Estimates
+- name: ExchangeRate-API Price Estimates
   plan_count: 0
   slug: exchangerate-api-price-estimates
 - name: Exchangerate Plans Pricing
   plan_count: 4
   slug: exchangerate-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Exchangerate Api Rate Limits
+  name: ExchangeRate-API Rate Limits
   slug: exchangerate-api-rate-limits
 - limit_count: 0
   name: Exchangerate Rate Limits
@@ -508,38 +583,55 @@ rules:
   slug: exchangerate-api-rules
 score:
   band: developing
-  composite: 52.9
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 53.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.26
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 63.8
     contract_governance: 23.5
-    contract_quality: 77.1
+    contract_quality: 79.3
     developer_ergonomics: 41.7
     discoverability: 61.7
-    operational_transparency: 23.7
-  previous_composite: 52.4
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.4
+      marker_coverage: 0.0
       total: 23
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -548,11 +640,11 @@ score:
 screenshot: https://apis.io/screenshots/exchangerate-api/exchangerate-api-2026-06-20T180923.png
 security:
 - kind: authentication
-  name: Exchangerate Api Authentication
+  name: ExchangeRate-API Authentication
   slug: exchangerate-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Exchangerate Api Domain Security
+  name: ExchangeRate-API Domain Security
   slug: exchangerate-api-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: exchangerate-api

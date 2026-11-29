@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,11 +44,12 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 73.0
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 73.7
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: Hosted Streamable-HTTP MCP endpoint at https://cymetica.com/mcp/v1 (protocol 2025-03-26) answering anonymous tools/list with 57 annotated tools — markets, orderbooks, funds research, ontology, agent r
   name: EventTrader MCP Server
@@ -57,6 +61,7 @@ apis:
   slug: cymetica-com-api-keys-api
 - baseURL: https://cymetica.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Asset Universe API from Cymetica — 4 operation(s) for asset universe.
   name: Cymetica Asset Universe API
   slug: cymetica-com-asset-universe-api
@@ -177,41 +182,49 @@ apis:
   slug: cymetica-com-withdrawals-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The agent-league API from Cymetica — 11 operation(s) for agent-league.
   name: Cymetica Agent League API
   slug: cymetica-com-agent-league-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The Agent Returns Board API from Cymetica — 12 operation(s) for agent returns board.
   name: Cymetica Agent Returns Board API
   slug: cymetica-com-agent-returns-board-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Agent Tournaments API from Cymetica — 28 operation(s) for agent tournaments.
   name: Cymetica Agent Tournaments API
   slug: cymetica-com-agent-tournaments-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The AgentBook API from Cymetica — 4 operation(s) for agentbook.
   name: Cymetica Agent Book API
   slug: cymetica-com-agentbook-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The AI Agent Species API from Cymetica — 3 operation(s) for ai agent species.
   name: Cymetica AI Agent Species API
   slug: cymetica-com-ai-agent-species-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The ai-apps API from Cymetica — 1 operation(s) for ai-apps.
   name: Cymetica AI Apps API
   slug: cymetica-com-ai-apps-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The AI Due Diligence API from Cymetica — 5 operation(s) for ai due diligence.
   name: Cymetica AI Due Diligence API
   slug: cymetica-com-ai-due-diligence-api
 - baseURL: https://cymetica.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The arena API from Cymetica — 11 operation(s) for arena.
   name: Cymetica Arena API
   slug: cymetica-com-arena-api
@@ -625,12 +638,37 @@ common:
   title: ''
   type: AITransparency
   url: https://cymetica.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/cymetica-com/terms/cymetica-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cymetica-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cymetica-com/privacy/cymetica-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cymetica-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cymetica-com/eligibility/cymetica-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cymetica-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cymetica-com/ai-preferences/cymetica-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cymetica-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cymetica-com/data-license/cymetica-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cymetica-com-data-license.yml
 created: '2026-09-19'
 description: 'Cymetica (Berkeley, California; founded November 2025 by Kasian Franks) is the company behind EventTrader, an AI-native perpetual prediction market and hybrid CEX-DEX exchange: a central limit order book with 500+ pairs, EVCDX event-card index markets, clonable AI trading agent species, AI-managed funds and a token launchpad, with off-chain matching and on-chain settlement on Base L2 and Ethereum. It publishes an unusually complete agent-facing surface from one origin — a curated OpenAPI 3.1 REST contract, a hosted MCP server with an open tools/list, an A2A agent card, an AsyncAPI 3.0 WebSocket description, llms.txt, OAuth 2.0 with PKCE and RFC 8414/9728 discovery, UCP/ACP/x402 commerce manifests, security.txt and TypeScript/Python SDKs.'
 finops:
 - has_sources: true
   method: derived
-  name: Cymetica Com Finops
+  name: Cymetica Finops
   primary_unit: ''
   service_category: ''
   slug: cymetica-com-finops
@@ -645,24 +683,24 @@ modified: '2026-10-06'
 name: Cymetica
 nav: Providers
 network: true
-overview: 'Cymetica publishes 84 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Asset Universe API, Authentication API, and 81 more. Tagged areas include Prediction Markets, Cryptocurrency Exchange, Trading, AI Agents, and MCP.
+overview: 'Cymetica publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including API Keys API, Asset Universe API, Authentication API, and 81 more. Tagged areas include Prediction Markets, Cryptocurrency Exchange, Trading, AI Agents, and MCP.
 
 
   The Cymetica catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cymetica''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
+  Cymetica''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 33 more developer resources.'
 plans:
-- name: Cymetica Com Plans Pricing
+- name: Cymetica Plans Pricing
   plan_count: 4
   slug: cymetica-com-plans-pricing
-- name: Cymetica Com Price Estimates
+- name: Cymetica Price Estimates
   plan_count: 0
   slug: cymetica-com-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 13
-  name: Cymetica Com Rate Limits
+  name: Cymetica Rate Limits
   slug: cymetica-com-rate-limits
 rules:
 - authorship: generated
@@ -678,29 +716,52 @@ rules:
     warn: 14
   slug: cymetica-com-rules
 scopes:
-- name: Cymetica Com Scopes
+- name: Cymetica Scopes
   scope_count: 3
   slug: cymetica-com-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 63.1
+  band: exemplar
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.99
+      facet: regulatory
+      mean: 20.6
+      score: 47.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 62.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.29
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 59.1
-    developer_ergonomics: 56.0
-    discoverability: 76.7
-    operational_transparency: 50.0
-  previous_composite: 71.9
+    contract_quality: 61.0
+    developer_ergonomics: 78.6
+    discoverability: 78.3
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.3
   provenance:
     conformance: first-party
     contracts:
@@ -715,25 +776,25 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 47.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/cymetica-com/cymetica-com-2026-10-11T103443.png
 security:
 - kind: authentication
-  name: Cymetica Com Authentication
+  name: Cymetica Authentication
   slug: cymetica-com-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Cymetica Com Domain Security
+  name: Cymetica Domain Security
   slug: cymetica-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cymetica Com Vulnerability Disclosure
+  name: Cymetica Vulnerability Disclosure
   slug: cymetica-com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

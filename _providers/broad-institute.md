@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 85
+- acting_count: 88
   human_in_the_loop: 0
   name: Broad Institute Agentic Access
-  operation_count: 173
+  operation_count: 179
   slug: broad-institute-agentic-access
-  summary_line: 173 operations · 85 acting
+  summary_line: 179 operations · 88 acting
 api_count: 1
 apis:
 - baseURL: https://api.firecloud.org
@@ -165,7 +169,7 @@ apis:
   description: The WorkspacesV2 API from Broad Institute — 8 operation(s) for workspacesv2.
   name: Broad Institute Workspaces V2 API
   slug: broad-institute-workspacesv2-api
-artifact_total: 39
+artifact_total: 81
 common:
 - group: agent
   href: https://artifacts.apis.io/broad-institute/agentic-access/broad-institute-agentic-access.yml
@@ -254,21 +258,147 @@ created: '2026-10-14'
 description: Broad Institute is a nonprofit biomedical research center dedicated to improving human health through advanced research, tool development, and open data sharing. It brings together a multidisciplinary community of scientists, engineers, and clinicians to accelerate discoveries and translate them into therapies, diagnostics, and public health solutions.
 image: https://www.broadinstitute.org/themes/custom/broad/logo.png
 json_schemas:
+- name: AttributeUpdateOperationArray
+  property_count: 0
+  slug: broad-institute-attribute-update-operation-array
+- name: BillingAccount
+  property_count: 3
+  slug: broad-institute-billing-account
+- name: BillingProjectMember
+  property_count: 2
+  slug: broad-institute-billing-project-member
+- name: ConfigurationIngest
+  property_count: 8
+  slug: broad-institute-configuration-ingest
 - name: ConfigurationResponse
   property_count: 13
   slug: broad-institute-configuration-response
+- name: CopyConfigurationIngest
+  property_count: 5
+  slug: broad-institute-copy-configuration-ingest
+- name: CostResponse
+  property_count: 5
+  slug: broad-institute-cost-response
+- name: CreateRawlsV2BillingProjectFullRequest
+  property_count: 8
+  slug: broad-institute-create-rawls-v2-billing-project-full-request
+- name: EntityCopyResponse
+  property_count: 3
+  slug: broad-institute-entity-copy-response
+- name: ExecutionEngineVersion
+  property_count: 1
+  slug: broad-institute-execution-engine-version
+- name: FileMatchingOptions
+  property_count: 4
+  slug: broad-institute-file-matching-options
+- name: ImportJobStatusResponse
+  property_count: 4
+  slug: broad-institute-import-job-status-response
+- name: ImportRequest
+  property_count: 3
+  slug: broad-institute-import-request
+- name: ImportResponse
+  property_count: 3
+  slug: broad-institute-import-response
+- name: LabelsResponse
+  property_count: 2
+  slug: broad-institute-labels-response
+- name: ManagedGroupAccessResponse
+  property_count: 3
+  slug: broad-institute-managed-group-access-response
+- name: ManagedGroupWithMembers
+  property_count: 4
+  slug: broad-institute-managed-group-with-members
+- name: NewMethodConfigIngest
+  property_count: 9
+  slug: broad-institute-new-method-config-ingest
+- name: NihResources
+  property_count: 1
+  slug: broad-institute-nih-resources
+- name: NihStatus
+  property_count: 3
+  slug: broad-institute-nih-status
+- name: NotificationType
+  property_count: 2
+  slug: broad-institute-notification-type
+- name: OrchestrationVersion
+  property_count: 1
+  slug: broad-institute-orchestration-version
+- name: PermissionReport
+  property_count: 2
+  slug: broad-institute-permission-report
+- name: Profile
+  property_count: 14
+  slug: broad-institute-profile
+- name: PublishConfigurationIngest
+  property_count: 4
+  slug: broad-institute-publish-configuration-ingest
+- name: RawlsBillingProjectResponse
+  property_count: 12
+  slug: broad-institute-rawls-billing-project-response
+- name: RawlsMe
+  property_count: 2
+  slug: broad-institute-rawls-me
+- name: RegisterProfile
+  property_count: 2
+  slug: broad-institute-register-profile
+- name: RegisterRequest
+  property_count: 2
+  slug: broad-institute-register-request
+- name: SpendReportConfiguration
+  property_count: 2
+  slug: broad-institute-spend-report-configuration
+- name: StatusResponse
+  property_count: 1
+  slug: broad-institute-status-response
 - name: SubmissionRequest
   property_count: 13
   slug: broad-institute-submission-request
 - name: Submission
   property_count: 15
   slug: broad-institute-submission
+- name: SystemStatus
+  property_count: 2
+  slug: broad-institute-system-status
+- name: TermsOfServiceDetails
+  property_count: 4
+  slug: broad-institute-terms-of-service-details
+- name: TerraPreference
+  property_count: 2
+  slug: broad-institute-terra-preference
 - name: Tool
   property_count: 13
   slug: broad-institute-tool
+- name: UpdateRawlsBillingAccountRequest
+  property_count: 1
+  slug: broad-institute-update-rawls-billing-account-request
+- name: UserImportPermission
+  property_count: 2
+  slug: broad-institute-user-import-permission
+- name: ValidatedMethodConfiguration
+  property_count: 7
+  slug: broad-institute-validated-method-configuration
+- name: VersionResponse
+  property_count: 1
+  slug: broad-institute-version-response
+- name: WorkflowCacheDiffResponse
+  property_count: 3
+  slug: broad-institute-workflow-cache-diff-response
 - name: WorkflowDescription
   property_count: 6
   slug: broad-institute-workflow-description
+- name: WorkflowMetadataResponse
+  property_count: 9
+  slug: broad-institute-workflow-metadata-response
+- name: WorkflowQueryParameter
+  property_count: 5
+  slug: broad-institute-workflow-query-parameter
+- name: WorkflowQueryResponse
+  property_count: 1
+  slug: broad-institute-workflow-query-response
+- name: WorkflowStatusResponse
+  property_count: 2
+  slug: broad-institute-workflow-status-response
 - name: WorkspaceDetails
   property_count: 19
   slug: broad-institute-workspace-details
@@ -282,7 +412,7 @@ modified: '2026-10-14'
 name: Broad Institute
 nav: Providers
 network: true
-overview: 'Broad Institute publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing V2 API, CromIAM Engine (for Job Manager) API, CromIAM Workflows (for Admin) API, and 20 more. Tagged areas include Biotechnology, Research, Genomics, Open Science, and Non-Profit.
+overview: 'Broad Institute publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Billing V2 API, CromIAM Engine (for Job Manager) API, CromIAM Workflows (for Admin) API, and 20 more. Tagged areas include Biotechnology, Research, Genomics, Open Science, and Non-Profit.
 
 
   The Broad Institute catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -310,23 +440,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.2
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 28.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 53.4
+    contract_quality: 58.4
     developer_ergonomics: 20.8
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 29.6
+    operational_transparency: 4.8
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +489,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

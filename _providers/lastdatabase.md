@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 62.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Lastdatabase Agentic Access
+  name: LastDatabase Agentic Access
   operation_count: 1
   slug: lastdatabase-agentic-access
   summary_line: 1 operation
@@ -60,6 +64,11 @@ apis:
   baseurl_source: declared
   description: Search supported LastDatabase lead inventory.
   name: LastDatabase Leads API
+  phrasing_intents:
+  - id: searchLeads
+    intent: Search email, phone or fax leads
+    question: Can I search phone leads by city and industry?
+  phrasing_ops: 1
   slug: lastdatabase-leads-api
 artifact_total: 16
 common:
@@ -239,12 +248,32 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/lastdatabase-9706957/workspace/lastdatabase-developers
+- group: commercial
+  href: https://artifacts.apis.io/lastdatabase/terms/lastdatabase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lastdatabase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lastdatabase/privacy/lastdatabase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lastdatabase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lastdatabase/compliance/lastdatabase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lastdatabase-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lastdatabase/eligibility/lastdatabase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lastdatabase-eligibility.yml
 created: '2026-09-23'
 description: 'LastDatabase is a B2B and consumer contact-data marketplace selling email, phone and fax lead lists organised by country, industry, category and job title, plus data enrichment and email verification. Developers reach it two ways: the Lead Search API, a single Bearer-key REST endpoint (GET /api/leads/search) filterable by type, country, city, industry, keyword and limit, sold on Free, Pro and Enterprise daily-request plans; and an OAuth-protected remote MCP server at lastdatabase.com/mcp exposing search_people, unlock_people, verify_email and get_credits tools gated by scopes. It publishes an OpenAPI 3.1 document, an llms.txt, a public Postman collection and a Trust Center claiming ISO/IEC 27001.'
 finops:
 - has_sources: true
   method: derived
-  name: Lastdatabase Finops
+  name: LastDatabase Finops
   primary_unit: subscription
   service_category: ''
   slug: lastdatabase-finops
@@ -268,24 +297,24 @@ modified: '2026-09-23'
 name: LastDatabase
 nav: Providers
 network: true
-overview: 'LastDatabase publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Leads API, and 1 more. Tagged areas include Contact Data, Lead Generation, B2B Data, Email Verification, and Data Enrichment.
+overview: 'LastDatabase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Leads API, and 1 more. Tagged areas include Contact Data, Lead Generation, B2B Data, Email Verification, and Data Enrichment.
 
 
   The LastDatabase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LastDatabase''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, support, signup flow, and 31 more developer resources.'
+  LastDatabase''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, support, signup flow, and 35 more developer resources.'
 plans:
-- name: Lastdatabase Plans Pricing
+- name: LastDatabase Plans Pricing
   plan_count: 3
   slug: lastdatabase-plans-pricing
-- name: Lastdatabase Price Estimates
+- name: LastDatabase Price Estimates
   plan_count: 0
   slug: lastdatabase-price-estimates
 random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Lastdatabase Rate Limits
+  name: LastDatabase Rate Limits
   slug: lastdatabase-rate-limits
 rules:
 - authorship: generated
@@ -301,29 +330,40 @@ rules:
     warn: 1
   slug: lastdatabase-rules
 scopes:
-- name: Lastdatabase Scopes
+- name: LastDatabase Scopes
   scope_count: 9
   slug: lastdatabase-scopes
   summary_line: 9 scopes
 score:
-  band: strong
-  composite: 58.3
+  band: exemplar
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 67.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.05
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 73.1
-    developer_ergonomics: 33.8
+    contract_quality: 81.8
+    developer_ergonomics: 61.2
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 68.5
+    operational_transparency: 28.6
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,10 +385,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -356,15 +396,15 @@ score:
 screenshot: https://apis.io/screenshots/lastdatabase/lastdatabase-2026-10-11T110322.png
 security:
 - kind: authentication
-  name: Lastdatabase Authentication
+  name: LastDatabase Authentication
   slug: lastdatabase-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Lastdatabase Domain Security
+  name: LastDatabase Domain Security
   slug: lastdatabase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Lastdatabase Trust Center
+  name: LastDatabase Trust Center
   slug: lastdatabase-trust-center
   summary_line: ISO/IEC 27001, GDPR, CCPA
 skill_count: 1

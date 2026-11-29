@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 680
-  human_in_the_loop: 12
+- acting_count: 679
+  human_in_the_loop: 9
   name: Nordlet Agentic Access
-  operation_count: 684
+  operation_count: 696
   slug: nordlet-agentic-access
-  summary_line: 684 operations · 680 acting · 12 human-in-the-loop
+  summary_line: 696 operations · 679 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.nordlet.com
@@ -213,7 +217,7 @@ apis:
   description: The webhooks API from Nordlet — 6 operation(s) for webhooks.
   name: Nordlet Webhooks API
   slug: nordlet-webhooks-api
-artifact_total: 51
+artifact_total: 52
 common:
 - group: agent
   href: https://artifacts.apis.io/nordlet/agentic-access/nordlet-agentic-access.yml
@@ -374,6 +378,26 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://nordlet.com/en/docs/api
+- group: commercial
+  href: https://artifacts.apis.io/nordlet/terms/nordlet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nordlet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nordlet/privacy/nordlet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nordlet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nordlet/eligibility/nordlet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nordlet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nordlet/data-license/nordlet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nordlet-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -385,6 +409,14 @@ coverage:
   state: gated
 created: '2026-10-25'
 description: Nordlet provides a cloud accounting API targeting the EU/EEA market, initially launched in Lithuania. The platform offers comprehensive accounting functionalities, including invoicing, tax calculations, compliance reporting, and multi‑currency support. It follows an API‑first design with OpenAPI 3.0.3 specifications, detailed documentation, SDKs, and a robust webhook system. Nordlet emphasizes security with HMAC‑signed webhooks, idempotent operations, and granular API‑key scopes, catering to small businesses and enterprises seeking automated financial workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Nordlet Finops
+  primary_unit: seat
+  service_category: ''
+  slug: nordlet-finops
+  template: false
 json_schemas:
 - name: Equity
   property_count: 16
@@ -418,18 +450,18 @@ modified: '2026-10-25'
 name: Nordlet
 nav: Providers
 network: true
-overview: 'Nordlet publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agreements API, Assets API, and 30 more. Tagged areas include Company, Accounting, Cloud, and EU.
+overview: 'Nordlet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Account API, Agreements API, Assets API, and 30 more. Tagged areas include Company, Accounting, Cloud, and EU.
 
 
   The Nordlet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nordlet''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
+  Nordlet''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: Nordlet Plans Pricing
   plan_count: 4
   slug: nordlet-plans-pricing
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -444,29 +476,46 @@ rules:
     warn: 1
   slug: nordlet-rules
 score:
-  band: strong
-  composite: 54.5
+  band: exemplar
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 57.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.84
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 52.8
+    artifact_dirs: 35
+    catalog_earned: 55.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.3
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.8
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 52.2
-    developer_ergonomics: 43.5
+    contract_quality: 51.7
+    developer_ergonomics: 66.1
     discoverability: 56.7
-    operational_transparency: 27.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 69.3
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,10 +531,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

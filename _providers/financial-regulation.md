@@ -4,6 +4,6 @@ layout: provider
 name: financial-regulation
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 6
 slug: financial-regulation
 ---

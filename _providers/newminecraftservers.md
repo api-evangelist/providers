@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Newminecraftservers Agentic Access
+  name: NewMinecraftServers Agentic Access
   operation_count: 5
   slug: newminecraftservers-agentic-access
   summary_line: 5 operations
@@ -50,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://newminecraftservers.net/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Cached Minecraft authentication and Xbox service health.
   name: NewMinecraftServers Minecraft services API
   slug: newminecraftservers-minecraft-services-api
 - baseURL: https://newminecraftservers.net/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Published Minecraft server listings and observed history.
   name: NewMinecraftServers Servers API
   slug: newminecraftservers-servers-api
@@ -173,12 +179,37 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aarongainz
+- group: commercial
+  href: https://artifacts.apis.io/newminecraftservers/terms/newminecraftservers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/newminecraftservers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/newminecraftservers/privacy/newminecraftservers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/newminecraftservers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/newminecraftservers/eligibility/newminecraftservers-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/newminecraftservers-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/newminecraftservers/ai-preferences/newminecraftservers-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/newminecraftservers-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/newminecraftservers/data-license/newminecraftservers-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/newminecraftservers-data-license.yml
 created: '2026-09-21'
 description: NewMinecraftServers is a directory of new Minecraft servers for Java and Bedrock Edition, where every listing is checked automatically and shows the server IP, online state, players online, accepted versions and gamemodes. Alongside the public site it publishes a free, no-key read-only Public API (OpenAPI 3.0) for searching listed servers, looking one up by address, reading player-count history and reading cached Minecraft service status as JSON, plus a set of free browser tools and an open-source Paper companion plugin for server owners.
 finops:
 - has_sources: true
   method: derived
-  name: Newminecraftservers Finops
+  name: NewMinecraftServers Finops
   primary_unit: ''
   service_category: ''
   slug: newminecraftservers-finops
@@ -207,21 +238,21 @@ modified: '2026-09-21'
 name: NewMinecraftServers
 nav: Providers
 network: true
-overview: 'NewMinecraftServers publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Minecraft services API and Servers API. Tagged areas include Minecraft, Gaming, server-directory, Game Servers, and status-monitoring.
+overview: 'NewMinecraftServers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Minecraft services API and Servers API. Tagged areas include Minecraft, Gaming, Server Directory, Game Servers, and Status Monitoring.
 
 
   The NewMinecraftServers catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NewMinecraftServers'' developer surface includes pricing, engineering blog, and 22 more developer resources.'
+  NewMinecraftServers'' developer surface includes pricing, engineering blog, and 27 more developer resources.'
 plans:
-- name: Newminecraftservers Plans Pricing
+- name: NewMinecraftServers Plans Pricing
   plan_count: 1
   slug: newminecraftservers-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Newminecraftservers Rate Limits
+  name: NewMinecraftServers Rate Limits
   slug: newminecraftservers-rate-limits
 rules:
 - authorship: generated
@@ -237,24 +268,35 @@ rules:
     warn: 1
   slug: newminecraftservers-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 47.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.96
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 18.5
+    contract_quality: 68.5
+    developer_ergonomics: 28.0
     discoverability: 67.9
-    operational_transparency: 10.5
-  previous_composite: 44.8
+    operational_transparency: 11.9
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,10 +312,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -281,7 +323,7 @@ score:
 screenshot: https://apis.io/screenshots/newminecraftservers/newminecraftservers-2026-10-11T111538.png
 security:
 - kind: domain-security
-  name: Newminecraftservers Domain Security
+  name: NewMinecraftServers Domain Security
   slug: newminecraftservers-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2
@@ -294,9 +336,9 @@ slug: newminecraftservers
 tags:
 - Minecraft
 - Gaming
-- server-directory
+- Server Directory
 - Game Servers
-- status-monitoring
+- Status Monitoring
 - Public APIs
 - Read Only
 - JSON

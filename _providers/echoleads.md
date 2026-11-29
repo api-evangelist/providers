@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: EchoLeads provider surfaces. The agent-native artifacts (llms.txt, llms-full.txt, security.txt) are confirmed publicly reachable and are saved verbatim in this repo. A REST API for triggering calls, r
@@ -106,6 +110,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://echoleads.ai/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/echoleads/terms/echoleads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/echoleads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/echoleads/privacy/echoleads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/echoleads-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/echoleads/eligibility/echoleads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/echoleads-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/echoleads/data-license/echoleads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/echoleads-data-license.yml
 coverage:
   checked: '2026-08-11'
   detail: EchoLeads links a REST API page from its nav and its own llms.txt, but https://echoleads.ai/resources/api-documentation returns 502 Bad Gateway on every probe while prerendered marketing routes on the same host serve 200 — the Next.js origin behind the uncached routes is down — and api.echoleads.ai resolves to 13.203.84.238 with TCP 80 and 443 both closed, so there is no reachable documentation and no OpenAPI, GraphQL SDL, AsyncAPI, Postman collection or MCP server on any EchoLeads host.
@@ -134,21 +158,32 @@ network: true
 overview: 'EchoLeads is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI voice sales, AI Voice Agents, cold calling automation, AI SDR, and Lead Generation.
 
 
-  EchoLeads'' developer surface includes engineering blog, support, and 11 more developer resources.'
+  EchoLeads'' developer surface includes engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Echoleads Plans Pricing
+- name: EchoLeads Plans Pricing
   plan_count: 0
   slug: echoleads-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Echoleads Rate Limits
+  name: EchoLeads Rate Limits
   slug: echoleads-rate-limits
 score:
   band: emerging
-  composite: 16.6
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 17.9
+      score: 24.5
+      weight: 0.15
+    base: 17.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.22
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -156,12 +191,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 64.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -169,7 +204,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 16.6
+  previous_composite: 18.2
   provenance:
     conformance: first-party
   regulatory:
@@ -178,8 +213,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,11 +223,11 @@ score:
 screenshot: https://apis.io/screenshots/echoleads/echoleads-2026-09-02T145328.png
 security:
 - kind: domain-security
-  name: Echoleads Domain Security
+  name: EchoLeads Domain Security
   slug: echoleads-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Echoleads Vulnerability Disclosure
+  name: EchoLeads Vulnerability Disclosure
   slug: echoleads-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: echoleads

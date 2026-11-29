@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/starry-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/starry/terms/starry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/starry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/starry/privacy/starry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/starry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/starry/eligibility/starry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/starry-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/starry/ai-preferences/starry-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/starry-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/starry/data-license/starry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/starry-data-license.yml
 coverage:
   checked: '2026-08-29'
   detail: Starry is a consumer/property-facing fixed-wireless ISP with no developer program at all — developer.starry.com, docs.starry.com and api.starry.com do not resolve in DNS, starry.com/developers and starry.com/api both 404, and the 30-URL sitemap.xml contains only marketing, city-coverage, careers and legal pages; the sole machine surface found is the authenticated customer account portal at account.starry.com, which answers every path (including /.well-known/*) with a hapi-style JSON 401 "Missing authentication".
@@ -127,21 +156,32 @@ network: true
 overview: 'Starry is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Internet Service Provider, Broadband, Fixed Wireless, and Telecommunications.
 
 
-  Starry''s developer surface includes pricing, support, engineering blog, and 10 more developer resources.'
+  Starry''s developer surface includes pricing, support, engineering blog, and 15 more developer resources.'
 plans:
 - name: Starry Plans Pricing
   plan_count: 3
   slug: starry-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Starry Rate Limits
   slug: starry-rate-limits
 score:
   band: emerging
-  composite: 19.9
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 22.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.85
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -149,21 +189,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 19.9
+    operational_transparency: 4.8
+  previous_composite: 20.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

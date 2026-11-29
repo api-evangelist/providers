@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Reforge Launch delivers feature flags, live configuration, dynamic log levels, and experiments through first-party SDKs and a CLI. SDKs fetch configuration from a global delivery network and evaluate '
@@ -139,6 +143,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/reforge-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/reforge/terms/reforge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reforge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reforge/privacy/reforge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reforge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reforge/eligibility/reforge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reforge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reforge/ai-preferences/reforge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reforge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reforge/data-license/reforge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reforge-data-license.yml
 created: '2026-07-17'
 description: Reforge is the company behind Reforge Launch, a developer platform for feature flags, live configuration, dynamic log levels, and experimentation delivered as a service (the product formerly known as Prefab). Applications integrate Reforge through first-party SDKs for Node, JavaScript, React, Python, Ruby, Go, and Java plus a command-line interface, evaluating flags and configuration against user context with server- and client-side SDK keys. Configuration is delivered over a global content network (primary/secondary.reforge.com) with server-sent events and polling for real-time updates, while telemetry flows to api.reforge.com. Reforge is backed by a16z and Insight Partners.
 image: https://avatars.githubusercontent.com/u/24498216?v=4
@@ -154,13 +183,24 @@ network: true
 overview: 'Reforge is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Feature Flags, Feature Management, Dynamic Configuration, and Live Config.
 
 
-  Reforge''s developer surface includes documentation, getting-started guide, engineering blog, pricing, CLI, authentication, and 15 more developer resources.'
-random_paper: 2
+  Reforge''s developer surface includes documentation, getting-started guide, engineering blog, pricing, CLI, authentication, and 20 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 30.0
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 32.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.53
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -168,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 71.7
-    operational_transparency: 10.5
-  previous_composite: 30.0
+    operational_transparency: 16.7
+  previous_composite: 32.5
   provenance:
     conformance: derived
     mcp: first-party
@@ -183,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

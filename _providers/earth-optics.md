@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Private REST API backing the EarthOptics customer application (360 PRO dashboard) at app.earthoptics.com. Served from api.earthoptics.com on gunicorn behind Django REST Framework, with a drf-spectacul
@@ -152,6 +156,31 @@ common:
   title: ''
   type: Careers
   url: https://earthoptics.bamboohr.com/jobs/?source=bamboohr
+- group: commercial
+  href: https://artifacts.apis.io/earth-optics/terms/earth-optics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/earth-optics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/earth-optics/privacy/earth-optics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/earth-optics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/earth-optics/eligibility/earth-optics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/earth-optics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/earth-optics/ai-preferences/earth-optics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/earth-optics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/earth-optics/data-license/earth-optics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/earth-optics-data-license.yml
 created: '2026-08-01'
 description: EarthOptics is a soil data measurement and mapping company headquartered in Minneapolis, Minnesota. It combines proprietary in-field proximal sensing hardware, robotics, genomics and laboratory testing with machine learning models to produce high-resolution sub-field maps of soil compaction, fertility and nutrients, soil biology, moisture and soil organic carbon from far fewer physical samples than conventional soil testing. The company sells measurement and analytics, agronomic planning (crop planning, nutrient management, sub-field scripting) and carbon planning (carbon credit planning, sustainability-as-a-service, 45Z clean-fuel documentation) to farmers, agronomists and consultants, ranchers and landowners, seed suppliers, ag retail, carbon project developers and corporate sustainability teams. Results are delivered through the 360 PRO customer dashboard at app.earthoptics.com and through a dealer network. EarthOptics merged with soil-biology company Pattern Ag and reports
   having mapped more than five million acres. It operates a customer-facing web application backed by a private REST API, but publishes no public developer program, API documentation or SDKs.
@@ -164,13 +193,24 @@ network: true
 overview: 'EarthOptics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, AgTech, Soil, and Soil Data.
 
 
-  EarthOptics'' developer surface includes authentication, engineering blog, support, and 21 more developer resources.'
-random_paper: 11
+  EarthOptics'' developer surface includes authentication, engineering blog, support, and 26 more developer resources.'
+random_paper: 13
 score:
-  band: emerging
-  composite: 22.4
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    base: 24.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.57
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 73.2
-    operational_transparency: 13.2
+    discoverability: 83.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -191,7 +231,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.4
+  previous_composite: 26.6
   provenance:
     conformance: first-party
   regulatory:
@@ -200,8 +240,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,15 +250,15 @@ score:
 screenshot: https://apis.io/screenshots/earth-optics/earth-optics-2026-08-07T164636.png
 security:
 - kind: authentication
-  name: Earth Optics Authentication
+  name: EarthOptics Authentication
   slug: earth-optics-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Earth Optics Domain Security
+  name: EarthOptics Domain Security
   slug: earth-optics-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Earth Optics Vulnerability Disclosure
+  name: EarthOptics Vulnerability Disclosure
   slug: earth-optics-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 slug: earth-optics

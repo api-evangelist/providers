@@ -39,7 +39,7 @@ overview: 'Barefoot Networks is profiled on the [APIs.io](https://apis.io/) netw
 
 
   Barefoot Networks'' developer surface includes documentation and 3 more developer resources.'
-random_paper: 12
+random_paper: 20
 screenshot: https://apis.io/screenshots/barefoot-networks/barefoot-networks-2026-07-25T202406.png
 slug: barefoot-networks
 tags:

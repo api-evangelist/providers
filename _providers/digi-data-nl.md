@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Remote, read-only Model Context Protocol server (streamable HTTP) that exposes a customer's synchronised business data from Exact Online, Twinfield, AFAS and 30+ sources to AI assistants such as ChatG
@@ -172,6 +176,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/digidatabv/about/
+- group: commercial
+  href: https://artifacts.apis.io/digi-data-nl/terms/digi-data-nl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digi-data-nl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digi-data-nl/privacy/digi-data-nl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digi-data-nl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digi-data-nl/eligibility/digi-data-nl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digi-data-nl-eligibility.yml
 created: '2026-11-05'
 description: DigiData (DigiData B.V., KvK 96280328, Zuidlaren, the Netherlands; founded 2025) is Dutch AI dashboard and BI software for SMEs. It connects accounting, CRM and project-administration systems such as Exact Online, Twinfield, HubSpot, Simplicate, Xero and QuickBooks Online, periodically synchronises that data into a central, isolated environment, and builds interactive KPI dashboards with an AI agent, shareable without per-viewer licences. The synchronised data is also exposed via OData feeds for Power BI and Excel, CSV export, and a remote read-only MCP connection for AI assistants such as ChatGPT and Claude.
 image: https://www.digi-data.nl/og-image.png
@@ -183,38 +202,65 @@ network: true
 overview: 'DigiData is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Intelligence, Dashboards, AI Agents, and MCP.
 
 
-  DigiData''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 22 more developer resources.'
+  DigiData''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 25 more developer resources.'
 plans:
-- name: Digi Data Nl Plans Pricing
+- name: DigiData Plans Pricing
   plan_count: 5
   slug: digi-data-nl-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Digi Data Nl Rate Limits
+  name: DigiData Rate Limits
   slug: digi-data-nl-rate-limits
 scopes:
-- name: Digi Data Nl Scopes
+- name: DigiData Scopes
   scope_count: 3
   slug: digi-data-nl-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 34.9
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.91
+      facet: regulatory
+      mean: 13.2
+      score: 39.3
+      weight: 0.15
+    base: 31.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.18
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 64.3
-    operational_transparency: 10.5
+    discoverability: 76.7
+    operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - netherlands
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - benelux
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -224,23 +270,24 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Digi Data Nl Authentication
+  name: DigiData Authentication
   slug: digi-data-nl-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Digi Data Nl Domain Security
+  name: DigiData Domain Security
   slug: digi-data-nl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Digi Data Nl Vulnerability Disclosure
+  name: DigiData Vulnerability Disclosure
   slug: digi-data-nl-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: digi-data-nl

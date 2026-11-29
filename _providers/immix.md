@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.2
-  scored_at: '2026-11-06'
+  score: 62.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 5
-  name: Immix Agentic Access
+  name: IMMIX Agentic Access
   operation_count: 87
   slug: immix-agentic-access
   summary_line: 87 operations · 51 acting · 5 human-in-the-loop
@@ -132,8 +136,13 @@ apis:
   description: The venues API from IMMIX — 2 operation(s) for venues.
   name: IMMIX Venues API
   slug: immix-venues-api
-artifact_total: 34
+artifact_total: 72
 common:
+- group: other
+  href: https://artifacts.apis.io/immix/capabilities/immix-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/immix-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/immix/agentic-access/immix-agentic-access.yml
   title: ''
@@ -298,15 +307,99 @@ json_schemas:
 - name: Accepted
   property_count: 1
   slug: immix-accepted
+- name: AccountAddressRow
+  property_count: 13
+  slug: immix-account-address-row
+- name: DeclareAccountAddressBodyChain
+  property_count: 0
+  slug: immix-account-addresses-declare-account-address-body-chain
+- name: ListAccountAddressesResponse
+  property_count: 7
+  slug: immix-account-addresses-list-account-addresses-response
+- name: ListAccountBalancesResponse
+  property_count: 7
+  slug: immix-account-balances-list-account-balances-response
+- name: AccountRow
+  property_count: 17
+  slug: immix-account-row
+- name: ClassifyAccountBodyLocation
+  property_count: 0
+  slug: immix-accounts-classify-account-body-location
+- name: ClassifyAccountBodyOwnership
+  property_count: 0
+  slug: immix-accounts-classify-account-body-ownership
+- name: ClassifyAccountBodyPurpose
+  property_count: 0
+  slug: immix-accounts-classify-account-body-purpose
+- name: FreezeAccountBodyReason
+  property_count: 0
+  slug: immix-accounts-freeze-account-body-reason
+- name: ListAccountsResponse
+  property_count: 7
+  slug: immix-accounts-list-accounts-response
+- name: AlgoConfigRow
+  property_count: 16
+  slug: immix-algo-config-row
+- name: AlgoInstanceRow
+  property_count: 18
+  slug: immix-algo-instance-row
+- name: HaltAlgosResponse
+  property_count: 8
+  slug: immix-algos-halt-algos-response
+- name: ListInstanceConfigsAlgosResponse
+  property_count: 6
+  slug: immix-algos-list-instance-configs-algos-response
+- name: ListInstanceOrdersAlgosResponse
+  property_count: 6
+  slug: immix-algos-list-instance-orders-algos-response
+- name: ListVersionsAlgosResponse
+  property_count: 6
+  slug: immix-algos-list-versions-algos-response
+- name: ListAssetPoliciesResponse
+  property_count: 7
+  slug: immix-asset-policies-list-asset-policies-response
+- name: AssetPolicyRow
+  property_count: 13
+  slug: immix-asset-policy-row
+- name: ListChainPoliciesResponse
+  property_count: 7
+  slug: immix-chain-policies-list-chain-policies-response
+- name: ChainPolicyRow
+  property_count: 15
+  slug: immix-chain-policy-row
 - name: CredentialRow
   property_count: 34
   slug: immix-credential-row
+- name: AssetPage
+  property_count: 5
+  slug: immix-data-asset-page
+- name: Asset
+  property_count: 4
+  slug: immix-data-asset
 - name: Instrument
   property_count: 34
   slug: immix-data-instrument
+- name: VenuePage
+  property_count: 5
+  slug: immix-data-venue-page
+- name: Venue
+  property_count: 4
+  slug: immix-data-venue
+- name: GetExecutionsResponse
+  property_count: 20
+  slug: immix-executions-get-executions-response
+- name: ListExecutionsResponse
+  property_count: 7
+  slug: immix-executions-list-executions-response
 - name: LeadSubmission
   property_count: 4
   slug: immix-lead-submission
+- name: Me
+  property_count: 11
+  slug: immix-me
+- name: OperationRecord
+  property_count: 7
+  slug: immix-operation-record
 - name: CancelOrdersResponse
   property_count: 40
   slug: immix-orders-cancel-orders-response
@@ -316,9 +409,39 @@ json_schemas:
 - name: SubmitOrdersResponse
   property_count: 40
   slug: immix-orders-submit-orders-response
+- name: PortfolioRow
+  property_count: 7
+  slug: immix-portfolio-row
+- name: ListPortfoliosResponse
+  property_count: 7
+  slug: immix-portfolios-list-portfolios-response
+- name: SubmitAssetPolicyBody
+  property_count: 7
+  slug: immix-submit-asset-policy-body
+- name: SubmitChainPolicyBody
+  property_count: 9
+  slug: immix-submit-chain-policy-body
 - name: TradingPolicyRow
   property_count: 18
   slug: immix-trading-policy-row
+- name: UpsertPortfolioBody
+  property_count: 3
+  slug: immix-upsert-portfolio-body
+- name: UpsertUserBody
+  property_count: 7
+  slug: immix-upsert-user-body
+- name: UserRow
+  property_count: 16
+  slug: immix-user-row
+- name: GetMyOrgsUsersResponse
+  property_count: 6
+  slug: immix-users-get-my-orgs-users-response
+- name: ListUsersResponse
+  property_count: 7
+  slug: immix-users-list-users-response
+- name: ReinviteUserBodyPreset
+  property_count: 0
+  slug: immix-users-reinvite-user-body-preset
 jsonld:
 - class_count: 120
   name: Immix Context
@@ -329,17 +452,17 @@ modified: '2026-10-29'
 name: IMMIX
 nav: Providers
 network: true
-overview: 'IMMIX publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account addresses API, Account balances API, Accounts API, and 14 more. Tagged areas include Company, Fintech, Stablecoins, Foreign Exchange, and Artificial Intelligence.
+overview: 'IMMIX publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account addresses API, Account balances API, Accounts API, and 14 more. Tagged areas include Company, Fintech, Stablecoins, Foreign Exchange, and Artificial Intelligence.
 
 
   The IMMIX catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IMMIX''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 28 more developer resources.'
-random_paper: 20
+  IMMIX''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 29 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Immix Rate Limits
+  name: IMMIX Rate Limits
   slug: immix-rate-limits
 rules:
 - authorship: generated
@@ -355,35 +478,52 @@ rules:
     warn: 4
   slug: immix-rules
 scopes:
-- name: Immix Scopes
+- name: IMMIX Scopes
   scope_count: 0
   slug: immix-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.3
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.2
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 64.3
-    developer_ergonomics: 44.5
-    discoverability: 74.1
-    operational_transparency: 21.1
+    contract_quality: 72.1
+    developer_ergonomics: 63.6
+    discoverability: 85.7
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.6
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,24 +540,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/immix/immix-2026-11-03T133712.png
 security:
 - kind: authentication
-  name: Immix Authentication
+  name: IMMIX Authentication
   slug: immix-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Immix Domain Security
+  name: IMMIX Domain Security
   slug: immix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Immix Vulnerability Disclosure
+  name: IMMIX Vulnerability Disclosure
   slug: immix-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

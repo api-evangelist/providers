@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 0
-  name: Amazon Mediapackage Agentic Access
-  operation_count: 19
+- acting_count: 37
+  human_in_the_loop: 2
+  name: Amazon MediaPackage Agentic Access
+  operation_count: 60
   slug: amazon-mediapackage-agentic-access
-  summary_line: 19 operations · 12 acting
-api_count: 1
+  summary_line: 60 operations · 37 acting · 2 human-in-the-loop
+api_count: 10
 apis:
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
@@ -68,7 +72,37 @@ apis:
   description: The Tags API from Amazon MediaPackage — 2 operation(s) for tags.
   name: Amazon MediaPackage Tags API
   slug: amazon-mediapackage-tags-api
-artifact_total: 260
+- baseURL: http://mediapackage.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Mediapackage Assets API from Amazon MediaPackage — 2 operation(s) for mediapackage assets.
+  name: Amazon MediaPackage Mediapackage Assets API
+  slug: amazon-mediapackage-assets-api
+- baseURL: http://mediapackage.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Mediapackage Channelgroup API from Amazon MediaPackage — 2 operation(s) for mediapackage channelgroup.
+  name: Amazon MediaPackage Mediapackage Channelgroup API
+  slug: amazon-mediapackage-channelgroup-api
+- baseURL: http://mediapackage.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Mediapackage Operations API from Amazon MediaPackage — 2 operation(s) for mediapackage operations.
+  name: Amazon MediaPackage Mediapackage Operations API
+  slug: amazon-mediapackage-operations-api
+- baseURL: http://mediapackage.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Mediapackage Packaging Configurations API from Amazon MediaPackage — 2 operation(s) for mediapackage packaging configurations.
+  name: Amazon MediaPackage Mediapackage Packaging Configurations API
+  slug: amazon-mediapackage-packaging-configurations-api
+- baseURL: http://mediapackage.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Mediapackage Packaging Groups API from Amazon MediaPackage — 2 operation(s) for mediapackage packaging groups.
+  name: Amazon MediaPackage Mediapackage Packaging Groups API
+  slug: amazon-mediapackage-packaging-groups-api
+- baseURL: http://mediapackage.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Mediapackage Policy API from Amazon MediaPackage — 2 operation(s) for mediapackage policy.
+  name: Amazon MediaPackage Mediapackage Policy API
+  slug: amazon-mediapackage-policy-api
+artifact_total: 324
 collections:
 - collection_type: postman
   name: AWS Elemental MediaPackage Channels API
@@ -95,6 +129,125 @@ collections:
   name: AWS Elemental MediaPackage Channels Tags API
   slug: open-amazon-mediapackage-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/conventions/amazon-mediapackage-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-mediapackage-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/conventions/amazon-mediapackage-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mediapackage-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/lifecycle/amazon-mediapackage-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-mediapackage-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/rules/amazon-mediapackage-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediapackage-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/rules/amazon-mediapackage-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediapackage-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/rules/amazon-mediapackage-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediapackage-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/json-ld/amazon-mediapackage-mediapackage-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediapackage-mediapackage-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/json-ld/amazon-mediapackage-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediapackage-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/vocabulary/amazon-mediapackage-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mediapackage-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/data-model/amazon-mediapackage-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mediapackage-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/errors/amazon-mediapackage-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mediapackage-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediapackage/conformance/amazon-mediapackage-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mediapackage-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediapackage/llms/amazon-mediapackage-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mediapackage-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-mediapackage/well-known/amazon-mediapackage-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mediapackage-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediapackage/well-known/amazon-mediapackage-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mediapackage-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediapackage/hosts/amazon-mediapackage-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mediapackage-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediapackage/vendors/amazon-mediapackage-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mediapackage-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediapackage/packages/amazon-mediapackage-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-mediapackage-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediapackage/packages/amazon-mediapackage-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-mediapackage-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/media-services/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-mediapackage/plans/amazon-mediapackage-plans-pricing.yml
   title: ''
@@ -202,6 +355,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mediapackage-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mediapackage/terms/amazon-mediapackage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mediapackage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediapackage/privacy/amazon-mediapackage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-mediapackage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediapackage/eligibility/amazon-mediapackage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-mediapackage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-mediapackage/ai-preferences/amazon-mediapackage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-mediapackage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mediapackage/data-license/amazon-mediapackage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-mediapackage-data-license.yml
 created: '2026-03-16'
 description: AWS Elemental MediaPackage is a video origination and just-in-time packaging service that reliably prepares and protects video for delivery over the internet, creating multiple output formats from a single video input.
 examples:
@@ -447,13 +625,181 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Mediapackage Finops
+  name: Amazon MediaPackage Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-mediapackage-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mediapackage.png
 json_schemas:
+- name: ConfigureLogsResponse
+  property_count: 8
+  slug: amazon-mediapackage-configure-logs-response
+- name: CreateAssetRequest
+  property_count: 6
+  slug: amazon-mediapackage-create-asset-request
+- name: CreateAssetResponse
+  property_count: 9
+  slug: amazon-mediapackage-create-asset-response
+- name: CreateChannelGroupRequest
+  property_count: 4
+  slug: amazon-mediapackage-create-channel-group-request
+- name: CreateChannelGroupResponse
+  property_count: 8
+  slug: amazon-mediapackage-create-channel-group-response
+- name: CreateHarvestJobResponse
+  property_count: 9
+  slug: amazon-mediapackage-create-harvest-job-response
+- name: CreateOriginEndpointResponse
+  property_count: 17
+  slug: amazon-mediapackage-create-origin-endpoint-response
+- name: CreatePackagingConfigurationRequest
+  property_count: 7
+  slug: amazon-mediapackage-create-packaging-configuration-request
+- name: CreatePackagingConfigurationResponse
+  property_count: 9
+  slug: amazon-mediapackage-create-packaging-configuration-response
+- name: CreatePackagingGroupRequest
+  property_count: 4
+  slug: amazon-mediapackage-create-packaging-group-request
+- name: CreatePackagingGroupResponse
+  property_count: 7
+  slug: amazon-mediapackage-create-packaging-group-response
+- name: DeleteAssetRequest
+  property_count: 1
+  slug: amazon-mediapackage-delete-asset-request
+- name: DeleteOriginEndpointPolicyRequest
+  property_count: 3
+  slug: amazon-mediapackage-delete-origin-endpoint-policy-request
+- name: DeletePackagingConfigurationRequest
+  property_count: 1
+  slug: amazon-mediapackage-delete-packaging-configuration-request
+- name: DescribeAssetResponse
+  property_count: 9
+  slug: amazon-mediapackage-describe-asset-response
+- name: DescribeHarvestJobResponse
+  property_count: 9
+  slug: amazon-mediapackage-describe-harvest-job-response
+- name: DescribePackagingConfigurationResponse
+  property_count: 9
+  slug: amazon-mediapackage-describe-packaging-configuration-response
+- name: DescribePackagingGroupResponse
+  property_count: 8
+  slug: amazon-mediapackage-describe-packaging-group-response
+- name: GetChannelGroupResponse
+  property_count: 8
+  slug: amazon-mediapackage-get-channel-group-response
+- name: GetChannelPolicyResponse
+  property_count: 3
+  slug: amazon-mediapackage-get-channel-policy-response
+- name: GetChannelResponse
+  property_count: 16
+  slug: amazon-mediapackage-get-channel-response
+- name: GetHarvestJobResponse
+  property_count: 15
+  slug: amazon-mediapackage-get-harvest-job-response
+- name: GetOriginEndpointPolicyRequest
+  property_count: 3
+  slug: amazon-mediapackage-get-origin-endpoint-policy-request
+- name: GetOriginEndpointPolicyResponse
+  property_count: 5
+  slug: amazon-mediapackage-get-origin-endpoint-policy-response
+- name: GetOriginEndpointResponse
+  property_count: 20
+  slug: amazon-mediapackage-get-origin-endpoint-response
+- name: ListAssetsRequest
+  property_count: 3
+  slug: amazon-mediapackage-list-assets-request
+- name: ListAssetsResponse
+  property_count: 2
+  slug: amazon-mediapackage-list-assets-response
+- name: ListChannelGroupsResponse
+  property_count: 2
+  slug: amazon-mediapackage-list-channel-groups-response
+- name: ListPackagingConfigurationsRequest
+  property_count: 3
+  slug: amazon-mediapackage-list-packaging-configurations-request
+- name: ListPackagingConfigurationsResponse
+  property_count: 2
+  slug: amazon-mediapackage-list-packaging-configurations-response
+- name: ListPackagingGroupsRequest
+  property_count: 2
+  slug: amazon-mediapackage-list-packaging-groups-request
+- name: ListPackagingGroupsResponse
+  property_count: 2
+  slug: amazon-mediapackage-list-packaging-groups-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-mediapackage-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-mediapackage-list-tags-for-resource-response
+- name: Mediapackagev2CreateChannelRequest
+  property_count: 10
+  slug: amazon-mediapackage-mediapackagev2-create-channel-request
+- name: Mediapackagev2CreateChannelResponse
+  property_count: 15
+  slug: amazon-mediapackage-mediapackagev2-create-channel-response
+- name: Mediapackagev2CreateHarvestJobRequest
+  property_count: 10
+  slug: amazon-mediapackage-mediapackagev2-create-harvest-job-request
+- name: Mediapackagev2CreateHarvestJobResponse
+  property_count: 15
+  slug: amazon-mediapackage-mediapackagev2-create-harvest-job-response
+- name: Mediapackagev2CreateOriginEndpointRequest
+  property_count: 16
+  slug: amazon-mediapackage-mediapackagev2-create-origin-endpoint-request
+- name: Mediapackagev2CreateOriginEndpointResponse
+  property_count: 19
+  slug: amazon-mediapackage-mediapackagev2-create-origin-endpoint-response
+- name: Mediapackagev2ListHarvestJobsRequest
+  property_count: 6
+  slug: amazon-mediapackage-mediapackagev2-list-harvest-jobs-request
+- name: Mediapackagev2UpdateChannelRequest
+  property_count: 7
+  slug: amazon-mediapackage-mediapackagev2-update-channel-request
+- name: Mediapackagev2UpdateChannelResponse
+  property_count: 15
+  slug: amazon-mediapackage-mediapackagev2-update-channel-response
+- name: Mediapackagev2UpdateOriginEndpointRequest
+  property_count: 15
+  slug: amazon-mediapackage-mediapackagev2-update-origin-endpoint-request
+- name: Mediapackagev2UpdateOriginEndpointResponse
+  property_count: 19
+  slug: amazon-mediapackage-mediapackagev2-update-origin-endpoint-response
+- name: PutChannelPolicyRequest
+  property_count: 3
+  slug: amazon-mediapackage-put-channel-policy-request
+- name: PutOriginEndpointPolicyRequest
+  property_count: 5
+  slug: amazon-mediapackage-put-origin-endpoint-policy-request
+- name: ResetChannelStateRequest
+  property_count: 2
+  slug: amazon-mediapackage-reset-channel-state-request
+- name: ResetChannelStateResponse
+  property_count: 4
+  slug: amazon-mediapackage-reset-channel-state-response
+- name: ResetOriginEndpointStateRequest
+  property_count: 3
+  slug: amazon-mediapackage-reset-origin-endpoint-state-request
+- name: ResetOriginEndpointStateResponse
+  property_count: 5
+  slug: amazon-mediapackage-reset-origin-endpoint-state-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-mediapackage-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-mediapackage-untag-resource-request
+- name: UpdateChannelGroupRequest
+  property_count: 3
+  slug: amazon-mediapackage-update-channel-group-request
+- name: UpdateChannelGroupResponse
+  property_count: 8
+  slug: amazon-mediapackage-update-channel-group-response
+- name: UpdatePackagingGroupResponse
+  property_count: 8
+  slug: amazon-mediapackage-update-packaging-group-response
 - name: AdMarkers
   property_count: 0
   slug: mediapackage-api-ad-markers
@@ -912,6 +1258,10 @@ json_structures:
   property_count: 0
   slug: mediapackage-api-utc-timing-structure
 jsonld:
+- class_count: 120
+  name: Amazon Mediapackage Context
+  property_count: 134
+  slug: amazon-mediapackage-context
 - class_count: 79
   name: Amazon Mediapackage Mediapackage Api Context
   property_count: 73
@@ -921,21 +1271,21 @@ modified: '2026-09-16'
 name: Amazon MediaPackage
 nav: Providers
 network: true
-overview: 'Amazon MediaPackage publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Harvest Jobs API, Origin Endpoints API, and 1 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
+overview: 'Amazon MediaPackage is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Channels API, Harvest Jobs API, Origin Endpoints API, and 7 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
 
 
-  The Amazon MediaPackage catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MediaPackage catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaPackage''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MediaPackage''s developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 47 more developer resources.'
 plans:
-- name: Amazon Mediapackage Plans Pricing
+- name: Amazon MediaPackage Plans Pricing
   plan_count: 4
   slug: amazon-mediapackage-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Amazon Mediapackage Rate Limits
+  name: Amazon MediaPackage Rate Limits
   slug: amazon-mediapackage-rate-limits
 rules:
 - authorship: generated
@@ -950,6 +1300,18 @@ rules:
     warn: 4
   slug: amazon-mediapackage-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon MediaPackage API Rules
+  rule_count: 59
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 7
+  slug: amazon-mediapackage-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -962,39 +1324,58 @@ rules:
     warn: 13
   slug: amazon-mediapackage-spectral-rules
 score:
-  band: strong
-  composite: 61.3
+  band: exemplar
+  composite: 74.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.09
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.0
+    artifact_dirs: 44
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 60.5
-    developer_ergonomics: 58.3
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 61.3
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 84.0
+    developer_ergonomics: 65.5
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 74.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 90.9
+      total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1002,19 +1383,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-mediapackage/amazon-mediapackage-2026-06-20T171746.png
 security:
 - kind: authentication
-  name: Amazon Mediapackage Authentication
+  name: Amazon MediaPackage Authentication
   slug: amazon-mediapackage-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Mediapackage Domain Security
+  name: Amazon MediaPackage Domain Security
   slug: amazon-mediapackage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Mediapackage Vulnerability Disclosure
+  name: Amazon MediaPackage Vulnerability Disclosure
   slug: amazon-mediapackage-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Mediapackage Trust Center
+  name: Amazon MediaPackage Trust Center
   slug: amazon-mediapackage-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-mediapackage

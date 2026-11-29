@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 12.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Virtual Assistant International services (no public machine‑readable contract found)
@@ -44,6 +48,11 @@ apis:
   slug: virtual-assistant-international-api
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/virtualassistantinternational-com/mcp/virtualassistantinternational-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/virtualassistantinternational-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/virtualassistantinternational-com/llms/virtualassistantinternational-com-llms.txt
   title: ''
@@ -97,6 +106,31 @@ common:
   title: ''
   type: Website
   url: https://virtualassistantinternational.com/
+- group: commercial
+  href: https://artifacts.apis.io/virtualassistantinternational-com/terms/virtualassistantinternational-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/virtualassistantinternational-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/virtualassistantinternational-com/privacy/virtualassistantinternational-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virtualassistantinternational-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/virtualassistantinternational-com/eligibility/virtualassistantinternational-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/virtualassistantinternational-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/virtualassistantinternational-com/ai-preferences/virtualassistantinternational-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/virtualassistantinternational-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/virtualassistantinternational-com/data-license/virtualassistantinternational-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/virtualassistantinternational-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation pages are public but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found.
@@ -116,25 +150,36 @@ network: true
 overview: 'virtualassistantinternational-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Virtual Assistant, Remote Work, and Netherlands.
 
 
-  virtualassistantinternational-com''s developer surface includes support, pricing, documentation, getting-started guide, and 8 more developer resources.'
-random_paper: 21
+  virtualassistantinternational-com''s developer surface includes support, pricing, documentation, getting-started guide, and 14 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 11.3
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 19.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.82
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 64.3
+    developer_ergonomics: 26.2
+    discoverability: 66.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -150,18 +195,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.6
+  previous_composite: 18.8
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -169,7 +214,7 @@ score:
 screenshot: https://apis.io/screenshots/virtualassistantinternational-com/virtualassistantinternational-com-2026-11-03T145832.png
 security:
 - kind: domain-security
-  name: Virtualassistantinternational Com Domain Security
+  name: virtualassistantinternational-com Domain Security
   slug: virtualassistantinternational-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: virtualassistantinternational-com

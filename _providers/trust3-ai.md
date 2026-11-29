@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Trust3 API server is the public AI Governance API edge of the Trust3 control plane. AI Assets Collectors running in the customer data plane authenticate every request with a Trust3 API key (AI_GOV
@@ -143,6 +147,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/trust3-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/trust3-ai/terms/trust3-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trust3-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trust3-ai/privacy/trust3-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trust3-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trust3-ai/compliance/trust3-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trust3-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/trust3-ai/eligibility/trust3-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trust3-ai-eligibility.yml
 created: '2026-07-17'
 description: 'Trust3 AI is the agent-first trust layer for the enterprise, founded by the creators of Apache Ranger and Apache Atlas (the team behind Privacera). The platform discovers every AI agent running across platforms like Databricks and Microsoft Copilot Studio, scores each one with a 1.0-10.0 Trust Score, evaluates agents against policy packs for NERC CIP, the EU AI Act, FERC, and internal AI governance, and gates new agents through structured approval workflows - with MCP and A2A protocol-layer security and the GIA governance assistant built in. Programmatic access uses scoped API keys: AI Assets Collectors authenticate to the Trust3 API server with a Trust3 API key, and external AI clients connect to the hosted MCP server at api.na.trust3ai.com/mcp with an MCP (read) scoped key. Backed by Insight Partners, Sapphire Ventures, Battery Ventures, Accel, Cervin Ventures, and Point72 Ventures ($63.5M raised).'
 image: https://trust3.ai/wp-content/uploads/2026/05/cropped-T3-mark_indigo-1-192x192.png
@@ -158,13 +182,24 @@ network: true
 overview: 'Trust3 AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Governance, AI Agents, and Agent Security.
 
 
-  Trust3 AI''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, support, authentication, changelog, and 15 more developer resources.'
-random_paper: 12
+  Trust3 AI''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, support, authentication, changelog, and 19 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 32.1
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 32.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.74
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 32.1
+    operational_transparency: 19.0
+  previous_composite: 33.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -187,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,15 +233,15 @@ score:
 screenshot: https://apis.io/screenshots/trust3-ai/trust3-ai-2026-09-02T164416.png
 security:
 - kind: authentication
-  name: Trust3 Ai Authentication
+  name: Trust3 AI Authentication
   slug: trust3-ai-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Trust3 Ai Domain Security
+  name: Trust3 AI Domain Security
   slug: trust3-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Trust3 Ai Trust Center
+  name: Trust3 AI Trust Center
   slug: trust3-ai-trust-center
   summary_line: SOC 2 Type II
 slug: trust3-ai

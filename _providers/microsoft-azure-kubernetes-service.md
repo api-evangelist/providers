@@ -18,38 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
-  human_in_the_loop: 3
-  name: Microsoft Azure Kubernetes Service Agentic Access
-  operation_count: 24
+- acting_count: 73
+  human_in_the_loop: 6
+  name: Azure Kubernetes Service Agentic Access
+  operation_count: 130
   slug: microsoft-azure-kubernetes-service-agentic-access
-  summary_line: 24 operations · 16 acting · 3 human-in-the-loop
-api_count: 1
+  summary_line: 130 operations · 73 acting · 6 human-in-the-loop
+api_count: 4
 apis:
 - description: REST API for managing planned maintenance configurations, used to configure when updates can be deployed to an AKS managed cluster.
   name: Azure Kubernetes Service Maintenance Configurations API
@@ -68,7 +72,386 @@ apis:
   slug: azure-kubernetes-service-kubectl-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: Operations for managing agent pools (node pools) within AKS clusters
+  description: The AutoUpgradeProfileOperations API from Azure Kubernetes Service — 1 operation(s) for autoupgradeprofileoperations.
+  name: Azure Kubernetes Service Auto Upgrade Profile Operations API
+  phrasing_intents:
+  - id: AutoUpgradeProfileOperations_GenerateUpdateRun
+    intent: Generate an update run for an auto upgrade profile
+    question: How do I kick off an update run for an auto upgrade profile?
+  phrasing_ops: 1
+  slug: microsoft-azure-kubernetes-service-autoupgradeprofileoperations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The AutoUpgradeProfiles API from Azure Kubernetes Service — 2 operation(s) for autoupgradeprofiles.
+  name: Azure Kubernetes Service Auto Upgrade Profiles API
+  phrasing_intents:
+  - id: AutoUpgradeProfiles_ListByFleet
+    intent: List auto upgrade profiles for a fleet
+    question: Which auto upgrade profiles are configured for my Kubernetes fleet?
+  - id: AutoUpgradeProfiles_Get
+    intent: Get an auto upgrade profile
+    question: What settings does one auto upgrade profile for my fleet have?
+  - id: AutoUpgradeProfiles_CreateOrUpdate
+    intent: Create or update an auto upgrade profile
+    question: How do I set up automatic upgrades for my fleet?
+  - id: AutoUpgradeProfiles_Delete
+    intent: Delete an auto upgrade profile
+    question: How do I remove an auto upgrade profile from my fleet?
+  phrasing_ops: 4
+  slug: microsoft-azure-kubernetes-service-autoupgradeprofiles-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ClusterMeshProfiles API from Azure Kubernetes Service — 3 operation(s) for clustermeshprofiles.
+  name: Azure Kubernetes Service Cluster Mesh Profiles API
+  phrasing_intents:
+  - id: ClusterMeshProfiles_ListByFleet
+    intent: List cluster mesh profiles in a fleet
+    question: Which cluster mesh profiles are configured for my fleet?
+  - id: ClusterMeshProfiles_Get
+    intent: Get a cluster mesh profile
+    question: What settings does a specific cluster mesh profile hold?
+  - id: ClusterMeshProfiles_CreateOrUpdate
+    intent: Create or update a cluster mesh profile
+    question: How do I create a cluster mesh profile for my fleet?
+  - id: ClusterMeshProfiles_Delete
+    intent: Delete a cluster mesh profile
+    question: Can I delete a cluster mesh profile from a fleet?
+  - id: ClusterMeshProfiles_Apply
+    intent: Apply a cluster mesh profile to fleet members
+    question: How do I apply a cluster mesh profile to selected fleet members?
+  phrasing_ops: 5
+  slug: microsoft-azure-kubernetes-service-clustermeshprofiles-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DeploymentSafeguards API from Azure Kubernetes Service — 2 operation(s) for deploymentsafeguards.
+  name: Azure Kubernetes Service Deployment Safeguards API
+  phrasing_intents:
+  - id: DeploymentSafeguards_List
+    intent: List deployment safeguards on a resource
+    question: Which deployment safeguards are configured on my AKS resource?
+  - id: DeploymentSafeguards_Get
+    intent: Get the default deployment safeguard
+    question: What does the default deployment safeguard on my resource look like?
+  - id: DeploymentSafeguards_Create
+    intent: Create or update the default deployment safeguard
+    question: How do I turn on deployment safeguards for a cluster?
+  - id: DeploymentSafeguards_Delete
+    intent: Delete the default deployment safeguard
+    question: Can I remove deployment safeguards from a resource?
+  phrasing_ops: 4
+  slug: microsoft-azure-kubernetes-service-deploymentsafeguards-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The FleetManagedNamespaces API from Azure Kubernetes Service — 2 operation(s) for fleetmanagednamespaces.
+  name: Azure Kubernetes Service Fleet Managed Namespaces API
+  phrasing_intents:
+  - id: FleetManagedNamespaces_ListByFleet
+    intent: List managed namespaces in a fleet
+    question: Which managed namespaces are registered in my Kubernetes Fleet?
+  - id: FleetManagedNamespaces_Get
+    intent: Get a fleet-managed namespace
+    question: What are the details of one managed namespace in my fleet?
+  - id: FleetManagedNamespaces_CreateOrUpdate
+    intent: Create or replace a fleet-managed namespace
+    question: How do I register a new namespace with my Kubernetes Fleet?
+  - id: FleetManagedNamespaces_Update
+    intent: Update a fleet-managed namespace
+    question: Can I change the tags on a managed namespace in my fleet?
+  - id: FleetManagedNamespaces_Delete
+    intent: Delete a fleet-managed namespace
+    question: Can I remove a namespace from my Kubernetes Fleet?
+  phrasing_ops: 5
+  slug: microsoft-azure-kubernetes-service-fleetmanagednamespaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The FleetMembers API from Azure Kubernetes Service — 2 operation(s) for fleetmembers.
+  name: Azure Kubernetes Service Fleet Members API
+  phrasing_intents:
+  - id: FleetMembers_ListByFleet
+    intent: List members of an AKS fleet
+    question: Which Kubernetes clusters are members of my AKS fleet?
+  - id: FleetMembers_Get
+    intent: Get a member of an AKS fleet
+    question: What is the status of one cluster member in my fleet?
+  - id: FleetMembers_Create
+    intent: Add a cluster to an AKS fleet
+    question: How do I add an existing Kubernetes cluster to an AKS fleet?
+  - id: FleetMembers_Update
+    intent: Update a fleet member's properties
+    question: Can I change the properties of a cluster already in an AKS fleet?
+  - id: FleetMembers_Delete
+    intent: Remove a cluster from an AKS fleet
+    question: How do I detach a cluster from an AKS fleet?
+  phrasing_ops: 5
+  slug: microsoft-azure-kubernetes-service-fleetmembers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Fleets API from Azure Kubernetes Service — 4 operation(s) for fleets.
+  name: Azure Kubernetes Service Fleets API
+  phrasing_intents:
+  - id: Fleets_ListBySubscription
+    intent: List Kubernetes Fleets in a subscription
+    question: Which Kubernetes Fleets exist across my whole subscription?
+  - id: Fleets_ListByResourceGroup
+    intent: List Kubernetes Fleets in a resource group
+    question: What fleets live in one resource group?
+  - id: Fleets_Get
+    intent: Get a Kubernetes Fleet
+    question: How do I look up one fleet's details?
+  - id: Fleets_CreateOrUpdate
+    intent: Create or update a Kubernetes Fleet
+    question: How do I create a fleet to manage several clusters?
+  - id: Fleets_Update
+    intent: Update a Kubernetes Fleet
+    question: Can I change the tags on an existing fleet?
+  - id: Fleets_Delete
+    intent: Delete a Kubernetes Fleet
+    question: How do I delete a fleet I no longer manage?
+  - id: Fleets_ListCredentials
+    intent: List a fleet's user credentials
+    question: How do I get the user credentials for a fleet?
+  phrasing_ops: 7
+  slug: microsoft-azure-kubernetes-service-fleets-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The FleetUpdateStrategies API from Azure Kubernetes Service — 2 operation(s) for fleetupdatestrategies.
+  name: Azure Kubernetes Service Fleet Update Strategies API
+  phrasing_intents:
+  - id: FleetUpdateStrategies_ListByFleet
+    intent: List update strategies for a fleet
+    question: Which update strategies are configured on my AKS fleet?
+  - id: FleetUpdateStrategies_Get
+    intent: Get a fleet update strategy
+    question: What update strategy does my fleet use?
+  - id: FleetUpdateStrategies_CreateOrUpdate
+    intent: Create or update a fleet update strategy
+    question: How do I set an update strategy for a fleet?
+  - id: FleetUpdateStrategies_Delete
+    intent: Delete a fleet update strategy
+    question: Can I remove an update strategy from a fleet?
+  phrasing_ops: 4
+  slug: microsoft-azure-kubernetes-service-fleetupdatestrategies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Gates API from Azure Kubernetes Service — 2 operation(s) for gates.
+  name: Azure Kubernetes Service Gates API
+  phrasing_intents:
+  - id: Gates_ListByFleet
+    intent: List gates in a Kubernetes Fleet
+    question: Which gates are configured in my Kubernetes Fleet?
+  - id: Gates_Get
+    intent: Get a gate in a Kubernetes Fleet
+    question: How do I read one gate's settings in a fleet?
+  - id: Gates_Update
+    intent: Update a gate in a Kubernetes Fleet
+    question: Can I change the settings of a gate in a fleet?
+  phrasing_ops: 3
+  slug: microsoft-azure-kubernetes-service-gates-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The IdentityBindings API from Azure Kubernetes Service — 2 operation(s) for identitybindings.
+  name: Azure Kubernetes Service Identity Bindings API
+  phrasing_intents:
+  - id: IdentityBindings_ListByManagedCluster
+    intent: List identity bindings on a managed cluster
+    question: Which identity bindings are configured on my AKS managed cluster?
+  - id: IdentityBindings_Get
+    intent: Get an identity binding on a managed cluster
+    question: What does a specific identity binding on my AKS cluster look like?
+  - id: IdentityBindings_CreateOrUpdate
+    intent: Create or update an identity binding on a managed cluster
+    question: How do I bind a user or service account to a managed cluster identity?
+  - id: IdentityBindings_Delete
+    intent: Delete an identity binding from a managed cluster
+    question: Can I remove an identity binding from my AKS cluster?
+  phrasing_ops: 4
+  slug: microsoft-azure-kubernetes-service-identitybindings-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Machines API from Azure Kubernetes Service — 2 operation(s) for machines.
+  name: Azure Kubernetes Service Machines API
+  phrasing_intents:
+  - id: Machines_List
+    intent: List machines in an AKS agent pool
+    question: Which VMs are running in my AKS agent pool?
+  - id: Machines_Get
+    intent: Get one machine in an AKS agent pool
+    question: How do I look up a single VM in an AKS agent pool by its host name?
+  phrasing_ops: 2
+  slug: microsoft-azure-kubernetes-service-machines-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The MaintenanceConfigurations API from Azure Kubernetes Service — 2 operation(s) for maintenanceconfigurations.
+  name: Azure Kubernetes Service Maintenance Configurations API
+  phrasing_intents:
+  - id: MaintenanceConfigurations_ListByManagedCluster
+    intent: List maintenance configurations for a cluster
+    question: Which maintenance windows are configured on my AKS cluster?
+  - id: MaintenanceConfigurations_Get
+    intent: Get a maintenance configuration
+    question: What does a specific maintenance configuration on my cluster contain?
+  - id: MaintenanceConfigurations_CreateOrUpdate
+    intent: Create or update a maintenance configuration
+    question: How do I schedule planned maintenance on my AKS cluster?
+  - id: MaintenanceConfigurations_Delete
+    intent: Delete a maintenance configuration
+    question: Can I remove a maintenance window from my cluster?
+  phrasing_ops: 4
+  slug: microsoft-azure-kubernetes-service-maintenanceconfigurations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ManagedClusters API from Azure Kubernetes Service — 24 operation(s) for managedclusters.
+  name: Azure Kubernetes Service Managed Clusters API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Container Service operations
+    question: What operations does the Container Service client support?
+  - id: ManagedClusters_ListKubernetesVersions
+    intent: List supported Kubernetes versions
+    question: Which Kubernetes versions can I deploy in a region?
+  - id: ManagedClusters_ListMeshRevisionProfiles
+    intent: List service mesh revision profiles
+    question: Which service mesh revision profiles are available in a region?
+  - id: ManagedClusters_GetMeshRevisionProfile
+    intent: Get a mesh revision profile
+    question: What revisions and upgrades does one mesh mode support?
+  - id: ManagedClusters_List
+    intent: List managed clusters in a subscription
+    question: Which AKS clusters exist in my subscription?
+  - id: ManagedClusters_ListByResourceGroup
+    intent: List managed clusters in a resource group
+    question: What AKS clusters are in one resource group?
+  - id: ManagedClusters_Get
+    intent: Get a managed cluster
+    question: How do I view the details of one AKS cluster?
+  - id: ManagedClusters_CreateOrUpdate
+    intent: Create or update a managed cluster
+    question: How do I create a new AKS cluster?
+  phrasing_ops: 27
+  slug: microsoft-azure-kubernetes-service-managedclusters-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ManagedNamespaces API from Azure Kubernetes Service — 3 operation(s) for managednamespaces.
+  name: Azure Kubernetes Service Managed Namespaces API
+  phrasing_intents:
+  - id: ManagedNamespaces_ListByManagedCluster
+    intent: List managed namespaces in an AKS cluster
+    question: Which managed namespaces exist in my AKS cluster?
+  - id: ManagedNamespaces_Get
+    intent: Get a managed namespace
+    question: What are the details of one managed namespace?
+  - id: ManagedNamespaces_CreateOrUpdate
+    intent: Create or update a managed namespace
+    question: How do I create a namespace managed by ARM for an AKS cluster?
+  - id: ManagedNamespaces_Update
+    intent: Update tags on a managed namespace
+    question: Can I change the tags on a managed namespace?
+  - id: ManagedNamespaces_Delete
+    intent: Delete a managed namespace
+    question: Can I delete a namespace managed by ARM from an AKS cluster?
+  - id: ManagedNamespaces_ListCredential
+    intent: List credentials for a managed namespace
+    question: How do I get the credentials for a namespace managed by ARM?
+  phrasing_ops: 6
+  slug: microsoft-azure-kubernetes-service-managednamespaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The privateLinkResources API from Azure Kubernetes Service — 1 operation(s) for privatelinkresources.
+  name: Azure Kubernetes Service Private Link Resources API
+  phrasing_intents:
+  - id: PrivateLinkResources_List
+    intent: List private link resources of an AKS cluster
+    question: Which private link resources are exposed by my AKS cluster?
+  phrasing_ops: 1
+  slug: microsoft-azure-kubernetes-service-privatelinkresources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The resolvePrivateLinkServiceId API from Azure Kubernetes Service — 1 operation(s) for resolveprivatelinkserviceid.
+  name: Azure Kubernetes Service Resolve Private Link Service ID API
+  phrasing_intents:
+  - id: ResolvePrivateLinkServiceId_POST
+    intent: Get a private link service ID for a managed cluster
+    question: How do I get the private link service ID for a managed cluster?
+  phrasing_ops: 1
+  slug: microsoft-azure-kubernetes-service-resolveprivatelinkserviceid-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Snapshots API from Azure Kubernetes Service — 3 operation(s) for snapshots.
+  name: Azure Kubernetes Service Snapshots API
+  phrasing_intents:
+  - id: Snapshots_List
+    intent: List AKS node pool snapshots in a subscription
+    question: Which node pool snapshots exist across my whole subscription?
+  - id: Snapshots_ListByResourceGroup
+    intent: List AKS node pool snapshots in a resource group
+    question: What node pool snapshots live in one resource group?
+  - id: Snapshots_Get
+    intent: Get an AKS node pool snapshot
+    question: How do I look up one AKS node pool snapshot by name?
+  - id: Snapshots_CreateOrUpdate
+    intent: Create or update an AKS node pool snapshot
+    question: How do I create a new snapshot of an AKS node pool?
+  - id: Snapshots_UpdateTags
+    intent: Update tags on an AKS node pool snapshot
+    question: How do I retag an AKS node pool snapshot?
+  - id: Snapshots_Delete
+    intent: Delete an AKS node pool snapshot
+    question: How do I delete an AKS node pool snapshot?
+  phrasing_ops: 6
+  slug: microsoft-azure-kubernetes-service-snapshots-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The TrustedAccess API from Azure Kubernetes Service — 3 operation(s) for trustedaccess.
+  name: Azure Kubernetes Service Trusted Access API
+  phrasing_intents:
+  - id: TrustedAccessRoles_List
+    intent: List trusted access roles for a region
+    question: Which trusted access roles can I bind to my AKS cluster in a region?
+  - id: TrustedAccessRoleBindings_List
+    intent: List trusted access role bindings on a cluster
+    question: Which trusted access role bindings are set on my AKS cluster?
+  - id: TrustedAccessRoleBindings_Get
+    intent: Get a trusted access role binding
+    question: What role and scope does a specific trusted access role binding have?
+  - id: TrustedAccessRoleBindings_CreateOrUpdate
+    intent: Create or update a trusted access role binding
+    question: How do I bind a trusted access role to my AKS cluster?
+  - id: TrustedAccessRoleBindings_Delete
+    intent: Delete a trusted access role binding
+    question: Can I remove a trusted access role binding from my AKS cluster?
+  phrasing_ops: 5
+  slug: microsoft-azure-kubernetes-service-trustedaccess-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The UpdateRuns API from Azure Kubernetes Service — 5 operation(s) for updateruns.
+  name: Azure Kubernetes Service Update Runs API
+  phrasing_intents:
+  - id: UpdateRuns_ListByFleet
+    intent: List update runs in a fleet
+    question: Which update runs have been run in my fleet?
+  - id: UpdateRuns_Get
+    intent: Get an update run
+    question: What state is a particular update run in?
+  - id: UpdateRuns_CreateOrUpdate
+    intent: Create or update an update run
+    question: How do I create an update run for a fleet?
+  - id: UpdateRuns_Delete
+    intent: Delete an update run
+    question: Can I delete an update run from a fleet?
+  - id: UpdateRuns_Skip
+    intent: Skip targets in an update run
+    question: Can I skip a stage or group in an update run?
+  - id: UpdateRuns_Start
+    intent: Start an update run
+    question: How do I kick off an update run?
+  - id: UpdateRuns_Stop
+    intent: Stop an update run
+    question: Can I stop an update run that is in progress?
+  phrasing_ops: 7
+  slug: microsoft-azure-kubernetes-service-updateruns-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Agent Pools API from Azure Kubernetes Service — 7 operation(s) for agent pools.
   name: Azure Kubernetes Service Agent Pools API
   phrasing_intents:
   - id: AgentPools_List
@@ -83,20 +466,49 @@ apis:
   - id: AgentPools_Delete
     intent: Delete a node pool from an AKS cluster
     question: How do I remove an entire node pool from my cluster?
-  - id: AgentPools_GetUpgradeProfile
-    intent: Check available upgrades for a node pool
-    question: Is there an upgrade available for one of my AKS node pools?
-  - id: AgentPools_GetAvailableAgentPoolVersions
-    intent: List supported Kubernetes versions for a node pool
-    question: Which Kubernetes versions are supported for a given agent pool?
-  - id: AgentPools_UpgradeNodeImageVersion
-    intent: Upgrade a node pool to the latest node image
-    question: How do I patch my AKS nodes to the newest OS node image?
   - id: AgentPools_AbortLatestOperation
     intent: Cancel the running operation on a node pool
     question: Can I stop a node pool upgrade or scale operation that is still running?
-  phrasing_ops: 9
+  - id: AgentPools_DeleteMachines
+    intent: Delete specific machines from a node pool
+    question: Can I remove individual bad nodes from a pool instead of the whole pool?
+  - id: AgentPools_UpgradeNodeImageVersion
+    intent: Upgrade a node pool to the latest node image
+    question: How do I patch my AKS nodes to the newest OS node image?
+  - id: AgentPools_GetUpgradeProfile
+    intent: Check available upgrades for a node pool
+    question: Is there an upgrade available for one of my AKS node pools?
+  phrasing_ops: 8
   slug: microsoft-azure-kubernetes-service-agent-pools-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Kubernetes Service — 1 operation(s) for operations.
+  name: Azure Kubernetes Service Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Container Service provider operations
+    question: What operations does the Microsoft.ContainerService provider support?
+  phrasing_ops: 1
+  slug: microsoft-azure-kubernetes-service-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Azure Kubernetes Service — 2 operation(s) for private endpoint connections.
+  name: Azure Kubernetes Service Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on an AKS cluster
+    question: Which private endpoint connections are attached to my AKS cluster?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection on an AKS cluster
+    question: What status is a private endpoint connection on my AKS managed cluster in?
+  - id: PrivateEndpointConnections_Update
+    intent: Approve or reject an AKS private endpoint connection
+    question: How do I approve a private endpoint connection on my AKS cluster?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection from an AKS cluster
+    question: Can I remove a private endpoint connection from my AKS cluster?
+  phrasing_ops: 4
+  slug: microsoft-azure-kubernetes-service-private-endpoint-connections-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Operations for managing AKS managed clusters
@@ -159,7 +571,7 @@ arazzos:
 - description: Discover the latest node image, trigger the node image upgrade, and poll until complete.
   name: Azure Kubernetes Service Upgrade Node Pool Image
   slug: azure-kubernetes-service-upgrade-node-image-workflow
-artifact_total: 261
+artifact_total: 348
 collections:
 - collection_type: postman
   name: Azure Kubernetes Service REST API
@@ -174,6 +586,158 @@ collections:
   name: Azure Kubernetes Service REST Agent Pools Managed Clusters API
   slug: open-microsoft-azure-kubernetes-service-managed-clusters-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/finops/microsoft-azure-kubernetes-service-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/microsoft-azure-kubernetes-service-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/rate-limits/microsoft-azure-kubernetes-service-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/microsoft-azure-kubernetes-service-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/plans/microsoft-azure-kubernetes-service-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/microsoft-azure-kubernetes-service-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/rules/microsoft-azure-kubernetes-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-kubernetes-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/rules/microsoft-azure-kubernetes-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-kubernetes-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/rules/microsoft-azure-kubernetes-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-kubernetes-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/rules/azure-kubernetes-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-kubernetes-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/json-ld/microsoft-azure-kubernetes-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-azure-kubernetes-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/vocabulary/microsoft-azure-kubernetes-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-azure-kubernetes-service-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/data-model/microsoft-azure-kubernetes-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-azure-kubernetes-service-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/cli/microsoft-azure-kubernetes-service-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-kubernetes-service-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/conventions/microsoft-azure-kubernetes-service-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-azure-kubernetes-service-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/lifecycle/microsoft-azure-kubernetes-service-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-kubernetes-service-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/errors/microsoft-azure-kubernetes-service-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-azure-kubernetes-service-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/conformance/microsoft-azure-kubernetes-service-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-azure-kubernetes-service-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/overlays/microsoft-azure-kubernetes-service-agent-pools-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-kubernetes-service-agent-pools-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/llms/microsoft-azure-kubernetes-service-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-azure-kubernetes-service-llms.txt
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/mcp/microsoft-azure-kubernetes-service-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/microsoft-azure-kubernetes-service-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/mcp/microsoft-azure-kubernetes-service-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/microsoft-azure-kubernetes-service-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/well-known/microsoft-azure-kubernetes-service-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-kubernetes-service-security.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/well-known/microsoft-azure-kubernetes-service-kubernetes-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-kubernetes-service-kubernetes-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/well-known/microsoft-azure-kubernetes-service-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-azure-kubernetes-service-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/hosts/microsoft-azure-kubernetes-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-azure-kubernetes-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/vendors/microsoft-azure-kubernetes-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-azure-kubernetes-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/packages/microsoft-azure-kubernetes-service-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-azure-kubernetes-service-packages.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/microsoft
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/security/microsoft-azure-kubernetes-service-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-azure-kubernetes-service-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/security/microsoft-azure-kubernetes-service-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/microsoft-azure-kubernetes-service-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/plans/azure-kubernetes-service-plans-pricing.yml
   title: ''
@@ -385,6 +949,16 @@ common:
   title: ''
   type: SpectralRules
   url: rules/azure-kubernetes-service-spectral-rules.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/deprecation/microsoft-azure-kubernetes-service-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-kubernetes-service-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-kubernetes-service/compliance/microsoft-azure-kubernetes-service-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-kubernetes-service-compliance.yml
 created: '2024-01-15'
 description: Azure Kubernetes Service (AKS) simplifies deploying a managed Kubernetes cluster in Azure by offloading the operational overhead to Azure. As a hosted Kubernetes service, Azure handles critical tasks, like health monitoring and maintenance.
 examples:
@@ -524,76 +1098,76 @@ examples:
   name: Azure Kubernetes Service User Assigned Identity Example
   slug: azure-kubernetes-service-user-assigned-identity-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Abortlatestoperation Example
+  name: Azure Kubernetes Service Agentpools Abortlatestoperation Example
   slug: microsoft-azure-kubernetes-service-agentpools-abortlatestoperation-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Createorupdate Example
+  name: Azure Kubernetes Service Agentpools Createorupdate Example
   slug: microsoft-azure-kubernetes-service-agentpools-createorupdate-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Delete Example
+  name: Azure Kubernetes Service Agentpools Delete Example
   slug: microsoft-azure-kubernetes-service-agentpools-delete-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Deletemachines Example
+  name: Azure Kubernetes Service Agentpools Deletemachines Example
   slug: microsoft-azure-kubernetes-service-agentpools-deletemachines-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Get Example
+  name: Azure Kubernetes Service Agentpools Get Example
   slug: microsoft-azure-kubernetes-service-agentpools-get-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Getavailableagentpoolversions Example
+  name: Azure Kubernetes Service Agentpools Getavailableagentpoolversions Example
   slug: microsoft-azure-kubernetes-service-agentpools-getavailableagentpoolversions-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Getupgradeprofile Example
+  name: Azure Kubernetes Service Agentpools Getupgradeprofile Example
   slug: microsoft-azure-kubernetes-service-agentpools-getupgradeprofile-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools List Example
+  name: Azure Kubernetes Service Agentpools List Example
   slug: microsoft-azure-kubernetes-service-agentpools-list-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Agentpools Upgradenodeimageversion Example
+  name: Azure Kubernetes Service Agentpools Upgradenodeimageversion Example
   slug: microsoft-azure-kubernetes-service-agentpools-upgradenodeimageversion-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Abortlatestoperation Example
+  name: Azure Kubernetes Service Managedclusters Abortlatestoperation Example
   slug: microsoft-azure-kubernetes-service-managedclusters-abortlatestoperation-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Createorupdate Example
+  name: Azure Kubernetes Service Managedclusters Createorupdate Example
   slug: microsoft-azure-kubernetes-service-managedclusters-createorupdate-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Delete Example
+  name: Azure Kubernetes Service Managedclusters Delete Example
   slug: microsoft-azure-kubernetes-service-managedclusters-delete-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Get Example
+  name: Azure Kubernetes Service Managedclusters Get Example
   slug: microsoft-azure-kubernetes-service-managedclusters-get-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Getupgradeprofile Example
+  name: Azure Kubernetes Service Managedclusters Getupgradeprofile Example
   slug: microsoft-azure-kubernetes-service-managedclusters-getupgradeprofile-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters List Example
+  name: Azure Kubernetes Service Managedclusters List Example
   slug: microsoft-azure-kubernetes-service-managedclusters-list-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Listbyresourcegroup Example
+  name: Azure Kubernetes Service Managedclusters Listbyresourcegroup Example
   slug: microsoft-azure-kubernetes-service-managedclusters-listbyresourcegroup-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Listclusteradmincredentials Example
+  name: Azure Kubernetes Service Managedclusters Listclusteradmincredentials Example
   slug: microsoft-azure-kubernetes-service-managedclusters-listclusteradmincredentials-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Listclustermonitoringusercredentials Example
+  name: Azure Kubernetes Service Managedclusters Listclustermonitoringusercredentials Example
   slug: microsoft-azure-kubernetes-service-managedclusters-listclustermonitoringusercredentials-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Listclusterusercredentials Example
+  name: Azure Kubernetes Service Managedclusters Listclusterusercredentials Example
   slug: microsoft-azure-kubernetes-service-managedclusters-listclusterusercredentials-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Rotateclustercertificates Example
+  name: Azure Kubernetes Service Managedclusters Rotateclustercertificates Example
   slug: microsoft-azure-kubernetes-service-managedclusters-rotateclustercertificates-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Runcommand Example
+  name: Azure Kubernetes Service Managedclusters Runcommand Example
   slug: microsoft-azure-kubernetes-service-managedclusters-runcommand-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Start Example
+  name: Azure Kubernetes Service Managedclusters Start Example
   slug: microsoft-azure-kubernetes-service-managedclusters-start-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Stop Example
+  name: Azure Kubernetes Service Managedclusters Stop Example
   slug: microsoft-azure-kubernetes-service-managedclusters-stop-example
 - key_count: 6
-  name: Microsoft Azure Kubernetes Service Managedclusters Updatetags Example
+  name: Azure Kubernetes Service Managedclusters Updatetags Example
   slug: microsoft-azure-kubernetes-service-managedclusters-updatetags-example
 features:
 - description: Create, update, delete, start, and stop AKS managed clusters with full lifecycle management.
@@ -626,7 +1200,7 @@ finops:
   template: false
 - has_sources: true
   method: generated
-  name: Microsoft Azure Kubernetes Service Finops
+  name: Azure Kubernetes Service Finops
   primary_unit: ''
   service_category: Compute / Container Orchestration
   slug: microsoft-azure-kubernetes-service-finops
@@ -782,6 +1356,21 @@ json_schemas:
 - name: UserAssignedIdentity
   property_count: 3
   slug: azure-kubernetes-service-user-assigned-identity
+- name: AgentPoolAvailableVersions
+  property_count: 4
+  slug: microsoft-azure-kubernetes-service-agent-pool-available-versions
+- name: AgentPoolDeleteMachinesParameter
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-agent-pool-delete-machines-parameter
+- name: AgentPoolListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-agent-pool-list-result
+- name: AgentPool
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-agent-pool
+- name: AgentPoolUpgradeProfile
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-agent-pool-upgrade-profile
 - name: AgentPool
   property_count: 4
   slug: microsoft-azure-kubernetes-service-agentpool
@@ -803,9 +1392,21 @@ json_schemas:
 - name: AgentPoolUpgradeSettings
   property_count: 3
   slug: microsoft-azure-kubernetes-service-agentpoolupgradesettings
+- name: AutoUpgradeProfileListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-auto-upgrade-profile-list-result
+- name: AutoUpgradeProfile
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-auto-upgrade-profile
 - name: CloudError
   property_count: 1
   slug: microsoft-azure-kubernetes-service-clouderror
+- name: ClusterMeshProfileListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-cluster-mesh-profile-list-result
+- name: ClusterMeshProfile
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-cluster-mesh-profile
 - name: ClusterUpgradeSettings
   property_count: 1
   slug: microsoft-azure-kubernetes-service-clusterupgradesettings
@@ -820,10 +1421,103 @@ json_schemas:
   slug: microsoft-azure-kubernetes-service-creationdata
 - name: CredentialResults
   property_count: 1
+  slug: microsoft-azure-kubernetes-service-credential-results
+- name: CredentialResults
+  property_count: 1
   slug: microsoft-azure-kubernetes-service-credentialresults
+- name: DeploymentSafeguardListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-deployment-safeguard-list-result
+- name: DeploymentSafeguard
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-deployment-safeguard
 - name: ExtendedLocation
   property_count: 2
   slug: microsoft-azure-kubernetes-service-extendedlocation
+- name: FleetCredentialResults
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-fleet-credential-results
+- name: FleetListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-list-result
+- name: FleetManagedNamespaceListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-managed-namespace-list-result
+- name: FleetManagedNamespacePatch
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-managed-namespace-patch
+- name: FleetManagedNamespace
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-managed-namespace
+- name: FleetMemberListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-member-list-result
+- name: FleetMember
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-member
+- name: FleetMemberUpdate
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-fleet-member-update
+- name: FleetPatch
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-patch
+- name: Fleet
+  property_count: 3
+  slug: microsoft-azure-kubernetes-service-fleet
+- name: FleetUpdateStrategyListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-update-strategy-list-result
+- name: FleetUpdateStrategy
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-fleet-update-strategy
+- name: GateListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-gate-list-result
+- name: GatePatch
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-gate-patch
+- name: Gate
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-gate
+- name: GenerateResponse
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-generate-response
+- name: IdentityBindingListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-identity-binding-list-result
+- name: IdentityBinding
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-identity-binding
+- name: MachineListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-machine-list-result
+- name: Machine
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-machine
+- name: MaintenanceConfigurationListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-maintenance-configuration-list-result
+- name: MaintenanceConfiguration
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-maintenance-configuration
+- name: ManagedClusterAADProfile
+  property_count: 7
+  slug: microsoft-azure-kubernetes-service-managed-cluster-aadprofile
+- name: ManagedCluster
+  property_count: 6
+  slug: microsoft-azure-kubernetes-service-managed-cluster
+- name: ManagedClusterServicePrincipalProfile
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-managed-cluster-service-principal-profile
+- name: ManagedClusterUpgradeProfile
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-managed-cluster-upgrade-profile
+- name: ManagedNamespaceListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-managed-namespace-list-result
+- name: ManagedNamespace
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-managed-namespace
 - name: ManagedCluster
   property_count: 11
   slug: microsoft-azure-kubernetes-service-managedcluster
@@ -896,9 +1590,30 @@ json_schemas:
 - name: ManagedClusterWorkloadAutoScalerProfile
   property_count: 2
   slug: microsoft-azure-kubernetes-service-managedclusterworkloadautoscalerprofile
+- name: OperationListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-operation-list-result
+- name: OutboundEnvironmentEndpointCollection
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-outbound-environment-endpoint-collection
 - name: PowerState
   property_count: 1
   slug: microsoft-azure-kubernetes-service-powerstate
+- name: PrivateEndpointConnectionListResult
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-private-endpoint-connection-list-result
+- name: PrivateEndpointConnection
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-private-endpoint-connection
+- name: PrivateLinkResource
+  property_count: 6
+  slug: microsoft-azure-kubernetes-service-private-link-resource
+- name: PrivateLinkResourcesListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-private-link-resources-list-result
+- name: RunCommandRequest
+  property_count: 3
+  slug: microsoft-azure-kubernetes-service-run-command-request
 - name: RunCommandRequest
   property_count: 3
   slug: microsoft-azure-kubernetes-service-runcommandrequest
@@ -908,12 +1623,39 @@ json_schemas:
 - name: ServiceMeshProfile
   property_count: 2
   slug: microsoft-azure-kubernetes-service-servicemeshprofile
+- name: SkipProperties
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-skip-properties
+- name: SnapshotListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-snapshot-list-result
+- name: Snapshot
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-snapshot
 - name: SystemData
   property_count: 6
   slug: microsoft-azure-kubernetes-service-systemdata
 - name: TagsObject
   property_count: 1
+  slug: microsoft-azure-kubernetes-service-tags-object
+- name: TagsObject
+  property_count: 1
   slug: microsoft-azure-kubernetes-service-tagsobject
+- name: TrustedAccessRoleBindingListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-trusted-access-role-binding-list-result
+- name: TrustedAccessRoleBinding
+  property_count: 1
+  slug: microsoft-azure-kubernetes-service-trusted-access-role-binding
+- name: TrustedAccessRoleListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-trusted-access-role-list-result
+- name: UpdateRunListResult
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-update-run-list-result
+- name: UpdateRun
+  property_count: 2
+  slug: microsoft-azure-kubernetes-service-update-run
 - name: UserAssignedIdentity
   property_count: 3
   slug: microsoft-azure-kubernetes-service-userassignedidentity
@@ -1053,7 +1795,7 @@ json_structures:
 - name: Azure Kubernetes Service User Assigned Identity Structure
   property_count: 3
   slug: azure-kubernetes-service-user-assigned-identity-structure
-- name: Microsoft Azure Kubernetes Service Structure
+- name: Azure Kubernetes Service Structure
   property_count: 0
   slug: microsoft-azure-kubernetes-service-structure
 jsonld:
@@ -1061,32 +1803,40 @@ jsonld:
   name: Azure Kubernetes Service Context
   property_count: 0
   slug: azure-kubernetes-service-context
+- class_count: 120
+  name: Microsoft Azure Kubernetes Service Context
+  property_count: 282
+  slug: microsoft-azure-kubernetes-service-context
 layout: provider
+mcp_servers:
+- description: Official Microsoft MCP server for Azure Kubernetes Service; wraps the Azure CLI (az aks), kubectl, helm, cilium and hubble for an MCP client. Supports only stdio and must be launched as a local subpro
+  name: AKS-MCP
+  slug: aks-mcp
 modified: '2026-05-19'
 name: Azure Kubernetes Service
 nav: Providers
 network: true
-overview: 'Azure Kubernetes Service publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Pools API, Managed Clusters API, and 5 more. Tagged areas include Microsoft Azure, Cloud, Containers, DevOps, and Kubernetes.
+overview: 'Azure Kubernetes Service publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Auto Upgrade Profile Operations API, Auto Upgrade Profiles API, Cluster Mesh Profiles API, and 25 more. Tagged areas include Microsoft Azure, Cloud, Containers, DevOps, and Kubernetes.
 
 
-  The Azure Kubernetes Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Azure Kubernetes Service catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  Azure Kubernetes Service''s developer surface includes authentication, developer portal, getting-started guide, CLI, support, engineering blog, Stack Overflow tag, and 41 more developer resources.'
+  Azure Kubernetes Service''s developer surface includes CLI, authentication, developer portal, getting-started guide, support, engineering blog, Stack Overflow tag, and 74 more developer resources.'
 plans:
 - name: Azure Kubernetes Service Plans Pricing
   plan_count: 5
   slug: azure-kubernetes-service-plans-pricing
-- name: Microsoft Azure Kubernetes Service Plans Pricing
+- name: Azure Kubernetes Service Plans Pricing
   plan_count: 3
   slug: microsoft-azure-kubernetes-service-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 16
   name: Azure Kubernetes Service Rate Limits
   slug: azure-kubernetes-service-rate-limits
 - limit_count: 8
-  name: Microsoft Azure Kubernetes Service Rate Limits
+  name: Azure Kubernetes Service Rate Limits
   slug: microsoft-azure-kubernetes-service-rate-limits
 rules:
 - authorship: unmarked
@@ -1112,6 +1862,18 @@ rules:
     warn: 4
   slug: microsoft-azure-kubernetes-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Azure Kubernetes Service API Rules
+  rule_count: 59
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 2
+    warn: 10
+  slug: microsoft-azure-kubernetes-service-rules
+- authorship: generated
   effective_rule_count: 50
   extends:
   - spectral:oas
@@ -1124,47 +1886,72 @@ rules:
     warn: 7
   slug: microsoft-azure-kubernetes-service-spectral-rules
 scopes:
-- name: Microsoft Azure Kubernetes Service Scopes
+- name: Azure Kubernetes Service Scopes
   scope_count: 1
   slug: microsoft-azure-kubernetes-service-scopes
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 72.6
+  composite: 78.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: 3.01
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 69.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.91
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.9
+    artifact_dirs: 44
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.1
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 13.6
-    contract_quality: 57.9
-    developer_ergonomics: 82.1
-    discoverability: 73.2
-    operational_transparency: 55.3
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 66.7
+    developer_ergonomics: 83.9
+    discoverability: 88.3
+    operational_transparency: 61.9
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 72.6
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 2
+      total: 49
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1172,13 +1959,33 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-azure-kubernetes-service/microsoft-azure-kubernetes-service-2026-06-20T185419.png
 security:
 - kind: authentication
-  name: Microsoft Azure Kubernetes Service Authentication
+  name: Azure Kubernetes Service Authentication
   slug: microsoft-azure-kubernetes-service-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Kubernetes Service Domain Security
+  name: Azure Kubernetes Service Domain Security
   slug: microsoft-azure-kubernetes-service-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Azure Kubernetes Service Vulnerability Disclosure
+  slug: microsoft-azure-kubernetes-service-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Azure Kubernetes Service Trust Center
+  slug: microsoft-azure-kubernetes-service-trust-center
+  summary_line: GDPR
+skill_count: 5
+skills:
+- name: aks-manage-node-pools
+  slug: microsoft-azure-kubernetes-service-manage-node-pools
+- name: aks-provision-cluster
+  slug: microsoft-azure-kubernetes-service-provision-cluster
+- name: aks-run-command
+  slug: microsoft-azure-kubernetes-service-run-command
+- name: aks-stop-start-cluster
+  slug: microsoft-azure-kubernetes-service-stop-start-cluster
+- name: aks-upgrade-cluster
+  slug: microsoft-azure-kubernetes-service-upgrade-cluster
 slug: microsoft-azure-kubernetes-service
 tags:
 - Microsoft Azure

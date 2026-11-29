@@ -26,32 +26,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.9
-  scored_at: '2026-11-06'
+  score: 59.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 125
-  human_in_the_loop: 7
+- acting_count: 182
+  human_in_the_loop: 3
   name: Duvo Ai Agentic Access
-  operation_count: 217
+  operation_count: 306
   slug: duvo-ai-agentic-access
-  summary_line: 217 operations · 125 acting · 7 human-in-the-loop
-api_count: 28
+  summary_line: 306 operations · 182 acting · 3 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.duvo.ai
   baseurl_source: declared
@@ -470,6 +474,26 @@ common:
   title: ''
   type: Website
   url: https://www.duvo.ai
+- group: commercial
+  href: https://artifacts.apis.io/duvo-ai/terms/duvo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/duvo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/duvo-ai/privacy/duvo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/duvo-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/duvo-ai/eligibility/duvo-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/duvo-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/duvo-ai/data-license/duvo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/duvo-ai-data-license.yml
 created: '2026-07-17'
 description: Duvo (taskcrew Inc.) is a process intelligence and automation platform that captures how work really happens, reveals improvement and transformation opportunities, and delivers reliable governed automation across existing enterprise systems. It builds evidence-backed process catalogues, role-specific training, improvement plans, transformation roadmaps, and SAP migration fact bases, then runs cross-system operational workflows — purchase orders, invoice matching, inventory exceptions, supplier onboarding, master data — through agents, queues, human approvals, files, webhooks, and browser automation. Duvo exposes a 213-operation workspace-scoped public API (api.duvo.ai), a hosted MCP server, an official CLI, agent skills, and a full agent-native discovery surface (.well-known agent + MCP cards, llms.txt). Backed by Northzone.
 finops:
@@ -490,13 +514,13 @@ modified: '2026-10-06'
 name: Duvo Ai
 nav: Providers
 network: true
-overview: 'Duvo Ai publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Folders API, Agent Memory API, Agents API, and 32 more. Tagged areas include Company, Enterprise AI, Process Intelligence, Automation, and Agents.
+overview: 'Duvo Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Agent Folders API, Agent Memory API, Agents API, and 32 more. Tagged areas include Company, Enterprise AI, Process Intelligence, Automation, and Agents.
 
 
   The Duvo Ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Duvo Ai''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, support, and 27 more developer resources.'
+  Duvo Ai''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Duvo Ai Plans Pricing
   plan_count: 6
@@ -504,7 +528,7 @@ plans:
 - name: Duvo Ai Price Estimates
   plan_count: 0
   slug: duvo-ai-price-estimates
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -525,28 +549,51 @@ scopes:
   summary_line: 8 scopes
 score:
   band: strong
-  composite: 66.1
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 55.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.76
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 59.5
+    artifact_dirs: 39
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 75.5
     contract_governance: 18.2
-    contract_quality: 60.0
+    contract_quality: 57.1
     developer_ergonomics: 73.2
-    discoverability: 80.0
-    operational_transparency: 10.5
+    discoverability: 75.0
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - czech-republic
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -562,9 +609,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

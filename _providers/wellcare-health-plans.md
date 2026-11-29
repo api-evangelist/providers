@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wellcare Health Plans Agentic Access
+  name: WellCare Health Plans Agentic Access
   operation_count: 15
   slug: wellcare-health-plans-agentic-access
   summary_line: 15 operations
@@ -247,7 +251,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Wellcare Health Plans Finops
+  name: WellCare Health Plans Finops
   primary_unit: request
   service_category: API
   slug: wellcare-health-plans-finops
@@ -274,7 +278,7 @@ modified: '2026-05-19'
 name: WellCare Health Plans
 nav: Providers
 network: true
-overview: 'WellCare Health Plans publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including wellcare-health-plans Condition API, wellcare-health-plans Coverage API, wellcare-health-plans Encounter API, and 10 more. Tagged areas include Fortune 500.
+overview: 'WellCare Health Plans publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including wellcare-health-plans Condition API, wellcare-health-plans Coverage API, wellcare-health-plans Encounter API, and 10 more. Tagged areas include Fortune 500.
 
 
   The WellCare Health Plans catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -282,7 +286,7 @@ overview: 'WellCare Health Plans publishes 13 API contracts indexed on the [APIs
 
   WellCare Health Plans'' developer surface includes authentication and 14 more developer resources.'
 plans:
-- name: Wellcare Health Plans Plans Pricing
+- name: WellCare Health Plans Plans Pricing
   plan_count: 3
   slug: wellcare-health-plans-plans-pricing
 press:
@@ -301,10 +305,10 @@ press:
 - date: ''
   title: Wellcare Announces Refreshed Brand in Effort to Better ...
   url: https://www.prnewswire.com/news-releases/wellcare-announces-refreshed-brand-in-effort-to-better-serve-medicare-members-301366933.html
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Wellcare Health Plans Rate Limits
+  name: WellCare Health Plans Rate Limits
   slug: wellcare-health-plans-rate-limits
 rules:
 - authorship: generated
@@ -331,13 +335,24 @@ rules:
     warn: 5
   slug: wellcare-health-plans-rules
 scopes:
-- name: Wellcare Health Plans Scopes
+- name: WellCare Health Plans Scopes
   scope_count: 8
   slug: wellcare-health-plans-scopes
   summary_line: 8 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.7
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 35.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.84
   coverage:
     artifact_dirs: 21
     catalog_earned: 64.0
@@ -347,13 +362,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 67.8
+    contract_quality: 77.8
     developer_ergonomics: 21.4
     discoverability: 51.8
-    operational_transparency: 13.2
-  previous_composite: 34.7
+    operational_transparency: 11.9
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     contracts:
@@ -366,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -377,11 +392,11 @@ score:
 screenshot: https://apis.io/screenshots/wellcare-health-plans/wellcare-health-plans-2026-08-17T082908.png
 security:
 - kind: authentication
-  name: Wellcare Health Plans Authentication
+  name: WellCare Health Plans Authentication
   slug: wellcare-health-plans-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Wellcare Health Plans Domain Security
+  name: WellCare Health Plans Domain Security
   slug: wellcare-health-plans-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wellcare-health-plans

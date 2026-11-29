@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bis Agentic Access
+  name: BIS Agentic Access
   operation_count: 18
   slug: bis-agentic-access
   summary_line: 18 operations
@@ -154,7 +158,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Bis Finops
+  name: BIS Finops
   primary_unit: ''
   service_category: ''
   slug: bis-finops
@@ -174,7 +178,7 @@ modified: '2026-06-13'
 name: BIS
 nav: Providers
 network: true
-overview: 'BIS publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data availability queries API, Data queries API, Item queries API, and 1 more. Tagged areas include Financial Statistics, Banking Data, Derivatives, Exchange Rates, and Central Bank.
+overview: 'BIS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data availability queries API, Data queries API, Item queries API, and 1 more. Tagged areas include Financial Statistics, Banking Data, Derivatives, Exchange Rates, and Central Bank.
 
 
   The BIS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -182,13 +186,13 @@ overview: 'BIS publishes 4 API contracts indexed on the [APIs.io](https://apis.i
 
   BIS''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Bis Plans Pricing
+- name: BIS Plans Pricing
   plan_count: 1
   slug: bis-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Bis Rate Limits
+  name: BIS Rate Limits
   slug: bis-rate-limits
 rules:
 - authorship: generated
@@ -204,7 +208,18 @@ rules:
   slug: bis-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.01
+      facet: regulatory
+      mean: 20.6
+      score: 13.9
+      weight: 0.15
+    base: 29.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.27
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.3
@@ -214,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 43.2
+    contract_quality: 47.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 29.5
+    operational_transparency: 23.8
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -233,9 +248,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -244,7 +259,7 @@ score:
 screenshot: https://apis.io/screenshots/bis/bis-2026-06-20T173300.png
 security:
 - kind: domain-security
-  name: Bis Domain Security
+  name: BIS Domain Security
   slug: bis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bis

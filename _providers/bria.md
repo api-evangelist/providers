@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -42,96 +45,337 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-11-06'
+  score: 62.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 1
   name: Bria Agentic Access
-  operation_count: 104
+  operation_count: 107
   slug: bria-agentic-access
-  summary_line: 104 operations · 82 acting · 1 human-in-the-loop
+  summary_line: 107 operations · 82 acting · 1 human-in-the-loop
 api_count: 11
 apis:
 - description: Bria's hosted, remote Model Context Protocol server, exposing image generation and editing to any MCP client. Authenticated with either a static api_token header or an OAuth 2.0 bearer token; anonymou
   name: Bria MCP Server
   slug: mcp
-- baseURL: https://engine.prod.bria-api.com/v2
-  baseurl_source: declared
+- baseURL: https://engine.prod.bria-api.com/v1
+  baseurl_source: contract
   description: The Automotive Endpoints API from Bria — 7 operation(s) for automotive endpoints.
   name: Bria Automotive Endpoints API
+  phrasing_intents:
+  - id: vehicle-shot-by-text
+    intent: Place a car in a scene described in text
+    question: How do I put a car into a snowy or sandy background described in words?
+  - id: vehicle-shot-by-image
+    intent: Create an AI vehicle shot from a product image
+    question: Can I generate an AI product shot of a car from a photo I upload?
+  - id: vehicle-segmentation
+    intent: Segment a car image into parts
+    question: Can I get separate masks for a car's wheels, windows and body?
+  - id: vehicle-generate-reflections
+    intent: Add realistic reflections to a car image
+    question: Can I make a car's windows and body reflect a rainy or foggy scene?
+  - id: vehicle-refine-tires
+    intent: Add snow, mud or grass textures to car tires
+    question: Can I make a car's tires look muddy or snowy?
+  - id: vehicle-apply-effect
+    intent: Add dust, snow, fog or lens flare to a car image
+    question: Can I make a car look dusty or foggy?
+  - id: vehicle-harmonize
+    intent: Match a car image to a lighting preset
+    question: Can I make a car image look like it was shot on a hot day or cold night?
+  phrasing_ops: 7
   slug: bria-automotive-endpoints-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Manage training datasets
   name: Bria Dataset API
+  phrasing_intents:
+  - id: create-dataset
+    intent: Create a new training dataset
+    question: How do I start a new dataset for training?
+  - id: get-datasets
+    intent: List all my tailored generation datasets
+    question: Which fine-tuning datasets do I have for consistent visuals?
+  - id: get-datasets-by-project
+    intent: List datasets in a project
+    question: What datasets belong to a particular project?
+  - id: get-dataset-by-id
+    intent: Get a training dataset
+    question: What images and schema does one dataset contain?
+  - id: update-dataset
+    intent: Update a training dataset
+    question: How do I change a dataset's name or schema?
+  - id: delete-dataset
+    intent: Delete a training dataset
+    question: Does deleting a dataset also remove its images?
+  - id: clone-dataset
+    intent: Copy a training dataset
+    question: Can I make a copy of a dataset to train a variation?
+  - id: upload-image
+    intent: Add one image to a dataset
+    question: How do I upload a single image to a dataset?
+  phrasing_ops: 18
   slug: bria-dataset-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Tools for modifying video content (Erase, Upscale, Remove BG, Green Screen, Replace Background). REST async.
   name: Bria Editing Endpoints API
+  phrasing_intents:
+  - id: erase-object
+    intent: Erase an object from a video
+    question: How do I remove a person or object from a video by masking it out?
+  - id: increase-resolution
+    intent: Upscale a video to higher resolution
+    question: Can I upscale a video to 8K?
+  - id: remove-background
+    intent: Remove the background from a video
+    question: How do I remove the background from a video and keep the subject?
+  - id: replace-background
+    intent: Replace a video's background with an image or video
+    question: How do I put a new background image behind a person in a video?
+  - id: green-screen
+    intent: Turn a video into a green screen
+    question: How do I turn a video into a chroma-key green screen?
+  phrasing_ops: 5
   slug: bria-editing-endpoints-api
-- baseURL: https://engine.prod.bria-api.com/v2
-  baseurl_source: declared
+- baseURL: https://engine.prod.bria-api.com/v1
+  baseurl_source: contract
   description: The Endpoints API from Bria — 15 operation(s) for endpoints.
   name: Bria Endpoints API
+  phrasing_intents:
+  - id: generate-ads
+    intent: Generate branded ads from a template
+    question: How do I generate a series of ads with the same branding and style?
+  - id: get-brands
+    intent: List my private ad brands
+    question: What private brands do I have registered for ad generation?
+  - id: get-templates
+    intent: List my private ad templates
+    question: What private templates are available for ad generation?
+  - id: getAdsTemplatesByTemplateId
+    intent: Get details of one private ad template
+    question: How do I inspect a private template I created?
+  - id: get-caption
+    intent: Caption an image
+    question: Can Bria describe what is in a photo?
+  - id: search
+    intent: Search my image gallery by text
+    question: Can I find images in my gallery with a text query?
+  - id: search-similar-images
+    intent: Find images similar to a visual
+    question: Can I find images similar to one I already onboarded?
+  - id: image-generate
+    intent: Generate an image from a prompt
+    question: How do I generate a photorealistic image from a text prompt?
+  phrasing_ops: 15
   slug: bria-endpoints-api
-- baseURL: https://engine.prod.bria-api.com/v2
-  baseurl_source: declared
+- baseURL: https://engine.prod.bria-api.com
+  baseurl_source: contract
   description: The Image Attribution API from Bria — 2 operation(s) for image attribution.
   name: Bria Image Attribution API
+  phrasing_intents:
+  - id: postAttributionByImage
+    intent: Attribute an image to its source
+    question: How do I find out which image was used to generate an AI output?
+  - id: postAttributionByEmbedding
+    intent: Attribute an image from its embedding
+    question: Can I send image embeddings instead of the image itself for attribution?
+  phrasing_ops: 2
   slug: bria-image-attribution-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Generate images using tailored models
   name: Bria Image Generation API
+  phrasing_intents:
+  - id: image-generate-tailored
+    intent: Generate an image with a tailored model
+    question: How do I generate a photo that matches my trained visual identity?
+  - id: structured-prompt-generate-tailored
+    intent: Create a structured prompt for a tailored model
+    question: Can I get a JSON structured prompt before generating an image with a tailored model?
+  phrasing_ops: 2
   slug: bria-image-generation-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Tools for generating segmentation masks (by prompt, by key points, foreground). REST async.
   name: Bria Masking Endpoints API
+  phrasing_intents:
+  - id: mask-by-prompt
+    intent: Generate a segmentation mask from a text prompt
+    question: How do I generate a segmentation mask video from a text prompt?
+  - id: mask-by-key-points
+    intent: Generate a segmentation mask from key points
+    question: Can I draw a mask around an object by giving its coordinates?
+  - id: foreground-mask
+    intent: Generate a foreground mask for a video
+    question: How do I separate the foreground from the background in a video?
+  phrasing_ops: 3
   slug: bria-masking-endpoints-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Manage and train models
   name: Bria Model API
+  phrasing_intents:
+  - id: create-model
+    intent: Create a tailored generation model
+    question: How do I train a new tailored generation model from a dataset?
+  - id: get-models
+    intent: List all tailored generation models
+    question: Which tailored generation models do I have across my account?
+  - id: get-models-by-project
+    intent: List models in a project
+    question: What models belong to a particular project?
+  - id: get-model
+    intent: Get a tailored generation model
+    question: How do I see the full details of one tailored generation model?
+  - id: update-model
+    intent: Rename or redescribe a model
+    question: Can I rename a tailored generation model after creating it?
+  - id: delete-model
+    intent: Delete a tailored generation model
+    question: How do I delete a tailored generation model I no longer use?
+  - id: start-training
+    intent: Start training a tailored generation model
+    question: How long does training a tailored generation model take?
+  - id: stop-training
+    intent: Stop a model's training
+    question: Can I stop a model's training early?
+  phrasing_ops: 12
   slug: bria-model-api
-- baseURL: https://engine.prod.bria-api.com/v2
-  baseurl_source: declared
+- baseURL: https://engine.prod.bria-api.com/v1
+  baseurl_source: contract
   description: The Product Endpoints API from Bria — 9 operation(s) for product endpoints.
   name: Bria Product Endpoints API
+  phrasing_intents:
+  - id: product-cutout
+    intent: Create a product cutout from an image
+    question: How do I remove the background from a product photo and crop it tightly around the item?
+  - id: product-packshot
+    intent: Create a professional pack shot on a seamless background
+    question: How do I turn a product photo into a professional 2000x2000 pack shot?
+  - id: product-shadow
+    intent: Add a shadow to a product cutout
+    question: How do I add a soft shadow beneath a product cutout?
+  - id: product-lifestyle-shot-by-text
+    intent: Place a product in a scene described by text
+    question: How do I put a product into a scene described in words?
+  - id: product-lifestyle-shot-by-image
+    intent: Place a product in a scene guided by a reference image
+    question: How do I place a product into a scene using a reference image?
+  - id: product-integrate
+    intent: Embed products into a predefined scene at coordinates
+    question: How do I place a product into a specific spot in a scene at precise coordinates?
+  - id: product-cutout-v2
+    intent: Create a tight product cutout (v2)
+    question: How do I create a clean product cutout from any image with the v2 endpoint?
+  - id: consistent-product-shots
+    intent: Create consistent product shots (coming soon)
+    question: How do I generate a batch of product shots that all match the same scene?
+  phrasing_ops: 9
   slug: bria-product-endpoints-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Manage your projects
   name: Bria Project API
+  phrasing_intents:
+  - id: create-project
+    intent: Create a tailored generation project
+    question: How do I start a new tailored generation project?
+  - id: get-projects
+    intent: List all tailored generation projects
+    question: Which tailored generation projects does my organization have?
+  - id: get-project-by-id
+    intent: Get a tailored generation project
+    question: What are the details of one tailored generation project?
+  - id: update-project
+    intent: Update a tailored generation project
+    question: Can I rename or redescribe an existing tailored generation project?
+  - id: delete-project
+    intent: Delete a tailored generation project
+    question: How do I permanently delete a tailored generation project?
+  phrasing_ops: 5
   slug: bria-project-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Endpoints that are part of BRIA API version 2.
   name: Bria v2 endpoints API
+  phrasing_intents:
+  - id: edit-image
+    intent: Edit an image with a text instruction
+    question: Can I change the sky in a photo by describing the new color?
+  - id: generate-structured-instruction
+    intent: Generate a JSON edit instruction from text
+    question: Can I turn a plain-language edit instruction into a structured JSON instruction?
+  - id: add-object-by-text
+    intent: Add an object to an image with text
+    question: Can I insert a new object into a photo by describing it?
+  - id: replace-object-by-text
+    intent: Replace an object in an image with text
+    question: Can I swap one object in a photo for another with a text prompt?
+  - id: erase-object-by-text
+    intent: Erase an object from an image by name
+    question: Can I remove a specific object from a photo by naming it?
+  - id: blend-image
+    intent: Blend an object into an image with text
+    question: Can I place one object onto another object in a photo with a text command?
+  - id: reseason
+    intent: Change the season or weather of an image
+    question: Can I turn a summer photo into a winter scene?
+  - id: rewrite
+    intent: Replace text in an image with new text
+    question: Can I change the text on a sign in a photo to new words?
+  phrasing_ops: 23
   slug: bria-v2-endpoints-api
-- baseURL: https://engine.prod.bria-api.com/v2
-  baseurl_source: declared
+- baseURL: https://engine.prod.bria-api.com
+  baseurl_source: contract
   description: The Video Attribution API from Bria — 2 operation(s) for video attribution.
   name: Bria Video Attribution API
+  phrasing_intents:
+  - id: postAttributionByVideo
+    intent: Attribute a video from a URL
+    question: How do I attribute a video by its URL?
+  - id: postAttributionByVideoEmbedding
+    intent: Attribute a video from its embeddings
+    question: Can I send video still and motion embeddings instead of the video?
+  phrasing_ops: 2
   slug: bria-video-attribution-api
 - baseURL: https://engine.prod.bria-api.com/v2
   baseurl_source: declared
   description: Image-to-Video capabilities
   name: Bria Video Generation API
+  phrasing_intents:
+  - id: generate-video-from-tailored-image
+    intent: Generate a 5-second animation from a tailored image
+    question: Can I turn a tailored model's image into a short animated video?
+  phrasing_ops: 1
   slug: bria-video-generation-api
 - baseURL: https://mcp.prod.bria-api.com/mcp
   baseurl_source: declared
   description: The FastAPI API from Bria — 1 operation(s) for fastapi.
   name: Bria Fast API
+  phrasing_intents:
+  - id: route_else__get
+    intent: Get the root route
+    question: What does the root path of the Fast API return?
+  phrasing_ops: 1
   slug: bria-fastapi-api
 - baseURL: https://mcp.prod.bria-api.com/mcp
   baseurl_source: declared
   description: The Health API from Bria — 2 operation(s) for health.
   name: Bria Health API
+  phrasing_intents:
+  - id: health_live_route_health_live_get
+    intent: Check the live health endpoint
+    question: Is the Bria Health service up right now?
+  - id: health_ready_route_health_ready_get
+    intent: Check readiness of the health endpoint
+    question: Is the health service ready to serve requests?
+  phrasing_ops: 2
   slug: bria-health-api
 artifact_total: 48
 asyncapis:
@@ -360,6 +604,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bria-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bria/terms/bria-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bria-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bria/privacy/bria-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bria-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bria/compliance/bria-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bria-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bria/eligibility/bria-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bria-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bria/ai-preferences/bria-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bria-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bria/data-license/bria-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bria-data-license.yml
 created: '2026-08-08'
 description: 'Bria is an enterprise visual generative AI platform that exposes image generation, image editing, video editing, product-shot and automotive imagery, tailored (fine-tuned) model training, ads generation and content attribution as production REST APIs on engine.prod.bria-api.com. Its models are trained exclusively on licensed data from partners such as Getty Images, Alamy and Envato, and outputs carry commercial licensing and IP indemnification. The v2 API is asynchronous by default: endpoints return a request_id plus a status_url for polling, with signed webhook delivery as the production alternative. Bria publishes ten OpenAPI 3.0 descriptions, a hosted MCP server at mcp.prod.bria-api.com, first-party Agent Skills for coding agents, a Python SDK, ComfyUI/Photoshop/Figma/Nuke/Houdini/OBS integrations, and an llms.txt index on both its documentation and platform hosts.'
 finops:
@@ -380,13 +654,13 @@ modified: '2026-08-08'
 name: Bria
 nav: Providers
 network: true
-overview: 'Bria publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automotive Endpoints API, Dataset API, Editing Endpoints API, and 13 more. Tagged areas include Artificial Intelligence, Generative AI, Image, Image Generation, and Image Editing.
+overview: 'Bria publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Automotive Endpoints API, Dataset API, Editing Endpoints API, and 13 more. Tagged areas include Artificial Intelligence, Generative AI, Image, Image Generation, and Image Editing.
 
 
   The Bria catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bria''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 32 more developer resources.'
+  Bria''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: Bria Plans Pricing
   plan_count: 12
@@ -394,7 +668,7 @@ plans:
 - name: Bria Price Estimates
   plan_count: 0
   slug: bria-price-estimates
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Bria Rate Limits
@@ -419,23 +693,46 @@ scopes:
   summary_line: 3 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 68.2
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.05
+      facet: regulatory
+      mean: 17.9
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.37
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 54.7
     developer_ergonomics: 76.2
     discoverability: 80.0
-    operational_transparency: 65.8
-  previous_composite: 68.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -451,9 +748,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 43.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

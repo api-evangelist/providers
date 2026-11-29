@@ -1,11 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Application approval · portal registration reviewed by LH Cargo API managers
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - https://developer.lufthansa-cargo.com/partneronboardingprocess
+  - https://developer.lufthansa-cargo.com/how-to-connect
   trial: false
   try_now: false
 agent_readiness:
@@ -18,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.lufthansa-cargo.com
@@ -153,14 +159,14 @@ modified: '2026-10-06'
 name: Lufthansa Cargo
 nav: Providers
 network: true
-overview: 'Lufthansa Cargo publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Shipment Tracking API, Shipment Tracking Subscribe API, Routes API, and 7 more. Tagged areas include Logistics, Supply Chain, Germany, Air Cargo, and Freight.
+overview: 'Lufthansa Cargo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Shipment Tracking API, Shipment Tracking Subscribe API, Routes API, and 7 more. Tagged areas include Logistics, Supply Chain, Germany, Air Cargo, and Freight.
 
 
   The Lufthansa Cargo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Lufthansa Cargo''s developer surface includes engineering blog, documentation, support, changelog, signup flow, sandbox, and 7 more developer resources.'
-random_paper: 23
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -176,9 +182,26 @@ rules:
   slug: lufthansa-cargo-rules
 score:
   band: emerging
-  composite: 18.6
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.26
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -188,10 +211,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 50.1
+    contract_quality: 55.6
     developer_ergonomics: 2.4
     discoverability: 57.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -200,7 +223,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 18.6
+  previous_composite: 20.3
   provenance:
     contracts:
       callable: 100.0
@@ -213,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,55 +25,203 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 0
-  name: Microsoft Onedrive Agentic Access
-  operation_count: 18
+- acting_count: 1041
+  human_in_the_loop: 3
+  name: Microsoft OneDrive Agentic Access
+  operation_count: 2078
   slug: microsoft-onedrive-agentic-access
-  summary_line: 18 operations · 7 acting
-api_count: 5
+  summary_line: 2078 operations · 1041 acting · 3 human-in-the-loop
+api_count: 1
 apis:
 - description: 'The OneDrive File Picker is a JavaScript SDK that provides a pre-built UI component for selecting files from OneDrive within web applications. It handles authentication, file browsing, and selection, '
   name: OneDrive File Picker
   slug: file-picker
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The Drives API from Microsoft OneDrive — 4 operation(s) for drives.
-  name: Microsoft OneDrive Drives API
-  slug: microsoft-onedrive-drives-api
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The Sharing API from Microsoft OneDrive — 4 operation(s) for sharing.
-  name: Microsoft OneDrive Sharing API
-  slug: microsoft-onedrive-sharing-api
 - description: File Sharing and Storage
   name: OneDrive
   slug: onedrive
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: The Drive Items API from Microsoft OneDrive — 6 operation(s) for drive items.
-  name: Microsoft OneDrive Drive Items API
-  slug: microsoft-onedrive-drive-items-api
-artifact_total: 22
+  description: The drives.drive.Actions API from Microsoft OneDrive — 135 operation(s) for drives.drive.actions.
+  name: Microsoft OneDrive Drives.drive.Actions API
+  slug: microsoft-onedrive-drives-drive-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.drive API from Microsoft OneDrive — 2 operation(s) for drives.drive.
+  name: Microsoft OneDrive Drives.drive API
+  phrasing_intents:
+  - id: drives.drive.ListDrive
+    intent: List OneDrive and SharePoint drives
+    question: Which OneDrive and SharePoint drives do I have access to?
+  - id: drives.drive.CreateDrive
+    intent: Create a new drive
+    question: How do I create a new SharePoint document library drive?
+  - id: drives.drive.GetDrive
+    intent: Get a drive
+    question: What type and owner does a particular drive have?
+  - id: drives.drive.UpdateDrive
+    intent: Update a drive
+    question: Can I change the type of an existing drive?
+  - id: drives.drive.DeleteDrive
+    intent: Delete a drive
+    question: How do I delete a SharePoint document library drive?
+  phrasing_ops: 5
+  slug: microsoft-onedrive-drives-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.drive.Functions API from Microsoft OneDrive — 599 operation(s) for drives.drive.functions.
+  name: Microsoft OneDrive Drives.drive.Functions API
+  slug: microsoft-onedrive-drives-drive-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.driveItem API from Microsoft OneDrive — 792 operation(s) for drives.driveitem.
+  name: Microsoft OneDrive Drives.drive Item API
+  slug: microsoft-onedrive-drives-driveitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.list API from Microsoft OneDrive — 87 operation(s) for drives.list.
+  name: Microsoft OneDrive Drives.list API
+  slug: microsoft-onedrive-drives-list-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.user API from Microsoft OneDrive — 8 operation(s) for drives.user.
+  name: Microsoft OneDrive Drives.user API
+  phrasing_intents:
+  - id: drives.GetCreatedByUser
+    intent: Get who created a drive
+    question: Who created a particular SharePoint drive?
+  - id: drives.createdByUser.GetMailboxSettings
+    intent: Get the mailbox settings of a drive's creator
+    question: What locale and time zone settings does the user who created a drive have?
+  - id: drives.createdByUser.UpdateMailboxSettings
+    intent: Update the mailbox settings of a drive's creator
+    question: How do I change the time zone on the user who created a drive?
+  - id: drives.createdByUser.ListServiceProvisioningErrors
+    intent: List provisioning errors for a drive's creator
+    question: Which provisioning errors are recorded for the user who created a drive?
+  - id: drives.createdByUser.ServiceProvisioningErrors.GetCount-37a0
+    intent: Count provisioning errors for a drive's creator
+    question: How many provisioning errors exist for the user who created a drive?
+  - id: drives.GetLastModifiedByUser
+    intent: Get who last modified a drive
+    question: Who made the most recent change to a SharePoint drive?
+  - id: drives.lastModifiedByUser.GetMailboxSettings
+    intent: Get the mailbox settings of a drive's last modifier
+    question: What locale and time zone settings does the user who last modified a drive have?
+  - id: drives.lastModifiedByUser.UpdateMailboxSettings
+    intent: Update the mailbox settings of a drive's last modifier
+    question: How do I change the time zone on the user who last modified a drive?
+  phrasing_ops: 10
+  slug: microsoft-onedrive-drives-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.drive API from Microsoft OneDrive — 3 operation(s) for groups.drive.
+  name: Microsoft OneDrive Groups.drive API
+  phrasing_intents:
+  - id: groups.ListDrives
+    intent: List the group's OneDrive for Business drives
+    question: Which group drives exist for a team?
+  - id: groups.GetDrives
+    intent: Get a group's drive
+    question: How do I look up one drive of a group?
+  - id: groups.drives.GetCount-9ca4
+    intent: Count the drives of a group
+    question: How many drives does a group have?
+  phrasing_ops: 3
+  slug: microsoft-onedrive-groups-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.site API from Microsoft OneDrive — 4 operation(s) for groups.site.
+  name: Microsoft OneDrive Groups.site API
+  phrasing_intents:
+  - id: groups.sites.ListDrives
+    intent: List document libraries on a group site
+    question: Which document libraries are on a group site?
+  - id: groups.sites.GetDrives
+    intent: Get a document library on a group site
+    question: How do I look up one document library on a group site?
+  - id: groups.sites.drives.GetCount-ba0d
+    intent: Count document libraries on a group site
+    question: How many document libraries are on a group site?
+  - id: groups.sites.getByPath.ListDrives
+    intent: List drives under a SharePoint group site
+    question: Which document libraries live under a group's SharePoint site?
+  phrasing_ops: 4
+  slug: microsoft-onedrive-groups-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.drive API from Microsoft OneDrive — 3 operation(s) for me.drive.
+  name: Microsoft OneDrive Me.drive API
+  phrasing_intents:
+  - id: me.ListDrives
+    intent: List the drives available to me
+    question: Which OneDrive and SharePoint drives does the signed-in user have access to?
+  - id: me.GetDrives
+    intent: Get one of my drives
+    question: How do I look up a single drive by its ID?
+  - id: me.drives.GetCount-2023
+    intent: Count my drives
+    question: How many drives does the signed-in user have?
+  phrasing_ops: 3
+  slug: microsoft-onedrive-me-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.drive API from Microsoft OneDrive — 4 operation(s) for sites.drive.
+  name: Microsoft OneDrive Sites.drive API
+  phrasing_intents:
+  - id: sites.ListDrives
+    intent: List the document libraries of a site
+    question: Which document libraries live under a SharePoint site?
+  - id: sites.GetDrives
+    intent: Get one drive of a site
+    question: How do I look up a single document library on a site?
+  - id: sites.drives.GetCount-5071
+    intent: Count the drives of a site
+    question: How many document libraries does a site have?
+  - id: sites.getByPath.ListDrives
+    intent: List drives at a path within a site
+    question: Can I list the drives under a folder path within a site?
+  phrasing_ops: 4
+  slug: microsoft-onedrive-sites-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.drive API from Microsoft OneDrive — 3 operation(s) for users.drive.
+  name: Microsoft OneDrive Users.drive API
+  phrasing_intents:
+  - id: users.ListDrives
+    intent: List a user's drives
+    question: Which OneDrive drives does a user have?
+  - id: users.GetDrives
+    intent: Get a user's drive
+    question: How do I look up one drive of a user by its ID?
+  - id: users.drives.GetCount-7cd7
+    intent: Count a user's drives
+    question: How many drives does a user have?
+  phrasing_ops: 3
+  slug: microsoft-onedrive-users-drive-api
+artifact_total: 43
 collections:
 - collection_type: open
   name: Microsoft OneDrive API (Microsoft Graph) DriveItems API
@@ -267,32 +415,93 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
-coverage:
-  checked: '2026-11-04'
-  detail: Same-day re-run found nothing new; the Microsoft Graph MCP endpoint at graph.microsoft.com/mcp/v1 answers 401 before routing, so no live tool list could be read anonymously.
-  evidence:
-  - status: 401
-    url: https://graph.microsoft.com/mcp/v1
-  reason: auth-required
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-onedrive/terms/microsoft-onedrive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-onedrive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-onedrive/privacy/microsoft-onedrive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-onedrive-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-onedrive/deprecation/microsoft-onedrive-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-onedrive-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-onedrive/eligibility/microsoft-onedrive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-onedrive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-onedrive/ai-preferences/microsoft-onedrive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-onedrive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-onedrive/data-license/microsoft-onedrive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-onedrive-data-license.yml
 created: '2024-01-01'
 description: Microsoft OneDrive is a cloud-based file storage and synchronization service. It provides APIs through Microsoft Graph for accessing, managing, and sharing files and folders stored in OneDrive personal and OneDrive for Business.
 finops:
 - has_sources: false
   method: generated
-  name: Microsoft Onedrive Finops
+  name: Microsoft OneDrive Finops
   primary_unit: request
   service_category: API
   slug: microsoft-onedrive-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-onedrive.png
 json_schemas:
+- name: Base collection pagination and count responses
+  property_count: 2
+  slug: microsoft-onedrive-base-collection-pagination-count-response
 - name: GenericList
   property_count: 1
   slug: microsoft-onedrive-generic-list
 - name: GenericObject
   property_count: 0
   slug: microsoft-onedrive-generic-object
+- name: microsoft.graph.columnDefinition
+  property_count: 34
+  slug: microsoft-onedrive-microsoft-graph-column-definition
+- name: microsoft.graph.contentType
+  property_count: 21
+  slug: microsoft-onedrive-microsoft-graph-content-type
+- name: microsoft.graph.driveItem
+  property_count: 46
+  slug: microsoft-onedrive-microsoft-graph-drive-item
+- name: microsoft.graph.drive
+  property_count: 24
+  slug: microsoft-onedrive-microsoft-graph-drive
+- name: mailboxSettings
+  property_count: 10
+  slug: microsoft-onedrive-microsoft-graph-mailbox-settings
+- name: microsoft.graph.permission
+  property_count: 13
+  slug: microsoft-onedrive-microsoft-graph-permission
+- name: microsoft.graph.subscription
+  property_count: 19
+  slug: microsoft-onedrive-microsoft-graph-subscription
+- name: microsoft.graph.user
+  property_count: 139
+  slug: microsoft-onedrive-microsoft-graph-user
+- name: microsoft.graph.workbookChart
+  property_count: 14
+  slug: microsoft-onedrive-microsoft-graph-workbook-chart
+- name: microsoft.graph.workbookRange
+  property_count: 22
+  slug: microsoft-onedrive-microsoft-graph-workbook-range
+- name: microsoft.graph.workbookRangeView
+  property_count: 14
+  slug: microsoft-onedrive-microsoft-graph-workbook-range-view
+- name: microsoft.graph.workbookTable
+  property_count: 16
+  slug: microsoft-onedrive-microsoft-graph-workbook-table
 jsonld:
 - class_count: 1
   name: Microsoft Onedrive Context
@@ -303,54 +512,71 @@ modified: '2026-05-19'
 name: Microsoft OneDrive
 nav: Providers
 network: true
-overview: 'Microsoft OneDrive is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Drives API, Sharing API, Drive Items API, and 2 more. Tagged areas include Cloud Storage, File Storage, File, Microsoft, and Microsoft 365.
+overview: 'Microsoft OneDrive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Drives.drive.Actions API, Drives.drive API, Drives.drive.Functions API, and 10 more. Tagged areas include Cloud Storage, File Storage, File, Microsoft, and Microsoft 365.
 
 
   The Microsoft OneDrive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft OneDrive''s developer surface includes changelog, engineering blog, getting-started guide, authentication, developer portal, documentation, support, and 32 more developer resources.'
+  Microsoft OneDrive''s developer surface includes changelog, engineering blog, getting-started guide, authentication, developer portal, documentation, support, and 38 more developer resources.'
 plans:
-- name: Microsoft Onedrive Plans Pricing
+- name: Microsoft OneDrive Plans Pricing
   plan_count: 3
   slug: microsoft-onedrive-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Microsoft Onedrive Rate Limits
+  name: Microsoft OneDrive Rate Limits
   slug: microsoft-onedrive-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 82
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: Microsoft OneDrive API Rules
-  rule_count: 41
+  rule_count: 43
   severity_counts:
-    error: 39
+    error: 35
     hint: 0
-    info: 1
-    warn: 1
+    info: 3
+    warn: 5
   slug: microsoft-onedrive-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.16
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 57.8
+    artifact_dirs: 40
+    catalog_earned: 54.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.6
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 52.4
+    contract_quality: 60.0
     developer_ergonomics: 66.1
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 38.7
+    discoverability: 76.8
+    operational_transparency: 40.5
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,7 +584,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 30
     mcp: derived
     skills: derived
   regulatory:
@@ -367,24 +593,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 11.1
 screenshot: https://apis.io/screenshots/microsoft-onedrive/microsoft-onedrive-2026-06-20T185515.png
 security:
 - kind: authentication
-  name: Microsoft Onedrive Authentication
+  name: Microsoft OneDrive Authentication
   slug: microsoft-onedrive-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Microsoft Onedrive Domain Security
+  name: Microsoft OneDrive Domain Security
   slug: microsoft-onedrive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Onedrive Vulnerability Disclosure
+  name: Microsoft OneDrive Vulnerability Disclosure
   slug: microsoft-onedrive-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

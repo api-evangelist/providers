@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Qubole Data Service (QDS) REST API for submitting and managing data commands (Hive, Presto, Spark, Hadoop, Pig, shell, DB import/export, notebook), managing compute clusters, scheduling recurring '
@@ -175,6 +179,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/qubole-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/qubole/terms/qubole-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qubole-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qubole/privacy/qubole-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qubole-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qubole/compliance/qubole-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qubole-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qubole/eligibility/qubole-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qubole-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/qubole/data-license/qubole-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qubole-data-license.yml
 created: '2026-07-17'
 description: Qubole is a cloud-native data lake platform (now part of Idera) that lets teams run multiple open-source data-processing engines - Apache Spark, Presto, Hive, Hadoop, and Airflow - together in a single, cost-optimized, self-managing environment across AWS, Microsoft Azure, Google Cloud Platform, and Oracle Cloud Infrastructure. The Qubole Data Service (QDS) automates cluster provisioning, autoscaling, and spot/preemptible instance management to reduce data-lake costs, and exposes a comprehensive REST API for submitting Hive/Presto/Spark/Hadoop commands, managing clusters, scheduling jobs, running notebooks and dashboards, and administering accounts, users, groups, and roles. First-party SDKs (Python qds-sdk, Java, and Ruby), the qds.py command-line tool, and the afctl Airflow CLI wrap the API. This profile was surfaced as a VC-portfolio lead and enriched by the API Evangelist pipeline against Qubole's live public documentation and package registries.
 finops:
@@ -194,17 +223,28 @@ network: true
 overview: 'Qubole is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Data Lake, Big Data, and Analytics.
 
 
-  Qubole''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 21 more developer resources.'
+  Qubole''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 26 more developer resources.'
 plans:
 - name: Qubole Plans Pricing
   plan_count: 3
   slug: qubole-plans-pricing
-random_paper: 0
+random_paper: 24
 score:
   band: developing
-  composite: 46.4
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 44.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.2
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -212,13 +252,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 46.4
+    operational_transparency: 19.0
+  previous_composite: 45.2
   provenance:
     conformance: derived
     mcp: derived
@@ -227,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

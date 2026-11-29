@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Industrial edge data platform for device connectivity, industrial DataOps, edge intelligence, and analytics. Around 871 endpoints in the 4.0.x line; most endpoints are REST while newer areas (DeviceHu
@@ -178,6 +182,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/litmus-automation-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/litmus-automation/terms/litmus-automation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/litmus-automation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/litmus-automation/privacy/litmus-automation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/litmus-automation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/litmus-automation/eligibility/litmus-automation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/litmus-automation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/litmus-automation/ai-preferences/litmus-automation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/litmus-automation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/litmus-automation/data-license/litmus-automation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/litmus-automation-data-license.yml
 created: '2026-07-17'
 description: Litmus Automation (Litmus) is an industrial data platform company that helps manufacturers connect industrial systems, standardize operational data, and deploy analytics, AI, and automation at scale across plant locations. Its products are Litmus Edge (an industrial edge data platform for device connectivity, DataOps, edge intelligence, and analytics), Litmus Edge Manager (centralized fleet management for distributed edge deployments), and Litmus Unify (an MQTT-based Unified Namespace). Litmus exposes a large public API surface — roughly 2,004 endpoints across the three products (REST plus newer GraphQL areas), OAuth2 client-credentials authentication, a standalone litmus-cli, a Python SDK, and an open-source Model Context Protocol (MCP) server for agentic access. Backed by Insight Partners.
 finops:
@@ -201,7 +230,7 @@ network: true
 overview: 'Litmus Automation is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Industrial IoT, Edge Computing, and Unified Namespace.
 
 
-  Litmus Automation''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+  Litmus Automation''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Litmus Automation Plans Pricing
   plan_count: 4
@@ -209,26 +238,37 @@ plans:
 - name: Litmus Automation Price Estimates
   plan_count: 0
   slug: litmus-automation-price-estimates
-random_paper: 4
+random_paper: 10
 score:
   band: developing
-  composite: 51.8
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 48.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.8
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 76.7
-    operational_transparency: 42.1
-  previous_composite: 50.8
+    operational_transparency: 40.5
+  previous_composite: 49.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -237,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

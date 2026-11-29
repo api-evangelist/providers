@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 19
 apis:
 - description: API for communicating with a Camunda 8 cluster.
@@ -288,6 +292,31 @@ common:
   title: ''
   type: Support
   url: https://camunda.com/services/support/
+- group: commercial
+  href: https://artifacts.apis.io/camunda-services/terms/camunda-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/camunda-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/camunda-services/privacy/camunda-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/camunda-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/camunda-services/compliance/camunda-services-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/camunda-services-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/camunda-services/eligibility/camunda-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/camunda-services-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/camunda-services/data-license/camunda-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/camunda-services-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -353,12 +382,12 @@ overview: 'Camunda Services is listed with 19 APIs on the [APIs.io](https://apis
   The Camunda Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Camunda Services'' developer surface includes API reference, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 26 more developer resources.'
+  Camunda Services'' developer surface includes API reference, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Camunda Services Plans Pricing
   plan_count: 3
   slug: camunda-services-plans-pricing
-random_paper: 10
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -374,23 +403,40 @@ rules:
   slug: camunda-services-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.15
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 47.6
-    discoverability: 67.9
-    operational_transparency: 23.7
-  previous_composite: 53.7
+    contract_quality: 29.4
+    developer_ergonomics: 64.3
+    discoverability: 69.6
+    operational_transparency: 28.6
+  previous_composite: 54.2
   provenance:
     conformance: derived
     contracts:
@@ -404,10 +450,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

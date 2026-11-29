@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://api.emergemarket.io/v1
-  baseurl_source: declared
+- baseURL: https://api.emergemarket.io/v2
+  baseurl_source: contract
   description: The Authentication API from Emerge — 3 operation(s) for authentication.
   name: Emerge Authentication API
   slug: emerge-authentication-api
@@ -62,8 +66,8 @@ apis:
   description: The Opportunities API from Emerge — 6 operation(s) for opportunities.
   name: Emerge Opportunities API
   slug: emerge-opportunities-api
-- baseURL: https://api.emergemarket.io/v1
-  baseurl_source: declared
+- baseURL: https://api.emergemarket.io/v2
+  baseurl_source: contract
   description: The Options API from Emerge — 2 operation(s) for options.
   name: Emerge Options API
   slug: emerge-options-api
@@ -72,8 +76,8 @@ apis:
   description: The Shipments API from Emerge — 1 operation(s) for shipments.
   name: Emerge Shipments API
   slug: emerge-shipments-api
-- baseURL: https://api.emergemarket.io/v1
-  baseurl_source: declared
+- baseURL: https://api.emergemarket.io/v2
+  baseurl_source: contract
   description: The Tender API from Emerge — 1 operation(s) for tender.
   name: Emerge Tender API
   slug: emerge-tender-api
@@ -278,6 +282,41 @@ common:
   title: ''
   type: DomainSecurity
   url: security/emerge-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/emerge/terms/emerge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emerge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emerge/privacy/emerge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emerge-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/emerge/deprecation/emerge-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/emerge-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/emerge/compliance/emerge-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/emerge-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/emerge/eligibility/emerge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emerge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emerge/ai-preferences/emerge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emerge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emerge/data-license/emerge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emerge-data-license.yml
 created: '2026-08-12'
 description: Emerge (EmergeTech, Inc.) is a Scottsdale, Arizona freight procurement and transportation spend management platform — marketed as ProcureOS — that moves full truckload, volume/partial truckload and drop-trailer freight sourcing out of spreadsheets and email into a single system. The platform combines contract procurement (annual RFPs, mini-bids, awarding scenarios, carrier scorecards), spot procurement (quoting, tendering, Dynamic Book It Now, tracking and visibility), Emerge AI rate benchmarking and lane intelligence (Rate Pulse), and the Emerge Marketplace of 45,000+ pre-vetted asset-based carriers across the US, Canada and Mexico. Emerge publishes two public REST APIs — a Shipper (public) API for opportunities, options, awards, tenders, shipments, network partners and webhook subscriptions, and a Carrier API for capacity/integration providers responding to rate requests and tenders — plus a documented webhook event catalog, a testing sandbox, and TMS integrations with Project44,
   E2open, MercuryGate and Capacity Link partners.
@@ -295,13 +334,13 @@ modified: '2026-08-12'
 name: Emerge
 nav: Providers
 network: true
-overview: 'Emerge publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Awards API, Network Partners API, and 6 more. Tagged areas include Freight, Logistics, Transportation, Supply Chain, and Procurement.
+overview: 'Emerge publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, Awards API, Network Partners API, and 6 more. Tagged areas include Freight, Logistics, Transportation, Supply Chain, and Procurement.
 
 
   The Emerge catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Emerge''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Emerge''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Emerge Plans Pricing
   plan_count: 0
@@ -326,9 +365,26 @@ rules:
   slug: emerge-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.82
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -336,13 +392,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 60.0
     developer_ergonomics: 30.4
-    discoverability: 73.2
+    discoverability: 83.9
     operational_transparency: 50.0
-  previous_composite: 49.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.8
   provenance:
     conformance: derived
     contracts:
@@ -358,8 +420,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -403,7 +465,7 @@ tags:
 - Freight Marketplace
 - Transportation Management
 - Shipping
-- rate-benchmarking
+- Rate Benchmarking
 - Webhook
 - B2B Marketplace
 website: https://www.emergemarket.com/

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,28 +43,29 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 0
-  name: Amazon Dynamodb Agentic Access
-  operation_count: 15
+- acting_count: 47
+  human_in_the_loop: 1
+  name: Amazon DynamoDB Agentic Access
+  operation_count: 58
   slug: amazon-dynamodb-agentic-access
-  summary_line: 15 operations · 12 acting
-api_count: 1
+  summary_line: 58 operations · 47 acting · 1 human-in-the-loop
+api_count: 19
 apis:
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for batch reading and writing multiple items
   name: Amazon DynamoDB Batch API
   phrasing_intents:
-  - id: batchGetItem
+  - id: BatchGetItem
     intent: Fetch many items by key across tables
     question: How do I read up to 100 items by primary key in a single request?
-  - id: batchWriteItem
+  - id: BatchWriteItem
     intent: Put or delete many items in one batch
     question: How do I load a bunch of items into a table in one call?
   phrasing_ops: 2
@@ -71,18 +75,18 @@ apis:
   description: Operations for putting, getting, updating, and deleting individual items
   name: Amazon DynamoDB Items API
   phrasing_intents:
-  - id: putItem
-    intent: Write or replace an item in a table
-    question: How do I insert a new record into a DynamoDB table?
-  - id: getItem
-    intent: Fetch one item by its primary key
-    question: How do I look up a single record in a table by its primary key?
-  - id: updateItem
-    intent: Edit attributes on an existing item
-    question: How do I change just a few attributes on an existing item without rewriting the whole thing?
-  - id: deleteItem
+  - id: DeleteItem
     intent: Delete one item by its primary key
     question: How do I remove a single record from a DynamoDB table?
+  - id: GetItem
+    intent: Fetch one item by its primary key
+    question: How do I look up a single record in a table by its primary key?
+  - id: PutItem
+    intent: Write or replace an item in a table
+    question: How do I insert a new record into a DynamoDB table?
+  - id: UpdateItem
+    intent: Edit attributes on an existing item
+    question: How do I change just a few attributes on an existing item without rewriting the whole thing?
   phrasing_ops: 4
   slug: amazon-dynamodb-items-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
@@ -90,10 +94,10 @@ apis:
   description: Operations for querying and scanning table data
   name: Amazon DynamoDB Queries API
   phrasing_intents:
-  - id: query
+  - id: Query
     intent: Find items by partition key value
     question: How do I get all items that share one partition key value?
-  - id: scan
+  - id: Scan
     intent: Read every item in a table or index
     question: How do I read through every item in a table without knowing the keys?
   phrasing_ops: 2
@@ -103,32 +107,29 @@ apis:
   description: Operations for creating, describing, updating, listing, and deleting DynamoDB tables
   name: Amazon DynamoDB Tables API
   phrasing_intents:
-  - id: createTable
-    intent: Create a new DynamoDB table
-    question: How do I create a new table in DynamoDB with a partition key and sort key?
-  - id: describeTable
-    intent: Get a table's status, key schema and indexes
-    question: Is my DynamoDB table still being created, or is it active yet?
-  - id: listTables
-    intent: List the tables in my account
-    question: What tables do I have in this account and Region?
-  - id: updateTable
-    intent: Change a table's throughput, billing or indexes
-    question: How do I raise the provisioned read and write capacity on an existing table?
-  - id: deleteTable
+  - id: DeleteTable
     intent: Delete a table and all its items
     question: How do I permanently drop a DynamoDB table along with its data?
-  phrasing_ops: 5
+  - id: DescribeTable
+    intent: Get a table's status, key schema and indexes
+    question: Is my DynamoDB table still being created, or is it active yet?
+  - id: ListTables
+    intent: List the tables in my account
+    question: What tables do I have in this account and Region?
+  - id: UpdateTable
+    intent: Change a table's throughput, billing or indexes
+    question: How do I raise the provisioned read and write capacity on an existing table?
+  phrasing_ops: 4
   slug: amazon-dynamodb-tables-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for transactional reads and writes across multiple items
   name: Amazon DynamoDB Transactions API
   phrasing_intents:
-  - id: transactGetItems
+  - id: TransactGetItems
     intent: Read several items atomically
     question: How do I read several items as one consistent, all-or-nothing snapshot?
-  - id: transactWriteItems
+  - id: TransactWriteItems
     intent: Write several items atomically
     question: How do I make several writes succeed or fail together across tables?
   phrasing_ops: 2
@@ -140,47 +141,282 @@ apis:
   baseurl_source: declared
   description: The Dynamodb Backups API from Amazon DynamoDB — 8 operation(s) for dynamodb backups.
   name: Amazon DynamoDB Dynamodb Backups API
+  phrasing_intents:
+  - id: CreateBackup
+    intent: Create an on-demand backup of a table
+    question: How do I back up a DynamoDB table on demand?
+  - id: DeleteBackup
+    intent: Delete a backup
+    question: How do I delete an old backup I no longer need?
+  - id: DescribeBackup
+    intent: Describe a backup
+    question: What are the details of a specific backup?
+  - id: ListBackups
+    intent: List backups
+    question: Which backups exist for my account?
+  - id: RestoreTableFromBackup
+    intent: Restore a table from a backup
+    question: How do I restore a table from an on-demand backup?
+  - id: RestoreTableToPointInTime
+    intent: Restore a table to a point in time
+    question: How do I restore a table to its state at a specific moment in the past?
+  - id: DescribeContinuousBackups
+    intent: Check continuous backups and PITR status
+    question: Is point in time recovery enabled on my table?
+  - id: UpdateContinuousBackups
+    intent: Enable or disable point in time recovery
+    question: How do I turn point in time recovery on or off for a table?
+  phrasing_ops: 8
   slug: amazon-dynamodb-backups-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Contributor Insights API from Amazon DynamoDB — 3 operation(s) for dynamodb contributor insights.
   name: Amazon DynamoDB Dynamodb Contributor Insights API
+  phrasing_intents:
+  - id: DescribeContributorInsights
+    intent: Describe contributor insights for a table
+    question: Is contributor insights enabled for my DynamoDB table?
+  - id: ListContributorInsights
+    intent: List contributor insights summaries for a table
+    question: Which tables have contributor insights summaries?
+  - id: UpdateContributorInsights
+    intent: Turn contributor insights on or off
+    question: How do I turn on contributor insights for a table?
+  phrasing_ops: 3
   slug: amazon-dynamodb-contributor-insights-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Exports Imports API from Amazon DynamoDB — 6 operation(s) for dynamodb exports imports.
   name: Amazon DynamoDB Dynamodb Exports Imports API
+  phrasing_intents:
+  - id: ExportTableToPointInTime
+    intent: Export a table to S3
+    question: How do I export a DynamoDB table to an S3 bucket?
+  - id: ImportTable
+    intent: Import a table from an S3 bucket
+    question: How do I import data from an S3 bucket into a DynamoDB table?
+  - id: DescribeExport
+    intent: Describe a table export
+    question: Has my table export finished?
+  - id: ListExports
+    intent: List completed table exports
+    question: Which table exports have completed in the last 90 days?
+  - id: DescribeImport
+    intent: Describe an import
+    question: Has my table import finished?
+  - id: ListImports
+    intent: List completed table imports
+    question: Which table imports have completed in the last 90 days?
+  phrasing_ops: 6
   slug: amazon-dynamodb-exports-imports-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Global Tables API from Amazon DynamoDB — 6 operation(s) for dynamodb global tables.
   name: Amazon DynamoDB Dynamodb Global Tables API
+  phrasing_intents:
+  - id: CreateGlobalTable
+    intent: Create a global table from an existing table
+    question: How do I make an existing table a global table replicated across Regions?
+  - id: DescribeGlobalTable
+    intent: Describe a global table
+    question: What Regions is a global table replicated in?
+  - id: ListGlobalTables
+    intent: List global tables in a Region
+    question: Which global tables have a replica in a given Region?
+  - id: UpdateGlobalTable
+    intent: Add or remove replicas in a global table
+    question: How do I add a Region to an existing global table?
+  - id: DescribeGlobalTableSettings
+    intent: Describe Region settings for a global table
+    question: What settings does a global table have in each Region?
+  - id: UpdateGlobalTableSettings
+    intent: Update a global table's settings
+    question: How do I change the write capacity of a global table?
+  phrasing_ops: 6
   slug: amazon-dynamodb-global-tables-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Operations API from Amazon DynamoDB — 2 operation(s) for dynamodb operations.
   name: Amazon DynamoDB Dynamodb Operations API
+  phrasing_intents:
+  - id: DecreaseReplicationFactor
+    intent: Remove nodes from a DAX cluster
+    question: Can I shrink a DAX cluster by removing nodes?
+  - id: IncreaseReplicationFactor
+    intent: Add nodes to a DAX cluster
+    question: How do I scale out a DAX cluster by adding nodes?
+  - id: RebootNode
+    intent: Reboot a DAX cluster node
+    question: How do I restart a single node in a DAX cluster?
+  - id: SearchVectors
+    intent: Search a table's vector index
+    question: How do I find items in a DynamoDB table most similar to a vector?
+  - id: StartBulkPutItems
+    intent: Load S3 data into a DynamoDB table
+    question: How do I load a large dataset from S3 into a DynamoDB table?
+  - id: UntagResource
+    intent: Remove tags from a DynamoDB resource
+    question: How do I remove tags from a DynamoDB table or cluster?
+  - id: DescribeStream
+    intent: Describe a DynamoDB stream
+    question: What is the status of a DynamoDB stream and which table does it belong to?
+  - id: ListStreams
+    intent: List DynamoDB streams
+    question: Which DynamoDB streams exist for my account?
+  phrasing_ops: 13
   slug: amazon-dynamodb-operations-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Resource Policies API from Amazon DynamoDB — 3 operation(s) for dynamodb resource policies.
   name: Amazon DynamoDB Dynamodb Resource Policies API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Remove a table or stream's resource policy
+    question: How do I detach the resource-based policy from a DynamoDB table?
+  - id: GetResourcePolicy
+    intent: Get a table or stream's resource policy
+    question: What resource-based policy is attached to my DynamoDB table?
+  - id: PutResourcePolicy
+    intent: Attach a resource policy to a table or stream
+    question: How do I attach a resource-based policy to a DynamoDB table?
+  phrasing_ops: 3
   slug: amazon-dynamodb-resource-policies-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Streams Kinesis API from Amazon DynamoDB — 2 operation(s) for dynamodb streams kinesis.
   name: Amazon DynamoDB Dynamodb Streams Kinesis API
+  phrasing_intents:
+  - id: DescribeKinesisStreamingDestination
+    intent: Describe Kinesis streaming destinations for a table
+    question: Is Kinesis streaming enabled for my DynamoDB table?
+  - id: DisableKinesisStreamingDestination
+    intent: Stop Kinesis streaming for a table
+    question: How do I stop a DynamoDB table from replicating to a Kinesis stream?
+  - id: EnableKinesisStreamingDestination
+    intent: Start Kinesis streaming for a table
+    question: How do I start a DynamoDB table streaming to a Kinesis stream?
+  - id: UpdateKinesisStreamingDestination
+    intent: Update a Kinesis streaming destination
+    question: Can I change the Kinesis stream a table streams to?
+  phrasing_ops: 4
   slug: amazon-dynamodb-streams-kinesis-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Tags API from Amazon DynamoDB — 2 operation(s) for dynamodb tags.
   name: Amazon DynamoDB Dynamodb Tags API
+  phrasing_intents:
+  - id: ListTags
+    intent: List tags on a DAX cluster
+    question: What tags are attached to my DAX cluster?
+  - id: ListTagsOfResource
+    intent: List tags on a DynamoDB resource
+    question: Which tags are on my DynamoDB table or index?
+  - id: TagResource
+    intent: Tag a DynamoDB resource
+    question: How do I tag a DynamoDB table so it shows up in cost allocation?
+  phrasing_ops: 3
   slug: amazon-dynamodb-tags-api
 - baseURL: https://dynamodb.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamodb Ttl API from Amazon DynamoDB — 2 operation(s) for dynamodb ttl.
   name: Amazon DynamoDB Dynamodb Ttl API
+  phrasing_intents:
+  - id: DescribeTimeToLive
+    intent: Describe a table's TTL setting
+    question: Is Time to Live enabled on my DynamoDB table?
+  - id: UpdateTimeToLive
+    intent: Enable or disable Time to Live on a table
+    question: How do I turn on Time to Live for a table?
+  phrasing_ops: 2
   slug: amazon-dynamodb-ttl-api
+- baseURL: https://dynamodb.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Dynamodb Bulk Operation API from Amazon DynamoDB — 3 operation(s) for dynamodb bulk operation.
+  name: Amazon DynamoDB Dynamodb Bulk Operation API
+  phrasing_intents:
+  - id: CancelBulkOperation
+    intent: Cancel an in-progress bulk operation
+    question: How do I stop a bulk operation that is still running?
+  - id: DescribeBulkOperation
+    intent: Describe a bulk operation
+    question: What is the status of a bulk operation I started?
+  - id: ListBulkOperations
+    intent: List bulk operations
+    question: Which bulk operations started in my account in the last 90 days?
+  - id: Query
+    intent: Query a table by partition key
+    question: How do I read all items with one partition key value?
+  - id: Scan
+    intent: Scan a table or index
+    question: How do I read every item in a table?
+  - id: TransactGetItems
+    intent: Atomically get items from several tables
+    question: How do I read items from multiple tables in one atomic request?
+  - id: TransactWriteItems
+    intent: Atomically write items to several tables
+    question: How do I put, update or delete items across several tables in one atomic request?
+  - id: DecreaseReplicationFactor
+    intent: Remove nodes from a DAX cluster
+    question: How do I shrink a DAX cluster by removing nodes?
+  phrasing_ops: 10
+  slug: amazon-dynamodb-bulk-operation-api
+- baseURL: https://dynamodb.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Dynamodb Cluster API from Amazon DynamoDB — 4 operation(s) for dynamodb cluster.
+  name: Amazon DynamoDB Dynamodb Cluster API
+  phrasing_intents:
+  - id: CreateCluster
+    intent: Create a DAX cluster
+    question: How do I provision a DAX cluster for DynamoDB Accelerator?
+  - id: DeleteCluster
+    intent: Delete a DAX cluster
+    question: How do I delete a DAX cluster I no longer need?
+  - id: DescribeClusters
+    intent: Describe DAX clusters
+    question: What is the status of my DAX clusters?
+  - id: UpdateCluster
+    intent: Update a DAX cluster
+    question: How do I change the maintenance window of an existing DAX cluster?
+  phrasing_ops: 4
+  slug: amazon-dynamodb-cluster-api
+- baseURL: https://dynamodb.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Dynamodb Parameter Group API from Amazon DynamoDB — 4 operation(s) for dynamodb parameter group.
+  name: Amazon DynamoDB Dynamodb Parameter Group API
+  phrasing_intents:
+  - id: CreateParameterGroup
+    intent: Create a DAX parameter group
+    question: How do I create a parameter group for my DAX clusters?
+  - id: DeleteParameterGroup
+    intent: Delete a DAX parameter group
+    question: How do I delete a parameter group I no longer use?
+  - id: DescribeParameterGroups
+    intent: List DAX parameter groups
+    question: Which parameter groups exist for my DAX clusters?
+  - id: UpdateParameterGroup
+    intent: Update parameters in a DAX parameter group
+    question: How do I change the parameter values in a DAX parameter group?
+  phrasing_ops: 4
+  slug: amazon-dynamodb-parameter-group-api
+- baseURL: https://dynamodb.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Dynamodb Subnet Group API from Amazon DynamoDB — 4 operation(s) for dynamodb subnet group.
+  name: Amazon DynamoDB Dynamodb Subnet Group API
+  phrasing_intents:
+  - id: CreateSubnetGroup
+    intent: Create a DAX subnet group
+    question: How do I create a subnet group for my DAX cluster?
+  - id: DeleteSubnetGroup
+    intent: Delete a DAX subnet group
+    question: Can I delete a subnet group that a DAX cluster still uses?
+  - id: DescribeSubnetGroups
+    intent: List DAX subnet groups
+    question: Which subnet groups exist for my DAX clusters?
+  - id: UpdateSubnetGroup
+    intent: Update a DAX subnet group
+    question: How do I change the subnets in a DAX subnet group?
+  phrasing_ops: 4
+  slug: amazon-dynamodb-subnet-group-api
 arazzos:
 - description: Bulk-write a set of items and read them back in a single batch.
   name: Amazon DynamoDB Batch Write Then Batch Get
@@ -200,7 +436,7 @@ arazzos:
 - description: Create a DynamoDB table and poll until it becomes ACTIVE.
   name: Amazon DynamoDB Provision a Table
   slug: amazon-dynamodb-provision-table-workflow
-- description: Write an item and immediately query the partition it belongs to.
+- description: Write an item and immediately Query the partition it belongs to.
   name: Amazon DynamoDB Put Item Then Query
   slug: amazon-dynamodb-put-then-query-workflow
 - description: Scan a table and page through results until the table is exhausted.
@@ -209,7 +445,7 @@ arazzos:
 - description: Atomically write a group of items, then atomically read them back.
   name: Amazon DynamoDB Transactional Write Then Transactional Read
   slug: amazon-dynamodb-transaction-write-then-read-workflow
-artifact_total: 165
+artifact_total: 242
 collections:
 - collection_type: postman
   name: Amazon DynamoDB API
@@ -233,6 +469,54 @@ collections:
   name: Amazon DynamoDB API
   slug: open-amazon-dynamodb
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: agent
+  href: https://artifacts.apis.io/amazon-dynamodb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dynamodb/rules/amazon-dynamodb-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-dynamodb-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dynamodb/rules/amazon-dynamodb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-dynamodb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dynamodb/rules/amazon-dynamodb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-dynamodb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dynamodb/vocabulary/amazon-dynamodb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-dynamodb-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dynamodb/hosts/amazon-dynamodb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-dynamodb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-dynamodb/integrations/amazon-dynamodb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-dynamodb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dynamodb/vendors/amazon-dynamodb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-dynamodb-vendors.yml
 - group: other
   href: https://artifacts.apis.io/amazon-dynamodb/capabilities/amazon-dynamodb-capability-edges.yml
   title: ''
@@ -343,11 +627,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/amazon-dynamodb-rate-limits.yml
-- group: agent
-  href: https://artifacts.apis.io/amazon-dynamodb/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: company
   title: ''
   type: Website
@@ -512,11 +791,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-dynamodb-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-dynamodb/terms/amazon-dynamodb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-dynamodb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dynamodb/compliance/amazon-dynamodb-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-dynamodb-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dynamodb/eligibility/amazon-dynamodb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-dynamodb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-dynamodb/ai-preferences/amazon-dynamodb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-dynamodb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-dynamodb/data-license/amazon-dynamodb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-dynamodb-data-license.yml
 created: '2024-01-15'
 description: Amazon DynamoDB is a fully managed NoSQL database service that provides fast and predictable performance with seamless scalability, allowing you to store and retrieve any amount of data and serve any level of request traffic using key-value and document data models.
 examples:
 - key_count: 3
-  name: Amazon Dynamodb Table Example
+  name: Amazon DynamoDB Table Example
   slug: amazon-dynamodb-table-example
 - key_count: 2
   name: Dynamodb Openapi Attribute Definition Example
@@ -640,16 +944,232 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Dynamodb Finops
+  name: Amazon DynamoDB Finops
   primary_unit: million write request units
   service_category: ''
   slug: amazon-dynamodb-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: CancelBulkOperationInput
+  property_count: 1
+  slug: amazon-dynamodb-cancel-bulk-operation-input
+- name: CancelBulkOperationOutput
+  property_count: 2
+  slug: amazon-dynamodb-cancel-bulk-operation-output
+- name: CreateBackupInput
+  property_count: 2
+  slug: amazon-dynamodb-create-backup-input
+- name: CreateClusterRequest
+  property_count: 15
+  slug: amazon-dynamodb-create-cluster-request
+- name: CreateGlobalTableInput
+  property_count: 2
+  slug: amazon-dynamodb-create-global-table-input
+- name: CreateParameterGroupRequest
+  property_count: 2
+  slug: amazon-dynamodb-create-parameter-group-request
+- name: CreateSubnetGroupRequest
+  property_count: 3
+  slug: amazon-dynamodb-create-subnet-group-request
+- name: DeleteParameterGroupRequest
+  property_count: 1
+  slug: amazon-dynamodb-delete-parameter-group-request
+- name: DeleteParameterGroupResponse
+  property_count: 1
+  slug: amazon-dynamodb-delete-parameter-group-response
+- name: DeleteResourcePolicyInput
+  property_count: 2
+  slug: amazon-dynamodb-delete-resource-policy-input
+- name: DeleteResourcePolicyOutput
+  property_count: 1
+  slug: amazon-dynamodb-delete-resource-policy-output
+- name: DeleteSubnetGroupRequest
+  property_count: 1
+  slug: amazon-dynamodb-delete-subnet-group-request
+- name: DeleteSubnetGroupResponse
+  property_count: 1
+  slug: amazon-dynamodb-delete-subnet-group-response
+- name: DescribeBulkOperationInput
+  property_count: 1
+  slug: amazon-dynamodb-describe-bulk-operation-input
+- name: DescribeBulkOperationOutput
+  property_count: 1
+  slug: amazon-dynamodb-describe-bulk-operation-output
+- name: DescribeClustersRequest
+  property_count: 3
+  slug: amazon-dynamodb-describe-clusters-request
+- name: DescribeContributorInsightsInput
+  property_count: 2
+  slug: amazon-dynamodb-describe-contributor-insights-input
+- name: DescribeContributorInsightsOutput
+  property_count: 7
+  slug: amazon-dynamodb-describe-contributor-insights-output
+- name: DescribeGlobalTableSettingsOutput
+  property_count: 2
+  slug: amazon-dynamodb-describe-global-table-settings-output
+- name: DescribeKinesisStreamingDestinationInput
+  property_count: 1
+  slug: amazon-dynamodb-describe-kinesis-streaming-destination-input
+- name: DescribeKinesisStreamingDestinationOutput
+  property_count: 2
+  slug: amazon-dynamodb-describe-kinesis-streaming-destination-output
+- name: DescribeParameterGroupsRequest
+  property_count: 3
+  slug: amazon-dynamodb-describe-parameter-groups-request
+- name: DescribeParameterGroupsResponse
+  property_count: 2
+  slug: amazon-dynamodb-describe-parameter-groups-response
+- name: DescribeSubnetGroupsRequest
+  property_count: 3
+  slug: amazon-dynamodb-describe-subnet-groups-request
+- name: DescribeSubnetGroupsResponse
+  property_count: 2
+  slug: amazon-dynamodb-describe-subnet-groups-response
+- name: DescribeTimeToLiveInput
+  property_count: 1
+  slug: amazon-dynamodb-describe-time-to-live-input
+- name: DescribeTimeToLiveOutput
+  property_count: 1
+  slug: amazon-dynamodb-describe-time-to-live-output
+- name: ExportTableToPointInTimeInput
+  property_count: 12
+  slug: amazon-dynamodb-export-table-to-point-in-time-input
+- name: GetResourcePolicyInput
+  property_count: 1
+  slug: amazon-dynamodb-get-resource-policy-input
+- name: GetResourcePolicyOutput
+  property_count: 2
+  slug: amazon-dynamodb-get-resource-policy-output
+- name: GetShardIteratorInput
+  property_count: 5
+  slug: amazon-dynamodb-get-shard-iterator-input
+- name: ImportTableInput
+  property_count: 6
+  slug: amazon-dynamodb-import-table-input
+- name: KinesisStreamingDestinationInput
+  property_count: 3
+  slug: amazon-dynamodb-kinesis-streaming-destination-input
+- name: KinesisStreamingDestinationOutput
+  property_count: 4
+  slug: amazon-dynamodb-kinesis-streaming-destination-output
+- name: ListBackupsInput
+  property_count: 6
+  slug: amazon-dynamodb-list-backups-input
+- name: ListBackupsOutput
+  property_count: 2
+  slug: amazon-dynamodb-list-backups-output
+- name: ListBulkOperationsInput
+  property_count: 2
+  slug: amazon-dynamodb-list-bulk-operations-input
+- name: ListBulkOperationsOutput
+  property_count: 2
+  slug: amazon-dynamodb-list-bulk-operations-output
+- name: ListContributorInsightsInput
+  property_count: 3
+  slug: amazon-dynamodb-list-contributor-insights-input
+- name: ListContributorInsightsOutput
+  property_count: 2
+  slug: amazon-dynamodb-list-contributor-insights-output
+- name: ListExportsInput
+  property_count: 3
+  slug: amazon-dynamodb-list-exports-input
+- name: ListExportsOutput
+  property_count: 2
+  slug: amazon-dynamodb-list-exports-output
+- name: ListGlobalTablesInput
+  property_count: 3
+  slug: amazon-dynamodb-list-global-tables-input
+- name: ListImportsInput
+  property_count: 3
+  slug: amazon-dynamodb-list-imports-input
+- name: ListImportsOutput
+  property_count: 2
+  slug: amazon-dynamodb-list-imports-output
+- name: ListTagsOfResourceInput
+  property_count: 2
+  slug: amazon-dynamodb-list-tags-of-resource-input
+- name: ListTagsOfResourceOutput
+  property_count: 2
+  slug: amazon-dynamodb-list-tags-of-resource-output
+- name: ListTagsRequest
+  property_count: 2
+  slug: amazon-dynamodb-list-tags-request
+- name: ListTagsResponse
+  property_count: 2
+  slug: amazon-dynamodb-list-tags-response
+- name: PutResourcePolicyInput
+  property_count: 4
+  slug: amazon-dynamodb-put-resource-policy-input
+- name: PutResourcePolicyOutput
+  property_count: 1
+  slug: amazon-dynamodb-put-resource-policy-output
+- name: QueryInput
+  property_count: 17
+  slug: amazon-dynamodb-query-input
+- name: QueryOutput
+  property_count: 5
+  slug: amazon-dynamodb-query-output
+- name: RestoreTableFromBackupInput
+  property_count: 9
+  slug: amazon-dynamodb-restore-table-from-backup-input
+- name: RestoreTableToPointInTimeInput
+  property_count: 12
+  slug: amazon-dynamodb-restore-table-to-point-in-time-input
+- name: ScanInput
+  property_count: 16
+  slug: amazon-dynamodb-scan-input
+- name: ScanOutput
+  property_count: 5
+  slug: amazon-dynamodb-scan-output
+- name: SearchVectorsInput
+  property_count: 9
+  slug: amazon-dynamodb-search-vectors-input
 - name: Amazon DynamoDB Table
   property_count: 16
   slug: amazon-dynamodb-table
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-dynamodb-tag-resource-input
+- name: UpdateClusterRequest
+  property_count: 7
+  slug: amazon-dynamodb-update-cluster-request
+- name: UpdateContinuousBackupsInput
+  property_count: 2
+  slug: amazon-dynamodb-update-continuous-backups-input
+- name: UpdateContributorInsightsInput
+  property_count: 4
+  slug: amazon-dynamodb-update-contributor-insights-input
+- name: UpdateContributorInsightsOutput
+  property_count: 4
+  slug: amazon-dynamodb-update-contributor-insights-output
+- name: UpdateGlobalTableInput
+  property_count: 2
+  slug: amazon-dynamodb-update-global-table-input
+- name: UpdateGlobalTableSettingsInput
+  property_count: 6
+  slug: amazon-dynamodb-update-global-table-settings-input
+- name: UpdateGlobalTableSettingsOutput
+  property_count: 2
+  slug: amazon-dynamodb-update-global-table-settings-output
+- name: UpdateKinesisStreamingDestinationInput
+  property_count: 3
+  slug: amazon-dynamodb-update-kinesis-streaming-destination-input
+- name: UpdateKinesisStreamingDestinationOutput
+  property_count: 4
+  slug: amazon-dynamodb-update-kinesis-streaming-destination-output
+- name: UpdateParameterGroupRequest
+  property_count: 2
+  slug: amazon-dynamodb-update-parameter-group-request
+- name: UpdateSubnetGroupRequest
+  property_count: 3
+  slug: amazon-dynamodb-update-subnet-group-request
+- name: UpdateTimeToLiveInput
+  property_count: 2
+  slug: amazon-dynamodb-update-time-to-live-input
+- name: UpdateTimeToLiveOutput
+  property_count: 1
+  slug: amazon-dynamodb-update-time-to-live-output
 - name: AttributeDefinition
   property_count: 2
   slug: dynamodb-openapi-attribute-definition
@@ -753,7 +1273,7 @@ json_schemas:
   property_count: 4
   slug: dynamodb-openapi-update-table-input
 json_structures:
-- name: Amazon Dynamodb Table Structure
+- name: Amazon DynamoDB Table Structure
   property_count: 16
   slug: amazon-dynamodb-table-structure
 - name: Dynamodb Openapi Attribute Definition Structure
@@ -872,21 +1392,21 @@ modified: '2026-09-18'
 name: Amazon DynamoDB
 nav: Providers
 network: true
-overview: 'Amazon DynamoDB publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Items API, Queries API, and 12 more. Tagged areas include Amazon Web Services, Database, Document Store, Key-Value Store, and NoSQL.
+overview: 'Amazon DynamoDB is listed with 19 APIs on the [APIs.io](https://apis.io/) network, including Batch API, Items API, Queries API, and 16 more. Tagged areas include Amazon Web Services, Database, Document Store, Key-Value Store, and NoSQL.
 
 
-  The Amazon DynamoDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon DynamoDB catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DynamoDB''s developer surface includes CLI, sandbox, changelog, pricing, authentication, developer portal, documentation, and 53 more developer resources.'
+  Amazon DynamoDB''s developer surface includes getting-started guide, CLI, sandbox, changelog, pricing, authentication, developer portal, and 67 more developer resources.'
 plans:
-- name: Amazon Dynamodb Plans Pricing
+- name: Amazon DynamoDB Plans Pricing
   plan_count: 12
   slug: amazon-dynamodb-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 8
-  name: Amazon Dynamodb Rate Limits
+  name: Amazon DynamoDB Rate Limits
   slug: amazon-dynamodb-rate-limits
 rules:
 - authorship: generated
@@ -901,6 +1421,18 @@ rules:
     warn: 4
   slug: amazon-dynamodb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon DynamoDB API Rules
+  rule_count: 65
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-dynamodb-rules
+- authorship: generated
   effective_rule_count: 75
   extends:
   - spectral:oas
@@ -914,36 +1446,53 @@ rules:
   slug: amazon-dynamodb-spectral-rules
 score:
   band: exemplar
-  composite: 80.9
+  composite: 83.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 80.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.92
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 89.4
+    artifact_dirs: 50
+    catalog_earned: 96.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.6
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 71.7
+    contract_quality: 84.8
     developer_ergonomics: 81.5
     discoverability: 81.7
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.9
+  previous_composite: 83.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 64.3
-      total: 14
+      marker_coverage: 94.7
+      total: 19
     mcp: first-party
     skills: derived
   regulatory:
@@ -952,8 +1501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -961,24 +1510,24 @@ score:
 screenshot: https://apis.io/screenshots/amazon-dynamodb/amazon-dynamodb-2026-06-20T171630.png
 security:
 - kind: authentication
-  name: Amazon Dynamodb Authentication
+  name: Amazon DynamoDB Authentication
   slug: amazon-dynamodb-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Amazon Dynamodb Domain Security
+  name: Amazon DynamoDB Domain Security
   slug: amazon-dynamodb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Dynamodb Vulnerability Disclosure
+  name: Amazon DynamoDB Vulnerability Disclosure
   slug: amazon-dynamodb-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Dynamodb Trust Center
+  name: Amazon DynamoDB Trust Center
   slug: amazon-dynamodb-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 4
 skills:
-- name: Provision a DynamoDB table safely
+- name: provision-a-dynamodb-table-safely
   slug: amazon-dynamodb-provision-a-table-safely
 - name: Query and paginate a DynamoDB table completely
   slug: amazon-dynamodb-query-and-paginate

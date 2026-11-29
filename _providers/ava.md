@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,21 @@ common:
   title: ''
   type: Compliance
   url: https://www.meetava.com/legal/security
+- group: other
+  href: https://artifacts.apis.io/ava/privacy/ava-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ava-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ava/compliance/ava-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ava-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ava/eligibility/ava-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ava-eligibility.yml
 created: '2026-07-17'
 description: Ava is a consumer financial-technology company that helps people build credit and reduce the cost of debt. Its products include the Ava Credit Builder Mastercard (a no-interest card usable at approved subscription merchants), a Save & Build secured savings loan, and rent and utility payment reporting to the three major U.S. credit bureaus (TransUnion, Equifax, Experian). Ava operates as a mobile app on a subscription model and partners with regulated banks and lenders (including Patriot Bank, N.A. and Pier Lending) to deliver its products. This profile was surfaced as a Greylock portfolio company and enriched by the API Evangelist pipeline; Ava is a consumer app and does not publish a public developer API.
 image: https://cdn.prod.website-files.com/64535b38dcff96926602d822/6489585aa9277d495f50890f_Home%20%2B%20Primary.webp
@@ -93,13 +112,24 @@ network: true
 overview: 'Ava is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Credit Building, Consumer Finance, and Credit Score.
 
 
-  Ava''s developer surface includes engineering blog, pricing, support, and 7 more developer resources.'
+  Ava''s developer surface includes engineering blog, pricing, support, and 10 more developer resources.'
 random_paper: 0
 score:
   band: emerging
-  composite: 16.2
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.38
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +137,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.2
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

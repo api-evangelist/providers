@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,17 +35,33 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
+  href: https://artifacts.apis.io/conjectag/hosts/conjectag-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/conjectag-hosts.yml
+- group: other
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/oracle/
+coverage:
+  checked: '2026-11-25'
+  detail: Conject's own domain conject.com now redirects to Oracle's Aconex product page, so the company operates no independent site, docs or API surface.
+  evidence:
+  - status: 200
+    url: https://www.conject.com/
+  - status: 200
+    url: https://conject.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Conjectag (Conject AG / Conject Holding GmbH) was a Munich-based German construction technology company founded in 2000 that provided cloud-based software for the built environment, covering project management, collaboration, document control, and construction cost management for the AEC (architecture, engineering, and construction) sector. It was surfaced as a historical Earlybird Venture Capital portfolio company. Conject was acquired by the Australian construction collaboration platform Aconex in March 2016, and Aconex was subsequently acquired by Oracle in December 2017; the company no longer operates independently and publishes no live website or developer/API surface. This profile is retained for network provenance rather than active enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/conjectag.png
@@ -57,7 +76,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -89,14 +108,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

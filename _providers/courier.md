@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -307,7 +311,7 @@ modified: '2026-09-16'
 name: Courier
 nav: Providers
 network: true
-overview: 'Courier publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inbox Real-Time API, Audiences API, Audit Events API, and 19 more. Tagged areas include Notification, Email, SMS, Push, and Real-Time.
+overview: 'Courier publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Inbox Real-Time API, Audiences API, Audit Events API, and 19 more. Tagged areas include Notification, Email, SMS, Push, and Real-Time.
 
 
   The Courier catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -318,7 +322,7 @@ plans:
 - name: Courier Plans Pricing
   plan_count: 1
   slug: courier-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Courier Rate Limits
@@ -338,7 +342,24 @@ rules:
   slug: courier-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 32.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.05
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.5
@@ -348,13 +369,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
     contract_quality: 63.7
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 33.4
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     contracts:
@@ -367,9 +388,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

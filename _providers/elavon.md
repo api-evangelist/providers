@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,14 +19,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Elavon provides a payment gateway API documented at the developer portal, but no machine‑readable OpenAPI spec was found.
@@ -131,6 +135,11 @@ common:
   title: ''
   type: SupportCenter
   url: https://www.elavon.com/support-center.html
+- group: other
+  href: https://artifacts.apis.io/elavon/privacy/elavon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elavon-privacy-policy.yml
 coverage:
   checked: '2026-10-26'
   detail: Developer portal pages are JavaScript-rendered and no machine‑readable spec was found.
@@ -153,33 +162,44 @@ overview: 'Elavon is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Elavon catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Elavon''s developer surface includes changelog, authentication, support, documentation, and 14 more developer resources.'
+  Elavon''s developer surface includes changelog, authentication, support, documentation, and 15 more developer resources.'
 random_paper: 21
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 19.5
+      score: 8.9
+      weight: 0.15
+    base: 31.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.11
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 42.9
     discoverability: 55.4
-    operational_transparency: 34.2
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.9
+  previous_composite: 30.1
   provenance:
     mcp: unknown
   regulatory:
@@ -187,10 +207,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -115,6 +119,7 @@ apis:
   slug: instructure-lti-toolconfigurationsapi-api
 - baseURL: https://{canvas_domain}/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Security API from Instructure — 2 operation(s) for security.
   name: Instructure Security API
   slug: instructure-security-api
@@ -249,6 +254,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/instructure-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/instructure/compliance/instructure-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/instructure-compliance.yml
 created: '2026-06-13'
 description: Instructure is an EdTech company best known for Canvas LMS, a widely adopted learning management system used by thousands of educational institutions and organizations worldwide. The platform provides a comprehensive REST API and GraphQL API enabling developers to programmatically access and manage courses, enrollments, assignments, grades, discussions, and institutional data. Instructure also offers the Data Access Platform (DAP) for bulk data queries, New Quizzes API, Canvas Studio API, and support for LTI 1.3 integrations. Authentication is handled via OAuth2 with per-token dynamic rate limiting, and all API responses are returned in JSON over HTTPS.
 examples:
@@ -339,18 +349,18 @@ modified: '2026-06-13'
 name: Instructure
 nav: Providers
 network: true
-overview: 'Instructure publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including ExternalTool API, Lti::AccountExternalTool API, Lti::AccountLookup API, and 12 more. Tagged areas include Enrollment, Instructure, EdTech, Education, and LMS.
+overview: 'Instructure publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including ExternalTool API, Lti::AccountExternalTool API, Lti::AccountLookup API, and 12 more. Tagged areas include Enrollment, Instructure, EdTech, Education, and LMS.
 
 
   The Instructure catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Instructure''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
+  Instructure''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Instructure Plans Pricing
   plan_count: 3
   slug: instructure-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Instructure Rate Limits
@@ -374,9 +384,26 @@ scopes:
   summary_line: 17 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.6
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.83
+      facet: regulatory
+      mean: 18.4
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
@@ -384,13 +411,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 52.1
+    contract_quality: 56.1
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 36.6
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     contracts:
@@ -404,8 +431,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

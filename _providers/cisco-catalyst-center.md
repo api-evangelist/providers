@@ -14,21 +14,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,10 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 40
+  human_in_the_loop: 0
+  name: Cisco Catalyst Center Agentic Access
+  operation_count: 185
+  slug: cisco-catalyst-center-agentic-access
+  summary_line: 185 operations · 40 acting
 api_count: 27
 apis:
 - description: 'First-party open-source Model Context Protocol server for Catalyst Center, published by Cisco under Apache-2.0 at cisco-en-programmability/catc-mcp-oss. It is self-hosted: the operator builds the Dock'
@@ -190,7 +202,7 @@ apis:
   description: Operations related to Catalyst Center - Gets the Network Device details
   name: Cisco Catalyst Center Network Devices API
   slug: cisco-catalyst-center-network-devices-api
-artifact_total: 44
+artifact_total: 148
 asyncapis:
 - description: ''
   name: Cisco Catalyst Center Webhooks
@@ -546,6 +558,16 @@ common:
   title: ''
   type: Ansible
   url: https://galaxy.ansible.com/ui/repo/published/cisco/catalystcenter/
+- group: other
+  href: https://artifacts.apis.io/cisco-catalyst-center/privacy/cisco-catalyst-center-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-catalyst-center-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/cisco-catalyst-center/deprecation/cisco-catalyst-center-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cisco-catalyst-center-deprecation-policy.yml
 created: '2026-08-19'
 description: Cisco Catalyst Center, formerly DNA Center, is Cisco's intent-based networking controller for enterprise campus, branch and wireless networks. It covers network design and hierarchy, device discovery and provisioning, software image management, SD-Access fabric, policy, telemetry and Assurance analytics. Catalyst Center exposes a northbound REST Intent API under /dna/intent/api/v1 plus an Assurance data API under /dna/data/api/v1, authenticated with an X-Auth-Token bearer token obtained from a Basic-auth token endpoint. Cisco publishes 27 OpenAPI 3.0 documents for the Assurance surface in the cisco-en-programmability GitHub organization, a first-party open-source MCP server bundling 516 generated Catalyst Center API tools, Python and Go SDKs, Ansible collections and a Terraform provider. The controller is customer-deployed, so the API base URL is the customer's own appliance host; Cisco runs always-on DevNet sandboxes for anonymous evaluation.
 finops:
@@ -557,6 +579,318 @@ finops:
   slug: cisco-catalyst-center-finops
   template: true
 image: https://www.cisco.com/c/dam/assets/swa/img/anchor-info/cisco-logo-riq.png
+json_schemas:
+- name: AAAServiceListResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-aaaservice-list-response-model
+- name: AAAServicesQueryRequest
+  property_count: 4
+  slug: cisco-catalyst-center-aaaservices-query-request
+- name: AAAServicesSummaryAnalyticsRequest
+  property_count: 7
+  slug: cisco-catalyst-center-aaaservices-summary-analytics-request
+- name: AAAServicesTopNAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-aaaservices-top-nanalytics-request
+- name: AAAServicesTrendAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-aaaservices-trend-analytics-request
+- name: AAAServicesTrendAnalyticsResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-aaaservices-trend-analytics-response-model
+- name: ApplicationHealthScoreDefinitionListResponse
+  property_count: 3
+  slug: cisco-catalyst-center-application-health-score-definition-list-response
+- name: ApplicationHealthScoreDefinitionListWithoutPaginationResponse
+  property_count: 2
+  slug: cisco-catalyst-center-application-health-score-definition-list-without-pagination-response
+- name: ApplicationHealthScoreDefinitionRequest
+  property_count: 26
+  slug: cisco-catalyst-center-application-health-score-definition-request
+- name: ApplicationHealthScoreDefinitionResponse
+  property_count: 2
+  slug: cisco-catalyst-center-application-health-score-definition-response
+- name: ApplicationHealthScoreDefinition
+  property_count: 26
+  slug: cisco-catalyst-center-application-health-score-definition
+- name: AppxCountIntegerResponse
+  property_count: 2
+  slug: cisco-catalyst-center-appx-count-integer-response
+- name: AssuranceTaskInfo
+  property_count: 2
+  slug: cisco-catalyst-center-assurance-task-info
+- name: AssuranceTasks
+  property_count: 3
+  slug: cisco-catalyst-center-assurance-tasks
+- name: asyncInfoContainer
+  property_count: 2
+  slug: cisco-catalyst-center-async-info-container
+- name: ClientDeviceEnergyQueryRequest
+  property_count: 7
+  slug: cisco-catalyst-center-client-device-energy-query-request
+- name: Count Integer Response
+  property_count: 2
+  slug: cisco-catalyst-center-count-integer-response
+- name: Count Response
+  property_count: 2
+  slug: cisco-catalyst-center-count-response
+- name: CustomIssueDefinitionDetail
+  property_count: 12
+  slug: cisco-catalyst-center-custom-issue-definition-detail
+- name: CustomIssueDefinitionResponse
+  property_count: 1
+  slug: cisco-catalyst-center-custom-issue-definition-response
+- name: CustomIssueDefinitionsResponse
+  property_count: 3
+  slug: cisco-catalyst-center-custom-issue-definitions-response
+- name: DeviceDeploymentStatusListResponse
+  property_count: 2
+  slug: cisco-catalyst-center-device-deployment-status-list-response
+- name: DeviceEnergySummaryAnalyticsRequest
+  property_count: 7
+  slug: cisco-catalyst-center-device-energy-summary-analytics-request
+- name: DeviceEnergyTrendAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-device-energy-trend-analytics-request
+- name: DHCPServiceListResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-dhcpservice-list-response-model
+- name: DHCPServicesQueryRequest
+  property_count: 4
+  slug: cisco-catalyst-center-dhcpservices-query-request
+- name: DHCPServicesSummaryAnalyticsRequest
+  property_count: 7
+  slug: cisco-catalyst-center-dhcpservices-summary-analytics-request
+- name: DHCPServicesTopNAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-dhcpservices-top-nanalytics-request
+- name: DHCPServicesTrendAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-dhcpservices-trend-analytics-request
+- name: DHCPServicesTrendAnalyticsResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-dhcpservices-trend-analytics-response-model
+- name: DNSServiceListResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-dnsservice-list-response-model
+- name: DNSServicesQueryRequest
+  property_count: 4
+  slug: cisco-catalyst-center-dnsservices-query-request
+- name: DNSServicesSummaryAnalyticsRequest
+  property_count: 7
+  slug: cisco-catalyst-center-dnsservices-summary-analytics-request
+- name: DNSServicesTopNAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-dnsservices-top-nanalytics-request
+- name: DNSServicesTrendAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-dnsservices-trend-analytics-request
+- name: DNSServicesTrendAnalyticsResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-dnsservices-trend-analytics-response-model
+- name: EventChildEventsResponse
+  property_count: 2
+  slug: cisco-catalyst-center-event-child-events-response
+- name: EventDetailResponse
+  property_count: 2
+  slug: cisco-catalyst-center-event-detail-response
+- name: EventListResponse
+  property_count: 3
+  slug: cisco-catalyst-center-event-list-response
+- name: EventsCountRequest
+  property_count: 4
+  slug: cisco-catalyst-center-events-count-request
+- name: EventsRequest
+  property_count: 7
+  slug: cisco-catalyst-center-events-request
+- name: FabricSummaryResponse
+  property_count: 2
+  slug: cisco-catalyst-center-fabric-summary-response
+- name: FilterGroupAssociationCreateRequest
+  property_count: 4
+  slug: cisco-catalyst-center-filter-group-association-create-request
+- name: FilterGroupAssociationCreateResponse
+  property_count: 1
+  slug: cisco-catalyst-center-filter-group-association-create-response
+- name: FilterGroupAssociationsResponse
+  property_count: 2
+  slug: cisco-catalyst-center-filter-group-associations-response
+- name: FilterGroupCreateRequest
+  property_count: 3
+  slug: cisco-catalyst-center-filter-group-create-request
+- name: FilterGroupCreateResponse
+  property_count: 1
+  slug: cisco-catalyst-center-filter-group-create-response
+- name: FilterGroupListResponse
+  property_count: 3
+  slug: cisco-catalyst-center-filter-group-list-response
+- name: FilterGroupResponse
+  property_count: 2
+  slug: cisco-catalyst-center-filter-group-response
+- name: HealthScoreDefinitionListResponse
+  property_count: 3
+  slug: cisco-catalyst-center-health-score-definition-list-response
+- name: HealthScoreDefinitionResponse
+  property_count: 2
+  slug: cisco-catalyst-center-health-score-definition-response
+- name: HealthScoreDefinition
+  property_count: 10
+  slug: cisco-catalyst-center-health-score-definition
+- name: IgnoreIssuesRequest
+  property_count: 2
+  slug: cisco-catalyst-center-ignore-issues-request
+- name: inline_response_202_1
+  property_count: 2
+  slug: cisco-catalyst-center-inline-response-202-1
+- name: inline_response_202_2
+  property_count: 2
+  slug: cisco-catalyst-center-inline-response-202-2
+- name: inline_response_202
+  property_count: 2
+  slug: cisco-catalyst-center-inline-response-202
+- name: Integer Response
+  property_count: 2
+  slug: cisco-catalyst-center-integer-response
+- name: InterfaceTrendRequest
+  property_count: 7
+  slug: cisco-catalyst-center-interface-trend-request
+- name: InterfaceTrendResponseList
+  property_count: 2
+  slug: cisco-catalyst-center-interface-trend-response-list
+- name: InterfacesQueryRequest
+  property_count: 7
+  slug: cisco-catalyst-center-interfaces-query-request
+- name: InterfacesQueryResponse
+  property_count: 3
+  slug: cisco-catalyst-center-interfaces-query-response
+- name: InterfacesResponse
+  property_count: 3
+  slug: cisco-catalyst-center-interfaces-response
+- name: IssueTriggerDefinitionListResponse
+  property_count: 3
+  slug: cisco-catalyst-center-issue-trigger-definition-list-response
+- name: IssueTriggerDefinition
+  property_count: 14
+  slug: cisco-catalyst-center-issue-trigger-definition
+- name: IssuesSummaryAnalyticsRequest
+  property_count: 7
+  slug: cisco-catalyst-center-issues-summary-analytics-request
+- name: IssuesTopNAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-issues-top-nanalytics-request
+- name: IssuesTrendAnalyticsRequest
+  property_count: 8
+  slug: cisco-catalyst-center-issues-trend-analytics-request
+- name: NetworkApplicationClientsResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-network-application-clients-response-model
+- name: Count Integer Response
+  property_count: 2
+  slug: cisco-catalyst-center-network-application-count-integer-response
+- name: NetworkApplicationSummaryResponse
+  property_count: 3
+  slug: cisco-catalyst-center-network-application-summary-response
+- name: NetworkApplicationTrendResponse
+  property_count: 3
+  slug: cisco-catalyst-center-network-application-trend-response
+- name: NetworkApplicationsResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-network-applications-response-model
+- name: NetworkDeviceEnergyQueryRequest
+  property_count: 7
+  slug: cisco-catalyst-center-network-device-energy-query-request
+- name: NetworkDeviceTrendRequest
+  property_count: 8
+  slug: cisco-catalyst-center-network-device-trend-request
+- name: NetworkDevicesEnergyQueryResponse
+  property_count: 3
+  slug: cisco-catalyst-center-network-devices-energy-query-response
+- name: NetworkDevicesQueryRequest
+  property_count: 7
+  slug: cisco-catalyst-center-network-devices-query-request
+- name: NetworkDevicesSummaryRequest
+  property_count: 7
+  slug: cisco-catalyst-center-network-devices-summary-request
+- name: NetworkDevicesTopNAnalyticsResponse
+  property_count: 3
+  slug: cisco-catalyst-center-network-devices-top-nanalytics-response
+- name: NetworkDevicesTopNRequest
+  property_count: 8
+  slug: cisco-catalyst-center-network-devices-top-nrequest
+- name: NetworkDevicesTrendRequest
+  property_count: 8
+  slug: cisco-catalyst-center-network-devices-trend-request
+- name: PacketCaptureDeployInfoList
+  property_count: 0
+  slug: cisco-catalyst-center-packet-capture-deploy-info-list
+- name: PacketCaptureDeployedInfoListResponse
+  property_count: 2
+  slug: cisco-catalyst-center-packet-capture-deployed-info-list-response
+- name: PreviewDeviceStatusDetailsListResponse
+  property_count: 2
+  slug: cisco-catalyst-center-preview-device-status-details-list-response
+- name: PreviewListResponse
+  property_count: 2
+  slug: cisco-catalyst-center-preview-list-response
+- name: SiteAnalyticsListResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-site-analytics-list-response-model
+- name: SiteAnalyticsQueryRequest
+  property_count: 6
+  slug: cisco-catalyst-center-site-analytics-query-request
+- name: SiteAnalyticsSummaryRequest
+  property_count: 4
+  slug: cisco-catalyst-center-site-analytics-summary-request
+- name: SiteAnalyticsTopNRequest
+  property_count: 6
+  slug: cisco-catalyst-center-site-analytics-top-nrequest
+- name: SiteAnalyticsTrendRequest
+  property_count: 6
+  slug: cisco-catalyst-center-site-analytics-trend-request
+- name: SiteAnalyticsTrendResponseModel
+  property_count: 3
+  slug: cisco-catalyst-center-site-analytics-trend-response-model
+- name: siteHealthSummariesNoAggregatesWrapper
+  property_count: 2
+  slug: cisco-catalyst-center-site-health-summaries-no-aggregates-wrapper
+- name: siteHealthSummaries
+  property_count: 3
+  slug: cisco-catalyst-center-site-health-summaries
+- name: SiteHealthSummariesTrend
+  property_count: 3
+  slug: cisco-catalyst-center-site-health-summaries-trend
+- name: SitesEnergyQueryRequest
+  property_count: 7
+  slug: cisco-catalyst-center-sites-energy-query-request
+- name: SitesSummaryAnalyticsRequest
+  property_count: 4
+  slug: cisco-catalyst-center-sites-summary-analytics-request
+- name: Task Response
+  property_count: 2
+  slug: cisco-catalyst-center-task-response
+- name: ThousandEyesPathTracesResponse
+  property_count: 3
+  slug: cisco-catalyst-center-thousand-eyes-path-traces-response
+- name: ThousandEyesTestResultsResponse
+  property_count: 3
+  slug: cisco-catalyst-center-thousand-eyes-test-results-response
+- name: ThousandEyesTestResultsTrendResponse
+  property_count: 3
+  slug: cisco-catalyst-center-thousand-eyes-test-results-trend-response
+- name: TransitNetworkSummary
+  property_count: 39
+  slug: cisco-catalyst-center-transit-network-summary
+- name: transitNetworkSummaryTrend
+  property_count: 3
+  slug: cisco-catalyst-center-transit-network-summary-trend
+- name: TransitNetworksSummaries
+  property_count: 3
+  slug: cisco-catalyst-center-transit-networks-summaries
+jsonld:
+- class_count: 120
+  name: Cisco Catalyst Center Context
+  property_count: 287
+  slug: cisco-catalyst-center-context
 layout: provider
 mcp_servers:
 - description: MCP server; 516 tools listed.
@@ -566,18 +900,18 @@ modified: '2026-08-19'
 name: Cisco Catalyst Center
 nav: Providers
 network: true
-overview: 'Cisco Catalyst Center publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including AAA Services API, Application Health Score Definitions API, Assurance Events API, and 27 more. Tagged areas include Network Automation, Intent-Based Networking, Networking, Assurance, and Enterprise.
+overview: 'Cisco Catalyst Center publishes 27 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including AAA Services API, Application Health Score Definitions API, Assurance Events API, and 27 more. Tagged areas include Network Automation, Intent-Based Networking, Networking, Assurance, and Enterprise.
 
 
-  The Cisco Catalyst Center catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Cisco Catalyst Center catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cisco Catalyst Center''s developer surface includes developer portal, documentation, API reference, sandbox, changelog, authentication, getting-started guide, and 68 more developer resources.'
+  Cisco Catalyst Center''s developer surface includes developer portal, documentation, API reference, sandbox, changelog, authentication, getting-started guide, and 70 more developer resources.'
 plans:
 - name: Cisco Catalyst Center Plans Pricing
   plan_count: 0
   slug: cisco-catalyst-center-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Cisco Catalyst Center Rate Limits
@@ -597,24 +931,42 @@ rules:
   slug: cisco-catalyst-center-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 63.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 18.4
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.34
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 47.5
+    artifact_dirs: 41
+    catalog_earned: 58.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 67.5
+    catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 1.8
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 62.9
+    contract_quality: 70.2
     developer_ergonomics: 73.2
-    discoverability: 68.3
-    operational_transparency: 65.8
-  previous_composite: 60.5
+    discoverability: 78.3
+    operational_transparency: 66.7
+  previous_composite: 61.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 89.7
@@ -629,8 +981,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The only publicly documented HTTP endpoints Chatsimple (now Expertise AI) publishes. Documented on the Zapier integration page of docs.expertise.ai as four operations under the base URL https://api.ex
@@ -187,6 +191,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/chatsimple-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/chatsimple/terms/chatsimple-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chatsimple-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chatsimple/privacy/chatsimple-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chatsimple-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chatsimple/eligibility/chatsimple-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chatsimple-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chatsimple/ai-preferences/chatsimple-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chatsimple-ai-preferences.yml
 created: '2026-07-17'
 description: Chatsimple (now operating as Expertise AI, expertise.ai) is an AI agent platform for revenue and go-to-market teams. It builds no-code conversational AI sales agents and chatbots that engage website visitors, qualify and capture leads, book meetings, and answer questions from a trained knowledge base, plus a Voice AI assistant and an "Expertise Assistant" library of 100+ pre-built GTM plays that automate prospecting, pipeline management, and outreach. The platform embeds on any website, integrates with CRM and communication tools such as HubSpot, Salesforce, Slack, Zapier, Marketo, and LeanData, and offers API access on its Enterprise tier. It is SOC 2 Type II, SOC 3, GDPR, and CCPA aligned with a public trust center. Originally launched as chatsimple.ai, the company rebranded to Expertise AI; chatsimple.ai now redirects to expertise.ai.
 finops:
@@ -213,21 +237,32 @@ overview: 'Chatsimple is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Chatsimple catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Chatsimple''s developer surface includes developer portal, documentation, engineering blog, pricing, signup flow, support, API reference, and 22 more developer resources.'
+  Chatsimple''s developer surface includes developer portal, documentation, engineering blog, pricing, signup flow, support, API reference, and 26 more developer resources.'
 plans:
 - name: Chatsimple Plans
   plan_count: 9
   slug: chatsimple-plans
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Chatsimple Rate Limits
   slug: chatsimple-rate-limits
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 17.9
+      score: 23.5
+      weight: 0.15
+    base: 51.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.32
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -235,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
-    discoverability: 68.3
-    operational_transparency: 31.6
-  previous_composite: 54.7
+    discoverability: 75.0
+    operational_transparency: 31.0
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -256,9 +291,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

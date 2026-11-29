@@ -1,13 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Broker licence agreement required · wholesale data solutions by commercial contact only · no developer portal
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
-  - authentication
-  - security
+  - documentation
+  - terms-of-use
   trial: false
   try_now: false
 agent_readiness:
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: A live Cantaloupe Image Server exposing the International Image Interoperability Framework (IIIF) Image API 2.x over the scanned NSW land record images behind the Historical Land Records Viewer. Verif
@@ -216,6 +220,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/nsw-land-registry-services/
+- group: commercial
+  href: https://artifacts.apis.io/nsw-land-registry/terms/nsw-land-registry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nsw-land-registry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nsw-land-registry/privacy/nsw-land-registry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nsw-land-registry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nsw-land-registry/eligibility/nsw-land-registry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nsw-land-registry-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nsw-land-registry/data-license/nsw-land-registry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nsw-land-registry-data-license.yml
 created: '2026-07-26'
 description: 'NSW Land Registry Services (NSW LRS) operates the Torrens Title Register for New South Wales, Australia''s largest property market, under a concession granted by the NSW Government on 1 July 2017 and held by Australian Registry Investments Pty Ltd (ACN 617 926 020) as trustee for the Australian Registry Investments Trust. It is a privatised operator of a public record: the Registrar General retains the statutory authority and the Office of the Registrar General regulates the concession, while NSW LRS runs the register, examines and registers dealings and plans, and sells access to the resulting data. It sits at the legal foundation of the Australian value chain, beneath the REA Group and Domain portal duopoly, beneath PropTrack and CoreLogic valuation, and beneath PEXA and Sympli, the Electronic Lodgment Network Operators through which every Real Property Act dealing must now be lodged. Its API posture is the sharpest example in this study of a registry that is technically
   modern and commercially closed. There is no developer portal, no developer or docs subdomain, no published API programme, no OpenAPI or Swagger document, no SDK, no Postman workspace and no GitHub organization. One documented, anonymously callable API does exist, and it is not about land: the NSW LRS status page is an Atlassian Statuspage with the public v2 API enabled and referenced at status.nswlrs.com.au/api, publishing 27 components — among them an "API Service" component under Information Broker Services that confirms from the registry''s own mouth that a production API estate sits behind the broker licence — plus RSS and Atom incident feeds and webhook notifications on incident and component changes. Access to the register itself is gated behind a licence: the site states plainly that "Only an information broker we''ve authorised can access our records", and those brokers — InfoTrack, Dye & Durham, Equifax, CITEC Confirm, TriSearch, Landchecker, Fynd, PSI Global and others — "deliver
@@ -223,19 +247,19 @@ description: 'NSW Land Registry Services (NSW LRS) operates the Torrens Title Re
   aggregation, republishing and "any device, software or routine to abuse the service of HLRV or emulate human interaction and operation". RESO is entirely absent: NSW LRS appears nowhere in RESO''s certified-organizations list, there is no RESO Web API or Data Dictionary certification, no OData $metadata document and no Universal Property Identifier, which is the expected answer for Australia, where RESO is a North American NAR construct with no adoption. No open, unlicensed dataset is published — NSW LRS is not a publishing organization on data.nsw.gov.au — and a privatised registry selling the public record back through a licensed broker channel is itself the finding. The registry does publish its language: a 257-term glossary of NSW land titling definitions, harvested here as the controlled vocabulary that stands in for the data dictionary it never wrote.'
 examples:
 - key_count: 1
-  name: Nsw Land Registry Hlrv Msearch Response
+  name: NSW Land Registry Services Hlrv Msearch Response
   slug: nsw-land-registry-hlrv-msearch-response
 - key_count: 2
-  name: Nsw Land Registry Status Components
+  name: NSW Land Registry Services Status Components
   slug: nsw-land-registry-status-components
 - key_count: 2
-  name: Nsw Land Registry Status Incidents Unresolved
+  name: NSW Land Registry Services Status Incidents Unresolved
   slug: nsw-land-registry-status-incidents-unresolved
 - key_count: 2
-  name: Nsw Land Registry Status Scheduled Maintenances Upcoming
+  name: NSW Land Registry Services Status Scheduled Maintenances Upcoming
   slug: nsw-land-registry-status-scheduled-maintenances-upcoming
 - key_count: 2
-  name: Nsw Land Registry Status Status
+  name: NSW Land Registry Services Status Status
   slug: nsw-land-registry-status-status
 image: https://nswlrs.com.au/assets/f/1129775276948026/1a96a055c4/new_nsw-lrs-logo_colour.png
 layout: provider
@@ -249,13 +273,24 @@ overview: 'NSW Land Registry Services is listed with 3 APIs on the [APIs.io](htt
   The NSW Land Registry Services catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  NSW Land Registry Services'' developer surface includes authentication, changelog, code examples, engineering blog, documentation, developer portal, pricing, and 29 more developer resources.'
-random_paper: 10
+  NSW Land Registry Services'' developer surface includes authentication, changelog, code examples, engineering blog, documentation, developer portal, pricing, and 33 more developer resources.'
+random_paper: 22
 score:
   band: developing
-  composite: 46.9
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 45.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 45.0
     catalog_earned_first_party: 5.0
     catalog_gap: 70.0
@@ -263,12 +298,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 33.3
     contract_quality: 45.3
     developer_ergonomics: 45.2
     discoverability: 71.4
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +311,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 46.9
+  previous_composite: 46.7
   provenance:
     conformance: first-party
   regulatory:
@@ -284,9 +319,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -295,11 +330,11 @@ score:
 screenshot: https://apis.io/screenshots/nsw-land-registry/nsw-land-registry-2026-07-27T125345.png
 security:
 - kind: authentication
-  name: Nsw Land Registry Authentication
+  name: NSW Land Registry Services Authentication
   slug: nsw-land-registry-authentication
   summary_line: none/contract-gated/session-login · 6 schemes
 - kind: domain-security
-  name: Nsw Land Registry Domain Security
+  name: NSW Land Registry Services Domain Security
   slug: nsw-land-registry-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: nsw-land-registry
@@ -311,7 +346,7 @@ tags:
 - Conveyancing
 - Property Records
 - Torrens Title
-- eConveyancing
+- E Conveyancing
 - Government
 - Geospatial
 - PropTech

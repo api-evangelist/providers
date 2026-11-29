@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-11-06'
+  score: 49.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Autoshort Org Agentic Access
+  name: AutoShort Agentic Access
   operation_count: 22
   slug: autoshort-org-agentic-access
   summary_line: 22 operations · 10 acting
@@ -88,7 +92,7 @@ apis:
   description: Signed callbacks for video.completed / video.failed.
   name: AutoShort Webhooks API
   slug: autoshort-org-webhooks-api
-artifact_total: 22
+artifact_total: 30
 common:
 - group: agent
   href: https://artifacts.apis.io/autoshort-org/agentic-access/autoshort-org-agentic-access.yml
@@ -216,8 +220,41 @@ common:
   title: ''
   type: Support
   url: https://autoshort.org/en/support
+- group: commercial
+  href: https://artifacts.apis.io/autoshort-org/terms/autoshort-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autoshort-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autoshort-org/privacy/autoshort-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autoshort-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autoshort-org/eligibility/autoshort-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autoshort-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/autoshort-org/ai-preferences/autoshort-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/autoshort-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/autoshort-org/data-license/autoshort-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/autoshort-org-data-license.yml
 created: '2026-11-02'
 description: AutoShort enables creators to generate faceless AI Shorts for YouTube and TikTok without filming. It offers AI‑written scripts, voice‑over, captions and scene generation, posting automatically to YouTube. Users can start with a 3‑day trial for $5, then choose plans from $19/month, with the ability to cancel anytime.
+finops:
+- has_sources: true
+  method: derived
+  name: AutoShort Finops
+  primary_unit: ''
+  service_category: ''
+  slug: autoshort-org-finops
+  template: true
 image: https://autoshort.org/api/og?title=AutoShort%20%E2%80%94%20Make%20Faceless%20AI%20Shorts%20Without%20Filming&subtitle=Turn%20a%20niche%20into%20faceless%20Shorts%20that%20grow%20your%20channel%3A%20AI%20script%2C%20voiceover%2C%20captions%20and%20scenes%20in%20minutes.%20Posts%20to%20YouTube%20automatically.
 json_schemas:
 - name: CreateMotionClipRequest
@@ -226,15 +263,36 @@ json_schemas:
 - name: CreateVideoRequest
   property_count: 9
   slug: autoshort-org-create-video-request
+- name: CreateWebhookRequest
+  property_count: 3
+  slug: autoshort-org-create-webhook-request
+- name: CreditBalance
+  property_count: 4
+  slug: autoshort-org-credit-balance
 - name: DraftView
   property_count: 13
   slug: autoshort-org-draft-view
+- name: OptionsResponse
+  property_count: 4
+  slug: autoshort-org-options-response
+- name: SeriesPerformanceReport
+  property_count: 4
+  slug: autoshort-org-series-performance-report
+- name: Subscription
+  property_count: 5
+  slug: autoshort-org-subscription
 - name: UpdateDraftRequest
   property_count: 9
   slug: autoshort-org-update-draft-request
+- name: UsageStats
+  property_count: 3
+  slug: autoshort-org-usage-stats
 - name: VideoDetail
   property_count: 22
   slug: autoshort-org-video-detail
+- name: Webhook
+  property_count: 11
+  slug: autoshort-org-webhook
 - name: X402VideoRequest
   property_count: 5
   slug: autoshort-org-x402-video-request
@@ -252,18 +310,18 @@ modified: '2026-11-02'
 name: AutoShort
 nav: Providers
 network: true
-overview: 'AutoShort publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Catalog API, Drafts API, and 5 more. Tagged areas include Artificial Intelligence, Video Generation, YouTube Shorts, Automation, and Faceless Content.
+overview: 'AutoShort publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Catalog API, Drafts API, and 5 more. Tagged areas include Artificial Intelligence, Video Generation, YouTube Shorts, Automation, and Faceless Content.
 
 
   The AutoShort catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AutoShort''s developer surface includes authentication, getting-started guide, API reference, pricing, engineering blog, support, and 21 more developer resources.'
+  AutoShort''s developer surface includes authentication, getting-started guide, API reference, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
-- name: Autoshort Org Plans Pricing
+- name: AutoShort Plans Pricing
   plan_count: 8
   slug: autoshort-org-plans-pricing
-random_paper: 6
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -279,23 +337,46 @@ rules:
   slug: autoshort-org-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.89
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 65.5
-    developer_ergonomics: 31.4
-    discoverability: 65.0
+    contract_quality: 73.3
+    developer_ergonomics: 44.5
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 50.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,21 +392,20 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Autoshort Org Authentication
+  name: AutoShort Authentication
   slug: autoshort-org-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Autoshort Org Domain Security
+  name: AutoShort Domain Security
   slug: autoshort-org-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

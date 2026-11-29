@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.8
-  scored_at: '2026-11-06'
+  score: 8.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Every.org API is a powerful tool that allows developers to access and interact with a wide range of charitable giving data. By integrating the API into their applications, developers can retrieve '
@@ -181,12 +185,32 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/every-org-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/every-org/terms/every-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/every-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/every-org/privacy/every-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/every-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/every-org/eligibility/every-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/every-org-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/every-org/data-license/every-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/every-org-data-license.yml
 created: '2025-03-01'
 description: Every.org is a platform that empowers individuals to give back and support causes they care about. Users can create fundraising campaigns, donate to verified nonprofits, and track their impact through personalized giving dashboards. Every.org also partners with companies to facilitate workplace giving programs and corporate social responsibility initiatives.
 finops:
 - has_sources: false
   method: generated
-  name: Every Org Finops
+  name: Every.org Finops
   primary_unit: request
   service_category: API
   slug: every-org-finops
@@ -200,21 +224,32 @@ network: true
 overview: 'Every.org is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Charities, Donations, Fundraising, Non-Profit, and Philanthropy.
 
 
-  Every.org''s developer surface includes support, engineering blog, API reference, getting-started guide, pricing, signup flow, changelog, and 23 more developer resources.'
+  Every.org''s developer surface includes support, engineering blog, API reference, getting-started guide, pricing, signup flow, changelog, and 27 more developer resources.'
 plans:
-- name: Every Org Plans Pricing
+- name: Every.org Plans Pricing
   plan_count: 2
   slug: every-org-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 3
-  name: Every Org Rate Limits
+  name: Every.org Rate Limits
   slug: every-org-rate-limits
 score:
   band: thin
-  composite: 38.9
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 38.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.44
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -222,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 47.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 67.9
-    operational_transparency: 65.8
-  previous_composite: 38.9
+    operational_transparency: 61.9
+  previous_composite: 38.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -237,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +283,11 @@ score:
 screenshot: https://apis.io/screenshots/every-org/every-org-2026-06-20T180910.png
 security:
 - kind: authentication
-  name: Every Org Authentication
+  name: Every.org Authentication
   slug: every-org-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Every Org Domain Security
+  name: Every.org Domain Security
   slug: every-org-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: every-org

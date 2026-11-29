@@ -7,44 +7,49 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 23
+- acting_count: 25
   human_in_the_loop: 2
   name: Amazon Application Discovery Service Agentic Access
-  operation_count: 26
+  operation_count: 28
   slug: amazon-application-discovery-service-agentic-access
-  summary_line: 26 operations · 23 acting · 2 human-in-the-loop
+  summary_line: 28 operations · 25 acting · 2 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://discovery.us-east-1.amazonaws.com
@@ -82,7 +87,7 @@ apis:
   description: The Application Discovery Service Operations API from Amazon Application Discovery Service — 9 operation(s) for application discovery service operations.
   name: Amazon Application Discovery Service Application Discovery Service Operations API
   slug: amazon-application-discovery-service-operations-api
-artifact_total: 244
+artifact_total: 255
 collections:
 - collection_type: open
   name: Amazon Application Discovery Service Agents API
@@ -103,6 +108,113 @@ collections:
   name: Amazon Application Discovery Service Agents Tags API
   slug: open-amazon-application-discovery-service-tags-api
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: operate
+  href: https://artifacts.apis.io/amazon-application-discovery-service/rate-limits/amazon-application-discovery-service-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-application-discovery-service-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/rules/amazon-application-discovery-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-application-discovery-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/rules/amazon-application-discovery-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-application-discovery-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/rules/amazon-application-discovery-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-application-discovery-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/json-ld/amazon-application-discovery-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-application-discovery-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/vocabulary/amazon-application-discovery-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-application-discovery-service-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-application-discovery-service/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/data-model/amazon-application-discovery-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-application-discovery-service-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-application-discovery-service/cli/amazon-application-discovery-service-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-application-discovery-service-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-application-discovery-service/changelog/amazon-application-discovery-service-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-application-discovery-service-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/conventions/amazon-application-discovery-service-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-application-discovery-service-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-application-discovery-service/conventions/amazon-application-discovery-service-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-application-discovery-service-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://vdp.aws.security/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/api-versioning.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: other
+  href: https://artifacts.apis.io/amazon-application-discovery-service/hosts/amazon-application-discovery-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-application-discovery-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-application-discovery-service/vendors/amazon-application-discovery-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-application-discovery-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-application-discovery-service/packages/amazon-application-discovery-service-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-application-discovery-service-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://aws.amazon.com/service-terms/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-get-started.html
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html
 - group: company
   title: ''
   type: Website
@@ -382,6 +494,24 @@ integrations:
 - AWS Systems Manager
 - AWS Cost Explorer
 json_schemas:
+- name: AssociateConfigurationItemsToApplicationRequest
+  property_count: 2
+  slug: amazon-application-discovery-service-associate-configuration-items-to-application-request
+- name: DescribeExportConfigurationsRequest
+  property_count: 3
+  slug: amazon-application-discovery-service-describe-export-configurations-request
+- name: GetDiscoverySummaryResponse
+  property_count: 8
+  slug: amazon-application-discovery-service-get-discovery-summary-response
+- name: ListServerNeighborsRequest
+  property_count: 5
+  slug: amazon-application-discovery-service-list-server-neighbors-request
+- name: ListServerNeighborsResponse
+  property_count: 3
+  slug: amazon-application-discovery-service-list-server-neighbors-response
+- name: StartDataCollectionByAgentIdsRequest
+  property_count: 1
+  slug: amazon-application-discovery-service-start-data-collection-by-agent-ids-request
 - name: AgentConfigurationStatus
   property_count: 3
   slug: application-discovery-service-agent-configuration-status
@@ -792,11 +922,19 @@ network: true
 overview: 'Amazon Application Discovery Service is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Agents API, Applications API, Configurations API, and 4 more. Tagged areas include Amazon Application Discovery Service, Migration, Discovery, Infrastructure, and Amazon Web Services.
 
 
-  The Amazon Application Discovery Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Application Discovery Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Application Discovery Service''s developer surface includes authentication and 10 more developer resources.'
-random_paper: 18
+  Amazon Application Discovery Service''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, and 29 more developer resources.'
+plans:
+- name: Amazon Application Discovery Service Plans Pricing
+  plan_count: 0
+  slug: amazon-application-discovery-service-plans-pricing
+random_paper: 24
+rate_limits:
+- limit_count: 8
+  name: Amazon Application Discovery Service Rate Limits
+  slug: amazon-application-discovery-service-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -810,6 +948,18 @@ rules:
     warn: 3
   slug: amazon-application-discovery-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Amazon Application Discovery Service API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-application-discovery-service-rules
+- authorship: generated
   effective_rule_count: 69
   extends:
   - spectral:oas
@@ -822,24 +972,41 @@ rules:
     warn: 12
   slug: amazon-application-discovery-service-spectral-rules
 score:
-  band: thin
-  composite: 34.6
+  band: strong
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.21
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    artifact_dirs: 35
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 70.6
-    developer_ergonomics: 11.9
+    contract_quality: 78.9
+    developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 32.4
+    operational_transparency: 78.6
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -849,14 +1016,15 @@ score:
       marker_coverage: 100.0
       total: 8
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -875,6 +1043,12 @@ security:
   name: Amazon Application Discovery Service Vulnerability Disclosure
   slug: amazon-application-discovery-service-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: export-discovery-data
+  slug: amazon-application-discovery-service-export-discovery-data
+- name: import-and-group-servers
+  slug: amazon-application-discovery-service-import-and-group-servers
 slug: amazon-application-discovery-service
 tags:
 - Amazon Application Discovery Service

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'PSD2 open-banking platform API: Authentication, General, Payment Initiation (PIS) and Account Information (AIS) services for account-to-account bank payments, card (hybrid) payments, refunds and accou'
@@ -157,9 +161,9 @@ overview: 'Kevin. is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Kevin.''s developer surface includes documentation, API reference, CLI, authentication, and 15 more developer resources.'
-random_paper: 13
+random_paper: 21
 scopes:
-- name: Kevin Scopes
+- name: Kevin. Scopes
   scope_count: 2
   slug: kevin-scopes
   summary_line: 2 scopes · authorizationCode
@@ -203,9 +207,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,11 +217,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Kevin Authentication
+  name: Kevin. Authentication
   slug: kevin-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Kevin Domain Security
+  name: Kevin. Domain Security
   slug: kevin-domain-security
   summary_line: no transport/DNS hardening detected
 skill_count: 3

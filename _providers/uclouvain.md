@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Open Data @ UCLouvain is the institution''s research-data repository, running Dataverse 6.8 on UCLouvain infrastructure at dataverse.uclouvain.be and minting DOIs under UCLouvain''s own Crossref prefix '
@@ -65,11 +69,13 @@ apis:
   slug: identity-federation
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Instances API from UCLouvain — 51 operation(s) for instances.
   name: UCLouvain Instances API
   slug: uclouvain-instances-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Jobs API from UCLouvain — 7 operation(s) for jobs.
   name: UCLouvain Jobs API
   slug: uclouvain-jobs-api
@@ -80,36 +86,43 @@ apis:
   slug: uclouvain-logs-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Networking API from UCLouvain — 37 operation(s) for networking.
   name: UCLouvain Networking API
   slug: uclouvain-networking-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Other API from UCLouvain — 6 operation(s) for other.
   name: UCLouvain Other API
   slug: uclouvain-other-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Patients API from UCLouvain — 32 operation(s) for patients.
   name: UCLouvain Patients API
   slug: uclouvain-patients-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Series API from UCLouvain — 33 operation(s) for series.
   name: UCLouvain Series API
   slug: uclouvain-series-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Studies API from UCLouvain — 34 operation(s) for studies.
   name: UCLouvain Studies API
   slug: uclouvain-studies-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from UCLouvain — 33 operation(s) for system.
   name: UCLouvain System API
   slug: uclouvain-system-api
 - baseURL: https://orthanc.uclouvain.be/demo/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tracking changes API from UCLouvain — 2 operation(s) for tracking changes.
   name: UCLouvain Tracking changes API
   slug: uclouvain-tracking-changes-api
@@ -211,17 +224,22 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/uclouvain/privacy/uclouvain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uclouvain-privacy-policy.yml
 created: '2026-06-03'
 description: 'UCLouvain (Universite catholique de Louvain) is Belgium''s largest French-speaking university -- a private institution subsidised by public authorities, Catholic in identity, based in Louvain-la-Neuve with campuses in Brussels, Mons, Tournai, Charleroi and Namur, and ranked #203 in the QS World University Rankings 2025. Its programmable footprint is small, real, and mostly NOT its own engineering. UCLouvain operates no public developer portal, issues no API keys, and api.uclouvain.be answers 503 with no backend behind it. What it does operate, verified live on 2026-08-30: the Orthanc medical-imaging ecosystem -- a genuinely UCLouvain-authored open-source project run out of ICTEAM''s Health Informatics Lab, publishing a 239-path OpenAPI 3.0 contract and a public demo server; four OAI-PMH 2.0 repositories (Dataverse open data, DIAL.pr research publications, DIAL.mem master''s theses, OER-UCLouvain open educational resources); a SAML 2.0 / Shibboleth identity provider registered
   with the Belnet federation and exported to eduGAIN; and Crossref membership in its own right, minting DOIs under prefix 10.14428. Everything else that looks like a UCLouvain API is a product''s contract running on a UCLouvain host: the Dataverse 6.8 Native API and the DSpace-CRIS 8.1 REST API behind DIAL are recorded here as tenant deployments, not as UCLouvain''s contracts. An earlier profile of this repository credited UCLouvain with 36 OpenAPI definitions that were in fact one Dataverse product spec split by tag -- a contract eight institutions in this catalog ship identically. Those have been removed.'
 examples:
 - key_count: 7
-  name: Uclouvain Orthanc System Example
+  name: UCLouvain Orthanc System Example
   slug: uclouvain-orthanc-system-example
 finops:
 - has_sources: true
   method: derived
-  name: Uclouvain Finops
+  name: UCLouvain Finops
   primary_unit: ''
   service_category: Education
   slug: uclouvain-finops
@@ -232,21 +250,21 @@ modified: '2026-10-06'
 name: UCLouvain
 nav: Providers
 network: true
-overview: 'UCLouvain publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instances API, Jobs API, Logs API, and 15 more. Tagged areas include University, Higher Education, Education, Belgium, and Private Research University.
+overview: 'UCLouvain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Instances API, Jobs API, Logs API, and 15 more. Tagged areas include University, Higher Education, Education, Belgium, and Private Research University.
 
 
   The UCLouvain catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  UCLouvain''s developer surface includes documentation, API reference, authentication, and 19 more developer resources.'
+  UCLouvain''s developer surface includes documentation, API reference, authentication, and 20 more developer resources.'
 plans:
-- name: Uclouvain Plans Pricing
+- name: UCLouvain Plans Pricing
   plan_count: 2
   slug: uclouvain-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Uclouvain Rate Limits
+  name: UCLouvain Rate Limits
   slug: uclouvain-rate-limits
 rules:
 - authorship: generated
@@ -263,22 +281,39 @@ rules:
   slug: uclouvain-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 50.9
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,7 +322,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 30.9
+  previous_composite: 33.1
   provenance:
     conformance: first-party
     contracts:
@@ -301,8 +336,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -310,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/uclouvain/uclouvain-2026-06-20T195945.png
 security:
 - kind: domain-security
-  name: Uclouvain Domain Security
+  name: UCLouvain Domain Security
   slug: uclouvain-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Uclouvain Vulnerability Disclosure
+  name: UCLouvain Vulnerability Disclosure
   slug: uclouvain-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: uclouvain

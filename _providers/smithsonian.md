@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Smithsonian Agentic Access
+  name: Smithsonian Institution Agentic Access
   operation_count: 5
   slug: smithsonian-agentic-access
   summary_line: 5 operations
@@ -141,15 +145,15 @@ created: '2026-06-13'
 description: Smithsonian Institution Open Access REST API providing search and retrieval of over 4.7 million digitized objects, images, 3D models, and metadata across 19 museums and research centers. All content is released under CC0 (public domain) and covers art and design, history and culture, and science and technology collections.
 examples:
 - key_count: 4
-  name: Smithsonian Content Response Example
+  name: Smithsonian Institution Content Response Example
   slug: smithsonian-content-response-example
 - key_count: 3
-  name: Smithsonian Search Response Example
+  name: Smithsonian Institution Search Response Example
   slug: smithsonian-search-response-example
 finops:
 - has_sources: false
   method: generated
-  name: Smithsonian Finops
+  name: Smithsonian Institution Finops
   primary_unit: ''
   service_category: ''
   slug: smithsonian-finops
@@ -172,7 +176,7 @@ modified: '2026-06-13'
 name: Smithsonian Institution
 nav: Providers
 network: true
-overview: 'Smithsonian Institution publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Content API, Metrics API, and Search API. Tagged areas include Museums, Open Access, Cultural Heritage, Collection, and Image.
+overview: 'Smithsonian Institution publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Content API, Metrics API, and Search API. Tagged areas include Museums, Open Access, Cultural Heritage, Collection, and Image.
 
 
   The Smithsonian Institution catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -180,13 +184,13 @@ overview: 'Smithsonian Institution publishes 3 API contracts indexed on the [API
 
   Smithsonian Institution''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Smithsonian Plans Pricing
+- name: Smithsonian Institution Plans Pricing
   plan_count: 3
   slug: smithsonian-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Smithsonian Rate Limits
+  name: Smithsonian Institution Rate Limits
   slug: smithsonian-rate-limits
 rules:
 - authorship: generated
@@ -202,7 +206,18 @@ rules:
   slug: smithsonian-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 33.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.23
   coverage:
     artifact_dirs: 19
     catalog_earned: 54.3
@@ -212,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 56.7
+    contract_quality: 63.5
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 33.4
+    operational_transparency: 19.0
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,11 +257,11 @@ score:
 screenshot: https://apis.io/screenshots/smithsonian/smithsonian-2026-06-20T194054.png
 security:
 - kind: authentication
-  name: Smithsonian Authentication
+  name: Smithsonian Institution Authentication
   slug: smithsonian-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Smithsonian Domain Security
+  name: Smithsonian Institution Domain Security
   slug: smithsonian-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: smithsonian

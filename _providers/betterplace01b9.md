@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Betterplace provides a learning platform API (details not publicly documented).
@@ -96,13 +100,24 @@ overview: 'Betterplace01b9 is listed with 1 API on the [APIs.io](https://apis.io
 
   Betterplace01b9''s developer surface includes pricing and 6 more developer resources.'
 plans:
-- name: Betterplace01B9 Plans Pricing
+- name: Betterplace01b9 Plans Pricing
   plan_count: 3
   slug: betterplace01b9-plans-pricing
-random_paper: 23
+random_paper: 11
 score:
   band: emerging
-  composite: 13.4
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.22
+      facet: regulatory
+      mean: 18.4
+      score: 3.6
+      weight: 0.15
+    base: 16.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.78
   coverage:
     artifact_dirs: 9
     catalog_earned: 42.0
@@ -110,15 +125,15 @@ score:
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 17.1
+  previous_composite: 13.8
   provenance:
     mcp: unknown
   regulatory:
@@ -126,9 +141,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 7.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,7 +152,7 @@ score:
 screenshot: https://apis.io/screenshots/betterplace01b9/betterplace01b9-2026-10-11T102024.png
 security:
 - kind: domain-security
-  name: Betterplace01B9 Domain Security
+  name: Betterplace01b9 Domain Security
   slug: betterplace01b9-domain-security
   summary_line: TLSv1.2
 slug: betterplace01b9

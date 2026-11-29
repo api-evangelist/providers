@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 53.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 20
   human_in_the_loop: 0
   name: Canix Agentic Access
-  operation_count: 74
+  operation_count: 85
   slug: canix-agentic-access
-  summary_line: 74 operations · 19 acting
+  summary_line: 85 operations · 20 acting
 api_count: 1
 apis:
 - description: Canix's hosted Model Context Protocol server, announced 2026-07-09, connects Canix account data to AI assistants such as Claude and ChatGPT. It is published as an OAuth 2.1 protected resource at https
@@ -331,11 +335,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.canix.com/
-- group: docs
-  href: https://artifacts.apis.io/canix/openapi/_original/canix-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/canix-openapi-original.yml
 - group: agent
   href: https://artifacts.apis.io/canix/mcp/canix-mcp.yml
   title: ''
@@ -416,6 +415,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/canix-purchasing-and-manufacturing-costs.md
+- group: commercial
+  href: https://artifacts.apis.io/canix/terms/canix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canix/privacy/canix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canix/eligibility/canix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/canix/data-license/canix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canix-data-license.yml
 created: '2026-08-09'
 description: Canix is a cannabis enterprise resource planning (ERP) and seed-to-sale platform used by licensed cultivators, manufacturers and distributors to run cultivation, processing, inventory, sales and compliance operations. The product covers plant and plant-batch tracking, harvests, packages, bills of materials, manufacturing batches and runs, purchase orders, sales orders, customers, vendors, standard costing and business intelligence reporting, with deep Metrc and BioTrack track-and-trace synchronization plus RFID and scale hardware support. Canix publishes a public OpenAPI 3.0.3 contract for its REST API at api.canix.com, and in July 2026 launched a hosted Model Context Protocol (MCP) server that lets AI assistants query Canix sales and inventory data in natural language.
 image: https://assets.website-files.com/5ee52a0f4be6ffc2aaeb52cd/5ee52a0f4be6ff20e7eb534f_canix-logo.svg
@@ -428,14 +447,14 @@ modified: '2026-08-09'
 name: Canix
 nav: Providers
 network: true
-overview: 'Canix publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audited Actions API, Bill of Materials API, Brands API, and 26 more. Tagged areas include Cannabis, ERP, Seed-to-Sale, Compliance, and Inventory.
+overview: 'Canix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Audited Actions API, Bill of Materials API, Brands API, and 26 more. Tagged areas include Cannabis, ERP, Seed-to-Sale, Compliance, and Inventory.
 
 
   The Canix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Canix''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
-random_paper: 3
+  Canix''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -456,23 +475,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 44.0
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.87
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 57.9
+    contract_quality: 64.9
     developer_ergonomics: 47.0
     discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 43.2
+    operational_transparency: 14.3
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -488,9 +524,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

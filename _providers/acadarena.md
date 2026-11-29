@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -102,6 +106,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/acadarena-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/acadarena/privacy/acadarena-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acadarena-privacy-policy.yml
 coverage:
   checked: '2026-09-06'
   detail: AcadArena ships student-facing campus gaming programs and a Next.js marketing site with no developer, API or documentation section anywhere in its navigation; the only API hostname it ever named, api.acadarena.com, is now a dangling CNAME to a deleted DigitalOcean app that does not resolve, and the Supabase project the website itself calls rejects anonymous requests.
@@ -128,21 +137,32 @@ network: true
 overview: 'AcadArena is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Esports, Gaming, Education, and Community.
 
 
-  AcadArena''s developer surface includes engineering blog and 13 more developer resources.'
+  AcadArena''s developer surface includes engineering blog and 14 more developer resources.'
 plans:
-- name: Acadarena Plans Pricing
+- name: AcadArena Plans Pricing
   plan_count: 0
   slug: acadarena-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Acadarena Rate Limits
+  name: AcadArena Rate Limits
   slug: acadarena-rate-limits
 score:
   band: minimal
-  composite: 6.9
+  composite: 7.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.18
+      facet: regulatory
+      mean: 18.4
+      score: 3.9
+      weight: 0.15
+    base: 9.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.25
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -150,12 +170,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -163,15 +183,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 6.9
+  previous_composite: 7.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,7 +201,7 @@ score:
 screenshot: https://apis.io/screenshots/acadarena/acadarena-2026-10-11T092458.png
 security:
 - kind: domain-security
-  name: Acadarena Domain Security
+  name: AcadArena Domain Security
   slug: acadarena-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: acadarena

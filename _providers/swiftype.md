@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for managing Swiftype search engines, indexing documents, controlling the web crawler and domains, running search and autocomplete queries, and retrieving query/click analytics. Authenticated
@@ -148,14 +152,25 @@ overview: 'Swiftype is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Swiftype''s developer surface includes engineering blog, documentation, API reference, support, authentication, and 14 more developer resources.'
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Swiftype Rate Limits
   slug: swiftype-rate-limits
 score:
   band: emerging
-  composite: 21.0
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 20.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.17
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -170,8 +185,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 21.0
+    operational_transparency: 19.0
+  previous_composite: 20.2
   provenance:
     conformance: derived
     mcp: derived
@@ -180,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

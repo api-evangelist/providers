@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol (MCP) server that lets AI assistants (Claude Code, Claude Desktop, Cursor, Windsurf, Gemini Enterprise) run natural-language analyses, list and execute metrics, trigger w
@@ -142,6 +146,36 @@ common:
   title: ''
   type: Conformance
   url: conformance/orion-by-gravity-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/orion-by-gravity/terms/orion-by-gravity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orion-by-gravity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orion-by-gravity/privacy/orion-by-gravity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orion-by-gravity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orion-by-gravity/compliance/orion-by-gravity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/orion-by-gravity-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/orion-by-gravity/eligibility/orion-by-gravity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orion-by-gravity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/orion-by-gravity/ai-preferences/orion-by-gravity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/orion-by-gravity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/orion-by-gravity/data-license/orion-by-gravity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orion-by-gravity-data-license.yml
 created: '2026-07-17'
 description: Orion by Gravity is a collaborative, AI-native analytics platform built by Gravity (bygravity.com) that connects directly to your data warehouse — Snowflake, BigQuery, Databricks, Redshift, Athena, Fabric, PostgreSQL, and MySQL — and lets teams ask questions in natural language to get shared analyses, dashboards, reports, scheduled workflows, and slide decks. Orion functions as an autonomous AI analyst that learns business context from a wiki-style Knowledge Base, integrates with Slack, Notion, Confluence, Looker, and Google Slides, and can be embedded as a white-label surface. Its primary programmatic surface is a remote Model Context Protocol (MCP) server at https://g.runorion.com/mcp that exposes twenty tools for AI assistants like Claude and Gemini Enterprise to run analyses, monitor KPIs, trigger workflows, and search the knowledge base. The platform is SOC 2 Type 2 audited.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/orion-by-gravity.png
@@ -157,13 +191,24 @@ network: true
 overview: 'Orion by Gravity is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Business Intelligence, Artificial Intelligence, and Data.
 
 
-  Orion by Gravity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, signup flow, authentication, and 14 more developer resources.'
-random_paper: 2
+  Orion by Gravity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, signup flow, authentication, and 20 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 36.2
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 35.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.82
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -171,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 36.2
+    operational_transparency: 23.8
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -187,8 +232,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,19 +242,19 @@ score:
 screenshot: https://apis.io/screenshots/orion-by-gravity/orion-by-gravity-2026-08-07T190940.png
 security:
 - kind: authentication
-  name: Orion By Gravity Authentication
+  name: Orion by Gravity Authentication
   slug: orion-by-gravity-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Orion By Gravity Domain Security
+  name: Orion by Gravity Domain Security
   slug: orion-by-gravity-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Orion By Gravity Vulnerability Disclosure
+  name: Orion by Gravity Vulnerability Disclosure
   slug: orion-by-gravity-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Orion By Gravity Trust Center
+  name: Orion by Gravity Trust Center
   slug: orion-by-gravity-trust-center
   summary_line: SOC 2 Type 2
 slug: orion-by-gravity

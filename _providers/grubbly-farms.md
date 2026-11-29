@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The machine-consumable surface of the Grubbly Farms Shopify storefront: a hosted Storefront MCP server for agentic product discovery and cart/checkout, plus a Customer Account OpenID Connect / OAuth 2'
@@ -113,6 +117,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/grubbly-farms-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/grubbly-farms/terms/grubbly-farms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grubbly-farms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grubbly-farms/privacy/grubbly-farms-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grubbly-farms-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grubbly-farms/eligibility/grubbly-farms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grubbly-farms-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grubbly-farms/ai-preferences/grubbly-farms-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grubbly-farms-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grubbly-farms/data-license/grubbly-farms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grubbly-farms-data-license.yml
 created: '2026-07-17'
 description: 'Grubbly Farms is a direct-to-consumer backyard-poultry brand that sells chicken and duck feed, treats, supplements, and coop supplies made with dried black soldier fly grubs raised on upcycled food surplus as a sustainable protein source. The storefront runs on Shopify and, like other Shopify merchants, exposes a real machine-consumable surface: a hosted Storefront MCP server at /api/mcp (product catalog search, cart management, product detail lookup, and shop-policy/FAQ retrieval) and a Shopify Customer Account identity surface published through OpenID Connect / OAuth 2.0 discovery documents (authorization-code with PKCE), including Shopify''s customer-account-api and customer-account-mcp-api scopes. This profile captures that discoverable agent and identity surface rather than a traditional developer-published REST API.'
 image: https://cdn.shopify.com/s/files/1/1407/3744/files/MicrosoftTeams-image_5.png?v=1743713875
@@ -128,8 +157,8 @@ network: true
 overview: 'Grubbly Farms is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Consumer Packaged Goods, and Pet & Animal.
 
 
-  Grubbly Farms'' developer surface includes support, engineering blog, signup flow, authentication, and 11 more developer resources.'
-random_paper: 21
+  Grubbly Farms'' developer surface includes support, engineering blog, signup flow, authentication, and 16 more developer resources.'
+random_paper: 15
 scopes:
 - name: Grubbly Farms Scopes
   scope_count: 4
@@ -137,9 +166,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 22.5
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.0
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -147,13 +187,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 68.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.5
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -162,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

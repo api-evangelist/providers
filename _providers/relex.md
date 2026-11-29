@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://eu.rest.relexsolutions.com
@@ -259,13 +263,38 @@ common:
   title: ''
   type: Packages
   url: packages/relex-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/relex/terms/relex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/relex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/relex/privacy/relex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/relex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/relex/compliance/relex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/relex-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/relex/eligibility/relex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/relex-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/relex/data-license/relex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/relex-data-license.yml
 created: '2026-08-26'
 description: 'RELEX Solutions is a Helsinki-headquartered supply chain and retail planning software company whose unified platform covers demand forecasting, inventory and replenishment, space and assortment, pricing and promotions, workforce and store operations, and integrated business planning for retailers, wholesalers and consumer goods manufacturers. Its developer surface is deliberately narrow and integration-centric: customer data reaches the platform through the RELEX Data API (an OpenAPI 3.1 REST contract with 91 operations across master data, transactions, metadata and customer-specific custom resources), a Batch API over Azure Blob Storage or SFTP, a bi-directional SAP Connector, and Snowflake data sharing, while operational visibility is exposed through the RELEX Monitoring API for file and job events. Both APIs are secured with OAuth 2.0 client credentials against RELEX Identity, publish RFC 7807 problem responses, and are documented publicly as ReDoc reference pages, while
   the full RELEX Developer Portal at docs.relexsolutions.com sits behind an Auth0 login.'
 finops:
 - has_sources: true
   method: derived
-  name: Relex Finops
+  name: RELEX Solutions Finops
   primary_unit: ''
   service_category: ''
   slug: relex-finops
@@ -276,21 +305,21 @@ modified: '2026-09-16'
 name: RELEX Solutions
 nav: Providers
 network: true
-overview: 'RELEX Solutions publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Environments API, Events API, Health API, and 4 more. Tagged areas include Supply Chain, Retail, Demand Planning, Inventory, and Forecasting.
+overview: 'RELEX Solutions publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Environments API, Events API, Health API, and 4 more. Tagged areas include Supply Chain, Retail, Demand Planning, Inventory, and Forecasting.
 
 
   The RELEX Solutions catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  RELEX Solutions'' developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 31 more developer resources.'
+  RELEX Solutions'' developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 36 more developer resources.'
 plans:
-- name: Relex Plans Pricing
+- name: RELEX Solutions Plans Pricing
   plan_count: 0
   slug: relex-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Relex Rate Limits
+  name: RELEX Solutions Rate Limits
   slug: relex-rate-limits
 rules:
 - authorship: generated
@@ -306,15 +335,32 @@ rules:
     warn: 8
   slug: relex-rules
 scopes:
-- name: Relex Scopes
+- name: RELEX Solutions Scopes
   scope_count: 51
   slug: relex-scopes
   summary_line: 51 scopes
 score:
   band: strong
-  composite: 55.0
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -322,12 +368,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 59.9
+    contract_quality: 62.7
     developer_ergonomics: 49.4
     discoverability: 66.1
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -336,7 +382,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 55.0
+  previous_composite: 57.2
   provenance:
     conformance: first-party
     contracts:
@@ -352,8 +398,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -361,19 +407,19 @@ score:
 screenshot: https://apis.io/screenshots/relex/relex-2026-09-02T153336.png
 security:
 - kind: authentication
-  name: Relex Authentication
+  name: RELEX Solutions Authentication
   slug: relex-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Relex Domain Security
+  name: RELEX Solutions Domain Security
   slug: relex-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Relex Vulnerability Disclosure
+  name: RELEX Solutions Vulnerability Disclosure
   slug: relex-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Relex Trust Center
+  name: RELEX Solutions Trust Center
   slug: relex-trust-center
   summary_line: ISO/IEC 27001:2013, SOC 2 (ISAE 3000), GDPR
 skill_count: 2

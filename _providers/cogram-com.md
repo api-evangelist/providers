@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Cogram Com Agentic Access
+  name: Cogram Agentic Access
   operation_count: 30
   slug: cogram-com-agentic-access
   summary_line: 30 operations · 15 acting
@@ -98,7 +102,7 @@ apis:
   description: Organization members and their organization roles.
   name: Cogram Users API
   slug: cogram-com-users-api
-artifact_total: 27
+artifact_total: 45
 common:
 - group: agent
   href: https://artifacts.apis.io/cogram-com/agentic-access/cogram-com-agentic-access.yml
@@ -227,11 +231,40 @@ common:
   url: https://cogram.com/
 created: '2026-11-04'
 description: Cogram provides AI-powered tools for architects and engineers, enabling automated documentation, collaboration, and design workflows. Founded in 2021, the platform leverages large language models to generate construction drawings, specifications, and reports, streamlining the engineering process and reducing manual effort. Cogram’s mission is to accelerate the creation of built environment assets through intelligent software that understands technical language and design intent.
+finops:
+- has_sources: true
+  method: derived
+  name: Cogram Finops
+  primary_unit: seat
+  service_category: ''
+  slug: cogram-com-finops
+  template: false
 image: https://cogram.com/og-image-v3.png
 json_schemas:
+- name: ActionItemListV1
+  property_count: 4
+  slug: cogram-com-action-item-list-v1
+- name: AuditLogListV1
+  property_count: 4
+  slug: cogram-com-audit-log-list-v1
+- name: BackupRunCreateV1
+  property_count: 5
+  slug: cogram-com-backup-run-create-v1
+- name: BackupRunV1
+  property_count: 7
+  slug: cogram-com-backup-run-v1
 - name: BoardItemDetailV1
   property_count: 18
   slug: cogram-com-board-item-detail-v1
+- name: ContactCompanyLinkApplyResultV1
+  property_count: 3
+  slug: cogram-com-contact-company-link-apply-result-v1
+- name: ContactCompanyLinkApplyV1
+  property_count: 1
+  slug: cogram-com-contact-company-link-apply-v1
+- name: ContactCompanyLinkListV1
+  property_count: 4
+  slug: cogram-com-contact-company-link-list-v1
 - name: DataExportCreateRequest
   property_count: 4
   slug: cogram-com-data-export-create-request
@@ -241,12 +274,42 @@ json_schemas:
 - name: ProjectCreateV1
   property_count: 11
   slug: cogram-com-project-create-v1
+- name: ProjectTemplateListV1
+  property_count: 4
+  slug: cogram-com-project-template-list-v1
+- name: ProjectTemplateV1
+  property_count: 9
+  slug: cogram-com-project-template-v1
+- name: ProjectTemplateWriteV1
+  property_count: 6
+  slug: cogram-com-project-template-write-v1
+- name: ProjectTypeCreateV1
+  property_count: 2
+  slug: cogram-com-project-type-create-v1
+- name: ProjectTypeListV1
+  property_count: 4
+  slug: cogram-com-project-type-list-v1
+- name: ProjectTypeUpdateV1
+  property_count: 2
+  slug: cogram-com-project-type-update-v1
+- name: ProjectTypeV1
+  property_count: 6
+  slug: cogram-com-project-type-v1
 - name: ProjectUpdateV1
   property_count: 9
   slug: cogram-com-project-update-v1
 - name: ProjectV1
   property_count: 18
   slug: cogram-com-project-v1
+- name: UserListV1
+  property_count: 4
+  slug: cogram-com-user-list-v1
+- name: UserUpdateV1
+  property_count: 1
+  slug: cogram-com-user-update-v1
+- name: UserV1
+  property_count: 6
+  slug: cogram-com-user-v1
 jsonld:
 - class_count: 62
   name: Cogram Com Context
@@ -257,7 +320,7 @@ modified: '2026-11-04'
 name: Cogram
 nav: Providers
 network: true
-overview: 'Cogram publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Items API, Audit Log API, Backup Runs API, and 7 more. Tagged areas include Artificial Intelligence, Architecture, Engineering, Documentation, and Collaboration.
+overview: 'Cogram publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Action Items API, Audit Log API, Backup Runs API, and 7 more. Tagged areas include Artificial Intelligence, Architecture, Engineering, Documentation, and Collaboration.
 
 
   The Cogram catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -265,10 +328,10 @@ overview: 'Cogram publishes 10 API contracts indexed on the [APIs.io](https://ap
 
   Cogram''s developer surface includes changelog, pricing, getting-started guide, engineering blog, documentation, authentication, and 21 more developer resources.'
 plans:
-- name: Cogram Com Plans Pricing
+- name: Cogram Plans Pricing
   plan_count: 1
   slug: cogram-com-plans-pricing
-random_paper: 13
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -283,22 +346,41 @@ rules:
     warn: 7
   slug: cogram-com-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 53.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.45
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 70.8
+    artifact_dirs: 29
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 68.4
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 63.8
+    contract_quality: 75.2
     developer_ergonomics: 37.5
-    discoverability: 66.1
-    operational_transparency: 26.3
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,23 +401,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 50.0
 security:
 - kind: authentication
-  name: Cogram Com Authentication
+  name: Cogram Authentication
   slug: cogram-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cogram Com Domain Security
+  name: Cogram Domain Security
   slug: cogram-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cogram Com Trust Center
+  name: Cogram Trust Center
   slug: cogram-com-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 4

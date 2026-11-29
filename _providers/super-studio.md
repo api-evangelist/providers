@@ -18,7 +18,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The ecforce platform REST API. Version 2 splits into v2/admin (administrator-scoped, mirroring the ecforce management screens) and v2/customer (shopper-scoped, mirroring My Page). Responses are JSON:A
@@ -212,13 +215,38 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/super-studio-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/super-studio/terms/super-studio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/super-studio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/super-studio/privacy/super-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/super-studio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/super-studio/compliance/super-studio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/super-studio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/super-studio/eligibility/super-studio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/super-studio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/super-studio/ai-preferences/super-studio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/super-studio-ai-preferences.yml
 created: '2026-08-29'
 description: 'SUPER STUDIO (株式会社SUPER STUDIO) is a Tokyo-based commerce software company founded in 2014 that builds "ecforce", an AI commerce platform used by Japanese D2C and subscription brands for storefronts, order management, subscriptions, CRM, marketing automation and BI. The platform is multi-tenant and API-integrable: ecforce exposes a versioned REST admin/customer API (v2, JSON:API shaped, token authenticated) on each merchant''s own shop host, a webhook surface signalled with an x-ecf-event header, and — since August 2026 — an OAuth-protected remote MCP server under agent.ec-force.com that lets external AI tools such as Claude Code, Cursor and the ChatGPT app read ecforce order and product data and drive ecforce bi, ma and AIdp. SUPER STUDIO also publishes first-party npm packages for the ecforce AI Agent (server SDK and React chat UI) and the "albers" design system. The API reference itself sits behind HTTP Basic auth at apidoc.ec-force.com and API integration is a paid contract
   option.'
 finops:
 - has_sources: true
   method: derived
-  name: Super Studio Finops
+  name: SUPER STUDIO Finops
   primary_unit: subscription
   service_category: ''
   slug: super-studio-finops
@@ -239,26 +267,37 @@ overview: 'SUPER STUDIO is listed with 3 APIs on the [APIs.io](https://apis.io/)
   The SUPER STUDIO catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  SUPER STUDIO''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, getting-started guide, and 26 more developer resources.'
+  SUPER STUDIO''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, getting-started guide, and 31 more developer resources.'
 plans:
-- name: Super Studio Plans Pricing
+- name: SUPER STUDIO Plans Pricing
   plan_count: 4
   slug: super-studio-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Super Studio Rate Limits
+  name: SUPER STUDIO Rate Limits
   slug: super-studio-rate-limits
 scopes:
-- name: Super Studio Scopes
+- name: SUPER STUDIO Scopes
   scope_count: 1
   slug: super-studio-scopes
   summary_line: 1 scope · authorization_code
 score:
-  band: strong
-  composite: 54.8
+  band: developing
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 51.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.56
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -266,12 +305,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 51.2
     discoverability: 76.7
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -279,7 +318,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 54.8
+  previous_composite: 53.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -288,9 +327,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -299,15 +338,15 @@ score:
 screenshot: https://apis.io/screenshots/super-studio/super-studio-2026-09-02T161208.png
 security:
 - kind: authentication
-  name: Super Studio Authentication
+  name: SUPER STUDIO Authentication
   slug: super-studio-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Super Studio Domain Security
+  name: SUPER STUDIO Domain Security
   slug: super-studio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Super Studio Trust Center
+  name: SUPER STUDIO Trust Center
   slug: super-studio-trust-center
   summary_line: ISO/IEC 27001 (ISMS), PrivacyMark (JIS Q 15001), PCI DSS, SOC 1 Type 1, SOC 2 Type 1
 slug: super-studio

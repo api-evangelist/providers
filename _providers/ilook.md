@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
+  label: Freemium
   onboarding: unknown
-  pricing: paid
+  pricing: freemium
   public: false
   source:
   - plans
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 16.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Ilook Agentic Access
+  name: iLook AI Face Analysis (Wallic Technologies) Agentic Access
   operation_count: 1
   slug: ilook-agentic-access
   summary_line: 1 operation · 1 acting
@@ -141,8 +145,23 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.ilook.fit/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ilook/terms/ilook-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ilook-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ilook/privacy/ilook-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ilook-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ilook/eligibility/ilook-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ilook-eligibility.yml
 created: '2026-10-17'
-description: iLook AI Face Analysis, operated by Arctan Technologies Private Limited, offers a free AI-powered facial analysis service that evaluates face shape, symmetry, and a subjective 0–100 score across five signals. Users can upload a single adult photo to receive detailed feedback, including Golden Ratio context and styling suggestions. The platform provides REST, MCP, and A2A APIs for developers and AI agents, with API keys required for access. Documentation, pricing, and privacy policies are publicly available on the website.
+description: iLook is a privacy-first browser tool for exploring visible facial geometry in a user-provided photo. It explains face shape, symmetry signals, proportions and Golden Ratio phi context in a clear, non-medical report. People can review structured presentation insights, while developers can connect through REST, OpenAPI, MCP and A2A machine-readable outputs. iLook does not identify people, create biometric profiles, infer sensitive traits or make medical or high-impact decisions.
 image: https://www.ilook.fit/og.png
 layout: provider
 mcp_servers:
@@ -153,18 +172,18 @@ modified: '2026-10-17'
 name: iLook AI Face Analysis (Wallic Technologies)
 nav: Providers
 network: true
-overview: 'iLook AI Face Analysis (Wallic Technologies) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, FaceAnalysis, Image Processing, and Biometrics.
+overview: 'iLook AI Face Analysis (Wallic Technologies) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Face Analysis, and Image Processing.
 
 
   The iLook AI Face Analysis (Wallic Technologies) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  iLook AI Face Analysis (Wallic Technologies)''s developer surface includes authentication, pricing, documentation, engineering blog, and 15 more developer resources.'
+  iLook AI Face Analysis (Wallic Technologies)''s developer surface includes authentication, pricing, documentation, engineering blog, and 18 more developer resources.'
 plans:
-- name: Ilook Plans Pricing
-  plan_count: 2
+- name: iLook AI Face Analysis (Wallic Technologies) Plans Pricing
+  plan_count: 3
   slug: ilook-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -179,36 +198,47 @@ rules:
     warn: 1
   slug: ilook-rules
 score:
-  band: emerging
-  composite: 20.8
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 27.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.44
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 49.5
-    catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    artifact_dirs: 19
+    catalog_earned: 48.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 75.8
+    developer_ergonomics: 23.8
+    discoverability: 78.3
     operational_transparency: 0.0
-  previous_composite: 25.7
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     conformance: derived
     mcp: first-party
   regulatory:
     applies: true
-    matched_via: residual_tags
-    regime: AI & Biometrics
-    regime_id: ai_biometrics
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,19 +247,18 @@ score:
 screenshot: https://apis.io/screenshots/ilook/ilook-2026-11-03T133653.png
 security:
 - kind: authentication
-  name: Ilook Authentication
+  name: iLook AI Face Analysis (Wallic Technologies) Authentication
   slug: ilook-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ilook Domain Security
+  name: iLook AI Face Analysis (Wallic Technologies) Domain Security
   slug: ilook-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: ilook
 tags:
 - Company
 - Artificial Intelligence
-- FaceAnalysis
+- Face Analysis
 - Image Processing
-- Biometrics
 website: https://www.ilook.fit/
 ---

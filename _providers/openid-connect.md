@@ -69,14 +69,14 @@ modified: '2026-04-28'
 name: OpenID Connect
 nav: Providers
 network: true
-overview: 'OpenID Connect publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including OIDC Authentication API, OIDC Discovery API, OIDC JWKS API, and 3 more. Tagged areas include Authentication, Identity, JWT, OAuth, and OpenID Connect.
+overview: 'OpenID Connect publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Authentication, Identity, JWT, OAuth, and OpenID Connect.
 
 
   The OpenID Connect catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   OpenID Connect''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -93,7 +93,7 @@ rules:
 screenshot: https://apis.io/screenshots/openid-connect/openid-connect-2026-06-20T191005.png
 security:
 - kind: domain-security
-  name: Openid Connect Domain Security
+  name: OpenID Connect Domain Security
   slug: openid-connect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: openid-connect

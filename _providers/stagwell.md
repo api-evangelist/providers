@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Credit-metered REST API over IMAI's creator database of 380M+ influencers across Instagram, TikTok and YouTube. Documented capabilities are keyword and filter search, AI search, influencer reports, au
@@ -184,6 +188,31 @@ common:
   title: ''
   type: Platform
   url: https://www.themarketingcloud.com/
+- group: commercial
+  href: https://artifacts.apis.io/stagwell/terms/stagwell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stagwell-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stagwell/privacy/stagwell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stagwell-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stagwell/eligibility/stagwell-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stagwell-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stagwell/ai-preferences/stagwell-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stagwell-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stagwell/data-license/stagwell-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stagwell-data-license.yml
 created: '2026-05-04'
 description: 'Stagwell (NASDAQ: STGW) is a digital-first global marketing services and technology company and a Fortune 1000 firm, operating a network of creative, media, communications and research agencies alongside the Stagwell Marketing Cloud (now branded The Marketing Cloud), a suite of proprietary SaaS and DaaS marketing-technology products built by its in-house engineering teams. Stagwell does not publish a unified public developer portal at the holding-company level and ships no OpenAPI, AsyncAPI or agent card of its own; developer access is exposed product by product. The most substantial public developer surface in the group belongs to IMAI / InfluencerMarketing.ai, acquired with LEADERS in July 2024 and folded into the PRophet Comms Tech suite, which publishes a credit-metered REST creator-data API (Discovery and Raw), an llms.txt, and an OAuth-protected Model Context Protocol endpoint on its own host.'
 finops:
@@ -207,7 +236,7 @@ network: true
 overview: 'Stagwell is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Marketing, Advertising, Media, MarTech, and Influencer Marketing.
 
 
-  Stagwell''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 23 more developer resources.'
+  Stagwell''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 28 more developer resources.'
 plans:
 - name: Stagwell Plans Pricing
   plan_count: 3
@@ -215,7 +244,7 @@ plans:
 - name: Stagwell Price Estimates
   plan_count: 0
   slug: stagwell-price-estimates
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Stagwell Rate Limits
@@ -227,9 +256,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 44.9
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 38.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 25
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -237,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 80.0
-    operational_transparency: 44.7
-  previous_composite: 44.9
+    operational_transparency: 42.9
+  previous_composite: 43.0
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -253,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

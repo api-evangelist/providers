@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The first-party Python client library for LeapYear Core. The Client class opens an authenticated connection to a self-hosted LeapYear server and exposes administrative resources (databases, tables, co
@@ -124,10 +128,21 @@ overview: 'LeapYear is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   LeapYear''s developer surface includes documentation, API reference, getting-started guide, authentication, and 10 more developer resources.'
-random_paper: 11
+random_paper: 19
 score:
   band: emerging
-  composite: 16.6
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 16.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.73
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -143,7 +158,7 @@ score:
     developer_ergonomics: 47.6
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 15.7
   provenance:
     conformance: derived
   regulatory:
@@ -151,9 +166,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +177,11 @@ score:
 screenshot: https://apis.io/screenshots/leapyear/leapyear-2026-07-25T224754.png
 security:
 - kind: authentication
-  name: Leapyear Authentication
+  name: LeapYear Authentication
   slug: leapyear-authentication
   summary_line: password/public-key · 3 schemes
 - kind: domain-security
-  name: Leapyear Domain Security
+  name: LeapYear Domain Security
   slug: leapyear-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: leapyear

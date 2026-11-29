@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 64
+- acting_count: 59
   human_in_the_loop: 0
-  name: Datpaq Com Agentic Access
+  name: DATPAQ Agentic Access
   operation_count: 215
   slug: datpaq-com-agentic-access
-  summary_line: 215 operations · 64 acting
+  summary_line: 215 operations · 59 acting
 api_count: 1
 apis:
 - baseURL: https://datpaq.com/api/v1
@@ -366,7 +370,7 @@ apis:
   description: Business day calculations with regional holiday support
   name: DATPAQ Working Days API
   slug: datpaq-com-working-days-api
-artifact_total: 73
+artifact_total: 74
 common:
 - group: agent
   href: https://artifacts.apis.io/datpaq-com/agentic-access/datpaq-com-agentic-access.yml
@@ -481,6 +485,14 @@ common:
   url: https://datpaq.com/sign-up
 created: '2026-11-05'
 description: DATPAQ provides a platform offering a wide range of APIs for developers, agents, and CLI tools. Their services include sample data generation, image processing, profanity detection, human interaction via ping, and IP intelligence. The company emphasizes fast, secure, and scalable API access with transparent pricing and extensive documentation, targeting developers building AI agents and applications.
+finops:
+- has_sources: true
+  method: derived
+  name: DATPAQ Finops
+  primary_unit: seat
+  service_category: ''
+  slug: datpaq-com-finops
+  template: false
 image: https://datpaq.com/images/brand/datpaq-social-share.png
 json_schemas:
 - name: GenericSuccess
@@ -496,7 +508,7 @@ modified: '2026-11-05'
 name: DATPAQ
 nav: Providers
 network: true
-overview: 'DATPAQ publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aircraft API, Breach Check API, Calendar API, and 60 more. Tagged areas include Platform, Data, Artificial Intelligence, and Developers.
+overview: 'DATPAQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Aircraft API, Breach Check API, Calendar API, and 60 more. Tagged areas include Platform, Data, Artificial Intelligence, and Developers.
 
 
   The DATPAQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -504,10 +516,10 @@ overview: 'DATPAQ publishes 63 API contracts indexed on the [APIs.io](https://ap
 
   DATPAQ''s developer surface includes CLI, API reference, authentication, documentation, pricing, engineering blog, signup flow, and 17 more developer resources.'
 plans:
-- name: Datpaq Com Plans Pricing
+- name: DATPAQ Plans Pricing
   plan_count: 4
   slug: datpaq-com-plans-pricing
-random_paper: 15
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -523,21 +535,46 @@ rules:
   slug: datpaq-com-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.21
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 60.2
+    artifact_dirs: 29
+    catalog_earned: 63.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 54.9
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 54.6
+    contract_quality: 60.2
     developer_ergonomics: 39.9
-    discoverability: 57.1
-    operational_transparency: 10.5
+    discoverability: 64.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -554,23 +591,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Datpaq Com Authentication
+  name: DATPAQ Authentication
   slug: datpaq-com-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Datpaq Com Domain Security
+  name: DATPAQ Domain Security
   slug: datpaq-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Datpaq Com Vulnerability Disclosure
+  name: DATPAQ Vulnerability Disclosure
   slug: datpaq-com-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

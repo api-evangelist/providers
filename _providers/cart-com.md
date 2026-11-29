@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 192
   human_in_the_loop: 0
-  name: Cart Com Agentic Access
+  name: Cart.com Agentic Access
   operation_count: 262
   slug: cart-com-agentic-access
   summary_line: 262 operations · 192 acting
@@ -581,6 +585,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/cart-com-online-store-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/cart-com/terms/cart-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cart-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cart-com/privacy/cart-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cart-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cart-com/eligibility/cart-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cart-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cart-com/ai-preferences/cart-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cart-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cart-com/data-license/cart-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cart-com-data-license.yml
 created: '2026-07-31'
 description: Cart.com is a unified commerce and logistics provider for B2C and B2B brands, combining an ecommerce storefront platform (the former AmeriCommerce Online Store), marketplace and channel management, order management, warehouse management, and a nationwide fulfillment network into a single operating system for commerce. Its developer surface is the Online Store API — a JSON REST API published as OpenAPI 3.1 covering catalog, orders, carts, customers, content, marketing, shipping and store settings — plus a webhook subscription system with thirty event types, an OAuth 2 authorization flow with coarse read/write scopes, and a client-side JavaScript Client API for storefront themes.
 image: https://cart.com/hubfs/6316383d5bc18bb4fa6ae7a9_favicon-32x32.png
@@ -589,17 +618,17 @@ modified: '2026-10-06'
 name: Cart.com
 nav: Providers
 network: true
-overview: 'Cart.com publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adcodes API, Addresses API, Attribute Groups API, and 68 more. Tagged areas include Company, E-Commerce, Retail, Order Management, and Fulfillment.
+overview: 'Cart.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Adcodes API, Addresses API, Attribute Groups API, and 68 more. Tagged areas include Company, E-Commerce, Retail, Order Management, and Fulfillment.
 
 
   The Cart.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cart.com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 30 more developer resources.'
-random_paper: 22
+  Cart.com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 35 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Cart Com Rate Limits
+  name: Cart.com Rate Limits
   slug: cart-com-rate-limits
 rules:
 - authorship: generated
@@ -615,15 +644,32 @@ rules:
     warn: 3
   slug: cart-com-rules
 scopes:
-- name: Cart Com Scopes
+- name: Cart.com Scopes
   scope_count: 17
   slug: cart-com-scopes
   summary_line: 17 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -631,13 +677,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 60.8
+    contract_quality: 62.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 81.6
-  previous_composite: 53.5
+    operational_transparency: 76.2
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -653,9 +699,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -663,11 +709,11 @@ score:
 screenshot: https://apis.io/screenshots/cart-com/cart-com-2026-08-07T163035.png
 security:
 - kind: authentication
-  name: Cart Com Authentication
+  name: Cart.com Authentication
   slug: cart-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cart Com Domain Security
+  name: Cart.com Domain Security
   slug: cart-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

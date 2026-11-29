@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -110,10 +114,21 @@ overview: 'HomeAway * is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   HomeAway *''s developer surface includes authentication, CLI, and 10 more developer resources.'
-random_paper: 19
+random_paper: 1
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 10.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.06
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -128,16 +143,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 10.8
+    operational_transparency: 4.8
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,15 +162,15 @@ score:
 screenshot: https://apis.io/screenshots/homeaway/homeaway-2026-10-11T190215.png
 security:
 - kind: authentication
-  name: Homeaway Authentication
+  name: HomeAway * Authentication
   slug: homeaway-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Homeaway Domain Security
+  name: HomeAway * Domain Security
   slug: homeaway-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Homeaway Vulnerability Disclosure
+  name: HomeAway * Vulnerability Disclosure
   slug: homeaway-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: homeaway

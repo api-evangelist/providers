@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 14.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Enterprise reporting API that returns test and run analytics and raw test-result data from Cypress Cloud. Requests are HTTP GET with an organization API key passed as the token query parameter, and da
@@ -167,6 +171,36 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://on.cypress.io/cloud-mcp
+- group: commercial
+  href: https://artifacts.apis.io/cypressio/terms/cypressio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cypressio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cypressio/privacy/cypressio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cypressio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cypressio/compliance/cypressio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cypressio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cypressio/eligibility/cypressio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cypressio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cypressio/ai-preferences/cypressio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cypressio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cypressio/data-license/cypressio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cypressio-data-license.yml
 created: '2026-07-17'
 description: Cypress.io, Inc. builds Cypress, an open-source, JavaScript-based end-to-end and component testing framework that runs tests directly in the browser with time-travel debugging, automatic waiting, and cross-browser support. Its commercial Cypress Cloud service adds test parallelization, smart orchestration, analytics, Test Replay, UI Coverage, and automated accessibility checks, plus an enterprise Data Extract API for exporting test and run analytics in CSV, JSON, or XLSX. Cypress is widely adopted across CI/CD pipelines for reliable, developer-friendly web application testing.
 image: https://avatars.githubusercontent.com/u/8908513?v=4
@@ -182,13 +216,24 @@ network: true
 overview: 'Cypress.io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Testing, End-to-End Testing, Test Automation, and Quality Assurance.
 
 
-  Cypress.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 9
+  Cypress.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+random_paper: 5
 score:
   band: thin
-  composite: 37.8
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.67
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -196,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 37.8
+    operational_transparency: 45.2
+  previous_composite: 37.7
   provenance:
     mcp: first-party
   regulatory:
@@ -210,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -221,15 +266,15 @@ score:
 screenshot: https://apis.io/screenshots/cypressio/cypressio-2026-07-25T211057.png
 security:
 - kind: authentication
-  name: Cypressio Authentication
+  name: Cypress.io Authentication
   slug: cypressio-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Cypressio Domain Security
+  name: Cypress.io Domain Security
   slug: cypressio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cypressio Trust Center
+  name: Cypress.io Trust Center
   slug: cypressio-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 slug: cypressio

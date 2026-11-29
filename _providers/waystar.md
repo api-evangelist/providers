@@ -20,27 +20,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Real-time and batch insurance eligibility and benefits verification, exchanging X12 270 inquiries and 271 responses to confirm coverage, plan details, copays, deductibles, and service-type benefits be
@@ -209,6 +213,26 @@ common:
   title: ''
   type: FinOps
   url: finops/waystar-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/waystar/terms/waystar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/waystar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/waystar/privacy/waystar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/waystar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/waystar/eligibility/waystar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/waystar-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/waystar/data-license/waystar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/waystar-data-license.yml
 created: '2026-07-04'
 description: Waystar is a healthcare payments and revenue cycle management (RCM) software company that operates a national clearinghouse connecting providers to payers. Its cloud platform spans financial clearance (eligibility, prior authorization, patient estimation), claim management, payment and remittance management, and denial prevention and recovery. Waystar exposes integration through REST APIs, web services, HL7, sFTP/batch, RPA, and X12 EDI transactions (270/271 eligibility, 276/277 claim status, 837 claims, 835 remittance/ERA, 278 authorization). API access is delivered through a partner/developer program at developer.waystar.com; the portal renders its full documentation navigation to anyone but serves a login form in place of every document body, and sandbox accounts are provisioned by email rather than self-service. Waystar publishes no OpenAPI, no llms.txt, no MCP server, no agent card and no client SDK in any package registry. Authentication is six hand-rolled schemes rather
   than one - HMAC-SHA1 body signatures on the classic Developer Suite, HMAC-SHA256 Authorization headers on Patient Estimation, credentials in the POST body on the eligibility gateway, HTTP Basic, WS-Security UsernameToken inside CAQH CORE SOAP envelopes, and X.509 client certificates - with no OAuth 2.0 and no OpenID Connect anywhere. The API surface below is documented from Waystar's public product pages, its developer-portal structure and the underlying X12 standards rather than from a published machine-readable definition.
@@ -229,21 +253,32 @@ network: true
 overview: 'Waystar is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Revenue Cycle Management, Clearinghouse, Healthcare Payments, and Medical Billing.
 
 
-  Waystar''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, engineering blog, and 25 more developer resources.'
+  Waystar''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, engineering blog, and 29 more developer resources.'
 plans:
 - name: Waystar Plans Pricing
   plan_count: 2
   slug: waystar-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 7
   name: Waystar Rate Limits
   slug: waystar-rate-limits
 score:
   band: developing
-  composite: 43.9
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 16.6
+      score: 27.2
+      weight: 0.15
+    base: 41.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.51
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 55.0
     catalog_earned_first_party: 20.0
     catalog_gap: 60.0
@@ -251,13 +286,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 62.5
-    operational_transparency: 60.5
-  previous_composite: 43.9
+    operational_transparency: 57.1
+  previous_composite: 43.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -267,8 +302,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

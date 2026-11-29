@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: BlockSec provides a Web3 security and compliance API suite covering AML, smart contract auditing, and threat detection.
@@ -115,6 +119,31 @@ common:
   title: ''
   type: Blog
   url: https://blocksec.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/blocksec/terms/blocksec-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blocksec-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blocksec/privacy/blocksec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blocksec-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blocksec/eligibility/blocksec-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blocksec-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blocksec/ai-preferences/blocksec-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blocksec-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blocksec/data-license/blocksec-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blocksec-data-license.yml
 created: '2026-09-29'
 description: BlockSec is a Web3 security and compliance platform offering smart contract audits, infrastructure audits, blockchain penetration testing, AML/CFT compliance tools, and real‑time threat detection. Founded to protect decentralized applications and crypto enterprises, BlockSec provides a suite of products including Phalcon Security, Phalcon Compliance, MetaSleuth, and a public intelligence network for illicit fund monitoring.
 image: https://assets.blocksec.com/image/1710749481735-4.jpg
@@ -126,40 +155,52 @@ network: true
 overview: 'BlockSec is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security, Blockchain, Web3, Compliance, and Auditing.
 
 
-  BlockSec''s developer surface includes pricing, documentation, engineering blog, and 13 more developer resources.'
+  BlockSec''s developer surface includes pricing, documentation, engineering blog, and 18 more developer resources.'
 plans:
-- name: Blocksec Plans Pricing
+- name: BlockSec Plans Pricing
   plan_count: 5
   slug: blocksec-plans-pricing
-random_paper: 22
+random_paper: 6
 score:
   band: emerging
-  composite: 18.7
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 26.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.96
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 65.2
-    operational_transparency: 7.9
-  previous_composite: 26.1
+    developer_ergonomics: 11.9
+    discoverability: 66.1
+    operational_transparency: 14.3
+  previous_composite: 26.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -167,7 +208,7 @@ score:
 screenshot: https://apis.io/screenshots/blocksec/blocksec-2026-11-03T122016.png
 security:
 - kind: domain-security
-  name: Blocksec Domain Security
+  name: BlockSec Domain Security
   slug: blocksec-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: blocksec

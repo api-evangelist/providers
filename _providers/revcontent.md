@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Revcontent Agentic Access
+  name: RevContent Agentic Access
   operation_count: 43
   slug: revcontent-agentic-access
   summary_line: 43 operations · 20 acting
@@ -341,6 +345,16 @@ common:
   title: ''
   type: X
   url: https://x.com/RevContent
+- group: other
+  href: https://artifacts.apis.io/revcontent/privacy/revcontent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revcontent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revcontent/compliance/revcontent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/revcontent-compliance.yml
 created: '2026-06-13'
 description: RevContent is a performance-driven native advertising and content recommendation network offering a REST API for managing widgets, campaigns (boosts), ad content, audience targeting, bidding, conversion pixels, sub accounts, and performance reporting. Publishers and advertisers access the platform through OAuth 2.0 client-credentials authenticated endpoints to programmatically control campaign settings, device, OS, browser, language and geo targeting, widget blacklisting, content delivery, and statistical reporting at scale. RevContent publishes its machine-readable contract as apiDoc rather than OpenAPI, at https://api.revcontent.io/docs/stats/api_data.json, covering 43 operations across eleven groups.
 examples:
@@ -401,7 +415,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Revcontent Finops
+  name: RevContent Finops
   primary_unit: ''
   service_category: ''
   slug: revcontent-finops
@@ -451,21 +465,21 @@ modified: '2026-08-13'
 name: RevContent
 nav: Providers
 network: true
-overview: 'RevContent publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, CCPA API, Content API, and 9 more. Tagged areas include Native Advertising, Content Recommendation, Ad Network, Publisher Monetization, and Programmatic Advertising.
+overview: 'RevContent publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Access API, CCPA API, Content API, and 9 more. Tagged areas include Native Advertising, Content Recommendation, Ad Network, Publisher Monetization, and Programmatic Advertising.
 
 
   The RevContent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RevContent''s developer surface includes authentication, code examples, changelog, documentation, API reference, getting-started guide, support, and 36 more developer resources.'
+  RevContent''s developer surface includes authentication, code examples, changelog, documentation, API reference, getting-started guide, support, and 38 more developer resources.'
 plans:
-- name: Revcontent Plans Pricing
+- name: RevContent Plans Pricing
   plan_count: 0
   slug: revcontent-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Revcontent Rate Limits
+  name: RevContent Rate Limits
   slug: revcontent-rate-limits
 rules:
 - authorship: unmarked
@@ -480,15 +494,32 @@ rules:
     warn: 4
   slug: revcontent-jsonschema-spectral-rules
 scopes:
-- name: Revcontent Scopes
+- name: RevContent Scopes
   scope_count: 2
   slug: revcontent-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 44.0
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.88
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
@@ -496,13 +527,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 41.7
-    contract_quality: 25.1
+    contract_quality: 27.8
     developer_ergonomics: 66.1
-    discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 44.0
+    discoverability: 78.6
+    operational_transparency: 28.6
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -525,8 +556,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -534,11 +565,11 @@ score:
 screenshot: https://apis.io/screenshots/revcontent/revcontent-2026-06-20T193044.png
 security:
 - kind: authentication
-  name: Revcontent Authentication
+  name: RevContent Authentication
   slug: revcontent-authentication
   summary_line: oauth2/http · 1 scheme
 - kind: domain-security
-  name: Revcontent Domain Security
+  name: RevContent Domain Security
   slug: revcontent-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

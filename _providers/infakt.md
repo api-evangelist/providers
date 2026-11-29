@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: inFakt's REST API (v3) for automating invoicing and accounting. Resources are addressed with a .json extension under /api/v3/ and authenticated with a per-account API key sent in the X-inFakt-ApiKey h
@@ -189,6 +193,11 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/infakt-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/infakt/eligibility/infakt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infakt-eligibility.yml
 created: '2026-07-17'
 description: inFakt is a Polish fintech platform that combines invoicing software, online accounting, and dedicated bookkeeper services for sole proprietors (JDG), limited-liability companies (sp. z o.o.), foundations and other business types operating in Poland. Used by over 460,000 companies and headquartered in Kraków, inFakt offers a web app, iOS/Android mobile apps, deep KSeF (Poland's National e-Invoice System) integration, and a REST API (v3, JSON) for third-party integrations. The API exposes invoices, clients, products, costs, bank accounts, VAT exemptions, payment methods and business-activity data so e-commerce shops, CRMs and accounting tools can automate invoicing, cost booking and tax compliance. inFakt also publishes a hosted MCP server so AI agents can operate a company's accounting through Claude and other MCP clients.
 image: https://www.infakt.pl/images/logo-infakt.png
@@ -207,13 +216,24 @@ overview: 'inFakt is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The inFakt catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  inFakt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  inFakt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
 random_paper: 13
 score:
   band: developing
-  composite: 48.2
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 44.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.3
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -221,12 +241,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -235,7 +255,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 48.2
+  previous_composite: 46.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -249,8 +269,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,15 +279,15 @@ score:
 screenshot: https://apis.io/screenshots/infakt/infakt-2026-07-25T222350.png
 security:
 - kind: authentication
-  name: Infakt Authentication
+  name: inFakt Authentication
   slug: infakt-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Infakt Domain Security
+  name: inFakt Domain Security
   slug: infakt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Infakt Vulnerability Disclosure
+  name: inFakt Vulnerability Disclosure
   slug: infakt-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: infakt

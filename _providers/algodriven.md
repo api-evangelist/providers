@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Algodriven Agentic Access
+  name: AlgoDriven Agentic Access
   operation_count: 2
   slug: algodriven-agentic-access
   summary_line: 2 operations · 1 acting
@@ -177,6 +181,11 @@ common:
   title: ''
   type: Website
   url: https://algodriven.xyz
+- group: other
+  href: https://artifacts.apis.io/algodriven/privacy/algodriven-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/algodriven-privacy-policy.yml
 created: '2026-07-17'
 description: AlgoDriven is an automotive AI company that helps car dealerships, banks, insurers, fleet operators, marketplaces, and OEMs appraise, inspect, and price used vehicles using proprietary data-driven applications. Its products include EvalExpert (automated car valuation and price guide built on millions of data points), DriveExpert (test-drive, loan-car, and staff-car management with analytics), and InspectExpert (customised vehicle inspection software), backed by developer APIs for vehicle search and data, valuations, specifications, and vehicle history reports. Founded in 2017 and expanded across the MENA region, New Zealand, and beyond, AlgoDriven runs offices in Australia, the UAE, and Egypt, and is a portfolio company of 500 Global.
 image: https://algodriven.xyz/wp-content/uploads/2022/04/cropped-algodriven-favicon-192x192.png
@@ -191,12 +200,12 @@ overview: 'AlgoDriven publishes 1 API contract indexed on the [APIs.io](https://
   The AlgoDriven catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AlgoDriven''s developer surface includes pricing, engineering blog, authentication, documentation, API reference, support, and 19 more developer resources.'
+  AlgoDriven''s developer surface includes pricing, engineering blog, authentication, documentation, API reference, support, and 20 more developer resources.'
 plans:
-- name: Algodriven Plans Pricing
+- name: AlgoDriven Plans Pricing
   plan_count: 0
   slug: algodriven-plans-pricing
-random_paper: 11
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -211,24 +220,41 @@ rules:
     warn: 1
   slug: algodriven-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.76
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 54.4
+    contract_quality: 59.3
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 37.9
+    operational_transparency: 4.8
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -244,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -254,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/algodriven/algodriven-2026-07-25T195602.png
 security:
 - kind: authentication
-  name: Algodriven Authentication
+  name: AlgoDriven Authentication
   slug: algodriven-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Algodriven Domain Security
+  name: AlgoDriven Domain Security
   slug: algodriven-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

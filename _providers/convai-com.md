@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
+- acting_count: 32
   human_in_the_loop: 0
-  name: Convai Com Agentic Access
-  operation_count: 34
+  name: Convai Agentic Access
+  operation_count: 48
   slug: convai-com-agentic-access
-  summary_line: 34 operations · 22 acting
+  summary_line: 48 operations · 32 acting
 api_count: 10
 apis:
 - baseURL: https://api.convai.com
@@ -337,6 +341,11 @@ common:
   title: ''
   type: FinOps
   url: finops/convai-finops.yml
+- group: other
+  href: https://artifacts.apis.io/convai-com/privacy/convai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/convai-com-privacy-policy.yml
 created: '2026-05-25'
 description: Convai builds conversational AI for interactive characters in games and virtual worlds. Its API covers character creation and configuration, chat sessions and history, knowledge banks, speech and text-to-speech, custom LLM integration and evaluation.
 finops:
@@ -365,21 +374,21 @@ modified: '2026-09-15'
 name: Convai
 nav: Providers
 network: true
-overview: 'Convai publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Characters API, Chat History API, Custom LLM API, and 10 more. Tagged areas include Artificial Intelligence, Conversational AI, Characters, NPCs, and Virtual Worlds.
+overview: 'Convai publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Characters API, Chat History API, Custom LLM API, and 10 more. Tagged areas include Artificial Intelligence, Conversational AI, Characters, NPCs, and Virtual Worlds.
 
 
   The Convai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Convai''s developer surface includes pricing, authentication, developer portal, sandbox, documentation, engineering blog, tooling, and 25 more developer resources.'
+  Convai''s developer surface includes pricing, authentication, developer portal, sandbox, documentation, engineering blog, tooling, and 26 more developer resources.'
 plans:
-- name: Convai Com Price Estimates
+- name: Convai Price Estimates
   plan_count: 0
   slug: convai-com-price-estimates
 - name: Convai Plans Pricing
   plan_count: 10
   slug: convai-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 7
   name: Convai Rate Limits
@@ -398,23 +407,40 @@ rules:
   slug: convai-com-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.6
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 52.7
+    contract_quality: 59.4
     developer_ergonomics: 63.1
-    discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 42.6
+    discoverability: 69.6
+    operational_transparency: 11.9
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     contracts:
@@ -427,9 +453,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -437,11 +463,11 @@ score:
 screenshot: https://apis.io/screenshots/convai-com/convai-com-2026-06-20T174957.png
 security:
 - kind: authentication
-  name: Convai Com Authentication
+  name: Convai Authentication
   slug: convai-com-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Convai Com Domain Security
+  name: Convai Domain Security
   slug: convai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: convai-com

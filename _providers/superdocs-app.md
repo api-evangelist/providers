@@ -18,35 +18,39 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
-  name: Superdocs App Agentic Access
+  name: superdocs-app Agentic Access
   operation_count: 82
   slug: superdocs-app-agentic-access
   summary_line: 82 operations · 44 acting · 2 human-in-the-loop
@@ -59,6 +63,7 @@ apis:
   slug: superdocs-app-account-api
 - baseURL: https://api.superdocs.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The agents API from superdocs-app — 7 operation(s) for agents.
   name: superdocs-app Agents API
   slug: superdocs-app-agents-api
@@ -89,6 +94,7 @@ apis:
   slug: superdocs-app-downloads-api
 - baseURL: https://api.superdocs.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from superdocs-app — 1 operation(s) for health.
   name: superdocs-app Health API
   slug: superdocs-app-health-api
@@ -99,6 +105,7 @@ apis:
   slug: superdocs-app-jobs-api
 - baseURL: https://api.superdocs.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mcp API from superdocs-app — 39 operation(s) for mcp.
   name: superdocs-app MCP API
   slug: superdocs-app-mcp-api
@@ -119,6 +126,7 @@ apis:
   slug: superdocs-app-templates-api
 - baseURL: https://api.superdocs.app
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The Typebar API: Universal Document AI API from superdocs-app — 1 operation(s) for typebar api: universal document ai.'
   name: 'superdocs-app Typebar API: Universal Document AI API'
   slug: superdocs-app-typebar-api-universal-document-ai-api
@@ -134,10 +142,11 @@ apis:
   slug: superdocs-app-users-api
 - baseURL: https://api.superdocs.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from superdocs-app — 9 operation(s) for .well known.
   name: superdocs-app .well Known API
   slug: superdocs-app-well-known-api
-artifact_total: 31
+artifact_total: 55
 common:
 - group: agent
   href: https://artifacts.apis.io/superdocs-app/agentic-access/superdocs-app-agentic-access.yml
@@ -242,28 +251,130 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://typebar.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/superdocs-app/terms/superdocs-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superdocs-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superdocs-app/privacy/superdocs-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superdocs-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superdocs-app/eligibility/superdocs-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superdocs-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/superdocs-app/ai-preferences/superdocs-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/superdocs-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/superdocs-app/data-license/superdocs-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/superdocs-app-data-license.yml
 created: '2026-10-31'
 description: Typebar (formerly SuperDocs) provides an AI‑powered document editing platform that lets developers integrate document creation, editing, search and management via a REST API, MCP, or web editor. The service supports multi‑tenant and organization‑scoped operations, offering universal document AI backend (v2) with features like versioned editing, AI‑assisted suggestions, and secure access. It targets individuals and teams building AI‑driven applications that need to manipulate documents programmatically.
+finops:
+- has_sources: true
+  method: derived
+  name: superdocs-app Finops
+  primary_unit: ''
+  service_category: ''
+  slug: superdocs-app-finops
+  template: true
 image: https://typebar.ai/images/og-image.png
 json_schemas:
+- name: AgentAdoptRequest
+  property_count: 2
+  slug: superdocs-app-agent-adopt-request
+- name: AgentHandoffRequest
+  property_count: 3
+  slug: superdocs-app-agent-handoff-request
+- name: AgentSignupRequest
+  property_count: 5
+  slug: superdocs-app-agent-signup-request
+- name: AgentSignupResponse
+  property_count: 9
+  slug: superdocs-app-agent-signup-response
+- name: AgentUpgradeRequest
+  property_count: 1
+  slug: superdocs-app-agent-upgrade-request
+- name: AgentWhoamiResponse
+  property_count: 6
+  slug: superdocs-app-agent-whoami-response
+- name: ApprovalRequest
+  property_count: 5
+  slug: superdocs-app-approval-request
 - name: AsyncChatRequest
   property_count: 20
   slug: superdocs-app-async-chat-request
+- name: Base64UploadRequest
+  property_count: 4
+  slug: superdocs-app-base64-upload-request
+- name: Body_upload_attachment
+  property_count: 2
+  slug: superdocs-app-body-upload-attachment
+- name: Body_upload_document_to_editor
+  property_count: 3
+  slug: superdocs-app-body-upload-document-to-editor
+- name: Body_upload_inline_image
+  property_count: 1
+  slug: superdocs-app-body-upload-inline-image
+- name: Body_upload_user_template
+  property_count: 1
+  slug: superdocs-app-body-upload-user-template
+- name: DownloadUrlRequest
+  property_count: 4
+  slug: superdocs-app-download-url-request
+- name: DownloadUrlResponse
+  property_count: 6
+  slug: superdocs-app-download-url-response
 - name: ExportRequest
   property_count: 7
   slug: superdocs-app-export-request
 - name: JobResponse
   property_count: 12
   slug: superdocs-app-job-response
+- name: LargeExportEmailRequest
+  property_count: 6
+  slug: superdocs-app-large-export-email-request
+- name: LimitIncreaseRequest
+  property_count: 5
+  slug: superdocs-app-limit-increase-request
+- name: ProcessDocumentResponse
+  property_count: 11
+  slug: superdocs-app-process-document-response
+- name: ProcessUploadRequest
+  property_count: 5
+  slug: superdocs-app-process-upload-request
+- name: RedeemRequest
+  property_count: 1
+  slug: superdocs-app-redeem-request
+- name: RedeemResponse
+  property_count: 3
+  slug: superdocs-app-redeem-response
 - name: RevertResponse
   property_count: 11
   slug: superdocs-app-revert-response
 - name: UniversalChatRequest
   property_count: 19
   slug: superdocs-app-universal-chat-request
+- name: UploadUrlRequest
+  property_count: 4
+  slug: superdocs-app-upload-url-request
+- name: UploadUrlResponse
+  property_count: 6
+  slug: superdocs-app-upload-url-response
 - name: UserProfileResponse
   property_count: 14
   slug: superdocs-app-user-profile-response
+- name: UserPromotionsResponse
+  property_count: 2
+  slug: superdocs-app-user-promotions-response
 jsonld:
 - class_count: 67
   name: Superdocs App Context
@@ -274,21 +385,21 @@ modified: '2026-10-31'
 name: superdocs-app
 nav: Providers
 network: true
-overview: 'superdocs-app publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, Approval API, and 14 more. Tagged areas include Artificial Intelligence, Document Editing, REST API, MCP, and Software-as-a-Service.
+overview: 'superdocs-app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Agents API, Approval API, and 14 more. Tagged areas include Artificial Intelligence, Document Editing, REST API, MCP, and Software-as-a-Service.
 
 
   The superdocs-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  superdocs-app''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, and 17 more developer resources.'
+  superdocs-app''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, and 22 more developer resources.'
 plans:
-- name: Superdocs App Plans Pricing
+- name: superdocs-app Plans Pricing
   plan_count: 4
   slug: superdocs-app-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Superdocs App Rate Limits
+  name: superdocs-app Rate Limits
   slug: superdocs-app-rate-limits
 rules:
 - authorship: generated
@@ -304,29 +415,52 @@ rules:
     warn: 7
   slug: superdocs-app-rules
 scopes:
-- name: Superdocs App Scopes
+- name: superdocs-app Scopes
   scope_count: 0
   slug: superdocs-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.5
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.79
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 62.3
-    developer_ergonomics: 26.2
-    discoverability: 66.1
+    contract_quality: 69.9
+    developer_ergonomics: 40.5
+    discoverability: 83.9
     operational_transparency: 0.0
-  previous_composite: 48.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,22 +475,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/superdocs-app/superdocs-app-2026-11-03T144036.png
 security:
 - kind: authentication
-  name: Superdocs App Authentication
+  name: superdocs-app Authentication
   slug: superdocs-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Superdocs App Domain Security
+  name: superdocs-app Domain Security
   slug: superdocs-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: superdocs-app

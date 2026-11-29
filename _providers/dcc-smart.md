@@ -21,16 +21,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Dcc Smart Agentic Access
+  name: Smart DCC Agentic Access
   operation_count: 2
   slug: dcc-smart-agentic-access
   summary_line: 2 operations · 2 acting
@@ -253,6 +257,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.smartdcc.co.uk/about-dcc/governance-regulations/charges/
+- group: other
+  href: https://artifacts.apis.io/dcc-smart/privacy/dcc-smart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dcc-smart-privacy-policy.yml
 created: '2026-07-27'
 description: Smart DCC (the Data Communications Company) is the Ofgem-licensed monopoly that operates Britain's national smart metering communications network, connecting electricity and gas smart meters in homes and businesses to energy suppliers, network operators and other authorised users over a single secure wide-area network. It sits in the middle of the United Kingdom energy value chain as shared infrastructure rather than as a retailer or a data marketplace, and it is regulated through the Smart Meter Communication Licence and governed by the Smart Energy Code. Its API posture reflects that position exactly. Britain mandated the infrastructure, not a consumer data right — there is no UK equivalent of the Australian Consumer Data Right for energy, so Smart DCC operates no consumer data-portability API and publishes no Green Button or Consumer Data Standards surface. The real production interface is the DCC User Interface Specification (DUIS), an XML web service reached over a DCC
   User Gateway Connection, plus the Self-Service Interface; the DUIS specification and its XML schema are published openly as Smart Energy Code subsidiary documents, but the gateway itself is closed to anyone who has not acceded to the Smart Energy Code and passed SMKI and User Entry Process Testing. The only self-serve, machine-readable contract Smart DCC publishes is an OpenAPI for the open-source DCC Boxed DUIS signing and validation tool on GitHub. Network statistics are shown on a public dashboard as a rendered web page with no documented open data API or bulk download, so both the consumer-data and market-data sides are effectively closed while the interface specification itself is open.
@@ -266,14 +275,14 @@ modified: '2026-07-27'
 name: Smart DCC
 nav: Providers
 network: true
-overview: 'Smart DCC publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Sign API and Verify API. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
+overview: 'Smart DCC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Sign API and Verify API. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
   The Smart DCC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Smart DCC''s developer surface includes engineering blog, documentation, CLI, sandbox, changelog, support, pricing, and 35 more developer resources.'
-random_paper: 6
+  Smart DCC''s developer surface includes engineering blog, documentation, CLI, sandbox, changelog, support, pricing, and 36 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -289,9 +298,26 @@ rules:
   slug: dcc-smart-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.94
+      facet: regulatory
+      mean: 13.2
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.85
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
@@ -299,12 +325,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 43.5
+    contract_quality: 47.3
     developer_ergonomics: 51.8
     discoverability: 64.3
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +339,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 46.5
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -336,8 +362,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +371,15 @@ score:
 screenshot: https://apis.io/screenshots/dcc-smart/dcc-smart-2026-08-07T164213.png
 security:
 - kind: authentication
-  name: Dcc Smart Authentication
+  name: Smart DCC Authentication
   slug: dcc-smart-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Dcc Smart Domain Security
+  name: Smart DCC Domain Security
   slug: dcc-smart-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dcc Smart Vulnerability Disclosure
+  name: Smart DCC Vulnerability Disclosure
   slug: dcc-smart-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 2

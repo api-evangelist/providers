@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'ENS de Lyon self-hosts its Shibboleth Identity Provider on its own registrable domain. The entityID is https://idp.ens-lyon.fr/idp/shibboleth, the asserted scope is ens-lyon.fr, the technical contact '
@@ -138,6 +142,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ens-lyon/terms/ens-lyon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ens-lyon-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/ens-lyon/ai-preferences/ens-lyon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ens-lyon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ens-lyon/data-license/ens-lyon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ens-lyon-data-license.yml
 coverage:
   detail: 'ENS de Lyon publishes no institution-operated public API and no developer portal. A DNS sweep of the obvious candidates under ens-lyon.fr (api, apis, data, opendata, developer, courses, cours, sis, webservices, graphql, hpc, mesocentre, moodle, bibliotheque, catalogue) resolved only ldap, intranet, cas and idp — three of which are internal or authentication-only. www.ens-lyon.fr returns 404 for llms.txt, sitemap.xml, .well-known/security.txt and .well-known/openid-configuration, and serves a 77KB soft-404 body, so status codes were read rather than page presence. Everything reachable WAS read: the Shibboleth IdP metadata (application/xml, 12,129 bytes), the RENATER Fédération Éducation-Recherche MDQ entity for that entityID in both the fer and edugain namespaces, the RENATER IdP aggregate (344 entities, ENS de Lyon present), the Entra ID OIDC discovery document and its SAML federation metadata, the CAS 3.0 serviceValidate response, the HAL OAI-PMH Identify response for the ens-lyon
     set, the HAL Solr search endpoint scoped to the ens-lyon collection (106,836 records), and the ROR and Crossref Funder Registry records. Two surfaces are live but not machine-callable: the HAL institutional portal ens-lyon.hal.science and books.openedition.org both return a 200 carrying an Anubis bot-mitigation challenge rather than content. The github.com/ENS-Lyon organisation that the June 2026 profile pointed at has zero public repositories, no name, no URL and no verified domain, so it cannot be attributed to the institution and the pointer has been removed. No public AI policy or AI-tooling statement was found on the French or English surface. The profile is thin because the institution is thin, not because we could not read it.'
@@ -182,7 +201,7 @@ description: 'École Normale Supérieure de Lyon (ENS de Lyon) is a French publi
 finops:
 - has_sources: true
   method: generated
-  name: Ens Lyon Finops
+  name: École Normale Supérieure de Lyon Finops
   primary_unit: ''
   service_category: Education
   slug: ens-lyon-finops
@@ -204,21 +223,32 @@ overview: 'École Normale Supérieure de Lyon is listed with 8 APIs on the [APIs
   The École Normale Supérieure de Lyon catalog on APIs.io includes 1 JSON-LD context.
 
 
-  École Normale Supérieure de Lyon''s developer surface includes support, authentication, and 13 more developer resources.'
+  École Normale Supérieure de Lyon''s developer surface includes support, authentication, and 16 more developer resources.'
 plans:
-- name: Ens Lyon Plans Pricing
+- name: École Normale Supérieure de Lyon Plans Pricing
   plan_count: 2
   slug: ens-lyon-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Ens Lyon Rate Limits
+  name: École Normale Supérieure de Lyon Rate Limits
   slug: ens-lyon-rate-limits
 score:
   band: emerging
-  composite: 20.1
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 21.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.91
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -226,12 +256,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 26.2
     discoverability: 71.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +270,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 20.1
+  previous_composite: 20.9
   provenance:
     conformance: first-party
   regulatory:
@@ -248,9 +278,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,11 +289,11 @@ score:
 screenshot: https://apis.io/screenshots/ens-lyon/ens-lyon-2026-06-20T180729.png
 security:
 - kind: authentication
-  name: Ens Lyon Authentication
+  name: École Normale Supérieure de Lyon Authentication
   slug: ens-lyon-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ens Lyon Domain Security
+  name: École Normale Supérieure de Lyon Domain Security
   slug: ens-lyon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ens-lyon

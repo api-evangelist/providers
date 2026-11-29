@@ -1,11 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,17 +38,23 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 6.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Server-side REST APIs for managing Embeddable deployments — mint short-lived JWT security tokens for embeds, list embeddables (dashboards), manage published versions, and read data-model schemas. All '
   name: Embeddable Public APIs
   slug: embeddable-public-apis
-artifact_total: 5
+artifact_total: 7
 common:
+- group: commercial
+  href: https://artifacts.apis.io/embeddable/plans/embeddable-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/embeddable-plans-pricing.yml
 - group: auth
   href: https://artifacts.apis.io/embeddable/security/embeddable-trust-center.yml
   title: ''
@@ -170,9 +180,22 @@ common:
   title: ''
   type: DomainSecurity
   url: security/embeddable-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/embeddable/compliance/embeddable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/embeddable-compliance.yml
 created: '2026-07-17'
 description: Embeddable is a developer toolkit for building customer-facing, embedded analytics into your own application. Engineers define components, data models, and themes in code (version-controlled in their own repo), and their team assembles and publishes dashboards with either a no-code builder or directly in code. A governed semantic layer built on the open-source Cube modeling language defines metrics, dimensions, and joins once so every chart, dashboard, and AI experience reuses the same trusted definitions. Dashboards embed as native web components (no iframes) authorized with short-lived JWT security tokens, with server-side row-level security for multi-tenant isolation. Embeddable ships the Remarkable Pro React component suite, open-source component libraries, a code-first CLI workflow, and a small set of server-side REST Public APIs (tokens, embeddables, versions, schemas). The platform is SOC 2 Type II certified and GDPR compliant. Embeddable is built by the London team behind
   Trevor.io.
+finops:
+- has_sources: true
+  method: derived
+  name: Embeddable Finops
+  primary_unit: ''
+  service_category: ''
+  slug: embeddable-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/embeddable.png
 layout: provider
 modified: '2026-07-19'
@@ -182,27 +205,42 @@ network: true
 overview: 'Embeddable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Embedded Analytics, Business Intelligence, and Dashboards.
 
 
-  Embeddable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 21 more developer resources.'
-random_paper: 5
+  Embeddable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 23 more developer resources.'
+plans:
+- name: Embeddable Plans Pricing
+  plan_count: 3
+  slug: embeddable-plans-pricing
+random_paper: 25
 score:
   band: developing
-  composite: 44.3
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 46.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.37
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 37.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    artifact_dirs: 24
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 50.6
+    operational_transparency: 40.5
+  previous_composite: 48.4
   provenance:
     conformance: first-party
     skills: first-party
@@ -216,14 +254,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
-screenshot: https://apis.io/screenshots/concept-embeddable/embeddable-2026-07-25T213227.png
+screenshot: https://apis.io/screenshots/embeddable/embeddable-2026-07-25T213227.png
 security:
 - kind: authentication
   name: Embeddable Authentication

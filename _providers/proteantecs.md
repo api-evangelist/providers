@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -121,6 +125,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/proteantecs-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/proteantecs/privacy/proteantecs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/proteantecs-privacy-policy.yml
 coverage:
   checked: '2026-08-26'
   detail: proteanTecs markets "APIs and data connectors for seamless integration with ATEs and analytics tools" on its chip-production solution page, but the only host that serves that surface, support.proteantecs.com, answers anonymous callers with 401 {"status":401,"message":"User is missing, you are probably not logged in"} and returns a Cloudflare 403 interstitial on every deeper path, so the contract is reachable only inside a contracted customer tenant.
@@ -148,21 +157,32 @@ network: true
 overview: 'proteanTecs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Chip Monitoring, Deep Data Analytics, and Electronics.
 
 
-  proteanTecs'' developer surface includes engineering blog, support, and 17 more developer resources.'
+  proteanTecs'' developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Proteantecs Plans Pricing
+- name: proteanTecs Plans Pricing
   plan_count: 0
   slug: proteantecs-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Proteantecs Rate Limits
+  name: proteanTecs Rate Limits
   slug: proteantecs-rate-limits
 score:
-  band: emerging
-  composite: 11.2
+  band: minimal
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 12.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.84
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -170,26 +190,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 2.6
+    discoverability: 57.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 11.2
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,7 +219,7 @@ score:
 screenshot: https://apis.io/screenshots/proteantecs/proteantecs-2026-10-11T113057.png
 security:
 - kind: domain-security
-  name: Proteantecs Domain Security
+  name: proteanTecs Domain Security
   slug: proteantecs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: proteantecs

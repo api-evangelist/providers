@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 3
-  name: Quant Agentic Access
+  name: Quant Network Agentic Access
   operation_count: 70
   slug: quant-agentic-access
   summary_line: 70 operations · 25 acting · 3 human-in-the-loop
@@ -88,6 +92,7 @@ apis:
   slug: quant-flow-webhooks-api
 - baseURL: https://fusion-rollup.quant.dev
   baseurl_source: spec
+  conformant_ops: 2
   description: Liveness and readiness probes
   name: Quant Network Health API
   slug: quant-health-api
@@ -146,7 +151,7 @@ apis:
   description: L2-to-L1 withdrawal lifecycle (initiate, prove, finalize)
   name: Quant Network Withdrawals API
   slug: quant-withdrawals-api
-artifact_total: 33
+artifact_total: 54
 common:
 - group: agent
   href: https://artifacts.apis.io/quant/agentic-access/quant-agentic-access.yml
@@ -265,33 +270,106 @@ common:
   title: ''
   type: Blog
   url: https://quant.network/feed/
+- group: commercial
+  href: https://artifacts.apis.io/quant/terms/quant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quant/privacy/quant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quant-privacy-policy.yml
 created: '2025-02-12'
 description: Quant Network is a blockchain interoperability company whose Overledger platform provides APIs to issue, connect, and monitor digital assets, smart contracts, transactions, and accounts across multiple distributed ledger technologies without requiring blockchain expertise.
 finops:
 - has_sources: false
   method: generated
-  name: Quant Finops
+  name: Quant Network Finops
   primary_unit: request
   service_category: API
   slug: quant-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/quant.png
 json_schemas:
+- name: AddNodeRequest
+  property_count: 4
+  slug: quant-add-node-request
+- name: AddressSubscription
+  property_count: 8
+  slug: quant-address-subscription
+- name: ContractPermission
+  property_count: 6
+  slug: quant-contract-permission
+- name: ContractVisibility
+  property_count: 0
+  slug: quant-contract-visibility
+- name: CreateDepositRequest
+  property_count: 7
+  slug: quant-create-deposit-request
+- name: DeployedContract
+  property_count: 8
+  slug: quant-deployed-contract
+- name: Deposit
+  property_count: 11
+  slug: quant-deposit
+- name: EventSubscription
+  property_count: 9
+  slug: quant-event-subscription
+- name: EvmAddress
+  property_count: 0
+  slug: quant-evm-address
 - name: FlowAppDetail
   property_count: 10
   slug: quant-flow-app-detail
+- name: JsonRpcError
+  property_count: 3
+  slug: quant-json-rpc-error
+- name: JsonRpcRequest
+  property_count: 4
+  slug: quant-json-rpc-request
+- name: JsonRpcResponse
+  property_count: 3
+  slug: quant-json-rpc-response
 - name: MintedApiKey
   property_count: 7
   slug: quant-minted-api-key
 - name: Network
   property_count: 12
   slug: quant-network
+- name: Node
+  property_count: 9
+  slug: quant-node
+- name: PaginatedMeta
+  property_count: 4
+  slug: quant-paginated-meta
+- name: Stake
+  property_count: 6
+  slug: quant-stake
 - name: StepSpec
   property_count: 9
   slug: quant-step-spec
 - name: Swap
   property_count: 17
   slug: quant-swap
+- name: TrackerEvent
+  property_count: 7
+  slug: quant-tracker-event
+- name: TrackerSubscribeRequest
+  property_count: 2
+  slug: quant-tracker-subscribe-request
+- name: TxHash
+  property_count: 0
+  slug: quant-tx-hash
+- name: UnsubscribeResult
+  property_count: 3
+  slug: quant-unsubscribe-result
+- name: WebhookEvent
+  property_count: 6
+  slug: quant-webhook-event
+- name: WebhookSubscription
+  property_count: 5
+  slug: quant-webhook-subscription
 - name: WithdrawalRecord
   property_count: 25
   slug: quant-withdrawal-record
@@ -305,21 +383,21 @@ modified: '2026-04-28'
 name: Quant Network
 nav: Providers
 network: true
-overview: 'Quant Network publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Contracts API, Deposits API, and 16 more. Tagged areas include Blockchain, Distributed Ledger, Interoperability, Overledger, and Smart Contracts.
+overview: 'Quant Network publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including API Keys API, Contracts API, Deposits API, and 16 more. Tagged areas include Blockchain, Distributed Ledger, Interoperability, Overledger, and Smart Contracts.
 
 
   The Quant Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Quant Network''s developer surface includes authentication, engineering blog, and 23 more developer resources.'
+  Quant Network''s developer surface includes authentication, engineering blog, and 25 more developer resources.'
 plans:
-- name: Quant Plans Pricing
+- name: Quant Network Plans Pricing
   plan_count: 3
   slug: quant-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Quant Rate Limits
+  name: Quant Network Rate Limits
   slug: quant-rate-limits
 rules:
 - authorship: generated
@@ -336,23 +414,40 @@ rules:
   slug: quant-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.23
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 62.3
+    contract_quality: 70.3
     developer_ergonomics: 47.6
-    discoverability: 58.0
-    operational_transparency: 26.3
-  previous_composite: 39.4
+    discoverability: 58.9
+    operational_transparency: 26.2
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +462,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -377,11 +472,11 @@ score:
 screenshot: https://apis.io/screenshots/quant/quant-2026-06-20T192412.png
 security:
 - kind: authentication
-  name: Quant Authentication
+  name: Quant Network Authentication
   slug: quant-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Quant Domain Security
+  name: Quant Network Domain Security
   slug: quant-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: quant

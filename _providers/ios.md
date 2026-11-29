@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 445
   human_in_the_loop: 0
-  name: Ios Agentic Access
-  operation_count: 1208
+  name: iOS Agentic Access
+  operation_count: 1223
   slug: ios-agentic-access
-  summary_line: 1208 operations · 445 acting
+  summary_line: 1223 operations · 445 acting
 api_count: 1
 apis:
 - description: The App Store Server API is the server-to-server REST API for managing App Store transactions — looking up transaction history, fetching all subscription statuses for a customer, requesting test notif
@@ -5396,6 +5400,11 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/finops/ios-finops.yml
+- group: other
+  href: https://artifacts.apis.io/ios/privacy/ios-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ios-privacy-policy.yml
 created: '2026-05-11'
 description: iOS is Apple's mobile operating system and the developer platform behind iPhone apps. While the bulk of the iOS SDK is delivered as Swift / Objective-C client frameworks (UIKit, SwiftUI, MapKit, HealthKit, HomeKit, SiriKit, StoreKit, AppIntents, PassKit, WidgetKit, ActivityKit), Apple also exposes a substantial set of server-side HTTPS APIs that iOS developers, publishers, and back-end systems consume directly. This repository indexes that server-side surface — App Store Connect API, App Store Server API, App Store Server Notifications, Apple Push Notification service (APNs), DeviceCheck / App Attest, Sign in with Apple, Apple Music API, the Wallet / PassKit Web Service contract, and related developer infrastructure — and points to the matching OpenAPI artifacts where Apple publishes them.
 examples:
@@ -5414,7 +5423,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Ios Finops
+  name: iOS Finops
   primary_unit: ''
   service_category: ''
   slug: ios-finops
@@ -5437,7 +5446,7 @@ json_schemas:
   property_count: 12
   slug: sign-in-with-apple-id-token
 json_structures:
-- name: Ios Server Apis Structure
+- name: iOS Server Apis Structure
   property_count: 3
   slug: ios-server-apis-structure
 jsonld:
@@ -5450,21 +5459,21 @@ modified: '2026-05-23'
 name: iOS
 nav: Providers
 network: true
-overview: 'iOS publishes 199 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Store Server Notifications, AccessibilityDeclarations API, Actors API, and 196 more. Tagged areas include iOS, Apple, Mobile, App Store, and Push Notifications.
+overview: 'iOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 199 APIs, including App Store Server Notifications, AccessibilityDeclarations API, Actors API, and 196 more. Tagged areas include iOS, Apple, Mobile, App Store, and Push Notifications.
 
 
   The iOS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  iOS''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, engineering blog, and 39 more developer resources.'
+  iOS''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, engineering blog, and 40 more developer resources.'
 plans:
-- name: Ios Plans Pricing
+- name: iOS Plans Pricing
   plan_count: 5
   slug: ios-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 7
-  name: Ios Rate Limits
+  name: iOS Rate Limits
   slug: ios-rate-limits
 rules:
 - authorship: unmarked
@@ -5504,9 +5513,26 @@ rules:
   slug: ios-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.26
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -5514,18 +5540,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 27.3
     contract_quality: 60.4
     developer_ergonomics: 78.6
     discoverability: 57.1
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.1
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     contracts:
@@ -5539,8 +5565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -5548,15 +5574,15 @@ score:
 screenshot: https://apis.io/screenshots/ios/ios-2026-06-20T183533.png
 security:
 - kind: authentication
-  name: Ios Authentication
+  name: iOS Authentication
   slug: ios-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ios Domain Security
+  name: iOS Domain Security
   slug: ios-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ios Vulnerability Disclosure
+  name: iOS Vulnerability Disclosure
   slug: ios-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ios

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/patientfi-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/patientfi/terms/patientfi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/patientfi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/patientfi/privacy/patientfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/patientfi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/patientfi/eligibility/patientfi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/patientfi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/patientfi/ai-preferences/patientfi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/patientfi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/patientfi/data-license/patientfi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/patientfi-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: PatientFi advertises "open APIs" on patientfi.com/enterprise/ and ships native in-workflow integrations with Nextech, PatientNow and ModMed, but no developer surface is published at all — developer.patientfi.com, docs.patientfi.com and api.patientfi.com do not exist in DNS, there is no /pricing/ or /developers/ page in the site sitemap, and the only route to the API is the "Book a Demo" enterprise partnership form.
@@ -141,24 +170,35 @@ modified: '2026-08-26'
 name: PatientFi
 nav: Providers
 network: true
-overview: 'PatientFi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include healthcare-financing, Patient Financing, Consumer Lending, Point of Sale Financing, and Buy Now Pay Later.
+overview: 'PatientFi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare Financing, Patient Financing, Consumer Lending, Point of Sale Financing, and Buy Now Pay Later.
 
 
-  PatientFi''s developer surface includes engineering blog, support, signup flow, pricing, and 13 more developer resources.'
+  PatientFi''s developer surface includes engineering blog, support, signup flow, pricing, and 18 more developer resources.'
 plans:
-- name: Patientfi Plans Pricing
+- name: PatientFi Plans Pricing
   plan_count: 2
   slug: patientfi-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Patientfi Rate Limits
+  name: PatientFi Rate Limits
   slug: patientfi-rate-limits
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 19.5
+      score: 16.1
+      weight: 0.15
+    base: 22.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.97
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -166,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.3
+    operational_transparency: 4.8
+  previous_composite: 22.0
   provenance:
     conformance: first-party
   regulatory:
@@ -184,9 +224,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -195,16 +235,16 @@ score:
 screenshot: https://apis.io/screenshots/patientfi/patientfi-2026-09-02T150915.png
 security:
 - kind: domain-security
-  name: Patientfi Domain Security
+  name: PatientFi Domain Security
   slug: patientfi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Patientfi Trust Center
+  name: PatientFi Trust Center
   slug: patientfi-trust-center
   summary_line: trust center published
 slug: patientfi
 tags:
-- healthcare-financing
+- Healthcare Financing
 - Patient Financing
 - Consumer Lending
 - Point of Sale Financing
@@ -215,7 +255,7 @@ tags:
 - Aesthetics
 - Plastic Surgery
 - Med Spa
-- cosmetic-dental
+- Cosmetic Dental
 - Fertility
 - Audiology
 - Practice Management

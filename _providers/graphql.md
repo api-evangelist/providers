@@ -99,7 +99,7 @@ overview: 'GraphQL is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   GraphQL''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, and 8 more developer resources.'
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -115,7 +115,7 @@ rules:
 screenshot: https://apis.io/screenshots/graphql/graphql-2026-06-20T182329.png
 security:
 - kind: domain-security
-  name: Graphql Domain Security
+  name: GraphQL Domain Security
   slug: graphql-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: graphql

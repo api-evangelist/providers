@@ -1,0 +1,162 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.1
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/nuvraxis-com/hosts/nuvraxis-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nuvraxis-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nuvraxis-com/vendors/nuvraxis-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nuvraxis-com-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/nuvraxis
+- group: auth
+  href: https://artifacts.apis.io/nuvraxis-com/security/nuvraxis-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nuvraxis-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nuvraxis.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://nuvraxis.com/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://nuvraxis.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://nuvraxis.com/terms
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://nuvraxis.com/
+  reason: no-developer-program
+  state: none
+created: '2026-11-19'
+description: Nuvraxis is a software consulting company based in the Netherlands, offering full‑stack development, cloud infrastructure, and agentic AI solutions. They build production‑grade systems for global clients, emphasizing hands‑on engineering, GDPR‑compliant EU infrastructure, and open‑source AI platforms such as NuvRAG and SynDoc. Their services span AI consultancy, compliance automation, and custom enterprise software, targeting sectors like health‑tech, fintech, and research.
+image: https://nuvraxis.com/opengraph-image?44e91ecab71ce5a0
+layout: provider
+modified: '2026-11-19'
+name: Nuvraxis
+nav: Providers
+network: true
+overview: 'Nuvraxis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Full-stack Development, AI Agents, Health Tech, Fintech, and Cloud.
+
+
+  Nuvraxis'' developer surface includes pricing and 7 more developer resources.'
+random_paper: 12
+score:
+  band: minimal
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 10.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.67
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 4.8
+  previous_composite: 9.7
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Nuvraxis Domain Security
+  slug: nuvraxis-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: nuvraxis-com
+tags:
+- Full-stack Development
+- AI Agents
+- Health Tech
+- Fintech
+- Cloud
+- AI Consulting
+- Document AI
+website: https://nuvraxis.com/
+---

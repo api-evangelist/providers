@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 19
   human_in_the_loop: 0
   name: Amazon Cloud Map Agentic Access
-  operation_count: 6
+  operation_count: 30
   slug: amazon-cloud-map-agentic-access
-  summary_line: 6 operations · 3 acting
+  summary_line: 30 operations · 19 acting
 api_count: 5
 apis:
 - baseURL: https://servicediscovery.us-east-1.amazonaws.com
@@ -73,7 +78,7 @@ apis:
   description: The Cloud Map Service Attribute API from Amazon Cloud Map — 3 operation(s) for cloud map service attribute.
   name: Amazon Cloud Map Cloud Map Service Attribute API
   slug: amazon-cloud-map-service-attribute-api
-artifact_total: 72
+artifact_total: 92
 collections:
 - collection_type: open
   name: Amazon Cloud Map Instances API
@@ -85,6 +90,81 @@ collections:
   name: Amazon Cloud Map Instances Services API
   slug: open-amazon-cloud-map-services-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloud-map/finops/amazon-cloud-map-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-cloud-map-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-cloud-map/rate-limits/amazon-cloud-map-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-cloud-map-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloud-map/rules/amazon-cloud-map-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloud-map-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloud-map/rules/amazon-cloud-map-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloud-map-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloud-map/rules/amazon-cloud-map-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloud-map-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloud-map/vocabulary/amazon-cloud-map-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-cloud-map-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloud-map/data-model/amazon-cloud-map-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-cloud-map-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cloud-map/cli/amazon-cloud-map-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-cloud-map-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/general/latest/gr/aws-service-deprecation.html
+- group: other
+  href: https://artifacts.apis.io/amazon-cloud-map/hosts/amazon-cloud-map-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-cloud-map-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloud-map/vendors/amazon-cloud-map-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-cloud-map-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cloud-map/packages/amazon-cloud-map-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-cloud-map-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-cloud-map/plans/amazon-cloud-map-plans-pricing.yml
   title: ''
@@ -225,6 +305,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-cloud-map-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloud-map/terms/amazon-cloud-map-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-cloud-map-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloud-map/privacy/amazon-cloud-map-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-cloud-map-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloud-map/compliance/amazon-cloud-map-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-cloud-map-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloud-map/eligibility/amazon-cloud-map-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-cloud-map-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloud-map/data-license/amazon-cloud-map-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-cloud-map-data-license.yml
 created: '2026-03-16'
 description: Amazon Cloud Map is a cloud resource discovery service that maintains an updated registry of application resources and their locations. Define custom names for application resources and use Cloud Map to dynamically discover service dependencies with integrated health checking and automatic updates.
 examples:
@@ -299,6 +404,60 @@ integrations:
 - description: Control access to Cloud Map namespaces with IAM policies.
   name: AWS IAM
 json_schemas:
+- name: CreateHttpNamespaceRequest
+  property_count: 4
+  slug: amazon-cloud-map-create-http-namespace-request
+- name: CreatePrivateDnsNamespaceRequest
+  property_count: 6
+  slug: amazon-cloud-map-create-private-dns-namespace-request
+- name: CreatePublicDnsNamespaceRequest
+  property_count: 5
+  slug: amazon-cloud-map-create-public-dns-namespace-request
+- name: DeleteServiceAttributesRequest
+  property_count: 2
+  slug: amazon-cloud-map-delete-service-attributes-request
+- name: DeleteServiceAttributesResponse
+  property_count: 0
+  slug: amazon-cloud-map-delete-service-attributes-response
+- name: DeregisterInstanceRequest
+  property_count: 2
+  slug: amazon-cloud-map-deregister-instance-request
+- name: DiscoverInstancesRequest
+  property_count: 7
+  slug: amazon-cloud-map-discover-instances-request
+- name: DiscoverInstancesRevisionRequest
+  property_count: 3
+  slug: amazon-cloud-map-discover-instances-revision-request
+- name: GetInstanceRequest
+  property_count: 2
+  slug: amazon-cloud-map-get-instance-request
+- name: GetInstancesHealthStatusRequest
+  property_count: 4
+  slug: amazon-cloud-map-get-instances-health-status-request
+- name: GetServiceAttributesRequest
+  property_count: 1
+  slug: amazon-cloud-map-get-service-attributes-request
+- name: GetServiceAttributesResponse
+  property_count: 1
+  slug: amazon-cloud-map-get-service-attributes-response
+- name: ListInstancesRequest
+  property_count: 3
+  slug: amazon-cloud-map-list-instances-request
+- name: ListInstancesResponse
+  property_count: 3
+  slug: amazon-cloud-map-list-instances-response
+- name: ListOperationsRequest
+  property_count: 3
+  slug: amazon-cloud-map-list-operations-request
+- name: RegisterInstanceRequest
+  property_count: 4
+  slug: amazon-cloud-map-register-instance-request
+- name: UpdateServiceAttributesRequest
+  property_count: 2
+  slug: amazon-cloud-map-update-service-attributes-request
+- name: UpdateServiceAttributesResponse
+  property_count: 0
+  slug: amazon-cloud-map-update-service-attributes-response
 - name: CreateServiceRequest
   property_count: 5
   slug: cloud-map-create-service-request
@@ -391,10 +550,10 @@ network: true
 overview: 'Amazon Cloud Map is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Instances API, Namespaces API, Services API, and 2 more. Tagged areas include Amazon Web Services, Cloud Map, Service Discovery, Microservices, and DNS.
 
 
-  The Amazon Cloud Map catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Cloud Map catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Cloud Map''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 24 more developer resources.'
+  Amazon Cloud Map''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 45 more developer resources.'
 plans:
 - name: Amazon Cloud Map Plans Pricing
   plan_count: 2
@@ -402,7 +561,11 @@ plans:
 - name: Amazon Cloud Map Price Estimates
   plan_count: 0
   slug: amazon-cloud-map-price-estimates
-random_paper: 5
+random_paper: 3
+rate_limits:
+- limit_count: 7
+  name: Amazon Cloud Map Rate Limits
+  slug: amazon-cloud-map-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -416,6 +579,18 @@ rules:
     warn: 4
   slug: amazon-cloud-map-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Cloud Map API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-cloud-map-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -428,24 +603,41 @@ rules:
     warn: 12
   slug: amazon-cloud-map-spectral-rules
 score:
-  band: strong
-  composite: 62.8
+  band: exemplar
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 70.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.01
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 80.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 35.0
+    artifact_dirs: 43
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 67.6
-    developer_ergonomics: 53.6
-    discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 60.6
+    contract_quality: 75.6
+    developer_ergonomics: 67.9
+    discoverability: 80.4
+    operational_transparency: 64.3
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -461,8 +653,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

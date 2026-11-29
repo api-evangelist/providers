@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 56.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Autofi Agentic Access
+  name: AutoFi Agentic Access
   operation_count: 11
   slug: autofi-agentic-access
   summary_line: 11 operations · 8 acting
@@ -255,12 +259,32 @@ common:
   title: ''
   type: Overlay
   url: overlays/autofi-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/autofi/terms/autofi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autofi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autofi/privacy/autofi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autofi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autofi/eligibility/autofi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autofi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/autofi/data-license/autofi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/autofi-data-license.yml
 created: '2026-07-17'
 description: AutoFi ("The Sales Momentum Company") is an AI-powered automotive commerce platform that connects online and in-store car-buying experiences for dealerships, OEMs, lenders, and online marketplaces. Its products span digital retailing (online financing exploration and personalized deal paths with real payments and options), showroom solutions (in-store deal-structuring tools that preserve dealership profitability and buyer transparency), Dealmaker deal structuring, and Smartlink lead management. AutoFi publicly documents a REST API — the Lending-as-a-Service surface — at api.autofi.com covering JWT client credential authorization, loan application creation and retrieval, Dealmaker and credit application submission, dealer lookup, cash/finance/lease payment estimation, and prequalification, with a UAT sandbox that can simulate lender decisions. AutoFi was surfaced as a portfolio company of 500 Global.
 finops:
 - has_sources: true
   method: derived
-  name: Autofi Finops
+  name: AutoFi Finops
   primary_unit: ''
   service_category: ''
   slug: autofi-finops
@@ -275,21 +299,21 @@ modified: '2026-08-14'
 name: AutoFi
 nav: Providers
 network: true
-overview: 'AutoFi publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Calculate Payment API, Dealers API, and 4 more. Tagged areas include Company, Automotive, Fintech, Digital Retail, and Auto Finance.
+overview: 'AutoFi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authorization API, Calculate Payment API, Dealers API, and 4 more. Tagged areas include Company, Automotive, Fintech, Digital Retail, and Auto Finance.
 
 
   The AutoFi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AutoFi''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, sandbox, and 28 more developer resources.'
+  AutoFi''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, sandbox, and 32 more developer resources.'
 plans:
-- name: Autofi Plans Pricing
+- name: AutoFi Plans Pricing
   plan_count: 0
   slug: autofi-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Autofi Rate Limits
+  name: AutoFi Rate Limits
   slug: autofi-rate-limits
 rules:
 - authorship: generated
@@ -305,15 +329,32 @@ rules:
     warn: 5
   slug: autofi-rules
 scopes:
-- name: Autofi Scopes
+- name: AutoFi Scopes
   scope_count: 7
   slug: autofi-scopes
   summary_line: 7 scopes
 score:
   band: developing
-  composite: 53.6
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.24
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -321,13 +362,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 56.4
+    contract_quality: 57.9
     developer_ergonomics: 48.9
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 53.6
+    operational_transparency: 54.8
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,8 +385,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -353,19 +394,19 @@ score:
 screenshot: https://apis.io/screenshots/autofi/autofi-2026-07-25T201824.png
 security:
 - kind: authentication
-  name: Autofi Authentication
+  name: AutoFi Authentication
   slug: autofi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Autofi Domain Security
+  name: AutoFi Domain Security
   slug: autofi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Autofi Vulnerability Disclosure
+  name: AutoFi Vulnerability Disclosure
   slug: autofi-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Autofi Trust Center
+  name: AutoFi Trust Center
   slug: autofi-trust-center
   summary_line: SOC 2, SOC 3
 skill_count: 4

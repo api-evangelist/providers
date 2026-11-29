@@ -20,16 +20,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: deployed
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 68.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 23
   human_in_the_loop: 3
-  name: Aicontentdrop Com Agentic Access
+  name: AI Content Drop Agentic Access
   operation_count: 37
   slug: aicontentdrop-com-agentic-access
-  summary_line: 37 operations · 24 acting · 3 human-in-the-loop
+  summary_line: 37 operations · 23 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://aicontentdrop.com
@@ -67,6 +71,7 @@ apis:
   slug: aicontentdrop-com-batch-api
 - baseURL: https://aicontentdrop.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Unauthenticated index and capability discovery
   name: AI Content Drop Discovery API
   slug: aicontentdrop-com-discovery-api
@@ -82,10 +87,11 @@ apis:
   slug: aicontentdrop-com-generation-api
 - baseURL: https://aicontentdrop.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Model catalogue and credit-cost estimates
   name: AI Content Drop Models API
   slug: aicontentdrop-com-models-api
-artifact_total: 27
+artifact_total: 31
 common:
 - group: agent
   href: https://artifacts.apis.io/aicontentdrop-com/agentic-access/aicontentdrop-com-agentic-access.yml
@@ -265,13 +271,54 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aicontentdrop.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/aicontentdrop-com/terms/aicontentdrop-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aicontentdrop-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aicontentdrop-com/privacy/aicontentdrop-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aicontentdrop-com-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/aicontentdrop-com/deprecation/aicontentdrop-com-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/aicontentdrop-com-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aicontentdrop-com/eligibility/aicontentdrop-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aicontentdrop-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aicontentdrop-com/ai-preferences/aicontentdrop-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aicontentdrop-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aicontentdrop-com/data-license/aicontentdrop-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aicontentdrop-com-data-license.yml
 created: '2026-11-01'
 description: AI Content Drop provides an AI-powered video generation platform that transforms text prompts into high-quality video ads, marketing content, and social media clips. The service offers a suite of tools including ad‑spy, marketing‑studio, canvas planning, and a marketplace of AI models such as Kling, Sora, and Veo‑3. Users can create, edit, and publish videos quickly, leveraging features like caption generation, hashtag tools, and e‑commerce use‑case templates. The company emphasizes ease of use, rapid iteration, and integration with popular e‑commerce and social platforms, aiming to democratize video creation for creators, agencies, and brands.
+finops:
+- has_sources: true
+  method: derived
+  name: AI Content Drop Finops
+  primary_unit: seat
+  service_category: ''
+  slug: aicontentdrop-com-finops
+  template: false
 image: https://aicontentdrop.com/og-home-2026-08.png
 json_schemas:
 - name: AgentRegistration
   property_count: 13
   slug: aicontentdrop-com-agent-registration
+- name: AgentSkillsIndex
+  property_count: 2
+  slug: aicontentdrop-com-agent-skills-index
 - name: DropBrief
   property_count: 8
   slug: aicontentdrop-com-drop-brief
@@ -281,12 +328,18 @@ json_schemas:
 - name: DropProposal
   property_count: 1
   slug: aicontentdrop-com-drop-proposal
+- name: GenerationAccepted
+  property_count: 2
+  slug: aicontentdrop-com-generation-accepted
 - name: Plans
   property_count: 8
   slug: aicontentdrop-com-plans
 - name: SignupInitiated
   property_count: 8
   slug: aicontentdrop-com-signup-initiated
+- name: Video
+  property_count: 12
+  slug: aicontentdrop-com-video
 jsonld:
 - class_count: 53
   name: Aicontentdrop Com Context
@@ -301,21 +354,21 @@ modified: '2026-11-01'
 name: AI Content Drop
 nav: Providers
 network: true
-overview: 'AI Content Drop publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authentication API, Batch API, and 4 more. Tagged areas include Artificial Intelligence, Video, Marketing, Content Creation, and Software-as-a-Service.
+overview: 'AI Content Drop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Authentication API, Batch API, and 4 more. Tagged areas include Artificial Intelligence, Video, Marketing, Content Creation, and Software-as-a-Service.
 
 
   The AI Content Drop catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Content Drop''s developer surface includes CLI, changelog, sandbox, authentication, support, signup flow, getting-started guide, and 31 more developer resources.'
+  AI Content Drop''s developer surface includes CLI, changelog, sandbox, authentication, support, signup flow, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Aicontentdrop Com Plans Pricing
+- name: AI Content Drop Plans Pricing
   plan_count: 5
   slug: aicontentdrop-com-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 10
-  name: Aicontentdrop Com Rate Limits
+  name: AI Content Drop Rate Limits
   slug: aicontentdrop-com-rate-limits
 rules:
 - authorship: generated
@@ -331,24 +384,41 @@ rules:
     warn: 2
   slug: aicontentdrop-com-rules
 score:
-  band: strong
-  composite: 54.7
+  band: exemplar
+  composite: 69.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.65
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 86.8
+    artifact_dirs: 40
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 47.0
-    discoverability: 65.0
-    operational_transparency: 56.6
-  previous_composite: 64.7
+    contract_quality: 76.3
+    developer_ergonomics: 66.1
+    discoverability: 85.0
+    operational_transparency: 64.3
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,25 +434,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aicontentdrop Com Authentication
+  name: AI Content Drop Authentication
   slug: aicontentdrop-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aicontentdrop Com Domain Security
+  name: AI Content Drop Domain Security
   slug: aicontentdrop-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Aicontentdrop Com Vulnerability Disclosure
+  name: AI Content Drop Vulnerability Disclosure
   slug: aicontentdrop-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

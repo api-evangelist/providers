@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: '{scheme}://{host}/lakekeeper/v1'
@@ -262,6 +266,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/lakekeeper-management-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/lakekeeper/terms/lakekeeper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lakekeeper-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/lakekeeper/data-license/lakekeeper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lakekeeper-data-license.yml
 created: '2026-08-27'
 description: Lakekeeper is an open-source Apache Iceberg REST Catalog written in Rust and maintained by Vakamo. It manages Iceberg tables, views and namespaces for query engines such as Apache Spark, Trino, StarRocks, DuckDB, Athena, Flink and PyIceberg, vending short-lived, prefix-scoped storage credentials for S3, GCS, Azure ADLS and Microsoft OneLake/Fabric instead of handing long-lived keys to engines. It exposes three distinct HTTP APIs — the standard Iceberg REST Catalog API at /catalog/v1, a Lakekeeper-specific Management API at /management/v1 for bootstrapping, projects, warehouses, users, roles, tasks and fine-grained permissions, and a Data API at /lakekeeper/v1 that catalogs non-Iceberg generic tables such as Lance, Delta and Parquet. Authorization is pluggable (OpenFGA for RBAC/ ReBAC, Open Policy Agent bridge, Cedar in the commercial Lakekeeper+ distribution), authentication is OIDC/OAuth2 or Kubernetes service accounts, and change events are published as CloudEvents to Kafka
   or NATS. Lakekeeper is self-hosted software under Apache 2.0; commercial Lakekeeper+ and Lakekeeper Cloud are sold by Vakamo.
@@ -279,18 +293,18 @@ modified: '2026-08-27'
 name: Lakekeeper
 nav: Providers
 network: true
-overview: 'Lakekeeper publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Generic Table (Data) API, Authorization API, Catalog API, and 10 more. Tagged areas include Apache Iceberg, Data Catalog, Lakehouse, Open Source, and Rust.
+overview: 'Lakekeeper publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Generic Table (Data) API, Authorization API, Catalog API, and 10 more. Tagged areas include Apache Iceberg, Data Catalog, Lakehouse, Open Source, and Rust.
 
 
   The Lakekeeper catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lakekeeper''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 25 more developer resources.'
+  Lakekeeper''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
 plans:
 - name: Lakekeeper Plans Pricing
   plan_count: 2
   slug: lakekeeper-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Lakekeeper Rate Limits
@@ -314,24 +328,41 @@ scopes:
   slug: lakekeeper-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: strong
-  composite: 55.0
+  band: developing
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.67
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 55.1
+    contract_quality: 57.0
     developer_ergonomics: 80.4
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 54.9
+    operational_transparency: 19.0
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     contracts:
@@ -346,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

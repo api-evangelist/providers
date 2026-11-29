@@ -17,33 +17,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 426
-  human_in_the_loop: 4
-  name: Aidemos Com Agentic Access
-  operation_count: 846
+- acting_count: 213
+  human_in_the_loop: 2
+  name: AI Demos Agentic Access
+  operation_count: 423
   slug: aidemos-com-agentic-access
-  summary_line: 846 operations · 426 acting · 4 human-in-the-loop
+  summary_line: 423 operations · 213 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: The admin API from AI Demos — 3 operation(s) for admin.
@@ -160,7 +164,7 @@ apis:
 - description: The vision API from AI Demos — 1 operation(s) for vision.
   name: AI Demos Vision API
   slug: aidemos-com-vision-api
-artifact_total: 49
+artifact_total: 103
 common:
 - group: agent
   href: https://artifacts.apis.io/aidemos-com/agentic-access/aidemos-com-agentic-access.yml
@@ -256,25 +260,202 @@ common:
   title: ''
   type: TermsOfService
   url: https://aidemos.com/terms-and-conditions
+- group: commercial
+  href: https://artifacts.apis.io/aidemos-com/terms/aidemos-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aidemos-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aidemos-com/privacy/aidemos-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aidemos-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aidemos-com/data-license/aidemos-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aidemos-com-data-license.yml
 created: '2026-11-01'
 description: AI Demos is a benchmarking platform for AI products and services, built by FutureSmart AI. It evaluates AI products on real-world tasks, publishing results, inputs, outputs, evaluation criteria, and supporting evidence. The site offers benchmarks across various scenarios, tools, and research to help product builders understand performance and improve their offerings.
 image: https://aidemos.com/opengraph-image.png
 json_schemas:
+- name: SyncRequest
+  property_count: 3
+  slug: aidemos-com-app-api-page-drafts-sync-request
 - name: RunIn
   property_count: 17
   slug: aidemos-com-app-api-research-capture-run-in
+- name: SyncRequest
+  property_count: 0
+  slug: aidemos-com-app-api-research-status-sync-request
+- name: DispositionIn
+  property_count: 2
+  slug: aidemos-com-app-api-study-dispositions-disposition-in
+- name: AskRequest
+  property_count: 2
+  slug: aidemos-com-ask-request
+- name: Batch
+  property_count: 11
+  slug: aidemos-com-batch
+- name: Body_adopt_media_url_v1_media_adopt_post
+  property_count: 1
+  slug: aidemos-com-body-adopt-media-url-v1-media-adopt-post
+- name: Body_request_media_stream_v1_media_stream_request_post
+  property_count: 1
+  slug: aidemos-com-body-request-media-stream-v1-media-stream-request-post
+- name: Body_upload_media_v1_media_upload_post
+  property_count: 2
+  slug: aidemos-com-body-upload-media-v1-media-upload-post
+- name: CancelResponse
+  property_count: 2
+  slug: aidemos-com-cancel-response
+- name: CatalogApply
+  property_count: 4
+  slug: aidemos-com-catalog-apply
+- name: CatalogReconcileRequest
+  property_count: 3
+  slug: aidemos-com-catalog-reconcile-request
+- name: CitationRequest
+  property_count: 3
+  slug: aidemos-com-citation-request
+- name: ClassifyCategoryRequest
+  property_count: 2
+  slug: aidemos-com-classify-category-request
+- name: ComposeRequest
+  property_count: 4
+  slug: aidemos-com-compose-request
+- name: CtaRequest
+  property_count: 4
+  slug: aidemos-com-cta-request
+- name: DescribeRequest
+  property_count: 2
+  slug: aidemos-com-describe-request
+- name: DiffRequest
+  property_count: 1
+  slug: aidemos-com-diff-request
+- name: DiffResponse
+  property_count: 5
+  slug: aidemos-com-diff-response
+- name: DraftOverridePut
+  property_count: 1
+  slug: aidemos-com-draft-override-put
+- name: EmbedRequest
+  property_count: 2
+  slug: aidemos-com-embed-request
+- name: EmbedResponse
+  property_count: 3
+  slug: aidemos-com-embed-response
 - name: EventIn
   property_count: 27
   slug: aidemos-com-event-in
+- name: Failure
+  property_count: 4
+  slug: aidemos-com-failure
+- name: FeedbackIn
+  property_count: 6
+  slug: aidemos-com-feedback-in
+- name: HomepagePut
+  property_count: 17
+  slug: aidemos-com-homepage-put
+- name: ImageRequest
+  property_count: 3
+  slug: aidemos-com-image-request
+- name: IndexResponse
+  property_count: 2
+  slug: aidemos-com-index-response
+- name: InsightsRequest
+  property_count: 2
+  slug: aidemos-com-insights-request
+- name: JobView
+  property_count: 18
+  slug: aidemos-com-job-view
+- name: ManualReview
+  property_count: 10
+  slug: aidemos-com-manual-review
+- name: MediaUploadResponse
+  property_count: 9
+  slug: aidemos-com-media-upload-response
+- name: NoopRequest
+  property_count: 1
+  slug: aidemos-com-noop-request
+- name: OrderIn
+  property_count: 5
+  slug: aidemos-com-order-in
+- name: OverridePut
+  property_count: 1
+  slug: aidemos-com-override-put
+- name: PageDraft
+  property_count: 15
+  slug: aidemos-com-page-draft
+- name: PageDraftSummary
+  property_count: 11
+  slug: aidemos-com-page-draft-summary
+- name: QueriesRequest
+  property_count: 4
+  slug: aidemos-com-queries-request
 - name: RecordedEvidenceIn
   property_count: 16
   slug: aidemos-com-recorded-evidence-in
+- name: RenameBody
+  property_count: 3
+  slug: aidemos-com-rename-body
 - name: ResourceIn
   property_count: 17
   slug: aidemos-com-resource-in
+- name: ReviewVisionRequest
+  property_count: 1
+  slug: aidemos-com-review-vision-request
+- name: RevokeIn
+  property_count: 2
+  slug: aidemos-com-revoke-in
+- name: RollupRequest
+  property_count: 1
+  slug: aidemos-com-rollup-request
 - name: RunFactHoldIn
   property_count: 18
   slug: aidemos-com-run-fact-hold-in
+- name: RunTestRequest
+  property_count: 4
+  slug: aidemos-com-run-test-request
+- name: SearchRequest
+  property_count: 2
+  slug: aidemos-com-search-request
+- name: SeoRequest
+  property_count: 6
+  slug: aidemos-com-seo-request
+- name: ShapeRequest
+  property_count: 7
+  slug: aidemos-com-shape-request
+- name: StreamImportRequest
+  property_count: 3
+  slug: aidemos-com-stream-import-request
+- name: StreamRequestResponse
+  property_count: 10
+  slug: aidemos-com-stream-request-response
+- name: StructuredRequest
+  property_count: 8
+  slug: aidemos-com-structured-request
+- name: SttCallbackResponse
+  property_count: 2
+  slug: aidemos-com-stt-callback-response
+- name: SubmitResponse
+  property_count: 2
+  slug: aidemos-com-submit-response
+- name: UpsertUser
+  property_count: 3
+  slug: aidemos-com-upsert-user
+- name: UpvoteBody
+  property_count: 6
+  slug: aidemos-com-upvote-body
+- name: VideoDetail
+  property_count: 13
+  slug: aidemos-com-video-detail
+- name: VideoListResponse
+  property_count: 5
+  slug: aidemos-com-video-list-response
+- name: VideoScriptRequest
+  property_count: 7
+  slug: aidemos-com-video-script-request
 - name: VisibilityRequest
   property_count: 15
   slug: aidemos-com-visibility-request
@@ -292,14 +473,14 @@ modified: '2026-11-01'
 name: AI Demos
 nav: Providers
 network: true
-overview: 'AI Demos publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Homepage API, Aggregates API, and 35 more. Tagged areas include Artificial Intelligence, Benchmarking, Machine Learning, Data, and Analytics.
+overview: 'AI Demos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Admin API, Admin Homepage API, Aggregates API, and 35 more. Tagged areas include Artificial Intelligence, Benchmarking, Machine Learning, Data, and Analytics.
 
 
   The AI Demos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Demos'' developer surface includes documentation, API reference, getting-started guide, and 17 more developer resources.'
-random_paper: 22
+  AI Demos'' developer surface includes documentation, API reference, getting-started guide, and 20 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -314,24 +495,41 @@ rules:
     warn: 1
   slug: aidemos-com-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 35.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.31
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 52.2
-    developer_ergonomics: 14.3
-    discoverability: 56.7
+    contract_quality: 58.9
+    developer_ergonomics: 28.6
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 31.6
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,17 +544,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: domain-security
-  name: Aidemos Com Domain Security
+  name: AI Demos Domain Security
   slug: aidemos-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aidemos-com

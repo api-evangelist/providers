@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OAuth 2.0 authorization server that fronts the SiFive Cloud Services (SCS) portal at scs.sifive.com, where SiFive Core Designer and the rest of the SiFive development tooling are delivered. It pub
@@ -178,6 +182,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sifive-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sifive/terms/sifive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sifive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sifive/privacy/sifive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sifive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sifive/eligibility/sifive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sifive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sifive/ai-preferences/sifive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sifive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sifive/data-license/sifive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sifive-data-license.yml
 created: '2026-08-05'
 description: 'SiFive is a semiconductor intellectual-property company founded by the creators of the RISC-V instruction set architecture at UC Berkeley — Krste Asanovic, Yunsup Lee and Andrew Waterman — and licenses configurable RISC-V processor core IP rather than manufacturing chips. Its catalog spans the Essential (E/S/U), Performance (P500/P600/P800), Intelligence (X100/X200/X300/XM) and Automotive (E6-A/E7-A/S7-A) core families plus system IP including SiFive Insight trace and debug, IOMMU Gen 2, Shield and WorldGuard. Customers configure a Core Design and generate a downloadable Dev Kit of RTL, testbench, software and documentation through SiFive Core Designer, delivered from the SiFive Cloud Services (SCS) portal at scs.sifive.com. The public developer surface is software tooling rather than a hosted REST API: the Freedom SDK for Metal and for Linux, Freedom Studio, Freedom Tools, the SiFive Kernel Library and the open-source DUH hardware-IP description toolchain and JSON Schema published
   on npm and GitHub.'
@@ -198,18 +227,29 @@ network: true
 overview: 'SiFive is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, RISC-V, Processor IP, and Chip Design.
 
 
-  SiFive''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, CLI, and 22 more developer resources.'
+  SiFive''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, CLI, and 27 more developer resources.'
 random_paper: 22
 scopes:
-- name: Sifive Scopes
+- name: SiFive Scopes
   scope_count: 3
   slug: sifive-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 33.4
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 31.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.21
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -217,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 33.4
+    operational_transparency: 14.3
+  previous_composite: 35.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -233,8 +273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,15 +283,15 @@ score:
 screenshot: https://apis.io/screenshots/sifive/sifive-2026-09-02T155410.png
 security:
 - kind: authentication
-  name: Sifive Authentication
+  name: SiFive Authentication
   slug: sifive-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Sifive Domain Security
+  name: SiFive Domain Security
   slug: sifive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sifive Vulnerability Disclosure
+  name: SiFive Vulnerability Disclosure
   slug: sifive-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sifive

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 4
   human_in_the_loop: 0
   name: Claroty Agentic Access
   operation_count: 9
   slug: claroty-agentic-access
-  summary_line: 9 operations · 5 acting
+  summary_line: 9 operations · 4 acting
 api_count: 1
 apis:
 - description: Remote MCP server on the Claroty customer community, OAuth-gated (scopes mcp:read, mcp:write) and unavailable to guest users.
@@ -223,6 +227,31 @@ common:
   title: ''
   type: Login
   url: https://community.claroty.com/User/Login
+- group: commercial
+  href: https://artifacts.apis.io/claroty/terms/claroty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/claroty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/claroty/privacy/claroty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claroty-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/claroty/compliance/claroty-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/claroty-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/claroty/eligibility/claroty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/claroty-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/claroty/data-license/claroty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/claroty-data-license.yml
 created: '2026-07-17'
 description: Claroty is a cybersecurity company that protects cyber-physical systems (CPS) across industrial, healthcare, commercial, and public-sector environments. Its AI-powered platform delivers asset discovery, exposure and vulnerability management, threat detection, and secure remote access for operational technology (OT), IoT, and the extended internet of things (XIoT) that traditional IT security tools cannot adequately protect. Claroty serves more than 1,300 customers across 60+ countries, including 24 of the Fortune 100, and its Team82 research group publishes original vulnerability research and open-source ICS security tooling. This profile was seeded as a venture-portfolio lead and enriched by the API Evangelist pipeline; Claroty publishes no public product API or developer portal, so enrichment is limited to company identity, GitHub open-source presence, and security/compliance posture.
 image: https://web-assets.claroty.com/seo/og-default-2.png
@@ -259,14 +288,14 @@ modified: '2026-10-06'
 name: Claroty
 nav: Providers
 network: true
-overview: 'Claroty publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authenticate API, Health API, Is Key Registered API, and 7 more. Tagged areas include Company, Cybersecurity, OT Security, Cyber-Physical Systems, and IoT Security.
+overview: 'Claroty publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authenticate API, Health API, Is Key Registered API, and 7 more. Tagged areas include Company, Cybersecurity, OT Security, Cyber-Physical Systems, and IoT Security.
 
 
   The Claroty catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Claroty''s developer surface includes engineering blog, support, and 26 more developer resources.'
-random_paper: 22
+  Claroty''s developer surface includes engineering blog, support, and 31 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -281,24 +310,41 @@ rules:
     warn: 1
   slug: claroty-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.64
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 53.0
-    developer_ergonomics: 11.9
-    discoverability: 76.7
-    operational_transparency: 5.3
-  previous_composite: 38.7
+    contract_quality: 57.7
+    developer_ergonomics: 16.7
+    discoverability: 78.3
+    operational_transparency: 4.8
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,9 +359,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

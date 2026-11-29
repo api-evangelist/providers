@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 146
   human_in_the_loop: 0
@@ -449,6 +453,26 @@ common:
   title: ''
   type: Events
   url: asyncapi/pryon-events.yml
+- group: commercial
+  href: https://artifacts.apis.io/pryon/terms/pryon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pryon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pryon/privacy/pryon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pryon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pryon/compliance/pryon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pryon-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/pryon/ai-preferences/pryon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pryon-ai-preferences.yml
 created: '2026-08-02'
 description: Pryon is a Raleigh, North Carolina enterprise AI company founded in 2017 by Igor Jablokov that provides a retrieval-augmented generation (RAG) platform for regulated and security-conscious organizations. The Pryon RAG Suite couples an Ingestion Engine (filetype handling, layout analysis, OCR/HTR, table structure recognition and semantic segmentation), a Retrieval Engine (vast search, query canonicalization, query classification, metadata filtering, verified answers) and a Generative Engine (chat completions, guardrails, query rewriting, answer summarization) behind a single set of REST APIs. Symphony, its low-code orchestration builder, composes those engines into custom RAG and agentic workflows. Content is ingested through prebuilt connectors for SharePoint, Salesforce, Amazon S3, Azure Blob Storage, Google Cloud Storage, NFS and a Universal Connector, and the platform is deployed in Pryon SaaS, customer VPC, on-premises and air-gapped environments. All 276 published operations
   are documented at docs.pryon.com, which also serves an llms.txt index for agents.
@@ -464,8 +488,8 @@ overview: 'Pryon publishes 22 API contracts indexed on the [APIs.io](https://api
   The Pryon catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pryon''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 25 more developer resources.'
-random_paper: 16
+  Pryon''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 29 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -481,23 +505,40 @@ rules:
   slug: pryon-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 17.9
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.87
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 55.7
     developer_ergonomics: 49.4
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 44.1
+    operational_transparency: 19.0
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -513,9 +554,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

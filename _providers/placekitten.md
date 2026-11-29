@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Placekitten Agentic Access
+  name: PlaceKitten Agentic Access
   operation_count: 2
   slug: placekitten-agentic-access
   summary_line: 2 operations
@@ -86,13 +90,13 @@ created: '2026-05-28'
 description: 'Placeholder kitten image service. Free, no-auth REST contract: /{width}/{height} for color, /g/{width}/{height} for grayscale. Created by Mark James, inspired by placehold.it.'
 examples:
 - key_count: 4
-  name: Placekitten Getgrayscalekittenimage Example
+  name: PlaceKitten Getgrayscalekittenimage Example
   slug: placekitten-getGrayscaleKittenImage-example
 - key_count: 4
-  name: Placekitten Getkittenimage Example
+  name: PlaceKitten Getkittenimage Example
   slug: placekitten-getKittenImage-example
 - key_count: 3
-  name: Placekitten Html Embed Example
+  name: PlaceKitten Html Embed Example
   slug: placekitten-html-embed-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/placekitten.png
 json_schemas:
@@ -103,7 +107,7 @@ json_schemas:
   property_count: 5
   slug: placekitten-image-response
 json_structures:
-- name: Placekitten Image Request Structure
+- name: PlaceKitten Image Request Structure
   property_count: 0
   slug: placekitten-image-request-structure
 jsonld:
@@ -120,7 +124,7 @@ overview: 'PlaceKitten publishes 1 API contract indexed on the [APIs.io](https:/
 
 
   The PlaceKitten catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
-random_paper: 20
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -147,9 +151,20 @@ rules:
   slug: placekitten-rules
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 25.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.03
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -159,11 +174,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 58.8
+    contract_quality: 66.0
     developer_ergonomics: 4.8
-    discoverability: 55.4
+    discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 23.8
+  previous_composite: 24.0
   provenance:
     agentic_access: derived
     contracts:
@@ -176,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,7 +202,7 @@ score:
 screenshot: https://apis.io/screenshots/placekitten/placekitten-2026-10-11T191932.png
 security:
 - kind: domain-security
-  name: Placekitten Domain Security
+  name: PlaceKitten Domain Security
   slug: placekitten-domain-security
   summary_line: TLSv1.3
 slug: placekitten

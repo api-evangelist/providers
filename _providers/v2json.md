@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: V2Json Agentic Access
+  name: V2JSON (SkyV2X) Agentic Access
   operation_count: 6
   slug: v2json-agentic-access
   summary_line: 6 operations · 3 acting
@@ -146,14 +150,14 @@ modified: '2026-10-11'
 name: V2JSON (SkyV2X)
 nav: Providers
 network: true
-overview: 'V2JSON (SkyV2X) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Decode API. Tagged areas include V2X, C-ITS, ETSI, Codec, and Free.
+overview: 'V2JSON (SkyV2X) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Decode API. Tagged areas include C-ITS, ETSI, Codec, and Free.
 
 
   The V2JSON (SkyV2X) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   V2JSON (SkyV2X)''s developer surface includes documentation and 11 more developer resources.'
-random_paper: 10
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -169,23 +173,40 @@ rules:
   slug: v2json-rules
 score:
   band: emerging
-  composite: 23.1
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.64
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 62.8
+    artifact_dirs: 17
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: -0.9
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 54.0
-    developer_ergonomics: 4.8
-    discoverability: 73.2
+    contract_quality: 60.8
+    developer_ergonomics: 9.5
+    discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 24.0
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -200,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -210,12 +231,11 @@ score:
 screenshot: https://apis.io/screenshots/v2json/v2json-2026-11-03T145554.png
 security:
 - kind: domain-security
-  name: V2Json Domain Security
+  name: V2JSON (SkyV2X) Domain Security
   slug: v2json-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: v2json
 tags:
-- V2X
 - C-ITS
 - ETSI
 - Codec

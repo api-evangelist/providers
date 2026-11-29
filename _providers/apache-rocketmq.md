@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Apache Rocketmq Agentic Access
+  name: Apache RocketMQ Agentic Access
   operation_count: 10
   slug: apache-rocketmq-agentic-access
   summary_line: 10 operations · 6 acting
@@ -143,46 +147,46 @@ created: '2026-03-16'
 description: Apache RocketMQ is a distributed messaging and streaming platform with low latency, high performance, and reliability. It provides trillion-level message capacity with rich message types including normal, transactional, delayed, and ordered messages.
 examples:
 - key_count: 3
-  name: Apache Rocketmq Ack Request Example
+  name: Apache RocketMQ Ack Request Example
   slug: apache-rocketmq-ack-request-example
 - key_count: 5
-  name: Apache Rocketmq Broker Example
+  name: Apache RocketMQ Broker Example
   slug: apache-rocketmq-broker-example
 - key_count: 1
-  name: Apache Rocketmq Broker List Example
+  name: Apache RocketMQ Broker List Example
   slug: apache-rocketmq-broker-list-example
 - key_count: 4
-  name: Apache Rocketmq Consumer Group Example
+  name: Apache RocketMQ Consumer Group Example
   slug: apache-rocketmq-consumer-group-example
 - key_count: 2
-  name: Apache Rocketmq Consumer Group List Example
+  name: Apache RocketMQ Consumer Group List Example
   slug: apache-rocketmq-consumer-group-list-example
 - key_count: 3
-  name: Apache Rocketmq Consumer Group Request Example
+  name: Apache RocketMQ Consumer Group Request Example
   slug: apache-rocketmq-consumer-group-request-example
 - key_count: 8
-  name: Apache Rocketmq Message Example
+  name: Apache RocketMQ Message Example
   slug: apache-rocketmq-message-example
 - key_count: 6
-  name: Apache Rocketmq Message Request Example
+  name: Apache RocketMQ Message Request Example
   slug: apache-rocketmq-message-request-example
 - key_count: 4
-  name: Apache Rocketmq Receive Request Example
+  name: Apache RocketMQ Receive Request Example
   slug: apache-rocketmq-receive-request-example
 - key_count: 1
-  name: Apache Rocketmq Receive Result Example
+  name: Apache RocketMQ Receive Result Example
   slug: apache-rocketmq-receive-result-example
 - key_count: 5
-  name: Apache Rocketmq Send Result Example
+  name: Apache RocketMQ Send Result Example
   slug: apache-rocketmq-send-result-example
 - key_count: 5
-  name: Apache Rocketmq Topic Example
+  name: Apache RocketMQ Topic Example
   slug: apache-rocketmq-topic-example
 - key_count: 2
-  name: Apache Rocketmq Topic List Example
+  name: Apache RocketMQ Topic List Example
   slug: apache-rocketmq-topic-list-example
 - key_count: 4
-  name: Apache Rocketmq Topic Request Example
+  name: Apache RocketMQ Topic Request Example
   slug: apache-rocketmq-topic-request-example
 features:
 - description: Billion-level message throughput with low latency
@@ -202,7 +206,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Rocketmq Finops
+  name: Apache RocketMQ Finops
   primary_unit: request
   service_category: API
   slug: apache-rocketmq-finops
@@ -261,46 +265,46 @@ json_schemas:
   property_count: 5
   slug: apache-rocketmq-topic
 json_structures:
-- name: Apache Rocketmq Ack Request Structure
+- name: Apache RocketMQ Ack Request Structure
   property_count: 3
   slug: apache-rocketmq-ack-request-structure
-- name: Apache Rocketmq Broker List Structure
+- name: Apache RocketMQ Broker List Structure
   property_count: 1
   slug: apache-rocketmq-broker-list-structure
-- name: Apache Rocketmq Broker Structure
+- name: Apache RocketMQ Broker Structure
   property_count: 5
   slug: apache-rocketmq-broker-structure
-- name: Apache Rocketmq Consumer Group List Structure
+- name: Apache RocketMQ Consumer Group List Structure
   property_count: 2
   slug: apache-rocketmq-consumer-group-list-structure
-- name: Apache Rocketmq Consumer Group Request Structure
+- name: Apache RocketMQ Consumer Group Request Structure
   property_count: 3
   slug: apache-rocketmq-consumer-group-request-structure
-- name: Apache Rocketmq Consumer Group Structure
+- name: Apache RocketMQ Consumer Group Structure
   property_count: 4
   slug: apache-rocketmq-consumer-group-structure
-- name: Apache Rocketmq Message Request Structure
+- name: Apache RocketMQ Message Request Structure
   property_count: 6
   slug: apache-rocketmq-message-request-structure
-- name: Apache Rocketmq Message Structure
+- name: Apache RocketMQ Message Structure
   property_count: 8
   slug: apache-rocketmq-message-structure
-- name: Apache Rocketmq Receive Request Structure
+- name: Apache RocketMQ Receive Request Structure
   property_count: 4
   slug: apache-rocketmq-receive-request-structure
-- name: Apache Rocketmq Receive Result Structure
+- name: Apache RocketMQ Receive Result Structure
   property_count: 1
   slug: apache-rocketmq-receive-result-structure
-- name: Apache Rocketmq Send Result Structure
+- name: Apache RocketMQ Send Result Structure
   property_count: 5
   slug: apache-rocketmq-send-result-structure
-- name: Apache Rocketmq Topic List Structure
+- name: Apache RocketMQ Topic List Structure
   property_count: 2
   slug: apache-rocketmq-topic-list-structure
-- name: Apache Rocketmq Topic Request Structure
+- name: Apache RocketMQ Topic Request Structure
   property_count: 4
   slug: apache-rocketmq-topic-request-structure
-- name: Apache Rocketmq Topic Structure
+- name: Apache RocketMQ Topic Structure
   property_count: 5
   slug: apache-rocketmq-topic-structure
 jsonld:
@@ -313,7 +317,7 @@ modified: '2026-09-16'
 name: Apache RocketMQ
 nav: Providers
 network: true
-overview: 'Apache RocketMQ publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brokers API, Messages API, Topics API, and 1 more. Tagged areas include Cloud-Native, Messaging, Message Queue, Pub/Sub, and Streaming.
+overview: 'Apache RocketMQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Brokers API, Messages API, Topics API, and 1 more. Tagged areas include Cloud-Native, Messaging, Message Queue, Pub/Sub, and Streaming.
 
 
   The Apache RocketMQ catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -321,13 +325,13 @@ overview: 'Apache RocketMQ publishes 4 API contracts indexed on the [APIs.io](ht
 
   Apache RocketMQ''s developer surface includes documentation and 11 more developer resources.'
 plans:
-- name: Apache Rocketmq Plans Pricing
+- name: Apache RocketMQ Plans Pricing
   plan_count: 3
   slug: apache-rocketmq-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Apache Rocketmq Rate Limits
+  name: Apache RocketMQ Rate Limits
   slug: apache-rocketmq-rate-limits
 rules:
 - authorship: generated
@@ -355,7 +359,24 @@ rules:
   slug: apache-rocketmq-spectral-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.63
   coverage:
     artifact_dirs: 18
     catalog_earned: 58.0
@@ -365,13 +386,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.4
+    contract_quality: 52.6
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 26.8
+    operational_transparency: 21.4
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -385,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -394,11 +415,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-rocketmq/apache-rocketmq-2026-06-20T172138.png
 security:
 - kind: domain-security
-  name: Apache Rocketmq Domain Security
+  name: Apache RocketMQ Domain Security
   slug: apache-rocketmq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Rocketmq Vulnerability Disclosure
+  name: Apache RocketMQ Vulnerability Disclosure
   slug: apache-rocketmq-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-rocketmq

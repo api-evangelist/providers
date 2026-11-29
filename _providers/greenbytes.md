@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,32 +35,46 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
+  href: https://artifacts.apis.io/greenbytes/hosts/greenbytes-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/greenbytes-hosts.yml
+- group: other
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/oracle/
+coverage:
+  checked: '2026-11-25'
+  detail: GreenBytes was acquired by Oracle in 2014 and its former domain green-bytes.com now redirects to Oracle Support contact page, so no API surface of its own remains.
+  evidence:
+  - status: 200
+    url: http://www.green-bytes.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: GreenBytes was a data-storage and desktop-virtualization company (patented VDI IO-offload and inline data deduplication) backed by Battery Ventures, and was acquired by Oracle in June 2014. Its product line was absorbed into Oracle and the former green-bytes.com domain now redirects to Oracle Support. The company has no independent, active developer portal, OpenAPI definition, or public API surface, so the enrichment pipeline found no real API artifacts to add. It is retained in the API Evangelist network as a historical Battery Ventures portfolio-lead stub.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/greenbytes.png
 layout: provider
-modified: '2026-09-15'
+modified: '2026-11-25'
 name: GreenBytes
 nav: Providers
 network: true
 overview: GreenBytes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Virtualization, Data Deduplication, and VDI.
-random_paper: 0
+random_paper: 14
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,14 +98,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

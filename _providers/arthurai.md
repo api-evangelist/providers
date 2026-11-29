@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,11 +42,12 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
-api_count: 33
+  score: 41.2
+  scored_at: '2026-11-28'
+api_count: 2
 apis:
 - baseURL: https://platform.arthur.ai/api
   baseurl_source: declared
@@ -758,12 +762,37 @@ common:
   title: ''
   type: Authentication
   url: authentication/arthurai-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthurai/terms/arthurai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arthurai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arthurai/privacy/arthurai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arthurai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arthurai/eligibility/arthurai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arthurai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arthurai/ai-preferences/arthurai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arthurai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthurai/data-license/arthurai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arthurai-data-license.yml
 created: '2026-07-17'
 description: 'Arthur is an enterprise AI governance and observability platform — an "AI control plane" to detect, govern, and improve AI across an organization. It provides agent discovery across OTEL/MCP/network/cloud APIs, end-to-end agentic tracing and observability, LLM-as-a-judge evaluations, guardrail rules that validate prompts and responses, and organization-wide monitoring policies. Arthur exposes two public REST APIs: Arthur Scope (observability, connectors, datasets, metrics, alerts, and policy governance) authenticated with OAuth2, and the Arthur GenAI Engine (tasks, guardrail rules, prompt and response validation, inferences, and feedback) authenticated with a bearer API key. Deployable as SaaS, hybrid, or on-premises, with first-party Python SDKs and an official Claude Code onboarding skill.'
 finops:
 - has_sources: true
   method: derived
-  name: Arthurai Finops
+  name: ArthurAI Finops
   primary_unit: subscription
   service_category: ''
   slug: arthurai-finops
@@ -774,21 +803,21 @@ modified: '2026-07-18'
 name: ArthurAI
 nav: Providers
 network: true
-overview: 'ArthurAI publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Discovery API, Agentic Experiments API, Agentic Notebooks API, and 68 more. Tagged areas include Company, Artificial Intelligence, AI Governance, AI Observability, and LLM Evaluation.
+overview: 'ArthurAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Agent Discovery API, Agentic Experiments API, Agentic Notebooks API, and 68 more. Tagged areas include Company, Artificial Intelligence, AI Governance, AI Observability, and LLM Evaluation.
 
 
   The ArthurAI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ArthurAI''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 25 more developer resources.'
+  ArthurAI''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 30 more developer resources.'
 plans:
-- name: Arthurai Plans Pricing
+- name: ArthurAI Plans Pricing
   plan_count: 3
   slug: arthurai-plans-pricing
-- name: Arthurai Price Estimates
+- name: ArthurAI Price Estimates
   plan_count: 0
   slug: arthurai-price-estimates
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -803,29 +832,52 @@ rules:
     warn: 19
   slug: arthurai-rules
 scopes:
-- name: Arthurai Scopes
+- name: ArthurAI Scopes
   scope_count: 191
   slug: arthurai-scopes
   summary_line: 191 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.9
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 58.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.52
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 59.5
+    artifact_dirs: 38
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 56.8
+    contract_quality: 55.7
     developer_ergonomics: 66.1
-    discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 62.0
+    discoverability: 73.2
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.5
   provenance:
     conformance: derived
     contracts:
@@ -840,9 +892,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -850,11 +902,11 @@ score:
 screenshot: https://apis.io/screenshots/arthurai/arthurai-2026-07-25T201328.png
 security:
 - kind: authentication
-  name: Arthurai Authentication
+  name: ArthurAI Authentication
   slug: arthurai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Arthurai Domain Security
+  name: ArthurAI Domain Security
   slug: arthurai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

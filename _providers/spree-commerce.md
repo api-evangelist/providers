@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 311
+- acting_count: 310
   human_in_the_loop: 5
   name: Spree Commerce Agentic Access
   operation_count: 524
   slug: spree-commerce-agentic-access
-  summary_line: 524 operations · 311 acting · 5 human-in-the-loop
+  summary_line: 524 operations · 310 acting · 5 human-in-the-loop
 api_count: 5
 apis:
 - description: Outbound webhook event system - the Spree server emits signed JSON payloads for order, product, customer, payment, and shipment lifecycle events. The webhook envelope carries an id, event name, create
@@ -865,7 +869,7 @@ modified: '2026-07-25'
 name: Spree Commerce
 nav: Providers
 network: true
-overview: 'Spree Commerce publishes 97 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account / Address API, Account API, Account / Credit Cards API, and 94 more. Tagged areas include Commerce, Headless, E-Commerce, Open Source, and Ruby on Rails.
+overview: 'Spree Commerce publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Account / Address API, Account API, Account / Credit Cards API, and 94 more. Tagged areas include Commerce, Headless, E-Commerce, Open Source, and Ruby on Rails.
 
 
   The Spree Commerce catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -876,7 +880,7 @@ plans:
 - name: Spree Commerce Plans Pricing
   plan_count: 2
   slug: spree-commerce-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Spree Commerce Rate Limits
@@ -896,7 +900,29 @@ rules:
   slug: spree-commerce-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 0.63
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.38
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.5
@@ -906,16 +932,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 54.9
+    contract_quality: 55.3
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 26.3
+    discoverability: 78.6
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 34.4
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -928,9 +954,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

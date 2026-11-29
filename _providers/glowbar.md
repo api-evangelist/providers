@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -130,6 +134,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://glowbar.com/policies/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/glowbar/privacy/glowbar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glowbar-privacy-policy.yml
 created: '2026-08-22'
 description: 'Glowbar is a New York-founded skincare studio chain offering expert 30-minute customized facials delivered by licensed estheticians across roughly 25 studios, sold through a monthly membership ($65/month for one facial, $120/month for two) alongside an $85 non-member walk-in price and a direct-to-consumer retail storefront of professional skincare products. Glowbar is not a software vendor and publishes no developer program, but its glowbar.com storefront runs on Shopify and therefore exposes a genuine, callable, unauthenticated agent surface: an agents.md / llms.txt agent instruction document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and a live MCP endpoint at /api/ucp/mcp that answers tools/list anonymously with 13 catalog, cart, checkout and order tools carrying full JSON Schema 2020-12 input schemas. Appointment booking itself runs on a third-party platform (Boulevard) at bookings.glowbar.com and publishes no contract.'
 image: https://glowbar.com/cdn/shop/files/Face_your_skin._2.png?v=1681760540
@@ -145,12 +154,12 @@ network: true
 overview: 'Glowbar is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Skincare, Beauty, Retail, and Commerce.
 
 
-  Glowbar''s developer surface includes engineering blog, support, pricing, signup flow, and 12 more developer resources.'
+  Glowbar''s developer surface includes engineering blog, support, pricing, signup flow, and 13 more developer resources.'
 plans:
 - name: Glowbar Plans Pricing
   plan_count: 0
   slug: glowbar-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Glowbar Rate Limits
@@ -161,10 +170,21 @@ scopes:
   slug: glowbar-scopes
   summary_line: 4 scopes · authorization_code
 score:
-  band: thin
-  composite: 27.6
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.84
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 27.6
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -189,9 +209,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

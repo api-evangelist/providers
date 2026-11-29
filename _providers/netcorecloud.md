@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 129
-  human_in_the_loop: 9
-  name: Netcorecloud Agentic Access
+- acting_count: 127
+  human_in_the_loop: 8
+  name: Netcore Cloud Agentic Access
   operation_count: 202
   slug: netcorecloud-agentic-access
-  summary_line: 202 operations · 129 acting · 9 human-in-the-loop
+  summary_line: 202 operations · 127 acting · 8 human-in-the-loop
 api_count: 9
 apis:
 - baseURL: https://netcoreapi-main-prod-us.netcorein.com/v5/
@@ -283,7 +286,7 @@ apis:
   description: The WhatsApp Templates API from Netcore Cloud — 11 operation(s) for whatsapp templates.
   name: Netcore Cloud WhatsApp Templates API
   slug: netcorecloud-whatsapp-templates-api
-artifact_total: 74
+artifact_total: 95
 common:
 - group: agent
   href: https://artifacts.apis.io/netcorecloud/agentic-access/netcorecloud-agentic-access.yml
@@ -412,6 +415,26 @@ common:
   title: ''
   type: Blog
   url: https://netcore.ai/blog/
+- group: commercial
+  href: https://artifacts.apis.io/netcorecloud/terms/netcorecloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netcorecloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netcorecloud/privacy/netcorecloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netcorecloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netcorecloud/compliance/netcorecloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/netcorecloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/netcorecloud/eligibility/netcorecloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netcorecloud-eligibility.yml
 created: '2026-10-13'
 description: Netcore Cloud (Netcore) is a customer engagement and CPaaS platform offering transactional and marketing email delivery (formerly Pepipost), SMS, WhatsApp and RCS messaging, email routing (Orbit Router), and a customer engagement suite with contacts, attributes, campaigns, templates, exports and event trigger APIs, documented publicly on ReadMe-hosted developer portals.
 image: https://netcore.ai/wp-content/uploads/2024/03/NC_WebsitePreview_01.webp
@@ -419,15 +442,30 @@ json_schemas:
 - name: AudienceDetails
   property_count: 2
   slug: netcorecloud-audience-details
+- name: AuditLogPage
+  property_count: 4
+  slug: netcorecloud-audit-log-page
 - name: CampaignSpecific
   property_count: 20
   slug: netcorecloud-campaign-specific
+- name: ClientSummary
+  property_count: 3
+  slug: netcorecloud-client-summary
 - name: ConsentResponse
   property_count: 3
   slug: netcorecloud-consent-response
+- name: ConversionEventRequest
+  property_count: 1
+  slug: netcorecloud-conversion-event-request
+- name: ConversionResponse
+  property_count: 3
+  slug: netcorecloud-conversion-response
 - name: ConversionTracking
   property_count: 5
   slug: netcorecloud-conversion-tracking
+- name: DashboardStats
+  property_count: 6
+  slug: netcorecloud-dashboard-stats
 - name: DLRReportResponse
   property_count: 4
   slug: netcorecloud-dlrreport-response
@@ -446,6 +484,18 @@ json_schemas:
 - name: JsonSingleApiV2Request
   property_count: 26
   slug: netcorecloud-json-single-api-v2-request
+- name: LoginRequest
+  property_count: 4
+  slug: netcorecloud-login-request
+- name: LoginResponse
+  property_count: 7
+  slug: netcorecloud-login-response
+- name: ManageWebhookRequest
+  property_count: 3
+  slug: netcorecloud-manage-webhook-request
+- name: MetricsResponse
+  property_count: 5
+  slug: netcorecloud-metrics-response
 - name: NetcorePayload
   property_count: 6
   slug: netcorecloud-netcore-payload
@@ -455,6 +505,12 @@ json_schemas:
 - name: PaymentStatusResponse
   property_count: 3
   slug: netcorecloud-payment-status-response
+- name: ProviderCreate
+  property_count: 3
+  slug: netcorecloud-provider-create
+- name: Provider
+  property_count: 5
+  slug: netcorecloud-provider
 - name: RefundRequest
   property_count: 4
   slug: netcorecloud-refund-request
@@ -473,9 +529,39 @@ json_schemas:
 - name: Rule
   property_count: 9
   slug: netcorecloud-rule
+- name: SignupRequest
+  property_count: 4
+  slug: netcorecloud-signup-request
 - name: TemplateListSuccessResponse
   property_count: 3
   slug: netcorecloud-template-list-success-response
+- name: TestSendRequest
+  property_count: 4
+  slug: netcorecloud-test-send-request
+- name: TestSendResponse
+  property_count: 3
+  slug: netcorecloud-test-send-response
+- name: TwoFactorSetupResponse
+  property_count: 3
+  slug: netcorecloud-two-factor-setup-response
+- name: TwoFactorVerifyRequest
+  property_count: 4
+  slug: netcorecloud-two-factor-verify-request
+- name: UpdateWebhookRequest
+  property_count: 5
+  slug: netcorecloud-update-webhook-request
+- name: UserCreate
+  property_count: 5
+  slug: netcorecloud-user-create
+- name: UserProfile
+  property_count: 7
+  slug: netcorecloud-user-profile
+- name: WebhookInfo
+  property_count: 6
+  slug: netcorecloud-webhook-info
+- name: WebhookOperationResponse
+  property_count: 3
+  slug: netcorecloud-webhook-operation-response
 jsonld:
 - class_count: 86
   name: Netcorecloud Context
@@ -486,14 +572,14 @@ modified: '2026-10-13'
 name: Netcore Cloud
 nav: Providers
 network: true
-overview: 'Netcore Cloud publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Attributes API, Trigger API, and 44 more. Tagged areas include Company, Email, SMS, WhatsApp, and RCS.
+overview: 'Netcore Cloud publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Contacts API, Attributes API, Trigger API, and 44 more. Tagged areas include Company, Email, SMS, WhatsApp, and RCS.
 
 
   The Netcore Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Netcore Cloud''s developer surface includes authentication, documentation, API reference, engineering blog, and 24 more developer resources.'
-random_paper: 15
+  Netcore Cloud''s developer surface includes authentication, documentation, API reference, engineering blog, and 28 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -509,23 +595,40 @@ rules:
   slug: netcorecloud-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 50.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.16
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 55.3
     contract_governance: 17.4
-    contract_quality: 71.1
-    developer_ergonomics: 26.2
-    discoverability: 80.4
-    operational_transparency: 5.3
-  previous_composite: 50.2
+    contract_quality: 77.6
+    developer_ergonomics: 40.5
+    discoverability: 82.1
+    operational_transparency: 9.5
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     contracts:
@@ -539,29 +642,29 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/netcorecloud/netcorecloud-2026-11-03T140124.png
 security:
 - kind: authentication
-  name: Netcorecloud Authentication
+  name: Netcore Cloud Authentication
   slug: netcorecloud-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Netcorecloud Domain Security
+  name: Netcore Cloud Domain Security
   slug: netcorecloud-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Netcorecloud Vulnerability Disclosure
+  name: Netcore Cloud Vulnerability Disclosure
   slug: netcorecloud-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Netcorecloud Trust Center
+  name: Netcore Cloud Trust Center
   slug: netcorecloud-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: netcorecloud

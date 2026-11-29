@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'File-based bulk data feed of Dealogic''s investment banking content: over 2 million transactions since 1995 across Equity Capital Markets, Debt Capital Markets, syndicated loans and M&A, plus 1.1 milli'
@@ -344,6 +348,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/dealogic-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/dealogic/terms/dealogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dealogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dealogic/privacy/dealogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dealogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dealogic/eligibility/dealogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dealogic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dealogic/data-license/dealogic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dealogic-data-license.yml
 created: '2024-01-20'
 description: 'Dealogic is a global provider of content and software for the capital markets — deal management, analytics, league tables and compliance — used by investment banks, syndicate and sales/trading desks, investment managers and corporates, and is part of ION Analytics. Its platforms are Cortex, Dealogic Connect, Analytics and ComplianceManager. Dealogic runs no developer portal of its own: its APIs are catalogued on the ION Analytics Data Portal, and eight OpenAPI 3.0.1 documents covering 153 operations are served from Dealogic''s own Swagger UIs on spac/bank/company/sponsor.analytics.dealogic.com, api.reporting.dealogic.com, api.reporting.cortex.dealogic.com and api.profiles.dealogic.com. The SPAC API is OData v4; the rest are plain REST. All are read-only and gated by OAuth 2.0 at login.dealogic.com with one ''dealogic'' scope — no self-service signup, no published pricing, no SDK. Bulk delivery is the Primary Market Deals & Entities Feed: XML over secure FTP or a service bus.'
 finops:
@@ -360,18 +384,18 @@ modified: '2026-09-05'
 name: Dealogic
 nav: Providers
 network: true
-overview: 'Dealogic publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Data API, Dcm Deal API, and 12 more. Tagged areas include Analytics, Capital Markets, Compliance, Deal Management, and Debt Capital Markets.
+overview: 'Dealogic publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Admin API, Data API, Dcm Deal API, and 12 more. Tagged areas include Analytics, Capital Markets, Compliance, Deal Management, and Debt Capital Markets.
 
 
   The Dealogic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dealogic''s developer surface includes documentation, API reference, privacy policy, support, engineering blog, signup flow, authentication, and 42 more developer resources.'
+  Dealogic''s developer surface includes documentation, API reference, privacy policy, support, engineering blog, signup flow, authentication, and 46 more developer resources.'
 plans:
 - name: Dealogic Plans Pricing
   plan_count: 0
   slug: dealogic-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Dealogic Rate Limits
@@ -396,9 +420,26 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 42.1
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.78
+      facet: regulatory
+      mean: 20.4
+      score: 32.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.43
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -406,13 +447,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 13.6
     contract_quality: 41.9
     developer_ergonomics: 54.2
-    discoverability: 70.5
-    operational_transparency: 2.6
-  previous_composite: 42.1
+    discoverability: 71.4
+    operational_transparency: 4.8
+  previous_composite: 42.4
   provenance:
     conformance: first-party
     contracts:
@@ -427,9 +468,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

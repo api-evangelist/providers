@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/xdemics-corporation
+- group: commercial
+  href: https://artifacts.apis.io/xdemics/terms/xdemics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xdemics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xdemics/privacy/xdemics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xdemics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xdemics/eligibility/xdemics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xdemics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xdemics/ai-preferences/xdemics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xdemics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xdemics/data-license/xdemics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xdemics-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: XDemics sells physical HDCR cultureware and bioreactors — its entire nine-page Webflow site is product, news, team and protocol pages with no developer, API or integrations section, no api/developer/docs subdomain resolves in DNS, and every OpenAPI and .well-known discovery path on xdemics.com returns the Webflow 404 or the fixed "Invalid .well-known request" body.
@@ -98,13 +127,24 @@ network: true
 overview: 'XDemics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Life Sciences, Cell Culture, Bioprocessing, and Cell and Gene Therapy.
 
 
-  XDemics'' developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 5
+  XDemics'' developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 9.3
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.81
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,21 +152,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -135,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/xdemics/xdemics-2026-10-11T194828.png
 security:
 - kind: domain-security
-  name: Xdemics Domain Security
+  name: XDemics Domain Security
   slug: xdemics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: xdemics

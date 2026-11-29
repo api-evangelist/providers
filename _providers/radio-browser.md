@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -49,21 +53,25 @@ api_count: 1
 apis:
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 6
   description: Aggregated counts of countries, languages, tags, codecs, and states.
   name: Radio Browser Categories API
   slug: radio-browser-categories-api
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 2
   description: Click counting, voting, and station submission.
   name: Radio Browser Interactions API
   slug: radio-browser-interactions-api
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 3
   description: Server stats, mirror discovery, and configuration.
   name: Radio Browser Service API
   slug: radio-browser-service-api
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 0
   description: Browse, search, and list radio stations.
   name: Radio Browser Stations API
   slug: radio-browser-stations-api
@@ -261,7 +269,7 @@ modified: '2026-10-06'
 name: Radio Browser
 nav: Providers
 network: true
-overview: 'Radio Browser publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Interactions API, Service API, and 1 more. Tagged areas include Music, Radio, Streaming, Open Source, and Open Data.
+overview: 'Radio Browser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Categories API, Interactions API, Service API, and 1 more. Tagged areas include Music, Radio, Streaming, Open Source, and Open Data.
 
 
   The Radio Browser catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -272,7 +280,7 @@ plans:
 - name: Radio Browser Plans Pricing
   plan_count: 1
   slug: radio-browser-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Radio Browser Rate Limits
@@ -303,7 +311,24 @@ rules:
   slug: radio-browser-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.74
   coverage:
     artifact_dirs: 17
     catalog_earned: 68.0
@@ -313,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 55.6
+    contract_quality: 60.6
     developer_ergonomics: 47.6
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 37.6
+    operational_transparency: 26.2
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -332,9 +357,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

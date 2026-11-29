@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Dilapidationscost Co Uk Agentic Access
+  name: Dilapidations Cost Agentic Access
   operation_count: 5
   slug: dilapidationscost-co-uk-agentic-access
   summary_line: 5 operations · 4 acting
@@ -54,6 +26,7 @@ apis:
   slug: dilapidationscost-co-uk-enquiry-api
 - baseURL: https://dilapidationscost.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Dilapidations Cost — 1 operation(s) for mcp.
   name: Dilapidations Cost MCP API
   slug: dilapidationscost-co-uk-mcp-api
@@ -169,6 +142,31 @@ common:
   title: ''
   type: Support
   url: https://dilapidationscost.co.uk/contact/
+- group: commercial
+  href: https://artifacts.apis.io/dilapidationscost-co-uk/terms/dilapidationscost-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dilapidationscost-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dilapidationscost-co-uk/privacy/dilapidationscost-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dilapidationscost-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dilapidationscost-co-uk/eligibility/dilapidationscost-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dilapidationscost-co-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dilapidationscost-co-uk/ai-preferences/dilapidationscost-co-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dilapidationscost-co-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dilapidationscost-co-uk/data-license/dilapidationscost-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dilapidationscost-co-uk-data-license.yml
 created: '2026-11-05'
 description: Dilapidations Cost (dilapidationscost.co.uk) is a UK information site about the cost of commercial-lease dilapidations. It separates the surveyor's professional fee for preparing or answering a schedule of dilapidations from the claim itself, which section 18(1) of the Landlord and Tenant Act 1927 caps at the diminution in value of the landlord's reversion. It publishes guides on survey costs, schedules of dilapidations, schedules of condition, the Dilapidations Protocol timetable and office dilapidations, citable datasets such as the Dilapidations Cost Index, and a quote form that passes matters to dilapidations surveyors for fee proposals. It was surfaced via the MCP registry harvest.
 image: https://dilapidationscost.co.uk/og.png
@@ -177,25 +175,25 @@ mcp_servers:
 - description: The site's own remote MCP server (Streamable HTTP, stateless, JSON responses) for starting a consent-confirmed enquiry with human dilapidations surveyors. Tools below are verbatim from a live tools/li
   name: Dilapidations Cost MCP Server
   slug: dilapidations-cost-mcp-server
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: Dilapidations Cost
 nav: Providers
 network: true
-overview: 'Dilapidations Cost publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API and MCP API. Tagged areas include Company, Dilapidations, Commercial Property, Surveying, and Real Estate.
+overview: 'Dilapidations Cost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Enquiry API and MCP API. Tagged areas include Company, Dilapidations, Commercial Property, Surveying, and Real Estate.
 
 
   The Dilapidations Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dilapidations Cost''s developer surface includes authentication, support, and 21 more developer resources.'
+  Dilapidations Cost''s developer surface includes authentication, support, and 26 more developer resources.'
 plans:
-- name: Dilapidationscost Co Uk Plans Pricing
+- name: Dilapidations Cost Plans Pricing
   plan_count: 0
   slug: dilapidationscost-co-uk-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Dilapidationscost Co Uk Rate Limits
+  name: Dilapidations Cost Rate Limits
   slug: dilapidationscost-co-uk-rate-limits
 rules:
 - authorship: generated
@@ -210,56 +208,17 @@ rules:
     info: 4
     warn: 1
   slug: dilapidationscost-co-uk-rules
-score:
-  band: thin
-  composite: 34.5
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 21.1
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 28.0
-    discoverability: 65.0
-    operational_transparency: 10.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Dilapidationscost Co Uk Authentication
+  name: Dilapidations Cost Authentication
   slug: dilapidationscost-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dilapidationscost Co Uk Domain Security
+  name: Dilapidations Cost Domain Security
   slug: dilapidationscost-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dilapidationscost Co Uk Vulnerability Disclosure
+  name: Dilapidations Cost Vulnerability Disclosure
   slug: dilapidationscost-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

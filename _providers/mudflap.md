@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAuth 2.0 / OpenID Connect protected API surface serving Mudflap's partner, fleet, and merchant dashboards. Discovered via the published RFC 8414 authorization-server metadata; no public OpenAPI refer
@@ -114,6 +118,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mudflap-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mudflap/terms/mudflap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mudflap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mudflap/privacy/mudflap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mudflap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mudflap/eligibility/mudflap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mudflap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mudflap/ai-preferences/mudflap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mudflap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mudflap/data-license/mudflap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mudflap-data-license.yml
 created: '2026-07-17'
 description: Mudflap is a fintech company operating a diesel fuel-discount network for truckers, owner-operators, and fleets. Its mobile app delivers instant cost-plus diesel discounts (up to $1.00/gallon) at 3,600+ truck stops using a driver's existing debit or credit card, and its Mudflap Fuel Card extends fleet credit terms, driver spend controls, and fraud protection across 70,000+ fuel stops nationwide, managed through a fleet dashboard. Mudflap reports $1B+ saved by 515,000+ active drivers and is recommended by 94% of owner-operators and fleets. It also runs a truck-stop merchant program and a Geotab telematics integration. Mudflap is backed by Matrix Partners. The company exposes an OAuth 2.0 / OpenID Connect authorization server at api.mudflapinc.com for its partner, fleet, and merchant surfaces; no public developer OpenAPI is published.
 image: https://cdn.prod.website-files.com/663e75126ab14bc3a56a0e08/66bfbffec2941b37b6c31a3c_og-brand.png
@@ -125,8 +154,8 @@ network: true
 overview: 'Mudflap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Fuel, Trucking, and Payments.
 
 
-  Mudflap''s developer surface includes engineering blog, developer portal, getting-started guide, support, authentication, and 10 more developer resources.'
-random_paper: 1
+  Mudflap''s developer surface includes engineering blog, developer portal, getting-started guide, support, authentication, and 15 more developer resources.'
+random_paper: 17
 scopes:
 - name: Mudflap Scopes
   scope_count: 3
@@ -134,9 +163,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode/password
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 23.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.94
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -144,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 23.6
+  previous_composite: 24.9
   provenance:
     conformance: first-party
   regulatory:
@@ -158,9 +198,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

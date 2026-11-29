@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Swapi Agentic Access
+  name: SWAPI - Star Wars API Agentic Access
   operation_count: 12
   slug: swapi-agentic-access
   summary_line: 12 operations
@@ -52,31 +56,37 @@ apis:
   slug: swapi-rest-api-swapitech
 - baseURL: https://swapi.dev/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Star Wars films (theatrical episodes I-VII supported by the canonical dataset).
   name: SWAPI - Star Wars API Films API
   slug: swapi-films-api
 - baseURL: https://swapi.dev/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Characters from the Star Wars universe (Luke Skywalker, Darth Vader, etc.).
   name: SWAPI - Star Wars API People API
   slug: swapi-people-api
 - baseURL: https://swapi.dev/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Planets featured across the Star Wars films.
   name: SWAPI - Star Wars API Planets API
   slug: swapi-planets-api
 - baseURL: https://swapi.dev/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Sentient and non-sentient species of the Star Wars universe.
   name: SWAPI - Star Wars API Species API
   slug: swapi-species-api
 - baseURL: https://swapi.dev/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Hyperdrive-capable starships (X-wings, Star Destroyers, Death Stars).
   name: SWAPI - Star Wars API Starships API
   slug: swapi-starships-api
 - baseURL: https://swapi.dev/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Non-hyperdrive vehicles (AT-ATs, snowspeeders, sand crawlers).
   name: SWAPI - Star Wars API Vehicles API
   slug: swapi-vehicles-api
@@ -212,28 +222,28 @@ created: '2026-05-28'
 description: SWAPI (Star Wars API) is a free, open Star Wars REST API exposing canonical Star Wars data — films, people, planets, species, starships, and vehicles. Originally built by Paul Hallett (@phalt) at swapi.co, it is now maintained as community mirrors at swapi.dev (Python/Django, @juriy) and www.swapi.tech (Node/MongoDB, @semperry). SWAPI is one of the most widely cited "teaching APIs" in the developer ecosystem.
 examples:
 - key_count: 5
-  name: Swapi Getfilm Example
+  name: SWAPI - Star Wars API Getfilm Example
   slug: swapi-getfilm-example
 - key_count: 5
-  name: Swapi Getperson Example
+  name: SWAPI - Star Wars API Getperson Example
   slug: swapi-getperson-example
 - key_count: 5
-  name: Swapi Getplanet Example
+  name: SWAPI - Star Wars API Getplanet Example
   slug: swapi-getplanet-example
 - key_count: 5
-  name: Swapi Getspecies Example
+  name: SWAPI - Star Wars API Getspecies Example
   slug: swapi-getspecies-example
 - key_count: 5
-  name: Swapi Getstarship Example
+  name: SWAPI - Star Wars API Getstarship Example
   slug: swapi-getstarship-example
 - key_count: 5
-  name: Swapi Getvehicle Example
+  name: SWAPI - Star Wars API Getvehicle Example
   slug: swapi-getvehicle-example
 - key_count: 5
-  name: Swapi Listfilms Example
+  name: SWAPI - Star Wars API Listfilms Example
   slug: swapi-listfilms-example
 - key_count: 5
-  name: Swapi Listpeople Example
+  name: SWAPI - Star Wars API Listpeople Example
   slug: swapi-listpeople-example
 image: https://avatars.githubusercontent.com/u/2014472?s=200
 json_schemas:
@@ -256,22 +266,22 @@ json_schemas:
   property_count: 16
   slug: swapi-vehicle
 json_structures:
-- name: Swapi Film Structure
+- name: SWAPI - Star Wars API Film Structure
   property_count: 0
   slug: swapi-film-structure
-- name: Swapi Person Structure
+- name: SWAPI - Star Wars API Person Structure
   property_count: 0
   slug: swapi-person-structure
-- name: Swapi Planet Structure
+- name: SWAPI - Star Wars API Planet Structure
   property_count: 0
   slug: swapi-planet-structure
-- name: Swapi Species Structure
+- name: SWAPI - Star Wars API Species Structure
   property_count: 0
   slug: swapi-species-structure
-- name: Swapi Starship Structure
+- name: SWAPI - Star Wars API Starship Structure
   property_count: 0
   slug: swapi-starship-structure
-- name: Swapi Vehicle Structure
+- name: SWAPI - Star Wars API Vehicle Structure
   property_count: 0
   slug: swapi-vehicle-structure
 jsonld:
@@ -292,13 +302,13 @@ overview: 'SWAPI - Star Wars API is listed with 7 APIs on the [APIs.io](https://
 
   SWAPI - Star Wars API''s developer surface includes tooling, code examples, and 22 more developer resources.'
 plans:
-- name: Swapi Plans Pricing
+- name: SWAPI - Star Wars API Plans Pricing
   plan_count: 1
   slug: swapi-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Swapi Rate Limits
+  name: SWAPI - Star Wars API Rate Limits
   slug: swapi-rate-limits
 rules:
 - authorship: generated
@@ -326,7 +336,23 @@ rules:
   slug: swapi-spectral-rules
 score:
   band: emerging
-  composite: 22.3
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 0.2
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 23.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.68
   coverage:
     artifact_dirs: 17
     catalog_earned: 59.5
@@ -336,16 +362,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 23.5
+    contract_quality: 27.6
     developer_ergonomics: 26.2
-    discoverability: 78.6
-    operational_transparency: 7.9
+    discoverability: 71.4
+    operational_transparency: 9.5
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 22.3
+  previous_composite: 21.7
   provenance:
     agentic_access: derived
     contracts:
@@ -358,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -369,7 +395,7 @@ score:
 screenshot: https://apis.io/screenshots/swapi/swapi-2026-06-20T194754.png
 security:
 - kind: domain-security
-  name: Swapi Domain Security
+  name: SWAPI - Star Wars API Domain Security
   slug: swapi-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: swapi

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Online account management portal for Atmos Energy customers providing access to billing, payment, usage history, service requests, and account settings for residential and commercial natural gas custo
@@ -117,6 +121,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/atmos-energy-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmos-energy/terms/atmos-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atmos-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atmos-energy/privacy/atmos-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atmos-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atmos-energy/eligibility/atmos-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atmos-energy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmos-energy/data-license/atmos-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atmos-energy-data-license.yml
 coverage:
   checked: '2026-09-18'
   detail: Atmos Energy is a regulated natural-gas utility whose only digital surfaces are a login-gated, server-rendered Account Center web app (www.atmosenergy.com/accountcenter/) and a Builder Portal reached through that same login with phone-based registration; every contract and discovery path on the host (/openapi.json, /swagger.json, /graphql, /developers, /llms.txt, /.well-known/*) returns an honest 404 and no api., developer. or status. subdomain resolves.
@@ -168,7 +192,7 @@ network: true
 overview: 'Atmos Energy is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Natural Gas, Utilities, Infrastructure, and Fortune 1000.
 
 
-  Atmos Energy''s developer surface includes developer portal, support, and 14 more developer resources.'
+  Atmos Energy''s developer surface includes developer portal, support, and 18 more developer resources.'
 plans:
 - name: Atmos Energy Plans Pricing
   plan_count: 1
@@ -189,16 +213,27 @@ press:
 - date: ''
   title: Atmos Energy raises annual profit forecast on strong ...
   url: https://www.reuters.com/business/energy/atmos-energy-raises-annual-profit-forecast-strong-natural-gas-demand-2026-05-06/
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Atmos Energy Rate Limits
   slug: atmos-energy-rate-limits
 score:
   band: emerging
-  composite: 19.6
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 20.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -206,21 +241,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 65.2
-    operational_transparency: 5.3
-  previous_composite: 19.6
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 19.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

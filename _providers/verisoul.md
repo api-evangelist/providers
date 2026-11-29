@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 14
   human_in_the_loop: 0
   name: Verisoul Agentic Access
-  operation_count: 26
+  operation_count: 22
   slug: verisoul-agentic-access
-  summary_line: 26 operations · 16 acting
+  summary_line: 22 operations · 14 acting
 api_count: 8
 apis:
 - baseURL: https://api.prod.verisoul.ai
@@ -290,6 +294,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/verisoul/terms/verisoul-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verisoul-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/verisoul/privacy/verisoul-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verisoul-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/verisoul/compliance/verisoul-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/verisoul-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/verisoul/eligibility/verisoul-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/verisoul-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/verisoul/ai-preferences/verisoul-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/verisoul-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/verisoul/data-license/verisoul-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/verisoul-data-license.yml
 created: '2026-07-17'
 description: Verisoul is a fake-account and fraud detection platform that helps businesses stop bots, fake signups, and multi-accounting. It combines device fingerprinting, network and location signals, bot detection, email intelligence (risk, deliverability, breach, and identity signals), phone validation, and account linking with an automated rules engine and ML models. Verisoul also offers hosted identity verification products — Face Match (liveness/selfie dedup) and ID Check (government-ID document verification) — and manages biometric capture, consent, and retention on the customer's behalf. It exposes a REST API (Account, Session, Lists, Phone, Email Intelligence, Face Match, ID Check) authenticated with an x-api-key header, plus web and mobile SDKs and signed webhooks. Verisoul is backed by 500 Global.
 image: https://cdn.prod.website-files.com/6627605478f226ce86d5c27f/6a5790e9790a84c9ea0498ca_verisoul-logo_og-meta-preview.png
@@ -304,8 +338,8 @@ overview: 'Verisoul publishes 8 API contracts indexed on the [APIs.io](https://a
   The Verisoul catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Verisoul''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
-random_paper: 1
+  Verisoul''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Verisoul Rate Limits
@@ -324,24 +358,41 @@ rules:
     warn: 7
   slug: verisoul-rules
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.69
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 63.5
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 52.8
+    operational_transparency: 23.8
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

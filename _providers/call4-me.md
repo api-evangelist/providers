@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Call4 Me Agentic Access
+  name: call4me Agentic Access
   operation_count: 22
   slug: call4-me-agentic-access
   summary_line: 22 operations · 13 acting
@@ -91,6 +95,11 @@ apis:
   slug: call4-me-x402-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/call4-me/capabilities/call4-me-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/call4-me-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/call4-me/agentic-access/call4-me-agentic-access.yml
   title: ''
@@ -202,6 +211,16 @@ common:
   title: ''
   type: Website
   url: https://call4.me/
+- group: commercial
+  href: https://artifacts.apis.io/call4-me/terms/call4-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/call4-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/call4-me/privacy/call4-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/call4-me-privacy-policy.yml
 created: '2026-11-03'
 description: Call4me (Skeptrune LLC) provides an AI-powered phone call service that lets AI agents place calls, book appointments, and wait on hold, then patch the user into the conversation. Integrated with ChatGPT, Claude, and other LLMs, it offers a developer-friendly API and SDKs for seamless automation.
 image: https://call4.me/og/site.png?v=3
@@ -210,18 +229,18 @@ modified: '2026-11-03'
 name: call4me
 nav: Providers
 network: true
-overview: 'call4me publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Call4me API, Calls API, and 5 more. Tagged areas include Artificial Intelligence, Telephony, Automation, Software-as-a-Service, and Call4me.
+overview: 'call4me publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Balance API, Call4me API, Calls API, and 5 more. Tagged areas include Artificial Intelligence, Telephony, Automation, Software-as-a-Service, and Call4me.
 
 
   The call4me catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  call4me''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, API reference, and 18 more developer resources.'
+  call4me''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, API reference, and 21 more developer resources.'
 plans:
-- name: Call4 Me Plans Pricing
+- name: call4me Plans Pricing
   plan_count: 1
   slug: call4-me-plans-pricing
-random_paper: 23
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -236,22 +255,47 @@ rules:
     warn: 4
   slug: call4-me-rules
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.45
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 51.4
-    developer_ergonomics: 26.8
-    discoverability: 66.1
-    operational_transparency: 2.6
+    contract_quality: 57.7
+    developer_ergonomics: 39.9
+    discoverability: 83.9
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,20 +311,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Call4 Me Authentication
+  name: call4me Authentication
   slug: call4-me-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Call4 Me Domain Security
+  name: call4me Domain Security
   slug: call4-me-domain-security
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 1

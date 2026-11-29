@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 565
-  human_in_the_loop: 14
-  name: Stackit Agentic Access
-  operation_count: 1029
+- acting_count: 870
+  human_in_the_loop: 26
+  name: STACKIT Agentic Access
+  operation_count: 1589
   slug: stackit-agentic-access
-  summary_line: 1029 operations · 565 acting · 14 human-in-the-loop
+  summary_line: 1589 operations · 870 acting · 26 human-in-the-loop
 api_count: 143
 apis:
 - baseURL: https://alb.api.stackit.cloud
@@ -53,28 +57,30 @@ apis:
   description: The Availability Zones API from STACKIT — 1 operation(s) for availability zones.
   name: STACKIT Availability Zones API
   slug: stackit-availability-zones-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://pim.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 3
   description: The Categories API from STACKIT — 3 operation(s) for categories.
   name: STACKIT Categories API
   slug: stackit-categories-api
 - baseURL: https://alb.api.stackit.cloud
   baseurl_source: declared
+  conformant_ops: 2
   description: The Command Templates API from STACKIT — 2 operation(s) for command templates.
   name: STACKIT Command Templates API
   slug: stackit-command-templates-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://stackit-marketplace.api.stackit.cloud
+  baseurl_source: contract
   description: The Consumers API from STACKIT — 5 operation(s) for consumers.
   name: STACKIT Consumers API
   slug: stackit-consumers-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://cost.api.stackit.cloud
+  baseurl_source: contract
   description: The Costs API from STACKIT — 3 operation(s) for costs.
   name: STACKIT Costs API
   slug: stackit-costs-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://resource-manager.api.stackit.cloud
+  baseurl_source: contract
   description: The Folders API from STACKIT — 7 operation(s) for folders.
   name: STACKIT Folders API
   slug: stackit-folders-api
@@ -83,13 +89,14 @@ apis:
   description: The Keypairs API from STACKIT — 4 operation(s) for keypairs.
   name: STACKIT Keypairs API
   slug: stackit-keypairs-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://pim.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Marketing API from STACKIT — 1 operation(s) for marketing.
   name: STACKIT Marketing API
   slug: stackit-marketing-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://authorization.api.stackit.cloud
+  baseurl_source: contract
   description: The Members API from STACKIT — 3 operation(s) for members.
   name: STACKIT Members API
   slug: stackit-members-api
@@ -103,18 +110,20 @@ apis:
   description: The Organizations API from STACKIT — 29 operation(s) for organizations.
   name: STACKIT Organizations API
   slug: stackit-organizations-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://authorization.api.stackit.cloud
+  baseurl_source: contract
   description: The Permissions API from STACKIT — 1 operation(s) for permissions.
   name: STACKIT Permissions API
   slug: stackit-permissions-api
 - baseURL: https://alb.api.stackit.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: The Plans API from STACKIT — 1 operation(s) for plans.
   name: STACKIT Plans API
   slug: stackit-plans-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://pim.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Products API from STACKIT — 5 operation(s) for products.
   name: STACKIT Products API
   slug: stackit-products-api
@@ -138,97 +147,101 @@ apis:
   description: The Regions API from STACKIT — 9 operation(s) for regions.
   name: STACKIT Regions API
   slug: stackit-regions-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://sfs.api.stackit.cloud
+  baseurl_source: contract
   description: The ResourcePoolPerformanceClasses API from STACKIT — 1 operation(s) for resourcepoolperformanceclasses.
   name: STACKIT Resource Pool Performance Classes API
   slug: stackit-resourcepoolperformanceclasses-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://authorization.api.stackit.cloud
+  baseurl_source: contract
   description: The Roles API from STACKIT — 2 operation(s) for roles.
   name: STACKIT Roles API
   slug: stackit-roles-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://service-account.api.stackit.cloud
+  baseurl_source: contract
   description: The Service Accounts API from STACKIT — 1 operation(s) for service accounts.
   name: STACKIT Service Accounts API
   slug: stackit-service-accounts-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://pim.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Skus API from STACKIT — 3 operation(s) for skus.
   name: STACKIT Skus API
   slug: stackit-skus-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://pim.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Stackitx API from STACKIT — 2 operation(s) for stackitx.
   name: STACKIT Stackitx API
   slug: stackit-stackitx-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://service-account.api.stackit.cloud
+  baseurl_source: contract
   description: The Token API from STACKIT — 1 operation(s) for token.
   name: STACKIT Token API
   slug: stackit-token-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://authorization.api.stackit.cloud
+  baseurl_source: contract
   description: The Users API from STACKIT — 2 operation(s) for users.
   name: STACKIT Users API
   slug: stackit-users-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://alb-waf.api.stackit.cloud
+  baseurl_source: contract
   description: The V1alpha API from STACKIT — 51 operation(s) for v1alpha.
   name: STACKIT V1alpha API
   slug: stackit-v1alpha-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://vpn.api.stackit.cloud
+  baseurl_source: contract
   description: The V1alpha1 API from STACKIT — 8 operation(s) for v1alpha1.
   name: STACKIT V1alpha1 API
   slug: stackit-v1alpha1-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://alb-waf.api.stackit.cloud
+  baseurl_source: contract
   description: The V1beta API from STACKIT — 69 operation(s) for v1beta.
   name: STACKIT V1beta API
   slug: stackit-v1beta-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://edge.api.stackit.cloud
+  baseurl_source: contract
   description: The V1beta1 API from STACKIT — 17 operation(s) for v1beta1.
   name: STACKIT V1beta1 API
   slug: stackit-v1beta1-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://iaas.api.stackit.cloud
+  baseurl_source: contract
   description: The V2alpha1 API from STACKIT — 22 operation(s) for v2alpha1.
   name: STACKIT V2alpha1 API
   slug: stackit-v2alpha1-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://run-command.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 1
   description: The V2beta API from STACKIT — 4 operation(s) for v2beta.
   name: STACKIT V2beta API
   slug: stackit-v2beta-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://iaas.api.stackit.cloud
+  baseurl_source: contract
   description: The V2beta1 API from STACKIT — 72 operation(s) for v2beta1.
   name: STACKIT V2beta1 API
   slug: stackit-v2beta1-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://pim.api.stackit.cloud
+  baseurl_source: contract
+  conformant_ops: 0
   description: The V3alpha1 API from STACKIT — 32 operation(s) for v3alpha1.
   name: STACKIT V3alpha1 API
   slug: stackit-v3alpha1-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://postgres-flex-service.api.stackit.cloud
+  baseurl_source: contract
   description: The V3beta1 API from STACKIT — 22 operation(s) for v3beta1.
   name: STACKIT V3beta1 API
   slug: stackit-v3beta1-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://mssql-flex-service.api.stackit.cloud
+  baseurl_source: contract
   description: The V3beta2 API from STACKIT — 20 operation(s) for v3beta2.
   name: STACKIT V3beta2 API
   slug: stackit-v3beta2-api
-- baseURL: https://alb.api.stackit.cloud
-  baseurl_source: declared
+- baseURL: https://stackit-marketplace.api.stackit.cloud
+  baseurl_source: contract
   description: The Vendors API from STACKIT — 6 operation(s) for vendors.
   name: STACKIT Vendors API
   slug: stackit-vendors-api
-artifact_total: 211
+artifact_total: 233
 common:
 - group: agent
   href: https://artifacts.apis.io/stackit/agentic-access/stackit-agentic-access.yml
@@ -405,8 +418,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCrlj8jX00GYQYJO5Wnal6Bw
+- group: other
+  href: https://artifacts.apis.io/stackit/privacy/stackit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stackit-privacy-policy.yml
 created: '2026-10-18'
 description: STACKIT is the sovereign cloud and colocation provider of the Schwarz Group (operated by Schwarz Digits Cloud GmbH & Co. KG, Germany). It offers scalable, GDPR-compliant cloud services hosted in Europe -- compute, Kubernetes, storage, databases, networking, security (KMS, Secrets Manager), data and AI -- managed through the STACKIT Portal, documented at docs.stackit.cloud, with REST API reference at docs.api.stackit.cloud and open source code published in the stackitcloud GitHub organization.
+finops:
+- has_sources: true
+  method: derived
+  name: STACKIT Finops
+  primary_unit: ''
+  service_category: ''
+  slug: stackit-finops
+  template: true
 image: https://schwarz-cms.object.storage.eu01.onstackit.cloud/schwarz/images/_aliases/16_9_md_8_def/6/8/7/1/1881786-1-ger-DE/54f36666cd7a-Online-Website-Hero-Banner.png
 json_schemas:
 - name: accessPolicy
@@ -427,6 +453,9 @@ json_schemas:
 - name: Approle
   property_count: 5
   slug: stackit-approle
+- name: ApproveSubscriptionPayload
+  property_count: 1
+  slug: stackit-approve-subscription-payload
 - name: ArtifactoryList
   property_count: 2
   slug: stackit-artifactory-list
@@ -436,6 +465,9 @@ json_schemas:
 - name: Authentication
   property_count: 10
   slug: stackit-authentication
+- name: AvailabilityZoneListResponse
+  property_count: 1
+  slug: stackit-availability-zone-list-response
 - name: CloneZonePayload
   property_count: 4
   slug: stackit-clone-zone-payload
@@ -448,6 +480,9 @@ json_schemas:
 - name: CommandTemplateSchema
   property_count: 5
   slug: stackit-command-template-schema
+- name: consumers-subscriptions-createPayload
+  property_count: 3
+  slug: stackit-consumers-subscriptions-create-payload
 - name: CreateAccessKeyResponse
   property_count: 6
   slug: stackit-create-access-key-response
@@ -502,6 +537,9 @@ json_schemas:
 - name: create-intake-userPayload
   property_count: 5
   slug: stackit-create-intake-user-payload
+- name: CreateKeyPairPayload
+  property_count: 6
+  slug: stackit-create-key-pair-payload
 - name: CreateKeyPayload
   property_count: 7
   slug: stackit-create-key-payload
@@ -523,6 +561,12 @@ json_schemas:
 - name: CreateScrapeConfigPayload
   property_count: 16
   slug: stackit-create-scrape-config-payload
+- name: TokenRequestBody
+  property_count: 3
+  slug: stackit-create-short-lived-access-token-payload
+- name: TokenResponseBody
+  property_count: 5
+  slug: stackit-create-short-lived-access-token-response
 - name: create-subscriptionPayload
   property_count: 4
   slug: stackit-create-subscription-payload
@@ -640,12 +684,21 @@ json_schemas:
 - name: intakeUserResponse
   property_count: 9
   slug: stackit-intake-user-response
+- name: GetJWKResponseBody
+  property_count: 1
+  slug: stackit-jwks
+- name: KeyPairListResponse
+  property_count: 1
+  slug: stackit-key-pair-list-response
 - name: keyRing
   property_count: 5
   slug: stackit-key-ring
 - name: key
   property_count: 12
   slug: stackit-key
+- name: Keypair
+  property_count: 6
+  slug: stackit-keypair
 - name: kubernetesReleaseList
   property_count: 1
   slug: stackit-kubernetes-release-list
@@ -685,15 +738,39 @@ json_schemas:
 - name: ListOrganizationsResponse
   property_count: 3
   slug: stackit-list-organizations-response
+- name: ListPerformanceClassesResponse
+  property_count: 1
+  slug: stackit-list-performance-classes-response
+- name: ListPermissionsResponse
+  property_count: 1
+  slug: stackit-list-permissions-response
+- name: ListPlansResponse
+  property_count: 1
+  slug: stackit-list-plans-response
 - name: ListTokenResp
   property_count: 2
   slug: stackit-list-token-resp
+- name: ListUserMembershipsResponse
+  property_count: 1
+  slug: stackit-list-user-memberships-response
+- name: ListUserPermissionsResponse
+  property_count: 1
+  slug: stackit-list-user-permissions-response
 - name: LoadBalancer
   property_count: 16
   slug: stackit-load-balancer
 - name: logsInstance
   property_count: 12
   slug: stackit-logs-instance
+- name: marketplace.subscription.v1.ListSubscriptionsResponse
+  property_count: 3
+  slug: stackit-marketplace-subscription-v1-list-subscriptions-response
+- name: marketplace.subscription.v1.SubscriptionRedirect
+  property_count: 2
+  slug: stackit-marketplace-subscription-v1-subscription-redirect
+- name: marketplace.subscription.v1.Subscription
+  property_count: 11
+  slug: stackit-marketplace-subscription-v1-subscription
 - name: MembersResponse
   property_count: 4
   slug: stackit-members-response
@@ -757,12 +834,18 @@ json_schemas:
 - name: ProjectResponse
   property_count: 3
   slug: stackit-project-status
+- name: ProviderOptions
+  property_count: 5
+  slug: stackit-provider-options
 - name: PublicCategory
   property_count: 7
   slug: stackit-public-category
 - name: PublicMarketingData
   property_count: 12
   slug: stackit-public-marketing-data
+- name: PublicNetworkListResponse
+  property_count: 1
+  slug: stackit-public-network-list-response
 - name: PublicProduct
   property_count: 11
   slug: stackit-public-product
@@ -784,6 +867,9 @@ json_schemas:
 - name: ReplicationAdapterList
   property_count: 2
   slug: stackit-replication-adapter-list
+- name: ResolveCustomerPayload
+  property_count: 1
+  slug: stackit-resolve-customer-payload
 - name: Revision
   property_count: 15
   slug: stackit-revision
@@ -838,6 +924,9 @@ json_schemas:
 - name: update-intake-runnerPayload
   property_count: 5
   slug: stackit-update-intake-runner-payload
+- name: UpdateKeyPairPayload
+  property_count: 1
+  slug: stackit-update-key-pair-payload
 - name: UpdateLoadBalancerPayload
   property_count: 16
   slug: stackit-update-load-balancer-payload
@@ -899,21 +988,21 @@ modified: '2026-10-18'
 name: STACKIT
 nav: Providers
 network: true
-overview: 'STACKIT publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability Zones API, Categories API, Command Templates API, and 33 more. Tagged areas include Company, Cloud Computing, Sovereign Cloud, Infrastructure-as-a-Service, and Kubernetes.
+overview: 'STACKIT publishes 143 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Availability Zones API, Categories API, Command Templates API, and 33 more. Tagged areas include Company, Cloud Computing, Sovereign Cloud, Infrastructure-as-a-Service, and Kubernetes.
 
 
   The STACKIT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  STACKIT''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, developer portal, support, and 32 more developer resources.'
+  STACKIT''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, developer portal, support, and 33 more developer resources.'
 plans:
-- name: Stackit Plans Pricing
+- name: STACKIT Plans Pricing
   plan_count: 3
   slug: stackit-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Stackit Rate Limits
+  name: STACKIT Rate Limits
   slug: stackit-rate-limits
 rules:
 - authorship: generated
@@ -929,23 +1018,40 @@ rules:
     warn: 5
   slug: stackit-rules
 score:
-  band: strong
-  composite: 57.4
+  band: exemplar
+  composite: 68.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 62.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.37
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 63.8
-    developer_ergonomics: 54.2
-    discoverability: 72.3
-    operational_transparency: 31.6
+    contract_quality: 76.2
+    developer_ergonomics: 70.8
+    discoverability: 73.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -957,7 +1063,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.7
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -977,25 +1083,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/stackit/stackit-2026-11-03T143732.png
 security:
 - kind: authentication
-  name: Stackit Authentication
+  name: STACKIT Authentication
   slug: stackit-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Stackit Domain Security
+  name: STACKIT Domain Security
   slug: stackit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Stackit Vulnerability Disclosure
+  name: STACKIT Vulnerability Disclosure
   slug: stackit-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 7

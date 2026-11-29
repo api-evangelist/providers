@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 26
-  human_in_the_loop: 1
-  name: Amazon Swf Agentic Access
-  operation_count: 37
+- acting_count: 44
+  human_in_the_loop: 2
+  name: Amazon Simple Workflow Service Agentic Access
+  operation_count: 59
   slug: amazon-swf-agentic-access
-  summary_line: 37 operations · 26 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 59 operations · 44 acting · 2 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://swf.amazonaws.com
   baseurl_source: declared
@@ -61,7 +66,7 @@ apis:
   description: The Swf Operations API from Amazon Simple Workflow Service — 2 operation(s) for swf operations.
   name: Amazon Simple Workflow Service Swf Operations API
   slug: amazon-swf-operations-api
-artifact_total: 552
+artifact_total: 563
 collections:
 - collection_type: postman
   name: 'Amazon Simple Workflow Service #X Amz Target=SimpleWorkflowService.CountClosedWorkflowExecutions #X Amz Target=SimpleWorkflowService.CountClosedWorkflowExecutions #X Amz Target=SimpleWorkflowService.CountClosedWorkflowExecutions API'
@@ -286,6 +291,125 @@ collections:
   name: 'Amazon Simple Workflow Service #X Amz Target=SimpleWorkflowService.CountClosedWorkflowExecutions #X Amz Target=SimpleWorkflowService.CountClosedWorkflowExecutions #X Amz Target=SimpleWorkflowService.UntagResource API'
   slug: open-amazon-swf-x-amz-target-simpleworkflowservice-untagresource-api
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/rules/amazon-swf-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-swf-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/rules/amazon-swf-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-swf-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/rules/amazon-swf-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-swf-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/json-ld/amazon-swf-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-swf-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/vocabulary/amazon-swf-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-swf-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/data-model/amazon-swf-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-swf-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-swf/cli/amazon-swf-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-swf-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/conventions/amazon-swf-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-swf-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/conventions/amazon-swf-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-swf-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-adv-versioning.html
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/lifecycle/amazon-swf-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-swf-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/errors/amazon-swf-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-swf-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-swf/conformance/amazon-swf-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-swf-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-swf/llms/amazon-swf-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-swf-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-swf/well-known/amazon-swf-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-swf-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-swf/well-known/amazon-swf-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-swf-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-swf/hosts/amazon-swf-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-swf-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-swf/vendors/amazon-swf-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-swf-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-swf/packages/amazon-swf-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-swf-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-swf/packages/amazon-swf-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-swf-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-swf/plans/amazon-swf-plans-pricing.yml
   title: ''
@@ -342,10 +466,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.aws.amazon.com/amazonswf/latest/developerguide/
-- group: start
-  title: ''
-  type: Console
-  url: https://console.aws.amazon.com/swf/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -374,25 +494,42 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-swf/terms/amazon-swf-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-swf/refs/heads/main/rules/amazon-swf-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-swf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-swf/privacy/amazon-swf-privacy-policy.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-swf/refs/heads/main/vocabulary/amazon-swf-vocabulary.yaml
+  type: DataProcessing
+  url: privacy/amazon-swf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-swf/compliance/amazon-swf-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-swf-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-swf/eligibility/amazon-swf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-swf-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-swf/ai-preferences/amazon-swf-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-swf-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon Simple Workflow Service (Amazon SWF) helps developers build, run, and scale background jobs that have parallel or sequential steps. It is a fully managed state tracker and task coordinator in the cloud that manages intertask dependencies, scheduling, and concurrency for application workflows.
 examples:
 - key_count: 2
-  name: Amazon Swf Poll Activity Task Example
+  name: Amazon Simple Workflow Service Poll Activity Task Example
   slug: amazon-swf-poll-activity-task-example
 - key_count: 3
-  name: Amazon Swf Register Domain Example
+  name: Amazon Simple Workflow Service Register Domain Example
   slug: amazon-swf-register-domain-example
 - key_count: 7
-  name: Amazon Swf Start Workflow Execution Example
+  name: Amazon Simple Workflow Service Start Workflow Execution Example
   slug: amazon-swf-start-workflow-execution-example
 features:
 - description: Manages inter-task dependencies, scheduling, and concurrency for distributed workflows.
@@ -408,13 +545,16 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Swf Finops
+  name: Amazon Simple Workflow Service Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-swf-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-swf.png
 json_schemas:
+- name: ActivityTask
+  property_count: 6
+  slug: amazon-swf-activity-task
 - name: ActivityId
   property_count: 0
   slug: amazon-swf-activityid
@@ -559,6 +699,9 @@ json_schemas:
 - name: Decision
   property_count: 14
   slug: amazon-swf-decision
+- name: DecisionTask
+  property_count: 7
+  slug: amazon-swf-decision-task
 - name: DecisionList
   property_count: 0
   slug: amazon-swf-decisionlist
@@ -721,6 +864,9 @@ json_schemas:
 - name: LimitExceededFault
   property_count: 0
   slug: amazon-swf-limitexceededfault
+- name: ListClosedWorkflowExecutionsInput
+  property_count: 10
+  slug: amazon-swf-list-closed-workflow-executions-input
 - name: ListActivityTypesInput
   property_count: 6
   slug: amazon-swf-listactivitytypesinput
@@ -766,6 +912,9 @@ json_schemas:
 - name: PendingTaskCount
   property_count: 2
   slug: amazon-swf-pendingtaskcount
+- name: PollForDecisionTaskInput
+  property_count: 7
+  slug: amazon-swf-poll-for-decision-task-input
 - name: PollForActivityTaskInput
   property_count: 3
   slug: amazon-swf-pollforactivitytaskinput
@@ -784,6 +933,12 @@ json_schemas:
 - name: RecordMarkerFailedEventAttributes
   property_count: 3
   slug: amazon-swf-recordmarkerfailedeventattributes
+- name: RegisterActivityTypeInput
+  property_count: 10
+  slug: amazon-swf-register-activity-type-input
+- name: RegisterWorkflowTypeInput
+  property_count: 10
+  slug: amazon-swf-register-workflow-type-input
 - name: RegisterActivityTypeInput
   property_count: 10
   slug: amazon-swf-registeractivitytypeinput
@@ -835,6 +990,9 @@ json_schemas:
 - name: ResourceTagValue
   property_count: 0
   slug: amazon-swf-resourcetagvalue
+- name: RespondDecisionTaskCompletedInput
+  property_count: 5
+  slug: amazon-swf-respond-decision-task-completed-input
 - name: RespondActivityTaskCanceledInput
   property_count: 2
   slug: amazon-swf-respondactivitytaskcanceledinput
@@ -871,6 +1029,9 @@ json_schemas:
 - name: ScheduleLambdaFunctionFailedEventAttributes
   property_count: 4
   slug: amazon-swf-schedulelambdafunctionfailedeventattributes
+- name: SignalWorkflowExecutionInput
+  property_count: 5
+  slug: amazon-swf-signal-workflow-execution-input
 - name: SignalExternalWorkflowExecutionDecisionAttributes
   property_count: 5
   slug: amazon-swf-signalexternalworkflowexecutiondecisionattributes
@@ -889,6 +1050,9 @@ json_schemas:
 - name: SignalWorkflowExecutionInput
   property_count: 5
   slug: amazon-swf-signalworkflowexecutioninput
+- name: StartWorkflowExecutionInput
+  property_count: 11
+  slug: amazon-swf-start-workflow-execution-input
 - name: StartAtPreviousStartedEvent
   property_count: 0
   slug: amazon-swf-startatpreviousstartedevent
@@ -943,6 +1107,9 @@ json_schemas:
 - name: TaskToken
   property_count: 0
   slug: amazon-swf-tasktoken
+- name: TerminateWorkflowExecutionInput
+  property_count: 6
+  slug: amazon-swf-terminate-workflow-execution-input
 - name: TerminateReason
   property_count: 0
   slug: amazon-swf-terminatereason
@@ -1094,682 +1261,682 @@ json_schemas:
   property_count: 2
   slug: amazon-swf-workflowtypeinfos
 json_structures:
-- name: Amazon Swf Activityid Structure
+- name: Amazon Simple Workflow Service Activityid Structure
   property_count: 0
   slug: amazon-swf-activityid-structure
-- name: Amazon Swf Activitytask Structure
+- name: Amazon Simple Workflow Service Activitytask Structure
   property_count: 0
   slug: amazon-swf-activitytask-structure
-- name: Amazon Swf Activitytaskcanceledeventattributes Structure
+- name: Amazon Simple Workflow Service Activitytaskcanceledeventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytaskcanceledeventattributes-structure
-- name: Amazon Swf Activitytaskcancelrequestedeventattributes Structure
+- name: Amazon Simple Workflow Service Activitytaskcancelrequestedeventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytaskcancelrequestedeventattributes-structure
-- name: Amazon Swf Activitytaskcompletedeventattributes Structure
+- name: Amazon Simple Workflow Service Activitytaskcompletedeventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytaskcompletedeventattributes-structure
-- name: Amazon Swf Activitytaskfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Activitytaskfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytaskfailedeventattributes-structure
-- name: Amazon Swf Activitytaskscheduledeventattributes Structure
+- name: Amazon Simple Workflow Service Activitytaskscheduledeventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytaskscheduledeventattributes-structure
-- name: Amazon Swf Activitytaskstartedeventattributes Structure
+- name: Amazon Simple Workflow Service Activitytaskstartedeventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytaskstartedeventattributes-structure
-- name: Amazon Swf Activitytaskstatus Structure
+- name: Amazon Simple Workflow Service Activitytaskstatus Structure
   property_count: 0
   slug: amazon-swf-activitytaskstatus-structure
-- name: Amazon Swf Activitytasktimedouteventattributes Structure
+- name: Amazon Simple Workflow Service Activitytasktimedouteventattributes Structure
   property_count: 0
   slug: amazon-swf-activitytasktimedouteventattributes-structure
-- name: Amazon Swf Activitytasktimeouttype Structure
+- name: Amazon Simple Workflow Service Activitytasktimeouttype Structure
   property_count: 0
   slug: amazon-swf-activitytasktimeouttype-structure
-- name: Amazon Swf Activitytype Structure
+- name: Amazon Simple Workflow Service Activitytype Structure
   property_count: 0
   slug: amazon-swf-activitytype-structure
-- name: Amazon Swf Activitytypeconfiguration Structure
+- name: Amazon Simple Workflow Service Activitytypeconfiguration Structure
   property_count: 0
   slug: amazon-swf-activitytypeconfiguration-structure
-- name: Amazon Swf Activitytypedetail Structure
+- name: Amazon Simple Workflow Service Activitytypedetail Structure
   property_count: 0
   slug: amazon-swf-activitytypedetail-structure
-- name: Amazon Swf Activitytypeinfo Structure
+- name: Amazon Simple Workflow Service Activitytypeinfo Structure
   property_count: 0
   slug: amazon-swf-activitytypeinfo-structure
-- name: Amazon Swf Activitytypeinfolist Structure
+- name: Amazon Simple Workflow Service Activitytypeinfolist Structure
   property_count: 0
   slug: amazon-swf-activitytypeinfolist-structure
-- name: Amazon Swf Activitytypeinfos Structure
+- name: Amazon Simple Workflow Service Activitytypeinfos Structure
   property_count: 0
   slug: amazon-swf-activitytypeinfos-structure
-- name: Amazon Swf Arn Structure
+- name: Amazon Simple Workflow Service Arn Structure
   property_count: 0
   slug: amazon-swf-arn-structure
-- name: Amazon Swf Canceled Structure
+- name: Amazon Simple Workflow Service Canceled Structure
   property_count: 0
   slug: amazon-swf-canceled-structure
-- name: Amazon Swf Canceltimerdecisionattributes Structure
+- name: Amazon Simple Workflow Service Canceltimerdecisionattributes Structure
   property_count: 0
   slug: amazon-swf-canceltimerdecisionattributes-structure
-- name: Amazon Swf Canceltimerfailedcause Structure
+- name: Amazon Simple Workflow Service Canceltimerfailedcause Structure
   property_count: 0
   slug: amazon-swf-canceltimerfailedcause-structure
-- name: Amazon Swf Canceltimerfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Canceltimerfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-canceltimerfailedeventattributes-structure
-- name: Amazon Swf Cancelworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Cancelworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-cancelworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Cancelworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Cancelworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-cancelworkflowexecutionfailedcause-structure
-- name: Amazon Swf Cancelworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Cancelworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-cancelworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Causemessage Structure
+- name: Amazon Simple Workflow Service Causemessage Structure
   property_count: 0
   slug: amazon-swf-causemessage-structure
-- name: Amazon Swf Childpolicy Structure
+- name: Amazon Simple Workflow Service Childpolicy Structure
   property_count: 0
   slug: amazon-swf-childpolicy-structure
-- name: Amazon Swf Childworkflowexecutioncanceledeventattributes Structure
+- name: Amazon Simple Workflow Service Childworkflowexecutioncanceledeventattributes Structure
   property_count: 0
   slug: amazon-swf-childworkflowexecutioncanceledeventattributes-structure
-- name: Amazon Swf Childworkflowexecutioncompletedeventattributes Structure
+- name: Amazon Simple Workflow Service Childworkflowexecutioncompletedeventattributes Structure
   property_count: 0
   slug: amazon-swf-childworkflowexecutioncompletedeventattributes-structure
-- name: Amazon Swf Childworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Childworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-childworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Childworkflowexecutionstartedeventattributes Structure
+- name: Amazon Simple Workflow Service Childworkflowexecutionstartedeventattributes Structure
   property_count: 0
   slug: amazon-swf-childworkflowexecutionstartedeventattributes-structure
-- name: Amazon Swf Childworkflowexecutionterminatedeventattributes Structure
+- name: Amazon Simple Workflow Service Childworkflowexecutionterminatedeventattributes Structure
   property_count: 0
   slug: amazon-swf-childworkflowexecutionterminatedeventattributes-structure
-- name: Amazon Swf Childworkflowexecutiontimedouteventattributes Structure
+- name: Amazon Simple Workflow Service Childworkflowexecutiontimedouteventattributes Structure
   property_count: 0
   slug: amazon-swf-childworkflowexecutiontimedouteventattributes-structure
-- name: Amazon Swf Closestatus Structure
+- name: Amazon Simple Workflow Service Closestatus Structure
   property_count: 0
   slug: amazon-swf-closestatus-structure
-- name: Amazon Swf Closestatusfilter Structure
+- name: Amazon Simple Workflow Service Closestatusfilter Structure
   property_count: 0
   slug: amazon-swf-closestatusfilter-structure
-- name: Amazon Swf Completeworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Completeworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-completeworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Completeworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Completeworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-completeworkflowexecutionfailedcause-structure
-- name: Amazon Swf Completeworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Completeworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-completeworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Continueasnewworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Continueasnewworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-continueasnewworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Continueasnewworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Continueasnewworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-continueasnewworkflowexecutionfailedcause-structure
-- name: Amazon Swf Continueasnewworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Continueasnewworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-continueasnewworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Count Structure
+- name: Amazon Simple Workflow Service Count Structure
   property_count: 0
   slug: amazon-swf-count-structure
-- name: Amazon Swf Countclosedworkflowexecutionsinput Structure
+- name: Amazon Simple Workflow Service Countclosedworkflowexecutionsinput Structure
   property_count: 0
   slug: amazon-swf-countclosedworkflowexecutionsinput-structure
-- name: Amazon Swf Countopenworkflowexecutionsinput Structure
+- name: Amazon Simple Workflow Service Countopenworkflowexecutionsinput Structure
   property_count: 0
   slug: amazon-swf-countopenworkflowexecutionsinput-structure
-- name: Amazon Swf Countpendingactivitytasksinput Structure
+- name: Amazon Simple Workflow Service Countpendingactivitytasksinput Structure
   property_count: 0
   slug: amazon-swf-countpendingactivitytasksinput-structure
-- name: Amazon Swf Countpendingdecisiontasksinput Structure
+- name: Amazon Simple Workflow Service Countpendingdecisiontasksinput Structure
   property_count: 0
   slug: amazon-swf-countpendingdecisiontasksinput-structure
-- name: Amazon Swf Data Structure
+- name: Amazon Simple Workflow Service Data Structure
   property_count: 0
   slug: amazon-swf-data-structure
-- name: Amazon Swf Decision Structure
+- name: Amazon Simple Workflow Service Decision Structure
   property_count: 0
   slug: amazon-swf-decision-structure
-- name: Amazon Swf Decisionlist Structure
+- name: Amazon Simple Workflow Service Decisionlist Structure
   property_count: 0
   slug: amazon-swf-decisionlist-structure
-- name: Amazon Swf Decisiontask Structure
+- name: Amazon Simple Workflow Service Decisiontask Structure
   property_count: 0
   slug: amazon-swf-decisiontask-structure
-- name: Amazon Swf Decisiontaskcompletedeventattributes Structure
+- name: Amazon Simple Workflow Service Decisiontaskcompletedeventattributes Structure
   property_count: 0
   slug: amazon-swf-decisiontaskcompletedeventattributes-structure
-- name: Amazon Swf Decisiontaskscheduledeventattributes Structure
+- name: Amazon Simple Workflow Service Decisiontaskscheduledeventattributes Structure
   property_count: 0
   slug: amazon-swf-decisiontaskscheduledeventattributes-structure
-- name: Amazon Swf Decisiontaskstartedeventattributes Structure
+- name: Amazon Simple Workflow Service Decisiontaskstartedeventattributes Structure
   property_count: 0
   slug: amazon-swf-decisiontaskstartedeventattributes-structure
-- name: Amazon Swf Decisiontasktimedouteventattributes Structure
+- name: Amazon Simple Workflow Service Decisiontasktimedouteventattributes Structure
   property_count: 0
   slug: amazon-swf-decisiontasktimedouteventattributes-structure
-- name: Amazon Swf Decisiontasktimeouttype Structure
+- name: Amazon Simple Workflow Service Decisiontasktimeouttype Structure
   property_count: 0
   slug: amazon-swf-decisiontasktimeouttype-structure
-- name: Amazon Swf Decisiontype Structure
+- name: Amazon Simple Workflow Service Decisiontype Structure
   property_count: 0
   slug: amazon-swf-decisiontype-structure
-- name: Amazon Swf Defaultundefinedfault Structure
+- name: Amazon Simple Workflow Service Defaultundefinedfault Structure
   property_count: 0
   slug: amazon-swf-defaultundefinedfault-structure
-- name: Amazon Swf Deprecateactivitytypeinput Structure
+- name: Amazon Simple Workflow Service Deprecateactivitytypeinput Structure
   property_count: 0
   slug: amazon-swf-deprecateactivitytypeinput-structure
-- name: Amazon Swf Deprecatedomaininput Structure
+- name: Amazon Simple Workflow Service Deprecatedomaininput Structure
   property_count: 0
   slug: amazon-swf-deprecatedomaininput-structure
-- name: Amazon Swf Deprecateworkflowtypeinput Structure
+- name: Amazon Simple Workflow Service Deprecateworkflowtypeinput Structure
   property_count: 0
   slug: amazon-swf-deprecateworkflowtypeinput-structure
-- name: Amazon Swf Describeactivitytypeinput Structure
+- name: Amazon Simple Workflow Service Describeactivitytypeinput Structure
   property_count: 0
   slug: amazon-swf-describeactivitytypeinput-structure
-- name: Amazon Swf Describedomaininput Structure
+- name: Amazon Simple Workflow Service Describedomaininput Structure
   property_count: 0
   slug: amazon-swf-describedomaininput-structure
-- name: Amazon Swf Describeworkflowexecutioninput Structure
+- name: Amazon Simple Workflow Service Describeworkflowexecutioninput Structure
   property_count: 0
   slug: amazon-swf-describeworkflowexecutioninput-structure
-- name: Amazon Swf Describeworkflowtypeinput Structure
+- name: Amazon Simple Workflow Service Describeworkflowtypeinput Structure
   property_count: 0
   slug: amazon-swf-describeworkflowtypeinput-structure
-- name: Amazon Swf Description Structure
+- name: Amazon Simple Workflow Service Description Structure
   property_count: 0
   slug: amazon-swf-description-structure
-- name: Amazon Swf Domainalreadyexistsfault Structure
+- name: Amazon Simple Workflow Service Domainalreadyexistsfault Structure
   property_count: 0
   slug: amazon-swf-domainalreadyexistsfault-structure
-- name: Amazon Swf Domainconfiguration Structure
+- name: Amazon Simple Workflow Service Domainconfiguration Structure
   property_count: 0
   slug: amazon-swf-domainconfiguration-structure
-- name: Amazon Swf Domaindeprecatedfault Structure
+- name: Amazon Simple Workflow Service Domaindeprecatedfault Structure
   property_count: 0
   slug: amazon-swf-domaindeprecatedfault-structure
-- name: Amazon Swf Domaindetail Structure
+- name: Amazon Simple Workflow Service Domaindetail Structure
   property_count: 0
   slug: amazon-swf-domaindetail-structure
-- name: Amazon Swf Domaininfo Structure
+- name: Amazon Simple Workflow Service Domaininfo Structure
   property_count: 0
   slug: amazon-swf-domaininfo-structure
-- name: Amazon Swf Domaininfolist Structure
+- name: Amazon Simple Workflow Service Domaininfolist Structure
   property_count: 0
   slug: amazon-swf-domaininfolist-structure
-- name: Amazon Swf Domaininfos Structure
+- name: Amazon Simple Workflow Service Domaininfos Structure
   property_count: 0
   slug: amazon-swf-domaininfos-structure
-- name: Amazon Swf Domainname Structure
+- name: Amazon Simple Workflow Service Domainname Structure
   property_count: 0
   slug: amazon-swf-domainname-structure
-- name: Amazon Swf Durationindays Structure
+- name: Amazon Simple Workflow Service Durationindays Structure
   property_count: 0
   slug: amazon-swf-durationindays-structure
-- name: Amazon Swf Durationinseconds Structure
+- name: Amazon Simple Workflow Service Durationinseconds Structure
   property_count: 0
   slug: amazon-swf-durationinseconds-structure
-- name: Amazon Swf Durationinsecondsoptional Structure
+- name: Amazon Simple Workflow Service Durationinsecondsoptional Structure
   property_count: 0
   slug: amazon-swf-durationinsecondsoptional-structure
-- name: Amazon Swf Eventid Structure
+- name: Amazon Simple Workflow Service Eventid Structure
   property_count: 0
   slug: amazon-swf-eventid-structure
-- name: Amazon Swf Eventtype Structure
+- name: Amazon Simple Workflow Service Eventtype Structure
   property_count: 0
   slug: amazon-swf-eventtype-structure
-- name: Amazon Swf Executionstatus Structure
+- name: Amazon Simple Workflow Service Executionstatus Structure
   property_count: 0
   slug: amazon-swf-executionstatus-structure
-- name: Amazon Swf Executiontimefilter Structure
+- name: Amazon Simple Workflow Service Executiontimefilter Structure
   property_count: 0
   slug: amazon-swf-executiontimefilter-structure
-- name: Amazon Swf Externalworkflowexecutioncancelrequestedeventattributes Structure
+- name: Amazon Simple Workflow Service Externalworkflowexecutioncancelrequestedeventattributes Structure
   property_count: 0
   slug: amazon-swf-externalworkflowexecutioncancelrequestedeventattributes-structure
-- name: Amazon Swf Externalworkflowexecutionsignaledeventattributes Structure
+- name: Amazon Simple Workflow Service Externalworkflowexecutionsignaledeventattributes Structure
   property_count: 0
   slug: amazon-swf-externalworkflowexecutionsignaledeventattributes-structure
-- name: Amazon Swf Failurereason Structure
+- name: Amazon Simple Workflow Service Failurereason Structure
   property_count: 0
   slug: amazon-swf-failurereason-structure
-- name: Amazon Swf Failworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Failworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-failworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Failworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Failworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-failworkflowexecutionfailedcause-structure
-- name: Amazon Swf Failworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Failworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-failworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Functionid Structure
+- name: Amazon Simple Workflow Service Functionid Structure
   property_count: 0
   slug: amazon-swf-functionid-structure
-- name: Amazon Swf Functioninput Structure
+- name: Amazon Simple Workflow Service Functioninput Structure
   property_count: 0
   slug: amazon-swf-functioninput-structure
-- name: Amazon Swf Functionname Structure
+- name: Amazon Simple Workflow Service Functionname Structure
   property_count: 0
   slug: amazon-swf-functionname-structure
-- name: Amazon Swf Getworkflowexecutionhistoryinput Structure
+- name: Amazon Simple Workflow Service Getworkflowexecutionhistoryinput Structure
   property_count: 0
   slug: amazon-swf-getworkflowexecutionhistoryinput-structure
-- name: Amazon Swf History Structure
+- name: Amazon Simple Workflow Service History Structure
   property_count: 0
   slug: amazon-swf-history-structure
-- name: Amazon Swf Historyevent Structure
+- name: Amazon Simple Workflow Service Historyevent Structure
   property_count: 0
   slug: amazon-swf-historyevent-structure
-- name: Amazon Swf Historyeventlist Structure
+- name: Amazon Simple Workflow Service Historyeventlist Structure
   property_count: 0
   slug: amazon-swf-historyeventlist-structure
-- name: Amazon Swf Identity Structure
+- name: Amazon Simple Workflow Service Identity Structure
   property_count: 0
   slug: amazon-swf-identity-structure
-- name: Amazon Swf Lambdafunctioncompletedeventattributes Structure
+- name: Amazon Simple Workflow Service Lambdafunctioncompletedeventattributes Structure
   property_count: 0
   slug: amazon-swf-lambdafunctioncompletedeventattributes-structure
-- name: Amazon Swf Lambdafunctionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Lambdafunctionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-lambdafunctionfailedeventattributes-structure
-- name: Amazon Swf Lambdafunctionscheduledeventattributes Structure
+- name: Amazon Simple Workflow Service Lambdafunctionscheduledeventattributes Structure
   property_count: 0
   slug: amazon-swf-lambdafunctionscheduledeventattributes-structure
-- name: Amazon Swf Lambdafunctionstartedeventattributes Structure
+- name: Amazon Simple Workflow Service Lambdafunctionstartedeventattributes Structure
   property_count: 0
   slug: amazon-swf-lambdafunctionstartedeventattributes-structure
-- name: Amazon Swf Lambdafunctiontimedouteventattributes Structure
+- name: Amazon Simple Workflow Service Lambdafunctiontimedouteventattributes Structure
   property_count: 0
   slug: amazon-swf-lambdafunctiontimedouteventattributes-structure
-- name: Amazon Swf Lambdafunctiontimeouttype Structure
+- name: Amazon Simple Workflow Service Lambdafunctiontimeouttype Structure
   property_count: 0
   slug: amazon-swf-lambdafunctiontimeouttype-structure
-- name: Amazon Swf Limiteddata Structure
+- name: Amazon Simple Workflow Service Limiteddata Structure
   property_count: 0
   slug: amazon-swf-limiteddata-structure
-- name: Amazon Swf Limitexceededfault Structure
+- name: Amazon Simple Workflow Service Limitexceededfault Structure
   property_count: 0
   slug: amazon-swf-limitexceededfault-structure
-- name: Amazon Swf Listactivitytypesinput Structure
+- name: Amazon Simple Workflow Service Listactivitytypesinput Structure
   property_count: 0
   slug: amazon-swf-listactivitytypesinput-structure
-- name: Amazon Swf Listclosedworkflowexecutionsinput Structure
+- name: Amazon Simple Workflow Service Listclosedworkflowexecutionsinput Structure
   property_count: 0
   slug: amazon-swf-listclosedworkflowexecutionsinput-structure
-- name: Amazon Swf Listdomainsinput Structure
+- name: Amazon Simple Workflow Service Listdomainsinput Structure
   property_count: 0
   slug: amazon-swf-listdomainsinput-structure
-- name: Amazon Swf Listopenworkflowexecutionsinput Structure
+- name: Amazon Simple Workflow Service Listopenworkflowexecutionsinput Structure
   property_count: 0
   slug: amazon-swf-listopenworkflowexecutionsinput-structure
-- name: Amazon Swf Listtagsforresourceinput Structure
+- name: Amazon Simple Workflow Service Listtagsforresourceinput Structure
   property_count: 0
   slug: amazon-swf-listtagsforresourceinput-structure
-- name: Amazon Swf Listtagsforresourceoutput Structure
+- name: Amazon Simple Workflow Service Listtagsforresourceoutput Structure
   property_count: 0
   slug: amazon-swf-listtagsforresourceoutput-structure
-- name: Amazon Swf Listworkflowtypesinput Structure
+- name: Amazon Simple Workflow Service Listworkflowtypesinput Structure
   property_count: 0
   slug: amazon-swf-listworkflowtypesinput-structure
-- name: Amazon Swf Markername Structure
+- name: Amazon Simple Workflow Service Markername Structure
   property_count: 0
   slug: amazon-swf-markername-structure
-- name: Amazon Swf Markerrecordedeventattributes Structure
+- name: Amazon Simple Workflow Service Markerrecordedeventattributes Structure
   property_count: 0
   slug: amazon-swf-markerrecordedeventattributes-structure
-- name: Amazon Swf Name Structure
+- name: Amazon Simple Workflow Service Name Structure
   property_count: 0
   slug: amazon-swf-name-structure
-- name: Amazon Swf Opendecisiontaskscount Structure
+- name: Amazon Simple Workflow Service Opendecisiontaskscount Structure
   property_count: 0
   slug: amazon-swf-opendecisiontaskscount-structure
-- name: Amazon Swf Operationnotpermittedfault Structure
+- name: Amazon Simple Workflow Service Operationnotpermittedfault Structure
   property_count: 0
   slug: amazon-swf-operationnotpermittedfault-structure
-- name: Amazon Swf Pagesize Structure
+- name: Amazon Simple Workflow Service Pagesize Structure
   property_count: 0
   slug: amazon-swf-pagesize-structure
-- name: Amazon Swf Pagetoken Structure
+- name: Amazon Simple Workflow Service Pagetoken Structure
   property_count: 0
   slug: amazon-swf-pagetoken-structure
-- name: Amazon Swf Pendingtaskcount Structure
+- name: Amazon Simple Workflow Service Pendingtaskcount Structure
   property_count: 0
   slug: amazon-swf-pendingtaskcount-structure
-- name: Amazon Swf Pollforactivitytaskinput Structure
+- name: Amazon Simple Workflow Service Pollforactivitytaskinput Structure
   property_count: 0
   slug: amazon-swf-pollforactivitytaskinput-structure
-- name: Amazon Swf Pollfordecisiontaskinput Structure
+- name: Amazon Simple Workflow Service Pollfordecisiontaskinput Structure
   property_count: 0
   slug: amazon-swf-pollfordecisiontaskinput-structure
-- name: Amazon Swf Recordactivitytaskheartbeatinput Structure
+- name: Amazon Simple Workflow Service Recordactivitytaskheartbeatinput Structure
   property_count: 0
   slug: amazon-swf-recordactivitytaskheartbeatinput-structure
-- name: Amazon Swf Recordmarkerdecisionattributes Structure
+- name: Amazon Simple Workflow Service Recordmarkerdecisionattributes Structure
   property_count: 0
   slug: amazon-swf-recordmarkerdecisionattributes-structure
-- name: Amazon Swf Recordmarkerfailedcause Structure
+- name: Amazon Simple Workflow Service Recordmarkerfailedcause Structure
   property_count: 0
   slug: amazon-swf-recordmarkerfailedcause-structure
-- name: Amazon Swf Recordmarkerfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Recordmarkerfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-recordmarkerfailedeventattributes-structure
-- name: Amazon Swf Registeractivitytypeinput Structure
+- name: Amazon Simple Workflow Service Registeractivitytypeinput Structure
   property_count: 0
   slug: amazon-swf-registeractivitytypeinput-structure
-- name: Amazon Swf Registerdomaininput Structure
+- name: Amazon Simple Workflow Service Registerdomaininput Structure
   property_count: 0
   slug: amazon-swf-registerdomaininput-structure
-- name: Amazon Swf Registerworkflowtypeinput Structure
+- name: Amazon Simple Workflow Service Registerworkflowtypeinput Structure
   property_count: 0
   slug: amazon-swf-registerworkflowtypeinput-structure
-- name: Amazon Swf Registrationstatus Structure
+- name: Amazon Simple Workflow Service Registrationstatus Structure
   property_count: 0
   slug: amazon-swf-registrationstatus-structure
-- name: Amazon Swf Requestcancelactivitytaskdecisionattributes Structure
+- name: Amazon Simple Workflow Service Requestcancelactivitytaskdecisionattributes Structure
   property_count: 0
   slug: amazon-swf-requestcancelactivitytaskdecisionattributes-structure
-- name: Amazon Swf Requestcancelactivitytaskfailedcause Structure
+- name: Amazon Simple Workflow Service Requestcancelactivitytaskfailedcause Structure
   property_count: 0
   slug: amazon-swf-requestcancelactivitytaskfailedcause-structure
-- name: Amazon Swf Requestcancelactivitytaskfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Requestcancelactivitytaskfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-requestcancelactivitytaskfailedeventattributes-structure
-- name: Amazon Swf Requestcancelexternalworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Requestcancelexternalworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-requestcancelexternalworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Requestcancelexternalworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Requestcancelexternalworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-requestcancelexternalworkflowexecutionfailedcause-structure
-- name: Amazon Swf Requestcancelexternalworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Requestcancelexternalworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-requestcancelexternalworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Requestcancelexternalworkflowexecutioninitiatedeventattributes Structure
+- name: Amazon Simple Workflow Service Requestcancelexternalworkflowexecutioninitiatedeventattributes Structure
   property_count: 0
   slug: amazon-swf-requestcancelexternalworkflowexecutioninitiatedeventattributes-structure
-- name: Amazon Swf Requestcancelworkflowexecutioninput Structure
+- name: Amazon Simple Workflow Service Requestcancelworkflowexecutioninput Structure
   property_count: 0
   slug: amazon-swf-requestcancelworkflowexecutioninput-structure
-- name: Amazon Swf Resourcetag Structure
+- name: Amazon Simple Workflow Service Resourcetag Structure
   property_count: 0
   slug: amazon-swf-resourcetag-structure
-- name: Amazon Swf Resourcetagkey Structure
+- name: Amazon Simple Workflow Service Resourcetagkey Structure
   property_count: 0
   slug: amazon-swf-resourcetagkey-structure
-- name: Amazon Swf Resourcetagkeylist Structure
+- name: Amazon Simple Workflow Service Resourcetagkeylist Structure
   property_count: 0
   slug: amazon-swf-resourcetagkeylist-structure
-- name: Amazon Swf Resourcetaglist Structure
+- name: Amazon Simple Workflow Service Resourcetaglist Structure
   property_count: 0
   slug: amazon-swf-resourcetaglist-structure
-- name: Amazon Swf Resourcetagvalue Structure
+- name: Amazon Simple Workflow Service Resourcetagvalue Structure
   property_count: 0
   slug: amazon-swf-resourcetagvalue-structure
-- name: Amazon Swf Respondactivitytaskcanceledinput Structure
+- name: Amazon Simple Workflow Service Respondactivitytaskcanceledinput Structure
   property_count: 0
   slug: amazon-swf-respondactivitytaskcanceledinput-structure
-- name: Amazon Swf Respondactivitytaskcompletedinput Structure
+- name: Amazon Simple Workflow Service Respondactivitytaskcompletedinput Structure
   property_count: 0
   slug: amazon-swf-respondactivitytaskcompletedinput-structure
-- name: Amazon Swf Respondactivitytaskfailedinput Structure
+- name: Amazon Simple Workflow Service Respondactivitytaskfailedinput Structure
   property_count: 0
   slug: amazon-swf-respondactivitytaskfailedinput-structure
-- name: Amazon Swf Responddecisiontaskcompletedinput Structure
+- name: Amazon Simple Workflow Service Responddecisiontaskcompletedinput Structure
   property_count: 0
   slug: amazon-swf-responddecisiontaskcompletedinput-structure
-- name: Amazon Swf Reverseorder Structure
+- name: Amazon Simple Workflow Service Reverseorder Structure
   property_count: 0
   slug: amazon-swf-reverseorder-structure
-- name: Amazon Swf Run Structure
+- name: Amazon Simple Workflow Service Run Structure
   property_count: 0
   slug: amazon-swf-run-structure
-- name: Amazon Swf Scheduleactivitytaskdecisionattributes Structure
+- name: Amazon Simple Workflow Service Scheduleactivitytaskdecisionattributes Structure
   property_count: 0
   slug: amazon-swf-scheduleactivitytaskdecisionattributes-structure
-- name: Amazon Swf Scheduleactivitytaskfailedcause Structure
+- name: Amazon Simple Workflow Service Scheduleactivitytaskfailedcause Structure
   property_count: 0
   slug: amazon-swf-scheduleactivitytaskfailedcause-structure
-- name: Amazon Swf Scheduleactivitytaskfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Scheduleactivitytaskfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-scheduleactivitytaskfailedeventattributes-structure
-- name: Amazon Swf Schedulelambdafunctiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Schedulelambdafunctiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-schedulelambdafunctiondecisionattributes-structure
-- name: Amazon Swf Schedulelambdafunctionfailedcause Structure
+- name: Amazon Simple Workflow Service Schedulelambdafunctionfailedcause Structure
   property_count: 0
   slug: amazon-swf-schedulelambdafunctionfailedcause-structure
-- name: Amazon Swf Schedulelambdafunctionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Schedulelambdafunctionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-schedulelambdafunctionfailedeventattributes-structure
-- name: Amazon Swf Signalexternalworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Signalexternalworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-signalexternalworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Signalexternalworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Signalexternalworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-signalexternalworkflowexecutionfailedcause-structure
-- name: Amazon Swf Signalexternalworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Signalexternalworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-signalexternalworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Signalexternalworkflowexecutioninitiatedeventattributes Structure
+- name: Amazon Simple Workflow Service Signalexternalworkflowexecutioninitiatedeventattributes Structure
   property_count: 0
   slug: amazon-swf-signalexternalworkflowexecutioninitiatedeventattributes-structure
-- name: Amazon Swf Signalname Structure
+- name: Amazon Simple Workflow Service Signalname Structure
   property_count: 0
   slug: amazon-swf-signalname-structure
-- name: Amazon Swf Signalworkflowexecutioninput Structure
+- name: Amazon Simple Workflow Service Signalworkflowexecutioninput Structure
   property_count: 0
   slug: amazon-swf-signalworkflowexecutioninput-structure
-- name: Amazon Swf Startatpreviousstartedevent Structure
+- name: Amazon Simple Workflow Service Startatpreviousstartedevent Structure
   property_count: 0
   slug: amazon-swf-startatpreviousstartedevent-structure
-- name: Amazon Swf Startchildworkflowexecutiondecisionattributes Structure
+- name: Amazon Simple Workflow Service Startchildworkflowexecutiondecisionattributes Structure
   property_count: 0
   slug: amazon-swf-startchildworkflowexecutiondecisionattributes-structure
-- name: Amazon Swf Startchildworkflowexecutionfailedcause Structure
+- name: Amazon Simple Workflow Service Startchildworkflowexecutionfailedcause Structure
   property_count: 0
   slug: amazon-swf-startchildworkflowexecutionfailedcause-structure
-- name: Amazon Swf Startchildworkflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Startchildworkflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-startchildworkflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Startchildworkflowexecutioninitiatedeventattributes Structure
+- name: Amazon Simple Workflow Service Startchildworkflowexecutioninitiatedeventattributes Structure
   property_count: 0
   slug: amazon-swf-startchildworkflowexecutioninitiatedeventattributes-structure
-- name: Amazon Swf Startlambdafunctionfailedcause Structure
+- name: Amazon Simple Workflow Service Startlambdafunctionfailedcause Structure
   property_count: 0
   slug: amazon-swf-startlambdafunctionfailedcause-structure
-- name: Amazon Swf Startlambdafunctionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Startlambdafunctionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-startlambdafunctionfailedeventattributes-structure
-- name: Amazon Swf Starttimerdecisionattributes Structure
+- name: Amazon Simple Workflow Service Starttimerdecisionattributes Structure
   property_count: 0
   slug: amazon-swf-starttimerdecisionattributes-structure
-- name: Amazon Swf Starttimerfailedcause Structure
+- name: Amazon Simple Workflow Service Starttimerfailedcause Structure
   property_count: 0
   slug: amazon-swf-starttimerfailedcause-structure
-- name: Amazon Swf Starttimerfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Starttimerfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-starttimerfailedeventattributes-structure
-- name: Amazon Swf Startworkflowexecutioninput Structure
+- name: Amazon Simple Workflow Service Startworkflowexecutioninput Structure
   property_count: 0
   slug: amazon-swf-startworkflowexecutioninput-structure
-- name: Amazon Swf Tag Structure
+- name: Amazon Simple Workflow Service Tag Structure
   property_count: 0
   slug: amazon-swf-tag-structure
-- name: Amazon Swf Tagfilter Structure
+- name: Amazon Simple Workflow Service Tagfilter Structure
   property_count: 0
   slug: amazon-swf-tagfilter-structure
-- name: Amazon Swf Taglist Structure
+- name: Amazon Simple Workflow Service Taglist Structure
   property_count: 0
   slug: amazon-swf-taglist-structure
-- name: Amazon Swf Tagresourceinput Structure
+- name: Amazon Simple Workflow Service Tagresourceinput Structure
   property_count: 0
   slug: amazon-swf-tagresourceinput-structure
-- name: Amazon Swf Tasklist Structure
+- name: Amazon Simple Workflow Service Tasklist Structure
   property_count: 0
   slug: amazon-swf-tasklist-structure
-- name: Amazon Swf Taskpriority Structure
+- name: Amazon Simple Workflow Service Taskpriority Structure
   property_count: 0
   slug: amazon-swf-taskpriority-structure
-- name: Amazon Swf Tasktoken Structure
+- name: Amazon Simple Workflow Service Tasktoken Structure
   property_count: 0
   slug: amazon-swf-tasktoken-structure
-- name: Amazon Swf Terminatereason Structure
+- name: Amazon Simple Workflow Service Terminatereason Structure
   property_count: 0
   slug: amazon-swf-terminatereason-structure
-- name: Amazon Swf Terminateworkflowexecutioninput Structure
+- name: Amazon Simple Workflow Service Terminateworkflowexecutioninput Structure
   property_count: 0
   slug: amazon-swf-terminateworkflowexecutioninput-structure
-- name: Amazon Swf Timercanceledeventattributes Structure
+- name: Amazon Simple Workflow Service Timercanceledeventattributes Structure
   property_count: 0
   slug: amazon-swf-timercanceledeventattributes-structure
-- name: Amazon Swf Timerfiredeventattributes Structure
+- name: Amazon Simple Workflow Service Timerfiredeventattributes Structure
   property_count: 0
   slug: amazon-swf-timerfiredeventattributes-structure
-- name: Amazon Swf Timerid Structure
+- name: Amazon Simple Workflow Service Timerid Structure
   property_count: 0
   slug: amazon-swf-timerid-structure
-- name: Amazon Swf Timerstartedeventattributes Structure
+- name: Amazon Simple Workflow Service Timerstartedeventattributes Structure
   property_count: 0
   slug: amazon-swf-timerstartedeventattributes-structure
-- name: Amazon Swf Timestamp Structure
+- name: Amazon Simple Workflow Service Timestamp Structure
   property_count: 0
   slug: amazon-swf-timestamp-structure
-- name: Amazon Swf Toomanytagsfault Structure
+- name: Amazon Simple Workflow Service Toomanytagsfault Structure
   property_count: 0
   slug: amazon-swf-toomanytagsfault-structure
-- name: Amazon Swf Truncated Structure
+- name: Amazon Simple Workflow Service Truncated Structure
   property_count: 0
   slug: amazon-swf-truncated-structure
-- name: Amazon Swf Typealreadyexistsfault Structure
+- name: Amazon Simple Workflow Service Typealreadyexistsfault Structure
   property_count: 0
   slug: amazon-swf-typealreadyexistsfault-structure
-- name: Amazon Swf Typedeprecatedfault Structure
+- name: Amazon Simple Workflow Service Typedeprecatedfault Structure
   property_count: 0
   slug: amazon-swf-typedeprecatedfault-structure
-- name: Amazon Swf Undeprecateactivitytypeinput Structure
+- name: Amazon Simple Workflow Service Undeprecateactivitytypeinput Structure
   property_count: 0
   slug: amazon-swf-undeprecateactivitytypeinput-structure
-- name: Amazon Swf Undeprecatedomaininput Structure
+- name: Amazon Simple Workflow Service Undeprecatedomaininput Structure
   property_count: 0
   slug: amazon-swf-undeprecatedomaininput-structure
-- name: Amazon Swf Undeprecateworkflowtypeinput Structure
+- name: Amazon Simple Workflow Service Undeprecateworkflowtypeinput Structure
   property_count: 0
   slug: amazon-swf-undeprecateworkflowtypeinput-structure
-- name: Amazon Swf Unknownresourcefault Structure
+- name: Amazon Simple Workflow Service Unknownresourcefault Structure
   property_count: 0
   slug: amazon-swf-unknownresourcefault-structure
-- name: Amazon Swf Untagresourceinput Structure
+- name: Amazon Simple Workflow Service Untagresourceinput Structure
   property_count: 0
   slug: amazon-swf-untagresourceinput-structure
-- name: Amazon Swf Version Structure
+- name: Amazon Simple Workflow Service Version Structure
   property_count: 0
   slug: amazon-swf-version-structure
-- name: Amazon Swf Versionoptional Structure
+- name: Amazon Simple Workflow Service Versionoptional Structure
   property_count: 0
   slug: amazon-swf-versionoptional-structure
-- name: Amazon Swf Workflowexecution Structure
+- name: Amazon Simple Workflow Service Workflowexecution Structure
   property_count: 0
   slug: amazon-swf-workflowexecution-structure
-- name: Amazon Swf Workflowexecutionalreadystartedfault Structure
+- name: Amazon Simple Workflow Service Workflowexecutionalreadystartedfault Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionalreadystartedfault-structure
-- name: Amazon Swf Workflowexecutioncanceledeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutioncanceledeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioncanceledeventattributes-structure
-- name: Amazon Swf Workflowexecutioncancelrequestedcause Structure
+- name: Amazon Simple Workflow Service Workflowexecutioncancelrequestedcause Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioncancelrequestedcause-structure
-- name: Amazon Swf Workflowexecutioncancelrequestedeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutioncancelrequestedeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioncancelrequestedeventattributes-structure
-- name: Amazon Swf Workflowexecutioncompletedeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutioncompletedeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioncompletedeventattributes-structure
-- name: Amazon Swf Workflowexecutionconfiguration Structure
+- name: Amazon Simple Workflow Service Workflowexecutionconfiguration Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionconfiguration-structure
-- name: Amazon Swf Workflowexecutioncontinuedasneweventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutioncontinuedasneweventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioncontinuedasneweventattributes-structure
-- name: Amazon Swf Workflowexecutioncount Structure
+- name: Amazon Simple Workflow Service Workflowexecutioncount Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioncount-structure
-- name: Amazon Swf Workflowexecutiondetail Structure
+- name: Amazon Simple Workflow Service Workflowexecutiondetail Structure
   property_count: 0
   slug: amazon-swf-workflowexecutiondetail-structure
-- name: Amazon Swf Workflowexecutionfailedeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutionfailedeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionfailedeventattributes-structure
-- name: Amazon Swf Workflowexecutionfilter Structure
+- name: Amazon Simple Workflow Service Workflowexecutionfilter Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionfilter-structure
-- name: Amazon Swf Workflowexecutioninfo Structure
+- name: Amazon Simple Workflow Service Workflowexecutioninfo Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioninfo-structure
-- name: Amazon Swf Workflowexecutioninfolist Structure
+- name: Amazon Simple Workflow Service Workflowexecutioninfolist Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioninfolist-structure
-- name: Amazon Swf Workflowexecutioninfos Structure
+- name: Amazon Simple Workflow Service Workflowexecutioninfos Structure
   property_count: 0
   slug: amazon-swf-workflowexecutioninfos-structure
-- name: Amazon Swf Workflowexecutionopencounts Structure
+- name: Amazon Simple Workflow Service Workflowexecutionopencounts Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionopencounts-structure
-- name: Amazon Swf Workflowexecutionsignaledeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutionsignaledeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionsignaledeventattributes-structure
-- name: Amazon Swf Workflowexecutionstartedeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutionstartedeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionstartedeventattributes-structure
-- name: Amazon Swf Workflowexecutionterminatedcause Structure
+- name: Amazon Simple Workflow Service Workflowexecutionterminatedcause Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionterminatedcause-structure
-- name: Amazon Swf Workflowexecutionterminatedeventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutionterminatedeventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutionterminatedeventattributes-structure
-- name: Amazon Swf Workflowexecutiontimedouteventattributes Structure
+- name: Amazon Simple Workflow Service Workflowexecutiontimedouteventattributes Structure
   property_count: 0
   slug: amazon-swf-workflowexecutiontimedouteventattributes-structure
-- name: Amazon Swf Workflowexecutiontimeouttype Structure
+- name: Amazon Simple Workflow Service Workflowexecutiontimeouttype Structure
   property_count: 0
   slug: amazon-swf-workflowexecutiontimeouttype-structure
-- name: Amazon Swf Workflowid Structure
+- name: Amazon Simple Workflow Service Workflowid Structure
   property_count: 0
   slug: amazon-swf-workflowid-structure
-- name: Amazon Swf Workflowrunid Structure
+- name: Amazon Simple Workflow Service Workflowrunid Structure
   property_count: 0
   slug: amazon-swf-workflowrunid-structure
-- name: Amazon Swf Workflowrunidoptional Structure
+- name: Amazon Simple Workflow Service Workflowrunidoptional Structure
   property_count: 0
   slug: amazon-swf-workflowrunidoptional-structure
-- name: Amazon Swf Workflowtype Structure
+- name: Amazon Simple Workflow Service Workflowtype Structure
   property_count: 0
   slug: amazon-swf-workflowtype-structure
-- name: Amazon Swf Workflowtypeconfiguration Structure
+- name: Amazon Simple Workflow Service Workflowtypeconfiguration Structure
   property_count: 0
   slug: amazon-swf-workflowtypeconfiguration-structure
-- name: Amazon Swf Workflowtypedetail Structure
+- name: Amazon Simple Workflow Service Workflowtypedetail Structure
   property_count: 0
   slug: amazon-swf-workflowtypedetail-structure
-- name: Amazon Swf Workflowtypefilter Structure
+- name: Amazon Simple Workflow Service Workflowtypefilter Structure
   property_count: 0
   slug: amazon-swf-workflowtypefilter-structure
-- name: Amazon Swf Workflowtypeinfo Structure
+- name: Amazon Simple Workflow Service Workflowtypeinfo Structure
   property_count: 0
   slug: amazon-swf-workflowtypeinfo-structure
-- name: Amazon Swf Workflowtypeinfolist Structure
+- name: Amazon Simple Workflow Service Workflowtypeinfolist Structure
   property_count: 0
   slug: amazon-swf-workflowtypeinfolist-structure
-- name: Amazon Swf Workflowtypeinfos Structure
+- name: Amazon Simple Workflow Service Workflowtypeinfos Structure
   property_count: 0
   slug: amazon-swf-workflowtypeinfos-structure
 jsonld:
@@ -1782,24 +1949,24 @@ modified: '2026-05-19'
 name: Amazon Simple Workflow Service
 nav: Providers
 network: true
-overview: 'Amazon Simple Workflow Service publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Amazon Simple Workflow Service API and Swf Operations API. Tagged areas include Automation, Amazon Web Services, Task Coordination, and Workflows.
+overview: 'Amazon Simple Workflow Service is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Amazon Simple Workflow Service API and Swf Operations API. Tagged areas include Automation, Amazon Web Services, Task Coordination, and Workflows.
 
 
-  The Amazon Simple Workflow Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Simple Workflow Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Simple Workflow Service''s developer surface includes authentication, developer portal, documentation, developer console, support, signup flow, and 16 more developer resources.'
+  Amazon Simple Workflow Service''s developer surface includes sandbox, CLI, getting-started guide, authentication, developer portal, documentation, support, and 42 more developer resources.'
 plans:
-- name: Amazon Swf Plans Pricing
+- name: Amazon Simple Workflow Service Plans Pricing
   plan_count: 10
   slug: amazon-swf-plans-pricing
-- name: Amazon Swf Price Estimates
+- name: Amazon Simple Workflow Service Price Estimates
   plan_count: 0
   slug: amazon-swf-price-estimates
-random_paper: 19
+random_paper: 13
 rate_limits:
-- limit_count: 5
-  name: Amazon Swf Rate Limits
+- limit_count: 44
+  name: Amazon Simple Workflow Service Rate Limits
   slug: amazon-swf-rate-limits
 rules:
 - authorship: generated
@@ -1814,6 +1981,18 @@ rules:
     warn: 3
   slug: amazon-swf-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Simple Workflow Service API Rules
+  rule_count: 64
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-swf-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1826,39 +2005,58 @@ rules:
     warn: 10
   slug: amazon-swf-spectral-rules
 score:
-  band: strong
-  composite: 59.9
+  band: exemplar
+  composite: 75.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.67
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 67.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    artifact_dirs: 44
+    catalog_earned: 85.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 59.7
-    developer_ergonomics: 59.0
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 59.4
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 77.0
+    developer_ergonomics: 73.3
+    discoverability: 76.8
+    operational_transparency: 64.3
+  previous_composite: 75.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 66.7
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1866,19 +2064,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-swf/amazon-swf-2026-06-20T171832.png
 security:
 - kind: authentication
-  name: Amazon Swf Authentication
+  name: Amazon Simple Workflow Service Authentication
   slug: amazon-swf-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Swf Domain Security
+  name: Amazon Simple Workflow Service Domain Security
   slug: amazon-swf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Swf Vulnerability Disclosure
+  name: Amazon Simple Workflow Service Vulnerability Disclosure
   slug: amazon-swf-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Swf Trust Center
+  name: Amazon Simple Workflow Service Trust Center
   slug: amazon-swf-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-swf

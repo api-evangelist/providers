@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Netradyne partner/developer API, documented on a Stoplight-hosted developer portal (sign-in required). Exposes fleet, driver, vehicle, safety-event, and video-access data for integrating Driver·i tele
@@ -112,6 +116,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/netradyne-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/netradyne/privacy/netradyne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netradyne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netradyne/compliance/netradyne-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/netradyne-compliance.yml
 created: '2026-07-17'
 description: Netradyne is a transportation technology company whose Driver·i platform brings Edge AI and computer vision to commercial fleet safety and management. In-cab camera systems capture 100% of drive time, analyze driving behavior in real time, and drive the GreenZone Score, driver self-coaching, managed coaching, GPS tracking, and vehicle alerts across trucking, delivery, construction, passenger transit, school transportation, and other industries. Netradyne exposes a partner/developer API surface (developer.netradyne.com, hosted on Stoplight, behind sign-in) plus a broad integrations and installation-partner ecosystem, and publishes a security program certified to ISO 27001/27017/27018/27701 and HIPAA. Backed by SoftBank Vision Fund.
 image: https://cdn.prod.website-files.com/691f9a539f7f4834f9f9995c/69698ab78671c782dfcdce16_681e8489de6bd665ab917ad9_71b33f703df1ca930e82831c29ab40c1_Netradyne_Home_Test_Hero.avif
@@ -127,17 +141,28 @@ network: true
 overview: 'Netradyne is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Transportation, Fleet Safety, Fleet Management, and Telematics.
 
 
-  Netradyne''s developer surface includes documentation, API reference, support, engineering blog, pricing, and 11 more developer resources.'
+  Netradyne''s developer surface includes documentation, API reference, support, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Netradyne Plans Pricing
   plan_count: 0
   slug: netradyne-plans-pricing
-random_paper: 10
+random_paper: 8
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 23.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.66
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -145,13 +170,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 22.8
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 23.7
   provenance:
     mcp: first-party
   regulatory:
@@ -160,8 +185,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

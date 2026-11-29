@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api.veeqo.com
@@ -180,6 +184,26 @@ common:
   title: ''
   type: Website
   url: https://www.veeqo.com
+- group: commercial
+  href: https://artifacts.apis.io/veeqo/terms/veeqo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veeqo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veeqo/privacy/veeqo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veeqo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veeqo/eligibility/veeqo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veeqo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/veeqo/data-license/veeqo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veeqo-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Developers site provides HTML docs but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract.
@@ -225,7 +249,7 @@ overview: 'Veeqo is listed with 4 APIs on the [APIs.io](https://apis.io/) networ
   The Veeqo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Veeqo''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+  Veeqo''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 25 more developer resources.'
 plans:
 - name: Veeqo Plans Pricing
   plan_count: 3
@@ -233,7 +257,7 @@ plans:
 - name: Veeqo Price Estimates
   plan_count: 0
   slug: veeqo-price-estimates
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -248,24 +272,41 @@ rules:
     warn: 0
   slug: veeqo-rules
 score:
-  band: thin
-  composite: 32.0
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 66.0
     catalog_earned_first_party: 12.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 19.7
-    contract_quality: 21.7
-    developer_ergonomics: 21.4
-    discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 42.0
+    contract_quality: 24.6
+    developer_ergonomics: 35.7
+    discoverability: 80.4
+    operational_transparency: 28.6
+  previous_composite: 43.0
   provenance:
     conformance: derived
     contracts:
@@ -279,10 +320,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

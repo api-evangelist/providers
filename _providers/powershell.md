@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Powershell Agentic Access
+  name: PowerShell Agentic Access
   operation_count: 6
   slug: powershell-agentic-access
   summary_line: 6 operations
@@ -253,12 +257,22 @@ common:
   title: ''
   type: Contributing
   url: https://github.com/PowerShell/PowerShell/blob/master/.github/CONTRIBUTING.md
+- group: commercial
+  href: https://artifacts.apis.io/powershell/terms/powershell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/powershell-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/powershell/data-license/powershell-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/powershell-data-license.yml
 created: '2024-01-15'
 description: PowerShell is a cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework. The PowerShell ecosystem exposes APIs through the PowerShell Gallery (an OData-based package repository), the Runspace .NET hosting APIs, and PowerShell Remoting protocols (WS-Management and SSH).
 finops:
 - has_sources: false
   method: generated
-  name: Powershell Finops
+  name: PowerShell Finops
   primary_unit: request
   service_category: API
   slug: powershell-finops
@@ -269,21 +283,21 @@ modified: '2026-04-28'
 name: PowerShell
 nav: Providers
 network: true
-overview: 'PowerShell publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Packages API, Search API, and 4 more. Tagged areas include Automation, Command Line, Cross-Platform, Scripting, and Shell.
+overview: 'PowerShell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Metadata API, Packages API, Search API, and 4 more. Tagged areas include Automation, Command Line, Cross-Platform, Scripting, and Shell.
 
 
   The PowerShell catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PowerShell''s developer surface includes support, API reference, authentication, GitHub presence, documentation, engineering blog, getting-started guide, and 27 more developer resources.'
+  PowerShell''s developer surface includes support, API reference, authentication, GitHub presence, documentation, engineering blog, getting-started guide, and 29 more developer resources.'
 plans:
-- name: Powershell Plans Pricing
+- name: PowerShell Plans Pricing
   plan_count: 3
   slug: powershell-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Powershell Rate Limits
+  name: PowerShell Rate Limits
   slug: powershell-rate-limits
 rules:
 - authorship: generated
@@ -300,23 +314,34 @@ rules:
   slug: powershell-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 50.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.39
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 35.6
-    contract_quality: 50.5
-    developer_ergonomics: 61.9
-    discoverability: 57.1
-    operational_transparency: 44.7
-  previous_composite: 39.1
+    contract_quality: 57.0
+    developer_ergonomics: 64.3
+    discoverability: 75.0
+    operational_transparency: 40.5
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -332,9 +357,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -342,19 +367,19 @@ score:
 screenshot: https://apis.io/screenshots/powershell/powershell-2026-06-20T192030.png
 security:
 - kind: authentication
-  name: Powershell Authentication
+  name: PowerShell Authentication
   slug: powershell-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Powershell Domain Security
+  name: PowerShell Domain Security
   slug: powershell-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Powershell Vulnerability Disclosure
+  name: PowerShell Vulnerability Disclosure
   slug: powershell-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Powershell Trust Center
+  name: PowerShell Trust Center
   slug: powershell-trust-center
   summary_line: GDPR
 slug: powershell

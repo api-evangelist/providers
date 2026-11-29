@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Autofleet''s public REST API and webhook surface for its fleet and mobility optimization platform — vehicles, drivers, tasks, rides, bookings, routes and dispatch — marketed on the integration page as '
@@ -98,6 +102,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/autofleet-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/autofleet/terms/autofleet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autofleet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autofleet/privacy/autofleet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autofleet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autofleet/eligibility/autofleet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autofleet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/autofleet/ai-preferences/autofleet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/autofleet-ai-preferences.yml
 coverage:
   checked: '2026-08-06'
   detail: Autofleet's entire ReadMe developer hub at docs.autofleet.io is password-protected — every path, including /openapi.json, /llms.txt and /sitemap.xml, 302s to /password?redirect=<path> — so although the API gateway at api.autofleet.io is live and the company markets a "public API and webhooks", no endpoint, spec, auth or error reference can be read without a customer password.
@@ -128,13 +152,24 @@ network: true
 overview: 'Autofleet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fleet Management, Mobility, Transportation, Logistics, and Route Optimization.
 
 
-  Autofleet''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 9
+  Autofleet''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 18.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -142,13 +177,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.0
+    operational_transparency: 4.8
+  previous_composite: 19.0
   provenance:
     conformance: first-party
   regulatory:
@@ -162,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

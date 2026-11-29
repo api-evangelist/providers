@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Arctic provides an OpenAI‑compatible API for accessing AI models and blockchain‑linked data.
@@ -204,13 +208,13 @@ overview: 'Arctic is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
   Arctic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
 plans:
-- name: Arctic Qpon Plans Pricing
+- name: Arctic Plans Pricing
   plan_count: 4
   slug: arctic-qpon-plans-pricing
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Arctic Qpon Rate Limits
+  name: Arctic Rate Limits
   slug: arctic-qpon-rate-limits
 rules:
 - authorship: generated
@@ -226,29 +230,46 @@ rules:
     warn: 1
   slug: arctic-qpon-rules
 scopes:
-- name: Arctic Qpon Scopes
+- name: Arctic Scopes
   scope_count: 0
   slug: arctic-qpon-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.2
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 34.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.3
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 78.8
     catalog_earned_first_party: 24.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 35.7
-    discoverability: 56.7
-    operational_transparency: 34.2
-  previous_composite: 36.8
+    contract_quality: 24.6
+    developer_ergonomics: 52.4
+    discoverability: 60.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     conformance: derived
     contracts:
@@ -262,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -272,11 +293,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Arctic Qpon Authentication
+  name: Arctic Authentication
   slug: arctic-qpon-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Arctic Qpon Domain Security
+  name: Arctic Domain Security
   slug: arctic-qpon-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: arctic-qpon

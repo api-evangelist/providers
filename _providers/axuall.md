@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -127,12 +131,17 @@ apis:
   description: The Tasks API from Axuall — 3 operation(s) for tasks.
   name: Axuall Tasks API
   slug: axuall-tasks-api
-artifact_total: 31
+artifact_total: 48
 asyncapis:
 - description: ''
   name: Axuall Webhooks
   slug: axuall-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/axuall/capabilities/axuall-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/axuall-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/axuall/finops/axuall-finops.yml
   title: ''
@@ -267,15 +276,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://axuall.com/utility/termsofuse
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: 401
-    url: https://axuall.readme.io/mcp
-  - status: 403
-    url: https://equityzen.com/company/axuall
-  reason: partner-login
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/axuall/terms/axuall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axuall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axuall/privacy/axuall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axuall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axuall/compliance/axuall-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/axuall-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/axuall/eligibility/axuall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axuall-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/axuall/data-license/axuall-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/axuall-data-license.yml
 created: '2026-09-27'
 description: Axuall provides a healthcare data network that empowers credentialing teams with AI‑assisted insights. Their platform integrates with enterprise systems to streamline verification of clinicians, reduce administrative workload, and improve patient access. Axuall offers solutions for exploring, confirming, and syncing credential data, targeting hospitals, health systems, and insurers.
 finops:
@@ -287,12 +312,51 @@ finops:
   slug: axuall-finops
   template: false
 json_schemas:
+- name: AddressDeduplicationRequestSchema
+  property_count: 3
+  slug: axuall-address-deduplication-request-schema
+- name: AddressDeduplicationStatusSchema
+  property_count: 4
+  slug: axuall-address-deduplication-status-schema
+- name: AddressDeduplicationTaskSchema
+  property_count: 1
+  slug: axuall-address-deduplication-task-schema
 - name: AgentChatRequestSchema
   property_count: 8
   slug: axuall-agent-chat-request-schema
+- name: AuthRequest
+  property_count: 4
+  slug: axuall-auth-request
+- name: AuthResponse
+  property_count: 4
+  slug: axuall-auth-response
+- name: CredentialDimensionOption
+  property_count: 3
+  slug: axuall-credential-dimension-option
+- name: MonitoringResultSet[Expirable]
+  property_count: 4
+  slug: axuall-monitoring-result-set-expirable
+- name: MonitoringResultSet[Finding]
+  property_count: 4
+  slug: axuall-monitoring-result-set-finding
+- name: PaginatedResultsSchema[AssignedTaskSchema]
+  property_count: 2
+  slug: axuall-paginated-results-schema-assigned-task-schema
+- name: PaginatedResultsSchema[SubscriberGroupTaskSchema]
+  property_count: 2
+  slug: axuall-paginated-results-schema-subscriber-group-task-schema
+- name: PaginatedResultsSchema[TaskSetSchema]
+  property_count: 2
+  slug: axuall-paginated-results-schema-task-set-schema
 - name: ProviderFile
   property_count: 9
   slug: axuall-provider-file
+- name: ProviderPrefillSchema
+  property_count: 4
+  slug: axuall-provider-prefill-schema
+- name: ProviderPreviewSchema
+  property_count: 6
+  slug: axuall-provider-preview-schema
 - name: ProviderProfile
   property_count: 7
   slug: axuall-provider-profile
@@ -302,6 +366,18 @@ json_schemas:
 - name: ProviderSearchResult
   property_count: 17
   slug: axuall-provider-search-result
+- name: Response[ApplicationRequirementsSchema]
+  property_count: 2
+  slug: axuall-response-application-requirements-schema
+- name: Response[FacilitiesSchema]
+  property_count: 2
+  slug: axuall-response-facilities-schema
+- name: Response[SSOResponse]
+  property_count: 2
+  slug: axuall-response-ssoresponse
+- name: Response[WalletActor]
+  property_count: 2
+  slug: axuall-response-wallet-actor
 - name: SendInviteRequestSchema
   property_count: 21
   slug: axuall-send-invite-request-schema
@@ -315,13 +391,13 @@ modified: '2026-09-27'
 name: Axuall
 nav: Providers
 network: true
-overview: 'Axuall publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actor API, Address Deduplications API, Agent API, and 12 more. Tagged areas include Company, Healthcare, Data, Credentialing, and Artificial Intelligence.
+overview: 'Axuall publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Actor API, Address Deduplications API, Agent API, and 12 more. Tagged areas include Company, Healthcare, Data, Credentialing, and Artificial Intelligence.
 
 
   The Axuall catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Axuall''s developer surface includes pricing, CLI, authentication, changelog, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  Axuall''s developer surface includes pricing, CLI, authentication, changelog, documentation, API reference, getting-started guide, and 28 more developer resources.'
 plans:
 - name: Axuall Plans Pricing
   plan_count: 3
@@ -344,24 +420,41 @@ rules:
     warn: 12
   slug: axuall-rules
 score:
-  band: strong
-  composite: 55.3
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 12.1
+      score: 22.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 63.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.57
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 76.1
-    developer_ergonomics: 37.5
-    discoverability: 63.4
-    operational_transparency: 26.3
-  previous_composite: 63.0
+    contract_quality: 80.7
+    developer_ergonomics: 54.2
+    discoverability: 75.0
+    operational_transparency: 31.0
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -377,10 +470,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

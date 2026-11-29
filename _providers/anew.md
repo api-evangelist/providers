@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://anew.page
@@ -183,12 +187,32 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/anew-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/anew/terms/anew-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anew-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anew/privacy/anew-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anew-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anew/eligibility/anew-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anew-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/anew/data-license/anew-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anew-data-license.yml
 created: '2026-09-04'
 description: A stateless "page-in-a-URL" service that encodes a self-contained HTML document into a shareable, immutable URL (HTML → URL) and reads it back (URL → HTML). No account, no hosting; free, deterministic, and unauthenticated. Exposes a REST/HTTP API, a hosted MCP server, an A2A agent, and llms.txt.
 finops:
 - has_sources: true
   method: derived
-  name: Anew Finops
+  name: anew Finops
   primary_unit: ''
   service_category: ''
   slug: anew-finops
@@ -203,21 +227,21 @@ modified: '2026-09-04'
 name: anew
 nav: Providers
 network: true
-overview: 'anew publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: A2a API, MCP API, and Pages API. Tagged areas include HTML, Webpage, Websites, URLs, and Encode.
+overview: 'anew publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: A2a API, MCP API, and Pages API. Tagged areas include HTML, Webpage, Websites, URLs, and Encode.
 
 
   The anew catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  anew''s developer surface includes documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+  anew''s developer surface includes documentation, API reference, getting-started guide, support, and 26 more developer resources.'
 plans:
-- name: Anew Plans Pricing
+- name: anew Plans Pricing
   plan_count: 0
   slug: anew-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Anew Rate Limits
+  name: anew Rate Limits
   slug: anew-rate-limits
 rules:
 - authorship: generated
@@ -234,23 +258,40 @@ rules:
   slug: anew-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 8.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 52.2
+    contract_quality: 59.0
     developer_ergonomics: 69.0
-    discoverability: 61.7
-    operational_transparency: 42.1
-  previous_composite: 46.8
+    discoverability: 71.7
+    operational_transparency: 40.5
+  previous_composite: 52.4
   provenance:
     conformance: first-party
     contracts:
@@ -266,8 +307,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -275,19 +316,19 @@ score:
 screenshot: https://apis.io/screenshots/anew/anew-2026-10-11T094042.png
 security:
 - kind: authentication
-  name: Anew Authentication
+  name: anew Authentication
   slug: anew-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Anew Domain Security
+  name: anew Domain Security
   slug: anew-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Anew Vulnerability Disclosure
+  name: anew Vulnerability Disclosure
   slug: anew-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Anew Trust Center
+  name: anew Trust Center
   slug: anew-trust-center
   summary_line: trust center published
 skill_count: 1
@@ -307,7 +348,7 @@ tags:
 - MCP
 - A2A
 - AI / Agent Tooling
-- Llms.txt
+- llms.txt
 - Agents.txt
 - Agent Skills
 - WebMCP
@@ -316,6 +357,6 @@ tags:
 - Immutable
 - No Auth
 - Static Sites
-- url-encoding
+- Url Encoding
 website: https://www.anew.page/
 ---

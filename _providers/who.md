@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 4
   human_in_the_loop: 0
-  name: Who Agentic Access
+  name: World Health Organization (WHO) Agentic Access
   operation_count: 25
   slug: who-agentic-access
-  summary_line: 25 operations · 2 acting
+  summary_line: 25 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://ghoapi.azureedge.net/api
@@ -146,7 +150,7 @@ description: The World Health Organization (WHO) is the United Nations specializ
 finops:
 - has_sources: false
   method: generated
-  name: Who Finops
+  name: World Health Organization (WHO) Finops
   primary_unit: ''
   service_category: ''
   slug: who-finops
@@ -238,7 +242,7 @@ modified: '2026-06-13'
 name: World Health Organization (WHO)
 nav: Providers
 network: true
-overview: 'World Health Organization (WHO) publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Foundation API, ICD10 API, and Linearization (classification endpoints) API. Tagged areas include Health, Global Health, Disease Surveillance, Immunization, and Health Statistics.
+overview: 'World Health Organization (WHO) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Foundation API, ICD10 API, and Linearization (classification endpoints) API. Tagged areas include Health, Global Health, Disease Surveillance, Immunization, and Health Statistics.
 
 
   The World Health Organization (WHO) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -246,13 +250,13 @@ overview: 'World Health Organization (WHO) publishes 3 API contracts indexed on 
 
   World Health Organization (WHO)''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Who Plans Pricing
+- name: World Health Organization (WHO) Plans Pricing
   plan_count: 2
   slug: who-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Who Rate Limits
+  name: World Health Organization (WHO) Rate Limits
   slug: who-rate-limits
 rules:
 - authorship: generated
@@ -267,13 +271,30 @@ rules:
     warn: 3
   slug: who-jsonschema-spectral-rules
 scopes:
-- name: Who Scopes
+- name: World Health Organization (WHO) Scopes
   scope_count: 1
   slug: who-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 28.3
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 12.1
+      score: 21.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.96
   coverage:
     artifact_dirs: 17
     catalog_earned: 50.3
@@ -283,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 46.5
+    contract_quality: 50.6
     developer_ergonomics: 17.9
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 28.3
+    operational_transparency: 4.8
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +323,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,11 +333,11 @@ score:
 screenshot: https://apis.io/screenshots/who/who-2026-06-20T201446.png
 security:
 - kind: authentication
-  name: Who Authentication
+  name: World Health Organization (WHO) Authentication
   slug: who-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Who Domain Security
+  name: World Health Organization (WHO) Domain Security
   slug: who-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: who

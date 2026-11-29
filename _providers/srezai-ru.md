@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Search API for AI agents providing web search, rendering, and data extraction.
@@ -167,6 +170,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/srezai-team
+- group: commercial
+  href: https://artifacts.apis.io/srezai-ru/terms/srezai-ru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/srezai-ru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/srezai-ru/privacy/srezai-ru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/srezai-ru-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/srezai-ru/eligibility/srezai-ru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/srezai-ru-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation is served as a JavaScript shell with no machine‑readable OpenAPI or other contract.
@@ -217,15 +235,15 @@ overview: 'srezai-ru is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The srezai-ru catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  srezai-ru''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, pricing, support, and 18 more developer resources.'
+  srezai-ru''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, pricing, support, and 21 more developer resources.'
 plans:
-- name: Srezai Ru Plans Pricing
+- name: srezai-ru Plans Pricing
   plan_count: 2
   slug: srezai-ru-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Srezai Ru Rate Limits
+  name: srezai-ru Rate Limits
   slug: srezai-ru-rate-limits
 rules:
 - authorship: generated
@@ -241,28 +259,39 @@ rules:
     warn: 1
   slug: srezai-ru-rules
 scopes:
-- name: Srezai Ru Scopes
+- name: srezai-ru Scopes
   scope_count: 0
   slug: srezai-ru-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 41.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.94
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 40.5
-    discoverability: 48.3
-    operational_transparency: 34.2
+    contract_quality: 27.4
+    developer_ergonomics: 54.8
+    discoverability: 58.3
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +300,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 43.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.9
   provenance:
     conformance: derived
     contracts:
@@ -285,21 +320,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Srezai Ru Authentication
+  name: srezai-ru Authentication
   slug: srezai-ru-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Srezai Ru Domain Security
+  name: srezai-ru Domain Security
   slug: srezai-ru-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: srezai-ru

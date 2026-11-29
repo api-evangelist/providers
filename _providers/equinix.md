@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 200
+- acting_count: 197
   human_in_the_loop: 5
   name: Equinix Agentic Access
   operation_count: 437
   slug: equinix-agentic-access
-  summary_line: 437 operations · 200 acting · 5 human-in-the-loop
+  summary_line: 437 operations · 197 acting · 5 human-in-the-loop
 api_count: 10
 apis:
 - baseURL: https://api.equinix.com
@@ -148,6 +152,7 @@ apis:
   slug: equinix-hardwarereservations-api
 - baseURL: https://api.equinix.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Equinix — 1 operation(s) for health.
   name: Equinix Health API
   slug: equinix-health-api
@@ -366,8 +371,8 @@ apis:
   description: Usage Management
   name: Equinix Usages API
   slug: equinix-usages-api
-- baseURL: https://api.equinix.com
-  baseurl_source: declared
+- baseURL: https://sts.eqix.equinix.com
+  baseurl_source: contract
   description: Operations for normal users of this service
   name: Equinix Use API
   slug: equinix-use-api
@@ -733,7 +738,7 @@ modified: '2026-05-19'
 name: Equinix
 nav: Providers
 network: true
-overview: 'Equinix publishes 74 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Templates API, Agents API, Authentication API, and 71 more. Tagged areas include Fortune 1000, Data Center, Interconnection, Colocation, and Bare Metal.
+overview: 'Equinix publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 74 APIs, including Agent Templates API, Agents API, Authentication API, and 71 more. Tagged areas include Fortune 1000, Data Center, Interconnection, Colocation, and Bare Metal.
 
 
   The Equinix catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -760,7 +765,7 @@ press:
 - date: ''
   title: Press Releases | Equinix
   url: https://newsroom.equinix.com/press-releases-canada-en
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Equinix Rate Limits
@@ -780,23 +785,46 @@ rules:
   slug: equinix-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.43
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 54.9
+    contract_quality: 60.9
     developer_ergonomics: 23.8
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 36.6
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -809,9 +837,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

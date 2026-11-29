@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
@@ -339,6 +343,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/virtru-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/virtru/terms/virtru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/virtru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/virtru/privacy/virtru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virtru-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/virtru/compliance/virtru-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/virtru-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/virtru/eligibility/virtru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/virtru-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/virtru/ai-preferences/virtru-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/virtru-ai-preferences.yml
 created: '2026-07-17'
 description: Virtru is a data-centric security company whose Data Security Platform is built on OpenTDF, the open Trusted Data Format. Applications encrypt data with attribute-based access control (ABAC) and enforce who can decrypt it through Key Access Servers (KAS), independent of where the data travels — email, files, SaaS, and data pipelines. The platform exposes Connect-protocol (gRPC + HTTP/JSON) services for policy (namespaces, attributes, values, subject mappings), key access, authorization decisions, and entity resolution, authenticated with OIDC/OAuth 2.0. Virtru maintains the open-source OpenTDF project and ships SDKs for JavaScript, Go, and Java plus the otdfctl CLI. Backed by Bessemer Venture Partners and ICONIQ Capital.
 finops:
@@ -355,13 +384,13 @@ modified: '2026-10-06'
 name: Virtru
 nav: Providers
 network: true
-overview: 'Virtru publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including authorization.AuthorizationService API, authorization.v2.AuthorizationService API, Entityresolution.v2.Entity Resolution Service API, and 11 more. Tagged areas include Company, Cybersecurity, Data Security, Encryption, and Access Control.
+overview: 'Virtru publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including authorization.AuthorizationService API, authorization.v2.AuthorizationService API, Entityresolution.v2.Entity Resolution Service API, and 11 more. Tagged areas include Company, Cybersecurity, Data Security, Encryption, and Access Control.
 
 
   The Virtru catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Virtru''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, CLI, authentication, and 31 more developer resources.'
+  Virtru''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, CLI, authentication, and 36 more developer resources.'
 plans:
 - name: Virtru Plans Pricing
   plan_count: 4
@@ -369,7 +398,7 @@ plans:
 - name: Virtru Price Estimates
   plan_count: 0
   slug: virtru-price-estimates
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -385,9 +414,26 @@ rules:
   slug: virtru-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.61
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -395,13 +441,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 35.5
+    contract_quality: 43.3
     developer_ergonomics: 68.5
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 58.7
+    operational_transparency: 35.7
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -418,8 +464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

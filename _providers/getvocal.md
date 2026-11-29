@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-06'
+  score: 17.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Getvocal Agentic Access
+  name: GetVocal Agentic Access
   operation_count: 3
   slug: getvocal-agentic-access
   summary_line: 3 operations
@@ -58,6 +62,7 @@ apis:
   slug: getvocal-llms-txt-api
 - baseURL: https://www.getvocal.ai
   baseurl_source: spec
+  conformant_ops: 0
   description: The .well Known API from GetVocal — 1 operation(s) for .well known.
   name: GetVocal .well Known API
   slug: getvocal-well-known-api
@@ -155,6 +160,21 @@ common:
   title: ''
   type: Website
   url: https://www.getvocal.ai/
+- group: other
+  href: https://artifacts.apis.io/getvocal/privacy/getvocal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getvocal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getvocal/compliance/getvocal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/getvocal-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/getvocal/eligibility/getvocal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getvocal-eligibility.yml
 created: '2026-07-17'
 description: GetVocal builds AI voice and chat agents for regulated, high-volume customer operations. Its agents resolve customer conversations end to end while staying inside a business's own rules, with human-in-the-loop approval on high-stakes actions such as large transactions, high-value returns and sensitive data. Products include Agent Builder, Control Tower and a Hybrid Workplace Platform, serving telecom, financial services, retail and e-commerce, BPO, healthcare and hospitality across 100+ languages. GetVocal ships an agent-native surface — a public OpenAPI, an llms.txt guidance file, an ai-plugin manifest and a WebMCP tool server — with on-premises, self-hosted, EU-hosted or hybrid deployment. Backed by Creandum and Speedinvest.
 image: https://www.getvocal.ai/getvocal-logo.svg
@@ -167,14 +187,14 @@ modified: '2026-07-19'
 name: GetVocal
 nav: Providers
 network: true
-overview: 'GetVocal publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Contact API, Llms.txt API, and .well Known API. Tagged areas include Company, Artificial Intelligence, Voice AI, Conversational AI, and Customer Experience.
+overview: 'GetVocal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Contact API, Llms.txt API, and .well Known API. Tagged areas include Company, Artificial Intelligence, Voice AI, Conversational AI, and Customer Experience.
 
 
   The GetVocal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GetVocal''s developer surface includes documentation, engineering blog, signup flow, and 15 more developer resources.'
-random_paper: 13
+  GetVocal''s developer surface includes documentation, engineering blog, signup flow, and 18 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -190,23 +210,34 @@ rules:
   slug: getvocal-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 17.9
+      score: 19.1
+      weight: 0.15
+    base: 36.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.81
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 49.7
+    contract_quality: 56.3
     developer_ergonomics: 13.7
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 33.9
+    operational_transparency: 4.8
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -230,9 +261,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/getvocal/getvocal-2026-07-25T215750.png
 security:
 - kind: domain-security
-  name: Getvocal Domain Security
+  name: GetVocal Domain Security
   slug: getvocal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Getvocal Trust Center
+  name: GetVocal Trust Center
   slug: getvocal-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA
 skill_count: 2

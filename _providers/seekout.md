@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -124,6 +128,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.seekout.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/seekout/terms/seekout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seekout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seekout/privacy/seekout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seekout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seekout/compliance/seekout-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seekout-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/seekout/eligibility/seekout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seekout-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/seekout/data-license/seekout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seekout-data-license.yml
 created: '2026-07-17'
 description: SeekOut is an agentic AI recruiting platform, founded in 2017 and headquartered in Bellevue, Washington, that helps talent acquisition teams source, screen, and engage candidates at scale across a database of 1B+ candidate profiles. Its products include SeekOut Recruit (AI sourcing, screening, and personalized outreach), SeekOut Spot (an AI recruiting service pairing agentic AI with expert recruiters), SeekOut Sam (AI inbound applicant evaluation), and SeekOut MCP, a hosted Model Context Protocol server that brings 14 built-in recruiting workflows into Claude, ChatGPT, Gemini, and Microsoft 365 Copilot. SeekOut is used by 750+ customers including Microsoft, DocuSign, Sony, and Thomson Reuters.
 image: https://www.seekout.com/hubfs/seekout-logo.svg
@@ -139,17 +168,28 @@ network: true
 overview: 'SeekOut is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Recruiting, Talent Acquisition, Human Resources, and Sourcing.
 
 
-  SeekOut''s developer surface includes engineering blog, changelog, support, pricing, signup flow, and 14 more developer resources.'
+  SeekOut''s developer surface includes engineering blog, changelog, support, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Seekout Plans Pricing
+- name: SeekOut Plans Pricing
   plan_count: 5
   slug: seekout-plans-pricing
-random_paper: 0
+random_paper: 14
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 18.8
+      score: 18.2
+      weight: 0.15
+    base: 25.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.66
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -157,12 +197,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.0
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -170,7 +210,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.5
+  previous_composite: 25.7
   provenance:
     mcp: first-party
   regulatory:
@@ -179,8 +219,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/seekout/seekout-2026-09-02T154749.png
 security:
 - kind: domain-security
-  name: Seekout Domain Security
+  name: SeekOut Domain Security
   slug: seekout-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Seekout Vulnerability Disclosure
+  name: SeekOut Vulnerability Disclosure
   slug: seekout-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: seekout

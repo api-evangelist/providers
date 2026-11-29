@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 4
-  name: Dbmigratepro Com Agentic Access
+  name: dbmigratepro-com Agentic Access
   operation_count: 109
   slug: dbmigratepro-com-agentic-access
   summary_line: 109 operations · 67 acting · 4 human-in-the-loop
@@ -75,6 +79,7 @@ apis:
   slug: dbmigratepro-com-connections-api
 - baseURL: https://dbmigratepro.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Egress Ips API from dbmigratepro-com — 1 operation(s) for egress ips.
   name: dbmigratepro-com Egress Ips API
   slug: dbmigratepro-com-egress-ips-api
@@ -105,6 +110,7 @@ apis:
   slug: dbmigratepro-com-providers-api
 - baseURL: https://dbmigratepro.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Public API from dbmigratepro-com — 5 operation(s) for public.
   name: dbmigratepro-com Public API
   slug: dbmigratepro-com-public-api
@@ -287,6 +293,31 @@ common:
   title: ''
   type: Website
   url: https://dbmigratepro.com/
+- group: commercial
+  href: https://artifacts.apis.io/dbmigratepro-com/terms/dbmigratepro-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dbmigratepro-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dbmigratepro-com/privacy/dbmigratepro-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dbmigratepro-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dbmigratepro-com/eligibility/dbmigratepro-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dbmigratepro-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dbmigratepro-com/ai-preferences/dbmigratepro-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dbmigratepro-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dbmigratepro-com/data-license/dbmigratepro-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dbmigratepro-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -310,21 +341,21 @@ modified: '2026-10-29'
 name: dbmigratepro-com
 nav: Providers
 network: true
-overview: 'dbmigratepro-com publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, AI API, Backup Runs API, and 19 more. Tagged areas include Database, Migration, Cloud, Backup, and PostgreSQL.
+overview: 'dbmigratepro-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Activity API, AI API, Backup Runs API, and 19 more. Tagged areas include Database, Migration, Cloud, Backup, and PostgreSQL.
 
 
   The dbmigratepro-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  dbmigratepro-com''s developer surface includes authentication, signup flow, pricing, documentation, changelog, engineering blog, getting-started guide, and 21 more developer resources.'
+  dbmigratepro-com''s developer surface includes authentication, signup flow, pricing, documentation, changelog, engineering blog, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Dbmigratepro Com Plans Pricing
+- name: dbmigratepro-com Plans Pricing
   plan_count: 0
   slug: dbmigratepro-com-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Dbmigratepro Com Rate Limits
+  name: dbmigratepro-com Rate Limits
   slug: dbmigratepro-com-rate-limits
 rules:
 - authorship: generated
@@ -340,35 +371,52 @@ rules:
     warn: 3
   slug: dbmigratepro-com-rules
 scopes:
-- name: Dbmigratepro Com Scopes
+- name: dbmigratepro-com Scopes
   scope_count: 0
   slug: dbmigratepro-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.4
+  band: strong
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.5
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 51.0
-    developer_ergonomics: 33.8
+    contract_quality: 57.5
+    developer_ergonomics: 49.3
     discoverability: 66.7
-    operational_transparency: 52.6
+    operational_transparency: 71.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.5
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,25 +432,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/dbmigratepro-com/dbmigratepro-com-2026-11-03T130341.png
 security:
 - kind: authentication
-  name: Dbmigratepro Com Authentication
+  name: dbmigratepro-com Authentication
   slug: dbmigratepro-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dbmigratepro Com Domain Security
+  name: dbmigratepro-com Domain Security
   slug: dbmigratepro-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Dbmigratepro Com Trust Center
+  name: dbmigratepro-com Trust Center
   slug: dbmigratepro-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA
 skill_count: 2

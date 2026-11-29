@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.6
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public remote Model Context Protocol server (serverInfo "Job Search MCP Server" 1.0.0, Streamable HTTP) that lets AI assistants search Dice tech job listings (search_jobs), fetch a job's details (get_
@@ -140,11 +144,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.dice.com/about/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/dice-com/terms/dice-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dice-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dice-com/privacy/dice-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dice-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dice-com/eligibility/dice-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dice-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dice-com/ai-preferences/dice-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dice-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dice-com/data-license/dice-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dice-com-data-license.yml
 created: '2026-11-05'
 description: Dice (dice.com) is a career marketplace dedicated to technology professionals, operated by its parent entity DHI Group, Inc. Tech job seekers search a curated, tech-only database of job openings, get salary estimates and career advice, while employers and recruiters post jobs and find candidates through paid hiring packages. In January 2026 Dice launched a public remote Model Context Protocol (MCP) server at https://mcp.dice.com/mcp that lets AI assistants such as Claude and ChatGPT search Dice job listings with natural-language queries and filters (location radius, workplace type, employment type, posting recency); its documentation states no authentication is required for basic usage.
 examples:
 - key_count: 3
-  name: Dice Com Mcp Tools List
+  name: Dice Mcp Tools List
   slug: dice-com-mcp-tools-list
 image: https://www.dice.com/webfiles/1770241131432/favicon/dice/android-chrome-192x192.png
 json_schemas:
@@ -178,33 +207,52 @@ network: true
 overview: 'Dice is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Job, Job Search, Recruiting, and Careers.
 
 
-  Dice''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, and 13 more developer resources.'
+  Dice''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, and 18 more developer resources.'
 plans:
-- name: Dice Com Plans Pricing
+- name: Dice Plans Pricing
   plan_count: 4
   slug: dice-com-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Dice Com Rate Limits
+  name: Dice Rate Limits
   slug: dice-com-rate-limits
 score:
   band: thin
-  composite: 37.2
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 37.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.42
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 58.0
     catalog_earned_first_party: 12.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
-    contract_quality: 18.5
+    contract_quality: 22.1
     developer_ergonomics: 40.5
-    discoverability: 65.0
-    operational_transparency: 15.8
+    discoverability: 68.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.4
   provenance:
     mcp: first-party
   regulatory:
@@ -212,20 +260,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dice Com Authentication
+  name: Dice Authentication
   slug: dice-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dice Com Domain Security
+  name: Dice Domain Security
   slug: dice-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dice-com

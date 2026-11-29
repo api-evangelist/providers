@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 499
-  human_in_the_loop: 32
-  name: Archestra Agentic Access
-  operation_count: 840
+- acting_count: 497
+  human_in_the_loop: 12
+  name: Archestra AI Agentic Access
+  operation_count: 846
   slug: archestra-agentic-access
-  summary_line: 840 operations · 499 acting · 32 human-in-the-loop
+  summary_line: 846 operations · 497 acting · 12 human-in-the-loop
 api_count: 1
 apis:
 - description: The A2A API from Archestra AI — 5 operation(s) for a2a.
@@ -273,7 +277,7 @@ apis:
 - description: The xAI Subscription Auth API from Archestra AI — 2 operation(s) for xai subscription auth.
   name: Archestra AI xAI Subscription Auth API
   slug: archestra-xai-subscription-auth-api
-artifact_total: 87
+artifact_total: 97
 common:
 - group: commercial
   href: https://artifacts.apis.io/archestra/plans/archestra-plans-pricing.yml
@@ -377,6 +381,26 @@ common:
   title: ''
   type: Blog
   url: https://archestra.ai/blog
+- group: commercial
+  href: https://artifacts.apis.io/archestra/terms/archestra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archestra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archestra/privacy/archestra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archestra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archestra/eligibility/archestra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archestra-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/archestra/data-license/archestra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archestra-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -391,19 +415,37 @@ description: Archestra AI provides open-source infrastructure for enterprise AI,
 finops:
 - has_sources: true
   method: derived
-  name: Archestra Finops
+  name: Archestra AI Finops
   primary_unit: ''
   service_category: ''
   slug: archestra-finops
   template: true
 image: https://archestra.ai/logo.png
 json_schemas:
+- name: ContextualRetrievalModeInput
+  property_count: 0
+  slug: archestra-contextual-retrieval-mode-input
+- name: ContextualRetrievalMode
+  property_count: 0
+  slug: archestra-contextual-retrieval-mode
+- name: EmbeddingDimensionsInput
+  property_count: 0
+  slug: archestra-embedding-dimensions-input
+- name: EmbeddingDimensions
+  property_count: 0
+  slug: archestra-embedding-dimensions
 - name: GeminiGenerateContentRequestInput
   property_count: 8
   slug: archestra-gemini-generate-content-request-input
 - name: GeminiGenerateContentRequest
   property_count: 8
   slug: archestra-gemini-generate-content-request
+- name: LocalConfigEnvironmentDefaultInput
+  property_count: 0
+  slug: archestra-local-config-environment-default-input
+- name: LocalConfigEnvironmentDefault
+  property_count: 0
+  slug: archestra-local-config-environment-default
 - name: MinimaxChatCompletionRequestInput
   property_count: 15
   slug: archestra-minimax-chat-completion-request-input
@@ -416,6 +458,18 @@ json_schemas:
 - name: PerplexityChatCompletionRequest
   property_count: 12
   slug: archestra-perplexity-chat-completion-request
+- name: TextSearchLanguageInput
+  property_count: 0
+  slug: archestra-text-search-language-input
+- name: TextSearchLanguage
+  property_count: 0
+  slug: archestra-text-search-language
+- name: UserConfigFieldInput
+  property_count: 12
+  slug: archestra-user-config-field-input
+- name: UserConfigField
+  property_count: 12
+  slug: archestra-user-config-field
 jsonld:
 - class_count: 84
   name: Archestra Context
@@ -426,15 +480,15 @@ modified: '2026-10-16'
 name: Archestra AI
 nav: Providers
 network: true
-overview: 'Archestra AI publishes 74 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Agent Delegations API, Agent Tools API, and 71 more. Tagged areas include AI Infrastructure, MCP Gateway, LLM Proxy, Observability, and Open Source.
+overview: 'Archestra AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 74 APIs, including A2A API, Agent Delegations API, Agent Tools API, and 71 more. Tagged areas include AI Infrastructure, MCP Gateway, LLM Proxy, Observability, and Open Source.
 
 
   The Archestra AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Archestra AI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 16 more developer resources.'
+  Archestra AI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Archestra Plans Pricing
+- name: Archestra AI Plans Pricing
   plan_count: 3
   slug: archestra-plans-pricing
 random_paper: 21
@@ -453,23 +507,40 @@ rules:
   slug: archestra-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 43.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.11
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 54.3
-    developer_ergonomics: 27.4
+    contract_quality: 54.2
+    developer_ergonomics: 42.9
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 47.9
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,21 +555,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/archestra/archestra-2026-11-03T121102.png
 security:
 - kind: authentication
-  name: Archestra Authentication
+  name: Archestra AI Authentication
   slug: archestra-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Archestra Domain Security
+  name: Archestra AI Domain Security
   slug: archestra-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: archestra

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL adapter for Fastify enabling high-performance GraphQL servers and gateways with JIT compilation, query caching, subscriptions, and federation.
@@ -92,7 +96,7 @@ graphqls:
   slug: mercurius-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mercurius.png
 layout: provider
-modified: 2026-06-14
+modified: '2026-06-14'
 name: Mercurius
 nav: Providers
 network: true
@@ -100,10 +104,21 @@ overview: 'Mercurius is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Mercurius'' developer surface includes documentation and 8 more developer resources.'
-random_paper: 7
+random_paper: 3
 score:
   band: emerging
-  composite: 16.1
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 17.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.72
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -115,19 +130,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 34.0
+    contract_quality: 39.0
     developer_ergonomics: 9.5
-    discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 16.1
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

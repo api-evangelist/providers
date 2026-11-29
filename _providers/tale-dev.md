@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 78
-  human_in_the_loop: 7
-  name: Tale Dev Agentic Access
+  human_in_the_loop: 5
+  name: Tale Agentic Access
   operation_count: 143
   slug: tale-dev-agentic-access
-  summary_line: 143 operations · 78 acting · 7 human-in-the-loop
+  summary_line: 143 operations · 78 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://your-host.example.com/api/v1
@@ -142,7 +146,7 @@ apis:
   description: Crawled website sources.
   name: Tale Websites API
   slug: tale-dev-websites-api
-artifact_total: 35
+artifact_total: 71
 common:
 - group: other
   href: https://artifacts.apis.io/tale-dev/capabilities/tale-dev-capability-edges.yml
@@ -284,27 +288,122 @@ common:
   title: ''
   type: Webhooks
   url: https://docs.tale.dev/develop/webhooks
+- group: commercial
+  href: https://artifacts.apis.io/tale-dev/terms/tale-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tale-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tale-dev/privacy/tale-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tale-dev-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/tale-dev/ai-preferences/tale-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tale-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tale-dev/data-license/tale-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tale-dev-data-license.yml
 created: '2026-10-09'
 description: Tale is an open-source (MIT) AI platform from Ruler GmbH (Spiez, Switzerland) for knowledge, chat, agents, skills and automations, self-hosted or run as Tale Enterprise in CH/EU clouds. Each deployment exposes the Tale Platform API (REST under /api/v1 with Bearer organization API keys), an MCP endpoint at /api/v1/mcp with 22 documented tools, webhook triggers and OpenAI/Anthropic-compatible model endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Tale Dev Finops
+  name: Tale Finops
   primary_unit: seat
   service_category: ''
   slug: tale-dev-finops
   template: false
 image: https://tale.dev/og.png
 json_schemas:
+- name: Actor
+  property_count: 2
+  slug: tale-dev-actor
+- name: BrowserSessionImport
+  property_count: 7
+  slug: tale-dev-browser-session-import
+- name: BrowserSession
+  property_count: 8
+  slug: tale-dev-browser-session
+- name: BulkCreateResult
+  property_count: 4
+  slug: tale-dev-bulk-create-result
+- name: ContactInput
+  property_count: 10
+  slug: tale-dev-contact-input
+- name: ContactPatch
+  property_count: 11
+  slug: tale-dev-contact-patch
+- name: Contact
+  property_count: 15
+  slug: tale-dev-contact
+- name: ConversationDelivery
+  property_count: 12
+  slug: tale-dev-conversation-delivery
+- name: ConversationMirror
+  property_count: 10
+  slug: tale-dev-conversation-mirror
 - name: Document
   property_count: 16
   slug: tale-dev-document
+- name: ExternalStatusWorkflow
+  property_count: 1
+  slug: tale-dev-external-status-workflow
+- name: KnowledgeEntryCreated
+  property_count: 2
+  slug: tale-dev-knowledge-entry-created
+- name: KnowledgeEntry
+  property_count: 10
+  slug: tale-dev-knowledge-entry
+- name: KnowledgeSearchResult
+  property_count: 2
+  slug: tale-dev-knowledge-search-result
 - name: Me
   property_count: 5
   slug: tale-dev-me
 - name: Message
   property_count: 13
   slug: tale-dev-message
+- name: ProductInput
+  property_count: 11
+  slug: tale-dev-product-input
+- name: ProductPatch
+  property_count: 12
+  slug: tale-dev-product-patch
+- name: Product
+  property_count: 16
+  slug: tale-dev-product
+- name: ProjectAgentInput
+  property_count: 9
+  slug: tale-dev-project-agent-input
+- name: ProjectAgent
+  property_count: 17
+  slug: tale-dev-project-agent
+- name: ProjectAgentUpdate
+  property_count: 10
+  slug: tale-dev-project-agent-update
+- name: ProjectFile
+  property_count: 7
+  slug: tale-dev-project-file
+- name: ProjectFolderResult
+  property_count: 2
+  slug: tale-dev-project-folder-result
+- name: ProjectFolder
+  property_count: 3
+  slug: tale-dev-project-folder
+- name: Project
+  property_count: 9
+  slug: tale-dev-project
+- name: ProjectUploadHandoff
+  property_count: 6
+  slug: tale-dev-project-upload-handoff
+- name: RetryIndexingResult
+  property_count: 2
+  slug: tale-dev-retry-indexing-result
 - name: RunProjection
   property_count: 25
   slug: tale-dev-run-projection
@@ -314,6 +413,39 @@ json_schemas:
 - name: RunSummary
   property_count: 23
   slug: tale-dev-run-summary
+- name: Skill
+  property_count: 17
+  slug: tale-dev-skill
+- name: SkillSummary
+  property_count: 15
+  slug: tale-dev-skill-summary
+- name: TaskReview
+  property_count: 11
+  slug: tale-dev-task-review
+- name: Task
+  property_count: 17
+  slug: tale-dev-task
+- name: TaskStatusSnapshot
+  property_count: 7
+  slug: tale-dev-task-status-snapshot
+- name: TaskUpsertResult
+  property_count: 3
+  slug: tale-dev-task-upsert-result
+- name: WebsiteInput
+  property_count: 5
+  slug: tale-dev-website-input
+- name: WebsitePageList
+  property_count: 6
+  slug: tale-dev-website-page-list
+- name: WebsitePatch
+  property_count: 4
+  slug: tale-dev-website-patch
+- name: Website
+  property_count: 15
+  slug: tale-dev-website
+- name: WebsiteSearchResults
+  property_count: 2
+  slug: tale-dev-website-search-results
 jsonld:
 - class_count: 68
   name: Tale Dev Context
@@ -328,24 +460,24 @@ modified: '2026-10-09'
 name: Tale
 nav: Providers
 network: true
-overview: 'Tale publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Automations API, Browser sessions API, and 15 more. Tagged areas include Company, Artificial Intelligence, Agents, Automation, and Knowledge Management.
+overview: 'Tale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Agents API, Automations API, Browser sessions API, and 15 more. Tagged areas include Company, Artificial Intelligence, Agents, Automation, and Knowledge Management.
 
 
   The Tale catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tale''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, and 24 more developer resources.'
+  Tale''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, and 28 more developer resources.'
 plans:
-- name: Tale Dev Plans Pricing
+- name: Tale Plans Pricing
   plan_count: 2
   slug: tale-dev-plans-pricing
-- name: Tale Dev Price Estimates
+- name: Tale Price Estimates
   plan_count: 0
   slug: tale-dev-price-estimates
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 6
-  name: Tale Dev Rate Limits
+  name: Tale Rate Limits
   slug: tale-dev-rate-limits
 rules:
 - authorship: generated
@@ -362,23 +494,40 @@ rules:
   slug: tale-dev-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 8.18
+      facet: upsert
+      mean: 7.06
+      score: 88.9
+      weight: 0.1
+    base: 53.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.96
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 64.2
-    developer_ergonomics: 28.0
+    developer_ergonomics: 42.3
     discoverability: 68.3
-    operational_transparency: 46.1
-  previous_composite: 63.3
+    operational_transparency: 54.8
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,21 +543,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 88.9
 screenshot: https://apis.io/screenshots/tale-dev/tale-dev-2026-10-11T130636.png
 security:
 - kind: authentication
-  name: Tale Dev Authentication
+  name: Tale Authentication
   slug: tale-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tale Dev Domain Security
+  name: Tale Domain Security
   slug: tale-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

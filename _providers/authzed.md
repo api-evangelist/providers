@@ -21,27 +21,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
+    auth_clarity: served
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -58,26 +62,111 @@ apis:
   baseurl_source: declared
   description: Experimental and preview endpoints subject to change
   name: Authzed Experimental API
+  phrasing_intents:
+  - id: ExperimentalService_ExperimentalCountRelationships
+    intent: Count relationships in an object namespace
+    question: How many relationships exist for one object type?
+  - id: ExperimentalService_ExperimentalDiffSchema
+    intent: Compare two schema versions (deprecated)
+    question: How do I compare two schema versions with the deprecated diff call?
+  - id: ExperimentalService_BulkCheckPermission
+    intent: Check permissions in bulk (deprecated)
+    question: Can I check whether many users have a permission in one call?
+  - id: ExperimentalService_ExperimentalComputablePermissions
+    intent: List computable permissions (deprecated)
+    question: Which permissions can be computed for a relation?
+  - id: ExperimentalService_ExperimentalDependentRelations
+    intent: List relations that depend on a permission (deprecated)
+    question: Which relations depend on a given permission?
+  - id: ExperimentalService_ExperimentalReflectSchema
+    intent: Reflect on the schema (deprecated)
+    question: Can I reflect on the schema with the deprecated call?
+  - id: ExperimentalService_ExperimentalRegisterRelationshipCounter
+    intent: Register a relationship counter
+    question: How do I register a counter to count relationships?
+  - id: ExperimentalService_BulkExportRelationships
+    intent: Export relationships in bulk (deprecated)
+    question: Can I export relationships in bulk with the deprecated call?
+  phrasing_ops: 10
   slug: authzed-experimental-api
 - baseURL: https://grpc.authzed.com
   baseurl_source: declared
   description: Check, expand, and lookup permissions on resources and subjects
   name: Authzed Permissions API
+  phrasing_intents:
+  - id: PermissionsService_CheckPermission
+    intent: Check whether a subject has a permission on a resource
+    question: Can I check whether a given user has edit access to a document?
+  - id: PermissionsService_CheckBulkPermissions
+    intent: Check several permissions in one request
+    question: Can I check many permissions for a subject against a resource in a single call?
+  - id: PermissionsService_ExpandPermissionTree
+    intent: Expand a resource's permission tree
+    question: Who or what ultimately grants a subject a given permission on a resource?
+  - id: PermissionsService_LookupResources
+    intent: Find resources a subject can access
+    question: Which documents can a given user read?
+  - id: PermissionsService_LookupSubjects
+    intent: Find subjects with a permission on a resource
+    question: Who has a given permission on a resource?
+  phrasing_ops: 5
   slug: authzed-permissions-api
 - baseURL: https://grpc.authzed.com
   baseurl_source: declared
   description: Read, write, delete, and bulk import/export relationship tuples
   name: Authzed Relationships API
+  phrasing_intents:
+  - id: PermissionsService_DeleteRelationships
+    intent: Delete relationships matching a filter
+    question: How do I remove a whole class of relationships from SpiceDB?
+  - id: PermissionsService_ExportBulkRelationships
+    intent: Export relationships in bulk
+    question: How do I export every relationship matching a filter?
+  - id: PermissionsService_ImportBulkRelationships
+    intent: Import a large batch of relationships
+    question: How do I load a big batch of relationships into SpiceDB?
+  - id: PermissionsService_ReadRelationships
+    intent: Read relationships matching a filter
+    question: How do I read the relationships that grant a permission?
+  - id: PermissionsService_WriteRelationships
+    intent: Write or delete relationships atomically
+    question: How do I add and remove relationships in one atomic transaction?
+  phrasing_ops: 5
   slug: authzed-relationships-api
 - baseURL: https://grpc.authzed.com
   baseurl_source: declared
   description: Manage SpiceDB schema definitions, diff schemas, and reflect schema metadata
   name: Authzed Schema API
+  phrasing_intents:
+  - id: SchemaService_DiffSchema
+    intent: Compare a schema with the current one
+    question: How do I see what changed between my schema and the one currently loaded?
+  - id: SchemaService_ComputablePermissions
+    intent: List permissions computed from a relation
+    question: Which permissions are computed from a given relation?
+  - id: SchemaService_DependentRelations
+    intent: List relations that depend on a permission
+    question: Which relations depend on a particular permission?
+  - id: SchemaService_ReadSchema
+    intent: Read the current permission schema
+    question: What object definitions are in my current permission schema?
+  - id: SchemaService_ReflectSchema
+    intent: Reflect the current schema as an object model
+    question: Can I get a reflected object model of the current schema?
+  - id: SchemaService_WriteSchema
+    intent: Write a new permission schema
+    question: How do I overwrite the current permission schema?
+  phrasing_ops: 6
   slug: authzed-schema-api
 - baseURL: https://grpc.authzed.com
   baseurl_source: declared
   description: Stream real-time relationship change updates
   name: Authzed Watch API
+  phrasing_intents:
+  - id: WatchService_Watch
+    intent: Watch for permission changes
+    question: How do I get notified when a permission changes in SpiceDB?
+  phrasing_ops: 1
   slug: authzed-watch-api
 artifact_total: 41
 collections:
@@ -275,7 +364,7 @@ modified: '2026-06-13'
 name: Authzed
 nav: Providers
 network: true
-overview: 'Authzed publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Experimental API, Permissions API, Relationships API, and 3 more. Tagged areas include Authorization, Access Control, Permissions, Zanzibar, and SpiceDB.
+overview: 'Authzed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Experimental API, Permissions API, Relationships API, and 3 more. Tagged areas include Authorization, Access Control, Permissions, Zanzibar, and SpiceDB.
 
 
   The Authzed catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -286,7 +375,7 @@ plans:
 - name: Authzed Plans Pricing
   plan_count: 4
   slug: authzed-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Authzed Rate Limits
@@ -305,9 +394,31 @@ rules:
   slug: authzed-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: base
+      contribution: 2.11
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.4
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 66.3
     catalog_earned_first_party: 12.0
     catalog_gap: 48.8
@@ -315,16 +426,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 9.8
-    contract_quality: 51.4
+    contract_quality: 55.9
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 44.7
+    discoverability: 73.2
+    operational_transparency: 45.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 46.6
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     contracts:
@@ -337,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

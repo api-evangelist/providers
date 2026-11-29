@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Classy Org Agentic Access
+  name: Classy Agentic Access
   operation_count: 51
   slug: classy-org-agentic-access
   summary_line: 51 operations · 21 acting
@@ -193,7 +197,7 @@ description: Classy is an online fundraising platform for nonprofits - donation 
 finops:
 - has_sources: true
   method: generated
-  name: Classy Org Finops
+  name: Classy Finops
   primary_unit: ''
   service_category: Nonprofit Fundraising Software
   slug: classy-org-finops
@@ -204,7 +208,7 @@ modified: '2026-07-03'
 name: Classy
 nav: Providers
 network: true
-overview: 'Classy publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Campaigns API, Designations API, and 7 more. Tagged areas include Non-Profit, Fundraising, Donations, Peer-to-Peer, and Philanthropy.
+overview: 'Classy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Campaigns API, Designations API, and 7 more. Tagged areas include Non-Profit, Fundraising, Donations, Peer-to-Peer, and Philanthropy.
 
 
   The Classy catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -212,13 +216,13 @@ overview: 'Classy publishes 10 API contracts indexed on the [APIs.io](https://ap
 
   Classy''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Classy Org Plans Pricing
+- name: Classy Plans Pricing
   plan_count: 4
   slug: classy-org-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Classy Org Rate Limits
+  name: Classy Rate Limits
   slug: classy-org-rate-limits
 rules:
 - authorship: generated
@@ -235,7 +239,24 @@ rules:
   slug: classy-org-rules
 score:
   band: emerging
-  composite: 25.9
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.13
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -245,13 +266,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.0
+    contract_quality: 52.5
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 25.9
+    operational_transparency: 11.9
+  previous_composite: 26.1
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +285,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -274,11 +295,11 @@ score:
 screenshot: https://apis.io/screenshots/classy-org/classy-org-2026-07-25T205526.png
 security:
 - kind: authentication
-  name: Classy Org Authentication
+  name: Classy Authentication
   slug: classy-org-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Classy Org Domain Security
+  name: Classy Domain Security
   slug: classy-org-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: classy-org

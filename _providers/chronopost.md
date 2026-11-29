@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'SOAP web service. Creates shipments and skybills (labels), single and multi-parcel, with reservation and ESD (pickup) variants, routing and pickup booking/cancellation. 38 operations in the published '
@@ -121,6 +125,31 @@ common:
   title: ''
   type: X
   url: https://twitter.com/Chronopost
+- group: commercial
+  href: https://artifacts.apis.io/chronopost/terms/chronopost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chronopost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chronopost/privacy/chronopost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chronopost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chronopost/eligibility/chronopost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chronopost-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chronopost/ai-preferences/chronopost-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chronopost-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chronopost/data-license/chronopost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chronopost-data-license.yml
 created: '2026-10-13'
 description: 'Chronopost is the French express parcel and courier carrier of the La Poste group (DPDgroup), delivering business and consumer parcels across France, its overseas departments and internationally, with Pickup relay points and Shop2Shop. For business customers it publishes public SOAP web services at ws.chronopost.fr, each with a live WSDL: Shipping (label/skybill creation and pickup booking, 38 operations), Tracking (tracking, proof of delivery and cancellation, 9), QuickCost (pricing and delivery-time quotes, 6), PointRelais (relay point and agency search, 19) and Creneau (delivery-slot appointment booking, 4). Calls require a Chronopost customer account number and password.'
 layout: provider
@@ -131,26 +160,37 @@ network: true
 overview: 'Chronopost is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Shipping, Logistics, Parcel Delivery, and Express Courier.
 
 
-  Chronopost''s developer surface includes support, signup flow, pricing, engineering blog, and 11 more developer resources.'
-random_paper: 23
+  Chronopost''s developer surface includes support, signup flow, pricing, engineering blog, and 16 more developer resources.'
+random_paper: 11
 score:
-  band: emerging
-  composite: 20.4
+  band: thin
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 28.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.93
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 10.7
+    contract_quality: 28.6
+    developer_ergonomics: 14.3
     discoverability: 67.9
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -159,16 +199,17 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 26.6
+  previous_composite: 28.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

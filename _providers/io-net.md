@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: OpenAI-compatible inference API for open-source AI models hosted on io.net's decentralized GPU network. Exposes /v1/models and /v1/chat/completions over the base URL https://api.intelligence.io.soluti
@@ -206,6 +210,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://io.net/privacy
+- group: commercial
+  href: https://artifacts.apis.io/io-net/terms/io-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/io-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/io-net/privacy/io-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/io-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/io-net/eligibility/io-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/io-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/io-net/ai-preferences/io-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/io-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/io-net/data-license/io-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/io-net-data-license.yml
 created: '2026-05-25'
 description: 'io.net is a decentralized GPU network for AI compute, built on Solana, that aggregates idle consumer and data-center GPUs (NVIDIA A100, H100, H200, and Blackwell-class) into on-demand, geo-distributed compute clusters orchestrated with the Ray framework. The platform exposes a Web3-native alternative to hyperscaler GPU cloud through several developer-facing surfaces: IO Intelligence (an OpenAI-compatible inference API for 15+ open-source models including Llama 3.3 70B), IO Cloud (Container-as-a-Service and VM-as-a-Service APIs for deploying GPU containers, Ray clusters, Kubernetes clusters, and bare-metal instances), IO Agents (agent and agentic-workflow APIs), IO Explorer (a network analytics API for devices, clusters, and block rewards), IO Worker (the supplier-side onboarding stack), IO ID (the account/wallet hub), and IO Staking. Confidential Compute on Intel TDX-enabled H100/H200/B200 GPUs and a remote attestation service for Intel TDX and NVIDIA H200 confidential VMs
   round out the security surface. The IO token is an SPL token on Solana used for settlement, staking, and rewards; fiat and USDC payments are accepted and converted to IO. io.net also publishes an MCP server at mcp.io.solutions for agent-driven cluster provisioning. The platform''s tagline is "the open-source AI infrastructure platform" and its commercial pitch is AI compute at 50–70% below comparable hyperscaler rates.'
@@ -236,13 +265,29 @@ network: true
 overview: 'io.net is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, GPU, Decentralized Compute, DePIN, and Web3.
 
 
-  io.net''s developer surface includes developer portal, documentation, getting-started guide, API reference, signup flow, developer console, engineering blog, and 28 more developer resources.'
-random_paper: 12
+  io.net''s developer surface includes developer portal, documentation, getting-started guide, API reference, signup flow, developer console, engineering blog, and 33 more developer resources.'
+random_paper: 16
 score:
   band: thin
-  composite: 35.9
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: base
+      contribution: 6.94
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 30.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.02
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -250,24 +295,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 57.1
-    discoverability: 62.5
-    operational_transparency: 28.9
+    discoverability: 69.6
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.9
+  previous_composite: 38.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -276,7 +322,7 @@ score:
 screenshot: https://apis.io/screenshots/io-net/io-net-2026-06-20T183527.png
 security:
 - kind: domain-security
-  name: Io Net Domain Security
+  name: io.net Domain Security
   slug: io-net-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: io-net

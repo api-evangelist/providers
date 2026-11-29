@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted remote MCP over stateless Streamable HTTP. The canonical /mcp/v2 facade exposes eight action-routed tools — find, read, create, edit, share, message, publish, connect (1000+ external integratio
@@ -259,12 +263,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dokki-one-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/dokki-one/terms/dokki-one-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dokki-one-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dokki-one/privacy/dokki-one-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dokki-one-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/dokki-one/ai-preferences/dokki-one-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dokki-one-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dokki-one/data-license/dokki-one-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dokki-one-data-license.yml
 created: '2026-09-19'
 description: Dokki (UEVNS PTE. LTD., Singapore) is an agent-native collaboration workspace where people and AI agents share the same documents, tables, artifacts, chat and permissions. It exposes a 158-operation REST API under https://dokki.one/api/v1 (documented across ~200 public reference pages, no OpenAPI published — the one in this repo is generated from that reference), hosted remote MCP servers — the /mcp/v2 facade of eight action-routed tools plus preview_resource, and a legacy flat /api/mcp server — with OAuth 2.0 / OIDC discovery (RFC 8414, RFC 9728, dynamic client registration) served from its own .well-known, ten provider-published Agent Skills across Claude Code and Codex plugins, a public llms.txt, and a macOS desktop app. Formerly stubbed as "Brad" from an a2aregistry.org listing whose card is hosted on the third-party registry openagora.cc, not on a Dokki host.
 finops:
 - has_sources: true
   method: derived
-  name: Dokki One Finops
+  name: Dokki Finops
   primary_unit: user
   service_category: ''
   slug: dokki-one-finops
@@ -279,24 +303,24 @@ modified: '2026-09-19'
 name: Dokki
 nav: Providers
 network: true
-overview: 'Dokki publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, Collaboration API, and 6 more. Tagged areas include Collaboration, Knowledge Management, Documents, Agents, and MCP.
+overview: 'Dokki publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Agents API, Collaboration API, and 6 more. Tagged areas include Collaboration, Knowledge Management, Documents, Agents, and MCP.
 
 
   The Dokki catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dokki''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, release notes, and 30 more developer resources.'
+  Dokki''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, release notes, and 34 more developer resources.'
 plans:
-- name: Dokki One Plans Pricing
+- name: Dokki Plans Pricing
   plan_count: 7
   slug: dokki-one-plans-pricing
-- name: Dokki One Price Estimates
+- name: Dokki Price Estimates
   plan_count: 0
   slug: dokki-one-price-estimates
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Dokki One Rate Limits
+  name: Dokki Rate Limits
   slug: dokki-one-rate-limits
 rules:
 - authorship: generated
@@ -312,28 +336,45 @@ rules:
     warn: 2
   slug: dokki-one-rules
 scopes:
-- name: Dokki One Scopes
+- name: Dokki Scopes
   scope_count: 0
   slug: dokki-one-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.0
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.78
+      facet: regulatory
+      mean: 15.1
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.85
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 17.0
-    developer_ergonomics: 41.7
+    contract_quality: 19.8
+    developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -341,7 +382,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 50.9
+  previous_composite: 49.8
   provenance:
     conformance: first-party
     contracts:
@@ -356,21 +397,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/dokki-one/dokki-one-2026-10-11T103852.png
 security:
 - kind: authentication
-  name: Dokki One Authentication
+  name: Dokki Authentication
   slug: dokki-one-authentication
   summary_line: http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Dokki One Domain Security
+  name: Dokki Domain Security
   slug: dokki-one-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 10

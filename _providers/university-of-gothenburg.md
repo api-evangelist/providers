@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: 'The HAL+JSON REST API of the same repository, on the same University host. Verified live 2026-09-01: anonymous GET https://gupea.ub.gu.se/server/api returned HTTP 200 application/hal+json, 8,531 bytes'
@@ -60,23 +64,26 @@ apis:
 - description: TENANT RELATIONSHIP, recorded with no contract stored. The staff portal at medarbetarportalen.gu.se redirects to login.microsoftonline.com with Entra tenant id 0798ed31-f5b0-4935-863c-73ee2505806e and
   name: Microsoft 365 / Entra ID Tenancy (medarbetarportalen.gu.se)
   slug: microsoft-365-tenancy
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/sparv/v3
+  baseurl_source: contract
+  conformant_ops: 1
   description: '### Queries for Annotating Texts The default query for the text analysis can be sent as GET or POST requests. The latter can be useful for longer texts. In both cases the response is a JSON object con'
   name: University of Gothenburg Analysis API
   slug: university-of-gothenburg-analysis-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/metadata/v3
+  baseurl_source: contract
+  conformant_ops: 0
   description: Endpoints for managing the metadata cache
   name: University of Gothenburg Cache management API
   slug: university-of-gothenburg-cache-management-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/sparv/v3
+  baseurl_source: contract
   description: Calls for removing builds.
   name: University of Gothenburg Cleanup API
   slug: university-of-gothenburg-cleanup-api
 - baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
   baseurl_source: declared
+  conformant_ops: 1
   description: The Concordance API from University of Gothenburg — 2 operation(s) for concordance.
   name: University of Gothenburg Concordance API
   slug: university-of-gothenburg-concordance-api
@@ -90,8 +97,9 @@ apis:
   description: The Count API from University of Gothenburg — 1 operation(s) for count.
   name: University of Gothenburg Count API
   slug: university-of-gothenburg-count-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/metadata/v3
+  baseurl_source: contract
+  conformant_ops: 0
   description: Endpoints for API documentation
   name: University of Gothenburg Documentation API
   slug: university-of-gothenburg-documentation-api
@@ -100,13 +108,14 @@ apis:
   description: The Editing API from University of Gothenburg — 5 operation(s) for editing.
   name: University of Gothenburg Editing API
   slug: university-of-gothenburg-editing-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/sparv/v3
+  baseurl_source: contract
   description: File upload and download.
   name: University of Gothenburg Files API
   slug: university-of-gothenburg-files-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/sparv/v3
+  baseurl_source: contract
+  conformant_ops: 0
   description: The General API from University of Gothenburg — 2 operation(s) for general.
   name: University of Gothenburg General API
   slug: university-of-gothenburg-general-api
@@ -117,31 +126,33 @@ apis:
   slug: university-of-gothenburg-history-api
 - baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
   baseurl_source: declared
+  conformant_ops: 2
   description: The Information API from University of Gothenburg — 3 operation(s) for information.
   name: University of Gothenburg Information API
   slug: university-of-gothenburg-information-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/mink/v3
+  baseurl_source: contract
   description: Routes for managing corpus resources with Sparv.
   name: University of Gothenburg Manage Corpora API
   slug: university-of-gothenburg-manage-corpora-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/mink/v3
+  baseurl_source: contract
   description: Routes for managing lexicon resources with Karp.
   name: University of Gothenburg Manage Lexicons API
   slug: university-of-gothenburg-manage-lexicons-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/mink/v3
+  baseurl_source: contract
   description: Routes for creating, uploading, and downloading metadata resources.
   name: University of Gothenburg Manage Metadata API
   slug: university-of-gothenburg-manage-metadata-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/mink/v3
+  baseurl_source: contract
   description: Routes for listing and getting information about all resources, regardless of type.
   name: University of Gothenburg Manage Resources API
   slug: university-of-gothenburg-manage-resources-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/metadata/v3
+  baseurl_source: contract
+  conformant_ops: 4
   description: Endpoints for retrieving metadata about resources
   name: University of Gothenburg Metadata retrieval API
   slug: university-of-gothenburg-metadata-retrieval-api
@@ -180,8 +191,8 @@ apis:
   description: The Statistics API from University of Gothenburg — 6 operation(s) for statistics.
   name: University of Gothenburg Statistics API
   slug: university-of-gothenburg-statistics-api
-- baseURL: https://ws.spraakbanken.gu.se/ws/korp/v8
-  baseurl_source: declared
+- baseURL: https://ws.spraakbanken.gu.se/ws/mink/v3
+  baseurl_source: contract
   description: Routes for managing information about the authenticated user and admin mode status.
   name: University of Gothenburg User Management API
   slug: university-of-gothenburg-user-management-api
@@ -364,33 +375,38 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-gothenburg/privacy/university-of-gothenburg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-gothenburg-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Gothenburg (Göteborgs universitet) is a public research university in Sweden, founded in 1891, with roughly 37,000 students and 6,000 employees. Its programmable footprint is larger and more genuinely its own than the June 2026 profile of this repository recorded, and it is concentrated in one place: Språkbanken Text, the Swedish Language Bank''s text division at the Department of Swedish, Multilingualism, Language Technology. Språkbanken publishes SIX OpenAPI documents from a single documentation index at ws.spraakbanken.gu.se/docs — Korp (corpus concordance search over 1,133 corpora), Karp v7 and Karp search v1 (lexical resources), Mink (upload, annotate and publish your own corpus), Sparv (the annotation pipeline as a job service) and the Språkbanken Text Metadata API (a 1,499-resource catalogue with BibTeX export). All six run on University of Gothenburg hosts, carry sb-info@svenska.gu.se as contact, and answered anonymous requests with HTTP 200 on 2026-09-01.
   The Gothenburg University Library separately operates GUPEA on DSpace 8.3, exposing both an OAI-PMH 2.0 harvesting endpoint (fourteen metadata formats, including the Swedish national uppsok thesis profile) and a HAL+JSON REST API on gupea.ub.gu.se. The University also runs its own Shibboleth SAML 2.0 identity provider, published as machine-readable metadata through SWAMID and eduGAIN. What is thin here is PRODUCT, not surface. There is no central developer portal, no API programme, no changelog, no status page, no rate-limit signal, no support channel and no documented credential-issuance route for any of the write surfaces. Five of the six contracts declare a security scheme and not one explains how to obtain a credential; two of them publish relative servers[] and no contact at all. This is a research unit''s engineering that happens to be excellent, published without any of the institutional scaffolding that would make it findable. Everything else that looks like a University of Gothenburg
   API is a relationship rather than a contract — DOI registration with DataCite through the Swedish National Data Service and with Crossref directly, a Microsoft Entra tenancy on medarbetarportalen.gu.se — and those are recorded here with x-operator and no vendor contract stored.'
 examples:
 - key_count: 6
-  name: University Of Gothenburg Gupea Dspace Rest Root Example
+  name: University of Gothenburg Gupea Dspace Rest Root Example
   slug: university-of-gothenburg-gupea-dspace-rest-root-example
 - key_count: 4
-  name: University Of Gothenburg Karp Search Config Example
+  name: University of Gothenburg Karp Search Config Example
   slug: university-of-gothenburg-karp-search-config-example
 - key_count: 6
-  name: University Of Gothenburg Korp Info Example
+  name: University of Gothenburg Korp Info Example
   slug: university-of-gothenburg-korp-info-example
 - key_count: 3
-  name: University Of Gothenburg Metadata List Ids Example
+  name: University of Gothenburg Metadata List Ids Example
   slug: university-of-gothenburg-metadata-list-ids-example
 - key_count: 7
-  name: University Of Gothenburg Mink Info Example
+  name: University of Gothenburg Mink Info Example
   slug: university-of-gothenburg-mink-info-example
 - key_count: 2
-  name: University Of Gothenburg Sparv Ping Example
+  name: University of Gothenburg Sparv Ping Example
   slug: university-of-gothenburg-sparv-ping-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Gothenburg Finops
+  name: University of Gothenburg Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-gothenburg-finops
@@ -417,21 +433,21 @@ modified: '2026-09-16'
 name: University of Gothenburg
 nav: Providers
 network: true
-overview: 'University of Gothenburg publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, Cache management API, Cleanup API, and 30 more. Tagged areas include University, Higher Education, Education, Sweden, and Research.
+overview: 'University of Gothenburg publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Analysis API, Cache management API, Cleanup API, and 30 more. Tagged areas include University, Higher Education, Education, Sweden, and Research.
 
 
   The University of Gothenburg catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  University of Gothenburg''s developer surface includes API reference, documentation, GitHub presence, support, code examples, authentication, and 31 more developer resources.'
+  University of Gothenburg''s developer surface includes API reference, documentation, GitHub presence, support, code examples, authentication, and 32 more developer resources.'
 plans:
-- name: University Of Gothenburg Plans Pricing
+- name: University of Gothenburg Plans Pricing
   plan_count: 2
   slug: university-of-gothenburg-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: University Of Gothenburg Rate Limits
+  name: University of Gothenburg Rate Limits
   slug: university-of-gothenburg-rate-limits
 rules:
 - authorship: generated
@@ -446,15 +462,32 @@ rules:
     warn: 5
   slug: university-of-gothenburg-rules
 scopes:
-- name: University Of Gothenburg Scopes
+- name: University of Gothenburg Scopes
   scope_count: 0
   slug: university-of-gothenburg-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 39.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 5.0
     catalog_gap: 58.0
@@ -462,12 +495,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 40.9
-    contract_quality: 56.6
+    contract_quality: 62.1
     developer_ergonomics: 33.3
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -476,7 +509,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 41.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     conformance: first-party
     contracts:
@@ -489,9 +528,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -499,11 +538,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-gothenburg/university-of-gothenburg-2026-06-20T200152.png
 security:
 - kind: authentication
-  name: University Of Gothenburg Authentication
+  name: University of Gothenburg Authentication
   slug: university-of-gothenburg-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Gothenburg Domain Security
+  name: University of Gothenburg Domain Security
   slug: university-of-gothenburg-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: university-of-gothenburg

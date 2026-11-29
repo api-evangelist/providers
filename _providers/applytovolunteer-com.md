@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-06'
+  score: 53.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Applytovolunteer Com Agentic Access
+  name: ApplyToVolunteer Agentic Access
   operation_count: 26
   slug: applytovolunteer-com-agentic-access
   summary_line: 26 operations · 14 acting
@@ -76,6 +80,7 @@ apis:
   slug: applytovolunteer-com-forms-api
 - baseURL: https://applytovolunteer.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Me API from ApplyToVolunteer — 1 operation(s) for me.
   name: ApplyToVolunteer Me API
   slug: applytovolunteer-com-me-api
@@ -218,6 +223,21 @@ common:
   title: ''
   type: Support
   url: mailto:help@apply2volunteer.com
+- group: commercial
+  href: https://artifacts.apis.io/applytovolunteer-com/terms/applytovolunteer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/applytovolunteer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/applytovolunteer-com/privacy/applytovolunteer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/applytovolunteer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/applytovolunteer-com/eligibility/applytovolunteer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/applytovolunteer-com-eligibility.yml
 created: '2026-11-01'
 description: ApplyToVolunteer provides a platform that transforms existing PDF volunteer application forms into short, mobile‑friendly online forms. Users can upload their current forms, customize questions, and publish them as hosted forms or embed them on their own websites, enabling volunteers to apply easily from their phones. The service includes free tools such as a form grader and PDF‑to‑online converter, with paid plans announced for future features. It aims to streamline volunteer recruitment for organizations by reducing paperwork and improving the applicant experience.
 jsonld:
@@ -230,17 +250,17 @@ modified: '2026-11-01'
 name: ApplyToVolunteer
 nav: Providers
 network: true
-overview: 'ApplyToVolunteer publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Auth API, Conversions API, and 5 more. Tagged areas include Volunteer, Forms, Software-as-a-Service, Non-Profit, and Platform.
+overview: 'ApplyToVolunteer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Applications API, Auth API, Conversions API, and 5 more. Tagged areas include Volunteer, Forms, Software-as-a-Service, Non-Profit, and Platform.
 
 
   The ApplyToVolunteer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ApplyToVolunteer''s developer surface includes authentication, documentation, API reference, pricing, support, and 22 more developer resources.'
-random_paper: 1
+  ApplyToVolunteer''s developer surface includes authentication, documentation, API reference, pricing, support, and 25 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Applytovolunteer Com Rate Limits
+  name: ApplyToVolunteer Rate Limits
   slug: applytovolunteer-com-rate-limits
 rules:
 - authorship: generated
@@ -256,29 +276,52 @@ rules:
     warn: 6
   slug: applytovolunteer-com-rules
 scopes:
-- name: Applytovolunteer Com Scopes
+- name: ApplyToVolunteer Scopes
   scope_count: 4
   slug: applytovolunteer-com-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 52.1
-    developer_ergonomics: 26.8
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 43.0
+    contract_quality: 58.7
+    developer_ergonomics: 35.1
+    discoverability: 80.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,25 +337,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Applytovolunteer Com Authentication
+  name: ApplyToVolunteer Authentication
   slug: applytovolunteer-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Applytovolunteer Com Domain Security
+  name: ApplyToVolunteer Domain Security
   slug: applytovolunteer-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Applytovolunteer Com Vulnerability Disclosure
+  name: ApplyToVolunteer Vulnerability Disclosure
   slug: applytovolunteer-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

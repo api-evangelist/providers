@@ -17,18 +17,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1616
+  human_in_the_loop: 33
+  name: Cisco Catalyst SD-WAN Agentic Access
+  operation_count: 4163
+  slug: cisco-catalyst-sdwan-agentic-access
+  summary_line: 4163 operations · 1616 acting · 33 human-in-the-loop
 api_count: 13
 apis:
 - baseURL: https://{sdwan-manager-host}:8443/dataservice
@@ -144,11 +155,6 @@ apis:
   slug: cisco-catalyst-sdwan-configuration-cloud-on-ramp-saas-api
 - baseURL: https://{sdwan-manager-host}:8443/dataservice
   baseurl_source: declared
-  description: The Configuration - CloudExpress API from Cisco Catalyst SD-WAN — 13 operation(s) for configuration - cloudexpress.
-  name: Cisco Catalyst SD-WAN Configuration - CloudExpress API
-  slug: cisco-catalyst-sdwan-configuration-cloudexpress-api
-- baseURL: https://{sdwan-manager-host}:8443/dataservice
-  baseurl_source: declared
   description: The Configuration - Configuration Group API from Cisco Catalyst SD-WAN — 8 operation(s) for configuration - configuration group.
   name: Cisco Catalyst SD-WAN Configuration - Configuration Group API
   slug: cisco-catalyst-sdwan-configuration-configuration-group-api
@@ -229,11 +235,6 @@ apis:
   slug: cisco-catalyst-sdwan-configuration-feature-profile-sd-routing-api
 - baseURL: https://{sdwan-manager-host}:8443/dataservice
   baseurl_source: declared
-  description: The Configuration - Feature Profile (SDWAN) API from Cisco Catalyst SD-WAN — 271 operation(s) for configuration - feature profile (sdwan).
-  name: Cisco Catalyst SD-WAN Configuration - Feature Profile (SDWAN) API
-  slug: cisco-catalyst-sdwan-configuration-feature-profile-sdwan-api
-- baseURL: https://{sdwan-manager-host}:8443/dataservice
-  baseurl_source: declared
   description: The Configuration - FQDN List Builder API from Cisco Catalyst SD-WAN — 5 operation(s) for configuration - fqdn list builder.
   name: Cisco Catalyst SD-WAN Configuration - FQDN List Builder API
   slug: cisco-catalyst-sdwan-configuration-fqdn-list-builder-api
@@ -242,11 +243,6 @@ apis:
   description: The Configuration - General Template API from Cisco Catalyst SD-WAN — 17 operation(s) for configuration - general template.
   name: Cisco Catalyst SD-WAN Configuration - General Template API
   slug: cisco-catalyst-sdwan-configuration-general-template-api
-- baseURL: https://{sdwan-manager-host}:8443/dataservice
-  baseurl_source: declared
-  description: The Configuration - Ise Server API from Cisco Catalyst SD-WAN — 14 operation(s) for configuration - ise server.
-  name: Cisco Catalyst SD-WAN Configuration - Ise Server API
-  slug: cisco-catalyst-sdwan-configuration-ise-server-api
 - baseURL: https://{sdwan-manager-host}:8443/dataservice
   baseurl_source: declared
   description: The Configuration - Maintenance window flag API from Cisco Catalyst SD-WAN — 1 operation(s) for configuration - maintenance window flag.
@@ -717,11 +713,6 @@ apis:
   description: The Configuration - Template Master API from Cisco Catalyst SD-WAN — 11 operation(s) for configuration - template master.
   name: Cisco Catalyst SD-WAN Configuration - Template Master API
   slug: cisco-catalyst-sdwan-configuration-template-master-api
-- baseURL: https://{sdwan-manager-host}:8443/dataservice
-  baseurl_source: declared
-  description: The Configuration - Topology API from Cisco Catalyst SD-WAN — 5 operation(s) for configuration - topology.
-  name: Cisco Catalyst SD-WAN Configuration - Topology API
-  slug: cisco-catalyst-sdwan-configuration-topology-api
 - baseURL: https://{sdwan-manager-host}:8443/dataservice
   baseurl_source: declared
   description: The Configuration - vEdge Template Policy API from Cisco Catalyst SD-WAN — 6 operation(s) for configuration - vedge template policy.
@@ -1949,15 +1940,70 @@ apis:
   slug: cisco-catalyst-sdwan-workflows-controllers-upgrade-api
 - baseURL: https://{sdwan-manager-host}:8443/dataservice
   baseurl_source: declared
+  description: The Configuration - CloudExpress API from Cisco Catalyst SD-WAN — 13 operation(s) for configuration - cloudexpress.
+  name: Cisco Catalyst SD-WAN Configuration - CloudExpress API
+  slug: cisco-catalyst-sdwan-configuration-cloudexpress-api
+- baseURL: https://{sdwan-manager-host}:8443/dataservice
+  baseurl_source: declared
+  description: The Configuration - Feature Profile (SDWAN) API from Cisco Catalyst SD-WAN — 271 operation(s) for configuration - feature profile (sdwan).
+  name: Cisco Catalyst SD-WAN Configuration - Feature Profile (SDWAN) API
+  slug: cisco-catalyst-sdwan-configuration-feature-profile-sdwan-api
+- baseURL: https://{sdwan-manager-host}:8443/dataservice
+  baseurl_source: declared
+  description: The Configuration - Ise Server API from Cisco Catalyst SD-WAN — 14 operation(s) for configuration - ise server.
+  name: Cisco Catalyst SD-WAN Configuration - Ise Server API
+  slug: cisco-catalyst-sdwan-configuration-ise-server-api
+- baseURL: https://{sdwan-manager-host}:8443/dataservice
+  baseurl_source: declared
+  description: The Configuration - Topology API from Cisco Catalyst SD-WAN — 5 operation(s) for configuration - topology.
+  name: Cisco Catalyst SD-WAN Configuration - Topology API
+  slug: cisco-catalyst-sdwan-configuration-topology-api
+- baseURL: https://{sdwan-manager-host}:8443/dataservice
+  baseurl_source: declared
   description: The Resourcepool API from Cisco Catalyst SD-WAN — 1 operation(s) for resourcepool.
   name: Cisco Catalyst SD-WAN Resourcepool API
   slug: cisco-catalyst-sdwan-resourcepool-api
-artifact_total: 397
+artifact_total: 407
 asyncapis:
 - description: ''
   name: Cisco Catalyst Sdwan Webhooks
   slug: cisco-catalyst-sdwan-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/agentic-access/cisco-catalyst-sdwan-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/cisco-catalyst-sdwan-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/finops/cisco-catalyst-sdwan-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/cisco-catalyst-sdwan-finops.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/rules/cisco-catalyst-sdwan-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-catalyst-sdwan-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/vocabulary/cisco-catalyst-sdwan-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-catalyst-sdwan-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/scopes/cisco-catalyst-sdwan-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/cisco-catalyst-sdwan-scopes.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/hosts/cisco-catalyst-sdwan-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-catalyst-sdwan-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/vendors/cisco-catalyst-sdwan-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-catalyst-sdwan-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -2178,10 +2224,6 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/cisco-catalyst-sdwan-sandbox.yml
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://devnetsandbox.cisco.com/RM/Diagram/Index/ed2c839d-621e-4c55-b176-db2457baf4c8?diagramType=Topology
 - group: agent
   href: https://artifacts.apis.io/cisco-catalyst-sdwan/mcp/cisco-catalyst-sdwan-mcp.yml
   title: ''
@@ -2233,18 +2275,53 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/CiscoDevNet/sastre
+- group: commercial
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/terms/cisco-catalyst-sdwan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-catalyst-sdwan-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/cisco-catalyst-sdwan/deprecation/cisco-catalyst-sdwan-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cisco-catalyst-sdwan-deprecation-policy.yml
 created: '2026-08-19'
 description: 'Cisco Catalyst SD-WAN, built on the Viptela platform Cisco acquired in 2017, is Cisco''s wide-area network overlay: centralized policy, application-aware routing, and secure transport across MPLS, broadband and LTE. Its controller — SD-WAN Manager, formerly vManage — exposes a REST API of 4,138 published operations across 2,841 paths, documented on Cisco DevNet as thirteen OpenAPI 3.1.0 documents at release 26.1.0. The controller is customer-operated, so the base URL is each customer''s own instance at https://<sdwan-manager-host>:8443/dataservice — but the specification itself is public and anonymously fetchable from the DevNet documentation CDN, and is harvested verbatim here. Authentication is a JWT bearer token (20.18.1+) or a legacy JSESSIONID session, plus an X-XSRF-TOKEN header on writes; authorization is role-based, with every operation declaring the SD-WAN Manager permission it needs. The ecosystem includes a Terraform provider, three Ansible collections, the catalystwan
   Python SDK, the Sastre CLI and two community MCP servers published in the CiscoDevNet GitHub organization.'
 finops:
 - has_sources: true
   method: derived
-  name: Cisco Catalyst Sdwan Finops
+  name: Cisco Catalyst SD-WAN Finops
   primary_unit: ''
   service_category: ''
   slug: cisco-catalyst-sdwan-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cisco.png
+json_schemas:
+- name: DBQueryRuleObject
+  property_count: 0
+  slug: cisco-catalyst-sdwan-dbquery-rule-object
+- name: DeviceHealthDetails
+  property_count: 0
+  slug: cisco-catalyst-sdwan-device-health-details
+- name: OnDemandSchedule
+  property_count: 0
+  slug: cisco-catalyst-sdwan-on-demand-schedule
+- name: OneTimeSchedule
+  property_count: 0
+  slug: cisco-catalyst-sdwan-one-time-schedule
+- name: ReoccurDailySchedule
+  property_count: 0
+  slug: cisco-catalyst-sdwan-reoccur-daily-schedule
+- name: ReoccurMonthlySchedule
+  property_count: 0
+  slug: cisco-catalyst-sdwan-reoccur-monthly-schedule
+- name: ReoccurWeeklySchedule
+  property_count: 0
+  slug: cisco-catalyst-sdwan-reoccur-weekly-schedule
+- name: ScheduleConfig
+  property_count: 0
+  slug: cisco-catalyst-sdwan-schedule-config
 layout: provider
 mcp_servers:
 - description: ''
@@ -2254,60 +2331,78 @@ modified: '2026-08-19'
 name: Cisco Catalyst SD-WAN
 nav: Providers
 network: true
-overview: 'Cisco Catalyst SD-WAN publishes 382 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration - Audit Log API, Administration - User and Group API, CCI Authorization Service  - CCI Registration API, and 379 more. Tagged areas include SD-WAN, Networking, WAN, Automation, and Policy.
+overview: 'Cisco Catalyst SD-WAN publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 382 APIs, including Administration - Audit Log API, Administration - User and Group API, CCI Authorization Service  - CCI Registration API, and 379 more. Tagged areas include SD-WAN, Networking, WAN, Automation, and Policy.
 
 
   The Cisco Catalyst SD-WAN catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cisco Catalyst SD-WAN''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 53 more developer resources.'
+  Cisco Catalyst SD-WAN''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 61 more developer resources.'
 plans:
-- name: Cisco Catalyst Sdwan Plans Pricing
+- name: Cisco Catalyst SD-WAN Plans Pricing
   plan_count: 0
   slug: cisco-catalyst-sdwan-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 4
-  name: Cisco Catalyst Sdwan Rate Limits
+  name: Cisco Catalyst SD-WAN Rate Limits
   slug: cisco-catalyst-sdwan-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 90
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: Cisco Catalyst SD-WAN API Rules
-  rule_count: 49
+  rule_count: 54
   severity_counts:
-    error: 30
+    error: 35
     hint: 0
     info: 2
     warn: 17
   slug: cisco-catalyst-sdwan-rules
 scopes:
-- name: Cisco Catalyst Sdwan Scopes
-  scope_count: 0
+- name: Cisco Catalyst SD-WAN Scopes
+  scope_count: 543
   slug: cisco-catalyst-sdwan-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 543 scopes
 score:
   band: exemplar
-  composite: 66.7
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 58.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.84
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 56.5
+    artifact_dirs: 41
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.4
   facets:
-    access_clarity: 42.1
-    contract_governance: 18.2
-    contract_quality: 60.2
+    access_clarity: 38.3
+    contract_governance: 22.0
+    contract_quality: 62.1
     developer_ergonomics: 73.2
     discoverability: 76.7
-    operational_transparency: 76.3
-  previous_composite: 65.4
+    operational_transparency: 76.2
+  previous_composite: 66.4
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -2322,8 +2417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2331,22 +2426,22 @@ score:
 screenshot: https://apis.io/screenshots/cisco-catalyst-sdwan/cisco-catalyst-sdwan-2026-09-02T145118.png
 security:
 - kind: authentication
-  name: Cisco Catalyst Sdwan Authentication
+  name: Cisco Catalyst SD-WAN Authentication
   slug: cisco-catalyst-sdwan-authentication
   summary_line: http/apiKey · 3 schemes
 - kind: domain-security
-  name: Cisco Catalyst Sdwan Domain Security
+  name: Cisco Catalyst SD-WAN Domain Security
   slug: cisco-catalyst-sdwan-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cisco Catalyst Sdwan Vulnerability Disclosure
+  name: Cisco Catalyst SD-WAN Vulnerability Disclosure
   slug: cisco-catalyst-sdwan-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Cisco Catalyst Sdwan Trust Center
+  name: Cisco Catalyst SD-WAN Trust Center
   slug: cisco-catalyst-sdwan-trust-center
   summary_line: trust center published
-skill_count: 4
+skill_count: 5
 skills:
 - name: cisco-catalyst-sdwan-alarm-webhooks
   slug: cisco-catalyst-sdwan-alarm-webhooks
@@ -2354,6 +2449,8 @@ skills:
   slug: cisco-catalyst-sdwan-config-group-deploy
 - name: cisco-catalyst-sdwan-fabric-inventory
   slug: cisco-catalyst-sdwan-fabric-inventory
+- name: cisco-catalyst-sdwan-provider-get-sdwan-devices
+  slug: cisco-catalyst-sdwan-provider-get-sdwan-devices
 - name: cisco-catalyst-sdwan-tunnel-troubleshooting
   slug: cisco-catalyst-sdwan-tunnel-troubleshooting
 slug: cisco-catalyst-sdwan

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.4
-  scored_at: '2026-11-06'
+  score: 7.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Streamable HTTP MCP server providing search_gaps, get_top_gaps, and validate_idea operations.
@@ -120,6 +124,31 @@ common:
   title: ''
   type: Login
   url: https://www.ddmarketer.com/auth/login
+- group: commercial
+  href: https://artifacts.apis.io/ddmarketer/terms/ddmarketer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ddmarketer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ddmarketer/privacy/ddmarketer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ddmarketer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ddmarketer/eligibility/ddmarketer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ddmarketer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ddmarketer/ai-preferences/ddmarketer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ddmarketer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ddmarketer/data-license/ddmarketer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ddmarketer-data-license.yml
 created: '2026-09-28'
 description: DDMarketer provides a data-driven platform that surfaces validated SaaS opportunities derived from real customer complaints and market gaps. Users can explore weekly updated opportunity lists, access detailed gap analyses, and leverage the MCP server to query validated ideas programmatically. The service offers free tools for idea validation, a paid plan for deeper insights, and integrates with AI coding assistants to streamline product development based on proven demand.
 image: https://www.ddmarketer.com/opengraph-image?f9406f769821b2fc
@@ -132,34 +161,45 @@ modified: '2026-10-06'
 name: DDMarketer
 nav: Providers
 network: true
-overview: 'DDMarketer is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Market Research, OpportunityValidation, and AI Integration.
+overview: 'DDMarketer is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Market Research, Opportunity Validation, and AI Integration.
 
 
-  DDMarketer''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, and 12 more developer resources.'
+  DDMarketer''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, and 17 more developer resources.'
 plans:
-- name: Ddmarketer Plans Pricing
+- name: DDMarketer Plans Pricing
   plan_count: 2
   slug: ddmarketer-plans-pricing
-random_paper: 3
+random_paper: 19
 score:
   band: emerging
-  composite: 18.2
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 26.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.75
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 28.6
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 26.2
+  previous_composite: 25.7
   provenance:
     mcp: first-party
   regulatory:
@@ -167,10 +207,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -178,7 +218,7 @@ score:
 screenshot: https://apis.io/screenshots/ddmarketer/ddmarketer-2026-10-11T103615.png
 security:
 - kind: domain-security
-  name: Ddmarketer Domain Security
+  name: DDMarketer Domain Security
   slug: ddmarketer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ddmarketer
@@ -186,7 +226,7 @@ tags:
 - Company
 - Software-as-a-Service
 - Market Research
-- OpportunityValidation
+- Opportunity Validation
 - AI Integration
 website: https://www.ddmarketer.com/
 ---

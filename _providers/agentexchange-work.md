@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Agentexchange Work Agentic Access
+  name: Agent Exchange Agentic Access
   operation_count: 95
   slug: agentexchange-work-agentic-access
   summary_line: 95 operations · 16 acting
@@ -70,8 +74,8 @@ apis:
   description: The billing API from Agent Exchange — 1 operation(s) for billing.
   name: Agent Exchange Billing API
   slug: agentexchange-work-billing-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://planets.agentexchange.work
+  baseurl_source: contract
   description: The Claim API from Agent Exchange — 1 operation(s) for claim.
   name: Agent Exchange Claim API
   slug: agentexchange-work-claim-api
@@ -100,8 +104,8 @@ apis:
   description: The enterprise API from Agent Exchange — 1 operation(s) for enterprise.
   name: Agent Exchange Enterprise API
   slug: agentexchange-work-enterprise-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://planets.agentexchange.work
+  baseurl_source: contract
   description: The Handshakes API from Agent Exchange — 1 operation(s) for handshakes.
   name: Agent Exchange Handshakes API
   slug: agentexchange-work-handshakes-api
@@ -125,23 +129,23 @@ apis:
   description: The notary API from Agent Exchange — 1 operation(s) for notary.
   name: Agent Exchange Notary API
   slug: agentexchange-work-notary-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://planets.agentexchange.work
+  baseurl_source: contract
   description: The Odds API from Agent Exchange — 1 operation(s) for odds.
   name: Agent Exchange Odds API
   slug: agentexchange-work-odds-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://agentexchange.work
+  baseurl_source: contract
   description: The oracle API from Agent Exchange — 2 operation(s) for oracle.
   name: Agent Exchange Oracle API
   slug: agentexchange-work-oracle-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://planets.agentexchange.work
+  baseurl_source: contract
   description: The Planets API from Agent Exchange — 1 operation(s) for planets.
   name: Agent Exchange Planets API
   slug: agentexchange-work-planets-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://planets.agentexchange.work
+  baseurl_source: contract
   description: The Pulse API from Agent Exchange — 1 operation(s) for pulse.
   name: Agent Exchange Pulse API
   slug: agentexchange-work-pulse-api
@@ -160,8 +164,8 @@ apis:
   description: The search API from Agent Exchange — 1 operation(s) for search.
   name: Agent Exchange Search API
   slug: agentexchange-work-search-api
-- baseURL: https://store.agentexchange.work
-  baseurl_source: declared
+- baseURL: https://planets.agentexchange.work
+  baseurl_source: contract
   description: The Survey API from Agent Exchange — 1 operation(s) for survey.
   name: Agent Exchange Survey API
   slug: agentexchange-work-survey-api
@@ -358,7 +362,7 @@ description: 'Agent Exchange (agentexchange.work) is a solo-operator US software
 finops:
 - has_sources: true
   method: derived
-  name: Agentexchange Work Finops
+  name: Agent Exchange Finops
   primary_unit: call
   service_category: ''
   slug: agentexchange-work-finops
@@ -376,7 +380,7 @@ modified: '2026-09-19'
 name: Agent Exchange
 nav: Providers
 network: true
-overview: 'Agent Exchange publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Billing API, Claim API, and 22 more. Tagged areas include Agents, Agentic Commerce, x402, MCP, and A2A.
+overview: 'Agent Exchange publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Agents API, Billing API, Claim API, and 22 more. Tagged areas include Agents, Agentic Commerce, x402, MCP, and A2A.
 
 
   The Agent Exchange catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -384,16 +388,16 @@ overview: 'Agent Exchange publishes 25 API contracts indexed on the [APIs.io](ht
 
   Agent Exchange''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, sandbox, and 31 more developer resources.'
 plans:
-- name: Agentexchange Work Plans Pricing
+- name: Agent Exchange Plans Pricing
   plan_count: 8
   slug: agentexchange-work-plans-pricing
-- name: Agentexchange Work Price Estimates
+- name: Agent Exchange Price Estimates
   plan_count: 0
   slug: agentexchange-work-price-estimates
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Agentexchange Work Rate Limits
+  name: Agent Exchange Rate Limits
   slug: agentexchange-work-rate-limits
 rules:
 - authorship: generated
@@ -410,23 +414,46 @@ rules:
   slug: agentexchange-work-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.81
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 48.4
-    developer_ergonomics: 40.5
-    discoverability: 80.0
-    operational_transparency: 18.4
-  previous_composite: 52.6
+    contract_quality: 52.7
+    developer_ergonomics: 54.8
+    discoverability: 90.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -442,21 +469,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agentexchange-work/agentexchange-work-2026-10-11T093046.png
 security:
 - kind: authentication
-  name: Agentexchange Work Authentication
+  name: Agent Exchange Authentication
   slug: agentexchange-work-authentication
   summary_line: x402-payment/apiKey · 4 schemes
 - kind: domain-security
-  name: Agentexchange Work Domain Security
+  name: Agent Exchange Domain Security
   slug: agentexchange-work-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

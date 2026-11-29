@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.8
-  scored_at: '2026-11-06'
+  score: 58.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Upstox operates a hosted, OAuth-protected Model Context Protocol server at https://mcp.upstox.com/mcp that gives AI assistants — Claude Desktop and the Claude web app, Claude Code, ChatGPT in Develope
@@ -212,6 +216,7 @@ apis:
   slug: upstox-login-api
 - baseURL: https://api.upstox.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Market Holidays and Timings API from Upstox — 13 operation(s) for market holidays and timings.
   name: Upstox Market Holidays and Timings API
   phrasing_intents:
@@ -470,6 +475,11 @@ asyncapis:
   slug: upstox-webhooks
 common:
 - group: other
+  href: https://artifacts.apis.io/upstox/capabilities/upstox-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/upstox-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/upstox/overlays/upstox-developer-api-overlay.yaml
   title: ''
   type: Overlay
@@ -662,6 +672,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/upstox-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/upstox/terms/upstox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upstox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upstox/privacy/upstox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upstox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upstox/compliance/upstox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/upstox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/upstox/eligibility/upstox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upstox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upstox/ai-preferences/upstox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upstox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upstox/data-license/upstox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upstox-data-license.yml
 created: '2026-09-02'
 description: Upstox is a SEBI-registered Indian retail brokerage operated by Upstox Securities Private Limited, a wholly owned subsidiary of RKSV Securities India Private Limited, serving over 1.3 crore customers across equities, futures and options, commodities, currency, mutual funds, IPOs, NCDs, fixed deposits and insurance on NSE, BSE and MCX. Its Upstox Developer API is a free, OAuth 2.0 protected REST and WebSocket suite of 101 published operations covering order placement (including V3 slicing, multi-order and GTT/trailing-stop-loss), portfolio holdings and positions, funds and margin, brokerage and charge calculation, market quotes with option greeks, historical and intraday candles, expired-instrument history, company fundamentals, IPO application, mutual funds, payouts, news and market-information analytics. Upstox also runs a hosted, OAuth-protected Model Context Protocol server at mcp.upstox.com giving AI agents read-only access to a user's holdings, orders, positions, mutual
   funds, funds and profile, and publishes an official Agent Skill and Claude plugin marketplace alongside first-party SDKs for Python, Node.js, Java, PHP and .NET.
@@ -683,18 +723,18 @@ modified: '2026-09-02'
 name: Upstox
 nav: Providers
 network: true
-overview: 'Upstox publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charge API, Events Controller V 2 API, Expired Instrument API, and 20 more. Tagged areas include Company, Financial Services, Stock Trading, Brokerage, and Market Data.
+overview: 'Upstox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Charge API, Events Controller V 2 API, Expired Instrument API, and 20 more. Tagged areas include Company, Financial Services, Stock Trading, Brokerage, and Market Data.
 
 
   The Upstox catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Upstox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
+  Upstox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Upstox Plans Pricing
   plan_count: 3
   slug: upstox-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 17
   name: Upstox Rate Limits
@@ -719,22 +759,39 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.9
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.13
+      facet: regulatory
+      mean: 20.6
+      score: 48.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 64.6
+    contract_quality: 67.0
     developer_ergonomics: 83.3
     discoverability: 75.0
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -742,7 +799,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 76.6
+  previous_composite: 78.0
   provenance:
     conformance: first-party
     contracts:
@@ -758,8 +815,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 48.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

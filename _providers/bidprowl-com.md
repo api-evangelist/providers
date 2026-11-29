@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Bidprowl Com Agentic Access
+  name: BidProwl Agentic Access
   operation_count: 12
   slug: bidprowl-com-agentic-access
   summary_line: 12 operations · 2 acting
@@ -91,7 +95,7 @@ apis:
   description: The Webhooks API from BidProwl — 2 operation(s) for webhooks.
   name: BidProwl Webhooks API
   slug: bidprowl-com-webhooks-api
-artifact_total: 23
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Bidprowl Com Webhooks
@@ -200,8 +204,36 @@ common:
   title: ''
   type: Website
   url: https://bidprowl.com/
+- group: commercial
+  href: https://artifacts.apis.io/bidprowl-com/terms/bidprowl-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bidprowl-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bidprowl-com/privacy/bidprowl-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bidprowl-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/bidprowl-com/ai-preferences/bidprowl-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bidprowl-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bidprowl-com/data-license/bidprowl-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bidprowl-com-data-license.yml
 created: '2026-11-02'
 description: BidProwl provides a searchable platform for government auction lots across the United States, aggregating data from over 27 sites including vehicles, equipment, and real estate. Users can browse, filter, and receive alerts for live auction items, view flip scores and sold prices, and access free tools to help evaluate and win government surplus auctions.
+finops:
+- has_sources: true
+  method: derived
+  name: BidProwl Finops
+  primary_unit: seat
+  service_category: ''
+  slug: bidprowl-com-finops
+  template: false
 image: https://bidprowl.com/api/og?v=2&title=Government+Surplus+Auctions+in+One+Place&subtitle=Search+GSA,+GovDeals,+GovPlanet+and+more
 json_schemas:
 - name: Listing
@@ -232,18 +264,18 @@ modified: '2026-11-02'
 name: BidProwl
 nav: Providers
 network: true
-overview: 'BidProwl publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comps API, Export API, Flip Score API, and 5 more. Tagged areas include Government, Auctions, Marketplace, Data, and Search.
+overview: 'BidProwl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Comps API, Export API, Flip Score API, and 5 more. Tagged areas include Government, Auctions, Marketplace, Data, and Search.
 
 
   The BidProwl catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BidProwl''s developer surface includes pricing, documentation, API reference, authentication, and 18 more developer resources.'
+  BidProwl''s developer surface includes pricing, documentation, API reference, authentication, and 22 more developer resources.'
 plans:
-- name: Bidprowl Com Plans Pricing
+- name: BidProwl Plans Pricing
   plan_count: 4
   slug: bidprowl-com-plans-pricing
-random_paper: 7
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -259,21 +291,40 @@ rules:
   slug: bidprowl-com-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.2
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.8
+    artifact_dirs: 32
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 70.4
-    developer_ergonomics: 26.7
-    discoverability: 66.1
-    operational_transparency: 7.9
+    contract_quality: 72.2
+    developer_ergonomics: 35.0
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,20 +340,20 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bidprowl Com Authentication
+  name: BidProwl Authentication
   slug: bidprowl-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bidprowl Com Domain Security
+  name: BidProwl Domain Security
   slug: bidprowl-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

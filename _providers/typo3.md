@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Typo3 Agentic Access
+  name: TYPO3 Agentic Access
   operation_count: 23
   slug: typo3-agentic-access
   summary_line: 23 operations · 13 acting
@@ -188,7 +192,7 @@ description: TYPO3 is an open-source enterprise PHP content management system pr
 finops:
 - has_sources: false
   method: generated
-  name: Typo3 Finops
+  name: TYPO3 Finops
   primary_unit: ''
   service_category: ''
   slug: typo3-finops
@@ -208,7 +212,7 @@ modified: '2026-09-19'
 name: TYPO3
 nav: Providers
 network: true
-overview: 'TYPO3 publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cache API, Major API, Release API, and 3 more. Tagged areas include CMS, Content Management, Enterprise, PHP, and Headless.
+overview: 'TYPO3 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Cache API, Major API, Release API, and 3 more. Tagged areas include CMS, Content Management, Enterprise, PHP, and Headless.
 
 
   The TYPO3 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -216,13 +220,13 @@ overview: 'TYPO3 publishes 6 API contracts indexed on the [APIs.io](https://apis
 
   TYPO3''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
-- name: Typo3 Plans Pricing
+- name: TYPO3 Plans Pricing
   plan_count: 3
   slug: typo3-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Typo3 Rate Limits
+  name: TYPO3 Rate Limits
   slug: typo3-rate-limits
 rules:
 - authorship: generated
@@ -239,9 +243,31 @@ rules:
   slug: typo3-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 2.9
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.55
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -249,16 +275,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 43.9
+    contract_quality: 48.5
     developer_ergonomics: 35.7
-    discoverability: 65.0
-    operational_transparency: 36.8
+    discoverability: 71.7
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 37.3
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -271,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -281,11 +307,11 @@ score:
 screenshot: https://apis.io/screenshots/typo3/typo3-2026-06-20T195907.png
 security:
 - kind: authentication
-  name: Typo3 Authentication
+  name: TYPO3 Authentication
   slug: typo3-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Typo3 Domain Security
+  name: TYPO3 Domain Security
   slug: typo3-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: typo3

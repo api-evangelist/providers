@@ -1,0 +1,169 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Interview analysis platform API providing audio transcription, speaker diarization, AI analysis, webhooks, and multi‑tenant data storage.
+  name: TheBetterHire API
+  slug: thebetterhire-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/thebetterhire-ai/plans/thebetterhire-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/thebetterhire-ai-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/thebetterhire-ai/llms/thebetterhire-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/thebetterhire-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/thebetterhire-ai/hosts/thebetterhire-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thebetterhire-ai-hosts.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.thebetterhire.ai/login
+- group: auth
+  href: https://artifacts.apis.io/thebetterhire-ai/security/thebetterhire-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/thebetterhire-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://thebetterhire.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.thebetterhire.ai/docs/connector
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.thebetterhire.ai/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.thebetterhire.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.thebetterhire.ai/terms
+created: '2026-11-26'
+description: TheBetterHire provides an AI‑powered interview intelligence platform that helps hiring teams score, compare, and debrief candidates across multiple interview rounds. It offers tools for skill‑based assessments, AI‑driven screening, and detailed analytics, enabling recruiters to make data‑driven hiring decisions while reducing bias and time‑to‑hire.
+image: https://www.thebetterhire.ai/opengraph-image?d19bf740fa3671cd
+layout: provider
+modified: '2026-11-26'
+name: TheBetterHire
+nav: Providers
+network: true
+overview: 'TheBetterHire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Hiring, Interview, and Analytics.
+
+
+  TheBetterHire''s developer surface includes documentation, pricing, and 8 more developer resources.'
+plans:
+- name: TheBetterHire Plans Pricing
+  plan_count: 1
+  slug: thebetterhire-ai-plans-pricing
+random_paper: 0
+score:
+  band: emerging
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 18.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.8
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 64.3
+    operational_transparency: 0.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: TheBetterHire Domain Security
+  slug: thebetterhire-ai-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: thebetterhire-ai
+tags:
+- Company
+- Artificial Intelligence
+- Hiring
+- Interview
+- Analytics
+- Recruiting
+website: https://thebetterhire.ai/
+---

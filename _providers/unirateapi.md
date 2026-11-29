@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.unirateapi.com
@@ -167,12 +171,32 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/UniRate-API
+- group: commercial
+  href: https://artifacts.apis.io/unirateapi/terms/unirateapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unirateapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unirateapi/privacy/unirateapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unirateapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unirateapi/eligibility/unirateapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unirateapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unirateapi/data-license/unirateapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unirateapi-data-license.yml
 created: '2026-09-16'
 description: The UniRate API provides current foreign-exchange rates, currency conversion, a list of supported currencies, and country VAT rates over a simple REST interface. Current-rate endpoints are available on a free, self-serve tier (get a key at https://unirateapi.com); historical, precious-metals and commodities endpoints require a Pro subscription. Open-source client libraries are published for Python, Node/TypeScript, Go, Rust, Ruby, PHP, Java, Swift, .NET and more, plus an official MCP server for AI agents.
 finops:
 - has_sources: true
   method: derived
-  name: Unirateapi Finops
+  name: UniRate API Finops
   primary_unit: subscription
   service_category: ''
   slug: unirateapi-finops
@@ -187,24 +211,24 @@ modified: '2026-09-16'
 name: UniRate API
 nav: Providers
 network: true
-overview: 'UniRate API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commodity API, Currency API, Historical Currency API, and 1 more. Tagged areas include Currency, Exchange Rates, Foreign Exchange, Currency Conversion, and VAT.
+overview: 'UniRate API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Commodity API, Currency API, Historical Currency API, and 1 more. Tagged areas include Currency, Exchange Rates, Foreign Exchange, Currency Conversion, and VAT.
 
 
   The UniRate API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  UniRate API''s developer surface includes authentication, CLI, developer portal, pricing, signup flow, engineering blog, and 16 more developer resources.'
+  UniRate API''s developer surface includes authentication, CLI, developer portal, pricing, signup flow, engineering blog, and 20 more developer resources.'
 plans:
-- name: Unirateapi Plans Pricing
+- name: UniRate API Plans Pricing
   plan_count: 2
   slug: unirateapi-plans-pricing
-- name: Unirateapi Price Estimates
+- name: UniRate API Price Estimates
   plan_count: 0
   slug: unirateapi-price-estimates
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Unirateapi Rate Limits
+  name: UniRate API Rate Limits
   slug: unirateapi-rate-limits
 rules:
 - authorship: generated
@@ -221,9 +245,20 @@ rules:
   slug: unirateapi-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 52.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.62
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -231,13 +266,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 56.5
     discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 52.7
+    operational_transparency: 33.3
+  previous_composite: 52.6
   provenance:
     conformance: derived
     contracts:
@@ -252,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/unirateapi/unirateapi-2026-10-11T131429.png
 security:
 - kind: authentication
-  name: Unirateapi Authentication
+  name: UniRate API Authentication
   slug: unirateapi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Unirateapi Domain Security
+  name: UniRate API Domain Security
   slug: unirateapi-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Universal Commerce Protocol (UCP) agent-commerce surface for the LINSY HOME storefront (www.linsyhome.com, Shopify shop linsy-home.myshopify.com). Agents discover the merchant profile at /.well-kn
@@ -139,6 +143,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/linsy/terms/linsy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linsy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linsy/privacy/linsy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linsy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linsy/eligibility/linsy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linsy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linsy/ai-preferences/linsy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linsy-ai-preferences.yml
 created: '2026-07-17'
 description: 'Linsy (LINSY HOME) is a direct-to-consumer modular furniture brand founded in 2007, selling True Modular sofas, sectionals, reclining couches, modular storage cabinets, replacement covers and accessories to households in the United States and other markets from U.S. warehouse fulfillment. Linsy operates two Shopify storefronts — www.linsyhome.com and linsy.com — and both expose a machine-readable agent surface: a published llms.txt/agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, an MCP endpoint for agent-driven catalog search, cart, checkout and fulfillment, and OpenID Connect discovery for Shopify customer accounts. Linsy was surfaced as a portfolio company of Hongshan.'
 image: https://www.linsyhome.com/cdn/shop/files/LINSY_HOME_LOGO.png
@@ -154,8 +178,8 @@ network: true
 overview: 'Linsy is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Furniture.
 
 
-  Linsy''s developer surface includes developer portal, signup flow, support, engineering blog, authentication, and 15 more developer resources.'
-random_paper: 7
+  Linsy''s developer surface includes developer portal, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+random_paper: 13
 scopes:
 - name: Linsy Scopes
   scope_count: 4
@@ -163,9 +187,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.2
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -173,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 23.8
+  previous_composite: 24.2
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -189,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cognizant Technology Agentic Access
+  name: Cognizant Technology Solutions Agentic Access
   operation_count: 4
   slug: cognizant-technology-agentic-access
   summary_line: 4 operations · 1 acting
@@ -265,13 +269,18 @@ common:
   title: ''
   type: Releases
   url: https://github.com/cognizant-ai-lab/neuro-san/releases
+- group: other
+  href: https://artifacts.apis.io/cognizant-technology/privacy/cognizant-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognizant-technology-privacy-policy.yml
 created: '2025-03-21'
 description: 'Cognizant Technology Solutions is a multinational information technology services and consulting company that provides digital, technology, consulting, and operations services to clients worldwide. Cognizant publishes no hosted, general-purpose commercial API and operates no developer portal - developer.cognizant.com and api.cognizant.com do not resolve. It does, however, publish a real machine-readable API contract: Cognizant AI Lab releases Neuro SAN (Neuro AI System of Agent Networks), an Apache-2.0 multi-agent orchestration framework whose agent service ships four .proto files defining two gRPC services, a generated OpenAPI 3.0.3 document the running server publishes at /api/v1/docs, and an MCP 2025-06-18 endpoint that exposes each public agent network as a callable tool. The framework is self-hosted - Cognizant ships the software and the operator runs the server - so there is no Cognizant-operated endpoint, no pricing, and no rate limit to publish. Six first-party Python
   packages are on PyPI, led by neuro-san (0.7.18 on 2026-11-03, 167 releases, actively developed). The commercial Neuro AI platform family (Neuro AI Decisioning, Neuro AI Enterprise Core, Neuro AI Engineering, Neuro AI for IT Operations) and other delivered platforms are engaged through consulting rather than self-service APIs.'
 finops:
 - has_sources: true
   method: derived
-  name: Cognizant Technology Finops
+  name: Cognizant Technology Solutions Finops
   primary_unit: ''
   service_category: ''
   slug: cognizant-technology-finops
@@ -307,15 +316,15 @@ modified: '2026-11-04'
 name: Cognizant Technology Solutions
 nav: Providers
 network: true
-overview: 'Cognizant Technology Solutions publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Agent Service API and Concierge Service API. Tagged areas include AI Platform, Consulting, Digital Transformation, IT Services, and Multi-Agent.
+overview: 'Cognizant Technology Solutions publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Agent Service API and Concierge Service API. Tagged areas include AI Platform, Consulting, Digital Transformation, IT Services, and Multi-Agent.
 
 
   The Cognizant Technology Solutions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cognizant Technology Solutions'' developer surface includes product news, engineering blog, CLI, changelog, documentation, getting-started guide, support, and 37 more developer resources.'
+  Cognizant Technology Solutions'' developer surface includes product news, engineering blog, CLI, changelog, documentation, getting-started guide, support, and 38 more developer resources.'
 plans:
-- name: Cognizant Technology Plans Pricing
+- name: Cognizant Technology Solutions Plans Pricing
   plan_count: 0
   slug: cognizant-technology-plans-pricing
 press:
@@ -334,10 +343,10 @@ press:
 - date: ''
   title: Cognizant Named Aston Martin Aramco Formula One™ ...
   url: https://www.prnewswire.com/news-releases/cognizant-named-aston-martin-aramco-formula-one-team-global-ai-services-partner-302755751.html
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Cognizant Technology Rate Limits
+  name: Cognizant Technology Solutions Rate Limits
   slug: cognizant-technology-rate-limits
 rules:
 - authorship: generated
@@ -354,23 +363,40 @@ rules:
   slug: cognizant-technology-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.46
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 43
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 50.6
+    contract_quality: 55.1
     developer_ergonomics: 51.8
-    discoverability: 72.5
-    operational_transparency: 39.5
-  previous_composite: 41.3
+    discoverability: 73.3
+    operational_transparency: 35.7
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,24 +413,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cognizant-technology/cognizant-technology-2026-06-20T174719.png
 security:
 - kind: authentication
-  name: Cognizant Technology Authentication
+  name: Cognizant Technology Solutions Authentication
   slug: cognizant-technology-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Cognizant Technology Domain Security
+  name: Cognizant Technology Solutions Domain Security
   slug: cognizant-technology-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cognizant Technology Vulnerability Disclosure
+  name: Cognizant Technology Solutions Vulnerability Disclosure
   slug: cognizant-technology-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 2

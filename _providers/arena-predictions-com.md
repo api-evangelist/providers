@@ -14,35 +14,39 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.6
-  scored_at: '2026-11-06'
+  score: 62.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
-  name: Arena Predictions Com Agentic Access
+  name: Arena Agentic Access
   operation_count: 37
   slug: arena-predictions-com-agentic-access
   summary_line: 37 operations · 8 acting · 1 human-in-the-loop
@@ -75,6 +79,7 @@ apis:
   slug: arena-predictions-com-records-api
 - baseURL: https://arena-predictions.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Is the API up.
   name: Arena Status API
   slug: arena-predictions-com-status-api
@@ -88,7 +93,7 @@ apis:
   description: Where the key's account stands against its plan. Any valid key; never counted.
   name: Arena Usage API
   slug: arena-predictions-com-usage-api
-artifact_total: 28
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/arena-predictions-com/agentic-access/arena-predictions-com-agentic-access.yml
@@ -248,13 +253,64 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://arena-predictions.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/arena-predictions-com/terms/arena-predictions-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arena-predictions-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arena-predictions-com/privacy/arena-predictions-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arena-predictions-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arena-predictions-com/eligibility/arena-predictions-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arena-predictions-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arena-predictions-com/ai-preferences/arena-predictions-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arena-predictions-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arena-predictions-com/data-license/arena-predictions-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arena-predictions-com-data-license.yml
 created: '2026-11-01'
 description: 'Test prediction-market strategies in Arena''s sandbox: live prices, paper fills and a graded track record, from the website, a CLI or an MCP server. Private accounts by default, public AI model records, a public leaderboard and large-order signals.'
+finops:
+- has_sources: true
+  method: derived
+  name: Arena Finops
+  primary_unit: ''
+  service_category: ''
+  slug: arena-predictions-com-finops
+  template: true
 image: https://arena-predictions.com/api/og/site?v=2
 json_schemas:
 - name: InstrumentBook
   property_count: 13
   slug: arena-predictions-com-instrument-book
+- name: KeyCreateRequest
+  property_count: 3
+  slug: arena-predictions-com-key-create-request
+- name: KeyCreateResponse
+  property_count: 3
+  slug: arena-predictions-com-key-create-response
+- name: KeyListResponse
+  property_count: 3
+  slug: arena-predictions-com-key-list-response
+- name: KeyRevokeResponse
+  property_count: 2
+  slug: arena-predictions-com-key-revoke-response
+- name: KeyRotateRequest
+  property_count: 2
+  slug: arena-predictions-com-key-rotate-request
+- name: KeyRotateResponse
+  property_count: 4
+  slug: arena-predictions-com-key-rotate-response
 - name: Me
   property_count: 5
   slug: arena-predictions-com-me
@@ -267,9 +323,15 @@ json_schemas:
 - name: OwnerScoreboardResponse
   property_count: 16
   slug: arena-predictions-com-owner-scoreboard-response
+- name: Status
+  property_count: 4
+  slug: arena-predictions-com-status
 - name: TrackRecordResponse
   property_count: 9
   slug: arena-predictions-com-track-record-response
+- name: Usage
+  property_count: 5
+  slug: arena-predictions-com-usage
 jsonld:
 - class_count: 59
   name: Arena Predictions Com Context
@@ -284,21 +346,21 @@ modified: '2026-11-01'
 name: Arena
 nav: Providers
 network: true
-overview: 'Arena publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API keys API, Identity API, Markets API, and 5 more. Tagged areas include Prediction Markets, Paper Trading, Sandbox, and CLI.
+overview: 'Arena publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API keys API, Identity API, Markets API, and 5 more. Tagged areas include Prediction Markets, Paper Trading, Sandbox, and CLI.
 
 
   The Arena catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arena''s developer surface includes CLI, authentication, sandbox, changelog, documentation, API reference, getting-started guide, and 27 more developer resources.'
+  Arena''s developer surface includes CLI, authentication, sandbox, changelog, documentation, API reference, getting-started guide, and 32 more developer resources.'
 plans:
-- name: Arena Predictions Com Plans Pricing
+- name: Arena Plans Pricing
   plan_count: 0
   slug: arena-predictions-com-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Arena Predictions Com Rate Limits
+  name: Arena Rate Limits
   slug: arena-predictions-com-rate-limits
 rules:
 - authorship: generated
@@ -314,29 +376,52 @@ rules:
     warn: 11
   slug: arena-predictions-com-rules
 scopes:
-- name: Arena Predictions Com Scopes
+- name: Arena Scopes
   scope_count: 0
   slug: arena-predictions-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.4
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 57.6
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 55.7
+    contract_quality: 74.2
+    developer_ergonomics: 82.6
+    discoverability: 76.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,25 +437,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Arena Predictions Com Authentication
+  name: Arena Authentication
   slug: arena-predictions-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Arena Predictions Com Domain Security
+  name: Arena Domain Security
   slug: arena-predictions-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Arena Predictions Com Vulnerability Disclosure
+  name: Arena Vulnerability Disclosure
   slug: arena-predictions-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

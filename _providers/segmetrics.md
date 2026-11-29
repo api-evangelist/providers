@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 16.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The v1 Import API lets a customer push their own data into a SegMetrics integration — contacts (with UTM attribution, geo, affiliate and custom fields), tags, orders/invoices, subscriptions, products '
@@ -53,6 +57,11 @@ apis:
   slug: segmetrics-mcp-server
 artifact_total: 11
 common:
+- group: agent
+  href: https://artifacts.apis.io/segmetrics/mcp/segmetrics-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/segmetrics-hosted-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -196,13 +205,43 @@ common:
   title: ''
   type: DomainSecurity
   url: security/segmetrics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/segmetrics/terms/segmetrics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/segmetrics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/segmetrics/privacy/segmetrics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/segmetrics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/segmetrics/compliance/segmetrics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/segmetrics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/segmetrics/eligibility/segmetrics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/segmetrics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/segmetrics/ai-preferences/segmetrics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/segmetrics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/segmetrics/data-license/segmetrics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/segmetrics-data-license.yml
 created: '2026-08-12'
 description: 'SegMetrics is a marketing attribution and revenue analytics platform for digital marketers, info-product businesses and agencies. It stitches ad clicks, opt-ins, email engagement, calls and purchases into a single contact journey so a business can see which traffic sources, campaigns and funnels actually produce revenue and lifetime value rather than just clicks. The platform connects to 100+ marketing tools (ActiveCampaign, Kit/ConvertKit, ClickFunnels, HighLevel, Drip, Ontraport, WooCommerce, Google Ads, Microsoft Advertising and more) and adds fingerprint tracking, full-LTV attribution, multi-report tables, custom dashboards and data monitors on top. Developers get three public surfaces: a v1 Import API at import.segmetrics.io for pushing contacts, tags, orders, subscriptions, products and ad performance into an integration; a Reporting API at api.segmetrics.io for saved reports, customer-journey exports and ad-hoc /v2 data queries; and a read-only hosted MCP server at app.segmetrics.io/mcp
   that exposes 11 OAuth-protected tools to Claude, ChatGPT and other MCP clients. API access is gated to the Scale tier and above.'
 finops:
 - has_sources: true
   method: derived
-  name: Segmetrics Finops
+  name: SegMetrics Finops
   primary_unit: active contacts tier
   service_category: ''
   slug: segmetrics-finops
@@ -220,24 +259,35 @@ network: true
 overview: 'SegMetrics is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Analytics, Attribution, and Marketing Analytics.
 
 
-  SegMetrics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  SegMetrics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Segmetrics Plans Pricing
+- name: SegMetrics Plans Pricing
   plan_count: 4
   slug: segmetrics-plans-pricing
-- name: Segmetrics Price Estimates
+- name: SegMetrics Price Estimates
   plan_count: 0
   slug: segmetrics-price-estimates
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Segmetrics Rate Limits
+  name: SegMetrics Rate Limits
   slug: segmetrics-rate-limits
 score:
   band: developing
-  composite: 47.5
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -245,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 51.2
-    discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 47.5
+    discoverability: 80.0
+    operational_transparency: 42.9
+  previous_composite: 47.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -265,8 +315,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -275,15 +325,15 @@ score:
 screenshot: https://apis.io/screenshots/segmetrics/segmetrics-2026-08-17T081754.png
 security:
 - kind: authentication
-  name: Segmetrics Authentication
+  name: SegMetrics Authentication
   slug: segmetrics-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Segmetrics Domain Security
+  name: SegMetrics Domain Security
   slug: segmetrics-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Segmetrics Vulnerability Disclosure
+  name: SegMetrics Vulnerability Disclosure
   slug: segmetrics-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: segmetrics

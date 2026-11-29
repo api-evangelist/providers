@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The InVision Design System Manager (DSM) API allowed teams to programmatically retrieve design tokens (colors, text styles, fonts, spacing) and icons from their DSM design system. API keys were scoped
@@ -103,7 +107,7 @@ description: InVision was a digital product design platform used by teams to bui
 finops:
 - has_sources: false
   method: generated
-  name: Invision Finops
+  name: InVision Finops
   primary_unit: ''
   service_category: ''
   slug: invision-finops
@@ -127,13 +131,13 @@ overview: 'InVision is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   InVision''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Invision Plans Pricing
+- name: InVision Plans Pricing
   plan_count: 3
   slug: invision-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Invision Rate Limits
+  name: InVision Rate Limits
   slug: invision-rate-limits
 score:
   band: minimal
@@ -155,14 +159,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/invision/invision-2026-06-20T183609.png
 security:
 - kind: domain-security
-  name: Invision Domain Security
+  name: InVision Domain Security
   slug: invision-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: invision

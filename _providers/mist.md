@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 524
   human_in_the_loop: 15
@@ -51,6 +56,7 @@ api_count: 1
 apis:
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Admin API calls can be used to create, manage or authenticate Mist administrators. To register administrators into an existing MSP account or Organization, please check: * [Invite Msp Admin](/#operati'
   name: Mist Admins API
   slug: mist-admins-api
@@ -81,16 +87,19 @@ apis:
   slug: mist-admins-recover-password-api
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: API Calls to retrieve constant values that can be used in different parts of the configuration
   name: Mist Constants Definitions API
   slug: mist-constants-definitions-api
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: API Calls to retrieve the definitions of the Mist events. These definitions are providing example of the Webhook payloads
   name: Mist Constants Events API
   slug: mist-constants-events-api
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: API Calls to retrieve the list of Hardware Models and their features
   name: Mist Constants Models API
   slug: mist-constants-models-api
@@ -1905,6 +1914,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mist-domain-security.yml
+- group: operate
+  href: https://artifacts.apis.io/mist/deprecation/mist-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/mist-deprecation-policy.yml
 created: '2026-07-17'
 description: Mist (Mist Systems), acquired by Juniper Networks and now Juniper Mist, is an AI-driven cloud platform for wireless, wired, and WAN networking. The Juniper Mist Cloud API is a RESTful HTTPS/JSON API organized around an Org -> Site -> Device hierarchy, giving programmatic access to configuration, inventory, client analytics (SLE), the Marvis virtual network assistant, location services, and real-time event webhooks. Mist was an early Lightspeed Venture Partners portfolio company (seed, 2014) before its Juniper acquisition.
 finops:
@@ -1921,13 +1935,13 @@ modified: '2026-09-16'
 name: Mist
 nav: Providers
 network: true
-overview: 'Mist publishes 212 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 209 more. Tagged areas include Company, Networking, Wireless, Wi-Fi, and Cloud Management.
+overview: 'Mist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 212 APIs, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 209 more. Tagged areas include Company, Networking, Wireless, Wi-Fi, and Cloud Management.
 
 
   The Mist catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mist''s developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, changelog, and 27 more developer resources.'
+  Mist''s developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, changelog, and 28 more developer resources.'
 plans:
 - name: Mist Plans Pricing
   plan_count: 8
@@ -1935,7 +1949,7 @@ plans:
 - name: Mist Price Estimates
   plan_count: 0
   slug: mist-price-estimates
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Mist Rate Limits
@@ -1955,23 +1969,40 @@ rules:
   slug: mist-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 59.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.12
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 63.3
+    contract_quality: 67.0
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 71.1
-  previous_composite: 63.5
+    operational_transparency: 71.4
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1987,9 +2018,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Law.AI MCP Server provides tools for searching lawyers, retrieving profiles, practice areas, and jurisdictions via the MCP protocol.
@@ -121,6 +125,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://law.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/law-ai/terms/law-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/law-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/law-ai/privacy/law-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/law-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/law-ai/compliance/law-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/law-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/law-ai/eligibility/law-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/law-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/law-ai/data-license/law-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/law-ai-data-license.yml
 created: '2026-10-30'
 description: Law.AI is an AI-powered lawyer directory and matching platform that helps users find trusted, bar-verified attorneys across the United States. With over 838,000 verified lawyer profiles, the service lets users search by practice area, city, and state, and provides AI-driven matching to connect clients with the most suitable legal professionals. The platform is free to use and aims to expand access to justice.
 image: https://law.ai/brand-v2/social-banner-1500x500.png
@@ -136,46 +165,57 @@ network: true
 overview: 'law-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Legal Tech, Artificial Intelligence, Law, Directory, and Marketplace.
 
 
-  law-ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 11 more developer resources.'
+  law-ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
 plans:
-- name: Law Ai Plans Pricing
+- name: law-ai Plans Pricing
   plan_count: 0
   slug: law-ai-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Law Ai Rate Limits
+  name: law-ai Rate Limits
   slug: law-ai-rate-limits
 scopes:
-- name: Law Ai Scopes
+- name: law-ai Scopes
   scope_count: 0
   slug: law-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 19.0
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 28.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.53
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
+    developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.1
+  previous_composite: 30.5
   provenance:
     conformance: unknown
     mcp: first-party
@@ -184,10 +224,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -195,15 +235,15 @@ score:
 screenshot: https://apis.io/screenshots/law-ai/law-ai-2026-11-03T134719.png
 security:
 - kind: authentication
-  name: Law Ai Authentication
+  name: law-ai Authentication
   slug: law-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Law Ai Domain Security
+  name: law-ai Domain Security
   slug: law-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Law Ai Trust Center
+  name: law-ai Trust Center
   slug: law-ai-trust-center
   summary_line: SOC 2, GDPR
 slug: law-ai

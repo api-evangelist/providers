@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,18 +41,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 306
-  human_in_the_loop: 288
+- acting_count: 362
+  human_in_the_loop: 20
   name: Frontegg Agentic Access
-  operation_count: 448
+  operation_count: 532
   slug: frontegg-agentic-access
-  summary_line: 448 operations · 306 acting · 288 human-in-the-loop
-api_count: 11
+  summary_line: 532 operations · 362 acting · 20 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://api.frontegg.com
   baseurl_source: declared
@@ -111,11 +115,6 @@ apis:
   description: The Applications Settings API from Frontegg — 13 operation(s) for applications settings.
   name: Frontegg Applications Settings API
   slug: frontegg-applications-settings-api
-- baseURL: https://api.frontegg.com/identity
-  baseurl_source: declared
-  description: The Approval Flows API from Frontegg — 6 operation(s) for approval flows.
-  name: Frontegg Approval Flows API
-  slug: frontegg-approval-flows-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Core Settings API from Frontegg — 7 operation(s) for core settings.
@@ -356,12 +355,92 @@ apis:
   description: The Users-applications Management API from Frontegg — 4 operation(s) for users-applications management.
   name: Frontegg Users-applications Management API
   slug: frontegg-users-applications-management-api
-- baseURL: https://api.frontegg.com
+- baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
-  description: The Subaccounts API from Frontegg — 7 operation(s) for subaccounts.
-  name: Frontegg Subaccounts API
-  slug: frontegg-subaccounts-api
-artifact_total: 197
+  description: The Account Hierarchy API from Frontegg, for account hierarchy.
+  name: Frontegg Account Hierarchy API
+  slug: frontegg-account-hierarchy-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Accounts Settings API from Frontegg, for accounts settings.
+  name: Frontegg Accounts Settings API
+  slug: frontegg-accounts-settings-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The API (tenant) tokens API from Frontegg, for api (tenant) tokens.
+  name: Frontegg API (tenant) tokens API
+  slug: frontegg-api-tenant-tokens-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The env-auth_other API from Frontegg, for env-auth_other.
+  name: Frontegg Env Auth Other API
+  slug: frontegg-env-auth-other-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The M2M API from Frontegg, for m2m.
+  name: Frontegg M2M API
+  slug: frontegg-m2m-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The OIDC Configurations Details API from Frontegg, for oidc configurations details.
+  name: Frontegg OIDC Configurations Details API
+  slug: frontegg-oidc-configurations-details-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Permission categories API from Frontegg, for permission categories.
+  name: Frontegg Permission categories API
+  slug: frontegg-permission-categories-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Plans (Formerly Bundles) API from Frontegg, for plans (formerly bundles).
+  name: Frontegg Plans (Formerly Bundles) API
+  slug: frontegg-plans-formerly-bundles-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The SAML Configurations Details API from Frontegg, for saml configurations details.
+  name: Frontegg SAML Configurations Details API
+  slug: frontegg-saml-configurations-details-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The SCIM Setup API from Frontegg, for scim setup.
+  name: Frontegg SCIM Setup API
+  slug: frontegg-scim-setup-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Sub-accounts API from Frontegg, for sub-accounts.
+  name: Frontegg Sub Accounts API
+  slug: frontegg-sub-accounts-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Tenants (Accounts) API from Frontegg, for tenants (accounts).
+  name: Frontegg Tenants (Accounts) API
+  slug: frontegg-tenants-accounts-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Tenants migration API from Frontegg, for tenants migration.
+  name: Frontegg Tenants migration API
+  slug: frontegg-tenants-migration-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The User management (multi-app) API from Frontegg, for user management (multi-app).
+  name: Frontegg User management (multi-app) API
+  slug: frontegg-user-management-multi-app-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The User Phone Numbers API from Frontegg, for user phone numbers.
+  name: Frontegg User Phone Numbers API
+  slug: frontegg-user-phone-numbers-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The User sources (pools) API from Frontegg, for user sources (pools).
+  name: Frontegg User sources (pools) API
+  slug: frontegg-user-sources-pools-api
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Vendor-only user management API from Frontegg, for vendor-only user management.
+  name: Frontegg Vendor-only user management API
+  slug: frontegg-vendor-only-user-management-api
+artifact_total: 212
 asyncapis:
 - description: AsyncAPI 2.6 description of Frontegg's outbound webhook surface. Frontegg signs each delivery with an `x-webhook-secret` header containing the configured signing secret, and treats any 2XX HTTP respon
   name: Frontegg Webhooks
@@ -901,7 +980,7 @@ modified: '2026-09-16'
 name: Frontegg
 nav: Providers
 network: true
-overview: 'Frontegg publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Account Invitations API, Account Invitations Settings API, and 59 more. Tagged areas include Authentication, Authorization, Identity and Access Management, CIAM, and B2B SaaS.
+overview: 'Frontegg publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including Webhooks, Account Invitations API, Account Invitations Settings API, and 74 more. Tagged areas include Authentication, Authorization, Identity and Access Management, CIAM, and B2B SaaS.
 
 
   The Frontegg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 11 Spectral governance rulesets.
@@ -912,7 +991,7 @@ plans:
 - name: Frontegg Plans Pricing
   plan_count: 2
   slug: frontegg-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 8
   name: Frontegg Rate Limits
@@ -1051,38 +1130,61 @@ rules:
   slug: frontegg-tenants-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 51.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -0.1
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 58.8
+    contract_quality: 60.3
     developer_ergonomics: 57.1
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 58.8
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     contracts:
-      callable: 17.7
+      callable: 37.2
       derived: 0
-      marker_coverage: 39.2
-      total: 148
+      marker_coverage: 25.9
+      total: 224
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -17,30 +17,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
-  name: Provecart Com Agentic Access
+  name: ProveCart Agentic Access
   operation_count: 85
   slug: provecart-com-agentic-access
   summary_line: 85 operations · 43 acting
@@ -151,7 +155,7 @@ apis:
   description: The X402 API from ProveCart — 5 operation(s) for x402.
   name: ProveCart X402 API
   slug: provecart-com-x402-api
-artifact_total: 32
+artifact_total: 54
 common:
 - group: agent
   href: https://artifacts.apis.io/provecart-com/agentic-access/provecart-com-agentic-access.yml
@@ -266,24 +270,90 @@ common:
 created: '2026-11-05'
 description: ProveCart compares what a customer asked their AI agent to order, book, or reserve against what the agent actually built, before the payment, and returns a MATCH, REVIEW, or BLOCK verdict, with a sealed evidence record for disputes. It fills the gap where no checkout, booking flow, or reservation system checks agent output against customer intent, preventing wrong orders, bookings, or reservations that cost businesses time and money.
 json_schemas:
+- name: AgentExamAnswerIn
+  property_count: 3
+  slug: provecart-com-agent-exam-answer-in
+- name: AgentExamIn
+  property_count: 2
+  slug: provecart-com-agent-exam-in
+- name: AgentExamStartIn
+  property_count: 2
+  slug: provecart-com-agent-exam-start-in
+- name: AgentRegisterIn
+  property_count: 2
+  slug: provecart-com-agent-register-in
+- name: AgentSelfTestIn
+  property_count: 1
+  slug: provecart-com-agent-self-test-in
+- name: AgentSignupIn
+  property_count: 2
+  slug: provecart-com-agent-signup-in
+- name: AiLayerIn
+  property_count: 1
+  slug: provecart-com-ai-layer-in
+- name: ApiKeyIn
+  property_count: 4
+  slug: provecart-com-api-key-in
+- name: AuthorizeIn
+  property_count: 5
+  slug: provecart-com-authorize-in
 - name: BookingMandateIn
   property_count: 25
   slug: provecart-com-booking-mandate-in
 - name: BookingVerifyIn
   property_count: 10
   slug: provecart-com-booking-verify-in
+- name: BuilderSignupIn
+  property_count: 2
+  slug: provecart-com-builder-signup-in
+- name: CaptureIn
+  property_count: 5
+  slug: provecart-com-capture-in
+- name: FailSafeIn
+  property_count: 1
+  slug: provecart-com-fail-safe-in
+- name: IntakeConfirmIn
+  property_count: 3
+  slug: provecart-com-intake-confirm-in
+- name: IntakeDraftIn
+  property_count: 3
+  slug: provecart-com-intake-draft-in
+- name: IssueIn
+  property_count: 3
+  slug: provecart-com-issue-in
 - name: MandateIn
   property_count: 18
   slug: provecart-com-mandate-in
+- name: MerchantCheckIn
+  property_count: 4
+  slug: provecart-com-merchant-check-in
+- name: MerchantCreateIn
+  property_count: 7
+  slug: provecart-com-merchant-create-in
+- name: PortalLoginIn
+  property_count: 2
+  slug: provecart-com-portal-login-in
+- name: PracticeGradeIn
+  property_count: 1
+  slug: provecart-com-practice-grade-in
 - name: ReservationMandateIn
   property_count: 18
   slug: provecart-com-reservation-mandate-in
 - name: ReservationVerifyIn
   property_count: 14
   slug: provecart-com-reservation-verify-in
+- name: SetPasswordIn
+  property_count: 2
+  slug: provecart-com-set-password-in
+- name: VerdictLinksIn
+  property_count: 1
+  slug: provecart-com-verdict-links-in
 - name: VerifyIn
   property_count: 10
   slug: provecart-com-verify-in
+- name: VoidIn
+  property_count: 1
+  slug: provecart-com-void-in
 jsonld:
 - class_count: 40
   name: Provecart Com Context
@@ -294,14 +364,14 @@ modified: '2026-11-05'
 name: ProveCart
 nav: Providers
 network: true
-overview: 'ProveCart publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agents API, Booking Mandates API, and 18 more. Tagged areas include Company, Artificial Intelligence, Verification, Commerce, and Fraud Prevention.
+overview: 'ProveCart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Admin API, Agents API, Booking Mandates API, and 18 more. Tagged areas include Company, Artificial Intelligence, Verification, Commerce, and Fraud Prevention.
 
 
   The ProveCart catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   ProveCart''s developer surface includes API reference, documentation, and 21 more developer resources.'
-random_paper: 2
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -317,7 +387,24 @@ rules:
   slug: provecart-com-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.17
   coverage:
     artifact_dirs: 19
     catalog_earned: 60.8
@@ -325,13 +412,21 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 51.9
+    contract_quality: 59.6
     developer_ergonomics: 26.2
-    discoverability: 62.5
-    operational_transparency: 10.5
+    discoverability: 87.5
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,19 +441,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Provecart Com Domain Security
+  name: ProveCart Domain Security
   slug: provecart-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Provecart Com Vulnerability Disclosure
+  name: ProveCart Vulnerability Disclosure
   slug: provecart-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: provecart-com

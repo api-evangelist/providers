@@ -4,6 +4,6 @@ layout: provider
 name: dimensional-modeling
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 9
 slug: dimensional-modeling
 ---

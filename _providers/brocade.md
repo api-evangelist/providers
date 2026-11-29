@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -123,6 +127,53 @@ collections:
   name: Brocade Fabric OS REST API
   slug: open-brocade
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.broadcom.com/products/mainframe/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.broadcom.com/products/cybersecurity/endpoint/management/it-management-suite
+- group: design
+  href: https://artifacts.apis.io/brocade/rules/brocade-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/brocade-rules.yml
+- group: design
+  href: https://artifacts.apis.io/brocade/vocabulary/brocade-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/brocade-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/brocade/conformance/brocade-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/brocade-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/brocade/hosts/brocade-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/brocade-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/brocade/integrations/brocade-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/brocade-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/brocade/vendors/brocade-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/brocade-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/brocade/packages/brocade-packages.yml
+  title: ''
+  type: Packages
+  url: packages/brocade-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.broadcom.com/
 - group: commercial
   href: https://artifacts.apis.io/brocade/plans/brocade-plans-pricing.yml
   title: ''
@@ -252,6 +303,21 @@ common:
   title: ''
   type: ChangeLog
   url: https://www.broadcom.com/support/fibre-channel-networking/eol
+- group: commercial
+  href: https://artifacts.apis.io/brocade/terms/brocade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brocade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brocade/eligibility/brocade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brocade-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/brocade/data-license/brocade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brocade-data-license.yml
 created: '2024-01-01'
 description: Brocade, now part of Broadcom, provides Fibre Channel networking solutions for storage area networks (SANs). The Brocade portfolio includes SAN switches, directors, Fabric OS software, and the SANnav management platform, all offering REST APIs for programmable management and automation of SAN infrastructure.
 finops:
@@ -268,18 +334,18 @@ modified: '2026-08-21'
 name: Brocade
 nav: Providers
 network: true
-overview: 'Brocade publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chassis API, Interfaces API, Operations API, and 9 more. Tagged areas include Data Center, Directors, Fibre Channel, Network Automation, and Networking.
+overview: 'Brocade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Chassis API, Interfaces API, Operations API, and 9 more. Tagged areas include Data Center, Directors, Fibre Channel, Network Automation, and Networking.
 
 
   The Brocade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Brocade''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, signup flow, engineering blog, and 22 more developer resources.'
+  Brocade''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, signup flow, engineering blog, and 35 more developer resources.'
 plans:
 - name: Brocade Plans Pricing
   plan_count: 3
   slug: brocade-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Brocade Rate Limits
@@ -299,39 +365,58 @@ rules:
   slug: brocade-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.94
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.5
+    artifact_dirs: 31
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.3
   facets:
-    access_clarity: 42.1
-    contract_governance: 13.6
-    contract_quality: 42.2
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 48.0
     developer_ergonomics: 64.3
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 44.5
+    discoverability: 67.9
+    operational_transparency: 57.1
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Rockwell Factorytalk Agentic Access
+  name: Rockwell FactoryTalk Agentic Access
   operation_count: 10
   slug: rockwell-factorytalk-agentic-access
   summary_line: 10 operations · 3 acting
@@ -98,6 +102,11 @@ collections:
   name: Rockwell FactoryTalk Optix REST Alarms TrendData API
   slug: open-rockwell-factorytalk-trenddata-api
 common:
+- group: other
+  href: https://artifacts.apis.io/rockwell-factorytalk/capabilities/rockwell-factorytalk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rockwell-factorytalk-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/rockwell-factorytalk/plans/rockwell-factorytalk-plans-pricing.yml
   title: ''
@@ -207,7 +216,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Rockwell Factorytalk Finops
+  name: Rockwell FactoryTalk Finops
   primary_unit: ''
   service_category: Industrial Automation Software
   slug: rockwell-factorytalk-finops
@@ -218,7 +227,7 @@ json_schemas:
   property_count: 9
   slug: rockwell-factorytalk-tag
 json_structures:
-- name: Rockwell Factorytalk Structure
+- name: Rockwell FactoryTalk Structure
   property_count: 0
   slug: rockwell-factorytalk-structure
 jsonld:
@@ -231,21 +240,21 @@ modified: '2026-09-16'
 name: Rockwell FactoryTalk
 nav: Providers
 network: true
-overview: 'Rockwell FactoryTalk publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Hub API, rockwell-factorytalk Alarms API, rockwell-factorytalk Recipes API, and 3 more. Tagged areas include Automation, Manufacturing, Cloud, and Recipes.
+overview: 'Rockwell FactoryTalk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Hub API, rockwell-factorytalk Alarms API, rockwell-factorytalk Recipes API, and 3 more. Tagged areas include Automation, Manufacturing, Cloud, and Recipes.
 
 
   The Rockwell FactoryTalk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Rockwell FactoryTalk''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 16 more developer resources.'
+  Rockwell FactoryTalk''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Rockwell Factorytalk Plans Pricing
+- name: Rockwell FactoryTalk Plans Pricing
   plan_count: 1
   slug: rockwell-factorytalk-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Rockwell Factorytalk Rate Limits
+  name: Rockwell FactoryTalk Rate Limits
   slug: rockwell-factorytalk-rate-limits
 rules:
 - authorship: generated
@@ -284,15 +293,32 @@ rules:
     warn: 5
   slug: rockwell-factorytalk-rules
 scopes:
-- name: Rockwell Factorytalk Scopes
+- name: Rockwell FactoryTalk Scopes
   scope_count: 3
   slug: rockwell-factorytalk-scopes
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.1
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -300,13 +326,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 59.6
+    contract_quality: 61.3
     developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 38.1
+    operational_transparency: 9.5
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -319,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,11 +355,11 @@ score:
 screenshot: https://apis.io/screenshots/rockwell-factorytalk/rockwell-factorytalk-2026-06-20T193201.png
 security:
 - kind: authentication
-  name: Rockwell Factorytalk Authentication
+  name: Rockwell FactoryTalk Authentication
   slug: rockwell-factorytalk-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Rockwell Factorytalk Domain Security
+  name: Rockwell FactoryTalk Domain Security
   slug: rockwell-factorytalk-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: rockwell-factorytalk

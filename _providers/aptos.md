@@ -11,33 +11,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -237,6 +242,31 @@ common:
   title: ''
   type: FinOps
   url: finops/aptos-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptos/terms/aptos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptos/privacy/aptos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptos/eligibility/aptos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aptos/ai-preferences/aptos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aptos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptos/data-license/aptos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptos-data-license.yml
 created: '2026-06-13'
 description: Aptos is a Move-based Layer 1 blockchain platform that exposes a REST API for reading on-chain state and submitting transactions, a GraphQL Indexer API for high-level queries over processed blockchain data (NFTs, objects, custom Move contracts), and a gRPC Transaction Stream for real-time and historical event feeds. Public endpoints are provided by Aptos Labs for mainnet, testnet, and devnet; enhanced rate limits are available through Geomi (formerly Aptos Labs Developer Portal).
 examples:
@@ -930,13 +960,13 @@ modified: '2026-09-16'
 name: Aptos
 nav: Providers
 network: true
-overview: 'Aptos publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Events API, and 7 more. Tagged areas include Blockchain, Web3, Move, Layer 1, and Cryptocurrency.
+overview: 'Aptos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Blocks API, Events API, and 7 more. Tagged areas include Blockchain, Web3, Move, Layer 1, and Cryptocurrency.
 
 
   The Aptos catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Aptos'' developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 17 more developer resources.'
+  Aptos'' developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Aptos Plans Pricing
   plan_count: 8
@@ -944,7 +974,7 @@ plans:
 - name: Aptos Price Estimates
   plan_count: 0
   slug: aptos-price-estimates
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Aptos Rate Limits
@@ -963,23 +993,40 @@ rules:
   slug: aptos-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.34
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 69.3
     catalog_earned_first_party: 12.0
     catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 9.8
-    contract_quality: 58.8
+    contract_quality: 65.6
     developer_ergonomics: 77.4
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 55.8
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     contracts:
@@ -992,9 +1039,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

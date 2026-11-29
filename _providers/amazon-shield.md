@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
-  human_in_the_loop: 0
+- acting_count: 31
+  human_in_the_loop: 4
   name: Amazon Shield Agentic Access
-  operation_count: 7
+  operation_count: 37
   slug: amazon-shield-agentic-access
-  summary_line: 7 operations · 6 acting
-api_count: 1
+  summary_line: 37 operations · 31 acting · 4 human-in-the-loop
+api_count: 5
 apis:
 - baseURL: https://shield.amazonaws.com
   baseurl_source: declared
@@ -73,7 +77,7 @@ apis:
   description: The Shield Resource API from Amazon Shield — 3 operation(s) for shield resource.
   name: Amazon Shield Shield Resource API
   slug: amazon-shield-resource-api
-artifact_total: 78
+artifact_total: 108
 collections:
 - collection_type: postman
   name: Amazon Shield REST Amazon Shield REST API API
@@ -121,6 +125,116 @@ collections:
   name: 'Amazon Shield REST Amazon Shield REST API #ListProtections API'
   slug: open-amazon-shield-listprotections-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/rules/amazon-shield-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-shield-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/rules/amazon-shield-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-shield-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/rules/amazon-shield-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-shield-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/vocabulary/amazon-shield-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-shield-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/data-model/amazon-shield-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-shield-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-shield/cli/amazon-shield-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-shield-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/conventions/amazon-shield-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-shield-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-shield/lifecycle/amazon-shield-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-shield-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/lifecycle/amazon-shield-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-shield-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/errors/amazon-shield-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-shield-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-shield/conformance/amazon-shield-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-shield-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-shield/llms/amazon-shield-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-shield-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-shield/well-known/amazon-shield-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-shield-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-shield/well-known/amazon-shield-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-shield-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-shield/hosts/amazon-shield-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-shield-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-shield/vendors/amazon-shield-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-shield-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-shield/packages/amazon-shield-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-shield-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-shield/packages/amazon-shield-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-shield-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-shield/plans/amazon-shield-plans-pricing.yml
   title: ''
@@ -468,10 +582,35 @@ common:
   type: Vocabulary
   url: vocabulary/amazon-shield-vocabulary.yaml
 - group: docs
-  href: https://artifacts.apis.io/amazon-shield/openapi/_original/amazon-shield-api-openapi.yml
+  href: https://artifacts.apis.io/amazon-shield/openapi/_superseded/amazon-shield-api-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/amazon-shield-api-openapi.yml
+  url: openapi/_superseded/amazon-shield-api-openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-shield/terms/amazon-shield-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-shield-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-shield/privacy/amazon-shield-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-shield-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-shield/compliance/amazon-shield-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-shield-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-shield/eligibility/amazon-shield-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-shield-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-shield/ai-preferences/amazon-shield-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-shield-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Shield is a managed Distributed Denial of Service (DDoS) protection service that safeguards applications running on AWS. It provides always-on detection and automatic inline mitigations that minimize application downtime and latency, with two tiers of protection - Shield Standard for automatic defense against common attacks and Shield Advanced for enhanced detection and 24/7 access to the DDoS Response Team.
 examples:
@@ -572,9 +711,96 @@ json_schemas:
 - name: Tag
   property_count: 2
   slug: amazon-shield-api-tag
+- name: AssociateDRTRoleRequest
+  property_count: 1
+  slug: amazon-shield-associate-drtrole-request
+- name: AssociateProactiveEngagementDetailsRequest
+  property_count: 1
+  slug: amazon-shield-associate-proactive-engagement-details-request
+- name: CreateProtectionGroupRequest
+  property_count: 6
+  slug: amazon-shield-create-protection-group-request
+- name: CreateProtectionRequest
+  property_count: 3
+  slug: amazon-shield-create-protection-request
+- name: CreateProtectionResponse
+  property_count: 1
+  slug: amazon-shield-create-protection-response
+- name: DeleteProtectionGroupRequest
+  property_count: 1
+  slug: amazon-shield-delete-protection-group-request
+- name: DescribeProtectionGroupRequest
+  property_count: 1
+  slug: amazon-shield-describe-protection-group-request
+- name: DescribeProtectionRequest
+  property_count: 2
+  slug: amazon-shield-describe-protection-request
+- name: DisableApplicationLayerAutomaticResponseRequest
+  property_count: 1
+  slug: amazon-shield-disable-application-layer-automatic-response-request
+- name: DisableApplicationLayerAutomaticResponseResponse
+  property_count: 0
+  slug: amazon-shield-disable-application-layer-automatic-response-response
+- name: EnableApplicationLayerAutomaticResponseRequest
+  property_count: 2
+  slug: amazon-shield-enable-application-layer-automatic-response-request
+- name: EnableApplicationLayerAutomaticResponseResponse
+  property_count: 0
+  slug: amazon-shield-enable-application-layer-automatic-response-response
+- name: ListAttacksRequest
+  property_count: 5
+  slug: amazon-shield-list-attacks-request
+- name: ListAttacksResponse
+  property_count: 2
+  slug: amazon-shield-list-attacks-response
+- name: ListProtectionGroupsRequest
+  property_count: 3
+  slug: amazon-shield-list-protection-groups-request
+- name: ListProtectionGroupsResponse
+  property_count: 2
+  slug: amazon-shield-list-protection-groups-response
+- name: ListProtectionsRequest
+  property_count: 3
+  slug: amazon-shield-list-protections-request
+- name: ListProtectionsResponse
+  property_count: 2
+  slug: amazon-shield-list-protections-response
+- name: ListResourcesInProtectionGroupRequest
+  property_count: 3
+  slug: amazon-shield-list-resources-in-protection-group-request
+- name: ListResourcesInProtectionGroupResponse
+  property_count: 2
+  slug: amazon-shield-list-resources-in-protection-group-response
 - name: Amazon Shield Protection
   property_count: 7
   slug: amazon-shield-protection
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-shield-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-shield-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-shield-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-shield-untag-resource-response
+- name: UpdateApplicationLayerAutomaticResponseRequest
+  property_count: 2
+  slug: amazon-shield-update-application-layer-automatic-response-request
+- name: UpdateApplicationLayerAutomaticResponseResponse
+  property_count: 0
+  slug: amazon-shield-update-application-layer-automatic-response-response
+- name: UpdateEmergencyContactSettingsRequest
+  property_count: 1
+  slug: amazon-shield-update-emergency-contact-settings-request
+- name: UpdateProtectionGroupRequest
+  property_count: 5
+  slug: amazon-shield-update-protection-group-request
+- name: UpdateSubscriptionRequest
+  property_count: 1
+  slug: amazon-shield-update-subscription-request
 json_structures:
 - name: Amazon Shield Api Attack Detail Structure
   property_count: 6
@@ -635,13 +861,13 @@ modified: '2026-09-16'
 name: Amazon Shield
 nav: Providers
 network: true
-overview: 'Amazon Shield publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Shield REST API, Shield Application Layer Automatic Response API, Shield Operations API, and 2 more. Tagged areas include Amazon Web Services, DDoS Protection, Networking, and Security.
+overview: 'Amazon Shield is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Amazon Shield REST API, Shield Application Layer Automatic Response API, Shield Operations API, and 2 more. Tagged areas include Amazon Web Services, DDoS Protection, Networking, and Security.
 
 
-  The Amazon Shield catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon Shield catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Shield''s developer surface includes authentication, developer portal, documentation, support, signup flow, code examples, and 67 more developer resources.'
+  Amazon Shield''s developer surface includes CLI, sandbox, getting-started guide, authentication, developer portal, documentation, support, and 94 more developer resources.'
 plans:
 - name: Amazon Shield Plans Pricing
   plan_count: 3
@@ -649,7 +875,7 @@ plans:
 - name: Amazon Shield Price Estimates
   plan_count: 0
   slug: amazon-shield-price-estimates
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Amazon Shield Rate Limits
@@ -667,6 +893,18 @@ rules:
     warn: 4
   slug: amazon-shield-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Shield API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-shield-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -679,39 +917,58 @@ rules:
     warn: 15
   slug: amazon-shield-spectral-rules
 score:
-  band: strong
-  composite: 59.9
+  band: exemplar
+  composite: 74.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.57
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.0
+    artifact_dirs: 45
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 67.8
-    developer_ergonomics: 48.8
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 59.0
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 84.1
+    developer_ergonomics: 70.2
+    discoverability: 82.1
+    operational_transparency: 42.9
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 5
+      marker_coverage: 83.3
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -133,6 +137,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/buildots/
+- group: other
+  href: https://artifacts.apis.io/buildots/privacy/buildots-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buildots-privacy-policy.yml
 created: '2026-05-23'
 description: Buildots is an AI-powered construction intelligence platform headquartered in Tel Aviv, Israel, with offices in London and the United States. The company combines 360-degree hardhat-mounted cameras with computer vision and machine learning models that automatically capture, locate, and classify on-site construction progress against the project BIM model and schedule, producing trade-level performance data, deviation and delay detection, and portfolio-wide analytics for general contractors, project teams, executives, and owners. Buildots reports that projects using the platform together with a performance-driven operating approach have reduced delays by up to 50%. The product family includes Buildots (the AI construction intelligence platform), Genda (workforce intelligence), and a fully managed Capture Services operation that handles routine site capture for customers. Verticals served include data centers, commercial, multifamily, healthcare, industrial, education, and airports.
   Notable customers shown on the website include Intel, Mortenson, JE Dunn, Turner, Wates, and STO. Buildots was founded in 2018 and is led by CEO and co-founder Roy Danon with co-founders Aviv Leibovici (CPO) and Yakir Sudry (CCO). Investors include Lightspeed Venture Partners, Future Energy Ventures, Viola Ventures, TLV Partners, OG Ventures, and Tencent. Buildots does not publish a public developer API, SDK, or developer portal; integrations with construction software (e.g., Procore, Autodesk Construction Cloud) are arranged directly through the company.
@@ -145,13 +154,24 @@ network: true
 overview: 'Buildots is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Construction Technology, Computer Vision, Artificial Intelligence, Machine Learning, and Construction Progress.
 
 
-  Buildots'' developer surface includes engineering blog, YouTube channel, and 21 more developer resources.'
-random_paper: 6
+  Buildots'' developer surface includes engineering blog, YouTube channel, and 22 more developer resources.'
+random_paper: 12
 score:
   band: minimal
-  composite: 6.6
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 8.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.32
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,11 +179,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -173,15 +193,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 6.6
+  previous_composite: 6.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

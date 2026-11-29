@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -262,7 +266,7 @@ modified: '2026-05-19'
 name: Sisense
 nav: Providers
 network: true
-overview: 'Sisense publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Dashboards API, Data Security API, and 5 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Models, and Embedded Analytics.
+overview: 'Sisense publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Dashboards API, Data Security API, and 5 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Models, and Embedded Analytics.
 
 
   The Sisense catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -273,7 +277,7 @@ plans:
 - name: Sisense Plans Pricing
   plan_count: 2
   slug: sisense-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Sisense Rate Limits
@@ -303,9 +307,26 @@ rules:
   slug: sisense-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 58.3
     catalog_earned_first_party: 8.0
     catalog_gap: 56.8
@@ -313,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 56.4
+    contract_quality: 63.4
     developer_ergonomics: 36.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 42.4
+    operational_transparency: 9.5
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     contracts:
@@ -333,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

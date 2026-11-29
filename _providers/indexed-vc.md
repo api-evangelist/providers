@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Indexed Vc Agentic Access
+  name: Indexed Agentic Access
   operation_count: 19
   slug: indexed-vc-agentic-access
   summary_line: 19 operations · 8 acting
@@ -63,6 +67,7 @@ apis:
   slug: indexed-vc-enrich-api
 - baseURL: https://indexed.vc/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Industries API from Indexed — 1 operation(s) for industries.
   name: Indexed Industries API
   slug: indexed-vc-industries-api
@@ -91,7 +96,7 @@ apis:
   description: The Webhooks API from Indexed — 4 operation(s) for webhooks.
   name: Indexed Webhooks API
   slug: indexed-vc-webhooks-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/indexed-vc/capabilities/indexed-vc-capability-edges.yml
@@ -192,12 +197,37 @@ common:
   title: ''
   type: Support
   url: https://indexed.vc/contact
+- group: commercial
+  href: https://artifacts.apis.io/indexed-vc/terms/indexed-vc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/indexed-vc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/indexed-vc/privacy/indexed-vc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/indexed-vc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/indexed-vc/eligibility/indexed-vc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/indexed-vc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/indexed-vc/ai-preferences/indexed-vc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/indexed-vc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/indexed-vc/data-license/indexed-vc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/indexed-vc-data-license.yml
 created: '2026-10-02'
 description: Indexed provides a private-company intelligence platform offering searchable data on companies, investors, and funding rounds. Users can look up companies by name or domain, explore detailed funding histories, investor relationships, and export data via a REST API. The service includes tiered pricing with free credits and paid plans for higher usage, API keys for authentication, and features such as bulk enrichment, webhooks, and scheduled exports.
 finops:
 - has_sources: true
   method: derived
-  name: Indexed Vc Finops
+  name: Indexed Finops
   primary_unit: seat
   service_category: ''
   slug: indexed-vc-finops
@@ -213,6 +243,9 @@ json_schemas:
 - name: CompanyProfile
   property_count: 23
   slug: indexed-vc-company-profile
+- name: IndustryFilter
+  property_count: 3
+  slug: indexed-vc-industry-filter
 - name: InvestorProfile
   property_count: 19
   slug: indexed-vc-investor-profile
@@ -232,21 +265,21 @@ modified: '2026-10-02'
 name: Indexed
 nav: Providers
 network: true
-overview: 'Indexed publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Enrich API, Industries API, and 5 more. Tagged areas include Company, Data, Private Company, and Funding.
+overview: 'Indexed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Companies API, Enrich API, Industries API, and 5 more. Tagged areas include Company, Data, Private Company, and Funding.
 
 
   The Indexed catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Indexed''s developer surface includes authentication, documentation, pricing, support, and 17 more developer resources.'
+  Indexed''s developer surface includes authentication, documentation, pricing, support, and 22 more developer resources.'
 plans:
-- name: Indexed Vc Plans Pricing
+- name: Indexed Plans Pricing
   plan_count: 5
   slug: indexed-vc-plans-pricing
-- name: Indexed Vc Price Estimates
+- name: Indexed Price Estimates
   plan_count: 0
   slug: indexed-vc-price-estimates
-random_paper: 15
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -262,23 +295,40 @@ rules:
   slug: indexed-vc-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 72.8
-    developer_ergonomics: 20.8
+    contract_quality: 81.4
+    developer_ergonomics: 28.0
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 46.4
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -304,11 +354,11 @@ score:
 screenshot: https://apis.io/screenshots/indexed-vc/indexed-vc-2026-10-11T105655.png
 security:
 - kind: authentication
-  name: Indexed Vc Authentication
+  name: Indexed Authentication
   slug: indexed-vc-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Indexed Vc Domain Security
+  name: Indexed Domain Security
   slug: indexed-vc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

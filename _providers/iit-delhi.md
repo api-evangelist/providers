@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: IIT Delhi runs its own Shibboleth identity provider at idp.iitd.ac.in and self-publishes its SAML 2.0 metadata as a machine-readable EntityDescriptor. The document names the institute as the organisat
@@ -72,6 +76,7 @@ apis:
   slug: iit-delhi-circulars-api
 - baseURL: https://idp.iitd.ac.in/idp
   baseurl_source: declared
+  conformant_ops: 1
   description: Departmental office contact directory entries.
   name: Indian Institute of Technology Delhi Contact API
   slug: iit-delhi-contact-api
@@ -82,6 +87,7 @@ apis:
   slug: iit-delhi-media-api
 - baseURL: https://idp.iitd.ac.in/idp
   baseurl_source: declared
+  conformant_ops: 1
   description: Announcements and news items published by the unit.
   name: Indian Institute of Technology Delhi News API
   slug: iit-delhi-news-api
@@ -187,6 +193,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: docs
+  href: https://artifacts.apis.io/iit-delhi/ai-preferences/iit-delhi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/iit-delhi-ai-preferences.yml
 coverage:
   detail: 'IIT Delhi is genuinely thin, and the thinness is a documentation gap rather than an absence of surfaces. Five institution-operated machine-readable surfaces were confirmed live on 2026-08-30 — a Shibboleth SAML 2.0 identity provider, an OAI-PMH 2.0 harvesting endpoint, a DSpace 8 REST API, a Moodle web-service endpoint and an undocumented departmental JSON API — and the institute documents none of them. The two that would most repay description are gated: the OAuth 2 apps server at oauth.iitd.ac.in is entirely behind an interactive login and returns 404 for both OpenID Connect discovery and RFC 8414 authorization-server metadata, so its endpoints, grants and scopes are unreadable from outside; and the DSpace content endpoints return 401 to anonymous callers even though the root document and discovery search are public. No contract in this repo is a vendor''s, and none was saved from a vendor host. The one tenant relationship recorded — IIT Delhi''s research information portal
     on INFLIBNET''s IRINS platform — sits behind a Cloudflare bot challenge and was confirmed by name from third-party sources rather than read directly.'
@@ -226,12 +237,12 @@ description: 'Indian Institute of Technology Delhi (IIT Delhi) is a public techn
   2.0 harvesting endpoint advertising thirteen metadata formats; an OAuth 2 apps server at oauth.iitd.ac.in that lets campus developers register applications but publishes no discovery document, endpoint list or scope vocabulary; a Moodle deployment whose web-service endpoint answers but is token-gated; and an undocumented JSON API behind the shared React/Express site platform its departments run, which answers anonymous reads on convocation.iitd.ac.in, ird.iitd.ac.in and csc.iitd.ac.in. Its research information system is a tenant on INFLIBNET''s national IRINS platform, and its library discovery runs through the DELNET consortium — both real institutional facts, neither IIT Delhi''s engineering. The 2019-era student DevClub API that earlier profiles listed as a surface is dead: its host redirects to a domain that no longer resolves and its TLS certificate expired in August 2025.'
 examples:
 - key_count: 2
-  name: Iit Delhi Site Platform Examples
+  name: Indian Institute of Technology Delhi Site Platform Examples
   slug: iit-delhi-site-platform-examples
 finops:
 - has_sources: true
   method: generated
-  name: Iit Delhi Finops
+  name: Indian Institute of Technology Delhi Finops
   primary_unit: ''
   service_category: Education
   slug: iit-delhi-finops
@@ -251,21 +262,21 @@ modified: '2026-09-16'
 name: Indian Institute of Technology Delhi
 nav: Providers
 network: true
-overview: 'Indian Institute of Technology Delhi publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Circulars API, Contact API, Media API, and 9 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and Research.
+overview: 'Indian Institute of Technology Delhi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Circulars API, Contact API, Media API, and 9 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and Research.
 
 
   The Indian Institute of Technology Delhi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Indian Institute of Technology Delhi''s developer surface includes authentication, code examples, and 19 more developer resources.'
+  Indian Institute of Technology Delhi''s developer surface includes authentication, code examples, and 20 more developer resources.'
 plans:
-- name: Iit Delhi Plans Pricing
+- name: Indian Institute of Technology Delhi Plans Pricing
   plan_count: 2
   slug: iit-delhi-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Iit Delhi Rate Limits
+  name: Indian Institute of Technology Delhi Rate Limits
   slug: iit-delhi-rate-limits
 rules:
 - authorship: generated
@@ -282,9 +293,20 @@ rules:
   slug: iit-delhi-rules
 score:
   band: emerging
-  composite: 19.6
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 20.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
@@ -292,12 +314,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 24.4
+    contract_quality: 27.2
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 19.6
+  previous_composite: 19.8
   provenance:
     conformance: derived
     contracts:
@@ -318,9 +340,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -329,11 +351,11 @@ score:
 screenshot: https://apis.io/screenshots/iit-delhi/iit-delhi-2026-06-20T183235.png
 security:
 - kind: authentication
-  name: Iit Delhi Authentication
+  name: Indian Institute of Technology Delhi Authentication
   slug: iit-delhi-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Iit Delhi Domain Security
+  name: Indian Institute of Technology Delhi Domain Security
   slug: iit-delhi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: iit-delhi

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Nittei is MeetsMore's self-hosted calendar and scheduler server, written in Rust (Axum + SQLx + PostgreSQL) and published under the MIT licence. It exposes a multi-tenant REST API under /api/v1 coveri
@@ -173,13 +177,33 @@ common:
   title: ''
   type: DomainSecurity
   url: security/meetsmore-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/meetsmore/terms/meetsmore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meetsmore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meetsmore/privacy/meetsmore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meetsmore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meetsmore/eligibility/meetsmore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meetsmore-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/meetsmore/data-license/meetsmore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meetsmore-data-license.yml
 created: '2026-08-25'
 description: MeetsMore Inc. (株式会社ミツモア) operates Japan's largest local-services marketplace, matching consumers and businesses with vetted professionals across 600+ categories — house cleaning, appliance installation, moving, renovation, pest control, photography, tax accountants and administrative scriveners — alongside ProOne, a cloud operations system for short-term construction contractors, and Hatchoo, an enterprise procurement platform built on the same contractor network. Founded February 2017 and headquartered in Ginza, Tokyo, the company reports 77,000+ registered service providers and passed a cumulative five million service requests in 2024. MeetsMore runs no public developer program for the marketplace itself and its production backend (api.meetsmore.com) is a closed AWS API Gateway; its public API surface is instead two first-party open-source products published from its own GitHub organization — Nittei, a self-hosted Rust calendar/scheduler API server with a utoipa-generated
   OpenAPI document, and use-ai, an AG-UI/MCP React framework distributed as four npm packages.
 finops:
 - has_sources: true
   method: derived
-  name: Meetsmore Finops
+  name: MeetsMore Finops
   primary_unit: 成約金額
   service_category: ''
   slug: meetsmore-finops
@@ -200,24 +224,35 @@ overview: 'MeetsMore is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The MeetsMore catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MeetsMore''s developer surface includes engineering blog, pricing, signup flow, support, changelog, authentication, and 19 more developer resources.'
+  MeetsMore''s developer surface includes engineering blog, pricing, signup flow, support, changelog, authentication, and 23 more developer resources.'
 plans:
-- name: Meetsmore Plans Pricing
+- name: MeetsMore Plans Pricing
   plan_count: 12
   slug: meetsmore-plans-pricing
-- name: Meetsmore Price Estimates
+- name: MeetsMore Price Estimates
   plan_count: 0
   slug: meetsmore-price-estimates
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Meetsmore Rate Limits
+  name: MeetsMore Rate Limits
   slug: meetsmore-rate-limits
 score:
   band: developing
-  composite: 49.5
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 47.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.98
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -225,12 +260,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 47.6
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -238,7 +273,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 49.5
+  previous_composite: 48.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -247,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/meetsmore/meetsmore-2026-09-02T150511.png
 security:
 - kind: authentication
-  name: Meetsmore Authentication
+  name: MeetsMore Authentication
   slug: meetsmore-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Meetsmore Domain Security
+  name: MeetsMore Domain Security
   slug: meetsmore-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: meetsmore

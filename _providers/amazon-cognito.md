@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,121 +21,180 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 100
+- acting_count: 124
   human_in_the_loop: 5
   name: Amazon Cognito Agentic Access
-  operation_count: 126
+  operation_count: 155
   slug: amazon-cognito-agentic-access
-  summary_line: 126 operations · 100 acting · 5 human-in-the-loop
-api_count: 2
+  summary_line: 155 operations · 124 acting · 5 human-in-the-loop
+api_count: 8
 apis:
-- baseURL: https://cognito-idp.us-east-1.amazonaws.com
+- baseURL: https://cognito-identity.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Amazon Cognito Identity API from Amazon Cognito — 23 operation(s) for amazon cognito identity.
   name: Amazon Cognito Amazon Cognito Identity API
-  phrasing_intents:
-  - id: CreateIdentityPool
-    intent: Create an identity pool for federated users
-    question: How do I set up a new Cognito identity pool so my app users can get AWS credentials?
-  - id: DeleteIdentities
-    intent: Delete identities from an identity pool
-    question: How many identities can I remove from an identity pool in one call?
-  - id: DeleteIdentityPool
-    intent: Delete an identity pool
-    question: How do I permanently remove a Cognito identity pool I am no longer using?
-  - id: DescribeIdentity
-    intent: Look up details of a single identity
-    question: How can I see which logins are linked to a specific federated identity ID?
-  - id: DescribeIdentityPool
-    intent: Get an identity pool's configuration
-    question: How do I check which login providers and guest access settings an identity pool has?
-  - id: GetCredentialsForIdentity
-    intent: Get temporary AWS credentials for an identity
-    question: How does a signed-in app user exchange their Cognito identity for temporary AWS credentials?
-  - id: GetId
-    intent: Generate or retrieve a Cognito identity ID
-    question: How does my app obtain a Cognito identity ID for a user in my identity pool?
-  - id: GetIdentityPoolRoles
-    intent: Get the IAM roles assigned to an identity pool
-    question: Which IAM roles do authenticated and guest users in my identity pool assume?
-  phrasing_ops: 23
   slug: amazon-cognito-amazon-cognito-identity-api
 - baseURL: https://cognito-idp.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Amazon Cognito Identity Provider API from Amazon Cognito — 103 operation(s) for amazon cognito identity provider.
   name: Amazon Cognito Amazon Cognito Identity Provider API
-  phrasing_intents:
-  - id: AddCustomAttributes
-    intent: Add custom attributes to a user pool
-    question: How do I add a custom profile field like a loyalty tier to my Cognito user pool?
-  - id: AdminAddUserToGroup
-    intent: Add a user to a group
-    question: How do I put an existing user into an admins group in my user pool?
-  - id: AdminConfirmSignUp
-    intent: Confirm a user's sign-up as an administrator
-    question: Can an admin confirm a new user's registration without them entering a verification code?
-  - id: AdminCreateUser
-    intent: Create a new user as an administrator
-    question: How do I create a user account on someone's behalf and send them an invitation?
-  - id: AdminDeleteUser
-    intent: Delete a user as an administrator
-    question: How can an admin permanently remove any user from a user pool?
-  - id: AdminDeleteUserAttributes
-    intent: Delete attributes from a user as an administrator
-    question: How does an admin clear a field like phone number from a specific user's profile?
-  - id: AdminDisableProviderForUser
-    intent: Unlink a federated user from a local user
-    question: How do I stop a federated user from signing in through the Cognito account they were linked to?
-  - id: AdminDisableUser
-    intent: Disable a user account
-    question: How do I block a user from signing in without deleting their account?
-  phrasing_ops: 103
   slug: amazon-cognito-amazon-cognito-identity-provider-api
 - baseURL: https://cognito-idp.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cognito Managed Login Branding API from Amazon Cognito — 5 operation(s) for cognito managed login branding.
   name: Amazon Cognito Cognito Managed Login Branding API
+  phrasing_intents:
+  - id: CreateManagedLoginBranding
+    intent: Create a managed login branding style
+    question: How do I create a branded login page style for my app client?
+  - id: DeleteManagedLoginBranding
+    intent: Delete a managed login branding style
+    question: How do I remove a branded login style so the login pages stop using it?
+  - id: DescribeManagedLoginBranding
+    intent: Get a managed login branding style
+    question: What settings and assets are in a particular login style?
+  - id: DescribeManagedLoginBrandingByClient
+    intent: Get the login style assigned to an app client
+    question: Which login style is my app client using?
+  - id: UpdateManagedLoginBranding
+    intent: Update a managed login branding style
+    question: How do I change the logo or colors on a branded login style?
+  phrasing_ops: 5
   slug: amazon-cognito-managed-login-branding-api
 - baseURL: https://cognito-idp.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cognito Operations API from Amazon Cognito — 11 operation(s) for cognito operations.
   name: Amazon Cognito Cognito Operations API
+  phrasing_intents:
+  - id: AdminAddUserToGroup
+    intent: Add a user to a group
+    question: How do I put a user into a user pool group?
+  - id: AdminConfirmSignUp
+    intent: Confirm a user's sign-up
+    question: How do I confirm a user's sign-up without a confirmation code?
+  - id: AdminCreateUser
+    intent: Create a user in a user pool
+    question: How do I create a new user in a user pool?
+  - id: AdminDeleteSoftwareToken
+    intent: Delete a user's TOTP MFA factor
+    question: How do I remove a user's time-based one-time password MFA factor?
+  - id: AdminDeleteUser
+    intent: Delete a user from a user pool
+    question: How do I delete a user from a user pool?
+  - id: AdminDeleteUserAttributes
+    intent: Delete a user's attributes
+    question: How do I remove a user's custom attributes?
+  - id: AdminDisableProviderForUser
+    intent: Block a user's external identity provider
+    question: How do I stop a federated user from signing in with their external identity provider?
+  - id: AdminDisableUser
+    intent: Deactivate a user
+    question: How do I deactivate a user so they can't sign in?
+  phrasing_ops: 75
   slug: amazon-cognito-operations-api
 - baseURL: https://cognito-idp.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cognito Term API from Amazon Cognito — 6 operation(s) for cognito term.
   name: Amazon Cognito Cognito Term API
+  phrasing_intents:
+  - id: CreateTerms
+    intent: Create terms documents for an app client
+    question: How do I add a terms of use document to my app client's sign-up page?
+  - id: DeleteTerms
+    intent: Delete a user pool terms document
+    question: How do I remove an outdated terms-of-use document from my user pool?
+  - id: DescribeTerms
+    intent: Get one terms document
+    question: What links are configured for a specific terms document?
+  - id: DescribeTermsByClient
+    intent: Get terms documents for an app client
+    question: Which terms documents are attached to a given app client?
+  - id: ListTerms
+    intent: List all terms documents in a user pool
+    question: What terms documents exist in my user pool?
+  - id: UpdateTerms
+    intent: Update an existing terms document
+    question: How do I change the links on a terms document I already created?
+  phrasing_ops: 6
   slug: amazon-cognito-term-api
 - baseURL: https://cognito-idp.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cognito User Pool Client Secret API from Amazon Cognito — 3 operation(s) for cognito user pool client secret.
   name: Amazon Cognito Cognito User Pool Client Secret API
+  phrasing_intents:
+  - id: AddUserPoolClientSecret
+    intent: Add a client secret to a confidential app client
+    question: How do I rotate a confidential app client's secret without downtime?
+  - id: DeleteUserPoolClientSecret
+    intent: Delete a client secret from an app client
+    question: Can I delete the last remaining secret on an app client?
+  - id: ListUserPoolClientSecrets
+    intent: List the client secrets of an app client
+    question: Which client secrets exist for my confidential app client?
+  phrasing_ops: 3
   slug: amazon-cognito-user-pool-client-secret-api
 - baseURL: https://cognito-idp.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cognito User Pool Replica API from Amazon Cognito — 4 operation(s) for cognito user pool replica.
   name: Amazon Cognito Cognito User Pool Replica API
+  phrasing_intents:
+  - id: CreateUserPoolReplica
+    intent: Create a replica of a user pool in another region
+    question: How do I set up a secondary replica of my user pool for disaster recovery?
+  - id: DeleteUserPoolReplica
+    intent: Delete a secondary user pool replica
+    question: How do I remove a user pool replica that is no longer needed?
+  - id: ListUserPoolReplicas
+    intent: List all replicas of a user pool
+    question: Which regions host replicas of my user pool?
+  - id: UpdateUserPoolReplica
+    intent: Activate or deactivate a user pool replica
+    question: How do I reactivate a deactivated user pool replica?
+  phrasing_ops: 4
   slug: amazon-cognito-user-pool-replica-api
-artifact_total: 1661
+- baseURL: https://cognito-sync.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Cognito Datasets API from Amazon Cognito — 2 operation(s) for cognito datasets.
+  name: Amazon Cognito Cognito Datasets API
+  phrasing_intents:
+  - id: DeleteDataset
+    intent: Delete a sync dataset
+    question: Can I permanently delete a dataset so it can't be merged with others?
+  - id: DescribeDataset
+    intent: Get a sync dataset's metadata
+    question: What is the sync count and last modified date of a dataset?
+  - id: UpdateRecords
+    intent: Sync records to a dataset
+    question: How do I send new values to a dataset without losing other users' changes?
+  - id: ListDatasets
+    intent: List a user's sync datasets
+    question: Which datasets does a user have in a pool?
+  phrasing_ops: 4
+  slug: amazon-cognito-datasets-api
+artifact_total: 1699
 collections:
 - collection_type: postman
   name: 'Amazon Cognito Identity #X Amz Target=AWSCognitoIdentityProviderService.AddCustomAttributes #X Amz Target=AWSCognitoIdentityProviderService.AddCustomAttributes #X Amz Target=AWSCognitoIdentityProviderService.AddCustomAttributes API'
@@ -900,6 +959,117 @@ collections:
   name: 'Amazon Cognito Identity #X Amz Target=AWSCognitoIdentityProviderService.AddCustomAttributes #X Amz Target=AWSCognitoIdentityProviderService.AddCustomAttributes #X Amz Target=AWSCognitoIdentityService.UpdateIdentityPool API'
   slug: open-amazon-cognito-x-amz-target-awscognitoidentityservice-updateidentitypool-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/rules/amazon-cognito-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cognito-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/rules/amazon-cognito-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cognito-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/rules/amazon-cognito-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cognito-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/json-ld/amazon-cognito-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-cognito-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/json-ld/amazon-cognito-cognito-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-cognito-cognito-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/vocabulary/amazon-cognito-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-cognito-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/data-model/amazon-cognito-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-cognito-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cognito/cli/amazon-cognito-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-cognito-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/lifecycle/amazon-cognito-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-cognito-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/errors/amazon-cognito-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-cognito-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cognito/conformance/amazon-cognito-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-cognito-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cognito/overlays/amazon-cognito-amazon-cognito-identity-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-cognito-amazon-cognito-identity-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/amazon-cognito/llms/amazon-cognito-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-cognito-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-cognito/well-known/amazon-cognito-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-cognito-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-cognito/well-known/amazon-cognito-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-cognito-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cognito/hosts/amazon-cognito-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-cognito-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cognito/vendors/amazon-cognito-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-cognito-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cognito/packages/amazon-cognito-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-cognito-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cognito/packages/amazon-cognito-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-cognito-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-cognito/rate-limits/amazon-cognito-rate-limits.yml
   title: ''
@@ -1024,6 +1194,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-cognito-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cognito/terms/amazon-cognito-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-cognito-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cognito/privacy/amazon-cognito-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-cognito-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-cognito/ai-preferences/amazon-cognito-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-cognito-ai-preferences.yml
 created: '2026-05-11'
 description: Amazon Cognito is a fully managed AWS user identity and authentication service that adds sign-up, sign-in, and access control to web and mobile applications, scaling to millions of users. It provides User Pools for authentication (user directories, MFA, customizable auth flows) and Identity Pools for authorization (federated identities that dispense temporary AWS credentials), with support for OAuth 2.0, OpenID Connect, and SAML 2.0. The Cognito APIs are AWS regional service endpoints accessed over HTTPS using AWS Signature Version 4 (SigV4), typically via the AWS SDKs.
 examples:
@@ -2007,6 +2192,114 @@ graphqls:
   slug: amazon-cognito-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-cognito.png
 json_schemas:
+- name: AddUserPoolClientSecretRequest
+  property_count: 3
+  slug: amazon-cognito-add-user-pool-client-secret-request
+- name: AddUserPoolClientSecretResponse
+  property_count: 1
+  slug: amazon-cognito-add-user-pool-client-secret-response
+- name: AdminGetUserAuthFactorsRequest
+  property_count: 2
+  slug: amazon-cognito-admin-get-user-auth-factors-request
+- name: AdminGetUserAuthFactorsResponse
+  property_count: 4
+  slug: amazon-cognito-admin-get-user-auth-factors-response
+- name: CreateManagedLoginBrandingRequest
+  property_count: 5
+  slug: amazon-cognito-create-managed-login-branding-request
+- name: CreateManagedLoginBrandingResponse
+  property_count: 1
+  slug: amazon-cognito-create-managed-login-branding-response
+- name: CreateTermsRequest
+  property_count: 6
+  slug: amazon-cognito-create-terms-request
+- name: CreateUserPoolReplicaRequest
+  property_count: 3
+  slug: amazon-cognito-create-user-pool-replica-request
+- name: CreateUserPoolReplicaResponse
+  property_count: 1
+  slug: amazon-cognito-create-user-pool-replica-response
+- name: DeleteDatasetRequest
+  property_count: 3
+  slug: amazon-cognito-delete-dataset-request
+- name: DeleteManagedLoginBrandingRequest
+  property_count: 2
+  slug: amazon-cognito-delete-managed-login-branding-request
+- name: DeleteUserPoolClientSecretRequest
+  property_count: 3
+  slug: amazon-cognito-delete-user-pool-client-secret-request
+- name: DeleteUserPoolClientSecretResponse
+  property_count: 0
+  slug: amazon-cognito-delete-user-pool-client-secret-response
+- name: DeleteUserPoolReplicaRequest
+  property_count: 2
+  slug: amazon-cognito-delete-user-pool-replica-request
+- name: DescribeDatasetRequest
+  property_count: 3
+  slug: amazon-cognito-describe-dataset-request
+- name: DescribeManagedLoginBrandingByClientRequest
+  property_count: 3
+  slug: amazon-cognito-describe-managed-login-branding-by-client-request
+- name: DescribeManagedLoginBrandingRequest
+  property_count: 3
+  slug: amazon-cognito-describe-managed-login-branding-request
+- name: DescribeTermsByClientRequest
+  property_count: 3
+  slug: amazon-cognito-describe-terms-by-client-request
+- name: DescribeTermsRequest
+  property_count: 2
+  slug: amazon-cognito-describe-terms-request
+- name: GetClientTokenRequest
+  property_count: 4
+  slug: amazon-cognito-get-client-token-request
+- name: GetTokensFromRefreshTokenRequest
+  property_count: 5
+  slug: amazon-cognito-get-tokens-from-refresh-token-request
+- name: GetUserAuthFactorsResponse
+  property_count: 4
+  slug: amazon-cognito-get-user-auth-factors-response
+- name: ListDatasetsRequest
+  property_count: 4
+  slug: amazon-cognito-list-datasets-request
+- name: ListDatasetsResponse
+  property_count: 3
+  slug: amazon-cognito-list-datasets-response
+- name: ListTermsRequest
+  property_count: 3
+  slug: amazon-cognito-list-terms-request
+- name: ListTermsResponse
+  property_count: 2
+  slug: amazon-cognito-list-terms-response
+- name: ListUserPoolClientSecretsRequest
+  property_count: 3
+  slug: amazon-cognito-list-user-pool-client-secrets-request
+- name: ListUserPoolClientSecretsResponse
+  property_count: 2
+  slug: amazon-cognito-list-user-pool-client-secrets-response
+- name: ListUserPoolReplicasRequest
+  property_count: 2
+  slug: amazon-cognito-list-user-pool-replicas-request
+- name: ListUserPoolReplicasResponse
+  property_count: 2
+  slug: amazon-cognito-list-user-pool-replicas-response
+- name: ListWebAuthnCredentialsRequest
+  property_count: 3
+  slug: amazon-cognito-list-web-authn-credentials-request
+- name: UpdateManagedLoginBrandingRequest
+  property_count: 5
+  slug: amazon-cognito-update-managed-login-branding-request
+- name: UpdateRecordsRequest
+  property_count: 7
+  slug: amazon-cognito-update-records-request
+- name: UpdateRecordsResponse
+  property_count: 1
+  slug: amazon-cognito-update-records-response
+- name: UpdateTermsRequest
+  property_count: 6
+  slug: amazon-cognito-update-terms-request
+- name: UpdateUserPoolReplicaRequest
+  property_count: 3
+  slug: amazon-cognito-update-user-pool-replica-request
 - name: Amazon Cognito User Pool
   property_count: 16
   slug: amazon-cognito-user-pool
@@ -5216,13 +5509,13 @@ modified: '2026-09-16'
 name: Amazon Cognito
 nav: Providers
 network: true
-overview: 'Amazon Cognito publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Cognito Identity API, Amazon Cognito Identity Provider API, Cognito Managed Login Branding API, and 4 more. Tagged areas include Authentication, Amazon Web Services, Identity, OAuth, and OpenID Connect.
+overview: 'Amazon Cognito is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Amazon Cognito Identity API, Amazon Cognito Identity Provider API, Cognito Managed Login Branding API, and 5 more. Tagged areas include Authentication, Amazon Web Services, Identity, OpenID Connect, and SAML.
 
 
-  The Amazon Cognito catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon Cognito catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Cognito''s developer surface includes authentication, documentation, pricing, signup flow, developer portal, developer console, support, and 21 more developer resources.'
+  Amazon Cognito''s developer surface includes CLI, getting-started guide, authentication, documentation, pricing, signup flow, developer portal, and 47 more developer resources.'
 plans:
 - name: Amazon Cognito Plans Pricing
   plan_count: 8
@@ -5230,7 +5523,7 @@ plans:
 - name: Amazon Cognito Price Estimates
   plan_count: 0
   slug: amazon-cognito-price-estimates
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Amazon Cognito Rate Limits
@@ -5248,6 +5541,18 @@ rules:
     warn: 4
   slug: amazon-cognito-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Amazon Cognito API Rules
+  rule_count: 66
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 6
+  slug: amazon-cognito-rules
+- authorship: generated
   effective_rule_count: 69
   extends:
   - spectral:oas
@@ -5261,43 +5566,62 @@ rules:
   slug: amazon-cognito-spectral-rules
 score:
   band: exemplar
-  composite: 67.7
+  composite: 77.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 72.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.39
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 83.0
+    artifact_dirs: 45
+    catalog_earned: 86.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 32.0
+    catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 69.9
-    developer_ergonomics: 68.6
-    discoverability: 66.1
-    operational_transparency: 34.2
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 80.6
+    developer_ergonomics: 82.9
+    discoverability: 91.1
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.8
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 71.4
-      total: 7
+      marker_coverage: 80.0
+      total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -5325,7 +5649,6 @@ tags:
 - Authentication
 - Amazon Web Services
 - Identity
-- OAuth
 - OpenID Connect
 - SAML
 - User Management

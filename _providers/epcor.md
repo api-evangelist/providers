@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Epcor Agentic Access
+  name: EPCOR Agentic Access
   operation_count: 115
   slug: epcor-agentic-access
   summary_line: 115 operations
@@ -217,28 +221,48 @@ common:
   title: ''
   type: About
   url: https://www.epcor.com/Pages/about-epcor-ontario.aspx
+- group: commercial
+  href: https://artifacts.apis.io/epcor/terms/epcor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/epcor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/epcor/privacy/epcor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/epcor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/epcor/eligibility/epcor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/epcor-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/epcor/data-license/epcor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/epcor-data-license.yml
 created: '2026-07-27'
 description: 'EPCOR Utilities Inc. is a municipally owned Canadian utility headquartered in Edmonton, Alberta, wholly owned by the City of Edmonton, that builds and operates electricity distribution and transmission, water and wastewater, and natural gas distribution systems across Alberta, Ontario and British Columbia in Canada and in Arizona, New Mexico and Texas in the United States. In its Alberta home market it is both a wires company for Edmonton and, through EPCOR Energy Alberta, a regulated-rate electricity retailer, sitting at the distribution-and-retail end of the value chain rather than in generation (generation was spun out as Capital Power in 2009). EPCOR runs no developer programme: epcor.com publishes no developer portal, no API documentation, no OpenAPI and no llms.txt, and the developer., developers., api., docs. and data. subdomains do not resolve. It nonetheless operates two real programmatic surfaces. The first is compelled: the Green Button Download My Data and Connect
   My Data service its three Ontario service areas - natural gas in the Aylmer area and electricity in the Collingwood and Kincardine areas - must run under Ontario''s energy data regulation (O. Reg. 633/21), delivered behind a customer login and a third-party vendor registration portal, with EPCOR stating Green Button Alliance certification but publishing no base URI, no ESPI version and no technical contract. The second is accidental and entirely open: a public ArcGIS Online organization (owner epcor_outages) whose 36 production feature services - Edmonton power outage areas, Canadian water main breaks, water infrastructure projects, scheduled field events, and the outage and service-area layers for fourteen EPCOR Water USA districts in Arizona and New Mexico - answer anonymous ArcGIS REST queries with live data. EPCOR documents none of it, licenses none of it and announces none of it. The result is a utility that is open where a province compelled it, open where nobody noticed, and closed
   everywhere it would count as a product; wholesale market and system data still comes from AESO and IESO, not from EPCOR.'
 examples:
 - key_count: 5
-  name: Epcor Arcgis Error Responses
+  name: EPCOR Arcgis Error Responses
   slug: epcor-arcgis-error-responses
 - key_count: 2
-  name: Epcor Arcgis Service Directory
+  name: EPCOR Arcgis Service Directory
   slug: epcor-arcgis-service-directory
 - key_count: 1
-  name: Epcor Outage Map Config
+  name: EPCOR Outage Map Config
   slug: epcor-outage-map-config
 - key_count: 3
-  name: Epcor Power Outage Areas Geojson
+  name: EPCOR Power Outage Areas Geojson
   slug: epcor-power-outage-areas-geojson
 - key_count: 10
-  name: Epcor Power Outage Areas Query
+  name: EPCOR Power Outage Areas Query
   slug: epcor-power-outage-areas-query
 - key_count: 8
-  name: Epcor Water Canada Outages Query
+  name: EPCOR Water Canada Outages Query
   slug: epcor-water-canada-outages-query
 image: https://www.epcor.com/content/dam/epcor/images/dm-images/logos-and-icons/epcor-logo.png
 json_schemas:
@@ -250,14 +274,14 @@ modified: '2026-07-27'
 name: EPCOR
 nav: Providers
 network: true
-overview: 'EPCOR publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boundaries API, Catalog API, Infrastructure API, and 5 more. Tagged areas include Energy, Canada, Utilities, Electricity, and Natural Gas.
+overview: 'EPCOR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Boundaries API, Catalog API, Infrastructure API, and 5 more. Tagged areas include Energy, Canada, Utilities, Electricity, and Natural Gas.
 
 
   The EPCOR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EPCOR''s developer surface includes authentication, developer portal, support, engineering blog, and 24 more developer resources.'
-random_paper: 9
+  EPCOR''s developer surface includes authentication, developer portal, support, engineering blog, and 28 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -273,9 +297,20 @@ rules:
   slug: epcor-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 13.2
+      score: 32.0
+      weight: 0.15
+    base: 32.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -283,12 +318,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 16.8
+    contract_quality: 18.8
     developer_ergonomics: 39.9
     discoverability: 64.3
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -296,7 +331,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.6
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -311,9 +346,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -322,11 +357,11 @@ score:
 screenshot: https://apis.io/screenshots/epcor/epcor-2026-08-07T164946.png
 security:
 - kind: authentication
-  name: Epcor Authentication
+  name: EPCOR Authentication
   slug: epcor-authentication
   summary_line: none/delegated-consent · 4 schemes
 - kind: domain-security
-  name: Epcor Domain Security
+  name: EPCOR Domain Security
   slug: epcor-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -208,6 +212,16 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.polymarket.us/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/polymarket/terms/polymarket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/polymarket-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/polymarket/data-license/polymarket-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/polymarket-data-license.yml
 created: '2026-05-23'
 description: Polymarket is a decentralized prediction-market platform built on Polygon where users buy and sell binary outcome shares in real-world events. Settlement is on-chain via the UMA optimistic oracle, while order matching runs through a hybrid central-limit order book (CLOB). Developer surface includes the CLOB API for order placement and market data, the Gamma API for market and event metadata, a Data API for historical and analytical reads, a WebSocket stream, and official CLOB client SDKs in TypeScript, Python, and Rust.
 finops:
@@ -224,18 +238,18 @@ modified: '2026-10-06'
 name: Polymarket
 nav: Providers
 network: true
-overview: 'Polymarket publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket, CLOB Market Data API, CLOB Trade API, and 8 more. Tagged areas include Prediction Markets, DeFi, Polygon, Order Book, and Cryptocurrency.
+overview: 'Polymarket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including WebSocket, CLOB Market Data API, CLOB Trade API, and 8 more. Tagged areas include Prediction Markets, DeFi, Polygon, Order Book, and Cryptocurrency.
 
 
   The Polymarket catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Polymarket''s developer surface includes authentication, documentation, GitHub presence, support, status page, and 17 more developer resources.'
+  Polymarket''s developer surface includes authentication, documentation, GitHub presence, support, status page, and 19 more developer resources.'
 plans:
 - name: Polymarket Plans Pricing
   plan_count: 1
   slug: polymarket-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Polymarket Rate Limits
@@ -254,10 +268,32 @@ rules:
     warn: 5
   slug: polymarket-asyncapi-spectral-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.59
+      facet: regulatory
+      mean: 20.6
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 6.49
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.28
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 44.8
     catalog_earned_first_party: 0.0
     catalog_gap: 70.3
@@ -265,16 +301,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 11.4
-    contract_quality: 54.7
+    contract_quality: 56.3
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 38.8
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     contracts:
@@ -288,8 +324,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Reactive web framework providing annotated controllers, functional endpoints, dispatcher handler, and the full reactive request/response processing pipeline. Supports non-blocking I/O with Reactor Mon
@@ -158,15 +162,15 @@ created: '2024-01-01'
 description: Spring WebFlux is a fully non-blocking, reactive-stack web framework built into Spring Framework 5.0+. It enables building highly scalable, asynchronous web applications using the Reactive Streams API with Project Reactor. WebFlux supports annotated controllers, functional routing endpoints, WebSocket communication, RSocket protocol, and a powerful reactive HTTP client (WebClient) for consuming APIs.
 examples:
 - key_count: 5
-  name: Webflux Webclient Get Example
+  name: Spring WebFlux Webclient Get Example
   slug: webflux-webclient-get-example
 - key_count: 5
-  name: Webflux Webclient Post Example
+  name: Spring WebFlux Webclient Post Example
   slug: webflux-webclient-post-example
 finops:
 - has_sources: false
   method: generated
-  name: Webflux Finops
+  name: Spring WebFlux Finops
   primary_unit: request
   service_category: API
   slug: webflux-finops
@@ -183,7 +187,7 @@ json_schemas:
   property_count: 6
   slug: webflux-webclient-response
 json_structures:
-- name: Webflux Webclient Request Structure
+- name: Spring WebFlux Webclient Request Structure
   property_count: 0
   slug: webflux-webclient-request-structure
 jsonld:
@@ -204,13 +208,13 @@ overview: 'Spring WebFlux is listed with 8 APIs on the [APIs.io](https://apis.io
 
   Spring WebFlux''s developer surface includes engineering blog, support, Stack Overflow tag, YouTube channel, release notes, changelog, and 14 more developer resources.'
 plans:
-- name: Webflux Plans Pricing
+- name: Spring WebFlux Plans Pricing
   plan_count: 3
   slug: webflux-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Webflux Rate Limits
+  name: Spring WebFlux Rate Limits
   slug: webflux-rate-limits
 rules:
 - authorship: generated
@@ -238,9 +242,25 @@ rules:
   slug: webflux-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.27
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 37.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
@@ -248,24 +268,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 57.3
+    contract_quality: 62.5
     developer_ergonomics: 35.7
     discoverability: 53.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 42.2
+  previous_composite: 42.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

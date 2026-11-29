@@ -22,16 +22,19 @@ agent_readiness:
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 59.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 224
-  human_in_the_loop: 4
-  name: Clickfunnels Agentic Access
-  operation_count: 418
+- acting_count: 246
+  human_in_the_loop: 1
+  name: ClickFunnels Agentic Access
+  operation_count: 468
   slug: clickfunnels-agentic-access
-  summary_line: 418 operations · 224 acting · 4 human-in-the-loop
+  summary_line: 468 operations · 246 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://{subdomain}.myclickfunnels.com/api/v2
@@ -634,11 +638,6 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/clickfunnels-capability-edges.yml
-- group: docs
-  href: https://artifacts.apis.io/clickfunnels/openapi/_original/clickfunnels-api-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/clickfunnels-api-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/clickfunnels/skills/_index.yml
   title: ''
@@ -830,12 +829,37 @@ common:
   title: ''
   type: Classic API
   url: https://apidocs.clickfunnels.com/
+- group: commercial
+  href: https://artifacts.apis.io/clickfunnels/terms/clickfunnels-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickfunnels-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickfunnels/privacy/clickfunnels-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickfunnels-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickfunnels/eligibility/clickfunnels-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickfunnels-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clickfunnels/ai-preferences/clickfunnels-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clickfunnels-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickfunnels/data-license/clickfunnels-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickfunnels-data-license.yml
 created: '2026-05-11'
 description: 'ClickFunnels is a sales funnel and online business platform that lets entrepreneurs build landing pages, sales funnels, checkout flows, courses, membership sites, communities, blogs and email marketing campaigns without code. The ClickFunnels 2.0 REST API is a 418-operation OpenAPI 3.1 contract covering teams, workspaces, funnels, pages, blogs, products, discounts, orders, invoices, transactions, subscriptions, contacts, courses, communities, forms, workflows, email and analytics, authenticated with a team-scoped Bearer token or with workspace-scoped OAuth 2.0. It is discoverable the correct way: an RFC 9727 api-catalog links the spec, RFC 8414 metadata publishes the OAuth scopes, and sixteen Markdown Agent Skills are served from /.well-known/ for agents driving the API.'
 finops:
 - has_sources: true
   method: derived
-  name: Clickfunnels Finops
+  name: ClickFunnels Finops
   primary_unit: account
   service_category: ''
   slug: clickfunnels-finops
@@ -846,24 +870,24 @@ modified: '2026-08-13'
 name: ClickFunnels
 nav: Providers
 network: true
-overview: 'ClickFunnels publishes 112 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses::Country API, Addresses::Region API, Appointments::Scheduled Event API, and 109 more. Tagged areas include Sales Funnels, Landing Pages, E-Commerce, Marketing, and Checkout.
+overview: 'ClickFunnels publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 112 APIs, including Addresses::Country API, Addresses::Region API, Appointments::Scheduled Event API, and 109 more. Tagged areas include Sales Funnels, Landing Pages, E-Commerce, Marketing, and Checkout.
 
 
   The ClickFunnels catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ClickFunnels'' developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 38 more developer resources.'
+  ClickFunnels'' developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 42 more developer resources.'
 plans:
-- name: Clickfunnels Plans Pricing
+- name: ClickFunnels Plans Pricing
   plan_count: 7
   slug: clickfunnels-plans-pricing
-- name: Clickfunnels Price Estimates
+- name: ClickFunnels Price Estimates
   plan_count: 0
   slug: clickfunnels-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Clickfunnels Rate Limits
+  name: ClickFunnels Rate Limits
   slug: clickfunnels-rate-limits
 rules:
 - authorship: generated
@@ -879,29 +903,46 @@ rules:
     warn: 18
   slug: clickfunnels-rules
 scopes:
-- name: Clickfunnels Scopes
+- name: ClickFunnels Scopes
   scope_count: 5
   slug: clickfunnels-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.8
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 66.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.01
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 64.1
+    contract_quality: 66.0
     developer_ergonomics: 85.7
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 68.2
+    operational_transparency: 40.5
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -917,25 +958,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/clickfunnels/clickfunnels-2026-06-20T174514.png
 security:
 - kind: authentication
-  name: Clickfunnels Authentication
+  name: ClickFunnels Authentication
   slug: clickfunnels-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Clickfunnels Domain Security
+  name: ClickFunnels Domain Security
   slug: clickfunnels-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clickfunnels Vulnerability Disclosure
+  name: ClickFunnels Vulnerability Disclosure
   slug: clickfunnels-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 16

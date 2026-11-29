@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST/JSON administration API for a GroupWise system, served by the GroupWise Administration Service that installs alongside the GroupWise agents. Introduced under the "Windermere" codename for GroupWi
@@ -154,6 +158,11 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.novell.com/developer/ndk/groupwise/develop_to_groupwise.html
+- group: operate
+  href: https://artifacts.apis.io/novell/deprecation/novell-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/novell-deprecation-policy.yml
 created: '2026-09-13'
 description: 'Novell, Inc. was a Provo, Utah network-software company best known for NetWare, eDirectory, GroupWise and ZENworks. It was acquired by The Attachmate Group in 2011, folded into Micro Focus with the 2014 Attachmate acquisition, and passed to OpenText when OpenText bought Micro Focus in 2023. The Novell corporate brand is retired and novell.com is now an OpenText-operated redirector, but a large part of the Novell developer surface is still served on www.novell.com and is not merely archival: the Novell Developer Kit (NDK) A-Z index, the eDirectory developer kits (which now 301 to microfocus.com), and the GroupWise SDK documentation set published per release right up to GroupWise 25. Two callable API surfaces are documented there - the GroupWise Administration REST API (220 resource paths, 357 operations, served by the customer''s own GroupWise Administration Service on port 9710) and the GroupWise Web Services SOAP protocol against the Post Office Agent (96 documented methods
   on port 7191). Both are customer-hosted, not SaaS: there is no Novell-operated endpoint, no key to obtain and no sign-up. No machine-readable contract is obtainable - a WSDL is referenced by name but shipped only inside SDK archives on hosts that no longer resolve, and the Admin API''s WADL is generated at runtime on the customer''s own server. The documentation outlived the distribution.'
@@ -166,21 +175,32 @@ network: true
 overview: 'Novell is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Software, Collaboration, Email, and Directory Services.
 
 
-  Novell''s developer surface includes documentation, API reference, authentication, changelog, getting-started guide, and 16 more developer resources.'
+  Novell''s developer surface includes documentation, API reference, authentication, changelog, getting-started guide, and 17 more developer resources.'
 plans:
 - name: Novell Plans Pricing
   plan_count: 0
   slug: novell-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Novell Rate Limits
   slug: novell-rate-limits
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 24.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -193,8 +213,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 62.5
-    operational_transparency: 34.2
-  previous_composite: 25.4
+    operational_transparency: 35.7
+  previous_composite: 25.6
   provenance:
     conformance: first-party
   regulatory:
@@ -203,8 +223,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -27,14 +27,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -42,11 +45,12 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 63.5
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - baseURL: https://api.dialnexa.com
   baseurl_source: declared
@@ -113,7 +117,17 @@ apis:
   description: The LLMs API from DialNexa — 3 operation(s) for llms.
   name: DialNexa LL Ms API
   slug: dialnexa-llms-api
-artifact_total: 24
+- baseURL: https://api.dialnexa.com
+  baseurl_source: declared
+  description: The Agent Builder API from DialNexa — 7 operation(s) for agent builder.
+  name: DialNexa Agent Builder API
+  slug: dialnexa-agent-builder-api
+- baseURL: https://api.dialnexa.com
+  baseurl_source: declared
+  description: The Authentication API from DialNexa — 1 operation(s) for authentication.
+  name: DialNexa Authentication API
+  slug: dialnexa-authentication-api
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Dialnexa Webhooks
@@ -286,12 +300,22 @@ common:
   title: ''
   type: Pricing
   url: https://dialnexa.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/dialnexa/terms/dialnexa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dialnexa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dialnexa/privacy/dialnexa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dialnexa-privacy-policy.yml
 created: '2026-08-21'
 description: DialNexa is a Voice AI agents platform for sales calls, lead qualification, follow-ups, meeting booking, collections and support workflows, with a strong focus on Indian-market multilingual calling (English, Hindi, Hinglish, Marathi, Kannada, Gujarati, Tamil, Telugu, Bengali and mixed-language calls). The public contract is an OpenAPI 3.0 document of 43 paths and 56 operations served from api.dialnexa.com with bearer authentication. DialNexa publishes an RFC 9727 api-catalog as a proper application/linkset+json document, two llms.txt files (a site index and a 90KB documentation index), an auth.md written explicitly for AI agents and automation systems describing how API keys are provisioned, an official remote MCP server at api.dialnexa.com/v1/mcp (OAuth 2.1 with PKCE, 97 documented tools), and a provider-published Agent Skill served from /.well-known/agent-skills/.
 finops:
 - has_sources: true
   method: derived
-  name: Dialnexa Finops
+  name: DialNexa Finops
   primary_unit: minute
   service_category: ''
   slug: dialnexa-finops
@@ -305,21 +329,21 @@ modified: '2026-10-06'
 name: DialNexa
 nav: Providers
 network: true
-overview: 'DialNexa publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Batch Calls API, Calls API, and 10 more. Tagged areas include Voice AI, AI Agents, Telephony, Lead Qualification, and Multilingual.
+overview: 'DialNexa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agents API, Batch Calls API, Calls API, and 12 more. Tagged areas include Voice AI, AI Agents, Telephony, Lead Qualification, and Multilingual.
 
 
   The DialNexa catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  DialNexa''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, signup flow, and 29 more developer resources.'
+  DialNexa''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, signup flow, and 31 more developer resources.'
 plans:
-- name: Dialnexa Plans Pricing
+- name: DialNexa Plans Pricing
   plan_count: 5
   slug: dialnexa-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Dialnexa Rate Limits
+  name: DialNexa Rate Limits
   slug: dialnexa-rate-limits
 rules:
 - authorship: generated
@@ -335,35 +359,58 @@ rules:
     warn: 13
   slug: dialnexa-rules
 scopes:
-- name: Dialnexa Scopes
+- name: DialNexa Scopes
   scope_count: 4
   slug: dialnexa-scopes
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 64.4
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 17.9
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.27
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 62.4
+    contract_quality: 60.2
     developer_ergonomics: 78.6
-    discoverability: 71.7
-    operational_transparency: 39.5
-  previous_composite: 63.8
+    discoverability: 81.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.3
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 43.3
+      marker_coverage: 0.0
       total: 30
     mcp: first-party
     skills: first-party
@@ -372,9 +419,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +429,11 @@ score:
 screenshot: https://apis.io/screenshots/dialnexa/dialnexa-2026-09-02T145252.png
 security:
 - kind: authentication
-  name: Dialnexa Authentication
+  name: DialNexa Authentication
   slug: dialnexa-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Dialnexa Domain Security
+  name: DialNexa Domain Security
   slug: dialnexa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

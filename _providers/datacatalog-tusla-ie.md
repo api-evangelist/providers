@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for Tusla Child & Family Agency Open Data, ~1,492 datasets. Base URL https://datacatalog.tusla.ie/api/3/action/.
@@ -44,6 +48,14 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://datacatalog.tusla.ie/user/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.tusla.ie/
 - group: auth
   href: https://artifacts.apis.io/datacatalog-tusla-ie/security/datacatalog-tusla-ie-domain-security.yml
   title: ''
@@ -82,7 +94,7 @@ description: Tusla Child & Family Agency Open Data is a government agency open-d
 finops:
 - has_sources: false
   method: generated
-  name: Datacatalog Tusla Ie Finops
+  name: Tusla Child & Family Agency Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: datacatalog-tusla-ie-finops
@@ -96,19 +108,30 @@ network: true
 overview: 'Tusla Child & Family Agency Open Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  Tusla Child & Family Agency Open Data''s developer surface includes documentation and 6 more developer resources.'
+  Tusla Child & Family Agency Open Data''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: Datacatalog Tusla Ie Plans Pricing
+- name: Tusla Child & Family Agency Open Data Plans Pricing
   plan_count: 0
   slug: datacatalog-tusla-ie-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Datacatalog Tusla Ie Rate Limits
+  name: Tusla Child & Family Agency Open Data Rate Limits
   slug: datacatalog-tusla-ie-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 9.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.52
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -121,7 +144,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 19.0
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -132,15 +155,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 6.5
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/datacatalog-tusla-ie/datacatalog-tusla-ie-2026-06-20T175633.png
 security:
 - kind: domain-security
-  name: Datacatalog Tusla Ie Domain Security
+  name: Tusla Child & Family Agency Open Data Domain Security
   slug: datacatalog-tusla-ie-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: datacatalog-tusla-ie

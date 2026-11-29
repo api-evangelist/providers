@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 4
-  name: Videoamp Agentic Access
+  name: VideoAmp Agentic Access
   operation_count: 118
   slug: videoamp-agentic-access
   summary_line: 118 operations · 50 acting · 4 human-in-the-loop
@@ -315,6 +319,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/videoamp-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/videoamp/terms/videoamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/videoamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/videoamp/eligibility/videoamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/videoamp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/videoamp/ai-preferences/videoamp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/videoamp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/videoamp/data-license/videoamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/videoamp-data-license.yml
 created: '2026-08-02'
 description: VideoAmp is a Los Angeles-based media measurement and advertising technology company, founded in 2014, that operates as a certified national TV currency provider alongside Nielsen and Comscore. Its platform unifies linear TV, streaming and digital viewership onto a single dataset and identity spine (VALID) so agencies, brands and publishers can build audiences, plan and optimize cross-screen media, and measure ad and content outcomes. VideoAmp exposes this as a read-and-write Public API at api.videoamp.dev covering audiences, campaigns, media plans, inventories and rate cards, reach curves, ad and content measurement, data streams and ingestion, and cross-organization data sharing and consent — plus a first-party CLI and a hosted remote MCP server so agents can drive the same operations.
 image: https://videoamp.com/wp-content/uploads/2020/06/5e8e31e378cb39dc533b5e00_blog_covid19-response.jpg
@@ -327,14 +351,14 @@ modified: '2026-10-06'
 name: VideoAmp
 nav: Providers
 network: true
-overview: 'VideoAmp publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Measurements API, Audiences API, Campaigns API, and 12 more. Tagged areas include Media Measurement, Advertising, AdTech, tv-currency, and Audience Measurement.
+overview: 'VideoAmp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Ad Measurements API, Audiences API, Campaigns API, and 12 more. Tagged areas include Media Measurement, Advertising, AdTech, TV Currency, and Audience Measurement.
 
 
   The VideoAmp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VideoAmp''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 25 more developer resources.'
-random_paper: 13
+  VideoAmp''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 29 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -349,15 +373,32 @@ rules:
     warn: 6
   slug: videoamp-rules
 scopes:
-- name: Videoamp Scopes
+- name: VideoAmp Scopes
   scope_count: 4
   slug: videoamp-scopes
   summary_line: 4 scopes · authorizationCode/deviceAuthorization
 score:
   band: developing
-  composite: 50.1
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 47.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.76
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -365,12 +406,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 52.4
+    contract_quality: 59.1
     developer_ergonomics: 57.7
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -378,7 +419,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.1
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,9 +435,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -404,19 +445,19 @@ score:
 screenshot: https://apis.io/screenshots/videoamp/videoamp-2026-08-17T082744.png
 security:
 - kind: authentication
-  name: Videoamp Authentication
+  name: VideoAmp Authentication
   slug: videoamp-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Videoamp Domain Security
+  name: VideoAmp Domain Security
   slug: videoamp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Videoamp Vulnerability Disclosure
+  name: VideoAmp Vulnerability Disclosure
   slug: videoamp-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Videoamp Trust Center
+  name: VideoAmp Trust Center
   slug: videoamp-trust-center
   summary_line: trust center published
 skill_count: 5
@@ -436,7 +477,7 @@ tags:
 - Media Measurement
 - Advertising
 - AdTech
-- tv-currency
+- TV Currency
 - Audience Measurement
 - Media Planning
 - Streaming

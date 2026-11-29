@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 1
-  name: Bud Co Agentic Access
+  name: Bud Financial Agentic Access
   operation_count: 154
   slug: bud-co-agentic-access
   summary_line: 154 operations · 61 acting · 1 human-in-the-loop
@@ -390,7 +394,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Bud Co Finops
+  name: Bud Financial Finops
   primary_unit: call
   service_category: Financial Services - Open Banking and Enrichment
   slug: bud-co-finops
@@ -413,7 +417,7 @@ modified: '2026-05-25'
 name: Bud Financial
 nav: Providers
 network: true
-overview: 'Bud Financial publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation Buckets API, Correct Financial Data API, Create a Connection API, and 29 more. Tagged areas include Open Banking, Transaction Enrichment, Categorization, Affordability, and Payments.
+overview: 'Bud Financial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Aggregation Buckets API, Correct Financial Data API, Create a Connection API, and 29 more. Tagged areas include Open Banking, Transaction Enrichment, Categorization, Affordability, and Payments.
 
 
   The Bud Financial catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -421,13 +425,13 @@ overview: 'Bud Financial publishes 32 API contracts indexed on the [APIs.io](htt
 
   Bud Financial''s developer surface includes authentication, documentation, developer console, support, GitHub presence, and 10 more developer resources.'
 plans:
-- name: Bud Co Plans Pricing
+- name: Bud Financial Plans Pricing
   plan_count: 5
   slug: bud-co-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Bud Co Rate Limits
+  name: Bud Financial Rate Limits
   slug: bud-co-rate-limits
 rules:
 - authorship: generated
@@ -454,13 +458,30 @@ rules:
     warn: 4
   slug: bud-co-rules
 scopes:
-- name: Bud Co Scopes
+- name: Bud Financial Scopes
   scope_count: 0
   slug: bud-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.5
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.5
+      facet: regulatory
+      mean: 20.4
+      score: 23.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.56
   coverage:
     artifact_dirs: 21
     catalog_earned: 61.5
@@ -468,14 +489,14 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 62.2
+    contract_quality: 67.9
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -484,7 +505,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.5
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     contracts:
@@ -497,9 +518,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -507,11 +528,11 @@ score:
 screenshot: https://apis.io/screenshots/bud-co/bud-co-2026-06-20T173739.png
 security:
 - kind: authentication
-  name: Bud Co Authentication
+  name: Bud Financial Authentication
   slug: bud-co-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Bud Co Domain Security
+  name: Bud Financial Domain Security
   slug: bud-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bud-co

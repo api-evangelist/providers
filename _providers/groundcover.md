@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The groundcover platform REST API. Data query endpoints run gcQL pipelines against logs (POST /api/logs/v2/search), trace spans (POST /api/traces/v2/search) and Kubernetes events (POST /api/k8s/v2/eve
@@ -233,6 +237,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/groundcover-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/groundcover/terms/groundcover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groundcover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/groundcover/privacy/groundcover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/groundcover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/groundcover/eligibility/groundcover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/groundcover-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/groundcover/ai-preferences/groundcover-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/groundcover-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/groundcover/data-license/groundcover-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/groundcover-data-license.yml
 created: '2026-03-27'
 description: groundcover is a cloud-native observability platform that uses eBPF for zero-instrumentation monitoring of Kubernetes and Linux workloads, covering logs, metrics, traces, Kubernetes events, real user monitoring, synthetics and AI/LLM observability. Its BYOC (bring your own cloud) architecture keeps the data plane inside the customer's own VPC, which lets it price per monitored host rather than per ingested byte. Programmatic access is delivered through a REST API at api.groundcover.com (gcQL search endpoints for logs, traces and Kubernetes events, a Prometheus-compatible metrics API, and management endpoints for monitors, silences, ingestion keys and pipelines), a remote MCP server at mcp.groundcover.com for agents, official Go, Python and TypeScript SDKs, a CLI, and Terraform, Pulumi and Crossplane providers.
 finops:
@@ -259,7 +288,7 @@ overview: 'Groundcover is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Groundcover catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Groundcover''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 31 more developer resources.'
+  Groundcover''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 36 more developer resources.'
 plans:
 - name: Groundcover Plans Pricing
   plan_count: 4
@@ -267,7 +296,7 @@ plans:
 - name: Groundcover Price Estimates
   plan_count: 0
   slug: groundcover-price-estimates
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Groundcover Rate Limits
@@ -279,9 +308,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 64.0
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 59.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -289,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 69.0
     discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 64.0
+    operational_transparency: 52.4
+  previous_composite: 61.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -304,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

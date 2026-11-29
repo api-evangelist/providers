@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,6 +58,7 @@ apis:
   slug: nhl-stats-api
 - baseURL: https://api-web.nhle.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Game Center API from National Hockey League — 2 operation(s) for game center.
   name: National Hockey League Game Center API
   slug: national-hockey-league-game-center-api
@@ -64,21 +69,25 @@ apis:
   slug: national-hockey-league-players-api
 - baseURL: https://api-web.nhle.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Schedule API from National Hockey League — 1 operation(s) for schedule.
   name: National Hockey League Schedule API
   slug: national-hockey-league-schedule-api
 - baseURL: https://api-web.nhle.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Scores API from National Hockey League — 2 operation(s) for scores.
   name: National Hockey League Scores API
   slug: national-hockey-league-scores-api
 - baseURL: https://api-web.nhle.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Standings API from National Hockey League — 2 operation(s) for standings.
   name: National Hockey League Standings API
   slug: national-hockey-league-standings-api
 - baseURL: https://api-web.nhle.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from National Hockey League — 2 operation(s) for stats.
   name: National Hockey League Stats API
   slug: national-hockey-league-stats-api
@@ -114,6 +123,11 @@ collections:
   name: NHL Web API
   slug: open-national-hockey-league
 common:
+- group: other
+  href: https://artifacts.apis.io/national-hockey-league/capabilities/national-hockey-league-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/national-hockey-league-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -152,14 +166,14 @@ modified: '2026-10-06'
 name: National Hockey League
 nav: Providers
 network: true
-overview: 'National Hockey League publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Game Center API, Players API, Schedule API, and 6 more. Tagged areas include Sports, Hockey, Entertainment, and Professional League.
+overview: 'National Hockey League publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Game Center API, Players API, Schedule API, and 6 more. Tagged areas include Sports, Hockey, Entertainment, and Professional League.
 
 
   The National Hockey League catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  National Hockey League''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 6
+  National Hockey League''s developer surface includes engineering blog and 7 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -175,9 +189,20 @@ rules:
   slug: national-hockey-league-rules
 score:
   band: emerging
-  composite: 17.0
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 19.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.51
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -187,11 +212,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 42.1
+    contract_quality: 47.8
     developer_ergonomics: 2.4
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 17.0
+  previous_composite: 17.5
   provenance:
     agentic_access: derived
     contracts:
@@ -204,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

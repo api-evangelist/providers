@@ -1,0 +1,218 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 10.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Public API exposing financial calculator results via MCP; no OpenAPI spec available.
+  name: Smart Money Calculators API
+  slug: smart-money-calculators-api
+artifact_total: 4
+common:
+- group: agent
+  href: https://artifacts.apis.io/smartmoney77-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://smartmoney77.com/en/terms
+- group: agent
+  href: https://artifacts.apis.io/smartmoney77-com/llms/smartmoney77-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/smartmoney77-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/smartmoney77-com/mcp/smartmoney77-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/smartmoney77-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/smartmoney77-com/well-known/smartmoney77-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/smartmoney77-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/smartmoney77-com/well-known/smartmoney77-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smartmoney77-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smartmoney77-com/hosts/smartmoney77-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smartmoney77-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/smartmoney77-com/vendors/smartmoney77-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/smartmoney77-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://smartmoney77.com/en/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://smartmoney77.com/en/privacy
+- group: auth
+  href: https://artifacts.apis.io/smartmoney77-com/security/smartmoney77-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/smartmoney77-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/smartmoney77-com/security/smartmoney77-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/smartmoney77-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://smartmoney77.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://smartmoney77.com/en/
+- group: company
+  title: ''
+  type: Blog
+  url: https://smartmoney77.com/en/blog
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://smartmoney77.com/en/mcp
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://smartmoney77.com/en/start-investing
+coverage:
+  checked: '2026-11-25'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract is published; only an MCP endpoint is documented.
+  evidence:
+  - status: 200
+    url: https://smartmoney77.com/mcp
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-24'
+description: Smart Money provides a suite of free financial calculators designed to help individuals make informed money decisions. The site offers tools for compound interest, FIRE number, fee analysis, emergency fund planning, and many other personal finance calculations. All calculators are open‑source, require no sign‑up, and aim to improve financial literacy by presenting clear visual results and educational content.
+image: https://smartmoney77.com/og/home-en.jpg?v9
+layout: provider
+mcp_servers:
+- description: Remote MCP server at smartmoney77.com.
+  name: Smart Money MCP Server
+  slug: smartmoney77-com-mcp-yml
+modified: '2026-11-24'
+name: Smart Money
+nav: Providers
+network: true
+overview: 'Smart Money is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Calculator, Personal Finance, and Education.
+
+
+  Smart Money''s developer surface includes documentation, engineering blog, getting-started guide, and 14 more developer resources.'
+random_paper: 17
+score:
+  band: emerging
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 18.4
+      score: 19.6
+      weight: 0.15
+    base: 19.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.6
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 39.8
+    discoverability: 68.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Smart Money Domain Security
+  slug: smartmoney77-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Smart Money Vulnerability Disclosure
+  slug: smartmoney77-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: smartmoney77-com
+tags:
+- Finance
+- Calculator
+- Personal Finance
+- Education
+website: https://smartmoney77.com/
+---

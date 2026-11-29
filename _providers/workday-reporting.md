@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -198,6 +202,16 @@ common:
   title: ''
   type: Partners
   url: https://www.workday.com/en-us/company/partners/overview.html
+- group: other
+  href: https://artifacts.apis.io/workday-reporting/privacy/workday-reporting-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-reporting-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-reporting/compliance/workday-reporting-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-reporting-compliance.yml
 created: '2024-01-01'
 description: APIs for accessing Workday reporting functionality including custom reports, report data extraction, and report management.
 finops:
@@ -234,18 +248,18 @@ modified: '2026-05-19'
 name: Workday Reporting
 nav: Providers
 network: true
-overview: 'Workday Reporting publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Report Metadata API, Reports API, and 5 more. Tagged areas include Analytics, Business Intelligence, Financial Reporting, HR Data, and Reporting.
+overview: 'Workday Reporting publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Report Metadata API, Reports API, and 5 more. Tagged areas include Analytics, Business Intelligence, Financial Reporting, HR Data, and Reporting.
 
 
   The Workday Reporting catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workday Reporting''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, signup flow, and 19 more developer resources.'
+  Workday Reporting''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, signup flow, and 21 more developer resources.'
 plans:
 - name: Workday Reporting Plans Pricing
   plan_count: 1
   slug: workday-reporting-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Workday Reporting Rate Limits
@@ -263,10 +277,21 @@ rules:
     warn: 3
   slug: workday-reporting-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 38.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 39.3
     catalog_earned_first_party: 0.0
     catalog_gap: 75.8
@@ -274,13 +299,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 9.8
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 25.0
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 39.0
+    operational_transparency: 23.8
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     contracts:
@@ -293,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

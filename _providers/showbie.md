@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/showbie-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/showbie/terms/showbie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/showbie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/showbie/privacy/showbie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/showbie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/showbie/eligibility/showbie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/showbie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/showbie/ai-preferences/showbie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/showbie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/showbie/data-license/showbie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/showbie-data-license.yml
 created: '2026-07-17'
 description: Showbie is a K-12 learning platform for iPad that streamlines teaching workflows across assignments, feedback, grading, and classroom communication for teachers, students, and parents. Backed by Point Nine, it combines a digital classroom, annotation and file-sharing tools, and messaging into a single app used by schools worldwide. Showbie exposes no public developer API, SDK, or docs surface; this profile captures the company's public web, support, compliance, privacy, and terms properties, plus a live domain security probe.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/showbie.png
@@ -92,13 +121,24 @@ network: true
 overview: 'Showbie is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, K-12, and Learning Platform.
 
 
-  Showbie''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 9
+  Showbie''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 13.4
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 16.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.17
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +146,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 13.4
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,15 +1,14 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
+  label: Open access
   onboarding: open
-  pricing: paid
+  pricing: unknown
   public: true
   source:
-  - finops
   - authentication
   - rate-limits
   - security
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API Blueprint is a high-level API description language using Markdown-based syntax for designing, documenting, and prototyping APIs. Files use the .apib extension with media type text/vnd.apiblueprint
@@ -60,6 +63,7 @@ apis:
   slug: api-blueprint-parser-api
 - baseURL: https://api.apiblueprint.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Entry point listing the available affordances.
   name: API Blueprint Service Root API
   slug: api-blueprint-service-root-api
@@ -189,6 +193,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/apiaryio/api-blueprint
+- group: commercial
+  href: https://artifacts.apis.io/api-blueprint/terms/api-blueprint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api-blueprint-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/api-blueprint/data-license/api-blueprint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/api-blueprint-data-license.yml
 created: '2026-03-25'
 description: API Blueprint is a high-level API description language using Markdown-based syntax for designing, documenting, and prototyping web APIs. Created by Apiary and released under the MIT License, API Blueprint uses .apib files with a concise Markdown format that makes APIs accessible to both technical and non-technical stakeholders. The project is no longer actively maintained (all apiaryio GitHub repos are archived as of 2024) but remains a notable specification in API design history, influencing later formats like OpenAPI.
 features:
@@ -203,11 +217,11 @@ features:
 - description: API Blueprint evolution was governed through an RFC process similar to Rust and Django, with proposals submitted to the api-blueprint-rfcs repository.
   name: RFC-Driven Governance
 finops:
-- has_sources: false
-  method: generated
-  name: Api Blueprint Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: API Blueprint Finops
+  primary_unit: ''
+  service_category: ''
   slug: api-blueprint-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/api-blueprint.png
@@ -229,21 +243,21 @@ modified: '2026-09-02'
 name: API Blueprint
 nav: Providers
 network: true
-overview: 'API Blueprint publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Composer API, Parser API, Service Root API, and 3 more. Tagged areas include API Design, Specification Language, Markdown, Documentation, and API Description Language.
+overview: 'API Blueprint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Composer API, Parser API, Service Root API, and 3 more. Tagged areas include API Design, Specification Language, Markdown, Documentation, and API Description Language.
 
 
   The API Blueprint catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  API Blueprint''s developer surface includes documentation, CLI, changelog, support, and 21 more developer resources.'
+  API Blueprint''s developer surface includes documentation, CLI, changelog, support, and 23 more developer resources.'
 plans:
-- name: Api Blueprint Plans Pricing
+- name: API Blueprint Plans Pricing
   plan_count: 0
   slug: api-blueprint-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Api Blueprint Rate Limits
+  name: API Blueprint Rate Limits
   slug: api-blueprint-rate-limits
 rules:
 - authorship: generated
@@ -260,9 +274,26 @@ rules:
   slug: api-blueprint-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.46
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 41.9
     catalog_earned_first_party: 0.0
     catalog_gap: 73.1
@@ -270,13 +301,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 52.3
+    contract_quality: 58.9
     developer_ergonomics: 70.8
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 39.7
+    operational_transparency: 19.0
+  previous_composite: 41.5
   provenance:
     conformance: derived
     contracts:
@@ -291,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,11 +332,11 @@ score:
 screenshot: https://apis.io/screenshots/api-blueprint/api-blueprint-2026-06-20T172201.png
 security:
 - kind: authentication
-  name: Api Blueprint Authentication
+  name: API Blueprint Authentication
   slug: api-blueprint-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Api Blueprint Domain Security
+  name: API Blueprint Domain Security
   slug: api-blueprint-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

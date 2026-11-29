@@ -1,0 +1,198 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/fastmarkets/llms/fastmarkets-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fastmarkets-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fastmarkets/hosts/fastmarkets-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fastmarkets-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fastmarkets/vendors/fastmarkets-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fastmarkets-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.fastmarkets.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.fastmarkets.com/privacy-notice/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.fastmarkets.com/insights/pricing-seminar-available-now-how-does-metal-bulletin-assess-metal-prices/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.fastmarkets.com/newsroom/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/fastmarkets
+- group: auth
+  href: https://artifacts.apis.io/fastmarkets/security/fastmarkets-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fastmarkets-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.fastmarkets.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.fastmarkets.com/platform/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.fastmarkets.com/platform/api/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.fastmarkets.com/platform/api/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.fastmarkets.com/platform/api/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.fastmarkets.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.fastmarkets.com/insights/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.fastmarkets.com/login/
+created: '2026-11-09'
+description: Fastmarkets provides commodity price data, forecasts, insights and events across markets such as agriculture, metals, mining, battery raw materials, carbon, and more. Their platform offers data services, consulting, risk management tools, and an API for developers to integrate market intelligence into applications.
+image: https://www.fastmarkets.com/tachyon/2024/05/HomePromoBanner_PricePage-1.png
+layout: provider
+modified: '2026-11-09'
+name: Fastmarkets
+nav: Providers
+network: true
+overview: 'Fastmarkets is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Price Reporting, Commodity Data, Market Forecasts, Risk Management, and Consulting.
+
+
+  Fastmarkets'' developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 10 more developer resources.'
+random_paper: 19
+score:
+  band: emerging
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 22.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.52
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 36.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 45.2
+    discoverability: 57.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.5
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Fastmarkets Domain Security
+  slug: fastmarkets-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: fastmarkets
+tags:
+- Price Reporting
+- Commodity Data
+- Market Forecasts
+- Risk Management
+- Consulting
+- Event
+- Platform
+website: https://www.fastmarkets.com/
+---

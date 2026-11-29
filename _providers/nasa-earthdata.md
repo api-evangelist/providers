@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nasa Earthdata Agentic Access
+  name: NASA Earthdata Agentic Access
   operation_count: 13
   slug: nasa-earthdata-agentic-access
   summary_line: 13 operations
@@ -147,6 +151,26 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/nasa
+- group: commercial
+  href: https://artifacts.apis.io/nasa-earthdata/terms/nasa-earthdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nasa-earthdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nasa-earthdata/privacy/nasa-earthdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nasa-earthdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nasa-earthdata/eligibility/nasa-earthdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nasa-earthdata-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nasa-earthdata/data-license/nasa-earthdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nasa-earthdata-data-license.yml
 created: '2026-06-13'
 description: NASA Earthdata is the Earth Observing System Data and Information System (EOSDIS) portal providing access to NASA's Earth observation data holdings. It offers REST APIs for searching, discovering, and downloading satellite imagery, climate data, and Earth science datasets from NASA missions including the Common Metadata Repository, Harmony data transformation services, Global Imagery Browse Services, and the Application for Extracting and Exploring Analysis Ready Samples.
 finops:
@@ -163,18 +187,18 @@ modified: '2026-06-13'
 name: NASA Earthdata
 nav: Providers
 network: true
-overview: 'NASA Earthdata publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Coverage API, Open API, and 4 more. Tagged areas include Earth Observation, Satellite Data, Climate Data, Remote Sensing, and Geospatial.
+overview: 'NASA Earthdata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Capabilities API, Coverage API, Open API, and 4 more. Tagged areas include Earth Observation, Satellite Data, Climate Data, Remote Sensing, and Geospatial.
 
 
   The NASA Earthdata catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NASA Earthdata''s developer surface includes developer portal, authentication, status page, engineering blog, GitHub presence, and 9 more developer resources.'
+  NASA Earthdata''s developer surface includes developer portal, authentication, status page, engineering blog, GitHub presence, and 13 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -194,9 +218,26 @@ rules:
   slug: nasa-earthdata-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.72
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
@@ -204,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 40.7
+    contract_quality: 45.4
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 32.0
+    operational_transparency: 4.8
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -223,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -233,7 +274,7 @@ score:
 screenshot: https://apis.io/screenshots/nasa-earthdata/nasa-earthdata-2026-06-20T185948.png
 security:
 - kind: domain-security
-  name: Nasa Earthdata Domain Security
+  name: NASA Earthdata Domain Security
   slug: nasa-earthdata-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nasa-earthdata

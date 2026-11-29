@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Quote, price and request a cost segregation workpaper or study on US rental and commercial property.
@@ -169,6 +173,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.clickdragfinance.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/clickdrag-finance/terms/clickdrag-finance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickdrag-finance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickdrag-finance/privacy/clickdrag-finance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickdrag-finance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickdrag-finance/eligibility/clickdrag-finance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickdrag-finance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clickdrag-finance/ai-preferences/clickdrag-finance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clickdrag-finance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickdrag-finance/data-license/clickdrag-finance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickdrag-finance-data-license.yml
 created: '2026-10-30'
 description: ClickDrag Finance provides cost segregation reports and studies for U.S. rental and commercial real estate owners, CPAs, and financial advisors. Their platform offers an API and MCP server that deliver cost segregation calculations, pricing, benchmarks, and consulting booking, with no API key required and generous rate limits. The service helps clients accelerate depreciation deductions and optimize tax savings.
 image: https://www.clickdragfinance.com/og-default.png
@@ -184,40 +213,57 @@ network: true
 overview: 'ClickDrag Finance is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Cost Segregation, Real Estate, and Tax.
 
 
-  ClickDrag Finance''s developer surface includes changelog, documentation, API reference, support, engineering blog, pricing, and 20 more developer resources.'
+  ClickDrag Finance''s developer surface includes changelog, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Clickdrag Finance Plans Pricing
+- name: ClickDrag Finance Plans Pricing
   plan_count: 3
   slug: clickdrag-finance-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Clickdrag Finance Rate Limits
+  name: ClickDrag Finance Rate Limits
   slug: clickdrag-finance-rate-limits
 scopes:
-- name: Clickdrag Finance Scopes
+- name: ClickDrag Finance Scopes
   scope_count: 0
   slug: clickdrag-finance-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.0
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 38.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.24
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 57.3
     catalog_earned_first_party: 24.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 23.1
-    discoverability: 56.7
-    operational_transparency: 50.0
-  previous_composite: 39.5
+    developer_ergonomics: 39.8
+    discoverability: 76.7
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -227,10 +273,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -238,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/clickdrag-finance/clickdrag-finance-2026-11-03T124421.png
 security:
 - kind: authentication
-  name: Clickdrag Finance Authentication
+  name: ClickDrag Finance Authentication
   slug: clickdrag-finance-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Clickdrag Finance Domain Security
+  name: ClickDrag Finance Domain Security
   slug: clickdrag-finance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

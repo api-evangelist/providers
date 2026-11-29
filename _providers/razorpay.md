@@ -17,33 +17,38 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 42.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -66,16 +71,67 @@ apis:
   baseurl_source: declared
   description: The Orders API from Razorpay — 3 operation(s) for orders.
   name: Razorpay Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order
+    question: How do I create an order for a customer?
+  - id: listOrders
+    intent: List orders
+    question: Which orders have been created in my account?
+  - id: getOrder
+    intent: Get an order
+    question: What is the status of one order?
+  - id: updateOrder
+    intent: Update an order
+    question: Can I add notes to an existing order?
+  - id: getOrderPayments
+    intent: List payments for an order
+    question: Which payments have been made against an order?
+  phrasing_ops: 5
   slug: razorpay-orders-api
 - baseURL: https://api.razorpay.com/v1
   baseurl_source: declared
   description: The Payments API from Razorpay — 6 operation(s) for payments.
   name: Razorpay Payments API
+  phrasing_intents:
+  - id: listPayments
+    intent: List payments
+    question: Which payments have been captured in the last month?
+  - id: getPayment
+    intent: Get a payment
+    question: What is the status of a specific payment?
+  - id: updatePayment
+    intent: Add notes to a payment
+    question: Can I attach notes to a payment?
+  - id: capturePayment
+    intent: Capture an authorized payment
+    question: How do I capture a payment that was authorized but not yet captured?
+  - id: getPaymentCard
+    intent: Get the card used for a payment
+    question: Which card was used to pay for a payment?
+  - id: createRefund
+    intent: Refund a captured payment
+    question: How do I refund a captured payment?
+  - id: listPaymentRefunds
+    intent: List refunds for a payment
+    question: Which refunds have been issued against a payment?
+  phrasing_ops: 7
   slug: razorpay-payments-api
 - baseURL: https://api.razorpay.com/v1
   baseurl_source: declared
   description: The Refunds API from Razorpay — 2 operation(s) for refunds.
   name: Razorpay Refunds API
+  phrasing_intents:
+  - id: listRefunds
+    intent: List refunds
+    question: Which refunds have been processed on my account?
+  - id: getRefund
+    intent: Get a refund
+    question: What is the status of a specific refund?
+  - id: updateRefund
+    intent: Add notes to a refund
+    question: Can I add notes to a refund?
+  phrasing_ops: 3
   slug: razorpay-refunds-api
 artifact_total: 21
 asyncapis:
@@ -215,6 +271,11 @@ common:
   title: ''
   type: Blog
   url: https://razorpay.com/blog/
+- group: other
+  href: https://artifacts.apis.io/razorpay/compliance/razorpay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/razorpay-compliance.yml
 created: '2026-05-11'
 description: Razorpay is India's leading full-stack payments and business banking platform, enabling merchants to accept, process, and disburse payments across cards, UPI, netbanking, wallets, EMI, and BNPL through a single integration. Its developer platform exposes a fully RESTful API at https://api.razorpay.com/v1 (with select v2 resources) returning JSON, secured by HTTP Basic authentication using a key_id and key_secret pair. Beyond core payment processing, Razorpay offers payment links, hosted pages, subscriptions, smart routing, refunds, settlements, payouts via RazorpayX, and KYC-driven onboarding.
 finops:
@@ -231,13 +292,13 @@ modified: '2026-05-30'
 name: Razorpay
 nav: Providers
 network: true
-overview: 'Razorpay publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core REST API, Webhooks, Orders API, and 3 more. Tagged areas include Payments, Payment Gateway, Fintech, India, and UPI.
+overview: 'Razorpay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Core REST API, Webhooks, Orders API, and 3 more. Tagged areas include Payments, Payment Gateway, Fintech, India, and UPI.
 
 
   The Razorpay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Razorpay''s developer surface includes sandbox, changelog, authentication, documentation, API reference, pricing, signup flow, and 19 more developer resources.'
+  Razorpay''s developer surface includes sandbox, changelog, authentication, documentation, API reference, pricing, signup flow, and 20 more developer resources.'
 plans:
 - name: Razorpay Plans Pricing
   plan_count: 9
@@ -245,7 +306,7 @@ plans:
 - name: Razorpay Price Estimates
   plan_count: 0
   slug: razorpay-price-estimates
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 34
@@ -266,9 +327,26 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 52.4
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 19.5
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.98
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 50.8
     catalog_earned_first_party: 12.0
     catalog_gap: 64.3
@@ -276,12 +354,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 11.4
-    contract_quality: 54.5
+    contract_quality: 56.1
     developer_ergonomics: 47.6
-    discoverability: 57.1
-    operational_transparency: 55.3
+    discoverability: 64.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -289,7 +367,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 52.4
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     contracts:
@@ -303,8 +381,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

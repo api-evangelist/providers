@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 api_count: 145
 apis:
 - baseURL: https://api.fenergox.com/advanceddashboardcommand
@@ -1785,6 +1789,21 @@ common:
   title: ''
   type: Documentation
   url: https://docs.fenergox.com/developer-hub/event-notifications/event-registry
+- group: operate
+  href: https://artifacts.apis.io/fenergo/deprecation/fenergo-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fenergo-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fenergo/privacy/fenergo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fenergo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fenergo/compliance/fenergo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fenergo-compliance.yml
 created: '2025-05-02'
 description: Fenergo is an Irish-headquartered financial-services SaaS vendor whose Fen-X platform delivers Client Lifecycle Management (CLM), Know Your Customer (KYC), AML screening, client onboarding, transaction monitoring and regulatory compliance to banks, asset managers and financial institutions. The platform is API-first and built on CQRS with event sourcing, so nearly every domain ships a separate Command (write) and Query (read) REST API. Fenergo publishes 145 OpenAPI 3.0/3.1 contracts covering Entity Data, Journey, Policy, Risk, Screening, Associations, Documents, Document Generation, Product, Deals, Collateral, Financial Analysis, Credit Screening, Data Migration, ETL, Bulk Load, Audit, Authorization, Identity, SCIM 2.0, Data Protection, Event Ingress, Event Notifications, Webhooks, Portal, Reporting, Dashboards, Digital IDV, Digital Agents and Transaction Monitoring. Authentication is OAuth 2.0 / OpenID Connect client-credentials against a Duende Identity Server, with mTLS available
   and 105 published granular fenx.* scopes.
@@ -1806,18 +1825,18 @@ modified: '2026-09-09'
 name: Fenergo
 nav: Providers
 network: true
-overview: 'Fenergo publishes 281 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acceptable Document API, Access Layer API, Adapter Mock API, and 278 more. Tagged areas include Compliance, Financial Services, KYC, AML, and Onboarding.
+overview: 'Fenergo publishes 145 API contracts, indexed on the [APIs.io](https://apis.io/) network as 281 APIs, including Acceptable Document API, Access Layer API, Adapter Mock API, and 278 more. Tagged areas include Compliance, Financial Services, KYC, AML, and Onboarding.
 
 
   The Fenergo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fenergo''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, changelog, release notes, and 63 more developer resources.'
+  Fenergo''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, changelog, release notes, and 66 more developer resources.'
 plans:
 - name: Fenergo Plans Pricing
   plan_count: 0
   slug: fenergo-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 25
   name: Fenergo Rate Limits
@@ -1842,9 +1861,26 @@ scopes:
   summary_line: 105 scopes · clientCredentials/authorizationCode/external-token-exchange
 score:
   band: strong
-  composite: 64.3
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 55.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.98
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -1852,18 +1888,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 61.5
     developer_ergonomics: 63.7
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - ireland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.3
+  previous_composite: 65.0
   provenance:
     conformance: first-party
     contracts:
@@ -1879,8 +1915,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

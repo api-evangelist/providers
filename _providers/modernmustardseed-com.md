@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Book It lets people find local home-service and trade businesses inside Claude and ChatGPT, see the services and price ranges those businesses set themselves, check the windows they take work, and sen
@@ -132,6 +136,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://modernmustardseed.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/modernmustardseed-com/terms/modernmustardseed-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modernmustardseed-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modernmustardseed-com/privacy/modernmustardseed-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modernmustardseed-com-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: No OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract found; only human‑readable documentation pages.
@@ -155,33 +169,44 @@ network: true
 overview: 'modernmustardseed-com is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Studio, Web Development, Voice Agents, and Software.
 
 
-  modernmustardseed-com''s developer surface includes authentication, engineering blog, documentation, support, and 13 more developer resources.'
+  modernmustardseed-com''s developer surface includes authentication, engineering blog, documentation, support, and 15 more developer resources.'
 random_paper: 10
 score:
   band: emerging
-  composite: 15.3
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 17.9
+      score: 18.2
+      weight: 0.15
+    base: 21.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.72
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 20.2
-    discoverability: 80.0
-    operational_transparency: 13.2
+    developer_ergonomics: 28.6
+    discoverability: 90.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.0
+  previous_composite: 21.7
   provenance:
     mcp: first-party
   regulatory:
@@ -189,9 +214,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/modernmustardseed-com/modernmustardseed-com-2026-11-03T135749.png
 security:
 - kind: authentication
-  name: Modernmustardseed Com Authentication
+  name: modernmustardseed-com Authentication
   slug: modernmustardseed-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Modernmustardseed Com Domain Security
+  name: modernmustardseed-com Domain Security
   slug: modernmustardseed-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: modernmustardseed-com

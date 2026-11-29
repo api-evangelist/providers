@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Lifemine Agentic Access
+  name: LifeMine Agentic Access
   operation_count: 12
   slug: lifemine-agentic-access
   summary_line: 12 operations
@@ -52,31 +56,37 @@ apis:
   slug: lifeminetx-com-website-wordpress-rest
 - baseURL: https://boards-api.greenhouse.io/v1/boards/lifeminetx
   baseurl_source: declared
+  conformant_ops: 1
   description: Board-level metadata.
   name: LifeMine Board API
   slug: lifemine-board-api
 - baseURL: https://boards-api.greenhouse.io/v1/boards/lifeminetx
   baseurl_source: declared
+  conformant_ops: 2
   description: Department taxonomy.
   name: LifeMine Departments API
   slug: lifemine-departments-api
 - baseURL: https://boards-api.greenhouse.io/v1/boards/lifeminetx
   baseurl_source: declared
+  conformant_ops: 3
   description: Greenhouse education reference data used by application forms.
   name: LifeMine Education API
   slug: lifemine-education-api
 - baseURL: https://boards-api.greenhouse.io/v1/boards/lifeminetx
   baseurl_source: declared
+  conformant_ops: 1
   description: Open roles.
   name: LifeMine Jobs API
   slug: lifemine-jobs-api
 - baseURL: https://boards-api.greenhouse.io/v1/boards/lifeminetx
   baseurl_source: declared
+  conformant_ops: 2
   description: Office / location taxonomy.
   name: LifeMine Offices API
   slug: lifemine-offices-api
 - baseURL: https://boards-api.greenhouse.io/v1/boards/lifeminetx
   baseurl_source: declared
+  conformant_ops: 1
   description: Board sections (empty on this board).
   name: LifeMine Sections API
   slug: lifemine-sections-api
@@ -223,18 +233,23 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lifemine-llms.txt
+- group: other
+  href: https://artifacts.apis.io/lifemine/privacy/lifemine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lifemine-privacy-policy.yml
 created: '2026-08-04'
 description: 'LifeMine (LifeMine Therapeutics) is a clinical-stage biopharmaceutical company pioneering Top-Down Drug Discovery, mining the fungal biosphere for genetically encoded small molecules and developing them into precision medicines for immune-mediated disease and organ transplant rejection. Founded in 2017 by Gregory Verdine, Richard Klausner and WeiQing Zhou, the company is headquartered in Watertown, Massachusetts with sites in Gloucester, Massachusetts and Basel, Switzerland, and has raised more than $320 million. Its lead programme, LIFE-001, is a structurally novel calcineurin inhibitor that entered a first-in-human Phase 1 trial in April 2025. LifeMine publishes no developer portal and no API documentation, and its drug-discovery platform is not exposed publicly. It does, however, operate two genuinely public, anonymous, machine-readable read APIs as byproducts of the platforms it runs: a WordPress REST API serving its news, pages, media and a structured leadership/board
   record set, and a Greenhouse job board API serving its open roles, departments and offices.'
 examples:
 - key_count: 2
-  name: Lifemine Careers Jobs Example
+  name: LifeMine Careers Jobs Example
   slug: lifemine-careers-jobs-example
 - key_count: 1
-  name: Lifemine Careers Offices Example
+  name: LifeMine Careers Offices Example
   slug: lifemine-careers-offices-example
 - key_count: 3
-  name: Lifemine Error 401 Example
+  name: LifeMine Error 401 Example
   slug: lifemine-error-401-example
 image: https://lifeminetx.com/wp-content/uploads/2024/05/cropped-Favicon-B.png
 json_schemas:
@@ -264,14 +279,14 @@ modified: '2026-08-04'
 name: LifeMine
 nav: Providers
 network: true
-overview: 'LifeMine publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Board API, Departments API, Education API, and 4 more. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Life Sciences.
+overview: 'LifeMine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Board API, Departments API, Education API, and 4 more. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Life Sciences.
 
 
   The LifeMine catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LifeMine''s developer surface includes engineering blog, product news, support, authentication, and 23 more developer resources.'
-random_paper: 1
+  LifeMine''s developer surface includes engineering blog, product news, support, authentication, and 24 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -286,22 +301,33 @@ rules:
     warn: 5
   slug: lifemine-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 12.1
+      score: 17.2
+      weight: 0.15
+    base: 25.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.41
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 54.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 26.1
     contract_governance: 18.2
-    contract_quality: 21.7
-    developer_ergonomics: 25.6
-    discoverability: 58.0
+    contract_quality: 25.1
+    developer_ergonomics: 30.4
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -310,7 +336,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.7
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,9 +352,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -337,11 +363,11 @@ score:
 screenshot: https://apis.io/screenshots/lifemine/lifemine-2026-08-07T171642.png
 security:
 - kind: authentication
-  name: Lifemine Authentication
+  name: LifeMine Authentication
   slug: lifemine-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Lifemine Domain Security
+  name: LifeMine Domain Security
   slug: lifemine-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

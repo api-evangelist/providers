@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for programmatic document generation, automation management, and e‑signature workflows.
@@ -169,6 +173,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/docsautomator
+- group: commercial
+  href: https://artifacts.apis.io/docsautomator-co/terms/docsautomator-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docsautomator-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docsautomator-co/privacy/docsautomator-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docsautomator-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docsautomator-co/eligibility/docsautomator-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docsautomator-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/docsautomator-co/ai-preferences/docsautomator-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docsautomator-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docsautomator-co/data-license/docsautomator-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docsautomator-co-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -195,35 +224,52 @@ network: true
 overview: 'docsautomator-co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Document Automation, No-Code, Artificial Intelligence, E-Signature, and Integration.
 
 
-  docsautomator-co''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 20 more developer resources.'
+  docsautomator-co''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Docsautomator Co Plans Pricing
+- name: docsautomator-co Plans Pricing
   plan_count: 3
   slug: docsautomator-co-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Docsautomator Co Rate Limits
+  name: docsautomator-co Rate Limits
   slug: docsautomator-co-rate-limits
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 42.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.32
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 38.6
-    discoverability: 66.1
-    operational_transparency: 50.0
-  previous_composite: 44.2
+    developer_ergonomics: 58.8
+    discoverability: 73.2
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.3
   provenance:
     conformance: derived
     mcp: derived
@@ -233,10 +279,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -244,11 +290,11 @@ score:
 screenshot: https://apis.io/screenshots/docsautomator-co/docsautomator-co-2026-11-03T130848.png
 security:
 - kind: authentication
-  name: Docsautomator Co Authentication
+  name: docsautomator-co Authentication
   slug: docsautomator-co-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Docsautomator Co Domain Security
+  name: docsautomator-co Domain Security
   slug: docsautomator-co-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

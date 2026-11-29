@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 1
   human_in_the_loop: 0
-  name: Drillr Agentic Access
-  operation_count: 0
+  name: drillr Agentic Access
+  operation_count: 29
   slug: drillr-agentic-access
-  summary_line: 0 operations
+  summary_line: 29 operations · 1 acting
 api_count: 1
 apis:
 - description: Hosted Streamable HTTP MCP server (drillr-data) exposing the same financial data as ~10 agent-callable tools covering discovery, filings, signals and arbitrary SQL. Browser OAuth auth, no API key need
@@ -68,6 +72,7 @@ apis:
   slug: drillr-company-api
 - baseURL: https://gateway.drillr.ai/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The machine-readable API contract itself
   name: drillr Public Data API Contract API
   slug: drillr-contract-api
@@ -243,12 +248,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/drillr-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/drillr/terms/drillr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/drillr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/drillr/privacy/drillr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drillr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drillr/eligibility/drillr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/drillr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/drillr/ai-preferences/drillr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/drillr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/drillr/data-license/drillr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/drillr-data-license.yml
 created: '2026-09-13'
 description: 'drillr is a financial data and research API for the US, China and Japan. It provides financial statements, full-text filing search, natural-language company discovery, and research signals extracted from filings, news and earnings calls. The same data is served two ways: a REST API for scripts and pipelines, and a hosted MCP server for AI agents, with every reported figure linking back to its source document.'
 finops:
 - has_sources: true
   method: derived
-  name: Drillr Finops
+  name: drillr Finops
   primary_unit: 100 credits
   service_category: ''
   slug: drillr-finops
@@ -262,24 +292,24 @@ modified: '2026-09-14'
 name: drillr
 nav: Providers
 network: true
-overview: 'drillr publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public Data API Analyst API, Public Data API Company API, Public Data API Contract API, and 9 more. Tagged areas include Financial Data, Stocks, SEC Filings, Fundamentals, and Earnings.
+overview: 'drillr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Public Data API Analyst API, Public Data API Company API, Public Data API Contract API, and 9 more. Tagged areas include Financial Data, Stocks, SEC Filings, Fundamentals, and Earnings.
 
 
   The drillr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  drillr''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, changelog, authentication, and 21 more developer resources.'
+  drillr''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, changelog, authentication, and 26 more developer resources.'
 plans:
-- name: Drillr Plans Pricing
+- name: drillr Plans Pricing
   plan_count: 7
   slug: drillr-plans-pricing
-- name: Drillr Price Estimates
+- name: drillr Price Estimates
   plan_count: 0
   slug: drillr-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Drillr Rate Limits
+  name: drillr Rate Limits
   slug: drillr-rate-limits
 rules:
 - authorship: generated
@@ -296,23 +326,40 @@ rules:
   slug: drillr-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.05
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 59.7
+    contract_quality: 67.3
     developer_ergonomics: 58.9
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 55.7
+    operational_transparency: 33.3
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -328,9 +375,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +385,11 @@ score:
 screenshot: https://apis.io/screenshots/drillr/drillr-2026-10-11T103916.png
 security:
 - kind: authentication
-  name: Drillr Authentication
+  name: drillr Authentication
   slug: drillr-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Drillr Domain Security
+  name: drillr Domain Security
   slug: drillr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -361,7 +408,7 @@ tags:
 - Ownership
 - Corporate Events
 - Analyst Ratings
-- news-signals
+- News Signals
 - MCP
 - Agent-Native
 website: https://drillr.ai

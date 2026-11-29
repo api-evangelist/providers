@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Mobly Agentic Access
+  name: Mob.ly Agentic Access
   operation_count: 27
   slug: mobly-agentic-access
   summary_line: 27 operations · 12 acting
@@ -212,13 +216,38 @@ common:
   title: ''
   type: Login
   url: https://hub.getmobly.com/login
+- group: commercial
+  href: https://artifacts.apis.io/mobly/terms/mobly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mobly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mobly/privacy/mobly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mobly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mobly/eligibility/mobly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mobly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mobly/ai-preferences/mobly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mobly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mobly/data-license/mobly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mobly-data-license.yml
 created: '2026-07-17'
 description: Mob.ly (Mobly) is an AI-powered in-person go-to-market platform — "The Event Marketer's Operating System" — that helps B2B teams plan events, capture and enrich leads in person, engage prospects, and measure pipeline across trade shows and in-real-life (IRL) marketing experiences. Its product suite spans Capture (universal lead capture and OCR badge/business-card scanning), Host (self-run activations, registration pages and Stripe-backed ticketing), Insights (dashboards and reporting), Pulse (speed-to-lead sequences and lead routing) and Scout (event discovery), with native integrations into HubSpot, Salesforce, Pardot, Marketo, Pipedrive, Zoho, Slack, Calendly and generic webhook destinations. Mobly publishes a JSON REST API (v0) at core-api.getmobly.com covering events, leads, lead activity events, activations, tag groups and industry events, authenticated with an organization API key issued by its customer success team. Headquartered in Lehi, Utah and backed by Uncork Capital
   and Jump Capital.
 finops:
 - has_sources: true
   method: derived
-  name: Mobly Finops
+  name: Mob.ly Finops
   primary_unit: ''
   service_category: ''
   slug: mobly-finops
@@ -229,21 +258,21 @@ modified: '2026-08-13'
 name: Mob.ly
 nav: Providers
 network: true
-overview: 'Mob.ly publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activations API, Events API, Industry Events API, and 3 more. Tagged areas include Company, Event, Event Marketing, Lead Capture, and Lead Enrichment.
+overview: 'Mob.ly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Activations API, Events API, Industry Events API, and 3 more. Tagged areas include Company, Event, Event Marketing, Lead Capture, and Lead Enrichment.
 
 
   The Mob.ly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mob.ly''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 20 more developer resources.'
+  Mob.ly''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 25 more developer resources.'
 plans:
-- name: Mobly Plans Pricing
+- name: Mob.ly Plans Pricing
   plan_count: 0
   slug: mobly-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Mobly Rate Limits
+  name: Mob.ly Rate Limits
   slug: mobly-rate-limits
 rules:
 - authorship: generated
@@ -260,22 +289,39 @@ rules:
   slug: mobly-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 52.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.8
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 65.7
+    contract_quality: 68.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -283,7 +329,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.2
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -299,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -309,11 +355,11 @@ score:
 screenshot: https://apis.io/screenshots/mobly/mobly-2026-08-07T183858.png
 security:
 - kind: authentication
-  name: Mobly Authentication
+  name: Mob.ly Authentication
   slug: mobly-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Mobly Domain Security
+  name: Mob.ly Domain Security
   slug: mobly-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

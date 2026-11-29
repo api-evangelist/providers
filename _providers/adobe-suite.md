@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.9
-  scored_at: '2026-11-06'
+  score: 58.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1543
-  human_in_the_loop: 25
+- acting_count: 1538
+  human_in_the_loop: 21
   name: Adobe Suite Agentic Access
   operation_count: 2823
   slug: adobe-suite-agentic-access
-  summary_line: 2823 operations · 1543 acting · 25 human-in-the-loop
+  summary_line: 2823 operations · 1538 acting · 21 human-in-the-loop
 api_count: 70
 apis:
 - description: Integrate e-signature workflows and document signing.
@@ -138,8 +142,8 @@ apis:
     question: How do I retire access levels and move their users to a replacement level?
   phrasing_ops: 11
   slug: adobe-suite-accesslevel-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://lr.adobe.io
+  baseurl_source: contract
   description: Account information for the authenticated user.
   name: Adobe Suite Accounts API
   phrasing_intents:
@@ -179,8 +183,8 @@ apis:
     question: How many acknowledgement records match a filter?
   phrasing_ops: 13
   slug: adobe-suite-acknowledgement-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Ad API from Adobe Suite — 3 operation(s) for ad.
   name: Adobe Suite Ad API
   phrasing_intents:
@@ -195,8 +199,8 @@ apis:
     question: How do I report that a viewer skipped an ad?
   phrasing_ops: 3
   slug: adobe-suite-ad-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Ad Break API from Adobe Suite — 2 operation(s) for ad break.
   name: Adobe Suite Ad Break API
   phrasing_intents:
@@ -208,8 +212,8 @@ apis:
     question: How do I report that an ad break has finished?
   phrasing_ops: 2
   slug: adobe-suite-ad-break-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/disflowprovider
+  baseurl_source: contract
   description: The Adhocrun API from Adobe Suite — 1 operation(s) for adhocrun.
   name: Adobe Suite Adhocrun API
   phrasing_intents:
@@ -277,8 +281,8 @@ apis:
     question: How can I find agile work items that meet certain conditions?
   phrasing_ops: 10
   slug: adobe-suite-agilework-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://lr.adobe.io
+  baseurl_source: contract
   description: Information for albums, which contain references to zero or more assets.
   name: Adobe Suite Albums API
   phrasing_intents:
@@ -333,8 +337,8 @@ apis:
     question: Which alerts is a particular colleague subscribed to?
   phrasing_ops: 7
   slug: adobe-suite-alert-subscriptions-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Annotations API from Adobe Suite — 2 operation(s) for annotations.
   name: Adobe Suite Annotations API
   phrasing_intents:
@@ -506,8 +510,8 @@ apis:
     question: Can I get a grouped report of approval paths?
   phrasing_ops: 5
   slug: adobe-suite-approvalpath-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://lr.adobe.io
+  baseurl_source: contract
   description: Information for assets, typically images or videos.
   name: Adobe Suite Assets API
   phrasing_intents:
@@ -640,8 +644,8 @@ apis:
     question: How do I add a user to an access control role?
   phrasing_ops: 8
   slug: adobe-suite-attribute-based-access-control-roles-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/authoring
+  baseurl_source: contract
   description: Audience metadata templates allow you to programmatically manage audiences in your destination. <br><br> For a description of when to use this endpoint, see the overview on [audience metadata manageme
   name: Adobe Suite Audience metadata templates API
   phrasing_intents:
@@ -709,8 +713,8 @@ apis:
     question: How do I look up a single tags audit event by ID?
   phrasing_ops: 4
   slug: adobe-suite-audit-events-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: The Schema Registry maintains a log of all the changes that have occurred to a resource (class, field group, data type, or schema) between different updates.
   name: Adobe Suite Audit log API
   phrasing_intents:
@@ -956,8 +960,8 @@ apis:
     question: Can I change just a few attributes of a batch without resending all of it?
   phrasing_ops: 12
   slug: adobe-suite-batches-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Behaviors define the nature of data that a schema describes. Each XDM class must reference a specific behavior, which all schemas that employ that class will inherit. Schemas that inherit the "record"
   name: Adobe Suite Behaviors API
   phrasing_intents:
@@ -969,8 +973,8 @@ apis:
     question: What fields does a specific behavior like time-series add?
   phrasing_ops: 2
   slug: adobe-suite-behaviors-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://express-api.adobe.io
+  baseurl_source: contract
   description: The Beta API from Adobe Suite — 4 operation(s) for beta.
   name: Adobe Suite Beta API
   phrasing_intents:
@@ -1019,8 +1023,8 @@ apis:
     question: How many billing records do we have?
   phrasing_ops: 11
   slug: adobe-suite-billingrecord-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Bitrate API from Adobe Suite — 1 operation(s) for bitrate.
   name: Adobe Suite Bitrate API
   phrasing_intents:
@@ -1029,8 +1033,8 @@ apis:
     question: How do I tell Adobe media tracking that a stream's bitrate changed?
   phrasing_ops: 1
   slug: adobe-suite-bitrate-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Branches API from Adobe Suite — 1 operation(s) for branches.
   name: Adobe Suite Branches API
   phrasing_intents:
@@ -1064,8 +1068,8 @@ apis:
     question: How do I find budgeted hours for a project or resource pool?
   phrasing_ops: 6
   slug: adobe-suite-budgetedhour-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Buffer API from Adobe Suite — 1 operation(s) for buffer.
   name: Adobe Suite Buffer API
   phrasing_intents:
@@ -1115,8 +1119,8 @@ apis:
     question: Can I get aggregated report data about burndown events?
   phrasing_ops: 5
   slug: adobe-suite-burndownevent-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Calculated Metrics API from Adobe Suite — 5 operation(s) for calculated metrics.
   name: Adobe Suite Calculated Metrics API
   phrasing_intents:
@@ -1277,8 +1281,8 @@ apis:
     question: How do I change the URL or subscriptions on an existing callback?
   phrasing_ops: 5
   slug: adobe-suite-callbacks-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/ajo/simulations
+  baseurl_source: contract
   description: The Campaign Preview API API from Adobe Suite — 1 operation(s) for campaign preview api.
   name: Adobe Suite Campaign Preview API
   phrasing_intents:
@@ -1287,8 +1291,8 @@ apis:
     question: How will my campaign render for a particular customer profile?
   phrasing_ops: 1
   slug: adobe-suite-campaign-preview-api-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/ajo/simulations
+  baseurl_source: contract
   description: The Campaign Proof API API from Adobe Suite — 2 operation(s) for campaign proof api.
   name: Adobe Suite Campaign Proof API
   phrasing_intents:
@@ -1300,8 +1304,8 @@ apis:
     question: Has my campaign proof finished sending?
   phrasing_ops: 2
   slug: adobe-suite-campaign-proof-api-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform-int.adobe.io/journey/campaigns
+  baseurl_source: contract
   description: Campaign management resource
   name: Adobe Suite Campaign Resource API
   phrasing_intents:
@@ -1328,8 +1332,8 @@ apis:
     question: How do I read a campaign message as a whole, not a single channel variant?
   phrasing_ops: 7
   slug: adobe-suite-campaign-resource-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/journey/orchestration
+  baseurl_source: contract
   description: The Capping configuration API from Adobe Suite — 6 operation(s) for capping configuration.
   name: Adobe Suite Capping configuration API
   phrasing_intents:
@@ -1465,8 +1469,8 @@ apis:
     question: How does a logged-in customer set a payment method on their cart without placing the order?
   phrasing_ops: 1
   slug: adobe-suite-carts-mine-set-payment-information-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://lr.adobe.io
+  baseurl_source: contract
   description: Catalog information for the authenticated user.
   name: Adobe Suite Catalogs API
   phrasing_intents:
@@ -1647,8 +1651,8 @@ apis:
     question: What makes a loyalty challenge go live for customers?
   phrasing_ops: 11
   slug: adobe-suite-challenges-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Chapter API from Adobe Suite — 3 operation(s) for chapter.
   name: Adobe Suite Chapter API
   phrasing_intents:
@@ -1663,8 +1667,8 @@ apis:
     question: How do I record that a viewer skipped a chapter?
   phrasing_ops: 3
   slug: adobe-suite-chapter-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Classes define behavioral aspects of the data within the schema and describe the smallest number of common properties contained in all schemas that implement the same class.
   name: Adobe Suite Classes API
   phrasing_intents:
@@ -1688,8 +1692,8 @@ apis:
     question: How do I delete a custom class I created?
   phrasing_ops: 6
   slug: adobe-suite-classes-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Classification Dataset API from Adobe Suite — 3 operation(s) for classification dataset.
   name: Adobe Suite Classification Dataset API
   phrasing_intents:
@@ -1710,8 +1714,8 @@ apis:
     question: How do I get an import template for a classification dataset?
   phrasing_ops: 5
   slug: adobe-suite-classification-dataset-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Classification Job API from Adobe Suite — 10 operation(s) for classification job.
   name: Adobe Suite Classification Job API
   phrasing_intents:
@@ -1772,8 +1776,8 @@ apis:
     question: How many classifiers match a filter?
   phrasing_ops: 12
   slug: adobe-suite-classifier-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee
+  baseurl_source: contract
   description: Real-time events originating client-side, such as browsers or mobile devices
   name: Adobe Suite Client-to-server collection API
   phrasing_intents:
@@ -1801,8 +1805,8 @@ apis:
     question: Can I fetch the linked identity clusters for a whole list of identities at once?
   phrasing_ops: 2
   slug: adobe-suite-cluster-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Combine multiple PDF Files into a single PDF File
   name: Adobe Suite Combine PDF API
   phrasing_intents:
@@ -1814,8 +1818,8 @@ apis:
     question: Has my PDF merge job finished yet?
   phrasing_ops: 2
   slug: adobe-suite-combine-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io
+  baseurl_source: contract
   description: Core Firefly API operations for generating and manipulating images and videos.
   name: Adobe Suite Common Operations API
   phrasing_intents:
@@ -1901,8 +1905,8 @@ apis:
     question: How do I merge a duplicate company into the one we want to keep?
   phrasing_ops: 12
   slug: adobe-suite-company-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Component Meta Data API from Adobe Suite — 10 operation(s) for component meta data.
   name: Adobe Suite Component Meta Data API
   phrasing_intents:
@@ -1932,8 +1936,8 @@ apis:
     question: Which tags are attached to a list of analytics components?
   phrasing_ops: 16
   slug: adobe-suite-component-meta-data-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io
+  baseurl_source: contract
   description: 'Object composite image generation: prompt-based composite, precise composite, and adaptive composite endpoints.'
   name: Adobe Suite Composite Operations API
   phrasing_intents:
@@ -1948,8 +1952,8 @@ apis:
     question: Can the object's lighting and colors be adjusted to match the background?
   phrasing_ops: 3
   slug: adobe-suite-composite-operations-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://s3d.adobe.io
+  baseurl_source: contract
   description: The Composites API from Adobe Suite — 1 operation(s) for composites.
   name: Adobe Suite Composites API
   phrasing_intents:
@@ -1958,8 +1962,8 @@ apis:
     question: How do I place a 3D product model in front of an AI-generated background?
   phrasing_ops: 1
   slug: adobe-suite-composites-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Compress a PDF File
   name: Adobe Suite Compress PDF API
   phrasing_intents:
@@ -2069,8 +2073,8 @@ apis:
     question: How do I record a customer's CCPA request to opt out of the sale of their data?
   phrasing_ops: 1
   slug: adobe-suite-consent-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/ajo/content
+  baseurl_source: contract
   description: The Content fragment API API from Adobe Suite — 5 operation(s) for content fragment api.
   name: Adobe Suite Content fragment API
   phrasing_intents:
@@ -2100,8 +2104,8 @@ apis:
     question: Did my last fragment publication succeed, fail or is it still in progress?
   phrasing_ops: 8
   slug: adobe-suite-content-fragment-api-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/ajo/content
+  baseurl_source: contract
   description: The Content template API API from Adobe Suite — 2 operation(s) for content template api.
   name: Adobe Suite Content template API
   phrasing_intents:
@@ -2125,8 +2129,8 @@ apis:
     question: Can I just rename a template or change its description without resending the content?
   phrasing_ops: 6
   slug: adobe-suite-content-template-api-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The ContentSets API from Adobe Suite — 8 operation(s) for contentsets.
   name: Adobe Suite Content Sets API
   phrasing_intents:
@@ -2178,8 +2182,8 @@ apis:
     question: Can I produce an aggregated report of context-sensitive help entries?
   phrasing_ops: 5
   slug: adobe-suite-contextsensitivehelp-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: Convert PDF documents to InDesign (INDD or IDML) format. The output is a ZIP file containing the converted documents and all associated assets.
   name: Adobe Suite Convert PDF to InDesign API
   phrasing_intents:
@@ -2191,8 +2195,8 @@ apis:
     question: Is my PDF to InDesign conversion finished, and where do I download the ZIP?
   phrasing_ops: 2
   slug: adobe-suite-convert-pdf-to-indesign-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Create PDF document from Microsoft Office documents (Word, Excel and PowerPoint), Markdown and Image file formats.
   name: Adobe Suite Create PDF API
   phrasing_intents:
@@ -2204,8 +2208,8 @@ apis:
     question: How do I know when my PDF conversion job is finished?
   phrasing_ops: 2
   slug: adobe-suite-create-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/authoring
+  baseurl_source: contract
   description: If a Platform customer does not need to provide any authentication credentials to connect to your destination, a credentials configuration can provide the required credentials instead. Note that you m
   name: Adobe Suite Credentials API
   phrasing_intents:
@@ -2226,8 +2230,8 @@ apis:
     question: How do I remove a credential configuration a destination no longer needs?
   phrasing_ops: 5
   slug: adobe-suite-credentials-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: Submit and execute custom scripts for InDesign automation. Supports comprehensive scripting capabilities for document manipulation and processing.
   name: Adobe Suite Custom Scripts API
   phrasing_intents:
@@ -2533,8 +2537,8 @@ apis:
     question: How do I leave a note on a data element for my team?
   phrasing_ops: 6
   slug: adobe-suite-data-elements-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: Create document variations from CSV data and InDesign templates. Supports UTF-16BE encoding for CSV files, which is necessary for languages or characters requiring multi-byte representation. For plain
   name: Adobe Suite Data Merge API
   phrasing_intents:
@@ -2546,8 +2550,8 @@ apis:
     question: Which data merge fields does my InDesign template expect?
   phrasing_ops: 2
   slug: adobe-suite-data-merge-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://illustrator-api.adobe.io
+  baseurl_source: contract
   description: Data merge, create rendition, and shared job status for asynchronous Illustrator API jobs.
   name: Adobe Suite Data Merge & Create Rendition API
   phrasing_intents:
@@ -2562,8 +2566,8 @@ apis:
     question: Has my Illustrator data merge or rendition job finished?
   phrasing_ops: 3
   slug: adobe-suite-data-merge-create-rendition-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Data types are used as reference field types in classes or schemas to define complex types. Data types may define multiple sub-fields providing a consistent multi-field structure.
   name: Adobe Suite Data types API
   phrasing_intents:
@@ -2619,8 +2623,8 @@ apis:
     question: How do I stop and remove a destination dataflow?
   phrasing_ops: 5
   slug: adobe-suite-dataflows-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The datarepair API from Adobe Suite — 4 operation(s) for datarepair.
   name: Adobe Suite Datarepair API
   phrasing_intents:
@@ -2663,8 +2667,8 @@ apis:
     question: How do I stop a dataset from being deleted on its scheduled expiry?
   phrasing_ops: 5
   slug: adobe-suite-dataset-expiration-ttl-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/ajo/relational
+  baseurl_source: contract
   description: The DatasetEnablement API from Adobe Suite — 3 operation(s) for datasetenablement.
   name: Adobe Suite Dataset Enablement API
   phrasing_intents:
@@ -2710,8 +2714,8 @@ apis:
     question: Which data usage labels are applied to a dataset?
   phrasing_ops: 10
   slug: adobe-suite-datasets-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Date Ranges API from Adobe Suite — 2 operation(s) for date ranges.
   name: Adobe Suite Date Ranges API
   phrasing_intents:
@@ -2732,8 +2736,8 @@ apis:
     question: How do I save a new custom date range to reuse across Analytics projects?
   phrasing_ops: 5
   slug: adobe-suite-date-ranges-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Schema descriptors are tenant-level metadata used to provide interpretive details on how data based on certain schemas may relate or interact with one another.
   name: Adobe Suite Descriptors API
   phrasing_intents:
@@ -2754,8 +2758,8 @@ apis:
     question: How do I remove a descriptor I added to a schema?
   phrasing_ops: 5
   slug: adobe-suite-descriptors-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/authoring
+  baseurl_source: contract
   description: Destination configurations contain essential metadata for individual destinations, including their name, category, description, and more. The settings in this configuration also determine how Experien
   name: Adobe Suite Destination configurations API
   phrasing_intents:
@@ -2776,8 +2780,8 @@ apis:
     question: How do I remove a destination configuration I no longer use?
   phrasing_ops: 5
   slug: adobe-suite-destination-configurations-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/authoring
+  baseurl_source: contract
   description: After you have configured and tested your destination, you can use the destination publishing endpoint to submit it to Adobe for review and publishing. Read more in the [destination publishing API tut
   name: Adobe Suite Destination publishing API
   phrasing_intents:
@@ -2792,8 +2796,8 @@ apis:
     question: What's the publishing status of a destination I submitted?
   phrasing_ops: 3
   slug: adobe-suite-destination-publishing-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/authoring
+  baseurl_source: contract
   description: Destination server configurations contain information about the server receiving the messages (the server on your side). Template configurations allow you to configure how to format the exported messa
   name: Adobe Suite Destination servers and templates API
   phrasing_intents:
@@ -2814,13 +2818,13 @@ apis:
     question: How do I remove a destination server configuration I no longer use?
   phrasing_ops: 5
   slug: adobe-suite-destination-servers-and-templates-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/core/activation/authoring
+  baseurl_source: contract
   description: The Destination Authoring API provides several tools to test file-based and streaming destinations. Read the overview documents for testing [file-based](https://experienceleague.adobe.com/en/docs/expe
   name: Adobe Suite Destination testing API
   slug: adobe-suite-destination-testing-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Dimensions API from Adobe Suite — 2 operation(s) for dimensions.
   name: Adobe Suite Dimensions API
   phrasing_intents:
@@ -2955,8 +2959,8 @@ apis:
     question: How many documents do we have in Workfront?
   phrasing_ops: 37
   slug: adobe-suite-document-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Merge Word based templates with input JSON data to create Word and PDF documents
   name: Adobe Suite Document Generation API
   phrasing_intents:
@@ -2968,8 +2972,8 @@ apis:
     question: Is my document generation job finished yet?
   phrasing_ops: 2
   slug: adobe-suite-document-generation-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: Retrieve information from INDD / IDML documents including layers, links and fonts.
   name: Adobe Suite Document Info API
   phrasing_intents:
@@ -3074,8 +3078,8 @@ apis:
     question: How do I obtain proofing tokens to open a document version in proofing?
   phrasing_ops: 9
   slug: adobe-suite-documentversion-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Domain API from Adobe Suite — 4 operation(s) for domain.
   name: Adobe Suite Domain API
   phrasing_intents:
@@ -3102,8 +3106,8 @@ apis:
     question: Where do I get the token to prove I own a custom domain?
   phrasing_ops: 7
   slug: adobe-suite-domain-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Domain Mappings - CDN Configurations API from Adobe Suite — 5 operation(s) for domain mappings - cdn configurations.
   name: Adobe Suite Domain Mappings - CDN Configurations API
   phrasing_intents:
@@ -3133,8 +3137,8 @@ apis:
     question: Which custom domains are mapped to a particular Edge Delivery Services site?
   phrasing_ops: 8
   slug: adobe-suite-domain-mappings-cdn-configurations-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Download API from Adobe Suite — 1 operation(s) for download.
   name: Adobe Suite Download API
   phrasing_intents:
@@ -3143,8 +3147,8 @@ apis:
     question: How do I track what a user watched while they were offline?
   phrasing_ops: 1
   slug: adobe-suite-download-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://audio-video-api.adobe.io
+  baseurl_source: contract
   description: 'Endpoints for Dynamic Graphics Render (DGR): template describe, presets, render, job status, cancel a render job, and list render jobs. The Cancel (`PUT /v1/cancel/{jobId}`) and List Render Jobs (`GET'
   name: Adobe Suite Dynamic Graphics Render API
   phrasing_intents:
@@ -3165,8 +3169,8 @@ apis:
     question: Which of my video render jobs are still running?
   phrasing_ops: 5
   slug: adobe-suite-dynamic-graphics-render-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The EDS Sites API from Adobe Suite — 3 operation(s) for eds sites.
   name: Adobe Suite EDS Sites API
   phrasing_intents:
@@ -3306,8 +3310,8 @@ apis:
     question: How do I delete a single profile entity by its identity?
   phrasing_ops: 3
   slug: adobe-suite-entities-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Environment Advanced Networking Configuration API from Adobe Suite — 1 operation(s) for environment advanced networking configuration.
   name: Adobe Suite Environment Advanced Networking Configuration API
   phrasing_intents:
@@ -3322,8 +3326,8 @@ apis:
     question: How do I switch off advanced networking for an environment?
   phrasing_ops: 3
   slug: adobe-suite-environment-advanced-networking-configuration-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Environment Restore From Backup API from Adobe Suite — 5 operation(s) for environment restore from backup.
   name: Adobe Suite Environment Restore From Backup API
   phrasing_intents:
@@ -3375,8 +3379,8 @@ apis:
     question: Which host does a tag environment deliver its builds to?
   phrasing_ops: 17
   slug: adobe-suite-environments-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Error API from Adobe Suite — 1 operation(s) for error.
   name: Adobe Suite Error API
   phrasing_intents:
@@ -3395,8 +3399,8 @@ apis:
     question: How big is the audience my estimate job predicted?
   phrasing_ops: 1
   slug: adobe-suite-estimates-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Events API from Adobe Suite — 6 operation(s) for events.
   name: Adobe Suite Events API
   phrasing_intents:
@@ -3455,8 +3459,8 @@ apis:
     question: Is there a high-throughput option for triggering unitary campaign messages at volume?
   phrasing_ops: 6
   slug: adobe-suite-execution-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Execution Artifacts API from Adobe Suite — 2 operation(s) for execution artifacts.
   name: Adobe Suite Execution Artifacts API
   phrasing_intents:
@@ -3561,8 +3565,8 @@ apis:
     question: How do I kick off a training run for an experiment?
   phrasing_ops: 10
   slug: adobe-suite-experiments-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: The Schema Registry API allows you to transfer and share XDM resources between sandboxes and IMS Organizations. For any schema, field group, or data type, you can generate an export payload containing
   name: Adobe Suite Export/Import API
   phrasing_intents:
@@ -3593,8 +3597,8 @@ apis:
     question: Can I stop a profile export that is still running?
   phrasing_ops: 4
   slug: adobe-suite-export-jobs-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Convert a PDF File to a non-PDF File
   name: Adobe Suite Export PDF API
   phrasing_intents:
@@ -3606,8 +3610,8 @@ apis:
     question: Is my PDF export job finished yet?
   phrasing_ops: 2
   slug: adobe-suite-export-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: The Export PDF Form Data API will retrieve the data from a PDF form and return it as a JSON file.
   name: Adobe Suite Export PDF Form Data API
   phrasing_intents:
@@ -3824,8 +3828,8 @@ apis:
     question: How many external page sections are configured?
   phrasing_ops: 14
   slug: adobe-suite-externalsection-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Extract content from PDF documents and output it in a structured JSON format, along with tables and figures
   name: Adobe Suite Extract PDF API
   phrasing_intents:
@@ -3868,8 +3872,8 @@ apis:
     question: Can I get grouped totals of favorites as a report?
   phrasing_ops: 8
   slug: adobe-suite-favorite-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: A field group is a reusable component that defines one or more fields to implement certain functions within a schema based on a compatible class.
   name: Adobe Suite Field groups API
   phrasing_intents:
@@ -3956,8 +3960,8 @@ apis:
     question: How do I enable, disable or otherwise change the state of a dataflow?
   phrasing_ops: 7
   slug: adobe-suite-flows-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://experience.adobe.io
+  baseurl_source: contract
   description: Folders are a capability that let you better organize your business objects for easier navigability and categorization.
   name: Adobe Suite Folders API
   phrasing_intents:
@@ -3997,8 +4001,8 @@ apis:
     question: Which operators are allowed in Data Prep mapping expressions?
   phrasing_ops: 3
   slug: adobe-suite-functions-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: 'Creates an access token using client id and client secret. Click <a href="https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/IMS/">here</a> to refer '
   name: Adobe Suite Generate Token API
   phrasing_intents:
@@ -4364,8 +4368,8 @@ apis:
     question: How many hour entries have been logged?
   phrasing_ops: 13
   slug: adobe-suite-hour-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Convert HTML Resources to a PDF File
   name: Adobe Suite Html to PDF API
   phrasing_intents:
@@ -4412,8 +4416,8 @@ apis:
     question: Can I rename or re-describe an existing custom namespace?
   phrasing_ops: 4
   slug: adobe-suite-identity-namespace-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://illustrator-api.adobe.io
+  baseurl_source: contract
   description: Convert raster artwork to vector format using Illustrator Image Trace. These jobs run asynchronously.
   name: Adobe Suite Image Trace API
   phrasing_intents:
@@ -4425,8 +4429,8 @@ apis:
     question: Has my image-to-vector job finished?
   phrasing_ops: 2
   slug: adobe-suite-image-trace-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: The Import PDF Form Data API will take the form data provided as a JSON, insert it into the PDF form, and generate the resulting PDF.
   name: Adobe Suite Import PDF Form Data API
   phrasing_intents:
@@ -4545,8 +4549,8 @@ apis:
     question: How do I clear every IP restriction on a sandbox?
   phrasing_ops: 3
   slug: adobe-suite-ip-access-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The IP Allowlist API from Adobe Suite — 2 operation(s) for ip allowlist.
   name: Adobe Suite IP Allowlist API
   phrasing_intents:
@@ -4567,8 +4571,8 @@ apis:
     question: How do I restrict access to a program to certain IP addresses?
   phrasing_ops: 5
   slug: adobe-suite-ip-allowlist-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The IP Allowlist Binding API from Adobe Suite — 2 operation(s) for ip allowlist binding.
   name: Adobe Suite IP Allowlist Binding API
   phrasing_intents:
@@ -4658,8 +4662,8 @@ apis:
     question: How many iterations do we have?
   phrasing_ops: 12
   slug: adobe-suite-iteration-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: 'Track job execution status and lifecycle events. Retrieves the most recent status event for jobs across different execution stages: `not_started` (job creation), `running` (execution begins), `succeed'
   name: Adobe Suite Job Status API
   phrasing_intents:
@@ -4671,8 +4675,8 @@ apis:
     question: How do I poll a Photoshop v2 or auto-crop job?
   phrasing_ops: 2
   slug: adobe-suite-job-status-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io
+  baseurl_source: contract
   description: Operations related to journey management
   name: Adobe Suite Journeys API
   phrasing_intents:
@@ -4809,8 +4813,8 @@ apis:
     question: How do I kick off a build for a tags library?
   phrasing_ops: 30
   slug: adobe-suite-libraries-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cc-libraries.adobe.io
+  baseurl_source: contract
   description: App-facing APIs for Adobe CC Libraries.
   name: Adobe Suite Library Service API
   phrasing_intents:
@@ -4840,8 +4844,8 @@ apis:
     question: How do I permanently purge several archived elements from a library?
   phrasing_ops: 19
   slug: adobe-suite-library-service-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cc-libraries.adobe.io
+  baseurl_source: contract
   description: App-facing APIs specifically for Adobe CC Library Bookmarks.
   name: Adobe Suite Library Service - Bookmarks API
   phrasing_intents:
@@ -4859,8 +4863,8 @@ apis:
     question: How do I un-bookmark a library?
   phrasing_ops: 4
   slug: adobe-suite-library-service-bookmarks-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cc-libraries.adobe.io
+  baseurl_source: contract
   description: App-facing APIs specifically for Adobe CC Public Libraries.
   name: Adobe Suite Library Service - Public API
   phrasing_intents:
@@ -4925,8 +4929,8 @@ apis:
     question: Can I get like totals grouped by person or note?
   phrasing_ops: 5
   slug: adobe-suite-like-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Convert a PDF File to a Linearized or Web Optimized PDF File
   name: Adobe Suite Linearize PDF API
   phrasing_intents:
@@ -4958,8 +4962,8 @@ apis:
     question: How do I end my current API session?
   phrasing_ops: 1
   slug: adobe-suite-logout-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://audio-video-api.adobe.io
+  baseurl_source: contract
   description: Endpoints for managing asynchronous jobs.
   name: Adobe Suite Manage jobs API
   phrasing_intents:
@@ -5067,8 +5071,8 @@ apis:
     question: Can I fetch several merge policies at once by passing their IDs?
   phrasing_ops: 7
   slug: adobe-suite-merge-policies-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform-int.adobe.io/journey/campaigns
+  baseurl_source: contract
   description: Metadata collection
   name: Adobe Suite Metadata Resource API
   phrasing_intents:
@@ -5161,8 +5165,8 @@ apis:
     question: How many milestone paths exist in Workfront?
   phrasing_ops: 10
   slug: adobe-suite-milestonepath-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: '"Mixin" is the former term for a field group. The /mixins endpoints are deprecated and only maintained as legacy endpoints. For new implementations, please use the /fieldgroups endpoint instead.'
   name: Adobe Suite Mixins (deprecated) API
   phrasing_intents:
@@ -5383,8 +5387,8 @@ apis:
     question: How do I see the totals of a B2B negotiable quote cart?
   phrasing_ops: 1
   slug: adobe-suite-negotiable-carts-cartid-totals-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Network infrastructure API from Adobe Suite — 2 operation(s) for network infrastructure.
   name: Adobe Suite Network infrastructure API
   phrasing_intents:
@@ -5514,8 +5518,8 @@ apis:
     question: Which custom forms are attached to a given project or task?
   phrasing_ops: 6
   slug: adobe-suite-objectcategory-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Perform OCR on a PDF File
   name: Adobe Suite OCR API
   phrasing_intents:
@@ -5558,8 +5562,8 @@ apis:
     question: How many issues match a given filter?
   phrasing_ops: 41
   slug: adobe-suite-optask-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/ajo/campaign-orchestration
+  baseurl_source: contract
   description: The Orchestrated campaigns API from Adobe Suite — 1 operation(s) for orchestrated campaigns.
   name: Adobe Suite Orchestrated campaigns API
   phrasing_intents:
@@ -5599,8 +5603,8 @@ apis:
     question: How do I check the status of a single order on v3?
   phrasing_ops: 9
   slug: adobe-suite-orders-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Rotate and delete pages of a PDF File
   name: Adobe Suite Page Manipulation API
   phrasing_intents:
@@ -5705,8 +5709,8 @@ apis:
     question: How many parameter options are defined?
   phrasing_ops: 10
   slug: adobe-suite-parameteroption-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Pause API from Adobe Suite — 1 operation(s) for pause.
   name: Adobe Suite Pause API
   phrasing_intents:
@@ -5715,8 +5719,8 @@ apis:
     question: How do I tell Media Edge that a viewer paused playback?
   phrasing_ops: 1
   slug: adobe-suite-pause-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Operation to create the tagged pdf and excel report for accessibility auto-tag use case.
   name: Adobe Suite PDF Accessibility Auto-Tag API
   phrasing_intents:
@@ -5728,8 +5732,8 @@ apis:
     question: How do I know when my PDF auto-tag job has finished?
   phrasing_ops: 2
   slug: adobe-suite-pdf-accessibility-auto-tag-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Accessibility Checker API will check PDF files to see if they meet the machine-verifiable requirements of PDF/UA and WCAG.
   name: Adobe Suite PDF Accessibility Checker API
   phrasing_intents:
@@ -5741,8 +5745,8 @@ apis:
     question: Is my PDF accessibility check finished yet?
   phrasing_ops: 2
   slug: adobe-suite-pdf-accessibility-checker-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Create electronic seal on PDF documents like invoices, agreements etc using the digital certificate issued to the user by Trust Service Provider.
   name: Adobe Suite PDF Electronic Seal API
   phrasing_intents:
@@ -5754,8 +5758,8 @@ apis:
     question: Has my PDF electronic seal job finished yet?
   phrasing_ops: 2
   slug: adobe-suite-pdf-electronic-seal-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Extract basic information about a PDF document.
   name: Adobe Suite PDF Properties API
   phrasing_intents:
@@ -5767,8 +5771,8 @@ apis:
     question: Is my PDF properties extraction job done yet?
   phrasing_ops: 2
   slug: adobe-suite-pdf-properties-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Convert a PDF File to image files
   name: Adobe Suite PDF To Images API
   phrasing_intents:
@@ -5780,8 +5784,8 @@ apis:
     question: Has my PDF to image conversion finished?
   phrasing_ops: 2
   slug: adobe-suite-pdf-to-images-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Extract content from PDF documents and output it in a well-formatted LLM-friendly Markdown text, along with tables and figures
   name: Adobe Suite PDF To Markdown API
   phrasing_intents:
@@ -5793,8 +5797,8 @@ apis:
     question: Is my PDF to Markdown conversion done yet?
   phrasing_ops: 2
   slug: adobe-suite-pdf-to-markdown-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: PDF Watermark API will add a watermark in PDF document.
   name: Adobe Suite PDF Watermark API
   phrasing_intents:
@@ -5837,8 +5841,8 @@ apis:
     question: Can I apply my recorded Photoshop actions file to images in the cloud?
   phrasing_ops: 17
   slug: adobe-suite-photoshop-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://photoshop-api.adobe.io
+  baseurl_source: contract
   description: Photoshop APIs for image processing operations
   name: Adobe Suite Photoshop APIs API
   phrasing_intents:
@@ -5862,8 +5866,8 @@ apis:
     question: How do I read the layer structure of a PSD file?
   phrasing_ops: 6
   slug: adobe-suite-photoshop-apis-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Ping API from Adobe Suite — 1 operation(s) for ping.
   name: Adobe Suite Ping API
   phrasing_intents:
@@ -5872,8 +5876,8 @@ apis:
     question: How often do I need to send ping events during main content playback?
   phrasing_ops: 1
   slug: adobe-suite-ping-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Pipeline Execution API from Adobe Suite — 8 operation(s) for pipeline execution.
   name: Adobe Suite Pipeline Execution API
   phrasing_intents:
@@ -5903,8 +5907,8 @@ apis:
     question: What code quality or test metrics did a pipeline step report?
   phrasing_ops: 9
   slug: adobe-suite-pipeline-execution-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Pipelines API from Adobe Suite — 3 operation(s) for pipelines.
   name: Adobe Suite Pipelines API
   phrasing_intents:
@@ -5925,8 +5929,8 @@ apis:
     question: How do I reset a pipeline's cached artifacts?
   phrasing_ops: 5
   slug: adobe-suite-pipelines-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Play API from Adobe Suite — 1 operation(s) for play.
   name: Adobe Suite Play API
   phrasing_intents:
@@ -6292,8 +6296,8 @@ apis:
     question: Can I remove a delete request from the profile system jobs list?
   phrasing_ops: 4
   slug: adobe-suite-profile-system-jobs-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee
+  baseurl_source: contract
   description: Collect specific data for Platform profile(s)
   name: Adobe Suite Profile updates API
   phrasing_intents:
@@ -6343,8 +6347,8 @@ apis:
     question: How many programs do we have in Workfront?
   phrasing_ops: 22
   slug: adobe-suite-program-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Programs API from Adobe Suite — 5 operation(s) for programs.
   name: Adobe Suite Programs API
   phrasing_intents:
@@ -6405,8 +6409,8 @@ apis:
     question: How many projects do we have right now?
   phrasing_ops: 32
   slug: adobe-suite-project-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Projects API from Adobe Suite — 3 operation(s) for projects.
   name: Adobe Suite Projects API
   phrasing_intents:
@@ -6518,8 +6522,8 @@ apis:
     question: How do I get notified at my own URL when something changes in a tag property?
   phrasing_ops: 24
   slug: adobe-suite-properties-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Add encryption and/or restrict permissions on a PDF File
   name: Adobe Suite Protect PDF API
   phrasing_intents:
@@ -6531,8 +6535,8 @@ apis:
     question: Is my PDF protection job finished yet?
   phrasing_ops: 2
   slug: adobe-suite-protect-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://workfront.adobe.io/unified-approvals
+  baseurl_source: contract
   description: The Public API from Adobe Suite — 6 operation(s) for public.
   name: Adobe Suite Public API
   phrasing_intents:
@@ -6769,8 +6773,8 @@ apis:
     question: How much of my data hygiene quota have I used this month?
   phrasing_ops: 1
   slug: adobe-suite-quota-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Rapid Development Environments API from Adobe Suite — 1 operation(s) for rapid development environments.
   name: Adobe Suite Rapid Development Environments API
   phrasing_intents:
@@ -6898,8 +6902,8 @@ apis:
     question: Can I search records with sorting rules sent in a request body?
   phrasing_ops: 6
   slug: adobe-suite-records-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://audio-video-api.adobe.io
+  baseurl_source: contract
   description: Endpoints for video reframing.
   name: Adobe Suite Reframe API
   phrasing_intents:
@@ -6914,8 +6918,8 @@ apis:
     question: How do I check whether my reframed video is ready?
   phrasing_ops: 3
   slug: adobe-suite-reframe-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Region Deployments API from Adobe Suite — 2 operation(s) for region deployments.
   name: Adobe Suite Region Deployments API
   phrasing_intents:
@@ -6933,8 +6937,8 @@ apis:
     question: How do I remove a region from an environment?
   phrasing_ops: 4
   slug: adobe-suite-region-deployments-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Regions API from Adobe Suite — 1 operation(s) for regions.
   name: Adobe Suite Regions API
   phrasing_intents:
@@ -6943,8 +6947,8 @@ apis:
     question: Which regions can I create Cloud Manager environments in for my program?
   phrasing_ops: 1
   slug: adobe-suite-regions-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://status.adobe.io
+  baseurl_source: contract
   description: Query and view the product taxonomy of Adobe Products and Services.
   name: Adobe Suite Registry API
   phrasing_intents:
@@ -6971,8 +6975,8 @@ apis:
     question: Can I get status event messages translated into a single language?
   phrasing_ops: 7
   slug: adobe-suite-registry-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: Replace file-based links in InDesign documents with AEM URLs. Particularly useful for customers working with Adobe Experience Manager (AEM) using Adobe Asset Link, enabling designers to work with outp
   name: Adobe Suite Remap Links API
   phrasing_intents:
@@ -6981,8 +6985,8 @@ apis:
     question: Can I convert the file-based links in an InDesign document into Experience Manager asset URLs?
   phrasing_ops: 1
   slug: adobe-suite-remap-links-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Remove password protection from a PDF File
   name: Adobe Suite Remove Protection API
   phrasing_intents:
@@ -6994,8 +6998,8 @@ apis:
     question: How do I know when a PDF has been unlocked?
   phrasing_ops: 2
   slug: adobe-suite-remove-protection-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://indesign.adobe.io
+  baseurl_source: contract
   description: Create file renditions in specified formats (e.g., PNG, JPEG, or PDF).
   name: Adobe Suite Rendition API
   phrasing_intents:
@@ -7026,8 +7030,8 @@ apis:
     question: Can I get grouped totals of budgeted hours as a report?
   phrasing_ops: 5
   slug: adobe-suite-reportablebudgetedhour-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Reports API from Adobe Suite — 3 operation(s) for reports.
   name: Adobe Suite Reports API
   phrasing_intents:
@@ -7042,8 +7046,8 @@ apis:
     question: What are the top pages in a report suite over the last 90 days?
   phrasing_ops: 3
   slug: adobe-suite-reports-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Repositories API from Adobe Suite — 2 operation(s) for repositories.
   name: Adobe Suite Repositories API
   phrasing_intents:
@@ -7491,8 +7495,8 @@ apis:
     question: Can I cancel or otherwise act on a running dataflow run?
   phrasing_ops: 5
   slug: adobe-suite-runs-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: You can generate sample data for any specified schema within the Schema Library. The response object returned can then be used as the source of dataset ingestion.
   name: Adobe Suite Sample data API
   phrasing_intents:
@@ -7501,8 +7505,8 @@ apis:
     question: Can I see an example record that matches my XDM schema?
   phrasing_ops: 1
   slug: adobe-suite-sample-data-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://s3d.adobe.io
+  baseurl_source: contract
   description: The Scenes API from Adobe Suite — 5 operation(s) for scenes.
   name: Adobe Suite Scenes API
   phrasing_intents:
@@ -7616,8 +7620,8 @@ apis:
     question: How do I check whether a particular run of my scheduled query succeeded?
   phrasing_ops: 14
   slug: adobe-suite-schedules-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Schemas provide an abstract definition of a real-world object along with constraints and expectations that can be applied and used to validate data.
   name: Adobe Suite Schemas API
   phrasing_intents:
@@ -7782,8 +7786,8 @@ apis:
     question: Where does a given search object sit in the folder taxonomy?
   phrasing_ops: 3
   slug: adobe-suite-segment-search-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Segments API from Adobe Suite — 3 operation(s) for segments.
   name: Adobe Suite Segments API
   phrasing_intents:
@@ -7807,8 +7811,8 @@ apis:
     question: How do I delete a segment nobody uses anymore?
   phrasing_ops: 6
   slug: adobe-suite-segments-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee
+  baseurl_source: contract
   description: Real-time events forwarded by a private server
   name: Adobe Suite Server-to-server collection API
   phrasing_intents:
@@ -7820,8 +7824,8 @@ apis:
     question: How can my server push many events from different users in one authenticated call?
   phrasing_ops: 2
   slug: adobe-suite-server-to-server-collection-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The Session API from Adobe Suite — 4 operation(s) for session.
   name: Adobe Suite Session API
   phrasing_intents:
@@ -7870,8 +7874,8 @@ apis:
     question: How do I move an existing source connection to a different state?
   phrasing_ops: 8
   slug: adobe-suite-source-connections-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://s3d.adobe.io
+  baseurl_source: contract
   description: The Spaces API from Adobe Suite — 2 operation(s) for spaces.
   name: Adobe Suite Spaces API
   phrasing_intents:
@@ -7883,8 +7887,8 @@ apis:
     question: How can I upload several files into a temporary space with the v2 multipart endpoint?
   phrasing_ops: 2
   slug: adobe-suite-spaces-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://s3d.adobe.io
+  baseurl_source: contract
   description: The SpacesFrameIO API from Adobe Suite — 1 operation(s) for spacesframeio.
   name: Adobe Suite Spaces Frame IO API
   phrasing_intents:
@@ -7893,8 +7897,8 @@ apis:
     question: Can I use a Frame.io folder as the source for Substance 3D API jobs?
   phrasing_ops: 1
   slug: adobe-suite-spacesframeio-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://s3d.adobe.io
+  baseurl_source: contract
   description: The SpacesNextFrameIO API from Adobe Suite — 1 operation(s) for spacesnextframeio.
   name: Adobe Suite Spaces Next Frame IO API
   phrasing_intents:
@@ -7903,8 +7907,8 @@ apis:
     question: How do I bring a folder from next.frame.io into a Substance 3D space?
   phrasing_ops: 1
   slug: adobe-suite-spacesnextframeio-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://s3d.adobe.io
+  baseurl_source: contract
   description: The SpacesURL API from Adobe Suite — 1 operation(s) for spacesurl.
   name: Adobe Suite Spaces URL API
   phrasing_intents:
@@ -7913,8 +7917,8 @@ apis:
     question: Can I upload files to Substance 3D from URLs instead of sending the bytes?
   phrasing_ops: 1
   slug: adobe-suite-spacesurl-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services-ue1.adobe.io
+  baseurl_source: contract
   description: Split a PDF File into multiple PDF Files
   name: Adobe Suite Split PDF API
   phrasing_intents:
@@ -7926,8 +7930,8 @@ apis:
     question: How do I know when my PDF split job has finished?
   phrasing_ops: 2
   slug: adobe-suite-split-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The SSL Certificates API from Adobe Suite — 3 operation(s) for ssl certificates.
   name: Adobe Suite SSL Certificates API
   phrasing_intents:
@@ -7951,8 +7955,8 @@ apis:
     question: Can Adobe issue a domain-validated certificate for my domains instead of me uploading one?
   phrasing_ops: 6
   slug: adobe-suite-ssl-certificates-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net/ee/va/v1
+  baseurl_source: contract
   description: The States API from Adobe Suite — 1 operation(s) for states.
   name: Adobe Suite States API
   phrasing_intents:
@@ -7961,8 +7965,8 @@ apis:
     question: What endpoint notifies the service that some states have changed?
   phrasing_ops: 1
   slug: adobe-suite-states-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Returns {TENANT_ID} along with information regarding IMS Org usage of the Schema Registry such as resource counts, recently created resources, and class usage.
   name: Adobe Suite Stats API
   phrasing_intents:
@@ -7971,8 +7975,8 @@ apis:
     question: How do I find my tenant ID for the Schema Registry?
   phrasing_ops: 1
   slug: adobe-suite-stats-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://express-api.adobe.io
+  baseurl_source: contract
   description: The Status API from Adobe Suite — 2 operation(s) for status.
   name: Adobe Suite Status API
   phrasing_intents:
@@ -7981,8 +7985,8 @@ apis:
     question: Is my Adobe Express job finished yet?
   phrasing_ops: 1
   slug: adobe-suite-status-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://dcs.adobedc.net
+  baseurl_source: contract
   description: Streaming ingestion allows you to send data from client and server-side devices to Experience Platform in real-time. It drives Real-Time Customer Profile by creating personalized experiences.
   name: Adobe Suite Streaming Ingestion API
   phrasing_intents:
@@ -8081,8 +8085,8 @@ apis:
     question: How do I unblock a domain so mail can go to it again?
   phrasing_ops: 13
   slug: adobe-suite-suppression-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://experience.adobe.io
+  baseurl_source: contract
   description: Tag categories let you organize your tags into meaningful sets, allowing you to provide more context to the tag's purpose.
   name: Adobe Suite Tag categories API
   phrasing_intents:
@@ -8317,8 +8321,8 @@ apis:
     question: How many template tasks exist across our templates?
   phrasing_ops: 14
   slug: adobe-suite-templatetask-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Tenants API from Adobe Suite — 2 operation(s) for tenants.
   name: Adobe Suite Tenants API
   phrasing_intents:
@@ -8330,8 +8334,8 @@ apis:
     question: How do I look up a single tenant by its ID?
   phrasing_ops: 2
   slug: adobe-suite-tenants-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://audio-video-api.adobe.io
+  baseurl_source: contract
   description: Endpoints for Text-to-Avatar operations.
   name: Adobe Suite Text To Avatar API
   phrasing_intents:
@@ -8346,8 +8350,8 @@ apis:
     question: How do I turn a script into a talking avatar video?
   phrasing_ops: 3
   slug: adobe-suite-text-to-avatar-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://audio-video-api.adobe.io
+  baseurl_source: contract
   description: Endpoints for text-to-speech operations.
   name: Adobe Suite Text To Speech API
   phrasing_intents:
@@ -8539,8 +8543,8 @@ apis:
     question: Which two-factor methods can this admin user sign in with?
   phrasing_ops: 1
   slug: adobe-suite-tfa-tfat-user-providers-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/journey/orchestration
+  baseurl_source: contract
   description: The Throttling configuration API from Adobe Suite — 6 operation(s) for throttling configuration.
   name: Adobe Suite Throttling configuration API
   phrasing_intents:
@@ -8657,8 +8661,8 @@ apis:
     question: Where do I check a transfer's details on the v3 API?
   phrasing_ops: 6
   slug: adobe-suite-transfers-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://audio-video-api.adobe.io
+  baseurl_source: contract
   description: Endpoints for transcribing and dubbing audio/video content.
   name: Adobe Suite Translate and lip sync API
   phrasing_intents:
@@ -8794,8 +8798,8 @@ apis:
     question: How many UI views exist in our instance?
   phrasing_ops: 21
   slug: adobe-suite-uiview-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform.adobe.io/data/foundation/schemaregistry
+  baseurl_source: contract
   description: Union schemas aggregate the fields of all schemas that implement the same class (such as ExperienceEvent or Profile) into a single schema. They are used by Real-time Customer Profile to merge data tog
   name: Adobe Suite Unions API
   phrasing_intents:
@@ -8838,8 +8842,8 @@ apis:
     question: Can I page an object's updates starting from a given note and journal entry?
   phrasing_ops: 12
   slug: adobe-suite-update-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io
+  baseurl_source: contract
   description: Image upscaling with the precise upsampler.
   name: Adobe Suite Upscale API
   phrasing_intents:
@@ -8848,8 +8852,8 @@ apis:
     question: How do I upscale a low-resolution image with Firefly?
   phrasing_ops: 1
   slug: adobe-suite-upscale-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Usage Logs API from Adobe Suite — 1 operation(s) for usage logs.
   name: Adobe Suite Usage Logs API
   phrasing_intents:
@@ -9159,8 +9163,8 @@ apis:
     question: How do I find the saved preferences for a particular user?
   phrasing_ops: 6
   slug: adobe-suite-userprefvalue-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io/api
+  baseurl_source: contract
   description: The Users API from Adobe Suite — 2 operation(s) for users.
   name: Adobe Suite Users API
   phrasing_intents:
@@ -9182,8 +9186,8 @@ apis:
     question: How do I change the description or tags on an Experience Platform dataset?
   phrasing_ops: 1
   slug: adobe-suite-v2-datasets-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://cloudmanager.adobe.io
+  baseurl_source: contract
   description: The Variables API from Adobe Suite — 2 operation(s) for variables.
   name: Adobe Suite Variables API
   phrasing_intents:
@@ -9232,8 +9236,8 @@ apis:
     question: Can I count only the part of my assigned work that matches a filter?
   phrasing_ops: 24
   slug: adobe-suite-work-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://platform-int.adobe.io/journey/campaigns
+  baseurl_source: contract
   description: Workflow collection
   name: Adobe Suite Workflow Resource API
   phrasing_intents:
@@ -9920,7 +9924,7 @@ modified: '2026-08-13'
 name: Adobe Suite
 nav: Providers
 network: true
-overview: 'Adobe Suite publishes 479 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accelerated Queries API, Access Control Policies API, Accesslevel API, and 476 more. Tagged areas include Artificial Intelligence, Analytics, Automation, Commerce, and Creative.
+overview: 'Adobe Suite publishes 70 API contracts, indexed on the [APIs.io](https://apis.io/) network as 479 APIs, including Accelerated Queries API, Access Control Policies API, Accesslevel API, and 476 more. Tagged areas include Artificial Intelligence, Analytics, Automation, Commerce, and Creative.
 
 
   The Adobe Suite catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -9931,7 +9935,7 @@ plans:
 - name: Adobe Suite Plans Pricing
   plan_count: 3
   slug: adobe-suite-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 9
   name: Adobe Suite Rate Limits
@@ -9956,9 +9960,26 @@ scopes:
   summary_line: 10 scopes
 score:
   band: exemplar
-  composite: 79.0
+  composite: 76.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 66.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.99
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
@@ -9966,18 +9987,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 58.2
+    contract_quality: 58.7
     developer_ergonomics: 89.9
-    discoverability: 71.7
-    operational_transparency: 71.1
+    discoverability: 81.7
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -9994,8 +10021,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

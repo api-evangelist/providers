@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -58,6 +62,7 @@ apis:
   slug: parseur-async-api
 - baseURL: https://api.parseur.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bootstrap API from Parseur — 1 operation(s) for bootstrap.
   name: Parseur Bootstrap API
   slug: parseur-bootstrap-api
@@ -226,6 +231,31 @@ common:
   title: ''
   type: RateLimits
   url: https://developer.parseur.com/
+- group: commercial
+  href: https://artifacts.apis.io/parseur/terms/parseur-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parseur-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parseur/privacy/parseur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parseur-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parseur/eligibility/parseur-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parseur-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parseur/ai-preferences/parseur-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parseur-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parseur/data-license/parseur-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parseur-data-license.yml
 created: '2026-05-25'
 description: Parseur is an AI-powered document and email parsing platform headquartered in Singapore that automatically extracts structured data from PDFs, emails, scanned documents, and arbitrary file uploads, then routes the resulting JSON, CSV, or Excel records into downstream systems via webhooks, native integrations, or its REST API. The platform combines Vision AI, Text AI, template-based extraction, OCR, normalization, and field validation behind a forwarding email address per mailbox, and connects to more than 1,000 applications including Zapier, Make, n8n, Power Automate, Google Sheets, Airtable, Salesforce, Excel, and Slack. Parseur exposes a public REST API at https://api.parseur.com with an OpenAPI 3.1 specification covering mailbox (parser) management, document upload and lifecycle, templates, custom export configurations, and webhook subscriptions, secured with a per-account Token-based Authorization header. Pricing is volume-based on pages processed, with a permanent free
   tier (20 pages/month) and Base, Scale, and Enterprise tiers that scale up to 10 million pages per month.
@@ -243,13 +273,13 @@ modified: '2026-05-25'
 name: Parseur
 nav: Providers
 network: true
-overview: 'Parseur publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async API, Bootstrap API, Document API, and 3 more. Tagged areas include Artificial Intelligence, Document Parsing, Document Processing, Document Extraction, and Email Parsing.
+overview: 'Parseur publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Async API, Bootstrap API, Document API, and 3 more. Tagged areas include Artificial Intelligence, Document Parsing, Document Processing, Document Extraction, and Email Parsing.
 
 
   The Parseur catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Parseur''s developer surface includes authentication, developer portal, signup flow, documentation, engineering blog, pricing, GitHub presence, and 22 more developer resources.'
+  Parseur''s developer surface includes authentication, developer portal, signup flow, documentation, engineering blog, pricing, GitHub presence, and 27 more developer resources.'
 plans:
 - name: Parseur Plans Pricing
   plan_count: 18
@@ -257,7 +287,7 @@ plans:
 - name: Parseur Price Estimates
   plan_count: 0
   slug: parseur-price-estimates
-random_paper: 2
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -273,28 +303,45 @@ rules:
   slug: parseur-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.16
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 25
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 13.6
-    contract_quality: 56.3
+    contract_quality: 58.7
     developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 39.5
+    discoverability: 73.2
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 50.3
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     contracts:
@@ -308,8 +355,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

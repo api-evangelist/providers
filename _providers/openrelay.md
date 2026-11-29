@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'OpenAI-compatible chat completions API (POST /v1/chat/completions) and, for supporting models, an Anthropic-compatible Messages API (POST /v1/messages). Drop-in: point the official OpenAI SDKs at the '
@@ -81,6 +85,7 @@ apis:
   slug: openrelay-files-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
+  conformant_ops: 1
   description: Machine-to-machine endpoints used by platform infrastructure. Not part of the public API.
   name: OpenRelay Internal API
   slug: openrelay-internal-api
@@ -356,12 +361,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/openrelay/terms/openrelay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openrelay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openrelay/privacy/openrelay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openrelay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openrelay/eligibility/openrelay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openrelay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openrelay/data-license/openrelay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openrelay-data-license.yml
 created: '2026-07-17'
 description: 'OpenRelay is a Y Combinator-backed distributed GPU cloud for production AI inference — "the CDN of inference." It runs a global mesh of GPUs (RTX 4090/5090, A100, H100) that teams reach through a single API: rent dedicated GPU VMs with SSH and persistent volumes, stand up autoscaling inference clusters behind an endpoint, or call hosted open models via an OpenAI-compatible (and Anthropic Messages-compatible) API. Anyone can also join as a provider and earn on idle compute. The control-plane REST API (api.openrelay.inc) manages orgs, VMs, clusters, snapshots, billing, usage, transfers, provider nodes, batches, files, and webhooks, and is fully driveable from the first-party `orl` CLI — which also ships an official MCP server for agents. Traffic reroutes across healthy nodes in milliseconds, with pricing OpenRelay claims is up to 90% cheaper than the hyperscalers.'
 finops:
 - has_sources: true
   method: derived
-  name: Openrelay Finops
+  name: OpenRelay Finops
   primary_unit: gpu-hour
   service_category: ''
   slug: openrelay-finops
@@ -376,18 +401,18 @@ modified: '2026-10-06'
 name: OpenRelay
 nav: Providers
 network: true
-overview: 'OpenRelay publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Batches API, and 16 more. Tagged areas include Company, GPU, Inference, Artificial Intelligence, and Machine Learning.
+overview: 'OpenRelay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, API Keys API, Batches API, and 16 more. Tagged areas include Company, GPU, Inference, Artificial Intelligence, and Machine Learning.
 
 
   The OpenRelay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OpenRelay''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
+  OpenRelay''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 32 more developer resources.'
 plans:
-- name: Openrelay Plans Pricing
+- name: OpenRelay Plans Pricing
   plan_count: 4
   slug: openrelay-plans-pricing
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -403,23 +428,40 @@ rules:
   slug: openrelay-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 52.8
+    contract_quality: 57.6
     developer_ergonomics: 56.5
     discoverability: 71.7
-    operational_transparency: 52.6
-  previous_composite: 58.4
+    operational_transparency: 54.8
+  previous_composite: 61.6
   provenance:
     conformance: derived
     contracts:
@@ -441,8 +483,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -450,15 +492,15 @@ score:
 screenshot: https://apis.io/screenshots/openrelay/openrelay-2026-08-07T190635.png
 security:
 - kind: authentication
-  name: Openrelay Authentication
+  name: OpenRelay Authentication
   slug: openrelay-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Openrelay Domain Security
+  name: OpenRelay Domain Security
   slug: openrelay-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Openrelay Vulnerability Disclosure
+  name: OpenRelay Vulnerability Disclosure
   slug: openrelay-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

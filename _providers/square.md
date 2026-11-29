@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.8
-  scored_at: '2026-11-06'
+  score: 65.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 170
+- acting_count: 168
   human_in_the_loop: 3
   name: Square Agentic Access
   operation_count: 305
   slug: square-agentic-access
-  summary_line: 305 operations · 170 acting · 3 human-in-the-loop
+  summary_line: 305 operations · 168 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: The Reporting API (Beta) provides a new way to access all of a business's data to build custom reports and integrations, surfacing sales, payments, and operational metrics across a seller's Square acc
@@ -1835,6 +1839,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/square-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/square/terms/square-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/square-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/square/privacy/square-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/square-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/square/compliance/square-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/square-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/square/eligibility/square-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/square-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/square/ai-preferences/square-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/square-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/square/data-license/square-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/square-data-license.yml
 created: '2025-02-08'
 description: Square provides APIs for payment processing, point of sale, and business management solutions enabling developers to build custom commerce applications.
 examples:
@@ -2555,13 +2589,13 @@ modified: '2026-06-03'
 name: Square
 nav: Providers
 network: true
-overview: 'Square publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including BookingCustomAttributes API, Bookings API, Cards API, and 42 more. Tagged areas include Booking, Location, Square, Restaurant, and Catalog.
+overview: 'Square publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including BookingCustomAttributes API, Bookings API, Cards API, and 42 more. Tagged areas include Booking, Location, Square, Restaurant, and Catalog.
 
 
   The Square catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Square''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, API reference, getting-started guide, and 110 more developer resources.'
+  Square''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, API reference, getting-started guide, and 116 more developer resources.'
 plans:
 - name: Square Plans Pricing
   plan_count: 4
@@ -2569,7 +2603,7 @@ plans:
 - name: Square Price Estimates
   plan_count: 0
   slug: square-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Square Rate Limits
@@ -2629,28 +2663,45 @@ scopes:
   summary_line: 58 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 76.1
+  composite: 75.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 71.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.86
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 50
     catalog_earned: 68.0
     catalog_earned_first_party: 12.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 72.9
+    contract_quality: 74.6
     developer_ergonomics: 82.1
-    discoverability: 59.2
-    operational_transparency: 52.6
+    discoverability: 60.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - ireland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.7
+  previous_composite: 75.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2665,13 +2716,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 37.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/square/square-2026-06-20T194428.png
 security:
 - kind: authentication

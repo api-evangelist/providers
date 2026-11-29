@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Playht Agentic Access
+  name: PlayHT Agentic Access
   operation_count: 13
   slug: playht-agentic-access
   summary_line: 13 operations · 6 acting
@@ -194,7 +198,7 @@ description: PlayHT, now operating as PlayAI, is a generative voice platform off
 finops:
 - has_sources: false
   method: generated
-  name: Playht Finops
+  name: PlayHT Finops
   primary_unit: ''
   service_category: API
   slug: playht-finops
@@ -205,7 +209,7 @@ modified: '2026-05-29'
 name: PlayHT
 nav: Providers
 network: true
-overview: 'PlayHT publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including PlayAI Text-to-Speech API, PlayAI Voice Agents API, Agents API, and 5 more. Tagged areas include Voice, Text-to-Speech, Voice Cloning, Voice Agents, and Streaming.
+overview: 'PlayHT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including PlayAI Text-to-Speech API, PlayAI Voice Agents API, Agents API, and 5 more. Tagged areas include Voice, Text-to-Speech, Voice Cloning, Voice Agents, and Streaming.
 
 
   The PlayHT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -213,13 +217,13 @@ overview: 'PlayHT publishes 8 API contracts indexed on the [APIs.io](https://api
 
   PlayHT''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Playht Plans Pricing
+- name: PlayHT Plans Pricing
   plan_count: 1
   slug: playht-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Playht Rate Limits
+  name: PlayHT Rate Limits
   slug: playht-rate-limits
 rules:
 - authorship: generated
@@ -238,7 +242,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -266,20 +270,20 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Playht Authentication
+  name: PlayHT Authentication
   slug: playht-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Playht Domain Security
+  name: PlayHT Domain Security
   slug: playht-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: playht
@@ -289,9 +293,9 @@ tags:
 - Voice Cloning
 - Voice Agents
 - Streaming
-- PlayDialog
+- Play Dialog
 - Play 3.0
-- PlayNote
+- Play Note
 - Multilingual
 - Real-Time
 - Defunct

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful API providing programmatic access to BrightLocal local SEO tools including local rank tracking, listings management, citation building, reputation management, and AI-powered insights. Uses API
@@ -102,7 +106,7 @@ description: BrightLocal is a local SEO platform offering a REST API for managin
 finops:
 - has_sources: false
   method: generated
-  name: Brightlocal Finops
+  name: BrightLocal Finops
   primary_unit: ''
   service_category: ''
   slug: brightlocal-finops
@@ -130,17 +134,28 @@ overview: 'BrightLocal is listed with 1 API on the [APIs.io](https://apis.io/) n
 
   BrightLocal''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Brightlocal Plans Pricing
+- name: BrightLocal Plans Pricing
   plan_count: 6
   slug: brightlocal-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Brightlocal Rate Limits
+  name: BrightLocal Rate Limits
   slug: brightlocal-rate-limits
 score:
   band: emerging
-  composite: 19.7
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 20.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.11
   coverage:
     artifact_dirs: 10
     catalog_earned: 54.0
@@ -150,13 +165,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 11.9
-    discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 19.7
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 19.1
   provenance:
     mcp: first-party
   regulatory:
@@ -164,9 +179,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +190,7 @@ score:
 screenshot: https://apis.io/screenshots/brightlocal/brightlocal-2026-06-20T173703.png
 security:
 - kind: domain-security
-  name: Brightlocal Domain Security
+  name: BrightLocal Domain Security
   slug: brightlocal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brightlocal

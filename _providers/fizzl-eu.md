@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Fizzl Eu Agentic Access
+  name: fizzl-eu Agentic Access
   operation_count: 2
   slug: fizzl-eu-agentic-access
   summary_line: 2 operations · 1 acting
@@ -51,6 +55,11 @@ apis:
   slug: fizzl-buy-api
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/fizzl-eu/mcp/fizzl-eu-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/fizzl-eu-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/fizzl-eu/agentic-access/fizzl-eu-agentic-access.yml
   title: ''
@@ -116,6 +125,31 @@ common:
   title: ''
   type: Documentation
   url: https://fizzl.eu/guides/
+- group: commercial
+  href: https://artifacts.apis.io/fizzl-eu/terms/fizzl-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fizzl-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fizzl-eu/privacy/fizzl-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fizzl-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fizzl-eu/eligibility/fizzl-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fizzl-eu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fizzl-eu/ai-preferences/fizzl-eu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fizzl-eu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fizzl-eu/data-license/fizzl-eu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fizzl-eu-data-license.yml
 created: '2026-10-29'
 description: Fizzl provides a suite of tools that enable AI agents to make and verify payments autonomously. By checking payments before an agent signs them and after responses, Fizzl ensures safe transactions across multiple payment networks without requiring API keys. The platform offers live services, a wallet, and a marketplace of over 50,000 paid endpoints, supporting AI-driven applications in finance, data retrieval, and more.
 image: https://fizzl.eu/og-image.jpg?v=4
@@ -130,8 +164,8 @@ overview: 'fizzl-eu is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The fizzl-eu catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fizzl-eu''s developer surface includes documentation and 13 more developer resources.'
-random_paper: 6
+  fizzl-eu''s developer surface includes documentation and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -147,41 +181,52 @@ rules:
   slug: fizzl-eu-rules
 score:
   band: emerging
-  composite: 12.6
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 19.5
+      score: 15.8
+      weight: 0.15
+    base: 18.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.03
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 73.2
-    operational_transparency: 2.6
+    developer_ergonomics: 9.5
+    discoverability: 75.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.5
+  previous_composite: 18.0
   provenance:
     agentic_access: derived
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,7 +235,7 @@ score:
 screenshot: https://apis.io/screenshots/fizzl-eu/fizzl-eu-2026-11-03T132116.png
 security:
 - kind: domain-security
-  name: Fizzl Eu Domain Security
+  name: fizzl-eu Domain Security
   slug: fizzl-eu-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fizzl-eu

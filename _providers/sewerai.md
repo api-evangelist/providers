@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 276
   human_in_the_loop: 1
-  name: Sewerai Agentic Access
+  name: SewerAI Agentic Access
   operation_count: 476
   slug: sewerai-agentic-access
   summary_line: 476 operations · 276 acting · 1 human-in-the-loop
@@ -393,13 +397,43 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/sewerai/terms/sewerai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sewerai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sewerai/privacy/sewerai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sewerai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sewerai/compliance/sewerai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sewerai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sewerai/eligibility/sewerai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sewerai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sewerai/ai-preferences/sewerai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sewerai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sewerai/data-license/sewerai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sewerai-data-license.yml
 created: '2026-08-27'
 description: SewerAI is a Walnut Creek, California software company (founded 2019, SewerAI Corp) building AI computer-vision and cloud asset-management software for underground wastewater infrastructure. Its platform pairs PIONEER, a cloud CCTV inspection and sewer asset-management environment, with AutoCode, a computer-vision engine that automatically assigns NASSCO observation codes to sewer pipe, lateral and manhole inspection video, plus Risk & Rehab, Sewer3D, QAI and Smart Project Builder. It is NASSCO-certified software for PACP, LACP and MACP import and export, and sells to municipal utilities, engineering firms and inspection contractors. SewerAI publishes a versioned REST Enterprise API (v1) at api.sewerai.com for creating organizations, assets, projects, inspections, observations and videos, uploading inspection footage via presigned S3 posts, kicking off AutoCode runs, and pulling coded results and exports back into GIS, CMMS and work-order systems such as Esri ArcGIS, Trimble
   Cityworks, OpenGov Cartegraph, Lucity, Infor and Unearth.
 finops:
 - has_sources: true
   method: derived
-  name: Sewerai Finops
+  name: SewerAI Finops
   primary_unit: ''
   service_category: ''
   slug: sewerai-finops
@@ -563,21 +597,21 @@ modified: '2026-08-27'
 name: SewerAI
 nav: Providers
 network: true
-overview: 'SewerAI publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Usage API, Accounts API, Analytics API, and 28 more. Tagged areas include Wastewater, Water Infrastructure, Sewer Inspection, Asset Management, and Computer Vision.
+overview: 'SewerAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Account Usage API, Accounts API, Analytics API, and 28 more. Tagged areas include Wastewater, Water Infrastructure, Sewer Inspection, Asset Management, and Computer Vision.
 
 
   The SewerAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SewerAI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  SewerAI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
-- name: Sewerai Plans Pricing
+- name: SewerAI Plans Pricing
   plan_count: 3
   slug: sewerai-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Sewerai Rate Limits
+  name: SewerAI Rate Limits
   slug: sewerai-rate-limits
 rules:
 - authorship: generated
@@ -594,23 +628,40 @@ rules:
   slug: sewerai-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.53
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 62.9
+    contract_quality: 68.5
     developer_ergonomics: 49.4
-    discoverability: 74.1
-    operational_transparency: 44.7
-  previous_composite: 64.7
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -627,8 +678,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -636,19 +687,19 @@ score:
 screenshot: https://apis.io/screenshots/sewerai/sewerai-2026-09-02T155055.png
 security:
 - kind: authentication
-  name: Sewerai Authentication
+  name: SewerAI Authentication
   slug: sewerai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Sewerai Domain Security
+  name: SewerAI Domain Security
   slug: sewerai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sewerai Vulnerability Disclosure
+  name: SewerAI Vulnerability Disclosure
   slug: sewerai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Sewerai Trust Center
+  name: SewerAI Trust Center
   slug: sewerai-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 3
@@ -671,6 +722,6 @@ tags:
 - Public Works
 - Construction Technology
 - nassco
-- cctv-inspection
+- Cctv Inspection
 website: https://www.sewerai.com/
 ---

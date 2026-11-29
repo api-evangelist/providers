@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Hosted remote MCP server (streamable HTTP) exposing board read/write, cockpit supervision, agent runtime, and auto-registered plugin tools. Bearer-authenticated. Listed in the official MCP registry as
@@ -194,6 +198,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://stellary.co/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/stellary/terms/stellary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stellary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stellary/privacy/stellary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stellary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stellary/eligibility/stellary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stellary-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stellary/ai-preferences/stellary-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stellary-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stellary/data-license/stellary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stellary-data-license.yml
 created: '2026-08-31'
 description: AI-native project-management software for teams and AI agents, offering an AI Kanban board, knowledge base, cockpit dashboards, AI agent orchestration, automations, plugins, a built-in remote MCP server, and a REST API.
 finops:
@@ -217,12 +246,12 @@ network: true
 overview: 'Stellary is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Project Management, Productivity, AI Agents, Agent Orchestration, and MCP.
 
 
-  Stellary''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+  Stellary''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Stellary Plans Pricing
   plan_count: 2
   slug: stellary-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Stellary Rate Limits
@@ -234,9 +263,20 @@ scopes:
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 44.9
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 41.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 56.0
     catalog_earned_first_party: 16.0
     catalog_gap: 59.0
@@ -244,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 44.9
+    operational_transparency: 47.6
+  previous_composite: 45.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -261,8 +301,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

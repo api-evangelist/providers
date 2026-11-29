@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/granted-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/granted/terms/granted-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/granted-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/granted/privacy/granted-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/granted-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/granted/compliance/granted-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/granted-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/granted/eligibility/granted-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/granted-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/granted/ai-preferences/granted-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/granted-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/granted/data-license/granted-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/granted-data-license.yml
 created: '2026-07-17'
 description: Granted is an AI-plus-human healthcare navigation service that helps consumers reduce medical bills and manage health insurance. The platform detects billing errors (duplicate line items, up-coding, incorrect charges), finds unadvertised financial-assistance programs, negotiates discounts, optimizes insurance benefits, and manages claims communication across more than 1,300 insurance companies and patient portals. It runs on a success-based model that is free to use, charging only when it saves the user money (capped at $300 per bill or 10% of savings). Granted is a Forerunner Ventures portfolio company operating in the consumer health / medical-billing sector. It publishes a consumer web and iOS app rather than a public developer API.
 image: https://framerusercontent.com/images/qZMRRcDUS6YdyrIXK73TiMrHzg.jpg
@@ -94,13 +128,24 @@ network: true
 overview: 'Granted is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Medical Billing, and Health Insurance.
 
 
-  Granted''s developer surface includes signup flow, engineering blog, support, and 7 more developer resources.'
-random_paper: 21
+  Granted''s developer surface includes signup flow, engineering blog, support, and 13 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 17.2
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 18.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.51
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +153,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 17.2
+  previous_composite: 18.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

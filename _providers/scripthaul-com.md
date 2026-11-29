@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Find YouTube videos, deliver captions, search indexed source-language passages, and monitor uploads. Free tier, no account required.
@@ -123,6 +127,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://scripthaul.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/scripthaul-com/terms/scripthaul-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scripthaul-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scripthaul-com/privacy/scripthaul-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scripthaul-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scripthaul-com/eligibility/scripthaul-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scripthaul-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scripthaul-com/ai-preferences/scripthaul-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scripthaul-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scripthaul-com/data-license/scripthaul-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scripthaul-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -146,46 +175,63 @@ network: true
 overview: 'scripthaul-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: ScriptHaul API. Tagged areas include Company, YouTube, Transcripts, Free, and Bulk.
 
 
-  scripthaul-com''s developer surface includes documentation, API reference, pricing, changelog, and 12 more developer resources.'
+  scripthaul-com''s developer surface includes documentation, API reference, pricing, changelog, and 17 more developer resources.'
 plans:
-- name: Scripthaul Com Plans Pricing
+- name: scripthaul-com Plans Pricing
   plan_count: 6
   slug: scripthaul-com-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Scripthaul Com Rate Limits
+  name: scripthaul-com Rate Limits
   slug: scripthaul-com-rate-limits
 scopes:
-- name: Scripthaul Com Scopes
+- name: scripthaul-com Scopes
   scope_count: 1
   slug: scripthaul-com-scopes
   summary_line: 1 scope
 score:
-  band: thin
-  composite: 34.8
+  band: developing
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.08
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 59.0
     catalog_earned_first_party: 24.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 4.5
-    contract_quality: 32.2
-    developer_ergonomics: 8.3
-    discoverability: 71.7
-    operational_transparency: 31.6
+    contract_quality: 38.4
+    developer_ergonomics: 16.7
+    discoverability: 81.7
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.2
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -200,21 +246,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/scripthaul-com/scripthaul-com-2026-11-03T142850.png
 security:
 - kind: authentication
-  name: Scripthaul Com Authentication
+  name: scripthaul-com Authentication
   slug: scripthaul-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Scripthaul Com Domain Security
+  name: scripthaul-com Domain Security
   slug: scripthaul-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

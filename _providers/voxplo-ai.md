@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.3
-  scored_at: '2026-11-06'
+  score: 59.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Voxplo Ai Agentic Access
+  name: Voxplo Agentic Access
   operation_count: 3
   slug: voxplo-ai-agentic-access
   summary_line: 3 operations · 1 acting
@@ -56,7 +60,7 @@ apis:
   description: The Agent API from Voxplo — 2 operation(s) for agent.
   name: Voxplo Agent API
   slug: voxplo-ai-agent-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Voxplo Ai Webhooks
@@ -234,8 +238,46 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.voxplo.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/voxplo-ai/terms/voxplo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voxplo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voxplo-ai/privacy/voxplo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voxplo-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/voxplo-ai/deprecation/voxplo-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/voxplo-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voxplo-ai/eligibility/voxplo-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voxplo-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/voxplo-ai/ai-preferences/voxplo-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/voxplo-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/voxplo-ai/data-license/voxplo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voxplo-ai-data-license.yml
 created: '2026-10-31'
 description: Voxplo AI provides a voice agent platform that enables developers to add AI‑driven phone call capabilities to their applications via a REST API and a proprietary MCP (Message Control Protocol). The service can place outbound calls, answer inbound calls, book meetings, qualify leads, and integrate with custom business rules. Voxplo offers SDKs for multiple languages, comprehensive documentation, webhooks for event handling, and pricing tiers for businesses of all sizes. Its platform is designed for easy integration, scalability, and secure handling of voice interactions.
+finops:
+- has_sources: true
+  method: derived
+  name: Voxplo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: voxplo-ai-finops
+  template: true
 image: https://www.voxplo.ai/icon.svg
 json_schemas:
 - name: AgentCall
@@ -263,12 +305,12 @@ overview: 'Voxplo publishes 1 API contract indexed on the [APIs.io](https://apis
   The Voxplo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Voxplo''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 30 more developer resources.'
+  Voxplo''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 36 more developer resources.'
 plans:
-- name: Voxplo Ai Plans Pricing
+- name: Voxplo Plans Pricing
   plan_count: 4
   slug: voxplo-ai-plans-pricing
-random_paper: 15
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -283,24 +325,47 @@ rules:
     warn: 1
   slug: voxplo-ai-rules
 score:
-  band: developing
-  composite: 50.1
+  band: strong
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 37
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 67.8
-    developer_ergonomics: 34.5
-    discoverability: 57.1
-    operational_transparency: 32.9
-  previous_composite: 61.5
+    contract_quality: 69.6
+    developer_ergonomics: 57.1
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,31 +380,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Voxplo Ai Authentication
+  name: Voxplo Authentication
   slug: voxplo-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Voxplo Ai Domain Security
+  name: Voxplo Domain Security
   slug: voxplo-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Voxplo Ai Vulnerability Disclosure
+  name: Voxplo Vulnerability Disclosure
   slug: voxplo-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Voxplo Ai Trust Center
+  name: Voxplo Trust Center
   slug: voxplo-ai-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 slug: voxplo-ai
 tags:
 - Company

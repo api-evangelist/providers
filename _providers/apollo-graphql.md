@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: Whether your team is new to GraphQL, or seasoned experts, learn why Apollo is the fastest and safest way to build and scale your APIs.
@@ -283,6 +287,36 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/apollo-graph_stock/
+- group: commercial
+  href: https://artifacts.apis.io/apollo-graphql/terms/apollo-graphql-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apollo-graphql-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-graphql/privacy/apollo-graphql-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apollo-graphql-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-graphql/compliance/apollo-graphql-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apollo-graphql-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-graphql/eligibility/apollo-graphql-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apollo-graphql-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apollo-graphql/ai-preferences/apollo-graphql-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apollo-graphql-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apollo-graphql/data-license/apollo-graphql-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apollo-graphql-data-license.yml
 created: '2025-06-10T00:00:00.000Z'
 description: 'Apollo Graph, Inc. — trading publicly as Apollo and Apollo GraphQL — is the San Francisco company behind the Apollo GraphQL platform: Apollo GraphOS (a hosted supergraph platform with a schema registry, schema checks, proposals, launches, and operation/field insights), the Apollo Router and Apollo Federation for composing many subgraphs into one graph, Apollo Connectors for bringing REST endpoints into a graph without writing resolvers, Apollo Server for Node.js, and the Apollo Client families for Web/React, iOS, and Kotlin. More recently the company has pushed into agent infrastructure with the Apollo MCP Server and GraphOS MCP Server, positioning a governed GraphQL schema as the orchestration layer AI agents call instead of raw REST. The company has raised more than $180 million, including a $130 million Series D in 2021, and its shares trade on secondary marketplaces such as Forge Global, Hiive, and Nasdaq Private Market. "Apollo Graph" is the legal entity name that appears
   on those private-stock listings; the operating brand is Apollo GraphQL.'
@@ -305,7 +339,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Apollo Graphql Finops
+  name: Apollo GraphQL Finops
   primary_unit: million
   service_category: ''
   slug: apollo-graphql-finops
@@ -348,15 +382,15 @@ overview: 'Apollo GraphQL is listed with 11 APIs on the [APIs.io](https://apis.i
   The Apollo GraphQL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apollo GraphQL''s developer surface includes pricing, documentation, engineering blog, support, signup flow, product news, legal docs, and 43 more developer resources.'
+  Apollo GraphQL''s developer surface includes pricing, documentation, engineering blog, support, signup flow, product news, legal docs, and 49 more developer resources.'
 plans:
-- name: Apollo Graphql Plans Pricing
+- name: Apollo GraphQL Plans Pricing
   plan_count: 12
   slug: apollo-graphql-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Apollo Graphql Rate Limits
+  name: Apollo GraphQL Rate Limits
   slug: apollo-graphql-rate-limits
 rules:
 - authorship: generated
@@ -372,9 +406,20 @@ rules:
   slug: apollo-federation-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 56.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 65.3
     catalog_earned_first_party: 12.0
     catalog_gap: 49.8
@@ -382,13 +427,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 9.8
-    contract_quality: 48.9
+    contract_quality: 56.1
     developer_ergonomics: 42.1
     discoverability: 73.3
-    operational_transparency: 55.3
-  previous_composite: 55.3
+    operational_transparency: 54.8
+  previous_composite: 57.3
   provenance:
     mcp: first-party
   regulatory:
@@ -397,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -407,7 +452,7 @@ score:
 screenshot: https://apis.io/screenshots/apollo-graphql/apollo-graphql-2026-06-20T172310.png
 security:
 - kind: domain-security
-  name: Apollo Graphql Domain Security
+  name: Apollo GraphQL Domain Security
   slug: apollo-graphql-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 14

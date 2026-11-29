@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Coterie Agentic Access
+  name: Coterie Insurance Agentic Access
   operation_count: 13
   slug: coterie-agentic-access
   summary_line: 13 operations · 6 acting
@@ -170,7 +174,7 @@ description: Coterie Insurance is a technology-first commercial insurance provid
 finops:
 - has_sources: true
   method: generated
-  name: Coterie Finops
+  name: Coterie Insurance Finops
   primary_unit: ''
   service_category: Insurance
   slug: coterie-finops
@@ -181,7 +185,7 @@ modified: '2026-06-25'
 name: Coterie Insurance
 nav: Providers
 network: true
-overview: 'Coterie Insurance publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Documents API, Industry API, and 3 more. Tagged areas include Insurance, Commercial Insurance, Small Business, Embedded Insurance, and Insurtech.
+overview: 'Coterie Insurance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Applications API, Documents API, Industry API, and 3 more. Tagged areas include Insurance, Commercial Insurance, Small Business, Embedded Insurance, and Insurtech.
 
 
   The Coterie Insurance catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -189,13 +193,13 @@ overview: 'Coterie Insurance publishes 6 API contracts indexed on the [APIs.io](
 
   Coterie Insurance''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Coterie Plans Pricing
+- name: Coterie Insurance Plans Pricing
   plan_count: 2
   slug: coterie-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Coterie Rate Limits
+  name: Coterie Insurance Rate Limits
   slug: coterie-rate-limits
 rules:
 - authorship: generated
@@ -211,13 +215,30 @@ rules:
     warn: 2
   slug: coterie-rules
 scopes:
-- name: Coterie Scopes
+- name: Coterie Insurance Scopes
   scope_count: 0
   slug: coterie-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.7
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 16.6
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.85
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.5
@@ -227,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 46.7
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 26.7
+    operational_transparency: 9.5
+  previous_composite: 26.8
   provenance:
     agentic_access: derived
     contracts:
@@ -246,9 +267,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -256,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/coterie/coterie-2026-07-25T210459.png
 security:
 - kind: authentication
-  name: Coterie Authentication
+  name: Coterie Insurance Authentication
   slug: coterie-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Coterie Domain Security
+  name: Coterie Insurance Domain Security
   slug: coterie-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: coterie

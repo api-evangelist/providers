@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JavaScript SDK providing publisher-side API methods for managing ad placements and requesting page views in single-page applications and infinite scroll implementations. Enables dynamic ad loading wit
@@ -247,6 +251,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/yieldmo-llms.txt
+- group: other
+  href: https://artifacts.apis.io/yieldmo/privacy/yieldmo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yieldmo-privacy-policy.yml
 created: '2026-06-13'
 description: Yieldmo is a programmatic native advertising marketplace and smart exchange that differentiates and enhances the value of ad inventory for buyers and sellers. The platform provides REST APIs and JavaScript SDKs for managing ad placements, proprietary ad formats, contextual targeting, publisher inventory monetization, and campaign performance analytics powered by attention data and machine learning.
 finops:
@@ -268,18 +277,18 @@ modified: '2026-08-12'
 name: Yieldmo
 nav: Providers
 network: true
-overview: 'Yieldmo publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Canned Reports API, Dcs API, Manage API, and 8 more. Tagged areas include Advertising, Programmatic, Native Advertising, Ad Exchange, and Publisher Monetization.
+overview: 'Yieldmo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Canned Reports API, Dcs API, Manage API, and 8 more. Tagged areas include Advertising, Programmatic, Native Advertising, Ad Exchange, and Publisher Monetization.
 
 
   The Yieldmo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Yieldmo''s developer surface includes documentation, engineering blog, pricing, authentication, sandbox, and 27 more developer resources.'
+  Yieldmo''s developer surface includes documentation, engineering blog, pricing, authentication, sandbox, and 28 more developer resources.'
 plans:
 - name: Yieldmo Plans Pricing
   plan_count: 3
   slug: yieldmo-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Yieldmo Rate Limits
@@ -304,9 +313,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.7
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.51
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
@@ -314,13 +340,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 39.8
+    contract_quality: 45.3
     developer_ergonomics: 37.5
-    discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 30.7
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 33.5
   provenance:
     conformance: derived
     contracts:
@@ -335,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

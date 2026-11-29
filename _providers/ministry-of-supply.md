@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The store's Universal Commerce Protocol service, exposed over MCP at /api/ucp/mcp. An anonymous tools/list returns thirteen tools covering catalog search and lookup, product detail, cart create / read
@@ -179,22 +183,33 @@ overview: 'Ministry of Supply is listed with 2 APIs on the [APIs.io](https://api
 
   Ministry of Supply''s developer surface includes documentation, authentication, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Ministry Of Supply Plans Pricing
+- name: Ministry of Supply Plans Pricing
   plan_count: 0
   slug: ministry-of-supply-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Ministry Of Supply Rate Limits
+  name: Ministry of Supply Rate Limits
   slug: ministry-of-supply-rate-limits
 scopes:
-- name: Ministry Of Supply Scopes
+- name: Ministry of Supply Scopes
   scope_count: 4
   slug: ministry-of-supply-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: thin
-  composite: 27.1
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 24.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.0
   coverage:
     artifact_dirs: 20
     catalog_earned: 40.0
@@ -204,12 +219,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 66.7
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -217,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.1
+  previous_composite: 26.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -227,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,11 +253,11 @@ score:
 screenshot: https://apis.io/screenshots/ministry-of-supply/ministry-of-supply-2026-09-02T150557.png
 security:
 - kind: authentication
-  name: Ministry Of Supply Authentication
+  name: Ministry of Supply Authentication
   slug: ministry-of-supply-authentication
   summary_line: none/openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Ministry Of Supply Domain Security
+  name: Ministry of Supply Domain Security
   slug: ministry-of-supply-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

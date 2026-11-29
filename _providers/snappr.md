@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -233,6 +237,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.snappr.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/snappr/terms/snappr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snappr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snappr/privacy/snappr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snappr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snappr/eligibility/snappr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snappr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snappr/ai-preferences/snappr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snappr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snappr/data-license/snappr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snappr-data-license.yml
 created: '2026-07-17'
 description: Snappr is an on-demand visual content marketplace that connects businesses with a global network of professional photographers and videographers, plus automated and human-augmented photo editing services. The Snappr API (the "API for visual content", available to Snappr for Enterprise customers) lets developers programmatically check coverage and availability, book photoshoots, submit photo editing jobs against presets, and retrieve the resulting images and videos. Authentication is a bearer API key; a sandbox environment mirrors production for testing, and custom webhooks notify on booking changes. Backed by Foundry Group and surfaced into the API Evangelist network for enrichment.
 image: https://cdn.prod.website-files.com/5ca95f7a3be192f65a7b4e4f/6993a952a20874ef53a0524e_snappr-og-photography-and-videography.jpg
@@ -241,14 +270,14 @@ modified: '2026-07-21'
 name: Snappr
 nav: Providers
 network: true
-overview: 'Snappr publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Bookings API, Coverage API, and 6 more. Tagged areas include Company, Marketplace, Photography, Videography, and Visual Content.
+overview: 'Snappr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Availability API, Bookings API, Coverage API, and 6 more. Tagged areas include Company, Marketplace, Photography, Videography, and Visual Content.
 
 
   The Snappr catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Snappr''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 17 more developer resources.'
-random_paper: 12
+  Snappr''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 22 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -264,9 +293,26 @@ rules:
   slug: snappr-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.64
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -274,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 22.2
+    contract_quality: 22.7
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 40.1
+    operational_transparency: 26.2
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

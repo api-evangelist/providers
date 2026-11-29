@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Sleekflow Agentic Access
+  name: SleekFlow Agentic Access
   operation_count: 27
   slug: sleekflow-agentic-access
   summary_line: 27 operations · 13 acting
@@ -171,7 +175,7 @@ description: SleekFlow is an omnichannel social-commerce and customer-engagement
 finops:
 - has_sources: true
   method: generated
-  name: Sleekflow Finops
+  name: SleekFlow Finops
   primary_unit: ''
   service_category: Business Application Services
   slug: sleekflow-finops
@@ -182,7 +186,7 @@ modified: '2026-06-20'
 name: SleekFlow
 nav: Providers
 network: true
-overview: 'SleekFlow publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Contacts API, Conversations API, and 4 more. Tagged areas include Messaging, Omnichannel, WhatsApp, Customer Engagement, and Social Commerce.
+overview: 'SleekFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Companies API, Contacts API, Conversations API, and 4 more. Tagged areas include Messaging, Omnichannel, WhatsApp, Customer Engagement, and Social Commerce.
 
 
   The SleekFlow catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -190,16 +194,16 @@ overview: 'SleekFlow publishes 7 API contracts indexed on the [APIs.io](https://
 
   SleekFlow''s developer surface includes pricing, authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Sleekflow Plans Pricing
+- name: SleekFlow Plans Pricing
   plan_count: 6
   slug: sleekflow-plans-pricing
-- name: Sleekflow Price Estimates
+- name: SleekFlow Price Estimates
   plan_count: 0
   slug: sleekflow-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Sleekflow Rate Limits
+  name: SleekFlow Rate Limits
   slug: sleekflow-rate-limits
 rules:
 - authorship: generated
@@ -216,7 +220,24 @@ rules:
   slug: sleekflow-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 37.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.78
   coverage:
     artifact_dirs: 16
     catalog_earned: 61.5
@@ -224,15 +245,15 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 38.8
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -255,11 +276,11 @@ score:
 screenshot: https://apis.io/screenshots/sleekflow/sleekflow-2026-06-20T194028.png
 security:
 - kind: authentication
-  name: Sleekflow Authentication
+  name: SleekFlow Authentication
   slug: sleekflow-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sleekflow Domain Security
+  name: SleekFlow Domain Security
   slug: sleekflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sleekflow

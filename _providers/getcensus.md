@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: The Census Management REST API allows developers to programmatically manage syncs, connections, models, segments, and destinations within Census workspaces and organizations. Supports both workspace-l
@@ -83,36 +87,131 @@ apis:
   baseurl_source: declared
   description: Destination connections to operational systems
   name: Census Destinations API
+  phrasing_intents:
+  - id: listDestinations
+    intent: List data warehouse destinations
+    question: Which data warehouse destinations are configured in my Census workspace?
+  - id: createDestination
+    intent: Create a data warehouse destination
+    question: How do I add a new data warehouse destination to Census?
+  - id: getDestination
+    intent: Get a data warehouse destination
+    question: What type and credentials does a specific destination have?
+  - id: updateDestination
+    intent: Update a data warehouse destination
+    question: Can I change the credentials on an existing destination?
+  - id: deleteDestination
+    intent: Delete a data warehouse destination
+    question: How do I remove a data warehouse destination?
+  phrasing_ops: 5
   slug: getcensus-destinations-api
 - baseURL: https://app.getcensus.com/api/v1
   baseurl_source: declared
   description: Modeled queries that drive activations
   name: Census Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List data models
+    question: Which models are defined in my workspace?
+  - id: createModel
+    intent: Create a data model
+    question: How do I define a new model from a SQL query?
+  - id: getModel
+    intent: Get a data model
+    question: What query does a given model run?
+  - id: updateModel
+    intent: Update a data model
+    question: Can I change the query of an existing model?
+  - id: deleteModel
+    intent: Delete a data model
+    question: How do I remove a model I no longer use?
+  phrasing_ops: 5
   slug: getcensus-models-api
 - baseURL: https://app.getcensus.com/api/v1
   baseurl_source: declared
   description: Audience segments
   name: Census Segments API
+  phrasing_intents:
+  - id: listSegments
+    intent: List audience segments
+    question: Which audience segments have I defined?
+  - id: createSegment
+    intent: Create an audience segment
+    question: How do I define a new audience segment?
+  phrasing_ops: 2
   slug: getcensus-segments-api
 - baseURL: https://app.getcensus.com/api/v1
   baseurl_source: declared
   description: Source connections to data warehouses
   name: Census Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List data sources
+    question: Which data sources are connected to my Census workspace?
+  - id: createSource
+    intent: Connect a new data source
+    question: How do I connect a new database as a source?
+  - id: getSource
+    intent: Get a data source
+    question: What type and credentials does a specific source have?
+  - id: updateSource
+    intent: Update a data source
+    question: Can I rotate the credentials on an existing source?
+  - id: deleteSource
+    intent: Delete a data source
+    question: How do I disconnect a source I no longer need?
+  phrasing_ops: 5
   slug: getcensus-sources-api
 - baseURL: https://app.getcensus.com/api/v1
   baseurl_source: declared
   description: Sync executions
   name: Census Sync Runs API
+  phrasing_intents:
+  - id: listSyncRuns
+    intent: List sync runs
+    question: Which sync runs have failed for a destination?
+  - id: getSyncRun
+    intent: Get a sync run
+    question: What happened in a specific sync run?
+  phrasing_ops: 2
   slug: getcensus-syncruns-api
 - baseURL: https://app.getcensus.com/api/v1
   baseurl_source: declared
   description: Sync configurations
   name: Census Syncs API
+  phrasing_intents:
+  - id: listSyncs
+    intent: List syncs
+    question: Which syncs are set up in my workspace?
+  - id: createSync
+    intent: Create a sync
+    question: How do I set up a new sync between a source and destination?
+  - id: getSync
+    intent: Get a sync
+    question: What schedule and status does a particular sync have?
+  - id: updateSync
+    intent: Update a sync
+    question: Can I pause an existing sync without deleting it?
+  - id: deleteSync
+    intent: Delete a sync
+    question: How do I remove a sync I no longer need?
+  - id: triggerSync
+    intent: Run a sync immediately
+    question: How do I kick off a sync run right away instead of waiting for its schedule?
+  phrasing_ops: 6
   slug: getcensus-syncs-api
 - baseURL: https://app.getcensus.com/api/v1
   baseurl_source: declared
   description: Organization-level workspace management
   name: Census Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces in the organization
+    question: Which workspaces exist in my Census organization?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace for a customer?
+  phrasing_ops: 2
   slug: getcensus-workspaces-api
 artifact_total: 27
 asyncapis:
@@ -277,7 +376,7 @@ description: Census (now Fivetran Activations) is a reverse ETL platform that sy
 finops:
 - has_sources: true
   method: derived
-  name: Getcensus Finops
+  name: Census Finops
   primary_unit: model run
   service_category: ''
   slug: getcensus-finops
@@ -292,7 +391,7 @@ modified: '2026-08-13'
 name: Census
 nav: Providers
 network: true
-overview: 'Census publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Management API, Destinations API, Models API, and 15 more. Tagged areas include Sync, Census, Reverse ETL, Data Activation, and Data Warehouse.
+overview: 'Census publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Management API, Destinations API, Models API, and 15 more. Tagged areas include Sync, Census, Reverse ETL, Data Activation, and Data Warehouse.
 
 
   The Census catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -300,13 +399,13 @@ overview: 'Census publishes 18 API contracts indexed on the [APIs.io](https://ap
 
   Census'' developer surface includes documentation, engineering blog, pricing, changelog, API reference, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Getcensus Plans Pricing
+- name: Census Plans Pricing
   plan_count: 9
   slug: getcensus-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Getcensus Rate Limits
+  name: Census Rate Limits
   slug: getcensus-rate-limits
 rules:
 - authorship: generated
@@ -323,9 +422,26 @@ rules:
   slug: getcensus-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.96
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
@@ -333,13 +449,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 56.1
+    contract_quality: 60.9
     developer_ergonomics: 66.7
     discoverability: 62.5
-    operational_transparency: 65.8
-  previous_composite: 64.8
+    operational_transparency: 59.5
+  previous_composite: 61.0
   provenance:
     conformance: first-party
     contracts:
@@ -353,9 +469,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,15 +479,15 @@ score:
 screenshot: https://apis.io/screenshots/getcensus/getcensus-2026-06-20T181807.png
 security:
 - kind: authentication
-  name: Getcensus Authentication
+  name: Census Authentication
   slug: getcensus-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Getcensus Domain Security
+  name: Census Domain Security
   slug: getcensus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Getcensus Trust Center
+  name: Census Trust Center
   slug: getcensus-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: getcensus

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,21 +42,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 1
   human_in_the_loop: 0
-  name: Macadress Agentic Access
-  operation_count: 4
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Agentic Access'
+  operation_count: 6
   slug: macadress-agentic-access
-  summary_line: 4 operations
+  summary_line: 6 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.macadress.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The Healthz API from MAC Address Lookup: Find Vendor, OUI & Device Type — 1 operation(s) for healthz.'
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Healthz API'
   slug: macadress-healthz-api
@@ -210,28 +215,53 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://macadress.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/macadress/terms/macadress-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/macadress-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/macadress/privacy/macadress-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/macadress-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/macadress/eligibility/macadress-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/macadress-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/macadress/ai-preferences/macadress-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/macadress-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/macadress/data-license/macadress-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/macadress-data-license.yml
 created: '2026-08-28'
 description: REST/JSON API, hosted MCP server, and reference data for MAC address / OUI lookup — resolving vendor, IEEE registration block, device category, and randomization confidence. Data synced twice daily from IEEE MA-L/MA-M/MA-S/IAB/CID registries. Operated by ApisOS FZE (macadress.com).
 examples:
 - key_count: 5
-  name: Macadress Batch Lookup Example
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Batch Lookup Example'
   slug: macadress-batch-lookup-example
 - key_count: 4
-  name: Macadress Healthz Example
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Healthz Example'
   slug: macadress-healthz-example
 - key_count: 5
-  name: Macadress Lookup Mac Example
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Lookup Mac Example'
   slug: macadress-lookup-mac-example
 - key_count: 4
-  name: Macadress Search Vendors Example
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Search Vendors Example'
   slug: macadress-search-vendors-example
 - key_count: 4
-  name: Macadress Unauthorized Example
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Unauthorized Example'
   slug: macadress-unauthorized-example
 finops:
 - has_sources: true
   method: derived
-  name: Macadress Finops
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Finops'
   primary_unit: deployment
   service_category: ''
   slug: macadress-finops
@@ -246,24 +276,24 @@ modified: '2026-08-28'
 name: 'MAC Address Lookup: Find Vendor, OUI & Device Type'
 nav: Providers
 network: true
-overview: 'MAC Address Lookup: Find Vendor, OUI & Device Type publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Healthz API, Mac API, Vendors API, and 1 more. Tagged areas include Networking, Network Access Control, Security, SecOps, and IoT.
+overview: 'MAC Address Lookup: Find Vendor, OUI & Device Type publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Healthz API, Mac API, Vendors API, and 1 more. Tagged areas include Networking, Network Access Control, Security, SecOps, and IoT.
 
 
   The MAC Address Lookup: Find Vendor, OUI & Device Type catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MAC Address Lookup: Find Vendor, OUI & Device Type''s developer surface includes authentication, support, pricing, signup flow, and 25 more developer resources.'
+  MAC Address Lookup: Find Vendor, OUI & Device Type''s developer surface includes authentication, support, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Macadress Plans Pricing
+- name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Plans Pricing'
   plan_count: 4
   slug: macadress-plans-pricing
-- name: Macadress Price Estimates
+- name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Price Estimates'
   plan_count: 0
   slug: macadress-price-estimates
 random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Macadress Rate Limits
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Rate Limits'
   slug: macadress-rate-limits
 rules:
 - authorship: generated
@@ -280,23 +310,40 @@ rules:
   slug: macadress-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.5
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 69.8
     catalog_earned_first_party: 24.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 17.4
-    contract_quality: 52.9
+    contract_quality: 59.7
     developer_ergonomics: 44.6
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 56.0
+    operational_transparency: 45.2
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,8 +360,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -322,15 +369,15 @@ score:
 screenshot: https://apis.io/screenshots/macadress/macadress-2026-09-02T150341.png
 security:
 - kind: authentication
-  name: Macadress Authentication
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Authentication'
   slug: macadress-authentication
   summary_line: http/apiKey · 3 schemes
 - kind: domain-security
-  name: Macadress Domain Security
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Domain Security'
   slug: macadress-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Macadress Vulnerability Disclosure
+  name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Vulnerability Disclosure'
   slug: macadress-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

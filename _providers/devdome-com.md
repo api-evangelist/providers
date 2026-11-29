@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,30 +20,34 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DevDome Stats API providing analytics reports.
   name: Stats API
   slug: stats-api
-artifact_total: 5
+artifact_total: 6
 common:
 - group: commercial
   href: https://artifacts.apis.io/devdome-com/plans/devdome-com-plans-pricing.yml
@@ -150,45 +154,72 @@ common:
   url: https://devdome.com/
 created: '2026-11-05'
 description: DevDome provides cookieless website analytics that separates human visitors from bots, offering free WordPress plugins, a Stats API, an MCP server, and various free tools. Their platform supports analytics for any site without tracking cookies, delivering real‑time insights and protecting privacy. Used on over 57 sites, DevDome emphasizes privacy‑first data collection and offers a suite of plugins to integrate seamlessly with WordPress.
+finops:
+- has_sources: true
+  method: derived
+  name: DevDome Finops
+  primary_unit: seat
+  service_category: ''
+  slug: devdome-com-finops
+  template: false
 image: https://devdome.com/og/site/home.png
 layout: provider
 modified: '2026-11-05'
 name: DevDome
 nav: Providers
 network: true
-overview: 'DevDome is listed with 1 API on the [APIs.io](https://apis.io/) network: Stats API. Tagged areas include Analytics, Privacy, WordPress, MCP, and Statistics.
+overview: 'DevDome is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Analytics, Privacy, WordPress, MCP, and Statistics.
 
 
   DevDome''s developer surface includes changelog, pricing, documentation, engineering blog, API reference, and 18 more developer resources.'
 plans:
-- name: Devdome Com Plans Pricing
+- name: DevDome Plans Pricing
   plan_count: 4
   slug: devdome-com-plans-pricing
-random_paper: 0
+random_paper: 12
 score:
-  band: developing
-  composite: 45.5
+  band: thin
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.73
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 49.0
+    artifact_dirs: 20
+    catalog_earned: 52.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 4.5
-    contract_quality: 36.0
+    contract_quality: 7.1
     developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 31.6
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 35.4
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
+      total: 2
     mcp: derived
   regulatory:
     applies: true
@@ -196,25 +227,25 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Devdome Com Domain Security
+  name: DevDome Domain Security
   slug: devdome-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Devdome Com Vulnerability Disclosure
+  name: DevDome Vulnerability Disclosure
   slug: devdome-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Devdome Com Trust Center
+  name: DevDome Trust Center
   slug: devdome-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: devdome-com
 tags:
 - Analytics

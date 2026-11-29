@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
-  name: Hitchpin Agentic Access
+  name: HitchPin Agentic Access
   operation_count: 11
   slug: hitchpin-agentic-access
   summary_line: 11 operations · 7 acting · 1 human-in-the-loop
@@ -215,7 +219,7 @@ overview: 'HitchPin publishes 3 API contracts indexed on the [APIs.io](https://a
 
 
   HitchPin''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, authentication, and 19 more developer resources.'
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -231,9 +235,26 @@ rules:
   slug: hitchpin-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.5
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -241,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 47.4
+    contract_quality: 53.8
     developer_ergonomics: 32.7
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 28.7
+    operational_transparency: 4.8
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -263,9 +284,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -273,11 +294,11 @@ score:
 screenshot: https://apis.io/screenshots/hitchpin/hitchpin-2026-07-25T221300.png
 security:
 - kind: authentication
-  name: Hitchpin Authentication
+  name: HitchPin Authentication
   slug: hitchpin-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Hitchpin Domain Security
+  name: HitchPin Domain Security
   slug: hitchpin-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

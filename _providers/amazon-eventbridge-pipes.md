@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,42 +21,80 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
-  name: Amazon Eventbridge Pipes Agentic Access
+  name: Amazon EventBridge Pipes Agentic Access
   operation_count: 10
   slug: amazon-eventbridge-pipes-agentic-access
   summary_line: 10 operations · 7 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://pipes.amazonaws.com
   baseurl_source: declared
   description: The Pipes API from Amazon EventBridge Pipes — 4 operation(s) for pipes.
   name: Amazon EventBridge Pipes API
+  phrasing_intents:
+  - id: CreatePipe
+    intent: Create an EventBridge pipe
+    question: How do I connect an event source to a target with a pipe?
+  - id: DescribePipe
+    intent: Get an EventBridge pipe
+    question: What state is my EventBridge pipe in?
+  - id: UpdatePipe
+    intent: Update an existing pipe
+    question: How do I change the source or target of a pipe I already created?
+  - id: DeletePipe
+    intent: Delete an EventBridge pipe
+    question: Can I delete a pipe I no longer use?
+  - id: ListPipes
+    intent: List EventBridge pipes
+    question: Which pipes exist in my account?
+  - id: StartPipe
+    intent: Start an EventBridge pipe
+    question: How do I start a pipe that is stopped?
+  - id: StopPipe
+    intent: Stop an EventBridge pipe
+    question: Can I pause a pipe without deleting it?
+  phrasing_ops: 7
   slug: amazon-eventbridge-pipes-pipes-api
 - baseURL: https://pipes.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon EventBridge Pipes — 2 operation(s) for tags.
   name: Amazon EventBridge Pipes Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a pipe
+    question: What tags are attached to my EventBridge pipe?
+  - id: TagResource
+    intent: Tag a pipe
+    question: How do I add tags to an EventBridge pipe?
+  - id: UntagResource
+    intent: Remove tags from a pipe
+    question: How do I remove tags from a pipe?
+  phrasing_ops: 3
   slug: amazon-eventbridge-pipes-tags-api
 arazzos:
 - description: Create a pipe with DesiredState RUNNING, then poll DescribePipe until it reports CurrentState RUNNING.
@@ -77,7 +115,7 @@ arazzos:
 - description: Resolve a pipe's ARN by name, apply tags to it, then list the resource tags to verify they were stored.
   name: EventBridge Pipes Tag Pipe and Verify
   slug: amazon-eventbridge-pipes-tag-pipe-and-verify-workflow
-artifact_total: 512
+artifact_total: 513
 collections:
 - collection_type: postman
   name: Amazon EventBridge Pipes API
@@ -98,6 +136,98 @@ collections:
   name: Amazon EventBridge Pipes
   slug: open-amazon-eventbridge-pipes
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/conventions/amazon-eventbridge-pipes-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-eventbridge-pipes-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/rules/amazon-eventbridge-pipes-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-eventbridge-pipes-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/rules/amazon-eventbridge-pipes-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-eventbridge-pipes-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/rules/amazon-eventbridge-pipes-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-eventbridge-pipes-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/vocabulary/amazon-eventbridge-pipes-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-eventbridge-pipes-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/data-model/amazon-eventbridge-pipes-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-eventbridge-pipes-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/cli/amazon-eventbridge-pipes-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-eventbridge-pipes-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/lifecycle/amazon-eventbridge-pipes-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-eventbridge-pipes-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/errors/amazon-eventbridge-pipes-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-eventbridge-pipes-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/conformance/amazon-eventbridge-pipes-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-eventbridge-pipes-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/llms/amazon-eventbridge-pipes-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-eventbridge-pipes-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/well-known/amazon-eventbridge-pipes-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-eventbridge-pipes-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/well-known/amazon-eventbridge-pipes-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-eventbridge-pipes-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/well-known/amazon-eventbridge-pipes-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-eventbridge-pipes-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/hosts/amazon-eventbridge-pipes-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-eventbridge-pipes-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/vendors/amazon-eventbridge-pipes-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-eventbridge-pipes-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/events/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/plans/amazon-eventbridge-pipes-plans-pricing.yml
   title: ''
@@ -262,272 +392,292 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-eventbridge-pipes-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/privacy/amazon-eventbridge-pipes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-eventbridge-pipes-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/terms/amazon-eventbridge-pipes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-eventbridge-pipes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/eligibility/amazon-eventbridge-pipes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-eventbridge-pipes-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-eventbridge-pipes/ai-preferences/amazon-eventbridge-pipes-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-eventbridge-pipes-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon EventBridge Pipes helps you create point-to-point integrations between event producers and consumers with optional transform, filter, and enrich steps. It reduces the amount of integration code you need to write and maintain when building event-driven applications.
 examples:
 - key_count: 3
-  name: Amazon Eventbridge Pipes Aws Vpc Configuration Example
+  name: Amazon EventBridge Pipes Aws Vpc Configuration Example
   slug: amazon-eventbridge-pipes-aws-vpc-configuration-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Batch Array Properties Example
+  name: Amazon EventBridge Pipes Batch Array Properties Example
   slug: amazon-eventbridge-pipes-batch-array-properties-example
 - key_count: 4
-  name: Amazon Eventbridge Pipes Batch Container Overrides Example
+  name: Amazon EventBridge Pipes Batch Container Overrides Example
   slug: amazon-eventbridge-pipes-batch-container-overrides-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Batch Environment Variable Example
+  name: Amazon EventBridge Pipes Batch Environment Variable Example
   slug: amazon-eventbridge-pipes-batch-environment-variable-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Batch Job Dependency Example
+  name: Amazon EventBridge Pipes Batch Job Dependency Example
   slug: amazon-eventbridge-pipes-batch-job-dependency-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Batch Parameters Map Example
+  name: Amazon EventBridge Pipes Batch Parameters Map Example
   slug: amazon-eventbridge-pipes-batch-parameters-map-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Batch Resource Requirement Example
+  name: Amazon EventBridge Pipes Batch Resource Requirement Example
   slug: amazon-eventbridge-pipes-batch-resource-requirement-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Batch Retry Strategy Example
+  name: Amazon EventBridge Pipes Batch Retry Strategy Example
   slug: amazon-eventbridge-pipes-batch-retry-strategy-example
 - key_count: 3
-  name: Amazon Eventbridge Pipes Capacity Provider Strategy Item Example
+  name: Amazon EventBridge Pipes Capacity Provider Strategy Item Example
   slug: amazon-eventbridge-pipes-capacity-provider-strategy-item-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Conflict Exception Example
+  name: Amazon EventBridge Pipes Conflict Exception Example
   slug: amazon-eventbridge-pipes-conflict-exception-example
 - key_count: 10
-  name: Amazon Eventbridge Pipes Create Pipe Request Example
+  name: Amazon EventBridge Pipes Create Pipe Request Example
   slug: amazon-eventbridge-pipes-create-pipe-request-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Create Pipe Response Example
+  name: Amazon EventBridge Pipes Create Pipe Response Example
   slug: amazon-eventbridge-pipes-create-pipe-response-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Dead Letter Config Example
+  name: Amazon EventBridge Pipes Dead Letter Config Example
   slug: amazon-eventbridge-pipes-dead-letter-config-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Delete Pipe Request Example
+  name: Amazon EventBridge Pipes Delete Pipe Request Example
   slug: amazon-eventbridge-pipes-delete-pipe-request-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Delete Pipe Response Example
+  name: Amazon EventBridge Pipes Delete Pipe Response Example
   slug: amazon-eventbridge-pipes-delete-pipe-response-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Describe Pipe Request Example
+  name: Amazon EventBridge Pipes Describe Pipe Request Example
   slug: amazon-eventbridge-pipes-describe-pipe-request-example
 - key_count: 10
-  name: Amazon Eventbridge Pipes Describe Pipe Response Example
+  name: Amazon EventBridge Pipes Describe Pipe Response Example
   slug: amazon-eventbridge-pipes-describe-pipe-response-example
 - key_count: 8
-  name: Amazon Eventbridge Pipes Ecs Container Override Example
+  name: Amazon EventBridge Pipes Ecs Container Override Example
   slug: amazon-eventbridge-pipes-ecs-container-override-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Ecs Environment File Example
+  name: Amazon EventBridge Pipes Ecs Environment File Example
   slug: amazon-eventbridge-pipes-ecs-environment-file-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Ecs Environment Variable Example
+  name: Amazon EventBridge Pipes Ecs Environment Variable Example
   slug: amazon-eventbridge-pipes-ecs-environment-variable-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Ecs Ephemeral Storage Example
+  name: Amazon EventBridge Pipes Ecs Ephemeral Storage Example
   slug: amazon-eventbridge-pipes-ecs-ephemeral-storage-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Ecs Inference Accelerator Override Example
+  name: Amazon EventBridge Pipes Ecs Inference Accelerator Override Example
   slug: amazon-eventbridge-pipes-ecs-inference-accelerator-override-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Ecs Resource Requirement Example
+  name: Amazon EventBridge Pipes Ecs Resource Requirement Example
   slug: amazon-eventbridge-pipes-ecs-resource-requirement-example
 - key_count: 7
-  name: Amazon Eventbridge Pipes Ecs Task Override Example
+  name: Amazon EventBridge Pipes Ecs Task Override Example
   slug: amazon-eventbridge-pipes-ecs-task-override-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Filter Criteria Example
+  name: Amazon EventBridge Pipes Filter Criteria Example
   slug: amazon-eventbridge-pipes-filter-criteria-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Filter Example
+  name: Amazon EventBridge Pipes Filter Example
   slug: amazon-eventbridge-pipes-filter-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Header Parameters Map Example
+  name: Amazon EventBridge Pipes Header Parameters Map Example
   slug: amazon-eventbridge-pipes-header-parameters-map-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Internal Exception Example
+  name: Amazon EventBridge Pipes Internal Exception Example
   slug: amazon-eventbridge-pipes-internal-exception-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes List Pipes Request Example
+  name: Amazon EventBridge Pipes List Pipes Request Example
   slug: amazon-eventbridge-pipes-list-pipes-request-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes List Pipes Response Example
+  name: Amazon EventBridge Pipes List Pipes Response Example
   slug: amazon-eventbridge-pipes-list-pipes-response-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes List Tags For Resource Request Example
+  name: Amazon EventBridge Pipes List Tags For Resource Request Example
   slug: amazon-eventbridge-pipes-list-tags-for-resource-request-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes List Tags For Resource Response Example
+  name: Amazon EventBridge Pipes List Tags For Resource Response Example
   slug: amazon-eventbridge-pipes-list-tags-for-resource-response-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Mq Broker Access Credentials Example
+  name: Amazon EventBridge Pipes Mq Broker Access Credentials Example
   slug: amazon-eventbridge-pipes-mq-broker-access-credentials-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Msk Access Credentials Example
+  name: Amazon EventBridge Pipes Msk Access Credentials Example
   slug: amazon-eventbridge-pipes-msk-access-credentials-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Network Configuration Example
+  name: Amazon EventBridge Pipes Network Configuration Example
   slug: amazon-eventbridge-pipes-network-configuration-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Not Found Exception Example
+  name: Amazon EventBridge Pipes Not Found Exception Example
   slug: amazon-eventbridge-pipes-not-found-exception-example
 - key_count: 3
-  name: Amazon Eventbridge Pipes Pipe Enrichment Http Parameters Example
+  name: Amazon EventBridge Pipes Pipe Enrichment Http Parameters Example
   slug: amazon-eventbridge-pipes-pipe-enrichment-http-parameters-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Pipe Enrichment Parameters Example
+  name: Amazon EventBridge Pipes Pipe Enrichment Parameters Example
   slug: amazon-eventbridge-pipes-pipe-enrichment-parameters-example
 - key_count: 10
-  name: Amazon Eventbridge Pipes Pipe Example
+  name: Amazon EventBridge Pipes Pipe Example
   slug: amazon-eventbridge-pipes-pipe-example
 - key_count: 4
-  name: Amazon Eventbridge Pipes Pipe Source Active Mq Broker Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Active Mq Broker Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-active-mq-broker-parameters-example
 - key_count: 8
-  name: Amazon Eventbridge Pipes Pipe Source Dynamo Db Stream Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Dynamo Db Stream Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-dynamo-db-stream-parameters-example
 - key_count: 9
-  name: Amazon Eventbridge Pipes Pipe Source Kinesis Stream Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Kinesis Stream Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-kinesis-stream-parameters-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Pipe Source Managed Streaming Kafka Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Managed Streaming Kafka Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-managed-streaming-kafka-parameters-example
 - key_count: 8
-  name: Amazon Eventbridge Pipes Pipe Source Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-parameters-example
 - key_count: 5
-  name: Amazon Eventbridge Pipes Pipe Source Rabbit Mq Broker Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Rabbit Mq Broker Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-rabbit-mq-broker-parameters-example
 - key_count: 9
-  name: Amazon Eventbridge Pipes Pipe Source Self Managed Kafka Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Self Managed Kafka Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-self-managed-kafka-parameters-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Pipe Source Sqs Queue Parameters Example
+  name: Amazon EventBridge Pipes Pipe Source Sqs Queue Parameters Example
   slug: amazon-eventbridge-pipes-pipe-source-sqs-queue-parameters-example
 - key_count: 7
-  name: Amazon Eventbridge Pipes Pipe Target Batch Job Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Batch Job Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-batch-job-parameters-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Pipe Target Cloud Watch Logs Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Cloud Watch Logs Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-cloud-watch-logs-parameters-example
 - key_count: 10
-  name: Amazon Eventbridge Pipes Pipe Target Ecs Task Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Ecs Task Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-ecs-task-parameters-example
 - key_count: 5
-  name: Amazon Eventbridge Pipes Pipe Target Event Bridge Event Bus Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Event Bridge Event Bus Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-event-bridge-event-bus-parameters-example
 - key_count: 3
-  name: Amazon Eventbridge Pipes Pipe Target Http Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Http Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-http-parameters-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Pipe Target Kinesis Stream Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Kinesis Stream Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-kinesis-stream-parameters-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Pipe Target Lambda Function Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Lambda Function Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-lambda-function-parameters-example
 - key_count: 10
-  name: Amazon Eventbridge Pipes Pipe Target Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-parameters-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Pipe Target Redshift Data Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Redshift Data Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-redshift-data-parameters-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Pipe Target Sage Maker Pipeline Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Sage Maker Pipeline Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-sage-maker-pipeline-parameters-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Pipe Target Sqs Queue Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target Sqs Queue Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-sqs-queue-parameters-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Pipe Target State Machine Parameters Example
+  name: Amazon EventBridge Pipes Pipe Target State Machine Parameters Example
   slug: amazon-eventbridge-pipes-pipe-target-state-machine-parameters-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Placement Constraint Example
+  name: Amazon EventBridge Pipes Placement Constraint Example
   slug: amazon-eventbridge-pipes-placement-constraint-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Placement Strategy Example
+  name: Amazon EventBridge Pipes Placement Strategy Example
   slug: amazon-eventbridge-pipes-placement-strategy-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Query String Parameters Map Example
+  name: Amazon EventBridge Pipes Query String Parameters Map Example
   slug: amazon-eventbridge-pipes-query-string-parameters-map-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Sage Maker Pipeline Parameter Example
+  name: Amazon EventBridge Pipes Sage Maker Pipeline Parameter Example
   slug: amazon-eventbridge-pipes-sage-maker-pipeline-parameter-example
 - key_count: 4
-  name: Amazon Eventbridge Pipes Self Managed Kafka Access Configuration Credentials Example
+  name: Amazon EventBridge Pipes Self Managed Kafka Access Configuration Credentials Example
   slug: amazon-eventbridge-pipes-self-managed-kafka-access-configuration-credentials-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Self Managed Kafka Access Configuration Vpc Example
+  name: Amazon EventBridge Pipes Self Managed Kafka Access Configuration Vpc Example
   slug: amazon-eventbridge-pipes-self-managed-kafka-access-configuration-vpc-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Service Quota Exceeded Exception Example
+  name: Amazon EventBridge Pipes Service Quota Exceeded Exception Example
   slug: amazon-eventbridge-pipes-service-quota-exceeded-exception-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Start Pipe Request Example
+  name: Amazon EventBridge Pipes Start Pipe Request Example
   slug: amazon-eventbridge-pipes-start-pipe-request-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Start Pipe Response Example
+  name: Amazon EventBridge Pipes Start Pipe Response Example
   slug: amazon-eventbridge-pipes-start-pipe-response-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Stop Pipe Request Example
+  name: Amazon EventBridge Pipes Stop Pipe Request Example
   slug: amazon-eventbridge-pipes-stop-pipe-request-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Stop Pipe Response Example
+  name: Amazon EventBridge Pipes Stop Pipe Response Example
   slug: amazon-eventbridge-pipes-stop-pipe-response-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Tag Example
+  name: Amazon EventBridge Pipes Tag Example
   slug: amazon-eventbridge-pipes-tag-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Tag Map Example
+  name: Amazon EventBridge Pipes Tag Map Example
   slug: amazon-eventbridge-pipes-tag-map-example
 - key_count: 1
-  name: Amazon Eventbridge Pipes Tag Resource Request Example
+  name: Amazon EventBridge Pipes Tag Resource Request Example
   slug: amazon-eventbridge-pipes-tag-resource-request-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Tag Resource Response Example
+  name: Amazon EventBridge Pipes Tag Resource Response Example
   slug: amazon-eventbridge-pipes-tag-resource-response-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Throttling Exception Example
+  name: Amazon EventBridge Pipes Throttling Exception Example
   slug: amazon-eventbridge-pipes-throttling-exception-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Untag Resource Request Example
+  name: Amazon EventBridge Pipes Untag Resource Request Example
   slug: amazon-eventbridge-pipes-untag-resource-request-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Untag Resource Response Example
+  name: Amazon EventBridge Pipes Untag Resource Response Example
   slug: amazon-eventbridge-pipes-untag-resource-response-example
 - key_count: 8
-  name: Amazon Eventbridge Pipes Update Pipe Request Example
+  name: Amazon EventBridge Pipes Update Pipe Request Example
   slug: amazon-eventbridge-pipes-update-pipe-request-example
 - key_count: 6
-  name: Amazon Eventbridge Pipes Update Pipe Response Example
+  name: Amazon EventBridge Pipes Update Pipe Response Example
   slug: amazon-eventbridge-pipes-update-pipe-response-example
 - key_count: 3
-  name: Amazon Eventbridge Pipes Update Pipe Source Active Mq Broker Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Active Mq Broker Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-active-mq-broker-parameters-example
 - key_count: 7
-  name: Amazon Eventbridge Pipes Update Pipe Source Dynamo Db Stream Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Dynamo Db Stream Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-dynamo-db-stream-parameters-example
 - key_count: 7
-  name: Amazon Eventbridge Pipes Update Pipe Source Kinesis Stream Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Kinesis Stream Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-kinesis-stream-parameters-example
 - key_count: 3
-  name: Amazon Eventbridge Pipes Update Pipe Source Managed Streaming Kafka Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Managed Streaming Kafka Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-managed-streaming-kafka-parameters-example
 - key_count: 8
-  name: Amazon Eventbridge Pipes Update Pipe Source Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-parameters-example
 - key_count: 3
-  name: Amazon Eventbridge Pipes Update Pipe Source Rabbit Mq Broker Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Rabbit Mq Broker Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-rabbit-mq-broker-parameters-example
 - key_count: 5
-  name: Amazon Eventbridge Pipes Update Pipe Source Self Managed Kafka Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Self Managed Kafka Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-self-managed-kafka-parameters-example
 - key_count: 2
-  name: Amazon Eventbridge Pipes Update Pipe Source Sqs Queue Parameters Example
+  name: Amazon EventBridge Pipes Update Pipe Source Sqs Queue Parameters Example
   slug: amazon-eventbridge-pipes-update-pipe-source-sqs-queue-parameters-example
 - key_count: 0
-  name: Amazon Eventbridge Pipes Validation Exception Example
+  name: Amazon EventBridge Pipes Validation Exception Example
   slug: amazon-eventbridge-pipes-validation-exception-example
 features:
 - description: Connect event sources directly to targets with minimal code
@@ -543,7 +693,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Eventbridge Pipes Finops
+  name: Amazon EventBridge Pipes Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-eventbridge-pipes-finops
@@ -1136,589 +1286,589 @@ json_schemas:
   property_count: 0
   slug: amazon-eventbridge-pipes-validation-exception
 json_structures:
-- name: Amazon Eventbridge Pipes Arn Or Json Path Structure
+- name: Amazon EventBridge Pipes Arn Or Json Path Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-arn-or-json-path-structure
-- name: Amazon Eventbridge Pipes Arn Or Url Structure
+- name: Amazon EventBridge Pipes Arn Or Url Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-arn-or-url-structure
-- name: Amazon Eventbridge Pipes Arn Structure
+- name: Amazon EventBridge Pipes Arn Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-arn-structure
-- name: Amazon Eventbridge Pipes Assign Public Ip Structure
+- name: Amazon EventBridge Pipes Assign Public Ip Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-assign-public-ip-structure
-- name: Amazon Eventbridge Pipes Aws Vpc Configuration Structure
+- name: Amazon EventBridge Pipes Aws Vpc Configuration Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-aws-vpc-configuration-structure
-- name: Amazon Eventbridge Pipes Batch Array Properties Structure
+- name: Amazon EventBridge Pipes Batch Array Properties Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-batch-array-properties-structure
-- name: Amazon Eventbridge Pipes Batch Array Size Structure
+- name: Amazon EventBridge Pipes Batch Array Size Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-array-size-structure
-- name: Amazon Eventbridge Pipes Batch Container Overrides Structure
+- name: Amazon EventBridge Pipes Batch Container Overrides Structure
   property_count: 4
   slug: amazon-eventbridge-pipes-batch-container-overrides-structure
-- name: Amazon Eventbridge Pipes Batch Depends On Structure
+- name: Amazon EventBridge Pipes Batch Depends On Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-depends-on-structure
-- name: Amazon Eventbridge Pipes Batch Environment Variable List Structure
+- name: Amazon EventBridge Pipes Batch Environment Variable List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-environment-variable-list-structure
-- name: Amazon Eventbridge Pipes Batch Environment Variable Structure
+- name: Amazon EventBridge Pipes Batch Environment Variable Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-batch-environment-variable-structure
-- name: Amazon Eventbridge Pipes Batch Job Dependency Structure
+- name: Amazon EventBridge Pipes Batch Job Dependency Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-batch-job-dependency-structure
-- name: Amazon Eventbridge Pipes Batch Job Dependency Type Structure
+- name: Amazon EventBridge Pipes Batch Job Dependency Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-job-dependency-type-structure
-- name: Amazon Eventbridge Pipes Batch Parameters Map Structure
+- name: Amazon EventBridge Pipes Batch Parameters Map Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-parameters-map-structure
-- name: Amazon Eventbridge Pipes Batch Resource Requirement Structure
+- name: Amazon EventBridge Pipes Batch Resource Requirement Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-batch-resource-requirement-structure
-- name: Amazon Eventbridge Pipes Batch Resource Requirement Type Structure
+- name: Amazon EventBridge Pipes Batch Resource Requirement Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-resource-requirement-type-structure
-- name: Amazon Eventbridge Pipes Batch Resource Requirements List Structure
+- name: Amazon EventBridge Pipes Batch Resource Requirements List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-resource-requirements-list-structure
-- name: Amazon Eventbridge Pipes Batch Retry Attempts Structure
+- name: Amazon EventBridge Pipes Batch Retry Attempts Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-batch-retry-attempts-structure
-- name: Amazon Eventbridge Pipes Batch Retry Strategy Structure
+- name: Amazon EventBridge Pipes Batch Retry Strategy Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-batch-retry-strategy-structure
-- name: Amazon Eventbridge Pipes Boolean Structure
+- name: Amazon EventBridge Pipes Boolean Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-boolean-structure
-- name: Amazon Eventbridge Pipes Capacity Provider Strategy Item Base Structure
+- name: Amazon EventBridge Pipes Capacity Provider Strategy Item Base Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-capacity-provider-strategy-item-base-structure
-- name: Amazon Eventbridge Pipes Capacity Provider Strategy Item Structure
+- name: Amazon EventBridge Pipes Capacity Provider Strategy Item Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-capacity-provider-strategy-item-structure
-- name: Amazon Eventbridge Pipes Capacity Provider Strategy Item Weight Structure
+- name: Amazon EventBridge Pipes Capacity Provider Strategy Item Weight Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-capacity-provider-strategy-item-weight-structure
-- name: Amazon Eventbridge Pipes Capacity Provider Strategy Structure
+- name: Amazon EventBridge Pipes Capacity Provider Strategy Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-capacity-provider-strategy-structure
-- name: Amazon Eventbridge Pipes Capacity Provider Structure
+- name: Amazon EventBridge Pipes Capacity Provider Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-capacity-provider-structure
-- name: Amazon Eventbridge Pipes Conflict Exception Structure
+- name: Amazon EventBridge Pipes Conflict Exception Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-conflict-exception-structure
-- name: Amazon Eventbridge Pipes Create Pipe Request Structure
+- name: Amazon EventBridge Pipes Create Pipe Request Structure
   property_count: 10
   slug: amazon-eventbridge-pipes-create-pipe-request-structure
-- name: Amazon Eventbridge Pipes Create Pipe Response Structure
+- name: Amazon EventBridge Pipes Create Pipe Response Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-create-pipe-response-structure
-- name: Amazon Eventbridge Pipes Database Structure
+- name: Amazon EventBridge Pipes Database Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-database-structure
-- name: Amazon Eventbridge Pipes Db User Structure
+- name: Amazon EventBridge Pipes Db User Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-db-user-structure
-- name: Amazon Eventbridge Pipes Dead Letter Config Structure
+- name: Amazon EventBridge Pipes Dead Letter Config Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-dead-letter-config-structure
-- name: Amazon Eventbridge Pipes Delete Pipe Request Structure
+- name: Amazon EventBridge Pipes Delete Pipe Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-delete-pipe-request-structure
-- name: Amazon Eventbridge Pipes Delete Pipe Response Structure
+- name: Amazon EventBridge Pipes Delete Pipe Response Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-delete-pipe-response-structure
-- name: Amazon Eventbridge Pipes Describe Pipe Request Structure
+- name: Amazon EventBridge Pipes Describe Pipe Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-describe-pipe-request-structure
-- name: Amazon Eventbridge Pipes Describe Pipe Response Structure
+- name: Amazon EventBridge Pipes Describe Pipe Response Structure
   property_count: 16
   slug: amazon-eventbridge-pipes-describe-pipe-response-structure
-- name: Amazon Eventbridge Pipes Dynamo Db Stream Start Position Structure
+- name: Amazon EventBridge Pipes Dynamo Db Stream Start Position Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-dynamo-db-stream-start-position-structure
-- name: Amazon Eventbridge Pipes Ecs Container Override List Structure
+- name: Amazon EventBridge Pipes Ecs Container Override List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-container-override-list-structure
-- name: Amazon Eventbridge Pipes Ecs Container Override Structure
+- name: Amazon EventBridge Pipes Ecs Container Override Structure
   property_count: 8
   slug: amazon-eventbridge-pipes-ecs-container-override-structure
-- name: Amazon Eventbridge Pipes Ecs Environment File List Structure
+- name: Amazon EventBridge Pipes Ecs Environment File List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-environment-file-list-structure
-- name: Amazon Eventbridge Pipes Ecs Environment File Structure
+- name: Amazon EventBridge Pipes Ecs Environment File Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-ecs-environment-file-structure
-- name: Amazon Eventbridge Pipes Ecs Environment File Type Structure
+- name: Amazon EventBridge Pipes Ecs Environment File Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-environment-file-type-structure
-- name: Amazon Eventbridge Pipes Ecs Environment Variable List Structure
+- name: Amazon EventBridge Pipes Ecs Environment Variable List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-environment-variable-list-structure
-- name: Amazon Eventbridge Pipes Ecs Environment Variable Structure
+- name: Amazon EventBridge Pipes Ecs Environment Variable Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-ecs-environment-variable-structure
-- name: Amazon Eventbridge Pipes Ecs Ephemeral Storage Structure
+- name: Amazon EventBridge Pipes Ecs Ephemeral Storage Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-ecs-ephemeral-storage-structure
-- name: Amazon Eventbridge Pipes Ecs Inference Accelerator Override List Structure
+- name: Amazon EventBridge Pipes Ecs Inference Accelerator Override List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-inference-accelerator-override-list-structure
-- name: Amazon Eventbridge Pipes Ecs Inference Accelerator Override Structure
+- name: Amazon EventBridge Pipes Ecs Inference Accelerator Override Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-ecs-inference-accelerator-override-structure
-- name: Amazon Eventbridge Pipes Ecs Resource Requirement Structure
+- name: Amazon EventBridge Pipes Ecs Resource Requirement Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-ecs-resource-requirement-structure
-- name: Amazon Eventbridge Pipes Ecs Resource Requirement Type Structure
+- name: Amazon EventBridge Pipes Ecs Resource Requirement Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-resource-requirement-type-structure
-- name: Amazon Eventbridge Pipes Ecs Resource Requirements List Structure
+- name: Amazon EventBridge Pipes Ecs Resource Requirements List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ecs-resource-requirements-list-structure
-- name: Amazon Eventbridge Pipes Ecs Task Override Structure
+- name: Amazon EventBridge Pipes Ecs Task Override Structure
   property_count: 7
   slug: amazon-eventbridge-pipes-ecs-task-override-structure
-- name: Amazon Eventbridge Pipes Endpoint String Structure
+- name: Amazon EventBridge Pipes Endpoint String Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-endpoint-string-structure
-- name: Amazon Eventbridge Pipes Ephemeral Storage Size Structure
+- name: Amazon EventBridge Pipes Ephemeral Storage Size Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-ephemeral-storage-size-structure
-- name: Amazon Eventbridge Pipes Event Bridge Detail Type Structure
+- name: Amazon EventBridge Pipes Event Bridge Detail Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-event-bridge-detail-type-structure
-- name: Amazon Eventbridge Pipes Event Bridge Endpoint Id Structure
+- name: Amazon EventBridge Pipes Event Bridge Endpoint Id Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-event-bridge-endpoint-id-structure
-- name: Amazon Eventbridge Pipes Event Bridge Event Resource List Structure
+- name: Amazon EventBridge Pipes Event Bridge Event Resource List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-event-bridge-event-resource-list-structure
-- name: Amazon Eventbridge Pipes Event Bridge Event Source Structure
+- name: Amazon EventBridge Pipes Event Bridge Event Source Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-event-bridge-event-source-structure
-- name: Amazon Eventbridge Pipes Event Pattern Structure
+- name: Amazon EventBridge Pipes Event Pattern Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-event-pattern-structure
-- name: Amazon Eventbridge Pipes Filter Criteria Structure
+- name: Amazon EventBridge Pipes Filter Criteria Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-filter-criteria-structure
-- name: Amazon Eventbridge Pipes Filter List Structure
+- name: Amazon EventBridge Pipes Filter List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-filter-list-structure
-- name: Amazon Eventbridge Pipes Filter Structure
+- name: Amazon EventBridge Pipes Filter Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-filter-structure
-- name: Amazon Eventbridge Pipes Header Key Structure
+- name: Amazon EventBridge Pipes Header Key Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-header-key-structure
-- name: Amazon Eventbridge Pipes Header Parameters Map Structure
+- name: Amazon EventBridge Pipes Header Parameters Map Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-header-parameters-map-structure
-- name: Amazon Eventbridge Pipes Header Value Structure
+- name: Amazon EventBridge Pipes Header Value Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-header-value-structure
-- name: Amazon Eventbridge Pipes Input Template Structure
+- name: Amazon EventBridge Pipes Input Template Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-input-template-structure
-- name: Amazon Eventbridge Pipes Integer Structure
+- name: Amazon EventBridge Pipes Integer Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-integer-structure
-- name: Amazon Eventbridge Pipes Internal Exception Structure
+- name: Amazon EventBridge Pipes Internal Exception Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-internal-exception-structure
-- name: Amazon Eventbridge Pipes Json Path Structure
+- name: Amazon EventBridge Pipes Json Path Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-json-path-structure
-- name: Amazon Eventbridge Pipes Kafka Bootstrap Servers Structure
+- name: Amazon EventBridge Pipes Kafka Bootstrap Servers Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-kafka-bootstrap-servers-structure
-- name: Amazon Eventbridge Pipes Kafka Topic Name Structure
+- name: Amazon EventBridge Pipes Kafka Topic Name Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-kafka-topic-name-structure
-- name: Amazon Eventbridge Pipes Kinesis Partition Key Structure
+- name: Amazon EventBridge Pipes Kinesis Partition Key Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-kinesis-partition-key-structure
-- name: Amazon Eventbridge Pipes Kinesis Stream Start Position Structure
+- name: Amazon EventBridge Pipes Kinesis Stream Start Position Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-kinesis-stream-start-position-structure
-- name: Amazon Eventbridge Pipes Launch Type Structure
+- name: Amazon EventBridge Pipes Launch Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-launch-type-structure
-- name: Amazon Eventbridge Pipes Limit Max10 Structure
+- name: Amazon EventBridge Pipes Limit Max10 Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-limit-max10-structure
-- name: Amazon Eventbridge Pipes Limit Max100 Structure
+- name: Amazon EventBridge Pipes Limit Max100 Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-limit-max100-structure
-- name: Amazon Eventbridge Pipes Limit Max10000 Structure
+- name: Amazon EventBridge Pipes Limit Max10000 Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-limit-max10000-structure
-- name: Amazon Eventbridge Pipes Limit Min1 Structure
+- name: Amazon EventBridge Pipes Limit Min1 Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-limit-min1-structure
-- name: Amazon Eventbridge Pipes List Pipes Request Structure
+- name: Amazon EventBridge Pipes List Pipes Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-list-pipes-request-structure
-- name: Amazon Eventbridge Pipes List Pipes Response Structure
+- name: Amazon EventBridge Pipes List Pipes Response Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-list-pipes-response-structure
-- name: Amazon Eventbridge Pipes List Tags For Resource Request Structure
+- name: Amazon EventBridge Pipes List Tags For Resource Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-list-tags-for-resource-request-structure
-- name: Amazon Eventbridge Pipes List Tags For Resource Response Structure
+- name: Amazon EventBridge Pipes List Tags For Resource Response Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-list-tags-for-resource-response-structure
-- name: Amazon Eventbridge Pipes Log Stream Name Structure
+- name: Amazon EventBridge Pipes Log Stream Name Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-log-stream-name-structure
-- name: Amazon Eventbridge Pipes Maximum Batching Window In Seconds Structure
+- name: Amazon EventBridge Pipes Maximum Batching Window In Seconds Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-maximum-batching-window-in-seconds-structure
-- name: Amazon Eventbridge Pipes Maximum Record Age In Seconds Structure
+- name: Amazon EventBridge Pipes Maximum Record Age In Seconds Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-maximum-record-age-in-seconds-structure
-- name: Amazon Eventbridge Pipes Maximum Retry Attempts Esm Structure
+- name: Amazon EventBridge Pipes Maximum Retry Attempts Esm Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-maximum-retry-attempts-esm-structure
-- name: Amazon Eventbridge Pipes Message Deduplication Id Structure
+- name: Amazon EventBridge Pipes Message Deduplication Id Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-message-deduplication-id-structure
-- name: Amazon Eventbridge Pipes Message Group Id Structure
+- name: Amazon EventBridge Pipes Message Group Id Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-message-group-id-structure
-- name: Amazon Eventbridge Pipes Mq Broker Access Credentials Structure
+- name: Amazon EventBridge Pipes Mq Broker Access Credentials Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-mq-broker-access-credentials-structure
-- name: Amazon Eventbridge Pipes Mq Broker Queue Name Structure
+- name: Amazon EventBridge Pipes Mq Broker Queue Name Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-mq-broker-queue-name-structure
-- name: Amazon Eventbridge Pipes Msk Access Credentials Structure
+- name: Amazon EventBridge Pipes Msk Access Credentials Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-msk-access-credentials-structure
-- name: Amazon Eventbridge Pipes Msk Start Position Structure
+- name: Amazon EventBridge Pipes Msk Start Position Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-msk-start-position-structure
-- name: Amazon Eventbridge Pipes Network Configuration Structure
+- name: Amazon EventBridge Pipes Network Configuration Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-network-configuration-structure
-- name: Amazon Eventbridge Pipes Next Token Structure
+- name: Amazon EventBridge Pipes Next Token Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-next-token-structure
-- name: Amazon Eventbridge Pipes Not Found Exception Structure
+- name: Amazon EventBridge Pipes Not Found Exception Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-not-found-exception-structure
-- name: Amazon Eventbridge Pipes On Partial Batch Item Failure Streams Structure
+- name: Amazon EventBridge Pipes On Partial Batch Item Failure Streams Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-on-partial-batch-item-failure-streams-structure
-- name: Amazon Eventbridge Pipes Optional Arn Structure
+- name: Amazon EventBridge Pipes Optional Arn Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-optional-arn-structure
-- name: Amazon Eventbridge Pipes Path Parameter List Structure
+- name: Amazon EventBridge Pipes Path Parameter List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-path-parameter-list-structure
-- name: Amazon Eventbridge Pipes Path Parameter Structure
+- name: Amazon EventBridge Pipes Path Parameter Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-path-parameter-structure
-- name: Amazon Eventbridge Pipes Pipe Arn Structure
+- name: Amazon EventBridge Pipes Pipe Arn Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-arn-structure
-- name: Amazon Eventbridge Pipes Pipe Description Structure
+- name: Amazon EventBridge Pipes Pipe Description Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-description-structure
-- name: Amazon Eventbridge Pipes Pipe Enrichment Http Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Enrichment Http Parameters Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-pipe-enrichment-http-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Enrichment Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Enrichment Parameters Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-pipe-enrichment-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe List Structure
+- name: Amazon EventBridge Pipes Pipe List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-list-structure
-- name: Amazon Eventbridge Pipes Pipe Name Structure
+- name: Amazon EventBridge Pipes Pipe Name Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-name-structure
-- name: Amazon Eventbridge Pipes Pipe Source Active Mq Broker Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Active Mq Broker Parameters Structure
   property_count: 4
   slug: amazon-eventbridge-pipes-pipe-source-active-mq-broker-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Dynamo Db Stream Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Dynamo Db Stream Parameters Structure
   property_count: 8
   slug: amazon-eventbridge-pipes-pipe-source-dynamo-db-stream-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Kinesis Stream Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Kinesis Stream Parameters Structure
   property_count: 9
   slug: amazon-eventbridge-pipes-pipe-source-kinesis-stream-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Managed Streaming Kafka Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Managed Streaming Kafka Parameters Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-pipe-source-managed-streaming-kafka-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Parameters Structure
   property_count: 8
   slug: amazon-eventbridge-pipes-pipe-source-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Rabbit Mq Broker Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Rabbit Mq Broker Parameters Structure
   property_count: 5
   slug: amazon-eventbridge-pipes-pipe-source-rabbit-mq-broker-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Self Managed Kafka Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Self Managed Kafka Parameters Structure
   property_count: 9
   slug: amazon-eventbridge-pipes-pipe-source-self-managed-kafka-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Source Sqs Queue Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Source Sqs Queue Parameters Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-pipe-source-sqs-queue-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe State Reason Structure
+- name: Amazon EventBridge Pipes Pipe State Reason Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-state-reason-structure
-- name: Amazon Eventbridge Pipes Pipe State Structure
+- name: Amazon EventBridge Pipes Pipe State Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-state-structure
-- name: Amazon Eventbridge Pipes Pipe Structure
+- name: Amazon EventBridge Pipes Pipe Structure
   property_count: 10
   slug: amazon-eventbridge-pipes-pipe-structure
-- name: Amazon Eventbridge Pipes Pipe Target Batch Job Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Batch Job Parameters Structure
   property_count: 7
   slug: amazon-eventbridge-pipes-pipe-target-batch-job-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Cloud Watch Logs Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Cloud Watch Logs Parameters Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-pipe-target-cloud-watch-logs-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Ecs Task Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Ecs Task Parameters Structure
   property_count: 15
   slug: amazon-eventbridge-pipes-pipe-target-ecs-task-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Event Bridge Event Bus Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Event Bridge Event Bus Parameters Structure
   property_count: 5
   slug: amazon-eventbridge-pipes-pipe-target-event-bridge-event-bus-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Http Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Http Parameters Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-pipe-target-http-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Invocation Type Structure
+- name: Amazon EventBridge Pipes Pipe Target Invocation Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-pipe-target-invocation-type-structure
-- name: Amazon Eventbridge Pipes Pipe Target Kinesis Stream Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Kinesis Stream Parameters Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-pipe-target-kinesis-stream-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Lambda Function Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Lambda Function Parameters Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-pipe-target-lambda-function-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Parameters Structure
   property_count: 12
   slug: amazon-eventbridge-pipes-pipe-target-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Redshift Data Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Redshift Data Parameters Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-pipe-target-redshift-data-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Sage Maker Pipeline Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Sage Maker Pipeline Parameters Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-pipe-target-sage-maker-pipeline-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target Sqs Queue Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target Sqs Queue Parameters Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-pipe-target-sqs-queue-parameters-structure
-- name: Amazon Eventbridge Pipes Pipe Target State Machine Parameters Structure
+- name: Amazon EventBridge Pipes Pipe Target State Machine Parameters Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-pipe-target-state-machine-parameters-structure
-- name: Amazon Eventbridge Pipes Placement Constraint Expression Structure
+- name: Amazon EventBridge Pipes Placement Constraint Expression Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-placement-constraint-expression-structure
-- name: Amazon Eventbridge Pipes Placement Constraint Structure
+- name: Amazon EventBridge Pipes Placement Constraint Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-placement-constraint-structure
-- name: Amazon Eventbridge Pipes Placement Constraint Type Structure
+- name: Amazon EventBridge Pipes Placement Constraint Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-placement-constraint-type-structure
-- name: Amazon Eventbridge Pipes Placement Constraints Structure
+- name: Amazon EventBridge Pipes Placement Constraints Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-placement-constraints-structure
-- name: Amazon Eventbridge Pipes Placement Strategies Structure
+- name: Amazon EventBridge Pipes Placement Strategies Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-placement-strategies-structure
-- name: Amazon Eventbridge Pipes Placement Strategy Field Structure
+- name: Amazon EventBridge Pipes Placement Strategy Field Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-placement-strategy-field-structure
-- name: Amazon Eventbridge Pipes Placement Strategy Structure
+- name: Amazon EventBridge Pipes Placement Strategy Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-placement-strategy-structure
-- name: Amazon Eventbridge Pipes Placement Strategy Type Structure
+- name: Amazon EventBridge Pipes Placement Strategy Type Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-placement-strategy-type-structure
-- name: Amazon Eventbridge Pipes Propagate Tags Structure
+- name: Amazon EventBridge Pipes Propagate Tags Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-propagate-tags-structure
-- name: Amazon Eventbridge Pipes Query String Key Structure
+- name: Amazon EventBridge Pipes Query String Key Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-query-string-key-structure
-- name: Amazon Eventbridge Pipes Query String Parameters Map Structure
+- name: Amazon EventBridge Pipes Query String Parameters Map Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-query-string-parameters-map-structure
-- name: Amazon Eventbridge Pipes Query String Value Structure
+- name: Amazon EventBridge Pipes Query String Value Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-query-string-value-structure
-- name: Amazon Eventbridge Pipes Reference Id Structure
+- name: Amazon EventBridge Pipes Reference Id Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-reference-id-structure
-- name: Amazon Eventbridge Pipes Requested Pipe State Describe Response Structure
+- name: Amazon EventBridge Pipes Requested Pipe State Describe Response Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-requested-pipe-state-describe-response-structure
-- name: Amazon Eventbridge Pipes Requested Pipe State Structure
+- name: Amazon EventBridge Pipes Requested Pipe State Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-requested-pipe-state-structure
-- name: Amazon Eventbridge Pipes Resource Arn Structure
+- name: Amazon EventBridge Pipes Resource Arn Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-resource-arn-structure
-- name: Amazon Eventbridge Pipes Role Arn Structure
+- name: Amazon EventBridge Pipes Role Arn Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-role-arn-structure
-- name: Amazon Eventbridge Pipes Sage Maker Pipeline Parameter List Structure
+- name: Amazon EventBridge Pipes Sage Maker Pipeline Parameter List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-sage-maker-pipeline-parameter-list-structure
-- name: Amazon Eventbridge Pipes Sage Maker Pipeline Parameter Name Structure
+- name: Amazon EventBridge Pipes Sage Maker Pipeline Parameter Name Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-sage-maker-pipeline-parameter-name-structure
-- name: Amazon Eventbridge Pipes Sage Maker Pipeline Parameter Structure
+- name: Amazon EventBridge Pipes Sage Maker Pipeline Parameter Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-sage-maker-pipeline-parameter-structure
-- name: Amazon Eventbridge Pipes Sage Maker Pipeline Parameter Value Structure
+- name: Amazon EventBridge Pipes Sage Maker Pipeline Parameter Value Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-sage-maker-pipeline-parameter-value-structure
-- name: Amazon Eventbridge Pipes Secret Manager Arn Or Json Path Structure
+- name: Amazon EventBridge Pipes Secret Manager Arn Or Json Path Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-secret-manager-arn-or-json-path-structure
-- name: Amazon Eventbridge Pipes Secret Manager Arn Structure
+- name: Amazon EventBridge Pipes Secret Manager Arn Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-secret-manager-arn-structure
-- name: Amazon Eventbridge Pipes Security Group Id Structure
+- name: Amazon EventBridge Pipes Security Group Id Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-security-group-id-structure
-- name: Amazon Eventbridge Pipes Security Group Ids Structure
+- name: Amazon EventBridge Pipes Security Group Ids Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-security-group-ids-structure
-- name: Amazon Eventbridge Pipes Security Group Structure
+- name: Amazon EventBridge Pipes Security Group Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-security-group-structure
-- name: Amazon Eventbridge Pipes Security Groups Structure
+- name: Amazon EventBridge Pipes Security Groups Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-security-groups-structure
-- name: Amazon Eventbridge Pipes Self Managed Kafka Access Configuration Credentials Structure
+- name: Amazon EventBridge Pipes Self Managed Kafka Access Configuration Credentials Structure
   property_count: 4
   slug: amazon-eventbridge-pipes-self-managed-kafka-access-configuration-credentials-structure
-- name: Amazon Eventbridge Pipes Self Managed Kafka Access Configuration Vpc Structure
+- name: Amazon EventBridge Pipes Self Managed Kafka Access Configuration Vpc Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-self-managed-kafka-access-configuration-vpc-structure
-- name: Amazon Eventbridge Pipes Self Managed Kafka Start Position Structure
+- name: Amazon EventBridge Pipes Self Managed Kafka Start Position Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-self-managed-kafka-start-position-structure
-- name: Amazon Eventbridge Pipes Service Quota Exceeded Exception Structure
+- name: Amazon EventBridge Pipes Service Quota Exceeded Exception Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-service-quota-exceeded-exception-structure
-- name: Amazon Eventbridge Pipes Sql Structure
+- name: Amazon EventBridge Pipes Sql Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-sql-structure
-- name: Amazon Eventbridge Pipes Sqls Structure
+- name: Amazon EventBridge Pipes Sqls Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-sqls-structure
-- name: Amazon Eventbridge Pipes Start Pipe Request Structure
+- name: Amazon EventBridge Pipes Start Pipe Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-start-pipe-request-structure
-- name: Amazon Eventbridge Pipes Start Pipe Response Structure
+- name: Amazon EventBridge Pipes Start Pipe Response Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-start-pipe-response-structure
-- name: Amazon Eventbridge Pipes Statement Name Structure
+- name: Amazon EventBridge Pipes Statement Name Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-statement-name-structure
-- name: Amazon Eventbridge Pipes Stop Pipe Request Structure
+- name: Amazon EventBridge Pipes Stop Pipe Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-stop-pipe-request-structure
-- name: Amazon Eventbridge Pipes Stop Pipe Response Structure
+- name: Amazon EventBridge Pipes Stop Pipe Response Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-stop-pipe-response-structure
-- name: Amazon Eventbridge Pipes String List Structure
+- name: Amazon EventBridge Pipes String List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-string-list-structure
-- name: Amazon Eventbridge Pipes String Structure
+- name: Amazon EventBridge Pipes String Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-string-structure
-- name: Amazon Eventbridge Pipes Subnet Id Structure
+- name: Amazon EventBridge Pipes Subnet Id Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-subnet-id-structure
-- name: Amazon Eventbridge Pipes Subnet Ids Structure
+- name: Amazon EventBridge Pipes Subnet Ids Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-subnet-ids-structure
-- name: Amazon Eventbridge Pipes Subnet Structure
+- name: Amazon EventBridge Pipes Subnet Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-subnet-structure
-- name: Amazon Eventbridge Pipes Subnets Structure
+- name: Amazon EventBridge Pipes Subnets Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-subnets-structure
-- name: Amazon Eventbridge Pipes Tag Key List Structure
+- name: Amazon EventBridge Pipes Tag Key List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-tag-key-list-structure
-- name: Amazon Eventbridge Pipes Tag Key Structure
+- name: Amazon EventBridge Pipes Tag Key Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-tag-key-structure
-- name: Amazon Eventbridge Pipes Tag List Structure
+- name: Amazon EventBridge Pipes Tag List Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-tag-list-structure
-- name: Amazon Eventbridge Pipes Tag Map Structure
+- name: Amazon EventBridge Pipes Tag Map Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-tag-map-structure
-- name: Amazon Eventbridge Pipes Tag Resource Request Structure
+- name: Amazon EventBridge Pipes Tag Resource Request Structure
   property_count: 1
   slug: amazon-eventbridge-pipes-tag-resource-request-structure
-- name: Amazon Eventbridge Pipes Tag Resource Response Structure
+- name: Amazon EventBridge Pipes Tag Resource Response Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-tag-resource-response-structure
-- name: Amazon Eventbridge Pipes Tag Structure
+- name: Amazon EventBridge Pipes Tag Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-tag-structure
-- name: Amazon Eventbridge Pipes Tag Value Structure
+- name: Amazon EventBridge Pipes Tag Value Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-tag-value-structure
-- name: Amazon Eventbridge Pipes Throttling Exception Structure
+- name: Amazon EventBridge Pipes Throttling Exception Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-throttling-exception-structure
-- name: Amazon Eventbridge Pipes Timestamp Structure
+- name: Amazon EventBridge Pipes Timestamp Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-timestamp-structure
-- name: Amazon Eventbridge Pipes Untag Resource Request Structure
+- name: Amazon EventBridge Pipes Untag Resource Request Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-untag-resource-request-structure
-- name: Amazon Eventbridge Pipes Untag Resource Response Structure
+- name: Amazon EventBridge Pipes Untag Resource Response Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-untag-resource-response-structure
-- name: Amazon Eventbridge Pipes Update Pipe Request Structure
+- name: Amazon EventBridge Pipes Update Pipe Request Structure
   property_count: 8
   slug: amazon-eventbridge-pipes-update-pipe-request-structure
-- name: Amazon Eventbridge Pipes Update Pipe Response Structure
+- name: Amazon EventBridge Pipes Update Pipe Response Structure
   property_count: 6
   slug: amazon-eventbridge-pipes-update-pipe-response-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Active Mq Broker Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Active Mq Broker Parameters Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-update-pipe-source-active-mq-broker-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Dynamo Db Stream Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Dynamo Db Stream Parameters Structure
   property_count: 7
   slug: amazon-eventbridge-pipes-update-pipe-source-dynamo-db-stream-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Kinesis Stream Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Kinesis Stream Parameters Structure
   property_count: 7
   slug: amazon-eventbridge-pipes-update-pipe-source-kinesis-stream-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Managed Streaming Kafka Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Managed Streaming Kafka Parameters Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-update-pipe-source-managed-streaming-kafka-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Parameters Structure
   property_count: 8
   slug: amazon-eventbridge-pipes-update-pipe-source-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Rabbit Mq Broker Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Rabbit Mq Broker Parameters Structure
   property_count: 3
   slug: amazon-eventbridge-pipes-update-pipe-source-rabbit-mq-broker-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Self Managed Kafka Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Self Managed Kafka Parameters Structure
   property_count: 5
   slug: amazon-eventbridge-pipes-update-pipe-source-self-managed-kafka-parameters-structure
-- name: Amazon Eventbridge Pipes Update Pipe Source Sqs Queue Parameters Structure
+- name: Amazon EventBridge Pipes Update Pipe Source Sqs Queue Parameters Structure
   property_count: 2
   slug: amazon-eventbridge-pipes-update-pipe-source-sqs-queue-parameters-structure
-- name: Amazon Eventbridge Pipes Uri Structure
+- name: Amazon EventBridge Pipes Uri Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-uri-structure
-- name: Amazon Eventbridge Pipes Validation Exception Structure
+- name: Amazon EventBridge Pipes Validation Exception Structure
   property_count: 0
   slug: amazon-eventbridge-pipes-validation-exception-structure
 jsonld:
@@ -1731,21 +1881,21 @@ modified: '2026-09-16'
 name: Amazon EventBridge Pipes
 nav: Providers
 network: true
-overview: 'Amazon EventBridge Pipes publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tags API, and 1 more. Tagged areas include Amazon Web Services, Event-Driven, Integration, Messaging, and Serverless.
+overview: 'Amazon EventBridge Pipes is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Tags API, and 1 more. Tagged areas include Amazon Web Services, Event-Driven, Integration, Messaging, and Serverless.
 
 
-  The Amazon EventBridge Pipes catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EventBridge Pipes catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EventBridge Pipes'' developer surface includes authentication, developer portal, documentation, engineering blog, developer console, signup flow, support, and 30 more developer resources.'
+  Amazon EventBridge Pipes'' developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, engineering blog, and 53 more developer resources.'
 plans:
-- name: Amazon Eventbridge Pipes Plans Pricing
+- name: Amazon EventBridge Pipes Plans Pricing
   plan_count: 11
   slug: amazon-eventbridge-pipes-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Amazon Eventbridge Pipes Rate Limits
+  name: Amazon EventBridge Pipes Rate Limits
   slug: amazon-eventbridge-pipes-rate-limits
 rules:
 - authorship: generated
@@ -1760,6 +1910,18 @@ rules:
     warn: 4
   slug: amazon-eventbridge-pipes-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Amazon EventBridge Pipes API Rules
+  rule_count: 55
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-eventbridge-pipes-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -1773,9 +1935,26 @@ rules:
   slug: amazon-eventbridge-pipes-spectral-rules
 score:
   band: exemplar
-  composite: 66.5
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 45
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -1783,33 +1962,35 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
-    contract_governance: 27.3
-    contract_quality: 68.1
-    developer_ergonomics: 65.5
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 79.3
+    developer_ergonomics: 72.6
+    discoverability: 85.7
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.5
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 66.7
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1817,19 +1998,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-eventbridge-pipes/amazon-eventbridge-pipes-2026-06-20T171645.png
 security:
 - kind: authentication
-  name: Amazon Eventbridge Pipes Authentication
+  name: Amazon EventBridge Pipes Authentication
   slug: amazon-eventbridge-pipes-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Eventbridge Pipes Domain Security
+  name: Amazon EventBridge Pipes Domain Security
   slug: amazon-eventbridge-pipes-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Eventbridge Pipes Vulnerability Disclosure
+  name: Amazon EventBridge Pipes Vulnerability Disclosure
   slug: amazon-eventbridge-pipes-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Eventbridge Pipes Trust Center
+  name: Amazon EventBridge Pipes Trust Center
   slug: amazon-eventbridge-pipes-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-eventbridge-pipes

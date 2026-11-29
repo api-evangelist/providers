@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: V7 Labs Agentic Access
+  name: V7 Agentic Access
   operation_count: 25
   slug: v7-labs-agentic-access
   summary_line: 25 operations · 14 acting
@@ -166,12 +170,17 @@ common:
   title: ''
   type: Blog
   url: https://www.v7labs.com/blog
+- group: other
+  href: https://artifacts.apis.io/v7-labs/compliance/v7-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/v7-labs-compliance.yml
 created: '2026-06-21'
 description: V7 is an AI training-data and document-automation company. V7 Darwin is a training-data platform for labeling images, video, and documents and orchestrating human-in-the-loop annotation workflows; V7 Go automates document-intensive knowledge work with agentic AI. The Darwin REST API at https://darwin.v7labs.com/api manages datasets, items, annotations, classes, workflow stages, and exports using ApiKey authentication.
 finops:
 - has_sources: true
   method: generated
-  name: V7 Labs Finops
+  name: V7 Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: v7-labs-finops
@@ -182,21 +191,21 @@ modified: '2026-06-21'
 name: V7
 nav: Providers
 network: true
-overview: 'V7 publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotations API, Classes API, Datasets API, and 3 more. Tagged areas include Artificial Intelligence, Training Data, Data Labeling, Annotation, and Document AI.
+overview: 'V7 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Annotations API, Classes API, Datasets API, and 3 more. Tagged areas include Artificial Intelligence, Training Data, Data Labeling, Annotation, and Document AI.
 
 
   The V7 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  V7''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
+  V7''s developer surface includes pricing, authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: V7 Labs Plans Pricing
+- name: V7 Plans Pricing
   plan_count: 1
   slug: v7-labs-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 4
-  name: V7 Labs Rate Limits
+  name: V7 Rate Limits
   slug: v7-labs-rate-limits
 rules:
 - authorship: generated
@@ -213,23 +222,40 @@ rules:
   slug: v7-labs-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.47
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 45.9
+    contract_quality: 50.0
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.4
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -243,8 +269,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,19 +278,19 @@ score:
 screenshot: https://apis.io/screenshots/v7-labs/v7-labs-2026-09-02T165453.png
 security:
 - kind: authentication
-  name: V7 Labs Authentication
+  name: V7 Authentication
   slug: v7-labs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: V7 Labs Domain Security
+  name: V7 Domain Security
   slug: v7-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: V7 Labs Vulnerability Disclosure
+  name: V7 Vulnerability Disclosure
   slug: v7-labs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: V7 Labs Trust Center
+  name: V7 Trust Center
   slug: v7-labs-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: v7-labs

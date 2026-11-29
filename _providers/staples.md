@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -172,6 +176,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/Staples
+- group: other
+  href: https://artifacts.apis.io/staples/eligibility/staples-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/staples-eligibility.yml
 created: '2024-01-01'
 description: Staples is an American multinational office supply retail company that offers B2B procurement integration through Staples Business Advantage. The platform supports over 170 eProcurement system integrations including PunchOut catalogs, EDI, and REST-based procurement APIs for enterprise customers.
 examples:
@@ -211,13 +220,13 @@ modified: '2026-05-19'
 name: Staples
 nav: Providers
 network: true
-overview: 'Staples publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Catalog API, Delivery API, and 3 more. Tagged areas include Office Supplies, Retail, Procurement, B2B, and eProcurement.
+overview: 'Staples publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Catalog API, Delivery API, and 3 more. Tagged areas include Office Supplies, Retail, Procurement, B2B, and eProcurement.
 
 
   The Staples catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Staples'' developer surface includes authentication, developer portal, documentation, engineering blog, and 13 more developer resources.'
+  Staples'' developer surface includes authentication, developer portal, documentation, engineering blog, and 14 more developer resources.'
 plans:
 - name: Staples Plans Pricing
   plan_count: 1
@@ -238,7 +247,7 @@ press:
 - date: ''
   title: Staples Canada ULC Press Releases | Cision
   url: https://www.newswire.ca/news/staples-canada-ulc/
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Staples Rate Limits
@@ -269,9 +278,26 @@ rules:
   slug: staples-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.39
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -279,18 +305,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 56.9
+    contract_quality: 63.9
     developer_ergonomics: 23.8
     discoverability: 42.9
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 31.9
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -303,9 +329,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

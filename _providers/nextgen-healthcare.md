@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Nextgen Healthcare Agentic Access
+  name: NextGen Healthcare Agentic Access
   operation_count: 108
   slug: nextgen-healthcare-agentic-access
   summary_line: 108 operations · 8 acting
@@ -695,12 +699,22 @@ common:
   title: ''
   type: SignUp
   url: https://developer.nextgen.com/login?returnUrl=%2F
+- group: other
+  href: https://artifacts.apis.io/nextgen-healthcare/privacy/nextgen-healthcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nextgen-healthcare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nextgen-healthcare/compliance/nextgen-healthcare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextgen-healthcare-compliance.yml
 created: '2026-07-24'
 description: 'NextGen Healthcare is a United States ambulatory electronic health record (EHR/EMR) and practice-management vendor headquartered in Remote-first / Atlanta, Georgia, serving outpatient specialties and community health with its NextGen Enterprise and NextGen Office platforms plus the Mirth Connect interoperability engine. Its developer surface is standards-driven: 21st Century Cures Act-certified HL7 FHIR APIs for patient access and provider apps, a SMART App Launch API, and a Bulk FHIR (Flat FHIR) API delivering USCDI data, alongside an 800+ route JSON RESTful Enterprise API family. NextGen Enterprise exposes live FHIR R4 and DSTU2 service base URLs with SMART-on-FHIR OAuth2, and NextGen Office exposes live FHIR R3/R4 and Bulk FHIR endpoints. FHIR resources are coded against the US Core / USCDIv1 implementation guides. Developer onboarding is gated behind an API onboarding form and app registration, which is standard for regulated health-data access in the US market.'
 finops:
 - has_sources: true
   method: derived
-  name: Nextgen Healthcare Finops
+  name: NextGen Healthcare Finops
   primary_unit: ''
   service_category: ''
   slug: nextgen-healthcare-finops
@@ -852,21 +866,21 @@ modified: '2026-08-14'
 name: NextGen Healthcare
 nav: Providers
 network: true
-overview: 'NextGen Healthcare publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Care Team API, CCDA API, Condition API, and 32 more. Tagged areas include Healthcare, United States, Electronic Health Records, FHIR, and HL7.
+overview: 'NextGen Healthcare publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Care Team API, CCDA API, Condition API, and 32 more. Tagged areas include Healthcare, United States, Electronic Health Records, FHIR, and HL7.
 
 
   The NextGen Healthcare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NextGen Healthcare''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, support, and 49 more developer resources.'
+  NextGen Healthcare''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, support, and 51 more developer resources.'
 plans:
-- name: Nextgen Healthcare Plans Pricing
+- name: NextGen Healthcare Plans Pricing
   plan_count: 3
   slug: nextgen-healthcare-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Nextgen Healthcare Rate Limits
+  name: NextGen Healthcare Rate Limits
   slug: nextgen-healthcare-rate-limits
 rules:
 - authorship: generated
@@ -882,28 +896,45 @@ rules:
     warn: 1
   slug: nextgen-healthcare-rules
 scopes:
-- name: Nextgen Healthcare Scopes
+- name: NextGen Healthcare Scopes
   scope_count: 12
   slug: nextgen-healthcare-scopes
   summary_line: 12 scopes · authorizationCode/clientCredentials
 score:
-  band: exemplar
-  composite: 66.5
+  band: strong
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.22
+      facet: regulatory
+      mean: 12.1
+      score: 46.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.18
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 43
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 68.7
+    contract_quality: 74.5
     developer_ergonomics: 70.8
-    discoverability: 75.0
-    operational_transparency: 18.4
+    discoverability: 76.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -911,7 +942,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 66.6
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -927,9 +958,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 51.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 46.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -937,15 +968,15 @@ score:
 screenshot: https://apis.io/screenshots/nextgen-healthcare/nextgen-healthcare-2026-08-07T185204.png
 security:
 - kind: authentication
-  name: Nextgen Healthcare Authentication
+  name: NextGen Healthcare Authentication
   slug: nextgen-healthcare-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Nextgen Healthcare Domain Security
+  name: NextGen Healthcare Domain Security
   slug: nextgen-healthcare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Nextgen Healthcare Trust Center
+  name: NextGen Healthcare Trust Center
   slug: nextgen-healthcare-trust-center
   summary_line: SOC 2 Type II, HITRUST CSF, ISO 27001, HIPAA, PCI DSS, NIST
 skill_count: 2

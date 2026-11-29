@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -153,10 +157,26 @@ overview: 'NanoVMs is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   NanoVMs'' developer surface includes documentation, getting-started guide, engineering blog, support, changelog, CLI, and 16 more developer resources.'
-random_paper: 2
+random_paper: 16
 score:
   band: emerging
-  composite: 24.9
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 6.53
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 19.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.85
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -171,11 +191,11 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 55.0
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 24.9
+  previous_composite: 24.8
   provenance:
     mcp: first-party
   regulatory:
@@ -184,8 +204,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,7 +214,7 @@ score:
 screenshot: https://apis.io/screenshots/nanovms/nanovms-2026-08-07T184622.png
 security:
 - kind: domain-security
-  name: Nanovms Domain Security
+  name: NanoVMs Domain Security
   slug: nanovms-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: nanovms

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -121,7 +125,7 @@ apis:
   description: Provides the ability to import benefits program cards into Workday.
   name: Workday Benefits Programs API
   slug: workday-benefits-programs-api
-artifact_total: 62
+artifact_total: 64
 collections:
 - collection_type: postman
   name: Workday Benefits Benefit Enrollments API
@@ -393,6 +397,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/workday-benefits-import-benefit-program.md
+- group: other
+  href: https://artifacts.apis.io/workday-benefits/privacy/workday-benefits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-benefits-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-benefits/compliance/workday-benefits-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-benefits-compliance.yml
 created: '2024-01-01'
 description: 'Workday Benefits covers the benefits administration surface of Workday Human Capital Management: benefit plan definitions, enrollment events and offerings, employee elections, dependents and beneficiaries, retirement savings plans, ACA reporting data, rates and benefit providers. Workday publishes machine-readable contracts for this surface in two shapes - production REST services (benefitEnrollmentEventOfferings v1 and benefitPartner v1, OpenAPI 3.0.1 in the Workday REST API Explorer directory) and the Benefits_Administration Workday Web Service, a 47-operation SOAP contract published as a public WSDL at version v47.0. Access is tenant-scoped and OAuth 2.0 only; there is no public sandbox and no public pricing for the API surface.'
 examples:
@@ -439,12 +453,18 @@ json_schemas:
 - name: Benefit Plan
   property_count: 11
   slug: workday-benefits-benefit-plan
+- name: benefitProgramsView_0216b21ecae410002d4cc96bee440000
+  property_count: 11
+  slug: workday-benefits-benefit-programs-view-0216b21ecae410002d4cc96bee440000
 - name: Dependent
   property_count: 7
   slug: workday-benefits-dependent
 - name: Employee Benefits
   property_count: 5
   slug: workday-benefits-employee-benefits
+- name: enrollmentOfferingsByType_4d0b89015192100018e31387450f0000
+  property_count: 4
+  slug: workday-benefits-enrollment-offerings-by-type-4d0b89015192100018e31387450f0000
 - name: Time Off Plan
   property_count: 7
   slug: workday-benefits-time-off-plan
@@ -480,18 +500,18 @@ modified: '2026-09-17'
 name: Workday Benefits
 nav: Providers
 network: true
-overview: 'Workday Benefits publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Benefit Enrollments API, Benefit Events API, Benefit Plans API, and 11 more. Tagged areas include Benefits, Human Resources, HCM, Enterprise, and Payroll.
+overview: 'Workday Benefits publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Benefit Enrollments API, Benefit Events API, Benefit Plans API, and 11 more. Tagged areas include Benefits, Human Resources, HCM, Enterprise, and Payroll.
 
 
   The Workday Benefits catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Benefits'' developer surface includes authentication, getting-started guide, engineering blog, documentation, API reference, support, changelog, and 42 more developer resources.'
+  Workday Benefits'' developer surface includes authentication, getting-started guide, engineering blog, documentation, API reference, support, changelog, and 44 more developer resources.'
 plans:
 - name: Workday Benefits Plans Pricing
   plan_count: 0
   slug: workday-benefits-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Workday Benefits Rate Limits
@@ -527,9 +547,26 @@ scopes:
   summary_line: 1 scope · implicit/clientCredentials
 score:
   band: developing
-  composite: 51.0
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.75
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -537,13 +574,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 42.5
+    contract_quality: 46.3
     developer_ergonomics: 54.2
-    discoverability: 78.6
-    operational_transparency: 47.4
-  previous_composite: 51.0
+    discoverability: 89.3
+    operational_transparency: 42.9
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -560,8 +597,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

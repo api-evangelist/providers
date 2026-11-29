@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -98,6 +102,21 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/harbor_tweets
+- group: commercial
+  href: https://artifacts.apis.io/harborglobal/terms/harborglobal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harborglobal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harborglobal/privacy/harborglobal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harborglobal-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/harborglobal/ai-preferences/harborglobal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harborglobal-ai-preferences.yml
 created: '2026-07-17'
 description: Harbor Global is a global professional-services firm delivering technology, operations, strategy, and intelligence consulting to law firms, corporate legal departments, and government legal teams. Its practice areas span legal-technology and operations (application management, process automation, AI enablement), strategic advisory, intelligence and research/library services, and vendor governance, delivered by a global team of specialists. Harbor has grown through acquisitions such as iTrain (UK legal-technology training and AI enablement) and CE Global Partners (HCM/HR and payroll transformation). It is a portfolio company of Norwest Venture Partners. Harbor Global is a services company and does not publish a public API, developer portal, or SDKs; this profile is maintained in the API Evangelist network for company identity and discovery.
 image: https://harborglobal.com/brand/harbor-logo-primary.svg
@@ -109,13 +128,24 @@ network: true
 overview: 'Harbor Global is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal Tech, Legal Operations, Consulting, and Professional Services.
 
 
-  Harbor Global''s developer surface includes engineering blog, support, and 11 more developer resources.'
+  Harbor Global''s developer surface includes engineering blog, support, and 14 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 13.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.2
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,21 +153,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 13.0
+    operational_transparency: 9.5
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,11 +177,11 @@ score:
 screenshot: https://apis.io/screenshots/harborglobal/harborglobal-2026-07-25T220706.png
 security:
 - kind: domain-security
-  name: Harborglobal Domain Security
+  name: Harbor Global Domain Security
   slug: harborglobal-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Harborglobal Vulnerability Disclosure
+  name: Harbor Global Vulnerability Disclosure
   slug: harborglobal-vulnerability-disclosure
   summary_line: contact published
 slug: harborglobal

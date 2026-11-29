@@ -15,41 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 18
   human_in_the_loop: 0
-  name: Amazon Xray Agentic Access
-  operation_count: 32
+  name: Amazon X-Ray Agentic Access
+  operation_count: 39
   slug: amazon-xray-agentic-access
-  summary_line: 32 operations · 14 acting
-api_count: 2
+  summary_line: 39 operations · 18 acting
+api_count: 32
 apis:
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
@@ -211,7 +215,7 @@ apis:
   description: The Update Group API from Amazon X-Ray — 1 operation(s) for update group.
   name: Amazon X-Ray Update Group API
   slug: amazon-xray-update-group-api
-artifact_total: 700
+artifact_total: 763
 collections:
 - collection_type: postman
   name: AWS X-Ray CreateGroup API
@@ -409,6 +413,125 @@ collections:
   name: Amazon X-Ray API
   slug: open-amazon-xray
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/rules/amazon-xray-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-xray-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/rules/amazon-xray-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-xray-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/rules/amazon-xray-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-xray-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/vocabulary/amazon-xray-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-xray-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-xray/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/data-model/amazon-xray-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-xray-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-xray/changelog/amazon-xray-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-xray-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/conventions/amazon-xray-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-xray-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/lifecycle/amazon-xray-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-xray-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/errors/amazon-xray-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-xray-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/errors/amazon-xray-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-xray-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-xray/conformance/amazon-xray-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-xray-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-xray/llms/amazon-xray-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-xray-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-xray/well-known/amazon-xray-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-xray-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-xray/well-known/amazon-xray-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-xray-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-xray/well-known/amazon-xray-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-xray-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-xray/hosts/amazon-xray-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-xray-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-xray/vendors/amazon-xray-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-xray-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-xray/packages/amazon-xray-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-xray-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/cloudwatch/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-xray/plans/amazon-xray-plans-pricing.yml
   title: ''
@@ -532,6 +655,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-xray-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-xray/terms/amazon-xray-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-xray-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-xray/privacy/amazon-xray-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-xray-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-xray/compliance/amazon-xray-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-xray-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-xray/eligibility/amazon-xray-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-xray-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-xray/ai-preferences/amazon-xray-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-xray-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-xray/data-license/amazon-xray-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-xray-data-license.yml
 created: '2024-01-15'
 description: AWS X-Ray is a distributed tracing service that helps developers analyze and debug production applications, providing end-to-end visibility into requests as they travel through the application. X-Ray provides service maps, trace analysis, sampling rules, group filtering, and AI-powered insights for identifying performance bottlenecks and errors across microservices and serverless architectures.
 examples:
@@ -882,7 +1035,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Amazon Xray Finops
+  name: Amazon X-Ray Finops
   primary_unit: request
   service_category: API
   slug: amazon-xray-finops
@@ -900,9 +1053,189 @@ integrations:
 - description: X-Ray supports the OpenTelemetry standard via the AWS Distro for OpenTelemetry.
   name: OpenTelemetry
 json_schemas:
+- name: BatchGetTracesRequest
+  property_count: 2
+  slug: amazon-xray-batch-get-traces-request
+- name: BatchGetTracesResult
+  property_count: 3
+  slug: amazon-xray-batch-get-traces-result
+- name: CreateGroupRequest
+  property_count: 4
+  slug: amazon-xray-create-group-request
+- name: CreateGroupResult
+  property_count: 1
+  slug: amazon-xray-create-group-result
+- name: CreateSamplingRuleRequest
+  property_count: 2
+  slug: amazon-xray-create-sampling-rule-request
+- name: CreateSamplingRuleResult
+  property_count: 1
+  slug: amazon-xray-create-sampling-rule-result
+- name: DeleteGroupRequest
+  property_count: 2
+  slug: amazon-xray-delete-group-request
+- name: DeleteGroupResult
+  property_count: 0
+  slug: amazon-xray-delete-group-result
+- name: DeleteResourcePolicyRequest
+  property_count: 2
+  slug: amazon-xray-delete-resource-policy-request
+- name: DeleteResourcePolicyResult
+  property_count: 0
+  slug: amazon-xray-delete-resource-policy-result
+- name: DeleteSamplingRuleRequest
+  property_count: 2
+  slug: amazon-xray-delete-sampling-rule-request
+- name: DeleteSamplingRuleResult
+  property_count: 1
+  slug: amazon-xray-delete-sampling-rule-result
+- name: GetEncryptionConfigRequest
+  property_count: 0
+  slug: amazon-xray-get-encryption-config-request
+- name: GetEncryptionConfigResult
+  property_count: 1
+  slug: amazon-xray-get-encryption-config-result
+- name: GetGroupRequest
+  property_count: 2
+  slug: amazon-xray-get-group-request
+- name: GetGroupResult
+  property_count: 1
+  slug: amazon-xray-get-group-result
+- name: GetGroupsRequest
+  property_count: 1
+  slug: amazon-xray-get-groups-request
+- name: GetGroupsResult
+  property_count: 2
+  slug: amazon-xray-get-groups-result
+- name: GetInsightEventsRequest
+  property_count: 3
+  slug: amazon-xray-get-insight-events-request
+- name: GetInsightEventsResult
+  property_count: 2
+  slug: amazon-xray-get-insight-events-result
+- name: GetInsightImpactGraphRequest
+  property_count: 4
+  slug: amazon-xray-get-insight-impact-graph-request
+- name: GetInsightImpactGraphResult
+  property_count: 7
+  slug: amazon-xray-get-insight-impact-graph-result
+- name: GetInsightRequest
+  property_count: 1
+  slug: amazon-xray-get-insight-request
+- name: GetInsightResult
+  property_count: 1
+  slug: amazon-xray-get-insight-result
+- name: GetInsightSummariesRequest
+  property_count: 7
+  slug: amazon-xray-get-insight-summaries-request
+- name: GetInsightSummariesResult
+  property_count: 2
+  slug: amazon-xray-get-insight-summaries-result
+- name: GetSamplingRulesRequest
+  property_count: 1
+  slug: amazon-xray-get-sampling-rules-request
+- name: GetSamplingRulesResult
+  property_count: 2
+  slug: amazon-xray-get-sampling-rules-result
+- name: GetSamplingStatisticSummariesRequest
+  property_count: 1
+  slug: amazon-xray-get-sampling-statistic-summaries-request
+- name: GetSamplingStatisticSummariesResult
+  property_count: 2
+  slug: amazon-xray-get-sampling-statistic-summaries-result
+- name: GetSamplingTargetsRequest
+  property_count: 2
+  slug: amazon-xray-get-sampling-targets-request
+- name: GetSamplingTargetsResult
+  property_count: 4
+  slug: amazon-xray-get-sampling-targets-result
+- name: GetServiceGraphRequest
+  property_count: 5
+  slug: amazon-xray-get-service-graph-request
+- name: GetServiceGraphResult
+  property_count: 5
+  slug: amazon-xray-get-service-graph-result
+- name: GetTimeSeriesServiceStatisticsRequest
+  property_count: 8
+  slug: amazon-xray-get-time-series-service-statistics-request
+- name: GetTimeSeriesServiceStatisticsResult
+  property_count: 3
+  slug: amazon-xray-get-time-series-service-statistics-result
+- name: GetTraceGraphRequest
+  property_count: 2
+  slug: amazon-xray-get-trace-graph-request
+- name: GetTraceGraphResult
+  property_count: 2
+  slug: amazon-xray-get-trace-graph-result
+- name: ListResourcePoliciesRequest
+  property_count: 1
+  slug: amazon-xray-list-resource-policies-request
+- name: ListResourcePoliciesResult
+  property_count: 2
+  slug: amazon-xray-list-resource-policies-result
+- name: ListRetrievedTracesResult
+  property_count: 4
+  slug: amazon-xray-list-retrieved-traces-result
+- name: ListTagsForResourceRequest
+  property_count: 2
+  slug: amazon-xray-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 2
+  slug: amazon-xray-list-tags-for-resource-response
+- name: PutEncryptionConfigRequest
+  property_count: 2
+  slug: amazon-xray-put-encryption-config-request
+- name: PutEncryptionConfigResult
+  property_count: 1
+  slug: amazon-xray-put-encryption-config-result
+- name: PutResourcePolicyRequest
+  property_count: 4
+  slug: amazon-xray-put-resource-policy-request
+- name: PutResourcePolicyResult
+  property_count: 1
+  slug: amazon-xray-put-resource-policy-result
+- name: PutTelemetryRecordsRequest
+  property_count: 4
+  slug: amazon-xray-put-telemetry-records-request
+- name: PutTelemetryRecordsResult
+  property_count: 0
+  slug: amazon-xray-put-telemetry-records-result
+- name: PutTraceSegmentsRequest
+  property_count: 1
+  slug: amazon-xray-put-trace-segments-request
+- name: PutTraceSegmentsResult
+  property_count: 1
+  slug: amazon-xray-put-trace-segments-result
+- name: StartTraceRetrievalRequest
+  property_count: 3
+  slug: amazon-xray-start-trace-retrieval-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-xray-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-xray-tag-resource-response
 - name: AWS X-Ray Trace
   property_count: 4
   slug: amazon-xray-trace
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-xray-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-xray-untag-resource-response
+- name: UpdateGroupRequest
+  property_count: 4
+  slug: amazon-xray-update-group-request
+- name: UpdateGroupResult
+  property_count: 1
+  slug: amazon-xray-update-group-result
+- name: UpdateSamplingRuleRequest
+  property_count: 1
+  slug: amazon-xray-update-sampling-rule-request
+- name: UpdateSamplingRuleResult
+  property_count: 1
+  slug: amazon-xray-update-sampling-rule-result
 - name: AliasList
   property_count: 0
   slug: xray-alias-list
@@ -2306,21 +2639,21 @@ modified: '2026-05-19'
 name: Amazon X-Ray
 nav: Providers
 network: true
-overview: 'Amazon X-Ray publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including CreateGroup API, CreateSamplingRule API, DeleteResourcePolicy API, and 29 more. Tagged areas include Application Performance, Amazon Web Services, Debugging, Developer Tools, and Distributed Tracing.
+overview: 'Amazon X-Ray is listed with 32 APIs on the [APIs.io](https://apis.io/) network, including CreateGroup API, CreateSamplingRule API, DeleteResourcePolicy API, and 29 more. Tagged areas include Application Performance, Amazon Web Services, Debugging, Developer Tools, and Distributed Tracing.
 
 
-  The Amazon X-Ray catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon X-Ray catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon X-Ray''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 21 more developer resources.'
+  Amazon X-Ray''s developer surface includes changelog, pricing, getting-started guide, authentication, developer portal, documentation, support, and 52 more developer resources.'
 plans:
-- name: Amazon Xray Plans Pricing
+- name: Amazon X-Ray Plans Pricing
   plan_count: 3
   slug: amazon-xray-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Amazon Xray Rate Limits
+  name: Amazon X-Ray Rate Limits
   slug: amazon-xray-rate-limits
 rules:
 - authorship: generated
@@ -2335,6 +2668,18 @@ rules:
     warn: 4
   slug: amazon-xray-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon X-Ray API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-xray-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2347,44 +2692,64 @@ rules:
     warn: 10
   slug: amazon-xray-spectral-rules
 score:
-  band: strong
-  composite: 59.6
+  band: exemplar
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.5
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 68.4
+    artifact_dirs: 46
+    catalog_earned: 75.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.6
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
-    contract_governance: 27.3
-    contract_quality: 69.3
-    developer_ergonomics: 72.6
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 74.5
+    contract_governance: 31.8
+    contract_quality: 84.2
+    developer_ergonomics: 74.4
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.7
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 3.1
-      total: 32
+      marker_coverage: 94.1
+      total: 34
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2392,21 +2757,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-xray/amazon-xray-2026-06-20T171851.png
 security:
 - kind: authentication
-  name: Amazon Xray Authentication
+  name: Amazon X-Ray Authentication
   slug: amazon-xray-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Xray Domain Security
+  name: Amazon X-Ray Domain Security
   slug: amazon-xray-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Xray Vulnerability Disclosure
+  name: Amazon X-Ray Vulnerability Disclosure
   slug: amazon-xray-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Xray Trust Center
+  name: Amazon X-Ray Trust Center
   slug: amazon-xray-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: analyze-traces
+  slug: amazon-xray-analyze-traces
+- name: manage-sampling-rules
+  slug: amazon-xray-manage-sampling-rules
 slug: amazon-xray
 tags:
 - Application Performance

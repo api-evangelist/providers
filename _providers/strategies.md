@@ -4,6 +4,6 @@ layout: provider
 name: strategies
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 17
 slug: strategies
 ---

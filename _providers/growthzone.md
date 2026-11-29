@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
-  name: Growthzone Agentic Access
+  name: GrowthZone Agentic Access
   operation_count: 25
   slug: growthzone-agentic-access
-  summary_line: 25 operations · 6 acting
+  summary_line: 25 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://{subdomain}.growthzoneapp.com/api
@@ -162,7 +166,7 @@ description: GrowthZone is association management software (AMS) for chambers of
 finops:
 - has_sources: true
   method: generated
-  name: Growthzone Finops
+  name: GrowthZone Finops
   primary_unit: ''
   service_category: Business Applications
   slug: growthzone-finops
@@ -173,7 +177,7 @@ modified: '2026-10-06'
 name: GrowthZone
 nav: Providers
 network: true
-overview: 'GrowthZone publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certifications API, Contacts API, Events API, and 3 more. Tagged areas include Association Management, AMS, Membership Management, Chambers of Commerce, and ChamberMaster.
+overview: 'GrowthZone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Certifications API, Contacts API, Events API, and 3 more. Tagged areas include Association Management, AMS, Membership Management, Chambers of Commerce, and Chamber Master.
 
 
   The GrowthZone catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -181,13 +185,13 @@ overview: 'GrowthZone publishes 6 API contracts indexed on the [APIs.io](https:/
 
   GrowthZone''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Growthzone Plans Pricing
+- name: GrowthZone Plans Pricing
   plan_count: 3
   slug: growthzone-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Growthzone Rate Limits
+  name: GrowthZone Rate Limits
   slug: growthzone-rate-limits
 rules:
 - authorship: generated
@@ -204,7 +208,24 @@ rules:
   slug: growthzone-rules
 score:
   band: emerging
-  composite: 26.1
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.68
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -214,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 40.1
+    contract_quality: 43.6
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 26.1
+    operational_transparency: 7.1
+  previous_composite: 25.7
   provenance:
     agentic_access: derived
     contracts:
@@ -233,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -243,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/growthzone/growthzone-2026-07-25T220401.png
 security:
 - kind: authentication
-  name: Growthzone Authentication
+  name: GrowthZone Authentication
   slug: growthzone-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Growthzone Domain Security
+  name: GrowthZone Domain Security
   slug: growthzone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: growthzone
@@ -256,7 +277,7 @@ tags:
 - AMS
 - Membership Management
 - Chambers of Commerce
-- ChamberMaster
+- Chamber Master
 - Member Directory
 - Event
 - Billing

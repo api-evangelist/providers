@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 270
+- acting_count: 261
   human_in_the_loop: 6
   name: Prefect Agentic Access
   operation_count: 451
   slug: prefect-agentic-access
-  summary_line: 451 operations · 270 acting · 6 human-in-the-loop
+  summary_line: 451 operations · 261 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - description: 'The Prefect Server REST API is the self-hosted variant of the Prefect orchestration API for managing workflows, flow runs, task runs, deployments, and work pools. When running Prefect server locally, '
@@ -556,6 +560,36 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.prefect.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/prefect/terms/prefect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prefect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prefect/privacy/prefect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prefect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prefect/compliance/prefect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prefect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/prefect/eligibility/prefect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prefect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prefect/ai-preferences/prefect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prefect-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prefect/data-license/prefect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prefect-data-license.yml
 created: '2026-03-03'
 description: Prefect is a Python-native workflow orchestration tool for building, scheduling, and monitoring data pipelines with fault tolerance. Prefect provides a hybrid execution model where the cloud control plane coordinates workflows while code and data remain in customer infrastructure, offering both a managed cloud platform and a self-hosted open-source server.
 finops:
@@ -579,13 +613,13 @@ modified: '2026-05-30'
 name: Prefect
 nav: Providers
 network: true
-overview: 'Prefect publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Billing API, Account Images API, Account Memberships API, and 60 more. Tagged areas include Automation, Data Pipeline, Orchestration, Python, and Workflows.
+overview: 'Prefect publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Account Billing API, Account Images API, Account Memberships API, and 60 more. Tagged areas include Automation, Data Pipeline, Orchestration, Python, and Workflows.
 
 
   The Prefect catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Prefect''s developer surface includes developer portal, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 24 more developer resources.'
+  Prefect''s developer surface includes developer portal, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 30 more developer resources.'
 plans:
 - name: Prefect Plans Pricing
   plan_count: 4
@@ -593,7 +627,7 @@ plans:
 - name: Prefect Price Estimates
   plan_count: 0
   slug: prefect-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Prefect Rate Limits
@@ -613,26 +647,48 @@ rules:
   slug: prefect-rules
 score:
   band: strong
-  composite: 64.1
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 4.58
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 54.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 30
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 13.6
-    contract_quality: 41.0
+    contract_quality: 42.9
     developer_ergonomics: 57.1
     discoverability: 66.7
-    operational_transparency: 52.6
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 56.9
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     contracts:
@@ -647,12 +703,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/prefect/prefect-2026-06-20T192044.png
 security:
 - kind: domain-security

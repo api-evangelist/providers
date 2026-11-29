@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Extract structured data from invoices and financial documents, then search, aggregate, and chat.
@@ -113,6 +117,36 @@ common:
   title: ''
   type: Website
   url: https://www.gemina.co/
+- group: commercial
+  href: https://artifacts.apis.io/gemina-co/terms/gemina-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gemina-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gemina-co/privacy/gemina-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gemina-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gemina-co/compliance/gemina-co-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gemina-co-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gemina-co/eligibility/gemina-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gemina-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gemina-co/ai-preferences/gemina-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gemina-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gemina-co/data-license/gemina-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gemina-co-data-license.yml
 created: '2026-10-30'
 description: Gemina provides document AI APIs for extraction, search, analytics, and chat. Upload any document to receive typed structured data, perform hybrid search, compute exact totals, and engage in grounded chat with citations. The platform offers a free FileTag tier with 1,500 tags per month and supports OAuth 2.1 or API‑key authentication across REST, SDKs, and MCP tools.
 image: https://www.gemina.co/images/og-image.png
@@ -128,31 +162,42 @@ network: true
 overview: 'gemina-co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Document AI, Extraction, Search, and Analytics.
 
 
-  gemina-co''s developer surface includes pricing, documentation, and 13 more developer resources.'
+  gemina-co''s developer surface includes pricing, documentation, and 19 more developer resources.'
 plans:
-- name: Gemina Co Plans Pricing
+- name: gemina-co Plans Pricing
   plan_count: 6
   slug: gemina-co-plans-pricing
-random_paper: 16
+random_paper: 22
 score:
-  band: emerging
-  composite: 23.5
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 30.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.48
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.0
+    developer_ergonomics: 25.5
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 30.3
+  previous_composite: 30.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -168,10 +213,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -179,7 +224,7 @@ score:
 screenshot: https://apis.io/screenshots/gemina-co/gemina-co-2026-11-03T132543.png
 security:
 - kind: domain-security
-  name: Gemina Co Domain Security
+  name: gemina-co Domain Security
   slug: gemina-co-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: gemina-co

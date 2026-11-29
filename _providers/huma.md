@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 380
+- acting_count: 379
   human_in_the_loop: 5
   name: Huma Agentic Access
   operation_count: 985
   slug: huma-agentic-access
-  summary_line: 985 operations · 380 acting · 5 human-in-the-loop
+  summary_line: 985 operations · 379 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - description: Huma's software development kits for building or enhancing applications with out-of-the-box Huma functionality across iOS, Android, and Angular, covering authentication/authorization, connected Device
@@ -550,6 +554,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://huma.com/legal/website-privacy-policy
+- group: other
+  href: https://artifacts.apis.io/huma/privacy/huma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/huma-privacy-policy.yml
 created: '2026-07-24'
 description: Huma (Huma Therapeutics Limited) is a United Kingdom-headquartered digital health and remote patient monitoring company that provides a regulated, configurable platform for building and running healthcare and life-sciences applications. Its Huma Workspace lets clinical teams assemble no-code apps, connected-device data capture, ePRO questionnaires, algorithm-based assessments, and a clinician portal for telemedicine and remote monitoring, while its developer surface exposes a backend Integration API and native iOS, Android, and Angular SDKs for embedding Huma functionality into first-party applications. Huma operates as CE-marked / MDR Class IIb medical-device software and is ISO 13485 and ISO 27001 certified, positioning it as clinical-grade infrastructure used by health systems (including the NHS in its UK home market), pharma, and clinical-trials programs. The developer platform documents a backend Integration API and mobile SDKs; API access is gated behind a Huma Workspace
   account. A full Huma Platform OpenAPI (3.0.3, 984 operations across 76 tags) is served, unlinked, from the ReDoc reference at workspace-gcp-uk.api.huma.com/specs/; authentication is JWT bearer and Hawk MAC (no OAuth2 scheme). No public HL7 FHIR CapabilityStatement is published.
@@ -559,14 +568,14 @@ modified: '2026-10-06'
 name: Huma
 nav: Providers
 network: true
-overview: 'Huma publishes 77 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Engine API, Appointment API, Assets API, and 74 more. Tagged areas include Healthcare, United Kingdom, Remote Patient Monitoring, Telehealth, and Digital Health.
+overview: 'Huma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including AI Engine API, Appointment API, Assets API, and 74 more. Tagged areas include Healthcare, United Kingdom, Remote Patient Monitoring, Telehealth, and Digital Health.
 
 
   The Huma catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Huma''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, API reference, and 20 more developer resources.'
-random_paper: 19
+  Huma''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, API reference, and 21 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -582,9 +591,26 @@ rules:
   slug: huma-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 12.1
+      score: 20.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.11
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -592,12 +618,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 44.5
+    contract_quality: 48.4
     developer_ergonomics: 61.3
     discoverability: 64.3
-    operational_transparency: 21.1
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -606,7 +632,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 48.1
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -627,8 +653,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

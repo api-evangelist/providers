@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -284,6 +288,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/blackbird-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/blackbird/terms/blackbird-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blackbird-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blackbird/privacy/blackbird-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blackbird-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blackbird/eligibility/blackbird-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blackbird-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blackbird/ai-preferences/blackbird-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blackbird-ai-preferences.yml
 created: '2026-07-17'
 description: Blackbird Labs is the membership network for restaurant lovers, founded by Eater and Resy co-founder Ben Leventhal. Its consumer app lets diners earn status, perks, and points at world-class restaurants and pay their check in FLY, Blackbird's loyalty token. Blackbird's developer platform is the Flynet API — read access to the dining network (restaurants, locations, check-ins, member identity, and memberships) plus FLY Payment Intents modeled on Stripe — backed by an OpenAPI spec, first-party TypeScript SDKs (@flynetdev/core and @flynetdev/react), two MCP servers, a published agent skill, and llms.txt. Flynet is a layer-3 network built on Coinbase's Base chain. Backed by a16z, dcvc, and multicoin-capital.
 image: https://www.blackbird.xyz/opengraph-image.png
@@ -296,14 +320,14 @@ modified: '2026-10-06'
 name: Blackbird
 nav: Providers
 network: true
-overview: 'Blackbird publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including App API, Challenges API, Check-ins API, and 7 more. Tagged areas include Company, Restaurant, Loyalty, Payments, and Dining.
+overview: 'Blackbird publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including App API, Challenges API, Check-ins API, and 7 more. Tagged areas include Company, Restaurant, Loyalty, Payments, and Dining.
 
 
   The Blackbird catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Blackbird''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 14
+  Blackbird''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 30 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -324,23 +348,40 @@ scopes:
   summary_line: 9 scopes
 score:
   band: developing
-  composite: 50.4
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.12
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 50.2
+    contract_quality: 55.4
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 15.8
-  previous_composite: 45.1
+    operational_transparency: 14.3
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,13 +397,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/blackbird/blackbird-2026-07-25T203240.png
 security:
 - kind: authentication

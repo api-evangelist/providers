@@ -1,55 +1,57 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
-  pricing: free
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
-  human_in_the_loop: 1
+- acting_count: 40
+  human_in_the_loop: 3
   name: Amazon Athena Agentic Access
-  operation_count: 32
+  operation_count: 70
   slug: amazon-athena-agentic-access
-  summary_line: 32 operations · 15 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 70 operations · 40 acting · 3 human-in-the-loop
+api_count: 15
 apis:
 - baseURL: https://athena.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -121,7 +123,12 @@ apis:
   description: The Athena Session API from Amazon Athena — 3 operation(s) for athena session.
   name: Amazon Athena Athena Session API
   slug: amazon-athena-session-api
-artifact_total: 354
+- baseURL: https://athena.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Athena System Table Configuration API from Amazon Athena — 4 operation(s) for athena system table configuration.
+  name: Amazon Athena Athena System Table Configuration API
+  slug: amazon-athena-system-table-configuration-api
+artifact_total: 401
 collections:
 - collection_type: open
   name: Amazon Athena Data Catalogs API
@@ -151,6 +158,164 @@ collections:
   name: Amazon Athena API
   slug: open-amazon-athena
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/rules/amazon-athena-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-athena-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/rules/amazon-athena-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-athena-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/rules/amazon-athena-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-athena-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/json-ld/amazon-athena-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-athena-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/vocabulary/amazon-athena-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-athena-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-athena/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/data-model/amazon-athena-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-athena-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-athena/cli/amazon-athena-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-athena-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/conventions/amazon-athena-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-athena-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/conventions/amazon-athena-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-athena-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/lifecycle/amazon-athena-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-athena-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/errors/amazon-athena-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-athena-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-athena/conformance/amazon-athena-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-athena-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-athena/llms/amazon-athena-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-athena-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-athena/well-known/amazon-athena-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-athena-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-athena/well-known/amazon-athena-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-athena-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-athena/hosts/amazon-athena-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-athena-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-athena/integrations/amazon-athena-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-athena-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-athena/vendors/amazon-athena-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-athena-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-athena/packages/amazon-athena-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-athena-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-athena/packages/amazon-athena-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-athena-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-athena/security/amazon-athena-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-athena-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-athena/capabilities/amazon-athena-capability-edges.yml
   title: ''
@@ -524,9 +689,135 @@ integrations:
 - Amazon SageMaker
 - Apache Spark
 json_schemas:
+- name: CancelCapacityReservationInput
+  property_count: 1
+  slug: amazon-athena-cancel-capacity-reservation-input
+- name: CreateCapacityReservationInput
+  property_count: 3
+  slug: amazon-athena-create-capacity-reservation-input
+- name: CreateNotebookInput
+  property_count: 3
+  slug: amazon-athena-create-notebook-input
+- name: CreateSystemTableConfigurationInput
+  property_count: 4
+  slug: amazon-athena-create-system-table-configuration-input
+- name: CreateSystemTableConfigurationOutput
+  property_count: 4
+  slug: amazon-athena-create-system-table-configuration-output
+- name: DeleteCapacityReservationInput
+  property_count: 1
+  slug: amazon-athena-delete-capacity-reservation-input
+- name: DeleteNotebookInput
+  property_count: 1
+  slug: amazon-athena-delete-notebook-input
+- name: ExportNotebookInput
+  property_count: 1
+  slug: amazon-athena-export-notebook-input
+- name: ExportNotebookOutput
+  property_count: 2
+  slug: amazon-athena-export-notebook-output
+- name: GetCalculationExecutionResponse
+  property_count: 7
+  slug: amazon-athena-get-calculation-execution-response
+- name: GetNotebookMetadataInput
+  property_count: 1
+  slug: amazon-athena-get-notebook-metadata-input
+- name: GetNotebookMetadataOutput
+  property_count: 1
+  slug: amazon-athena-get-notebook-metadata-output
+- name: GetQueryResultsInput
+  property_count: 4
+  slug: amazon-athena-get-query-results-input
+- name: GetSessionRequest
+  property_count: 1
+  slug: amazon-athena-get-session-request
+- name: GetSessionResponse
+  property_count: 10
+  slug: amazon-athena-get-session-response
+- name: GetSystemTableConfigurationInput
+  property_count: 1
+  slug: amazon-athena-get-system-table-configuration-input
+- name: GetSystemTableConfigurationOutput
+  property_count: 4
+  slug: amazon-athena-get-system-table-configuration-output
+- name: ImportNotebookInput
+  property_count: 6
+  slug: amazon-athena-import-notebook-input
+- name: ListCalculationExecutionsRequest
+  property_count: 4
+  slug: amazon-athena-list-calculation-executions-request
+- name: ListCalculationExecutionsResponse
+  property_count: 2
+  slug: amazon-athena-list-calculation-executions-response
+- name: ListCapacityReservationsInput
+  property_count: 2
+  slug: amazon-athena-list-capacity-reservations-input
+- name: ListCapacityReservationsOutput
+  property_count: 2
+  slug: amazon-athena-list-capacity-reservations-output
+- name: ListExecutorsRequest
+  property_count: 4
+  slug: amazon-athena-list-executors-request
+- name: ListExecutorsResponse
+  property_count: 3
+  slug: amazon-athena-list-executors-response
+- name: ListNotebookMetadataInput
+  property_count: 4
+  slug: amazon-athena-list-notebook-metadata-input
+- name: ListNotebookMetadataOutput
+  property_count: 2
+  slug: amazon-athena-list-notebook-metadata-output
+- name: ListNotebookSessionsRequest
+  property_count: 3
+  slug: amazon-athena-list-notebook-sessions-request
+- name: ListNotebookSessionsResponse
+  property_count: 2
+  slug: amazon-athena-list-notebook-sessions-response
+- name: ListSessionsRequest
+  property_count: 4
+  slug: amazon-athena-list-sessions-request
+- name: ListSessionsResponse
+  property_count: 2
+  slug: amazon-athena-list-sessions-response
 - name: Amazon Athena Query Execution
   property_count: 11
   slug: amazon-athena
+- name: StartCalculationExecutionRequest
+  property_count: 5
+  slug: amazon-athena-start-calculation-execution-request
+- name: StartCalculationExecutionResponse
+  property_count: 2
+  slug: amazon-athena-start-calculation-execution-response
+- name: StartSessionRequest
+  property_count: 10
+  slug: amazon-athena-start-session-request
+- name: StartSessionResponse
+  property_count: 2
+  slug: amazon-athena-start-session-response
+- name: StopCalculationExecutionResponse
+  property_count: 1
+  slug: amazon-athena-stop-calculation-execution-response
+- name: TerminateSessionResponse
+  property_count: 1
+  slug: amazon-athena-terminate-session-response
+- name: UpdateCapacityReservationInput
+  property_count: 2
+  slug: amazon-athena-update-capacity-reservation-input
+- name: UpdateNotebookInput
+  property_count: 5
+  slug: amazon-athena-update-notebook-input
+- name: UpdateNotebookMetadataInput
+  property_count: 3
+  slug: amazon-athena-update-notebook-metadata-input
+- name: UpdateNotebookMetadataOutput
+  property_count: 0
+  slug: amazon-athena-update-notebook-metadata-output
+- name: UpdateSystemTableConfigurationInput
+  property_count: 2
+  slug: amazon-athena-update-system-table-configuration-input
+- name: UpdateSystemTableConfigurationOutput
+  property_count: 4
+  slug: amazon-athena-update-system-table-configuration-output
 - name: AthenaError
   property_count: 0
   slug: athena-athena-error
@@ -1126,20 +1417,20 @@ modified: '2026-09-16'
 name: Amazon Athena
 nav: Providers
 network: true
-overview: 'Amazon Athena publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Catalogs API, Databases API, Named Queries API, and 11 more. Tagged areas include Amazon Athena, SQL, Analytics, Serverless, and Amazon Web Services.
+overview: 'Amazon Athena is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including Data Catalogs API, Databases API, Named Queries API, and 12 more. Tagged areas include Amazon Athena, SQL, Analytics, Serverless, and Amazon Web Services.
 
 
-  The Amazon Athena catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Athena catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Athena''s developer surface includes authentication and 8 more developer resources.'
+  Amazon Athena''s developer surface includes CLI, support, signup flow, sandbox, getting-started guide, documentation, authentication, and 36 more developer resources.'
 plans:
 - name: Amazon Athena Plans Pricing
-  plan_count: 1
+  plan_count: 2
   slug: amazon-athena-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
-- limit_count: 2
+- limit_count: 6
   name: Amazon Athena Rate Limits
   slug: amazon-athena-rate-limits
 rules:
@@ -1155,6 +1446,18 @@ rules:
     warn: 5
   slug: amazon-athena-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Athena API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-athena-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -1167,39 +1470,59 @@ rules:
     warn: 13
   slug: amazon-athena-spectral-rules
 score:
-  band: thin
-  composite: 34.1
+  band: exemplar
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 64.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.15
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 67.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 48.0
+    artifact_dirs: 36
+    catalog_earned: 86.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 69.0
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 33.0
+    access_clarity: 57.4
+    contract_governance: 31.8
+    contract_quality: 82.5
+    developer_ergonomics: 61.3
+    discoverability: 91.1
+    operational_transparency: 57.1
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
-      total: 14
+      marker_coverage: 93.8
+      total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1217,7 +1540,17 @@ security:
 - kind: vulnerability-disclosure
   name: Amazon Athena Vulnerability Disclosure
   slug: amazon-athena-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Athena Trust Center
+  slug: amazon-athena-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: manage-workgroups
+  slug: amazon-athena-manage-workgroups
+- name: run-sql-query
+  slug: amazon-athena-run-sql-query
 slug: amazon-athena
 tags:
 - Amazon Athena

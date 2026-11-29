@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -118,6 +122,11 @@ collections:
   name: PRED Trading Platform Authentication WebSocket API
   slug: open-pred-websocket-api
 common:
+- group: other
+  href: https://artifacts.apis.io/pred/capabilities/pred-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pred-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/pred/security/pred-domain-security.yml
   title: ''
@@ -249,6 +258,31 @@ common:
   title: ''
   type: Telegram
   url: https://t.me/+eZ8oAUDwn7Q3Zjg9
+- group: commercial
+  href: https://artifacts.apis.io/pred/terms/pred-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pred-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pred/privacy/pred-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pred-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pred/eligibility/pred-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pred-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pred/ai-preferences/pred-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pred-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pred/data-license/pred-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pred-data-license.yml
 created: '2026-07-17'
 description: Pred (PRED) is a fully decentralized, peer-to-peer sports prediction exchange built on Base, Coinbase's Ethereum Layer 2 network. Rather than a traditional sportsbook, Pred runs a real-time central limit order book where traders take LONG (YES) and SHORT (NO) positions on sporting outcomes priced between 0.00 and 1.00 USDC, and prices emerge from live supply and demand. Users keep full self-custody of collateral through per-user Gnosis Safe proxy wallets and authorize every order with EIP-712 signatures, with on-chain settlement of USDC on Base. Winning traders are welcome with no account limits, sub-200ms order execution and spreads under 2%. Pred publishes a documented HTTP trading API (login-with-signature auth, market discovery, order placement/cancellation, portfolio) plus an Ably WebSocket stream for real-time orderbook and order events. Initial markets cover the English Premier League and NBA. The company has raised $2.5M backed by Accel, Coinbase Ventures and Reverie.
 image: https://public-assets.pred.app/banners/image.png
@@ -257,14 +291,14 @@ modified: '2026-07-20'
 name: Pred
 nav: Providers
 network: true
-overview: 'Pred publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Market Discovery API, Orders API, and 4 more. Tagged areas include Company, Fintech, Prediction Markets, Sports, and Trading.
+overview: 'Pred publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Market Discovery API, Orders API, and 4 more. Tagged areas include Company, Fintech, Prediction Markets, Sports, and Trading.
 
 
   The Pred catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pred''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 22 more developer resources.'
-random_paper: 19
+  Pred''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 28 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -280,9 +314,26 @@ rules:
   slug: pred-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -290,13 +341,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 57.3
     developer_ergonomics: 56.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 43.3
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,8 +364,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

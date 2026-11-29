@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.7
-  scored_at: '2026-11-06'
+  score: 62.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Buzzdealer Ai Agentic Access
+  name: Buzz Dealer AI Agentic Access
   operation_count: 31
   slug: buzzdealer-ai-agentic-access
   summary_line: 31 operations · 18 acting
@@ -198,7 +202,7 @@ apis:
   description: The what_changed API from Buzz Dealer AI — 1 operation(s) for what_changed.
   name: Buzz Dealer AI What Changed API
   slug: buzzdealer-ai-what-changed-api
-artifact_total: 42
+artifact_total: 43
 common:
 - group: agent
   href: https://artifacts.apis.io/buzzdealer-ai/agentic-access/buzzdealer-ai-agentic-access.yml
@@ -370,8 +374,36 @@ common:
   title: ''
   type: GettingStarted
   url: https://buzzdealer.ai/your-agents
+- group: commercial
+  href: https://artifacts.apis.io/buzzdealer-ai/terms/buzzdealer-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buzzdealer-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buzzdealer-ai/privacy/buzzdealer-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buzzdealer-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buzzdealer-ai/eligibility/buzzdealer-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buzzdealer-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buzzdealer-ai/ai-preferences/buzzdealer-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buzzdealer-ai-ai-preferences.yml
 created: '2026-11-03'
 description: Buzz Dealer AI provides AI‑driven press release distribution and reputation management services. It offers newswire publishing, editorial placement, and a Reputation Agent that monitors and improves how search engines and AI assistants describe your brand. Users can connect via an MCP connector or REST API to automate PR campaigns and reputation updates.
+finops:
+- has_sources: true
+  method: derived
+  name: Buzz Dealer AI Finops
+  primary_unit: ''
+  service_category: ''
+  slug: buzzdealer-ai-finops
+  template: true
 image: https://buzzdealer.ai/og/buzzdealer-ai-og-v2.png
 json_schemas:
 - name: JobAccepted
@@ -397,18 +429,18 @@ modified: '2026-11-03'
 name: Buzz Dealer AI
 nav: Providers
 network: true
-overview: 'Buzz Dealer AI publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Answer Question API, Check Originality And Fit API, Check Request API, and 27 more. Tagged areas include Artificial Intelligence, PR, Reputation, Automation, and Marketing.
+overview: 'Buzz Dealer AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Answer Question API, Check Originality And Fit API, Check Request API, and 27 more. Tagged areas include Artificial Intelligence, PR, Reputation, Automation, and Marketing.
 
 
   The Buzz Dealer AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Buzz Dealer AI''s developer surface includes authentication, documentation, API reference, pricing, getting-started guide, and 31 more developer resources.'
+  Buzz Dealer AI''s developer surface includes authentication, documentation, API reference, pricing, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Buzzdealer Ai Plans Pricing
+- name: Buzz Dealer AI Plans Pricing
   plan_count: 1
   slug: buzzdealer-ai-plans-pricing
-random_paper: 7
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -423,27 +455,52 @@ rules:
     warn: 3
   slug: buzzdealer-ai-rules
 scopes:
-- name: Buzzdealer Ai Scopes
+- name: Buzz Dealer AI Scopes
   scope_count: 3
   slug: buzzdealer-ai-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 63.5
-    developer_ergonomics: 38.1
-    discoverability: 65.0
-    operational_transparency: 13.2
+    contract_quality: 70.6
+    developer_ergonomics: 57.1
+    discoverability: 85.0
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -458,24 +515,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Buzzdealer Ai Authentication
+  name: Buzz Dealer AI Authentication
   slug: buzzdealer-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Buzzdealer Ai Domain Security
+  name: Buzz Dealer AI Domain Security
   slug: buzzdealer-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Buzzdealer Ai Vulnerability Disclosure
+  name: Buzz Dealer AI Vulnerability Disclosure
   slug: buzzdealer-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: buzzdealer-ai

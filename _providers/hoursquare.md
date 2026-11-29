@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Hoursquare Agentic Access
+  name: HourSquare Agentic Access
   operation_count: 7
   slug: hoursquare-agentic-access
   summary_line: 7 operations · 4 acting
@@ -72,7 +76,7 @@ apis:
   description: Turning an API key into a short-lived access token.
   name: HourSquare OAuth API
   slug: hoursquare-oauth-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/hoursquare/agentic-access/hoursquare-agentic-access.yml
@@ -232,6 +236,26 @@ common:
   title: ''
   type: Support
   url: https://hoursquare.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/hoursquare/terms/hoursquare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hoursquare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hoursquare/privacy/hoursquare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hoursquare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hoursquare/eligibility/hoursquare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hoursquare-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hoursquare/data-license/hoursquare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hoursquare-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -241,6 +265,14 @@ coverage:
   state: unreadable
 created: '2026-11-03'
 description: HourSquare provides HR software for people, time off, time tracking and payroll in one workspace. It offers a free forever plan for up to 10 people and scalable solutions for larger teams, focusing on simplifying workforce management and payroll processing.
+finops:
+- has_sources: true
+  method: derived
+  name: HourSquare Finops
+  primary_unit: ''
+  service_category: ''
+  slug: hoursquare-finops
+  template: true
 image: https://hoursquare.com/og-image.jpg
 json_schemas:
 - name: CreateTimeEntryRequest
@@ -271,21 +303,21 @@ modified: '2026-11-03'
 name: HourSquare
 nav: Providers
 network: true
-overview: 'HourSquare publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendance API, Employees API, Me API, and 1 more. Tagged areas include Human Resources, Payroll, Time Tracking, Workforce Management, and Software-as-a-Service.
+overview: 'HourSquare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Attendance API, Employees API, Me API, and 1 more. Tagged areas include Human Resources, Payroll, Time Tracking, Workforce Management, and Software-as-a-Service.
 
 
   The HourSquare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HourSquare''s developer surface includes authentication, signup flow, getting-started guide, documentation, engineering blog, pricing, support, and 27 more developer resources.'
+  HourSquare''s developer surface includes authentication, signup flow, getting-started guide, documentation, engineering blog, pricing, support, and 31 more developer resources.'
 plans:
-- name: Hoursquare Plans Pricing
+- name: HourSquare Plans Pricing
   plan_count: 1
   slug: hoursquare-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Hoursquare Rate Limits
+  name: HourSquare Rate Limits
   slug: hoursquare-rate-limits
 rules:
 - authorship: generated
@@ -301,27 +333,52 @@ rules:
     warn: 4
   slug: hoursquare-rules
 scopes:
-- name: Hoursquare Scopes
+- name: HourSquare Scopes
   scope_count: 5
   slug: hoursquare-scopes
   summary_line: 5 scopes · clientCredentials
 score:
-  band: developing
-  composite: 48.8
+  band: strong
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 36
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 62.3
-    developer_ergonomics: 32.7
-    discoverability: 66.1
-    operational_transparency: 26.3
+    contract_quality: 67.8
+    developer_ergonomics: 51.8
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,30 +394,30 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Hoursquare Authentication
+  name: HourSquare Authentication
   slug: hoursquare-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hoursquare Domain Security
+  name: HourSquare Domain Security
   slug: hoursquare-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Hoursquare Vulnerability Disclosure
+  name: HourSquare Vulnerability Disclosure
   slug: hoursquare-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Hoursquare Trust Center
+  name: HourSquare Trust Center
   slug: hoursquare-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, ISO 27001
 skill_count: 1
 skills:
 - name: hoursquare-attendance-record

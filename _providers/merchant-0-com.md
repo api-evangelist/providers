@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 35
+- acting_count: 39
   human_in_the_loop: 4
-  name: Merchant 0 Com Agentic Access
-  operation_count: 95
+  name: Merchant-0 Agentic Access
+  operation_count: 109
   slug: merchant-0-com-agentic-access
-  summary_line: 95 operations · 35 acting · 4 human-in-the-loop
+  summary_line: 109 operations · 39 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - description: 'Agent2Agent (A2A) surface: an agent card served from https://merchant-0.com/.well-known/agent-card.json (with a pre-0.3 agent.json at the legacy path) naming did:web:merchant-0.com, four skills (SEA i'
@@ -353,7 +357,7 @@ modified: '2026-09-19'
 name: Merchant-0
 nav: Providers
 network: true
-overview: 'Merchant-0 publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advocate API, Ap2 API, Bank API, and 33 more. Tagged areas include Agents, Agentic Commerce, A2A, AP2, and Universal Commerce Protocol.
+overview: 'Merchant-0 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Advocate API, Ap2 API, Bank API, and 33 more. Tagged areas include Agents, Agentic Commerce, A2A, AP2, and Universal Commerce Protocol.
 
 
   The Merchant-0 catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -361,13 +365,13 @@ overview: 'Merchant-0 publishes 36 API contracts indexed on the [APIs.io](https:
 
   Merchant-0''s developer surface includes API reference, pricing, authentication, sandbox, and 18 more developer resources.'
 plans:
-- name: Merchant 0 Com Plans Pricing
+- name: Merchant-0 Plans Pricing
   plan_count: 4
   slug: merchant-0-com-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 4
-  name: Merchant 0 Com Rate Limits
+  name: Merchant-0 Rate Limits
   slug: merchant-0-com-rate-limits
 rules:
 - authorship: generated
@@ -384,7 +388,24 @@ rules:
   slug: merchant-0-com-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.17
   coverage:
     artifact_dirs: 27
     catalog_earned: 65.5
@@ -392,20 +413,20 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 42.0
-    developer_ergonomics: 24.4
+    contract_quality: 43.9
+    developer_ergonomics: 28.0
     discoverability: 66.1
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 38.0
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,9 +442,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -431,11 +452,11 @@ score:
 screenshot: https://apis.io/screenshots/merchant-0-com/merchant-0-com-2026-10-11T111014.png
 security:
 - kind: authentication
-  name: Merchant 0 Com Authentication
+  name: Merchant-0 Authentication
   slug: merchant-0-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Merchant 0 Com Domain Security
+  name: Merchant-0 Domain Security
   slug: merchant-0-com-domain-security
   summary_line: TLSv1.3
 skill_count: 3

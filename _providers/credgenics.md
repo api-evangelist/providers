@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -201,6 +205,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/credgenics/terms/credgenics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/credgenics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/credgenics/privacy/credgenics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/credgenics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/credgenics/eligibility/credgenics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/credgenics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/credgenics/ai-preferences/credgenics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/credgenics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/credgenics/data-license/credgenics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/credgenics-data-license.yml
 created: '2026-07-17'
 description: Credgenics is an AI-powered debt collection and loan recovery SaaS platform used by banks, NBFCs, housing-finance companies, microfinance institutions, fintechs and asset-reconstruction companies (primarily in India). Its REST Recovery API lets lenders push loan, customer, payment and transaction data into the platform and read collections status, DPD and penalties back, alongside digital communications, a GenAI voicebot (Swara), predictive dialing (DialNext), field collections (CG Collect), litigation management, online dispute resolution and the Billzy loan-repayment payments product. Authentication is a client-credentials exchange returning a short-lived `authenticationtoken`; every request carries the tenant `company_id`.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/credgenics.png
@@ -209,14 +238,14 @@ modified: '2026-10-06'
 name: Credgenics
 nav: Providers
 network: true
-overview: 'Credgenics publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API, Credit Line API, and Lending API. Tagged areas include Company, Enterprise, Financial Services, Debt Collection, and Loan Recovery.
+overview: 'Credgenics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Authentication API, Credit Line API, and Lending API. Tagged areas include Company, Enterprise, Financial Services, Debt Collection, and Loan Recovery.
 
 
   The Credgenics catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Credgenics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 22 more developer resources.'
-random_paper: 15
+  Credgenics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 27 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -232,9 +261,26 @@ rules:
   slug: credgenics-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.19
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -242,12 +288,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 22.1
+    contract_quality: 22.7
     developer_ergonomics: 16.1
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -255,7 +301,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 31.4
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -271,9 +317,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

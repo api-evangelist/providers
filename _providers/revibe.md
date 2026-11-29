@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Agent-driven commerce surface for the Revibe Shopify store implemented via the Universal Commerce Protocol (UCP). A hosted MCP endpoint exposes catalog search, cart, checkout, and fulfillment tools; c
@@ -94,6 +98,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/revibe-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/revibe/terms/revibe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revibe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revibe/privacy/revibe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revibe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revibe/eligibility/revibe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revibe-eligibility.yml
 created: '2026-07-17'
 description: Revibe (Revibe Technology FZ-LLC) is a UAE-based e-commerce marketplace for certified refurbished and renewed electronics — iPhones, Samsung phones, MacBooks, laptops, iPads, TVs, and accessories — sold with a 12-month warranty, a 10-day return window, free UAE delivery, and buy-now-pay-later options (Tabby, Tamara, Split). Every device passes a 50-point quality check and the company reports accepting only one in four supplier lots. Revibe operates in the UAE (revibe.me), Saudi Arabia (sa.revibe.me), and South Africa (revibe.co.za), and runs a trade-in program (sell.revibe.me). The storefront is built on Shopify and natively implements the Universal Commerce Protocol (UCP, ucp.dev), exposing a hosted MCP endpoint for agent-driven catalog search, cart, and human-approved checkout, plus a published /llms.txt and Shopify Customer Account OpenID Connect discovery. Backed by Partech.
 image: https://revibe.me/cdn/shop/files/revibe-logo.png
@@ -109,13 +128,24 @@ network: true
 overview: 'Revibe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, E-Commerce, Refurbished Electronics, and Consumer Electronics.
 
 
-  Revibe''s developer surface includes engineering blog, signup flow, authentication, and 8 more developer resources.'
+  Revibe''s developer surface includes engineering blog, signup flow, authentication, and 11 more developer resources.'
 random_paper: 13
 score:
   band: emerging
   composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 18.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.75
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -123,7 +153,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -145,9 +175,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

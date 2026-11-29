@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Bota's automated WhatsApp and phone reservation handling for rent‑a‑car businesses.
@@ -119,6 +123,26 @@ common:
   title: ''
   type: Website
   url: https://bota-chat.com/
+- group: commercial
+  href: https://artifacts.apis.io/bota-chat-com/terms/bota-chat-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bota-chat-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bota-chat-com/privacy/bota-chat-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bota-chat-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bota-chat-com/eligibility/bota-chat-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bota-chat-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bota-chat-com/ai-preferences/bota-chat-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bota-chat-com-ai-preferences.yml
 coverage:
   checked: '2026-11-03'
   detail: The developer portal provides HTML documentation but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -150,18 +174,18 @@ modified: '2026-11-03'
 name: Bota
 nav: Providers
 network: true
-overview: 'Bota is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Car Rental, AI Automation, WhatsApp, voice-calls, and Booking Engine.
+overview: 'Bota is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Car Rental, AI Automation, WhatsApp, Voice Calls, and Booking Engine.
 
 
   The Bota catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bota''s developer surface includes signup flow, pricing, and 13 more developer resources.'
+  Bota''s developer surface includes signup flow, pricing, and 17 more developer resources.'
 plans:
-- name: Bota Chat Com Plans Pricing
+- name: Bota Plans Pricing
   plan_count: 4
   slug: bota-chat-com-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -176,22 +200,35 @@ rules:
     warn: 1
   slug: bota-chat-com-rules
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    base: 31.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.07
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 21.4
-    developer_ergonomics: 4.8
-    discoverability: 57.1
+    contract_quality: 23.9
+    developer_ergonomics: 9.5
+    discoverability: 64.3
     operational_transparency: 0.0
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -204,16 +241,17 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Bota Chat Com Domain Security
+  name: Bota Domain Security
   slug: bota-chat-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bota-chat-com
@@ -221,7 +259,7 @@ tags:
 - Car Rental
 - AI Automation
 - WhatsApp
-- voice-calls
+- Voice Calls
 - Booking Engine
 - Conversational AI
 - Omnichannel

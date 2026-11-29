@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST payment gateway for accepting online card payments in Azerbaijan. Covers payment creation and hosted checkout, card registration/tokenization and saved-card charges, refunds and reversals, pre-au
@@ -159,6 +163,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/epoint-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/epoint/terms/epoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/epoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/epoint/privacy/epoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/epoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/epoint/eligibility/epoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/epoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/epoint/ai-preferences/epoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/epoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/epoint/data-license/epoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/epoint-data-license.yml
 created: '2026-07-17'
 description: Epoint (epoint.az) is an Azerbaijani digital payment aggregator and e-commerce platform for small and medium enterprises, backed by 500 Global. It lets merchants accept online card payments on their website, mobile app, or social page and layers on card tokenization (saved cards), split payments, pre-authorization, installment payments, payouts to any Azerbaijani business card 24/7, wallets, invoicing, QR/link payments, recurring payments, and Apple Pay / Google Pay. Its REST payment API (base https://epoint.az/api/1) authenticates every request with a merchant public_key plus a SHA1 data+signature scheme and returns results both synchronously and via signed callbacks to the merchant's result_url.
 image: https://epoint.az/images/logo.png
@@ -173,13 +202,24 @@ overview: 'Epoint is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Epoint catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Epoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 18 more developer resources.'
-random_paper: 7
+  Epoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 23 more developer resources.'
+random_paper: 5
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 39.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.33
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -187,18 +227,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - azerbaijan
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 38.2
+  previous_composite: 40.3
   provenance:
     conformance: derived
     mcp: derived
@@ -207,9 +247,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
